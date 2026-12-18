@@ -51,9 +51,10 @@ class CourseProgressWriter {
   Room? _queuedRoom;
   String? _queuedLanguage;
 
-  /// What this run last wrote per course, until the room's state carries it:
-  /// a check that ran before a write synced back would otherwise read the
-  /// older record and date a completion a second time.
+  /// What this run last wrote per course: until the room's state carries it,
+  /// a check would otherwise read the older record and date a completion a
+  /// second time, and once it does, it tells this copy's write from another
+  /// copy's ([CourseProgressEvent.storedFor]).
   final Map<String, CourseProgressEvent> _written = {};
 
   /// Course and Mission pairs whose replay found no date this run, so a
@@ -121,13 +122,22 @@ class CourseProgressWriter {
     // learner's own app reads them; read the room's state in full first, or
     // a stored completion date would be missed and overwritten.
     if (analyticsRoom.partial) await analyticsRoom.postLoad();
-    final xpByActivity = client.userXpByActivity(cache.creditedXpByRoom);
-    final byActivity = client.cachedXpBreakdownByActivity;
-    // Read with [byActivity], before the awaits below: practice by use read
-    // after them could part from the breakdown's practice it splits. The
-    // cache replaces its maps rather than editing them, so these hold still.
+    // The sessions are read once, for the ring, the split and the replay: a
+    // session's goals leave with its plan, which can lapse between two reads
+    // or during the awaits below, and the figures would part (#10114).
     final sessionsByActivity = client.savedSessionsByActivity;
+    final sessions = client.savedSessionXpOf(sessionsByActivity);
+    final xpByActivity = client.userXpByActivity(
+      cache.creditedXpByRoom,
+      sessions: sessions,
+    );
+    final byActivity = client.cachedXpBreakdownOf(sessions);
+    // Read with [byActivity], before the awaits below: practice and speaking
+    // by use read after them could part from the breakdown figures they
+    // split. The cache replaces its maps rather than editing them, so these
+    // hold still.
     final practiceXpByUseByRoom = cache.practiceXpByUseByRoom;
+    final speakingXpByUseByRoom = cache.speakingXpByUseByRoom;
     final awaitingPlan = await _awaitingPlan(client);
     final appVersion = await _appVersion();
     MissionCompletionReplay? replay;
@@ -140,9 +150,15 @@ class CourseProgressWriter {
       final xpToComplete =
           course.teacherMode.xpToCompleteObjective ??
           kDefaultXpToCompleteObjective;
-      final stored = _storedFor(analyticsRoom, course.id);
+      final now = DateTime.now().toUtc();
+      final (record: stored, :byAnotherCopy) = CourseProgressEvent.storedFor(
+        synced: analyticsRoom.courseProgress(course.id),
+        ownLast: _written[course.id],
+        now: now,
+      );
       var next = CourseProgressEvent.after(
         stored: stored,
+        byAnotherCopy: byAnotherCopy,
         xpToComplete: xpToComplete,
         canDos: client.canDoProgress(
           outline,
@@ -152,18 +168,22 @@ class CourseProgressWriter {
           recorded: stored?.canDos ?? const {},
           sessionsByActivity: sessionsByActivity,
           practiceXpByUseByRoom: practiceXpByUseByRoom,
+          speakingXpByUseByRoom: speakingXpByUseByRoom,
         ),
-        now: DateTime.now().toUtc(),
+        now: now,
         appVersion: appVersion,
       );
       final awaiting = [
         for (final missionId in next.awaitingReplay)
           if (!_unreplayable.contains('${course.id}|$missionId')) missionId,
       ];
-      if (awaiting.isNotEmpty) {
+      // Replayed without a loading plan's goals, a completion would be dated
+      // too late, and a stored date is never replaced: it stays undated until
+      // a check that has the plans.
+      if (awaiting.isNotEmpty && !awaitingPlan) {
         final history = replay ??= MissionCompletionReplay(
           uses: await _readUses(language),
-          sessions: client.savedSessionXp,
+          sessions: sessions,
         );
         next = next.withReplayedDates(
           await _replayedDates(
@@ -316,19 +336,6 @@ class CourseProgressWriter {
         tags: const {'check': 'course_progress'},
       ),
     );
-  }
-
-  /// The record stored for [courseId]: the room's, or what this run wrote
-  /// after it when that write hasn't synced back yet.
-  CourseProgressEvent? _storedFor(Room analyticsRoom, String courseId) {
-    final synced = analyticsRoom.courseProgress(courseId);
-    final written = _written[courseId];
-    if (written == null) return synced;
-    if (synced != null && !synced.computedAt.isBefore(written.computedAt)) {
-      _written.remove(courseId);
-      return synced;
-    }
-    return written;
   }
 
   static Future<String> _appVersion() async {

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-02 11:48:51.110127",
+    "@@last_modified": "2026-12-18 13:28:47.934973",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -1557,7 +1557,6 @@
     "unreadChatsInApp": "{appname}: {unread} שיחות שלא נקראו",
     "noDatabaseEncryption": "הצפנת מסד הנתונים אינה נתמכת בפלטפורמה זו",
     "thereAreCountUsersBlocked": "כרגע יש {count} משתמשים חסומים.",
-    "restricted": "מוגבל",
     "knockRestricted": "הקשה מוגבלת",
     "goToSpace": "עבור לחלל: {space}",
     "markAsUnread": "סמן כלא נקרא",
@@ -1680,8 +1679,6 @@
     "holdForInfo": "לחץ והחזק למידע על המילה.",
     "gaTooltip": "שימוש ב-L2 עם סיוע דקדוקי",
     "taTooltip": "שימוש ב-L2 עם סיוע תרגום",
-    "interactiveTranslatorSliderHeader": "מתרגם אינטראקטיבי",
-    "interactiveGrammarSliderHeader": "בודק דקדוק אינטראקטיבי",
     "waTooltip": "שימוש ב-L2 ללא סיוע",
     "interactiveTranslator": "סיוע בתרגום",
     "noIdenticalLanguages": "אנא בחר שפות בסיסיות ומטרה שונות",
@@ -1737,17 +1734,11 @@
     "paymentHistory": "היסטוריית תשלומים",
     "emptyChatDownloadWarning": "לא ניתן להוריד שיחה ריקה",
     "update": "עדכון",
-    "toggleImmersionMode": "מצב הטמעה",
-    "toggleImmersionModeDesc": "כאשר מופעל, כל ההודעות מוצגות בשפת היעד שלך. הגדרה זו שימושית במיוחד בהחלפות שפות.",
-    "itToggleDescription": "כלי זה ללימוד שפות יזהה מילים בשפת הבסיס שלך ויעזור לתרגמן לשפת היעד שלך. לעיתים נדירות, ה-AI עלול לטעות בתרגום.",
-    "igcToggleDescription": "כלי זה ללימוד שפות יזהה שגיאות כתיב, דקדוק ופיסוק נפוצות בהודעה שלך ויציע תיקונים. לעיתים נדירות, ה-AI עלול לטעות בתיקונים.",
     "originalMessage": "הודעה מקורית",
     "sentMessage": "הודעה שנשלחה",
     "useType": "סוג שימוש",
     "notAvailable": "לא זמין",
     "taAndGaTooltip": "שימוש ב-L2 עם סיוע בתרגום וסיוע בדקדוק",
-    "definitionsToolName": "הגדרות מילים",
-    "definitionsToolDescription": "כאשר מופעל, מילים שמודגשות בכחול ניתנות ללחיצה לקבלת הגדרות. לחץ על ההודעות כדי לגשת להגדרות.",
     "welcomeBack": "ברוכים השבים! אם היית חלק מניסוי 2023-2024, אנא צור איתנו קשר לקבלת המנוי המיוחד שלך לניסוי. אם אתה מורה שרכש (או המוסד שלך רכש) רישיונות לכיתה שלך, צור איתנו קשר למנוי המורה שלך.",
     "promotionalSubscriptionDesc": "יש לך כרגע מנוי קידום מכירות לכל החיים. שלח הודעה ל-support@pangea.chat לעזרה בשינוי המנוי שלך.",
     "originalSubscriptionPlatform": "המנוי נרכש דרך {purchasePlatform}",
@@ -2216,17 +2207,8 @@
     "introductions": "הקדמות",
     "announcements": "הודעות",
     "activities": "פעילויות",
-    "access": "גישה",
-    "howSpaceCanBeFound": "איך ניתן למצוא את הקורס הזה",
     "private": "פרטי",
-    "cannotBeFoundInSearch": "לא ניתן למצוא בחיפוש",
     "public": "ציבורי",
-    "visibleToCommunity": "נראה לקהילת פאנגיאה צ'אט הרחבה באמצעות \"מצא קורס\"",
-    "howSpaceCanBeJoined": "איך ניתן להצטרף למרחב זה",
-    "canBeFoundVia": "ניתן למצוא באמצעות:",
-    "canBeFoundViaInvitation": "• הזמנה",
-    "canBeFoundViaCodeOrLink": "• קוד או קישור",
-    "canBeFoundViaKnock": "• בקשה להצטרף ואישור מנהל",
     "sendActivities": "שלח פעילויות",
     "directMessage": "הודעה ישירה",
     "newDirectMessage": "הודעה ישירה חדשה",
@@ -2278,7 +2260,6 @@
     "inviteDesc": "על ידי שם משתמש, קוד או קישור",
     "editCourseDesc": "כאן תוכל לערוך את כותרת הקורס, תיאור ועוד.",
     "permissionsDesc": "הגדר הרשאות כגון מי יכול להזמין משתמשים, לשלוח הודעות, ליצור שיחות, ועוד.",
-    "accessDesc": "אתה יכול להפוך את הקורס שלך לגלוי לעולם! או, להפוך את הקורס לפרטי ומאובטח.",
     "deleteDesc": "רק מנהלים יכולים למחוק קורס. זוהי פעולה הרסנית שמסירה את כל המשתמשים ומוחקת את כל השיחות שנבחרו בתוך הקורס. המשך בזהירות.",
     "whatNow": "מה עכשיו?",
     "chooseNextActivity": "בחר את הפעילות הבאה שלך!",
@@ -3737,10 +3718,6 @@
         "type": "String",
         "count": {}
     },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@knockRestricted": {
         "type": "String",
         "placeholders": {}
@@ -4276,14 +4253,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@waTooltip": {
         "type": "String",
         "placeholders": {}
@@ -4508,22 +4477,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -4541,14 +4494,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -6491,47 +6436,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6767,10 +6676,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8553,11 +8458,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "ברירת מחדל, קורסים ניתנים לחיפוש ציבורי ודורשים אישור מנהל כדי להצטרף. אתה יכול לערוך את ההגדרות הללו בכל עת.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "איזו שפה אתה לומד?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9432,11 +9332,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "אפשר לאחרים לחפש את הקורס שלך",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "אל תפספס שיחה לעולם!",
     "enableNotificationsDesc": "אפשר התראות עבור Pangea Chat והישאר מחובר עם חברי השפה שלך!",
     "enableNotifications": "אפשר התראות",
@@ -9529,7 +9424,6 @@
     },
     "readingAssistanceTutorialCollectToken": "בחר מילים כדי ללמוד עליהן יותר",
     "requireAnalyticsAccessTitle": "דרוש גישה לניתוחי נתונים כדי להצטרף",
-    "requireAnalyticsAccessDesc": "משתתפים חייבים להעניק גישה לניתוחי הלמידה שלהם כדי להצטרף לקורס זה",
     "analyticsAccessNoticeTitle": "דרושה גישה לניתוחי נתונים",
     "analyticsAccessNoticeDesc": "בהצטרפות לקורס זה, אתה מסכים להעניק למנהלים גישה לניתוחי הלמידה שלך.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9537,10 +9431,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9773,28 +9663,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "כלי הגייה",
-    "audioTranscription": "תמלול אודיו בעזרת AI",
-    "visualLearnerSupport": "תמיכה בלומדים חזותיים",
-    "instantWritingTranslation": "תרגום כתיבה מיידי",
     "personalizedPracticeExercises": "תרגילים מותאמים אישית",
     "vocabularyFlashcards": "כרטיסיות אוצר מילים",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10395,8 +10265,8 @@
     "rateActivityThanks": "תודה על המשוב!",
     "activityRatingMeterLabel": "{percent}% חיובי ({count, plural, =1{דירוג 1} other{{count} דירוגים}})",
     "newActivityBadge": "חדש",
-    "exitVocabPracticeSession": "ההתקדמות שלך באימון אוצר המילים הנוכחי לא תישמר.",
-    "exitGrammarPracticeSession": "ההתקדמות שלך באימון הדקדוק הנוכחי לא תישמר.",
+    "exitVocabPracticeSession": "פעולה זו תסיים את תרגול אוצר המילים הנוכחי שלך. תשמור את נקודות ה-XP שצברת, אך תפסיד כל בונוס על סיום.",
+    "exitGrammarPracticeSession": "פעולה זו תסיים את תרגול הדקדוק הנוכחי שלך. תשמור את נקודות ה-XP שצברת, אך תפסיד כל בונוס על סיום.",
     "activityFilterButtonsLabel": "לחצני סינון לפי רמה, שחקנים וסטטוס",
     "mapFilterAllLevels": "כל הרמות",
     "mapFilterAllPlayers": "כל השחקנים",
@@ -10839,14 +10709,11 @@
     "readAloudHeardAll": "כל מילה נשמעה!",
     "readAloudNotHeard": "{count, plural, =1{מילה אחת לא נשמעה} other{{count} מילים לא נשמעו}}",
     "readAloudTriesLeft": "{count, plural, =1{ניסיון אחד נותר} other{{count} ניסיונות נותרו}}",
-    "readAloudHeardTranscript": "נשמע: {transcript}",
     "readAloudTranscribeFailed": "לא ניתן לתמלל את ההקלטה שלך. בדוק את החיבור שלך ונסה שוב.",
-    "readAloudMicUnavailable": "אין מיקרופון זמין, לכן מילה זו היא תרגיל משמעות במקום זאת.",
     "readAloudExample": "דוגמה",
     "readAloudStartOver": "התחל מחדש",
     "readAloudStarting": "מכין את המיקרופון…",
     "readAloudListening": "מקשיב…",
-    "readAloudTake": "טייק {number}",
     "videoWontPlayHere": "הסרטון הזה לא יופעל כאן.",
     "watchOnYoutube": "צפה ב-YouTube",
     "practiceStartWordCount": "{count, plural, =1{מילה לתרגול} other{מילים לתרגול}}",
@@ -10855,6 +10722,7 @@
     "analyticsSharedOnJoin": "המורים שלך בקורס {course} יכולים כעת לראות את התקדמות הלמידה שלך.",
     "sharedAnalyticsTitle": "התקדמות למידה משותפת",
     "sharedAnalyticsDesc": "מורים בקורסים אלה יכולים לראות את התקדמות הלמידה שלך. עזוב קורס כדי להפסיק לשתף.",
+    "sharedAnalyticsDescNoLeave": "מורים בקורסים אלה יכולים לראות את התקדמות הלמידה שלך.",
     "sharedAnalyticsNone": "אינך משתף את התקדמות הלמידה שלך עם אף קורס.",
     "sharedAnalyticsOthersTitle": "אחרים שיכולים לראות את ההתקדמות שלך",
     "removeAnalyticsAccess": "הסר גישה",
@@ -10916,8 +10784,151 @@
     "endActivityGoalsLeftTitle": "לסיים את הפעילות?",
     "endActivityGoalsLeftMessage": "חלק מהיעדים שלך לא סומנו כהושלמו.",
     "endActivityFinishedAllGoals": "סיימתי את כל היעדים שלי",
-    "endActivityJustEnd": "פשוט סיים",
+    "endActivityJustEnd": "סיים בכל זאת",
     "endActivityClaimFailed": "לא הצלחנו לשלוח שסיימת את היעדים שלך.",
     "emptyCoursePlan": "אין עדיין פעילויות בקורס זה",
-    "practiceChooseAType": "בחר סוג תרגול כדי להתחיל"
+    "practiceChooseAType": "בחר סוג תרגול כדי להתחיל",
+    "protectedUnavailable": "זה לא זמין כרגע, נסה/נסי שוב מאוחר יותר.",
+    "protectedAskedToManage": "המורה שלך ביקש/ה לנהל את חשבונך ב-{course}",
+    "protectedDeclineLeaves": "אם תסרב/תסרבי, תעזוב/תעזבי את {course}.",
+    "managedByCourse": "מנוהל על ידי {course}",
+    "graduatedTitle": "סיים/סיימה את הקורס",
+    "sessionFinished": "מאוחר מדי! הפעילות הזו הסתיימה.",
+    "scanQrCodeCameraDenied": "Pangea Chat לא יכול להשתמש במצלמה שלך. הקלד את הקוד במקום זאת, או אפשר גישה למצלמה בהגדרות הטלפון שלך.",
+    "graduatedFromCourse": "סיימת את {course}",
+    "graduatedYouKeep": "הרמה, הכוכבים ואוצר המילים שלך נשארים אצלך. עדיין אפשר לקרוא את הצ'אטים של הקורס הזה.",
+    "graduatedYouCanNow": "עכשיו אפשר להצטרף לקורסים ציבוריים ולשנות את ההגדרות שלך.",
+    "protectedInCourse": "בקורס הזה",
+    "protectedOutsideCourse": "מחוץ לקורס הזה",
+    "protectedCourseChatsControl": "צ'אטים ומפגשים של הקורס",
+    "protectedOtherCoursesControl": "הצטרפות לקורסים אחרים",
+    "graduatedNextCanDo": "מעבר ל-{canDo} הבא שלך",
+    "seatInviteOtherEmailTitle": "לא משתמשים ב-{email}?",
+    "seatInviteAppleApprovalNote": "אם תסתיר את המייל שלך מ-Apple, המורה שלך יצטרך לאשר אותו.",
+    "seatInviteOtherEmailApprovalMessage": "עדיין תצטרף לקורס, אבל המורה שלך יצטרך לאשר את הכתובת הזו.",
+    "seatInviteUseInvitedEmail": "השתמש ב-{email}",
+    "seatInviteContinueAnyway": "המשך בכל זאת",
+    "protectedRefusedMessagesOutside": "הודעות מחוץ לקורס זה כבויות.",
+    "protectedRefusedCallsOutside": "שיחות מחוץ לקורס זה כבויות.",
+    "protectedRefusedCoursesOutside": "הצטרפות לקורסים אחרים כבויה.",
+    "protectedRefusedMessages": "הודעות כבויות.",
+    "protectedRefusedCalls": "שיחות כבויות.",
+    "protectedRefusedCourseChats": "צ'אטים ומפגשים בקורס כבויים.",
+    "courseChatsTurnedOff": "צ'אטים בקורס כבויים. הם נעולים עד שיודלקו שוב או שתסיים את הקורס.",
+    "protectedRefusedTheirMessages": "הודעות כבויות עבור אדם זה.",
+    "protectedRefusedTheirCalls": "שיחות כבויות עבור אדם זה.",
+    "protectedRefusedTheirCourseChats": "צ'אטים ומפגשים בקורס כבויים עבור אדם זה.",
+    "protectedRefusedTheirCourses": "הצטרפות לקורסים אחרים כבויה עבור אדם זה.",
+    "callTranscriptReasonNotCarrier": "השיחה של {name} הוקלטה במכשיר אחר שלהם, לא במכשיר הזה, ולכן לא נוצר תמלול מהמכשיר הזה.",
+    "callTranscriptReasonTapFailed": "המכשיר של {name} לא הצליח להקליט את השמע שלו במהלך השיחה הזו, ולכן שום דבר ממה שאמרו לא תומלל.",
+    "callTranscriptReasonTapFailedPartial": "המכשיר של {name} הפסיק להקליט את השמע שלו באמצע השיחה, ולכן שאר דבריהם חסרים.",
+    "callTranscriptReasonRecoveredPartial": "האפליקציה נסגרה במכשיר של {name} במהלך השיחה. רק מה שנשמר לפני שהיא נסגרה נמצא כאן.",
+    "playLevelTitle": "איך תרצה לשחק?",
+    "playLevelEasy": "קל",
+    "playLevelMedium": "בינוני",
+    "playLevelHard": "קשה",
+    "activityCallFull": "פעילות זו כבר מלאה, ולכן השיחה נדחתה.",
+    "activityCallJoinFailed": "לא ניתן היה לפתוח את הפעילות עבור שיחה זו, ולכן השיחה נדחתה.",
+    "activityCallIncoming": "פעילות: {title}",
+    "activityCallRecordingNotice": "שיחה זו מתומללת ונשמרת בפעילות. כל המשתתפים בפעילות, כולל מורים, יכולים לקרוא ולהאזין לה.",
+    "activityCallSaving": "שומרים את השיחה שלך ובודקים את היעדים שלך",
+    "activityCallStillSaving": "השיחה שלך עדיין נשמרת. אתה יכול לעזוב; היא תסתיים מעצמה.",
+    "activityCallPartner": "שיחה",
+    "activityCallAgain": "התקשר שוב",
+    "activityCallAFriend": "התקשר לחבר",
+    "activityCallImDone": "סיימתי",
+    "activityCallPangeaBot": "התקשר לבוט פנגיאה",
+    "botCallSayHello": "אמור שלום כדי להתחיל",
+    "botCallShowCaptions": "כתוביות",
+    "botCallHideCaptions": "הסתר כתוביות",
+    "botCallRepeat": "אמור זאת שוב",
+    "botCallRepeatTooltip": "בוט פנגיאה אומר את השורה האחרונה שלו שוב, לאט יותר",
+    "botCallHint": "רמז",
+    "botCallHintTooltip": "הצג משפט שתוכל לומר הבא",
+    "botCallHintHeading": "אתה יכול לומר",
+    "activityCallCoursemates": "חברים לקורס",
+    "callTimeLeft": "נותרו {time}",
+    "botCallDailyCap": "ניצלת את 3 שיחות הבוט היומיות שלך. נסה שוב מחר, או התקשר לחבר.",
+    "botCallNotThisActivity": "לא ניתן לשחק בפעילות זו עם הבוט.",
+    "botCallUnavailable": "הבוט אינו יכול לקבל שיחות כרגע. נסה שוב בקרוב.",
+    "activityCallNotScoredTitle": "הדיבור שלך לא יקבל ציון",
+    "activityCallNotScoredMessage": "ניקוד הדיבור שלך בשיחה דורש Pro. אתה עדיין יכול להתקשר ולשחק.",
+    "activityCallAnyway": "התקשר בכל זאת",
+    "activityCallNotReachable": "לא ניתן להתקשר אליהם עדיין. נסה שוב לאחר שיפתחו את האפליקציה.",
+    "activityCallNoFriends": "אין אנשי קשר להתקשר אליהם עדיין. התחל שיחה עם מישהו קודם.",
+    "playLevelEasyDescription": "הודעות טקסט וקול עם עזרה בתרגום, דקדוק ומילים.",
+    "playLevelMediumDescription": "הודעות טקסט וקול עם עזרה במילים בלבד.",
+    "playLevelHardDescription": "שיחות קוליות בזמן אמת.",
+    "tutorialSequenceTitlePlayLevels": "בחירת רמה",
+    "tutorialPlayLevels": "צברו יותר נקודות ניסיון ברמות קושי גבוהות יותר.",
+    "proFeatureListening": "תרגול הקשבה ומדריכי הגייה",
+    "proFeatureSpeaking": "תרגול דיבור אותנטי",
+    "proFeatureVoiceCalls": "שיחות קוליות עם AI בזמן אמת",
+    "proFeatureTranslationGrammar": "תרגום אינטראקטיבי ועזרה בדקדוק",
+    "leaveThisActivity": "לצאת מהפעילות הזו?",
+    "subscriptionFreeUntilNoCard": "חינם עד {date}. אין כרטיס שמור, אז התוכנית שלך תסתיים אז.",
+    "subscriptionNoCardEndsOn": "אין כרטיס שמור, אז התוכנית שלך תסתיים ב-{date}.",
+    "subscriptionFullPriceFrom": "מחיר מלא ({price}) מ-{date}",
+    "subscriptionFullPriceFromDate": "מחיר מלא מ-{date}",
+    "addACard": "הוסף כרטיס",
+    "fullPriceStruck": "מחיר מלא {price}",
+    "goals": "מטרות",
+    "activityQuestions": "שאלות",
+    "goalXpEach": "+{xp} נקודות ניסיון כל אחד",
+    "jumpToActivityMedia": "קפוץ לתמונה או לווידאו",
+    "allGoalsCompletedHint": "כל המטרות הושלמו. לחץ כאן כשתסיים לשוחח.",
+    "allGoalsCompletedHintTouch": "כל המטרות הושלמו. הקש כאן כשתסיים לשוחח.",
+    "allQuestionsAnsweredHint": "כל השאלות נענו. לחץ כאן כשתסיים לשוחח.",
+    "allQuestionsAnsweredHintTouch": "כל השאלות נענו. הקש כאן כשתסיים לשוחח.",
+    "protectedRefusedMediaOutside": "תמונות וסרטונים מחוץ לקורס זה כבויים.",
+    "protectedRefusedMedia": "תמונות וסרטונים כבויים.",
+    "coursePlanNotChanged": "תוכנית הקורס לא השתנתה. בדוק את החיבור שלך ונסה שוב.",
+    "courseCanDoListNotSaved": "הקורס שלך נוצר, אך רשימת ה-{canDo} שלו לא נשמרה. בדוק את החיבור שלך ונסה שוב.",
+    "coursePlanSavedCanDoListNotSaved": "תוכנית הקורס נשמרה, אך רשימת ה-{canDo} שלה לא. בדוק את החיבור שלך ונסה שוב.",
+    "protectedRefusedSetBy": "{refusal} נקבע על ידי {teacher}.",
+    "whoCanJoin": "מי יכול להצטרף?",
+    "approvalRequired": "נדרש אישור",
+    "courseAccessCodeNote": "תלמידים עם קוד הקורס שלך או הזמנה יכולים להצטרף מיד, לא משנה מה תבחר.",
+    "requireAnalyticsAccessSummary": "סטודנטים משתפים איתך את התקדמות הלמידה שלהם כשהם מצטרפים.",
+    "courseAccessProtected": "מוגן",
+    "courseKindPublicDesc": "לקהילות למידה גלובליות.\nמופיע בחיפוש קורסים. כל אחד יכול להצטרף.",
+    "courseKindApprovalRequiredDesc": "לבתי ספר מקוונים עם הרשמה מוגבלת.\nמופיע בחיפוש קורסים. אתה מאשר מי מצטרף.",
+    "courseKindPrivateDesc": "למוסדות ללא הרשמה פתוחה.\nלא מופיע בחיפוש קורסים. אתה שולט במי מצטרף.",
+    "courseKindProtectedDesc": "למוסדות עם קטינים.\nלא מופיע בחיפוש קורסים. אתה שולט במי מצטרף. חשבונות סטודנטים מנוהלים על ידי קורס זה.",
+    "courseKindProtectedHow": "רק מחנך מאומת יכול ליצור קורס מוגן, מלוח המחוונים של המחנך.",
+    "courseKindProtectedLocked": "קורס זה מוגן. סוגו יכול להשתנות רק מלוח המחוונים של המחנך.",
+    "signedInAs": "מחובר בתור {account}",
+    "notYou": "זה לא אתה?",
+    "userRole": "תפקיד",
+    "showEmojis": "הצג אימוג'י",
+    "showTranscriptions": "הצג תעתיקים",
+    "readAloudMicUnavailableTitle": "אין מיקרופון זמין",
+    "readAloudMicUnavailableBody": "תרגול דיבור דורש מיקרופון. בשארית השיעור הזה, מילים שהיית קורא בקול יהפכו לתרגילי משמעות במקום זאת.",
+    "practiceSkillPausedToday": "תרגלת את המילים האלה בדרך זו היום. נסה שוב מחר.",
+    "practiceSkillNeedsConnection": "נדרש חיבור לאינטרנט.",
+    "practiceSkillMeaningOnly": "תרגול זה מכסה משמעויות בלבד.",
+    "playLevelEasyTileLine": "עזרה מלאה",
+    "playLevelMediumTileLine": "עזרה במילים",
+    "playLevelHardTileLine": "שיחת קול",
+    "moderationRefusedName": "מסנן אוטומטי אינו מאפשר שם זה. אנא בחר שם אחר. אם לדעתך זו טעות, ספר למורה שלך.",
+    "moderationRefusedUsername": "מסנן אוטומטי אינו מאפשר שם משתמש זה. אנא בחר שם משתמש אחר. אם לדעתך זו טעות, ספר למורה שלך.",
+    "accountPausedSendRetry": "השליחה נכשלה. נסה שוב בעוד רגע.",
+    "translationOffInMedium": "התרגום כבוי ב{level}.",
+    "writingHelpOffInMedium": "עזרה בכתיבה כבויה ב{level}.",
+    "freeProCodeOffer": "{months, plural, =1{קוד זה מעניק לך חודש אחד של Pro בחינם.} other{קוד זה מעניק לך {months} חודשים של Pro בחינם.}}",
+    "claimFreePro": "קבל Pro בחינם",
+    "claimFreeProOnWeb": "קבל דרך האתר",
+    "freeProClaimed": "יש לך Pro עד {date}.",
+    "alreadyHaveProUntil": "כבר יש לך Pro עד {date}. הקוד הזה עדיין לא נוצל, אז אתה יכול להעביר אותו הלאה.",
+    "alreadyHavePro": "כבר יש לך Pro. הקוד הזה עדיין לא נוצל, אז אתה יכול להעביר אותו הלאה.",
+    "practiceGrammarName": "שם דקדוקי",
+    "practiceCorrectionReview": "סקירת תיקונים",
+    "practiceGrammarTypeNothingNow": "אין כרגע מה לתרגל בדרך זו. המשך לשוחח, או נסה שוב מחר.",
+    "grammarPractice": "תרגול דקדוק",
+    "vocabPractice": "תרגול אוצר מילים",
+    "courseInviteEmailHint": "השתמש/י ב-{email} כדי שהקורס שלך ימצא אותך.",
+    "courseInviteOtherEmailMessage": "עדיין תצטרף לקורס.",
+    "accountPausedByCourse": "{course} השהה את חשבונך. כדי לברר פרטים, צור קשר עם מנהלי הקורס.",
+    "accountPausedByYourCourse": "הקורס שלך השהה את חשבונך. כדי לברר פרטים, צור קשר עם מנהלי הקורס שלך.",
+    "accountPausedByPangea": "Pangea השהתה את חשבונך. כדי לברר פרטים, צור קשר עם התמיכה של Pangea."
 }

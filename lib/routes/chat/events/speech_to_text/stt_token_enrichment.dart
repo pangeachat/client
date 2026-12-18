@@ -217,6 +217,20 @@ typedef VoiceAnalyticsSink =
       String langCode,
     );
 
+/// A voice message has words to record but no known language to file them
+/// under. Its uses are dropped: one filed under a wrong language cannot be told
+/// from a real one later, while a gap can. [langCode] is what the server sent.
+class UnknownTranscriptLanguageException implements Exception {
+  final String langCode;
+
+  const UnknownTranscriptLanguageException(this.langCode);
+
+  @override
+  String toString() =>
+      'Voice message analytics dropped: unknown transcript language '
+      '"$langCode"';
+}
+
 /// Builds the LIFECYCLE-INDEPENDENT voice-analytics recorder. It CAPTURES
 /// [sink] (the analytics service's `addAnalytics`, already bound to a service
 /// resolved while the widget was live) plus [roomId]/[eventId] as plain values,
@@ -224,6 +238,9 @@ typedef VoiceAnalyticsSink =
 /// is later disposed -- it never reads a `BuildContext`. It records ONLY (the
 /// visual feedback is a separate best-effort `showFeedback` the coordinator
 /// owns and guards, so a feedback failure can never abort the record).
+///
+/// Throws [UnknownTranscriptLanguageException] instead of recording words whose
+/// language is unknown; the coordinator reports it.
 Future<void> Function(SpeechToTextResponseModel richStt)
 buildVoiceAnalyticsRecorder({
   required String roomId,
@@ -236,7 +253,10 @@ buildVoiceAnalyticsRecorder({
     }
     final constructs = richStt.constructs(roomId, eventId);
     if (constructs.isEmpty) return;
-    final langCode = richStt.langCode.split('-').first;
+    final langCode = richStt.analyticsLangCode;
+    if (langCode == null) {
+      throw UnknownTranscriptLanguageException(richStt.langCode);
+    }
     await sink(eventId, constructs, langCode);
   };
 }
@@ -332,9 +352,11 @@ Future<void> runVoiceTranscriptEnrichment({
     }
     // Feedback is best-effort and INDEPENDENT of the record above: its own
     // catch swallows+logs any overlay/count failure so it never affects the
-    // record and never escapes the fire-and-forget.
+    // record and never escapes the fire-and-forget. An unknown language was not
+    // recorded, so there are no new words to announce.
     if (showFeedback != null) {
       try {
+        if (richStt.analyticsLangCode == null) return;
         await showFeedback(richStt);
       } catch (e, s) {
         safeOnError(e, s);

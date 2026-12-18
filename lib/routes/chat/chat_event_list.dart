@@ -5,14 +5,15 @@ import 'package:collection/collection.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
 import 'package:fluffychat/config/themes.dart';
-import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_user_summaries_widget.dart';
+import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/message.dart';
 import 'package:fluffychat/routes/chat/seen_by_row.dart';
+import 'package:fluffychat/routes/chat/typing_indicators.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/filtered_timeline_extension.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 
@@ -104,7 +105,7 @@ class ChatEventList extends StatelessWidget {
               : ScrollViewKeyboardDismissBehavior.manual,
           childrenDelegate: SliverChildBuilderDelegate(
             (BuildContext context, int i) {
-              // Footer to display read receipts:
+              // Footer to display read receipts and typing indicator:
               if (i == 0) {
                 if (timeline.canRequestFuture) {
                   return Center(
@@ -128,19 +129,29 @@ class ChatEventList extends StatelessWidget {
                     ),
                   );
                 }
-                return SeenByRow(controller);
+                return Column(
+                  mainAxisSize: .min,
+                  children: [
+                    SeenByRow(controller),
+                    TypingIndicators(controller),
+                  ],
+                );
               }
 
               // Request history button or progress indicator:
               // #Pangea
               if (i == events.length + 3) {
-                // Extra top spacer on activities so all content can scroll
-                // above the floating activity goals header. The header is gone
-                // once the summary carries the goals, and so is the spacer.
-                return controller.room.ownRole?.allGoals.isNotEmpty == true &&
-                        !controller.room.hasGeneratedActivitySummary
-                    ? SizedBox(height: 170)
-                    : SizedBox.shrink();
+                // Once a spacer that let an activity's content scroll clear
+                // of the floating goal header. That header now sits in the
+                // app bar and covers no chat (#9929), so only a minimized
+                // call docked at the top of the chat is cleared.
+                if (!controller.room.docksCallUnderGoals) {
+                  return const SizedBox.shrink();
+                }
+                return DockedCallSpacer(
+                  roomId: controller.room.id,
+                  clearance: 0,
+                );
               }
 
               // if (i == events.length + 1) {

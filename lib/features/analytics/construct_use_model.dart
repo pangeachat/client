@@ -124,6 +124,11 @@ class ConstructUses {
   /// fresh list each call.
   List<OneConstructUse> get cappedUses => _uses.sublist(0, _cappedLength);
 
+  /// [cappedUses] whose message can be shown as an example of the word, so not
+  /// one that left it flagged.
+  List<OneConstructUse> get exampleUses =>
+      cappedUses.where((use) => !use.useType.isIgnoredChatUse).toList();
+
   /// Read-only view of all uses, sorted chronologically (oldest first).
   List<OneConstructUse> get uses => List.unmodifiable(_uses);
 

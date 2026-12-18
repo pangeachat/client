@@ -10,7 +10,7 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 /// It is a mirror, never a source. The source of truth is the per-language
 /// local analytics partition and Matrix analytics room, neither of which other
 /// users can read — this exists so classmates and instructors can see a level
-/// at all (profile.instructions.md, "Ownership and mirroring").
+/// at all (public-profile.instructions.md, "How it stays in sync").
 ///
 /// **Keyed per language, by short code** (`fr`, not `fr-CA`). Analytics rooms
 /// and local partitions are per language, so every regional variant of a
@@ -89,7 +89,7 @@ class AnalyticsProfileModel {
         final variantOffset = v[AnalyticsConstants.xpOffset];
         if (variantLevel is int && variantLevel > level) level = variantLevel;
         // Largest, not sum. The offset exists so a level never visibly drops
-        // (analytics-system.instructions.md, "Level Protection"); the largest
+        // (analytics-system.instructions.md, "Growth and levels"); the largest
         // any variant recorded is the highest level this learner was ever
         // protected at, which is the guarantee being preserved. Summing would
         // publish a level higher than any they actually saw.
@@ -228,7 +228,7 @@ class AnalyticsProfileModel {
   /// a device part-way through its first sync is missing rooms, and a session's
   /// language only arrives once its activity plan has been fetched — so a
   /// smaller number is never evidence the published one is wrong. See
-  /// profile.instructions.md.
+  /// public-profile.instructions.md.
   bool raiseStars(String langCode, int stars) {
     final key = _shortCode(langCode);
     final current = languageAnalytics?[key];

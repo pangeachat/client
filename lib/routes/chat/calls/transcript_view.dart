@@ -12,6 +12,7 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_shared_player_tracker.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
+import 'package:fluffychat/features/overlay/message_card_clearance.dart';
 import 'package:fluffychat/features/subscription/widgets/locked_preview_banner.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/full_width_dialog.dart';
@@ -19,9 +20,11 @@ import 'package:fluffychat/pangea/common/widgets/shimmer_box.dart';
 import 'package:fluffychat/routes/chat/audio_player.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_closure.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_event.dart';
+import 'package:fluffychat/routes/chat/calls/call_audio_opus.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_pending_store.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_repo.dart';
 import 'package:fluffychat/routes/chat/calls/call_half_in_flight.dart';
+import 'package:fluffychat/routes/chat/calls/call_half_reason.dart';
 import 'package:fluffychat/routes/chat/calls/call_playback_controller.dart';
 import 'package:fluffychat/routes/chat/calls/call_recordings_load.dart';
 import 'package:fluffychat/routes/chat/calls/call_timeline_event.dart';
@@ -46,13 +49,18 @@ Future<void> showCallTranscript(
   BuildContext context, {
   required Room room,
   required String callKey,
+  bool allowSpeakerL1 = true,
 }) => showDialog(
   context: context,
   useRootNavigator: false,
   builder: (_) => FullWidthDialog(
     maxWidth: 640,
     maxHeight: 800,
-    dialogContent: CallTranscriptView(room: room, callKey: callKey),
+    dialogContent: CallTranscriptView(
+      room: room,
+      callKey: callKey,
+      allowSpeakerL1: allowSpeakerL1,
+    ),
   ),
 );
 
@@ -164,6 +172,11 @@ class CallTranscriptView extends StatefulWidget {
   final Room room;
   final String callKey;
 
+  /// Whether a half transcribed from this screen may come back in the
+  /// speaker's L1: true for an ordinary call, false for a call played as an
+  /// activity, the same rule the call itself followed.
+  final bool allowSpeakerL1;
+
   /// Injected only by tests, which have no homeserver to read from.
   final RelationsFetcher? fetcher;
 
@@ -223,6 +236,7 @@ class CallTranscriptView extends StatefulWidget {
   const CallTranscriptView({
     required this.room,
     required this.callKey,
+    this.allowSpeakerL1 = true,
     this.fetcher,
     this.audioFetcher,
     this.recordingsLoadController,
@@ -609,6 +623,7 @@ class _CallTranscriptViewState extends State<CallTranscriptView> {
           .getPublicAnalyticsProfile(userId);
       return (l1: profile.baseLanguage, l2: profile.targetLanguage);
     },
+    allowSpeakerL1: widget.allowSpeakerL1,
   );
 
   @override
@@ -1558,12 +1573,16 @@ class _CallTranscriptViewState extends State<CallTranscriptView> {
     _startedMergedEventId = row.eventId;
     _attachObservation(player);
     try {
-      final file =
+      final downloaded =
           await (widget.mergedFileLoader?.call(row) ??
               _mergedRecordingEvent(
                 row,
                 widget.room,
               ).downloadAndDecryptAttachment());
+      // #Pangea
+      // A call recording: an Ogg Opus mix plays as the WAV it decodes to.
+      final file = await playableCallRecording(downloaded);
+      // Pangea#
       // ABORT unless we are still mounted, still own the merged event, AND
       // [player] is still the current shared player. The IDENTITY check is
       // what the plain event-id check cannot do: a FRESH player started under
@@ -1978,8 +1997,7 @@ class _CallTranscriptViewState extends State<CallTranscriptView> {
                   _syncPlayback(mergedRow, displayTurns);
 
                   // The "Full call" recording is a FLOATING card overlaying
-                  // the transcript from the top -- like the activities goals
-                  // dropdown (`ActivityGoalHeaderCard`) -- so expanding the
+                  // the transcript from the top -- so expanding the
                   // per-device rows is visible at ANY scroll position,
                   // including once karaoke has auto-scrolled DOWN into the
                   // turns. Inline at the top of the scroll content (the prior
@@ -2817,7 +2835,7 @@ class _CallTranscriptViewState extends State<CallTranscriptView> {
     if (half.state == HalfState.absent) return l10n.callTranscriptNone(name);
     if (half.segments.isEmpty) return emptyHalfNote(half, name, l10n);
     if (half.state == HalfState.incomplete) {
-      return l10n.callTranscriptPartial(name);
+      return partialHalfNote(half, name, l10n);
     }
     return null;
   }
@@ -2868,23 +2886,31 @@ class _CallTranscriptViewState extends State<CallTranscriptView> {
 /// nested where a normal voice message keeps them. The room is unencrypted
 /// (see [CallAudioContent]'s own docs), so there is no `file` block to
 /// forge and nothing here decrypts anything either.
-Event _recordingEvent(CallAudioRecording recording, Room room) => Event(
-  eventId: recording.eventId,
-  senderId: recording.senderId,
-  originServerTs: recording.originServerTs,
-  room: room,
-  type: EventTypes.Message,
-  content: {
-    'msgtype': MessageTypes.Audio,
-    'body': 'call_audio.wav',
-    'url': recording.content.url,
-    'info': {
-      'mimetype': recording.content.mimetype,
-      'size': recording.content.size,
-      'duration': recording.content.durationMs,
-    },
-  },
-);
+/// [_recordingEvent], for a test that the rows play what a call recording
+/// plays ([isCallRecordingEvent]).
+@visibleForTesting
+Event halfRecordingPlaybackEvent(CallAudioRecording recording, Room room) =>
+    _recordingEvent(recording, room);
+
+Event _recordingEvent(CallAudioRecording recording, Room room) =>
+    callRecordingPlaybackEvent(
+      eventId: recording.eventId,
+      senderId: recording.senderId,
+      originServerTs: recording.originServerTs,
+      room: room,
+      url: recording.content.url,
+      mimetype: recording.content.mimetype,
+      size: recording.content.size,
+      durationMs: recording.content.durationMs,
+    );
+
+/// [_mergedRecordingEvent], for a test that the merged file plays what a call
+/// recording plays ([isCallRecordingEvent]).
+@visibleForTesting
+Event mergedRecordingPlaybackEvent(
+  CallAudioMergedRecording recording,
+  Room room,
+) => _mergedRecordingEvent(recording, room);
 
 /// The merged, full-call recording presented as an ordinary Matrix voice
 /// message, so [AudioPlayerWidget] can play a `pangea.call_audio_merged` event
@@ -2899,22 +2925,15 @@ Event _recordingEvent(CallAudioRecording recording, Room room) => Event(
 /// unencrypted (see [CallAudioMergedContent]'s own docs), so there is no `file`
 /// block to forge and nothing here decrypts anything either.
 Event _mergedRecordingEvent(CallAudioMergedRecording recording, Room room) =>
-    Event(
+    callRecordingPlaybackEvent(
       eventId: recording.eventId,
       senderId: recording.senderId,
       originServerTs: recording.originServerTs,
       room: room,
-      type: EventTypes.Message,
-      content: {
-        'msgtype': MessageTypes.Audio,
-        'body': 'call_audio.wav',
-        'url': recording.content.url,
-        'info': {
-          'mimetype': recording.content.mimetype,
-          'size': recording.content.size,
-          'duration': recording.content.durationMs,
-        },
-      },
+      url: recording.content.url,
+      mimetype: recording.content.mimetype,
+      size: recording.content.size,
+      durationMs: recording.content.durationMs,
     );
 
 /// What to say about a half that carries no words.
@@ -2949,7 +2968,14 @@ String emptyHalfNote(TranscriptHalf half, String name, L10n l10n) {
   // A silent half is a clean record, so its issue is `none` -- or a fact about
   // the read, like an unknown participant list, which does not stop it having
   // been silence.
-  if (half.saidNothing) return l10n.callTranscriptSaidNothing(name);
+  //
+  // Except when the writer itself said why its half is empty. A device whose
+  // tap failed, that was not the one recording, or that died mid-call writes
+  // a well-formed empty half, which reads as silence or as our failure to
+  // read -- the generic answers below. Its own stated cause replaces only
+  // those two; every specific cause in the switch keeps its own sentence.
+  final stated = writerStatedReason(half, name, l10n);
+  if (half.saidNothing) return stated ?? l10n.callTranscriptSaidNothing(name);
 
   return switch (half.issue) {
     // An empty half whose audio our own detector held back was never read by
@@ -3022,9 +3048,49 @@ String emptyHalfNote(TranscriptHalf half, String name, L10n l10n) {
     HalfIssue.timesApproximate ||
     HalfIssue.timesUnstated ||
     HalfIssue.assembledFromSeveralDevices ||
-    HalfIssue.couldNotRead => l10n.callTranscriptNothingRead(name),
+    HalfIssue.writerStatedLoss ||
+    HalfIssue.couldNotRead => stated ?? l10n.callTranscriptNothingRead(name),
   };
 }
+
+/// What to say under a half that carries words but is known not to be
+/// everything: the writer's own stated loss when it gave one (a tap that died
+/// part way, an app that died mid-call), else the ordinary partial note.
+@visibleForTesting
+String partialHalfNote(TranscriptHalf half, String name, L10n l10n) =>
+    switch (half.accounting.reason) {
+      CallHalfReason.tapFailed => l10n.callTranscriptReasonTapFailedPartial(
+        name,
+      ),
+      CallHalfReason.recoveredPartial =>
+        l10n.callTranscriptReasonRecoveredPartial(name),
+      CallHalfReason.notCarrier ||
+      CallHalfReason.micRefused ||
+      CallHalfReason.capped ||
+      CallHalfReason.notSubscribed ||
+      CallHalfReason.sttFailed ||
+      CallHalfReason.noCallKey ||
+      null => l10n.callTranscriptPartial(name),
+    };
+
+/// The sentence for the cause the WRITER stated on its own half (`reason`), or
+/// null when it stated none. Only the causes no older field carries are ever
+/// written (see `CallHalfReason.writtenOnHalf`); the rest have their own
+/// [HalfIssue] and sentence above, so they answer null here.
+@visibleForTesting
+String? writerStatedReason(TranscriptHalf half, String name, L10n l10n) =>
+    switch (half.accounting.reason) {
+      CallHalfReason.notCarrier => l10n.callTranscriptReasonNotCarrier(name),
+      CallHalfReason.tapFailed => l10n.callTranscriptReasonTapFailed(name),
+      CallHalfReason.recoveredPartial =>
+        l10n.callTranscriptReasonRecoveredPartial(name),
+      CallHalfReason.micRefused ||
+      CallHalfReason.capped ||
+      CallHalfReason.notSubscribed ||
+      CallHalfReason.sttFailed ||
+      CallHalfReason.noCallKey ||
+      null => null,
+    };
 
 /// One speaker's side of the call.
 ///
@@ -3080,18 +3146,22 @@ class _HalfSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            name,
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w600,
+      // A word card opened from this half keeps clear of the whole half, its
+      // name and every segment, not only the segment the word is in.
+      child: MessageCardClearance(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              name,
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
-          ),
-          const SizedBox(height: 6),
-          ..._body(),
-        ],
+            const SizedBox(height: 6),
+            ..._body(),
+          ],
+        ),
       ),
     );
   }
@@ -3159,7 +3229,7 @@ class _HalfSection extends StatelessWidget {
       if (half.waitsOnItsRecording && hasRecording) ...[
         const SizedBox(height: 4),
         ..._onDemandOffer(
-          note: l10n.callTranscriptPartial(name),
+          note: partialHalfNote(half, name, l10n),
           name: name,
           l10n: l10n,
           hasRecording: hasRecording,
@@ -3169,7 +3239,7 @@ class _HalfSection extends StatelessWidget {
         ),
       ] else if (half.state == HalfState.incomplete) ...[
         const SizedBox(height: 4),
-        _Caveat(text: l10n.callTranscriptPartial(name)),
+        _Caveat(text: partialHalfNote(half, name, l10n)),
       ],
     ];
   }
@@ -3381,7 +3451,7 @@ class _Message extends StatelessWidget {
 /// shimmer while loading or preparing, a compact note (with retry when the
 /// grace has elapsed) when there is none.
 ///
-/// Reuses `ActivityGoalHeaderCard`'s floating chrome -- [Align] top-center, an
+/// A floating card -- [Align] top-center, an
 /// [AnimatedContainer]/[AnimatedSize] that is rounded, shadowed, bordered and
 /// filled with opaque [ColorScheme.surface] -- so it OVERLAYS the transcript
 /// rather than living inside the scroll content: expanding the per-device rows
@@ -3471,8 +3541,7 @@ class _FullCallCard extends StatelessWidget {
                   // Swallow taps that land on the card's own footprint but miss
                   // a real control, so they never fall through to a transcript
                   // turn beneath the overlay (which would seek karaoke from a
-                  // tap the reader meant for the card). Mirrors
-                  // ActivityGoalHeaderCard's own tap guard.
+                  // tap the reader meant for the card).
                   Positioned.fill(
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,

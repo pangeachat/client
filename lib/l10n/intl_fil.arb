@@ -1266,7 +1266,6 @@
     "unreadChatsInApp": "{appname}: {unread} hindi nabasang usapan",
     "noDatabaseEncryption": "Hindi sinusuportahan ang encryption ng database sa platform na ito",
     "thereAreCountUsersBlocked": "Sa kasalukuyan, may {count} na naka-block na mga user.",
-    "restricted": "Pinagkaitan",
     "knockRestricted": "Pinagkaitan sa pagtapik",
     "goToSpace": "Pumunta sa space: {space}",
     "markAsUnread": "Itag as unread",
@@ -1391,8 +1390,6 @@
     "holdForInfo": "Pindutin at hawakan para sa impormasyon ng salita.",
     "gaTooltip": "L2 gamitin kasama ang tulong sa gramatika",
     "taTooltip": "L2 gamitin kasama ang tulong sa pagsasalin",
-    "interactiveTranslatorSliderHeader": "Interaktibong Tagasalin",
-    "interactiveGrammarSliderHeader": "Interaktibong Tagasuri ng Gramatika",
     "waTooltip": "L2 gamitin nang walang tulong",
     "interactiveTranslator": "Tulong sa Pagsasalin",
     "noIdenticalLanguages": "Mangyaring pumili ng iba't ibang pangunahing at target na mga wika",
@@ -1448,17 +1445,11 @@
     "paymentHistory": "Kasaysayan ng Bayad",
     "emptyChatDownloadWarning": "Hindi maaaring i-download ang walang laman na chat",
     "update": "I-update",
-    "toggleImmersionMode": "Mode ng Paglubog",
-    "toggleImmersionModeDesc": "Kapag naka-enable, lahat ng mensahe ay ipinapakita sa iyong target na wika. Ang setting na ito ay pinaka-kapaki-pakinabang sa mga palitan ng wika.",
-    "itToggleDescription": "Ang kasangkapang ito sa pag-aaral ng wika ay tutukoy sa mga salita sa iyong pangunahing wika at tutulungan kang isalin ang mga ito sa iyong target na wika. Bagamat bihira, maaaring magkamali ang AI sa pagsasalin.",
-    "igcToggleDescription": "Ang kasangkapang ito sa pag-aaral ng wika ay tutukoy sa mga karaniwang mali sa pagbabaybay, gramatika, at bantas sa iyong mensahe at magmumungkahi ng mga pagwawasto. Bagamat bihira, maaaring magkamali ang AI sa mga pagwawasto.",
     "originalMessage": "Orihinal na Mensahe",
     "sentMessage": "Ipinadalang Mensahe",
     "useType": "Gamitin ang Uri",
     "notAvailable": "Hindi Available",
     "taAndGaTooltip": "Gamitin ang L2 na may tulong sa pagsasalin at gramatika",
-    "definitionsToolName": "Mga Kahulugan ng Salita",
-    "definitionsToolDescription": "Kapag naka-enable, ang mga salitang naka-underline sa asul ay maaaring i-click para sa mga kahulugan. I-click ang mga mensahe upang ma-access ang mga kahulugan.",
     "welcomeBack": "Maligayang pagbabalik! Kung ikaw ay bahagi ng pilot noong 2023-2024, makipag-ugnayan sa amin para sa iyong espesyal na pilot na subscription. Kung ikaw ay isang guro na bumili ng mga lisensya para sa iyong klase (o ang iyong institusyon ay bumili), makipag-ugnayan sa amin para sa iyong guro na subscription.",
     "promotionalSubscriptionDesc": "Sa kasalukuyan ay mayroon kang panghabang-buhay na promosyonal na subscription. Makipag-ugnayan sa support@pangea.chat para sa tulong sa pagbabago ng iyong subscription.",
     "originalSubscriptionPlatform": "Subscription na binili sa pamamagitan ng {purchasePlatform}",
@@ -1927,17 +1918,8 @@
     "introductions": "Mga Panimula",
     "announcements": "Mga Anunsyo",
     "activities": "Mga Gawain",
-    "access": "Access",
-    "howSpaceCanBeFound": "Paano mahanap ang kursong ito",
     "private": "Pribado",
-    "cannotBeFoundInSearch": "Hindi mahanap sa paghahanap",
     "public": "Pampubliko",
-    "visibleToCommunity": "Makikita sa mas malawak na komunidad ng Pangea Chat sa pamamagitan ng \"Hanapin ang isang kurso\"",
-    "howSpaceCanBeJoined": "Paano maisasali ang kursong ito",
-    "canBeFoundVia": "Maaaring mahanap sa pamamagitan ng:",
-    "canBeFoundViaInvitation": "• imbitasyon",
-    "canBeFoundViaCodeOrLink": "• code o link",
-    "canBeFoundViaKnock": "• kahilingan na sumali at pag-apruba ng admin",
     "sendActivities": "Magpadala ng mga aktibidad",
     "directMessage": "Direktang Mensahe",
     "newDirectMessage": "Bagong direktang mensahe",
@@ -1989,7 +1971,6 @@
     "inviteDesc": "Sa pamamagitan ng username, code, o link",
     "editCourseDesc": "Dito maaari mong i-edit ang pamagat ng kurso, paglalarawan, atbp.",
     "permissionsDesc": "Itakda ang mga pahintulot tulad ng kung sino ang maaaring mag-imbita ng mga user, magpadala ng mga mensahe, lumikha ng mga usapan, atbp.",
-    "accessDesc": "Maaari mong gawing bukas ang iyong kurso sa buong mundo! O, gawing pribado at ligtas ang iyong kurso.",
     "deleteDesc": "Tanging mga admin lamang ang maaaring magtanggal ng kurso. Ito ay isang mapanirang aksyon na nag-aalis ng lahat ng mga user at nagtatanggal ng lahat ng napiling usapan sa loob ng kurso. Mag-ingat sa pagproseso.",
     "whatNow": "Ano na ngayon?",
     "chooseNextActivity": "Piliin ang iyong susunod na aktibidad!",
@@ -2062,7 +2043,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-02 11:48:50.363761",
+    "@@last_modified": "2026-12-18 13:28:46.940304",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -3686,10 +3667,6 @@
         "type": "String",
         "count": {}
     },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@knockRestricted": {
         "type": "String",
         "placeholders": {}
@@ -4233,14 +4210,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@waTooltip": {
         "type": "String",
         "placeholders": {}
@@ -4465,22 +4434,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -4498,14 +4451,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -6448,47 +6393,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6724,10 +6633,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8494,11 +8399,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Sa default, ang mga kurso ay pampublikong searchable at nangangailangan ng pag-apruba ng admin upang sumali. Maaari mong i-edit ang mga setting na ito anumang oras.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Anong wika ang iyong pinag-aaralan?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9378,11 +9278,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Payagan ang iba na maghanap para sa iyong kurso",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Huwag palampasin ang anumang chat!",
     "enableNotificationsDesc": "Payagan ang mga notification para sa Pangea Chat at manatiling konektado sa iyong mga kaibigan sa wika!",
     "enableNotifications": "Payagan ang mga notification",
@@ -9475,7 +9370,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Pumili ng mga salita upang matuto pa tungkol sa mga ito",
     "requireAnalyticsAccessTitle": "Kailangan ng access sa analytics upang sumali",
-    "requireAnalyticsAccessDesc": "Dapat bigyan ng access ng mga kalahok ang kanilang learning analytics upang makasali sa kursong ito",
     "analyticsAccessNoticeTitle": "Kinakailangan ang Access sa Analytics",
     "analyticsAccessNoticeDesc": "Sa pagsali sa kursong ito, sumasang-ayon kang bigyan ng access ang mga admin sa iyong learning analytics.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9483,10 +9377,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9719,28 +9609,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Mga kasangkapan sa pagbigkas",
-    "audioTranscription": "AI na transkripsyon ng audio",
-    "visualLearnerSupport": "Suporta para sa mga visual na mag-aaral",
-    "instantWritingTranslation": "Agad na pagsasalin ng pagsusulat",
     "personalizedPracticeExercises": "Naka-personalize na mga ehersisyo sa pagsasanay",
     "vocabularyFlashcards": "Mga flashcard ng bokabularyo",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10341,8 +10211,8 @@
     "rateActivityThanks": "Salamat sa iyong feedback!",
     "activityRatingMeterLabel": "{percent}% positibo ({count, plural, =1{1 rating} other{{count} ratings}})",
     "newActivityBadge": "BAGO",
-    "exitVocabPracticeSession": "Hindi mase-save ang progreso ng iyong kasalukuyang sesyon sa pagsasanay ng bokabularyo.",
-    "exitGrammarPracticeSession": "Hindi mase-save ang progreso ng iyong kasalukuyang sesyon sa pagsasanay ng gramatika.",
+    "exitVocabPracticeSession": "Matatapos nito ang kasalukuyan mong pagsasanay sa bokabularyo. Mapapanatili mo ang XP na nakuha mo, ngunit mawawala ang anumang bonus sa pagtatapos.",
+    "exitGrammarPracticeSession": "Matatapos nito ang kasalukuyan mong pagsasanay sa grammar. Mapapanatili mo ang XP na nakuha mo, ngunit mawawala ang anumang bonus sa pagtatapos.",
     "activityFilterButtonsLabel": "Mga button ng filter para sa antas, manlalaro, at status",
     "mapFilterAllLevels": "Lahat ng antas",
     "mapFilterAllPlayers": "Lahat ng manlalaro",
@@ -10785,14 +10655,11 @@
     "readAloudHeardAll": "Narinig ang bawat salita!",
     "readAloudNotHeard": "{count, plural, =1{1 salita ang hindi narinig} other{{count} salita ang hindi narinig}}",
     "readAloudTriesLeft": "{count, plural, =1{1 subok na lang} other{{count} subok na lang}}",
-    "readAloudHeardTranscript": "Narinig: {transcript}",
     "readAloudTranscribeFailed": "Hindi ma-transcribe ang iyong recording. Tingnan ang iyong koneksyon at subukang muli.",
-    "readAloudMicUnavailable": "Walang available na mikropono, kaya ang salitang ito ay isang pagsasanay sa kahulugan sa halip.",
     "readAloudExample": "Halimbawa",
     "readAloudStartOver": "Magsimula muli",
     "readAloudStarting": "Inihahanda ang mikropono…",
     "readAloudListening": "Nakikinig…",
-    "readAloudTake": "Kumuha ng {number}",
     "videoWontPlayHere": "Hindi puwedeng i-play ang video na ito dito.",
     "watchOnYoutube": "Panoorin sa YouTube",
     "practiceStartWordCount": "{count, plural, =1{salita na isasanay} other{mga salita na isasanay}}",
@@ -10801,6 +10668,7 @@
     "analyticsSharedOnJoin": "Makikita na ng iyong mga guro sa {course} ang iyong pag-unlad sa pag-aaral.",
     "sharedAnalyticsTitle": "Naibahaging pag-unlad sa pag-aaral",
     "sharedAnalyticsDesc": "Makikita ng mga guro sa mga kursong ito ang iyong pag-unlad sa pag-aaral. Umalis sa isang kurso para ihinto ang pagbabahagi.",
+    "sharedAnalyticsDescNoLeave": "Makikita ng mga guro sa mga kursong ito ang iyong pag-unlad sa pag-aaral.",
     "sharedAnalyticsNone": "Hindi mo ibinabahagi ang iyong pag-unlad sa pag-aaral sa anumang kurso.",
     "sharedAnalyticsOthersTitle": "Iba pa na makakakita ng iyong progreso",
     "removeAnalyticsAccess": "Alisin ang access",
@@ -10862,8 +10730,151 @@
     "endActivityGoalsLeftTitle": "Tapusin ang aktibidad?",
     "endActivityGoalsLeftMessage": "Ang ilan sa iyong mga layunin ay hindi pa namarkahang tapos.",
     "endActivityFinishedAllGoals": "Natapos ko na ang lahat ng aking layunin",
-    "endActivityJustEnd": "Tapusin na lang",
+    "endActivityJustEnd": "Tapusin pa rin",
     "endActivityClaimFailed": "Hindi namin maipadala na natapos mo ang iyong mga layunin.",
     "emptyCoursePlan": "Wala pang aktibidad ang kursong ito",
-    "practiceChooseAType": "Pumili ng uri ng pagsasanay para magsimula"
+    "practiceChooseAType": "Pumili ng uri ng pagsasanay para magsimula",
+    "protectedUnavailable": "Hindi ito available sa ngayon, subukang muli mamaya.",
+    "protectedAskedToManage": "Hiniling ng iyong guro na pamahalaan ang iyong account sa {course}",
+    "protectedDeclineLeaves": "Kung tatanggihan mo, aalis ka sa {course}.",
+    "managedByCourse": "Pinamamahalaan ng {course}",
+    "graduatedTitle": "Nagtapos",
+    "sessionFinished": "Huli na! Tapos na ang aktibidad na ito.",
+    "scanQrCodeCameraDenied": "Hindi magamit ng Pangea Chat ang iyong camera. I-type na lang ang iyong code, o payagan ang access sa camera sa mga setting ng iyong telepono.",
+    "graduatedFromCourse": "Nagtapos ka sa {course}",
+    "graduatedYouKeep": "Mananatili sa iyo ang iyong antas, mga bituin, at bokabularyo. Mababasa mo pa rin ang mga chat ng kursong ito.",
+    "graduatedYouCanNow": "Maaari ka na ngayong sumali sa mga nakalistang kurso at baguhin ang sarili mong mga setting.",
+    "protectedInCourse": "Sa kursong ito",
+    "protectedOutsideCourse": "Labas sa kursong ito",
+    "protectedCourseChatsControl": "Mga chat at session ng kurso",
+    "protectedOtherCoursesControl": "Pagsali sa ibang kurso",
+    "graduatedNextCanDo": "Pumunta sa susunod mong {canDo}",
+    "seatInviteOtherEmailTitle": "Hindi ginagamit ang {email}?",
+    "seatInviteAppleApprovalNote": "Kung itatago mo ang iyong email sa Apple, kailangan itong aprubahan ng iyong guro.",
+    "seatInviteOtherEmailApprovalMessage": "Makakasali ka pa rin sa kurso, ngunit kailangan aprubahan ng iyong guro ang email address na ito.",
+    "seatInviteUseInvitedEmail": "Gamitin ang {email}",
+    "seatInviteContinueAnyway": "Magpatuloy pa rin",
+    "protectedRefusedMessagesOutside": "Naka-off ang mga mensahe sa labas ng kursong ito.",
+    "protectedRefusedCallsOutside": "Naka-off ang mga tawag sa labas ng kursong ito.",
+    "protectedRefusedCoursesOutside": "Naka-off ang pagsali sa ibang kurso.",
+    "protectedRefusedMessages": "Naka-off ang mga mensahe.",
+    "protectedRefusedCalls": "Naka-off ang mga tawag.",
+    "protectedRefusedCourseChats": "Naka-off ang mga chat at session ng kurso.",
+    "courseChatsTurnedOff": "Naka-off ang mga chat ng kurso. Naka-lock ang mga ito hanggang sa i-on ulit o makapagtapos ka.",
+    "protectedRefusedTheirMessages": "Naka-off ang mga mensahe para sa taong ito.",
+    "protectedRefusedTheirCalls": "Naka-off ang mga tawag para sa taong ito.",
+    "protectedRefusedTheirCourseChats": "Naka-off ang mga chat at session ng kurso para sa taong ito.",
+    "protectedRefusedTheirCourses": "Naka-off ang pagsali sa ibang kurso para sa taong ito.",
+    "callTranscriptReasonNotCarrier": "Na-record ang tawag ni {name} sa isa pa nilang device, hindi sa isang ito, kaya walang transcript na nakuha mula sa device na ito.",
+    "callTranscriptReasonTapFailed": "Hindi na-record ng device ni {name} ang sarili nitong audio sa tawag na ito, kaya walang na-transcribe sa sinabi nila.",
+    "callTranscriptReasonTapFailedPartial": "Huminto ang device ni {name} sa pag-record ng sarili nitong audio sa kalagitnaan ng tawag, kaya nawawala ang natitira sa sinabi nila.",
+    "callTranscriptReasonRecoveredPartial": "Nagsara ang app sa device ni {name} habang tumatawag. Ang na-save lang bago ito nagsara ang narito.",
+    "playLevelTitle": "Paano mo gustong maglaro?",
+    "playLevelEasy": "Madali",
+    "playLevelMedium": "Katamtaman",
+    "playLevelHard": "Mahirap",
+    "activityCallFull": "Puno na ang aktibidad na ito, kaya hindi natuloy ang tawag.",
+    "activityCallJoinFailed": "Hindi mabuksan ang aktibidad para sa tawag na ito, kaya hindi natuloy ang tawag.",
+    "activityCallIncoming": "Aktibidad: {title}",
+    "activityCallRecordingNotice": "Ang tawag na ito ay na-transcribe at na-save sa aktibidad. Lahat ng nasa aktibidad, kasama ang mga guro, ay maaaring basahin at pakinggan ito.",
+    "activityCallSaving": "Sinisave ang iyong tawag at tinitingnan ang iyong mga layunin",
+    "activityCallStillSaving": "Sinisave pa rin ang iyong tawag. Maaari kang umalis; matatapos ito nang kusa.",
+    "activityCallPartner": "Tawag",
+    "activityCallAgain": "Tumawag muli",
+    "activityCallAFriend": "Tumawag sa isang kaibigan",
+    "activityCallImDone": "Tapos na ako",
+    "activityCallPangeaBot": "Tumawag sa Pangea Bot",
+    "botCallSayHello": "Batiin para magsimula",
+    "botCallShowCaptions": "Mga Caption",
+    "botCallHideCaptions": "Itago ang mga caption",
+    "botCallRepeat": "Sabihin ulit iyan",
+    "botCallRepeatTooltip": "Uulitin ng Pangea Bot ang huling linya nito, nang mas mabagal",
+    "botCallHint": "Pahiwatig",
+    "botCallHintTooltip": "Magpakita ng pangungusap na maaari mong sabihin sa susunod",
+    "botCallHintHeading": "Maaari mong sabihin",
+    "activityCallCoursemates": "Mga kaklase",
+    "callTimeLeft": "{time} natitira",
+    "botCallDailyCap": "Naubos mo na ang 3 bot call ngayong araw. Subukan ulit bukas, o tawagan ang isang kaibigan.",
+    "botCallNotThisActivity": "Hindi maaaring laruin ang aktibidad na ito gamit ang bot.",
+    "botCallUnavailable": "Hindi makatanggap ng tawag ang bot sa ngayon. Subukan ulit sa lalong madaling panahon.",
+    "activityCallNotScoredTitle": "Hindi isko-skoran ang iyong pagsasalita",
+    "activityCallNotScoredMessage": "Kailangan ng Pro para ma-iskoran ang sinasabi mo sa isang tawag. Maaari ka pa ring tumawag at maglaro.",
+    "activityCallAnyway": "Tumawag pa rin",
+    "activityCallNotReachable": "Hindi pa sila matatawagan. Subukan ulit kapag binuksan na nila ang app.",
+    "activityCallNoFriends": "Wala pang contact na matatawagan. Magsimula muna ng pag-uusap sa isang tao.",
+    "playLevelEasyDescription": "Mga text at voice message na may tulong sa pagsasalin, grammar, at salita.",
+    "playLevelMediumDescription": "Mga text at voice message na may tulong lang sa salita.",
+    "playLevelHardDescription": "Realtime na voice call.",
+    "tutorialSequenceTitlePlayLevels": "Pagpili ng level",
+    "tutorialPlayLevels": "Makakuha ng mas maraming XP sa mas matataas na antas ng kahirapan.",
+    "proFeatureListening": "Pagsasanay sa pakikinig at gabay sa pagbigkas",
+    "proFeatureSpeaking": "Tunay na pagsasanay sa pagsasalita",
+    "proFeatureVoiceCalls": "Mga tawag gamit ang AI sa real-time",
+    "proFeatureTranslationGrammar": "Interactive na pagsasalin at tulong sa grammar",
+    "leaveThisActivity": "Umalis sa aktibidad na ito?",
+    "subscriptionFreeUntilNoCard": "Libre hanggang {date}. Walang card na nakarehistro, kaya magtatapos ang iyong plano sa petsang iyon.",
+    "subscriptionNoCardEndsOn": "Walang card na nakarehistro, kaya magtatapos ang iyong plano sa {date}.",
+    "subscriptionFullPriceFrom": "Buong presyo ({price}) mula {date}",
+    "subscriptionFullPriceFromDate": "Buong presyo mula {date}",
+    "addACard": "Magdagdag ng card",
+    "fullPriceStruck": "Buong presyo {price}",
+    "goals": "Mga Layunin",
+    "activityQuestions": "Mga Tanong",
+    "goalXpEach": "+{xp} XP bawat isa",
+    "jumpToActivityMedia": "Tumalon sa larawan o video",
+    "allGoalsCompletedHint": "Kumpleto na ang lahat ng layunin. Mag-click dito kapag tapos ka nang makipag-chat.",
+    "allGoalsCompletedHintTouch": "Kumpleto na ang lahat ng layunin. I-tap dito kapag tapos ka nang makipag-chat.",
+    "allQuestionsAnsweredHint": "Nasagot na ang lahat ng tanong. Mag-click dito kapag tapos ka nang makipag-chat.",
+    "allQuestionsAnsweredHintTouch": "Nasagot na ang lahat ng tanong. I-tap dito kapag tapos ka nang makipag-chat.",
+    "protectedRefusedMediaOutside": "Naka-off ang mga larawan at video sa labas ng kursong ito.",
+    "protectedRefusedMedia": "Naka-off ang mga larawan at video.",
+    "coursePlanNotChanged": "Hindi nabago ang plano ng kurso. Suriin ang iyong koneksyon at subukang muli.",
+    "courseCanDoListNotSaved": "Nagawa ang iyong kurso, ngunit hindi na-save ang listahan ng {canDo} nito. Suriin ang iyong koneksyon at subukang muli.",
+    "coursePlanSavedCanDoListNotSaved": "Na-save ang plano ng kurso, ngunit hindi ang listahan ng {canDo} nito. Suriin ang iyong koneksyon at subukang muli.",
+    "protectedRefusedSetBy": "{refusal} Itinakda ni {teacher}.",
+    "whoCanJoin": "Sino ang puwedeng sumali?",
+    "approvalRequired": "Kailangan ng pag-apruba",
+    "courseAccessCodeNote": "Ang mga estudyanteng may course code mo o imbitasyon ay puwedeng sumali kaagad, anuman ang piliin mo.",
+    "requireAnalyticsAccessSummary": "Ibinabahagi sa iyo ng mga mag-aaral ang kanilang pag-unlad sa pag-aaral kapag sumali sila.",
+    "courseAccessProtected": "Protektado",
+    "courseKindPublicDesc": "Para sa mga pandaigdigang komunidad ng pag-aaral.\nNakalista sa paghahanap ng kurso. Kahit sino ay pwedeng sumali.",
+    "courseKindApprovalRequiredDesc": "Para sa mga online na paaralan na may pinaghihigpitang pagpapatala.\nNakalista sa paghahanap ng kurso. Ikaw ang mag-aapruba kung sino ang sasali.",
+    "courseKindPrivateDesc": "Para sa mga institusyon na walang bukas na pagpapatala.\nHindi nakalista sa paghahanap ng kurso. Ikaw ang kumokontrol kung sino ang sasali.",
+    "courseKindProtectedDesc": "Para sa mga institusyon na may mga menor de edad.\nHindi nakalista sa paghahanap ng kurso. Ikaw ang kumokontrol kung sino ang sasali. Ang mga student account ay pinamamahalaan ng kursong ito.",
+    "courseKindProtectedHow": "Tanging isang beripikadong tagapagturo ang makakagawa ng kursong Protected, mula sa educator dashboard.",
+    "courseKindProtectedLocked": "Ang kursong ito ay Protected. Ang uri nito ay maaari lamang baguhin mula sa educator dashboard.",
+    "signedInAs": "Naka-sign in bilang {account}",
+    "notYou": "Hindi ikaw?",
+    "userRole": "Tungkulin",
+    "showEmojis": "Ipakita ang mga emoji",
+    "showTranscriptions": "Ipakita ang mga transkripsyon",
+    "readAloudMicUnavailableTitle": "Walang available na mikropono",
+    "readAloudMicUnavailableBody": "Kailangan ng mikropono para sa pagsasanay sa pagsasalita. Para sa natitirang bahagi ng sesyon na ito, ang mga salitang babasahin mo nang malakas ay magiging mga pagsasanay sa kahulugan sa halip.",
+    "practiceSkillPausedToday": "Pinraktis mo ang mga salitang ito sa ganitong paraan ngayon. Subukan ulit bukas.",
+    "practiceSkillNeedsConnection": "Kailangan ng koneksyon sa internet.",
+    "practiceSkillMeaningOnly": "Ang pagsasanay na ito ay sumasaklaw lamang sa mga kahulugan.",
+    "playLevelEasyTileLine": "Buong tulong",
+    "playLevelMediumTileLine": "Tulong sa salita",
+    "playLevelHardTileLine": "Tawag sa boses",
+    "moderationRefusedName": "Hindi pinapayagan ng awtomatikong filter ang pangalang ito. Mangyaring pumili ng ibang pangalan. Kung sa tingin mo ay mali ito, sabihin sa iyong guro.",
+    "moderationRefusedUsername": "Hindi pinapayagan ng awtomatikong filter ang username na ito. Mangyaring pumili ng ibang username. Kung sa tingin mo ay mali ito, sabihin sa iyong guro.",
+    "accountPausedSendRetry": "Hindi maipadala. Subukang muli maya-maya.",
+    "translationOffInMedium": "Naka-off ang pagsasalin sa {level}.",
+    "writingHelpOffInMedium": "Naka-off ang tulong sa pagsusulat sa {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Ang code na ito ay nagbibigay sa iyo ng 1 buwan ng Pro nang libre.} other{Ang code na ito ay nagbibay sa iyo ng {months} buwan ng Pro nang libre.}}",
+    "claimFreePro": "I-claim ang libreng Pro",
+    "claimFreeProOnWeb": "I-claim sa web",
+    "freeProClaimed": "Mayroon kang Pro hanggang {date}.",
+    "alreadyHaveProUntil": "Mayroon ka nang Pro hanggang {date}. Hindi pa nagagamit ang code na ito, kaya maaari mo itong ipasa.",
+    "alreadyHavePro": "Mayroon ka nang Pro. Hindi pa nagagamit ang code na ito, kaya maaari mo itong ipasa.",
+    "practiceGrammarName": "Pangalan ng grammar",
+    "practiceCorrectionReview": "Pagsusuri ng pagwawasto",
+    "practiceGrammarTypeNothingNow": "Wala kang pwedeng i-practice sa ngayon. Magpatuloy sa pakikipag-chat, o subukan ulit bukas.",
+    "grammarPractice": "Pagsasanay sa grammar",
+    "vocabPractice": "Pagsasanay sa bokabularyo",
+    "courseInviteEmailHint": "Gamitin ang {email} para mahanap ka ng iyong kurso.",
+    "courseInviteOtherEmailMessage": "Makakasali ka pa rin sa kurso.",
+    "accountPausedByCourse": "Sinuspinde ng {course} ang iyong account. Para magtanong tungkol dito, makipag-ugnayan sa mga admin ng kurso.",
+    "accountPausedByYourCourse": "Sinuspinde ng iyong kurso ang iyong account. Para magtanong tungkol dito, makipag-ugnayan sa mga admin ng iyong kurso.",
+    "accountPausedByPangea": "Sinuspinde ng Pangea ang iyong account. Para magtanong tungkol dito, makipag-ugnayan sa suporta ng Pangea."
 }

@@ -7,8 +7,18 @@ class SettingsTokenParam extends TokenParam {
   static const String discountPage = 'subscription/discount';
   static const String _selectedPage = 'subscription/selected';
 
+  /// The read-only Managed by page, pushed from Security so back returns to
+  /// it; the managing course's room id rides this token's field (managed-accounts.instructions.md).
+  static const String managedPage = 'security/managed';
+
+  /// What the Managed by page was called before it moved under Security.
+  static const String _legacyManagedPage = 'managed';
+
   final String subpage;
   final String? planId;
+
+  /// The managing course's room id on [managedPage].
+  final String? roomId;
 
   /// The promo code a gift link carried into [discountPage]. Never part of
   /// the screen name — see `SettingsPagePanelToken.screenName`.
@@ -17,6 +27,7 @@ class SettingsTokenParam extends TokenParam {
     required this.subpage,
     this.planId,
     this.promoCode,
+    this.roomId,
   });
 
   @override
@@ -33,6 +44,7 @@ class SettingsTokenParam extends TokenParam {
   String? get _field => switch (subpage) {
     _selectedPage => planId,
     discountPage => promoCode,
+    managedPage => roomId,
     _ => null,
   };
 
@@ -44,14 +56,21 @@ class SettingsTokenParam extends TokenParam {
   }
 
   factory SettingsTokenParam.parse(String param) {
-    for (final page in const [_selectedPage, discountPage]) {
-      if (!param.startsWith(page)) continue;
-      final chunks = TokenFields.split(param);
+    final chunks = TokenFields.split(param);
+    for (final page in const [_selectedPage, discountPage, managedPage]) {
+      // The page name is the whole first chunk: `managed-foo` is not `managed`.
+      // The page shipped as `managed` before it moved under Security, so old
+      // links and history entries still open it.
+      if (chunks.first != page &&
+          !(page == managedPage && chunks.first == _legacyManagedPage)) {
+        continue;
+      }
       final field = chunks.length < 2 ? null : TokenFields.decode(chunks[1]);
       return SettingsTokenParam(
         subpage: page,
         planId: page == _selectedPage ? field : null,
         promoCode: page == discountPage ? field : null,
+        roomId: page == managedPage ? field : null,
       );
     }
     return SettingsTokenParam(subpage: param);
@@ -59,8 +78,10 @@ class SettingsTokenParam extends TokenParam {
 
   @override
   bool operator ==(Object other) =>
-      other is SettingsTokenParam && other.subpage == subpage;
+      other is SettingsTokenParam &&
+      other.subpage == subpage &&
+      other.roomId == roomId;
 
   @override
-  int get hashCode => Object.hashAll([subpage]);
+  int get hashCode => Object.hashAll([subpage, roomId]);
 }

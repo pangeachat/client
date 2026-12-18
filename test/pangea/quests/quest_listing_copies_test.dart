@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
 
+import 'package:async/async.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
@@ -10,7 +12,11 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
+import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/routes/world/map_context.dart';
+import 'package:fluffychat/routes/world/world_map_pins_manager.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../fake_pangea_controller.dart';
@@ -79,11 +85,13 @@ void main() {
     Map<String, dynamic> body,
     List<Uri> listingRequests,
     Future<T> Function() run, {
+    List<http.Request>? sent,
     Map<String, dynamic> Function(Uri request)? bodyFor,
   }) => http.runWithClient(run, () {
     return MockClient((request) async {
       if (request.url.path.endsWith('/quests/q1/activities')) {
         listingRequests.add(request.url);
+        sent?.add(request);
         return http.Response(
           jsonEncode(bodyFor?.call(request.url) ?? body),
           200,
@@ -124,6 +132,254 @@ void main() {
       planEntry('p1', refs: ['lo-added']),
     ],
   };
+
+  group('a course the learner has not joined (#9848)', () {
+    CourseListRules listOf(List<String> ids) => CourseListRules(
+      missions: CourseMissionsEvent.tryParse({
+        'version': 1,
+        'revision': 1,
+        'missions': [
+          {'lo_id': 'lo1', 'activity_ids': ids},
+        ],
+      }),
+    );
+
+    /// The server's rule for a non-member: the quest's own choice (`a1`), plus
+    /// every activity the request names.
+    Future<List<String>> shown(
+      CourseListRules rules,
+      List<http.Request> sent, {
+      String? courseRoomId,
+    }) => serving(
+      const {},
+      [],
+      sent: sent,
+      bodyFor: (_) {
+        final body = sent.last.body;
+        final asked = body.isEmpty
+            ? const <String>[]
+            : (jsonDecode(body)['activity_ids'] as List).cast<String>();
+        return {
+          'missions': [
+            {'lo_id': 'lo1', 'objective': 'Can order.'},
+          ],
+          'activities': [
+            for (final id in {'a1', ...asked}) planEntry(id, refs: ['lo1']),
+          ],
+        };
+      },
+      () async {
+        final outline = (await QuestRepo.outline(
+          'q1',
+          courseRoomId: courseRoomId,
+          copyRevision: rules.revision,
+          activityIds: rules.activityIds,
+        )).result!.forRules(rules);
+        return [for (final a in outline.groups.single.activities) a.activityId];
+      },
+    );
+
+    test('its preview shows every activity its list names', () async {
+      final sent = <http.Request>[];
+      expect(await shown(listOf(['x1', 'a1', 'x2']), sent), ['x1', 'a1', 'x2']);
+      expect(sent.single.method, 'POST');
+    });
+
+    test('so do its pins, when it has no list', () async {
+      const pins = CourseListRules(
+        pins: {
+          'lo1': ['x1'],
+        },
+      );
+      expect(await shown(pins, []), ['x1']);
+    });
+
+    test('two courses on one quest never share an answer', () async {
+      final sent = <http.Request>[];
+      expect(await shown(listOf(['x1']), sent), ['x1']);
+      expect(await shown(listOf(['x2']), sent), ['x2']);
+      expect(sent, hasLength(2));
+    });
+
+    test(
+      'a joined course and a plan with no course keep the plain read',
+      () async {
+        final sent = <http.Request>[];
+        await shown(listOf(['a1']), sent, courseRoomId: '!c:x');
+        await shown(CourseListRules.none, sent);
+        expect(sent.map((r) => r.method), ['GET', 'GET']);
+      },
+    );
+
+    test('its preview asks for and shows the Can-Dos its list added', () async {
+      final rules = CourseListRules(
+        missions: CourseMissionsEvent.tryParse({
+          'version': 1,
+          'revision': 1,
+          'missions': [
+            {
+              'lo_id': 'lo1',
+              'activity_ids': ['a1'],
+            },
+            {
+              'lo_id': 'lo-added',
+              'activity_ids': ['p1'],
+            },
+          ],
+        }),
+      );
+      final sent = <http.Request>[];
+      final outline = await serving(listing(), [], sent: sent, () async {
+        return (await QuestRepo.outline(
+          'q1',
+          courseLoIds: rules.missions!.allLoIds,
+          copyRevision: rules.revision,
+          activityIds: rules.activityIds,
+        )).result!;
+      });
+      final body = jsonDecode(sent.single.body) as Map<String, dynamic>;
+      expect(body['extra_lo_ids'], ['lo-added']);
+      expect(
+        sent.single.url.queryParametersAll.containsKey('course_room_id'),
+        isFalse,
+      );
+      final shown = outline.forRules(rules);
+      expect(
+        {
+          for (final g in shown.groups)
+            g.objective.id: g.activities.map((a) => a.activityId).toList(),
+        },
+        {
+          'lo1': ['a1'],
+          'lo-added': ['p1'],
+        },
+      );
+    });
+
+    test(
+      'with no activities to name, it still asks for the added Can-Dos',
+      () async {
+        final requests = <Uri>[];
+        await serving(listing(), requests, () async {
+          await QuestRepo.outline('q1', courseLoIds: {'lo1', 'lo-added'});
+        });
+        expect(requests.single.queryParametersAll['extra_lo_ids'], [
+          'lo-added',
+        ]);
+        expect(
+          requests.single.queryParametersAll.containsKey(
+            'include_activity_copies',
+          ),
+          isFalse,
+        );
+      },
+    );
+
+    test(
+      'two courses with different added Can-Dos never share an answer',
+      () async {
+        final sent = <http.Request>[];
+        await serving(listing(), [], sent: sent, () async {
+          await QuestRepo.outline(
+            'q1',
+            courseLoIds: {'lo1', 'lo-added'},
+            activityIds: {'a1'},
+          );
+          await QuestRepo.outline(
+            'q1',
+            courseLoIds: {'lo1', 'lo-other'},
+            activityIds: {'a1'},
+          );
+        });
+        expect(
+          [for (final r in sent) jsonDecode(r.body)['extra_lo_ids']],
+          [
+            ['lo-added'],
+            ['lo-other'],
+          ],
+        );
+      },
+    );
+  });
+
+  group("a course's map", () {
+    final placed = listing();
+    for (final entry in placed['activities'] as List) {
+      entry['plan']['coordinates'] = [2.35, 48.85];
+    }
+    test('shares the course page\'s one read of the listing', () async {
+      final requests = <Uri>[];
+      final manager = WorldMapPinsManager();
+      await serving(placed, requests, () async {
+        await Future.wait([
+          QuestRepo.outline('q1', courseRoomId: '!r'),
+          manager.loadCourseScopedPins('q1', courseRoomId: '!r'),
+        ]);
+      });
+      expect(requests, hasLength(1));
+      expect(manager.focusPoints, isNotEmpty);
+    });
+
+    test('opened twice shows the course opened last, whichever is read '
+        'first', () async {
+      final reads = <String, Completer<Result<QuestOutline>>>{};
+      QuestRepo.debugBuildOutline = (id, {courseRoomId}) =>
+          (reads[courseRoomId!] = Completer()).future;
+      addTearDown(() => QuestRepo.debugBuildOutline = null);
+      const empty = QuestOutline(
+        quest: QuestPlan(
+          id: 'q1',
+          name: '',
+          description: '',
+          targetLanguage: 'es',
+          sequence: [],
+        ),
+        groups: [],
+      );
+      final manager = WorldMapPinsManager();
+
+      final first = manager.loadCourseScopedPins('q1', courseRoomId: '!a');
+      final last = manager.loadCourseScopedPins('q1', courseRoomId: '!b');
+      reads['!b']!.complete(Result.value(empty));
+      expect(await last, isTrue);
+      reads['!a']!.complete(Result.value(empty));
+      expect(await first, isFalse);
+    });
+
+    test('ranks from the course page\'s one read too', () async {
+      final requests = <Uri>[];
+      final manager = WorldMapPinsManager();
+      await serving(placed, requests, () async {
+        await Future.wait([
+          manager.ensureScopedCourseOutline(
+            const CourseMapContext('q1'),
+            courseRoomId: '!r',
+          ),
+          manager.loadCourseScopedPins('q1', courseRoomId: '!r'),
+        ]);
+      });
+      expect(requests, hasLength(1));
+    });
+
+    test('keeps its pins while the server has asked us to wait', () async {
+      addTearDown(QuestRepo.activityReadPause.reset);
+      final requests = <Uri>[];
+      final manager = WorldMapPinsManager();
+      await serving(placed, requests, () async {
+        await manager.loadCourseScopedPins('q1', courseRoomId: '!r');
+        final shown = manager.focusPoints;
+        expect(shown, isNotEmpty);
+
+        // Every course waits, not only the one that got the 429.
+        QuestRepo.activityReadPause.recordFailure(
+          PangeaHttpException(statusCode: 429, method: 'GET', path: '/choreo'),
+        );
+        await manager.loadCourseScopedPins('q1', courseRoomId: '!other');
+        expect(manager.focusPoints, shown);
+        expect(requests, hasLength(1));
+      });
+    });
+  });
 
   group('extraLoIdsFor', () {
     test('keeps only Can-Dos the quest does not carry, in a stable order', () {
@@ -204,7 +460,7 @@ void main() {
     );
   });
 
-  test('a read outside a course asks for neither', () async {
+  test('a read outside a course with no record asks for neither', () async {
     final requests = <Uri>[];
     await serving(listing(), requests, () async {
       await QuestRepo.outline('q1');
@@ -287,6 +543,22 @@ void main() {
     expect(shown.quest.learningObjectiveIds, ['lo1', 'lo-added']);
     // The original is hidden but its stars still reach the copy.
     expect(shown.credit.canonicalOf('a1'), 'c1');
+  });
+
+  test('a read that waited asks in the language it is kept under', () async {
+    final requests = <Uri>[];
+    await serving(listing(), requests, () async {
+      final reads = [
+        for (var i = 0; i <= QuestRepo.maxOutlineReads; i++)
+          QuestRepo.outline('q1', courseRoomId: '!r$i'),
+      ];
+      QuestRepo.debugDisplayL1 = 'es';
+      await Future.wait(reads);
+    });
+    expect(
+      {for (final request in requests) request.queryParameters['l1']},
+      {'en'},
+    );
   });
 
   test('a new record revision misses the cached listing', () async {

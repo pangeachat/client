@@ -199,14 +199,14 @@ void main() {
     expect(find.text('Invite'), findsOneWidget);
   });
 
-  testWidgets('no card shows stats or a ring', (tester) async {
+  testWidgets('no card shows stats', (tester) async {
     await pumpPage(tester, courseRoom(members: 5), width: 400);
 
     final cards = tester.widgetList<ParticipantCard>(
       find.byType(ParticipantCard),
     );
     expect(cards, hasLength(5));
-    expect(cards.every((c) => !c.showStats && c.gradient == null), isTrue);
+    expect(cards.every((c) => !c.showStats), isTrue);
     expect(find.byType(CourseMemberStats), findsNothing);
   });
 }

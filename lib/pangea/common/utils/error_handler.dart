@@ -10,12 +10,13 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/authentication/email_link_not_clicked.dart';
 import 'package:fluffychat/features/connection_status/device_offline_exception.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
-import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 import 'package:fluffychat/pangea/common/utils/repeated_error_counter.dart';
+import 'package:fluffychat/pangea/common/utils/self_describing_error.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 
 class ErrorHandler {
@@ -29,12 +30,12 @@ class ErrorHandler {
     // Every capture below no-ops without init.
     final sentryEnvironment = Environment.sentryEnvironment;
     if (sentryEnvironment != null) {
-      await SentryFlutter.init((options) {
-        options.dsn = Environment.sentryDsn;
-        options.tracesSampleRate = 0.02;
-        options.environment = sentryEnvironment;
+      await startSentry(() async {
+        await SentryFlutter.init(
+          (options) => configureSentry(options, sentryEnvironment),
+        );
+        await applyBuildTags();
       });
-      await applyBuildTags();
     }
 
     // Error handling. Both global sinks route through [logError] rather than
@@ -49,6 +50,53 @@ class ErrorHandler {
     };
   }
 
+  /// Completes when Sentry has started; null when it is not starting.
+  static Future<void>? _sentryStarting;
+
+  /// Runs [start], during which [logError] holds its reports. Sentry drops a
+  /// report made before it is ready, and on web that takes as long as
+  /// downloading its script. The language list loads meanwhile, so its quick
+  /// failures were never reported (#10125).
+  ///
+  /// Returns after [maxWait] even if [start] has not finished, so that the app
+  /// opens when the script's host never answers (#10129). Reports stay held
+  /// until [start] does finish.
+  @visibleForTesting
+  static Future<void> startSentry(
+    Future<void> Function() start, {
+    Duration maxWait = const Duration(seconds: 3),
+  }) {
+    final started = Completer<void>();
+    _sentryStarting = started.future;
+    Future<void> run() async {
+      try {
+        await start();
+      } finally {
+        _sentryStarting = null;
+        started.complete();
+      }
+    }
+
+    // silent-ok: Sentry itself is what is missing, so nothing can report it.
+    return run().timeout(maxWait, onTimeout: () {});
+  }
+
+  /// The options [initialize] starts Sentry with. Split out so a test can
+  /// start the real SDK on them.
+  @visibleForTesting
+  static void configureSentry(
+    SentryFlutterOptions options,
+    String environment,
+  ) {
+    options.dsn = Environment.sentryDsn;
+    options.tracesSampleRate = 0.02;
+    options.environment = environment;
+    // To list the app's packages, the SDK reads every licence before it sends
+    // the first error. If the NOTICES asset fails to load, that read never
+    // ends and the error is lost (#10116). The list carries no versions.
+    options.reportPackages = false;
+  }
+
   /// Runs the app's startup, [body], so that an error no caller handled
   /// reaches [onUncaughtError] on web too.
   ///
@@ -60,6 +108,9 @@ class ErrorHandler {
   /// landed in one catch-all issue (CLIENT-B01, #9190). A guarded zone keeps
   /// those errors in Dart. Off web [body] runs as is: [PlatformDispatcher]
   /// already covers it there.
+  ///
+  /// Errors raised outside Dart, such as from browser extensions or injected
+  /// scripts, still arrive through Sentry's browser handler.
   ///
   /// [body] must initialize the binding and call `runApp` itself — Flutter
   /// requires the two to share a zone.
@@ -160,14 +211,16 @@ class ErrorHandler {
     // run during logout land here, and nothing in code can fix that (#9738).
     if (e is NotLoggedInException) return false;
     // silent-ok: sign-out deleted the analytics store under a read that was
-    // still running, the same race as above (#9802). A store closed by
-    // anything else is still reported.
-    if (e is AnalyticsDatabaseClosedException && e.closedBySignOut) {
+    // still running, the same race as above (#9802), or a reload closed the
+    // store it replaced under one (#10085). A store closed by anything else
+    // is still reported.
+    if (e is AnalyticsDatabaseClosedException &&
+        (e.closedBySignOut || e.closedByReload)) {
       return false;
     }
     // A request timeout while the app is not resumed describes the device's
     // sleep, not the network: the OS suspends the socket and every pending
-    // timer fires together on wake (severity table, Timeout row; #9132).
+    // timer fires together on wake (repos-and-error-handling § Severity policy; #9132).
     if (e is TimeoutException && _appNotResumed) return false;
     // silent-ok: a read declined because the device is offline. The banner
     // already says so, and an offline device reports nothing
@@ -176,6 +229,11 @@ class ErrorHandler {
     // silent-ok: the learner confirmed an emailed link before clicking it.
     // The dialog tells them to click it; nothing in code can fix it.
     if (e is MatrixException && e.isEmailLinkNotYetClicked) return false;
+    // silent-ok: a Protected course's control refusing an action is the
+    // product working, and the app already tells the learner why
+    // (CLIENT-F8E). `unavailable` (the server unable to read the controls)
+    // and any control this client does not know are still reported.
+    if (ProtectedRefusal.fromError(e)?.isDecision == true) return false;
     return true;
   }
 
@@ -186,6 +244,10 @@ class ErrorHandler {
 
   /// Keys already reported this session via [logErrorOnce].
   static final Set<String> _reportedOnceKeys = {};
+
+  /// The [SelfDescribingError]s already reported, so a failure that reaches
+  /// two handlers is still one event.
+  static final Expando<bool> _reportedErrors = Expando();
 
   /// The grouping key and session cap key for the expired-token condition.
   static const List<String> _expiredTokenFingerprint = [
@@ -313,6 +375,9 @@ class ErrorHandler {
   /// per status + endpoint. Sentry groups by stack trace otherwise, and these
   /// all share one frame in [Requests], so every HTTP failure in the app
   /// collapsed into a single catch-all issue (#8469).
+  ///
+  /// A [SelfDescribingError] adds its own data to the report, and is reported
+  /// once however many handlers pass it here.
   static Future<void> logError({
     required Object e,
     StackTrace? s,
@@ -321,6 +386,11 @@ class ErrorHandler {
     Map<String, String>? tags,
   }) async {
     if (!shouldReport(e)) return;
+
+    if (e is SelfDescribingError) {
+      if (_reportedErrors[e] ?? false) return;
+      _reportedErrors[e] = true;
+    }
 
     // One condition is one report regardless of which call surfaced it. An
     // expired token or a connection that never reaches a server fails every
@@ -336,10 +406,37 @@ class ErrorHandler {
     if (collapsed != null && !_reportedOnceKeys.add(collapsed.last)) return;
 
     debugPrint("error message: $e");
+    final stackTrace = s ?? StackTrace.current;
 
-    // An undecodable response describes itself: its status and lengths are
-    // the report, and no call site has them to pass.
-    final reported = e is UndecodableResponseException
+    void send() => _send(
+      e,
+      stackTrace: stackTrace,
+      data: data,
+      level: level,
+      collapsed: collapsed,
+      tags: tags,
+    );
+    // Not awaited: the app may be in use while Sentry is still starting, and
+    // a caller that awaits its report must not be held up with it.
+    final starting = _sentryStarting;
+    if (starting == null) {
+      send();
+    } else {
+      unawaited(starting.then((_) => send()));
+    }
+  }
+
+  static void _send(
+    Object e, {
+    required StackTrace stackTrace,
+    required Map<String, dynamic> data,
+    required SentryLevel? level,
+    required List<String>? collapsed,
+    required Map<String, String>? tags,
+  }) {
+    // A self-describing error carries data that no call site has to pass,
+    // such as an undecodable response's status and lengths.
+    final reported = e is SelfDescribingError
         ? {...data, ...e.reportData}
         : data;
     Sentry.addBreadcrumb(Breadcrumb(data: reported));
@@ -347,10 +444,11 @@ class ErrorHandler {
 
     Sentry.captureException(
       e,
-      stackTrace: s ?? StackTrace.current,
+      stackTrace: stackTrace,
       withScope: (scope) {
         scope.level =
             level ??
+            (e is SelfDescribingError ? e.reportLevel : null) ??
             (collapsed != null
                 ? SentryLevel.warning
                 : PangeaHttpException.severityOf(e));

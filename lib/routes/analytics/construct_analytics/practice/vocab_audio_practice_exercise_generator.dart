@@ -66,16 +66,16 @@ class VocabAudioPracticeExerciseGenerator {
           maxChoices: 20,
           language: req.userL2.split('-').first,
         );
-    final choicesList = choices
-        .map((c) => c.lemma)
+    final wrongChoices = choices
         .where(
-          (lemma) =>
-              !answers.contains(lemma.toLowerCase()) &&
-              !wordsInMessage.contains(lemma.toLowerCase()) &&
-              !lemmasInMessage.contains(lemma.toLowerCase()),
+          (c) =>
+              !answers.contains(c.lemma.toLowerCase()) &&
+              !wordsInMessage.contains(c.lemma.toLowerCase()) &&
+              !lemmasInMessage.contains(c.lemma.toLowerCase()),
         )
         .take(4)
         .toList();
+    final choicesList = wrongChoices.map((c) => c.lemma).toList();
 
     final allChoices = [...choicesList, ...answers];
     allChoices.shuffle();
@@ -91,6 +91,9 @@ class VocabAudioPracticeExerciseGenerator {
         roomId: audioExample.roomId,
         eventId: audioExample.eventId,
         exampleMessage: audioExample.exampleMessage,
+        wrongChoiceCategories: {
+          for (final c in wrongChoices) c.lemma: c.category,
+        },
       ),
     );
   }

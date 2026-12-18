@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-02 11:48:52.089277",
+    "@@last_modified": "2026-12-18 13:28:49.766994",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -2383,8 +2383,6 @@
     "@sendReadReceipts": {},
     "knockRestricted": "Limitato al bussare",
     "@knockRestricted": {},
-    "restricted": "Limitato",
-    "@restricted": {},
     "searchIn": "Cerca nella chat \"{chat}\"...",
     "@searchIn": {
         "type": "String",
@@ -2785,8 +2783,6 @@
     "holdForInfo": "Tieni premuto per informazioni sulla parola.",
     "gaTooltip": "L2 utilizzo con assistenza grammaticale",
     "taTooltip": "L2 utilizzo con assistenza alla traduzione",
-    "interactiveTranslatorSliderHeader": "Traduttore Interattivo",
-    "interactiveGrammarSliderHeader": "Controllo Grammaticale Interattivo",
     "waTooltip": "L2 utilizzo senza assistenza",
     "interactiveTranslator": "Assistenza alla traduzione",
     "noIdenticalLanguages": "Per favore scegli lingue di base e di destinazione diverse",
@@ -2842,17 +2838,11 @@
     "paymentHistory": "Storico pagamenti",
     "emptyChatDownloadWarning": "Impossibile scaricare chat vuota",
     "update": "Aggiorna",
-    "toggleImmersionMode": "Modalità Immersione",
-    "toggleImmersionModeDesc": "Quando attivata, tutti i messaggi vengono visualizzati nella tua lingua di destinazione. Questa impostazione è particolarmente utile negli scambi linguistici.",
-    "itToggleDescription": "Questo strumento di apprendimento delle lingue identificherà le parole nella tua lingua di base e ti aiuterà a tradurle nella tua lingua di destinazione. Sebbene raro, l'IA può commettere errori di traduzione.",
-    "igcToggleDescription": "Questo strumento di apprendimento delle lingue identificherà errori comuni di ortografia, grammatica e punteggiatura nel tuo messaggio e suggerirà correzioni. Sebbene raro, l'IA può commettere errori di correzione.",
     "originalMessage": "Messaggio Originale",
     "sentMessage": "Messaggio Inviato",
     "useType": "Usa Tipo",
     "notAvailable": "Non Disponibile",
     "taAndGaTooltip": "L2 utilizzo con assistenza alla traduzione e assistenza grammaticale",
-    "definitionsToolName": "Definizioni delle Parole",
-    "definitionsToolDescription": "Quando attivo, le parole sottolineate in blu possono essere cliccate per le definizioni. Clicca sui messaggi per accedere alle definizioni.",
     "welcomeBack": "Bentornato! Se hai partecipato al progetto pilota 2023-2024, contattaci per il tuo abbonamento speciale. Se sei un insegnante che ha (o la tua istituzione ha) acquistato licenze per la tua classe, contattaci per il tuo abbonamento insegnante.",
     "promotionalSubscriptionDesc": "Attualmente hai un abbonamento promozionale a vita. Contatta support@pangea.chat per assistenza nella modifica del tuo abbonamento.",
     "originalSubscriptionPlatform": "Abbonamento acquistato tramite {purchasePlatform}",
@@ -3321,17 +3311,8 @@
     "introductions": "Presentazioni",
     "announcements": "Annunci",
     "activities": "Attività",
-    "access": "Accesso",
-    "howSpaceCanBeFound": "Come può essere trovato questo corso",
     "private": "Privato",
-    "cannotBeFoundInSearch": "Non può essere trovato nella ricerca",
     "public": "Pubblico",
-    "visibleToCommunity": "Visibile alla più ampia comunità di Pangea Chat tramite \"Trova un corso\"",
-    "howSpaceCanBeJoined": "Come può essere unito questo corso",
-    "canBeFoundVia": "Può essere trovato tramite:",
-    "canBeFoundViaInvitation": "• invito",
-    "canBeFoundViaCodeOrLink": "• codice o link",
-    "canBeFoundViaKnock": "• richiesta di accesso e approvazione dell'amministratore",
     "sendActivities": "Invia attività",
     "directMessage": "Messaggio diretto",
     "newDirectMessage": "Nuovo messaggio diretto",
@@ -3383,7 +3364,6 @@
     "inviteDesc": "Per nome utente, codice o link",
     "editCourseDesc": "Qui puoi modificare il titolo del corso, la descrizione, ecc.",
     "permissionsDesc": "Imposta i permessi come chi può invitare utenti, inviare messaggi, creare chat, ecc.",
-    "accessDesc": "Puoi rendere il tuo corso accessibile a tutti! Oppure, rendilo privato e sicuro.",
     "deleteDesc": "Solo gli amministratori possono eliminare un corso. Questa è un'azione distruttiva che rimuove tutti gli utenti e elimina tutte le chat selezionate all'interno del corso. Procedi con cautela.",
     "whatNow": "E ora?",
     "chooseNextActivity": "Scegli la tua prossima attività!",
@@ -3465,14 +3445,6 @@
         "placeholders": {}
     },
     "@taTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
         "type": "String",
         "placeholders": {}
     },
@@ -3700,22 +3672,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -3733,14 +3689,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -5683,47 +5631,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -5959,10 +5871,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7745,11 +7653,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Per impostazione predefinita, i corsi sono ricercabili pubblicamente e richiedono l'approvazione dell'amministratore per unirsi. Puoi modificare queste impostazioni in qualsiasi momento.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Quale lingua stai imparando?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8594,11 +8497,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Consenti ad altri di cercare il tuo corso",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Non perdere mai una chat!",
     "enableNotificationsDesc": "Consenti le notifiche per Pangea Chat e rimani connesso con i tuoi amici linguistici!",
     "enableNotifications": "Consenti le notifiche",
@@ -8691,7 +8589,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Seleziona le parole per saperne di più",
     "requireAnalyticsAccessTitle": "Richiedere l'accesso all'analisi per partecipare",
-    "requireAnalyticsAccessDesc": "I partecipanti devono concedere l'accesso alle loro analisi di apprendimento per partecipare a questo corso",
     "analyticsAccessNoticeTitle": "Accesso all'analisi richiesto",
     "analyticsAccessNoticeDesc": "Partecipando a questo corso, accetti di concedere agli amministratori l'accesso alle tue analisi di apprendimento.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8699,10 +8596,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8935,28 +8828,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Strumenti di pronuncia",
-    "audioTranscription": "Trascrizione audio AI",
-    "visualLearnerSupport": "Supporto per apprendenti visivi",
-    "instantWritingTranslation": "Traduzione istantanea della scrittura",
     "personalizedPracticeExercises": "Esercizi di pratica personalizzati",
     "vocabularyFlashcards": "Flashcard di vocabolario",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9557,8 +9430,8 @@
     "rateActivityThanks": "Grazie per il tuo feedback!",
     "activityRatingMeterLabel": "{percent}% positivo ({count, plural, =1{1 valutazione} other{{count} valutazioni}})",
     "newActivityBadge": "NOVITÀ",
-    "exitVocabPracticeSession": "I progressi della tua attuale sessione di pratica del vocabolario non verranno salvati.",
-    "exitGrammarPracticeSession": "I progressi della tua attuale sessione di pratica della grammatica non verranno salvati.",
+    "exitVocabPracticeSession": "Questo terminerà la tua attuale pratica di vocabolario. Manterrai gli XP guadagnati, ma perderai qualsiasi bonus per il completamento.",
+    "exitGrammarPracticeSession": "Questo terminerà la tua attuale pratica di grammatica. Manterrai gli XP guadagnati, ma perderai qualsiasi bonus per il completamento.",
     "activityFilterButtonsLabel": "Pulsanti filtro per livello, giocatori e stato",
     "mapFilterAllLevels": "Tutti i livelli",
     "mapFilterAllPlayers": "Tutti i giocatori",
@@ -10001,14 +9874,11 @@
     "readAloudHeardAll": "Tutte le parole ascoltate!",
     "readAloudNotHeard": "{count, plural, =1{1 parola non ascoltata} other{{count} parole non ascoltate}}",
     "readAloudTriesLeft": "{count, plural, =1{1 tentativo rimasto} other{{count} tentativi rimasti}}",
-    "readAloudHeardTranscript": "Ascoltato: {transcript}",
     "readAloudTranscribeFailed": "Impossibile trascrivere la tua registrazione. Controlla la connessione e riprova.",
-    "readAloudMicUnavailable": "Nessun microfono disponibile, quindi questa parola è un esercizio di significato.",
     "readAloudExample": "Esempio",
     "readAloudStartOver": "Ricominciamo",
     "readAloudStarting": "Preparazione del microfono…",
     "readAloudListening": "In ascolto…",
-    "readAloudTake": "Tentativo {number}",
     "videoWontPlayHere": "Questo video non può essere riprodotto qui.",
     "watchOnYoutube": "Guarda su YouTube",
     "practiceStartWordCount": "{count, plural, =1{parola da praticare} other{parole da praticare}}",
@@ -10017,6 +9887,7 @@
     "analyticsSharedOnJoin": "I tuoi insegnanti in {course} possono ora vedere i tuoi progressi di apprendimento.",
     "sharedAnalyticsTitle": "Progressi di apprendimento condivisi",
     "sharedAnalyticsDesc": "Gli insegnanti di questi corsi possono vedere i tuoi progressi di apprendimento. Lascia un corso per interrompere la condivisione.",
+    "sharedAnalyticsDescNoLeave": "Gli insegnanti di questi corsi possono vedere i tuoi progressi di apprendimento.",
     "sharedAnalyticsNone": "Non stai condividendo i tuoi progressi di apprendimento con nessun corso.",
     "sharedAnalyticsOthersTitle": "Altri che possono vedere i tuoi progressi",
     "removeAnalyticsAccess": "Rimuovi accesso",
@@ -10078,8 +9949,151 @@
     "endActivityGoalsLeftTitle": "Terminare l'attività?",
     "endActivityGoalsLeftMessage": "Alcuni dei tuoi obiettivi non sono stati contrassegnati come completati.",
     "endActivityFinishedAllGoals": "Ho completato tutti i miei obiettivi",
-    "endActivityJustEnd": "Termina e basta",
+    "endActivityJustEnd": "Termina comunque",
     "endActivityClaimFailed": "Non è stato possibile inviare il completamento dei tuoi obiettivi.",
     "emptyCoursePlan": "Questo corso non ha ancora attività",
-    "practiceChooseAType": "Scegli un tipo di esercizio per iniziare"
+    "practiceChooseAType": "Scegli un tipo di esercizio per iniziare",
+    "protectedUnavailable": "Questo non è disponibile al momento, riprova più tardi.",
+    "protectedAskedToManage": "Il tuo insegnante ha chiesto di gestire il tuo account in {course}",
+    "protectedDeclineLeaves": "Se rifiuti, lascerai {course}.",
+    "managedByCourse": "Gestito da {course}",
+    "graduatedTitle": "Diplomato",
+    "sessionFinished": "Troppo tardi! Questa attività è terminata.",
+    "scanQrCodeCameraDenied": "Pangea Chat non può usare la tua fotocamera. Inserisci il codice manualmente o consenti l'accesso alla fotocamera nelle impostazioni del telefono.",
+    "graduatedFromCourse": "Hai completato {course}",
+    "graduatedYouKeep": "Mantieni il tuo livello, le stelle e il vocabolario. Puoi ancora leggere le chat di questo corso.",
+    "graduatedYouCanNow": "Ora puoi iscriverti ai corsi pubblici e modificare le tue impostazioni.",
+    "protectedInCourse": "In questo corso",
+    "protectedOutsideCourse": "Fuori da questo corso",
+    "protectedCourseChatsControl": "Chat e sessioni del corso",
+    "protectedOtherCoursesControl": "Iscriversi ad altri corsi",
+    "graduatedNextCanDo": "Vai al tuo prossimo {canDo}",
+    "seatInviteOtherEmailTitle": "Non usi {email}?",
+    "seatInviteAppleApprovalNote": "Se nascondi la tua email con Apple, il tuo insegnante dovrà approvarla.",
+    "seatInviteOtherEmailApprovalMessage": "Ti unirai comunque al corso, ma il tuo insegnante dovrà approvare questo indirizzo.",
+    "seatInviteUseInvitedEmail": "Usa {email}",
+    "seatInviteContinueAnyway": "Continua comunque",
+    "protectedRefusedMessagesOutside": "I messaggi al di fuori di questo corso sono disattivati.",
+    "protectedRefusedCallsOutside": "Le chiamate al di fuori di questo corso sono disattivate.",
+    "protectedRefusedCoursesOutside": "L'iscrizione ad altri corsi è disattivata.",
+    "protectedRefusedMessages": "I messaggi sono disattivati.",
+    "protectedRefusedCalls": "Le chiamate sono disattivate.",
+    "protectedRefusedCourseChats": "Le chat e le sessioni del corso sono disattivate.",
+    "courseChatsTurnedOff": "Le chat del corso sono disattivate. Sono bloccate finché non vengono riattivate o non ti diplomi.",
+    "protectedRefusedTheirMessages": "I messaggi sono disattivati per questa persona.",
+    "protectedRefusedTheirCalls": "Le chiamate sono disattivate per questa persona.",
+    "protectedRefusedTheirCourseChats": "Le chat e le sessioni del corso sono disattivate per questa persona.",
+    "protectedRefusedTheirCourses": "L'iscrizione ad altri corsi è disattivata per questa persona.",
+    "callTranscriptReasonNotCarrier": "La chiamata di {name} è stata registrata su un altro dei suoi dispositivi, non su questo, quindi non è stata generata alcuna trascrizione da questo dispositivo.",
+    "callTranscriptReasonTapFailed": "Il dispositivo di {name} non è riuscito a registrare il proprio audio durante questa chiamata, quindi nulla di ciò che ha detto è stato trascritto.",
+    "callTranscriptReasonTapFailedPartial": "Il dispositivo di {name} ha smesso di registrare il proprio audio a metà della chiamata, quindi il resto di ciò che ha detto è mancante.",
+    "callTranscriptReasonRecoveredPartial": "L'app si è chiusa sul dispositivo di {name} durante la chiamata. Qui è presente solo ciò che è stato salvato prima della chiusura.",
+    "playLevelTitle": "Come vuoi giocare?",
+    "playLevelEasy": "Facile",
+    "playLevelMedium": "Medio",
+    "playLevelHard": "Difficile",
+    "activityCallFull": "Questa attività è già piena, quindi la chiamata è stata rifiutata.",
+    "activityCallJoinFailed": "L'attività per questa chiamata non è stata aperta, quindi la chiamata è stata rifiutata.",
+    "activityCallIncoming": "Attività: {title}",
+    "activityCallRecordingNotice": "Questa chiamata viene trascritta e salvata nell'attività. Tutti i partecipanti all'attività, inclusi gli insegnanti, possono leggerla e ascoltarla.",
+    "activityCallSaving": "Salvataggio della chiamata e verifica dei tuoi obiettivi",
+    "activityCallStillSaving": "La tua chiamata è ancora in fase di salvataggio. Puoi uscire; finirà da sola.",
+    "activityCallPartner": "Chiama",
+    "activityCallAgain": "Chiama di nuovo",
+    "activityCallAFriend": "Chiama un amico",
+    "activityCallImDone": "Ho finito",
+    "activityCallPangeaBot": "Chiama Pangea Bot",
+    "botCallSayHello": "Saluta per iniziare",
+    "botCallShowCaptions": "Sottotitoli",
+    "botCallHideCaptions": "Nascondi sottotitoli",
+    "botCallRepeat": "Ripeti",
+    "botCallRepeatTooltip": "Pangea Bot ripete la sua ultima frase, più lentamente",
+    "botCallHint": "Suggerimento",
+    "botCallHintTooltip": "Mostra una frase che potresti dire dopo",
+    "botCallHintHeading": "Potresti dire",
+    "activityCallCoursemates": "Compagni di corso",
+    "callTimeLeft": "{time} rimanente",
+    "botCallDailyCap": "Hai usato le 3 chiamate bot di oggi. Riprova domani o chiama un amico.",
+    "botCallNotThisActivity": "Questa attività non può essere giocata con il bot.",
+    "botCallUnavailable": "Il bot non può ricevere chiamate in questo momento. Riprova presto.",
+    "activityCallNotScoredTitle": "Il tuo parlato non verrà valutato",
+    "activityCallNotScoredMessage": "La valutazione del tuo parlato in una chiamata richiede Pro. Puoi comunque chiamare e giocare.",
+    "activityCallAnyway": "Chiama comunque",
+    "activityCallNotReachable": "Non possono essere chiamati ancora. Riprova una volta che aprono l'app.",
+    "activityCallNoFriends": "Nessun contatto da chiamare ancora. Inizia prima una conversazione con qualcuno.",
+    "playLevelEasyDescription": "Messaggi di testo e vocali con traduzione, grammatica e aiuto per le parole.",
+    "playLevelMediumDescription": "Messaggi di testo e vocali con solo aiuto per le parole.",
+    "playLevelHardDescription": "Chiamate vocali in tempo reale.",
+    "tutorialSequenceTitlePlayLevels": "Scegliere un livello",
+    "tutorialPlayLevels": "Guadagna più XP a livelli di difficoltà più alti.",
+    "proFeatureListening": "Pratica di ascolto e guide alla pronuncia",
+    "proFeatureSpeaking": "Autentica pratica di conversazione",
+    "proFeatureVoiceCalls": "Chiamate vocali AI in tempo reale",
+    "proFeatureTranslationGrammar": "Traduzione interattiva e aiuto grammaticale",
+    "leaveThisActivity": "Vuoi lasciare questa attività?",
+    "subscriptionFreeUntilNoCard": "Gratis fino al {date}. Nessuna carta registrata, quindi il tuo piano terminerà a quella data.",
+    "subscriptionNoCardEndsOn": "Nessuna carta registrata, quindi il tuo piano terminerà il {date}.",
+    "subscriptionFullPriceFrom": "Prezzo intero ({price}) dal {date}",
+    "subscriptionFullPriceFromDate": "Prezzo intero dal {date}",
+    "addACard": "Aggiungi una carta",
+    "fullPriceStruck": "Prezzo intero {price}",
+    "goals": "Obiettivi",
+    "activityQuestions": "Domande",
+    "goalXpEach": "+{xp} XP ciascuno",
+    "jumpToActivityMedia": "Vai alla foto o al video",
+    "allGoalsCompletedHint": "Tutti gli obiettivi completati. Clicca qui quando hai finito di chattare.",
+    "allGoalsCompletedHintTouch": "Tutti gli obiettivi completati. Tocca qui quando hai finito di chattare.",
+    "allQuestionsAnsweredHint": "Tutte le domande hanno avuto risposta. Clicca qui quando hai finito di chattare.",
+    "allQuestionsAnsweredHintTouch": "Tutte le domande hanno avuto risposta. Tocca qui quando hai finito di chattare.",
+    "protectedRefusedMediaOutside": "Immagini e video esterni a questo corso sono disattivati.",
+    "protectedRefusedMedia": "Immagini e video sono disattivati.",
+    "coursePlanNotChanged": "Il piano del corso non è stato modificato. Controlla la tua connessione e riprova.",
+    "courseCanDoListNotSaved": "Il tuo corso è stato creato, ma il suo elenco {canDo} non è stato salvato. Controlla la tua connessione e riprova.",
+    "coursePlanSavedCanDoListNotSaved": "Il piano del corso è stato salvato, ma il suo elenco {canDo} no. Controlla la tua connessione e riprova.",
+    "protectedRefusedSetBy": "{refusal} Impostato da {teacher}.",
+    "whoCanJoin": "Chi può partecipare?",
+    "approvalRequired": "Approvazione richiesta",
+    "courseAccessCodeNote": "Gli studenti con il tuo codice corso o un invito possono partecipare immediatamente, qualunque sia la tua scelta.",
+    "requireAnalyticsAccessSummary": "Gli studenti condividono i loro progressi di apprendimento con te quando si uniscono.",
+    "courseAccessProtected": "Protetto",
+    "courseKindPublicDesc": "Per comunità di apprendimento globali.\nElencato nella ricerca dei corsi. Chiunque può partecipare.",
+    "courseKindApprovalRequiredDesc": "Per scuole online con iscrizione controllata.\nElencato nella ricerca dei corsi. Decidi tu chi si unisce.",
+    "courseKindPrivateDesc": "Per istituzioni senza iscrizione aperta.\nNon elencato nella ricerca dei corsi. Decidi tu chi si unisce.",
+    "courseKindProtectedDesc": "Per istituzioni con minori.\nNon elencato nella ricerca dei corsi. Decidi tu chi si unisce. Gli account degli studenti sono gestiti da questo corso.",
+    "courseKindProtectedHow": "Solo un educatore verificato può creare un corso protetto, dalla dashboard dell'educatore.",
+    "courseKindProtectedLocked": "Questo corso è protetto. Il suo tipo può essere modificato solo dalla dashboard dell'educatore.",
+    "signedInAs": "Accesso come {account}",
+    "notYou": "Non sei tu?",
+    "userRole": "Ruolo",
+    "showEmojis": "Mostra emoji",
+    "showTranscriptions": "Mostra trascrizioni",
+    "readAloudMicUnavailableTitle": "Nessun microfono disponibile",
+    "readAloudMicUnavailableBody": "La pratica orale richiede un microfono. Per il resto di questa sessione, le parole che avresti letto ad alta voce diventeranno esercizi di significato.",
+    "practiceSkillPausedToday": "Oggi hai ripassato queste parole in questo modo. Riprova domani.",
+    "practiceSkillNeedsConnection": "Richiede una connessione a Internet.",
+    "practiceSkillMeaningOnly": "Questo esercizio riguarda solo i significati.",
+    "playLevelEasyTileLine": "Aiuto completo",
+    "playLevelMediumTileLine": "Aiuto parola",
+    "playLevelHardTileLine": "Chiamata vocale",
+    "moderationRefusedName": "Un filtro automatico non consente questo nome. Scegli un altro nome. Se pensi che sia un errore, dillo al tuo insegnante.",
+    "moderationRefusedUsername": "Un filtro automatico non consente questo nome utente. Scegli un altro nome utente. Se pensi che sia un errore, dillo al tuo insegnante.",
+    "accountPausedSendRetry": "Impossibile inviare. Riprova tra un momento.",
+    "translationOffInMedium": "La traduzione è disattivata in {level}.",
+    "writingHelpOffInMedium": "L'aiuto alla scrittura è disattivato in {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Questo codice ti dà 1 mese di Pro gratis.} other{Questo codice ti dà {months} mesi di Pro gratis.}}",
+    "claimFreePro": "Richiedi Pro gratis",
+    "claimFreeProOnWeb": "Richiedi sul web",
+    "freeProClaimed": "Hai Pro fino al {date}.",
+    "alreadyHaveProUntil": "Hai già Pro fino al {date}. Questo codice non è ancora stato usato, quindi puoi passarlo ad altri.",
+    "alreadyHavePro": "Hai già Pro. Questo codice non è ancora stato usato, quindi puoi passarlo ad altri.",
+    "practiceGrammarName": "Nome grammatica",
+    "practiceCorrectionReview": "Revisione correzione",
+    "practiceGrammarTypeNothingNow": "Niente da praticare in questo modo al momento. Continua a chattare o riprova domani.",
+    "grammarPractice": "Esercizi di grammatica",
+    "vocabPractice": "Esercizi di vocabolario",
+    "courseInviteEmailHint": "Usa {email} così il corso ti trova.",
+    "courseInviteOtherEmailMessage": "Ti unirai comunque al corso.",
+    "accountPausedByCourse": "{course} ha messo in pausa il tuo account. Per informazioni, contatta gli amministratori del corso.",
+    "accountPausedByYourCourse": "Il tuo corso ha messo in pausa il tuo account. Per informazioni, contatta gli amministratori del tuo corso.",
+    "accountPausedByPangea": "Pangea ha messo in pausa il tuo account. Per informazioni, contatta il supporto Pangea."
 }

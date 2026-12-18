@@ -110,11 +110,16 @@ extension WorldMapClientExtension on Client {
   List<Room> get joinedCourseRooms => joinedCourseSpaces;
 
   /// The joined course space a course-scoped map is showing, or null on the
-  /// world map and under a course the learner has not joined (a preview). The
-  /// space the scope came from names it outright — two joined courses can
-  /// share a plan (#9026); a scope with no space falls back to the plan.
+  /// world map and in a preview. A preview names a plan, not a room, so it
+  /// never takes the list of a joined course built from the same quest
+  /// (client#9848). The space the scope came from names it outright — two
+  /// joined courses can share a plan (#9026); a scope with no space falls
+  /// back to the plan.
   Room? joinedCourseFor(MapContext mapContext) {
-    if (mapContext is! CourseMapContext) return null;
+    if (mapContext is! CourseMapContext ||
+        mapContext is CoursePreviewMapContext) {
+      return null;
+    }
     final spaceId = mapContext.spaceId;
     return joinedCourseRooms.firstWhereOrNull(
       (r) => spaceId != null
@@ -169,7 +174,7 @@ extension WorldMapClientExtension on Client {
         // pangea.activity_roles, so a locally-derived fact would report every
         // seat free — a phantom joinable that skips the finished/full/presence
         // gates. Invited sessions flow through the discovery preview instead
-        // (world-map.instructions.md, "Discovering joinable sessions"; #7488).
+        // (world-map.instructions.md, "Open sessions"; #7488).
         if (r.membership != Membership.join) return null;
 
         final role = r.ownRole;

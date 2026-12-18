@@ -127,9 +127,22 @@ class ActivityAutoSaveService {
     if (_disposed) return;
 
     _roleStateSub = client.onRoomState.stream
-        .where((event) => event.state.type == PangeaEventTypes.activityRole)
+        .where(
+          (event) =>
+              event.state.type == PangeaEventTypes.activityRole ||
+              event.state.type == PangeaEventTypes.orchestratorAwardedGoals,
+        )
         .listen((event) {
           final room = client.getRoomById(event.roomId);
+          if (event.state.type == PangeaEventTypes.orchestratorAwardedGoals) {
+            // A call is scored after hang-up, so its goals land on a session
+            // already saved; recount what they add to its stars and Missions.
+            if (room?.hasArchivedActivity ?? false) {
+              _publishStarTotal();
+              unawaited(analyticsService.updateService.updateCourseProgress());
+            }
+            return;
+          }
           _maybeSave(room);
           // Stars bank when the role archives, so the published total is
           // recounted on the same signal that banks them.
@@ -167,7 +180,7 @@ class ActivityAutoSaveService {
   /// language by their plan, so a total counted before those plans land is too
   /// low and the recount is what corrects it. Nothing awaits this: the publish
   /// only ever raises the number, so a run that counted an incomplete set is
-  /// ignored rather than believed. See profile.instructions.md.
+  /// ignored rather than believed. See public-profile.instructions.md.
   void _publishStarTotal() {
     // `initState` runs `initMatrix()` — which starts this service — BEFORE it
     // assigns `MatrixState.pangeaController`, and a restored, already-synced
@@ -272,6 +285,7 @@ class ActivityAutoSaveService {
           room.id,
           versionPinHonored: !plan.usedFallbackVersion,
           fallbackCause: plan.fallbackCause,
+          playLevel: room.playLevel,
         );
       }
     } catch (e, s) {
@@ -295,6 +309,7 @@ class ActivityAutoSaveService {
       room.id,
       versionPinHonored: !plan.usedFallbackVersion,
       fallbackCause: plan.fallbackCause,
+      playLevel: room.playLevel,
     );
   }
 

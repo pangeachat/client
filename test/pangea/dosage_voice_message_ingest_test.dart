@@ -205,6 +205,48 @@ void main() {
       expect(bodies.last.containsKey('calls'), isFalse);
     });
 
+    // A learner usually closes the app right after hanging up: the call's
+    // minutes go out when it is recorded, not at the next heartbeat.
+    test('recording a call sends it at once in one flush; a failed send '
+        'costs the call nothing and keeps it for the next flush', () async {
+      final bodies = <Map<String, dynamic>>[];
+      final buffer = DosageAudioBuffer(
+        now: () => clock,
+        httpClient: recorder(bodies),
+      )..start();
+      DosageAudioSignals.recordCall(
+        roomId: '!dm:s',
+        callKey: 'k',
+        deviceId: 'D1',
+        talkStartedAt: clock.subtract(const Duration(minutes: 1)),
+        connected: const Duration(minutes: 1),
+        userId: mxid,
+        accessToken: token,
+        buffer: buffer,
+      );
+      await pumpEventQueue();
+      expect(bodies, hasLength(1));
+      expect(bodies.single['calls'], hasLength(1));
+      expect(buffer.pendingBatches, isEmpty);
+
+      final refused = DosageAudioBuffer(
+        now: () => clock,
+        httpClient: MockClient((_) async => throw const SocketException('x')),
+      )..start();
+      DosageAudioSignals.recordCall(
+        roomId: '!dm:s',
+        callKey: 'k',
+        deviceId: 'D1',
+        talkStartedAt: clock.subtract(const Duration(minutes: 1)),
+        connected: const Duration(minutes: 1),
+        userId: mxid,
+        accessToken: token,
+        buffer: refused,
+      );
+      await pumpEventQueue();
+      expect(refused.pendingBatches.single.calls, hasLength(1));
+    });
+
     test('a retried batch sends the same id', () async {
       final bodies = <Map<String, dynamic>>[];
       var failing = true;
@@ -288,7 +330,8 @@ void main() {
         accessToken: token,
         buffer: buffer,
       );
-      expect(buffer.bufferedCalls.single.connectedMs, 600000);
+      // Sealed for the flush that went out at once, which hangs here.
+      expect(buffer.pendingBatches.single.calls.single.connectedMs, 600000);
     });
   });
 

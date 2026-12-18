@@ -53,6 +53,9 @@ class PangeaTextController extends TextEditingController {
   void setSystemText(String newText, EditTypeEnum type) {
     editType = type;
     text = newText;
+    // The listeners have read it. Left set when the text did not change, it
+    // would mark the learner's next edit as the system's.
+    editType = EditTypeEnum.keyboard;
   }
 
   void _onTextChanged() {

@@ -9,6 +9,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/completed_analytics_practice_exercises_view.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/insufficient_data_indicator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/ongoing_analytics_practice_session_view.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_xp_tally.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_page.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_timer_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/unsubscribed_practice_page.dart';
@@ -72,18 +73,25 @@ class AnalyticsPracticeView extends StatelessWidget {
           // Silent leave: the session stays alive in the holder.
           onPressed: controller.widget.close,
         ),
-        // A Mission-scoped session names its Mission under the title (#9438),
+        // A scoped session names its Mission (#9438) or its activity (#10060)
+        // under the title,
         // so the learner knows which words the session draws on.
         title: ValueListenableBuilder(
           valueListenable: controller.practiceExerciseState,
           builder: (context, _, _) {
-            final label = controller.session.session?.missionLabel;
-            if (label == null) return Text(L10n.of(context).practice);
+            final label = controller.session.session?.scopeLabel;
+            final l10n = L10n.of(context);
+            final title = Text(
+              controller.widget.type == ConstructTypeEnum.morph
+                  ? l10n.grammarPractice
+                  : l10n.vocabPractice,
+            );
+            if (label == null) return title;
             return Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(L10n.of(context).practice),
+                title,
                 Text(
                   label,
                   style: Theme.of(context).textTheme.bodySmall,
@@ -95,31 +103,23 @@ class AnalyticsPracticeView extends StatelessWidget {
           },
         ),
         actions: [_headerActions(context)],
+        // The leading slot centres the close button in its 56px, 8px in
+        // from the edge; the actions keep the same margin on the right.
+        actionsPadding: const EdgeInsets.only(right: 8.0),
       ),
       body: _body(context),
     );
   }
 
-  /// Progress + timer are session state, not navigation — they ride at the
-  /// top of the body, inside the same width constraints as the page content.
+  /// The session's clock, its progress and the XP it has earned so far are
+  /// session state, not navigation: they ride at the top of the body, inside
+  /// the same width constraints as the page content. The clock sits on the
+  /// left and the XP on the right (Will, 2026-12-13).
   Widget _progressAndTimer(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
     child: Row(
       spacing: 8.0,
       children: [
-        Expanded(
-          child: ValueListenableBuilder(
-            valueListenable: controller.progress,
-            builder: (context, progress, _) => AnimatedProgressBar(
-              height: 20.0,
-              widthPercent: progress,
-              barColor: Theme.of(context).colorScheme.primary,
-              backgroundColor: Theme.of(
-                context,
-              ).colorScheme.surfaceContainerHighest,
-            ),
-          ),
-        ),
         ValueListenableBuilder(
           valueListenable: controller.practiceExerciseState,
           builder: (context, state, _) {
@@ -138,6 +138,28 @@ class AnalyticsPracticeView extends StatelessWidget {
                   controller.session.sessionError == null,
             );
           },
+        ),
+        Expanded(
+          child: ValueListenableBuilder(
+            valueListenable: controller.progress,
+            builder: (context, progress, _) => AnimatedProgressBar(
+              height: 20.0,
+              widthPercent: progress,
+              barColor: Theme.of(context).colorScheme.primary,
+              backgroundColor: Theme.of(
+                context,
+              ).colorScheme.surfaceContainerHighest,
+            ),
+          ),
+        ),
+        ListenableBuilder(
+          listenable: Listenable.merge([
+            controller.practiceExerciseState,
+            controller.notifier,
+          ]),
+          builder: (context, _) => PracticeSessionXpTally(
+            xp: controller.session.session?.state.answeredXp ?? 0,
+          ),
         ),
       ],
     ),
@@ -185,7 +207,11 @@ class AnalyticsPracticeView extends StatelessWidget {
         final error = controller.session.sessionError;
         if (error != null) {
           if (error is InsufficientDataException) {
-            return InsufficientDataIndicator(offline: error.offline);
+            return InsufficientDataIndicator(
+              offline: error.offline,
+              ofActivitySession: error.ofActivitySession,
+              pausedToday: error.pausedToday,
+            );
           }
 
           return error is UnsubscribedException
@@ -208,9 +234,16 @@ class AnalyticsPracticeView extends StatelessWidget {
                   ]
                 : const [],
             offline: session.offline,
+            scoped: session.isScoped,
             skills: session.skills,
             availableSkills: session.availableSkills,
             onSkillsChanged: controller.setSkills,
+            grammarPoints: session.type == ConstructTypeEnum.morph
+                ? session.plannedTargets
+                : const [],
+            grammarTypes: session.grammarTypes,
+            availableGrammarTypes: session.availableGrammarTypes,
+            onGrammarTypesChanged: controller.setGrammarTypes,
             onStart: controller.beginSession,
           );
         }

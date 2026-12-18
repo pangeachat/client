@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import 'package:async/async.dart';
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Result;
 import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
@@ -13,8 +13,10 @@ import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/world/joined_objective_cache.dart';
 import 'package:fluffychat/utils/stream_extension.dart';
@@ -60,6 +62,7 @@ class QuestObjectivesLoader {
     MissionXpCache.instance
       ..ensureWired()
       ..addListener(_onXpChanged);
+    _progression.addListener(_restoreOwnCourse);
 
     // Activity-card text is served in the resolved display language (#8577)
     // and [QuestRepo.outline] keys its cache on it — but nothing asked again
@@ -130,6 +133,11 @@ class QuestObjectivesLoader {
   /// re-request every course whose outline failed, since failures are
   /// deliberately never cached ([QuestRepo.outline]).
   final JoinedObjectiveCache _objectiveCache = JoinedObjectiveCache();
+
+  /// Only the course this loader shows, whose progress is resolved from here
+  /// until [_objectiveCache] has every joined course: the reads of the others
+  /// can take many seconds more (#9864).
+  final JoinedObjectiveCache _ownCourseCache = JoinedObjectiveCache();
   StreamSubscription? _starsSub;
   StreamSubscription? _displayLanguageSub;
   StreamSubscription? _courseMissionsSub;
@@ -165,6 +173,7 @@ class QuestObjectivesLoader {
     _starsSub?.cancel();
     _displayLanguageSub?.cancel();
     MissionXpCache.instance.removeListener(_onXpChanged);
+    _progression.removeListener(_restoreOwnCourse);
     _courseMissionsSub?.cancel();
     _coursePlanSub?.cancel();
     _planArrivalTimer?.cancel();
@@ -217,6 +226,14 @@ class QuestObjectivesLoader {
   static void _setShared(ProgressionResolution value) {
     _sharedProgressionReady = true;
     _progression.value = value;
+  }
+
+  /// The shared resolution outlives a test, so a test that reads its starting
+  /// state clears it first.
+  @visibleForTesting
+  static void resetSharedForTest() {
+    _sharedProgressionReady = false;
+    _progression.value = ProgressionResolution.empty;
   }
 
   void _onXpChanged() => _resolveProgression(_loadGeneration);
@@ -375,26 +392,57 @@ class QuestObjectivesLoader {
   /// cheap: no network, no reads beyond room state the client already holds
   /// and the XP maps the shared cache keeps current.
   ///
-  /// Publishes nothing before the first rebuild lands, so a course whose
-  /// outlines aren't in yet keeps its muted empty bar rather than briefly
-  /// showing a denominator resolved from another course's cache.
+  /// Before the first rebuild lands it publishes only this loader's course,
+  /// added to what is already shared: [sharedProgressionReady] stays false, so
+  /// a count across courses waits for all of them.
   void _resolveProgression(int loadGen) {
-    if (_disposed || _objectiveCache.outlines.isEmpty) return;
-    final resolution = _objectiveCache.resolution(
-      client.userXpByActivity(MissionXpCache.instance.creditedXpByRoom),
-      practiceXpByLemma: MissionXpCache.instance.practiceXpByLemma,
-      recordedByCourse: MissionXpCache.instance.recordedByCourse,
-      inScope: (courseId) => CourseLanguageScope.courseInTargetLanguage(
-        client.getRoomById(courseId),
-      ),
-    );
+    final allCourses = _objectiveCache.outlines.isNotEmpty;
+    final cache = allCourses ? _objectiveCache : _ownCourseCache;
+    if (_disposed || cache.outlines.isEmpty) return;
+    final resolution = _resolutionOf(cache);
     if (loadGen != _loadGeneration) return;
     // Checked after the resolution, whose reads are what start reloading a
     // plan that has just expired from the cache.
     final plansAwaited = _countedPlanLoading;
     _plansAwaited = plansAwaited;
     if (plansAwaited) _recheckPlans();
-    _setShared(resolution);
+    if (allCourses) {
+      _setShared(resolution);
+    } else {
+      _progression.value = _progression.value.withCourseFrom(
+        resolution,
+        cache.outlines.single.courseId,
+      );
+    }
+  }
+
+  ProgressionResolution _resolutionOf(JoinedObjectiveCache cache) =>
+      cache.resolution(
+        client.userXpByActivity(MissionXpCache.instance.creditedXpByRoom),
+        practiceXpByLemma: MissionXpCache.instance.practiceXpByLemma,
+        recordedByCourse: MissionXpCache.instance.recordedByCourse,
+        inScope: (courseId) => CourseLanguageScope.courseInTargetLanguage(
+          client.getRoomById(courseId),
+        ),
+      );
+
+  /// Puts this loader's course back when another publisher left it out: the
+  /// map resolves without a course whose read failed for it, which took an
+  /// open course's progress back to loading (#9864). Resolved from current XP,
+  /// and only while this loader lives, so no old figure outlasts the page.
+  void _restoreOwnCourse() {
+    final courseId = _courseId;
+    if (_disposed ||
+        courseId == null ||
+        _ownCourseCache.outlines.firstOrNull?.courseId != courseId ||
+        _progression.value.forCourse(courseId) != null ||
+        client.getRoomById(courseId)?.membership != Membership.join) {
+      return;
+    }
+    final own = _resolutionOf(_ownCourseCache);
+    // Out of the learner's language: left out on purpose.
+    if (own.quests.isEmpty) return;
+    _progression.value = _progression.value.withCourseFrom(own, courseId);
   }
 
   /// While a plan this course counts is loading, checks every
@@ -432,7 +480,11 @@ class QuestObjectivesLoader {
         request.displayL1 == QuestRepo.displayL1) {
       return;
     }
-    loadOutline(request.questId, courseRoomId: request.courseRoomId);
+    loadOutline(
+      request.questId,
+      courseRoomId: request.courseRoomId,
+      previewRules: request.previewRules,
+    );
   }
 
   /// Re-read when [roomId] is this loader's course and its copy revision no
@@ -507,10 +559,16 @@ class QuestObjectivesLoader {
   /// ([QuestOutlineForCourse.forCourse] — its own copy, else today's
   /// per-Mission pins), and it lets the read include the quest owner's
   /// private activities (membership is verified server-side, so passing it
-  /// for a non-member is harmless). Null (previews) is the shared quest,
-  /// unrestricted. Applied as a pure copy so the shared quest-outline cache
-  /// is untouched.
-  Future<void> loadOutline(String? questId, {String? courseRoomId}) async {
+  /// for a non-member is harmless). Without one, [previewRules] is the list
+  /// and pins of a course the learner has not joined, as its room preview
+  /// returns them (client#9848); with neither (a plan picked in "Start my
+  /// own") it is the shared quest with the plan's selections. Applied as a
+  /// pure copy so the shared quest-outline cache is untouched.
+  Future<void> loadOutline(
+    String? questId, {
+    String? courseRoomId,
+    CourseListRules? previewRules,
+  }) async {
     if (_disposed) return;
 
     _loadGeneration++;
@@ -521,12 +579,13 @@ class QuestObjectivesLoader {
     _rebuildSettled = false;
     _plansAwaited = null;
     final rules = courseRoomId == null
-        ? CourseListRules.none
+        ? previewRules ?? CourseListRules.none
         : client.getRoomById(courseRoomId)?.courseListRules ??
               CourseListRules.none;
     _request = _OutlineRequest(
       questId: questId,
       courseRoomId: courseRoomId,
+      previewRules: previewRules,
       displayL1: QuestRepo.displayL1,
       copyRevision: rules.revision,
     );
@@ -553,10 +612,13 @@ class QuestObjectivesLoader {
       courseRoomId: courseRoomId,
       courseLoIds: rules.missions?.allLoIds ?? const {},
       copyRevision: rules.revision,
+      activityIds: rules.activityIds,
     );
     final outline = outlineResult.result?.forRules(rules);
 
-    if (_disposed) return;
+    // A slow read of a course this loader has since left must not replace what
+    // it holds for the one it shows now.
+    if (_disposed || loadGen != _loadGeneration) return;
 
     if (outline == null) {
       _rebuildSettled = true;
@@ -573,6 +635,14 @@ class QuestObjectivesLoader {
     _updateQuest(AsyncLoaded(outline), loadGen);
 
     try {
+      if (courseRoomId != null) {
+        await _ownCourseCache.rebuildFromJoinedCourses(
+          client,
+          onlyRoomId: courseRoomId,
+          onError: reportCourseOutlineFailure,
+        );
+        _resolveProgression(loadGen);
+      }
       await _objectiveCache.rebuildFromJoinedCourses(
         client,
         // The SAME reporter the world map's rebuild passes — one throttle
@@ -608,49 +678,99 @@ class _OutlineRequest {
   const _OutlineRequest({
     required this.questId,
     required this.courseRoomId,
+    required this.previewRules,
     required this.displayL1,
     required this.copyRevision,
   });
 
   final String? questId;
   final String? courseRoomId;
+
+  /// A preview's list and pins, read again with it after a language change.
+  final CourseListRules? previewRules;
   final String displayL1;
 
   /// The course Can-Do list's revision the outline was built with (0 = none).
   final int copyRevision;
 }
 
+/// How many times [courseScopedOutline] tries its read, the first try included.
+const int courseScopedOutlineAttempts = 3;
+
+/// How long [courseScopedOutline] waits in all, its pauses included. A wait
+/// past 10 seconds must say what is happening and offer a way to leave
+/// (interaction-latency doc), so a read that never answers ends before that.
+/// The saves after a slow read that succeeds can still take the dialog past
+/// 10 seconds; they have no limit of their own.
+const Duration courseScopedOutlineWait = Duration(seconds: 8);
+
+/// The pause before [courseScopedOutline] tries again after a failure. Each
+/// later pause is twice as long.
+const Duration courseScopedOutlineRetryDelay = Duration(seconds: 1);
+
 /// [questId]'s outline as course [courseRoomId] shows it to its members, for
-/// snapshotting the course's own copy, waiting up to [cap]. Read through the
-/// course-scoped listing ([QuestRepo.outline] with [courseRoomId]), which also
-/// returns the quest owner's private activities to a joined member, so the
-/// copy lists exactly the activities the course page shows. Joins a read
-/// already in flight for the same course. Null on a failed read or the cap —
-/// the course then keeps no copy and reads the shared quest, as courses
-/// always did (the Studio's first publish saves one).
-Future<QuestOutline?> courseScopedOutline(
+/// saving the course's own Can-Do list. Read through the course-scoped listing
+/// ([QuestRepo.outline] with [courseRoomId]), which also returns the quest
+/// owner's private activities to a joined member, so the list names exactly
+/// the activities the course page shows.
+///
+/// A course must not be left without its own list, so a failed read is tried
+/// again after [retryDelay], up to [attempts] tries, when another try can
+/// succeed ([_retryCanFix]). All of it ends within [wait]. A read still running
+/// then is not dropped: [QuestRepo.outline] shares it, so the next call picks
+/// up its answer instead of sending another, and no new try starts. Returns
+/// the last failure, or the timeout when no try has failed yet.
+/// [QuestRepo.outline] reports each failed request; this reports nothing.
+Future<Result<QuestOutline>> courseScopedOutline(
   String questId,
   String courseRoomId, {
-  Duration cap = const Duration(seconds: 5),
+  int attempts = courseScopedOutlineAttempts,
+  Duration wait = courseScopedOutlineWait,
+  Duration retryDelay = courseScopedOutlineRetryDelay,
 }) async {
+  ErrorResult? lastFailure;
+  var outOfTime = false;
+
+  Future<Result<QuestOutline>> tries() async {
+    var delay = retryDelay;
+    for (var attempt = 1; ; attempt++) {
+      try {
+        final result = await QuestRepo.outline(
+          questId,
+          courseRoomId: courseRoomId,
+        );
+        lastFailure = result.asError;
+        if (lastFailure == null) return result;
+      } catch (e, s) {
+        // [QuestRepo.outline] returns its failures. One that throws is a failed
+        // read all the same.
+        lastFailure = ErrorResult(e, s);
+      }
+      final failure = lastFailure!;
+      if (attempt >= attempts || !_retryCanFix(failure.error)) return failure;
+      await Future.delayed(delay);
+      // The caller already has its answer: start no read it would not wait
+      // for.
+      if (outOfTime) return failure;
+      delay *= 2;
+    }
+  }
+
   try {
-    final result = await QuestRepo.outline(
-      questId,
-      courseRoomId: courseRoomId,
-    ).timeout(cap);
-    return result.result;
-  } on TimeoutException {
-    return null;
-  } catch (e, s) {
-    // Any failed read is "no outline": the callers then keep the course
-    // reading the shared quest (and a plan replace still clears the old
-    // quest's copy) rather than stopping half way.
-    ErrorHandler.logError(
-      e: e,
-      s: s,
-      data: {'quest_id': questId, 'course_room_id': courseRoomId},
-      level: SentryLevel.warning,
+    return await tries().timeoutNamed(
+      wait,
+      'course-scoped outline: course Can-Do list',
     );
-    return null;
+  } on TimeoutException catch (e, s) {
+    outOfTime = true;
+    return lastFailure ?? Result<QuestOutline>.error(e, s);
   }
 }
+
+/// Whether another try of a failed read can succeed: the read got no answer
+/// (none in time, or no connection) or the server failed. A quest the CMS
+/// says is gone stays gone, a request the server refused is refused again,
+/// and a throttle's pause lasts longer than [courseScopedOutline] waits.
+bool _retryCanFix(Object error) =>
+    PangeaHttpException.gotNoAnswer(error) ||
+    (PangeaHttpException.statusCodeOf(error) ?? 0) >= 500;

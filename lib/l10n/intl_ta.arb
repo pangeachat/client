@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-02 11:48:57.327733",
+    "@@last_modified": "2026-12-18 13:28:58.819501",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -2247,8 +2247,6 @@
         "type": "String",
         "count": {}
     },
-    "restricted": "தடைசெய்யப்பட்டது",
-    "@restricted": {},
     "moderatorLevel": "{level} - மதிப்பீட்டாளர்",
     "@moderatorLevel": {
         "type": "String",
@@ -2776,8 +2774,6 @@
     "holdForInfo": "வார்த்தை தகவலுக்கு கிளிக் செய்து பிடிக்கவும்.",
     "gaTooltip": "வியக்கருடன் இலக்கண உதவியுடன் பயன்படுத்தவும்",
     "taTooltip": "மொழிபெயர்ப்பு உதவியுடன் பயன்படுத்தவும்",
-    "interactiveTranslatorSliderHeader": "இணைய செயலாக்க மொழிபெயர்ப்பாளர்",
-    "interactiveGrammarSliderHeader": "இணைய இலக்கண சரிபார்ப்பான்",
     "waTooltip": "உதவியுடன் இல்லாமல் பயன்படுத்தவும்",
     "interactiveTranslator": "பெயர்ப்பு உதவி",
     "noIdenticalLanguages": "தயவுசெய்து வேறுபட்ட அடிப்படை மற்றும் இலக்கு மொழிகளை தேர்ந்தெடுக்கவும்",
@@ -2833,17 +2829,11 @@
     "paymentHistory": "பணம் செலுத்தும் வரலாறு",
     "emptyChatDownloadWarning": "காலியான உரையாடலை பதிவிறக்கம் செய்ய முடியாது",
     "update": "புதுப்பிப்பு",
-    "toggleImmersionMode": "முழுமையான முறையை மாற்றவும்",
-    "toggleImmersionModeDesc": "செயலாக்கப்பட்டால், அனைத்து செய்திகளும் உங்கள் இலக்கு மொழியில் காட்டப்படும். இந்த அமைப்பு மொழி பரிமாற்றங்களில் மிகவும் பயனுள்ளதாகும்.",
-    "itToggleDescription": "இந்த மொழி கற்றல் கருவி உங்கள் அடிப்படை மொழியில் உள்ள வார்த்தைகளை அடையாளம் காண்பதற்கும் அவற்றை உங்கள் இலக்கு மொழிக்கு மொழிபெயர்க்க உதவுவதற்கும் பயன்படும். அரிதானபோது, AI மொழிபெயர்ப்பு பிழைகள் செய்யலாம்.",
-    "igcToggleDescription": "இந்த மொழி கற்றல் கருவி உங்கள் செய்தியில் பொதுவான எழுத்துப்பிழைகள், இலக்கண பிழைகள் மற்றும் புண்ணிய பிழைகளை அடையாளம் காண்பதற்கும் திருத்தங்களை பரிந்துரைக்கவும் பயன்படும். அரிதானபோது, AI திருத்த பிழைகள் செய்யலாம்.",
     "originalMessage": "முதலீடு செய்தி",
     "sentMessage": "அனுப்பிய செய்தி",
     "useType": "வகை பயன்படுத்தவும்",
     "notAvailable": "கிடைக்கவில்லை",
     "taAndGaTooltip": "மொழிபெயர்ப்பு உதவி மற்றும் இலக்கண உதவியுடன் L2 பயன்படுத்தவும்",
-    "definitionsToolName": "வார்த்தை வரையறைகள்",
-    "definitionsToolDescription": "செயலாக்கப்பட்டால், நீல நிறத்தில் கீழே உள்ள வார்த்தைகளை கிளிக் செய்து வரையறைகளைப் பெறலாம். வரையறைகளை அணுகுவதற்காக செய்திகள் மீது கிளிக் செய்யவும்.",
     "welcomeBack": "மீண்டும் வரவேற்கிறோம்! நீங்கள் 2023-2024 பைலட் பகுதியாக இருந்தால், உங்கள் சிறப்பு பைலட் சந்தாவுக்காக எங்களை தொடர்பு கொள்ளவும். நீங்கள் ஆசிரியராக இருந்தால் (அல்லது உங்கள் நிறுவனம் உங்கள் வகுப்புக்கான உரிமங்களை வாங்கியிருந்தால்), ஆசிரியர் சந்தாவுக்காக எங்களை தொடர்பு கொள்ளவும்.",
     "promotionalSubscriptionDesc": "நீங்கள் தற்போது வாழ்நாள் விளம்பர சந்தாவை பெற்றுள்ளீர்கள். உங்கள் சந்தாவை மாற்ற உதவிக்கு support@pangea.chat க்கு செய்தி அனுப்பவும்.",
     "originalSubscriptionPlatform": "கொள்முதல் செய்யப்பட்ட சந்தா {purchasePlatform} மூலம்",
@@ -3312,17 +3302,8 @@
     "introductions": "அறிமுகங்கள்",
     "announcements": "அறிவிப்புகள்",
     "activities": "செயல்பாடுகள்",
-    "access": "அணுகல்",
-    "howSpaceCanBeFound": "இந்த பாடத்திட்டம் எப்படி கண்டுபிடிக்கலாம்",
     "private": "தனிப்பட்ட",
-    "cannotBeFoundInSearch": "தேடலில் கண்டுபிடிக்க முடியாது",
     "public": "பொது",
-    "visibleToCommunity": "\"பங்கேயா\" என்ற விரிவான பங்கேயா சமூகத்திற்கு காண்பிக்கப்படுகின்றது",
-    "howSpaceCanBeJoined": "இந்த பாடத்திட்டம் எப்படி சேர்க்கலாம்",
-    "canBeFoundVia": "கண்டுபிடிக்கப்படலாம்:",
-    "canBeFoundViaInvitation": "• அழைப்பு",
-    "canBeFoundViaCodeOrLink": "• குறியீடு அல்லது இணைப்பு",
-    "canBeFoundViaKnock": "• சேர்க்க கோரிக்கை மற்றும் நிர்வாக அனுமதி",
     "sendActivities": "செயல்பாடுகளை அனுப்பவும்",
     "directMessage": "நேரடி செய்தி",
     "newDirectMessage": "புதிய நேரடி செய்தி",
@@ -3374,7 +3355,6 @@
     "inviteDesc": "பயனர்பெயர், குறியீடு அல்லது இணைப்பு மூலம்",
     "editCourseDesc": "இங்கே நீங்கள் பாடத்தின் தலைப்பு, விளக்கம் ஆகியவற்றை திருத்தலாம்.",
     "permissionsDesc": "யார் பயனர்களை அழைக்கலாம், செய்திகள் அனுப்பலாம், உரையாடலை உருவாக்கலாம் போன்ற அனுமதிகளை அமைக்கவும்.",
-    "accessDesc": "உங்கள் பாடத்தைக் உலகிற்கு திறக்கலாம்! அல்லது, தனிப்பட்ட மற்றும் பாதுகாப்பானதாக மாற்றவும்.",
     "deleteDesc": "பாடத்தைக் நீக்குவதற்கு மட்டுமே நிர்வாகிகள் அனுமதிக்கின்றனர். இது அனைத்து பயனர்களையும் நீக்கி, தேர்ந்தெடுத்த அனைத்து உரையாடல்களையும் அழிக்கும் அழிப்பான நடவடிக்கை. கவனமாக செயல்படவும்.",
     "whatNow": "இப்போது என்ன?",
     "chooseNextActivity": "உங்கள் அடுத்த செயல்பாட்டை தேர்ந்தெடுக்கவும்!",
@@ -3464,14 +3444,6 @@
         "placeholders": {}
     },
     "@taTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
         "type": "String",
         "placeholders": {}
     },
@@ -3699,22 +3671,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -3732,14 +3688,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -5682,47 +5630,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -5958,10 +5870,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7744,11 +7652,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "இயல்பாக, பாடங்கள் பொதுவாக தேடக்கூடியவை மற்றும் சேர்வதற்கு நிர்வாகத்தின் அங்கீகாரம் தேவை. நீங்கள் எப்போது வேண்டுமானாலும் இந்த அமைப்புகளை திருத்தலாம்.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "நீங்கள் எது மொழி கற்றுக்கொள்கிறீர்கள்?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8613,11 +8516,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "மற்றவர்கள் உங்கள் பாடத்திற்காக தேட அனுமதிக்கவும்",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "ஒரு உரையாடலை தவறவிடாதீர்கள்!",
     "enableNotificationsDesc": "Pangea Chat க்கான அறிவிப்புகளை அனுமதிக்கவும் மற்றும் உங்கள் மொழி நண்பர்களுடன் இணைந்திருங்கள்!",
     "enableNotifications": "அறிவிப்புகளை அனுமதிக்கவும்",
@@ -8710,7 +8608,6 @@
     },
     "readingAssistanceTutorialCollectToken": "கற்றுக்கொள்ள மேலும் தகவலுக்கு வார்த்தைகளை தேர்ந்தெடுக்கவும்",
     "requireAnalyticsAccessTitle": "சேர்வதற்கு பகுப்பாய்வு அணுகல் தேவை",
-    "requireAnalyticsAccessDesc": "பங்கேற்பாளர்கள் இந்த பாடத்தில் சேர்வதற்கு தங்கள் கற்றல் பகுப்பாய்வுக்கு அணுகலை வழங்க வேண்டும்",
     "analyticsAccessNoticeTitle": "பகுப்பாய்வு அணுகல் தேவை",
     "analyticsAccessNoticeDesc": "இந்த பாடத்தில் சேர்வதன் மூலம், நீங்கள் நிர்வாகிகளுக்கு உங்கள் கற்றல் பகுப்பாய்வுக்கு அணுகலை வழங்க ஒப்புக்கொள்கிறீர்கள்.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8718,10 +8615,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8954,28 +8847,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "உச்சரிப்பு கருவிகள்",
-    "audioTranscription": "ஏ.ஐ. ஒலிப்பதிவு",
-    "visualLearnerSupport": "காணொளி கற்றல் ஆதரவு",
-    "instantWritingTranslation": "உடனடி எழுத்து மொழிபெயர்ப்பு",
     "personalizedPracticeExercises": "தனிப்பயனாக்கப்பட்ட பயிற்சி பயிற்சிகள்",
     "vocabularyFlashcards": "வார்த்தை ஃபிளாஷ்கார்டுகள்",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9576,8 +9449,8 @@
     "rateActivityThanks": "உங்கள் கருத்துகளுக்கு நன்றி!",
     "activityRatingMeterLabel": "{percent}% நேர்மறை ({count, plural, =1{1 மதிப்பீடு} other{{count} மதிப்பீடுகள்}})",
     "newActivityBadge": "புதியது",
-    "exitVocabPracticeSession": "தற்போதைய உங்கள் சொற்களஞ்சியப் பயிற்சி அமர்வின் முன்னேற்றம் சேமிக்கப்படாது.",
-    "exitGrammarPracticeSession": "தற்போதைய உங்கள் இலக்கணப் பயிற்சி அமர்வின் முன்னேற்றம் சேமிக்கப்படாது.",
+    "exitVocabPracticeSession": "இது உங்கள் தற்போதைய சொற்களஞ்சியப் பயிற்சியை முடிக்கும். நீங்கள் சம்பாதித்த XP-ஐ வைத்திருப்பீர்கள், ஆனால் முடிப்பதற்கான எந்த போனஸையும் இழப்பீர்கள்.",
+    "exitGrammarPracticeSession": "இது உங்கள் தற்போதைய இலக்கணப் பயிற்சியை முடிக்கும். நீங்கள் சம்பாதித்த XP-ஐ வைத்திருப்பீர்கள், ஆனால் முடிப்பதற்கான எந்த போனஸையும் இழப்பீர்கள்.",
     "activityFilterButtonsLabel": "நிலை, வீரர்கள் மற்றும் நிலை வடிகட்டி பொத்தான்கள்",
     "mapFilterAllLevels": "அனைத்து நிலைகளும்",
     "mapFilterAllPlayers": "அனைத்து வீரர்களும்",
@@ -10020,14 +9893,11 @@
     "readAloudHeardAll": "ஒவ்வொரு வார்த்தையும் கேட்கப்பட்டது!",
     "readAloudNotHeard": "{count, plural, =1{1 வார்த்தை கேட்கப்படவில்லை} other{{count} வார்த்தைகள் கேட்கப்படவில்லை}}",
     "readAloudTriesLeft": "{count, plural, =1{1 முயற்சி மீதமுள்ளது} other{{count} முயற்சிகள் மீதமுள்ளன}}",
-    "readAloudHeardTranscript": "கேட்கப்பட்டது: {transcript}",
     "readAloudTranscribeFailed": "உங்கள் பதிவை மாற்ற முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
-    "readAloudMicUnavailable": "மைக்ரோஃபோன் எதுவும் கிடைக்கவில்லை, எனவே இந்த வார்த்தை அதற்குப் பதிலாக ஒரு அர்த்தப் பயிற்சியாகும்.",
     "readAloudExample": "உதாரணம்",
     "readAloudStartOver": "மீண்டும் தொடங்கு",
     "readAloudStarting": "மைக்ரோஃபோனைத் தயார் செய்கிறது…",
     "readAloudListening": "கேட்டுக் கொண்டிருக்கிறது…",
-    "readAloudTake": "{number} எடு",
     "videoWontPlayHere": "இந்த வீடியோ இங்கே பிளே ஆகாது.",
     "watchOnYoutube": "YouTube-ல் பாருங்கள்",
     "practiceStartWordCount": "{count, plural, =1{பயிற்சி செய்ய ஒரு சொல்} other{பயிற்சி செய்ய சொற்கள்}}",
@@ -10036,6 +9906,7 @@
     "analyticsSharedOnJoin": "{course} இல் உள்ள உங்கள் ஆசிரியர்கள் இப்போது உங்கள் கற்றல் முன்னேற்றத்தைக் காணலாம்.",
     "sharedAnalyticsTitle": "பகிரப்பட்ட கற்றல் முன்னேற்றம்",
     "sharedAnalyticsDesc": "இந்தக் கோர்ஸ்களில் உள்ள ஆசிரியர்கள் உங்கள் கற்றல் முன்னேற்றத்தைக் காணலாம். பகிர்வதை நிறுத்த ஒரு கோர்ஸிலிருந்து வெளியேறவும்.",
+    "sharedAnalyticsDescNoLeave": "இந்தக் கோர்ஸ்களில் உள்ள ஆசிரியர்கள் உங்கள் கற்றல் முன்னேற்றத்தைக் காணலாம்.",
     "sharedAnalyticsNone": "நீங்கள் எந்தக் கோர்ஸுடனும் உங்கள் கற்றல் முன்னேற்றத்தைப் பகிரவில்லை.",
     "sharedAnalyticsOthersTitle": "உங்கள் முன்னேற்றத்தைப் பார்க்கக்கூடிய மற்றவர்கள்",
     "removeAnalyticsAccess": "அணுகலை அகற்று",
@@ -10097,8 +9968,151 @@
     "endActivityGoalsLeftTitle": "செயல்பாட்டை முடிக்கவா?",
     "endActivityGoalsLeftMessage": "உங்கள் இலக்குகளில் சில முடிக்கப்பட்டதாகக் குறிக்கப்படவில்லை.",
     "endActivityFinishedAllGoals": "எனது இலக்குகள் அனைத்தையும் முடித்துவிட்டேன்",
-    "endActivityJustEnd": "முடித்துவிடு",
+    "endActivityJustEnd": "எப்படியும் முடிக்கவும்",
     "endActivityClaimFailed": "உங்கள் இலக்குகளை முடித்துவிட்டீர்கள் என்பதை எங்களால் அனுப்ப முடியவில்லை.",
     "emptyCoursePlan": "இந்த பாடத்திட்டத்தில் இன்னும் செயல்பாடுகள் இல்லை",
-    "practiceChooseAType": "தொடங்குவதற்கு ஒரு பயிற்சி வகையைத் தேர்ந்தெடுக்கவும்"
+    "practiceChooseAType": "தொடங்குவதற்கு ஒரு பயிற்சி வகையைத் தேர்ந்தெடுக்கவும்",
+    "protectedUnavailable": "இது இப்போதைக்கு கிடைக்கவில்லை, பிறகு மீண்டும் முயற்சிக்கவும்.",
+    "protectedAskedToManage": "உங்கள் ஆசிரியர் {course} இல் உங்கள் கணக்கை நிர்வகிக்கக் கேட்டார்",
+    "protectedDeclineLeaves": "நீங்கள் மறுத்தால், நீங்கள் {course} ஐ விட்டு வெளியேறுவீர்கள்.",
+    "managedByCourse": "{course} ஆல் நிர்வகிக்கப்படுகிறது",
+    "graduatedTitle": "பட்டம் பெற்றவர்",
+    "sessionFinished": "மிகவும் தாமதம்! இந்தச் செயல்பாடு முடிந்துவிட்டது.",
+    "scanQrCodeCameraDenied": "Pangea Chat உங்கள் கேமராவைப் பயன்படுத்த முடியாது. அதற்குப் பதிலாக உங்கள் குறியீட்டை உள்ளிடவும் அல்லது உங்கள் ஃபோனின் அமைப்புகளில் கேமரா அணுகலை அனுமதிக்கவும்.",
+    "graduatedFromCourse": "நீங்கள் {course} முடித்துவிட்டீர்கள்",
+    "graduatedYouKeep": "உங்கள் நிலை, நட்சத்திரங்கள் மற்றும் சொல்வளம் உங்களிடமே இருக்கும். இந்தப் பாடநெறியின் அரட்டைகளை நீங்கள் இன்னும் படிக்கலாம்.",
+    "graduatedYouCanNow": "இப்போது பட்டியலிடப்பட்ட பாடநெறிகளில் சேரலாம், உங்கள் சொந்த அமைப்புகளையும் மாற்றலாம்.",
+    "protectedInCourse": "இந்தப் பாடநெறியில்",
+    "protectedOutsideCourse": "இந்தப் பாடநெறிக்கு வெளியே",
+    "protectedCourseChatsControl": "பாடநெறி அரட்டைகள் மற்றும் அமர்வுகள்",
+    "protectedOtherCoursesControl": "பிற பாடநெறிகளில் சேருதல்",
+    "graduatedNextCanDo": "உங்கள் அடுத்த {canDo}-க்குச் செல்லுங்கள்",
+    "seatInviteOtherEmailTitle": "{email} பயன்படுத்தவில்லையா?",
+    "seatInviteAppleApprovalNote": "நீங்கள் உங்கள் மின்னஞ்சலை Apple உடன் மறைத்தால், உங்கள் ஆசிரியர் அதை அங்கீகரிக்க வேண்டும்.",
+    "seatInviteOtherEmailApprovalMessage": "நீங்கள் பாடத்திட்டத்தில் இணைவீர்கள், ஆனால் உங்கள் ஆசிரியர் இந்த முகவரியை அங்கீகரிக்க வேண்டும்.",
+    "seatInviteUseInvitedEmail": "{email} ஐப் பயன்படுத்து",
+    "seatInviteContinueAnyway": "எப்படியும் தொடரவும்",
+    "protectedRefusedMessagesOutside": "இந்த பாடத்திட்டத்திற்கு வெளியே செய்திகள் முடக்கப்பட்டுள்ளன.",
+    "protectedRefusedCallsOutside": "இந்த பாடத்திட்டத்திற்கு வெளியே அழைப்புகள் முடக்கப்பட்டுள்ளன.",
+    "protectedRefusedCoursesOutside": "பிற பாடத்திட்டங்களில் சேர்வது முடக்கப்பட்டுள்ளது.",
+    "protectedRefusedMessages": "செய்திகள் முடக்கப்பட்டுள்ளன.",
+    "protectedRefusedCalls": "அழைப்புகள் முடக்கப்பட்டுள்ளன.",
+    "protectedRefusedCourseChats": "பாடத்திட்ட அரட்டைகள் மற்றும் அமர்வுகள் முடக்கப்பட்டுள்ளன.",
+    "courseChatsTurnedOff": "பாடத்திட்ட அரட்டைகள் முடக்கப்பட்டுள்ளன. அவை மீண்டும் இயக்கப்படும் வரை அல்லது நீங்கள் தேர்ச்சி பெறும் வரை பூட்டப்பட்டிருக்கும்.",
+    "protectedRefusedTheirMessages": "இந்த நபருக்கான செய்திகள் முடக்கப்பட்டுள்ளன.",
+    "protectedRefusedTheirCalls": "இந்த நபருக்கான அழைப்புகள் முடக்கப்பட்டுள்ளன.",
+    "protectedRefusedTheirCourseChats": "இந்த நபருக்கான பாடத்திட்ட அரட்டைகள் மற்றும் அமர்வுகள் முடக்கப்பட்டுள்ளன.",
+    "protectedRefusedTheirCourses": "இந்த நபருக்கான பிற பாடத்திட்டங்களில் சேர்வது முடக்கப்பட்டுள்ளது.",
+    "callTranscriptReasonNotCarrier": "{name} இன் அழைப்பு அவர்களின் மற்றொரு சாதனத்தில் பதிவு செய்யப்பட்டது, இதில் அல்ல, எனவே இந்தச் சாதனத்திலிருந்து எந்தப் பதிவும் வரவில்லை.",
+    "callTranscriptReasonTapFailed": "{name} இன் சாதனம் இந்த அழைப்பின் போது அதன் சொந்த ஆடியோவைப் பதிவு செய்ய முடியவில்லை, எனவே அவர்கள் சொன்ன எதுவும் படியெடுக்கப்படவில்லை.",
+    "callTranscriptReasonTapFailedPartial": "{name} இன் சாதனம் அழைப்பின் நடுவில் அதன் சொந்த ஆடியோவைப் பதிவு செய்வதை நிறுத்திவிட்டது, எனவே அவர்கள் சொன்ன மீதிப் பகுதி இல்லை.",
+    "callTranscriptReasonRecoveredPartial": "அழைப்பின் போது {name} இன் சாதனத்தில் ஆப் மூடப்பட்டது. அது மூடப்படுவதற்கு முன் சேமிக்கப்பட்டவை மட்டுமே இங்கே உள்ளன.",
+    "playLevelTitle": "நீங்கள் எப்படி விளையாட விரும்புகிறீர்கள்?",
+    "playLevelEasy": "எளிது",
+    "playLevelMedium": "நடுத்தரம்",
+    "playLevelHard": "கடினம்",
+    "activityCallFull": "இந்தச் செயல்பாடு ஏற்கனவே நிரம்பியுள்ளது, எனவே அழைப்பு நிராகரிக்கப்பட்டது.",
+    "activityCallJoinFailed": "இந்த அழைப்பிற்கான செயல்பாட்டைத் திறக்க முடியவில்லை, எனவே அழைப்பு நிராகரிக்கப்பட்டது.",
+    "activityCallIncoming": "செயல்பாடு: {title}",
+    "activityCallRecordingNotice": "இந்த அழைப்பு படியெடுக்கப்பட்டு செயல்பாட்டில் சேமிக்கப்படுகிறது. ஆசிரியர்கள் உட்பட செயல்பாட்டில் உள்ள அனைவரும் அதைப் படிக்கவும் கேட்கவும் முடியும்.",
+    "activityCallSaving": "உங்கள் அழைப்பைச் சேமித்து உங்கள் இலக்குகளைச் சரிபார்க்கிறது",
+    "activityCallStillSaving": "உங்கள் அழைப்பு இன்னும் சேமிக்கப்பட்டு வருகிறது. நீங்கள் வெளியேறலாம்; அது தானாகவே முடிந்துவிடும்.",
+    "activityCallPartner": "அழைப்பு",
+    "activityCallAgain": "மீண்டும் அழைக்கவும்",
+    "activityCallAFriend": "ஒரு நண்பரை அழைக்கவும்",
+    "activityCallImDone": "நான் முடித்துவிட்டேன்",
+    "activityCallPangeaBot": "பாங்கேயா பாட்டிற்கு அழைக்கவும்",
+    "botCallSayHello": "தொடங்க வணக்கம் சொல்லுங்கள்",
+    "botCallShowCaptions": "தலைப்புகள்",
+    "botCallHideCaptions": "தலைப்புகளை மறை",
+    "botCallRepeat": "மீண்டும் சொல்லுங்கள்",
+    "botCallRepeatTooltip": "பாங்கேயா பாட் அதன் கடைசி வரியை மீண்டும், மெதுவாகச் சொல்கிறது",
+    "botCallHint": "குறிப்பு",
+    "botCallHintTooltip": "அடுத்து நீங்கள் சொல்லக்கூடிய ஒரு வாக்கியத்தைக் காட்டு",
+    "botCallHintHeading": "நீங்கள் சொல்லலாம்",
+    "activityCallCoursemates": "வகுப்புத் தோழர்கள்",
+    "callTimeLeft": "{time} மீதமுள்ளது",
+    "botCallDailyCap": "இன்றைய 3 பாட் அழைப்புகளை நீங்கள் பயன்படுத்திவிட்டீர்கள். நாளை மீண்டும் முயற்சிக்கவும் அல்லது ஒரு நண்பரை அழைக்கவும்.",
+    "botCallNotThisActivity": "இந்தச் செயல்பாட்டை பாட் மூலம் விளையாட முடியாது.",
+    "botCallUnavailable": "பாட் இப்போதைக்கு அழைப்புகளை எடுக்க முடியாது. விரைவில் மீண்டும் முயற்சிக்கவும்.",
+    "activityCallNotScoredTitle": "உங்கள் பேச்சு மதிப்பிடப்படாது",
+    "activityCallNotScoredMessage": "அழைப்பில் நீங்கள் சொல்வதை மதிப்பிட ப்ரோ தேவை. நீங்கள் இன்னும் அழைக்கலாம் மற்றும் விளையாடலாம்.",
+    "activityCallAnyway": "எப்படியும் அழைக்கவும்",
+    "activityCallNotReachable": "அவர்களை இன்னும் அழைக்க முடியாது. அவர்கள் ஆப்பைத் திறந்தவுடன் மீண்டும் முயற்சிக்கவும்.",
+    "activityCallNoFriends": "அழைக்க எந்தத் தொடர்புகளும் இல்லை. முதலில் ஒருவருடன் உரையாடலைத் தொடங்குங்கள்.",
+    "playLevelEasyDescription": "மொழிபெயர்ப்பு, இலக்கணம் மற்றும் வார்த்தை உதவி ஆகியவற்றுடன் உரை மற்றும் குரல் செய்திகள்.",
+    "playLevelMediumDescription": "வார்த்தை உதவியுடன் உரை மற்றும் குரல் செய்திகள்.",
+    "playLevelHardDescription": "நிகழ்நேர குரல் அழைப்புகள்.",
+    "tutorialSequenceTitlePlayLevels": "ஒரு நிலையைத் தேர்ந்தெடுப்பது",
+    "tutorialPlayLevels": "அதிக சிரம நிலைகளில் அதிக XP ஐப் பெறுங்கள்.",
+    "proFeatureListening": "கேட்கும் பயிற்சி மற்றும் உச்சரிப்பு வழிகாட்டிகள்",
+    "proFeatureSpeaking": "உண்மையான பேசும் பயிற்சி",
+    "proFeatureVoiceCalls": "நிகழ்நேர AI குரல் அழைப்புகள்",
+    "proFeatureTranslationGrammar": "ஊடாடும் மொழிபெயர்ப்பு மற்றும் இலக்கண உதவி",
+    "leaveThisActivity": "இந்தச் செயல்பாட்டிலிருந்து வெளியேறவா?",
+    "subscriptionFreeUntilNoCard": "{date} வரை இலவசம். கார்டு எதுவும் இல்லாததால், உங்கள் திட்டம் அதனுடன் முடிவடைகிறது.",
+    "subscriptionNoCardEndsOn": "கார்டு எதுவும் இல்லாததால், உங்கள் திட்டம் {date} அன்று முடிவடைகிறது.",
+    "subscriptionFullPriceFrom": "{date} முதல் முழு விலை ({price})",
+    "subscriptionFullPriceFromDate": "{date} முதல் முழு விலை",
+    "addACard": "கார்டைச் சேர்",
+    "fullPriceStruck": "முழு விலை {price}",
+    "goals": "இலக்குகள்",
+    "activityQuestions": "கேள்விகள்",
+    "goalXpEach": "ஒவ்வொன்றிற்கும் +{xp} XP",
+    "jumpToActivityMedia": "புகைப்படம் அல்லது வீடியோவிற்குச் செல்லவும்",
+    "allGoalsCompletedHint": "அனைத்து இலக்குகளும் நிறைவடைந்தன. நீங்கள் உரையாடி முடித்ததும் இங்கே கிளிக் செய்யவும்.",
+    "allGoalsCompletedHintTouch": "அனைத்து இலக்குகளும் நிறைவடைந்தன. நீங்கள் உரையாடி முடித்ததும் இங்கே தட்டவும்.",
+    "allQuestionsAnsweredHint": "அனைத்து கேள்விகளுக்கும் பதிலளிக்கப்பட்டது. நீங்கள் உரையாடி முடித்ததும் இங்கே கிளிக் செய்யவும்.",
+    "allQuestionsAnsweredHintTouch": "அனைத்து கேள்விகளுக்கும் பதிலளிக்கப்பட்டது. நீங்கள் உரையாடி முடித்ததும் இங்கே தட்டவும்.",
+    "protectedRefusedMediaOutside": "இந்த பாடத்திட்டத்திற்கு வெளியே உள்ள படங்கள் மற்றும் வீடியோக்கள் முடக்கப்பட்டுள்ளன.",
+    "protectedRefusedMedia": "படங்கள் மற்றும் வீடியோக்கள் முடக்கப்பட்டுள்ளன.",
+    "coursePlanNotChanged": "பாடநெறித் திட்டம் மாற்றப்படவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+    "courseCanDoListNotSaved": "உங்கள் பாடநெறி உருவாக்கப்பட்டது, ஆனால் அதன் {canDo} பட்டியல் சேமிக்கப்படவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+    "coursePlanSavedCanDoListNotSaved": "பாடத்திட்டம் சேமிக்கப்பட்டது, ஆனால் அதன் {canDo} பட்டியல் சேமிக்கப்படவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+    "protectedRefusedSetBy": "{refusal} {teacher} ஆல் அமைக்கப்பட்டது.",
+    "whoCanJoin": "யார் சேரலாம்?",
+    "approvalRequired": "அனுமதி தேவை",
+    "courseAccessCodeNote": "உங்கள் கோர்ஸ் குறியீடு அல்லது அழைப்பு உள்ள மாணவர்கள், நீங்கள் எதைத் தேர்ந்தெடுத்தாலும் உடனடியாகச் சேரலாம்.",
+    "requireAnalyticsAccessSummary": "மாணவர்கள் சேரும்போது அவர்களின் கற்றல் முன்னேற்றத்தை உங்களுடன் பகிர்ந்துகொள்வார்கள்.",
+    "courseAccessProtected": "பாதுகாக்கப்பட்டது",
+    "courseKindPublicDesc": "கற்றல் உலக சமூகங்களுக்காக.\nபாடத் தேடலில் பட்டியலிடப்பட்டுள்ளது. யார் வேண்டுமானாலும் சேரலாம்.",
+    "courseKindApprovalRequiredDesc": "கட்டுப்படுத்தப்பட்ட சேர்க்கையுடன் கூடிய ஆன்லைன் பள்ளிகளுக்காக.\nபாடத் தேடலில் பட்டியலிடப்பட்டுள்ளது. யார் சேரலாம் என்பதை நீங்கள் அங்கீகரிக்கிறீர்கள்.",
+    "courseKindPrivateDesc": "திறந்த சேர்க்கை இல்லாத நிறுவனங்களுக்காக.\nபாடத் தேடலில் பட்டியலிடப்படவில்லை. யார் சேரலாம் என்பதை நீங்கள் கட்டுப்படுத்துகிறீர்கள்.",
+    "courseKindProtectedDesc": "சிறார்களைக் கொண்ட நிறுவனங்களுக்காக.\nபாடத் தேடலில் பட்டியலிடப்படவில்லை. யார் சேரலாம் என்பதை நீங்கள் கட்டுப்படுத்துகிறீர்கள். மாணவர் கணக்குகள் இந்தக் கல்விப் பிரிவால் நிர்வகிக்கப்படுகின்றன.",
+    "courseKindProtectedHow": "சரிபார்க்கப்பட்ட கல்வியாளர் மட்டுமே, கல்வியாளர் டாஷ்போர்டிலிருந்து பாதுகாக்கப்பட்ட கல்விப் பிரிவை உருவாக்க முடியும்.",
+    "courseKindProtectedLocked": "இந்தக் கல்விப் பிரிவு பாதுகாக்கப்பட்டது. இதன் வகையை கல்வியாளர் டாஷ்போர்டிலிருந்து மட்டுமே மாற்ற முடியும்.",
+    "signedInAs": "{account} ஆக உள்நுழைந்துள்ளீர்கள்",
+    "notYou": "நீங்கள் இல்லையா?",
+    "userRole": "பங்கு",
+    "showEmojis": "எமோஜிகளைக் காட்டு",
+    "showTranscriptions": "படியெடுத்தல்களைக் காட்டு",
+    "readAloudMicUnavailableTitle": "மைக்ரோஃபோன் இல்லை",
+    "readAloudMicUnavailableBody": "பேசிப் பயிற்சி செய்ய மைக்ரோஃபோன் தேவை. இந்த அமர்வின் மீதமுள்ள பகுதிக்கு, நீங்கள் சத்தமாகப் படிக்க வேண்டிய வார்த்தைகள் அதற்குப் பதிலாக அர்த்தப் பயிற்சிகளாக மாறும்.",
+    "practiceSkillPausedToday": "இந்த வார்த்தைகளை இன்று நீங்கள் இப்படித்தான் பயிற்சி செய்தீர்கள். நாளை மீண்டும் முயற்சிக்கவும்.",
+    "practiceSkillNeedsConnection": "இணைய இணைப்பு தேவை.",
+    "practiceSkillMeaningOnly": "இந்த பயிற்சி அர்த்தங்களை மட்டுமே உள்ளடக்கியது.",
+    "playLevelEasyTileLine": "முழு உதவி",
+    "playLevelMediumTileLine": "வார்த்தை உதவி",
+    "playLevelHardTileLine": "குரல் அழைப்பு",
+    "moderationRefusedName": "தானியங்கு வடிகட்டி இந்த பெயரை அனுமதிக்கவில்லை. வேறு பெயரைத் தேர்ந்தெடுக்கவும். இது தவறு என்று நீங்கள் நினைத்தால், உங்கள் ஆசிரியரிடம் தெரிவிக்கவும்.",
+    "moderationRefusedUsername": "தானியங்கு வடிகட்டி இந்த பயனர் பெயரை அனுமதிக்கவில்லை. வேறு பயனர் பெயரைத் தேர்ந்தெடுக்கவும். இது தவறு என்று நீங்கள் நினைத்தால், உங்கள் ஆசிரியரிடம் தெரிவிக்கவும்.",
+    "accountPausedSendRetry": "அனுப்ப முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.",
+    "translationOffInMedium": "{level} நிலையில் மொழிபெயர்ப்பு முடக்கப்பட்டுள்ளது.",
+    "writingHelpOffInMedium": "{level} நிலையில் எழுத்து உதவி முடக்கப்பட்டுள்ளது.",
+    "freeProCodeOffer": "{months, plural, =1{இந்தக் குறியீடு உங்களுக்கு 1 மாத Pro-வை இலவசமாக வழங்குகிறது.} other{இந்தக் குறியீடு உங்களுக்கு {months} மாத Pro-வை இலவசமாக வழங்குகிறது.}}",
+    "claimFreePro": "இலவச Pro-வைப் பெறுங்கள்",
+    "claimFreeProOnWeb": "இணையத்தில் பெறுங்கள்",
+    "freeProClaimed": "உங்களுக்கு {date} வரை Pro உள்ளது.",
+    "alreadyHaveProUntil": "உங்களுக்கு {date} வரை Pro ஏற்கனவே உள்ளது. இந்தக் குறியீடு இன்னும் பயன்படுத்தப்படவில்லை, எனவே நீங்கள் இதை மற்றவர்களுக்குக் கொடுக்கலாம்.",
+    "alreadyHavePro": "உங்களுக்கு Pro ஏற்கனவே உள்ளது. இந்தக் குறியீடு இன்னும் பயன்படுத்தப்படவில்லை, எனவே நீங்கள் இதை மற்றவர்களுக்குக் கொடுக்கலாம்.",
+    "practiceGrammarName": "இலக்கணப் பெயர்",
+    "practiceCorrectionReview": "திருத்த மறுபரிசீலனை",
+    "practiceGrammarTypeNothingNow": "தற்போது இந்த வழியில் பயிற்சி செய்ய எதுவும் இல்லை. தொடர்ந்து அரட்டையடிக்கவும் அல்லது நாளை மீண்டும் முயற்சிக்கவும்.",
+    "grammarPractice": "இலக்கணப் பயிற்சி",
+    "vocabPractice": "சொல்லகராதிப் பயிற்சி",
+    "courseInviteEmailHint": "உங்கள் பாடத்திட்டம் உங்களைக் கண்டறிய {email} ஐப் பயன்படுத்தவும்.",
+    "courseInviteOtherEmailMessage": "நீங்கள் இன்னும் பாடத்திட்டத்தில் சேருவீர்கள்.",
+    "accountPausedByCourse": "{course} உங்கள் கணக்கை இடைநிறுத்தியுள்ளது. இது குறித்துக் கேட்க, பாடத்திட்டத்தின் நிர்வாகிகளைத் தொடர்பு கொள்ளவும்.",
+    "accountPausedByYourCourse": "உங்கள் பாடத்திட்டம் உங்கள் கணக்கை இடைநிறுத்தியுள்ளது. இது குறித்துக் கேட்க, உங்கள் பாடத்திட்டத்தின் நிர்வாகிகளைத் தொடர்பு கொள்ளவும்.",
+    "accountPausedByPangea": "Pangea உங்கள் கணக்கை இடைநிறுத்தியுள்ளது. இது குறித்துக் கேட்க, Pangea ஆதரவைத் தொடர்பு கொள்ளவும்."
 }

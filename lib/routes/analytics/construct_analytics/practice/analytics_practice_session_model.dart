@@ -14,8 +14,56 @@ import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practi
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_target.dart';
 
+/// Where an example message came from: the chat, who sent it and when,
+/// shown above the example so the learner can place the sentence.
+class ExampleMessageSource {
+  final String roomId;
+  final String eventId;
+  final String senderId;
+  final DateTime timestamp;
+
+  const ExampleMessageSource({
+    required this.roomId,
+    required this.eventId,
+    required this.senderId,
+    required this.timestamp,
+  });
+
+  Map<String, dynamic> toJson() => {
+    'room_id': roomId,
+    'event_id': eventId,
+    'sender_id': senderId,
+    'timestamp': timestamp.millisecondsSinceEpoch,
+  };
+
+  /// Null for a session stored before the source was recorded.
+  static ExampleMessageSource? fromJson(Object? json) {
+    if (json is! Map<String, dynamic>) return null;
+    final roomId = json['room_id'];
+    final eventId = json['event_id'];
+    final senderId = json['sender_id'];
+    final timestamp = json['timestamp'];
+    if (roomId is! String ||
+        eventId is! String ||
+        senderId is! String ||
+        timestamp is! int) {
+      return null;
+    }
+    return ExampleMessageSource(
+      roomId: roomId,
+      eventId: eventId,
+      senderId: senderId,
+      timestamp: DateTime.fromMillisecondsSinceEpoch(timestamp),
+    );
+  }
+}
+
 class ExampleMessageInfo {
   final List<InlineSpan> exampleMessage;
+
+  /// The message the example was cut from. Null for an example restored from
+  /// a session stored before it was recorded.
+  final ExampleMessageSource? source;
 
   /// The message offset of the first character of the spans' text (the
   /// ellipsis markers aside), so a token's offset maps to an index into that
@@ -24,7 +72,23 @@ class ExampleMessageInfo {
   /// offset is: a message may open with characters no token covers.
   final int textOffset;
 
-  const ExampleMessageInfo({required this.exampleMessage, this.textOffset = 0});
+  /// The message's tokens that fall inside the example, with their message
+  /// offsets, so each word can open its word card. Empty for an example
+  /// stored before they were recorded, which then shows as plain text.
+  final List<PangeaToken> tokens;
+
+  /// The message offset of the practised word, which is left without a word
+  /// card so the example does not give the answer away. Null when the
+  /// example has no single target.
+  final int? targetOffset;
+
+  const ExampleMessageInfo({
+    required this.exampleMessage,
+    this.textOffset = 0,
+    this.source,
+    this.tokens = const [],
+    this.targetOffset,
+  });
 
   Map<String, dynamic> toJson() {
     final segments = <Map<String, dynamic>>[];
@@ -38,7 +102,13 @@ class ExampleMessageInfo {
       }
     }
 
-    return {'segments': segments, 'text_offset': textOffset};
+    return {
+      'segments': segments,
+      'text_offset': textOffset,
+      'source': source?.toJson(),
+      'tokens': tokens.map((t) => t.toJson()).toList(),
+      'target_offset': targetOffset,
+    };
   }
 
   factory ExampleMessageInfo.fromJson(Map<String, dynamic> json) {
@@ -60,6 +130,12 @@ class ExampleMessageInfo {
     return ExampleMessageInfo(
       exampleMessage: spans,
       textOffset: json['text_offset'] as int? ?? 0,
+      source: ExampleMessageSource.fromJson(json['source']),
+      tokens: [
+        for (final token in json['tokens'] as List? ?? const [])
+          if (token is Map<String, dynamic>) PangeaToken.fromJson(token),
+      ],
+      targetOffset: json['target_offset'] as int?,
     );
   }
 }
@@ -166,7 +242,7 @@ class AnalyticsPracticeSessionModel {
   /// screen — NOT when the session's targets were picked. Null until then, so
   /// a slow first generation never spends the learner's speed bonus before
   /// they can answer anything (#8966). See
-  /// practice-exercises.instructions.md § Loading & Generation Sequencing.
+  /// practice-exercises.instructions.md, "A session's life".
   DateTime? startedAt;
 
   final ConstructTypeEnum type;
@@ -174,14 +250,18 @@ class AnalyticsPracticeSessionModel {
   final String userL1;
   final String userL2;
 
-  /// The Mission this session is scoped to and its can-do statement, for the
-  /// panel's header (#9438); both null for an unscoped session.
+  /// The Mission this session is scoped to (#9438), or the room of the finished
+  /// activity session it is (#10060); at most one is set.
   final String? missionId;
-  final String? missionLabel;
+  final String? activityRoomId;
+
+  /// The scope's name for the panel's header: the Mission's can-do statement or
+  /// the activity's title. Null for an unscoped session.
+  final String? scopeLabel;
 
   /// Started while the app could not reach Pangea, so built only from what
   /// this device has. Kept for the whole session. See
-  /// practice-exercises.instructions.md, "Offline Practice".
+  /// practice-exercises.instructions.md, "Offline practice".
   final bool offline;
 
   /// The exercise types this vocab session practices, and those this device
@@ -192,6 +272,18 @@ class AnalyticsPracticeSessionModel {
 
   /// A vocab session's words, in the order picked; empty for grammar.
   final List<PracticeWord> words;
+
+  /// The exercise types this grammar session practices, and those this
+  /// device had material for when it was picked, for the start page's
+  /// tiles; both empty for vocab.
+  final Set<PracticeExerciseTypeEnum> grammarTypes;
+  final Set<PracticeExerciseTypeEnum> availableGrammarTypes;
+
+  /// A grammar session's targets per exercise type, each picked once when
+  /// its start page opens; empty for vocab. The tiles only decide how the
+  /// session's exercises are shared among them.
+  final Map<PracticeExerciseTypeEnum, List<AnalyticsPracticeTarget>>
+  grammarPools;
 
   /// How many exercises the session plans to show, when fewer than
   /// [AnalyticsPracticeConstants.practiceGroupSize] because some of its words
@@ -212,11 +304,15 @@ class AnalyticsPracticeSessionModel {
     required this.userL1,
     required this.userL2,
     this.missionId,
-    this.missionLabel,
+    this.activityRoomId,
+    this.scopeLabel,
     this.offline = false,
     this.skills = const {},
     this.availableSkills = const {},
     this.words = const [],
+    this.grammarTypes = const {},
+    this.availableGrammarTypes = const {},
+    this.grammarPools = const {},
     this.plannedSize,
     AnalyticsPracticeSessionState? state,
   }) : id = id ?? const Uuid().v4(),
@@ -233,7 +329,8 @@ class AnalyticsPracticeSessionModel {
     required String userL1,
     required String userL2,
     String? missionId,
-    String? missionLabel,
+    String? activityRoomId,
+    String? scopeLabel,
     bool offline = false,
   }) {
     final groupSize = AnalyticsPracticeConstants.practiceGroupSize;
@@ -256,7 +353,8 @@ class AnalyticsPracticeSessionModel {
       userL1: userL1,
       userL2: userL2,
       missionId: missionId,
-      missionLabel: missionLabel,
+      activityRoomId: activityRoomId,
+      scopeLabel: scopeLabel,
       offline: offline,
       skills: practiced,
       availableSkills: available,
@@ -273,7 +371,8 @@ class AnalyticsPracticeSessionModel {
         userL1: userL1,
         userL2: userL2,
         missionId: missionId,
-        missionLabel: missionLabel,
+        activityRoomId: activityRoomId,
+        scopeLabel: scopeLabel,
         offline: offline,
       );
 
@@ -287,8 +386,8 @@ class AnalyticsPracticeSessionModel {
   /// One exercise per word: each gets the type among [skills] it can take
   /// that has been dealt least so far. An even share keeps speaking in every
   /// session that has it on without an item that needs a microphone and the
-  /// network dominating it (practice-exercises.instructions.md, "Speaking
-  /// practice").
+  /// network dominating it (practice-targets.instructions.md, "Which words come
+  /// first").
   @visibleForTesting
   static List<AnalyticsPracticeTarget> dealSkills(
     List<PracticeWord> words,
@@ -309,6 +408,79 @@ class AnalyticsPracticeSessionModel {
       targets.add(word.targetFor(pick));
     }
     return targets;
+  }
+
+  /// A grammar session over [pools], one list of targets per exercise type.
+  /// It practices the [types] that have targets, or every type that has
+  /// some when none of [types] does, sharing its exercises evenly among them
+  /// (practice-exercises.instructions.md, "Start page").
+  factory AnalyticsPracticeSessionModel.grammar({
+    required Map<PracticeExerciseTypeEnum, List<AnalyticsPracticeTarget>> pools,
+    required Set<PracticeExerciseTypeEnum> types,
+    required String userL1,
+    required String userL2,
+    bool offline = false,
+  }) {
+    final available = {
+      for (final entry in pools.entries)
+        if (entry.value.isNotEmpty) entry.key,
+    };
+    var practiced = types.intersection(available);
+    if (practiced.isEmpty) practiced = available;
+    return AnalyticsPracticeSessionModel(
+      type: ConstructTypeEnum.morph,
+      practiceTargets: dealGrammar(
+        pools,
+        practiced,
+        total: AnalyticsPracticeConstants.targetsToGenerate,
+      ),
+      userL1: userL1,
+      userL2: userL2,
+      offline: offline,
+      grammarTypes: practiced,
+      availableGrammarTypes: available,
+      grammarPools: pools,
+    );
+  }
+
+  /// The same grammar targets shared for other start page tiles.
+  AnalyticsPracticeSessionModel withGrammarTypes(
+    Set<PracticeExerciseTypeEnum> types,
+  ) => AnalyticsPracticeSessionModel.grammar(
+    pools: grammarPools,
+    types: types,
+    userL1: userL1,
+    userL2: userL2,
+    offline: offline,
+  );
+
+  /// Corrections first on a tie: they are the learner's own mistakes.
+  static const List<PracticeExerciseTypeEnum> _grammarDealOrder = [
+    PracticeExerciseTypeEnum.grammarError,
+    PracticeExerciseTypeEnum.grammarCategory,
+  ];
+
+  /// The [types]' pools take turns, one target each, up to [total]; a pool
+  /// that runs out leaves its turns to the others, so the planned exercises
+  /// and the spares behind them are shared as evenly as the pools allow.
+  @visibleForTesting
+  static List<AnalyticsPracticeTarget> dealGrammar(
+    Map<PracticeExerciseTypeEnum, List<AnalyticsPracticeTarget>> pools,
+    Set<PracticeExerciseTypeEnum> types, {
+    required int total,
+  }) {
+    final dealt = <AnalyticsPracticeTarget>[];
+    final order = [
+      for (final type in _grammarDealOrder)
+        if (types.contains(type)) pools[type] ?? const [],
+    ];
+    for (var i = 0; dealt.length < total; i++) {
+      if (order.every((pool) => i >= pool.length)) break;
+      for (final pool in order) {
+        if (i < pool.length && dealt.length < total) dealt.add(pool[i]);
+      }
+    }
+    return dealt;
   }
 
   // Maximum activities to attempt (including skips)
@@ -338,7 +510,12 @@ class AnalyticsPracticeSessionModel {
   /// The distinct words (vocab) or grammar points among the exercises the
   /// session plans to show, which the start page counts. A spare standing in
   /// for a failed or skipped exercise can change them a little.
-  List<PracticeTarget> get plannedPoints {
+  List<PracticeTarget> get plannedPoints => [
+    for (final planned in plannedTargets) planned.target,
+  ];
+
+  /// The exercises behind [plannedPoints], one per point.
+  List<AnalyticsPracticeTarget> get plannedTargets {
     final seen = <Object>{};
     return [
       for (final planned in practiceTargets.take(_completionGoal))
@@ -347,7 +524,7 @@ class AnalyticsPracticeSessionModel {
               ? planned.target.tokens.first.vocabConstructID
               : planned.target,
         ))
-          planned.target,
+          planned,
     ];
   }
 
@@ -415,7 +592,7 @@ class AnalyticsPracticeSessionModel {
 
   /// Time a read-aloud item was on screen. It stays on the displayed clock but
   /// is taken off the speed bonus, because rushing a read defeats the point
-  /// (practice-exercises.instructions.md, "Scoring").
+  /// (speaking-practice.instructions.md, "What counts").
   void addReadAloudSeconds(int seconds) => state = state.copyWith(
     readAloudSeconds: state.readAloudSeconds + seconds,
   );
@@ -434,13 +611,16 @@ class AnalyticsPracticeSessionModel {
   void submitAnswer(List<OneConstructUse> uses) =>
       state = state.copyWith(completedUses: [...state.completedUses, ...uses]);
 
-  /// [uses] carrying this session's [id].
+  bool get isScoped => missionId != null || activityRoomId != null;
+
+  /// [uses] carrying this session's [id], and the room of the activity session
+  /// it practises, which their XP and their bonuses' then count toward.
   List<OneConstructUse> ownUses(List<OneConstructUse> uses) => [
     for (final use in uses)
       use.copyWith(
         metadata: ConstructUseMetaData(
           eventId: use.metadata.eventId,
-          roomId: use.metadata.roomId,
+          roomId: activityRoomId ?? use.metadata.roomId,
           timeStamp: use.metadata.timeStamp,
           sessionId: id,
         ),
@@ -466,7 +646,8 @@ class AnalyticsPracticeSessionModel {
       userL1: json['userL1'] as String,
       userL2: json['userL2'] as String,
       missionId: json['missionId'] as String?,
-      missionLabel: json['missionLabel'] as String?,
+      activityRoomId: json['activityRoomId'] as String?,
+      scopeLabel: json['scopeLabel'] as String?,
       offline: json['offline'] as bool? ?? false,
       state: AnalyticsPracticeSessionState.fromJson(json),
     );
@@ -481,7 +662,8 @@ class AnalyticsPracticeSessionModel {
       'userL1': userL1,
       'userL2': userL2,
       if (missionId != null) 'missionId': missionId,
-      if (missionLabel != null) 'missionLabel': missionLabel,
+      if (activityRoomId != null) 'activityRoomId': activityRoomId,
+      if (scopeLabel != null) 'scopeLabel': scopeLabel,
       'offline': offline,
       ...state.toJson(),
     };
@@ -520,6 +702,12 @@ class AnalyticsPracticeSessionState {
 
   /// Every use the session recorded: its answers, then its bonuses.
   List<OneConstructUse> get recordedUses => [...completedUses, ...bonusUses];
+
+  /// The XP the session's answers have earned so far, a wrong answer's loss
+  /// included, before its bonuses. The header's running tally; the
+  /// completion view reads the counted figure back from analytics
+  /// ([PracticeSessionXp]), which leaves out XP past a word's cap.
+  int get answeredXp => completedUses.fold(0, (sum, use) => sum + use.xp);
 
   double get accuracy {
     if (completedUses.isEmpty) return 0.0;

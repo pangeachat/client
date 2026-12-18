@@ -79,16 +79,18 @@ void main() {
     });
 
     test('word audio is named ONLY where a WORD was played', () {
-      // All four word surfaces, now that a roomless one can emit: the word-card
+      // All five word surfaces, now that a roomless one can emit: the word-card
       // tap on a token in a message, the vocab list tile, the activity vocab
-      // chip, and the pronunciation button. Adding a fifth file here means a new
-      // surface started counting, which changes what a teacher-visible total
-      // contains.
+      // chip, the pronunciation button, and the word a card speaks as it opens
+      // off the toolbar (practice examples, call transcripts, the tutorial
+      // bubble). Adding a sixth file here means a new surface started
+      // counting, which changes what a teacher-visible total contains.
       expect(callersOf('DosageListeningCategory.wordAudio'), [
         'lib/routes/analytics/construct_analytics/vocab_analytics_list_view.dart',
         'lib/routes/chat/activity_sessions/activity_vocab_widget.dart',
         'lib/routes/chat/events/phonetic_transcription/phonetic_transcription_widget.dart',
         'lib/routes/chat/toolbar/message_selection_overlay.dart',
+        'lib/routes/chat/toolbar/word_card/speak_tapped_word.dart',
       ]);
     });
 
@@ -108,7 +110,7 @@ void main() {
       // The two categories are the split the app already makes to decide gating
       // — `TtsUseCase.words` against `TtsUseCase.choices` — so a site filed
       // under the wrong one is invisible in a diff and produces two precise
-      // counters that both mean something else. Pinned per file, for all eight.
+      // counters that both mean something else. Pinned per file, for all nine.
       const expected = {
         'lib/routes/analytics/construct_analytics/vocab_analytics_list_view.dart':
             'wordAudio',
@@ -117,6 +119,7 @@ void main() {
         'lib/routes/chat/events/phonetic_transcription/phonetic_transcription_widget.dart':
             'wordAudio',
         'lib/routes/chat/toolbar/message_selection_overlay.dart': 'wordAudio',
+        'lib/routes/chat/toolbar/word_card/speak_tapped_word.dart': 'wordAudio',
         'lib/pangea/common/widgets/choice_array.dart': 'practiceAudio',
         'lib/routes/analytics/construct_analytics/practice/analytics_practice_ui_controller.dart':
             'practiceAudio',
@@ -330,18 +333,19 @@ void main() {
             3,
         'lib/routes/chat/toolbar/message_practice/practice_controller.dart': 1,
         'lib/routes/chat/toolbar/message_practice/practice_match_item.dart': 1,
-        // The four word sites.
+        // The five word sites.
         'lib/routes/analytics/construct_analytics/vocab_analytics_list_view.dart':
             1,
         'lib/routes/chat/activity_sessions/activity_vocab_widget.dart': 1,
         'lib/routes/chat/events/phonetic_transcription/phonetic_transcription_widget.dart':
             1,
         'lib/routes/chat/toolbar/message_selection_overlay.dart': 1,
+        'lib/routes/chat/toolbar/word_card/speak_tapped_word.dart': 1,
         // Categories 2 and 4, which came first.
         'lib/routes/chat/events/text_to_speech/message_read_aloud_controller.dart':
             2,
       });
-      expect(calls.values.fold<int>(0, (a, b) => a + b), 12);
+      expect(calls.values.fold<int>(0, (a, b) => a + b), 13);
 
       // And every one of those files builds a probe. `tryToSpeak` takes a
       // required one, so this cannot currently be false — which is the point:
@@ -427,6 +431,9 @@ void main() {
         },
         'lib/routes/chat/events/phonetic_transcription/phonetic_transcription_widget.dart':
             {'widget.roomId'},
+        // The caller's room, null where the card belongs to no room (a
+        // practice example, the tutorial bubble).
+        'lib/routes/chat/toolbar/word_card/speak_tapped_word.dart': {'roomId'},
         // Permanently roomless, all three exercise types. The audio exercise is
         // built from a real message whose room the model carries, but that is
         // where the CONTENT came from, not where the learner was listening — see
@@ -580,7 +587,7 @@ void main() {
         expect(reference, isNonNegative);
         expect(take, greaterThan(reference));
         expect(
-          source.substring(reference, take),
+          source.substring(reference, take).replaceAll(RegExp(r'\s+'), ' '),
           contains('listeningCategory: DosageListeningCategory.practiceAudio'),
         );
         // The take's player is built from the same widget, and its arguments end
@@ -594,9 +601,16 @@ void main() {
     );
   });
 
-  group('a saved call is listening, a live one is not', () {
-    test('call recordings are named ONLY by the transcript', () {
+  group('a saved call is listening, and so is the other side of a Hard '
+      'activity call; a plain live call is not', () {
+    test('call listening is named ONLY by the transcript and the two Hard '
+        'activity call endings', () {
+      // The transcript plays a saved call. A bot call credits the bot's spoken
+      // time at its end; a friend call credits the friend's, read from their
+      // call copy in the session. Nothing else may name it.
       expect(callersOf('DosageListeningCategory.callRecording'), [
+        'lib/features/activity_sessions/activity_call_finisher.dart',
+        'lib/features/bot_call/bot_call_session.dart',
         'lib/routes/chat/calls/transcript_view.dart',
       ]);
       expect(callersOf('DosageListeningCategory.forCallRecording'), [

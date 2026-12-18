@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:matrix/matrix.dart';
 
-import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/bot/widgets/bot_chat_settings_dialog.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -56,8 +55,7 @@ Future<MemberAction?> _getAction(
 
   final displayname = user.localizedDisplayname(l10n);
   final dmRoomId = user.room.client.getDirectChatFromUserId(user.id);
-  final isBotInActivity =
-      user.id == BotName.byEnvironment && room?.showActivityChatUI == true;
+  final botInActivity = user.isBotInActivity(room: room);
 
   final infoAction = InfoMemberAction(user: user);
   final chatAction = ChatMemberAction(user: user, dmRoomId: dmRoomId);
@@ -65,13 +63,13 @@ Future<MemberAction?> _getAction(
   final approveAction = ApproveMemberAction(user: user);
   final kickAction = KickMemberAction(
     user: user,
-    isBotInActivity: isBotInActivity,
+    isBotInActivity: botInActivity,
   );
-  final setRoleAction = SetRoleMemberAction(user: user);
-  final banAction = BanMemberAction(
+  final setRoleAction = SetRoleMemberAction(
     user: user,
-    isBotInActivity: isBotInActivity,
+    isBotInActivity: botInActivity,
   );
+  final banAction = BanMemberAction(user: user, isBotInActivity: botInActivity);
   final unbanAction = UnbanMemberAction(user: user);
 
   return showMenu<MemberAction>(

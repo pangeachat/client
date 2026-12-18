@@ -1,10 +1,16 @@
+import 'dart:ui' show SemanticsHitTestBehavior;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/navigation/app_section.dart';
+import 'package:fluffychat/features/tutorials/tutorial_target.dart';
+import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/world/left_panel/floor_chevron.dart';
+import 'package:fluffychat/widgets/layouts/mobile_course_slot.dart';
 import 'package:fluffychat/widgets/layouts/mobile_nav_widget.dart';
 
 /// Coverage for the world_v2 single-column bottom chrome: one floating
@@ -41,6 +47,9 @@ void main() {
     bool hideRail = false,
     bool rememberHeight = true,
     bool settle = true,
+    bool showCourseShortcut = true,
+    bool showCoursesItem = true,
+    MobileCourseSlot? secondCourseSlot,
   }) async {
     tester.view.physicalSize = const Size(400, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -54,6 +63,9 @@ void main() {
             activeSection: activeSection,
             courseShortcutIcon: const Icon(Icons.add),
             courseShortcutLabel: 'Add a course',
+            showCourseShortcut: showCourseShortcut,
+            showCoursesItem: showCoursesItem,
+            secondCourseSlot: secondCourseSlot,
             onCourseShortcutTap: onCourseShortcutTap ?? () {},
             onSectionTap: onSectionTap ?? (_) {},
             cavityChild: cavityChild,
@@ -163,6 +175,74 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tapped, [AppSection.chats, AppSection.courses]);
+    });
+
+    testWidgets('a hidden course shortcut is not drawn at all', (tester) async {
+      // A managed student with no course and adding one turned off: the slot
+      // is hidden, not shown locked (managed-accounts.instructions.md).
+      await pumpNav(tester, showCourseShortcut: false);
+
+      expect(find.byTooltip('Add a course'), findsNothing);
+      expect(find.byTooltip('Courses'), findsOneWidget);
+    });
+
+    testWidgets('a hidden Courses item is not drawn', (tester) async {
+      // A managed student with fewer than 3 courses and joining off: the
+      // list would only repeat their courses (managed-accounts.instructions.md).
+      await pumpNav(tester, showCoursesItem: false);
+
+      expect(find.byTooltip('Courses'), findsNothing);
+      expect(find.byTooltip('Add a course'), findsOneWidget);
+    });
+
+    testWidgets('the tour\'s Courses step points at the shortcut instead', (
+      tester,
+    ) async {
+      bool tourTargetAbove(String tooltip) => find
+          .ancestor(
+            of: find.byTooltip(tooltip),
+            matching: find.byWidgetPredicate(
+              (w) =>
+                  w is TutorialTarget &&
+                  w.targetId == TutorialTargetIds.navCourses,
+            ),
+          )
+          .evaluate()
+          .isNotEmpty;
+
+      await pumpNav(tester);
+      expect(tourTargetAbove('Add a course'), isFalse);
+
+      await pumpNav(tester, showCoursesItem: false);
+      expect(tourTargetAbove('Add a course'), isTrue);
+    });
+
+    testWidgets('a second course follows the shortcut and opens on tap', (
+      tester,
+    ) async {
+      var tapped = false;
+      await pumpNav(
+        tester,
+        showCoursesItem: false,
+        secondCourseSlot: MobileCourseSlot(
+          icon: const Icon(Icons.school),
+          label: 'Second course',
+          selected: false,
+          hostsCavity: false,
+          onTap: () => tapped = true,
+        ),
+      );
+
+      expect(find.byTooltip('Courses'), findsNothing);
+      // The shortcut holds the first course in the Courses list's order, so
+      // the second comes after it.
+      expect(
+        tester.getCenter(find.byTooltip('Second course')).dx,
+        greaterThan(tester.getCenter(find.byTooltip('Add a course')).dx),
+      );
+      await tester.tap(find.byTooltip('Second course'));
+      await tester.pumpAndSettle();
+      expect(tapped, isTrue);
     });
 
     testWidgets('course shortcut tap invokes onCourseShortcutTap', (
@@ -520,6 +600,77 @@ void main() {
         expect(cavityHeightOf(tester), closeTo(peek, 1.0));
       },
     );
+
+    group("a course's page after the course was left small", () {
+      Future<void> pumpCourse(WidgetTester tester) => pumpNav(
+        tester,
+        cavityChild: const Text('Course card'),
+        cavityKey: 'course-a',
+        cavityContextId: 'course-a',
+        cavityDefaultsToPeek: true,
+        courseShortcutHostsCavity: true,
+      );
+
+      Future<void> pumpCoursePage(WidgetTester tester) => pumpNav(
+        tester,
+        cavityChild: const Text('Invite page'),
+        cavityKey: 'course-a',
+        cavityContextId: 'course-a',
+        courseShortcutHostsCavity: true,
+      );
+
+      // Expands the course and collapses it again, so its small height is
+      // remembered, not just its default.
+      Future<double> leaveCourseSmall(WidgetTester tester) async {
+        await pumpCourse(tester);
+        final peek = cavityHeightOf(tester);
+        await tester.tap(find.text('Course card'));
+        await tester.pumpAndSettle();
+        expect(cavityHeightOf(tester), greaterThan(peek));
+        await tester.tap(find.byTooltip('Add a course'));
+        await tester.pumpAndSettle();
+        expect(cavityHeightOf(tester), closeTo(peek, 1.0));
+        return peek;
+      }
+
+      const half = 800.0 * 0.75 / 2;
+
+      testWidgets('opens visible from another sheet, and its icon brings it '
+          'back', (tester) async {
+        final peek = await leaveCourseSmall(tester);
+        await pumpNav(
+          tester,
+          cavityChild: const Text('Activity plan'),
+          cavityKey: 'activity-x',
+          cavityContextId: 'course-a',
+        );
+
+        await pumpCoursePage(tester);
+        expect(cavityHeightOf(tester), closeTo(half, 1.0));
+
+        await tester.tap(find.byTooltip('Add a course'));
+        await tester.pumpAndSettle();
+        expect(cavityHeightOf(tester), 0.0);
+        await tester.tap(find.byTooltip('Add a course'));
+        await tester.pumpAndSettle();
+        expect(cavityHeightOf(tester), closeTo(half, 1.0));
+
+        // Reopening the page is not choosing a height for the course.
+        await pumpCourse(tester);
+        expect(cavityHeightOf(tester), closeTo(peek, 1.0));
+      });
+
+      testWidgets('opens visible from the small course, which comes back '
+          'small', (tester) async {
+        final peek = await leaveCourseSmall(tester);
+
+        await pumpCoursePage(tester);
+        expect(cavityHeightOf(tester), closeTo(half, 1.0));
+
+        await pumpCourse(tester);
+        expect(cavityHeightOf(tester), closeTo(peek, 1.0));
+      });
+    });
 
     testWidgets('tapping the sheet body at peek expands to full (#7609)', (
       tester,
@@ -1001,6 +1152,51 @@ void main() {
       },
     );
 
+    testWidgets('covers the map without being a button itself', (tester) async {
+      // On web with the semantics tree on, clicks land on semantics nodes. A
+      // tappable node over the whole screen took the taps on the sheet's empty
+      // areas and closed it. A node that blocks nothing would let a tap outside
+      // the sheet press a map button behind it.
+      final semantics = tester.ensureSemantics();
+      await pumpNav(
+        tester,
+        activeSection: AppSection.chats,
+        cavitySection: AppSection.chats,
+        cavityChild: const Text('Chat list'),
+        cavityKey: 'chats',
+      );
+
+      SemanticsNode root = tester.getSemantics(find.byType(MobileNavWidget));
+      while (root.parent != null) {
+        root = root.parent!;
+      }
+      final fullScreen = <SemanticsData>[];
+      void collect(SemanticsNode node) {
+        if (node.rect.size == const Size(400, 800)) {
+          fullScreen.add(node.getSemanticsData());
+        }
+        node.visitChildren((child) {
+          collect(child);
+          return true;
+        });
+      }
+
+      collect(root);
+
+      expect(
+        fullScreen.where((data) => data.hasAction(SemanticsAction.tap)),
+        isEmpty,
+      );
+      expect(
+        fullScreen.where(
+          (data) => data.hitTestBehavior == SemanticsHitTestBehavior.opaque,
+        ),
+        hasLength(1),
+      );
+
+      semantics.dispose();
+    });
+
     testWidgets('tapping the active rail item while expanded collapses it', (
       tester,
     ) async {
@@ -1135,6 +1331,62 @@ void main() {
       await gesture.up();
       await tester.pumpAndSettle();
       expect(cavityHeightOf(tester), closeTo(peek, 1.0));
+    });
+  });
+
+  group('the course chevron', () {
+    Future<void> pumpCourse(WidgetTester tester, String courseId) => pumpNav(
+      tester,
+      activeSection: AppSection.courses,
+      cavityChild: const FloorChevron(),
+      cavityKey: courseId,
+      cavityContextId: courseId,
+      cavityDefaultsToPeek: true,
+    );
+
+    // The one flag behind the chevron's direction, tooltip and announced state.
+    bool chevronIsExpanded(WidgetTester tester) =>
+        tester.widget<ChevronToggle>(find.byType(ChevronToggle)).expanded;
+
+    Future<void> pumpExpandedCourse(
+      WidgetTester tester,
+      String courseId,
+    ) async {
+      await pumpCourse(tester, courseId);
+      await tester.tap(find.byType(ChevronToggle));
+      await tester.pumpAndSettle();
+      expect(chevronIsExpanded(tester), isTrue);
+    }
+
+    testWidgets('a course opened over an expanded one shows as collapsed', (
+      tester,
+    ) async {
+      await pumpExpandedCourse(tester, 'course-a');
+
+      await pumpCourse(tester, 'course-b');
+      expect(cavityHeightOf(tester), closeTo(172.0, 1.0));
+      expect(chevronIsExpanded(tester), isFalse);
+    });
+
+    testWidgets('a course that comes back full shows as expanded', (
+      tester,
+    ) async {
+      await pumpExpandedCourse(tester, 'course-a');
+
+      // The chat list takes the course's place and is collapsed over it.
+      await pumpNav(
+        tester,
+        activeSection: AppSection.chats,
+        cavityChild: const Text('Chat list'),
+        cavityKey: 'chats',
+        cavityContextId: 'course-a',
+      );
+      await tester.tapAt(const Offset(200, 20));
+      await tester.pumpAndSettle();
+
+      await pumpCourse(tester, 'course-a');
+      expect(cavityHeightOf(tester), closeTo(800.0 * 0.75, 1.0));
+      expect(chevronIsExpanded(tester), isTrue);
     });
   });
 

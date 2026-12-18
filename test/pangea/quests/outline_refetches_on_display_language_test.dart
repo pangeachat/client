@@ -10,6 +10,7 @@ import 'package:matrix/matrix.dart' hide Profile, Result;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
@@ -21,6 +22,8 @@ import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../activity_session_fixtures.dart';
+import '../courses/course_missions_fixtures.dart';
 import '../get_test_client.dart';
 
 class _FakeMatrixState extends MatrixState {
@@ -237,6 +240,73 @@ void main() {
     await settle();
 
     expect(rooms, [courseRoomId, courseRoomId]);
+  });
+
+  test("a preview shows the course's own list, and its re-read keeps it "
+      '(#9848)', () async {
+    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async {
+      readLanguages.add(QuestRepo.displayL1);
+      return Result.value(
+        QuestOutline(
+          quest: const QuestPlan(
+            id: questId,
+            name: 'Quest',
+            description: '',
+            targetLanguage: 'de',
+            sequence: [
+              QuestObjectiveStep(
+                objective: LearningObjective(id: 'lo-1', objective: ''),
+                wasMinted: false,
+              ),
+              QuestObjectiveStep(
+                objective: LearningObjective(id: 'lo-2', objective: ''),
+                wasMinted: false,
+              ),
+            ],
+          ),
+          groups: [
+            QuestObjectiveGroup(
+              objective: const LearningObjective(id: 'lo-1', objective: ''),
+              activities: [
+                QuestActivity(activityId: 'a1', plan: twoRoleActivityPlan()),
+              ],
+            ),
+            QuestObjectiveGroup(
+              objective: const LearningObjective(id: 'lo-2', objective: ''),
+              activities: [
+                QuestActivity(activityId: 'b1', plan: twoRoleActivityPlan()),
+              ],
+            ),
+          ],
+        ),
+      );
+    };
+    final listRules = CourseListRules(
+      missions: CourseMissionsEvent.tryParse(
+        copyContent({
+          'lo-2': ['b1'],
+        }),
+      ),
+    );
+    List<String> shownCanDos(QuestObjectivesLoader loader) =>
+        switch (loader.questLoader.value) {
+          AsyncLoaded(value: final outline) => [
+            for (final group in outline.groups) group.objective.id,
+          ],
+          _ => const [],
+        };
+
+    final loader = QuestObjectivesLoader(client: client);
+    addTearDown(loader.dispose);
+    await loader.loadOutline(questId, previewRules: listRules);
+    expect(shownCanDos(loader), ['lo-2']);
+
+    QuestRepo.debugDisplayL1 = 'fr';
+    emitLanguageChange();
+    await settle();
+
+    expect(readLanguages, ['en', 'fr']);
+    expect(shownCanDos(loader), ['lo-2']);
   });
 
   test(

@@ -1,6 +1,5 @@
 // Word matching for the read-aloud exercise: which words of a sentence the
-// learner was heard to say. See practice-exercises.instructions.md,
-// "Speaking practice".
+// learner was heard to say. See speaking-practice.instructions.md.
 
 final RegExp _edgePunctuation = RegExp(
   r'^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$',

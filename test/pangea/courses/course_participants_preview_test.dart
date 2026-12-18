@@ -13,7 +13,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
-import 'package:fluffychat/pangea/spaces/load_participants_builder.dart';
 import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_participants_preview.dart';
 import 'package:fluffychat/routes/chat/chat_details/participant_card.dart';
@@ -210,7 +209,7 @@ void main() {
   List<ParticipantCard> cards(WidgetTester tester) =>
       tester.widgetList<ParticipantCard>(find.byType(ParticipantCard)).toList();
 
-  testWidgets('admins first, then members by name, with no stats or rings', (
+  testWidgets('admins first, then members by name, with no stats', (
     tester,
   ) async {
     await pumpPreview(tester, courseRoom(members: 3));
@@ -220,28 +219,12 @@ void main() {
       'Member 1',
       'Member 2',
     ]);
-    expect(
-      cards(tester).every((c) => !c.showStats && c.gradient == null),
-      isTrue,
-    );
+    expect(cards(tester).every((c) => !c.showStats), isTrue);
     expect(find.byType(CourseMemberStats), findsNothing);
     expect(find.text('Admin'), findsOneWidget);
     expect(find.text('Participants'), findsOneWidget);
     expect(inviteShortcut(), findsOneWidget);
     expect(find.text('See all'), findsNothing);
-  });
-
-  testWidgets('the section does not load member analytics profiles', (
-    tester,
-  ) async {
-    await pumpPreview(tester, courseRoom(members: 3));
-
-    expect(
-      tester
-          .widget<LoadParticipantsBuilder>(find.byType(LoadParticipantsBuilder))
-          .loadProfiles,
-      isFalse,
-    );
   });
 
   testWidgets('more members than fit are cut, and See all appears', (

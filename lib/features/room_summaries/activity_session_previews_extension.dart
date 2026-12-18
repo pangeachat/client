@@ -15,18 +15,24 @@ import 'package:fluffychat/pangea/common/network/undecodable_response_exception.
 /// dropped server-side. Contract: activity-session-previews.instructions.md
 /// (synapse-pangea-chat).
 ///
-/// Not yet wired into discovery — the world map and activity start page still
-/// resolve sessions via the client-side hierarchy walk in
-/// activity_session_discovery.dart until the adoption lands.
+/// [live] asks for only the sessions that could still be joined — unfinished,
+/// with someone holding a seat still in the room — which is all the map uses;
+/// without it, finished and abandoned sessions come back too (the start page
+/// lists an activity's finished sessions).
 extension ActivitySessionPreviewsApi on Api {
   Future<RoomSummariesResponse> getActivitySessionPreviews(
     List<String> spaceIds, {
     String? activityId,
+    bool live = false,
     required String? l1Code,
   }) async {
     final requestUri = Uri(
       path: '/_synapse/client/pangea/v1/activity_session_previews',
-      queryParameters: {'rooms': spaceIds.join(","), 'activity': ?activityId},
+      queryParameters: {
+        'rooms': spaceIds.join(","),
+        'activity': ?activityId,
+        if (live) 'live': 'true',
+      },
     );
     final request = Request('GET', baseUri!.resolveUri(requestUri));
     request.headers['content-type'] = 'application/json';
@@ -58,6 +64,7 @@ extension ActivitySessionPreviewsRequest on Client {
   Future<Map<String, RoomSummaryResponse>> loadActivitySessionPreviews(
     List<String> spaceIds, {
     String? activityId,
+    bool live = false,
     required String? l1Code,
   }) async {
     final batches = _batchSpaceIdRequests(spaceIds);
@@ -66,6 +73,7 @@ extension ActivitySessionPreviewsRequest on Client {
         (b) => getActivitySessionPreviews(
           b,
           activityId: activityId,
+          live: live,
           l1Code: l1Code,
         ),
       ),

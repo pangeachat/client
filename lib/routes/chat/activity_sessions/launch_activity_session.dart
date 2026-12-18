@@ -9,8 +9,10 @@ import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
 import 'package:fluffychat/features/activity_sessions/bot_activty_role_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/join_codes/join_rule_extension.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -49,12 +51,24 @@ extension LaunchActivitySession on Client {
   /// after 10 seconds without it). Course sharing and the bot invite may
   /// still be running.
   ///
+  /// [playLevel] is how the starter chose to play; it is written once into the
+  /// plan reference as `play_level` (see [PlayLevel.storedFor]).
+  ///
   /// [onStage] reports each step as it starts, so a waiting learner can be
   /// told what is happening.
+  ///
+  /// With [requireCourseLink], listing the session in [primarySpace] is tried
+  /// before this returns. If a Protected course's control refuses it, the
+  /// session is left and forgotten and the refusal is thrown, so no session
+  /// is left that no course owns and no control applies to. Any other failure
+  /// to list it is reported and the session goes on, as sharing always has: a
+  /// network blip must not take a learner's session away.
   Future<String> launchActivitySession(
     ActivityPlanModel activity,
     ActivityRole? role, {
     Room? primarySpace,
+    PlayLevel playLevel = PlayLevel.easy,
+    bool requireCourseLink = false,
     void Function(ActivityLaunchStage stage)? onStage,
   }) async {
     onStage?.call(ActivityLaunchStage.findingCourses);
@@ -119,6 +133,10 @@ extension LaunchActivitySession on Client {
                 ActivitySessionConstants.versionId: activity.versionId,
               if (primarySpace != null)
                 ActivitySessionConstants.sourceCourseId: primarySpace.id,
+              ActivitySessionConstants.playLevel: PlayLevel.storedFor(
+                playLevel,
+                seats: activity.req.numberOfParticipants,
+              ).value,
             },
           ),
           if (activity.sessionAvatarURL case final avatarURL?)
@@ -177,6 +195,13 @@ extension LaunchActivitySession on Client {
     // reported one slow creation twice (CLIENT-EW3 and CLIENT-F2B).
     final sessionState = _waitForSessionState(roomID);
 
+    final course = requireCourseLink ? primarySpace : null;
+    if (course != null) {
+      await sessionState;
+      await _linkOrAbandon(roomID, course);
+      spaces.remove(course.id);
+    }
+
     // Course sharing and the bot invite are best-effort, so they finish behind
     // the chat instead of behind the loading dialog (#9297).
     unawaited(
@@ -185,6 +210,40 @@ extension LaunchActivitySession on Client {
 
     await sessionState;
     return roomID;
+  }
+
+  /// Lists [roomID] in [course]. A Protected course control refusing it
+  /// leaves and forgets the session and rethrows the refusal; any other
+  /// failure is reported and the session goes on, as sharing always has.
+  Future<void> _linkOrAbandon(String roomID, Room course) async {
+    try {
+      await course.addSpaceChildKeepingParents(roomID);
+    } catch (e, s) {
+      if (ProtectedRefusal.fromError(e) == null) {
+        ErrorHandler.logError(
+          e: e,
+          s: s,
+          data: {'roomId': roomID, 'spaceId': course.id},
+          level: SentryLevel.warning,
+        );
+        return;
+      }
+      try {
+        // Forgetting needs the leave to have happened; a failed leave is
+        // reported below and cannot be forgotten anyway.
+        await leaveRoom(roomID);
+        await forgetRoom(roomID);
+      } catch (leaveError, leaveStack) {
+        // The refusal below is still what the learner is told; a session
+        // left behind is reported.
+        ErrorHandler.logError(
+          e: leaveError,
+          s: leaveStack,
+          data: {'roomId': roomID, 'spaceId': course.id},
+        );
+      }
+      rethrow;
+    }
   }
 
   /// Waits, bounded, for [roomID]'s initial state to reach the local store.

@@ -24,8 +24,6 @@ abstract class ActivitySessionStateController {
 
   double get roleCardOpacity;
 
-  bool get goalsStartCollapsed;
-
   bool get showRoleCards;
 
   bool get showDescriptionSection;

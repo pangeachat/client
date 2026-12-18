@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-02 11:48:57.560970",
+    "@@last_modified": "2026-12-18 13:28:59.221681",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -2413,8 +2413,6 @@
     "@files": {},
     "knockRestricted": "Tıklatma kısıtlı",
     "@knockRestricted": {},
-    "restricted": "Kısıtlı",
-    "@restricted": {},
     "swipeRightToLeftToReply": "Yanıtlamak için sağdan sola kaydır",
     "@swipeRightToLeftToReply": {},
     "alwaysUse24HourFormat": "false",
@@ -2686,8 +2684,6 @@
     "holdForInfo": "Kelime bilgisi için tıklayıp basılı tut.",
     "gaTooltip": "Dilbilgisi yardımıyla L2 kullanımı",
     "taTooltip": "Çeviri yardımıyla L2 kullanımı",
-    "interactiveTranslatorSliderHeader": "Etkileşimli Çevirmen",
-    "interactiveGrammarSliderHeader": "Etkileşimli Dilbilgisi Denetleyici",
     "waTooltip": "Yardım olmadan L2 kullanımı",
     "interactiveTranslator": "Çeviri yardımı",
     "noIdenticalLanguages": "Lütfen farklı temel ve hedef diller seçin",
@@ -2743,17 +2739,11 @@
     "paymentHistory": "Ödeme Geçmişi",
     "emptyChatDownloadWarning": "Boş sohbet indirilemez",
     "update": "Güncelle",
-    "toggleImmersionMode": "Daldırma Modu",
-    "toggleImmersionModeDesc": "Etkinleştirildiğinde, tüm mesajlar hedef dilinizde gösterilir. Bu ayar dil değişimleri için en kullanışlıdır.",
-    "itToggleDescription": "Bu dil öğrenme aracı, temel dilinizdeki kelimeleri tanımlar ve onları hedef dilinize çevirmenize yardımcı olur. Nadiren de olsa, yapay zeka çeviri hataları yapabilir.",
-    "igcToggleDescription": "Bu dil öğrenme aracı, mesajınızdaki yaygın yazım, dilbilgisi ve noktalama hatalarını tanıyacak ve düzeltmeler önerecektir. Nadiren de olsa, yapay zeka düzeltme hataları yapabilir.",
     "originalMessage": "Orijinal Mesaj",
     "sentMessage": "Gönderilen Mesaj",
     "useType": "Kullanım Türü",
     "notAvailable": "Mevcut Değil",
     "taAndGaTooltip": "Çeviri yardımı ve dilbilgisi yardımı ile L2 kullanımı",
-    "definitionsToolName": "Kelime Tanımları",
-    "definitionsToolDescription": "Etkinleştirildiğinde, mavi ile altı çizili kelimelere tıklayarak tanımlarına ulaşabilirsiniz. Tanımlara erişmek için mesajlara tıklayın.",
     "welcomeBack": "Tekrar hoş geldiniz! 2023-2024 pilotunun bir parçasıysanız, lütfen özel pilot aboneliğiniz için bizimle iletişime geçin. Bir öğretmen veya kurumunuzun sınıfınız için lisans satın aldıysa, öğretmen aboneliğiniz için bizimle iletişime geçin.",
     "promotionalSubscriptionDesc": "Şu anda ömür boyu promosyon aboneliğiniz var. Aboneliğinizi değiştirmek için support@pangea.chat adresine mesaj gönderin.",
     "originalSubscriptionPlatform": "Abonelik {purchasePlatform} üzerinden satın alındı",
@@ -3222,17 +3212,8 @@
     "introductions": "Tanıtımlar",
     "announcements": "Duyurular",
     "activities": "Aktiviteler",
-    "access": "Erişim",
-    "howSpaceCanBeFound": "Bu kurs nasıl bulunabilir",
     "private": "Özel",
-    "cannotBeFoundInSearch": "Aramada bulunamaz",
     "public": "Genel",
-    "visibleToCommunity": "\"Bir kurs bul\" aracılığıyla Pangea Chat topluluğuna görünür",
-    "howSpaceCanBeJoined": "Bu kurs nasıl katılabilir",
-    "canBeFoundVia": "Şu yollarla bulunabilir:",
-    "canBeFoundViaInvitation": "• davet",
-    "canBeFoundViaCodeOrLink": "• kod veya bağlantı",
-    "canBeFoundViaKnock": "• katılma isteği ve yönetici onayı",
     "sendActivities": "Aktiviteleri gönder",
     "directMessage": "Özel Mesaj",
     "newDirectMessage": "Yeni özel mesaj",
@@ -3284,7 +3265,6 @@
     "inviteDesc": "Kullanıcı adı, kod veya bağlantı ile",
     "editCourseDesc": "Burada kurs başlığını, açıklamasını vb. düzenleyebilirsiniz.",
     "permissionsDesc": "Kimin kullanıcı davet edebileceği, mesaj gönderebileceği, sohbet oluşturabileceği gibi izinleri ayarlayın.",
-    "accessDesc": "Kursunuzu dünyaya açık hale getirebilirsiniz! Ya da, kursunuzu özel ve güvenli yapabilirsiniz.",
     "deleteDesc": "Sadece yöneticiler kursu silebilir. Bu, tüm kullanıcıları kaldıran ve kurs içindeki tüm seçili sohbetleri silen yıkıcı bir işlemdir. Dikkatli ilerleyin.",
     "whatNow": "Şimdi ne olacak?",
     "chooseNextActivity": "Bir sonraki etkinliğinizi seçin!",
@@ -3663,14 +3643,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@waTooltip": {
         "type": "String",
         "placeholders": {}
@@ -3895,22 +3867,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -3928,14 +3884,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -5878,47 +5826,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6154,10 +6066,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7940,11 +7848,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Varsayılan olarak, kurslar herkese açık olarak aranabilir ve katılmak için yönetici onayı gerektirir. Bu ayarları istediğiniz zaman düzenleyebilirsiniz.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Hangi dili öğreniyorsunuz?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8819,11 +8722,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Diğerlerinin kursunuzu aramasına izin ver",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Sohbeti asla kaçırmayın!",
     "enableNotificationsDesc": "Pangea Sohbeti için bildirimlere izin verin ve dil arkadaşlarınızla bağlantıda kalın!",
     "enableNotifications": "Bildirimlere izin ver",
@@ -8916,7 +8814,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Daha fazla bilgi edinmek için kelimeleri seçin",
     "requireAnalyticsAccessTitle": "Katılmak için analiz erişimi gereklidir",
-    "requireAnalyticsAccessDesc": "Katılımcıların bu kursa katılmak için öğrenme analizlerine erişim izni vermesi gerekmektedir",
     "analyticsAccessNoticeTitle": "Analiz Erişimi Gereklidir",
     "analyticsAccessNoticeDesc": "Bu kursa katılarak, yöneticilere öğrenme analizlerinize erişim izni vermeyi kabul edersiniz.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8924,10 +8821,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9160,28 +9053,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Telaffuz araçları",
-    "audioTranscription": "Yapay zeka ses transkripsiyonu",
-    "visualLearnerSupport": "Görsel öğrenici desteği",
-    "instantWritingTranslation": "Anlık yazılı çeviri",
     "personalizedPracticeExercises": "Kişiselleştirilmiş pratik egzersizler",
     "vocabularyFlashcards": "Kelime kartları",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9782,8 +9655,8 @@
     "rateActivityThanks": "Geri bildiriminiz için teşekkürler!",
     "activityRatingMeterLabel": "Yüzde {percent} olumlu ({count, plural, =1{1 puan} other{{count} puan}})",
     "newActivityBadge": "YENİ",
-    "exitVocabPracticeSession": "Mevcut kelime alıştırması oturumu ilerlemeniz kaydedilmeyecek.",
-    "exitGrammarPracticeSession": "Mevcut dil bilgisi alıştırması oturumu ilerlemeniz kaydedilmeyecek.",
+    "exitVocabPracticeSession": "Bu, mevcut kelime alıştırmanızı sonlandıracaktır. Kazandığınız XP'yi koruyacaksınız, ancak bitirme bonusunu kaçıracaksınız.",
+    "exitGrammarPracticeSession": "Bu, mevcut dil bilgisi alıştırmanızı sonlandıracaktır. Kazandığınız XP'yi koruyacaksınız, ancak bitirme bonusunu kaçıracaksınız.",
     "activityFilterButtonsLabel": "Seviye, oyuncu ve durum filtre düğmeleri",
     "mapFilterAllLevels": "Tüm seviyeler",
     "mapFilterAllPlayers": "Tüm oyuncular",
@@ -10226,14 +10099,11 @@
     "readAloudHeardAll": "Her kelime duyuldu!",
     "readAloudNotHeard": "{count, plural, =1{1 kelime duyulmadı} other{{count} kelime duyulmadı}}",
     "readAloudTriesLeft": "{count, plural, =1{1 deneme kaldı} other{{count} deneme kaldı}}",
-    "readAloudHeardTranscript": "Duyuldu: {transcript}",
     "readAloudTranscribeFailed": "Kaydınız yazıya dökülemedi. Bağlantınızı kontrol edin ve tekrar deneyin.",
-    "readAloudMicUnavailable": "Mikrofon kullanılamıyor, bu yüzden bu kelime bir anlam alıştırması olacak.",
     "readAloudExample": "Örnek",
     "readAloudStartOver": "Baştan başla",
     "readAloudStarting": "Mikrofon hazırlanıyor…",
     "readAloudListening": "Dinleniyor…",
-    "readAloudTake": "Alıştırma {number}",
     "videoWontPlayHere": "Bu video burada oynatılamaz.",
     "watchOnYoutube": "YouTube'da İzle",
     "practiceStartWordCount": "{count, plural, =1{pratik yapılacak kelime} other{pratik yapılacak kelime}}",
@@ -10242,6 +10112,7 @@
     "analyticsSharedOnJoin": "{course} içindeki öğretmenleriniz artık öğrenme ilerlemenizi görebilir.",
     "sharedAnalyticsTitle": "Paylaşılan öğrenme ilerlemesi",
     "sharedAnalyticsDesc": "Bu kurslardaki öğretmenler öğrenme ilerlemenizi görebilir. Paylaşımı durdurmak için bir kurstan ayrılın.",
+    "sharedAnalyticsDescNoLeave": "Bu kurslardaki öğretmenler öğrenme ilerlemenizi görebilir.",
     "sharedAnalyticsNone": "Öğrenme ilerlemenizi hiçbir kursla paylaşmıyorsunuz.",
     "sharedAnalyticsOthersTitle": "İlerlemenizi görebilen diğerleri",
     "removeAnalyticsAccess": "Erişimi kaldır",
@@ -10303,8 +10174,151 @@
     "endActivityGoalsLeftTitle": "Etkinliği bitir mi?",
     "endActivityGoalsLeftMessage": "Hedeflerinden bazıları tamamlandı olarak işaretlenmemiş.",
     "endActivityFinishedAllGoals": "Tüm hedeflerimi bitirdim",
-    "endActivityJustEnd": "Sadece bitir",
+    "endActivityJustEnd": "Yine de bitir",
     "endActivityClaimFailed": "Hedeflerini bitirdiğini gönderemedik.",
     "emptyCoursePlan": "Bu kursta henüz hiç aktivite yok",
-    "practiceChooseAType": "Başlamak için bir alıştırma türü seçin"
+    "practiceChooseAType": "Başlamak için bir alıştırma türü seçin",
+    "protectedUnavailable": "Bu şu anda mevcut değil, daha sonra tekrar deneyin.",
+    "protectedAskedToManage": "Öğretmeniniz {course} içindeki hesabınızı yönetmenizi istedi",
+    "protectedDeclineLeaves": "Reddederseniz, {course} kursundan ayrılırsınız.",
+    "managedByCourse": "{course} tarafından yönetiliyor",
+    "graduatedTitle": "Mezun Oldu",
+    "sessionFinished": "Çok geç! Bu etkinlik sona erdi.",
+    "scanQrCodeCameraDenied": "Pangea Chat kameranızı kullanamıyor. Bunun yerine kodunuzu yazın veya telefonunuzun ayarlarından kamera erişimine izin verin.",
+    "graduatedFromCourse": "{course} kursundan mezun oldun",
+    "graduatedYouKeep": "Seviyeni, yıldızlarını ve kelime bilgini koruyorsun. Bu kursun sohbetlerini hâlâ okuyabilirsin.",
+    "graduatedYouCanNow": "Artık listelenen kurslara katılabilir ve kendi ayarlarını değiştirebilirsin.",
+    "protectedInCourse": "Bu kursta",
+    "protectedOutsideCourse": "Bu kursun dışında",
+    "protectedCourseChatsControl": "Kurs sohbetleri ve oturumları",
+    "protectedOtherCoursesControl": "Diğer kurslara katılma",
+    "graduatedNextCanDo": "Sonraki {canDo} hedefine geç",
+    "seatInviteOtherEmailTitle": "{email} kullanmıyor musunuz?",
+    "seatInviteAppleApprovalNote": "E-postanızı Apple ile gizlerseniz, öğretmeninizin onaylaması gerekir.",
+    "seatInviteOtherEmailApprovalMessage": "Yine de kursa katılacaksınız, ancak öğretmeninizin bu adresi onaylaması gerekecek.",
+    "seatInviteUseInvitedEmail": "{email} kullan",
+    "seatInviteContinueAnyway": "Yine de devam et",
+    "protectedRefusedMessagesOutside": "Bu kurs dışındaki mesajlar kapalı.",
+    "protectedRefusedCallsOutside": "Bu kurs dışındaki aramalar kapalı.",
+    "protectedRefusedCoursesOutside": "Diğer kurslara katılma kapalı.",
+    "protectedRefusedMessages": "Mesajlar kapalı.",
+    "protectedRefusedCalls": "Aramalar kapalı.",
+    "protectedRefusedCourseChats": "Kurs sohbetleri ve oturumları kapalı.",
+    "courseChatsTurnedOff": "Kurs sohbetleri kapalı. Tekrar açılana veya mezun olana kadar kilitli kalacaklar.",
+    "protectedRefusedTheirMessages": "Bu kişi için mesajlar kapalı.",
+    "protectedRefusedTheirCalls": "Bu kişi için aramalar kapalı.",
+    "protectedRefusedTheirCourseChats": "Bu kişi için kurs sohbetleri ve oturumları kapalı.",
+    "protectedRefusedTheirCourses": "Bu kişi için diğer kurslara katılma kapalı.",
+    "callTranscriptReasonNotCarrier": "{name} adlı kullanıcının araması bu cihazdan değil, başka bir cihazından kaydedildi, bu yüzden bu cihazdan bir döküm alınamadı.",
+    "callTranscriptReasonTapFailed": "{name} adlı kullanıcının cihazı bu arama sırasında kendi sesini kaydedemedi, bu yüzden söylediklerinin hiçbir dökümü alınamadı.",
+    "callTranscriptReasonTapFailedPartial": "{name} adlı kullanıcının cihazı aramanın ortasında kendi sesini kaydetmeyi durdurdu, bu yüzden söylediklerinin geri kalanı eksik.",
+    "callTranscriptReasonRecoveredPartial": "Uygulama, arama sırasında {name} adlı kullanıcının cihazında kapandı. Yalnızca kapanmadan önce kaydedilenler burada.",
+    "playLevelTitle": "Nasıl oynamak istersin?",
+    "playLevelEasy": "Kolay",
+    "playLevelMedium": "Orta",
+    "playLevelHard": "Zor",
+    "activityCallFull": "Bu etkinlik zaten dolu, bu yüzden arama reddedildi.",
+    "activityCallJoinFailed": "Bu arama için etkinlik açılamadı, bu yüzden arama reddedildi.",
+    "activityCallIncoming": "Etkinlik: {title}",
+    "activityCallRecordingNotice": "Bu arama dökümü çıkarılır ve etkinliğe kaydedilir. Öğretmenler de dahil olmak üzere etkinlikteki herkes bunu okuyabilir ve dinleyebilir.",
+    "activityCallSaving": "Aramanız kaydediliyor ve hedefleriniz kontrol ediliyor",
+    "activityCallStillSaving": "Aramanız hala kaydediliyor. Ayrılabilirsiniz; kendi kendine bitecektir.",
+    "activityCallPartner": "Ara",
+    "activityCallAgain": "Tekrar ara",
+    "activityCallAFriend": "Bir arkadaşını ara",
+    "activityCallImDone": "Bitti",
+    "activityCallPangeaBot": "Pangea Bot'u ara",
+    "botCallSayHello": "Başlamak için merhaba de",
+    "botCallShowCaptions": "Altyazılar",
+    "botCallHideCaptions": "Altyazıları gizle",
+    "botCallRepeat": "Tekrar söyle",
+    "botCallRepeatTooltip": "Pangea Bot son cümlesini daha yavaş tekrar eder",
+    "botCallHint": "İpucu",
+    "botCallHintTooltip": "Söyleyebileceğin bir sonraki cümleyi göster",
+    "botCallHintHeading": "Şunu söyleyebilirsin",
+    "activityCallCoursemates": "Sınıf arkadaşları",
+    "callTimeLeft": "{time} kaldı",
+    "botCallDailyCap": "Bugünkü 3 bot aramanızı kullandınız. Yarın tekrar deneyin veya bir arkadaşınızı arayın.",
+    "botCallNotThisActivity": "Bu etkinlik bot ile oynanamaz.",
+    "botCallUnavailable": "Bot şu anda arama yapamıyor. Yakında tekrar deneyin.",
+    "activityCallNotScoredTitle": "Konuşmanız puanlanmayacak",
+    "activityCallNotScoredMessage": "Bir aramada söylediklerinizi puanlamak için Pro gerekir. Yine de arayabilir ve oynayabilirsiniz.",
+    "activityCallAnyway": "Yine de ara",
+    "activityCallNotReachable": "Henüz aranamıyorlar. Uygulamayı açtıklarında tekrar deneyin.",
+    "activityCallNoFriends": "Henüz aranacak kişi yok. Önce biriyle sohbet başlatın.",
+    "playLevelEasyDescription": "Çeviri, dil bilgisi ve kelime yardımı içeren yazılı ve sesli mesajlar.",
+    "playLevelMediumDescription": "Yalnızca kelime yardımı içeren yazılı ve sesli mesajlar.",
+    "playLevelHardDescription": "Gerçek zamanlı sesli aramalar.",
+    "tutorialSequenceTitlePlayLevels": "Seviye seçimi",
+    "tutorialPlayLevels": "Daha yüksek zorluk seviyelerinde daha fazla XP kazanın.",
+    "proFeatureListening": "Dinleme alıştırması ve telaffuz rehberleri",
+    "proFeatureSpeaking": "Otantik konuşma pratiği",
+    "proFeatureVoiceCalls": "Gerçek zamanlı yapay zeka sesli aramaları",
+    "proFeatureTranslationGrammar": "Etkileşimli çeviri ve dil bilgisi yardımı",
+    "leaveThisActivity": "Bu aktiviteden ayrılsın mı?",
+    "subscriptionFreeUntilNoCard": "{date} tarihine kadar ücretsiz. Kayıtlı kartınız olmadığı için planınız o tarihte sona erecektir.",
+    "subscriptionNoCardEndsOn": "Kayıtlı kartınız olmadığı için planınız {date} tarihinde sona erecektir.",
+    "subscriptionFullPriceFrom": "{date} tarihinden itibaren tam fiyat ({price})",
+    "subscriptionFullPriceFromDate": "{date} tarihinden itibaren tam fiyat",
+    "addACard": "Kart ekle",
+    "fullPriceStruck": "Tam fiyat {price}",
+    "goals": "Hedefler",
+    "activityQuestions": "Sorular",
+    "goalXpEach": "Her biri +{xp} XP",
+    "jumpToActivityMedia": "Fotoğrafa veya videoya atla",
+    "allGoalsCompletedHint": "Tüm hedefler tamamlandı. Sohbeti bitirdiğinizde buraya tıklayın.",
+    "allGoalsCompletedHintTouch": "Tüm hedefler tamamlandı. Sohbeti bitirdiğinizde buraya dokunun.",
+    "allQuestionsAnsweredHint": "Tüm sorular yanıtlandı. Sohbeti bitirdiğinizde buraya tıklayın.",
+    "allQuestionsAnsweredHintTouch": "Tüm sorular yanıtlandı. Sohbeti bitirdiğinizde buraya dokunun.",
+    "protectedRefusedMediaOutside": "Bu kurs dışındaki resimler ve videolar kapatıldı.",
+    "protectedRefusedMedia": "Resimler ve videolar kapatıldı.",
+    "coursePlanNotChanged": "Kurs planı değiştirilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+    "courseCanDoListNotSaved": "Kursunuz oluşturuldu, ancak {canDo} listeniz kaydedilemedi. Bağlantınızı kontrol edin ve tekrar deneyin.",
+    "coursePlanSavedCanDoListNotSaved": "Ders planı kaydedildi ancak {canDo} listesi kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+    "protectedRefusedSetBy": "{refusal} Ayarlayan: {teacher}.",
+    "whoCanJoin": "Kimler katılabilir?",
+    "approvalRequired": "Onay gerekli",
+    "courseAccessCodeNote": "Kurs kodunuz veya davetiyeniz olan öğrenciler, ne seçerseniz seçin, hemen katılabilirler.",
+    "requireAnalyticsAccessSummary": "Öğrenciler katıldıklarında öğrenme ilerlemelerini sizinle paylaşır.",
+    "courseAccessProtected": "Korumalı",
+    "courseKindPublicDesc": "Genel öğrenme toplulukları için.\nDers aramasında listelenir. Herkes katılabilir.",
+    "courseKindApprovalRequiredDesc": "Kayıtları kontrollü çevrimiçi okullar için.\nDers aramasında listelenir. Kimin katılacağını siz onaylarsınız.",
+    "courseKindPrivateDesc": "Açık kaydı olmayan kurumlar için.\nDers aramasında listelenmez. Kimin katılacağını siz kontrol edersiniz.",
+    "courseKindProtectedDesc": "Küçük yaşta öğrencileri olan kurumlar için.\nDers aramasında listelenmez. Kimin katılacağını siz kontrol edersiniz. Öğrenci hesapları bu kurs tarafından yönetilir.",
+    "courseKindProtectedHow": "Sadece doğrulanmış bir eğitimci, eğitimci panosundan Korumalı bir kurs oluşturabilir.",
+    "courseKindProtectedLocked": "Bu kurs Korumalıdır. Türü sadece eğitimci panosundan değiştirilebilir.",
+    "signedInAs": "{account} olarak oturum açıldı",
+    "notYou": "Siz değil misiniz?",
+    "userRole": "Rol",
+    "showEmojis": "Emojileri göster",
+    "showTranscriptions": "Transkriptleri göster",
+    "readAloudMicUnavailableTitle": "Mikrofon kullanılamıyor",
+    "readAloudMicUnavailableBody": "Konuşma pratiği için bir mikrofona ihtiyacınız var. Bu oturumun geri kalanında, sesli okuyacağınız kelimeler yerine anlam alıştırmaları yapılacaktır.",
+    "practiceSkillPausedToday": "Bugün bu kelimeleri bu şekilde çalıştınız. Yarın tekrar deneyin.",
+    "practiceSkillNeedsConnection": "İnternet bağlantısı gerekiyor.",
+    "practiceSkillMeaningOnly": "Bu alıştırma sadece anlamları kapsar.",
+    "playLevelEasyTileLine": "Tam yardım",
+    "playLevelMediumTileLine": "Kelime yardımı",
+    "playLevelHardTileLine": "Sesli arama",
+    "moderationRefusedName": "Otomatik bir filtre bu isme izin vermiyor. Lütfen başka bir isim seçin. Bunun bir hata olduğunu düşünüyorsanız öğretmeninize bildirin.",
+    "moderationRefusedUsername": "Otomatik bir filtre bu kullanıcı adına izin vermiyor. Lütfen başka bir kullanıcı adı seçin. Bunun bir hata olduğunu düşünüyorsanız öğretmeninize bildirin.",
+    "accountPausedSendRetry": "Gönderilemedi. Lütfen birazdan tekrar deneyin.",
+    "translationOffInMedium": "Çeviri {level} seviyesinde kapalı.",
+    "writingHelpOffInMedium": "Yazma yardımı {level} seviyesinde kapalı.",
+    "freeProCodeOffer": "{months, plural, =1{Bu kod size 1 ay ücretsiz Pro verir.} other{Bu kod size {months} ay ücretsiz Pro verir.}}",
+    "claimFreePro": "Ücretsiz Pro'yu Al",
+    "claimFreeProOnWeb": "Web'den al",
+    "freeProClaimed": "{date} tarihine kadar Pro'nuz var.",
+    "alreadyHaveProUntil": "{date} tarihine kadar zaten Pro'nuz var. Bu kod hala kullanılmadı, bu yüzden başkasına verebilirsiniz.",
+    "alreadyHavePro": "Zaten Pro'nuz var. Bu kod hala kullanılmadı, bu yüzden başkasına verebilirsiniz.",
+    "practiceGrammarName": "Dilbilgisi adı",
+    "practiceCorrectionReview": "Düzeltme incelemesi",
+    "practiceGrammarTypeNothingNow": "Şu an bu şekilde pratik yapılacak bir şey yok. Sohbet etmeye devam edin veya yarın tekrar deneyin.",
+    "grammarPractice": "Dil bilgisi alıştırması",
+    "vocabPractice": "Kelime alıştırması",
+    "courseInviteEmailHint": "Kursunuzun sizi bulabilmesi için {email} adresini kullanın.",
+    "courseInviteOtherEmailMessage": "Yine de kursa katılacaksınız.",
+    "accountPausedByCourse": "{course} hesabınızı duraklattı. Bu konuda bilgi almak için kursun yöneticileriyle iletişime geçin.",
+    "accountPausedByYourCourse": "Kursunuz hesabınızı duraklattı. Bu konuda bilgi almak için kursunuzun yöneticileriyle iletişime geçin.",
+    "accountPausedByPangea": "Pangea hesabınızı duraklattı. Bu konuda bilgi almak için Pangea desteğiyle iletişime geçin."
 }

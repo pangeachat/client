@@ -1134,7 +1134,6 @@
     "unreadChatsInApp": "{appname}: {unread} წაკითხული ჩატი",
     "noDatabaseEncryption": "მონაცემთა ბაზის დაშიფვრა ამ პლატფორმაზე არ არის მხარდაჭერილი",
     "thereAreCountUsersBlocked": "ამჟამად ბლოკირებულია {count} მომხმარებელი.",
-    "restricted": "შეზღუდული",
     "knockRestricted": "შეზღუდული დარეკვა",
     "goToSpace": "გადადი სივრცეში: {space}",
     "markAsUnread": "ჩაწერე წაკითხულად",
@@ -1259,8 +1258,6 @@
     "holdForInfo": "დააჭირეთ და შეინახეთ სიტყვების ინფორმაციისთვის.",
     "gaTooltip": "L2 გამოყენება გრამატიკის დახმარებით",
     "taTooltip": "L2 გამოყენება თარგმნის დახმარებით",
-    "interactiveTranslatorSliderHeader": "ინტერაქტიული თარგმნელი",
-    "interactiveGrammarSliderHeader": "ინტერაქტიული გრამატიკის შემოწმება",
     "waTooltip": "L2 გამოყენება დახმარების გარეშე",
     "interactiveTranslator": "თარგმნის დახმარება",
     "noIdenticalLanguages": "გთხოვთ, აირჩიოთ განსხვავებული საწყისი და სამიზნე ენები",
@@ -1316,17 +1313,11 @@
     "paymentHistory": "გადახდის ისტორია",
     "emptyChatDownloadWarning": "ცარიელი ჩატის ჩამოტვირთვა შეუძლებელია",
     "update": "განახლება",
-    "toggleImmersionMode": "ჩაშვების რეჟიმი",
-    "toggleImmersionModeDesc": "როდესაც ჩართულია, ყველა შეტყობინება გამოჩნდება თქვენს სამიზნე ენაზე. ეს პარამეტრი განსაკუთრებით სასარგებლოა ენის გაცვლის დროს.",
-    "itToggleDescription": "ეს ენის სწავლების ინსტრუმენტი იპოვის სიტყვებს თქვენს საწყის ენაზე და დაეხმარება მათ თარგმნაში თქვენს სამიზნე ენაზე. იშვიათად, AI შეიძლება დაუშვას თარგმნის შეცდომები.",
-    "igcToggleDescription": "ეს ენის სწავლების ინსტრუმენტი იპოვის საერთო spelling, გრამატიკის და პუნქტუაციის შეცდომებს თქვენს შეტყობინებაში და შემოგთავაზებთ გამოსწორებას. იშვიათად, AI შეიძლება დაუშვას კორექციის შეცდომები.",
     "originalMessage": "მოუწყობელი შეტყობინება",
     "sentMessage": "გაგზავნილი შეტყობინება",
     "useType": "გამოყენების ტიპი",
     "notAvailable": "ხელმისაწვდომი არაა",
     "taAndGaTooltip": "L2 გამოყენება თარგმნის და გრამატიკის დახმარებით",
-    "definitionsToolName": "სიტყვის განმარტებები",
-    "definitionsToolDescription": "როდესაც ჩართულია, ლურჯი ხაზით აღნიშნული სიტყვები შეიძლება დაწკაპუნებით იხილოთ განმარტებისთვის. დაწკაპუნეთ შეტყობინებებზე განმარტებების მისაღებად.",
     "welcomeBack": "კეთილი იყოს თქვენი დაბრუნება! თუ თქვენ მონაწილეობდით 2023-2024 წლის პილოტში, გთხოვთ დაგვიკავშირდეთ თქვენი სპეციალური პილოტის გამოწერისთვის. თუ თქვენ მასწავლებელი ხართ და გაქვთ (ან თქვენი დაწესებულება აქვს) ლიცენზიები თქვენი კლასი, გთხოვთ დაგვიკავშირდეთ თქვენი მასწავლებლის გამოწერისთვის.",
     "promotionalSubscriptionDesc": "ამჟამად გაქვთ სიცოცხლის ხანგრძლივობის პრომო გამოწერა. დახმარებისთვის დაუკავშირდით support@pangea.chat-ს, თქვენი გამოწერის შეცვლის მიზნით.",
     "originalSubscriptionPlatform": "გამოწერა შეძენილი {purchasePlatform}-დან",
@@ -1795,17 +1786,8 @@
     "introductions": "შესავალი",
     "announcements": "შეტყობინებები",
     "activities": "აქტივობები",
-    "access": "წვდომა",
-    "howSpaceCanBeFound": "როგორ შეიძლება ამ კურსის მოძებნა",
     "private": "პირადი",
-    "cannotBeFoundInSearch": "ძებნაში ვერ მოიძებნება",
     "public": "საჯარო",
-    "visibleToCommunity": "ხილვადი პანგეა ჩატ საზოგადოებისთვის \"კურსის მოძებნა\" მეშვეობით",
-    "howSpaceCanBeJoined": "როგორ შეიძლება შეუერთდე ამ კურსს",
-    "canBeFoundVia": "შეიძლება იპოვოთ მეშვეობით:",
-    "canBeFoundViaInvitation": "• მოწვევა",
-    "canBeFoundViaCodeOrLink": "• კოდი ან ლინკი",
-    "canBeFoundViaKnock": "• მოთხოვნა შეუერთების და ადმინისტრატორის დამტკიცება",
     "sendActivities": "გაგზავნეთ აქტივობები",
     "directMessage": "მხოლოდ შეტყობინება",
     "newDirectMessage": "ახალი პირდაპირი შეტყობინება",
@@ -1857,7 +1839,6 @@
     "inviteDesc": "მომხმარებლის სახელით, კოდით ან ლინკით",
     "editCourseDesc": "აქ შეგიძლიათ შეცვალოთ კურსის სათაური, აღწერა და სხვა.",
     "permissionsDesc": "დააყენეთ დაშვებები, როგორიცაა ვინ შეუძლია მოწვევა, მესიჯების გაგზავნა, ჩატების შექმნა და სხვა.",
-    "accessDesc": "თქვენ შეგიძლიათ გახსნათ თქვენი კურსი მსოფლიოისთვის! ან, გახადოთ თქვენი კურსი პირადი და უსაფრთხო.",
     "deleteDesc": "მხოლოდ ადმინისტრატორებს შეუძლიათ კურსის წაშლა. ეს არის განადგურების მოქმედება, რომელიც წაშლის ყველა მომხმარებელს და ყველა არჩეულ ჩატს კურსის ფარგლებში. გთხოვთ, გამოიჩინოთ სიფრთხილე.",
     "whatNow": "ახლა რა?",
     "chooseNextActivity": "აირჩიეთ თქვენი შემდეგი აქტივობა!",
@@ -1919,7 +1900,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-02 11:48:52.987277",
+    "@@last_modified": "2026-12-18 13:28:50.337057",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -3715,10 +3696,6 @@
         "type": "String",
         "count": {}
     },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@knockRestricted": {
         "type": "String",
         "placeholders": {}
@@ -4262,14 +4239,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@waTooltip": {
         "type": "String",
         "placeholders": {}
@@ -4494,22 +4463,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -4527,14 +4480,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -6477,47 +6422,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6753,10 +6662,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8539,11 +8444,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "ნაგულისხმევად, კურსები საჯაროდ საძიებელია და საჭიროებს ადმინისტრატორის დამტკიცებას გაწვდვისთვის. შეგიძლიათ ამ პარამეტრების რედაქტირება ნებისმიერ დროს.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "რომელი ენა სწავლობთ?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9418,11 +9318,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "დართეთ სხვებს თქვენი კურსის ძიება",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "არასდროს გამოტოვოთ საუბარი!",
     "enableNotificationsDesc": "გთხოვთ, დაუშვათ შეტყობინებები Pangea Chat-ისთვის და დარჩეთ დაკავშირებული თქვენს ენასთან მეგობრებთან!",
     "enableNotifications": "დაუშვით შეტყობინებები",
@@ -9515,7 +9410,6 @@
     },
     "readingAssistanceTutorialCollectToken": "აირჩიეთ სიტყვები, რომ მეტი გაიგოთ მათზე",
     "requireAnalyticsAccessTitle": "ანალიტიკის წვდომა საჭიროა გაწვდისთვის",
-    "requireAnalyticsAccessDesc": "მონაწილეებს უნდა მიაწვდონ წვდომა თავიანთი სასწავლო ანალიტიკაზე, რომ ამ კურსში გაწვდონ",
     "analyticsAccessNoticeTitle": "ანალიტიკის წვდომა საჭიროა",
     "analyticsAccessNoticeDesc": "ამ კურსში გაწვდით, თქვენ თანხმდებით, რომ ადმინისტრატორებს მიაწვდონ წვდომა თქვენს სასწავლო ანალიტიკაზე.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9523,10 +9417,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9759,28 +9649,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "გამოთქმის ინსტრუმენტები",
-    "audioTranscription": "AI აუდიო ტრანსკრიფცია",
-    "visualLearnerSupport": "ვიზუალური სწავლების მხარდაჭერა",
-    "instantWritingTranslation": "მყისიერი წერის თარგმანი",
     "personalizedPracticeExercises": "პერსონალიზებული სავარჯიშოები",
     "vocabularyFlashcards": "სიტყვების ფლეშკარტები",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10381,8 +10251,8 @@
     "rateActivityThanks": "გმადლობთ გამოხმაურებისთვის!",
     "activityRatingMeterLabel": "{percent}% დადებითი ({count, plural, =1{1 შეფასება} other{{count} შეფასება}})",
     "newActivityBadge": "ახალი",
-    "exitVocabPracticeSession": "თქვენი მიმდინარე ლექსიკის სავარჯიშო სესიის პროგრესი არ შეინახება.",
-    "exitGrammarPracticeSession": "თქვენი მიმდინარე გრამატიკის სავარჯიშო სესიის პროგრესი არ შეინახება.",
+    "exitVocabPracticeSession": "ეს დაასრულებს თქვენს მიმდინარე ლექსიკის პრაქტიკას. თქვენ შეინარჩუნებთ მიღებულ XP-ს, მაგრამ დაკარგავთ დასრულებისთვის განკუთვნილ ბონუსს.",
+    "exitGrammarPracticeSession": "ეს დაასრულებს თქვენს მიმდინარე გრამატიკის პრაქტიკას. თქვენ შეინარჩუნებთ მიღებულ XP-ს, მაგრამ დაკარგავთ დასრულებისთვის განკუთვნილ ბონუსს.",
     "activityFilterButtonsLabel": "დონე, მოთამაშეები და სტატუსის ფილტრის ღილაკები",
     "mapFilterAllLevels": "ყველა დონე",
     "mapFilterAllPlayers": "ყველა მოთამაშე",
@@ -10825,14 +10695,11 @@
     "readAloudHeardAll": "ყველა სიტყვა მოსმენილია!",
     "readAloudNotHeard": "{count, plural, =1{1 სიტყვა არ მოსმენილა} other{{count} სიტყვა არ მოსმენილა}}",
     "readAloudTriesLeft": "{count, plural, =1{დარჩა 1 მცდელობა} other{დარჩა {count} მცდელობა}}",
-    "readAloudHeardTranscript": "მოსმენილია: {transcript}",
     "readAloudTranscribeFailed": "თქვენი ჩანაწერის ტრანსკრიბირება ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
-    "readAloudMicUnavailable": "მიკროფონი მიუწვდომელია, ამიტომ ეს სიტყვა მნიშვნელობის სავარჯიშოა.",
     "readAloudExample": "მაგალითი",
     "readAloudStartOver": "თავიდან დაწყება",
     "readAloudStarting": "მიკროფონის მომზადება…",
     "readAloudListening": "ვუსმენ…",
-    "readAloudTake": "მიღება {number}",
     "videoWontPlayHere": "ეს ვიდეო აქ არ იმუშავებს.",
     "watchOnYoutube": "უყურეთ YouTube-ზე",
     "practiceStartWordCount": "{count, plural, =1{სავარჯიშო სიტყვა} other{სავარჯიშო სიტყვა}}",
@@ -10841,6 +10708,7 @@
     "analyticsSharedOnJoin": "თქვენი მასწავლებლები {course}-ში ახლა ხედავენ თქვენს სასწავლო პროგრესს.",
     "sharedAnalyticsTitle": "გაზიარებული სასწავლო პროგრესი",
     "sharedAnalyticsDesc": "ამ კურსების მასწავლებლებს შეუძლიათ ნახონ თქვენი სასწავლო პროგრესი. გაზიარების შესაჩერებლად დატოვეთ კურსი.",
+    "sharedAnalyticsDescNoLeave": "ამ კურსების მასწავლებლებს შეუძლიათ ნახონ თქვენი სასწავლო პროგრესი.",
     "sharedAnalyticsNone": "თქვენ არ აზიარებთ თქვენს სასწავლო პროგრესს არცერთ კურსთან.",
     "sharedAnalyticsOthersTitle": "სხვები, ვინც ხედავს თქვენს პროგრესს",
     "removeAnalyticsAccess": "წვდომის წაშლა",
@@ -10902,8 +10770,151 @@
     "endActivityGoalsLeftTitle": "აქტივობის დასრულება?",
     "endActivityGoalsLeftMessage": "ზოგიერთი მიზანი არ არის მონიშნული, როგორც შესრულებული.",
     "endActivityFinishedAllGoals": "ყველა მიზანი შევასრულე",
-    "endActivityJustEnd": "უბრალოდ დასრულება",
+    "endActivityJustEnd": "მაინც დასრულება",
     "endActivityClaimFailed": "ვერ გავაგზავნეთ ინფორმაცია, რომ თქვენი მიზნები შესრულებულია.",
     "emptyCoursePlan": "ამ კურსს ჯერ არ აქვს აქტივობები",
-    "practiceChooseAType": "პრაქტიკის დასაწყებად აირჩიეთ ტიპი"
+    "practiceChooseAType": "პრაქტიკის დასაწყებად აირჩიეთ ტიპი",
+    "protectedUnavailable": "ეს ამჟამად მიუწვდომელია, სცადეთ მოგვიანებით.",
+    "protectedAskedToManage": "თქვენმა მასწავლებელმა მოითხოვა თქვენი ანგარიშის მართვა {course}-ში",
+    "protectedDeclineLeaves": "თუ უარს იტყვით, დატოვებთ {course}-ს.",
+    "managedByCourse": "იმართება {course}-ის მიერ",
+    "graduatedTitle": "კურსდამთავრებული",
+    "sessionFinished": "ძალიან გვიანია! ეს აქტივობა დასრულდა.",
+    "scanQrCodeCameraDenied": "Pangea Chat-ს არ შეუძლია თქვენი კამერის გამოყენება. ამის ნაცვლად, აკრიფეთ თქვენი კოდი, ან დაუშვით კამერაზე წვდომა თქვენი ტელეფონის პარამეტრებში.",
+    "graduatedFromCourse": "თქვენ დაასრულეთ {course}",
+    "graduatedYouKeep": "თქვენ ინარჩუნებთ თქვენს დონეს, ვარსკვლავებს და ლექსიკას. ამ კურსის ჩატების წაკითხვა კვლავ შეგიძლიათ.",
+    "graduatedYouCanNow": "ახლა შეგიძლიათ შეუერთდეთ საჯარო კურსებს და შეცვალოთ საკუთარი პარამეტრები.",
+    "protectedInCourse": "ამ კურსში",
+    "protectedOutsideCourse": "ამ კურსის გარეთ",
+    "protectedCourseChatsControl": "კურსის ჩატები და სესიები",
+    "protectedOtherCoursesControl": "სხვა კურსებში გაწევრიანება",
+    "graduatedNextCanDo": "გადადით შემდეგ {canDo}-ზე",
+    "seatInviteOtherEmailTitle": "არ იყენებთ {email}-ს?",
+    "seatInviteAppleApprovalNote": "თუ თქვენს ელფოსტას Apple-ის მეშვეობით დამალავთ, თქვენს მასწავლებელს მისი დამტკიცება დასჭირდება.",
+    "seatInviteOtherEmailApprovalMessage": "თქვენ მაინც შეუერთდებით კურსს, მაგრამ თქვენს მასწავლებელს ამ მისამართის დამტკიცება დასჭირდება.",
+    "seatInviteUseInvitedEmail": "გამოიყენეთ {email}",
+    "seatInviteContinueAnyway": "მაინც გაგრძელება",
+    "protectedRefusedMessagesOutside": "ამ კურსის გარეთ შეტყობინებები გამორთულია.",
+    "protectedRefusedCallsOutside": "ამ კურსის გარეთ ზარები გამორთულია.",
+    "protectedRefusedCoursesOutside": "სხვა კურსებზე გაწევრიანება გამორთულია.",
+    "protectedRefusedMessages": "შეტყობინებები გამორთულია.",
+    "protectedRefusedCalls": "ზარები გამორთულია.",
+    "protectedRefusedCourseChats": "კურსის ჩეთები და სესიები გამორთულია.",
+    "courseChatsTurnedOff": "კურსის ჩეთები გამორთულია. ისინი ჩაკეტილია, სანამ ხელახლა არ ჩაირთვება ან კურსს არ დაასრულებთ.",
+    "protectedRefusedTheirMessages": "ამ მომხმარებლისთვის შეტყობინებები გამორთულია.",
+    "protectedRefusedTheirCalls": "ამ მომხმარებლისთვის ზარები გამორთულია.",
+    "protectedRefusedTheirCourseChats": "ამ მომხმარებლისთვის კურსის ჩეთები და სესიები გამორთულია.",
+    "protectedRefusedTheirCourses": "ამ მომხმარებლისთვის სხვა კურსებზე გაწევრიანება გამორთულია.",
+    "callTranscriptReasonNotCarrier": "{name}-ის ზარი ჩაიწერა მის სხვა მოწყობილობაზე და არა ამაზე, ამიტომ ამ მოწყობილობიდან ჩანაწერი არ არის.",
+    "callTranscriptReasonTapFailed": "{name}-ის მოწყობილობამ ვერ ჩაწერა საკუთარი აუდიო ამ ზარის განმავლობაში, ამიტომ არაფერი, რაც მან თქვა, არ ჩაიწერა.",
+    "callTranscriptReasonTapFailedPartial": "{name}-ის მოწყობილობამ შეწყვიტა საკუთარი აუდიოს ჩაწერა ზარის შუა ნაწილში, ამიტომ მისი ნათქვამის დანარჩენი ნაწილი აკლია.",
+    "callTranscriptReasonRecoveredPartial": "აპლიკაცია დაიხურა {name}-ის მოწყობილობაზე ზარის განმავლობაში. აქ მხოლოდ ის არის, რაც შენახული იყო დახურვამდე.",
+    "playLevelTitle": "როგორ გსურთ თამაში?",
+    "playLevelEasy": "მარტივი",
+    "playLevelMedium": "საშუალო",
+    "playLevelHard": "რთული",
+    "activityCallFull": "ეს აქტივობა უკვე სავსეა, ამიტომ ზარი უარყოფილია.",
+    "activityCallJoinFailed": "ამ ზარისთვის აქტივობის გახსნა ვერ მოხერხდა, ამიტომ ზარი უარყოფილია.",
+    "activityCallIncoming": "აქტივობა: {title}",
+    "activityCallRecordingNotice": "ეს ზარი ტრანსკრიბირებულია და შენახულია აქტივობაში. აქტივობის ყველა მონაწილეს, მასწავლებლების ჩათვლით, შეუძლია მისი წაკითხვა და მოსმენა.",
+    "activityCallSaving": "თქვენი ზარის შენახვა და თქვენი მიზნების შემოწმება",
+    "activityCallStillSaving": "თქვენი ზარი ჯერ კიდევ ინახება. შეგიძლიათ წახვიდეთ; ის თავისით დასრულდება.",
+    "activityCallPartner": "ზარი",
+    "activityCallAgain": "კიდევ დარეკვა",
+    "activityCallAFriend": "დაურეკე მეგობარს",
+    "activityCallImDone": "მოვრჩი",
+    "activityCallPangeaBot": "დაურეკე Pangea Bot-ს",
+    "botCallSayHello": "თქვით გამარჯობა დასაწყებად",
+    "botCallShowCaptions": "სუბტიტრები",
+    "botCallHideCaptions": "სუბტიტრების დამალვა",
+    "botCallRepeat": "კიდევ ერთხელ თქვი",
+    "botCallRepeatTooltip": "Pangea Bot კიდევ ერთხელ ამბობს თავის ბოლო ფრაზას, უფრო ნელა",
+    "botCallHint": "მინიშნება",
+    "botCallHintTooltip": "აჩვენე წინადადება, რომლის თქმაც შეგიძლია შემდეგ",
+    "botCallHintHeading": "შეგიძლიათ თქვათ",
+    "activityCallCoursemates": "კურსელები",
+    "callTimeLeft": "დარჩა {time}",
+    "botCallDailyCap": "თქვენ გამოიყენეთ დღევანდელი 3 ბოტის ზარი. სცადეთ ხვალ, ან დაურეკეთ მეგობარს.",
+    "botCallNotThisActivity": "ამ აქტივობის თამაში ბოტთან შეუძლებელია.",
+    "botCallUnavailable": "ბოტს ახლა არ შეუძლია ზარების მიღება. სცადეთ მალე.",
+    "activityCallNotScoredTitle": "თქვენი მეტყველება არ შეფასდება",
+    "activityCallNotScoredMessage": "ზარზე ნათქვამის შეფასება Pro-ს მოითხოვს. მაინც შეგიძლიათ დარეკოთ და ითამაშოთ.",
+    "activityCallAnyway": "მაინც დარეკვა",
+    "activityCallNotReachable": "მათთან ჯერ ვერ დარეკავთ. სცადეთ კიდევ ერთხელ, როგორც კი აპლიკაციას გახსნიან.",
+    "activityCallNoFriends": "ჯერ არ არის კონტაქტები დასარეკად. ჯერ ვინმესთან დაიწყეთ საუბარი.",
+    "playLevelEasyDescription": "ტექსტური და ხმოვანი შეტყობინებები თარგმანით, გრამატიკითა და სიტყვების დახმარებით.",
+    "playLevelMediumDescription": "ტექსტური და ხმოვანი შეტყობინებები მხოლოდ სიტყვების დახმარებით.",
+    "playLevelHardDescription": "რეალურ დროში ხმოვანი ზარები.",
+    "tutorialSequenceTitlePlayLevels": "დონის არჩევა",
+    "tutorialPlayLevels": "მეტი XP-ის მიღება სირთულის მაღალ დონეებზე.",
+    "proFeatureListening": "მოსმენის პრაქტიკა და გამოთქმის სახელმძღვანელოები",
+    "proFeatureSpeaking": "ნამდვილი სალაპარაკო პრაქტიკა",
+    "proFeatureVoiceCalls": "AI ხმოვანი ზარები რეალურ დროში",
+    "proFeatureTranslationGrammar": "ინტერაქტიული თარგმანი და გრამატიკის დახმარება",
+    "leaveThisActivity": "დატოვებთ ამ აქტივობას?",
+    "subscriptionFreeUntilNoCard": "უფასოა {date}-მდე. ბარათი არ არის დამატებული, ამიტომ თქვენი გეგმა მაშინ დასრულდება.",
+    "subscriptionNoCardEndsOn": "ბარათი არ არის დამატებული, ამიტომ თქვენი გეგმა {date}-ს დასრულდება.",
+    "subscriptionFullPriceFrom": "სრული ფასი ({price}) {date}-დან",
+    "subscriptionFullPriceFromDate": "სრული ფასი {date}-დან",
+    "addACard": "ბარათის დამატება",
+    "fullPriceStruck": "სრული ფასი {price}",
+    "goals": "მიზნები",
+    "activityQuestions": "კითხვები",
+    "goalXpEach": "+{xp} XP თითოეული",
+    "jumpToActivityMedia": "გადადით ფოტოზე ან ვიდეოზე",
+    "allGoalsCompletedHint": "ყველა მიზანი შესრულებულია. დააწკაპუნეთ აქ, როცა ჩეთს დაასრულებთ.",
+    "allGoalsCompletedHintTouch": "ყველა მიზანი შესრულებულია. შეეხეთ აქ, როცა ჩეთს დაასრულებთ.",
+    "allQuestionsAnsweredHint": "ყველა კითხვაზე გაცემულია პასუხი. დააწკაპუნეთ აქ, როცა ჩეთს დაასრულებთ.",
+    "allQuestionsAnsweredHintTouch": "ყველა კითხვაზე გაცემულია პასუხი. შეეხეთ აქ, როცა ჩეთს დაასრულებთ.",
+    "protectedRefusedMediaOutside": "ამ კურსის გარეთ სურათები და ვიდეოები გამორთულია.",
+    "protectedRefusedMedia": "სურათები და ვიდეოები გამორთულია.",
+    "coursePlanNotChanged": "კურსის გეგმა არ შეცვლილა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
+    "courseCanDoListNotSaved": "თქვენი კურსი შეიქმნა, მაგრამ მისი {canDo} სია არ შეინახა. შეამოწმეთ თქვენი კავშირი და სცადეთ ხელახლა.",
+    "coursePlanSavedCanDoListNotSaved": "კურსის გეგმა შენახულია, მაგრამ მისი {canDo} სია არა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
+    "protectedRefusedSetBy": "{refusal} დაყენებულია {teacher}-ის მიერ.",
+    "whoCanJoin": "ვინ შეიძლება შემოუერთდეს?",
+    "approvalRequired": "დადასტურებაა საჭირო",
+    "courseAccessCodeNote": "სტუდენტებს თქვენი კურსის კოდით ან მოწვევით შეუძლიათ დაუყოვნებლივ შემოერთება, რასაც არ უნდა აირჩევთ.",
+    "requireAnalyticsAccessSummary": "მოსწავლეები გიზიარებენ თავიანთ პროგრესს, როდესაც ისინი უერთდებიან.",
+    "courseAccessProtected": "დაცული",
+    "courseKindPublicDesc": "სასწავლო გლობალური საზოგადოებებისთვის.\nჩამოთვლილია კურსის ძიებაში. ნებისმიერს შეუძლია შეერთება.",
+    "courseKindApprovalRequiredDesc": "ონლაინ სკოლებისთვის შეზღუდული ჩარიცხვით.\nჩამოთვლილია კურსის ძიებაში. თქვენ ამტკიცებთ, ვინ შეუერთდება.",
+    "courseKindPrivateDesc": "დაწესებულებებისთვის ღია ჩარიცხვის გარეშე.\nარ არის ჩამოთვლილი კურსის ძიებაში. თქვენ აკონტროლებთ, ვინ შეუერთდება.",
+    "courseKindProtectedDesc": "დაწესებულებებისთვის არასრულწლოვნებით.\nარ არის ჩამოთვლილი კურსის ძიებაში. თქვენ აკონტროლებთ, ვინ შეუერთდება. სტუდენტების ანგარიშებს მართავს ეს კურსი.",
+    "courseKindProtectedHow": "მხოლოდ დამოწმებულ პედაგოგს შეუძლია შექმნას დაცული კურსი, პედაგოგის დაფის მეშვეობით.",
+    "courseKindProtectedLocked": "ეს კურსი დაცულია. მისი ტიპის შეცვლა შესაძლებელია მხოლოდ პედაგოგის დაფიდან.",
+    "signedInAs": "შესული ხართ როგორც {account}",
+    "notYou": "თქვენ არ ხართ?",
+    "userRole": "როლი",
+    "showEmojis": "ემოჯის ჩვენება",
+    "showTranscriptions": "ტრანსკრიფციების ჩვენება",
+    "readAloudMicUnavailableTitle": "მიკროფონი მიუწვდომელია",
+    "readAloudMicUnavailableBody": "სალაპარაკო პრაქტიკისთვის საჭიროა მიკროფონი. ამ სესიის დარჩენილი ნაწილისთვის, სიტყვები, რომლებსაც ხმამაღლა წაიკითხავდით, მნიშვნელობის სავარჯიშოებად იქცევა.",
+    "practiceSkillPausedToday": "დღეს ამ სიტყვებს ასე ივარჯიშე. სცადე ხვალაც.",
+    "practiceSkillNeedsConnection": "საჭიროა ინტერნეტ კავშირი.",
+    "practiceSkillMeaningOnly": "ეს სავარჯიშო მხოლოდ მნიშვნელობებს მოიცავს.",
+    "playLevelEasyTileLine": "სრული დახმარება",
+    "playLevelMediumTileLine": "სიტყვით დახმარება",
+    "playLevelHardTileLine": "ხმოვანი ზარი",
+    "moderationRefusedName": "ავტომატური ფილტრი არ უშვებს ამ სახელს. გთხოვთ, აირჩიოთ სხვა სახელი. თუ ფიქრობთ, რომ ეს შეცდომაა, აცნობეთ თქვენს მასწავლებელს.",
+    "moderationRefusedUsername": "ავტომატური ფილტრი არ უშვებს ამ მომხმარებლის სახელს. გთხოვთ, აირჩიოთ სხვა მომხმარებლის სახელი. თუ ფიქრობთ, რომ ეს შეცდომაა, აცნობეთ თქვენს მასწავლებელს.",
+    "accountPausedSendRetry": "გაგზავნა ვერ მოხერხდა. სცადეთ ხელახლა ცოტა ხანში.",
+    "translationOffInMedium": "თარგმანი გამორთულია {level}-ში.",
+    "writingHelpOffInMedium": "წერის დახმარება გამორთულია {level}-ში.",
+    "freeProCodeOffer": "{months, plural, =1{ეს კოდი გაძლევთ 1 თვეს Pro-ს უფასოდ.} other{ეს კოდი გაძლევთ {months} თვეს Pro-ს უფასოდ.}}",
+    "claimFreePro": "მოითხოვეთ უფასო Pro",
+    "claimFreeProOnWeb": "მოითხოვეთ ვებზე",
+    "freeProClaimed": "თქვენ გაქვთ Pro {date}-მდე.",
+    "alreadyHaveProUntil": "თქვენ უკვე გაქვთ Pro {date}-მდე. ეს კოდი ჯერ კიდევ გამოუყენებელია, ასე რომ შეგიძლიათ გადასცეთ სხვას.",
+    "alreadyHavePro": "თქვენ უკვე გაქვთ Pro. ეს კოდი ჯერ კიდევ გამოუყენებელია, ასე რომ შეგიძლიათ გადასცეთ სხვას.",
+    "practiceGrammarName": "გრამატიკის სახელი",
+    "practiceCorrectionReview": "შესწორების მიმოხილვა",
+    "practiceGrammarTypeNothingNow": "ამჟამად არაფერია სავარჯიშო ამ გზით. გააგრძელეთ ჩეთი, ან სცადეთ ხვალ.",
+    "grammarPractice": "გრამატიკის პრაქტიკა",
+    "vocabPractice": "ლექსიკის პრაქტიკა",
+    "courseInviteEmailHint": "გამოიყენეთ {email}, რათა კურსმა გიპოვოთ.",
+    "courseInviteOtherEmailMessage": "კურსზე მაინც ჩაეწერებით.",
+    "accountPausedByCourse": "{course}-მა შეაჩერა თქვენი ანგარიში. ამის შესახებ კითხვისთვის დაუკავშირდით კურსის ადმინისტრატორებს.",
+    "accountPausedByYourCourse": "თქვენმა კურსმა შეაჩერა თქვენი ანგარიში. ამის შესახებ კითხვისთვის დაუკავშირდით თქვენი კურსის ადმინისტრატორებს.",
+    "accountPausedByPangea": "Pangea-მ შეაჩერა თქვენი ანგარიში. ამის შესახებ კითხვისთვის დაუკავშირდით Pangea-ს მხარდაჭერას."
 }

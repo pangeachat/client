@@ -32,11 +32,12 @@ How a learner's progress through a course's Can-Dos is counted and shown. Org do
 - The instructor sets the threshold on the [dashboard](../../../.github/.github/instructions/admin-dash.instructions.md#teacher-surfaces-in-the-client); the default is 1,000 XP. XP has no ceiling, so any Can-Do with an activity can be completed.
 - A completed Can-Do stays complete when the threshold is raised, and its meter counts against the threshold it was completed at. One completed before thresholds were recorded can show its star over a meter that is not full.
 - The app does not send the dashboard a lower XP while a saved session is still loading, so a teacher never sees a Can-Do drop and come back.
+- When a learner has the app open in two places at once, a completed Can-Do and its completion date are kept, and the dashboard keeps the higher XP for an hour, so the two do not overwrite each other's figures back and forth.
 
 ## Progress in another language
 
 - XP is kept per target language, so progress shows only for content in the language the learner is learning now. A session counts when it was saved under that language. A course with no language recorded counts.
-- A course in another language shows "Switch to {language}" in place of its progress. Its details and Practice first offer [the switch](profile.instructions.md#switching-from-context), then carry on.
+- A course in another language shows "Switch to {language}" in place of its progress. Its details and Practice first offer [the switch](language-switching.instructions.md#where-a-switch-is-offered), then carry on.
 - A course in the learner's base language cannot be switched to: it says so and shows no Practice.
 
 ## The next Can-Do
@@ -51,7 +52,7 @@ How a learner's progress through a course's Can-Dos is counted and shown. Org do
 
 ## Which activities a Can-Do shows
 
-- A course with its own Can-Do list shows that list's activities ([content lifecycle](../../../.github/.github/instructions/content-lifecycle.instructions.md#course-spaces)). A course never shows the quest in place of its own list. Not built yet ([pangeachat/client#9828](https://github.com/pangeachat/client/issues/9828)): a course with no list of its own, or one that cannot be read, still shows for each Can-Do the course's pins, else what [its quest entry shows](../../../.github/.github/instructions/quests.instructions.md#each-entry-in-the-can-do-sequence). A course preview shows the plan's selection.
+- A course with its own Can-Do list shows that list's activities ([content lifecycle](../../../.github/.github/instructions/content-lifecycle.instructions.md#course-spaces)). A course never shows the quest in place of its own list. Not built yet ([pangeachat/client#9828](https://github.com/pangeachat/client/issues/9828)): a course with no list of its own, or one that cannot be read, still shows for each Can-Do the course's pins, else what [its quest entry shows](../../../.github/.github/instructions/quests.instructions.md#each-entry-in-the-can-do-sequence). A course preview shows the course's list.
 - Pins or a selection naming none of the Can-Do's activities are ignored, so a Can-Do can always be completed.
 - A Can-Do's note is the course list's, or the plan's while the course has no list.
 - The course's map shows the same activities. The world map is never filtered by a course's choices.

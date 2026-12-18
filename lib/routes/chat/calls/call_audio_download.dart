@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/routes/chat/calls/call_audio_opus.dart';
+
 /// Reads an `mxc://` URI back into bytes.
 ///
 /// Injected so a caller that only needs to READ a recording -- the P3 merge
@@ -92,8 +94,12 @@ typedef CallAudioDownloader = Future<Uint8List> Function(Uri mxc);
 /// no local file cache and no thumbnailing here, on purpose -- a full-call
 /// recording is read once, by a background coordinator, not re-rendered on
 /// screen the way an image is, so there is nothing here for a cache to save.
+///
+/// A recording uploaded as Ogg Opus comes back decoded to a 16 kHz WAV, so
+/// everything that reads it (the merge, the whole-call transcription) reads
+/// a WAV as before; one already a WAV is returned as it is.
 CallAudioDownloader callAudioDownloaderFor(Client client) => (mxc) async {
   final split = mxcServerAndMediaId(mxc);
   final response = await client.getContent(split.serverName, split.mediaId);
-  return response.data;
+  return callAudioAsWav(response.data);
 };

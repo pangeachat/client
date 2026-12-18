@@ -4,6 +4,7 @@ import 'package:matrix/matrix.dart' show Logs;
 
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/utils/base_response.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_constants.dart';
@@ -130,6 +131,14 @@ class SpeechToTextResponseModel extends BaseResponse {
 
   String get langCode => results.first.transcripts.first.langCode;
 
+  /// The language to file this transcript's uses under, without its region, or
+  /// null when the language is unknown. The server names none (read as empty),
+  /// or echoes the `unk` the app sends when the learner's languages are unset.
+  String? get analyticsLangCode {
+    final code = langCode.split('-').first;
+    return code.isEmpty || code == LanguageKeys.unknownLanguage ? null : code;
+  }
+
   factory SpeechToTextResponseModel.fromJson(Map<String, dynamic> json) {
     // An exhausted-fallback choreo response is `{"results": [], ...}` --
     // HTTP 200, not an error. That's a valid, empty transcript, not a parse
@@ -188,13 +197,26 @@ class SpeechToTextResponseModel extends BaseResponse {
       eventId: eventId,
       timeStamp: DateTime.now(),
     );
-    for (final sstToken in transcript.sttTokens) {
-      final token = sstToken.token;
-      if (!token.lemma.saveVocab) continue;
-      constructs.addAll(token.allUses(useType, metadata, useType.pointValue));
-    }
-    return constructs;
+    return spokenUses(
+      transcript.sttTokens.map((sttToken) => sttToken.token),
+      metadata,
+      useType,
+    );
   }
+
+  /// The uses of words SPOKEN as [tokens]: each word saved as vocabulary,
+  /// scored as [useType]. Shared with a bot call's turns, whose tokens come
+  /// without the timings an STT token carries, so spoken words are credited
+  /// the same way whatever kind of call or message they came from.
+  static List<OneConstructUse> spokenUses(
+    Iterable<PangeaToken> tokens,
+    ConstructUseMetaData metadata,
+    ConstructUseTypeEnum useType,
+  ) => [
+    for (final token in tokens)
+      if (token.lemma.saveVocab)
+        ...token.allUses(useType, metadata, useType.pointValue),
+  ];
 }
 
 class SpeechToTextResult {

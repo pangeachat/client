@@ -176,7 +176,7 @@ void main() {
     expect(claims, isEmpty);
   });
 
-  testWidgets('Just end it ends the role and sends no claim', (tester) async {
+  testWidgets('End anyways ends the role and sends no claim', (tester) async {
     final l10n = await pumpOpenHeader(tester, roleplay());
     await tapDone(tester, l10n);
     await choose(tester, l10n.endActivityJustEnd);

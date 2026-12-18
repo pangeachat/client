@@ -19,6 +19,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_summary_widget
 import 'package:fluffychat/routes/chat/activity_sessions/bot_seat_note.dart';
 import 'package:fluffychat/routes/chat/bot_notice_widget.dart';
 import 'package:fluffychat/routes/chat/calls/call_timeline_event.dart';
+import 'package:fluffychat/routes/chat/calls/session_call_card.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/custom_room_display_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -116,6 +117,11 @@ class Message extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // #Pangea
+    // A call copy whose call card is in this session is drawn as that card,
+    // for a reader who opens the call through it.
+    if (copyShownAsCard(event, timeline.events)) {
+      return const SizedBox.shrink();
+    }
     PangeaMessageEvent? pangeaMessageEvent;
     if (event.type == EventTypes.Message) {
       pangeaMessageEvent = controller.pangeaMessageEvents.get(
@@ -575,6 +581,11 @@ class Message extends StatelessWidget {
                                             name: user.localizedDisplayname(
                                               L10n.of(context),
                                             ),
+                                            // The bot sends messages too, and
+                                            // without an id this renders its
+                                            // Matrix avatar rather than the
+                                            // face the theme drives.
+                                            userId: user.id,
                                             onTap: () =>
                                                 controller.showActionsPopup(
                                                   user: user,

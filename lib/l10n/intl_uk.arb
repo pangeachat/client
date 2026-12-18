@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-02 11:48:57.600160",
+    "@@last_modified": "2026-12-18 13:28:59.407069",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -2362,8 +2362,6 @@
     },
     "commandHint_ignore": "Ігнорувати цей Matrix ID",
     "@commandHint_ignore": {},
-    "restricted": "Обмежено",
-    "@restricted": {},
     "swipeRightToLeftToReply": "Посунути праворуч або ліворуч, щоб відповісти",
     "@swipeRightToLeftToReply": {},
     "calls": "Виклики",
@@ -2868,8 +2866,6 @@
     "holdForInfo": "Натисніть і утримуйте для інформації про слово.",
     "gaTooltip": "Використання L2 з граматичною допомогою",
     "taTooltip": "Використання L2 з перекладацькою допомогою",
-    "interactiveTranslatorSliderHeader": "Інтерактивний перекладач",
-    "interactiveGrammarSliderHeader": "Інтерактивний перевірник граматики",
     "waTooltip": "Використання L2 без допомоги",
     "interactiveTranslator": "Допомога з перекладом",
     "noIdenticalLanguages": "Будь ласка, оберіть різні мови для бази та цілі",
@@ -2924,17 +2920,11 @@
     "paymentHistory": "Історія платежів",
     "emptyChatDownloadWarning": "Не можна завантажити порожній чат",
     "update": "Оновити",
-    "toggleImmersionMode": "Режим занурення",
-    "toggleImmersionModeDesc": "Коли він увімкнений, всі повідомлення відображаються вашою цільовою мовою. Ця налаштування найбільш корисна під час мовних обмінів.",
-    "itToggleDescription": "Цей інструмент для вивчення мов визначатиме слова у вашій базовій мові та допомагатиме перекладати їх на вашу цільову мову. Хоча рідко, AI може робити помилки перекладу.",
-    "igcToggleDescription": "Цей інструмент для вивчення мов визначатиме поширені орфографічні, граматичні та пунктуаційні помилки у вашому повідомленні та пропонуватиме виправлення. Хоча рідко, AI може робити помилки у виправленнях.",
     "originalMessage": "Оригінальне повідомлення",
     "sentMessage": "Відправлене повідомлення",
     "useType": "Тип використання",
     "notAvailable": "Недоступно",
     "taAndGaTooltip": "Використання L2 з допомогою перекладу та граматики",
-    "definitionsToolName": "Визначення слів",
-    "definitionsToolDescription": "Коли активовано, слова підкреслені синім можна натиснути для перегляду визначень. Натискайте повідомлення для доступу до визначень.",
     "welcomeBack": "Ласкаво просимо назад! Якщо ви були учасником пілотного проекту 2023-2024 років, будь ласка, зв’яжіться з нами для отримання вашої спеціальної підписки на пілотний проект. Якщо ви вчитель, який (або ваша установа) придбав ліцензії для вашого класу, зв’яжіться з нами для отримання підписки вчителя.",
     "promotionalSubscriptionDesc": "У вас наразі безстрокова промо-підписка. Напишіть support@pangea.chat для допомоги у зміні підписки.",
     "originalSubscriptionPlatform": "Підписка, придбана через {purchasePlatform}",
@@ -3403,17 +3393,8 @@
     "introductions": "Вступи",
     "announcements": "Оголошення",
     "activities": "Діяльність",
-    "access": "Доступ",
-    "howSpaceCanBeFound": "Як можна знайти цей курс",
     "private": "Приватний",
-    "cannotBeFoundInSearch": "Не можна знайти у пошуку",
     "public": "Публічний",
-    "visibleToCommunity": "Видимий для ширшої спільноти Pangea Chat через \"Знайти курс\"",
-    "howSpaceCanBeJoined": "Як можна приєднатися до цього курсу",
-    "canBeFoundVia": "Може бути знайдено через:",
-    "canBeFoundViaInvitation": "• запрошення",
-    "canBeFoundViaCodeOrLink": "• код або посилання",
-    "canBeFoundViaKnock": "• запит на приєднання та схвалення адміністратора",
     "sendActivities": "Надіслати активності",
     "directMessage": "Пряме повідомлення",
     "newDirectMessage": "Нове пряме повідомлення",
@@ -3465,7 +3446,6 @@
     "inviteDesc": "За ім'ям користувача, за кодом або посиланням",
     "editCourseDesc": "Тут ви можете редагувати назву курсу, опис тощо.",
     "permissionsDesc": "Встановіть дозволи, такі як хто може запрошувати користувачів, надсилати повідомлення, створювати чати тощо.",
-    "accessDesc": "Ви можете зробити свій курс відкритим для світу! Або зробити його приватним і захищеним.",
     "deleteDesc": "Тільки адміністратори можуть видалити курс. Це руйнівна дія, яка видаляє всіх користувачів і всі обрані чати в межах курсу. Дійте обережно.",
     "whatNow": "Що далі?",
     "chooseNextActivity": "Обирайте свою наступну активність!",
@@ -3546,14 +3526,6 @@
         "placeholders": {}
     },
     "@taTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
         "type": "String",
         "placeholders": {}
     },
@@ -3777,22 +3749,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -3810,14 +3766,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -5760,47 +5708,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6036,10 +5948,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -7822,11 +7730,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "За замовчуванням курси є загальнодоступними для пошуку і вимагають схвалення адміністратора для приєднання. Ви можете редагувати ці налаштування в будь-який час.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Яку мову ви вивчаєте?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8521,11 +8424,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Дозволити іншим шукати ваш курс",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Ніколи не пропустіть чат!",
     "enableNotificationsDesc": "Дозвольте сповіщення для Pangea Chat і залишайтеся на зв'язку зі своїми мовними друзями!",
     "enableNotifications": "Дозволити сповіщення",
@@ -8618,7 +8516,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Виберіть слова, щоб дізнатися про них більше",
     "requireAnalyticsAccessTitle": "Необхідний доступ до аналітики для приєднання",
-    "requireAnalyticsAccessDesc": "Учасники повинні надати доступ до своїх навчальних аналітик, щоб приєднатися до цього курсу",
     "analyticsAccessNoticeTitle": "Необхідний доступ до аналітики",
     "analyticsAccessNoticeDesc": "Приєднуючись до цього курсу, ви погоджуєтеся надати адміністраторам доступ до своїх навчальних аналітик.",
     "@readingAssistanceTutorialCollectToken": {
@@ -8626,10 +8523,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8862,28 +8755,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Інструменти вимови",
-    "audioTranscription": "AI транскрипція аудіо",
-    "visualLearnerSupport": "Підтримка візуальних учнів",
-    "instantWritingTranslation": "Миттєвий переклад письма",
     "personalizedPracticeExercises": "Персоналізовані практичні вправи",
     "vocabularyFlashcards": "Флеш-картки з словниковим запасом",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9484,8 +9357,8 @@
     "rateActivityThanks": "Дякуємо за ваш відгук!",
     "activityRatingMeterLabel": "{percent}% позитивних ({count, plural, =1{1 оцінка} other{{count} оцінок}})",
     "newActivityBadge": "НОВЕ",
-    "exitVocabPracticeSession": "Ваш поточний прогрес у сесії тренування словникового запасу не буде збережено.",
-    "exitGrammarPracticeSession": "Ваш поточний прогрес у сесії тренування граматики не буде збережено.",
+    "exitVocabPracticeSession": "Це завершить поточну практику словникового запасу. Ви збережете отриманий досвід, але втратите будь-який бонус за завершення.",
+    "exitGrammarPracticeSession": "Це завершить поточну практику граматики. Ви збережете отриманий досвід, але втратите будь-який бонус за завершення.",
     "activityFilterButtonsLabel": "Кнопки фільтру за рівнем, гравцями та статусом",
     "mapFilterAllLevels": "Усі рівні",
     "mapFilterAllPlayers": "Усі гравці",
@@ -9928,14 +9801,11 @@
     "readAloudHeardAll": "Кожне слово почуто!",
     "readAloudNotHeard": "{count, plural, =1{1 слово не почуто} other{{count} слів не почуто}}",
     "readAloudTriesLeft": "{count, plural, =1{Залишилася 1 спроба} other{Залишилося {count} спроб}}",
-    "readAloudHeardTranscript": "Почуто: {transcript}",
     "readAloudTranscribeFailed": "Не вдалося розшифрувати ваш запис. Перевірте з’єднання та спробуйте ще раз.",
-    "readAloudMicUnavailable": "Мікрофон недоступний, тому це слово є вправою на значення.",
     "readAloudExample": "Приклад",
     "readAloudStartOver": "Почати спочатку",
     "readAloudStarting": "Готуємо мікрофон…",
     "readAloudListening": "Слухаємо…",
-    "readAloudTake": "Спроба {number}",
     "videoWontPlayHere": "Це відео тут не відтворюватиметься.",
     "watchOnYoutube": "Дивитися на YouTube",
     "practiceStartWordCount": "{count, plural, =1{слово для практики} other{слів для практики}}",
@@ -9944,6 +9814,7 @@
     "analyticsSharedOnJoin": "Ваші викладачі в {course} тепер можуть бачити ваш прогрес у навчанні.",
     "sharedAnalyticsTitle": "Спільний прогрес у навчанні",
     "sharedAnalyticsDesc": "Викладачі цих курсів можуть бачити ваш прогрес у навчанні. Залиште курс, щоб припинити спільний доступ.",
+    "sharedAnalyticsDescNoLeave": "Викладачі цих курсів можуть бачити ваш прогрес у навчанні.",
     "sharedAnalyticsNone": "Ви не ділитеся своїм прогресом у навчанні з жодним курсом.",
     "sharedAnalyticsOthersTitle": "Інші, хто може бачити ваш прогрес",
     "removeAnalyticsAccess": "Видалити доступ",
@@ -10005,8 +9876,151 @@
     "endActivityGoalsLeftTitle": "Завершити активність?",
     "endActivityGoalsLeftMessage": "Деякі з ваших цілей не позначені як виконані.",
     "endActivityFinishedAllGoals": "Я виконав усі свої цілі",
-    "endActivityJustEnd": "Просто завершити",
+    "endActivityJustEnd": "Все одно завершити",
     "endActivityClaimFailed": "Нам не вдалося надіслати інформацію про те, що ви досягли своїх цілей.",
     "emptyCoursePlan": "Цей курс ще не має завдань",
-    "practiceChooseAType": "Виберіть тип практики, щоб почати"
+    "practiceChooseAType": "Виберіть тип практики, щоб почати",
+    "protectedUnavailable": "Зараз це недоступно, спробуйте пізніше.",
+    "protectedAskedToManage": "Ваш викладач попросив керувати вашим обліковим записом у {course}",
+    "protectedDeclineLeaves": "Якщо ви відмовитеся, ви покинете {course}.",
+    "managedByCourse": "Керується {course}",
+    "graduatedTitle": "Випускник",
+    "sessionFinished": "Запізно! Ця вправа завершена.",
+    "scanQrCodeCameraDenied": "Pangea Chat не може використовувати вашу камеру. Введіть код вручну або дозвольте доступ до камери в налаштуваннях телефону.",
+    "graduatedFromCourse": "Ви завершили курс «{course}»",
+    "graduatedYouKeep": "Ваш рівень, зірки й словник залишаються з вами. Чати цього курсу й надалі можна читати.",
+    "graduatedYouCanNow": "Тепер ви можете приєднуватися до відкритих курсів і змінювати власні налаштування.",
+    "protectedInCourse": "У цьому курсі",
+    "protectedOutsideCourse": "Поза цим курсом",
+    "protectedCourseChatsControl": "Чати й заняття курсу",
+    "protectedOtherCoursesControl": "Приєднання до інших курсів",
+    "graduatedNextCanDo": "Перейти до наступного {canDo}",
+    "seatInviteOtherEmailTitle": "Не використовуєте {email}?",
+    "seatInviteAppleApprovalNote": "Якщо ви приховаєте свою електронну пошту за допомогою Apple, ваш викладач повинен буде її схвалити.",
+    "seatInviteOtherEmailApprovalMessage": "Ви все одно приєднаєтеся до курсу, але ваш викладач повинен буде схвалити цю адресу.",
+    "seatInviteUseInvitedEmail": "Використати {email}",
+    "seatInviteContinueAnyway": "Продовжити все одно",
+    "protectedRefusedMessagesOutside": "Повідомлення поза цим курсом вимкнено.",
+    "protectedRefusedCallsOutside": "Дзвінки поза цим курсом вимкнено.",
+    "protectedRefusedCoursesOutside": "Приєднання до інших курсів вимкнено.",
+    "protectedRefusedMessages": "Повідомлення вимкнено.",
+    "protectedRefusedCalls": "Дзвінки вимкнено.",
+    "protectedRefusedCourseChats": "Чати та сесії курсу вимкнено.",
+    "courseChatsTurnedOff": "Чати курсу вимкнено. Вони заблоковані, доки їх не буде знову ввімкнено або ви не закінчите курс.",
+    "protectedRefusedTheirMessages": "Повідомлення для цієї особи вимкнено.",
+    "protectedRefusedTheirCalls": "Дзвінки для цієї особи вимкнено.",
+    "protectedRefusedTheirCourseChats": "Чати та сесії курсу для цієї особи вимкнено.",
+    "protectedRefusedTheirCourses": "Приєднання до інших курсів для цієї особи вимкнено.",
+    "callTranscriptReasonNotCarrier": "Дзвінок {name} було записано на іншому її пристрої, а не на цьому, тому розшифровки з цього пристрою немає.",
+    "callTranscriptReasonTapFailed": "Пристрій {name} не зміг записати власний звук під час цього дзвінка, тому нічого з того, що вона сказала, не було розшифровано.",
+    "callTranscriptReasonTapFailedPartial": "Пристрій {name} припинив записувати власний звук на середині дзвінка, тому решта сказаного відсутня.",
+    "callTranscriptReasonRecoveredPartial": "Додаток закрився на пристрої {name} під час дзвінка. Тут є лише те, що було збережено до його закриття.",
+    "playLevelTitle": "Як ви хочете грати?",
+    "playLevelEasy": "Легко",
+    "playLevelMedium": "Середньо",
+    "playLevelHard": "Важко",
+    "activityCallFull": "Ця активність вже заповнена, тому дзвінок було відхилено.",
+    "activityCallJoinFailed": "Активність для цього дзвінка не вдалося відкрити, тому дзвінок було відхилено.",
+    "activityCallIncoming": "Активність: {title}",
+    "activityCallRecordingNotice": "Цей дзвінок розшифровується та зберігається в активності. Усі учасники активності, включно з викладачами, можуть його прочитати та прослухати.",
+    "activityCallSaving": "Зберігаємо ваш дзвінок та перевіряємо ваші цілі",
+    "activityCallStillSaving": "Ваш дзвінок все ще зберігається. Ви можете вийти; він завершиться сам.",
+    "activityCallPartner": "Дзвінок",
+    "activityCallAgain": "Зателефонувати знову",
+    "activityCallAFriend": "Зателефонувати другу",
+    "activityCallImDone": "Я закінчив",
+    "activityCallPangeaBot": "Зателефонувати боту Pangea",
+    "botCallSayHello": "Привітайтеся, щоб почати",
+    "botCallShowCaptions": "Субтитри",
+    "botCallHideCaptions": "Приховати субтитри",
+    "botCallRepeat": "Повторіть це",
+    "botCallRepeatTooltip": "Бот Pangea повторює свою останню фразу повільніше",
+    "botCallHint": "Підказка",
+    "botCallHintTooltip": "Показати речення, яке ви могли б сказати далі",
+    "botCallHintHeading": "Ви могли б сказати",
+    "activityCallCoursemates": "Однокурсники",
+    "callTimeLeft": "Залишилося {time}",
+    "botCallDailyCap": "Ви використали сьогоднішні 3 дзвінки боту. Спробуйте знову завтра або зателефонуйте другу.",
+    "botCallNotThisActivity": "Цю активність не можна грати з ботом.",
+    "botCallUnavailable": "Бот не може приймати дзвінки зараз. Спробуйте знову незабаром.",
+    "activityCallNotScoredTitle": "Ваша мова не буде оцінена",
+    "activityCallNotScoredMessage": "Оцінювання того, що ви говорите під час дзвінка, потребує Pro. Ви все ще можете дзвонити та грати.",
+    "activityCallAnyway": "Все одно зателефонувати",
+    "activityCallNotReachable": "Їм ще не можна зателефонувати. Спробуйте ще раз, коли вони відкриють додаток.",
+    "activityCallNoFriends": "Поки що немає контактів для дзвінка. Спочатку почніть розмову з кимось.",
+    "playLevelEasyDescription": "Текстові та голосові повідомлення з перекладом, граматикою та допомогою зі словами.",
+    "playLevelMediumDescription": "Текстові та голосові повідомлення лише з допомогою зі словами.",
+    "playLevelHardDescription": "Голосові дзвінки в реальному часі.",
+    "tutorialSequenceTitlePlayLevels": "Вибір рівня",
+    "tutorialPlayLevels": "Заробляйте більше XP на вищих рівнях складності.",
+    "proFeatureListening": "Практика аудіювання та посібники з вимови",
+    "proFeatureSpeaking": "Справжня розмовна практика",
+    "proFeatureVoiceCalls": "Голосові дзвінки зі ШІ в реальному часі",
+    "proFeatureTranslationGrammar": "Інтерактивний переклад та допомога з граматикою",
+    "leaveThisActivity": "Залишити це заняття?",
+    "subscriptionFreeUntilNoCard": "Безкоштовно до {date}. Картки немає, тому ваш план закінчується тоді.",
+    "subscriptionNoCardEndsOn": "Картки немає, тому ваш план закінчується {date}.",
+    "subscriptionFullPriceFrom": "Повна ціна ({price}) з {date}",
+    "subscriptionFullPriceFromDate": "Повна ціна з {date}",
+    "addACard": "Додати картку",
+    "fullPriceStruck": "Повна ціна {price}",
+    "goals": "Цілі",
+    "activityQuestions": "Запитання",
+    "goalXpEach": "+{xp} XP за кожне",
+    "jumpToActivityMedia": "Перейти до фото чи відео",
+    "allGoalsCompletedHint": "Усі цілі досягнуто. Натисніть тут, коли закінчите спілкування.",
+    "allGoalsCompletedHintTouch": "Усі цілі досягнуто. Торкніться тут, коли закінчите спілкування.",
+    "allQuestionsAnsweredHint": "На всі запитання дано відповіді. Натисніть тут, коли закінчите спілкування.",
+    "allQuestionsAnsweredHintTouch": "На всі запитання дано відповіді. Торкніться тут, коли закінчите спілкування.",
+    "protectedRefusedMediaOutside": "Зображення та відео поза цим курсом вимкнено.",
+    "protectedRefusedMedia": "Зображення та відео вимкнено.",
+    "coursePlanNotChanged": "План курсу не змінено. Перевірте з’єднання та спробуйте ще раз.",
+    "courseCanDoListNotSaved": "Ваш курс створено, але список {canDo} не збережено. Перевірте з’єднання та спробуйте ще раз.",
+    "coursePlanSavedCanDoListNotSaved": "План курсу збережено, але список {canDo} – ні. Перевірте з’єднання та спробуйте ще раз.",
+    "protectedRefusedSetBy": "{refusal} Встановлено {teacher}.",
+    "whoCanJoin": "Хто може приєднатися?",
+    "approvalRequired": "Потрібне схвалення",
+    "courseAccessCodeNote": "Студенти з вашим кодом курсу або запрошенням можуть приєднатися одразу, незалежно від вашого вибору.",
+    "requireAnalyticsAccessSummary": "Студенти діляться з вами своїм прогресом у навчанні, коли приєднуються.",
+    "courseAccessProtected": "Захищений",
+    "courseKindPublicDesc": "Для глобальних навчальних спільнот.\nВідображається в пошуку курсів. Будь-хто може приєднатися.",
+    "courseKindApprovalRequiredDesc": "Для онлайн-шкіл із закритим набором.\nВідображається в пошуку курсів. Ви схвалюєте, хто приєднується.",
+    "courseKindPrivateDesc": "Для установ без відкритого набору.\nНе відображається в пошуку курсів. Ви контролюєте, хто приєднується.",
+    "courseKindProtectedDesc": "Для установ з неповнолітніми.\nНе відображається в пошуку курсів. Ви контролюєте, хто приєднується. Облікові записи студентів керуються цим курсом.",
+    "courseKindProtectedHow": "Лише перевірений викладач може створити захищений курс з панелі викладача.",
+    "courseKindProtectedLocked": "Цей курс захищений. Його тип можна змінити лише з панелі викладача.",
+    "signedInAs": "Ви ввійшли як {account}",
+    "notYou": "Не ви?",
+    "userRole": "Роль",
+    "showEmojis": "Показати емодзі",
+    "showTranscriptions": "Показати транскрипції",
+    "readAloudMicUnavailableTitle": "Мікрофон недоступний",
+    "readAloudMicUnavailableBody": "Для розмовної практики потрібен мікрофон. До кінця цієї сесії вправи на читання вголос заміняться вправами на значення.",
+    "practiceSkillPausedToday": "Сьогодні ви практикували ці слова таким чином. Спробуйте ще раз завтра.",
+    "practiceSkillNeedsConnection": "Потрібне підключення до Інтернету.",
+    "practiceSkillMeaningOnly": "Ця практика охоплює лише значення.",
+    "playLevelEasyTileLine": "Повна допомога",
+    "playLevelMediumTileLine": "Допомога зі словами",
+    "playLevelHardTileLine": "Голосовий дзвінок",
+    "moderationRefusedName": "Автоматичний фільтр не дозволяє використовувати це ім'я. Будь ласка, оберіть інше ім'я. Якщо ви вважаєте, що це помилка, повідомте свого вчителя.",
+    "moderationRefusedUsername": "Автоматичний фільтр не дозволяє використовувати це ім'я користувача. Будь ласка, оберіть інше ім'я користувача. Якщо ви вважаєте, що це помилка, повідомте свого вчителя.",
+    "accountPausedSendRetry": "Не вдалося надіслати. Спробуйте ще раз за мить.",
+    "translationOffInMedium": "Переклад вимкнено на рівні {level}.",
+    "writingHelpOffInMedium": "Допомогу з письмом вимкнено на рівні {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Цей код дає вам 1 місяць Pro безкоштовно.} one{Цей код дає вам {months} місяць Pro безкоштовно.} few{Цей код дає вам {months} місяці Pro безкоштовно.} many{Цей код дає вам {months} місяців Pro безкоштовно.} other{Цей код дає вам {months} місяців Pro безкоштовно.}}",
+    "claimFreePro": "Отримати Pro безкоштовно",
+    "claimFreeProOnWeb": "Отримати в інтернеті",
+    "freeProClaimed": "У вас є Pro до {date}.",
+    "alreadyHaveProUntil": "У вас вже є Pro до {date}. Цей код ще не використано, тож ви можете передати його іншому.",
+    "alreadyHavePro": "У вас вже є Pro. Цей код ще не використано, тож ви можете передати його іншому.",
+    "practiceGrammarName": "Назва граматики",
+    "practiceCorrectionReview": "Перегляд виправлень",
+    "practiceGrammarTypeNothingNow": "Наразі немає чого практикувати таким чином. Продовжуйте спілкуватися або спробуйте ще раз завтра.",
+    "grammarPractice": "Практика граматики",
+    "vocabPractice": "Практика лексики",
+    "courseInviteEmailHint": "Використовуйте {email}, щоб курс вас знайшов.",
+    "courseInviteOtherEmailMessage": "Ви все одно приєднаєтеся до курсу.",
+    "accountPausedByCourse": "{course} призупинив ваш обліковий запис. Щоб дізнатися більше, зв'яжіться з адміністраторами курсу.",
+    "accountPausedByYourCourse": "Ваш курс призупинив ваш обліковий запис. Щоб дізнатися більше, зв'яжіться з адміністраторами курсу.",
+    "accountPausedByPangea": "Pangea призупинила ваш обліковий запис. Щоб дізнатися більше, зв'яжіться зі службою підтримки Pangea."
 }

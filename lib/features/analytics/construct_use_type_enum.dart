@@ -7,6 +7,32 @@ import 'package:fluffychat/routes/analytics/construct_analytics/construct_analyt
 import 'package:fluffychat/routes/chat/chat_details/space_analytics/space_analytics_summary_enum.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 
+/// The kind of interaction a [OneConstructUse] records. Design:
+/// analytics-system.instructions.md, "Constructs and uses" and "What earns XP".
+///
+/// Adding a value is a bigger commitment than it looks: it lands in XP, the
+/// skill rows, the teacher summaries and practice selection. The switches
+/// below are exhaustive, so the compiler asks the first four questions. It
+/// does not ask the last two, and those are the ones that have been got wrong.
+///
+/// 1. XP ([pointValue]), and whether 0 is right: 0 means the use is recorded
+///    for its own sake rather than rewarded.
+/// 2. Skill ([skillsEnumType]): the row of the construct details page it
+///    belongs in.
+/// 3. Produced or received ([sentByUser]): this keeps a received use out of
+///    the turn and typed-word counters.
+/// 4. Summary bucket ([summaryEnumType]): correct, incorrect, typed word, or
+///    null for none. `SpaceAnalyticsSummaryModel` also splits on the sign of
+///    `xp`, so a 0-XP use needs handling there too.
+/// 5. Language: which language is this use in, and how does the recording
+///    path know? The language travels with the recording as a required
+///    argument, from whatever knows what was written, read or spoken. A stored
+///    use carries no language, so one filed under the learner's current L2 by
+///    default cannot be told from a real one afterwards.
+/// 6. Volume: how often does it fire next to production and practice? Nothing
+///    prunes or compacts stored uses, so a frequent type is bucketed (see
+///    [hrd] and [OneConstructUse.count]) rather than stored one row per event,
+///    and its display has to stay readable at that volume.
 enum ConstructUseTypeEnum {
   /// writing assistance ran and the user's message was correct
   /// (produced in chat by the user, igc ran, and we judged it a correct use)
@@ -115,7 +141,11 @@ enum ConstructUseTypeEnum {
   /// lemma heard through read-aloud or voice-message playback. Passive
   /// receptive exposure, worth 0 XP: the count is the data. Bucketed rather
   /// than stored one row per event - see [OneConstructUse.count] and
-  /// analytics-system.instructions.md.
+  /// analytics-system.instructions.md. Vocab only, behind the same
+  /// `lemma.saveVocab` filter as every other lemma-level signal. Word taps and
+  /// practice audio mint it too, which deliberately overlaps [click] and the
+  /// listening practice types: those count what was looked up or answered,
+  /// this counts what was heard.
   hrd,
 
   /// Not a use of any word: one play, voice message or call, carrying its
@@ -326,9 +356,9 @@ enum ConstructUseTypeEnum {
 
       case ConstructUseTypeEnum.corIGC:
       case ConstructUseTypeEnum.corL:
-      case ConstructUseTypeEnum.click:
         return 2;
 
+      case ConstructUseTypeEnum.click:
       case ConstructUseTypeEnum.corIt:
       case ConstructUseTypeEnum.corMM:
       case ConstructUseTypeEnum.bonus:
@@ -354,7 +384,8 @@ enum ConstructUseTypeEnum {
       case ConstructUseTypeEnum.aud:
       // A read-aloud miss is as likely the recognizer's as the learner's, and
       // there is no guessing a read, so it costs nothing — unlike a wrong
-      // multiple-choice pick (practice-exercises.instructions.md, "Scoring").
+      // multiple-choice pick (speaking-practice.instructions.md, "What
+      // counts").
       case ConstructUseTypeEnum.incRA:
         return 0;
 
@@ -366,15 +397,24 @@ enum ConstructUseTypeEnum {
       case ConstructUseTypeEnum.incLA:
       case ConstructUseTypeEnum.incGC:
       case ConstructUseTypeEnum.incGE:
-        return -1;
-
       case ConstructUseTypeEnum.incPA:
       case ConstructUseTypeEnum.incWL:
       case ConstructUseTypeEnum.incHWL:
       case ConstructUseTypeEnum.incL:
-        return -2;
+        return -1;
     }
   }
+
+  /// XP of a stored use that carries none. Only apps from before April 2025
+  /// wrote such uses, and these four wrong answers cost 2 then and until
+  /// #10060. Reading them at [pointValue] would change XP already earned.
+  int get unrecordedXP => switch (this) {
+    ConstructUseTypeEnum.incPA ||
+    ConstructUseTypeEnum.incWL ||
+    ConstructUseTypeEnum.incHWL ||
+    ConstructUseTypeEnum.incL => -2,
+    _ => pointValue,
+  };
 
   bool get sentByUser {
     switch (this) {
@@ -588,6 +628,11 @@ enum ConstructUseTypeEnum {
         return false;
     }
   }
+
+  /// Whether the learner left a word as written after writing assistance
+  /// flagged it, so its message shows the word uncorrected.
+  bool get isIgnoredChatUse =>
+      this == ConstructUseTypeEnum.ignIGC || this == ConstructUseTypeEnum.ignIt;
 
   /// Whether this is an incorrect answer in any practice exercise.
   bool get isIncorrectPractice {

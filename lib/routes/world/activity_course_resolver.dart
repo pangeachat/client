@@ -1,8 +1,8 @@
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
-import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 
@@ -29,33 +29,30 @@ class ActivityCourseResolver {
       ? matches.matches.single.id
       : null;
 
-  /// Whether a course running [quest] lists the activity. With the course's
-  /// own [copy] (content-studio): only when a listed Can-Do the activity
-  /// satisfies lists it — a removed Can-Do or a dropped activity is no longer
-  /// this course's. Without one: the quest's Missions intersect the
-  /// activity's LO refs, exactly as before.
+  /// Whether a course reading [outline] through its [rules] lists the
+  /// activity: exactly when its course page shows it. That is its own Can-Do
+  /// list, else its pins, else the plan's selection, else every activity of
+  /// the Can-Do ([QuestOutlineForCourse.forRules]; quests.instructions.md,
+  /// "Which activities a Can-Do shows"). So an activity the course hid or
+  /// never picked, or one under a removed Can-Do, is not this course's, and
+  /// one under a Can-Do the teacher added is.
   static bool listsActivity(
-    QuestPlan quest,
-    CourseMissionsEvent? copy, {
-    required String activityId,
-    required Set<String> activityRefs,
-  }) => copy != null
-      ? copy.listsActivity(quest, activityId, activityRefs)
-      : quest.learningObjectiveIds.any(activityRefs.contains);
+    QuestOutline outline,
+    CourseListRules rules,
+    String activityId,
+  ) => outline
+      .forRules(rules)
+      .groups
+      .any((group) => group.activities.any((a) => a.activityId == activityId));
 
-  /// Joined course spaces the activity is **eligible** for: those whose quest
-  /// Learning Objectives intersect the activity's own LO refs, at a matching
-  /// target language ([activityL2], region-insensitive, e.g. `es` matches
-  /// `es-MX`; null skips the L2 check).
+  /// Joined course spaces the activity is **eligible** for: those whose
+  /// course page shows it ([listsActivity]), at a matching target language
+  /// ([activityL2], region-insensitive, e.g. `es` matches `es-MX`; null skips
+  /// the L2 check).
   ///
-  /// A direct LO intersection: one thin read for the activity's LO refs, then
-  /// one light quest read per joined course — not the full quest outline (which
-  /// also fetches every LO-matching activity plan + media and caps at 200).
-  /// Same eligibility the map's per-course ranking assumes. A course without
-  /// its own copy matches by this Mission overlap, and per-course pins are not
-  /// consulted here, although activities.instructions.md, "A running activity
-  /// is a chat room", says a course lists an activity by its pins, not by
-  /// Mission overlap: a doc-versus-code conflict awaiting an owner decision.
+  /// Each course's outline is read with the arguments its course page and the
+  /// map's joined-course cache use, so it is usually already in memory once
+  /// the map has loaded, and a read in flight is shared.
   static Future<CourseMatches> matchingCourseSpaces(
     Client client,
     String activityId,
@@ -71,51 +68,42 @@ class ActivityCourseResolver {
         .toList();
     // No joined courses at all — a definitively complete (empty) answer.
     if (spaces.isEmpty) return (matches: const <Room>[], complete: true);
-
-    final activityRefsResult = await QuestRepo.activityLearningObjectiveRefs(
-      activityId,
-    );
-
-    final activityRefs = activityRefsResult.result?.toSet();
-    if (activityRefs == null) {
-      // The activity's own LO refs couldn't be read: eligibility is UNKNOWN for
-      // every course, so report no matches AND incomplete — a caller must not
-      // treat this as a confident "no course".
+    // Known offline, so no server can answer, and the activity panel would
+    // hold its spinner for the reads' whole wait (#9883).
+    if (ConnectionStatusController.instance.deviceOffline) {
       return (matches: const <Room>[], complete: false);
-    }
-    if (activityRefs.isEmpty) {
-      // The activity genuinely has no LOs, so no course can match — complete.
-      return (matches: const <Room>[], complete: true);
     }
 
     String short(String code) => code.split('-').first.toLowerCase();
 
     final matching = <Room>[];
     // Flipped false the moment ANY course's eligibility can't be determined
-    // (its quest didn't resolve). Single-threaded event loop, so concurrent
+    // (its outline didn't resolve). Single-threaded event loop, so concurrent
     // closures mutating this is safe.
     var complete = true;
     await Future.wait(
       spaces.map((space) async {
         try {
-          final questResult = await QuestRepo.quest(space.coursePlan!.uuid);
-          final quest = questResult.result;
-          if (quest == null) {
-            // Eligibility unknown for this course — the match set is incomplete.
+          final rules = space.courseListRules;
+          final outlineResult = await QuestRepo.outline(
+            space.coursePlan!.uuid,
+            courseRoomId: space.id,
+            courseLoIds: rules.missions?.allLoIds ?? const {},
+            copyRevision: rules.revision,
+          );
+          final outline = outlineResult.result;
+          if (outline == null) {
+            // Eligibility unknown for this course — the match set is
+            // incomplete. The repo has already reported the failed read.
             complete = false;
             return;
           }
 
           if (activityL2 != null &&
-              short(quest.targetLanguage) != short(activityL2)) {
+              short(outline.quest.targetLanguage) != short(activityL2)) {
             return;
           }
-          if (listsActivity(
-            quest,
-            space.courseMissions,
-            activityId: activityId,
-            activityRefs: activityRefs,
-          )) {
+          if (listsActivity(outline, rules, activityId)) {
             matching.add(space);
           }
         } catch (_) {

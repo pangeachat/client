@@ -4,6 +4,11 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/authentication/email_address_policy.dart';
+import 'package:fluffychat/features/join_codes/space_code_repo.dart';
+import 'package:fluffychat/features/moderation/moderation_refusal.dart';
+import 'package:fluffychat/features/student_invitations/pending_claims.dart';
+import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
+import 'package:fluffychat/features/user/own_profile_client_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/routes/home/signup/request_token_client_extension.dart';
@@ -12,13 +17,15 @@ import 'package:fluffychat/routes/home/signup/signup_view.dart';
 import 'package:fluffychat/routes/home/signup/signup_with_email_view.dart';
 import 'package:fluffychat/routes/home/store_login_method_repo.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
+import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 class SignupPage extends StatefulWidget {
   final bool withEmail;
+  final StudentInvitationApi? invitationApi;
 
-  const SignupPage({this.withEmail = false, super.key});
+  const SignupPage({this.withEmail = false, this.invitationApi, super.key});
 
   @override
   SignupPageController createState() => SignupPageController();
@@ -40,6 +47,10 @@ class SignupPageController extends State<SignupPage> {
 
   PreviousLoginInfo? prevInfo;
 
+  /// The invitation the visitor arrived with, and the address it names.
+  PendingInvitation? _invitation;
+  String? _invitedEmail;
+
   @override
   void initState() {
     super.initState();
@@ -60,6 +71,7 @@ class SignupPageController extends State<SignupPage> {
     });
 
     _setPreviousLoginMethod();
+    if (widget.withEmail) _fillInvitedEmail();
   }
 
   @override
@@ -145,6 +157,7 @@ class SignupPageController extends State<SignupPage> {
     setSignupError(null);
     final valid = formKey.currentState!.validate();
     if (!valid) return;
+    if (!await _confirmEmail() || !mounted) return;
     setState(() => loadingSignup = true);
 
     final resp = await showFutureLoadingDialog(
@@ -233,9 +246,7 @@ class SignupPageController extends State<SignupPage> {
     GoogleAnalytics.signUp("pangea");
 
     if (displayname != localPart && client.userID != null) {
-      await client.setProfileField(client.userID!, 'displayname', {
-        'displayname': displayname,
-      });
+      await saveSignupDisplayName(client, displayname);
     }
   }
 
@@ -247,7 +258,67 @@ class SignupPageController extends State<SignupPage> {
     }
   }
 
+  void onInvitationDropped() => setState(() {});
+
+  Future<void> _fillInvitedEmail() async {
+    final invitation = _invitation = SpaceCodeRepo.arrivedInvitation;
+    if (invitation == null) return;
+    final api = widget.invitationApi ?? StudentInvitationApi.signedOut();
+    try {
+      _invitedEmail = (await api.hint(invitation)).invitedEmail;
+      // silent-ok: they can still type the address themselves.
+    } catch (_) {
+      return;
+    }
+    if (!mounted || emailController.text.isNotEmpty) return;
+    emailController.text = _invitedEmail ?? '';
+  }
+
+  /// Whether to go on signing up: asks first when the typed address is not the
+  /// invited one, and puts the invited one back when that is picked.
+  /// Closing the question without an answer signs up with neither.
+  Future<bool> _confirmEmail() async {
+    final invitedEmail = _invitedEmail;
+    if (invitedEmail == null ||
+        emailController.text.trim().toLowerCase() ==
+            invitedEmail.toLowerCase()) {
+      return true;
+    }
+    final l10n = L10n.of(context);
+    final result = await showOkCancelAlertDialog(
+      context: context,
+      title: l10n.seatInviteOtherEmailTitle(invitedEmail),
+      message: _invitation?.claimCode == null
+          ? l10n.seatInviteOtherEmailApprovalMessage
+          : l10n.courseInviteOtherEmailMessage,
+      okLabel: l10n.seatInviteUseInvitedEmail(invitedEmail),
+      cancelLabel: l10n.seatInviteContinueAnyway,
+      // There is no Cancel: tapping outside is the way back to the form, and
+      // iOS dialogs ignore it unless told otherwise.
+      barrierDismissible: true,
+    );
+    if (result == OkCancelResult.ok) emailController.text = invitedEmail;
+    return result != null;
+  }
+
   @override
   Widget build(BuildContext context) =>
       widget.withEmail ? SignupWithEmailView(this) : SignupPageView(this);
+}
+
+/// Saves the name typed at sign-up as the new account's first display name.
+/// The account already exists, so a name the server's name checks refuse must
+/// not fail sign-up: the account keeps its username as its name, and the
+/// onboarding profile page that follows starts from that username, where the
+/// person can choose another (a refused one is explained there). Any other
+/// failure propagates as before.
+@visibleForTesting
+Future<void> saveSignupDisplayName(Client client, String displayName) async {
+  try {
+    await client.setOwnDisplayName(displayName);
+  } catch (e) {
+    if (ModerationRefusal.fromError(e) == null) rethrow;
+    // silent-ok: the server refused the name; the username stays the name,
+    // and the onboarding profile page, next, lets the person choose another.
+  }
 }

@@ -111,7 +111,7 @@ class PangeaToken {
   int get end => text.offset + text.length;
 
   /// Given a [type] and [metadata], returns a [OneConstructUse] for this lemma
-  OneConstructUse _toVocabUse(
+  OneConstructUse toVocabUse(
     ConstructUseTypeEnum type,
     ConstructUseMetaData metadata,
     int xp,
@@ -127,6 +127,9 @@ class PangeaToken {
     );
   }
 
+  /// Uses of this word and each grammar feature it shows: what a word the
+  /// learner produced themselves earns. A word a tool supplied records
+  /// [toVocabUse] alone.
   List<OneConstructUse> allUses(
     ConstructUseTypeEnum type,
     ConstructUseMetaData metadata,
@@ -135,7 +138,7 @@ class PangeaToken {
     final List<OneConstructUse> uses = [];
     if (!lemma.saveVocab) return uses;
 
-    uses.add(_toVocabUse(type, metadata, xp));
+    uses.add(toVocabUse(type, metadata, xp));
     for (final morphFeature in morph.keys) {
       uses.add(
         OneConstructUse(

@@ -12,7 +12,8 @@ import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_even
 /// - Local mutations (edits, translation requests, token corrections, STT)
 ///   already clear the wrapper's memo internally — reusing the instance
 ///   keeps that working.
-/// - Representations and edits arriving via sync only show up in
+/// - Representations and edits arriving via sync (on the message or on its
+///   latest edit) only show up in
 ///   [Timeline.aggregatedEvents], which the old rebuild-time reconstruction
 ///   picked up implicitly. [get] re-derives a cheap stamp from those
 ///   aggregations on every hit and refreshes the memo when it changes.
@@ -55,13 +56,24 @@ class PangeaMessageEventCache {
     return fresh;
   }
 
+  /// Counts the representations of the message and of its latest edit: an
+  /// edited message reads its representations from the edit, including the
+  /// late tokens of a bot reply sent as an edit (#10012).
   static int _aggregationStamp(Event event, Timeline timeline) {
     final aggregations = timeline.aggregatedEvents[event.eventId];
     if (aggregations == null) return 0;
     final representations =
         aggregations[PangeaEventTypes.representation]?.length ?? 0;
     final edits = aggregations[RelationshipTypes.edit]?.length ?? 0;
-    return (representations << 16) ^ edits;
+    final latestEdit = event.getDisplayEvent(timeline);
+    final editRepresentations = latestEdit.eventId == event.eventId
+        ? 0
+        : timeline
+                  .aggregatedEvents[latestEdit.eventId]?[PangeaEventTypes
+                      .representation]
+                  ?.length ??
+              0;
+    return Object.hash(representations, edits, editRepresentations);
   }
 
   void clear() {

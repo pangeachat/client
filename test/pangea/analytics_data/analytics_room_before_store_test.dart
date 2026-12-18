@@ -6,15 +6,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:matrix/matrix.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
-import 'package:fluffychat/pangea/common/constants/model_keys.dart';
-import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import '../get_test_client.dart';
+import 'analytics_fixtures.dart';
 
 /// Regression: Sentry CLIENT-D3G (#9017).
 ///
@@ -57,27 +55,7 @@ void main() {
       await client.oneShotSync();
       client.rooms.clear();
     }
-    final userId = client.userID!;
-
-    final analyticsRoom = Room(
-      id: '!1234:fakeServer.notExisting',
-      client: client,
-    );
-    analyticsRoom.setState(
-      Event(
-        type: EventTypes.RoomCreate,
-        content: {
-          'creator': userId,
-          'type': PangeaRoomTypes.analytics,
-          ModelKey.langCode: 'es',
-        },
-        senderId: userId,
-        eventId: '\$create',
-        originServerTs: DateTime.utc(2026, 1, 1, 12),
-        stateKey: '',
-        room: analyticsRoom,
-      ),
-    );
+    final analyticsRoom = ownAnalyticsRoom(client);
     client.rooms.add(analyticsRoom);
 
     // A store that never opens: the state every read on the init path

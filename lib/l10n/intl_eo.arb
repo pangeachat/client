@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-02 11:48:49.905609",
+    "@@last_modified": "2026-12-18 13:28:45.868282",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -2000,7 +2000,6 @@
     "unreadChatsInApp": "{appname}: {unread} nelegitaj konversacioj",
     "noDatabaseEncryption": "Datumbaza ĉifrado ne estas subtenata en ĉi tiu platformo",
     "thereAreCountUsersBlocked": "Nuntempe estas {count} uzantoj blokitaj.",
-    "restricted": "Restriktita",
     "knockRestricted": "Knock limigita",
     "goToSpace": "Iru al spaco: {space}",
     "markAsUnread": "Marki kiel nelegitan",
@@ -2123,8 +2122,6 @@
     "holdForInfo": "Klaku kaj teni por vorto-informoj.",
     "gaTooltip": "L2 uzi kun gramatika helpo",
     "taTooltip": "L2 uzi kun tradukada helpo",
-    "interactiveTranslatorSliderHeader": "Interaga Tradukilo",
-    "interactiveGrammarSliderHeader": "Interaga Gramatika Kontrolilo",
     "waTooltip": "Uzo sen helpo",
     "interactiveTranslator": "Tradukada subteno",
     "noIdenticalLanguages": "Bonvolu elekti malsamajn bazajn kaj celajn lingvojn",
@@ -2180,17 +2177,11 @@
     "paymentHistory": "Pago-Historio",
     "emptyChatDownloadWarning": "Ne povas elŝuti malplenan babiladon",
     "update": "Ĝisdatigi",
-    "toggleImmersionMode": "Malkovri Modo",
-    "toggleImmersionModeDesc": "Kiam ebligita, ĉiuj mesaĝoj estas montrataj en via cellingvo. Ĉi tiu agordo estas plej utila en lingva interŝanĝo.",
-    "itToggleDescription": "Ĉi tiu lingvolernilo identigos vortojn en via baza lingvo kaj helpos vin traduki ilin al via cellingvo. Kvankam malofta, la AI povas fari traduk-erarojn.",
-    "igcToggleDescription": "Ĉi tiu lingvolernilo identigos oftajn ortografio-, gramatiko- kaj interpunkcio-erarojn en via mesaĝo kaj sugestos korektojn. Kvankam malofta, la AI povas fari korekt-erarojn.",
     "originalMessage": "Origina Mesaĝo",
     "sentMessage": "Sendita Mesaĝo",
     "useType": "Uzi Tipo",
     "notAvailable": "Ne havebla",
     "taAndGaTooltip": "L2 uzo kun tradukado kaj gramatika helpo",
-    "definitionsToolName": "Vortaj Difinoj",
-    "definitionsToolDescription": "Kiam ebligita, vortoj substrekitaj en bluo povas esti klaketaj por difinoj. Klaku mesaĝojn por akiri difinojn.",
     "welcomeBack": "Bonvenon reen! Se vi partoprenis la pilotprogramon 2023-2024, bonvolu kontakti nin por via speciala piloto-abono. Se vi estas instruisto kiu aĉetis (aŭ via institucio aĉetis) permesilojn por via klaso, kontakti nin por via instruista abono.",
     "promotionalSubscriptionDesc": "Vi nuntempe havas vivdaŭran promocian abonadon. Sendu mesaĝon al support@pangea.chat por helpo pri ŝanĝo de via abonado.",
     "originalSubscriptionPlatform": "Abono aĉetita tra {purchasePlatform}",
@@ -2659,17 +2650,8 @@
     "introductions": "Enkondukoj",
     "announcements": "Anoncoj",
     "activities": "Aktivecoj",
-    "access": "Aksesoj",
-    "howSpaceCanBeFound": "Kiel ĉi tiu kurso povas esti trovita",
     "private": "Private",
-    "cannotBeFoundInSearch": "Ne povas esti trovita en serĉo",
     "public": "Publika",
-    "visibleToCommunity": "Videbla al la pli vasta Pangea Chat-komunumo per \"Trovu kurson\"",
-    "howSpaceCanBeJoined": "Kiel oni povas aliĝi al ĉi tiu kurso",
-    "canBeFoundVia": "Eblas trovi per:",
-    "canBeFoundViaInvitation": "• invito",
-    "canBeFoundViaCodeOrLink": "• kodo aŭ ligilo",
-    "canBeFoundViaKnock": "• peto aliĝi kaj administranto aprobas",
     "sendActivities": "Sendu agadojn",
     "directMessage": "Rekta mesaĝo",
     "newDirectMessage": "Nova rekta mesaĝo",
@@ -2721,7 +2703,6 @@
     "inviteDesc": "Per uzantnomo, per kodo aŭ ligilo",
     "editCourseDesc": "Ĉi tie vi povas redakti la titolon, priskribon, ktp. de la kurso.",
     "permissionsDesc": "Agordi permesojn kiel kiu povas inviti uzantojn, sendi mesaĝojn, krei babilejojn, ktp.",
-    "accessDesc": "Vi povas fari vian kurson malfermita al la mondo! Aŭ, fari vian kurson private kaj sekura.",
     "deleteDesc": "Nur administrantoj povas forigi kurson. Ĉi tio estas detrua ago kiu forigas ĉiujn uzantojn kaj forigas ĉiujn elektitajn babilejojn ene de la kurso. Estu singarda.",
     "whatNow": "Kio nun?",
     "chooseNextActivity": "Elektu vian sekvan agadon!",
@@ -3768,10 +3749,6 @@
         "type": "String",
         "count": {}
     },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@knockRestricted": {
         "type": "String",
         "placeholders": {}
@@ -4307,14 +4284,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@waTooltip": {
         "type": "String",
         "placeholders": {}
@@ -4539,22 +4508,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -4572,14 +4525,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -6522,47 +6467,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6798,10 +6707,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8584,11 +8489,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Laŭ la defaŭlto, kursoj estas publike serĉeblaj kaj postulas administran aprobon por aliĝi. Vi povas redakti ĉi tiujn agordojn iam ajn.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Kian lingvon vi lernas?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9463,11 +9363,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Permesi aliajn serĉi vian kurson",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Neniam maltrafu chaton!",
     "enableNotificationsDesc": "Permesu notifikojn por Pangea Chat kaj restu konektita kun viaj lingvaj amikoj!",
     "enableNotifications": "Permesu notifikojn",
@@ -9560,7 +9455,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Elektu vortojn por lerni pli pri ili",
     "requireAnalyticsAccessTitle": "Postuli aliron al analitiko por aliĝi",
-    "requireAnalyticsAccessDesc": "Partoprenantoj devas doni aliron al siaj lernaj analitiko por aliĝi al ĉi tiu kurso",
     "analyticsAccessNoticeTitle": "Aldona aliro al analitiko postulata",
     "analyticsAccessNoticeDesc": "Per aliĝo al ĉi tiu kurso, vi konsentas doni al administrantoj aliron al viaj lernaj analitiko.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9568,10 +9462,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9804,28 +9694,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Prononcaj iloj",
-    "audioTranscription": "AI aŭdtranskribo",
-    "visualLearnerSupport": "Subteno por vizualaj lernantoj",
-    "instantWritingTranslation": "Instantan skriban tradukon",
     "personalizedPracticeExercises": "Personigitaj praktikaj ekzercoj",
     "vocabularyFlashcards": "Vortprovaj kartoj",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10426,8 +10296,8 @@
     "rateActivityThanks": "Dankon pro via reagoj!",
     "activityRatingMeterLabel": "{percent}% pozitiva ({count, plural, =1{1 takso} other{{count} taksoj}})",
     "newActivityBadge": "NOVA",
-    "exitVocabPracticeSession": "Via nuna progreso en la vortopraktika sesio ne estos konservita.",
-    "exitGrammarPracticeSession": "Via nuna progreso en la gramatikpraktika sesio ne estos konservita.",
+    "exitVocabPracticeSession": "Ĉi tio finos vian nunan vortopraktikon. Vi konservos la XP-on, kiun vi gajnis, sed maltrafos ajnan gratifikon pro kompletigo.",
+    "exitGrammarPracticeSession": "Ĉi tio finos vian nunan gramatikpraktikon. Vi konservos la XP-on, kiun vi gajnis, sed maltrafos ajnan gratifikon pro kompletigo.",
     "activityFilterButtonsLabel": "Filtraj butonoj por nivelo, ludantoj kaj stato",
     "mapFilterAllLevels": "Ĉiuj niveloj",
     "mapFilterAllPlayers": "Ĉiuj ludantoj",
@@ -10870,14 +10740,11 @@
     "readAloudHeardAll": "Ĉiu vorto aŭdita!",
     "readAloudNotHeard": "{count, plural, =1{1 vorto ne aŭdita} other{{count} vortoj ne aŭditaj}}",
     "readAloudTriesLeft": "{count, plural, =1{1 provo restas} other{{count} provoj restas}}",
-    "readAloudHeardTranscript": "Aŭdita: {transcript}",
     "readAloudTranscribeFailed": "Ne eblis transskribi vian registradon. Kontrolu vian konekton kaj reprovu.",
-    "readAloudMicUnavailable": "Neniu mikrofono disponeblas, do ĉi tiu vorto estas signifo-ekzerco anstataŭe.",
     "readAloudExample": "Ekzemplo",
     "readAloudStartOver": "Rekomenci",
     "readAloudStarting": "Pretigas la mikrofonon…",
     "readAloudListening": "Aŭskultas…",
-    "readAloudTake": "Provo {number}",
     "videoWontPlayHere": "Ĉi tiu video ne ludos ĉi tie.",
     "watchOnYoutube": "Spektu en YouTube",
     "practiceStartWordCount": "{count, plural, =1{vorto por ekzerci} other{vortoj por ekzerci}}",
@@ -10886,6 +10753,7 @@
     "analyticsSharedOnJoin": "Viaj instruistoj en {course} nun povas vidi vian lernan progreson.",
     "sharedAnalyticsTitle": "Kunhavigata lerna progreso",
     "sharedAnalyticsDesc": "Instruistoj en ĉi tiuj kursoj povas vidi vian lernan progreson. Forlasu kurson por ĉesi kunhavigi.",
+    "sharedAnalyticsDescNoLeave": "Instruistoj en ĉi tiuj kursoj povas vidi vian lernan progreson.",
     "sharedAnalyticsNone": "Vi ne kunhavigas vian lernan progreson kun iu ajn kurso.",
     "sharedAnalyticsOthersTitle": "Aliaj, kiuj povas vidi vian progreson",
     "removeAnalyticsAccess": "Forigi aliron",
@@ -10947,8 +10815,151 @@
     "endActivityGoalsLeftTitle": "Ĉu fini la agadon?",
     "endActivityGoalsLeftMessage": "Kelkaj el viaj celoj ne estas markitaj kiel faritaj.",
     "endActivityFinishedAllGoals": "Mi finis ĉiujn miajn celojn",
-    "endActivityJustEnd": "Nur finu ĝin",
+    "endActivityJustEnd": "Ĉiuokaze fini",
     "endActivityClaimFailed": "Ni ne povis sendi, ke vi finis viajn celojn.",
     "emptyCoursePlan": "Ĉi tiu kurso ankoraŭ ne havas agadojn",
-    "practiceChooseAType": "Elektu ekzerctipon por komenci"
+    "practiceChooseAType": "Elektu ekzerctipon por komenci",
+    "protectedUnavailable": "Ĉi tio ne disponeblas nun, provu denove poste.",
+    "protectedAskedToManage": "Via instruisto petis administri vian konton en {course}",
+    "protectedDeclineLeaves": "Se vi rifuzas, vi forlasos {course}.",
+    "managedByCourse": "Administrita de {course}",
+    "graduatedTitle": "Diplomiĝis",
+    "sessionFinished": "Tro malfrue! Ĉi tiu agado finiĝis.",
+    "scanQrCodeCameraDenied": "Pangea Chat ne povas uzi vian fotilon. Tajpu vian kodon anstataŭe, aŭ permesu aliron al la fotilo en la agordoj de via telefono.",
+    "graduatedFromCourse": "Vi diplomiĝis el {course}",
+    "graduatedYouKeep": "Vi konservas vian nivelon, stelojn kaj vortprovizon. Vi ankoraŭ povas legi la babilejojn de ĉi tiu kurso.",
+    "graduatedYouCanNow": "Nun vi povas aliĝi al listigitaj kursoj kaj ŝanĝi viajn proprajn agordojn.",
+    "protectedInCourse": "En ĉi tiu kurso",
+    "protectedOutsideCourse": "Ekster ĉi tiu kurso",
+    "protectedCourseChatsControl": "Kursaj babilejoj kaj sesioj",
+    "protectedOtherCoursesControl": "Aliĝi al aliaj kursoj",
+    "graduatedNextCanDo": "Iru al via sekva {canDo}",
+    "seatInviteOtherEmailTitle": "Ĉu vi ne uzas {email}?",
+    "seatInviteAppleApprovalNote": "Se vi kaŝas vian retpoŝton per Apple, via instruisto devos aprobi ĝin.",
+    "seatInviteOtherEmailApprovalMessage": "Vi ankoraŭ aliĝos al la kurso, sed via instruisto devos aprobi ĉi tiun adreson.",
+    "seatInviteUseInvitedEmail": "Uzu {email}",
+    "seatInviteContinueAnyway": "Daŭrigu ĉiuokaze",
+    "protectedRefusedMessagesOutside": "Mesaĝoj ekster ĉi tiu kurso estas malŝaltitaj.",
+    "protectedRefusedCallsOutside": "Vokoj ekster ĉi tiu kurso estas malŝaltitaj.",
+    "protectedRefusedCoursesOutside": "Aliĝo al aliaj kursoj estas malŝaltita.",
+    "protectedRefusedMessages": "Mesaĝoj estas malŝaltitaj.",
+    "protectedRefusedCalls": "Vokoj estas malŝaltitaj.",
+    "protectedRefusedCourseChats": "Kursaj babilejoj kaj sesioj estas malŝaltitaj.",
+    "courseChatsTurnedOff": "Kursaj babilejoj estas malŝaltitaj. Ili estas ŝlositaj ĝis ili estas reŝaltitaj aŭ vi diplomiĝas.",
+    "protectedRefusedTheirMessages": "Mesaĝoj estas malŝaltitaj por ĉi tiu persono.",
+    "protectedRefusedTheirCalls": "Vokoj estas malŝaltitaj por ĉi tiu persono.",
+    "protectedRefusedTheirCourseChats": "Kursaj babilejoj kaj sesioj estas malŝaltitaj por ĉi tiu persono.",
+    "protectedRefusedTheirCourses": "Aliĝo al aliaj kursoj estas malŝaltita por ĉi tiu persono.",
+    "callTranscriptReasonNotCarrier": "La voko de {name} estis registrita per alia aparato, ne per ĉi tiu, do neniu transskribo venis de ĉi tiu aparato.",
+    "callTranscriptReasonTapFailed": "La aparato de {name} ne povis registri sian propran sonon dum ĉi tiu voko, do nenio, kion ili diris, estis transskribita.",
+    "callTranscriptReasonTapFailedPartial": "La aparato de {name} ĉesis registri sian propran sonon dum la voko, do la resto de tio, kion ili diris, mankas.",
+    "callTranscriptReasonRecoveredPartial": "La aplikaĵo fermiĝis sur la aparato de {name} dum la voko. Nur tio, kio estis konservita antaŭ ol ĝi fermiĝis, estas ĉi tie.",
+    "playLevelTitle": "Kiel vi volas ludi?",
+    "playLevelEasy": "Facila",
+    "playLevelMedium": "Meza",
+    "playLevelHard": "Malfacila",
+    "activityCallFull": "Ĉi tiu agado jam estas plena, do la voko estis malakceptita.",
+    "activityCallJoinFailed": "La agado por ĉi tiu voko ne povis esti malfermita, do la voko estis malakceptita.",
+    "activityCallIncoming": "Agado: {title}",
+    "activityCallRecordingNotice": "Ĉi tiu voko estas transskribita kaj konservita en la agado. Ĉiuj en la agado, inkluzive de instruistoj, povas legi kaj aŭskulti ĝin.",
+    "activityCallSaving": "Konservante vian vokon kaj kontrolante viajn celojn",
+    "activityCallStillSaving": "Via voko ankoraŭ estas konservata. Vi povas foriri; ĝi finiĝos memstare.",
+    "activityCallPartner": "Voki",
+    "activityCallAgain": "Voki denove",
+    "activityCallAFriend": "Voki amikon",
+    "activityCallImDone": "Mi finis",
+    "activityCallPangeaBot": "Voki Pangea Bot",
+    "botCallSayHello": "Diru saluton por komenci",
+    "botCallShowCaptions": "Subtekstoj",
+    "botCallHideCaptions": "Kaŝi subtekstojn",
+    "botCallRepeat": "Diru tion denove",
+    "botCallRepeatTooltip": "Pangea Bot diras sian lastan frazon denove, pli malrapide",
+    "botCallHint": "Sugesto",
+    "botCallHintTooltip": "Montru frazon, kiun vi povus diri poste",
+    "botCallHintHeading": "Vi povus diri",
+    "activityCallCoursemates": "Kursanoj",
+    "callTimeLeft": "{time} restas",
+    "botCallDailyCap": "Vi uzis la hodiaŭajn 3 bot-vokojn. Provu denove morgaŭ, aŭ voku amikon.",
+    "botCallNotThisActivity": "Ĉi tiu agado ne povas esti ludata kun la roboto.",
+    "botCallUnavailable": "La roboto ne povas akcepti vokojn nun. Provu denove baldaŭ.",
+    "activityCallNotScoredTitle": "Via parolado ne estos poentita",
+    "activityCallNotScoredMessage": "Poentado de tio, kion vi diras dum voko, postulas Pro. Vi ankoraŭ povas voki kaj ludi.",
+    "activityCallAnyway": "Voki ĉiukaze",
+    "activityCallNotReachable": "Ili ankoraŭ ne estas vokeblaj. Provu denove post kiam ili malfermos la apon.",
+    "activityCallNoFriends": "Neniuj kontaktoj por voki ankoraŭ. Komencu konversacion kun iu unue.",
+    "playLevelEasyDescription": "Tekstaj kaj voĉaj mesaĝoj kun traduko, gramatiko kaj vorthelpo.",
+    "playLevelMediumDescription": "Tekstaj kaj voĉaj mesaĝoj kun nur vorthelpo.",
+    "playLevelHardDescription": "Realtempaj voĉvokoj.",
+    "tutorialSequenceTitlePlayLevels": "Elekti nivelon",
+    "tutorialPlayLevels": "Gajnu pli da XP je pli altaj malfacilecniveloj.",
+    "proFeatureListening": "Aŭskultaj ekzercoj kaj prononcaj gvidiloj",
+    "proFeatureSpeaking": "Aŭtentika parolpraktiko",
+    "proFeatureVoiceCalls": "Realtempaj AI-voĉvokoj",
+    "proFeatureTranslationGrammar": "Interaga tradukado kaj gramatika helpo",
+    "leaveThisActivity": "Ĉu forlasi ĉi tiun agadon?",
+    "subscriptionFreeUntilNoCard": "Senpaga ĝis {date}. Neniu karto registrita, do via plano finiĝos tiam.",
+    "subscriptionNoCardEndsOn": "Neniu karto registrita, do via plano finiĝos je {date}.",
+    "subscriptionFullPriceFrom": "Plena prezo ({price}) ekde {date}",
+    "subscriptionFullPriceFromDate": "Plena prezo ekde {date}",
+    "addACard": "Aldoni karton",
+    "fullPriceStruck": "Plena prezo {price}",
+    "goals": "Celoj",
+    "activityQuestions": "Demandoj",
+    "goalXpEach": "+{xp} SPer ĉiu",
+    "jumpToActivityMedia": "Saltu al la foto aŭ video",
+    "allGoalsCompletedHint": "Ĉiuj celoj plenumitaj. Alklaku ĉi tie kiam vi finos babili.",
+    "allGoalsCompletedHintTouch": "Ĉiuj celoj plenumitaj. Frapu ĉi tie kiam vi finos babili.",
+    "allQuestionsAnsweredHint": "Ĉiuj demandoj responditaj. Alklaku ĉi tie kiam vi finos babili.",
+    "allQuestionsAnsweredHintTouch": "Ĉiuj demandoj responditaj. Frapu ĉi tie kiam vi finos babili.",
+    "protectedRefusedMediaOutside": "Bildoj kaj filmetoj ekster ĉi tiu kurso estas malŝaltitaj.",
+    "protectedRefusedMedia": "Bildoj kaj filmetoj estas malŝaltitaj.",
+    "coursePlanNotChanged": "La kursplano ne estis ŝanĝita. Kontrolu vian konekton kaj reprovu.",
+    "courseCanDoListNotSaved": "Via kurso estis kreita, sed ĝia {canDo} listo ne estis konservita. Kontrolu vian konekton kaj reprovu.",
+    "coursePlanSavedCanDoListNotSaved": "La kursplano estis konservita, sed ĝia {canDo} listo ne. Kontrolu vian konekton kaj reprovu.",
+    "protectedRefusedSetBy": "{refusal} Fiksita de {teacher}.",
+    "whoCanJoin": "Kiu povas aliĝi?",
+    "approvalRequired": "Aprobo necesa",
+    "courseAccessCodeNote": "Studentoj kun via kurskodo aŭ invito povas aliĝi tuj, kion ajn vi elektas.",
+    "requireAnalyticsAccessSummary": "Studentoj kunhavigas sian lernan progreson kun vi kiam ili aliĝas.",
+    "courseAccessProtected": "Protektita",
+    "courseKindPublicDesc": "Por tutmondaj lernokomunumoj.\nListigita en kursoserĉo. Ĉiu povas aliĝi.",
+    "courseKindApprovalRequiredDesc": "Por retaj lernejoj kun kontrolita aliĝo.\nListigita en kursoserĉo. Vi aprobas kiu aliĝas.",
+    "courseKindPrivateDesc": "Por institucioj sen malferma aliĝo.\nNe listigita en kursoserĉo. Vi regas kiu aliĝas.",
+    "courseKindProtectedDesc": "Por institucioj kun neplenaĝuloj.\nNe listigita en kursoserĉo. Vi regas kiu aliĝas. Studentaj kontoj estas administrataj de ĉi tiu kurso.",
+    "courseKindProtectedHow": "Nur kontrolita edukisto povas krei Protektitan kurson, el la edukista panelo.",
+    "courseKindProtectedLocked": "Ĉi tiu kurso estas Protektita. Ĝia tipo povas esti ŝanĝita nur el la edukista panelo.",
+    "signedInAs": "Ensalutinta kiel {account}",
+    "notYou": "Ĉu ne vi?",
+    "userRole": "Rolo",
+    "showEmojis": "Montri emotikonojn",
+    "showTranscriptions": "Montri transskribaĵojn",
+    "readAloudMicUnavailableTitle": "Mankas mikrofono",
+    "readAloudMicUnavailableBody": "Parolpraktiko bezonas mikrofonon. Por la resto de ĉi tiu sesio, vortoj, kiujn vi laŭtlegus, fariĝos signifekzercoj anstataŭe.",
+    "practiceSkillPausedToday": "Vi praktikis ĉi tiujn vortojn tiel hodiaŭ. Provu denove morgaŭ.",
+    "practiceSkillNeedsConnection": "Bezonas interretan konekton.",
+    "practiceSkillMeaningOnly": "Ĉi tiu praktiko kovras nur signifojn.",
+    "playLevelEasyTileLine": "Plena helpo",
+    "playLevelMediumTileLine": "Vorta helpo",
+    "playLevelHardTileLine": "Voĉvoko",
+    "moderationRefusedName": "Aŭtomata filtrilo ne permesas ĉi tiun nomon. Bonvolu elekti alian nomon. Se vi pensas, ke tio estas eraro, diru al via instruisto.",
+    "moderationRefusedUsername": "Aŭtomata filtrilo ne permesas ĉi tiun uzantnomon. Bonvolu elekti alian uzantnomon. Se vi pensas, ke tio estas eraro, diru al via instruisto.",
+    "accountPausedSendRetry": "Ne eblis sendi. Provu denove post momento.",
+    "translationOffInMedium": "Tradukado estas malŝaltita en {level}.",
+    "writingHelpOffInMedium": "Skribhelpo estas malŝaltita en {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Ĉi tiu kodo donas al vi 1 monaton da Pro senpage.} other{Ĉi tiu kodo donas al vi {months} monatojn da Pro senpage.}}",
+    "claimFreePro": "Akiri senpagan Pro",
+    "claimFreeProOnWeb": "Akiri rete",
+    "freeProClaimed": "Vi havas Pro ĝis {date}.",
+    "alreadyHaveProUntil": "Vi jam havas Pro ĝis {date}. Ĉi tiu kodo estas ankoraŭ neuzata, do vi povas transdoni ĝin.",
+    "alreadyHavePro": "Vi jam havas Pro. Ĉi tiu kodo estas ankoraŭ neuzata, do vi povas transdoni ĝin.",
+    "practiceGrammarName": "Gramatiknomo",
+    "practiceCorrectionReview": "Revizio de korektoj",
+    "practiceGrammarTypeNothingNow": "Nenio por praktiki tiamaniere nun. Daŭrigu babili, aŭ provu denove morgaŭ.",
+    "grammarPractice": "Gramatika praktikado",
+    "vocabPractice": "Vortproviza praktikado",
+    "courseInviteEmailHint": "Uzu {email} por ke via kurso trovu vin.",
+    "courseInviteOtherEmailMessage": "Vi ankoraŭ aliĝos al la kurso.",
+    "accountPausedByCourse": "{course} paŭzis vian konton. Por demandi pri tio, kontaktu la administrantojn de la kurso.",
+    "accountPausedByYourCourse": "Via kurso paŭzis vian konton. Por demandi pri tio, kontaktu la administrantojn de via kurso.",
+    "accountPausedByPangea": "Pangea paŭzis vian konton. Por demandi pri tio, kontaktu la subtenon de Pangea."
 }

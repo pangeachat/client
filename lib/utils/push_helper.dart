@@ -11,9 +11,8 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
-import 'package:fluffychat/features/join_codes/join_rule_extension.dart';
 import 'package:fluffychat/features/join_codes/knock_notification_utils.dart';
-import 'package:fluffychat/features/join_codes/space_code_repo.dart';
+import 'package:fluffychat/features/join_codes/space_code_controller.dart';
 import 'package:fluffychat/features/notifications/notification_avatar_attachment.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
@@ -175,12 +174,8 @@ Future<void> _tryPushHelper(
           return;
         }
       }
-      final recentCode = SpaceCodeRepo.recentCode?.toLowerCase();
-      final spaceCode = room.joinCode?.toLowerCase();
-      if (recentCode != null && spaceCode != null && recentCode == spaceCode) {
-        Logs().v(
-          'Received join event for room with matching space code. Auto-joining space.',
-        );
+      if (SpaceCodeController.isInviteFromCode(room)) {
+        Logs().v('Push message is for a class code join. Do not display.');
         return;
       }
     }

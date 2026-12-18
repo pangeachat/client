@@ -27,7 +27,38 @@ class SignupPageView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final joinCode = SpaceCodeRepo.pendingJoinCode;
-    final invitation = SpaceCodeRepo.pendingInvitation;
+    final invitation = SpaceCodeRepo.arrivedInvitation;
+    // Keyed, so a reorder keeps the state of a sign-in in progress.
+    final methods = [
+      PangeaSsoButton(
+        key: const ValueKey(SSOProvider.apple),
+        provider: SSOProvider.apple,
+      ),
+      PangeaSsoButton(
+        key: const ValueKey(SSOProvider.google),
+        provider: SSOProvider.google,
+      ),
+      ElevatedButton(
+        onPressed: () => context.go('/home/signup/email'),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: theme.colorScheme.primary,
+          foregroundColor: theme.colorScheme.onPrimary,
+        ),
+        child: Row(
+          spacing: 8.0,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ExcludeSemantics(
+              child: PangeaLogoSvg(
+                width: 20,
+                forceColor: theme.colorScheme.onPrimary,
+              ),
+            ),
+            Text(L10n.of(context).withEmail),
+          ],
+        ),
+      ),
+    ];
     return Semantics(
       label: L10n.of(context).pageLabel(L10n.of(context).signUp),
       child: Form(
@@ -51,89 +82,83 @@ class SignupPageView extends StatelessWidget {
           body: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 300, maxHeight: 600),
-              child: Column(
-                spacing: 16.0,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  if (invitation != null)
-                    Flexible(
-                      child: SingleChildScrollView(
-                        child: InvitationNotice(
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: SingleChildScrollView(
+                  child: Column(
+                    spacing: 16.0,
+                    children: [
+                      if (invitation != null)
+                        InvitationNotice(
+                          key: ValueKey(invitation.invitationId),
                           pending: invitation,
+                          api: controller.widget.invitationApi,
+                          onDropped: controller.onInvitationDropped,
                           fallback: joinCode == null
                               ? const SizedBox.shrink()
                               : ClassCodeNotice(code: joinCode),
-                        ),
-                      ),
-                    )
-                  else if (joinCode != null)
-                    ClassCodeNotice(code: joinCode),
-                  Text(
-                    L10n.of(context).signupOption,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  if (controller.prevInfo != null)
-                    MergeSemantics(
-                      child: RichText(
-                        textScaler: MediaQuery.textScalerOf(context),
-                        text: TextSpan(
-                          style: TextStyle(color: theme.colorScheme.onSurface),
-                          children: [
-                            TextSpan(
-                              text: L10n.of(context).welcomeBackLogin(
-                                controller.prevInfo!.method.label(
-                                  L10n.of(context),
-                                ),
-                              ),
-                            ),
-                            TextSpan(text: ' '),
-                            TextSpan(
-                              text: L10n.of(context).clickToLogin,
-                              style: TextStyle(
-                                color: theme.colorScheme.primary,
-                                decoration: TextDecoration.underline,
-                              ),
-                              recognizer: TapGestureRecognizer()
-                                ..onTap = () {
-                                  context.go('/home/login');
-                                },
-                            ),
-                          ],
-                        ),
+                        )
+                      else if (joinCode != null)
+                        ClassCodeNotice(code: joinCode),
+                      Text(
+                        L10n.of(context).signupOption,
                         textAlign: TextAlign.center,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
-                  PangeaSsoButton(provider: SSOProvider.apple),
-                  PangeaSsoButton(provider: SSOProvider.google),
-                  ElevatedButton(
-                    onPressed: () => context.go('/home/signup/email'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: theme.colorScheme.primary,
-                      foregroundColor: theme.colorScheme.onPrimary,
-                    ),
-                    child: Row(
-                      spacing: 8.0,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        ExcludeSemantics(
-                          child: PangeaLogoSvg(
-                            width: 20,
-                            forceColor: Theme.of(context).colorScheme.onPrimary,
+                      if (controller.prevInfo != null)
+                        MergeSemantics(
+                          child: RichText(
+                            textScaler: MediaQuery.textScalerOf(context),
+                            text: TextSpan(
+                              style: TextStyle(
+                                color: theme.colorScheme.onSurface,
+                              ),
+                              children: [
+                                TextSpan(
+                                  text: L10n.of(context).welcomeBackLogin(
+                                    controller.prevInfo!.method.label(
+                                      L10n.of(context),
+                                    ),
+                                  ),
+                                ),
+                                TextSpan(text: ' '),
+                                TextSpan(
+                                  text: L10n.of(context).clickToLogin,
+                                  style: TextStyle(
+                                    color: theme.colorScheme.primary,
+                                    decoration: TextDecoration.underline,
+                                  ),
+                                  recognizer: TapGestureRecognizer()
+                                    ..onTap = () {
+                                      context.go('/home/login');
+                                    },
+                                ),
+                              ],
+                            ),
+                            textAlign: TextAlign.center,
                           ),
                         ),
-                        Text(L10n.of(context).withEmail),
-                      ],
-                    ),
+                      // Someone invited should use the invited address: email
+                      // first, and Apple, which can hide it, last.
+                      ...(invitation == null ? methods : methods.reversed),
+                      // A claim link needs no approval, whatever the address.
+                      if (invitation != null && invitation.claimCode == null)
+                        Text(
+                          L10n.of(context).seatInviteAppleApprovalNote,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      Padding(
+                        padding: const EdgeInsets.all(12.0),
+                        child: TOSIndicator(),
+                      ),
+                    ],
                   ),
-
-                  Padding(
-                    padding: const EdgeInsets.all(12.0),
-                    child: TOSIndicator(),
-                  ),
-                ],
+                ),
               ),
             ),
           ),

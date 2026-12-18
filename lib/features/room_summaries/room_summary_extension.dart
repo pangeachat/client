@@ -14,11 +14,14 @@ import 'package:fluffychat/features/activity_sessions/activity_session_constants
 import 'package:fluffychat/features/activity_sessions/activity_summary_analytics_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 extension RoomSummaryExtension on Api {
@@ -110,11 +113,23 @@ class RoomSummaryResponse {
   /// v3 rooms, whose plan body is not embedded and leaves [activityPlan] null;
   /// coursemate-session discovery on the world map keys off it.
   final String? activityId;
+
+  /// How the session is played, read from the `play_level` key the room
+  /// preview projects beside the plan's other keys. Absent reads as easy.
+  final PlayLevel playLevel;
   final ActivityPlanModel? activityPlan;
   final ActivityRolesModel? activityRoles;
   final ActivitySummaryModel? activitySummary;
   final ActivitySummaryAnalyticsModel? activitySummaryAnalytics;
   final CoursePlanEvent? coursePlan;
+
+  /// The course's own Can-Do list and activity pins, as the room preview
+  /// returns them to someone who has not joined: projected, and with an empty
+  /// list unless a course admin sent it, so the server has already applied
+  /// the check [CourseMissionsRoomExtension.courseMissions] makes for members
+  /// (synapse-pangea-chat room-preview.instructions.md). What a course
+  /// preview shows in place of the plan's selection (client#9848).
+  final CourseListRules courseListRules;
 
   final JoinRules? joinRule;
   final Map<String, int>? powerLevels;
@@ -125,11 +140,13 @@ class RoomSummaryResponse {
   RoomSummaryResponse({
     required this.membershipSummary,
     this.activityId,
+    this.playLevel = PlayLevel.easy,
     this.activityPlan,
     this.activityRoles,
     this.activitySummary,
     this.activitySummaryAnalytics,
     this.coursePlan,
+    this.courseListRules = CourseListRules.none,
     this.joinRule,
     this.powerLevels,
     this.displayName,
@@ -240,7 +257,7 @@ class RoomSummaryResponse {
 
   /// Someone is actually present: at least one non-bot member currently
   /// joined. Filters stale, abandoned rooms (started, then left, never
-  /// finished) — see world-map.instructions.md "Discovering joinable sessions".
+  /// finished) — see world-map.instructions.md "Open sessions".
   bool get hasPresentNonBotMember => membershipSummary.entries.any(
     (e) => e.value == Membership.join.name && e.key != BotName.byEnvironment,
   );
@@ -351,6 +368,19 @@ class RoomSummaryResponse {
       coursePlan = CoursePlanEvent.tryParse(coursePlanEntry);
     }
 
+    final teacherModeEntry =
+        json[PangeaEventTypes.teacherMode]?['default']?['content'];
+    final courseListRules = CourseListRules(
+      missions: CourseMissionsEvent.tryParse(
+        json[PangeaEventTypes.courseMissions]?['default']?['content'],
+      ),
+      pins: teacherModeEntry is Map<String, dynamic>
+          ? TeacherModeModel.fromJson(
+              teacherModeEntry,
+            ).pinnedActivitiesByObjective
+          : null,
+    );
+
     final powerLevelsEntry =
         json[EventTypes.RoomPowerLevels]?['default']?['content']?['users'];
     Map<String, int>? powerLevels;
@@ -380,11 +410,17 @@ class RoomSummaryResponse {
       activityId: planEntry is Map<String, dynamic>
           ? planEntry[ActivitySessionConstants.activityId] as String?
           : null,
+      playLevel: PlayLevel.fromValue(
+        planEntry is Map<String, dynamic>
+            ? planEntry[ActivitySessionConstants.playLevel]
+            : null,
+      ),
       activityPlan: plan,
       activityRoles: roles,
       activitySummary: summary,
       activitySummaryAnalytics: summaryAnalytics,
       coursePlan: coursePlan,
+      courseListRules: courseListRules,
       powerLevels: powerLevels,
       joinRule: joinRule,
       membershipSummary: Map<String, String>.from(
@@ -397,6 +433,7 @@ class RoomSummaryResponse {
 
   Map<String, dynamic> toJson() {
     return {
+      'playLevel': playLevel.value,
       'activityPlan': activityPlan?.toJson(),
       'activityRoles': activityRoles?.toJson(),
       'activitySummary': activitySummary?.toJson(),

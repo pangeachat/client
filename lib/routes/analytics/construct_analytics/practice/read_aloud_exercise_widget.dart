@@ -1,23 +1,33 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+
+import 'package:intl/intl.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/analytics/listening_exposure_declaration.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_bubble.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_match.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_recorder.dart';
 import 'package:fluffychat/routes/chat/audio_player.dart';
 import 'package:fluffychat/routes/chat/events/audio_playback_speed_controller.dart';
+import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_controller.dart';
+import 'package:fluffychat/routes/chat/live_amplitude_bars.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
-/// One read-aloud item: the sentence, the reference player, every take so
-/// far, the mic, and the verdict. Skip and Continue are not here: they sit at
+/// One read-aloud item: the sentence, the reference player, the latest take,
+/// the mic, and the verdict. Skip and Continue are not here: they sit at
 /// the foot of the page in [ReadAloudContinueRow]. See
-/// practice-exercises.instructions.md, "Speaking practice".
+/// speaking-practice.instructions.md.
 ///
 /// The widget owns the item's [ReadAloudRecorder] and reports upward once:
 /// [onRecorded] with whether the target was heard and which words of the
@@ -32,6 +42,13 @@ class ReadAloudExerciseWidget extends StatefulWidget {
   final void Function(bool targetHeard, List<bool> heard) onRecorded;
   final VoidCallback onMicUnavailable;
 
+  /// Shown under the mic, in its third of the item: the item's tip.
+  final Widget? footer;
+
+  /// Where the XP burst for this item's answer rises from: the id its uses
+  /// are recorded against. The result (check or percentage) is the anchor.
+  final String? xpAnchorId;
+
   const ReadAloudExerciseWidget({
     super.key,
     required this.exercise,
@@ -41,6 +58,8 @@ class ReadAloudExerciseWidget extends StatefulWidget {
     required this.recorderFactory,
     required this.onRecorded,
     required this.onMicUnavailable,
+    this.xpAnchorId,
+    this.footer,
   });
 
   @override
@@ -49,6 +68,17 @@ class ReadAloudExerciseWidget extends StatefulWidget {
 }
 
 class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
+  /// Room kept for the take, or the live recording before it: its words
+  /// over a player, so the page does not shift as one replaces the other.
+  static const double _takeSlotHeight = 96.0;
+
+  /// The shape of the faint wave shown before the first take: gentle swells,
+  /// more than any panel is wide (the bars show only what fits).
+  static final List<double> _unfilledWave = List.generate(
+    200,
+    (i) => 30.0 + 22.0 * math.sin(i / 2.6) * math.sin(i / 9.0),
+  );
+
   late final ReadAloudRecorder _recorder;
   bool _recorded = false;
   bool _micReported = false;
@@ -106,25 +136,58 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
       _autoplayReference = false;
       _referencePlayer++;
     });
+    // A tapped word may still be speaking; the mic must not hear the app
+    // (speaking-practice.instructions.md: the reference and the mic do not run
+    // at once).
+    await TtsController.forceStop();
     await _recorder.start();
   }
 
   /// The sentence, every word styled by whether it has been heard. Gaps
   /// between tokens come from the displayed text, so punctuation and spacing
   /// read exactly as the learner met them.
-  List<InlineSpan> _sentenceSpans(BuildContext context) {
+  ///
+  /// Every word opens its word card on a tap, as in every vocab example
+  /// ([ExampleMessageWords]), except while the mic is open, where a card
+  /// would cover the sentence being read.
+  List<InlineSpan> _sentenceSpans(BuildContext context, TextStyle? baseStyle) {
     final exercise = widget.exercise;
     final theme = Theme.of(context);
     final pangea = theme.pangea;
     final chars = exercise.referenceText.characters.toList();
     final base = exercise.exampleMessage.textOffset;
     final lastHeard = _recorder.lastTake?.heard;
-    final target = exercise.targetIndex;
+
+    final micOpen =
+        _recorder.phase == ReadAloudPhase.starting ||
+        _recorder.phase == ReadAloudPhase.recording;
+    String overlayId(PangeaToken token) =>
+        'read-aloud-word-${identityHashCode(exercise)}-${token.text.offset}';
+    // The word the item was built for is not singled out: the learner
+    // practises the whole sentence (Will, 2026-12-12).
+    bool tappable(PangeaToken token) =>
+        !micOpen && isSpokenWord(token.text.content) && token.lemma.saveVocab;
+    // The words that open a card, so a tap on one while another's card is
+    // open switches cards in one tap ([exampleWordSpan]).
+    final run = <ExampleWord>[];
+    for (final token in exercise.exampleTokens) {
+      if (tappable(token)) {
+        run.add((
+          token: token,
+          overlayId: overlayId(token),
+          isTarget: false,
+          conceal: false,
+          offline: false,
+        ));
+      }
+    }
+    var runIndex = 0;
 
     final spans = <InlineSpan>[];
     var previousEnd = 0;
     var wordIndex = 0;
     for (final token in exercise.exampleTokens) {
+      final isTappable = tappable(token);
       final start = (token.text.offset - base).clamp(0, chars.length);
       final end = (start + token.text.content.characters.length).clamp(
         0,
@@ -134,9 +197,9 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         spans.add(TextSpan(text: chars.sublist(previousEnd, start).join()));
       }
       final isWord = isSpokenWord(token.text.content);
-      Color? color;
-      Color? background;
-      var weight = FontWeight.normal;
+      Color? tint;
+      var missed = false;
+      var heardNow = false;
       if (isWord) {
         final heard =
             wordIndex < _recorder.heard.length && _recorder.heard[wordIndex];
@@ -147,36 +210,73 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
             lastHeard != null &&
             wordIndex < lastHeard.length &&
             !lastHeard[wordIndex];
-        // A highlight behind the word, not coloured text: the success and
-        // warning graphics have no contrast on the primary bubble, while
-        // each container is paired with its own text colour.
+        // A soft rounded tint behind the word. The text keeps the bubble's
+        // own colour and weight, so it stays readable on every bubble and
+        // a word settling does not change its width and move the sentence.
         if (heard) {
-          background = pangea.successContainer;
-          color = pangea.onSuccessContainer;
-          weight = FontWeight.bold;
+          tint = pangea.successGraphic;
+          heardNow = true;
         } else if (missedBefore) {
-          background = pangea.warningContainer;
-          color = pangea.onWarningContainer;
+          tint = pangea.warningGraphic;
+          missed = true;
         }
-        if (wordIndex == target) weight = FontWeight.bold;
         wordIndex++;
       }
-      spans.add(
-        TextSpan(
-          text: token.text.content,
-          style: TextStyle(
-            color: color,
-            backgroundColor: background,
-            fontWeight: weight,
+      if (isTappable) {
+        spans.add(
+          exampleWordSpan(
+            context: context,
+            word: run[runIndex++],
+            run: run,
+            slice: token.text.content,
+            style: baseStyle ?? const TextStyle(),
+            langCode: exercise.langCode,
+            tint: tint,
+            mark: missed
+                ? ExampleWordMark.missed
+                : heardNow
+                ? ExampleWordMark.heard
+                : ExampleWordMark.none,
           ),
-        ),
-      );
+        );
+      } else if (tint != null) {
+        spans.add(
+          WidgetSpan(
+            alignment: PlaceholderAlignment.baseline,
+            baseline: TextBaseline.alphabetic,
+            child: MediaQuery.withNoTextScaling(
+              child: exampleWordTint(
+                color: tint,
+                mark: missed
+                    ? ExampleWordMark.missed
+                    : heardNow
+                    ? ExampleWordMark.heard
+                    : ExampleWordMark.none,
+                child: Text(token.text.content, style: baseStyle),
+              ),
+            ),
+          ),
+        );
+      } else {
+        spans.add(TextSpan(text: token.text.content));
+      }
       previousEnd = end > previousEnd ? end : previousEnd;
     }
     if (previousEnd < chars.length) {
       spans.add(TextSpan(text: chars.sublist(previousEnd).join()));
     }
     return spans;
+  }
+
+  Widget _xpAnchor(Widget child) {
+    final id = widget.xpAnchorId;
+    if (id == null) return child;
+    final anchor = MatrixState.pAnyState.layerLinkAndKey(id);
+    return CompositedTransformTarget(
+      key: anchor.key,
+      link: anchor.link,
+      child: child,
+    );
   }
 
   @override
@@ -194,6 +294,57 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
             phase == ReadAloudPhase.failed);
     final recording = phase == ReadAloudPhase.recording;
     final starting = phase == ReadAloudPhase.starting;
+    // The mic is open or its take is being judged: the live recording holds
+    // the take's slot.
+    final live = starting || recording || phase == ReadAloudPhase.finalizing;
+    final lastTakeIndex = _recorder.takes.length - 1;
+    // What came of the last take: a big green check when every word was
+    // heard, else the share of the words heard, large, with the tries left
+    // under it (Will, 2026-12-13). Screen readers get the sentence.
+    final settled = phase == ReadAloudPhase.done && take != null;
+    final heardCount = _recorder.heard.where((h) => h).length;
+    final heardShare = _recorder.heard.isEmpty
+        ? 0.0
+        : heardCount / _recorder.heard.length;
+    final Widget result = phase == ReadAloudPhase.failed
+        ? Text(
+            l10n.readAloudTranscribeFailed,
+            key: const ValueKey('read_aloud_failed'),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium,
+          )
+        : !settled
+        ? const SizedBox(key: ValueKey('read_aloud_no_result'))
+        : _recorder.allHeard
+        ? Icon(
+            Icons.check_circle,
+            key: const ValueKey('read_aloud_all_heard'),
+            size: 48.0,
+            color: theme.pangea.successGraphic,
+            semanticLabel: l10n.readAloudHeardAll,
+          )
+        : Column(
+            key: ValueKey('read_aloud_share_$heardCount'),
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                NumberFormat.percentPattern(
+                  Localizations.localeOf(context).toLanguageTag(),
+                ).format(heardShare),
+                semanticsLabel: l10n.readAloudNotHeard(_recorder.unheardCount),
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              if (!_targetHeard && _recorder.triesLeft > 0)
+                Text(
+                  l10n.readAloudTriesLeft(_recorder.triesLeft),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+            ],
+          );
 
     final String micLabel = recording
         ? l10n.readAloudStop
@@ -203,168 +354,304 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         ? l10n.readAloudRecord
         : l10n.readAloudMicLabel(_recorder.unheardCount);
 
+    // Three parts down the panel, each centring its own content: the mic
+    // with the tip gets a quarter, and the message and the middle that
+    // receives the recording (the live bars and words, then the take) split
+    // the rest evenly. No fixed gaps: the
+    // parts take their share of whatever height there is, and each scrolls
+    // on its own when its content outgrows it, as an occasional huge message
+    // does (Will, 2026-12-12). The take's slot and the hidden Start over keep
+    // their room, so nothing moves as a recording comes in.
     return Column(
-      mainAxisSize: MainAxisSize.min,
-      spacing: 12.0,
       children: [
-        if (take == null && phase == ReadAloudPhase.idle)
-          Text(
-            l10n.readAloudInstruction,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium,
-          ),
-        // The bubble the listening exercise's answer sits in, so the item
-        // reads as one of the practice family.
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            color: theme.colorScheme.primary,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: LanguageSemantics(
-            langCode: exercise.langCode,
-            child: Text.rich(
-              TextSpan(children: _sentenceSpans(context)),
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleMedium?.copyWith(
-                color: theme.colorScheme.onPrimary,
+        Expanded(
+          flex: 3,
+          child: Center(
+            child: SingleChildScrollView(
+              // The sentence drawn as the chat drew its message, as every
+              // practice example is.
+              child: ExampleMessageBubble(
+                source: exercise.exampleMessage.source,
+                builder: (context, textColor) {
+                  final style = theme.textTheme.titleMedium?.copyWith(
+                    color: textColor,
+                  );
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      LanguageSemantics(
+                        langCode: exercise.langCode,
+                        // The words are buttons, so the sentence is also
+                        // given whole, to be read in its own voice.
+                        child: WholeTextSemantics(
+                          text: exercise.referenceText,
+                          textInButtons: true,
+                          child: Text.rich(
+                            TextSpan(children: _sentenceSpans(context, style)),
+                            style: style,
+                            // The words are widgets, which follow the
+                            // ambient direction, so the language sets it.
+                            textDirection: exampleTextDirection(
+                              exercise.langCode,
+                            ),
+                          ),
+                        ),
+                      ),
+                      // The example's voice sits in its message, as a voice
+                      // message's player does.
+                      if (reference != null)
+                        _ReadAloudPlayer(
+                          key: ValueKey(
+                            'read_aloud_reference_$_referencePlayer',
+                          ),
+                          file: reference,
+                          color: textColor,
+                          eventId: '${exercise.eventId}_read_aloud_reference',
+                          roomId: exercise.roomId ?? '',
+                          autoplay: _autoplayReference,
+                          playbackSpeedController:
+                              widget.playbackSpeedController,
+                          listeningCategory:
+                              DosageListeningCategory.practiceAudio,
+                          exposure: ListeningExposureDeclaration.ofTokens(
+                            exercise.exampleTokens,
+                            langCode: exercise.langCode,
+                          ),
+                        ),
+                    ],
+                  );
+                },
               ),
             ),
           ),
         ),
-        // What the mic is doing: getting ready (nothing is recorded yet, so
-        // a learner who starts on the tap is told to wait, not cut off), then
-        // listening, then the live transcript, replace-in-place as it
-        // settles, as the voice-message recorder shows it while the mic is hot.
-        if (starting || recording || phase == ReadAloudPhase.finalizing)
-          Container(
-            constraints: const BoxConstraints(minHeight: 24.0),
-            padding: const EdgeInsets.symmetric(horizontal: 12.0),
-            child: Text(
-              starting
-                  ? l10n.readAloudStarting
-                  : recording && _recorder.liveTranscript.isEmpty
-                  ? l10n.readAloudListening
-                  : _recorder.liveTranscript,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
-        // Stacked, the reference over every take so far, each with the volume
-        // bars every recording in the app shows, so the shapes compare as
-        // well as the sounds and a retry can be set against the take before.
-        Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 8.0,
-          children: [
-            if (reference != null)
-              _ReadAloudPlayer(
-                key: ValueKey('read_aloud_reference_$_referencePlayer'),
-                label: l10n.readAloudExample,
-                file: reference,
-                eventId: '${exercise.eventId}_read_aloud_reference',
-                roomId: exercise.roomId ?? '',
-                autoplay: _autoplayReference,
-                playbackSpeedController: widget.playbackSpeedController,
-                listeningCategory: DosageListeningCategory.practiceAudio,
-                exposure: ListeningExposureDeclaration.ofTokens(
-                  exercise.exampleTokens,
-                  langCode: exercise.langCode,
-                ),
-              ),
-            for (var i = 0; i < _recorder.takes.length; i++)
-              if (_recorder.takes[i].wav != null)
-                _ReadAloudPlayer(
-                  key: ValueKey('read_aloud_take_$i'),
-                  label: l10n.readAloudTake(i + 1),
-                  file: PangeaAudioFile(
-                    bytes: _recorder.takes[i].wav!,
-                    name: 'read_aloud_take_$i.wav',
-                    mimeType: 'audio/wav',
-                    duration: _recorder.takes[i].duration.inMilliseconds,
-                    waveform: _recorder.takes[i].waveform,
-                    tokens: null,
+        Expanded(
+          flex: 3,
+          child: Center(
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 12.0,
+                children: [
+                  // One slot for the recording, whose structure never changes
+                  // so nothing on the page moves: empty before the first take;
+                  // while the mic is open, the words as they are heard over
+                  // the bars that move with the voice; then the take, its
+                  // words in the same place over its player. Each fades into
+                  // the next (Will, 2026-12-12).
+                  //
+                  // Only the latest take is kept: the comparison that helps is
+                  // with the reference audio, not with earlier tries, and the
+                  // filled sentence already shows what changed. A plain
+                  // player, not a message: a take is a recording on this
+                  // page, never sent. Keyed by its number so a retry gets a
+                  // fresh player.
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minHeight: _takeSlotHeight,
+                    ),
+                    child: AnimatedSwitcher(
+                      duration: FluffyThemes.animationDuration,
+                      layoutBuilder: (current, previous) => Stack(
+                        alignment: Alignment.topCenter,
+                        children: [...previous, ?current],
+                      ),
+                      child: live
+                          ? Column(
+                              key: const ValueKey('read_aloud_live'),
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                // Getting ready is said, not left blank: a
+                                // learner who starts on the tap is told to
+                                // wait, not cut off.
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: Text(
+                                    starting
+                                        ? l10n.readAloudStarting
+                                        : _recorder.liveTranscript,
+                                    textAlign: TextAlign.center,
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(
+                                          color: theme.colorScheme.onSurface,
+                                          fontStyle: starting
+                                              ? null
+                                              : FontStyle.italic,
+                                        ),
+                                  ),
+                                ),
+                                // The height of a take's player, so the bars
+                                // fade into it in place.
+                                SizedBox(
+                                  width: 240.0,
+                                  height: _ReadAloudPlayer.playerHeight,
+                                  child: LiveAmplitudeBars(
+                                    amplitudes: _recorder.liveAmplitudes,
+                                    color: theme.colorScheme.primary,
+                                    alignment: MainAxisAlignment.center,
+                                  ),
+                                ),
+                              ],
+                            )
+                          : lastTakeIndex >= 0 &&
+                                _recorder.takes[lastTakeIndex].wav != null
+                          ? KeyedSubtree(
+                              key: ValueKey('read_aloud_take_$lastTakeIndex'),
+                              child: Builder(
+                                builder: (context) {
+                                  final i = lastTakeIndex;
+                                  return _ReadAloudPlayer(
+                                    file: PangeaAudioFile(
+                                      bytes: _recorder.takes[i].wav!,
+                                      name: 'read_aloud_take_$i.wav',
+                                      mimeType: 'audio/wav',
+                                      duration: _recorder
+                                          .takes[i]
+                                          .duration
+                                          .inMilliseconds,
+                                      waveform: _recorder.takes[i].waveform,
+                                      tokens: null,
+                                    ),
+                                    color: theme.colorScheme.onSurface,
+                                    eventId:
+                                        '${exercise.eventId}_read_aloud_take_$i',
+                                    roomId: exercise.roomId ?? '',
+                                    autoplay: false,
+                                    playbackSpeedController:
+                                        widget.playbackSpeedController,
+                                    // The learner's own voice is not exposure to the words, and
+                                    // no listening category: hearing a take back is not
+                                    // listening, like replaying one's own voice message.
+                                    exposure:
+                                        const ListeningExposureDeclaration.exempt(
+                                          'the learner hearing their own read-aloud recording',
+                                        ),
+                                    heardTranscript:
+                                        _recorder.takes[i].transcript,
+                                  );
+                                },
+                              ),
+                            )
+                          // Before the first take, a faint wave marks where
+                          // the recording will appear, in the bars' place, so
+                          // the middle of the page is not a hole (Will,
+                          // 2026-12-12).
+                          : Column(
+                              key: const ValueKey('read_aloud_no_take'),
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text('', style: theme.textTheme.titleMedium),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 24.0,
+                                  ),
+                                  child: SizedBox(
+                                    width: double.infinity,
+                                    height: _ReadAloudPlayer.playerHeight,
+                                    child: ExcludeSemantics(
+                                      child: LiveAmplitudeBars(
+                                        amplitudes: _unfilledWave,
+                                        color: theme.colorScheme.onSurface
+                                            .withAlpha(40),
+                                        alignment: MainAxisAlignment.center,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                    ),
                   ),
-                  eventId: '${exercise.eventId}_read_aloud_take_$i',
-                  roomId: exercise.roomId ?? '',
-                  autoplay: false,
-                  playbackSpeedController: widget.playbackSpeedController,
-                  // The learner's own voice is not exposure to the words, and
-                  // no listening category: hearing a take back is not listening,
-                  // like replaying one's own voice message.
-                  exposure: const ListeningExposureDeclaration.exempt(
-                    'the learner hearing their own read-aloud recording',
+                  // What came of the take, on a line that is always kept so
+                  // its words fade in without pushing anything.
+                  _xpAnchor(
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 48.0),
+                      child: AnimatedSwitcher(
+                        duration: FluffyThemes.animationDuration,
+                        child: result,
+                      ),
+                    ),
                   ),
-                  heardTranscript: _recorder.takes[i].transcript,
-                ),
-          ],
-        ),
-        if (phase == ReadAloudPhase.done && take != null)
-          Text(
-            _recorder.allHeard
-                ? l10n.readAloudHeardAll
-                : [
-                    l10n.readAloudNotHeard(_recorder.unheardCount),
-                    if (!_targetHeard && _recorder.triesLeft > 0)
-                      l10n.readAloudTriesLeft(_recorder.triesLeft),
-                  ].join(' · '),
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium,
-          ),
-        if (phase == ReadAloudPhase.failed)
-          Text(
-            l10n.readAloudTranscribeFailed,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium,
-          ),
-        SizedBox(
-          width: 72.0,
-          height: 72.0,
-          child: IconButton.filled(
-            iconSize: 36.0,
-            tooltip: micLabel,
-            onPressed: canRecord || recording ? _onMicTap : null,
-            icon: switch (phase) {
-              ReadAloudPhase.recording => const Icon(Icons.stop),
-              ReadAloudPhase.starting ||
-              ReadAloudPhase.finalizing => const SizedBox(
-                width: 24,
-                height: 24,
-                child: CircularProgressIndicator.adaptive(),
+                ],
               ),
-              _ => const Icon(Icons.mic),
-            },
-            style: IconButton.styleFrom(
-              backgroundColor: recording
-                  ? theme.colorScheme.error
-                  : theme.colorScheme.primary,
-              foregroundColor: recording
-                  ? theme.colorScheme.onError
-                  : theme.colorScheme.onPrimary,
             ),
           ),
         ),
-        // Discards the recording in progress and begins a fresh one, without
-        // spending a take.
-        if (recording)
-          TextButton.icon(
-            onPressed: _recorder.restart,
-            icon: const Icon(Icons.replay),
-            label: Text(l10n.readAloudStartOver),
+        Expanded(
+          flex: 2,
+          child: Center(
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 8.0,
+                children: [
+                  SizedBox(
+                    width: 72.0,
+                    height: 72.0,
+                    child: IconButton.filled(
+                      iconSize: 36.0,
+                      tooltip: micLabel,
+                      onPressed: canRecord || recording ? _onMicTap : null,
+                      icon: switch (phase) {
+                        ReadAloudPhase.recording => const Icon(Icons.stop),
+                        ReadAloudPhase.starting ||
+                        ReadAloudPhase.finalizing => const SizedBox(
+                          width: 24,
+                          height: 24,
+                          child: CircularProgressIndicator.adaptive(),
+                        ),
+                        // With a take made, the next recording replaces
+                        // it, so the button says redo.
+                        _ => Icon(
+                          lastTakeIndex >= 0 ? Icons.replay : Icons.mic,
+                        ),
+                      },
+                      style: IconButton.styleFrom(
+                        backgroundColor: recording
+                            ? theme.colorScheme.error
+                            : theme.colorScheme.primary,
+                        foregroundColor: recording
+                            ? theme.colorScheme.onError
+                            : theme.colorScheme.onPrimary,
+                      ),
+                    ),
+                  ),
+                  // Discards the recording in progress and begins a fresh one, without
+                  // spending a take.
+                  // Its room is kept when hidden, so the mic does not move
+                  // when recording starts; it fades in and out.
+                  AnimatedOpacity(
+                    opacity: recording ? 1.0 : 0.0,
+                    duration: FluffyThemes.animationDuration,
+                    child: TextButton.icon(
+                      onPressed: recording ? _recorder.restart : null,
+                      icon: const Icon(Icons.replay),
+                      label: Text(l10n.readAloudStartOver),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
+        ),
+        // Outside the scrolling area, so the hint is never cut off when
+        // space runs short.
+        ?widget.footer,
       ],
     );
   }
 }
 
-/// One player on a read-aloud item, labelled, the column's full width like
-/// the listening exercise's player, with the transcript heard from a take
-/// under it.
+/// One player on a read-aloud item, drawn inside a message bubble in that
+/// bubble's text colour, with the transcript heard from a take under it.
 class _ReadAloudPlayer extends StatelessWidget {
-  final String label;
+  /// The height of the player row, which the live bars also take.
+  static const double playerHeight = 60.0;
+
   final PangeaAudioFile file;
+  final Color color;
   final String eventId;
   final String roomId;
   final bool autoplay;
@@ -375,8 +662,8 @@ class _ReadAloudPlayer extends StatelessWidget {
 
   const _ReadAloudPlayer({
     super.key,
-    required this.label,
     required this.file,
+    required this.color,
     required this.eventId,
     required this.roomId,
     required this.autoplay,
@@ -392,15 +679,28 @@ class _ReadAloudPlayer extends StatelessWidget {
     final transcript = heardTranscript?.trim() ?? '';
     return Column(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: theme.textTheme.labelMedium),
+        // What was heard sits over the player, as a voice message's words
+        // sit over its audio in the example message (Will, 2026-12-12).
+        if (transcript.isNotEmpty)
+          SizedBox(
+            width: double.infinity,
+            child: Text(
+              transcript,
+              textAlign: TextAlign.center,
+              // Italic, as a voice message's transcript is in chat.
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: color,
+                fontStyle: FontStyle.italic,
+              ),
+            ),
+          ),
         SizedBox(
-          height: 60.0,
+          height: playerHeight,
           child: AudioPlayerWidget(
             null,
-            color: theme.colorScheme.primary,
-            linkColor: theme.colorScheme.secondary,
+            color: color,
+            linkColor: practiceBubbleLinkColor(context, color),
             fontSize: AppConfig.messageFontSize,
             eventId: eventId,
             roomId: roomId,
@@ -412,17 +712,6 @@ class _ReadAloudPlayer extends StatelessWidget {
             exposure: exposure,
           ),
         ),
-        if (transcript.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12.0),
-            child: Text(
-              L10n.of(context).readAloudHeardTranscript(transcript),
-              style: theme.textTheme.bodySmall?.copyWith(
-                fontStyle: FontStyle.italic,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
       ],
     );
   }

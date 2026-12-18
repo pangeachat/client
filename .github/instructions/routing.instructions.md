@@ -65,7 +65,7 @@ Learners use panels that open over one world map, on any screen size. Outside li
 
 ### Single-column analytics nav bar
 
-- In a chat the analytics bar becomes an avatar in the chat's header, because floating controls caused bugs and failed accessibility. Ava.
+- In a chat the analytics bar becomes an avatar in the chat's header, because floating controls caused bugs and failed accessibility. An activity chat shows none, so its header stays the activity's. Ava.
 - On a phone, opening analytics or settings closes an open list, course card or activity plan, and the reverse, so closing one shows the map. Ava.
 
 ### Single-column search bar

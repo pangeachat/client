@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get_storage/get_storage.dart';
@@ -22,9 +23,11 @@ import 'package:fluffychat/features/user/pangea_push_rules_extension.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/p_vguard.dart';
+import 'package:fluffychat/pangea/extensions/local_store_check_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_provider.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_holder.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_skills_store.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/tts_controller.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/firebase_analytics.dart';
@@ -60,9 +63,23 @@ class PangeaController {
     _initAnalytics();
     subscriptionController.initialize(userID);
     matrixState.client.setPangeaPushRules();
+    _reloadIfLocalStoreIncomplete();
     TtsController.setAvailableLanguages();
     ObservedKeyboardStore.initialize();
     KeyboardPromptDismissalStore.initialize();
+  }
+
+  /// See [LocalStoreCheckExtension.reloadIfLocalStoreIncomplete] (#10070).
+  ///
+  /// Web only: there every tab shares one copy of the account, which is how
+  /// it loses parts. Elsewhere the reload would only cost a full sync.
+  Future<void> _reloadIfLocalStoreIncomplete() async {
+    if (!kIsWeb) return;
+    try {
+      await matrixState.client.reloadIfLocalStoreIncomplete();
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {});
+    }
   }
 
   Future<void> _onLogin(BuildContext context, String? userID) async {
@@ -170,6 +187,8 @@ class PangeaController {
     );
   }
 
+  /// Profile side effects (the bot's options, the public profile) are run from
+  /// here rather than from [UserController], which stays about the data.
   void _registerSubscriptions() {
     _languageSubscription?.cancel();
     _languageSubscription = userController.languageStream.stream.listen(
@@ -260,6 +279,13 @@ class PangeaController {
       // can serve a stale plan. Erasing it blanked every saved session's
       // goals until its plan was fetched again (#9683).
       'activity_plan_storage',
+      // The learner's own choice of exercise types, kept until logout.
+      PracticeSkillsStore.storageKey,
+      // A checkout in progress, and prompts the learner has already answered
+      // (the paywall, notifications, an app update): no language's content.
+      'subscription_storage',
+      'notifications_request_storage',
+      'version_storage',
     ];
 
     // only clear course data if the base language has changed
@@ -308,6 +334,6 @@ class PangeaController {
     'notifications_request_storage',
     'subscription_app_ids_storage',
     'all_products_storage',
-    'practice_skills_storage',
+    PracticeSkillsStore.storageKey,
   ];
 }

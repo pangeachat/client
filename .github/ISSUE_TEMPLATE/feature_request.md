@@ -1,24 +1,41 @@
 ---
 name: 💡 Feature Request
 about: Suggest a feature to add to Pangea Chat
-title: ''
-labels: ''
-assignees: ''
-
+title: ""
+labels: ""
+assignees: ""
 ---
 
 **Proposed Feature**
-> Describe the feature that should be added.
+Describe the feature that should be added.
 
-
-
----
 **Rationale**
-> Explain how the feature would improve the user experience.
+Explain how the feature would improve the user experience.
 
-
-
----
 **TO TEST**
-> After implementation, include a list of changes to be looked over
-- [ ] 
+
+<!--
+Only what a person must do. Start each item with one reason tag:
+[device] (physical phone or tablet), [visual] (how it looks),
+[experience] (how it feels to use) or [other: reason].
+"An agent could not reach it" is a valid [other: ...] reason.
+Delete this section if an agent can cover all the testing.
+With nothing to test at all, replace both sections with the
+opt-out line from issues.instructions.md.
+See .github/instructions/issues.instructions.md, Who tests what.
+-->
+
+- [ ] [device]
+
+<details>
+<summary>Agent verifies</summary>
+
+<!--
+Steps a session runs itself after deploy: web client, teacher dashboard,
+API call or a local stack. Keep technical detail in collapsed sections like
+this one; the open part of the issue stays plain and non-technical.
+-->
+
+- [ ]
+
+</details>

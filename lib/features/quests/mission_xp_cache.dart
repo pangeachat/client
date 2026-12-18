@@ -48,6 +48,7 @@ class MissionXpCache extends ChangeNotifier {
   Map<String, Map<ConstructUseTypeEnum, int>> _practiceXpByUseByRoom = const {};
   Map<String, Map<ConstructUseTypeEnum, int>> _practiceXpByUseByLemma =
       const {};
+  Map<String, Map<ConstructUseTypeEnum, int>> _speakingXpByUseByRoom = const {};
 
   /// XP credited to each room: everything the learner earned there.
   Map<String, int> get creditedXpByRoom => _creditedXpByRoom;
@@ -87,6 +88,11 @@ class MissionXpCache extends ChangeNotifier {
   /// [practiceXpByLemma] split by use type, the same way.
   Map<String, Map<ConstructUseTypeEnum, int>> get practiceXpByUseByLemma =>
       _practiceXpByUseByLemma;
+
+  /// [speakingXpByRoom] split by use type, so the teacher dashboard can tell
+  /// call speech from voice messages.
+  Map<String, Map<ConstructUseTypeEnum, int>> get speakingXpByUseByRoom =>
+      _speakingXpByUseByRoom;
 
   /// The analytics room the learner's progress records were read from, with
   /// its full state loaded.
@@ -211,6 +217,7 @@ class MissionXpCache extends ChangeNotifier {
     _skillXpByLemma = const {};
     _practiceXpByUseByRoom = const {};
     _practiceXpByUseByLemma = const {};
+    _speakingXpByUseByRoom = const {};
     scheduleMicrotask(notifyListeners);
   }
 
@@ -276,6 +283,7 @@ class MissionXpCache extends ChangeNotifier {
         const {},
         const {},
         const {},
+        const {},
       );
       return true;
     }
@@ -292,6 +300,7 @@ class MissionXpCache extends ChangeNotifier {
         _readLanguage = null;
         _recordRoom = null;
         _publish(
+          const {},
           const {},
           const {},
           const {},
@@ -371,6 +380,7 @@ class MissionXpCache extends ChangeNotifier {
       skillByLemma,
       byRoom.practiceByUse,
       practiceByUseByLemma,
+      byRoom.speakingByUse,
     );
   }
 
@@ -420,6 +430,7 @@ class MissionXpCache extends ChangeNotifier {
     Map<String, Map<LearningSkillsEnum, int>> skillByLemma,
     Map<String, Map<ConstructUseTypeEnum, int>> practiceByUseByRoom,
     Map<String, Map<ConstructUseTypeEnum, int>> practiceByUseByLemma,
+    Map<String, Map<ConstructUseTypeEnum, int>> speakingByUseByRoom,
   ) {
     final credited = MissionRoomXp.sumOf([chat, speaking, practice]);
     if (mapEquals(chat, _chatXpByRoom) &&
@@ -435,6 +446,10 @@ class MissionXpCache extends ChangeNotifier {
         const DeepCollectionEquality().equals(
           practiceByUseByLemma,
           _practiceXpByUseByLemma,
+        ) &&
+        const DeepCollectionEquality().equals(
+          speakingByUseByRoom,
+          _speakingXpByUseByRoom,
         )) {
       return;
     }
@@ -447,6 +462,7 @@ class MissionXpCache extends ChangeNotifier {
     _skillXpByLemma = skillByLemma;
     _practiceXpByUseByRoom = practiceByUseByRoom;
     _practiceXpByUseByLemma = practiceByUseByLemma;
+    _speakingXpByUseByRoom = speakingByUseByRoom;
     // A loader wires this cache from its constructor, which a context bar
     // runs inside a build; notifying there would mark its builders dirty
     // mid-build. The microtask runs once the build has unwound.
@@ -463,6 +479,8 @@ class MissionXpCache extends ChangeNotifier {
         const {},
     Map<String, Map<ConstructUseTypeEnum, int>> practiceXpByUseByLemma =
         const {},
+    Map<String, Map<ConstructUseTypeEnum, int>> speakingXpByUseByRoom =
+        const {},
   }) {
     // Seeded maps are the whole read: nothing is loading.
     _loading = false;
@@ -475,6 +493,7 @@ class MissionXpCache extends ChangeNotifier {
       const {},
       practiceXpByUseByRoom,
       practiceXpByUseByLemma,
+      speakingXpByUseByRoom,
     );
   }
 

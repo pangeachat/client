@@ -8,8 +8,9 @@ import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_extension.dart';
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_handler.dart';
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_builder.dart';
-import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
+import 'package:fluffychat/features/join_codes/joined_room_from_server_extension.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
 import 'package:fluffychat/features/navigation/room_id_url.dart';
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
@@ -130,6 +131,7 @@ class PublicCoursePreviewController extends State<PublicCoursePreview>
       imageUrl: avatarUrl != null ? Uri.tryParse(avatarUrl) : null,
       members: summary.joinedMemberCount,
       courseId: summary.coursePlan?.uuid,
+      courseListRules: summary.courseListRules,
       isKnock: summary.joinRule == JoinRules.knock,
       expandedContent: course.description,
     );
@@ -182,11 +184,17 @@ class PublicCoursePreviewController extends State<PublicCoursePreview>
     final planUuid = roomSummary?.coursePlan?.uuid;
     if (planUuid != null) {
       if (mounted) {
+        // The course's own list and pins, as a member sees them (#9848).
+        final listRules = roomSummary?.courseListRules ?? CourseListRules.none;
         // Scope the map to this course the moment the plan id is known — the
         // URL only carries the room id, so the page publishes the resolution
         // (#7826).
-        CoursePreviewPlans.publish(shortRoomId(widget.roomID!), planUuid);
-        objectivesProvider.loadOutline(planUuid);
+        CoursePreviewPlans.publish(
+          shortRoomId(widget.roomID!),
+          planUuid,
+          rules: listRules,
+        );
+        objectivesProvider.loadOutline(planUuid, previewRules: listRules);
       }
       await loadCourse(planUuid);
     } else {
@@ -234,11 +242,22 @@ class PublicCoursePreviewController extends State<PublicCoursePreview>
     final roomID = widget.roomID;
 
     final client = Matrix.of(context).client;
-    final r = client.getRoomById(roomID!);
-    if (r != null && r.membership == Membership.join) {
+    var joined = client.hasJoinedRoomWithState(roomID!);
+    if (!joined && client.getRoomById(roomID)?.membership == Membership.join) {
+      // An empty joined room in the local copy (#10078): the course page
+      // would open with no course in it, so take the room from the server.
+      // False means the server no longer has the account in it: ask to join.
+      final loaded = await showFutureLoadingDialog<bool>(
+        context: context,
+        future: () => client.ensureJoinedRoomWithState(roomID),
+      );
+      if (loaded.isError || !mounted) return;
+      joined = loaded.result == true;
+    }
+    if (joined) {
       if (mounted) {
         context.go(
-          WorkspaceNav.openCourse(GoRouterState.of(context).uri, r.id),
+          WorkspaceNav.openCourse(GoRouterState.of(context).uri, roomID),
         );
       }
       return;
@@ -246,13 +265,13 @@ class PublicCoursePreviewController extends State<PublicCoursePreview>
 
     final knock = roomSummary?.joinRule == JoinRules.knock;
     if (knock) {
-      final knockResult = await showFutureLoadingDialog(
+      final knockResult = await showFutureLoadingDialog<KnockOutcome>(
         context: context,
         future: () async {
           try {
-            return await client.knockAndRecordRoom(widget.roomID!);
+            return await client.knockUnlessJoined(roomID);
           } catch (e, s) {
-            ErrorHandler.logError(e: e, s: s, data: {'roomID': widget.roomID});
+            ErrorHandler.logError(e: e, s: s, data: {'roomID': roomID});
             rethrow;
           }
         },
@@ -260,7 +279,14 @@ class PublicCoursePreviewController extends State<PublicCoursePreview>
       // Only confirm the knock when it actually reached the server. On failure
       // the loading dialog has already surfaced the error; show "You have
       // knocked" only on success so it can't report a knock that never landed.
-      if (knockResult.result == null) return;
+      final outcome = knockResult.result;
+      if (outcome == null || !mounted) return;
+      if (outcome == KnockOutcome.alreadyJoined) {
+        context.go(
+          WorkspaceNav.openCourse(GoRouterState.of(context).uri, roomID),
+        );
+        return;
+      }
       await showOkAlertDialog(
         context: context,
         title: L10n.of(context).youHaveKnocked,

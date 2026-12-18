@@ -1,4 +1,8 @@
+import 'dart:ui' show ViewFocusEvent, ViewFocusState;
+
 import 'package:flutter/material.dart';
+
+import 'package:collection/collection.dart';
 
 /// Makes an overlay entry modal to the keyboard (#9191). An [OverlayEntry] is
 /// no route, so it gets none of what [ModalRoute] gives a dialog: its controls
@@ -14,11 +18,16 @@ class OverlayKeyboardModal extends StatefulWidget {
   /// null rather than skipping a sequence the learner has not been offered
   /// a way out of.
   final VoidCallback? onDismiss;
+
+  /// Whether this modal is drawn over any that opens after it, and so keeps the
+  /// keyboard: the tutorial card, over the message toolbar its steps open.
+  final bool staysInFront;
   final Widget child;
 
   const OverlayKeyboardModal({
     required this.onDismiss,
     required this.child,
+    this.staysInFront = false,
     super.key,
   });
 
@@ -26,33 +35,64 @@ class OverlayKeyboardModal extends StatefulWidget {
   State<OverlayKeyboardModal> createState() => _OverlayKeyboardModalState();
 }
 
-class _OverlayKeyboardModalState extends State<OverlayKeyboardModal> {
+class _OverlayKeyboardModalState extends State<OverlayKeyboardModal>
+    with WidgetsBindingObserver {
+  /// The open modals, the one in front last.
+  static final List<_OverlayKeyboardModalState> _open = [];
+
   final FocusScopeNode _scopeNode = FocusScopeNode(
     debugLabel: 'OverlayKeyboardModal',
   );
   FocusNode? _focusBeforeOpen;
 
+  /// Whether focus was here when the app last lost it.
+  bool _hadFocus = false;
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    final goesBehind = _open.lastOrNull?.widget.staysInFront ?? false;
+    _open.insert(goesBehind ? _open.length - 1 : _open.length, this);
     _focusBeforeOpen = FocusManager.instance.primaryFocus;
     // Not `autofocus`: it is a no-op while the enclosing scope already has a
     // focused child, and it always has one when a focused control opened the
     // overlay. Focus lands on the scope, not a control, so no ring shows
     // until the learner presses Tab.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _scopeNode.requestFocus();
+      if (mounted && _open.last == this) _scopeNode.requestFocus();
     });
   }
 
-  /// Hands focus back to whatever held it when the overlay opened, unless
-  /// something else claimed focus on the way out: editing a message closes
-  /// the toolbar and focuses the composer, and that claim stands.
-  void _handFocusBack() {
-    final focusBeforeOpen = _focusBeforeOpen;
-    if (_scopeNode.hasFocus && focusBeforeOpen?.context != null) {
-      focusBeforeOpen!.requestFocus();
+  /// On web the app loses focus with its browser tab, and a modal can open
+  /// while it has none. When the app regains focus, the framework gives it to
+  /// the page behind the modal. So the modal takes it back if it has it, or had
+  /// it and nothing else has claimed it since.
+  @override
+  void didChangeViewFocus(ViewFocusEvent event) {
+    switch (event.state) {
+      case ViewFocusState.unfocused:
+        _hadFocus = _scopeNode.hasFocus;
+      case ViewFocusState.focused:
+        final manager = FocusManager.instance;
+        final unclaimed = manager.primaryFocus == manager.rootScope;
+        if (_scopeNode.hasFocus || (_hadFocus && unclaimed)) {
+          _scopeNode.requestFocus();
+        }
     }
+  }
+
+  /// Hands focus to the modal behind this one or, with none, back to whatever
+  /// held it when the overlay opened, unless something else claimed focus on
+  /// the way out: editing a message closes the toolbar and focuses the
+  /// composer, and that claim stands.
+  void _handFocusBack() {
+    final behind = _open.lastWhereOrNull((modal) => modal != this);
+    final next = behind?._scopeNode ?? _focusBeforeOpen;
+    // Not a toolbar that has closed since: its scope would take the keyboard
+    // and leave it nowhere.
+    final isOnScreen = next?.context?.mounted ?? false;
+    if (_scopeNode.hasFocus && isOnScreen) next!.requestFocus();
   }
 
   /// Escape hands focus back before the entry goes rather than after, so the
@@ -76,6 +116,8 @@ class _OverlayKeyboardModalState extends State<OverlayKeyboardModal> {
 
   @override
   void dispose() {
+    _open.remove(this);
+    WidgetsBinding.instance.removeObserver(this);
     _scopeNode.dispose();
     super.dispose();
   }

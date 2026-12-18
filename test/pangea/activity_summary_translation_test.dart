@@ -23,6 +23,7 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_model.dar
 import 'package:fluffychat/features/activity_sessions/activity_summary_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_response_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
+import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -336,6 +337,46 @@ void main() {
     expect(view.groupSummary, 'A good conversation.');
     expect(ownFeedback(controller), 'Well played.');
   });
+
+  test(
+    'an unknown viewer language asks for no translation, a real one does',
+    () async {
+      // A room from before per-learner cards: both its card and its group text
+      // would be translated.
+      Future<List<Map<String, dynamic>>> requestsFor(String viewerL1) async {
+        MatrixState.pangeaController = ActivityChatTestPangeaController(
+          accessToken: 'syt_test_token',
+          userL1Code: viewerL1,
+        );
+        final room = finishedRoom(
+          langCode: 'fr',
+          withPlan: true,
+          withCard: false,
+        );
+        setState(
+          room,
+          PangeaEventTypes.activitySummary,
+          ActivitySummaryStateKeys.canonical,
+          ActivitySummaryModel(
+            summary: ActivitySummaryResponseModel(
+              participants: card(userId, 'Bien joué.').participants,
+              summary: 'Une bonne conversation.',
+            ),
+            langCode: 'fr',
+            requestHash: 'row-unknown-viewer',
+          ).toJson(),
+          sender: bot,
+        );
+        final (_, requests) = await open(room, respond: translated);
+        return requests;
+      }
+
+      // Nobody reads "unk": choreo fails every such request.
+      expect(await requestsFor(LanguageKeys.unknownLanguage), isEmpty);
+      expect(await requestsFor(''), isEmpty);
+      expect(await requestsFor('en'), hasLength(1));
+    },
+  );
 
   test('keeps the card loading while its translation is fetched', () {
     final room = finishedRoom(langCode: 'fr', requestHash: 'row-pending');

@@ -91,6 +91,9 @@ extension ChildrenAndParentsRoomExtension on Room {
     try {
       await setSpaceChild(roomId, suggested: suggested);
     } catch (err) {
+      // A Protected course control's refusal is a decision, not a blip: it is
+      // the same on every retry.
+      if (ProtectedRefusal.fromError(err) != null) rethrow;
       retries++;
       if (retries < 3) {
         await Future.delayed(const Duration(seconds: 1));

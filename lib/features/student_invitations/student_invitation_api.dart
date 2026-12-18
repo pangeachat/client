@@ -1,12 +1,22 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-/// The Synapse module routes the student side calls (C2 open and H1).
+import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/features/student_invitations/pending_claims.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
+
+/// The Synapse module routes the student side calls (C2 open and H1), and the
+/// hint of a teacher's claim link.
 ///
-/// Bodies stay out of every error and log: an open carries an invitation id,
-/// and the hint carries a masked email. A failure surfaces as [StudentInvitationApiException] with the
-/// status and the module's errcode only.
+/// Ids, codes and bodies stay out of every error and log: an open carries an
+/// invitation id, and the hint carries the invited email. Each failure is
+/// therefore raised here, as the type the error handler knows how to class,
+/// and names its route with `{id}` where the id was.
 class StudentInvitationApi {
   final http.Client httpClient;
   final Uri homeserver;
@@ -21,40 +31,68 @@ class StudentInvitationApi {
     this.requestTimeout = const Duration(seconds: 30),
   });
 
-  static const String _prefix = '_synapse/client/pangea/v1';
+  /// For the sign-up and login pages, before any client is signed in.
+  StudentInvitationApi.signedOut()
+    : this(
+        httpClient: http.Client(),
+        homeserver: AppConfig.defaultHomeserverUri,
+      );
 
-  /// H1 — the course name and masked invited address, no token.
-  Future<InvitationHint> hint(String invitationId) async {
-    final json = await _send(
-      'GET',
-      'student_invitations/hint',
-      query: {'invitation_id': invitationId},
-    );
+  static const String _prefix = '/_synapse/client/pangea/v1';
+
+  /// The module's errcode for a second open in a course this account has
+  /// already claimed a seat in.
+  static const String alreadyClaimedInCourse =
+      'ORG.PANGEA.ALREADY_CLAIMED_IN_COURSE';
+
+  /// The course name and invited address, no token: H1 for a seat, the claim
+  /// hint for a teacher's claim link. That one takes the link's code as well,
+  /// in the body because a request's address is logged.
+  Future<InvitationHint> hint(PendingInvitation invitation) async {
+    final json = invitation.claimCode == null
+        ? await _send(
+            'GET',
+            'student_invitations/hint',
+            query: {'invitation_id': invitation.invitationId},
+          )
+        : await _send(
+            'POST',
+            'course_invitations/hint',
+            body: {
+              'invitation_id': invitation.invitationId,
+              'access_code': invitation.claimCode,
+            },
+          );
     return InvitationHint(
       courseName: _nonEmpty(json['course_name']),
-      maskedEmailHint: _nonEmpty(json['masked_email_hint']),
+      invitedEmail: _nonEmpty(json['invited_email']),
     );
   }
 
   /// Open an invitation as the signed-in student (`POST …/{id}/open`, body
   /// `{}`; idempotent server-side). It claims at once when the account has
   /// the invited address verified; otherwise it records a request for the
-  /// teacher to grant.
+  /// teacher to grant. An existing account invited to a Protected course is
+  /// answered [OpenOutcome.needsConsent] until it opens again with [consent]
+  /// (body `{"consent": true}`, the only other body the module accepts).
   Future<({OpenOutcome outcome, String? roomId})> open({
     required String accessToken,
     required String invitationId,
+    bool consent = false,
   }) async {
     final json = await _send(
       'POST',
-      'student_invitations/${Uri.encodeComponent(invitationId)}/open',
+      'student_invitations/{id}/open',
+      id: invitationId,
       accessToken: accessToken,
-      body: const {},
+      body: consent ? const {'consent': true} : const {},
     );
     final outcome = switch (json['result']) {
       'claimed' => OpenOutcome.claimed,
       'pending' || 'pending_approval' => OpenOutcome.pending,
       'denied' => OpenOutcome.denied,
-      _ => throw const StudentInvitationApiException(200, 'M_BAD_JSON'),
+      'needs_consent' => OpenOutcome.needsConsent,
+      _ => throw const FormatException('An open answered an unknown result'),
     };
     final roomId = json['room_id'];
     return (outcome: outcome, roomId: roomId is String ? roomId : null);
@@ -62,13 +100,17 @@ class StudentInvitationApi {
 
   Future<Map<String, Object?>> _send(
     String method,
-    String path, {
+    String route, {
+    String? id,
     String? accessToken,
     Map<String, String>? query,
     Map<String, Object?>? body,
   }) async {
+    final path = '$_prefix/$route';
     final url = homeserver.replace(
-      path: '${homeserver.path.replaceAll(RegExp(r'/$'), '')}/$_prefix/$path',
+      path:
+          homeserver.path.replaceAll(RegExp(r'/$'), '') +
+          path.replaceFirst('{id}', Uri.encodeComponent(id ?? '')),
       queryParameters: query,
     );
     final request = http.Request(method, url)
@@ -85,25 +127,35 @@ class StudentInvitationApi {
       response = await httpClient
           .send(request)
           .then(http.Response.fromStream)
-          .timeout(requestTimeout);
+          .timeoutNamed(requestTimeout, '$method $path');
+    } on TimeoutException {
+      rethrow;
     } on Exception {
-      // A transport failure or timeout: its message names the URL, which can
-      // carry an invitation id, so report the failure, not the message.
-      throw const StudentInvitationApiException(0, 'M_CONNECTION_FAILED');
+      // Raised as the type the error handler reports once per session. The
+      // original's message names the URL, which can carry an invitation id.
+      throw http.ClientException('No response: $method $path');
     }
-    Object? decoded;
+    if (response.statusCode != 200) {
+      throw PangeaHttpException(
+        statusCode: response.statusCode,
+        method: method,
+        path: path,
+        detail: PangeaHttpException.detailFromResponse(response),
+      );
+    }
+    Object? json;
     try {
-      decoded = jsonDecode(utf8.decode(response.bodyBytes));
+      json = jsonDecode(utf8.decode(response.bodyBytes));
     } on FormatException {
-      // A non-JSON body (a proxy error page) is a failure: thrown below.
-      decoded = null;
+      // silent-ok: a body that is not JSON (a proxy's page) is thrown below.
+      json = null;
     }
-    final json = decoded is Map<String, Object?> ? decoded : null;
-    if (response.statusCode != 200 || json == null) {
-      final errcode = json?['errcode'];
-      throw StudentInvitationApiException(
-        response.statusCode,
-        errcode is String ? errcode : null,
+    if (json is! Map<String, Object?>) {
+      throw UndecodableResponseException(
+        statusCode: response.statusCode,
+        method: method,
+        path: path,
+        bodyLength: response.bodyBytes.length,
       );
     }
     return json;
@@ -113,27 +165,19 @@ class StudentInvitationApi {
       value is String && value.trim().isNotEmpty ? value.trim() : null;
 }
 
-/// A refused or failed module call: the HTTP status (0 when the request never
-/// got an answer) and the module's errcode, never the body.
-class StudentInvitationApiException implements Exception {
-  final int statusCode;
-  final String? errcode;
-
-  const StudentInvitationApiException(this.statusCode, this.errcode);
-
-  static const String alreadyClaimedInCourse =
-      'ORG.PANGEA.ALREADY_CLAIMED_IN_COURSE';
-
-  @override
-  String toString() =>
-      'StudentInvitationApiException($statusCode, ${errcode ?? 'no errcode'})';
-}
+/// Reports a failed module call. [StudentInvitationApi] raised it, so it
+/// carries no invitation id or body.
+void logInvitationError(Object e, StackTrace s) => ErrorHandler.logError(
+  e: e,
+  s: s,
+  data: const {'feature': 'student_invitations'},
+);
 
 class InvitationHint {
   final String? courseName;
-  final String? maskedEmailHint;
+  final String? invitedEmail;
 
-  const InvitationHint({this.courseName, this.maskedEmailHint});
+  const InvitationHint({this.courseName, this.invitedEmail});
 }
 
-enum OpenOutcome { claimed, pending, denied }
+enum OpenOutcome { claimed, pending, denied, needsConsent }

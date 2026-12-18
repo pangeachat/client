@@ -23,6 +23,8 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_data_service.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_notifier.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_controller.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_ui_controller.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_view.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/end_practice_session_dialog.dart';
@@ -40,7 +42,9 @@ import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_sessio
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_audio_capture.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/message_practice_exercise_request.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
+import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_type_enum.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_target.dart';
+import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -52,6 +56,10 @@ class AnalyticsPractice extends StatefulWidget {
   /// Scope the session to this Mission's target vocabulary (#9438); null is
   /// the learner's usual weak-word session.
   final String? missionId;
+
+  /// Scope the session to the words of this finished activity session, which
+  /// its XP then counts toward (#10060).
+  final String? activityRoomId;
 
   /// The panel's leading close control — leaving is silent and keeps the
   /// session alive in the [PracticeSessionHolder]; only the explicit End
@@ -65,6 +73,7 @@ class AnalyticsPractice extends StatefulWidget {
     super.key,
     required this.type,
     this.missionId,
+    this.activityRoomId,
     required this.closeIcon,
     required this.closeTooltip,
     required this.close,
@@ -84,7 +93,7 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
   StreamSubscription<void>? _languageStreamSubscription;
 
   PracticeTarget? _cachedTarget;
-  List<InlineSpan>? _cachedExampleMessage;
+  ExampleMessageInfo? _cachedExampleMessage;
 
   final AudioPlaybackSpeedController audioPlaybackSpeedController =
       AudioPlaybackSpeedController();
@@ -104,6 +113,7 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
     _holderState = PracticeSessionHolder.instance.claim(
       widget.type,
       missionId: widget.missionId,
+      activityRoomId: widget.activityRoomId,
     );
     PracticeSessionHolder.instance.attachPanel();
     PracticeSessionHolder.instance.addListener(_onHolderChanged);
@@ -150,7 +160,7 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
   Future<double> get levelProgress =>
       _analyticsController.levelProgress(_l2!.langCodeShort);
 
-  Future<List<InlineSpan>?> get exampleMessage async {
+  Future<ExampleMessageInfo?> get exampleMessage async {
     final exercise = practiceExercise;
     if (exercise == null) return null;
 
@@ -159,13 +169,10 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
       return _cachedExampleMessage;
     }
 
-    final List<InlineSpan>? message = switch (exercise) {
-      VocabAudioPracticeExerciseModel() =>
-        exercise.exampleMessage.exampleMessage,
-      MorphCategoryPracticeExerciseModel() =>
-        exercise.exampleMessageInfo.exampleMessage,
-      ReadAloudPracticeExerciseModel() =>
-        exercise.exampleMessage.exampleMessage,
+    final ExampleMessageInfo? message = switch (exercise) {
+      VocabAudioPracticeExerciseModel() => exercise.exampleMessage,
+      MorphCategoryPracticeExerciseModel() => exercise.exampleMessageInfo,
+      ReadAloudPracticeExerciseModel() => exercise.exampleMessage,
       _ => await ExampleMessageUtil.getExampleMessage(
         await _analyticsController.getTargetTokenConstruct(
           exercise.practiceTarget,
@@ -187,10 +194,12 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
   /// Attach to the held session: start it fresh if it hasn't been started, or
   /// pick it up wherever it is — an exercise already on screen renders as-is,
   /// and a load left in flight by a closed panel re-renders through
-  /// [practiceExerciseState] when it lands.
+  /// [practiceExerciseState] when it lands. One that found no words looks
+  /// again: words pause for a day, and come back.
   void _resumeOrStart() {
     if (session.session == null &&
-        session.sessionError == null &&
+        (session.sessionError == null ||
+            session.sessionError is InsufficientDataException) &&
         !session.isLoadingSession) {
       startSession();
     }
@@ -310,9 +319,13 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
       final current = await session.startSession(
         widget.type,
         missionId: widget.missionId,
+        activityRoomId: widget.activityRoomId,
         skills: widget.type == ConstructTypeEnum.vocab
             ? await PracticeSkillsStore.load()
             : PracticeSkillsStore.vocabSkills,
+        grammarTypes: widget.type == ConstructTypeEnum.morph
+            ? await PracticeSkillsStore.loadGrammar()
+            : PracticeSkillsStore.grammarTypes,
       );
       if (!current) return;
       if (mounted) setState(() {});
@@ -367,6 +380,18 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
     await PracticeSkillsStore.save(skills);
   }
 
+  /// The grammar start page's tiles: share the same targets for the new
+  /// choice, keep it on this device, and generate the new first exercise.
+  Future<void> setGrammarTypes(Set<PracticeExerciseTypeEnum> types) async {
+    PracticeSessionHolder.instance.markInteraction();
+    session.dealGrammarTypes(types);
+    data.clear();
+    progress.value = session.progress;
+    _prefetchFirstExercise();
+    if (mounted) setState(() {});
+    await PracticeSkillsStore.saveGrammar(types);
+  }
+
   Future<void> _completeSession() async {
     _bankReadAloudTime();
     // Freeze elapsed at the authoritative wall-clock value (the per-second
@@ -406,7 +431,6 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
     final ended = await EndPracticeSessionDialog.confirmAndEnd(
       context,
       type: widget.type,
-      useRootNavigator: false,
     );
     if (ended && mounted) widget.close();
   }
@@ -494,9 +518,15 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
 
     // Every tap speaks the word it landed on. The audio exercise takes one tap
     // per word it heard, and the tap that finishes it is a word tap like the
-    // rest (#8310); the meaning exercise instead replays its target there, so
-    // it would say the same lemma twice.
-    if (!isComplete || exercise is VocabAudioPracticeExerciseModel) {
+    // rest (#8310), unless its message is still playing: then the tap is an
+    // answer only, and the message plays on. The meaning exercise instead
+    // replays its target on the finishing tap, so it would say the same lemma
+    // twice.
+    if (AnalyticsPracticeUiController.shouldPlayChoiceAudio(
+      exercise,
+      isComplete: isComplete,
+      messageAudioPlaying: AnalyticsPracticeUiController.isMessageAudioPlaying,
+    )) {
       AnalyticsPracticeUiController.playChoiceAudio(
         exercise,
         choiceContent,
@@ -564,7 +594,8 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
   }
 
   /// Time a read-aloud item was on screen stays on the displayed clock but
-  /// comes off the speed bonus (practice-exercises.instructions.md, "Scoring").
+  /// comes off the speed bonus (speaking-practice.instructions.md, "What
+  /// counts").
   void _bankReadAloudTime() {
     final shownAt = _readAloudShownAt;
     if (shownAt == null) return;
@@ -605,9 +636,16 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
   /// remaining read-aloud items become meaning exercises for the same words.
   Future<void> onMicUnavailable(ReadAloudPracticeExerciseModel exercise) async {
     _holderState.micUnavailable = true;
+    // Says what happens next and waits for the learner's OK, so the switch to
+    // a meaning exercise is not a surprise (Will, 2026-12-12). Asked once: the
+    // refusal is remembered for the session.
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBarAnnounced(
-        SnackBar(content: Text(L10n.of(context).readAloudMicUnavailable)),
+      final l10n = L10n.of(context);
+      await showOkAlertDialog(
+        context: context,
+        title: l10n.readAloudMicUnavailableTitle,
+        message: l10n.readAloudMicUnavailableBody,
+        okLabel: l10n.ok,
       );
     }
     final meaning = await _meaningInsteadOf(exercise);

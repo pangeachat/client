@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/activity_participant_row.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_media_video_tag.dart';
@@ -70,6 +71,11 @@ class ActivitySuggestionCard extends StatelessWidget {
 
   final ActivityCardStatePill? statePill;
 
+  /// The session level to name after the mode ("Roleplay · Hard"), or null
+  /// for none. The caller decides when a level is true
+  /// ([PlayLevel.shownOnCard]).
+  final PlayLevel? playLevel;
+
   static const double _frameWidth = 2.0;
 
   const ActivitySuggestionCard({
@@ -91,6 +97,7 @@ class ActivitySuggestionCard extends StatelessWidget {
     this.selected = false,
     this.imageHeight,
     this.statePill,
+    this.playLevel,
   });
 
   @override
@@ -253,9 +260,12 @@ class ActivitySuggestionCard extends StatelessWidget {
                                       ),
                                       Flexible(
                                         child: Text(
-                                          activity.activityMode.label(
-                                            L10n.of(context),
-                                          ),
+                                          [
+                                            activity.activityMode.label(
+                                              L10n.of(context),
+                                            ),
+                                            ?playLevel?.title(L10n.of(context)),
+                                          ].join(' · '),
                                           style: labelStyle,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,

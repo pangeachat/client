@@ -51,8 +51,13 @@ class MatchActivityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A short screen gets the phone's answer size: the larger one did not
+    // fit a short laptop window (#10024).
+    final largeAnswers =
+        FluffyThemes.isColumnMode(context) &&
+        !FluffyThemes.isShortScreen(context);
     double fontSize =
-        (FluffyThemes.isColumnMode(context)
+        (largeAnswers
             ? Theme.of(context).textTheme.titleLarge?.fontSize
             : Theme.of(context).textTheme.titleMedium?.fontSize) ??
         26;

@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 
 import 'package:matrix/matrix.dart' show Client;
 
+import 'package:fluffychat/features/analytics/construct_identifier.dart';
+import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
@@ -33,31 +35,41 @@ class FakePangeaController implements PangeaController {
   @override
   final SubscriptionController subscriptionController;
 
-  /// [analyticsProfiles] serves a public analytics profile per user id — the
-  /// participant cards read these; anyone absent gets an empty profile.
+  /// [analyticsProfiles] serves a public analytics profile per user id; anyone
+  /// absent gets an empty profile.
   /// [subscribed] answers `subscriptionController.showSubscriptionGatedContent`
   /// -- true by default, matching what the REAL controller answers before its
   /// own state resolves (`SubscriptionLoading`), so a test that never mentions
   /// subscriptions keeps seeing gated content exactly as it did before this
-  /// field existed (#8792). [client] is what `matrixState.client` answers, for
-  /// a widget that reads the signed-in client through here — the course plan
-  /// does, via `TutorialSeenBackfill`. [userL2] is the learner's target
-  /// language; none by default.
+  /// field existed (#8792). [client] is what `matrixState.client` and
+  /// `userController.client` answer, for a widget that reads the signed-in
+  /// client through here — the course plan does, via `TutorialSeenBackfill`.
+  /// [userL2] is the learner's target language and [userL1] their base
+  /// language as a model; none by default.
+  /// [analytics] replaces the analytics of a learner who has used no words.
+  /// [finishedOnboarding] answers `userController.finishedOnboarding`, for a
+  /// test that follows a sign-in to where the app decides the landing page.
   FakePangeaController({
     String? userL1Code = 'en',
+    LanguageModel? userL1,
     LanguageModel? userL2,
     String? accessToken,
     Map<String, AnalyticsProfileModel> analyticsProfiles = const {},
     bool subscribed = true,
     Client? client,
+    AnalyticsDataService? analytics,
+    Future<bool> Function()? finishedOnboarding,
   }) : userController = _FakeUserController(
          userL1Code,
+         userL1,
          userL2,
          accessToken,
          analyticsProfiles,
+         finishedOnboarding,
+         client,
        ),
        subscriptionController = _FakeSubscriptionController(subscribed),
-       matrixState = _FakeMatrixState(client);
+       matrixState = _FakeMatrixState(client, analytics);
 
   /// The one slice of [MatrixState] a widget test reaches through this
   /// controller: `MissionXpCache.ensureWired` subscribes to
@@ -74,7 +86,8 @@ class FakePangeaController implements PangeaController {
 }
 
 class _FakeMatrixState implements MatrixState {
-  _FakeMatrixState(this._client);
+  _FakeMatrixState(this._client, AnalyticsDataService? analytics)
+    : analyticsDataService = analytics ?? _FakeAnalyticsDataService();
 
   final Client? _client;
 
@@ -84,7 +97,7 @@ class _FakeMatrixState implements MatrixState {
   Client get client => _client ?? noSuchMethod(Invocation.getter(#client));
 
   @override
-  final AnalyticsDataService analyticsDataService = _FakeAnalyticsDataService();
+  final AnalyticsDataService analyticsDataService;
 
   @override
   AnalyticsDataService? get analyticsServiceIfExists => analyticsDataService;
@@ -104,6 +117,13 @@ class _FakeAnalyticsDataService implements AnalyticsDataService {
   final AnalyticsUpdateDispatcher updateDispatcher =
       _FakeAnalyticsUpdateDispatcher();
 
+  /// A learner who has used no words yet.
+  @override
+  Future<Map<ConstructIdentifier, ConstructUses>> getConstructUses(
+    List<ConstructIdentifier> ids,
+    String language,
+  ) async => {};
+
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
 }
@@ -112,6 +132,10 @@ class _FakeAnalyticsUpdateDispatcher implements AnalyticsUpdateDispatcher {
   @override
   final StreamController<AnalyticsStreamUpdate> constructUpdateStream =
       StreamController<AnalyticsStreamUpdate>.broadcast();
+
+  @override
+  final StreamController<ConstructLevelUpdate> constructLevelUpdateStream =
+      StreamController<ConstructLevelUpdate>.broadcast();
 
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
@@ -143,18 +167,37 @@ class _FakeSubscriptionController implements SubscriptionController {
 class _FakeUserController implements UserController {
   _FakeUserController(
     this._userL1Code,
+    this._userL1,
     this._userL2,
     this._accessToken,
     this._analyticsProfiles,
+    this._finishedOnboarding,
+    this._client,
   );
 
   final String? _userL1Code;
+  final LanguageModel? _userL1;
   final LanguageModel? _userL2;
   final String? _accessToken;
   final Map<String, AnalyticsProfileModel> _analyticsProfiles;
+  final Future<bool> Function()? _finishedOnboarding;
+  final Client? _client;
+
+  // Without one these fall through to [noSuchMethod], as before the fields
+  // existed.
+  @override
+  Client get client => _client ?? noSuchMethod(Invocation.getter(#client));
 
   @override
   String? get userL1Code => _userL1Code;
+
+  @override
+  Future<bool> get finishedOnboarding =>
+      _finishedOnboarding?.call() ??
+      noSuchMethod(Invocation.getter(#finishedOnboarding));
+
+  @override
+  LanguageModel? get userL1 => _userL1;
 
   @override
   LanguageModel? get userL2 => _userL2;
@@ -172,21 +215,23 @@ class _FakeUserController implements UserController {
   @override
   Completer<void> initCompleter = Completer<void>();
 
-  /// Tool toggles read as off — the fresh-profile default. The message render
-  /// path reads `isToolEnabled(ToolSetting.immersionMode)`
-  /// ([PangeaMessageEvent.messageDisplayLangCode]), where the `noSuchMethod`
-  /// null would throw `Null is not a subtype of bool`.
+  /// Tool toggles read as off. Callers that read a toggle would otherwise get
+  /// the `noSuchMethod` null and throw `Null is not a subtype of bool`.
   @override
   bool isToolEnabled(ToolSetting setting) => false;
 
-  /// No profile, delivered as a real future — `LevelDisplayName._fetchProfile`
-  /// awaits this in initState, where the `noSuchMethod` null would throw
+  /// No profile unless the test gave the user one, delivered as a real future —
+  /// `LevelDisplayName._fetchProfile` awaits this in initState, where the
+  /// `noSuchMethod` null would throw
   /// `Null is not a subtype of Future<PublicProfileModel?>`.
   @override
-  Future<PublicProfileModel?> getPublicProfile(String userId) async => null;
+  Future<PublicProfileModel?> getPublicProfile(String userId) async {
+    final analytics = _analyticsProfiles[userId];
+    return analytics == null ? null : PublicProfileModel(analytics: analytics);
+  }
 
-  /// The real controller answers an empty profile for a user with none, and
-  /// the member loader stores the result, so this must never be null.
+  /// The real controller answers an empty profile for a user with none, so
+  /// this must never be null.
   @override
   Future<AnalyticsProfileModel> getPublicAnalyticsProfile(
     String userId,

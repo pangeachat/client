@@ -5,9 +5,11 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/toolbar/reading_assistance/select_mode_buttons.dart';
 import '../../../config/firebase_options.dart';
 
@@ -92,9 +94,15 @@ class GoogleAnalytics {
     );
   }
 
+  /// A failure is reported, not thrown: each caller has work after this that
+  /// must run, the account's set-up on sign-in and the rest of the app's start.
   static Future<void> analyticsUserUpdate(String? userID) async {
     debugPrint("user update $userID");
-    await analytics?.setUserId(id: userID);
+    try {
+      await analytics?.setUserId(id: userID);
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {});
+    }
   }
 
   static void updateUserSubscriptionStatus(bool subscribed) {
@@ -277,6 +285,7 @@ class GoogleAnalytics {
     String roomId, {
     bool? versionPinHonored,
     String? fallbackCause,
+    PlayLevel? playLevel,
   }) {
     logEvent(
       'start_activity',
@@ -285,6 +294,7 @@ class GoogleAnalytics {
         'room_id': roomId,
         'version_pin_honored': ?versionPinHonored,
         'fallback_cause': ?fallbackCause,
+        'play_level': ?playLevel?.value,
       },
     );
   }
@@ -294,6 +304,7 @@ class GoogleAnalytics {
     String roomId, {
     bool? versionPinHonored,
     String? fallbackCause,
+    PlayLevel? playLevel,
   }) {
     logEvent(
       'complete_activity',
@@ -302,6 +313,7 @@ class GoogleAnalytics {
         'room_id': roomId,
         'version_pin_honored': ?versionPinHonored,
         'fallback_cause': ?fallbackCause,
+        'play_level': ?playLevel?.value,
       },
     );
   }

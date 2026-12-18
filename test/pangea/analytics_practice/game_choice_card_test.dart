@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/game_choice_card.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 
 /// A card rebuilt after the practice panel closed must come back showing the
 /// choice the learner already picked — the selection is session state, not
@@ -63,6 +64,16 @@ void main() {
       await pumpCard(tester, isSelected: true, shouldFlip: true);
       expect(find.text('revealed'), findsOneWidget);
       expect(find.text('choice'), findsNothing);
+    });
+
+    // The XP burst finds its anchor through the registry's key; with only
+    // the link registered, an answer shows no burst.
+    testWidgets('registers the anchor the XP burst rises from', (tester) async {
+      await pumpCard(tester, isSelected: false);
+      expect(
+        MatrixState.pAnyState.layerLinkAndKey('target').key.currentContext,
+        isNotNull,
+      );
     });
 
     testWidgets('tapping tints the card', (tester) async {

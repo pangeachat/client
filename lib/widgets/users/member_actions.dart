@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
@@ -70,9 +71,20 @@ class MentionMemberAction extends MemberAction {
   Future<void> execute(BuildContext _) async => onMention?.call();
 }
 
+extension BotInActivityUser on User {
+  /// The bot saves goals at its own level, so in an activity its menu offers
+  /// no kick, ban or permission change. [room] defaults to [User.room].
+  bool isBotInActivity({Room? room}) =>
+      id == BotName.byEnvironment && (room ?? this.room).showActivityChatUI;
+}
+
 class SetRoleMemberAction extends MemberAction {
   final User user;
-  const SetRoleMemberAction({required this.user});
+  final bool isBotInActivity;
+  const SetRoleMemberAction({
+    required this.user,
+    required this.isBotInActivity,
+  });
 
   @override
   IconData get icon => Icons.admin_panel_settings_outlined;
@@ -83,7 +95,9 @@ class SetRoleMemberAction extends MemberAction {
 
   @override
   bool visible() =>
-      user.room.canChangePowerLevel && user.canChangeUserPowerLevel;
+      user.room.canChangePowerLevel &&
+      user.canChangeUserPowerLevel &&
+      !isBotInActivity;
 
   @override
   bool enabled() =>

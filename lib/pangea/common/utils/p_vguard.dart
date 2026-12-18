@@ -1,16 +1,23 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
+import 'package:matrix/matrix.dart';
+import 'package:universal_html/html.dart' as html;
 
 import 'package:fluffychat/features/dm_invite/dm_invite_controller.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
+import 'package:fluffychat/features/navigation/legacy_redirects.dart';
+import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/features/navigation/user_id_url.dart';
 import 'package:fluffychat/features/shared_signin/shared_signin_web.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims_flow.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_client_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../controllers/pangea_controller.dart';
 
@@ -32,9 +39,16 @@ class PAuthGaurd {
     final isLogged = Matrix.of(context).widget.clients.any(SharedSignIn.isLive);
     if (!isLogged) return null;
 
-    final finished = await pController!.userController.finishedOnboarding;
-    return !finished ? '/registration' : PRoutes.world;
+    final entersApp = await PAuthGaurd.entersApp(Matrix.of(context).client);
+    return entersApp ? PRoutes.world : '/registration';
   }
+
+  /// Whether the signed-in [client]'s account belongs in the app: it finished
+  /// onboarding, or it teaches and was set up in this session, so the app
+  /// asks for any language its courses don't give (TeacherLanguagePrompt).
+  static Future<bool> entersApp(Client client) async =>
+      client.teacherSetUpHere ||
+      await pController!.userController.finishedOnboarding;
 
   /// The logged-in-only guard on the world root `/`. Logged out, it is the
   /// caching half of the login-bounce ferry ([_loginBounce]); logged in, the
@@ -55,8 +69,7 @@ class PAuthGaurd {
       return _loginBounce(state);
     }
 
-    final finished = await pController!.userController.finishedOnboarding;
-    if (!finished) {
+    if (!await entersApp(Matrix.of(context).client)) {
       await preserveDestination(state.uri);
       return '/registration';
     }
@@ -73,6 +86,9 @@ class PAuthGaurd {
   /// malformed id is dropped. It is opened once after sign-in
   /// (PendingClaimsConsumer), which the signal wakes when it is already
   /// mounted and the landing changes nothing it watches.
+  ///
+  /// A claim link's id (`cinv=`) moves the same way, with the link's code, for
+  /// the signed-out screens (SpaceCodeRepo.pendingCourseInvitation).
   static Future<String?> stashInvitation(Uri uri) async {
     final location = PRoutes.locationWithoutInvitation(uri);
     if (location == null) return null;
@@ -81,7 +97,31 @@ class PAuthGaurd {
       await SpaceCodeRepo.setPendingInvitation(PendingInvitation(id));
       PendingClaimsFlow.signalPending();
     }
+    final courseInvitation = _courseInvitationIn(uri);
+    if (courseInvitation != null) {
+      await SpaceCodeRepo.setPendingCourseInvitation(courseInvitation);
+    }
     return location;
+  }
+
+  /// The course invitation on a claim link, or null. The link that opened the
+  /// web app has not been folded yet, so it is folded here to read its code.
+  static PendingInvitation? _courseInvitationIn(Uri uri) {
+    final id = PRoutes.courseInvitationIdIn(uri);
+    if (id == null) return null;
+    final link = LegacyRedirects.resolve(uri) ?? uri.toString();
+    final code = joinCodeFor(Uri.parse(link));
+    return code == null ? null : PendingInvitation(id, claimCode: code);
+  }
+
+  /// [stashInvitation] for the link that opened the web app, before analytics
+  /// and error reporting start: both report the page's address, and an
+  /// invitation link is enough to look up the invited email address.
+  static Future<void> stashInvitationAtStart() async {
+    if (!kIsWeb || PRoutes.locationWithoutInvitation(Uri.base) == null) return;
+    await GetStorage.init('class_storage');
+    final location = await stashInvitation(Uri.base);
+    html.window.history.replaceState(null, '', location);
   }
 
   /// The DM invite link's redirect (`/invite_user/:userID`, #8436) — the one
@@ -127,7 +167,11 @@ class PAuthGaurd {
   /// landing already on the destination — a logged-in user opening the very
   /// link a stale entry holds — just clears it. The DM invite link keeps its
   /// own entry, consumed from inside the shell (DmInviteFerryConsumer).
+  ///
+  /// A claim link's id goes too, whether or not a destination was kept: with
+  /// its code it is the whole link, and only the signed-out screens use it.
   static Future<String?> consumeCachedDestination(Uri current) async {
+    await SpaceCodeRepo.clearPendingCourseInvitation();
     final destination = SpaceCodeRepo.destination;
     if (destination == null) return null;
     await SpaceCodeRepo.clearDestination();
@@ -194,14 +238,15 @@ class PAuthGaurd {
   /// the one they asked for, and the router's own guards ([roomsRedirect])
   /// already vet it.
   ///
-  /// [current] is the location the app is on; [finishedOnboarding] whether
-  /// the account is past onboarding — until it is, registration outranks
-  /// everything, exactly as [roomsRedirect] enforces on every landing.
+  /// [current] is the location the app is on; [entersApp] whether the account
+  /// belongs in the app ([PAuthGaurd.entersApp]) — until it does,
+  /// registration outranks everything, exactly as [roomsRedirect] enforces on
+  /// every landing.
   static String? loggedInLanding({
     required Uri current,
-    required bool finishedOnboarding,
+    required bool entersApp,
   }) {
-    if (!finishedOnboarding) return '/registration';
+    if (!entersApp) return '/registration';
     return isEntryLocation(current) ? PRoutes.world : null;
   }
 
@@ -214,9 +259,8 @@ class PAuthGaurd {
   /// nothing. The `/home` screens cannot navigate away from themselves once a
   /// login succeeds — that is the whole reason the listener exists. Onboarding
   /// and registration are here because a completed account reloading on one of
-  /// them was carried to the map before this function existed, and their own
-  /// route guard does not do it: [onboardingRedirect] admits any logged-in
-  /// user, L2 set or not.
+  /// them was carried to the map before this function existed; their own route
+  /// guard ([onboardingRedirect]) now does it too.
   ///
   /// A prefix test on whole segments, so `/homework` is not `/home`.
   static bool isEntryLocation(Uri uri) => _entryRoots.any(
@@ -229,7 +273,11 @@ class PAuthGaurd {
     '/registration',
   ];
 
-  /// Redirect for onboarding routes
+  /// Redirect for the onboarding pages. A signed-out visitor goes to sign in.
+  /// An account that belongs in the app ([entersApp]) goes on to it, through
+  /// the world root so a kept destination is still honoured: these pages would
+  /// start onboarding over, and on the web Back after the last page lands on
+  /// them (#10026). A teacher who skips onboarding goes to set-up.
   static FutureOr<String?> onboardingRedirect(
     BuildContext context,
     GoRouterState state,
@@ -237,26 +285,44 @@ class PAuthGaurd {
     if (pController == null) {
       return SharedSignIn.isLive(Matrix.of(context).client) ? null : '/home';
     }
+    final signedOut = _signedOutRedirect(context);
+    if (signedOut != null) return signedOut;
 
-    final isLogged = Matrix.of(context).widget.clients.any(SharedSignIn.isLive);
-    if (!isLogged) {
-      return '/home';
-    }
-
-    return null;
+    final client = Matrix.of(context).client;
+    if (await entersApp(client)) return PRoutes.world;
+    return client.skipsOnboardingAsTeacher ? '/registration' : null;
   }
 
-  /// Redirect for the account set-up page: an account that already has its
-  /// creation date has nothing to set up, so it goes straight to onboarding.
-  /// The page used to forward itself from initState, and a class link that
-  /// opened the app ran its own `go` in that same frame: the link landed back
-  /// on `/registration`, the router kept the page, and it stayed empty.
+  /// Redirect for the account set-up page. It keeps an account that has no
+  /// creation date, and a teacher who skips onboarding, until set-up is done;
+  /// any other account goes on to onboarding, and one that belongs in the app
+  /// ([entersApp]) to the app. The page used to forward itself from initState,
+  /// and a class link that opened the app ran its own `go` in that same frame:
+  /// the link landed back on `/registration`, the router kept the page, and it
+  /// stayed empty. So whatever the page's own work changes is what decides
+  /// here.
   static FutureOr<String?> registrationRedirect(
     BuildContext context,
     GoRouterState state,
   ) async {
-    final signedOut = await onboardingRedirect(context, state);
+    if (pController == null) {
+      return SharedSignIn.isLive(Matrix.of(context).client) ? null : '/home';
+    }
+    final signedOut = _signedOutRedirect(context);
     if (signedOut != null) return signedOut;
-    return pController?.userController.createdAt != null ? '/onboarding' : null;
+
+    final client = Matrix.of(context).client;
+    if (await entersApp(client)) return PRoutes.world;
+    if (pController!.userController.createdAt == null ||
+        client.skipsOnboardingAsTeacher) {
+      return null;
+    }
+    return '/onboarding';
   }
+
+  /// Sign in, for a visitor no account is signed in for.
+  static String? _signedOutRedirect(BuildContext context) =>
+      Matrix.of(context).widget.clients.any(SharedSignIn.isLive)
+      ? null
+      : '/home';
 }

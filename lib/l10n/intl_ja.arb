@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-02 11:48:52.195773",
+    "@@last_modified": "2026-12-18 13:28:49.883115",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -2144,7 +2144,6 @@
     "unreadChatsInApp": "{appname}：未読のチャット {unread} 件",
     "noDatabaseEncryption": "このプラットフォームではデータベースの暗号化はサポートされていません",
     "thereAreCountUsersBlocked": "現在、{count}人のユーザーがブロックされています。",
-    "restricted": "制限付き",
     "knockRestricted": "ノック制限",
     "goToSpace": "スペースに移動：{space}",
     "markAsUnread": "未読としてマーク",
@@ -2267,8 +2266,6 @@
     "holdForInfo": "クリックして長押しで単語情報。",
     "gaTooltip": "文法支援とともにL2を使用",
     "taTooltip": "翻訳支援とともにL2を使用",
-    "interactiveTranslatorSliderHeader": "インタラクティブ翻訳者",
-    "interactiveGrammarSliderHeader": "インタラクティブ文法チェッカー",
     "waTooltip": "支援なしでL2を使用",
     "interactiveTranslator": "翻訳支援",
     "noIdenticalLanguages": "異なる基礎言語とターゲット言語を選択してください",
@@ -2324,17 +2321,11 @@
     "paymentHistory": "支払い履歴",
     "emptyChatDownloadWarning": "空のチャットはダウンロードできません",
     "update": "更新",
-    "toggleImmersionMode": "没入モード",
-    "toggleImmersionModeDesc": "有効にすると、すべてのメッセージがターゲット言語で表示されます。この設定は言語交換に最も役立ちます。",
-    "itToggleDescription": "この言語学習ツールは、あなたの基本言語の単語を識別し、それらをターゲット言語に翻訳するのに役立ちます。稀に、AIが翻訳ミスをすることがあります。",
-    "igcToggleDescription": "この言語学習ツールは、あなたのメッセージ内の一般的なスペル、文法、句読点の誤りを識別し、修正案を提案します。稀に、AIが修正ミスをすることがあります。",
     "originalMessage": "オリジナルメッセージ",
     "sentMessage": "送信済みメッセージ",
     "useType": "使用タイプ",
     "notAvailable": "利用できません",
     "taAndGaTooltip": "翻訳支援と文法支援を伴うL2使用",
-    "definitionsToolName": "単語の定義",
-    "definitionsToolDescription": "有効にすると、青色の下線が引かれた単語をクリックして定義を確認できます。メッセージをクリックして定義にアクセスしてください。",
     "welcomeBack": "お帰りなさい！2023-2024年のパイロットに参加していた場合は、特別なパイロット購読のためにご連絡ください。あなたが教師で、あなたのクラスのためにライセンスを購入した（またはあなたの学校が購入した）場合は、教師購読のためにご連絡ください。",
     "promotionalSubscriptionDesc": "現在、あなたは生涯のプロモーション購読をしています。購読の変更についてはsupport@pangea.chatまでご連絡ください。",
     "originalSubscriptionPlatform": "{purchasePlatform}で購入した購読",
@@ -2803,17 +2794,8 @@
     "introductions": "自己紹介",
     "announcements": "お知らせ",
     "activities": "アクティビティ",
-    "access": "アクセス",
-    "howSpaceCanBeFound": "このコースの見つけ方",
     "private": "プライベート",
-    "cannotBeFoundInSearch": "検索で見つかりません",
     "public": "パブリック",
-    "visibleToCommunity": "「コースを見つける」経由でPangeaチャットコミュニティに表示されます",
-    "howSpaceCanBeJoined": "このコースへの参加方法",
-    "canBeFoundVia": "次の方法で見つけることができます：",
-    "canBeFoundViaInvitation": "• 招待",
-    "canBeFoundViaCodeOrLink": "• コードまたはリンク",
-    "canBeFoundViaKnock": "• 参加リクエストと管理者承認",
     "sendActivities": "アクティビティを送信",
     "directMessage": "ダイレクトメッセージ",
     "newDirectMessage": "新しいダイレクトメッセージ",
@@ -2865,7 +2847,6 @@
     "inviteDesc": "ユーザー名、コードまたはリンクで招待",
     "editCourseDesc": "ここでコースのタイトル、説明などを編集できます。",
     "permissionsDesc": "招待、メッセージ送信、チャット作成などの権限を設定します。",
-    "accessDesc": "コースを公開して世界に向けることも、プライベートで安全に保つこともできます。",
     "deleteDesc": "コースを削除できるのは管理者のみです。これはすべてのユーザーを削除し、コース内のすべての選択されたチャットを削除する破壊的な操作です。注意して進めてください。",
     "whatNow": "次はどうする？",
     "chooseNextActivity": "次の活動を選択してください！",
@@ -3592,10 +3573,6 @@
         "type": "String",
         "count": {}
     },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@knockRestricted": {
         "type": "String",
         "placeholders": {}
@@ -4131,14 +4108,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@waTooltip": {
         "type": "String",
         "placeholders": {}
@@ -4363,22 +4332,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -4396,14 +4349,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -6346,47 +6291,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6622,10 +6531,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8408,11 +8313,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "デフォルトでは、コースは公開検索可能で、参加するには管理者の承認が必要です。これらの設定はいつでも編集できます。",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "どの言語を学んでいますか？",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9287,11 +9187,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "他の人があなたのコースを検索できるようにする",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "チャットを見逃さないで！",
     "enableNotificationsDesc": "Pangea Chatの通知を許可して、言語仲間とつながりましょう！",
     "enableNotifications": "通知を許可する",
@@ -9384,7 +9279,6 @@
     },
     "readingAssistanceTutorialCollectToken": "学ぶための単語を選択してください",
     "requireAnalyticsAccessTitle": "参加するには分析アクセスが必要です",
-    "requireAnalyticsAccessDesc": "参加者はこのコースに参加するために学習分析へのアクセスを許可する必要があります",
     "analyticsAccessNoticeTitle": "分析アクセスが必要です",
     "analyticsAccessNoticeDesc": "このコースに参加することで、管理者にあなたの学習分析へのアクセスを許可することに同意します。",
     "@readingAssistanceTutorialCollectToken": {
@@ -9392,10 +9286,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9628,28 +9518,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "発音ツール",
-    "audioTranscription": "AI音声転写",
-    "visualLearnerSupport": "視覚学習者サポート",
-    "instantWritingTranslation": "即時書き込み翻訳",
     "personalizedPracticeExercises": "パーソナライズされた練習問題",
     "vocabularyFlashcards": "語彙フラッシュカード",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10250,8 +10120,8 @@
     "rateActivityThanks": "フィードバックありがとうございます！",
     "activityRatingMeterLabel": "{percent}% の高評価（{count, plural, =1{1件の評価} other{{count}件の評価}}）",
     "newActivityBadge": "NEW",
-    "exitVocabPracticeSession": "現在の語彙練習セッションの進捗は保存されません。",
-    "exitGrammarPracticeSession": "現在の文法練習セッションの進捗は保存されません。",
+    "exitVocabPracticeSession": "現在の語彙練習を終了します。獲得したXPは保持されますが、完了ボーナスは失われます。",
+    "exitGrammarPracticeSession": "現在の文法練習を終了します。獲得したXPは保持されますが、完了ボーナスは失われます。",
     "activityFilterButtonsLabel": "レベル、プレイヤー、ステータスのフィルターボタン",
     "mapFilterAllLevels": "すべてのレベル",
     "mapFilterAllPlayers": "すべてのプレイヤー",
@@ -10694,14 +10564,11 @@
     "readAloudHeardAll": "すべての単語を聞き取りました！",
     "readAloudNotHeard": "{count, plural, =1{聞き取れなかった単語が1つあります} other{聞き取れなかった単語が{count}つあります}}",
     "readAloudTriesLeft": "{count, plural, =1{残り1回} other{残り{count}回}}",
-    "readAloudHeardTranscript": "聞き取り済み: {transcript}",
     "readAloudTranscribeFailed": "録音を書き起こせませんでした。接続を確認してもう一度お試しください。",
-    "readAloudMicUnavailable": "マイクが利用できないため、この単語は意味の練習に変わります。",
     "readAloudExample": "例",
     "readAloudStartOver": "やり直す",
     "readAloudStarting": "マイクを準備中…",
     "readAloudListening": "聞き取り中…",
-    "readAloudTake": "{number}回目",
     "videoWontPlayHere": "この動画はここでは再生できません。",
     "watchOnYoutube": "YouTubeで視聴",
     "practiceStartWordCount": "{count, plural, =1{単語を練習} other{単語を練習}}",
@@ -10710,6 +10577,7 @@
     "analyticsSharedOnJoin": "{course}の先生があなたの学習の進捗を見られるようになりました。",
     "sharedAnalyticsTitle": "共有された学習の進捗",
     "sharedAnalyticsDesc": "これらのコースの先生はあなたの学習の進捗を見ることができます。共有を停止するにはコースを退出してください。",
+    "sharedAnalyticsDescNoLeave": "これらのコースの先生はあなたの学習の進捗を見ることができます。",
     "sharedAnalyticsNone": "あなたはどのコースとも学習の進捗を共有していません。",
     "sharedAnalyticsOthersTitle": "進捗状況を閲覧できるその他のユーザー",
     "removeAnalyticsAccess": "アクセスを削除",
@@ -10771,8 +10639,151 @@
     "endActivityGoalsLeftTitle": "アクティビティを終了しますか？",
     "endActivityGoalsLeftMessage": "まだ達成していない目標があります。",
     "endActivityFinishedAllGoals": "目標をすべて達成しました",
-    "endActivityJustEnd": "終了する",
+    "endActivityJustEnd": "このまま終了",
     "endActivityClaimFailed": "目標達成の情報を送信できませんでした。",
     "emptyCoursePlan": "このコースにはまだアクティビティがありません",
-    "practiceChooseAType": "練習タイプを選択して開始"
+    "practiceChooseAType": "練習タイプを選択して開始",
+    "protectedUnavailable": "現在利用できません。後でもう一度お試しください。",
+    "protectedAskedToManage": "先生が{course}であなたのアカウントを管理するよう求めました",
+    "protectedDeclineLeaves": "拒否すると、{course}を退会します。",
+    "managedByCourse": "{course}によって管理されています",
+    "graduatedTitle": "卒業済み",
+    "sessionFinished": "手遅れです！このアクティビティは終了しました。",
+    "scanQrCodeCameraDenied": "Pangea Chatはカメラを使用できません。代わりにコードを入力するか、スマートフォンの設定でカメラへのアクセスを許可してください。",
+    "graduatedFromCourse": "{course}を修了しました",
+    "graduatedYouKeep": "レベル、スター、語彙はそのまま残ります。このコースのチャットは引き続き読むことができます。",
+    "graduatedYouCanNow": "公開コースに参加したり、自分の設定を変更したりできるようになりました。",
+    "protectedInCourse": "このコース内",
+    "protectedOutsideCourse": "このコース外",
+    "protectedCourseChatsControl": "コースのチャットとセッション",
+    "protectedOtherCoursesControl": "ほかのコースへの参加",
+    "graduatedNextCanDo": "次の{canDo}へ進む",
+    "seatInviteOtherEmailTitle": "{email}以外のメールアドレスを使いますか？",
+    "seatInviteAppleApprovalNote": "Appleでメールアドレスを非公開にした場合、先生の承認が必要です。",
+    "seatInviteOtherEmailApprovalMessage": "コースには参加できますが、このアドレスは先生の承認が必要です。",
+    "seatInviteUseInvitedEmail": "{email}を使用",
+    "seatInviteContinueAnyway": "このまま続行",
+    "protectedRefusedMessagesOutside": "このコース外のメッセージはオフになっています。",
+    "protectedRefusedCallsOutside": "このコース外の通話はオフになっています。",
+    "protectedRefusedCoursesOutside": "他のコースへの参加はオフになっています。",
+    "protectedRefusedMessages": "メッセージはオフになっています。",
+    "protectedRefusedCalls": "通話はオフになっています。",
+    "protectedRefusedCourseChats": "コースチャットとセッションはオフになっています。",
+    "courseChatsTurnedOff": "コースチャットはオフになっています。オンに戻されるか、卒業するまでロックされます。",
+    "protectedRefusedTheirMessages": "このユーザーのメッセージはオフになっています。",
+    "protectedRefusedTheirCalls": "このユーザーの通話はオフになっています。",
+    "protectedRefusedTheirCourseChats": "このユーザーのコースチャットとセッションはオフになっています。",
+    "protectedRefusedTheirCourses": "このユーザーの他のコースへの参加はオフになっています。",
+    "callTranscriptReasonNotCarrier": "{name}さんの通話は、このデバイスではなく別のデバイスで録音されたため、このデバイスからはトランスクリプトが生成されませんでした。",
+    "callTranscriptReasonTapFailed": "{name}さんのデバイスが通話中に音声を録音できなかったため、発言は何も書き起こされませんでした。",
+    "callTranscriptReasonTapFailedPartial": "{name}さんのデバイスが通話の途中で音声の録音を停止したため、それ以降の発言が欠落しています。",
+    "callTranscriptReasonRecoveredPartial": "通話中に{name}さんのデバイスでアプリが閉じました。閉じられる前に保存されたものだけがここにあります。",
+    "playLevelTitle": "どうやってプレイしますか？",
+    "playLevelEasy": "簡単",
+    "playLevelMedium": "普通",
+    "playLevelHard": "難しい",
+    "activityCallFull": "このアクティビティはすでに満員のため、通話は拒否されました。",
+    "activityCallJoinFailed": "この通話のアクティビティを開けなかったため、通話は拒否されました。",
+    "activityCallIncoming": "アクティビティ: {title}",
+    "activityCallRecordingNotice": "この通話は書き起こされ、アクティビティに保存されます。教師を含むアクティビティの全員が、それを読んで聞くことができます。",
+    "activityCallSaving": "通話を保存して目標を確認しています",
+    "activityCallStillSaving": "通話はまだ保存中です。終了するまで待たずに終了できます。",
+    "activityCallPartner": "通話",
+    "activityCallAgain": "もう一度電話する",
+    "activityCallAFriend": "友達に電話する",
+    "activityCallImDone": "完了",
+    "activityCallPangeaBot": "Pangea Botに電話する",
+    "botCallSayHello": "開始するには「こんにちは」と言ってください",
+    "botCallShowCaptions": "キャプション",
+    "botCallHideCaptions": "キャプションを非表示",
+    "botCallRepeat": "もう一度言ってください",
+    "botCallRepeatTooltip": "Pangea Botが最後のセリフをもう一度、ゆっくりと繰り返します",
+    "botCallHint": "ヒント",
+    "botCallHintTooltip": "次に言える文を表示します",
+    "botCallHintHeading": "こう言えます",
+    "activityCallCoursemates": "クラスメート",
+    "callTimeLeft": "残り{time}",
+    "botCallDailyCap": "今日のボット通話3回分を使い切りました。明日もう一度試すか、友達に電話してください。",
+    "botCallNotThisActivity": "このアクティビティはボットではプレイできません。",
+    "botCallUnavailable": "現在、ボットは通話を受けられません。しばらくしてからもう一度お試しください。",
+    "activityCallNotScoredTitle": "あなたのスピーチは採点されません",
+    "activityCallNotScoredMessage": "通話での発言の採点にはProが必要です。引き続き通話してプレイすることはできます。",
+    "activityCallAnyway": "とにかく電話する",
+    "activityCallNotReachable": "まだ電話をかけることができません。相手がアプリを開いてからもう一度お試しください。",
+    "activityCallNoFriends": "まだ電話をかける連絡先がありません。まず誰かと会話を始めてください。",
+    "playLevelEasyDescription": "翻訳、文法、単語のヘルプ付きテキストおよび音声メッセージ。",
+    "playLevelMediumDescription": "単語のヘルプのみのテキストおよび音声メッセージ。",
+    "playLevelHardDescription": "リアルタイム音声通話。",
+    "tutorialSequenceTitlePlayLevels": "レベルの選択",
+    "tutorialPlayLevels": "難易度の高いレベルほど、より多くのXPを獲得できます。",
+    "proFeatureListening": "リスニング練習と発音ガイド",
+    "proFeatureSpeaking": "実践的なスピーキング練習",
+    "proFeatureVoiceCalls": "リアルタイムAI音声通話",
+    "proFeatureTranslationGrammar": "インタラクティブな翻訳と文法ヘルプ",
+    "leaveThisActivity": "このアクティビティを終了しますか？",
+    "subscriptionFreeUntilNoCard": "{date}まで無料。カード情報がないため、プランはそこで終了します。",
+    "subscriptionNoCardEndsOn": "カード情報がないため、プランは{date}に終了します。",
+    "subscriptionFullPriceFrom": "{date}から通常料金（{price}）",
+    "subscriptionFullPriceFromDate": "{date}から通常料金",
+    "addACard": "カードを追加",
+    "fullPriceStruck": "通常料金 {price}",
+    "goals": "目標",
+    "activityQuestions": "質問",
+    "goalXpEach": "+{xp} XP",
+    "jumpToActivityMedia": "写真または動画に移動",
+    "allGoalsCompletedHint": "すべての目標を達成しました。チャットが終了したらここをクリックしてください。",
+    "allGoalsCompletedHintTouch": "すべての目標を達成しました。チャットが終了したらここをタップしてください。",
+    "allQuestionsAnsweredHint": "すべての質問に回答しました。チャットが終了したらここをクリックしてください。",
+    "allQuestionsAnsweredHintTouch": "すべての質問に回答しました。チャットが終了したらここをタップしてください。",
+    "protectedRefusedMediaOutside": "このコース外の画像と動画はオフになっています。",
+    "protectedRefusedMedia": "画像と動画はオフになっています。",
+    "coursePlanNotChanged": "コースプランは変更されませんでした。接続を確認して、もう一度お試しください。",
+    "courseCanDoListNotSaved": "コースは作成されましたが、{canDo}リストは保存されませんでした。接続を確認して、もう一度お試しください。",
+    "coursePlanSavedCanDoListNotSaved": "コースプランは保存されましたが、{canDo}リストは保存されませんでした。接続を確認して、もう一度お試しください。",
+    "protectedRefusedSetBy": "{refusal} {teacher}によって設定されました。",
+    "whoCanJoin": "誰が参加できますか？",
+    "approvalRequired": "承認が必要",
+    "courseAccessCodeNote": "選択内容にかかわらず、コースコードまたは招待状を持つ生徒はすぐに参加できます。",
+    "requireAnalyticsAccessSummary": "生徒が参加すると、学習の進捗状況があなたと共有されます。",
+    "courseAccessProtected": "保護",
+    "courseKindPublicDesc": "学習者のグローバルコミュニティ向け。\nコース検索に表示されます。誰でも参加できます。",
+    "courseKindApprovalRequiredDesc": "入学制限のあるオンラインスクール向け。\nコース検索に表示されます。参加者を承認します。",
+    "courseKindPrivateDesc": "オープン登録のない教育機関向け。\nコース検索には表示されません。参加者を管理します。",
+    "courseKindProtectedDesc": "未成年者がいる教育機関向け。\nコース検索には表示されません。参加者を管理します。生徒のアカウントはこのコースによって管理されます。",
+    "courseKindProtectedHow": "保護されたコースは、認証された教育者のみが教育者ダッシュボードから作成できます。",
+    "courseKindProtectedLocked": "このコースは保護されています。コースの種類は教育者ダッシュボードからのみ変更できます。",
+    "signedInAs": "{account}としてサインイン",
+    "notYou": "あなたではありませんか？",
+    "userRole": "役割",
+    "showEmojis": "絵文字を表示",
+    "showTranscriptions": "文字起こしを表示",
+    "readAloudMicUnavailableTitle": "マイクが利用できません",
+    "readAloudMicUnavailableBody": "スピーキング練習にはマイクが必要です。今回のセッションでは、音読する単語が意味の練習に置き換わります。",
+    "practiceSkillPausedToday": "今日はこれらの単語をこの方法で練習しました。明日もう一度試してください。",
+    "practiceSkillNeedsConnection": "インターネット接続が必要です。",
+    "practiceSkillMeaningOnly": "この練習は意味のみを対象としています。",
+    "playLevelEasyTileLine": "完全なヘルプ",
+    "playLevelMediumTileLine": "単語のヘルプ",
+    "playLevelHardTileLine": "音声通話",
+    "moderationRefusedName": "自動フィルターでこの名前は許可されません。別の名前を選択してください。これが間違いだと思われる場合は、先生に伝えてください。",
+    "moderationRefusedUsername": "自動フィルターでこのユーザー名は許可されません。別のユーザー名を選択してください。これが間違いだと思われる場合は、先生に伝えてください。",
+    "accountPausedSendRetry": "送信できませんでした。しばらくしてからもう一度お試しください。",
+    "translationOffInMedium": "{level}では翻訳機能はオフです。",
+    "writingHelpOffInMedium": "{level}では作文ヘルプはオフです。",
+    "freeProCodeOffer": "{months, plural, =1{このコードで1ヶ月間Proを無料で利用できます。} other{このコードで{months}ヶ月間Proを無料で利用できます。}}",
+    "claimFreePro": "Proを無料で利用する",
+    "claimFreeProOnWeb": "ウェブで利用する",
+    "freeProClaimed": "{date}までProをご利用いただけます。",
+    "alreadyHaveProUntil": "{date}までProをご利用中です。このコードはまだ未使用なので、他の方に譲ることができます。",
+    "alreadyHavePro": "Proをご利用中です。このコードはまだ未使用なので、他の方に譲ることができます。",
+    "practiceGrammarName": "文法名",
+    "practiceCorrectionReview": "添削レビュー",
+    "practiceGrammarTypeNothingNow": "現在、この方法で練習できるものはありません。チャットを続けるか、明日もう一度お試しください。",
+    "grammarPractice": "文法練習",
+    "vocabPractice": "語彙練習",
+    "courseInviteEmailHint": "コースであなたを見つけられるように、{email}を使用してください。",
+    "courseInviteOtherEmailMessage": "それでもコースに参加できます。",
+    "accountPausedByCourse": "{course}によりアカウントが一時停止されました。詳細については、コースの管理者に問い合わせてください。",
+    "accountPausedByYourCourse": "コースによりアカウントが一時停止されました。詳細については、コースの管理者に問い合わせてください。",
+    "accountPausedByPangea": "Pangeaによりアカウントが一時停止されました。詳細については、Pangeaサポートに問い合わせてください。"
 }

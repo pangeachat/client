@@ -20,6 +20,7 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_response_
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_vocab_matcher.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -59,6 +60,9 @@ class ActivityChatController {
   final ValueNotifier<ActivityRoleModel?> highlightedRole = ValueNotifier(null);
   final ValueNotifier<bool> showInstructions = ValueNotifier(false);
   final ValueNotifier<bool> showActivityDropdown = ValueNotifier(false);
+
+  /// Whether the goal band shows a long current goal in full.
+  final ValueNotifier<bool> goalTextExpanded = ValueNotifier(false);
   final ValueNotifier<bool> confettiNotifier = ValueNotifier(false);
   final ActivityMediaVisibility mediaVisibility = ActivityMediaVisibility();
 
@@ -101,6 +105,7 @@ class ActivityChatController {
     highlightedRole.dispose();
     showInstructions.dispose();
     showActivityDropdown.dispose();
+    goalTextExpanded.dispose();
     confettiNotifier.dispose();
     mediaVisibility.dispose();
     _summaryLoadingTimer?.cancel();
@@ -222,7 +227,13 @@ class ActivityChatController {
   /// leaves it as written.
   ActivitySummaryView _withTranslations(ActivitySummaryView view) {
     final viewerL1 = MatrixState.pangeaController.userController.userL1Code;
-    if (viewerL1 == null) return view;
+    // An unknown first language ("unk" or empty) has nothing to translate
+    // into: the request fails every time and the card shows as written anyway.
+    if (viewerL1 == null ||
+        viewerL1.isEmpty ||
+        viewerL1 == LanguageKeys.unknownLanguage) {
+      return view;
+    }
 
     final cards = [
       for (final card in view.cards)
@@ -538,7 +549,6 @@ class ActivityChatController {
     // regenerates, unmounting [context], so capture what the result needs now.
     final messenger = ScaffoldMessenger.of(context);
     final l10n = L10n.of(context);
-    final spinnerColor = Theme.of(context).colorScheme.onInverseSurface;
 
     // Regeneration takes a while, so say it has started. Clearing the current
     // snackbar first keeps this one at the front of the queue, which closing
@@ -551,10 +561,7 @@ class ActivityChatController {
           children: [
             SizedBox.square(
               dimension: 16.0,
-              child: CircularProgressIndicator(
-                strokeWidth: 2.0,
-                color: spinnerColor,
-              ),
+              child: CircularProgressIndicator(strokeWidth: 2.0),
             ),
             Expanded(child: Text(l10n.summaryFeedbackProcessing)),
           ],
@@ -597,6 +604,9 @@ class ActivityChatController {
       await room.leave();
       await ActivitySessionPreviewRepo.remove(room.id);
     } catch (e, s) {
+      // silent-ok: signing out closes the session, and a signed-out account
+      // can't leave it. The next sign-in does.
+      if (!room.client.isLogged()) return;
       ErrorHandler.logError(
         e: "Failed to leave previewed activty session",
         s: s,

@@ -24,6 +24,7 @@ import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/panel_types_enum.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/courses_list_client_extension.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
@@ -337,6 +338,9 @@ class WorldMapController extends State<WorldMap>
         _beginL1Warmup();
       }
       _refetchOnDisplayLanguageChange();
+      // A teacher's first language ends the language question over the app,
+      // which the tutorials wait for (TutorialProgressSource.isEnabled).
+      _scheduleOrientationCheck();
     });
 
     // The "app in target language" toggle arrives as a settings update (the
@@ -829,22 +833,29 @@ class WorldMapController extends State<WorldMap>
     final mapContext = MapContextController.notifier.value;
     switch (mapContext) {
       case CourseMapContext():
-        _ensureScopedCourseOutline(mapContext.coursePlanId);
+        // The course's own list scopes this view's markers and ranking: a
+        // joined course's copy (content-studio), else its per-Mission activity
+        // pins (client#7748); a previewed course's from its room preview
+        // (client#9848); a plan picked in "Start my own" has neither and
+        // shows the plan's selections.
+        final courseRoom = this.courseRoom;
+        final rules =
+            courseRoom?.courseListRules ??
+            (mapContext is CoursePreviewMapContext
+                ? mapContext.listRules
+                : CourseListRules.none);
+        _ensureScopedCourseOutline(mapContext, rules, courseRoom?.id);
         try {
-          // The joined course's own list scopes this view's markers: its copy
-          // (content-studio), else its per-Mission activity pins (client#7748);
-          // not joined → no rules → unrestricted.
-          final courseRoom = this.courseRoom;
-          await _pinsManager.loadCourseScopedPins(
+          final loaded = await _pinsManager.loadCourseScopedPins(
             mapContext.coursePlanId,
-            rules: courseRoom?.courseListRules ?? CourseListRules.none,
+            rules: rules,
             // Joined-member reads may include the quest owner's private
             // activities (membership-verified server-side); not joined →
             // null → public rows only.
             courseRoomId: courseRoom?.id,
           );
 
-          if (!mounted) return;
+          if (!mounted || !loaded) return;
           // Same as the world load: a fresh set decides whether the chosen
           // level has content, so re-resolve before the pins render.
           setState(_resolveCefrFallback);
@@ -875,8 +886,16 @@ class WorldMapController extends State<WorldMap>
   /// ranks toward that course's next Mission even before the learner joins it
   /// (Will's decision). Skipped when the course is already a joined course (its
   /// outline is in the objective cache) or already resolved for this scope.
-  Future<void> _ensureScopedCourseOutline(String coursePlanId) async {
-    await _pinsManager.ensureScopedCourseOutline(coursePlanId);
+  Future<void> _ensureScopedCourseOutline(
+    CourseMapContext scope,
+    CourseListRules rules,
+    String? courseRoomId,
+  ) async {
+    await _pinsManager.ensureScopedCourseOutline(
+      scope,
+      rules: rules,
+      courseRoomId: courseRoomId,
+    );
     if (mounted) setState(() {});
   }
 
@@ -1590,6 +1609,15 @@ class WorldMapController extends State<WorldMap>
     await Future.delayed(TutorialConstants.stepSettleDelay);
   }
 
+  /// Where the tour's Courses step goes: the Courses list, or, while it is
+  /// hidden for a managed student, the course the step points at.
+  String _tourCoursesStepUri() {
+    final course = _client?.coursesTourCourse(L10n.of(context));
+    return course == null
+        ? WorkspaceNav.openAddCourse(_uri)
+        : WorkspaceNav.openCourseSection(_uri, course.id, keepRoom: false);
+  }
+
   /// Each step opens the panel it is describing exactly as the learner would —
   /// through the workspace URL, never by reaching into panel state, because the
   /// URL is the single source of truth for which panels are open
@@ -1630,7 +1658,11 @@ class WorldMapController extends State<WorldMap>
           ),
           TutorialStepData.single(
             targetKey: TutorialTargetIds.navCourses,
-            onTap: () => _goAndSettle(WorkspaceNav.openAddCourse(_uri)),
+            onTap: () => _goAndSettle(_tourCoursesStepUri()),
+            // A managed student with the list hidden and no course has
+            // nothing here to point at, and the copy offers what they cannot
+            // do (managed-accounts.instructions.md).
+            skip: () => _client?.skipsCoursesTourStep == true,
             canShowNextStep: () => parseOpenPanels(
               _uri,
             ).left.any((token) => token.type.isCourseRelated),

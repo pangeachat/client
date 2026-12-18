@@ -86,8 +86,11 @@ class ActivityParticipantList extends StatelessWidget {
                   // activity_v2_mapper). Guard the layout math so it degrades to
                   // an empty grid instead of crashing the whole canvas: with no
                   // roles, rows == 0 and `length / rows` is 0/0 == NaN, and
-                  // NaN.ceil() throws "Unsupported operation: NaN".
-                  final rows = availableRoles.isEmpty
+                  // NaN.ceil() throws "Unsupported operation: NaN". A window a
+                  // few pixels wide leaves no width, and dividing by it gives
+                  // Infinity, which throws the same way.
+                  final rows =
+                      availableRoles.isEmpty || constraints.maxWidth == 0
                       ? 0
                       : (availableRoles.length /
                                 (constraints.maxWidth / minItemWidth))

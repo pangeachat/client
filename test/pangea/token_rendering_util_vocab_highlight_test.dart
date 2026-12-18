@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/routes/chat/events/tokens/highlight_style.dart';
 import 'package:fluffychat/routes/chat/events/tokens/token_rendering_util.dart';
 
 /// Coverage for the shared target-vocab gold wrapping used by BOTH the
@@ -29,80 +30,47 @@ void main() {
       expect(identical(result, child), isTrue);
     });
 
-    testWidgets('wraps the child in the gold highlight when highlight is true', (
-      tester,
-    ) async {
-      final result = TokenRenderingUtil.vocabHighlight(
-        highlight: true,
-        child: const Text('hola'),
-      );
-
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(body: Center(child: result)),
-        ),
-      );
-
-      // The spoken word is still shown...
-      expect(find.text('hola'), findsOneWidget);
-
-      // ...inside a DecoratedBox tinted with the gold vocab colour, matching
-      // the typed-message highlight in html_message.dart.
-      final decoratedBox = tester.widget<DecoratedBox>(
-        find.ancestor(
-          of: find.text('hola'),
-          matching: find.byType(DecoratedBox),
-        ),
-      );
-      final decoration = decoratedBox.decoration as BoxDecoration;
-      expect(
-        decoration.color,
-        Theme.of(
-          tester.element(find.text('hola')),
-        ).pangea.goldFixedDim.withAlpha(50),
-      );
-      // Pin the gold caller's full geometry so the shared-helper extraction is
-      // provably pixel-identical for the real existing caller, not just color.
-      expect(decoration.borderRadius, BorderRadius.circular(12));
-      final padding = tester.widget<Padding>(
-        find
-            .ancestor(of: find.text('hola'), matching: find.byType(Padding))
-            .first,
-      );
-      expect(padding.padding, const EdgeInsets.symmetric(horizontal: 4));
-    });
-
     testWidgets(
-      'de-hardcoded + pixel-identical box: color, 12px radius, 4px h-padding',
+      'wraps the child in the gold highlight when highlight is true',
       (tester) async {
         final result = TokenRenderingUtil.vocabHighlight(
           highlight: true,
-          color: PangeaColors.warningKey,
           child: const Text('hola'),
         );
+
         await tester.pumpWidget(
           MaterialApp(
             home: Scaffold(body: Center(child: result)),
           ),
         );
-        final box = tester.widget<DecoratedBox>(
-          find.ancestor(
-            of: find.text('hola'),
-            matching: find.byType(DecoratedBox),
-          ),
+
+        // The spoken word is still shown...
+        expect(find.text('hola'), findsOneWidget);
+
+        // ...inside a box in the gold vocab colour, matching the typed-message
+        // highlight in html_message.dart. The box's own drawing is
+        // highlight_style_test.dart's.
+        expect(
+          tester.widget<HighlightBox>(find.byType(HighlightBox)).color,
+          Theme.of(tester.element(find.text('hola'))).pangea.goldFixedDim,
         );
-        final decoration = box.decoration as BoxDecoration;
-        // Full geometry parity with the pre-extraction vocabHighlight
-        // (token_rendering_util.dart:65-72): tint alpha 50, radius 12, pad 4.
-        expect(decoration.color, PangeaColors.warningKey.withAlpha(50));
-        expect(decoration.borderRadius, BorderRadius.circular(12));
-        final padding = tester.widget<Padding>(
-          find
-              .ancestor(of: find.text('hola'), matching: find.byType(Padding))
-              .first,
-        );
-        expect(padding.padding, const EdgeInsets.symmetric(horizontal: 4));
       },
     );
+
+    testWidgets('a caller can pass its own colour', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: TokenRenderingUtil.vocabHighlight(
+            highlight: true,
+            color: PangeaColors.warningKey,
+            child: const Text('hola'),
+          ),
+        ),
+      );
+      expect(
+        tester.widget<HighlightBox>(find.byType(HighlightBox)).color,
+        PangeaColors.warningKey,
+      );
+    });
   });
 }

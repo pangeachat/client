@@ -85,21 +85,8 @@ void main() {
   });
 
   group('the landing screen', () {
-    // The test font draws every glyph a full em wide, so the landing's
-    // button labels overflow at their real size; halve the text to fit.
     Future<void> pumpLanding(WidgetTester tester) async {
-      await tester.pumpWidget(
-        app(
-          Builder(
-            builder: (context) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: const TextScaler.linear(0.5)),
-              child: const LoginOrSignupView(),
-            ),
-          ),
-        ),
-      );
+      await tester.pumpWidget(app(const LoginOrSignupView()));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
     }
 

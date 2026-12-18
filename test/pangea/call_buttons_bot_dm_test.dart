@@ -12,7 +12,10 @@ import 'package:http/testing.dart';
 import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
+import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/routes/chat/calls/call_service.dart';
 import 'package:fluffychat/routes/chat/calls/chat_call_buttons.dart';
 import 'package:fluffychat/routes/chat/calls/rtc_focus.dart';
@@ -681,5 +684,237 @@ void main() {
             'one written any other way is past what this scan can see',
       );
     }
+  });
+
+  group('a managed student (Protected course controls)', () {
+    const courseId = '!protected:fakeServer.notExisting';
+
+    ProtectedCourseStatus managedBy({
+      required bool inCourse,
+      required bool outside,
+    }) => ProtectedCourseStatus.fromJson({
+      'courses': [
+        {
+          'room_id': courseId,
+          'admin': false,
+          'management': {
+            'in_course': {
+              'calls': inCourse,
+              'dms': true,
+              'other_courses': true,
+            },
+            'outside': {'calls': outside, 'dms': true, 'other_courses': true},
+          },
+        },
+      ],
+    });
+
+    tearDown(ProtectedCourseStatusStore.instance.clear);
+
+    /// The managing course, which a student is in: its members as this client
+    /// has loaded them.
+    /// [complete]: the client has every member, so someone absent is known
+    /// not to be one.
+    Room addCourse({
+      List<String> members = const [],
+      bool complete = false,
+      String creator = '@teacher:fakeServer.notExisting',
+      Map<String, Object?> create = const {},
+    }) {
+      final joined = [client.userID!, ...members];
+      final course = Room(
+        id: courseId,
+        client: client,
+        membership: Membership.join,
+        summary: RoomSummary.fromJson({
+          'm.joined_member_count': complete ? joined.length : 30,
+          'm.invited_member_count': 0,
+        }),
+      );
+      for (final member in joined) {
+        course.setState(memberEvent(course, member, 'join'));
+      }
+      course.setState(
+        Event(
+          type: EventTypes.RoomCreate,
+          content: {'type': 'm.space', ...create},
+          stateKey: '',
+          senderId: creator,
+          eventId: '\$create',
+          originServerTs: DateTime.now(),
+          room: course,
+        ),
+      );
+      client.rooms.add(course);
+      return course;
+    }
+
+    testWidgets('a course creator can always be called', (tester) async {
+      // An additional creator in a room version whose name the SDK does not
+      // read as 12+ (the server gives creators power there): the power
+      // levels list nobody, so only the creator rule makes them admin.
+      final course = addCourse(
+        members: [friendId],
+        complete: true,
+        create: {
+          'room_version': 'org.matrix.hydra.11',
+          'additional_creators': [friendId],
+        },
+      );
+      course.setState(
+        Event(
+          type: EventTypes.RoomPowerLevels,
+          content: {'users': <String, int>{}},
+          stateKey: '',
+          senderId: friendId,
+          eventId: '\$power',
+          originServerTs: DateTime.now(),
+          room: course,
+        ),
+      );
+      expect(course.getPowerLevelByUserId(friendId), lessThan(100));
+      ProtectedCourseStatusStore.instance.debugSet(
+        client.userID!,
+        managedBy(inCourse: false, outside: false),
+      );
+      await pumpButtons(tester, buildRoom(directChatWith: friendId));
+      expect(callButton, findsOneWidget);
+    });
+
+    testWidgets('outside calls off, someone known not in the course: hidden', (
+      tester,
+    ) async {
+      final course = addCourse(complete: true);
+      expect(course.participantListComplete, isTrue);
+      ProtectedCourseStatusStore.instance.debugSet(
+        client.userID!,
+        managedBy(inCourse: true, outside: false),
+      );
+      await pumpButtons(tester, buildRoom(directChatWith: friendId));
+      expect(callButton, findsNothing);
+    });
+
+    testWidgets('outside calls off, but a classmate: the button stays', (
+      tester,
+    ) async {
+      addCourse(members: [friendId], complete: true);
+      ProtectedCourseStatusStore.instance.debugSet(
+        client.userID!,
+        managedBy(inCourse: true, outside: false),
+      );
+      await pumpButtons(tester, buildRoom(directChatWith: friendId));
+      expect(callButton, findsOneWidget);
+    });
+
+    testWidgets('support can always be called', (tester) async {
+      addCourse(complete: true);
+      ProtectedCourseStatusStore.instance.debugSet(
+        client.userID!,
+        managedBy(inCourse: false, outside: false),
+      );
+      await pumpButtons(
+        tester,
+        buildRoom(directChatWith: Environment.supportUserId),
+      );
+      expect(callButton, findsOneWidget);
+    });
+
+    testWidgets('a course this client has not loaded: the button stays', (
+      tester,
+    ) async {
+      // Whether the other person admins it cannot be told, and an admin can
+      // always be called.
+      ProtectedCourseStatusStore.instance.debugSet(
+        client.userID!,
+        managedBy(inCourse: false, outside: false),
+      );
+      await pumpButtons(tester, buildRoom(directChatWith: friendId));
+      expect(callButton, findsOneWidget);
+    });
+
+    testWidgets('calls off everywhere: no call button', (tester) async {
+      addCourse();
+      ProtectedCourseStatusStore.instance.debugSet(
+        client.userID!,
+        managedBy(inCourse: false, outside: false),
+      );
+      await pumpButtons(tester, buildRoom(directChatWith: friendId));
+      expect(callButton, findsNothing);
+    });
+
+    testWidgets('calls allowed: the button stays', (tester) async {
+      addCourse(complete: true);
+      ProtectedCourseStatusStore.instance.debugSet(
+        client.userID!,
+        managedBy(inCourse: true, outside: true),
+      );
+      await pumpButtons(tester, buildRoom(directChatWith: friendId));
+      expect(callButton, findsOneWidget);
+    });
+
+    testWidgets('only course calls off, classmate unknown: the button stays', (
+      tester,
+    ) async {
+      // Loaded, but not every member: whether the friend is in it is unknown.
+      addCourse();
+      ProtectedCourseStatusStore.instance.debugSet(
+        client.userID!,
+        managedBy(inCourse: false, outside: true),
+      );
+      await pumpButtons(tester, buildRoom(directChatWith: friendId));
+      expect(callButton, findsOneWidget);
+    });
+
+    testWidgets('course calls off and a classmate: no call button', (
+      tester,
+    ) async {
+      addCourse(members: [friendId]);
+      ProtectedCourseStatusStore.instance.debugSet(
+        client.userID!,
+        managedBy(inCourse: false, outside: true),
+      );
+      await pumpButtons(tester, buildRoom(directChatWith: friendId));
+      expect(callButton, findsNothing);
+    });
+
+    testWidgets('a course admin can always be called', (tester) async {
+      final course = addCourse(members: [friendId]);
+      course.setState(
+        Event(
+          type: EventTypes.RoomPowerLevels,
+          content: {
+            'users': {friendId: 100},
+          },
+          stateKey: '',
+          senderId: friendId,
+          eventId: '\$power',
+          originServerTs: DateTime.now(),
+          room: course,
+        ),
+      );
+      ProtectedCourseStatusStore.instance.debugSet(
+        client.userID!,
+        managedBy(inCourse: false, outside: false),
+      );
+      await pumpButtons(tester, buildRoom(directChatWith: friendId));
+      expect(callButton, findsOneWidget);
+    });
+
+    testWidgets('the button follows a change to the controls', (tester) async {
+      addCourse();
+      ProtectedCourseStatusStore.instance.debugSet(
+        client.userID!,
+        managedBy(inCourse: true, outside: true),
+      );
+      await pumpButtons(tester, buildRoom(directChatWith: friendId));
+      expect(callButton, findsOneWidget);
+
+      ProtectedCourseStatusStore.instance.debugSet(
+        client.userID!,
+        managedBy(inCourse: false, outside: false),
+      );
+      await tester.pumpAndSettle();
+      expect(callButton, findsNothing);
+    });
   });
 }

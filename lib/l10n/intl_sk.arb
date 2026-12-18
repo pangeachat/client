@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-02 11:48:56.457270",
+    "@@last_modified": "2026-12-18 13:28:56.843834",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -1590,7 +1590,6 @@
     "unreadChatsInApp": "{appname}: {unread} neprečítaných chatov",
     "noDatabaseEncryption": "Šifrovanie databázy nie je na tejto platforme podporované",
     "thereAreCountUsersBlocked": "Práve je zablokovaných {count} používateľov.",
-    "restricted": "Obmedzené",
     "knockRestricted": "Klopnutie obmedzené",
     "goToSpace": "Prejsť do priestoru: {space}",
     "markAsUnread": "Označiť ako neprečítané",
@@ -1713,8 +1712,6 @@
     "holdForInfo": "Kliknite a podržte pre informácie o slove.",
     "gaTooltip": "L2 použitie s gramatickou asistenciou",
     "taTooltip": "L2 použitie s prekladateľskou asistenciou",
-    "interactiveTranslatorSliderHeader": "Interaktívny prekladač",
-    "interactiveGrammarSliderHeader": "Interaktívny kontrolór gramatiky",
     "waTooltip": "L2 použitie bez asistencie",
     "interactiveTranslator": "Pomocník pre preklad",
     "noIdenticalLanguages": "Vyberte, prosím, odlišné základné a cieľové jazyky",
@@ -1770,17 +1767,11 @@
     "paymentHistory": "História platieb",
     "emptyChatDownloadWarning": "Nie je možné stiahnuť prázdny chat",
     "update": "Aktualizovať",
-    "toggleImmersionMode": "Režim ponorenia",
-    "toggleImmersionModeDesc": "Keď je aktivovaný, všetky správy sa zobrazujú v cieľovom jazyku. Táto možnosť je najviac užitočná pri jazykových výmenách.",
-    "itToggleDescription": "Tento nástroj na učenie sa jazykov identifikuje slová vo vašom základnom jazyku a pomáha vám ich preložiť do cieľového jazyka. Hoci je to zriedkavé, AI môže urobiť prekladové chyby.",
-    "igcToggleDescription": "Tento nástroj na učenie sa jazykov identifikuje bežné pravopisné, gramatické a interpunkčné chyby vo vašej správe a navrhne opravy. Hoci je to zriedkavé, AI môže urobiť chyby v korekciách.",
     "originalMessage": "Pôvodná správa",
     "sentMessage": "Odoslaná správa",
     "useType": "Použiť typ",
     "notAvailable": "Nedostupné",
     "taAndGaTooltip": "Použitie L2 s pomocou prekladu a gramatickej pomoci",
-    "definitionsToolName": "Definície slov",
-    "definitionsToolDescription": "Keď je aktivované, slová podčiarknuté modrou farbou je možné kliknúť pre definície. Kliknite na správy pre prístup k definíciám.",
     "welcomeBack": "Vitajte späť! Ak ste boli súčasťou pilotného projektu 2023-2024, kontaktujte nás pre vašu špeciálnu pilotnú predplatnú službu. Ak ste učiteľ, ktorý zakúpil (alebo vaša inštitúcia zakúpila) licencie pre vašu triedu, kontaktujte nás pre vašu učiteľskú predplatnú službu.",
     "promotionalSubscriptionDesc": "Momentálne máte doživotnú propagačnú predplatnú službu. Kontaktujte support@pangea.chat pre pomoc s zmenou predplatného.",
     "originalSubscriptionPlatform": "Predplatné zakúpené cez {purchasePlatform}",
@@ -2249,17 +2240,8 @@
     "introductions": "Úvodné predstavenia",
     "announcements": "Oznámenia",
     "activities": "Aktivity",
-    "access": "Prístup",
-    "howSpaceCanBeFound": "Ako možno tento kurz nájsť",
     "private": "Súkromný",
-    "cannotBeFoundInSearch": "Nemožno nájsť vo vyhľadávaní",
     "public": "Verejný",
-    "visibleToCommunity": "Viditeľný pre širšiu komunitu Pangea Chat prostredníctvom \"Nájsť kurz\"",
-    "howSpaceCanBeJoined": "Ako sa možno pripojiť k tomuto kurzu",
-    "canBeFoundVia": "Môže byť nájdený cez:",
-    "canBeFoundViaInvitation": "• pozvánka",
-    "canBeFoundViaCodeOrLink": "• kód alebo odkaz",
-    "canBeFoundViaKnock": "• žiadosť o pripojenie a schválenie správcu",
     "sendActivities": "Odoslať aktivity",
     "directMessage": "Priama správa",
     "newDirectMessage": "Nová priama správa",
@@ -2311,7 +2293,6 @@
     "inviteDesc": "Podľa používateľského mena, kódu alebo odkazu",
     "editCourseDesc": "Tu môžete upraviť názov kurzu, popis atď.",
     "permissionsDesc": "Nastavte oprávnenia, ako kto môže pozvať používateľov, posielať správy, vytvárať chaty atď.",
-    "accessDesc": "Môžete spraviť svoj kurz otvorený svetu! Alebo, urobiť svoj kurz súkromným a zabezpečeným.",
     "deleteDesc": "Iba správcovia môžu vymazať kurz. Ide o deštruktívnu akciu, ktorá odstráni všetkých používateľov a vymaže všetky vybrané chaty v kurze. Postupujte opatrne.",
     "whatNow": "Čo teraz?",
     "chooseNextActivity": "Vyberte svoju ďalšiu aktivitu!",
@@ -3768,10 +3749,6 @@
         "type": "String",
         "count": {}
     },
-    "@restricted": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@knockRestricted": {
         "type": "String",
         "placeholders": {}
@@ -4307,14 +4284,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@waTooltip": {
         "type": "String",
         "placeholders": {}
@@ -4539,22 +4508,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -4572,14 +4525,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -6522,47 +6467,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6798,10 +6707,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8584,11 +8489,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Predvolene sú kurzy verejne vyhľadateľné a vyžadujú schválenie administrátora na pripojenie. Tieto nastavenia môžete kedykoľvek upraviť.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Aký jazyk sa učíte?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -9463,11 +9363,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Povoliť ostatným vyhľadávať váš kurz",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Nikdy nepremeškajte chat!",
     "enableNotificationsDesc": "Povoľte notifikácie pre Pangea Chat a zostaňte v kontakte so svojimi jazykovými kamarátmi!",
     "enableNotifications": "Povoľte notifikácie",
@@ -9560,7 +9455,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Vyberte slová, aby ste sa o nich dozvedeli viac",
     "requireAnalyticsAccessTitle": "Vyžaduje sa prístup k analytike na pripojenie",
-    "requireAnalyticsAccessDesc": "Účastníci musia poskytnúť prístup k svojim analytickým údajom o učení, aby sa mohli pripojiť k tomuto kurzu",
     "analyticsAccessNoticeTitle": "Vyžaduje sa prístup k analytike",
     "analyticsAccessNoticeDesc": "Pripojením sa k tomuto kurzu súhlasíte s poskytnutím prístupu administrátorom k vašim analytickým údajom o učení.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9568,10 +9462,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9804,28 +9694,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Nástroje na výslovnosť",
-    "audioTranscription": "AI prepis zvuku",
-    "visualLearnerSupport": "Podpora vizuálnych žiakov",
-    "instantWritingTranslation": "Okamžitý preklad písania",
     "personalizedPracticeExercises": "Personalizované cvičenia",
     "vocabularyFlashcards": "Slovné kartičky",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -10426,8 +10296,8 @@
     "rateActivityThanks": "Ďakujeme za vašu spätnú väzbu!",
     "activityRatingMeterLabel": "{percent}% pozitívnych ({count, plural, =1{1 hodnotenie} other{{count} hodnotení}})",
     "newActivityBadge": "NOVÉ",
-    "exitVocabPracticeSession": "Váš aktuálny pokrok v precvičovaní slovnej zásoby sa neuloží.",
-    "exitGrammarPracticeSession": "Váš aktuálny pokrok v precvičovaní gramatiky sa neuloží.",
+    "exitVocabPracticeSession": "Týmto sa ukončí vaše aktuálne precvičovanie slovnej zásoby. Získané XP vám zostanú, ale prídete o bonus za dokončenie.",
+    "exitGrammarPracticeSession": "Týmto sa ukončí vaše aktuálne precvičovanie gramatiky. Získané XP vám zostanú, ale prídete o bonus za dokončenie.",
     "activityFilterButtonsLabel": "Tlačidlá filtra úrovne, hráčov a stavu",
     "mapFilterAllLevels": "Všetky úrovne",
     "mapFilterAllPlayers": "Všetci hráči",
@@ -10870,14 +10740,11 @@
     "readAloudHeardAll": "Všetky slová vypočuté!",
     "readAloudNotHeard": "{count, plural, =1{1 slovo nebolo vypočuté} other{{count} slov nebolo vypočutých}}",
     "readAloudTriesLeft": "{count, plural, =1{Zostáva 1 pokus} other{Zostávajú {count} pokusy}}",
-    "readAloudHeardTranscript": "Vypočuté: {transcript}",
     "readAloudTranscribeFailed": "Nepodarilo sa prepísať vašu nahrávku. Skontrolujte pripojenie a skúste to znova.",
-    "readAloudMicUnavailable": "Mikrofón nie je k dispozícii, takže toto slovo je namiesto toho cvičením na význam.",
     "readAloudExample": "Príklad",
     "readAloudStartOver": "Začať odznova",
     "readAloudStarting": "Pripravujem mikrofón…",
     "readAloudListening": "Počúvam…",
-    "readAloudTake": "Zobrať {number}",
     "videoWontPlayHere": "Toto video sa tu neprehrá.",
     "watchOnYoutube": "Pozrieť na YouTube",
     "practiceStartWordCount": "{count, plural, =1{slovo na precvičenie} other{slov na precvičenie}}",
@@ -10886,6 +10753,7 @@
     "analyticsSharedOnJoin": "Vaši učitelia v kurze {course} teraz vidia váš pokrok v učení.",
     "sharedAnalyticsTitle": "Zdieľaný pokrok v učení",
     "sharedAnalyticsDesc": "Učitelia v týchto kurzoch vidia váš pokrok v učení. Opustite kurz, ak chcete prestať zdieľať.",
+    "sharedAnalyticsDescNoLeave": "Učitelia v týchto kurzoch vidia váš pokrok v učení.",
     "sharedAnalyticsNone": "Nezdieľate svoj pokrok v učení so žiadnym kurzom.",
     "sharedAnalyticsOthersTitle": "Ostatní, ktorí vidia váš pokrok",
     "removeAnalyticsAccess": "Odstrániť prístup",
@@ -10947,8 +10815,151 @@
     "endActivityGoalsLeftTitle": "Ukončiť aktivitu?",
     "endActivityGoalsLeftMessage": "Niektoré z vašich cieľov nie sú označené ako dokončené.",
     "endActivityFinishedAllGoals": "Dokončil(a) som všetky svoje ciele",
-    "endActivityJustEnd": "Len to ukončiť",
+    "endActivityJustEnd": "Ukončiť aj tak",
     "endActivityClaimFailed": "Nepodarilo sa nám odoslať informáciu, že ste dokončili svoje ciele.",
     "emptyCoursePlan": "Tento kurz zatiaľ nemá žiadne aktivity",
-    "practiceChooseAType": "Vyberte typ cvičenia, ktorým chcete začať"
+    "practiceChooseAType": "Vyberte typ cvičenia, ktorým chcete začať",
+    "protectedUnavailable": "Toto momentálne nie je k dispozícii, skúste to neskôr.",
+    "protectedAskedToManage": "Váš učiteľ požiadal o správu vášho účtu v kurze {course}",
+    "protectedDeclineLeaves": "Ak odmietnete, opustíte kurz {course}.",
+    "managedByCourse": "Spravuje kurz {course}",
+    "graduatedTitle": "Absolvované",
+    "sessionFinished": "Príliš neskoro! Táto aktivita sa skončila.",
+    "scanQrCodeCameraDenied": "Pangea Chat nemôže používať váš fotoaparát. Zadajte kód namiesto toho, alebo povoľte prístup k fotoaparátu v nastaveniach telefónu.",
+    "graduatedFromCourse": "Absolvovali ste kurz {course}",
+    "graduatedYouKeep": "Ponechávate si svoju úroveň, hviezdy a slovnú zásobu. Konverzácie tohto kurzu si môžete naďalej čítať.",
+    "graduatedYouCanNow": "Teraz sa môžete pridávať k verejným kurzom a meniť vlastné nastavenia.",
+    "protectedInCourse": "V tomto kurze",
+    "protectedOutsideCourse": "Mimo tohto kurzu",
+    "protectedCourseChatsControl": "Konverzácie a lekcie kurzu",
+    "protectedOtherCoursesControl": "Pridávanie sa k ďalším kurzom",
+    "graduatedNextCanDo": "Prejsť na ďalší {canDo}",
+    "seatInviteOtherEmailTitle": "Nepoužívate {email}?",
+    "seatInviteAppleApprovalNote": "Ak skryjete svoj e-mail pomocou Apple, váš učiteľ ho bude musieť schváliť.",
+    "seatInviteOtherEmailApprovalMessage": "Stále sa pripojíte k kurzu, ale váš učiteľ bude musieť schváliť túto adresu.",
+    "seatInviteUseInvitedEmail": "Použiť {email}",
+    "seatInviteContinueAnyway": "Pokračovať aj tak",
+    "protectedRefusedMessagesOutside": "Správy mimo tohto kurzu sú vypnuté.",
+    "protectedRefusedCallsOutside": "Hovory mimo tohto kurzu sú vypnuté.",
+    "protectedRefusedCoursesOutside": "Pripojenie k iným kurzom je vypnuté.",
+    "protectedRefusedMessages": "Správy sú vypnuté.",
+    "protectedRefusedCalls": "Hovory sú vypnuté.",
+    "protectedRefusedCourseChats": "Chaty a stretnutia kurzu sú vypnuté.",
+    "courseChatsTurnedOff": "Chaty kurzu sú vypnuté. Sú uzamknuté, kým sa znova nezapnú alebo kým neabsolvujete kurz.",
+    "protectedRefusedTheirMessages": "Správy sú pre túto osobu vypnuté.",
+    "protectedRefusedTheirCalls": "Hovory sú pre túto osobu vypnuté.",
+    "protectedRefusedTheirCourseChats": "Chaty a stretnutia kurzu sú pre túto osobu vypnuté.",
+    "protectedRefusedTheirCourses": "Pripojenie k iným kurzom je pre túto osobu vypnuté.",
+    "callTranscriptReasonNotCarrier": "Hovor používateľa {name} bol zaznamenaný na inom zariadení, nie na tomto, takže z tohto zariadenia nebol k dispozícii žiadny prepis.",
+    "callTranscriptReasonTapFailed": "Zariadenie používateľa {name} nedokázalo počas tohto hovoru zaznamenať vlastný zvuk, takže nič z toho, čo povedal, nebolo prepísané.",
+    "callTranscriptReasonTapFailedPartial": "Zariadenie používateľa {name} prestalo nahrávať vlastný zvuk v priebehu hovoru, takže zvyšok toho, čo povedal, chýba.",
+    "callTranscriptReasonRecoveredPartial": "Aplikácia sa na zariadení používateľa {name} počas hovoru zatvorila. Je tu len to, čo bolo uložené predtým, ako sa zatvorila.",
+    "playLevelTitle": "Ako chceš hrať?",
+    "playLevelEasy": "Jednoduché",
+    "playLevelMedium": "Stredné",
+    "playLevelHard": "Ťažké",
+    "activityCallFull": "Táto aktivita je už plná, takže hovor bol odmietnutý.",
+    "activityCallJoinFailed": "Aktivitu pre tento hovor sa nepodarilo otvoriť, takže hovor bol odmietnutý.",
+    "activityCallIncoming": "Aktivita: {title}",
+    "activityCallRecordingNotice": "Tento hovor je prepísaný a uložený v aktivite. Každý v aktivite, vrátane učiteľov, si ho môže prečítať a vypočuť.",
+    "activityCallSaving": "Ukladám váš hovor a kontrolujem vaše ciele",
+    "activityCallStillSaving": "Váš hovor sa stále ukladá. Môžete odísť; dokončí sa sám.",
+    "activityCallPartner": "Hovor",
+    "activityCallAgain": "Zavolať znova",
+    "activityCallAFriend": "Zavolať priateľovi",
+    "activityCallImDone": "Hotovo",
+    "activityCallPangeaBot": "Zavolať Pangea Botovi",
+    "botCallSayHello": "Povedzte „Ahoj“ pre začiatok",
+    "botCallShowCaptions": "Titulky",
+    "botCallHideCaptions": "Skryť titulky",
+    "botCallRepeat": "Povedzte to znova",
+    "botCallRepeatTooltip": "Pangea Bot zopakuje svoju poslednú vetu, pomalšie",
+    "botCallHint": "Nápoveda",
+    "botCallHintTooltip": "Zobraziť vetu, ktorú by ste mohli povedať ďalej",
+    "botCallHintHeading": "Mohli by ste povedať",
+    "activityCallCoursemates": "Spolužiaci",
+    "callTimeLeft": "Zostáva {time}",
+    "botCallDailyCap": "Dnes ste vyčerpali 3 hovory s botom. Skúste to zajtra, alebo zavolajte priateľovi.",
+    "botCallNotThisActivity": "Túto aktivitu nie je možné hrať s botom.",
+    "botCallUnavailable": "Bot momentálne nemôže prijímať hovory. Skúste to znova čoskoro.",
+    "activityCallNotScoredTitle": "Vaša reč nebude hodnotená",
+    "activityCallNotScoredMessage": "Hodnotenie toho, čo poviete počas hovoru, vyžaduje Pro. Stále môžete volať a hrať.",
+    "activityCallAnyway": "Aj tak zavolať",
+    "activityCallNotReachable": "Zatiaľ im nie je možné zavolať. Skúste to znova, keď otvoria aplikáciu.",
+    "activityCallNoFriends": "Zatiaľ žiadne kontakty na zavolanie. Najprv začnite konverzáciu s niekým.",
+    "playLevelEasyDescription": "Textové a hlasové správy s prekladom, gramatikou a pomocou so slovíčkami.",
+    "playLevelMediumDescription": "Textové a hlasové správy len s pomocou so slovíčkami.",
+    "playLevelHardDescription": "Hlasové hovory v reálnom čase.",
+    "tutorialSequenceTitlePlayLevels": "Výber úrovne",
+    "tutorialPlayLevels": "Získajte viac XP na vyšších úrovniach obtiažnosti.",
+    "proFeatureListening": "Cvičenie počúvania a sprievodcovia výslovnosťou",
+    "proFeatureSpeaking": "Autentické cvičenie rozprávania",
+    "proFeatureVoiceCalls": "Hlasové hovory s AI v reálnom čase",
+    "proFeatureTranslationGrammar": "Interaktívny preklad a pomoc s gramatikou",
+    "leaveThisActivity": "Opustiť túto aktivitu?",
+    "subscriptionFreeUntilNoCard": "Zadarmo do {date}. Nemáme uloženú žiadnu kartu, takže váš plán sa vtedy skončí.",
+    "subscriptionNoCardEndsOn": "Nemáme uloženú žiadnu kartu, takže váš plán sa skončí {date}.",
+    "subscriptionFullPriceFrom": "Plná cena ({price}) od {date}",
+    "subscriptionFullPriceFromDate": "Plná cena od {date}",
+    "addACard": "Pridať kartu",
+    "fullPriceStruck": "Plná cena {price}",
+    "goals": "Ciele",
+    "activityQuestions": "Otázky",
+    "goalXpEach": "+{xp} XP za každú",
+    "jumpToActivityMedia": "Prejsť na fotku alebo video",
+    "allGoalsCompletedHint": "Všetky ciele splnené. Kliknite sem, keď skončíte s chatovaním.",
+    "allGoalsCompletedHintTouch": "Všetky ciele splnené. Ťuknite sem, keď skončíte s chatovaním.",
+    "allQuestionsAnsweredHint": "Všetky otázky zodpovedané. Kliknite sem, keď skončíte s chatovaním.",
+    "allQuestionsAnsweredHintTouch": "Všetky otázky zodpovedané. Ťuknite sem, keď skončíte s chatovaním.",
+    "protectedRefusedMediaOutside": "Obrázky a videá mimo tohto kurzu sú vypnuté.",
+    "protectedRefusedMedia": "Obrázky a videá sú vypnuté.",
+    "coursePlanNotChanged": "Plán kurzu nebol zmenený. Skontrolujte pripojenie a skúste to znova.",
+    "courseCanDoListNotSaved": "Váš kurz bol vytvorený, ale jeho zoznam {canDo} nebol uložený. Skontrolujte pripojenie a skúste to znova.",
+    "coursePlanSavedCanDoListNotSaved": "Učebný plán bol uložený, ale jeho zoznam {canDo} nie. Skontrolujte pripojenie a skúste to znova.",
+    "protectedRefusedSetBy": "{refusal} Nastavil(a) {teacher}.",
+    "whoCanJoin": "Kto sa môže pripojiť?",
+    "approvalRequired": "Vyžaduje sa schválenie",
+    "courseAccessCodeNote": "Študenti s kódom kurzu alebo pozvánkou sa môžu pripojiť okamžite, bez ohľadu na to, čo si vyberiete.",
+    "requireAnalyticsAccessSummary": "Študenti s vami zdieľajú svoj pokrok v učení, keď sa pripoja.",
+    "courseAccessProtected": "Chránené",
+    "courseKindPublicDesc": "Pre globálne vzdelávacie komunity.\nUvedené vo vyhľadávaní kurzov. Môže sa pripojiť ktokoľvek.",
+    "courseKindApprovalRequiredDesc": "Pre online školy s riadeným zápisom.\nUvedené vo vyhľadávaní kurzov. Schvaľujete, kto sa pripojí.",
+    "courseKindPrivateDesc": "Pre inštitúcie bez otvoreného zápisu.\nNie je uvedené vo vyhľadávaní kurzov. Vy kontrolujete, kto sa pripojí.",
+    "courseKindProtectedDesc": "Pre inštitúcie s maloletými.\nNie je uvedené vo vyhľadávaní kurzov. Vy kontrolujete, kto sa pripojí. Študentské účty sú spravované týmto kurzom.",
+    "courseKindProtectedHow": "Kurz s ochranou môže vytvoriť iba overený pedagóg z panelu pedagóga.",
+    "courseKindProtectedLocked": "Tento kurz je chránený. Jeho typ je možné zmeniť iba z panelu pedagóga.",
+    "signedInAs": "Prihlásený ako {account}",
+    "notYou": "Nie ste to vy?",
+    "userRole": "Rola",
+    "showEmojis": "Zobraziť emoji",
+    "showTranscriptions": "Zobraziť prepisy",
+    "readAloudMicUnavailableTitle": "Mikrofón nie je k dispozícii",
+    "readAloudMicUnavailableBody": "Na precvičovanie hovorenia je potrebný mikrofón. Počas zvyšku tejto lekcie sa slová, ktoré by ste čítali nahlas, zmenia na cvičenia na pochopenie významu.",
+    "practiceSkillPausedToday": "Dnes si si precvičil tieto slová. Skús to zajtra znova.",
+    "practiceSkillNeedsConnection": "Vyžaduje internetové pripojenie.",
+    "practiceSkillMeaningOnly": "Toto cvičenie sa zameriava len na významy.",
+    "playLevelEasyTileLine": "Úplná pomoc",
+    "playLevelMediumTileLine": "Pomoc so slovami",
+    "playLevelHardTileLine": "Hlasový hovor",
+    "moderationRefusedName": "Automatický filter nepovoľuje toto meno. Vyberte si iné meno. Ak si myslíte, že ide o chybu, povedzte to svojmu učiteľovi.",
+    "moderationRefusedUsername": "Automatický filter nepovoľuje toto používateľské meno. Vyberte si iné používateľské meno. Ak si myslíte, že ide o chybu, povedzte to svojmu učiteľovi.",
+    "accountPausedSendRetry": "Nepodarilo sa odoslať. Skúste to znova o chvíľu.",
+    "translationOffInMedium": "Preklad je vypnutý v {level}.",
+    "writingHelpOffInMedium": "Pomoc pri písaní je vypnutá v {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Tento kód vám dáva 1 mesiac Pro zadarmo.} other{Tento kód vám dáva {months} mesiacov Pro zadarmo.}}",
+    "claimFreePro": "Získať Pro zadarmo",
+    "claimFreeProOnWeb": "Získať na webe",
+    "freeProClaimed": "Máte Pro do {date}.",
+    "alreadyHaveProUntil": "Už máte Pro do {date}. Tento kód je stále nepoužitý, takže ho môžete posunúť ďalej.",
+    "alreadyHavePro": "Už máte Pro. Tento kód je stále nepoužitý, takže ho môžete posunúť ďalej.",
+    "practiceGrammarName": "Názov gramatiky",
+    "practiceCorrectionReview": "Kontrola opráv",
+    "practiceGrammarTypeNothingNow": "Momentálne tu nie je nič na precvičovanie. Pokračujte v chatovaní alebo to skúste zajtra.",
+    "grammarPractice": "Gramatické cvičenia",
+    "vocabPractice": "Slovíčkové cvičenia",
+    "courseInviteEmailHint": "Použite {email}, aby vás váš kurz našiel.",
+    "courseInviteOtherEmailMessage": "Stále sa pripojíte ku kurzu.",
+    "accountPausedByCourse": "Kurz {course} pozastavil váš účet. Ak sa chcete opýtať na dôvod, kontaktujte správcov kurzu.",
+    "accountPausedByYourCourse": "Váš kurz pozastavil váš účet. Ak sa chcete opýtať na dôvod, kontaktujte správcov kurzu.",
+    "accountPausedByPangea": "Pangea pozastavila váš účet. Ak sa chcete opýtať na dôvod, kontaktujte podporu Pangea."
 }

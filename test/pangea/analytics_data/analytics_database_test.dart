@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -6,6 +8,7 @@ import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_entry.dart';
 import 'analytics_fixtures.dart';
 
@@ -306,6 +309,52 @@ void main() {
         await db.getAggregatedConstructs(ConstructTypeEnum.vocab, testLang),
         isEmpty,
       );
+    });
+
+    test('an unfinished upload is kept per language, through a refill from '
+        'the server, until a clear removes it', () async {
+      expect(await db.hasUnfinishedUpload(), isFalse);
+
+      await db.saveUnfinishedUpload(testLang, UnfinishedUpload(at(1), {'\$a'}));
+      await db.clearServerData();
+
+      final stored = await db.getUnfinishedUpload(testLang);
+      expect(stored?.startedAt, at(1));
+      expect(stored?.settledEventIds, {'\$a'});
+      expect(await db.getUnfinishedUpload('fr'), isNull);
+      expect(await db.hasUnfinishedUpload(), isTrue);
+
+      await db.clearLocalConstructData(
+        testLang,
+        batchKeys: [],
+        unfinishedUpload: stored!.settling(['\$b']),
+      );
+      expect((await db.getUnfinishedUpload(testLang))?.settledEventIds, {
+        '\$a',
+        '\$b',
+      });
+
+      await db.clearLocalConstructData(testLang, batchKeys: []);
+      expect(await db.hasUnfinishedUpload(), isFalse);
+    });
+
+    test('a clear that fails keeps the batches and the record of their upload, '
+        'so the next upload still checks them', () async {
+      await db.updateLocalAnalytics(usesFor('perro', count: 1), testLang);
+      await db.saveUnfinishedUpload(testLang, UnfinishedUpload(at(1)));
+      final keys = (await db.getLocalUseBatches(testLang)).keys;
+      await db.database!.execute(
+        'CREATE TRIGGER refuse BEFORE DELETE ON box_local_constructs '
+        "BEGIN SELECT RAISE(ABORT, 'refused'); END",
+      );
+
+      await expectLater(
+        db.clearLocalConstructData(testLang, batchKeys: keys),
+        throwsA(isA<DatabaseException>()),
+      );
+
+      expect(await db.getLocalUseBatches(testLang), hasLength(1));
+      expect((await db.getUnfinishedUpload(testLang))?.startedAt, at(1));
     });
 
     test('batches written back-to-back never share a storage key', () async {
@@ -701,6 +750,43 @@ void main() {
         testLang,
       )).where((r) => r.id.storageKey == vocabId('casa').storageKey);
       expect(casaRows.length, 2);
+    });
+
+    test('matches full deserialization for uses stored without xp', () async {
+      await db.updateServerAnalytics([
+        events.event([
+          for (final useType in ConstructUseTypeEnum.values)
+            use(lemma: useType.name, useType: useType, ts: at(1)),
+        ], ts: at(60)),
+      ], testLang);
+      // The app fills in a missing xp before it stores a use, so take it out
+      // of the stored rows.
+      const table = 'box_aggregated_server_vocab_constructs';
+      final sqlite = db.database!;
+      for (final row in await sqlite.query(table)) {
+        final value = jsonDecode(row['v'] as String);
+        for (final use in value['uses']) {
+          use.remove('xp');
+        }
+        await sqlite.update(
+          table,
+          {'v': jsonEncode(value)},
+          where: 'k = ?',
+          whereArgs: [row['k']],
+        );
+      }
+      db = await AnalyticsDatabase.init(
+        'analytics_test',
+        database: sqlite,
+        sqfliteFactory: databaseFactoryFfi,
+      );
+
+      final sums = byKey(
+        await db.getAggregateXPSums(ConstructTypeEnum.vocab, testLang),
+      );
+      expect(sums, await referenceSums(ConstructTypeEnum.vocab));
+      expect(sums[vocabId('incWL').storageKey], -2);
+      expect(sums[vocabId('wa').storageKey], 3);
     });
   });
 

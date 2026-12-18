@@ -25,7 +25,10 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// Pushed under the vocab summary as `analytics:vocab/deleted`, so the panel
 /// host renders a back arrow that pops to the vocab list rather than closing
 /// analytics outright. Unlike that list this page has no filters, search,
-/// practice button, or overflow menu — see analytics-system.instructions.md.
+/// practice button, or overflow menu. Long-pressing a tile starts select mode
+/// for a bulk restore, and tapping one opens its details page, which offers
+/// restore in place of delete (analytics-system.instructions.md, "Blocking
+/// constructs").
 class BlockedVocabView extends StatefulWidget {
   final Widget closeButton;
 

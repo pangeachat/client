@@ -75,19 +75,24 @@ class BoldTonalButton extends StatelessWidget {
                 spacing: 6.0,
                 children: [
                   if (icon != null) Icon(icon, size: iconSize, color: ink),
+                  // The pill keeps its height at every text size (#9948): the
+                  // text grows until it fills the pill, then stops.
                   if (label != null)
                     Flexible(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.labelLarge?.copyWith(
-                          color: ink,
-                          fontWeight: FontWeight.w800,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: ink,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
                       ),
                     ),
-                  ?trailing,
+                  if (trailing != null)
+                    FittedBox(fit: BoxFit.scaleDown, child: trailing),
                 ],
               ),
             ),

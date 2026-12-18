@@ -276,6 +276,8 @@ class _VocabChipsState extends State<_VocabChips> with CollectableTokensMixin {
           // Same scaled height the card itself uses — a fixed 250 here would
           // clip the card back to its unscaled size at large device text.
           maxHeight: AppConfig.scaledToolbarMaxHeight(context),
+          // Above or below the chip with the chat's gap, never over it.
+          keepMessageClear: true,
           // The card can overlap a second run of chips, whose tap targets sit
           // right under it: absorb taps on the card's own body so they never
           // fall through to a chip (#9122).

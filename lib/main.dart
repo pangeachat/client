@@ -15,15 +15,19 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/activity_sessions/activity_rating_store.dart';
+import 'package:fluffychat/features/authentication/server_sign_out_report.dart';
 import 'package:fluffychat/features/connection_status/network_help_repo.dart';
+import 'package:fluffychat/features/languages/intl_locale_data_fallback.dart';
 import 'package:fluffychat/features/languages/locale_provider.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/navigation/workspace_screen_tracker.dart';
+import 'package:fluffychat/features/notifications/nse_session.dart';
 import 'package:fluffychat/features/shared_signin/shared_signin_web.dart';
 import 'package:fluffychat/pangea/common/config/env_loader.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
+import 'package:fluffychat/pangea/common/utils/p_vguard.dart';
 import 'package:fluffychat/utils/client_manager.dart';
 import 'package:fluffychat/utils/notification_background_handler.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
@@ -80,10 +84,13 @@ Future<void> _main() async {
 
   if (PlatformInfos.isWeb) ShowMenuLongPressBridge.install();
 
+  await PAuthGaurd.stashInvitationAtStart();
+
   await Future.wait([
     ErrorHandler.initialize(),
     PLanguageStore.initialize(),
     GoogleAnalytics.initialize(),
+    IntlLocaleDataFallback.register(),
   ]);
 
   ///
@@ -196,11 +203,15 @@ Future<void> startGui(List<Client> clients, SharedPreferences store) async {
     final isStagingUser = firstClient!.userID!.domain!.contains("staging");
     final isStagingServer = Environment.synapseURL.contains("staging");
     if (isStagingServer != isStagingUser) {
+      firstClient.markSignOutChosen();
       await firstClient.logout();
     }
   }
   final loggedInClient = clients.firstWhereOrNull((c) => c.isLogged());
   await GoogleAnalytics.analyticsUserUpdate(loggedInClient?.userID);
+  // A session ended during startup went unseen by MatrixState, which clears
+  // this on every later sign-out.
+  if (loggedInClient == null) await NseSession.clear();
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp, // Lock to portrait mode
   ]);

@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 #
 # ONBOARDING / RESET ONLY — not a maintenance step. This OVERWRITES every
-# managed env var in your .env with whatever AWS Secrets Manager currently
-# holds. If your existing .env has working values you want to keep, do NOT
+# managed env var in the profile with whatever AWS Secrets Manager currently
+# holds. If the profile has working values you want to keep, do NOT
 # re-run this — it will clobber them silently. Use `aws secretsmanager
 # get-secret-value` for one-off lookups instead.
 #
-# Pulls the shared `staging_automated_tests` Matrix credentials from AWS
-# Secrets Manager (/staging/test-user/matrix-credentials) into your local
-# client/.env, for Playwright + manual auth flows. Same source CI's e2e
-# workflow uses.
+# Pulls the shared staging secrets from AWS Secrets Manager into the staging
+# profile, client/.env.staging: the `staging_automated_tests` Matrix
+# credentials (/staging/test-user/matrix-credentials, the same source CI's e2e
+# workflow uses), the staging promo accounts' logins
+# (/staging/test-user/promo-accounts) and the staging Firebase and map keys.
+# Every value here is a staging one, so it belongs in that profile; .env is
+# generated from a profile by scripts/use-env.sh and is never edited in place.
 #
 # Usage:
 #   AWS_PROFILE=PangeaChat-Dev ./scripts/sync-dev-secrets.sh [--dry-run] [--out PATH]
@@ -24,7 +27,7 @@
 
 set -euo pipefail
 
-OUT=".env"
+OUT=".env.staging"
 DRY_RUN=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -44,6 +47,22 @@ fi
 SECRET_MAP=(
   "TEST_MATRIX_USERNAME=/staging/test-user/matrix-credentials#username"
   "TEST_MATRIX_PASSWORD=/staging/test-user/matrix-credentials#password"
+  # Shared staging promo accounts; which one plays which role is in
+  # .github/instructions/matrix-auth.instructions.md.
+  "PROMO_TEACHER_USERNAME=/staging/test-user/promo-accounts#PROMO_TEACHER_USERNAME"
+  "PROMO_TEACHER_PASSWORD=/staging/test-user/promo-accounts#PROMO_TEACHER_PASSWORD"
+  "PROMO_MAYA_USERNAME=/staging/test-user/promo-accounts#PROMO_MAYA_USERNAME"
+  "PROMO_MAYA_PASSWORD=/staging/test-user/promo-accounts#PROMO_MAYA_PASSWORD"
+  "PROMO_SAM_USERNAME=/staging/test-user/promo-accounts#PROMO_SAM_USERNAME"
+  "PROMO_SAM_PASSWORD=/staging/test-user/promo-accounts#PROMO_SAM_PASSWORD"
+  "PROMO_LUCIA_USERNAME=/staging/test-user/promo-accounts#PROMO_LUCIA_USERNAME"
+  "PROMO_LUCIA_PASSWORD=/staging/test-user/promo-accounts#PROMO_LUCIA_PASSWORD"
+  "PROMO_NOAH_USERNAME=/staging/test-user/promo-accounts#PROMO_NOAH_USERNAME"
+  "PROMO_NOAH_PASSWORD=/staging/test-user/promo-accounts#PROMO_NOAH_PASSWORD"
+  "PROMO_CATHERINE_USERNAME=/staging/test-user/promo-accounts#PROMO_CATHERINE_USERNAME"
+  "PROMO_CATHERINE_PASSWORD=/staging/test-user/promo-accounts#PROMO_CATHERINE_PASSWORD"
+  "PROMO_DIEGO_USERNAME=/staging/test-user/promo-accounts#PROMO_DIEGO_USERNAME"
+  "PROMO_DIEGO_PASSWORD=/staging/test-user/promo-accounts#PROMO_DIEGO_PASSWORD"
   "GOOGLE_ANALYTICS_FIREBASE_OPTIONS_BASE64=/staging/firebase/google-analytics#web"
   "GOOGLE_SERVICES_JSON=/staging/firebase/google-analytics#android"
   "GOOGLE_SERVICES_PLIST=/staging/firebase/google-analytics#ios"

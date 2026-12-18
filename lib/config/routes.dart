@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:fluffychat/features/navigation/route_paths.dart';
+import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
 import 'package:fluffychat/pangea/common/utils/p_vguard.dart';
 import 'package:fluffychat/routes/handoff/dashboard_handoff_page.dart';
 import 'package:fluffychat/routes/home/login/login.dart';
@@ -131,6 +132,9 @@ abstract class AppRoutes {
     ),
     // Pangea#
     ShellRoute(
+      // The shell's own navigator: a dialog or sheet opened inside it is
+      // tracked too (OpenDialogs).
+      observers: [OpenDialogs.instance.observer()],
       // Never use a transition on the shell route. Changing the PageBuilder
       // here based on a MediaQuery causes the child to briefly be rendered
       // twice with the same GlobalKey, blowing up the rendering.

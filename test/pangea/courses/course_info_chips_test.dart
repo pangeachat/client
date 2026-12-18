@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
@@ -164,6 +165,7 @@ void main() {
     WidgetTester tester,
     QuestOutline value, {
     String? courseRoomId,
+    CourseListRules? listRules,
     bool showActivityCount = true,
   }) async {
     QuestRepo.debugBuildOutline = (_, {String? courseRoomId}) async =>
@@ -180,6 +182,7 @@ void main() {
             body: CourseInfoChips(
               questId,
               courseRoomId: courseRoomId,
+              listRules: listRules,
               showActivityCount: showActivityCount,
               fontSize: 12.0,
               iconSize: 12.0,
@@ -332,9 +335,53 @@ void main() {
     expect(find.text('3 activities'), findsOneWidget);
   });
 
+  testWidgets("a preview counts the course's own list from its room preview "
+      '(#9848)', (tester) async {
+    await pumpChips(
+      tester,
+      outline([
+        group('lo-1', ['a', 'b', 'c']),
+        group('lo-2', ['d', 'e']),
+      ]),
+      listRules: CourseListRules(
+        missions: CourseMissionsEvent.tryParse(
+          copyContent({
+            'lo-2': ['d'],
+            'lo-1': ['a', 'b'],
+          }),
+        ),
+      ),
+    );
+
+    // The list's a+b and d = 3, not the quest's 5.
+    expect(find.text('3 activities'), findsOneWidget);
+  });
+
+  testWidgets("a preview of a course with no list counts the course's pins", (
+    tester,
+  ) async {
+    await pumpChips(
+      tester,
+      outline([
+        group('lo-1', ['a', 'b', 'c']),
+        group('lo-2', ['d', 'e']),
+      ]),
+      listRules: const CourseListRules(
+        pins: {
+          'lo-1': ['a'],
+        },
+      ),
+    );
+
+    expect(find.text('3 activities'), findsOneWidget);
+  });
+
   // #9129 — on a narrow course tile the member count wrapped as its own
   // block beside the course chips, centered against them instead of lined up.
-  Future<void> pumpTile(WidgetTester tester) async {
+  Future<void> pumpTile(
+    WidgetTester tester, {
+    CourseListRules? courseListRules,
+  }) async {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('en'),
@@ -350,6 +397,7 @@ void main() {
                 content: CombinedAddCourseTileContent(
                   title: 'Español 101',
                   courseId: questId,
+                  courseListRules: courseListRules,
                   members: 12,
                 ),
               ),
@@ -386,6 +434,29 @@ void main() {
       );
     },
   );
+
+  testWidgets("a preview's course tile counts the course's own list (#9848)", (
+    tester,
+  ) async {
+    QuestRepo.debugBuildOutline = (_, {String? courseRoomId}) async =>
+        Result.value(
+          outline([
+            group('lo-1', ['a', 'b', 'c']),
+          ]),
+        );
+    await pumpTile(
+      tester,
+      courseListRules: CourseListRules(
+        missions: CourseMissionsEvent.tryParse(
+          copyContent({
+            'lo-1': ['c'],
+          }),
+        ),
+      ),
+    );
+
+    expect(find.text('1 activity'), findsOneWidget);
+  });
 
   testWidgets('a course tile shows the member count while the outline loads', (
     tester,

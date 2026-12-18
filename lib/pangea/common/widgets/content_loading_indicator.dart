@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/l10n/l10n.dart';
 
 class ContentLoadingIndicator extends StatelessWidget {
   const ContentLoadingIndicator({super.key, this.height});
@@ -19,6 +20,7 @@ class ContentLoadingIndicator extends StatelessWidget {
           child: CircularProgressIndicator(
             strokeWidth: 2.0,
             color: Theme.of(context).colorScheme.primary,
+            semanticsLabel: L10n.of(context).loadingPleaseWait,
           ),
         ),
       ),

@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-02 11:48:51.449644",
+    "@@last_modified": "2026-12-18 13:28:48.427943",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -2365,8 +2365,6 @@
             }
         }
     },
-    "restricted": "Ograničeni",
-    "@restricted": {},
     "roomUpgradeDescription": "Razgovor će se tada ponovo stvoriti s novom verzijom sobe. Svi sudionici će biti obaviješteni da se moraju prebaciti na novi razgovor. Više o verzijama soba možeš saznati na https://spec.matrix.org/latest/rooms/",
     "@roomUpgradeDescription": {},
     "verifyOtherDeviceDescription": "Kada potvrdiš jedan drugi uređaj, ti uređaji mogu razmjenjivati ključeve, povećavajući tvoju ukupnu sigurnost. 💪 Kada pokreneš provjeru, pojavit će se skočni prozor u aplikaciji na oba uređaja. Tamo ćeš tada vidjeti niz emojija ili brojeve koje moraš međusobno usporediti. Najbolje je imati oba uređaja pri ruci prije nego što započneš provjeru. 🤳",
@@ -2583,8 +2581,6 @@
     "holdForInfo": "Kliknite i držite za informacije o riječi.",
     "gaTooltip": "L2 korištenje s gramatičkom pomoći",
     "taTooltip": "L2 korištenje s prijevodnom pomoći",
-    "interactiveTranslatorSliderHeader": "Interaktivni prevoditelj",
-    "interactiveGrammarSliderHeader": "Interaktivni provjerivač gramatike",
     "waTooltip": "L2 korištenje bez pomoći",
     "interactiveTranslator": "Pomoć pri prevođenju",
     "noIdenticalLanguages": "Molimo odaberite različite izvornu i ciljnu jezike",
@@ -2640,17 +2636,11 @@
     "paymentHistory": "Povijest plaćanja",
     "emptyChatDownloadWarning": "Ne možete preuzeti prazan chat",
     "update": "Ažuriraj",
-    "toggleImmersionMode": "Način uranjanja",
-    "toggleImmersionModeDesc": "Kad je uključen, sve poruke prikazuju se na vašem ciljanom jeziku. Ova postavka je najkorisnija u razmjenama jezika.",
-    "itToggleDescription": "Ovaj alat za učenje jezika identificirat će riječi u vašem osnovnom jeziku i pomoći vam da ih prevedete na ciljani jezik. Iako rijetko, AI može napraviti pogreške u prijevodu.",
-    "igcToggleDescription": "Ovaj alat za učenje jezika identificirat će uobičajene pogreške u pravopisu, gramatici i interpunkciji u vašoj poruci te predložiti ispravke. Iako rijetko, AI može napraviti pogreške u korekciji.",
     "originalMessage": "Original Message",
     "sentMessage": "Poslana poruka",
     "useType": "Vrsta korištenja",
     "notAvailable": "Nije dostupno",
     "taAndGaTooltip": "L2 korištenje s pomoćnikom za prijevod i pomoćnikom za gramatiku",
-    "definitionsToolName": "Definicije riječi",
-    "definitionsToolDescription": "Kad je omogućeno, riječi podvučene plavom bojom mogu se kliknuti za definicije. Kliknite na poruke za pristup definicijama.",
     "welcomeBack": "Dobro došli nazad! Ako ste sudjelovali u pilot projektu 2023-2024, kontaktirajte nas za vašu posebnu pilot pretplatu. Ako ste učitelj koji je (ili vaša institucija je) kupio licence za vašu razred, kontaktirajte nas za učiteljevu pretplatu.",
     "promotionalSubscriptionDesc": "Trenutno imate doživotnu promotivnu pretplatu. Pošaljite poruku na support@pangea.chat za pomoć pri promjeni pretplate.",
     "originalSubscriptionPlatform": "Pretplata kupljena putem {purchasePlatform}",
@@ -3119,17 +3109,8 @@
     "introductions": "Uvodne informacije",
     "announcements": "Obavijesti",
     "activities": "Aktivnosti",
-    "access": "Pristup",
-    "howSpaceCanBeFound": "Kako se može pronaći ovaj tečaj",
     "private": "Privatno",
-    "cannotBeFoundInSearch": "Ne može se pronaći u pretraživanju",
     "public": "Javno",
-    "visibleToCommunity": "Vidljivo široj zajednici Pangea Chata putem \"Pronađi tečaj\"",
-    "howSpaceCanBeJoined": "Kako se može pridružiti ovom tečaju",
-    "canBeFoundVia": "Može se pronaći putem:",
-    "canBeFoundViaInvitation": "• pozivnice",
-    "canBeFoundViaCodeOrLink": "• koda ili linka",
-    "canBeFoundViaKnock": "• zahtjeva za pridruživanje i odobrenja administratora",
     "sendActivities": "Pošalji aktivnosti",
     "directMessage": "Izravna poruka",
     "newDirectMessage": "Nova izravna poruka",
@@ -3181,7 +3162,6 @@
     "inviteDesc": "Po korisničkom imenu, po kodu ili linku",
     "editCourseDesc": "Ovdje možete urediti naslov tečaja, opis itd.",
     "permissionsDesc": "Postavite dopuštenja poput tko može pozvati korisnike, slati poruke, stvarati chatove itd.",
-    "accessDesc": "Možete učiniti svoj tečaj otvorenim za svijet! Ili, učiniti svoj tečaj privatnim i sigurnim.",
     "deleteDesc": "Samo administratori mogu izbrisati tečaj. Ovo je destruktivna radnja koja uklanja sve korisnike i briše sve odabrane chatove unutar tečaja. Budite oprezni.",
     "whatNow": "Što sada?",
     "chooseNextActivity": "Odaberite svoju sljedeću aktivnost!",
@@ -3798,14 +3778,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@interactiveTranslatorSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@interactiveGrammarSliderHeader": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@waTooltip": {
         "type": "String",
         "placeholders": {}
@@ -4030,22 +4002,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@toggleImmersionMode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@toggleImmersionModeDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@itToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@igcToggleDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@originalMessage": {
         "type": "String",
         "placeholders": {}
@@ -4063,14 +4019,6 @@
         "placeholders": {}
     },
     "@taAndGaTooltip": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@definitionsToolDescription": {
         "type": "String",
         "placeholders": {}
     },
@@ -6013,47 +5961,11 @@
         "type": "String",
         "placeholders": {}
     },
-    "@access": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeFound": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@private": {
         "type": "String",
         "placeholders": {}
     },
-    "@cannotBeFoundInSearch": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@public": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visibleToCommunity": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@howSpaceCanBeJoined": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundVia": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaInvitation": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaCodeOrLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@canBeFoundViaKnock": {
         "type": "String",
         "placeholders": {}
     },
@@ -6289,10 +6201,6 @@
         "placeholders": {}
     },
     "@permissionsDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@accessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -8075,11 +7983,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "newCourseAccess": "Prema zadanim postavkama, tečajevi su javno pretraživi i zahtijevaju odobrenje administratora za pridruživanje. Ove postavke možete urediti u bilo kojem trenutku.",
-    "@newCourseAccess": {
-        "type": "String",
-        "placeholders": {}
-    },
     "onboardingLanguagesTitle": "Koji jezik učite?",
     "@onboardingLanguagesTitle": {
         "type": "String",
@@ -8954,11 +8857,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "visibilityToggleTitle": "Dopusti drugima da pretražuju tvoj tečaj",
-    "@visibilityToggleTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
     "enableNotificationsTitle": "Nikada ne propustite razgovor!",
     "enableNotificationsDesc": "Dopustite obavijesti za Pangea Chat i ostanite povezani sa svojim jezičnim prijateljima!",
     "enableNotifications": "Dopustite obavijesti",
@@ -9051,7 +8949,6 @@
     },
     "readingAssistanceTutorialCollectToken": "Odaberite riječi kako biste saznali više o njima",
     "requireAnalyticsAccessTitle": "Zahtijeva pristup analitici za pridruživanje",
-    "requireAnalyticsAccessDesc": "Sudionici moraju odobriti pristup svojim analitikama učenja kako bi se pridružili ovom tečaju",
     "analyticsAccessNoticeTitle": "Potrebna analitika",
     "analyticsAccessNoticeDesc": "Pridruživanjem ovom tečaju, slažete se da administratorima omogućite pristup vašim analitikama učenja.",
     "@readingAssistanceTutorialCollectToken": {
@@ -9059,10 +8956,6 @@
         "placeholders": {}
     },
     "@requireAnalyticsAccessTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@requireAnalyticsAccessDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -9295,28 +9188,8 @@
         "type": "String",
         "placeholders": {}
     },
-    "pronunciationTools": "Alati za izgovor",
-    "audioTranscription": "AI transkripcija zvuka",
-    "visualLearnerSupport": "Podrška za vizualne učenike",
-    "instantWritingTranslation": "Instantna prijevod pisanja",
     "personalizedPracticeExercises": "Personalizirane vježbe",
     "vocabularyFlashcards": "Rječničke kartice",
-    "@pronunciationTools": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@audioTranscription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@visualLearnerSupport": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@instantWritingTranslation": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@personalizedPracticeExercises": {
         "type": "String",
         "placeholders": {}
@@ -9917,8 +9790,8 @@
     "rateActivityThanks": "Hvala na povratnim informacijama!",
     "activityRatingMeterLabel": "{percent}% pozitivno ({count, plural, =1{1 ocjena} other{{count} ocjena}})",
     "newActivityBadge": "NOVO",
-    "exitVocabPracticeSession": "Napredak vaše trenutne sesije vježbanja vokabulara neće biti spremljen.",
-    "exitGrammarPracticeSession": "Napredak vaše trenutne sesije vježbanja gramatike neće biti spremljen.",
+    "exitVocabPracticeSession": "Ovo će prekinuti vašu trenutnu vježbu rječnika. Zadržat ćete osvojeni XP, ali ćete propustiti bonus za završetak.",
+    "exitGrammarPracticeSession": "Ovo će prekinuti vašu trenutnu vježbu gramatike. Zadržat ćete osvojeni XP, ali ćete propustiti bonus za završetak.",
     "activityFilterButtonsLabel": "Gumbi za filtriranje razine, igrača i statusa",
     "mapFilterAllLevels": "Sve razine",
     "mapFilterAllPlayers": "Svi igrači",
@@ -10361,14 +10234,11 @@
     "readAloudHeardAll": "Svaka riječ čuta!",
     "readAloudNotHeard": "{count, plural, =1{1 riječ nije čuta} other{{count} riječi nisu čute}}",
     "readAloudTriesLeft": "{count, plural, =1{1 pokušaj preostao} other{{count} pokušaja preostalo}}",
-    "readAloudHeardTranscript": "Čuto: {transcript}",
     "readAloudTranscribeFailed": "Nije moguće transkribirati tvoju snimku. Provjeri vezu i pokušaj ponovno.",
-    "readAloudMicUnavailable": "Mikrofon nije dostupan, pa je ova riječ umjesto toga vježba značenja.",
     "readAloudExample": "Primjer",
     "readAloudStartOver": "Počni ispočetka",
     "readAloudStarting": "Pripremam mikrofon…",
     "readAloudListening": "Slušam…",
-    "readAloudTake": "Pokušaj {number}",
     "videoWontPlayHere": "Ovaj se videozapis ovdje neće reproducirati.",
     "watchOnYoutube": "Gledaj na YouTubeu",
     "practiceStartWordCount": "{count, plural, =1{riječ za vježbanje} other{riječi za vježbanje}}",
@@ -10377,6 +10247,7 @@
     "analyticsSharedOnJoin": "Vaši nastavnici u {course} sada mogu vidjeti vaš napredak u učenju.",
     "sharedAnalyticsTitle": "Podijeljeni napredak u učenju",
     "sharedAnalyticsDesc": "Nastavnici u ovim tečajevima mogu vidjeti vaš napredak u učenju. Napustite tečaj kako biste prestali dijeliti.",
+    "sharedAnalyticsDescNoLeave": "Nastavnici u ovim tečajevima mogu vidjeti vaš napredak u učenju.",
     "sharedAnalyticsNone": "Ne dijelite svoj napredak u učenju ni s jednim tečajem.",
     "sharedAnalyticsOthersTitle": "Ostali koji mogu vidjeti vaš napredak",
     "removeAnalyticsAccess": "Ukloni pristup",
@@ -10438,8 +10309,151 @@
     "endActivityGoalsLeftTitle": "Završiti aktivnost?",
     "endActivityGoalsLeftMessage": "Neki od vaših ciljeva nisu označeni kao dovršeni.",
     "endActivityFinishedAllGoals": "Dovršio/la sam sve svoje ciljeve",
-    "endActivityJustEnd": "Samo završi",
+    "endActivityJustEnd": "Završi svejedno",
     "endActivityClaimFailed": "Nismo mogli poslati da ste dovršili svoje ciljeve.",
     "emptyCoursePlan": "Ovaj tečaj još nema aktivnosti",
-    "practiceChooseAType": "Odaberite vrstu vježbe za početak"
+    "practiceChooseAType": "Odaberite vrstu vježbe za početak",
+    "protectedUnavailable": "Ovo trenutno nije dostupno, pokušajte ponovno kasnije.",
+    "protectedAskedToManage": "Vaš je učitelj zatražio upravljanje vašim računom u {course}",
+    "protectedDeclineLeaves": "Ako odbijete, napustit ćete {course}.",
+    "managedByCourse": "Upravlja {course}",
+    "graduatedTitle": "Diplomirao/la",
+    "sessionFinished": "Prekasno! Ova je aktivnost završila.",
+    "scanQrCodeCameraDenied": "Pangea Chat ne može koristiti vašu kameru. Umjesto toga, upišite svoj kod ili dopustite pristup kameri u postavkama telefona.",
+    "graduatedFromCourse": "Završili ste {course}",
+    "graduatedYouKeep": "Zadržavate svoju razinu, zvjezdice i vokabular. I dalje možete čitati razgovore ovog tečaja.",
+    "graduatedYouCanNow": "Sada se možete pridružiti javnim tečajevima i mijenjati vlastite postavke.",
+    "protectedInCourse": "U ovom tečaju",
+    "protectedOutsideCourse": "Izvan ovog tečaja",
+    "protectedCourseChatsControl": "Razgovori i sesije tečaja",
+    "protectedOtherCoursesControl": "Pridruživanje drugim tečajevima",
+    "graduatedNextCanDo": "Idi na sljedeći {canDo}",
+    "seatInviteOtherEmailTitle": "Ne koristite {email}?",
+    "seatInviteAppleApprovalNote": "Ako sakrijete svoju e-poštu putem Applea, vaš će je učitelj morati odobriti.",
+    "seatInviteOtherEmailApprovalMessage": "I dalje ćete se pridružiti tečaju, ali vaš će učitelj morati odobriti ovu adresu.",
+    "seatInviteUseInvitedEmail": "Koristi {email}",
+    "seatInviteContinueAnyway": "Nastavi svejedno",
+    "protectedRefusedMessagesOutside": "Poruke izvan ovog tečaja su isključene.",
+    "protectedRefusedCallsOutside": "Pozivi izvan ovog tečaja su isključeni.",
+    "protectedRefusedCoursesOutside": "Pridruživanje drugim tečajevima je isključeno.",
+    "protectedRefusedMessages": "Poruke su isključene.",
+    "protectedRefusedCalls": "Pozivi su isključeni.",
+    "protectedRefusedCourseChats": "Razgovori i sesije tečaja su isključeni.",
+    "courseChatsTurnedOff": "Razgovori tečaja su isključeni. Zaključani su dok se ponovno ne uključe ili dok ne diplomirate.",
+    "protectedRefusedTheirMessages": "Poruke su isključene za ovu osobu.",
+    "protectedRefusedTheirCalls": "Pozivi su isključeni za ovu osobu.",
+    "protectedRefusedTheirCourseChats": "Razgovori i sesije tečaja su isključeni za ovu osobu.",
+    "protectedRefusedTheirCourses": "Pridruživanje drugim tečajevima je isključeno za ovu osobu.",
+    "callTranscriptReasonNotCarrier": "Poziv {name} snimljen je na drugom uređaju, ne na ovom, tako da s ovog uređaja nema transkripta.",
+    "callTranscriptReasonTapFailed": "Uređaj {name} nije mogao snimiti vlastiti zvuk tijekom ovog poziva, tako da ništa što su rekli nije transkribirano.",
+    "callTranscriptReasonTapFailedPartial": "Uređaj {name} prestao je snimati vlastiti zvuk usred poziva, tako da ostatak onoga što su rekli nedostaje.",
+    "callTranscriptReasonRecoveredPartial": "Aplikacija se zatvorila na uređaju {name} tijekom poziva. Ovdje je samo ono što je spremljeno prije nego što se zatvorila.",
+    "playLevelTitle": "Kako želite igrati?",
+    "playLevelEasy": "Lako",
+    "playLevelMedium": "Srednje",
+    "playLevelHard": "Teško",
+    "activityCallFull": "Ova aktivnost je već puna, tako da je poziv odbijen.",
+    "activityCallJoinFailed": "Aktivnost za ovaj poziv nije se mogla otvoriti, tako da je poziv odbijen.",
+    "activityCallIncoming": "Aktivnost: {title}",
+    "activityCallRecordingNotice": "Ovaj poziv je transkribiran i spremljen u aktivnosti. Svi u aktivnosti, uključujući učitelje, mogu ga pročitati i poslušati.",
+    "activityCallSaving": "Spremanje poziva i provjera vaših ciljeva",
+    "activityCallStillSaving": "Vaš poziv se još uvijek sprema. Možete otići; završit će sam od sebe.",
+    "activityCallPartner": "Poziv",
+    "activityCallAgain": "Nazovi ponovno",
+    "activityCallAFriend": "Nazovi prijatelja",
+    "activityCallImDone": "Gotov sam",
+    "activityCallPangeaBot": "Nazovi Pangea Bota",
+    "botCallSayHello": "Recite zdravo za početak",
+    "botCallShowCaptions": "Titlovi",
+    "botCallHideCaptions": "Sakrij titlove",
+    "botCallRepeat": "Ponovi to",
+    "botCallRepeatTooltip": "Pangea Bot ponavlja svoju posljednju rečenicu, sporije",
+    "botCallHint": "Savjet",
+    "botCallHintTooltip": "Prikaži rečenicu koju biste mogli reći sljedeću",
+    "botCallHintHeading": "Mogli biste reći",
+    "activityCallCoursemates": "Kolege s tečaja",
+    "callTimeLeft": "Preostalo {time}",
+    "botCallDailyCap": "Iskoristili ste današnja 3 poziva bota. Pokušajte ponovno sutra ili nazovite prijatelja.",
+    "botCallNotThisActivity": "Ova aktivnost se ne može igrati s botom.",
+    "botCallUnavailable": "Bot trenutno ne može primati pozive. Pokušajte ponovno uskoro.",
+    "activityCallNotScoredTitle": "Vaš govor neće biti ocijenjen",
+    "activityCallNotScoredMessage": "Ocjenjivanje onoga što kažete u pozivu zahtijeva Pro. I dalje možete zvati i igrati.",
+    "activityCallAnyway": "Ipak nazovi",
+    "activityCallNotReachable": "Još ih se ne može nazvati. Pokušajte ponovno kada otvore aplikaciju.",
+    "activityCallNoFriends": "Još nema kontakata za pozivanje. Prvo započnite razgovor s nekim.",
+    "playLevelEasyDescription": "Tekstualne i glasovne poruke s prijevodom, gramatikom i pomoći za riječi.",
+    "playLevelMediumDescription": "Tekstualne i glasovne poruke samo s pomoći za riječi.",
+    "playLevelHardDescription": "Glasovni pozivi u stvarnom vremenu.",
+    "tutorialSequenceTitlePlayLevels": "Odabir razine",
+    "tutorialPlayLevels": "Zaradite više XP-a na višim razinama težine.",
+    "proFeatureListening": "Vježba slušanja i vodiči za izgovor",
+    "proFeatureSpeaking": "Autentična vježba govora",
+    "proFeatureVoiceCalls": "Glasovni pozivi s umjetnom inteligencijom u stvarnom vremenu",
+    "proFeatureTranslationGrammar": "Interaktivni prijevod i pomoć s gramatikom",
+    "leaveThisActivity": "Napustiti ovu aktivnost?",
+    "subscriptionFreeUntilNoCard": "Besplatno do {date}. Nema kartice u evidenciji, tako da vaš plan tada završava.",
+    "subscriptionNoCardEndsOn": "Nema kartice u evidenciji, tako da vaš plan završava {date}.",
+    "subscriptionFullPriceFrom": "Puna cijena ({price}) od {date}",
+    "subscriptionFullPriceFromDate": "Puna cijena od {date}",
+    "addACard": "Dodajte karticu",
+    "fullPriceStruck": "Puna cijena {price}",
+    "goals": "Ciljevi",
+    "activityQuestions": "Pitanja",
+    "goalXpEach": "+{xp} XP svaki",
+    "jumpToActivityMedia": "Skoči na fotografiju ili videozapis",
+    "allGoalsCompletedHint": "Svi ciljevi ispunjeni. Kliknite ovdje kada završite s čavrljanjem.",
+    "allGoalsCompletedHintTouch": "Svi ciljevi ispunjeni. Dodirnite ovdje kada završite s čavrljanjem.",
+    "allQuestionsAnsweredHint": "Sva pitanja odgovorena. Kliknite ovdje kada završite s čavrljanjem.",
+    "allQuestionsAnsweredHintTouch": "Sva pitanja odgovorena. Dodirnite ovdje kada završite s čavrljanjem.",
+    "protectedRefusedMediaOutside": "Slike i videozapisi izvan ovog tečaja su isključeni.",
+    "protectedRefusedMedia": "Slike i videozapisi su isključeni.",
+    "coursePlanNotChanged": "Plan tečaja nije promijenjen. Provjerite vezu i pokušajte ponovno.",
+    "courseCanDoListNotSaved": "Vaš je tečaj izrađen, ali njegov popis {canDo} nije spremljen. Provjerite vezu i pokušajte ponovno.",
+    "coursePlanSavedCanDoListNotSaved": "Plan tečaja je spremljen, ali popis {canDo} nije. Provjerite vezu i pokušajte ponovno.",
+    "protectedRefusedSetBy": "{refusal} Postavio/la {teacher}.",
+    "whoCanJoin": "Tko se može pridružiti?",
+    "approvalRequired": "Potrebno odobrenje",
+    "courseAccessCodeNote": "Studenti s vašim kodom tečaja ili pozivnicom mogu se odmah pridružiti, bez obzira na vaš odabir.",
+    "requireAnalyticsAccessSummary": "Učenici dijele svoj napredak u učenju s vama kada se pridruže.",
+    "courseAccessProtected": "Zaštićeno",
+    "courseKindPublicDesc": "Za globalne zajednice učenja.\nNavedeno u pretrazi tečajeva. Svatko se može pridružiti.",
+    "courseKindApprovalRequiredDesc": "Za online škole s ograničenim upisom.\nNavedeno u pretrazi tečajeva. Vi odobravate tko se pridružuje.",
+    "courseKindPrivateDesc": "Za institucije bez otvorenog upisa.\nNije navedeno u pretrazi tečajeva. Vi kontrolirate tko se pridružuje.",
+    "courseKindProtectedDesc": "Za institucije s maloljetnicima.\nNije navedeno u pretrazi tečajeva. Vi kontrolirate tko se pridružuje. Studentskim računima upravlja ovaj tečaj.",
+    "courseKindProtectedHow": "Samo provjereni edukator može napraviti zaštićeni tečaj, s nadzorne ploče edukatora.",
+    "courseKindProtectedLocked": "Ovaj je tečaj zaštićen. Njegova se vrsta može promijeniti samo s nadzorne ploče edukatora.",
+    "signedInAs": "Prijavljeni ste kao {account}",
+    "notYou": "Niste vi?",
+    "userRole": "Uloga",
+    "showEmojis": "Prikaži emotikone",
+    "showTranscriptions": "Prikaži transkripcije",
+    "readAloudMicUnavailableTitle": "Nema dostupnog mikrofona",
+    "readAloudMicUnavailableBody": "Za vježbanje govora potreban je mikrofon. Do kraja ove sesije, riječi koje biste čitali naglas postat će vježbe značenja.",
+    "practiceSkillPausedToday": "Danas ste vježbali ove riječi na ovaj način. Pokušajte ponovno sutra.",
+    "practiceSkillNeedsConnection": "Potrebna je internetska veza.",
+    "practiceSkillMeaningOnly": "Ova vježba pokriva samo značenja.",
+    "playLevelEasyTileLine": "Puna pomoć",
+    "playLevelMediumTileLine": "Pomoć za riječi",
+    "playLevelHardTileLine": "Glasovni poziv",
+    "moderationRefusedName": "Automatski filtar ne dopušta ovo ime. Odaberite drugo ime. Ako mislite da je ovo pogreška, recite svom učitelju.",
+    "moderationRefusedUsername": "Automatski filtar ne dopušta ovo korisničko ime. Odaberite drugo korisničko ime. Ako mislite da je ovo pogreška, recite svom učitelju.",
+    "accountPausedSendRetry": "Slanje neuspješno. Pokušajte ponovo za trenutak.",
+    "translationOffInMedium": "Prijevod je isključen u {level}.",
+    "writingHelpOffInMedium": "Pomoć pri pisanju isključena je u {level}.",
+    "freeProCodeOffer": "{months, plural, =1{Ovaj vam kôd daje 1 mjesec Proa besplatno.} other{Ovaj vam kôd daje {months} mjeseci Proa besplatno.}}",
+    "claimFreePro": "Zatražite besplatni Pro",
+    "claimFreeProOnWeb": "Zatražite na webu",
+    "freeProClaimed": "Imate Pro do {date}.",
+    "alreadyHaveProUntil": "Već imate Pro do {date}. Ovaj kôd je još neiskorišten, tako da ga možete proslijediti.",
+    "alreadyHavePro": "Već imate Pro. Ovaj kôd je još neiskorišten, tako da ga možete proslijediti.",
+    "practiceGrammarName": "Naziv gramatike",
+    "practiceCorrectionReview": "Pregled ispravaka",
+    "practiceGrammarTypeNothingNow": "Trenutno nema ničega za vježbanje na ovaj način. Nastavite razgovarati ili pokušajte ponovno sutra.",
+    "grammarPractice": "Vježbanje gramatike",
+    "vocabPractice": "Vježbanje rječnika",
+    "courseInviteEmailHint": "Koristite {email} kako bi vas tečaj pronašao.",
+    "courseInviteOtherEmailMessage": "I dalje ćete se pridružiti tečaju.",
+    "accountPausedByCourse": "{course} je pauzirao vaš račun. Za upite kontaktirajte administratore tečaja.",
+    "accountPausedByYourCourse": "Vaš tečaj je pauzirao vaš račun. Za upite kontaktirajte administratore tečaja.",
+    "accountPausedByPangea": "Pangea je pauzirala vaš račun. Za upite kontaktirajte Pangea podršku."
 }

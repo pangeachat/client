@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/chat_details/activity_suggestion_card.dart';
@@ -57,6 +58,7 @@ void main() {
     ActivityPlanModel? plan,
     bool played = false,
     int xpEarned = 0,
+    PlayLevel? playLevel,
     VoidCallback? onTap,
     VoidCallback? onClose,
   }) async {
@@ -74,6 +76,7 @@ void main() {
               openSlots: 0,
               played: played,
               xpEarned: xpEarned,
+              playLevel: playLevel,
               onTap: onTap ?? () {},
               onClose: onClose,
             ),
@@ -90,6 +93,20 @@ void main() {
 
     expect(find.byType(ActivitySuggestionCard), findsOneWidget);
     expect(find.text('Un café, por favor'), findsOneWidget);
+
+    // Let the photo's failed load run out its retry timer.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 30));
+  });
+
+  testWidgets('a level shown on the card follows the mode, joined by a dot', (
+    tester,
+  ) async {
+    await pumpCard(tester, plan: plan, playLevel: PlayLevel.hard);
+    expect(find.text('Roleplay · Hard'), findsOneWidget);
+
+    await pumpCard(tester, plan: plan);
+    expect(find.text('Roleplay'), findsOneWidget);
 
     // Let the photo's failed load run out its retry timer.
     await tester.pumpWidget(const SizedBox.shrink());

@@ -82,8 +82,8 @@ class WorkspaceRightPanel extends StatelessWidget {
     String? closeButtonLabel;
     if (token is SettingsPagePanelToken) {
       final settingsToken = token as SettingsPagePanelToken;
-      closeButtonLabel = SettingsPageEnum.fromString(
-        settingsToken.param?.subpage,
+      closeButtonLabel = SettingsPageEnum.fromParam(
+        settingsToken.param,
       ).title(l10n);
     }
     // An analytics drilldown (Level / Vocab / Grammar / Activities) is named
@@ -133,7 +133,7 @@ class WorkspaceRightPanel extends StatelessWidget {
         ),
       ),
       SettingsPagePanelToken(param: final param) => () {
-        final settingsPage = SettingsPageEnum.fromString(param?.subpage);
+        final settingsPage = SettingsPageEnum.fromParam(param);
         final settingsCloseButton = IconButton(
           tooltip: leadingTooltip,
           icon: Icon(leadingIcon),

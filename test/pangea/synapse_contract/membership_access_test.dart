@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_extension.dart';
+import 'package:fluffychat/features/course_access/course_access.dart';
+import 'package:fluffychat/features/course_access/course_access_room_extension.dart';
 import 'package:fluffychat/features/join_codes/join_rule_extension.dart';
 import 'package:fluffychat/features/join_codes/knock_with_code_extension.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
@@ -124,6 +126,44 @@ void main() {
     });
   });
 
+  // joining-courses.instructions.md § Course access (#9359): each setting is a
+  // directory listing plus a join rule, and switching keeps the course code.
+  group('course access settings', () {
+    test('each setting lands on the server and reads back', () async {
+      final (roomId, code) = await makeCourse(suffix: 'course-access');
+      final room = clientA.getRoomById(roomId)!;
+
+      for (final access in [
+        CourseAccess.public,
+        CourseAccess.private,
+        CourseAccess.approvalRequired,
+      ]) {
+        await room.setCourseAccess(access);
+
+        expect(
+          await clientA.getRoomVisibilityOnDirectory(roomId),
+          access.visibility,
+        );
+        final joinRules = (await ContractHarness.serverState(
+          clientA,
+          roomId,
+        ))['m.room.join_rules']?[''];
+        expect(joinRules?['join_rule'], access.joinRule.name);
+        expect(
+          joinRules?['access_code'],
+          code,
+          reason: 'changing access must not lose the course code',
+        );
+
+        await ContractHarness.waitUntil(
+          clientA,
+          () => room.joinRules == access.joinRule,
+        );
+        expect(await room.fetchCourseAccess(), access);
+      }
+    });
+  });
+
   group('knock_with_code module endpoint', () {
     test('a valid code yields a server-side invite', () async {
       final (roomId, code) = await makeCourse(suffix: 'knock');
@@ -152,6 +192,25 @@ void main() {
       final again = await clientB.knockWithCode(code);
       expect(again.alreadyJoined, contains(roomId));
       expect(again.roomIds, isNot(contains(roomId)));
+    });
+
+    test('a Matrix knock from a joined member is a M_FORBIDDEN', () async {
+      final (roomId, code) = await makeCourse(suffix: 'member-knock');
+      await clientB.knockWithCode(code);
+      await clientB.joinRoomByIdWithAccessCheck(roomId);
+
+      // The course preview reads this refusal as "already in" and takes the
+      // course from the server (knockUnlessJoined, #10069).
+      await expectLater(
+        clientB.knockRoom(roomId),
+        throwsA(
+          isA<MatrixException>().having(
+            (e) => e.error,
+            'errcode',
+            MatrixError.M_FORBIDDEN,
+          ),
+        ),
+      );
     });
 
     test('an unknown code is a typed 404, not a silent empty 200', () async {
@@ -363,9 +422,9 @@ void main() {
 
       await space.leaveSpace();
 
-      // SERVER truth, not the local cache: leaveSpace swallows failures and
-      // the SDK drops rooms locally even when the server refuses the leave —
-      // a local-cache assertion here is green by construction.
+      // SERVER truth, not the local cache: leaveSpace swallows a chat's
+      // failed leave, and the SDK drops a room locally when the server calls
+      // it unknown — a local-cache assertion here is green by construction.
       final spaceState = await ContractHarness.serverState(clientA, spaceId);
       expect(
         spaceState['m.room.member']?[clientA.userID]?['membership'],

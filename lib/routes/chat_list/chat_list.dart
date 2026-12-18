@@ -9,20 +9,20 @@ import 'package:flutter_shortcuts_new/flutter_shortcuts_new.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_preview_client_extension.dart';
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_handler.dart';
-import 'package:fluffychat/features/join_codes/join_rule_extension.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
-import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/panel_types_enum.dart';
 import 'package:fluffychat/features/navigation/room_id_url.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/features/subscription/widgets/subscription_snackbar.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -516,17 +516,28 @@ class ChatListController extends State<ChatList>
           final handler = JoinRoomAnalyticsAccessHandler(joinResp, room);
           await handler.handle(context);
         } catch (err, s) {
-          ErrorHandler.logError(e: err, s: s, data: {"roomId": room.id});
+          final refusal = ProtectedRefusal.fromError(err);
+          ErrorHandler.logError(
+            e: err,
+            s: s,
+            data: {"roomId": room.id},
+            level: refusal != null ? SentryLevel.info : null,
+          );
+          if (refusal != null && mounted) {
+            ScaffoldMessenger.of(context).showSnackBarAnnounced(
+              SnackBar(
+                content: Text(
+                  refusal.message(L10n.of(context), viewer: client.userID),
+                ),
+              ),
+              assertive: true,
+            );
+          }
         }
         continue;
       }
 
       if (isSpace) {
-        // If user joined via code, don't show invite popup
-        final roomCode = room.joinCode?.toLowerCase();
-        final cachedCode = SpaceCodeRepo.recentCode?.toLowerCase();
-        if (cachedCode == roomCode) continue;
-
         final joinResp = await SpaceTapUtil.onInviteTap(context, room);
         if (joinResp == null) continue;
 

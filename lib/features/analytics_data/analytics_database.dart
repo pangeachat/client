@@ -18,6 +18,7 @@ import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics_data/derived_analytics_data_model.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 
 import 'package:matrix/src/database/database_file_storage_stub.dart'
@@ -41,9 +42,15 @@ class AnalyticsDatabaseClosedException implements Exception {
   /// still reported.
   final bool closedBySignOut;
 
+  /// Whether a reload closed the store when it opened a new one in its place
+  /// ([AnalyticsDatabase.close]). A read still running on the old one fails
+  /// this way, so it is dropped like [closedBySignOut].
+  final bool closedByReload;
+
   const AnalyticsDatabaseClosedException(
     this.databaseName, {
     this.closedBySignOut = false,
+    this.closedByReload = false,
   });
 
   @override
@@ -143,6 +150,9 @@ class AnalyticsDatabase with DatabaseFileStorage {
   /// close this instance only learned of from a failure.
   bool _deleted = false;
 
+  /// Whether [close] (a reload replacing this store) is what closed it.
+  bool _replaced = false;
+
   /// Whether this instance's store has been closed or deleted.
   ///
   /// Every box operation runs against a single cached connection — on web,
@@ -155,7 +165,16 @@ class AnalyticsDatabase with DatabaseFileStorage {
   /// [_isClosedStoreError]).
   bool get isClosed => _isClosed;
 
+  bool _opened = false;
+
+  /// Opens the store once; a second call keeps the open one. Opening again
+  /// replaced the collection and left the first connection open with nothing
+  /// to close it. On web that connection blocked [delete] forever, so a
+  /// sign-out the server caused never finished and the app stayed on the
+  /// signed-in screen (#10085).
   Future<void> open() async {
+    if (_opened) return;
+    _opened = true;
     _collection = await BoxCollection.open(
       name,
       {
@@ -194,6 +213,26 @@ class AnalyticsDatabase with DatabaseFileStorage {
     _derivedStatsBox = _collection.openBox<Map>(_derivedStatsBoxName);
   }
 
+  /// Closes this store's connection once the writes already queued have run.
+  /// A reload calls it on the store it replaces: a connection left open
+  /// blocks the store's deletion at sign-out on web (#10085).
+  Future<void> close() async {
+    if (_isClosed) return;
+    _isClosed = true;
+    _replaced = true;
+    Sentry.addBreadcrumb(
+      Breadcrumb(
+        message: 'AnalyticsDatabase.close: replaced by a reload',
+        data: {'database': name},
+      ),
+    );
+    // On native the new store shares this sqflite handle (sqflite returns one
+    // instance per path), so closing it would close the new store too; there
+    // is no second connection to leak there.
+    if (database != null) return;
+    await _lock.synchronized(_collection.close);
+  }
+
   Future<void> delete() async {
     // Latched BEFORE the await, not after: `deleteDatabase` closes the
     // connection as its first step, so anything that reaches a box during the
@@ -225,6 +264,27 @@ class AnalyticsDatabase with DatabaseFileStorage {
     await _collection.clear();
   }
 
+  /// Clears what came from the analytics room, so that it is read again. Uses
+  /// the server hasn't accepted yet stay on the device until it has
+  /// (analytics-system.instructions.md, "Local-First, Sync-Later").
+  Future<void> clearServerData() => _transaction(() async {
+    await _serverConstructsBox.clear();
+    await _aggregatedServerVocabConstructsBox.clear();
+    await _aggregatedServerMorphConstructsBox.clear();
+    await _derivedStatsBox.clear();
+    // Whose store it is, and in which language, still holds. Without them the
+    // next start would take its words for another account's.
+    // So does the record of an unfinished upload, whose uses also stay.
+    final keys = await _lastEventTimestampBox.getAllKeys();
+    await _lastEventTimestampBox.deleteAll([
+      for (final key in keys)
+        if (key != ModelKey.userId &&
+            key != 'current_language' &&
+            !key.endsWith('|$_unfinishedUploadKey'))
+          key,
+    ]);
+  });
+
   /// Drop the boxes' in-memory decoded-value caches without touching stored
   /// data, so a benchmark can measure cold (storage-backed) reads.
   @visibleForTesting
@@ -248,7 +308,11 @@ class AnalyticsDatabase with DatabaseFileStorage {
   /// without [_lock], so they never queue behind a write.
   Future<T> _guard<T>(Future<T> Function() action) async {
     if (_isClosed) {
-      throw AnalyticsDatabaseClosedException(name, closedBySignOut: _deleted);
+      throw AnalyticsDatabaseClosedException(
+        name,
+        closedBySignOut: _deleted,
+        closedByReload: _replaced,
+      );
     }
 
     try {
@@ -273,7 +337,11 @@ class AnalyticsDatabase with DatabaseFileStorage {
           ),
         );
       }
-      throw AnalyticsDatabaseClosedException(name, closedBySignOut: _deleted);
+      throw AnalyticsDatabaseClosedException(
+        name,
+        closedBySignOut: _deleted,
+        closedByReload: _replaced,
+      );
     }
   }
 
@@ -323,6 +391,35 @@ class AnalyticsDatabase with DatabaseFileStorage {
     if (timestampString == null) return null;
     return DateTime.parse(timestampString);
   });
+
+  static const String _unfinishedUploadKey = 'unfinished_upload';
+
+  Future<UnfinishedUpload?> getUnfinishedUpload(String language) =>
+      _guard(() async {
+        final stored = await _lastEventTimestampBox.get(
+          _langKey(_unfinishedUploadKey, language),
+        );
+        return stored == null ? null : UnfinishedUpload.fromJsonString(stored);
+      });
+
+  Future<bool> hasUnfinishedUpload() => _guard(
+    () async => (await _lastEventTimestampBox.getAllKeys()).any(
+      (key) => key.endsWith('|$_unfinishedUploadKey'),
+    ),
+  );
+
+  Future<void> saveUnfinishedUpload(String language, UnfinishedUpload upload) =>
+      _transaction(() => _writeUnfinishedUpload(language, upload));
+
+  Future<void> _writeUnfinishedUpload(
+    String language,
+    UnfinishedUpload? upload,
+  ) {
+    final key = _langKey(_unfinishedUploadKey, language);
+    return upload == null
+        ? _lastEventTimestampBox.delete(key)
+        : _lastEventTimestampBox.put(key, upload.toJsonString());
+  }
 
   Future<String?> getCurrentLanguage() => _guard(() async {
     return _lastEventTimestampBox.get('current_language');
@@ -595,18 +692,34 @@ class AnalyticsDatabase with DatabaseFileStorage {
   ///
   /// [trimmedBatches] replaces the uses of a batch the server accepted only
   /// part of with the part it did not accept (#9511).
+  ///
+  /// [unfinishedUpload] replaces the language's record, and null removes it.
+  /// It is written in one database transaction with the batches ([_transaction]
+  /// is only a lock), so the app closing partway can't leave the two in
+  /// disagreement.
   Future<void> clearLocalConstructData(
     String language, {
     required Iterable<String> batchKeys,
     Map<String, List<OneConstructUse>> trimmedBatches = const {},
+    UnfinishedUpload? unfinishedUpload,
   }) async {
     await _transaction(() async {
-      await _localConstructsBox.deleteAll(batchKeys.toList());
-      for (final batch in trimmedBatches.entries) {
-        await _localConstructsBox.put(
-          batch.key,
-          batch.value.map((u) => u.toJson()).toList(),
-        );
+      try {
+        await _collection.transaction(() async {
+          await _writeUnfinishedUpload(language, unfinishedUpload);
+          await _localConstructsBox.deleteAll(batchKeys.toList());
+          for (final batch in trimmedBatches.entries) {
+            await _localConstructsBox.put(
+              batch.key,
+              batch.value.map((u) => u.toJson()).toList(),
+            );
+          }
+        });
+      } catch (_) {
+        // The boxes' caches already hold the writes the store rolled back.
+        _lastEventTimestampBox.clearQuickAccessCache();
+        _localConstructsBox.clearQuickAccessCache();
+        rethrow;
       }
 
       final survivors = await _readLocalUses(language);
@@ -813,7 +926,7 @@ class AnalyticsDatabase with DatabaseFileStorage {
   });
 
   /// Sum of `xp` over a raw `uses` JSON list, mirroring
-  /// [OneConstructUse.fromJson]'s `xp ?? useType.pointValue` fallback.
+  /// [OneConstructUse.fromJson]'s `xp ?? useType.unrecordedXP` fallback.
   static int _rawUsesXP(dynamic uses) {
     if (uses is! List) return 0;
     var total = 0;
@@ -825,7 +938,7 @@ class AnalyticsDatabase with DatabaseFileStorage {
       } else if (xp is num) {
         total += xp.toInt();
       } else {
-        total += ConstructUseTypeEnum.fromString(u['useType']).pointValue;
+        total += ConstructUseTypeEnum.fromString(u['useType']).unrecordedXP;
       }
     }
     return total;

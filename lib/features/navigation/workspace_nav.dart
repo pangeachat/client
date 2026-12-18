@@ -293,11 +293,13 @@ abstract class WorkspaceNav {
   /// the analytics master: it hides that surface while live, so closing it
   /// could never reveal it. See `routing.instructions.md`.
   /// [missionId] scopes the session to a Mission's target vocabulary (#9438);
-  /// the scope rides the token so it survives a panel swap and can be linked.
+  /// [activityRoomId] scopes it to that activity session's words (#10060).
+  /// The scope rides the token so it survives a panel swap and can be linked.
   static String openPractice(
     Uri current,
     ConstructTypeEnum type, {
     String? missionId,
+    String? activityRoomId,
   }) => _mutateBoth(
     current,
     (left) => left.where((t) => t.type != PanelTypesEnum.session).toList(),
@@ -311,6 +313,7 @@ abstract class WorkspaceNav {
           AnalyticsPracticeTokenParam(
             constructType: type,
             missionId: missionId,
+            activityRoomId: activityRoomId,
           ),
         ),
       );
@@ -436,7 +439,7 @@ abstract class WorkspaceNav {
     return next;
   });
 
-  /// Open a course-management page (invite / edit / access / permissions /
+  /// Open a course-management page (invite / edit / permissions /
   /// emotes / change-course) as the course card's DETAIL — a `coursepage` panel
   /// beside the `course` master that coexists when width allows and folds to a
   /// push when not, mirroring settings menu→page ([openSettings]). The card's
@@ -886,6 +889,7 @@ abstract class WorkspaceNav {
     Uri current, {
     String? page,
     String? planId,
+    String? roomId,
     bool closeSections = false,
     bool seatMenu = true,
   }) {
@@ -900,7 +904,7 @@ abstract class WorkspaceNav {
       });
     } else {
       final detail = SettingsPagePanelToken(
-        SettingsTokenParam(subpage: page, planId: planId),
+        SettingsTokenParam(subpage: page, planId: planId, roomId: roomId),
       );
       next = _mutate(current, 'right', (tokens) {
         final result = tokens
@@ -924,6 +928,16 @@ abstract class WorkspaceNav {
       (left) => left.where((t) => !t.type.isLeftSection).toList(),
     );
   }
+
+  /// The room id of the course whose "Managed by" settings page is open in
+  /// [current], or null.
+  static String? openManagedRoomId(Uri current) => parseOpenPanels(current)
+      .right
+      .whereType<SettingsPagePanelToken>()
+      .map((t) => t.param)
+      .where((p) => p?.subpage == SettingsTokenParam.managedPage)
+      .map((p) => p?.roomId)
+      .firstOrNull;
 
   /// Close the settings/profile MENU master, dropping only the `settings`
   /// token — closing a panel drops its token and nothing else

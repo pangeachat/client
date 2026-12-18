@@ -9,6 +9,7 @@ import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/bot_seat_note.dart';
 import 'package:fluffychat/routes/chat/events/constants/message_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/chat/events/extensions/pangea_event_extension.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/filtered_timeline_extension.dart';
 
 extension VisibleInGuiExtension on List<Event> {
@@ -95,6 +96,9 @@ extension IsStateExtension on Event {
 
   // #Pangea
   bool get isVisibleInPangeaGui {
+    // A call played for an activity leaves nothing to see in its DM (unless
+    // missed), not even when it is the event a link jumps to.
+    if (isHiddenActivityCallCard) return false;
     if (!room.showActivityChatUI) {
       return type != EventTypes.RoomMember ||
           (roomMemberChangeType != RoomMemberChangeType.avatar &&

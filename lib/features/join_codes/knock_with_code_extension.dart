@@ -4,6 +4,7 @@ import 'package:http/http.dart' hide Client;
 import 'package:matrix/matrix.dart';
 import 'package:matrix/matrix_api_lite/generated/api.dart';
 
+import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 
@@ -32,10 +33,12 @@ extension KnockWithCodeApiExtension on Api {
       // retry dialog.
       // Malformed bytes are let through: an error body that is not text is
       // not the banned shape, and falls to the typed failure below.
-      final banned = BannedFromRoomException.fromErrorBody(
-        utf8.decode(responseBody, allowMalformed: true),
-      );
+      final errorBody = utf8.decode(responseBody, allowMalformed: true);
+      final banned = BannedFromRoomException.fromErrorBody(errorBody);
       if (banned != null) throw banned;
+      // Refused by a Protected course: the refusal, so the join says why.
+      final refused = ProtectedRefusal.exceptionFromBody(errorBody);
+      if (refused != null) throw refused;
       throw PangeaHttpException.fromStreamedResponse(
         request,
         response,

@@ -9,6 +9,7 @@ import 'package:fluffychat/routes/chat/calls/call_audio_download.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_event.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_merge_coordinator.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_merged_event.dart';
+import 'package:fluffychat/routes/chat/calls/call_audio_opus.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_pending_store.dart';
 import 'package:fluffychat/routes/chat/calls/call_breadcrumb.dart';
 import 'package:fluffychat/routes/chat/calls/call_half_resume.dart';
@@ -266,6 +267,9 @@ class CallService {
     coordinator = CallAudioMergeCoordinator(
       relationsFetch: relationsFetcherFor(client),
       download: callAudioDownloaderFor(client),
+      // #Pangea
+      encode: encodeCallAudioOpus,
+      // Pangea#
       upload: uploadCallAudio,
       // Room-aware: one coordinator sends the merges of calls across many rooms,
       // so the target room travels with each send. A room the client no longer
@@ -1144,6 +1148,28 @@ class CallService {
     Room room, {
     required String membershipEventId,
     required bool video,
+  }) => _ring(room, membershipEventId: membershipEventId, video: video);
+
+  /// [ring] for a call played for an activity session: the same ring, tagged
+  /// with [activityRoomId] (activities-by-call contract, section 2). Its own
+  /// method so [ring]'s signature, which test doubles override, is unchanged.
+  Future<String?> ringForActivity(
+    Room room, {
+    required String membershipEventId,
+    required bool video,
+    required String activityRoomId,
+  }) => _ring(
+    room,
+    membershipEventId: membershipEventId,
+    video: video,
+    activityRoomId: activityRoomId,
+  );
+
+  Future<String?> _ring(
+    Room room, {
+    required String membershipEventId,
+    required bool video,
+    String? activityRoomId,
   }) async {
     // One transaction id across both attempts, and a different one for every
     // call. A send whose response is lost may already have reached the server,
@@ -1178,6 +1204,7 @@ class CallService {
       membershipEventId: membershipEventId,
       senderDeviceId: client.deviceID!,
       video: video,
+      activityRoomId: activityRoomId,
     ).toContent(DateTime.now());
 
     // If both attempts lose their response while the event itself lands, the

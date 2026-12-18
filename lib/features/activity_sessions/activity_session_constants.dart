@@ -33,6 +33,10 @@ class ActivitySessionConstants {
   /// body is fetched live through choreo.
   static const String versionId = 'version_id';
   static const String sourceCourseId = 'source_course_id';
+
+  /// How the session is played (`easy`, `medium` or `hard`), written once into
+  /// the `pangea.activity_plan` content at creation. Absent reads as easy.
+  static const String playLevel = 'play_level';
   // Pin-resolution outcome carried alongside the plan for analytics: whether
   // the pinned version was evicted (latest served instead) and why it degraded.
   static const String usedFallbackVersion = 'used_fallback_version';

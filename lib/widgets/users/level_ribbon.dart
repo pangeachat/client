@@ -125,16 +125,26 @@ class LevelRibbon extends StatelessWidget {
             alignment: Alignment.center,
             children: [
               ribbon,
-              // The number sits slightly above the ribbon's notched base.
+              // The number sits slightly above the ribbon's notched base. The
+              // ribbon keeps its size at every text size (#9948): the number
+              // grows until it fills the ribbon, then stops.
               Padding(
-                padding: EdgeInsets.only(bottom: height * 0.11),
-                child: Text(
-                  '$level',
-                  style: TextStyle(
-                    fontSize: height * 0.42,
-                    height: 1.0,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
+                padding: EdgeInsets.fromLTRB(
+                  width * 0.06,
+                  0.0,
+                  width * 0.06,
+                  height * 0.11,
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    '$level',
+                    style: TextStyle(
+                      fontSize: height * 0.42,
+                      height: 1.0,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
                   ),
                 ),
               ),

@@ -68,6 +68,7 @@ void main() {
           required bool captureRefused,
           required bool drainComplete,
           String? langCode,
+          int? spokenMs,
         }) async {
           order.add('transcript');
           transcriptAttempts.add(segments.map((s) => s.text).toList());
@@ -104,6 +105,7 @@ void main() {
             required bool captureRefused,
             required bool drainComplete,
             String? langCode,
+            int? spokenMs,
           }) async => (
             content: {'segments': segments.map((s) => s.text).toList()},
             txnId: 'transcript-txn',

@@ -10,6 +10,7 @@ import 'package:fluffychat/routes/chat/calls/call_audio_download.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_merge.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_merge_decision.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_merged_writer.dart';
+import 'package:fluffychat/routes/chat/calls/call_audio_opus.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_repo.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_repo.dart';
 
@@ -106,6 +107,7 @@ class CallAudioMergeCoordinator {
     required Set<String> Function(String roomId) participants,
     required String Function() myUserId,
     required String? Function() myDeviceId,
+    CallAudioEncoder? encode,
     CallAudioMerger? mix,
     DateTime Function()? clock,
     Timer Function(Duration, void Function())? oneShotTimer,
@@ -115,11 +117,12 @@ class CallAudioMergeCoordinator {
     this.attemptCap = 6,
     this.stageTimeout = const Duration(seconds: 60),
     this.drainInterval = const Duration(minutes: 5),
-    this.indexTtl = const Duration(days: 7),
+    this.indexTtl = defaultIndexTtl,
     this.mergeCeiling = _defaultMergeCeiling,
     this.maxConcurrent = 2,
   }) : _relationsFetch = relationsFetch,
        _download = download,
+       _encode = encode,
        _upload = upload,
        _send = send,
        _index = index,
@@ -145,6 +148,10 @@ class CallAudioMergeCoordinator {
   final RelationsFetcher _relationsFetch;
   final CallAudioDownloader _download;
   final CallAudioMergeUploader _upload;
+
+  /// Encodes the mix for upload ([encodeCallAudioOpus] in the app); null
+  /// uploads the WAV.
+  final CallAudioEncoder? _encode;
   final CallAudioMergeRoomSender _send;
   final CallAudioMerger _mix;
   final ExpiringStorageBox _index;
@@ -187,6 +194,9 @@ class CallAudioMergeCoordinator {
   /// is what actually bounds the index; the box's own TTL is a secondary GC and
   /// should be `>=` this.
   final Duration indexTtl;
+
+  /// How long a call is waited on for its merge before it is dropped.
+  static const defaultIndexTtl = Duration(days: 7);
 
   /// The merged-output ceiling handed to the mixer (see [_defaultMergeCeiling]).
   final Duration mergeCeiling;
@@ -539,18 +549,40 @@ class CallAudioMergeCoordinator {
       // Step 6: upload. Disposal check immediately before (rule 6). Not raced
       // against the stage timeout, and kept the moment it lands (rule 8).
       if (_superseded(gen, attempt)) return;
+      // #Pangea
+      // Uploaded as Ogg Opus (the WAV when the codec fails). The mix is a
+      // canonical 44-byte-header WAV (pcm16ToWav), so its samples follow it.
+      final encode = _encode;
+      final audio = encode == null || result.wav.length < 44
+          ? CallAudioUpload(
+              bytes: result.wav,
+              codec: kCallAudioWavCodec,
+              mimetype: kCallAudioWavMimetype,
+              filename: 'call_audio_merged.wav',
+            )
+          : await callAudioForUpload(
+              Uint8List.sublistView(result.wav, 44),
+              sampleRate: result.sampleRate,
+              channels: result.channels,
+              encode: encode,
+            );
+      if (_superseded(gen, attempt)) return;
       final url = await _upload(
-        result.wav,
-        filename: 'call_audio_merged.wav',
-        contentType: 'audio/wav',
+        audio.bytes,
+        filename: audio.isOpus
+            ? 'call_audio_merged.ogg'
+            : 'call_audio_merged.wav',
+        contentType: audio.mimetype,
       );
       final uploaded = (
         url: url,
-        size: result.wav.length,
+        size: audio.bytes.length,
         durationMs: result.durationMs,
         sampleRate: result.sampleRate,
         channels: result.channels,
+        codec: audio.codec,
       );
+      // Pangea#
       await _keepUpload(key, coverage, uploaded);
       if (_superseded(gen, attempt)) return;
 
@@ -636,7 +668,10 @@ class CallAudioMergeCoordinator {
       send: (content, txnId) => _send(roomId, content, txnId),
       callKey: callKey,
       url: uploaded.url.toString(),
-      mimetype: 'audio/wav',
+      mimetype: uploaded.codec == kCallAudioOpusCodec
+          ? kCallAudioOggMimetype
+          : kCallAudioWavMimetype,
+      codec: uploaded.codec,
       size: uploaded.size,
       durationMs: uploaded.durationMs,
       sampleRate: uploaded.sampleRate,
@@ -832,6 +867,7 @@ class CallAudioMergeCoordinator {
         'durationMs': uploaded.durationMs,
         'sampleRate': uploaded.sampleRate,
         'channels': uploaded.channels,
+        'codec': uploaded.codec,
       },
     });
   }
@@ -860,12 +896,15 @@ class CallAudioMergeCoordinator {
     }
     final uri = Uri.tryParse(url);
     if (uri == null) return null;
+    final codec = raw['codec'];
     return (
       url: uri,
       size: size,
       durationMs: durationMs,
       sampleRate: sampleRate,
       channels: channels,
+      // Kept before Opus: a WAV.
+      codec: codec is String ? codec : kCallAudioWavCodec,
     );
   }
 
@@ -1039,6 +1078,7 @@ typedef _MergedUpload = ({
   int durationMs,
   int sampleRate,
   int channels,
+  String codec,
 });
 
 /// One in-flight attempt's mutable coordination state.

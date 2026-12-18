@@ -12,7 +12,8 @@ enum TutorialEnum {
   coursePlan(isOrientation: true),
   appTour(isOrientation: true),
   openSessions(isOrientation: true),
-  activityRoles(isOrientation: true);
+  activityRoles(isOrientation: true),
+  playLevels(isOrientation: true);
 
   /// Orientation tutorials teach the app itself — where things are, what to do
   /// first — so they are exempt from the subscription gate: a learner who
@@ -34,6 +35,7 @@ enum TutorialEnum {
     TutorialEnum.appTour => TutorialStepTemplates.appTour,
     TutorialEnum.openSessions => TutorialStepTemplates.openSessions,
     TutorialEnum.activityRoles => TutorialStepTemplates.activityRoles,
+    TutorialEnum.playLevels => TutorialStepTemplates.playLevels,
   };
 
   int get stepCount => stepTemplates.length;
@@ -63,6 +65,7 @@ enum TutorialEnum {
     TutorialEnum.appTour => InstructionsEnum.appTourTutorial,
     TutorialEnum.openSessions => InstructionsEnum.openSessionsTutorial,
     TutorialEnum.activityRoles => InstructionsEnum.activityRolesTutorial,
+    TutorialEnum.playLevels => InstructionsEnum.playLevelsTutorial,
   };
 
   bool get _hasBeenSeen => _instructionsEnum.isToggledOff;

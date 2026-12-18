@@ -137,7 +137,7 @@ class OneConstructUse {
         timeStamp: DateTime.parse(json['timeStamp']),
         sessionId: json['sessionId'] is String ? json['sessionId'] : null,
       ),
-      xp: json['xp'] ?? useType.pointValue,
+      xp: json['xp'] ?? useType.unrecordedXP,
       // Absent on every row written before bucketing existed, and on every row
       // an older client wrote, so a missing count is one occurrence.
       count: json['count'] as int? ?? 1,

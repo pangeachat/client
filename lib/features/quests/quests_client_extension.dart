@@ -126,18 +126,29 @@ extension QuestsClientExtension on Client {
   /// activities.instructions.md, "Saving and goals").
   ///
   /// Raw per member: readers that answer for a course credit it across the
-  /// activity's copies ([CourseCredit.creditedBy]).
-  Map<String, int> userXpByActivity(Map<String, int> creditedXpByRoom) =>
-      sumXpByActivity([
-        for (final entry in savedSessionsByActivity.entries)
-          for (final room in entry.value)
-            (activityId: entry.key, xp: sessionXp(room, creditedXpByRoom)),
-      ]);
+  /// activity's copies ([CourseCredit.creditedBy]). Pass [sessions]
+  /// ([savedSessionXpOf]) when comparing with another figure over the same
+  /// sessions.
+  Map<String, int> userXpByActivity(
+    Map<String, int> creditedXpByRoom, {
+    List<SavedSessionXp>? sessions,
+  }) => sumXpByActivity([
+    for (final session in sessions ?? savedSessionXpOf(savedSessionsByActivity))
+      (
+        activityId: session.activityId,
+        xp: (creditedXpByRoom[session.roomId] ?? 0) + session.goalXp,
+      ),
+  ]);
 
-  /// Every saved session [userXpByActivity] counts, with when it was saved,
-  /// for replaying Mission XP over time (`MissionCompletionReplay`).
-  List<SavedSessionXp> get savedSessionXp => [
-    for (final entry in savedSessionsByActivity.entries)
+  /// The goal XP and save time of each of [sessionsByActivity]
+  /// ([savedSessionsByActivity]): what [userXpByActivity],
+  /// [userXpBreakdownByActivity] and `MissionCompletionReplay` count. Goals
+  /// are read from the session's plan, which can leave the cache between two
+  /// reads, so figures that must agree are built from one list (#10114).
+  List<SavedSessionXp> savedSessionXpOf(
+    Map<String, List<Room>> sessionsByActivity,
+  ) => [
+    for (final entry in sessionsByActivity.entries)
       for (final room in entry.value)
         if (room.ownRoleState?.archivedAt case final savedAt?)
           SavedSessionXp(
@@ -150,34 +161,40 @@ extension QuestsClientExtension on Client {
 
   /// [userXpByActivity] split by source: the same saved sessions, with each
   /// room's chat, speaking and practice XP kept apart and the goal checkmarks
-  /// on their own. Feeds the Mission meters' split by source.
+  /// on their own. Feeds the Mission meters' split by source. Pass [sessions]
+  /// as for [userXpByActivity].
   Map<String, MissionXpBreakdown> userXpBreakdownByActivity({
     required Map<String, int> chatXpByRoom,
     required Map<String, int> practiceXpByRoom,
     Map<String, int> speakingXpByRoom = const {},
+    List<SavedSessionXp>? sessions,
   }) {
     final xp = <String, MissionXpBreakdown>{};
-    for (final entry in savedSessionsByActivity.entries) {
-      var sum = MissionXpBreakdown.zero;
-      for (final room in entry.value) {
-        sum =
-            sum +
-            MissionXpBreakdown(
-              chat: chatXpByRoom[room.id] ?? 0,
-              speaking: speakingXpByRoom[room.id] ?? 0,
-              goals: kGoalXp * room.ownCompletedGoals.length,
-              practice: practiceXpByRoom[room.id] ?? 0,
-            );
-      }
-      if (sum.total > 0) xp[entry.key] = sum;
+    for (final session
+        in sessions ?? savedSessionXpOf(savedSessionsByActivity)) {
+      xp[session.activityId] =
+          (xp[session.activityId] ?? MissionXpBreakdown.zero) +
+          MissionXpBreakdown(
+            chat: chatXpByRoom[session.roomId] ?? 0,
+            speaking: speakingXpByRoom[session.roomId] ?? 0,
+            goals: session.goalXp,
+            practice: practiceXpByRoom[session.roomId] ?? 0,
+          );
     }
-    return xp;
+    return xp..removeWhere((_, sum) => sum.total <= 0);
   }
 
   /// [userXpBreakdownByActivity] read from the shared [MissionXpCache].
-  Map<String, MissionXpBreakdown> get cachedXpBreakdownByActivity {
+  Map<String, MissionXpBreakdown> get cachedXpBreakdownByActivity =>
+      cachedXpBreakdownOf(savedSessionXpOf(savedSessionsByActivity));
+
+  /// [cachedXpBreakdownByActivity] over [sessions], read once by the caller.
+  Map<String, MissionXpBreakdown> cachedXpBreakdownOf(
+    List<SavedSessionXp> sessions,
+  ) {
     final cache = MissionXpCache.instance;
     return userXpBreakdownByActivity(
+      sessions: sessions,
       chatXpByRoom: cache.chatXpByRoom,
       practiceXpByRoom: cache.practiceXpByRoom,
       speakingXpByRoom: cache.speakingXpByRoom,
@@ -236,12 +253,14 @@ extension QuestsClientExtension on Client {
   /// [outline] is the course's own ([QuestOutlineForCourse.forCourse]);
   /// [xpByActivity] ([userXpByActivity]) and [byActivity]
   /// ([cachedXpBreakdownByActivity]) are passed so several courses walk the
-  /// rooms once. [recorded] is the course's stored record entries, whose
-  /// recorded completions stay complete. A caller that read [byActivity]
+  /// rooms once, both over one [savedSessionXpOf] list. [recorded] is the
+  /// course's stored record entries, whose recorded completions stay
+  /// complete. A caller that read [byActivity]
   /// before an await passes the [sessionsByActivity]
   /// ([savedSessionsByActivity]) and [practiceXpByUseByRoom]
-  /// ([MissionXpCache.practiceXpByUseByRoom]) read with it, so each entry's
-  /// practice by use adds up to its breakdown's practice.
+  /// ([MissionXpCache.practiceXpByUseByRoom]) and [speakingXpByUseByRoom]
+  /// ([MissionXpCache.speakingXpByUseByRoom]) read with it, so each entry's
+  /// practice and speaking by use add up to its breakdown's figures.
   Map<String, CanDoProgress> canDoProgress(
     QuestOutline outline, {
     required int xpToComplete,
@@ -250,6 +269,7 @@ extension QuestsClientExtension on Client {
     Map<String, CanDoProgress> recorded = const {},
     Map<String, List<Room>>? sessionsByActivity,
     Map<String, Map<ConstructUseTypeEnum, int>>? practiceXpByUseByRoom,
+    Map<String, Map<ConstructUseTypeEnum, int>>? speakingXpByUseByRoom,
   }) {
     final courseOutline = outline.toCourseLoOutline(xpToComplete: xpToComplete);
     final rollup =
@@ -269,6 +289,7 @@ extension QuestsClientExtension on Client {
           byActivity,
           sessions,
           practiceXpByUseByRoom,
+          speakingXpByUseByRoom,
         ),
     };
   }
@@ -279,6 +300,7 @@ extension QuestsClientExtension on Client {
     Map<String, MissionXpBreakdown> byActivity,
     Map<String, List<Room>> sessionsByActivity,
     Map<String, Map<ConstructUseTypeEnum, int>>? practiceXpByUseByRoom,
+    Map<String, Map<ConstructUseTypeEnum, int>>? speakingXpByUseByRoom,
   ) {
     final breakdown = missionXpBreakdown(group, byActivity: byActivity);
     // The split reads the resolver's inputs, so they only part on a bug; the
@@ -307,6 +329,13 @@ extension QuestsClientExtension on Client {
           group,
           sessionsByActivity: sessionsByActivity,
           practiceXpByUseByRoom: practiceXpByUseByRoom,
+        ),
+      ),
+      speakingByUse: CanDoProgress.speakingByUseOf(
+        missionSpeakingXpByUse(
+          group,
+          sessionsByActivity: sessionsByActivity,
+          speakingXpByUseByRoom: speakingXpByUseByRoom,
         ),
       ),
     );
@@ -364,6 +393,30 @@ extension QuestsClientExtension on Client {
     return xp;
   }
 
+  /// [group]'s speaking XP by construct use type over the same saved sessions
+  /// as [missionXpBreakdown]'s speaking, so it adds up to that figure: the
+  /// teacher dashboard tells call speech from voice messages by it. Speaking
+  /// is in-room only, so no word adds to it. Pass [sessionsByActivity] as for
+  /// [missionSkillXp], and [speakingXpByUseByRoom] as for [canDoProgress].
+  Map<ConstructUseTypeEnum, int> missionSpeakingXpByUse(
+    QuestObjectiveGroup group, {
+    Map<String, List<Room>>? sessionsByActivity,
+    Map<String, Map<ConstructUseTypeEnum, int>>? speakingXpByUseByRoom,
+  }) {
+    final byRoom =
+        speakingXpByUseByRoom ?? MissionXpCache.instance.speakingXpByUseByRoom;
+    final xp = <ConstructUseTypeEnum, int>{};
+    final sessions = sessionsByActivity ?? savedSessionsByActivity;
+    for (final activityId in _creditedActivityIds(group, sessions.keys)) {
+      for (final room in sessions[activityId] ?? const <Room>[]) {
+        byRoom[room.id]?.forEach(
+          (use, value) => xp[use] = (xp[use] ?? 0) + value,
+        );
+      }
+    }
+    return xp;
+  }
+
   /// Adds each of [skills]' XP into [into].
   static void _addSkills(
     Map<LearningSkillsEnum, int> into,
@@ -385,9 +438,14 @@ extension QuestsClientExtension on Client {
     )) {
       final questId = room.coursePlan?.uuid;
       if (questId == null) continue;
+      // Read as the course page reads it, so the two share one read and a
+      // Can-Do the teacher added is found.
+      final rules = room.courseListRules;
       final outline = (await QuestRepo.outline(
         questId,
         courseRoomId: room.id,
+        courseLoIds: rules.missions?.allLoIds ?? const {},
+        copyRevision: rules.revision,
       )).result;
       // silent-ok: a course whose outline fails is reported where it loads
       // (reportCourseOutlineFailure); the next joined course may carry it.

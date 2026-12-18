@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_start_icon_lines.dart';
 
 /// The start page's emoji row: for each word, the emoji the learner gave it,
 /// else the first in its dictionary entry, fetching the entries this device
@@ -41,8 +42,6 @@ class PracticeStartEmojis extends StatefulWidget {
 }
 
 class _PracticeStartEmojisState extends State<PracticeStartEmojis> {
-  static const double _slotSize = 48.0;
-
   late List<String?> _emojis;
   int _pending = 0;
 
@@ -101,37 +100,34 @@ class _PracticeStartEmojisState extends State<PracticeStartEmojis> {
       for (final emoji in _emojis)
         if (emoji != null && shown.add(emoji)) emoji else if (!settled) null,
     ];
-    if (slots.isEmpty) return const SizedBox.shrink();
     final placeholderColor = Theme.of(
       context,
     ).colorScheme.surfaceContainerHighest;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 20.0),
-      child: ExcludeSemantics(
-        child: Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 12.0,
-          runSpacing: 12.0,
-          children: [
-            for (final emoji in slots)
-              SizedBox.square(
-                dimension: _slotSize,
-                child: Center(
-                  child: emoji != null
-                      ? Text(emoji, style: const TextStyle(fontSize: 40.0))
-                      : Container(
-                          width: 24.0,
-                          height: 24.0,
-                          decoration: BoxDecoration(
-                            color: placeholderColor,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                ),
-              ),
-          ],
-        ),
-      ),
+    return PracticeStartIconLines(
+      slots: [
+        for (final emoji in slots)
+          SizedBox.square(
+            dimension: PracticeStartIconLines.slotSize,
+            child: Center(
+              child: emoji != null
+                  ? Text(
+                      emoji,
+                      // Room for the emoji glyph's full height, which a
+                      // 40px font overruns at the default line height.
+                      style: const TextStyle(fontSize: 40.0, height: 1.2),
+                      overflow: TextOverflow.visible,
+                    )
+                  : Container(
+                      width: 24.0,
+                      height: 24.0,
+                      decoration: BoxDecoration(
+                        color: placeholderColor,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+            ),
+          ),
+      ],
     );
   }
 }

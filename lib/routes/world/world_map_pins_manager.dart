@@ -30,6 +30,7 @@ import 'package:fluffychat/pangea/common/utils/trailing_throttle.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/courses/course_objectives/discussion_card.dart';
 import 'package:fluffychat/routes/world/joined_objective_cache.dart';
+import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/routes/world/world_map_client_extension.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
 import 'package:fluffychat/routes/world/world_map_signals.dart';
@@ -89,7 +90,9 @@ bool shouldRebuildObjectiveCacheNow({
 /// thin v3 ref's seat count through plan hydration, which lands AFTER the pass
 /// that fetched the preview; a fact frozen then kept a full session's pin green
 /// while its card row and its start page — both reading the same gate live —
-/// showed no seats and no Join. Rooms the learner [isJoined] carry their own
+/// showed no seats and no Join. While hydration is pending the seats are
+/// unknown and the gate is presence-only, so it only ever tightens as data
+/// arrives, never loosens. Rooms the learner [isJoined] carry their own
 /// local facts, so they are skipped. One fact per open session, all stamped
 /// [nowMs] — the recompute that derived it; a discovered session carries no
 /// recency of its own. Under a course scope, [listedRoomIds] — the sessions
@@ -134,6 +137,11 @@ class WorldMapPinsManager {
   /// The activity pins currently shown — the active context's set (the whole
   /// world, or a selected quest's activities). Thin: id, title, point.
   List<QuestActivityCard> _pins = [];
+
+  /// The course load [_pins] is waiting for, null on the world map. Course
+  /// reads can finish out of order, so one the learner has since left must not
+  /// put its pins on the map.
+  Object? _courseLoad;
 
   Map<String, PinSignals> _signals = {};
 
@@ -201,9 +209,11 @@ class WorldMapPinsManager {
   /// re-log) on every rate-limited sync (#8083).
   DateTime? _lastObjectiveCacheRebuildAt;
 
-  /// The course-plan id [_scopedCourseOutline] was resolved for, so a re-scope to
-  /// the same course doesn't re-fetch and a re-scope away clears it.
-  String? _scopedCourseOutlineId;
+  /// The scope [_scopedCourseOutline] was resolved for, so a re-scope to the
+  /// same course doesn't re-fetch and a re-scope away clears it. A scope, not
+  /// a plan id: two previewed courses built from one plan show their own
+  /// lists (client#9848).
+  CourseMapContext? _scopedCourseOutlineScope;
 
   /// The viewed course's outline when the map is scoped to a course the learner
   /// has NOT joined: a course-scoped map ranks toward that course's next Mission
@@ -325,9 +335,9 @@ class WorldMapPinsManager {
   };
 
   void resetScopedCourseOutline() {
-    if (_scopedCourseOutline != null || _scopedCourseOutlineId != null) {
+    if (_scopedCourseOutline != null || _scopedCourseOutlineScope != null) {
       _scopedCourseOutline = null;
-      _scopedCourseOutlineId = null;
+      _scopedCourseOutlineScope = null;
       resolveProgression();
     }
   }
@@ -466,7 +476,7 @@ class WorldMapPinsManager {
   }
 
   /// Discover open sessions the learner is not yet in — BOTH reads of
-  /// world-map.instructions.md ("Discovering joinable sessions"):
+  /// world-map.instructions.md ("Open sessions"):
   ///
   ///  * **coursemate sessions** — one batched read of the joined course spaces
   ///    against the space-scoped activity_session_previews module, which
@@ -511,8 +521,12 @@ class WorldMapPinsManager {
             return;
           }
           try {
+            // Live sessions only: the map derives joinable facts and
+            // nothing else from this read, and finished sessions (with their
+            // summaries) made it megabytes on every pass.
             courseSessions = await client.loadActivitySessionPreviews(
               courseSpaceIds,
+              live: true,
               l1Code: null,
             );
           } catch (e, s) {
@@ -729,21 +743,37 @@ class WorldMapPinsManager {
   /// ranks toward that course's next Mission even before the learner joins it
   /// (Will's decision). Skipped when the course is already a joined course (its
   /// outline is in the objective cache) or already resolved for this scope.
-  Future<void> ensureScopedCourseOutline(String coursePlanId) async {
-    if (_scopedCourseOutlineId == coursePlanId) return;
-    _scopedCourseOutlineId = coursePlanId;
+  /// [rules] is the course's own list and pins: a previewed course's, from its
+  /// room preview; none for a plan picked in "Start my own". [courseRoomId] is
+  /// the course's room when the learner is in it but the joined-course cache is
+  /// not built yet, so this shares the course page's read.
+  Future<void> ensureScopedCourseOutline(
+    CourseMapContext scope, {
+    String? courseRoomId,
+    CourseListRules rules = CourseListRules.none,
+  }) async {
+    if (_scopedCourseOutlineScope == scope) return;
+    _scopedCourseOutlineScope = scope;
     _scopedCourseOutline = null;
-    if (_objectiveCacheQuestIds.contains(coursePlanId)) {
+    final coursePlanId = scope.coursePlanId;
+    // A preview reads its own list even when a joined course uses its plan.
+    if (scope is! CoursePreviewMapContext &&
+        _objectiveCacheQuestIds.contains(coursePlanId)) {
       resolveProgression(); // joined: the cache already carries it
       return;
     }
     try {
-      // Not joined: the shared quest with the plan's selections.
+      // Not joined: the course's own list and pins, else the shared quest
+      // with the plan's selections.
       final outline = (await QuestRepo.outline(
         coursePlanId,
-      )).result?.forRules(CourseListRules.none).toCourseLoOutline();
+        courseRoomId: courseRoomId,
+        courseLoIds: rules.missions?.allLoIds ?? const {},
+        copyRevision: rules.revision,
+        activityIds: rules.activityIds,
+      )).result?.forRules(rules).toCourseLoOutline();
       // A re-scope may have raced ahead; only apply if still the active scope.
-      if (_scopedCourseOutlineId != coursePlanId) return;
+      if (_scopedCourseOutlineScope != scope) return;
       _scopedCourseOutline = outline;
     } catch (_) {
       // Fail soft: the band falls back to the joined-quest resolution.
@@ -756,43 +786,34 @@ class WorldMapPinsManager {
   int get courseScopedCopyRevision => _courseScopedCopyRevision;
   int _courseScopedCopyRevision = 0;
 
-  Future<void> loadCourseScopedPins(
+  /// False when the learner moved on before the read finished, and the pins
+  /// were left alone.
+  Future<bool> loadCourseScopedPins(
     String courseId, {
     CourseListRules rules = CourseListRules.none,
     String? courseRoomId,
   }) async {
+    final load = _courseLoad = Object();
     _courseScopedCopyRevision = rules.revision;
-    // One choreo read: the quest's activities at its own L2, LO-grouped
-    // server-side. [courseRoomId] admits the quest owner's private activities
-    // when this learner is a joined member of the course.
-    // A copy that adds a Can-Do the quest does not carry is asked for by id,
-    // so its activities get pins too; without a copy, the quest's selections
-    // filter the pins. The outline read is cached by the course panel; a
-    // failed one only means no extras and no selections.
-    final copyLoIds = rules.missions?.allLoIds ?? const <String>{};
-    final questRead = QuestRepo.outline(
+    // The outline the course page reads, so the two share one read.
+    // [courseRoomId] admits the quest owner's private activities when this
+    // learner is a joined member of the course.
+    final outlineResult = await QuestRepo.outline(
       courseId,
       courseRoomId: courseRoomId,
-      courseLoIds: copyLoIds,
+      courseLoIds: rules.missions?.allLoIds ?? const {},
       copyRevision: rules.revision,
+      activityIds: rules.activityIds,
     );
-    final questLoIds = copyLoIds.isEmpty
-        ? const <String>[]
-        : ((await questRead).result?.quest.learningObjectiveIds ??
-              const <String>[]);
-    final activityCardsResult = await QuestRepo.questActivityCards(
-      courseId,
-      courseRoomId: courseRoomId,
-      extraLoIds: QuestRepo.extraLoIdsFor(copyLoIds, questLoIds),
-    );
-    final activityCards = activityCardsResult.result;
-    if (activityCards == null) {
+    if (!identical(_courseLoad, load)) return false;
+    final outline = outlineResult.result;
+    if (outline == null) {
       // A rate-limit pause means we never asked (#8360), so the course is not
       // known to be empty — hold the pins we have instead of blanking the map
       // for the length of the pause. Any real failure still empties it.
-      if (activityCardsResult.error is RateLimitedException) return;
+      if (outlineResult.error is RateLimitedException) return true;
       _pins = [];
-      return;
+      return true;
     }
 
     // The course's own list: its copy's per-Mission activities, else the
@@ -800,13 +821,15 @@ class WorldMapPinsManager {
     // (not joined: the selections alone), decided by the quest's own Can-Dos
     // only, as on the course page. The WORLD-scoped map is deliberately never
     // filtered.
-    final quest = (await questRead).result?.quest;
+    // Restricted over the whole listing, then the unplaced dropped, so the
+    // course map agrees with the course page on what a Can-Do shows.
     _pins = restrictCardsForCourse(
-      activityCards,
+      outline.listedCards,
       rules,
-      selections: quest?.activitySelections ?? const {},
-      listedLoIds: quest?.learningObjectiveIds.toSet(),
-    );
+      selections: outline.quest.activitySelections,
+      listedLoIds: outline.quest.learningObjectiveIds.toSet(),
+    ).where((card) => card.point != null).toList();
+    return true;
   }
 
   Future<void> loadWorldScopedPins({
@@ -814,6 +837,7 @@ class WorldMapPinsManager {
     String? l2,
     String? l1,
   }) async {
+    _courseLoad = null;
     final pins = (await ActivityMapRepo.bboxPins(
       bounds: bounds,
       l2: l2,
@@ -825,7 +849,7 @@ class WorldMapPinsManager {
     // on a transient network blip is worse than holding the last good
     // viewport, and the next camera settle refetches. Only a successful empty
     // list means the viewport is genuinely empty, and that still clears.
-    if (pins == null) return;
+    if (pins == null || _courseLoad != null) return;
     // A discussion is a course's activity: it shows on a course's map, never
     // the world map. The bbox read leaves discussions out too; this keeps the
     // rule if an older server sends one.

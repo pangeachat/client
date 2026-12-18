@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 
 /// The one declaration of every tutorial's steps: their copy, tooltip size,
@@ -13,6 +14,7 @@ class TutorialStepTemplates {
   static final List<TutorialStepTemplate> readingAssistance = [
     TutorialStepTemplate(
       tooltip: (l10n, _) => l10n.readingAssistanceTutorialClickMessage,
+      lightsTapTarget: true,
       tooltipSize: _standard,
       borderRadius: AppConfig.borderRadius,
     ),
@@ -38,7 +40,7 @@ class TutorialStepTemplates {
   static final List<TutorialStepTemplate> welcome = [
     TutorialStepTemplate(
       tooltip: (l10n, _) => l10n.tutorialWelcome,
-      tooltipSize: const Size(280, 200),
+      tooltipSize: const Size(280, 220),
       // No Skip on the greeting alone: it fronts a longer run, so "Skip" here
       // is ambiguous between "skip this hello" and "skip the walkthrough".
       // The way out starts on the next card, where the run's progress shows.
@@ -50,7 +52,7 @@ class TutorialStepTemplates {
     TutorialStepTemplate(
       // args: [the learner's target language name]
       tooltip: (l10n, args) => l10n.tutorialWorldMapIntro(args.first),
-      tooltipSize: const Size(280, 160),
+      tooltipSize: const Size(280, 190),
       // No scrim: this step is about the whole screen, so darkening the thing
       // it is describing works against it. Nothing is lit either, so the card
       // takes the bottom of the screen. A tap anywhere still advances —
@@ -59,7 +61,8 @@ class TutorialStepTemplates {
     ),
     TutorialStepTemplate(
       tooltip: (l10n, _) => l10n.tutorialWorldMapPickActivity,
-      tooltipSize: const Size(280, 160),
+      lightsTapTarget: true,
+      tooltipSize: const Size(280, 190),
       // A plain rounded rect around the pin, like every other spotlight step.
       // The rect is the pin's REAL geometry for the tier it drew at — the map
       // publishes it — so a little padding is all that is needed to frame it.
@@ -78,10 +81,8 @@ class TutorialStepTemplates {
   static final List<TutorialStepTemplate> appTour = [
     TutorialStepTemplate(
       tooltip: (l10n, _) => l10n.tutorialAppTourOffer,
-      // Taller than the other steps: this one carries its two answers inside
-      // the card as well as the text and progress row. But no title row — a
-      // branch step drops it — so it doesn't get the full title-row allowance
-      // the other cards carry.
+      // Its two answers sit inside the card, where other cards carry Skip and
+      // Next.
       tooltipSize: const Size(300, 190),
       choices: [
         TutorialStepChoice(
@@ -96,7 +97,8 @@ class TutorialStepTemplates {
     ),
     TutorialStepTemplate(
       tooltip: (l10n, _) => l10n.tutorialAppTourChats,
-      tooltipSize: const Size(270, 160),
+      lightsTapTarget: true,
+      tooltipSize: const Size(270, 180),
       borderRadius: 12.0,
       padding: 4.0,
     ),
@@ -105,25 +107,29 @@ class TutorialStepTemplates {
       tooltip: (l10n, args) => args.isEmpty
           ? l10n.tutorialAppTourCoursesNone
           : l10n.tutorialAppTourCoursesSome,
-      tooltipSize: const Size(270, 160),
+      lightsTapTarget: true,
+      tooltipSize: const Size(270, 180),
       borderRadius: 12.0,
       padding: 4.0,
     ),
     TutorialStepTemplate(
       tooltip: (l10n, _) => l10n.tutorialAppTourAnalytics,
-      tooltipSize: const Size(270, 160),
+      lightsTapTarget: true,
+      tooltipSize: const Size(270, 180),
       borderRadius: 100.0,
       padding: 4.0,
     ),
     TutorialStepTemplate(
       tooltip: (l10n, _) => l10n.tutorialAppTourPractice,
-      tooltipSize: const Size(280, 170),
+      lightsTapTarget: true,
+      tooltipSize: const Size(280, 190),
       borderRadius: 20.0,
       padding: 4.0,
     ),
     TutorialStepTemplate(
       tooltip: (l10n, _) => l10n.tutorialAppTourWorld,
-      tooltipSize: const Size(270, 160),
+      lightsTapTarget: true,
+      tooltipSize: const Size(270, 180),
       borderRadius: 12.0,
       padding: 4.0,
     ),
@@ -134,7 +140,7 @@ class TutorialStepTemplates {
     TutorialStepTemplate(
       // args: [the course's name]
       tooltip: (l10n, args) => l10n.tutorialCoursePlanIntro(args.first),
-      tooltipSize: const Size(290, 180),
+      tooltipSize: const Size(290, 210),
       // Lights the whole course panel, so the cut-out follows the panel's own
       // corners. A full-height target leaves no room above or below it, so the
       // placement rule seats the card at the bottom OF THE PANEL, centred on it.
@@ -167,27 +173,51 @@ class TutorialStepTemplates {
     ),
   ];
 
+  /// First all three level tiles together, then one step per level in the
+  /// order the tiles sit (Easy, Medium, Hard), each lit in turn with what that
+  /// level means. Shown only where all three are offered, so the step count
+  /// always matches the tiles.
+  static final List<TutorialStepTemplate> playLevels = [
+    TutorialStepTemplate(
+      tooltip: (l10n, _) => l10n.tutorialPlayLevels,
+      tooltipSize: _standard,
+      borderRadius: 16.0,
+      padding: 4.0,
+    ),
+    for (final level in PlayLevel.values)
+      TutorialStepTemplate(
+        tooltip: (l10n, _) => level.description(l10n),
+        tooltipSize: const Size(250, 170),
+        borderRadius: 16.0,
+        padding: 4.0,
+      ),
+  ];
+
   static final List<TutorialStepTemplate> selectModeButtons = [
     TutorialStepTemplate(
       tooltip: (l10n, _) => l10n.readingAssistanceTutorialCollectToken,
+      lightsTapTarget: true,
       tooltipSize: _standard,
       borderRadius: 8.0,
       padding: 4.0,
     ),
     TutorialStepTemplate(
       tooltip: (l10n, _) => l10n.selectModeTutorialTranslate,
+      lightsTapTarget: true,
       tooltipSize: _standard,
       borderRadius: 100.0,
       padding: 0.0,
     ),
     TutorialStepTemplate(
       tooltip: (l10n, _) => l10n.selectModeTutorialAudio,
+      lightsTapTarget: true,
       tooltipSize: _standard,
       borderRadius: 100.0,
       padding: 0.0,
     ),
     TutorialStepTemplate(
       tooltip: (l10n, _) => l10n.selectModeTutorialExit,
+      lightsTapTarget: true,
       tooltipSize: _standard,
       borderRadius: AppConfig.borderRadius,
     ),

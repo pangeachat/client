@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -17,6 +18,7 @@ import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/analytics_data/analytics_settings_extension.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/analytics_data/server_event_arrivals.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
 import 'package:fluffychat/features/dosage/dosage_engagement_tracker.dart';
@@ -25,17 +27,27 @@ import 'package:fluffychat/features/quests/course_progress_writer.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/suspension_gate.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/lemmas/user_lemma_info_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 class AnalyticsUpdateService with WidgetsBindingObserver {
+  /// How many write batches may wait on the device before an upload to the
+  /// analytics room. Adding analytics uploads once more than this many are
+  /// waiting, or once more than ten minutes have passed since the last
+  /// update, so the app does not write to the room on every message. The
+  /// five-minute timer started in [start] requests an upload as well.
   static const int _maxMessagesCached = 10;
 
   /// How long a flush waits for the server's copy of what it sent before
   /// clearing the sent batches anyway. A sync that carries new events returns
   /// at once, so this only runs out on a stalled connection.
   static const Duration _serverCopyTimeout = Duration(seconds: 30);
+
+  /// How far the device's clock may run ahead of the server's before
+  /// [_dropUsesOnServer] can miss an event.
+  static const Duration _clockSkewAllowance = Duration(hours: 1);
 
   final AnalyticsDataService dataService;
 
@@ -82,8 +94,9 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
       _injectedTracker ?? DosageEngagementTracker.forAccount(_accountUserId);
 
   /// This account's audio-signal buffer. It rides the SAME three hooks as the
-  /// engagement tracker — the 5-minute heartbeat, any move off `resumed`, and
-  /// teardown — rather than owning a timer of its own. One lifecycle means the
+  /// engagement tracker — the 5-minute heartbeat while [SuspensionGate] is
+  /// open, the moves off `resumed`, and teardown — plus the return to the
+  /// foreground, rather than owning a timer of its own. One lifecycle means the
   /// coverage period, which must be declared whether or not audio occurred, can
   /// never drift out of step with the events it covers.
   DosageAudioBuffer? get _audioBuffer =>
@@ -124,6 +137,7 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     WidgetsBinding.instance
       ..removeObserver(this)
       ..addObserver(this);
+    _lifecycleState = WidgetsBinding.instance.lifecycleState;
     _lastConnectionStatus = _connectionStatus.value;
     _connectionStatus
       ..removeListener(_onConnectionStatusChanged)
@@ -146,11 +160,16 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     exposure?.onAudioEntry?.call();
     _periodicTimer?.cancel();
     _periodicTimer = Timer.periodic(const Duration(minutes: 5), (_) {
-      // Heartbeat flush of any open engagement span (no-op when none / dark).
-      unawaited(_tracker?.flushOpenSpan() ?? Future.value());
-      // Heartbeat flush of buffered audio signals + this period's coverage
-      // declarations (no-op when dark). Fire-and-forget: nothing waits on it.
-      unawaited(_flushAudio());
+      // A wake in the background fires this tick overdue, and a POST sent
+      // then freezes until the next wake (CLIENT-EE8, #9885). The batches
+      // keep until the app is back.
+      if (SuspensionGate.instance.open.value) {
+        // Heartbeat flush of any open engagement span (no-op when none / dark).
+        unawaited(_tracker?.flushOpenSpan() ?? Future.value());
+        // Heartbeat flush of buffered audio signals + this period's coverage
+        // declarations (no-op when dark). Fire-and-forget: nothing waits on it.
+        unawaited(_flushAudio());
+      }
       if (!dataService.isLogged) {
         ErrorHandler.logError(
           e: "User not logged in on periodic analytics update",
@@ -163,6 +182,18 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
       if (_l2 == null) return;
       sendLocalAnalyticsToAnalyticsRoom();
     });
+    unawaited(_finishInterruptedUpload());
+  }
+
+  /// Uploads at once when the app closed during an upload: until the next one,
+  /// uses the server accepted count twice (#9964).
+  Future<void> _finishInterruptedUpload() async {
+    try {
+      if (_l2OrNull == null || !await dataService.hasUnfinishedUpload()) return;
+      await sendLocalAnalyticsToAnalyticsRoom();
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {});
+    }
   }
 
   Future<void> dispose() async {
@@ -201,12 +232,29 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     ListeningExposureBuffer.disposeAccount(_accountUserId);
   }
 
+  /// The lifecycle state last seen while this service was listening.
+  AppLifecycleState? _lifecycleState;
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    // A phone woken in the background passes through more states, and a POST
+    // sent from one the OS may suspend freezes until the next wake
+    // (CLIENT-EE8, #9885). So leaving flushes only from a state where a flush
+    // can finish, and coming back sends what was held.
+    final gate = SuspensionGate.instance;
+    final couldFinish = gate.opensIn(_lifecycleState);
+    final canFinish = gate.opensIn(state);
+    _lifecycleState = state;
+    if (canFinish && !couldFinish) {
+      // Also seals the time away on its own. Sealed together with the visit
+      // starting now, a long absence would leave that visit with no coverage
+      // ([DosageAudioBuffer.maxObservedGap]).
+      unawaited(_flushAudio());
+    }
     // A span represents FOREGROUND engagement, so any move off `resumed`
     // (inactive/paused/detached/hidden) closes and flushes it; it reopens on
     // the next learner activity.
-    if (state != AppLifecycleState.resumed) {
+    if (couldFinish && state != AppLifecycleState.resumed) {
       unawaited(_tracker?.flushOpenSpan() ?? Future.value());
       // Backgrounding is where a session most often ends without a teardown, so
       // it is the audio lane's best chance to land the period it just observed.
@@ -527,8 +575,9 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     LanguageModel language, {
     required bool createRoom,
   }) async {
-    final batches = (await dataService.getLocalUseBatches(
-      language.langCodeShort,
+    final langCode = language.langCodeShort;
+    var batches = (await dataService.getLocalUseBatches(
+      langCode,
     )).entries.toList();
     if (batches.isEmpty) return;
     final analyticsRoom = createRoom
@@ -541,6 +590,24 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
       return;
     }
 
+    var unfinished = await dataService.getUnfinishedUpload(langCode);
+    if (unfinished != null) {
+      unfinished = await _dropUsesOnServer(
+        language,
+        batches,
+        analyticsRoom,
+        unfinished,
+      );
+      batches = (await dataService.getLocalUseBatches(
+        langCode,
+      )).entries.toList();
+      if (batches.isEmpty) return;
+    }
+    if (unfinished == null) {
+      unfinished = UnfinishedUpload(DateTime.now());
+      await dataService.saveUnfinishedUpload(langCode, unfinished);
+    }
+
     final arrivals = ServerEventArrivals(analyticsRoom);
     try {
       final upload = await analyticsRoom.sendConstructsEvent(
@@ -548,10 +615,53 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
       );
       if (!upload.allAccepted) _reportRefusedUpload(upload);
       await _waitForServerCopy(arrivals, upload);
-      await _clearAcceptedUses(language, batches, upload);
+      await _clearAcceptedUses(language, batches, upload, unfinished);
     } finally {
       await arrivals.cancel();
     }
+  }
+
+  /// Clears the uses in [batches] that [analyticsRoom] already holds from
+  /// [unfinished], and returns what is left of it: null once nothing is.
+  ///
+  /// A repeated transaction id would not do: the server forgets one after a
+  /// day, and the learner may not be back by then.
+  Future<UnfinishedUpload?> _dropUsesOnServer(
+    LanguageModel language,
+    List<MapEntry<String, List<OneConstructUse>>> batches,
+    Room analyticsRoom,
+    UnfinishedUpload unfinished,
+  ) async {
+    final events = await analyticsRoom.getServerConstructUses(
+      since: unfinished.startedAt.subtract(_clockSkewAllowance),
+    );
+    events.removeWhere((id, _) => unfinished.settledEventIds.contains(id));
+    // Counted, since a message can hold the same use twice.
+    final onServer = EqualityMap<Object?, int>(const DeepCollectionEquality());
+    for (final use in events.values.flattened) {
+      onServer[use] = (onServer[use] ?? 0) + 1;
+    }
+
+    final acceptedKeys = <String>[];
+    final trimmedBatches = <String, List<OneConstructUse>>{};
+    for (final batch in batches) {
+      final unsent = batch.value.where((use) {
+        final json = use.toJson();
+        final count = onServer[json] ?? 0;
+        if (count > 0) onServer[json] = count - 1;
+        return count == 0;
+      }).toList();
+      if (unsent.isEmpty) {
+        acceptedKeys.add(batch.key);
+      } else if (unsent.length < batch.value.length) {
+        trimmedBatches[batch.key] = unsent;
+      }
+    }
+    final remaining = acceptedKeys.length == batches.length
+        ? null
+        : unfinished.settling(events.keys);
+    await _clearUses(language, acceptedKeys, trimmedBatches, remaining);
+    return remaining;
   }
 
   /// Clears the batches the server accepted, and cuts a batch it accepted
@@ -561,6 +671,7 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     LanguageModel language,
     List<MapEntry<String, List<OneConstructUse>>> batches,
     ConstructsUploadResult upload,
+    UnfinishedUpload unfinished,
   ) async {
     final acceptedKeys = batches
         .take(upload.acceptedBatchCount)
@@ -573,11 +684,28 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
         upload.partlyAcceptedUseCount,
       );
     }
+    await _clearUses(
+      language,
+      acceptedKeys,
+      trimmedBatches,
+      // A send that reports failure may still have reached the server, so
+      // after one the next upload checks.
+      upload.allAccepted ? null : unfinished.settling(upload.acceptedEventIds),
+    );
+  }
+
+  Future<void> _clearUses(
+    LanguageModel language,
+    List<String> acceptedKeys,
+    Map<String, List<OneConstructUse>> trimmedBatches,
+    UnfinishedUpload? unfinishedUpload,
+  ) async {
     if (acceptedKeys.isEmpty && trimmedBatches.isEmpty) return;
     await dataService.clearLocalAnalytics(
       language.langCodeShort,
       acceptedKeys,
       trimmedBatches: trimmedBatches,
+      unfinishedUpload: unfinishedUpload,
     );
     // From when the server's copy was stored until now, the store held the
     // accepted uses twice, and a Mission XP read in between counted them
@@ -648,6 +776,13 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     return true;
   }
 
+  /// Hides [constructIds] from the learner, which the UI calls deleting
+  /// (analytics-system.instructions.md, "Blocking constructs"). The blocked
+  /// list is one state event, `PangeaEventTypes.analyticsSettings`, in the
+  /// current language's analytics room, so one word or many is a single write
+  /// and the list follows the learner across devices. Only vocab constructs
+  /// are offered for blocking. Uses of a blocked construct are still collected
+  /// and stored; they are hidden, not dropped.
   Future<void> blockConstructs(List<ConstructIdentifier> constructIds) async {
     final analyticsRoom = await _getAnalyticsRoom();
     if (analyticsRoom == null) return;
@@ -661,6 +796,7 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     await analyticsRoom.setAnalyticsSettings(updated);
   }
 
+  /// Restores [constructIds], undoing [blockConstructs], in one write.
   Future<void> unblockConstructs(List<ConstructIdentifier> constructIds) async {
     final analyticsRoom = await _getAnalyticsRoom();
     if (analyticsRoom == null) return;
@@ -676,26 +812,61 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     );
   }
 
-  Future<void> setLemmaInfo(
+  /// Saves the learner's [emoji] or [meaning] for a word, and returns whether
+  /// the room has it now. A save waits for the one before it for that word, so
+  /// that the last choice is the one kept.
+  Future<bool> setLemmaInfo(
     ConstructIdentifier constructId, {
     String? emoji,
     String? meaning,
   }) async {
-    final analyticsRoom = await _getAnalyticsRoom();
-    if (analyticsRoom == null) return;
+    // The word is in the language being learned now, whatever it is by the time
+    // its turn comes.
+    final language = _l2;
+    if (language == null) return false;
+
+    final previous = _lemmaInfoSaves[constructId];
+    final ended = Completer<void>();
+    _lemmaInfoSaves[constructId] = ended.future;
+    try {
+      await previous;
+      return await _setLemmaInfo(
+        constructId,
+        language,
+        emoji: emoji,
+        meaning: meaning,
+      );
+    } finally {
+      ended.complete();
+    }
+  }
+
+  /// When the latest save for each word ends, whether or not it failed.
+  final Map<ConstructIdentifier, Future<void>> _lemmaInfoSaves = {};
+
+  Future<bool> _setLemmaInfo(
+    ConstructIdentifier constructId,
+    LanguageModel language, {
+    String? emoji,
+    String? meaning,
+  }) async {
+    final analyticsRoom = await _getAnalyticsRoom(l2Override: language);
+    if (analyticsRoom == null) return false;
 
     final userLemmaInfo = analyticsRoom.getUserSetLemmaInfo(constructId);
     final updated = userLemmaInfo.copyWith(
       emojis: emoji == null ? null : [emoji],
       meaning: meaning,
     );
-    if (userLemmaInfo == updated) return;
+    if (userLemmaInfo == updated) return true;
 
     try {
       await analyticsRoom.setUserSetLemmaInfo(constructId, updated);
+      return true;
     } catch (err, s) {
       debugger(when: kDebugMode);
       ErrorHandler.logError(e: err, data: userLemmaInfo.toJson(), s: s);
+      return false;
     }
   }
 }

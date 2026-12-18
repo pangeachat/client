@@ -7,7 +7,9 @@ import 'package:xml/xml.dart';
 /// filter cannot leave out a single path, and the web sign-in pages must stay
 /// in the browser: the `/auth.html` callback, and the `/home` sign-in pages
 /// its redirect returns to, which Chrome would otherwise hand to the app as
-/// part of the tap on Synapse's Continue button (#9441). A new inbound path
+/// part of the tap on Synapse's Continue button (#9441). iOS needs to leave
+/// out only `/auth.html`: Safari keeps a same-domain navigation in the
+/// browser, so its `/home` redirect never opens the app. A new inbound path
 /// shape needs its line in the manifest and a sample here
 /// (joining-courses.instructions.md, Deep Linking).
 void main() {

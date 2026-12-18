@@ -1,3 +1,5 @@
+import 'dart:ui' show ViewFocusDirection, ViewFocusEvent, ViewFocusState;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -129,6 +131,34 @@ void main() {
     expect(find.text('first'), findsNothing);
     expect(isFocused(tester, 'behind'), isTrue);
   });
+
+  // On web an embedded video can hold the browser's focus. Clicking a text field
+  // then brings it back to the app, for that field and not for the overlay.
+  testWidgets(
+    'a focus claim that brings the app its focus back is left alone',
+    (tester) async {
+      void viewFocus(ViewFocusState state) =>
+          tester.binding.platformDispatcher.onViewFocusChange!(
+            ViewFocusEvent(
+              viewId: tester.view.viewId,
+              state: state,
+              direction: ViewFocusDirection.forward,
+            ),
+          );
+
+      await tester.pumpWidget(buildHarness(keyboardModal: true));
+      await openByKeyboard(tester);
+      viewFocus(ViewFocusState.unfocused);
+      await tester.pumpAndSettle();
+
+      behindFocusNode.requestFocus();
+      await tester.pumpAndSettle();
+      viewFocus(ViewFocusState.focused);
+      await tester.pumpAndSettle();
+
+      expect(isFocused(tester, 'behind'), isTrue);
+    },
+  );
 
   // The negative control, and the bug as reported: an entry that does not opt
   // in leaves Tab on the page and its own controls out of reach.

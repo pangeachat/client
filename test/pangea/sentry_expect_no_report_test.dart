@@ -87,6 +87,17 @@ void main() {
     );
   });
 
+  test('SentryEventCounter counts a report by the next turn', () async {
+    // Only CI can fail this: on macOS the enricher starts no process.
+    final counter = SentryEventCounter();
+    await counter.init();
+    addTearDown(counter.close);
+
+    Sentry.captureException(StateError('counted'));
+    await pumpEventQueue(times: 1);
+    expect(counter.events, 1);
+  });
+
   test(
     'a real report arriving first does not break the sentinel wait',
     () async {

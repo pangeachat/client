@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -8,6 +9,7 @@ import 'package:flutter/rendering.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/overlay/overlay_keyboard_modal.dart';
+import 'package:fluffychat/features/tutorials/tutorial_constants.dart';
 import 'package:fluffychat/features/tutorials/tutorial_copy.dart';
 import 'package:fluffychat/features/tutorials/tutorial_overlay_state_machine.dart';
 import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
@@ -21,8 +23,8 @@ import 'package:fluffychat/widgets/matrix.dart';
 class TutorialOverlayWidget extends StatefulWidget {
   final TutorialOverlayState model;
 
-  /// The running sequence's catalog identity: the card's title and whether it
-  /// carries the sequence-wide Skip control. Null for an uncatalogued sequence.
+  /// The running sequence's catalog identity: whether its cards carry the
+  /// sequence-wide Skip control. Null for an uncatalogued sequence.
   final TutorialSequenceKind? sequenceKind;
 
   final VoidCallback forward;
@@ -63,6 +65,17 @@ class TutorialOverlayWidget extends StatefulWidget {
       !style.isBranch &&
       style.showsSkip;
 
+  /// Whether this card carries a Next button: every card with no tap that
+  /// moves on (#10106). A card that lights something to tap
+  /// ([TutorialStepTemplate.lightsTapTarget]) and an armed step, whose tap is
+  /// the learner's own choice, leave that as the way forward, and a branch's
+  /// choices are its own. The greeting has Next even when its word can be
+  /// tapped: that only collects the word and opens its card.
+  static bool showsNext({
+    required TutorialStepData data,
+    required TutorialStepStyle style,
+  }) => !style.isBranch && !data.isArmed && !style.lightsTapTarget;
+
   @override
   State<TutorialOverlayWidget> createState() => _TutorialOverlayWidgetState();
 }
@@ -73,6 +86,11 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
   /// Where the current step's spotlights are on screen. Re-read every frame; a
   /// target whose widget has no attached render box simply contributes no hole.
   List<Rect> _spotlightRects = const [];
+
+  /// Runs for [TutorialConstants.minimumCardTime] from the frame the current
+  /// card comes on screen ([_monitorTargetWidget]); discarded when the card
+  /// goes or another replaces it ([_discardCardTimer]).
+  Timer? _cardTimer;
 
   @override
   void initState() {
@@ -104,7 +122,16 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
       // step shows nothing until it has been measured, and appears once, in
       // place.
       _spotlightRects = const [];
+      // A new card gets its own first moment, even when the card never left
+      // the screen (an armed step completed from its spotlight).
+      _discardCardTimer();
     }
+  }
+
+  @override
+  void dispose() {
+    _discardCardTimer();
+    super.dispose();
   }
 
   /// Registers the next monitor pass AND asks for the frame that runs it.
@@ -124,8 +151,8 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
   }
 
   /// Polls each frame while the overlay is active, repositioning the spotlight
-  /// as its targets move and deciding when the overlay has nothing left to
-  /// point at.
+  /// as its targets move, deciding when the overlay has nothing left to point
+  /// at, and starting the card's first moment once it is on screen.
   void _monitorTargetWidget(Duration _) {
     if (!mounted) return;
 
@@ -172,6 +199,11 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
       setState(() => _spotlightRects = rects);
     }
 
+    // Nothing to do when it ends: [_acceptsInput] asks whether it still runs.
+    if (_cardTimer == null && _showsCard) {
+      _cardTimer = Timer(TutorialConstants.minimumCardTime, () {});
+    }
+
     _scheduleMonitor();
   }
 
@@ -213,8 +245,33 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
   Rect _inflated(Rect rect, double? padding) =>
       padding == null ? rect : rect.inflate(padding);
 
+  /// Whether the card is on screen: not mid-transition and, on a step that
+  /// lights something, measured, so it never flies in from the corner.
+  bool get _showsCard {
+    final data = _stepData;
+    if (data == null) return false;
+    return _visible && (!data.hasSpotlight || _spotlightRects.isNotEmpty);
+  }
+
+  /// Whether the card answers the learner: up, not mid-transition, and past
+  /// its first moment on screen, so a tap meant for the card before cannot
+  /// move past this one unseen.
+  bool get _acceptsInput {
+    final cardTimer = _cardTimer;
+    return _visible &&
+        !widget.model.isStepTransitioning &&
+        cardTimer != null &&
+        !cardTimer.isActive;
+  }
+
+  void _discardCardTimer() {
+    _cardTimer?.cancel();
+    _cardTimer = null;
+  }
+
   void _setVisible(bool visible) {
     if (_visible == visible) return;
+    if (!visible) _discardCardTimer();
     if (mounted) {
       setState(() => _visible = visible);
     }
@@ -226,8 +283,7 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
   }
 
   Future<bool> _executeStepCallback(TutorialStep step) async {
-    // Not while the card is away: mid-transition, or before its first frame.
-    if (!_visible || widget.model.isStepTransitioning) return false;
+    if (!_acceptsInput) return false;
     try {
       _setVisible(false);
       widget.setTutorialTransitioning(true);
@@ -256,17 +312,31 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
     return true;
   }
 
-  /// Completes the armed step. Reached two ways while the card is up: the
-  /// learner's pointer landing inside the spotlight (it ALSO falls through and
-  /// does the thing the step asked for), or a tap anywhere else, which only
-  /// dismisses. Either way the step is done and marked seen — shown is seen —
-  /// because leave-it-armed dismissal re-offered the card on every return
-  /// visit, which read as the tutorial repeating itself. The arming still
-  /// completes the step when the learner acts with the card NOT up (torn down
-  /// by its surface unmounting).
-  void _completeArmedStep() {
+  /// Completes the armed step: the learner's pointer landed inside the
+  /// spotlight, and ALSO falls through to do the thing the step asked for. So
+  /// it counts even in the card's first moment, when a dismissal does not. The
+  /// arming still completes the step when the learner acts with the card NOT
+  /// up (torn down by its surface unmounting).
+  void _onSpotlightPointerDown() {
     if (!_visible) return;
     widget.forward();
+  }
+
+  /// Dismisses the armed step: a tap anywhere but the spotlight, or activating
+  /// the message. The step is done and marked seen — shown is seen — because
+  /// leave-it-armed dismissal re-offered the card on every return visit, which
+  /// read as the tutorial repeating itself.
+  void _dismissArmedStep() {
+    if (!_acceptsInput) return;
+    widget.forward();
+  }
+
+  /// The card's Skip and a branch's declining choice. Waits out the card's
+  /// first moment like every other control on it: a stray tap landing here
+  /// ends the whole walkthrough, not just the card.
+  void _skipSequence() {
+    if (!_acceptsInput) return;
+    widget.skipSequence();
   }
 
   @override
@@ -280,10 +350,7 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
 
     if (step == null || data == null) return const SizedBox.shrink();
 
-    // A targetless step needs nothing measured; a spotlight step waits until it
-    // knows where its target is, so the tooltip never flies in from the corner.
-    final ready = !data.hasSpotlight || _spotlightRects.isNotEmpty;
-    final showsCard = _visible && ready;
+    final showsCard = _showsCard;
 
     // The holes, inflated once and shared between the scrim's cut-outs and the
     // armed step's pointer barrier so what looks lit and what is reachable
@@ -305,17 +372,23 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
       totalSteps: widget.totalSteps,
     );
 
+    final wordBubble = data.wordBubble?.call();
+    final showsNext = TutorialOverlayWidget.showsNext(
+      data: data,
+      style: step.style,
+    );
+
     // What a tap anywhere does — on the scrim and on the card alike. An armed
     // step completes on it (a tap inside the spotlight ALSO falls through to
     // the lit target, see the barrier below). A branch step is asking a
     // question, so a tap anywhere but its buttons does nothing — otherwise a
     // tap aimed at a button that just misses would advance past the question.
     // Everything else advances. Not gated on the card being visible: the
-    // handlers refuse a hidden card themselves, and gating here flipped the
-    // message's button role off and on at every step, which a screen reader
-    // hears as the control changing under it.
+    // handlers refuse a hidden or just-shown card themselves, and gating here
+    // flipped the message's button role off and on at every step, which a
+    // screen reader hears as the control changing under it.
     final VoidCallback? onTapAnywhere = data.isArmed
-        ? _completeArmedStep
+        ? _dismissArmedStep
         : step.style.isBranch
         ? null
         : () => _next(step);
@@ -326,14 +399,14 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
       key: const ValueKey('tutorial-step-card'),
       step: step,
       anchor: _anchorRect,
-      sequenceKind: widget.sequenceKind,
       showsSkip: showsSkip,
+      showsNext: showsNext,
       completedSteps: widget.completedSteps,
       totalSteps: widget.totalSteps,
-      wordBubble: data.wordBubble?.call(),
+      wordBubble: wordBubble,
       visible: showsCard,
       onAdvance: () => _next(step),
-      onSkipSequence: widget.skipSequence,
+      onSkipSequence: _skipSequence,
       onCardTap: onTapAnywhere,
       activateHint: data.isArmed ? l10n.dismiss : l10n.continueText,
     );
@@ -345,8 +418,12 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
     // app under it from assistive tech; an armed step does not — telling
     // someone to tap a role while hiding that role from their screen reader
     // is the trap this avoids. See tutorials.instructions.md § Accessibility.
+    // Escape skips at once, even in the card's first moment: it only ends
+    // the walkthrough, and the modal hands focus back before calling it, so
+    // refusing it would strand focus behind a card still up.
     return OverlayKeyboardModal(
       onDismiss: showsSkip || step.style.isBranch ? widget.skipSequence : null,
+      staysInFront: true,
       child: BlockSemantics(
         blocking: !data.isArmed,
         child: Stack(
@@ -374,21 +451,21 @@ class _TutorialOverlayWidgetState extends State<TutorialOverlayWidget> {
             // target. The learner has to reach the thing the step is pointing
             // at themselves, so a pointer inside the spotlight falls through
             // to the app (and completes the step on the way — see
-            // [_completeArmedStep]). Everywhere else the overlay behaves like
-            // an overlay: nothing under the scrim can be hovered or clicked,
-            // and a tap dismisses.
+            // [_onSpotlightPointerDown]). Everywhere else the overlay behaves
+            // like an overlay: nothing under the scrim can be hovered or
+            // clicked, and a tap dismisses.
             else if (showsCard)
               Positioned.fill(
                 child: _SpotlightPassthrough(
                   holes: spotlights,
-                  onHolePointerDown: _completeArmedStep,
+                  onHolePointerDown: _onSpotlightPointerDown,
                   // The dismiss surface. No MouseRegion: the scrim reads as
                   // inert background (default arrow), dismissal is an escape
                   // hatch rather than a call to action.
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     excludeFromSemantics: true,
-                    onTap: _completeArmedStep,
+                    onTap: _dismissArmedStep,
                     child: const SizedBox.expand(),
                   ),
                 ),
@@ -514,11 +591,15 @@ class _RenderSpotlightPassthrough extends RenderProxyBox {
   List<Rect> holes;
   VoidCallback onHolePointerDown;
 
+  bool _inHole(Offset localPosition) {
+    final globalPosition = localToGlobal(localPosition);
+    return holes.any((hole) => hole.contains(globalPosition));
+  }
+
   @override
   bool hitTest(BoxHitTestResult result, {required Offset position}) {
     if (!size.contains(position)) return false;
-    final globalPosition = localToGlobal(position);
-    if (holes.any((hole) => hole.contains(globalPosition))) {
+    if (_inHole(position)) {
       // Inside a hole: join the hit path (so [handleEvent] sees the pointer
       // going by) WITHOUT claiming it, so hit testing continues to the app
       // underneath — the same contract as [HitTestBehavior.translucent].
@@ -532,7 +613,11 @@ class _RenderSpotlightPassthrough extends RenderProxyBox {
 
   @override
   void handleEvent(PointerEvent event, covariant BoxHitTestEntry entry) {
-    if (event is PointerDownEvent) onHolePointerDown();
+    // Checked again: a hit on the dismiss surface puts this box on the path
+    // too, and that pointer is a dismissal, not the learner's touch.
+    if (event is PointerDownEvent && _inHole(entry.localPosition)) {
+      onHolePointerDown();
+    }
     if (event is PointerScrollEvent) {
       // This entry precedes the app's in the hit path (the overlay is hit
       // first), so registering first wins the resolver and the scrollable
@@ -628,8 +713,8 @@ class _TutorialStepCard extends StatelessWidget {
   const _TutorialStepCard({
     required this.step,
     required this.anchor,
-    required this.sequenceKind,
     required this.showsSkip,
+    required this.showsNext,
     required this.completedSteps,
     required this.totalSteps,
     required this.wordBubble,
@@ -646,10 +731,11 @@ class _TutorialStepCard extends StatelessWidget {
   /// The box containing everything the step lit; null when nothing is.
   final Rect? anchor;
 
-  final TutorialSequenceKind? sequenceKind;
-
   /// See [TutorialOverlayWidget.showsSkip].
   final bool showsSkip;
+
+  /// See [TutorialOverlayWidget.showsNext].
+  final bool showsNext;
 
   final int completedSteps;
   final int totalSteps;
@@ -663,7 +749,7 @@ class _TutorialStepCard extends StatelessWidget {
   /// floor at every step (#9050).
   final bool visible;
 
-  /// Advances past this step — a branch's advance choice.
+  /// Advances past this step — Next, or a branch's advance choice.
   final VoidCallback onAdvance;
 
   final VoidCallback onSkipSequence;
@@ -754,10 +840,10 @@ class _TutorialStepCard extends StatelessWidget {
       width: style.tooltipSize.width,
       height: style.tooltipSize.height,
       padding: _tooltipPadding,
-      sequenceKind: sequenceKind,
       // On an armed card it is a real click target like everywhere else: the
       // card sits above the armed step's pointer barrier.
       onSkip: showsSkip ? onSkipSequence : null,
+      onNext: showsNext ? onAdvance : null,
       currentStep: completedSteps,
       totalSteps: totalSteps,
       text: style.tooltip,

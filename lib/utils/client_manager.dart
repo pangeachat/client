@@ -6,12 +6,12 @@ import 'package:collection/collection.dart';
 import 'package:flutter_vodozemac/flutter_vodozemac.dart' as vod;
 import 'package:matrix/encryption/utils/key_verification.dart';
 import 'package:matrix/matrix.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/features/authentication/server_sign_out_report.dart';
 import 'package:fluffychat/features/connection_status/filtered_network_observer_client.dart';
-import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/features/protected_courses/stored_course_management_extension.dart';
 import 'package:fluffychat/routes/chat/calls/call_timeline_event.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/extensions/pangea_event_extension.dart';
@@ -64,6 +64,7 @@ abstract class ClientManager {
                 },
               )
               .then((_) => renewExpiredToken(client))
+              .then((_) => client.loadStoredCourseManagement(store))
               .catchError(
                 (e, s) => Logs().e('Unable to initialize client', e, s),
               ),
@@ -106,15 +107,11 @@ abstract class ClientManager {
     } on TimeoutException {
       // silent-ok: offline or slow network; the SDK retries on the next sync.
       Logs().w('Token renewal took over ${wait.inSeconds}s; starting without');
-    } on MatrixException catch (e, s) {
-      // The homeserver rejected the session and the SDK has signed out, so
-      // the app starts on the signed-out screen.
-      ErrorHandler.logError(
-        e: e,
-        s: s,
-        data: {'client_name': client.clientName},
-        level: SentryLevel.warning,
-      );
+    } on MatrixException {
+      // silent-ok: the homeserver rejected the session and the SDK has signed
+      // out, so the app starts on the signed-out screen. The sign-out is
+      // reported where it happens (watchServerSignOut).
+      Logs().w('The homeserver rejected the session at startup');
     }
   }
 
@@ -168,6 +165,50 @@ abstract class ClientManager {
           vodozemacInit: () => vod.init(wasmPath: './assets/assets/vodozemac/'),
         );
 
+  /// The state types the SDK loads for every room at startup and keeps from
+  /// every sync, whether or not the room has been opened. A new set on each
+  /// read, because the SDK adds its own types to the set it is given.
+  ///
+  /// Adding a type here hides the copies a device stored before: startup
+  /// reads only copies stored while the type was listed, and `Room.postLoad`
+  /// skips listed types. [StoredCourseManagementExtension] shows how to load
+  /// the earlier copies once.
+  static Set<String> get importantStateEvents => <String>{
+    // To make room emotes work
+    'im.ponies.room_emotes',
+    // #Pangea
+    // The things in this list will be loaded in the first sync, without having
+    // to postLoad to confirm that these state events are completely loaded
+    EventTypes.RoomPowerLevels,
+    EventTypes.RoomJoinRules,
+    PangeaEventTypes.botOptions,
+    PangeaEventTypes.capacity,
+    PangeaEventTypes.userSetLemmaInfo,
+    PangeaEventTypes.activityPlan,
+    PangeaEventTypes.activityRole,
+    PangeaEventTypes.activitySummary,
+    PangeaEventTypes.activityRoomIds,
+    PangeaEventTypes.analyticsStatus,
+    PangeaEventTypes.coursePlan,
+    PangeaEventTypes.teacherMode,
+    PangeaEventTypes.courseMissions,
+    PangeaEventTypes.courseChatList,
+    PangeaEventTypes.analyticsSettings,
+    PangeaEventTypes.courseSettings,
+    PangeaEventTypes.orchestratorAwardedGoals,
+    PangeaEventTypes.botParticipant,
+    // Who is in a call. An incoming call can be for ANY room, so this has
+    // to be known without that room having been opened — a ring is decided
+    // against it, and a room left partial would read as nobody being in
+    // the call at all.
+    EventTypes.GroupCallMember,
+    // Whether a course is Protected, and its controls: read for every course,
+    // opened or not. Copies stored before the type was listed here are loaded
+    // by [StoredCourseManagementExtension].
+    PangeaEventTypes.courseManagement,
+    // Pangea#
+  };
+
   static Future<Client> createClient(
     String clientName,
     SharedPreferences store,
@@ -185,37 +226,7 @@ abstract class ClientManager {
         if (kIsWeb || PlatformInfos.isMobile || PlatformInfos.isLinux)
           KeyVerificationMethod.emoji,
       },
-      importantStateEvents: <String>{
-        // To make room emotes work
-        'im.ponies.room_emotes',
-        // #Pangea
-        // The things in this list will be loaded in the first sync, without having
-        // to postLoad to confirm that these state events are completely loaded
-        EventTypes.RoomPowerLevels,
-        EventTypes.RoomJoinRules,
-        PangeaEventTypes.botOptions,
-        PangeaEventTypes.capacity,
-        PangeaEventTypes.userSetLemmaInfo,
-        PangeaEventTypes.activityPlan,
-        PangeaEventTypes.activityRole,
-        PangeaEventTypes.activitySummary,
-        PangeaEventTypes.activityRoomIds,
-        PangeaEventTypes.analyticsStatus,
-        PangeaEventTypes.coursePlan,
-        PangeaEventTypes.teacherMode,
-        PangeaEventTypes.courseMissions,
-        PangeaEventTypes.courseChatList,
-        PangeaEventTypes.analyticsSettings,
-        PangeaEventTypes.courseSettings,
-        PangeaEventTypes.orchestratorAwardedGoals,
-        PangeaEventTypes.botParticipant,
-        // Who is in a call. An incoming call can be for ANY room, so this has
-        // to be known without that room having been opened — a ring is decided
-        // against it, and a room left partial would read as nobody being in
-        // the call at all.
-        EventTypes.GroupCallMember,
-        // Pangea#
-      },
+      importantStateEvents: importantStateEvents,
       logLevel: kReleaseMode ? Level.warning : Level.verbose,
       database: await flutterMatrixSdkDatabaseBuilder(clientName),
       supportedLoginTypes: {
@@ -232,7 +243,7 @@ abstract class ClientManager {
           ShareKeysWith.all,
       convertLinebreaksInFormatting: false,
       onSoftLogout: enableSoftLogout
-          ? (client) => client.refreshAccessToken()
+          ? (client) => client.refreshAccessTokenReportingRefusal()
           : null,
       // #Pangea
       shouldReplaceRoomLastEvent: (current, event) =>
@@ -261,6 +272,8 @@ abstract class ClientManager {
     client.onLoginStateChanged.stream
         .where((state) => state == LoginState.loggedIn)
         .listen((_) => client.storeSessionBackup());
+    // The homeserver ending the session leaves no other trace (#10070).
+    client.watchServerSignOut();
     return client;
   }
 }

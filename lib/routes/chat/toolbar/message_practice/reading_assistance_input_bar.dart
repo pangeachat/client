@@ -4,13 +4,23 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/card_error_widget.dart';
+import 'package:fluffychat/pangea/common/widgets/content_loading_indicator.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_practice_mode_enum.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/practice_activity_card.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/practice_controller.dart';
 
 const double minContentHeight = 120;
+const double practiceIconSize = 60.0;
+
+/// On a short screen the tray is only as tall as its exercise, down to this
+/// height, and the dumbbell is smaller, so the exercise fits a short laptop
+/// window or phone (#10024).
+const double shortScreenMinContentHeight = 96;
+const double shortScreenPracticeIconSize = 32.0;
 
 class ReadingAssistanceInputBar extends StatefulWidget {
   final PracticeController controller;
@@ -47,6 +57,7 @@ class ReadingAssistanceInputBarState extends State<ReadingAssistanceInputBar> {
 
   @override
   Widget build(BuildContext context) {
+    final shortScreen = FluffyThemes.isShortScreen(context);
     return ListenableBuilder(
       listenable: widget.controller,
       builder: (context, _) {
@@ -61,24 +72,29 @@ class ReadingAssistanceInputBarState extends State<ReadingAssistanceInputBar> {
                   children: [
                     Container(
                       padding: const EdgeInsets.all(8.0),
-                      alignment: Alignment.center,
-                      constraints: const BoxConstraints(
-                        minHeight: minContentHeight,
+                      constraints: BoxConstraints(
+                        minHeight: shortScreen
+                            ? shortScreenMinContentHeight
+                            : minContentHeight,
                         maxHeight: AppConfig.readingAssistanceInputBarHeight,
                       ),
-                      child: Scrollbar(
-                        thumbVisibility: true,
-                        controller: _scrollController,
-                        child: SingleChildScrollView(
+                      // A tall screen keeps the tray at its full height.
+                      child: Center(
+                        heightFactor: shortScreen ? 1.0 : null,
+                        child: Scrollbar(
+                          thumbVisibility: true,
                           controller: _scrollController,
-                          child: SizedBox(
-                            width: widget.maxWidth,
-                            child: _ReadingAssistanceBarContent(
-                              controller: widget.controller,
-                              selectedToken: widget.selectedToken,
-                              maxWidth: widget.maxWidth,
-                              flagAction: _flagAction,
-                              onClose: widget.onClose,
+                          child: SingleChildScrollView(
+                            controller: _scrollController,
+                            child: SizedBox(
+                              width: widget.maxWidth,
+                              child: _ReadingAssistanceBarContent(
+                                controller: widget.controller,
+                                selectedToken: widget.selectedToken,
+                                maxWidth: widget.maxWidth,
+                                flagAction: _flagAction,
+                                onClose: widget.onClose,
+                              ),
                             ),
                           ),
                         ),
@@ -138,8 +154,26 @@ class _ReadingAssistanceBarContent extends StatelessWidget {
       return const SizedBox();
     }
 
+    // A type can be chosen before the word data its exercises are made from
+    // has arrived. A live region, because focus stays on the type's button.
+    if (mode != MessagePracticeMode.noneSelected &&
+        controller.practiceSelection == null) {
+      return Semantics(
+        liveRegion: true,
+        child: controller.isSelectionLoading
+            ? const ContentLoadingIndicator(height: 40)
+            : CardErrorWidget(
+                L10n.of(context).errorFetchingExercise,
+                cause: controller.selectionError,
+              ),
+      );
+    }
+
     final target = controller.currentTarget;
     final activityCompleted = controller.isCurrentPracticeSessionDone;
+    final iconSize = FluffyThemes.isShortScreen(context)
+        ? shortScreenPracticeIconSize
+        : practiceIconSize;
 
     switch (mode) {
       case MessagePracticeMode.noneSelected:
@@ -151,7 +185,7 @@ class _ReadingAssistanceBarContent extends StatelessWidget {
         return Column(
           spacing: 8.0,
           children: [
-            const Icon(Symbols.fitness_center, size: 60.0),
+            Icon(Symbols.fitness_center, size: iconSize),
             Text(
               L10n.of(context).practiceChooseAType,
               style: Theme.of(context).textTheme.bodyMedium,
@@ -170,7 +204,7 @@ class _ReadingAssistanceBarContent extends StatelessWidget {
         if (target == null || activityCompleted) {
           return Icon(
             Symbols.fitness_center,
-            size: 60.0,
+            size: iconSize,
             color: Theme.of(context).pangea.goldGraphic,
           );
         }
@@ -189,13 +223,13 @@ class _ReadingAssistanceBarContent extends StatelessWidget {
         if (activityCompleted) {
           return Icon(
             Symbols.fitness_center,
-            size: 60.0,
+            size: iconSize,
             color: Theme.of(context).pangea.goldGraphic,
           );
         }
 
         if (target == null) {
-          return const Center(child: Icon(Symbols.fitness_center, size: 60.0));
+          return Center(child: Icon(Symbols.fitness_center, size: iconSize));
         }
 
         return PracticeActivityCard(

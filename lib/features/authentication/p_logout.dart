@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
+import 'package:fluffychat/features/authentication/server_sign_out_report.dart';
 import 'package:fluffychat/features/shared_signin/shared_signin_web.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
@@ -22,6 +23,9 @@ void pLogoutAction(BuildContext context, {bool? isDestructiveAction}) async {
   final client = matrix.client;
   final analytics = matrix.analyticsServiceFor(client.clientName);
 
+  // Only the Log out button goes on. The dialog also closes with no answer, on
+  // a tap outside it, Escape, Back, or a page change beneath it, such as
+  // account setup finishing while it is open; none of those is a yes.
   if (await showOkCancelAlertDialog(
         useRootNavigator: false,
         context: context,
@@ -29,8 +33,8 @@ void pLogoutAction(BuildContext context, {bool? isDestructiveAction}) async {
         message: L10n.of(context).dontForgetPassword,
         okLabel: L10n.of(context).logout,
         cancelLabel: L10n.of(context).cancel,
-      ) ==
-      OkCancelResult.cancel) {
+      ) !=
+      OkCancelResult.ok) {
     return;
   }
 
@@ -80,7 +84,10 @@ Future<void> logoutAccount(
     // NON-destructive flush of the final dosage span while the bearer is still
     // valid; the loggedOut listener disposes the services once logout lands.
     flushTelemetry: () => matrix.flushAccountTelemetry(client.clientName),
-    logout: () => client.logout(),
+    logout: () {
+      client.markSignOutChosen();
+      return client.logout();
+    },
   );
 }
 

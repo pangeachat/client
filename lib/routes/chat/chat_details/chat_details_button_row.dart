@@ -189,6 +189,8 @@ class ChatDetailsButtonRowState extends State<ChatDetailsButtonRow> {
           return Row(
             spacing: FluffyThemes.isColumnMode(context) ? 12.0 : 0.0,
             mainAxisAlignment: MainAxisAlignment.center,
+            // Keeps the icons in line when one label wraps and another doesn't.
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: List.generate(mainViewButtons.length + 1, (index) {
               if (index == mainViewButtons.length) {
                 if (otherButtons.isEmpty) {

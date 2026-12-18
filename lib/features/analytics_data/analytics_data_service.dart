@@ -23,6 +23,7 @@ import 'package:fluffychat/features/analytics_data/analytics_update_service.dart
 import 'package:fluffychat/features/analytics_data/blocked_constructs_cache.dart';
 import 'package:fluffychat/features/analytics_data/construct_merge_table.dart';
 import 'package:fluffychat/features/analytics_data/derived_analytics_data_model.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/user/analytics_profile_model.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -42,6 +43,9 @@ class AnalyticsStreamUpdate {
   /// [XPGainedEvent.totalPoints]. Read only by the XP gain/loss animation.
   final int totalPoints;
 
+  /// Constructs just blocked, and constructs just restored. Kept apart
+  /// because listeners react differently: the vocab list drops what was
+  /// blocked, the blocked-vocab page drops what was restored.
   final Set<ConstructIdentifier>? blockedConstructs;
   final Set<ConstructIdentifier>? restoredConstructs;
 
@@ -129,13 +133,32 @@ class AnalyticsDataService {
   @visibleForTesting
   final Completer<void> databaseReady = Completer<void>();
 
+  /// Counts init runs: one when the service starts and one per
+  /// [reinitialize]. Only the newest run ends init.
+  int _initRuns = 0;
+
+  /// Completes when the init run under way ends, however it ends.
+  Completer<void> _initRunEnded = Completer<void>()..complete();
+
+  /// Completes when [dispose] starts, on sign-out or when the app tears down.
+  /// From then on an init run stops instead of opening the store or waiting
+  /// for a login, because dispose deletes the store.
+  final Completer<void> _disposing = Completer<void>();
+
   AnalyticsDataService(
     this._accountClient, {
     Future<AnalyticsDatabase> Function(String name)? databaseBuilder,
   }) : _databaseBuilder = databaseBuilder ?? analyticsDatabaseBuilder {
     updateDispatcher = AnalyticsUpdateDispatcher(this);
     updateService = AnalyticsUpdateService(this);
-    _initDatabase(_accountClient);
+    // Sign-out can stop this run, which then ends init with the sign-out error
+    // and throws it. Nothing awaits this run, so any other error it throws
+    // reaches the uncaught-error handler and is reported.
+    // silent-ok: the sign-out error is never reported, and init already has it.
+    _runInit(_accountClient).onError<AnalyticsDatabaseClosedException>(
+      (_, _) {},
+      test: (e) => e.closedBySignOut,
+    );
   }
 
   static const int _morphUnlockXP = AnalyticsConstants.xpForGreens;
@@ -150,10 +173,28 @@ class AnalyticsDataService {
   /// published as that language's (#8582).
   String? _cachedDerivedLanguage;
 
+  /// Whether sign-out deleted the store, leaving [_analyticsClient] null for
+  /// good.
+  bool _storeDeleted = false;
+
   _AnalyticsClient get _analyticsClientGetter {
-    assert(_analyticsClient != null);
-    return _analyticsClient!;
+    if (_storeDeleted) throw _closedBySignOut;
+    final analyticsClient = _analyticsClient;
+    // Null until the store first opens, and still null if that open failed:
+    // init then ends with the failure, which the builder reported, and a
+    // reload opens the store again. A reload whose open fails leaves the
+    // store before it in place.
+    if (analyticsClient == null) {
+      throw AnalyticsDatabaseClosedException(_storeName);
+    }
+    return analyticsClient;
   }
+
+  String get _storeName => '${_accountClient.clientName}_analytics';
+
+  /// What a read or a reload gets once sign-out has deleted the store.
+  AnalyticsDatabaseClosedException get _closedBySignOut =>
+      AnalyticsDatabaseClosedException(_storeName, closedBySignOut: true);
 
   bool get isInitializing => !initCompleter.isCompleted;
   bool get hasInitError => initError != null;
@@ -176,10 +217,21 @@ class AnalyticsDataService {
   Room? getAnalyticsRoomLocal(LanguageModel lang) =>
       _accountClient.ownAnalyticsRoomLocal(lang: lang);
 
-  Future<Room?> getAnalyticsRoom(LanguageModel lang) =>
-      _accountClient.getMyAnalyticsRoom(lang);
+  Future<Room?> getAnalyticsRoom(LanguageModel lang) {
+    final language = lang.langCodeShort;
+    return _analyticsRoomLookups[language] ??= _accountClient
+        .getMyAnalyticsRoom(lang)
+        .whenComplete(() {
+          _analyticsRoomLookups.remove(language);
+        });
+  }
+
+  /// The [getAnalyticsRoom] lookups under way. Callers that ask for a language
+  /// at once share one, or each would make the room it lacks.
+  final Map<String, Future<Room?>> _analyticsRoomLookups = {};
 
   Future<void> dispose() async {
+    if (!_disposing.isCompleted) _disposing.complete();
     _syncController?.dispose();
     updateDispatcher.dispose();
     // Await the final dosage engagement-span flush BEFORE releasing this
@@ -205,13 +257,43 @@ class AnalyticsDataService {
     _cachedDerivedLanguage = null;
   }
 
-  Future<void> _initDatabase(Client client) async {
+  /// Starts an init run once the run before it has ended. Two runs at once
+  /// each reopened the store and rebuilt the same caches, and the first to
+  /// end completed the second's [initCompleter]: readers were released onto a
+  /// store still being rebuilt, the second run then threw "Future already
+  /// completed", and a reader still waiting on the first completer was never
+  /// released (#10008).
+  Future<void> _runInit(Client client) async {
+    final run = ++_initRuns;
+    final previousRun = _initRunEnded;
+    final thisRun = _initRunEnded = Completer<void>();
+    try {
+      if (!previousRun.isCompleted) await previousRun.future;
+      // A reload asked for while this run waited replaces it, and loads what
+      // this run would have. So a burst of reloads costs two runs at most: the
+      // one under way and the newest.
+      if (run != _initRuns) return;
+      // Sign-out can start while this run waits. Opening the store then would
+      // make it again, empty, for an account that has gone.
+      if (_disposing.isCompleted) throw _closedBySignOut;
+      await _initDatabase(client, run);
+    } catch (e) {
+      // This run failed before _initAnalytics, which ends init itself: the
+      // store did not open, or sign-out started. Ending init with the error
+      // releases the readers waiting on this run, and lets a screen that
+      // reloads on an init error try again. If init has already ended, it was
+      // this run that ended it, and only sending the updates after that threw.
+      if (!initCompleter.isCompleted) _endInit(run, error: e);
+      rethrow;
+    } finally {
+      thisRun.complete();
+    }
+  }
+
+  Future<void> _initDatabase(Client client, int run) async {
     _invalidateCaches();
 
-    // #8525: pairs with the _closeDatabase crumb. Reopening REPLACES
-    // _analyticsClient without closing the outgoing one, so a later
-    // closed-store failure can also mean "a previous instance's connection
-    // went away"; the crumb trail is what distinguishes the two.
+    // #8525: pairs with the _closeDatabase crumb.
     Sentry.addBreadcrumb(
       Breadcrumb(
         message: 'AnalyticsDataService._initDatabase',
@@ -220,25 +302,51 @@ class AnalyticsDataService {
     );
 
     final database = await _databaseBuilder("${client.clientName}_analytics");
+    // Sign-out can start while this run opens the store, and an open that ends
+    // after sign-out deleted the store makes it again: delete what was opened,
+    // and stop.
+    if (_disposing.isCompleted) {
+      await database.delete();
+      throw _closedBySignOut;
+    }
+    final replaced = _analyticsClient?.database;
     _analyticsClient = _AnalyticsClient(client: client, database: database);
     if (!databaseReady.isCompleted) databaseReady.complete();
+    // The store this run replaces is closed: its connection, left open, would
+    // block the store's deletion at sign-out on web forever (#10085).
+    if (replaced != null && !identical(replaced, database)) {
+      try {
+        await replaced.close();
+      } catch (e, s) {
+        ErrorHandler.logError(e: e, s: s, data: {'database': replaced.name});
+      }
+    }
 
     if (client.isLogged()) {
       // Pin the dosage account mxid the moment we know we are logged in, BEFORE
       // the fallible analytics init below — otherwise an init failure would
       // leave the id unpinned and teardown would resolve '' and leak the tracker.
       updateService.pinAccountId();
-      await _initAnalytics();
+      await _initAnalytics(run);
     } else {
-      await client.onLoginStateChanged.stream.firstWhere(
-        (state) => state == LoginState.loggedIn,
-      );
+      // Sign-out ends the wait. Sign-out logs the client out before it starts
+      // to delete the store, so without this, this run, every run queued
+      // behind it and their readers would wait for good.
+      await Future.any<void>([
+        client.onLoginStateChanged.stream.firstWhere(
+          (state) => state == LoginState.loggedIn,
+        ),
+        _disposing.future,
+      ]);
+      if (_disposing.isCompleted) throw _closedBySignOut;
       updateService.pinAccountId();
-      await _initAnalytics();
+      await _initAnalytics(run);
     }
   }
 
-  Future<void> _initAnalytics() async {
+  Future<void> _initAnalytics(int run) async {
+    String? loadedLanguage;
+    Object? error;
     try {
       Logs().i("Initializing analytics database.");
       final client = _analyticsClientGetter.client;
@@ -265,7 +373,12 @@ class AnalyticsDataService {
         // If user ID doesn't match, this means that a different user has logged in since the last time the database was initialized,
         // so clear it to avoid showing another user's analytics.
         _clearLocalCaches();
-        await _hardRefreshDatabase(lang: l2, analyticsRoomId: analyticsRoomId);
+        await _hardRefreshDatabase(
+          lang: l2,
+          analyticsRoomId: analyticsRoomId,
+          keepPendingUses:
+              analyticsUserId == client.userID && storedLanguage != null,
+        );
       } else if (l2 != null && storedLanguage != l2.langCodeShort) {
         // If the current language doesn't match the language in the database, this means that
         // the user has switched their L2 since the last time the database was initialized.
@@ -284,7 +397,11 @@ class AnalyticsDataService {
         // Stored language matches L2, but analytics roomIDs do not match.
         // The data in the database has diverged from the canonical analytics room, and must be fully refreshed.
         _clearLocalCaches();
-        await _hardRefreshDatabase(lang: l2, analyticsRoomId: analyticsRoomId);
+        await _hardRefreshDatabase(
+          lang: l2,
+          analyticsRoomId: analyticsRoomId,
+          keepPendingUses: true,
+        );
       }
 
       _syncController?.dispose();
@@ -327,16 +444,26 @@ class AnalyticsDataService {
         await _initMergeTable(l2.langCodeShort);
         await client.combineAnalyticsRooms(l2);
       }
-      _initializedLanguage = l2?.langCodeShort;
+      loadedLanguage = l2?.langCodeShort;
     } catch (e, s) {
       Logs().e("Error initializing analytics: $e, $s");
-      initError = e;
+      error = e;
     } finally {
-      Logs().i("Analytics database initialized.");
-      initCompleter.complete();
-      updateDispatcher.sendEmptyAnalyticsUpdate();
-      updateDispatcher.sendActivityAnalyticsUpdate(null);
+      _endInit(run, language: loadedLanguage, error: error);
     }
+  }
+
+  /// Ends init, unless [run] is no longer the newest. A reinitialize asked
+  /// for during a run queues a run of its own, which ends init instead:
+  /// readers are released once, by the last run, onto what it loaded.
+  void _endInit(int run, {String? language, Object? error}) {
+    if (run != _initRuns) return;
+    _initializedLanguage = language;
+    initError = error;
+    Logs().i("Analytics database initialized.");
+    initCompleter.complete();
+    updateDispatcher.sendEmptyAnalyticsUpdate();
+    updateDispatcher.sendActivityAnalyticsUpdate(null);
   }
 
   /// Seed the merge table from the stored aggregates. Reads identifiers only
@@ -361,12 +488,17 @@ class AnalyticsDataService {
     );
     initError = null;
     _initializedLanguage = null;
-    initCompleter = Completer<void>();
+    // A run still under way keeps its completer, so a reader already waiting
+    // on it is released when the run this call queues ends.
+    if (initCompleter.isCompleted) initCompleter = Completer<void>();
     _clearLocalCaches();
     // Notify listeners immediately so the UI transitions from error to loading.
     updateDispatcher.sendEmptyAnalyticsUpdate();
     updateDispatcher.sendActivityAnalyticsUpdate(null);
-    await _initDatabase(_analyticsClientGetter.client);
+    // The account's own client, which every run opens the store with. Not the
+    // open store's: there is none during the first open, or after a failed
+    // one, and a reload is how init tries that open again.
+    await _runInit(_accountClient);
   }
 
   void _clearLocalCaches() {
@@ -375,26 +507,29 @@ class AnalyticsDataService {
     _mergeTable.clear();
   }
 
+  /// Empties the store so that it fills again from the analytics room.
+  /// [keepPendingUses] keeps the uses the server doesn't have yet. It must be
+  /// false for a store that may hold another account's, or that dates from
+  /// before uses were filed by language.
   Future<void> _hardRefreshDatabase({
     required LanguageModel? lang,
     required String? analyticsRoomId,
+    required bool keepPendingUses,
   }) async {
-    await _analyticsClientGetter.database.clear();
+    final database = _analyticsClientGetter.database;
+    await (keepPendingUses ? database.clearServerData() : database.clear());
 
-    await _analyticsClientGetter.database.updateUserID(
-      _analyticsClientGetter.client.userID!,
-    );
+    await database.updateUserID(_analyticsClientGetter.client.userID!);
 
     if (lang == null) return;
-    await _analyticsClientGetter.database.updateCurrentLanguage(
-      lang.langCodeShort,
-    );
+    await database.updateCurrentLanguage(lang.langCodeShort);
 
     if (analyticsRoomId != null) {
-      await _analyticsClientGetter.database.updateAnalyticsRoomId(
-        analyticsRoomId,
-      );
+      await database.updateAnalyticsRoomId(analyticsRoomId);
     }
+
+    // The catch-up after this settles the total only if the room has new uses.
+    if (keepPendingUses) await _storeTotalXP(lang.langCodeShort);
   }
 
   Future<void> _closeDatabase() async {
@@ -409,6 +544,7 @@ class AnalyticsDataService {
     );
     await _analyticsClient?.database.delete();
     _analyticsClient = null;
+    _storeDeleted = true;
     _clearLocalCaches();
   }
 
@@ -536,6 +672,17 @@ class AnalyticsDataService {
     await _ensureInitialized();
     return _analyticsClientGetter.database.getLocalUseLanguages();
   }
+
+  Future<UnfinishedUpload?> getUnfinishedUpload(String language) =>
+      _analyticsClientGetter.database.getUnfinishedUpload(language);
+
+  /// Whether any language has one. Does not wait for init: the update service
+  /// asks while init is still running.
+  Future<bool> hasUnfinishedUpload() =>
+      _analyticsClientGetter.database.hasUnfinishedUpload();
+
+  Future<void> saveUnfinishedUpload(String language, UnfinishedUpload upload) =>
+      _analyticsClientGetter.database.saveUnfinishedUpload(language, upload);
 
   Future<int> getLocalConstructCount(String language) async {
     await _ensureInitialized();
@@ -706,6 +853,9 @@ class AnalyticsDataService {
 
     int newConstructCount = 0;
     for (final entry in constructPoints.entries) {
+      // A word that gained nothing, such as a flagged one left as written, is
+      // not a word the learner just collected.
+      if (entry.value == 0) continue;
       final construct = constructs[entry.key]!;
       if (construct.points == entry.value) {
         newConstructCount++;
@@ -786,6 +936,13 @@ class AnalyticsDataService {
     if (newData.level > prevData.level) {
       events.add(LevelUpEvent(prevData.level, newData.level));
     } else if (newData.level < prevData.level || newData.totalXP < 0) {
+      // Level protection (analytics-system.instructions.md, "Growth and
+      // levels"): negative-XP uses are not meant to lower the level a learner
+      // sees, so the shortfall to the previous level's floor is stored as an
+      // XP offset and added to the total from here on. A total that has gone
+      // below zero is only brought back to zero, which is level 1 whatever
+      // the previous level was. Blocking constructs may lower a level, and it
+      // does not come through here.
       final lowerLevelXP = newData.totalXP < 0
           ? 0
           : DerivedAnalyticsDataModel.calculateXpWithLevel(prevData.level);
@@ -883,14 +1040,47 @@ class AnalyticsDataService {
     await _recomputeTotalXP(language);
   }
 
-  /// Recomputes the language's XP total and level from the current aggregate.
+  /// Recomputes the language's XP total from the current aggregate, and
+  /// publishes the level it gives.
+  Future<void> _recomputeTotalXP(String language) async {
+    // Store first, then publish the level the STORE now reports. The mirror
+    // has to agree with the analytics bar, and the bar renders
+    // DerivedAnalyticsDataModel.level — which is computed over totalXP PLUS the
+    // language's XP offset. Publishing calculateLevelWithXp(totalXP) here
+    // dropped that offset, so every learner carrying one (any learner whose
+    // level protection has ever engaged) had a mirror sitting below their own
+    // bar, re-published on every sync round-trip (#8582).
+    await _storeTotalXP(language);
+
+    // Read the stored stats STRAIGHT from the database rather than through
+    // derivedData(). This runs inside analytics init — _initDatabase awaits
+    // bulkUpdate, which lands here whenever the analytics room has events since
+    // the last local sync — and derivedData() waits on the very init completer
+    // that only completes after that call returns. Routing through it hangs
+    // analytics initialization, and with it every read that awaits the same
+    // completer. Nothing else on this path is init-gated, which is why it was
+    // safe before.
+    final stats = await _analyticsClientGetter.database.getDerivedStats(
+      language,
+    );
+
+    await MatrixState.pangeaController.userController.updateAnalyticsProfile(
+      languageCode: language,
+      // Includes the language's XP offset, exactly as the analytics bar's
+      // DerivedAnalyticsDataModel.level does.
+      level: stats.level,
+    );
+  }
+
+  /// Recomputes the language's XP total from the current aggregate, without
+  /// publishing a level: while the store refills, it lacks the server's uses.
   ///
   /// Reads per-row uncapped xp sums straight from the aggregate JSON
   /// ([AnalyticsDatabase.getAggregateXPSums]) and folds them with
   /// [foldTotalXP] — the same grouping, blocked/invalid filter and per-construct
   /// cap that [getAggregatedConstructs] applies, without deserializing every
   /// stored use (#8418).
-  Future<void> _recomputeTotalXP(String language) async {
+  Future<void> _storeTotalXP(String language) async {
     final db = _analyticsClientGetter.database;
     final sums = await Future.wait([
       db.getAggregateXPSums(ConstructTypeEnum.vocab, language),
@@ -901,33 +1091,8 @@ class AnalyticsDataService {
       resolve: _mergeTable.resolve,
       blocked: blockedConstructs,
     );
-
-    // Store first, then publish the level the STORE now reports. The mirror
-    // has to agree with the analytics bar, and the bar renders
-    // DerivedAnalyticsDataModel.level — which is computed over totalXP PLUS the
-    // language's XP offset. Publishing calculateLevelWithXp(totalXP) here
-    // dropped that offset, so every learner carrying one (any learner whose
-    // level protection has ever engaged) had a mirror sitting below their own
-    // bar, re-published on every sync round-trip (#8582).
     await db.updateTotalXP(totalXP, language);
     _invalidateCaches();
-
-    // Read the stored stats STRAIGHT from the database rather than through
-    // derivedData(). This runs inside analytics init — _initDatabase awaits
-    // bulkUpdate, which lands here whenever the analytics room has events since
-    // the last local sync — and derivedData() waits on the very init completer
-    // that only completes after that call returns. Routing through it hangs
-    // analytics initialization, and with it every read that awaits the same
-    // completer. Nothing else on this path is init-gated, which is why it was
-    // safe before.
-    final stats = await db.getDerivedStats(language);
-
-    await MatrixState.pangeaController.userController.updateAnalyticsProfile(
-      languageCode: language,
-      // Includes the language's XP offset, exactly as the analytics bar's
-      // DerivedAnalyticsDataModel.level does.
-      level: stats.level,
-    );
   }
 
   /// Total XP over per-row uncapped xp [sums]: rows are grouped by their
@@ -967,6 +1132,9 @@ class AnalyticsDataService {
     _invalidateCaches();
   }
 
+  /// Puts restored constructs' XP back into the total. Like
+  /// [updateBlockedConstructs] it only recomputes: no XP-gained or level-up
+  /// event is added, so a restore shows no animation.
   Future<void> updateRestoredConstructs(
     Set<ConstructIdentifier> constructIds,
     String language,
@@ -991,6 +1159,7 @@ class AnalyticsDataService {
     String language,
     Iterable<String> batchKeys, {
     Map<String, List<OneConstructUse>> trimmedBatches = const {},
+    UnfinishedUpload? unfinishedUpload,
   }) async {
     _invalidateCaches();
     await _ensureInitialized();
@@ -998,6 +1167,7 @@ class AnalyticsDataService {
       language,
       batchKeys: batchKeys,
       trimmedBatches: trimmedBatches,
+      unfinishedUpload: unfinishedUpload,
     );
     _invalidateCaches();
     // The merge table and blocked constructs the total is folded over are the

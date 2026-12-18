@@ -17,6 +17,7 @@ import 'package:fluffychat/features/analytics/packed_construct_event.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_service.dart';
 import 'package:fluffychat/features/analytics_data/server_event_arrivals.dart';
+import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_entry.dart';
@@ -53,11 +54,38 @@ class _ConstructSendServer extends http.BaseClient {
   /// When set, the next construct send waits for it before answering.
   Completer<void>? holdNextSend;
 
+  /// When set, the next construct send is accepted but answered as refused, as
+  /// a send whose response never arrived looks to the app.
+  bool loseNextResponse = false;
+
+  /// The accepted construct events, newest first, and the room of each.
+  final List<({String roomId, Map<String, dynamic> event})> accepted = [];
+
+  /// How many times the app read a room's events back.
+  int reads = 0;
+
+  /// One event per page, so that every read of more than one is paged.
+  http.StreamedResponse _messages(http.BaseRequest request) {
+    reads++;
+    final segments = request.url.pathSegments;
+    final roomId = segments[segments.indexOf('rooms') + 1];
+    final events = accepted.where((e) => e.roomId == roomId).toList();
+    final from = int.parse(request.url.queryParameters['from'] ?? '0');
+    return _json(200, {
+      'start': '$from',
+      'chunk': [if (from < events.length) events[from].event],
+      if (from + 1 < events.length) 'end': '${from + 1}',
+    });
+  }
+
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
     final isConstructSend =
         request.method == 'PUT' &&
         request.url.path.contains('/send/${PangeaEventTypes.construct}/');
+    if (request.method == 'GET' && request.url.path.endsWith('/messages')) {
+      return _messages(request);
+    }
     if (!isConstructSend) return _fallback.send(request);
 
     final segments = request.url.pathSegments;
@@ -72,6 +100,20 @@ class _ConstructSendServer extends http.BaseClient {
       return _json(400, {'errcode': 'M_UNKNOWN', 'error': 'refused'});
     }
     final eventId = '\$construct${sentUses.length}';
+    accepted.insert(0, (
+      roomId: roomId,
+      event: {
+        'type': PangeaEventTypes.construct,
+        'content': content,
+        'sender': testUserId,
+        'event_id': eventId,
+        'origin_server_ts': DateTime.now().millisecondsSinceEpoch,
+      },
+    ));
+    if (loseNextResponse) {
+      loseNextResponse = false;
+      return _json(400, {'errcode': 'M_UNKNOWN', 'error': 'lost'});
+    }
     if (syncCopies) syncServerCopy(eventId, roomId: roomId);
     return _json(200, {'event_id': eventId});
   }
@@ -134,6 +176,29 @@ class _FakeDataService implements AnalyticsDataService {
   /// The languages a room was created for.
   final List<String> createdRoomsFor = [];
 
+  final Map<String, UnfinishedUpload> unfinishedUploads = {};
+
+  @override
+  Future<UnfinishedUpload?> getUnfinishedUpload(String language) async =>
+      unfinishedUploads[language];
+
+  @override
+  Future<bool> hasUnfinishedUpload() async => unfinishedUploads.isNotEmpty;
+
+  @override
+  Future<void> saveUnfinishedUpload(
+    String language,
+    UnfinishedUpload upload,
+  ) async => unfinishedUploads[language] = upload;
+
+  /// What the next run of the app finds if this one closes now.
+  _FakeDataService reopened() => _FakeDataService(
+    room,
+    batches[testLang]!,
+    otherBatches: {...batches}..remove(testLang),
+    otherRooms: otherRooms,
+  )..unfinishedUploads.addAll(unfinishedUploads);
+
   /// When set, looking up the L2's room throws.
   bool l2RoomFails = false;
 
@@ -188,10 +253,17 @@ class _FakeDataService implements AnalyticsDataService {
     String language,
     Iterable<String> batchKeys, {
     Map<String, List<OneConstructUse>> trimmedBatches = const {},
+    UnfinishedUpload? unfinishedUpload,
   }) async {
+    if (unfinishedUpload == null) {
+      unfinishedUploads.remove(language);
+    } else {
+      unfinishedUploads[language] = unfinishedUpload;
+    }
     clearedKeys.addAll(batchKeys);
     this.trimmedBatches.addAll(trimmedBatches);
     batches[language]?.removeWhere((key, _) => batchKeys.contains(key));
+    batches[language]?.addAll(trimmedBatches);
   }
 
   @override
@@ -443,6 +515,169 @@ void main() {
       server.syncServerCopy('\$construct1');
       await flush;
       expect(data.clearedKeys, ['a']);
+    });
+  });
+
+  group('an upload the server accepted but the app never finished', () {
+    /// Sends [data]'s batches and closes the app before the server's copy
+    /// arrives; returns what the next run finds.
+    Future<_FakeDataService> closeDuringUpload(_FakeDataService data) async {
+      server.syncCopies = false;
+      final flush = updateService(
+        data,
+      ).sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+      await pumpEventQueue();
+      expect(data.clearedKeys, isEmpty);
+      final next = data.reopened();
+      // Lets the closed run's flush end, so that no timer outlives the test.
+      server.syncServerCopy('\$construct${server.sentUses.length}');
+      await flush;
+      server.syncCopies = true;
+      return next;
+    }
+
+    test('is not sent again, and new uses are', () async {
+      await connect([true, true]);
+      final next = await closeDuringUpload(
+        _FakeDataService(room, {
+          'a': [use(lemma: 'uno', ts: at(0))],
+          'b': [use(lemma: 'dos', ts: at(1))],
+        }),
+      );
+      next.batches[testLang]!['c'] = [use(lemma: 'tres', ts: at(2))];
+
+      await updateService(
+        next,
+      ).sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+
+      expect(server.sentUses.last.map((use) => use['lemma']), ['tres']);
+      expect(next.batches[testLang], isEmpty);
+      expect(next.unfinishedUploads, isEmpty);
+    });
+
+    test('is cleared as soon as the app starts again', () async {
+      await connect([true]);
+      MatrixState.pangeaController = _FakePangeaController();
+      final next = await closeDuringUpload(
+        _FakeDataService(room, {
+          'a': [use(lemma: 'uno', ts: at(0))],
+        }),
+      );
+
+      final service = updateService(next)..start();
+      addTearDown(service.dispose);
+      await pumpEventQueue();
+
+      expect(server.sentUses, hasLength(1));
+      expect(next.clearedKeys, ['a']);
+    });
+
+    test('keeps an audio entry from being sent again', () async {
+      await connect([true]);
+      final next = await closeDuringUpload(
+        _FakeDataService(room, {
+          'a': [
+            DosageAudioEntry.use(
+              id: 'call:one',
+              category: DosageAudioEntry.callCategory,
+              durMs: 60000,
+              ts: at(0),
+            )!,
+          ],
+        }),
+      );
+
+      await updateService(
+        next,
+      ).sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+
+      expect(server.sentUses, hasLength(1));
+    });
+
+    test('is not sent again when only its response was lost', () async {
+      await connect([true]);
+      server.loseNextResponse = true;
+      final data = _FakeDataService(room, {
+        'a': [use(lemma: 'uno', ts: at(0))],
+      });
+      final service = updateService(data);
+
+      await service.sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+      expect(data.clearedKeys, isEmpty);
+      await service.sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+
+      expect(server.sentUses, hasLength(1));
+      expect(data.clearedKeys, ['a']);
+    });
+
+    test('sends only the rest of a batch split across events', () async {
+      await connect([true, true, true, true]);
+      final oversized = List.generate(5, thirdOfCapUse);
+      final data = _FakeDataService(room, {'a': oversized});
+      data.unfinishedUploads[testLang] = UnfinishedUpload(DateTime.now());
+      // Two events of the batch arrived before the app closed.
+      for (final part in [oversized.sublist(0, 2), oversized.sublist(2, 4)]) {
+        await room.sendConstructsEvent([part]);
+      }
+
+      await updateService(
+        data,
+      ).sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+
+      expect(server.sentUses.map((uses) => uses.length), [2, 2, 1]);
+      expect(server.sentUses.last.single['lemma'], oversized.last.lemma);
+    });
+
+    test('loses none of a split batch\'s identical uses, however many sends '
+        'are refused', () async {
+      await connect([true, false, false, true, true]);
+      // The same word five times in one message.
+      final identical = List.generate(5, (_) => thirdOfCapUse(0));
+      final data = _FakeDataService(room, {'a': identical});
+      final service = updateService(data);
+
+      for (var i = 0; i < 3; i++) {
+        await service.sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+      }
+
+      final onServer = server.accepted
+          .expand((e) => (e.event['content'] as Map)['uses'] as List)
+          .length;
+      expect(onServer, 5);
+      expect(data.unfinishedUploads, isEmpty);
+    });
+
+    test('loses none of them when the app closed during the upload', () async {
+      await connect([true, false, true, true]);
+      final identical = List.generate(5, (_) => thirdOfCapUse(0));
+      final data = _FakeDataService(room, {'a': identical});
+      data.unfinishedUploads[testLang] = UnfinishedUpload(DateTime.now());
+      await room.sendConstructsEvent([identical.sublist(0, 2)]);
+      final service = updateService(data);
+
+      // Drops the two that arrived, then is refused.
+      await service.sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+      await service.sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+
+      final onServer = server.accepted
+          .expand((e) => (e.event['content'] as Map)['uses'] as List)
+          .length;
+      expect(onServer, 5);
+    });
+
+    test('an upload the app finished is never read back', () async {
+      await connect([true, true]);
+      final data = _FakeDataService(room, {
+        'a': [use(lemma: 'uno', ts: at(0))],
+      });
+      final service = updateService(data);
+
+      await service.sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+      data.batches[testLang]!['b'] = [use(lemma: 'uno', ts: at(0))];
+      await service.sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+
+      expect(server.sentUses, hasLength(2));
+      expect(server.reads, 0);
     });
   });
 

@@ -72,6 +72,7 @@ class AddCourseTile extends StatelessWidget {
         ? CourseInfoChips(
             courseId,
             courseRoomId: content.courseRoomId,
+            listRules: content.courseListRules,
             members: members,
             fontSize: 12.0,
             iconSize: 12.0,
@@ -139,7 +140,7 @@ class AddCourseTile extends StatelessWidget {
                                 Padding(
                                   padding: .only(left: 8),
                                   child: Tooltip(
-                                    message: L10n.of(context).restricted,
+                                    message: L10n.of(context).approvalRequired,
                                     child: Icon(Icons.lock_outlined, size: 18),
                                   ),
                                 ),

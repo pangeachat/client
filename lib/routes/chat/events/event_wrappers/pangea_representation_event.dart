@@ -199,18 +199,24 @@ class RepresentationEvent {
       tokens: res.result!.tokens,
       detections: res.result!.detections,
     );
+    // Kept here as well as posted: the posted copy takes a moment to come back
+    // from the room, and some rooms refuse it from the learner (#9833).
+    _tokens = messageTokens;
     final event = _event;
     if (event != null && event.room.canSendEvent(PangeaEventTypes.tokens)) {
-      event.room.sendPangeaEvent(
-        content: messageTokens.toJson(),
-        parentEventId: event.eventId,
-        type: PangeaEventTypes.tokens,
-      );
-    } else {
-      // Tokens that cannot be posted stay with this representation (#9833).
-      _tokens = messageTokens;
+      _postTokens(event, messageTokens);
     }
 
     return Result.value(res.result!.tokens);
+  }
+
+  Future<void> _postTokens(Event event, PangeaMessageTokens tokens) async {
+    final posted = await event.room.sendPangeaEvent(
+      content: tokens.toJson(),
+      parentEventId: event.eventId,
+      type: PangeaEventTypes.tokens,
+    );
+    // After a jump to an older message, the timeline takes in no new events.
+    if (posted != null) timeline.addAggregatedEvent(posted);
   }
 }

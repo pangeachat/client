@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' as ui show SemanticsHitTestBehavior;
 
 import 'package:flutter/material.dart';
 
@@ -9,6 +10,7 @@ import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/pangea_icon_button.dart';
 import 'package:fluffychat/widgets/layouts/cavity_controls.dart';
+import 'package:fluffychat/widgets/layouts/mobile_course_slot.dart';
 
 /// The cavity's resting heights, as a fraction of [MobileNavWidget.maxHeightFraction]:
 /// rail-only, roughly half the growth bound, or the full bound.
@@ -41,8 +43,22 @@ class MobileNavWidget extends StatefulWidget {
   /// or the most-recently-opened course avatar) — resolved by the shell.
   final Widget? courseShortcutIcon;
 
+  /// Whether the 4th rail item is drawn at all. Off for a managed student with
+  /// no course and no way to add one: the app hides what a student may not
+  /// use rather than showing it locked (managed-accounts.instructions.md).
+  final bool showCourseShortcut;
+
   /// Semantic label / tooltip for the course shortcut.
   final String courseShortcutLabel;
+
+  /// Whether the Courses item is drawn. Off for a managed student who cannot
+  /// join other courses and has fewer than 3: the list would only repeat their
+  /// courses (managed-accounts.instructions.md).
+  final bool showCoursesItem;
+
+  /// A second course drawn after the shortcut, for that student with two
+  /// courses, so each course has its own slot in the Courses list's order.
+  final MobileCourseSlot? secondCourseSlot;
 
   /// The shortcut's course is the active workspace context: the shortcut gets
   /// the highlight and the Courses item stays unlit (mirrors the web rail
@@ -198,6 +214,9 @@ class MobileNavWidget extends StatefulWidget {
   const MobileNavWidget({
     required this.activeSection,
     this.courseShortcutIcon,
+    this.showCourseShortcut = true,
+    this.showCoursesItem = true,
+    this.secondCourseSlot,
     required this.courseShortcutLabel,
     this.courseShortcutSelected = false,
     required this.onCourseShortcutTap,
@@ -316,6 +335,8 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   /// than the live drag, so the icon never flickers mid-gesture.
   final ValueNotifier<bool> _expanded = ValueNotifier<bool>(false);
 
+  /// Safe during a build, as in [didUpdateWidget]: every listener is below this
+  /// widget, so the same build reaches it.
   void _publishExpanded() {
     _expanded.value =
         _restState != null && _restState != NavCavityHeight.collapsed;
@@ -345,6 +366,11 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
         oldWidget.cavityChild != null && widget.cavityChild == null;
     final keyChanged =
         widget.cavityChild != null && oldWidget.cavityKey != widget.cavityKey;
+    // A course and its own pages (Invite, Edit) share a key, but only the
+    // course has a visible small height.
+    final peekChanged =
+        widget.cavityChild != null &&
+        oldWidget.cavityDefaultsToPeek != widget.cavityDefaultsToPeek;
 
     // Forget a course's remembered height exactly when the course CONTEXT leaves
     // it — i.e. World or choosing a different course, the only two things that
@@ -368,10 +394,12 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
         _fraction = 0.0;
       });
       _fullLatched = false;
-    } else if (openedNow || keyChanged) {
+      _publishExpanded();
+    } else if (openedNow || keyChanged || peekChanged) {
       final restored = _restoreHeight();
       setState(() => _restState = restored);
       _fullLatched = restored == NavCavityHeight.full;
+      _publishExpanded();
     }
     // The keyboard arrives a frame or two after the focus that summoned it, so
     // this — not [_onCavityFocusChanged] alone — is where the grow usually
@@ -429,7 +457,15 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
     if (!widget.rememberHeight) return _defaultHeight();
     final key = widget.cavityKey;
     if (key == null) return NavCavityHeight.collapsed;
-    return MobileNavWidget._heightByKey[key] ?? _defaultHeight();
+    final remembered = MobileNavWidget._heightByKey[key];
+    // Collapsed is the course's small height; its pages have none, so there it
+    // would open them at 0px.
+    if (remembered == null ||
+        (remembered == NavCavityHeight.collapsed &&
+            !widget.cavityDefaultsToPeek)) {
+      return _defaultHeight();
+    }
+    return remembered;
   }
 
   NavCavityHeight _defaultHeight() {
@@ -632,7 +668,8 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
     if (_currentFraction > 0.01) {
       _collapseEphemeral();
     } else {
-      _openAt(_restoreHeight());
+      // A page's default height must not become its course's.
+      _openAt(_restoreHeight(), remember: false);
     }
   }
 
@@ -697,10 +734,20 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
         // map must keep receiving taps/pans/pinches.
         if (isExpanded && !widget.mapStaysLive)
           Positioned.fill(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: _collapseEphemeral,
-              child: const SizedBox.expand(),
+            // On web with the semantics tree on, a tappable node here took the
+            // taps on the sheet's empty areas, which publish no node of their
+            // own, and closed it. An opaque node with no tap action still
+            // covers the map's buttons, and leaves the tap to normal hit
+            // testing.
+            child: Semantics(
+              container: true,
+              hitTestBehavior: ui.SemanticsHitTestBehavior.opaque,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                excludeFromSemantics: true,
+                onTap: _collapseEphemeral,
+                child: const SizedBox.expand(),
+              ),
             ),
           ),
         Align(
@@ -878,29 +925,54 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                                       ),
                                     ),
                                   ),
-                                  _withCoursesBadge(
-                                    _RailButton(
-                                      icon: Icons.map_outlined,
-                                      selectedIcon: Icons.map,
-                                      // The specific course's highlight (the
-                                      // shortcut) outranks the section icon.
-                                      selected:
-                                          widget.activeSection ==
-                                              AppSection.courses &&
-                                          !widget.courseShortcutSelected,
-                                      tooltip: l10n.courses,
-                                      tutorialTargetId:
-                                          TutorialTargetIds.navCourses,
-                                      onTap: () =>
-                                          _onRailItemTap(AppSection.courses),
+                                  if (widget.showCoursesItem)
+                                    _withCoursesBadge(
+                                      _RailButton(
+                                        icon: Icons.map_outlined,
+                                        selectedIcon: Icons.map,
+                                        // The specific course's highlight (the
+                                        // shortcut) outranks the section icon.
+                                        selected:
+                                            widget.activeSection ==
+                                                AppSection.courses &&
+                                            !widget.courseShortcutSelected,
+                                        tooltip: l10n.courses,
+                                        tutorialTargetId:
+                                            TutorialTargetIds.navCourses,
+                                        onTap: () =>
+                                            _onRailItemTap(AppSection.courses),
+                                      ),
                                     ),
-                                  ),
-                                  _CourseShortcutButton(
-                                    icon: widget.courseShortcutIcon,
-                                    label: widget.courseShortcutLabel,
-                                    selected: widget.courseShortcutSelected,
-                                    onTap: _onCourseShortcutTap,
-                                  ),
+                                  if (widget.showCourseShortcut)
+                                    // With the Courses item hidden, the app
+                                    // tour's Courses step points here.
+                                    TutorialTarget(
+                                      targetId: widget.showCoursesItem
+                                          ? null
+                                          : TutorialTargetIds.navCourses,
+                                      child: _CourseShortcutButton(
+                                        icon: widget.courseShortcutIcon,
+                                        label: widget.courseShortcutLabel,
+                                        selected: widget.courseShortcutSelected,
+                                        onTap: _onCourseShortcutTap,
+                                      ),
+                                    ),
+                                  // After the shortcut, so the two courses
+                                  // keep the Courses list's order.
+                                  if (widget.secondCourseSlot case final slot?)
+                                    _CourseShortcutButton(
+                                      icon: slot.icon,
+                                      label: slot.label,
+                                      selected: slot.selected,
+                                      onTap: () {
+                                        if (widget.cavityChild != null &&
+                                            slot.hostsCavity) {
+                                          _toggleCavity();
+                                          return;
+                                        }
+                                        slot.onTap();
+                                      },
+                                    ),
                                 ],
                               ),
                             ),

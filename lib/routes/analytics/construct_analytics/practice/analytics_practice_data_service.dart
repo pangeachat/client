@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:matrix/matrix.dart' show RelationshipTypes;
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
@@ -183,7 +184,6 @@ class AnalyticsPracticeDataService {
       langCode: exercise.langCode,
       userL1: userController.userL1?.langCode ?? LanguageKeys.unknownLanguage,
       userL2: userController.userL2?.langCode ?? LanguageKeys.unknownLanguage,
-      voice: userController.voice,
     );
     try {
       final result = await TextToSpeechRepo.instance.get(request);
@@ -242,10 +242,26 @@ class AnalyticsPracticeDataService {
       throw Exception("Event not found in _prefetchAudioInfo");
     }
 
+    final timeline = await room.getTimeline();
+    var message = event;
+    final originalId = event.relationshipType == RelationshipTypes.edit
+        ? event.relationshipEventId
+        : null;
+    if (originalId != null) {
+      // An exercise on an edited message names the edit. Only through the
+      // message it edits does the edit read as its new text.
+      final original = await room.getEventById(originalId);
+      if (original == null) {
+        throw Exception("Edited message not found in _prefetchAudioInfo");
+      }
+      message = original;
+      timeline.addAggregatedEvent(event);
+    }
+
     final pangeaEvent = PangeaMessageEvent(
-      event: event,
-      timeline: await room.getTimeline(),
-      ownMessage: event.senderId == client.userID,
+      event: message,
+      timeline: timeline,
+      ownMessage: message.senderId == client.userID,
     );
 
     final tokens = pangeaEvent.correctedSent?.tokens;
@@ -254,10 +270,7 @@ class AnalyticsPracticeDataService {
     }
 
     // Prefetch the audio file
-    final audioFile = await pangeaEvent.requestTextToSpeech(
-      exercise.langCode,
-      MatrixState.pangeaController.userController.voice,
-    );
+    final audioFile = await pangeaEvent.requestTextToSpeech(exercise.langCode);
 
     if (audioFile.duration == null || audioFile.duration! <= 2000) {
       throw Exception("Audio file too short");

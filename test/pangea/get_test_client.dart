@@ -52,3 +52,18 @@ Future<Client> getTestClient({
 
   return client;
 }
+
+/// Has the latest [FakeMatrixApi] answer as a real server does for account
+/// data the test account never saved: 404. The fake otherwise answers such a
+/// read as an unrecognized request, which code that reads what this device's
+/// copy lacks takes as a server it cannot read (#10068).
+void serverHasNoAccountData(Iterable<String> types) {
+  final get = FakeMatrixApi.currentApi!.api['GET']!;
+  for (final type in types) {
+    get['/client/v3/user/%40test%3AfakeServer.notExisting/account_data/'
+        '${Uri.encodeComponent(type)}'] = (_) => {
+      'errcode': 'M_NOT_FOUND',
+      'error': 'Account data not found',
+    };
+  }
+}

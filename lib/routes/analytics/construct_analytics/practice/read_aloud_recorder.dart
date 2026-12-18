@@ -61,8 +61,8 @@ typedef ReadAloudTranscribe = Future<List<String>?> Function(Uint8List wav);
 /// and says which of its words were heard. Live through the streaming relay
 /// where the target language is routed for streaming, so the words settle as
 /// they are spoken; otherwise through the batch route, so they fill in together
-/// after the recording ends (practice-exercises.instructions.md, "Speaking
-/// practice"). Transport-only and widget-free, so it is unit-tested with the
+/// after the recording ends (speaking-practice.instructions.md). Transport-only
+/// and widget-free, so it is unit-tested with the
 /// streaming session's fakes.
 class ReadAloudRecorder extends ChangeNotifier {
   ReadAloudRecorder({
@@ -116,6 +116,14 @@ class ReadAloudRecorder extends ChangeNotifier {
   /// Loudness per frame on the batch route, for the take's waveform bars; the
   /// streaming session keeps its own timeline.
   final List<double> _batchAmplitudes = <double>[];
+
+  /// The loudness of the take being recorded, 0 to 100, for the live bars.
+  List<double> get liveAmplitudes =>
+      _session?.amplitudeTimeline ?? _batchAmplitudes;
+
+  /// Redraws the live bars while the mic is on, every 100 ms as the chat's
+  /// voice-message recorder does; frames arrive faster than is worth drawing.
+  Timer? _levelTicker;
 
   /// Bumped by [start] and [cancel], so a start, stop or relay callback still
   /// in flight when the take was discarded cannot touch the next one.
@@ -242,8 +250,7 @@ class ReadAloudRecorder extends ChangeNotifier {
   Future<void> stop() async {
     if (phase != ReadAloudPhase.recording) return;
     final generation = _generation;
-    phase = ReadAloudPhase.finalizing;
-    notifyListeners();
+    _setPhase(ReadAloudPhase.finalizing);
 
     final session = _session;
     if (session != null) {
@@ -346,6 +353,12 @@ class ReadAloudRecorder extends ChangeNotifier {
   void _setPhase(ReadAloudPhase next) {
     if (_disposed) return;
     phase = next;
+    _levelTicker?.cancel();
+    _levelTicker = next == ReadAloudPhase.recording
+        ? Timer.periodic(const Duration(milliseconds: 100), (_) {
+            if (!_disposed) notifyListeners();
+          })
+        : null;
     notifyListeners();
   }
 
@@ -364,6 +377,7 @@ class ReadAloudRecorder extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _levelTicker?.cancel();
     final session = _session;
     _session = null;
     if (session != null) unawaited(session.teardown());
