@@ -17,6 +17,7 @@ import 'package:fluffychat/routes/onboarding/onboarding_client_extension.dart';
 import 'package:fluffychat/routes/onboarding/taught_course_answers.dart';
 import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
+import '../../utils/test_client.dart';
 import '../get_test_client.dart';
 import 'seed_language_store.dart';
 import 'taught_course.dart';
@@ -157,6 +158,13 @@ void main() {
       final nextSession = await getTestClient();
       addTearDown(nextSession.dispose);
       expect(nextSession.teacherSetUpHere, isFalse);
+    });
+
+    test('does not let in a client nobody is signed in to', () async {
+      final signedOut = await prepareTestClient();
+      addTearDown(signedOut.dispose);
+      expect(signedOut.userID, isNull);
+      expect(signedOut.teacherSetUpHere, isFalse);
     });
   });
 
