@@ -1090,8 +1090,8 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
     // fresh client (the old one still tearing down) reports here.
     SharedSignIn.onSessionChange(widget.clients, signedIn: true);
     setActiveClient(candidate);
-    // A failure here, such as the analytics update, is reported and must not
-    // skip the steps below: without them the account is not kept for the next
+    // A failure here, in the account's set-up, is reported and must not skip
+    // the steps below: without them the account is not kept for the next
     // start, its sign-out is not handled, and the app does not move on.
     try {
       await MatrixState.pangeaController.handleLoginStateChange(

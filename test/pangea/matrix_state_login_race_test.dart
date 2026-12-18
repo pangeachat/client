@@ -63,7 +63,8 @@ class _SignInRecorder extends FakePangeaController {
   }
 }
 
-/// Fails where the app records a sign-in, as when the analytics update throws.
+/// Fails where the app records a sign-in, as when a step of the account's
+/// set-up throws.
 class _SignInRecordFails extends FakePangeaController {
   _SignInRecordFails({
     required super.client,
@@ -75,7 +76,7 @@ class _SignInRecordFails extends FakePangeaController {
     LoginState state,
     String? userID,
     BuildContext context,
-  ) => Future.error(StateError('analytics unavailable'));
+  ) => Future.error(StateError('set-up failed'));
 }
 
 /// #8514 — logging out, then immediately logging in as a different account,
@@ -161,16 +162,16 @@ void main() {
   /// second opened while the first one's client was still being made. Each got
   /// its own: the sign-up ran on one, and the app then showed the other, which
   /// nobody was signed in to.
-  group('two pages that ask for a login client at once', () {
-    /// The app after its only account signed out.
-    Future<_TestMatrixState> pumpSignedOut(WidgetTester tester) async {
-      final clients = <Client>[client];
-      final state = await pumpMatrix(tester, clients);
-      expect(state.client, same(client));
-      clients.remove(client);
-      return state;
-    }
+  /// The app after its only account signed out.
+  Future<_TestMatrixState> pumpSignedOut(WidgetTester tester) async {
+    final clients = <Client>[client];
+    final state = await pumpMatrix(tester, clients);
+    expect(state.client, same(client));
+    clients.remove(client);
+    return state;
+  }
 
+  group('two pages that ask for a login client at once', () {
     testWidgets('get the same one', (tester) async {
       final state = await pumpSignedOut(tester);
 
@@ -207,49 +208,6 @@ void main() {
       });
     });
 
-    testWidgets('keep the account when recording the sign-in fails', (
-      tester,
-    ) async {
-      final state = await pumpSignedOut(tester);
-      addTearDown(() => store.remove(ClientManager.clientNamespace));
-      final reports = <String>[];
-      final debugPrintBefore = debugPrint;
-      debugPrint = (message, {wrapWidth}) {
-        if (message?.startsWith('error message:') ?? false) {
-          reports.add(message!);
-        }
-      };
-
-      try {
-        await tester.runAsync(() async {
-          // Made here: one made on the test's fake clock never wakes this
-          // wait.
-          final landing = Completer<void>();
-          final signUpClient = await state.getLoginClient();
-          addTearDown(signUpClient.dispose);
-          MatrixState.pangeaController = _SignInRecordFails(
-            client: signUpClient,
-            // Stops here: choosing the landing page needs the app's router.
-            finishedOnboarding: () {
-              landing.complete();
-              return Completer<bool>().future;
-            },
-          );
-          await signUpClient.login(LoginType.mLoginToken, token: 'token');
-          await landing.future.timeout(const Duration(seconds: 10));
-
-          expect(reports, [contains('analytics unavailable')]);
-          expect(
-            store.getStringList(ClientManager.clientNamespace),
-            contains(signUpClient.clientName),
-          );
-          expect(state.client, same(signUpClient));
-        });
-      } finally {
-        debugPrint = debugPrintBefore;
-      }
-    });
-
     testWidgets('can ask again when it could not be made', (tester) async {
       final state = await pumpSignedOut(tester);
 
@@ -267,5 +225,48 @@ void main() {
         expect(state.widget.clients, [same(retried)]);
       });
     });
+  });
+
+  testWidgets('a sign-in keeps its account when recording it fails', (
+    tester,
+  ) async {
+    final state = await pumpSignedOut(tester);
+    addTearDown(() => store.remove(ClientManager.clientNamespace));
+    final reports = <String>[];
+    final debugPrintBefore = debugPrint;
+    debugPrint = (message, {wrapWidth}) {
+      if (message?.startsWith('error message:') ?? false) {
+        reports.add(message!);
+      }
+    };
+
+    try {
+      await tester.runAsync(() async {
+        // Made here: one made on the test's fake clock never wakes this
+        // wait.
+        final landing = Completer<void>();
+        final signUpClient = await state.getLoginClient();
+        addTearDown(signUpClient.dispose);
+        MatrixState.pangeaController = _SignInRecordFails(
+          client: signUpClient,
+          // Stops here: choosing the landing page needs the app's router.
+          finishedOnboarding: () {
+            landing.complete();
+            return Completer<bool>().future;
+          },
+        );
+        await signUpClient.login(LoginType.mLoginToken, token: 'token');
+        await landing.future.timeout(const Duration(seconds: 10));
+
+        expect(reports, contains(contains('set-up failed')));
+        expect(
+          store.getStringList(ClientManager.clientNamespace),
+          contains(signUpClient.clientName),
+        );
+        expect(state.client, same(signUpClient));
+      });
+    } finally {
+      debugPrint = debugPrintBefore;
+    }
   });
 }
