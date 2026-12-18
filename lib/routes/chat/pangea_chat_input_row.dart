@@ -10,6 +10,7 @@ import 'package:fluffychat/features/bot/bot_room_extension.dart';
 import 'package:fluffychat/features/protected_courses/room_controls.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
+import 'package:fluffychat/routes/chat/choreographer/assistance_state_enum.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_constants.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreographer_send_button.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreographer_state_extension.dart';
@@ -273,6 +274,13 @@ class PangeaChatInputRow extends StatelessWidget {
                   // A session played without help has no check to show.
                   WritingAssistanceRingGate(
                     room: controller.room,
+                    hintWaiting: () =>
+                        controller.choreographer.assistanceState ==
+                        AssistanceStateEnum.hinting,
+                    hintChanges: Listenable.merge([
+                      controller.sendController,
+                      controller.choreographer.orchestratorController.hint,
+                    ]),
                     builder: (context) => CompositedTransformTarget(
                       link: controller.igcButtonLink.link,
                       child: StartIGCButton(

@@ -166,115 +166,99 @@ class ActivityGoalBand extends StatelessWidget {
           onTap: () => setShowDropdown(!open),
           child: SizedBox(
             height: height,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: _horizontalPadding,
-                      vertical: _verticalPadding,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: _horizontalPadding,
+                vertical: _verticalPadding,
+              ),
+              // The language offer at the start and the session's XP at the
+              // end, each in a slot of the same width, so the text between
+              // them sits in the band's exact middle and never under either.
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: GoalHeaderConstants.xpSlot,
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      // The offer to switch to the session's language.
+                      child: ContextLanguageSwitchTarget(
+                        contentLanguage: language,
+                        builder: (context, canSwitch) => !canSwitch
+                            ? const SizedBox.shrink()
+                            : LanguageFlagChip(
+                                language: language,
+                                langCode: language!.langCode,
+                                width: 24.0,
+                                height: 16.0,
+                                fontSize: 8.0,
+                                radius: 2.0,
+                                borderWidth: 1.0,
+                                alwaysShowCode: false,
+                                tintColor: theme.pangea.warningGraphic,
+                              ),
+                      ),
                     ),
-                    // The language offer at the start and the session's XP at the
-                    // end, each in a slot of the same width, so the text between
-                    // them sits in the band's exact middle and never under either.
-                    child: Row(
+                  ),
+                  Expanded(
+                    // Both lines stay mounted and cross-fade. A switcher
+                    // that swaps them keeps the outgoing copies, and quick
+                    // taps left it holding two of the same line, which broke
+                    // the band's layout.
+                    child: Stack(
+                      alignment: Alignment.center,
                       children: [
-                        SizedBox(
-                          width: GoalHeaderConstants.xpSlot,
-                          child: Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            // The offer to switch to the session's language.
-                            child: ContextLanguageSwitchTarget(
-                              contentLanguage: language,
-                              builder: (context, canSwitch) => !canSwitch
-                                  ? const SizedBox.shrink()
-                                  : LanguageFlagChip(
-                                      language: language,
-                                      langCode: language!.langCode,
-                                      width: 24.0,
-                                      height: 16.0,
-                                      fontSize: 8.0,
-                                      radius: 2.0,
-                                      borderWidth: 1.0,
-                                      alwaysShowCode: false,
-                                      tintColor: theme.pangea.warningGraphic,
-                                    ),
-                            ),
+                        _BandLine(
+                          visible: showList,
+                          child: Text(
+                            _mode(room).goalsLabel(l10n),
+                            textAlign: TextAlign.center,
+                            style: _textStyle(context),
                           ),
                         ),
-                        Expanded(
-                          // Both lines stay mounted and cross-fade. A switcher
-                          // that swaps them keeps the outgoing copies, and quick
-                          // taps left it holding two of the same line, which broke
-                          // the band's layout.
-                          child: Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              _BandLine(
-                                visible: showList,
-                                child: Text(
-                                  _mode(room).goalsLabel(l10n),
-                                  textAlign: TextAlign.center,
-                                  style: _textStyle(context),
+                        _BandLine(
+                          visible: !showList,
+                          // A long goal is cut with "Show more", which opens
+                          // it in place, as the old header did.
+                          // Scrolls when an opened goal is taller than the
+                          // band's capped height ([heightFor]'s maxHeight).
+                          child: LayoutBuilder(
+                            builder: (context, line) => SingleChildScrollView(
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  minHeight: line.maxHeight,
                                 ),
-                              ),
-                              _BandLine(
-                                visible: !showList,
-                                // A long goal is cut with "Show more", which opens
-                                // it in place, as the old header did.
-                                // Scrolls when an opened goal is taller than the
-                                // band's capped height ([heightFor]'s maxHeight).
-                                child: LayoutBuilder(
-                                  builder: (context, line) =>
-                                      SingleChildScrollView(
-                                        child: ConstrainedBox(
-                                          constraints: BoxConstraints(
-                                            minHeight: line.maxHeight,
-                                          ),
-                                          child: Center(
-                                            child: Column(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                ExpandableText(
-                                                  _closedText(l10n, model),
-                                                  maxLines: _closedMaxLines,
-                                                  textAlign: TextAlign.center,
-                                                  style: _textStyle(context),
-                                                  expanded:
-                                                      expandedNotifier.value,
-                                                  onExpandedChanged:
-                                                      (expanded) =>
-                                                          expandedNotifier
-                                                                  .value =
-                                                              expanded,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(
-                          width: GoalHeaderConstants.xpSlot,
-                          child: Align(
-                            alignment: AlignmentDirectional.centerEnd,
-                            child: goals.isEmpty
-                                ? null
-                                : FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    child: GoalHeaderSessionXp(room: room),
+                                child: Center(
+                                  child: ExpandableText(
+                                    _closedText(l10n, model),
+                                    maxLines: _closedMaxLines,
+                                    textAlign: TextAlign.center,
+                                    style: _textStyle(context),
+                                    expanded: expandedNotifier.value,
+                                    onExpandedChanged: (expanded) =>
+                                        expandedNotifier.value = expanded,
                                   ),
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ],
                     ),
                   ),
-                ),
-              ],
+                  SizedBox(
+                    width: GoalHeaderConstants.xpSlot,
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: goals.isEmpty
+                          ? null
+                          : FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: GoalHeaderSessionXp(room: room),
+                            ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

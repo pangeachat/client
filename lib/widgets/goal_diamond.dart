@@ -6,7 +6,7 @@ import 'package:fluffychat/config/pangea_colors.dart';
 
 /// One activity goal's mark: a diamond drawn as a small progress surface — a
 /// quiet grey while open, filling with gold from the bottom, all gold once
-/// earned (#10084). Every goal row, the in-session goal header and its fly-in
+/// earned (#10084). Every goal row and the in-session goal header
 /// use it, so a goal reads as one thing everywhere and never as a star (a
 /// Mission), the double-ring stamp (a finished activity) or a sparkle (XP).
 ///
@@ -14,7 +14,8 @@ import 'package:fluffychat/config/pangea_colors.dart';
 /// surface and a card in both themes, and against the grey in dark. The grey is not held to
 /// that against the surface (decided 2026-12-18): what is still to earn is
 /// listed in words in the goal list, so an unearned diamond is decoration.
-/// In a part-filled diamond a slit of the surface separates the two.
+/// In a part-filled diamond a slit, showing what is behind it, separates the
+/// two.
 ///
 /// The level is set by area, not height: a diamond is a point at the bottom,
 /// so a tenth of its height holds a fiftieth of it and a small step would not
@@ -23,12 +24,10 @@ class GoalDiamond extends StatelessWidget {
   final bool earned;
   final double size;
 
-  /// How much of the diamond is gold, 0 to 1; null is all of an earned one
-  /// and none of an open one.
-  final double? fill;
-
-  /// How far up the gold reaches, 0 to 1, in place of [fill]: what an
-  /// animation moves, so the gold rises at a steady pace.
+  /// How far up the gold reaches, 0 to 1; null is all of an earned one and
+  /// none of an open one. A level, not a share of the area, because it is
+  /// what an animation moves: the gold rises at a steady pace. [levelFor]
+  /// turns a share into one.
   final double? level;
 
   /// How far up the diamond the gold reaches when [share] of its area is
@@ -44,7 +43,6 @@ class GoalDiamond extends StatelessWidget {
   const GoalDiamond({
     required this.earned,
     required this.size,
-    this.fill,
     this.level,
     this.color,
     super.key,
@@ -55,14 +53,13 @@ class GoalDiamond extends StatelessWidget {
   Color edgeIn(ThemeData theme) =>
       earned ? (color ?? theme.pangea.goldGraphic) : trackIn(theme);
 
-  /// The gold share of this diamond.
-  double get share => (fill ?? (earned ? 1.0 : 0.0)).clamp(0.0, 1.0);
+  double get _level => (level ?? (earned ? 1.0 : 0.0)).clamp(0.0, 1.0);
 
   /// The gold this diamond draws in [theme]; none while nothing is gold. The
   /// mark gold: the bright gold in dark, a deeper one in light, where the
   /// bright gold would not show on the surface.
   Color? fillIn(ThemeData theme) =>
-      (level ?? share) > 0 ? (color ?? theme.pangea.goldGraphic) : null;
+      _level > 0 ? (color ?? theme.pangea.goldGraphic) : null;
 
   /// The grey of the unearned part: the track the Can-Do meters use, in
   /// both themes. The gold clears 3:1 against it in dark; in light it is
@@ -78,7 +75,7 @@ class GoalDiamond extends StatelessWidget {
       painter: _DiamondPainter(
         track: trackIn(theme),
         fill: fillIn(theme),
-        level: level ?? levelFor(share),
+        level: _level,
       ),
     );
   }

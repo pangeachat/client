@@ -1,3 +1,22 @@
+/// How far a role is toward one goal it has not earned: its diamond is
+/// [done] of [total] full, with a [hint] on what is still missing (empty
+/// when there is none). The bot writes it from the orchestrator's answer
+/// (#10084, pangeachat/2-step-choreographer#3430).
+class GoalProgress {
+  final int done;
+  final int total;
+  final String hint;
+
+  const GoalProgress({required this.done, required this.total, this.hint = ''});
+
+  /// Only an award fills a diamond: whatever was stored, an unearned goal
+  /// never reads as full.
+  static const double mostUnearned = 0.9;
+
+  double get fraction =>
+      total <= 0 ? 0 : (done / total).clamp(0.0, mostUnearned);
+}
+
 /// Per-role cumulative goal awards from orchestrator outputs.
 ///
 /// Goals are fulfilled and awarded per role; a goal shared across roles
@@ -9,20 +28,6 @@
 /// `{"goal_ids": [...]}`. A flat id counts as completed for any role that
 /// declares the goal (callers only ask about ids from a role's own goals
 /// list), matching the bot's expansion semantics.
-/// How far a role is toward one goal that takes several steps to earn:
-/// [done] of [total], and a [hint] on what would add the next step (empty
-/// when there is none). Provisional (#10084): the shape is settled with the
-/// orchestrator work in pangeachat/2-step-choreographer#3430.
-class GoalProgress {
-  final int done;
-  final int total;
-  final String hint;
-
-  const GoalProgress({required this.done, required this.total, this.hint = ''});
-
-  double get fraction => total <= 0 ? 0 : (done / total).clamp(0.0, 1.0);
-}
-
 class OrchestratorAwardedGoals {
   final Map<String, List<String>> awards;
   final List<String> legacyFlatGoalIds;
@@ -33,7 +38,7 @@ class OrchestratorAwardedGoals {
   /// while its role-attribution flag is on, so an award may cite nothing.
   final Map<String, Map<String, String>> citedEventIds;
 
-  /// Per role, the steps done toward each goal not yet earned, keyed by goal
+  /// Per role, the progress toward each goal not yet earned, keyed by goal
   /// id. Empty until the bot writes `progress`, so a goal with no entry is
   /// simply earned or not.
   final Map<String, Map<String, GoalProgress>> progress;

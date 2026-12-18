@@ -77,7 +77,7 @@ class GoalHeaderModel with GoalProgressMixin {
       : (activeGoalOverride ?? firstIncompleteGoal(goals, isGoalCompleted));
 
   /// How much of [goal]'s diamond is gold while it is unearned, 0 to 1
-  /// (#10084); nothing for a goal earned in one step.
+  /// (#10084); nothing for a quick goal, which has no progress to show.
   double fillFor(ActivityRoleGoal goal) {
     final progress = room.ownGoalProgress(goal);
     return progress == null || progress.total <= 1 ? 0.0 : progress.fraction;

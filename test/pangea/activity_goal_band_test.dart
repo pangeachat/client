@@ -234,7 +234,7 @@ void main() {
           'slug-1': {'done': 1, 'total': 3, 'hint': 'Say why you like it.'},
         }),
       );
-      // It opens from the lightbulb, above the message field.
+      // It shows in the message bar's hint strip, never in the header.
       expect(find.text('Say why you like it.'), findsNothing);
       expect(tester.getSize(find.byType(ActivityGoalBand)).height, plain);
     });

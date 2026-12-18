@@ -12,22 +12,53 @@ import 'package:fluffychat/widgets/announcing_snackbar.dart';
 /// assistance runs (every room but a Medium or Hard session) it builds the
 /// ring as it always has. A Medium session shows it disabled, and a tap says
 /// writing help is off in Medium (`Choreographer.requestWritingAssistance` is
-/// the matching check where a check is requested). A Hard session is played
-/// by call and has no composer, so nothing is built there.
+/// the matching check where a check is requested), except while a goal hint
+/// is waiting: the hint is part of the activity, so the ring is live then and
+/// opens it. A Hard session is played by call and has no composer, so nothing
+/// is built there.
 class WritingAssistanceRingGate extends StatelessWidget {
   final Room room;
   final WidgetBuilder builder;
+
+  /// Whether a goal hint is waiting behind the ring, and what says it may
+  /// have changed. Without them the ring is never live in a Medium session.
+  final bool Function()? hintWaiting;
+  final Listenable? hintChanges;
 
   const WritingAssistanceRingGate({
     super.key,
     required this.room,
     required this.builder,
+    this.hintWaiting,
+    this.hintChanges,
   });
 
   @override
   Widget build(BuildContext context) {
+    final changes = hintChanges;
+    return changes == null
+        ? _RingGate(this)
+        : ListenableBuilder(
+            listenable: changes,
+            builder: (context, _) => _RingGate(this),
+          );
+  }
+}
+
+class _RingGate extends StatelessWidget {
+  final WritingAssistanceRingGate gate;
+
+  const _RingGate(this.gate);
+
+  @override
+  Widget build(BuildContext context) {
+    final room = gate.room;
+    final builder = gate.builder;
     final level = room.playLevel;
     if (level.writingAssistanceOn) return builder(context);
+    if (level == PlayLevel.medium && (gate.hintWaiting?.call() ?? false)) {
+      return builder(context);
+    }
     if (level != PlayLevel.medium) return const SizedBox.shrink();
     final l10n = L10n.of(context);
     final notice = l10n.writingHelpOffInMedium(PlayLevel.medium.title(l10n));

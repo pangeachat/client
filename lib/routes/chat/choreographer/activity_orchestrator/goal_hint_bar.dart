@@ -26,6 +26,13 @@ class _GoalHintBarState extends State<GoalHintBar>
     value: _open.value ? 1.0 : 0.0,
   );
 
+  // No overshoot: the strip only grows, out of the lightbulb's corner.
+  late final CurvedAnimation _curve = CurvedAnimation(
+    parent: _opening,
+    curve: Curves.easeOutCubic,
+    reverseCurve: Curves.easeInCubic,
+  );
+
   ValueNotifier<bool> get _open => widget.controller.goalHintOpen;
 
   ValueNotifier<String> get _hint =>
@@ -45,11 +52,13 @@ class _GoalHintBarState extends State<GoalHintBar>
   void dispose() {
     _open.removeListener(_onOpen);
     _hint.removeListener(_onHint);
+    _curve.dispose();
     _opening.dispose();
     super.dispose();
   }
 
   void _onOpen() {
+    setState(() {});
     final target = _open.value ? 1.0 : 0.0;
     MediaQuery.disableAnimationsOf(context)
         ? _opening.value = target
@@ -66,56 +75,63 @@ class _GoalHintBarState extends State<GoalHintBar>
     final theme = Theme.of(context);
     final l10n = L10n.of(context);
     final style = theme.textTheme.bodyLarge ?? const TextStyle();
-    // No overshoot: the strip only grows, out of the lightbulb's corner.
-    final curve = CurvedAnimation(
-      parent: _opening,
-      curve: Curves.easeOutCubic,
-      reverseCurve: Curves.easeInCubic,
-    );
+    // Put away, the strip has no height but is still mounted: keep its
+    // button out of the tab order and off the screen reader.
+    final open = _open.value;
     return SizeTransition(
-      sizeFactor: curve,
+      sizeFactor: _curve,
       alignment: Alignment.bottomCenter,
-      child: ScaleTransition(
-        scale: curve,
-        alignment: AlignmentDirectional.bottomEnd.resolve(
-          Directionality.of(context),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  start: 16.0,
-                  top: 6.0,
-                  bottom: 2.0,
-                ),
-                child: Text.rich(
-                  key: const ValueKey('goal-hint-text'),
-                  TextSpan(
-                    children: [
+      child: ExcludeFocus(
+        excluding: !open,
+        child: ExcludeSemantics(
+          excluding: !open,
+          child: ScaleTransition(
+            scale: _curve,
+            alignment: AlignmentDirectional.bottomEnd.resolve(
+              Directionality.of(context),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      start: 16.0,
+                      top: 6.0,
+                      bottom: 2.0,
+                    ),
+                    child: Text.rich(
+                      key: const ValueKey('goal-hint-text'),
                       TextSpan(
-                        text: '${l10n.goalHint}: ',
-                        style: style.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: theme.colorScheme.primary,
-                        ),
+                        children: [
+                          TextSpan(
+                            text: '${l10n.goalHint}: ',
+                            style: style.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: theme.colorScheme.primary,
+                            ),
+                          ),
+                          TextSpan(
+                            text: _text,
+                            style: style.copyWith(fontStyle: FontStyle.italic),
+                          ),
+                        ],
                       ),
-                      TextSpan(
-                        text: _text,
-                        style: style.copyWith(fontStyle: FontStyle.italic),
-                      ),
-                    ],
+                      // A hint is one short sentence; a long one must not take
+                      // the screen from the chat.
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ),
-              ),
+                IconButton(
+                  tooltip: l10n.close,
+                  icon: const Icon(Icons.close, size: 20.0),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () => _open.value = false,
+                ),
+              ],
             ),
-            IconButton(
-              tooltip: l10n.close,
-              icon: const Icon(Icons.close, size: 20.0),
-              visualDensity: VisualDensity.compact,
-              onPressed: () => _open.value = false,
-            ),
-          ],
+          ),
         ),
       ),
     );

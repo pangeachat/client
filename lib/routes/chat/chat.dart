@@ -1190,7 +1190,6 @@ class ChatController extends State<ChatPageWithRoom>
         .listen(_goalCompletionListener);
 
     final hint = choreographer.orchestratorController.hint;
-    hint.removeListener(_onGoalHint);
     hint.addListener(_onGoalHint);
     // A hint already waiting when the chat opens shows too.
     _onGoalHint();
@@ -1541,6 +1540,7 @@ class ChatController extends State<ChatPageWithRoom>
     activityController.confettiNotifier.removeListener(
       _activityConfettiListener,
     );
+    choreographer.orchestratorController.hint.removeListener(_onGoalHint);
     choreographer.dispose();
     activityController.dispose();
     readAloudController.dispose();
@@ -1557,7 +1557,6 @@ class ChatController extends State<ChatPageWithRoom>
     scrollableNotifier.dispose();
     TokensUtil.instance.clearNewTokenCache();
     _goalCompletionSubscription?.cancel();
-    choreographer.orchestratorController.hint.removeListener(_onGoalHint);
     goalHintOpen.dispose();
     _activityRolesSubscription?.cancel();
     _unregisterTutorialLaunchers();
