@@ -15,6 +15,7 @@ import 'package:matrix/matrix.dart' hide Result;
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_extension.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/utils/chat_list_handle_space_tap.dart';
 import 'package:fluffychat/utils/push_helper.dart';
 import '../../pangea/get_test_client.dart';
@@ -292,10 +293,67 @@ void main() {
       expect(await shownFor(), 1);
     });
   });
+  group('the invite notification text', () {
+    /// The push as a phone gets it: no content, so the app reads the invite
+    /// itself. The code join is recorded as an answered request to join, as
+    /// the app records it in the learner's account.
+    Future<String?> bodyFor({String? reason}) async {
+      client.accountData[PangeaEventTypes.knockedRooms] = BasicEvent(
+        type: PangeaEventTypes.knockedRooms,
+        content: {
+          'room_ids': <String>[],
+          'accepted_invite_room_ids': [roomId],
+        },
+      );
+      api.api['GET']!['/client/v3/rooms/${Uri.encodeComponent(roomId)}/event/${Uri.encodeComponent('\$reinvite')}'] =
+          (_) => {
+            'type': EventTypes.RoomMember,
+            'state_key': me,
+            'sender': teacher,
+            'event_id': '\$reinvite',
+            'room_id': roomId,
+            'origin_server_ts': DateTime.now().millisecondsSinceEpoch,
+            'content': {'membership': 'invite', 'reason': ?reason},
+          };
+      final plugin = _RecordingPlugin();
+      await pushHelper(
+        PushNotification(
+          devices: const [],
+          roomId: roomId,
+          eventId: '\$reinvite',
+        ),
+        client: client,
+        l10n: l10n,
+        flutterLocalNotificationsPlugin: plugin,
+      );
+      expect(plugin.shown, 1);
+      return plugin.body;
+    }
+
+    test(
+      'does not call a teacher\'s invite back an accepted request',
+      () async {
+        await joinWithCode();
+        await syncLeave();
+        await syncInvite();
+
+        expect(await bodyFor(), isNot(l10n.knockAccepted));
+      },
+    );
+
+    test('says a new request to join was accepted', () async {
+      await joinWithCode();
+      await syncLeave();
+      await syncInvite();
+
+      expect(await bodyFor(reason: 'invite_on_knock'), l10n.knockAccepted);
+    });
+  });
 }
 
 class _RecordingPlugin implements FlutterLocalNotificationsPlugin {
   int shown = 0;
+  String? body;
 
   @override
   Future<void> show(
@@ -306,6 +364,7 @@ class _RecordingPlugin implements FlutterLocalNotificationsPlugin {
     String? payload,
   }) async {
     shown++;
+    this.body = body;
   }
 
   @override
