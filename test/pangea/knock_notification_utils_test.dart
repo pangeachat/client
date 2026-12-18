@@ -20,6 +20,7 @@ void main() {
         newMembership: 'invite',
         stateKey: userId,
         currentUserId: userId,
+        hasPendingKnock: model.knockedRoomIds.contains(roomId),
         hasKnocked: model.hasEverKnocked(roomId),
         inviteReason: knockApprovalReason,
       );
@@ -36,6 +37,7 @@ void main() {
         newMembership: 'invite',
         stateKey: userId,
         currentUserId: userId,
+        hasPendingKnock: model.knockedRoomIds.contains(roomId),
         hasKnocked: model.hasEverKnocked(roomId),
         inviteReason: knockApprovalReason,
       );
@@ -52,6 +54,7 @@ void main() {
         newMembership: 'join',
         stateKey: userId,
         currentUserId: userId,
+        hasPendingKnock: model.knockedRoomIds.contains(roomId),
         hasKnocked: model.hasEverKnocked(roomId),
         inviteReason: knockApprovalReason,
       );
@@ -68,6 +71,7 @@ void main() {
         newMembership: null,
         stateKey: userId,
         currentUserId: userId,
+        hasPendingKnock: model.knockedRoomIds.contains(roomId),
         hasKnocked: model.hasEverKnocked(roomId),
         inviteReason: knockApprovalReason,
       );
@@ -86,6 +90,7 @@ void main() {
           newMembership: 'invite',
           stateKey: adminId, // <-- someone else was invited
           currentUserId: userId,
+          hasPendingKnock: model.knockedRoomIds.contains(roomId),
           hasKnocked: model.hasEverKnocked(roomId),
           inviteReason: knockApprovalReason,
         );
@@ -103,6 +108,7 @@ void main() {
         newMembership: 'invite',
         stateKey: null,
         currentUserId: userId,
+        hasPendingKnock: model.knockedRoomIds.contains(roomId),
         hasKnocked: model.hasEverKnocked(roomId),
         inviteReason: knockApprovalReason,
       );
@@ -119,6 +125,7 @@ void main() {
         newMembership: 'invite',
         stateKey: userId,
         currentUserId: userId,
+        hasPendingKnock: model.knockedRoomIds.contains(roomId),
         hasKnocked: model.hasEverKnocked(roomId),
         inviteReason: knockApprovalReason,
       );
@@ -135,6 +142,7 @@ void main() {
         newMembership: 'invite',
         stateKey: userId,
         currentUserId: userId,
+        hasPendingKnock: model.knockedRoomIds.contains(roomId),
         hasKnocked: model.hasEverKnocked(roomId),
         inviteReason: knockApprovalReason,
       );
@@ -155,6 +163,7 @@ void main() {
         newMembership: 'invite',
         stateKey: userId,
         currentUserId: userId,
+        hasPendingKnock: model.knockedRoomIds.contains(roomId),
         hasKnocked: model.hasEverKnocked(roomId),
         inviteReason: knockApprovalReason,
       );
@@ -173,6 +182,7 @@ void main() {
         newMembership: 'invite',
         stateKey: userId,
         currentUserId: userId,
+        hasPendingKnock: model.knockedRoomIds.contains(roomId),
         hasKnocked: model.hasEverKnocked(roomId),
         inviteReason: null,
       );
@@ -181,14 +191,15 @@ void main() {
 
     test('returns false for an invite with another reason', () {
       final model = KnockedRoomsModel(
-        knockedRoomIds: [roomId],
-        acceptedInviteRoomIds: [],
+        knockedRoomIds: [],
+        acceptedInviteRoomIds: [roomId],
       );
       final result = isKnockAcceptedInvite(
         eventType: EventTypes.RoomMember,
         newMembership: 'invite',
         stateKey: userId,
         currentUserId: userId,
+        hasPendingKnock: model.knockedRoomIds.contains(roomId),
         hasKnocked: model.hasEverKnocked(roomId),
         inviteReason: 'come back to class',
       );
@@ -207,11 +218,47 @@ void main() {
           newMembership: 'invite',
           stateKey: userId,
           currentUserId: userId,
+          hasPendingKnock: model.knockedRoomIds.contains(roomId),
           hasKnocked: model.hasEverKnocked(roomId),
           inviteReason: knockApprovalReason,
         );
         expect(result, isTrue);
       },
     );
+    // The invite page's list of people asking used to approve with a plain
+    // invite; a waiting request is answered by any invite.
+    test('returns true for a plain invite while the request is waiting', () {
+      final model = KnockedRoomsModel(
+        knockedRoomIds: [roomId],
+        acceptedInviteRoomIds: [],
+      );
+      final result = isKnockAcceptedInvite(
+        eventType: EventTypes.RoomMember,
+        newMembership: 'invite',
+        stateKey: userId,
+        currentUserId: userId,
+        hasPendingKnock: model.knockedRoomIds.contains(roomId),
+        hasKnocked: model.hasEverKnocked(roomId),
+        inviteReason: null,
+      );
+      expect(result, isTrue);
+    });
+
+    test('returns true for an approval whose push arrives after the join', () {
+      final model = KnockedRoomsModel(
+        knockedRoomIds: [],
+        acceptedInviteRoomIds: [roomId],
+      );
+      final result = isKnockAcceptedInvite(
+        eventType: EventTypes.RoomMember,
+        newMembership: 'invite',
+        stateKey: userId,
+        currentUserId: userId,
+        hasPendingKnock: model.knockedRoomIds.contains(roomId),
+        hasKnocked: model.hasEverKnocked(roomId),
+        inviteReason: knockApprovalReason,
+      );
+      expect(result, isTrue);
+    });
   });
 }

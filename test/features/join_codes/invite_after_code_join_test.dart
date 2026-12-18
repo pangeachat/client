@@ -301,7 +301,7 @@ void main() {
       client.accountData[PangeaEventTypes.knockedRooms] = BasicEvent(
         type: PangeaEventTypes.knockedRooms,
         content: {
-          'knocked_room_ids': <String>[],
+          'room_ids': <String>[],
           'accepted_invite_room_ids': [roomId],
         },
       );
