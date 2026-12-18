@@ -8478,11 +8478,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "הקלטה נכשלה. אנא בדוק את הרשאות האודיו שלך ונסה שוב.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "עליי",
     "@aboutMeHint": {
         "type": "String",
@@ -10300,7 +10295,6 @@
     "readAloudNoVoiceAndroid": "המכשיר שלך עדיין לא כולל קול {language} באיכות גבוהה. התקן נתוני קול עבור מנוע הטקסט לדיבור שלך, ואז נסה שוב.",
     "readAloudOpenVoiceSettings": "פתח את הגדרות הקול",
     "streamingSttDegradedLiveBanner": "התמלול החי פועל באמצעות שירות גיבוי. האיכות עשויה להשתנות, אנא בדוק את הטקסט.",
-    "streamingSttDegradedToBatchBanner": "תמלול חי אינו זמין כרגע. ההודעה שלך תומללה בדרך הרגילה, ללא עריכה חיה. אנו פועלים לשחזור השירות.",
     "streamingSttLanguageUnsupportedBanner": "תמלול חי אינו זמין עדיין עבור שפה זו. אנו עובדים על כך.",
     "formLabel": "טופס {name}",
     "botDisplayName": "בוט פנגיאה",
@@ -10930,5 +10924,23 @@
     "courseInviteOtherEmailMessage": "עדיין תצטרף לקורס.",
     "accountPausedByCourse": "{course} השהה את חשבונך. כדי לברר פרטים, צור קשר עם מנהלי הקורס.",
     "accountPausedByYourCourse": "הקורס שלך השהה את חשבונך. כדי לברר פרטים, צור קשר עם מנהלי הקורס שלך.",
-    "accountPausedByPangea": "Pangea השהתה את חשבונך. כדי לברר פרטים, צור קשר עם התמיכה של Pangea."
+    "accountPausedByPangea": "Pangea השהתה את חשבונך. כדי לברר פרטים, צור קשר עם התמיכה של Pangea.",
+    "voiceMessageHoldOrTap": "החזק או הקש כדי להקליט הודעה קולית",
+    "recordingHoldHint": "שחרר כדי לשלוח, החלק שמאלה כדי לבטל",
+    "recordingSending": "שולח את ההודעה הקולית שלך…",
+    "recordingSent": "הודעה קולית נשלחה",
+    "recordingCanceled": "ההקלטה בוטלה",
+    "recordingCheckWords": "ההקלטה הופסקה. בדוק את מילותיך, ואז שלח.",
+    "recordingLetGoTooSoon": "שום דבר לא הוקלט. המשך להחזיק בזמן שאתה מדבר, או הקש פעם אחת כדי להקליט ללא ידיים.",
+    "recordingNoSound": "לא הוקלט צליל, לכן שום דבר לא נשלח. בדוק את המיקרופון שלך ונסה שוב.",
+    "recordingSendFailed": "ההודעה הקולית שלך לא נשלחה. תוכל לנסות שוב.",
+    "recordingLiveWordsStopped": "התמלול החי הופסק, אך אתה עדיין מקליט. ההודעה שלך תתומלל כשתשלח אותה.",
+    "recordingLimitReached": "ההקלטה הופסקה במגבלת 5 הדקות. אתה עדיין יכול לשלוח את מה שאמרת.",
+    "recordingInterrupted": "שיחה או אפליקציה אחרת עצרו את ההקלטה. אתה עדיין יכול לשלוח את מה שאמרת.",
+    "recordingMicrophoneStopped": "המיקרופון הפסיק לעבוד. אתה עדיין יכול לשלוח את מה שאמרת.",
+    "recordingMicrophoneOffTitle": "המיקרופון כבוי",
+    "recordingMicrophoneOffApp": "כדי להקליט הודעה קולית, אפשר לצ'אט Pangea להשתמש במיקרופון בהגדרות המכשיר שלך. ואז נסה שוב.",
+    "recordingMicrophoneOffWeb": "כדי להקליט הודעה קולית, אפשר את המיקרופון עבור אתר זה בהגדרות הדפדפן שלך. ואז נסה שוב.",
+    "recordingMicrophoneUnavailable": "המיקרופון לא הופעל. ודא שהוא מחובר וששום אפליקציה אחרת לא משתמשת בו, ואז נסה שוב.",
+    "recordingPaused": "ההקלטה הושהתה"
 }

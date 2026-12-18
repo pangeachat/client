@@ -7750,11 +7750,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "录音失败。请检查您的音频权限并重试。",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "关于我",
     "@aboutMeHint": {
         "type": "String",
@@ -9392,7 +9387,6 @@
     "readAloudNoVoiceAndroid": "您的设备尚未安装高质量的{language}语音。请为您的文本转语音引擎安装语音数据，然后重试。",
     "readAloudOpenVoiceSettings": "打开语音设置",
     "streamingSttDegradedLiveBanner": "实时转录正在使用备用服务。质量可能会有所不同，请检查文本。",
-    "streamingSttDegradedToBatchBanner": "实时转录目前不可用。您的消息已通过标准方式转录，无法进行实时编辑。我们正在努力恢复。",
     "streamingSttLanguageUnsupportedBanner": "此语言的实时转录功能暂不可用。我们正在努力开发中。",
     "formLabel": "{name}表单",
     "botDisplayName": "Pangea 机器人",
@@ -10022,5 +10016,23 @@
     "courseInviteOtherEmailMessage": "你仍将加入该课程。",
     "accountPausedByCourse": "{course} 已暂停您的帐户。如需咨询，请联系该课程的管理员。",
     "accountPausedByYourCourse": "您的课程已暂停您的帐户。如需咨询，请联系您课程的管理员。",
-    "accountPausedByPangea": "Pangea 已暂停您的帐户。如需咨询，请联系 Pangea 支持。"
+    "accountPausedByPangea": "Pangea 已暂停您的帐户。如需咨询，请联系 Pangea 支持。",
+    "voiceMessageHoldOrTap": "按住或点击录制语音消息",
+    "recordingHoldHint": "松开发送，左滑取消",
+    "recordingSending": "正在发送语音消息…",
+    "recordingSent": "语音消息已发送",
+    "recordingCanceled": "录音已取消",
+    "recordingCheckWords": "录音已停止。检查你的话语，然后发送。",
+    "recordingLetGoTooSoon": "未录制任何内容。说话时请继续按住，或点击一次进行免提录音。",
+    "recordingNoSound": "未录制到声音，因此未发送任何内容。请检查你的麦克风，然后重试。",
+    "recordingSendFailed": "你的语音消息未发送。你可以再试一次。",
+    "recordingLiveWordsStopped": "实时转录已停止，但你仍在录音。你的消息将在发送时转录。",
+    "recordingLimitReached": "录音在5分钟限制时停止。你仍然可以发送你所说的内容。",
+    "recordingInterrupted": "通话或另一个应用中断了录音。你仍然可以发送你所说的内容。",
+    "recordingMicrophoneStopped": "麦克风停止工作。你仍然可以发送你所说的内容。",
+    "recordingMicrophoneOffTitle": "麦克风已关闭",
+    "recordingMicrophoneOffApp": "要录制语音消息，请在设备设置中允许 Pangea Chat 使用麦克风。然后重试。",
+    "recordingMicrophoneOffWeb": "要录制语音消息，请在浏览器设置中允许此站点使用麦克风。然后重试。",
+    "recordingMicrophoneUnavailable": "麦克风未启动。请检查它是否已连接且没有其他应用正在使用它，然后重试。",
+    "recordingPaused": "录音已暂停"
 }

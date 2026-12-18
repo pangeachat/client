@@ -7771,11 +7771,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Die Aufnahme ist fehlgeschlagen. Bitte überprüfen Sie Ihre Audio-Berechtigungen und versuchen Sie es erneut.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "federationBaseUrl": "Föderation Basis-URL",
     "clientWellKnownInformation": "Client-Well-Known-Information:",
     "spanTypeSpelling": "Rechtschreibung",
@@ -9379,7 +9374,6 @@
     "readAloudNoVoiceAndroid": "Auf Ihrem Gerät ist noch keine hochwertige {language}-Stimme vorhanden. Installieren Sie Sprachdaten für Ihre Text-to-Speech-Engine und versuchen Sie es dann erneut.",
     "readAloudOpenVoiceSettings": "Spracheinstellungen öffnen",
     "streamingSttDegradedLiveBanner": "Die Live-Transkription läuft über einen Backup-Dienst. Die Qualität kann variieren, bitte überprüfen Sie den Text.",
-    "streamingSttDegradedToBatchBanner": "Die Live-Transkription ist derzeit nicht verfügbar. Ihre Nachricht wurde auf die Standardweise transkribiert, ohne Live-Bearbeitung. Wir arbeiten daran, dies wiederherzustellen.",
     "streamingSttLanguageUnsupportedBanner": "Die Live-Transkription ist für diese Sprache noch nicht verfügbar. Wir arbeiten daran.",
     "formLabel": "{name}-Formular",
     "botDisplayName": "Pangea Bot",
@@ -10009,5 +10003,23 @@
     "courseInviteOtherEmailMessage": "Du nimmst trotzdem am Kurs teil.",
     "accountPausedByCourse": "{course} hat dein Konto pausiert. Um dich danach zu erkundigen, kontaktiere die Administratoren des Kurses.",
     "accountPausedByYourCourse": "Dein Kurs hat dein Konto pausiert. Um dich danach zu erkundigen, kontaktiere die Administratoren deines Kurses.",
-    "accountPausedByPangea": "Pangea hat dein Konto pausiert. Um dich danach zu erkundigen, kontaktiere den Pangea-Support."
+    "accountPausedByPangea": "Pangea hat dein Konto pausiert. Um dich danach zu erkundigen, kontaktiere den Pangea-Support.",
+    "voiceMessageHoldOrTap": "Halten oder tippen, um eine Sprachnachricht aufzunehmen",
+    "recordingHoldHint": "Loslassen zum Senden, nach links wischen zum Abbrechen",
+    "recordingSending": "Sprachnachricht wird gesendet…",
+    "recordingSent": "Sprachnachricht gesendet",
+    "recordingCanceled": "Aufnahme abgebrochen",
+    "recordingCheckWords": "Aufnahme beendet. Überprüfe deine Worte und sende dann.",
+    "recordingLetGoTooSoon": "Es wurde nichts aufgenommen. Halte die Taste gedrückt, während du sprichst, oder tippe einmal, um freihändig aufzunehmen.",
+    "recordingNoSound": "Es wurde kein Ton aufgenommen, daher wurde nichts gesendet. Überprüfe dein Mikrofon und versuche es erneut.",
+    "recordingSendFailed": "Deine Sprachnachricht wurde nicht gesendet. Du kannst es erneut versuchen.",
+    "recordingLiveWordsStopped": "Die Live-Transkription wurde beendet, aber du nimmst immer noch auf. Deine Nachricht wird transkribiert, wenn du sie sendest.",
+    "recordingLimitReached": "Die Aufnahme wurde nach 5 Minuten beendet. Du kannst trotzdem senden, was du gesagt hast.",
+    "recordingInterrupted": "Ein Anruf oder eine andere App hat die Aufnahme unterbrochen. Du kannst trotzdem senden, was du gesagt hast.",
+    "recordingMicrophoneStopped": "Das Mikrofon hat aufgehört zu funktionieren. Du kannst trotzdem senden, was du gesagt hast.",
+    "recordingMicrophoneOffTitle": "Das Mikrofon ist ausgeschaltet",
+    "recordingMicrophoneOffApp": "Um eine Sprachnachricht aufzunehmen, erlaube Pangea Chat die Verwendung des Mikrofons in den Einstellungen deines Geräts. Versuche es dann erneut.",
+    "recordingMicrophoneOffWeb": "Um eine Sprachnachricht aufzunehmen, erlaube das Mikrofon für diese Seite in den Einstellungen deines Browsers. Versuche es dann erneut.",
+    "recordingMicrophoneUnavailable": "Das Mikrofon wurde nicht gestartet. Überprüfe, ob es angeschlossen ist und keine andere App es verwendet, und versuche es dann erneut.",
+    "recordingPaused": "Aufnahme pausiert"
 }

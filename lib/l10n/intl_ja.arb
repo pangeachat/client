@@ -8333,11 +8333,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "録音に失敗しました。オーディオの権限を確認して、再試行してください。",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "私について",
     "@aboutMeHint": {
         "type": "String",
@@ -10155,7 +10150,6 @@
     "readAloudNoVoiceAndroid": "お使いのデバイスには、まだ高品質な{language}の音声がありません。テキスト読み上げエンジンの音声データをインストールしてから、もう一度お試しください。",
     "readAloudOpenVoiceSettings": "音声設定を開く",
     "streamingSttDegradedLiveBanner": "ライブ文字起こしはバックアップサービスで実行中です。品質が低下する場合がありますので、テキストをご確認ください。",
-    "streamingSttDegradedToBatchBanner": "現在、ライブ文字起こしは利用できません。メッセージはライブ編集なしで通常の方法で文字起こしされました。復旧作業中です。",
     "streamingSttLanguageUnsupportedBanner": "この言語ではまだライブ文字起こしをご利用いただけません。現在対応中です。",
     "formLabel": "{name}フォーム",
     "botDisplayName": "パンゲアボット",
@@ -10785,5 +10779,23 @@
     "courseInviteOtherEmailMessage": "それでもコースに参加できます。",
     "accountPausedByCourse": "{course}によりアカウントが一時停止されました。詳細については、コースの管理者に問い合わせてください。",
     "accountPausedByYourCourse": "コースによりアカウントが一時停止されました。詳細については、コースの管理者に問い合わせてください。",
-    "accountPausedByPangea": "Pangeaによりアカウントが一時停止されました。詳細については、Pangeaサポートに問い合わせてください。"
+    "accountPausedByPangea": "Pangeaによりアカウントが一時停止されました。詳細については、Pangeaサポートに問い合わせてください。",
+    "voiceMessageHoldOrTap": "長押しまたはタップでボイスメッセージを録音",
+    "recordingHoldHint": "指を離して送信、左にスライドしてキャンセル",
+    "recordingSending": "ボイスメッセージを送信中…",
+    "recordingSent": "ボイスメッセージを送信しました",
+    "recordingCanceled": "録音をキャンセルしました",
+    "recordingCheckWords": "録音を停止しました。内容を確認してから送信してください。",
+    "recordingLetGoTooSoon": "何も録音されませんでした。話している間は長押しを続けるか、1回タップしてハンズフリーで録音してください。",
+    "recordingNoSound": "音声が録音されなかったため、何も送信されませんでした。マイクを確認してもう一度お試しください。",
+    "recordingSendFailed": "ボイスメッセージが送信されませんでした。もう一度お試しください。",
+    "recordingLiveWordsStopped": "ライブ文字起こしは停止しましたが、録音は継続しています。送信時にメッセージが文字起こしされます。",
+    "recordingLimitReached": "5分制限に達したため録音を停止しました。話した内容は送信できます。",
+    "recordingInterrupted": "通話または別のアプリによって録音が中断されました。話した内容は送信できます。",
+    "recordingMicrophoneStopped": "マイクが動作を停止しました。話した内容は送信できます。",
+    "recordingMicrophoneOffTitle": "マイクがオフです",
+    "recordingMicrophoneOffApp": "ボイスメッセージを録音するには、デバイスの設定でPangea Chatにマイクの使用を許可してください。その後、もう一度お試しください。",
+    "recordingMicrophoneOffWeb": "ボイスメッセージを録音するには、ブラウザの設定でこのサイトのマイクを許可してください。その後、もう一度お試しください。",
+    "recordingMicrophoneUnavailable": "マイクが起動しませんでした。接続されていること、および他のアプリが使用していないことを確認してから、もう一度お試しください。",
+    "recordingPaused": "録音一時停止"
 }

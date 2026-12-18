@@ -8345,11 +8345,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Įrašymas nepavyko. Patikrinkite savo garso teises ir bandykite dar kartą.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Apie mane",
     "@aboutMeHint": {
         "type": "String",
@@ -10167,7 +10162,6 @@
     "readAloudNoVoiceAndroid": "Jūsų įrenginyje dar nėra aukštos kokybės {language} balso. Įdiekite balso duomenis savo teksto į kalbą varikliui, tada bandykite dar kartą.",
     "readAloudOpenVoiceSettings": "Atidaryti balso nustatymus",
     "streamingSttDegradedLiveBanner": "Tiesioginė transkripcija veikia atsargine paslauga. Kokybė gali skirtis, patikrinkite tekstą.",
-    "streamingSttDegradedToBatchBanner": "Tiesioginė transkripcija šiuo metu nepasiekiama. Jūsų žinutė buvo transkribuota standartiniu būdu, be tiesioginio redagavimo. Dirbame, kad ją atkurtume.",
     "streamingSttLanguageUnsupportedBanner": "Tiesioginė transkripcija dar nepasiekiama šia kalba. Mes dirbame prie to.",
     "formLabel": "{name} forma",
     "botDisplayName": "Pangea Bot",
@@ -10797,5 +10791,23 @@
     "courseInviteOtherEmailMessage": "Vis tiek prisijungsite prie kurso.",
     "accountPausedByCourse": "{course} sustabdė jūsų paskyrą. Norėdami paklausti, susisiekite su kurso administratoriais.",
     "accountPausedByYourCourse": "Jūsų kursas sustabdė jūsų paskyrą. Norėdami paklausti, susisiekite su kurso administratoriais.",
-    "accountPausedByPangea": "Pangea sustabdė jūsų paskyrą. Norėdami paklausti, susisiekite su Pangea palaikymo komanda."
+    "accountPausedByPangea": "Pangea sustabdė jūsų paskyrą. Norėdami paklausti, susisiekite su Pangea palaikymo komanda.",
+    "voiceMessageHoldOrTap": "Laikykite arba bakstelėkite, kad įrašytumėte balso pranešimą",
+    "recordingHoldHint": "Atleiskite, kad išsiųstumėte, braukite kairėn, kad atšauktumėte",
+    "recordingSending": "Siunčiamas jūsų balso pranešimas…",
+    "recordingSent": "Balso pranešimas išsiųstas",
+    "recordingCanceled": "Įrašymas atšauktas",
+    "recordingCheckWords": "Įrašymas sustabdytas. Patikrinkite savo žodžius, tada siųskite.",
+    "recordingLetGoTooSoon": "Nieko nebuvo įrašyta. Toliau laikykite, kol kalbate, arba bakstelėkite vieną kartą, kad įrašytumėte laisvų rankų režimu.",
+    "recordingNoSound": "Garso nebuvo įrašyta, todėl nieko nebuvo išsiųsta. Patikrinkite mikrofoną ir bandykite dar kartą.",
+    "recordingSendFailed": "Jūsų balso pranešimas nebuvo išsiųstas. Galite bandyti dar kartą.",
+    "recordingLiveWordsStopped": "Tiesioginis transkribavimas sustabdytas, bet jūs vis dar įrašinėjate. Jūsų pranešimas bus transkribuotas, kai jį išsiųsite.",
+    "recordingLimitReached": "Įrašymas sustabdytas pasiekus 5 minučių limitą. Vis tiek galite išsiųsti tai, ką pasakėte.",
+    "recordingInterrupted": "Skambutis ar kita programa sustabdė įrašymą. Vis tiek galite išsiųsti tai, ką pasakėte.",
+    "recordingMicrophoneStopped": "Mikrofonas nustojo veikti. Vis tiek galite išsiųsti tai, ką pasakėte.",
+    "recordingMicrophoneOffTitle": "Mikrofonas išjungtas",
+    "recordingMicrophoneOffApp": "Norėdami įrašyti balso pranešimą, leiskite „Pangea Chat“ naudoti mikrofoną savo įrenginio nustatymuose. Tada bandykite dar kartą.",
+    "recordingMicrophoneOffWeb": "Norėdami įrašyti balso pranešimą, leiskite mikrofoną šiai svetainei savo naršyklės nustatymuose. Tada bandykite dar kartą.",
+    "recordingMicrophoneUnavailable": "Mikrofonas neįsijungė. Patikrinkite, ar jis prijungtas ir ar jokia kita programa jo nenaudoja, tada bandykite dar kartą.",
+    "recordingPaused": "Įrašymas pristabdytas"
 }

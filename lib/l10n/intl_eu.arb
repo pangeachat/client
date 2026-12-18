@@ -7750,11 +7750,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Grabaketa huts egin da. Mesedez, egiaztatu zure audio baimenak eta saiatu berriro.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Niri buruz",
     "@aboutMeHint": {
         "type": "String",
@@ -9392,7 +9387,6 @@
     "readAloudNoVoiceAndroid": "Zure gailuak oraindik ez du kalitate handiko {language} ahotsik. Instalatu ahots-datuak zure testu-ahots motorrako, eta saiatu berriro.",
     "readAloudOpenVoiceSettings": "Ireki ahots-ezarpenak",
     "streamingSttDegradedLiveBanner": "Zuzeneko transkripzioa babeskopia-zerbitzu batean exekutatzen ari da. Kalitatea alda daiteke, egiaztatu testua.",
-    "streamingSttDegradedToBatchBanner": "Zuzeneko transkripzioa ez dago erabilgarri une honetan. Zure mezua modu estandarrean transkribatu da, zuzeneko ediziorik gabe. Berrezartzen ari gara.",
     "streamingSttLanguageUnsupportedBanner": "Zuzeneko transkripzioa oraindik ez dago erabilgarri hizkuntza honetarako. Horretan ari gara lanean.",
     "formLabel": "{name} inprimakia",
     "botDisplayName": "Pangea Bot",
@@ -10022,5 +10016,23 @@
     "courseInviteOtherEmailMessage": "Dena den, ikastaroan sartuko zara.",
     "accountPausedByCourse": "{course} ikastaroak zure kontua pausatu du. Horri buruz galdetzeko, jarri harremanetan ikastaroaren administratzaileekin.",
     "accountPausedByYourCourse": "Zure ikastaroak zure kontua pausatu du. Horri buruz galdetzeko, jarri harremanetan zure ikastaroaren administratzaileekin.",
-    "accountPausedByPangea": "Pangeak zure kontua pausatu du. Horri buruz galdetzeko, jarri harremanetan Pangea-ko laguntza-taldearekin."
+    "accountPausedByPangea": "Pangeak zure kontua pausatu du. Horri buruz galdetzeko, jarri harremanetan Pangea-ko laguntza-taldearekin.",
+    "voiceMessageHoldOrTap": "Eduki sakatuta edo ukitu ahots-mezu bat grabatzeko",
+    "recordingHoldHint": "Askatu bidaltzeko, irristatu ezkerrera ezeztatzeko",
+    "recordingSending": "Zure ahots-mezua bidaltzen…",
+    "recordingSent": "Ahots-mezua bidalita",
+    "recordingCanceled": "Grabaketa ezeztatuta",
+    "recordingCheckWords": "Grabaketa geldituta. Egiaztatu zure hitzak, eta gero bidali.",
+    "recordingLetGoTooSoon": "Ez da ezer grabatu. Jarraitu sakatuta hitz egiten duzun bitartean, edo ukitu behin esku libre grabatzeko.",
+    "recordingNoSound": "Ez da soinurik grabatu, beraz ez da ezer bidali. Egiaztatu mikrofonoa eta saiatu berriro.",
+    "recordingSendFailed": "Zure ahots-mezua ez da bidali. Berriro saia zaitezke.",
+    "recordingLiveWordsStopped": "Zuzeneko transkripzioa gelditu da, baina oraindik grabatzen ari zara. Zure mezua bidaltzen duzunean transkribatuko da.",
+    "recordingLimitReached": "Grabaketa 5 minutuko mugan gelditu da. Esandakoa bidal dezakezu oraindik.",
+    "recordingInterrupted": "Dei batek edo beste aplikazio batek grabaketa gelditu du. Esandakoa bidal dezakezu oraindik.",
+    "recordingMicrophoneStopped": "Mikrofonoak funtzionatzeari utzi dio. Esandakoa bidal dezakezu oraindik.",
+    "recordingMicrophoneOffTitle": "Mikrofonoa itzalita dago",
+    "recordingMicrophoneOffApp": "Ahots-mezu bat grabatzeko, baimendu Pangea Chat-i mikrofonoa erabiltzea zure gailuaren ezarpenetan. Ondoren, saiatu berriro.",
+    "recordingMicrophoneOffWeb": "Ahots-mezu bat grabatzeko, baimendu mikrofonoa gune honetarako zure nabigatzailearen ezarpenetan. Ondoren, saiatu berriro.",
+    "recordingMicrophoneUnavailable": "Mikrofonoa ez da abiarazi. Egiaztatu konektatuta dagoela eta beste aplikaziorik ez dagoela erabiltzen, eta gero saiatu berriro.",
+    "recordingPaused": "Grabaketa pausatuta"
 }

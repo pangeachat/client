@@ -1,47 +1,33 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show kIsWeb;
-
 import 'package:meta/meta.dart';
-import 'package:path/path.dart' as path_lib;
-import 'package:path_provider/path_provider.dart';
-import 'package:universal_html/html.dart' as html;
 
-import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_gate.dart';
+import 'package:fluffychat/routes/chat/events/streaming_stt/live_transcript.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_audio_capture.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_partial_model.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_stream_repo.dart';
-import 'package:fluffychat/routes/chat/events/streaming_stt/stt_stream_state.dart';
+import 'package:fluffychat/routes/chat/events/streaming_stt/wav_temp_file.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/wav_writer.dart';
 
-/// The exact factory-selection [PangeaChatInputRow] uses to decide the recorder
-/// path (D11). Returns a factory that builds a real [StreamingSttSession] iff
-/// the flag + validated-language gate passes AND a Matrix access token is present;
-/// otherwise `null`, so the recorder runs today's batch `AudioEncoder.wav` path
-/// unchanged. Extracted (and unit-tested) so the gate wiring cannot silently
-/// regress. Selection is pure: it never constructs the mic/socket — the closure
-/// does, only when actually invoked to start a recording.
+/// Builds a live read-aloud session, or is null where live transcription does
+/// not apply, so the recorder sends the recording for transcription instead.
 StreamingSttSession Function()? buildStreamingSessionFactory({
   required bool flagEnabled,
   required String? messageLangCodeShort,
   required String? accessToken,
   required String wsUrl,
 }) {
-  final applies = StreamingSttGate.applies(
+  final buildRepo = SttStreamRepo.factoryFor(
     flagEnabled: flagEnabled,
-    messageLangCodeShort: messageLangCodeShort,
+    langCodeShort: messageLangCodeShort,
+    accessToken: accessToken,
+    wsUrl: wsUrl,
   );
-  if (!applies || accessToken == null) return null;
-  // `applies` guarantees a non-null, supported language. Send the canonical
-  // table key (for example, en-US -> en), never the raw regional alias.
-  final lang = StreamingSttGate.canonicalShort(messageLangCodeShort)!;
-  return () => StreamingSttSession(
-    capture: SttAudioCapture(),
-    repo: SttStreamRepo(wsUrl: wsUrl, accessToken: accessToken, lang: lang),
-  );
+  if (buildRepo == null) return null;
+  return () =>
+      StreamingSttSession(capture: SttAudioCapture(), repo: buildRepo());
 }
 
 /// Writes the synthesized WAV bytes to a temp file and returns its path.
@@ -74,9 +60,9 @@ class StreamingSttResult {
 /// plus the RMS-derived amplitude timeline that drives today's waveform.
 ///
 /// Transport-only and Flutter-free so it is unit-testable with fakes: the
-/// [RecordingViewModelState] owns one of these when the streaming path is
-/// active, and drives its callbacks into `setState`. Both collaborators are
-/// injected; capture and socket are torn down on cancel/stop.
+/// read-aloud recorder owns one of these when the streaming path is active.
+/// Both collaborators are injected; capture and socket are torn down on
+/// cancel/stop.
 class StreamingSttSession {
   StreamingSttSession({
     required this.capture,
@@ -87,25 +73,35 @@ class StreamingSttSession {
     this.connectTimeout = const Duration(seconds: 10),
     this.frameWatchdogTimeout = const Duration(seconds: 2),
     this.sampleRate = 16000,
-  }) : _tempFileWriter = tempFileWriter ?? defaultWavTempFileWriter;
+  }) : _tempFileWriter = tempFileWriter ?? WavTempFile.write;
 
   final SttAudioCaptureApi capture;
   final SttStreamRepo repo;
   final WavTempFileWriter _tempFileWriter;
+
+  /// The connection to the relay and the words it sends back.
+  late final LiveTranscript _live =
+      LiveTranscript(
+          repo: repo,
+          connectTimeout: connectTimeout,
+          finishTimeout: finalizeTimeout,
+        )
+        ..onUpdate = (() => onUpdate?.call())
+        ..onLost = _onTransportLost;
 
   /// The streaming ASR engine that produced the transcript, carried into the D9
   /// provenance so the send path records `service` on the `user_stt` embed. H9:
   /// server-authoritative — reads the provider the RELAY selected
   /// ([SttStreamRepo.selectedProvider]), with a NEUTRAL `streaming_v2` fallback
   /// until its `{"type":"provider"}` frame arrives. Never a hardcoded engine.
-  String get service => repo.selectedProvider ?? 'streaming_v2';
+  String get service => _live.service;
 
   /// True when the relay's PRIMARY provider failed and a RUNNER-UP is serving
   /// this session (H9b `{"type":"provider","degraded":true}`); streaming
   /// stays fully live. Drives the "degraded but live" degradation banner.
   /// `false` until/unless that frame arrives. Server-authoritative, alongside
   /// [service]/[selectedProvider] — read straight from [repo].
-  bool get isDegradedLive => repo.degraded;
+  bool get isDegradedLive => _live.isOnBackupEngine;
 
   /// The primary provider's id when [isDegradedLive] is true (banner
   /// diagnostics); `null` on a normal (non-degraded) session.
@@ -148,28 +144,15 @@ class StreamingSttSession {
   final BytesBuilder _pcm = BytesBuilder(copy: false);
   final List<double> _amplitudeTimeline = <double>[];
 
-  String _liveTranscript = '';
-  String _finalTranscript = '';
-  List<SttWord> _finalWords = const <SttWord>[];
-
-  // The relay emits one settled chunk (segment_final/stream_final) PER segment
-  // (each endpoint/pause) and the transcript RESETS to the next chunk afterwards
-  // — so the running transcript is the concatenation of ALL committed chunks plus
-  // the current interim, never the latest chunk alone (which would drop everything
-  // spoken before a pause). These accumulate the committed chunks + their words
-  // across the whole utterance.
-  final List<String> _committedSegments = <String>[];
-  final List<SttWord> _committedWords = <SttWord>[];
-  String _interim = '';
   bool _hasError = false;
   bool _maxReached = false;
   bool _stopped = false;
   bool _teardownDone = false;
   String? _tempPath;
 
-  /// Set only after `_awaitOpen()==true` AND `capture.start()` succeeded (the mic
+  /// Set only after `_live.connect()==true` AND `capture.start()` succeeded (the mic
   /// is live). H8: the ONLY gate separating a POST-`ready` terminal (degrade)
-  /// from a PRE-`ready` terminal (`_awaitOpen()==false` -> normal batch recorder).
+  /// from a PRE-`ready` terminal (`_live.connect()==false` -> normal batch recorder).
   bool _openedAndMicStarted = false;
 
   /// Guards a `closed`-then-`error` double fire of the degrade path.
@@ -194,10 +177,6 @@ class StreamingSttSession {
   /// frame and cancelled on intentional stop/finalize/teardown.
   Timer? _watchdog;
 
-  StreamSubscription<SttPartial>? _partialSub;
-  StreamSubscription<SttStreamState>? _stateSub;
-  StreamSubscription<void>? _providerSub;
-
   /// Fired whenever the live transcript or amplitude timeline changes.
   void Function()? onUpdate;
 
@@ -217,21 +196,21 @@ class StreamingSttSession {
 
   /// The current transcript surface: the interim partial while speaking, or the
   /// settled final after it commits. Replace-in-place — never an append log.
-  String get liveTranscript => _liveTranscript;
+  String get liveTranscript => _live.liveText;
 
   /// The last settled final (D7 `originalAsrText` seed for waves 4/5).
-  String get finalTranscript => _finalTranscript;
+  String get finalTranscript => _live.settledText;
 
   /// The per-word timings of the last settled final (D9 provenance / D8
   /// `word_timings`; align with the verbatim final only). Empty until a final
   /// settles.
-  List<SttWord> get finalWords => _finalWords;
+  List<SttWord> get finalWords => _live.settledWords;
 
   /// The gated language the relay was opened with (the D4 `?lang=` short code,
   /// fixed at recording start). The send path stamps the streamed `lang_code`/
   /// `speaker_l2` from THIS — never from send-time settings — so a mid-flow L2
   /// change cannot mislabel (and mis-tokenize) the already-transcribed audio.
-  String get lang => repo.lang;
+  String get lang => _live.lang;
 
   /// True once the relay errored (partials stop; the mic keeps buffering).
   bool get hasError => _hasError;
@@ -268,18 +247,11 @@ class StreamingSttSession {
     // already-closed repo that its prior close() will never reap (leak).
     if (_teardownDone) return false;
 
-    repo.connect();
-    _partialSub = repo.partials.listen(_onPartial);
-    _stateSub = repo.state.listen(_onState);
-    // H9b: rebuild promptly on a provider frame (degraded-live banner) rather
-    // than waiting for the next partial to happen to fire onUpdate.
-    _providerSub = repo.providerUpdates.listen((_) => onUpdate?.call());
-
     // Commit to the streaming UI ONLY after the socket actually opens. A DENY
     // (auth/entitlement/language 1008, or a connect/transport error) surfaces
     // as a pre-open close/error -> return false -> batch fallback (D10). Without
     // this the mic would start behind a dead socket: no partials, no fallback.
-    final opened = await _awaitOpen();
+    final opened = await _live.connect();
     // Teardown during the handshake: it already cancelled our subs + closed the
     // socket; just abort (do not start the mic).
     if (_teardownDone) return false;
@@ -308,7 +280,7 @@ class StreamingSttSession {
     }
     // H8: the mic is live AND we are past `ready` — the ONLY gate that lets a
     // later terminal state degrade to batch (a PRE-`ready` terminal never gets
-    // here; it resolves _awaitOpen() false -> start() false -> batch recorder).
+    // here; it resolves _live.connect() false -> start() false -> batch recorder).
     _openedAndMicStarted = true;
     // The mic is live: arm the no-frames watchdog so a mic that starts but
     // delivers nothing (a mid-stream death `record` never surfaces) still
@@ -335,29 +307,6 @@ class StreamingSttSession {
     );
   }
 
-  /// Resolve true once the socket reaches [SttStreamState.open]; false on the
-  /// first pre-open [SttStreamState.closed]/[SttStreamState.error] or after
-  /// [connectTimeout]. A separate subscription from [_stateSub].
-  Future<bool> _awaitOpen() async {
-    final completer = Completer<bool>();
-    final sub = repo.state.listen((s) {
-      if (completer.isCompleted) return;
-      if (s == SttStreamState.open) {
-        completer.complete(true);
-      } else if (s == SttStreamState.closed || s == SttStreamState.error) {
-        completer.complete(false);
-      }
-    });
-    try {
-      return await completer.future.timeout(
-        connectTimeout,
-        onTimeout: () => false,
-      );
-    } finally {
-      await sub.cancel();
-    }
-  }
-
   void _onFrame(Uint8List frame) {
     if (_stopped || _maxReached) return;
 
@@ -375,7 +324,7 @@ class StreamingSttSession {
         : frame;
 
     // Sink (a): PCM16 to the relay for live partials (no-op after close).
-    repo.sendAudio(slice);
+    _live.add(slice);
     // Sink (b): accumulate the same slice for the retained WAV.
     _pcm.add(slice);
     _appendAmplitude(slice);
@@ -405,36 +354,12 @@ class StreamingSttSession {
     _amplitudeTimeline.add(pcm16FrameAmplitude(frame));
   }
 
-  void _onPartial(SttPartial partial) {
-    final text = partial.transcript.trim();
-    if (partial.isFinal || partial.speechFinal) {
-      // A committed chunk: APPEND it (never replace) so a multi-segment
-      // utterance keeps every segment, then clear the interim for the next one.
-      if (text.isNotEmpty) {
-        _committedSegments.add(text);
-        _committedWords.addAll(partial.words);
-      }
-      _interim = '';
-    } else {
-      // Interim hypothesis for the current (uncommitted) chunk: replace in place.
-      _interim = text;
-    }
-    final segments = <String>[
-      ..._committedSegments,
-      if (_interim.isNotEmpty) _interim,
-    ];
-    // Display = all committed segments + the live interim.
-    _liveTranscript = segments.join(' ');
-    // Sent text = the committed segments only (the interim is not settled).
-    _finalTranscript = _committedSegments.join(' ');
-    _finalWords = List<SttWord>.unmodifiable(_committedWords);
-    onUpdate?.call();
-  }
-
   /// Test-only seam: apply a partial as if it arrived from the relay, so the
   /// live-transcript surface can be widget-tested without a socket.
   @visibleForTesting
-  void debugApplyPartial(SttPartial partial) => _onPartial(partial);
+  void debugApplyPartial(SttPartial partial) =>
+      // ignore: invalid_use_of_visible_for_testing_member
+      _live.debugApplyPartial(partial);
 
   /// Test-only seam: buffer a PCM frame as if the mic teed it, without a real
   /// mic (exercises the post-`ready` degrade with retained audio).
@@ -446,30 +371,18 @@ class StreamingSttSession {
   @visibleForTesting
   bool debugSynthesizeCalled = false;
 
-  void _onState(SttStreamState state) {
-    final terminal =
-        state == SttStreamState.closed || state == SttStreamState.error;
-    // Any unexpected POST-`ready` terminal: the mic actually started AND we have
-    // buffered audio -> degrade to batch with the retained PCM, even if partials
-    // or finals already arrived, because later speech may otherwise be lost.
-    // `_openedAndMicStarted` keeps a PRE-`ready` terminal OUT of
-    // this branch (H8): pre-ready the mic never started, so `_awaitOpen()==false`
-    // drives `start()==false` into the normal batch RECORDER (no synth, no
-    // callback). `_pcm.length > 0` keeps a no-audio post-`ready` failure from
-    // synthing an empty WAV.
-    if (terminal &&
-        _openedAndMicStarted &&
-        _pcm.length > 0 &&
-        !_stopped &&
-        !_teardownDone) {
+  /// The relay ended by itself after `ready`. With the mic live and audio
+  /// buffered, degrade to batch with the retained PCM, even if partials or
+  /// finals already arrived, because later speech may otherwise be lost. With
+  /// no audio there is nothing to recover, so it only surfaces to the owner.
+  void _onTransportLost() {
+    if (_stopped || _teardownDone) return;
+    if (_openedAndMicStarted && _pcm.length > 0) {
       unawaited(_degradeToBatch());
       return;
     }
-    if (state == SttStreamState.error) {
-      // Errors that cannot recover a retained WAV still surface to the owner.
-      _hasError = true;
-      onUpdate?.call();
-    }
+    _hasError = true;
+    onUpdate?.call();
   }
 
   /// Post-`ready` terminal transport failure (B4): synthesize the retained PCM
@@ -489,16 +402,13 @@ class StreamingSttSession {
 
   /// Stop capture + synthesize the retained PCM WITHOUT the finalizing drain
   /// (M12). The transport is ALREADY dead (this ran on its terminal state), so
-  /// calling [stopAndSynthesize] -> `repo.stop()` + `_awaitFinalizingDrain()`
-  /// would block the full [finalizeTimeout] waiting on an already-closed socket.
-  /// Synthesize the retained PCM directly instead.
+  /// there are no more words to wait for.
   Future<StreamingSttResult?> _synthesizeRetainedNoDrain() async {
     if (_teardownDone) return null;
     debugSynthesizeCalled = true;
     _stopped = true;
     _watchdog?.cancel();
-    await _cancelSubs();
-    await _disposeCapture();
+    await _releaseMicAndSocket();
     final pcm = _pcm.toBytes();
     if (pcm.isEmpty) {
       return null; // nothing to save (also guarded by _pcm.length>0)
@@ -507,16 +417,13 @@ class StreamingSttSession {
     _lastWav = wav;
     final path = await _tempFileWriter(wav);
     if (_teardownDone) {
-      await _disposeTempArtifact(path);
+      await WavTempFile.delete(path);
       return null;
     }
     _tempPath = path; // teardown disposes it iff the recorder never sends
-    final transcript = _finalTranscript.isNotEmpty
-        ? _finalTranscript
-        : _liveTranscript;
     return StreamingSttResult(
       wavPath: path,
-      transcript: transcript,
+      transcript: _live.text,
       duration: Duration(milliseconds: _durationMs),
     );
   }
@@ -545,18 +452,14 @@ class StreamingSttSession {
     // not have seen this path. Dispose it ourselves (web-aware: revoke the blob
     // / delete the file) rather than leak it.
     if (_teardownDone) {
-      await _disposeTempArtifact(path);
+      await WavTempFile.delete(path);
       return null;
     }
     _tempPath = path;
 
-    final transcript = _finalTranscript.isNotEmpty
-        ? _finalTranscript
-        : _liveTranscript;
-
     return StreamingSttResult(
       wavPath: path,
-      transcript: transcript,
+      transcript: _live.text,
       duration: Duration(milliseconds: _durationMs),
     );
   }
@@ -569,35 +472,8 @@ class StreamingSttSession {
     _stopped = true;
     _watchdog?.cancel(); // intentional stop — do not fire capture-death
     await _disposeCapture();
-    repo.stop(); // → relay Finalize + CloseStream (flush trailing finals)
-    await _awaitFinalizingDrain();
-    await _cancelSubs();
-    await repo.close();
-  }
-
-  /// Bounded wait for the relay to flush ALL trailing final chunks after `stop`.
-  /// Settles ONLY when the socket CLOSES/errors — by then every trailing final
-  /// has arrived and accumulated via the main [_partialSub] (which stays live
-  /// through the drain). Settling on the FIRST final instead would cancel the
-  /// subscription before the rest of the utterance's chunks arrive and TRUNCATE
-  /// the accumulated — and SENT — transcript (providers emit segment finals
-  /// incrementally). Bounded by [finalizeTimeout]; proceeds regardless on timeout.
-  Future<void> _awaitFinalizingDrain() async {
-    final completer = Completer<void>();
-    void settle() {
-      if (!completer.isCompleted) completer.complete();
-    }
-
-    final drainState = repo.state.listen((s) {
-      if (s == SttStreamState.closed || s == SttStreamState.error) settle();
-    });
-
-    try {
-      await completer.future.timeout(finalizeTimeout, onTimeout: () {});
-    } catch (_) {
-    } finally {
-      await drainState.cancel();
-    }
+    // → relay Finalize + CloseStream, then a wait for ALL trailing finals.
+    await _live.finish();
   }
 
   /// Idempotently tear down everything (cancel/pause/navigation/dispose, D6):
@@ -609,10 +485,7 @@ class StreamingSttSession {
     _teardownDone = true;
     _stopped = true;
     _watchdog?.cancel();
-    await _cancelSubs();
-    await _disposeCapture();
-    repo.stop();
-    await repo.close();
+    await _releaseMicAndSocket();
     // Cancellation owns the session once `_teardownDone` is set. Join any WAV
     // materialization already in flight so teardown cannot complete before its
     // callback is suppressed and its late artifact is removed.
@@ -626,10 +499,15 @@ class StreamingSttSession {
     _amplitudeTimeline.clear();
     if (_tempPath != null) {
       // Teardown runs AFTER a successful send has read the artifact.
-      await _disposeTempArtifact(_tempPath!);
+      await WavTempFile.delete(_tempPath!);
       _tempPath = null;
     }
   }
+
+  /// Together, so that neither a slow socket keeps the mic on nor a mic still
+  /// starting keeps the socket open.
+  Future<void> _releaseMicAndSocket() =>
+      Future.wait([_live.close(), _disposeCapture()]);
 
   Future<void> _disposeCapture() =>
       _captureDisposeFuture ??= _doDisposeCapture();
@@ -645,50 +523,6 @@ class StreamingSttSession {
       await capture.dispose();
     } catch (_) {}
   }
-
-  /// Dispose a retained-WAV artifact, web-aware: on web it is a `blob:` object
-  /// URL (revoke it — File I/O is unavailable); on native it is a temp file
-  /// (delete it). Never throws. Used by both teardown and the write-race branch.
-  Future<void> _disposeTempArtifact(String path) async {
-    if (kIsWeb) {
-      try {
-        html.Url.revokeObjectUrl(path);
-      } catch (_) {}
-      return;
-    }
-    try {
-      final file = File(path);
-      if (await file.exists()) await file.delete();
-    } catch (_) {}
-  }
-
-  Future<void> _cancelSubs() async {
-    await _partialSub?.cancel();
-    await _stateSub?.cancel();
-    await _providerSub?.cancel();
-    _partialSub = null;
-    _stateSub = null;
-    _providerSub = null;
-  }
-}
-
-/// Default [WavTempFileWriter]: materializes the synthesized WAV to a path the
-/// send boundary (`XFile(path).readAsBytes()`) can read. On native this is a
-/// path_provider temp file (the same directory today's recorder uses); on WEB
-/// path_provider + `dart:io File` are unavailable (they throw at runtime), so we
-/// materialize a `blob:` object URL instead — exactly what the batch recorder
-/// hands the send path on web. Without this, a streamed send on web throws at
-/// stop and never reaches the editable/send flow.
-Future<String> defaultWavTempFileWriter(Uint8List wav) async {
-  if (kIsWeb) {
-    final blob = html.Blob(<Uint8List>[wav], 'audio/wav');
-    return html.Url.createObjectUrlFromBlob(blob);
-  }
-  final dir = await getTemporaryDirectory();
-  final name = 'stt_stream_${DateTime.now().microsecondsSinceEpoch}.wav';
-  final file = File(path_lib.join(dir.path, name));
-  await file.writeAsBytes(wav);
-  return file.path;
 }
 
 /// One PCM16 mono frame's loudness on the app's amplitude scale: dBFS

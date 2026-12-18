@@ -4925,11 +4925,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Ghi âm không thành công. Vui lòng kiểm tra quyền truy cập âm thanh của bạn và thử lại.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Về tôi",
     "@aboutMeHint": {
         "type": "String",
@@ -6747,7 +6742,6 @@
     "readAloudNoVoiceAndroid": "Thiết bị của bạn chưa có giọng đọc {language} chất lượng cao. Hãy cài đặt dữ liệu giọng nói cho công cụ chuyển văn bản thành giọng nói của bạn, sau đó thử lại.",
     "readAloudOpenVoiceSettings": "Mở cài đặt giọng nói",
     "streamingSttDegradedLiveBanner": "Tính năng phiên âm trực tiếp đang chạy trên dịch vụ dự phòng. Chất lượng có thể thay đổi, vui lòng kiểm tra văn bản.",
-    "streamingSttDegradedToBatchBanner": "Tính năng phiên âm trực tiếp hiện không khả dụng. Tin nhắn của bạn đã được phiên âm theo cách tiêu chuẩn, không có chỉnh sửa trực tiếp. Chúng tôi đang nỗ lực khôi phục tính năng này.",
     "streamingSttLanguageUnsupportedBanner": "Tính năng phiên âm trực tiếp chưa khả dụng cho ngôn ngữ này. Chúng tôi đang nỗ lực thực hiện.",
     "formLabel": "Biểu mẫu {name}",
     "botDisplayName": "Pangea Bot",
@@ -7373,5 +7367,23 @@
     "courseInviteOtherEmailMessage": "Bạn vẫn sẽ tham gia khóa học.",
     "accountPausedByCourse": "{course} đã tạm dừng tài khoản của bạn. Để hỏi về vấn đề này, hãy liên hệ với quản trị viên của khóa học.",
     "accountPausedByYourCourse": "Khóa học của bạn đã tạm dừng tài khoản của bạn. Để hỏi về vấn đề này, hãy liên hệ với quản trị viên khóa học của bạn.",
-    "accountPausedByPangea": "Pangea đã tạm dừng tài khoản của bạn. Để hỏi về vấn đề này, hãy liên hệ với bộ phận hỗ trợ của Pangea."
+    "accountPausedByPangea": "Pangea đã tạm dừng tài khoản của bạn. Để hỏi về vấn đề này, hãy liên hệ với bộ phận hỗ trợ của Pangea.",
+    "voiceMessageHoldOrTap": "Giữ hoặc chạm để ghi âm tin nhắn thoại",
+    "recordingHoldHint": "Thả để gửi, trượt sang trái để hủy",
+    "recordingSending": "Đang gửi tin nhắn thoại của bạn…",
+    "recordingSent": "Đã gửi tin nhắn thoại",
+    "recordingCanceled": "Đã hủy ghi âm",
+    "recordingCheckWords": "Đã dừng ghi âm. Kiểm tra lời nói của bạn, sau đó gửi.",
+    "recordingLetGoTooSoon": "Chưa ghi âm được gì. Tiếp tục giữ trong khi bạn nói, hoặc chạm một lần để ghi âm rảnh tay.",
+    "recordingNoSound": "Không có âm thanh nào được ghi lại, vì vậy không có gì được gửi. Kiểm tra micrô của bạn và thử lại.",
+    "recordingSendFailed": "Tin nhắn thoại của bạn chưa được gửi. Bạn có thể thử lại.",
+    "recordingLiveWordsStopped": "Đã dừng phiên âm trực tiếp, nhưng bạn vẫn đang ghi âm. Tin nhắn của bạn sẽ được phiên âm khi bạn gửi.",
+    "recordingLimitReached": "Đã dừng ghi âm ở giới hạn 5 phút. Bạn vẫn có thể gửi những gì bạn đã nói.",
+    "recordingInterrupted": "Một cuộc gọi hoặc ứng dụng khác đã dừng ghi âm. Bạn vẫn có thể gửi những gì bạn đã nói.",
+    "recordingMicrophoneStopped": "Micrô đã ngừng hoạt động. Bạn vẫn có thể gửi những gì bạn đã nói.",
+    "recordingMicrophoneOffTitle": "Micrô đã tắt",
+    "recordingMicrophoneOffApp": "Để ghi âm tin nhắn thoại, hãy cho phép Pangea Chat sử dụng micrô trong cài đặt thiết bị của bạn. Sau đó thử lại.",
+    "recordingMicrophoneOffWeb": "Để ghi âm tin nhắn thoại, hãy cho phép micrô cho trang web này trong cài đặt trình duyệt của bạn. Sau đó thử lại.",
+    "recordingMicrophoneUnavailable": "Micrô không khởi động. Kiểm tra xem nó đã được kết nối và không có ứng dụng nào khác đang sử dụng nó, sau đó thử lại.",
+    "recordingPaused": "Đã tạm dừng ghi âm"
 }

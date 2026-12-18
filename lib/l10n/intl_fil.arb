@@ -8419,11 +8419,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Nabigo ang pag-record. Pakisuri ang iyong mga pahintulot sa audio at subukan muli.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Tungkol sa akin",
     "@aboutMeHint": {
         "type": "String",
@@ -10246,7 +10241,6 @@
     "readAloudNoVoiceAndroid": "Wala pang de-kalidad na boses sa {language} ang iyong device. Mag-install ng data ng boses para sa iyong text-to-speech engine, pagkatapos ay subukang muli.",
     "readAloudOpenVoiceSettings": "Buksan ang mga setting ng boses",
     "streamingSttDegradedLiveBanner": "Ang live transcription ay gumagana sa isang backup na serbisyo. Maaaring mag-iba ang kalidad, pakisuri ang text.",
-    "streamingSttDegradedToBatchBanner": "Hindi available ang live transcription sa ngayon. Ang iyong mensahe ay na-transcribe sa karaniwang paraan, nang walang live editing. Ginagawa namin ang lahat para maibalik ito.",
     "streamingSttLanguageUnsupportedBanner": "Hindi pa available ang live transcription para sa wikang ito. Ginagawa namin ito.",
     "formLabel": "Form ng {name}",
     "botDisplayName": "Pangea Bot",
@@ -10876,5 +10870,23 @@
     "courseInviteOtherEmailMessage": "Makakasali ka pa rin sa kurso.",
     "accountPausedByCourse": "Sinuspinde ng {course} ang iyong account. Para magtanong tungkol dito, makipag-ugnayan sa mga admin ng kurso.",
     "accountPausedByYourCourse": "Sinuspinde ng iyong kurso ang iyong account. Para magtanong tungkol dito, makipag-ugnayan sa mga admin ng iyong kurso.",
-    "accountPausedByPangea": "Sinuspinde ng Pangea ang iyong account. Para magtanong tungkol dito, makipag-ugnayan sa suporta ng Pangea."
+    "accountPausedByPangea": "Sinuspinde ng Pangea ang iyong account. Para magtanong tungkol dito, makipag-ugnayan sa suporta ng Pangea.",
+    "voiceMessageHoldOrTap": "Pindutin nang matagal o i-tap para mag-record ng voice message",
+    "recordingHoldHint": "Bitawan para ipadala, i-slide pakaliwa para i-cancel",
+    "recordingSending": "Ipinapadala ang iyong voice message…",
+    "recordingSent": "Naipadala ang voice message",
+    "recordingCanceled": "Kinansela ang pagre-record",
+    "recordingCheckWords": "Huminto ang pagre-record. Suriin ang iyong mga salita, pagkatapos ay ipadala.",
+    "recordingLetGoTooSoon": "Walang na-record. Patuloy na pindutin nang matagal habang nagsasalita ka, o i-tap nang isang beses para mag-record nang hands-free.",
+    "recordingNoSound": "Walang na-record na tunog, kaya walang naipadala. Suriin ang iyong mikropono at subukang muli.",
+    "recordingSendFailed": "Hindi naipadala ang iyong voice message. Maaari mong subukang muli.",
+    "recordingLiveWordsStopped": "Huminto ang live transcription, ngunit nagre-record ka pa rin. Ita-transcribe ang iyong mensahe kapag ipinadala mo ito.",
+    "recordingLimitReached": "Huminto ang pagre-record sa limitasyong 5 minuto. Maaari mo pa ring ipadala ang iyong sinabi.",
+    "recordingInterrupted": "Isang tawag o ibang app ang huminto sa pagre-record. Maaari mo pa ring ipadala ang iyong sinabi.",
+    "recordingMicrophoneStopped": "Huminto sa paggana ang mikropono. Maaari mo pa ring ipadala ang iyong sinabi.",
+    "recordingMicrophoneOffTitle": "Naka-off ang mikropono",
+    "recordingMicrophoneOffApp": "Para mag-record ng voice message, payagan ang Pangea Chat na gamitin ang mikropono sa mga setting ng iyong device. Pagkatapos ay subukang muli.",
+    "recordingMicrophoneOffWeb": "Para mag-record ng voice message, payagan ang mikropono para sa site na ito sa mga setting ng iyong browser. Pagkatapos ay subukang muli.",
+    "recordingMicrophoneUnavailable": "Hindi nagsimula ang mikropono. Suriin kung nakakonekta ito at walang ibang app ang gumagamit nito, pagkatapos ay subukang muli.",
+    "recordingPaused": "Naka-pause ang pagre-record"
 }

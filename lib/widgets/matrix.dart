@@ -61,6 +61,7 @@ import 'package:fluffychat/routes/chat/calls/recording_transcription.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_repo.dart';
 import 'package:fluffychat/routes/chat/calls/whole_call_transcriber.dart';
 import 'package:fluffychat/routes/chat/events/utils/pending_reports.dart';
+import 'package:fluffychat/routes/chat/recording_view_model.dart';
 import 'package:fluffychat/utils/client_manager.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/utils/push_helper.dart';
@@ -789,6 +790,8 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
     if (activeCall.value != null || !widget.clients.any((c) => c.isLogged())) {
       return;
     }
+    // Allowing the microphone returns to the app with a recording running.
+    if (RecordingViewModelState.isRecordingAnywhere) return;
     _askingForCallRinging = true;
     const ringer = IncomingCallRinger();
     try {

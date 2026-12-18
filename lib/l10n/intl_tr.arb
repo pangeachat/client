@@ -7868,11 +7868,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Kayıt başarısız oldu. Lütfen ses izinlerinizi kontrol edin ve tekrar deneyin.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Hakkımda",
     "@aboutMeHint": {
         "type": "String",
@@ -9690,7 +9685,6 @@
     "readAloudNoVoiceAndroid": "Cihazınızda henüz yüksek kaliteli bir {language} sesi yok. Metin okuma motorunuz için ses verilerini yükleyin, sonra tekrar deneyin.",
     "readAloudOpenVoiceSettings": "Ses ayarlarını aç",
     "streamingSttDegradedLiveBanner": "Canlı transkripsiyon yedek bir hizmet üzerinden çalışıyor. Kalite değişebilir, lütfen metni kontrol edin.",
-    "streamingSttDegradedToBatchBanner": "Canlı transkripsiyon şu anda kullanılamıyor. Mesajınız standart şekilde, canlı düzenleme olmadan transkribe edildi. Geri yüklemek için çalışıyoruz.",
     "streamingSttLanguageUnsupportedBanner": "Bu dil için canlı transkripsiyon henüz mevcut değil. Üzerinde çalışıyoruz.",
     "formLabel": "{name} formu",
     "botDisplayName": "Pangea Bot",
@@ -10320,5 +10314,23 @@
     "courseInviteOtherEmailMessage": "Yine de kursa katılacaksınız.",
     "accountPausedByCourse": "{course} hesabınızı duraklattı. Bu konuda bilgi almak için kursun yöneticileriyle iletişime geçin.",
     "accountPausedByYourCourse": "Kursunuz hesabınızı duraklattı. Bu konuda bilgi almak için kursunuzun yöneticileriyle iletişime geçin.",
-    "accountPausedByPangea": "Pangea hesabınızı duraklattı. Bu konuda bilgi almak için Pangea desteğiyle iletişime geçin."
+    "accountPausedByPangea": "Pangea hesabınızı duraklattı. Bu konuda bilgi almak için Pangea desteğiyle iletişime geçin.",
+    "voiceMessageHoldOrTap": "Sesli mesaj kaydetmek için basılı tutun veya dokunun",
+    "recordingHoldHint": "Göndermek için bırakın, iptal etmek için sola kaydırın",
+    "recordingSending": "Sesli mesajınız gönderiliyor…",
+    "recordingSent": "Sesli mesaj gönderildi",
+    "recordingCanceled": "Kayıt iptal edildi",
+    "recordingCheckWords": "Kayıt durduruldu. Kelimelerinizi kontrol edin, sonra gönderin.",
+    "recordingLetGoTooSoon": "Hiçbir şey kaydedilmedi. Konuşurken basılı tutmaya devam edin veya eller serbest kayıt için bir kez dokunun.",
+    "recordingNoSound": "Ses kaydedilmedi, bu yüzden hiçbir şey gönderilmedi. Mikrofonunuzu kontrol edin ve tekrar deneyin.",
+    "recordingSendFailed": "Sesli mesajınız gönderilemedi. Tekrar deneyebilirsiniz.",
+    "recordingLiveWordsStopped": "Canlı transkripsiyon durduruldu, ancak hala kayıt yapıyorsunuz. Mesajınız gönderdiğinizde transkribe edilecektir.",
+    "recordingLimitReached": "Kayıt 5 dakikalık sınıra ulaştığında durduruldu. Söylediklerinizi yine de gönderebilirsiniz.",
+    "recordingInterrupted": "Bir arama veya başka bir uygulama kaydı durdurdu. Söylediklerinizi yine de gönderebilirsiniz.",
+    "recordingMicrophoneStopped": "Mikrofon çalışmayı durdurdu. Söylediklerinizi yine de gönderebilirsiniz.",
+    "recordingMicrophoneOffTitle": "Mikrofon kapalı",
+    "recordingMicrophoneOffApp": "Sesli mesaj kaydetmek için Pangea Chat'in cihazınızın ayarlarında mikrofonu kullanmasına izin verin. Ardından tekrar deneyin.",
+    "recordingMicrophoneOffWeb": "Sesli mesaj kaydetmek için tarayıcınızın ayarlarında bu site için mikrofona izin verin. Ardından tekrar deneyin.",
+    "recordingMicrophoneUnavailable": "Mikrofon başlamadı. Bağlı olduğundan ve başka hiçbir uygulamanın kullanmadığından emin olun, ardından tekrar deneyin.",
+    "recordingPaused": "Kayıt duraklatıldı"
 }

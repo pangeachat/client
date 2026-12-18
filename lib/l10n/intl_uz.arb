@@ -3816,7 +3816,6 @@
     "supportSubtitle": "Savollaringiz bormi? Biz yordam berishga tayyormiz!",
     "autoIGCToolName": "Yuborishda avtomatik tekshirish",
     "autoIGCToolDescription": "Xabarni yuborish tugmasini bosganingizda xatolarni tekshiring. Bu oʻchirilgan boʻlsa, xabarni oʻzingiz tekshirish uchun yozish yordami tugmasini bosing.",
-    "emptyAudioError": "Tizim yozib olish muvaffaqiyatsiz bo'ldi. Iltimos, audio ruxsatlarini tekshiring va qayta urinib ko'ring.",
     "spanTypeSpelling": "Imlo",
     "spanTypePunctuation": "Punktuatsiya",
     "spanTypeStyle": "Stil",
@@ -7815,10 +7814,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@spanTypeSpelling": {
         "type": "String",
         "placeholders": {}
@@ -9396,7 +9391,6 @@
     "readAloudNoVoiceAndroid": "Qurilmangizda yuqori sifatli {language} ovozi hali mavjud emas. Matndan nutqqa o'tkazish mexanizmi uchun ovoz ma'lumotlarini o'rnating, so'ngra qayta urinib ko'ring.",
     "readAloudOpenVoiceSettings": "Ovoz sozlamalarini ochish",
     "streamingSttDegradedLiveBanner": "Jonli transkripsiya zaxira xizmatida ishlamoqda. Sifat har xil boʻlishi mumkin, iltimos, matnni tekshiring.",
-    "streamingSttDegradedToBatchBanner": "Jonli transkripsiya hozircha mavjud emas. Xabaringiz standart usulda, jonli tahrirlashsiz transkripsiya qilindi. Uni tiklash ustida ishlayapmiz.",
     "streamingSttLanguageUnsupportedBanner": "Ushbu til uchun jonli transkripsiya hali mavjud emas. Biz bu ustida ishlayapmiz.",
     "formLabel": "{name} shakli",
     "botDisplayName": "Pangea Bot",
@@ -10026,5 +10020,23 @@
     "courseInviteOtherEmailMessage": "Siz baribir kursga qo'shilasiz.",
     "accountPausedByCourse": "{course} hisobingizni toʻxtatdi. Bu haqda soʻrash uchun kurs administratorlariga murojaat qiling.",
     "accountPausedByYourCourse": "Kursingiz hisobingizni toʻxtatdi. Bu haqda soʻrash uchun kursingiz administratorlariga murojaat qiling.",
-    "accountPausedByPangea": "Pangea hisobingizni toʻxtatdi. Bu haqda soʻrash uchun Pangea qoʻllab-quvvatlash xizmatiga murojaat qiling."
+    "accountPausedByPangea": "Pangea hisobingizni toʻxtatdi. Bu haqda soʻrash uchun Pangea qoʻllab-quvvatlash xizmatiga murojaat qiling.",
+    "voiceMessageHoldOrTap": "Ovozli xabar yozish uchun ushlab turing yoki bosing",
+    "recordingHoldHint": "Yuborish uchun qo‘yib yuboring, bekor qilish uchun chapga suring",
+    "recordingSending": "Ovozli xabaringiz yuborilmoqda…",
+    "recordingSent": "Ovozli xabar yuborildi",
+    "recordingCanceled": "Yozish bekor qilindi",
+    "recordingCheckWords": "Yozish to‘xtatildi. So‘zlaringizni tekshiring, keyin yuboring.",
+    "recordingLetGoTooSoon": "Hech narsa yozilmadi. Gaplashayotganingizda ushlab turing yoki qo‘llarsiz yozish uchun bir marta bosing.",
+    "recordingNoSound": "Hech qanday ovoz yozilmadi, shuning uchun hech narsa yuborilmadi. Mikrofoningizni tekshiring va qayta urinib ko‘ring.",
+    "recordingSendFailed": "Ovozli xabaringiz yuborilmadi. Qayta urinib ko‘rishingiz mumkin.",
+    "recordingLiveWordsStopped": "Jonli transkripsiya to‘xtatildi, ammo siz hali ham yozmoqdasiz. Xabaringiz uni yuborganingizda transkripsiya qilinadi.",
+    "recordingLimitReached": "Yozish 5 daqiqalik chegarada to‘xtatildi. Aytganlaringizni hali ham yuborishingiz mumkin.",
+    "recordingInterrupted": "Qo‘ng‘iroq yoki boshqa ilova yozishni to‘xtatdi. Aytganlaringizni hali ham yuborishingiz mumkin.",
+    "recordingMicrophoneStopped": "Mikrofon ishlashdan to‘xtadi. Aytganlaringizni hali ham yuborishingiz mumkin.",
+    "recordingMicrophoneOffTitle": "Mikrofon o‘chiq",
+    "recordingMicrophoneOffApp": "Ovozli xabar yozish uchun Pangea Chat ilovasiga qurilmangiz sozlamalarida mikrofonni ishlatishga ruxsat bering. Keyin qayta urinib ko‘ring.",
+    "recordingMicrophoneOffWeb": "Ovozli xabar yozish uchun brauzeringiz sozlamalarida ushbu sayt uchun mikrofonga ruxsat bering. Keyin qayta urinib ko‘ring.",
+    "recordingMicrophoneUnavailable": "Mikrofon ishga tushmadi. Uning ulanganligini va boshqa ilova uni ishlatmayotganligini tekshiring, keyin qayta urinib ko‘ring.",
+    "recordingPaused": "Yozish toʻxtatildi"
 }

@@ -7750,11 +7750,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Opname mislukt. Controleer uw audiorechten en probeer het opnieuw.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Over mij",
     "@aboutMeHint": {
         "type": "String",
@@ -9392,7 +9387,6 @@
     "readAloudNoVoiceAndroid": "Je apparaat heeft nog geen hoogwaardige {language}-stem. Installeer stemgegevens voor je tekst-naar-spraak-engine en probeer het opnieuw.",
     "readAloudOpenVoiceSettings": "Open steminstellingen",
     "streamingSttDegradedLiveBanner": "Live transcriptie wordt uitgevoerd via een back-upservice. De kwaliteit kan variëren, controleer de tekst.",
-    "streamingSttDegradedToBatchBanner": "Live transcriptie is momenteel niet beschikbaar. Je bericht is op de standaardmanier getranscribeerd, zonder live bewerking. We werken eraan om dit te herstellen.",
     "streamingSttLanguageUnsupportedBanner": "Live transcriptie is nog niet beschikbaar voor deze taal. We werken eraan.",
     "formLabel": "{name}-formulier",
     "botDisplayName": "Pangea Bot",
@@ -10022,5 +10016,23 @@
     "courseInviteOtherEmailMessage": "Je wordt nog steeds lid van de cursus.",
     "accountPausedByCourse": "{course} heeft je account gepauzeerd. Neem contact op met de beheerders van de cursus om hierover vragen te stellen.",
     "accountPausedByYourCourse": "Je cursus heeft je account gepauzeerd. Neem contact op met de beheerders van je cursus om hierover vragen te stellen.",
-    "accountPausedByPangea": "Pangea heeft je account gepauzeerd. Neem contact op met de Pangea-ondersteuning om hierover vragen te stellen."
+    "accountPausedByPangea": "Pangea heeft je account gepauzeerd. Neem contact op met de Pangea-ondersteuning om hierover vragen te stellen.",
+    "voiceMessageHoldOrTap": "Houd ingedrukt of tik om een spraakbericht op te nemen",
+    "recordingHoldHint": "Laat los om te verzenden, veeg naar links om te annuleren",
+    "recordingSending": "Je spraakbericht wordt verzonden…",
+    "recordingSent": "Spraakbericht verzonden",
+    "recordingCanceled": "Opname geannuleerd",
+    "recordingCheckWords": "Opname gestopt. Controleer je woorden en verzend dan.",
+    "recordingLetGoTooSoon": "Er is niets opgenomen. Blijf ingedrukt houden terwijl je praat, of tik één keer om handsfree op te nemen.",
+    "recordingNoSound": "Er is geen geluid opgenomen, dus er is niets verzonden. Controleer je microfoon en probeer het opnieuw.",
+    "recordingSendFailed": "Je spraakbericht is niet verzonden. Je kunt het opnieuw proberen.",
+    "recordingLiveWordsStopped": "Live transcriptie gestopt, maar je neemt nog steeds op. Je bericht wordt getranscribeerd wanneer je het verzendt.",
+    "recordingLimitReached": "Opname gestopt bij de limiet van 5 minuten. Je kunt nog steeds verzenden wat je hebt gezegd.",
+    "recordingInterrupted": "Een oproep of een andere app heeft de opname gestopt. Je kunt nog steeds verzenden wat je hebt gezegd.",
+    "recordingMicrophoneStopped": "De microfoon werkt niet meer. Je kunt nog steeds verzenden wat je hebt gezegd.",
+    "recordingMicrophoneOffTitle": "De microfoon is uitgeschakeld",
+    "recordingMicrophoneOffApp": "Om een spraakbericht op te nemen, moet je Pangea Chat toestemming geven om de microfoon te gebruiken in de instellingen van je apparaat. Probeer het daarna opnieuw.",
+    "recordingMicrophoneOffWeb": "Om een spraakbericht op te nemen, moet je de microfoon voor deze site toestaan in de instellingen van je browser. Probeer het daarna opnieuw.",
+    "recordingMicrophoneUnavailable": "De microfoon is niet gestart. Controleer of deze is aangesloten en of geen andere app deze gebruikt, en probeer het daarna opnieuw.",
+    "recordingPaused": "Opname gepauzeerd"
 }
