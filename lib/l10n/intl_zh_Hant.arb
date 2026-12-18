@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-15 13:36:06.983912",
+    "@@last_modified": "2026-12-17 09:45:11.811208",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -9463,8 +9463,8 @@
     "rateActivityThanks": "感謝您的回饋！",
     "activityRatingMeterLabel": "{percent}% 正面評價（{count, plural, =1{1 評分} other{{count} 評分}}）",
     "newActivityBadge": "新活動",
-    "exitVocabPracticeSession": "您目前的詞彙練習進度將不會被儲存。",
-    "exitGrammarPracticeSession": "您目前的文法練習進度將不會被儲存。",
+    "exitVocabPracticeSession": "這將結束您目前的詞彙練習。您將保留已獲得的經驗值，但會錯過完成練習的任何獎勵。",
+    "exitGrammarPracticeSession": "這將結束您目前的文法練習。您將保留已獲得的經驗值，但會錯過完成練習的任何獎勵。",
     "activityFilterButtonsLabel": "等級、玩家和狀態篩選按鈕",
     "mapFilterAllLevels": "所有等級",
     "mapFilterAllPlayers": "所有玩家",
@@ -9920,6 +9920,7 @@
     "analyticsSharedOnJoin": "您在「{course}」的老師現在可以看到您的學習進度了。",
     "sharedAnalyticsTitle": "已分享的學習進度",
     "sharedAnalyticsDesc": "這些課程的老師可以看到您的學習進度。離開課程即可停止分享。",
+    "sharedAnalyticsDescNoLeave": "這些課程的老師可以看到您的學習進度。",
     "sharedAnalyticsNone": "您沒有與任何課程分享您的學習進度。",
     "sharedAnalyticsOthersTitle": "其他可查看您進度的人",
     "removeAnalyticsAccess": "移除存取權",

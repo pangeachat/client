@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-15 13:36:04.553449",
+    "@@last_modified": "2026-12-17 09:45:09.112100",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -10329,8 +10329,8 @@
     "rateActivityThanks": "Спасибо за ваш отзыв!",
     "activityRatingMeterLabel": "{percent}% положительных ({count, plural, =1{1 оценка} other{{count} оценок}})",
     "newActivityBadge": "НОВОЕ",
-    "exitVocabPracticeSession": "Прогресс текущей сессии по практике словарного запаса не будет сохранен.",
-    "exitGrammarPracticeSession": "Прогресс текущей сессии по практике грамматики не будет сохранен.",
+    "exitVocabPracticeSession": "Это завершит текущую практику по лексике. Вы сохраните заработанный опыт, но потеряете бонус за завершение.",
+    "exitGrammarPracticeSession": "Это завершит текущую практику по грамматике. Вы сохраните заработанный опыт, но потеряете бонус за завершение.",
     "activityFilterButtonsLabel": "Кнопки фильтра по уровню, игрокам и статусу",
     "mapFilterAllLevels": "Все уровни",
     "mapFilterAllPlayers": "Все игроки",
@@ -10786,6 +10786,7 @@
     "analyticsSharedOnJoin": "Ваши преподаватели в курсе «{course}» теперь могут видеть ваш прогресс в обучении.",
     "sharedAnalyticsTitle": "Совместный прогресс в обучении",
     "sharedAnalyticsDesc": "Преподаватели этих курсов могут видеть ваш прогресс в обучении. Чтобы прекратить делиться, покиньте курс.",
+    "sharedAnalyticsDescNoLeave": "Преподаватели этих курсов могут видеть ваш прогресс в обучении.",
     "sharedAnalyticsNone": "Вы не делитесь своим прогрессом в обучении ни с одним курсом.",
     "sharedAnalyticsOthersTitle": "Другие пользователи, которые видят ваш прогресс",
     "removeAnalyticsAccess": "Удалить доступ",

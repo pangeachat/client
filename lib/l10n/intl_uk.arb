@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-15 13:36:06.314355",
+    "@@last_modified": "2026-12-17 09:45:10.913235",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -9357,8 +9357,8 @@
     "rateActivityThanks": "Дякуємо за ваш відгук!",
     "activityRatingMeterLabel": "{percent}% позитивних ({count, plural, =1{1 оцінка} other{{count} оцінок}})",
     "newActivityBadge": "НОВЕ",
-    "exitVocabPracticeSession": "Ваш поточний прогрес у сесії тренування словникового запасу не буде збережено.",
-    "exitGrammarPracticeSession": "Ваш поточний прогрес у сесії тренування граматики не буде збережено.",
+    "exitVocabPracticeSession": "Це завершить поточну практику словникового запасу. Ви збережете отриманий досвід, але втратите будь-який бонус за завершення.",
+    "exitGrammarPracticeSession": "Це завершить поточну практику граматики. Ви збережете отриманий досвід, але втратите будь-який бонус за завершення.",
     "activityFilterButtonsLabel": "Кнопки фільтру за рівнем, гравцями та статусом",
     "mapFilterAllLevels": "Усі рівні",
     "mapFilterAllPlayers": "Усі гравці",
@@ -9814,6 +9814,7 @@
     "analyticsSharedOnJoin": "Ваші викладачі в {course} тепер можуть бачити ваш прогрес у навчанні.",
     "sharedAnalyticsTitle": "Спільний прогрес у навчанні",
     "sharedAnalyticsDesc": "Викладачі цих курсів можуть бачити ваш прогрес у навчанні. Залиште курс, щоб припинити спільний доступ.",
+    "sharedAnalyticsDescNoLeave": "Викладачі цих курсів можуть бачити ваш прогрес у навчанні.",
     "sharedAnalyticsNone": "Ви не ділитеся своїм прогресом у навчанні з жодним курсом.",
     "sharedAnalyticsOthersTitle": "Інші, хто може бачити ваш прогрес",
     "removeAnalyticsAccess": "Видалити доступ",

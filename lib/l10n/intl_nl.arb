@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-15 13:36:03.435602",
+    "@@last_modified": "2026-12-17 09:45:07.049316",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -9357,8 +9357,8 @@
     "rateActivityThanks": "Bedankt voor je feedback!",
     "activityRatingMeterLabel": "{percent}% positief ({count, plural, =1{1 beoordeling} other{{count} beoordelingen}})",
     "newActivityBadge": "NIEUW",
-    "exitVocabPracticeSession": "De voortgang van je huidige woordenschatoefensessie wordt niet opgeslagen.",
-    "exitGrammarPracticeSession": "De voortgang van je huidige grammaticaoefensessie wordt niet opgeslagen.",
+    "exitVocabPracticeSession": "Hiermee beëindig je je huidige woordenschatoefening. Je behoudt de XP die je hebt verdiend, maar mist eventuele bonus voor het voltooien.",
+    "exitGrammarPracticeSession": "Hiermee beëindig je je huidige grammaticaoefening. Je behoudt de XP die je hebt verdiend, maar mist eventuele bonus voor het voltooien.",
     "activityFilterButtonsLabel": "Filterknoppen voor niveau, spelers en status",
     "mapFilterAllLevels": "Alle niveaus",
     "mapFilterAllPlayers": "Alle spelers",
@@ -9814,6 +9814,7 @@
     "analyticsSharedOnJoin": "Je docenten in {course} kunnen nu je leerprogressie zien.",
     "sharedAnalyticsTitle": "Gedeelde leerprogressie",
     "sharedAnalyticsDesc": "Docenten in deze cursussen kunnen je leerprogressie zien. Verlaat een cursus om het delen te stoppen.",
+    "sharedAnalyticsDescNoLeave": "Docenten in deze cursussen kunnen je leerprogressie zien.",
     "sharedAnalyticsNone": "Je deelt je leerprogressie met geen enkele cursus.",
     "sharedAnalyticsOthersTitle": "Anderen die je voortgang kunnen zien",
     "removeAnalyticsAccess": "Toegang verwijderen",

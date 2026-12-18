@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-15 13:36:06.663323",
+    "@@last_modified": "2026-12-17 09:45:11.153510",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -6712,8 +6712,8 @@
     "rateActivityThanks": "Cảm ơn phản hồi của bạn!",
     "activityRatingMeterLabel": "{percent}% tích cực ({count, plural, =1{1 đánh giá} other{{count} đánh giá}})",
     "newActivityBadge": "MỚI",
-    "exitVocabPracticeSession": "Tiến độ phiên luyện từ vựng hiện tại của bạn sẽ không được lưu.",
-    "exitGrammarPracticeSession": "Tiến độ phiên luyện ngữ pháp hiện tại của bạn sẽ không được lưu.",
+    "exitVocabPracticeSession": "Thao tác này sẽ kết thúc buổi luyện tập từ vựng hiện tại của bạn. Bạn sẽ giữ lại số XP đã kiếm được, nhưng sẽ bỏ lỡ mọi phần thưởng khi hoàn thành.",
+    "exitGrammarPracticeSession": "Thao tác này sẽ kết thúc buổi luyện tập ngữ pháp hiện tại của bạn. Bạn sẽ giữ lại số XP đã kiếm được, nhưng sẽ bỏ lỡ mọi phần thưởng khi hoàn thành.",
     "activityFilterButtonsLabel": "Các nút lọc cấp độ, người chơi và trạng thái",
     "mapFilterAllLevels": "Tất cả cấp độ",
     "mapFilterAllPlayers": "Tất cả người chơi",
@@ -7165,6 +7165,7 @@
     "analyticsSharedOnJoin": "Giáo viên của bạn trong {course} giờ đây có thể xem tiến độ học tập của bạn.",
     "sharedAnalyticsTitle": "Tiến độ học tập được chia sẻ",
     "sharedAnalyticsDesc": "Giáo viên trong các khóa học này có thể xem tiến độ học tập của bạn. Rời khỏi khóa học để ngừng chia sẻ.",
+    "sharedAnalyticsDescNoLeave": "Giáo viên trong các khóa học này có thể xem tiến độ học tập của bạn.",
     "sharedAnalyticsNone": "Bạn không chia sẻ tiến độ học tập của mình với bất kỳ khóa học nào.",
     "sharedAnalyticsOthersTitle": "Những người khác có thể xem tiến độ của bạn",
     "removeAnalyticsAccess": "Xóa quyền truy cập",

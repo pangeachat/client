@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-15 13:35:58.078061",
+    "@@last_modified": "2026-12-17 09:45:03.332016",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10265,8 +10265,8 @@
     "rateActivityThanks": "תודה על המשוב!",
     "activityRatingMeterLabel": "{percent}% חיובי ({count, plural, =1{דירוג 1} other{{count} דירוגים}})",
     "newActivityBadge": "חדש",
-    "exitVocabPracticeSession": "ההתקדמות שלך באימון אוצר המילים הנוכחי לא תישמר.",
-    "exitGrammarPracticeSession": "ההתקדמות שלך באימון הדקדוק הנוכחי לא תישמר.",
+    "exitVocabPracticeSession": "פעולה זו תסיים את תרגול אוצר המילים הנוכחי שלך. תשמור את נקודות ה-XP שצברת, אך תפסיד כל בונוס על סיום.",
+    "exitGrammarPracticeSession": "פעולה זו תסיים את תרגול הדקדוק הנוכחי שלך. תשמור את נקודות ה-XP שצברת, אך תפסיד כל בונוס על סיום.",
     "activityFilterButtonsLabel": "לחצני סינון לפי רמה, שחקנים וסטטוס",
     "mapFilterAllLevels": "כל הרמות",
     "mapFilterAllPlayers": "כל השחקנים",
@@ -10722,6 +10722,7 @@
     "analyticsSharedOnJoin": "המורים שלך בקורס {course} יכולים כעת לראות את התקדמות הלמידה שלך.",
     "sharedAnalyticsTitle": "התקדמות למידה משותפת",
     "sharedAnalyticsDesc": "מורים בקורסים אלה יכולים לראות את התקדמות הלמידה שלך. עזוב קורס כדי להפסיק לשתף.",
+    "sharedAnalyticsDescNoLeave": "מורים בקורסים אלה יכולים לראות את התקדמות הלמידה שלך.",
     "sharedAnalyticsNone": "אינך משתף את התקדמות הלמידה שלך עם אף קורס.",
     "sharedAnalyticsOthersTitle": "אחרים שיכולים לראות את ההתקדמות שלך",
     "removeAnalyticsAccess": "הסר גישה",

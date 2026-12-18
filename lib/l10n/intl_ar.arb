@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-15 13:36:00.845668",
+    "@@last_modified": "2026-12-17 09:44:59.937420",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -9660,8 +9660,8 @@
     "rateActivityThanks": "شكرًا لملاحظاتك!",
     "activityRatingMeterLabel": "{percent}% إيجابي ({count, plural, =1{تقييم واحد} other{{count} تقييمات}})",
     "newActivityBadge": "جديد",
-    "exitVocabPracticeSession": "لن يتم حفظ تقدمك في جلسة تدريب المفردات الحالية.",
-    "exitGrammarPracticeSession": "لن يتم حفظ تقدمك في جلسة تدريب القواعد الحالية.",
+    "exitVocabPracticeSession": "سيؤدي هذا إلى إنهاء تدريب المفردات الحالي. ستحتفظ بالنقاط التي كسبتها، ولكن ستفقد أي مكافأة لإكمال التدريب.",
+    "exitGrammarPracticeSession": "سيؤدي هذا إلى إنهاء تدريب القواعد الحالي. ستحتفظ بالنقاط التي كسبتها، ولكن ستفقد أي مكافأة لإكمال التدريب.",
     "activityFilterButtonsLabel": "أزرار تصفية المستوى واللاعبين والحالة",
     "mapFilterAllLevels": "جميع المستويات",
     "mapFilterAllPlayers": "جميع اللاعبين",
@@ -10117,6 +10117,7 @@
     "analyticsSharedOnJoin": "يمكن لمعلميك في {course} الآن رؤية تقدمك في التعلم.",
     "sharedAnalyticsTitle": "مشاركة تقدم التعلم",
     "sharedAnalyticsDesc": "يمكن للمدرسين في هذه الدورات التدريبية رؤية تقدمك في التعلم. اترك الدورة التدريبية لإيقاف المشاركة.",
+    "sharedAnalyticsDescNoLeave": "يمكن للمدرسين في هذه الدورات التدريبية رؤية تقدمك في التعلم.",
     "sharedAnalyticsNone": "أنت لا تشارك تقدمك في التعلم مع أي دورة تدريبية.",
     "sharedAnalyticsOthersTitle": "الآخرون الذين يمكنهم رؤية تقدمك",
     "removeAnalyticsAccess": "إزالة الوصول",

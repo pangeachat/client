@@ -1325,7 +1325,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-15 13:35:59.174736",
+    "@@last_modified": "2026-12-17 09:45:03.792849",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10287,8 +10287,8 @@
     "rateActivityThanks": "Gratias pro tu feedback!",
     "activityRatingMeterLabel": "{percent}% positive ({count, plural, =1{1 evalutation} other{{count} evalutationes}})",
     "newActivityBadge": "NOVE",
-    "exitVocabPracticeSession": "Le progresso de tu session actual de practica de vocabulario non essera salvate.",
-    "exitGrammarPracticeSession": "Le progresso de tu session actual de practica de grammatica non essera salvate.",
+    "exitVocabPracticeSession": "Isto terminara tu practica de vocabulario actual. Tu retenera le XP que tu ha ganiate, ma perdera qualcunque bonification pro finir.",
+    "exitGrammarPracticeSession": "Isto terminara tu practica de grammatica actual. Tu retenera le XP que tu ha ganiate, ma perdera qualcunque bonification pro finir.",
     "activityFilterButtonsLabel": "Botones de filtro de nivello, jocatores e stato",
     "mapFilterAllLevels": "Tote le nivellos",
     "mapFilterAllPlayers": "Tote le jocatores",
@@ -10744,6 +10744,7 @@
     "analyticsSharedOnJoin": "Tuos instructores in {course} pote vider tu progresso de apprendimento.",
     "sharedAnalyticsTitle": "Progresso de apprendimento compartite",
     "sharedAnalyticsDesc": "Instructores in iste cursos pote vider tu progresso de apprendimento. Quitta un curso pro cessar de compartir.",
+    "sharedAnalyticsDescNoLeave": "Instructores in iste cursos pote vider tu progresso de apprendimento.",
     "sharedAnalyticsNone": "Tu non es compartiente tu progresso de apprendimento con ulle curso.",
     "sharedAnalyticsOthersTitle": "Alteres qui pote vider tu progresso",
     "removeAnalyticsAccess": "Remover accesso",

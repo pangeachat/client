@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-15 13:35:55.866712",
+    "@@last_modified": "2026-12-17 09:45:00.923565",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10271,8 +10271,8 @@
     "rateActivityThanks": "Tak for din feedback!",
     "activityRatingMeterLabel": "{percent}% positiv ({count, plural, =1{1 vurdering} other{{count} vurderinger}})",
     "newActivityBadge": "NY",
-    "exitVocabPracticeSession": "Dine fremskridt i den nuværende ordforrådsøvelse gemmes ikke.",
-    "exitGrammarPracticeSession": "Dine fremskridt i den nuværende grammatikøvelse gemmes ikke.",
+    "exitVocabPracticeSession": "Dette afslutter din nuværende ordforrådsøvelse. Du beholder den XP, du har optjent, men går glip af eventuelle bonusser for at gennemføre.",
+    "exitGrammarPracticeSession": "Dette afslutter din nuværende grammatikøvelse. Du beholder den XP, du har optjent, men går glip af eventuelle bonusser for at gennemføre.",
     "activityFilterButtonsLabel": "Filterknapper for niveau, spillere og status",
     "mapFilterAllLevels": "Alle niveauer",
     "mapFilterAllPlayers": "Alle spillere",
@@ -10728,6 +10728,7 @@
     "analyticsSharedOnJoin": "Dine undervisere i {course} kan nu se dine fremskridt.",
     "sharedAnalyticsTitle": "Delt læringsfremgang",
     "sharedAnalyticsDesc": "Undervisere på disse kurser kan se dine fremskridt. Forlad et kursus for at stoppe deling.",
+    "sharedAnalyticsDescNoLeave": "Undervisere på disse kurser kan se dine fremskridt.",
     "sharedAnalyticsNone": "Du deler ikke dine fremskridt med noget kursus.",
     "sharedAnalyticsOthersTitle": "Andre, der kan se dine fremskridt",
     "removeAnalyticsAccess": "Fjern adgang",

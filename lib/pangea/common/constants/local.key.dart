@@ -16,7 +16,6 @@ class PLocalKey {
   static const String paywallBackoff = 'paywallBackoff';
   static const String clickedCancelSubscription = 'clickedCancelSubscription';
   static const String subscriptionEndDate = 'subscriptionWillEnd';
-  static const String justInputtedCode = 'justInputtedCode';
   static const String availableSubscriptionInfo = 'availableSubscriptionInfo';
   static const String showedUpdateDialog = 'showedUpdateDialog';
   static const String appConfigOverride = 'appConfigOverride';

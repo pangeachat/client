@@ -40,7 +40,7 @@ The app fetches status at startup and keeps it until something may change it. It
 
 ## Managing a subscription
 
-Settings shows the plan and billing history, cancels in the app, and opens a Stripe-hosted page only to change the payment card. **Intended — not yet implemented:** seat-sponsored learners (Group or Institution tier) see who sponsors their access in place of a paywall.
+Settings shows the plan and billing history, cancels in the app, and opens a Stripe-hosted page only to change the payment card. **Intended — not yet implemented** ([client#10170](https://github.com/pangeachat/client/issues/10170)): the first time the app opens after an account is given Pro, by a teacher's seat or by Pangea Chat, it celebrates with confetti and says who gave it and until when, once for each gift. At signup, this takes the place of the free-trial screen.
 
 ## The plan card
 

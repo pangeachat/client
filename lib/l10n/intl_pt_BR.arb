@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-15 13:36:04.237498",
+    "@@last_modified": "2026-12-17 09:45:08.042387",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -9357,8 +9357,8 @@
     "rateActivityThanks": "Obrigado(a) pelo seu feedback!",
     "activityRatingMeterLabel": "{percent}% positivo ({count, plural, =1{1 avaliação} other{{count} avaliações}})",
     "newActivityBadge": "NOVO",
-    "exitVocabPracticeSession": "O progresso da sua sessão de prática de vocabulário atual não será salvo.",
-    "exitGrammarPracticeSession": "O progresso da sua sessão de prática de gramática atual não será salvo.",
+    "exitVocabPracticeSession": "Isso encerrará sua prática de vocabulário atual. Você manterá o XP que ganhou, mas perderá qualquer bônus por terminar.",
+    "exitGrammarPracticeSession": "Isso encerrará sua prática de gramática atual. Você manterá o XP que ganhou, mas perderá qualquer bônus por terminar.",
     "activityFilterButtonsLabel": "Botões de filtro de nível, jogadores e status",
     "mapFilterAllLevels": "Todos os níveis",
     "mapFilterAllPlayers": "Todos os jogadores",
@@ -9814,6 +9814,7 @@
     "analyticsSharedOnJoin": "Seus professores em {course} agora podem ver seu progresso de aprendizado.",
     "sharedAnalyticsTitle": "Progresso de aprendizado compartilhado",
     "sharedAnalyticsDesc": "Os professores nestes cursos podem ver seu progresso de aprendizado. Saia de um curso para parar de compartilhar.",
+    "sharedAnalyticsDescNoLeave": "Os professores nestes cursos podem ver seu progresso de aprendizado.",
     "sharedAnalyticsNone": "Você não está compartilhando seu progresso de aprendizado com nenhum curso.",
     "sharedAnalyticsOthersTitle": "Outros que podem ver seu progresso",
     "removeAnalyticsAccess": "Remover acesso",

@@ -2926,7 +2926,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-15 13:36:01.718126",
+    "@@last_modified": "2026-12-17 09:45:05.687660",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10132,8 +10132,8 @@
     "rateActivityThanks": "Ačiū už atsiliepimą!",
     "activityRatingMeterLabel": "{percent}% teigiamų ({count, plural, =1{1 įvertinimas} other{{count} įvertinimai}})",
     "newActivityBadge": "NAUJAS",
-    "exitVocabPracticeSession": "Dabartinė žodyno praktikos sesijos eiga nebus išsaugota.",
-    "exitGrammarPracticeSession": "Dabartinė gramatikos praktikos sesijos eiga nebus išsaugota.",
+    "exitVocabPracticeSession": "Taip baigsite dabartinę žodyno praktiką. Išsaugosite įgytą XP, bet prarasite premiją už užbaigimą.",
+    "exitGrammarPracticeSession": "Taip baigsite dabartinę gramatikos praktiką. Išsaugosite įgytą XP, bet prarasite premiją už užbaigimą.",
     "activityFilterButtonsLabel": "Lygio, žaidėjų ir būsenos filtro mygtukai",
     "mapFilterAllLevels": "Visi lygiai",
     "mapFilterAllPlayers": "Visi žaidėjai",
@@ -10589,6 +10589,7 @@
     "analyticsSharedOnJoin": "Jūsų mokytojai kurse „{course}“ dabar gali matyti jūsų mokymosi pažangą.",
     "sharedAnalyticsTitle": "Bendrinama mokymosi pažanga",
     "sharedAnalyticsDesc": "Šių kursų mokytojai gali matyti jūsų mokymosi pažangą. Išeikite iš kurso, kad nustotumėte bendrinti.",
+    "sharedAnalyticsDescNoLeave": "Šių kursų mokytojai gali matyti jūsų mokymosi pažangą.",
     "sharedAnalyticsNone": "Jūs nebendrinate savo mokymosi pažangos su jokiu kursu.",
     "sharedAnalyticsOthersTitle": "Kiti, kurie gali matyti jūsų pažangą",
     "removeAnalyticsAccess": "Pašalinti prieigą",

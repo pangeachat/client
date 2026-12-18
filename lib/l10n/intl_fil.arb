@@ -2043,7 +2043,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-15 13:35:57.301046",
+    "@@last_modified": "2026-12-17 09:45:02.031735",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10211,8 +10211,8 @@
     "rateActivityThanks": "Salamat sa iyong feedback!",
     "activityRatingMeterLabel": "{percent}% positibo ({count, plural, =1{1 rating} other{{count} ratings}})",
     "newActivityBadge": "BAGO",
-    "exitVocabPracticeSession": "Hindi mase-save ang progreso ng iyong kasalukuyang sesyon sa pagsasanay ng bokabularyo.",
-    "exitGrammarPracticeSession": "Hindi mase-save ang progreso ng iyong kasalukuyang sesyon sa pagsasanay ng gramatika.",
+    "exitVocabPracticeSession": "Matatapos nito ang kasalukuyan mong pagsasanay sa bokabularyo. Mapapanatili mo ang XP na nakuha mo, ngunit mawawala ang anumang bonus sa pagtatapos.",
+    "exitGrammarPracticeSession": "Matatapos nito ang kasalukuyan mong pagsasanay sa grammar. Mapapanatili mo ang XP na nakuha mo, ngunit mawawala ang anumang bonus sa pagtatapos.",
     "activityFilterButtonsLabel": "Mga button ng filter para sa antas, manlalaro, at status",
     "mapFilterAllLevels": "Lahat ng antas",
     "mapFilterAllPlayers": "Lahat ng manlalaro",
@@ -10668,6 +10668,7 @@
     "analyticsSharedOnJoin": "Makikita na ng iyong mga guro sa {course} ang iyong pag-unlad sa pag-aaral.",
     "sharedAnalyticsTitle": "Naibahaging pag-unlad sa pag-aaral",
     "sharedAnalyticsDesc": "Makikita ng mga guro sa mga kursong ito ang iyong pag-unlad sa pag-aaral. Umalis sa isang kurso para ihinto ang pagbabahagi.",
+    "sharedAnalyticsDescNoLeave": "Makikita ng mga guro sa mga kursong ito ang iyong pag-unlad sa pag-aaral.",
     "sharedAnalyticsNone": "Hindi mo ibinabahagi ang iyong pag-unlad sa pag-aaral sa anumang kurso.",
     "sharedAnalyticsOthersTitle": "Iba pa na makakakita ng iyong progreso",
     "removeAnalyticsAccess": "Alisin ang access",

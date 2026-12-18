@@ -1287,7 +1287,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-15 13:36:06.514255",
+    "@@last_modified": "2026-12-17 09:45:10.261292",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10301,8 +10301,8 @@
     "rateActivityThanks": "మీ అభిప్రాయానికి ధన్యవాదాలు!",
     "activityRatingMeterLabel": "{percent}% సానుకూలం ({count, plural, =1{1 రేటింగ్} other{{count} రేటింగ్‌లు}})",
     "newActivityBadge": "కొత్త",
-    "exitVocabPracticeSession": "మీ ప్రస్తుత పదజాల అభ్యాస సెషన్ పురోగతి సేవ్ చేయబడదు.",
-    "exitGrammarPracticeSession": "మీ ప్రస్తుత వ్యాకరణ అభ్యాస సెషన్ పురోగతి సేవ్ చేయబడదు.",
+    "exitVocabPracticeSession": "ఇది మీ ప్రస్తుత పదజాల అభ్యాసాన్ని ముగిస్తుంది. మీరు సంపాదించిన XPని ఉంచుకుంటారు, కానీ పూర్తి చేసినందుకు ఏవైనా బోనస్‌ను కోల్పోతారు.",
+    "exitGrammarPracticeSession": "ఇది మీ ప్రస్తుత వ్యాకరణ అభ్యాసాన్ని ముగిస్తుంది. మీరు సంపాదించిన XPని ఉంచుకుంటారు, కానీ పూర్తి చేసినందుకు ఏవైనా బోనస్‌ను కోల్పోతారు.",
     "activityFilterButtonsLabel": "స్థాయి, ఆటగాళ్ళు మరియు స్థితి ఫిల్టర్ బటన్లు",
     "mapFilterAllLevels": "అన్ని స్థాయిలు",
     "mapFilterAllPlayers": "అన్ని ఆటగాళ్ళు",
@@ -10758,6 +10758,7 @@
     "analyticsSharedOnJoin": "{course}లోని మీ ఉపాధ్యాయులు ఇప్పుడు మీ అభ్యాస పురోగతిని చూడగలరు.",
     "sharedAnalyticsTitle": "భాగస్వామ్యం చేయబడిన అభ్యాస పురోగతి",
     "sharedAnalyticsDesc": "ఈ కోర్సులలోని ఉపాధ్యాయులు మీ అభ్యాస పురోగతిని చూడగలరు. భాగస్వామ్యాన్ని ఆపడానికి ఒక కోర్సు నుండి నిష్క్రమించండి.",
+    "sharedAnalyticsDescNoLeave": "ఈ కోర్సులలోని ఉపాధ్యాయులు మీ అభ్యాస పురోగతిని చూడగలరు.",
     "sharedAnalyticsNone": "మీరు ఏ కోర్సుతోనూ మీ అభ్యాస పురోగతిని పంచుకోవడం లేదు.",
     "sharedAnalyticsOthersTitle": "మీ పురోగతిని చూడగలిగే ఇతరులు",
     "removeAnalyticsAccess": "యాక్సెస్‌ను తీసివేయండి",

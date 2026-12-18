@@ -16,8 +16,18 @@ import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/quests/repo/quest_plans_repo.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
-import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+
+/// Per client, the teachers it has asked the server to let into an account's
+/// analytics, by `<user id> <course id>`. They count as let in from then on, as
+/// the learner is told on joining: sync shows them there only a moment later.
+/// Those of a request that failed, which is reported, still count until the app
+/// restarts.
+final Expando<Map<String, Set<String>>> _teachersLetIn = Expando();
+
+/// The client whose [_teachersLetIn] changed.
+final StreamController<Client> _teachersLetInChanges =
+    StreamController.broadcast();
 
 class JoinResponse {
   final String roomId;
@@ -162,6 +172,21 @@ extension JoinRoomAnalyticsAccessClientExtension on Client {
     }
   }
 
+  /// The teachers of [course] let into the learner's analytics since the app
+  /// started, though sync may not show them there yet. A teacher added to the
+  /// course after that is not let in.
+  Set<String> teachersLetIn(Room course) =>
+      _teachersLetIn[this]?['$userID ${course.id}'] ?? const {};
+
+  /// Fires when [teachersLetIn] changes for one of the learner's courses.
+  Stream<void> get onTeachersLetIn =>
+      _teachersLetInChanges.stream.where((client) => client == this);
+
+  void _rememberTeachersLetIn(Room course) {
+    (_teachersLetIn[this] ??= {})['$userID ${course.id}'] = course.teacherIds;
+    _teachersLetInChanges.add(this);
+  }
+
   Future<void> grantInstructorsAnalyticsAccess(String roomId) async {
     try {
       final room = getRoomById(roomId);
@@ -176,14 +201,14 @@ extension JoinRoomAnalyticsAccessClientExtension on Client {
       // The join-time grant is the course toggle's route. On a course with
       // the toggle off, access is asked for by an instructor and allowed by
       // the student instead, and the server refuses this grant (#9270).
-      if (!room.requireAnalyticsAccess) return;
+      if (!room.requiresMyAnalytics) return;
 
       final courseId = room.coursePlan?.uuid;
-      if (room.isRoomAdmin) return;
       if (courseId == null) {
         Logs().w("Room without courseID in _grantAnalyticsAccess");
         return;
       }
+      _rememberTeachersLetIn(room);
 
       final languageModel = await getCourseLanguage(room);
       if (languageModel == null) {
@@ -238,12 +263,7 @@ extension JoinRoomAnalyticsAccessClientExtension on Client {
     try {
       // A snapshot: the loop awaits, and sync replaces rooms meanwhile.
       final courses = rooms
-          .where(
-            (r) =>
-                r.requireAnalyticsAccess &&
-                !r.isRoomAdmin &&
-                r.coursePlan != null,
-          )
+          .where((r) => r.requiresMyAnalytics && r.coursePlan != null)
           .toList();
 
       final grantFutures = <Future>[];
@@ -267,6 +287,7 @@ extension JoinRoomAnalyticsAccessClientExtension on Client {
           continue;
         }
         if (lang.langCodeShort == analyticsLangCode) {
+          _rememberTeachersLetIn(course);
           grantFutures.add(
             grantInstructorAnalyticsAccess(course.id, analyticsRoomId),
           );

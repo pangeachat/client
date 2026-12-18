@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-15 13:36:06.322863",
+    "@@last_modified": "2026-12-17 09:45:10.295206",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -9655,8 +9655,8 @@
     "rateActivityThanks": "Geri bildiriminiz için teşekkürler!",
     "activityRatingMeterLabel": "Yüzde {percent} olumlu ({count, plural, =1{1 puan} other{{count} puan}})",
     "newActivityBadge": "YENİ",
-    "exitVocabPracticeSession": "Mevcut kelime alıştırması oturumu ilerlemeniz kaydedilmeyecek.",
-    "exitGrammarPracticeSession": "Mevcut dil bilgisi alıştırması oturumu ilerlemeniz kaydedilmeyecek.",
+    "exitVocabPracticeSession": "Bu, mevcut kelime alıştırmanızı sonlandıracaktır. Kazandığınız XP'yi koruyacaksınız, ancak bitirme bonusunu kaçıracaksınız.",
+    "exitGrammarPracticeSession": "Bu, mevcut dil bilgisi alıştırmanızı sonlandıracaktır. Kazandığınız XP'yi koruyacaksınız, ancak bitirme bonusunu kaçıracaksınız.",
     "activityFilterButtonsLabel": "Seviye, oyuncu ve durum filtre düğmeleri",
     "mapFilterAllLevels": "Tüm seviyeler",
     "mapFilterAllPlayers": "Tüm oyuncular",
@@ -10112,6 +10112,7 @@
     "analyticsSharedOnJoin": "{course} içindeki öğretmenleriniz artık öğrenme ilerlemenizi görebilir.",
     "sharedAnalyticsTitle": "Paylaşılan öğrenme ilerlemesi",
     "sharedAnalyticsDesc": "Bu kurslardaki öğretmenler öğrenme ilerlemenizi görebilir. Paylaşımı durdurmak için bir kurstan ayrılın.",
+    "sharedAnalyticsDescNoLeave": "Bu kurslardaki öğretmenler öğrenme ilerlemenizi görebilir.",
     "sharedAnalyticsNone": "Öğrenme ilerlemenizi hiçbir kursla paylaşmıyorsunuz.",
     "sharedAnalyticsOthersTitle": "İlerlemenizi görebilen diğerleri",
     "removeAnalyticsAccess": "Erişimi kaldır",

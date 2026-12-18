@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-15 13:36:04.603678",
+    "@@last_modified": "2026-12-17 09:45:09.096403",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10296,8 +10296,8 @@
     "rateActivityThanks": "Hvala za vaše povratne informacije!",
     "activityRatingMeterLabel": "{percent}% pozitivnih ({count, plural, =1{1 ocena} other{{count} ocen}})",
     "newActivityBadge": "NOVO",
-    "exitVocabPracticeSession": "Napredek trenutne vaje besedišča ne bo shranjen.",
-    "exitGrammarPracticeSession": "Napredek trenutne vaje slovnice ne bo shranjen.",
+    "exitVocabPracticeSession": "S tem boste končali trenutno vajo besedišča. Obdržali boste pridobljene točke XP, vendar boste zamudili morebitni bonus za dokončanje.",
+    "exitGrammarPracticeSession": "S tem boste končali trenutno vajo slovnice. Obdržali boste pridobljene točke XP, vendar boste zamudili morebitni bonus za dokončanje.",
     "activityFilterButtonsLabel": "Gumbi za filtriranje po ravni, igralcih in statusu",
     "mapFilterAllLevels": "Vse ravni",
     "mapFilterAllPlayers": "Vsi igralci",
@@ -10753,6 +10753,7 @@
     "analyticsSharedOnJoin": "Vaši učitelji v {course} lahko zdaj vidijo vaš napredek pri učenju.",
     "sharedAnalyticsTitle": "Deljen napredek pri učenju",
     "sharedAnalyticsDesc": "Učitelji v teh tečajih lahko vidijo vaš napredek pri učenju. Zapustite tečaj, da prekinete deljenje.",
+    "sharedAnalyticsDescNoLeave": "Učitelji v teh tečajih lahko vidijo vaš napredek pri učenju.",
     "sharedAnalyticsNone": "S svojim napredkom pri učenju ne delite nobenega tečaja.",
     "sharedAnalyticsOthersTitle": "Drugi, ki lahko vidijo vaš napredek",
     "removeAnalyticsAccess": "Odstrani dostop",

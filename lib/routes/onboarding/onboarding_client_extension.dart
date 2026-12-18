@@ -79,8 +79,9 @@ extension OnboardingClientExtension on Client {
 
   /// Whether this account's teacher set-up ran in this session, so it is let
   /// into the app even with no L2 yet; a new session sets it up again, which
-  /// tries its courses again.
-  bool get teacherSetUpHere => _teacherSetUpHere[this] == userID;
+  /// tries its courses again. Never so on a client nobody is signed in to.
+  bool get teacherSetUpHere =>
+      userID != null && _teacherSetUpHere[this] == userID;
 
   void markTeacherSetUpHere() => _teacherSetUpHere[this] = userID;
 

@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-15 13:36:38.739920",
+    "@@last_modified": "2026-12-17 09:45:00.653771",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -9344,8 +9344,8 @@
     "rateActivityThanks": "Danke für Ihr Feedback!",
     "activityRatingMeterLabel": "{percent}% positiv ({count, plural, =1{1 Bewertung} other{{count} Bewertungen}})",
     "newActivityBadge": "NEU",
-    "exitVocabPracticeSession": "Ihr aktueller Fortschritt in der Vokabelübung wird nicht gespeichert.",
-    "exitGrammarPracticeSession": "Ihr aktueller Fortschritt in der Grammatikübung wird nicht gespeichert.",
+    "exitVocabPracticeSession": "Dadurch wird deine aktuelle Vokabelübung beendet. Du behältst die verdienten XP, verpasst aber einen möglichen Bonus für den Abschluss.",
+    "exitGrammarPracticeSession": "Dadurch wird deine aktuelle Grammatikübung beendet. Du behältst die verdienten XP, verpasst aber einen möglichen Bonus für den Abschluss.",
     "activityFilterButtonsLabel": "Filter-Schaltflächen für Level, Spieler und Status",
     "mapFilterAllLevels": "Alle Level",
     "mapFilterAllPlayers": "Alle Spieler",
@@ -9801,6 +9801,7 @@
     "analyticsSharedOnJoin": "Ihre Lehrer in {course} können jetzt Ihren Lernfortschritt sehen.",
     "sharedAnalyticsTitle": "Geteilter Lernfortschritt",
     "sharedAnalyticsDesc": "Lehrer in diesen Kursen können Ihren Lernfortschritt sehen. Verlassen Sie einen Kurs, um die Freigabe zu beenden.",
+    "sharedAnalyticsDescNoLeave": "Lehrer in diesen Kursen können Ihren Lernfortschritt sehen.",
     "sharedAnalyticsNone": "Sie teilen Ihren Lernfortschritt mit keinem Kurs.",
     "sharedAnalyticsOthersTitle": "Andere, die deinen Fortschritt sehen können",
     "removeAnalyticsAccess": "Zugriff entfernen",

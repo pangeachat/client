@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -29,6 +30,20 @@ class _FakeMatrixState extends MatrixState {
 
   @override
   Client get client => _client;
+}
+
+/// Answers the page's profile request when the test says so.
+class _SlowProfileClient extends Fake implements Client {
+  final Completer<Profile> profile = Completer();
+
+  @override
+  String get userID => '@test:fakeServer.notExisting';
+
+  @override
+  Future<Profile> fetchOwnProfile({
+    @Deprecated('No longer supported') bool getFromRooms = true,
+    @Deprecated('No longer supported') bool cache = true,
+  }) => profile.future;
 }
 
 /// Someone who leaves onboarding before their learning language is saved
@@ -74,14 +89,14 @@ void main() {
     maxRemainingSteps: 5,
   );
 
-  testWidgets('a restarted onboarding keeps the saved avatar', (tester) async {
-    final saved = Uri.parse('mxc://fakeServer.notExisting/uploaded');
-    await tester.runAsync(() => storeProfile(avatarUrl: saved));
-    final step = newStep();
-
+  Future<void> pumpPage(
+    WidgetTester tester,
+    ProfileSetupOnboardingStep step, {
+    Client? pageClient,
+  }) async {
     await tester.pumpWidget(
       Provider<MatrixState>.value(
-        value: _FakeMatrixState(client),
+        value: _FakeMatrixState(pageClient ?? client),
         child: MaterialApp(
           locale: const Locale('en'),
           localizationsDelegates: L10n.localizationsDelegates,
@@ -103,6 +118,14 @@ void main() {
     // the page, which starts loading the saved profile.
     await tester.pump(Duration.zero);
     await tester.pump(Duration.zero);
+  }
+
+  testWidgets('a restarted onboarding keeps the saved avatar', (tester) async {
+    final saved = Uri.parse('mxc://fakeServer.notExisting/uploaded');
+    await tester.runAsync(() => storeProfile(avatarUrl: saved));
+    final step = newStep();
+
+    await pumpPage(tester, step);
     // The saved profile is read from the client's database, which answers in
     // real time; its result is then handled on the test's fake clock.
     for (var i = 0; step.state.displayName == null && i < 100; i++) {
@@ -117,6 +140,20 @@ void main() {
 
     await tester.runAsync(step.execute);
     expect(FakeMatrixApi.calledEndpoints[avatarEndpoint], isNull);
+  });
+
+  testWidgets('leaving before the profile loads raises no error', (
+    tester,
+  ) async {
+    final slow = _SlowProfileClient();
+
+    await pumpPage(tester, newStep(), pageClient: slow);
+    expect(find.byType(TextField), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+
+    slow.profile.complete(Profile(userId: slow.userID));
+    await tester.pump();
+    expect(tester.takeException(), isNull);
   });
 
   // Next can come before the page has loaded the profile and picked an avatar.

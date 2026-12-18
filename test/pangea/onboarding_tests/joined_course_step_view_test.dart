@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:async/async.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -278,5 +279,100 @@ void main() {
 
     expect(find.text('Your teacher'), findsOneWidget);
     expect(find.text('Coteacher Chen'), findsNothing);
+  });
+
+  // A student's other joins say this in a snackbar; sign-up never did, so the
+  // welcome page says it (course-analytics-access.instructions.md).
+  group('told that teachers can see their progress', () {
+    const notice =
+        'Your teachers in $spaceName can now see your learning progress.';
+
+    void seedCourse({required bool requireAccess, bool admin = false}) {
+      final space = client.getRoomById(spaceId)!;
+      Event state(String type, Map<String, Object?> content) => Event(
+        type: type,
+        content: content,
+        stateKey: '',
+        senderId: '@coteacher:fakeServer.notExisting',
+        eventId: '\$$type',
+        originServerTs: DateTime.utc(2026, 1, 1),
+        room: space,
+      );
+      space.setState(
+        state('pangea.course_settings', {
+          'require_analytics_access': requireAccess,
+        }),
+      );
+      space.setState(
+        state('m.room.power_levels', {
+          'users': {if (admin) client.userID!: 100},
+        }),
+      );
+      addTearDown(() {
+        space.states.remove('pangea.course_settings');
+        space.states.remove('m.room.power_levels');
+      });
+    }
+
+    testWidgets('when the course requires sharing', (tester) async {
+      seedOutline();
+      seedCourse(requireAccess: true);
+      await pumpPage(tester, course: quest());
+      expect(find.text(notice), findsOneWidget);
+    });
+
+    testWidgets('even when the course content fails to load', (tester) async {
+      seedCourse(requireAccess: true);
+      await pumpPage(tester);
+      expect(find.text(notice), findsOneWidget);
+    });
+
+    testWidgets('not when the course does not require it', (tester) async {
+      seedOutline();
+      seedCourse(requireAccess: false);
+      await pumpPage(tester, course: quest());
+      expect(find.text(notice), findsNothing);
+    });
+
+    testWidgets('not when they teach the course themselves', (tester) async {
+      seedOutline();
+      seedCourse(requireAccess: true, admin: true);
+      await pumpPage(tester, course: quest());
+      expect(find.text(notice), findsNothing);
+    });
+
+    // Without the course's details: the card that holds them has a fixed height
+    // and overflows at this text size whether or not the notice is there.
+    testWidgets('on a small phone with large text, by scrolling', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(320, 480);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      seedCourse(requireAccess: true);
+      await pumpPage(tester);
+      expect(tester.takeException(), isNull);
+      await tester.ensureVisible(find.text(notice));
+      await tester.pumpAndSettle();
+      expect(find.text(notice).hitTestable(), findsOneWidget);
+    });
+
+    testWidgets('in a short window, where the keyboard scrolls the page', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(667, 220);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      seedCourse(requireAccess: true);
+      await pumpPage(tester);
+      final top = tester.getTopLeft(find.text(notice)).dy;
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(find.text(notice)).dy, lessThan(top));
+    });
   });
 }

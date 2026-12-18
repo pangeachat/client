@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-15 13:36:04.293212",
+    "@@last_modified": "2026-12-17 09:45:08.487322",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10083,8 +10083,8 @@
     "rateActivityThanks": "Mulțumim pentru feedback!",
     "activityRatingMeterLabel": "{percent}% pozitiv ({count, plural, =1{1 evaluare} other{{count} evaluări}})",
     "newActivityBadge": "NOU",
-    "exitVocabPracticeSession": "Progresul sesiunii curente de exersare a vocabularului nu va fi salvat.",
-    "exitGrammarPracticeSession": "Progresul sesiunii curente de exersare a gramaticii nu va fi salvat.",
+    "exitVocabPracticeSession": "Aceasta va încheia sesiunea curentă de exersare a vocabularului. Vei păstra XP-ul câștigat, dar vei pierde orice bonus pentru finalizare.",
+    "exitGrammarPracticeSession": "Aceasta va încheia sesiunea curentă de exersare a gramaticii. Vei păstra XP-ul câștigat, dar vei pierde orice bonus pentru finalizare.",
     "activityFilterButtonsLabel": "Butoane de filtrare pentru nivel, jucători și stare",
     "mapFilterAllLevels": "Toate nivelurile",
     "mapFilterAllPlayers": "Toți jucătorii",
@@ -10540,6 +10540,7 @@
     "analyticsSharedOnJoin": "Profesorii tăi din {course} pot vedea acum progresul tău de învățare.",
     "sharedAnalyticsTitle": "Progres de învățare partajat",
     "sharedAnalyticsDesc": "Profesorii din aceste cursuri pot vedea progresul tău de învățare. Părăsește un curs pentru a opri partajarea.",
+    "sharedAnalyticsDescNoLeave": "Profesorii din aceste cursuri pot vedea progresul tău de învățare.",
     "sharedAnalyticsNone": "Nu partajezi progresul tău de învățare cu niciun curs.",
     "sharedAnalyticsOthersTitle": "Alții care îți pot vedea progresul",
     "removeAnalyticsAccess": "Revocă accesul",

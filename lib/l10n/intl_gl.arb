@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-15 13:35:57.897828",
+    "@@last_modified": "2026-12-17 09:45:02.579188",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -9357,8 +9357,8 @@
     "rateActivityThanks": "Grazas polos teus comentarios!",
     "activityRatingMeterLabel": "{percent}% positivo ({count, plural, =1{1 valoración} other{{count} valoracións}})",
     "newActivityBadge": "NOVO",
-    "exitVocabPracticeSession": "Non se gardará o progreso da túa sesión actual de práctica de vocabulario.",
-    "exitGrammarPracticeSession": "Non se gardará o progreso da túa sesión actual de práctica de gramática.",
+    "exitVocabPracticeSession": "Isto finalizará a túa práctica de vocabulario actual. Manterás a XP gañada, pero perderás calquera bonificación por rematar.",
+    "exitGrammarPracticeSession": "Isto finalizará a túa práctica de gramática actual. Manterás a XP gañada, pero perderás calquera bonificación por rematar.",
     "activityFilterButtonsLabel": "Botóns de filtro de nivel, xogadores e estado",
     "mapFilterAllLevels": "Todos os niveis",
     "mapFilterAllPlayers": "Todos os xogadores",
@@ -9814,6 +9814,7 @@
     "analyticsSharedOnJoin": "Os teus profesores en {course} xa poden ver o teu progreso de aprendizaxe.",
     "sharedAnalyticsTitle": "Progreso de aprendizaxe compartido",
     "sharedAnalyticsDesc": "Os profesores destes cursos poden ver o teu progreso de aprendizaxe. Abandona un curso para deixar de compartir.",
+    "sharedAnalyticsDescNoLeave": "Os profesores destes cursos poden ver o teu progreso de aprendizaxe.",
     "sharedAnalyticsNone": "Non estás a compartir o teu progreso de aprendizaxe con ningún curso.",
     "sharedAnalyticsOthersTitle": "Outros que poden ver o teu progreso",
     "removeAnalyticsAccess": "Eliminar acceso",

@@ -5316,7 +5316,7 @@
     "vocabularyFlashcards": "Vocabulary flashcards",
     "welcomeToPangeaChat": "Welcome to Pangea Chat",
     "claimTrial": "Claim your trial",
-    "thanksForSigningUp": "Thank for signing up! Here's",
+    "thanksForSigningUp": "Thanks for signing up! Here's",
     "sevenDaysFree": "7 DAYS FREE",
     "manageTrialInSettings": "Manage your trial anytime in\nSubscription Settings",
     "noCreditCardRequired": "No credit card required.",
@@ -5673,8 +5673,8 @@
     "noActivitiesYet": "You aren't in any activities yet.",
     "courseDetails": "Course details",
     "emptyInviteSearchHint": "Can't find who you're looking for? They may need to allow their profile to be found in search. Check Edit Profile in Settings.",
-    "exitVocabPracticeSession": "Your current vocab practice session progress won't be saved.",
-    "exitGrammarPracticeSession": "Your current grammar practice session progress won't be saved.",
+    "exitVocabPracticeSession": "This will end your current vocab practice. You'll keep the XP you've earned, but miss any bonus for finishing.",
+    "exitGrammarPracticeSession": "This will end your current grammar practice. You'll keep the XP you've earned, but miss any bonus for finishing.",
     "learnLanguageWhileTexting": "Learn a language while texting your friends!",
     "explorePlayAndLearn": "Explore, play and learn",
     "conversationFromDayOne": "Conversation from Day One",
@@ -6587,6 +6587,10 @@
     "sharedAnalyticsDesc": "Teachers in these courses can see your learning progress. Leave a course to stop sharing.",
     "@sharedAnalyticsDesc": {
         "description": "Explanation under the shared learning progress heading in Learning settings."
+    },
+    "sharedAnalyticsDescNoLeave": "Teachers in these courses can see your learning progress.",
+    "@sharedAnalyticsDescNoLeave": {
+        "description": "The first sentence of sharedAnalyticsDesc alone, for a learner who cannot leave any of the courses listed below it."
     },
     "sharedAnalyticsNone": "You aren't sharing your learning progress with any course.",
     "@sharedAnalyticsNone": {

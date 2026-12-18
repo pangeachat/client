@@ -3497,7 +3497,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-15 13:35:57.086220",
+    "@@last_modified": "2026-12-17 09:44:59.890621",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -9371,8 +9371,8 @@
     "rateActivityThanks": "Дзякуй за ваш водгук!",
     "activityRatingMeterLabel": "{percent}% станоўчых ({count, plural, =1{1 ацэнка} other{{count} ацэнак}})",
     "newActivityBadge": "НОВАЕ",
-    "exitVocabPracticeSession": "Ваш бягучы прагрэс у практыцы слоўнікавага запасу не будзе захаваны.",
-    "exitGrammarPracticeSession": "Ваш бягучы прагрэс у практыцы граматыкі не будзе захаваны.",
+    "exitVocabPracticeSession": "Гэта завершыць вашу бягучую практыку слоўнікавага запасу. Вы захаваеце заробленыя XP, але страціце любы бонус за завяршэнне.",
+    "exitGrammarPracticeSession": "Гэта завершыць вашу бягучую практыку граматыкі. Вы захаваеце заробленыя XP, але страціце любы бонус за завяршэнне.",
     "activityFilterButtonsLabel": "Кнопкі фільтра ўзроўню, гульцоў і статусу",
     "mapFilterAllLevels": "Усе ўзроўні",
     "mapFilterAllPlayers": "Усе гульцы",
@@ -9828,6 +9828,7 @@
     "analyticsSharedOnJoin": "Вашы выкладчыкі ў курсе «{course}» цяпер могуць бачыць ваш прагрэс у навучанні.",
     "sharedAnalyticsTitle": "Агульны прагрэс у навучанні",
     "sharedAnalyticsDesc": "Выкладчыкі на гэтых курсах могуць бачыць ваш прагрэс у навучанні. Пакіньце курс, каб спыніць абмен.",
+    "sharedAnalyticsDescNoLeave": "Выкладчыкі на гэтых курсах могуць бачыць ваш прагрэс у навучанні.",
     "sharedAnalyticsNone": "Вы не дзеліцеся сваім прагрэсам у навучанні ні з адным курсам.",
     "sharedAnalyticsOthersTitle": "Іншыя, хто бачыць ваш прагрэс",
     "removeAnalyticsAccess": "Выдаліць доступ",

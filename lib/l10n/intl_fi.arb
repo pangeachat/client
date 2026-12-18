@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-15 13:35:57.067124",
+    "@@last_modified": "2026-12-17 09:45:02.002278",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -9394,8 +9394,8 @@
     "rateActivityThanks": "Kiitos palautteestasi!",
     "activityRatingMeterLabel": "{percent}% positiivisia ({count, plural, =1{1 arvio} other{{count} arviota}})",
     "newActivityBadge": "UUSI",
-    "exitVocabPracticeSession": "Nykyisen sanastoharjoittelun edistymistä ei tallenneta.",
-    "exitGrammarPracticeSession": "Nykyisen kielioppiharjoittelun edistymistä ei tallenneta.",
+    "exitVocabPracticeSession": "Tämä lopettaa sanastoharjoituksesi. Ansaitsemasi XP-pisteet säilyvät, mutta menetät mahdollisen bonuksen loppuun suorittamisesta.",
+    "exitGrammarPracticeSession": "Tämä lopettaa kielioppiharjoituksesi. Ansaitsemasi XP-pisteet säilyvät, mutta menetät mahdollisen bonuksen loppuun suorittamisesta.",
     "activityFilterButtonsLabel": "Tason, pelaajien ja tilan suodatuspainikkeet",
     "mapFilterAllLevels": "Kaikki tasot",
     "mapFilterAllPlayers": "Kaikki pelaajat",
@@ -9851,6 +9851,7 @@
     "analyticsSharedOnJoin": "Opettajasi kurssilla {course} näkevät nyt oppimisesi edistymisen.",
     "sharedAnalyticsTitle": "Jaettu oppimisen edistyminen",
     "sharedAnalyticsDesc": "Näiden kurssien opettajat näkevät oppimisesi edistymisen. Poistu kurssilta lopettaaksesi jakamisen.",
+    "sharedAnalyticsDescNoLeave": "Näiden kurssien opettajat näkevät oppimisesi edistymisen.",
     "sharedAnalyticsNone": "Et jaa oppimisesi edistymistä minkään kurssin kanssa.",
     "sharedAnalyticsOthersTitle": "Muut, jotka näkevät edistymisesi",
     "removeAnalyticsAccess": "Poista pääsy",

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-15 13:35:54.933164",
+    "@@last_modified": "2026-12-17 09:44:59.752208",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -9979,8 +9979,8 @@
     "rateActivityThanks": "আপনার মতামতের জন্য ধন্যবাদ!",
     "activityRatingMeterLabel": "{percent}% ইতিবাচক ({count, plural, =1{১টি রেটিং} other{{count}টি রেটিং}})",
     "newActivityBadge": "নতুন",
-    "exitVocabPracticeSession": "আপনার বর্তমান শব্দভান্ডার অনুশীলন সেশনের অগ্রগতি সংরক্ষণ করা হবে না।",
-    "exitGrammarPracticeSession": "আপনার বর্তমান ব্যাকরণ অনুশীলন সেশনের অগ্রগতি সংরক্ষণ করা হবে না।",
+    "exitVocabPracticeSession": "এটি আপনার বর্তমান শব্দভান্ডার অনুশীলন শেষ করবে। আপনি যে XP অর্জন করেছেন তা আপনার কাছে থাকবে, তবে শেষ করার জন্য কোনো বোনাস পাবেন না।",
+    "exitGrammarPracticeSession": "এটি আপনার বর্তমান ব্যাকরণ অনুশীলন শেষ করবে। আপনি যে XP অর্জন করেছেন তা আপনার কাছে থাকবে, তবে শেষ করার জন্য কোনো বোনাস পাবেন না।",
     "activityFilterButtonsLabel": "স্তর, খেলোয়াড় এবং স্থিতি ফিল্টার বোতাম",
     "mapFilterAllLevels": "সব স্তর",
     "mapFilterAllPlayers": "সব খেলোয়াড়",
@@ -10436,6 +10436,7 @@
     "analyticsSharedOnJoin": "{course} এর আপনার শিক্ষকরা এখন আপনার শেখার অগ্রগতি দেখতে পারবেন।",
     "sharedAnalyticsTitle": "শেয়ার করা শেখার অগ্রগতি",
     "sharedAnalyticsDesc": "এই কোর্সগুলোর শিক্ষকরা আপনার শেখার অগ্রগতি দেখতে পারবেন। শেয়ার করা বন্ধ করতে একটি কোর্স ত্যাগ করুন।",
+    "sharedAnalyticsDescNoLeave": "এই কোর্সগুলোর শিক্ষকরা আপনার শেখার অগ্রগতি দেখতে পারবেন।",
     "sharedAnalyticsNone": "আপনি কোনো কোর্সের সাথে আপনার শেখার অগ্রগতি শেয়ার করছেন না।",
     "sharedAnalyticsOthersTitle": "অন্যান্য যারা আপনার অগ্রগতি দেখতে পারে",
     "removeAnalyticsAccess": "অ্যাক্সেস সরান",

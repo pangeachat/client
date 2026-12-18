@@ -12,10 +12,10 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_extension.dart';
 import 'package:fluffychat/features/analytics_access/join_room_analytics_access_handler.dart';
+import 'package:fluffychat/features/join_codes/join_rule_extension.dart';
 import 'package:fluffychat/features/join_codes/joined_room_from_server_extension.dart';
 import 'package:fluffychat/features/join_codes/joined_target.dart';
 import 'package:fluffychat/features/join_codes/knock_with_code_extension.dart';
-import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/join_codes/too_many_requests_dialog.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/route_paths.dart';
@@ -44,6 +44,21 @@ class SpaceCodeController {
   /// mid-join) runs its own, instead of being handed the first code's result
   /// (#7579).
   static final Map<String, Future<Result<JoinResponse>>> _inFlightJoins = {};
+
+  /// The codes this app run has joined with, in lower case.
+  static final Set<String> _usedCodes = {};
+
+  /// Whether an invite to [room] is the one its class code brought. The server
+  /// invites the learner as part of a join with a code and the app accepts for
+  /// them, so that invite must not prompt or notify: not while the join runs,
+  /// nor when its push arrives after it. An invite that is still open once the
+  /// join is over is one the learner must answer.
+  static bool isInviteFromCode(Room room) {
+    final code = room.joinCode?.toLowerCase();
+    if (code == null) return false;
+    return _inFlightJoins.keys.any((c) => c.toLowerCase() == code) ||
+        (room.membership == Membership.join && _usedCodes.contains(code));
+  }
 
   /// The one post-join hop, shared by every code entry point (the coded-link
   /// page, the public course preview): run the analytics-access step where
@@ -188,9 +203,8 @@ class SpaceCodeController {
     if (inFlight != null) return inFlight;
     final completer = Completer<Result<JoinResponse>>();
     _inFlightJoins[spaceCode] = completer.future;
+    _usedCodes.add(spaceCode.toLowerCase());
     try {
-      await SpaceCodeRepo.setRecentCode(spaceCode);
-
       // TODO this should throw error if failed
       final roomId = showLoading && context != null
           ? await _joinSpaceWithCodeWithLoading(

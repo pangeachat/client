@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-15 13:35:55.840761",
+    "@@last_modified": "2026-12-17 09:45:01.085380",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -9845,8 +9845,8 @@
     "rateActivityThanks": "Děkujeme za vaši zpětnou vazbu!",
     "activityRatingMeterLabel": "{percent}% pozitivních ({count, plural, =1{1 hodnocení} few{{count} hodnocení} other{{count} hodnocení}})",
     "newActivityBadge": "NOVÉ",
-    "exitVocabPracticeSession": "Váš aktuální pokrok v procvičování slovní zásoby nebude uložen.",
-    "exitGrammarPracticeSession": "Váš aktuální pokrok v procvičování gramatiky nebude uložen.",
+    "exitVocabPracticeSession": "Tímto ukončíte aktuální procvičování slovní zásoby. Získané XP vám zůstanou, ale přijdete o bonus za dokončení.",
+    "exitGrammarPracticeSession": "Tímto ukončíte aktuální procvičování gramatiky. Získané XP vám zůstanou, ale přijdete o bonus za dokončení.",
     "activityFilterButtonsLabel": "Tlačítka filtru úrovně, hráčů a stavu",
     "mapFilterAllLevels": "Všechny úrovně",
     "mapFilterAllPlayers": "Všichni hráči",
@@ -10302,6 +10302,7 @@
     "analyticsSharedOnJoin": "Vaši učitelé v kurzu {course} nyní vidí váš pokrok v učení.",
     "sharedAnalyticsTitle": "Sdílený pokrok v učení",
     "sharedAnalyticsDesc": "Učitelé v těchto kurzech vidí váš pokrok v učení. Opusťte kurz, abyste sdílení zastavili.",
+    "sharedAnalyticsDescNoLeave": "Učitelé v těchto kurzech vidí váš pokrok v učení.",
     "sharedAnalyticsNone": "Nesdílíte svůj pokrok v učení s žádným kurzem.",
     "sharedAnalyticsOthersTitle": "Ostatní, kdo vidí váš pokrok",
     "removeAnalyticsAccess": "Odebrat přístup",
