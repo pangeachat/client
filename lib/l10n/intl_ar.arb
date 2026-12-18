@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-17 09:44:59.937420",
+    "@@last_modified": "2026-12-18 13:28:44.640660",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10307,9 +10307,6 @@
     "playLevelHardTileLine": "مكالمة صوتية",
     "moderationRefusedName": "لا يسمح الفلتر التلقائي بهذا الاسم. الرجاء اختيار اسم آخر. إذا كنت تعتقد أن هذا خطأ، فأخبر معلمك.",
     "moderationRefusedUsername": "لا يسمح الفلتر التلقائي باسم المستخدم هذا. الرجاء اختيار اسم مستخدم آخر. إذا كنت تعتقد أن هذا خطأ، فأخبر معلمك.",
-    "accountPausedByCourse": "لقد أوقف {course} حسابك مؤقتًا. للاستفسار عن ذلك، راسل مسؤولي الدورة التدريبية.",
-    "accountPausedByYourCourse": "لقد أوقفت دورتك التدريبية حسابك مؤقتًا. للاستفسار عن ذلك، راسل مسؤولي دورتك التدريبية.",
-    "accountPausedByPangea": "لقد أوقفت Pangea حسابك مؤقتًا. للاستفسار عن ذلك، راسل دعم Pangea.",
     "accountPausedSendRetry": "تعذر الإرسال. حاول مرة أخرى بعد قليل.",
     "translationOffInMedium": "الترجمة متوقفة في {level}.",
     "writingHelpOffInMedium": "مساعدة الكتابة متوقفة في {level}.",
@@ -10325,5 +10322,8 @@
     "grammarPractice": "تدريب القواعد",
     "vocabPractice": "تدريب المفردات",
     "courseInviteEmailHint": "استخدم {email} حتى تتمكن الدورة التدريبية من العثور عليك.",
-    "courseInviteOtherEmailMessage": "ستظل تنضم إلى الدورة التدريبية."
+    "courseInviteOtherEmailMessage": "ستظل تنضم إلى الدورة التدريبية.",
+    "accountPausedByCourse": "لقد أوقف {course} حسابك مؤقتًا. للاستفسار عن ذلك، تواصل مع مسؤولي الدورة التدريبية.",
+    "accountPausedByYourCourse": "لقد أوقفت دورتك التدريبية حسابك مؤقتًا. للاستفسار عن ذلك، تواصل مع مسؤولي دورتك التدريبية.",
+    "accountPausedByPangea": "لقد أوقفت Pangea حسابك مؤقتًا. للاستفسار عن ذلك، تواصل مع دعم Pangea."
 }

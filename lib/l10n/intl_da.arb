@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-17 09:45:00.923565",
+    "@@last_modified": "2026-12-18 13:28:45.514850",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10918,9 +10918,6 @@
     "playLevelHardTileLine": "Stemmekald",
     "moderationRefusedName": "Et automatisk filter tillader ikke dette navn. Vælg venligst et andet navn. Hvis du mener, at dette er en fejl, bedes du kontakte din lærer.",
     "moderationRefusedUsername": "Et automatisk filter tillader ikke dette brugernavn. Vælg venligst et andet brugernavn. Hvis du mener, at dette er en fejl, bedes du kontakte din lærer.",
-    "accountPausedByCourse": "{course} har sat din konto på pause. For at spørge ind til det, send en besked til kursets administratorer.",
-    "accountPausedByYourCourse": "Dit kursus har sat din konto på pause. For at spørge ind til det, send en besked til dit kursus' administratorer.",
-    "accountPausedByPangea": "Pangea har sat din konto på pause. For at spørge ind til det, send en besked til Pangea support.",
     "accountPausedSendRetry": "Kunne ikke sende. Prøv igen om et øjeblik.",
     "translationOffInMedium": "Oversættelse er slået fra i {level}.",
     "writingHelpOffInMedium": "Skrivehjælp er slået fra i {level}.",
@@ -10936,5 +10933,8 @@
     "grammarPractice": "Grammatikøvelse",
     "vocabPractice": "Ordforrådsøvelse",
     "courseInviteEmailHint": "Brug {email}, så dit kursus kan finde dig.",
-    "courseInviteOtherEmailMessage": "Du vil stadig deltage i kurset."
+    "courseInviteOtherEmailMessage": "Du vil stadig deltage i kurset.",
+    "accountPausedByCourse": "{course} har sat din konto på pause. For at spørge ind til det, kontakt kursets administratorer.",
+    "accountPausedByYourCourse": "Dit kursus har sat din konto på pause. For at spørge ind til det, kontakt dit kursus' administratorer.",
+    "accountPausedByPangea": "Pangea har sat din konto på pause. For at spørge ind til det, kontakt Pangea support."
 }

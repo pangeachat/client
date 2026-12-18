@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-17 09:45:07.038190",
+    "@@last_modified": "2026-12-18 13:28:54.506071",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10061,9 +10061,6 @@
     "playLevelHardTileLine": "Taleanrop",
     "moderationRefusedName": "Et automatisk filter tillater ikke dette navnet. Velg et annet navn. Hvis du tror dette er en feil, gi beskjed til læreren din.",
     "moderationRefusedUsername": "Et automatisk filter tillater ikke dette brukernavnet. Velg et annet brukernavn. Hvis du tror dette er en feil, gi beskjed til læreren din.",
-    "accountPausedByCourse": "{course} har satt kontoen din på pause. For å spørre om dette, send melding til kursets administratorer.",
-    "accountPausedByYourCourse": "Kurset ditt har satt kontoen din på pause. For å spørre om dette, send melding til kursets administratorer.",
-    "accountPausedByPangea": "Pangea har satt kontoen din på pause. For å spørre om dette, send melding til Pangea-kundestøtte.",
     "accountPausedSendRetry": "Kunne ikke sende. Prøv igjen om et øyeblikk.",
     "translationOffInMedium": "Oversettelse er av i {level}.",
     "writingHelpOffInMedium": "Skrivehjelp er av i {level}.",
@@ -10079,5 +10076,8 @@
     "grammarPractice": "Grammatikkøvelse",
     "vocabPractice": "Ordforrådsøvelse",
     "courseInviteEmailHint": "Bruk {email} slik at kurset finner deg.",
-    "courseInviteOtherEmailMessage": "Du blir fortsatt med på kurset."
+    "courseInviteOtherEmailMessage": "Du blir fortsatt med på kurset.",
+    "accountPausedByCourse": "{course} har satt kontoen din på pause. For å spørre om dette, kontakt kursets administratorer.",
+    "accountPausedByYourCourse": "Kurset ditt har satt kontoen din på pause. For å spørre om dette, kontakt kursets administratorer.",
+    "accountPausedByPangea": "Pangea har satt kontoen din på pause. For å spørre om dette, kontakt Pangea-kundestøtte."
 }

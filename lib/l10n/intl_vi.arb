@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-17 09:45:11.153510",
+    "@@last_modified": "2026-12-18 13:28:59.815546",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7355,9 +7355,6 @@
     "playLevelHardTileLine": "Cuộc gọi thoại",
     "moderationRefusedName": "Bộ lọc tự động không cho phép tên này. Vui lòng chọn tên khác. Nếu bạn cho rằng đây là lỗi, hãy báo cho giáo viên của bạn.",
     "moderationRefusedUsername": "Bộ lọc tự động không cho phép tên người dùng này. Vui lòng chọn tên người dùng khác. Nếu bạn cho rằng đây là lỗi, hãy báo cho giáo viên của bạn.",
-    "accountPausedByCourse": "{course} đã tạm dừng tài khoản của bạn. Để hỏi về vấn đề này, hãy nhắn tin cho quản trị viên của khóa học.",
-    "accountPausedByYourCourse": "Khóa học của bạn đã tạm dừng tài khoản của bạn. Để hỏi về vấn đề này, hãy nhắn tin cho quản trị viên khóa học của bạn.",
-    "accountPausedByPangea": "Pangea đã tạm dừng tài khoản của bạn. Để hỏi về vấn đề này, hãy nhắn tin cho bộ phận hỗ trợ của Pangea.",
     "accountPausedSendRetry": "Không thể gửi. Vui lòng thử lại sau.",
     "translationOffInMedium": "Bản dịch đã tắt trong {level}.",
     "writingHelpOffInMedium": "Hỗ trợ viết đã tắt trong {level}.",
@@ -7373,5 +7370,8 @@
     "grammarPractice": "Luyện ngữ pháp",
     "vocabPractice": "Luyện từ vựng",
     "courseInviteEmailHint": "Sử dụng {email} để khóa học tìm thấy bạn.",
-    "courseInviteOtherEmailMessage": "Bạn vẫn sẽ tham gia khóa học."
+    "courseInviteOtherEmailMessage": "Bạn vẫn sẽ tham gia khóa học.",
+    "accountPausedByCourse": "{course} đã tạm dừng tài khoản của bạn. Để hỏi về vấn đề này, hãy liên hệ với quản trị viên của khóa học.",
+    "accountPausedByYourCourse": "Khóa học của bạn đã tạm dừng tài khoản của bạn. Để hỏi về vấn đề này, hãy liên hệ với quản trị viên khóa học của bạn.",
+    "accountPausedByPangea": "Pangea đã tạm dừng tài khoản của bạn. Để hỏi về vấn đề này, hãy liên hệ với bộ phận hỗ trợ của Pangea."
 }

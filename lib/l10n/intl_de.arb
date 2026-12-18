@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-17 09:45:00.653771",
+    "@@last_modified": "2026-12-18 13:28:45.523930",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -9991,9 +9991,6 @@
     "playLevelHardTileLine": "Sprachanruf",
     "moderationRefusedName": "Ein automatischer Filter erlaubt diesen Namen nicht. Bitte wähle einen anderen Namen. Wenn du denkst, dass dies ein Fehler ist, informiere deinen Lehrer.",
     "moderationRefusedUsername": "Ein automatischer Filter erlaubt diesen Benutzernamen nicht. Bitte wähle einen anderen Benutzernamen. Wenn du denkst, dass dies ein Fehler ist, informiere deinen Lehrer.",
-    "accountPausedByCourse": "{course} hat dein Konto pausiert. Um danach zu fragen, schreibe den Administratoren des Kurses eine Nachricht.",
-    "accountPausedByYourCourse": "Dein Kurs hat dein Konto pausiert. Um danach zu fragen, schreibe den Administratoren deines Kurses eine Nachricht.",
-    "accountPausedByPangea": "Pangea hat dein Konto pausiert. Um danach zu fragen, schreibe dem Pangea-Support eine Nachricht.",
     "accountPausedSendRetry": "Senden fehlgeschlagen. Versuche es in einem Moment erneut.",
     "translationOffInMedium": "Übersetzung ist in {level} deaktiviert.",
     "writingHelpOffInMedium": "Schreibhilfe ist in {level} deaktiviert.",
@@ -10009,5 +10006,8 @@
     "grammarPractice": "Grammatikübung",
     "vocabPractice": "Vokabelübung",
     "courseInviteEmailHint": "Verwende {email}, damit dein Kurs dich findet.",
-    "courseInviteOtherEmailMessage": "Du nimmst trotzdem am Kurs teil."
+    "courseInviteOtherEmailMessage": "Du nimmst trotzdem am Kurs teil.",
+    "accountPausedByCourse": "{course} hat dein Konto pausiert. Um dich danach zu erkundigen, kontaktiere die Administratoren des Kurses.",
+    "accountPausedByYourCourse": "Dein Kurs hat dein Konto pausiert. Um dich danach zu erkundigen, kontaktiere die Administratoren deines Kurses.",
+    "accountPausedByPangea": "Pangea hat dein Konto pausiert. Um dich danach zu erkundigen, kontaktiere den Pangea-Support."
 }

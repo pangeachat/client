@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-17 09:45:01.111583",
+    "@@last_modified": "2026-12-18 13:28:45.868282",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10943,9 +10943,6 @@
     "playLevelHardTileLine": "Voĉvoko",
     "moderationRefusedName": "Aŭtomata filtrilo ne permesas ĉi tiun nomon. Bonvolu elekti alian nomon. Se vi pensas, ke tio estas eraro, diru al via instruisto.",
     "moderationRefusedUsername": "Aŭtomata filtrilo ne permesas ĉi tiun uzantnomon. Bonvolu elekti alian uzantnomon. Se vi pensas, ke tio estas eraro, diru al via instruisto.",
-    "accountPausedByCourse": "{course} paŭzigis vian konton. Por demandi pri tio, mesaĝu al la administrantoj de la kurso.",
-    "accountPausedByYourCourse": "Via kurso paŭzigis vian konton. Por demandi pri tio, mesaĝu al la administrantoj de via kurso.",
-    "accountPausedByPangea": "Pangea paŭzigis vian konton. Por demandi pri tio, mesaĝu al la subteno de Pangea.",
     "accountPausedSendRetry": "Ne eblis sendi. Provu denove post momento.",
     "translationOffInMedium": "Tradukado estas malŝaltita en {level}.",
     "writingHelpOffInMedium": "Skribhelpo estas malŝaltita en {level}.",
@@ -10961,5 +10958,8 @@
     "grammarPractice": "Gramatika praktikado",
     "vocabPractice": "Vortproviza praktikado",
     "courseInviteEmailHint": "Uzu {email} por ke via kurso trovu vin.",
-    "courseInviteOtherEmailMessage": "Vi ankoraŭ aliĝos al la kurso."
+    "courseInviteOtherEmailMessage": "Vi ankoraŭ aliĝos al la kurso.",
+    "accountPausedByCourse": "{course} paŭzis vian konton. Por demandi pri tio, kontaktu la administrantojn de la kurso.",
+    "accountPausedByYourCourse": "Via kurso paŭzis vian konton. Por demandi pri tio, kontaktu la administrantojn de via kurso.",
+    "accountPausedByPangea": "Pangea paŭzis vian konton. Por demandi pri tio, kontaktu la subtenon de Pangea."
 }

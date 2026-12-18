@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-17 09:45:07.928435",
+    "@@last_modified": "2026-12-18 13:28:55.016826",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Kuyimba mawu",
     "moderationRefusedName": "Chosefa yodziwikiratu siyilola dzina ili. Chonde sankhani dzina lina. Ngati mukuganiza kuti ichi ndi cholakwika, uzani mphunzitsi wanu.",
     "moderationRefusedUsername": "Chosefa yodziwikiratu siyilola dzina la wogwiritsa ntchito ili. Chonde sankhani dzina lina la wogwiritsa ntchito. Ngati mukuganiza kuti ichi ndi cholakwika, uzani mphunzitsi wanu.",
-    "accountPausedByCourse": "{course} yayimitsa akaunti yanu. Kuti mufunse za izi, tumizirani mauthenga kwa oyang'anira maphunzirowa.",
-    "accountPausedByYourCourse": "Maphunziro anu ayimitsa akaunti yanu. Kuti mufunse za izi, tumizirani mauthenga kwa oyang'anira maphunziro anu.",
-    "accountPausedByPangea": "Pangea yayimitsa akaunti yanu. Kuti mufunse za izi, tumizirani mauthenga kwa othandizira a Pangea.",
     "accountPausedSendRetry": "Sizinathe kutumizidwa. Yesaninso pakapita nthawi.",
     "translationOffInMedium": "Kumasulira kwazimitsidwa mu {level}.",
     "writingHelpOffInMedium": "Thandizo lolemba lazimitsidwa mu {level}.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Kuchita masewera a galamala",
     "vocabPractice": "Kuchita masewera a mawu",
     "courseInviteEmailHint": "Gwiritsani ntchito {email} kuti kosi yanu ikupezeni.",
-    "courseInviteOtherEmailMessage": "Mudzalowabe mu kosi."
+    "courseInviteOtherEmailMessage": "Mudzalowabe mu kosi.",
+    "accountPausedByCourse": "{course} yayimitsa akaunti yanu. Kuti mufunse za izi, lankhulani ndi oyang'anira maphunzirowa.",
+    "accountPausedByYourCourse": "Maphunziro anu ayimitsa akaunti yanu. Kuti mufunse za izi, lankhulani ndi oyang'anira maphunziro anu.",
+    "accountPausedByPangea": "Pangea yayimitsa akaunti yanu. Kuti mufunse za izi, lankhulani ndi thandizo la Pangea."
 }

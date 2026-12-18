@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-17 09:45:02.817447",
+    "@@last_modified": "2026-12-18 13:28:47.818531",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Gairm-ghuth",
     "moderationRefusedName": "Chan eil sìoltachan fèin-obrachail a' ceadachadh an ainm seo. Tagh ainm eile, mas e do thoil e. Ma tha thu a' smaoineachadh gur e mearachd a tha seo, innis don tidsear agad.",
     "moderationRefusedUsername": "Chan eil sìoltachan fèin-obrachail a' ceadachadh an ainm-cleachdaiche seo. Tagh ainm-cleachdaiche eile, mas e do thoil e. Ma tha thu a' smaoineachadh gur e mearachd a tha seo, innis don tidsear agad.",
-    "accountPausedByCourse": "Tha {course} air do chunntas a stad. Gus faighneachd mu dheidhinn, cuir teachdaireachd gu rianadairean a' chùrsa.",
-    "accountPausedByYourCourse": "Tha do chùrsa air do chunntas a stad. Gus faighneachd mu dheidhinn, cuir teachdaireachd gu rianadairean a' chùrsa agad.",
-    "accountPausedByPangea": "Tha Pangea air do chunntas a stad. Gus faighneachd mu dheidhinn, cuir teachdaireachd gu taic Pangea.",
     "accountPausedSendRetry": "Cha b' urrainn a chur. Feuch a-rithist ann an tiota.",
     "translationOffInMedium": "Tha eadar-theangachadh dheth ann an {level}.",
     "writingHelpOffInMedium": "Tha cuideachadh sgrìobhaidh dheth ann an {level}.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Cleachdadh gràmair",
     "vocabPractice": "Cleachdadh briathrachais",
     "courseInviteEmailHint": "Cleachd {email} gus am faigh do chùrsa thu.",
-    "courseInviteOtherEmailMessage": "Thèid thu fhathast a-steach don chùrsa."
+    "courseInviteOtherEmailMessage": "Thèid thu fhathast a-steach don chùrsa.",
+    "accountPausedByCourse": "Tha {course} air stad a chur air a’ chunntas agad. Gus faighneachd mu dheidhinn, cuir fios gu rianadairean a’ chùrsa.",
+    "accountPausedByYourCourse": "Tha an cùrsa agad air stad a chur air a’ chunntas agad. Gus faighneachd mu dheidhinn, cuir fios gu rianadairean a’ chùrsa agad.",
+    "accountPausedByPangea": "Tha Pangea air stad a chur air a’ chunntas agad. Gus faighneachd mu dheidhinn, cuir fios gu taic Pangea."
 }

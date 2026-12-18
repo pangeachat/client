@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-17 09:45:04.838540",
+    "@@last_modified": "2026-12-18 13:28:51.353559",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10197,9 +10197,6 @@
     "playLevelHardTileLine": "음성 통화",
     "moderationRefusedName": "자동 필터에서 이 이름을 허용하지 않습니다. 다른 이름을 선택해 주세요. 오류라고 생각하시면 선생님께 말씀해 주세요.",
     "moderationRefusedUsername": "자동 필터에서 이 사용자 이름을 허용하지 않습니다. 다른 사용자 이름을 선택해 주세요. 오류라고 생각하시면 선생님께 말씀해 주세요.",
-    "accountPausedByCourse": "{course}에서 회원님의 계정을 일시 중지했습니다. 문의하려면 과정 관리자에게 메시지를 보내세요.",
-    "accountPausedByYourCourse": "회원님의 과정에서 계정을 일시 중지했습니다. 문의하려면 과정 관리자에게 메시지를 보내세요.",
-    "accountPausedByPangea": "Pangea에서 회원님의 계정을 일시 중지했습니다. 문의하려면 Pangea 지원팀에 메시지를 보내세요.",
     "accountPausedSendRetry": "보낼 수 없습니다. 잠시 후 다시 시도하세요.",
     "translationOffInMedium": "{level}에서 번역이 꺼져 있습니다.",
     "writingHelpOffInMedium": "{level}에서 작문 도우미가 꺼져 있습니다.",
@@ -10215,5 +10212,8 @@
     "grammarPractice": "문법 연습",
     "vocabPractice": "어휘 연습",
     "courseInviteEmailHint": "코스에서 회원님을 찾을 수 있도록 {email}을(를) 사용하세요.",
-    "courseInviteOtherEmailMessage": "그래도 코스에 참여하게 됩니다."
+    "courseInviteOtherEmailMessage": "그래도 코스에 참여하게 됩니다.",
+    "accountPausedByCourse": "{course}에서 회원님 계정을 일시 중지했습니다. 자세한 내용은 코스 관리자에게 문의하세요.",
+    "accountPausedByYourCourse": "회원님의 코스에서 회원님 계정을 일시 중지했습니다. 자세한 내용은 코스 관리자에게 문의하세요.",
+    "accountPausedByPangea": "Pangea에서 회원님 계정을 일시 중지했습니다. 자세한 내용은 Pangea 지원팀에 문의하세요."
 }

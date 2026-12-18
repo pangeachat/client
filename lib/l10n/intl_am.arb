@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-17 09:45:00.250990",
+    "@@last_modified": "2026-12-18 13:28:44.596361",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "የድምጽ ጥሪ",
     "moderationRefusedName": "አውቶማቲክ ማጣሪያ ይህን ስም አይፈቅድም። እባክዎ ሌላ ስም ይምረጡ። ይህ ስህተት ነው ብለው ካሰቡ፣ ለመምህርዎ ይንገሩ።",
     "moderationRefusedUsername": "አውቶማቲክ ማጣሪያ ይህን የተጠቃሚ ስም አይፈቅድም። እባክዎ ሌላ የተጠቃሚ ስም ይምረጡ። ይህ ስህተት ነው ብለው ካሰቡ፣ ለመምህርዎ ይንገሩ።",
-    "accountPausedByCourse": "{course} መለያዎን አቁሟል። ስለዚህ ጉዳይ ለመጠየቅ፣ የኮርሱን አስተዳዳሪዎች ያነጋግሩ።",
-    "accountPausedByYourCourse": "ኮርስዎ መለያዎን አቁሟል። ስለዚህ ጉዳይ ለመጠየቅ፣ የኮርስዎን አስተዳዳሪዎች ያነጋግሩ።",
-    "accountPausedByPangea": "Pangea መለያዎን አቁሟል። ስለዚህ ጉዳይ ለመጠየቅ፣ የPangea ድጋፍ ሰጪዎችን ያነጋግሩ።",
     "accountPausedSendRetry": "መላክ አልተቻለም። ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።",
     "translationOffInMedium": "ትርጉም በ{level} ጠፍቷል።",
     "writingHelpOffInMedium": "የጽሑፍ እገዛ በ{level} ጠፍቷል።",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "ሰዋሰው ልምምድ",
     "vocabPractice": "የቃላት ልምምድ",
     "courseInviteEmailHint": "ኮርስዎ እርስዎን እንዲያገኝ {email} ይጠቀሙ።",
-    "courseInviteOtherEmailMessage": "አሁንም ኮርሱን ይቀላቀላሉ።"
+    "courseInviteOtherEmailMessage": "አሁንም ኮርሱን ይቀላቀላሉ።",
+    "accountPausedByCourse": "{course} የእርስዎን መለያ አግዷል። ስለዚህ ጉዳይ ለመጠየቅ፣ የኮርሱን አስተዳዳሪዎች ያግኙ።",
+    "accountPausedByYourCourse": "ኮርስዎ የእርስዎን መለያ አግዷል። ስለዚህ ጉዳይ ለመጠየቅ፣ የኮርስዎን አስተዳዳሪዎች ያግኙ።",
+    "accountPausedByPangea": "Pangea የእርስዎን መለያ አግዷል። ስለዚህ ጉዳይ ለመጠየቅ፣ የPangea ድጋፍ ሰጪን ያግኙ።"
 }

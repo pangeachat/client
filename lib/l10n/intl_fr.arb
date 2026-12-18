@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-17 09:45:01.867178",
+    "@@last_modified": "2026-12-18 13:28:46.802380",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10356,9 +10356,6 @@
     "playLevelHardTileLine": "Appel vocal",
     "moderationRefusedName": "Un filtre automatique n'autorise pas ce nom. Veuillez choisir un autre nom. Si vous pensez qu'il s'agit d'une erreur, veuillez en informer votre professeur.",
     "moderationRefusedUsername": "Un filtre automatique n'autorise pas ce nom d'utilisateur. Veuillez choisir un autre nom d'utilisateur. Si vous pensez qu'il s'agit d'une erreur, veuillez en informer votre professeur.",
-    "accountPausedByCourse": "{course} a mis votre compte en pause. Pour en savoir plus, contactez les administrateurs du cours.",
-    "accountPausedByYourCourse": "Votre cours a mis votre compte en pause. Pour en savoir plus, contactez les administrateurs de votre cours.",
-    "accountPausedByPangea": "Pangea a mis votre compte en pause. Pour en savoir plus, contactez l'assistance Pangea.",
     "accountPausedSendRetry": "Échec de l'envoi. Veuillez réessayer dans un instant.",
     "translationOffInMedium": "La traduction est désactivée en {level}.",
     "writingHelpOffInMedium": "L'aide à la rédaction est désactivée en {level}.",
@@ -10374,5 +10371,8 @@
     "grammarPractice": "Pratique de la grammaire",
     "vocabPractice": "Pratique du vocabulaire",
     "courseInviteEmailHint": "Utilisez {email} pour que votre cours vous trouve.",
-    "courseInviteOtherEmailMessage": "Vous rejoindrez quand même le cours."
+    "courseInviteOtherEmailMessage": "Vous rejoindrez quand même le cours.",
+    "accountPausedByCourse": "{course} a mis votre compte en pause. Pour en savoir plus, contactez les administrateurs du cours.",
+    "accountPausedByYourCourse": "Votre cours a mis votre compte en pause. Pour en savoir plus, contactez les administrateurs de votre cours.",
+    "accountPausedByPangea": "Pangea a mis votre compte en pause. Pour en savoir plus, contactez le support Pangea."
 }

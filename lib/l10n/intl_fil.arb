@@ -2043,7 +2043,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-17 09:45:02.031735",
+    "@@last_modified": "2026-12-18 13:28:46.940304",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10858,9 +10858,6 @@
     "playLevelHardTileLine": "Tawag sa boses",
     "moderationRefusedName": "Hindi pinapayagan ng awtomatikong filter ang pangalang ito. Mangyaring pumili ng ibang pangalan. Kung sa tingin mo ay mali ito, sabihin sa iyong guro.",
     "moderationRefusedUsername": "Hindi pinapayagan ng awtomatikong filter ang username na ito. Mangyaring pumili ng ibang username. Kung sa tingin mo ay mali ito, sabihin sa iyong guro.",
-    "accountPausedByCourse": "Sinuspinde ng {course} ang iyong account. Para magtanong tungkol dito, magpadala ng mensahe sa mga admin ng kurso.",
-    "accountPausedByYourCourse": "Sinuspinde ng iyong kurso ang iyong account. Para magtanong tungkol dito, magpadala ng mensahe sa mga admin ng iyong kurso.",
-    "accountPausedByPangea": "Sinuspinde ng Pangea ang iyong account. Para magtanong tungkol dito, magpadala ng mensahe sa suporta ng Pangea.",
     "accountPausedSendRetry": "Hindi maipadala. Subukang muli maya-maya.",
     "translationOffInMedium": "Naka-off ang pagsasalin sa {level}.",
     "writingHelpOffInMedium": "Naka-off ang tulong sa pagsusulat sa {level}.",
@@ -10876,5 +10873,8 @@
     "grammarPractice": "Pagsasanay sa grammar",
     "vocabPractice": "Pagsasanay sa bokabularyo",
     "courseInviteEmailHint": "Gamitin ang {email} para mahanap ka ng iyong kurso.",
-    "courseInviteOtherEmailMessage": "Makakasali ka pa rin sa kurso."
+    "courseInviteOtherEmailMessage": "Makakasali ka pa rin sa kurso.",
+    "accountPausedByCourse": "Sinuspinde ng {course} ang iyong account. Para magtanong tungkol dito, makipag-ugnayan sa mga admin ng kurso.",
+    "accountPausedByYourCourse": "Sinuspinde ng iyong kurso ang iyong account. Para magtanong tungkol dito, makipag-ugnayan sa mga admin ng iyong kurso.",
+    "accountPausedByPangea": "Sinuspinde ng Pangea ang iyong account. Para magtanong tungkol dito, makipag-ugnayan sa suporta ng Pangea."
 }

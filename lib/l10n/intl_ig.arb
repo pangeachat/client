@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-17 09:45:04.644120",
+    "@@last_modified": "2026-12-18 13:28:49.888402",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Oku olu",
     "moderationRefusedName": "Ihe nzacha akpaaka anaghị ekwe aha a. Biko họrọ aha ọzọ. Ọ bụrụ na i chere na nke a bụ mmejọ, gwa onye nkuzi gị.",
     "moderationRefusedUsername": "Ihe nzacha akpaaka anaghị ekwe aha njirimara a. Biko họrọ aha njirimara ọzọ. Ọ bụrụ na i chere na nke a bụ mmejọ, gwa onye nkuzi gị.",
-    "accountPausedByCourse": "{course} akwụsịla akaụntụ gị. Iji jụọ maka ya, ziga ndị nchịkwa ọmụmụ ihe ozi.",
-    "accountPausedByYourCourse": "Ọmụmụ ihe gị akwụsịla akaụntụ gị. Iji jụọ maka ya, ziga ndị nchịkwa ọmụmụ ihe gị ozi.",
-    "accountPausedByPangea": "Pangea akwụsịla akaụntụ gị. Iji jụọ maka ya, ziga nkwado Pangea ozi.",
     "accountPausedSendRetry": "Enweghị ike izipu. Gbalịa ọzọ n'oge na-adịghị anya.",
     "translationOffInMedium": "Ntụgharị asụsụ anaghị arụ ọrụ na {level}.",
     "writingHelpOffInMedium": "Enyemaka ide ihe anaghị arụ ọrụ na {level}.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Mmegharị ahịrịokwu",
     "vocabPractice": "Mmegharị okwu",
     "courseInviteEmailHint": "Jiri {email} ka nkuzi gị chọta gị.",
-    "courseInviteOtherEmailMessage": "Ị ka ga-esonye na nkuzi ahụ."
+    "courseInviteOtherEmailMessage": "Ị ka ga-esonye na nkuzi ahụ.",
+    "accountPausedByCourse": "{course} akwụsịla akaụntụ gị. Iji jụọ maka ya, kpọtụrụ ndị nchịkwa ọmụmụ ihe ahụ.",
+    "accountPausedByYourCourse": "Ọmụmụ ihe gị akwụsịla akaụntụ gị. Iji jụọ maka ya, kpọtụrụ ndị nchịkwa ọmụmụ ihe gị.",
+    "accountPausedByPangea": "Pangea akwụsịla akaụntụ gị. Iji jụọ maka ya, kpọtụrụ nkwado Pangea."
 }

@@ -2522,7 +2522,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-17 09:45:08.296772",
+    "@@last_modified": "2026-12-18 13:28:55.908127",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10915,9 +10915,6 @@
     "playLevelHardTileLine": "Chamada de voz",
     "moderationRefusedName": "Um filtro automático não permite este nome. Por favor, escolha outro nome. Se acha que isto é um erro, diga ao seu professor.",
     "moderationRefusedUsername": "Um filtro automático não permite este nome de utilizador. Por favor, escolha outro nome de utilizador. Se acha que isto é um erro, diga ao seu professor.",
-    "accountPausedByCourse": "A sua conta foi suspensa por {course}. Para mais informações, contacte os administradores do curso.",
-    "accountPausedByYourCourse": "A sua conta foi suspensa pelo seu curso. Para mais informações, contacte os administradores do seu curso.",
-    "accountPausedByPangea": "A sua conta foi suspensa pela Pangea. Para mais informações, contacte o suporte da Pangea.",
     "accountPausedSendRetry": "Não foi possível enviar. Tente novamente dentro de momentos.",
     "translationOffInMedium": "A tradução está desativada em {level}.",
     "writingHelpOffInMedium": "A ajuda de escrita está desativada em {level}.",
@@ -10933,5 +10930,8 @@
     "grammarPractice": "Prática de gramática",
     "vocabPractice": "Prática de vocabulário",
     "courseInviteEmailHint": "Use {email} para que o seu curso o encontre.",
-    "courseInviteOtherEmailMessage": "Continuará a participar no curso."
+    "courseInviteOtherEmailMessage": "Continuará a participar no curso.",
+    "accountPausedByCourse": "{course} suspendeu a sua conta. Para perguntar sobre isso, contacte os administradores do curso.",
+    "accountPausedByYourCourse": "O seu curso suspendeu a sua conta. Para perguntar sobre isso, contacte os administradores do seu curso.",
+    "accountPausedByPangea": "A Pangea suspendeu a sua conta. Para perguntar sobre isso, contacte o suporte da Pangea."
 }

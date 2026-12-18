@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-17 09:45:03.425609",
+    "@@last_modified": "2026-12-18 13:28:49.007786",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Apèl vwa",
     "moderationRefusedName": "Yon filtè otomatik pa pèmèt non sa a. Tanpri chwazi yon lòt non. Si ou panse sa a se yon erè, di pwofesè ou.",
     "moderationRefusedUsername": "Yon filtè otomatik pa pèmèt non itilizatè sa a. Tanpri chwazi yon lòt non itilizatè. Si ou panse sa a se yon erè, di pwofesè ou.",
-    "accountPausedByCourse": "{course} mete kont ou an poz. Pou mande enfòmasyon sou sa, voye yon mesaj bay administratè kou a.",
-    "accountPausedByYourCourse": "Kou ou a mete kont ou an poz. Pou mande enfòmasyon sou sa, voye yon mesaj bay administratè kou ou a.",
-    "accountPausedByPangea": "Pangea mete kont ou an poz. Pou mande enfòmasyon sou sa, voye yon mesaj bay sipò Pangea.",
     "accountPausedSendRetry": "Pa t' kapab voye. Eseye ankò nan yon ti moman.",
     "translationOffInMedium": "Tradiksyon an koupe nan {level}.",
     "writingHelpOffInMedium": "Èd pou ekri koupe nan {level}.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Pratik gramè",
     "vocabPractice": "Pratik vokabilè",
     "courseInviteEmailHint": "Itilize {email} pou kou a ka jwenn ou.",
-    "courseInviteOtherEmailMessage": "W ap toujou antre nan kou a."
+    "courseInviteOtherEmailMessage": "W ap toujou antre nan kou a.",
+    "accountPausedByCourse": "{course} te mete kont ou an poz. Pou mande enfòmasyon sou sa, kontakte administratè kou a.",
+    "accountPausedByYourCourse": "Kou ou a te mete kont ou an poz. Pou mande enfòmasyon sou sa, kontakte administratè kou ou a.",
+    "accountPausedByPangea": "Pangea te mete kont ou an poz. Pou mande enfòmasyon sou sa, kontakte sipò Pangea."
 }

@@ -6687,22 +6687,22 @@
     "@protectedRefusedMessages": {
         "description": "Shown when a Protected course's teacher has turned off direct messages between members of the course. The teacher who set it is named after it when the app knows them."
     },
-    "accountPausedByCourse": "{course} has paused your account. To ask about it, message the course's admins.",
+    "accountPausedByCourse": "{course} has paused your account. To ask about it, contact the course's admins.",
     "@accountPausedByCourse": {
-        "description": "One plain line shown to a student whose account a Protected course's admin suspended, in place of the message box and on any refused action. The course's admins are who to ask.",
+        "description": "One plain line shown to a student whose account a Protected course's admin suspended, in place of the message box and on any refused action. The course's admins are who to ask. Say 'contact', not 'message': a suspended student cannot start a new chat with an admin in the app, only write in a chat they already have.",
         "placeholders": {
             "course": {
                 "type": "String"
             }
         }
     },
-    "accountPausedByYourCourse": "Your course has paused your account. To ask about it, message your course's admins.",
+    "accountPausedByYourCourse": "Your course has paused your account. To ask about it, contact your course's admins.",
     "@accountPausedByYourCourse": {
         "description": "The same line as accountPausedByCourse when the app does not know the course's name yet."
     },
-    "accountPausedByPangea": "Pangea has paused your account. To ask about it, message Pangea support.",
+    "accountPausedByPangea": "Pangea has paused your account. To ask about it, contact Pangea support.",
     "@accountPausedByPangea": {
-        "description": "One plain line shown to a student whose account Pangea's team suspended, in place of the message box and on any refused action."
+        "description": "One plain line shown to a student whose account Pangea's team suspended, in place of the message box and on any refused action. Say 'contact', not 'message': a suspended student cannot start a new chat with Pangea support in the app, only write in a chat they already have."
     },
     "accountPausedSendRetry": "Could not send. Try again in a moment.",
     "@accountPausedSendRetry": {

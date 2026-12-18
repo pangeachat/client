@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-17 09:45:03.149489",
+    "@@last_modified": "2026-12-18 13:28:48.467278",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Kāhea leo",
     "moderationRefusedName": "ʻAʻole ʻae ʻia kēia inoa e ka kānana ʻakomi. E koho i kekahi inoa ʻē aʻe. Inā manaʻo ʻoe he hewa kēia, e haʻi aku i kou kumu.",
     "moderationRefusedUsername": "ʻAʻole ʻae ʻia kēia inoa mea hoʻohana e ka kānana ʻakomi. E koho i kekahi inoa mea hoʻohana ʻē aʻe. Inā manaʻo ʻoe he hewa kēia, e haʻi aku i kou kumu.",
-    "accountPausedByCourse": "Ua hoʻomaha ʻo {course} i kāu moʻokāki. No ka nīnau e pili ana, e hoʻouna i ka leka i nā luna o ka papa.",
-    "accountPausedByYourCourse": "Ua hoʻomaha kāu papa i kāu moʻokāki. No ka nīnau e pili ana, e hoʻouna i ka leka i nā luna o kāu papa.",
-    "accountPausedByPangea": "Ua hoʻomaha ʻo Pangea i kāu moʻokāki. No ka nīnau e pili ana, e hoʻouna i ka leka i ke kākoʻo Pangea.",
     "accountPausedSendRetry": "ʻAʻole hiki ke hoʻouna. E hoʻāʻo hou ma hope koke iho.",
     "translationOffInMedium": "Ua pio ka unuhi ʻōlelo ma {level}.",
     "writingHelpOffInMedium": "Ua pio ke kōkua kākau ma {level}.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Hoʻomaʻamaʻa grammar",
     "vocabPractice": "Hoʻomaʻamaʻa huaʻōlelo",
     "courseInviteEmailHint": "E hoʻohana iā {email} i loaʻa ai ʻoe i kāu papa.",
-    "courseInviteOtherEmailMessage": "E komo nō ʻoe i ka papa."
+    "courseInviteOtherEmailMessage": "E komo nō ʻoe i ka papa.",
+    "accountPausedByCourse": "Ua hoʻomaha ʻo {course} i kāu moʻokāki. No ka nīnau e pili ana i ia mea, e hoʻokaʻaʻike aku i nā luna hoʻomalu o ke kumu aʻo.",
+    "accountPausedByYourCourse": "Ua hoʻomaha kāu papa i kāu moʻokāki. No ka nīnau e pili ana i ia mea, e hoʻokaʻaʻike aku i nā luna hoʻomalu o kāu papa.",
+    "accountPausedByPangea": "Ua hoʻomaha ʻo Pangea i kāu moʻokāki. No ka nīnau e pili ana i ia mea, e hoʻokaʻaʻike aku i ke kākoʻo Pangea."
 }

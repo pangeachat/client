@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-17 09:45:09.488830",
+    "@@last_modified": "2026-12-18 13:28:57.268756",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Valaʻau leo",
     "moderationRefusedName": "E lē faʻatagaina e le faamama otometi lenei igoa. Faʻamolemole filifili se isi igoa. Afai e te manatu o se mea sese lenei, taʻu i lau faiaʻoga.",
     "moderationRefusedUsername": "E lē faʻatagaina e le faamama otometi lenei igoa faʻaigoa. Faʻamolemole filifili se isi igoa faʻaigoa. Afai e te manatu o se mea sese lenei, taʻu i lau faiaʻoga.",
-    "accountPausedByCourse": "Ua taofia e le {course} lau teugatupe. Ina ia fesili i ai, feʻau i pule o le kosi.",
-    "accountPausedByYourCourse": "Ua taofia e lau kosi lau teugatupe. Ina ia fesili i ai, feʻau i pule o lau kosi.",
-    "accountPausedByPangea": "Ua taofia e Pangea lau teugatupe. Ina ia fesili i ai, feʻau i le lagolago a Pangea.",
     "accountPausedSendRetry": "E leʻi mafai ona lafo. Toe taumafai i se taimi lata mai.",
     "translationOffInMedium": "Ua tape le fa'aliliuga i le {level}.",
     "writingHelpOffInMedium": "Ua tape le fesoasoani tusitusi i le {level}.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Faʻataʻitaʻiga o le kalama",
     "vocabPractice": "Faʻataʻitaʻiga o upu",
     "courseInviteEmailHint": "Fa'aaoga le {email} ina ia maua oe e lau kosi.",
-    "courseInviteOtherEmailMessage": "O le a e auai lava i le kosi."
+    "courseInviteOtherEmailMessage": "O le a e auai lava i le kosi.",
+    "accountPausedByCourse": "Ua taofia e le {course} lau teugatupe. Mo ni fesili, fa'afeso'ota'i le pulega o le kosi.",
+    "accountPausedByYourCourse": "Ua taofia e lau kosi lau teugatupe. Mo ni fesili, fa'afeso'ota'i le pulega o lau kosi.",
+    "accountPausedByPangea": "Ua taofia e Pangea lau teugatupe. Mo ni fesili, fa'afeso'ota'i le lagolago a Pangea."
 }

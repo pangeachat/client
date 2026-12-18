@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-17 09:45:08.361001",
+    "@@last_modified": "2026-12-18 13:28:55.424038",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "ਵੌਇਸ ਕਾਲ",
     "moderationRefusedName": "ਇੱਕ ਆਟੋਮੈਟਿਕ ਫਿਲਟਰ ਇਸ ਨਾਮ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੰਦਾ। ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ ਨਾਮ ਚੁਣੋ। ਜੇਕਰ ਤੁਹਾਨੂੰ ਲੱਗਦਾ ਹੈ ਕਿ ਇਹ ਕੋਈ ਗਲਤੀ ਹੈ, ਤਾਂ ਆਪਣੇ ਅਧਿਆਪਕ ਨੂੰ ਦੱਸੋ।",
     "moderationRefusedUsername": "ਇੱਕ ਆਟੋਮੈਟਿਕ ਫਿਲਟਰ ਇਸ ਯੂਜ਼ਰਨੇਮ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੰਦਾ। ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ ਯੂਜ਼ਰਨੇਮ ਚੁਣੋ। ਜੇਕਰ ਤੁਹਾਨੂੰ ਲੱਗਦਾ ਹੈ ਕਿ ਇਹ ਕੋਈ ਗਲਤੀ ਹੈ, ਤਾਂ ਆਪਣੇ ਅਧਿਆਪਕ ਨੂੰ ਦੱਸੋ।",
-    "accountPausedByCourse": "{course} ਨੇ ਤੁਹਾਡਾ ਖਾਤਾ ਰੋਕ ਦਿੱਤਾ ਹੈ। ਇਸ ਬਾਰੇ ਪੁੱਛਣ ਲਈ, ਕੋਰਸ ਦੇ ਪ੍ਰਬੰਧਕਾਂ ਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ।",
-    "accountPausedByYourCourse": "ਤੁਹਾਡੇ ਕੋਰਸ ਨੇ ਤੁਹਾਡਾ ਖਾਤਾ ਰੋਕ ਦਿੱਤਾ ਹੈ। ਇਸ ਬਾਰੇ ਪੁੱਛਣ ਲਈ, ਆਪਣੇ ਕੋਰਸ ਦੇ ਪ੍ਰਬੰਧਕਾਂ ਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ।",
-    "accountPausedByPangea": "Pangea ਨੇ ਤੁਹਾਡਾ ਖਾਤਾ ਰੋਕ ਦਿੱਤਾ ਹੈ। ਇਸ ਬਾਰੇ ਪੁੱਛਣ ਲਈ, Pangea ਸਹਾਇਤਾ ਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ।",
     "accountPausedSendRetry": "ਭੇਜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਕੁਝ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "translationOffInMedium": "{level} ਵਿੱਚ ਅਨੁਵਾਦ ਬੰਦ ਹੈ।",
     "writingHelpOffInMedium": "{level} ਵਿੱਚ ਲਿਖਣ ਦੀ ਸਹਾਇਤਾ ਬੰਦ ਹੈ।",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "ਵਿਆਕਰਨ ਅਭਿਆਸ",
     "vocabPractice": "ਸ਼ਬਦਾਵਲੀ ਅਭਿਆਸ",
     "courseInviteEmailHint": "ਆਪਣੇ ਕੋਰਸ ਨੂੰ ਲੱਭਣ ਲਈ {email} ਦੀ ਵਰਤੋਂ ਕਰੋ।",
-    "courseInviteOtherEmailMessage": "ਤੁਸੀਂ ਫਿਰ ਵੀ ਕੋਰਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋਗੇ।"
+    "courseInviteOtherEmailMessage": "ਤੁਸੀਂ ਫਿਰ ਵੀ ਕੋਰਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋਗੇ।",
+    "accountPausedByCourse": "{course} ਨੇ ਤੁਹਾਡਾ ਖਾਤਾ ਰੋਕ ਦਿੱਤਾ ਹੈ। ਇਸ ਬਾਰੇ ਪੁੱਛਣ ਲਈ, ਕੋਰਸ ਦੇ ਪ੍ਰਬੰਧਕਾਂ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।",
+    "accountPausedByYourCourse": "ਤੁਹਾਡੇ ਕੋਰਸ ਨੇ ਤੁਹਾਡਾ ਖਾਤਾ ਰੋਕ ਦਿੱਤਾ ਹੈ। ਇਸ ਬਾਰੇ ਪੁੱਛਣ ਲਈ, ਆਪਣੇ ਕੋਰਸ ਦੇ ਪ੍ਰਬੰਧਕਾਂ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।",
+    "accountPausedByPangea": "Pangea ਨੇ ਤੁਹਾਡਾ ਖਾਤਾ ਰੋਕ ਦਿੱਤਾ ਹੈ। ਇਸ ਬਾਰੇ ਪੁੱਛਣ ਲਈ, Pangea ਸਹਾਇਤਾ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।"
 }

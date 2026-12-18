@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-17 09:45:11.811208",
+    "@@last_modified": "2026-12-18 13:29:00.850063",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10110,9 +10110,6 @@
     "playLevelHardTileLine": "語音通話",
     "moderationRefusedName": "自動篩選器不允許使用此名稱。請選擇其他名稱。如果您認為這是錯誤，請告知您的老師。",
     "moderationRefusedUsername": "自動篩選器不允許使用此使用者名稱。請選擇其他使用者名稱。如果您認為這是錯誤，請告知您的老師。",
-    "accountPausedByCourse": "{course} 已暫停您的帳戶。如需詢問，請傳訊息給該課程的管理員。",
-    "accountPausedByYourCourse": "您的課程已暫停您的帳戶。如需詢問，請傳訊息給您課程的管理員。",
-    "accountPausedByPangea": "Pangea 已暫停您的帳戶。如需詢問，請傳訊息給 Pangea 支援。",
     "accountPausedSendRetry": "無法傳送。請稍後再試一次。",
     "translationOffInMedium": "在 {level} 中關閉翻譯。",
     "writingHelpOffInMedium": "在 {level} 中關閉寫作輔助。",
@@ -10128,5 +10125,8 @@
     "grammarPractice": "文法練習",
     "vocabPractice": "詞彙練習",
     "courseInviteEmailHint": "使用 {email} 讓您的課程找到您。",
-    "courseInviteOtherEmailMessage": "您仍然會加入課程。"
+    "courseInviteOtherEmailMessage": "您仍然會加入課程。",
+    "accountPausedByCourse": "{course} 已暫停您的帳戶。如需查詢，請聯絡該課程的管理員。",
+    "accountPausedByYourCourse": "您的課程已暫停您的帳戶。如需查詢，請聯絡您課程的管理員。",
+    "accountPausedByPangea": "Pangea 已暫停您的帳戶。如需查詢，請聯絡 Pangea 支援。"
 }

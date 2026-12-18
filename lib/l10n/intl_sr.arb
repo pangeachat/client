@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-17 09:45:09.472896",
+    "@@last_modified": "2026-12-18 13:28:57.982474",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10947,9 +10947,6 @@
     "playLevelHardTileLine": "Glasovni poziv",
     "moderationRefusedName": "Automatski filter ne dozvoljava ovo ime. Molimo izaberite drugo ime. Ako mislite da je ovo greška, recite svom nastavniku.",
     "moderationRefusedUsername": "Automatski filter ne dozvoljava ovo korisničko ime. Molimo izaberite drugo korisničko ime. Ako mislite da je ovo greška, recite svom nastavniku.",
-    "accountPausedByCourse": "{course} je pauzirao vaš nalog. Da biste se raspitali o tome, pošaljite poruku administratorima kursa.",
-    "accountPausedByYourCourse": "Vaš kurs je pauzirao vaš nalog. Da biste se raspitali o tome, pošaljite poruku administratorima kursa.",
-    "accountPausedByPangea": "Pangea je pauzirala vaš nalog. Da biste se raspitali o tome, pošaljite poruku Pangea podršci.",
     "accountPausedSendRetry": "Slanje neuspešno. Pokušajte ponovo za trenutak.",
     "translationOffInMedium": "Prevod je isključen u {level}.",
     "writingHelpOffInMedium": "Pomoć pri pisanju je isključena u {level}.",
@@ -10965,5 +10962,8 @@
     "grammarPractice": "Vežbanje gramatike",
     "vocabPractice": "Vežbanje rečnika",
     "courseInviteEmailHint": "Koristite {email} kako bi vas kurs pronašao.",
-    "courseInviteOtherEmailMessage": "I dalje ćete se pridružiti kursu."
+    "courseInviteOtherEmailMessage": "I dalje ćete se pridružiti kursu.",
+    "accountPausedByCourse": "{course} je pauzirao vaš nalog. Da biste se raspitali o tome, kontaktirajte administratore kursa.",
+    "accountPausedByYourCourse": "Vaš kurs je pauzirao vaš nalog. Da biste se raspitali o tome, kontaktirajte administratore vašeg kursa.",
+    "accountPausedByPangea": "Pangea je pauzirala vaš nalog. Da biste se raspitali o tome, kontaktirajte Pangea podršku."
 }

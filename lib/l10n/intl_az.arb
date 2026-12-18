@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-17 09:44:59.964552",
+    "@@last_modified": "2026-12-18 13:28:43.848433",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Səsli zəng",
     "moderationRefusedName": "Avtomatik filtr bu ada icazə vermir. Zəhmət olmasa başqa ad seçin. Bunun səhv olduğunu düşünürsünüzsə, müəlliminizə bildirin.",
     "moderationRefusedUsername": "Avtomatik filtr bu istifadəçi adına icazə vermir. Zəhmət olmasa başqa istifadəçi adı seçin. Bunun səhv olduğunu düşünürsünüzsə, müəlliminizə bildirin.",
-    "accountPausedByCourse": "{course} hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün kursun adminlərinə mesaj göndərin.",
-    "accountPausedByYourCourse": "Kursunuz hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün kursunuzun adminlərinə mesaj göndərin.",
-    "accountPausedByPangea": "Pangea hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün Pangea dəstək xidmətinə mesaj göndərin.",
     "accountPausedSendRetry": "Göndərilmədi. Bir azdan yenidən cəhd edin.",
     "translationOffInMedium": "Tərcümə {level} səviyyəsində deaktivdir.",
     "writingHelpOffInMedium": "Yazı yardımı {level} səviyyəsində deaktivdir.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Qrammatika təcrübəsi",
     "vocabPractice": "Lüğət təcrübəsi",
     "courseInviteEmailHint": "Kursunuz sizi tapsın deyə {email} istifadə edin.",
-    "courseInviteOtherEmailMessage": "Yenə də kursa qoşulacaqsınız."
+    "courseInviteOtherEmailMessage": "Yenə də kursa qoşulacaqsınız.",
+    "accountPausedByCourse": "{course} hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün kursun adminləri ilə əlaqə saxlayın.",
+    "accountPausedByYourCourse": "Kursunuz hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün kursunuzun adminləri ilə əlaqə saxlayın.",
+    "accountPausedByPangea": "Pangea hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün Pangea dəstəyi ilə əlaqə saxlayın."
 }

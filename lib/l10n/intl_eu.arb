@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-17 09:45:01.905169",
+    "@@last_modified": "2026-12-18 13:28:46.824582",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10004,9 +10004,6 @@
     "playLevelHardTileLine": "Ahots-deia",
     "moderationRefusedName": "Izen hau ez du iragazki automatiko batek onartzen. Mesedez, aukeratu beste izen bat. Akats bat dela uste baduzu, esan irakasleari.",
     "moderationRefusedUsername": "Erabiltzaile-izen hau ez du iragazki automatiko batek onartzen. Mesedez, aukeratu beste erabiltzaile-izen bat. Akats bat dela uste baduzu, esan irakasleari.",
-    "accountPausedByCourse": "{course} ikastaroak zure kontua pausatu du. Horri buruz galdetzeko, bidali mezu bat ikastaroaren administratzaileei.",
-    "accountPausedByYourCourse": "Zure ikastaroak zure kontua pausatu du. Horri buruz galdetzeko, bidali mezu bat zure ikastaroaren administratzaileei.",
-    "accountPausedByPangea": "Pangeak zure kontua pausatu du. Horri buruz galdetzeko, bidali mezu bat Pangea-ko laguntza-taldeari.",
     "accountPausedSendRetry": "Ezin izan da bidali. Saiatu berriro pixka batean.",
     "translationOffInMedium": "Itzulpena desaktibatuta dago {level} mailan.",
     "writingHelpOffInMedium": "Idazketa-laguntza desaktibatuta dago {level} mailan.",
@@ -10022,5 +10019,8 @@
     "grammarPractice": "Gramatika-praktika",
     "vocabPractice": "Hiztegi-praktika",
     "courseInviteEmailHint": "Erabili {email} zure ikastaroak aurki zaitzan.",
-    "courseInviteOtherEmailMessage": "Dena den, ikastaroan sartuko zara."
+    "courseInviteOtherEmailMessage": "Dena den, ikastaroan sartuko zara.",
+    "accountPausedByCourse": "{course} ikastaroak zure kontua pausatu du. Horri buruz galdetzeko, jarri harremanetan ikastaroaren administratzaileekin.",
+    "accountPausedByYourCourse": "Zure ikastaroak zure kontua pausatu du. Horri buruz galdetzeko, jarri harremanetan zure ikastaroaren administratzaileekin.",
+    "accountPausedByPangea": "Pangeak zure kontua pausatu du. Horri buruz galdetzeko, jarri harremanetan Pangea-ko laguntza-taldearekin."
 }
