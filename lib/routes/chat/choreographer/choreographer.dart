@@ -16,6 +16,8 @@ import 'package:fluffychat/routes/chat/choreographer/choreo_constants.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreographer_state_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_controller.dart';
+import 'package:fluffychat/routes/chat/choreographer/igc/igc_request_model.dart';
+import 'package:fluffychat/routes/chat/choreographer/igc/igc_response_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_state_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_status_enum.dart';
@@ -63,8 +65,14 @@ class Choreographer extends ChangeNotifier {
   StreamSubscription? _updatedMatchSub;
   StreamSubscription? _suggestionSub;
 
-  Choreographer({required this.inputFocus, required this.room}) {
-    _initialize();
+  /// [igcFetch] stands in for the network in tests; the app leaves it unset.
+  Choreographer({
+    required this.inputFocus,
+    required this.room,
+    @visibleForTesting
+    Future<Result<IGCResponseModel>> Function(IGCRequestModel)? igcFetch,
+  }) {
+    _initialize(igcFetch);
   }
 
   ValueNotifier<bool> get isFetching => _isFetching;
@@ -82,7 +90,9 @@ class Choreographer extends ChangeNotifier {
     return secondsSinceError <= backoffSeconds;
   }
 
-  void _initialize() {
+  void _initialize(
+    Future<Result<IGCResponseModel>> Function(IGCRequestModel)? igcFetch,
+  ) {
     textController = PangeaTextController(choreographer: this);
     textController.addListener(_onChange);
 
@@ -99,6 +109,7 @@ class Choreographer extends ChangeNotifier {
         _igcErrorBackoff = ChoreoConstants.defaultErrorBackoffSeconds;
       },
       composerText: () => textController.text,
+      fetch: igcFetch,
     );
 
     orchestratorController = OrchestratorController(room: room);
@@ -287,6 +298,29 @@ class Choreographer extends ChangeNotifier {
 
     errorService.clear();
     await _runWritingAssistance();
+  }
+
+  /// A tap on the check button after a check has finished (#8193).
+  ///
+  /// If the learner accepted any of its corrections, the text is no longer
+  /// the text that check was made for, so check the text as it is now: a
+  /// fresh check with no feedback that keeps the accepted corrections and the
+  /// choreo record's steps. The feedback re-run would take those corrections
+  /// back first ([rerunWithFeedback]), and the learner would have to accept
+  /// every one of them again.
+  ///
+  /// If they accepted none, the tap says the check missed something, so send
+  /// that as feedback and the server asks a stronger model.
+  Future<void> recheckWritingAssistance() async {
+    if (!igcController.hasAcceptedMatches) {
+      return rerunWithFeedback(ChoreoConstants.incorrectCompleteIgcFeedback);
+    }
+
+    // requestWritingAssistance runs only from notFetched. Clearing the
+    // finished check's matches and text gets there and leaves the composer
+    // and the choreo record as they are.
+    igcController.clear();
+    await requestWritingAssistance(manual: true);
   }
 
   /// Re-runs IGC with user feedback and updates the UI.
