@@ -287,6 +287,7 @@ class PangeaChatInputRow extends StatelessWidget {
                         key: controller.igcButtonLink.key,
                         onPressed: controller.onManualWritingAssistance,
                         choreographer: controller.choreographer,
+                        hintOpen: controller.goalHintOpen,
                         initialState: state,
                         initialForegroundColor: state.stateColor(context),
                       ),

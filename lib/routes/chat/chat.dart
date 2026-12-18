@@ -897,16 +897,18 @@ class ChatController extends State<ChatPageWithRoom>
     activeGoalNotifier.value = room.currentGoal;
   }
 
-  /// What the goals paid bursts on the learner's own message that earned
-  /// them, rather than under the diamond (#9929). With no such message in
-  /// view (a goal awarded at the summary or during a call, or judged on
-  /// someone else's message) there is no burst: the diamond and the session
-  /// XP still show it.
   /// Prototype (#10084): an earned goal is celebrated where it is shown. Its
   /// diamond fills and pulses and its XP bursts outward from it. Off, the
   /// diamond flies up from the message box and the XP bursts on the message
   /// that earned it, as before.
   static const bool _celebrateGoalAtDiamond = true;
+
+  /// Bursts what the goals paid: outward from the header's diamonds, or,
+  /// with [_celebrateGoalAtDiamond] off, on the learner's own message that
+  /// earned them (#9929). There, with no such message in view (a goal
+  /// awarded at the summary or during a call, or judged on someone else's
+  /// message) there is no burst: the diamond and the session XP still show
+  /// it.
 
   void _burstGoalXp(Set<ActivityRoleGoal> goals) {
     if (_celebrateGoalAtDiamond) {

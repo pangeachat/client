@@ -104,7 +104,13 @@ class ChatInputBar extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               ReplyDisplay(controller),
-                              GoalHintBar(controller),
+                              GoalHintBar(
+                                open: controller.goalHintOpen,
+                                hint: controller
+                                    .choreographer
+                                    .orchestratorController
+                                    .hint,
+                              ),
                               PangeaChatInputRow(
                                 controller: controller,
                                 recordingViewModel: recordingViewModel,

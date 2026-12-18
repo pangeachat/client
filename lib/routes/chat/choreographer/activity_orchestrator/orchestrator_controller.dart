@@ -10,6 +10,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/active_suggestion_model.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_awarded_goals.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_output.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_role_suggestions.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
@@ -47,9 +48,13 @@ class OrchestratorController {
 
   void _readHint() {
     final goal = room.hasCompletedRole ? null : room.currentGoal;
-    final progress = goal == null ? null : room.ownGoalProgress(goal);
-    hint.value = progress == null || progress.total <= 1 ? '' : progress.hint;
+    hint.value = hintOf(goal == null ? null : room.ownGoalProgress(goal));
   }
+
+  /// The hint a goal's stored progress carries: none for a goal with no
+  /// progress stored, or a quick one, which has no bar.
+  static String hintOf(GoalProgress? progress) =>
+      progress == null || progress.total <= 1 ? '' : progress.hint;
 
   ActiveSuggestionModel? get activeSuggestion => _activeSuggestion;
 

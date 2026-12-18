@@ -63,7 +63,8 @@ void main() {
       expect(first?.total, 3);
       expect(first?.fraction, closeTo(1 / 3, 0.0001));
       expect(first?.hint, 'Say why.');
-      expect(goals.progressForRole('guest', 'g2')?.fraction, 1.0);
+      // Over-full, but unearned: only an award fills a diamond.
+      expect(goals.progressForRole('guest', 'g2')?.fraction, 0.9);
       expect(goals.progressForRole('guest', 'g2')?.hint, '');
       expect(goals.progressForRole('guest', 'g3'), isNull);
       expect(goals.progressForRole('host', 'g1'), isNull);
