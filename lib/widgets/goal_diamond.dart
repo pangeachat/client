@@ -40,12 +40,17 @@ class GoalDiamond extends StatelessWidget {
   /// The edge of an earned diamond; null uses the theme's mark gold.
   final Color? color;
 
+  /// Drawn as a progress surface (#10084): no outline, a neutral grey for
+  /// the whole diamond, and the bright gold filling it.
+  final bool asProgress;
+
   const GoalDiamond({
     required this.earned,
     required this.size,
     this.fill,
     this.level,
     this.color,
+    this.asProgress = false,
     super.key,
   });
 
@@ -61,6 +66,16 @@ class GoalDiamond extends StatelessWidget {
   Color? fillIn(ThemeData theme) =>
       (level ?? share) > 0 ? theme.pangea.goldFixedDim : null;
 
+  /// The unfilled colour of a progress diamond: a neutral grey between the
+  /// scheme's outline tones, so gold only ever means earned (#10084). It
+  /// clears 3:1 against both the surface and the bright gold in each theme.
+  static Color trackIn(ThemeData theme) {
+    final scheme = theme.colorScheme;
+    return theme.brightness == Brightness.light
+        ? Color.lerp(scheme.outline, scheme.onSurfaceVariant, 0.47)!
+        : Color.lerp(scheme.outlineVariant, scheme.outline, 0.45)!;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -69,6 +84,7 @@ class GoalDiamond extends StatelessWidget {
       painter: _DiamondPainter(
         edge: edgeIn(theme),
         fill: fillIn(theme),
+        track: asProgress ? trackIn(theme) : null,
         level: level ?? levelFor(share),
       ),
     );
@@ -79,6 +95,9 @@ class _DiamondPainter extends CustomPainter {
   final Color edge;
   final Color? fill;
 
+  /// The whole diamond's colour under the fill; with it, no edge is drawn.
+  final Color? track;
+
   /// How far up the gold reaches, 0 to 1.
   final double level;
 
@@ -86,6 +105,7 @@ class _DiamondPainter extends CustomPainter {
     required this.edge,
     required this.fill,
     required this.level,
+    this.track,
   });
 
   @override
@@ -100,7 +120,30 @@ class _DiamondPainter extends CustomPainter {
       ..lineTo(size.width / 2, size.height - stroke / 2)
       ..lineTo(inset, size.height / 2)
       ..close();
+    final track = this.track;
     final fill = this.fill;
+    if (track != null) {
+      // A progress surface has no edge, so each colour is stroked with a
+      // round join as well as filled: the corners keep the soft silhouette
+      // the outlined diamond has.
+      _soft(canvas, path, track, stroke);
+      if (fill != null && level > 0) {
+        canvas.save();
+        if (level < 1) {
+          canvas.clipRect(
+            Rect.fromLTRB(
+              0,
+              size.height * (1 - level),
+              size.width,
+              size.height,
+            ),
+          );
+        }
+        _soft(canvas, path, fill, stroke);
+        canvas.restore();
+      }
+      return;
+    }
     if (fill != null && level >= 1) {
       canvas.drawPath(path, Paint()..color = fill);
     } else if (fill != null && level > 0) {
@@ -124,7 +167,22 @@ class _DiamondPainter extends CustomPainter {
     );
   }
 
+  void _soft(Canvas canvas, Path path, Color color, double stroke) {
+    canvas.drawPath(path, Paint()..color = color);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = stroke
+        ..strokeJoin = StrokeJoin.round
+        ..color = color,
+    );
+  }
+
   @override
   bool shouldRepaint(covariant _DiamondPainter old) =>
-      old.edge != edge || old.fill != fill || old.level != level;
+      old.edge != edge ||
+      old.fill != fill ||
+      old.track != track ||
+      old.level != level;
 }

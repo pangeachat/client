@@ -5226,6 +5226,15 @@
     "@activityQuestions": {
         "description": "Label of the list of questions in a discussion chat, where a roleplay says Goals."
     },
+    "goalXpAmount": "+{xp} XP",
+    "@goalXpAmount": {
+        "placeholders": {
+            "xp": {
+                "type": "int",
+                "format": "decimalPattern"
+            }
+        }
+    },
     "goalXpEach": "+{xp} XP each",
     "@goalXpEach": {
         "placeholders": {
