@@ -5,6 +5,7 @@ import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart' hide Result;
 
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/routes/chat/choreographer/assistance_state_enum.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_constants.dart';
@@ -13,6 +14,7 @@ import 'package:fluffychat/routes/chat/choreographer/choreographer_state_extensi
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_request_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_response_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_status_enum.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'activity_play_level/ready_pangea_controller.dart';
 import 'get_test_client.dart';
@@ -41,7 +43,9 @@ void main() {
   });
 
   setUp(() async {
-    client = await getTestClient();
+    client = await getTestClient(
+      importantStateEvents: {PangeaEventTypes.activityPlan},
+    );
     MatrixState.pangeaController = ReadyPangeaController(client);
   });
   tearDown(() => client.dispose());
@@ -152,6 +156,48 @@ void main() {
       expect(sent.last.fullText, typed);
       expect(sent.last.feedback.single.feedback, 'This correction is wrong');
       expect(c.textController.text, typed);
+    });
+  });
+
+  testWidgets('a second tap that may not check keeps the finished check', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      final (:c, :sent) = await choreographer();
+      await checkAndAccept(c);
+
+      // The session turns writing help off between the two taps.
+      await client.handleSync(
+        SyncUpdate(
+          nextBatch: 'recheck-medium',
+          rooms: RoomsUpdate(
+            join: {
+              c.room.id: JoinedRoomUpdate(
+                state: [
+                  MatrixEvent(
+                    type: PangeaEventTypes.activityPlan,
+                    content: {
+                      'activity_id': 'act-1',
+                      'play_level': PlayLevel.medium.value,
+                    },
+                    stateKey: '',
+                    senderId: client.userID!,
+                    eventId: '\$plan-medium',
+                    originServerTs: DateTime.now(),
+                  ),
+                ],
+              ),
+            },
+          ),
+        ),
+      );
+
+      await c.recheckWritingAssistance();
+
+      expect(sent, hasLength(1));
+      expect(c.igcController.currentText, corrected);
+      expect(c.igcController.hasAcceptedMatches, isTrue);
+      expect(c.assistanceState, AssistanceStateEnum.igcComplete);
     });
   });
 }

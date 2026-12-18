@@ -252,40 +252,7 @@ class Choreographer extends ChangeNotifier {
 
   Future<void> requestWritingAssistance({bool manual = false}) async {
     if (assistanceState != AssistanceStateEnum.notFetched) return;
-
-    // The one place a check is requested — by the typing pause, the ring and
-    // the send — so a session played without help runs none. Callers that
-    // were sending go on to send.
-    if (!room.playLevel.writingAssistanceOn) {
-      Logs().d("Writing assistance is off in a ${room.playLevel.name} session");
-      return;
-    }
-
-    final SubscriptionPaywallStatus canSendStatus =
-        MatrixState.pangeaController.subscriptionController.paywallStatus;
-
-    if (canSendStatus != SubscriptionPaywallStatus.subscribed) {
-      Logs().w("User is not subscribed to a plan that allows IGC");
-      return;
-    }
-
-    if (MatrixState.pangeaController.userController.userL2 == null ||
-        MatrixState.pangeaController.userController.userL1 == null) {
-      Logs().w("User does not have both L1 and L2 languages set");
-      return;
-    }
-
-    if (!manual) {
-      if (!ToolSetting.autoIGC.enabled) {
-        Logs().w("Auto IGC is disabled");
-        return;
-      }
-
-      if (_backoffRequest(_lastIgcError, _igcErrorBackoff)) {
-        Logs().w("Backing off IGC request due to recent error");
-        return;
-      }
-    }
+    if (!_mayCheck(manual: manual)) return;
 
     _resetDebounceTimer();
 
@@ -298,6 +265,44 @@ class Choreographer extends ChangeNotifier {
 
     errorService.clear();
     await _runWritingAssistance();
+  }
+
+  /// Whether a check may be sent: requestWritingAssistance is the one place a
+  /// check is requested — by the typing pause, the ring and the send — so a
+  /// session played without help runs none. Callers that were sending go on
+  /// to send.
+  bool _mayCheck({required bool manual}) {
+    if (!room.playLevel.writingAssistanceOn) {
+      Logs().d("Writing assistance is off in a ${room.playLevel.name} session");
+      return false;
+    }
+
+    final SubscriptionPaywallStatus canSendStatus =
+        MatrixState.pangeaController.subscriptionController.paywallStatus;
+
+    if (canSendStatus != SubscriptionPaywallStatus.subscribed) {
+      Logs().w("User is not subscribed to a plan that allows IGC");
+      return false;
+    }
+
+    if (MatrixState.pangeaController.userController.userL2 == null ||
+        MatrixState.pangeaController.userController.userL1 == null) {
+      Logs().w("User does not have both L1 and L2 languages set");
+      return false;
+    }
+
+    if (!manual) {
+      if (!ToolSetting.autoIGC.enabled) {
+        Logs().w("Auto IGC is disabled");
+        return false;
+      }
+
+      if (_backoffRequest(_lastIgcError, _igcErrorBackoff)) {
+        Logs().w("Backing off IGC request due to recent error");
+        return false;
+      }
+    }
+    return true;
   }
 
   /// A tap on the check button after a check has finished (#8193).
@@ -318,7 +323,9 @@ class Choreographer extends ChangeNotifier {
 
     // requestWritingAssistance runs only from notFetched. Clearing the
     // finished check's matches and text gets there and leaves the composer
-    // and the choreo record as they are.
+    // and the choreo record as they are. Ask first whether a check may go
+    // out, so a refused one does not throw the finished check away.
+    if (!_mayCheck(manual: true)) return;
     igcController.clear();
     await requestWritingAssistance(manual: true);
   }
