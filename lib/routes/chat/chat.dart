@@ -3472,17 +3472,17 @@ class ChatController extends State<ChatPageWithRoom>
       return;
     }
 
-    // If assistance is complete, but the user manually requests corrections,
-    // update the feedback to say that the message still contains errors
+    // A tap on the check button after a check has finished: see
+    // Choreographer.recheckWritingAssistance for what it runs.
     if (feedback == null &&
         manual &&
         assistanceState == AssistanceStateEnum.igcComplete) {
-      feedback = ChoreoConstants.incorrectCompleteIgcFeedback;
+      await choreographer.recheckWritingAssistance();
+    } else if (feedback == null) {
+      await choreographer.requestWritingAssistance(manual: manual);
+    } else {
+      await choreographer.rerunWithFeedback(feedback);
     }
-
-    feedback == null
-        ? await choreographer.requestWritingAssistance(manual: manual)
-        : await choreographer.rerunWithFeedback(feedback);
 
     // The run outlives the chat when the learner leaves mid-request, and a
     // disposed State has no context for the card, the composer focus, or a

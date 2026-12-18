@@ -67,6 +67,12 @@ class IgcController {
 
   bool get hasOpenMatches => openMatches.isNotEmpty;
 
+  /// Whether the learner accepted a correction from the last check. Automatic
+  /// fixes do not count: every check applies them again.
+  bool get hasAcceptedMatches => _matches.any(
+    (m) => m.updatedMatch.status == PangeaMatchStatusEnum.accepted,
+  );
+
   List<PangeaMatchState> get openNormalizationMatches => _matches
       .where(
         (match) =>
