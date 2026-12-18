@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-17 09:45:09.320780",
+    "@@last_modified": "2026-12-18 13:28:57.720933",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Thirrje zanore",
     "moderationRefusedName": "Një filtër automatik nuk e lejon këtë emër. Ju lutemi zgjidhni një emër tjetër. Nëse mendoni se ky është një gabim, njoftoni mësuesin tuaj.",
     "moderationRefusedUsername": "Një filtër automatik nuk e lejon këtë emër përdoruesi. Ju lutemi zgjidhni një emër përdoruesi tjetër. Nëse mendoni se ky është një gabim, njoftoni mësuesin tuaj.",
-    "accountPausedByCourse": "{course} ka pezulluar llogarinë tuaj. Për të pyetur rreth saj, kontaktoni administratorët e kursit.",
-    "accountPausedByYourCourse": "Kursi juaj ka pezulluar llogarinë tuaj. Për të pyetur rreth saj, kontaktoni administratorët e kursit tuaj.",
-    "accountPausedByPangea": "Pangea ka pezulluar llogarinë tuaj. Për të pyetur rreth saj, kontaktoni mbështetjen e Pangea.",
     "accountPausedSendRetry": "Nuk mund të dërgohej. Provoni përsëri pas pak.",
     "translationOffInMedium": "Përkthimi është i çaktivizuar në {level}.",
     "writingHelpOffInMedium": "Ndihma për shkrim është e çaktivizuar në {level}.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Praktikë gramatikore",
     "vocabPractice": "Praktikë fjalori",
     "courseInviteEmailHint": "Përdorni {email} në mënyrë që kursi juaj t'ju gjejë.",
-    "courseInviteOtherEmailMessage": "Gjithsesi do t'i bashkoheni kursit."
+    "courseInviteOtherEmailMessage": "Gjithsesi do t'i bashkoheni kursit.",
+    "accountPausedByCourse": "{course} e ka ndërprerë llogarinë tuaj. Për të pyetur rreth saj, kontaktoni administratorët e kursit.",
+    "accountPausedByYourCourse": "Kursi juaj e ka ndërprerë llogarinë tuaj. Për të pyetur rreth saj, kontaktoni administratorët e kursit tuaj.",
+    "accountPausedByPangea": "Pangea e ka ndërprerë llogarinë tuaj. Për të pyetur rreth saj, kontaktoni mbështetjen e Pangea."
 }

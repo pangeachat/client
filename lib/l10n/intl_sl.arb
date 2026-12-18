@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-17 09:45:09.096403",
+    "@@last_modified": "2026-12-18 13:28:57.016503",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10943,9 +10943,6 @@
     "playLevelHardTileLine": "Glasovni klic",
     "moderationRefusedName": "Samodejni filter ne dovoljuje tega imena. Izberite drugo ime. Če menite, da gre za napako, povejte svojemu učitelju.",
     "moderationRefusedUsername": "Samodejni filter ne dovoljuje tega uporabniškega imena. Izberite drugo uporabniško ime. Če menite, da gre za napako, povejte svojemu učitelju.",
-    "accountPausedByCourse": "{course} je začasno ustavil vaš račun. Za vprašanja se obrnite na skrbnike tečaja.",
-    "accountPausedByYourCourse": "Vaš tečaj je začasno ustavil vaš račun. Za vprašanja se obrnite na skrbnike tečaja.",
-    "accountPausedByPangea": "Pangea je začasno ustavila vaš račun. Za vprašanja se obrnite na podporo Pangea.",
     "accountPausedSendRetry": "Ni bilo mogoče poslati. Poskusite znova čez trenutek.",
     "translationOffInMedium": "Prevod je izklopljen v {level}.",
     "writingHelpOffInMedium": "Pomoč pri pisanju je izklopljena v {level}.",
@@ -10961,5 +10958,8 @@
     "grammarPractice": "Vadba slovnice",
     "vocabPractice": "Vadba besedišča",
     "courseInviteEmailHint": "Uporabite {email}, da vas bo tečaj našel.",
-    "courseInviteOtherEmailMessage": "Še vedno se boste pridružili tečaju."
+    "courseInviteOtherEmailMessage": "Še vedno se boste pridružili tečaju.",
+    "accountPausedByCourse": "{course} je začasno ustavil vaš račun. Za vprašanja se obrnite na skrbnike tečaja.",
+    "accountPausedByYourCourse": "Vaš tečaj je začasno ustavil vaš račun. Za vprašanja se obrnite na skrbnike tečaja.",
+    "accountPausedByPangea": "Pangea je začasno ustavila vaš račun. Za vprašanja se obrnite na podporo Pangea."
 }

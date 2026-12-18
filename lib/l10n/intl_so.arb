@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-17 09:45:09.623482",
+    "@@last_modified": "2026-12-18 13:28:57.473065",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Wicitaan cod ah",
     "moderationRefusedName": "Shaandhayn otomaatig ah ayaa diiday magacan. Fadlan dooro magac kale. Haddii aad u malaynayso in tani tahay qalad, u sheeg macallinkaaga.",
     "moderationRefusedUsername": "Shaandhayn otomaatig ah ayaa diiday magacan isticmaalaha. Fadlan dooro magac isticmaale kale. Haddii aad u malaynayso in tani tahay qalad, u sheeg macallinkaaga.",
-    "accountPausedByCourse": "{course} ayaa hakisay akoonkaaga. Si aad wax uga weydiiso, farriin u dir maamulayaasha koorsada.",
-    "accountPausedByYourCourse": "Koorsadaadu waxay hakisay akoonkaaga. Si aad wax uga weydiiso, farriin u dir maamulayaasha koorsadaada.",
-    "accountPausedByPangea": "Pangea ayaa hakisay akoonkaaga. Si aad wax uga weydiiso, farriin u dir taageerada Pangea.",
     "accountPausedSendRetry": "Lama diri karin. Isku day mar kale daqiiqad gudaheed.",
     "translationOffInMedium": "Tarjumiddu waa dansan tahay {level}.",
     "writingHelpOffInMedium": "Caawinta qoraalka waa dansan tahay {level}.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Layliga naxwaha",
     "vocabPractice": "Layliga erayada",
     "courseInviteEmailHint": "Isticmaal {email} si koorsadaadu kuu hesho.",
-    "courseInviteOtherEmailMessage": "Weli waxaad ku biiri doontaa koorsada."
+    "courseInviteOtherEmailMessage": "Weli waxaad ku biiri doontaa koorsada.",
+    "accountPausedByCourse": "{course} ayaa hakisay akoonkaaga. Si aad wax uga weydiiso, la xiriir maamulayaasha koorsada.",
+    "accountPausedByYourCourse": "Koorsadaadu waxay hakisay akoonkaaga. Si aad wax uga weydiiso, la xiriir maamulayaasha koorsadaada.",
+    "accountPausedByPangea": "Pangea ayaa hakisay akoonkaaga. Si aad wax uga weydiiso, la xiriir taageerada Pangea."
 }

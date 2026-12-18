@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-17 09:45:01.000336",
+    "@@last_modified": "2026-12-18 13:28:45.978329",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Galwad llais",
     "moderationRefusedName": "Nid yw hidlydd awtomatig yn caniatáu'r enw hwn. Dewiswch enw arall. Os credwch fod hwn yn gamgymeriad, dywedwch wrth eich athro.",
     "moderationRefusedUsername": "Nid yw hidlydd awtomatig yn caniatáu'r enw defnyddiwr hwn. Dewiswch enw defnyddiwr arall. Os credwch fod hwn yn gamgymeriad, dywedwch wrth eich athro.",
-    "accountPausedByCourse": "Mae {course} wedi oedi eich cyfrif. I holi am hyn, anfonwch neges at weinyddwyr y cwrs.",
-    "accountPausedByYourCourse": "Mae eich cwrs wedi oedi eich cyfrif. I holi am hyn, anfonwch neges at weinyddwyr eich cwrs.",
-    "accountPausedByPangea": "Mae Pangea wedi oedi eich cyfrif. I holi am hyn, anfonwch neges at gymorth Pangea.",
     "accountPausedSendRetry": "Methu anfon. Rhowch gynnig arall arni mewn ychydig.",
     "translationOffInMedium": "Mae cyfieithu i ffwrdd yn {level}.",
     "writingHelpOffInMedium": "Mae cymorth ysgrifennu i ffwrdd yn {level}.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Ymarfer gramadeg",
     "vocabPractice": "Ymarfer geirfa",
     "courseInviteEmailHint": "Defnyddiwch {email} fel y bydd eich cwrs yn dod o hyd i chi.",
-    "courseInviteOtherEmailMessage": "Byddwch yn dal i ymuno â'r cwrs."
+    "courseInviteOtherEmailMessage": "Byddwch yn dal i ymuno â'r cwrs.",
+    "accountPausedByCourse": "Mae {course} wedi oedi eich cyfrif. I holi am hyn, cysylltwch â gweinyddwyr y cwrs.",
+    "accountPausedByYourCourse": "Mae eich cwrs wedi oedi eich cyfrif. I holi am hyn, cysylltwch â gweinyddwyr eich cwrs.",
+    "accountPausedByPangea": "Mae Pangea wedi oedi eich cyfrif. I holi am hyn, cysylltwch â chymorth Pangea."
 }

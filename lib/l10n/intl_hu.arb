@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-17 09:45:03.432002",
+    "@@last_modified": "2026-12-18 13:28:49.039588",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10107,9 +10107,6 @@
     "playLevelHardTileLine": "Hanghívás",
     "moderationRefusedName": "Egy automatikus szűrő nem engedélyezi ezt a nevet. Kérjük, válasszon másik nevet. Ha úgy gondolja, hogy ez hiba, jelezze tanárának.",
     "moderationRefusedUsername": "Egy automatikus szűrő nem engedélyezi ezt a felhasználónevet. Kérjük, válasszon másik felhasználónevet. Ha úgy gondolja, hogy ez hiba, jelezze tanárának.",
-    "accountPausedByCourse": "{course} szünetelteti a fiókodat. Ha kérdésed van, írj üzenetet a kurzus adminisztrátorainak.",
-    "accountPausedByYourCourse": "A kurzusod szünetelteti a fiókodat. Ha kérdésed van, írj üzenetet a kurzus adminisztrátorainak.",
-    "accountPausedByPangea": "A Pangea szünetelteti a fiókodat. Ha kérdésed van, írj üzenetet a Pangea ügyfélszolgálatának.",
     "accountPausedSendRetry": "Nem sikerült elküldeni. Próbáld újra később.",
     "translationOffInMedium": "A fordítás ki van kapcsolva a(z) {level} szinten.",
     "writingHelpOffInMedium": "Az írássegéd ki van kapcsolva a(z) {level} szinten.",
@@ -10125,5 +10122,8 @@
     "grammarPractice": "Nyelvtani gyakorlás",
     "vocabPractice": "Szókincsgyakorlás",
     "courseInviteEmailHint": "Használd a(z) {email} címet, hogy a kurzus megtaláljon téged.",
-    "courseInviteOtherEmailMessage": "Így is csatlakozni fogsz a kurzushoz."
+    "courseInviteOtherEmailMessage": "Így is csatlakozni fogsz a kurzushoz.",
+    "accountPausedByCourse": "{course} szünetelteti a fiókodat. Ha kérdésed van, vedd fel a kapcsolatot a kurzus adminisztrátoraival.",
+    "accountPausedByYourCourse": "A kurzusod szünetelteti a fiókodat. Ha kérdésed van, vedd fel a kapcsolatot a kurzus adminisztrátoraival.",
+    "accountPausedByPangea": "A Pangea szünetelteti a fiókodat. Ha kérdésed van, vedd fel a kapcsolatot a Pangea ügyfélszolgálatával."
 }

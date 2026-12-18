@@ -3052,7 +3052,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-17 09:45:10.356390",
+    "@@last_modified": "2026-12-18 13:28:59.229183",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10630,9 +10630,6 @@
     "playLevelHardTileLine": "การโทรด้วยเสียง",
     "moderationRefusedName": "ตัวกรองอัตโนมัติไม่อนุญาตให้ใช้ชื่อนี้ โปรดเลือกชื่ออื่น หากคุณคิดว่านี่เป็นข้อผิดพลาด โปรดแจ้งครูของคุณ",
     "moderationRefusedUsername": "ตัวกรองอัตโนมัติไม่อนุญาตให้ใช้ชื่อผู้ใช้นี้ โปรดเลือกชื่อผู้ใช้อื่น หากคุณคิดว่านี่เป็นข้อผิดพลาด โปรดแจ้งครูของคุณ",
-    "accountPausedByCourse": "{course} ได้ระงับบัญชีของคุณ หากต้องการสอบถาม โปรดส่งข้อความถึงผู้ดูแลระบบของคอร์ส",
-    "accountPausedByYourCourse": "คอร์สของคุณได้ระงับบัญชีของคุณ หากต้องการสอบถาม โปรดส่งข้อความถึงผู้ดูแลระบบของคอร์สของคุณ",
-    "accountPausedByPangea": "Pangea ได้ระงับบัญชีของคุณ หากต้องการสอบถาม โปรดส่งข้อความถึงฝ่ายสนับสนุนของ Pangea",
     "accountPausedSendRetry": "ส่งไม่ได้ โปรดลองอีกครั้งในภายหลัง",
     "translationOffInMedium": "ปิดการแปลภาษาใน {level}",
     "writingHelpOffInMedium": "ปิดความช่วยเหลือในการเขียนใน {level}",
@@ -10648,5 +10645,8 @@
     "grammarPractice": "ฝึกไวยากรณ์",
     "vocabPractice": "ฝึกคำศัพท์",
     "courseInviteEmailHint": "ใช้ {email} เพื่อให้คอร์สของคุณหาคุณเจอ",
-    "courseInviteOtherEmailMessage": "คุณจะยังคงเข้าร่วมคอร์ส"
+    "courseInviteOtherEmailMessage": "คุณจะยังคงเข้าร่วมคอร์ส",
+    "accountPausedByCourse": "{course} ได้ระงับบัญชีของคุณ หากต้องการสอบถาม โปรดติดต่อผู้ดูแลระบบของคอร์ส",
+    "accountPausedByYourCourse": "คอร์สของคุณได้ระงับบัญชีของคุณ หากต้องการสอบถาม โปรดติดต่อผู้ดูแลระบบของคอร์ส",
+    "accountPausedByPangea": "Pangea ได้ระงับบัญชีของคุณ หากต้องการสอบถาม โปรดติดต่อฝ่ายสนับสนุนของ Pangea"
 }

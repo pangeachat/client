@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-17 09:45:10.202956",
+    "@@last_modified": "2026-12-18 13:28:58.143851",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Telepon sora",
     "moderationRefusedName": "Saringan otomatis henteu ngidinan ngaran ieu. Mangga pilih ngaran sanes. Upami anjeun nganggap ieu kalepatan, wartosan guru anjeun.",
     "moderationRefusedUsername": "Saringan otomatis henteu ngidinan ngaran pamaké ieu. Mangga pilih ngaran pamaké sanes. Upami anjeun nganggap ieu kalepatan, wartosan guru anjeun.",
-    "accountPausedByCourse": "{course} parantos ngareureuhkeun akun anjeun. Pikeun naroskeun perkawis éta, kirimkeun pesen ka admin kursus.",
-    "accountPausedByYourCourse": "Kursus anjeun parantos ngareureuhkeun akun anjeun. Pikeun naroskeun perkawis éta, kirimkeun pesen ka admin kursus anjeun.",
-    "accountPausedByPangea": "Pangea parantos ngareureuhkeun akun anjeun. Pikeun naroskeun perkawis éta, kirimkeun pesen ka dukungan Pangea.",
     "accountPausedSendRetry": "Teu tiasa ngirim. Cobi deui sakedap.",
     "translationOffInMedium": "Tarjamahan dipareuman dina {level}.",
     "writingHelpOffInMedium": "Bantuan nulis dipareuman dina {level}.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Latihan tatabasa",
     "vocabPractice": "Latihan kosakata",
     "courseInviteEmailHint": "Anggo {email} supados kursus anjeun kapendak.",
-    "courseInviteOtherEmailMessage": "Anjeun tetep bakal ngiringan kursus."
+    "courseInviteOtherEmailMessage": "Anjeun tetep bakal ngiringan kursus.",
+    "accountPausedByCourse": "{course} parantos ngareureuhkeun akun anjeun. Kanggo patarosan, mangga kontak admin kursus.",
+    "accountPausedByYourCourse": "Kursus anjeun parantos ngareureuhkeun akun anjeun. Kanggo patarosan, mangga kontak admin kursus anjeun.",
+    "accountPausedByPangea": "Pangea parantos ngareureuhkeun akun anjeun. Kanggo patarosan, mangga kontak dukungan Pangea."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-17 09:46:41.201658",
+    "@@last_modified": "2026-12-18 13:28:53.957937",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "খোনজেল কৌবা",
     "moderationRefusedName": "ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯐꯤꯜꯇꯔ ꯑꯃꯅꯥ ꯃꯤꯡ ꯑꯁꯤ ꯌꯥꯕꯥ ꯄꯤꯗꯦ꯫ ꯈꯨꯟꯅꯥ ꯃꯤꯡ ꯑꯃꯥ ꯈꯟꯕꯤꯌꯨ꯫ ꯅꯍꯥꯛꯅꯥ ꯑꯁꯤ ꯁꯤꯡꯅꯕꯥ ꯑꯃꯥ ꯅꯤ ꯍꯥꯌꯅꯥ ꯈꯟꯔꯕꯗꯤ, ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯗꯥ ꯍꯥꯌꯕꯤꯌꯨ꯫",
     "moderationRefusedUsername": "ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯐꯤꯜꯇꯔ ꯑꯃꯅꯥ ꯌꯨꯖꯔꯅꯦꯝ ꯑꯁꯤ ꯌꯥꯕꯥ ꯄꯤꯗꯦ꯫ ꯈꯨꯟꯅꯥ ꯌꯨꯖꯔꯅꯦꯝ ꯑꯃꯥ ꯈꯟꯕꯤꯌꯨ꯫ ꯅꯍꯥꯛꯅꯥ ꯑꯁꯤ ꯁꯤꯡꯅꯕꯥ ꯑꯃꯥ ꯅꯤ ꯍꯥꯌꯅꯥ ꯈꯟꯔꯕꯗꯤ, ꯅꯍꯥꯛꯀꯤ ꯑꯣꯖꯥꯗꯥ ꯍꯥꯌꯕꯤꯌꯨ꯫",
-    "accountPausedByCourse": "{course}na nanggi account pause toukhre. Adugi maramda hangba pamba yadi, course adugi admin-singda message thabiyu.",
-    "accountPausedByYourCourse": "Nanggi course-na nanggi account pause toukhre. Adugi maramda hangba pamba yadi, nanggi course adugi admin-singda message thabiyu.",
-    "accountPausedByPangea": "Pangea-na nanggi account pause toukhre. Adugi maramda hangba pamba yadi, Pangea support-ta message thabiyu.",
     "accountPausedSendRetry": "Thaba ngamkhide. Khitang leiraga amuk hanna hotnabiyu.",
     "translationOffInMedium": "{level} da translation off touni.",
     "writingHelpOffInMedium": "{level} da writing help off touni.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "ব্যাকরণ অনুশীলন",
     "vocabPractice": "শব্দভান্ডার অনুশীলন",
     "courseInviteEmailHint": "Nanggi course na nangbu phangnaba {email} sijinnau.",
-    "courseInviteOtherEmailMessage": "ꯅꯍꯥꯛ ꯀꯣꯔꯁ ꯑꯗꯨꯗ ꯌꯥꯎꯔꯤꯒꯅꯤ꯫"
+    "courseInviteOtherEmailMessage": "ꯅꯍꯥꯛ ꯀꯣꯔꯁ ꯑꯗꯨꯗ ꯌꯥꯎꯔꯤꯒꯅꯤ꯫",
+    "accountPausedByCourse": "{course} ना नখোঙগী একাউন্ট পাউস তৌরে। মদুগী মতাঙদা খঙনবা, কোর্স অদুনা থম্লবা এডমিনশিংদা কন্টাক্ট তৌবীয়ু।",
+    "accountPausedByYourCourse": "নখোঙগী কোর্সনা নখোঙগী একাউন্ট পাউস তৌরে। মদুগী মতাঙদা খঙনবা, নখোঙগী কোর্স অদুনা থম্লবা এডমিনশিংদা কন্টাক্ট তৌবীয়ু।",
+    "accountPausedByPangea": "Pangea না নখোঙগী একাউন্ট পাউস তৌরে। মদুগী মতাঙদা খঙনবা, Pangea সাপোর্টতা কন্টাক্ট তৌবীয়ু।"
 }

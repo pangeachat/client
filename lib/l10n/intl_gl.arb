@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-17 09:45:02.579188",
+    "@@last_modified": "2026-12-18 13:28:47.486548",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10004,9 +10004,6 @@
     "playLevelHardTileLine": "Chamada de voz",
     "moderationRefusedName": "Un filtro automático non permite este nome. Por favor, elixe outro nome. Se pensas que é un erro, avísalle ao teu profesor.",
     "moderationRefusedUsername": "Un filtro automático non permite este nome de usuario. Por favor, elixe outro nome de usuario. Se pensas que é un erro, avísalle ao teu profesor.",
-    "accountPausedByCourse": "{course} pausou a túa conta. Para preguntar sobre isto, envía unha mensaxe aos administradores do curso.",
-    "accountPausedByYourCourse": "O teu curso pausou a túa conta. Para preguntar sobre isto, envía unha mensaxe aos administradores do teu curso.",
-    "accountPausedByPangea": "Pangea pausou a túa conta. Para preguntar sobre isto, envía unha mensaxe ao soporte de Pangea.",
     "accountPausedSendRetry": "Non se puido enviar. Téntao de novo en un momento.",
     "translationOffInMedium": "A tradución está desactivada en {level}.",
     "writingHelpOffInMedium": "A axuda de escritura está desactivada en {level}.",
@@ -10022,5 +10019,8 @@
     "grammarPractice": "Práctica de gramática",
     "vocabPractice": "Práctica de vocabulario",
     "courseInviteEmailHint": "Usa {email} para que o teu curso te atope.",
-    "courseInviteOtherEmailMessage": "Igualmente te unirás ao curso."
+    "courseInviteOtherEmailMessage": "Igualmente te unirás ao curso.",
+    "accountPausedByCourse": "{course} pausou a túa conta. Para preguntar sobre iso, ponte en contacto cos administradores do curso.",
+    "accountPausedByYourCourse": "O teu curso pausou a túa conta. Para preguntar sobre iso, ponte en contacto cos administradores do teu curso.",
+    "accountPausedByPangea": "Pangea pausou a túa conta. Para preguntar sobre iso, ponte en contacto co soporte de Pangea."
 }

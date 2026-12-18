@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-17 09:45:09.286281",
+    "@@last_modified": "2026-12-18 13:28:57.008921",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "وائس ڪال",
     "moderationRefusedName": "هڪ خودڪار فلٽر هن نالي جي اجازت نٿو ڏئي. مهرباني ڪري ٻيو نالو چونڊيو. جيڪڏهن توهان سمجهو ٿا ته اها غلطي آهي، پنهنجي استاد کي ٻڌايو.",
     "moderationRefusedUsername": "هڪ خودڪار فلٽر هن يوزرنيم جي اجازت نٿو ڏئي. مهرباني ڪري ٻيو يوزرنيم چونڊيو. جيڪڏهن توهان سمجهو ٿا ته اها غلطي آهي، پنهنجي استاد کي ٻڌايو.",
-    "accountPausedByCourse": "{course} توهان جو اڪائونٽ روڪي ڇڏيو آهي. ان بابت پڇڻ لاءِ، ڪورس جي منتظمين کي پيغام موڪليو.",
-    "accountPausedByYourCourse": "توهان جي ڪورس توهان جو اڪائونٽ روڪي ڇڏيو آهي. ان بابت پڇڻ لاءِ، پنهنجي ڪورس جي منتظمين کي پيغام موڪليو.",
-    "accountPausedByPangea": "Pangea توهان جو اڪائونٽ روڪي ڇڏيو آهي. ان بابت پڇڻ لاءِ، Pangea سپورٽ کي پيغام موڪليو.",
     "accountPausedSendRetry": "موڪلي نه سگهيو. ٿوري دير ۾ ٻيهر ڪوشش ڪريو.",
     "translationOffInMedium": "{level} ۾ ترجمو بند آهي.",
     "writingHelpOffInMedium": "{level} ۾ لکڻ جي مدد بند آهي.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "گرامر جي مشق",
     "vocabPractice": "لفظن جي مشق",
     "courseInviteEmailHint": "استعمال ڪريو {email} ته جيئن توهان جو ڪورس توهان کي ڳولي سگهي.",
-    "courseInviteOtherEmailMessage": "توهان اڃا به ڪورس ۾ شامل ٿيندا."
+    "courseInviteOtherEmailMessage": "توهان اڃا به ڪورس ۾ شامل ٿيندا.",
+    "accountPausedByCourse": "{course} توهان جو اڪائونٽ روڪي ڇڏيو آهي. ان بابت پڇڻ لاءِ، ڪورس جي منتظمين سان رابطو ڪريو.",
+    "accountPausedByYourCourse": "توهان جي ڪورس توهان جو اڪائونٽ روڪي ڇڏيو آهي. ان بابت پڇڻ لاءِ، پنهنجي ڪورس جي منتظمين سان رابطو ڪريو.",
+    "accountPausedByPangea": "پينگيا توهان جو اڪائونٽ روڪي ڇڏيو آهي. ان بابت پڇڻ لاءِ، پينگيا سپورٽ سان رابطو ڪريو."
 }

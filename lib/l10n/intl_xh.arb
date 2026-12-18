@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-17 09:45:11.506606",
+    "@@last_modified": "2026-12-18 13:29:00.595289",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Ifowuni yelizwi",
     "moderationRefusedName": "Isihluzi esizisebenzelayo asiluvumeli olu hlobo lwegama. Nceda ukhethe elinye igama. Ukuba ucinga ukuba oku kukuphazamiseka, xelela utitshala wakho.",
     "moderationRefusedUsername": "Isihluzi esizisebenzelayo asiluvumeli olu hlobo lwegama lomsebenzisi. Nceda ukhethe elinye igama lomsebenzisi. Ukuba ucinga ukuba oku kukuphazamiseka, xelela utitshala wakho.",
-    "accountPausedByCourse": "{course} imise iakhawunti yakho. Ukubuza ngayo, thumela umyalezo kubalawuli bekhosi.",
-    "accountPausedByYourCourse": "Ikhosi yakho imise iakhawunti yakho. Ukubuza ngayo, thumela umyalezo kubalawuli bekhosi yakho.",
-    "accountPausedByPangea": "IPangea imise iakhawunti yakho. Ukubuza ngayo, thumela umyalezo kwinkxaso yePangea.",
     "accountPausedSendRetry": "Ayikwazanga ukuthumela. Zama kwakhona emva kwexeshana.",
     "translationOffInMedium": "Ukuguqulela akusebenzi ku-{level}.",
     "writingHelpOffInMedium": "Ukuncedisa ekubhaleni akusebenzi ku-{level}.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Uqheliso lwegrama",
     "vocabPractice": "Uqheliso lwesigama",
     "courseInviteEmailHint": "Sebenzisa {email} ukuze ikhosi yakho ikufumane.",
-    "courseInviteOtherEmailMessage": "Usazokujoyina ikhosi."
+    "courseInviteOtherEmailMessage": "Usazokujoyina ikhosi.",
+    "accountPausedByCourse": "I-{course} imise okwethutyana iakhawunti yakho. Ukubuza ngayo, qhagamshelana nabalawuli bekhosi.",
+    "accountPausedByYourCourse": "Ikhosi yakho imise okwethutyana iakhawunti yakho. Ukubuza ngayo, qhagamshelana nabalawuli bekhosi yakho.",
+    "accountPausedByPangea": "IPangea imise okwethutyana iakhawunti yakho. Ukubuza ngayo, qhagamshelana nenkxaso yePangea."
 }

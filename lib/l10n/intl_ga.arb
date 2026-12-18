@@ -3512,7 +3512,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-17 09:45:02.312328",
+    "@@last_modified": "2026-12-18 13:28:47.115557",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10015,9 +10015,6 @@
     "playLevelHardTileLine": "Glao gutha",
     "moderationRefusedName": "Ní cheadaíonn scagaire uathoibríoch an t-ainm seo. Roghnaigh ainm eile le do thoil. Má cheapann tú gur botún é seo, inis do do mhúinteoir.",
     "moderationRefusedUsername": "Ní cheadaíonn scagaire uathoibríoch an t-ainm úsáideora seo. Roghnaigh ainm úsáideora eile le do thoil. Má cheapann tú gur botún é seo, inis do do mhúinteoir.",
-    "accountPausedByCourse": "Tá do chuntas curtha ar sos ag {course}. Chun fiosrú faoi, seol teachtaireacht chuig riarthóirí an chúrsa.",
-    "accountPausedByYourCourse": "Tá do chuntas curtha ar sos ag do chúrsa. Chun fiosrú faoi, seol teachtaireacht chuig riarthóirí do chúrsa.",
-    "accountPausedByPangea": "Tá do chuntas curtha ar sos ag Pangea. Chun fiosrú faoi, seol teachtaireacht chuig tacaíocht Pangea.",
     "accountPausedSendRetry": "Níorbh fhéidir a sheoladh. Bain triail eile as i gceann tamaill.",
     "translationOffInMedium": "Tá an t-aistriúchán múchta i {level}.",
     "writingHelpOffInMedium": "Tá an cúnamh scríbhneoireachta múchta i {level}.",
@@ -10033,5 +10030,8 @@
     "grammarPractice": "Cleachtadh gramadaí",
     "vocabPractice": "Cleachtadh foclóra",
     "courseInviteEmailHint": "Úsáid {email} ionas go bhfaighidh do chúrsa thú.",
-    "courseInviteOtherEmailMessage": "Rachaidh tú isteach sa chúrsa fós."
+    "courseInviteOtherEmailMessage": "Rachaidh tú isteach sa chúrsa fós.",
+    "accountPausedByCourse": "Chuir {course} do chuntas ar sos. Chun fiosrú faoi, déan teagmháil le riarthóirí an chúrsa.",
+    "accountPausedByYourCourse": "Chuir do chúrsa do chuntas ar sos. Chun fiosrú faoi, déan teagmháil le riarthóirí do chúrsa.",
+    "accountPausedByPangea": "Chuir Pangea do chuntas ar sos. Chun fiosrú faoi, déan teagmháil le tacaíocht Pangea."
 }

@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-17 09:45:02.002278",
+    "@@last_modified": "2026-12-18 13:28:46.623804",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10041,9 +10041,6 @@
     "playLevelHardTileLine": "Äänipuhelu",
     "moderationRefusedName": "Automaattinen suodatin ei salli tätä nimeä. Valitse toinen nimi. Jos uskot tämän olevan virhe, kerro siitä opettajallesi.",
     "moderationRefusedUsername": "Automaattinen suodatin ei salli tätä käyttäjänimeä. Valitse toinen käyttäjänimi. Jos uskot tämän olevan virhe, kerro siitä opettajallesi.",
-    "accountPausedByCourse": "{course} on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti kurssin ylläpitäjille.",
-    "accountPausedByYourCourse": "Kurssisi on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti kurssisi ylläpitäjille.",
-    "accountPausedByPangea": "Pangea on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti Pangean tukeen.",
     "accountPausedSendRetry": "Lähetys epäonnistui. Yritä uudelleen hetken kuluttua.",
     "translationOffInMedium": "Käännös on pois päältä tasolla {level}.",
     "writingHelpOffInMedium": "Kirjoitusapu on pois päältä tasolla {level}.",
@@ -10059,5 +10056,8 @@
     "grammarPractice": "Kielioppiharjoittelu",
     "vocabPractice": "Sanastoharjoittelu",
     "courseInviteEmailHint": "Käytä sähköpostiosoitetta {email}, jotta kurssisi löytää sinut.",
-    "courseInviteOtherEmailMessage": "Liityt silti kurssille."
+    "courseInviteOtherEmailMessage": "Liityt silti kurssille.",
+    "accountPausedByCourse": "{course} on keskeyttänyt tilisi. Voit kysyä asiasta ottamalla yhteyttä kurssin ylläpitäjiin.",
+    "accountPausedByYourCourse": "Kurssisi on keskeyttänyt tilisi. Voit kysyä asiasta ottamalla yhteyttä kurssisi ylläpitäjiin.",
+    "accountPausedByPangea": "Pangea on keskeyttänyt tilisi. Voit kysyä asiasta ottamalla yhteyttä Pangean tukeen."
 }

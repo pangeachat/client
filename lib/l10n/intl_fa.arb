@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-17 09:45:01.639187",
+    "@@last_modified": "2026-12-18 13:28:46.604486",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10092,9 +10092,6 @@
     "playLevelHardTileLine": "تماس صوتی",
     "moderationRefusedName": "یک فیلتر خودکار این نام را مجاز نمی‌داند. لطفاً نام دیگری انتخاب کنید. اگر فکر می‌کنید این یک اشتباه است، به معلم خود اطلاع دهید.",
     "moderationRefusedUsername": "یک فیلتر خودکار این نام کاربری را مجاز نمی‌داند. لطفاً نام کاربری دیگری انتخاب کنید. اگر فکر می‌کنید این یک اشتباه است، به معلم خود اطلاع دهید.",
-    "accountPausedByCourse": "{course} حساب شما را متوقف کرده است. برای پرسیدن در مورد آن، به مدیران دوره پیام دهید.",
-    "accountPausedByYourCourse": "دوره شما حساب شما را متوقف کرده است. برای پرسیدن در مورد آن، به مدیران دوره خود پیام دهید.",
-    "accountPausedByPangea": "Pangea حساب شما را متوقف کرده است. برای پرسیدن در مورد آن، به پشتیبانی Pangea پیام دهید.",
     "accountPausedSendRetry": "ارسال نشد. لحظاتی دیگر دوباره امتحان کنید.",
     "translationOffInMedium": "ترجمه در {level} خاموش است.",
     "writingHelpOffInMedium": "کمک نوشتاری در {level} خاموش است.",
@@ -10110,5 +10107,8 @@
     "grammarPractice": "تمرین گرامر",
     "vocabPractice": "تمرین واژگان",
     "courseInviteEmailHint": "از {email} استفاده کنید تا دوره شما را پیدا کند.",
-    "courseInviteOtherEmailMessage": "شما همچنان به دوره ملحق خواهید شد."
+    "courseInviteOtherEmailMessage": "شما همچنان به دوره ملحق خواهید شد.",
+    "accountPausedByCourse": "{course} حساب شما را متوقف کرده است. برای پرسیدن در مورد آن، با مدیران دوره تماس بگیرید.",
+    "accountPausedByYourCourse": "دوره شما حساب شما را متوقف کرده است. برای پرسیدن در مورد آن، با مدیران دوره خود تماس بگیرید.",
+    "accountPausedByPangea": "Pangea حساب شما را متوقف کرده است. برای پرسیدن در مورد آن، با پشتیبانی Pangea تماس بگیرید."
 }

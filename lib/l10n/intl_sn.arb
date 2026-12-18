@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-17 09:45:09.246746",
+    "@@last_modified": "2026-12-18 13:28:57.769372",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Kufona kwezwi",
     "moderationRefusedName": "Sefa inoshanda yega haibvumidze zita iri. Ndapota sarudza rimwe zita. Kana uchifunga kuti ikukanganisa, udza mudzidzisi wako.",
     "moderationRefusedUsername": "Sefa inoshanda yega haibvumidze zita rekushandisa iri. Ndapota sarudza rimwe zita rekushandisa. Kana uchifunga kuti ikukanganisa, udza mudzidzisi wako.",
-    "accountPausedByCourse": "{course} yakamisa account yako. Kuti ubvunze nezvazvo, tumira meseji kune vatariri vekosi.",
-    "accountPausedByYourCourse": "Kosi yako yakamisa account yako. Kuti ubvunze nezvazvo, tumira meseji kune vatariri vekosi yako.",
-    "accountPausedByPangea": "Pangea yakamisa account yako. Kuti ubvunze nezvazvo, tumira meseji kune rutsigiro rwePangea.",
     "accountPausedSendRetry": "Haikwanise kutumira. Edza zvakare mushure mechinguva.",
     "translationOffInMedium": "Kushandura kwadzimwa mu {level}.",
     "writingHelpOffInMedium": "Rubatsiro rwekunyora rwakadzimwa mu {level}.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Kudzidzira girama",
     "vocabPractice": "Kudzidzira mazwi",
     "courseInviteEmailHint": "Shandisa {email} kuitira kuti kosi yako ikuwane.",
-    "courseInviteOtherEmailMessage": "Uchabatana nekosi zvakadaro."
+    "courseInviteOtherEmailMessage": "Uchabatana nekosi zvakadaro.",
+    "accountPausedByCourse": "{course} yakamisa account yako. Kuti ubvunze nezvazvo, taura nevatariri vekosi.",
+    "accountPausedByYourCourse": "Kosi yako yakamisa account yako. Kuti ubvunze nezvazvo, taura nevatariri vekosi yako.",
+    "accountPausedByPangea": "Pangea yakamisa account yako. Kuti ubvunze nezvazvo, taura nerutsigiro rwePangea."
 }

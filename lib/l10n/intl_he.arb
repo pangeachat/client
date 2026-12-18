@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-17 09:45:03.332016",
+    "@@last_modified": "2026-12-18 13:28:47.934973",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10912,9 +10912,6 @@
     "playLevelHardTileLine": "שיחת קול",
     "moderationRefusedName": "מסנן אוטומטי אינו מאפשר שם זה. אנא בחר שם אחר. אם לדעתך זו טעות, ספר למורה שלך.",
     "moderationRefusedUsername": "מסנן אוטומטי אינו מאפשר שם משתמש זה. אנא בחר שם משתמש אחר. אם לדעתך זו טעות, ספר למורה שלך.",
-    "accountPausedByCourse": "{course} השהה את חשבונך. כדי לברר פרטים, שלח הודעה למנהלי הקורס.",
-    "accountPausedByYourCourse": "הקורס שלך השהה את חשבונך. כדי לברר פרטים, שלח הודעה למנהלי הקורס שלך.",
-    "accountPausedByPangea": "Pangea השהתה את חשבונך. כדי לברר פרטים, שלח הודעה לתמיכה של Pangea.",
     "accountPausedSendRetry": "השליחה נכשלה. נסה שוב בעוד רגע.",
     "translationOffInMedium": "התרגום כבוי ב{level}.",
     "writingHelpOffInMedium": "עזרה בכתיבה כבויה ב{level}.",
@@ -10930,5 +10927,8 @@
     "grammarPractice": "תרגול דקדוק",
     "vocabPractice": "תרגול אוצר מילים",
     "courseInviteEmailHint": "השתמש/י ב-{email} כדי שהקורס שלך ימצא אותך.",
-    "courseInviteOtherEmailMessage": "עדיין תצטרף לקורס."
+    "courseInviteOtherEmailMessage": "עדיין תצטרף לקורס.",
+    "accountPausedByCourse": "{course} השהה את חשבונך. כדי לברר פרטים, צור קשר עם מנהלי הקורס.",
+    "accountPausedByYourCourse": "הקורס שלך השהה את חשבונך. כדי לברר פרטים, צור קשר עם מנהלי הקורס שלך.",
+    "accountPausedByPangea": "Pangea השהתה את חשבונך. כדי לברר פרטים, צור קשר עם התמיכה של Pangea."
 }

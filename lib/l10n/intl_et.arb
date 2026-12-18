@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-17 09:45:01.534290",
+    "@@last_modified": "2026-12-18 13:28:46.423183",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10001,9 +10001,6 @@
     "playLevelHardTileLine": "Kõne",
     "moderationRefusedName": "Automaatne filter ei luba seda nime. Palun vali teine nimi. Kui arvad, et tegemist on veaga, teata sellest oma õpetajale.",
     "moderationRefusedUsername": "Automaatne filter ei luba seda kasutajanime. Palun vali teine kasutajanimi. Kui arvad, et tegemist on veaga, teata sellest oma õpetajale.",
-    "accountPausedByCourse": "{course} on teie konto peatanud. Selle kohta küsimiseks saatke sõnum kursuse administraatoritele.",
-    "accountPausedByYourCourse": "Teie kursus on teie konto peatanud. Selle kohta küsimiseks saatke sõnum oma kursuse administraatoritele.",
-    "accountPausedByPangea": "Pangea on teie konto peatanud. Selle kohta küsimiseks saatke sõnum Pangea toele.",
     "accountPausedSendRetry": "Ei saanud saata. Proovige mõne aja pärast uuesti.",
     "translationOffInMedium": "Tõlge on {level} välja lülitatud.",
     "writingHelpOffInMedium": "Kirjutamisabi on {level} välja lülitatud.",
@@ -10019,5 +10016,8 @@
     "grammarPractice": "Grammatikaharjutus",
     "vocabPractice": "Sõnavaraharjutus",
     "courseInviteEmailHint": "Kasuta {email}, et kursus sind leiaks.",
-    "courseInviteOtherEmailMessage": "Liitud kursusega ikkagi."
+    "courseInviteOtherEmailMessage": "Liitud kursusega ikkagi.",
+    "accountPausedByCourse": "{course} on teie konto peatanud. Selle kohta küsimiseks võtke ühendust kursuse administraatoritega.",
+    "accountPausedByYourCourse": "Teie kursus on teie konto peatanud. Selle kohta küsimiseks võtke ühendust oma kursuse administraatoritega.",
+    "accountPausedByPangea": "Pangea on teie konto peatanud. Selle kohta küsimiseks võtke ühendust Pangea toega."
 }

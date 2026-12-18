@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-17 09:45:04.449183",
+    "@@last_modified": "2026-12-18 13:28:49.898358",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Telpon swara",
     "moderationRefusedName": "Filter otomatis ora ngidini jeneng iki. Mangga pilih jeneng liyane. Yen sampeyan ngira iki salah, kandhani guru sampeyan.",
     "moderationRefusedUsername": "Filter otomatis ora ngidini jeneng panganggo iki. Mangga pilih jeneng panganggo liyane. Yen sampeyan ngira iki salah, kandhani guru sampeyan.",
-    "accountPausedByCourse": "{course} wis ngaso akunmu. Kanggo takon babagan iki, kirim pesen menyang admin kursus.",
-    "accountPausedByYourCourse": "Kursusmu wis ngaso akunmu. Kanggo takon babagan iki, kirim pesen menyang admin kursusmu.",
-    "accountPausedByPangea": "Pangea wis ngaso akunmu. Kanggo takon babagan iki, kirim pesen menyang dhukungan Pangea.",
     "accountPausedSendRetry": "Ora bisa ngirim. Coba maneh sedhela.",
     "translationOffInMedium": "Terjemahan dipateni ing {level}.",
     "writingHelpOffInMedium": "Bantuan nulis dipateni ing {level}.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Gladhen tata basa",
     "vocabPractice": "Gladhen kosakata",
     "courseInviteEmailHint": "Gunakake {email} supaya kursusmu nemokake sampeyan.",
-    "courseInviteOtherEmailMessage": "Sampeyan isih bakal melu kursus."
+    "courseInviteOtherEmailMessage": "Sampeyan isih bakal melu kursus.",
+    "accountPausedByCourse": "{course} wis ngaso akunmu. Kanggo takon babagan iki, hubungi admin kursus.",
+    "accountPausedByYourCourse": "Kursusmu wis ngaso akunmu. Kanggo takon babagan iki, hubungi admin kursusmu.",
+    "accountPausedByPangea": "Pangea wis ngaso akunmu. Kanggo takon babagan iki, hubungi dhukungan Pangea."
 }

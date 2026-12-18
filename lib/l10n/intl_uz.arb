@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-17 09:45:11.223106",
+    "@@last_modified": "2026-12-18 13:29:00.006189",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10008,9 +10008,6 @@
     "playLevelHardTileLine": "Ovozli qoʻngʻiroq",
     "moderationRefusedName": "Avtomatik filtr bu ismga ruxsat bermaydi. Iltimos, boshqa ism tanlang. Agar bu xato deb o‘ylasangiz, o‘qituvchingizga xabar bering.",
     "moderationRefusedUsername": "Avtomatik filtr bu foydalanuvchi nomiga ruxsat bermaydi. Iltimos, boshqa foydalanuvchi nomi tanlang. Agar bu xato deb o‘ylasangiz, o‘qituvchingizga xabar bering.",
-    "accountPausedByCourse": "{course} sizning hisobingizni to'xtatdi. Bu haqda so'rash uchun kurs ma'murlariga xabar yuboring.",
-    "accountPausedByYourCourse": "Kurs hisobingizni to'xtatdi. Bu haqda so'rash uchun kurs ma'murlariga xabar yuboring.",
-    "accountPausedByPangea": "Pangea hisobingizni to'xtatdi. Bu haqda so'rash uchun Pangea qo'llab-quvvatlash xizmatiga xabar yuboring.",
     "accountPausedSendRetry": "Yuborib bo'lmadi. Bir ozdan keyin qayta urinib ko'ring.",
     "translationOffInMedium": "{level}da tarjima oʻchirilgan.",
     "writingHelpOffInMedium": "{level}da yozish yordami oʻchirilgan.",
@@ -10026,5 +10023,8 @@
     "grammarPractice": "Grammatika amaliyoti",
     "vocabPractice": "Lug'at amaliyoti",
     "courseInviteEmailHint": "Kurs sizni topishi uchun {email} dan foydalaning.",
-    "courseInviteOtherEmailMessage": "Siz baribir kursga qo'shilasiz."
+    "courseInviteOtherEmailMessage": "Siz baribir kursga qo'shilasiz.",
+    "accountPausedByCourse": "{course} hisobingizni toʻxtatdi. Bu haqda soʻrash uchun kurs administratorlariga murojaat qiling.",
+    "accountPausedByYourCourse": "Kursingiz hisobingizni toʻxtatdi. Bu haqda soʻrash uchun kursingiz administratorlariga murojaat qiling.",
+    "accountPausedByPangea": "Pangea hisobingizni toʻxtatdi. Bu haqda soʻrash uchun Pangea qoʻllab-quvvatlash xizmatiga murojaat qiling."
 }

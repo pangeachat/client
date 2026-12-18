@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-17 09:45:09.289172",
+    "@@last_modified": "2026-12-18 13:28:56.928050",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "හඬ ඇමතුම",
     "moderationRefusedName": "ස්වයංක්‍රීය පෙරහනක් මෙම නමට ඉඩ නොදේ. කරුණාකර වෙනත් නමක් තෝරන්න. මෙය වැරදීමක් යැයි ඔබ සිතන්නේ නම්, ඔබේ ගුරුවරයාට කියන්න.",
     "moderationRefusedUsername": "ස්වයංක්‍රීය පෙරහනක් මෙම පරිශීලක නාමයට ඉඩ නොදේ. කරුණාකර වෙනත් පරිශීලක නාමයක් තෝරන්න. මෙය වැරදීමක් යැයි ඔබ සිතන්නේ නම්, ඔබේ ගුරුවරයාට කියන්න.",
-    "accountPausedByCourse": "{course} ඔබගේ ගිණුම විරාම කර ඇත. ඒ පිළිබඳව විමසීමට, පාඨමාලාවේ පරිපාලකයින්ට පණිවිඩයක් යවන්න.",
-    "accountPausedByYourCourse": "ඔබගේ පාඨමාලාව ඔබගේ ගිණුම විරාම කර ඇත. ඒ පිළිබඳව විමසීමට, ඔබගේ පාඨමාලාවේ පරිපාලකයින්ට පණිවිඩයක් යවන්න.",
-    "accountPausedByPangea": "Pangea ඔබගේ ගිණුම විරාම කර ඇත. ඒ පිළිබඳව විමසීමට, Pangea සහාය අමතන්න.",
     "accountPausedSendRetry": "යැවීමට නොහැකි විය. මොහොතකින් නැවත උත්සාහ කරන්න.",
     "translationOffInMedium": "{level} හි පරිවර්තනය අක්‍රියයි.",
     "writingHelpOffInMedium": "{level} හි ලිවීමේ සහාය අක්‍රියයි.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "ව්‍යාකරණ පුහුණුව",
     "vocabPractice": "වචන මාලා පුහුණුව",
     "courseInviteEmailHint": "ඔබගේ පාඨමාලාවට ඔබව සොයා ගැනීමට {email} භාවිතා කරන්න.",
-    "courseInviteOtherEmailMessage": "ඔබ තවමත් පාඨමාලාවට සම්බන්ධ වනු ඇත."
+    "courseInviteOtherEmailMessage": "ඔබ තවමත් පාඨමාලාවට සම්බන්ධ වනු ඇත.",
+    "accountPausedByCourse": "{course} ඔබගේ ගිණුම අත්හිටුවා ඇත. ඒ පිළිබඳව විමසීමට, පාඨමාලාවේ පරිපාලකයින් අමතන්න.",
+    "accountPausedByYourCourse": "ඔබගේ පාඨමාලාව ඔබගේ ගිණුම අත්හිටුවා ඇත. ඒ පිළිබඳව විමසීමට, ඔබගේ පාඨමාලාවේ පරිපාලකයින් අමතන්න.",
+    "accountPausedByPangea": "Pangea ඔබගේ ගිණුම අත්හිටුවා ඇත. ඒ පිළිබඳව විමසීමට, Pangea සහාය අමතන්න."
 }

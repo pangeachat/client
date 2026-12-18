@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-17 09:45:06.292200",
+    "@@last_modified": "2026-12-18 13:28:52.261981",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Antso an-peo",
     "moderationRefusedName": "Tsy mahazo an'io anarana io ny sivana mandeha ho azy. Mifidiana anarana hafa azafady. Raha heverinao fa fahadisoana ity dia lazao amin'ny mpampianatra anao.",
     "moderationRefusedUsername": "Tsy mahazo an'io solonanarana io ny sivana mandeha ho azy. Mifidiana solonanarana hafa azafady. Raha heverinao fa fahadisoana ity dia lazao amin'ny mpampianatra anao.",
-    "accountPausedByCourse": "Nampiato ny kaontinao i {course}. Raha hanontany momba izany, dia mandefasa hafatra any amin'ireo mpitantana ny taranja.",
-    "accountPausedByYourCourse": "Nampiato ny kaontinao ny taranjao. Raha hanontany momba izany, dia mandefasa hafatra any amin'ireo mpitantana ny taranjao.",
-    "accountPausedByPangea": "Nampiato ny kaontinao i Pangea. Raha hanontany momba izany, dia mandefasa hafatra any amin'ny fanohanan'i Pangea.",
     "accountPausedSendRetry": "Tsy afaka nandefa. Andramo indray afaka fotoana fohy.",
     "translationOffInMedium": "Tsy mandeha ny fandikana amin'ny {level}.",
     "writingHelpOffInMedium": "Tsy mandeha ny fanampiana amin'ny fanoratana amin'ny {level}.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Fanazaran-tena amin'ny fitsipiky ny fiteny",
     "vocabPractice": "Fanazaran-tena amin'ny voambolana",
     "courseInviteEmailHint": "Ampiasao ny {email} mba hahitan'ny taranja anao.",
-    "courseInviteOtherEmailMessage": "Mbola hiditra amin'ny taranja ihany ianao."
+    "courseInviteOtherEmailMessage": "Mbola hiditra amin'ny taranja ihany ianao.",
+    "accountPausedByCourse": "Nampiato ny kaontinao i {course}. Raha hanontany momba izany, mifandraisa amin'ireo mpitantana ny taranja.",
+    "accountPausedByYourCourse": "Nampiato ny kaontinao ny taranjao. Raha hanontany momba izany, mifandraisa amin'ireo mpitantana ny taranjao.",
+    "accountPausedByPangea": "Nampiato ny kaontinao i Pangea. Raha hanontany momba izany, mifandraisa amin'ny fanohanan'ny Pangea."
 }

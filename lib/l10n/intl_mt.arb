@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-17 09:45:07.207727",
+    "@@last_modified": "2026-12-18 13:28:54.699059",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Sejħa bil-vuċi",
     "moderationRefusedName": "Filtru awtomatiku ma jippermettix dan l-isem. Jekk jogħġbok agħżel isem ieħor. Jekk taħseb li dan huwa żball, għid lill-għalliem tiegħek.",
     "moderationRefusedUsername": "Filtru awtomatiku ma jippermettix dan l-isem tal-utent. Jekk jogħġbok agħżel isem tal-utent ieħor. Jekk taħseb li dan huwa żball, għid lill-għalliem tiegħek.",
-    "accountPausedByCourse": "{course} waqqaf il-kont tiegħek. Biex tistaqsi dwar dan, ibgħat messaġġ lill-amministraturi tal-kors.",
-    "accountPausedByYourCourse": "Il-kors tiegħek waqqaf il-kont tiegħek. Biex tistaqsi dwar dan, ibgħat messaġġ lill-amministraturi tal-kors tiegħek.",
-    "accountPausedByPangea": "Pangea waqqfet il-kont tiegħek. Biex tistaqsi dwar dan, ibgħat messaġġ lill-appoġġ ta' Pangea.",
     "accountPausedSendRetry": "Ma setax jintbagħat. Erġa' pprova ftit wara.",
     "translationOffInMedium": "It-traduzzjoni hija mitfija f'{level}'.",
     "writingHelpOffInMedium": "L-għajnuna fil-kitba hija mitfija f'{level}'.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Prattika tal-grammatika",
     "vocabPractice": "Prattika tal-vokabularju",
     "courseInviteEmailHint": "Uża {email} biex il-kors isibek.",
-    "courseInviteOtherEmailMessage": "Xorta waħda se tingħaqad mal-kors."
+    "courseInviteOtherEmailMessage": "Xorta waħda se tingħaqad mal-kors.",
+    "accountPausedByCourse": "{course} waqqaf il-kont tiegħek. Biex tistaqsi dwar dan, ikkuntattja l-amministraturi tal-kors.",
+    "accountPausedByYourCourse": "Il-kors tiegħek waqqaf il-kont tiegħek. Biex tistaqsi dwar dan, ikkuntattja l-amministraturi tal-kors tiegħek.",
+    "accountPausedByPangea": "Pangea waqqfet il-kont tiegħek. Biex tistaqsi dwar dan, ikkuntattja l-appoġġ ta' Pangea."
 }

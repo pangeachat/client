@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-17 09:45:08.487322",
+    "@@last_modified": "2026-12-18 13:28:56.351894",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10730,9 +10730,6 @@
     "playLevelHardTileLine": "Apel vocal",
     "moderationRefusedName": "Un filtru automat nu permite acest nume. Te rugăm să alegi un alt nume. Dacă crezi că este o greșeală, anunță-ți profesorul.",
     "moderationRefusedUsername": "Un filtru automat nu permite acest nume de utilizator. Te rugăm să alegi un alt nume de utilizator. Dacă crezi că este o greșeală, anunță-ți profesorul.",
-    "accountPausedByCourse": "{course} ți-a pus contul pe pauză. Pentru a întreba despre asta, trimite un mesaj administratorilor cursului.",
-    "accountPausedByYourCourse": "Cursul tău ți-a pus contul pe pauză. Pentru a întreba despre asta, trimite un mesaj administratorilor cursului tău.",
-    "accountPausedByPangea": "Pangea ți-a pus contul pe pauză. Pentru a întreba despre asta, trimite un mesaj asistenței Pangea.",
     "accountPausedSendRetry": "Nu s-a putut trimite. Încearcă din nou mai târziu.",
     "translationOffInMedium": "Traducerea este dezactivată în {level}.",
     "writingHelpOffInMedium": "Asistența la scriere este dezactivată în {level}.",
@@ -10748,5 +10745,8 @@
     "grammarPractice": "Exersare gramatică",
     "vocabPractice": "Exersare vocabular",
     "courseInviteEmailHint": "Folosește {email} pentru ca cursul să te găsească.",
-    "courseInviteOtherEmailMessage": "Te vei alătura oricum cursului."
+    "courseInviteOtherEmailMessage": "Te vei alătura oricum cursului.",
+    "accountPausedByCourse": "{course} ți-a întrerupt contul. Pentru a întreba despre aceasta, contactează administratorii cursului.",
+    "accountPausedByYourCourse": "Cursul tău ți-a întrerupt contul. Pentru a întreba despre aceasta, contactează administratorii cursului tău.",
+    "accountPausedByPangea": "Pangea ți-a întrerupt contul. Pentru a întreba despre aceasta, contactează asistența Pangea."
 }

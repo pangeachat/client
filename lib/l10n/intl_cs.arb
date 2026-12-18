@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-17 09:45:01.085380",
+    "@@last_modified": "2026-12-18 13:28:45.440559",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10492,9 +10492,6 @@
     "playLevelHardTileLine": "Hlasový hovor",
     "moderationRefusedName": "Automatický filtr toto jméno nepovoluje. Zvolte prosím jiné jméno. Pokud si myslíte, že se jedná o chybu, řekněte to svému učiteli.",
     "moderationRefusedUsername": "Automatický filtr toto uživatelské jméno nepovoluje. Zvolte prosím jiné uživatelské jméno. Pokud si myslíte, že se jedná o chybu, řekněte to svému učiteli.",
-    "accountPausedByCourse": "Kurz {course} pozastavil váš účet. Chcete-li se na to zeptat, napište správcům kurzu.",
-    "accountPausedByYourCourse": "Váš kurz pozastavil váš účet. Chcete-li se na to zeptat, napište správcům kurzu.",
-    "accountPausedByPangea": "Pangea pozastavila váš účet. Chcete-li se na to zeptat, napište podpoře Pangea.",
     "accountPausedSendRetry": "Nepodařilo se odeslat. Zkuste to znovu za chvíli.",
     "translationOffInMedium": "Překlad je v {level} vypnutý.",
     "writingHelpOffInMedium": "Nápověda k psaní je v {level} vypnutá.",
@@ -10510,5 +10507,8 @@
     "grammarPractice": "Procvičování gramatiky",
     "vocabPractice": "Procvičování slovní zásoby",
     "courseInviteEmailHint": "Použijte {email}, aby vás kurz našel.",
-    "courseInviteOtherEmailMessage": "Do kurzu se i tak připojíte."
+    "courseInviteOtherEmailMessage": "Do kurzu se i tak připojíte.",
+    "accountPausedByCourse": "{course} pozastavil váš účet. Chcete-li se na to zeptat, kontaktujte správce kurzu.",
+    "accountPausedByYourCourse": "Váš kurz pozastavil váš účet. Chcete-li se na to zeptat, kontaktujte správce kurzu.",
+    "accountPausedByPangea": "Pangea pozastavila váš účet. Chcete-li se na to zeptat, kontaktujte podporu Pangea."
 }

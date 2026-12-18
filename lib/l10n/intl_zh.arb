@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-17 09:45:11.345744",
+    "@@last_modified": "2026-12-18 13:29:00.620244",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10004,9 +10004,6 @@
     "playLevelHardTileLine": "语音通话",
     "moderationRefusedName": "自动过滤器不允许使用此名称。请选择其他名称。如果您认为这是一个错误，请告知您的老师。",
     "moderationRefusedUsername": "自动过滤器不允许使用此用户名。请选择其他用户名。如果您认为这是一个错误，请告知您的老师。",
-    "accountPausedByCourse": "{course} 已暂停您的帐户。如需咨询，请联系该课程的管理员。",
-    "accountPausedByYourCourse": "您的课程已暂停您的帐户。如需咨询，请联系您课程的管理员。",
-    "accountPausedByPangea": "Pangea 已暂停您的帐户。如需咨询，请联系 Pangea 支持。",
     "accountPausedSendRetry": "无法发送。请稍后重试。",
     "translationOffInMedium": "在{level}中翻译已关闭。",
     "writingHelpOffInMedium": "在{level}中写作帮助已关闭。",
@@ -10022,5 +10019,8 @@
     "grammarPractice": "语法练习",
     "vocabPractice": "词汇练习",
     "courseInviteEmailHint": "使用 {email}，以便你的课程找到你。",
-    "courseInviteOtherEmailMessage": "你仍将加入该课程。"
+    "courseInviteOtherEmailMessage": "你仍将加入该课程。",
+    "accountPausedByCourse": "{course} 已暂停您的帐户。如需咨询，请联系该课程的管理员。",
+    "accountPausedByYourCourse": "您的课程已暂停您的帐户。如需咨询，请联系您课程的管理员。",
+    "accountPausedByPangea": "Pangea 已暂停您的帐户。如需咨询，请联系 Pangea 支持。"
 }

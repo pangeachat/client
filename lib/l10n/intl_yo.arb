@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-17 09:45:12.102508",
+    "@@last_modified": "2026-12-18 13:29:00.556988",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Ipe ohun",
     "moderationRefusedName": "Àlàyé àṣàyàn kò gbà orúkọ yìí. Jọ̀wọ́, yan orúkọ mìíràn. Tí o bá rò pé àṣìṣe ni, sọ fún olùkọ́ rẹ.",
     "moderationRefusedUsername": "Àlàyé àṣàyàn kò gbà orúkọ olùmúlò yìí. Jọ̀wọ́, yan orúkọ olùmúlò mìíràn. Tí o bá rò pé àṣìṣe ni, sọ fún olùkọ́ rẹ.",
-    "accountPausedByCourse": "Ẹkọ {course} ti da àkọọlẹ rẹ duro. Lati beere nipa rẹ, fi ifiranṣẹ ranṣẹ si awọn alakoso ẹkọ naa.",
-    "accountPausedByYourCourse": "Ẹkọ rẹ ti da àkọọlẹ rẹ duro. Lati beere nipa rẹ, fi ifiranṣẹ ranṣẹ si awọn alakoso ẹkọ rẹ.",
-    "accountPausedByPangea": "Pangea ti da àkọọlẹ rẹ duro. Lati beere nipa rẹ, fi ifiranṣẹ ranṣẹ si atilẹyin Pangea.",
     "accountPausedSendRetry": "Ko le firanṣẹ. Gbiyanju lẹẹkansi ni iṣẹju diẹ.",
     "translationOffInMedium": "Itumọ ti wa ni pipa ni {level}.",
     "writingHelpOffInMedium": "Iranlọwọ kikọ ti wa ni pipa ni {level}.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Ìdánilẹ́kọ̀ọ́ girama",
     "vocabPractice": "Ìdánilẹ́kọ̀ọ́ fún àwọn ọ̀rọ̀ tuntun",
     "courseInviteEmailHint": "Lo {email} kí ìkẹ́kọ̀ọ́ rẹ lè rí ọ.",
-    "courseInviteOtherEmailMessage": "Wàá ṣì darapọ̀ mọ́ ìkẹ́kọ̀ọ́ náà."
+    "courseInviteOtherEmailMessage": "Wàá ṣì darapọ̀ mọ́ ìkẹ́kọ̀ọ́ náà.",
+    "accountPausedByCourse": "{course} ti da akọọlẹ rẹ duro. Lati beere nipa rẹ, kan si awọn alakoso ẹkọ naa.",
+    "accountPausedByYourCourse": "Ẹkọ rẹ ti da akọọlẹ rẹ duro. Lati beere nipa rẹ, kan si awọn alakoso ẹkọ rẹ.",
+    "accountPausedByPangea": "Pangea ti da akọọlẹ rẹ duro. Lati beere nipa rẹ, kan si atilẹyin Pangea."
 }

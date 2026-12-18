@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-17 09:45:00.695585",
+    "@@last_modified": "2026-12-18 13:28:44.927029",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2630,9 +2630,6 @@
     "playLevelHardTileLine": "Chjama vucale",
     "moderationRefusedName": "Un filtru automaticu ùn permette micca stu nome. Per piacè, sceglite un altru nome. S'è vo pensate ch'ellu hè un sbagliu, dite à u vostru maestru.",
     "moderationRefusedUsername": "Un filtru automaticu ùn permette micca stu nome d'utilizatore. Per piacè, sceglite un altru nome d'utilizatore. S'è vo pensate ch'ellu hè un sbagliu, dite à u vostru maestru.",
-    "accountPausedByCourse": "{course} hà messu in pausa u vostru contu. Per dumandà, mandate un messagiu à l'amministratori di u corsu.",
-    "accountPausedByYourCourse": "U vostru corsu hà messu in pausa u vostru contu. Per dumandà, mandate un messagiu à l'amministratori di u vostru corsu.",
-    "accountPausedByPangea": "Pangea hà messu in pausa u vostru contu. Per dumandà, mandate un messagiu à u supportu di Pangea.",
     "accountPausedSendRetry": "Ùn si pò micca mandà. Pruvate di novu in un mumentu.",
     "translationOffInMedium": "A traduzzione hè spenta in {level}.",
     "writingHelpOffInMedium": "L'aiutu à a scrittura hè spentu in {level}.",
@@ -2648,5 +2645,8 @@
     "grammarPractice": "Pratica di grammatica",
     "vocabPractice": "Pratica di vucabulariu",
     "courseInviteEmailHint": "Aduprate {email} per chì u vostru corsu vi trovi.",
-    "courseInviteOtherEmailMessage": "Vi unirete sempre à u corsu."
+    "courseInviteOtherEmailMessage": "Vi unirete sempre à u corsu.",
+    "accountPausedByCourse": "{course} hà messu in pausa u vostru contu. Per dumandà, cuntattate l'amministratori di u corsu.",
+    "accountPausedByYourCourse": "U vostru corsu hà messu in pausa u vostru contu. Per dumandà, cuntattate l'amministratori di u vostru corsu.",
+    "accountPausedByPangea": "Pangea hà messu in pausa u vostru contu. Per dumandà, cuntattate u supportu di Pangea."
 }

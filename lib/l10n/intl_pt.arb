@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-17 09:45:07.991617",
+    "@@last_modified": "2026-12-18 13:28:55.538876",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10942,9 +10942,6 @@
     "playLevelHardTileLine": "Chamada de voz",
     "moderationRefusedName": "Um filtro automático não permite este nome. Por favor, escolha outro nome. Se você acha que isso é um erro, diga ao seu professor.",
     "moderationRefusedUsername": "Um filtro automático não permite este nome de usuário. Por favor, escolha outro nome de usuário. Se você acha que isso é um erro, diga ao seu professor.",
-    "accountPausedByCourse": "{course} pausou sua conta. Para perguntar sobre isso, envie uma mensagem aos administradores do curso.",
-    "accountPausedByYourCourse": "Seu curso pausou sua conta. Para perguntar sobre isso, envie uma mensagem aos administradores do seu curso.",
-    "accountPausedByPangea": "Pangea pausou sua conta. Para perguntar sobre isso, envie uma mensagem ao suporte da Pangea.",
     "accountPausedSendRetry": "Não foi possível enviar. Tente novamente em um momento.",
     "translationOffInMedium": "A tradução está desativada em {level}.",
     "writingHelpOffInMedium": "A ajuda de escrita está desativada em {level}.",
@@ -10960,5 +10957,8 @@
     "grammarPractice": "Prática de gramática",
     "vocabPractice": "Prática de vocabulário",
     "courseInviteEmailHint": "Use {email} para que seu curso encontre você.",
-    "courseInviteOtherEmailMessage": "Você ainda entrará no curso."
+    "courseInviteOtherEmailMessage": "Você ainda entrará no curso.",
+    "accountPausedByCourse": "{course} pausou sua conta. Para perguntar sobre isso, entre em contato com os administradores do curso.",
+    "accountPausedByYourCourse": "Seu curso pausou sua conta. Para perguntar sobre isso, entre em contato com os administradores do seu curso.",
+    "accountPausedByPangea": "Pangea pausou sua conta. Para perguntar sobre isso, entre em contato com o suporte da Pangea."
 }
