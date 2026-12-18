@@ -344,8 +344,20 @@ class HtmlMessage extends StatelessWidget {
     TextStyle spaceStyle,
   ) {
     if (!_flowsRightToLeft(node)) {
+      final isRtlText = _isRightToLeft && node.localName == 'nontoken';
+      // Text with its lines to itself, such as a whole message before its
+      // tokens arrive, is as wide as its longest line, as its words will be
+      // in the [Wrap] below; a paragraph that wraps would fill its box
+      // (#10160). Text beside another piece, such as a bold word, still fills
+      // the box, so that it starts on a line of its own when it wraps.
+      final hasOwnLines =
+          isRtlText && node.attributes.containsKey(_ownLinesAttribute);
       return RichText(
         textScaler: TextScaler.noScaling,
+        textWidthBasis: hasOwnLines
+            ? TextWidthBasis.longestLine
+            : TextWidthBasis.parent,
+        strutStyle: isRtlText ? _rtlStrut(style) : null,
         text: TextSpan(
           style: style,
           children: _renderWithLineBreaks(
@@ -386,6 +398,9 @@ class HtmlMessage extends StatelessWidget {
     // at the edges of its spaces. Each break starts a new line, and the
     // spaces around the text become the gap between words, as they do
     // around a token, so the text takes no extra room.
+    final isOnlyText = node.nodes.every(
+      (n) => n is dom.Element && {'nontoken', 'br'}.contains(n.localName),
+    );
     final children = <dom.Node>[
       for (final child in node.nodes)
         if (child is dom.Element &&
@@ -395,7 +410,9 @@ class HtmlMessage extends StatelessWidget {
             if (i > 0) dom.Text('\n'),
             if (part != part.trimLeft()) dom.Text(' '),
             if (part.trim().isNotEmpty) ...[
-              dom.Element.tag('nontoken')..text = part.trim(),
+              dom.Element.tag('nontoken')
+                ..text = part.trim()
+                ..attributes.addAll({if (isOnlyText) _ownLinesAttribute: ''}),
               if (part != part.trimRight()) dom.Text(' '),
             ],
           ]
@@ -533,8 +550,21 @@ class HtmlMessage extends StatelessWidget {
   /// Whether [node] is laid out by [_flow]'s right-to-left [Wrap]: a
   /// right-to-left message's element holding words, which render as widgets.
   bool _flowsRightToLeft(dom.Element node) =>
-      pangeaMessageEvent?.textDirection == TextDirection.rtl &&
-      node.querySelector('token, nontoken') != null;
+      _isRightToLeft && node.querySelector('token, nontoken') != null;
+
+  /// Marks a run of text that [_flow] puts on lines with nothing else.
+  static const _ownLinesAttribute = 'data-own-lines';
+
+  bool get _isRightToLeft =>
+      pangeaMessageEvent?.textDirection == TextDirection.rtl;
+
+  /// Gives every line of a right-to-left message's text one height, whatever
+  /// fonts are on it. Arabic letters and the spaces and full stops between
+  /// them can come from different fonts, and a line that mixes fonts is taller
+  /// than a word alone, so without this the message gets shorter when its
+  /// tokens arrive and each word is laid out by itself (#10160).
+  static StrutStyle _rtlStrut(TextStyle style) =>
+      StrutStyle.fromTextStyle(style, forceStrutHeight: true);
 
   /// How many line breaks [_renderWithLineBreaks] puts after [node].
   static int _lineBreaksAfter(dom.Node node, List<dom.Element> onlyElements) {
@@ -787,6 +817,9 @@ class HtmlMessage extends StatelessWidget {
                           style: existingStyle,
                           linkStyle: linkStyle,
                           textDirection: pangeaMessageEvent?.textDirection,
+                          strutStyle: _isRightToLeft
+                              ? _rtlStrut(existingStyle)
+                              : null,
                           underlineColor: TokenRenderingUtil.underlineColor(
                             context,
                             underlineColor,
