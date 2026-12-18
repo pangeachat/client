@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-17 09:45:09.968924",
+    "@@last_modified": "2026-12-18 13:28:58.231153",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -8082,11 +8082,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Inspelningen misslyckades. Kontrollera dina ljudbehörigheter och försök igen.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Om mig",
     "@aboutMeHint": {
         "type": "String",
@@ -9904,7 +9899,6 @@
     "readAloudNoVoiceAndroid": "Din enhet har ingen högkvalitativ {language}-röst ännu. Installera röstdata för din text-till-tal-motor och försök sedan igen.",
     "readAloudOpenVoiceSettings": "Öppna röstinställningar",
     "streamingSttDegradedLiveBanner": "Direkttranskribering körs på en reservtjänst. Kvaliteten kan variera, vänligen kontrollera texten.",
-    "streamingSttDegradedToBatchBanner": "Direkttranskribering är inte tillgänglig just nu. Ditt meddelande transkriberades på standardvis, utan direktredigering. Vi arbetar med att återställa den.",
     "streamingSttLanguageUnsupportedBanner": "Direkttranskribering är inte tillgänglig för det här språket ännu. Vi arbetar på det.",
     "formLabel": "{name} formulär",
     "botDisplayName": "Pangea Bot",
@@ -10516,9 +10510,6 @@
     "playLevelHardTileLine": "Röstsamtal",
     "moderationRefusedName": "Ett automatiskt filter tillåter inte detta namn. Välj ett annat namn. Om du tror att detta är ett misstag, berätta det för din lärare.",
     "moderationRefusedUsername": "Ett automatiskt filter tillåter inte detta användarnamn. Välj ett annat användarnamn. Om du tror att detta är ett misstag, berätta det för din lärare.",
-    "accountPausedByCourse": "{course} har pausat ditt konto. För att fråga om det, meddela kursens administratörer.",
-    "accountPausedByYourCourse": "Din kurs har pausat ditt konto. För att fråga om det, meddela kursens administratörer.",
-    "accountPausedByPangea": "Pangea har pausat ditt konto. För att fråga om det, meddela Pangeas support.",
     "accountPausedSendRetry": "Kunde inte skicka. Försök igen om en stund.",
     "translationOffInMedium": "Översättning är avstängd i {level}.",
     "writingHelpOffInMedium": "Skrivhjälp är avstängd i {level}.",
@@ -10534,5 +10525,26 @@
     "grammarPractice": "Grammatikövning",
     "vocabPractice": "Ordförrådsövning",
     "courseInviteEmailHint": "Använd {email} så att din kurs hittar dig.",
-    "courseInviteOtherEmailMessage": "Du kommer fortfarande att gå med i kursen."
+    "courseInviteOtherEmailMessage": "Du kommer fortfarande att gå med i kursen.",
+    "accountPausedByCourse": "{course} har pausat ditt konto. För frågor, kontakta kursens administratörer.",
+    "accountPausedByYourCourse": "Din kurs har pausat ditt konto. För frågor, kontakta kursens administratörer.",
+    "accountPausedByPangea": "Pangea har pausat ditt konto. För frågor, kontakta Pangeas support.",
+    "voiceMessageHoldOrTap": "Håll in eller tryck för att spela in ett röstmeddelande",
+    "recordingHoldHint": "Släpp för att skicka, dra åt vänster för att avbryta",
+    "recordingSending": "Skickar ditt röstmeddelande…",
+    "recordingSent": "Röstmeddelande skickat",
+    "recordingCanceled": "Inspelning avbruten",
+    "recordingCheckWords": "Inspelningen stoppades. Kontrollera dina ord och skicka sedan.",
+    "recordingLetGoTooSoon": "Inget spelades in. Fortsätt att hålla in medan du pratar, eller tryck en gång för att spela in handsfree.",
+    "recordingNoSound": "Inget ljud spelades in, så inget skickades. Kontrollera din mikrofon och försök igen.",
+    "recordingSendFailed": "Ditt röstmeddelande skickades inte. Du kan försöka igen.",
+    "recordingLiveWordsStopped": "Live-transkribering stoppades, men du spelar fortfarande in. Ditt meddelande kommer att transkriberas när du skickar det.",
+    "recordingLimitReached": "Inspelningen stoppades vid 5-minutersgränsen. Du kan fortfarande skicka det du sa.",
+    "recordingInterrupted": "Ett samtal eller en annan app stoppade inspelningen. Du kan fortfarande skicka det du sa.",
+    "recordingMicrophoneStopped": "Mikrofonen slutade fungera. Du kan fortfarande skicka det du sa.",
+    "recordingMicrophoneOffTitle": "Mikrofonen är avstängd",
+    "recordingMicrophoneOffApp": "För att spela in ett röstmeddelande, tillåt Pangea Chat att använda mikrofonen i enhetens inställningar. Försök sedan igen.",
+    "recordingMicrophoneOffWeb": "För att spela in ett röstmeddelande, tillåt mikrofonen för denna webbplats i din webbläsares inställningar. Försök sedan igen.",
+    "recordingMicrophoneUnavailable": "Mikrofonen startade inte. Kontrollera att den är ansluten och att ingen annan app använder den, försök sedan igen.",
+    "recordingPaused": "Inspelning pausad"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-17 09:45:01.481349",
+    "@@last_modified": "2026-12-18 13:28:45.851919",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -5929,11 +5929,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "La grabación falló. Por favor, verifica tus permisos de audio y vuelve a intentarlo.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Acerca de mí",
     "@aboutMeHint": {
         "type": "String",
@@ -7669,7 +7664,6 @@
     "readAloudNoVoiceAndroid": "Tu dispositivo aún no tiene una voz de {language} de alta calidad. Instala los datos de voz para tu motor de texto a voz y vuelve a intentarlo.",
     "readAloudOpenVoiceSettings": "Abrir ajustes de voz",
     "streamingSttDegradedLiveBanner": "La transcripción en vivo se está ejecutando en un servicio de respaldo. La calidad puede variar, por favor, revisa el texto.",
-    "streamingSttDegradedToBatchBanner": "La transcripción en vivo no está disponible en este momento. Tu mensaje fue transcrito de la manera estándar, sin edición en vivo. Estamos trabajando para restaurarla.",
     "streamingSttLanguageUnsupportedBanner": "La transcripción en vivo aún no está disponible para este idioma. Estamos trabajando en ello.",
     "formLabel": "Formulario de {name}",
     "botDisplayName": "Pangea Bot",
@@ -8277,9 +8271,6 @@
     "playLevelHardTileLine": "Llamada de voz",
     "moderationRefusedName": "Un filtro automático no permite este nombre. Por favor, elige otro nombre. Si crees que es un error, díselo a tu profesor.",
     "moderationRefusedUsername": "Un filtro automático no permite este nombre de usuario. Por favor, elige otro nombre de usuario. Si crees que es un error, díselo a tu profesor.",
-    "accountPausedByCourse": "{course} ha pausado tu cuenta. Para preguntar al respecto, envía un mensaje a los administradores del curso.",
-    "accountPausedByYourCourse": "Tu curso ha pausado tu cuenta. Para preguntar al respecto, envía un mensaje a los administradores de tu curso.",
-    "accountPausedByPangea": "Pangea ha pausado tu cuenta. Para preguntar al respecto, envía un mensaje al soporte de Pangea.",
     "accountPausedSendRetry": "No se pudo enviar. Inténtalo de nuevo en un momento.",
     "translationOffInMedium": "La traducción está desactivada en {level}.",
     "writingHelpOffInMedium": "La ayuda para escribir está desactivada en {level}.",
@@ -8295,5 +8286,26 @@
     "grammarPractice": "Práctica de gramática",
     "vocabPractice": "Práctica de vocabulario",
     "courseInviteEmailHint": "Usa {email} para que tu curso te encuentre.",
-    "courseInviteOtherEmailMessage": "De todas formas te unirás al curso."
+    "courseInviteOtherEmailMessage": "De todas formas te unirás al curso.",
+    "accountPausedByCourse": "{course} ha pausado tu cuenta. Para preguntar al respecto, contacta a los administradores del curso.",
+    "accountPausedByYourCourse": "Tu curso ha pausado tu cuenta. Para preguntar al respecto, contacta a los administradores de tu curso.",
+    "accountPausedByPangea": "Pangea ha pausado tu cuenta. Para preguntar al respecto, contacta al soporte de Pangea.",
+    "voiceMessageHoldOrTap": "Mantén presionado o toca para grabar un mensaje de voz",
+    "recordingHoldHint": "Suelta para enviar, desliza a la izquierda para cancelar",
+    "recordingSending": "Enviando tu mensaje de voz…",
+    "recordingSent": "Mensaje de voz enviado",
+    "recordingCanceled": "Grabación cancelada",
+    "recordingCheckWords": "Grabación detenida. Revisa tus palabras y luego envía.",
+    "recordingLetGoTooSoon": "No se grabó nada. Sigue presionando mientras hablas, o toca una vez para grabar sin manos.",
+    "recordingNoSound": "No se grabó ningún sonido, así que no se envió nada. Revisa tu micrófono e inténtalo de nuevo.",
+    "recordingSendFailed": "Tu mensaje de voz no se envió. Puedes intentarlo de nuevo.",
+    "recordingLiveWordsStopped": "La transcripción en vivo se detuvo, pero sigues grabando. Tu mensaje se transcribirá cuando lo envíes.",
+    "recordingLimitReached": "La grabación se detuvo al límite de 5 minutos. Aún puedes enviar lo que dijiste.",
+    "recordingInterrupted": "Una llamada u otra aplicación detuvo la grabación. Aún puedes enviar lo que dijiste.",
+    "recordingMicrophoneStopped": "El micrófono dejó de funcionar. Aún puedes enviar lo que dijiste.",
+    "recordingMicrophoneOffTitle": "El micrófono está apagado",
+    "recordingMicrophoneOffApp": "Para grabar un mensaje de voz, permite que Pangea Chat use el micrófono en la configuración de tu dispositivo. Luego, inténtalo de nuevo.",
+    "recordingMicrophoneOffWeb": "Para grabar un mensaje de voz, permite el micrófono para este sitio en la configuración de tu navegador. Luego, inténtalo de nuevo.",
+    "recordingMicrophoneUnavailable": "El micrófono no se inició. Verifica que esté conectado y que ninguna otra aplicación lo esté usando, luego inténtalo de nuevo.",
+    "recordingPaused": "Grabación en pausa"
 }

@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-17 09:45:02.002278",
+    "@@last_modified": "2026-12-18 13:28:46.623804",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -7738,11 +7738,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Äänityksen tallentaminen epäonnistui. Tarkista äänioikeutesi ja yritä uudelleen.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "changedTheChatDescription": "{username} muutti keskustelun kuvauksen",
     "changedTheChatName": "{username} muutti keskustelun nimeä",
     "@changedTheChatDescription": {
@@ -9429,7 +9424,6 @@
     "readAloudNoVoiceAndroid": "Laitteellasi ei ole vielä laadukasta {language}-ääntä. Asenna äänidata tekstistä puheeksi -moottorillesi ja yritä sitten uudelleen.",
     "readAloudOpenVoiceSettings": "Avaa ääniasetukset",
     "streamingSttDegradedLiveBanner": "Suora transkriptio toimii varapalvelun kautta. Laatu voi vaihdella, tarkista teksti.",
-    "streamingSttDegradedToBatchBanner": "Suora transkriptio ei ole tällä hetkellä käytettävissä. Viestisi transkriptoitiin tavallisella tavalla ilman reaaliaikaista muokkausta. Pyrimme palauttamaan sen.",
     "streamingSttLanguageUnsupportedBanner": "Suora transkriptio ei ole vielä saatavilla tälle kielelle. Työskentelemme asian parissa.",
     "formLabel": "{name}-lomake",
     "botDisplayName": "Pangea Bot",
@@ -10041,9 +10035,6 @@
     "playLevelHardTileLine": "Äänipuhelu",
     "moderationRefusedName": "Automaattinen suodatin ei salli tätä nimeä. Valitse toinen nimi. Jos uskot tämän olevan virhe, kerro siitä opettajallesi.",
     "moderationRefusedUsername": "Automaattinen suodatin ei salli tätä käyttäjänimeä. Valitse toinen käyttäjänimi. Jos uskot tämän olevan virhe, kerro siitä opettajallesi.",
-    "accountPausedByCourse": "{course} on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti kurssin ylläpitäjille.",
-    "accountPausedByYourCourse": "Kurssisi on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti kurssisi ylläpitäjille.",
-    "accountPausedByPangea": "Pangea on keskeyttänyt tilisi. Kysy asiasta lähettämällä viesti Pangean tukeen.",
     "accountPausedSendRetry": "Lähetys epäonnistui. Yritä uudelleen hetken kuluttua.",
     "translationOffInMedium": "Käännös on pois päältä tasolla {level}.",
     "writingHelpOffInMedium": "Kirjoitusapu on pois päältä tasolla {level}.",
@@ -10059,5 +10050,26 @@
     "grammarPractice": "Kielioppiharjoittelu",
     "vocabPractice": "Sanastoharjoittelu",
     "courseInviteEmailHint": "Käytä sähköpostiosoitetta {email}, jotta kurssisi löytää sinut.",
-    "courseInviteOtherEmailMessage": "Liityt silti kurssille."
+    "courseInviteOtherEmailMessage": "Liityt silti kurssille.",
+    "accountPausedByCourse": "{course} on keskeyttänyt tilisi. Voit kysyä asiasta ottamalla yhteyttä kurssin ylläpitäjiin.",
+    "accountPausedByYourCourse": "Kurssisi on keskeyttänyt tilisi. Voit kysyä asiasta ottamalla yhteyttä kurssisi ylläpitäjiin.",
+    "accountPausedByPangea": "Pangea on keskeyttänyt tilisi. Voit kysyä asiasta ottamalla yhteyttä Pangean tukeen.",
+    "voiceMessageHoldOrTap": "Pidä painettuna tai napauta ääniviestin nauhoittamiseksi",
+    "recordingHoldHint": "Vapauta lähettääksesi, liu'uta vasemmalle peruuttaaksesi",
+    "recordingSending": "Ääniviestiä lähetetään…",
+    "recordingSent": "Ääniviesti lähetetty",
+    "recordingCanceled": "Tallennus peruutettu",
+    "recordingCheckWords": "Tallennus pysäytetty. Tarkista sanasi ja lähetä sitten.",
+    "recordingLetGoTooSoon": "Mitään ei tallennettu. Pidä painettuna puhuessasi tai napauta kerran tallentaaksesi handsfree-tilassa.",
+    "recordingNoSound": "Ääntä ei tallennettu, joten mitään ei lähetetty. Tarkista mikrofonisi ja yritä uudelleen.",
+    "recordingSendFailed": "Ääniviestiäsi ei lähetetty. Voit yrittää uudelleen.",
+    "recordingLiveWordsStopped": "Live-transkriptio pysähtyi, mutta tallennat edelleen. Viestisi transkriboidaan, kun lähetät sen.",
+    "recordingLimitReached": "Tallennus pysähtyi 5 minuutin rajaan. Voit silti lähettää sen, mitä sanoit.",
+    "recordingInterrupted": "Puhelu tai toinen sovellus keskeytti tallennuksen. Voit silti lähettää sen, mitä sanoit.",
+    "recordingMicrophoneStopped": "Mikrofoni lakkasi toimimasta. Voit silti lähettää sen, mitä sanoit.",
+    "recordingMicrophoneOffTitle": "Mikrofoni on pois päältä",
+    "recordingMicrophoneOffApp": "Voit tallentaa ääniviestin sallimalla Pangea Chatin käyttää mikrofonia laitteesi asetuksissa. Yritä sitten uudelleen.",
+    "recordingMicrophoneOffWeb": "Voit tallentaa ääniviestin sallimalla mikrofonin tälle sivustolle selaimesi asetuksissa. Yritä sitten uudelleen.",
+    "recordingMicrophoneUnavailable": "Mikrofoni ei käynnistynyt. Tarkista, että se on kytketty ja ettei mikään muu sovellus käytä sitä, ja yritä sitten uudelleen.",
+    "recordingPaused": "Tallennus keskeytetty"
 }

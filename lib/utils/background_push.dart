@@ -94,6 +94,11 @@ class BackgroundPush {
       FirebaseMessaging.instance.getInitialMessage().then(_onOpenNotification);
       FirebaseMessaging.onMessageOpenedApp.listen(_onOpenNotification);
       FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+      if (PlatformInfos.isIOS) {
+        // The listener registers itself with the binding and lives as long as
+        // the app, like this instance.
+        AppLifecycleListener(onResume: _openTappedLaunchPush);
+      }
       // Pangea#
       mainIsolateReceivePort?.listen((message) async {
         try {
@@ -225,6 +230,18 @@ class BackgroundPush {
   }
 
   // #Pangea
+  /// A push can make iOS start a closed app in the background. The Firebase
+  /// plugin then keeps that push as the launch notification, and when the
+  /// person later taps it, reports the tap only through getInitialMessage,
+  /// never through onMessageOpenedApp. The startup call to getInitialMessage
+  /// came before the tap and found nothing, so ask again whenever the app
+  /// comes to the front. The plugin answers once, and only after a tap on
+  /// that push (#10175).
+  void _openTappedLaunchPush() => FirebaseMessaging.instance
+      .getInitialMessage()
+      .then(_onOpenNotification)
+      .catchError((e, s) => ErrorHandler.logError(e: e, s: s, data: {}));
+
   Future<void> _onOpenNotification(RemoteMessage? message) async {
     // Early return if no room_id.
     final roomId = message?.data['room_id'];
@@ -736,18 +753,16 @@ class UPFunctions extends UnifiedPushFunctions {
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // Required for background isolate
   WidgetsFlutterBinding.ensureInitialized();
-  final instance = BackgroundPush._instance;
-  if (instance != null) {
-    // The main isolate is alive and already showing this through onMessage.
-    await instance._onOpenNotification(message);
-    return;
-  }
-  // onBackgroundMessage is registered on every platform, and every iOS push
-  // carries content-available, so this also runs on a backgrounded iPhone.
-  // iOS already shows the notification itself and decorates it in the
-  // notification service extension; building a second one here would
-  // duplicate it.
-  if (!PlatformInfos.isAndroid) return;
+  // Every iOS push carries content-available, so a push that arrives while
+  // the app is in the background also runs this, in the app's main isolate,
+  // where the instance is live. iOS already shows the notification itself and
+  // decorates it in the notification service extension, so building a second
+  // one here would duplicate it. The app does nothing more until the person
+  // taps it: a tap arrives through onMessageOpenedApp or getInitialMessage.
+  // Handling delivery as a tap recorded the notice as opened and moved the
+  // app with no tap (#10175). On Android this runs in its own isolate, where
+  // there is no instance, and the app draws the notification.
+  if (BackgroundPush._instance != null || !PlatformInfos.isAndroid) return;
   await BackgroundPushNotification.show(message.data);
 }
 

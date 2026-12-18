@@ -12,11 +12,13 @@ void main() {
     // The scenarios are sized to a 300 XP threshold; the shipped default
     // (the Standard preset) is not what they test.
     int xpToComplete = 300,
+    Map<String, DateTime> dueAtByLo = const {},
   }) => CourseLoOutline(
     courseId: courseId,
     orderedLoIds: seq,
     activityIdsByLo: acts,
     xpToComplete: xpToComplete,
+    dueAtByLo: dueAtByLo,
   );
 
   /// Rollups are per course (#7771); these single-course cases read 'c1'.
@@ -311,6 +313,94 @@ void main() {
 
     test('the empty resolution is fail-soft (always 0)', () {
       expect(ProgressionResolution.empty.missionGradient(['m1']), 0);
+    });
+  });
+
+  // The teacher's due dates put the class on m3 of m1 to m5 (#9504).
+  group('resolveProgression — due dates', () {
+    final now = DateTime.utc(2026, 12, 16, 12);
+    DateTime inDays(int days) => now.add(Duration(days: days));
+
+    final classOnM3 = {
+      'm1': inDays(-9),
+      'm2': inDays(-2),
+      'm3': inDays(2),
+      'm4': inDays(9),
+      'm5': inDays(16),
+    };
+
+    /// The learner has completed [done]; [unplayable] has no activities.
+    QuestProgress resolve(
+      List<String> done, {
+      Map<String, DateTime>? dueAtByLo,
+      String? unplayable,
+    }) {
+      const seq = ['m1', 'm2', 'm3', 'm4', 'm5'];
+      return resolveProgression(
+        outlines: [
+          outline(seq, {
+            for (final id in seq) id: {if (id != unplayable) 'a-$id'},
+          }, dueAtByLo: dueAtByLo ?? classOnM3),
+        ],
+        xpByActivity: {for (final id in done) 'a-$id': 300},
+        now: now,
+      ).quests.single;
+    }
+
+    test('the next Mission is the class\'s, ahead of one the learner '
+        'missed', () {
+      expect(resolve(['m1']).anchorMissionId, 'm3');
+    });
+
+    test('once the class\'s is complete, the missed one is next, then the '
+        'course goes on', () {
+      expect(resolve(['m1', 'm3']).anchorMissionId, 'm2');
+      expect(resolve(['m1', 'm2', 'm3']).anchorMissionId, 'm4');
+    });
+
+    test('after the last due date, course order decides again', () {
+      final ended = {
+        for (final entry in classOnM3.entries)
+          entry.key: entry.value.subtract(const Duration(days: 30)),
+      };
+      expect(resolve(['m1'], dueAtByLo: ended).anchorMissionId, 'm2');
+    });
+
+    test('a Mission with nothing to play is never the class\'s', () {
+      expect(resolve(['m1'], unplayable: 'm3').anchorMissionId, 'm4');
+    });
+
+    test('a finished course has no next Mission, dates ahead or not', () {
+      final done = ['m1', 'm2', 'm3', 'm4', 'm5'];
+      expect(resolve(done).anchorMissionId, isNull);
+    });
+
+    test('the gradient ranks the missed Mission right after the class\'s, '
+        'ahead of later ones', () {
+      final quest = resolve(['m1']);
+      expect(quest.missionGradient({'m3'}), closeTo(1.0, 1e-9));
+      expect(quest.missionGradient({'m2'}), closeTo(1 - 1 / 3, 1e-9));
+      expect(quest.missionGradient({'m4'}), closeTo(1 - 2 / 3, 1e-9));
+      expect(quest.missionGradient({'m5'}), 0);
+      expect(quest.missionGradient({'m1'}), 0); // complete
+    });
+
+    test('a learner in step with the class, or done with its Mission, gets '
+        'the ranking of an undated course', () {
+      for (final done in [
+        ['m1', 'm2'],
+        ['m1', 'm3'],
+      ]) {
+        final dated = resolve(done);
+        final undated = resolve(done, dueAtByLo: const {});
+        for (final id in dated.orderedMissionIds) {
+          expect(
+            dated.missionGradient({id}),
+            undated.missionGradient({id}),
+            reason: '$id with $done complete',
+          );
+        }
+      }
     });
   });
 

@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-17 09:45:00.923565",
+    "@@last_modified": "2026-12-18 13:28:45.514850",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -8484,11 +8484,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Optagelse mislykkedes. Tjek venligst dine lydtilladelser og prøv igen.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Om mig",
     "@aboutMeHint": {
         "type": "String",
@@ -10306,7 +10301,6 @@
     "readAloudNoVoiceAndroid": "Din enhed har endnu ikke en {language}-stemme af høj kvalitet. Installer stemmedata til din tekst-til-tale-motor, og prøv derefter igen.",
     "readAloudOpenVoiceSettings": "Åbn stemmeindstillinger",
     "streamingSttDegradedLiveBanner": "Live transskription kører på en backup-tjeneste. Kvaliteten kan variere, tjek venligst teksten.",
-    "streamingSttDegradedToBatchBanner": "Live transskription er ikke tilgængelig lige nu. Din besked blev transskriberet på standardmåden, uden live redigering. Vi arbejder på at genoprette den.",
     "streamingSttLanguageUnsupportedBanner": "Live transskription er endnu ikke tilgængelig for dette sprog. Vi arbejder på det.",
     "formLabel": "{name} form",
     "botDisplayName": "Pangea Bot",
@@ -10918,9 +10912,6 @@
     "playLevelHardTileLine": "Stemmekald",
     "moderationRefusedName": "Et automatisk filter tillader ikke dette navn. Vælg venligst et andet navn. Hvis du mener, at dette er en fejl, bedes du kontakte din lærer.",
     "moderationRefusedUsername": "Et automatisk filter tillader ikke dette brugernavn. Vælg venligst et andet brugernavn. Hvis du mener, at dette er en fejl, bedes du kontakte din lærer.",
-    "accountPausedByCourse": "{course} har sat din konto på pause. For at spørge ind til det, send en besked til kursets administratorer.",
-    "accountPausedByYourCourse": "Dit kursus har sat din konto på pause. For at spørge ind til det, send en besked til dit kursus' administratorer.",
-    "accountPausedByPangea": "Pangea har sat din konto på pause. For at spørge ind til det, send en besked til Pangea support.",
     "accountPausedSendRetry": "Kunne ikke sende. Prøv igen om et øjeblik.",
     "translationOffInMedium": "Oversættelse er slået fra i {level}.",
     "writingHelpOffInMedium": "Skrivehjælp er slået fra i {level}.",
@@ -10936,5 +10927,26 @@
     "grammarPractice": "Grammatikøvelse",
     "vocabPractice": "Ordforrådsøvelse",
     "courseInviteEmailHint": "Brug {email}, så dit kursus kan finde dig.",
-    "courseInviteOtherEmailMessage": "Du vil stadig deltage i kurset."
+    "courseInviteOtherEmailMessage": "Du vil stadig deltage i kurset.",
+    "accountPausedByCourse": "{course} har sat din konto på pause. For at spørge ind til det, kontakt kursets administratorer.",
+    "accountPausedByYourCourse": "Dit kursus har sat din konto på pause. For at spørge ind til det, kontakt dit kursus' administratorer.",
+    "accountPausedByPangea": "Pangea har sat din konto på pause. For at spørge ind til det, kontakt Pangea support.",
+    "voiceMessageHoldOrTap": "Hold eller tryk for at optage en talebesked",
+    "recordingHoldHint": "Slip for at sende, skub til venstre for at annullere",
+    "recordingSending": "Sender din talebesked…",
+    "recordingSent": "Talebesked sendt",
+    "recordingCanceled": "Optagelse annulleret",
+    "recordingCheckWords": "Optagelse stoppet. Tjek dine ord, og send derefter.",
+    "recordingLetGoTooSoon": "Intet blev optaget. Bliv ved med at holde, mens du taler, eller tryk én gang for at optage håndfrit.",
+    "recordingNoSound": "Ingen lyd blev optaget, så intet blev sendt. Tjek din mikrofon og prøv igen.",
+    "recordingSendFailed": "Din talebesked blev ikke sendt. Du kan prøve igen.",
+    "recordingLiveWordsStopped": "Live-transskription stoppet, men du optager stadig. Din besked vil blive transskriberet, når du sender den.",
+    "recordingLimitReached": "Optagelse stoppet ved 5-minutters grænsen. Du kan stadig sende det, du sagde.",
+    "recordingInterrupted": "Et opkald eller en anden app stoppede optagelsen. Du kan stadig sende det, du sagde.",
+    "recordingMicrophoneStopped": "Mikrofonen holdt op med at virke. Du kan stadig sende det, du sagde.",
+    "recordingMicrophoneOffTitle": "Mikrofonen er slået fra",
+    "recordingMicrophoneOffApp": "For at optage en talebesked skal du give Pangea Chat tilladelse til at bruge mikrofonen i din enheds indstillinger. Prøv derefter igen.",
+    "recordingMicrophoneOffWeb": "For at optage en talebesked skal du give tilladelse til mikrofonen for dette websted i din browsers indstillinger. Prøv derefter igen.",
+    "recordingMicrophoneUnavailable": "Mikrofonen startede ikke. Tjek, at den er tilsluttet, og at ingen anden app bruger den, og prøv derefter igen.",
+    "recordingPaused": "Optagelse sat på pause"
 }

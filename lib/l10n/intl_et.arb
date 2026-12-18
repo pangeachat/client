@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-17 09:45:01.534290",
+    "@@last_modified": "2026-12-18 13:28:46.423183",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -7761,11 +7761,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Salvestamine ebaõnnestus. Palun kontrollige oma heliõigusi ja proovige uuesti.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Minust",
     "@aboutMeHint": {
         "type": "String",
@@ -9389,7 +9384,6 @@
     "readAloudNoVoiceAndroid": "Teie seadmes pole veel kvaliteetset {language} häält. Installige oma kõnesünteesi mootori jaoks häälandmed ja proovige uuesti.",
     "readAloudOpenVoiceSettings": "Ava hääleseaded",
     "streamingSttDegradedLiveBanner": "Reaalajas transkriptsioon töötab varuteenusega. Kvaliteet võib varieeruda, palun kontrollige teksti.",
-    "streamingSttDegradedToBatchBanner": "Reaalajas transkriptsioon pole praegu saadaval. Teie sõnum transkribeeriti tavapärasel viisil, ilma reaalajas redigeerimiseta. Töötame selle taastamise kallal.",
     "streamingSttLanguageUnsupportedBanner": "Reaalajas transkriptsioon pole selle keele jaoks veel saadaval. Töötame selle kallal.",
     "formLabel": "{name} vorm",
     "botDisplayName": "Pangea Bot",
@@ -10001,9 +9995,6 @@
     "playLevelHardTileLine": "Kõne",
     "moderationRefusedName": "Automaatne filter ei luba seda nime. Palun vali teine nimi. Kui arvad, et tegemist on veaga, teata sellest oma õpetajale.",
     "moderationRefusedUsername": "Automaatne filter ei luba seda kasutajanime. Palun vali teine kasutajanimi. Kui arvad, et tegemist on veaga, teata sellest oma õpetajale.",
-    "accountPausedByCourse": "{course} on teie konto peatanud. Selle kohta küsimiseks saatke sõnum kursuse administraatoritele.",
-    "accountPausedByYourCourse": "Teie kursus on teie konto peatanud. Selle kohta küsimiseks saatke sõnum oma kursuse administraatoritele.",
-    "accountPausedByPangea": "Pangea on teie konto peatanud. Selle kohta küsimiseks saatke sõnum Pangea toele.",
     "accountPausedSendRetry": "Ei saanud saata. Proovige mõne aja pärast uuesti.",
     "translationOffInMedium": "Tõlge on {level} välja lülitatud.",
     "writingHelpOffInMedium": "Kirjutamisabi on {level} välja lülitatud.",
@@ -10019,5 +10010,26 @@
     "grammarPractice": "Grammatikaharjutus",
     "vocabPractice": "Sõnavaraharjutus",
     "courseInviteEmailHint": "Kasuta {email}, et kursus sind leiaks.",
-    "courseInviteOtherEmailMessage": "Liitud kursusega ikkagi."
+    "courseInviteOtherEmailMessage": "Liitud kursusega ikkagi.",
+    "accountPausedByCourse": "{course} on teie konto peatanud. Selle kohta küsimiseks võtke ühendust kursuse administraatoritega.",
+    "accountPausedByYourCourse": "Teie kursus on teie konto peatanud. Selle kohta küsimiseks võtke ühendust oma kursuse administraatoritega.",
+    "accountPausedByPangea": "Pangea on teie konto peatanud. Selle kohta küsimiseks võtke ühendust Pangea toega.",
+    "voiceMessageHoldOrTap": "Hoidke või puudutage häälsõnumi salvestamiseks",
+    "recordingHoldHint": "Vabastage saatmiseks, libistage vasakule tühistamiseks",
+    "recordingSending": "Häälsõnumi saatmine…",
+    "recordingSent": "Häälsõnum saadetud",
+    "recordingCanceled": "Salvestamine tühistatud",
+    "recordingCheckWords": "Salvestamine peatatud. Kontrollige oma sõnu, seejärel saatke.",
+    "recordingLetGoTooSoon": "Midagi ei salvestatud. Hoidke rääkimise ajal all või puudutage üks kord käed-vabad salvestamiseks.",
+    "recordingNoSound": "Heli ei salvestatud, seega midagi ei saadetud. Kontrollige mikrofoni ja proovige uuesti.",
+    "recordingSendFailed": "Teie häälsõnumit ei saadetud. Võite uuesti proovida.",
+    "recordingLiveWordsStopped": "Reaalajas transkriptsioon peatati, kuid te salvestate endiselt. Teie sõnum transkribeeritakse, kui selle saadate.",
+    "recordingLimitReached": "Salvestamine peatati 5-minutilise piirangu tõttu. Saate siiski saata selle, mida ütlesite.",
+    "recordingInterrupted": "Kõne või muu rakendus peatas salvestamise. Saate siiski saata selle, mida ütlesite.",
+    "recordingMicrophoneStopped": "Mikrofon lakkas töötamast. Saate siiski saata selle, mida ütlesite.",
+    "recordingMicrophoneOffTitle": "Mikrofon on välja lülitatud",
+    "recordingMicrophoneOffApp": "Häälsõnumi salvestamiseks lubage Pangea Chatil kasutada mikrofoni oma seadme seadetes. Seejärel proovige uuesti.",
+    "recordingMicrophoneOffWeb": "Häälsõnumi salvestamiseks lubage selle saidi mikrofon oma brauseri seadetes. Seejärel proovige uuesti.",
+    "recordingMicrophoneUnavailable": "Mikrofon ei käivitunud. Kontrollige, kas see on ühendatud ja et ükski teine rakendus seda ei kasuta, seejärel proovige uuesti.",
+    "recordingPaused": "Salvestamine peatatud"
 }

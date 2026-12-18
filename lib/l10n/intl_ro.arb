@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-17 09:45:08.487322",
+    "@@last_modified": "2026-12-18 13:28:56.351894",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -8296,11 +8296,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Înregistrarea a eșuat. Vă rugăm să verificați permisiunile audio și să încercați din nou.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Despre mine",
     "@aboutMeHint": {
         "type": "String",
@@ -10118,7 +10113,6 @@
     "readAloudNoVoiceAndroid": "Dispozitivul dvs. nu are încă o voce {language} de înaltă calitate. Instalați date vocale pentru motorul dvs. text-to-speech, apoi încercați din nou.",
     "readAloudOpenVoiceSettings": "Deschideți setările vocale",
     "streamingSttDegradedLiveBanner": "Transcrierea live rulează pe un serviciu de rezervă. Calitatea poate varia, vă rugăm să verificați textul.",
-    "streamingSttDegradedToBatchBanner": "Transcrierea live nu este disponibilă momentan. Mesajul dumneavoastră a fost transcris în mod standard, fără editare live. Lucrăm la remedierea situației.",
     "streamingSttLanguageUnsupportedBanner": "Transcrierea live nu este încă disponibilă pentru această limbă. Lucrăm la asta.",
     "formLabel": "Formular {name}",
     "botDisplayName": "Robotul Pangea",
@@ -10730,9 +10724,6 @@
     "playLevelHardTileLine": "Apel vocal",
     "moderationRefusedName": "Un filtru automat nu permite acest nume. Te rugăm să alegi un alt nume. Dacă crezi că este o greșeală, anunță-ți profesorul.",
     "moderationRefusedUsername": "Un filtru automat nu permite acest nume de utilizator. Te rugăm să alegi un alt nume de utilizator. Dacă crezi că este o greșeală, anunță-ți profesorul.",
-    "accountPausedByCourse": "{course} ți-a pus contul pe pauză. Pentru a întreba despre asta, trimite un mesaj administratorilor cursului.",
-    "accountPausedByYourCourse": "Cursul tău ți-a pus contul pe pauză. Pentru a întreba despre asta, trimite un mesaj administratorilor cursului tău.",
-    "accountPausedByPangea": "Pangea ți-a pus contul pe pauză. Pentru a întreba despre asta, trimite un mesaj asistenței Pangea.",
     "accountPausedSendRetry": "Nu s-a putut trimite. Încearcă din nou mai târziu.",
     "translationOffInMedium": "Traducerea este dezactivată în {level}.",
     "writingHelpOffInMedium": "Asistența la scriere este dezactivată în {level}.",
@@ -10748,5 +10739,26 @@
     "grammarPractice": "Exersare gramatică",
     "vocabPractice": "Exersare vocabular",
     "courseInviteEmailHint": "Folosește {email} pentru ca cursul să te găsească.",
-    "courseInviteOtherEmailMessage": "Te vei alătura oricum cursului."
+    "courseInviteOtherEmailMessage": "Te vei alătura oricum cursului.",
+    "accountPausedByCourse": "{course} ți-a întrerupt contul. Pentru a întreba despre aceasta, contactează administratorii cursului.",
+    "accountPausedByYourCourse": "Cursul tău ți-a întrerupt contul. Pentru a întreba despre aceasta, contactează administratorii cursului tău.",
+    "accountPausedByPangea": "Pangea ți-a întrerupt contul. Pentru a întreba despre aceasta, contactează asistența Pangea.",
+    "voiceMessageHoldOrTap": "Ține apăsat sau atinge pentru a înregistra un mesaj vocal",
+    "recordingHoldHint": "Eliberează pentru a trimite, glisează la stânga pentru a anula",
+    "recordingSending": "Se trimite mesajul tău vocal…",
+    "recordingSent": "Mesaj vocal trimis",
+    "recordingCanceled": "Înregistrare anulată",
+    "recordingCheckWords": "Înregistrare oprită. Verifică-ți cuvintele, apoi trimite.",
+    "recordingLetGoTooSoon": "Nu s-a înregistrat nimic. Ține apăsat în timp ce vorbești sau atinge o dată pentru a înregistra fără a ține apăsat.",
+    "recordingNoSound": "Nu s-a înregistrat niciun sunet, așa că nu s-a trimis nimic. Verifică-ți microfonul și încearcă din nou.",
+    "recordingSendFailed": "Mesajul tău vocal nu a fost trimis. Poți încerca din nou.",
+    "recordingLiveWordsStopped": "Transcrierea în timp real s-a oprit, dar încă înregistrezi. Mesajul tău va fi transcris când îl vei trimite.",
+    "recordingLimitReached": "Înregistrarea s-a oprit la limita de 5 minute. Poți trimite în continuare ce ai spus.",
+    "recordingInterrupted": "Un apel sau o altă aplicație a oprit înregistrarea. Poți trimite în continuare ce ai spus.",
+    "recordingMicrophoneStopped": "Microfonul a încetat să funcționeze. Poți trimite în continuare ce ai spus.",
+    "recordingMicrophoneOffTitle": "Microfonul este oprit",
+    "recordingMicrophoneOffApp": "Pentru a înregistra un mesaj vocal, permite aplicației Pangea Chat să utilizeze microfonul în setările dispozitivului tău. Apoi încearcă din nou.",
+    "recordingMicrophoneOffWeb": "Pentru a înregistra un mesaj vocal, permite microfonul pentru acest site în setările browserului tău. Apoi încearcă din nou.",
+    "recordingMicrophoneUnavailable": "Microfonul nu a pornit. Verifică dacă este conectat și dacă nicio altă aplicație nu îl utilizează, apoi încearcă din nou.",
+    "recordingPaused": "Înregistrare întreruptă"
 }

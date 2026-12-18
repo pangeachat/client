@@ -9,6 +9,7 @@ import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/quests/course_language_scope.dart';
+import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
@@ -309,14 +310,21 @@ class QuestObjectivesLoader {
   String? get anchorMissionId => _scopedQuest?.anchorMissionId;
 
   /// The Mission the course page opens on (#9437): the anchor's group — or,
-  /// before this course's progress resolves, the first Mission, so a cold open
-  /// still shows the plan's start rather than nothing. Null once the course is
+  /// without this course's progress (still loading, or a course in another
+  /// language), the Mission the class is on, else the first, so a cold open
+  /// still shows the plan rather than nothing. Null once the course is
   /// complete ([isCourseComplete]) or when the plan has nothing to show.
   QuestObjectiveGroup? get currentObjectiveGroup {
     final groups = filteredObjectiveGroups;
     if (groups.isEmpty) return null;
     final anchor = anchorMissionId;
-    if (anchor == null) return hasResolvedProgress ? null : groups.first;
+    if (anchor == null) {
+      if (hasResolvedProgress) return null;
+      final classIndex = CourseLoOutline.firstStillDue([
+        for (final group in groups) group.pacing?.dueAt,
+      ], DateTime.now());
+      return groups[classIndex ?? 0];
+    }
     for (final group in groups) {
       if (group.objective.id == anchor) return group;
     }

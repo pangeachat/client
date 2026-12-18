@@ -1325,7 +1325,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-17 09:45:03.792849",
+    "@@last_modified": "2026-12-18 13:28:49.060152",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -8500,11 +8500,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Fala falhou. Por favor, verifique suas permissões de áudio e tente novamente.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Despre mine",
     "@aboutMeHint": {
         "type": "String",
@@ -10322,7 +10317,6 @@
     "readAloudNoVoiceAndroid": "Tu apparato non ha ancora un voce de alte qualitate pro {language}. Installar datos de voce pro tu motor de synthese vocal, e postea reproba.",
     "readAloudOpenVoiceSettings": "Aperi le parametros de voce",
     "streamingSttDegradedLiveBanner": "Le transcription in directo functiona con un servicio de reserva. Le qualitate pote variar, per favor verifica le texto.",
-    "streamingSttDegradedToBatchBanner": "Le transcription in directo non es disponibile nunc. Tu message esseva transcribite del maniera standard, sin edition in directo. Nos travalia pro restaurar lo.",
     "streamingSttLanguageUnsupportedBanner": "Le transcription in directo non es ancora disponibile pro iste lingua. Nos travalia super illo.",
     "formLabel": "Formulario de {name}",
     "botDisplayName": "Pangea Bot",
@@ -10934,9 +10928,6 @@
     "playLevelHardTileLine": "Appello vocal",
     "moderationRefusedName": "Un filtro automatic non permitte iste nomine. Per favor, selige un altere nomine. Si tu pensa que isto es un error, informa tu inseniator.",
     "moderationRefusedUsername": "Un filtro automatic non permitte iste nomine de usator. Per favor, selige un altere nomine de usator. Si tu pensa que isto es un error, informa tu inseniator.",
-    "accountPausedByCourse": "{course} ha pausate tu conto. Pro questionar super illo, invia un message al administratores del curso.",
-    "accountPausedByYourCourse": "Tu curso ha pausate tu conto. Pro questionar super illo, invia un message al administratores de tu curso.",
-    "accountPausedByPangea": "Pangea ha pausate tu conto. Pro questionar super illo, invia un message al supporto de Pangea.",
     "accountPausedSendRetry": "Non poteva inviar. Reprova in un momento.",
     "translationOffInMedium": "Traduction es disactivate in {level}.",
     "writingHelpOffInMedium": "Adjuta de scriptura es disactivate in {level}.",
@@ -10952,5 +10943,26 @@
     "grammarPractice": "Practica de grammatica",
     "vocabPractice": "Practica de vocabulario",
     "courseInviteEmailHint": "Usa {email} pro que tu curso te trova.",
-    "courseInviteOtherEmailMessage": "Tu adhuc adherera al curso."
+    "courseInviteOtherEmailMessage": "Tu adhuc adherera al curso.",
+    "accountPausedByCourse": "{course} ha pausate tu conto. Pro questionar super illo, contacta le administratores del curso.",
+    "accountPausedByYourCourse": "Tu curso ha pausate tu conto. Pro questionar super illo, contacta le administratores de tu curso.",
+    "accountPausedByPangea": "Pangea ha pausate tu conto. Pro questionar super illo, contacta le supporto de Pangea.",
+    "voiceMessageHoldOrTap": "Tene o tocca pro registrar un message vocal",
+    "recordingHoldHint": "Relaxa pro inviar, glissa a sinistra pro annullar",
+    "recordingSending": "Invia tu message vocal…",
+    "recordingSent": "Message vocal inviate",
+    "recordingCanceled": "Registration annullate",
+    "recordingCheckWords": "Registration stoppate. Verifica tu parolas, postea invia.",
+    "recordingLetGoTooSoon": "Nihil esseva registrate. Continua a tener durante que tu parla, o tocca un vice pro registrar sin manos.",
+    "recordingNoSound": "Nulle sono esseva registrate, dunque nihil esseva inviate. Verifica tu microphono e reprova.",
+    "recordingSendFailed": "Tu message vocal non esseva inviate. Tu pote reprovar.",
+    "recordingLiveWordsStopped": "Transcription in vivo stoppate, ma tu es ancora in traino de registrar. Tu message essera transcribite quando tu lo invia.",
+    "recordingLimitReached": "Registration stoppate al limite de 5 minutas. Tu pote ancora inviar lo que tu diceva.",
+    "recordingInterrupted": "Un appello o un altere application stoppava le registration. Tu pote ancora inviar lo que tu diceva.",
+    "recordingMicrophoneStopped": "Le microphono cessava de funcionar. Tu pote ancora inviar lo que tu diceva.",
+    "recordingMicrophoneOffTitle": "Le microphono es disactivate",
+    "recordingMicrophoneOffApp": "Pro registrar un message vocal, permitte a Pangea Chat de usar le microphono in le configurationes de tu apparato. Postea reprova.",
+    "recordingMicrophoneOffWeb": "Pro registrar un message vocal, permitte le microphono pro iste sito in le configurationes de tu navigator. Postea reprova.",
+    "recordingMicrophoneUnavailable": "Le microphono non initiava. Verifica que illo es connectite e que nulle altere application lo usa, postea reprova.",
+    "recordingPaused": "Registration pausate"
 }

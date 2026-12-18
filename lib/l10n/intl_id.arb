@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-17 09:45:03.603895",
+    "@@last_modified": "2026-12-18 13:28:48.924662",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -7673,11 +7673,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Perekaman gagal. Silakan periksa izin audio Anda dan coba lagi.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "Tentang saya",
     "@aboutMeHint": {
         "type": "String",
@@ -9465,7 +9460,6 @@
     "readAloudNoVoiceAndroid": "Perangkat Anda belum memiliki suara {language} berkualitas tinggi. Instal data suara untuk mesin text-to-speech Anda, lalu coba lagi.",
     "readAloudOpenVoiceSettings": "Buka pengaturan suara",
     "streamingSttDegradedLiveBanner": "Transkripsi langsung berjalan di layanan cadangan. Kualitas mungkin bervariasi, harap periksa teksnya.",
-    "streamingSttDegradedToBatchBanner": "Transkripsi langsung tidak tersedia saat ini. Pesan Anda ditranskripsikan dengan cara standar, tanpa pengeditan langsung. Kami sedang berupaya memulihkannya.",
     "streamingSttLanguageUnsupportedBanner": "Transkripsi langsung belum tersedia untuk bahasa ini. Kami sedang mengupayakannya.",
     "formLabel": "Formulir {name}",
     "botDisplayName": "Bot Pangea",
@@ -10077,9 +10071,6 @@
     "playLevelHardTileLine": "Panggilan suara",
     "moderationRefusedName": "Filter otomatis tidak mengizinkan nama ini. Harap pilih nama lain. Jika Anda merasa ini adalah kesalahan, beritahu guru Anda.",
     "moderationRefusedUsername": "Filter otomatis tidak mengizinkan nama pengguna ini. Harap pilih nama pengguna lain. Jika Anda merasa ini adalah kesalahan, beritahu guru Anda.",
-    "accountPausedByCourse": "{course} telah menjeda akun Anda. Untuk menanyakannya, kirim pesan kepada admin kursus.",
-    "accountPausedByYourCourse": "Kursus Anda telah menjeda akun Anda. Untuk menanyakannya, kirim pesan kepada admin kursus Anda.",
-    "accountPausedByPangea": "Pangea telah menjeda akun Anda. Untuk menanyakannya, kirim pesan kepada dukungan Pangea.",
     "accountPausedSendRetry": "Tidak dapat mengirim. Coba lagi sebentar lagi.",
     "translationOffInMedium": "Terjemahan dimatikan di {level}.",
     "writingHelpOffInMedium": "Bantuan menulis dimatikan di {level}.",
@@ -10095,5 +10086,26 @@
     "grammarPractice": "Latihan tata bahasa",
     "vocabPractice": "Latihan kosakata",
     "courseInviteEmailHint": "Gunakan {email} agar kursus Anda dapat menemukan Anda.",
-    "courseInviteOtherEmailMessage": "Anda akan tetap bergabung dengan kursus."
+    "courseInviteOtherEmailMessage": "Anda akan tetap bergabung dengan kursus.",
+    "accountPausedByCourse": "{course} telah menjeda akun Anda. Untuk menanyakannya, hubungi admin kursus.",
+    "accountPausedByYourCourse": "Kursus Anda telah menjeda akun Anda. Untuk menanyakannya, hubungi admin kursus Anda.",
+    "accountPausedByPangea": "Pangea telah menjeda akun Anda. Untuk menanyakannya, hubungi dukungan Pangea.",
+    "voiceMessageHoldOrTap": "Tahan atau ketuk untuk merekam pesan suara",
+    "recordingHoldHint": "Lepas untuk mengirim, geser ke kiri untuk membatalkan",
+    "recordingSending": "Mengirim pesan suara Anda…",
+    "recordingSent": "Pesan suara terkirim",
+    "recordingCanceled": "Perekaman dibatalkan",
+    "recordingCheckWords": "Perekaman dihentikan. Periksa kata-kata Anda, lalu kirim.",
+    "recordingLetGoTooSoon": "Tidak ada yang direkam. Tetap tahan saat Anda berbicara, atau ketuk sekali untuk merekam tanpa memegang.",
+    "recordingNoSound": "Tidak ada suara yang direkam, jadi tidak ada yang dikirim. Periksa mikrofon Anda dan coba lagi.",
+    "recordingSendFailed": "Pesan suara Anda tidak terkirim. Anda bisa mencoba lagi.",
+    "recordingLiveWordsStopped": "Transkripsi langsung dihentikan, tetapi Anda masih merekam. Pesan Anda akan ditranskripsi saat Anda mengirimnya.",
+    "recordingLimitReached": "Perekaman berhenti pada batas 5 menit. Anda masih bisa mengirim apa yang Anda katakan.",
+    "recordingInterrupted": "Panggilan atau aplikasi lain menghentikan perekaman. Anda masih bisa mengirim apa yang Anda katakan.",
+    "recordingMicrophoneStopped": "Mikrofon berhenti berfungsi. Anda masih bisa mengirim apa yang Anda katakan.",
+    "recordingMicrophoneOffTitle": "Mikrofon mati",
+    "recordingMicrophoneOffApp": "Untuk merekam pesan suara, izinkan Pangea Chat menggunakan mikrofon di pengaturan perangkat Anda. Lalu coba lagi.",
+    "recordingMicrophoneOffWeb": "Untuk merekam pesan suara, izinkan mikrofon untuk situs ini di pengaturan browser Anda. Lalu coba lagi.",
+    "recordingMicrophoneUnavailable": "Mikrofon tidak menyala. Periksa apakah sudah terhubung dan tidak ada aplikasi lain yang menggunakannya, lalu coba lagi.",
+    "recordingPaused": "Perekaman dijeda"
 }

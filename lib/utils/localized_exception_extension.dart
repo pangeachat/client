@@ -18,7 +18,6 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
-import 'package:fluffychat/routes/chat/recording_view_model.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_mismatch_popup.dart';
 import 'package:fluffychat/utils/other_party_can_receive.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -81,10 +80,6 @@ extension LocalizedExceptionExtension on Object {
 
     if (this is InsufficientDataException) {
       return L10n.of(context).notEnoughToPractice;
-    }
-
-    if (this is EmptyAudioException) {
-      return L10n.of(context).emptyAudioError;
     }
 
     if (this is IdenticalLanguageException) {

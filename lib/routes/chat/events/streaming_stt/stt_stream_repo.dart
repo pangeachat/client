@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:meta/meta.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
+import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_gate.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_partial_model.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_stream_state.dart';
 
@@ -35,6 +36,26 @@ class SttStreamRepo {
     this.lang = 'en',
     WebSocketConnector? connector,
   }) : _connect = connector ?? WebSocketChannel.connect;
+
+  /// Builds a connection for one recording, or is null where live
+  /// transcription does not apply: the flag is off, the language has none, or
+  /// nobody is signed in.
+  static SttStreamRepo Function()? factoryFor({
+    required bool flagEnabled,
+    required String? langCodeShort,
+    required String? accessToken,
+    required String wsUrl,
+  }) {
+    final applies = StreamingSttGate.applies(
+      flagEnabled: flagEnabled,
+      messageLangCodeShort: langCodeShort,
+    );
+    if (!applies || accessToken == null) return null;
+    // The server takes the table's own key (en), not a regional code (en-US).
+    final lang = StreamingSttGate.canonicalShort(langCodeShort)!;
+    return () =>
+        SttStreamRepo(wsUrl: wsUrl, accessToken: accessToken, lang: lang);
+  }
 
   /// The neutral D4 wire version this client speaks, advertised on connect as
   /// `?wire=` (spec D2a). `open` is emitted ONLY when the relay's `ready` frame

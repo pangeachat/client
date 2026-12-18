@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-17 09:45:08.898569",
+    "@@last_modified": "2026-12-18 13:28:56.843834",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -8509,11 +8509,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "Nahrávanie zlyhalo. Skontrolujte svoje povolenia na zvuk a skúste to znova.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "O mne",
     "@aboutMeHint": {
         "type": "String",
@@ -10331,7 +10326,6 @@
     "readAloudNoVoiceAndroid": "Vaše zariadenie ešte nemá kvalitný hlas pre jazyk {language}. Nainštalujte hlasové dáta pre váš text-to-speech engine a skúste to znova.",
     "readAloudOpenVoiceSettings": "Otvoriť nastavenia hlasu",
     "streamingSttDegradedLiveBanner": "Živý prepis beží na záložnej službe. Kvalita sa môže líšiť, skontrolujte text.",
-    "streamingSttDegradedToBatchBanner": "Živý prepis momentálne nie je k dispozícii. Vaša správa bola prepísaná štandardným spôsobom, bez živých úprav. Pracujeme na jej obnovení.",
     "streamingSttLanguageUnsupportedBanner": "Živý prepis zatiaľ nie je k dispozícii pre tento jazyk. Pracujeme na tom.",
     "formLabel": "Formulár {name}",
     "botDisplayName": "Pangea Bot",
@@ -10943,9 +10937,6 @@
     "playLevelHardTileLine": "Hlasový hovor",
     "moderationRefusedName": "Automatický filter nepovoľuje toto meno. Vyberte si iné meno. Ak si myslíte, že ide o chybu, povedzte to svojmu učiteľovi.",
     "moderationRefusedUsername": "Automatický filter nepovoľuje toto používateľské meno. Vyberte si iné používateľské meno. Ak si myslíte, že ide o chybu, povedzte to svojmu učiteľovi.",
-    "accountPausedByCourse": "Kurz {course} pozastavil váš účet. Ak sa chcete opýtať, napíšte správu správcom kurzu.",
-    "accountPausedByYourCourse": "Váš kurz pozastavil váš účet. Ak sa chcete opýtať, napíšte správu správcom kurzu.",
-    "accountPausedByPangea": "Pangea pozastavila váš účet. Ak sa chcete opýtať, napíšte správu podpore Pangea.",
     "accountPausedSendRetry": "Nepodarilo sa odoslať. Skúste to znova o chvíľu.",
     "translationOffInMedium": "Preklad je vypnutý v {level}.",
     "writingHelpOffInMedium": "Pomoc pri písaní je vypnutá v {level}.",
@@ -10961,5 +10952,26 @@
     "grammarPractice": "Gramatické cvičenia",
     "vocabPractice": "Slovíčkové cvičenia",
     "courseInviteEmailHint": "Použite {email}, aby vás váš kurz našiel.",
-    "courseInviteOtherEmailMessage": "Stále sa pripojíte ku kurzu."
+    "courseInviteOtherEmailMessage": "Stále sa pripojíte ku kurzu.",
+    "accountPausedByCourse": "Kurz {course} pozastavil váš účet. Ak sa chcete opýtať na dôvod, kontaktujte správcov kurzu.",
+    "accountPausedByYourCourse": "Váš kurz pozastavil váš účet. Ak sa chcete opýtať na dôvod, kontaktujte správcov kurzu.",
+    "accountPausedByPangea": "Pangea pozastavila váš účet. Ak sa chcete opýtať na dôvod, kontaktujte podporu Pangea.",
+    "voiceMessageHoldOrTap": "Podržte alebo ťuknite pre nahrávanie hlasovej správy",
+    "recordingHoldHint": "Pustite pre odoslanie, posuňte doľava pre zrušenie",
+    "recordingSending": "Odosielam vašu hlasovú správu…",
+    "recordingSent": "Hlasová správa odoslaná",
+    "recordingCanceled": "Nahrávanie zrušené",
+    "recordingCheckWords": "Nahrávanie zastavené. Skontrolujte si slová a potom odošlite.",
+    "recordingLetGoTooSoon": "Nič nebolo nahrané. Držte stlačené počas hovoru, alebo ťuknite raz pre nahrávanie bez použitia rúk.",
+    "recordingNoSound": "Nezaznamenal sa žiadny zvuk, takže nič nebolo odoslané. Skontrolujte mikrofón a skúste to znova.",
+    "recordingSendFailed": "Vaša hlasová správa nebola odoslaná. Môžete to skúsiť znova.",
+    "recordingLiveWordsStopped": "Živý prepis bol zastavený, ale stále nahrávate. Vaša správa bude prepísaná, keď ju odošlete.",
+    "recordingLimitReached": "Nahrávanie sa zastavilo na 5-minútovom limite. Stále môžete odoslať to, čo ste povedali.",
+    "recordingInterrupted": "Hovor alebo iná aplikácia zastavila nahrávanie. Stále môžete odoslať to, čo ste povedali.",
+    "recordingMicrophoneStopped": "Mikrofón prestal fungovať. Stále môžete odoslať to, čo ste povedali.",
+    "recordingMicrophoneOffTitle": "Mikrofón je vypnutý",
+    "recordingMicrophoneOffApp": "Ak chcete nahrať hlasovú správu, povoľte aplikácii Pangea Chat používať mikrofón v nastaveniach vášho zariadenia. Potom to skúste znova.",
+    "recordingMicrophoneOffWeb": "Ak chcete nahrať hlasovú správu, povoľte mikrofón pre túto stránku v nastaveniach vášho prehliadača. Potom to skúste znova.",
+    "recordingMicrophoneUnavailable": "Mikrofón sa nespustil. Skontrolujte, či je pripojený a či ho nepoužíva žiadna iná aplikácia, a potom to skúste znova.",
+    "recordingPaused": "Nahrávanie pozastavené"
 }

@@ -4870,7 +4870,6 @@
     "supportSubtitle": "Questions? We're here to help!",
     "autoIGCToolName": "Autocheck on send",
     "autoIGCToolDescription": "Check your message for mistakes when you tap send. When this is off, tap the writing assistance button to check a message yourself.",
-    "emptyAudioError": "Recording failed. Please check your audio permissions and try again.",
     "spanTypeSpelling": "Spelling",
     "spanTypePunctuation": "Punctuation",
     "spanTypeStyle": "Style",
@@ -5761,7 +5760,6 @@
     "mapNoSearchMatches": "No activities match your search.",
     "mapNoActivitiesArea": "No activities in this area.",
     "streamingSttDegradedLiveBanner": "Live transcription is running on a backup service. Quality may vary, please check the text.",
-    "streamingSttDegradedToBatchBanner": "Live transcription is unavailable right now. Your message was transcribed the standard way, without live editing. We're working to restore it.",
     "streamingSttLanguageUnsupportedBanner": "Live transcription isn't available for this language yet. We're working on it.",
     "pingedLabel": "Pinged",
     "pingedActivity": "Pinged activity",
@@ -6688,22 +6686,22 @@
     "@protectedRefusedMessages": {
         "description": "Shown when a Protected course's teacher has turned off direct messages between members of the course. The teacher who set it is named after it when the app knows them."
     },
-    "accountPausedByCourse": "{course} has paused your account. To ask about it, message the course's admins.",
+    "accountPausedByCourse": "{course} has paused your account. To ask about it, contact the course's admins.",
     "@accountPausedByCourse": {
-        "description": "One plain line shown to a student whose account a Protected course's admin suspended, in place of the message box and on any refused action. The course's admins are who to ask.",
+        "description": "One plain line shown to a student whose account a Protected course's admin suspended, in place of the message box and on any refused action. The course's admins are who to ask. Say 'contact', not 'message': a suspended student cannot start a new chat with an admin in the app, only write in a chat they already have.",
         "placeholders": {
             "course": {
                 "type": "String"
             }
         }
     },
-    "accountPausedByYourCourse": "Your course has paused your account. To ask about it, message your course's admins.",
+    "accountPausedByYourCourse": "Your course has paused your account. To ask about it, contact your course's admins.",
     "@accountPausedByYourCourse": {
         "description": "The same line as accountPausedByCourse when the app does not know the course's name yet."
     },
-    "accountPausedByPangea": "Pangea has paused your account. To ask about it, message Pangea support.",
+    "accountPausedByPangea": "Pangea has paused your account. To ask about it, contact Pangea support.",
     "@accountPausedByPangea": {
-        "description": "One plain line shown to a student whose account Pangea's team suspended, in place of the message box and on any refused action."
+        "description": "One plain line shown to a student whose account Pangea's team suspended, in place of the message box and on any refused action. Say 'contact', not 'message': a suspended student cannot start a new chat with Pangea support in the app, only write in a chat they already have."
     },
     "accountPausedSendRetry": "Could not send. Try again in a moment.",
     "@accountPausedSendRetry": {
@@ -7079,5 +7077,77 @@
     "vocabPractice": "Vocab practice",
     "@vocabPractice": {
         "description": "Title of a vocabulary practice session, on its start page and while practicing."
+    },
+    "voiceMessageHoldOrTap": "Hold or tap to record a voice message",
+    "@voiceMessageHoldOrTap": {
+        "description": "Label and tooltip of the microphone button in a chat. Holding it records until the learner lets go; tapping it records hands-free."
+    },
+    "recordingHoldHint": "Let go to send, slide left to cancel",
+    "@recordingHoldHint": {
+        "description": "Shown under the recording controls while the learner holds the microphone button. The slide is to the left in every language."
+    },
+    "recordingSending": "Sending your voice message…",
+    "@recordingSending": {
+        "description": "Shown and read out between sending a voice message and its appearing in the chat."
+    },
+    "recordingSent": "Voice message sent",
+    "@recordingSent": {
+        "description": "Read out by a screen reader once a voice message is sent."
+    },
+    "recordingCanceled": "Recording canceled",
+    "@recordingCanceled": {
+        "description": "Read out by a screen reader when the learner cancels a recording."
+    },
+    "recordingCheckWords": "Recording stopped. Check your words, then send.",
+    "@recordingCheckWords": {
+        "description": "Read out by a screen reader when a recording ends and its transcript can be edited."
+    },
+    "recordingLetGoTooSoon": "Nothing was recorded. Keep holding while you talk, or tap once to record hands-free.",
+    "@recordingLetGoTooSoon": {
+        "description": "Shown when the learner lets go of the microphone button before any sound was recorded."
+    },
+    "recordingNoSound": "No sound was recorded, so nothing was sent. Check your microphone and try again.",
+    "@recordingNoSound": {
+        "description": "Shown when a recording held only silence."
+    },
+    "recordingSendFailed": "Your voice message wasn't sent. You can try again.",
+    "@recordingSendFailed": {
+        "description": "Shown when sending a voice message fails. The recording is still there to send."
+    },
+    "recordingLiveWordsStopped": "Live transcription stopped, but you are still recording. Your message will be transcribed when you send it.",
+    "@recordingLiveWordsStopped": {
+        "description": "Shown while the learner is recording, when their words stop appearing as they talk."
+    },
+    "recordingLimitReached": "Recording stopped at the 5-minute limit. You can still send what you said.",
+    "@recordingLimitReached": {
+        "description": "Shown when a voice message reaches the longest it can be."
+    },
+    "recordingInterrupted": "A call or another app stopped the recording. You can still send what you said.",
+    "@recordingInterrupted": {
+        "description": "Shown when a phone call or another app takes the microphone during a recording."
+    },
+    "recordingMicrophoneStopped": "The microphone stopped working. You can still send what you said.",
+    "@recordingMicrophoneStopped": {
+        "description": "Shown when the microphone fails during a recording."
+    },
+    "recordingMicrophoneOffTitle": "The microphone is off",
+    "@recordingMicrophoneOffTitle": {
+        "description": "Title of the message shown when the learner has not allowed the app to use the microphone."
+    },
+    "recordingMicrophoneOffApp": "To record a voice message, allow Pangea Chat to use the microphone in your device's settings. Then try again.",
+    "@recordingMicrophoneOffApp": {
+        "description": "Shown in the phone app, above a button that opens the settings."
+    },
+    "recordingMicrophoneOffWeb": "To record a voice message, allow the microphone for this site in your browser's settings. Then try again.",
+    "@recordingMicrophoneOffWeb": {
+        "description": "Shown in a web browser."
+    },
+    "recordingMicrophoneUnavailable": "The microphone didn't start. Check that it is connected and that no other app is using it, then try again.",
+    "@recordingMicrophoneUnavailable": {
+        "description": "Shown when the microphone can't be opened for a reason other than permission."
+    },
+    "recordingPaused": "Recording paused",
+    "@recordingPaused": {
+        "description": "Read out by a screen reader when the learner pauses a recording."
     }
 }

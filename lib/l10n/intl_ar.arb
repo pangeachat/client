@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-17 09:44:59.937420",
+    "@@last_modified": "2026-12-18 13:28:44.640660",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -7877,11 +7877,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emptyAudioError": "فشل التسجيل. يرجى التحقق من أذونات الصوت الخاصة بك والمحاولة مرة أخرى.",
-    "@emptyAudioError": {
-        "type": "String",
-        "placeholders": {}
-    },
     "aboutMeHint": "عنّي",
     "@aboutMeHint": {
         "type": "String",
@@ -9695,7 +9690,6 @@
     "readAloudNoVoiceAndroid": "لا يحتوي جهازك على صوت عالي الجودة لـ {language} بعد. قم بتثبيت بيانات الصوت لمحرك تحويل النص إلى كلام، ثم حاول مرة أخرى.",
     "readAloudOpenVoiceSettings": "افتح إعدادات الصوت",
     "streamingSttDegradedLiveBanner": "النسخ المباشر يعمل على خدمة احتياطية. قد تختلف الجودة، يرجى التحقق من النص.",
-    "streamingSttDegradedToBatchBanner": "النسخ المباشر غير متاح حاليًا. تم نسخ رسالتك بالطريقة القياسية، بدون تحرير مباشر. نحن نعمل على استعادته.",
     "streamingSttLanguageUnsupportedBanner": "النسخ المباشر غير متاح لهذه اللغة بعد. نحن نعمل على ذلك.",
     "formLabel": "نموذج {name}",
     "botDisplayName": "بوت بانجيا",
@@ -10307,9 +10301,6 @@
     "playLevelHardTileLine": "مكالمة صوتية",
     "moderationRefusedName": "لا يسمح الفلتر التلقائي بهذا الاسم. الرجاء اختيار اسم آخر. إذا كنت تعتقد أن هذا خطأ، فأخبر معلمك.",
     "moderationRefusedUsername": "لا يسمح الفلتر التلقائي باسم المستخدم هذا. الرجاء اختيار اسم مستخدم آخر. إذا كنت تعتقد أن هذا خطأ، فأخبر معلمك.",
-    "accountPausedByCourse": "لقد أوقف {course} حسابك مؤقتًا. للاستفسار عن ذلك، راسل مسؤولي الدورة التدريبية.",
-    "accountPausedByYourCourse": "لقد أوقفت دورتك التدريبية حسابك مؤقتًا. للاستفسار عن ذلك، راسل مسؤولي دورتك التدريبية.",
-    "accountPausedByPangea": "لقد أوقفت Pangea حسابك مؤقتًا. للاستفسار عن ذلك، راسل دعم Pangea.",
     "accountPausedSendRetry": "تعذر الإرسال. حاول مرة أخرى بعد قليل.",
     "translationOffInMedium": "الترجمة متوقفة في {level}.",
     "writingHelpOffInMedium": "مساعدة الكتابة متوقفة في {level}.",
@@ -10325,5 +10316,26 @@
     "grammarPractice": "تدريب القواعد",
     "vocabPractice": "تدريب المفردات",
     "courseInviteEmailHint": "استخدم {email} حتى تتمكن الدورة التدريبية من العثور عليك.",
-    "courseInviteOtherEmailMessage": "ستظل تنضم إلى الدورة التدريبية."
+    "courseInviteOtherEmailMessage": "ستظل تنضم إلى الدورة التدريبية.",
+    "accountPausedByCourse": "لقد أوقف {course} حسابك مؤقتًا. للاستفسار عن ذلك، تواصل مع مسؤولي الدورة التدريبية.",
+    "accountPausedByYourCourse": "لقد أوقفت دورتك التدريبية حسابك مؤقتًا. للاستفسار عن ذلك، تواصل مع مسؤولي دورتك التدريبية.",
+    "accountPausedByPangea": "لقد أوقفت Pangea حسابك مؤقتًا. للاستفسار عن ذلك، تواصل مع دعم Pangea.",
+    "voiceMessageHoldOrTap": "اضغط باستمرار أو انقر لتسجيل رسالة صوتية",
+    "recordingHoldHint": "اترك للإرسال، اسحب لليسار للإلغاء",
+    "recordingSending": "جارٍ إرسال رسالتك الصوتية…",
+    "recordingSent": "تم إرسال الرسالة الصوتية",
+    "recordingCanceled": "تم إلغاء التسجيل",
+    "recordingCheckWords": "توقف التسجيل. راجع كلماتك، ثم أرسل.",
+    "recordingLetGoTooSoon": "لم يتم تسجيل أي شيء. استمر في الضغط أثناء التحدث، أو انقر مرة واحدة للتسجيل بدون استخدام اليدين.",
+    "recordingNoSound": "لم يتم تسجيل أي صوت، لذلك لم يتم إرسال أي شيء. تحقق من الميكروفون وحاول مرة أخرى.",
+    "recordingSendFailed": "لم يتم إرسال رسالتك الصوتية. يمكنك المحاولة مرة أخرى.",
+    "recordingLiveWordsStopped": "توقف النسخ المباشر، لكنك لا تزال تسجل. سيتم نسخ رسالتك عند إرسالها.",
+    "recordingLimitReached": "توقف التسجيل عند حد الـ 5 دقائق. لا يزال بإمكانك إرسال ما قلته.",
+    "recordingInterrupted": "أوقفت مكالمة أو تطبيق آخر التسجيل. لا يزال بإمكانك إرسال ما قلته.",
+    "recordingMicrophoneStopped": "توقف الميكروفون عن العمل. لا يزال بإمكانك إرسال ما قلته.",
+    "recordingMicrophoneOffTitle": "الميكروفون متوقف",
+    "recordingMicrophoneOffApp": "لتسجيل رسالة صوتية، اسمح لتطبيق Pangea Chat باستخدام الميكروفون في إعدادات جهازك. ثم حاول مرة أخرى.",
+    "recordingMicrophoneOffWeb": "لتسجيل رسالة صوتية، اسمح للميكروفون لهذا الموقع في إعدادات متصفحك. ثم حاول مرة أخرى.",
+    "recordingMicrophoneUnavailable": "لم يبدأ الميكروفون. تحقق من توصيله وعدم استخدام أي تطبيق آخر له، ثم حاول مرة أخرى.",
+    "recordingPaused": "تم إيقاف التسجيل مؤقتًا"
 }
