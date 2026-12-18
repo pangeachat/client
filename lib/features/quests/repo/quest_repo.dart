@@ -115,7 +115,8 @@ class QuestActivity {
 /// A course's own note and soft due date for one Mission, from its copy
 /// (`pangea.course_missions`, content-studio.instructions.md). [timeZone] is
 /// the course's IANA zone the due date is shown in; null shows it in the
-/// viewer's own zone. A due date never blocks, hides or locks anything.
+/// viewer's own zone. A due date never blocks, hides or locks anything; it
+/// decides which Mission comes next (quests.instructions.md).
 class MissionPacing {
   final String? note;
   final DateTime? dueAt;
@@ -301,6 +302,9 @@ class QuestOutline {
     },
     xpToComplete: xpToComplete,
     credit: credit,
+    dueAtByLo: {
+      for (final group in groups) group.objective.id: ?group.pacing?.dueAt,
+    },
   );
 }
 

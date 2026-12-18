@@ -244,6 +244,29 @@ void main() {
       expect(pinned.activityIdsByLo['lo-1'], {'a1'});
     });
 
+    test('a course\'s due dates decide its next Can-Do; its sibling without '
+        'dates goes in course order', () async {
+      String inDays(int days) =>
+          DateTime.now().add(Duration(days: days)).toUtc().toIso8601String();
+      putCopy(
+        course('!dated:x'),
+        {
+          'lo-1': ['a1'],
+          'lo-2': ['b1'],
+          'lo-3': ['c1'],
+        },
+        dueAt: {'lo-1': inDays(-2), 'lo-2': inDays(5), 'lo-3': inDays(12)},
+      );
+      course('!undated:x');
+
+      final cache = JoinedObjectiveCache();
+      await cache.rebuildFromJoinedCourses(client);
+      final progression = cache.resolution(const {});
+
+      expect(progression.forCourse('!dated:x')!.anchorMissionId, 'lo-2');
+      expect(progression.forCourse('!undated:x')!.anchorMissionId, 'lo-1');
+    });
+
     test('a copy sent by a non-admin is ignored', () async {
       final room = course('!forged:x');
       putCopy(room, {

@@ -59,6 +59,9 @@ class CourseLoOutline {
   /// a course without a copy, where only [activityIdsByLo] counts.
   final CourseCredit credit;
 
+  /// When each Mission is due, for those the teacher dated in this course.
+  final Map<String, DateTime> dueAtByLo;
+
   const CourseLoOutline({
     required this.courseId,
     this.questId,
@@ -67,5 +70,14 @@ class CourseLoOutline {
     this.lemmasByLo = const {},
     this.xpToComplete = kDefaultXpToCompleteObjective,
     this.credit = CourseCredit.none,
+    this.dueAtByLo = const {},
   });
+
+  /// The position in [dueDates] (each Mission's due date, in course order) of
+  /// the first still due at [now]: the Mission the class is on. Null when no
+  /// date is still ahead.
+  static int? firstStillDue(List<DateTime?> dueDates, DateTime now) {
+    final index = dueDates.indexWhere((dueAt) => dueAt?.isAfter(now) ?? false);
+    return index < 0 ? null : index;
+  }
 }
