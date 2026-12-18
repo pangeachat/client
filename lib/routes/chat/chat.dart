@@ -83,7 +83,6 @@ import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.
 import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat_view.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/filling_goal_diamond.dart';
-import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_hint_card.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_star_animation.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_output.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
@@ -1189,6 +1188,12 @@ class ChatController extends State<ChatPageWithRoom>
         .stream
         .listen(_goalCompletionListener);
 
+    final hint = choreographer.orchestratorController.hint;
+    hint.removeListener(_onGoalHint);
+    hint.addListener(_onGoalHint);
+    // A hint already waiting when the chat opens shows too.
+    _onGoalHint();
+
     _activityRolesSubscription?.cancel();
     // Role state only: the listener reads [Room.currentGoal], which resolves
     // through the activity-role event and the awarded-goal state the goal
@@ -1551,6 +1556,8 @@ class ChatController extends State<ChatPageWithRoom>
     scrollableNotifier.dispose();
     TokensUtil.instance.clearNewTokenCache();
     _goalCompletionSubscription?.cancel();
+    choreographer.orchestratorController.hint.removeListener(_onGoalHint);
+    goalHintOpen.dispose();
     _activityRolesSubscription?.cancel();
     _unregisterTutorialLaunchers();
     // Nothing can show the remaining steps once this chat is gone. Progress is
@@ -3432,31 +3439,14 @@ class ChatController extends State<ChatPageWithRoom>
     );
   }
 
-  /// Opens the hint on the current goal in the slot the span card and the
-  /// suggestion card share (#10084).
-  void showGoalHint() {
-    final slot = WritingAssistancePopupSlot.measure(context);
-    _spanCardOverlayController.open(
-      context,
-      openOverlay: (overlayKey) => OverlayUtil.showPositionedCard(
-        context: context,
-        cardToShow: GoalHintCard(
-          controller: choreographer.orchestratorController,
-          popupManager: _spanCardOverlayController,
-          maxHeight: slot.cardMaxHeight,
-        ),
-        displayDetails: PositionedOverlayDisplayDetails(
-          overlayKey: overlayKey,
-          maxHeight: slot.maxHeight,
-          maxWidth: slot.maxWidth,
-          transformTargetId: ChoreoConstants.inputTransformTargetKey,
-          ignorePointer: true,
-          blockPointerThrough: true,
-          isScrollable: false,
-        ),
-        overlayPosition: OverlayPosition.above,
-      ),
-    );
+  /// Whether the hint strip in the message bar is showing (#10084).
+  final ValueNotifier<bool> goalHintOpen = ValueNotifier(false);
+
+  /// A hint that has just arrived opens by itself; put away, it stays away
+  /// until the orchestrator writes another.
+  void _onGoalHint() {
+    goalHintOpen.value =
+        choreographer.orchestratorController.hint.value.isNotEmpty;
   }
 
   Future<void> onManualWritingAssistance() =>
@@ -3517,9 +3507,7 @@ class ChatController extends State<ChatPageWithRoom>
     // closes the hint.
     if (assistanceState == AssistanceStateEnum.hinting) {
       if (!manual) return;
-      _spanCardOverlayController.isOpen
-          ? await _spanCardOverlayController.close()
-          : showGoalHint();
+      goalHintOpen.value = !goalHintOpen.value;
       return;
     }
 

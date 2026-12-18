@@ -130,7 +130,6 @@ class Choreographer extends ChangeNotifier {
     );
     // The lightbulb follows the hint.
     orchestratorController.hint.addListener(notifyListeners);
-    orchestratorController.currentGoalText.addListener(notifyListeners);
   }
 
   void clearWritingAssistance() {
@@ -161,7 +160,6 @@ class Choreographer extends ChangeNotifier {
 
     igcController.dispose();
     orchestratorController.hint.removeListener(notifyListeners);
-    orchestratorController.currentGoalText.removeListener(notifyListeners);
     orchestratorController.dispose();
     errorService.dispose();
     textController.dispose();

@@ -103,12 +103,8 @@ class _FillingGoalDiamondState extends State<FillingGoalDiamond>
           duration: still ? Duration.zero : FillingGoalDiamond.rise,
           curve: Curves.easeInOut,
           onEnd: _onRisen,
-          builder: (context, level, _) => GoalDiamond(
-            earned: widget.earned,
-            level: level,
-            size: size,
-            asProgress: true,
-          ),
+          builder: (context, level, _) =>
+              GoalDiamond(earned: widget.earned, level: level, size: size),
         ),
       ),
     );

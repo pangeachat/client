@@ -5226,15 +5226,6 @@
     "@activityQuestions": {
         "description": "Label of the list of questions in a discussion chat, where a roleplay says Goals."
     },
-    "goalXpAmount": "+{xp} XP",
-    "@goalXpAmount": {
-        "placeholders": {
-            "xp": {
-                "type": "int",
-                "format": "decimalPattern"
-            }
-        }
-    },
     "goalXpEach": "+{xp} XP each",
     "@goalXpEach": {
         "placeholders": {
@@ -5254,7 +5245,6 @@
     "writingAssistanceNoSub": "Writing assistance",
     "writingAssistanceSuggestion": "Suggestion",
     "goalHint": "Hint",
-    "currentGoalLabel": "Current goal",
     "viewError": "View error",
     "gotIt": "Got it!",
     "chatDownloadDesc": "Downloads the full message history, including sender, date sent, original message, sent message, and use type.",

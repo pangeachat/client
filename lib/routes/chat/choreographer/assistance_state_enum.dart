@@ -17,7 +17,8 @@ enum AssistanceStateEnum {
   suggestionComplete,
 
   /// The composer is empty and the orchestrator has a hint on the learner's
-  /// current goal (#10084): the lightbulb opens it.
+  /// current goal (#10084): its strip opens by itself in the message bar,
+  /// and the lightbulb reopens or closes it.
   hinting,
   igcComplete,
   error;

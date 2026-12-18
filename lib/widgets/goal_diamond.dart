@@ -4,19 +4,20 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
 
-/// One activity goal's mark: a diamond — gold and filled once earned, an
-/// outline while open. Every goal row, the in-session goal header and its
-/// fly-in use it, so a goal reads as one thing everywhere and
-/// never as a star (a Mission), the double-ring stamp (a finished activity) or
-/// a sparkle (XP).
+/// One activity goal's mark: a diamond drawn as a small progress surface — a
+/// quiet grey while open, filling with gold from the bottom, all gold once
+/// earned (#10084). Every goal row, the in-session goal header and its fly-in
+/// use it, so a goal reads as one thing everywhere and never as a star (a
+/// Mission), the double-ring stamp (a finished activity) or a sparkle (XP).
 ///
-/// The earned diamond fills with the bright gold and edges in [color] (the
-/// darker mark gold by default), so it clears 3:1 on a light surface while the
-/// fill stays bright. An open one is the outline alone, in `onSurfaceVariant`.
+/// No outline. The gold is what has to be seen: it clears 3:1 against the
+/// surface and a card in both themes, and against the grey in dark. The grey is not held to
+/// that against the surface (decided 2026-12-18): what is still to earn is
+/// listed in words in the goal list, so an unearned diamond is decoration.
+/// In a part-filled diamond a slit of the surface separates the two.
 ///
-/// An open goal in progress fills from the bottom to [fill] (#10084). The
-/// level is set by area, not height: a diamond is a point at the bottom, so
-/// a tenth of its height holds a fiftieth of it and a small step would not
+/// The level is set by area, not height: a diamond is a point at the bottom,
+/// so a tenth of its height holds a fiftieth of it and a small step would not
 /// show.
 class GoalDiamond extends StatelessWidget {
   final bool earned;
@@ -37,12 +38,8 @@ class GoalDiamond extends StatelessWidget {
     return a <= 0.5 ? sqrt(a / 2) : 1 - sqrt((1 - a) / 2);
   }
 
-  /// The edge of an earned diamond; null uses the theme's mark gold.
+  /// The gold; null uses the theme's mark gold.
   final Color? color;
-
-  /// Drawn as a progress surface (#10084): no outline, a neutral grey for
-  /// the whole diamond, and the bright gold filling it.
-  final bool asProgress;
 
   const GoalDiamond({
     required this.earned,
@@ -50,31 +47,28 @@ class GoalDiamond extends StatelessWidget {
     this.fill,
     this.level,
     this.color,
-    this.asProgress = false,
     super.key,
   });
 
-  /// The edge this diamond draws in [theme].
-  Color edgeIn(ThemeData theme) => earned
-      ? (color ?? theme.pangea.goldGraphic)
-      : theme.colorScheme.onSurfaceVariant;
+  /// The colour of this diamond's outer shape in [theme]: the gold once
+  /// earned, the grey while open.
+  Color edgeIn(ThemeData theme) =>
+      earned ? (color ?? theme.pangea.goldGraphic) : trackIn(theme);
 
   /// The gold share of this diamond.
   double get share => (fill ?? (earned ? 1.0 : 0.0)).clamp(0.0, 1.0);
 
-  /// The fill this diamond draws in [theme]; none while nothing is gold.
+  /// The gold this diamond draws in [theme]; none while nothing is gold. The
+  /// mark gold: the bright gold in dark, a deeper one in light, where the
+  /// bright gold would not show on the surface.
   Color? fillIn(ThemeData theme) =>
-      (level ?? share) > 0 ? theme.pangea.goldFixedDim : null;
+      (level ?? share) > 0 ? (color ?? theme.pangea.goldGraphic) : null;
 
-  /// The unfilled colour of a progress diamond: a neutral grey between the
-  /// scheme's outline tones, so gold only ever means earned (#10084). It
-  /// clears 3:1 against both the surface and the bright gold in each theme.
-  static Color trackIn(ThemeData theme) {
-    final scheme = theme.colorScheme;
-    return theme.brightness == Brightness.light
-        ? Color.lerp(scheme.outline, scheme.onSurfaceVariant, 0.47)!
-        : Color.lerp(scheme.outlineVariant, scheme.outline, 0.45)!;
-  }
+  /// The grey of the unearned part: the track the Can-Do meters use, in
+  /// both themes. The gold clears 3:1 against it in dark; in light it is
+  /// 2.65:1, taken on 2026-12-18 over a paler grey that cleared 3:1 but
+  /// could not be told from the surface or the current goal's highlight.
+  static Color trackIn(ThemeData theme) => theme.colorScheme.outlineVariant;
 
   @override
   Widget build(BuildContext context) {
@@ -82,9 +76,8 @@ class GoalDiamond extends StatelessWidget {
     return CustomPaint(
       size: Size.square(size),
       painter: _DiamondPainter(
-        edge: edgeIn(theme),
+        track: trackIn(theme),
         fill: fillIn(theme),
-        track: asProgress ? trackIn(theme) : null,
         level: level ?? levelFor(share),
       ),
     );
@@ -92,27 +85,22 @@ class GoalDiamond extends StatelessWidget {
 }
 
 class _DiamondPainter extends CustomPainter {
-  final Color edge;
+  /// The unearned part.
+  final Color track;
   final Color? fill;
-
-  /// The whole diamond's colour under the fill; with it, no edge is drawn.
-  final Color? track;
 
   /// How far up the gold reaches, 0 to 1.
   final double level;
 
   _DiamondPainter({
-    required this.edge,
+    required this.track,
     required this.fill,
     required this.level,
-    this.track,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
     final stroke = (size.shortestSide * 0.12).clamp(1.0, 3.0);
-    // A slightly tall diamond inset by half the stroke so the edge isn't
-    // clipped.
     final inset = stroke / 2 + size.width * 0.08;
     final path = Path()
       ..moveTo(size.width / 2, stroke / 2)
@@ -120,54 +108,40 @@ class _DiamondPainter extends CustomPainter {
       ..lineTo(size.width / 2, size.height - stroke / 2)
       ..lineTo(inset, size.height / 2)
       ..close();
-    final track = this.track;
     final fill = this.fill;
-    if (track != null) {
-      // A progress surface has no edge, so each colour is stroked with a
-      // round join as well as filled: the corners keep the soft silhouette
-      // the outlined diamond has.
-      _soft(canvas, path, track, stroke);
-      if (fill != null && level > 0) {
-        canvas.save();
-        if (level < 1) {
-          canvas.clipRect(
-            Rect.fromLTRB(
-              0,
-              size.height * (1 - level),
-              size.width,
-              size.height,
-            ),
-          );
-        }
-        _soft(canvas, path, fill, stroke);
-        canvas.restore();
-      }
-      return;
-    }
-    if (fill != null && level >= 1) {
-      canvas.drawPath(path, Paint()..color = fill);
-    } else if (fill != null && level > 0) {
-      final top = stroke / 2;
-      final bottom = size.height - stroke / 2;
-      canvas.save();
-      canvas.clipPath(path);
-      canvas.drawRect(
-        Rect.fromLTRB(0, bottom - (bottom - top) * level, size.width, bottom),
-        Paint()..color = fill,
+    final gold = fill != null && level > 0;
+    final line = size.height * (1 - level);
+    // The slit between gold and grey, only where both show.
+    final slit = gold && level < 1 ? max(1.5, size.height * 0.07) : 0.0;
+    if (!gold || level < 1) {
+      _soft(
+        canvas,
+        path,
+        track,
+        stroke,
+        Rect.fromLTRB(0, 0, size.width, gold ? line - slit / 2 : size.height),
       );
-      canvas.restore();
     }
-    canvas.drawPath(
+    if (!gold) return;
+    _soft(
+      canvas,
       path,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = stroke
-        ..strokeJoin = StrokeJoin.round
-        ..color = edge,
+      fill,
+      stroke,
+      Rect.fromLTRB(
+        0,
+        level < 1 ? line + slit / 2 : 0.0,
+        size.width,
+        size.height,
+      ),
     );
   }
 
-  void _soft(Canvas canvas, Path path, Color color, double stroke) {
+  /// Fills and round-strokes [path] in one colour inside [clip], so the
+  /// corners are soft without an outline.
+  void _soft(Canvas canvas, Path path, Color color, double stroke, Rect clip) {
+    canvas.save();
+    canvas.clipRect(clip);
     canvas.drawPath(path, Paint()..color = color);
     canvas.drawPath(
       path,
@@ -177,12 +151,10 @@ class _DiamondPainter extends CustomPainter {
         ..strokeJoin = StrokeJoin.round
         ..color = color,
     );
+    canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant _DiamondPainter old) =>
-      old.edge != edge ||
-      old.fill != fill ||
-      old.track != track ||
-      old.level != level;
+      old.track != track || old.fill != fill || old.level != level;
 }

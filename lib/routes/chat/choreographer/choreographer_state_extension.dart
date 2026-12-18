@@ -16,8 +16,7 @@ extension ChoregrapherStateExtension on Choreographer {
           orchestratorController.activeSuggestion!.shuffledChoices.isNotEmpty) {
         return AssistanceStateEnum.suggesting;
       }
-      if (orchestratorController.hint.value.isNotEmpty ||
-          orchestratorController.currentGoalText.value.isNotEmpty) {
+      if (orchestratorController.hint.value.isNotEmpty) {
         return AssistanceStateEnum.hinting;
       }
       return AssistanceStateEnum.noMessage;

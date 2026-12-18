@@ -6,6 +6,7 @@ import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/network/urls.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/chat_emoji_picker.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_hint_bar.dart';
 import 'package:fluffychat/routes/chat/degradation_banner.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_gate.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_session.dart';
@@ -105,6 +106,7 @@ class ChatInputBar extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               ReplyDisplay(controller),
+                              GoalHintBar(controller),
                               PangeaChatInputRow(
                                 controller: controller,
                                 recordingViewModel: recordingViewModel,

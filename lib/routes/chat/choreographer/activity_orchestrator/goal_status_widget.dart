@@ -11,6 +11,14 @@ class GoalStatusWidget extends StatelessWidget {
   /// The box of an enlarged active diamond: the 36 icon plus 4 a side.
   static const double activeDiamondBox = 44.0;
 
+  /// The circle behind the current goal's diamond: a purple, because the
+  /// diamond's own unearned grey would disappear into a neutral wash, and
+  /// the one in each theme the gold still clears 3:1 on (#10084).
+  static Color highlightIn(ThemeData theme) =>
+      theme.brightness == Brightness.light
+      ? theme.colorScheme.primaryFixed
+      : theme.colorScheme.inversePrimary;
+
   final ActivityRoleGoal goal;
   final bool complete;
 
@@ -57,7 +65,7 @@ class GoalStatusWidget extends StatelessWidget {
       padding: const EdgeInsets.all(4.0),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isActive ? theme.colorScheme.onSurface.withAlpha(26) : null,
+        color: isActive ? highlightIn(theme) : null,
       ),
       child: icon,
     );

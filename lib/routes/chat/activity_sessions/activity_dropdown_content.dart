@@ -3,10 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
-import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/goal_xp_text.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_status_widget.dart';
 import 'package:fluffychat/widgets/expandable_text.dart';
 
@@ -253,11 +251,6 @@ class _GoalRow extends StatelessWidget {
             ),
           ),
         ),
-        // What an earned goal added to the header's total.
-        if (complete) ...[
-          const SizedBox(width: 12.0),
-          GoalXpText(L10n.of(context).goalXpAmount(kGoalXp)),
-        ],
       ],
     );
   }

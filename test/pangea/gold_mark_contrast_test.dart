@@ -61,30 +61,20 @@ void main() {
 
       // The diamond's real backdrops. It rides the goal header card, which is
       // `surface` until the role is complete and a gold tint after; the active
-      // goal's diamond sits on a translucent onSurface circle over either.
+      // goal's diamond sits on a purple circle over either.
       final goldTint = Color.alphaBlend(
         Theme.of(
           tester.element(find.byType(GoalStatusWidget)),
         ).pangea.goldFixedDim.withAlpha(40),
         scheme.surface,
       );
-      final activeCircle = Color.alphaBlend(
-        scheme.onSurface.withAlpha(26),
-        scheme.surface,
-      );
-      // Tightest cell in the set: the active diamond on a complete (gold)
-      // card.
-      final activeOnGoldTint = Color.alphaBlend(
-        scheme.onSurface.withAlpha(26),
-        goldTint,
-      );
+      final activeCircle = GoalStatusWidget.highlightIn(theme);
 
       for (final entry in {
         'header card': scheme.surface,
         'page card': scheme.surfaceContainerHighest,
         'complete card': goldTint,
         'active circle': activeCircle,
-        'active on complete card': activeOnGoldTint,
       }.entries) {
         expectClears(gold, entry.value, '$name goal diamond on ${entry.key}');
       }

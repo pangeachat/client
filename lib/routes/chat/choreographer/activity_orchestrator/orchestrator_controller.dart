@@ -45,15 +45,10 @@ class OrchestratorController {
   /// goal has no progress, or the learner's part is over.
   final ValueNotifier<String> hint = ValueNotifier('');
 
-  /// The learner's current goal, shown in the hint's place while there is no
-  /// hint; empty outside an activity and once their part is over.
-  final ValueNotifier<String> currentGoalText = ValueNotifier('');
-
   void _readHint() {
     final goal = room.hasCompletedRole ? null : room.currentGoal;
     final progress = goal == null ? null : room.ownGoalProgress(goal);
     hint.value = progress == null || progress.total <= 1 ? '' : progress.hint;
-    currentGoalText.value = goal?.description ?? '';
   }
 
   ActiveSuggestionModel? get activeSuggestion => _activeSuggestion;
@@ -68,7 +63,6 @@ class OrchestratorController {
     suggestionStream.close();
     goalCompletionStream.close();
     hint.dispose();
-    currentGoalText.dispose();
   }
 
   /// A room whose mode has no suggestions (a discussion, where every student
