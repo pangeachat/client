@@ -79,8 +79,13 @@ class GoalHeaderModel with GoalProgressMixin {
   /// How much of [goal]'s diamond is gold while it is unearned, 0 to 1
   /// (#10084); nothing for a quick goal, which has no progress to show.
   double fillFor(ActivityRoleGoal goal) {
-    final progress = room.ownGoalProgress(goal);
-    return progress == null || progress.total <= 1 ? 0.0 : progress.fraction;
+    final key = room.ownAwardKey;
+    if (key == null) return 0.0;
+    return room.orchestratorAwardedGoals.fillForRole(
+      key,
+      goal.id,
+      goalSlug: goal.goalSlug,
+    );
   }
 
   /// Once the summary is on screen it carries the goals itself (#8289). A

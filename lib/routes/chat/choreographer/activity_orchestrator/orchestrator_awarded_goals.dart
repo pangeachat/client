@@ -62,6 +62,14 @@ class OrchestratorAwardedGoals {
     return (goalSlug == null ? null : byGoal[goalSlug]) ?? byGoal[goalId];
   }
 
+  /// How much of the goal's diamond is gold for [roleId] while it is
+  /// unearned, 0 to 1 (#10084); nothing for a quick goal, which has no
+  /// progress to show.
+  double fillForRole(String roleId, String goalId, {String? goalSlug}) {
+    final progress = progressForRole(roleId, goalId, goalSlug: goalSlug);
+    return progress == null || progress.total <= 1 ? 0.0 : progress.fraction;
+  }
+
   /// Reads `{role_id: {goal_id: {"done": n, "total": n, "hint": s}}}`, skipping any
   /// entry that is not two whole numbers.
   static Map<String, Map<String, GoalProgress>> _progress(

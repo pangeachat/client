@@ -50,6 +50,14 @@ class ActivitySummaryGoals extends StatelessWidget {
                   goal.id,
                   goalSlug: goal.goalSlug,
                 ),
+            // A goal left part-earned keeps the fill the header showed.
+            fill: awardKey == null
+                ? 0.0
+                : awarded.fillForRole(
+                    awardKey,
+                    goal.id,
+                    goalSlug: goal.goalSlug,
+                  ),
           ),
       ],
     );

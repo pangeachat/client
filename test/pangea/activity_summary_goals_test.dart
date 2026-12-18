@@ -12,6 +12,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/analytics/activities/activity_archive.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_summary_goals.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_status_widget.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'activity_session_fixtures.dart';
@@ -130,6 +131,35 @@ void main() {
       tester.getCenter(find.byType(GoalHeaderSessionXp)).dx,
       moreOrLessEquals(tester.getCenter(find.byType(Scaffold)).dx),
     );
+  });
+
+  testWidgets('a goal left part-earned keeps its fill on the summary', (
+    tester,
+  ) async {
+    final room = session();
+    room.setState(
+      activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.orchestratorAwardedGoals,
+        content: {
+          'awards': {
+            'r1': ['slug-1'],
+          },
+          'progress': {
+            'r1': {
+              'slug-2': {'done': 40, 'total': 100},
+            },
+          },
+        },
+      ),
+    );
+    await pump(tester, [goals(room, 'r1', testSessionUserId)]);
+
+    final fills = tester
+        .widgetList<GoalStatusWidget>(find.byType(GoalStatusWidget))
+        .map((w) => w.fill)
+        .toList();
+    expect(fills.where((f) => f > 0), [moreOrLessEquals(0.4)]);
   });
 
   testWidgets('another player\'s card shows their goals and no XP', (
