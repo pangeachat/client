@@ -10,6 +10,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:matrix/matrix.dart' show Client, LoginState, LoginType;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:fluffychat/utils/client_manager.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/test_client.dart';
 import 'fake_pangea_controller.dart';
@@ -62,6 +63,21 @@ class _SignInRecorder extends FakePangeaController {
   }
 }
 
+/// Fails where the app records a sign-in, as when the analytics update throws.
+class _SignInRecordFails extends FakePangeaController {
+  _SignInRecordFails({
+    required super.client,
+    required super.finishedOnboarding,
+  });
+
+  @override
+  Future<void> handleLoginStateChange(
+    LoginState state,
+    String? userID,
+    BuildContext context,
+  ) => Future.error(StateError('analytics unavailable'));
+}
+
 /// #8514 — logging out, then immediately logging in as a different account,
 /// left the login dialog stuck on "Finalizing..." forever.
 ///
@@ -85,11 +101,17 @@ void main() {
       mergeWith: {'SYNAPSE_URL': 'https://fakeserver.notexisting'},
     );
     final tempDir = await Directory.systemTemp.createTemp('matrix_state');
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          const MethodChannel('plugins.flutter.io/path_provider'),
-          (m) async => tempDir.path,
-        );
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/path_provider'),
+      (m) async => tempDir.path,
+    );
+    // A signed-in account's services watch the connection.
+    messenger.setMockStreamHandler(
+      const EventChannel('dev.fluttercommunity.plus/connectivity_status'),
+      MockStreamHandler.inline(onListen: (arguments, events) {}),
+    );
     await GetStorage.init('env_override');
     SharedPreferences.setMockInitialValues({});
     store = await SharedPreferences.getInstance();
@@ -183,6 +205,49 @@ void main() {
         expect(state.client, same(signUpClient));
         expect(signIns.signedInUsers, [signUpClient.userID]);
       });
+    });
+
+    testWidgets('keep the account when recording the sign-in fails', (
+      tester,
+    ) async {
+      final state = await pumpSignedOut(tester);
+      addTearDown(() => store.remove(ClientManager.clientNamespace));
+      final reports = <String>[];
+      final debugPrintBefore = debugPrint;
+      debugPrint = (message, {wrapWidth}) {
+        if (message?.startsWith('error message:') ?? false) {
+          reports.add(message!);
+        }
+      };
+
+      try {
+        await tester.runAsync(() async {
+          // Made here: one made on the test's fake clock never wakes this
+          // wait.
+          final landing = Completer<void>();
+          final signUpClient = await state.getLoginClient();
+          addTearDown(signUpClient.dispose);
+          MatrixState.pangeaController = _SignInRecordFails(
+            client: signUpClient,
+            // Stops here: choosing the landing page needs the app's router.
+            finishedOnboarding: () {
+              landing.complete();
+              return Completer<bool>().future;
+            },
+          );
+          await signUpClient.login(LoginType.mLoginToken, token: 'token');
+          await landing.future.timeout(const Duration(seconds: 10));
+
+          expect(reports, [contains('analytics unavailable')]);
+          expect(
+            store.getStringList(ClientManager.clientNamespace),
+            contains(signUpClient.clientName),
+          );
+          expect(state.client, same(signUpClient));
+        });
+      } finally {
+        debugPrint = debugPrintBefore;
+      }
     });
 
     testWidgets('can ask again when it could not be made', (tester) async {

@@ -1090,11 +1090,18 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
     // fresh client (the old one still tearing down) reports here.
     SharedSignIn.onSessionChange(widget.clients, signedIn: true);
     setActiveClient(candidate);
-    await MatrixState.pangeaController.handleLoginStateChange(
-      LoginState.loggedIn,
-      candidate.userID,
-      context,
-    );
+    // A failure here, such as the analytics update, is reported and must not
+    // skip the steps below: without them the account is not kept for the next
+    // start, its sign-out is not handled, and the app does not move on.
+    try {
+      await MatrixState.pangeaController.handleLoginStateChange(
+        LoginState.loggedIn,
+        candidate.userID,
+        context,
+      );
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {});
+    }
     // Pangea#
     ClientManager.addClientNameToStore(candidate.clientName, store);
     _registerSubs(candidate.clientName);

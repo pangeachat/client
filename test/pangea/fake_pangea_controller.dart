@@ -41,11 +41,14 @@ class FakePangeaController implements PangeaController {
   /// -- true by default, matching what the REAL controller answers before its
   /// own state resolves (`SubscriptionLoading`), so a test that never mentions
   /// subscriptions keeps seeing gated content exactly as it did before this
-  /// field existed (#8792). [client] is what `matrixState.client` answers, for
-  /// a widget that reads the signed-in client through here — the course plan
-  /// does, via `TutorialSeenBackfill`. [userL2] is the learner's target
-  /// language and [userL1] their base language as a model; none by default.
+  /// field existed (#8792). [client] is what `matrixState.client` and
+  /// `userController.client` answer, for a widget that reads the signed-in
+  /// client through here — the course plan does, via `TutorialSeenBackfill`.
+  /// [userL2] is the learner's target language and [userL1] their base
+  /// language as a model; none by default.
   /// [analytics] replaces the analytics of a learner who has used no words.
+  /// [finishedOnboarding] answers `userController.finishedOnboarding`, for a
+  /// test that follows a sign-in to where the app decides the landing page.
   FakePangeaController({
     String? userL1Code = 'en',
     LanguageModel? userL1,
@@ -55,12 +58,15 @@ class FakePangeaController implements PangeaController {
     bool subscribed = true,
     Client? client,
     AnalyticsDataService? analytics,
+    Future<bool> Function()? finishedOnboarding,
   }) : userController = _FakeUserController(
          userL1Code,
          userL1,
          userL2,
          accessToken,
          analyticsProfiles,
+         finishedOnboarding,
+         client,
        ),
        subscriptionController = _FakeSubscriptionController(subscribed),
        matrixState = _FakeMatrixState(client, analytics);
@@ -165,6 +171,8 @@ class _FakeUserController implements UserController {
     this._userL2,
     this._accessToken,
     this._analyticsProfiles,
+    this._finishedOnboarding,
+    this._client,
   );
 
   final String? _userL1Code;
@@ -172,9 +180,21 @@ class _FakeUserController implements UserController {
   final LanguageModel? _userL2;
   final String? _accessToken;
   final Map<String, AnalyticsProfileModel> _analyticsProfiles;
+  final Future<bool> Function()? _finishedOnboarding;
+  final Client? _client;
+
+  // Without one these fall through to [noSuchMethod], as before the fields
+  // existed.
+  @override
+  Client get client => _client ?? noSuchMethod(Invocation.getter(#client));
 
   @override
   String? get userL1Code => _userL1Code;
+
+  @override
+  Future<bool> get finishedOnboarding =>
+      _finishedOnboarding?.call() ??
+      noSuchMethod(Invocation.getter(#finishedOnboarding));
 
   @override
   LanguageModel? get userL1 => _userL1;
