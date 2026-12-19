@@ -122,7 +122,8 @@ class _HardSessionCallBarState extends State<HardSessionCallBar> {
   }
 
   /// Reads the partner's [PeerChat]; one read at a time, and once more after
-  /// it when a sync landed meanwhile.
+  /// it when a sync landed meanwhile. A read that fails does not count as
+  /// read: the next sync, whatever it touches, tries again.
   Future<void> _readPeerChat() async {
     if (_reading) {
       _readAgain = true;
@@ -138,22 +139,25 @@ class _HardSessionCallBarState extends State<HardSessionCallBar> {
             for (final room in widget.room.client.rooms)
               if (room.directChatMatrixID == peerId) room.id,
         };
-        final chat = peerId == null
-            ? null
-            : await peerChat(
-                widget.room.client,
-                peerId,
-                membershipOf: widget.membershipOf,
-              );
-        if (!mounted) return;
-        setState(
-          () => _peerChat = peerId == null || chat == null
+        try {
+          final chat = peerId == null
               ? null
-              : (peerId: peerId, chat: chat),
-        );
+              : await peerChat(
+                  widget.room.client,
+                  peerId,
+                  membershipOf: widget.membershipOf,
+                );
+          if (!mounted) return;
+          setState(
+            () => _peerChat = peerId == null || chat == null
+                ? null
+                : (peerId: peerId, chat: chat),
+          );
+        } catch (e, s) {
+          _readFor = null;
+          ErrorHandler.logError(e: e, s: s, data: {'roomId': widget.room.id});
+        }
       } while (_readAgain);
-    } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: {'roomId': widget.room.id});
     } finally {
       _reading = false;
     }

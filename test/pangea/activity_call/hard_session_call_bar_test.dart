@@ -714,6 +714,34 @@ void main() {
     expect(find.text(l10n.activityCallPartner), findsOneWidget);
   });
 
+  // A read that fails is not a read: the next sync, even one not touching
+  // a chat with the partner, tries again.
+  testWidgets('after a failed read, the next sync reads again and the button '
+      'appears', (tester) async {
+    final room = session('!session10:x');
+    final asked = dmWith('@partner:x', '!asked10:x', Membership.invite);
+    addTearDown(() => client.rooms.remove(asked));
+    var reads = 0;
+    await tester.pumpWidget(
+      bar(
+        room,
+        membershipOf: (r, u) {
+          reads++;
+          if (reads == 1) throw Exception('store unavailable');
+          return loadedMembership(r, u);
+        },
+      ),
+    );
+    await settle(tester);
+    expect(reads, 1);
+    expect(find.byType(ActivitySessionCTAButton), findsNothing);
+
+    client.onSync.add(SyncUpdate(nextBatch: 'unrelated10'));
+    await settle(tester);
+    expect(reads, 2);
+    expect(find.text(l10n.activityCallChatRequestSent), findsOneWidget);
+  });
+
   testWidgets('no bot call is offered while this session\'s bot call is '
       'live; the offer is back once it is over', (tester) async {
     final room = Room(
