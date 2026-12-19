@@ -40,10 +40,15 @@ class HardSessionCallBar extends StatefulWidget {
   /// The app's active call; [MatrixState.activeCall] when null.
   final ValueNotifier<call_ui.CallSession?>? calls;
 
+  /// How the partner's membership of a direct chat is read; [loadedMembership]
+  /// by default.
+  final PeerMembership membershipOf;
+
   const HardSessionCallBar({
     super.key,
     required this.room,
     @visibleForTesting this.calls,
+    @visibleForTesting this.membershipOf = loadedMembership,
   });
 
   /// How long the saving message waits before it says the learner can leave.
@@ -57,9 +62,18 @@ class _HardSessionCallBarState extends State<HardSessionCallBar> {
   Timer? _stillSaving;
   bool _longSave = false;
 
-  /// The partner's [PeerChat], read again on every sync, so the call button
-  /// appears once they accept a chat request without leaving this screen.
+  /// The partner's [PeerChat], read again on a sync that can change it (see
+  /// [_onSync]), so the call button appears once they accept a chat request
+  /// without leaving this screen.
   ({String peerId, PeerChat chat})? _peerChat;
+
+  /// The partner the latest read was started for, null for none; a sync
+  /// while a read is under way for the same partner reads nothing more.
+  String? _readFor;
+
+  /// The partner's direct chats as the latest read found them, so leaving one
+  /// is known after the sync has dropped it from [Client.rooms].
+  Set<String> _peerRooms = const {};
   StreamSubscription<SyncUpdate>? _sync;
   bool _reading = false;
   bool _readAgain = false;
@@ -70,7 +84,7 @@ class _HardSessionCallBarState extends State<HardSessionCallBar> {
   @override
   void initState() {
     super.initState();
-    _sync = widget.room.client.onSync.stream.listen((_) => _readPeerChat());
+    _sync = widget.room.client.onSync.stream.listen(_onSync);
     _readPeerChat();
   }
 
@@ -79,7 +93,7 @@ class _HardSessionCallBarState extends State<HardSessionCallBar> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.room == widget.room) return;
     _sync?.cancel();
-    _sync = widget.room.client.onSync.stream.listen((_) => _readPeerChat());
+    _sync = widget.room.client.onSync.stream.listen(_onSync);
     _readPeerChat();
   }
 
@@ -88,6 +102,23 @@ class _HardSessionCallBarState extends State<HardSessionCallBar> {
     _stillSaving?.cancel();
     _sync?.cancel();
     super.dispose();
+  }
+
+  /// Reads the partner's [PeerChat] again only when [update] can change it:
+  /// the partner changed, or the sync touches a direct chat with them or the
+  /// list of direct chats. Every other sync costs nothing here.
+  void _onSync(SyncUpdate update) {
+    final peerId = _partner?.userId;
+    if (peerId != _readFor ||
+        (peerId != null &&
+            syncTouchesPeerChat(
+              widget.room.client,
+              update,
+              peerId,
+              peerRooms: _peerRooms,
+            ))) {
+      _readPeerChat();
+    }
   }
 
   /// Reads the partner's [PeerChat]; one read at a time, and once more after
@@ -101,10 +132,19 @@ class _HardSessionCallBarState extends State<HardSessionCallBar> {
     try {
       do {
         _readAgain = false;
-        final peerId = _partner?.userId;
+        final peerId = _readFor = _partner?.userId;
+        _peerRooms = {
+          if (peerId != null)
+            for (final room in widget.room.client.rooms)
+              if (room.directChatMatrixID == peerId) room.id,
+        };
         final chat = peerId == null
             ? null
-            : await peerChat(widget.room.client, peerId);
+            : await peerChat(
+                widget.room.client,
+                peerId,
+                membershipOf: widget.membershipOf,
+              );
         if (!mounted) return;
         setState(
           () => _peerChat = peerId == null || chat == null
@@ -132,16 +172,29 @@ class _HardSessionCallBarState extends State<HardSessionCallBar> {
         () => placeActivityCall(context, widget.room, partnerId, video: false),
       );
     }
+    if (read.chat.requestReceived) {
+      return ActivitySessionCTAButton(
+        l10n.activityCallAcceptChatRequest,
+        () => _sendChatRequest(context, partnerId),
+      );
+    }
     if (read.chat.requestSent) {
       return ActivitySessionCTAButton(l10n.activityCallChatRequestSent, null);
     }
-    return ActivitySessionCTAButton(l10n.activityCallSendChatRequest, () async {
-      await showFutureLoadingDialog(
-        context: context,
-        future: () => sendChatRequest(widget.room.client, partnerId),
-      );
-      await _readPeerChat();
-    });
+    return ActivitySessionCTAButton(
+      l10n.activityCallSendChatRequest,
+      () => _sendChatRequest(context, partnerId),
+    );
+  }
+
+  /// Accepts the partner's chat request or sends one ([sendChatRequest]),
+  /// then reads the chats again.
+  Future<void> _sendChatRequest(BuildContext context, String partnerId) async {
+    await showFutureLoadingDialog(
+      context: context,
+      future: () => sendChatRequest(widget.room.client, partnerId),
+    );
+    await _readPeerChat();
   }
 
   /// The other seated learner's seat, when the other seat is a person's.
@@ -434,8 +487,37 @@ Future<Membership?> loadedMembership(Room room, String userId) async {
 /// placed in, since a call in a chat the other person left or has not
 /// accepted rings nobody (#10184). [requestSent] is whether, short of that,
 /// a chat request to them is waiting: a chat this learner joined that they
-/// are invited to.
-typedef PeerChat = ({Room? callable, bool requestSent});
+/// are invited to. [requestReceived] is whether they sent this learner a chat
+/// request not yet accepted ([isChatRequestFrom]).
+typedef PeerChat = ({Room? callable, bool requestSent, bool requestReceived});
+
+/// Whether [room] is a chat request from [peerId]: a direct chat with them
+/// this learner is invited to.
+bool isChatRequestFrom(Room room, String peerId) =>
+    room.membership == Membership.invite && room.directChatMatrixID == peerId;
+
+/// Whether [update] can change this learner's [PeerChat] with [peerId]: it
+/// carries a joined or invited direct chat with them, leaves one of
+/// [peerRooms] (a left room is gone from [Client.rooms] by the time [update]
+/// is heard, so whose chat it was is remembered), or changes the list of
+/// direct chats. Read on every sync, so it touches no store.
+bool syncTouchesPeerChat(
+  Client client,
+  SyncUpdate update,
+  String peerId, {
+  required Set<String> peerRooms,
+}) {
+  if (update.accountData?.any((e) => e.type == 'm.direct') ?? false) {
+    return true;
+  }
+  final rooms = update.rooms;
+  if (rooms == null) return false;
+  if (rooms.leave?.keys.any(peerRooms.contains) ?? false) return true;
+  return [
+    ...?rooms.join?.keys,
+    ...?rooms.invite?.keys,
+  ].any((id) => client.getRoomById(id)?.directChatMatrixID == peerId);
+}
 
 /// This learner's [PeerChat] with [peerId]. Each chat's membership of
 /// [peerId] is loaded before it is judged.
@@ -453,15 +535,26 @@ Future<PeerChat> peerChat(
           )
           .toList()
         ..sort((a, b) => _lastActive(b).compareTo(_lastActive(a)));
+  final requestReceived = client.rooms.any(
+    (room) => isChatRequestFrom(room, peerId),
+  );
   var requestSent = false;
   for (final room in joined) {
     final membership = await membershipOf(room, peerId);
     if (membership == Membership.join) {
-      return (callable: room, requestSent: false);
+      return (
+        callable: room,
+        requestSent: false,
+        requestReceived: requestReceived,
+      );
     }
     if (membership == Membership.invite) requestSent = true;
   }
-  return (callable: null, requestSent: requestSent);
+  return (
+    callable: null,
+    requestSent: requestSent,
+    requestReceived: requestReceived,
+  );
 }
 
 DateTime _lastActive(Room room) =>
@@ -479,9 +572,7 @@ Future<void> sendChatRequest(
   PeerMembership membershipOf = loadedMembership,
 }) async {
   final theirs = client.rooms.firstWhereOrNull(
-    (room) =>
-        room.membership == Membership.invite &&
-        room.directChatMatrixID == peerId,
+    (room) => isChatRequestFrom(room, peerId),
   );
   if (theirs != null) {
     await theirs.join();

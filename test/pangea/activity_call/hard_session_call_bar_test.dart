@@ -100,6 +100,27 @@ class _NullSink implements CallAudioSink {
   Future<bool> close() async => true;
 }
 
+/// A chat request from the partner; accepting it joins, as a real join
+/// files the chat as a direct chat with them, without a server.
+class _InvitedRoom extends Room {
+  _InvitedRoom({required super.id, required super.client})
+    : super(membership: Membership.invite);
+
+  bool joined = false;
+
+  @override
+  Future<void> join({bool leaveIfNotFound = true}) async {
+    joined = true;
+    membership = Membership.join;
+    client.accountData['m.direct'] = BasicEvent(
+      type: 'm.direct',
+      content: {
+        '@partner:x': [id],
+      },
+    );
+  }
+}
+
 /// A partner who has finished is never called (a call would earn them
 /// nothing); this learner is offered "I'm done" instead.
 void main() {
@@ -196,6 +217,38 @@ void main() {
     );
     return room;
   }
+
+  // A Hard session this account plays with [partner] seated.
+  Room session(String id, {String partner = '@partner:x'}) {
+    final room = Room(id: id, client: client, membership: Membership.join);
+    put(room, PangeaEventTypes.activityPlan, {
+      'activity_id': 'act',
+      'play_level': 'hard',
+    });
+    put(
+      room,
+      PangeaEventTypes.activityRole,
+      ActivityRolesModel({
+        'a': ActivityRoleModel(id: 'a', userId: client.userID!, role: 'A'),
+        'b': ActivityRoleModel(id: 'b', userId: partner, role: 'B'),
+      }).toJson(),
+    );
+    return room;
+  }
+
+  Widget bar(Room room, {PeerMembership membershipOf = loadedMembership}) =>
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: Scaffold(
+          body: HardSessionCallBar(
+            room: room,
+            calls: ValueNotifier<call_ui.CallSession?>(null),
+            membershipOf: membershipOf,
+          ),
+        ),
+      );
 
   // Lets the bar's reads of the store, real I/O the fake clock does not run,
   // finish, then settles.
@@ -394,7 +447,13 @@ void main() {
       opened: false,
     );
     addTearDown(() => client.rooms.remove(asked));
-    client.onSync.add(SyncUpdate(nextBatch: 'asked'));
+    // The new chat arrives in a sync, as created rooms do.
+    client.onSync.add(
+      SyncUpdate(
+        nextBatch: 'asked',
+        rooms: RoomsUpdate(join: {asked.id: JoinedRoomUpdate()}),
+      ),
+    );
     await settle(tester);
     expect(find.text(l10n.activityCallSendChatRequest), findsNothing);
     expect(find.text(l10n.activityCallPartner), findsNothing);
@@ -442,6 +501,216 @@ void main() {
     );
     await settle(tester);
     expect(find.text(l10n.activityCallChatRequestSent), findsNothing);
+    expect(find.text(l10n.activityCallPartner), findsOneWidget);
+  });
+
+  // Which syncs can change the partner's chats: a chat with them joined or
+  // invited to, one of their chats left, or the list of direct chats.
+  test('a sync touches the partner\'s chats only through a chat with them, '
+      'a chat with them left, or m.direct', () {
+    final asked = dmWith('@partner:x', '!asked9:x', Membership.invite);
+    addTearDown(() => client.rooms.remove(asked));
+    final other = Room(id: '!other9:x', client: client);
+    client.rooms.add(other);
+    addTearDown(() => client.rooms.remove(other));
+    final theirs = Room(
+      id: '!theirs9:x',
+      client: client,
+      membership: Membership.invite,
+    );
+    theirs.setState(
+      Event(
+        type: EventTypes.RoomMember,
+        stateKey: client.userID!,
+        content: {'membership': 'invite', 'is_direct': true},
+        eventId: '\$e${counter++}',
+        senderId: '@partner:x',
+        originServerTs: DateTime(2026, 12, 3),
+        room: theirs,
+      ),
+    );
+    client.rooms.add(theirs);
+    addTearDown(() => client.rooms.remove(theirs));
+    bool touches(SyncUpdate u) => syncTouchesPeerChat(
+      client,
+      u,
+      '@partner:x',
+      peerRooms: {asked.id, '!gone9:x'},
+    );
+
+    expect(touches(SyncUpdate(nextBatch: 'n')), isFalse);
+    expect(
+      touches(
+        SyncUpdate(
+          nextBatch: 'n',
+          rooms: RoomsUpdate(join: {other.id: JoinedRoomUpdate()}),
+        ),
+      ),
+      isFalse,
+    );
+    expect(
+      touches(
+        SyncUpdate(
+          nextBatch: 'n',
+          rooms: RoomsUpdate(join: {asked.id: JoinedRoomUpdate()}),
+        ),
+      ),
+      isTrue,
+    );
+    expect(
+      touches(
+        SyncUpdate(
+          nextBatch: 'n',
+          rooms: RoomsUpdate(invite: {theirs.id: InvitedRoomUpdate()}),
+        ),
+      ),
+      isTrue,
+    );
+    expect(
+      touches(
+        SyncUpdate(
+          nextBatch: 'n',
+          rooms: RoomsUpdate(leave: {'!gone9:x': LeftRoomUpdate()}),
+        ),
+      ),
+      isTrue,
+    );
+    expect(
+      touches(
+        SyncUpdate(
+          nextBatch: 'n',
+          rooms: RoomsUpdate(leave: {'!unrelated9:x': LeftRoomUpdate()}),
+        ),
+      ),
+      isFalse,
+    );
+    expect(
+      touches(
+        SyncUpdate(
+          nextBatch: 'n',
+          accountData: [BasicEvent(type: 'm.direct', content: {})],
+        ),
+      ),
+      isTrue,
+    );
+  });
+
+  // The partner sent the request first: the button says so, and tapping it
+  // accepts their request, after which they can be called.
+  testWidgets('a chat request the partner sent first: "Accept chat '
+      'request"; tapping it accepts, then Call', (tester) async {
+    final room = session('!session7:x');
+    final theirs = _InvitedRoom(id: '!theirs7:x', client: client);
+    // Opened, so its members are read from memory, where this sets them.
+    theirs.partial = false;
+    theirs.setState(
+      Event(
+        type: EventTypes.RoomMember,
+        stateKey: client.userID!,
+        content: {'membership': 'invite', 'is_direct': true},
+        eventId: '\$e${counter++}',
+        senderId: '@partner:x',
+        originServerTs: DateTime(2026, 12, 3),
+        room: theirs,
+      ),
+    );
+    theirs.setState(
+      Event(
+        type: EventTypes.RoomMember,
+        stateKey: '@partner:x',
+        content: {'membership': 'join'},
+        eventId: '\$e${counter++}',
+        senderId: '@partner:x',
+        originServerTs: DateTime(2026, 12, 3),
+        room: theirs,
+      ),
+    );
+    client.rooms.add(theirs);
+    addTearDown(() => client.rooms.remove(theirs));
+    await tester.pumpWidget(bar(room));
+    await settle(tester);
+    expect(find.text(l10n.activityCallAcceptChatRequest), findsOneWidget);
+    expect(find.text(l10n.activityCallSendChatRequest), findsNothing);
+    expect(find.text(l10n.activityCallPartner), findsNothing);
+
+    await tester.tap(find.text(l10n.activityCallAcceptChatRequest));
+    await settle(tester);
+    expect(theirs.joined, isTrue);
+    expect(find.text(l10n.activityCallAcceptChatRequest), findsNothing);
+    expect(find.text(l10n.activityCallPartner), findsOneWidget);
+  });
+
+  // The bar reads the partner's chats on open and then only on a sync that
+  // can change them, so an open Hard session adds no work to other syncs.
+  testWidgets('a sync not touching a chat with the partner reads nothing; '
+      'their join in the chat does, and Call appears', (tester) async {
+    final room = session('!session8:x');
+    final other = Room(id: '!other8:x', client: client);
+    client.rooms.add(other);
+    addTearDown(() => client.rooms.remove(other));
+    final asked = dmWith('@partner:x', '!asked8:x', Membership.invite);
+    addTearDown(() => client.rooms.remove(asked));
+    var reads = 0;
+    final firstRead = Completer<void>();
+    await tester.pumpWidget(
+      bar(
+        room,
+        membershipOf: (r, u) async {
+          reads++;
+          await firstRead.future;
+          return loadedMembership(r, u);
+        },
+      ),
+    );
+    // A sync while the first read is under way reads nothing more.
+    await settle(tester);
+    expect(reads, 1);
+    client.onSync.add(SyncUpdate(nextBatch: 'opening'));
+    await tester.pump();
+    firstRead.complete();
+    await settle(tester);
+    expect(find.text(l10n.activityCallChatRequestSent), findsOneWidget);
+    expect(reads, 1);
+
+    client.onSync.add(
+      SyncUpdate(
+        nextBatch: 'elsewhere',
+        rooms: RoomsUpdate(
+          join: {other.id: JoinedRoomUpdate(), room.id: JoinedRoomUpdate()},
+        ),
+      ),
+    );
+    client.onSync.add(SyncUpdate(nextBatch: 'empty'));
+    await settle(tester);
+    expect(reads, 1);
+
+    await tester.runAsync(
+      () => client.handleSync(
+        SyncUpdate(
+          nextBatch: 'accepted8',
+          rooms: RoomsUpdate(
+            join: {
+              asked.id: JoinedRoomUpdate(
+                timeline: TimelineUpdate(
+                  events: [
+                    MatrixEvent(
+                      type: EventTypes.RoomMember,
+                      stateKey: '@partner:x',
+                      content: {'membership': 'join'},
+                      eventId: '\$e${counter++}',
+                      senderId: '@partner:x',
+                      originServerTs: DateTime(2026, 12, 3),
+                    ),
+                  ],
+                ),
+              ),
+            },
+          ),
+        ),
+      ),
+    );
+    await settle(tester);
+    expect(reads, 2);
     expect(find.text(l10n.activityCallPartner), findsOneWidget);
   });
 
