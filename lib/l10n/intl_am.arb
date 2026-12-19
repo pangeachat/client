@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-18 13:28:44.596361",
+    "@@last_modified": "2026-12-19 10:07:09.523030",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2664,5 +2664,6 @@
     "recordingMicrophoneOffApp": "የድምጽ መልእክት ለመቅዳት፣ Pangea Chat በመሳሪያዎ ቅንብሮች ውስጥ ማይክሮፎኑን እንዲጠቀም ይፍቀዱለት። ከዚያ እንደገና ይሞክሩ።",
     "recordingMicrophoneOffWeb": "የድምጽ መልእክት ለመቅዳት፣ በዚህ ጣቢያ ማይክሮፎኑን በአሳሽዎ ቅንብሮች ውስጥ ይፍቀዱለት። ከዚያ እንደገና ይሞክሩ።",
     "recordingMicrophoneUnavailable": "ማይክሮፎኑ አልጀመረም። መገናኘቱን እና ሌላ ምንም መተግበሪያ እንደማይጠቀምበት ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።",
-    "recordingPaused": "ቀረጻ ቆሟል"
+    "recordingPaused": "ቀረጻ ቆሟል",
+    "owner": "ባለቤት"
 }

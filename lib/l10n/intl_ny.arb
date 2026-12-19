@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-18 13:28:55.016826",
+    "@@last_modified": "2026-12-19 10:07:13.666868",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2664,5 +2664,6 @@
     "recordingMicrophoneOffApp": "Kuti mujambule uthenga wamawu, lolani Pangea Chat kugwiritsa ntchito maikolofoni pazokonda za chipangizo chanu. Kenako yesaninso.",
     "recordingMicrophoneOffWeb": "Kuti mujambule uthenga wamawu, lolani maikolofoni patsamba lino pazokonda za msakatuli wanu. Kenako yesaninso.",
     "recordingMicrophoneUnavailable": "Maikolofoni sinayambe. Onetsetsani kuti yalumikizidwa komanso kuti palibe pulogalamu ina yomwe ikugwiritsa ntchito, kenako yesaninso.",
-    "recordingPaused": "Kujambula kwayimitsidwa"
+    "recordingPaused": "Kujambula kwayimitsidwa",
+    "owner": "Mwini"
 }

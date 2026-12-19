@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-18 13:28:52.261981",
+    "@@last_modified": "2026-12-19 10:07:12.746464",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2664,5 +2664,6 @@
     "recordingMicrophoneOffApp": "Handraketana hafatra am-peo, avelao ny Pangea Chat hampiasa ny mikrôfona ao amin'ny fanovana ny fitaovanao. Dia andramo indray.",
     "recordingMicrophoneOffWeb": "Handraketana hafatra am-peo, avelao ny mikrôfona ho an'ity tranonkala ity ao amin'ny fanovana ny navigateur-nao. Dia andramo indray.",
     "recordingMicrophoneUnavailable": "Tsy nanomboka ny mikrôfona. Hamarino fa mifandray izy ary tsy misy fampiharana hafa mampiasa azy, dia andramo indray.",
-    "recordingPaused": "Najanona ny fandraisam-peo"
+    "recordingPaused": "Najanona ny fandraisam-peo",
+    "owner": "Tompony"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-18 13:28:57.720933",
+    "@@last_modified": "2026-12-19 10:07:16.032183",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2664,5 +2664,6 @@
     "recordingMicrophoneOffApp": "Për të regjistruar një mesazh zanor, lejoni Pangea Chat të përdorë mikrofonin në cilësimet e pajisjes tuaj. Pastaj provoni përsëri.",
     "recordingMicrophoneOffWeb": "Për të regjistruar një mesazh zanor, lejoni mikrofonin për këtë faqe në cilësimet e shfletuesit tuaj. Pastaj provoni përsëri.",
     "recordingMicrophoneUnavailable": "Mikrofoni nuk u ndez. Kontrolloni që është i lidhur dhe që asnjë aplikacion tjetër nuk po e përdor, pastaj provoni përsëri.",
-    "recordingPaused": "Regjistrimi u ndërpre"
+    "recordingPaused": "Regjistrimi u ndërpre",
+    "owner": "Pronar"
 }

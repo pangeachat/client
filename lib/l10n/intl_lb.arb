@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-18 13:28:51.550495",
+    "@@last_modified": "2026-12-19 10:07:12.530255",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2664,5 +2664,6 @@
     "recordingMicrophoneOffApp": "Fir eng Stëmmmeldung opzehuelen, erlaabt Pangea Chat de Mikrofon an den Astellunge vun Ärem Apparat ze benotzen. Probéiert et dann nach eng Kéier.",
     "recordingMicrophoneOffWeb": "Fir eng Stëmmmeldung opzehuelen, erlaabt de Mikrofon fir dëse Site an den Astellunge vun Ärem Browser. Probéiert et dann nach eng Kéier.",
     "recordingMicrophoneUnavailable": "De Mikrofon huet net ugefaang. Kontrolléiert datt en ugeschloss ass an datt keng aner App en benotzt, da probéiert et nach eng Kéier.",
-    "recordingPaused": "Opnam pauséiert"
+    "recordingPaused": "Opnam pauséiert",
+    "owner": "Besëtzer"
 }

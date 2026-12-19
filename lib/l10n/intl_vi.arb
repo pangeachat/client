@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-18 13:28:59.815546",
+    "@@last_modified": "2026-12-19 10:07:16.681115",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7385,5 +7385,6 @@
     "recordingMicrophoneOffApp": "Để ghi âm tin nhắn thoại, hãy cho phép Pangea Chat sử dụng micrô trong cài đặt thiết bị của bạn. Sau đó thử lại.",
     "recordingMicrophoneOffWeb": "Để ghi âm tin nhắn thoại, hãy cho phép micrô cho trang web này trong cài đặt trình duyệt của bạn. Sau đó thử lại.",
     "recordingMicrophoneUnavailable": "Micrô không khởi động. Kiểm tra xem nó đã được kết nối và không có ứng dụng nào khác đang sử dụng nó, sau đó thử lại.",
-    "recordingPaused": "Đã tạm dừng ghi âm"
+    "recordingPaused": "Đã tạm dừng ghi âm",
+    "owner": "Chủ sở hữu"
 }

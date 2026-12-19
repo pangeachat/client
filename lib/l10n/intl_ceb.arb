@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-18 13:28:44.884868",
+    "@@last_modified": "2026-12-19 10:07:10.033328",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2664,5 +2664,6 @@
     "recordingMicrophoneOffApp": "Aron magrekord og voice message, tugoti ang Pangea Chat nga mogamit sa mikropono sa mga setting sa imong device. Unya sulayi pag-usab.",
     "recordingMicrophoneOffWeb": "Aron magrekord og voice message, tugoti ang mikropono alang niini nga site sa mga setting sa imong browser. Unya sulayi pag-usab.",
     "recordingMicrophoneUnavailable": "Wala magsugod ang mikropono. Susiha nga kini konektado ug nga walay laing app ang naggamit niini, unya sulayi pag-usab.",
-    "recordingPaused": "Gipahunong ang pagrekord"
+    "recordingPaused": "Gipahunong ang pagrekord",
+    "owner": "Tag-iya"
 }

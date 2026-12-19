@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-18 13:28:49.888402",
+    "@@last_modified": "2026-12-19 10:07:11.781453",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2664,5 +2664,6 @@
     "recordingMicrophoneOffApp": "Iji dekọọ ozi olu, kwe ka Pangea Chat jiri igwe okwu dị na ntọala ngwaọrụ gị. Wee nwaa ọzọ.",
     "recordingMicrophoneOffWeb": "Iji dekọọ ozi olu, kwe ka igwe okwu maka saịtị a na ntọala ihe nchọgharị gị. Wee nwaa ọzọ.",
     "recordingMicrophoneUnavailable": "Igwe okwu ahụ amaliteghị. Lelee na ejikọrọ ya na na ọ dịghị ngwa ọzọ na-eji ya, wee nwaa ọzọ.",
-    "recordingPaused": "Ndekọ akwụsịla"
+    "recordingPaused": "Ndekọ akwụsịla",
+    "owner": "Onye nwe"
 }

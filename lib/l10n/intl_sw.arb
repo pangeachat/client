@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-18 13:28:58.494495",
+    "@@last_modified": "2026-12-19 10:07:15.318520",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2664,5 +2664,6 @@
     "recordingMicrophoneOffApp": "Ili kurekodi ujumbe wa sauti, ruhusu Pangea Chat kutumia maikrofoni katika mipangilio ya kifaa chako. Kisha jaribu tena.",
     "recordingMicrophoneOffWeb": "Ili kurekodi ujumbe wa sauti, ruhusu maikrofoni kwa tovuti hii katika mipangilio ya kivinjari chako. Kisha jaribu tena.",
     "recordingMicrophoneUnavailable": "Maikrofoni haikuanza. Hakikisha imeunganishwa na kwamba hakuna programu nyingine inayoitumia, kisha jaribu tena.",
-    "recordingPaused": "Kurekodi kumesitishwa"
+    "recordingPaused": "Kurekodi kumesitishwa",
+    "owner": "Mmiliki"
 }

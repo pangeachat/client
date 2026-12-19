@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-18 13:28:43.449942",
+    "@@last_modified": "2026-12-19 10:07:09.788280",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2664,5 +2664,6 @@
     "recordingMicrophoneOffApp": "Da biste snimili glasovnu poruku, dozvolite Pangea Chatu da koristi mikrofon u postavkama vašeg uređaja. Zatim pokušajte ponovo.",
     "recordingMicrophoneOffWeb": "Da biste snimili glasovnu poruku, dozvolite mikrofon za ovu stranicu u postavkama vašeg preglednika. Zatim pokušajte ponovo.",
     "recordingMicrophoneUnavailable": "Mikrofon se nije pokrenuo. Provjerite je li povezan i da ga ne koristi nijedna druga aplikacija, zatim pokušajte ponovo.",
-    "recordingPaused": "Snimanje pauzirano"
+    "recordingPaused": "Snimanje pauzirano",
+    "owner": "Vlasnik"
 }

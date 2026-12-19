@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-18 13:28:57.268756",
+    "@@last_modified": "2026-12-19 10:07:14.764036",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2664,5 +2664,6 @@
     "recordingMicrophoneOffApp": "Ina ia pu'eina se fe'au leo, fa'ataga le Pangea Chat e fa'aaoga le masini faaleotele leo i fa'atonuga o lau masini. Ona toe taumafai lea.",
     "recordingMicrophoneOffWeb": "Ina ia pu'eina se fe'au leo, fa'ataga le masini faaleotele leo mo lenei 'upega tafa'ilagi i fa'atonuga o lau su'esu'ega. Ona toe taumafai lea.",
     "recordingMicrophoneUnavailable": "E le'i amata le masini faaleotele leo. Siaki ua feso'ota'i ma e leai se isi app o lo'o fa'aaogaina, ona toe taumafai lea.",
-    "recordingPaused": "Ua taofi le pu'eina"
+    "recordingPaused": "Ua taofi le pu'eina",
+    "owner": "Pule"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-18 13:28:49.898358",
+    "@@last_modified": "2026-12-19 10:07:11.959488",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2664,5 +2664,6 @@
     "recordingMicrophoneOffApp": "Kanggo ngrekam pesen swara, ijini Pangea Chat nggunakake mikropon ing setelan piranti sampeyan. Banjur coba maneh.",
     "recordingMicrophoneOffWeb": "Kanggo ngrekam pesen swara, ijini mikropon kanggo situs iki ing setelan browser sampeyan. Banjur coba maneh.",
     "recordingMicrophoneUnavailable": "Mikropon ora diwiwiti. Priksa manawa wis nyambung lan ora ana aplikasi liyane sing nggunakake, banjur coba maneh.",
-    "recordingPaused": "Rekaman dipause"
+    "recordingPaused": "Rekaman dipause",
+    "owner": "Sing duwe"
 }

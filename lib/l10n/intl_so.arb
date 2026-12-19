@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-18 13:28:57.473065",
+    "@@last_modified": "2026-12-19 10:07:14.907846",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2664,5 +2664,6 @@
     "recordingMicrophoneOffApp": "Si aad u duubto fariin cod ah, u oggolow Pangea Chat inuu isticmaalo makarafoonka goobaha qalabkaaga. Kadibna mar kale isku day.",
     "recordingMicrophoneOffWeb": "Si aad u duubto fariin cod ah, u oggolow makarafoonka goobaha biraawsarkaaga. Kadibna mar kale isku day.",
     "recordingMicrophoneUnavailable": "Makarafoonku ma bilaabmin. Hubi inuu ku xiran yahay oo aanu jirin app kale oo isticmaalaya, ka dibna mar kale isku day.",
-    "recordingPaused": "Duubista waa la hakiyay"
+    "recordingPaused": "Duubista waa la hakiyay",
+    "owner": "Milkiile"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-18 13:28:46.887389",
+    "@@last_modified": "2026-12-19 10:07:10.902842",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2664,5 +2664,6 @@
     "recordingMicrophoneOffApp": "Om in stimberjocht op te nimmen, tastean Pangea Chat om de mikrofoan te brûken yn de ynstellings fan jo apparaat. Besykje it dan opnij.",
     "recordingMicrophoneOffWeb": "Om in stimberjocht op te nimmen, tastean de mikrofoan foar dizze side yn de ynstellings fan jo browser. Besykje it dan opnij.",
     "recordingMicrophoneUnavailable": "De mikrofoan is net start. Kontrolearje oft it ferbûn is en oft gjin oare app it brûkt, besykje it dan opnij.",
-    "recordingPaused": "Opname pauzearre"
+    "recordingPaused": "Opname pauzearre",
+    "owner": "Eigner"
 }

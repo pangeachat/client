@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-18 13:28:52.586406",
+    "@@last_modified": "2026-12-19 10:07:12.776424",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2664,5 +2664,6 @@
     "recordingMicrophoneOffApp": "Kia hopukina he karere reo, tukua a Pangea Chat kia whakamahi i te hopuoro i ngā tautuhinga o tō pūrere. Kātahi ka ngana anō.",
     "recordingMicrophoneOffWeb": "Kia hopukina he karere reo, tukua te hopuoro mō tēnei pae i ngā tautuhinga o tō pūtirotiro. Kātahi ka ngana anō.",
     "recordingMicrophoneUnavailable": "Kāore i tīmata te hopuoro. Tirohia kei te hono, ā, kāore he atu taupānga e whakamahi ana, kātahi ka ngana anō.",
-    "recordingPaused": "Kua okioki te hopukanga"
+    "recordingPaused": "Kua okioki te hopukanga",
+    "owner": "Kaipupuri"
 }

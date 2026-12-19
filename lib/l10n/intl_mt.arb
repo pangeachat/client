@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-18 13:28:54.699059",
+    "@@last_modified": "2026-12-19 10:07:13.252233",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2664,5 +2664,6 @@
     "recordingMicrophoneOffApp": "Biex tirrekordja messaġġ bil-vuċi, ħalli lil Pangea Chat juża l-mikrofonu fis-settings tat-tagħmir tiegħek. Imbagħad erġa' pprova.",
     "recordingMicrophoneOffWeb": "Biex tirrekordja messaġġ bil-vuċi, ħalli l-mikrofonu għal dan is-sit fis-settings tal-browser tiegħek. Imbagħad erġa' pprova.",
     "recordingMicrophoneUnavailable": "Il-mikrofonu ma bediex. Iċċekkja li huwa konness u li l-ebda app oħra ma qed tużah, imbagħad erġa' pprova.",
-    "recordingPaused": "Ir-reġistrazzjoni waqfet"
+    "recordingPaused": "Ir-reġistrazzjoni waqfet",
+    "owner": "Sid"
 }

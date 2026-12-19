@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-18 13:28:45.514850",
+    "@@last_modified": "2026-12-19 10:07:10.225470",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10948,5 +10948,6 @@
     "recordingMicrophoneOffApp": "For at optage en talebesked skal du give Pangea Chat tilladelse til at bruge mikrofonen i din enheds indstillinger. Prøv derefter igen.",
     "recordingMicrophoneOffWeb": "For at optage en talebesked skal du give tilladelse til mikrofonen for dette websted i din browsers indstillinger. Prøv derefter igen.",
     "recordingMicrophoneUnavailable": "Mikrofonen startede ikke. Tjek, at den er tilsluttet, og at ingen anden app bruger den, og prøv derefter igen.",
-    "recordingPaused": "Optagelse sat på pause"
+    "recordingPaused": "Optagelse sat på pause",
+    "owner": "Ejer"
 }

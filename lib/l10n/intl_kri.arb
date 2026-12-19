@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-18 13:28:51.135812",
+    "@@last_modified": "2026-12-19 10:07:12.198082",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2664,5 +2664,6 @@
     "recordingMicrophoneOffApp": "Fɔ rɛkɔd vɔys mɛsej, alaw Pangea Chat fɔ yuz di maykrofon insay yu divays in sɛtin dɛn. Dɛn tray igen.",
     "recordingMicrophoneOffWeb": "Fɔ rɛkɔd vɔys mɛsej, alaw di maykrofon fɔ dis sayt insay yu brauza in sɛtin dɛn. Dɛn tray igen.",
     "recordingMicrophoneUnavailable": "Di maykrofon nɔ stat. Chɛk se i kɔnɛkt ɛn se nɔ ɔda ap nɔ de yuz am, dɛn tray igen.",
-    "recordingPaused": "Dɛn dɔn stɔp fɔ rikɔd"
+    "recordingPaused": "Dɛn dɔn stɔp fɔ rikɔd",
+    "owner": "Ona"
 }

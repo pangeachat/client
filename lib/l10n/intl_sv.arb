@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-18 13:28:58.231153",
+    "@@last_modified": "2026-12-19 10:07:18.546467",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10546,5 +10546,6 @@
     "recordingMicrophoneOffApp": "För att spela in ett röstmeddelande, tillåt Pangea Chat att använda mikrofonen i enhetens inställningar. Försök sedan igen.",
     "recordingMicrophoneOffWeb": "För att spela in ett röstmeddelande, tillåt mikrofonen för denna webbplats i din webbläsares inställningar. Försök sedan igen.",
     "recordingMicrophoneUnavailable": "Mikrofonen startade inte. Kontrollera att den är ansluten och att ingen annan app använder den, försök sedan igen.",
-    "recordingPaused": "Inspelning pausad"
+    "recordingPaused": "Inspelning pausad",
+    "owner": "Ägare"
 }
