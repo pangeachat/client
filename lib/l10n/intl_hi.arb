@@ -3052,7 +3052,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-19 10:07:02.879463",
+    "@@last_modified": "2026-12-19 11:19:07.482707",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10661,5 +10661,6 @@
     "recordingMicrophoneUnavailable": "माइक्रोफ़ोन शुरू नहीं हुआ। जाँच करें कि यह कनेक्टेड है और कोई अन्य ऐप इसका उपयोग नहीं कर रहा है, फिर से कोशिश करें।",
     "recordingPaused": "रिकॉर्डिंग रोकी गई",
     "activityCallSendChatRequest": "चैट अनुरोध भेजें",
-    "activityCallChatRequestSent": "चैट अनुरोध भेजा गया"
+    "activityCallChatRequestSent": "चैट अनुरोध भेजा गया",
+    "activityCallAcceptChatRequest": "चैट अनुरोध स्वीकार करें"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-19 10:07:01.777457",
+    "@@last_modified": "2026-12-19 11:19:06.682340",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8308,5 +8308,6 @@
     "recordingMicrophoneUnavailable": "El micrófono no se inició. Verifica que esté conectado y que ninguna otra aplicación lo esté usando, luego inténtalo de nuevo.",
     "recordingPaused": "Grabación en pausa",
     "activityCallSendChatRequest": "Enviar solicitud de chat",
-    "activityCallChatRequestSent": "Solicitud de chat enviada"
+    "activityCallChatRequestSent": "Solicitud de chat enviada",
+    "activityCallAcceptChatRequest": "Aceptar solicitud de chat"
 }

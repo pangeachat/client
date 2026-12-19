@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:04.036002",
+    "@@last_modified": "2026-12-19 11:19:08.440041",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10228,5 +10228,6 @@
     "recordingMicrophoneUnavailable": "마이크가 시작되지 않았습니다. 연결되어 있고 다른 앱에서 사용하고 있지 않은지 확인한 후 다시 시도하세요.",
     "recordingPaused": "녹음 일시중지됨",
     "activityCallSendChatRequest": "채팅 요청 보내기",
-    "activityCallChatRequestSent": "채팅 요청을 보냈습니다"
+    "activityCallChatRequestSent": "채팅 요청을 보냈습니다",
+    "activityCallAcceptChatRequest": "채팅 요청 수락"
 }

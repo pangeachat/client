@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-19 10:07:07.413668",
+    "@@last_modified": "2026-12-19 11:19:11.766697",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10333,5 +10333,6 @@
     "recordingMicrophoneUnavailable": "Mikrofon başlamadı. Bağlı olduğundan ve başka hiçbir uygulamanın kullanmadığından emin olun, ardından tekrar deneyin.",
     "recordingPaused": "Kayıt duraklatıldı",
     "activityCallSendChatRequest": "Sohbet isteği gönder",
-    "activityCallChatRequestSent": "Sohbet isteği gönderildi"
+    "activityCallChatRequestSent": "Sohbet isteği gönderildi",
+    "activityCallAcceptChatRequest": "Sohbet isteğini kabul et"
 }

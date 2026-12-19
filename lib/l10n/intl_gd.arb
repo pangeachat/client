@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-19 10:07:02.409118",
+    "@@last_modified": "2026-12-19 11:19:07.319120",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Cha do thòisich am micreofon. Dèan cinnteach gu bheil e ceangailte agus nach eil aplacaid eile ga chleachdadh, an uairsin feuch a-rithist.",
     "recordingPaused": "Clàradh air a stad",
     "activityCallSendChatRequest": "Cuir iarrtas cabadaich",
-    "activityCallChatRequestSent": "Iarrtas cabadaich air a chur"
+    "activityCallChatRequestSent": "Iarrtas cabadaich air a chur",
+    "activityCallAcceptChatRequest": "Gabh ri iarrtas cabadaich"
 }

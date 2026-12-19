@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-19 10:07:01.619970",
+    "@@last_modified": "2026-12-19 11:19:06.517025",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Ni ddechreuodd y meicroffon. Gwiriwch ei fod wedi'i gysylltu ac nad oes unrhyw ap arall yn ei ddefnyddio, yna rhowch gynnig arall arni.",
     "recordingPaused": "Recordio wedi'i oedi",
     "activityCallSendChatRequest": "Anfon cais sgwrsio",
-    "activityCallChatRequestSent": "Cais sgwrsio wedi'i anfon"
+    "activityCallChatRequestSent": "Cais sgwrsio wedi'i anfon",
+    "activityCallAcceptChatRequest": "Derbyn cais sgwrsio"
 }

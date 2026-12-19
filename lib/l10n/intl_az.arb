@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-19 10:07:00.931413",
+    "@@last_modified": "2026-12-19 11:19:05.882737",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Mikrofon işə düşmədi. Qoşulduğundan və başqa heç bir tətbiqin onu istifadə etmədiyindən əmin olun, sonra yenidən cəhd edin.",
     "recordingPaused": "Yazı dayandırıldı",
     "activityCallSendChatRequest": "Söhbət sorğusu göndər",
-    "activityCallChatRequestSent": "Söhbət sorğusu göndərildi"
+    "activityCallChatRequestSent": "Söhbət sorğusu göndərildi",
+    "activityCallAcceptChatRequest": "Söhbət sorğusunu qəbul et"
 }

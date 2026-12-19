@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-19 10:07:06.922820",
+    "@@last_modified": "2026-12-19 11:19:11.400680",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Maikrofoni haikuanza. Hakikisha imeunganishwa na kwamba hakuna programu nyingine inayoitumia, kisha jaribu tena.",
     "recordingPaused": "Kurekodi kumesitishwa",
     "activityCallSendChatRequest": "Tuma ombi la gumzo",
-    "activityCallChatRequestSent": "Ombi la gumzo limetumwa"
+    "activityCallChatRequestSent": "Ombi la gumzo limetumwa",
+    "activityCallAcceptChatRequest": "Kubali ombi la gumzo"
 }

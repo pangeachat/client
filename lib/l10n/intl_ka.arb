@@ -1900,7 +1900,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-19 10:07:03.914768",
+    "@@last_modified": "2026-12-19 11:19:08.506705",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10929,5 +10929,6 @@
     "recordingMicrophoneUnavailable": "მიკროფონი არ ჩაირთო. შეამოწმეთ, რომ ის დაკავშირებულია და რომ სხვა აპლიკაცია არ იყენებს მას, შემდეგ სცადეთ ხელახლა.",
     "recordingPaused": "ჩაწერა შეჩერებულია",
     "activityCallSendChatRequest": "ჩეთის მოთხოვნის გაგზავნა",
-    "activityCallChatRequestSent": "ჩეთის მოთხოვნა გაგზავნილია"
+    "activityCallChatRequestSent": "ჩეთის მოთხოვნა გაგზავნილია",
+    "activityCallAcceptChatRequest": "ჩეთის მოთხოვნის მიღება"
 }

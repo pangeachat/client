@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-19 10:07:07.853418",
+    "@@last_modified": "2026-12-19 11:19:12.395697",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10035,5 +10035,6 @@
     "recordingMicrophoneUnavailable": "麦克风未启动。请检查它是否已连接且没有其他应用正在使用它，然后重试。",
     "recordingPaused": "录音已暂停",
     "activityCallSendChatRequest": "发送聊天请求",
-    "activityCallChatRequestSent": "聊天请求已发送"
+    "activityCallChatRequestSent": "聊天请求已发送",
+    "activityCallAcceptChatRequest": "接受聊天请求"
 }

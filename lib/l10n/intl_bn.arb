@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:00.906124",
+    "@@last_modified": "2026-12-19 11:19:05.707328",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10657,5 +10657,6 @@
     "recordingMicrophoneUnavailable": "মাইক্রোফোন চালু হয়নি। এটি সংযুক্ত আছে কিনা এবং অন্য কোনো অ্যাপ এটি ব্যবহার করছে না তা পরীক্ষা করুন, তারপর আবার চেষ্টা করুন।",
     "recordingPaused": "রেকর্ডিং বিরতি দেওয়া হয়েছে",
     "activityCallSendChatRequest": "চ্যাট অনুরোধ পাঠান",
-    "activityCallChatRequestSent": "চ্যাট অনুরোধ পাঠানো হয়েছে"
+    "activityCallChatRequestSent": "চ্যাট অনুরোধ পাঠানো হয়েছে",
+    "activityCallAcceptChatRequest": "চ্যাট অনুরোধ গ্রহণ করুন"
 }

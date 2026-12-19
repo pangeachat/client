@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-19 10:07:03.025531",
+    "@@last_modified": "2026-12-19 11:19:07.877193",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Lub microphone tsis pib. Tshawb xyuas tias nws txuas nrog thiab tsis muaj lwm daim ntawv thov siv nws, tom qab ntawd sim dua.",
     "recordingPaused": "Kaw suab lawm",
     "activityCallSendChatRequest": "Xa lus thov sib tham",
-    "activityCallChatRequestSent": "Xa lus thov sib tham lawm"
+    "activityCallChatRequestSent": "Xa lus thov sib tham lawm",
+    "activityCallAcceptChatRequest": "Txais kev thov sib tham"
 }

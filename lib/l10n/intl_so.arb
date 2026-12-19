@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-19 10:07:06.679368",
+    "@@last_modified": "2026-12-19 11:19:11.109719",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Makarafoonku ma bilaabmin. Hubi inuu ku xiran yahay oo aanu jirin app kale oo isticmaalaya, ka dibna mar kale isku day.",
     "recordingPaused": "Duubista waa la hakiyay",
     "activityCallSendChatRequest": "Codsi sheekeysi u dir",
-    "activityCallChatRequestSent": "Codsi sheekeysi waa la diray"
+    "activityCallChatRequestSent": "Codsi sheekeysi waa la diray",
+    "activityCallAcceptChatRequest": "Aqbal codsiga sheekaysiga"
 }

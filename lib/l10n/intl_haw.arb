@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-19 10:07:02.799239",
+    "@@last_modified": "2026-12-19 11:19:07.431807",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "ʻAʻole i hoʻomaka ka microphone. E nānā ua hoʻopili ʻia a ʻaʻohe polokalamu ʻē aʻe e hoʻohana ana, a laila e hoʻāʻo hou.",
     "recordingPaused": "Ua hoʻomaha ʻia ke hoʻopaʻa leo ʻana",
     "activityCallSendChatRequest": "E hoʻouna i ke noi kamaʻilio",
-    "activityCallChatRequestSent": "Ua hoʻouna ʻia ke noi kamaʻilio"
+    "activityCallChatRequestSent": "Ua hoʻouna ʻia ke noi kamaʻilio",
+    "activityCallAcceptChatRequest": "ʻAe i ke noi kamaʻilio"
 }

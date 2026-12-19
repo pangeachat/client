@@ -1325,7 +1325,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-19 10:07:03.318850",
+    "@@last_modified": "2026-12-19 11:19:07.894863",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10965,5 +10965,6 @@
     "recordingMicrophoneUnavailable": "Le microphono non initiava. Verifica que illo es connectite e que nulle altere application lo usa, postea reprova.",
     "recordingPaused": "Registration pausate",
     "activityCallSendChatRequest": "Inviar request de chat",
-    "activityCallChatRequestSent": "Request de chat inviate"
+    "activityCallChatRequestSent": "Request de chat inviate",
+    "activityCallAcceptChatRequest": "Acceptar requesta de chat"
 }

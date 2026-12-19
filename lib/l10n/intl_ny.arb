@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-19 10:07:05.591934",
+    "@@last_modified": "2026-12-19 11:19:10.022273",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Maikolofoni sinayambe. Onetsetsani kuti yalumikizidwa komanso kuti palibe pulogalamu ina yomwe ikugwiritsa ntchito, kenako yesaninso.",
     "recordingPaused": "Kujambula kwayimitsidwa",
     "activityCallSendChatRequest": "Tumiza pempho locheza",
-    "activityCallChatRequestSent": "Pempho locheza latumizidwa"
+    "activityCallChatRequestSent": "Pempho locheza latumizidwa",
+    "activityCallAcceptChatRequest": "Landira pempho la macheza"
 }

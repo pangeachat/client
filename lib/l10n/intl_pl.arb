@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-19 10:07:05.894547",
+    "@@last_modified": "2026-12-19 11:19:10.452748",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10120,5 +10120,6 @@
     "recordingMicrophoneUnavailable": "Mikrofon nie uruchomił się. Sprawdź, czy jest podłączony i czy żadna inna aplikacja go nie używa, a następnie spróbuj ponownie.",
     "recordingPaused": "Nagrywanie wstrzymane",
     "activityCallSendChatRequest": "Wyślij prośbę o czat",
-    "activityCallChatRequestSent": "Wysłano prośbę o czat"
+    "activityCallChatRequestSent": "Wysłano prośbę o czat",
+    "activityCallAcceptChatRequest": "Akceptuj prośbę o czat"
 }

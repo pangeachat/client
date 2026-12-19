@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-19 10:07:06.778301",
+    "@@last_modified": "2026-12-19 11:19:11.372045",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Mikropon teu hurung. Pariksa yén éta geus nyambung sarta teu aya aplikasi séjén nu ngagunakeunana, tuluy coba deui.",
     "recordingPaused": "Ngarekam direureuhkeun",
     "activityCallSendChatRequest": "Kirim paménta obrolan",
-    "activityCallChatRequestSent": "Paménta obrolan geus dikirim"
+    "activityCallChatRequestSent": "Paménta obrolan geus dikirim",
+    "activityCallAcceptChatRequest": "Tampa paménta obrolan"
 }

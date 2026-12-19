@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-19 10:07:04.549685",
+    "@@last_modified": "2026-12-19 11:19:09.211726",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "ໄມໂຄຣໂຟນບໍ່ໄດ້ເລີ່ມຕົ້ນ. ກວດເບິ່ງວ່າມັນເຊື່ອມຕໍ່ແລ້ວ ແລະບໍ່ມີແອັບອື່ນກຳລັງໃຊ້ມັນຢູ່, ແລ້ວລອງໃໝ່ອີກຄັ້ງ.",
     "recordingPaused": "ຢຸດການບັນທຶກຊົ່ວຄາວ",
     "activityCallSendChatRequest": "ສົ່ງຄຳຮ້ອງຂໍສົນທະນາ",
-    "activityCallChatRequestSent": "ສົ່ງຄຳຮ້ອງຂໍສົນທະນາແລ້ວ"
+    "activityCallChatRequestSent": "ສົ່ງຄຳຮ້ອງຂໍສົນທະນາແລ້ວ",
+    "activityCallAcceptChatRequest": "ຍອມຮັບຄຳຂໍສົນທະນາ"
 }

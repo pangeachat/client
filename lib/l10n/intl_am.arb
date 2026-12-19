@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-19 10:07:00.821031",
+    "@@last_modified": "2026-12-19 11:19:05.765958",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "ማይክሮፎኑ አልጀመረም። መገናኘቱን እና ሌላ ምንም መተግበሪያ እንደማይጠቀምበት ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።",
     "recordingPaused": "ቀረጻ ቆሟል",
     "activityCallSendChatRequest": "የውይይት ጥያቄ ላክ",
-    "activityCallChatRequestSent": "የውይይት ጥያቄ ተልኳል"
+    "activityCallChatRequestSent": "የውይይት ጥያቄ ተልኳል",
+    "activityCallAcceptChatRequest": "የውይይት ጥያቄ ተቀበል"
 }

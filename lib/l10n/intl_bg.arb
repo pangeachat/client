@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-19 10:07:01.032753",
+    "@@last_modified": "2026-12-19 11:19:05.846725",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Микрофонът не стартира. Проверете дали е свързан и дали друго приложение не го използва, след което опитайте отново.",
     "recordingPaused": "Записът е на пауза",
     "activityCallSendChatRequest": "Изпращане на заявка за чат",
-    "activityCallChatRequestSent": "Заявката за чат е изпратена"
+    "activityCallChatRequestSent": "Заявката за чат е изпратена",
+    "activityCallAcceptChatRequest": "Приемане на заявка за чат"
 }

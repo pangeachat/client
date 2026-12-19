@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-19 10:07:06.631897",
+    "@@last_modified": "2026-12-19 11:19:11.190711",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Mikrofoni nuk u ndez. Kontrolloni që është i lidhur dhe që asnjë aplikacion tjetër nuk po e përdor, pastaj provoni përsëri.",
     "recordingPaused": "Regjistrimi u ndërpre",
     "activityCallSendChatRequest": "Dërgo kërkesë për bisedë",
-    "activityCallChatRequestSent": "Kërkesa për bisedë u dërgua"
+    "activityCallChatRequestSent": "Kërkesa për bisedë u dërgua",
+    "activityCallAcceptChatRequest": "Prano kërkesën për bisedë"
 }

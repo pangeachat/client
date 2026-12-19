@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-19 10:07:04.105224",
+    "@@last_modified": "2026-12-19 11:19:08.610420",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Di maykrofon nɔ stat. Chɛk se i kɔnɛkt ɛn se nɔ ɔda ap nɔ de yuz am, dɛn tray igen.",
     "recordingPaused": "Dɛn dɔn stɔp fɔ rikɔd",
     "activityCallSendChatRequest": "Send chat request",
-    "activityCallChatRequestSent": "Chat request don send"
+    "activityCallChatRequestSent": "Chat request don send",
+    "activityCallAcceptChatRequest": "Aksept chat rikwes"
 }

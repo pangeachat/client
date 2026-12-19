@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:02.142202",
+    "@@last_modified": "2026-12-19 11:19:07.045047",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10123,5 +10123,6 @@
     "recordingMicrophoneUnavailable": "میکروفون شروع به کار نکرد. بررسی کنید که متصل است و هیچ برنامه دیگری از آن استفاده نمی‌کند، سپس دوباره امتحان کنید.",
     "recordingPaused": "ضبط متوقف شد",
     "activityCallSendChatRequest": "ارسال درخواست چت",
-    "activityCallChatRequestSent": "درخواست چت ارسال شد"
+    "activityCallChatRequestSent": "درخواست چت ارسال شد",
+    "activityCallAcceptChatRequest": "پذیرفتن درخواست چت"
 }

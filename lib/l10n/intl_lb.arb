@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-19 10:07:04.507875",
+    "@@last_modified": "2026-12-19 11:19:09.196882",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "De Mikrofon huet net ugefaang. Kontrolléiert datt en ugeschloss ass an datt keng aner App en benotzt, da probéiert et nach eng Kéier.",
     "recordingPaused": "Opnam pauséiert",
     "activityCallSendChatRequest": "Chatufro schécken",
-    "activityCallChatRequestSent": "Chatufro geschéckt"
+    "activityCallChatRequestSent": "Chatufro geschéckt",
+    "activityCallAcceptChatRequest": "Chatufro unhuelen"
 }

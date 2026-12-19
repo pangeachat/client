@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-19 10:07:00.840146",
+    "@@last_modified": "2026-12-19 11:19:05.865579",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Mikrofon se nije pokrenuo. Provjerite je li povezan i da ga ne koristi nijedna druga aplikacija, zatim pokušajte ponovo.",
     "recordingPaused": "Snimanje pauzirano",
     "activityCallSendChatRequest": "Pošalji zahtjev za chat",
-    "activityCallChatRequestSent": "Zahtjev za chat poslan"
+    "activityCallChatRequestSent": "Zahtjev za chat poslan",
+    "activityCallAcceptChatRequest": "Prihvati zahtjev za chat"
 }

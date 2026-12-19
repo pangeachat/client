@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-19 10:07:04.826731",
+    "@@last_modified": "2026-12-19 11:19:09.114136",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Kāore i tīmata te hopuoro. Tirohia kei te hono, ā, kāore he atu taupānga e whakamahi ana, kātahi ka ngana anō.",
     "recordingPaused": "Kua okioki te hopukanga",
     "activityCallSendChatRequest": "Tukua te tono kōrerorero",
-    "activityCallChatRequestSent": "Kua tukuna te tono kōrerorero"
+    "activityCallChatRequestSent": "Kua tukuna te tono kōrerorero",
+    "activityCallAcceptChatRequest": "Whakaae ki te tono kōrerorero"
 }

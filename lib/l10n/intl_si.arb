@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-19 10:07:06.064667",
+    "@@last_modified": "2026-12-19 11:19:10.794378",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "මයික්‍රෆෝනය ආරම්භ නොවීය. එය සම්බන්ධ වී ඇත්දැයි සහ වෙනත් කිසිදු යෙදුමක් එය භාවිතා නොකරන බවට පරීක්ෂා කරන්න, ඉන්පසු නැවත උත්සාහ කරන්න.",
     "recordingPaused": "පටිගත කිරීම විරාම කර ඇත",
     "activityCallSendChatRequest": "චැට් ඉල්ලීම යවන්න",
-    "activityCallChatRequestSent": "චැට් ඉල්ලීම යවන ලදී"
+    "activityCallChatRequestSent": "චැට් ඉල්ලීම යවන ලදී",
+    "activityCallAcceptChatRequest": "චැට් ඉල්ලීම භාරගන්න"
 }

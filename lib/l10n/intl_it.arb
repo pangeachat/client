@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:03.775349",
+    "@@last_modified": "2026-12-19 11:19:08.425783",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10108,5 +10108,6 @@
     "recordingMicrophoneUnavailable": "Il microfono non si è avviato. Controlla che sia collegato e che nessuna altra app lo stia usando, poi riprova.",
     "recordingPaused": "Registrazione in pausa",
     "activityCallSendChatRequest": "Invia richiesta di chat",
-    "activityCallChatRequestSent": "Richiesta di chat inviata"
+    "activityCallChatRequestSent": "Richiesta di chat inviata",
+    "activityCallAcceptChatRequest": "Accetta richiesta di chat"
 }

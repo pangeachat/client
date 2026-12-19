@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-19 10:07:05.225992",
+    "@@last_modified": "2026-12-19 11:19:09.865435",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Il-mikrofonu ma bediex. Iċċekkja li huwa konness u li l-ebda app oħra ma qed tużah, imbagħad erġa' pprova.",
     "recordingPaused": "Ir-reġistrazzjoni waqfet",
     "activityCallSendChatRequest": "Ibgħat talba għal chat",
-    "activityCallChatRequestSent": "Talba għal chat mibgħuta"
+    "activityCallChatRequestSent": "Talba għal chat mibgħuta",
+    "activityCallAcceptChatRequest": "Aċċetta t-talba taċ-chat"
 }

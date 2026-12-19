@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-19 10:07:04.552529",
+    "@@last_modified": "2026-12-19 11:19:09.274864",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Tsy nanomboka ny mikrôfona. Hamarino fa mifandray izy ary tsy misy fampiharana hafa mampiasa azy, dia andramo indray.",
     "recordingPaused": "Najanona ny fandraisam-peo",
     "activityCallSendChatRequest": "Alefaso ny fangatahana hiresaka",
-    "activityCallChatRequestSent": "Voaray ny fangatahana hiresaka"
+    "activityCallChatRequestSent": "Voaray ny fangatahana hiresaka",
+    "activityCallAcceptChatRequest": "Ekeho ny fangatahana hiresaka"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-19 10:07:08.097749",
+    "@@last_modified": "2026-12-19 11:19:12.338709",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Imakrofoni ayiqalanga. Khangela ukuba iqhagamshelwe kwaye akukho enye iapp eyisebenzisayo, emva koko zama kwakhona.",
     "recordingPaused": "Ukuqoshwa kumisiwe okwethutyana",
     "activityCallSendChatRequest": "Thumela isicelo sokuncokola",
-    "activityCallChatRequestSent": "Isicelo sokuncokola sithunyelwe"
+    "activityCallChatRequestSent": "Isicelo sokuncokola sithunyelwe",
+    "activityCallAcceptChatRequest": "Yamkela isicelo sokuncokola"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-19 10:07:07.829625",
+    "@@last_modified": "2026-12-19 11:19:12.409500",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "דער מיקראָפאָן האָט נישט אָנגעהויבן. קאָנטראָלירן אַז ער איז אָנגעשלאָסן און אַז קיין אַנדער אַפּ נוצט עס נישט, דערנאָך פּרוּווט ווידער.",
     "recordingPaused": "אויפֿנאַם פּאָזירט",
     "activityCallSendChatRequest": "שיקן שמועס בעטן",
-    "activityCallChatRequestSent": "שמועס בעטן געשיקט"
+    "activityCallChatRequestSent": "שמועס בעטן געשיקט",
+    "activityCallAcceptChatRequest": "אָננעמען שמועס־פֿאַרבעטונג"
 }

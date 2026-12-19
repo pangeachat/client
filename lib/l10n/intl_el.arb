@@ -3359,7 +3359,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-19 10:07:01.630021",
+    "@@last_modified": "2026-12-19 11:19:06.596530",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10904,5 +10904,6 @@
     "recordingMicrophoneUnavailable": "Το μικρόφωνο δεν ξεκίνησε. Ελέγξτε ότι είναι συνδεδεμένο και ότι καμία άλλη εφαρμογή δεν το χρησιμοποιεί, και μετά δοκιμάστε ξανά.",
     "recordingPaused": "Η εγγραφή έχει τεθεί σε παύση",
     "activityCallSendChatRequest": "Αποστολή αιτήματος συνομιλίας",
-    "activityCallChatRequestSent": "Το αίτημα συνομιλίας εστάλη"
+    "activityCallChatRequestSent": "Το αίτημα συνομιλίας εστάλη",
+    "activityCallAcceptChatRequest": "Αποδοχή αιτήματος συνομιλίας"
 }

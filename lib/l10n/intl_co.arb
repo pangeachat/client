@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-19 10:07:01.680183",
+    "@@last_modified": "2026-12-19 11:19:06.440179",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "U microfonu ùn hà micca principiatu. Verificate ch'ellu sia cunnessu è chì nisun'altra app ùn l'utilizeghja, dopu pruvate di novu.",
     "recordingPaused": "Registrazione in pausa",
     "activityCallSendChatRequest": "Mandà una dumanda di chjachjarata",
-    "activityCallChatRequestSent": "Dumanda di chjachjarata mandata"
+    "activityCallChatRequestSent": "Dumanda di chjachjarata mandata",
+    "activityCallAcceptChatRequest": "Accetta a dumanda di chjachjarata"
 }

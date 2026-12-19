@@ -2522,7 +2522,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-19 10:07:06.020301",
+    "@@last_modified": "2026-12-19 11:19:10.563158",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10946,5 +10946,6 @@
     "recordingMicrophoneUnavailable": "O microfone não iniciou. Verifique se está ligado e se nenhuma outra aplicação o está a utilizar, depois tente novamente.",
     "recordingPaused": "Gravação em pausa",
     "activityCallSendChatRequest": "Enviar pedido de chat",
-    "activityCallChatRequestSent": "Pedido de chat enviado"
+    "activityCallChatRequestSent": "Pedido de chat enviado",
+    "activityCallAcceptChatRequest": "Aceitar pedido de chat"
 }

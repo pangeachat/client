@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-19 10:07:07.500582",
+    "@@last_modified": "2026-12-19 11:19:11.942472",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "مىكروفون قوزغالمىدى. ئۇنىڭ ئۇلانغانلىقىنى ۋە باشقا ئەپنىڭ ئىشلەتمەيدىغانلىقىنى تەكشۈرۈپ، ئاندىن قايتا سىناڭ.",
     "recordingPaused": "ئۈنئالغۇ توختىتىلدى",
     "activityCallSendChatRequest": "پارىڭ ئەۋەتىش تەلىپى ئەۋەتىش",
-    "activityCallChatRequestSent": "پارىڭ ئەۋەتىش تەلىپى ئەۋەتىلدى"
+    "activityCallChatRequestSent": "پارىڭ ئەۋەتىش تەلىپى ئەۋەتىلدى",
+    "activityCallAcceptChatRequest": "پارىڭلىشىش تەلىپىنى قوبۇل قىلىش"
 }

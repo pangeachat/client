@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-19 10:07:02.066802",
+    "@@last_modified": "2026-12-19 11:19:06.872485",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10032,5 +10032,6 @@
     "recordingMicrophoneUnavailable": "Mikrofon ei käivitunud. Kontrollige, kas see on ühendatud ja et ükski teine rakendus seda ei kasuta, seejärel proovige uuesti.",
     "recordingPaused": "Salvestamine peatatud",
     "activityCallSendChatRequest": "Saada vestluskutse",
-    "activityCallChatRequestSent": "Vestluskutse saadetud"
+    "activityCallChatRequestSent": "Vestluskutse saadetud",
+    "activityCallAcceptChatRequest": "Nõustu vestluse kutsega"
 }

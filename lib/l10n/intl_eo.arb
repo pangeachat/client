@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:01.733456",
+    "@@last_modified": "2026-12-19 11:19:06.554440",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10974,5 +10974,6 @@
     "recordingMicrophoneUnavailable": "La mikrofono ne ekfunkciis. Kontrolu, ke ĝi estas konektita kaj ke neniu alia aplikaĵo uzas ĝin, poste reprovu.",
     "recordingPaused": "Registrado paŭzita",
     "activityCallSendChatRequest": "Sendi babilpeton",
-    "activityCallChatRequestSent": "Babilpeto sendita"
+    "activityCallChatRequestSent": "Babilpeto sendita",
+    "activityCallAcceptChatRequest": "Akcepti babilejan peton"
 }

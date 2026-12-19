@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:07.806664",
+    "@@last_modified": "2026-12-19 11:19:12.538090",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10141,5 +10141,6 @@
     "recordingMicrophoneUnavailable": "麥克風未啟動。請檢查它是否已連接且沒有其他應用程式正在使用它，然後再試一次。",
     "recordingPaused": "錄音已暫停",
     "activityCallSendChatRequest": "傳送聊天請求",
-    "activityCallChatRequestSent": "已傳送聊天請求"
+    "activityCallChatRequestSent": "已傳送聊天請求",
+    "activityCallAcceptChatRequest": "接受聊天請求"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-19 10:07:02.840722",
+    "@@last_modified": "2026-12-19 11:19:07.642327",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Makirfon bai fara ba. Bincika cewa an haɗa shi kuma babu wata manhaja da ke amfani da shi, sannan ka sake gwadawa.",
     "recordingPaused": "An dakatar da rikodi",
     "activityCallSendChatRequest": "Aika buƙatar taɗi",
-    "activityCallChatRequestSent": "An aika buƙatar taɗi"
+    "activityCallChatRequestSent": "An aika buƙatar taɗi",
+    "activityCallAcceptChatRequest": "Karɓi buƙatar taɗi"
 }

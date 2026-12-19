@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-19 10:07:07.567058",
+    "@@last_modified": "2026-12-19 11:19:11.597287",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Микрофон ба кор надаромад. Тафтиш кунед, ки он пайваст аст ва ягон барномаи дигар онро истифода намебарад, сипас дубора кӯшиш кунед.",
     "recordingPaused": "Сабт муваққатан боздошта шуд",
     "activityCallSendChatRequest": "Дархости чатро фиристед",
-    "activityCallChatRequestSent": "Дархости чат фиристода шуд"
+    "activityCallChatRequestSent": "Дархости чат фиристода шуд",
+    "activityCallAcceptChatRequest": "Қабули дархости чат"
 }

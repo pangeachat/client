@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-19 10:07:02.646931",
+    "@@last_modified": "2026-12-19 11:19:07.370027",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "માઇક્રોફોન શરૂ થયો નથી. તપાસો કે તે કનેક્ટેડ છે અને કોઈ અન્ય એપ્લિકેશન તેનો ઉપયોગ કરી રહી નથી, પછી ફરી પ્રયાસ કરો.",
     "recordingPaused": "રેકોર્ડિંગ થોભાવેલ છે",
     "activityCallSendChatRequest": "ચેટ વિનંતી મોકલો",
-    "activityCallChatRequestSent": "ચેટ વિનંતી મોકલી"
+    "activityCallChatRequestSent": "ચેટ વિનંતી મોકલી",
+    "activityCallAcceptChatRequest": "ચેટ વિનંતી સ્વીકારો"
 }

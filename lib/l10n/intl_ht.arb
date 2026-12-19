@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-19 10:07:03.006897",
+    "@@last_modified": "2026-12-19 11:19:07.773137",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Mikwofòn nan pa t kòmanse. Tcheke si li konekte e si pa gen okenn lòt aplikasyon k ap itilize l, lè sa a eseye ankò.",
     "recordingPaused": "Anrejistreman an poz",
     "activityCallSendChatRequest": "Voye demann chat",
-    "activityCallChatRequestSent": "Demann chat voye"
+    "activityCallChatRequestSent": "Demann chat voye",
+    "activityCallAcceptChatRequest": "Aksepte demann chat"
 }

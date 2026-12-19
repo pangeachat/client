@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-19 10:07:08.065466",
+    "@@last_modified": "2026-12-19 11:19:12.272504",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Gbohungbohun kò bẹ̀rẹ̀. Ṣàyẹ̀wò pé ó ti sopọ̀ àti pé kò sí ohun èlò mìíràn tí ó ń lò ó, lẹ́yìn náà tún gbìyànjú.",
     "recordingPaused": "Ìgbàsílẹ̀ ti dádúró",
     "activityCallSendChatRequest": "Fi ìbéèrè ìjíròrò ránṣẹ́",
-    "activityCallChatRequestSent": "A ti fi ìbéèrè ìjíròrò ránṣẹ́"
+    "activityCallChatRequestSent": "A ti fi ìbéèrè ìjíròrò ránṣẹ́",
+    "activityCallAcceptChatRequest": "Gba ìbéèrè ìjùmọ̀sọ̀rọ̀"
 }

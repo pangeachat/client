@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-19 10:07:03.156708",
+    "@@last_modified": "2026-12-19 11:19:07.953937",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10138,5 +10138,6 @@
     "recordingMicrophoneUnavailable": "A mikrofon nem indult el. Ellenőrizze, hogy csatlakoztatva van-e, és hogy más alkalmazás nem használja-e, majd próbálja újra.",
     "recordingPaused": "Felvétel szünetel",
     "activityCallSendChatRequest": "Csevegési kérelem küldése",
-    "activityCallChatRequestSent": "Csevegési kérelem elküldve"
+    "activityCallChatRequestSent": "Csevegési kérelem elküldve",
+    "activityCallAcceptChatRequest": "Csevegési kérelem elfogadása"
 }

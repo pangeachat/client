@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:05.989693",
+    "@@last_modified": "2026-12-19 11:19:10.571089",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10761,5 +10761,6 @@
     "recordingMicrophoneUnavailable": "Microfonul nu a pornit. Verifică dacă este conectat și dacă nicio altă aplicație nu îl utilizează, apoi încearcă din nou.",
     "recordingPaused": "Înregistrare întreruptă",
     "activityCallSendChatRequest": "Trimite cerere de chat",
-    "activityCallChatRequestSent": "Cerere de chat trimisă"
+    "activityCallChatRequestSent": "Cerere de chat trimisă",
+    "activityCallAcceptChatRequest": "Acceptă cererea de chat"
 }

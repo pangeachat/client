@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-19 10:07:04.890549",
+    "@@last_modified": "2026-12-19 11:19:09.720866",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "মাইক্রোফোন হৌদোকখিদ্রে। কানেক্ট তৌখ্রে হায়বা চেক তৌ, অমসুং অতোপ্পা অ্যাপ অমনা শিজিন্নদ্রে হায়বা চেক তৌ, অদুগা অমুক হন্না ট্রাই তৌ।",
     "recordingPaused": "রেকর্ডিং থমদোকখ্রে",
     "activityCallSendChatRequest": "চ্যাট রিকুয়েস্ট থা",
-    "activityCallChatRequestSent": "চ্যাট রিকুয়েস্ট থাখ্রে"
+    "activityCallChatRequestSent": "চ্যাট রিকুয়েস্ট থাখ্রে",
+    "activityCallAcceptChatRequest": "চ্যাট রিকোয়েস্ট অসেপ্ট তৌরো"
 }

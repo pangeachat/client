@@ -6954,6 +6954,10 @@
     "@activityCallSendChatRequest": {
         "description": "Button in an activity played by call when the two learners have no direct chat both have joined; sends the other learner a chat request, after which they can call."
     },
+    "activityCallAcceptChatRequest": "Accept chat request",
+    "@activityCallAcceptChatRequest": {
+        "description": "Button in an activity played by call when the other learner already sent this learner a chat request; accepts it, after which they can call."
+    },
     "activityCallChatRequestSent": "Chat request sent",
     "@activityCallChatRequestSent": {
         "description": "Disabled button in an activity played by call while the other learner has not yet accepted the chat request; the call button appears once they do."

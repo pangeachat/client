@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-19 10:07:03.261802",
+    "@@last_modified": "2026-12-19 11:19:07.958026",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Խոսափողը չի միացել։ Ստուգեք, որ այն միացված է և որ այլ հավելված չի օգտագործում այն, ապա նորից փորձեք։",
     "recordingPaused": "Ձայնագրությունը դադարեցված է",
     "activityCallSendChatRequest": "Ուղարկել զրույցի հարցում",
-    "activityCallChatRequestSent": "Զրույցի հարցումն ուղարկված է"
+    "activityCallChatRequestSent": "Զրույցի հարցումն ուղարկված է",
+    "activityCallAcceptChatRequest": "Ընդունել զրույցի հարցումը"
 }

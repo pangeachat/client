@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-19 10:07:06.676438",
+    "@@last_modified": "2026-12-19 11:19:11.213909",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Maikorofoni haina kutanga. Tarisa kuti yakabatana uye kuti hapana imwe app iri kuishandisa, wobva waedza zvakare.",
     "recordingPaused": "Kurekodha kwakamira",
     "activityCallSendChatRequest": "Tumira chikumbiro chekutaura",
-    "activityCallChatRequestSent": "Chikumbiro chekutaura chatumirwa"
+    "activityCallChatRequestSent": "Chikumbiro chekutaura chatumirwa",
+    "activityCallAcceptChatRequest": "Gamuchira chikumbiro chekutaura"
 }

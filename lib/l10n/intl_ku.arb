@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-19 10:07:04.201707",
+    "@@last_modified": "2026-12-19 11:19:08.958372",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "مایکرۆفۆنەکە دەستی پێنەکرد. دڵنیا بە لەوەی کە بەستراوەتەوە و هیچ ئەپێکی تر بەکاریناهێنێت، پاشان دووبارە هەوڵ بدەوە.",
     "recordingPaused": "تۆمارکردن وەستێنرا",
     "activityCallSendChatRequest": "داواکاریی چات بنێرە",
-    "activityCallChatRequestSent": "داواکاریی چات نێردرا"
+    "activityCallChatRequestSent": "داواکاریی چات نێردرا",
+    "activityCallAcceptChatRequest": "داواکاریی چات قبووڵ بکە"
 }

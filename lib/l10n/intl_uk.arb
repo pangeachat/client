@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-19 10:07:07.366707",
+    "@@last_modified": "2026-12-19 11:19:11.884443",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10035,5 +10035,6 @@
     "recordingMicrophoneUnavailable": "Мікрофон не запустився. Перевірте, чи він підключений і чи не використовує його інша програма, потім спробуйте ще раз.",
     "recordingPaused": "Запис призупинено",
     "activityCallSendChatRequest": "Надіслати запит на чат",
-    "activityCallChatRequestSent": "Запит на чат надіслано"
+    "activityCallChatRequestSent": "Запит на чат надіслано",
+    "activityCallAcceptChatRequest": "Прийняти запит на чат"
 }

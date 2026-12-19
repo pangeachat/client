@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:06.669274",
+    "@@last_modified": "2026-12-19 11:19:11.395933",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10547,5 +10547,6 @@
     "recordingMicrophoneUnavailable": "Mikrofonen startade inte. Kontrollera att den är ansluten och att ingen annan app använder den, försök sedan igen.",
     "recordingPaused": "Inspelning pausad",
     "activityCallSendChatRequest": "Skicka chattförfrågan",
-    "activityCallChatRequestSent": "Chattförfrågan skickad"
+    "activityCallChatRequestSent": "Chattförfrågan skickad",
+    "activityCallAcceptChatRequest": "Acceptera chattförfrågan"
 }

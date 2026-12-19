@@ -2043,7 +2043,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-19 10:07:02.273467",
+    "@@last_modified": "2026-12-19 11:19:06.903874",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10889,5 +10889,6 @@
     "recordingMicrophoneUnavailable": "Hindi nagsimula ang mikropono. Suriin kung nakakonekta ito at walang ibang app ang gumagamit nito, pagkatapos ay subukang muli.",
     "recordingPaused": "Naka-pause ang pagre-record",
     "activityCallSendChatRequest": "Magpadala ng kahilingan sa chat",
-    "activityCallChatRequestSent": "Naipadala na ang kahilingan sa chat"
+    "activityCallChatRequestSent": "Naipadala na ang kahilingan sa chat",
+    "activityCallAcceptChatRequest": "Tanggapin ang kahilingan sa chat"
 }

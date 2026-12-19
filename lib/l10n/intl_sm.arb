@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-19 10:07:06.733974",
+    "@@last_modified": "2026-12-19 11:19:11.173463",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "E le'i amata le masini faaleotele leo. Siaki ua feso'ota'i ma e leai se isi app o lo'o fa'aaogaina, ona toe taumafai lea.",
     "recordingPaused": "Ua taofi le pu'eina",
     "activityCallSendChatRequest": "Auina le talosaga talatalanoa",
-    "activityCallChatRequestSent": "Ua auina le talosaga talatalanoa"
+    "activityCallChatRequestSent": "Ua auina le talosaga talatalanoa",
+    "activityCallAcceptChatRequest": "Talia le talosaga talatalanoa"
 }

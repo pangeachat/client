@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-19 10:07:06.108178",
+    "@@last_modified": "2026-12-19 11:19:10.383947",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11006,5 +11006,6 @@
     "recordingMicrophoneUnavailable": "Микрофон не запустился. Убедитесь, что он подключен и не используется другим приложением, затем попробуйте снова.",
     "recordingPaused": "Запись приостановлена",
     "activityCallSendChatRequest": "Отправить запрос на чат",
-    "activityCallChatRequestSent": "Запрос на чат отправлен"
+    "activityCallChatRequestSent": "Запрос на чат отправлен",
+    "activityCallAcceptChatRequest": "Принять запрос чата"
 }

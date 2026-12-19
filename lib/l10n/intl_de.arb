@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-19 10:07:01.470884",
+    "@@last_modified": "2026-12-19 11:19:06.502621",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10022,5 +10022,6 @@
     "recordingMicrophoneUnavailable": "Das Mikrofon wurde nicht gestartet. Überprüfe, ob es angeschlossen ist und keine andere App es verwendet, und versuche es dann erneut.",
     "recordingPaused": "Aufnahme pausiert",
     "activityCallSendChatRequest": "Chat-Anfrage senden",
-    "activityCallChatRequestSent": "Chat-Anfrage gesendet"
+    "activityCallChatRequestSent": "Chat-Anfrage gesendet",
+    "activityCallAcceptChatRequest": "Chat-Anfrage annehmen"
 }

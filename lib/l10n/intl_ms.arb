@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-19 10:07:05.204441",
+    "@@last_modified": "2026-12-19 11:19:09.845339",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Mikrofon tidak bermula. Semak sama ada ia disambungkan dan tiada aplikasi lain yang menggunakannya, kemudian cuba lagi.",
     "recordingPaused": "Rakaman dijeda",
     "activityCallSendChatRequest": "Hantar permintaan sembang",
-    "activityCallChatRequestSent": "Permintaan sembang dihantar"
+    "activityCallChatRequestSent": "Permintaan sembang dihantar",
+    "activityCallAcceptChatRequest": "Terima permintaan sembang"
 }

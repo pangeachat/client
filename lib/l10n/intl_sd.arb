@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-19 10:07:06.157873",
+    "@@last_modified": "2026-12-19 11:19:10.720760",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "مائڪروفون شروع نه ٿيو. چيڪ ڪريو ته اهو ڳنڍيل آهي ۽ ڪا ٻي ايپ ان کي استعمال نه ڪري رهي آهي، پوءِ ٻيهر ڪوشش ڪريو.",
     "recordingPaused": "رڪارڊنگ روڪي وئي",
     "activityCallSendChatRequest": "چيٽ جي درخواست موڪليو",
-    "activityCallChatRequestSent": "چيٽ جي درخواست موڪلي وئي"
+    "activityCallChatRequestSent": "چيٽ جي درخواست موڪلي وئي",
+    "activityCallAcceptChatRequest": "چيٽ جي درخواست قبول ڪريو"
 }

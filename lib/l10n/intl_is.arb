@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-19 10:07:03.451781",
+    "@@last_modified": "2026-12-19 11:19:08.417506",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Hljóðneminn fór ekki í gang. Athugaðu að hann sé tengdur og að ekkert annað forrit sé að nota hann, reyndu svo aftur.",
     "recordingPaused": "Upptöku hléð",
     "activityCallSendChatRequest": "Senda spjallbeiðni",
-    "activityCallChatRequestSent": "Spjallbeiðni send"
+    "activityCallChatRequestSent": "Spjallbeiðni send",
+    "activityCallAcceptChatRequest": "Samþykkja spjallbeiðni"
 }

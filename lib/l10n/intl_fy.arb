@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-19 10:07:02.320670",
+    "@@last_modified": "2026-12-19 11:19:07.153684",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "De mikrofoan is net start. Kontrolearje oft it ferbûn is en oft gjin oare app it brûkt, besykje it dan opnij.",
     "recordingPaused": "Opname pauzearre",
     "activityCallSendChatRequest": "Stjoer petearfersyk",
-    "activityCallChatRequestSent": "Petearfersyk ferstjoerd"
+    "activityCallChatRequestSent": "Petearfersyk ferstjoerd",
+    "activityCallAcceptChatRequest": "Akseptearje petearfersyk"
 }

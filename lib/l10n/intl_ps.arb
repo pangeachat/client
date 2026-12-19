@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-19 10:07:05.887263",
+    "@@last_modified": "2026-12-19 11:19:10.326200",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "مایکروفون پیل نه شو. وګورئ چې دا وصل دی او هیڅ بل اپلیکیشن یې نه کاروي، بیا بیا هڅه وکړئ.",
     "recordingPaused": "ثبتول ودرول شول",
     "activityCallSendChatRequest": "د خبرو اترو غوښتنه واستوئ",
-    "activityCallChatRequestSent": "د خبرو اترو غوښتنه واستول شوه"
+    "activityCallChatRequestSent": "د خبرو اترو غوښتنه واستول شوه",
+    "activityCallAcceptChatRequest": "د خبرو اترو غوښتنه ومنئ"
 }

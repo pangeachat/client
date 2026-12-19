@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:05.354157",
+    "@@last_modified": "2026-12-19 11:19:09.985075",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10035,5 +10035,6 @@
     "recordingMicrophoneUnavailable": "De microfoon is niet gestart. Controleer of deze is aangesloten en of geen andere app deze gebruikt, en probeer het daarna opnieuw.",
     "recordingPaused": "Opname gepauzeerd",
     "activityCallSendChatRequest": "Stuur chatverzoek",
-    "activityCallChatRequestSent": "Chatverzoek verzonden"
+    "activityCallChatRequestSent": "Chatverzoek verzonden",
+    "activityCallAcceptChatRequest": "Chatverzoek accepteren"
 }

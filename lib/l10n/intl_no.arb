@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-19 10:07:05.494262",
+    "@@last_modified": "2026-12-19 11:19:09.856841",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Mikrofonen startet ikke. Sjekk at den er tilkoblet og at ingen annen app bruker den, og prøv deretter igjen.",
     "recordingPaused": "Opptaket er satt på pause",
     "activityCallSendChatRequest": "Send chatforespørsel",
-    "activityCallChatRequestSent": "Chatforespørsel sendt"
+    "activityCallChatRequestSent": "Chatforespørsel sendt",
+    "activityCallAcceptChatRequest": "Godta chatforespørsel"
 }

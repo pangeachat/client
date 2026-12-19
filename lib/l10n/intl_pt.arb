@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:05.921255",
+    "@@last_modified": "2026-12-19 11:19:10.369072",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10973,5 +10973,6 @@
     "recordingMicrophoneUnavailable": "O microfone não iniciou. Verifique se ele está conectado e se nenhum outro aplicativo o está usando, depois tente novamente.",
     "recordingPaused": "Gravação pausada",
     "activityCallSendChatRequest": "Enviar pedido de chat",
-    "activityCallChatRequestSent": "Pedido de chat enviado"
+    "activityCallChatRequestSent": "Pedido de chat enviado",
+    "activityCallAcceptChatRequest": "Aceitar pedido de chat"
 }

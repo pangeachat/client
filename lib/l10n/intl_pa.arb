@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-19 10:07:05.890812",
+    "@@last_modified": "2026-12-19 11:19:10.547047",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "ਮਾਈਕ੍ਰੋਫੋਨ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਇਆ। ਜਾਂਚ ਕਰੋ ਕਿ ਇਹ ਕਨੈਕਟ ਹੈ ਅਤੇ ਕੋਈ ਹੋਰ ਐਪ ਇਸਦੀ ਵਰਤੋਂ ਨਹੀਂ ਕਰ ਰਿਹਾ ਹੈ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "recordingPaused": "ਰਿਕਾਰਡਿੰਗ ਰੋਕੀ ਗਈ",
     "activityCallSendChatRequest": "ਚੈਟ ਬੇਨਤੀ ਭੇਜੋ",
-    "activityCallChatRequestSent": "ਚੈਟ ਬੇਨਤੀ ਭੇਜੀ ਗਈ"
+    "activityCallChatRequestSent": "ਚੈਟ ਬੇਨਤੀ ਭੇਜੀ ਗਈ",
+    "activityCallAcceptChatRequest": "ਚੈਟ ਬੇਨਤੀ ਸਵੀਕਾਰ ਕਰੋ"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-19 10:07:03.655070",
+    "@@last_modified": "2026-12-19 11:19:08.408082",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Mikropon ora diwiwiti. Priksa manawa wis nyambung lan ora ana aplikasi liyane sing nggunakake, banjur coba maneh.",
     "recordingPaused": "Rekaman dipause",
     "activityCallSendChatRequest": "Kirim panjalukan obrolan",
-    "activityCallChatRequestSent": "Panjalukan obrolan dikirim"
+    "activityCallChatRequestSent": "Panjalukan obrolan dikirim",
+    "activityCallAcceptChatRequest": "Tampa panjaluk obrolan"
 }

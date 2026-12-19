@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-19 10:07:04.632222",
+    "@@last_modified": "2026-12-19 11:19:09.350652",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Микрофонот не се вклучи. Проверете дали е поврзан и дали друга апликација не го користи, па обидете се повторно.",
     "recordingPaused": "Снимањето е паузирано",
     "activityCallSendChatRequest": "Испрати барање за разговор",
-    "activityCallChatRequestSent": "Барањето за разговор е испратено"
+    "activityCallChatRequestSent": "Барањето за разговор е испратено",
+    "activityCallAcceptChatRequest": "Прифати барање за разговор"
 }

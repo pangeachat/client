@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-19 10:07:01.477808",
+    "@@last_modified": "2026-12-19 11:19:06.287631",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Wala magsugod ang mikropono. Susiha nga kini konektado ug nga walay laing app ang naggamit niini, unya sulayi pag-usab.",
     "recordingPaused": "Gipahunong ang pagrekord",
     "activityCallSendChatRequest": "Ipadala ang hangyo sa chat",
-    "activityCallChatRequestSent": "Napadala na ang hangyo sa chat"
+    "activityCallChatRequestSent": "Napadala na ang hangyo sa chat",
+    "activityCallAcceptChatRequest": "Dawata ang hangyo sa chat"
 }

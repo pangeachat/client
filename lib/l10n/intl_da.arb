@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-19 10:07:01.588841",
+    "@@last_modified": "2026-12-19 11:19:06.359640",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10949,5 +10949,6 @@
     "recordingMicrophoneUnavailable": "Mikrofonen startede ikke. Tjek, at den er tilsluttet, og at ingen anden app bruger den, og prøv derefter igen.",
     "recordingPaused": "Optagelse sat på pause",
     "activityCallSendChatRequest": "Send chatanmodning",
-    "activityCallChatRequestSent": "Chatanmodning sendt"
+    "activityCallChatRequestSent": "Chatanmodning sendt",
+    "activityCallAcceptChatRequest": "Accepter chatanmodning"
 }

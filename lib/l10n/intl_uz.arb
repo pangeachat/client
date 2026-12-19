@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-19 10:07:07.311275",
+    "@@last_modified": "2026-12-19 11:19:11.877326",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10039,5 +10039,6 @@
     "recordingMicrophoneUnavailable": "Mikrofon ishga tushmadi. Uning ulanganligini va boshqa ilova uni ishlatmayotganligini tekshiring, keyin qayta urinib ko‘ring.",
     "recordingPaused": "Yozish toʻxtatildi",
     "activityCallSendChatRequest": "Chat soʻrovini yuborish",
-    "activityCallChatRequestSent": "Chat soʻrovi yuborildi"
+    "activityCallChatRequestSent": "Chat soʻrovi yuborildi",
+    "activityCallAcceptChatRequest": "Chat soʻrovini qabul qilish"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:07.392659",
+    "@@last_modified": "2026-12-19 11:19:11.925341",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7386,5 +7386,6 @@
     "recordingMicrophoneUnavailable": "Micrô không khởi động. Kiểm tra xem nó đã được kết nối và không có ứng dụng nào khác đang sử dụng nó, sau đó thử lại.",
     "recordingPaused": "Đã tạm dừng ghi âm",
     "activityCallSendChatRequest": "Gửi yêu cầu trò chuyện",
-    "activityCallChatRequestSent": "Đã gửi yêu cầu trò chuyện"
+    "activityCallChatRequestSent": "Đã gửi yêu cầu trò chuyện",
+    "activityCallAcceptChatRequest": "Chấp nhận yêu cầu trò chuyện"
 }

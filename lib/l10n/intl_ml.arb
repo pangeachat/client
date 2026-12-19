@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-19 10:07:04.769852",
+    "@@last_modified": "2026-12-19 11:19:09.445823",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "മൈക്രോഫോൺ പ്രവർത്തിച്ചില്ല. അത് കണക്ട് ചെയ്തിട്ടുണ്ടെന്നും മറ്റൊരു ആപ്പും അത് ഉപയോഗിക്കുന്നില്ലെന്നും ഉറപ്പാക്കുക, എന്നിട്ട് വീണ്ടും ശ്രമിക്കുക.",
     "recordingPaused": "റെക്കോർഡിംഗ് താൽക്കാലികമായി നിർത്തി",
     "activityCallSendChatRequest": "ചാറ്റ് അഭ്യർത്ഥന അയയ്ക്കുക",
-    "activityCallChatRequestSent": "ചാറ്റ് അഭ്യർത്ഥന അയച്ചു"
+    "activityCallChatRequestSent": "ചാറ്റ് അഭ്യർത്ഥന അയച്ചു",
+    "activityCallAcceptChatRequest": "ചാറ്റ് അഭ്യർത്ഥന അംഗീകരിക്കുക"
 }

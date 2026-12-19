@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-19 10:07:06.396101",
+    "@@last_modified": "2026-12-19 11:19:11.011590",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10974,5 +10974,6 @@
     "recordingMicrophoneUnavailable": "Mikrofón sa nespustil. Skontrolujte, či je pripojený a či ho nepoužíva žiadna iná aplikácia, a potom to skúste znova.",
     "recordingPaused": "Nahrávanie pozastavené",
     "activityCallSendChatRequest": "Odoslať žiadosť o chat",
-    "activityCallChatRequestSent": "Žiadosť o chat odoslaná"
+    "activityCallChatRequestSent": "Žiadosť o chat odoslaná",
+    "activityCallAcceptChatRequest": "Prijať žiadosť o chat"
 }

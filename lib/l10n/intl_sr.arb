@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:06.690440",
+    "@@last_modified": "2026-12-19 11:19:11.201799",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10978,5 +10978,6 @@
     "recordingMicrophoneUnavailable": "Mikrofon se nije pokrenuo. Proverite da li je povezan i da ga nijedna druga aplikacija ne koristi, pa pokušajte ponovo.",
     "recordingPaused": "Snimanje pauzirano",
     "activityCallSendChatRequest": "Pošalji zahtev za ćaskanje",
-    "activityCallChatRequestSent": "Zahtev za ćaskanje poslat"
+    "activityCallChatRequestSent": "Zahtev za ćaskanje poslat",
+    "activityCallAcceptChatRequest": "Prihvati zahtev za ćaskanje"
 }

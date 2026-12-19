@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:07.269991",
+    "@@last_modified": "2026-12-19 11:19:11.591534",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10127,5 +10127,6 @@
     "recordingMicrophoneUnavailable": "மைக்ரோஃபோன் தொடங்கவில்லை. அது இணைக்கப்பட்டுள்ளதா மற்றும் வேறு எந்த பயன்பாடும் அதைப் பயன்படுத்தவில்லை என்பதைச் சரிபார்த்து, பிறகு மீண்டும் முயற்சிக்கவும்.",
     "recordingPaused": "பதிவு இடைநிறுத்தப்பட்டது",
     "activityCallSendChatRequest": "அரட்டை கோரிக்கையை அனுப்பு",
-    "activityCallChatRequestSent": "அரட்டை கோரிக்கை அனுப்பப்பட்டது"
+    "activityCallChatRequestSent": "அரட்டை கோரிக்கை அனுப்பப்பட்டது",
+    "activityCallAcceptChatRequest": "அரட்டை கோரிக்கையை ஏற்கவும்"
 }

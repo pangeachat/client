@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-19 10:07:03.662612",
+    "@@last_modified": "2026-12-19 11:19:08.304299",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10798,5 +10798,6 @@
     "recordingMicrophoneUnavailable": "マイクが起動しませんでした。接続されていること、および他のアプリが使用していないことを確認してから、もう一度お試しください。",
     "recordingPaused": "録音一時停止",
     "activityCallSendChatRequest": "チャットリクエストを送信",
-    "activityCallChatRequestSent": "チャットリクエストを送信しました"
+    "activityCallChatRequestSent": "チャットリクエストを送信しました",
+    "activityCallAcceptChatRequest": "チャットリクエストを承認"
 }

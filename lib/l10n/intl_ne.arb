@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-19 10:07:05.394813",
+    "@@last_modified": "2026-12-19 11:19:09.937715",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "माइक्रोफोन सुरु भएन। यो जडान भएको छ र कुनै अन्य एपले यसलाई प्रयोग गरिरहेको छैन भनी जाँच गर्नुहोस्, त्यसपछि फेरि प्रयास गर्नुहोस्।",
     "recordingPaused": "रेकर्डिङ रोकियो",
     "activityCallSendChatRequest": "च्याट अनुरोध पठाउनुहोस्",
-    "activityCallChatRequestSent": "च्याट अनुरोध पठाइयो"
+    "activityCallChatRequestSent": "च्याट अनुरोध पठाइयो",
+    "activityCallAcceptChatRequest": "च्याट अनुरोध स्वीकार गर्नुहोस्"
 }

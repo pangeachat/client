@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-19 10:07:06.432280",
+    "@@last_modified": "2026-12-19 11:19:10.923089",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10974,5 +10974,6 @@
     "recordingMicrophoneUnavailable": "Mikrofon se ni zagnal. Preverite, ali je povezan in ali ga ne uporablja nobena druga aplikacija, nato poskusite znova.",
     "recordingPaused": "Snemanje zaustavljeno",
     "activityCallSendChatRequest": "Pošlji zahtevo za klepet",
-    "activityCallChatRequestSent": "Zahteva za klepet poslana"
+    "activityCallChatRequestSent": "Zahteva za klepet poslana",
+    "activityCallAcceptChatRequest": "Sprejmi zahtevo za klepet"
 }

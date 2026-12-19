@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-19 10:07:01.089355",
+    "@@last_modified": "2026-12-19 11:19:05.776722",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "মাইক্ৰ'ফোনটো আৰম্ভ নহ'ল। ই সংযোগ হৈ আছে আৰু আন কোনো এপে ইয়াক ব্যৱহাৰ কৰা নাই বুলি নিশ্চিত কৰক, তাৰ পিছত পুনৰ চেষ্টা কৰক।",
     "recordingPaused": "ৰেকৰ্ডিং বিৰতি দিয়া হৈছে",
     "activityCallSendChatRequest": "চাট অনুৰোধ পঠিয়াওক",
-    "activityCallChatRequestSent": "চাট অনুৰোধ পঠিওৱা হ'ল"
+    "activityCallChatRequestSent": "চাট অনুৰোধ পঠিওৱা হ'ল",
+    "activityCallAcceptChatRequest": "চাট অনুৰোধ গ্ৰহণ কৰক"
 }

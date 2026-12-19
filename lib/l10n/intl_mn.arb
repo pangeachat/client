@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-19 10:07:04.858893",
+    "@@last_modified": "2026-12-19 11:19:09.504756",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Микрофон ажиллаж эхлээгүй. Холбогдсон эсэх, өөр апп ашиглаагүй эсэхийг шалгаад дахин оролдоно уу.",
     "recordingPaused": "Бичлэг түр зогсоосон",
     "activityCallSendChatRequest": "Чат хүсэлт илгээх",
-    "activityCallChatRequestSent": "Чат хүсэлт илгээгдсэн"
+    "activityCallChatRequestSent": "Чат хүсэлт илгээгдсэн",
+    "activityCallAcceptChatRequest": "Чатын хүсэлтийг зөвшөөрөх"
 }

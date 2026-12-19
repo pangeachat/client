@@ -3497,7 +3497,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-19 10:07:00.821641",
+    "@@last_modified": "2026-12-19 11:19:05.852158",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10049,5 +10049,6 @@
     "recordingMicrophoneUnavailable": "Мікрафон не запусціўся. Праверце, ці ён падключаны і ці не выкарыстоўваецца іншай праграмай, затым паспрабуйце яшчэ раз.",
     "recordingPaused": "Запіс прыпынены",
     "activityCallSendChatRequest": "Адправіць запыт на чат",
-    "activityCallChatRequestSent": "Запыт на чат адпраўлены"
+    "activityCallChatRequestSent": "Запыт на чат адпраўлены",
+    "activityCallAcceptChatRequest": "Прыняць запыт на чат"
 }

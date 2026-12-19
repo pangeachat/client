@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-19 10:07:04.262788",
+    "@@last_modified": "2026-12-19 11:19:08.903528",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Микрофон иштеген жок. Анын туташып турганын жана башка колдонмо аны колдонбогонун текшерип, андан кийин кайра аракет кылыңыз.",
     "recordingPaused": "Жазуу тындырылды",
     "activityCallSendChatRequest": "Чат суроосун жөнөтүү",
-    "activityCallChatRequestSent": "Чат суроосу жөнөтүлдү"
+    "activityCallChatRequestSent": "Чат суроосу жөнөтүлдү",
+    "activityCallAcceptChatRequest": "Чат суроосун кабыл алуу"
 }

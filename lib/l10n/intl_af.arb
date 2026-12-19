@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-19 10:07:00.854690",
+    "@@last_modified": "2026-12-19 11:19:05.866641",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "Die mikrofoon het nie begin nie. Kontroleer dat dit gekoppel is en dat geen ander toepassing dit gebruik nie, probeer dan weer.",
     "recordingPaused": "Opname onderbreek",
     "activityCallSendChatRequest": "Stuur kletsversoek",
-    "activityCallChatRequestSent": "Kletsversoek gestuur"
+    "activityCallChatRequestSent": "Kletsversoek gestuur",
+    "activityCallAcceptChatRequest": "Aanvaar kletsversoek"
 }

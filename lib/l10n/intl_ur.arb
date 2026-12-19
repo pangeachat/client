@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-19 10:07:07.389610",
+    "@@last_modified": "2026-12-19 11:19:11.949510",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneUnavailable": "مائیکروفون شروع نہیں ہوا۔ چیک کریں کہ یہ منسلک ہے اور کوئی اور ایپ اسے استعمال نہیں کر رہی ہے، پھر دوبارہ کوشش کریں۔",
     "recordingPaused": "ریکارڈنگ موقوف ہو گئی",
     "activityCallSendChatRequest": "چیٹ کی درخواست بھیجیں",
-    "activityCallChatRequestSent": "چیٹ کی درخواست بھیج دی گئی"
+    "activityCallChatRequestSent": "چیٹ کی درخواست بھیج دی گئی",
+    "activityCallAcceptChatRequest": "چیٹ کی درخواست قبول کریں"
 }
