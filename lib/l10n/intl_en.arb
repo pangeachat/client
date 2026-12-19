@@ -94,6 +94,10 @@
         "type": "String",
         "placeholders": {}
     },
+    "owner": "Owner",
+    "@owner": {
+        "description": "The role of whoever created a course: an admin who can also remove admins and make other owners."
+    },
     "alias": "alias",
     "@alias": {
         "type": "String",
