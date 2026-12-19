@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-18 13:28:56.843834",
+    "@@last_modified": "2026-12-19 10:07:06.396101",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10972,5 +10972,7 @@
     "recordingMicrophoneOffApp": "Ak chcete nahrať hlasovú správu, povoľte aplikácii Pangea Chat používať mikrofón v nastaveniach vášho zariadenia. Potom to skúste znova.",
     "recordingMicrophoneOffWeb": "Ak chcete nahrať hlasovú správu, povoľte mikrofón pre túto stránku v nastaveniach vášho prehliadača. Potom to skúste znova.",
     "recordingMicrophoneUnavailable": "Mikrofón sa nespustil. Skontrolujte, či je pripojený a či ho nepoužíva žiadna iná aplikácia, a potom to skúste znova.",
-    "recordingPaused": "Nahrávanie pozastavené"
+    "recordingPaused": "Nahrávanie pozastavené",
+    "activityCallSendChatRequest": "Odoslať žiadosť o chat",
+    "activityCallChatRequestSent": "Žiadosť o chat odoslaná"
 }

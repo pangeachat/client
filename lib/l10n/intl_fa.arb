@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-18 13:28:46.604486",
+    "@@last_modified": "2026-12-19 10:07:02.142202",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10121,5 +10121,7 @@
     "recordingMicrophoneOffApp": "برای ضبط پیام صوتی، به Pangea Chat اجازه دهید از میکروفون در تنظیمات دستگاه شما استفاده کند. سپس دوباره امتحان کنید.",
     "recordingMicrophoneOffWeb": "برای ضبط پیام صوتی، به این سایت اجازه دهید از میکروفون در تنظیمات مرورگر شما استفاده کند. سپس دوباره امتحان کنید.",
     "recordingMicrophoneUnavailable": "میکروفون شروع به کار نکرد. بررسی کنید که متصل است و هیچ برنامه دیگری از آن استفاده نمی‌کند، سپس دوباره امتحان کنید.",
-    "recordingPaused": "ضبط متوقف شد"
+    "recordingPaused": "ضبط متوقف شد",
+    "activityCallSendChatRequest": "ارسال درخواست چت",
+    "activityCallChatRequestSent": "درخواست چت ارسال شد"
 }

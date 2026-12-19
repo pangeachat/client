@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-18 13:28:55.617529",
+    "@@last_modified": "2026-12-19 10:07:05.894547",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10118,5 +10118,7 @@
     "recordingMicrophoneOffApp": "Aby nagrać wiadomość głosową, zezwól Pangea Chat na używanie mikrofonu w ustawieniach urządzenia. Następnie spróbuj ponownie.",
     "recordingMicrophoneOffWeb": "Aby nagrać wiadomość głosową, zezwól na użycie mikrofonu dla tej witryny w ustawieniach przeglądarki. Następnie spróbuj ponownie.",
     "recordingMicrophoneUnavailable": "Mikrofon nie uruchomił się. Sprawdź, czy jest podłączony i czy żadna inna aplikacja go nie używa, a następnie spróbuj ponownie.",
-    "recordingPaused": "Nagrywanie wstrzymane"
+    "recordingPaused": "Nagrywanie wstrzymane",
+    "activityCallSendChatRequest": "Wyślij prośbę o czat",
+    "activityCallChatRequestSent": "Wysłano prośbę o czat"
 }

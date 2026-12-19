@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-18 13:28:51.576220",
+    "@@last_modified": "2026-12-19 10:07:04.201707",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2663,5 +2663,7 @@
     "recordingMicrophoneOffApp": "بۆ تۆمارکردنی پەیامێکی دەنگی، ڕێگە بە Pangea Chat بدە کە مایکرۆفۆن لە ڕێکخستنەکانی ئامێرەکەتدا بەکاربهێنێت. پاشان دووبارە هەوڵ بدەوە.",
     "recordingMicrophoneOffWeb": "بۆ تۆمارکردنی پەیامێکی دەنگی، ڕێگە بە مایکرۆفۆن بدە بۆ ئەم سایتە لە ڕێکخستنەکانی وێبگەڕەکەتدا. پاشان دووبارە هەوڵ بدەوە.",
     "recordingMicrophoneUnavailable": "مایکرۆفۆنەکە دەستی پێنەکرد. دڵنیا بە لەوەی کە بەستراوەتەوە و هیچ ئەپێکی تر بەکاریناهێنێت، پاشان دووبارە هەوڵ بدەوە.",
-    "recordingPaused": "تۆمارکردن وەستێنرا"
+    "recordingPaused": "تۆمارکردن وەستێنرا",
+    "activityCallSendChatRequest": "داواکاریی چات بنێرە",
+    "activityCallChatRequestSent": "داواکاریی چات نێردرا"
 }

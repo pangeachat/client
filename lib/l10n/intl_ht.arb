@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-18 13:28:49.007786",
+    "@@last_modified": "2026-12-19 10:07:03.006897",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2663,5 +2663,7 @@
     "recordingMicrophoneOffApp": "Pou anrejistre yon mesaj vwa, pèmèt Pangea Chat itilize mikwofòn nan paramèt aparèy ou an. Lè sa a, eseye ankò.",
     "recordingMicrophoneOffWeb": "Pou anrejistre yon mesaj vwa, pèmèt mikwofòn nan pou sit sa a nan paramèt navigatè w la. Lè sa a, eseye ankò.",
     "recordingMicrophoneUnavailable": "Mikwofòn nan pa t kòmanse. Tcheke si li konekte e si pa gen okenn lòt aplikasyon k ap itilize l, lè sa a eseye ankò.",
-    "recordingPaused": "Anrejistreman an poz"
+    "recordingPaused": "Anrejistreman an poz",
+    "activityCallSendChatRequest": "Voye demann chat",
+    "activityCallChatRequestSent": "Demann chat voye"
 }

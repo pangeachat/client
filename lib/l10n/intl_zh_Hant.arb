@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-18 13:29:00.850063",
+    "@@last_modified": "2026-12-19 10:07:07.806664",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10139,5 +10139,7 @@
     "recordingMicrophoneOffApp": "若要錄製語音訊息，請在您的裝置設定中允許 Pangea Chat 使用麥克風。然後再試一次。",
     "recordingMicrophoneOffWeb": "若要錄製語音訊息，請在您的瀏覽器設定中允許此網站使用麥克風。然後再試一次。",
     "recordingMicrophoneUnavailable": "麥克風未啟動。請檢查它是否已連接且沒有其他應用程式正在使用它，然後再試一次。",
-    "recordingPaused": "錄音已暫停"
+    "recordingPaused": "錄音已暫停",
+    "activityCallSendChatRequest": "傳送聊天請求",
+    "activityCallChatRequestSent": "已傳送聊天請求"
 }

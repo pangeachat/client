@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-18 13:28:46.623804",
+    "@@last_modified": "2026-12-19 10:07:02.029773",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10070,5 +10070,7 @@
     "recordingMicrophoneOffApp": "Voit tallentaa ääniviestin sallimalla Pangea Chatin käyttää mikrofonia laitteesi asetuksissa. Yritä sitten uudelleen.",
     "recordingMicrophoneOffWeb": "Voit tallentaa ääniviestin sallimalla mikrofonin tälle sivustolle selaimesi asetuksissa. Yritä sitten uudelleen.",
     "recordingMicrophoneUnavailable": "Mikrofoni ei käynnistynyt. Tarkista, että se on kytketty ja ettei mikään muu sovellus käytä sitä, ja yritä sitten uudelleen.",
-    "recordingPaused": "Tallennus keskeytetty"
+    "recordingPaused": "Tallennus keskeytetty",
+    "activityCallSendChatRequest": "Lähetä keskustelupyyntö",
+    "activityCallChatRequestSent": "Keskustelupyyntö lähetetty"
 }

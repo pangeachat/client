@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-18 13:28:49.748390",
+    "@@last_modified": "2026-12-19 10:07:03.451781",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2663,5 +2663,7 @@
     "recordingMicrophoneOffApp": "Til að taka upp raddskilaboð, leyfðu Pangea Chat að nota hljóðnemann í stillingum tækisins þíns. Reyndu svo aftur.",
     "recordingMicrophoneOffWeb": "Til að taka upp raddskilaboð, leyfðu hljóðnemann fyrir þessa síðu í stillingum vafrans þíns. Reyndu svo aftur.",
     "recordingMicrophoneUnavailable": "Hljóðneminn fór ekki í gang. Athugaðu að hann sé tengdur og að ekkert annað forrit sé að nota hann, reyndu svo aftur.",
-    "recordingPaused": "Upptöku hléð"
+    "recordingPaused": "Upptöku hléð",
+    "activityCallSendChatRequest": "Senda spjallbeiðni",
+    "activityCallChatRequestSent": "Spjallbeiðni send"
 }

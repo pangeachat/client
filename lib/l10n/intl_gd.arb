@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-18 13:28:47.818531",
+    "@@last_modified": "2026-12-19 10:07:02.409118",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2663,5 +2663,7 @@
     "recordingMicrophoneOffApp": "Gus teachdaireachd-gutha a chlàradh, leig le Pangea Chat am micreofon a chleachdadh ann an roghainnean an uidheim agad. An uairsin feuch a-rithist.",
     "recordingMicrophoneOffWeb": "Gus teachdaireachd-gutha a chlàradh, leig leis a' mhicreofon airson an làraich seo ann an roghainnean do bhrabhsair. An uairsin feuch a-rithist.",
     "recordingMicrophoneUnavailable": "Cha do thòisich am micreofon. Dèan cinnteach gu bheil e ceangailte agus nach eil aplacaid eile ga chleachdadh, an uairsin feuch a-rithist.",
-    "recordingPaused": "Clàradh air a stad"
+    "recordingPaused": "Clàradh air a stad",
+    "activityCallSendChatRequest": "Cuir iarrtas cabadaich",
+    "activityCallChatRequestSent": "Iarrtas cabadaich air a chur"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-18 13:28:57.008921",
+    "@@last_modified": "2026-12-19 10:07:06.157873",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2663,5 +2663,7 @@
     "recordingMicrophoneOffApp": "وائس ميسيج رڪارڊ ڪرڻ لاءِ، پينگيا چيٽ کي پنهنجي ڊوائيس جي سيٽنگن ۾ مائڪروفون استعمال ڪرڻ جي اجازت ڏيو. پوءِ ٻيهر ڪوشش ڪريو.",
     "recordingMicrophoneOffWeb": "وائس ميسيج رڪارڊ ڪرڻ لاءِ، پنهنجي برائوزر جي سيٽنگن ۾ هن سائيٽ لاءِ مائڪروفون جي اجازت ڏيو. پوءِ ٻيهر ڪوشش ڪريو.",
     "recordingMicrophoneUnavailable": "مائڪروفون شروع نه ٿيو. چيڪ ڪريو ته اهو ڳنڍيل آهي ۽ ڪا ٻي ايپ ان کي استعمال نه ڪري رهي آهي، پوءِ ٻيهر ڪوشش ڪريو.",
-    "recordingPaused": "رڪارڊنگ روڪي وئي"
+    "recordingPaused": "رڪارڊنگ روڪي وئي",
+    "activityCallSendChatRequest": "چيٽ جي درخواست موڪليو",
+    "activityCallChatRequestSent": "چيٽ جي درخواست موڪلي وئي"
 }

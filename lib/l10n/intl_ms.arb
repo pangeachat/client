@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-18 13:28:53.273696",
+    "@@last_modified": "2026-12-19 10:07:05.204441",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2663,5 +2663,7 @@
     "recordingMicrophoneOffApp": "Untuk merakam mesej suara, benarkan Pangea Chat menggunakan mikrofon dalam tetapan peranti anda. Kemudian cuba lagi.",
     "recordingMicrophoneOffWeb": "Untuk merakam mesej suara, benarkan mikrofon untuk tapak ini dalam tetapan pelayar anda. Kemudian cuba lagi.",
     "recordingMicrophoneUnavailable": "Mikrofon tidak bermula. Semak sama ada ia disambungkan dan tiada aplikasi lain yang menggunakannya, kemudian cuba lagi.",
-    "recordingPaused": "Rakaman dijeda"
+    "recordingPaused": "Rakaman dijeda",
+    "activityCallSendChatRequest": "Hantar permintaan sembang",
+    "activityCallChatRequestSent": "Permintaan sembang dihantar"
 }

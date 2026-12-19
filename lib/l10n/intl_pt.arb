@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-18 13:28:55.538876",
+    "@@last_modified": "2026-12-19 10:07:05.921255",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10971,5 +10971,7 @@
     "recordingMicrophoneOffApp": "Para gravar uma mensagem de voz, permita que o Pangea Chat use o microfone nas configurações do seu dispositivo. Depois, tente novamente.",
     "recordingMicrophoneOffWeb": "Para gravar uma mensagem de voz, permita o microfone para este site nas configurações do seu navegador. Depois, tente novamente.",
     "recordingMicrophoneUnavailable": "O microfone não iniciou. Verifique se ele está conectado e se nenhum outro aplicativo o está usando, depois tente novamente.",
-    "recordingPaused": "Gravação pausada"
+    "recordingPaused": "Gravação pausada",
+    "activityCallSendChatRequest": "Enviar pedido de chat",
+    "activityCallChatRequestSent": "Pedido de chat enviado"
 }

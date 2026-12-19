@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-18 13:28:46.423183",
+    "@@last_modified": "2026-12-19 10:07:02.066802",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10030,5 +10030,7 @@
     "recordingMicrophoneOffApp": "Häälsõnumi salvestamiseks lubage Pangea Chatil kasutada mikrofoni oma seadme seadetes. Seejärel proovige uuesti.",
     "recordingMicrophoneOffWeb": "Häälsõnumi salvestamiseks lubage selle saidi mikrofon oma brauseri seadetes. Seejärel proovige uuesti.",
     "recordingMicrophoneUnavailable": "Mikrofon ei käivitunud. Kontrollige, kas see on ühendatud ja et ükski teine rakendus seda ei kasuta, seejärel proovige uuesti.",
-    "recordingPaused": "Salvestamine peatatud"
+    "recordingPaused": "Salvestamine peatatud",
+    "activityCallSendChatRequest": "Saada vestluskutse",
+    "activityCallChatRequestSent": "Vestluskutse saadetud"
 }

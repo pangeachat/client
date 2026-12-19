@@ -3052,7 +3052,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-18 13:28:59.229183",
+    "@@last_modified": "2026-12-19 10:07:07.306134",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10659,5 +10659,7 @@
     "recordingMicrophoneOffApp": "หากต้องการบันทึกข้อความเสียง อนุญาตให้ Pangea Chat ใช้ไมโครโฟนในการตั้งค่าอุปกรณ์ของคุณ จากนั้นลองอีกครั้ง",
     "recordingMicrophoneOffWeb": "หากต้องการบันทึกข้อความเสียง อนุญาตให้ไซต์นี้ใช้ไมโครโฟนในการตั้งค่าเบราว์เซอร์ของคุณ จากนั้นลองอีกครั้ง",
     "recordingMicrophoneUnavailable": "ไมโครโฟนไม่เริ่มทำงาน ตรวจสอบว่าเชื่อมต่ออยู่และไม่มีแอปอื่นใช้งานอยู่ จากนั้นลองอีกครั้ง",
-    "recordingPaused": "บันทึกเสียงหยุดชั่วคราว"
+    "recordingPaused": "บันทึกเสียงหยุดชั่วคราว",
+    "activityCallSendChatRequest": "ส่งคำขอแชท",
+    "activityCallChatRequestSent": "ส่งคำขอแชทแล้ว"
 }

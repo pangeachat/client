@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-18 13:28:51.534390",
+    "@@last_modified": "2026-12-19 10:07:04.167493",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2663,5 +2663,7 @@
     "recordingMicrophoneOffApp": "Ut nuntium vocis memorias, permitte Pangea Chat ut microphono utatur in uncinis machinae tuae. Deinde iterum tenta.",
     "recordingMicrophoneOffWeb": "Ut nuntium vocis memorias, permitte microphonum huic situ in uncinis navigatri tui. Deinde iterum tenta.",
     "recordingMicrophoneUnavailable": "Microphonum non incepit. Compesce ut coniunctum sit et ut nulla alia applicatio eo utatur, deinde iterum tenta.",
-    "recordingPaused": "Registratio intermissa"
+    "recordingPaused": "Registratio intermissa",
+    "activityCallSendChatRequest": "Mitte chat rogationem",
+    "activityCallChatRequestSent": "Rogatio colloquii missa"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-18 13:28:48.467278",
+    "@@last_modified": "2026-12-19 10:07:02.799239",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2663,5 +2663,7 @@
     "recordingMicrophoneOffApp": "No ka hoʻopaʻa ʻana i ka leka uila leo, e ʻae iā Pangea Chat e hoʻohana i ka microphone ma nā hoʻonohonoho o kāu hāmeʻa. A laila e hoʻāʻo hou.",
     "recordingMicrophoneOffWeb": "No ka hoʻopaʻa ʻana i ka leka uila leo, e ʻae i ka microphone no kēia pūnaewele ma nā hoʻonohonoho o kāu polokalamu kele pūnaewele. A laila e hoʻāʻo hou.",
     "recordingMicrophoneUnavailable": "ʻAʻole i hoʻomaka ka microphone. E nānā ua hoʻopili ʻia a ʻaʻohe polokalamu ʻē aʻe e hoʻohana ana, a laila e hoʻāʻo hou.",
-    "recordingPaused": "Ua hoʻomaha ʻia ke hoʻopaʻa leo ʻana"
+    "recordingPaused": "Ua hoʻomaha ʻia ke hoʻopaʻa leo ʻana",
+    "activityCallSendChatRequest": "E hoʻouna i ke noi kamaʻilio",
+    "activityCallChatRequestSent": "Ua hoʻouna ʻia ke noi kamaʻilio"
 }

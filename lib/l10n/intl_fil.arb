@@ -2043,7 +2043,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-18 13:28:46.940304",
+    "@@last_modified": "2026-12-19 10:07:02.273467",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10887,5 +10887,7 @@
     "recordingMicrophoneOffApp": "Para mag-record ng voice message, payagan ang Pangea Chat na gamitin ang mikropono sa mga setting ng iyong device. Pagkatapos ay subukang muli.",
     "recordingMicrophoneOffWeb": "Para mag-record ng voice message, payagan ang mikropono para sa site na ito sa mga setting ng iyong browser. Pagkatapos ay subukang muli.",
     "recordingMicrophoneUnavailable": "Hindi nagsimula ang mikropono. Suriin kung nakakonekta ito at walang ibang app ang gumagamit nito, pagkatapos ay subukang muli.",
-    "recordingPaused": "Naka-pause ang pagre-record"
+    "recordingPaused": "Naka-pause ang pagre-record",
+    "activityCallSendChatRequest": "Magpadala ng kahilingan sa chat",
+    "activityCallChatRequestSent": "Naipadala na ang kahilingan sa chat"
 }

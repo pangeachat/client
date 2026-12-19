@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-18 13:28:48.924662",
+    "@@last_modified": "2026-12-19 10:07:03.322365",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10106,5 +10106,7 @@
     "recordingMicrophoneOffApp": "Untuk merekam pesan suara, izinkan Pangea Chat menggunakan mikrofon di pengaturan perangkat Anda. Lalu coba lagi.",
     "recordingMicrophoneOffWeb": "Untuk merekam pesan suara, izinkan mikrofon untuk situs ini di pengaturan browser Anda. Lalu coba lagi.",
     "recordingMicrophoneUnavailable": "Mikrofon tidak menyala. Periksa apakah sudah terhubung dan tidak ada aplikasi lain yang menggunakannya, lalu coba lagi.",
-    "recordingPaused": "Perekaman dijeda"
+    "recordingPaused": "Perekaman dijeda",
+    "activityCallSendChatRequest": "Kirim permintaan obrolan",
+    "activityCallChatRequestSent": "Permintaan obrolan terkirim"
 }

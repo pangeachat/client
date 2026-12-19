@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-18 13:28:43.848433",
+    "@@last_modified": "2026-12-19 10:07:00.931413",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2663,5 +2663,7 @@
     "recordingMicrophoneOffApp": "Səsli mesaj yazmaq üçün Pangea Chat-ə cihazınızın parametrlərində mikrofonu istifadə etməyə icazə verin. Sonra yenidən cəhd edin.",
     "recordingMicrophoneOffWeb": "Səsli mesaj yazmaq üçün brauzerinizin parametrlərində bu sayt üçün mikrofona icazə verin. Sonra yenidən cəhd edin.",
     "recordingMicrophoneUnavailable": "Mikrofon işə düşmədi. Qoşulduğundan və başqa heç bir tətbiqin onu istifadə etmədiyindən əmin olun, sonra yenidən cəhd edin.",
-    "recordingPaused": "Yazı dayandırıldı"
+    "recordingPaused": "Yazı dayandırıldı",
+    "activityCallSendChatRequest": "Söhbət sorğusu göndər",
+    "activityCallChatRequestSent": "Söhbət sorğusu göndərildi"
 }

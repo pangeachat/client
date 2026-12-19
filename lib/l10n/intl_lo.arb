@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-18 13:28:52.189533",
+    "@@last_modified": "2026-12-19 10:07:04.549685",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2663,5 +2663,7 @@
     "recordingMicrophoneOffApp": "ເພື່ອບັນທຶກຂໍ້ຄວາມສຽງ, ອະນຸຍາດໃຫ້ Pangea Chat ໃຊ້ໄມໂຄຣໂຟນໃນການຕັ້ງຄ່າອຸປະກອນຂອງທ່ານ. ແລ້ວລອງໃໝ່ອີກຄັ້ງ.",
     "recordingMicrophoneOffWeb": "ເພື່ອບັນທຶກຂໍ້ຄວາມສຽງ, ອະນຸຍາດໄມໂຄຣໂຟນສຳລັບເວັບໄຊນີ້ໃນການຕັ້ງຄ່າບຣາວເຊີຂອງທ່ານ. ແລ້ວລອງໃໝ່ອີກຄັ້ງ.",
     "recordingMicrophoneUnavailable": "ໄມໂຄຣໂຟນບໍ່ໄດ້ເລີ່ມຕົ້ນ. ກວດເບິ່ງວ່າມັນເຊື່ອມຕໍ່ແລ້ວ ແລະບໍ່ມີແອັບອື່ນກຳລັງໃຊ້ມັນຢູ່, ແລ້ວລອງໃໝ່ອີກຄັ້ງ.",
-    "recordingPaused": "ຢຸດການບັນທຶກຊົ່ວຄາວ"
+    "recordingPaused": "ຢຸດການບັນທຶກຊົ່ວຄາວ",
+    "activityCallSendChatRequest": "ສົ່ງຄຳຮ້ອງຂໍສົນທະນາ",
+    "activityCallChatRequestSent": "ສົ່ງຄຳຮ້ອງຂໍສົນທະນາແລ້ວ"
 }

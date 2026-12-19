@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-18 13:28:47.769517",
+    "@@last_modified": "2026-12-19 10:07:02.646931",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2663,5 +2663,7 @@
     "recordingMicrophoneOffApp": "વૉઇસ મેસેજ રેકોર્ડ કરવા માટે, તમારા ડિવાઇસના સેટિંગ્સમાં Pangea Chat ને માઇક્રોફોનનો ઉપયોગ કરવાની પરવાનગી આપો. પછી ફરી પ્રયાસ કરો.",
     "recordingMicrophoneOffWeb": "વૉઇસ મેસેજ રેકોર્ડ કરવા માટે, તમારા બ્રાઉઝરના સેટિંગ્સમાં આ સાઇટ માટે માઇક્રોફોનને મંજૂરી આપો. પછી ફરી પ્રયાસ કરો.",
     "recordingMicrophoneUnavailable": "માઇક્રોફોન શરૂ થયો નથી. તપાસો કે તે કનેક્ટેડ છે અને કોઈ અન્ય એપ્લિકેશન તેનો ઉપયોગ કરી રહી નથી, પછી ફરી પ્રયાસ કરો.",
-    "recordingPaused": "રેકોર્ડિંગ થોભાવેલ છે"
+    "recordingPaused": "રેકોર્ડિંગ થોભાવેલ છે",
+    "activityCallSendChatRequest": "ચેટ વિનંતી મોકલો",
+    "activityCallChatRequestSent": "ચેટ વિનંતી મોકલી"
 }

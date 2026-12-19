@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-18 13:28:49.883115",
+    "@@last_modified": "2026-12-19 10:07:03.662612",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10796,5 +10796,7 @@
     "recordingMicrophoneOffApp": "ボイスメッセージを録音するには、デバイスの設定でPangea Chatにマイクの使用を許可してください。その後、もう一度お試しください。",
     "recordingMicrophoneOffWeb": "ボイスメッセージを録音するには、ブラウザの設定でこのサイトのマイクを許可してください。その後、もう一度お試しください。",
     "recordingMicrophoneUnavailable": "マイクが起動しませんでした。接続されていること、および他のアプリが使用していないことを確認してから、もう一度お試しください。",
-    "recordingPaused": "録音一時停止"
+    "recordingPaused": "録音一時停止",
+    "activityCallSendChatRequest": "チャットリクエストを送信",
+    "activityCallChatRequestSent": "チャットリクエストを送信しました"
 }

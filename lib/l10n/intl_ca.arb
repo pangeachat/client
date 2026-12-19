@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-18 13:28:44.576355",
+    "@@last_modified": "2026-12-19 10:07:01.424153",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10160,5 +10160,7 @@
     "recordingMicrophoneOffApp": "Per gravar un missatge de veu, permet que Pangea Chat utilitzi el micròfon a la configuració del teu dispositiu. Després torna-ho a provar.",
     "recordingMicrophoneOffWeb": "Per gravar un missatge de veu, permet el micròfon per a aquest lloc a la configuració del teu navegador. Després torna-ho a provar.",
     "recordingMicrophoneUnavailable": "El micròfon no s'ha iniciat. Comprova que estigui connectat i que cap altra aplicació l'estigui utilitzant, després torna-ho a provar.",
-    "recordingPaused": "Enregistrament en pausa"
+    "recordingPaused": "Enregistrament en pausa",
+    "activityCallSendChatRequest": "Enviar sol·licitud de xat",
+    "activityCallChatRequestSent": "Sol·licitud de xat enviada"
 }
