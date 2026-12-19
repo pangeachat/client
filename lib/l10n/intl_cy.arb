@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-18 13:28:45.978329",
+    "@@last_modified": "2026-12-19 11:19:06.517025",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Awgrym",
     "botCallHintTooltip": "Dangos brawddeg y gallech ei dweud nesaf",
     "botCallHintHeading": "Gallech ddweud",
-    "activityCallCoursemates": "Cyd-gwrsiaid",
     "callTimeLeft": "{time} ar ôl",
     "botCallDailyCap": "Rydych wedi defnyddio 3 galwad bot heddiw. Rhowch gynnig arall arni yfory, neu ffoniwch ffrind.",
     "botCallNotThisActivity": "Ni ellir chwarae'r gweithgaredd hwn gyda'r bot.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "I recordio neges llais, caniatewch i Pangea Chat ddefnyddio'r meicroffon yn gosodiadau eich dyfais. Yna rhowch gynnig arall arni.",
     "recordingMicrophoneOffWeb": "I recordio neges llais, caniatewch y meicroffon ar gyfer y wefan hon yn gosodiadau eich porwr. Yna rhowch gynnig arall arni.",
     "recordingMicrophoneUnavailable": "Ni ddechreuodd y meicroffon. Gwiriwch ei fod wedi'i gysylltu ac nad oes unrhyw ap arall yn ei ddefnyddio, yna rhowch gynnig arall arni.",
-    "recordingPaused": "Recordio wedi'i oedi"
+    "recordingPaused": "Recordio wedi'i oedi",
+    "activityCallSendChatRequest": "Anfon cais sgwrsio",
+    "activityCallChatRequestSent": "Cais sgwrsio wedi'i anfon",
+    "activityCallAcceptChatRequest": "Derbyn cais sgwrsio"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-18 13:28:57.473065",
+    "@@last_modified": "2026-12-19 11:19:11.109719",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Tilmaan",
     "botCallHintTooltip": "Tus jumlad aad dhihi karto xigta",
     "botCallHintHeading": "Waad dhihi kartaa",
-    "activityCallCoursemates": "Ardayda fasalka",
     "callTimeLeft": "{time} ayaa ka hadhay",
     "botCallDailyCap": "Waxaad isticmaashay 3-da wicitaan ee bot-ka ee maanta. Berri isku day mar kale, ama wac saaxiib.",
     "botCallNotThisActivity": "Hawshan laguma ciyaari karo bot-ka.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Si aad u duubto fariin cod ah, u oggolow Pangea Chat inuu isticmaalo makarafoonka goobaha qalabkaaga. Kadibna mar kale isku day.",
     "recordingMicrophoneOffWeb": "Si aad u duubto fariin cod ah, u oggolow makarafoonka goobaha biraawsarkaaga. Kadibna mar kale isku day.",
     "recordingMicrophoneUnavailable": "Makarafoonku ma bilaabmin. Hubi inuu ku xiran yahay oo aanu jirin app kale oo isticmaalaya, ka dibna mar kale isku day.",
-    "recordingPaused": "Duubista waa la hakiyay"
+    "recordingPaused": "Duubista waa la hakiyay",
+    "activityCallSendChatRequest": "Codsi sheekeysi u dir",
+    "activityCallChatRequestSent": "Codsi sheekeysi waa la diray",
+    "activityCallAcceptChatRequest": "Aqbal codsiga sheekaysiga"
 }

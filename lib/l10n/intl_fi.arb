@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-18 13:28:46.623804",
+    "@@last_modified": "2026-12-19 11:19:07.051908",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -9969,7 +9969,6 @@
     "botCallHint": "Vihje",
     "botCallHintTooltip": "Näytä lause, jonka voisit sanoa seuraavaksi",
     "botCallHintHeading": "Voisit sanoa",
-    "activityCallCoursemates": "Kurssikaverit",
     "callTimeLeft": "Aikaa jäljellä: {time}",
     "botCallDailyCap": "Olet käyttänyt tämän päivän 3 bottipuhelua. Yritä uudelleen huomenna tai soita ystävälle.",
     "botCallNotThisActivity": "Tätä aktiviteettia ei voi pelata botin kanssa.",
@@ -10071,5 +10070,8 @@
     "recordingMicrophoneOffApp": "Voit tallentaa ääniviestin sallimalla Pangea Chatin käyttää mikrofonia laitteesi asetuksissa. Yritä sitten uudelleen.",
     "recordingMicrophoneOffWeb": "Voit tallentaa ääniviestin sallimalla mikrofonin tälle sivustolle selaimesi asetuksissa. Yritä sitten uudelleen.",
     "recordingMicrophoneUnavailable": "Mikrofoni ei käynnistynyt. Tarkista, että se on kytketty ja ettei mikään muu sovellus käytä sitä, ja yritä sitten uudelleen.",
-    "recordingPaused": "Tallennus keskeytetty"
+    "recordingPaused": "Tallennus keskeytetty",
+    "activityCallSendChatRequest": "Lähetä keskustelupyyntö",
+    "activityCallChatRequestSent": "Keskustelupyyntö lähetetty",
+    "activityCallAcceptChatRequest": "Hyväksy keskustelupyyntö"
 }

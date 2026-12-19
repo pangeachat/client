@@ -3486,7 +3486,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-12-18 13:28:52.156828",
+    "@@last_modified": "2026-12-19 11:19:09.380399",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -9932,7 +9932,6 @@
     "botCallHint": "Padoms",
     "botCallHintTooltip": "Parādīt teikumu, ko varētu teikt tālāk",
     "botCallHintHeading": "Jūs varētu teikt",
-    "activityCallCoursemates": "Kursabiedri",
     "callTimeLeft": "Atlicis {time}",
     "botCallDailyCap": "Esat izmantojis šodienas 3 botu zvanus. Mēģiniet vēlreiz rīt vai zvaniet draugam.",
     "botCallNotThisActivity": "Šo aktivitāti nevar spēlēt ar botu.",
@@ -10034,5 +10033,8 @@
     "recordingMicrophoneOffApp": "Lai ierakstītu balss ziņojumu, atļaujiet Pangea Chat izmantot mikrofonu ierīces iestatījumos. Pēc tam mēģiniet vēlreiz.",
     "recordingMicrophoneOffWeb": "Lai ierakstītu balss ziņojumu, atļaujiet mikrofonu šai vietnei pārlūkprogrammas iestatījumos. Pēc tam mēģiniet vēlreiz.",
     "recordingMicrophoneUnavailable": "Mikrofons nesāka darboties. Pārbaudiet, vai tas ir pievienots un vai to neizmanto cita lietotne, pēc tam mēģiniet vēlreiz.",
-    "recordingPaused": "Ierakstīšana apturēta"
+    "recordingPaused": "Ierakstīšana apturēta",
+    "activityCallSendChatRequest": "Sūtīt tērzēšanas pieprasījumu",
+    "activityCallChatRequestSent": "Tērzēšanas pieprasījums nosūtīts",
+    "activityCallAcceptChatRequest": "Pieņemt tērzēšanas pieprasījumu"
 }

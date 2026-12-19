@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-18 13:28:52.261981",
+    "@@last_modified": "2026-12-19 11:19:09.274864",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Torohevitra",
     "botCallHintTooltip": "Asehoy ny fehezanteny azonao lazaina manaraka",
     "botCallHintHeading": "Azonao lazaina hoe",
-    "activityCallCoursemates": "Mpiara-mianatra",
     "callTimeLeft": "{time} sisa",
     "botCallDailyCap": "Efa nampiasa ny antso bot 3 anao androany ianao. Andramo indray rahampitso, na miantsoa namana.",
     "botCallNotThisActivity": "Tsy azo lalaovina amin'ny bot ity hetsika ity.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Handraketana hafatra am-peo, avelao ny Pangea Chat hampiasa ny mikrôfona ao amin'ny fanovana ny fitaovanao. Dia andramo indray.",
     "recordingMicrophoneOffWeb": "Handraketana hafatra am-peo, avelao ny mikrôfona ho an'ity tranonkala ity ao amin'ny fanovana ny navigateur-nao. Dia andramo indray.",
     "recordingMicrophoneUnavailable": "Tsy nanomboka ny mikrôfona. Hamarino fa mifandray izy ary tsy misy fampiharana hafa mampiasa azy, dia andramo indray.",
-    "recordingPaused": "Najanona ny fandraisam-peo"
+    "recordingPaused": "Najanona ny fandraisam-peo",
+    "activityCallSendChatRequest": "Alefaso ny fangatahana hiresaka",
+    "activityCallChatRequestSent": "Voaray ny fangatahana hiresaka",
+    "activityCallAcceptChatRequest": "Ekeho ny fangatahana hiresaka"
 }

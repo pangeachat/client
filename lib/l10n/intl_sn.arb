@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-18 13:28:57.769372",
+    "@@last_modified": "2026-12-19 11:19:11.213909",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Zano",
     "botCallHintTooltip": "Ratidza mutsara waungataura unotevera",
     "botCallHintHeading": "Unogona kutaura",
-    "activityCallCoursemates": "Vadzidzi vekosi",
     "callTimeLeft": "{time} yasara",
     "botCallDailyCap": "Washandisa kufona kwese kwezuva ranhasi kwe3 bot. Edza zvakare mangwana, kana kufona shamwari.",
     "botCallNotThisActivity": "Chiitiko ichi hachigone kutambwa nebot.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Kuti urecode meseji yezwi, bvumira Pangea Chat kushandisa maikorofoni muzvirongwa zvechigadzirwa chako. Wobva waedza zvakare.",
     "recordingMicrophoneOffWeb": "Kuti urecode meseji yezwi, bvumira maikorofoni yesaiti ino muzvirongwa zvebhurausa rako. Wobva waedza zvakare.",
     "recordingMicrophoneUnavailable": "Maikorofoni haina kutanga. Tarisa kuti yakabatana uye kuti hapana imwe app iri kuishandisa, wobva waedza zvakare.",
-    "recordingPaused": "Kurekodha kwakamira"
+    "recordingPaused": "Kurekodha kwakamira",
+    "activityCallSendChatRequest": "Tumira chikumbiro chekutaura",
+    "activityCallChatRequestSent": "Chikumbiro chekutaura chatumirwa",
+    "activityCallAcceptChatRequest": "Gamuchira chikumbiro chekutaura"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-18 13:28:59.076880",
+    "@@last_modified": "2026-12-19 11:19:11.597287",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Маслиҳат",
     "botCallHintTooltip": "Ҷумлаеро нишон диҳед, ки шумо метавонед баъд гӯед",
     "botCallHintHeading": "Шумо метавонед гӯед",
-    "activityCallCoursemates": "Ҳамсабақон",
     "callTimeLeft": "{time} монд",
     "botCallDailyCap": "Шумо 3 занги ботии имрӯзаро истифода бурдед. Фардо боз кӯшиш кунед ё ба дӯст занг занед.",
     "botCallNotThisActivity": "Ин фаъолиятро бо бот бозӣ кардан мумкин нест.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Барои сабти паёми овозӣ, ба Pangea Chat иҷозат диҳед, ки микрофонро дар танзимоти дастгоҳи шумо истифода барад. Сипас дубора кӯшиш кунед.",
     "recordingMicrophoneOffWeb": "Барои сабти паёми овозӣ, ба микрофон барои ин сайт дар танзимоти браузери худ иҷозат диҳед. Сипас дубора кӯшиш кунед.",
     "recordingMicrophoneUnavailable": "Микрофон ба кор надаромад. Тафтиш кунед, ки он пайваст аст ва ягон барномаи дигар онро истифода намебарад, сипас дубора кӯшиш кунед.",
-    "recordingPaused": "Сабт муваққатан боздошта шуд"
+    "recordingPaused": "Сабт муваққатан боздошта шуд",
+    "activityCallSendChatRequest": "Дархости чатро фиристед",
+    "activityCallChatRequestSent": "Дархости чат фиристода шуд",
+    "activityCallAcceptChatRequest": "Қабули дархости чат"
 }

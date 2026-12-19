@@ -1226,7 +1226,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-18 13:29:00.722522",
+    "@@last_modified": "2026-12-19 11:19:12.256082",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10883,7 +10883,6 @@
     "botCallHint": "提示",
     "botCallHintTooltip": "顯示一句你接下來可以講嘅句子",
     "botCallHintHeading": "你可以講",
-    "activityCallCoursemates": "同學",
     "callTimeLeft": "剩餘 {time}",
     "botCallDailyCap": "你今日已經用晒 3 次機械人通話。聽日再試，或者打俾朋友。",
     "botCallNotThisActivity": "呢個活動唔可以同機械人一齊玩。",
@@ -10985,5 +10984,8 @@
     "recordingMicrophoneOffApp": "要錄製語音訊息，請在您的裝置設定中允許Pangea Chat使用麥克風。然後再試一次。",
     "recordingMicrophoneOffWeb": "要錄製語音訊息，請在瀏覽器設定中允許此網站使用麥克風。然後再試一次。",
     "recordingMicrophoneUnavailable": "麥克風未啟動。請檢查它是否已連接以及沒有其他應用程式正在使用它，然後再試一次。",
-    "recordingPaused": "錄音已暫停"
+    "recordingPaused": "錄音已暫停",
+    "activityCallSendChatRequest": "傳送聊天請求",
+    "activityCallChatRequestSent": "已傳送聊天請求",
+    "activityCallAcceptChatRequest": "接受聊天請求"
 }

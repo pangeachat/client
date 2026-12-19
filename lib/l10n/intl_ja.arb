@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-18 13:28:49.883115",
+    "@@last_modified": "2026-12-19 11:19:08.304299",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10695,7 +10695,6 @@
     "botCallHint": "ヒント",
     "botCallHintTooltip": "次に言える文を表示します",
     "botCallHintHeading": "こう言えます",
-    "activityCallCoursemates": "クラスメート",
     "callTimeLeft": "残り{time}",
     "botCallDailyCap": "今日のボット通話3回分を使い切りました。明日もう一度試すか、友達に電話してください。",
     "botCallNotThisActivity": "このアクティビティはボットではプレイできません。",
@@ -10797,5 +10796,8 @@
     "recordingMicrophoneOffApp": "ボイスメッセージを録音するには、デバイスの設定でPangea Chatにマイクの使用を許可してください。その後、もう一度お試しください。",
     "recordingMicrophoneOffWeb": "ボイスメッセージを録音するには、ブラウザの設定でこのサイトのマイクを許可してください。その後、もう一度お試しください。",
     "recordingMicrophoneUnavailable": "マイクが起動しませんでした。接続されていること、および他のアプリが使用していないことを確認してから、もう一度お試しください。",
-    "recordingPaused": "録音一時停止"
+    "recordingPaused": "録音一時停止",
+    "activityCallSendChatRequest": "チャットリクエストを送信",
+    "activityCallChatRequestSent": "チャットリクエストを送信しました",
+    "activityCallAcceptChatRequest": "チャットリクエストを承認"
 }

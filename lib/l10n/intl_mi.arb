@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-18 13:28:52.586406",
+    "@@last_modified": "2026-12-19 11:19:09.114136",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Tohu",
     "botCallHintTooltip": "Whakaatu i tētahi rerenga kōrero ka taea e koe te kī i muri mai",
     "botCallHintHeading": "Ka taea e koe te kī",
-    "activityCallCoursemates": "Ngā hoa akoranga",
     "callTimeLeft": "{time} e toe ana",
     "botCallDailyCap": "Kua pau i a koe ngā waea bot e 3 o tēnei rā. Whakamātauria anō āpōpō, waea atu rānei ki tētahi hoa.",
     "botCallNotThisActivity": "Kāore e taea te tākaro i tēnei mahi me te bot.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Kia hopukina he karere reo, tukua a Pangea Chat kia whakamahi i te hopuoro i ngā tautuhinga o tō pūrere. Kātahi ka ngana anō.",
     "recordingMicrophoneOffWeb": "Kia hopukina he karere reo, tukua te hopuoro mō tēnei pae i ngā tautuhinga o tō pūtirotiro. Kātahi ka ngana anō.",
     "recordingMicrophoneUnavailable": "Kāore i tīmata te hopuoro. Tirohia kei te hono, ā, kāore he atu taupānga e whakamahi ana, kātahi ka ngana anō.",
-    "recordingPaused": "Kua okioki te hopukanga"
+    "recordingPaused": "Kua okioki te hopukanga",
+    "activityCallSendChatRequest": "Tukua te tono kōrerorero",
+    "activityCallChatRequestSent": "Kua tukuna te tono kōrerorero",
+    "activityCallAcceptChatRequest": "Whakaae ki te tono kōrerorero"
 }

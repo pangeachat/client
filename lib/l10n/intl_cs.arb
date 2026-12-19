@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-18 13:28:45.440559",
+    "@@last_modified": "2026-12-19 11:19:06.435851",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10420,7 +10420,6 @@
     "botCallHint": "Nápověda",
     "botCallHintTooltip": "Zobrazit větu, kterou byste mohli říct dál",
     "botCallHintHeading": "Mohli byste říct",
-    "activityCallCoursemates": "Spolužáci",
     "callTimeLeft": "Zbývá {time}",
     "botCallDailyCap": "Dnes jste vyčerpali 3 hovory s botem. Zkuste to znovu zítra, nebo zavolejte kamarádovi.",
     "botCallNotThisActivity": "Tuto aktivitu nelze hrát s botem.",
@@ -10522,5 +10521,8 @@
     "recordingMicrophoneOffApp": "Chcete-li nahrát hlasovou zprávu, povolte aplikaci Pangea Chat používat mikrofon v nastavení vašeho zařízení. Poté to zkuste znovu.",
     "recordingMicrophoneOffWeb": "Chcete-li nahrát hlasovou zprávu, povolte mikrofon pro tento web v nastavení vašeho prohlížeče. Poté to zkuste znovu.",
     "recordingMicrophoneUnavailable": "Mikrofon se nespustil. Zkontrolujte, zda je připojen a zda jej nepoužívá žádná jiná aplikace, a poté to zkuste znovu.",
-    "recordingPaused": "Nahrávání pozastaveno"
+    "recordingPaused": "Nahrávání pozastaveno",
+    "activityCallSendChatRequest": "Odeslat žádost o chat",
+    "activityCallChatRequestSent": "Žádost o chat odeslána",
+    "activityCallAcceptChatRequest": "Přijmout žádost o chat"
 }

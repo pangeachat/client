@@ -3052,7 +3052,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-18 13:28:49.534068",
+    "@@last_modified": "2026-12-19 11:19:08.036645",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10558,7 +10558,6 @@
     "botCallHint": "Leid",
     "botCallHintTooltip": "Taispeáin abairt a d'fhéadfá a rá ina dhiaidh sin",
     "botCallHintHeading": "D'fhéadfá a rá",
-    "activityCallCoursemates": "Comhchúrsaigh",
     "callTimeLeft": "{time} fágtha",
     "botCallDailyCap": "Tá 3 ghlao róbait an lae inniu úsáidte agat. Bain triail as arís amárach, nó glaoigh ar chara.",
     "botCallNotThisActivity": "Ní féidir an ghníomhaíocht seo a imirt leis an róbat.",
@@ -10660,5 +10659,8 @@
     "recordingMicrophoneOffApp": "Chun teachtaireacht ghutha a thaifeadadh, ceadaigh do Pangea Chat an micreafón a úsáid i socruithe do ghléis. Ansin bain triail eile as.",
     "recordingMicrophoneOffWeb": "Chun teachtaireacht ghutha a thaifeadadh, ceadaigh an micreafón don suíomh seo i socruithe do bhrabhsálaí. Ansin bain triail eile as.",
     "recordingMicrophoneUnavailable": "Níor thosaigh an micreafón. Seiceáil go bhfuil sé ceangailte agus nach bhfuil aon aip eile á úsáid, ansin bain triail eile as.",
-    "recordingPaused": "Tá an taifeadadh curtha ar sos"
+    "recordingPaused": "Tá an taifeadadh curtha ar sos",
+    "activityCallSendChatRequest": "Seol iarratas comhrá",
+    "activityCallChatRequestSent": "Iarratas comhrá seolta",
+    "activityCallAcceptChatRequest": "Glac le hiarraidh comhrá"
 }

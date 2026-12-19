@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-18 13:29:00.006189",
+    "@@last_modified": "2026-12-19 11:19:11.877326",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -9936,7 +9936,6 @@
     "botCallHint": "Maslahat",
     "botCallHintTooltip": "Keyin aytishingiz mumkin boʻlgan jumlani koʻrsatish",
     "botCallHintHeading": "Siz aytishingiz mumkin",
-    "activityCallCoursemates": "Kursdoshlar",
     "callTimeLeft": "{time} qoldi",
     "botCallDailyCap": "Bugungi 3 ta bot qoʻngʻirogʻidan foydalandingiz. Ertaga yana urinib koʻring yoki doʻstingizga qoʻngʻiroq qiling.",
     "botCallNotThisActivity": "Bu faoliyatni bot bilan oʻynab boʻlmaydi.",
@@ -10038,5 +10037,8 @@
     "recordingMicrophoneOffApp": "Ovozli xabar yozish uchun Pangea Chat ilovasiga qurilmangiz sozlamalarida mikrofonni ishlatishga ruxsat bering. Keyin qayta urinib ko‘ring.",
     "recordingMicrophoneOffWeb": "Ovozli xabar yozish uchun brauzeringiz sozlamalarida ushbu sayt uchun mikrofonga ruxsat bering. Keyin qayta urinib ko‘ring.",
     "recordingMicrophoneUnavailable": "Mikrofon ishga tushmadi. Uning ulanganligini va boshqa ilova uni ishlatmayotganligini tekshiring, keyin qayta urinib ko‘ring.",
-    "recordingPaused": "Yozish toʻxtatildi"
+    "recordingPaused": "Yozish toʻxtatildi",
+    "activityCallSendChatRequest": "Chat soʻrovini yuborish",
+    "activityCallChatRequestSent": "Chat soʻrovi yuborildi",
+    "activityCallAcceptChatRequest": "Chat soʻrovini qabul qilish"
 }

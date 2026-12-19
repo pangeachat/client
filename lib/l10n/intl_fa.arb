@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-18 13:28:46.604486",
+    "@@last_modified": "2026-12-19 11:19:07.045047",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10020,7 +10020,6 @@
     "botCallHint": "راهنمایی",
     "botCallHintTooltip": "جمله‌ای را که می‌توانید در ادامه بگویید، نشان دهید",
     "botCallHintHeading": "می‌توانید بگویید",
-    "activityCallCoursemates": "هم‌دوره‌ای‌ها",
     "callTimeLeft": "{time} باقی مانده",
     "botCallDailyCap": "شما امروز از ۳ تماس ربات خود استفاده کرده‌اید. فردا دوباره امتحان کنید یا با یک دوست تماس بگیرید.",
     "botCallNotThisActivity": "این فعالیت را نمی‌توان با ربات انجام داد.",
@@ -10122,5 +10121,8 @@
     "recordingMicrophoneOffApp": "برای ضبط پیام صوتی، به Pangea Chat اجازه دهید از میکروفون در تنظیمات دستگاه شما استفاده کند. سپس دوباره امتحان کنید.",
     "recordingMicrophoneOffWeb": "برای ضبط پیام صوتی، به این سایت اجازه دهید از میکروفون در تنظیمات مرورگر شما استفاده کند. سپس دوباره امتحان کنید.",
     "recordingMicrophoneUnavailable": "میکروفون شروع به کار نکرد. بررسی کنید که متصل است و هیچ برنامه دیگری از آن استفاده نمی‌کند، سپس دوباره امتحان کنید.",
-    "recordingPaused": "ضبط متوقف شد"
+    "recordingPaused": "ضبط متوقف شد",
+    "activityCallSendChatRequest": "ارسال درخواست چت",
+    "activityCallChatRequestSent": "درخواست چت ارسال شد",
+    "activityCallAcceptChatRequest": "پذیرفتن درخواست چت"
 }

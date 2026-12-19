@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-18 13:28:44.576355",
+    "@@last_modified": "2026-12-19 11:19:06.300926",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10059,7 +10059,6 @@
     "botCallHint": "Pista",
     "botCallHintTooltip": "Mostra una frase que podries dir a continuació",
     "botCallHintHeading": "Podries dir",
-    "activityCallCoursemates": "Companys de curs",
     "callTimeLeft": "{time} restants",
     "botCallDailyCap": "Has utilitzat les 3 trucades de bot d'avui. Torna-ho a provar demà, o truca a un amic.",
     "botCallNotThisActivity": "Aquesta activitat no es pot jugar amb el bot.",
@@ -10161,5 +10160,8 @@
     "recordingMicrophoneOffApp": "Per gravar un missatge de veu, permet que Pangea Chat utilitzi el micròfon a la configuració del teu dispositiu. Després torna-ho a provar.",
     "recordingMicrophoneOffWeb": "Per gravar un missatge de veu, permet el micròfon per a aquest lloc a la configuració del teu navegador. Després torna-ho a provar.",
     "recordingMicrophoneUnavailable": "El micròfon no s'ha iniciat. Comprova que estigui connectat i que cap altra aplicació l'estigui utilitzant, després torna-ho a provar.",
-    "recordingPaused": "Enregistrament en pausa"
+    "recordingPaused": "Enregistrament en pausa",
+    "activityCallSendChatRequest": "Enviar sol·licitud de xat",
+    "activityCallChatRequestSent": "Sol·licitud de xat enviada",
+    "activityCallAcceptChatRequest": "Acceptar sol·licitud de xat"
 }

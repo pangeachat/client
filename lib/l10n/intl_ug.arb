@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-18 13:28:59.767823",
+    "@@last_modified": "2026-12-19 11:19:11.942472",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "يوللانما",
     "botCallHintTooltip": "كېيىنكى قېتىم دېيەلەيدىغان جۈملىنى كۆرسىتىڭ",
     "botCallHintHeading": "سىز دېيەلەيسىز",
-    "activityCallCoursemates": "كۇرسداشلار",
     "callTimeLeft": "{time} قالدى",
     "botCallDailyCap": "بۈگۈنكى 3 قېتىملىق بوت تېلېفونىڭىزنى ئىشلىتىپ بولدىڭىز. ئەتە قايتا سىناڭ ياكى دوستىڭىزغا تېلېفون قىلىڭ.",
     "botCallNotThisActivity": "بۇ پائالىيەتنى بوت بىلەن ئوينىغىلى بولمايدۇ.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "ئاۋازلىق ئۇچۇر خاتىرىلەش ئۈچۈن، Pangea Chat نىڭ ئۈسكۈنىڭىزنىڭ تەڭشەكلىرىدە مىكروفوننى ئىشلىتىشىگە رۇخسەت قىلىڭ. ئاندىن قايتا سىناڭ.",
     "recordingMicrophoneOffWeb": "ئاۋازلىق ئۇچۇر خاتىرىلەش ئۈچۈن، توركۆرگۈڭىزنىڭ تەڭشەكلىرىدە بۇ تور بېكەت ئۈچۈن مىكروفونغا رۇخسەت قىلىڭ. ئاندىن قايتا سىناڭ.",
     "recordingMicrophoneUnavailable": "مىكروفون قوزغالمىدى. ئۇنىڭ ئۇلانغانلىقىنى ۋە باشقا ئەپنىڭ ئىشلەتمەيدىغانلىقىنى تەكشۈرۈپ، ئاندىن قايتا سىناڭ.",
-    "recordingPaused": "ئۈنئالغۇ توختىتىلدى"
+    "recordingPaused": "ئۈنئالغۇ توختىتىلدى",
+    "activityCallSendChatRequest": "پارىڭ ئەۋەتىش تەلىپى ئەۋەتىش",
+    "activityCallChatRequestSent": "پارىڭ ئەۋەتىش تەلىپى ئەۋەتىلدى",
+    "activityCallAcceptChatRequest": "پارىڭلىشىش تەلىپىنى قوبۇل قىلىش"
 }

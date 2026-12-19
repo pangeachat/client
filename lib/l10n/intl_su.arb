@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-18 13:28:58.143851",
+    "@@last_modified": "2026-12-19 11:19:11.372045",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Pitunjuk",
     "botCallHintTooltip": "Témbongkeun kalimat anu anjeun tiasa ucapkeun salajengna",
     "botCallHintHeading": "Anjeun tiasa nyarios",
-    "activityCallCoursemates": "Babaturan kursus",
     "callTimeLeft": "Sésa {time}",
     "botCallDailyCap": "Anjeun parantos nganggo 3 telepon bot dinten ieu. Cobi deui énjing, atanapi telepon babaturan.",
     "botCallNotThisActivity": "Kagiatan ieu teu tiasa dipaénkeun sareng bot.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Pikeun ngarékam pesen sora, idinan Pangea Chat ngagunakeun mikropon dina setélan alat anjeun. Tuluy coba deui.",
     "recordingMicrophoneOffWeb": "Pikeun ngarékam pesen sora, idinan mikropon pikeun situs ieu dina setélan panyungsi anjeun. Tuluy coba deui.",
     "recordingMicrophoneUnavailable": "Mikropon teu hurung. Pariksa yén éta geus nyambung sarta teu aya aplikasi séjén nu ngagunakeunana, tuluy coba deui.",
-    "recordingPaused": "Ngarekam direureuhkeun"
+    "recordingPaused": "Ngarekam direureuhkeun",
+    "activityCallSendChatRequest": "Kirim paménta obrolan",
+    "activityCallChatRequestSent": "Paménta obrolan geus dikirim",
+    "activityCallAcceptChatRequest": "Tampa paménta obrolan"
 }

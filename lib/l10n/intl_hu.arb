@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-18 13:28:49.039588",
+    "@@last_modified": "2026-12-19 11:19:07.953937",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10035,7 +10035,6 @@
     "botCallHint": "Tipp",
     "botCallHintTooltip": "Mutass egy mondatot, amit mondhatnál legközelebb",
     "botCallHintHeading": "Mondhatnád",
-    "activityCallCoursemates": "Kurzustársak",
     "callTimeLeft": "{time} maradt",
     "botCallDailyCap": "Felhasználtad a mai 3 bot hívásodat. Próbáld meg holnap újra, vagy hívj egy barátot.",
     "botCallNotThisActivity": "Ez a tevékenység nem játszható a bottal.",
@@ -10137,5 +10136,8 @@
     "recordingMicrophoneOffApp": "Hangüzenet rögzítéséhez engedélyezze a Pangea Chat számára a mikrofon használatát az eszköz beállításaiban. Ezután próbálja újra.",
     "recordingMicrophoneOffWeb": "Hangüzenet rögzítéséhez engedélyezze a mikrofont ehhez az oldalhoz a böngésző beállításaiban. Ezután próbálja újra.",
     "recordingMicrophoneUnavailable": "A mikrofon nem indult el. Ellenőrizze, hogy csatlakoztatva van-e, és hogy más alkalmazás nem használja-e, majd próbálja újra.",
-    "recordingPaused": "Felvétel szünetel"
+    "recordingPaused": "Felvétel szünetel",
+    "activityCallSendChatRequest": "Csevegési kérelem küldése",
+    "activityCallChatRequestSent": "Csevegési kérelem elküldve",
+    "activityCallAcceptChatRequest": "Csevegési kérelem elfogadása"
 }

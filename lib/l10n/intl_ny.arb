@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-18 13:28:55.016826",
+    "@@last_modified": "2026-12-19 11:19:10.022273",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Chidule",
     "botCallHintTooltip": "Onetsani chiganizo chomwe mungathe kunena kenako",
     "botCallHintHeading": "Mungathe kunena",
-    "activityCallCoursemates": "Ophunzira anzanu",
     "callTimeLeft": "{time} yatsala",
     "botCallDailyCap": "Mwagwiritsa ntchito kuyimba kwa bot 3 kwa lero. Yesaninso mawa, kapena imbani bwenzi.",
     "botCallNotThisActivity": "Ntchito iyi siyingathe kuseweredwa ndi bot.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Kuti mujambule uthenga wamawu, lolani Pangea Chat kugwiritsa ntchito maikolofoni pazokonda za chipangizo chanu. Kenako yesaninso.",
     "recordingMicrophoneOffWeb": "Kuti mujambule uthenga wamawu, lolani maikolofoni patsamba lino pazokonda za msakatuli wanu. Kenako yesaninso.",
     "recordingMicrophoneUnavailable": "Maikolofoni sinayambe. Onetsetsani kuti yalumikizidwa komanso kuti palibe pulogalamu ina yomwe ikugwiritsa ntchito, kenako yesaninso.",
-    "recordingPaused": "Kujambula kwayimitsidwa"
+    "recordingPaused": "Kujambula kwayimitsidwa",
+    "activityCallSendChatRequest": "Tumiza pempho locheza",
+    "activityCallChatRequestSent": "Pempho locheza latumizidwa",
+    "activityCallAcceptChatRequest": "Landira pempho la macheza"
 }

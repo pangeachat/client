@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-18 13:28:52.714838",
+    "@@last_modified": "2026-12-19 11:19:09.504756",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Зөвлөмж",
     "botCallHintTooltip": "Дараа нь хэлж болох өгүүлбэрийг харуулах",
     "botCallHintHeading": "Та хэлж болно",
-    "activityCallCoursemates": "Ангийнхан",
     "callTimeLeft": "{time} үлдлээ",
     "botCallDailyCap": "Та өнөөдрийн 3 бот дуудлагыг ашигласан. Маргааш дахин оролдоорой, эсвэл найз руу залгаарай.",
     "botCallNotThisActivity": "Энэ үйл ажиллагааг боттой хамт тоглох боломжгүй.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Дуут мессеж бичихийн тулд Pangea Chat-д төхөөрөмжийнхөө тохиргооноос микрофон ашиглахыг зөвшөөрнө үү. Дараа нь дахин оролдоно уу.",
     "recordingMicrophoneOffWeb": "Дуут мессеж бичихийн тулд хөтчийнхөө тохиргооноос энэ сайтад микрофон ашиглахыг зөвшөөрнө үү. Дараа нь дахин оролдоно уу.",
     "recordingMicrophoneUnavailable": "Микрофон ажиллаж эхлээгүй. Холбогдсон эсэх, өөр апп ашиглаагүй эсэхийг шалгаад дахин оролдоно уу.",
-    "recordingPaused": "Бичлэг түр зогсоосон"
+    "recordingPaused": "Бичлэг түр зогсоосон",
+    "activityCallSendChatRequest": "Чат хүсэлт илгээх",
+    "activityCallChatRequestSent": "Чат хүсэлт илгээгдсэн",
+    "activityCallAcceptChatRequest": "Чатын хүсэлтийг зөвшөөрөх"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-18 13:28:59.221681",
+    "@@last_modified": "2026-12-19 11:19:11.766697",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10230,7 +10230,6 @@
     "botCallHint": "İpucu",
     "botCallHintTooltip": "Söyleyebileceğin bir sonraki cümleyi göster",
     "botCallHintHeading": "Şunu söyleyebilirsin",
-    "activityCallCoursemates": "Sınıf arkadaşları",
     "callTimeLeft": "{time} kaldı",
     "botCallDailyCap": "Bugünkü 3 bot aramanızı kullandınız. Yarın tekrar deneyin veya bir arkadaşınızı arayın.",
     "botCallNotThisActivity": "Bu etkinlik bot ile oynanamaz.",
@@ -10332,5 +10331,8 @@
     "recordingMicrophoneOffApp": "Sesli mesaj kaydetmek için Pangea Chat'in cihazınızın ayarlarında mikrofonu kullanmasına izin verin. Ardından tekrar deneyin.",
     "recordingMicrophoneOffWeb": "Sesli mesaj kaydetmek için tarayıcınızın ayarlarında bu site için mikrofona izin verin. Ardından tekrar deneyin.",
     "recordingMicrophoneUnavailable": "Mikrofon başlamadı. Bağlı olduğundan ve başka hiçbir uygulamanın kullanmadığından emin olun, ardından tekrar deneyin.",
-    "recordingPaused": "Kayıt duraklatıldı"
+    "recordingPaused": "Kayıt duraklatıldı",
+    "activityCallSendChatRequest": "Sohbet isteği gönder",
+    "activityCallChatRequestSent": "Sohbet isteği gönderildi",
+    "activityCallAcceptChatRequest": "Sohbet isteğini kabul et"
 }

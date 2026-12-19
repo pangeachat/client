@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-18 13:28:44.640660",
+    "@@last_modified": "2026-12-19 11:19:05.669496",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10235,7 +10235,6 @@
     "botCallHint": "تلميح",
     "botCallHintTooltip": "اعرض جملة يمكنك قولها بعد ذلك",
     "botCallHintHeading": "يمكنك أن تقول",
-    "activityCallCoursemates": "زملاء الدورة",
     "callTimeLeft": "{time} متبقية",
     "botCallDailyCap": "لقد استخدمت مكالمات الروبوت الثلاثة اليومية. حاول مرة أخرى غدًا، أو اتصل بصديق.",
     "botCallNotThisActivity": "لا يمكن لعب هذا النشاط مع الروبوت.",
@@ -10337,5 +10336,8 @@
     "recordingMicrophoneOffApp": "لتسجيل رسالة صوتية، اسمح لتطبيق Pangea Chat باستخدام الميكروفون في إعدادات جهازك. ثم حاول مرة أخرى.",
     "recordingMicrophoneOffWeb": "لتسجيل رسالة صوتية، اسمح للميكروفون لهذا الموقع في إعدادات متصفحك. ثم حاول مرة أخرى.",
     "recordingMicrophoneUnavailable": "لم يبدأ الميكروفون. تحقق من توصيله وعدم استخدام أي تطبيق آخر له، ثم حاول مرة أخرى.",
-    "recordingPaused": "تم إيقاف التسجيل مؤقتًا"
+    "recordingPaused": "تم إيقاف التسجيل مؤقتًا",
+    "activityCallSendChatRequest": "إرسال طلب محادثة",
+    "activityCallChatRequestSent": "تم إرسال طلب المحادثة",
+    "activityCallAcceptChatRequest": "قبول طلب الدردشة"
 }

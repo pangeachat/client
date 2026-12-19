@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-18 13:28:54.506071",
+    "@@last_modified": "2026-12-19 11:19:10.010780",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -9989,7 +9989,6 @@
     "botCallHint": "Hint",
     "botCallHintTooltip": "Vis en setning du kan si videre",
     "botCallHintHeading": "Du kan si",
-    "activityCallCoursemates": "Kurskamerater",
     "callTimeLeft": "{time} igjen",
     "botCallDailyCap": "Du har brukt dagens 3 botsamtaler. Prøv igjen i morgen, eller ring en venn.",
     "botCallNotThisActivity": "Denne aktiviteten kan ikke spilles med boten.",
@@ -10091,5 +10090,8 @@
     "recordingMicrophoneOffApp": "For å spille inn en talemelding, tillat Pangea Chat å bruke mikrofonen i enhetens innstillinger. Prøv deretter igjen.",
     "recordingMicrophoneOffWeb": "For å spille inn en talemelding, tillat mikrofonen for dette nettstedet i nettleserens innstillinger. Prøv deretter igjen.",
     "recordingMicrophoneUnavailable": "Mikrofonen startet ikke. Sjekk at den er tilkoblet og at ingen annen app bruker den, og prøv deretter igjen.",
-    "recordingPaused": "Opptaket er satt på pause"
+    "recordingPaused": "Opptaket er satt på pause",
+    "activityCallSendChatRequest": "Send chatforespørsel",
+    "activityCallChatRequestSent": "Chatforespørsel sendt",
+    "activityCallAcceptChatRequest": "Godta chatforespørsel"
 }

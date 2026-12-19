@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-18 13:29:00.556988",
+    "@@last_modified": "2026-12-19 11:19:12.272504",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Akiyesi",
     "botCallHintTooltip": "Fi gbolohun kan han ti o le sọ nigbamii",
     "botCallHintHeading": "O le sọ",
-    "activityCallCoursemates": "Awọn ọmọ ile-iwe",
     "callTimeLeft": "{time} ti o ku",
     "botCallDailyCap": "O ti lo awọn ipe bot mẹta ti oni. Gbiyanju lẹẹkansi ni ọla, tabi pe ọrẹ kan.",
     "botCallNotThisActivity": "Iṣẹ yii ko le ṣere pẹlu bot.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Láti gba ifiranṣẹ́ ohùn sílẹ̀, fàyè gba Pangea Chat láti lo gbohungbohun nínú àwọn ètò ẹ̀rọ rẹ. Lẹ́yìn náà tún gbìyànjú.",
     "recordingMicrophoneOffWeb": "Láti gba ifiranṣẹ́ ohùn sílẹ̀, fàyè gba gbohungbohun fún ojúlé yìí nínú àwọn ètò aṣàwákiri rẹ. Lẹ́yìn náà tún gbìyànjú.",
     "recordingMicrophoneUnavailable": "Gbohungbohun kò bẹ̀rẹ̀. Ṣàyẹ̀wò pé ó ti sopọ̀ àti pé kò sí ohun èlò mìíràn tí ó ń lò ó, lẹ́yìn náà tún gbìyànjú.",
-    "recordingPaused": "Ìgbàsílẹ̀ ti dádúró"
+    "recordingPaused": "Ìgbàsílẹ̀ ti dádúró",
+    "activityCallSendChatRequest": "Fi ìbéèrè ìjíròrò ránṣẹ́",
+    "activityCallChatRequestSent": "A ti fi ìbéèrè ìjíròrò ránṣẹ́",
+    "activityCallAcceptChatRequest": "Gba ìbéèrè ìjùmọ̀sọ̀rọ̀"
 }

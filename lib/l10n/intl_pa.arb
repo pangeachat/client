@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-18 13:28:55.424038",
+    "@@last_modified": "2026-12-19 11:19:10.547047",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2562,7 +2562,6 @@
     "botCallHint": "ਸੰਕੇਤ",
     "botCallHintTooltip": "ਇੱਕ ਵਾਕ ਦਿਖਾਓ ਜੋ ਤੁਸੀਂ ਅੱਗੇ ਕਹਿ ਸਕਦੇ ਹੋ",
     "botCallHintHeading": "ਤੁਸੀਂ ਕਹਿ ਸਕਦੇ ਹੋ",
-    "activityCallCoursemates": "ਕੋਰਸਮੇਟਸ",
     "callTimeLeft": "{time} ਬਾਕੀ",
     "botCallDailyCap": "ਤੁਸੀਂ ਅੱਜ ਦੀਆਂ 3 ਬੋਟ ਕਾਲਾਂ ਦੀ ਵਰਤੋਂ ਕਰ ਲਈ ਹੈ। ਕੱਲ੍ਹ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ, ਜਾਂ ਕਿਸੇ ਦੋਸਤ ਨੂੰ ਕਾਲ ਕਰੋ।",
     "botCallNotThisActivity": "ਇਹ ਗਤੀਵਿਧੀ ਬੋਟ ਨਾਲ ਨਹੀਂ ਖੇਡੀ ਜਾ ਸਕਦੀ।",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "ਵੌਇਸ ਸੁਨੇਹਾ ਰਿਕਾਰਡ ਕਰਨ ਲਈ, Pangea Chat ਨੂੰ ਆਪਣੀ ਡਿਵਾਈਸ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਮਾਈਕ੍ਰੋਫੋਨ ਦੀ ਵਰਤੋਂ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ। ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "recordingMicrophoneOffWeb": "ਵੌਇਸ ਸੁਨੇਹਾ ਰਿਕਾਰਡ ਕਰਨ ਲਈ, ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਸ ਸਾਈਟ ਲਈ ਮਾਈਕ੍ਰੋਫੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ। ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "recordingMicrophoneUnavailable": "ਮਾਈਕ੍ਰੋਫੋਨ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਇਆ। ਜਾਂਚ ਕਰੋ ਕਿ ਇਹ ਕਨੈਕਟ ਹੈ ਅਤੇ ਕੋਈ ਹੋਰ ਐਪ ਇਸਦੀ ਵਰਤੋਂ ਨਹੀਂ ਕਰ ਰਿਹਾ ਹੈ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-    "recordingPaused": "ਰਿਕਾਰਡਿੰਗ ਰੋਕੀ ਗਈ"
+    "recordingPaused": "ਰਿਕਾਰਡਿੰਗ ਰੋਕੀ ਗਈ",
+    "activityCallSendChatRequest": "ਚੈਟ ਬੇਨਤੀ ਭੇਜੋ",
+    "activityCallChatRequestSent": "ਚੈਟ ਬੇਨਤੀ ਭੇਜੀ ਗਈ",
+    "activityCallAcceptChatRequest": "ਚੈਟ ਬੇਨਤੀ ਸਵੀਕਾਰ ਕਰੋ"
 }

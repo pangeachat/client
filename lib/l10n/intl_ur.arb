@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-18 13:28:59.901792",
+    "@@last_modified": "2026-12-19 11:19:11.949510",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2562,7 +2562,6 @@
     "botCallHint": "اشارہ",
     "botCallHintTooltip": "ایک جملہ دکھائیں جو آپ آگے کہہ سکتے ہیں",
     "botCallHintHeading": "آپ کہہ سکتے ہیں",
-    "activityCallCoursemates": "کورس کے ساتھی",
     "callTimeLeft": "{time} باقی",
     "botCallDailyCap": "آپ نے آج کی 3 بوٹ کالز استعمال کر لی ہیں۔ کل دوبارہ کوشش کریں، یا کسی دوست کو کال کریں۔",
     "botCallNotThisActivity": "یہ سرگرمی بوٹ کے ساتھ نہیں کھیلی جا سکتی۔",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "صوتی پیغام ریکارڈ کرنے کے لیے، Pangea Chat کو اپنے آلے کی سیٹنگز میں مائیکروفون استعمال کرنے کی اجازت دیں۔ پھر دوبارہ کوشش کریں۔",
     "recordingMicrophoneOffWeb": "صوتی پیغام ریکارڈ کرنے کے لیے، اپنے براؤزر کی سیٹنگز میں اس سائٹ کے لیے مائیکروفون کی اجازت دیں۔ پھر دوبارہ کوشش کریں۔",
     "recordingMicrophoneUnavailable": "مائیکروفون شروع نہیں ہوا۔ چیک کریں کہ یہ منسلک ہے اور کوئی اور ایپ اسے استعمال نہیں کر رہی ہے، پھر دوبارہ کوشش کریں۔",
-    "recordingPaused": "ریکارڈنگ موقوف ہو گئی"
+    "recordingPaused": "ریکارڈنگ موقوف ہو گئی",
+    "activityCallSendChatRequest": "چیٹ کی درخواست بھیجیں",
+    "activityCallChatRequestSent": "چیٹ کی درخواست بھیج دی گئی",
+    "activityCallAcceptChatRequest": "چیٹ کی درخواست قبول کریں"
 }

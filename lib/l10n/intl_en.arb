@@ -6913,10 +6913,6 @@
     "@botCallHintHeading": {
         "description": "Heading above the hint sentence shown in a call with Pangea Bot; the sentence is in the language the learner practises."
     },
-    "activityCallCoursemates": "Coursemates",
-    "@activityCallCoursemates": {
-        "description": "Section heading in \"Call a friend\" for members of the activity's course you have no direct chat with yet."
-    },
     "callTimeLeft": "{time} left",
     "@callTimeLeft": {
         "description": "Time left in a call that has a time limit, shown in its last minute.",
@@ -6953,6 +6949,18 @@
     "activityCallNotReachable": "They cannot be called yet. Try again once they open the app.",
     "@activityCallNotReachable": {
         "description": "Shown when the other learner has not joined the direct chat a call needs."
+    },
+    "activityCallSendChatRequest": "Send chat request",
+    "@activityCallSendChatRequest": {
+        "description": "Button in an activity played by call when the two learners have no direct chat both have joined; sends the other learner a chat request, after which they can call."
+    },
+    "activityCallAcceptChatRequest": "Accept chat request",
+    "@activityCallAcceptChatRequest": {
+        "description": "Button in an activity played by call when the other learner already sent this learner a chat request; accepts it, after which they can call."
+    },
+    "activityCallChatRequestSent": "Chat request sent",
+    "@activityCallChatRequestSent": {
+        "description": "Disabled button in an activity played by call while the other learner has not yet accepted the chat request; the call button appears once they do."
     },
     "activityCallNoFriends": "No contacts to call yet. Start a conversation with someone first.",
     "@activityCallNoFriends": {

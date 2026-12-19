@@ -2926,7 +2926,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-18 13:29:08.095735",
+    "@@last_modified": "2026-12-19 11:19:09.343278",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10707,7 +10707,6 @@
     "botCallHint": "Užuomina",
     "botCallHintTooltip": "Parodyti sakinį, kurį galėtumėte pasakyti toliau",
     "botCallHintHeading": "Galėtumėte pasakyti",
-    "activityCallCoursemates": "Kurso draugai",
     "callTimeLeft": "Liko {time}",
     "botCallDailyCap": "Išnaudojote šiandienos 3 botų skambučius. Bandykite dar kartą rytoj arba paskambinkite draugui.",
     "botCallNotThisActivity": "Šios veiklos negalima žaisti su botu.",
@@ -10809,5 +10808,8 @@
     "recordingMicrophoneOffApp": "Norėdami įrašyti balso pranešimą, leiskite „Pangea Chat“ naudoti mikrofoną savo įrenginio nustatymuose. Tada bandykite dar kartą.",
     "recordingMicrophoneOffWeb": "Norėdami įrašyti balso pranešimą, leiskite mikrofoną šiai svetainei savo naršyklės nustatymuose. Tada bandykite dar kartą.",
     "recordingMicrophoneUnavailable": "Mikrofonas neįsijungė. Patikrinkite, ar jis prijungtas ir ar jokia kita programa jo nenaudoja, tada bandykite dar kartą.",
-    "recordingPaused": "Įrašymas pristabdytas"
+    "recordingPaused": "Įrašymas pristabdytas",
+    "activityCallSendChatRequest": "Siųsti pokalbio užklausą",
+    "activityCallChatRequestSent": "Pokalbio užklausa išsiųsta",
+    "activityCallAcceptChatRequest": "Priimti pokalbio užklausą"
 }

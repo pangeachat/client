@@ -1325,7 +1325,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-18 13:28:49.060152",
+    "@@last_modified": "2026-12-19 11:19:07.894863",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10862,7 +10862,6 @@
     "botCallHint": "Indicio",
     "botCallHintTooltip": "Monstra un phrase que tu poterea dicer postea",
     "botCallHintHeading": "Tu poterea dicer",
-    "activityCallCoursemates": "Companiones de curso",
     "callTimeLeft": "{time} remanente",
     "botCallDailyCap": "Tu ha usate le 3 appellos de bot de hodie. Prova de novo deman, o appella un amico.",
     "botCallNotThisActivity": "Iste activitate non pote esser jocate con le bot.",
@@ -10964,5 +10963,8 @@
     "recordingMicrophoneOffApp": "Pro registrar un message vocal, permitte a Pangea Chat de usar le microphono in le configurationes de tu apparato. Postea reprova.",
     "recordingMicrophoneOffWeb": "Pro registrar un message vocal, permitte le microphono pro iste sito in le configurationes de tu navigator. Postea reprova.",
     "recordingMicrophoneUnavailable": "Le microphono non initiava. Verifica que illo es connectite e que nulle altere application lo usa, postea reprova.",
-    "recordingPaused": "Registration pausate"
+    "recordingPaused": "Registration pausate",
+    "activityCallSendChatRequest": "Inviar request de chat",
+    "activityCallChatRequestSent": "Request de chat inviate",
+    "activityCallAcceptChatRequest": "Acceptar requesta de chat"
 }

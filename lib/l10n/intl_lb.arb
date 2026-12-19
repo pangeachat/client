@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-18 13:28:51.550495",
+    "@@last_modified": "2026-12-19 11:19:09.196882",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Tipp",
     "botCallHintTooltip": "Weis e Saz deen Dir als nächst kéint soen",
     "botCallHintHeading": "Dir kéint soen",
-    "activityCallCoursemates": "Courskollegen",
     "callTimeLeft": "{time} iwwreg",
     "botCallDailyCap": "Dir hutt haut 3 Bot-Uriff benotzt. Probéiert et muer nach eng Kéier, oder rufft e Frënd un.",
     "botCallNotThisActivity": "Dës Aktivitéit kann net mam Bot gespillt ginn.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Fir eng Stëmmmeldung opzehuelen, erlaabt Pangea Chat de Mikrofon an den Astellunge vun Ärem Apparat ze benotzen. Probéiert et dann nach eng Kéier.",
     "recordingMicrophoneOffWeb": "Fir eng Stëmmmeldung opzehuelen, erlaabt de Mikrofon fir dëse Site an den Astellunge vun Ärem Browser. Probéiert et dann nach eng Kéier.",
     "recordingMicrophoneUnavailable": "De Mikrofon huet net ugefaang. Kontrolléiert datt en ugeschloss ass an datt keng aner App en benotzt, da probéiert et nach eng Kéier.",
-    "recordingPaused": "Opnam pauséiert"
+    "recordingPaused": "Opnam pauséiert",
+    "activityCallSendChatRequest": "Chatufro schécken",
+    "activityCallChatRequestSent": "Chatufro geschéckt",
+    "activityCallAcceptChatRequest": "Chatufro unhuelen"
 }

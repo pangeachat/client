@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-18 13:28:56.351894",
+    "@@last_modified": "2026-12-19 11:19:10.571089",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10658,7 +10658,6 @@
     "botCallHint": "Sugestie",
     "botCallHintTooltip": "Arată o propoziție pe care ai putea-o spune în continuare",
     "botCallHintHeading": "Ai putea spune",
-    "activityCallCoursemates": "Colegi de curs",
     "callTimeLeft": "Mai sunt {time}",
     "botCallDailyCap": "Ai folosit cele 3 apeluri bot de astăzi. Încearcă din nou mâine sau sună un prieten.",
     "botCallNotThisActivity": "Această activitate nu poate fi jucată cu botul.",
@@ -10760,5 +10759,8 @@
     "recordingMicrophoneOffApp": "Pentru a înregistra un mesaj vocal, permite aplicației Pangea Chat să utilizeze microfonul în setările dispozitivului tău. Apoi încearcă din nou.",
     "recordingMicrophoneOffWeb": "Pentru a înregistra un mesaj vocal, permite microfonul pentru acest site în setările browserului tău. Apoi încearcă din nou.",
     "recordingMicrophoneUnavailable": "Microfonul nu a pornit. Verifică dacă este conectat și dacă nicio altă aplicație nu îl utilizează, apoi încearcă din nou.",
-    "recordingPaused": "Înregistrare întreruptă"
+    "recordingPaused": "Înregistrare întreruptă",
+    "activityCallSendChatRequest": "Trimite cerere de chat",
+    "activityCallChatRequestSent": "Cerere de chat trimisă",
+    "activityCallAcceptChatRequest": "Acceptă cererea de chat"
 }

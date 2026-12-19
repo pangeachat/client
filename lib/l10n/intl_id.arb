@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-18 13:28:48.924662",
+    "@@last_modified": "2026-12-19 11:19:08.034213",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10005,7 +10005,6 @@
     "botCallHint": "Petunjuk",
     "botCallHintTooltip": "Tampilkan kalimat yang bisa Anda katakan selanjutnya",
     "botCallHintHeading": "Anda bisa mengatakan",
-    "activityCallCoursemates": "Teman sekelas",
     "callTimeLeft": "Sisa {time}",
     "botCallDailyCap": "Anda telah menggunakan 3 panggilan bot hari ini. Coba lagi besok, atau telepon teman.",
     "botCallNotThisActivity": "Aktivitas ini tidak dapat dimainkan dengan bot.",
@@ -10107,5 +10106,8 @@
     "recordingMicrophoneOffApp": "Untuk merekam pesan suara, izinkan Pangea Chat menggunakan mikrofon di pengaturan perangkat Anda. Lalu coba lagi.",
     "recordingMicrophoneOffWeb": "Untuk merekam pesan suara, izinkan mikrofon untuk situs ini di pengaturan browser Anda. Lalu coba lagi.",
     "recordingMicrophoneUnavailable": "Mikrofon tidak menyala. Periksa apakah sudah terhubung dan tidak ada aplikasi lain yang menggunakannya, lalu coba lagi.",
-    "recordingPaused": "Perekaman dijeda"
+    "recordingPaused": "Perekaman dijeda",
+    "activityCallSendChatRequest": "Kirim permintaan obrolan",
+    "activityCallChatRequestSent": "Permintaan obrolan terkirim",
+    "activityCallAcceptChatRequest": "Terima permintaan obrolan"
 }

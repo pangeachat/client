@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-18 13:28:50.767445",
+    "@@last_modified": "2026-12-19 11:19:08.593475",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2562,7 +2562,6 @@
     "botCallHint": "ជំនួយ",
     "botCallHintTooltip": "បង្ហាញប្រយោគដែលអ្នកអាចនិយាយបន្ទាប់",
     "botCallHintHeading": "អ្នកអាចនិយាយថា",
-    "activityCallCoursemates": "មិត្តរួមថ្នាក់",
     "callTimeLeft": "នៅសល់ {time}",
     "botCallDailyCap": "អ្នកបានប្រើការហៅ Bot ទាំង 3 ថ្ងៃនេះហើយ។ ព្យាយាមម្តងទៀតនៅថ្ងៃស្អែក ឬហៅមិត្តភក្តិ។",
     "botCallNotThisActivity": "សកម្មភាពនេះមិនអាចលេងជាមួយ Bot បានទេ។",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "ដើម្បីថតសារជាសំឡេង សូមអនុញ្ញាតឱ្យ Pangea Chat ប្រើមីក្រូហ្វូននៅក្នុងការកំណត់ឧបករណ៍របស់អ្នក។ បន្ទាប់មកព្យាយាមម្តងទៀត។",
     "recordingMicrophoneOffWeb": "ដើម្បីថតសារជាសំឡេង សូមអនុញ្ញាតមីក្រូហ្វូនសម្រាប់គេហទំព័រនេះនៅក្នុងការកំណត់កម្មវិធីរុករករបស់អ្នក។ បន្ទាប់មកព្យាយាមម្តងទៀត។",
     "recordingMicrophoneUnavailable": "មីក្រូហ្វូនមិនបានចាប់ផ្តើមទេ។ ពិនិត្យមើលថាវាត្រូវបានភ្ជាប់ហើយថាមិនមានកម្មវិធីផ្សេងទៀតកំពុងប្រើវាទេ បន្ទាប់មកព្យាយាមម្តងទៀត។",
-    "recordingPaused": "ការថតត្រូវបានផ្អាក"
+    "recordingPaused": "ការថតត្រូវបានផ្អាក",
+    "activityCallSendChatRequest": "ផ្ញើសំណើជជែក",
+    "activityCallChatRequestSent": "បានផ្ញើសំណើជជែក",
+    "activityCallAcceptChatRequest": "ទទួលយកសំណើជជែក"
 }

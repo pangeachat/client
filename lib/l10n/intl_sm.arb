@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-18 13:28:57.268756",
+    "@@last_modified": "2026-12-19 11:19:11.173463",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Fautuaga",
     "botCallHintTooltip": "Fa'aali se fuaiupu e mafai ona e fai mai ai sosoo",
     "botCallHintHeading": "E mafai ona e fai mai",
-    "activityCallCoursemates": "Uo a'oga",
     "callTimeLeft": "{time} o totoe",
     "botCallDailyCap": "Ua e fa'aaogaina valaau bot e 3 o le aso. Toe taumafai taeao, pe valaau se uo.",
     "botCallNotThisActivity": "E le mafai ona ta'alo lenei gaioiga ma le bot.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Ina ia pu'eina se fe'au leo, fa'ataga le Pangea Chat e fa'aaoga le masini faaleotele leo i fa'atonuga o lau masini. Ona toe taumafai lea.",
     "recordingMicrophoneOffWeb": "Ina ia pu'eina se fe'au leo, fa'ataga le masini faaleotele leo mo lenei 'upega tafa'ilagi i fa'atonuga o lau su'esu'ega. Ona toe taumafai lea.",
     "recordingMicrophoneUnavailable": "E le'i amata le masini faaleotele leo. Siaki ua feso'ota'i ma e leai se isi app o lo'o fa'aaogaina, ona toe taumafai lea.",
-    "recordingPaused": "Ua taofi le pu'eina"
+    "recordingPaused": "Ua taofi le pu'eina",
+    "activityCallSendChatRequest": "Auina le talosaga talatalanoa",
+    "activityCallChatRequestSent": "Ua auina le talosaga talatalanoa",
+    "activityCallAcceptChatRequest": "Talia le talosaga talatalanoa"
 }

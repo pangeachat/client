@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-18 13:29:58.455362",
+    "@@last_modified": "2026-12-19 11:19:05.707328",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10554,7 +10554,6 @@
     "botCallHint": "ইঙ্গিত",
     "botCallHintTooltip": "আপনি এরপর যে বাক্যটি বলতে পারেন তা দেখান",
     "botCallHintHeading": "আপনি বলতে পারেন",
-    "activityCallCoursemates": "সহপাঠীরা",
     "callTimeLeft": "{time} বাকি",
     "botCallDailyCap": "আপনি আজকের ৩টি বট কল ব্যবহার করেছেন। আগামীকাল আবার চেষ্টা করুন, অথবা একজন বন্ধুকে কল করুন।",
     "botCallNotThisActivity": "এই কার্যকলাপটি বটের সাথে খেলা যাবে না।",
@@ -10656,5 +10655,8 @@
     "recordingMicrophoneOffApp": "একটি ভয়েস মেসেজ রেকর্ড করতে, আপনার ডিভাইসের সেটিংসে Pangea Chat-কে মাইক্রোফোন ব্যবহার করার অনুমতি দিন। তারপর আবার চেষ্টা করুন।",
     "recordingMicrophoneOffWeb": "একটি ভয়েস মেসেজ রেকর্ড করতে, আপনার ব্রাউজারের সেটিংসে এই সাইটের জন্য মাইক্রোফোনকে অনুমতি দিন। তারপর আবার চেষ্টা করুন।",
     "recordingMicrophoneUnavailable": "মাইক্রোফোন চালু হয়নি। এটি সংযুক্ত আছে কিনা এবং অন্য কোনো অ্যাপ এটি ব্যবহার করছে না তা পরীক্ষা করুন, তারপর আবার চেষ্টা করুন।",
-    "recordingPaused": "রেকর্ডিং বিরতি দেওয়া হয়েছে"
+    "recordingPaused": "রেকর্ডিং বিরতি দেওয়া হয়েছে",
+    "activityCallSendChatRequest": "চ্যাট অনুরোধ পাঠান",
+    "activityCallChatRequestSent": "চ্যাট অনুরোধ পাঠানো হয়েছে",
+    "activityCallAcceptChatRequest": "চ্যাট অনুরোধ গ্রহণ করুন"
 }

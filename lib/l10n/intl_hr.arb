@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-18 13:28:48.427943",
+    "@@last_modified": "2026-12-19 11:19:07.776350",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10365,7 +10365,6 @@
     "botCallHint": "Savjet",
     "botCallHintTooltip": "Prikaži rečenicu koju biste mogli reći sljedeću",
     "botCallHintHeading": "Mogli biste reći",
-    "activityCallCoursemates": "Kolege s tečaja",
     "callTimeLeft": "Preostalo {time}",
     "botCallDailyCap": "Iskoristili ste današnja 3 poziva bota. Pokušajte ponovno sutra ili nazovite prijatelja.",
     "botCallNotThisActivity": "Ova aktivnost se ne može igrati s botom.",
@@ -10467,5 +10466,8 @@
     "recordingMicrophoneOffApp": "Za snimanje glasovne poruke, dopustite Pangea Chatu korištenje mikrofona u postavkama vašeg uređaja. Zatim pokušajte ponovno.",
     "recordingMicrophoneOffWeb": "Za snimanje glasovne poruke, dopustite mikrofon za ovu stranicu u postavkama vašeg preglednika. Zatim pokušajte ponovno.",
     "recordingMicrophoneUnavailable": "Mikrofon se nije pokrenuo. Provjerite je li spojen i da ga ne koristi druga aplikacija, zatim pokušajte ponovno.",
-    "recordingPaused": "Snimanje pauzirano"
+    "recordingPaused": "Snimanje pauzirano",
+    "activityCallSendChatRequest": "Pošalji zahtjev za chat",
+    "activityCallChatRequestSent": "Zahtjev za chat poslan",
+    "activityCallAcceptChatRequest": "Prihvati zahtjev za chat"
 }

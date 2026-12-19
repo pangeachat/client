@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-18 13:28:45.509992",
+    "@@last_modified": "2026-12-19 11:19:05.866641",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Wenk",
     "botCallHintTooltip": "Wys 'n sin wat jy volgende kan sê",
     "botCallHintHeading": "Jy kan sê",
-    "activityCallCoursemates": "Klasmaats",
     "callTimeLeft": "{time} oor",
     "botCallDailyCap": "Jy het vandag se 3 bot-oproepe gebruik. Probeer môre weer, of bel 'n vriend.",
     "botCallNotThisActivity": "Hierdie aktiwiteit kan nie met die bot gespeel word nie.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Om 'n stemposboodskap op te neem, laat Pangea Chat toe om die mikrofoon in jou toestel se instellings te gebruik. Probeer dan weer.",
     "recordingMicrophoneOffWeb": "Om 'n stemposboodskap op te neem, laat die mikrofoon vir hierdie webwerf toe in jou blaaier se instellings. Probeer dan weer.",
     "recordingMicrophoneUnavailable": "Die mikrofoon het nie begin nie. Kontroleer dat dit gekoppel is en dat geen ander toepassing dit gebruik nie, probeer dan weer.",
-    "recordingPaused": "Opname onderbreek"
+    "recordingPaused": "Opname onderbreek",
+    "activityCallSendChatRequest": "Stuur kletsversoek",
+    "activityCallChatRequestSent": "Kletsversoek gestuur",
+    "activityCallAcceptChatRequest": "Aanvaar kletsversoek"
 }

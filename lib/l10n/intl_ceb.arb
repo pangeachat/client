@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-18 13:28:44.884868",
+    "@@last_modified": "2026-12-19 11:19:06.287631",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Timaan",
     "botCallHintTooltip": "Ipakita ang usa ka sentence nga mahimo nimong isulti sunod",
     "botCallHintHeading": "Mahimo nimong isulti",
-    "activityCallCoursemates": "Mga Kauban sa Kurso",
     "callTimeLeft": "{time} nahabilin",
     "botCallDailyCap": "Nahurot na nimo ang 3 ka tawag sa bot karon. Sulayi pag-usab ugma, o tawagi ang usa ka higala.",
     "botCallNotThisActivity": "Kini nga kalihokan dili madula sa bot.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Aron magrekord og voice message, tugoti ang Pangea Chat nga mogamit sa mikropono sa mga setting sa imong device. Unya sulayi pag-usab.",
     "recordingMicrophoneOffWeb": "Aron magrekord og voice message, tugoti ang mikropono alang niini nga site sa mga setting sa imong browser. Unya sulayi pag-usab.",
     "recordingMicrophoneUnavailable": "Wala magsugod ang mikropono. Susiha nga kini konektado ug nga walay laing app ang naggamit niini, unya sulayi pag-usab.",
-    "recordingPaused": "Gipahunong ang pagrekord"
+    "recordingPaused": "Gipahunong ang pagrekord",
+    "activityCallSendChatRequest": "Ipadala ang hangyo sa chat",
+    "activityCallChatRequestSent": "Napadala na ang hangyo sa chat",
+    "activityCallAcceptChatRequest": "Dawata ang hangyo sa chat"
 }

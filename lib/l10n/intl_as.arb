@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-18 13:28:43.624691",
+    "@@last_modified": "2026-12-19 11:19:05.776722",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2562,7 +2562,6 @@
     "botCallHint": "ইংগিত",
     "botCallHintTooltip": "আপুনি পিছত ক'ব পৰা এটা বাক্য দেখুৱাওক",
     "botCallHintHeading": "আপুনি ক'ব পাৰে",
-    "activityCallCoursemates": "ক'ৰ্ছমেটসকল",
     "callTimeLeft": "{time} বাকী",
     "botCallDailyCap": "আপুনি আজিৰ ৩টা বট কল ব্যৱহাৰ কৰিছে। কাইলৈ পুনৰ চেষ্টা কৰক, অথবা এজন বন্ধুক কল কৰক।",
     "botCallNotThisActivity": "এই কাৰ্যকলাপটো বটৰ সৈতে খেলিব নোৱাৰি।",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "এটা ভইচ মেছেজ ৰেকৰ্ড কৰিবলৈ, আপোনাৰ ডিভাইচৰ ছেটিংছত Pangea Chat-ক মাইক্ৰ'ফোন ব্যৱহাৰ কৰিবলৈ অনুমতি দিয়ক। তাৰ পিছত পুনৰ চেষ্টা কৰক।",
     "recordingMicrophoneOffWeb": "এটা ভইচ মেছেজ ৰেকৰ্ড কৰিবলৈ, আপোনাৰ ব্ৰাউজাৰৰ ছেটিংছত এই চাইটৰ বাবে মাইক্ৰ'ফোনৰ অনুমতি দিয়ক। তাৰ পিছত পুনৰ চেষ্টা কৰক।",
     "recordingMicrophoneUnavailable": "মাইক্ৰ'ফোনটো আৰম্ভ নহ'ল। ই সংযোগ হৈ আছে আৰু আন কোনো এপে ইয়াক ব্যৱহাৰ কৰা নাই বুলি নিশ্চিত কৰক, তাৰ পিছত পুনৰ চেষ্টা কৰক।",
-    "recordingPaused": "ৰেকৰ্ডিং বিৰতি দিয়া হৈছে"
+    "recordingPaused": "ৰেকৰ্ডিং বিৰতি দিয়া হৈছে",
+    "activityCallSendChatRequest": "চাট অনুৰোধ পঠিয়াওক",
+    "activityCallChatRequestSent": "চাট অনুৰোধ পঠিওৱা হ'ল",
+    "activityCallAcceptChatRequest": "চাট অনুৰোধ গ্ৰহণ কৰক"
 }

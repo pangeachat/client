@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-18 13:28:48.029716",
+    "@@last_modified": "2026-12-19 11:19:07.642327",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Tukwici",
     "botCallHintTooltip": "Nuna jumla da za ka iya faɗa na gaba",
     "botCallHintHeading": "Kuna iya cewa",
-    "activityCallCoursemates": "Abokan karatu",
     "callTimeLeft": "{time} ya rage",
     "botCallDailyCap": "Kun yi amfani da kiran bot 3 na yau. Gwada gobe, ko kira aboki.",
     "botCallNotThisActivity": "Ba za a iya yin wannan aikin da bot ba.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Don yin rikodin saƙon murya, ba Pangea Chat damar amfani da makirfon a cikin saitunan na'urarka. Sannan ka sake gwadawa.",
     "recordingMicrophoneOffWeb": "Don yin rikodin saƙon murya, ba da izinin makirfon don wannan shafin a cikin saitunan burauzarka. Sannan ka sake gwadawa.",
     "recordingMicrophoneUnavailable": "Makirfon bai fara ba. Bincika cewa an haɗa shi kuma babu wata manhaja da ke amfani da shi, sannan ka sake gwadawa.",
-    "recordingPaused": "An dakatar da rikodi"
+    "recordingPaused": "An dakatar da rikodi",
+    "activityCallSendChatRequest": "Aika buƙatar taɗi",
+    "activityCallChatRequestSent": "An aika buƙatar taɗi",
+    "activityCallAcceptChatRequest": "Karɓi buƙatar taɗi"
 }

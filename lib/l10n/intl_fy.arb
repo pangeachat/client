@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-18 13:28:46.887389",
+    "@@last_modified": "2026-12-19 11:19:07.153684",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Hint",
     "botCallHintTooltip": "Lit in sin sjen dy't jo dêrnei sizze kinne",
     "botCallHintHeading": "Jo kinne sizze",
-    "activityCallCoursemates": "Kursusgenoaten",
     "callTimeLeft": "{time} oer",
     "botCallDailyCap": "Jo hawwe hjoed de 3 botoproppen brûkt. Besykje it moarn nochris, of belje in freon.",
     "botCallNotThisActivity": "Dizze aktiviteit kin net spile wurde mei de bot.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Om in stimberjocht op te nimmen, tastean Pangea Chat om de mikrofoan te brûken yn de ynstellings fan jo apparaat. Besykje it dan opnij.",
     "recordingMicrophoneOffWeb": "Om in stimberjocht op te nimmen, tastean de mikrofoan foar dizze side yn de ynstellings fan jo browser. Besykje it dan opnij.",
     "recordingMicrophoneUnavailable": "De mikrofoan is net start. Kontrolearje oft it ferbûn is en oft gjin oare app it brûkt, besykje it dan opnij.",
-    "recordingPaused": "Opname pauzearre"
+    "recordingPaused": "Opname pauzearre",
+    "activityCallSendChatRequest": "Stjoer petearfersyk",
+    "activityCallChatRequestSent": "Petearfersyk ferstjoerd",
+    "activityCallAcceptChatRequest": "Akseptearje petearfersyk"
 }

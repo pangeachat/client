@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-18 13:28:44.596361",
+    "@@last_modified": "2026-12-19 11:19:05.765958",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2562,7 +2562,6 @@
     "botCallHint": "ፍንጭ",
     "botCallHintTooltip": "ቀጥሎ ሊሉት የሚችሉትን ዓረፍተ ነገር ያሳዩ",
     "botCallHintHeading": "ሊሉ ይችላሉ",
-    "activityCallCoursemates": "የኮርስ ጓደኞች",
     "callTimeLeft": "{time} ቀርቷል",
     "botCallDailyCap": "የዛሬውን 3 የቦት ጥሪዎች ተጠቅመዋል። ነገ እንደገና ይሞክሩ፣ ወይም ጓደኛ ይደውሉ።",
     "botCallNotThisActivity": "ይህ እንቅስቃሴ ከቦት ጋር መጫወት አይቻልም።",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "የድምጽ መልእክት ለመቅዳት፣ Pangea Chat በመሳሪያዎ ቅንብሮች ውስጥ ማይክሮፎኑን እንዲጠቀም ይፍቀዱለት። ከዚያ እንደገና ይሞክሩ።",
     "recordingMicrophoneOffWeb": "የድምጽ መልእክት ለመቅዳት፣ በዚህ ጣቢያ ማይክሮፎኑን በአሳሽዎ ቅንብሮች ውስጥ ይፍቀዱለት። ከዚያ እንደገና ይሞክሩ።",
     "recordingMicrophoneUnavailable": "ማይክሮፎኑ አልጀመረም። መገናኘቱን እና ሌላ ምንም መተግበሪያ እንደማይጠቀምበት ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።",
-    "recordingPaused": "ቀረጻ ቆሟል"
+    "recordingPaused": "ቀረጻ ቆሟል",
+    "activityCallSendChatRequest": "የውይይት ጥያቄ ላክ",
+    "activityCallChatRequestSent": "የውይይት ጥያቄ ተልኳል",
+    "activityCallAcceptChatRequest": "የውይይት ጥያቄ ተቀበል"
 }

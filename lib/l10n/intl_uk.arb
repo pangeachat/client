@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-18 13:28:59.407069",
+    "@@last_modified": "2026-12-19 11:19:11.884443",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -9932,7 +9932,6 @@
     "botCallHint": "Підказка",
     "botCallHintTooltip": "Показати речення, яке ви могли б сказати далі",
     "botCallHintHeading": "Ви могли б сказати",
-    "activityCallCoursemates": "Однокурсники",
     "callTimeLeft": "Залишилося {time}",
     "botCallDailyCap": "Ви використали сьогоднішні 3 дзвінки боту. Спробуйте знову завтра або зателефонуйте другу.",
     "botCallNotThisActivity": "Цю активність не можна грати з ботом.",
@@ -10034,5 +10033,8 @@
     "recordingMicrophoneOffApp": "Щоб записати голосове повідомлення, дозвольте Pangea Chat використовувати мікрофон у налаштуваннях вашого пристрою. Потім спробуйте ще раз.",
     "recordingMicrophoneOffWeb": "Щоб записати голосове повідомлення, дозвольте мікрофон для цього сайту в налаштуваннях вашого браузера. Потім спробуйте ще раз.",
     "recordingMicrophoneUnavailable": "Мікрофон не запустився. Перевірте, чи він підключений і чи не використовує його інша програма, потім спробуйте ще раз.",
-    "recordingPaused": "Запис призупинено"
+    "recordingPaused": "Запис призупинено",
+    "activityCallSendChatRequest": "Надіслати запит на чат",
+    "activityCallChatRequestSent": "Запит на чат надіслано",
+    "activityCallAcceptChatRequest": "Прийняти запит на чат"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-18 13:28:55.832808",
+    "@@last_modified": "2026-12-19 11:19:10.326200",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "اشاره",
     "botCallHintTooltip": "یوه جمله وښایاست چې تاسو یې بل وویلای شئ",
     "botCallHintHeading": "تاسو ویلای شئ",
-    "activityCallCoursemates": "د کورس ملګري",
     "callTimeLeft": "{time} پاتې",
     "botCallDailyCap": "تاسو د نن ورځې 3 بوټ زنګونه کارولي دي. سبا بیا هڅه وکړئ، یا ملګري ته زنګ ووهئ.",
     "botCallNotThisActivity": "دا فعالیت د بوټ سره نشي لوبول کیدی.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "د غږیز پیغام ثبتولو لپاره، Pangea Chat ته اجازه ورکړئ چې ستاسو د وسیلې په ترتیباتو کې مایکروفون وکاروي. بیا بیا هڅه وکړئ.",
     "recordingMicrophoneOffWeb": "د غږیز پیغام ثبتولو لپاره، په خپل براوزر ترتیباتو کې د دې سایټ لپاره مایکروفون ته اجازه ورکړئ. بیا بیا هڅه وکړئ.",
     "recordingMicrophoneUnavailable": "مایکروفون پیل نه شو. وګورئ چې دا وصل دی او هیڅ بل اپلیکیشن یې نه کاروي، بیا بیا هڅه وکړئ.",
-    "recordingPaused": "ثبتول ودرول شول"
+    "recordingPaused": "ثبتول ودرول شول",
+    "activityCallSendChatRequest": "د خبرو اترو غوښتنه واستوئ",
+    "activityCallChatRequestSent": "د خبرو اترو غوښتنه واستول شوه",
+    "activityCallAcceptChatRequest": "د خبرو اترو غوښتنه ومنئ"
 }

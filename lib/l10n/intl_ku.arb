@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-18 13:28:51.576220",
+    "@@last_modified": "2026-12-19 11:19:08.958372",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "ئاماژە",
     "botCallHintTooltip": "ڕستەیەک نیشان بدە کە دەتوانیت دواتر بیڵێیت",
     "botCallHintHeading": "دەتوانیت بڵێیت",
-    "activityCallCoursemates": "هاوپۆلەکان",
     "callTimeLeft": "{time} ماوە",
     "botCallDailyCap": "تۆ ئەمڕۆ 3 پەیوەندیی بۆتت بەکارهێناوە. سبەی دووبارە هەوڵ بدە، یان پەیوەندی بە هاوڕێیەکەوە بکە.",
     "botCallNotThisActivity": "ئەم چالاکییە ناتوانرێت لەگەڵ بۆتەکەدا یاری پێ بکرێت.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "بۆ تۆمارکردنی پەیامێکی دەنگی، ڕێگە بە Pangea Chat بدە کە مایکرۆفۆن لە ڕێکخستنەکانی ئامێرەکەتدا بەکاربهێنێت. پاشان دووبارە هەوڵ بدەوە.",
     "recordingMicrophoneOffWeb": "بۆ تۆمارکردنی پەیامێکی دەنگی، ڕێگە بە مایکرۆفۆن بدە بۆ ئەم سایتە لە ڕێکخستنەکانی وێبگەڕەکەتدا. پاشان دووبارە هەوڵ بدەوە.",
     "recordingMicrophoneUnavailable": "مایکرۆفۆنەکە دەستی پێنەکرد. دڵنیا بە لەوەی کە بەستراوەتەوە و هیچ ئەپێکی تر بەکاریناهێنێت، پاشان دووبارە هەوڵ بدەوە.",
-    "recordingPaused": "تۆمارکردن وەستێنرا"
+    "recordingPaused": "تۆمارکردن وەستێنرا",
+    "activityCallSendChatRequest": "داواکاریی چات بنێرە",
+    "activityCallChatRequestSent": "داواکاریی چات نێردرا",
+    "activityCallAcceptChatRequest": "داواکاریی چات قبووڵ بکە"
 }

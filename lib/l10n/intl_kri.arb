@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-18 13:28:51.135812",
+    "@@last_modified": "2026-12-19 11:19:08.610420",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Hint",
     "botCallHintTooltip": "Sho wan sɛntɛns we yu go ebul fɔ se nɛks",
     "botCallHintHeading": "Yu go ebul fɔ se",
-    "activityCallCoursemates": "Kɔsmets",
     "callTimeLeft": "{time} lɛft",
     "botCallDailyCap": "Yu dɔn yuz tide in 3 bot kɔl dɛn. Tray bak tumara, ɔ kɔl wan padi.",
     "botCallNotThisActivity": "Dis aktiviti nɔ go ebul fɔ ple wit di bot.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Fɔ rɛkɔd vɔys mɛsej, alaw Pangea Chat fɔ yuz di maykrofon insay yu divays in sɛtin dɛn. Dɛn tray igen.",
     "recordingMicrophoneOffWeb": "Fɔ rɛkɔd vɔys mɛsej, alaw di maykrofon fɔ dis sayt insay yu brauza in sɛtin dɛn. Dɛn tray igen.",
     "recordingMicrophoneUnavailable": "Di maykrofon nɔ stat. Chɛk se i kɔnɛkt ɛn se nɔ ɔda ap nɔ de yuz am, dɛn tray igen.",
-    "recordingPaused": "Dɛn dɔn stɔp fɔ rikɔd"
+    "recordingPaused": "Dɛn dɔn stɔp fɔ rikɔd",
+    "activityCallSendChatRequest": "Send chat request",
+    "activityCallChatRequestSent": "Chat request don send",
+    "activityCallAcceptChatRequest": "Aksept chat rikwes"
 }

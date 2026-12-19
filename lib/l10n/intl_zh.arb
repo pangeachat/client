@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-18 13:29:00.620244",
+    "@@last_modified": "2026-12-19 11:19:12.395697",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -9932,7 +9932,6 @@
     "botCallHint": "提示",
     "botCallHintTooltip": "显示你接下来可以说的一句话",
     "botCallHintHeading": "你可以说",
-    "activityCallCoursemates": "同学",
     "callTimeLeft": "剩余{time}",
     "botCallDailyCap": "您已用完今天的3次机器人通话。明天再试，或者给朋友打电话。",
     "botCallNotThisActivity": "此活动无法与机器人一起玩。",
@@ -10034,5 +10033,8 @@
     "recordingMicrophoneOffApp": "要录制语音消息，请在设备设置中允许 Pangea Chat 使用麦克风。然后重试。",
     "recordingMicrophoneOffWeb": "要录制语音消息，请在浏览器设置中允许此站点使用麦克风。然后重试。",
     "recordingMicrophoneUnavailable": "麦克风未启动。请检查它是否已连接且没有其他应用正在使用它，然后重试。",
-    "recordingPaused": "录音已暂停"
+    "recordingPaused": "录音已暂停",
+    "activityCallSendChatRequest": "发送聊天请求",
+    "activityCallChatRequestSent": "聊天请求已发送",
+    "activityCallAcceptChatRequest": "接受聊天请求"
 }

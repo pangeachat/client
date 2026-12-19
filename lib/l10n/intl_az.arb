@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-18 13:28:43.848433",
+    "@@last_modified": "2026-12-19 11:19:05.882737",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "İpucu",
     "botCallHintTooltip": "Növbəti deyə biləcəyiniz bir cümlə göstərin",
     "botCallHintHeading": "Deyə bilərsiniz",
-    "activityCallCoursemates": "Kurs yoldaşları",
     "callTimeLeft": "{time} qalıb",
     "botCallDailyCap": "Bugünkü 3 bot zəngindən istifadə etdiniz. Sabah yenidən cəhd edin və ya bir dosta zəng edin.",
     "botCallNotThisActivity": "Bu fəaliyyət botla oynana bilməz.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Səsli mesaj yazmaq üçün Pangea Chat-ə cihazınızın parametrlərində mikrofonu istifadə etməyə icazə verin. Sonra yenidən cəhd edin.",
     "recordingMicrophoneOffWeb": "Səsli mesaj yazmaq üçün brauzerinizin parametrlərində bu sayt üçün mikrofona icazə verin. Sonra yenidən cəhd edin.",
     "recordingMicrophoneUnavailable": "Mikrofon işə düşmədi. Qoşulduğundan və başqa heç bir tətbiqin onu istifadə etmədiyindən əmin olun, sonra yenidən cəhd edin.",
-    "recordingPaused": "Yazı dayandırıldı"
+    "recordingPaused": "Yazı dayandırıldı",
+    "activityCallSendChatRequest": "Söhbət sorğusu göndər",
+    "activityCallChatRequestSent": "Söhbət sorğusu göndərildi",
+    "activityCallAcceptChatRequest": "Söhbət sorğusunu qəbul et"
 }

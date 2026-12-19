@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-18 13:29:00.595289",
+    "@@last_modified": "2026-12-19 11:19:12.338709",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Icebiso",
     "botCallHintTooltip": "Bonisa isivakalisi onokusitsho ngokulandelayo",
     "botCallHintHeading": "Ungatsho",
-    "activityCallCoursemates": "Abaqeqeshwa",
     "callTimeLeft": "{time} ishiyekile",
     "botCallDailyCap": "Usebenzise iminxeba ye-bot emi-3 yanamhlanje. Zama kwakhona ngomso, okanye fowunela umhlobo.",
     "botCallNotThisActivity": "Lo msebenzi awukwazi ukudlalwa nge-bot.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Ukuze urekhode isigidimi selizwi, vumela i-Pangea Chat ukuba isebenzise imakrofoni kuseto lwesixhobo sakho. Emva koko zama kwakhona.",
     "recordingMicrophoneOffWeb": "Ukuze urekhode isigidimi selizwi, vumela imakrofoni yale sayithi kuseto lwesikhangeli sakho. Emva koko zama kwakhona.",
     "recordingMicrophoneUnavailable": "Imakrofoni ayiqalanga. Khangela ukuba iqhagamshelwe kwaye akukho enye iapp eyisebenzisayo, emva koko zama kwakhona.",
-    "recordingPaused": "Ukuqoshwa kumisiwe okwethutyana"
+    "recordingPaused": "Ukuqoshwa kumisiwe okwethutyana",
+    "activityCallSendChatRequest": "Thumela isicelo sokuncokola",
+    "activityCallChatRequestSent": "Isicelo sokuncokola sithunyelwe",
+    "activityCallAcceptChatRequest": "Yamkela isicelo sokuncokola"
 }

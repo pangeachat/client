@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-18 13:28:47.934973",
+    "@@last_modified": "2026-12-19 11:19:07.628198",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10840,7 +10840,6 @@
     "botCallHint": "רמז",
     "botCallHintTooltip": "הצג משפט שתוכל לומר הבא",
     "botCallHintHeading": "אתה יכול לומר",
-    "activityCallCoursemates": "חברים לקורס",
     "callTimeLeft": "נותרו {time}",
     "botCallDailyCap": "ניצלת את 3 שיחות הבוט היומיות שלך. נסה שוב מחר, או התקשר לחבר.",
     "botCallNotThisActivity": "לא ניתן לשחק בפעילות זו עם הבוט.",
@@ -10942,5 +10941,8 @@
     "recordingMicrophoneOffApp": "כדי להקליט הודעה קולית, אפשר לצ'אט Pangea להשתמש במיקרופון בהגדרות המכשיר שלך. ואז נסה שוב.",
     "recordingMicrophoneOffWeb": "כדי להקליט הודעה קולית, אפשר את המיקרופון עבור אתר זה בהגדרות הדפדפן שלך. ואז נסה שוב.",
     "recordingMicrophoneUnavailable": "המיקרופון לא הופעל. ודא שהוא מחובר וששום אפליקציה אחרת לא משתמשת בו, ואז נסה שוב.",
-    "recordingPaused": "ההקלטה הושהתה"
+    "recordingPaused": "ההקלטה הושהתה",
+    "activityCallSendChatRequest": "שלח בקשת צ'אט",
+    "activityCallChatRequestSent": "בקשת צ'אט נשלחה",
+    "activityCallAcceptChatRequest": "אשר בקשת צ'אט"
 }

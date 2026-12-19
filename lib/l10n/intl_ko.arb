@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-18 13:28:51.353559",
+    "@@last_modified": "2026-12-19 11:19:08.440041",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10125,7 +10125,6 @@
     "botCallHint": "힌트",
     "botCallHintTooltip": "다음에 말할 수 있는 문장을 보여줍니다",
     "botCallHintHeading": "이렇게 말할 수 있습니다",
-    "activityCallCoursemates": "코스메이트",
     "callTimeLeft": "{time} 남음",
     "botCallDailyCap": "오늘의 봇 통화 3회를 모두 사용했습니다. 내일 다시 시도하거나 친구에게 전화하세요.",
     "botCallNotThisActivity": "이 활동은 봇과 함께 플레이할 수 없습니다.",
@@ -10227,5 +10226,8 @@
     "recordingMicrophoneOffApp": "음성 메시지를 녹음하려면 기기 설정에서 Pangea Chat이 마이크를 사용하도록 허용하세요. 그런 다음 다시 시도하세요.",
     "recordingMicrophoneOffWeb": "음성 메시지를 녹음하려면 브라우저 설정에서 이 사이트의 마이크를 허용하세요. 그런 다음 다시 시도하세요.",
     "recordingMicrophoneUnavailable": "마이크가 시작되지 않았습니다. 연결되어 있고 다른 앱에서 사용하고 있지 않은지 확인한 후 다시 시도하세요.",
-    "recordingPaused": "녹음 일시중지됨"
+    "recordingPaused": "녹음 일시중지됨",
+    "activityCallSendChatRequest": "채팅 요청 보내기",
+    "activityCallChatRequestSent": "채팅 요청을 보냈습니다",
+    "activityCallAcceptChatRequest": "채팅 요청 수락"
 }

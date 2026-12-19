@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-18 13:29:00.580856",
+    "@@last_modified": "2026-12-19 11:19:12.409500",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "הינט",
     "botCallHintTooltip": "ווײַז אַ זאַץ וואָס דו קענסט זאָגן ווײַטער",
     "botCallHintHeading": "דו קענסט זאָגן",
-    "activityCallCoursemates": "קורס־חבֿרים",
     "callTimeLeft": "{time} איבערגעבליבן",
     "botCallDailyCap": "דו האָסט אויסגענוצט די הײַנטיקע 3 באָט רופֿן. פּרוּוו ווידער מאָרגן, אָדער רוף אַ פֿרײַנד.",
     "botCallNotThisActivity": "די אַקטיוויטעט קען נישט געשפּילט ווערן מיט דעם באָט.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "צו רעקאָרדירן אַ שטימע מעלדונג, דערלויבט Pangea Chat צו נוצן דעם מיקראָפאָן אין די סעטינגס פון אייער מיטל. דערנאָך פּרוּווט ווידער.",
     "recordingMicrophoneOffWeb": "צו רעקאָרדירן אַ שטימע מעלדונג, דערלויבט דעם מיקראָפאָן פאַר דעם פּלאַץ אין די סעטינגס פון אייער בלעטערער. דערנאָך פּרוּווט ווידער.",
     "recordingMicrophoneUnavailable": "דער מיקראָפאָן האָט נישט אָנגעהויבן. קאָנטראָלירן אַז ער איז אָנגעשלאָסן און אַז קיין אַנדער אַפּ נוצט עס נישט, דערנאָך פּרוּווט ווידער.",
-    "recordingPaused": "אויפֿנאַם פּאָזירט"
+    "recordingPaused": "אויפֿנאַם פּאָזירט",
+    "activityCallSendChatRequest": "שיקן שמועס בעטן",
+    "activityCallChatRequestSent": "שמועס בעטן געשיקט",
+    "activityCallAcceptChatRequest": "אָננעמען שמועס־פֿאַרבעטונג"
 }

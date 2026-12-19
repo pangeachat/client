@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-18 13:28:56.928050",
+    "@@last_modified": "2026-12-19 11:19:10.794378",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "ඉඟිය",
     "botCallHintTooltip": "ඔබට ඊළඟට පැවසිය හැකි වාක්‍යයක් පෙන්වන්න",
     "botCallHintHeading": "ඔබට කියන්න පුළුවන්",
-    "activityCallCoursemates": "පාඨමාලා සගයන්",
     "callTimeLeft": "{time} ඉතිරිව ඇත",
     "botCallDailyCap": "ඔබ අද දින බොට් ඇමතුම් 3 භාවිතා කර ඇත. හෙට නැවත උත්සාහ කරන්න, නැතහොත් මිතුරෙකුට අමතන්න.",
     "botCallNotThisActivity": "මෙම ක්‍රියාකාරකම බොට් සමඟ ක්‍රීඩා කළ නොහැක.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "හඬ පණිවිඩයක් පටිගත කිරීමට, ඔබගේ උපාංගයේ සැකසීම් තුළ Pangea Chat හට මයික්‍රෆෝනය භාවිතා කිරීමට ඉඩ දෙන්න. ඉන්පසු නැවත උත්සාහ කරන්න.",
     "recordingMicrophoneOffWeb": "හඬ පණිවිඩයක් පටිගත කිරීමට, ඔබගේ බ්‍රවුසරයේ සැකසීම් තුළ මෙම වෙබ් අඩවිය සඳහා මයික්‍රෆෝනයට ඉඩ දෙන්න. ඉන්පසු නැවත උත්සාහ කරන්න.",
     "recordingMicrophoneUnavailable": "මයික්‍රෆෝනය ආරම්භ නොවීය. එය සම්බන්ධ වී ඇත්දැයි සහ වෙනත් කිසිදු යෙදුමක් එය භාවිතා නොකරන බවට පරීක්ෂා කරන්න, ඉන්පසු නැවත උත්සාහ කරන්න.",
-    "recordingPaused": "පටිගත කිරීම විරාම කර ඇත"
+    "recordingPaused": "පටිගත කිරීම විරාම කර ඇත",
+    "activityCallSendChatRequest": "චැට් ඉල්ලීම යවන්න",
+    "activityCallChatRequestSent": "චැට් ඉල්ලීම යවන ලදී",
+    "activityCallAcceptChatRequest": "චැට් ඉල්ලීම භාරගන්න"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-18 13:28:45.523930",
+    "@@last_modified": "2026-12-19 11:19:06.502621",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -9919,7 +9919,6 @@
     "botCallHint": "Tipp",
     "botCallHintTooltip": "Zeige einen Satz, den du als Nächstes sagen könntest",
     "botCallHintHeading": "Du könntest sagen",
-    "activityCallCoursemates": "Kurskollegen",
     "callTimeLeft": "Noch {time}",
     "botCallDailyCap": "Du hast heute deine 3 Bot-Anrufe verbraucht. Versuche es morgen noch einmal oder rufe einen Freund an.",
     "botCallNotThisActivity": "Diese Aktivität kann nicht mit dem Bot gespielt werden.",
@@ -10021,5 +10020,8 @@
     "recordingMicrophoneOffApp": "Um eine Sprachnachricht aufzunehmen, erlaube Pangea Chat die Verwendung des Mikrofons in den Einstellungen deines Geräts. Versuche es dann erneut.",
     "recordingMicrophoneOffWeb": "Um eine Sprachnachricht aufzunehmen, erlaube das Mikrofon für diese Seite in den Einstellungen deines Browsers. Versuche es dann erneut.",
     "recordingMicrophoneUnavailable": "Das Mikrofon wurde nicht gestartet. Überprüfe, ob es angeschlossen ist und keine andere App es verwendet, und versuche es dann erneut.",
-    "recordingPaused": "Aufnahme pausiert"
+    "recordingPaused": "Aufnahme pausiert",
+    "activityCallSendChatRequest": "Chat-Anfrage senden",
+    "activityCallChatRequestSent": "Chat-Anfrage gesendet",
+    "activityCallAcceptChatRequest": "Chat-Anfrage annehmen"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-18 13:28:58.221667",
+    "@@last_modified": "2026-12-19 11:19:11.335928",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Keletso",
     "botCallHintTooltip": "Bontša polelo eo u ka e buang e latelang",
     "botCallHintHeading": "U ka re",
-    "activityCallCoursemates": "Baithuti-’moho",
     "callTimeLeft": "{time} e setse",
     "botCallDailyCap": "U sebelisitse mehala ea bot e 3 ea kajeno. Leka hape hosane, kapa letsetsa motsoalle.",
     "botCallNotThisActivity": "Ketsahalo ena e ke ke ea bapaloa le bot.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Ho rekota molaetsa oa lentsoe, lumella Pangea Chat ho sebelisa maekrofounu litlhophisong tsa sesebelisoa sa hau. Ebe u leka hape.",
     "recordingMicrophoneOffWeb": "Ho rekota molaetsa oa lentsoe, lumella maekrofounu bakeng sa sebaka sena litlhophisong tsa sebatli sa hau. Ebe u leka hape.",
     "recordingMicrophoneUnavailable": "Maekrofounu ha ea ka ea qala. Lekola hore e hokahantsoe le hore ha ho sesebelisoa se seng se e sebelisang, ebe u leka hape.",
-    "recordingPaused": "Ho emisitsoe ho rekota"
+    "recordingPaused": "Ho emisitsoe ho rekota",
+    "activityCallSendChatRequest": "Romela kopo ya moqoqo",
+    "activityCallChatRequestSent": "Kopo ya moqoqo e rometswe",
+    "activityCallAcceptChatRequest": "Amohela kopo ea moqoqo"
 }

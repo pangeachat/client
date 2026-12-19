@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-18 13:28:46.802380",
+    "@@last_modified": "2026-12-19 11:19:07.203400",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10284,7 +10284,6 @@
     "botCallHint": "Indice",
     "botCallHintTooltip": "Afficher une phrase que vous pourriez dire ensuite",
     "botCallHintHeading": "Vous pourriez dire",
-    "activityCallCoursemates": "Camarades de cours",
     "callTimeLeft": "{time} restant",
     "botCallDailyCap": "Vous avez utilisé vos 3 appels bot du jour. Réessayez demain, ou appelez un ami.",
     "botCallNotThisActivity": "Cette activité ne peut pas être jouée avec le bot.",
@@ -10386,5 +10385,8 @@
     "recordingMicrophoneOffApp": "Pour enregistrer un message vocal, autorisez Pangea Chat à utiliser le microphone dans les paramètres de votre appareil. Ensuite, réessayez.",
     "recordingMicrophoneOffWeb": "Pour enregistrer un message vocal, autorisez le microphone pour ce site dans les paramètres de votre navigateur. Ensuite, réessayez.",
     "recordingMicrophoneUnavailable": "Le microphone n'a pas démarré. Vérifiez qu'il est connecté et qu'aucune autre application ne l'utilise, puis réessayez.",
-    "recordingPaused": "Enregistrement en pause"
+    "recordingPaused": "Enregistrement en pause",
+    "activityCallSendChatRequest": "Envoyer une demande de chat",
+    "activityCallChatRequestSent": "Demande de chat envoyée",
+    "activityCallAcceptChatRequest": "Accepter la demande de chat"
 }

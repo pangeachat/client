@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-18 13:29:58.394464",
+    "@@last_modified": "2026-12-19 11:19:05.846725",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Подсказка",
     "botCallHintTooltip": "Покажете изречение, което бихте могли да кажете след това",
     "botCallHintHeading": "Можете да кажете",
-    "activityCallCoursemates": "Състуденти",
     "callTimeLeft": "Остават {time}",
     "botCallDailyCap": "Използвахте днешните 3 обаждания с бота. Опитайте отново утре или се обадете на приятел.",
     "botCallNotThisActivity": "Тази дейност не може да се играе с бота.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "За да запишете гласово съобщение, разрешете на Pangea Chat да използва микрофона в настройките на вашето устройство. След това опитайте отново.",
     "recordingMicrophoneOffWeb": "За да запишете гласово съобщение, разрешете микрофона за този сайт в настройките на браузъра си. След това опитайте отново.",
     "recordingMicrophoneUnavailable": "Микрофонът не стартира. Проверете дали е свързан и дали друго приложение не го използва, след което опитайте отново.",
-    "recordingPaused": "Записът е на пауза"
+    "recordingPaused": "Записът е на пауза",
+    "activityCallSendChatRequest": "Изпращане на заявка за чат",
+    "activityCallChatRequestSent": "Заявката за чат е изпратена",
+    "activityCallAcceptChatRequest": "Приемане на заявка за чат"
 }

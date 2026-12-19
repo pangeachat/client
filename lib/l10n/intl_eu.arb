@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-18 13:28:46.824582",
+    "@@last_modified": "2026-12-19 11:19:06.819242",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -9932,7 +9932,6 @@
     "botCallHint": "Aholkua",
     "botCallHintTooltip": "Erakutsi hurrengoan esan dezakezun esaldi bat",
     "botCallHintHeading": "Esan dezakezu",
-    "activityCallCoursemates": "Ikaskideak",
     "callTimeLeft": "{time} geratzen da",
     "botCallDailyCap": "Gaurko 3 bot deiak erabili dituzu. Saiatu berriro bihar, edo deitu lagun bati.",
     "botCallNotThisActivity": "Jarduera hau ezin da bot-arekin jokatu.",
@@ -10034,5 +10033,8 @@
     "recordingMicrophoneOffApp": "Ahots-mezu bat grabatzeko, baimendu Pangea Chat-i mikrofonoa erabiltzea zure gailuaren ezarpenetan. Ondoren, saiatu berriro.",
     "recordingMicrophoneOffWeb": "Ahots-mezu bat grabatzeko, baimendu mikrofonoa gune honetarako zure nabigatzailearen ezarpenetan. Ondoren, saiatu berriro.",
     "recordingMicrophoneUnavailable": "Mikrofonoa ez da abiarazi. Egiaztatu konektatuta dagoela eta beste aplikaziorik ez dagoela erabiltzen, eta gero saiatu berriro.",
-    "recordingPaused": "Grabaketa pausatuta"
+    "recordingPaused": "Grabaketa pausatuta",
+    "activityCallSendChatRequest": "Bidali txat-eskaera",
+    "activityCallChatRequestSent": "Txat-eskaera bidalita",
+    "activityCallAcceptChatRequest": "Txat-eskaera onartu"
 }

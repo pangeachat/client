@@ -1900,7 +1900,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-18 13:28:50.337057",
+    "@@last_modified": "2026-12-19 11:19:08.506705",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10826,7 +10826,6 @@
     "botCallHint": "მინიშნება",
     "botCallHintTooltip": "აჩვენე წინადადება, რომლის თქმაც შეგიძლია შემდეგ",
     "botCallHintHeading": "შეგიძლიათ თქვათ",
-    "activityCallCoursemates": "კურსელები",
     "callTimeLeft": "დარჩა {time}",
     "botCallDailyCap": "თქვენ გამოიყენეთ დღევანდელი 3 ბოტის ზარი. სცადეთ ხვალ, ან დაურეკეთ მეგობარს.",
     "botCallNotThisActivity": "ამ აქტივობის თამაში ბოტთან შეუძლებელია.",
@@ -10928,5 +10927,8 @@
     "recordingMicrophoneOffApp": "ხმოვანი შეტყობინების ჩასაწერად, მიეცით Pangea Chat-ს მიკროფონის გამოყენების ნებართვა თქვენი მოწყობილობის პარამეტრებში. შემდეგ სცადეთ ხელახლა.",
     "recordingMicrophoneOffWeb": "ხმოვანი შეტყობინების ჩასაწერად, მიეცით მიკროფონის ნებართვა ამ საიტისთვის თქვენი ბრაუზერის პარამეტრებში. შემდეგ სცადეთ ხელახლა.",
     "recordingMicrophoneUnavailable": "მიკროფონი არ ჩაირთო. შეამოწმეთ, რომ ის დაკავშირებულია და რომ სხვა აპლიკაცია არ იყენებს მას, შემდეგ სცადეთ ხელახლა.",
-    "recordingPaused": "ჩაწერა შეჩერებულია"
+    "recordingPaused": "ჩაწერა შეჩერებულია",
+    "activityCallSendChatRequest": "ჩეთის მოთხოვნის გაგზავნა",
+    "activityCallChatRequestSent": "ჩეთის მოთხოვნა გაგზავნილია",
+    "activityCallAcceptChatRequest": "ჩეთის მოთხოვნის მიღება"
 }

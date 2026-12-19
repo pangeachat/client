@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-18 13:28:54.608099",
+    "@@last_modified": "2026-12-19 11:19:09.985075",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -9932,7 +9932,6 @@
     "botCallHint": "Hint",
     "botCallHintTooltip": "Toon een zin die je hierna zou kunnen zeggen",
     "botCallHintHeading": "Je zou kunnen zeggen",
-    "activityCallCoursemates": "Klasgenoten",
     "callTimeLeft": "{time} over",
     "botCallDailyCap": "Je hebt de 3 botgesprekken van vandaag gebruikt. Probeer het morgen opnieuw, of bel een vriend.",
     "botCallNotThisActivity": "Deze activiteit kan niet met de bot worden gespeeld.",
@@ -10034,5 +10033,8 @@
     "recordingMicrophoneOffApp": "Om een spraakbericht op te nemen, moet je Pangea Chat toestemming geven om de microfoon te gebruiken in de instellingen van je apparaat. Probeer het daarna opnieuw.",
     "recordingMicrophoneOffWeb": "Om een spraakbericht op te nemen, moet je de microfoon voor deze site toestaan in de instellingen van je browser. Probeer het daarna opnieuw.",
     "recordingMicrophoneUnavailable": "De microfoon is niet gestart. Controleer of deze is aangesloten en of geen andere app deze gebruikt, en probeer het daarna opnieuw.",
-    "recordingPaused": "Opname gepauzeerd"
+    "recordingPaused": "Opname gepauzeerd",
+    "activityCallSendChatRequest": "Stuur chatverzoek",
+    "activityCallChatRequestSent": "Chatverzoek verzonden",
+    "activityCallAcceptChatRequest": "Chatverzoek accepteren"
 }

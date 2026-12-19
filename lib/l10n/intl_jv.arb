@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-18 13:28:49.898358",
+    "@@last_modified": "2026-12-19 11:19:08.408082",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Pitunjuk",
     "botCallHintTooltip": "Tampilake ukara sing bisa diucapake sabanjure",
     "botCallHintHeading": "Kowe bisa ngomong",
-    "activityCallCoursemates": "Kanca kursus",
     "callTimeLeft": "Sisa {time}",
     "botCallDailyCap": "Kowe wis nggunakake 3 telpon bot dina iki. Coba maneh sesuk, utawa telpon kanca.",
     "botCallNotThisActivity": "Kegiatan iki ora bisa dimainake karo bot.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Kanggo ngrekam pesen swara, ijini Pangea Chat nggunakake mikropon ing setelan piranti sampeyan. Banjur coba maneh.",
     "recordingMicrophoneOffWeb": "Kanggo ngrekam pesen swara, ijini mikropon kanggo situs iki ing setelan browser sampeyan. Banjur coba maneh.",
     "recordingMicrophoneUnavailable": "Mikropon ora diwiwiti. Priksa manawa wis nyambung lan ora ana aplikasi liyane sing nggunakake, banjur coba maneh.",
-    "recordingPaused": "Rekaman dipause"
+    "recordingPaused": "Rekaman dipause",
+    "activityCallSendChatRequest": "Kirim panjalukan obrolan",
+    "activityCallChatRequestSent": "Panjalukan obrolan dikirim",
+    "activityCallAcceptChatRequest": "Tampa panjaluk obrolan"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-18 13:28:50.573919",
+    "@@last_modified": "2026-12-19 11:19:08.589728",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2562,7 +2562,6 @@
     "botCallHint": "Кеңес",
     "botCallHintTooltip": "Келесі айта алатын сөйлемді көрсету",
     "botCallHintHeading": "Сіз айта аласыз",
-    "activityCallCoursemates": "Курстастар",
     "callTimeLeft": "{time} қалды",
     "botCallDailyCap": "Сіз бүгінгі 3 бот қоңырауын пайдаландыңыз. Ертең қайталап көріңіз немесе досыңызға қоңырау шалыңыз.",
     "botCallNotThisActivity": "Бұл әрекетті ботпен ойнау мүмкін емес.",
@@ -2664,5 +2663,8 @@
     "recordingMicrophoneOffApp": "Дауыстық хабарламаны жазу үшін Pangea Chat қолданбасына құрылғыңыздың параметрлерінде микрофонды пайдалануға рұқсат беріңіз. Содан кейін қайталап көріңіз.",
     "recordingMicrophoneOffWeb": "Дауыстық хабарламаны жазу үшін браузеріңіздің параметрлерінде осы сайтқа микрофонға рұқсат беріңіз. Содан кейін қайталап көріңіз.",
     "recordingMicrophoneUnavailable": "Микрофон іске қосылмады. Оның қосылғанын және оны басқа қолданбаның пайдаланбайтынын тексеріңіз, содан кейін қайталап көріңіз.",
-    "recordingPaused": "Жазу тоқтатылды"
+    "recordingPaused": "Жазу тоқтатылды",
+    "activityCallSendChatRequest": "Чат сұрауын жіберу",
+    "activityCallChatRequestSent": "Чат сұрауы жіберілді",
+    "activityCallAcceptChatRequest": "Чат сұрауын қабылдау"
 }
