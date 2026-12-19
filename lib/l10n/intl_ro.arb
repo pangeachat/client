@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:14.359905",
+    "@@last_modified": "2026-12-19 13:33:19.402251",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10761,5 +10761,6 @@
     "recordingMicrophoneOffWeb": "Pentru a înregistra un mesaj vocal, permite microfonul pentru acest site în setările browserului tău. Apoi încearcă din nou.",
     "recordingMicrophoneUnavailable": "Microfonul nu a pornit. Verifică dacă este conectat și dacă nicio altă aplicație nu îl utilizează, apoi încearcă din nou.",
     "recordingPaused": "Înregistrare întreruptă",
-    "owner": "Proprietar"
+    "owner": "Proprietar",
+    "makeOwnerDescription": "Odată ce faceți acest utilizator proprietar, acesta poate elimina administratori și poate numi alți proprietari, iar este posibil să nu puteți anula această acțiune."
 }

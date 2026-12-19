@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-19 10:08:17.507177",
+    "@@last_modified": "2026-12-19 13:33:21.611568",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10333,5 +10333,6 @@
     "recordingMicrophoneOffWeb": "Sesli mesaj kaydetmek için tarayıcınızın ayarlarında bu site için mikrofona izin verin. Ardından tekrar deneyin.",
     "recordingMicrophoneUnavailable": "Mikrofon başlamadı. Bağlı olduğundan ve başka hiçbir uygulamanın kullanmadığından emin olun, ardından tekrar deneyin.",
     "recordingPaused": "Kayıt duraklatıldı",
-    "owner": "Sahip"
+    "owner": "Sahip",
+    "makeOwnerDescription": "Bu kullanıcıyı sahip yaptığınızda, yöneticileri kaldırabilir ve başka sahipler atayabilir ve bu işlemi geri alamayabilirsiniz."
 }

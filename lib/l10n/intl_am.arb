@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-19 10:07:09.523030",
+    "@@last_modified": "2026-12-19 13:33:13.552245",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "የድምጽ መልእክት ለመቅዳት፣ በዚህ ጣቢያ ማይክሮፎኑን በአሳሽዎ ቅንብሮች ውስጥ ይፍቀዱለት። ከዚያ እንደገና ይሞክሩ።",
     "recordingMicrophoneUnavailable": "ማይክሮፎኑ አልጀመረም። መገናኘቱን እና ሌላ ምንም መተግበሪያ እንደማይጠቀምበት ያረጋግጡ፣ ከዚያ እንደገና ይሞክሩ።",
     "recordingPaused": "ቀረጻ ቆሟል",
-    "owner": "ባለቤት"
+    "owner": "ባለቤት",
+    "makeOwnerDescription": "ይህን ተጠቃሚ ባለቤት ካደረጉት በኋላ አስተዳዳሪዎችን ማስወገድ እና ሌሎች ባለቤቶችን መፍጠር ይችላሉ፣ እና ይህን ለመቀልበስ ላይችሉ ይችላሉ።"
 }

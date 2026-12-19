@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-19 10:07:14.558272",
+    "@@last_modified": "2026-12-19 13:33:20.059539",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10974,5 +10974,6 @@
     "recordingMicrophoneOffWeb": "Za snemanje glasovnega sporočila dovolite mikrofon za to spletno mesto v nastavitvah brskalnika. Nato poskusite znova.",
     "recordingMicrophoneUnavailable": "Mikrofon se ni zagnal. Preverite, ali je povezan in ali ga ne uporablja nobena druga aplikacija, nato poskusite znova.",
     "recordingPaused": "Snemanje zaustavljeno",
-    "owner": "Lastnik"
+    "owner": "Lastnik",
+    "makeOwnerDescription": "Ko tega uporabnika določite za lastnika, lahko odstrani skrbnike in določi druge lastnike, vi pa tega morda ne boste mogli razveljaviti."
 }

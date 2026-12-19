@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-19 10:07:15.240172",
+    "@@last_modified": "2026-12-19 13:33:20.864420",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Pikeun ngarékam pesen sora, idinan mikropon pikeun situs ieu dina setélan panyungsi anjeun. Tuluy coba deui.",
     "recordingMicrophoneUnavailable": "Mikropon teu hurung. Pariksa yén éta geus nyambung sarta teu aya aplikasi séjén nu ngagunakeunana, tuluy coba deui.",
     "recordingPaused": "Ngarekam direureuhkeun",
-    "owner": "Nu boga"
+    "owner": "Nu boga",
+    "makeOwnerDescription": "Sakali anjeun ngajadikeun pangguna ieu salaku nu boga, maranéhna bisa ngahapus admin jeung ngajadikeun nu boga séjén, sarta anjeun moal bisa ngabatalkeun ieu."
 }

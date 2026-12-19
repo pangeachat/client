@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:11.747556",
+    "@@last_modified": "2026-12-19 13:33:15.905133",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10108,5 +10108,6 @@
     "recordingMicrophoneOffWeb": "Untuk merekam pesan suara, izinkan mikrofon untuk situs ini di pengaturan browser Anda. Lalu coba lagi.",
     "recordingMicrophoneUnavailable": "Mikrofon tidak menyala. Periksa apakah sudah terhubung dan tidak ada aplikasi lain yang menggunakannya, lalu coba lagi.",
     "recordingPaused": "Perekaman dijeda",
-    "owner": "Pemilik"
+    "owner": "Pemilik",
+    "makeOwnerDescription": "Setelah Anda menjadikan pengguna ini pemilik, mereka dapat menghapus admin dan menjadikan orang lain pemilik, dan Anda mungkin tidak dapat membatalkan ini."
 }

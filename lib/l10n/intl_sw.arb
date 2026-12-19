@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-19 10:07:15.318520",
+    "@@last_modified": "2026-12-19 13:33:20.883715",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Ili kurekodi ujumbe wa sauti, ruhusu maikrofoni kwa tovuti hii katika mipangilio ya kivinjari chako. Kisha jaribu tena.",
     "recordingMicrophoneUnavailable": "Maikrofoni haikuanza. Hakikisha imeunganishwa na kwamba hakuna programu nyingine inayoitumia, kisha jaribu tena.",
     "recordingPaused": "Kurekodi kumesitishwa",
-    "owner": "Mmiliki"
+    "owner": "Mmiliki",
+    "makeOwnerDescription": "Mara tu unapomfanya mtumiaji huyu kuwa mmiliki, anaweza kuondoa wasimamizi na kuwafanya wengine kuwa wamiliki, na huenda usiweze kutengua hili."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-19 10:07:12.530255",
+    "@@last_modified": "2026-12-19 13:33:17.597140",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Fir eng Stëmmmeldung opzehuelen, erlaabt de Mikrofon fir dëse Site an den Astellunge vun Ärem Browser. Probéiert et dann nach eng Kéier.",
     "recordingMicrophoneUnavailable": "De Mikrofon huet net ugefaang. Kontrolléiert datt en ugeschloss ass an datt keng aner App en benotzt, da probéiert et nach eng Kéier.",
     "recordingPaused": "Opnam pauséiert",
-    "owner": "Besëtzer"
+    "owner": "Besëtzer",
+    "makeOwnerDescription": "Soubal Dir dëse Benotzer zum Besëtzer maacht, kann hien Administrateuren ewechhuelen an aner Besëtzer ernennen, an Dir kënnt dëst eventuell net méi réckgängeg maachen."
 }

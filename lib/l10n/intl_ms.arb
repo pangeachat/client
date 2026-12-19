@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-19 10:07:13.191873",
+    "@@last_modified": "2026-12-19 13:33:18.318117",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Untuk merakam mesej suara, benarkan mikrofon untuk tapak ini dalam tetapan pelayar anda. Kemudian cuba lagi.",
     "recordingMicrophoneUnavailable": "Mikrofon tidak bermula. Semak sama ada ia disambungkan dan tiada aplikasi lain yang menggunakannya, kemudian cuba lagi.",
     "recordingPaused": "Rakaman dijeda",
-    "owner": "Pemilik"
+    "owner": "Pemilik",
+    "makeOwnerDescription": "Setelah anda menjadikan pengguna ini pemilik, mereka boleh mengalih keluar pentadbir dan menjadikan pemilik lain, dan anda mungkin tidak dapat membatalkan tindakan ini."
 }

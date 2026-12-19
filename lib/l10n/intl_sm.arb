@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-19 10:07:14.764036",
+    "@@last_modified": "2026-12-19 13:33:20.442428",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Ina ia pu'eina se fe'au leo, fa'ataga le masini faaleotele leo mo lenei 'upega tafa'ilagi i fa'atonuga o lau su'esu'ega. Ona toe taumafai lea.",
     "recordingMicrophoneUnavailable": "E le'i amata le masini faaleotele leo. Siaki ua feso'ota'i ma e leai se isi app o lo'o fa'aaogaina, ona toe taumafai lea.",
     "recordingPaused": "Ua taofi le pu'eina",
-    "owner": "Pule"
+    "owner": "Pule",
+    "makeOwnerDescription": "O le taimi lava e te faia ai lenei tagata faʻaaoga ma pule, e mafai ona latou aveese pule ma faia isi pule, ma atonu e le mafai ona e toe faʻafoʻiina lenei mea."
 }

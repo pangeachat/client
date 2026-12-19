@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-19 10:07:09.620810",
+    "@@last_modified": "2026-12-19 13:33:13.179497",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Səsli mesaj yazmaq üçün brauzerinizin parametrlərində bu sayt üçün mikrofona icazə verin. Sonra yenidən cəhd edin.",
     "recordingMicrophoneUnavailable": "Mikrofon işə düşmədi. Qoşulduğundan və başqa heç bir tətbiqin onu istifadə etmədiyindən əmin olun, sonra yenidən cəhd edin.",
     "recordingPaused": "Yazı dayandırıldı",
-    "owner": "Sahib"
+    "owner": "Sahib",
+    "makeOwnerDescription": "Bu istifadəçini sahibi etdikdən sonra, o, adminləri silə və başqa sahiblər təyin edə bilər, və siz bunu geri qaytara bilməyəcəksiniz."
 }

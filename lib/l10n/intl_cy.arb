@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-19 10:07:10.357337",
+    "@@last_modified": "2026-12-19 13:33:14.052708",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "I recordio neges llais, caniatewch y meicroffon ar gyfer y wefan hon yn gosodiadau eich porwr. Yna rhowch gynnig arall arni.",
     "recordingMicrophoneUnavailable": "Ni ddechreuodd y meicroffon. Gwiriwch ei fod wedi'i gysylltu ac nad oes unrhyw ap arall yn ei ddefnyddio, yna rhowch gynnig arall arni.",
     "recordingPaused": "Recordio wedi'i oedi",
-    "owner": "Perchennog"
+    "owner": "Perchennog",
+    "makeOwnerDescription": "Unwaith y byddwch chi'n gwneud y defnyddiwr hwn yn berchennog, gallant dynnu gweinyddwyr a gwneud perchnogion eraill, ac efallai na fyddwch chi'n gallu dadwneud hyn."
 }

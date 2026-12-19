@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-19 10:07:10.225470",
+    "@@last_modified": "2026-12-19 13:33:13.964717",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10949,5 +10949,6 @@
     "recordingMicrophoneOffWeb": "For at optage en talebesked skal du give tilladelse til mikrofonen for dette websted i din browsers indstillinger. Prøv derefter igen.",
     "recordingMicrophoneUnavailable": "Mikrofonen startede ikke. Tjek, at den er tilsluttet, og at ingen anden app bruger den, og prøv derefter igen.",
     "recordingPaused": "Optagelse sat på pause",
-    "owner": "Ejer"
+    "owner": "Ejer",
+    "makeOwnerDescription": "Når du gør denne bruger til ejer, kan de fjerne administratorer og gøre andre til ejere, og du kan muligvis ikke fortryde dette."
 }

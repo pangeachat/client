@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-19 10:08:18.540849",
+    "@@last_modified": "2026-12-19 13:33:22.991159",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Láti gba ifiranṣẹ́ ohùn sílẹ̀, fàyè gba gbohungbohun fún ojúlé yìí nínú àwọn ètò aṣàwákiri rẹ. Lẹ́yìn náà tún gbìyànjú.",
     "recordingMicrophoneUnavailable": "Gbohungbohun kò bẹ̀rẹ̀. Ṣàyẹ̀wò pé ó ti sopọ̀ àti pé kò sí ohun èlò mìíràn tí ó ń lò ó, lẹ́yìn náà tún gbìyànjú.",
     "recordingPaused": "Ìgbàsílẹ̀ ti dádúró",
-    "owner": "Olùní"
+    "owner": "Olùní",
+    "makeOwnerDescription": "Ní kété tí o bá sọ olúgbàwọlé yìí di onílé, wọ́n lè yọ àwọn alábòójútó kúrò, kí wọ́n sì sọ àwọn mìíràn di onílé, o sì lè máà lè yí èyí padà."
 }

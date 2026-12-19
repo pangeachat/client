@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-19 10:07:13.420864",
+    "@@last_modified": "2026-12-19 13:33:17.364122",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Ut nuntium vocis memorias, permitte microphonum huic situ in uncinis navigatri tui. Deinde iterum tenta.",
     "recordingMicrophoneUnavailable": "Microphonum non incepit. Compesce ut coniunctum sit et ut nulla alia applicatio eo utatur, deinde iterum tenta.",
     "recordingPaused": "Registratio intermissa",
-    "owner": "Dominus"
+    "owner": "Dominus",
+    "makeOwnerDescription": "Postquam hunc usorem dominum feceris, administratores removere et alios dominos facere poterit, et hoc fortasse rescindere non poteris."
 }

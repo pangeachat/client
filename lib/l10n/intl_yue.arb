@@ -1226,7 +1226,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-19 10:07:18.333745",
+    "@@last_modified": "2026-12-19 13:33:22.219404",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10986,5 +10986,6 @@
     "recordingMicrophoneOffWeb": "要錄製語音訊息，請在瀏覽器設定中允許此網站使用麥克風。然後再試一次。",
     "recordingMicrophoneUnavailable": "麥克風未啟動。請檢查它是否已連接以及沒有其他應用程式正在使用它，然後再試一次。",
     "recordingPaused": "錄音已暫停",
-    "owner": "擁有者"
+    "owner": "擁有者",
+    "makeOwnerDescription": "一旦你將此用戶設為擁有者，佢哋就可以移除管理員同埋設定其他擁有者，而你可能無法撤銷此操作。"
 }

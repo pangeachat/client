@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:16.681115",
+    "@@last_modified": "2026-12-19 13:33:21.787701",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7386,5 +7386,6 @@
     "recordingMicrophoneOffWeb": "Để ghi âm tin nhắn thoại, hãy cho phép micrô cho trang web này trong cài đặt trình duyệt của bạn. Sau đó thử lại.",
     "recordingMicrophoneUnavailable": "Micrô không khởi động. Kiểm tra xem nó đã được kết nối và không có ứng dụng nào khác đang sử dụng nó, sau đó thử lại.",
     "recordingPaused": "Đã tạm dừng ghi âm",
-    "owner": "Chủ sở hữu"
+    "owner": "Chủ sở hữu",
+    "makeOwnerDescription": "Khi bạn đã đặt người dùng này làm chủ sở hữu, họ có thể xóa quản trị viên và đặt những người khác làm chủ sở hữu, và bạn có thể không thể hoàn tác thao tác này."
 }

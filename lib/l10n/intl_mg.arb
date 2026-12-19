@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-19 10:07:12.746464",
+    "@@last_modified": "2026-12-19 13:33:17.775587",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Handraketana hafatra am-peo, avelao ny mikrôfona ho an'ity tranonkala ity ao amin'ny fanovana ny navigateur-nao. Dia andramo indray.",
     "recordingMicrophoneUnavailable": "Tsy nanomboka ny mikrôfona. Hamarino fa mifandray izy ary tsy misy fampiharana hafa mampiasa azy, dia andramo indray.",
     "recordingPaused": "Najanona ny fandraisam-peo",
-    "owner": "Tompony"
+    "owner": "Tompony",
+    "makeOwnerDescription": "Raha vao ataonao tompon'ny kaonty ity mpampiasa ity, dia afaka manala mpitantana izy ary manao tompon'ny kaonty hafa, ary mety tsy ho afaka hanafoana izany ianao."
 }

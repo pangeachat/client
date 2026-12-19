@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-19 10:07:09.986509",
+    "@@last_modified": "2026-12-19 13:33:13.652368",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Per arregistrà un missaghju vocale, permettite u microfonu per stu situ in i paràmetri di u vostru navigatore. Dopu pruvate di novu.",
     "recordingMicrophoneUnavailable": "U microfonu ùn hà micca principiatu. Verificate ch'ellu sia cunnessu è chì nisun'altra app ùn l'utilizeghja, dopu pruvate di novu.",
     "recordingPaused": "Registrazione in pausa",
-    "owner": "Pruprietariu"
+    "owner": "Pruprietariu",
+    "makeOwnerDescription": "Una volta fattu stu utilizatore un pruprietariu, pò caccià l'amministratori è fà altri pruprietari, è pudete micca esse capace di annullà questu."
 }

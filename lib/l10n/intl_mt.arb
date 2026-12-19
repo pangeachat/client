@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-19 10:07:13.252233",
+    "@@last_modified": "2026-12-19 13:33:18.381088",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Biex tirrekordja messaġġ bil-vuċi, ħalli l-mikrofonu għal dan is-sit fis-settings tal-browser tiegħek. Imbagħad erġa' pprova.",
     "recordingMicrophoneUnavailable": "Il-mikrofonu ma bediex. Iċċekkja li huwa konness u li l-ebda app oħra ma qed tużah, imbagħad erġa' pprova.",
     "recordingPaused": "Ir-reġistrazzjoni waqfet",
-    "owner": "Sid"
+    "owner": "Sid",
+    "makeOwnerDescription": "Ladarba tagħmel lil dan l-utent sid, jista' jneħħi amministraturi u jagħmel sidien oħra, u jista' jkun li ma tkunx tista' tneħħi dan."
 }

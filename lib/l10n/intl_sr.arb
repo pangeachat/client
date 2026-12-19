@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:15.883330",
+    "@@last_modified": "2026-12-19 13:33:20.834244",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10978,5 +10978,6 @@
     "recordingMicrophoneOffWeb": "Da biste snimili glasovnu poruku, dozvolite mikrofon za ovaj sajt u podešavanjima vašeg pretraživača. Zatim pokušajte ponovo.",
     "recordingMicrophoneUnavailable": "Mikrofon se nije pokrenuo. Proverite da li je povezan i da ga nijedna druga aplikacija ne koristi, pa pokušajte ponovo.",
     "recordingPaused": "Snimanje pauzirano",
-    "owner": "Vlasnik"
+    "owner": "Vlasnik",
+    "makeOwnerDescription": "Kada ovog korisnika učinite vlasnikom, on može uklanjati administratore i postavljati druge vlasnike, a vi možda nećete moći da poništite ovu radnju."
 }

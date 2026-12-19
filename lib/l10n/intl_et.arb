@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-19 10:07:10.400184",
+    "@@last_modified": "2026-12-19 13:33:14.341071",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10032,5 +10032,6 @@
     "recordingMicrophoneOffWeb": "Häälsõnumi salvestamiseks lubage selle saidi mikrofon oma brauseri seadetes. Seejärel proovige uuesti.",
     "recordingMicrophoneUnavailable": "Mikrofon ei käivitunud. Kontrollige, kas see on ühendatud ja et ükski teine rakendus seda ei kasuta, seejärel proovige uuesti.",
     "recordingPaused": "Salvestamine peatatud",
-    "owner": "Omanik"
+    "owner": "Omanik",
+    "makeOwnerDescription": "Kui olete selle kasutaja omanikuks määranud, saab ta eemaldada administraatoreid ja määrata teisi omanikke ning te ei pruugi seda tagasi võtta."
 }

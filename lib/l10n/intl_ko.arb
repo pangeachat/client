@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:12.261767",
+    "@@last_modified": "2026-12-19 13:33:16.848099",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10228,5 +10228,6 @@
     "recordingMicrophoneOffWeb": "음성 메시지를 녹음하려면 브라우저 설정에서 이 사이트의 마이크를 허용하세요. 그런 다음 다시 시도하세요.",
     "recordingMicrophoneUnavailable": "마이크가 시작되지 않았습니다. 연결되어 있고 다른 앱에서 사용하고 있지 않은지 확인한 후 다시 시도하세요.",
     "recordingPaused": "녹음 일시중지됨",
-    "owner": "소유자"
+    "owner": "소유자",
+    "makeOwnerDescription": "이 사용자를 소유자로 지정하면 관리자를 제거하고 다른 소유자를 지정할 수 있으며, 이 작업은 취소할 수 없습니다."
 }

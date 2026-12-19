@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-19 10:07:12.198082",
+    "@@last_modified": "2026-12-19 13:33:17.043330",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Fɔ rɛkɔd vɔys mɛsej, alaw di maykrofon fɔ dis sayt insay yu brauza in sɛtin dɛn. Dɛn tray igen.",
     "recordingMicrophoneUnavailable": "Di maykrofon nɔ stat. Chɛk se i kɔnɛkt ɛn se nɔ ɔda ap nɔ de yuz am, dɛn tray igen.",
     "recordingPaused": "Dɛn dɔn stɔp fɔ rikɔd",
-    "owner": "Ona"
+    "owner": "Ona",
+    "makeOwnerDescription": "If yu mek dis yuza di ona, de go ebul fɔ pul admin dɛn ɛn mek ɔda ɔna dɛn, ɛn yu nɔ go ebul fɔ chenj dis bak."
 }

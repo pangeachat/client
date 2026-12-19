@@ -2043,7 +2043,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-19 10:07:10.747950",
+    "@@last_modified": "2026-12-19 13:33:14.609576",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10889,5 +10889,6 @@
     "recordingMicrophoneOffWeb": "Para mag-record ng voice message, payagan ang mikropono para sa site na ito sa mga setting ng iyong browser. Pagkatapos ay subukang muli.",
     "recordingMicrophoneUnavailable": "Hindi nagsimula ang mikropono. Suriin kung nakakonekta ito at walang ibang app ang gumagamit nito, pagkatapos ay subukang muli.",
     "recordingPaused": "Naka-pause ang pagre-record",
-    "owner": "May-ari"
+    "owner": "May-ari",
+    "makeOwnerDescription": "Kapag ginawa mong may-ari ang user na ito, maaari nilang alisin ang mga admin at gumawa ng iba pang may-ari, at maaaring hindi mo na ito mabawi."
 }

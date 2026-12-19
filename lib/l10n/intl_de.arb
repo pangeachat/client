@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-19 10:07:10.124352",
+    "@@last_modified": "2026-12-19 13:33:13.920287",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10022,5 +10022,6 @@
     "recordingMicrophoneOffWeb": "Um eine Sprachnachricht aufzunehmen, erlaube das Mikrofon für diese Seite in den Einstellungen deines Browsers. Versuche es dann erneut.",
     "recordingMicrophoneUnavailable": "Das Mikrofon wurde nicht gestartet. Überprüfe, ob es angeschlossen ist und keine andere App es verwendet, und versuche es dann erneut.",
     "recordingPaused": "Aufnahme pausiert",
-    "owner": "Inhaber"
+    "owner": "Inhaber",
+    "makeOwnerDescription": "Sobald Sie diesen Benutzer zum Eigentümer ernennen, kann er Administratoren entfernen und andere Eigentümer ernennen, und Sie können dies möglicherweise nicht rückgängig machen."
 }

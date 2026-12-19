@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-19 10:07:10.644958",
+    "@@last_modified": "2026-12-19 13:33:14.372132",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10035,5 +10035,6 @@
     "recordingMicrophoneOffWeb": "Ahots-mezu bat grabatzeko, baimendu mikrofonoa gune honetarako zure nabigatzailearen ezarpenetan. Ondoren, saiatu berriro.",
     "recordingMicrophoneUnavailable": "Mikrofonoa ez da abiarazi. Egiaztatu konektatuta dagoela eta beste aplikaziorik ez dagoela erabiltzen, eta gero saiatu berriro.",
     "recordingPaused": "Grabaketa pausatuta",
-    "owner": "Jabea"
+    "owner": "Jabea",
+    "makeOwnerDescription": "Erabiltzaile hau jabe bihurtzen duzunean, administratzaileak kendu eta beste jabe batzuk izendatu ahal izango ditu, eta baliteke hori desegin ezin izatea."
 }

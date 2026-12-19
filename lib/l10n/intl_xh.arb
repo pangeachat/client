@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-19 10:07:17.677036",
+    "@@last_modified": "2026-12-19 13:33:22.168858",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Ukuze urekhode isigidimi selizwi, vumela imakrofoni yale sayithi kuseto lwesikhangeli sakho. Emva koko zama kwakhona.",
     "recordingMicrophoneUnavailable": "Imakrofoni ayiqalanga. Khangela ukuba iqhagamshelwe kwaye akukho enye iapp eyisebenzisayo, emva koko zama kwakhona.",
     "recordingPaused": "Ukuqoshwa kumisiwe okwethutyana",
-    "owner": "Umnini"
+    "owner": "Umnini",
+    "makeOwnerDescription": "Wakuba umenzile lo msebenzisi umnini, angasusa abalawuli kwaye enze abanye abanini, kwaye usenokungakwazi ukuyibuyisela umva le nto."
 }

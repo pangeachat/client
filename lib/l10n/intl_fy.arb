@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-19 10:07:10.902842",
+    "@@last_modified": "2026-12-19 13:33:14.916262",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Om in stimberjocht op te nimmen, tastean de mikrofoan foar dizze side yn de ynstellings fan jo browser. Besykje it dan opnij.",
     "recordingMicrophoneUnavailable": "De mikrofoan is net start. Kontrolearje oft it ferbûn is en oft gjin oare app it brûkt, besykje it dan opnij.",
     "recordingPaused": "Opname pauzearre",
-    "owner": "Eigner"
+    "owner": "Eigner",
+    "makeOwnerDescription": "Sadree't jo dizze brûker in eigner meitsje, kinne se behearders fuortsmite en oare eigners meitsje, en jo kinne dit miskien net weromdraaie."
 }

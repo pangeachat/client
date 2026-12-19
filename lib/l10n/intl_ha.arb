@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-19 10:07:11.093100",
+    "@@last_modified": "2026-12-19 13:33:15.302917",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Don yin rikodin saƙon murya, ba da izinin makirfon don wannan shafin a cikin saitunan burauzarka. Sannan ka sake gwadawa.",
     "recordingMicrophoneUnavailable": "Makirfon bai fara ba. Bincika cewa an haɗa shi kuma babu wata manhaja da ke amfani da shi, sannan ka sake gwadawa.",
     "recordingPaused": "An dakatar da rikodi",
-    "owner": "Mai shi"
+    "owner": "Mai shi",
+    "makeOwnerDescription": "Da zarar ka mai da wannan mai amfani mai shi, zai iya cire masu gudanarwa da kuma sanya wasu masu shi, kuma mai yiwuwa ba za ka iya warware wannan ba."
 }

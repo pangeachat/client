@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-19 10:07:11.334021",
+    "@@last_modified": "2026-12-19 13:33:15.710082",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Pou anrejistre yon mesaj vwa, pèmèt mikwofòn nan pou sit sa a nan paramèt navigatè w la. Lè sa a, eseye ankò.",
     "recordingMicrophoneUnavailable": "Mikwofòn nan pa t kòmanse. Tcheke si li konekte e si pa gen okenn lòt aplikasyon k ap itilize l, lè sa a eseye ankò.",
     "recordingPaused": "Anrejistreman an poz",
-    "owner": "Pwopriyetè"
+    "owner": "Pwopriyetè",
+    "makeOwnerDescription": "Yon fwa ou fè itilizatè sa a yon pwopriyetè, li ka retire admin epi fè lòt pwopriyetè, epi ou ka pa kapab defèt sa."
 }

@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-19 10:07:10.685308",
+    "@@last_modified": "2026-12-19 13:33:14.396922",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10072,5 +10072,6 @@
     "recordingMicrophoneOffWeb": "Voit tallentaa ääniviestin sallimalla mikrofonin tälle sivustolle selaimesi asetuksissa. Yritä sitten uudelleen.",
     "recordingMicrophoneUnavailable": "Mikrofoni ei käynnistynyt. Tarkista, että se on kytketty ja ettei mikään muu sovellus käytä sitä, ja yritä sitten uudelleen.",
     "recordingPaused": "Tallennus keskeytetty",
-    "owner": "Omistaja"
+    "owner": "Omistaja",
+    "makeOwnerDescription": "Kun teet tästä käyttäjästä omistajan, hän voi poistaa ylläpitäjiä ja tehdä muista omistajia, etkä välttämättä voi kumota tätä."
 }

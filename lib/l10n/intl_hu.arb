@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-19 10:07:11.365847",
+    "@@last_modified": "2026-12-19 13:33:15.783092",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10138,5 +10138,6 @@
     "recordingMicrophoneOffWeb": "Hangüzenet rögzítéséhez engedélyezze a mikrofont ehhez az oldalhoz a böngésző beállításaiban. Ezután próbálja újra.",
     "recordingMicrophoneUnavailable": "A mikrofon nem indult el. Ellenőrizze, hogy csatlakoztatva van-e, és hogy más alkalmazás nem használja-e, majd próbálja újra.",
     "recordingPaused": "Felvétel szünetel",
-    "owner": "Tulajdonos"
+    "owner": "Tulajdonos",
+    "makeOwnerDescription": "Ha ezt a felhasználót tulajdonossá teszi, eltávolíthatja az adminisztrátorokat és más tulajdonosokat is kinevezhet, és előfordulhat, hogy ezt nem tudja visszavonni."
 }

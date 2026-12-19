@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-19 10:07:16.032183",
+    "@@last_modified": "2026-12-19 13:33:20.276745",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Për të regjistruar një mesazh zanor, lejoni mikrofonin për këtë faqe në cilësimet e shfletuesit tuaj. Pastaj provoni përsëri.",
     "recordingMicrophoneUnavailable": "Mikrofoni nuk u ndez. Kontrolloni që është i lidhur dhe që asnjë aplikacion tjetër nuk po e përdor, pastaj provoni përsëri.",
     "recordingPaused": "Regjistrimi u ndërpre",
-    "owner": "Pronar"
+    "owner": "Pronar",
+    "makeOwnerDescription": "Pasi ta bëni këtë përdorues pronar, ai mund të heqë administratorët dhe të bëjë pronarë të tjerë, dhe ju mund të mos jeni në gjendje ta anuloni këtë."
 }

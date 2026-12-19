@@ -3512,7 +3512,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-19 10:07:10.737069",
+    "@@last_modified": "2026-12-19 13:33:15.051595",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10046,5 +10046,6 @@
     "recordingMicrophoneOffWeb": "Chun teachtaireacht ghutha a thaifeadadh, ceadaigh an micreafón don suíomh seo i socruithe do bhrabhsálaí. Ansin bain triail eile as.",
     "recordingMicrophoneUnavailable": "Níor thosaigh an micreafón. Seiceáil go bhfuil sé ceangailte agus nach bhfuil aon aip eile á úsáid, ansin bain triail eile as.",
     "recordingPaused": "Taifeadadh curtha ar sos",
-    "owner": "Úinéir"
+    "owner": "Úinéir",
+    "makeOwnerDescription": "Nuair a dhéanann tú úinéir den úsáideoir seo, is féidir leo riarthóirí a bhaint agus úinéirí eile a dhéanamh, agus b'fhéidir nach mbeidh tú in ann é seo a chealú."
 }

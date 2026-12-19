@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:09.894682",
+    "@@last_modified": "2026-12-19 13:33:13.597029",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10162,5 +10162,6 @@
     "recordingMicrophoneOffWeb": "Per gravar un missatge de veu, permet el micròfon per a aquest lloc a la configuració del teu navegador. Després torna-ho a provar.",
     "recordingMicrophoneUnavailable": "El micròfon no s'ha iniciat. Comprova que estigui connectat i que cap altra aplicació l'estigui utilitzant, després torna-ho a provar.",
     "recordingPaused": "Enregistrament en pausa",
-    "owner": "Propietari"
+    "owner": "Propietari",
+    "makeOwnerDescription": "Un cop facis aquest usuari propietari, podrà eliminar administradors i fer altres propietaris, i potser no podràs desfer-ho."
 }

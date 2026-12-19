@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-19 10:07:17.494649",
+    "@@last_modified": "2026-12-19 13:33:22.268454",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10039,5 +10039,6 @@
     "recordingMicrophoneOffWeb": "Ovozli xabar yozish uchun brauzeringiz sozlamalarida ushbu sayt uchun mikrofonga ruxsat bering. Keyin qayta urinib ko‘ring.",
     "recordingMicrophoneUnavailable": "Mikrofon ishga tushmadi. Uning ulanganligini va boshqa ilova uni ishlatmayotganligini tekshiring, keyin qayta urinib ko‘ring.",
     "recordingPaused": "Yozish toʻxtatildi",
-    "owner": "Egasi"
+    "owner": "Egasi",
+    "makeOwnerDescription": "Ushbu foydalanuvchini egasiga aylantirganingizdan so‘ng, u administratorlarni olib tashlashi va boshqa egalarni tayinlashi mumkin, va siz buni bekor qila olmasligingiz mumkin."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-19 10:07:10.191732",
+    "@@last_modified": "2026-12-19 13:33:13.743408",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10523,5 +10523,6 @@
     "recordingMicrophoneOffWeb": "Chcete-li nahrát hlasovou zprávu, povolte mikrofon pro tento web v nastavení vašeho prohlížeče. Poté to zkuste znovu.",
     "recordingMicrophoneUnavailable": "Mikrofon se nespustil. Zkontrolujte, zda je připojen a zda jej nepoužívá žádná jiná aplikace, a poté to zkuste znovu.",
     "recordingPaused": "Nahrávání pozastaveno",
-    "owner": "Vlastník"
+    "owner": "Vlastník",
+    "makeOwnerDescription": "Jakmile z tohoto uživatele uděláte vlastníka, bude moci odebírat administrátory a jmenovat další vlastníky, a vy to možná nebudete moci vrátit zpět."
 }

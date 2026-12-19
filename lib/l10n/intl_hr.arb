@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-19 10:07:11.300374",
+    "@@last_modified": "2026-12-19 13:33:15.591104",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10468,5 +10468,6 @@
     "recordingMicrophoneOffWeb": "Za snimanje glasovne poruke, dopustite mikrofon za ovu stranicu u postavkama vašeg preglednika. Zatim pokušajte ponovno.",
     "recordingMicrophoneUnavailable": "Mikrofon se nije pokrenuo. Provjerite je li spojen i da ga ne koristi druga aplikacija, zatim pokušajte ponovno.",
     "recordingPaused": "Snimanje pauzirano",
-    "owner": "Vlasnik"
+    "owner": "Vlasnik",
+    "makeOwnerDescription": "Nakon što ovog korisnika postavite za vlasnika, on može uklanjati administratore i postavljati druge vlasnike, a vi to možda nećete moći poništiti."
 }

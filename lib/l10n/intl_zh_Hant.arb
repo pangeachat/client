@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:49.280503",
+    "@@last_modified": "2026-12-19 13:33:22.418151",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10141,5 +10141,6 @@
     "recordingMicrophoneOffWeb": "若要錄製語音訊息，請在您的瀏覽器設定中允許此網站使用麥克風。然後再試一次。",
     "recordingMicrophoneUnavailable": "麥克風未啟動。請檢查它是否已連接且沒有其他應用程式正在使用它，然後再試一次。",
     "recordingPaused": "錄音已暫停",
-    "owner": "擁有者"
+    "owner": "擁有者",
+    "makeOwnerDescription": "一旦您將此使用者設為擁有者，他們就可以移除管理員並設定其他擁有者，而您可能無法撤銷此操作。"
 }

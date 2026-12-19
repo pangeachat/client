@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-19 10:07:10.699320",
+    "@@last_modified": "2026-12-19 13:33:15.539004",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Gus teachdaireachd-gutha a chlàradh, leig leis a' mhicreofon airson an làraich seo ann an roghainnean do bhrabhsair. An uairsin feuch a-rithist.",
     "recordingMicrophoneUnavailable": "Cha do thòisich am micreofon. Dèan cinnteach gu bheil e ceangailte agus nach eil aplacaid eile ga chleachdadh, an uairsin feuch a-rithist.",
     "recordingPaused": "Clàradh air a stad",
-    "owner": "Sealbhair"
+    "owner": "Sealbhair",
+    "makeOwnerDescription": "Cho luath 's a nì thu an neach-cleachdaidh seo na shealbhadair, faodaidh iad rianadairean a thoirt air falbh agus sealbhadairean eile a dhèanamh, agus is dòcha nach bi e comasach dhut seo a chur air ais."
 }

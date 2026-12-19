@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-19 10:07:09.788280",
+    "@@last_modified": "2026-12-19 13:33:12.926336",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Da biste snimili glasovnu poruku, dozvolite mikrofon za ovu stranicu u postavkama vašeg preglednika. Zatim pokušajte ponovo.",
     "recordingMicrophoneUnavailable": "Mikrofon se nije pokrenuo. Provjerite je li povezan i da ga ne koristi nijedna druga aplikacija, zatim pokušajte ponovo.",
     "recordingPaused": "Snimanje pauzirano",
-    "owner": "Vlasnik"
+    "owner": "Vlasnik",
+    "makeOwnerDescription": "Kada ovog korisnika učinite vlasnikom, on može uklanjati administratore i postavljati druge vlasnike, a vi to možda nećete moći poništiti."
 }

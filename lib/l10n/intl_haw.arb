@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-19 10:07:11.229916",
+    "@@last_modified": "2026-12-19 13:33:15.325243",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "No ka hoʻopaʻa ʻana i ka leka uila leo, e ʻae i ka microphone no kēia pūnaewele ma nā hoʻonohonoho o kāu polokalamu kele pūnaewele. A laila e hoʻāʻo hou.",
     "recordingMicrophoneUnavailable": "ʻAʻole i hoʻomaka ka microphone. E nānā ua hoʻopili ʻia a ʻaʻohe polokalamu ʻē aʻe e hoʻohana ana, a laila e hoʻāʻo hou.",
     "recordingPaused": "Ua hoʻomaha ʻia ke hoʻopaʻa leo ʻana",
-    "owner": "Mea nona"
+    "owner": "Mea nona",
+    "makeOwnerDescription": "Ke hoʻolilo ʻoe i kēia mea hoʻohana i mea nona, hiki iā ia ke wehe i nā luna hoʻomalu a hoʻolilo i nā mea ʻē aʻe i mau nona, a ʻaʻole paha hiki iā ʻoe ke hoʻihoʻi i kēia."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-19 10:07:10.932757",
+    "@@last_modified": "2026-12-19 13:33:15.109516",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10035,5 +10035,6 @@
     "recordingMicrophoneOffWeb": "Para gravar unha mensaxe de voz, permite o micrófono para este sitio na configuración do teu navegador. Despois téntao de novo.",
     "recordingMicrophoneUnavailable": "O micrófono non se iniciou. Comproba que estea conectado e que ningunha outra aplicación o estea usando, despois téntao de novo.",
     "recordingPaused": "Gravación en pausa",
-    "owner": "Propietario"
+    "owner": "Propietario",
+    "makeOwnerDescription": "Unha vez que fagas a este usuario propietario, poderá eliminar administradores e facer outros propietarios, e quizais non poidas desfacer isto."
 }

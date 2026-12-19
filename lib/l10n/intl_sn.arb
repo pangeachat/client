@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-19 10:07:14.925318",
+    "@@last_modified": "2026-12-19 13:33:21.074023",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Kuti urecode meseji yezwi, bvumira maikorofoni yesaiti ino muzvirongwa zvebhurausa rako. Wobva waedza zvakare.",
     "recordingMicrophoneUnavailable": "Maikorofoni haina kutanga. Tarisa kuti yakabatana uye kuti hapana imwe app iri kuishandisa, wobva waedza zvakare.",
     "recordingPaused": "Kurekodha kwakamira",
-    "owner": "Muridzi"
+    "owner": "Muridzi",
+    "makeOwnerDescription": "Kana wangogadzira mushandisi uyu muridzi, anogona kubvisa vatariri uye kugadzira vamwe varidzi, uye unogona kusakwanisa kudzima izvi."
 }

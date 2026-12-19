@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-19 10:07:09.396980",
+    "@@last_modified": "2026-12-19 13:33:12.917443",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2665,5 +2665,6 @@
     "recordingMicrophoneOffWeb": "Om 'n stemposboodskap op te neem, laat die mikrofoon vir hierdie webwerf toe in jou blaaier se instellings. Probeer dan weer.",
     "recordingMicrophoneUnavailable": "Die mikrofoon het nie begin nie. Kontroleer dat dit gekoppel is en dat geen ander toepassing dit gebruik nie, probeer dan weer.",
     "recordingPaused": "Opname onderbreek",
-    "owner": "Eienaar"
+    "owner": "Eienaar",
+    "makeOwnerDescription": "Sodra jy hierdie gebruiker 'n eienaar maak, kan hulle administrateurs verwyder en ander eienaars aanstel, en jy sal dit dalk nie kan ongedaan maak nie."
 }

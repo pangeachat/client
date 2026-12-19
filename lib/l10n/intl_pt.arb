@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 10:07:14.343345",
+    "@@last_modified": "2026-12-19 13:33:19.236794",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10973,5 +10973,6 @@
     "recordingMicrophoneOffWeb": "Para gravar uma mensagem de voz, permita o microfone para este site nas configurações do seu navegador. Depois, tente novamente.",
     "recordingMicrophoneUnavailable": "O microfone não iniciou. Verifique se ele está conectado e se nenhum outro aplicativo o está usando, depois tente novamente.",
     "recordingPaused": "Gravação pausada",
-    "owner": "Proprietário"
+    "owner": "Proprietário",
+    "makeOwnerDescription": "Depois de tornar este usuário um proprietário, ele poderá remover administradores e tornar outros usuários proprietários, e talvez você não consiga desfazer isso."
 }

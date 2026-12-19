@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-19 10:07:10.625993",
+    "@@last_modified": "2026-12-19 13:33:14.714607",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10387,5 +10387,6 @@
     "recordingMicrophoneOffWeb": "Pour enregistrer un message vocal, autorisez le microphone pour ce site dans les paramètres de votre navigateur. Ensuite, réessayez.",
     "recordingMicrophoneUnavailable": "Le microphone n'a pas démarré. Vérifiez qu'il est connecté et qu'aucune autre application ne l'utilise, puis réessayez.",
     "recordingPaused": "Enregistrement en pause",
-    "owner": "Propriétaire"
+    "owner": "Propriétaire",
+    "makeOwnerDescription": "Une fois que vous avez fait de cet utilisateur un propriétaire, il peut supprimer des administrateurs et nommer d'autres propriétaires, et vous pourriez ne pas être en mesure d'annuler cette action."
 }
