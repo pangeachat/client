@@ -10840,7 +10840,6 @@
     "botCallHint": "רמז",
     "botCallHintTooltip": "הצג משפט שתוכל לומר הבא",
     "botCallHintHeading": "אתה יכול לומר",
-    "activityCallCoursemates": "חברים לקורס",
     "callTimeLeft": "נותרו {time}",
     "botCallDailyCap": "ניצלת את 3 שיחות הבוט היומיות שלך. נסה שוב מחר, או התקשר לחבר.",
     "botCallNotThisActivity": "לא ניתן לשחק בפעילות זו עם הבוט.",

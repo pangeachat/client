@@ -10558,7 +10558,6 @@
     "botCallHint": "संकेत",
     "botCallHintTooltip": "एक वाक्य दिखाएँ जो आप आगे कह सकते हैं",
     "botCallHintHeading": "आप कह सकते हैं",
-    "activityCallCoursemates": "सहपाठी",
     "callTimeLeft": "{time} शेष",
     "botCallDailyCap": "आपने आज की 3 बॉट कॉल का उपयोग कर लिया है। कल फिर से प्रयास करें, या किसी दोस्त को कॉल करें।",
     "botCallNotThisActivity": "यह गतिविधि बॉट के साथ नहीं खेली जा सकती।",

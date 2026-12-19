@@ -10420,7 +10420,6 @@
     "botCallHint": "Nápověda",
     "botCallHintTooltip": "Zobrazit větu, kterou byste mohli říct dál",
     "botCallHintHeading": "Mohli byste říct",
-    "activityCallCoursemates": "Spolužáci",
     "callTimeLeft": "Zbývá {time}",
     "botCallDailyCap": "Dnes jste vyčerpali 3 hovory s botem. Zkuste to znovu zítra, nebo zavolejte kamarádovi.",
     "botCallNotThisActivity": "Tuto aktivitu nelze hrát s botem.",

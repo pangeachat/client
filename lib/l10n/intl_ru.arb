@@ -10904,7 +10904,6 @@
     "botCallHint": "Подсказка",
     "botCallHintTooltip": "Показать предложение, которое вы могли бы сказать следующим",
     "botCallHintHeading": "Вы могли бы сказать",
-    "activityCallCoursemates": "Однокурсники",
     "callTimeLeft": "Осталось {time}",
     "botCallDailyCap": "Вы использовали 3 звонка боту на сегодня. Попробуйте снова завтра или позвоните другу.",
     "botCallNotThisActivity": "Это занятие нельзя играть с ботом.",

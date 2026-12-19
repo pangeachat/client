@@ -19,6 +19,7 @@ import 'package:fluffychat/features/bot_call/bot_call_repo.dart';
 import 'package:fluffychat/features/bot_call/bot_call_session.dart';
 import 'package:fluffychat/features/bot_call/live_voice_engine.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_session_button_widget.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/hard_session_call_bar.dart';
 import 'package:fluffychat/routes/chat/calls/call_capture.dart';
 import 'package:fluffychat/routes/chat/calls/call_media.dart';
@@ -184,6 +185,31 @@ void main() {
         ),
       );
 
+  // A direct chat with [peer] that this account has joined, [peer] in it
+  // as [membership].
+  Room dmWith(String peer, String id, Membership membership) {
+    final room = Room(id: id, client: client, membership: Membership.join);
+    room.setState(
+      Event(
+        type: EventTypes.RoomMember,
+        stateKey: peer,
+        content: {'membership': membership.name},
+        eventId: '\$e${counter++}',
+        senderId: peer,
+        originServerTs: DateTime(2026, 12, 3),
+        room: room,
+      ),
+    );
+    client.rooms.add(room);
+    client.accountData['m.direct'] = BasicEvent(
+      type: 'm.direct',
+      content: {
+        peer: [id],
+      },
+    );
+    return room;
+  }
+
   test('the call-a-friend search keeps people by name or user id, ignoring '
       'case, and everyone when nothing is typed', () {
     final room = Room(id: '!friends:x', client: client);
@@ -273,6 +299,9 @@ void main() {
         'b': ActivityRoleModel(id: 'b', userId: '@partner:x', role: 'B'),
       }).toJson(),
     );
+    // The two can call: a direct chat both have joined.
+    final dm = dmWith('@partner:x', '!dm2:x', Membership.join);
+    addTearDown(() => client.rooms.remove(dm));
     final calls = ValueNotifier<call_ui.CallSession?>(liveCall);
     await tester.pumpWidget(
       MaterialApp(
@@ -291,6 +320,82 @@ void main() {
 
     calls.value = null;
     await tester.pumpAndSettle();
+    expect(find.text(l10n.activityCallPartner), findsOneWidget);
+  });
+
+  // A coursemate who joined the open seat calls through a direct chat both
+  // have joined; without one, the bar sends a chat request, and the call
+  // button appears once the other person accepts it (#10184).
+  testWidgets('a partner with no chat both have joined: "Send chat request", '
+      'then "Chat request sent", then Call once they accept', (tester) async {
+    final room = Room(
+      id: '!session5:x',
+      client: client,
+      membership: Membership.join,
+    );
+    put(room, PangeaEventTypes.activityPlan, {
+      'activity_id': 'act',
+      'play_level': 'hard',
+    });
+    put(
+      room,
+      PangeaEventTypes.activityRole,
+      ActivityRolesModel({
+        'a': ActivityRoleModel(id: 'a', userId: client.userID!, role: 'A'),
+        'b': ActivityRoleModel(id: 'b', userId: '@partner:x', role: 'B'),
+      }).toJson(),
+    );
+    // The bug's own case: a joined direct chat the partner has left.
+    final left = dmWith('@partner:x', '!left:x', Membership.leave);
+    addTearDown(() => client.rooms.remove(left));
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: Scaffold(
+          body: HardSessionCallBar(
+            room: room,
+            calls: ValueNotifier<call_ui.CallSession?>(null),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.activityCallPartner), findsNothing);
+    expect(find.text(l10n.activityCallSendChatRequest), findsOneWidget);
+
+    // The request sent: a new direct chat the partner is invited to.
+    client.rooms.remove(left);
+    final asked = dmWith('@partner:x', '!asked:x', Membership.invite);
+    addTearDown(() => client.rooms.remove(asked));
+    client.onSync.add(SyncUpdate(nextBatch: 'asked'));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.activityCallSendChatRequest), findsNothing);
+    expect(find.text(l10n.activityCallPartner), findsNothing);
+    final sent = tester.widget<ActivitySessionCTAButton>(
+      find.widgetWithText(
+        ActivitySessionCTAButton,
+        l10n.activityCallChatRequestSent,
+      ),
+    );
+    expect(sent.onPressed, isNull);
+
+    // They accept: the call button appears without leaving the screen.
+    asked.setState(
+      Event(
+        type: EventTypes.RoomMember,
+        stateKey: '@partner:x',
+        content: {'membership': 'join'},
+        eventId: '\$e${counter++}',
+        senderId: '@partner:x',
+        originServerTs: DateTime(2026, 12, 3),
+        room: asked,
+      ),
+    );
+    client.onSync.add(SyncUpdate(nextBatch: 'accepted'));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.activityCallChatRequestSent), findsNothing);
     expect(find.text(l10n.activityCallPartner), findsOneWidget);
   });
 

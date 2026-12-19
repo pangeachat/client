@@ -10005,7 +10005,6 @@
     "botCallHint": "Petunjuk",
     "botCallHintTooltip": "Tampilkan kalimat yang bisa Anda katakan selanjutnya",
     "botCallHintHeading": "Anda bisa mengatakan",
-    "activityCallCoursemates": "Teman sekelas",
     "callTimeLeft": "Sisa {time}",
     "botCallDailyCap": "Anda telah menggunakan 3 panggilan bot hari ini. Coba lagi besok, atau telepon teman.",
     "botCallNotThisActivity": "Aktivitas ini tidak dapat dimainkan dengan bot.",

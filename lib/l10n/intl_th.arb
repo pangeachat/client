@@ -10558,7 +10558,6 @@
     "botCallHint": "คำใบ้",
     "botCallHintTooltip": "แสดงประโยคที่คุณสามารถพูดต่อไปได้",
     "botCallHintHeading": "คุณสามารถพูดว่า",
-    "activityCallCoursemates": "เพื่อนร่วมชั้น",
     "callTimeLeft": "เหลือ {time}",
     "botCallDailyCap": "คุณใช้การโทรบอทครบ 3 ครั้งสำหรับวันนี้แล้ว ลองอีกครั้งในวันพรุ่งนี้ หรือโทรหาเพื่อน",
     "botCallNotThisActivity": "กิจกรรมนี้ไม่สามารถเล่นกับบอทได้",

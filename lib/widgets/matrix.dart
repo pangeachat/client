@@ -152,7 +152,6 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
   final Map<String, AnalyticsDataService> _analyticsServices = {};
   final Map<String, ActivityAutoSaveService> _activityAutoSaveServices = {};
   final Map<String, ActivityCallFinisher> _activityCallFinishers = {};
-  final Map<String, HardSessionDmAutoAccept> _hardSessionDmAutoAccepts = {};
   final Map<String, ActivityRolesStateRepair> _activityRolesStateRepairs = {};
   final Map<String, PendingReportReplay> _pendingReportReplays = {};
   final Map<String, CallService> _callServices = {};
@@ -1534,7 +1533,6 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
         name,
       )?.updateService.sendLocalAnalyticsToAnalyticsRoom(),
     )..start();
-    _hardSessionDmAutoAccepts[name] ??= HardSessionDmAutoAccept(c)..start();
     // Reports the app was killed before the module confirmed, resent with
     // their original report ids.
     _pendingReportReplays[name] ??= PendingReportReplay(client: c)..start();
@@ -1621,7 +1619,6 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
         _activityRolesStateRepairs[clientName]?.dispose();
         _pendingReportReplays[clientName]?.dispose();
         _activityCallFinishers[clientName]?.dispose();
-        _hardSessionDmAutoAccepts[clientName]?.dispose();
         // The CALL first, and not just the service. Disposing the service
         // retracts this account's MatrixRTC membership, which is bookkeeping;
         // the LiveKit connection, the microphone, the recorder and Android's
@@ -1648,7 +1645,6 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
         _activityRolesStateRepairs.remove(clientName);
         _pendingReportReplays.remove(clientName);
         _activityCallFinishers.remove(clientName);
-        _hardSessionDmAutoAccepts.remove(clientName);
         // #Pangea
         // Only if it is still the service this teardown disposed. Disposal
         // awaits network work, and a new account can claim the same name in

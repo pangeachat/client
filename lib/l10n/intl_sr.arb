@@ -10875,7 +10875,6 @@
     "botCallHint": "Savet",
     "botCallHintTooltip": "Prikaži rečenicu koju bi mogao/la sledeće da kažeš",
     "botCallHintHeading": "Mogao/la bi da kažeš",
-    "activityCallCoursemates": "Kolege sa kursa",
     "callTimeLeft": "Preostalo {time}",
     "botCallDailyCap": "Iskoristili ste današnja 3 bot poziva. Pokušajte ponovo sutra, ili pozovite prijatelja.",
     "botCallNotThisActivity": "Ova aktivnost se ne može igrati sa botom.",

@@ -2562,7 +2562,6 @@
     "botCallHint": "Sugjerim",
     "botCallHintTooltip": "Shfaq një fjali që mund të thuash më pas",
     "botCallHintHeading": "Mund të thuash",
-    "activityCallCoursemates": "Shokët e kursit",
     "callTimeLeft": "{time} mbetur",
     "botCallDailyCap": "Ke përdorur 3 thirrjet e sotme me bot. Provo përsëri nesër, ose thirr një mik.",
     "botCallNotThisActivity": "Ky aktivitet nuk mund të luhet me bot.",

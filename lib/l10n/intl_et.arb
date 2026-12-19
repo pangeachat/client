@@ -9929,7 +9929,6 @@
     "botCallHint": "Vihje",
     "botCallHintTooltip": "Näita lauset, mida saaksid järgmisena öelda",
     "botCallHintHeading": "Võiksid öelda",
-    "activityCallCoursemates": "Kursusekaaslased",
     "callTimeLeft": "{time} jäänud",
     "botCallDailyCap": "Olete tänased 3 botikõnet ära kasutanud. Proovige homme uuesti või helistage sõbrale.",
     "botCallNotThisActivity": "Seda tegevust ei saa botiga mängida.",

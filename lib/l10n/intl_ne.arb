@@ -2562,7 +2562,6 @@
     "botCallHint": "सङ्केत",
     "botCallHintTooltip": "तपाईंले अर्को भन्न सक्ने वाक्य देखाउनुहोस्",
     "botCallHintHeading": "तपाईं भन्न सक्नुहुन्छ",
-    "activityCallCoursemates": "सहपाठीहरू",
     "callTimeLeft": "{time} बाँकी",
     "botCallDailyCap": "तपाईंले आजको ३ बोट कलहरू प्रयोग गरिसक्नुभयो। भोलि फेरि प्रयास गर्नुहोस्, वा साथीलाई कल गर्नुहोस्।",
     "botCallNotThisActivity": "यो गतिविधि बोटसँग खेल्न सकिँदैन।",

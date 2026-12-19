@@ -9932,7 +9932,6 @@
     "botCallHint": "Hint",
     "botCallHintTooltip": "Toon een zin die je hierna zou kunnen zeggen",
     "botCallHintHeading": "Je zou kunnen zeggen",
-    "activityCallCoursemates": "Klasgenoten",
     "callTimeLeft": "{time} over",
     "botCallDailyCap": "Je hebt de 3 botgesprekken van vandaag gebruikt. Probeer het morgen opnieuw, of bel een vriend.",
     "botCallNotThisActivity": "Deze activiteit kan niet met de bot worden gespeeld.",

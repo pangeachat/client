@@ -9932,7 +9932,6 @@
     "botCallHint": "Підказка",
     "botCallHintTooltip": "Показати речення, яке ви могли б сказати далі",
     "botCallHintHeading": "Ви могли б сказати",
-    "activityCallCoursemates": "Однокурсники",
     "callTimeLeft": "Залишилося {time}",
     "botCallDailyCap": "Ви використали сьогоднішні 3 дзвінки боту. Спробуйте знову завтра або зателефонуйте другу.",
     "botCallNotThisActivity": "Цю активність не можна грати з ботом.",

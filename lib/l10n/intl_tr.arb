@@ -10230,7 +10230,6 @@
     "botCallHint": "İpucu",
     "botCallHintTooltip": "Söyleyebileceğin bir sonraki cümleyi göster",
     "botCallHintHeading": "Şunu söyleyebilirsin",
-    "activityCallCoursemates": "Sınıf arkadaşları",
     "callTimeLeft": "{time} kaldı",
     "botCallDailyCap": "Bugünkü 3 bot aramanızı kullandınız. Yarın tekrar deneyin veya bir arkadaşınızı arayın.",
     "botCallNotThisActivity": "Bu etkinlik bot ile oynanamaz.",

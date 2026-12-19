@@ -9932,7 +9932,6 @@
     "botCallHint": "Suxestión",
     "botCallHintTooltip": "Mostrar unha frase que poderías dicir a continuación",
     "botCallHintHeading": "Poderías dicir",
-    "activityCallCoursemates": "Compañeiros de curso",
     "callTimeLeft": "Quedan {time}",
     "botCallDailyCap": "Usaches as 3 chamadas de bot de hoxe. Téntao de novo mañá ou chama a un amigo.",
     "botCallNotThisActivity": "Esta actividade non se pode xogar co bot.",

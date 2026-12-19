@@ -10284,7 +10284,6 @@
     "botCallHint": "Indice",
     "botCallHintTooltip": "Afficher une phrase que vous pourriez dire ensuite",
     "botCallHintHeading": "Vous pourriez dire",
-    "activityCallCoursemates": "Camarades de cours",
     "callTimeLeft": "{time} restant",
     "botCallDailyCap": "Vous avez utilisé vos 3 appels bot du jour. Réessayez demain, ou appelez un ami.",
     "botCallNotThisActivity": "Cette activité ne peut pas être jouée avec le bot.",

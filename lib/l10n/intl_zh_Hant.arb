@@ -10038,7 +10038,6 @@
     "botCallHint": "提示",
     "botCallHintTooltip": "顯示您接下來可以說的一句話",
     "botCallHintHeading": "您可以說",
-    "activityCallCoursemates": "同學",
     "callTimeLeft": "剩餘{time}",
     "botCallDailyCap": "您已用完今天的3次機器人通話。明天再試，或打給朋友。",
     "botCallNotThisActivity": "此活動無法與機器人一起遊玩。",

@@ -10554,7 +10554,6 @@
     "botCallHint": "ইঙ্গিত",
     "botCallHintTooltip": "আপনি এরপর যে বাক্যটি বলতে পারেন তা দেখান",
     "botCallHintHeading": "আপনি বলতে পারেন",
-    "activityCallCoursemates": "সহপাঠীরা",
     "callTimeLeft": "{time} বাকি",
     "botCallDailyCap": "আপনি আজকের ৩টি বট কল ব্যবহার করেছেন। আগামীকাল আবার চেষ্টা করুন, অথবা একজন বন্ধুকে কল করুন।",
     "botCallNotThisActivity": "এই কার্যকলাপটি বটের সাথে খেলা যাবে না।",

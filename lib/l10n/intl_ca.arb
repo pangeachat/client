@@ -10059,7 +10059,6 @@
     "botCallHint": "Pista",
     "botCallHintTooltip": "Mostra una frase que podries dir a continuació",
     "botCallHintHeading": "Podries dir",
-    "activityCallCoursemates": "Companys de curs",
     "callTimeLeft": "{time} restants",
     "botCallDailyCap": "Has utilitzat les 3 trucades de bot d'avui. Torna-ho a provar demà, o truca a un amic.",
     "botCallNotThisActivity": "Aquesta activitat no es pot jugar amb el bot.",

@@ -10846,7 +10846,6 @@
     "botCallHint": "Tip",
     "botCallHintTooltip": "Vis en sætning du kunne sige nu",
     "botCallHintHeading": "Du kunne sige",
-    "activityCallCoursemates": "Kursuskammerater",
     "callTimeLeft": "{time} tilbage",
     "botCallDailyCap": "Du har brugt dagens 3 bot-opkald. Prøv igen i morgen, eller ring til en ven.",
     "botCallNotThisActivity": "Denne aktivitet kan ikke spilles med botten.",

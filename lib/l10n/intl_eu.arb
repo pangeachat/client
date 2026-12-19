@@ -9932,7 +9932,6 @@
     "botCallHint": "Aholkua",
     "botCallHintTooltip": "Erakutsi hurrengoan esan dezakezun esaldi bat",
     "botCallHintHeading": "Esan dezakezu",
-    "activityCallCoursemates": "Ikaskideak",
     "callTimeLeft": "{time} geratzen da",
     "botCallDailyCap": "Gaurko 3 bot deiak erabili dituzu. Saiatu berriro bihar, edo deitu lagun bati.",
     "botCallNotThisActivity": "Jarduera hau ezin da bot-arekin jokatu.",

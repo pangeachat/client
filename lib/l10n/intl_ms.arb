@@ -2562,7 +2562,6 @@
     "botCallHint": "Petua",
     "botCallHintTooltip": "Tunjukkan ayat yang boleh anda katakan seterusnya",
     "botCallHintHeading": "Anda boleh berkata",
-    "activityCallCoursemates": "Rakan kursus",
     "callTimeLeft": "{time} tinggal",
     "botCallDailyCap": "Anda telah menggunakan 3 panggilan bot hari ini. Cuba lagi esok, atau panggil rakan.",
     "botCallNotThisActivity": "Aktiviti ini tidak boleh dimainkan dengan bot.",

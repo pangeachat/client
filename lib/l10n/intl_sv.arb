@@ -10444,7 +10444,6 @@
     "botCallHint": "Tips",
     "botCallHintTooltip": "Visa en mening du kan säga härnäst",
     "botCallHintHeading": "Du kan säga",
-    "activityCallCoursemates": "Kurskamrater",
     "callTimeLeft": "{time} kvar",
     "botCallDailyCap": "Du har använt dagens 3 botsamtal. Försök igen imorgon, eller ring en vän.",
     "botCallNotThisActivity": "Denna aktivitet kan inte spelas med botten.",

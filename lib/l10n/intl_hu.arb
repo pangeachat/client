@@ -10035,7 +10035,6 @@
     "botCallHint": "Tipp",
     "botCallHintTooltip": "Mutass egy mondatot, amit mondhatnál legközelebb",
     "botCallHintHeading": "Mondhatnád",
-    "activityCallCoursemates": "Kurzustársak",
     "callTimeLeft": "{time} maradt",
     "botCallDailyCap": "Felhasználtad a mai 3 bot hívásodat. Próbáld meg holnap újra, vagy hívj egy barátot.",
     "botCallNotThisActivity": "Ez a tevékenység nem játszható a bottal.",

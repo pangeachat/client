@@ -10695,7 +10695,6 @@
     "botCallHint": "ヒント",
     "botCallHintTooltip": "次に言える文を表示します",
     "botCallHintHeading": "こう言えます",
-    "activityCallCoursemates": "クラスメート",
     "callTimeLeft": "残り{time}",
     "botCallDailyCap": "今日のボット通話3回分を使い切りました。明日もう一度試すか、友達に電話してください。",
     "botCallNotThisActivity": "このアクティビティはボットではプレイできません。",

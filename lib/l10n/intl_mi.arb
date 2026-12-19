@@ -2562,7 +2562,6 @@
     "botCallHint": "Tohu",
     "botCallHintTooltip": "Whakaatu i tētahi rerenga kōrero ka taea e koe te kī i muri mai",
     "botCallHintHeading": "Ka taea e koe te kī",
-    "activityCallCoursemates": "Ngā hoa akoranga",
     "callTimeLeft": "{time} e toe ana",
     "botCallDailyCap": "Kua pau i a koe ngā waea bot e 3 o tēnei rā. Whakamātauria anō āpōpō, waea atu rānei ki tētahi hoa.",
     "botCallNotThisActivity": "Kāore e taea te tākaro i tēnei mahi me te bot.",

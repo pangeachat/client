@@ -2562,7 +2562,6 @@
     "botCallHint": "Pitunjuk",
     "botCallHintTooltip": "Tampilake ukara sing bisa diucapake sabanjure",
     "botCallHintHeading": "Kowe bisa ngomong",
-    "activityCallCoursemates": "Kanca kursus",
     "callTimeLeft": "Sisa {time}",
     "botCallDailyCap": "Kowe wis nggunakake 3 telpon bot dina iki. Coba maneh sesuk, utawa telpon kanca.",
     "botCallNotThisActivity": "Kegiatan iki ora bisa dimainake karo bot.",

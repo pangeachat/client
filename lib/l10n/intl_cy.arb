@@ -2562,7 +2562,6 @@
     "botCallHint": "Awgrym",
     "botCallHintTooltip": "Dangos brawddeg y gallech ei dweud nesaf",
     "botCallHintHeading": "Gallech ddweud",
-    "activityCallCoursemates": "Cyd-gwrsiaid",
     "callTimeLeft": "{time} ar ôl",
     "botCallDailyCap": "Rydych wedi defnyddio 3 galwad bot heddiw. Rhowch gynnig arall arni yfory, neu ffoniwch ffrind.",
     "botCallNotThisActivity": "Ni ellir chwarae'r gweithgaredd hwn gyda'r bot.",

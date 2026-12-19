@@ -2562,7 +2562,6 @@
     "botCallHint": "İpucu",
     "botCallHintTooltip": "Növbəti deyə biləcəyiniz bir cümlə göstərin",
     "botCallHintHeading": "Deyə bilərsiniz",
-    "activityCallCoursemates": "Kurs yoldaşları",
     "callTimeLeft": "{time} qalıb",
     "botCallDailyCap": "Bugünkü 3 bot zəngindən istifadə etdiniz. Sabah yenidən cəhd edin və ya bir dosta zəng edin.",
     "botCallNotThisActivity": "Bu fəaliyyət botla oynana bilməz.",

@@ -10801,7 +10801,6 @@
     "botCallHint": "Υπόδειξη",
     "botCallHintTooltip": "Εμφάνιση μιας πρότασης που θα μπορούσατε να πείτε στη συνέχεια",
     "botCallHintHeading": "Θα μπορούσατε να πείτε",
-    "activityCallCoursemates": "Συμμαθητές",
     "callTimeLeft": "Απομένουν {time}",
     "botCallDailyCap": "Έχετε χρησιμοποιήσει τις 3 σημερινές κλήσεις bot. Δοκιμάστε ξανά αύριο ή καλέστε έναν φίλο.",
     "botCallNotThisActivity": "Αυτή η δραστηριότητα δεν μπορεί να παιχτεί με το bot.",

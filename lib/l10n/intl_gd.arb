@@ -2562,7 +2562,6 @@
     "botCallHint": "Sanas",
     "botCallHintTooltip": "Seall seantans a dh'fhaodadh tu a ràdh an ath rud",
     "botCallHintHeading": "Dh'fhaodadh tu a ràdh",
-    "activityCallCoursemates": "Luchd-cùrsa",
     "callTimeLeft": "{time} air fhàgail",
     "botCallDailyCap": "Tha thu air na 3 gairmean bot an-diugh a chleachdadh. Feuch a-rithist a-màireach, no cuir fòn gu caraid.",
     "botCallNotThisActivity": "Chan urrainnear an gnìomhachd seo a chluich leis a' bhot.",

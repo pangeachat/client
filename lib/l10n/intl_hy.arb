@@ -2562,7 +2562,6 @@
     "botCallHint": "Ակնարկ",
     "botCallHintTooltip": "Ցույց տալ նախադասություն, որը կարող եք ասել հաջորդը",
     "botCallHintHeading": "Կարող եք ասել",
-    "activityCallCoursemates": "Դասընկերներ",
     "callTimeLeft": "Մնացել է {time}",
     "botCallDailyCap": "Դուք օգտագործել եք այսօրվա 3 բոտ զանգերը։ Փորձեք վաղը կամ զանգեք ընկերոջը։",
     "botCallNotThisActivity": "Այս ակտիվությունը չի կարող խաղալ բոտի հետ։",

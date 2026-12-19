@@ -2562,7 +2562,6 @@
     "botCallHint": "Vísbending",
     "botCallHintTooltip": "Sýna setningu sem þú gætir sagt næst",
     "botCallHintHeading": "Þú gætir sagt",
-    "activityCallCoursemates": "Námsfélagar",
     "callTimeLeft": "{time} eftir",
     "botCallDailyCap": "Þú hefur notað 3 bot símtöl dagsins. Reyndu aftur á morgun, eða hringdu í vin.",
     "botCallNotThisActivity": "Ekki er hægt að spila þessa virkni með botnum.",

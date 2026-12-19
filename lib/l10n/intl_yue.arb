@@ -10883,7 +10883,6 @@
     "botCallHint": "提示",
     "botCallHintTooltip": "顯示一句你接下來可以講嘅句子",
     "botCallHintHeading": "你可以講",
-    "activityCallCoursemates": "同學",
     "callTimeLeft": "剩餘 {time}",
     "botCallDailyCap": "你今日已經用晒 3 次機械人通話。聽日再試，或者打俾朋友。",
     "botCallNotThisActivity": "呢個活動唔可以同機械人一齊玩。",

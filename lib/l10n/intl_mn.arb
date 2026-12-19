@@ -2562,7 +2562,6 @@
     "botCallHint": "Зөвлөмж",
     "botCallHintTooltip": "Дараа нь хэлж болох өгүүлбэрийг харуулах",
     "botCallHintHeading": "Та хэлж болно",
-    "activityCallCoursemates": "Ангийнхан",
     "callTimeLeft": "{time} үлдлээ",
     "botCallDailyCap": "Та өнөөдрийн 3 бот дуудлагыг ашигласан. Маргааш дахин оролдоорой, эсвэл найз руу залгаарай.",
     "botCallNotThisActivity": "Энэ үйл ажиллагааг боттой хамт тоглох боломжгүй.",

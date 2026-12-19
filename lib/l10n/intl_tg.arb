@@ -2562,7 +2562,6 @@
     "botCallHint": "Маслиҳат",
     "botCallHintTooltip": "Ҷумлаеро нишон диҳед, ки шумо метавонед баъд гӯед",
     "botCallHintHeading": "Шумо метавонед гӯед",
-    "activityCallCoursemates": "Ҳамсабақон",
     "callTimeLeft": "{time} монд",
     "botCallDailyCap": "Шумо 3 занги ботии имрӯзаро истифода бурдед. Фардо боз кӯшиш кунед ё ба дӯст занг занед.",
     "botCallNotThisActivity": "Ин фаъолиятро бо бот бозӣ кардан мумкин нест.",

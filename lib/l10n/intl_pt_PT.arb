@@ -10843,7 +10843,6 @@
     "botCallHint": "Dica",
     "botCallHintTooltip": "Mostrar uma frase que poderia dizer a seguir",
     "botCallHintHeading": "Poderia dizer",
-    "activityCallCoursemates": "Colegas de curso",
     "callTimeLeft": "{time} restantes",
     "botCallDailyCap": "Já usou as 3 chamadas de bot de hoje. Tente novamente amanhã, ou ligue a um amigo.",
     "botCallNotThisActivity": "Esta atividade não pode ser jogada com o bot.",

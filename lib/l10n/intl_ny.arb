@@ -2562,7 +2562,6 @@
     "botCallHint": "Chidule",
     "botCallHintTooltip": "Onetsani chiganizo chomwe mungathe kunena kenako",
     "botCallHintHeading": "Mungathe kunena",
-    "activityCallCoursemates": "Ophunzira anzanu",
     "callTimeLeft": "{time} yatsala",
     "botCallDailyCap": "Mwagwiritsa ntchito kuyimba kwa bot 3 kwa lero. Yesaninso mawa, kapena imbani bwenzi.",
     "botCallNotThisActivity": "Ntchito iyi siyingathe kuseweredwa ndi bot.",

@@ -9932,7 +9932,6 @@
     "botCallHint": "提示",
     "botCallHintTooltip": "显示你接下来可以说的一句话",
     "botCallHintHeading": "你可以说",
-    "activityCallCoursemates": "同学",
     "callTimeLeft": "剩余{time}",
     "botCallDailyCap": "您已用完今天的3次机器人通话。明天再试，或者给朋友打电话。",
     "botCallNotThisActivity": "此活动无法与机器人一起玩。",

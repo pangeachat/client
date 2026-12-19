@@ -10707,7 +10707,6 @@
     "botCallHint": "Užuomina",
     "botCallHintTooltip": "Parodyti sakinį, kurį galėtumėte pasakyti toliau",
     "botCallHintHeading": "Galėtumėte pasakyti",
-    "activityCallCoursemates": "Kurso draugai",
     "callTimeLeft": "Liko {time}",
     "botCallDailyCap": "Išnaudojote šiandienos 3 botų skambučius. Bandykite dar kartą rytoj arba paskambinkite draugui.",
     "botCallNotThisActivity": "Šios veiklos negalima žaisti su botu.",

@@ -10020,7 +10020,6 @@
     "botCallHint": "راهنمایی",
     "botCallHintTooltip": "جمله‌ای را که می‌توانید در ادامه بگویید، نشان دهید",
     "botCallHintHeading": "می‌توانید بگویید",
-    "activityCallCoursemates": "هم‌دوره‌ای‌ها",
     "callTimeLeft": "{time} باقی مانده",
     "botCallDailyCap": "شما امروز از ۳ تماس ربات خود استفاده کرده‌اید. فردا دوباره امتحان کنید یا با یک دوست تماس بگیرید.",
     "botCallNotThisActivity": "این فعالیت را نمی‌توان با ربات انجام داد.",

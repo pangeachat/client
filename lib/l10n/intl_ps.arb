@@ -2562,7 +2562,6 @@
     "botCallHint": "اشاره",
     "botCallHintTooltip": "یوه جمله وښایاست چې تاسو یې بل وویلای شئ",
     "botCallHintHeading": "تاسو ویلای شئ",
-    "activityCallCoursemates": "د کورس ملګري",
     "callTimeLeft": "{time} پاتې",
     "botCallDailyCap": "تاسو د نن ورځې 3 بوټ زنګونه کارولي دي. سبا بیا هڅه وکړئ، یا ملګري ته زنګ ووهئ.",
     "botCallNotThisActivity": "دا فعالیت د بوټ سره نشي لوبول کیدی.",

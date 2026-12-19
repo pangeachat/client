@@ -2562,7 +2562,6 @@
     "botCallHint": "Совет",
     "botCallHintTooltip": "Прикажи реченица што би можеле да ја кажете следно",
     "botCallHintHeading": "Може да кажете",
-    "activityCallCoursemates": "Соученици",
     "callTimeLeft": "Останати {time}",
     "botCallDailyCap": "Ги искористивте денешните 3 повици со бот. Обидете се повторно утре или повикајте пријател.",
     "botCallNotThisActivity": "Оваа активност не може да се игра со ботот.",

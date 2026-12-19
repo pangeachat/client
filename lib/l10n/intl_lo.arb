@@ -2562,7 +2562,6 @@
     "botCallHint": "ຄຳແນະນຳ",
     "botCallHintTooltip": "ສະແດງປະໂຫຍກທີ່ທ່ານສາມາດເວົ້າຕໍ່ໄປ",
     "botCallHintHeading": "ທ່ານສາມາດເວົ້າວ່າ",
-    "activityCallCoursemates": "ໝູ່ຮ່ວມຫ້ອງຮຽນ",
     "callTimeLeft": "ເຫຼືອ {time}",
     "botCallDailyCap": "ທ່ານໄດ້ໃຊ້ການໂທຫາບອທ 3 ຄັ້ງຂອງມື້ນີ້ແລ້ວ. ລອງໃໝ່ມື້ອື່ນ, ຫຼື ໂທຫາໝູ່.",
     "botCallNotThisActivity": "ກິດຈະກໍານີ້ບໍ່ສາມາດຫຼິ້ນກັບບອທໄດ້.",

@@ -10235,7 +10235,6 @@
     "botCallHint": "تلميح",
     "botCallHintTooltip": "اعرض جملة يمكنك قولها بعد ذلك",
     "botCallHintHeading": "يمكنك أن تقول",
-    "activityCallCoursemates": "زملاء الدورة",
     "callTimeLeft": "{time} متبقية",
     "botCallDailyCap": "لقد استخدمت مكالمات الروبوت الثلاثة اليومية. حاول مرة أخرى غدًا، أو اتصل بصديق.",
     "botCallNotThisActivity": "لا يمكن لعب هذا النشاط مع الروبوت.",

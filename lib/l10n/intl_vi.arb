@@ -7283,7 +7283,6 @@
     "botCallHint": "Gợi ý",
     "botCallHintTooltip": "Hiển thị một câu bạn có thể nói tiếp theo",
     "botCallHintHeading": "Bạn có thể nói",
-    "activityCallCoursemates": "Bạn cùng khóa",
     "callTimeLeft": "Còn {time}",
     "botCallDailyCap": "Bạn đã sử dụng hết 3 cuộc gọi bot hôm nay. Hãy thử lại vào ngày mai, hoặc gọi cho một người bạn.",
     "botCallNotThisActivity": "Hoạt động này không thể chơi với bot.",

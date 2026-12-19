@@ -2562,7 +2562,6 @@
     "botCallHint": "အရိပ်အမြွက်",
     "botCallHintTooltip": "သင်နောက်ထပ်ပြောနိုင်သည့် စာကြောင်းကို ပြသပါ",
     "botCallHintHeading": "သင်ပြောနိုင်သည်",
-    "activityCallCoursemates": "အတန်းဖော်များ",
     "callTimeLeft": "{time} ကျန်ရှိသည်",
     "botCallDailyCap": "ယနေ့အတွက် bot ခေါ်ဆိုမှု ၃ ကြိမ်ကို သင်အသုံးပြုပြီးပါပြီ။ မနက်ဖြန် ထပ်ကြိုးစားပါ သို့မဟုတ် သူငယ်ချင်းတစ်ဦးကို ခေါ်ပါ။",
     "botCallNotThisActivity": "ဤလုပ်ဆောင်ချက်ကို bot ဖြင့် ကစား၍မရပါ။",

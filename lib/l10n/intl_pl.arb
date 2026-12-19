@@ -10017,7 +10017,6 @@
     "botCallHint": "Wskazówka",
     "botCallHintTooltip": "Pokaż zdanie, które możesz powiedzieć dalej",
     "botCallHintHeading": "Możesz powiedzieć",
-    "activityCallCoursemates": "Współuczestnicy kursu",
     "callTimeLeft": "Pozostało {time}",
     "botCallDailyCap": "Wykorzystałeś dzisiejsze 3 rozmowy z botem. Spróbuj ponownie jutro lub zadzwoń do znajomego.",
     "botCallNotThisActivity": "Tego zadania nie można grać z botem.",

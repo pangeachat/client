@@ -9946,7 +9946,6 @@
     "botCallHint": "Падказка",
     "botCallHintTooltip": "Паказаць сказ, які вы маглі б сказаць далей",
     "botCallHintHeading": "Вы маглі б сказаць",
-    "activityCallCoursemates": "Аднакурснікі",
     "callTimeLeft": "Засталося {time}",
     "botCallDailyCap": "Вы выкарысталі сённяшнія 3 званкі боту. Паспрабуйце зноў заўтра або патэлефануйце сябру.",
     "botCallNotThisActivity": "Гэтае заданне нельга гуляць з ботам.",

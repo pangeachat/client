@@ -9969,7 +9969,6 @@
     "botCallHint": "Vihje",
     "botCallHintTooltip": "Näytä lause, jonka voisit sanoa seuraavaksi",
     "botCallHintHeading": "Voisit sanoa",
-    "activityCallCoursemates": "Kurssikaverit",
     "callTimeLeft": "Aikaa jäljellä: {time}",
     "botCallDailyCap": "Olet käyttänyt tämän päivän 3 bottipuhelua. Yritä uudelleen huomenna tai soita ystävälle.",
     "botCallNotThisActivity": "Tätä aktiviteettia ei voi pelata botin kanssa.",

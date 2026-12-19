@@ -2562,7 +2562,6 @@
     "botCallHint": "ፍንጭ",
     "botCallHintTooltip": "ቀጥሎ ሊሉት የሚችሉትን ዓረፍተ ነገር ያሳዩ",
     "botCallHintHeading": "ሊሉ ይችላሉ",
-    "activityCallCoursemates": "የኮርስ ጓደኞች",
     "callTimeLeft": "{time} ቀርቷል",
     "botCallDailyCap": "የዛሬውን 3 የቦት ጥሪዎች ተጠቅመዋል። ነገ እንደገና ይሞክሩ፣ ወይም ጓደኛ ይደውሉ።",
     "botCallNotThisActivity": "ይህ እንቅስቃሴ ከቦት ጋር መጫወት አይቻልም።",

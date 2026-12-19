@@ -2562,7 +2562,6 @@
     "botCallHint": "ជំនួយ",
     "botCallHintTooltip": "បង្ហាញប្រយោគដែលអ្នកអាចនិយាយបន្ទាប់",
     "botCallHintHeading": "អ្នកអាចនិយាយថា",
-    "activityCallCoursemates": "មិត្តរួមថ្នាក់",
     "callTimeLeft": "នៅសល់ {time}",
     "botCallDailyCap": "អ្នកបានប្រើការហៅ Bot ទាំង 3 ថ្ងៃនេះហើយ។ ព្យាយាមម្តងទៀតនៅថ្ងៃស្អែក ឬហៅមិត្តភក្តិ។",
     "botCallNotThisActivity": "សកម្មភាពនេះមិនអាចលេងជាមួយ Bot បានទេ។",

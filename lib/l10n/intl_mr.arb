@@ -2562,7 +2562,6 @@
     "botCallHint": "इशारा",
     "botCallHintTooltip": "तुम्ही पुढे म्हणू शकणारे वाक्य दाखवा",
     "botCallHintHeading": "तुम्ही म्हणू शकता",
-    "activityCallCoursemates": "वर्गमित्र",
     "callTimeLeft": "{time} बाकी",
     "botCallDailyCap": "तुम्ही आजचे 3 बॉट कॉल वापरले आहेत. उद्या पुन्हा प्रयत्न करा किंवा मित्राला कॉल करा.",
     "botCallNotThisActivity": "ही ॲक्टिव्हिटी बॉटसोबत खेळता येत नाही.",

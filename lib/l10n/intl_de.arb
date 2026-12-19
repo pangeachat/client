@@ -9919,7 +9919,6 @@
     "botCallHint": "Tipp",
     "botCallHintTooltip": "Zeige einen Satz, den du als Nächstes sagen könntest",
     "botCallHintHeading": "Du könntest sagen",
-    "activityCallCoursemates": "Kurskollegen",
     "callTimeLeft": "Noch {time}",
     "botCallDailyCap": "Du hast heute deine 3 Bot-Anrufe verbraucht. Versuche es morgen noch einmal oder rufe einen Freund an.",
     "botCallNotThisActivity": "Diese Aktivität kann nicht mit dem Bot gespielt werden.",

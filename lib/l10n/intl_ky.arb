@@ -2562,7 +2562,6 @@
     "botCallHint": "Кеңеш",
     "botCallHintTooltip": "Кийинки айта турган сүйлөмдү көрсөтүү",
     "botCallHintHeading": "Сиз айта аласыз",
-    "activityCallCoursemates": "Курсташтар",
     "callTimeLeft": "{time} калды",
     "botCallDailyCap": "Бүгүнкү 3 бот чалуусун колдондуңуз. Эртең кайра аракет кылыңыз же досуңузга чалыңыз.",
     "botCallNotThisActivity": "Бул иш-аракетти бот менен ойноого болбойт.",
