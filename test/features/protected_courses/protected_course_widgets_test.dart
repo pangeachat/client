@@ -1373,6 +1373,66 @@ void main() {
     expect(other.sessionRefusal, isNull);
   });
 
+  test(
+    'a session with Pangea Bot is refused only in a course it cannot join',
+    () {
+      void plan(String roomId) {
+        final room = client.getRoomById(roomId)!;
+        room.setState(
+          Event(
+            type: PangeaEventTypes.coursePlan,
+            content: {'uuid': 'plan-$roomId'},
+            stateKey: '',
+            senderId: '@teacher:fakeServer.notExisting',
+            eventId: '\$plan$roomId',
+            originServerTs: DateTime.now(),
+            room: room,
+          ),
+        );
+      }
+
+      void controls({required bool courseChats, required bool otherCourses}) =>
+          ProtectedCourseStatusStore.instance.debugSet(
+            client.userID!,
+            ProtectedCourseStatus.fromJson({
+              'courses': [
+                {
+                  'room_id': course,
+                  'admin': false,
+                  'management': {
+                    'in_course': {
+                      'other_courses': courseChats,
+                      'dms': true,
+                      'calls': true,
+                    },
+                    'outside': {
+                      'other_courses': otherCourses,
+                      'dms': false,
+                      'calls': false,
+                    },
+                  },
+                },
+              ],
+            }),
+          );
+
+      plan(course);
+      plan(adminCourse);
+      final own = client.getRoomById(course)!;
+      final other = client.getRoomById(adminCourse)!;
+
+      // The managing course always lists its own sessions; another course
+      // cannot list one while its outside control is off (#612).
+      controls(courseChats: false, otherCourses: false);
+      expect(own.courseLinkRefusal, isNull);
+      expect(other.courseLinkRefusal?.control, 'outside.other_courses');
+
+      controls(courseChats: false, otherCourses: true);
+      expect(own.courseLinkRefusal, isNull);
+      expect(other.courseLinkRefusal, isNull);
+    },
+  );
+
   testWidgets(
     'course chats off: a session shows the refusal, not a Join button',
     (tester) async {

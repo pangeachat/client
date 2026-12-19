@@ -210,8 +210,8 @@ class SelectRoleSessionController extends State<SelectRoleSession>
       // Peeked, not taken: a failed launch leaves Confirm retryable with the
       // same choice.
       final level = PlayLevelIntent.peek(activity.activityId);
-      // Read once, so the course-link requirement and the bot's seat below
-      // agree even if the intent expires during the launch.
+      // Read once, so the bot's seat below matches the launch even if the
+      // intent expires during it.
       final withBot = PlayWithBotIntent.isPending(activity.activityId);
       final resp = await showFutureLoadingDialog(
         context: context,
@@ -220,10 +220,6 @@ class SelectRoleSessionController extends State<SelectRoleSession>
           activity.roles[selectedRoleId],
           primarySpace: widget.course,
           playLevel: level,
-          // A session with other people belongs in the course; one the
-          // course's controls keep out is not left behind unlinked. Pangea
-          // Bot's session is always allowed (owner).
-          requireCourseLink: !withBot,
           onStage: (stage) => setStatus(stage.label(l10n)),
         ),
       );
