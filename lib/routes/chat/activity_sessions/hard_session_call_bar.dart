@@ -411,8 +411,16 @@ Future<void> placeActivityCall(
 typedef PeerMembership = Future<Membership?> Function(Room room, String userId);
 
 /// [userId]'s membership of [room], from memory, the local store or the
-/// server; null when it could not be read.
+/// server; null when it could not be read. For a room never opened
+/// (`partial`), the store comes first: sync writes member events there but
+/// keeps them out of such a room's memory, so a member read from memory there
+/// stays as first loaded, and an accepted chat request would still read as
+/// "invited" (#10184).
 Future<Membership?> loadedMembership(Room room, String userId) async {
+  if (room.partial) {
+    final stored = await room.client.database.getUser(userId, room);
+    if (stored != null) return stored.membership;
+  }
   final user = await room.requestUser(
     userId,
     ignoreErrors: true,

@@ -256,5 +256,44 @@ void main() {
       await sendChatRequest(client, peer);
       expect(server.created, isEmpty);
     });
+
+    test('their accepting is seen on the next sync, though an earlier read '
+        'left "invited" in memory of a chat never opened', () async {
+      direct(['!sent:x']);
+      // The earlier read cached "invited"; the chat was never opened, so the
+      // sync bringing their join writes it to the store and not to memory.
+      final sent = chat('!sent:x', Membership.invite, DateTime(2026, 12, 2));
+      expect(sent.partial, isTrue);
+      await client.handleSync(
+        SyncUpdate(
+          nextBatch: 'accepted',
+          rooms: RoomsUpdate(
+            join: {
+              sent.id: JoinedRoomUpdate(
+                timeline: TimelineUpdate(
+                  events: [
+                    MatrixEvent(
+                      type: EventTypes.RoomMember,
+                      stateKey: peer,
+                      content: {'membership': 'join'},
+                      senderId: peer,
+                      eventId: '\$accepted',
+                      originServerTs: DateTime(2026, 12, 3),
+                    ),
+                  ],
+                ),
+              ),
+            },
+          ),
+        ),
+      );
+      expect(
+        sent.getState(EventTypes.RoomMember, peer)?.content['membership'],
+        'invite',
+      );
+
+      expect(await loadedMembership(sent, peer), Membership.join);
+      expect((await peerChat(client, peer)).callable, sent);
+    });
   });
 }

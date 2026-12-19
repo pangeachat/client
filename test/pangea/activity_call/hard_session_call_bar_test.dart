@@ -151,27 +151,6 @@ void main() {
     return client.dispose(closeDatabase: true);
   });
 
-  // A live call played for '!session2:x', built outside any test body: its
-  // client and database are real I/O.
-  late call_ui.CallSession liveCall;
-  setUp(() async {
-    liveCall = call_ui.CallSession.start(
-      room: Room(id: '!dm:x', client: client),
-      video: false,
-      callService: _StubCalls(client),
-      transcribe: (request) async =>
-          SpeechToTextResponseModel(results: const []),
-      userL1: 'en',
-      userL2: 'es',
-      analytics: (eventId, uses, language) async {},
-      onReleased: (_) {},
-      activityRoomId: '!session2:x',
-      mediaOverride: _StubMedia(),
-      captureOverride: CallCaptureService(sink: _NullSink()),
-    );
-  });
-  tearDown(() => liveCall.dispose());
-
   void put(Room room, String type, Map<String, dynamic> content) =>
       room.setState(
         Event(
@@ -187,8 +166,16 @@ void main() {
 
   // A direct chat with [peer] that this account has joined, [peer] in it
   // as [membership].
-  Room dmWith(String peer, String id, Membership membership) {
+  Room dmWith(
+    String peer,
+    String id,
+    Membership membership, {
+    bool opened = true,
+  }) {
     final room = Room(id: id, client: client, membership: Membership.join);
+    // An opened chat keeps its members in memory, where this sets them; one
+    // never opened is read from the store, which only real I/O reaches.
+    room.partial = !opened;
     room.setState(
       Event(
         type: EventTypes.RoomMember,
@@ -208,6 +195,16 @@ void main() {
       },
     );
     return room;
+  }
+
+  // Lets the bar's reads of the store, real I/O the fake clock does not run,
+  // finish, then settles.
+  Future<void> settle(WidgetTester tester) async {
+    for (var i = 0; i < 5; i++) {
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
   }
 
   test('the call-a-friend search keeps people by name or user id, ignoring '
@@ -278,49 +275,72 @@ void main() {
     expect(find.text(l10n.activityCallImDone), findsOneWidget);
   });
 
-  // Minimized, the session's own screen is in view under the docked tile:
-  // while its call is live, no other call is offered there.
-  testWidgets('no call is offered while this session\'s call is live; the '
-      'offer is back once it is over', (tester) async {
-    final room = Room(
-      id: '!session2:x',
-      client: client,
-      membership: Membership.join,
-    );
-    put(room, PangeaEventTypes.activityPlan, {
-      'activity_id': 'act',
-      'play_level': 'hard',
+  group('while this session\'s call is live', () {
+    // A live call played for '!session2:x', built outside any test body: its
+    // client and database are real I/O.
+    late call_ui.CallSession liveCall;
+    setUp(() async {
+      liveCall = call_ui.CallSession.start(
+        room: Room(id: '!dm:x', client: client),
+        video: false,
+        callService: _StubCalls(client),
+        transcribe: (request) async =>
+            SpeechToTextResponseModel(results: const []),
+        userL1: 'en',
+        userL2: 'es',
+        analytics: (eventId, uses, language) async {},
+        onReleased: (_) {},
+        activityRoomId: '!session2:x',
+        mediaOverride: _StubMedia(),
+        captureOverride: CallCaptureService(sink: _NullSink()),
+      );
     });
-    put(
-      room,
-      PangeaEventTypes.activityRole,
-      ActivityRolesModel({
-        'a': ActivityRoleModel(id: 'a', userId: client.userID!, role: 'A'),
-        'b': ActivityRoleModel(id: 'b', userId: '@partner:x', role: 'B'),
-      }).toJson(),
-    );
-    // The two can call: a direct chat both have joined.
-    final dm = dmWith('@partner:x', '!dm2:x', Membership.join);
-    addTearDown(() => client.rooms.remove(dm));
-    final calls = ValueNotifier<call_ui.CallSession?>(liveCall);
-    await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('en'),
-        localizationsDelegates: L10n.localizationsDelegates,
-        supportedLocales: L10n.supportedLocales,
-        home: Scaffold(
-          body: HardSessionCallBar(room: room, calls: calls),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(find.text(l10n.activityCallPartner), findsNothing);
-    expect(find.text(l10n.activityCallAgain), findsNothing);
-    expect(find.text(l10n.activityCallAFriend), findsNothing);
+    tearDown(() => liveCall.dispose());
 
-    calls.value = null;
-    await tester.pumpAndSettle();
-    expect(find.text(l10n.activityCallPartner), findsOneWidget);
+    // Minimized, the session's own screen is in view under the docked tile:
+    // while its call is live, no other call is offered there.
+    testWidgets('no call is offered while this session\'s call is live; the '
+        'offer is back once it is over', (tester) async {
+      final room = Room(
+        id: '!session2:x',
+        client: client,
+        membership: Membership.join,
+      );
+      put(room, PangeaEventTypes.activityPlan, {
+        'activity_id': 'act',
+        'play_level': 'hard',
+      });
+      put(
+        room,
+        PangeaEventTypes.activityRole,
+        ActivityRolesModel({
+          'a': ActivityRoleModel(id: 'a', userId: client.userID!, role: 'A'),
+          'b': ActivityRoleModel(id: 'b', userId: '@partner:x', role: 'B'),
+        }).toJson(),
+      );
+      // The two can call: a direct chat both have joined.
+      final dm = dmWith('@partner:x', '!dm2:x', Membership.join);
+      addTearDown(() => client.rooms.remove(dm));
+      final calls = ValueNotifier<call_ui.CallSession?>(liveCall);
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: HardSessionCallBar(room: room, calls: calls),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.activityCallPartner), findsNothing);
+      expect(find.text(l10n.activityCallAgain), findsNothing);
+      expect(find.text(l10n.activityCallAFriend), findsNothing);
+
+      calls.value = null;
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.activityCallPartner), findsOneWidget);
+    });
   });
 
   // A coursemate who joined the open seat calls through a direct chat both
@@ -361,16 +381,21 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.text(l10n.activityCallPartner), findsNothing);
     expect(find.text(l10n.activityCallSendChatRequest), findsOneWidget);
 
     // The request sent: a new direct chat the partner is invited to.
     client.rooms.remove(left);
-    final asked = dmWith('@partner:x', '!asked:x', Membership.invite);
+    final asked = dmWith(
+      '@partner:x',
+      '!asked:x',
+      Membership.invite,
+      opened: false,
+    );
     addTearDown(() => client.rooms.remove(asked));
     client.onSync.add(SyncUpdate(nextBatch: 'asked'));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.text(l10n.activityCallSendChatRequest), findsNothing);
     expect(find.text(l10n.activityCallPartner), findsNothing);
     final sent = tester.widget<ActivitySessionCTAButton>(
@@ -381,20 +406,41 @@ void main() {
     );
     expect(sent.onPressed, isNull);
 
-    // They accept: the call button appears without leaving the screen.
-    asked.setState(
-      Event(
-        type: EventTypes.RoomMember,
-        stateKey: '@partner:x',
-        content: {'membership': 'join'},
-        eventId: '\$e${counter++}',
-        senderId: '@partner:x',
-        originServerTs: DateTime(2026, 12, 3),
-        room: asked,
+    // They accept: the call button appears without leaving the screen. Their
+    // join comes by sync into a chat never opened, which keeps it out of
+    // memory, where "invited" was read before (#10184).
+    await tester.runAsync(
+      () => client.handleSync(
+        SyncUpdate(
+          nextBatch: 'accepted',
+          rooms: RoomsUpdate(
+            join: {
+              asked.id: JoinedRoomUpdate(
+                timeline: TimelineUpdate(
+                  events: [
+                    MatrixEvent(
+                      type: EventTypes.RoomMember,
+                      stateKey: '@partner:x',
+                      content: {'membership': 'join'},
+                      eventId: '\$e${counter++}',
+                      senderId: '@partner:x',
+                      originServerTs: DateTime(2026, 12, 3),
+                    ),
+                  ],
+                ),
+              ),
+            },
+          ),
+        ),
       ),
     );
-    client.onSync.add(SyncUpdate(nextBatch: 'accepted'));
-    await tester.pumpAndSettle();
+    expect(
+      asked
+          .getState(EventTypes.RoomMember, '@partner:x')
+          ?.content['membership'],
+      'invite',
+    );
+    await settle(tester);
     expect(find.text(l10n.activityCallChatRequestSent), findsNothing);
     expect(find.text(l10n.activityCallPartner), findsOneWidget);
   });
