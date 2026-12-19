@@ -106,7 +106,10 @@ class _ActivityStartGoalsState extends State<ActivityStartGoals>
               // whole width, shrinking only past that.
               LayoutBuilder(
                 builder: (context, constraints) {
-                  final diamondsWidth = GoalDiamondRow.widthFor(goals.length);
+                  final diamondsWidth = GoalDiamondRow.widthFor(
+                    goals.length,
+                    hasActive: active != null,
+                  );
                   final diamonds = GoalDiamondRow(
                     goals: goals,
                     isGoalCompleted: _isComplete,

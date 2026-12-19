@@ -9,9 +9,9 @@ What a learner sees while playing a conversation activity, and when it ends. Fin
 
 ## The experience
 
-1. The chat opens with the activity's media on top. The chat's header carries a diamond for each goal, the current goal and the session's XP.
+1. The chat opens with the activity's media on top, and its header carries a diamond for each goal, the current goal and the session's XP.
 2. Target vocab the learner uses turns gold, in messages and in the vocab chips.
-3. Earning a goal fills its diamond and shows its XP on the learner's message that earned it, when there is one. Earning them all turns the goal line gold, pointing to "I'm done".
+3. A helpful message part-fills a goal's diamond; earning the goal fills it, and its XP bursts out. Earning them all turns the goal line gold, pointing to "I'm done".
 4. The learner taps "I'm done" and their summary appears at once, with a rating card. In a roleplay, others' summaries join as each finishes.
 5. The session saves itself and leaves Chats. Its transcript downloads from the chat's menu.
 
@@ -23,7 +23,8 @@ What a learner sees while playing a conversation activity, and when it ends. Fin
 
 - The goals sit in the chat's header so the media stays the focus; tapping them opens the full list over the chat.
 - Session XP is a plain number, so the eye stays on the goal. It shows only to a role-holder learning the session's language.
-- Diamonds keep the goals' order, and the current goal is the first unfinished one. An earned diamond flies to the current goal's place, except while a tutorial card has the learner's attention.
+- Diamonds keep the goals' order; the current goal, the first unfinished, is larger and highlighted. An unearned diamond is grey and fills with gold; only earning the goal fills it.
+- A hint on what the current goal still needs opens in the message bar, subscribed or not. Put away, it returns from the lightbulb or a new hint.
 - "I'm done" works early. With a goal unearned it asks first, and the learner can say they finished them all, which [records a claim for the team](../../../.github/.github/instructions/conversation-orchestrator.instructions.md#feedback-on-awards) and changes no diamond or XP. If it fails to send, the learner is told. They can undo the ending.
 - Not built yet: [each player ends only for themselves](../../../.github/.github/instructions/activities.instructions.md#where-every-mode-is-headed). In a roleplay, admins still get "End for all", except in two-person bot sessions.
 - With no goals the header still opens the actions, so nobody is stranded.

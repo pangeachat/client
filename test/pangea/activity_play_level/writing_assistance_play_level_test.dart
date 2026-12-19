@@ -185,6 +185,44 @@ void main() {
       expect(find.text('ring'), findsNothing);
     });
 
+    testWidgets('a medium session has a live ring while a hint is waiting', (
+      tester,
+    ) async {
+      var pressed = 0;
+      final hint = ValueNotifier('');
+      addTearDown(hint.dispose);
+      final medium =
+          await tester.runAsync(() => room(PlayLevel.medium)) as Room;
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: WritingAssistanceRingGate(
+              room: medium,
+              hintWaiting: () => hint.value.isNotEmpty,
+              hintChanges: hint,
+              builder: (_) => TextButton(
+                onPressed: () => pressed++,
+                child: const Text('ring'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      // No hint: disabled, as any Medium session.
+      await tester.tap(find.text('ring'));
+      await tester.pumpAndSettle();
+      expect(pressed, 0);
+
+      hint.value = 'Say why you like it.';
+      await tester.pumpAndSettle();
+      expect(find.byType(FocusRingTapTarget), findsNothing);
+      await tester.tap(find.text('ring'));
+      expect(pressed, 1);
+    });
+
     testWidgets('a medium session shows the ring disabled and says why', (
       tester,
     ) async {

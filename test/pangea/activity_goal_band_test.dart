@@ -17,6 +17,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_goal_title.dar
 import 'package:fluffychat/routes/chat/activity_sessions/activity_media_jump_button.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_status_widget.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/widgets/goal_diamond.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'activity_session_fixtures.dart';
 import 'fake_pangea_controller.dart';
@@ -178,6 +179,97 @@ void main() {
     // The media thumbnail's loading shimmer never settles.
     await tester.pump(const Duration(milliseconds: 600));
     expect(toggles, [true, false]);
+  });
+
+  group('goal progress in the diamonds (#10084)', () {
+    Room withProgress(Map<String, dynamic> progress) {
+      final room = roleplay();
+      room.setState(
+        activitySessionStateEvent(
+          room,
+          type: PangeaEventTypes.orchestratorAwardedGoals,
+          content: {
+            'awards': <String, dynamic>{},
+            'progress': {'r1': progress},
+          },
+        ),
+      );
+      return room;
+    }
+
+    List<double> fills(WidgetTester tester) => tester
+        .widgetList<GoalStatusWidget>(find.byType(GoalStatusWidget))
+        .map((w) => w.fill)
+        .toList();
+
+    testWidgets("fills the current goal's diamond by the share done", (
+      tester,
+    ) async {
+      await pumpHeader(
+        tester,
+        withProgress({
+          'slug-1': {'done': 40, 'total': 100},
+        }),
+      );
+
+      expect(fills(tester).first, 0.4);
+      expect(fills(tester).skip(1), everyElement(0.0));
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+    });
+
+    testWidgets('fills by area, so a small share still shows', (tester) async {
+      // 12% of the area reaches about a quarter of the way up.
+      expect(GoalDiamond.levelFor(0.12), closeTo(0.245, 0.001));
+      expect(GoalDiamond.levelFor(0.5), 0.5);
+      expect(GoalDiamond.levelFor(1), 1.0);
+    });
+
+    testWidgets('keeps the hint out of the header', (tester) async {
+      await pumpHeader(tester, roleplay());
+      final plain = tester.getSize(find.byType(ActivityGoalBand)).height;
+
+      await pumpHeader(
+        tester,
+        withProgress({
+          'slug-1': {'done': 1, 'total': 3, 'hint': 'Say why you like it.'},
+        }),
+      );
+      // It shows in the message bar's hint strip, never in the header.
+      expect(find.text('Say why you like it.'), findsNothing);
+      expect(tester.getSize(find.byType(ActivityGoalBand)).height, plain);
+    });
+
+    testWidgets('leaves the diamond empty with no progress recorded', (
+      tester,
+    ) async {
+      await pumpHeader(tester, roleplay());
+
+      expect(fills(tester), everyElement(0.0));
+    });
+
+    testWidgets('leaves the diamond empty for a goal earned in one step', (
+      tester,
+    ) async {
+      await pumpHeader(
+        tester,
+        withProgress({
+          'slug-1': {'done': 0, 'total': 1},
+        }),
+      );
+
+      expect(fills(tester), everyElement(0.0));
+    });
+
+    testWidgets('fills a later goal that already has progress', (tester) async {
+      await pumpHeader(
+        tester,
+        withProgress({
+          'slug-2': {'done': 1, 'total': 3, 'hint': 'Add a reason.'},
+        }),
+      );
+
+      expect(fills(tester)[1], closeTo(1 / 3, 0.001));
+    });
   });
 
   testWidgets('with every goal earned the band says to tap when done, and '

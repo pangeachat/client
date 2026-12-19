@@ -1,3 +1,22 @@
+/// How far a role is toward one goal it has not earned: its diamond is
+/// [done] of [total] full, with a [hint] on what is still missing (empty
+/// when there is none). The bot writes it from the orchestrator's answer
+/// (#10084, pangeachat/2-step-choreographer#3430).
+class GoalProgress {
+  final int done;
+  final int total;
+  final String hint;
+
+  const GoalProgress({required this.done, required this.total, this.hint = ''});
+
+  /// Only an award fills a diamond: whatever was stored, an unearned goal
+  /// never reads as full.
+  static const double mostUnearned = 0.9;
+
+  double get fraction =>
+      total <= 0 ? 0 : (done / total).clamp(0.0, mostUnearned);
+}
+
 /// Per-role cumulative goal awards from orchestrator outputs.
 ///
 /// Goals are fulfilled and awarded per role; a goal shared across roles
@@ -19,11 +38,63 @@ class OrchestratorAwardedGoals {
   /// while its role-attribution flag is on, so an award may cite nothing.
   final Map<String, Map<String, String>> citedEventIds;
 
+  /// Per role, the progress toward each goal not yet earned, keyed by goal
+  /// id. Empty until the bot writes `progress`, so a goal with no entry is
+  /// simply earned or not.
+  final Map<String, Map<String, GoalProgress>> progress;
+
   const OrchestratorAwardedGoals({
     this.awards = const {},
     this.legacyFlatGoalIds = const [],
     this.citedEventIds = const {},
+    this.progress = const {},
   });
+
+  /// [roleId]'s progress toward the goal, slug first as in
+  /// [isGoalCompletedForRole]; null when none is recorded.
+  GoalProgress? progressForRole(
+    String roleId,
+    String goalId, {
+    String? goalSlug,
+  }) {
+    final byGoal = progress[roleId];
+    if (byGoal == null) return null;
+    return (goalSlug == null ? null : byGoal[goalSlug]) ?? byGoal[goalId];
+  }
+
+  /// How much of the goal's diamond is gold for [roleId] while it is
+  /// unearned, 0 to 1 (#10084); nothing for a quick goal, which has no
+  /// progress to show.
+  double fillForRole(String roleId, String goalId, {String? goalSlug}) {
+    final progress = progressForRole(roleId, goalId, goalSlug: goalSlug);
+    return progress == null || progress.total <= 1 ? 0.0 : progress.fraction;
+  }
+
+  /// Reads `{role_id: {goal_id: {"done": n, "total": n, "hint": s}}}`, skipping any
+  /// entry that is not two whole numbers.
+  static Map<String, Map<String, GoalProgress>> _progress(
+    Map<String, dynamic> json,
+  ) {
+    final progress = <String, Map<String, GoalProgress>>{};
+    final byRole = json["progress"];
+    if (byRole is! Map) return progress;
+    byRole.forEach((roleId, byGoal) {
+      if (roleId is! String || byGoal is! Map) return;
+      byGoal.forEach((goalId, entry) {
+        final done = entry is Map ? entry["done"] : null;
+        final total = entry is Map ? entry["total"] : null;
+        final hint = entry is Map ? entry["hint"] : null;
+        if (goalId is String && done is int && total is int) {
+          (progress[roleId] ??= {})[goalId] = GoalProgress(
+            done: done,
+            total: total,
+            hint: hint is String ? hint.trim() : '',
+          );
+        }
+      });
+    });
+    return progress;
+  }
 
   /// The message [roleId]'s award of the goal cites, slug first as in
   /// [isGoalCompletedForRole]; null when it cites none.
@@ -86,6 +157,7 @@ class OrchestratorAwardedGoals {
       ).map((roleId, goalIds) => MapEntry(roleId, List<String>.from(goalIds))),
       legacyFlatGoalIds: List<String>.from(json["legacy_flat_goal_ids"] ?? []),
       citedEventIds: _citedEventIds(json),
+      progress: _progress(json),
     );
   }
 

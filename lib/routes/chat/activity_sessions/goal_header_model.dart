@@ -76,6 +76,18 @@ class GoalHeaderModel with GoalProgressMixin {
       ? null
       : (activeGoalOverride ?? firstIncompleteGoal(goals, isGoalCompleted));
 
+  /// How much of [goal]'s diamond is gold while it is unearned, 0 to 1
+  /// (#10084); nothing for a quick goal, which has no progress to show.
+  double fillFor(ActivityRoleGoal goal) {
+    final key = room.ownAwardKey;
+    if (key == null) return 0.0;
+    return room.orchestratorAwardedGoals.fillForRole(
+      key,
+      goal.id,
+      goalSlug: goal.goalSlug,
+    );
+  }
+
   /// Once the summary is on screen it carries the goals itself (#8289). A
   /// role with no goals — a role-less admin, or a legacy plan — still needs
   /// the end-activity buttons; otherwise there is nothing to show.

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:async/async.dart';
@@ -26,7 +27,12 @@ class StartIGCButton extends StatefulWidget {
     required this.choreographer,
     required this.initialState,
     required this.initialForegroundColor,
+    this.hintOpen,
   });
+
+  /// Whether the goal hint the lightbulb opens and closes is showing, so the
+  /// button can say so to a screen reader (#10084).
+  final ValueListenable<bool>? hintOpen;
 
   @override
   State<StartIGCButton> createState() => _StartIGCButtonState();
@@ -199,6 +205,7 @@ class _StartIGCButtonState extends State<StartIGCButton>
           );
         }).toList();
       case AssistanceStateEnum.suggesting:
+      case AssistanceStateEnum.hinting:
         final segmentPercent = (100 - 2 * 5) / 2; // size of each segment
         return List.generate(2, (_) {
           return Segment(segmentPercent, state.stateColor(context));
@@ -242,7 +249,7 @@ class _StartIGCButtonState extends State<StartIGCButton>
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: widget.choreographer,
+      listenable: Listenable.merge([widget.choreographer, widget.hintOpen]),
       builder: (_, _) {
         final assistanceState = widget.choreographer.assistanceState;
         final enableFeedback = assistanceState.allowsFeedback;
@@ -253,6 +260,9 @@ class _StartIGCButtonState extends State<StartIGCButton>
           button: true,
           enabled: enableFeedback,
           label: name,
+          expanded: assistanceState == AssistanceStateEnum.hinting
+              ? widget.hintOpen?.value
+              : null,
           child: Tooltip(
             message: name,
             excludeFromSemantics: true,
