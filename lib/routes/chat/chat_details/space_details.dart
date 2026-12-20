@@ -292,6 +292,7 @@ class SpaceDetailsController extends State<SpaceDetails> {
     final router = GoRouter.of(context);
     final rootContext = Navigator.of(context, rootNavigator: true).context;
     final l10n = L10n.of(context);
+    final course = room;
     final confirmed = await showOkCancelAlertDialog(
       context: rootContext,
       title: l10n.areYouSure,
@@ -303,7 +304,7 @@ class SpaceDetailsController extends State<SpaceDetails> {
     if (confirmed != OkCancelResult.ok) return;
     final resp = await showFutureLoadingDialog(
       context: rootContext,
-      future: room.leaveSpace,
+      future: course.leaveSpace,
     );
     if (resp.isError) return;
     // Leaving a course is the World/home reset: drop every panel and the
