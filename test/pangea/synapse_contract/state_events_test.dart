@@ -40,6 +40,7 @@ import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/lemmas/user_lemma_info_extension.dart';
 import 'package:fluffychat/pangea/lemmas/user_set_lemma_info.dart';
 import 'package:fluffychat/pangea/spaces/client_spaces_extension.dart';
+import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/launch_activity_session.dart';
 import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/message_constants.dart';
@@ -268,7 +269,10 @@ void main() {
       );
       // The RMW rebuilds the WHOLE event from local state — a stale/empty
       // read would clobber everything else, so preservation is the contract.
-      expect((powerLevels?['users'] as Map?)?[client.userID], 100);
+      expect(
+        (powerLevels?['users'] as Map?)?[client.userID],
+        SpaceConstants.powerLevelOfOwner,
+      );
       expect(powerLevels?['state_default'], 50);
     });
 
