@@ -5,9 +5,37 @@ import 'package:fluffychat/features/analytics/constructs_model.dart';
 /// Groups identifiers that are the same word written with different casing
 /// ("Hello", "hello"), so the learner sees one word with one XP total and not
 /// a duplicate per spelling.
+///
+/// The table holds one target language at a time, the one named by
+/// [language]: the sidebar's Vocab and Grammar totals are read from it, so a
+/// use in any other language must not reach it (#10173).
 class ConstructMergeTable {
   Map<String, Set<ConstructIdentifier>> lemmaTypeGroups = {};
   final Map<ConstructIdentifier, ConstructIdentifier> caseInsensitive = {};
+
+  /// The language whose constructs the table holds, or null before one is
+  /// loaded and after [clear].
+  String? get language => _language;
+  String? _language;
+
+  /// Makes the table [language]'s. Switching from another language empties
+  /// it first, so no construct of the old language is counted for the new.
+  void holdLanguage(String language) {
+    if (_language == language) return;
+    clear();
+    _language = language;
+  }
+
+  /// [addConstructsByUses] for uses filed under [language], which are skipped
+  /// unless the table holds that language.
+  void addLanguageUses(
+    List<OneConstructUse> uses,
+    Set<ConstructIdentifier> exclude, {
+    required String language,
+  }) {
+    if (language != _language) return;
+    addConstructsByUses(uses, exclude);
+  }
 
   void addConstructsByUses(
     List<OneConstructUse> uses,
@@ -132,6 +160,7 @@ class ConstructMergeTable {
       lemmaTypeGroups[id.compositeKey]?.contains(id) ?? false;
 
   void clear() {
+    _language = null;
     lemmaTypeGroups.clear();
     caseInsensitive.clear();
     _invalidateCounts();

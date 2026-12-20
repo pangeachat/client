@@ -470,6 +470,9 @@ class AnalyticsDataService {
   /// ([AnalyticsDatabase.getAggregateIds]) — the table never needed the uses,
   /// and deserializing them was the last full-corpus parse on the init path.
   Future<void> _initMergeTable(String language) async {
+    // Held before the reads, so a use of this language stored while they run
+    // still reaches the table rather than being skipped as another language's.
+    _mergeTable.holdLanguage(language);
     final database = _analyticsClientGetter.database;
     final (vocab, morph) = await (
       database.getAggregateIds(ConstructTypeEnum.vocab, language),
@@ -897,11 +900,19 @@ class AnalyticsDataService {
     }
 
     final blocked = blockedConstructs;
+    // The merge table only knows the language it holds. For a use filed under
+    // another language, whether the construct was used before is read from
+    // that language's own stored record.
+    final bool tableHoldsLanguage = _mergeTable.language == language;
     final newUnusedConstructs = updateIds
-        .where((id) => !hasUsedConstruct(id))
+        .where(
+          (id) => tableHoldsLanguage
+              ? !hasUsedConstruct(id)
+              : prevConstructs[id]?.uses.isEmpty ?? true,
+        )
         .toSet();
 
-    _mergeTable.addConstructsByUses(addedConstructs, blocked);
+    _mergeTable.addLanguageUses(addedConstructs, blocked, language: language);
     await _analyticsClientGetter.database.updateLocalAnalytics(
       addedConstructs,
       language,
@@ -1031,7 +1042,11 @@ class AnalyticsDataService {
     _invalidateCaches();
     final blocked = blockedConstructs;
     for (final event in events) {
-      _mergeTable.addConstructsByUses(event.content.uses, blocked);
+      _mergeTable.addLanguageUses(
+        event.content.uses,
+        blocked,
+        language: language,
+      );
     }
     await _analyticsClientGetter.database.updateServerAnalytics(
       events,

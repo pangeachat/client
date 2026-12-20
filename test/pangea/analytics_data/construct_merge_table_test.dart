@@ -177,4 +177,74 @@ void main() {
       }
     }
   });
+
+  group('one language at a time (#10173)', () {
+    test('uses in another language do not move the counts', () {
+      final table = ConstructMergeTable()..holdLanguage('es');
+      table.addLanguageUses(
+        [
+          ...usesFor('casa', count: 1),
+          ...usesFor(
+            'Pres',
+            count: 1,
+            category: 'tense',
+            type: ConstructTypeEnum.morph,
+          ),
+        ],
+        {},
+        language: 'es',
+      );
+      final vocabBefore = table.uniqueConstructsByType(ConstructTypeEnum.vocab);
+      final morphBefore = table.uniqueConstructsByType(ConstructTypeEnum.morph);
+      expect(vocabBefore, 1);
+      expect(morphBefore, 1);
+
+      final english = [
+        ...usesFor('house', count: 2),
+        ...usesFor('dog', count: 1),
+        ...usesFor(
+          'Past',
+          count: 1,
+          category: 'tense',
+          type: ConstructTypeEnum.morph,
+        ),
+      ];
+      table.addLanguageUses(english, {}, language: 'en');
+
+      expect(
+        table.uniqueConstructsByType(ConstructTypeEnum.vocab),
+        vocabBefore,
+      );
+      expect(
+        table.uniqueConstructsByType(ConstructTypeEnum.morph),
+        morphBefore,
+      );
+      expect(table.constructUsed(english.first.identifier), isFalse);
+    });
+
+    test('nothing is counted before a language is held', () {
+      final table = ConstructMergeTable();
+      table.addLanguageUses(usesFor('casa', count: 1), {}, language: 'es');
+      expect(table.uniqueConstructsByType(ConstructTypeEnum.vocab), 0);
+    });
+
+    test('holding a new language drops the old one; the same one keeps it', () {
+      final table = ConstructMergeTable()..holdLanguage('es');
+      table.addLanguageUses(usesFor('casa', count: 1), {}, language: 'es');
+      table.holdLanguage('es');
+      expect(table.uniqueConstructsByType(ConstructTypeEnum.vocab), 1);
+
+      table.holdLanguage('en');
+      expect(table.language, 'en');
+      expect(table.uniqueConstructsByType(ConstructTypeEnum.vocab), 0);
+      table.addLanguageUses(usesFor('house', count: 1), {}, language: 'en');
+      expect(table.uniqueConstructsByType(ConstructTypeEnum.vocab), 1);
+    });
+
+    test('clear forgets the language', () {
+      final table = ConstructMergeTable()..holdLanguage('es');
+      table.clear();
+      expect(table.language, isNull);
+    });
+  });
 }
