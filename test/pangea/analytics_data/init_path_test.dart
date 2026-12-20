@@ -17,6 +17,8 @@ import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
+import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
+import 'package:fluffychat/features/analytics_data/analytics_update_events.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/user/analytics_profile_model.dart';
 import 'package:fluffychat/features/user/public_profile_model.dart';
@@ -640,6 +642,54 @@ void main() {
 
     expect(service.initError, isNull);
     expect(await service.getLocalUses(testLang), isEmpty);
+  });
+
+  group('uses in a language that is not the selected one (#10173)', () {
+    test('leave the sidebar counts alone', () async {
+      final (service, _, db) = await loggedInService(
+        seed: (client, db) async {
+          await db.updateLocalAnalytics([
+            use(lemma: 'casa', ts: at(0)),
+          ], testLang);
+        },
+      );
+      await service.initCompleter.future.timeout(const Duration(seconds: 10));
+      expect(service.numConstructs(ConstructTypeEnum.vocab), 1);
+
+      await service.updateLocalAnalytics(
+        AnalyticsUpdate([
+          use(lemma: 'house', ts: at(1)),
+          use(lemma: 'dog', ts: at(2)),
+        ]),
+        'en',
+      );
+
+      expect(service.numConstructs(ConstructTypeEnum.vocab), 1);
+      expect(
+        (await db.getAggregateIds(ConstructTypeEnum.vocab, 'en')).length,
+        2,
+        reason: 'the English uses are still stored under English',
+      );
+    });
+
+    test('earn XP for a spelling that is not the canonical one', () async {
+      final (service, _, db) = await loggedInService();
+      await service.initCompleter.future.timeout(const Duration(seconds: 10));
+      // Both spellings stored; the later one is canonical in a table seeded
+      // from storage, so the new use below is of the other.
+      await db.updateLocalAnalytics([
+        use(lemma: 'hello', ts: at(0)),
+        use(lemma: 'Hello', ts: at(1)),
+      ], 'en');
+
+      final events = await service.updateLocalAnalytics(
+        AnalyticsUpdate([use(lemma: 'hello', ts: at(2))]),
+        'en',
+      );
+
+      final gained = events.whereType<XPGainedEvent>().single;
+      expect(gained.points, ConstructUseTypeEnum.corPA.pointValue);
+    });
   });
 
   test('clearing another language\'s sent batches leaves its total and level '

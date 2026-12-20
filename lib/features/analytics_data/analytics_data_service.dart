@@ -738,7 +738,15 @@ class AnalyticsDataService {
     String language,
   ) async {
     await _ensureInitialized();
-    final table = await _mergeTableFor(language);
+    return _constructUsesThrough(await _mergeTableFor(language), ids, language);
+  }
+
+  /// [getConstructUses], grouping case variants through [table].
+  Future<Map<ConstructIdentifier, ConstructUses>> _constructUsesThrough(
+    ConstructMergeTable table,
+    List<ConstructIdentifier> ids,
+    String language,
+  ) {
     final Map<ConstructIdentifier, List<ConstructIdentifier>> request = {};
     final blocked = blockedConstructs;
     for (final id in ids) {
@@ -914,9 +922,20 @@ class AnalyticsDataService {
     // and something after it failed". Only the first is safe to try again.
     final DerivedAnalyticsDataModel prevData;
     final Map<ConstructIdentifier, ConstructUses> prevConstructs;
+    // One table for the reads before and after the write, with the new uses
+    // added between them as for the held language: a table rebuilt per read
+    // would never see them, and a new use of a spelling that is not the
+    // canonical one would earn nothing.
+    final ConstructMergeTable table;
     try {
       prevData = await derivedData(language);
-      prevConstructs = await getConstructUses(updateIds.toList(), language);
+      await _ensureInitialized();
+      table = await _mergeTableFor(language);
+      prevConstructs = await _constructUsesThrough(
+        table,
+        updateIds.toList(),
+        language,
+      );
 
       _invalidateCaches();
       await _ensureInitialized();
@@ -928,7 +947,7 @@ class AnalyticsDataService {
     // The merge table only knows the language it holds. For a use filed under
     // another language, whether the construct was used before is read from
     // that language's own stored record.
-    final bool tableHoldsLanguage = _mergeTable.language == language;
+    final bool tableHoldsLanguage = identical(table, _mergeTable);
     final newUnusedConstructs = updateIds
         .where(
           (id) => tableHoldsLanguage
@@ -937,13 +956,17 @@ class AnalyticsDataService {
         )
         .toSet();
 
-    _mergeTable.addLanguageUses(addedConstructs, blocked, language: language);
+    table.addLanguageUses(addedConstructs, blocked, language: language);
     await _analyticsClientGetter.database.updateLocalAnalytics(
       addedConstructs,
       language,
     );
 
-    final newConstructs = await getConstructUses(updateIds.toList(), language);
+    final newConstructs = await _constructUsesThrough(
+      table,
+      updateIds.toList(),
+      language,
+    );
 
     int points = 0;
     if (updateIds.isNotEmpty) {
