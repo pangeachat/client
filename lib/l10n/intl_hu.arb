@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-19 13:33:15.783092",
+    "@@last_modified": "2026-12-20 12:00:44.210772",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10141,5 +10141,6 @@
     "activityCallChatRequestSent": "Csevegési kérelem elküldve",
     "activityCallAcceptChatRequest": "Csevegési kérelem elfogadása",
     "owner": "Tulajdonos",
-    "makeOwnerDescription": "Ha ezt a felhasználót tulajdonossá teszi, eltávolíthatja az adminisztrátorokat és más tulajdonosokat is kinevezhet, és előfordulhat, hogy ezt nem tudja visszavonni."
+    "makeOwnerDescription": "Ha ezt a felhasználót tulajdonossá teszi, eltávolíthatja az adminisztrátorokat és más tulajdonosokat is kinevezhet, és előfordulhat, hogy ezt nem tudja visszavonni.",
+    "removeOwnerDescription": "A felhasználó jogosultsági szintjének csökkentése megszünteti a tulajdonosi jogosultságokat, így többé nem távolíthat el adminisztrátorokat, és nem tehet másokat tulajdonossá."
 }

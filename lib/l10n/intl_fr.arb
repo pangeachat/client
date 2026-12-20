@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-19 13:33:14.714607",
+    "@@last_modified": "2026-12-20 12:00:43.357094",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10390,5 +10390,6 @@
     "activityCallChatRequestSent": "Demande de chat envoyée",
     "activityCallAcceptChatRequest": "Accepter la demande de chat",
     "owner": "Propriétaire",
-    "makeOwnerDescription": "Une fois que vous avez fait de cet utilisateur un propriétaire, il peut supprimer des administrateurs et nommer d'autres propriétaires, et vous pourriez ne pas être en mesure d'annuler cette action."
+    "makeOwnerDescription": "Une fois que vous avez fait de cet utilisateur un propriétaire, il peut supprimer des administrateurs et nommer d'autres propriétaires, et vous pourriez ne pas être en mesure d'annuler cette action.",
+    "removeOwnerDescription": "La réduction du niveau d'autorisation de cet utilisateur supprimera les privilèges de propriétaire, de sorte qu'il ne pourra plus supprimer les administrateurs ni nommer d'autres propriétaires."
 }

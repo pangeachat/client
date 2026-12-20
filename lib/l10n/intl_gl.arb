@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-19 13:33:15.109516",
+    "@@last_modified": "2026-12-20 12:00:46.320019",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10038,5 +10038,6 @@
     "activityCallChatRequestSent": "Solicitude de chat enviada",
     "activityCallAcceptChatRequest": "Aceptar solicitude de chat",
     "owner": "Propietario",
-    "makeOwnerDescription": "Unha vez que fagas a este usuario propietario, poderá eliminar administradores e facer outros propietarios, e quizais non poidas desfacer isto."
+    "makeOwnerDescription": "Unha vez que fagas a este usuario propietario, poderá eliminar administradores e facer outros propietarios, e quizais non poidas desfacer isto.",
+    "removeOwnerDescription": "Baixar o nivel de permisos deste usuario eliminará os privilexios de propietario, polo que xa non poderá eliminar administradores nin facer outros propietarios."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-19 13:33:20.883715",
+    "@@last_modified": "2026-12-20 12:00:50.633884",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Ombi la gumzo limetumwa",
     "activityCallAcceptChatRequest": "Kubali ombi la gumzo",
     "owner": "Mmiliki",
-    "makeOwnerDescription": "Mara tu unapomfanya mtumiaji huyu kuwa mmiliki, anaweza kuondoa wasimamizi na kuwafanya wengine kuwa wamiliki, na huenda usiweze kutengua hili."
+    "makeOwnerDescription": "Mara tu unapomfanya mtumiaji huyu kuwa mmiliki, anaweza kuondoa wasimamizi na kuwafanya wengine kuwa wamiliki, na huenda usiweze kutengua hili.",
+    "removeOwnerDescription": "Kupunguza kiwango cha ruhusa cha mtumiaji huyu kutaondoa mapendeleo ya mmiliki, kwa hivyo hawawezi tena kuondoa wasimamizi au kuwafanya wengine kuwa wamiliki."
 }

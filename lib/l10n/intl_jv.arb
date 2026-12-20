@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-19 13:33:16.490896",
+    "@@last_modified": "2026-12-20 12:00:45.519414",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Panjalukan obrolan dikirim",
     "activityCallAcceptChatRequest": "Tampa panjaluk obrolan",
     "owner": "Sing duwe",
-    "makeOwnerDescription": "Sawise sampeyan ndadekake pangguna iki dadi pemilik, dheweke bisa mbusak admin lan nggawe pemilik liyane, lan sampeyan bisa uga ora bisa mbatalake iki."
+    "makeOwnerDescription": "Sawise sampeyan ndadekake pangguna iki dadi pemilik, dheweke bisa mbusak admin lan nggawe pemilik liyane, lan sampeyan bisa uga ora bisa mbatalake iki.",
+    "removeOwnerDescription": "Nurunake level idin pangguna iki bakal ngilangi hak istimewa pamilik, dadi dheweke ora bisa ngilangi admin utawa nggawe pamilik liyane."
 }

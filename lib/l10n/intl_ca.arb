@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 13:33:13.597029",
+    "@@last_modified": "2026-12-20 12:00:42.210672",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10165,5 +10165,6 @@
     "activityCallChatRequestSent": "Sol·licitud de xat enviada",
     "activityCallAcceptChatRequest": "Acceptar sol·licitud de xat",
     "owner": "Propietari",
-    "makeOwnerDescription": "Un cop facis aquest usuari propietari, podrà eliminar administradors i fer altres propietaris, i potser no podràs desfer-ho."
+    "makeOwnerDescription": "Un cop facis aquest usuari propietari, podrà eliminar administradors i fer altres propietaris, i potser no podràs desfer-ho.",
+    "removeOwnerDescription": "Rebaixar el nivell de permís d'aquest usuari eliminarà els privilegis de propietari, de manera que ja no podrà eliminar administradors ni fer altres propietaris."
 }

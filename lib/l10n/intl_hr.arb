@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-19 13:33:15.591104",
+    "@@last_modified": "2026-12-20 12:00:44.260469",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10471,5 +10471,6 @@
     "activityCallChatRequestSent": "Zahtjev za chat poslan",
     "activityCallAcceptChatRequest": "Prihvati zahtjev za chat",
     "owner": "Vlasnik",
-    "makeOwnerDescription": "Nakon što ovog korisnika postavite za vlasnika, on može uklanjati administratore i postavljati druge vlasnike, a vi to možda nećete moći poništiti."
+    "makeOwnerDescription": "Nakon što ovog korisnika postavite za vlasnika, on može uklanjati administratore i postavljati druge vlasnike, a vi to možda nećete moći poništiti.",
+    "removeOwnerDescription": "Spuštanjem razine dopuštenja ovog korisnika uklonit će se vlasničke privilegije, tako da više neće moći uklanjati administratore ili postavljati druge vlasnike."
 }

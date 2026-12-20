@@ -3052,7 +3052,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-19 13:33:16.276417",
+    "@@last_modified": "2026-12-20 12:00:45.011716",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10664,5 +10664,6 @@
     "activityCallChatRequestSent": "Iarratas comhrá seolta",
     "activityCallAcceptChatRequest": "Glac le hiarraidh comhrá",
     "owner": "Proprietor",
-    "makeOwnerDescription": "Nuair a dhéanann tú úinéir den úsáideoir seo, is féidir leo riarthóirí a bhaint agus úinéirí eile a dhéanamh, agus b'fhéidir nach mbeidh tú in ann é seo a chealú."
+    "makeOwnerDescription": "Nuair a dhéanann tú úinéir den úsáideoir seo, is féidir leo riarthóirí a bhaint agus úinéirí eile a dhéanamh, agus b'fhéidir nach mbeidh tú in ann é seo a chealú.",
+    "removeOwnerDescription": "Má laghdaítear leibhéal ceada an úsáideora seo, bainfear pribhléidí an úinéara, ionas nach mbeidh siad in ann riarthóirí a bhaint nó úinéirí eile a dhéanamh."
 }

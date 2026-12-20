@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-19 13:33:13.964717",
+    "@@last_modified": "2026-12-20 12:00:42.282700",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10952,5 +10952,6 @@
     "activityCallChatRequestSent": "Chatanmodning sendt",
     "activityCallAcceptChatRequest": "Accepter chatanmodning",
     "owner": "Ejer",
-    "makeOwnerDescription": "Når du gør denne bruger til ejer, kan de fjerne administratorer og gøre andre til ejere, og du kan muligvis ikke fortryde dette."
+    "makeOwnerDescription": "Når du gør denne bruger til ejer, kan de fjerne administratorer og gøre andre til ejere, og du kan muligvis ikke fortryde dette.",
+    "removeOwnerDescription": "Hvis du sænker denne brugers tilladelsesniveau, fjernes ejertilladelserne, så de ikke længere kan fjerne administratorer eller gøre andre til ejere."
 }

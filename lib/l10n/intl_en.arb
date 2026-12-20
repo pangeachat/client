@@ -5089,6 +5089,7 @@
     "errorRateLimited": "We're loading a lot right now. Please wait a moment and try again.",
     "acceptAll": "Accept all",
     "removeAdminDescription": "Lowering this user's permission level will remove admin privileges.",
+    "removeOwnerDescription": "Lowering this user's permission level will remove owner privileges, so they can no longer remove admins or make other owners.",
     "emojiToolbarInstruction": "This mode allows you to set emojis to words! Select a word to associate an emoji with it!",
     "analyticsVocabListBodyEmpty": "The vocabulary words you collect will go here. Start chatting and interacting to earn some!",
     "deletedVocabListBody": "These words are hidden from your vocabulary and don't earn XP. Restore one to bring it back.",

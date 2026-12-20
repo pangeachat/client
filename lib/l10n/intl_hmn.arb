@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-19 13:33:15.716232",
+    "@@last_modified": "2026-12-20 12:00:44.494895",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Xa lus thov sib tham lawm",
     "activityCallAcceptChatRequest": "Txais kev thov sib tham",
     "owner": "Tus Tswv",
-    "makeOwnerDescription": "Thaum koj ua tus neeg siv no ua tus tswv, lawv tuaj yeem tshem tawm cov thawj coj thiab ua lwm tus tswv, thiab koj yuav tsis tuaj yeem thim qhov no."
+    "makeOwnerDescription": "Thaum koj ua tus neeg siv no ua tus tswv, lawv tuaj yeem tshem tawm cov thawj coj thiab ua lwm tus tswv, thiab koj yuav tsis tuaj yeem thim qhov no.",
+    "removeOwnerDescription": "Txo tus neeg siv no txoj cai yuav tshem tawm tus tswv txoj cai, yog li lawv yuav tsis tuaj yeem tshem tawm cov thawj coj lossis ua lwm tus tswv."
 }

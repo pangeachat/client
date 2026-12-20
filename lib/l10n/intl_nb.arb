@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 13:33:18.506588",
+    "@@last_modified": "2026-12-20 12:00:47.755374",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10095,5 +10095,6 @@
     "activityCallChatRequestSent": "Chatforespørsel sendt",
     "activityCallAcceptChatRequest": "Godta chatforespørsel",
     "owner": "Eier",
-    "makeOwnerDescription": "Når du gjør denne brukeren til eier, kan de fjerne administratorer og gjøre andre til eiere, og du kan kanskje ikke angre dette."
+    "makeOwnerDescription": "Når du gjør denne brukeren til eier, kan de fjerne administratorer og gjøre andre til eiere, og du kan kanskje ikke angre dette.",
+    "removeOwnerDescription": "Å senke denne brukerens tillatelsesnivå vil fjerne eierrettigheter, slik at de ikke lenger kan fjerne administratorer eller gjøre andre til eiere."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-19 13:33:16.315952",
+    "@@last_modified": "2026-12-20 12:00:45.332853",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10801,5 +10801,6 @@
     "activityCallChatRequestSent": "チャットリクエストを送信しました",
     "activityCallAcceptChatRequest": "チャットリクエストを承認",
     "owner": "オーナー",
-    "makeOwnerDescription": "このユーザーをオーナーにすると、管理者を削除したり、他のオーナーを任命したりできるようになります。この操作は元に戻せない場合があります。"
+    "makeOwnerDescription": "このユーザーをオーナーにすると、管理者を削除したり、他のオーナーを任命したりできるようになります。この操作は元に戻せない場合があります。",
+    "removeOwnerDescription": "このユーザーの権限レベルを下げると、所有者権限が削除され、管理者を削除したり、他の所有者を作成したりできなくなります。"
 }

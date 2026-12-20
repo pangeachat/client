@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-19 13:33:18.071663",
+    "@@last_modified": "2026-12-20 12:00:47.505515",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Kua tukuna te tono kōrerorero",
     "activityCallAcceptChatRequest": "Whakaae ki te tono kōrerorero",
     "owner": "Kaipupuri",
-    "makeOwnerDescription": "Kia oti i a koe te whakatū i tēnei kaiwhakamahi hei rangatira, ka taea e ia te tango i ngā kaiwhakahaere me te whakatū i ētahi atu rangatira, ā, tērā pea e kore e taea e koe te whakahoki i tēnei."
+    "makeOwnerDescription": "Kia oti i a koe te whakatū i tēnei kaiwhakamahi hei rangatira, ka taea e ia te tango i ngā kaiwhakahaere me te whakatū i ētahi atu rangatira, ā, tērā pea e kore e taea e koe te whakahoki i tēnei.",
+    "removeOwnerDescription": "Mā te whakaheke i te taumata whakaaetanga o tēnei kaiwhakamahi ka tangohia ngā mana o te rangatira, nō reira e kore e taea e rātou te tango i ngā kaiwhakahaere, te hanga rānei i ētahi atu rangatira."
 }

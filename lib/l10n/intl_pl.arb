@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-19 13:33:19.186634",
+    "@@last_modified": "2026-12-20 12:00:48.343221",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10123,5 +10123,6 @@
     "activityCallChatRequestSent": "Wysłano prośbę o czat",
     "activityCallAcceptChatRequest": "Akceptuj prośbę o czat",
     "owner": "Właściciel",
-    "makeOwnerDescription": "Gdy mianujesz tego użytkownika właścicielem, będzie on mógł usuwać administratorów i mianować innych właścicieli, a Ty możesz nie być w stanie tego cofnąć."
+    "makeOwnerDescription": "Gdy mianujesz tego użytkownika właścicielem, będzie on mógł usuwać administratorów i mianować innych właścicieli, a Ty możesz nie być w stanie tego cofnąć.",
+    "removeOwnerDescription": "Obniżenie poziomu uprawnień tego użytkownika spowoduje usunięcie uprawnień właściciela, więc nie będzie on już mógł usuwać administratorów ani mianować innych właścicieli."
 }

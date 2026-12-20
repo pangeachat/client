@@ -42,6 +42,20 @@ void main() {
     );
   });
 
+  test('demoting an owner shows the remove-owner warning', () {
+    expect(
+      confirm(
+        SpaceConstants.powerLevelOfAdmin,
+        SpaceConstants.powerLevelOfOwner,
+      ),
+      l10n.removeOwnerDescription,
+    );
+    expect(
+      confirm(0, SpaceConstants.powerLevelOfOwner),
+      l10n.removeOwnerDescription,
+    );
+  });
+
   test('demoting an admin shows the remove-admin warning', () {
     expect(
       confirm(

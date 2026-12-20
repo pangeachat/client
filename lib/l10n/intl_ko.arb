@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 13:33:16.848099",
+    "@@last_modified": "2026-12-20 12:00:45.846708",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10231,5 +10231,6 @@
     "activityCallChatRequestSent": "채팅 요청을 보냈습니다",
     "activityCallAcceptChatRequest": "채팅 요청 수락",
     "owner": "소유자",
-    "makeOwnerDescription": "이 사용자를 소유자로 지정하면 관리자를 제거하고 다른 소유자를 지정할 수 있으며, 이 작업은 취소할 수 없습니다."
+    "makeOwnerDescription": "이 사용자를 소유자로 지정하면 관리자를 제거하고 다른 소유자를 지정할 수 있으며, 이 작업은 취소할 수 없습니다.",
+    "removeOwnerDescription": "이 사용자의 권한 수준을 낮추면 소유자 권한이 제거되므로 더 이상 관리자를 제거하거나 다른 소유자를 만들 수 없습니다."
 }

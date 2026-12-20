@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 13:33:19.236794",
+    "@@last_modified": "2026-12-20 12:00:48.522422",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10976,5 +10976,6 @@
     "activityCallChatRequestSent": "Pedido de chat enviado",
     "activityCallAcceptChatRequest": "Aceitar pedido de chat",
     "owner": "Proprietário",
-    "makeOwnerDescription": "Depois de tornar este usuário um proprietário, ele poderá remover administradores e tornar outros usuários proprietários, e talvez você não consiga desfazer isso."
+    "makeOwnerDescription": "Depois de tornar este usuário um proprietário, ele poderá remover administradores e tornar outros usuários proprietários, e talvez você não consiga desfazer isso.",
+    "removeOwnerDescription": "Diminuir o nível de permissão deste usuário removerá os privilégios de proprietário, então ele não poderá mais remover administradores ou tornar outros usuários proprietários."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-19 13:33:21.611568",
+    "@@last_modified": "2026-12-20 12:00:50.947508",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10336,5 +10336,6 @@
     "activityCallChatRequestSent": "Sohbet isteği gönderildi",
     "activityCallAcceptChatRequest": "Sohbet isteğini kabul et",
     "owner": "Sahip",
-    "makeOwnerDescription": "Bu kullanıcıyı sahip yaptığınızda, yöneticileri kaldırabilir ve başka sahipler atayabilir ve bu işlemi geri alamayabilirsiniz."
+    "makeOwnerDescription": "Bu kullanıcıyı sahip yaptığınızda, yöneticileri kaldırabilir ve başka sahipler atayabilir ve bu işlemi geri alamayabilirsiniz.",
+    "removeOwnerDescription": "Bu kullanıcının izin seviyesini düşürmek, sahip ayrıcalıklarını kaldıracak ve böylece artık yöneticileri kaldıramayacak veya başka sahipler atayamayacak."
 }

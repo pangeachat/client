@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 13:33:20.761825",
+    "@@last_modified": "2026-12-20 12:00:50.405475",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10550,5 +10550,6 @@
     "activityCallChatRequestSent": "Chattförfrågan skickad",
     "activityCallAcceptChatRequest": "Acceptera chattförfrågan",
     "owner": "Ägare",
-    "makeOwnerDescription": "När du har gjort den här användaren till ägare kan de ta bort administratörer och göra andra till ägare, och du kanske inte kan ångra detta."
+    "makeOwnerDescription": "När du har gjort den här användaren till ägare kan de ta bort administratörer och göra andra till ägare, och du kanske inte kan ångra detta.",
+    "removeOwnerDescription": "Om du sänker den här användarens behörighetsnivå tas ägarprivilegierna bort, så de kan inte längre ta bort administratörer eller göra andra till ägare."
 }

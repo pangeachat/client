@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 13:33:18.751853",
+    "@@last_modified": "2026-12-20 12:00:47.918391",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10038,5 +10038,6 @@
     "activityCallChatRequestSent": "Chatverzoek verzonden",
     "activityCallAcceptChatRequest": "Chatverzoek accepteren",
     "owner": "Eigenaar",
-    "makeOwnerDescription": "Zodra je deze gebruiker eigenaar maakt, kunnen ze beheerders verwijderen en andere eigenaren aanstellen, en kun je dit mogelijk niet ongedaan maken."
+    "makeOwnerDescription": "Zodra je deze gebruiker eigenaar maakt, kunnen ze beheerders verwijderen en andere eigenaren aanstellen, en kun je dit mogelijk niet ongedaan maken.",
+    "removeOwnerDescription": "Het verlagen van het permissieniveau van deze gebruiker verwijdert eigenaarsrechten, zodat ze geen beheerders meer kunnen verwijderen of andere eigenaars kunnen aanstellen."
 }

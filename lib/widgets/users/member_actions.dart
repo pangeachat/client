@@ -137,7 +137,8 @@ class SetRoleMemberAction extends MemberAction {
 
 /// The warning shown before a role change, or null when it needs none.
 /// Granting admin or above, or taking it away, asks first; making an owner
-/// says what an owner can do that an admin cannot.
+/// says what an owner can do that an admin cannot, and taking it away says
+/// what they lose.
 String? roleChangeConfirmation(
   L10n l10n, {
   required int newPower,
@@ -145,6 +146,9 @@ String? roleChangeConfirmation(
 }) {
   if (newPower >= SpaceConstants.powerLevelOfOwner) {
     return l10n.makeOwnerDescription;
+  }
+  if (currentPower >= SpaceConstants.powerLevelOfOwner) {
+    return l10n.removeOwnerDescription;
   }
   if (newPower >= 100) return l10n.makeAdminDescription;
   // Demoting an admin gets its own warning.

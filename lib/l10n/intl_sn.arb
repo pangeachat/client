@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-19 13:33:21.074023",
+    "@@last_modified": "2026-12-20 12:00:52.985409",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Chikumbiro chekutaura chatumirwa",
     "activityCallAcceptChatRequest": "Gamuchira chikumbiro chekutaura",
     "owner": "Muridzi",
-    "makeOwnerDescription": "Kana wangogadzira mushandisi uyu muridzi, anogona kubvisa vatariri uye kugadzira vamwe varidzi, uye unogona kusakwanisa kudzima izvi."
+    "makeOwnerDescription": "Kana wangogadzira mushandisi uyu muridzi, anogona kubvisa vatariri uye kugadzira vamwe varidzi, uye unogona kusakwanisa kudzima izvi.",
+    "removeOwnerDescription": "Kudzikisa chinzvimbo chemvumo chemushandisi uyu kuchabvisa ropafadzo dzemuridzi, saka havachakwanisi kubvisa vatariri kana kuita vamwe varidzi."
 }

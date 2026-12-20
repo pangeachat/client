@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 13:33:21.787701",
+    "@@last_modified": "2026-12-20 12:00:51.782046",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7389,5 +7389,6 @@
     "activityCallChatRequestSent": "Đã gửi yêu cầu trò chuyện",
     "activityCallAcceptChatRequest": "Chấp nhận yêu cầu trò chuyện",
     "owner": "Chủ sở hữu",
-    "makeOwnerDescription": "Khi bạn đã đặt người dùng này làm chủ sở hữu, họ có thể xóa quản trị viên và đặt những người khác làm chủ sở hữu, và bạn có thể không thể hoàn tác thao tác này."
+    "makeOwnerDescription": "Khi bạn đã đặt người dùng này làm chủ sở hữu, họ có thể xóa quản trị viên và đặt những người khác làm chủ sở hữu, và bạn có thể không thể hoàn tác thao tác này.",
+    "removeOwnerDescription": "Hạ cấp quyền của người dùng này sẽ loại bỏ đặc quyền chủ sở hữu, vì vậy họ sẽ không thể xóa quản trị viên hoặc tạo chủ sở hữu khác."
 }

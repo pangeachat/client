@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-19 13:33:17.364122",
+    "@@last_modified": "2026-12-20 12:00:46.518600",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Rogatio colloquii missa",
     "activityCallAcceptChatRequest": "Accipe nuntium",
     "owner": "Dominus",
-    "makeOwnerDescription": "Postquam hunc usorem dominum feceris, administratores removere et alios dominos facere poterit, et hoc fortasse rescindere non poteris."
+    "makeOwnerDescription": "Postquam hunc usorem dominum feceris, administratores removere et alios dominos facere poterit, et hoc fortasse rescindere non poteris.",
+    "removeOwnerDescription": "Deminutio potestatis huius usoris privilegia domini auferet, ut non iam administratores removere aut alios dominos creare possint."
 }
