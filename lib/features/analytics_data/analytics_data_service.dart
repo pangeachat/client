@@ -411,6 +411,10 @@ class AnalyticsDataService {
       );
 
       if (l2 != null) {
+        // Held before the bulk sync: its updateServerAnalytics recomputes the
+        // XP total through the table, which must already take this language's
+        // uses or case variants would each get their own cap.
+        _mergeTable.holdLanguage(l2.langCodeShort);
         await _syncController!.bulkUpdate(l2.langCodeShort);
       }
 
