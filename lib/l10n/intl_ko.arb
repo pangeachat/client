@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:08.440041",
+    "@@last_modified": "2026-12-19 13:33:16.848099",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10229,5 +10229,7 @@
     "recordingPaused": "녹음 일시중지됨",
     "activityCallSendChatRequest": "채팅 요청 보내기",
     "activityCallChatRequestSent": "채팅 요청을 보냈습니다",
-    "activityCallAcceptChatRequest": "채팅 요청 수락"
+    "activityCallAcceptChatRequest": "채팅 요청 수락",
+    "owner": "소유자",
+    "makeOwnerDescription": "이 사용자를 소유자로 지정하면 관리자를 제거하고 다른 소유자를 지정할 수 있으며, 이 작업은 취소할 수 없습니다."
 }

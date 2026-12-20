@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-19 11:19:10.547047",
+    "@@last_modified": "2026-12-19 13:33:19.380006",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "ਰਿਕਾਰਡਿੰਗ ਰੋਕੀ ਗਈ",
     "activityCallSendChatRequest": "ਚੈਟ ਬੇਨਤੀ ਭੇਜੋ",
     "activityCallChatRequestSent": "ਚੈਟ ਬੇਨਤੀ ਭੇਜੀ ਗਈ",
-    "activityCallAcceptChatRequest": "ਚੈਟ ਬੇਨਤੀ ਸਵੀਕਾਰ ਕਰੋ"
+    "activityCallAcceptChatRequest": "ਚੈਟ ਬੇਨਤੀ ਸਵੀਕਾਰ ਕਰੋ",
+    "owner": "ਮਾਲਕ",
+    "makeOwnerDescription": "ਇੱਕ ਵਾਰ ਜਦੋਂ ਤੁਸੀਂ ਇਸ ਉਪਭੋਗਤਾ ਨੂੰ ਮਾਲਕ ਬਣਾ ਦਿੰਦੇ ਹੋ, ਤਾਂ ਉਹ ਪ੍ਰਸ਼ਾਸਕਾਂ ਨੂੰ ਹਟਾ ਸਕਦੇ ਹਨ ਅਤੇ ਹੋਰ ਮਾਲਕ ਬਣਾ ਸਕਦੇ ਹਨ, ਅਤੇ ਤੁਸੀਂ ਇਸਨੂੰ ਵਾਪਸ ਨਹੀਂ ਕਰ ਸਕੋਗੇ।"
 }

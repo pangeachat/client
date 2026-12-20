@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-19 11:19:10.022273",
+    "@@last_modified": "2026-12-19 13:33:25.298758",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Kujambula kwayimitsidwa",
     "activityCallSendChatRequest": "Tumiza pempho locheza",
     "activityCallChatRequestSent": "Pempho locheza latumizidwa",
-    "activityCallAcceptChatRequest": "Landira pempho la macheza"
+    "activityCallAcceptChatRequest": "Landira pempho la macheza",
+    "owner": "Mwini",
+    "makeOwnerDescription": "Mukangopanga wogwiritsa ntchitoyu kukhala mwini, akhoza kuchotsa oyang'anira ndikupanga eni ena, ndipo simungathe kubweza izi."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-19 11:19:09.164742",
+    "@@last_modified": "2026-12-19 13:33:17.364122",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Registratio intermissa",
     "activityCallSendChatRequest": "Mitte chat rogationem",
     "activityCallChatRequestSent": "Rogatio colloquii missa",
-    "activityCallAcceptChatRequest": "Accipe nuntium"
+    "activityCallAcceptChatRequest": "Accipe nuntium",
+    "owner": "Dominus",
+    "makeOwnerDescription": "Postquam hunc usorem dominum feceris, administratores removere et alios dominos facere poterit, et hoc fortasse rescindere non poteris."
 }

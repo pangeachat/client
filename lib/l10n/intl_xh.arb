@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-19 11:19:12.338709",
+    "@@last_modified": "2026-12-19 13:33:22.168858",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Ukuqoshwa kumisiwe okwethutyana",
     "activityCallSendChatRequest": "Thumela isicelo sokuncokola",
     "activityCallChatRequestSent": "Isicelo sokuncokola sithunyelwe",
-    "activityCallAcceptChatRequest": "Yamkela isicelo sokuncokola"
+    "activityCallAcceptChatRequest": "Yamkela isicelo sokuncokola",
+    "owner": "Umnini",
+    "makeOwnerDescription": "Wakuba umenzile lo msebenzisi umnini, angasusa abalawuli kwaye enze abanye abanini, kwaye usenokungakwazi ukuyibuyisela umva le nto."
 }

@@ -94,6 +94,10 @@
         "type": "String",
         "placeholders": {}
     },
+    "owner": "Owner",
+    "@owner": {
+        "description": "The role of whoever created a course: an admin who can also remove admins and make other owners."
+    },
     "alias": "alias",
     "@alias": {
         "type": "String",
@@ -2474,6 +2478,8 @@
     "@kickUserDescription": {},
     "makeAdminDescription": "Once you make this user admin, you may not be able to undo this as they will then have the same permissions as you.",
     "@makeAdminDescription": {},
+    "makeOwnerDescription": "Once you make this user an owner, they can remove admins and make other owners, and you may not be able to undo this.",
+    "@makeOwnerDescription": {},
     "pushNotificationsNotAvailable": "Push notifications not available",
     "@pushNotificationsNotAvailable": {},
     "learnMore": "Learn more",

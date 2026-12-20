@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-19 11:19:09.274864",
+    "@@last_modified": "2026-12-19 13:33:17.775587",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Najanona ny fandraisam-peo",
     "activityCallSendChatRequest": "Alefaso ny fangatahana hiresaka",
     "activityCallChatRequestSent": "Voaray ny fangatahana hiresaka",
-    "activityCallAcceptChatRequest": "Ekeho ny fangatahana hiresaka"
+    "activityCallAcceptChatRequest": "Ekeho ny fangatahana hiresaka",
+    "owner": "Tompony",
+    "makeOwnerDescription": "Raha vao ataonao tompon'ny kaonty ity mpampiasa ity, dia afaka manala mpitantana izy ary manao tompon'ny kaonty hafa, ary mety tsy ho afaka hanafoana izany ianao."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-19 11:19:09.445823",
+    "@@last_modified": "2026-12-19 13:33:18.126648",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "റെക്കോർഡിംഗ് താൽക്കാലികമായി നിർത്തി",
     "activityCallSendChatRequest": "ചാറ്റ് അഭ്യർത്ഥന അയയ്ക്കുക",
     "activityCallChatRequestSent": "ചാറ്റ് അഭ്യർത്ഥന അയച്ചു",
-    "activityCallAcceptChatRequest": "ചാറ്റ് അഭ്യർത്ഥന അംഗീകരിക്കുക"
+    "activityCallAcceptChatRequest": "ചാറ്റ് അഭ്യർത്ഥന അംഗീകരിക്കുക",
+    "owner": "ഉടമ",
+    "makeOwnerDescription": "നിങ്ങൾ ഈ ഉപയോക്താവിനെ ഒരു ഉടമയാക്കിക്കഴിഞ്ഞാൽ, അവർക്ക് അഡ്മിൻമാരെ നീക്കം ചെയ്യാനും മറ്റ് ഉടമകളെ ഉണ്ടാക്കാനും കഴിയും, ഇത് നിങ്ങൾക്ക് പഴയപടിയാക്കാൻ കഴിഞ്ഞെന്ന് വരില്ല."
 }

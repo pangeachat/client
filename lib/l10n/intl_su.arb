@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-19 11:19:11.372045",
+    "@@last_modified": "2026-12-19 13:33:20.864420",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Ngarekam direureuhkeun",
     "activityCallSendChatRequest": "Kirim paménta obrolan",
     "activityCallChatRequestSent": "Paménta obrolan geus dikirim",
-    "activityCallAcceptChatRequest": "Tampa paménta obrolan"
+    "activityCallAcceptChatRequest": "Tampa paménta obrolan",
+    "owner": "Nu boga",
+    "makeOwnerDescription": "Sakali anjeun ngajadikeun pangguna ieu salaku nu boga, maranéhna bisa ngahapus admin jeung ngajadikeun nu boga séjén, sarta anjeun moal bisa ngabatalkeun ieu."
 }

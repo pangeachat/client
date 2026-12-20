@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-19 11:19:07.953937",
+    "@@last_modified": "2026-12-19 13:33:15.783092",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10139,5 +10139,7 @@
     "recordingPaused": "Felvétel szünetel",
     "activityCallSendChatRequest": "Csevegési kérelem küldése",
     "activityCallChatRequestSent": "Csevegési kérelem elküldve",
-    "activityCallAcceptChatRequest": "Csevegési kérelem elfogadása"
+    "activityCallAcceptChatRequest": "Csevegési kérelem elfogadása",
+    "owner": "Tulajdonos",
+    "makeOwnerDescription": "Ha ezt a felhasználót tulajdonossá teszi, eltávolíthatja az adminisztrátorokat és más tulajdonosokat is kinevezhet, és előfordulhat, hogy ezt nem tudja visszavonni."
 }

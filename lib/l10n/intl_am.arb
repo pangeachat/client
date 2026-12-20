@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-19 11:19:05.765958",
+    "@@last_modified": "2026-12-19 13:33:13.552245",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "ቀረጻ ቆሟል",
     "activityCallSendChatRequest": "የውይይት ጥያቄ ላክ",
     "activityCallChatRequestSent": "የውይይት ጥያቄ ተልኳል",
-    "activityCallAcceptChatRequest": "የውይይት ጥያቄ ተቀበል"
+    "activityCallAcceptChatRequest": "የውይይት ጥያቄ ተቀበል",
+    "owner": "ባለቤት",
+    "makeOwnerDescription": "ይህን ተጠቃሚ ባለቤት ካደረጉት በኋላ አስተዳዳሪዎችን ማስወገድ እና ሌሎች ባለቤቶችን መፍጠር ይችላሉ፣ እና ይህን ለመቀልበስ ላይችሉ ይችላሉ።"
 }

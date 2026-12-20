@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-19 11:19:05.846725",
+    "@@last_modified": "2026-12-19 13:33:12.931085",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Записът е на пауза",
     "activityCallSendChatRequest": "Изпращане на заявка за чат",
     "activityCallChatRequestSent": "Заявката за чат е изпратена",
-    "activityCallAcceptChatRequest": "Приемане на заявка за чат"
+    "activityCallAcceptChatRequest": "Приемане на заявка за чат",
+    "owner": "Собственик",
+    "makeOwnerDescription": "След като направите този потребител собственик, той може да премахва администратори и да прави други собственици, а вие може да не успеете да отмените това."
 }

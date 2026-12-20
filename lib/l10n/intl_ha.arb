@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-19 11:19:07.642327",
+    "@@last_modified": "2026-12-19 13:33:15.302917",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "An dakatar da rikodi",
     "activityCallSendChatRequest": "Aika buƙatar taɗi",
     "activityCallChatRequestSent": "An aika buƙatar taɗi",
-    "activityCallAcceptChatRequest": "Karɓi buƙatar taɗi"
+    "activityCallAcceptChatRequest": "Karɓi buƙatar taɗi",
+    "owner": "Mai shi",
+    "makeOwnerDescription": "Da zarar ka mai da wannan mai amfani mai shi, zai iya cire masu gudanarwa da kuma sanya wasu masu shi, kuma mai yiwuwa ba za ka iya warware wannan ba."
 }

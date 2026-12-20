@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-19 11:19:07.773137",
+    "@@last_modified": "2026-12-19 13:33:15.710082",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Anrejistreman an poz",
     "activityCallSendChatRequest": "Voye demann chat",
     "activityCallChatRequestSent": "Demann chat voye",
-    "activityCallAcceptChatRequest": "Aksepte demann chat"
+    "activityCallAcceptChatRequest": "Aksepte demann chat",
+    "owner": "Pwopriyetè",
+    "makeOwnerDescription": "Yon fwa ou fè itilizatè sa a yon pwopriyetè, li ka retire admin epi fè lòt pwopriyetè, epi ou ka pa kapab defèt sa."
 }

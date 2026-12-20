@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-19 11:19:05.866641",
+    "@@last_modified": "2026-12-19 13:33:12.917443",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Opname onderbreek",
     "activityCallSendChatRequest": "Stuur kletsversoek",
     "activityCallChatRequestSent": "Kletsversoek gestuur",
-    "activityCallAcceptChatRequest": "Aanvaar kletsversoek"
+    "activityCallAcceptChatRequest": "Aanvaar kletsversoek",
+    "owner": "Eienaar",
+    "makeOwnerDescription": "Sodra jy hierdie gebruiker 'n eienaar maak, kan hulle administrateurs verwyder en ander eienaars aanstel, en jy sal dit dalk nie kan ongedaan maak nie."
 }

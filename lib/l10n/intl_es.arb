@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-19 11:19:06.682340",
+    "@@last_modified": "2026-12-19 13:33:14.200370",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8309,5 +8309,7 @@
     "recordingPaused": "Grabación en pausa",
     "activityCallSendChatRequest": "Enviar solicitud de chat",
     "activityCallChatRequestSent": "Solicitud de chat enviada",
-    "activityCallAcceptChatRequest": "Aceptar solicitud de chat"
+    "activityCallAcceptChatRequest": "Aceptar solicitud de chat",
+    "owner": "Propietario",
+    "makeOwnerDescription": "Una vez que hagas a este usuario propietario, podrá eliminar administradores y nombrar a otros propietarios, y es posible que no puedas deshacer esto."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-19 11:19:09.211726",
+    "@@last_modified": "2026-12-19 13:33:17.661360",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "ຢຸດການບັນທຶກຊົ່ວຄາວ",
     "activityCallSendChatRequest": "ສົ່ງຄຳຮ້ອງຂໍສົນທະນາ",
     "activityCallChatRequestSent": "ສົ່ງຄຳຮ້ອງຂໍສົນທະນາແລ້ວ",
-    "activityCallAcceptChatRequest": "ຍອມຮັບຄຳຂໍສົນທະນາ"
+    "activityCallAcceptChatRequest": "ຍອມຮັບຄຳຂໍສົນທະນາ",
+    "owner": "ເຈົ້າຂອງ",
+    "makeOwnerDescription": "ເມື່ອທ່ານແຕ່ງຕັ້ງຜູ້ໃຊ້ນີ້ເປັນເຈົ້າຂອງ, ພວກເຂົາສາມາດລຶບຜູ້ເບິ່ງແຍງລະບົບ ແລະ ແຕ່ງຕັ້ງເຈົ້າຂອງຄົນອື່ນໄດ້, ແລະ ທ່ານອາດຈະບໍ່ສາມາດຍົກເລີກສິ່ງນີ້ໄດ້."
 }

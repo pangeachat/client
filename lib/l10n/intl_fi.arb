@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-19 11:19:07.051908",
+    "@@last_modified": "2026-12-19 13:33:14.396922",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10073,5 +10073,7 @@
     "recordingPaused": "Tallennus keskeytetty",
     "activityCallSendChatRequest": "Lähetä keskustelupyyntö",
     "activityCallChatRequestSent": "Keskustelupyyntö lähetetty",
-    "activityCallAcceptChatRequest": "Hyväksy keskustelupyyntö"
+    "activityCallAcceptChatRequest": "Hyväksy keskustelupyyntö",
+    "owner": "Omistaja",
+    "makeOwnerDescription": "Kun teet tästä käyttäjästä omistajan, hän voi poistaa ylläpitäjiä ja tehdä muista omistajia, etkä välttämättä voi kumota tätä."
 }

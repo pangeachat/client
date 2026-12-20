@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:11.591534",
+    "@@last_modified": "2026-12-19 13:33:21.134688",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10128,5 +10128,7 @@
     "recordingPaused": "பதிவு இடைநிறுத்தப்பட்டது",
     "activityCallSendChatRequest": "அரட்டை கோரிக்கையை அனுப்பு",
     "activityCallChatRequestSent": "அரட்டை கோரிக்கை அனுப்பப்பட்டது",
-    "activityCallAcceptChatRequest": "அரட்டை கோரிக்கையை ஏற்கவும்"
+    "activityCallAcceptChatRequest": "அரட்டை கோரிக்கையை ஏற்கவும்",
+    "owner": "உரிமையாளர்",
+    "makeOwnerDescription": "இந்த பயனரை உரிமையாளராக்கியவுடன், அவர்கள் நிர்வாகிகளை நீக்கலாம் மற்றும் பிற உரிமையாளர்களை உருவாக்கலாம், மேலும் இதை உங்களால் செயல்தவிர்க்க முடியாமல் போகலாம்."
 }

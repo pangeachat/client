@@ -815,6 +815,41 @@ void main() {
     expect(protected.length, regular.length - 1);
   });
 
+  // admin-dash#584: only the course's highest power level deletes it (the
+  // Synapse module refuses anyone else), so a co-teacher beside an owner is
+  // not offered Delete.
+  testWidgets('Delete in the settings rows needs the highest level', (
+    tester,
+  ) async {
+    await open(tester, const SizedBox.shrink());
+    final context = tester.element(find.byType(Scaffold));
+    final room = client.getRoomById(adminCourse)!;
+    bool deleteEnabled(Map<String, int> users) {
+      room.setState(
+        Event(
+          type: EventTypes.RoomPowerLevels,
+          content: {'users': users, 'users_default': 0},
+          stateKey: '',
+          senderId: '@teacher:fakeServer.notExisting',
+          eventId: '\$levels${users.length}${users.values.join()}',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+      return courseSettingsButtons(
+        context,
+        SpaceDetailsController(),
+        room,
+      ).singleWhere((b) => b.title == 'Delete').enabled;
+    }
+
+    const owner = '@owner:fakeServer.notExisting';
+    expect(deleteEnabled({client.userID!: 100, owner: 150}), isFalse);
+    expect(deleteEnabled({client.userID!: 150, owner: 100}), isTrue);
+    // A course with no owner: its admins share the top level.
+    expect(deleteEnabled({client.userID!: 100, owner: 100}), isTrue);
+  });
+
   // A managed student cannot leave the course that manages them, so neither
   // place that offers Leave on a course shows it there
   // (managed-accounts.instructions.md). The student is a member of [course],

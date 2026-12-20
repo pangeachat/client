@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-19 11:19:11.884443",
+    "@@last_modified": "2026-12-19 13:33:21.614341",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10036,5 +10036,7 @@
     "recordingPaused": "Запис призупинено",
     "activityCallSendChatRequest": "Надіслати запит на чат",
     "activityCallChatRequestSent": "Запит на чат надіслано",
-    "activityCallAcceptChatRequest": "Прийняти запит на чат"
+    "activityCallAcceptChatRequest": "Прийняти запит на чат",
+    "owner": "Власник",
+    "makeOwnerDescription": "Зробивши цього користувача власником, він зможе видаляти адміністраторів та призначати інших власників, і ви, можливо, не зможете це скасувати."
 }

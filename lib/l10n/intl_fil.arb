@@ -2043,7 +2043,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-19 11:19:06.903874",
+    "@@last_modified": "2026-12-19 13:33:14.609576",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10890,5 +10890,7 @@
     "recordingPaused": "Naka-pause ang pagre-record",
     "activityCallSendChatRequest": "Magpadala ng kahilingan sa chat",
     "activityCallChatRequestSent": "Naipadala na ang kahilingan sa chat",
-    "activityCallAcceptChatRequest": "Tanggapin ang kahilingan sa chat"
+    "activityCallAcceptChatRequest": "Tanggapin ang kahilingan sa chat",
+    "owner": "May-ari",
+    "makeOwnerDescription": "Kapag ginawa mong may-ari ang user na ito, maaari nilang alisin ang mga admin at gumawa ng iba pang may-ari, at maaaring hindi mo na ito mabawi."
 }

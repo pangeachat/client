@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-19 11:19:08.610420",
+    "@@last_modified": "2026-12-19 13:33:17.043330",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Dɛn dɔn stɔp fɔ rikɔd",
     "activityCallSendChatRequest": "Send chat request",
     "activityCallChatRequestSent": "Chat request don send",
-    "activityCallAcceptChatRequest": "Aksept chat rikwes"
+    "activityCallAcceptChatRequest": "Aksept chat rikwes",
+    "owner": "Ona",
+    "makeOwnerDescription": "If yu mek dis yuza di ona, de go ebul fɔ pul admin dɛn ɛn mek ɔda ɔna dɛn, ɛn yu nɔ go ebul fɔ chenj dis bak."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-19 11:19:09.196882",
+    "@@last_modified": "2026-12-19 13:33:17.597140",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Opnam pauséiert",
     "activityCallSendChatRequest": "Chatufro schécken",
     "activityCallChatRequestSent": "Chatufro geschéckt",
-    "activityCallAcceptChatRequest": "Chatufro unhuelen"
+    "activityCallAcceptChatRequest": "Chatufro unhuelen",
+    "owner": "Besëtzer",
+    "makeOwnerDescription": "Soubal Dir dëse Benotzer zum Besëtzer maacht, kann hien Administrateuren ewechhuelen an aner Besëtzer ernennen, an Dir kënnt dëst eventuell net méi réckgängeg maachen."
 }

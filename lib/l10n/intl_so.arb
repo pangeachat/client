@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-19 11:19:11.109719",
+    "@@last_modified": "2026-12-19 13:33:20.592792",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Duubista waa la hakiyay",
     "activityCallSendChatRequest": "Codsi sheekeysi u dir",
     "activityCallChatRequestSent": "Codsi sheekeysi waa la diray",
-    "activityCallAcceptChatRequest": "Aqbal codsiga sheekaysiga"
+    "activityCallAcceptChatRequest": "Aqbal codsiga sheekaysiga",
+    "owner": "Milkiile",
+    "makeOwnerDescription": "Marka aad isticmaalahan ka dhigto milkiile, wuxuu awood u yeelan doonaa inuu ka saaro maamulayaasha oo uu sameeyo milkiileyaal kale, waxaana laga yaabaa inaadan awoodin inaad tan beddesho."
 }

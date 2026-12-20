@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-19 11:19:06.435851",
+    "@@last_modified": "2026-12-19 13:33:13.743408",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10524,5 +10524,7 @@
     "recordingPaused": "Nahrávání pozastaveno",
     "activityCallSendChatRequest": "Odeslat žádost o chat",
     "activityCallChatRequestSent": "Žádost o chat odeslána",
-    "activityCallAcceptChatRequest": "Přijmout žádost o chat"
+    "activityCallAcceptChatRequest": "Přijmout žádost o chat",
+    "owner": "Vlastník",
+    "makeOwnerDescription": "Jakmile z tohoto uživatele uděláte vlastníka, bude moci odebírat administrátory a jmenovat další vlastníky, a vy to možná nebudete moci vrátit zpět."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-19 11:19:07.370027",
+    "@@last_modified": "2026-12-19 13:33:15.046318",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "રેકોર્ડિંગ થોભાવેલ છે",
     "activityCallSendChatRequest": "ચેટ વિનંતી મોકલો",
     "activityCallChatRequestSent": "ચેટ વિનંતી મોકલી",
-    "activityCallAcceptChatRequest": "ચેટ વિનંતી સ્વીકારો"
+    "activityCallAcceptChatRequest": "ચેટ વિનંતી સ્વીકારો",
+    "owner": "માલિક",
+    "makeOwnerDescription": "એકવાર તમે આ વપરાશકર્તાને માલિક બનાવશો, પછી તેઓ એડમિનને દૂર કરી શકે છે અને અન્ય માલિકો બનાવી શકે છે, અને તમે આને પૂર્વવત્ કરી શકશો નહીં."
 }

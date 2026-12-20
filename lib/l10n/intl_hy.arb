@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-19 11:19:07.958026",
+    "@@last_modified": "2026-12-19 13:33:16.253299",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Ձայնագրությունը դադարեցված է",
     "activityCallSendChatRequest": "Ուղարկել զրույցի հարցում",
     "activityCallChatRequestSent": "Զրույցի հարցումն ուղարկված է",
-    "activityCallAcceptChatRequest": "Ընդունել զրույցի հարցումը"
+    "activityCallAcceptChatRequest": "Ընդունել զրույցի հարցումը",
+    "owner": "Սեփականատեր",
+    "makeOwnerDescription": "Այս օգտատիրոջը սեփականատեր դարձնելուց հետո նա կարող է հեռացնել ադմինիստրատորներին և այլ սեփականատերեր նշանակել, և դուք հնարավոր է չկարողանաք չեղարկել այս գործողությունը:"
 }

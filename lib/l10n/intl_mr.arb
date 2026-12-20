@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-19 11:19:09.905773",
+    "@@last_modified": "2026-12-19 13:33:18.339660",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "रेकॉर्डिंग थांबवले",
     "activityCallSendChatRequest": "चॅट विनंती पाठवा",
     "activityCallChatRequestSent": "चॅट विनंती पाठवली",
-    "activityCallAcceptChatRequest": "गप्पांची विनंती स्वीकारा"
+    "activityCallAcceptChatRequest": "गप्पांची विनंती स्वीकारा",
+    "owner": "मालक",
+    "makeOwnerDescription": "एकदा तुम्ही या वापरकर्त्याला मालक बनवल्यावर, ते ॲडमिन्सना काढून टाकू शकतात आणि इतर मालक बनवू शकतात, आणि तुम्ही हे पूर्ववत करू शकणार नाही."
 }

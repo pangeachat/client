@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-19 11:19:11.190711",
+    "@@last_modified": "2026-12-19 13:33:20.276745",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Regjistrimi u ndërpre",
     "activityCallSendChatRequest": "Dërgo kërkesë për bisedë",
     "activityCallChatRequestSent": "Kërkesa për bisedë u dërgua",
-    "activityCallAcceptChatRequest": "Prano kërkesën për bisedë"
+    "activityCallAcceptChatRequest": "Prano kërkesën për bisedë",
+    "owner": "Pronar",
+    "makeOwnerDescription": "Pasi ta bëni këtë përdorues pronar, ai mund të heqë administratorët dhe të bëjë pronarë të tjerë, dhe ju mund të mos jeni në gjendje ta anuloni këtë."
 }

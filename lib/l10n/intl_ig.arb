@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-19 11:19:08.143763",
+    "@@last_modified": "2026-12-19 13:33:16.467014",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Ndekọ akwụsịla",
     "activityCallSendChatRequest": "Zipụ arịrịọ nkata",
     "activityCallChatRequestSent": "Ezipụla arịrịọ nkata",
-    "activityCallAcceptChatRequest": "Nara arịrịọ nkata"
+    "activityCallAcceptChatRequest": "Nara arịrịọ nkata",
+    "owner": "Onye nwe",
+    "makeOwnerDescription": "Ozugbo ị mere onye ọrụ a onye nwe, ha nwere ike iwepụ ndị nchịkwa ma mee ndị nwe ndị ọzọ, ma ị nwere ike ghara inwe ike ịkagbu nke a."
 }

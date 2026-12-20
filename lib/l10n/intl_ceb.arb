@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-19 11:19:06.287631",
+    "@@last_modified": "2026-12-19 13:33:13.770681",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Gipahunong ang pagrekord",
     "activityCallSendChatRequest": "Ipadala ang hangyo sa chat",
     "activityCallChatRequestSent": "Napadala na ang hangyo sa chat",
-    "activityCallAcceptChatRequest": "Dawata ang hangyo sa chat"
+    "activityCallAcceptChatRequest": "Dawata ang hangyo sa chat",
+    "owner": "Tag-iya",
+    "makeOwnerDescription": "Kung himuon nimo kining user nga tag-iya, mahimo nilang tangtangon ang mga admin ug maghimo og ubang tag-iya, ug basin dili na nimo kini mabakwi."
 }

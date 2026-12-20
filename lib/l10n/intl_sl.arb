@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-19 11:19:10.923089",
+    "@@last_modified": "2026-12-19 13:33:20.059539",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10975,5 +10975,7 @@
     "recordingPaused": "Snemanje zaustavljeno",
     "activityCallSendChatRequest": "Pošlji zahtevo za klepet",
     "activityCallChatRequestSent": "Zahteva za klepet poslana",
-    "activityCallAcceptChatRequest": "Sprejmi zahtevo za klepet"
+    "activityCallAcceptChatRequest": "Sprejmi zahtevo za klepet",
+    "owner": "Lastnik",
+    "makeOwnerDescription": "Ko tega uporabnika določite za lastnika, lahko odstrani skrbnike in določi druge lastnike, vi pa tega morda ne boste mogli razveljaviti."
 }

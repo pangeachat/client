@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-19 11:19:12.395697",
+    "@@last_modified": "2026-12-19 13:33:22.395880",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10036,5 +10036,7 @@
     "recordingPaused": "录音已暂停",
     "activityCallSendChatRequest": "发送聊天请求",
     "activityCallChatRequestSent": "聊天请求已发送",
-    "activityCallAcceptChatRequest": "接受聊天请求"
+    "activityCallAcceptChatRequest": "接受聊天请求",
+    "owner": "所有者",
+    "makeOwnerDescription": "一旦您将此用户设为所有者，他们就可以移除管理员并设置其他所有者，并且您可能无法撤消此操作。"
 }

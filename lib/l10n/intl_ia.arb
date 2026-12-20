@@ -1325,7 +1325,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-19 11:19:07.894863",
+    "@@last_modified": "2026-12-19 13:33:16.123192",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10966,5 +10966,7 @@
     "recordingPaused": "Registration pausate",
     "activityCallSendChatRequest": "Inviar request de chat",
     "activityCallChatRequestSent": "Request de chat inviate",
-    "activityCallAcceptChatRequest": "Acceptar requesta de chat"
+    "activityCallAcceptChatRequest": "Acceptar requesta de chat",
+    "owner": "Proprietario",
+    "makeOwnerDescription": "Un vice que tu face iste usator un proprietario, ille pote remover administratores e facer altere proprietarios, e tu poterea non esser capace de disface isto."
 }

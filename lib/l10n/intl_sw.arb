@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-19 11:19:11.400680",
+    "@@last_modified": "2026-12-19 13:33:20.883715",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Kurekodi kumesitishwa",
     "activityCallSendChatRequest": "Tuma ombi la gumzo",
     "activityCallChatRequestSent": "Ombi la gumzo limetumwa",
-    "activityCallAcceptChatRequest": "Kubali ombi la gumzo"
+    "activityCallAcceptChatRequest": "Kubali ombi la gumzo",
+    "owner": "Mmiliki",
+    "makeOwnerDescription": "Mara tu unapomfanya mtumiaji huyu kuwa mmiliki, anaweza kuondoa wasimamizi na kuwafanya wengine kuwa wamiliki, na huenda usiweze kutengua hili."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:06.554440",
+    "@@last_modified": "2026-12-19 13:33:14.410741",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10975,5 +10975,7 @@
     "recordingPaused": "Registrado paŭzita",
     "activityCallSendChatRequest": "Sendi babilpeton",
     "activityCallChatRequestSent": "Babilpeto sendita",
-    "activityCallAcceptChatRequest": "Akcepti babilejan peton"
+    "activityCallAcceptChatRequest": "Akcepti babilejan peton",
+    "owner": "Posedanto",
+    "makeOwnerDescription": "Post kiam vi faros ĉi tiun uzanton posedanto, li povos forigi administrantojn kaj fari aliajn posedantojn, kaj vi eble ne povos malfari tion."
 }

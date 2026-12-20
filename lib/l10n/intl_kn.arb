@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-19 11:19:08.758131",
+    "@@last_modified": "2026-12-19 13:33:16.753323",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "ರೆಕಾರ್ಡಿಂಗ್ ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ",
     "activityCallSendChatRequest": "ಚಾಟ್ ವಿನಂತಿಯನ್ನು ಕಳುಹಿಸಿ",
     "activityCallChatRequestSent": "ಚಾಟ್ ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ",
-    "activityCallAcceptChatRequest": "ಚಾಟ್ ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸಿ"
+    "activityCallAcceptChatRequest": "ಚಾಟ್ ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸಿ",
+    "owner": "ಮಾಲೀಕರು",
+    "makeOwnerDescription": "ಒಮ್ಮೆ ನೀವು ಈ ಬಳಕೆದಾರರನ್ನು ಮಾಲೀಕರನ್ನಾಗಿ ಮಾಡಿದರೆ, ಅವರು ನಿರ್ವಾಹಕರನ್ನು ತೆಗೆದುಹಾಕಬಹುದು ಮತ್ತು ಇತರ ಮಾಲೀಕರನ್ನು ಮಾಡಬಹುದು, ಮತ್ತು ನೀವು ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗದಿರಬಹುದು."
 }

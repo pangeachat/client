@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-19 11:19:08.417506",
+    "@@last_modified": "2026-12-19 13:33:16.428660",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Upptöku hléð",
     "activityCallSendChatRequest": "Senda spjallbeiðni",
     "activityCallChatRequestSent": "Spjallbeiðni send",
-    "activityCallAcceptChatRequest": "Samþykkja spjallbeiðni"
+    "activityCallAcceptChatRequest": "Samþykkja spjallbeiðni",
+    "owner": "Eigandi",
+    "makeOwnerDescription": "Þegar þú gerir þennan notanda að eiganda getur hann fjarlægt stjórnendur og gert aðra að eigendum, og þú gætir ekki getað afturkallað þetta."
 }

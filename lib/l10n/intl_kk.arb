@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-19 11:19:08.589728",
+    "@@last_modified": "2026-12-19 13:33:16.808939",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Жазу тоқтатылды",
     "activityCallSendChatRequest": "Чат сұрауын жіберу",
     "activityCallChatRequestSent": "Чат сұрауы жіберілді",
-    "activityCallAcceptChatRequest": "Чат сұрауын қабылдау"
+    "activityCallAcceptChatRequest": "Чат сұрауын қабылдау",
+    "owner": "Иесі",
+    "makeOwnerDescription": "Бұл пайдаланушыны иесі еткеннен кейін, ол әкімшілерді жоя алады және басқа иелерді тағайындай алады, және сіз мұны кері қайтара алмауыңыз мүмкін."
 }

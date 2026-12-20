@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-19 11:19:08.958372",
+    "@@last_modified": "2026-12-19 13:33:17.483986",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "تۆمارکردن وەستێنرا",
     "activityCallSendChatRequest": "داواکاریی چات بنێرە",
     "activityCallChatRequestSent": "داواکاریی چات نێردرا",
-    "activityCallAcceptChatRequest": "داواکاریی چات قبووڵ بکە"
+    "activityCallAcceptChatRequest": "داواکاریی چات قبووڵ بکە",
+    "owner": "خاوەن",
+    "makeOwnerDescription": "کاتێک ئەم بەکارهێنەرە دەکەیتە خاوەن، دەتوانێت بەڕێوەبەرەکان لاببات و خاوەنی تر دروست بکات، و ڕەنگە نەتوانیت ئەمە هەڵبوەشێنیتەوە."
 }

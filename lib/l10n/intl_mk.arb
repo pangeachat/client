@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-19 11:19:09.350652",
+    "@@last_modified": "2026-12-19 13:33:17.595735",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Снимањето е паузирано",
     "activityCallSendChatRequest": "Испрати барање за разговор",
     "activityCallChatRequestSent": "Барањето за разговор е испратено",
-    "activityCallAcceptChatRequest": "Прифати барање за разговор"
+    "activityCallAcceptChatRequest": "Прифати барање за разговор",
+    "owner": "Сопственик",
+    "makeOwnerDescription": "Откако ќе го направите овој корисник сопственик, тој може да отстранува администратори и да прави други сопственици, а вие можеби нема да можете да го поништите ова."
 }

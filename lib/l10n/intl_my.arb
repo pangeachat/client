@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-19 11:19:09.795762",
+    "@@last_modified": "2026-12-19 13:33:18.609917",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "အသံသွင်းခြင်း ခဏရပ်ထားသည်",
     "activityCallSendChatRequest": "ချက်တင်တောင်းဆိုမှု ပေးပို့ရန်",
     "activityCallChatRequestSent": "ချက်တင်တောင်းဆိုမှု ပေးပို့ပြီးပါပြီ",
-    "activityCallAcceptChatRequest": "ချက်တင်တောင်းဆိုမှုကို လက်ခံပါ"
+    "activityCallAcceptChatRequest": "ချက်တင်တောင်းဆိုမှုကို လက်ခံပါ",
+    "owner": "ပိုင်ရှင်",
+    "makeOwnerDescription": "ဤအသုံးပြုသူကို ပိုင်ရှင်အဖြစ် သတ်မှတ်ပြီးသည်နှင့် ၎င်းတို့သည် အက်ဒမင်များကို ဖယ်ရှားနိုင်ပြီး အခြားပိုင်ရှင်များကို ဖန်တီးနိုင်မည်ဖြစ်ပြီး သင်သည် ၎င်းကို ပြန်ဖျက်နိုင်မည်မဟုတ်ပါ။"
 }

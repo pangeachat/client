@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-19 11:19:11.213909",
+    "@@last_modified": "2026-12-19 13:33:21.074023",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Kurekodha kwakamira",
     "activityCallSendChatRequest": "Tumira chikumbiro chekutaura",
     "activityCallChatRequestSent": "Chikumbiro chekutaura chatumirwa",
-    "activityCallAcceptChatRequest": "Gamuchira chikumbiro chekutaura"
+    "activityCallAcceptChatRequest": "Gamuchira chikumbiro chekutaura",
+    "owner": "Muridzi",
+    "makeOwnerDescription": "Kana wangogadzira mushandisi uyu muridzi, anogona kubvisa vatariri uye kugadzira vamwe varidzi, uye unogona kusakwanisa kudzima izvi."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-19 11:19:06.819242",
+    "@@last_modified": "2026-12-19 13:33:14.372132",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10036,5 +10036,7 @@
     "recordingPaused": "Grabaketa pausatuta",
     "activityCallSendChatRequest": "Bidali txat-eskaera",
     "activityCallChatRequestSent": "Txat-eskaera bidalita",
-    "activityCallAcceptChatRequest": "Txat-eskaera onartu"
+    "activityCallAcceptChatRequest": "Txat-eskaera onartu",
+    "owner": "Jabea",
+    "makeOwnerDescription": "Erabiltzaile hau jabe bihurtzen duzunean, administratzaileak kendu eta beste jabe batzuk izendatu ahal izango ditu, eta baliteke hori desegin ezin izatea."
 }

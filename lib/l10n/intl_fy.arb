@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-19 11:19:07.153684",
+    "@@last_modified": "2026-12-19 13:33:14.916262",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Opname pauzearre",
     "activityCallSendChatRequest": "Stjoer petearfersyk",
     "activityCallChatRequestSent": "Petearfersyk ferstjoerd",
-    "activityCallAcceptChatRequest": "Akseptearje petearfersyk"
+    "activityCallAcceptChatRequest": "Akseptearje petearfersyk",
+    "owner": "Eigner",
+    "makeOwnerDescription": "Sadree't jo dizze brûker in eigner meitsje, kinne se behearders fuortsmite en oare eigners meitsje, en jo kinne dit miskien net weromdraaie."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-19 11:19:07.203400",
+    "@@last_modified": "2026-12-19 13:33:14.714607",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10388,5 +10388,7 @@
     "recordingPaused": "Enregistrement en pause",
     "activityCallSendChatRequest": "Envoyer une demande de chat",
     "activityCallChatRequestSent": "Demande de chat envoyée",
-    "activityCallAcceptChatRequest": "Accepter la demande de chat"
+    "activityCallAcceptChatRequest": "Accepter la demande de chat",
+    "owner": "Propriétaire",
+    "makeOwnerDescription": "Une fois que vous avez fait de cet utilisateur un propriétaire, il peut supprimer des administrateurs et nommer d'autres propriétaires, et vous pourriez ne pas être en mesure d'annuler cette action."
 }

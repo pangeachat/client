@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-19 11:19:11.942472",
+    "@@last_modified": "2026-12-19 13:33:22.037032",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "ئۈنئالغۇ توختىتىلدى",
     "activityCallSendChatRequest": "پارىڭ ئەۋەتىش تەلىپى ئەۋەتىش",
     "activityCallChatRequestSent": "پارىڭ ئەۋەتىش تەلىپى ئەۋەتىلدى",
-    "activityCallAcceptChatRequest": "پارىڭلىشىش تەلىپىنى قوبۇل قىلىش"
+    "activityCallAcceptChatRequest": "پارىڭلىشىش تەلىپىنى قوبۇل قىلىش",
+    "owner": "ئىگىسى",
+    "makeOwnerDescription": "بۇ ئىشلەتكۈچىنى ئىگىدار قىلغاندىن كېيىن، ئۇلار باشقۇرغۇچىلارنى چىقىرىۋېتەلەيدۇ ۋە باشقا ئىگىدارلارنى قۇرالايدۇ، ھەمدە سىز بۇنى بىكار قىلالماسلىقىڭىز مۇمكىن."
 }

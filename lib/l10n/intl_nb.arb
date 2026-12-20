@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:10.010780",
+    "@@last_modified": "2026-12-19 13:33:18.506588",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10093,5 +10093,7 @@
     "recordingPaused": "Opptaket er satt på pause",
     "activityCallSendChatRequest": "Send chatforespørsel",
     "activityCallChatRequestSent": "Chatforespørsel sendt",
-    "activityCallAcceptChatRequest": "Godta chatforespørsel"
+    "activityCallAcceptChatRequest": "Godta chatforespørsel",
+    "owner": "Eier",
+    "makeOwnerDescription": "Når du gjør denne brukeren til eier, kan de fjerne administratorer og gjøre andre til eiere, og du kan kanskje ikke angre dette."
 }

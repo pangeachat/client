@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-19 11:19:05.669496",
+    "@@last_modified": "2026-12-19 13:33:12.915216",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10339,5 +10339,7 @@
     "recordingPaused": "تم إيقاف التسجيل مؤقتًا",
     "activityCallSendChatRequest": "إرسال طلب محادثة",
     "activityCallChatRequestSent": "تم إرسال طلب المحادثة",
-    "activityCallAcceptChatRequest": "قبول طلب الدردشة"
+    "activityCallAcceptChatRequest": "قبول طلب الدردشة",
+    "owner": "المالك",
+    "makeOwnerDescription": "بمجرد تعيين هذا المستخدم كمالك، يمكنه إزالة المسؤولين وتعيين مالكين آخرين، وقد لا تتمكن من التراجع عن هذا الإجراء."
 }

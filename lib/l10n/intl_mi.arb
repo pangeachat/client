@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-19 11:19:09.114136",
+    "@@last_modified": "2026-12-19 13:33:18.071663",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Kua okioki te hopukanga",
     "activityCallSendChatRequest": "Tukua te tono kōrerorero",
     "activityCallChatRequestSent": "Kua tukuna te tono kōrerorero",
-    "activityCallAcceptChatRequest": "Whakaae ki te tono kōrerorero"
+    "activityCallAcceptChatRequest": "Whakaae ki te tono kōrerorero",
+    "owner": "Kaipupuri",
+    "makeOwnerDescription": "Kia oti i a koe te whakatū i tēnei kaiwhakamahi hei rangatira, ka taea e ia te tango i ngā kaiwhakahaere me te whakatū i ētahi atu rangatira, ā, tērā pea e kore e taea e koe te whakahoki i tēnei."
 }

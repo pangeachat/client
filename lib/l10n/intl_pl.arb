@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-19 11:19:10.452748",
+    "@@last_modified": "2026-12-19 13:33:19.186634",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10121,5 +10121,7 @@
     "recordingPaused": "Nagrywanie wstrzymane",
     "activityCallSendChatRequest": "Wyślij prośbę o czat",
     "activityCallChatRequestSent": "Wysłano prośbę o czat",
-    "activityCallAcceptChatRequest": "Akceptuj prośbę o czat"
+    "activityCallAcceptChatRequest": "Akceptuj prośbę o czat",
+    "owner": "Właściciel",
+    "makeOwnerDescription": "Gdy mianujesz tego użytkownika właścicielem, będzie on mógł usuwać administratorów i mianować innych właścicieli, a Ty możesz nie być w stanie tego cofnąć."
 }

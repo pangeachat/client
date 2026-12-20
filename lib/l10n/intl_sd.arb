@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-19 11:19:10.720760",
+    "@@last_modified": "2026-12-19 13:33:20.132584",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "رڪارڊنگ روڪي وئي",
     "activityCallSendChatRequest": "چيٽ جي درخواست موڪليو",
     "activityCallChatRequestSent": "چيٽ جي درخواست موڪلي وئي",
-    "activityCallAcceptChatRequest": "چيٽ جي درخواست قبول ڪريو"
+    "activityCallAcceptChatRequest": "چيٽ جي درخواست قبول ڪريو",
+    "owner": "مالڪ",
+    "makeOwnerDescription": "هڪ دفعو توهان هن استعمال ڪندڙ کي مالڪ بڻايو، اهي منتظمين کي هٽائي سگهن ٿا ۽ ٻين کي مالڪ بڻائي سگهن ٿا، ۽ توهان شايد ان کي رد ڪرڻ جي قابل نه هوندا."
 }

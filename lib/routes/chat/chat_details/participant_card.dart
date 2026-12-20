@@ -9,6 +9,7 @@ import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/pangea/common/widgets/role_badge.dart';
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
+import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/utils/text_scaler_extension.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/users/course_member_stats.dart';
@@ -60,7 +61,7 @@ class ParticipantCard extends StatelessWidget {
     }
 
     int rankOf(User p) {
-      if (p.powerLevel == 100) return 0;
+      if (p.powerLevel >= SpaceConstants.powerLevelOfAdmin) return 0;
       switch (p.membership) {
         case Membership.join:
           return 1;

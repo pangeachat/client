@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-19 11:19:12.409500",
+    "@@last_modified": "2026-12-19 13:33:22.591870",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "אויפֿנאַם פּאָזירט",
     "activityCallSendChatRequest": "שיקן שמועס בעטן",
     "activityCallChatRequestSent": "שמועס בעטן געשיקט",
-    "activityCallAcceptChatRequest": "אָננעמען שמועס־פֿאַרבעטונג"
+    "activityCallAcceptChatRequest": "אָננעמען שמועס־פֿאַרבעטונג",
+    "owner": "באַזיצער",
+    "makeOwnerDescription": "אַמאָל איר מאַכט דעם באַניצער אַן אָונער, קענען זיי אַראָפּנעמען אַדמינס און מאַכן אַנדערע אָונערס, און איר וועט אפֿשר נישט קענען דאָס אומקערן."
 }

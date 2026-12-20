@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:10.400156",
+    "@@last_modified": "2026-12-19 13:33:19.392055",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10036,5 +10036,7 @@
     "recordingPaused": "Gravação pausada",
     "activityCallSendChatRequest": "Enviar solicitação de chat",
     "activityCallChatRequestSent": "Solicitação de chat enviada",
-    "activityCallAcceptChatRequest": "Aceitar pedido de bate-papo"
+    "activityCallAcceptChatRequest": "Aceitar pedido de bate-papo",
+    "owner": "Proprietário",
+    "makeOwnerDescription": "Depois que você tornar este usuário um proprietário, ele poderá remover administradores e nomear outros proprietários, e talvez você não consiga desfazer isso."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-19 11:19:05.882737",
+    "@@last_modified": "2026-12-19 13:33:13.179497",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Yazı dayandırıldı",
     "activityCallSendChatRequest": "Söhbət sorğusu göndər",
     "activityCallChatRequestSent": "Söhbət sorğusu göndərildi",
-    "activityCallAcceptChatRequest": "Söhbət sorğusunu qəbul et"
+    "activityCallAcceptChatRequest": "Söhbət sorğusunu qəbul et",
+    "owner": "Sahib",
+    "makeOwnerDescription": "Bu istifadəçini sahibi etdikdən sonra, o, adminləri silə və başqa sahiblər təyin edə bilər, və siz bunu geri qaytara bilməyəcəksiniz."
 }

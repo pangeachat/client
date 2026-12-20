@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-19 11:19:10.326200",
+    "@@last_modified": "2026-12-19 13:33:19.319849",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "ثبتول ودرول شول",
     "activityCallSendChatRequest": "د خبرو اترو غوښتنه واستوئ",
     "activityCallChatRequestSent": "د خبرو اترو غوښتنه واستول شوه",
-    "activityCallAcceptChatRequest": "د خبرو اترو غوښتنه ومنئ"
+    "activityCallAcceptChatRequest": "د خبرو اترو غوښتنه ومنئ",
+    "owner": "مالک",
+    "makeOwnerDescription": "کله چې تاسو دا کارن مالک کړئ، دوی کولی شي مدیران لرې کړي او نور مالکین جوړ کړي، او تاسو ممکن دا بیرته نشئ کولی."
 }

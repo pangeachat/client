@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-19 11:19:11.597287",
+    "@@last_modified": "2026-12-19 13:33:21.715775",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Сабт муваққатан боздошта шуд",
     "activityCallSendChatRequest": "Дархости чатро фиристед",
     "activityCallChatRequestSent": "Дархости чат фиристода шуд",
-    "activityCallAcceptChatRequest": "Қабули дархости чат"
+    "activityCallAcceptChatRequest": "Қабули дархости чат",
+    "owner": "Соҳиб",
+    "makeOwnerDescription": "Вақте ки шумо ин корбарро соҳибкор мекунед, онҳо метавонанд администраторҳоро хориҷ кунанд ва соҳибкорони дигарро таъин кунанд, ва шумо шояд инро бекор карда натавонед."
 }

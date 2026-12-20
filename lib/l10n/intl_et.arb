@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-19 11:19:06.872485",
+    "@@last_modified": "2026-12-19 13:33:14.341071",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10033,5 +10033,7 @@
     "recordingPaused": "Salvestamine peatatud",
     "activityCallSendChatRequest": "Saada vestluskutse",
     "activityCallChatRequestSent": "Vestluskutse saadetud",
-    "activityCallAcceptChatRequest": "Nõustu vestluse kutsega"
+    "activityCallAcceptChatRequest": "Nõustu vestluse kutsega",
+    "owner": "Omanik",
+    "makeOwnerDescription": "Kui olete selle kasutaja omanikuks määranud, saab ta eemaldada administraatoreid ja määrata teisi omanikke ning te ei pruugi seda tagasi võtta."
 }

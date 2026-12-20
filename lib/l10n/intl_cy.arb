@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-19 11:19:06.517025",
+    "@@last_modified": "2026-12-19 13:33:14.052708",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Recordio wedi'i oedi",
     "activityCallSendChatRequest": "Anfon cais sgwrsio",
     "activityCallChatRequestSent": "Cais sgwrsio wedi'i anfon",
-    "activityCallAcceptChatRequest": "Derbyn cais sgwrsio"
+    "activityCallAcceptChatRequest": "Derbyn cais sgwrsio",
+    "owner": "Perchennog",
+    "makeOwnerDescription": "Unwaith y byddwch chi'n gwneud y defnyddiwr hwn yn berchennog, gallant dynnu gweinyddwyr a gwneud perchnogion eraill, ac efallai na fyddwch chi'n gallu dadwneud hyn."
 }

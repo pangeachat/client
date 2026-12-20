@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-19 11:19:11.949510",
+    "@@last_modified": "2026-12-19 13:33:21.909214",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "ریکارڈنگ موقوف ہو گئی",
     "activityCallSendChatRequest": "چیٹ کی درخواست بھیجیں",
     "activityCallChatRequestSent": "چیٹ کی درخواست بھیج دی گئی",
-    "activityCallAcceptChatRequest": "چیٹ کی درخواست قبول کریں"
+    "activityCallAcceptChatRequest": "چیٹ کی درخواست قبول کریں",
+    "owner": "مالک",
+    "makeOwnerDescription": "ایک بار جب آپ اس صارف کو مالک بنا دیتے ہیں، تو وہ منتظمین کو ہٹا سکتے ہیں اور دوسرے مالکان بنا سکتے ہیں، اور آپ اسے کالعدم نہیں کر پائیں گے۔"
 }

@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-19 11:19:11.877326",
+    "@@last_modified": "2026-12-19 13:33:22.268454",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10040,5 +10040,7 @@
     "recordingPaused": "Yozish toʻxtatildi",
     "activityCallSendChatRequest": "Chat soʻrovini yuborish",
     "activityCallChatRequestSent": "Chat soʻrovi yuborildi",
-    "activityCallAcceptChatRequest": "Chat soʻrovini qabul qilish"
+    "activityCallAcceptChatRequest": "Chat soʻrovini qabul qilish",
+    "owner": "Egasi",
+    "makeOwnerDescription": "Ushbu foydalanuvchini egasiga aylantirganingizdan so‘ng, u administratorlarni olib tashlashi va boshqa egalarni tayinlashi mumkin, va siz buni bekor qila olmasligingiz mumkin."
 }

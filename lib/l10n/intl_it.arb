@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:08.425783",
+    "@@last_modified": "2026-12-19 13:33:16.139890",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10109,5 +10109,7 @@
     "recordingPaused": "Registrazione in pausa",
     "activityCallSendChatRequest": "Invia richiesta di chat",
     "activityCallChatRequestSent": "Richiesta di chat inviata",
-    "activityCallAcceptChatRequest": "Accetta richiesta di chat"
+    "activityCallAcceptChatRequest": "Accetta richiesta di chat",
+    "owner": "Proprietario",
+    "makeOwnerDescription": "Una volta che questo utente diventa proprietario, potrà rimuovere gli amministratori e nominare altri proprietari, e potresti non essere in grado di annullare questa azione."
 }

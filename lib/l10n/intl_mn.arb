@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-19 11:19:09.504756",
+    "@@last_modified": "2026-12-19 13:33:18.432318",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Бичлэг түр зогсоосон",
     "activityCallSendChatRequest": "Чат хүсэлт илгээх",
     "activityCallChatRequestSent": "Чат хүсэлт илгээгдсэн",
-    "activityCallAcceptChatRequest": "Чатын хүсэлтийг зөвшөөрөх"
+    "activityCallAcceptChatRequest": "Чатын хүсэлтийг зөвшөөрөх",
+    "owner": "Эзэмшигч",
+    "makeOwnerDescription": "Та энэ хэрэглэгчийг эзэмшигч болгосны дараа тэд админуудыг хасах, бусад эзэмшигчдийг томилох боломжтой болно, мөн та үүнийг буцаах боломжгүй байж магадгүй."
 }

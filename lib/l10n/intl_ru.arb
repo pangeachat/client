@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-19 11:19:10.383947",
+    "@@last_modified": "2026-12-19 13:33:19.972828",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11007,5 +11007,7 @@
     "recordingPaused": "Запись приостановлена",
     "activityCallSendChatRequest": "Отправить запрос на чат",
     "activityCallChatRequestSent": "Запрос на чат отправлен",
-    "activityCallAcceptChatRequest": "Принять запрос чата"
+    "activityCallAcceptChatRequest": "Принять запрос чата",
+    "owner": "Владелец",
+    "makeOwnerDescription": "Как только вы сделаете этого пользователя владельцем, он сможет удалять администраторов и назначать других владельцев, и вы, возможно, не сможете отменить это действие."
 }

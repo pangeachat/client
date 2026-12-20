@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-19 11:19:05.776722",
+    "@@last_modified": "2026-12-19 13:33:13.324109",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "ৰেকৰ্ডিং বিৰতি দিয়া হৈছে",
     "activityCallSendChatRequest": "চাট অনুৰোধ পঠিয়াওক",
     "activityCallChatRequestSent": "চাট অনুৰোধ পঠিওৱা হ'ল",
-    "activityCallAcceptChatRequest": "চাট অনুৰোধ গ্ৰহণ কৰক"
+    "activityCallAcceptChatRequest": "চাট অনুৰোধ গ্ৰহণ কৰক",
+    "owner": "মালিক",
+    "makeOwnerDescription": "আপুনি এই ব্যৱহাৰকাৰীক মালিক বনোৱাৰ পিছত, তেওঁলোকে প্ৰশাসকসকলক আঁতৰাব পাৰিব আৰু আন মালিক বনাব পাৰিব, আৰু আপুনি ইয়াক পূৰ্বৰ অৱস্থালৈ ঘূৰাই আনিব নোৱাৰিব।"
 }

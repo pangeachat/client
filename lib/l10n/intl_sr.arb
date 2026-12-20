@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:11.201799",
+    "@@last_modified": "2026-12-19 13:33:20.834244",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10979,5 +10979,7 @@
     "recordingPaused": "Snimanje pauzirano",
     "activityCallSendChatRequest": "Pošalji zahtev za ćaskanje",
     "activityCallChatRequestSent": "Zahtev za ćaskanje poslat",
-    "activityCallAcceptChatRequest": "Prihvati zahtev za ćaskanje"
+    "activityCallAcceptChatRequest": "Prihvati zahtev za ćaskanje",
+    "owner": "Vlasnik",
+    "makeOwnerDescription": "Kada ovog korisnika učinite vlasnikom, on može uklanjati administratore i postavljati druge vlasnike, a vi možda nećete moći da poništite ovu radnju."
 }
