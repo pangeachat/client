@@ -169,11 +169,22 @@ class TtsController {
     speakingRate: 1.0,
   );
 
+  /// Engine errors that mean the device voice could not play, which the
+  /// utterance settles as failed and a subscribed learner's backend rescue
+  /// covers (word-text-to-speech.instructions.md, Failure handling). Nothing
+  /// to fix in code, so a warning. `synthesis-failed` is what Edge's
+  /// Microsoft Online voices report when their network synthesis fails
+  /// (CLIENT-F23); `not-allowed` is a browser's autoplay policy.
+  static const _handledEngineErrors = {'synthesis-failed', 'not-allowed'};
+
   static Future<void> _onError(dynamic message) async {
     if (message != 'canceled' && message != 'interrupted') {
       error_handler.ErrorHandler.logError(
         e: 'TTS error',
         data: {'message': message},
+        level: _handledEngineErrors.contains(message)
+            ? SentryLevel.warning
+            : SentryLevel.error,
       );
     }
   }
