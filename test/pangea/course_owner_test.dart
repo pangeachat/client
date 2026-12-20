@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -7,9 +8,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/pangea/common/widgets/role_badge.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
+import 'package:fluffychat/routes/chat/chat_details/chat_context_menu_action.dart';
 import 'package:fluffychat/routes/chat/chat_details/participant_card.dart';
+import 'package:fluffychat/routes/chat_list/chat_list.dart';
 import 'package:fluffychat/widgets/users/member_actions.dart';
 import 'activity_session_fixtures.dart';
 import 'get_test_client.dart';
@@ -149,6 +154,80 @@ void main() {
       final student = member(studentId, course(100));
       expect(kick(student).visible(), isTrue);
       expect(setRole(student).visible(), isTrue);
+    });
+  });
+
+  group('deleting the course', () {
+    /// Replaces the course's power levels with [content].
+    Room withLevels(Map<String, Object?>? content) {
+      final room = course(100);
+      room.states.remove(EventTypes.RoomPowerLevels);
+      if (content != null) {
+        room.setState(
+          activitySessionStateEvent(
+            room,
+            type: EventTypes.RoomPowerLevels,
+            content: content,
+          ),
+        );
+      }
+      return room;
+    }
+
+    test('is for the owner, not an admin beside them', () {
+      expect(course(150).holdsHighestPowerLevel, isTrue);
+      expect(course(100).holdsHighestPowerLevel, isFalse);
+    });
+
+    test('on a course with no owner, is for its admins', () {
+      final room = withLevels({
+        'users': {testSessionUserId: 100, adminId: 100, studentId: 0},
+      });
+      expect(room.holdsHighestPowerLevel, isTrue);
+    });
+
+    test('is for nobody below users_default, or without power levels', () {
+      expect(
+        withLevels({
+          'users': {testSessionUserId: 100},
+          'users_default': 150,
+        }).holdsHighestPowerLevel,
+        isFalse,
+      );
+      expect(withLevels(null).holdsHighestPowerLevel, isFalse);
+      // A level that is not a whole number cannot be compared: refused.
+      expect(
+        withLevels({
+          'users': {testSessionUserId: 100, ownerId: '150'},
+        }).holdsHighestPowerLevel,
+        isFalse,
+      );
+    });
+
+    testWidgets('the course menu offers Delete only to the owner', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: const Scaffold(body: SizedBox()),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final context = tester.element(find.byType(Scaffold));
+      Set<ChatContextAction> actions(Room room) =>
+          chatContextMenuItems(
+                context,
+                room: room,
+                source: ChatMenuSource.chatList,
+              )
+              .whereType<PopupMenuItem<ChatContextAction>>()
+              .map((i) => i.value!)
+              .toSet();
+
+      expect(actions(course(100)), isNot(contains(ChatContextAction.delete)));
+      expect(actions(course(150)), contains(ChatContextAction.delete));
     });
   });
 }
