@@ -112,12 +112,28 @@ extension LocalNotificationsExtension on MatrixState {
         Logs().d('Notification sound refused by the browser', e);
       });
 
-      html.Notification(
-        title,
-        body: body,
-        icon: thumbnailUri?.toString(),
-        tag: event.room.id,
-      );
+      // #Pangea
+      try {
+        // Pangea#
+        html.Notification(
+          title,
+          body: body,
+          icon: thumbnailUri?.toString(),
+          tag: event.room.id,
+        );
+        // #Pangea
+      } catch (e, s) {
+        if (isNotificationConstructorRefusal(e)) {
+          // silent-ok: Chrome on Android allows page notifications only
+          // through a service worker registration, and the web build
+          // registers none (--pwa-strategy=none), so there is nothing to show
+          // it with. The learner's phone never showed these (CLIENT-EV5).
+          Logs().d('Browser refused a page notification', e);
+        } else {
+          ErrorHandler.logError(e: e, s: s, data: {'roomId': event.room.id});
+        }
+      }
+      // Pangea#
     } else if (Platform.isLinux) {
       final avatarUrl = event.room.avatar;
       final hints = [NotificationHint.soundName('message-new-instant')];
@@ -270,3 +286,15 @@ extension LocalNotificationsExtension on MatrixState {
 }
 
 enum DesktopNotificationActions { seen, openChat }
+
+// #Pangea
+/// Whether [error] is a browser refusing `new Notification(...)` outright, as
+/// Chrome on Android does: it only shows notifications through
+/// `ServiceWorkerRegistration.showNotification()`.
+bool isNotificationConstructorRefusal(Object error) {
+  final message = error.toString();
+  return message.contains("Failed to construct 'Notification'") &&
+      message.contains('Illegal constructor');
+}
+
+// Pangea#
