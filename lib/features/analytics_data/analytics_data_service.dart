@@ -411,10 +411,11 @@ class AnalyticsDataService {
       );
 
       if (l2 != null) {
-        // Held before the bulk sync: its updateServerAnalytics recomputes the
-        // XP total through the table, which must already take this language's
-        // uses or case variants would each get their own cap.
-        _mergeTable.holdLanguage(l2.langCodeShort);
+        // Held and seeded before the bulk sync: its updateServerAnalytics
+        // recomputes the XP total through the table, which must already group
+        // the stored spellings with the synced ones, or case variants would
+        // each get their own cap.
+        await _initMergeTable(l2.langCodeShort);
         await _syncController!.bulkUpdate(l2.langCodeShort);
       }
 
@@ -445,7 +446,6 @@ class AnalyticsDataService {
       updateService.start();
 
       if (l2 != null) {
-        await _initMergeTable(l2.langCodeShort);
         await client.combineAnalyticsRooms(l2);
       }
       loadedLanguage = l2?.langCodeShort;
@@ -957,6 +957,11 @@ class AnalyticsDataService {
         .toSet();
 
     table.addLanguageUses(addedConstructs, blocked, language: language);
+    if (!identical(table, _mergeTable)) {
+      // The held table may have become this language's during the awaits
+      // above (a language switch), seeded before this write.
+      _mergeTable.addLanguageUses(addedConstructs, blocked, language: language);
+    }
     await _analyticsClientGetter.database.updateLocalAnalytics(
       addedConstructs,
       language,
