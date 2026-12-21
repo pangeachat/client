@@ -60,7 +60,10 @@ void main() {
     );
 
     expect(find.text(l10n.deviceOutOfStorageTitle), findsOneWidget);
-    expect(find.text(l10n.deviceOutOfStorageBody), findsOneWidget);
+    expect(
+      find.text(l10n.deviceOutOfStorageBody(l10n.tryAgain)),
+      findsOneWidget,
+    );
     expect(find.text(l10n.tryAgain), findsOneWidget);
   });
 
@@ -74,7 +77,10 @@ void main() {
     );
 
     expect(find.text(l10n.deviceStorageFailedTitle), findsOneWidget);
-    expect(find.text(l10n.deviceStorageFailedBody), findsOneWidget);
+    expect(
+      find.text(l10n.deviceStorageFailedBody(l10n.tryAgain)),
+      findsOneWidget,
+    );
     expect(find.text(l10n.deviceOutOfStorageTitle), findsNothing);
   });
 
@@ -95,6 +101,11 @@ void main() {
     await tester.tap(find.text(l10n.tryAgain));
     await tester.pump();
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(l10n.loadingPleaseWait),
+      findsOneWidget,
+      reason: 'a screen reader says the button is busy',
+    );
     await tester.tap(find.byType(FilledButton));
     expect(tries, 1, reason: 'a try already running is not started again');
 

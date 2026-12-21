@@ -10048,7 +10048,7 @@
     "completeProfileNudge": "Voeg een foto en een biografie toe zodat partners je kunnen leren kennen.",
     "orPickAnAvatar": "of kies een avatar",
     "deviceOutOfStorageTitle": "Je apparaat heeft geen opslagruimte meer",
-    "deviceOutOfStorageBody": "Pangea Chat heeft vrije ruimte nodig om je chats te openen. Verwijder foto's, video's of apps die je niet nodig hebt en tik vervolgens op 'Opnieuw proberen'.",
+    "deviceOutOfStorageBody": "Pangea Chat heeft vrije ruimte nodig om je chats te openen. Verwijder foto's, video's of apps die je niet nodig hebt en tik vervolgens op {button}.",
     "deviceStorageFailedTitle": "Pangea Chat kan je chats niet openen",
-    "deviceStorageFailedBody": "Iets op dit apparaat heeft Pangea Chat ervan weerhouden de opgeslagen gegevens te openen. Tik op 'Opnieuw proberen'. Als dat niet werkt, start je apparaat dan opnieuw op en open Pangea Chat opnieuw."
+    "deviceStorageFailedBody": "Iets op dit apparaat heeft Pangea Chat ervan weerhouden de opgeslagen gegevens te openen. Tik op {button}. Als dat niet werkt, start je apparaat dan opnieuw op en open Pangea Chat opnieuw."
 }

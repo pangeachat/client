@@ -10048,7 +10048,7 @@
     "completeProfileNudge": "Pievienojiet fotoattēlu un biogrāfiju, lai partneri varētu jūs iepazīt.",
     "orPickAnAvatar": "vai izvēlieties iemiesojumu",
     "deviceOutOfStorageTitle": "Jūsu ierīcē nav vietas",
-    "deviceOutOfStorageBody": "Lai atvērtu tērzēšanas sarunas, Pangea Chat ir nepieciešama brīva vieta. Dzēsiet fotoattēlus, videoklipus vai lietotnes, kas jums nav vajadzīgas, un pēc tam pieskarieties \"Mēģināt vēlreiz\".",
+    "deviceOutOfStorageBody": "Lai atvērtu jūsu tērzēšanas sarunas, Pangea Chat ir nepieciešama brīva vieta. Izdzēsiet fotoattēlus, videoklipus vai lietotnes, kas jums nav vajadzīgas, pēc tam pieskarieties {button}.",
     "deviceStorageFailedTitle": "Pangea Chat nevar atvērt jūsu tērzēšanas sarunas",
-    "deviceStorageFailedBody": "Kaut kas šajā ierīcē neļāva Pangea Chat atvērt saglabātos datus. Pieskarieties \"Mēģināt vēlreiz\". Ja tas nedarbojas, restartējiet ierīci un vēlreiz atveriet Pangea Chat."
+    "deviceStorageFailedBody": "Kaut kas šajā ierīcē neļāva Pangea Chat atvērt saglabātos datus. Pieskarieties {button}. Ja tas nedarbojas, restartējiet ierīci un vēlreiz atveriet Pangea Chat."
 }

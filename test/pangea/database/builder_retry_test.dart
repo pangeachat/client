@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
+import 'package:path/path.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -78,6 +80,26 @@ void main() {
       2,
       reason: 'a persistent failure must stop after one retry',
     );
+  });
+
+  test('says when it deleted the database file it could not open', () async {
+    final directory = await getLibraryDirectory();
+    final file = File(join(directory.path, 'builder_retry_test.sqlite'));
+    await file.writeAsString('not a database');
+    var deletions = 0;
+    var attempts = 0;
+
+    await flutterMatrixSdkDatabaseBuilder(
+      'builder_retry_test',
+      onDeleted: () => deletions++,
+      constructDatabase: (_) async {
+        if (++attempts == 1) throw Exception('first open fails');
+        return workingDatabase();
+      },
+    );
+
+    expect(deletions, 1);
+    expect(await file.exists(), isFalse);
   });
 
   test('a failure met again by a later open is reported once', () async {

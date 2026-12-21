@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Setz eng Foto an eng Bio derbäi, fir datt d'Partner dech kenneléiere kënnen.",
     "orPickAnAvatar": "oder en Avatar auswielen",
     "deviceOutOfStorageTitle": "Ären Apparat huet kee Späicherplatz méi",
-    "deviceOutOfStorageBody": "Pangea Chat brauch fräie Späicherplatz fir Är Chats opzemaachen. Läscht Fotoen, Videoen oder Apps déi Dir net braucht, an tippt dann op \"Nach eng Kéier probéieren\".",
+    "deviceOutOfStorageBody": "Pangea Chat brauch e bësse fräie Späicher fir Är Chats opzemaachen. Läscht Fotoen, Videoen oder Apps déi Dir net braucht, an tippt dann op {button}.",
     "deviceStorageFailedTitle": "Pangea Chat kann Är Chats net opmaachen",
-    "deviceStorageFailedBody": "Eppes op dësem Apparat huet verhënnert datt Pangea Chat d'Donnéeën opmaache kann, déi gespäichert goufen. Tippt op \"Nach eng Kéier probéieren\". Wann dat net funktionéiert, start Ären Apparat nei an maacht Pangea Chat nach eng Kéier op."
+    "deviceStorageFailedBody": "Eppes op dësem Apparat huet verhënnert datt Pangea Chat d'Donnéeën opmaache konnt, déi gespäichert goufen. Tippt op {button}. Wann dat net funktionéiert, start Ären Apparat nei an maacht Pangea Chat nach eng Kéier op."
 }

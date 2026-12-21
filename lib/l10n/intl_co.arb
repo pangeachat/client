@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Aghjunghje una foto è una biografia per chì i partenarii ti possinu cunnosce.",
     "orPickAnAvatar": "o sceglie un avatar",
     "deviceOutOfStorageTitle": "U vostru dispusitivu hè senza spaziu",
-    "deviceOutOfStorageBody": "Pangea Chat hà bisognu di spaziu liberu per apre e vostre cunversazioni. Sguassate e foto, i video o l'applicazioni chì ùn avete micca bisognu, dopu toccate Ripruvate.",
+    "deviceOutOfStorageBody": "Pangea Chat hà bisognu di spaziu liberu per apre e vostre cunversazione. Sguassate e foto, i video o l'applicazioni chì ùn vi servenu micca, dopu toccate {button}.",
     "deviceStorageFailedTitle": "Pangea Chat ùn pò micca apre e vostre cunversazioni",
-    "deviceStorageFailedBody": "Qualcosa nant'à stu dispusitivu hà impeditu à Pangea Chat d'apre i dati ch'ellu hà salvatu. Toccate Ripruvate. S'ellu ùn funziona micca, riavviate u vostru dispusitivu è apre Pangea Chat di novu."
+    "deviceStorageFailedBody": "Qualcosa nant'à stu dispusitivu hà impeditu à Pangea Chat d'apre i dati ch'ellu avia salvatu. Toccate {button}. S'ellu ùn funziona micca, riavviate u vostru dispusitivu è riaprite Pangea Chat."
 }

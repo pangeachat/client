@@ -10987,7 +10987,7 @@
     "completeProfileNudge": "Pridaj fotku a životopis, aby ťa partneri mohli spoznať.",
     "orPickAnAvatar": "alebo si vyber avatara",
     "deviceOutOfStorageTitle": "Vášmu zariadeniu dochádza úložisko",
-    "deviceOutOfStorageBody": "Pangea Chat potrebuje voľné miesto na otvorenie vašich chatov. Vymažte fotografie, videá alebo aplikácie, ktoré nepotrebujete, a potom klepnite na Skúsiť znova.",
+    "deviceOutOfStorageBody": "Pangea Chat potrebuje voľné miesto na otvorenie vašich chatov. Vymažte fotografie, videá alebo aplikácie, ktoré nepotrebujete, a potom klepnite na {button}.",
     "deviceStorageFailedTitle": "Pangea Chat nemôže otvoriť vaše chaty",
-    "deviceStorageFailedBody": "Niečo v tomto zariadení zabránilo aplikácii Pangea Chat otvoriť uložené dáta. Klepnite na Skúsiť znova. Ak to nepomôže, reštartujte zariadenie a znova otvorte Pangea Chat."
+    "deviceStorageFailedBody": "Niečo na tomto zariadení zabránilo Pangea Chatu otvoriť uložené dáta. Klepnite na {button}. Ak to nepomôže, reštartujte zariadenie a znova otvorte Pangea Chat."
 }

@@ -10823,7 +10823,7 @@
     "completeProfileNudge": "Pridėkite nuotrauką ir biografiją, kad partneriai galėtų jus pažinti.",
     "orPickAnAvatar": "arba pasirinkite avatarą",
     "deviceOutOfStorageTitle": "Jūsų įrenginyje trūksta vietos",
-    "deviceOutOfStorageBody": "„Pangea Chat“ reikia laisvos vietos, kad atidarytų jūsų pokalbius. Ištrinkite nuotraukas, vaizdo įrašus ar programas, kurių jums nereikia, tada bakstelėkite „Bandyti dar kartą“.",
+    "deviceOutOfStorageBody": "Kad „Pangea Chat“ atidarytų pokalbius, reikia laisvos vietos. Ištrinkite nuotraukas, vaizdo įrašus ar programas, kurių jums nereikia, tada bakstelėkite {button}.",
     "deviceStorageFailedTitle": "„Pangea Chat“ negali atidaryti jūsų pokalbių",
-    "deviceStorageFailedBody": "Kažkas šiame įrenginyje neleido „Pangea Chat“ atidaryti išsaugotų duomenų. Bakstelėkite „Bandyti dar kartą“. Jei tai nepadeda, iš naujo paleiskite įrenginį ir vėl atidarykite „Pangea Chat“."
+    "deviceStorageFailedBody": "Kažkas šiame įrenginyje neleido „Pangea Chat“ atidaryti išsaugotų duomenų. Bakstelėkite {button}. Jei tai nepadeda, iš naujo paleiskite įrenginį ir vėl atidarykite „Pangea Chat“."
 }

@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Ychwanegwch lun a bywgraffiad fel y gall partneriaid ddod i'ch adnabod chi.",
     "orPickAnAvatar": "neu dewiswch afatar",
     "deviceOutOfStorageTitle": "Nid oes lle storio ar gael ar eich dyfais",
-    "deviceOutOfStorageBody": "Mae angen lle storio rhydd ar Pangea Chat i agor eich sgyrsiau. Dilewch luniau, fideos neu apiau nad oes eu hangen arnoch, yna tapiwch Ceisiwch eto.",
+    "deviceOutOfStorageBody": "Mae angen lle am ddim ar Pangea Chat i agor eich sgyrsiau. Dilewch luniau, fideos neu apiau nad oes eu hangen arnoch, yna tapiwch {button}.",
     "deviceStorageFailedTitle": "Ni all Pangea Chat agor eich sgyrsiau",
-    "deviceStorageFailedBody": "Rhwystrodd rhywbeth ar y ddyfais hon Pangea Chat rhag agor y data a arbedwyd ganddo. Tapiwch Ceisiwch eto. Os nad yw hynny'n gweithio, ailgychwynwch eich dyfais ac agor Pangea Chat eto."
+    "deviceStorageFailedBody": "Rhwystrodd rhywbeth ar y ddyfais hon Pangea Chat rhag agor y data a arbedwyd ganddo. Tapiwch {button}. Os nad yw hynny'n gweithio, ailgychwynwch eich dyfais ac agor Pangea Chat eto."
 }

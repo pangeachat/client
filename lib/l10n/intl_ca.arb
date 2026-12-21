@@ -10175,7 +10175,7 @@
     "completeProfileNudge": "Afegeix una foto i una biografia perquè els companys et puguin conèixer.",
     "orPickAnAvatar": "o tria un avatar",
     "deviceOutOfStorageTitle": "El teu dispositiu no té espai d'emmagatzematge",
-    "deviceOutOfStorageBody": "Pangea Chat necessita espai lliure per obrir els teus xats. Esborra fotos, vídeos o aplicacions que no necessitis i, a continuació, toca Torna-ho a provar.",
+    "deviceOutOfStorageBody": "Pangea Chat necessita espai lliure per obrir els teus xats. Elimina fotos, vídeos o aplicacions que no necessitis i, a continuació, toca {button}.",
     "deviceStorageFailedTitle": "Pangea Chat no pot obrir els teus xats",
-    "deviceStorageFailedBody": "Alguna cosa en aquest dispositiu ha impedit que Pangea Chat obrís les dades que havia desat. Toca Torna-ho a provar. Si no funciona, reinicia el dispositiu i torna a obrir Pangea Chat."
+    "deviceStorageFailedBody": "Alguna cosa en aquest dispositiu ha impedit que Pangea Chat obrís les dades que havia desat. Toca {button}. Si no funciona, reinicia el dispositiu i torna a obrir Pangea Chat."
 }

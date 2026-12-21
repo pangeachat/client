@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Ƙara hoto da bayani don abokan tarayya su san ka.",
     "orPickAnAvatar": "ko zaɓi avatar",
     "deviceOutOfStorageTitle": "Wayarka bata da sarari",
-    "deviceOutOfStorageBody": "Pangea Chat na buƙatar sarari don buɗe taɗi. Share hotuna, bidiyo ko manhajoji da ba ka buƙata, sannan ka danna Sake gwadawa.",
+    "deviceOutOfStorageBody": "Pangea Chat yana buƙatar ɗan sarari don buɗe taɗi. Share hotuna, bidiyo ko manhajoji da ba ka buƙata, sannan ka danna {button}.",
     "deviceStorageFailedTitle": "Pangea Chat ba zai iya buɗe taɗi ba",
-    "deviceStorageFailedBody": "Wani abu a kan wannan na'urar ya hana Pangea Chat buɗe bayanan da ya adana. Danna Sake gwadawa. Idan hakan bai yi aiki ba, sake kunna na'urarka kuma ka sake buɗe Pangea Chat."
+    "deviceStorageFailedBody": "Wani abu a kan wannan na'urar ya hana Pangea Chat buɗe bayanan da ya adana. Danna {button}. Idan hakan bai yi aiki ba, sake kunna na'urarka kuma ka sake buɗe Pangea Chat."
 }

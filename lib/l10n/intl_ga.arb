@@ -10059,7 +10059,7 @@
     "completeProfileNudge": "Cuir grianghraf agus beathaisnéis leis ionas go mbeidh aithne ag comhpháirtithe ort.",
     "orPickAnAvatar": "nó roghnaigh avatar",
     "deviceOutOfStorageTitle": "Níl spás stórála ar fáil ar do ghléas",
-    "deviceOutOfStorageBody": "Teastaíonn spás saor ó Pangea Chat chun do chomhráite a oscailt. Scrios grianghraif, físeáin nó aipeanna nach bhfuil uait, ansin tapáil Bain triail eile as.",
+    "deviceOutOfStorageBody": "Tá spás saor ag teastáil ó Pangea Chat chun do chomhráite a oscailt. Scrios grianghraif, físeáin nó aipeanna nach bhfuil uait, ansin tapáil {button}.",
     "deviceStorageFailedTitle": "Ní féidir le Pangea Chat do chomhráite a oscailt",
-    "deviceStorageFailedBody": "Chuir rud éigin ar an ngléas seo cosc ar Pangea Chat na sonraí a shábháil sé a oscailt. Tapáil Bain triail eile as. Mura n-oibríonn sé sin, atosaigh do ghléas agus oscail Pangea Chat arís."
+    "deviceStorageFailedBody": "Chuir rud éigin ar an ngléas seo cosc ar Pangea Chat na sonraí a shábháil sé a oscailt. Tapáil {button}. Mura n-oibríonn sé sin, atosaigh do ghléas agus oscail Pangea Chat arís."
 }

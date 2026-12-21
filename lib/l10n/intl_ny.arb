@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Onjezani chithunzi ndi mbiri yanu kuti anzanu adziwe zambiri za inu.",
     "orPickAnAvatar": "kapena sankhani chithunzi chanu",
     "deviceOutOfStorageTitle": "Foni yanu ilibe malo okwanira",
-    "deviceOutOfStorageBody": "Pangea Chat ikufunika malo kuti mutsegule macheza anu. Chotsani zithunzi, mavidiyo kapena mapulogalamu omwe simukufuna, kenako dinani Yesaninso.",
+    "deviceOutOfStorageBody": "Pangea Chat ikufuna malo opanda kanthu kuti itsegule macheza anu. Chotsani zithunzi, mavidiyo kapena mapulogalamu omwe simukuwafuna, kenako dinani {button}.",
     "deviceStorageFailedTitle": "Pangea Chat siingatsegule macheza anu",
-    "deviceStorageFailedBody": "Chinachake pa foni iyi chaletsa Pangea Chat kutsegula deta yomwe yasunga. Dinani Yesaninso. Ngati sizikuyenda, yambitsaninso foni yanu ndikutsegulanso Pangea Chat."
+    "deviceStorageFailedBody": "Chinachake pa chipangizochi chinalepheretsa Pangea Chat kutsegula deta yomwe idasunga. Dinani {button}. Ngati sizikugwira ntchito, yambitsaninso chipangizo chanu ndikutsegulanso Pangea Chat."
 }

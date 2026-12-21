@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Tāpirihia he whakaahua me tētahi kōrero kia mōhio ai ō hoa ki a koe.",
     "orPickAnAvatar": "rānei kōwhiria he avatar",
     "deviceOutOfStorageTitle": "Kua ki tō pūrere i te rokiroki",
-    "deviceOutOfStorageBody": "Me wāhi wātea a Pangea Chat hei whakatuwhera i ō kōrerorero. Mukua ngā whakaahua, ngā ataata, ngā taupānga rānei kāore koe e hiahia ana, kātahi ka pēhi i te 'Whakamātau anō'.",
+    "deviceOutOfStorageBody": "Me wāhi wātea a Pangea Chat hei whakatuwhera i ō kōrerorero. Mukua ngā whakaahua, ngā ataata, ngā taupānga kāore e hiahiatia ana, kātahi ka pēhi i te {button}.",
     "deviceStorageFailedTitle": "Kāore e taea e Pangea Chat te whakatuwhera i ō kōrerorero",
-    "deviceStorageFailedBody": "Nā tētahi mea i runga i tēnei pūrere i aukati i a Pangea Chat ki te whakatuwhera i ngā raraunga i tiakina e ia. Pēhia te 'Whakamātau anō'. Ki te kore e whai hua, tīmataria anō tō pūrere ka whakatuwheratia anō a Pangea Chat."
+    "deviceStorageFailedBody": "Nā tētahi mea i tēnei pūrere i kore ai a Pangea Chat e āhei ki te whakatuwhera i ngā raraunga i tiakina e ia. Pēhi i te {button}. Ki te kore e whai hua, tīmata anō i tō pūrere ka whakatuwhera anō i a Pangea Chat."
 }

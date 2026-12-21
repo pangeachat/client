@@ -10085,7 +10085,7 @@
     "completeProfileNudge": "Lisää kuva ja esittely, jotta kumppanit voivat tutustua sinuun.",
     "orPickAnAvatar": "tai valitse avatar",
     "deviceOutOfStorageTitle": "Laitteesi tallennustila on täynnä",
-    "deviceOutOfStorageBody": "Pangea Chat tarvitsee vapaata tilaa avatakseen keskustelusi. Poista valokuvia, videoita tai sovelluksia, joita et tarvitse, ja napauta sitten Yritä uudelleen.",
+    "deviceOutOfStorageBody": "Pangea Chat tarvitsee vapaata tilaa keskustelujesi avaamiseen. Poista tarpeettomia kuvia, videoita tai sovelluksia ja napauta sitten {button}.",
     "deviceStorageFailedTitle": "Pangea Chat ei voi avata keskustelujasi",
-    "deviceStorageFailedBody": "Jokin tällä laitteella esti Pangea Chatia avaamasta tallentamiaan tietoja. Napauta Yritä uudelleen. Jos se ei toimi, käynnistä laitteesi uudelleen ja avaa Pangea Chat uudelleen."
+    "deviceStorageFailedBody": "Jokin tällä laitteella esti Pangea Chatia avaamasta tallennettuja tietoja. Napauta {button}. Jos se ei toimi, käynnistä laite uudelleen ja avaa Pangea Chat uudelleen."
 }

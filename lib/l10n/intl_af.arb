@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Voeg 'n foto en 'n bio by sodat vennote jou kan leer ken.",
     "orPickAnAvatar": "of kies 'n avatar",
     "deviceOutOfStorageTitle": "Jou toestel se stoorplek is vol",
-    "deviceOutOfStorageBody": "Pangea Chat benodig vrye spasie om jou kletse oop te maak. Vee foto's, video's of programme wat jy nie benodig nie uit, en tik dan Probeer weer.",
+    "deviceOutOfStorageBody": "Pangea Chat benodig vrye spasie om jou kletse oop te maak. Vee foto's, video's of programme uit wat jy nie benodig nie, tik dan {button}.",
     "deviceStorageFailedTitle": "Pangea Chat kan nie jou kletse oopmaak nie",
-    "deviceStorageFailedBody": "Iets op hierdie toestel het Pangea Chat verhoed om die data wat dit gestoor het, oop te maak. Tik Probeer weer. As dit nie werk nie, herbegin jou toestel en maak Pangea Chat weer oop."
+    "deviceStorageFailedBody": "Iets op hierdie toestel het Pangea Chat verhoed om die data wat dit gestoor het, oop te maak. Tik {button}. As dit nie werk nie, herbegin jou toestel en maak Pangea Chat weer oop."
 }

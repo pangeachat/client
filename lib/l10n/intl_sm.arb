@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Faʻaopoopo se ata ma se talaaga ina ia mafai e paaga ona iloa oe.",
     "orPickAnAvatar": "poʻo le filifili o se avatar",
     "deviceOutOfStorageTitle": "Ua leai se avanoa e teu ai mea i lau masini",
-    "deviceOutOfStorageBody": "E mana'omia e le Pangea Chat se avanoa avanoa e tatala ai au talatalanoaga. Aveese ata, vitiō po'o polokalama e te le mana'omia, ona tata lea o le Toe taumafai.",
+    "deviceOutOfStorageBody": "E mana'omia e le Pangea Chat se avanoa avanoa e tatala ai au talatalanoaga. Aveese ata, vitiō po'o polokalama e te le mana'omia, ona pa'i lea i le {button}.",
     "deviceStorageFailedTitle": "E le mafai e le Pangea Chat ona tatala au talatalanoaga",
-    "deviceStorageFailedBody": "O se mea i luga o lenei masini na taofia ai le Pangea Chat mai le tatalaina o fa'amaumauga na sefeina. Tata le Toe taumafai. Afai e le aoga lena mea, toe amata lau masini ma toe tatala le Pangea Chat."
+    "deviceStorageFailedBody": "Na taofia e se mea i luga o lenei masini le Pangea Chat mai le tatalaina o fa'amatalaga na sefeina. Pa'i i le {button}. Afai e le aoga, toe amata lau masini ma toe tatala le Pangea Chat."
 }

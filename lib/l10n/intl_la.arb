@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Adde imaginem et biographiam ut socii te cognoscere possint.",
     "orPickAnAvatar": "aut elige imaginem",
     "deviceOutOfStorageTitle": "Non est spatium in fabrica tua",
-    "deviceOutOfStorageBody": "Pangea Chat spatium liberum desiderat ut colloquia tua aperiat. Imagines, videos, vel applicationes quas non desideras dele, deinde \"Iterum tenta\" tange.",
+    "deviceOutOfStorageBody": "Pangea Chat spatium liberum desiderat ut colloquia tua aperiat. Imagines, pelliculas, vel applicationes inutiles dele, deinde {button} tange.",
     "deviceStorageFailedTitle": "Pangea Chat colloquia tua aperire non potest",
-    "deviceStorageFailedBody": "Aliquid in hac fabrica Pangea Chat impedivit ne notitias quas servavit aperiret. \"Iterum tenta\" tange. Si id non operatur, fabricam tuam sile et Pangea Chat iterum aperi."
+    "deviceStorageFailedBody": "Aliquid in hoc artificio Pangea Chat impedivit quominus data servata aperiret. Tange {button}. Si id non proficit, artificium tuum sile et Pangea Chat iterum aperi."
 }

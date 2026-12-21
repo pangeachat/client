@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Ongeza picha na wasifu ili washirika waweze kukufahamu.",
     "orPickAnAvatar": "au chagua avatari",
     "deviceOutOfStorageTitle": "Kifaa chako hakina nafasi ya kutosha",
-    "deviceOutOfStorageBody": "Pangea Chat inahitaji nafasi huru ili kufungua soga zako. Futa picha, video au programu usizohitaji, kisha uguse Jaribu tena.",
+    "deviceOutOfStorageBody": "Pangea Chat inahitaji nafasi huru ili kufungua soga zako. Futa picha, video au programu usizohitaji, kisha uguse {button}.",
     "deviceStorageFailedTitle": "Pangea Chat haiwezi kufungua soga zako",
-    "deviceStorageFailedBody": "Kitu kwenye kifaa hiki kimezuia Pangea Chat kufungua data iliyohifadhiwa. Gusa Jaribu tena. Ikiwa haifanyi kazi, anzisha upya kifaa chako na ufungue Pangea Chat tena."
+    "deviceStorageFailedBody": "Kitu kwenye kifaa hiki kimezuia Pangea Chat kufungua data iliyohifadhiwa. Gusa {button}. Ikiwa haifanyi kazi, anzisha upya kifaa chako na ufungue Pangea Chat tena."
 }

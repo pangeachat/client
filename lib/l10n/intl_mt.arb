@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Żid ritratt u bijografija biex is-sħab ikunu jistgħu jsiru jafuk.",
     "orPickAnAvatar": "jew agħżel avatar",
     "deviceOutOfStorageTitle": "M'hemmx biżżejjed spazju fuq it-tagħmir tiegħek",
-    "deviceOutOfStorageBody": "Pangea Chat teħtieġ spazju ħieles biex tiftaħ iċ-chats tiegħek. Ħassar ritratti, vidjows jew apps li m'għandekx bżonn, imbagħad tektek Erġa' pprova.",
+    "deviceOutOfStorageBody": "Pangea Chat jeħtieġ ftit spazju ħieles biex jiftaħ iċ-chats tiegħek. Ħassar ritratti, vidjows jew apps li m'għandekx bżonn, imbagħad taptap {button}.",
     "deviceStorageFailedTitle": "Pangea Chat ma tistax tiftaħ iċ-chats tiegħek",
-    "deviceStorageFailedBody": "Xi ħaġa fuq dan l-apparat waqqfet lil Pangea Chat milli tiftaħ id-dejta li ssejvjat. Tektek Erġa' pprova. Jekk dan ma jaħdimx, erġa' ibda t-tagħmir tiegħek u erġa' iftaħ Pangea Chat."
+    "deviceStorageFailedBody": "Xi ħaġa fuq dan l-apparat waqqfet lil Pangea Chat milli tiftaħ id-dejta li ssejvjat. Taptap {button}. Jekk dan ma jaħdimx, erġa' ibda l-apparat tiegħek u erġa' iftaħ Pangea Chat."
 }

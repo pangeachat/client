@@ -21,10 +21,14 @@ import 'sqlcipher_stub.dart'
 /// a second open leaves a connection nothing closes, and on web that
 /// connection blocks the store's deletion (#10085).
 ///
+/// [onDeleted] is called when the database file is deleted before the
+/// retry: the new database holds no session, though none was ended (#9721).
+///
 /// [constructDatabase] exists only so a test can fail the first attempt; it
 /// defaults to the real [_constructDatabase].
 Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
   String clientName, {
+  void Function()? onDeleted,
   @visibleForTesting
   Future<MatrixSdkDatabase> Function(String clientName)? constructDatabase,
 }) async {
@@ -61,7 +65,10 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
     // Delete database file:
     if (!kIsWeb) {
       final dbFile = File(await _getDatabasePath(clientName));
-      if (await dbFile.exists()) await dbFile.delete();
+      if (await dbFile.exists()) {
+        await dbFile.delete();
+        onDeleted?.call();
+      }
     }
 
     // The cleanup above is exactly what let the *next* launch succeed while

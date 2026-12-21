@@ -10121,7 +10121,7 @@
     "completeProfileNudge": "Tambahkan foto dan bio agar teman bisa mengenalmu.",
     "orPickAnAvatar": "atau pilih avatar",
     "deviceOutOfStorageTitle": "Penyimpanan perangkat Anda penuh",
-    "deviceOutOfStorageBody": "Pangea Chat memerlukan ruang kosong untuk membuka obrolan Anda. Hapus foto, video, atau aplikasi yang tidak Anda perlukan, lalu ketuk Coba lagi.",
+    "deviceOutOfStorageBody": "Pangea Chat membutuhkan ruang kosong untuk membuka obrolan Anda. Hapus foto, video, atau aplikasi yang tidak Anda butuhkan, lalu ketuk {button}.",
     "deviceStorageFailedTitle": "Pangea Chat tidak dapat membuka obrolan Anda",
-    "deviceStorageFailedBody": "Ada sesuatu di perangkat ini yang menghentikan Pangea Chat untuk membuka data yang disimpannya. Ketuk Coba lagi. Jika tidak berhasil, mulai ulang perangkat Anda dan buka Pangea Chat lagi."
+    "deviceStorageFailedBody": "Ada sesuatu di perangkat ini yang menghentikan Pangea Chat untuk membuka data yang disimpannya. Ketuk {button}. Jika itu tidak berhasil, mulai ulang perangkat Anda dan buka Pangea Chat lagi."
 }

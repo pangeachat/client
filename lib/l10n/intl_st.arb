@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Kenya foto le bio e le hore balekane ba ka o tseba.",
     "orPickAnAvatar": "kapa khetha avatar",
     "deviceOutOfStorageTitle": "Sesebediswa sa hao ha se sa na sebaka",
-    "deviceOutOfStorageBody": "Pangea Chat e hloka sebaka se se nang letho ho bula lipuisano tsa hao. Hlakola linepe, livideo kapa lisebelisoa tseo o sa li hlokeng, ebe o tlanya Leka hape.",
+    "deviceOutOfStorageBody": "Pangea Chat e hloka sebaka se seng sa mahala ho bula lipuisano tsa hau. Hlakola linepe, livideo kapa lisebelisoa tseo u sa li hlokeng, ebe u tlanya ho {button}.",
     "deviceStorageFailedTitle": "Pangea Chat e sitoa ho bula lipuisano tsa hao",
-    "deviceStorageFailedBody": "Ho hong sesebedisweng sena ho thibetse Pangea Chat ho bula datha eo e e bolokileng. Tlanya Leka hape. Haeba seo se sa sebetse, qala sesebediswa sa hao hape mme o bule Pangea Chat hape."
+    "deviceStorageFailedBody": "Ho hong ho sesebelisoa sena ho thibetse Pangea Chat ho bula data eo e e bolokileng. Tlanya ho {button}. Haeba seo se sa sebetse, qala sesebelisoa sa hau bocha ebe u bula Pangea Chat hape."
 }

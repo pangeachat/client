@@ -17,15 +17,24 @@ import 'package:fluffychat/utils/init_with_restore.dart';
 /// gets is a new one too.
 class ClientStartup {
   /// Makes a client with a newly opened database. Throws when the database
-  /// cannot be opened.
-  final Future<Client> Function(String clientName) createClient;
+  /// cannot be opened. Calls `onDatabaseDeleted` when it deleted a database
+  /// file it could not open before opening a new one.
+  final Future<Client> Function(
+    String clientName,
+    void Function() onDatabaseDeleted,
+  )
+  createClient;
 
   final Future<SessionBackup?> Function(String clientName) readSessionBackup;
 
   /// Throws when the device cannot save data where the database is.
   final Future<void> Function() checkStorage;
 
-  const ClientStartup({
+  /// The accounts whose database file was deleted while this startup opened
+  /// it: the new one reads as signed out though the session was never ended.
+  final _deletedDatabases = <String>{};
+
+  ClientStartup({
     required this.createClient,
     this.readSessionBackup = InitWithRestoreExtension.readSessionBackup,
     this.checkStorage = DeviceStorageCheck.ensureWritable,
@@ -87,7 +96,10 @@ class ClientStartup {
     } catch (e, s) {
       return _afterFailedInit(client, e, s);
     }
-    if (client.isLogged() || !sessionMayBeLost) return client;
+    if (client.isLogged()) return client;
+    if (!sessionMayBeLost && !_deletedDatabases.contains(clientName)) {
+      return client;
+    }
     final backup = await _readBackup(client);
     return backup == null ? client : _restore(client, backup);
   }
@@ -110,7 +122,10 @@ class ClientStartup {
 
   Future<Client> _open(String clientName) async {
     try {
-      return await createClient(clientName);
+      return await createClient(
+        clientName,
+        () => _deletedDatabases.add(clientName),
+      );
     } catch (e, s) {
       // The database builder deletes a database file it cannot open.
       throw await _failure(e, s, clientName, sessionMayBeLost: true);

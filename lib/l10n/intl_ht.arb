@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Ajoute yon foto ak yon biyografi pou patnè yo ka konnen ou.",
     "orPickAnAvatar": "oswa chwazi yon avatar",
     "deviceOutOfStorageTitle": "Aparèy ou a pa gen espas",
-    "deviceOutOfStorageBody": "Pangea Chat bezwen espas lib pou ouvri konvèsasyon ou yo. Efase foto, videyo oswa aplikasyon ou pa bezwen, apresa tape Eseye ankò.",
+    "deviceOutOfStorageBody": "Pangea Chat bezwen espas lib pou ouvri konvèsasyon ou yo. Efase foto, videyo oswa aplikasyon ou pa bezwen, apresa tape {button}.",
     "deviceStorageFailedTitle": "Pangea Chat pa ka ouvri konvèsasyon ou yo",
-    "deviceStorageFailedBody": "Yon bagay sou aparèy sa a anpeche Pangea Chat ouvri done li te sove yo. Tape Eseye ankò. Si sa pa mache, rekòmanse aparèy ou a epi ouvri Pangea Chat ankò."
+    "deviceStorageFailedBody": "Yon bagay sou aparèy sa a anpeche Pangea Chat ouvri done li te sove yo. Tape {button}. Si sa pa mache, rekòmanse aparèy ou epi ouvri Pangea Chat ankò."
 }

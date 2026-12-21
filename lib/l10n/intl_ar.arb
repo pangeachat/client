@@ -10351,7 +10351,7 @@
     "completeProfileNudge": "أضف صورة وسيرة ذاتية حتى يتمكن الشركاء من التعرف عليك.",
     "orPickAnAvatar": "أو اختر صورة رمزية",
     "deviceOutOfStorageTitle": "مساحة تخزين جهازك ممتلئة",
-    "deviceOutOfStorageBody": "يحتاج Pangea Chat إلى بعض المساحة الخالية لفتح محادثاتك. احذف الصور أو مقاطع الفيديو أو التطبيقات التي لا تحتاجها، ثم انقر على \"المحاولة مرة أخرى\".",
+    "deviceOutOfStorageBody": "يحتاج Pangea Chat إلى بعض المساحة الخالية لفتح محادثاتك. احذف الصور أو مقاطع الفيديو أو التطبيقات التي لا تحتاجها، ثم انقر على {button}.",
     "deviceStorageFailedTitle": "لا يمكن لـ Pangea Chat فتح محادثاتك",
-    "deviceStorageFailedBody": "أوقف شيء ما على هذا الجهاز Pangea Chat عن فتح البيانات التي حفظها. انقر على \"المحاولة مرة أخرى\". إذا لم ينجح ذلك، أعد تشغيل جهازك وافتح Pangea Chat مرة أخرى."
+    "deviceStorageFailedBody": "منع شيء ما على هذا الجهاز Pangea Chat من فتح البيانات التي حفظها. انقر على {button}. إذا لم ينجح ذلك، أعد تشغيل جهازك وافتح Pangea Chat مرة أخرى."
 }

@@ -10987,7 +10987,7 @@
     "completeProfileNudge": "Aldonu foton kaj biografion por ke partneroj povu koni vin.",
     "orPickAnAvatar": "aŭ elektu avataron",
     "deviceOutOfStorageTitle": "Via aparato ne havas sufiĉe da memoro",
-    "deviceOutOfStorageBody": "Pangea Chat bezonas liberan spacon por malfermi viajn babilojn. Forigu fotojn, filmetojn aŭ aplikaĵojn, kiujn vi ne bezonas, tiam frapu Provu denove.",
+    "deviceOutOfStorageBody": "Pangea Chat bezonas liberan spacon por malfermi viajn babilojn. Forigu fotojn, filmetojn aŭ aplikaĵojn, kiujn vi ne bezonas, tiam frapu {button}.",
     "deviceStorageFailedTitle": "Pangea Chat ne povas malfermi viajn babilojn",
-    "deviceStorageFailedBody": "Io en ĉi tiu aparato malhelpis Pangea Chat malfermi la datumojn, kiujn ĝi konservis. Frapu Provu denove. Se tio ne funkcias, rekomencu vian aparaton kaj remalfermu Pangea Chat."
+    "deviceStorageFailedBody": "Io en ĉi tiu aparato malhelpis Pangea Chat malfermi la datumojn, kiujn ĝi konservis. Frapu {button}. Se tio ne funkcias, rekomencu vian aparaton kaj remalfermu Pangea Chat."
 }

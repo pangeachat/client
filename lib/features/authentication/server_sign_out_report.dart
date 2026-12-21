@@ -125,14 +125,20 @@ extension ServerSignOutReportExtension on Client {
       if (e.raw['soft_logout'] == true) return;
       _hold(ServerSignOutReason.unknownToken, e, update.error?.stackTrace);
     });
-    final signOuts = onLoginStateChanged.stream.listen((state) {
-      final held = _held[this];
-      if (state == LoginState.loggedIn) _held[this] = null;
-      if (state != LoginState.loggedOut || held == null) return;
-      _held[this] = null;
-      if (DateTime.now().difference(held.at) > refusalSignOutWindow) return;
-      reportServerSignOut(held.reason, held.error, held.stackTrace);
-    });
+    final signOuts = onLoginStateChanged.stream.listen(
+      (state) {
+        final held = _held[this];
+        if (state == LoginState.loggedIn) _held[this] = null;
+        if (state != LoginState.loggedOut || held == null) return;
+        _held[this] = null;
+        if (DateTime.now().difference(held.at) > refusalSignOutWindow) return;
+        reportServerSignOut(held.reason, held.error, held.stackTrace);
+      },
+      // A failed start's error, which ClientStartup reports; sent on as it
+      // is, its text quotes the statement that failed (#9721).
+      // silent-ok: reported by ClientStartup.
+      onError: (_) {},
+    );
     return () async {
       await syncs.cancel();
       await signOuts.cancel();

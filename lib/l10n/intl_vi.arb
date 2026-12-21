@@ -7399,7 +7399,7 @@
     "completeProfileNudge": "Thêm ảnh và tiểu sử để đối tác có thể tìm hiểu về bạn.",
     "orPickAnAvatar": "hoặc chọn một hình đại diện",
     "deviceOutOfStorageTitle": "Thiết bị của bạn đã hết dung lượng",
-    "deviceOutOfStorageBody": "Pangea Chat cần một ít dung lượng trống để mở các cuộc trò chuyện của bạn. Hãy xóa ảnh, video hoặc ứng dụng không cần thiết, sau đó nhấn Thử lại.",
+    "deviceOutOfStorageBody": "Pangea Chat cần một ít dung lượng trống để mở các cuộc trò chuyện của bạn. Xóa ảnh, video hoặc ứng dụng bạn không cần, sau đó nhấn vào {button}.",
     "deviceStorageFailedTitle": "Pangea Chat không thể mở các cuộc trò chuyện của bạn",
-    "deviceStorageFailedBody": "Một sự cố trên thiết bị này đã ngăn Pangea Chat mở dữ liệu đã lưu. Nhấn Thử lại. Nếu vẫn không được, hãy khởi động lại thiết bị của bạn và mở lại Pangea Chat."
+    "deviceStorageFailedBody": "Có điều gì đó trên thiết bị này đã ngăn Pangea Chat mở dữ liệu đã lưu. Nhấn vào {button}. Nếu không được, hãy khởi động lại thiết bị của bạn và mở lại Pangea Chat."
 }

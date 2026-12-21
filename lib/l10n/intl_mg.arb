@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Ampio sary sy mombamomba anao mba hahafantaran'ny mpiara-miasa anao.",
     "orPickAnAvatar": "na mifidiana avatar",
     "deviceOutOfStorageTitle": "Tsy ampy fitahirizana ny fitaovanao",
-    "deviceOutOfStorageBody": "Mila toerana malalaka ny Pangea Chat mba hanokafana ny resakao. Fafao ny sary, horonan-tsary na fampiharana tsy ilainao, dia tsindrio ny Andramo indray.",
+    "deviceOutOfStorageBody": "Mila toerana malalaka ny Pangea Chat mba hanokafana ny resakao. Fafao ny sary, horonan-tsary, na fampiharana tsy ilainao, dia tsindrio ny {button}.",
     "deviceStorageFailedTitle": "Tsy afaka manokatra ny resakao ny Pangea Chat",
-    "deviceStorageFailedBody": "Nisy zavatra tamin'ity fitaovana ity nanakana ny Pangea Chat tsy hanokatra ny angona voatahiriny. Tsindrio ny Andramo indray. Raha tsy mandeha izany, avereno velomina ny fitaovanao ary sokafy indray ny Pangea Chat."
+    "deviceStorageFailedBody": "Nisy zavatra tamin'ity fitaovana ity nanakana ny Pangea Chat tsy hanokatra ny angon-drakitra voatahiriny. Tsindrio ny {button}. Raha tsy mandeha izany, avereno velomina ny fitaovanao ary sokafy indray ny Pangea Chat."
 }

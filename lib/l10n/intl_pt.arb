@@ -10986,7 +10986,7 @@
     "completeProfileNudge": "Adicione uma foto e uma biografia para que os parceiros possam te conhecer.",
     "orPickAnAvatar": "ou escolha um avatar",
     "deviceOutOfStorageTitle": "Seu dispositivo está sem espaço de armazenamento",
-    "deviceOutOfStorageBody": "O Pangea Chat precisa de espaço livre para abrir seus chats. Exclua fotos, vídeos ou aplicativos que você não precisa e toque em Tentar novamente.",
+    "deviceOutOfStorageBody": "O Pangea Chat precisa de espaço livre para abrir suas conversas. Exclua fotos, vídeos ou aplicativos de que você não precisa e toque em {button}.",
     "deviceStorageFailedTitle": "O Pangea Chat não consegue abrir seus chats",
-    "deviceStorageFailedBody": "Algo neste dispositivo impediu o Pangea Chat de abrir os dados que ele salvou. Toque em Tentar novamente. Se isso não funcionar, reinicie seu dispositivo e abra o Pangea Chat novamente."
+    "deviceStorageFailedBody": "Algo neste dispositivo impediu o Pangea Chat de abrir os dados que salvou. Toque em {button}. Se isso não funcionar, reinicie seu dispositivo e abra o Pangea Chat novamente."
 }

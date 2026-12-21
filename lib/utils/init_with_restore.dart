@@ -182,7 +182,10 @@ extension InitWithRestoreExtension on Client {
     try {
       backup = await currentSessionBackup();
     } catch (e, s) {
-      ErrorHandler.logError(
+      // Once per app session: a try on the storage screen closes the
+      // databases of accounts already started, under this read.
+      ErrorHandler.logErrorOnce(
+        key: 'session_unreadable:$clientName',
         e: e,
         s: s,
         data: {'client_name': clientName, 'reason': 'session_unreadable'},

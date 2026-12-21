@@ -60,7 +60,8 @@ abstract class ClientManager {
     final List<Client> clients;
     if (initialize) {
       clients = await ClientStartup(
-        createClient: (name) => createClient(name, store),
+        createClient: (name, onDatabaseDeleted) =>
+            createClient(name, store, onDatabaseDeleted: onDatabaseDeleted),
       ).startAll(clientNames, restoreFromBackup: restoreFromBackup);
       await Future.wait(
         clients.map(
@@ -221,8 +222,9 @@ abstract class ClientManager {
 
   static Future<Client> createClient(
     String clientName,
-    SharedPreferences store,
-  ) async {
+    SharedPreferences store, {
+    void Function()? onDatabaseDeleted,
+  }) async {
     final shareKeysWith = AppSettings.shareKeysWith.value;
     final enableSoftLogout = AppSettings.enableSoftLogout.value;
 
@@ -238,7 +240,10 @@ abstract class ClientManager {
       },
       importantStateEvents: importantStateEvents,
       logLevel: kReleaseMode ? Level.warning : Level.verbose,
-      database: await flutterMatrixSdkDatabaseBuilder(clientName),
+      database: await flutterMatrixSdkDatabaseBuilder(
+        clientName,
+        onDeleted: onDatabaseDeleted,
+      ),
       supportedLoginTypes: {
         AuthenticationTypes.password,
         AuthenticationTypes.sso,
@@ -281,7 +286,11 @@ abstract class ClientManager {
     // in loggedIn. See [InitWithRestoreExtension.storeSessionBackup].
     client.onLoginStateChanged.stream
         .where((state) => state == LoginState.loggedIn)
-        .listen((_) => client.storeSessionBackup());
+        .listen(
+          (_) => client.storeSessionBackup(),
+          // silent-ok: a failed start's error; ClientStartup reports it.
+          onError: (_) {},
+        );
     // The homeserver ending the session leaves no other trace (#10070).
     client.watchServerSignOut();
     return client;

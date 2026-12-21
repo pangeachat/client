@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -9,6 +10,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/features/authentication/client_startup.dart';
 import 'package:fluffychat/features/authentication/device_storage_exception.dart';
+import 'package:fluffychat/features/authentication/server_sign_out_report.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/utils/init_with_restore.dart';
 import '../../pangea/sentry_capture_harness.dart';
@@ -110,7 +112,7 @@ void main() {
       await storeSession(clientName);
       var opens = 0;
       final startup = ClientStartup(
-        createClient: (name) => openClient(name, writable: ++opens > 1),
+        createClient: (name, _) => openClient(name, writable: ++opens > 1),
         readSessionBackup: (_) async => backup,
         checkStorage: noStorageProblem,
       );
@@ -135,7 +137,7 @@ void main() {
     () async {
       await storeSession(clientName);
       final startup = ClientStartup(
-        createClient: openClient,
+        createClient: (name, _) => openClient(name),
         readSessionBackup: (_) => throw StateError('the backup was read'),
         checkStorage: noStorageProblem,
       );
@@ -156,7 +158,7 @@ void main() {
       await storeSession(clientName);
       var opens = 0;
       final startup = ClientStartup(
-        createClient: (name) {
+        createClient: (name, _) {
           opens++;
           return openClient(name);
         },
@@ -187,7 +189,7 @@ void main() {
   test('a failure met again by the next try is reported once', () async {
     ErrorHandler.resetReportedOnceKeysForTest();
     final startup = ClientStartup(
-      createClient: openClient,
+      createClient: (name, _) => openClient(name),
       readSessionBackup: (_) async => backup,
       checkStorage: () => throw noSpace,
     );
@@ -211,7 +213,7 @@ void main() {
     'a database that cannot be opened is restored from the backup on the next try',
     () async {
       final failing = ClientStartup(
-        createClient: (_) => throw noSpace,
+        createClient: (_, _) => throw noSpace,
         readSessionBackup: (_) async => backup,
         checkStorage: noStorageProblem,
       );
@@ -225,7 +227,7 @@ void main() {
       expect(failure?.clientNamesToRestore, {clientName});
 
       final retry = ClientStartup(
-        createClient: openClient,
+        createClient: (name, _) => openClient(name),
         readSessionBackup: (_) async => backup,
         checkStorage: noStorageProblem,
       );
@@ -243,7 +245,7 @@ void main() {
     () async {
       await storeSession(clientName);
       final failing = ClientStartup(
-        createClient: (name) => openClient(name, writable: false),
+        createClient: (name, _) => openClient(name, writable: false),
         readSessionBackup: (_) async => backup,
         checkStorage: noStorageProblem,
       );
@@ -262,7 +264,7 @@ void main() {
       );
 
       final retry = ClientStartup(
-        createClient: openClient,
+        createClient: (name, _) => openClient(name),
         readSessionBackup: (_) async => backup,
         checkStorage: noStorageProblem,
       );
@@ -281,7 +283,7 @@ void main() {
       await storeSession(clientName);
       var opens = 0;
       final startup = ClientStartup(
-        createClient: (name) => openClient(name, writable: ++opens > 1),
+        createClient: (name, _) => openClient(name, writable: ++opens > 1),
         readSessionBackup: (_) =>
             throw PlatformException(code: '-25291', message: 'No keychain'),
         checkStorage: noStorageProblem,
@@ -305,7 +307,7 @@ void main() {
     () async {
       await storeSession(clientName);
       final startup = ClientStartup(
-        createClient: openClient,
+        createClient: (name, _) => openClient(name),
         readSessionBackup: (_) async => null,
         checkStorage: noStorageProblem,
       );
@@ -340,7 +342,7 @@ void main() {
       final startup = ClientStartup(
         // The SDK cannot empty a database that refuses writes, so it deletes
         // and closes it.
-        createClient: (name) => openClient(name, writable: ++opens > 1),
+        createClient: (name, _) => openClient(name, writable: ++opens > 1),
         readSessionBackup: (_) async => null,
         checkStorage: noStorageProblem,
       );
@@ -366,7 +368,7 @@ void main() {
       await storeSession(clientName);
       var opens = 0;
       final startup = ClientStartup(
-        createClient: (name) => openClient(name, writable: ++opens > 1),
+        createClient: (name, _) => openClient(name, writable: ++opens > 1),
         readSessionBackup: (_) async => backup,
         checkStorage: noStorageProblem,
       );
@@ -390,10 +392,59 @@ void main() {
     },
   );
 
+  test(
+    'a database the builder deleted and opened anew is restored from the backup',
+    () async {
+      final startup = ClientStartup(
+        // The builder could not open the stored file, deleted it and opened
+        // an empty one in its place.
+        createClient: (name, onDatabaseDeleted) {
+          onDatabaseDeleted();
+          return openClient(name);
+        },
+        readSessionBackup: (_) async => backup,
+        checkStorage: noStorageProblem,
+      );
+
+      final client = (await startup.startAll([clientName])).single;
+
+      expect(client.isLogged(), isTrue);
+      expect(client.userID, backup.userId);
+    },
+  );
+
+  test('a failed start sends no raw error to the zone', () async {
+    await storeSession(clientName);
+    final uncaught = <Object>[];
+    var opens = 0;
+    final startup = ClientStartup(
+      createClient: (name, _) async {
+        final client = await openClient(name, writable: ++opens > 1);
+        client.watchServerSignOut();
+        return client;
+      },
+      readSessionBackup: (_) async => backup,
+      checkStorage: noStorageProblem,
+    );
+
+    final client = await runZonedGuarded(
+      () async => (await startup.startAll([clientName])).single,
+      (error, _) => uncaught.add(error),
+    );
+    await pumpEventQueue();
+
+    expect(client?.isLogged(), isTrue);
+    expect(
+      uncaught,
+      isEmpty,
+      reason: 'a SQLite error quotes the values it was saving',
+    );
+  });
+
   test('accounts already started are closed when a later one fails', () async {
     var checks = 0;
     final startup = ClientStartup(
-      createClient: openClient,
+      createClient: (name, _) => openClient(name),
       readSessionBackup: (_) async => null,
       checkStorage: () async {
         if (++checks > 1) throw noSpace;

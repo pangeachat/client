@@ -10400,7 +10400,7 @@
     "completeProfileNudge": "Ajoute une photo et une bio pour que tes partenaires puissent te connaître.",
     "orPickAnAvatar": "ou choisis un avatar",
     "deviceOutOfStorageTitle": "Votre appareil manque d'espace de stockage",
-    "deviceOutOfStorageBody": "Pangea Chat a besoin d'espace libre pour ouvrir vos discussions. Supprimez les photos, vidéos ou applications dont vous n'avez pas besoin, puis appuyez sur Réessayer.",
+    "deviceOutOfStorageBody": "Pangea Chat a besoin d'espace libre pour ouvrir vos discussions. Supprimez les photos, vidéos ou applications dont vous n'avez pas besoin, puis appuyez sur {button}.",
     "deviceStorageFailedTitle": "Pangea Chat ne peut pas ouvrir vos discussions",
-    "deviceStorageFailedBody": "Un problème sur cet appareil a empêché Pangea Chat d'ouvrir les données qu'il a enregistrées. Appuyez sur Réessayer. Si cela ne fonctionne pas, redémarrez votre appareil et ouvrez Pangea Chat à nouveau."
+    "deviceStorageFailedBody": "Un problème sur cet appareil a empêché Pangea Chat d'ouvrir les données enregistrées. Appuyez sur {button}. Si cela ne fonctionne pas, redémarrez votre appareil et ouvrez Pangea Chat à nouveau."
 }

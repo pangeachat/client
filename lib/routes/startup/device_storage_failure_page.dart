@@ -109,8 +109,8 @@ class _DeviceStorageFailurePageState extends State<DeviceStorageFailurePage> {
                           const SizedBox(height: 8),
                           Text(
                             failure.outOfSpace
-                                ? l10n.deviceOutOfStorageBody
-                                : l10n.deviceStorageFailedBody,
+                                ? l10n.deviceOutOfStorageBody(l10n.tryAgain)
+                                : l10n.deviceStorageFailedBody(l10n.tryAgain),
                             style: theme.textTheme.bodyMedium,
                             textAlign: TextAlign.center,
                           ),
@@ -124,10 +124,11 @@ class _DeviceStorageFailurePageState extends State<DeviceStorageFailurePage> {
                     builder: (context, retrying, _) => FilledButton(
                       onPressed: retrying ? null : _retry,
                       child: retrying
-                          ? const SizedBox.square(
+                          ? SizedBox.square(
                               dimension: 20,
                               child: CircularProgressIndicator.adaptive(
                                 strokeWidth: 2,
+                                semanticsLabel: l10n.loadingPleaseWait,
                               ),
                             )
                           : Text(l10n.tryAgain),

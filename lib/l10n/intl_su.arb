@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Tambihkeun poto sareng biografi supados mitra tiasa wawuh ka anjeun.",
     "orPickAnAvatar": "atawa pilih avatar",
     "deviceOutOfStorageTitle": "Panyimpenan alat anjeun béak",
-    "deviceOutOfStorageBody": "Pangea Chat peryogi rohangan bébas pikeun muka obrolan anjeun. Pupus poto, vidéo, atanapi aplikasi anu teu diperyogikeun, teras ketok Coba deui.",
+    "deviceOutOfStorageBody": "Pangea Chat peryogi rohangan kosong kanggo muka obrolan anjeun. Pupus poto, video, atanapi aplikasi nu teu diperyogikeun, teras ketok {button}.",
     "deviceStorageFailedTitle": "Pangea Chat teu tiasa muka obrolan anjeun",
-    "deviceStorageFailedBody": "Aya anu dina alat ieu ngahalangan Pangea Chat pikeun muka data anu disimpen. Ketok Coba deui. Upami éta henteu jalan, balikan deui alat anjeun sareng buka deui Pangea Chat."
+    "deviceStorageFailedBody": "Aya nu ngahalangan Pangea Chat muka data nu disimpen dina alat ieu. Ketok {button}. Upami teu tiasa, balikan deui alat anjeun teras buka deui Pangea Chat."
 }

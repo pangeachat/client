@@ -10991,7 +10991,7 @@
     "completeProfileNudge": "Dodaj fotografiju i biografiju kako bi te partneri bolje upoznali.",
     "orPickAnAvatar": "ili odaberi avatar",
     "deviceOutOfStorageTitle": "Na vašem uređaju nema dovoljno memorije",
-    "deviceOutOfStorageBody": "Pangea Chat-u je potreban slobodan prostor za otvaranje vaših ćaskanja. Izbrišite fotografije, video zapise ili aplikacije koje vam nisu potrebne, a zatim dodirnite Pokušaj ponovo.",
+    "deviceOutOfStorageBody": "Pangea Chat-u je potrebno malo slobodnog prostora da otvori vaše razgovore. Izbrišite fotografije, video zapise ili aplikacije koje vam nisu potrebne, a zatim dodirnite {button}.",
     "deviceStorageFailedTitle": "Pangea Chat ne može da otvori vaša ćaskanja",
-    "deviceStorageFailedBody": "Nešto na ovom uređaju je sprečilo Pangea Chat da otvori sačuvane podatke. Dodirnite Pokušaj ponovo. Ako to ne uspe, ponovo pokrenite uređaj i ponovo otvorite Pangea Chat."
+    "deviceStorageFailedBody": "Nešto na ovom uređaju je sprečilo Pangea Chat da otvori sačuvane podatke. Dodirnite {button}. Ako to ne uspe, ponovo pokrenite uređaj i ponovo otvorite Pangea Chat."
 }

@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Tərəfdaşların sizi tanıması üçün bir şəkil və bio əlavə edin.",
     "orPickAnAvatar": "və ya avatar seçin",
     "deviceOutOfStorageTitle": "Cihazınızın yaddaşı dolub",
-    "deviceOutOfStorageBody": "Pangea Chat söhbətlərinizi açmaq üçün boş yerə ehtiyac duyur. Ehtiyacınız olmayan fotoşəkilləri, videoları və ya proqramları silin, sonra Yenidən cəhd edin düyməsinə toxunun.",
+    "deviceOutOfStorageBody": "Pangea Chat söhbətlərinizi açmaq üçün boş yerə ehtiyac duyur. Ehtiyacınız olmayan foto, video və ya tətbiqləri silin, sonra {button} üzərinə toxunun.",
     "deviceStorageFailedTitle": "Pangea Chat söhbətlərinizi aça bilmir",
-    "deviceStorageFailedBody": "Bu cihazda nəsə Pangea Chat-ın yadda saxladığı məlumatları açmasına mane oldu. Yenidən cəhd edin düyməsinə toxunun. Əgər bu işə yaramazsa, cihazınızı yenidən başladın və Pangea Chat-ı yenidən açın."
+    "deviceStorageFailedBody": "Bu cihazda nəsə Pangea Chat-ın yaddaşda saxladığı məlumatları açmasına mane oldu. {button} üzərinə toxunun. Əgər bu işə yaramazsa, cihazınızı yenidən başladın və Pangea Chat-ı yenidən açın."
 }

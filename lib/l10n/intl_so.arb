@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Ku dar sawir iyo bio si ay asxaabtu kuugu bartaan.",
     "orPickAnAvatar": "ama dooro avatar",
     "deviceOutOfStorageTitle": "Aaladdaadu ma laha meel bannaan oo lagu kaydiyo",
-    "deviceOutOfStorageBody": "Pangea Chat waxay u baahan tahay meel bannaan oo ay ku furto sheekeysigaaga. Tirtir sawirrada, fiidyowyada ama abka aadan u baahnayn, ka dibna taabo Isku day mar kale.",
+    "deviceOutOfStorageBody": "Pangea Chat waxay u baahan tahay meel bannaan oo firaaqo ah si ay u furto sheekeysigaaga. Tirtir sawirrada, fiidyowyada ama abka aadan u baahnayn, ka dibna taabo {button}.",
     "deviceStorageFailedTitle": "Pangea Chat ma furi karto sheekeysigaaga",
-    "deviceStorageFailedBody": "Wax ku jira aaladdan ayaa ka joojiyay Pangea Chat inay furto xogta ay kaydisay. Taabo Isku day mar kale. Haddii aysan shaqayn, dib u bilow aaladdaada oo mar kale fur Pangea Chat."
+    "deviceStorageFailedBody": "Wax ku jira aaladdan ayaa ka joojiyay Pangea Chat inuu furo xogta uu kaydiyay. Taabo {button}. Haddii taasi shaqayn waydo, dib u billow aaladdaada oo mar kale fur Pangea Chat."
 }

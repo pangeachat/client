@@ -2682,7 +2682,7 @@
     "completeProfileNudge": "Dodaj fotografiju i biografiju kako bi te partneri mogli upoznati.",
     "orPickAnAvatar": "ili odaberi avatar",
     "deviceOutOfStorageTitle": "Na vašem uređaju nema dovoljno prostora",
-    "deviceOutOfStorageBody": "Pangea Chat treba slobodan prostor za otvaranje vaših razgovora. Izbrišite fotografije, videozapise ili aplikacije koje vam ne trebaju, a zatim dodirnite Pokušaj ponovo.",
+    "deviceOutOfStorageBody": "Pangea Chat treba slobodan prostor za otvaranje vaših razgovora. Izbrišite fotografije, videozapise ili aplikacije koje vam ne trebaju, zatim dodirnite {button}.",
     "deviceStorageFailedTitle": "Pangea Chat ne može otvoriti vaše razgovore",
-    "deviceStorageFailedBody": "Nešto na ovom uređaju spriječilo je Pangea Chat da otvori spremljene podatke. Dodirnite Pokušaj ponovo. Ako to ne uspije, ponovo pokrenite uređaj i ponovo otvorite Pangea Chat."
+    "deviceStorageFailedBody": "Nešto na ovom uređaju spriječilo je Pangea Chat da otvori spremljene podatke. Dodirnite {button}. Ako to ne uspije, ponovo pokrenite uređaj i ponovo otvorite Pangea Chat."
 }
