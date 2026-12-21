@@ -111,14 +111,14 @@ class CourseLanguageScope {
         : null;
   }
 
-  /// A content language [langCode] against the learner's target language,
-  /// short-code compared. No code counts; with no target language set,
-  /// nothing does.
   /// Test seam for the learner's target language (a short code): tests have
   /// no [MatrixState] to set it on.
   @visibleForTesting
   static String? debugTargetLanguage;
 
+  /// A content language [langCode] against the learner's target language,
+  /// short-code compared. No code counts; with no target language set,
+  /// nothing does.
   static bool _inTargetLanguage(String? langCode) {
     if (langCode == null) return true;
     final debugL2 = debugTargetLanguage;
