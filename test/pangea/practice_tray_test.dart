@@ -29,6 +29,7 @@ import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_selec
 import 'package:fluffychat/widgets/matrix.dart';
 import 'fake_pangea_controller.dart';
 import 'get_test_client.dart';
+import 'glow_ring.dart';
 
 PangeaToken _token(String content, int offset) => PangeaToken.fromJson({
   'text': {'content': content, 'offset': offset, 'length': content.length},
@@ -379,6 +380,77 @@ void main() {
     testWidgets('shows no scrollbar when the exercise fits', (tester) async {
       await pumpArea(tester, 200);
       expect(find.byType(PracticeScrollArea), isNot(paints..rrect()));
+    });
+  });
+
+  /// The learner's own bubble and an activity plan's are primary, where a
+  /// primary glow did not show, so their blanks glow in the text colour
+  /// (#10003).
+  group('the glow around a blank', () {
+    const textColor = Color(0xFFFFFFFF);
+
+    /// The first blank of the message's meaning practice, with none chosen,
+    /// a little way into its glow.
+    Future<void> pumpGlowingBlank(
+      WidgetTester tester, {
+      bool ownMessage = false,
+    }) async {
+      addWordData();
+      final controller = PracticeController(
+        PangeaMessageEvent(
+          event: message.event,
+          timeline: timeline,
+          ownMessage: ownMessage,
+        ),
+        requestWordData: () {},
+      );
+      addTearDown(controller.dispose);
+      controller.updateToolbarMode(MessagePracticeMode.wordMeaning);
+      await tester.runAsync(controller.loadSelection);
+      final blank = controller.selectedSlotToken!;
+      // A mode opens on its first blank. The blanks glow only while none is
+      // chosen, so this clears it.
+      controller.onSlotSelect(blank);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Material(
+            child: Center(
+              child: TokenPracticeButton(
+                controller: controller,
+                token: blank,
+                textStyle: const TextStyle(fontSize: 16),
+                width: 60,
+                textColor: textColor,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+
+    Color glowColor(WidgetTester tester) =>
+        GlowRing.of(tester)!.color.withValues(alpha: 1.0);
+
+    testWidgets("glows in primary on someone else's message", (tester) async {
+      await pumpGlowingBlank(tester);
+      final theme = Theme.of(tester.element(find.byType(TokenPracticeButton)));
+      expect(glowColor(tester), isSameColorAs(theme.colorScheme.primary));
+    });
+
+    testWidgets("glows in the text colour on the learner's own message", (
+      tester,
+    ) async {
+      await pumpGlowingBlank(tester, ownMessage: true);
+      expect(glowColor(tester), isSameColorAs(textColor));
+    });
+
+    testWidgets('glows in the text colour on an activity plan', (tester) async {
+      message.event.content[MessageConstants.messageTags] =
+          MessageConstants.messageTagActivityPlan;
+      await pumpGlowingBlank(tester);
+      expect(glowColor(tester), isSameColorAs(textColor));
     });
   });
 

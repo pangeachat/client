@@ -64,8 +64,10 @@ class TokenPracticeButton extends StatelessWidget {
 
   void _onMatch(PracticeExerciseChoice form) => controller.onMatch(token, form);
 
-  /// The glow is primary, except where the bubble is primary itself: the
-  /// learner's own messages and activity plans. The text colour shows there.
+  /// The learner's own messages and activity plans glow in the message's text
+  /// colour, which shows on their bubbles. Those bubbles are primary (an
+  /// activity plan's in light mode only; see OverlayMessage), where a primary
+  /// glow did not show. Other messages glow in primary.
   Color? get _glowColor {
     final message = controller.pangeaMessageEvent;
     return message.ownMessage || message.event.isActivityMessage
