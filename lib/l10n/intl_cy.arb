@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-21 12:17:29.686033",
+    "@@last_modified": "2026-12-21 14:04:02.042722",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Nid yw eich cynllun taledig wedi dechrau eto, felly ni chodir tâl arnoch. Mae eich treial am ddim yn parhau tan {date}.",
     "callMicrophoneAskMessage": "Mae angen eich meicroffon ar Pangea Chat ar gyfer galwadau. Tapiwch i'w ganiatáu.",
     "modeTipVoiceMessage": "Ceisiwch anfon neges lais: mae geiriau llafar yn ennill XP ychwanegol.",
-    "modeTipWordEmoji": "Tapiwch air a rhowch emoji iddo i ennill XP ychwanegol."
+    "modeTipWordEmoji": "Tapiwch air a rhowch emoji iddo i ennill XP ychwanegol.",
+    "voiceAuto": "Awto",
+    "voiceAutoDescription": "Y llais gorau y gallwn ddod o hyd iddo i chi",
+    "deviceVoicesHeader": "Ar y ddyfais hon",
+    "deviceVoicesNote": "Ar gyfer geiriau a darllen-yn-uchel. Mae'r botwm Gwrando yn cadw llais Pangea.",
+    "serverVoicesHeader": "Lleisiau Pangea",
+    "voiceSample": "Helo! Dyma sut rwy'n swnio.",
+    "playVoiceSample": "Chwarae sampl",
+    "noDeviceVoices": "Nid oes gan y ddyfais hon unrhyw leisiau {language}."
 }

@@ -51,6 +51,10 @@ enum AppSettings<T> {
     'pangea.activity_image_as_chat_background',
     false,
   ),
+  // The device voice the learner picked per target language, as JSON
+  // {language code: voice name}. Kept on the device because another device
+  // has other voices (#10025); a server voice is kept in the profile.
+  deviceVoicePicks<String>('pangea.device_voice_picks', '{}'),
   callNotificationsAsked<bool>('pangea.call_notifications_asked', false),
   shareKeysWith<String>('chat.fluffy.share_keys_with_2', 'all'),
   noEncryptionWarningShown<bool>(

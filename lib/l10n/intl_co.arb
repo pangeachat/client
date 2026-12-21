@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-21 12:17:29.445506",
+    "@@last_modified": "2026-12-21 14:04:01.772467",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "U vostru pianu pagatu ùn hè ancu principiatu, dunque ùn vi sarà micca addebitatu. A vostra prova gratuita cuntinueghja finu à u {date}.",
     "callMicrophoneAskMessage": "Pangea Chat hà bisognu di u vostru microfonu per e chjame. Toccate per permette.",
     "modeTipVoiceMessage": "Pruvate à mandà un messagiu vocale: e parolle parlate guadagnanu XP in più.",
-    "modeTipWordEmoji": "Toccate una parolla è date li un emoji per guadagnà XP in più."
+    "modeTipWordEmoji": "Toccate una parolla è date li un emoji per guadagnà XP in più.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "A megliu voce ch'è no pudemu truvà per voi",
+    "deviceVoicesHeader": "Nantu à stu dispusitivu",
+    "deviceVoicesNote": "Per e parolle è a lettura à voce alta. U buttone Ascultà mantene una voce Pangea.",
+    "serverVoicesHeader": "Voce Pangea",
+    "voiceSample": "Bonghjornu! Eccu cumu sonu.",
+    "playVoiceSample": "Ascultà un esempiu",
+    "noDeviceVoices": "Stu dispusitivu ùn hà micca voce {language}."
 }

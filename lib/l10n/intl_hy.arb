@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-21 12:17:31.478957",
+    "@@last_modified": "2026-12-21 14:04:05.523626",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Ձեր վճարովի պլանը դեռ չի սկսվել, ուստի ձեզանից գումար չի գանձվի։ Ձեր անվճար փորձաշրջանը կշարունակվի մինչև {date}։",
     "callMicrophoneAskMessage": "Pangea Chat-ին անհրաժեշտ է ձեր խոսափողը զանգերի համար։ Սեղմեք՝ թույլ տալու համար։",
     "modeTipVoiceMessage": "Փորձեք ձայնային հաղորդագրություն ուղարկել. խոսակցական բառերը լրացուցիչ XP են վաստակում։",
-    "modeTipWordEmoji": "Հպեք բառին և տվեք դրան էմոջի՝ լրացուցիչ XP վաստակելու համար։"
+    "modeTipWordEmoji": "Հպեք բառին և տվեք դրան էմոջի՝ լրացուցիչ XP վաստակելու համար։",
+    "voiceAuto": "Ավտոմատ",
+    "voiceAutoDescription": "Լավագույն ձայնը, որը կարող ենք գտնել ձեզ համար",
+    "deviceVoicesHeader": "Այս սարքի վրա",
+    "deviceVoicesNote": "Բառերի և բարձրաձայն ընթերցանության համար։ Լսել կոճակը պահպանում է Pangea-ի ձայնը։",
+    "serverVoicesHeader": "Pangea-ի ձայներ",
+    "voiceSample": "Բարև։ Այսպես եմ ես հնչում։",
+    "playVoiceSample": "Նվագարկել նմուշը",
+    "noDeviceVoices": "Այս սարքը չունի {language} ձայներ։"
 }

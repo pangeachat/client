@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart' show Client;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/features/user/user_model.dart';
@@ -112,6 +113,8 @@ void main() {
       }),
     });
     await PLanguageStore.initialize();
+    // The Voice tile reads this device's voice picks (#10025).
+    await AppSettings.init(loadWebConfigFile: false);
 
     // The view model listens to the user controller's profile streams, so it
     // needs a controller to reach through MatrixState.
@@ -123,7 +126,8 @@ void main() {
 
   tearDownAll(() => client.dispose());
 
-  setUp(() {
+  setUp(() async {
+    await AppSettings.deviceVoicePicks.setItem('{}');
     holdVoices = null;
     deviceVoices = [
       {'name': 'Mónica (Enhanced)', 'locale': 'es-ES', 'quality': 'enhanced'},
@@ -474,5 +478,92 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(userController.saved, isEmpty);
+  });
+
+  // #10025: the learner picks the voice for their target language.
+  group('the voice picker', () {
+    Future<void> openPicker(WidgetTester tester) async {
+      await tester.tap(find.text('Voice'));
+      await tester.pumpAndSettle();
+    }
+
+    Finder pickerOption(String title) => find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.ancestor(
+        of: find.text(title),
+        matching: find.byType(RadioListTile<String>),
+      ),
+    );
+
+    testWidgets('starts on Auto and lists this device\'s voices', (
+      tester,
+    ) async {
+      await pumpSection(tester, makeViewModel());
+      expect(find.text('Auto'), findsOneWidget);
+
+      await openPicker(tester);
+      expect(pickerOption('Auto'), findsOneWidget);
+      expect(pickerOption('Mónica (Enhanced)'), findsOneWidget);
+      expect(find.text('Pangea voices'), findsNothing, reason: 'Pro only');
+    });
+
+    testWidgets('a picked device voice is kept on the device, and a poor one '
+        'still lets read-aloud play', (tester) async {
+      deviceVoices = [
+        {'name': 'Mónica', 'locale': 'es-ES', 'quality': 'default'},
+      ];
+      final viewModel = makeViewModel();
+      await pumpSection(tester, viewModel);
+      expect(
+        tester
+            .widget<SwitchListTile>(
+              find.ancestor(
+                of: find.text('On new message'),
+                matching: find.byType(SwitchListTile),
+              ),
+            )
+            .onChanged,
+        isNull,
+        reason: 'no known-good voice yet',
+      );
+
+      await openPicker(tester);
+      await tester.tap(pickerOption('Mónica'));
+      await tester.pumpAndSettle();
+
+      expect(viewModel.pickedDeviceVoice, 'Mónica');
+      expect(
+        viewModel.updatedProfile.toolSettings.serverVoices,
+        isEmpty,
+        reason: 'not in the profile',
+      );
+      expect(toggleValue(tester, 'On new message'), isTrue);
+
+      await tester.tap(find.text('Close'));
+      await tester.pumpAndSettle();
+      expect(find.text('Mónica'), findsOneWidget, reason: 'the tile names it');
+    });
+
+    testWidgets('Auto clears this device\'s pick and the profile\'s', (
+      tester,
+    ) async {
+      await AppSettings.deviceVoicePicks.setItem(
+        jsonEncode({'es': 'Mónica (Enhanced)'}),
+      );
+      final viewModel = makeViewModel(
+        toolSettings: const UserToolSettings(
+          serverVoices: {'es': 'es-ES-Neural2-A'},
+        ),
+      );
+      await pumpSection(tester, viewModel);
+
+      await openPicker(tester);
+      await tester.tap(pickerOption('Auto'));
+      await tester.pumpAndSettle();
+
+      expect(viewModel.pickedDeviceVoice, isNull);
+      expect(viewModel.pickedServerVoice, isNull);
+      expect(viewModel.updatedProfile.toolSettings.serverVoices, isEmpty);
+    });
   });
 }

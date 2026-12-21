@@ -3052,7 +3052,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-21 12:50:15.344271",
+    "@@last_modified": "2026-12-21 14:04:06.034653",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10664,5 +10664,13 @@
     "cancelDescriptionPlanNotStarted": "Tua payat plan ne ha ancor startat, dunc tu ne va esser chargeat. Tua líber prova continua til {date}.",
     "callMicrophoneAskMessage": "Tá micreafón ag teastáil ó Pangea Chat le haghaidh glaonna. Tapáil chun é a cheadú.",
     "modeTipVoiceMessage": "Try sending a voice message: spoken words earn extra XP.",
-    "modeTipWordEmoji": "Tap a word and give it an emoji to earn extra XP."
+    "modeTipWordEmoji": "Tap a word and give it an emoji to earn extra XP.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Li maxim bon vose kel nus pove trova por vu",
+    "deviceVoicesHeader": "Sur disi apara",
+    "deviceVoicesNote": "Por vordes e lektet-altison. Li butone \"Askolta\" mantene un Pangea-vose.",
+    "serverVoicesHeader": "Pangea-voses",
+    "voiceSample": "Salute! Disi es qual mi sona.",
+    "playVoiceSample": "Lude un exemplare",
+    "noDeviceVoices": "Disi apara have null {language} voses."
 }

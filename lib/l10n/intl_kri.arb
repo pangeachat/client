@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-21 12:17:32.463556",
+    "@@last_modified": "2026-12-21 14:04:07.913943",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Yu pe plan nɔ stat yet, so dɛn nɔ go chaj yu. Yu fri trayal go kɔntinyu te {date}.",
     "callMicrophoneAskMessage": "Pangea Chat nid yu maykrofon fɔ kɔl dɛn. Tap fɔ alaw am.",
     "modeTipVoiceMessage": "Tray foh sen voys mesaj: toktok we yu kin toktok de go gi yu ekstra XP.",
-    "modeTipWordEmoji": "Tap wan wod ɛn gi am wan ɛmoji foh gɛt ekstra XP."
+    "modeTipWordEmoji": "Tap wan wod ɛn gi am wan ɛmoji foh gɛt ekstra XP.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Di bɛst vɔys we wi go fɛn fɔ yu",
+    "deviceVoicesHeader": "Na dis divays",
+    "deviceVoicesNote": "Fɔ wɔd dɛn ɛn rid-alawd. Di Lɛsin bɔtin de kip Pangea vɔys.",
+    "serverVoicesHeader": "Pangea vɔys dɛn",
+    "voiceSample": "Ɛlɔ! Na so mi vɔys de sownd.",
+    "playVoiceSample": "Ple wan sampul",
+    "noDeviceVoices": "Dis divays nɔ gɛt {language} vɔys dɛn."
 }

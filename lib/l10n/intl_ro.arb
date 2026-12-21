@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:17:34.792801",
+    "@@last_modified": "2026-12-21 14:04:12.123710",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10764,5 +10764,13 @@
     "cancelDescriptionPlanNotStarted": "Planul tău plătit nu a început încă, așa că nu vei fi taxat. Perioada ta de încercare gratuită continuă până pe {date}.",
     "callMicrophoneAskMessage": "Pangea Chat are nevoie de microfonul tău pentru apeluri. Atinge pentru a permite.",
     "modeTipVoiceMessage": "Încearcă să trimiți un mesaj vocal: cuvintele rostite îți aduc XP suplimentar.",
-    "modeTipWordEmoji": "Atinge un cuvânt și adaugă-i un emoji pentru a câștiga XP suplimentar."
+    "modeTipWordEmoji": "Atinge un cuvânt și adaugă-i un emoji pentru a câștiga XP suplimentar.",
+    "voiceAuto": "Automat",
+    "voiceAutoDescription": "Cea mai bună voce pe care o putem găsi pentru tine",
+    "deviceVoicesHeader": "Pe acest dispozitiv",
+    "deviceVoicesNote": "Pentru cuvinte și citire cu voce tare. Butonul Ascultă păstrează o voce Pangea.",
+    "serverVoicesHeader": "Voci Pangea",
+    "voiceSample": "Bună! Așa sun eu.",
+    "playVoiceSample": "Redă un exemplu",
+    "noDeviceVoices": "Acest dispozitiv nu are voci {language}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-21 12:17:35.832187",
+    "@@last_modified": "2026-12-21 14:04:12.973775",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "توهان جو ادا ڪيل منصوبو اڃا شروع نه ٿيو آهي، تنهنڪري توهان کان چارج نه ورتي ويندي. توهان جي مفت آزمائش {date} تائين جاري رهندي.",
     "callMicrophoneAskMessage": "ڪالز لاءِ پينگيا چيٽ کي توهان جي مائڪروفون جي ضرورت آهي. اجازت ڏيڻ لاءِ ٽيپ ڪريو.",
     "modeTipVoiceMessage": "وائس ميسيج موڪلڻ جي ڪوشش ڪريو: ڳالهائڻ سان وڌيڪ XP ملندا.",
-    "modeTipWordEmoji": "وڌيڪ XP حاصل ڪرڻ لاءِ ڪنهن لفظ تي ٽيپ ڪريو ۽ ان کي ايموجي ڏيو."
+    "modeTipWordEmoji": "وڌيڪ XP حاصل ڪرڻ لاءِ ڪنهن لفظ تي ٽيپ ڪريو ۽ ان کي ايموجي ڏيو.",
+    "voiceAuto": "خودڪار",
+    "voiceAutoDescription": "بهترين آواز جيڪو اسان توهان لاءِ ڳولي سگهون ٿا",
+    "deviceVoicesHeader": "هن ڊوائيس تي",
+    "deviceVoicesNote": "لفظن ۽ بلند آواز سان پڙهڻ لاءِ. ٻڌڻ جو بٽڻ پينگيا آواز برقرار رکي ٿو.",
+    "serverVoicesHeader": "پينگيا آواز",
+    "voiceSample": "هيلو! منهنجو آواز اهڙو آهي.",
+    "playVoiceSample": "هڪ نمونو هلايو",
+    "noDeviceVoices": "هن ڊوائيس ۾ {language} آواز موجود ناهن."
 }

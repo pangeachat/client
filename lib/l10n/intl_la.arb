@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-21 12:17:32.657849",
+    "@@last_modified": "2026-12-21 14:04:08.377104",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Consilium tuum solutum nondum inceptum est, ergo non oneraberis. Tua probatio gratuita usque ad {date} pergit.",
     "callMicrophoneAskMessage": "Pangea Chat microphono tuo ad vocandum indiget. Tange ut permittas.",
     "modeTipVoiceMessage": "Conare nuntium vocis mittere: verba dicta XP additicium merentur.",
-    "modeTipWordEmoji": "Verbum tange et emoji adde ut XP additicium merearis."
+    "modeTipWordEmoji": "Verbum tange et emoji adde ut XP additicium merearis.",
+    "voiceAuto": "Automaticum",
+    "voiceAutoDescription": "Optima vox quam tibi invenire possumus",
+    "deviceVoicesHeader": "In hoc artificio",
+    "deviceVoicesNote": "Pro verbis et lectione. Bulla 'Audi' vocem Pangeae retinet.",
+    "serverVoicesHeader": "Voces Pangeae",
+    "voiceSample": "Salve! Sic sono.",
+    "playVoiceSample": "Audi exemplum",
+    "noDeviceVoices": "Hoc artificium nullas voces {language} habet."
 }

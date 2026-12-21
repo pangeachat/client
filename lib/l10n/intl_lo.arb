@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-21 12:17:32.942659",
+    "@@last_modified": "2026-12-21 14:04:08.146515",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "ແຜນການຊໍາລະເງິນຂອງທ່ານຍັງບໍ່ທັນເລີ່ມຕົ້ນເທື່ອ, ສະນັ້ນທ່ານຈະບໍ່ຖືກຮຽກເກັບເງິນ. ການທົດລອງໃຊ້ຟຣີຂອງທ່ານຈະສືບຕໍ່ຈົນຮອດວັນທີ {date}.",
     "callMicrophoneAskMessage": "Pangea Chat ຕ້ອງການໄມໂຄຣໂຟນຂອງທ່ານສຳລັບການໂທ. ແຕະເພື່ອອະນຸຍາດ.",
     "modeTipVoiceMessage": "ລອງສົ່ງຂໍ້ຄວາມສຽງ: ຄຳເວົ້າທີ່ເວົ້າອອກມາຈະໄດ້ຮັບ XP ເພີ່ມເຕີມ.",
-    "modeTipWordEmoji": "ແຕະຄຳສັບແລ້ວໃຫ້ອີໂມຈິເພື່ອຮັບ XP ເພີ່ມເຕີມ."
+    "modeTipWordEmoji": "ແຕະຄຳສັບແລ້ວໃຫ້ອີໂມຈິເພື່ອຮັບ XP ເພີ່ມເຕີມ.",
+    "voiceAuto": "ອັດຕະໂນມັດ",
+    "voiceAutoDescription": "ສຽງທີ່ດີທີ່ສຸດທີ່ພວກເຮົາສາມາດຊອກຫາໃຫ້ທ່ານ",
+    "deviceVoicesHeader": "ໃນອຸປະກອນນີ້",
+    "deviceVoicesNote": "ສຳລັບຄຳສັບ ແລະ ການອ່ານອອກສຽງ. ປຸ່ມຟັງຈະຮັກສາສຽງ Pangea ໄວ້.",
+    "serverVoicesHeader": "ສຽງ Pangea",
+    "voiceSample": "ສະບາຍດີ! ນີ້ຄືສຽງຂອງຂ້ອຍ.",
+    "playVoiceSample": "ຫຼິ້ນຕົວຢ່າງ",
+    "noDeviceVoices": "ອຸປະກອນນີ້ບໍ່ມີສຽງ {language}."
 }

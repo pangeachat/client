@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-21 12:17:33.764214",
+    "@@last_modified": "2026-12-21 14:04:10.933856",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Il-pjan imħallas tiegħek għadu ma bediex, allura ma tiġix iċċarġjat. Il-prova b'xejn tiegħek tkompli sa {date}.",
     "callMicrophoneAskMessage": "Pangea Chat jeħtieġ il-mikrofonu tiegħek għas-sejħiet. Tektek biex tippermettih.",
     "modeTipVoiceMessage": "Ipprova ibgħat messaġġ bil-vuċi: il-kliem mitkellem jaqla' XP żejjed.",
-    "modeTipWordEmoji": "Tektek kelma u agħtiha emoji biex taqla' XP żejjed."
+    "modeTipWordEmoji": "Tektek kelma u agħtiha emoji biex taqla' XP żejjed.",
+    "voiceAuto": "Awtomatiku",
+    "voiceAutoDescription": "L-aqwa vuċi li nistgħu nsibu għalik",
+    "deviceVoicesHeader": "Fuq dan l-apparat",
+    "deviceVoicesNote": "Għall-kliem u l-qari b'leħen għoli. Il-buttuna Isma' żżomm vuċi Pangea.",
+    "serverVoicesHeader": "Vuċijiet Pangea",
+    "voiceSample": "Hello! Hekk ninstema'.",
+    "playVoiceSample": "Iddoqq kampjun",
+    "noDeviceVoices": "Dan l-apparat m'għandux vuċijiet bil-{language}."
 }

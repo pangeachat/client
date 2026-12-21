@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:17:35.612172",
+    "@@last_modified": "2026-12-21 14:04:13.971250",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10550,5 +10550,13 @@
     "cancelDescriptionPlanNotStarted": "Din betalplan har inte startat än, så du kommer inte att debiteras. Din kostnadsfria provperiod fortsätter till {date}.",
     "callMicrophoneAskMessage": "Pangea Chat behöver din mikrofon för samtal. Tryck för att tillåta det.",
     "modeTipVoiceMessage": "Prova att skicka ett röstmeddelande: talade ord ger extra XP.",
-    "modeTipWordEmoji": "Tryck på ett ord och ge det en emoji för att tjäna extra XP."
+    "modeTipWordEmoji": "Tryck på ett ord och ge det en emoji för att tjäna extra XP.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Den bästa rösten vi kan hitta för dig",
+    "deviceVoicesHeader": "På den här enheten",
+    "deviceVoicesNote": "För ord och högläsning. Lyssna-knappen behåller en Pangea-röst.",
+    "serverVoicesHeader": "Pangea-röster",
+    "voiceSample": "Hej! Så här låter jag.",
+    "playVoiceSample": "Spela upp ett exempel",
+    "noDeviceVoices": "Den här enheten har inga {language}-röster."
 }

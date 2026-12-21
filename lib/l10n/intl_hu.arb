@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-21 12:17:31.348640",
+    "@@last_modified": "2026-12-21 14:04:04.965038",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10141,5 +10141,13 @@
     "cancelDescriptionPlanNotStarted": "A fizetős csomagod még nem indult el, így nem terhelünk meg. Az ingyenes próbaverziód {date}-ig folytatódik.",
     "callMicrophoneAskMessage": "A Pangea Chat-nek szüksége van a mikrofonodra a hívásokhoz. Koppints az engedélyezéshez.",
     "modeTipVoiceMessage": "Próbálj meg hangüzenetet küldeni: a kimondott szavakért extra XP jár.",
-    "modeTipWordEmoji": "Koppints egy szóra, és adj hozzá egy emojit, hogy extra XP-t szerezz."
+    "modeTipWordEmoji": "Koppints egy szóra, és adj hozzá egy emojit, hogy extra XP-t szerezz.",
+    "voiceAuto": "Automatikus",
+    "voiceAutoDescription": "A legjobb hang, amit találunk neked",
+    "deviceVoicesHeader": "Ezen az eszközön",
+    "deviceVoicesNote": "Szavakhoz és felolvasáshoz. A Hallgatás gomb megtartja a Pangea hangot.",
+    "serverVoicesHeader": "Pangea hangok",
+    "voiceSample": "Szia! Így hangzom.",
+    "playVoiceSample": "Minta lejátszása",
+    "noDeviceVoices": "Ez az eszköz nem rendelkezik {language} hangokkal."
 }

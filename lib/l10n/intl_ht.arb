@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-21 12:17:31.011504",
+    "@@last_modified": "2026-12-21 14:04:04.777751",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Plan peye ou a poko kòmanse, kidonk ou p ap chaje. Esè gratis ou a ap kontinye jiska {date}.",
     "callMicrophoneAskMessage": "Pangea Chat bezwen mikwofòn ou pou apèl. Tape pou pèmèt li.",
     "modeTipVoiceMessage": "Eseye voye yon mesaj vokal: mo pale yo fè w touche plis XP.",
-    "modeTipWordEmoji": "Tape yon mo epi ba li yon emoji pou w touche plis XP."
+    "modeTipWordEmoji": "Tape yon mo epi ba li yon emoji pou w touche plis XP.",
+    "voiceAuto": "Oto",
+    "voiceAutoDescription": "Pi bon vwa nou ka jwenn pou ou",
+    "deviceVoicesHeader": "Sou aparèy sa a",
+    "deviceVoicesNote": "Pou mo ak lekti awotvwa. Bouton Koute a kenbe yon vwa Pangea.",
+    "serverVoicesHeader": "Vwa Pangea",
+    "voiceSample": "Bonjou! Men ki jan mwen sonnen.",
+    "playVoiceSample": "Jwe yon echantiyon",
+    "noDeviceVoices": "Aparèy sa a pa gen vwa {language}."
 }

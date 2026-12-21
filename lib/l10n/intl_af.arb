@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-21 12:17:28.989066",
+    "@@last_modified": "2026-12-21 14:04:00.296438",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Jou betaalde plan het nog nie begin nie, so jy sal nie gehef word nie. Jou gratis proeftydperk duur voort tot {date}.",
     "callMicrophoneAskMessage": "Pangea Chat benodig jou mikrofoon vir oproepe. Tik om toe te laat.",
     "modeTipVoiceMessage": "Probeer 'n stemboodskap stuur: gesproke woorde verdien ekstra XP.",
-    "modeTipWordEmoji": "Tik op 'n woord en gee dit 'n emoji om ekstra XP te verdien."
+    "modeTipWordEmoji": "Tik op 'n woord en gee dit 'n emoji om ekstra XP te verdien.",
+    "voiceAuto": "Outo",
+    "voiceAutoDescription": "Die beste stem wat ons vir jou kan kry",
+    "deviceVoicesHeader": "Op hierdie toestel",
+    "deviceVoicesNote": "Vir woorde en voorlees. Die Luister-knoppie behou 'n Pangea-stem.",
+    "serverVoicesHeader": "Pangea-stemme",
+    "voiceSample": "Hallo! Dit is hoe ek klink.",
+    "playVoiceSample": "Speel 'n voorbeeld",
+    "noDeviceVoices": "Hierdie toestel het geen {language}-stemme nie."
 }

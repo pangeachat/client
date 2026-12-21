@@ -2043,7 +2043,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-21 12:17:30.250193",
+    "@@last_modified": "2026-12-21 14:04:03.378974",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10892,5 +10892,13 @@
     "cancelDescriptionPlanNotStarted": "Hindi pa nagsisimula ang iyong bayad na plano, kaya hindi ka sisingilin. Magpapatuloy ang iyong libreng trial hanggang {date}.",
     "callMicrophoneAskMessage": "Kailangan ng Pangea Chat ang iyong mikropono para sa mga tawag. I-tap para payagan ito.",
     "modeTipVoiceMessage": "Subukang magpadala ng voice message: ang mga salitang sinasalita ay nakakakuha ng dagdag na XP.",
-    "modeTipWordEmoji": "I-tap ang isang salita at lagyan ito ng emoji para makakuha ng dagdag na XP."
+    "modeTipWordEmoji": "I-tap ang isang salita at lagyan ito ng emoji para makakuha ng dagdag na XP.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Ang pinakamahusay na boses na mahahanap namin para sa iyo",
+    "deviceVoicesHeader": "Sa device na ito",
+    "deviceVoicesNote": "Para sa mga salita at read-aloud. Ang pindutan ng Listen ay nagpapanatili ng boses ng Pangea.",
+    "serverVoicesHeader": "Mga boses ng Pangea",
+    "voiceSample": "Kumusta! Ganito ang tunog ko.",
+    "playVoiceSample": "Mag-play ng sample",
+    "noDeviceVoices": "Walang boses na {language} ang device na ito."
 }

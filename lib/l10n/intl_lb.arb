@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-21 12:17:32.955797",
+    "@@last_modified": "2026-12-21 14:04:08.903122",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Äre bezuelte Plang huet nach net ugefaangen, dofir gitt Dir net verrechent. Är gratis Testperiod leeft weider bis den {date}.",
     "callMicrophoneAskMessage": "Pangea Chat brauch Äre Mikrofon fir Uriff. Tippt fir et z'erlaben.",
     "modeTipVoiceMessage": "Probéier eng Stëmmmeldung ze schécken: geschwate Wierder verdéngen extra XP.",
-    "modeTipWordEmoji": "Tipp op e Wuert a gëff him en Emoji fir extra XP ze verdéngen."
+    "modeTipWordEmoji": "Tipp op e Wuert a gëff him en Emoji fir extra XP ze verdéngen.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Déi bescht Stëmm déi mir fir Iech fanne kënnen",
+    "deviceVoicesHeader": "Op dësem Apparat",
+    "deviceVoicesNote": "Fir Wierder a Virliesen. De Lauschteren-Knäppchen behält eng Pangea Stëmm.",
+    "serverVoicesHeader": "Pangea Stëmmen",
+    "voiceSample": "Hallo! Esou kléngen ech.",
+    "playVoiceSample": "Lauschtert e Beispill",
+    "noDeviceVoices": "Dësen Apparat huet keng {language} Stëmmen."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-21 12:17:32.712048",
+    "@@last_modified": "2026-12-21 14:04:06.212567",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Ақылы жоспарыңыз әлі басталған жоқ, сондықтан сізден ақы алынбайды. Тегін сынақ мерзіміңіз {date} дейін жалғасады.",
     "callMicrophoneAskMessage": "Pangea Chat қоңыраулар үшін микрофоныңызды қажет етеді. Рұқсат беру үшін түртіңіз.",
     "modeTipVoiceMessage": "Дауыстық хабарлама жіберіп көріңіз: айтылған сөздер қосымша XP береді.",
-    "modeTipWordEmoji": "Сөзді түртіп, қосымша XP алу үшін оған эмодзи беріңіз."
+    "modeTipWordEmoji": "Сөзді түртіп, қосымша XP алу үшін оған эмодзи беріңіз.",
+    "voiceAuto": "Авто",
+    "voiceAutoDescription": "Сіз үшін таба алатын ең жақсы дауыс",
+    "deviceVoicesHeader": "Осы құрылғыда",
+    "deviceVoicesNote": "Сөздер мен дауыстап оқу үшін. Тыңдау түймесі Pangea дауысын сақтайды.",
+    "serverVoicesHeader": "Pangea дауыстары",
+    "voiceSample": "Сәлем! Мен осылай сөйлеймін.",
+    "playVoiceSample": "Үлгіні ойнату",
+    "noDeviceVoices": "Бұл құрылғыда {language} дауыстары жоқ."
 }

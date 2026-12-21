@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-21 12:17:36.788333",
+    "@@last_modified": "2026-12-21 14:04:16.664901",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Ètò rẹ tí o sanwó kò tíì bẹ̀rẹ̀, nítorí náà a kò ní gbà ọ́ lówó. Ìdánwò ọ̀fẹ́ rẹ yóò tẹ̀síwájú títí di {date}.",
     "callMicrophoneAskMessage": "Pangea Chat nilo gbohungbohun rẹ fun awọn ipe. Fọwọkan lati gba laaye.",
     "modeTipVoiceMessage": "Gbiyanju lati fi ifiranṣẹ ohun ranṣẹ: awọn ọrọ ti a sọ yoo fun ọ ni afikun XP.",
-    "modeTipWordEmoji": "Tẹ ọrọ kan ki o si fun ni emoji lati jere afikun XP."
+    "modeTipWordEmoji": "Tẹ ọrọ kan ki o si fun ni emoji lati jere afikun XP.",
+    "voiceAuto": "Laifọwọyi",
+    "voiceAutoDescription": "Ohùn tó dára jù lọ tá a lè rí fún ọ",
+    "deviceVoicesHeader": "Lórí ẹ̀rọ yìí",
+    "deviceVoicesNote": "Fún àwọn ọ̀rọ̀ àti kíkà jáde. Bùtọ́ọ̀nù Gbọ́ máa ń lo ohùn Pangea.",
+    "serverVoicesHeader": "Àwọn ohùn Pangea",
+    "voiceSample": "Pẹ̀lẹ́ o! Bí mo ṣe máa ń dún nìyí.",
+    "playVoiceSample": "Ṣí àpẹẹrẹ kan",
+    "noDeviceVoices": "Ẹ̀rọ yìí kò ní ohùn {language} kankan."
 }

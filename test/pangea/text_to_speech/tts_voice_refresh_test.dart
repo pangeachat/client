@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/routes/chat/events/text_to_speech/tts_controller.dart';
+import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_pangea_controller.dart';
 
 // Regression test for #8282: the known-good-voice gate must re-query the
 // engine on every check, so a voice downloaded mid-session (after the dialog
@@ -15,6 +17,8 @@ void main() {
   late List<Map<String, String>> deviceVoices;
 
   setUp(() {
+    // A learner with no voice picked (#10025).
+    MatrixState.pangeaController = FakePangeaController();
     deviceVoices = [
       {'name': 'Anna', 'locale': 'de-DE', 'quality': 'default'},
     ];

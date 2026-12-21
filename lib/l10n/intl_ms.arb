@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-21 12:17:33.589189",
+    "@@last_modified": "2026-12-21 14:04:09.527241",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Pelan berbayar anda belum bermula, jadi anda tidak akan dicaj. Percubaan percuma anda diteruskan sehingga {date}.",
     "callMicrophoneAskMessage": "Pangea Chat memerlukan mikrofon anda untuk panggilan. Ketik untuk membenarkannya.",
     "modeTipVoiceMessage": "Cuba hantar mesej suara: perkataan yang dituturkan mendapat XP tambahan.",
-    "modeTipWordEmoji": "Ketik perkataan dan berikan emoji untuk mendapatkan XP tambahan."
+    "modeTipWordEmoji": "Ketik perkataan dan berikan emoji untuk mendapatkan XP tambahan.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Suara terbaik yang kami boleh cari untuk anda",
+    "deviceVoicesHeader": "Pada peranti ini",
+    "deviceVoicesNote": "Untuk perkataan dan baca-kuat. Butang Dengar mengekalkan suara Pangea.",
+    "serverVoicesHeader": "Suara Pangea",
+    "voiceSample": "Helo! Beginilah bunyi saya.",
+    "playVoiceSample": "Mainkan sampel",
+    "noDeviceVoices": "Peranti ini tiada suara {language}."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:17:35.406539",
+    "@@last_modified": "2026-12-21 14:04:13.307604",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10981,5 +10981,13 @@
     "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije počeo, tako da vam neće biti naplaćeno. Vaš besplatni probni period traje do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat-u je potreban vaš mikrofon za pozive. Dodirnite da biste dozvolili.",
     "modeTipVoiceMessage": "Pokušajte da pošaljete glasovnu poruku: izgovorene reči donose dodatni XP.",
-    "modeTipWordEmoji": "Dodirnite reč i dajte joj emotikon da biste zaradili dodatni XP."
+    "modeTipWordEmoji": "Dodirnite reč i dajte joj emotikon da biste zaradili dodatni XP.",
+    "voiceAuto": "Automatski",
+    "voiceAutoDescription": "Najbolji glas koji možemo da pronađemo za vas",
+    "deviceVoicesHeader": "Na ovom uređaju",
+    "deviceVoicesNote": "Za reči i čitanje naglas. Dugme „Slušaj“ zadržava Pangea glas.",
+    "serverVoicesHeader": "Pangea glasovi",
+    "voiceSample": "Zdravo! Ovako zvučim.",
+    "playVoiceSample": "Reprodukuj uzorak",
+    "noDeviceVoices": "Ovaj uređaj nema {language} glasove."
 }

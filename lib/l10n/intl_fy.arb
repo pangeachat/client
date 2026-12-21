@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-21 12:17:30.387246",
+    "@@last_modified": "2026-12-21 14:04:03.545392",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Jo betelle abonnemint is noch net begûn, dus jo wurde net yn rekken brocht. Jo fergese proefperioade rint troch oant {date}.",
     "callMicrophoneAskMessage": "Pangea Chat hat dyn mikrofoan nedich foar petearen. Tik om it ta te stean.",
     "modeTipVoiceMessage": "Besykje in stimberjocht te stjoeren: sprutsen wurden fertsjinje ekstra XP.",
-    "modeTipWordEmoji": "Tik op in wurd en jou it in emoji om ekstra XP te fertsjinjen."
+    "modeTipWordEmoji": "Tik op in wurd en jou it in emoji om ekstra XP te fertsjinjen.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "De bêste stim dy't wy foar dy fine kinne",
+    "deviceVoicesHeader": "Op dit apparaat",
+    "deviceVoicesNote": "Foar wurden en foarlêze. De harkknop behâldt in Pangea-stim.",
+    "serverVoicesHeader": "Pangea-stimmen",
+    "voiceSample": "Hallo! Sa klink ik.",
+    "playVoiceSample": "Spielje in foarbyld",
+    "noDeviceVoices": "Dit apparaat hat gjin {language}-stimmen."
 }

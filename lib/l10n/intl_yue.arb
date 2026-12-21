@@ -1226,7 +1226,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-21 12:17:36.803311",
+    "@@last_modified": "2026-12-21 14:04:16.106120",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10989,5 +10989,13 @@
     "cancelDescriptionPlanNotStarted": "你嘅付費計劃仲未開始，所以唔會收你錢。你嘅免費試用會繼續用到{date}。",
     "callMicrophoneAskMessage": "Pangea Chat需要使用咪高風通話。點擊以允許。",
     "modeTipVoiceMessage": "試吓傳送語音訊息：講嘢可以賺取額外經驗值。",
-    "modeTipWordEmoji": "點擊一個詞語並畀佢一個表情符號，賺取額外經驗值。"
+    "modeTipWordEmoji": "點擊一個詞語並畀佢一個表情符號，賺取額外經驗值。",
+    "voiceAuto": "自動",
+    "voiceAutoDescription": "為你搵到嘅最佳語音",
+    "deviceVoicesHeader": "喺呢部裝置度",
+    "deviceVoicesNote": "適用於單字同朗讀。聆聽按鈕會保留 Pangea 語音。",
+    "serverVoicesHeader": "Pangea 語音",
+    "voiceSample": "哈囉！我把聲係咁嘅。",
+    "playVoiceSample": "播放範例",
+    "noDeviceVoices": "呢部裝置冇 {language} 語音。"
 }

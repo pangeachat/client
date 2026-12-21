@@ -74,10 +74,16 @@ class TtsRouting {
   /// only settles a tie in quality (#10025). So the region never costs the
   /// learner a better voice, and whether a known-good voice exists, which
   /// gates read-aloud and backend routing, does not depend on it.
+  ///
+  /// [pickedVoice] names the device voice the learner picked on the Audio page
+  /// (#10025). When the device still has it for this language it is chosen
+  /// and counts as known-good, whatever its quality: the learner's choice
+  /// wins over the quality bar.
   static TtsVoiceSelection selectVoice(
     List<Map<String, String>> voices,
     String langCode, {
     required bool isWeb,
+    String? pickedVoice,
   }) {
     final target = langCode.toLowerCase();
     final short = target.split('-').first;
@@ -100,6 +106,17 @@ class TtsRouting {
       'name': v['name'] ?? '',
       'locale': v['locale'] ?? '',
     };
+
+    final picked = pickedVoice == null
+        ? null
+        : candidates.firstWhereOrNull((v) => v['name'] == pickedVoice);
+    if (picked != null) {
+      return TtsVoiceSelection(
+        voice: key(picked),
+        isKnownGood: true,
+        hasVoice: true,
+      );
+    }
 
     if (isWeb) {
       final good = candidates

@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-21 12:17:30.789573",
+    "@@last_modified": "2026-12-21 14:04:04.208579",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Shirinka mai biya bai fara ba tukuna, don haka ba za a caje ka ba. Gwajin ka na kyauta zai ci gaba har zuwa {date}.",
     "callMicrophoneAskMessage": "Pangea Chat na buƙatar makirfon ɗinka don kira. Danna don ba da izini.",
     "modeTipVoiceMessage": "Gwada aika saƙon murya: kalmomin da aka faɗa suna samun ƙarin XP.",
-    "modeTipWordEmoji": "Danna kalma kuma ba ta emoji don samun ƙarin XP."
+    "modeTipWordEmoji": "Danna kalma kuma ba ta emoji don samun ƙarin XP.",
+    "voiceAuto": "Kai tsaye",
+    "voiceAutoDescription": "Muryar da ta fi dacewa da za mu iya samo maka",
+    "deviceVoicesHeader": "A kan wannan na'urar",
+    "deviceVoicesNote": "Don kalmomi da karantawa da babbar murya. Maɓallin Saurara yana riƙe da muryar Pangea.",
+    "serverVoicesHeader": "Muryoyin Pangea",
+    "voiceSample": "Sannu! Haka nake sauti.",
+    "playVoiceSample": "Kunna samfuri",
+    "noDeviceVoices": "Wannan na'urar ba ta da muryoyin {language}."
 }

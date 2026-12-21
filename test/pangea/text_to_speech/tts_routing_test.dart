@@ -488,4 +488,50 @@ void main() {
       },
     );
   });
+
+  // #10025: the learner's pick wins over the quality bar and the region.
+  group('selectVoice — a picked device voice', () {
+    for (final isWeb in [false, true]) {
+      test(
+        'a poor picked voice is chosen and counts as good (web: $isWeb)',
+        () {
+          final s = TtsRouting.selectVoice(
+            [
+              _voice('Google español', 'es-ES', quality: 'very high'),
+              _voice('Paulina', 'es-MX', quality: 'very low'),
+            ],
+            'es-ES',
+            isWeb: isWeb,
+            pickedVoice: 'Paulina',
+          );
+          expect(s.voice?['name'], 'Paulina');
+          expect(s.isKnownGood, isTrue);
+        },
+      );
+    }
+
+    test('a picked voice the device no longer has falls back to Auto', () {
+      final s = TtsRouting.selectVoice(
+        [_voice('Monica', 'es-ES', quality: 'normal')],
+        'es-ES',
+        isWeb: false,
+        pickedVoice: 'Paulina',
+      );
+      expect(s.voice?['name'], 'Monica');
+      expect(s.isKnownGood, isFalse);
+    });
+
+    test('a voice of another language is never picked', () {
+      final s = TtsRouting.selectVoice(
+        [
+          _voice('Amelie', 'fr-FR', quality: 'normal'),
+          _voice('Monica', 'es-ES', quality: 'normal'),
+        ],
+        'es-ES',
+        isWeb: false,
+        pickedVoice: 'Amelie',
+      );
+      expect(s.voice?['name'], 'Monica');
+    });
+  });
 }

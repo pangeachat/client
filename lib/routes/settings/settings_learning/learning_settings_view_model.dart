@@ -11,6 +11,7 @@ import 'package:fluffychat/features/languages/locale_provider.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/tts_controller.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_voice_picks.dart';
 import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
 import 'package:fluffychat/routes/settings/settings_learning/gender_enum.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
@@ -94,6 +95,53 @@ class LearningSettingsViewModel extends ChangeNotifier {
       notifyListeners();
     }
     return hasVoice;
+  }
+
+  /// The server voice the learner picked for the selected target language,
+  /// or null.
+  String? get pickedServerVoice {
+    final langCode = selectedTargetLanguage?.langCode;
+    return langCode == null
+        ? null
+        : _updatedProfile.toolSettings.serverVoices[langCode];
+  }
+
+  /// The device voice the learner picked on this device for the selected
+  /// target language, or null.
+  String? get pickedDeviceVoice {
+    final langCode = selectedTargetLanguage?.langCode;
+    return langCode == null ? null : TtsVoicePicks.deviceVoices[langCode];
+  }
+
+  /// Saves the learner's voice for the selected target language (#10025): a
+  /// device voice on this device, a server voice in the profile, or neither
+  /// for Auto. A device pick leaves the profile's server pick for the
+  /// learner's other devices; a server pick or Auto clears this device's pick.
+  Future<void> pickVoice({String? deviceVoice, String? serverVoice}) async {
+    final langCode = selectedTargetLanguage?.langCode;
+    if (langCode == null) return;
+    await TtsVoicePicks.setDeviceVoice(langCode, deviceVoice);
+    if (deviceVoice == null) {
+      final serverVoices = Map<String, String>.from(
+        _updatedProfile.toolSettings.serverVoices,
+      );
+      if (serverVoice == null) {
+        serverVoices.remove(langCode);
+      } else {
+        serverVoices[langCode] = serverVoice;
+      }
+      _updateProfile(
+        _updatedProfile.copyWith(
+          toolSettings: _updatedProfile.toolSettings.copyWith(
+            serverVoices: serverVoices,
+          ),
+        ),
+      );
+    }
+    if (_disposed) return;
+    notifyListeners();
+    // A picked voice passes the read-aloud gate, and Auto may not.
+    await refreshKnownGoodVoice();
   }
 
   bool get haveSettingsChanged {

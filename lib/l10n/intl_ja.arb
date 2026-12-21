@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-21 12:17:31.643065",
+    "@@last_modified": "2026-12-21 14:04:06.352601",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10801,5 +10801,13 @@
     "cancelDescriptionPlanNotStarted": "有料プランはまだ開始されていないため、料金は請求されません。無料トライアルは{date}まで継続されます。",
     "callMicrophoneAskMessage": "通話にはマイクが必要です。タップして許可してください。",
     "modeTipVoiceMessage": "音声メッセージを送ってみましょう。話した言葉で追加XPを獲得できます。",
-    "modeTipWordEmoji": "単語をタップして絵文字を付けると、追加XPを獲得できます。"
+    "modeTipWordEmoji": "単語をタップして絵文字を付けると、追加XPを獲得できます。",
+    "voiceAuto": "自動",
+    "voiceAutoDescription": "あなたに最適な音声を見つけます",
+    "deviceVoicesHeader": "このデバイス",
+    "deviceVoicesNote": "単語と読み上げ用。聞くボタンはPangeaの音声を維持します。",
+    "serverVoicesHeader": "Pangeaの音声",
+    "voiceSample": "こんにちは！私の声はこんな感じです。",
+    "playVoiceSample": "サンプルを再生",
+    "noDeviceVoices": "このデバイスには{language}の音声がありません。"
 }

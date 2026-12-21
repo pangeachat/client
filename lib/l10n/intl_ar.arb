@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-21 12:17:28.885577",
+    "@@last_modified": "2026-12-21 14:04:00.739642",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10341,5 +10341,13 @@
     "cancelDescriptionPlanNotStarted": "خطتك المدفوعة لم تبدأ بعد، لذلك لن يتم تحصيل أي رسوم منك. ستستمر تجربتك المجانية حتى {date}.",
     "callMicrophoneAskMessage": "يحتاج Pangea Chat إلى الميكروفون الخاص بك للمكالمات. انقر للسماح بذلك.",
     "modeTipVoiceMessage": "جرّب إرسال رسالة صوتية: الكلمات المنطوقة تكسبك نقاط خبرة إضافية.",
-    "modeTipWordEmoji": "اضغط على كلمة وأعطها رمزًا تعبيريًا لكسب نقاط خبرة إضافية."
+    "modeTipWordEmoji": "اضغط على كلمة وأعطها رمزًا تعبيريًا لكسب نقاط خبرة إضافية.",
+    "voiceAuto": "تلقائي",
+    "voiceAutoDescription": "أفضل صوت يمكننا العثور عليه لك",
+    "deviceVoicesHeader": "على هذا الجهاز",
+    "deviceVoicesNote": "للكلمات والقراءة بصوت عالٍ. زر الاستماع يحتفظ بصوت Pangea.",
+    "serverVoicesHeader": "أصوات Pangea",
+    "voiceSample": "مرحباً! هكذا أبدو.",
+    "playVoiceSample": "تشغيل عينة",
+    "noDeviceVoices": "لا يحتوي هذا الجهاز على أصوات {language}."
 }

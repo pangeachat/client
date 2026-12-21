@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:17:37.060694",
+    "@@last_modified": "2026-12-21 14:04:16.366776",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10144,5 +10144,13 @@
     "cancelDescriptionPlanNotStarted": "您的付費方案尚未開始，因此不會向您收費。您的免費試用將持續到 {date}。",
     "callMicrophoneAskMessage": "Pangea Chat 需要使用您的麥克風進行通話。點擊以允許。",
     "modeTipVoiceMessage": "試著發送語音訊息：說出的話語可賺取額外經驗值。",
-    "modeTipWordEmoji": "點擊單字並給它一個表情符號，即可賺取額外經驗值。"
+    "modeTipWordEmoji": "點擊單字並給它一個表情符號，即可賺取額外經驗值。",
+    "voiceAuto": "自動",
+    "voiceAutoDescription": "我們能為您找到的最佳語音",
+    "deviceVoicesHeader": "在此裝置上",
+    "deviceVoicesNote": "用於單字和朗讀。聆聽按鈕會保留 Pangea 語音。",
+    "serverVoicesHeader": "Pangea 語音",
+    "voiceSample": "哈囉！我的聲音就是這樣。",
+    "playVoiceSample": "播放範例",
+    "noDeviceVoices": "此裝置沒有 {language} 語音。"
 }

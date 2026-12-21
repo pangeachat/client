@@ -7168,5 +7168,42 @@
     "modeTipWordEmoji": "Tap a word and give it an emoji to earn extra XP.",
     "@modeTipWordEmoji": {
         "description": "Small closable tip above the message box in an activity, pointing a subscriber to the emoji choice on a word's card"
+    },
+    "voiceAuto": "Auto",
+    "@voiceAuto": {
+        "description": "Voice picker: let the app choose the voice"
+    },
+    "voiceAutoDescription": "The best voice we can find for you",
+    "@voiceAutoDescription": {
+        "description": "Voice picker: what Auto does"
+    },
+    "deviceVoicesHeader": "On this device",
+    "@deviceVoicesHeader": {
+        "description": "Voice picker: heading over the device's own voices"
+    },
+    "deviceVoicesNote": "For words and read-aloud. The Listen button keeps a Pangea voice.",
+    "@deviceVoicesNote": {
+        "description": "Voice picker: where a device voice is used"
+    },
+    "serverVoicesHeader": "Pangea voices",
+    "@serverVoicesHeader": {
+        "description": "Voice picker: heading over the server voices, Pro only"
+    },
+    "voiceSample": "Hello! This is how I sound.",
+    "@voiceSample": {
+        "description": "Spoken as a voice sample, in the learner's target language"
+    },
+    "playVoiceSample": "Play a sample",
+    "@playVoiceSample": {
+        "description": "Voice picker: button that plays a voice sample"
+    },
+    "noDeviceVoices": "This device has no {language} voices.",
+    "@noDeviceVoices": {
+        "description": "Voice picker: the device has no voice for the target language",
+        "placeholders": {
+            "language": {
+                "type": "String"
+            }
+        }
     }
 }

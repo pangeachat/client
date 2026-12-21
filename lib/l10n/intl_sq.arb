@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-21 12:17:35.370468",
+    "@@last_modified": "2026-12-21 14:04:13.689085",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Plani juaj me pagesë nuk ka filluar ende, kështu që nuk do të tarifoheni. Prova juaj falas vazhdon deri më {date}.",
     "callMicrophoneAskMessage": "Pangea Chat ka nevojë për mikrofonin tuaj për thirrje. Trokisni për ta lejuar.",
     "modeTipVoiceMessage": "Provo të dërgosh një mesazh zanor: fjalët e folura fitojnë XP shtesë.",
-    "modeTipWordEmoji": "Prek një fjalë dhe jepi një emoji për të fituar XP shtesë."
+    "modeTipWordEmoji": "Prek një fjalë dhe jepi një emoji për të fituar XP shtesë.",
+    "voiceAuto": "Automatike",
+    "voiceAutoDescription": "Zëri më i mirë që mund të gjejmë për ju",
+    "deviceVoicesHeader": "Në këtë pajisje",
+    "deviceVoicesNote": "Për fjalët dhe leximin me zë të lartë. Butoni Dëgjo mban një zë Pangea.",
+    "serverVoicesHeader": "Zërat Pangea",
+    "voiceSample": "Përshëndetje! Kështu tingëlloj unë.",
+    "playVoiceSample": "Luaj një mostër",
+    "noDeviceVoices": "Kjo pajisje nuk ka zëra {language}."
 }

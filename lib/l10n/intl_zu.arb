@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-21 12:17:36.978644",
+    "@@last_modified": "2026-12-21 14:04:17.122713",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Uhlelo lwakho olukhokhelwayo alukaqali okwamanje, ngakho-ke ngeke ukhokhiswe. Isivivinyo sakho samahhala siyaqhubeka kuze kube u-{date}.",
     "callMicrophoneAskMessage": "I-Pangea Chat idinga imakrofoni yakho ukuze ushaye izingcingo. Thepha ukuze uyivumele.",
     "modeTipVoiceMessage": "Zama ukuthumela umlayezo wezwi: amagama akhulunywayo athola i-XP eyengeziwe.",
-    "modeTipWordEmoji": "Thepha igama bese ulinika i-emoji ukuze uthole i-XP eyengeziwe."
+    "modeTipWordEmoji": "Thepha igama bese ulinika i-emoji ukuze uthole i-XP eyengeziwe.",
+    "voiceAuto": "Okuzenzakalelayo",
+    "voiceAutoDescription": "Izwi elingcono kakhulu esingakuthola",
+    "deviceVoicesHeader": "Kule divayisi",
+    "deviceVoicesNote": "Ukuze uthole amagama nokufunda ngokuzwakalayo. Inkinobho ethi Lalela igcina izwi le-Pangea.",
+    "serverVoicesHeader": "Amazwi e-Pangea",
+    "voiceSample": "Sawubona! Nansi indlela engizwakala ngayo.",
+    "playVoiceSample": "Dlala isampula",
+    "noDeviceVoices": "Le divayisi ayinawo amazwi esi-{language}."
 }

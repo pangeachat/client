@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-21 12:17:30.286290",
+    "@@last_modified": "2026-12-21 14:04:02.775294",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10075,5 +10075,13 @@
     "cancelDescriptionPlanNotStarted": "Maksullinen tilauksesi ei ole vielä alkanut, joten sinua ei veloiteta. Ilmainen kokeilujaksosi jatkuu {date} asti.",
     "callMicrophoneAskMessage": "Pangea Chat tarvitsee mikrofonisi puheluita varten. Napauta salliaksesi sen.",
     "modeTipVoiceMessage": "Kokeile ääniviestiä: puhutut sanat tuottavat lisä-XP:tä.",
-    "modeTipWordEmoji": "Napauta sanaa ja anna sille emoji ansaitaksesi lisä-XP:tä."
+    "modeTipWordEmoji": "Napauta sanaa ja anna sille emoji ansaitaksesi lisä-XP:tä.",
+    "voiceAuto": "Automaattinen",
+    "voiceAutoDescription": "Paras ääni, jonka löydämme sinulle",
+    "deviceVoicesHeader": "Tällä laitteella",
+    "deviceVoicesNote": "Sanoille ja ääneen lukemiseen. Kuuntele-painike käyttää Pangea-ääntä.",
+    "serverVoicesHeader": "Pangea-äänet",
+    "voiceSample": "Hei! Kuulostan tältä.",
+    "playVoiceSample": "Kuuntele näyte",
+    "noDeviceVoices": "Tällä laitteella ei ole {language}-ääniä."
 }

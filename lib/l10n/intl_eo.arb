@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:17:29.547598",
+    "@@last_modified": "2026-12-21 14:04:01.999238",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10977,5 +10977,13 @@
     "cancelDescriptionPlanNotStarted": "Via pagita plano ankoraŭ ne komenciĝis, do vi ne estos ŝargita. Via senpaga provo daŭras ĝis {date}.",
     "callMicrophoneAskMessage": "Pangea Chat bezonas vian mikrofonon por vokoj. Frapu por permesi ĝin.",
     "modeTipVoiceMessage": "Provu sendi voĉmesaĝon: parolitaj vortoj gajnas ekstran XP.",
-    "modeTipWordEmoji": "Frapu vorton kaj donu al ĝi emojion por gajni ekstran XP."
+    "modeTipWordEmoji": "Frapu vorton kaj donu al ĝi emojion por gajni ekstran XP.",
+    "voiceAuto": "Aŭtomata",
+    "voiceAutoDescription": "La plej bona voĉo, kiun ni povas trovi por vi",
+    "deviceVoicesHeader": "En ĉi tiu aparato",
+    "deviceVoicesNote": "Por vortoj kaj laŭtlegado. La butono Aŭskulti konservas Pangea-voĉon.",
+    "serverVoicesHeader": "Pangea-voĉoj",
+    "voiceSample": "Saluton! Tiel mi sonas.",
+    "playVoiceSample": "Ludi specimenon",
+    "noDeviceVoices": "Ĉi tiu aparato ne havas {language} voĉojn."
 }

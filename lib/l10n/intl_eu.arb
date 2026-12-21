@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-21 12:17:29.949036",
+    "@@last_modified": "2026-12-21 14:04:02.841246",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10038,5 +10038,13 @@
     "cancelDescriptionPlanNotStarted": "Ordainpeko plana oraindik ez da hasi, beraz, ez zaizu kobratuko. Doako probak {date} arte jarraituko du.",
     "callMicrophoneAskMessage": "Pangea Chat-ek zure mikrofonoa behar du deietarako. Sakatu baimena emateko.",
     "modeTipVoiceMessage": "Saiatu ahots-mezu bat bidaltzen: ahozko hitzek XP gehigarria irabazten dute.",
-    "modeTipWordEmoji": "Sakatu hitz bat eta eman emoji bat XP gehigarria irabazteko."
+    "modeTipWordEmoji": "Sakatu hitz bat eta eman emoji bat XP gehigarria irabazteko.",
+    "voiceAuto": "Automatikoa",
+    "voiceAutoDescription": "Aurki dezakegun ahotsik onena zuretzat",
+    "deviceVoicesHeader": "Gailu honetan",
+    "deviceVoicesNote": "Hitzetarako eta ozen irakurtzeko. Entzun botoiak Pangea ahots bat mantentzen du.",
+    "serverVoicesHeader": "Pangea ahotsak",
+    "voiceSample": "Kaixo! Horrela entzuten naiz.",
+    "playVoiceSample": "Erreproduzitu lagin bat",
+    "noDeviceVoices": "Gailu honek ez du {language} ahotsik."
 }

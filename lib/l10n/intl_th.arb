@@ -3052,7 +3052,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-21 12:17:36.110908",
+    "@@last_modified": "2026-12-21 14:04:14.868268",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10664,5 +10664,13 @@
     "cancelDescriptionPlanNotStarted": "แผนบริการแบบชำระเงินของคุณยังไม่เริ่ม ดังนั้นคุณจะไม่ถูกเรียกเก็บเงิน ช่วงทดลองใช้ฟรีของคุณจะดำเนินต่อไปจนถึงวันที่ {date}",
     "callMicrophoneAskMessage": "Pangea Chat ต้องการใช้ไมโครโฟนของคุณสำหรับการโทร แตะเพื่ออนุญาต",
     "modeTipVoiceMessage": "ลองส่งข้อความเสียงดูสิ: คำพูดที่เปล่งออกมาจะได้รับ XP เพิ่มเติม",
-    "modeTipWordEmoji": "แตะคำแล้วใส่อีโมจิเพื่อรับ XP เพิ่มเติม"
+    "modeTipWordEmoji": "แตะคำแล้วใส่อีโมจิเพื่อรับ XP เพิ่มเติม",
+    "voiceAuto": "อัตโนมัติ",
+    "voiceAutoDescription": "เสียงที่ดีที่สุดที่เราหาให้คุณได้",
+    "deviceVoicesHeader": "บนอุปกรณ์นี้",
+    "deviceVoicesNote": "สำหรับคำและอ่านออกเสียง ปุ่มฟังจะใช้เสียงของ Pangea",
+    "serverVoicesHeader": "เสียงของ Pangea",
+    "voiceSample": "สวัสดี! นี่คือเสียงของฉัน",
+    "playVoiceSample": "เล่นตัวอย่างเสียง",
+    "noDeviceVoices": "อุปกรณ์นี้ไม่มีเสียงภาษา{language}"
 }

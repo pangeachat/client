@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-21 12:17:38.111810",
+    "@@last_modified": "2026-12-21 14:04:12.992095",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "E leʻi amataina lau fuafuaga totogi, o lea e te le totogia ai. O loʻo faʻaauau pea lau faʻataʻitaʻiga fua seia oʻo i le {date}.",
     "callMicrophoneAskMessage": "E mana'omia e le Pangea Chat lau masini faaleotele leo mo telefoni. Pa'i e fa'ataga.",
     "modeTipVoiceMessage": "Taumafai e lafo se feʻau leo: o upu tautala e maua ai le XP faʻaopoopo.",
-    "modeTipWordEmoji": "Paʻi i se upu ma tuʻu i ai se emoji e maua ai le XP faʻaopoopo."
+    "modeTipWordEmoji": "Paʻi i se upu ma tuʻu i ai se emoji e maua ai le XP faʻaopoopo.",
+    "voiceAuto": "Otometi",
+    "voiceAutoDescription": "O le leo sili ona lelei e mafai ona matou mauaina mo oe",
+    "deviceVoicesHeader": "I luga o lenei masini",
+    "deviceVoicesNote": "Mo upu ma faitau leotele. O le faamau Faʻalogo e taofia ai se leo Pangea.",
+    "serverVoicesHeader": "Leo Pangea",
+    "voiceSample": "Talofa! O le auala lea ou te leo ai.",
+    "playVoiceSample": "Taʻalo se faʻataʻitaʻiga",
+    "noDeviceVoices": "E leai ni leo {language} o lenei masini."
 }

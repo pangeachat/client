@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:17:30.141386",
+    "@@last_modified": "2026-12-21 14:04:02.705721",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10126,5 +10126,13 @@
     "cancelDescriptionPlanNotStarted": "طرح پولی شما هنوز شروع نشده است، بنابراین هزینه‌ای از شما کسر نخواهد شد. دوره آزمایشی رایگان شما تا {date} ادامه دارد.",
     "callMicrophoneAskMessage": "Pangea Chat برای تماس‌ها به میکروفون شما نیاز دارد. برای اجازه دادن ضربه بزنید.",
     "modeTipVoiceMessage": "ارسال پیام صوتی را امتحان کنید: کلمات گفتاری XP بیشتری کسب می‌کنند.",
-    "modeTipWordEmoji": "روی یک کلمه ضربه بزنید و یک ایموجی به آن بدهید تا XP بیشتری کسب کنید."
+    "modeTipWordEmoji": "روی یک کلمه ضربه بزنید و یک ایموجی به آن بدهید تا XP بیشتری کسب کنید.",
+    "voiceAuto": "خودکار",
+    "voiceAutoDescription": "بهترین صدایی که می‌توانیم برای شما پیدا کنیم",
+    "deviceVoicesHeader": "در این دستگاه",
+    "deviceVoicesNote": "برای کلمات و بلندخوانی. دکمه گوش دادن صدای Pangea را حفظ می‌کند.",
+    "serverVoicesHeader": "صداهای Pangea",
+    "voiceSample": "سلام! صدای من این‌گونه است.",
+    "playVoiceSample": "پخش نمونه",
+    "noDeviceVoices": "این دستگاه صدای {language} ندارد."
 }

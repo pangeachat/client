@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-21 12:17:29.658991",
+    "@@last_modified": "2026-12-21 14:04:02.051905",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10025,5 +10025,13 @@
     "cancelDescriptionPlanNotStarted": "Ihr kostenpflichtiger Plan hat noch nicht begonnen, daher wird Ihnen nichts berechnet. Ihre kostenlose Testphase läuft noch bis zum {date}.",
     "callMicrophoneAskMessage": "Pangea Chat benötigt Ihr Mikrofon für Anrufe. Tippen Sie, um dies zuzulassen.",
     "modeTipVoiceMessage": "Versuche, eine Sprachnachricht zu senden: gesprochene Wörter bringen zusätzliche XP.",
-    "modeTipWordEmoji": "Tippe auf ein Wort und gib ihm ein Emoji, um zusätzliche XP zu verdienen."
+    "modeTipWordEmoji": "Tippe auf ein Wort und gib ihm ein Emoji, um zusätzliche XP zu verdienen.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Die beste Stimme, die wir für dich finden können",
+    "deviceVoicesHeader": "Auf diesem Gerät",
+    "deviceVoicesNote": "Für Wörter und Vorlesen. Die Schaltfläche „Anhören“ behält eine Pangea-Stimme bei.",
+    "serverVoicesHeader": "Pangea-Stimmen",
+    "voiceSample": "Hallo! So klinge ich.",
+    "playVoiceSample": "Beispiel abspielen",
+    "noDeviceVoices": "Dieses Gerät hat keine {language}-Stimmen."
 }

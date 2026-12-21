@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-21 12:17:29.564367",
+    "@@last_modified": "2026-12-21 14:04:02.232950",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10526,5 +10526,13 @@
     "cancelDescriptionPlanNotStarted": "Váš placený plán ještě nezačal, takže vám nebudou účtovány žádné poplatky. Vaše bezplatná zkušební verze pokračuje do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat potřebuje pro hovory váš mikrofon. Klepnutím povolíte.",
     "modeTipVoiceMessage": "Zkuste poslat hlasovou zprávu: mluvená slova získávají extra XP.",
-    "modeTipWordEmoji": "Klepněte na slovo a dejte mu emoji, abyste získali extra XP."
+    "modeTipWordEmoji": "Klepněte na slovo a dejte mu emoji, abyste získali extra XP.",
+    "voiceAuto": "Automaticky",
+    "voiceAutoDescription": "Nejlepší hlas, který pro vás najdeme",
+    "deviceVoicesHeader": "Na tomto zařízení",
+    "deviceVoicesNote": "Pro slova a čtení nahlas. Tlačítko Poslechnout zachová hlas Pangea.",
+    "serverVoicesHeader": "Hlasy Pangea",
+    "voiceSample": "Ahoj! Takhle zním.",
+    "playVoiceSample": "Přehrát ukázku",
+    "noDeviceVoices": "Toto zařízení nemá žádné hlasy {language}."
 }

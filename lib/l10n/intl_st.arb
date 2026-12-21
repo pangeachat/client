@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-21 12:17:35.574957",
+    "@@last_modified": "2026-12-21 14:04:13.940492",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Moralo oa hau o lefuoang ha o so qale, kahoo o ke ke oa lefisoa. Teko ea hau ea mahala e tsoela pele ho fihlela ka la {date}.",
     "callMicrophoneAskMessage": "Pangea Chat e hloka maekrofounu a hao bakeng sa mehala. Tlanya ho e lumella.",
     "modeTipVoiceMessage": "Leka ho romela molaetsa wa lentswe: mantswe a buuwang a fumana XP e eketsehileng.",
-    "modeTipWordEmoji": "Tlanya lentswe mme o le fe emoji ho fumana XP e eketsehileng."
+    "modeTipWordEmoji": "Tlanya lentswe mme o le fe emoji ho fumana XP e eketsehileng.",
+    "voiceAuto": "Ka ho iketsahalla",
+    "voiceAutoDescription": "Lentswe le letle leo re ka le fumanang bakeng sa hao",
+    "deviceVoicesHeader": "Sesebedisweng sena",
+    "deviceVoicesNote": "Bakeng sa mantswe le ho bala ka lentswe le phahameng. Konopo ya Mamela e boloka lentswe la Pangea.",
+    "serverVoicesHeader": "Mantswe a Pangea",
+    "voiceSample": "Lumela! Ke utlwahala tjena.",
+    "playVoiceSample": "Bapala mohlala",
+    "noDeviceVoices": "Sesebediswa sena ha se na mantswe a {language}."
 }

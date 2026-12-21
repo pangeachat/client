@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:17:33.926076",
+    "@@last_modified": "2026-12-21 14:04:10.200866",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10038,5 +10038,13 @@
     "cancelDescriptionPlanNotStarted": "Je betaalde abonnement is nog niet gestart, dus er worden geen kosten in rekening gebracht. Je gratis proefperiode loopt door tot {date}.",
     "callMicrophoneAskMessage": "Pangea Chat heeft je microfoon nodig voor gesprekken. Tik om dit toe te staan.",
     "modeTipVoiceMessage": "Probeer een spraakbericht te sturen: gesproken woorden leveren extra XP op.",
-    "modeTipWordEmoji": "Tik op een woord en geef het een emoji om extra XP te verdienen."
+    "modeTipWordEmoji": "Tik op een woord en geef het een emoji om extra XP te verdienen.",
+    "voiceAuto": "Automatisch",
+    "voiceAutoDescription": "De beste stem die we voor je kunnen vinden",
+    "deviceVoicesHeader": "Op dit apparaat",
+    "deviceVoicesNote": "Voor woorden en voorlezen. De Luister-knop behoudt een Pangea-stem.",
+    "serverVoicesHeader": "Pangea-stemmen",
+    "voiceSample": "Hallo! Zo klink ik.",
+    "playVoiceSample": "Speel een voorbeeld af",
+    "noDeviceVoices": "Dit apparaat heeft geen {language} stemmen."
 }
