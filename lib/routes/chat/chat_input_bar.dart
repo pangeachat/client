@@ -88,12 +88,18 @@ class ChatInputBar extends StatelessWidget {
                               .pangeaController
                               .userController
                               .userL2Code,
-                          child: ModeTipBanner(
-                            signals: controller.room.modeTipSignals(
-                              controller.timeline,
+                          // The chat page reports new events through this
+                          // notifier instead of rebuilding, so the tip's
+                          // message counts listen to it directly.
+                          child: ListenableBuilder(
+                            listenable: controller.timelineUpdateNotifier,
+                            builder: (context, _) => ModeTipBanner(
+                              signals: controller.room.modeTipSignals(
+                                controller.timeline,
+                              ),
+                              composer: controller.sendController,
+                              isRecording: recordingViewModel.isRecording,
                             ),
-                            composer: controller.sendController,
-                            isRecording: recordingViewModel.isRecording,
                           ),
                         ),
                         if (bannerKind != DegradationBannerKind.none)
