@@ -45,6 +45,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/dev_login.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/p_vguard.dart';
 import 'package:fluffychat/pangea/common/utils/suspension_gate.dart';
@@ -318,20 +319,8 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
         Logs().w('Could not fill in a call transcript', e, s);
         // The peer halves of this call stay untranscribed. Nothing else
         // reports it: the activity check throws rather than guess, and the
-        // relations read has no reporter. One per call and error type, since
-        // each merged recording that arrives asks again.
-        //
-        // The cause's type only. The call key holds the room id, a credential
-        // for the call (org voice-video-calls doc), and a caught error's text
-        // can carry a request URL that holds it too, so the key is used for
-        // dedupe here and neither it nor the cause reaches the report.
-        if (!ErrorHandler.shouldReport(e)) return;
-        ErrorHandler.logErrorOnce(
-          key: 'call-transcript-fill:$callKey:${e.runtimeType}',
-          e: const CallTranscriptFillFailed(),
-          s: s,
-          data: {'causeType': e.runtimeType.toString()},
-        );
+        // relations read has no reporter.
+        CallTranscriptFillFailed.report(e, s, callKey: callKey);
       }),
     );
   }
@@ -1930,6 +1919,30 @@ class _AccountBundleWithClient {
 /// a fixed type, because the caught error's text can carry the call's room id.
 class CallTranscriptFillFailed implements Exception {
   const CallTranscriptFillFailed();
+
+  /// Reports [cause] once per call and cause type, since each merged recording
+  /// that arrives asks again. Returns whether this call reported.
+  ///
+  /// The cause's type only. [callKey] holds the room id, a credential for the
+  /// call (org voice-video-calls doc), and a caught error's text can carry a
+  /// request URL that holds it too, so the key is used for dedupe here and
+  /// neither it nor the cause reaches the report. The level is still the
+  /// cause's own, from the one severity table: a timeout or a request that
+  /// never reached a server stays a warning.
+  static Future<bool> report(
+    Object cause,
+    StackTrace s, {
+    required String callKey,
+  }) async {
+    if (!ErrorHandler.shouldReport(cause)) return false;
+    return ErrorHandler.logErrorOnce(
+      key: 'call-transcript-fill:$callKey:${cause.runtimeType}',
+      e: const CallTranscriptFillFailed(),
+      s: s,
+      data: {'causeType': cause.runtimeType.toString()},
+      level: PangeaHttpException.severityOf(cause),
+    );
+  }
 
   @override
   String toString() => "Could not fill in a call's peer transcripts";
