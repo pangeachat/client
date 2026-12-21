@@ -5,6 +5,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/authentication/email_address_policy.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/home/login/login_options_view.dart';
 import 'package:fluffychat/routes/home/login/p_login.dart';
 import 'package:fluffychat/routes/home/login/pangea_login_view.dart';
@@ -69,7 +70,10 @@ class LoginController extends State<Login> {
             });
           }
         })
-        .catchError((e) {
+        .catchError((Object e, StackTrace s) {
+          // The homeserver check failed, so sign-in cannot start; the page
+          // shows the error, and nothing else reports it.
+          ErrorHandler.logError(e: e, s: s, data: {});
           final String err = e.toString();
           if (mounted) {
             setState(() {

@@ -13,6 +13,7 @@ import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/connection_status/filtered_network_controller.dart';
 import 'package:fluffychat/features/connection_status/network_verdict.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/routes/home/login_loading_dialog.dart';
 import 'package:fluffychat/routes/home/p_sso_dialog.dart';
@@ -228,7 +229,16 @@ class _PangeaSsoButtonState extends State<PangeaSsoButton> {
       rethrow;
     }
     final token = Uri.parse(result).queryParameters['loginToken'];
-    if (token?.isEmpty ?? false) return null;
+    if (token == null || token.isEmpty) {
+      // The provider sent the learner back with no login token, so the
+      // sign-in ends with nothing on screen. Only the provider id is
+      // reported: the callback URL can carry other query parameters.
+      ErrorHandler.logError(
+        e: StateError('SSO callback carried no login token'),
+        data: {'provider': provider.id, 'tokenPresent': token != null},
+      );
+      return null;
+    }
     return token;
   }
 
