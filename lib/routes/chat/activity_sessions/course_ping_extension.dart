@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_constants.dart';
 
 extension CoursePingRoomExtension on Room {
@@ -23,7 +26,17 @@ extension CoursePingRoomExtension on Room {
         return lastCoursePing;
       }
       return null;
-    } catch (_) {
+    } catch (e, s) {
+      // The badge stays off, but a read that failed is not "no unread ping".
+      // Once per session: every course tile and badge rebuild reads this.
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'course-ping-unread',
+          e: e,
+          s: s,
+          data: {'roomId': id},
+        ),
+      );
       return null;
     }
   }
