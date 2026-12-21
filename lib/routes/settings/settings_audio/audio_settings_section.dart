@@ -101,7 +101,9 @@ class AudioSettingsSection extends StatelessWidget {
                     : (v) async {
                         if (v) {
                           final enabled = await _onEnableReadAloud(context);
-                          if (!enabled) return;
+                          // A learner who closed the page during the voice
+                          // check took its view model with it.
+                          if (!enabled || !context.mounted) return;
                         }
                         viewModel.updateToolSetting(setting, v);
                       },

@@ -24,11 +24,8 @@ Future<void> saveProfileSettings(
           'updateProfile: $page settings',
         );
   } catch (e, s) {
-    ErrorHandler.logError(
-      e: e,
-      s: s,
-      data: {"updatedProfile": viewModel.updatedProfile.toJson()},
-    );
+    // Not the profile: it holds what the learner wrote, such as their bio.
+    ErrorHandler.logError(e: e, s: s, data: {'page': page});
 
     if (context.mounted) {
       ScaffoldMessenger.of(context).hideCurrentSnackBar();
