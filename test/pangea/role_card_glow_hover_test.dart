@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_participant_indicator.dart';
+import 'glow_ring.dart';
 
 /// Pins #9220: resting the pointer on a pulsing role card must not change
 /// what any card on the page does, and #10003: the cards keep pulsing until a
@@ -18,22 +19,12 @@ void main() {
   const a = Key('role-card-a');
   const b = Key('role-card-b');
 
-  /// How far through its pulse the glow around the card with this [key] is,
-  /// or null when the card isn't glowing.
-  double? glowOf(WidgetTester tester, Key key) {
-    final paint = tester.widget<CustomPaint>(
-      find
-          .descendant(
-            of: find.descendant(
-              of: find.byKey(key),
-              matching: find.byType(PulsingGlow),
-            ),
-            matching: find.byType(CustomPaint),
-          )
-          .first,
-    );
-    return (paint.painter as PulsingGlowPainter?)?.progress;
-  }
+  /// How far the glow around the card with this [key] has spread, or null
+  /// when the card isn't glowing.
+  double? glowOf(WidgetTester tester, Key key) => GlowRing.of(
+    tester,
+    find.descendant(of: find.byKey(key), matching: find.byType(PulsingGlow)),
+  )?.spread;
 
   Widget harness({bool shimmer = true}) => MaterialApp(
     locale: const Locale('en'),

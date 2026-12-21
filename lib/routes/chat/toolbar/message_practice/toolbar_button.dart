@@ -27,6 +27,7 @@ class ToolbarButton extends StatelessWidget {
     final theme = Theme.of(context);
     final color = mode.iconButtonColor(context, isComplete);
     final ink = mode.iconButtonInk(context, isComplete);
+    final radius = BorderRadius.circular(20.0);
     return Container(
       width: 44.0,
       height: 44.0,
@@ -34,7 +35,7 @@ class ToolbarButton extends StatelessWidget {
       child: Tooltip(
         message: mode.tooltip(context),
         child: PressableButton(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: radius,
           depressed: isSelected,
           color: color,
           onPressed: setMode,
@@ -43,7 +44,7 @@ class ToolbarButton extends StatelessWidget {
           builder: (context, depressed, shadowColor) => PulsingGlow(
             enabled: shimmer,
             color: theme.toolbarGlow,
-            borderRadius: BorderRadius.circular(20.0),
+            borderRadius: radius,
             child: Container(
               height: 40.0,
               width: 40.0,

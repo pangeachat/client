@@ -3,37 +3,33 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
+import 'glow_ring.dart';
 
 /// Pins the "tap me" glow (#10003): a short run that stops by default (#9003,
 /// WCAG 2.2.2), a continuous one that pulses until switched off, every glow
 /// still under reduced motion, and all of them on one clock (#8970).
 void main() {
-  /// The glow painted around the [PulsingGlow] with [key], or null when it is
-  /// not glowing.
-  PulsingGlowPainter? glowOf(WidgetTester tester, [Key? key]) {
-    final paint = tester.widget<CustomPaint>(
-      find
-          .descendant(
-            of: key == null ? find.byType(PulsingGlow) : find.byKey(key),
-            matching: find.byType(CustomPaint),
-          )
-          .first,
-    );
-    return paint.painter as PulsingGlowPainter?;
-  }
-
   Widget harness({
     bool enabled = true,
     bool continuous = false,
-    bool reduceMotion = false,
+    bool disableAnimations = false,
+    bool onScreen = true,
+    Color? color,
+    BorderRadius? borderRadius,
+    Size size = const Size.square(10.0),
   }) => MaterialApp(
     home: MediaQuery(
-      data: MediaQueryData(disableAnimations: reduceMotion),
-      child: Center(
-        child: PulsingGlow(
-          enabled: enabled,
-          continuous: continuous,
-          child: const SizedBox.square(dimension: 10.0),
+      data: MediaQueryData(disableAnimations: disableAnimations),
+      child: TickerMode(
+        enabled: onScreen,
+        child: Center(
+          child: PulsingGlow(
+            enabled: enabled,
+            continuous: continuous,
+            color: color,
+            borderRadius: borderRadius,
+            child: SizedBox.fromSize(size: size),
+          ),
         ),
       ),
     ),
@@ -52,22 +48,21 @@ void main() {
     expect(PulsingGlow.pulseProgress(pulse + pulse ~/ 2), mid);
   });
 
-  test('paints the ring outside the outline and nothing inside it', () {
+  testWidgets('paints a ring out from the outline and nothing inside it', (
+    tester,
+  ) async {
     const size = Size(40.0, 20.0);
     final radius = BorderRadius.circular(6.0);
-    final painter = PulsingGlowPainter(
-      progress: 0.5,
-      color: const Color(0xFF6750A4),
-      borderRadius: radius,
-    );
-    final canvas = _RecordingCanvas();
-    painter.paint(canvas, size);
+    await tester.pumpWidget(harness(size: size, borderRadius: radius));
+    await tester.pump();
+    await tester.pump(pulse ~/ 2);
 
-    final outline = radius.toRRect(Offset.zero & size);
-    expect(canvas.rings, hasLength(1));
-    expect(canvas.rings.single.inner, outline);
-    expect(canvas.rings.single.outer, outline.inflate(painter.spread));
-    expect(canvas.rings.single.paint.color.a, closeTo(painter.opacity, 1e-3));
+    final ring = GlowRing.of(tester)!;
+    expect(ring.inner, radius.toRRect(Offset.zero & size));
+    expect(ring.spread, inExclusiveRange(0.0, PulsingGlow.maxSpread));
+    expect(ring.color.a, inExclusiveRange(0.0, PulsingGlow.maxOpacity));
+
+    await tester.pumpWidget(const SizedBox.shrink());
   });
 
   testWidgets('a short run stops after its pulses and stays stopped', (
@@ -77,15 +72,13 @@ void main() {
     await tester.pump(); // The clock's first tick.
 
     await tester.pump(pulse ~/ 2);
-    final glow = glowOf(tester)!;
-    expect(glow.spread, greaterThan(0.0), reason: 'spreading outward');
-    expect(glow.opacity, greaterThan(0.0));
+    expect(GlowRing.of(tester)!.spread, greaterThan(0.0));
 
     await tester.pump(PulsingGlow.runDuration);
-    expect(glowOf(tester), isNull);
+    expect(GlowRing.of(tester), isNull);
 
     await tester.pump(const Duration(seconds: 10));
-    expect(glowOf(tester), isNull);
+    expect(GlowRing.of(tester), isNull);
     expect(tester.binding.hasScheduledFrame, isFalse, reason: 'clock idle');
 
     await tester.pumpWidget(const SizedBox.shrink());
@@ -95,13 +88,33 @@ void main() {
     await tester.pumpWidget(harness());
     await tester.pump();
     await tester.pump(PulsingGlow.runDuration + pulse);
-    expect(glowOf(tester), isNull);
+    expect(GlowRing.of(tester), isNull);
 
     await tester.pumpWidget(harness(enabled: false));
     await tester.pumpWidget(harness());
     await tester.pump();
     await tester.pump(pulse ~/ 2);
-    expect(glowOf(tester), isNotNull);
+    expect(GlowRing.of(tester), isNotNull);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('a glow stops off screen and runs again when it comes back', (
+    tester,
+  ) async {
+    await tester.pumpWidget(harness());
+    await tester.pump();
+    await tester.pump(PulsingGlow.runDuration + pulse);
+    expect(GlowRing.of(tester), isNull, reason: 'its run is over');
+
+    await tester.pumpWidget(harness(onScreen: false));
+    await tester.pump(pulse);
+    expect(tester.binding.hasScheduledFrame, isFalse, reason: 'clock idle');
+
+    await tester.pumpWidget(harness());
+    await tester.pump();
+    await tester.pump(pulse ~/ 2);
+    expect(GlowRing.of(tester), isNotNull);
 
     await tester.pumpWidget(const SizedBox.shrink());
   });
@@ -112,11 +125,11 @@ void main() {
     await tester.pumpWidget(harness(continuous: true));
     await tester.pump();
     await tester.pump(PulsingGlow.runDuration * 4 + pulse ~/ 2);
-    expect(glowOf(tester)!.spread, greaterThan(0.0));
+    expect(GlowRing.of(tester)!.spread, greaterThan(0.0));
 
     await tester.pumpWidget(harness(continuous: true, enabled: false));
     await tester.pump(pulse);
-    expect(glowOf(tester), isNull);
+    expect(GlowRing.of(tester), isNull);
     expect(tester.binding.hasScheduledFrame, isFalse, reason: 'clock idle');
   });
 
@@ -129,47 +142,106 @@ void main() {
     final primary = Theme.of(
       tester.element(find.byType(PulsingGlow)),
     ).colorScheme.primary;
-    expect(glowOf(tester)!.color, primary);
+    expect(
+      GlowRing.of(tester)!.color.withValues(alpha: 1.0),
+      isSameColorAs(primary),
+    );
 
     const lavender = Color(0xFFD0BCFF);
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: Center(
-          child: PulsingGlow(
-            color: lavender,
-            child: SizedBox.square(dimension: 10.0),
-          ),
-        ),
-      ),
-    );
+    await tester.pumpWidget(harness(color: lavender));
     await tester.pump(pulse ~/ 4);
-    expect(glowOf(tester)!.color, lavender);
+    expect(
+      GlowRing.of(tester)!.color.withValues(alpha: 1.0),
+      isSameColorAs(lavender),
+    );
 
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('reduced motion keeps every glow still', (tester) async {
-    await tester.pumpWidget(harness(continuous: true, reduceMotion: true));
+  testWidgets("Android's and the web's reduced motion keep every glow still", (
+    tester,
+  ) async {
+    await tester.pumpWidget(harness(continuous: true, disableAnimations: true));
     await tester.pump();
     await tester.pump(pulse ~/ 2);
-    expect(glowOf(tester), isNull);
+    expect(GlowRing.of(tester), isNull);
     expect(tester.binding.hasScheduledFrame, isFalse);
+  });
+
+  testWidgets("iOS's Reduce Motion stills a glow until it is turned off", (
+    tester,
+  ) async {
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await tester.pumpWidget(harness(continuous: true));
+    await tester.pump();
+    await tester.pump(pulse ~/ 2);
+    expect(GlowRing.of(tester), isNotNull);
+
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(reduceMotion: true);
+    await tester.pump();
+    expect(GlowRing.of(tester), isNull);
+    await tester.pump(pulse);
+    expect(tester.binding.hasScheduledFrame, isFalse, reason: 'clock idle');
+
+    tester.platformDispatcher.clearAccessibilityFeaturesTestValue();
+    await tester.pump();
+    await tester.pump(pulse ~/ 2);
+    expect(GlowRing.of(tester), isNotNull);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('a running glow lets taps through, as a still one does', (
+    tester,
+  ) async {
+    var tapsBehind = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Stack(
+          children: [
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => tapsBehind++,
+              child: const SizedBox.expand(),
+            ),
+            const Center(
+              child: PulsingGlow(
+                continuous: true,
+                child: SizedBox.square(dimension: 40.0),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(pulse ~/ 2);
+    expect(GlowRing.of(tester), isNotNull);
+
+    await tester.tap(find.byType(PulsingGlow), warnIfMissed: false);
+    await tester.pump();
+    expect(tapsBehind, 1);
+
+    await tester.pumpWidget(const SizedBox.shrink());
   });
 
   testWidgets('a glow that turns on mid-pulse joins its neighbour in phase', (
     tester,
   ) async {
-    Widget pair({required bool second}) => MaterialApp(
+    const first = Key('first');
+    const second = Key('second');
+    Widget pair({required bool secondOn}) => MaterialApp(
       home: Row(
         children: [
           const PulsingGlow(
-            key: Key('first'),
+            key: first,
             continuous: true,
             child: SizedBox.square(dimension: 10.0),
           ),
           PulsingGlow(
-            key: const Key('second'),
-            enabled: second,
+            key: second,
+            enabled: secondOn,
             continuous: true,
             child: const SizedBox.square(dimension: 10.0),
           ),
@@ -177,36 +249,24 @@ void main() {
       ),
     );
 
-    await tester.pumpWidget(pair(second: false));
+    await tester.pumpWidget(pair(secondOn: false));
     await tester.pump(const Duration(milliseconds: 350));
-    expect(glowOf(tester, const Key('second')), isNull);
+    expect(GlowRing.of(tester, find.byKey(second)), isNull);
 
-    await tester.pumpWidget(pair(second: true));
+    await tester.pumpWidget(pair(secondOn: true));
     await tester.pump(const Duration(milliseconds: 150));
-    final first = glowOf(tester, const Key('first'))!;
-    expect(first.spread, greaterThan(0.0), reason: 'mid-pulse');
-    expect(glowOf(tester, const Key('second'))!.progress, first.progress);
+    final firstRing = GlowRing.of(tester, find.byKey(first))!;
+    final secondRing = GlowRing.of(tester, find.byKey(second))!;
+    expect(firstRing.spread, greaterThan(0.0), reason: 'mid-pulse');
+    expect(secondRing.spread, firstRing.spread);
+    expect(secondRing.color, firstRing.color);
 
     await tester.pump(const Duration(milliseconds: 1500));
     expect(
-      glowOf(tester, const Key('second'))!.progress,
-      glowOf(tester, const Key('first'))!.progress,
+      GlowRing.of(tester, find.byKey(second))!.spread,
+      GlowRing.of(tester, find.byKey(first))!.spread,
     );
 
     await tester.pumpWidget(const SizedBox.shrink());
   });
-}
-
-/// Records the rings a [PulsingGlowPainter] draws; any other draw call fails
-/// the test, so a fill inside the outline cannot slip in.
-class _RecordingCanvas implements Canvas {
-  final rings = <({RRect outer, RRect inner, Paint paint})>[];
-
-  @override
-  void drawDRRect(RRect outer, RRect inner, Paint paint) =>
-      rings.add((outer: outer, inner: inner, paint: paint));
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) =>
-      throw UnsupportedError('unexpected ${invocation.memberName}');
 }

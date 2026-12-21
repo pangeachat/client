@@ -56,7 +56,9 @@ class _PulseClock extends ChangeNotifier {
 /// A [continuous] glow pulses until [enabled] goes false. Keep it for the one
 /// action a screen is waiting on, where the learner's tap is what ends it.
 ///
-/// Every glow is still when the platform asks for reduced motion.
+/// Every glow is still when the platform asks for reduced motion: Android's
+/// "Remove animations" and the web's prefers-reduced-motion come through
+/// [MediaQuery], iOS's Reduce Motion only as an accessibility feature.
 class PulsingGlow extends StatefulWidget {
   final bool enabled;
   final bool continuous;
@@ -102,7 +104,7 @@ class PulsingGlow extends StatefulWidget {
   State<PulsingGlow> createState() => _PulsingGlowState();
 }
 
-class _PulsingGlowState extends State<PulsingGlow> {
+class _PulsingGlowState extends State<PulsingGlow> with WidgetsBindingObserver {
   static _PulseClock get _clock => _PulseClock.instance;
 
   /// Clock time the current run started at; null when no run is going.
@@ -113,10 +115,19 @@ class _PulsingGlowState extends State<PulsingGlow> {
   bool _runDone = false;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _syncRun();
   }
+
+  @override
+  void didChangeAccessibilityFeatures() => setState(_syncRun);
 
   @override
   void didUpdateWidget(PulsingGlow oldWidget) {
@@ -126,15 +137,24 @@ class _PulsingGlowState extends State<PulsingGlow> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _endRun();
     super.dispose();
   }
+
+  bool get _reduceMotion =>
+      MediaQuery.disableAnimationsOf(context) ||
+      WidgetsBinding
+          .instance
+          .platformDispatcher
+          .accessibilityFeatures
+          .reduceMotion;
 
   void _syncRun() {
     // TickerMode is false for routes that aren't on screen — no reason to
     // hold the shared ticker awake for a glow nobody can see.
     if (!widget.enabled ||
-        MediaQuery.disableAnimationsOf(context) ||
+        _reduceMotion ||
         !TickerMode.valuesOf(context).enabled) {
       _endRun();
       _runDone = false;
@@ -142,7 +162,7 @@ class _PulsingGlowState extends State<PulsingGlow> {
     }
     if (_runStart != null || _runDone) return;
 
-    _clock.addListener(_onTick);
+    _clock.addListener(_endShortRun);
     // Start at the top of the pulse the clock is in, so a glow that turns on
     // beside running ones joins them in phase, and that pulse counts.
     final int pulse = PulsingGlow.pulseDuration.inMicroseconds;
@@ -151,17 +171,22 @@ class _PulsingGlowState extends State<PulsingGlow> {
     );
   }
 
-  void _onTick() => setState(() {
-    if (!widget.continuous &&
-        _clock.elapsed - _runStart! >= PulsingGlow.runDuration) {
+  /// The painter redraws itself from the clock; the state only rebuilds when
+  /// a short run is over.
+  void _endShortRun() {
+    if (widget.continuous ||
+        _clock.elapsed - _runStart! < PulsingGlow.runDuration) {
+      return;
+    }
+    setState(() {
       _endRun();
       _runDone = true;
-    }
-  });
+    });
+  }
 
   void _endRun() {
     if (_runStart == null) return;
-    _clock.removeListener(_onTick);
+    _clock.removeListener(_endShortRun);
     _runStart = null;
   }
 
@@ -171,8 +196,8 @@ class _PulsingGlowState extends State<PulsingGlow> {
     return CustomPaint(
       painter: _runStart == null
           ? null
-          : PulsingGlowPainter(
-              progress: PulsingGlow.pulseProgress(_clock.elapsed),
+          : _PulsingGlowPainter(
+              clock: _clock,
               color: widget.color ?? Theme.of(context).colorScheme.primary,
               borderRadius:
                   widget.borderRadius ??
@@ -183,43 +208,50 @@ class _PulsingGlowState extends State<PulsingGlow> {
   }
 }
 
-/// Paints one moment of the glow: a ring around the child's outline, [progress]
-/// of the way out to [PulsingGlow.maxSpread] and faded by as much.
+/// Paints the glow where [clock] has it: a ring around the child's outline,
+/// spreading out to [PulsingGlow.maxSpread] and fading as it goes.
 ///
 /// Only the ring is painted, never inside the outline, so the glow radiates
 /// outward the same way behind a see-through child (an emoji, a word in a
 /// message) as behind a solid button.
-@visibleForTesting
-class PulsingGlowPainter extends CustomPainter {
-  final double progress;
+class _PulsingGlowPainter extends CustomPainter {
+  final _PulseClock clock;
   final Color color;
   final BorderRadius borderRadius;
 
-  const PulsingGlowPainter({
-    required this.progress,
+  _PulsingGlowPainter({
+    required this.clock,
     required this.color,
     required this.borderRadius,
-  });
-
-  /// Opacity of the ring at [progress].
-  double get opacity => PulsingGlow.maxOpacity * (1 - progress);
-
-  /// How far past the child's outline the ring reaches at [progress].
-  double get spread => PulsingGlow.maxSpread * progress;
+  }) : super(repaint: clock);
 
   @override
   void paint(Canvas canvas, Size size) {
+    final progress = PulsingGlow.pulseProgress(clock.elapsed);
     final outline = borderRadius.toRRect(Offset.zero & size);
     canvas.drawDRRect(
-      outline.inflate(spread),
+      outline.inflate(PulsingGlow.maxSpread * progress),
       outline,
-      Paint()..color = color.withValues(alpha: opacity),
+      Paint()
+        ..color = color.withValues(
+          alpha: PulsingGlow.maxOpacity * (1 - progress),
+        ),
     );
   }
 
   @override
-  bool shouldRepaint(PulsingGlowPainter oldDelegate) =>
-      oldDelegate.progress != progress ||
+  bool shouldRepaint(_PulsingGlowPainter oldDelegate) =>
+      oldDelegate.clock != clock ||
       oldDelegate.color != color ||
       oldDelegate.borderRadius != borderRadius;
+
+  /// Decoration only: a screen reader has nothing to hear in it, so a pulse
+  /// doesn't rebuild the semantics tree every frame.
+  @override
+  bool shouldRebuildSemantics(_PulsingGlowPainter oldDelegate) => false;
+
+  /// Takes no taps, so a tap lands on the same thing whether or not the glow
+  /// is running.
+  @override
+  bool hitTest(Offset position) => false;
 }
