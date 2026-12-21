@@ -692,6 +692,50 @@ void main() {
     });
   });
 
+  group('a word spelled two ways earns XP once over both spellings', () {
+    // "hola" at 60 XP and "Hola" at 10: one word at 70. A new use of either
+    // spelling earns its own XP and nothing more. Both spellings are used in
+    // turn, so at least one update is of the spelling that is not canonical,
+    // whichever the table picked when it was seeded.
+    final stored = [
+      use(lemma: 'hola', xp: 60, ts: at(0)),
+      use(lemma: 'Hola', xp: 10, ts: at(1)),
+    ];
+    const gain = 5;
+
+    Future<void> expectEachUseEarnsOnlyItsOwn(
+      AnalyticsDataService service,
+      String language,
+    ) async {
+      for (final (i, spelling) in ['hola', 'Hola', 'hola'].indexed) {
+        final events = await service.updateLocalAnalytics(
+          AnalyticsUpdate([use(lemma: spelling, xp: gain, ts: at(10 + i))]),
+          language,
+        );
+        expect(
+          events.whereType<XPGainedEvent>().single.points,
+          gain,
+          reason: 'use ${i + 1}, "$spelling"',
+        );
+      }
+    }
+
+    test('in the selected language', () async {
+      final (service, _, _) = await loggedInService(
+        seed: (client, db) => db.updateLocalAnalytics(stored, testLang),
+      );
+      await service.initCompleter.future.timeout(const Duration(seconds: 10));
+      await expectEachUseEarnsOnlyItsOwn(service, testLang);
+    });
+
+    test('in another language', () async {
+      final (service, _, db) = await loggedInService();
+      await service.initCompleter.future.timeout(const Duration(seconds: 10));
+      await db.updateLocalAnalytics(stored, 'en');
+      await expectEachUseEarnsOnlyItsOwn(service, 'en');
+    });
+  });
+
   test('clearing another language\'s sent batches leaves its total and level '
       'alone', () async {
     // The merge table and blocked constructs a recompute folds over are the

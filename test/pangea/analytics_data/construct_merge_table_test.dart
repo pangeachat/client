@@ -27,7 +27,14 @@ void main() {
     expect(t.resolve(vocab('casa')), vocab('CASA'));
     expect(t.resolve(vocab('CASA')), vocab('CASA'));
     expect(t.uniqueConstructsByType(ConstructTypeEnum.vocab), 1);
-    expect(t.groupedIds(vocab('Casa'), {}), [vocab('Casa'), vocab('CASA')]);
+    expect(
+      t.groupedIds(vocab('Casa'), {}),
+      unorderedEquals([vocab('Casa'), vocab('casa'), vocab('CASA')]),
+    );
+    expect(
+      t.groupedIds(vocab('CASA'), {vocab('casa')}),
+      unorderedEquals([vocab('Casa'), vocab('CASA')]),
+    );
   });
 
   test('a later call can move the canonical, as live uses always could', () {

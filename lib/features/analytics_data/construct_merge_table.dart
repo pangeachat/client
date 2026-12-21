@@ -110,26 +110,25 @@ class ConstructMergeTable {
     return caseInsensitive[key] ?? key;
   }
 
+  /// Every stored spelling of [id]'s word: [id] and each case variant that
+  /// resolves to the same canonical, less those in [exclude]. A word's XP is
+  /// read over the whole group, so the cap applies once however the uses are
+  /// spelled, and a read before and after a write compares the same rows even
+  /// when the write moves the canonical.
   List<ConstructIdentifier> groupedIds(
     ConstructIdentifier id,
     Set<ConstructIdentifier> exclude,
   ) {
-    final keys = <ConstructIdentifier>[];
-    if (exclude.contains(id) || id.isInvalid) {
-      return keys;
-    }
+    if (exclude.contains(id) || id.isInvalid) return [];
 
-    keys.add(id);
-
-    // if this key maps to a different case variant, include that as well
-    final differentCase = caseInsensitive[id];
-    if (differentCase != null && differentCase != id) {
-      if (!exclude.contains(differentCase)) {
-        keys.add(differentCase);
+    final canonical = resolve(id);
+    final keys = <ConstructIdentifier>{id};
+    for (final variant in lemmaTypeGroups[id.compositeKey] ?? const {}) {
+      if (resolve(variant) == canonical && !exclude.contains(variant)) {
+        keys.add(variant);
       }
     }
-
-    return keys;
+    return keys.toList();
   }
 
   /// Memo of [uniqueConstructsByType] per type; cleared by every mutator.
