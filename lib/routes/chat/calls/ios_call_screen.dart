@@ -192,8 +192,11 @@ class IosCallScreen {
   );
 
   /// Gives the audio session back to the app, for calls made inside it, once
-  /// the call answered on the call screen has released its media.
+  /// the call answered on the call screen has released its media, or when the
+  /// answer started no call. The call screen is told first, so iOS turning the
+  /// session off afterwards does not gate the engine off again.
   Future<void> returnAudioSession() async {
+    await _channel.invokeMethod<void>('audioReturned');
     await AudioManager.instance.setAudioSessionManagementMode(
       AudioSessionManagementMode.automatic,
     );

@@ -922,15 +922,17 @@ class QuestRepo {
     int copyRevision = 0,
     Set<String> activityIds = const {},
   }) async {
-    final previewIds = courseRoomId == null ? activityIds : const <String>{};
-    final previewLoIds = courseRoomId == null ? courseLoIds : const <String>{};
+    final previewIds = _previewOnly(activityIds, courseRoomId);
     // Read once: a queued read must ask in the language it is cached under.
     final l1 = displayL1;
-    final cacheKey =
-        '$questId|${courseRoomId ?? ''}|$l1'
-        '${copyRevision > 0 ? '|r$copyRevision' : ''}'
-        '${previewIds.isEmpty ? '' : '|${(previewIds.toList()..sort()).join(',')}'}'
-        '${previewLoIds.isEmpty ? '' : '|lo:${(previewLoIds.toList()..sort()).join(',')}'}';
+    final cacheKey = _outlineCacheKey(
+      questId,
+      l1: l1,
+      courseRoomId: courseRoomId,
+      courseLoIds: courseLoIds,
+      copyRevision: copyRevision,
+      activityIds: activityIds,
+    );
     if (!forceRefresh) {
       final cached = _outlineCache[cacheKey];
       if (cached != null) return Future.value(cached);
@@ -967,6 +969,48 @@ class QuestRepo {
 
     return outline;
   }
+
+  /// What [outline] would answer from its memo for the same arguments, now;
+  /// null when it would have to read. [outline] answers a memo hit a
+  /// microtask late, which is a frame late for a widget that mounts over a
+  /// course another widget just read (#10221).
+  static Result<QuestOutline>? cachedOutline(
+    String questId, {
+    String? courseRoomId,
+    Set<String> courseLoIds = const {},
+    int copyRevision = 0,
+    Set<String> activityIds = const {},
+  }) =>
+      _outlineCache[_outlineCacheKey(
+        questId,
+        l1: displayL1,
+        courseRoomId: courseRoomId,
+        courseLoIds: courseLoIds,
+        copyRevision: copyRevision,
+        activityIds: activityIds,
+      )];
+
+  /// The memo row of an [outline] read. The course list's ids name the row
+  /// only for a preview: a joined course's are its room and [copyRevision].
+  static String _outlineCacheKey(
+    String questId, {
+    required String l1,
+    required String? courseRoomId,
+    required Set<String> courseLoIds,
+    required int copyRevision,
+    required Set<String> activityIds,
+  }) {
+    String sorted(Set<String> ids) => (ids.toList()..sort()).join(',');
+    final previewIds = _previewOnly(activityIds, courseRoomId);
+    final previewLoIds = _previewOnly(courseLoIds, courseRoomId);
+    return '$questId|${courseRoomId ?? ''}|$l1'
+        '${copyRevision > 0 ? '|r$copyRevision' : ''}'
+        '${previewIds.isEmpty ? '' : '|${sorted(previewIds)}'}'
+        '${previewLoIds.isEmpty ? '' : '|lo:${sorted(previewLoIds)}'}';
+  }
+
+  static Set<String> _previewOnly(Set<String> ids, String? courseRoomId) =>
+      courseRoomId == null ? ids : const {};
 
   /// Build a fresh outline — two reads (the quest, then the choreo outline read
   /// for its Missions and activities). Uncached; callers use [outline].

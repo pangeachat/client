@@ -14,7 +14,7 @@ import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
-import 'package:fluffychat/features/quests/saved_session_xp.dart';
+import 'package:fluffychat/features/quests/session_xp.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
@@ -37,7 +37,7 @@ Map<String, int> bestStarsByActivity(
   return best;
 }
 
-/// One value per activity from its saved sessions' [(activityId, xp)] pairs:
+/// One value per activity from its sessions' [(activityId, xp)] pairs:
 /// every session with XP summed (XP is effort, so repeats accumulate). The per-member
 /// reduction the XP readers apply before crediting a family
 /// (activity_family.dart).
@@ -66,9 +66,9 @@ extension QuestsClientExtension on Client {
   ]);
 
   /// The learner's saved sessions per activity, in their current language
-  /// ([CourseLanguageScope.savedSessionInTargetLanguage]) — the sessions
-  /// every activity XP figure counts, and what a "finished" activity's
-  /// stamp and the Mission page's Finished row list (#9559).
+  /// ([CourseLanguageScope.savedSessionInTargetLanguage]): what a "finished"
+  /// activity's stamp ([finishedActivityIds]) and the Mission page's Finished
+  /// row list (#9559).
   Map<String, List<Room>> get savedSessionsByActivity {
     final inLanguage = CourseLanguageScope.savedSessionIdsInTargetLanguage(
       this,
@@ -86,92 +86,110 @@ extension QuestsClientExtension on Client {
     return sessions;
   }
 
-  /// The activities of the learner's saved sessions whose plan hasn't loaded,
-  /// or expired from the cache and is reloading. Until it lands, the session's
-  /// goals count no XP ([sessionXp] reads them from the plan), and one not
-  /// filed under a language counts none at all
-  /// ([CourseLanguageScope.savedSessionInTargetLanguage]).
-  Set<String> get savedSessionActivitiesAwaitingPlan {
-    final awaiting = <String>{};
+  /// The learner's sessions per activity whose XP counts, in their current
+  /// language: every session they hold a seat in, saved or still running, so
+  /// a Mission fills as its XP is earned and leaving a session's room takes
+  /// it off (quests.instructions.md, "What fills a Can-Do"). A saved session
+  /// counts as in [savedSessionsByActivity]; one still running by its
+  /// activity's language ([CourseLanguageScope.sessionInTargetLanguage]).
+  /// Every activity XP figure counts these.
+  Map<String, List<Room>> get countedSessionsByActivity {
+    final inLanguage = CourseLanguageScope.savedSessionIdsInTargetLanguage(
+      this,
+    );
+    final sessions = <String, List<Room>>{};
     for (final room in rooms) {
       final activityId = room.activityId;
-      if (activityId == null ||
-          !room.hasArchivedActivity ||
-          room.activityPlan != null) {
-        continue;
-      }
-      awaiting.add(activityId);
+      if (activityId == null || !room.hasPickedRole) continue;
+      final inScope = room.hasArchivedActivity
+          ? CourseLanguageScope.savedSessionInTargetLanguage(room, inLanguage)
+          : CourseLanguageScope.sessionInTargetLanguage(room);
+      if (inScope) (sessions[activityId] ??= []).add(room);
     }
-    return awaiting;
+    return sessions;
   }
 
-  /// The activities of the learner's saved sessions whose plan is on its way
-  /// ([ActivityRoomExtension.activityPlanLoading]). Unlike
-  /// [savedSessionActivitiesAwaitingPlan], a plan whose read failed or whose
-  /// activity was removed is not listed, so a surface that shows a loading
-  /// state until these land can't show it for good.
-  Set<String> get savedSessionActivitiesLoadingPlan => {
+  /// The activities the learner has finished: XP from a saved session of
+  /// them in their current language, the one rule every completed stamp
+  /// reads (#9559). A session still running adds to its activity's XP and
+  /// its Missions, and finishes nothing until it is saved.
+  Set<String> get finishedActivityIds => userXpByActivity(
+    MissionXpCache.instance.creditedXpByRoom,
+    sessions: sessionXpOf(savedSessionsByActivity),
+  ).keys.toSet();
+
+  /// The activities of the learner's sessions whose plan hasn't loaded, or
+  /// expired from the cache and is reloading. Until it lands, the session's
+  /// goals count no XP ([sessionXp] reads them from the plan), and a saved
+  /// one not filed under a language counts none at all
+  /// ([CourseLanguageScope.savedSessionInTargetLanguage]).
+  Set<String> get countedSessionActivitiesAwaitingPlan => {
     for (final room in rooms)
-      if (room.hasArchivedActivity && room.activityPlanLoading)
-        ?room.activityId,
+      if (room.hasPickedRole && room.activityPlan == null) ?room.activityId,
   };
 
-  /// The learner's activity XP per activity: every saved session of it
-  /// ([savedSessionsByActivity]), each counting the XP credited to its room
-  /// ([creditedXpByRoom] — the chat XP earned there plus practice credited
-  /// to it, MissionXpCache) and a flat [kGoalXp] per goal the learner was
-  /// awarded in it. Repeat sessions accumulate — XP is effort — and a
-  /// session counts only once it is saved, so finishing is what banks it
-  /// (quests.instructions.md, "What fills a Mission"; org
-  /// activities.instructions.md, "Saving and goals").
+  /// The activities of the learner's sessions whose plan is on its way
+  /// ([ActivityRoomExtension.activityPlanLoading]). Unlike
+  /// [countedSessionActivitiesAwaitingPlan], a plan whose read failed or
+  /// whose activity was removed is not listed, so a surface that shows a
+  /// loading state until these land can't show it for good.
+  Set<String> get countedSessionActivitiesLoadingPlan => {
+    for (final room in rooms)
+      if (room.hasPickedRole && room.activityPlanLoading) ?room.activityId,
+  };
+
+  /// The learner's activity XP per activity: every session of it whose XP
+  /// counts ([countedSessionsByActivity]), each counting the XP credited to
+  /// its room ([creditedXpByRoom] — the chat XP earned there plus practice
+  /// credited to it, MissionXpCache) and a flat [kGoalXp] per goal the
+  /// learner was awarded in it. Repeat sessions accumulate — XP is effort —
+  /// and a session counts as its XP is earned, saved or not
+  /// (quests.instructions.md, "What fills a Can-Do").
   ///
   /// Raw per member: readers that answer for a course credit it across the
   /// activity's copies ([CourseCredit.creditedBy]). Pass [sessions]
-  /// ([savedSessionXpOf]) when comparing with another figure over the same
+  /// ([sessionXpOf]) when comparing with another figure over the same
   /// sessions.
   Map<String, int> userXpByActivity(
     Map<String, int> creditedXpByRoom, {
-    List<SavedSessionXp>? sessions,
+    List<SessionXp>? sessions,
   }) => sumXpByActivity([
-    for (final session in sessions ?? savedSessionXpOf(savedSessionsByActivity))
+    for (final session in sessions ?? sessionXpOf(countedSessionsByActivity))
       (
         activityId: session.activityId,
         xp: (creditedXpByRoom[session.roomId] ?? 0) + session.goalXp,
       ),
   ]);
 
-  /// The goal XP and save time of each of [sessionsByActivity]
-  /// ([savedSessionsByActivity]): what [userXpByActivity],
-  /// [userXpBreakdownByActivity] and `MissionCompletionReplay` count. Goals
-  /// are read from the session's plan, which can leave the cache between two
-  /// reads, so figures that must agree are built from one list (#10114).
-  List<SavedSessionXp> savedSessionXpOf(
-    Map<String, List<Room>> sessionsByActivity,
-  ) => [
+  /// The goal XP of each of [sessionsByActivity]
+  /// ([countedSessionsByActivity]) and when it was awarded: what
+  /// [userXpByActivity], [userXpBreakdownByActivity] and
+  /// `MissionCompletionReplay` count. Goals are read from the session's plan,
+  /// which can leave the cache between two reads, so figures that must agree
+  /// are built from one list (#10114).
+  List<SessionXp> sessionXpOf(Map<String, List<Room>> sessionsByActivity) => [
     for (final entry in sessionsByActivity.entries)
       for (final room in entry.value)
-        if (room.ownRoleState?.archivedAt case final savedAt?)
-          SavedSessionXp(
-            activityId: entry.key,
-            roomId: room.id,
-            savedAt: savedAt,
-            goalXp: kGoalXp * room.ownCompletedGoals.length,
-          ),
+        SessionXp(
+          activityId: entry.key,
+          roomId: room.id,
+          goalXp: kGoalXp * room.ownCompletedGoals.length,
+          goalsAt: room.orchestratorAwardedGoalsAt,
+        ),
   ];
 
-  /// [userXpByActivity] split by source: the same saved sessions, with each
-  /// room's chat, speaking and practice XP kept apart and the goal checkmarks
-  /// on their own. Feeds the Mission meters' split by source. Pass [sessions]
+  /// [userXpByActivity] split by source: the same sessions, with each room's
+  /// chat, speaking and practice XP kept apart and the goal checkmarks on
+  /// their own. Feeds the Mission meters' split by source. Pass [sessions]
   /// as for [userXpByActivity].
   Map<String, MissionXpBreakdown> userXpBreakdownByActivity({
     required Map<String, int> chatXpByRoom,
     required Map<String, int> practiceXpByRoom,
     Map<String, int> speakingXpByRoom = const {},
-    List<SavedSessionXp>? sessions,
+    List<SessionXp>? sessions,
   }) {
     final xp = <String, MissionXpBreakdown>{};
-    for (final session
-        in sessions ?? savedSessionXpOf(savedSessionsByActivity)) {
+    for (final session in sessions ?? sessionXpOf(countedSessionsByActivity)) {
       xp[session.activityId] =
           (xp[session.activityId] ?? MissionXpBreakdown.zero) +
           MissionXpBreakdown(
@@ -186,11 +204,11 @@ extension QuestsClientExtension on Client {
 
   /// [userXpBreakdownByActivity] read from the shared [MissionXpCache].
   Map<String, MissionXpBreakdown> get cachedXpBreakdownByActivity =>
-      cachedXpBreakdownOf(savedSessionXpOf(savedSessionsByActivity));
+      cachedXpBreakdownOf(sessionXpOf(countedSessionsByActivity));
 
   /// [cachedXpBreakdownByActivity] over [sessions], read once by the caller.
   Map<String, MissionXpBreakdown> cachedXpBreakdownOf(
-    List<SavedSessionXp> sessions,
+    List<SessionXp> sessions,
   ) {
     final cache = MissionXpCache.instance;
     return userXpBreakdownByActivity(
@@ -201,8 +219,8 @@ extension QuestsClientExtension on Client {
     );
   }
 
-  /// [group]'s XP by source: its activities' saved sessions plus practice
-  /// outside any session on its words — what the resolver totals for it.
+  /// [group]'s XP by source: its activities' sessions plus practice outside
+  /// any session on its words — what the resolver totals for it.
   /// Pass [byActivity] ([cachedXpBreakdownByActivity]) when breaking down
   /// several Missions at once, so the rooms are walked once.
   MissionXpBreakdown missionXpBreakdown(
@@ -253,11 +271,11 @@ extension QuestsClientExtension on Client {
   /// [outline] is the course's own ([QuestOutlineForCourse.forCourse]);
   /// [xpByActivity] ([userXpByActivity]) and [byActivity]
   /// ([cachedXpBreakdownByActivity]) are passed so several courses walk the
-  /// rooms once, both over one [savedSessionXpOf] list. [recorded] is the
+  /// rooms once, both over one [sessionXpOf] list. [recorded] is the
   /// course's stored record entries, whose recorded completions stay
   /// complete. A caller that read [byActivity]
   /// before an await passes the [sessionsByActivity]
-  /// ([savedSessionsByActivity]) and [practiceXpByUseByRoom]
+  /// ([countedSessionsByActivity]) and [practiceXpByUseByRoom]
   /// ([MissionXpCache.practiceXpByUseByRoom]) and [speakingXpByUseByRoom]
   /// ([MissionXpCache.speakingXpByUseByRoom]) read with it, so each entry's
   /// practice and speaking by use add up to its breakdown's figures.
@@ -280,7 +298,7 @@ extension QuestsClientExtension on Client {
           recordedByCourse: {courseOutline.courseId: recorded},
         ).quests.firstOrNull?.rollup ??
         const {};
-    final sessions = sessionsByActivity ?? savedSessionsByActivity;
+    final sessions = sessionsByActivity ?? countedSessionsByActivity;
     return {
       for (final group in outline.groups)
         group.objective.id: _canDoProgress(
@@ -343,10 +361,10 @@ extension QuestsClientExtension on Client {
 
   /// [group]'s XP by the skill it exercised — writing, speaking, listening,
   /// reading — over the same inputs as [missionXpBreakdown]: its activities'
-  /// saved sessions and practice outside any session on its words. Goals are
-  /// no skill and are not in it (their XP is [MissionXpBreakdown.goals]).
+  /// sessions and practice outside any session on its words. Goals are no
+  /// skill and are not in it (their XP is [MissionXpBreakdown.goals]).
   /// Listening counts listening exercises only: hearing a message read aloud
-  /// earns no XP. Pass [sessionsByActivity] ([savedSessionsByActivity]) when
+  /// earns no XP. Pass [sessionsByActivity] ([countedSessionsByActivity]) when
   /// reading several Missions at once, so the rooms are walked once.
   Map<LearningSkillsEnum, int> missionSkillXp(
     QuestObjectiveGroup group, {
@@ -354,7 +372,7 @@ extension QuestsClientExtension on Client {
   }) {
     final cache = MissionXpCache.instance;
     final xp = <LearningSkillsEnum, int>{};
-    final sessions = sessionsByActivity ?? savedSessionsByActivity;
+    final sessions = sessionsByActivity ?? countedSessionsByActivity;
     for (final activityId in _creditedActivityIds(group, sessions.keys)) {
       for (final room in sessions[activityId] ?? const <Room>[]) {
         _addSkills(xp, cache.skillXpByRoom[room.id]);
@@ -368,8 +386,8 @@ extension QuestsClientExtension on Client {
 
   /// [group]'s practice XP by construct use type, over the same inputs as
   /// [missionXpBreakdown]'s practice: the practice part of its activities'
-  /// saved sessions and practice outside any session on its words, so it adds
-  /// up to that figure. The teacher dashboard shows it by exercise type
+  /// sessions and practice outside any session on its words, so it adds up
+  /// to that figure. The teacher dashboard shows it by exercise type
   /// (admin-dash#434). Pass [sessionsByActivity] as for [missionSkillXp],
   /// and [practiceXpByUseByRoom] as for [canDoProgress].
   Map<ConstructUseTypeEnum, int> missionPracticeXpByUse(
@@ -381,7 +399,7 @@ extension QuestsClientExtension on Client {
     final xp = <ConstructUseTypeEnum, int>{};
     void add(Map<ConstructUseTypeEnum, int>? byUse) =>
         byUse?.forEach((use, value) => xp[use] = (xp[use] ?? 0) + value);
-    final sessions = sessionsByActivity ?? savedSessionsByActivity;
+    final sessions = sessionsByActivity ?? countedSessionsByActivity;
     for (final activityId in _creditedActivityIds(group, sessions.keys)) {
       for (final room in sessions[activityId] ?? const <Room>[]) {
         add((practiceXpByUseByRoom ?? cache.practiceXpByUseByRoom)[room.id]);
@@ -393,8 +411,8 @@ extension QuestsClientExtension on Client {
     return xp;
   }
 
-  /// [group]'s speaking XP by construct use type over the same saved sessions
-  /// as [missionXpBreakdown]'s speaking, so it adds up to that figure: the
+  /// [group]'s speaking XP by construct use type over the same sessions as
+  /// [missionXpBreakdown]'s speaking, so it adds up to that figure: the
   /// teacher dashboard tells call speech from voice messages by it. Speaking
   /// is in-room only, so no word adds to it. Pass [sessionsByActivity] as for
   /// [missionSkillXp], and [speakingXpByUseByRoom] as for [canDoProgress].
@@ -406,7 +424,7 @@ extension QuestsClientExtension on Client {
     final byRoom =
         speakingXpByUseByRoom ?? MissionXpCache.instance.speakingXpByUseByRoom;
     final xp = <ConstructUseTypeEnum, int>{};
-    final sessions = sessionsByActivity ?? savedSessionsByActivity;
+    final sessions = sessionsByActivity ?? countedSessionsByActivity;
     for (final activityId in _creditedActivityIds(group, sessions.keys)) {
       for (final room in sessions[activityId] ?? const <Room>[]) {
         byRoom[room.id]?.forEach(
@@ -458,8 +476,8 @@ extension QuestsClientExtension on Client {
   }
 
   /// One session's XP: the XP credited to its room plus its goal checkmarks.
-  /// What [userXpByActivity] banks once the session is saved, and what the
-  /// goal header's number shows while it runs.
+  /// What [userXpByActivity] counts for it, and what the goal header's
+  /// number shows while it runs.
   int sessionXp(Room room, Map<String, int> creditedXpByRoom) =>
       (creditedXpByRoom[room.id] ?? 0) +
       kGoalXp * room.ownCompletedGoals.length;

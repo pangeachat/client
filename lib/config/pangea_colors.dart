@@ -430,6 +430,14 @@ extension PangeaColorsTheme on ThemeData {
       ? colorScheme.primaryFixedDim
       : colorScheme.primaryContainer;
 
+  /// The "tap me" glow around a round toolbar button, which sits on the
+  /// scrim (#10003). In light the theme `primary` is dark and barely showed
+  /// on the scrim, so the glow takes the pale `primaryFixedDim` the buttons
+  /// wear; in dark `primary` is already pale.
+  Color get toolbarGlow => brightness == Brightness.light
+      ? colorScheme.primaryFixedDim
+      : colorScheme.primary;
+
   /// Ink on [toolbarButtonFill].
   Color get onToolbarButtonFill => brightness == Brightness.light
       ? colorScheme.onPrimaryFixedVariant

@@ -47,8 +47,8 @@ extension OrchestratorClientExtension on Client {
   /// completion — see activity-session.instructions.md → "Completion saves
   /// itself".
   /// The name predates client#9420, which made goals diamonds: this is the
-  /// profile's banked goal counter. In-session diamonds stay live; this total
-  /// and an activity card's XP both wait for the save.
+  /// profile's banked goal counter. In-session diamonds stay live, and so do
+  /// a Mission's and an activity's XP; this total waits for the save.
   int totalStarsEarned(LanguageModel lang) {
     final sessions = <SessionStars>[];
     for (final room in rooms) {

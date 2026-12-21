@@ -6,9 +6,10 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
-import 'package:fluffychat/pangea/common/widgets/shimmer_background.dart';
+import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_provider.dart';
 import 'package:fluffychat/pangea/morphs/morph_icon.dart';
+import 'package:fluffychat/routes/chat/events/extensions/pangea_event_extension.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/dotted_border_painter.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_practice_mode_enum.dart';
@@ -63,6 +64,17 @@ class TokenPracticeButton extends StatelessWidget {
 
   void _onMatch(PracticeExerciseChoice form) => controller.onMatch(token, form);
 
+  /// The learner's own messages and activity plans glow in the message's text
+  /// colour, which shows on their bubbles. Those bubbles are primary (an
+  /// activity plan's in light mode only; see OverlayMessage), where a primary
+  /// glow did not show. Other messages glow in primary.
+  Color? get _glowColor {
+    final message = controller.pangeaMessageEvent;
+    return message.ownMessage || message.event.isActivityMessage
+        ? textColor
+        : null;
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -86,6 +98,7 @@ class TokenPracticeButton extends StatelessWidget {
           child = _MorphMatchButton(
             active: _isSelected,
             textColor: textColor,
+            glowColor: _glowColor,
             width: buttonHeight,
             onTap: () => controller.updatePracticeMorph(
               MorphSelection(token, _activity!.morphFeature!),
@@ -101,6 +114,7 @@ class TokenPracticeButton extends StatelessWidget {
             isSelected: selectedSlotToken == token,
             isDimmed: selectedSlotToken != null && selectedSlotToken != token,
             shimmer: controller.showSlotShimmer,
+            glowColor: _glowColor,
             width: width,
             borderColor: textColor,
             onSelect: () => controller.onSlotSelect(token),
@@ -170,6 +184,7 @@ class _StandardMatchButton extends StatelessWidget {
   final bool isSelected;
   final bool isDimmed;
   final bool shimmer;
+  final Color? glowColor;
   final double width;
   final Color borderColor;
   final VoidCallback onSelect;
@@ -179,6 +194,7 @@ class _StandardMatchButton extends StatelessWidget {
     required this.isSelected,
     required this.isDimmed,
     required this.shimmer,
+    required this.glowColor,
     required this.width,
     required this.borderColor,
     required this.onSelect,
@@ -213,8 +229,9 @@ class _StandardMatchButton extends StatelessWidget {
                     .withAlpha((colorAlpha * 255).toInt()),
                 borderRadius: borderRadius,
               ),
-              child: ShimmerBackground(
+              child: PulsingGlow(
                 enabled: shimmer,
+                color: glowColor,
                 // Without this the pulse defaults to the standard corner
                 // radius and bulges past the blank's own, tighter outline.
                 borderRadius: borderRadius,
@@ -243,12 +260,14 @@ class _MorphMatchButton extends StatelessWidget {
   final Function()? onTap;
   final bool active;
   final Color textColor;
+  final Color? glowColor;
   final bool shimmer;
   final double width;
 
   const _MorphMatchButton({
     required this.active,
     required this.textColor,
+    required this.glowColor,
     required this.width,
     this.shimmer = false,
     this.onTap,
@@ -263,8 +282,9 @@ class _MorphMatchButton extends StatelessWidget {
           return InkWell(
             onTap: onTap,
             borderRadius: BorderRadius.circular(AppConfig.borderRadius - 4),
-            child: ShimmerBackground(
+            child: PulsingGlow(
               enabled: shimmer,
+              color: glowColor,
               borderRadius: BorderRadius.circular(AppConfig.borderRadius - 4),
               child: SizedBox(
                 width: width,

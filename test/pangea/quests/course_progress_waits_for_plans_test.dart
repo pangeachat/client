@@ -45,12 +45,15 @@ import '../analytics_data/analytics_fixtures.dart';
 import '../courses/course_missions_fixtures.dart';
 import '../get_test_client.dart';
 
-/// The course progress check while a saved session's plan is loading
-/// (ADMIN-DASH-API-1W). A saved session's goals come from its plan, and so
-/// does the language of one saved before saves were filed by language; a
-/// loaded plan leaves the cache after an hour, so a check in between saw its
+/// The course progress check while a session's plan is loading
+/// (ADMIN-DASH-API-1W). A session's goals come from its plan, and so does
+/// the language of one saved before saves were filed by language; a loaded
+/// plan leaves the cache after an hour, so a check in between saw its
 /// Missions without that XP and wrote that, and the check after the plan came
 /// back wrote it back, every hour the app stayed open.
+///
+/// And the check between uploads, which records only a Mission newly complete
+/// (client#9698).
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -71,6 +74,7 @@ void main() {
   const courseRoomId = '!course:fakeServer.notExisting';
   const sessionId = '!session:fakeServer.notExisting';
   const planKey = '${activityId}_en_v1';
+  final savedAt = DateTime.utc(2026, 5, 1, 12);
   // FakeMatrixApi answers state writes for this room only.
   const analyticsRoomId = '!1234:fakeServer.notExisting';
 
@@ -116,13 +120,14 @@ void main() {
     required String type,
     required Map<String, dynamic> content,
     String stateKey = '',
+    DateTime? at,
   }) => Event(
     type: type,
     content: content,
     stateKey: stateKey,
     senderId: userId,
     eventId: '\$${type}_$stateKey',
-    originServerTs: DateTime.utc(2026, 10, 1, 12),
+    originServerTs: at ?? DateTime.utc(2026, 10, 1, 12),
     room: room,
   );
 
@@ -194,10 +199,12 @@ void main() {
     client.rooms.add(space);
   }
 
-  /// A saved session whose state holds only a reference to its plan, which
-  /// loads from the backend. Whether it is filed under a language is the
-  /// analytics room's ([analyticsRoomWithRecord]).
-  _SessionRoom registerSavedSession({int awardedGoals = 0}) {
+  /// A session the learner holds a seat in, [saved] or still running, whose
+  /// state holds only a reference to its plan, which loads from the backend.
+  /// Its [awardedGoals] were last awarded at [savedAt], when a saved one was
+  /// saved. Whether it is filed
+  /// under a language is the analytics room's ([analyticsRoomWithRecord]).
+  _SessionRoom registerSession({bool saved = true, int awardedGoals = 0}) {
     final room = _SessionRoom(
       id: sessionId,
       client: client,
@@ -229,8 +236,8 @@ void main() {
             id: 'r1',
             userId: userId,
             role: 'Buyer',
-            finishedAt: DateTime.utc(2026, 5, 1, 12),
-            archivedAt: DateTime.utc(2026, 5, 1, 12),
+            finishedAt: saved ? savedAt : null,
+            archivedAt: saved ? savedAt : null,
           ),
         }).toJson(),
       ),
@@ -245,6 +252,7 @@ void main() {
               'r1': [for (var i = 1; i <= awardedGoals; i++) 'slug-$i'],
             },
           },
+          at: savedAt,
         ),
       );
     }
@@ -358,18 +366,41 @@ void main() {
   );
 
   test('the session waits for its plan, filed or not', () async {
-    registerSavedSession();
-    expect(client.savedSessionActivitiesAwaitingPlan, {activityId});
+    registerSession();
+    expect(client.countedSessionActivitiesAwaitingPlan, {activityId});
     analyticsRoomWithRecord(0, filesSession: true);
-    expect(client.savedSessionActivitiesAwaitingPlan, {
+    expect(client.countedSessionActivitiesAwaitingPlan, {
       activityId,
     }, reason: 'a filed session still has its goals in its plan');
+  });
+
+  // client#9698: a session counts as its XP is earned, saved or not.
+  test('a session still running waits for its plan too', () async {
+    registerSession(saved: false);
+    expect(client.countedSessionActivitiesAwaitingPlan, {activityId});
+  });
+
+  test('a session still running counts toward the record', () async {
+    stubOutline();
+    registerCourse();
+    registerSession(saved: false, awardedGoals: 2);
+    storePlan();
+    await readXp();
+    final analyticsRoom = analyticsRoomWithRecord(null);
+
+    await CourseProgressWriter(
+      readUses: (_) async => const [],
+    ).update(analyticsRoom, 'es');
+
+    // The session's 300 and its two goals, and the word's 50.
+    final written = FakeMatrixApi.calledEndpoints[progressWrites().single]!;
+    expect(written.single.toString(), contains('"xp":${350 + 2 * kGoalXp}'));
   });
 
   test('a lower figure is not written while the plan loads', () async {
     stubOutline();
     registerCourse();
-    registerSavedSession();
+    registerSession();
     await readXp();
     // Written while the plan was loaded: the session's 300 and the word's 50.
     final analyticsRoom = analyticsRoomWithRecord(350);
@@ -384,7 +415,7 @@ void main() {
   test('a filed session\'s goals hold a lower figure too', () async {
     stubOutline();
     registerCourse();
-    registerSavedSession();
+    registerSession();
     await readXp();
     // Written while the plan was loaded: the session's 300, the word's 50, and
     // two goals the plan lists for the learner's role. Filed, the session
@@ -404,7 +435,7 @@ void main() {
   test('a higher figure is written while the plan loads', () async {
     stubOutline();
     registerCourse();
-    registerSavedSession();
+    registerSession();
     await readXp();
     final analyticsRoom = analyticsRoomWithRecord(20);
 
@@ -422,7 +453,7 @@ void main() {
   test('a plan that lapses during the check parts no figure', () async {
     stubOutline();
     registerCourse();
-    final session = registerSavedSession(awardedGoals: 5);
+    final session = registerSession(awardedGoals: 5);
     await readXp();
     final analyticsRoom = analyticsRoomWithRecord(0, filesSession: true);
     expect(session.ownCompletedGoals, isEmpty);
@@ -458,7 +489,7 @@ void main() {
   test('a plan that lapses before the replay still gets a date', () async {
     stubOutline();
     registerCourse();
-    registerSavedSession(awardedGoals: 5);
+    registerSession(awardedGoals: 5);
     // Complete only with the session's goals: 900 and 50, and 250 for them.
     await readXp(sessionXp: 900);
     final analyticsRoom = analyticsRoomWithRecord(null, filesSession: true);
@@ -479,7 +510,8 @@ void main() {
       isNot(contains('course-progress-replay:$courseRoomId:$missionId')),
     );
     final written = FakeMatrixApi.calledEndpoints[progressWrites().single]!;
-    // The session was saved after its uses, so its save completed the Mission.
+    // The goals were awarded after the session's uses, so they completed the
+    // Mission.
     expect(
       written.single.toString(),
       contains('"first_completed_at":"2026-05-01T12:00:00.000Z"'),
@@ -489,10 +521,10 @@ void main() {
   test('a completion is not dated until the plans are loaded', () async {
     stubOutline();
     registerCourse();
-    registerSavedSession(awardedGoals: 5);
+    registerSession(awardedGoals: 5);
     await readXp(sessionXp: 900);
-    // Practice a month after the save completes the Mission without its goals;
-    // with them, the save already had.
+    // Practice a month after the goals were awarded completes the Mission
+    // without them; with them, the awards already had.
     analytics.store['es']!.add(
       use(lemma: 'casa', xp: 100, ts: DateTime.utc(2026, 6, 1)),
     );
@@ -518,6 +550,107 @@ void main() {
       lastWritten(),
       contains('"first_completed_at":"2026-05-01T12:00:00.000Z"'),
     );
+  });
+
+  // client#9698: XP from a session still running comes off if the learner
+  // leaves it, which can be before the next upload writes the record, and the
+  // record is what keeps a Mission complete.
+  group('between uploads', () {
+    List<String> written() => [
+      for (final body
+          in FakeMatrixApi.calledEndpoints[progressWrites().single]!)
+        body.toString(),
+    ];
+    String? firstCompletedAt(String record) =>
+        RegExp(r'"first_completed_at":"([^"]+)"').firstMatch(record)?.group(1);
+
+    /// A running session's 960 and the word's 50 complete the Mission, which
+    /// the record holds at 900.
+    Future<Room> completedInRunningSession() async {
+      stubOutline();
+      registerCourse();
+      registerSession(saved: false);
+      storePlan();
+      await readXp(sessionXp: 960);
+      return analyticsRoomWithRecord(900);
+    }
+
+    test('a Mission newly complete is recorded at once', () async {
+      final analyticsRoom = await completedInRunningSession();
+
+      await CourseProgressWriter(
+        readUses: (_) async => const [],
+      ).update(analyticsRoom, 'es', newCompletionsOnly: true);
+
+      expect(written().single, contains('"completed":true'));
+      expect(firstCompletedAt(written().single), isNotNull);
+    });
+
+    test('XP that completes nothing waits for the full check', () async {
+      stubOutline();
+      registerCourse();
+      registerSession(saved: false);
+      storePlan();
+      await readXp();
+      final analyticsRoom = analyticsRoomWithRecord(300);
+      final writer = CourseProgressWriter(readUses: (_) async => const []);
+
+      await writer.update(analyticsRoom, 'es', newCompletionsOnly: true);
+      expect(progressWrites(), isEmpty);
+
+      await writer.update(analyticsRoom, 'es');
+      expect(written().single, contains('"xp":350'));
+    });
+
+    test(
+      'a Mission recorded complete stays so when the learner leaves',
+      () async {
+        final analyticsRoom = await completedInRunningSession();
+        final writer = CourseProgressWriter(readUses: (_) async => const []);
+        await writer.update(analyticsRoom, 'es', newCompletionsOnly: true);
+        final completedAt = firstCompletedAt(written().single);
+
+        // The SDK drops a room the learner left from the client's rooms.
+        client.rooms.removeWhere((room) => room.id == sessionId);
+        await writer.update(analyticsRoom, 'es');
+
+        expect(written(), hasLength(2));
+        expect(written().last, matches(RegExp(r'"xp":50\b')));
+        expect(written().last, contains('"completed":true'));
+        expect(firstCompletedAt(written().last), completedAt);
+      },
+    );
+
+    test('a full check asked for during a narrow one runs in full', () async {
+      stubOutline();
+      registerCourse();
+      registerSession(saved: false);
+      storePlan();
+      await readXp();
+      final analyticsRoom = analyticsRoomWithRecord(300);
+      final upload = Completer<void>();
+      final writer = CourseProgressWriter(
+        readUses: (_) async => const [],
+        uploadEnded: () => upload.future,
+      );
+
+      final narrow = writer.update(
+        analyticsRoom,
+        'es',
+        newCompletionsOnly: true,
+      );
+      unawaited(writer.update(analyticsRoom, 'es'));
+      unawaited(writer.update(analyticsRoom, 'es', newCompletionsOnly: true));
+      upload.complete();
+      await narrow;
+      expect(progressWrites(), isEmpty, reason: 'the narrow check wrote');
+      // The waiting check starts as the narrow one ends.
+      for (var i = 0; i < 100 && progressWrites().isEmpty; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+
+      expect(written().single, contains('"xp":350'));
+    });
   });
 }
 
