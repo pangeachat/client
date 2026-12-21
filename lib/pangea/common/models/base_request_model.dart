@@ -1,8 +1,5 @@
-import 'dart:async';
-
 import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
-import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/settings/settings_learning/gender_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -42,21 +39,8 @@ mixin BaseRequestModel {
           MatrixState.pangeaController.userController.profile.userSettings;
       result[UserConstants.cefrLevel] ??= settings.cefrLevel.string;
       result[UserConstants.userGender] ??= settings.gender.string;
-    } catch (e, s) {
-      // MatrixState not initialized: leave existing values or omit. Once the
-      // controller exists the read should not fail, so a failure then means
-      // requests go out without the learner's level, and is reported once per
-      // session because it would repeat on every request.
-      if (MatrixState.isPangeaControllerInitialized) {
-        unawaited(
-          ErrorHandler.logErrorOnce(
-            key: 'request-user-context',
-            e: e,
-            s: s,
-            data: const {},
-          ),
-        );
-      }
+    } catch (_) {
+      // MatrixState not initialized - leave existing values or omit
     }
     return result;
   }
