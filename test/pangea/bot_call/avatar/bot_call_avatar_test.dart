@@ -109,4 +109,46 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
   }
+
+  // iOS Reduce Motion reaches Flutter only as an accessibility feature, not
+  // through MediaQuery (#10243).
+  testWidgets('iOS Reduce Motion holds the face still, and follows the '
+      'setting as it changes', (tester) async {
+    bot.value = 0;
+    mic.value = 0;
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(reduceMotion: true);
+
+    Matrix4 pose() => tester
+        .widget<Transform>(
+          find.ancestor(
+            of: find.byType(BotFace),
+            matching: find.byType(Transform),
+          ),
+        )
+        .transform;
+
+    // Connecting, the face looks slowly around; held still, it doesn't.
+    await tester.pumpWidget(host(BotCallAvatarPhase.connecting));
+    expect(tester.widget<BotFace>(find.byType(BotFace)).playEntrance, isFalse);
+    for (var i = 0; i < 4; i++) {
+      await _run(tester, const Duration(milliseconds: 400));
+      expect(pose(), Matrix4.identity());
+    }
+
+    // Turned off mid-call, the face moves again.
+    tester.platformDispatcher.clearAccessibilityFeaturesTestValue();
+    await _run(tester, const Duration(milliseconds: 900));
+    expect(pose(), isNot(Matrix4.identity()));
+
+    // Turned back on, it settles at once.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(reduceMotion: true);
+    await _run(tester, const Duration(milliseconds: 32));
+    expect(pose(), Matrix4.identity());
+
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
 }

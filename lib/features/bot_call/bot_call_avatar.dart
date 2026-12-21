@@ -7,6 +7,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/bot/widgets/bot_face_svg.dart';
+import 'package:fluffychat/pangea/common/utils/reduce_motion.dart';
 
 /// Where a bot call stands, as the avatar shows it. Who is talking inside a
 /// live call is read from the two voice levels, not passed in.
@@ -90,7 +91,7 @@ abstract class _Motion {
 }
 
 class _BotCallAvatarState extends State<BotCallAvatar>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, ReduceMotionState {
   late final Ticker _ticker;
   final _Pose _pose = _Pose();
 
@@ -215,7 +216,7 @@ class _BotCallAvatarState extends State<BotCallAvatar>
 
   @override
   Widget build(BuildContext context) {
-    final still = _still = MediaQuery.disableAnimationsOf(context);
+    final still = _still = reduceMotion;
     final size = widget.size;
     // Waiting is muted, not alarming: the same purple, dimmed.
     final fill = widget.phase == BotCallAvatarPhase.reconnecting
