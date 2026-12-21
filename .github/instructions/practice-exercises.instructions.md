@@ -18,7 +18,7 @@ All but message practice are standalone practice, which needs a subscription. Wh
 
 ### Objective practice
 
-A Can-Do's Practice button drills that Can-Do's target vocabulary, from the first joined course that carries it. Words the learner has used come first; the course plan's other words, set phrases aside, fill the rest with meaning exercises, so they can be practised before they come up in conversation. With no joined course behind it, the usual session runs. Its XP counts as [any practice outside a session](quests.instructions.md#what-fills-a-can-do) does.
+A Can-Do's Practice button drills that Can-Do's target vocabulary, from the first joined course that carries it. Words the learner has used come first; the course plan's other words, set phrases aside, fill the rest with meaning exercises, so they can be practised before they come up in conversation. With no joined course behind it, the usual session runs. Its XP counts as [any practice outside a session](../../../.github/.github/instructions/can-do-progress.instructions.md#what-fills-a-can-do) does.
 
 ### Session practice
 
