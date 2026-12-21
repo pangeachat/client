@@ -138,25 +138,20 @@ class RoomSubpageTokenParam extends TokenParam {
   }
 
   factory RoomSubpageTokenParam.fromRoomParam(RoomTokenParam param) {
-    try {
-      final subpageEntry = param.subpage;
-      if (subpageEntry == null) {
-        return RoomSubpageTokenParam(subpage: null, inviteFilter: param.filter);
-      }
-
-      final parts = subpageEntry.split('/');
-      final remaining = parts.length > 1 && parts[0] == 'details'
-          ? parts.skip(1)
-          : parts;
-
-      final subpage = RoomSubpageEnum.fromString(remaining.first);
-      return RoomSubpageTokenParam(
-        subpage: subpage,
-        inviteFilter: param.filter,
-      );
-    } catch (e) {
+    final subpageEntry = param.subpage;
+    if (subpageEntry == null) {
       return RoomSubpageTokenParam(subpage: null, inviteFilter: param.filter);
     }
+
+    // `split` always yields at least one part, and `skip(1)` runs only when
+    // there are two or more, so `remaining.first` cannot throw.
+    final parts = subpageEntry.split('/');
+    final remaining = parts.length > 1 && parts[0] == 'details'
+        ? parts.skip(1)
+        : parts;
+
+    final subpage = RoomSubpageEnum.fromString(remaining.first);
+    return RoomSubpageTokenParam(subpage: subpage, inviteFilter: param.filter);
   }
 
   @override
