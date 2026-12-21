@@ -78,15 +78,38 @@ void main() {
       expect(scope().selectedMissionIn(null, outline: outline()), 'm1');
     });
 
+    final now = DateTime(2026, 12, 21);
+
     test('nothing picked shows the Mission the class is on', () {
-      final now = DateTime.now();
       final dated = outline(
         dueAtByLo: {
           'm1': now.subtract(const Duration(days: 7)),
           'm2': now.add(const Duration(days: 7)),
         },
       );
-      expect(scope().selectedMissionIn(null, outline: dated), 'm2');
+      expect(scope().selectedMissionIn(null, outline: dated, now: now), 'm2');
+    });
+
+    test('once every due date has passed, the first Mission is shown', () {
+      final pastDue = outline(
+        dueAtByLo: {
+          'm1': now.subtract(const Duration(days: 14)),
+          'm2': now.subtract(const Duration(days: 7)),
+        },
+      );
+      expect(scope().selectedMissionIn(null, outline: pastDue, now: now), 'm1');
+    });
+
+    test('a course with no Mission that has an activity shows nothing', () {
+      const empty = CourseLoOutline(
+        courseId: '!course:example.org',
+        orderedLoIds: ['empty'],
+        activityIdsByLo: {'empty': {}},
+      );
+      expect(
+        scope(missionId: 'empty').selectedMissionIn(null, outline: empty),
+        isNull,
+      );
     });
 
     test('a stale or empty picked Mission falls back the same way', () {

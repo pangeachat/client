@@ -614,10 +614,7 @@ class WorldMapController extends State<WorldMap>
         mapContext is CoursePreviewMapContext) {
       return null;
     }
-    return mapContext.selectedMissionIn(
-      _pinsManager.progression.forCourse(mapContext.spaceId),
-      outline: _pinsManager.joinedOutlineFor(mapContext.spaceId),
-    );
+    return _pinsManager.selectedMissionFor(mapContext);
   }
 
   /// The activities the learner has a saved session of — where the map draws

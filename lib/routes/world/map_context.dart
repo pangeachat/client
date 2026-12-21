@@ -45,11 +45,12 @@ class CourseMapContext extends MapContext {
   /// A course in another language than the learner's resolves no progress, yet
   /// its circles still switch (#9784), so without [progress] the Mission is
   /// read from the course's [outline] the way the course page reads it: the
-  /// picked one, else the one the class is on, else the first. Null when
-  /// neither has landed yet.
+  /// picked one, else the one the class is on at [now], else the first. Null
+  /// when neither has landed yet.
   String? selectedMissionIn(
     QuestProgress? progress, {
     CourseLoOutline? outline,
+    DateTime? now,
   }) {
     final picked = missionId;
     if (progress != null) {
@@ -64,10 +65,9 @@ class CourseMapContext extends MapContext {
     ];
     if (shown.isEmpty) return null;
     if (picked != null && shown.contains(picked)) return picked;
-    final classIndex = CourseLoOutline.firstStillDue([
+    return shown[CourseLoOutline.openingIndexWithoutProgress([
       for (final id in shown) outline.dueAtByLo[id],
-    ], DateTime.now());
-    return shown[classIndex ?? 0];
+    ], now ?? DateTime.now())];
   }
 
   @override
