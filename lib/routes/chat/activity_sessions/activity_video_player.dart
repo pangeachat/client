@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:chewie/chewie.dart';
 import 'package:video_player/video_player.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/widgets/embed_click_to_engage.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_video_keyboard_control.dart';
 
@@ -76,7 +79,18 @@ class _ActivityVideoPlayerState extends State<ActivityVideoPlayer> {
           aspectRatio: widget.aspectRatio ?? controller.value.aspectRatio,
         );
       });
-    } catch (_) {
+    } catch (e, s) {
+      // The failed tile is shown either way. Once per session: offline, every
+      // video in every carousel fails the same way. The query is left out.
+      final uri = Uri.tryParse(widget.url);
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'activity-video-init',
+          e: e,
+          s: s,
+          data: {'host': uri?.host, 'path': uri?.path},
+        ),
+      );
       if (mounted) setState(() => _failed = true);
     }
   }
