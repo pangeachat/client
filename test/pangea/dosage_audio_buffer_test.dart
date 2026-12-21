@@ -1443,6 +1443,28 @@ void main() {
           reason: 'the server always sends a count, so its absence is reported',
         );
       }
+
+      // A body that is not UTF-8 cannot even be read as text, and reporting
+      // it must not throw out of the drain.
+      ErrorHandler.resetReportedOnceKeysForTest();
+      final notUtf8 = await DosageSignalsRepo.postAudioSignals(
+        events: [playback()],
+        coverage: const [],
+        accessToken: token,
+        client: MockClient(
+          (_) async => http.Response.bytes(
+            [0xff, 0xfe, 0xfd],
+            202,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          ),
+        ),
+      );
+      expect(notUtf8.delivered, isTrue);
+      expect(notUtf8.coverageWritten, isNull);
+      expect(
+        ErrorHandler.reportedOnceKeysForTest,
+        contains('dosage-audio-coverage-unreadable'),
+      );
     });
 
     test('carries no sender: identity is bound from the bearer', () async {

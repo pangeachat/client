@@ -472,7 +472,7 @@ class DosageSignalsRepo {
         path: PangeaHttpException.normalizePath(
           Uri.parse(PApiUrls.dosageAudioSignals),
         ),
-        bodyLength: response.body.length,
+        bodyLength: response.bodyBytes.length,
       );
       stack = s;
     }
@@ -485,7 +485,7 @@ class DosageSignalsRepo {
           "signal": "audio-signals",
           "reason": reason,
           "statusCode": response.statusCode,
-          "bodyLength": response.body.length,
+          "bodyLength": response.bodyBytes.length,
         },
       ),
     );
