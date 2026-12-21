@@ -31,7 +31,7 @@ What a learner sees while playing a conversation activity, and when it ends. Fin
 
 ## Voice and emoji tips
 
-- After three typed messages and no voice message, a closable line above the message box says voice earns more XP; otherwise, a subscriber learns about word emojis. A pilot teacher asked for them.
+- After three typed messages and no voice message, a closable line above the message box tells a Pro learner voice earns more XP, else points to word emojis. Without Pro, neither earns XP.
 - One tip per session and per day, hidden while typing or recording, until that mode is used three times.
 
 ## The summary
