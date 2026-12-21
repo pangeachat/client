@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stream_channel/stream_channel.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_session.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_audio_capture.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_partial_model.dart';
@@ -22,10 +23,16 @@ class _FakeCapture implements SttAudioCaptureApi {
     this.startResult = true,
     this.permissionGate,
     this.startGate,
+    this.startError,
+    this.disposeError,
   });
 
   bool permission;
   bool startResult;
+
+  /// When set, `start()` / `dispose()` throw it, as the `record` plugin can.
+  final Object? startError;
+  final Object? disposeError;
 
   /// Optional gates so a test can hold `hasPermission()` / `start()` pending and
   /// interpose a teardown mid-flight (cancellation-safety tests).
@@ -64,6 +71,7 @@ class _FakeCapture implements SttAudioCaptureApi {
     void Function(Object error)? onError,
   }) async {
     if (!permission) return false;
+    if (startError != null) throw startError!;
     _onFrame = onFrame;
     _onError = onError;
     if (startGate != null) await startGate!.future;
@@ -84,6 +92,7 @@ class _FakeCapture implements SttAudioCaptureApi {
     disposeCount++;
     disposed = true;
     await stop();
+    if (disposeError != null) throw disposeError!;
   }
 }
 
@@ -359,6 +368,35 @@ void main() {
       final ok = await session.start();
 
       expect(ok, isFalse);
+    });
+
+    test('capture start throws -> start returns false and reports', () async {
+      ErrorHandler.resetReportedOnceKeysForTest();
+      final capture = _FakeCapture(startError: Exception('mic busy'));
+      final session = buildSession(capture, buildRepo());
+
+      final ok = await session.start();
+
+      expect(ok, isFalse);
+      expect(
+        ErrorHandler.reportedOnceKeysForTest,
+        contains(StreamingSttSession.captureStartFailedKey),
+      );
+    });
+
+    test('capture dispose throws -> teardown completes and reports', () async {
+      ErrorHandler.resetReportedOnceKeysForTest();
+      final capture = _FakeCapture(disposeError: Exception('release failed'));
+      final session = buildSession(capture, buildRepo());
+      expect(await session.start(), isTrue);
+
+      await session.teardown();
+
+      expect(capture.disposed, isTrue);
+      expect(
+        ErrorHandler.reportedOnceKeysForTest,
+        contains(StreamingSttSession.captureDisposeFailedKey),
+      );
     });
 
     test('happy path -> start returns true and capture is running', () async {

@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:meta/meta.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/live_transcript.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_audio_capture.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_partial_model.dart';
@@ -74,6 +75,12 @@ class StreamingSttSession {
     this.frameWatchdogTimeout = const Duration(seconds: 2),
     this.sampleRate = 16000,
   }) : _tempFileWriter = tempFileWriter ?? WavTempFile.write;
+
+  /// The [ErrorHandler.logErrorOnce] key for a mic that threw on start.
+  static const captureStartFailedKey = 'streaming-stt-capture-start-failed';
+
+  /// The [ErrorHandler.logErrorOnce] key for a mic that threw on release.
+  static const captureDisposeFailedKey = 'streaming-stt-capture-dispose-failed';
 
   final SttAudioCaptureApi capture;
   final SttStreamRepo repo;
@@ -265,7 +272,15 @@ class StreamingSttSession {
       final startFuture = capture.start(_onFrame, onError: _onCaptureError);
       _captureStartFuture = startFuture;
       ok = await startFuture;
-    } catch (_) {
+    } catch (e, s) {
+      // The recording falls back to the batch path; the fallback must not be
+      // silent. Once per session: a device whose mic fails fails every take.
+      ErrorHandler.logErrorOnce(
+        key: captureStartFailedKey,
+        e: e,
+        s: s,
+        data: {'reason': 'capture_start_threw'},
+      );
       ok = false;
     }
     // Teardown while capture.start() was in flight waits for this start and then
@@ -517,11 +532,22 @@ class StreamingSttSession {
     if (startFuture != null) {
       try {
         await startFuture;
-      } catch (_) {}
+      } catch (_) {
+        // Only waits for the start to settle: start() reports its failure.
+      }
     }
     try {
       await capture.dispose();
-    } catch (_) {}
+    } catch (e, s) {
+      // A mic that fails to release may stay on. Teardown never throws, so
+      // this is the one place the failure is recorded.
+      ErrorHandler.logErrorOnce(
+        key: captureDisposeFailedKey,
+        e: e,
+        s: s,
+        data: {'reason': 'capture_dispose_threw'},
+      );
+    }
   }
 }
 
