@@ -10930,5 +10930,7 @@
     "activityCallChatRequestSent": "ჩეთის მოთხოვნა გაგზავნილია",
     "activityCallAcceptChatRequest": "ჩეთის მოთხოვნის მიღება",
     "cancelDescriptionPlanNotStarted": "თქვენი ფასიანი გეგმა ჯერ არ დაწყებულა, ამიტომ თანხა არ ჩამოგეჭრებათ. თქვენი უფასო საცდელი პერიოდი გრძელდება {date}-მდე.",
-    "callMicrophoneAskMessage": "Pangea Chat-ს ზარებისთვის მიკროფონი სჭირდება. ნებადართვაზე დასაჭერად."
+    "callMicrophoneAskMessage": "Pangea Chat-ს ზარებისთვის მიკროფონი სჭირდება. ნებადართვაზე დასაჭერად.",
+    "modeTipVoiceMessage": "სცადეთ ხმოვანი შეტყობინების გაგზავნა: ნათქვამი სიტყვები დამატებით XP-ს მოგიტანთ.",
+    "modeTipWordEmoji": "შეეხეთ სიტყვას და მიანიჭეთ მას ემოჯი დამატებითი XP-ის მოსაპოვებლად."
 }

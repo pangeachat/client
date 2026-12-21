@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/features/mode_tips/mode_tip_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/network/urls.dart';
@@ -11,6 +12,7 @@ import 'package:fluffychat/routes/chat/events/streaming_stt/live_transcript.dart
 import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_gate.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_stream_repo.dart';
 import 'package:fluffychat/routes/chat/keyboard_prompt_banner.dart';
+import 'package:fluffychat/routes/chat/mode_tip_banner.dart';
 import 'package:fluffychat/routes/chat/pangea_chat_input_row.dart';
 import 'package:fluffychat/routes/chat/recording_view_model.dart';
 import 'package:fluffychat/routes/chat/reply_display.dart';
@@ -86,6 +88,13 @@ class ChatInputBar extends StatelessWidget {
                               .pangeaController
                               .userController
                               .userL2Code,
+                          child: ModeTipBanner(
+                            signals: controller.room.modeTipSignals(
+                              controller.timeline,
+                            ),
+                            composer: controller.sendController,
+                            isRecording: recordingViewModel.isRecording,
+                          ),
                         ),
                         if (bannerKind != DegradationBannerKind.none)
                           DegradationBanner(

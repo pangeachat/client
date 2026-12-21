@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Kopo ya moqoqo e rometswe",
     "activityCallAcceptChatRequest": "Amohela kopo ea moqoqo",
     "cancelDescriptionPlanNotStarted": "Moralo oa hau o lefuoang ha o so qale, kahoo o ke ke oa lefisoa. Teko ea hau ea mahala e tsoela pele ho fihlela ka la {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat e hloka maekrofounu a hao bakeng sa mehala. Tlanya ho e lumella."
+    "callMicrophoneAskMessage": "Pangea Chat e hloka maekrofounu a hao bakeng sa mehala. Tlanya ho e lumella.",
+    "modeTipVoiceMessage": "Leka ho romela molaetsa wa lentswe: mantswe a buuwang a fumana XP e eketsehileng.",
+    "modeTipWordEmoji": "Tlanya lentswe mme o le fe emoji ho fumana XP e eketsehileng."
 }

@@ -10975,5 +10975,7 @@
     "activityCallChatRequestSent": "Zahteva za klepet poslana",
     "activityCallAcceptChatRequest": "Sprejmi zahtevo za klepet",
     "cancelDescriptionPlanNotStarted": "Vaš plačljivi paket se še ni začel, zato vam ne bomo zaračunali. Vaša brezplačna preizkusna doba se nadaljuje do {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat potrebuje vaš mikrofon za klice. Tapnite za dovoljenje."
+    "callMicrophoneAskMessage": "Pangea Chat potrebuje vaš mikrofon za klice. Tapnite za dovoljenje.",
+    "modeTipVoiceMessage": "Poskusite poslati glasovno sporočilo: izgovorjene besede prinesejo dodatne XP.",
+    "modeTipWordEmoji": "Tapnite besedo in ji dodajte emoji, da si prislužite dodatne XP."
 }

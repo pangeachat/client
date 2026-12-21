@@ -10979,5 +10979,7 @@
     "activityCallChatRequestSent": "Zahtev za ćaskanje poslat",
     "activityCallAcceptChatRequest": "Prihvati zahtev za ćaskanje",
     "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije počeo, tako da vam neće biti naplaćeno. Vaš besplatni probni period traje do {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat-u je potreban vaš mikrofon za pozive. Dodirnite da biste dozvolili."
+    "callMicrophoneAskMessage": "Pangea Chat-u je potreban vaš mikrofon za pozive. Dodirnite da biste dozvolili.",
+    "modeTipVoiceMessage": "Pokušajte da pošaljete glasovnu poruku: izgovorene reči donose dodatni XP.",
+    "modeTipWordEmoji": "Dodirnite reč i dajte joj emotikon da biste zaradili dodatni XP."
 }

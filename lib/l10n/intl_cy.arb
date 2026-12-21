@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Cais sgwrsio wedi'i anfon",
     "activityCallAcceptChatRequest": "Derbyn cais sgwrsio",
     "cancelDescriptionPlanNotStarted": "Nid yw eich cynllun taledig wedi dechrau eto, felly ni chodir tâl arnoch. Mae eich treial am ddim yn parhau tan {date}.",
-    "callMicrophoneAskMessage": "Mae angen eich meicroffon ar Pangea Chat ar gyfer galwadau. Tapiwch i'w ganiatáu."
+    "callMicrophoneAskMessage": "Mae angen eich meicroffon ar Pangea Chat ar gyfer galwadau. Tapiwch i'w ganiatáu.",
+    "modeTipVoiceMessage": "Ceisiwch anfon neges lais: mae geiriau llafar yn ennill XP ychwanegol.",
+    "modeTipWordEmoji": "Tapiwch air a rhowch emoji iddo i ennill XP ychwanegol."
 }

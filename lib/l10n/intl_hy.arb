@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Զրույցի հարցումն ուղարկված է",
     "activityCallAcceptChatRequest": "Ընդունել զրույցի հարցումը",
     "cancelDescriptionPlanNotStarted": "Ձեր վճարովի պլանը դեռ չի սկսվել, ուստի ձեզանից գումար չի գանձվի։ Ձեր անվճար փորձաշրջանը կշարունակվի մինչև {date}։",
-    "callMicrophoneAskMessage": "Pangea Chat-ին անհրաժեշտ է ձեր խոսափողը զանգերի համար։ Սեղմեք՝ թույլ տալու համար։"
+    "callMicrophoneAskMessage": "Pangea Chat-ին անհրաժեշտ է ձեր խոսափողը զանգերի համար։ Սեղմեք՝ թույլ տալու համար։",
+    "modeTipVoiceMessage": "Փորձեք ձայնային հաղորդագրություն ուղարկել. խոսակցական բառերը լրացուցիչ XP են վաստակում։",
+    "modeTipWordEmoji": "Հպեք բառին և տվեք դրան էմոջի՝ լրացուցիչ XP վաստակելու համար։"
 }

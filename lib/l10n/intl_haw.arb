@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Ua hoʻouna ʻia ke noi kamaʻilio",
     "activityCallAcceptChatRequest": "ʻAe i ke noi kamaʻilio",
     "cancelDescriptionPlanNotStarted": "ʻAʻole i hoʻomaka kāu hoʻolālā uku, no laila ʻaʻole ʻoe e uku ʻia. Ke hoʻomau nei kāu hoʻāʻo manuahi a hiki i ka lā {date}.",
-    "callMicrophoneAskMessage": "Pono ʻo Pangea Chat i kāu microphone no nā kelepona. Kaomi e ʻae."
+    "callMicrophoneAskMessage": "Pono ʻo Pangea Chat i kāu microphone no nā kelepona. Kaomi e ʻae.",
+    "modeTipVoiceMessage": "E hoʻāʻo e hoʻouna i kahi leka leo: ʻo nā ʻōlelo i haʻi ʻia e loaʻa ai ka XP hou.",
+    "modeTipWordEmoji": "E kaomi i kahi huaʻōlelo a hāʻawi i kahi emoji e loaʻa ai ka XP hou."
 }

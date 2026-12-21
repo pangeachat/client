@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Iarrtas cabadaich air a chur",
     "activityCallAcceptChatRequest": "Gabh ri iarrtas cabadaich",
     "cancelDescriptionPlanNotStarted": "Chan eil am plana pàighte agad air tòiseachadh fhathast, mar sin cha tèid cosgais a chur ort. Leanaidh an deuchainn an-asgaidh agad gu {date}.",
-    "callMicrophoneAskMessage": "Tha feum aig Pangea Chat air a’ mhicreofon agad airson gairmean. Tap air gus a cheadachadh."
+    "callMicrophoneAskMessage": "Tha feum aig Pangea Chat air a’ mhicreofon agad airson gairmean. Tap air gus a cheadachadh.",
+    "modeTipVoiceMessage": "Feuch teachdaireachd-gutha a chur: cosnaidh faclan labhairt XP a bharrachd.",
+    "modeTipWordEmoji": "Tap air facal agus thoir emoji dha gus XP a bharrachd a chosnadh."
 }

@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Заявката за чат е изпратена",
     "activityCallAcceptChatRequest": "Приемане на заявка за чат",
     "cancelDescriptionPlanNotStarted": "Вашият платен план все още не е започнал, така че няма да бъдете таксувани. Безплатният ви пробен период продължава до {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat се нуждае от микрофона ви за разговори. Докоснете, за да разрешите."
+    "callMicrophoneAskMessage": "Pangea Chat се нуждае от микрофона ви за разговори. Докоснете, за да разрешите.",
+    "modeTipVoiceMessage": "Опитайте да изпратите гласово съобщение: изговорените думи носят допълнителен XP.",
+    "modeTipWordEmoji": "Докоснете дума и ѝ дайте емоджи, за да спечелите допълнителен XP."
 }

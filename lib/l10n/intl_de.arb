@@ -10023,5 +10023,7 @@
     "activityCallChatRequestSent": "Chat-Anfrage gesendet",
     "activityCallAcceptChatRequest": "Chat-Anfrage annehmen",
     "cancelDescriptionPlanNotStarted": "Ihr kostenpflichtiger Plan hat noch nicht begonnen, daher wird Ihnen nichts berechnet. Ihre kostenlose Testphase läuft noch bis zum {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat benötigt Ihr Mikrofon für Anrufe. Tippen Sie, um dies zuzulassen."
+    "callMicrophoneAskMessage": "Pangea Chat benötigt Ihr Mikrofon für Anrufe. Tippen Sie, um dies zuzulassen.",
+    "modeTipVoiceMessage": "Versuche, eine Sprachnachricht zu senden: gesprochene Wörter bringen zusätzliche XP.",
+    "modeTipWordEmoji": "Tippe auf ein Wort und gib ihm ein Emoji, um zusätzliche XP zu verdienen."
 }

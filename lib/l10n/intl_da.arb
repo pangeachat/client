@@ -10950,5 +10950,7 @@
     "activityCallChatRequestSent": "Chatanmodning sendt",
     "activityCallAcceptChatRequest": "Accepter chatanmodning",
     "cancelDescriptionPlanNotStarted": "Dit betalte abonnement er ikke startet endnu, så du bliver ikke opkrævet. Din gratis prøveperiode fortsætter indtil {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat skal bruge din mikrofon til opkald. Tryk for at give tilladelse."
+    "callMicrophoneAskMessage": "Pangea Chat skal bruge din mikrofon til opkald. Tryk for at give tilladelse.",
+    "modeTipVoiceMessage": "Prøv at sende en talebesked: Talte ord giver ekstra XP.",
+    "modeTipWordEmoji": "Tryk på et ord, og giv det en emoji for at optjene ekstra XP."
 }

@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Дархости чат фиристода шуд",
     "activityCallAcceptChatRequest": "Қабули дархости чат",
     "cancelDescriptionPlanNotStarted": "Нақшаи пулакии шумо ҳанӯз оғоз нашудааст, аз ин рӯ аз шумо маблағ ситонида намешавад. Озмоиши ройгони шумо то {date} идома меёбад.",
-    "callMicrophoneAskMessage": "Барои зангҳо Pangea Chat ба микрофони шумо ниёз дорад. Барои иҷозат додан ламс кунед."
+    "callMicrophoneAskMessage": "Барои зангҳо Pangea Chat ба микрофони шумо ниёз дорад. Барои иҷозат додан ламс кунед.",
+    "modeTipVoiceMessage": "Кӯшиш кунед, ки паёми овозӣ фиристед: калимаҳои гуфташуда XP-и иловагӣ медиҳанд.",
+    "modeTipWordEmoji": "Ба калима ламс кунед ва ба он эмодзи диҳед, то XP-и иловагӣ ба даст оред."
 }

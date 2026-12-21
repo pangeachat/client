@@ -10524,5 +10524,7 @@
     "activityCallChatRequestSent": "Žádost o chat odeslána",
     "activityCallAcceptChatRequest": "Přijmout žádost o chat",
     "cancelDescriptionPlanNotStarted": "Váš placený plán ještě nezačal, takže vám nebudou účtovány žádné poplatky. Vaše bezplatná zkušební verze pokračuje do {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat potřebuje pro hovory váš mikrofon. Klepnutím povolíte."
+    "callMicrophoneAskMessage": "Pangea Chat potřebuje pro hovory váš mikrofon. Klepnutím povolíte.",
+    "modeTipVoiceMessage": "Zkuste poslat hlasovou zprávu: mluvená slova získávají extra XP.",
+    "modeTipWordEmoji": "Klepněte na slovo a dejte mu emoji, abyste získali extra XP."
 }

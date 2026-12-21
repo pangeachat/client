@@ -7160,5 +7160,13 @@
     "callMicrophoneAskMessage": "Pangea Chat needs your microphone for calls. Tap to allow it.",
     "@callMicrophoneAskMessage": {
         "description": "iPhone only. Body of the same notification when iOS has never asked for the microphone, as when the first call comes before any other microphone use. Tapping it opens Pangea Chat, which shows iOS's own microphone prompt."
+    },
+    "modeTipVoiceMessage": "Try sending a voice message: spoken words earn extra XP.",
+    "@modeTipVoiceMessage": {
+        "description": "Small closable tip above the message box in an activity, shown to a learner who has only typed so far"
+    },
+    "modeTipWordEmoji": "Tap a word and give it an emoji to earn extra XP.",
+    "@modeTipWordEmoji": {
+        "description": "Small closable tip above the message box in an activity, pointing a subscriber to the emoji choice on a word's card"
     }
 }

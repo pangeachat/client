@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Чат суроосу жөнөтүлдү",
     "activityCallAcceptChatRequest": "Чат суроосун кабыл алуу",
     "cancelDescriptionPlanNotStarted": "Сиздин акы төлөнүүчү планыңыз азырынча башталган жок, андыктан сизден акы алынбайт. Акысыз сыноо мөөнөтүңүз {date} чейин уланат.",
-    "callMicrophoneAskMessage": "Чакыруулар үчүн Pangea Chat'ка микрофонуңуз керек. Уруксат берүү үчүн таптаңыз."
+    "callMicrophoneAskMessage": "Чакыруулар үчүн Pangea Chat'ка микрофонуңуз керек. Уруксат берүү үчүн таптаңыз.",
+    "modeTipVoiceMessage": "Үн билдирүү жөнөтүп көрүңүз: айтылган сөздөр кошумча XP берет.",
+    "modeTipWordEmoji": "Кошумча XP алуу үчүн сөздү басып, ага эмодзи бериңиз."
 }

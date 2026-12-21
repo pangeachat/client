@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Kua tukuna te tono kōrerorero",
     "activityCallAcceptChatRequest": "Whakaae ki te tono kōrerorero",
     "cancelDescriptionPlanNotStarted": "Kāore anō tō mahere utu kia tīmata, nō reira e kore koe e utua. Ka haere tonu tō wā whakamātautau kore utu āpōpō {date}.",
-    "callMicrophoneAskMessage": "Me whai hopuoro a Pangea Chat mō ngā waea. Pāwhiritia kia whakaaetia."
+    "callMicrophoneAskMessage": "Me whai hopuoro a Pangea Chat mō ngā waea. Pāwhiritia kia whakaaetia.",
+    "modeTipVoiceMessage": "Whakamātauria te tuku karere reo: ka whiwhi XP anō ngā kupu kōrero.",
+    "modeTipWordEmoji": "Pāwhiritia he kupu ka hoatu he emoji ki a ia kia whiwhi XP anō."
 }

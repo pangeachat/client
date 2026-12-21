@@ -10339,5 +10339,7 @@
     "activityCallChatRequestSent": "تم إرسال طلب المحادثة",
     "activityCallAcceptChatRequest": "قبول طلب الدردشة",
     "cancelDescriptionPlanNotStarted": "خطتك المدفوعة لم تبدأ بعد، لذلك لن يتم تحصيل أي رسوم منك. ستستمر تجربتك المجانية حتى {date}.",
-    "callMicrophoneAskMessage": "يحتاج Pangea Chat إلى الميكروفون الخاص بك للمكالمات. انقر للسماح بذلك."
+    "callMicrophoneAskMessage": "يحتاج Pangea Chat إلى الميكروفون الخاص بك للمكالمات. انقر للسماح بذلك.",
+    "modeTipVoiceMessage": "جرّب إرسال رسالة صوتية: الكلمات المنطوقة تكسبك نقاط خبرة إضافية.",
+    "modeTipWordEmoji": "اضغط على كلمة وأعطها رمزًا تعبيريًا لكسب نقاط خبرة إضافية."
 }

@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "چیٹ کی درخواست بھیج دی گئی",
     "activityCallAcceptChatRequest": "چیٹ کی درخواست قبول کریں",
     "cancelDescriptionPlanNotStarted": "آپ کا ادا شدہ پلان ابھی شروع نہیں ہوا ہے، لہذا آپ سے چارج نہیں کیا جائے گا۔ آپ کا مفت ٹرائل {date} تک جاری رہے گا۔",
-    "callMicrophoneAskMessage": "کالز کے لیے Pangea Chat کو آپ کے مائیکروفون کی ضرورت ہے۔ اجازت دینے کے لیے ٹیپ کریں۔"
+    "callMicrophoneAskMessage": "کالز کے لیے Pangea Chat کو آپ کے مائیکروفون کی ضرورت ہے۔ اجازت دینے کے لیے ٹیپ کریں۔",
+    "modeTipVoiceMessage": "صوتی پیغام بھیجنے کی کوشش کریں: بولے گئے الفاظ سے اضافی XP حاصل کریں۔",
+    "modeTipWordEmoji": "کسی لفظ پر ٹیپ کریں اور اضافی XP حاصل کرنے کے لیے اسے ایموجی دیں۔"
 }

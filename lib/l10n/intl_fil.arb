@@ -10890,5 +10890,7 @@
     "activityCallChatRequestSent": "Naipadala na ang kahilingan sa chat",
     "activityCallAcceptChatRequest": "Tanggapin ang kahilingan sa chat",
     "cancelDescriptionPlanNotStarted": "Hindi pa nagsisimula ang iyong bayad na plano, kaya hindi ka sisingilin. Magpapatuloy ang iyong libreng trial hanggang {date}.",
-    "callMicrophoneAskMessage": "Kailangan ng Pangea Chat ang iyong mikropono para sa mga tawag. I-tap para payagan ito."
+    "callMicrophoneAskMessage": "Kailangan ng Pangea Chat ang iyong mikropono para sa mga tawag. I-tap para payagan ito.",
+    "modeTipVoiceMessage": "Subukang magpadala ng voice message: ang mga salitang sinasalita ay nakakakuha ng dagdag na XP.",
+    "modeTipWordEmoji": "I-tap ang isang salita at lagyan ito ng emoji para makakuha ng dagdag na XP."
 }

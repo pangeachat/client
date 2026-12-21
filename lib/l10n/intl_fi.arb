@@ -10073,5 +10073,7 @@
     "activityCallChatRequestSent": "Keskustelupyyntö lähetetty",
     "activityCallAcceptChatRequest": "Hyväksy keskustelupyyntö",
     "cancelDescriptionPlanNotStarted": "Maksullinen tilauksesi ei ole vielä alkanut, joten sinua ei veloiteta. Ilmainen kokeilujaksosi jatkuu {date} asti.",
-    "callMicrophoneAskMessage": "Pangea Chat tarvitsee mikrofonisi puheluita varten. Napauta salliaksesi sen."
+    "callMicrophoneAskMessage": "Pangea Chat tarvitsee mikrofonisi puheluita varten. Napauta salliaksesi sen.",
+    "modeTipVoiceMessage": "Kokeile ääniviestiä: puhutut sanat tuottavat lisä-XP:tä.",
+    "modeTipWordEmoji": "Napauta sanaa ja anna sille emoji ansaitaksesi lisä-XP:tä."
 }

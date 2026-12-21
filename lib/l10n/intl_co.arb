@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Dumanda di chjachjarata mandata",
     "activityCallAcceptChatRequest": "Accetta a dumanda di chjachjarata",
     "cancelDescriptionPlanNotStarted": "U vostru pianu pagatu ùn hè ancu principiatu, dunque ùn vi sarà micca addebitatu. A vostra prova gratuita cuntinueghja finu à u {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat hà bisognu di u vostru microfonu per e chjame. Toccate per permette."
+    "callMicrophoneAskMessage": "Pangea Chat hà bisognu di u vostru microfonu per e chjame. Toccate per permette.",
+    "modeTipVoiceMessage": "Pruvate à mandà un messagiu vocale: e parolle parlate guadagnanu XP in più.",
+    "modeTipWordEmoji": "Toccate una parolla è date li un emoji per guadagnà XP in più."
 }

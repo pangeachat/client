@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Chikumbiro chekutaura chatumirwa",
     "activityCallAcceptChatRequest": "Gamuchira chikumbiro chekutaura",
     "cancelDescriptionPlanNotStarted": "Chirongwa chako chabhadharwa hachisati chatanga, saka hauzobhadhariswa. Yako yemahara yekuyedza inoenderera kusvika {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat inoda maikorofoni yako yekufona. Dhonza kuti ubvumire."
+    "callMicrophoneAskMessage": "Pangea Chat inoda maikorofoni yako yekufona. Dhonza kuti ubvumire.",
+    "modeTipVoiceMessage": "Edza kutumira meseji yezwi: mazwi akataurwa anowana mamwe maXP.",
+    "modeTipWordEmoji": "Tinya izwi woripa emoji kuti uwane mamwe maXP."
 }

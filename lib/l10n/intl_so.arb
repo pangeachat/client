@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Codsi sheekeysi waa la diray",
     "activityCallAcceptChatRequest": "Aqbal codsiga sheekaysiga",
     "cancelDescriptionPlanNotStarted": "Qorshahaaga lacagta ah weli ma bilaaban, markaa lacag lagama qaadi doono. Tijaabadaada bilaashka ah waxay sii soconaysaa ilaa {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat waxa ay u baahan tahay makarafoonkaaga wicitaanada. Taabo si aad u ogolaato."
+    "callMicrophoneAskMessage": "Pangea Chat waxa ay u baahan tahay makarafoonkaaga wicitaanada. Taabo si aad u ogolaato.",
+    "modeTipVoiceMessage": "Isku day inaad dirto fariin cod ah: ereyada la hadlay waxay kasbadaan XP dheeraad ah.",
+    "modeTipWordEmoji": "Taabo erey oo sii emoji si aad u kasbato XP dheeraad ah."
 }

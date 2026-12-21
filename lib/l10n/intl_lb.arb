@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Chatufro geschéckt",
     "activityCallAcceptChatRequest": "Chatufro unhuelen",
     "cancelDescriptionPlanNotStarted": "Äre bezuelte Plang huet nach net ugefaangen, dofir gitt Dir net verrechent. Är gratis Testperiod leeft weider bis den {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat brauch Äre Mikrofon fir Uriff. Tippt fir et z'erlaben."
+    "callMicrophoneAskMessage": "Pangea Chat brauch Äre Mikrofon fir Uriff. Tippt fir et z'erlaben.",
+    "modeTipVoiceMessage": "Probéier eng Stëmmmeldung ze schécken: geschwate Wierder verdéngen extra XP.",
+    "modeTipWordEmoji": "Tipp op e Wuert a gëff him en Emoji fir extra XP ze verdéngen."
 }

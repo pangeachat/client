@@ -10548,5 +10548,7 @@
     "activityCallChatRequestSent": "Chattförfrågan skickad",
     "activityCallAcceptChatRequest": "Acceptera chattförfrågan",
     "cancelDescriptionPlanNotStarted": "Din betalplan har inte startat än, så du kommer inte att debiteras. Din kostnadsfria provperiod fortsätter till {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat behöver din mikrofon för samtal. Tryck för att tillåta det."
+    "callMicrophoneAskMessage": "Pangea Chat behöver din mikrofon för samtal. Tryck för att tillåta det.",
+    "modeTipVoiceMessage": "Prova att skicka ett röstmeddelande: talade ord ger extra XP.",
+    "modeTipWordEmoji": "Tryck på ett ord och ge det en emoji för att tjäna extra XP."
 }

@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Xa lus thov sib tham lawm",
     "activityCallAcceptChatRequest": "Txais kev thov sib tham",
     "cancelDescriptionPlanNotStarted": "Koj qhov phiaj xwm them nyiaj tseem tsis tau pib, yog li koj yuav tsis raug nqi. Koj qhov kev sim dawb tseem txuas ntxiv mus txog rau {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat xav tau koj lub microphone rau kev hu. Coj mus rhiab kom tso cai."
+    "callMicrophoneAskMessage": "Pangea Chat xav tau koj lub microphone rau kev hu. Coj mus rhiab kom tso cai.",
+    "modeTipVoiceMessage": "Sim mus xa ib tsab lus hais: cov lus hais tau XP ntxiv.",
+    "modeTipWordEmoji": "Coj tus lus thiab muab ib lub emoji rau nws kom tau XP ntxiv."
 }

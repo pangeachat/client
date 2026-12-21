@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Kletsversoek gestuur",
     "activityCallAcceptChatRequest": "Aanvaar kletsversoek",
     "cancelDescriptionPlanNotStarted": "Jou betaalde plan het nog nie begin nie, so jy sal nie gehef word nie. Jou gratis proeftydperk duur voort tot {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat benodig jou mikrofoon vir oproepe. Tik om toe te laat."
+    "callMicrophoneAskMessage": "Pangea Chat benodig jou mikrofoon vir oproepe. Tik om toe te laat.",
+    "modeTipVoiceMessage": "Probeer 'n stemboodskap stuur: gesproke woorde verdien ekstra XP.",
+    "modeTipWordEmoji": "Tik op 'n woord en gee dit 'n emoji om ekstra XP te verdien."
 }

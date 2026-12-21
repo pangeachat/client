@@ -10662,5 +10662,7 @@
     "activityCallChatRequestSent": "ส่งคำขอแชทแล้ว",
     "activityCallAcceptChatRequest": "ยอมรับคำขอแชท",
     "cancelDescriptionPlanNotStarted": "แผนบริการแบบชำระเงินของคุณยังไม่เริ่ม ดังนั้นคุณจะไม่ถูกเรียกเก็บเงิน ช่วงทดลองใช้ฟรีของคุณจะดำเนินต่อไปจนถึงวันที่ {date}",
-    "callMicrophoneAskMessage": "Pangea Chat ต้องการใช้ไมโครโฟนของคุณสำหรับการโทร แตะเพื่ออนุญาต"
+    "callMicrophoneAskMessage": "Pangea Chat ต้องการใช้ไมโครโฟนของคุณสำหรับการโทร แตะเพื่ออนุญาต",
+    "modeTipVoiceMessage": "ลองส่งข้อความเสียงดูสิ: คำพูดที่เปล่งออกมาจะได้รับ XP เพิ่มเติม",
+    "modeTipWordEmoji": "แตะคำแล้วใส่อีโมจิเพื่อรับ XP เพิ่มเติม"
 }

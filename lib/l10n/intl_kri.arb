@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Chat request don send",
     "activityCallAcceptChatRequest": "Aksept chat rikwes",
     "cancelDescriptionPlanNotStarted": "Yu pe plan nɔ stat yet, so dɛn nɔ go chaj yu. Yu fri trayal go kɔntinyu te {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat nid yu maykrofon fɔ kɔl dɛn. Tap fɔ alaw am."
+    "callMicrophoneAskMessage": "Pangea Chat nid yu maykrofon fɔ kɔl dɛn. Tap fɔ alaw am.",
+    "modeTipVoiceMessage": "Tray foh sen voys mesaj: toktok we yu kin toktok de go gi yu ekstra XP.",
+    "modeTipWordEmoji": "Tap wan wod ɛn gi am wan ɛmoji foh gɛt ekstra XP."
 }

@@ -10163,5 +10163,7 @@
     "activityCallChatRequestSent": "Sol·licitud de xat enviada",
     "activityCallAcceptChatRequest": "Acceptar sol·licitud de xat",
     "cancelDescriptionPlanNotStarted": "El teu pla de pagament encara no ha començat, així que no se't cobrarà. La teva prova gratuïta continua fins al {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat necessita el teu micròfon per a les trucades. Toca per permetre-ho."
+    "callMicrophoneAskMessage": "Pangea Chat necessita el teu micròfon per a les trucades. Toca per permetre-ho.",
+    "modeTipVoiceMessage": "Prova d'enviar un missatge de veu: les paraules parlades guanyen XP addicional.",
+    "modeTipWordEmoji": "Toca una paraula i posa-li un emoji per guanyar XP addicional."
 }

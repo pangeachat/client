@@ -10036,5 +10036,7 @@
     "activityCallChatRequestSent": "Запит на чат надіслано",
     "activityCallAcceptChatRequest": "Прийняти запит на чат",
     "cancelDescriptionPlanNotStarted": "Ваш платний план ще не розпочався, тому з вас не стягуватиметься плата. Ваша безкоштовна пробна версія діє до {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat потрібен ваш мікрофон для дзвінків. Натисніть, щоб дозволити."
+    "callMicrophoneAskMessage": "Pangea Chat потрібен ваш мікрофон для дзвінків. Натисніть, щоб дозволити.",
+    "modeTipVoiceMessage": "Спробуйте надіслати голосове повідомлення: розмовні слова приносять додаткові XP.",
+    "modeTipWordEmoji": "Торкніться слова та додайте до нього емодзі, щоб отримати додаткові XP."
 }

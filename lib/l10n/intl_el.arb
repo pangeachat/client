@@ -10905,5 +10905,7 @@
     "activityCallChatRequestSent": "Το αίτημα συνομιλίας εστάλη",
     "activityCallAcceptChatRequest": "Αποδοχή αιτήματος συνομιλίας",
     "cancelDescriptionPlanNotStarted": "Το πρόγραμμά σας επί πληρωμή δεν έχει ξεκινήσει ακόμα, οπότε δεν θα χρεωθείτε. Η δωρεάν δοκιμή σας συνεχίζεται μέχρι τις {date}.",
-    "callMicrophoneAskMessage": "Το Pangea Chat χρειάζεται το μικρόφωνό σας για κλήσεις. Πατήστε για να το επιτρέψετε."
+    "callMicrophoneAskMessage": "Το Pangea Chat χρειάζεται το μικρόφωνό σας για κλήσεις. Πατήστε για να το επιτρέψετε.",
+    "modeTipVoiceMessage": "Δοκιμάστε να στείλετε ένα φωνητικό μήνυμα: οι προφορικές λέξεις κερδίζουν επιπλέον XP.",
+    "modeTipWordEmoji": "Πατήστε μια λέξη και δώστε της ένα emoji για να κερδίσετε επιπλέον XP."
 }

@@ -10036,5 +10036,7 @@
     "activityCallChatRequestSent": "聊天请求已发送",
     "activityCallAcceptChatRequest": "接受聊天请求",
     "cancelDescriptionPlanNotStarted": "您的付费计划尚未开始，因此不会向您收费。您的免费试用将持续到 {date}。",
-    "callMicrophoneAskMessage": "Pangea Chat 需要使用您的麦克风进行通话。点击以允许。"
+    "callMicrophoneAskMessage": "Pangea Chat 需要使用您的麦克风进行通话。点击以允许。",
+    "modeTipVoiceMessage": "尝试发送语音消息：说出单词可获得额外经验值。",
+    "modeTipWordEmoji": "点击一个单词并为其添加表情符号，可获得额外经验值。"
 }

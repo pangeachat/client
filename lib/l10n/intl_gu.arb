@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "ચેટ વિનંતી મોકલી",
     "activityCallAcceptChatRequest": "ચેટ વિનંતી સ્વીકારો",
     "cancelDescriptionPlanNotStarted": "તમારો પેઇડ પ્લાન હજી શરૂ થયો નથી, તેથી તમારી પાસેથી શુલ્ક લેવામાં આવશે નહીં. તમારી મફત અજમાયશ {date} સુધી ચાલુ રહેશે.",
-    "callMicrophoneAskMessage": "કૉલ્સ માટે Pangea Chat ને તમારા માઇક્રોફોનની જરૂર છે. તેને મંજૂરી આપવા માટે ટેપ કરો."
+    "callMicrophoneAskMessage": "કૉલ્સ માટે Pangea Chat ને તમારા માઇક્રોફોનની જરૂર છે. તેને મંજૂરી આપવા માટે ટેપ કરો.",
+    "modeTipVoiceMessage": "વૉઇસ મેસેજ મોકલવાનો પ્રયાસ કરો: બોલાયેલા શબ્દોથી વધારાના XP મળે છે.",
+    "modeTipWordEmoji": "વધારાના XP મેળવવા માટે કોઈ શબ્દ પર ટૅપ કરો અને તેને ઇમોજી આપો."
 }

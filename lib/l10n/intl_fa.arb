@@ -10124,5 +10124,7 @@
     "activityCallChatRequestSent": "درخواست چت ارسال شد",
     "activityCallAcceptChatRequest": "پذیرفتن درخواست چت",
     "cancelDescriptionPlanNotStarted": "طرح پولی شما هنوز شروع نشده است، بنابراین هزینه‌ای از شما کسر نخواهد شد. دوره آزمایشی رایگان شما تا {date} ادامه دارد.",
-    "callMicrophoneAskMessage": "Pangea Chat برای تماس‌ها به میکروفون شما نیاز دارد. برای اجازه دادن ضربه بزنید."
+    "callMicrophoneAskMessage": "Pangea Chat برای تماس‌ها به میکروفون شما نیاز دارد. برای اجازه دادن ضربه بزنید.",
+    "modeTipVoiceMessage": "ارسال پیام صوتی را امتحان کنید: کلمات گفتاری XP بیشتری کسب می‌کنند.",
+    "modeTipWordEmoji": "روی یک کلمه ضربه بزنید و یک ایموجی به آن بدهید تا XP بیشتری کسب کنید."
 }

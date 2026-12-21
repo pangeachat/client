@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Чат сұрауы жіберілді",
     "activityCallAcceptChatRequest": "Чат сұрауын қабылдау",
     "cancelDescriptionPlanNotStarted": "Ақылы жоспарыңыз әлі басталған жоқ, сондықтан сізден ақы алынбайды. Тегін сынақ мерзіміңіз {date} дейін жалғасады.",
-    "callMicrophoneAskMessage": "Pangea Chat қоңыраулар үшін микрофоныңызды қажет етеді. Рұқсат беру үшін түртіңіз."
+    "callMicrophoneAskMessage": "Pangea Chat қоңыраулар үшін микрофоныңызды қажет етеді. Рұқсат беру үшін түртіңіз.",
+    "modeTipVoiceMessage": "Дауыстық хабарлама жіберіп көріңіз: айтылған сөздер қосымша XP береді.",
+    "modeTipWordEmoji": "Сөзді түртіп, қосымша XP алу үшін оған эмодзи беріңіз."
 }

@@ -10036,5 +10036,7 @@
     "activityCallChatRequestSent": "Chatverzoek verzonden",
     "activityCallAcceptChatRequest": "Chatverzoek accepteren",
     "cancelDescriptionPlanNotStarted": "Je betaalde abonnement is nog niet gestart, dus er worden geen kosten in rekening gebracht. Je gratis proefperiode loopt door tot {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat heeft je microfoon nodig voor gesprekken. Tik om dit toe te staan."
+    "callMicrophoneAskMessage": "Pangea Chat heeft je microfoon nodig voor gesprekken. Tik om dit toe te staan.",
+    "modeTipVoiceMessage": "Probeer een spraakbericht te sturen: gesproken woorden leveren extra XP op.",
+    "modeTipWordEmoji": "Tik op een woord en geef het een emoji om extra XP te verdienen."
 }

@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Chatforespørsel sendt",
     "activityCallAcceptChatRequest": "Godta chatforespørsel",
     "cancelDescriptionPlanNotStarted": "Din betalte plan har ikke startet ennå, så du blir ikke belastet. Din gratis prøveperiode fortsetter til {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat trenger mikrofonen din for samtaler. Trykk for å tillate."
+    "callMicrophoneAskMessage": "Pangea Chat trenger mikrofonen din for samtaler. Trykk for å tillate.",
+    "modeTipVoiceMessage": "Prøv å sende en talemelding: talte ord gir ekstra XP.",
+    "modeTipWordEmoji": "Trykk på et ord og gi det en emoji for å tjene ekstra XP."
 }

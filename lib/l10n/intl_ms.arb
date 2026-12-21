@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Permintaan sembang dihantar",
     "activityCallAcceptChatRequest": "Terima permintaan sembang",
     "cancelDescriptionPlanNotStarted": "Pelan berbayar anda belum bermula, jadi anda tidak akan dicaj. Percubaan percuma anda diteruskan sehingga {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat memerlukan mikrofon anda untuk panggilan. Ketik untuk membenarkannya."
+    "callMicrophoneAskMessage": "Pangea Chat memerlukan mikrofon anda untuk panggilan. Ketik untuk membenarkannya.",
+    "modeTipVoiceMessage": "Cuba hantar mesej suara: perkataan yang dituturkan mendapat XP tambahan.",
+    "modeTipWordEmoji": "Ketik perkataan dan berikan emoji untuk mendapatkan XP tambahan."
 }
