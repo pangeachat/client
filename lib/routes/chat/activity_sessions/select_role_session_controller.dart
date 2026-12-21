@@ -199,8 +199,10 @@ class SelectRoleSessionController extends State<SelectRoleSession>
     if (activityRoom != null && activityRoom.membership == Membership.join) {
       await showFutureLoadingDialog(
         context: context,
-        future: () =>
-            activityRoom.joinActivity(activity.roles[selectedRoleId]!),
+        future: () => activityRoom.joinActivity(
+          activity.roles[selectedRoleId]!,
+          plan: activity,
+        ),
       );
     } else if (widget.roomId != null) {
       await showFutureLoadingDialog(context: context, future: _joinActivity);
@@ -331,7 +333,10 @@ class SelectRoleSessionController extends State<SelectRoleSession>
         true,
       );
 
-      await room()!.joinActivity(activity.roles[_selectedRoleId]!);
+      await room()!.joinActivity(
+        activity.roles[_selectedRoleId]!,
+        plan: activity,
+      );
     } catch (e) {
       if (e is! RoleException) {
         rethrow;

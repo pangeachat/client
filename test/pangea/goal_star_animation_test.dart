@@ -105,4 +105,29 @@ void main() {
     expect(firstCloses, 1);
     expect(secondCloses, 1);
   });
+
+  group('timedOutLate', () {
+    final start = DateTime.utc(2026, 12, 5, 22, 54);
+
+    test('a timeout that fired on time is a star that did not fly', () {
+      expect(
+        GoalStarAnimation.timedOutLate(
+          start,
+          start.add(GoalStarAnimation.closeTimeout),
+        ),
+        isFalse,
+      );
+    });
+
+    test('a timeout that fired on wake, long after, is the device '
+        'sleeping (CLIENT-D8S)', () {
+      expect(
+        GoalStarAnimation.timedOutLate(
+          start,
+          start.add(const Duration(minutes: 25)),
+        ),
+        isTrue,
+      );
+    });
+  });
 }
