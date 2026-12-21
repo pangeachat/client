@@ -235,9 +235,19 @@ class TtsController {
   /// A voice the learner picked passes the gate (#10025): a picked server
   /// voice plays from the server, and a picked device voice plays whatever its
   /// quality, as long as the device still has it.
-  static Future<bool> hasKnownGoodVoiceFor(String langCode) async {
+  ///
+  /// [serverVoices] are a settings page's picks before they sync; omitted,
+  /// the profile's are used.
+  static Future<bool> hasKnownGoodVoiceFor(
+    String langCode, {
+    Map<String, String>? serverVoices,
+  }) async {
     await setAvailableLanguages();
-    final pick = TtsVoicePicks.current(langCode);
+    final pick = TtsVoicePicks.current(
+      langCode,
+      hasDeviceVoice: hasDeviceVoice,
+      serverVoices: serverVoices,
+    );
     if (pick.serverVoice != null) return true;
     return TtsRouting.selectVoice(
       _voices,
@@ -707,7 +717,10 @@ class TtsController {
       // A voice the learner picked wins over the activity's region and the
       // quality bar (#10025). A picked server voice sends every playback to
       // the server, read-aloud included: the learner chose that cost.
-      final pick = TtsVoicePicks.current(playbackLangCode);
+      final pick = TtsVoicePicks.current(
+        playbackLangCode,
+        hasDeviceVoice: hasDeviceVoice,
+      );
       final serverVoice = pick.serverVoice;
       final selection = TtsRouting.selectVoice(
         _voices,

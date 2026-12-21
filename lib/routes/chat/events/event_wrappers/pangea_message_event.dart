@@ -37,6 +37,7 @@ import 'package:fluffychat/routes/chat/events/streaming_stt/stt_provenance.dart'
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_repo.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_request_model.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_response_model.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_controller.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/tts_routing.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/tts_voice_picks.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_repo.dart';
@@ -798,7 +799,10 @@ class PangeaMessageEvent {
     // A server voice the learner picked gets audio of its own too; a device
     // voice the learner picked does not play here, where the audio comes
     // from the server so each word can be highlighted (#10025).
-    final voice = TtsVoicePicks.current(audioLangCode).serverVoice;
+    final voice = TtsVoicePicks.current(
+      audioLangCode,
+      hasDeviceVoice: TtsController.hasDeviceVoice,
+    ).serverVoice;
     if (_getTextToSpeechLocal(audioLangCode, messageDisplayText, voice) ==
         null) {
       await _loadOlderRelatedEvents();

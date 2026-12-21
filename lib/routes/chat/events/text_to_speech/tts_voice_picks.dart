@@ -30,12 +30,14 @@ class TtsVoicePicks {
   /// The pick that applies when [playbackLangCode] is spoken: the learner's
   /// pick for [targetLanguage] when that is the language being played, and
   /// Auto otherwise. A device pick on this device wins over a server pick in
-  /// the profile. A server voice plays from the server, which is Pro-only, so
-  /// without Pro a server pick is Auto.
+  /// the profile, unless the device no longer has that voice. A server voice
+  /// plays from the server, which is Pro-only, so without Pro a server pick
+  /// is Auto.
   static TtsVoicePick resolve({
     required String playbackLangCode,
     required String? targetLanguage,
     required Map<String, String> Function() deviceVoices,
+    required bool Function(String name) hasDeviceVoice,
     required Map<String, String> Function() serverVoices,
     required bool Function() isSubscribed,
   }) {
@@ -45,7 +47,9 @@ class TtsVoicePicks {
       return TtsVoicePick.auto;
     }
     final device = deviceVoices()[targetLanguage];
-    if (device != null) return TtsVoicePick(deviceVoice: device);
+    if (device != null && hasDeviceVoice(device)) {
+      return TtsVoicePick(deviceVoice: device);
+    }
     final server = serverVoices()[targetLanguage];
     if (server != null && isSubscribed()) {
       return TtsVoicePick(serverVoice: server);
@@ -53,14 +57,21 @@ class TtsVoicePicks {
     return TtsVoicePick.auto;
   }
 
-  /// [resolve] with the signed-in learner's picks.
-  static TtsVoicePick current(String playbackLangCode) {
+  /// [resolve] with the signed-in learner's picks. [serverVoices] stands in
+  /// for the profile's, for a settings page whose pick has not synced yet.
+  static TtsVoicePick current(
+    String playbackLangCode, {
+    required bool Function(String name) hasDeviceVoice,
+    Map<String, String>? serverVoices,
+  }) {
     final pangea = MatrixState.pangeaController;
     return resolve(
       playbackLangCode: playbackLangCode,
       targetLanguage: pangea.userController.userL2Code,
       deviceVoices: () => deviceVoices,
+      hasDeviceVoice: hasDeviceVoice,
       serverVoices: () =>
+          serverVoices ??
           pangea.userController.profile.toolSettings.serverVoices,
       isSubscribed: () =>
           pangea.subscriptionController.showSubscriptionGatedContent,

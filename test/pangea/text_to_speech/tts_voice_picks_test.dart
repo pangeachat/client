@@ -8,6 +8,8 @@ import 'package:fluffychat/routes/chat/events/text_to_speech/tts_voice_picks.dar
 // #10025: the voice a learner picks on the Audio page.
 void main() {
   group('TtsVoicePicks.resolve', () {
+    const missingDeviceVoice = 'Gone';
+
     TtsVoicePick resolve({
       String playbackLangCode = 'es-MX',
       String? targetLanguage = 'es-MX',
@@ -18,6 +20,7 @@ void main() {
       playbackLangCode: playbackLangCode,
       targetLanguage: targetLanguage,
       deviceVoices: () => deviceVoices,
+      hasDeviceVoice: (name) => name != missingDeviceVoice,
       serverVoices: () => serverVoices,
       isSubscribed: () => isSubscribed,
     );
@@ -33,6 +36,15 @@ void main() {
       );
       expect(pick.deviceVoice, 'Paulina');
       expect(pick.serverVoice, isNull);
+    });
+
+    test('a device pick the device no longer has falls to the server pick', () {
+      final pick = resolve(
+        deviceVoices: {'es-MX': missingDeviceVoice},
+        serverVoices: {'es-MX': 'es-MX-Neural2-A'},
+      );
+      expect(pick.deviceVoice, isNull);
+      expect(pick.serverVoice, 'es-MX-Neural2-A');
     });
 
     test('a server pick plays for a Pro learner', () {

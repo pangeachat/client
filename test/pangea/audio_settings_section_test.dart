@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
+import 'package:fluffychat/features/subscription/controllers/subscription_controller.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -556,6 +557,40 @@ void main() {
       expect(find.text('Jorge'), findsNothing);
     });
 
+    testWidgets('the read-aloud switches follow a server pick before it '
+        'syncs', (tester) async {
+      deviceVoices = [
+        {'name': 'Mónica', 'locale': 'es-ES', 'quality': 'default'},
+      ];
+      final pangea = MatrixState.pangeaController;
+      final realSubscription = pangea.subscriptionController;
+      addTearDown(() => pangea.subscriptionController = realSubscription);
+      pangea.subscriptionController = _ProSubscription();
+
+      final viewModel = makeViewModel();
+      await pumpSection(tester, viewModel);
+      bool enabled() =>
+          tester
+              .widget<SwitchListTile>(
+                find.ancestor(
+                  of: find.text('On new message'),
+                  matching: find.byType(SwitchListTile),
+                ),
+              )
+              .onChanged !=
+          null;
+      expect(enabled(), isFalse, reason: 'no known-good voice');
+
+      // The stub's profile never syncs, as before the save comes back.
+      await viewModel.pickVoice(serverVoice: 'es-ES-Neural2-A');
+      await tester.pumpAndSettle();
+      expect(enabled(), isTrue, reason: 'a server voice plays');
+
+      await viewModel.pickVoice();
+      await tester.pumpAndSettle();
+      expect(enabled(), isFalse, reason: 'Auto has no good voice');
+    });
+
     testWidgets('Auto clears this device\'s pick and the profile\'s', (
       tester,
     ) async {
@@ -578,4 +613,12 @@ void main() {
       expect(viewModel.updatedProfile.toolSettings.serverVoices, isEmpty);
     });
   });
+}
+
+class _ProSubscription implements SubscriptionController {
+  @override
+  bool get showSubscriptionGatedContent => true;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
 }

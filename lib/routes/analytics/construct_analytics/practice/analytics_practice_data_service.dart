@@ -11,6 +11,7 @@ import 'package:fluffychat/pangea/lemmas/lemma_info_repo.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_repo.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_request_model.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_controller.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/tts_routing.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/tts_voice_picks.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
@@ -192,7 +193,10 @@ class AnalyticsPracticeDataService {
       langCode: langCode,
       userL1: userController.userL1?.langCode ?? LanguageKeys.unknownLanguage,
       userL2: userController.userL2?.langCode ?? LanguageKeys.unknownLanguage,
-      voice: TtsVoicePicks.current(langCode).serverVoice,
+      voice: TtsVoicePicks.current(
+        langCode,
+        hasDeviceVoice: TtsController.hasDeviceVoice,
+      ).serverVoice,
     );
     try {
       final result = await TextToSpeechRepo.instance.get(request);

@@ -88,13 +88,19 @@ class LearningSettingsViewModel extends ChangeNotifier {
   /// explanatory subtitle (#8664).
   bool get hasKnownGoodVoice => _hasKnownGoodVoice;
 
-  /// Re-runs the known-good-voice gate for the selected target language and
-  /// notifies if the answer changed, so the message-audio toggles show the
-  /// device's current state after the learner downloads a voice.
+  /// Re-runs the known-good-voice gate for the selected target language,
+  /// with this page's voice picks, and notifies, so the message-audio toggles
+  /// show the device's current state after the learner downloads a voice or
+  /// picks one.
   Future<bool> refreshKnownGoodVoice() async {
     final langCode = selectedTargetLanguage?.langCode;
+    // This page's server picks, which the synced profile may not hold yet.
     final hasVoice =
-        langCode != null && await TtsController.hasKnownGoodVoiceFor(langCode);
+        langCode != null &&
+        await TtsController.hasKnownGoodVoiceFor(
+          langCode,
+          serverVoices: _updatedProfile.toolSettings.serverVoices,
+        );
     // The engine query outlives a page the learner backs out of.
     if (_disposed) return hasVoice;
     _hasKnownGoodVoice = hasVoice;
