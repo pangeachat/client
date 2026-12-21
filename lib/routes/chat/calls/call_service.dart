@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/expiring_storage_box.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_download.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_event.dart';
@@ -632,7 +633,7 @@ class CallService {
     if (homeserver == null) return null;
     try {
       return _focus = await _discovery.discover(homeserver);
-    } catch (e) {
+    } catch (e, s) {
       // Only a definitive answer is remembered, so a blip does not hide the call
       // button for the session. But the chat header asks on every direct room
       // opened, so an outage would otherwise mean a request per room — the
@@ -641,11 +642,25 @@ class CallService {
       // A lookup already in flight when the account logs out resumes here, so
       // the guard belongs at the point of scheduling, not only in dispose.
       if (_disposed) return null;
+      // Until a retry answers, the call buttons are hidden. Once per session:
+      // the retry repeats every [_retryFocusAfter] for as long as the lookup
+      // keeps failing, and the first event carries the signal.
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: focusLookupFailedKey,
+          e: e,
+          s: s,
+          data: const {},
+        ),
+      );
       _focusRetry?.cancel();
       _focusRetry = Timer(_retryFocusAfter, () => _resolving = null);
       return null;
     }
   }();
+
+  /// The [ErrorHandler.logErrorOnce] key a failed focus lookup spends.
+  static const focusLookupFailedKey = 'rtc_focus_lookup_failed';
 
   /// How long a failed lookup is left in place before the next ask retries it.
   static const _retryFocusAfter = Duration(seconds: 30);

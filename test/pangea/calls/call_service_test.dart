@@ -12,6 +12,7 @@ import 'package:matrix/matrix.dart' hide Result;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_merged_event.dart';
 import 'package:fluffychat/routes/chat/calls/call_notification.dart';
 import 'package:fluffychat/routes/chat/calls/call_service.dart';
@@ -234,6 +235,80 @@ void main() {
       service.retryFocusNow();
       expect(await service.resolveFocus(), isNull);
       expect(requests, 2, reason: 'a 504 is not an answer about MatrixRTC');
+    });
+
+    group('a failed lookup is reported', () {
+      setUp(ErrorHandler.resetReportedOnceKeysForTest);
+      tearDown(ErrorHandler.resetReportedOnceKeysForTest);
+
+      CallService failing(Client client) => CallService(
+        client,
+        focusDiscovery: RtcFocusDiscovery(
+          httpClient: MockClient(
+            (_) async => http.Response('gateway timeout', 504),
+          ),
+        ),
+      );
+
+      test('once per session, however often it is retried', () async {
+        // The call buttons stay hidden until a retry answers, so the failure
+        // is the team's to see. The retry repeats while it lasts, so the
+        // first event carries the signal and the rest would be volume.
+        final client = await bareClient();
+        client.homeserver = Uri.parse('http://localhost:8008');
+        final service = failing(client);
+
+        await service.resolveFocus();
+        expect(
+          ErrorHandler.reportedOnceKeysForTest,
+          contains(CallService.focusLookupFailedKey),
+        );
+        service.retryFocusNow();
+        await service.resolveFocus();
+        expect(
+          ErrorHandler.reportedOnceKeysForTest
+              .where((k) => k == CallService.focusLookupFailedKey)
+              .length,
+          1,
+        );
+      });
+
+      test('a homeserver with no focus (404) is not reported', () async {
+        final client = await bareClient();
+        client.homeserver = Uri.parse('http://localhost:8008');
+        await CallService(
+          client,
+          focusDiscovery: RtcFocusDiscovery(
+            httpClient: MockClient(
+              (_) async => http.Response('{"errcode":"M_NOT_FOUND"}', 404),
+            ),
+          ),
+        ).resolveFocus();
+        expect(
+          ErrorHandler.reportedOnceKeysForTest,
+          isNot(contains(CallService.focusLookupFailedKey)),
+        );
+      });
+
+      test('a lookup finishing after logout is not reported', () async {
+        final client = await bareClient();
+        client.homeserver = Uri.parse('http://localhost:8008');
+        final answer = Completer<http.Response>();
+        final service = CallService(
+          client,
+          focusDiscovery: RtcFocusDiscovery(
+            httpClient: MockClient((_) => answer.future),
+          ),
+        );
+        final lookup = service.resolveFocus();
+        await service.dispose();
+        answer.complete(http.Response('gateway timeout', 504));
+        await lookup;
+        expect(
+          ErrorHandler.reportedOnceKeysForTest,
+          isNot(contains(CallService.focusLookupFailedKey)),
+        );
+      });
     });
   });
 
