@@ -15,6 +15,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
+import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
@@ -720,20 +721,60 @@ void main() {
       }
     }
 
-    test('in the selected language', () async {
-      final (service, _, _) = await loggedInService(
-        seed: (client, db) => db.updateLocalAnalytics(stored, testLang),
+    Future<int> earned(
+      AnalyticsDataService service,
+      String language,
+      List<String> spellings,
+    ) async {
+      final events = await service.updateLocalAnalytics(
+        AnalyticsUpdate([
+          for (final (i, spelling) in spellings.indexed)
+            use(lemma: spelling, xp: gain, ts: at(20 + i)),
+        ]),
+        language,
       );
-      await service.initCompleter.future.timeout(const Duration(seconds: 10));
-      await expectEachUseEarnsOnlyItsOwn(service, testLang);
-    });
+      return events.whereType<XPGainedEvent>().single.points;
+    }
 
-    test('in another language', () async {
-      final (service, _, db) = await loggedInService();
-      await service.initCompleter.future.timeout(const Duration(seconds: 10));
-      await db.updateLocalAnalytics(stored, 'en');
-      await expectEachUseEarnsOnlyItsOwn(service, 'en');
-    });
+    for (final (where, selected) in [
+      ('in the selected language', true),
+      ('in another language', false),
+    ]) {
+      final language = selected ? testLang : 'en';
+
+      Future<(AnalyticsDataService, AnalyticsDatabase)> start(
+        List<OneConstructUse> history,
+      ) async {
+        final (service, _, db) = await loggedInService(
+          seed: selected
+              ? (client, db) => db.updateLocalAnalytics(history, language)
+              : null,
+        );
+        await service.initCompleter.future.timeout(const Duration(seconds: 10));
+        if (!selected) await db.updateLocalAnalytics(history, language);
+        return (service, db);
+      }
+
+      test('$where, with unequal histories', () async {
+        final (service, _) = await start(stored);
+        await expectEachUseEarnsOnlyItsOwn(service, language);
+      });
+
+      test(
+        '$where, a new spelling of a word at its cap earns nothing',
+        () async {
+          final (service, _) = await start([
+            use(lemma: 'hola', xp: 100, ts: at(0)),
+          ]);
+          expect(await earned(service, language, ['Hola']), 0);
+        },
+      );
+
+      test('$where, two spellings in one update each earn once', () async {
+        final (service, _) = await start([]);
+        expect(await earned(service, language, ['hola', 'Hola']), 2 * gain);
+      });
+    }
   });
 
   test('clearing another language\'s sent batches leaves its total and level '
