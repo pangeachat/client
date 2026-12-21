@@ -273,6 +273,20 @@ class WorldMapPinsManager {
 
   ProgressionResolution get progression => _progression;
 
+  /// The Mission [scope]'s map shows ([CourseMapContext.selectedMissionIn]):
+  /// read from the course's progress, else from its outline. A course in
+  /// another language than the learner's resolves no progress, so its
+  /// outline is looked up by room id in every language (#9784).
+  String? selectedMissionFor(CourseMapContext scope) {
+    final courseId = scope.spaceId;
+    return scope.selectedMissionIn(
+      _progression.forCourse(courseId),
+      outline: _objectiveCache.outlines
+          .where((outline) => outline.courseId == courseId)
+          .firstOrNull,
+    );
+  }
+
   /// Resolve a [MapFocus] to a map coordinate, or null if not resolvable yet.
   /// Exhaustive over the sealed [MapFocus]: adding a focus kind makes this a
   /// compile error until its arm is added — that is the extension seam.

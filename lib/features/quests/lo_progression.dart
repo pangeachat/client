@@ -80,4 +80,14 @@ class CourseLoOutline {
     final index = dueDates.indexWhere((dueAt) => dueAt?.isAfter(now) ?? false);
     return index < 0 ? null : index;
   }
+
+  /// The position in [dueDates] (each shown Mission's due date, in course
+  /// order) of the Mission a course opens on without the learner's progress:
+  /// the one the class is on, else the first. The course page and the course
+  /// map both read it, so the map shows the Mission the circles do
+  /// (world-map.instructions.md).
+  static int openingIndexWithoutProgress(
+    List<DateTime?> dueDates,
+    DateTime now,
+  ) => firstStillDue(dueDates, now) ?? 0;
 }
