@@ -3,6 +3,7 @@ import 'dart:io' show HandshakeException;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart';
+import 'package:matrix/matrix.dart' show MatrixException;
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/subscription/repo_v2/checkout_exceptions.dart';
@@ -327,6 +328,29 @@ void main() {
           ClientException('Failed to fetch', Uri.parse('https://x/y')),
         ),
         SentryLevel.warning,
+      );
+    });
+
+    test('a join refused because nobody is left in the room is a warning, '
+        'other M_UNKNOWN refusals stay errors (CLIENT-EQ2)', () {
+      MatrixException matrix(String message) =>
+          MatrixException.fromJson({'errcode': 'M_UNKNOWN', 'error': message});
+      expect(
+        PangeaHttpException.severityOf(matrix('No known servers')),
+        SentryLevel.warning,
+      );
+      expect(
+        PangeaHttpException.severityOf(matrix('Internal server error')),
+        SentryLevel.error,
+      );
+      expect(
+        PangeaHttpException.severityOf(
+          MatrixException.fromJson({
+            'errcode': 'M_FORBIDDEN',
+            'error': 'No known servers',
+          }),
+        ),
+        SentryLevel.error,
       );
     });
 
