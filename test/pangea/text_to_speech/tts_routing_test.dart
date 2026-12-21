@@ -192,13 +192,23 @@ void main() {
       );
     });
 
-    test('a plain target language leaves the text language alone', () {
+    // Choreo swaps in user_l2 on the same rule, so audio saved under this
+    // code was made in the voice it names.
+    test('a plain target language asks for the default voice', () {
       expect(TtsRouting.playbackLangCode('es', targetLanguage: 'es'), 'es');
+      expect(TtsRouting.playbackLangCode('es-MX', targetLanguage: 'es'), 'es');
+    });
+
+    test('a script variant follows the target language, as choreo does', () {
       expect(
-        TtsRouting.playbackLangCode('es-MX', targetLanguage: 'es'),
-        'es-MX',
+        TtsRouting.playbackLangCode('zh-Hans', targetLanguage: 'zh-Hant'),
+        'zh-Hant',
       );
+    });
+
+    test('no known target language leaves the text language alone', () {
       expect(TtsRouting.playbackLangCode('es', targetLanguage: null), 'es');
+      expect(TtsRouting.playbackLangCode('es', targetLanguage: 'unk'), 'es');
     });
 
     test('text in another language keeps its own code', () {
@@ -234,17 +244,29 @@ void main() {
       expect(s.isKnownGood, isTrue);
     });
 
-    test('native: with no known-good voice, the region still comes first', () {
+    test('native: below the known-good bar, quality beats the region', () {
+      final s = TtsRouting.selectVoice(
+        [
+          _voice('Paulina', 'es-MX', quality: 'low'),
+          _voice('Monica', 'es-ES', quality: 'normal'),
+        ],
+        'es-MX',
+        isWeb: false,
+      );
+      expect(s.voice?['name'], 'Monica');
+      expect(s.isKnownGood, isFalse);
+    });
+
+    test('native: below the known-good bar, the region settles a tie', () {
       final s = TtsRouting.selectVoice(
         [
           _voice('Monica', 'es-ES', quality: 'normal'),
-          _voice('Paulina', 'es-MX', quality: 'low'),
+          _voice('Paulina', 'es-MX', quality: 'normal'),
         ],
         'es-MX',
         isWeb: false,
       );
       expect(s.voice?['name'], 'Paulina');
-      expect(s.isKnownGood, isFalse);
     });
 
     test('native: without a region, the best voice from any country', () {

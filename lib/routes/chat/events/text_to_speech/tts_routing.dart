@@ -1,5 +1,7 @@
 import 'package:collection/collection.dart';
 
+import 'package:fluffychat/features/languages/language_constants.dart';
+
 /// Result of choosing the best device voice for a language.
 ///
 /// [voice] is the `{name, locale}` to pass to `flutter_tts.setVoice`, or null
@@ -44,17 +46,19 @@ class TtsRouting {
   static const int nativeGoodQualityRank = 4;
 
   /// The language playback asks for when [langCode] is spoken: the learner's
-  /// [targetLanguage] when it is a regional version of the same language
-  /// (`es-MX` for Spanish text), else [langCode] unchanged.
+  /// [targetLanguage] when it is the same language (`es-MX` or plain `es` for
+  /// Spanish text), else [langCode] unchanged.
   ///
-  /// A regional target language is the learner's accent (#10025), so it wins
-  /// over whatever region the text was tagged with — the same rule choreo
-  /// applies to `user_l2`, so device and backend audio agree.
+  /// A regional target language is the learner's accent, and a plain one asks
+  /// for the default voice, whatever region the text was tagged with (#10025).
+  /// This is the rule choreo applies to `user_l2`, so the code sent, the code
+  /// saved audio is tagged with and the voice choreo uses agree.
   static String playbackLangCode(
     String langCode, {
     required String? targetLanguage,
   }) {
-    if (targetLanguage == null || !targetLanguage.contains('-')) {
+    if (targetLanguage == null ||
+        targetLanguage == LanguageKeys.unknownLanguage) {
       return langCode;
     }
     String base(String code) => code.split('-').first.toLowerCase();
@@ -65,10 +69,11 @@ class TtsRouting {
   /// by `flutter_tts.getVoices`). [isWeb] selects the signal: name patterns on
   /// web, the `quality` field on native.
   ///
-  /// When [langCode] names a region (`es-MX`), a voice from that region comes
-  /// first among voices of the same standing (#10025). It never beats a
-  /// known-good voice with a poor one, so whether a known-good voice exists,
-  /// which gates read-aloud and backend routing, does not depend on it.
+  /// When [langCode] names a region (`es-MX`), a known-good voice from that
+  /// region comes first among known-good voices, and among the rest the region
+  /// only settles a tie in quality (#10025). So the region never costs the
+  /// learner a better voice, and whether a known-good voice exists, which
+  /// gates read-aloud and backend routing, does not depend on it.
   static TtsVoiceSelection selectVoice(
     List<Map<String, String>> voices,
     String langCode, {
@@ -108,12 +113,14 @@ class TtsRouting {
       );
     }
 
-    // Known-good first, then the asked-for region, then quality.
+    // Known-good voices: the region, then quality. The rest: quality, then
+    // the region.
     int rank(Map<String, String> v) {
       final quality = qualityRank(v['quality']);
-      final knownGood = quality >= nativeGoodQualityRank ? 1 : 0;
       final regional = inRegion(v) ? 1 : 0;
-      return knownGood * 100 + regional * 10 + quality;
+      return quality >= nativeGoodQualityRank
+          ? 1000 + regional * 100 + quality
+          : quality * 10 + regional;
     }
 
     candidates.sort((a, b) => rank(b).compareTo(rank(a)));

@@ -79,6 +79,8 @@ void main() {
   });
 
   setUp(() async {
+    (learner.userController as _LearnerSettings).userL2 =
+        _LearnerSettings.plainSpanish;
     choreoRequests = 0;
     choreoStatus = 200;
     whenChoreoAnswers = null;
@@ -231,6 +233,27 @@ void main() {
     await withChoreo(() => edited.requestTextToSpeech('es'));
     expect(choreoRequests, 2);
     await settle();
+  });
+
+  // #10025: choreo reads the message in the asking learner's accent, so audio
+  // saved for one accent is not played to a learner with another.
+  test('a learner with another accent gets audio of their own', () async {
+    (learner.userController as _LearnerSettings).userL2 = LanguageModel(
+      langCode: 'es-MX',
+      displayName: 'Spanish',
+    );
+    await withChoreo(() async => (await message()).requestTextToSpeech('es'));
+    await settle();
+
+    (learner.userController as _LearnerSettings).userL2 =
+        _LearnerSettings.plainSpanish;
+    await TextToSpeechRepo.instance.clearCache();
+    final later = await message();
+    await withChoreo(() => later.requestTextToSpeech('es'));
+    await settle();
+
+    expect(choreoRequests, 2);
+    expect(homeserver.posts, hasLength(2));
   });
 
   test('each language of a message gets its own audio', () async {
@@ -709,8 +732,11 @@ class _LearnerSettings implements UserController {
     displayName: 'English',
   );
 
+  /// Plain Spanish unless a test gives the learner an accent.
   @override
-  final LanguageModel userL2 = LanguageModel(
+  LanguageModel userL2 = plainSpanish;
+
+  static final plainSpanish = LanguageModel(
     langCode: 'es',
     displayName: 'Spanish',
   );

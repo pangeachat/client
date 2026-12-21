@@ -11,6 +11,7 @@ import 'package:fluffychat/pangea/lemmas/lemma_info_repo.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_repo.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_request_model.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_routing.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
@@ -181,7 +182,12 @@ class AnalyticsPracticeDataService {
     final request = TextToSpeechRequestModel(
       text: exercise.referenceText,
       tokens: [for (final token in exercise.exampleTokens) token.text],
-      langCode: exercise.langCode,
+      // Split per accent like the rest of playback (#10025), so the cached
+      // reference audio does not outlive an accent change.
+      langCode: TtsRouting.playbackLangCode(
+        exercise.langCode,
+        targetLanguage: userController.userL2Code,
+      ),
       userL1: userController.userL1?.langCode ?? LanguageKeys.unknownLanguage,
       userL2: userController.userL2?.langCode ?? LanguageKeys.unknownLanguage,
     );
