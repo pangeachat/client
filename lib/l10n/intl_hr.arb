@@ -10163,8 +10163,6 @@
     "filteredNetworkMapBlocked": "Ova mreža blokira kartu.",
     "callFullScreenTitle": "Neka pozivi zvone preko cijelog zaslona",
     "callFullScreenMessage": "Poziv je stigao dok je Pangea Chat bio zatvoren, ali vaš telefon je mogao prikazati samo malu obavijest o njemu. Dopustite pozive preko cijelog zaslona kako bi sljedeći zvonio preko cijelog zaslona, čak i kada je vaš telefon zaključan.",
-    "callMicrophoneTitle": "Koristite mikrofon za pozive",
-    "callMicrophoneMessage": "Pangea Chat treba vaš mikrofon za pozive, uključujući pozive na koje odgovarate sa zaključanog zaslona.",
     "callMicrophoneOffTitle": "Vaš poziv nije uspostavljen",
     "callMicrophoneOffMessage": "Pangea Chat ne može koristiti vaš mikrofon. Dodirnite za uključivanje u Postavkama.",
     "goalsCompletedOfTotal": "Dovršeno {earned} od {total} ciljeva",
@@ -10470,5 +10468,6 @@
     "activityCallSendChatRequest": "Pošalji zahtjev za chat",
     "activityCallChatRequestSent": "Zahtjev za chat poslan",
     "activityCallAcceptChatRequest": "Prihvati zahtjev za chat",
-    "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije započeo, tako da vam neće biti naplaćeno. Vaše besplatno probno razdoblje traje do {date}."
+    "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije započeo, tako da vam neće biti naplaćeno. Vaše besplatno probno razdoblje traje do {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat treba vaš mikrofon za pozive. Dodirnite za dopuštenje."
 }

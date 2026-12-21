@@ -10082,8 +10082,6 @@
     "filteredNetworkMapBlocked": "Ce réseau bloque la carte.",
     "callFullScreenTitle": "Autoriser les appels en plein écran",
     "callFullScreenMessage": "Un appel est arrivé alors que Pangea Chat était fermé, mais votre téléphone n'a pu afficher qu'une petite notification. Autorisez les appels en plein écran pour que le prochain sonne sur tout votre écran, même lorsque votre téléphone est verrouillé.",
-    "callMicrophoneTitle": "Utiliser votre microphone pour les appels",
-    "callMicrophoneMessage": "Pangea Chat a besoin de votre microphone pour les appels, y compris ceux auxquels vous répondez depuis l'écran verrouillé.",
     "callMicrophoneOffTitle": "Votre appel n'a pas abouti",
     "callMicrophoneOffMessage": "Pangea Chat ne peut pas utiliser votre microphone. Appuyez pour l'activer dans les réglages.",
     "goalsCompletedOfTotal": "{earned} objectifs atteints sur {total}",
@@ -10389,5 +10387,6 @@
     "activityCallSendChatRequest": "Envoyer une demande de chat",
     "activityCallChatRequestSent": "Demande de chat envoyée",
     "activityCallAcceptChatRequest": "Accepter la demande de chat",
-    "cancelDescriptionPlanNotStarted": "Votre forfait payant n'a pas encore commencé, vous ne serez donc pas facturé. Votre essai gratuit se poursuit jusqu'au {date}."
+    "cancelDescriptionPlanNotStarted": "Votre forfait payant n'a pas encore commencé, vous ne serez donc pas facturé. Votre essai gratuit se poursuit jusqu'au {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat a besoin de votre microphone pour les appels. Appuyez pour l'autoriser."
 }

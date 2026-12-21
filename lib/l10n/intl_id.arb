@@ -9803,8 +9803,6 @@
     "filteredNetworkMapBlocked": "Jaringan ini memblokir peta.",
     "callFullScreenTitle": "Biarkan panggilan berdering layar penuh",
     "callFullScreenMessage": "Panggilan masuk saat Pangea Chat ditutup, tetapi ponsel Anda hanya dapat menampilkan notifikasi kecil untuk itu. Izinkan panggilan layar penuh agar panggilan berikutnya berdering di seluruh layar Anda, bahkan saat ponsel Anda terkunci.",
-    "callMicrophoneTitle": "Gunakan mikrofon Anda untuk panggilan",
-    "callMicrophoneMessage": "Pangea Chat memerlukan mikrofon Anda untuk panggilan, termasuk panggilan yang Anda jawab dari layar kunci.",
     "callMicrophoneOffTitle": "Panggilan Anda tidak tersambung",
     "callMicrophoneOffMessage": "Pangea Chat tidak dapat menggunakan mikrofon Anda. Ketuk untuk mengaktifkannya di Pengaturan.",
     "goalsCompletedOfTotal": "{earned} dari {total} tujuan selesai",
@@ -10110,5 +10108,6 @@
     "activityCallSendChatRequest": "Kirim permintaan obrolan",
     "activityCallChatRequestSent": "Permintaan obrolan terkirim",
     "activityCallAcceptChatRequest": "Terima permintaan obrolan",
-    "cancelDescriptionPlanNotStarted": "Paket berbayar Anda belum dimulai, jadi Anda tidak akan dikenakan biaya. Uji coba gratis Anda berlanjut hingga {date}."
+    "cancelDescriptionPlanNotStarted": "Paket berbayar Anda belum dimulai, jadi Anda tidak akan dikenakan biaya. Uji coba gratis Anda berlanjut hingga {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat memerlukan mikrofon Anda untuk panggilan. Ketuk untuk mengizinkan."
 }

@@ -10669,8 +10669,6 @@
     "filteredNetworkMapBlocked": "To omrežje blokira zemljevid.",
     "callFullScreenTitle": "Dovoli, da klici zvonijo na celotnem zaslonu",
     "callFullScreenMessage": "Klic je prispel, medtem ko je bil Pangea Chat zaprt, vendar je vaš telefon zanj lahko prikazal le majhno obvestilo. Dovoli klice na celotnem zaslonu, da bo naslednji klic zvonil na celotnem zaslonu, tudi ko je telefon zaklenjen.",
-    "callMicrophoneTitle": "Uporabite mikrofon za klice",
-    "callMicrophoneMessage": "Pangea Chat potrebuje vaš mikrofon za klice, vključno s klici, na katere odgovorite z zaklenjenega zaslona.",
     "callMicrophoneOffTitle": "Vaš klic se ni povezal",
     "callMicrophoneOffMessage": "Pangea Chat ne more uporabljati vašega mikrofona. Tapnite, da ga vklopite v nastavitvah.",
     "goalsCompletedOfTotal": "{earned} od {total} doseženih ciljev",
@@ -10976,5 +10974,6 @@
     "activityCallSendChatRequest": "Pošlji zahtevo za klepet",
     "activityCallChatRequestSent": "Zahteva za klepet poslana",
     "activityCallAcceptChatRequest": "Sprejmi zahtevo za klepet",
-    "cancelDescriptionPlanNotStarted": "Vaš plačljivi paket se še ni začel, zato vam ne bomo zaračunali. Vaša brezplačna preizkusna doba se nadaljuje do {date}."
+    "cancelDescriptionPlanNotStarted": "Vaš plačljivi paket se še ni začel, zato vam ne bomo zaračunali. Vaša brezplačna preizkusna doba se nadaljuje do {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat potrebuje vaš mikrofon za klice. Tapnite za dovoljenje."
 }

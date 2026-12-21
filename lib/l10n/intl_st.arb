@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Marangrang ana a thibela 'mapa.",
     "callFullScreenTitle": "Etsa hore mehala e lle skrineng kaofela",
     "callFullScreenMessage": "Mohala o kene ha Pangea Chat e koetsoe, empa fono ea hau e ne e ka bontša tsebiso e nyane feela bakeng sa ona. Lumella mehala ea skrine e felletseng e le hore e latelang e lle skrineng sa hau kaofela, le ha fono ea hau e notletsoe.",
-    "callMicrophoneTitle": "Sebelisa maekrofounu ea hau bakeng sa mehala",
-    "callMicrophoneMessage": "Pangea Chat e hloka maekrofounu ea hau bakeng sa mehala, ho kenyeletsoa le mehala eo u e arabang ho tsoa skrineng sa senotlolo.",
     "callMicrophoneOffTitle": "Mohala oa hau ha oa hokela",
     "callMicrophoneOffMessage": "Pangea Chat e ke ke ea sebelisa maekrofounu ea hau. Tlanya ho e bulela ho Litlhophiso.",
     "goalsCompletedOfTotal": "Lipakane tse {earned} ho tse {total} li phethiloe",
@@ -2667,5 +2665,6 @@
     "activityCallSendChatRequest": "Romela kopo ya moqoqo",
     "activityCallChatRequestSent": "Kopo ya moqoqo e rometswe",
     "activityCallAcceptChatRequest": "Amohela kopo ea moqoqo",
-    "cancelDescriptionPlanNotStarted": "Moralo oa hau o lefuoang ha o so qale, kahoo o ke ke oa lefisoa. Teko ea hau ea mahala e tsoela pele ho fihlela ka la {date}."
+    "cancelDescriptionPlanNotStarted": "Moralo oa hau o lefuoang ha o so qale, kahoo o ke ke oa lefisoa. Teko ea hau ea mahala e tsoela pele ho fihlela ka la {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat e hloka maekrofounu a hao bakeng sa mehala. Tlanya ho e lumella."
 }

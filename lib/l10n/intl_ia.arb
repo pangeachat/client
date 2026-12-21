@@ -10660,8 +10660,6 @@
     "filteredNetworkMapBlocked": "Iste rete bloca le mappa.",
     "callFullScreenTitle": "Permitter le appellos sonar a schermo plen",
     "callFullScreenMessage": "Un appello arrivava dum Pangea Chat esseva claudite, ma tu telephono poteva solmente monstrar un parve notification pro illo. Permitte appellos a schermo plen a fin que le proxime sona super tu integre schermo, mesmo quando tu telephono es blocate.",
-    "callMicrophoneTitle": "Usa tu microphono pro appellatas",
-    "callMicrophoneMessage": "Pangea Chat necessita tu microphono pro appellatas, includente appellatas que tu responde del schermo blocate.",
     "callMicrophoneOffTitle": "Tu appellata non se connecteva",
     "callMicrophoneOffMessage": "Pangea Chat non pote usar tu microphono. Pulsa pro activar lo in le Preferentias.",
     "goalsCompletedOfTotal": "{earned} de {total} scopos complite",
@@ -10967,5 +10965,6 @@
     "activityCallSendChatRequest": "Inviar request de chat",
     "activityCallChatRequestSent": "Request de chat inviate",
     "activityCallAcceptChatRequest": "Acceptar requesta de chat",
-    "cancelDescriptionPlanNotStarted": "Vostre plano pagate non ha ancora comenciate, dunque vos non essera cargate. Vostre prova gratuite continua usque a le {date}."
+    "cancelDescriptionPlanNotStarted": "Vostre plano pagate non ha ancora comenciate, dunque vos non essera cargate. Vostre prova gratuite continua usque a le {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat necessita de tu microphono pro appellar. Tappa pro permitter lo."
 }

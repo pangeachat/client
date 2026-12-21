@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Dis netwok de blok di map.",
     "callFullScreenTitle": "Mek kɔl dɛn ring ful skrin",
     "callFullScreenMessage": "Wan kɔl bin kɔm insay wɛn Pangea Chat bin klos, bɔt yu fon bin jɔs ebul fɔ sho smɔl notifikeshɔn fɔ am. Alaw ful-skrin kɔl dɛn so dat di nɛks wan go ring ɔn yu ful skrin, ivin wɛn yu fon dɔn lɔk.",
-    "callMicrophoneTitle": "Yuz yu maykrofon fɔ kɔl dɛn",
-    "callMicrophoneMessage": "Pangea Chat nid yu maykrofon fɔ kɔl dɛn, inklud kɔl dɛn we yu ansar frɔm di lɔk skrin.",
     "callMicrophoneOffTitle": "Yu kɔl nɔ kɔnɛkt",
     "callMicrophoneOffMessage": "Pangea Chat nɔ go ebul yuz yu maykrofon. Tap fɔ tɔn am ɔn insay Sɛtinz.",
     "goalsCompletedOfTotal": "{earned} pan {total} gol dɔn kɔmplit",
@@ -2667,5 +2665,6 @@
     "activityCallSendChatRequest": "Send chat request",
     "activityCallChatRequestSent": "Chat request don send",
     "activityCallAcceptChatRequest": "Aksept chat rikwes",
-    "cancelDescriptionPlanNotStarted": "Yu pe plan nɔ stat yet, so dɛn nɔ go chaj yu. Yu fri trayal go kɔntinyu te {date}."
+    "cancelDescriptionPlanNotStarted": "Yu pe plan nɔ stat yet, so dɛn nɔ go chaj yu. Yu fri trayal go kɔntinyu te {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat nid yu maykrofon fɔ kɔl dɛn. Tap fɔ alaw am."
 }
