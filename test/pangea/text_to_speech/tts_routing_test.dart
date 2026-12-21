@@ -175,6 +175,125 @@ void main() {
     });
   });
 
+  // #10025: a regional target language is the learner's accent.
+  group('playbackLangCode', () {
+    test('a regional target language of the same language wins', () {
+      expect(
+        TtsRouting.playbackLangCode('es', targetLanguage: 'es-MX'),
+        'es-MX',
+      );
+      expect(
+        TtsRouting.playbackLangCode('es-ES', targetLanguage: 'es-MX'),
+        'es-MX',
+      );
+      expect(
+        TtsRouting.playbackLangCode('ES', targetLanguage: 'es-MX'),
+        'es-MX',
+      );
+    });
+
+    test('a plain target language leaves the text language alone', () {
+      expect(TtsRouting.playbackLangCode('es', targetLanguage: 'es'), 'es');
+      expect(
+        TtsRouting.playbackLangCode('es-MX', targetLanguage: 'es'),
+        'es-MX',
+      );
+      expect(TtsRouting.playbackLangCode('es', targetLanguage: null), 'es');
+    });
+
+    test('text in another language keeps its own code', () {
+      expect(TtsRouting.playbackLangCode('en', targetLanguage: 'es-MX'), 'en');
+    });
+  });
+
+  group('selectVoice — a regional language (#10025)', () {
+    test('native: among known-good voices, the region comes first', () {
+      final s = TtsRouting.selectVoice(
+        [
+          _voice('Monica', 'es-ES', quality: 'premium'),
+          _voice('Paulina', 'es-MX', quality: 'enhanced'),
+        ],
+        'es-MX',
+        isWeb: false,
+      );
+      expect(s.voice?['name'], 'Paulina');
+      expect(s.isKnownGood, isTrue);
+    });
+
+    test('native: a known-good voice from another country beats a poor one '
+        'from the region', () {
+      final s = TtsRouting.selectVoice(
+        [
+          _voice('Paulina', 'es-MX', quality: 'default'),
+          _voice('Monica', 'es-ES', quality: 'enhanced'),
+        ],
+        'es-MX',
+        isWeb: false,
+      );
+      expect(s.voice?['name'], 'Monica');
+      expect(s.isKnownGood, isTrue);
+    });
+
+    test('native: with no known-good voice, the region still comes first', () {
+      final s = TtsRouting.selectVoice(
+        [
+          _voice('Monica', 'es-ES', quality: 'normal'),
+          _voice('Paulina', 'es-MX', quality: 'low'),
+        ],
+        'es-MX',
+        isWeb: false,
+      );
+      expect(s.voice?['name'], 'Paulina');
+      expect(s.isKnownGood, isFalse);
+    });
+
+    test('native: without a region, the best voice from any country', () {
+      final s = TtsRouting.selectVoice(
+        [
+          _voice('Paulina', 'es-MX', quality: 'enhanced'),
+          _voice('Monica', 'es-ES', quality: 'premium'),
+        ],
+        'es',
+        isWeb: false,
+      );
+      expect(s.voice?['name'], 'Monica');
+    });
+
+    test('web: among good-named voices, the region comes first', () {
+      final s = TtsRouting.selectVoice(
+        [
+          _voice('Google español', 'es-ES'),
+          _voice('Google español de Estados Unidos', 'es-US'),
+        ],
+        'es-US',
+        isWeb: true,
+      );
+      expect(s.voice?['name'], 'Google español de Estados Unidos');
+      expect(s.isKnownGood, isTrue);
+    });
+
+    test('web: a good-named voice from another country beats a flat one '
+        'from the region', () {
+      final s = TtsRouting.selectVoice(
+        [_voice('Paulina', 'es-MX'), _voice('Google español', 'es-ES')],
+        'es-MX',
+        isWeb: true,
+      );
+      expect(s.voice?['name'], 'Google español');
+      expect(s.isKnownGood, isTrue);
+    });
+
+    test('web: with only flat voices, the region still comes first', () {
+      final s = TtsRouting.selectVoice(
+        [_voice('Monica', 'es-ES'), _voice('Paulina', 'es-MX')],
+        'es-MX',
+        isWeb: true,
+      );
+      expect(s.voice?['name'], 'Paulina');
+      expect(s.isKnownGood, isFalse);
+    });
+  });
+
   group('useBackend', () {
     const good = TtsVoiceSelection(
       voice: {'name': 'Google Deutsch', 'locale': 'de-DE'},

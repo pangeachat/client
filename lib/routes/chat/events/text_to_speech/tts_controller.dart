@@ -592,7 +592,16 @@ class TtsController {
     chatController?.stopMediaStream.add(null);
     MatrixState.pangeaController.matrixState.audioPlayer?.stop();
 
-    await _setSpeakingLanguage(langCode, tid);
+    // The learner's regional target language is their accent (#10025): it
+    // picks the device voice and goes in the backend request, whose cache
+    // key it also splits, so a learner who changes accent is not served the
+    // old one from cache.
+    final playbackLangCode = TtsRouting.playbackLangCode(
+      langCode,
+      targetLanguage: MatrixState.pangeaController.userController.userL2Code,
+    );
+
+    await _setSpeakingLanguage(playbackLangCode, tid);
 
     // A null tool setting means the use case is ungated — see
     // TtsUseCase.voiceReply for the one case and why.
@@ -610,7 +619,7 @@ class TtsController {
 
       final selection = TtsRouting.selectVoice(
         _voices,
-        langCode,
+        playbackLangCode,
         isWeb: kIsWeb,
       );
 
@@ -659,7 +668,7 @@ class TtsController {
       if (useBackend) {
         final success = await _speakFromChoreo(
           text,
-          langCode,
+          playbackLangCode,
           [token],
           requestId: requestId,
           ttsPhoneme: ttsPhoneme,
@@ -689,7 +698,7 @@ class TtsController {
           _log('tryToSpeak: speaking from device on backend failure', tid);
           final rescued = await _speakFromDevice(
             text,
-            langCode,
+            playbackLangCode,
             [token],
             tid,
             requestId: requestId,
@@ -709,7 +718,7 @@ class TtsController {
       } else {
         final outcome = await _speakFromDevice(
           text,
-          langCode,
+          playbackLangCode,
           [token],
           tid,
           requestId: requestId,
@@ -736,7 +745,7 @@ class TtsController {
           _log('tryToSpeak: speaking from backend on device failure', tid);
           final rescued = await _speakFromChoreo(
             text,
-            langCode,
+            playbackLangCode,
             [token],
             requestId: requestId,
             targetID: targetID,

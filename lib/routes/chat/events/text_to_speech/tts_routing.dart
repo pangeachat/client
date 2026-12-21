@@ -43,9 +43,32 @@ class TtsRouting {
   /// skip backend. iOS `enhanced`/`premium` and Android `high`/`very high`.
   static const int nativeGoodQualityRank = 4;
 
+  /// The language playback asks for when [langCode] is spoken: the learner's
+  /// [targetLanguage] when it is a regional version of the same language
+  /// (`es-MX` for Spanish text), else [langCode] unchanged.
+  ///
+  /// A regional target language is the learner's accent (#10025), so it wins
+  /// over whatever region the text was tagged with — the same rule choreo
+  /// applies to `user_l2`, so device and backend audio agree.
+  static String playbackLangCode(
+    String langCode, {
+    required String? targetLanguage,
+  }) {
+    if (targetLanguage == null || !targetLanguage.contains('-')) {
+      return langCode;
+    }
+    String base(String code) => code.split('-').first.toLowerCase();
+    return base(langCode) == base(targetLanguage) ? targetLanguage : langCode;
+  }
+
   /// Pick the best device voice for [langCode] from [voices] (the shape returned
   /// by `flutter_tts.getVoices`). [isWeb] selects the signal: name patterns on
   /// web, the `quality` field on native.
+  ///
+  /// When [langCode] names a region (`es-MX`), a voice from that region comes
+  /// first among voices of the same standing (#10025). It never beats a
+  /// known-good voice with a poor one, so whether a known-good voice exists,
+  /// which gates read-aloud and backend routing, does not depend on it.
   static TtsVoiceSelection selectVoice(
     List<Map<String, String>> voices,
     String langCode, {
@@ -57,6 +80,8 @@ class TtsRouting {
       final loc = (v['locale'] ?? '').toLowerCase();
       return loc == target || (short.isNotEmpty && loc.startsWith(short));
     }).toList();
+    bool inRegion(Map<String, String> v) =>
+        target.contains('-') && (v['locale'] ?? '').toLowerCase() == target;
 
     if (candidates.isEmpty) {
       return const TtsVoiceSelection(
@@ -72,19 +97,26 @@ class TtsRouting {
     };
 
     if (isWeb) {
-      final good = candidates.firstWhereOrNull(
-        (v) => isGoodWebVoiceName(v['name'] ?? ''),
-      );
+      final good = candidates
+          .where((v) => isGoodWebVoiceName(v['name'] ?? ''))
+          .toList();
+      final pool = good.isNotEmpty ? good : candidates;
       return TtsVoiceSelection(
-        voice: key(good ?? candidates.first),
-        isKnownGood: good != null,
+        voice: key(pool.firstWhereOrNull(inRegion) ?? pool.first),
+        isKnownGood: good.isNotEmpty,
         hasVoice: true,
       );
     }
 
-    candidates.sort(
-      (a, b) => qualityRank(b['quality']).compareTo(qualityRank(a['quality'])),
-    );
+    // Known-good first, then the asked-for region, then quality.
+    int rank(Map<String, String> v) {
+      final quality = qualityRank(v['quality']);
+      final knownGood = quality >= nativeGoodQualityRank ? 1 : 0;
+      final regional = inRegion(v) ? 1 : 0;
+      return knownGood * 100 + regional * 10 + quality;
+    }
+
+    candidates.sort((a, b) => rank(b).compareTo(rank(a)));
     final best = candidates.first;
     return TtsVoiceSelection(
       voice: key(best),
