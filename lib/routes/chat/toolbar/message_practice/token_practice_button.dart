@@ -6,7 +6,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
-import 'package:fluffychat/pangea/common/widgets/shimmer_background.dart';
+import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_provider.dart';
 import 'package:fluffychat/pangea/morphs/morph_icon.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
@@ -213,7 +213,7 @@ class _StandardMatchButton extends StatelessWidget {
                     .withAlpha((colorAlpha * 255).toInt()),
                 borderRadius: borderRadius,
               ),
-              child: ShimmerBackground(
+              child: PulsingGlow(
                 enabled: shimmer,
                 // Without this the pulse defaults to the standard corner
                 // radius and bulges past the blank's own, tighter outline.
@@ -263,7 +263,7 @@ class _MorphMatchButton extends StatelessWidget {
           return InkWell(
             onTap: onTap,
             borderRadius: BorderRadius.circular(AppConfig.borderRadius - 4),
-            child: ShimmerBackground(
+            child: PulsingGlow(
               enabled: shimmer,
               borderRadius: BorderRadius.circular(AppConfig.borderRadius - 4),
               child: SizedBox(

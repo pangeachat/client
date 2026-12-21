@@ -22,7 +22,7 @@ import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/widgets/pressable_button.dart';
-import 'package:fluffychat/pangea/common/widgets/shimmer_background.dart';
+import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/events/extensions/pangea_event_extension.dart';
@@ -823,11 +823,10 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
                                         valueListenable:
                                             _shimmerTranslateButton,
                                         builder: (context, shimmer, child) =>
-                                            ShimmerBackground(
+                                            PulsingGlow(
                                               enabled: shimmer,
                                               borderRadius:
                                                   BorderRadius.circular(100),
-                                              maxOpacity: 0.6,
                                               child: child!,
                                             ),
                                         child: content,

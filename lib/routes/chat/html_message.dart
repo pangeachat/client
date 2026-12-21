@@ -15,7 +15,7 @@ import 'package:fluffychat/features/activity_sessions/activity_vocab_matcher.dar
 import 'package:fluffychat/features/instructions/instructions_enum.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
-import 'package:fluffychat/pangea/common/widgets/shimmer_background.dart';
+import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
@@ -830,7 +830,7 @@ class HtmlMessage extends StatelessWidget {
                             hovered: hovered,
                           ),
                         );
-                        return ShimmerBackground(
+                        return PulsingGlow(
                           enabled: showShimmer,
                           borderRadius: BorderRadius.circular(4.0),
                           child: TokenRenderingUtil.vocabHighlight(

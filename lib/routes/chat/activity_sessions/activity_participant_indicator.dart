@@ -8,7 +8,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/bot/widgets/bot_settings_language_icon.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/widgets/shimmer_background.dart';
+import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/pangea/common/widgets/user_profile_builder.dart';
 import 'package:fluffychat/widgets/activity_star_row.dart';
 import 'package:fluffychat/widgets/hover_builder.dart';
@@ -106,12 +106,14 @@ class ActivityParticipantIndicator extends StatelessWidget {
             child: HoverBuilder(
               builder: (context, hovered) => Opacity(
                 opacity: opacity,
-                child: ShimmerBackground(
+                child: PulsingGlow(
                   // Hover deliberately doesn't gate this. Flipping `enabled`
-                  // off ends the run and refunds it, so un-hovering started a
-                  // fresh two pulses while the card beside it had already spent
-                  // its own — one card left flashing alone (#9220).
+                  // off stops the glow, so un-hovering left one card pulsing
+                  // against its neighbours (#9220).
                   enabled: shimmer,
+                  // Picking a role is the only thing this page waits on, so
+                  // the cards pulse until one is picked (#10003).
+                  continuous: true,
                   borderRadius: borderRadius,
                   child: Container(
                     alignment: Alignment.center,
