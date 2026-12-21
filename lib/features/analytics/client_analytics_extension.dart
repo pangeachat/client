@@ -237,8 +237,12 @@ extension AnalyticsClientExtension on Client {
     for (final space in spaces) {
       if (userID == null) return;
       // A space the learner cannot write to is skipped, not a reason to stop:
-      // the other spaces still get their rooms.
-      if (!space.canSendEvent(EventTypes.SpaceChild)) continue;
+      // the other spaces still get their rooms. m.space.child is a state
+      // event: with no entry of its own Synapse requires state_default (50),
+      // which canChangeStateEvent applies; canSendEvent falls back to
+      // events_default (0) and let every launch try a write the server
+      // refused (CLIENT-EH3).
+      if (!space.canChangeStateEvent(EventTypes.SpaceChild)) continue;
       final List<Room> roomsNotAdded = allMyAnalyticsRooms.where((room) {
         return !space.spaceChildren.any((child) => child.roomId == room.id);
       }).toList();

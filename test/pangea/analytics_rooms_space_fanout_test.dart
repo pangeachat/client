@@ -25,7 +25,9 @@ import 'sentry_capture_harness.dart';
 /// the pass rests after each batch of rooms, and a write the server
 /// rate-limits anyway (`M_LIMIT_EXCEEDED`) is a warning followed by a rest,
 /// not an error followed by the next write. A space the learner cannot write
-/// to is skipped, and the pass goes on to the others (#9203).
+/// to is skipped, and the pass goes on to the others (#9203). That is judged
+/// as the server judges a state event, falling back to state_default
+/// (CLIENT-EH3).
 ///
 /// A sign-out does not wait for the pass. The writes it can no longer make
 /// end the pass without a report, as a request built after sign-out does
@@ -82,8 +84,6 @@ void main() {
         type: EventTypes.RoomPowerLevels,
         content: {
           'users': {userId: level},
-          // The SDK's canSendEvent reads the per-event level or
-          // events_default, not state_default.
           'events': {EventTypes.SpaceChild: 50},
         },
       ),
@@ -261,6 +261,46 @@ void main() {
     () async {
       setPowerLevel(client.getRoomById(firstSpaceId)!, 0);
       stubSpace(firstSpaceId, accepted);
+      stubSpace(secondSpaceId, accepted);
+
+      unawaited(client.addAnalyticsRoomsToSpaces());
+      await untilWrites(secondSpaceId, analyticsRoomIds.length);
+
+      expect(writes[firstSpaceId], isNull);
+      expect(writes[secondSpaceId], analyticsRoomIds.length);
+      expect(counter.events, 0);
+    },
+  );
+
+  // A course space's power levels often name no level for m.space.child. The
+  // server then requires state_default (50) of a state event, not
+  // events_default (0): checking the write as a message event let every
+  // launch send one the server refused (CLIENT-EH3).
+  test(
+    'a space with no m.space.child level needs state_default, not events_default',
+    () async {
+      final space = client.getRoomById(firstSpaceId)!;
+      space.setState(
+        stateEvent(
+          space,
+          type: EventTypes.RoomPowerLevels,
+          content: {
+            'users': {userId: 0},
+            'events_default': 0,
+            'state_default': 50,
+            'events': <String, int>{},
+          },
+        ),
+      );
+      stubSpace(
+        firstSpaceId,
+        (_) => {
+          'errcode': 'M_FORBIDDEN',
+          'error':
+              "You don't have permission to post that to the room. "
+              'user_level (0) < send_level (50)',
+        },
+      );
       stubSpace(secondSpaceId, accepted);
 
       unawaited(client.addAnalyticsRoomsToSpaces());

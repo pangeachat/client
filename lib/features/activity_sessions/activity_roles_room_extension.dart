@@ -284,10 +284,9 @@ extension ActivityRolesRoomExtension on Room {
   bool get hasUnresolvedSeats =>
       hasUnresolvedSeatEvidence(activityRoles?.roles, _membershipOf);
 
-  /// Claims [role] for the signed-in learner. [plan] is the activity the
-  /// caller picked the role from; pass it when the caller has it, because a
-  /// session just joined may not have hydrated its own plan yet (CLIENT-F7Z),
-  /// and the seat count after the claim needs the plan's roles.
+  /// [plan] is the plan the caller picked [role] from. A reference session's
+  /// own plan may not have hydrated yet when the learner joins straight from
+  /// a start page, so the seat count falls back to it (CLIENT-F7Z).
   Future<void> joinActivity(
     ActivityRole role, {
     ActivityPlanModel? plan,
@@ -319,7 +318,7 @@ extension ActivityRolesRoomExtension on Room {
       "",
       currentRoles.toJson(),
     );
-    if (_leavesNoOpenSeat(currentRoles, plan ?? activityPlan)) {
+    if (_leavesNoOpenSeat(currentRoles, plan)) {
       await announceActivitySessionFilled();
     }
   }
@@ -327,9 +326,14 @@ extension ActivityRolesRoomExtension on Room {
   /// Whether [roles] — the role state just written, read from the written
   /// model because its sync echo has not landed yet — leaves this session with
   /// no open seat, by the same plan-role count [numRemainingRoles] uses. The
-  /// caller just picked a role off this plan, so a missing plan is a hydration
-  /// bug worth reporting, not a state to default.
-  bool _leavesNoOpenSeat(ActivityRolesModel roles, ActivityPlanModel? plan) {
+  /// room's own plan wins; [callerPlan], the plan the role was picked from,
+  /// stands in until it hydrates. With neither, the caller picked a role off
+  /// no plan at all, a bug worth reporting, not a state to default.
+  bool _leavesNoOpenSeat(
+    ActivityRolesModel roles,
+    ActivityPlanModel? callerPlan,
+  ) {
+    final plan = activityPlan ?? callerPlan;
     if (plan == null) {
       ErrorHandler.logError(
         e: "joinActivity without a hydrated plan",

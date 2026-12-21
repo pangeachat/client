@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
@@ -9,6 +12,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_filled_extension.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
@@ -23,6 +27,18 @@ import 'get_test_client.dart';
 /// announces it into every joined course listing the session, and that
 /// announcement is the sync tick their discovery pass needs.
 void main() {
+  // A reference session's plan getter reaches ActivityPlanRepo, whose cache
+  // opens on-device storage.
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    final tempDir = await Directory.systemTemp.createTemp('session_filled');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (methodCall) async => tempDir.path,
+        );
+  });
+
   late Client client;
 
   const userId = '@test:fakeServer.notExisting';
@@ -118,12 +134,13 @@ void main() {
     },
   );
 
-  /// A session room. Without [planInState] the room's own plan reads as not
-  /// yet hydrated, as a session just joined can.
+  /// [reference] stores the thin `{activity_id}` reference a v3 session
+  /// carries in place of the plan, which hydrates through `ActivityPlanRepo`
+  /// and so is not in hand here.
   Room session(
     String id, {
     Map<String, ActivityRoleModel> roles = const {},
-    bool planInState = true,
+    bool reference = false,
   }) {
     final room = Room(id: id, client: client, membership: Membership.join);
     room.setState(
@@ -133,15 +150,15 @@ void main() {
         content: {'type': '${PangeaRoomTypes.activitySession}:$activityId'},
       ),
     );
-    if (planInState) {
-      room.setState(
-        stateEvent(
-          room,
-          type: PangeaEventTypes.activityPlan,
-          content: plan().toJson(),
-        ),
-      );
-    }
+    room.setState(
+      stateEvent(
+        room,
+        type: PangeaEventTypes.activityPlan,
+        content: reference
+            ? {ActivitySessionConstants.activityId: activityId}
+            : plan().toJson(),
+      ),
+    );
     room.setState(
       stateEvent(
         room,
@@ -239,25 +256,21 @@ void main() {
       });
     });
 
-    test('a claim on a session whose plan has not hydrated counts seats from '
-        'the plan the caller picked the role from (CLIENT-F7Z)', () async {
+    test('before a reference session\'s plan hydrates, the plan the role was '
+        'picked from counts the seats (CLIENT-F7Z)', () async {
       final room = session(
         writableRoomId,
+        reference: true,
         roles: {
           'r2': ActivityRoleModel(id: 'r2', userId: otherId, role: 'Candidate'),
         },
-        planInState: false,
       );
       space(courseId, childId: writableRoomId);
+      expect(room.activityPlan, isNull);
 
       await room.joinActivity(plan().roles['r1']!, plan: plan());
 
-      expect(filledSends(), {
-        courseId: {
-          ActivitySessionConstants.activityId: activityId,
-          ActivitySessionConstants.sessionRoomId: writableRoomId,
-        },
-      });
+      expect(filledSends().keys, [courseId]);
     });
   });
 }
