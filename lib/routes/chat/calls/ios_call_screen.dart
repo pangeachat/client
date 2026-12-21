@@ -89,6 +89,8 @@ class IosCallScreen {
 
   final _rings = StreamController<CallScreenRing>.broadcast();
   final _answers = StreamController<CallScreenRing>.broadcast();
+  final _answersWithoutMicrophone =
+      StreamController<CallScreenRing>.broadcast();
   final _ends = StreamController<CallScreenEnd>.broadcast();
   final _mutes = StreamController<bool>.broadcast();
 
@@ -102,6 +104,13 @@ class IosCallScreen {
 
   /// Rings the learner answered on the call screen.
   Stream<CallScreenRing> get answers => _answers.stream;
+
+  /// Rings the learner answered on the call screen that it refused, because
+  /// iOS had never asked for the microphone and could not ask with the app
+  /// out of sight. The call screen has ended them, and they never reach
+  /// [answers].
+  Stream<CallScreenRing> get answersWithoutMicrophone =>
+      _answersWithoutMicrophone.stream;
 
   /// Calls the learner ended on the call screen.
   Stream<CallScreenEnd> get ends => _ends.stream;
@@ -134,6 +143,8 @@ class IosCallScreen {
         _rings.add(CallScreenRing.fromMap(args));
       case 'answer':
         _answers.add(CallScreenRing.fromMap(args));
+      case 'answerWithoutMicrophone':
+        _answersWithoutMicrophone.add(CallScreenRing.fromMap(args));
       case 'end':
         _ends.add(
           CallScreenEnd(
@@ -169,24 +180,18 @@ class IosCallScreen {
   Future<bool> microphoneAllowed() async =>
       (await Permission.microphone.status).isGranted;
 
-  /// Whether iOS has never asked the learner for the microphone: on iOS the
-  /// "denied" status is the one before any ask.
-  Future<bool> microphoneNeverAsked() async =>
-      (await Permission.microphone.status).isDenied;
-
   /// Tells the learner that a call they answered on the call screen did not
-  /// connect because the microphone is off. The microphone is asked for at
-  /// its first use, and a call answered on a locked phone cannot ask, so a
-  /// call that rings before any ask lands here too. Tapping the notification
-  /// asks then, or opens Settings if the learner has already said no (see
-  /// [turnOnMicrophone]).
+  /// connect because the microphone is off, or because iOS had never asked
+  /// for it (see [answersWithoutMicrophone]). Tapping the notification gets
+  /// it turned on (see [turnOnMicrophone]).
   Future<void> tellMicrophoneOff(
     L10n l10n, {
     required String account,
     required String roomId,
     required String eventId,
   }) async {
-    final neverAsked = await microphoneNeverAsked();
+    // On iOS "denied" is the status before iOS has ever asked.
+    final neverAsked = (await Permission.microphone.status).isDenied;
     await FlutterLocalNotificationsPlugin().show(
       eventId.hashCode,
       l10n.callMicrophoneOffTitle,
@@ -206,9 +211,13 @@ class IosCallScreen {
   /// Gets the microphone turned on from the [tellMicrophoneOff] notification:
   /// iOS's own prompt if it has never asked, otherwise Pangea Chat's page in
   /// Settings, the only place iOS lets the learner change their answer.
-  /// Decided at the tap, since the learner may have answered in between.
+  /// Decided at the tap, since the learner may have answered in between: if
+  /// they have allowed it, the tap only opens the app.
   static Future<void> turnOnMicrophone() async {
-    if (await instance.microphoneNeverAsked()) {
+    final status = await Permission.microphone.status;
+    if (status.isGranted) return;
+    // On iOS "denied" is the status before iOS has ever asked.
+    if (status.isDenied) {
       await Permission.microphone.request();
     } else {
       await openAppSettings();

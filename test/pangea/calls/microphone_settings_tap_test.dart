@@ -65,6 +65,20 @@ void main() {
     expect(permissionCalls, ['checkPermissionStatus', 'requestPermissions']);
   });
 
+  // A notice left in Notification Center after the learner allowed the
+  // microphone another way.
+  test(
+    'tapping the microphone notification once allowed opens the app',
+    () async {
+      microphoneStatus = granted;
+      await notificationTap(
+        tap({IosCallScreen.microphoneTap: 'true'}),
+        client: client,
+      );
+      expect(permissionCalls, ['checkPermissionStatus']);
+    },
+  );
+
   // iOS does not let the app ask again once the microphone is off, so the
   // notification has to take the learner to the one place they can fix it.
   test(

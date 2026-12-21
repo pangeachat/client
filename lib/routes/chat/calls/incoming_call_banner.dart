@@ -231,20 +231,67 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
     if (eventId == null) return;
     try {
       if (await _callScreen.microphoneAllowed()) return;
-      await _tellMicrophoneOff(call.room, eventId);
+      await _tellMicrophoneOff(
+        account: call.room.client.clientName,
+        roomId: call.room.id,
+        eventId: eventId,
+      );
     } catch (e, s) {
       ErrorHandler.logError(e: e, s: s, data: {});
     }
   }
 
-  Future<void> _tellMicrophoneOff(matrix.Room room, String eventId) async {
+  Future<void> _tellMicrophoneOff({
+    required String account,
+    required String roomId,
+    required String eventId,
+  }) async {
     if (!mounted) return;
     await _callScreen.tellMicrophoneOff(
       L10n.of(context),
-      account: room.client.clientName,
-      roomId: room.id,
+      account: account,
+      roomId: roomId,
       eventId: eventId,
     );
+  }
+
+  /// Rings the call screen refused to answer because iOS had never asked for
+  /// the microphone, while the ring was still being read. Like
+  /// [_chosenOnCallScreen], kept only for rings in [_readingOnCallScreen].
+  final Set<String> _refusedOnCallScreen = {};
+
+  /// The learner answered on the call screen, but iOS has never asked for the
+  /// microphone and could not ask with the app out of sight, so the call
+  /// screen refused the answer and ended (see `AppDelegate.swift`). The
+  /// notification asks once the app is open, and the ring stays up in the app
+  /// so they can still answer it there. Nothing is sent to the caller.
+  void _onAnswerWithoutMicrophone(CallScreenRing screenRing) {
+    unawaited(
+      _tellMicrophoneOff(
+        account: screenRing.account,
+        roomId: screenRing.roomId,
+        eventId: screenRing.eventId,
+      ).catchError((Object e, StackTrace s) {
+        ErrorHandler.logError(e: e, s: s, data: {});
+      }),
+    );
+    // Decided from the read, not the card: sync can put the ring up in the
+    // app before the call screen's own read is done.
+    if (_readingOnCallScreen.contains(screenRing.eventId)) {
+      // [_onCallScreenRing] hands it over once the read is done.
+      _refusedOnCallScreen.add(screenRing.eventId);
+      return;
+    }
+    // Otherwise up in the app already, or gone with nothing left to answer.
+    if (_onCallScreen.containsKey(screenRing.eventId)) {
+      _handRingToApp(screenRing.eventId);
+    }
+  }
+
+  /// Shows a ring the call screen no longer shows on the in-app prompt.
+  void _handRingToApp(String eventId) {
+    _takeOffCallScreen(eventId);
+    if (mounted) setState(() {});
   }
 
   /// What the learner chose on the call screen for a ring this prompt was
@@ -294,6 +341,7 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
     _callScreenSubs
       ..add(screen.rings.listen((ring) => unawaited(_onCallScreenRing(ring))))
       ..add(screen.answers.listen(_onCallScreenAnswer))
+      ..add(screen.answersWithoutMicrophone.listen(_onAnswerWithoutMicrophone))
       ..add(screen.ends.listen(_onCallScreenEnd))
       ..add(screen.mutes.listen(_onCallScreenMute));
     unawaited(
@@ -323,6 +371,7 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
     if (!mounted) return;
     // Taken now, so a ring that cannot come up leaves no choice behind.
     final choice = _chosenOnCallScreen.remove(screenRing.eventId);
+    final refused = _refusedOnCallScreen.remove(screenRing.eventId);
     final service = ring == null ? null : _serviceFor(ring.event.room);
     if (account == null || ring == null || service == null) {
       // The phone rang for a call nobody here can answer. Reported, because
@@ -381,7 +430,11 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
       if (choice == true) _returnAudioSessionIfIdle();
       return;
     }
-    if (choice == true) unawaited(_answerOnCallScreen(screenRing, ring));
+    if (refused) {
+      _handRingToApp(screenRing.eventId);
+      return;
+    }
+    if (choice == true) _answerOnCallScreen(screenRing, ring);
     if (choice == false) _decline(ring);
   }
 
@@ -429,27 +482,14 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
       }
       return;
     }
-    unawaited(_answerOnCallScreen(screenRing, ring));
+    _answerOnCallScreen(screenRing, ring);
   }
 
-  Future<void> _answerOnCallScreen(
+  void _answerOnCallScreen(
     CallScreenRing screenRing,
     IncomingCallNotification ring,
-  ) async {
+  ) {
     _answeredOnCallScreen = screenRing.uuid;
-    if (await _cannotAskForMicrophone()) {
-      if (_answeredOnCallScreen != screenRing.uuid) return;
-      _answeredOnCallScreen = null;
-      _endCallScreen(screenRing.uuid, CallScreenEndReason.failed);
-      try {
-        await _tellMicrophoneOff(ring.event.room, ring.event.eventId);
-      } catch (e, s) {
-        ErrorHandler.logError(e: e, s: s, data: {});
-      }
-      return;
-    }
-    // Ended on the call screen while the microphone was read.
-    if (_answeredOnCallScreen != screenRing.uuid) return;
     // Before the call connects, so LiveKit never turns the session on itself.
     unawaited(
       _callScreen.takeAudioSession().catchError((Object e, StackTrace s) {
@@ -484,26 +524,6 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
     }
     // Pangea#
     _settleCallScreenAnswer(screenRing, ring);
-  }
-
-  /// Whether a call answered on the call screen could never have a
-  /// microphone. iOS asks for it at its first use, and cannot ask while the
-  /// app is out of sight, as on a locked phone: the call would sit waiting on
-  /// a question nobody can see. So it ends at once, and the notification
-  /// gets the microphone asked for once the app is open. With the app in
-  /// front, iOS asks as the call connects.
-  Future<bool> _cannotAskForMicrophone() async {
-    if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
-      return false;
-    }
-    try {
-      return await _callScreen.microphoneNeverAsked();
-    } catch (e, s) {
-      // silent-ok: unreadable, the answer goes ahead as it did before the
-      // check, and the call's own failure says if the microphone is off.
-      ErrorHandler.logError(e: e, s: s, data: {});
-      return false;
-    }
   }
 
   void _settleCallScreenAnswer(
