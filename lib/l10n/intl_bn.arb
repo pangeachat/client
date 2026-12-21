@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:05.707328",
+    "@@last_modified": "2026-12-21 12:13:01.511098",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10658,5 +10658,6 @@
     "recordingPaused": "রেকর্ডিং বিরতি দেওয়া হয়েছে",
     "activityCallSendChatRequest": "চ্যাট অনুরোধ পাঠান",
     "activityCallChatRequestSent": "চ্যাট অনুরোধ পাঠানো হয়েছে",
-    "activityCallAcceptChatRequest": "চ্যাট অনুরোধ গ্রহণ করুন"
+    "activityCallAcceptChatRequest": "চ্যাট অনুরোধ গ্রহণ করুন",
+    "cancelDescriptionPlanNotStarted": "আপনার অর্থপ্রদত্ত প্ল্যান এখনও শুরু হয়নি, তাই আপনার থেকে কোনো চার্জ নেওয়া হবে না। আপনার বিনামূল্যে ট্রায়াল {date} পর্যন্ত চলবে।"
 }

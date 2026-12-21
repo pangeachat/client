@@ -247,6 +247,64 @@ void main() {
     );
   });
 
+  group('a paid plan bought during the free trial (#10177)', () {
+    final trialEnd = DateTime.now().toUtc().add(const Duration(days: 5));
+    final trialEndSeconds = DateTime.fromMillisecondsSinceEpoch(
+      trialEnd.millisecondsSinceEpoch ~/ 1000 * 1000,
+      isUtc: true,
+    );
+
+    SubscriptionStatusResponse status({
+      required DateTime planEndsAt,
+      bool withTrial = true,
+    }) => SubscriptionStatusResponse.fromJson({
+      "access_level": "full",
+      "entitlements": [
+        if (withTrial)
+          {
+            "entitlementRef": "trial:@u:x",
+            "type": "trial",
+            "provider": "manual",
+            "cancelable": false,
+            "status": "active",
+            "ends_at": trialEnd.toIso8601String(),
+          },
+        {
+          "entitlementRef": "ent_paid",
+          "type": "paid",
+          "provider": "stripe",
+          "cancelable": true,
+          "status": "active",
+          "ends_at": planEndsAt.toIso8601String(),
+          "planId": "month",
+        },
+      ],
+    });
+
+    SubscriptionEntitlement paid(SubscriptionStatusResponse s) =>
+        s.entitlements.singleWhere((e) => e.type == SubscriptionType.paid);
+
+    test('starting when the trial ends, it has not started', () {
+      final s = status(planEndsAt: trialEndSeconds);
+      expect(s.hasNotStarted(paid(s)), isTrue);
+    });
+
+    test('charged at once, it runs past the trial and has started', () {
+      final s = status(planEndsAt: trialEnd.add(const Duration(days: 30)));
+      expect(s.hasNotStarted(paid(s)), isFalse);
+    });
+
+    test('with no active trial, it has started', () {
+      final s = status(planEndsAt: trialEndSeconds, withTrial: false);
+      expect(s.hasNotStarted(paid(s)), isFalse);
+    });
+
+    test('a trial is never a plan that has not started', () {
+      final s = status(planEndsAt: trialEndSeconds);
+      expect(s.hasNotStarted(s.activeTrial!), isFalse);
+    });
+  });
+
   group('paymentPeriodDescription during a grace period', () {
     final l10n = L10nEn();
 

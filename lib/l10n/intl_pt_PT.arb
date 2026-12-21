@@ -2522,7 +2522,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-19 11:19:10.563158",
+    "@@last_modified": "2026-12-21 12:13:08.616981",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10947,5 +10947,6 @@
     "recordingPaused": "Gravação em pausa",
     "activityCallSendChatRequest": "Enviar pedido de chat",
     "activityCallChatRequestSent": "Pedido de chat enviado",
-    "activityCallAcceptChatRequest": "Aceitar pedido de chat"
+    "activityCallAcceptChatRequest": "Aceitar pedido de chat",
+    "cancelDescriptionPlanNotStarted": "O seu plano pago ainda não começou, por isso não será cobrado. A sua avaliação gratuita continua até {date}."
 }

@@ -146,18 +146,27 @@ class SubscriptionHistoryState extends State<SubscriptionHistory> {
   }
 
   Future<bool> _confirmCancelSubscription() async {
-    final renewalDate = _cancelableEntitlement?.endsAt;
     final resp = await showOkCancelAlertDialog(
       context: context,
       title: L10n.of(context).areYouSure,
-      message: renewalDate != null
-          ? L10n.of(context).cancelDescriptionWithRenewalDate(
-              DateFormatter.format(renewalDate),
-            )
-          : L10n.of(context).cancelDescriptionWithoutRenewalDate,
+      message: _cancelDescription(L10n.of(context)),
       isDestructive: true,
     );
     return resp == OkCancelResult.ok;
+  }
+
+  String _cancelDescription(L10n l10n) {
+    final entitlement = _cancelableEntitlement;
+    final renewalDate = entitlement?.endsAt;
+    if (renewalDate == null) return l10n.cancelDescriptionWithoutRenewalDate;
+    if (_subscriptionStatus?.hasNotStarted(entitlement!) == true) {
+      return l10n.cancelDescriptionPlanNotStarted(
+        DateFormatter.format(renewalDate),
+      );
+    }
+    return l10n.cancelDescriptionWithRenewalDate(
+      DateFormatter.format(renewalDate),
+    );
   }
 
   Future<void> _cancelSubscription() async {

@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-19 11:19:07.370027",
+    "@@last_modified": "2026-12-21 12:13:03.982388",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "રેકોર્ડિંગ થોભાવેલ છે",
     "activityCallSendChatRequest": "ચેટ વિનંતી મોકલો",
     "activityCallChatRequestSent": "ચેટ વિનંતી મોકલી",
-    "activityCallAcceptChatRequest": "ચેટ વિનંતી સ્વીકારો"
+    "activityCallAcceptChatRequest": "ચેટ વિનંતી સ્વીકારો",
+    "cancelDescriptionPlanNotStarted": "તમારો પેઇડ પ્લાન હજી શરૂ થયો નથી, તેથી તમારી પાસેથી શુલ્ક લેવામાં આવશે નહીં. તમારી મફત અજમાયશ {date} સુધી ચાલુ રહેશે."
 }

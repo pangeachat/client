@@ -2043,7 +2043,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-19 11:19:06.903874",
+    "@@last_modified": "2026-12-21 12:13:03.447496",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10890,5 +10890,6 @@
     "recordingPaused": "Naka-pause ang pagre-record",
     "activityCallSendChatRequest": "Magpadala ng kahilingan sa chat",
     "activityCallChatRequestSent": "Naipadala na ang kahilingan sa chat",
-    "activityCallAcceptChatRequest": "Tanggapin ang kahilingan sa chat"
+    "activityCallAcceptChatRequest": "Tanggapin ang kahilingan sa chat",
+    "cancelDescriptionPlanNotStarted": "Hindi pa nagsisimula ang iyong bayad na plano, kaya hindi ka sisingilin. Magpapatuloy ang iyong libreng trial hanggang {date}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-19 11:19:07.185424",
+    "@@last_modified": "2026-12-21 12:13:03.809399",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10036,5 +10036,6 @@
     "recordingPaused": "Gravación en pausa",
     "activityCallSendChatRequest": "Enviar solicitude de chat",
     "activityCallChatRequestSent": "Solicitude de chat enviada",
-    "activityCallAcceptChatRequest": "Aceptar solicitude de chat"
+    "activityCallAcceptChatRequest": "Aceptar solicitude de chat",
+    "cancelDescriptionPlanNotStarted": "O teu plan de pago aínda non comezou, polo que non se che cobrará. A túa proba gratuíta continúa ata o {date}."
 }

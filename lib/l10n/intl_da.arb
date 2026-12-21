@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-19 11:19:06.359640",
+    "@@last_modified": "2026-12-21 12:13:02.602373",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10950,5 +10950,6 @@
     "recordingPaused": "Optagelse sat på pause",
     "activityCallSendChatRequest": "Send chatanmodning",
     "activityCallChatRequestSent": "Chatanmodning sendt",
-    "activityCallAcceptChatRequest": "Accepter chatanmodning"
+    "activityCallAcceptChatRequest": "Accepter chatanmodning",
+    "cancelDescriptionPlanNotStarted": "Dit betalte abonnement er ikke startet endnu, så du bliver ikke opkrævet. Din gratis prøveperiode fortsætter indtil {date}."
 }

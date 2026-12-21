@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-19 11:19:11.011590",
+    "@@last_modified": "2026-12-21 12:13:09.123699",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10975,5 +10975,6 @@
     "recordingPaused": "Nahrávanie pozastavené",
     "activityCallSendChatRequest": "Odoslať žiadosť o chat",
     "activityCallChatRequestSent": "Žiadosť o chat odoslaná",
-    "activityCallAcceptChatRequest": "Prijať žiadosť o chat"
+    "activityCallAcceptChatRequest": "Prijať žiadosť o chat",
+    "cancelDescriptionPlanNotStarted": "Váš platený plán sa ešte nezačal, takže vám nebudú účtované žiadne poplatky. Vaša bezplatná skúšobná verzia pokračuje do {date}."
 }

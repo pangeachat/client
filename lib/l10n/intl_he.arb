@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:07.628198",
+    "@@last_modified": "2026-12-21 12:13:03.995595",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10944,5 +10944,6 @@
     "recordingPaused": "ההקלטה הושהתה",
     "activityCallSendChatRequest": "שלח בקשת צ'אט",
     "activityCallChatRequestSent": "בקשת צ'אט נשלחה",
-    "activityCallAcceptChatRequest": "אשר בקשת צ'אט"
+    "activityCallAcceptChatRequest": "אשר בקשת צ'אט",
+    "cancelDescriptionPlanNotStarted": "התוכנית בתשלום שלך עדיין לא התחילה, כך שלא תחויב. תקופת הניסיון החינמית שלך נמשכת עד {date}."
 }

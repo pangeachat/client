@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-19 11:19:07.153684",
+    "@@last_modified": "2026-12-21 12:13:03.700835",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Opname pauzearre",
     "activityCallSendChatRequest": "Stjoer petearfersyk",
     "activityCallChatRequestSent": "Petearfersyk ferstjoerd",
-    "activityCallAcceptChatRequest": "Akseptearje petearfersyk"
+    "activityCallAcceptChatRequest": "Akseptearje petearfersyk",
+    "cancelDescriptionPlanNotStarted": "Jo betelle abonnemint is noch net begûn, dus jo wurde net yn rekken brocht. Jo fergese proefperioade rint troch oant {date}."
 }

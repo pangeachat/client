@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-19 11:19:05.765958",
+    "@@last_modified": "2026-12-21 12:13:01.910515",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "ቀረጻ ቆሟል",
     "activityCallSendChatRequest": "የውይይት ጥያቄ ላክ",
     "activityCallChatRequestSent": "የውይይት ጥያቄ ተልኳል",
-    "activityCallAcceptChatRequest": "የውይይት ጥያቄ ተቀበል"
+    "activityCallAcceptChatRequest": "የውይይት ጥያቄ ተቀበል",
+    "cancelDescriptionPlanNotStarted": "የእርስዎ የሚከፈልበት ዕቅድ ገና አልተጀመረም፣ ስለዚህ ክፍያ አይጠየቁም። የእርስዎ ነጻ የሙከራ ጊዜ እስከ {date} ይቀጥላል።"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:08.034213",
+    "@@last_modified": "2026-12-21 12:13:04.769448",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10109,5 +10109,6 @@
     "recordingPaused": "Perekaman dijeda",
     "activityCallSendChatRequest": "Kirim permintaan obrolan",
     "activityCallChatRequestSent": "Permintaan obrolan terkirim",
-    "activityCallAcceptChatRequest": "Terima permintaan obrolan"
+    "activityCallAcceptChatRequest": "Terima permintaan obrolan",
+    "cancelDescriptionPlanNotStarted": "Paket berbayar Anda belum dimulai, jadi Anda tidak akan dikenakan biaya. Uji coba gratis Anda berlanjut hingga {date}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-19 11:19:09.905773",
+    "@@last_modified": "2026-12-21 12:13:07.322075",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "रेकॉर्डिंग थांबवले",
     "activityCallSendChatRequest": "चॅट विनंती पाठवा",
     "activityCallChatRequestSent": "चॅट विनंती पाठवली",
-    "activityCallAcceptChatRequest": "गप्पांची विनंती स्वीकारा"
+    "activityCallAcceptChatRequest": "गप्पांची विनंती स्वीकारा",
+    "cancelDescriptionPlanNotStarted": "तुमची सशुल्क योजना अजून सुरू झालेली नाही, त्यामुळे तुम्हाला शुल्क आकारले जाणार नाही. तुमची विनामूल्य चाचणी {date} पर्यंत सुरू राहील."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-19 11:19:11.109719",
+    "@@last_modified": "2026-12-21 12:13:09.525724",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Duubista waa la hakiyay",
     "activityCallSendChatRequest": "Codsi sheekeysi u dir",
     "activityCallChatRequestSent": "Codsi sheekeysi waa la diray",
-    "activityCallAcceptChatRequest": "Aqbal codsiga sheekaysiga"
+    "activityCallAcceptChatRequest": "Aqbal codsiga sheekaysiga",
+    "cancelDescriptionPlanNotStarted": "Qorshahaaga lacagta ah weli ma bilaaban, markaa lacag lagama qaadi doono. Tijaabadaada bilaashka ah waxay sii soconaysaa ilaa {date}."
 }

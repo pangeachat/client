@@ -2881,7 +2881,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-19 11:19:06.142184",
+    "@@last_modified": "2026-12-21 12:13:02.251032",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9645,5 +9645,6 @@
     "recordingPaused": "སྐད་སྒྲ་ལེན་པ་མཚམས་བཞག",
     "activityCallSendChatRequest": "ཁ་བརྡའི་རེ་བ་གཏོང་།",
     "activityCallChatRequestSent": "ཁ་བརྡའི་རེ་བ་བཏང་ཟིན།",
-    "activityCallAcceptChatRequest": "ཁ་བརྡའི་རེ་བ་དང་ལེན་བྱེད་པ།"
+    "activityCallAcceptChatRequest": "ཁ་བརྡའི་རེ་བ་དང་ལེན་བྱེད་པ།",
+    "cancelDescriptionPlanNotStarted": "ཁྱེད་ཀྱི་གླ་སྤྲོད་འཆར་གཞི་ད་དུང་མ་འགོ་བརྩམས་པས། ཁྱེད་ལ་དངུལ་བསྡུ་རྒྱུ་མིན། ཁྱེད་ཀྱི་རིན་མེད་ཚོད་ལྟ་དེ་ {date} བར་མུ་མཐུད་ནས་གནས་ཡོད།"
 }

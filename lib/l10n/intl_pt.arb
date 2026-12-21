@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:10.369072",
+    "@@last_modified": "2026-12-21 12:13:08.288220",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10974,5 +10974,6 @@
     "recordingPaused": "Gravação pausada",
     "activityCallSendChatRequest": "Enviar pedido de chat",
     "activityCallChatRequestSent": "Pedido de chat enviado",
-    "activityCallAcceptChatRequest": "Aceitar pedido de chat"
+    "activityCallAcceptChatRequest": "Aceitar pedido de chat",
+    "cancelDescriptionPlanNotStarted": "Seu plano pago ainda não começou, então você não será cobrado. Sua avaliação gratuita continua até {date}."
 }

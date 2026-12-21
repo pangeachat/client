@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-19 11:19:11.942472",
+    "@@last_modified": "2026-12-21 12:13:11.277883",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "ئۈنئالغۇ توختىتىلدى",
     "activityCallSendChatRequest": "پارىڭ ئەۋەتىش تەلىپى ئەۋەتىش",
     "activityCallChatRequestSent": "پارىڭ ئەۋەتىش تەلىپى ئەۋەتىلدى",
-    "activityCallAcceptChatRequest": "پارىڭلىشىش تەلىپىنى قوبۇل قىلىش"
+    "activityCallAcceptChatRequest": "پارىڭلىشىش تەلىپىنى قوبۇل قىلىش",
+    "cancelDescriptionPlanNotStarted": "ھەقلىق پىلانىڭىز تېخى باشلانمىغاچقا، سىزدىن ھەق ئېلىنمايدۇ. ھەقسىز سىناق مۇددىتىڭىز {date} گىچە داۋاملىشىدۇ."
 }

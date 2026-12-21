@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-19 11:19:10.383947",
+    "@@last_modified": "2026-12-21 12:13:11.668603",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11007,5 +11007,6 @@
     "recordingPaused": "Запись приостановлена",
     "activityCallSendChatRequest": "Отправить запрос на чат",
     "activityCallChatRequestSent": "Запрос на чат отправлен",
-    "activityCallAcceptChatRequest": "Принять запрос чата"
+    "activityCallAcceptChatRequest": "Принять запрос чата",
+    "cancelDescriptionPlanNotStarted": "Ваш платный план еще не начался, поэтому с вас не будет взиматься плата. Ваша бесплатная пробная версия действует до {date}."
 }

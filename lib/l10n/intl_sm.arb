@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-19 11:19:11.173463",
+    "@@last_modified": "2026-12-21 12:13:09.595546",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Ua taofi le pu'eina",
     "activityCallSendChatRequest": "Auina le talosaga talatalanoa",
     "activityCallChatRequestSent": "Ua auina le talosaga talatalanoa",
-    "activityCallAcceptChatRequest": "Talia le talosaga talatalanoa"
+    "activityCallAcceptChatRequest": "Talia le talosaga talatalanoa",
+    "cancelDescriptionPlanNotStarted": "E leʻi amataina lau fuafuaga totogi, o lea e te le totogia ai. O loʻo faʻaauau pea lau faʻataʻitaʻiga fua seia oʻo i le {date}."
 }

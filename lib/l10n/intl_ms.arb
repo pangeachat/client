@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-19 11:19:09.845339",
+    "@@last_modified": "2026-12-21 12:13:07.514305",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Rakaman dijeda",
     "activityCallSendChatRequest": "Hantar permintaan sembang",
     "activityCallChatRequestSent": "Permintaan sembang dihantar",
-    "activityCallAcceptChatRequest": "Terima permintaan sembang"
+    "activityCallAcceptChatRequest": "Terima permintaan sembang",
+    "cancelDescriptionPlanNotStarted": "Pelan berbayar anda belum bermula, jadi anda tidak akan dicaj. Percubaan percuma anda diteruskan sehingga {date}."
 }

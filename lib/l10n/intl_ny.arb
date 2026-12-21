@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-19 11:19:10.022273",
+    "@@last_modified": "2026-12-21 12:13:08.249272",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Kujambula kwayimitsidwa",
     "activityCallSendChatRequest": "Tumiza pempho locheza",
     "activityCallChatRequestSent": "Pempho locheza latumizidwa",
-    "activityCallAcceptChatRequest": "Landira pempho la macheza"
+    "activityCallAcceptChatRequest": "Landira pempho la macheza",
+    "cancelDescriptionPlanNotStarted": "Dongosolo lanu lolipira silinayambe, choncho simudzalipitsidwa. Kuyesa kwanu kwaulere kukupitirira mpaka {date}."
 }

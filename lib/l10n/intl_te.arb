@@ -1287,7 +1287,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-19 11:19:11.701700",
+    "@@last_modified": "2026-12-21 12:13:10.205194",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10980,5 +10980,6 @@
     "recordingPaused": "రికార్డింగ్ పాజ్ చేయబడింది",
     "activityCallSendChatRequest": "చాట్ అభ్యర్థనను పంపండి",
     "activityCallChatRequestSent": "చాట్ అభ్యర్థన పంపబడింది",
-    "activityCallAcceptChatRequest": "చాట్ అభ్యర్థనను ఆమోదించండి"
+    "activityCallAcceptChatRequest": "చాట్ అభ్యర్థనను ఆమోదించండి",
+    "cancelDescriptionPlanNotStarted": "మీరు చెల్లించిన ప్లాన్ ఇంకా ప్రారంభం కాలేదు, కాబట్టి మీకు ఛార్జ్ చేయబడదు. మీ ఉచిత ట్రయల్ {date} వరకు కొనసాగుతుంది."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-19 11:19:08.758131",
+    "@@last_modified": "2026-12-21 12:13:05.433416",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "ರೆಕಾರ್ಡಿಂಗ್ ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ",
     "activityCallSendChatRequest": "ಚಾಟ್ ವಿನಂತಿಯನ್ನು ಕಳುಹಿಸಿ",
     "activityCallChatRequestSent": "ಚಾಟ್ ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ",
-    "activityCallAcceptChatRequest": "ಚಾಟ್ ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸಿ"
+    "activityCallAcceptChatRequest": "ಚಾಟ್ ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸಿ",
+    "cancelDescriptionPlanNotStarted": "ನಿಮ್ಮ ಪಾವತಿಸಿದ ಯೋಜನೆ ಇನ್ನೂ ಪ್ರಾರಂಭವಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ನಿಮಗೆ ಶುಲ್ಕ ವಿಧಿಸಲಾಗುವುದಿಲ್ಲ. ನಿಮ್ಮ ಉಚಿತ ಪ್ರಯೋಗವು {date} ರವರೆಗೆ ಮುಂದುವರಿಯುತ್ತದೆ."
 }

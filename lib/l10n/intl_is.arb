@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-19 11:19:08.417506",
+    "@@last_modified": "2026-12-21 12:13:05.099957",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Upptöku hléð",
     "activityCallSendChatRequest": "Senda spjallbeiðni",
     "activityCallChatRequestSent": "Spjallbeiðni send",
-    "activityCallAcceptChatRequest": "Samþykkja spjallbeiðni"
+    "activityCallAcceptChatRequest": "Samþykkja spjallbeiðni",
+    "cancelDescriptionPlanNotStarted": "Greiðsluáætlunin þín er ekki hafin enn, svo þú verður ekki rukkaður. Ókeypis prufuáskriftin þín heldur áfram til {date}."
 }

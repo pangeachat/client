@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-19 11:19:06.440179",
+    "@@last_modified": "2026-12-21 12:13:02.725961",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Registrazione in pausa",
     "activityCallSendChatRequest": "Mandà una dumanda di chjachjarata",
     "activityCallChatRequestSent": "Dumanda di chjachjarata mandata",
-    "activityCallAcceptChatRequest": "Accetta a dumanda di chjachjarata"
+    "activityCallAcceptChatRequest": "Accetta a dumanda di chjachjarata",
+    "cancelDescriptionPlanNotStarted": "U vostru pianu pagatu ùn hè ancu principiatu, dunque ùn vi sarà micca addebitatu. A vostra prova gratuita cuntinueghja finu à u {date}."
 }

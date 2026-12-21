@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-19 11:19:07.773137",
+    "@@last_modified": "2026-12-21 12:13:04.531463",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Anrejistreman an poz",
     "activityCallSendChatRequest": "Voye demann chat",
     "activityCallChatRequestSent": "Demann chat voye",
-    "activityCallAcceptChatRequest": "Aksepte demann chat"
+    "activityCallAcceptChatRequest": "Aksepte demann chat",
+    "cancelDescriptionPlanNotStarted": "Plan peye ou a poko kòmanse, kidonk ou p ap chaje. Esè gratis ou a ap kontinye jiska {date}."
 }

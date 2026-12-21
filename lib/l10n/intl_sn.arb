@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-19 11:19:11.213909",
+    "@@last_modified": "2026-12-21 12:13:09.390740",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Kurekodha kwakamira",
     "activityCallSendChatRequest": "Tumira chikumbiro chekutaura",
     "activityCallChatRequestSent": "Chikumbiro chekutaura chatumirwa",
-    "activityCallAcceptChatRequest": "Gamuchira chikumbiro chekutaura"
+    "activityCallAcceptChatRequest": "Gamuchira chikumbiro chekutaura",
+    "cancelDescriptionPlanNotStarted": "Chirongwa chako chabhadharwa hachisati chatanga, saka hauzobhadhariswa. Yako yemahara yekuyedza inoenderera kusvika {date}."
 }

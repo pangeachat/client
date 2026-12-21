@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:11.201799",
+    "@@last_modified": "2026-12-21 12:13:09.545397",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10979,5 +10979,6 @@
     "recordingPaused": "Snimanje pauzirano",
     "activityCallSendChatRequest": "Pošalji zahtev za ćaskanje",
     "activityCallChatRequestSent": "Zahtev za ćaskanje poslat",
-    "activityCallAcceptChatRequest": "Prihvati zahtev za ćaskanje"
+    "activityCallAcceptChatRequest": "Prihvati zahtev za ćaskanje",
+    "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije počeo, tako da vam neće biti naplaćeno. Vaš besplatni probni period traje do {date}."
 }

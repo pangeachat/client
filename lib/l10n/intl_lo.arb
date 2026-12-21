@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-19 11:19:09.211726",
+    "@@last_modified": "2026-12-21 12:13:06.607605",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "ຢຸດການບັນທຶກຊົ່ວຄາວ",
     "activityCallSendChatRequest": "ສົ່ງຄຳຮ້ອງຂໍສົນທະນາ",
     "activityCallChatRequestSent": "ສົ່ງຄຳຮ້ອງຂໍສົນທະນາແລ້ວ",
-    "activityCallAcceptChatRequest": "ຍອມຮັບຄຳຂໍສົນທະນາ"
+    "activityCallAcceptChatRequest": "ຍອມຮັບຄຳຂໍສົນທະນາ",
+    "cancelDescriptionPlanNotStarted": "ແຜນການຊໍາລະເງິນຂອງທ່ານຍັງບໍ່ທັນເລີ່ມຕົ້ນເທື່ອ, ສະນັ້ນທ່ານຈະບໍ່ຖືກຮຽກເກັບເງິນ. ການທົດລອງໃຊ້ຟຣີຂອງທ່ານຈະສືບຕໍ່ຈົນຮອດວັນທີ {date}."
 }

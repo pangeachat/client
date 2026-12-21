@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:08.440041",
+    "@@last_modified": "2026-12-21 12:13:05.541291",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10229,5 +10229,6 @@
     "recordingPaused": "녹음 일시중지됨",
     "activityCallSendChatRequest": "채팅 요청 보내기",
     "activityCallChatRequestSent": "채팅 요청을 보냈습니다",
-    "activityCallAcceptChatRequest": "채팅 요청 수락"
+    "activityCallAcceptChatRequest": "채팅 요청 수락",
+    "cancelDescriptionPlanNotStarted": "유료 플랜이 아직 시작되지 않았으므로 요금이 청구되지 않습니다. 무료 체험은 {date}까지 계속됩니다."
 }

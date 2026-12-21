@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-19 11:19:06.872485",
+    "@@last_modified": "2026-12-21 12:13:03.160712",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10033,5 +10033,6 @@
     "recordingPaused": "Salvestamine peatatud",
     "activityCallSendChatRequest": "Saada vestluskutse",
     "activityCallChatRequestSent": "Vestluskutse saadetud",
-    "activityCallAcceptChatRequest": "Nõustu vestluse kutsega"
+    "activityCallAcceptChatRequest": "Nõustu vestluse kutsega",
+    "cancelDescriptionPlanNotStarted": "Teie tasuline pakett pole veel alanud, seega teilt tasu ei võeta. Teie tasuta prooviperiood jätkub kuni {date}."
 }

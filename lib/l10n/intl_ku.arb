@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-19 11:19:08.958372",
+    "@@last_modified": "2026-12-21 12:13:06.721384",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "تۆمارکردن وەستێنرا",
     "activityCallSendChatRequest": "داواکاریی چات بنێرە",
     "activityCallChatRequestSent": "داواکاریی چات نێردرا",
-    "activityCallAcceptChatRequest": "داواکاریی چات قبووڵ بکە"
+    "activityCallAcceptChatRequest": "داواکاریی چات قبووڵ بکە",
+    "cancelDescriptionPlanNotStarted": "پلانی پارەدانەکەت هێشتا دەستی پێنەکردووە، بۆیە پارەت لێ وەرناگیرێت. تاقیکردنەوەی خۆڕاییت بەردەوام دەبێت تا {date}."
 }

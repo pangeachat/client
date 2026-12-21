@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:06.554440",
+    "@@last_modified": "2026-12-21 12:13:02.663180",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10975,5 +10975,6 @@
     "recordingPaused": "Registrado paŭzita",
     "activityCallSendChatRequest": "Sendi babilpeton",
     "activityCallChatRequestSent": "Babilpeto sendita",
-    "activityCallAcceptChatRequest": "Akcepti babilejan peton"
+    "activityCallAcceptChatRequest": "Akcepti babilejan peton",
+    "cancelDescriptionPlanNotStarted": "Via pagita plano ankoraŭ ne komenciĝis, do vi ne estos ŝargita. Via senpaga provo daŭras ĝis {date}."
 }

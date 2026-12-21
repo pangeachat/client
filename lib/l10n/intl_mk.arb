@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-19 11:19:09.350652",
+    "@@last_modified": "2026-12-21 12:13:06.733767",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Снимањето е паузирано",
     "activityCallSendChatRequest": "Испрати барање за разговор",
     "activityCallChatRequestSent": "Барањето за разговор е испратено",
-    "activityCallAcceptChatRequest": "Прифати барање за разговор"
+    "activityCallAcceptChatRequest": "Прифати барање за разговор",
+    "cancelDescriptionPlanNotStarted": "Вашиот платен план сè уште не е започнат, така што нема да ви биде наплатено. Вашиот бесплатен пробен период продолжува до {date}."
 }

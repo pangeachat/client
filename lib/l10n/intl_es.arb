@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-19 11:19:06.682340",
+    "@@last_modified": "2026-12-21 12:13:02.904912",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8309,5 +8309,6 @@
     "recordingPaused": "Grabación en pausa",
     "activityCallSendChatRequest": "Enviar solicitud de chat",
     "activityCallChatRequestSent": "Solicitud de chat enviada",
-    "activityCallAcceptChatRequest": "Aceptar solicitud de chat"
+    "activityCallAcceptChatRequest": "Aceptar solicitud de chat",
+    "cancelDescriptionPlanNotStarted": "Tu plan de pago aún no ha comenzado, por lo que no se te cobrará. Tu prueba gratuita continúa hasta el {date}."
 }

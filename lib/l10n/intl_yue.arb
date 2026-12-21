@@ -1226,7 +1226,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-19 11:19:12.256082",
+    "@@last_modified": "2026-12-21 12:13:12.047383",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10987,5 +10987,6 @@
     "recordingPaused": "錄音已暫停",
     "activityCallSendChatRequest": "傳送聊天請求",
     "activityCallChatRequestSent": "已傳送聊天請求",
-    "activityCallAcceptChatRequest": "接受聊天請求"
+    "activityCallAcceptChatRequest": "接受聊天請求",
+    "cancelDescriptionPlanNotStarted": "你嘅付費計劃仲未開始，所以唔會收你錢。你嘅免費試用會繼續用到{date}。"
 }
