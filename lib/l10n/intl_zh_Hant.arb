@@ -10142,5 +10142,7 @@
     "activityCallChatRequestSent": "已傳送聊天請求",
     "activityCallAcceptChatRequest": "接受聊天請求",
     "cancelDescriptionPlanNotStarted": "您的付費方案尚未開始，因此不會向您收費。您的免費試用將持續到 {date}。",
-    "callMicrophoneAskMessage": "Pangea Chat 需要使用您的麥克風進行通話。點擊以允許。"
+    "callMicrophoneAskMessage": "Pangea Chat 需要使用您的麥克風進行通話。點擊以允許。",
+    "modeTipVoiceMessage": "試著發送語音訊息：說出的話語可賺取額外經驗值。",
+    "modeTipWordEmoji": "點擊單字並給它一個表情符號，即可賺取額外經驗值。"
 }

@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "A ti fi ìbéèrè ìjíròrò ránṣẹ́",
     "activityCallAcceptChatRequest": "Gba ìbéèrè ìjùmọ̀sọ̀rọ̀",
     "cancelDescriptionPlanNotStarted": "Ètò rẹ tí o sanwó kò tíì bẹ̀rẹ̀, nítorí náà a kò ní gbà ọ́ lówó. Ìdánwò ọ̀fẹ́ rẹ yóò tẹ̀síwájú títí di {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat nilo gbohungbohun rẹ fun awọn ipe. Fọwọkan lati gba laaye."
+    "callMicrophoneAskMessage": "Pangea Chat nilo gbohungbohun rẹ fun awọn ipe. Fọwọkan lati gba laaye.",
+    "modeTipVoiceMessage": "Gbiyanju lati fi ifiranṣẹ ohun ranṣẹ: awọn ọrọ ti a sọ yoo fun ọ ni afikun XP.",
+    "modeTipWordEmoji": "Tẹ ọrọ kan ki o si fun ni emoji lati jere afikun XP."
 }

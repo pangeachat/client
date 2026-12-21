@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Чат хүсэлт илгээгдсэн",
     "activityCallAcceptChatRequest": "Чатын хүсэлтийг зөвшөөрөх",
     "cancelDescriptionPlanNotStarted": "Таны төлбөртэй төлөвлөгөө хараахан эхлээгүй тул танд төлбөр ногдуулахгүй. Таны үнэгүй туршилт {date} хүртэл үргэлжилнэ.",
-    "callMicrophoneAskMessage": "Pangea Chat дуудлага хийхэд таны микрофон хэрэгтэй. Зөвшөөрөхийн тулд товшино уу."
+    "callMicrophoneAskMessage": "Pangea Chat дуудлага хийхэд таны микрофон хэрэгтэй. Зөвшөөрөхийн тулд товшино уу.",
+    "modeTipVoiceMessage": "Дуут мессеж илгээж үзээрэй: ярьсан үгс нэмэлт XP авчирна.",
+    "modeTipWordEmoji": "Үгэн дээр дарж, эможи өгөөд нэмэлт XP аваарай."
 }

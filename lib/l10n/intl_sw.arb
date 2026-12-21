@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Ombi la gumzo limetumwa",
     "activityCallAcceptChatRequest": "Kubali ombi la gumzo",
     "cancelDescriptionPlanNotStarted": "Mpango wako wa kulipia bado haujaanza, kwa hivyo hutatozwa. Jaribio lako la bure litaendelea hadi {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat inahitaji maikrofoni yako kwa ajili ya simu. Gusa ili kuruhusu."
+    "callMicrophoneAskMessage": "Pangea Chat inahitaji maikrofoni yako kwa ajili ya simu. Gusa ili kuruhusu.",
+    "modeTipVoiceMessage": "Jaribu kutuma ujumbe wa sauti: maneno yaliyosemwa yanakupatia XP ya ziada.",
+    "modeTipWordEmoji": "Gonga neno na ulipe emoji ili upate XP ya ziada."
 }

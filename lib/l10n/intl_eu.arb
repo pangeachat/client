@@ -10036,5 +10036,7 @@
     "activityCallChatRequestSent": "Txat-eskaera bidalita",
     "activityCallAcceptChatRequest": "Txat-eskaera onartu",
     "cancelDescriptionPlanNotStarted": "Ordainpeko plana oraindik ez da hasi, beraz, ez zaizu kobratuko. Doako probak {date} arte jarraituko du.",
-    "callMicrophoneAskMessage": "Pangea Chat-ek zure mikrofonoa behar du deietarako. Sakatu baimena emateko."
+    "callMicrophoneAskMessage": "Pangea Chat-ek zure mikrofonoa behar du deietarako. Sakatu baimena emateko.",
+    "modeTipVoiceMessage": "Saiatu ahots-mezu bat bidaltzen: ahozko hitzek XP gehigarria irabazten dute.",
+    "modeTipWordEmoji": "Sakatu hitz bat eta eman emoji bat XP gehigarria irabazteko."
 }

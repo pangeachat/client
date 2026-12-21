@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Napadala na ang hangyo sa chat",
     "activityCallAcceptChatRequest": "Dawata ang hangyo sa chat",
     "cancelDescriptionPlanNotStarted": "Wala pa nagsugod ang imong bayad nga plano, busa dili ka singlon. Ang imong libre nga pagsulay magpadayon hangtod sa {date}.",
-    "callMicrophoneAskMessage": "Kinahanglan sa Pangea Chat ang imong mikropono para sa mga tawag. I-tap aron tugutan kini."
+    "callMicrophoneAskMessage": "Kinahanglan sa Pangea Chat ang imong mikropono para sa mga tawag. I-tap aron tugutan kini.",
+    "modeTipVoiceMessage": "Sulayi pagpadala og voice message: ang gisulti nga mga pulong makakuha og dugang XP.",
+    "modeTipWordEmoji": "I-tap ang usa ka pulong ug hatagi kini og emoji aron makakuha og dugang XP."
 }

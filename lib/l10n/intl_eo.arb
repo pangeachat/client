@@ -10975,5 +10975,7 @@
     "activityCallChatRequestSent": "Babilpeto sendita",
     "activityCallAcceptChatRequest": "Akcepti babilejan peton",
     "cancelDescriptionPlanNotStarted": "Via pagita plano ankoraŭ ne komenciĝis, do vi ne estos ŝargita. Via senpaga provo daŭras ĝis {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat bezonas vian mikrofonon por vokoj. Frapu por permesi ĝin."
+    "callMicrophoneAskMessage": "Pangea Chat bezonas vian mikrofonon por vokoj. Frapu por permesi ĝin.",
+    "modeTipVoiceMessage": "Provu sendi voĉmesaĝon: parolitaj vortoj gajnas ekstran XP.",
+    "modeTipWordEmoji": "Frapu vorton kaj donu al ĝi emojion por gajni ekstran XP."
 }

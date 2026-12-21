@@ -10974,5 +10974,7 @@
     "activityCallChatRequestSent": "Pedido de chat enviado",
     "activityCallAcceptChatRequest": "Aceitar pedido de chat",
     "cancelDescriptionPlanNotStarted": "Seu plano pago ainda não começou, então você não será cobrado. Sua avaliação gratuita continua até {date}.",
-    "callMicrophoneAskMessage": "O Pangea Chat precisa do seu microfone para chamadas. Toque para permitir."
+    "callMicrophoneAskMessage": "O Pangea Chat precisa do seu microfone para chamadas. Toque para permitir.",
+    "modeTipVoiceMessage": "Tente enviar uma mensagem de voz: palavras faladas rendem XP extra.",
+    "modeTipWordEmoji": "Toque em uma palavra e dê a ela um emoji para ganhar XP extra."
 }

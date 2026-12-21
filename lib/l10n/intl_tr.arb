@@ -10334,5 +10334,7 @@
     "activityCallChatRequestSent": "Sohbet isteği gönderildi",
     "activityCallAcceptChatRequest": "Sohbet isteğini kabul et",
     "cancelDescriptionPlanNotStarted": "Ücretli planınız henüz başlamadı, bu nedenle ücretlendirilmeyeceksiniz. Ücretsiz deneme sürümünüz {date} tarihine kadar devam ediyor.",
-    "callMicrophoneAskMessage": "Pangea Chat aramalar için mikrofonunuza ihtiyaç duyar. İzin vermek için dokunun."
+    "callMicrophoneAskMessage": "Pangea Chat aramalar için mikrofonunuza ihtiyaç duyar. İzin vermek için dokunun.",
+    "modeTipVoiceMessage": "Sesli mesaj göndermeyi deneyin: konuşulan kelimeler ekstra XP kazandırır.",
+    "modeTipWordEmoji": "Ekstra XP kazanmak için bir kelimeye dokunun ve ona bir emoji verin."
 }

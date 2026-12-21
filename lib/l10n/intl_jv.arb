@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Panjalukan obrolan dikirim",
     "activityCallAcceptChatRequest": "Tampa panjaluk obrolan",
     "cancelDescriptionPlanNotStarted": "Paket mbayar sampeyan durung diwiwiti, dadi sampeyan ora bakal dikenani biaya. Uji coba gratis sampeyan terus nganti {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat mbutuhake mikrofonmu kanggo nelpon. Tutul kanggo ngidini."
+    "callMicrophoneAskMessage": "Pangea Chat mbutuhake mikrofonmu kanggo nelpon. Tutul kanggo ngidini.",
+    "modeTipVoiceMessage": "Coba kirim pesen swara: tembung sing diucapake entuk XP ekstra.",
+    "modeTipWordEmoji": "Tutul tembung lan wenehi emoji kanggo entuk XP ekstra."
 }

@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "የውይይት ጥያቄ ተልኳል",
     "activityCallAcceptChatRequest": "የውይይት ጥያቄ ተቀበል",
     "cancelDescriptionPlanNotStarted": "የእርስዎ የሚከፈልበት ዕቅድ ገና አልተጀመረም፣ ስለዚህ ክፍያ አይጠየቁም። የእርስዎ ነጻ የሙከራ ጊዜ እስከ {date} ይቀጥላል።",
-    "callMicrophoneAskMessage": "ፓንጋያ ቻት ለጥሪዎች ማይክሮፎንዎን ይፈልጋል። ለመፍቀድ ይንኩ።"
+    "callMicrophoneAskMessage": "ፓንጋያ ቻት ለጥሪዎች ማይክሮፎንዎን ይፈልጋል። ለመፍቀድ ይንኩ።",
+    "modeTipVoiceMessage": "የድምጽ መልዕክት ለመላክ ይሞክሩ፡ የተነገሩ ቃላት ተጨማሪ XP ያስገኛሉ።",
+    "modeTipWordEmoji": "ተጨማሪ XP ለማግኘት አንድ ቃል ይንኩና ኢሞጂ ይስጡት።"
 }

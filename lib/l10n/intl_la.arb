@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Rogatio colloquii missa",
     "activityCallAcceptChatRequest": "Accipe nuntium",
     "cancelDescriptionPlanNotStarted": "Consilium tuum solutum nondum inceptum est, ergo non oneraberis. Tua probatio gratuita usque ad {date} pergit.",
-    "callMicrophoneAskMessage": "Pangea Chat microphono tuo ad vocandum indiget. Tange ut permittas."
+    "callMicrophoneAskMessage": "Pangea Chat microphono tuo ad vocandum indiget. Tange ut permittas.",
+    "modeTipVoiceMessage": "Conare nuntium vocis mittere: verba dicta XP additicium merentur.",
+    "modeTipWordEmoji": "Verbum tange et emoji adde ut XP additicium merearis."
 }

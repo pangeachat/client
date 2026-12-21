@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "চ্যাট রিকুয়েস্ট থাখ্রে",
     "activityCallAcceptChatRequest": "চ্যাট রিকোয়েস্ট অসেপ্ট তৌরো",
     "cancelDescriptionPlanNotStarted": "నంగ్గి ప్లాన్ అదు హౌద్రి, మదునా నంగ్ పైసా కట్ తోక్లోయి. నంగ్గి ఫ్రీ ట్రయల్ అదు {date} ఫావోబా చత్తోని.",
-    "callMicrophoneAskMessage": "Pangea Chat-na call-sing-gi damak nanggi microphone nang-ngi. Allow touba ngamnanaba tap tou."
+    "callMicrophoneAskMessage": "Pangea Chat-na call-sing-gi damak nanggi microphone nang-ngi. Allow touba ngamnanaba tap tou.",
+    "modeTipVoiceMessage": "খোনজেল থাদোকপা hotnarak-u: ৱা ঙাংবনা হেন্না XP fang-i.",
+    "modeTipWordEmoji": "ৱাহৈ amada tap tou-u aduga emoji amata pibiyu, aduna nangna henna XP fang-i."
 }

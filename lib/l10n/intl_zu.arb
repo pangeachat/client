@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Isicelo sokuxoxa sithunyelwe",
     "activityCallAcceptChatRequest": "Yamukela isicelo sokuxoxa",
     "cancelDescriptionPlanNotStarted": "Uhlelo lwakho olukhokhelwayo alukaqali okwamanje, ngakho-ke ngeke ukhokhiswe. Isivivinyo sakho samahhala siyaqhubeka kuze kube u-{date}.",
-    "callMicrophoneAskMessage": "I-Pangea Chat idinga imakrofoni yakho ukuze ushaye izingcingo. Thepha ukuze uyivumele."
+    "callMicrophoneAskMessage": "I-Pangea Chat idinga imakrofoni yakho ukuze ushaye izingcingo. Thepha ukuze uyivumele.",
+    "modeTipVoiceMessage": "Zama ukuthumela umlayezo wezwi: amagama akhulunywayo athola i-XP eyengeziwe.",
+    "modeTipWordEmoji": "Thepha igama bese ulinika i-emoji ukuze uthole i-XP eyengeziwe."
 }

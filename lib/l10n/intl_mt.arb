@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Talba għal chat mibgħuta",
     "activityCallAcceptChatRequest": "Aċċetta t-talba taċ-chat",
     "cancelDescriptionPlanNotStarted": "Il-pjan imħallas tiegħek għadu ma bediex, allura ma tiġix iċċarġjat. Il-prova b'xejn tiegħek tkompli sa {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat jeħtieġ il-mikrofonu tiegħek għas-sejħiet. Tektek biex tippermettih."
+    "callMicrophoneAskMessage": "Pangea Chat jeħtieġ il-mikrofonu tiegħek għas-sejħiet. Tektek biex tippermettih.",
+    "modeTipVoiceMessage": "Ipprova ibgħat messaġġ bil-vuċi: il-kliem mitkellem jaqla' XP żejjed.",
+    "modeTipWordEmoji": "Tektek kelma u agħtiha emoji biex taqla' XP żejjed."
 }

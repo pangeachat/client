@@ -10036,5 +10036,7 @@
     "activityCallChatRequestSent": "Tērzēšanas pieprasījums nosūtīts",
     "activityCallAcceptChatRequest": "Pieņemt tērzēšanas pieprasījumu",
     "cancelDescriptionPlanNotStarted": "Jūsu apmaksātais plāns vēl nav sācies, tāpēc maksa netiks iekasēta. Jūsu bezmaksas izmēģinājuma periods turpināsies līdz {date}.",
-    "callMicrophoneAskMessage": "Lai veiktu zvanus, Pangea Chat ir nepieciešams jūsu mikrofons. Pieskarieties, lai atļautu."
+    "callMicrophoneAskMessage": "Lai veiktu zvanus, Pangea Chat ir nepieciešams jūsu mikrofons. Pieskarieties, lai atļautu.",
+    "modeTipVoiceMessage": "Mēģiniet nosūtīt balss ziņu: runātie vārdi nopelna papildu XP.",
+    "modeTipWordEmoji": "Pieskarieties vārdam un piešķiriet tam emocijzīmi, lai nopelnītu papildu XP."
 }

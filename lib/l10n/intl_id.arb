@@ -10109,5 +10109,7 @@
     "activityCallChatRequestSent": "Permintaan obrolan terkirim",
     "activityCallAcceptChatRequest": "Terima permintaan obrolan",
     "cancelDescriptionPlanNotStarted": "Paket berbayar Anda belum dimulai, jadi Anda tidak akan dikenakan biaya. Uji coba gratis Anda berlanjut hingga {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat memerlukan mikrofon Anda untuk panggilan. Ketuk untuk mengizinkan."
+    "callMicrophoneAskMessage": "Pangea Chat memerlukan mikrofon Anda untuk panggilan. Ketuk untuk mengizinkan.",
+    "modeTipVoiceMessage": "Coba kirim pesan suara: kata-kata yang diucapkan akan mendapatkan XP ekstra.",
+    "modeTipWordEmoji": "Ketuk sebuah kata dan berikan emoji untuk mendapatkan XP ekstra."
 }

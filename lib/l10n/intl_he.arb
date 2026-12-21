@@ -10944,5 +10944,7 @@
     "activityCallChatRequestSent": "בקשת צ'אט נשלחה",
     "activityCallAcceptChatRequest": "אשר בקשת צ'אט",
     "cancelDescriptionPlanNotStarted": "התוכנית בתשלום שלך עדיין לא התחילה, כך שלא תחויב. תקופת הניסיון החינמית שלך נמשכת עד {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat זקוק למיקרופון שלך לשיחות. הקש כדי לאפשר זאת."
+    "callMicrophoneAskMessage": "Pangea Chat זקוק למיקרופון שלך לשיחות. הקש כדי לאפשר זאת.",
+    "modeTipVoiceMessage": "נסה לשלוח הודעה קולית: מילים מדוברות מזכות ב-XP נוסף.",
+    "modeTipWordEmoji": "הקש על מילה ותן לה אימוג'י כדי לזכות ב-XP נוסף."
 }

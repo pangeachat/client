@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "ສົ່ງຄຳຮ້ອງຂໍສົນທະນາແລ້ວ",
     "activityCallAcceptChatRequest": "ຍອມຮັບຄຳຂໍສົນທະນາ",
     "cancelDescriptionPlanNotStarted": "ແຜນການຊໍາລະເງິນຂອງທ່ານຍັງບໍ່ທັນເລີ່ມຕົ້ນເທື່ອ, ສະນັ້ນທ່ານຈະບໍ່ຖືກຮຽກເກັບເງິນ. ການທົດລອງໃຊ້ຟຣີຂອງທ່ານຈະສືບຕໍ່ຈົນຮອດວັນທີ {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat ຕ້ອງການໄມໂຄຣໂຟນຂອງທ່ານສຳລັບການໂທ. ແຕະເພື່ອອະນຸຍາດ."
+    "callMicrophoneAskMessage": "Pangea Chat ຕ້ອງການໄມໂຄຣໂຟນຂອງທ່ານສຳລັບການໂທ. ແຕະເພື່ອອະນຸຍາດ.",
+    "modeTipVoiceMessage": "ລອງສົ່ງຂໍ້ຄວາມສຽງ: ຄຳເວົ້າທີ່ເວົ້າອອກມາຈະໄດ້ຮັບ XP ເພີ່ມເຕີມ.",
+    "modeTipWordEmoji": "ແຕະຄຳສັບແລ້ວໃຫ້ອີໂມຈິເພື່ອຮັບ XP ເພີ່ມເຕີມ."
 }

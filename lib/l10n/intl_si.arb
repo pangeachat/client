@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "චැට් ඉල්ලීම යවන ලදී",
     "activityCallAcceptChatRequest": "චැට් ඉල්ලීම භාරගන්න",
     "cancelDescriptionPlanNotStarted": "ඔබගේ ගෙවූ සැලැස්ම තවම ආරම්භ වී නැත, එබැවින් ඔබට අය නොකෙරේ. ඔබගේ නොමිලේ අත්හදා බැලීම {date} දක්වා පවතී.",
-    "callMicrophoneAskMessage": "ඇමතුම් සඳහා Pangea Chat හට ඔබේ මයික්‍රෆෝනය අවශ්‍ය වේ. එයට ඉඩ දීමට තට්ටු කරන්න."
+    "callMicrophoneAskMessage": "ඇමතුම් සඳහා Pangea Chat හට ඔබේ මයික්‍රෆෝනය අවශ්‍ය වේ. එයට ඉඩ දීමට තට්ටු කරන්න.",
+    "modeTipVoiceMessage": "හඬ පණිවිඩයක් යැවීමට උත්සාහ කරන්න: කතා කරන වචනවලින් අමතර XP උපයන්න.",
+    "modeTipWordEmoji": "වචනයක් තට්ටු කර අමතර XP උපයා ගැනීමට එයට ඉමොජියක් දෙන්න."
 }

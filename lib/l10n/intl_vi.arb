@@ -7387,5 +7387,7 @@
     "activityCallChatRequestSent": "Đã gửi yêu cầu trò chuyện",
     "activityCallAcceptChatRequest": "Chấp nhận yêu cầu trò chuyện",
     "cancelDescriptionPlanNotStarted": "Gói trả phí của bạn chưa bắt đầu nên bạn sẽ không bị tính phí. Dùng thử miễn phí tiếp tục cho đến {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat cần micrô của bạn để thực hiện cuộc gọi. Nhấn để cho phép."
+    "callMicrophoneAskMessage": "Pangea Chat cần micrô của bạn để thực hiện cuộc gọi. Nhấn để cho phép.",
+    "modeTipVoiceMessage": "Thử gửi tin nhắn thoại: nói các từ sẽ kiếm thêm XP.",
+    "modeTipWordEmoji": "Chạm vào một từ và thêm biểu tượng cảm xúc để kiếm thêm XP."
 }

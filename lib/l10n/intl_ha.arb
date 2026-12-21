@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "An aika buƙatar taɗi",
     "activityCallAcceptChatRequest": "Karɓi buƙatar taɗi",
     "cancelDescriptionPlanNotStarted": "Shirinka mai biya bai fara ba tukuna, don haka ba za a caje ka ba. Gwajin ka na kyauta zai ci gaba har zuwa {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat na buƙatar makirfon ɗinka don kira. Danna don ba da izini."
+    "callMicrophoneAskMessage": "Pangea Chat na buƙatar makirfon ɗinka don kira. Danna don ba da izini.",
+    "modeTipVoiceMessage": "Gwada aika saƙon murya: kalmomin da aka faɗa suna samun ƙarin XP.",
+    "modeTipWordEmoji": "Danna kalma kuma ba ta emoji don samun ƙarin XP."
 }

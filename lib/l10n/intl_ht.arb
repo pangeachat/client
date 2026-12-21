@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Demann chat voye",
     "activityCallAcceptChatRequest": "Aksepte demann chat",
     "cancelDescriptionPlanNotStarted": "Plan peye ou a poko kòmanse, kidonk ou p ap chaje. Esè gratis ou a ap kontinye jiska {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat bezwen mikwofòn ou pou apèl. Tape pou pèmèt li."
+    "callMicrophoneAskMessage": "Pangea Chat bezwen mikwofòn ou pou apèl. Tape pou pèmèt li.",
+    "modeTipVoiceMessage": "Eseye voye yon mesaj vokal: mo pale yo fè w touche plis XP.",
+    "modeTipWordEmoji": "Tape yon mo epi ba li yon emoji pou w touche plis XP."
 }

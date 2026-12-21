@@ -1,6 +1,6 @@
 ---
-applyTo: "lib/routes/chat/activity_sessions/**,lib/routes/chat/choreographer/activity_orchestrator/**,lib/features/activity_sessions/**,lib/features/download/**"
-description: "What a learner sees inside a running activity session and when it ends: the goal header, target vocab, the summary, saving, the bot's seat, the chat background, rating and the transcript."
+applyTo: "lib/routes/chat/activity_sessions/**,lib/routes/chat/choreographer/activity_orchestrator/**,lib/features/activity_sessions/**,lib/features/download/**,lib/features/mode_tips/**,lib/routes/chat/mode_tip_banner.dart"
+description: "What a learner sees inside a running activity session and when it ends: the goal header, target vocab, the summary, saving, the bot's seat, the chat background, voice and emoji tips, rating and the transcript."
 ---
 
 # Activity Session
@@ -28,6 +28,11 @@ What a learner sees while playing a conversation activity, and when it ends. Fin
 - Not built yet: [each player ends only for themselves](../../../.github/.github/instructions/activities.instructions.md#where-every-mode-is-headed). In a roleplay, admins still get "End for all", except in two-person bot sessions.
 - With no goals the header still opens the actions, so nobody is stranded.
 - A discussion uses the same header, with its questions as the goals.
+
+## Voice and emoji tips
+
+- After three typed messages and no voice message, a closable line above the message box tells a Pro learner voice earns more XP, else points to word emojis. Without Pro, neither earns XP.
+- One tip per session and per day, hidden while typing or recording, until that mode is used three times.
 
 ## The summary
 

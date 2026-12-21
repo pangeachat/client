@@ -10121,5 +10121,7 @@
     "activityCallChatRequestSent": "Wysłano prośbę o czat",
     "activityCallAcceptChatRequest": "Akceptuj prośbę o czat",
     "cancelDescriptionPlanNotStarted": "Twój płatny plan jeszcze się nie rozpoczął, więc nie zostaniesz obciążony(-a) opłatą. Twój bezpłatny okres próbny trwa do {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat potrzebuje dostępu do mikrofonu, aby nawiązywać połączenia. Stuknij, aby zezwolić."
+    "callMicrophoneAskMessage": "Pangea Chat potrzebuje dostępu do mikrofonu, aby nawiązywać połączenia. Stuknij, aby zezwolić.",
+    "modeTipVoiceMessage": "Spróbuj wysłać wiadomość głosową: wypowiadane słowa dają dodatkowe PD.",
+    "modeTipWordEmoji": "Dotknij słowa i dodaj do niego emoji, aby zdobyć dodatkowe PD."
 }

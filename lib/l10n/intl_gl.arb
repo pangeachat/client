@@ -10036,5 +10036,7 @@
     "activityCallChatRequestSent": "Solicitude de chat enviada",
     "activityCallAcceptChatRequest": "Aceptar solicitude de chat",
     "cancelDescriptionPlanNotStarted": "O teu plan de pago aínda non comezou, polo que non se che cobrará. A túa proba gratuíta continúa ata o {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat precisa do teu micrófono para as chamadas. Toca para permitilo."
+    "callMicrophoneAskMessage": "Pangea Chat precisa do teu micrófono para as chamadas. Toca para permitilo.",
+    "modeTipVoiceMessage": "Proba a enviar unha mensaxe de voz: as palabras faladas gañan XP extra.",
+    "modeTipWordEmoji": "Toca unha palabra e engádelle un emoji para gañar XP extra."
 }

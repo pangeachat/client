@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Söhbət sorğusu göndərildi",
     "activityCallAcceptChatRequest": "Söhbət sorğusunu qəbul et",
     "cancelDescriptionPlanNotStarted": "Ödənişli planınız hələ başlamayıb, ona görə də sizdən ödəniş tutulmayacaq. Pulsuz sınaq müddətiniz {date} tarixinə qədər davam edir.",
-    "callMicrophoneAskMessage": "Zənglər üçün Pangea Chat-ə mikrofonunuz lazımdır. İcazə vermək üçün toxunun."
+    "callMicrophoneAskMessage": "Zənglər üçün Pangea Chat-ə mikrofonunuz lazımdır. İcazə vermək üçün toxunun.",
+    "modeTipVoiceMessage": "Səsli mesaj göndərməyə çalışın: danışılan sözlər əlavə XP qazandırır.",
+    "modeTipWordEmoji": "Əlavə XP qazanmaq üçün bir sözə toxunun və ona emoji verin."
 }

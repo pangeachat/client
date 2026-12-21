@@ -10662,5 +10662,7 @@
     "activityCallChatRequestSent": "Iarratas comhrá seolta",
     "activityCallAcceptChatRequest": "Glac le hiarraidh comhrá",
     "cancelDescriptionPlanNotStarted": "Tua payat plan ne ha ancor startat, dunc tu ne va esser chargeat. Tua líber prova continua til {date}.",
-    "callMicrophoneAskMessage": "Tá micreafón ag teastáil ó Pangea Chat le haghaidh glaonna. Tapáil chun é a cheadú."
+    "callMicrophoneAskMessage": "Tá micreafón ag teastáil ó Pangea Chat le haghaidh glaonna. Tapáil chun é a cheadú.",
+    "modeTipVoiceMessage": "Try sending a voice message: spoken words earn extra XP.",
+    "modeTipWordEmoji": "Tap a word and give it an emoji to earn extra XP."
 }

@@ -10040,5 +10040,7 @@
     "activityCallChatRequestSent": "Chat soʻrovi yuborildi",
     "activityCallAcceptChatRequest": "Chat soʻrovini qabul qilish",
     "cancelDescriptionPlanNotStarted": "Pullik rejangiz hali boshlanmagan, shuning uchun sizdan toʻlov olinmaydi. Bepul sinov muddatingiz {date}gacha davom etadi.",
-    "callMicrophoneAskMessage": "Pangea Chat qo'ng'iroqlar uchun mikrofoningizga muhtoj. Ruxsat berish uchun bosing."
+    "callMicrophoneAskMessage": "Pangea Chat qo'ng'iroqlar uchun mikrofoningizga muhtoj. Ruxsat berish uchun bosing.",
+    "modeTipVoiceMessage": "Ovozli xabar yuborib ko‘ring: aytilgan so‘zlar qo‘shimcha XP beradi.",
+    "modeTipWordEmoji": "Qo‘shimcha XP olish uchun so‘zga teging va unga emoji bering."
 }

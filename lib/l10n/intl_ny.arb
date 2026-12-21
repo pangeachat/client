@@ -2666,5 +2666,7 @@
     "activityCallChatRequestSent": "Pempho locheza latumizidwa",
     "activityCallAcceptChatRequest": "Landira pempho la macheza",
     "cancelDescriptionPlanNotStarted": "Dongosolo lanu lolipira silinayambe, choncho simudzalipitsidwa. Kuyesa kwanu kwaulere kukupitirira mpaka {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat ikufuna maikolofoni yanu pama foni. Dinani kuti mulole."
+    "callMicrophoneAskMessage": "Pangea Chat ikufuna maikolofoni yanu pama foni. Dinani kuti mulole.",
+    "modeTipVoiceMessage": "Yesani kutumiza mawu: mawu olankhulidwa amapeza XP yowonjezera.",
+    "modeTipWordEmoji": "Dinani mawu ndikuwapatsa emoji kuti mupeze XP yowonjezera."
 }

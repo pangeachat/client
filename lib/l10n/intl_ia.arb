@@ -10966,5 +10966,7 @@
     "activityCallChatRequestSent": "Request de chat inviate",
     "activityCallAcceptChatRequest": "Acceptar requesta de chat",
     "cancelDescriptionPlanNotStarted": "Vostre plano pagate non ha ancora comenciate, dunque vos non essera cargate. Vostre prova gratuite continua usque a le {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat necessita de tu microphono pro appellar. Tappa pro permitter lo."
+    "callMicrophoneAskMessage": "Pangea Chat necessita de tu microphono pro appellar. Tappa pro permitter lo.",
+    "modeTipVoiceMessage": "Prova a inviar un message vocal: parolas parlate gania XP extra.",
+    "modeTipWordEmoji": "Tocca un parola e da le un emoji pro ganiar XP extra."
 }

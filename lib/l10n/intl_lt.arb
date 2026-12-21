@@ -10811,5 +10811,7 @@
     "activityCallChatRequestSent": "Pokalbio užklausa išsiųsta",
     "activityCallAcceptChatRequest": "Priimti pokalbio užklausą",
     "cancelDescriptionPlanNotStarted": "Jūsų mokamas planas dar neprasidėjo, todėl mokestis nebus nuskaičiuotas. Jūsų nemokamas bandomasis laikotarpis tęsis iki {date}.",
-    "callMicrophoneAskMessage": "„Pangea Chat“ reikalingas jūsų mikrofonas skambučiams. Bakstelėkite, kad leistumėte."
+    "callMicrophoneAskMessage": "„Pangea Chat“ reikalingas jūsų mikrofonas skambučiams. Bakstelėkite, kad leistumėte.",
+    "modeTipVoiceMessage": "Pabandykite siųsti balso pranešimą: ištarti žodžiai uždirba papildomų XP.",
+    "modeTipWordEmoji": "Bakstelėkite žodį ir suteikite jam jaustuką, kad uždirbtumėte papildomų XP."
 }

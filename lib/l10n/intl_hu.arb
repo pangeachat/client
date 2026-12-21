@@ -10139,5 +10139,7 @@
     "activityCallChatRequestSent": "Csevegési kérelem elküldve",
     "activityCallAcceptChatRequest": "Csevegési kérelem elfogadása",
     "cancelDescriptionPlanNotStarted": "A fizetős csomagod még nem indult el, így nem terhelünk meg. Az ingyenes próbaverziód {date}-ig folytatódik.",
-    "callMicrophoneAskMessage": "A Pangea Chat-nek szüksége van a mikrofonodra a hívásokhoz. Koppints az engedélyezéshez."
+    "callMicrophoneAskMessage": "A Pangea Chat-nek szüksége van a mikrofonodra a hívásokhoz. Koppints az engedélyezéshez.",
+    "modeTipVoiceMessage": "Próbálj meg hangüzenetet küldeni: a kimondott szavakért extra XP jár.",
+    "modeTipWordEmoji": "Koppints egy szóra, és adj hozzá egy emojit, hogy extra XP-t szerezz."
 }
