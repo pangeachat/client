@@ -388,8 +388,15 @@ class WorldMapPinsManager {
           if (id is String && id.isNotEmpty) pinged.add(id);
         }
         timeline.cancelSubscriptions();
-      } catch (_) {
-        // A space whose timeline won't load just contributes no pings.
+      } catch (e, s) {
+        // A space whose timeline won't load just contributes no pings. The
+        // scan reruns on every sync, so one report per space and error type.
+        ErrorHandler.logErrorOnce(
+          key: 'world-map-pinged-timeline:${space.id}:${e.runtimeType}',
+          e: e,
+          s: s,
+          data: {'roomId': space.id},
+        );
       }
     }
 
@@ -782,8 +789,16 @@ class WorldMapPinsManager {
       // A re-scope may have raced ahead; only apply if still the active scope.
       if (_scopedCourseOutlineScope != scope) return;
       _scopedCourseOutline = outline;
-    } catch (_) {
-      // Fail soft: the band falls back to the joined-quest resolution.
+    } catch (e, s) {
+      // Fail soft: the band falls back to the joined-quest resolution. The
+      // outline read reports its own failures and returns a result, so what
+      // lands here is a bug resolving the outline, which nothing else reports.
+      ErrorHandler.logErrorOnce(
+        key: 'world-map-scoped-outline:$coursePlanId:${e.runtimeType}',
+        e: e,
+        s: s,
+        data: {'coursePlanId': coursePlanId, 'courseRoomId': courseRoomId},
+      );
     }
     resolveProgression();
   }

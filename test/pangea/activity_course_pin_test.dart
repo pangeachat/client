@@ -8,6 +8,7 @@ import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart'
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/world/activity_course_resolver.dart';
 import 'activity_session_fixtures.dart';
@@ -181,6 +182,7 @@ void main() {
       QuestRepo.debugBuildOutline = (questId, {courseRoomId}) async {
         outlineScopes.add(courseRoomId);
         if (questId == 'q-broken') return Result.error('boom');
+        if (questId == 'q-throws') throw StateError('outline bug');
         return Result.value(
           QuestOutline(
             quest: QuestPlan(
@@ -275,6 +277,23 @@ void main() {
       expect(matches.matches, [shown]);
       expect(matches.complete, isFalse);
       expect(ActivityCourseResolver.unambiguousCourseId(matches), isNull);
+    });
+
+    test('a course whose outline throws is reported, once per course and '
+        'error type, and leaves the set incomplete', () async {
+      ErrorHandler.resetReportedOnceKeysForTest();
+      addTearDown(ErrorHandler.resetReportedOnceKeysForTest);
+      final shown = course('!shown:fakeServer.notExisting');
+      course('!throws:fakeServer.notExisting', questId: 'q-throws');
+      final matches = await match('a1');
+      expect(matches.matches, [shown]);
+      expect(matches.complete, isFalse);
+      expect(
+        ErrorHandler.reportedOnceKeysForTest,
+        contains(
+          'activity-course-resolver:!throws:fakeServer.notExisting:StateError',
+        ),
+      );
     });
   });
 }
