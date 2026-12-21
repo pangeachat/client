@@ -72,6 +72,7 @@ import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/pangea/common/widgets/room_unavailable_panel.dart';
 import 'package:fluffychat/pangea/extensions/leave_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
+import 'package:fluffychat/pangea/extensions/send_failure_report_extension.dart';
 import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
 import 'package:fluffychat/pangea/morphs/morph_icon.dart';
 import 'package:fluffychat/pangea/spaces/load_participants_builder.dart';
@@ -1815,7 +1816,7 @@ class ChatController extends State<ChatPageWithRoom>
             ErrorHandler.logError(
               e: Exception('msgEventId is null'),
               s: StackTrace.current,
-              data: sendFailureData,
+              data: {...sendFailureData, ...room.sendFailureData(tempEventId)},
             );
             return;
           }
