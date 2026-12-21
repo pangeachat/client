@@ -12,14 +12,9 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart' hide Result;
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
-import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
-import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/navigation/panel_types_enum.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
-import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
-import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
@@ -27,7 +22,6 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_header_actions.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_progress_circles.dart';
-import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/routes/world/course_context_bar.dart';
 import 'package:fluffychat/routes/world/left_panel/floor_chevron.dart';
 import 'package:fluffychat/routes/world/panel_header.dart';
@@ -35,6 +29,7 @@ import 'package:fluffychat/widgets/matrix.dart';
 import '../courses/course_missions_fixtures.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
+import '../quests/quest_outline_fixtures.dart';
 
 /// #8736 — with a course selected and its panel closed, the map's search slot
 /// carries the course context bar instead: the scoped map has to say WHICH
@@ -174,60 +169,9 @@ void main() {
   /// A two-Mission course (lo-1 → a1, lo-2 → b1, three goals each) whose
   /// outline the bar's loader reads.
   Room stubTwoMissionCourse() {
-    ActivityPlanModel plan(String id) => ActivityPlanModel(
-      req: ActivityPlanRequest(
-        topic: '',
-        mode: '',
-        objective: '',
-        media: MediaEnum.nan,
-        cefrLevel: LanguageLevelTypeEnum.a1,
-        languageOfInstructions: 'en',
-        targetLanguage: 'es',
-        numberOfParticipants: 1,
-      ),
-      title: id,
-      learningObjective: '',
-      instructions: '',
-      vocab: const [],
-      activityId: id,
-      roles: {
-        'r1': ActivityRole(
-          id: 'r1',
-          name: 'r1',
-          goal: null,
-          goals: [
-            for (var i = 0; i < 3; i++)
-              ActivityRoleGoal(id: '$id-g$i', description: 'g$i'),
-          ],
-        ),
-      },
-    );
-    LearningObjective lo(String id) => LearningObjective(id: id, objective: id);
     QuestRepo.resetOutlineCacheForTest();
-    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async => Result.value(
-      QuestOutline(
-        quest: QuestPlan(
-          id: 'quest-1',
-          name: '',
-          description: '',
-          targetLanguage: 'es',
-          sequence: [
-            QuestObjectiveStep(objective: lo('lo-1'), wasMinted: false),
-            QuestObjectiveStep(objective: lo('lo-2'), wasMinted: false),
-          ],
-        ),
-        groups: [
-          QuestObjectiveGroup(
-            objective: lo('lo-1'),
-            activities: [QuestActivity(activityId: 'a1', plan: plan('a1'))],
-          ),
-          QuestObjectiveGroup(
-            objective: lo('lo-2'),
-            activities: [QuestActivity(activityId: 'b1', plan: plan('b1'))],
-          ),
-        ],
-      ),
-    );
+    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
+        Result.value(twoCanDoOutline());
     addTearDown(() {
       QuestRepo.debugBuildOutline = null;
       QuestRepo.resetOutlineCacheForTest();
@@ -253,6 +197,37 @@ void main() {
 
     expect(find.text(courseName), findsOneWidget);
     expect(find.byType(ObjectiveProgressCircles), findsOneWidget);
+  });
+
+  /// #10221 — collapsing the card mounts this bar over the course the card
+  /// just read. The bar asked for that outline only after its first frame,
+  /// so its Can-Do circles were empty on that frame and back on the next:
+  /// the blink on every collapse. The card's read is in the outline memo, so
+  /// the bar's first frame must already draw it. The test stops ON that
+  /// frame: settling would let a late rebuild pass.
+  testWidgets('its first frame draws the circles the card already read', (
+    tester,
+  ) async {
+    stubTwoMissionCourse();
+    final card = QuestObjectivesLoader(client: client);
+    addTearDown(card.dispose);
+    await tester.runAsync(
+      () => card.loadOutline('quest-1', courseRoomId: spaceId),
+    );
+
+    await pumpBar(tester, settle: false);
+    // The L10n delegate resolves asynchronously, so the bar's first frame is
+    // a pump or two in.
+    final circles = find.byType(ObjectiveProgressCircles);
+    for (var i = 0; i < 10 && circles.evaluate().isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+
+    expect(
+      tester.widget<ObjectiveProgressCircles>(circles).items,
+      hasLength(2),
+      reason: 'the incoming bar must not draw an empty row',
+    );
   });
 
   testWidgets('tapping it reopens the course card over the same context', (
