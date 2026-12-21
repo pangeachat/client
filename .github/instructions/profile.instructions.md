@@ -14,7 +14,7 @@ One record per account, the `profile` account-data event, kept with the learner'
 - **Target language** (`target_language`, what they are learning) and **base language** (`source_language`, what they already speak). The base language is also the language of the app's menus and buttons, unless **app in target language** (`app_language_is_target`) is on, which shows the menus in the target language instead.
 - **Self-reported level** (`user_cefr`). The bot and the AI tools pitch their language to it.
 - **Gender** (`user_gender`). The bot and the AI tools use it to address the learner correctly.
-- **Teacher or learner role** (`self_identified_role`), chosen by the person (see [The teacher or learner role](#the-teacher-or-learner-role)).
+- **Teacher or learner role** (`self_identified_role`), chosen by the person ([The teacher or learner role](#the-teacher-or-learner-role)).
 - **Country and bio** (`country`, `about`), shown on their profile page and copied to the [public profile](public-profile.instructions.md).
 - **Find me in search** (`public_profile`), a switch on the profile page. When it is off or unset, the account appears in other people's name searches, for a new chat or an invite, only if they already share a room with it ([finding-people.instructions.md](finding-people.instructions.md#who-is-findable-under-public)). Despite its stored name, it only decides who can find the account by name; what others can read about the account is the [public profile](public-profile.instructions.md).
 - **The date the account was created** (`created_at`), which sets the [free-trial window](subscriptions.instructions.md#trial-window).
@@ -34,7 +34,7 @@ Other people do not see these settings, though the homeserver reads the search s
 
 ## How it is created and changed
 
-Signing up creates the profile, and onboarding fills in the languages, level and role ([onboarding.instructions.md](onboarding.instructions.md)).
+Signing up creates the profile, and onboarding fills in the languages, level, role and bio ([onboarding.instructions.md](onboarding.instructions.md)).
 
 ### Where settings are changed
 

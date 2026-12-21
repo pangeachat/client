@@ -13,7 +13,7 @@ Onboarding asks a new user whether they teach or learn, the language they speak,
 
 Onboarding is a series of pages:
 
-1. **Profile.** A display name and an avatar, which starts as a random pick from a preset list.
+1. **Profile.** A display name, an optional bio, and an avatar: their own photo, or a preset picked at random until they choose.
 2. **Role.** Learner or teacher.
 3. **Class code.** Asks for a class code. Someone whose class link, opened before signing up, has joined them skips this page.
 4. **Languages.** The language they learn or teach, and the one they already speak, which starts on the device's language. The two must differ. Skipped when a joined course supplies them.
@@ -31,7 +31,7 @@ Each page, setup and a teacher's language question included, names the signed-in
 
 ### What onboarding reads and saves
 
-The pages start from the account's saved choices, and save the name, avatar, role, languages and level to it as the person moves forward. A class code is kept on this device ([joining-courses](joining-courses.instructions.md#route-2--class-code)), and a course request goes to our servers.
+The pages start from the account's saved choices, and save each page's choices as the person moves forward. A class code is kept on this device ([joining-courses](joining-courses.instructions.md#route-2--class-code)), and a course request goes to our servers.
 
 When a save fails, the page shows the error and stays until Next works; offline, it asks them to retry online. The class-code and course request pages can be skipped. On the profile, role, level and trial pages, a failed save does not stop the person (a [refused name](../../../synapse-pangea-chat/.github/instructions/name-checks.instructions.md) does), and the role is saved again with their languages.
 
