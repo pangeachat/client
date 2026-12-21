@@ -151,6 +151,10 @@ class QuestObjectivesLoader {
   /// list ([planArrivalWait]).
   Timer? _planArrivalTimer;
 
+  /// The courses whose missing Can-Do list this loader has already waited
+  /// for. The list is not on its way, so a retry shows the error at once.
+  final Set<String> _courseListsAwaited = {};
+
   /// How long a joined course with no plan state shows loading before the
   /// missing-course state (#9875). The plan of a just-created course reached
   /// the app about a second after the room did; this is long enough that the
@@ -503,6 +507,7 @@ class QuestObjectivesLoader {
       request.questId,
       courseRoomId: request.courseRoomId,
       previewRules: request.previewRules,
+      previewRoomId: request.previewRoomId,
     );
   }
 
@@ -514,11 +519,13 @@ class QuestObjectivesLoader {
       request.questId,
       courseRoomId: request.courseRoomId,
       previewRules: request.previewRules,
+      previewRoomId: request.previewRoomId,
     );
   }
 
-  /// Re-read when [roomId] is this loader's course and its copy revision no
-  /// longer matches the one the shown outline was built with.
+  /// Re-read when [roomId] is this loader's course and its list is no longer
+  /// the one the shown outline was built with: a new revision, or a list
+  /// that arrived, became readable or became damaged.
   void _reloadOnCourseMissionsChange(String roomId) {
     final request = _request;
     if (_disposed ||
@@ -529,7 +536,11 @@ class QuestObjectivesLoader {
     }
     final room = client.getRoomById(roomId);
     if (room == null) return;
-    if (room.courseListRules.revision == request.copyRevision) return;
+    final rules = room.courseListRules;
+    if (rules.revision == request.copyRevision &&
+        rules.problem == request.copyProblem) {
+      return;
+    }
     loadOutline(request.questId, courseRoomId: roomId);
   }
 
@@ -565,105 +576,76 @@ class QuestObjectivesLoader {
   }
 
   /// A course with no Can-Do list of its own that the app can read shows none,
-  /// never its quest's (client#9828). A missing list may still be on its way
-  /// in sync, as a plan can be ([_awaitCoursePlan]), so it loads for up to
-  /// [courseListArrivalWait] first; its arrival reloads the page
-  /// ([_reloadOnCourseMissionsChange]). Then it is reported, and a course
-  /// admin's app saves the list from the quest, as at creation, which ends it
-  /// for everyone. A damaged list is shown at once: saving over it is the
-  /// admin's choice ("Add course plan").
+  /// never its quest's (client#9828). A joined course's missing list may
+  /// still be on its way in sync, as a plan can be ([_awaitCoursePlan]), so
+  /// the page loads for up to [courseListArrivalWait] the first time; its
+  /// arrival reloads the page ([_reloadOnCourseMissionsChange]). A damaged
+  /// list, a preview's, and a list already waited for show at once
+  /// ([_settleUnreadableCourseList]).
   void _onUnreadableCourseList(
-    CourseListProblem problem, {
-    required String questId,
-    required String? courseRoomId,
+    CourseListUnreadableException error, {
+    required Room? joinedCourse,
     required int loadGen,
   }) {
-    void settle() {
-      if (_disposed || loadGen != _loadGeneration) return;
-      final error = CourseListUnreadableException(
-        problem: problem,
-        roomId: courseRoomId,
-        questId: questId,
-      );
-      ErrorHandler.logErrorOnce(
-        key: error.reportKey,
-        e: error,
-        s: StackTrace.current,
-        data: const {},
-      );
-      final room = courseRoomId == null
-          ? null
-          : client.getRoomById(courseRoomId);
-      if (problem == CourseListProblem.missing &&
-          room != null &&
-          room.membership == Membership.join &&
-          room.isRoomAdmin) {
-        unawaited(
-          _saveMissingCourseList(room, questId, loadGen, unavailable: error),
-        );
-        return;
-      }
-      _rebuildSettled = true;
-      _updateQuest(AsyncError(error), loadGen);
+    if (joinedCourse == null ||
+        error.problem != CourseListProblem.missing ||
+        _courseListsAwaited.contains(joinedCourse.id)) {
+      _settleUnreadableCourseList(error, joinedCourse, loadGen);
+      return;
     }
-
-    if (problem == CourseListProblem.damaged) return settle();
     _planArrivalTimer = Timer(courseListArrivalWait, () {
       _planArrivalTimer = null;
-      settle();
+      _courseListsAwaited.add(joinedCourse.id);
+      _settleUnreadableCourseList(error, joinedCourse, loadGen);
     });
   }
 
-  /// Saves [room]'s missing Can-Do list from [questId] as this admin. Loading
-  /// stays until the saved list arrives in sync and reloads the page, for up
-  /// to [courseListArrivalWait]; then it shows [unavailable] until the list
-  /// arrives. A save that fails is reported and shows [unavailable], whose
-  /// retry saves again, or the missing-course state when the quest is gone.
-  Future<void> _saveMissingCourseList(
-    Room room,
-    String questId,
-    int loadGen, {
-    required CourseListUnreadableException unavailable,
-  }) async {
-    try {
-      await room.writeNewCanDoList(questId);
-    } on CanDoListNotSavedException catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: const {});
-      if (_disposed || loadGen != _loadGeneration) return;
-      _rebuildSettled = true;
-      _updateQuest(
-        AsyncError(
-          e.reason == CanDoListNotSavedReason.questGone
-              ? MissingQuestException()
-              : unavailable,
-        ),
-        loadGen,
-      );
-      return;
-    }
-    // The list may have reached sync before the save returned, so its reload
-    // came and went with this load still showing.
+  /// Shows and reports [error]. When [joinedCourse] still has no list at all
+  /// and this account is its admin, its app then saves the list from the
+  /// quest, as at creation, which ends it for everyone. Saving over a damaged
+  /// list is the admin's choice ("Add course plan").
+  void _settleUnreadableCourseList(
+    CourseListUnreadableException error,
+    Room? joinedCourse,
+    int loadGen,
+  ) {
     if (_disposed || loadGen != _loadGeneration) return;
-    if (room.courseListRules.problem == null) {
-      loadOutline(questId, courseRoomId: room.id);
-      return;
+    ErrorHandler.logErrorOnce(
+      key: error.reportKey,
+      e: error,
+      s: StackTrace.current,
+      data: const {},
+    );
+    _rebuildSettled = true;
+    _updateQuest(AsyncError(error), loadGen);
+    if (joinedCourse != null &&
+        joinedCourse.isRoomAdmin &&
+        joinedCourse.courseListRules.problem == CourseListProblem.missing) {
+      unawaited(_saveMissingCourseList(joinedCourse, error.questId, loadGen));
     }
-    // A wait always ends (interaction-latency.instructions.md). The list's
-    // arrival reloads the page even after this shows the error.
-    _planArrivalTimer = Timer(courseListArrivalWait, () {
-      _planArrivalTimer = null;
-      if (_disposed || loadGen != _loadGeneration) return;
-      _rebuildSettled = true;
-      _updateQuest(AsyncError(unavailable), loadGen);
-      ErrorHandler.logError(
-        e: TimeoutException(
-          "A course's saved Can-Do list did not arrive in sync",
-          courseListArrivalWait,
-        ),
-        s: StackTrace.current,
-        data: {'room_id': room.id, 'quest_id': questId},
-      );
-    });
+  }
+
+  /// Saves [course]'s missing Can-Do list from [questId] while the page shows
+  /// it unavailable. The saved list's arrival reloads the page. A quest that
+  /// is gone shows the missing-course state, whose "Add course plan" picks
+  /// another; any other failure leaves the retry, which saves again.
+  Future<void> _saveMissingCourseList(
+    Room course,
+    String questId,
+    int loadGen,
+  ) async {
+    try {
+      await course.writeNewCanDoList(questId);
+    } on CanDoListNotSavedException catch (e, s) {
+      // At its cause's level: an admin offline is one warning a session.
+      ErrorHandler.logError(e: e, cause: e.cause, s: s, data: const {});
+      if (_disposed ||
+          loadGen != _loadGeneration ||
+          e.reason != CanDoListNotSavedReason.questGone) {
+        return;
+      }
+      _updateQuest(AsyncError(MissingQuestException()), loadGen);
+    }
   }
 
   /// Reports a quest that loaded with no activities to show, once per quest
@@ -693,13 +675,15 @@ class QuestObjectivesLoader {
   /// owner's private activities (membership is verified server-side, so
   /// passing it for a non-member is harmless). Without one, [previewRules] is
   /// the list of a course the learner has not joined, as its room preview
-  /// returns it (client#9848); with neither (a plan picked in "Start my
-  /// own") it is the shared quest with the plan's selections. Applied as a
-  /// pure copy so the shared quest-outline cache is untouched.
+  /// returns it (client#9848), and [previewRoomId] that course's room; with
+  /// neither (a plan picked in "Start my own") it is the shared quest with the
+  /// plan's selections. Applied as a pure copy so the shared quest-outline
+  /// cache is untouched.
   Future<void> loadOutline(
     String? questId, {
     String? courseRoomId,
     CourseListRules? previewRules,
+    String? previewRoomId,
   }) async {
     if (_disposed) return;
 
@@ -718,8 +702,10 @@ class QuestObjectivesLoader {
       questId: questId,
       courseRoomId: courseRoomId,
       previewRules: previewRules,
+      previewRoomId: previewRoomId,
       displayL1: QuestRepo.displayL1,
       copyRevision: rules.revision,
+      copyProblem: rules.problem,
     );
 
     // world_v2 → v3: the course space's coursePlan.uuid (or the previewed
@@ -740,10 +726,16 @@ class QuestObjectivesLoader {
 
     _updateQuest(AsyncLoading(), loadGen);
     if (rules.problem case final problem?) {
+      final course = courseRoomId == null
+          ? null
+          : client.getRoomById(courseRoomId);
       _onUnreadableCourseList(
-        problem,
-        questId: questId,
-        courseRoomId: courseRoomId,
+        CourseListUnreadableException(
+          problem: problem,
+          roomId: courseRoomId ?? previewRoomId,
+          questId: questId,
+        ),
+        joinedCourse: course?.membership == Membership.join ? course : null,
         loadGen: loadGen,
       );
       return;
@@ -820,8 +812,10 @@ class _OutlineRequest {
     required this.questId,
     required this.courseRoomId,
     required this.previewRules,
+    required this.previewRoomId,
     required this.displayL1,
     required this.copyRevision,
+    required this.copyProblem,
   });
 
   final String? questId;
@@ -829,10 +823,14 @@ class _OutlineRequest {
 
   /// A preview's list, read again with it after a language change.
   final CourseListRules? previewRules;
+  final String? previewRoomId;
   final String displayL1;
 
   /// The course Can-Do list's revision the outline was built with (0 = none).
   final int copyRevision;
+
+  /// Why the course had no list the app could read, when it had none.
+  final CourseListProblem? copyProblem;
 }
 
 /// How many times [courseScopedOutline] tries its read, the first try included.

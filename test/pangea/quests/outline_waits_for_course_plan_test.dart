@@ -310,6 +310,86 @@ void main() {
       });
     });
 
+    test("a retry after the wait says so at once: the list is not on its "
+        'way', () {
+      const roomId = '!retry:fakeServer.notExisting';
+      fakeAsync((async) {
+        final room = joinedCourse(roomId, withList: false);
+        setPlan(room, 'quest-1');
+        final loader = QuestObjectivesLoader(client: client);
+
+        loader.loadOutline('quest-1', courseRoomId: roomId);
+        async.elapse(QuestObjectivesLoader.courseListArrivalWait);
+        expect(loader.questLoader.value, isA<AsyncError>());
+
+        loader.retryLoad();
+        expect(loader.questLoader.value, isA<AsyncError>());
+        expect(readQuestIds, isEmpty);
+        loader.dispose();
+      });
+    });
+
+    test('a damaged list that arrives during the wait is shown as damaged', () {
+      const roomId = '!damagedlater:fakeServer.notExisting';
+      fakeAsync((async) {
+        final room = joinedCourse(roomId, withList: false);
+        setPlan(room, 'quest-1');
+        final loader = QuestObjectivesLoader(client: client);
+
+        loader.loadOutline('quest-1', courseRoomId: roomId);
+        async.elapse(const Duration(seconds: 1));
+        putCopy(room, const {}, sender: kStudent);
+        async.flushMicrotasks();
+        expect(
+          loader.questLoader.value,
+          isA<AsyncError>().having(
+            (e) => e.error,
+            'error',
+            isA<CourseListUnreadableException>().having(
+              (e) => e.problem,
+              'problem',
+              CourseListProblem.damaged,
+            ),
+          ),
+        );
+        expect(readQuestIds, isEmpty);
+        loader.dispose();
+      });
+    });
+
+    test("a preview with no list says so at once, reported with the course's "
+        'room: no sync brings a list to a course not joined', () {
+      const roomId = '!preview:fakeServer.notExisting';
+      fakeAsync((async) {
+        final loader = QuestObjectivesLoader(client: client);
+
+        loader.loadOutline(
+          'quest-1',
+          previewRules: const CourseListRules.unreadable(
+            CourseListProblem.missing,
+          ),
+          previewRoomId: roomId,
+        );
+        async.flushMicrotasks();
+        expect(
+          loader.questLoader.value,
+          isA<AsyncError>().having(
+            (e) => e.error,
+            'error',
+            isA<CourseListUnreadableException>()
+                .having((e) => e.problem, 'problem', CourseListProblem.missing)
+                .having((e) => e.roomId, 'roomId', roomId),
+          ),
+        );
+        expect(
+          ErrorHandler.reportedOnceKeysForTest,
+          contains(listReportKey(roomId)),
+        );
+        expect(readQuestIds, isEmpty);
+        loader.dispose();
+      });
+    });
+
     test('a damaged list is shown at once, reported', () {
       const roomId = '!damaged:fakeServer.notExisting';
       fakeAsync((async) {

@@ -262,12 +262,16 @@ void main() {
       expect(matches.complete, isFalse);
     });
 
-    test('a course with no list of its own never matches, never its quest\'s '
+    test('a course with no list of its own never matches, never its quest\'s, '
+        'and leaves the set incomplete: what it will list is unknown '
         '(#9828)', () async {
+      final shown = course('!shown:fakeServer.notExisting');
       course('!nolist:fakeServer.notExisting', list: null);
       final matches = await match('a1');
-      expect(matches.matches, isEmpty);
-      expect(matches.complete, isTrue);
+      expect(matches.matches, [shown]);
+      expect(matches.complete, isFalse);
+      expect(ActivityCourseResolver.unambiguousCourseId(matches), isNull);
+      expect(outlineScopes, [shown.id], reason: 'its quest is never read');
     });
 
     test('a course in another language never matches', () async {

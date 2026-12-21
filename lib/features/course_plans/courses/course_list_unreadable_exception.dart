@@ -21,7 +21,7 @@ class CourseListUnreadableException implements SelfDescribingError {
 
   final CourseListProblem problem;
 
-  /// Null for a course previewed before joining.
+  /// Null when the caller does not name the course's room.
   final String? roomId;
   final String questId;
 
@@ -46,8 +46,8 @@ class CourseListUnreadableException implements SelfDescribingError {
     'quest_id': questId,
   };
 
-  /// One report per course per app session, whichever surface finds it
-  /// first: the course page or the map's rebuild.
+  /// One report per course per app session, from the course page or its
+  /// preview.
   String get reportKey => 'course-list-unreadable:${roomId ?? questId}';
 
   /// The title of the report, so it names no room or quest.

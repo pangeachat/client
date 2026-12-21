@@ -169,6 +169,15 @@ void main() {
     test('no copy reads as none', () {
       expect(room.courseMissions, isNull);
     });
+
+    test('an emptied copy is no list at all, as Matrix clears state; a '
+        'malformed one is a damaged list', () {
+      putState(room, PangeaEventTypes.courseMissions, const {});
+      expect(room.courseListRules.problem, CourseListProblem.missing);
+
+      putState(room, PangeaEventTypes.courseMissions, const {'version': 99});
+      expect(room.courseListRules.problem, CourseListProblem.damaged);
+    });
   });
 
   test('new course spaces require power level 100 to send the copy', () {
@@ -1048,9 +1057,41 @@ void main() {
       expect(copyWrites(), isEmpty);
     });
 
-    // A course page its admin opens finds no list and saves one, as at
-    // creation; that ends it for every member (client#9828). Real time, with
-    // a short wait: the client's requests do not run inside fakeAsync.
+    test("a course with a list it cannot read reads and writes nothing: saving "
+        "over it is its admin's choice", () async {
+      final room = newSpace();
+      putState(room, PangeaEventTypes.courseMissions, const {
+        'version': 99,
+      }, sender: self);
+      await room.writeNewCanDoList('q1');
+      expect(scopes, isEmpty);
+      expect(copyWrites(), isEmpty);
+    });
+
+    test('an emptied list counts as none, so it is saved', () async {
+      final room = newSpace();
+      putState(room, PangeaEventTypes.courseMissions, const {}, sender: self);
+      await room.writeNewCanDoList('q1');
+      expect(copyWrites(), hasLength(1));
+    });
+
+    test('a list that arrives during the read is not written over', () async {
+      final pending = Completer<Result<QuestOutline>>();
+      QuestRepo.debugBuildOutline = (id, {courseRoomId}) => pending.future;
+      final room = newSpace();
+      final save = room.writeNewCanDoList('q1');
+      putCopy(room, {
+        'lo-1': ['a1'],
+      }, sender: self);
+      pending.complete(Result.value(outline()));
+      await save;
+      expect(copyWrites(), isEmpty);
+    });
+
+    // A course page finds no list: it waits for one, then says the list is
+    // not available, and its admin's app saves it, as at creation; that ends
+    // it for every member (client#9828). Real time, with a short wait: the
+    // client's requests do not run inside fakeAsync.
     group('course page with no list', () {
       const wait = Duration(milliseconds: 20);
       setUp(() => QuestObjectivesLoader.courseListArrivalWait = wait);
@@ -1071,79 +1112,130 @@ void main() {
         return loader.questLoader.value;
       }
 
-      test(
-        "its admin's page saves the list from the quest, waits a bounded "
-        "time for it, and shows it once it arrives, never the quest's",
-        () async {
-          final room = newSpace();
-          final loader = QuestObjectivesLoader(client: client);
-          addTearDown(loader.dispose);
-          unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
-          await Future<void>.delayed(Duration.zero);
-          expect(copyWrites(), isEmpty, reason: 'it may still be on its way');
+      /// Waits up to a second for [done].
+      Future<void> until(bool Function() done) async {
+        for (var i = 0; i < 50 && !done(); i++) {
+          await Future<void>.delayed(wait);
+        }
+      }
 
-          // This fake server never sends the saved list back in sync, so the
-          // wait for it ends; the list's arrival still shows it.
-          expect(
-            await settled(loader),
-            isA<AsyncError>().having(
-              (e) => e.error,
-              'error',
-              isA<CourseListUnreadableException>(),
-            ),
-          );
-          expect(copyWrites(), hasLength(1));
-
-          putCopy(room, {
-            'lo-1': ['a1'],
-          }, sender: self);
-          final shown = await settled(loader);
-          expect(shown, isA<AsyncLoaded<QuestOutline>>());
-          expect(
-            (shown as AsyncLoaded<QuestOutline>).value.groups.single.activities
-                .map((a) => a.activityId),
-            ['a1'],
-          );
-        },
-      );
-
-      test('a save that fails shows the list as unavailable; its retry saves '
-          'again', () async {
-        server.refusedStateWrites.add(PangeaEventTypes.courseMissions);
-        newSpace();
-        final loader = QuestObjectivesLoader(client: client);
-        addTearDown(loader.dispose);
-        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
-
-        expect(
-          await settled(loader),
+      TypeMatcher<AsyncError> unreadable(CourseListProblem problem) =>
           isA<AsyncError>().having(
             (e) => e.error,
             'error',
             isA<CourseListUnreadableException>().having(
               (e) => e.problem,
               'problem',
-              CourseListProblem.missing,
+              problem,
             ),
-          ),
+          );
+
+      test("its admin's page waits for the list, then says it is not available "
+          'and saves it from the quest; the saved list shows once it arrives, '
+          "never the quest's", () async {
+        final room = newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+        await Future<void>.delayed(Duration.zero);
+        expect(copyWrites(), isEmpty, reason: 'it may still be on its way');
+
+        // This fake server never sends the saved list back in sync.
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+        await until(() => copyWrites().isNotEmpty);
+        expect(copyWrites(), hasLength(1));
+
+        putCopy(room, {
+          'lo-1': ['a1'],
+        }, sender: self);
+        final shown = await settled(loader);
+        expect(shown, isA<AsyncLoaded<QuestOutline>>());
+        expect(
+          (shown as AsyncLoaded<QuestOutline>).value.groups.single.activities
+              .map((a) => a.activityId),
+          ['a1'],
         );
+      });
+
+      test('a save that fails leaves the list unavailable; its retry says so '
+          'at once and saves again', () async {
+        server.refusedStateWrites.add(PangeaEventTypes.courseMissions);
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+        await until(() => server.log.isNotEmpty);
 
         server.refusedStateWrites.clear();
         loader.retryLoad();
-        await settled(loader);
+        expect(
+          loader.questLoader.value,
+          unreadable(CourseListProblem.missing),
+          reason: 'the list was already waited for',
+        );
+        await until(() => server.log.length > 1);
         expect(server.log, [
           'put ${PangeaEventTypes.courseMissions}',
           'put ${PangeaEventTypes.courseMissions}',
         ]);
       });
 
-      test("a member's page saves nothing and never reads the quest", () async {
+      test('a quest that is gone asks its admin to choose another', () async {
+        QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
+            Result<QuestOutline>.error(MissingQuestException());
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        await settled(loader);
+        await until(
+          () => switch (loader.questLoader.value) {
+            AsyncError(error: MissingQuestException()) => true,
+            _ => false,
+          },
+        );
+        expect(
+          loader.questLoader.value,
+          isA<AsyncError>().having(
+            (e) => e.error,
+            'error',
+            isA<MissingQuestException>(),
+          ),
+        );
+        expect(copyWrites(), isEmpty);
+      });
+
+      test("a damaged list that arrives during the wait shows as damaged, and "
+          "its admin's app saves nothing over it", () async {
+        final room = newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+        await Future<void>.delayed(Duration.zero);
+
+        putState(room, PangeaEventTypes.courseMissions, const {
+          'version': 99,
+        }, sender: self);
+        expect(await settled(loader), unreadable(CourseListProblem.damaged));
+        await Future<void>.delayed(wait * 3);
+        expect(scopes, isEmpty);
+        expect(copyWrites(), isEmpty);
+      });
+
+      test("a member's page saves nothing and never reads the quest; its "
+          'retry says so at once', () async {
         newSpace(ownLevel: 0);
         final loader = QuestObjectivesLoader(client: client);
         addTearDown(loader.dispose);
         unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
 
-        expect(await settled(loader), isA<AsyncError>());
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+        loader.retryLoad();
+        expect(loader.questLoader.value, unreadable(CourseListProblem.missing));
+        await Future<void>.delayed(wait * 3);
         expect(server.log, isEmpty);
         expect(scopes, isEmpty);
       });

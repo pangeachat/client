@@ -197,9 +197,10 @@ extension CoursePlanRoomExtension on Room {
   /// of the course can read that list with the quest owner's private
   /// activities in it, so it cannot ride in the creation request.
   ///
-  /// Does nothing when the course already has its list, so each step after
-  /// creation can call it, and a call while a save is running joins that save
-  /// ([_newCourseCanDoListSaves]). Throws [CanDoListNotSavedException] when the
+  /// Does nothing when the course has a list, even one the app cannot read,
+  /// so each step after creation can call it, and a call while a save is
+  /// running joins that save ([_newCourseCanDoListSaves]). Saving over a
+  /// damaged list is its admin's choice ("Add course plan"). Throws [CanDoListNotSavedException] when the
   /// list could not be saved. The course then has no list until a later call
   /// saves one.
   ///
@@ -207,7 +208,9 @@ extension CoursePlanRoomExtension on Room {
   /// in sync its state can hold only `m.room.create`, so the plan event may
   /// not be readable here yet.
   Future<void> writeNewCanDoList(String questId) {
-    if (courseMissions != null) return Future.value();
+    if (courseListRules.problem != CourseListProblem.missing) {
+      return Future.value();
+    }
     final running = _newCourseCanDoListSaves[id];
     if (running != null) return running;
     final save = _saveNewCanDoList(questId);
@@ -233,6 +236,8 @@ extension CoursePlanRoomExtension on Room {
       questId,
       CanDoListSave.newCourse,
     );
+    // A list that arrived during the read is the course's own.
+    if (courseListRules.problem != CourseListProblem.missing) return;
     await _writeCanDoList(
       outline,
       questId: questId,

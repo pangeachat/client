@@ -77,8 +77,8 @@ class CourseInfoChips extends StatefulWidget {
   /// and can't count a different activity set than the panel renders.
   final String? courseRoomId;
 
-  /// The list and pins of a course the learner has not joined, from its room
-  /// preview (client#9848). A joined [courseRoomId]'s own list wins.
+  /// The list of a course the learner has not joined, from its room preview
+  /// (client#9848). A joined [courseRoomId]'s own list wins.
   final CourseListRules? listRules;
 
   /// Leads the row as a [CourseMembersChip] when set. It lives in this wrap,
@@ -145,9 +145,9 @@ class CourseInfoChipsState extends State<CourseInfoChips> {
     // is nothing to clear and setState would be premature.
     if (_outline != null) setState(() => _outline = null);
 
-    // Shown as the course shows it: a joined course's own list, else its
-    // activity pins, or a previewed course's from its room preview; a plan
-    // with no course (the plan picker) shows its own selections.
+    // Shown as the course shows it: a joined course's own list, or a
+    // previewed course's from its room preview; a plan with no course (the
+    // plan picker) shows its own selections.
     // `QuestRepo.outline` caches one outline per quest, shared by every course
     // built from it, so the course's list has to be applied per course.
     // Without it the chip would count activities the course panel does not

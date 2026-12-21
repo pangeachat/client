@@ -139,7 +139,7 @@ class QuestProgress {
   final Map<String, int> indexByMission;
 
   /// This quest's OWN per-Mission rollup, scoped to the activities its outline
-  /// lists — the course's copy, else its pins.
+  /// lists — the course's own list.
   ///
   /// Scoping is the whole point. Missions are a shared catalog reused across
   /// quests, so two joined courses routinely carry the same Mission with

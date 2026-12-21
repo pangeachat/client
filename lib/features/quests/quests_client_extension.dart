@@ -426,8 +426,8 @@ extension QuestsClientExtension on Client {
   );
 
   /// [missionId]'s group in the first joined course in the learner's current
-  /// language that carries it, as that course shows it (its copy, else its
-  /// pins). Null when none does — a stale link, a course since left, or a
+  /// language that carries it, as that course shows it (its own list). Null
+  /// when none does — a stale link, a course since left, or a
   /// Mission only another language's course holds.
   Future<QuestObjectiveGroup?> joinedMissionGroup(String missionId) async {
     // Only courses in the learner's current language: the same Mission can

@@ -64,10 +64,9 @@ class RemovedMission {
 }
 
 /// The `pangea.course_missions` course-space state event: the course's own
-/// frozen copy of its Can-Do list (content-studio.instructions.md). When it is
-/// valid the course reads only this list; when it is absent or invalid every
-/// reader behaves exactly as before it existed (shared quest order, with the
-/// teacher-mode pins, else the plan's selections).
+/// frozen copy of its Can-Do list (content-studio.instructions.md). The course
+/// reads only this list; a course with none it can read shows no Can-Dos
+/// ([CourseListRules]).
 class CourseMissionsEvent {
   static const int schemaVersion = 1;
   static const int maxNoteLength = 280;
@@ -236,7 +235,8 @@ class CourseMissionsEvent {
 
 /// Why a course has no Can-Do list of its own that the app can read.
 enum CourseListProblem {
-  /// The course has no list at all: its creator's save never landed.
+  /// The course has no list at all: its creator's save never landed, or an
+  /// older app emptied it, as Matrix clears state.
   missing,
 
   /// The course has a list the app cannot use: malformed, or sent by someone
@@ -263,13 +263,13 @@ class CourseListRules {
   static const none = CourseListRules();
 
   /// A course's rules from its `pangea.course_missions` state [content]: null
-  /// when the course has none, and [sentByAdmin] whether its sender is a
-  /// course admin now.
+  /// or empty when the course has none, and [sentByAdmin] whether its sender
+  /// is a course admin now.
   factory CourseListRules.ofCourse(
     Object? content, {
     required bool sentByAdmin,
   }) {
-    if (content == null) {
+    if (content == null || content is Map && content.isEmpty) {
       return const CourseListRules.unreadable(CourseListProblem.missing);
     }
     final missions = sentByAdmin ? CourseMissionsEvent.tryParse(content) : null;

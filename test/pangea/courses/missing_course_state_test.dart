@@ -149,6 +149,28 @@ void main() {
       await tester.tap(find.text('Try again'));
       expect(retries, 1);
     });
+
+    testWidgets("a preview's missing list says so, with no retry: it would "
+        'read the same preview again', (tester) async {
+      await pump(
+        tester,
+        QuestLoadErrorView(
+          unreadable(CourseListProblem.missing),
+          showAddCourse: false,
+          onRetry: null,
+        ),
+      );
+
+      expect(
+        find.textContaining(
+          "This course's Can-Do list isn't available right now.",
+          findRichText: true,
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Try again'), findsNothing);
+      expect(find.text('Add a course plan'), findsNothing);
+    });
   });
 
   // A plan that loads with no activities still exists, so nobody is sent to

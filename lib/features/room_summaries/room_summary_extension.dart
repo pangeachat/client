@@ -368,16 +368,15 @@ class RoomSummaryResponse {
       coursePlan = CoursePlanEvent.tryParse(coursePlanEntry);
     }
 
-    // The server sends a list only when a course admin sent it, so any list
-    // here counts as the admin's. No list at all is unknown rather than
-    // missing: a homeserver returns the list only when its room preview
-    // config names `pangea.course_missions`, and the deployed ones do not
-    // yet. TODO(client#9828): read an absent list as missing once they do.
-    final courseListContent =
-        json[PangeaEventTypes.courseMissions]?['default']?['content'];
-    final courseListRules = coursePlan == null || courseListContent == null
+    // The server returns every course's list, empty unless a course admin
+    // sent a list the app can read (synapse-pangea-chat#409), so any list
+    // here counts as the admin's.
+    final courseListRules = coursePlan == null
         ? CourseListRules.none
-        : CourseListRules.ofCourse(courseListContent, sentByAdmin: true);
+        : CourseListRules.ofCourse(
+            json[PangeaEventTypes.courseMissions]?['default']?['content'],
+            sentByAdmin: true,
+          );
 
     final powerLevelsEntry =
         json[EventTypes.RoomPowerLevels]?['default']?['content']?['users'];

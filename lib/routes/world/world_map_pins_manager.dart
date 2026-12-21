@@ -777,8 +777,8 @@ class WorldMapPinsManager {
       return;
     }
     try {
-      // Not joined: the course's own list and pins, else the shared quest
-      // with the plan's selections.
+      // Not joined: the course's own list from its preview, else (no course)
+      // the shared quest with the plan's selections.
       final outline = (await QuestRepo.outline(
         coursePlanId,
         courseRoomId: courseRoomId,
@@ -838,11 +838,9 @@ class WorldMapPinsManager {
       return true;
     }
 
-    // The course's own list: its copy's per-Mission activities, else the
-    // fail-open per-Mission pins (client#7748), else the plan's selections
-    // (not joined: the selections alone), decided by the quest's own Can-Dos
-    // only, as on the course page. The WORLD-scoped map is deliberately never
-    // filtered.
+    // The course's own list: its copy's per-Mission activities, none when it
+    // has no list it can read, else (no course) the plan's selections, as on
+    // the course page. The WORLD-scoped map is deliberately never filtered.
     // Restricted over the whole listing, then the unplaced dropped, so the
     // course map agrees with the course page on what a Can-Do shows.
     _pins = restrictCardsForCourse(

@@ -60,20 +60,25 @@ void main() {
     expect(rules.missions!.missions.first.note, 'Lesson 6');
   });
 
-  test('an emptied list (a non-admin sent it, or it was cleared) is a '
-      "damaged list, so the preview shows none of the quest's (#9828)", () {
+  test('an emptied list (a non-admin sent it, it could not be read, or it '
+      "was cleared) is no list, so the preview shows none of the quest's "
+      '(#9828)', () {
     final summary = parse({PangeaEventTypes.courseMissions: state(const {})});
 
     expect(summary.courseListRules.missions, isNull);
-    expect(summary.courseListRules.problem, CourseListProblem.damaged);
+    expect(summary.courseListRules.problem, CourseListProblem.missing);
   });
 
-  test('no list at all is unknown, not missing: the deployed homeservers do '
-      'not return it yet, so the preview shows the plan, as before', () {
-    final summary = parse(const {});
+  test(
+    "no list at all is no list: the server returns every course's list "
+    "(synapse-pangea-chat#409), so the preview shows none of the quest's",
+    () {
+      final summary = parse(const {});
 
-    expect(summary.courseListRules, same(CourseListRules.none));
-  });
+      expect(summary.courseListRules.missions, isNull);
+      expect(summary.courseListRules.problem, CourseListProblem.missing);
+    },
+  );
 
   test('a room with no course plan has no course list', () {
     final summary = parse({

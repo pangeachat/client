@@ -642,7 +642,10 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
               return QuestLoadErrorView(
                 error,
                 showAddCourse: widget.room?.isRoomAdmin == true,
-                onRetry: widget.objectivesProvider.retryLoad,
+                // A preview's retry would read the same preview again.
+                onRetry: widget.room == null
+                    ? null
+                    : widget.objectivesProvider.retryLoad,
               );
             case AsyncLoaded():
               // Per-Mission stars still show once the shared rollup resolves; a
@@ -1012,7 +1015,9 @@ class _PingedActivityBar extends StatelessWidget {
 class QuestLoadErrorView extends StatelessWidget {
   final Object error;
   final bool showAddCourse;
-  final VoidCallback onRetry;
+
+  /// Loads again, for a course whose list is not there yet; null offers none.
+  final VoidCallback? onRetry;
 
   const QuestLoadErrorView(
     this.error, {
@@ -1096,7 +1101,8 @@ class QuestLoadErrorView extends StatelessWidget {
             spacing: 12.0,
             children: [
               ErrorIndicator(message: error.message(l10n)),
-              TextButton(onPressed: onRetry, child: Text(l10n.tryAgain)),
+              if (onRetry != null)
+                TextButton(onPressed: onRetry, child: Text(l10n.tryAgain)),
             ],
           ),
         ),

@@ -835,10 +835,10 @@ class WorldMapController extends State<WorldMap>
     switch (mapContext) {
       case CourseMapContext():
         // The course's own list scopes this view's markers and ranking: a
-        // joined course's copy (content-studio), else its per-Mission activity
-        // pins (client#7748); a previewed course's from its room preview
-        // (client#9848); a plan picked in "Start my own" has neither and
-        // shows the plan's selections.
+        // joined course's copy (content-studio), or a previewed course's from
+        // its room preview (client#9848); a course with none it can read shows
+        // no markers, and a plan picked in "Start my own" shows the plan's
+        // selections.
         final courseRoom = this.courseRoom;
         final rules =
             courseRoom?.courseListRules ??

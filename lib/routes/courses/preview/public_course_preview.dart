@@ -184,7 +184,7 @@ class PublicCoursePreviewController extends State<PublicCoursePreview>
     final planUuid = roomSummary?.coursePlan?.uuid;
     if (planUuid != null) {
       if (mounted) {
-        // The course's own list and pins, as a member sees them (#9848).
+        // The course's own list, as a member sees it (#9848).
         final listRules = roomSummary?.courseListRules ?? CourseListRules.none;
         // Scope the map to this course the moment the plan id is known — the
         // URL only carries the room id, so the page publishes the resolution
@@ -194,7 +194,11 @@ class PublicCoursePreviewController extends State<PublicCoursePreview>
           planUuid,
           rules: listRules,
         );
-        objectivesProvider.loadOutline(planUuid, previewRules: listRules);
+        objectivesProvider.loadOutline(
+          planUuid,
+          previewRules: listRules,
+          previewRoomId: fullRoomId(widget.roomID!),
+        );
       }
       await loadCourse(planUuid);
     } else {
