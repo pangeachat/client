@@ -211,10 +211,7 @@ class AnalyticsPracticeDataService {
         key: 'read_aloud_reference_audio',
         e: e,
         s: s,
-        data: {
-          'lemma': exercise.tokens.first.lemma.text,
-          'textLength': exercise.referenceText.length,
-        },
+        data: {'textLength': exercise.referenceText.length},
         level: SentryLevel.warning,
       );
       rethrow;

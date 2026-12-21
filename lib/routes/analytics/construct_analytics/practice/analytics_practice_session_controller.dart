@@ -252,9 +252,22 @@ class PracticeSessionController {
   ) async {
     final result = await PracticeRepo.getPracticeExercise(req, messageInfo: {});
 
-    if (result.isError ||
-        result.result is! MultipleChoicePracticeExerciseModel) {
+    // A failed generation was reported by PracticeRepo.
+    if (result.isError) {
       throw result.error ?? Exception("Failed to fetch exercise");
+    }
+    if (result.result is! MultipleChoicePracticeExerciseModel) {
+      final e = StateError('Practice exercise is not multiple choice');
+      // Per exercise, so one report a session.
+      ErrorHandler.logErrorOnce(
+        key: 'analytics_practice_exercise_not_multiple_choice',
+        e: e,
+        data: {
+          'exerciseType': req.target.exerciseType.name,
+          'modelType': result.result.runtimeType.toString(),
+        },
+      );
+      throw e;
     }
 
     final exerciseModel = result.result as MultipleChoicePracticeExerciseModel;
@@ -282,16 +295,10 @@ class PracticeSessionController {
 
     while (_queue.isNotEmpty) {
       final nextExerciseCompleter = _queue.removeFirst();
-
-      try {
-        final exercise = await nextExerciseCompleter.completer.future;
-        if (exercise != null) {
-          return exercise;
-        }
-      } catch (e) {
-        // Completer failed, skip to next
-        continue;
-      }
+      // Never completes with an error: _fillExerciseQueue completes a failed
+      // fetch with null.
+      final exercise = await nextExerciseCompleter.completer.future;
+      if (exercise != null) return exercise;
     }
 
     if (session.state.currentIndex == 0) {

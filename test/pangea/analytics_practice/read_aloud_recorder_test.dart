@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_recorder.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_session.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_audio_capture.dart';
@@ -71,6 +72,39 @@ class _FakeRepo extends SttStreamRepo {
     if (!_stateCtrl.isClosed) await _stateCtrl.close();
     if (!_partialCtrl.isClosed) await _partialCtrl.close();
   }
+}
+
+/// A mic whose start throws, or whose stream fails once it has started.
+class _FailingCapture extends _FakeCapture {
+  _FailingCapture({required this.throwOnStart});
+
+  final bool throwOnStart;
+  void Function(Object error)? _onError;
+
+  void failStream() => _onError?.call(StateError('mic stream died'));
+
+  @override
+  Future<bool> start(
+    void Function(Uint8List frame) onFrame, {
+    void Function(Object error)? onError,
+  }) async {
+    if (throwOnStart) throw StateError('recorder failed to open');
+    _onError = onError;
+    return super.start(onFrame, onError: onError);
+  }
+}
+
+/// A streaming session that breaks its promise never to throw from start.
+class _ThrowingSession extends StreamingSttSession {
+  _ThrowingSession()
+    : super(
+        capture: _FakeCapture(),
+        repo: _FakeRepo(),
+        tempFileWriter: _memWriter,
+      );
+
+  @override
+  Future<bool> start() async => throw StateError('start threw');
 }
 
 Future<String> _memWriter(Uint8List wav) async => '/tmp/read_aloud.wav';
@@ -395,5 +429,74 @@ void main() {
       expect(recorder.triesUsed, 0);
       recorder.dispose();
     });
+  });
+
+  group('ReadAloudRecorder reports a mic that fails', () {
+    setUp(ErrorHandler.resetReportedOnceKeysForTest);
+
+    test('a streaming start that throws is reported and the take records on '
+        'the batch route', () async {
+      final capture = _FakeCapture();
+      final recorder = ReadAloudRecorder(
+        reference: _reference,
+        hasMicPermission: () async => true,
+        streamingSessionFactory: _ThrowingSession.new,
+        captureFactory: () => capture,
+        transcribe: (_) async => const [],
+      );
+      await recorder.start();
+
+      expect(recorder.phase, ReadAloudPhase.recording);
+      expect(capture.started, isTrue);
+      expect(
+        ErrorHandler.reportedOnceKeysForTest,
+        contains('read_aloud_streaming_start_threw'),
+      );
+      recorder.dispose();
+    });
+
+    test('a batch capture that throws on start is reported and shows the mic '
+        'as unavailable', () async {
+      final recorder = ReadAloudRecorder(
+        reference: _reference,
+        hasMicPermission: () async => true,
+        streamingSessionFactory: null,
+        captureFactory: () => _FailingCapture(throwOnStart: true),
+        transcribe: (_) async => const [],
+      );
+      await recorder.start();
+
+      expect(recorder.phase, ReadAloudPhase.micUnavailable);
+      expect(
+        ErrorHandler.reportedOnceKeysForTest,
+        contains('read_aloud_capture_start_threw'),
+      );
+      recorder.dispose();
+    });
+
+    test(
+      'a mic stream that fails mid-take is reported and fails the take',
+      () async {
+        final capture = _FailingCapture(throwOnStart: false);
+        final recorder = ReadAloudRecorder(
+          reference: _reference,
+          hasMicPermission: () async => true,
+          streamingSessionFactory: null,
+          captureFactory: () => capture,
+          transcribe: (_) async => const [],
+        );
+        await recorder.start();
+        expect(recorder.phase, ReadAloudPhase.recording);
+
+        capture.failStream();
+
+        expect(recorder.phase, ReadAloudPhase.failed);
+        expect(
+          ErrorHandler.reportedOnceKeysForTest,
+          contains('read_aloud_capture_stream_error'),
+        );
+        recorder.dispose();
+      },
+    );
   });
 }
