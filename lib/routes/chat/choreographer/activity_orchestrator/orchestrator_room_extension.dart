@@ -42,6 +42,18 @@ extension OrchestratorRoomExtension on Room {
     );
   }
 
+  /// The learner's progress toward [goal] when it takes several steps to
+  /// earn; null when none is recorded.
+  GoalProgress? ownGoalProgress(ActivityRoleGoal goal) {
+    final key = ownAwardKey;
+    if (key == null) return null;
+    return orchestratorAwardedGoals.progressForRole(
+      key,
+      goal.id,
+      goalSlug: goal.goalSlug,
+    );
+  }
+
   bool isOwnGoalCompleted(String id, {String? goalSlug}) {
     if (ownRole == null) return false;
     return _isOwnGoalAwarded(orchestratorAwardedGoals, id, goalSlug: goalSlug);

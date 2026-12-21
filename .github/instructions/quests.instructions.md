@@ -17,7 +17,7 @@ How a learner's progress through a course's Can-Dos is counted and shown. Org do
 
 - A **star** marks a Can-Do. The course page's circles show a number until the Can-Do is complete. No activity has a star.
 - The analytics bar counts the Can-Dos completed in the learner's joined courses in their current language. A Can-Do two courses share is one star, and a previewed course never counts. The count shimmers until known, because a zero would read as no progress.
-- A **goal diamond** marks one activity goal, worth 50 XP: outlined while open, gold once earned.
+- A **goal diamond** marks one activity goal, worth 50 XP: grey while open, filling with gold as the learner works toward it, all gold once earned.
 - Diamonds show in the session's goal header and the start page's role cards. Activity cards and chat rows count no goals; a card shows the activity's XP instead, because a best-session diamond count undersold a replayed activity.
 - Teachers asked for stars to mean Can-Dos: a goal count said little about what a student can do.
 

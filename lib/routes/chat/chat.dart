@@ -83,6 +83,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/goal_earning_message.da
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
 import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat_view.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/filling_goal_diamond.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_star_animation.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_output.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
@@ -897,12 +898,32 @@ class ChatController extends State<ChatPageWithRoom>
     activeGoalNotifier.value = room.currentGoal;
   }
 
-  /// What the goals paid bursts on the learner's own message that earned
-  /// them, rather than under the diamond (#9929). With no such message in
-  /// view (a goal awarded at the summary or during a call, or judged on
-  /// someone else's message) there is no burst: the diamond and the session
-  /// XP still show it.
+  /// Prototype (#10084): an earned goal is celebrated where it is shown. Its
+  /// diamond fills and pulses and its XP bursts outward from it. Off, the
+  /// diamond flies up from the message box and the XP bursts on the message
+  /// that earned it, as before.
+  static const bool _celebrateGoalAtDiamond = true;
+
+  /// Bursts what the goals paid: outward from the header's diamonds, or,
+  /// with [_celebrateGoalAtDiamond] off, on the learner's own message that
+  /// earned them (#9929). There, with no such message in view (a goal
+  /// awarded at the summary or during a call, or judged on someone else's
+  /// message) there is no burst: the diamond and the session XP still show
+  /// it.
+
   void _burstGoalXp(Set<ActivityRoleGoal> goals) {
+    if (_celebrateGoalAtDiamond) {
+      if (!GoalHeaderSessionXp.shows(room)) return;
+      for (final goal in goals) {
+        PointsGainedAnimation.show(
+          ActivitySessionConstants.goalMenuStarTargetId(goal.id),
+          kGoalXp,
+          tag: 'goal_points',
+          outward: true,
+        );
+      }
+      return;
+    }
     final awardKey = room.ownAwardKey;
     final events = timeline?.events;
     if (awardKey == null || events == null) return;
@@ -951,6 +972,18 @@ class ChatController extends State<ChatPageWithRoom>
         activeGoalNotifier.value ?? room.ownRole?.allGoals.lastOrNull;
 
     if (visibleGoal == null) {
+      activeGoalNotifier.value = room.currentGoal;
+      return;
+    }
+
+    if (_celebrateGoalAtDiamond) {
+      // The diamond fills, then pulses as its XP bursts, and only then does
+      // the next goal take over.
+      await Future.delayed(FillingGoalDiamond.rise);
+      if (!mounted) return;
+      _burstGoalXp(goals);
+      await Future.delayed(FillingGoalDiamond.pulse);
+      if (!mounted) return;
       activeGoalNotifier.value = room.currentGoal;
       return;
     }
@@ -1164,6 +1197,11 @@ class ChatController extends State<ChatPageWithRoom>
         .goalCompletionStream
         .stream
         .listen(_goalCompletionListener);
+
+    final hint = choreographer.orchestratorController.hint;
+    hint.addListener(_onGoalHint);
+    // A hint already waiting when the chat opens shows too.
+    _onGoalHint();
 
     _activityRolesSubscription?.cancel();
     // Role state only: the listener reads [Room.currentGoal], which resolves
@@ -1511,6 +1549,7 @@ class ChatController extends State<ChatPageWithRoom>
     activityController.confettiNotifier.removeListener(
       _activityConfettiListener,
     );
+    choreographer.orchestratorController.hint.removeListener(_onGoalHint);
     choreographer.dispose();
     activityController.dispose();
     readAloudController.dispose();
@@ -1527,6 +1566,7 @@ class ChatController extends State<ChatPageWithRoom>
     scrollableNotifier.dispose();
     TokensUtil.instance.clearNewTokenCache();
     _goalCompletionSubscription?.cancel();
+    goalHintOpen.dispose();
     _activityRolesSubscription?.cancel();
     _unregisterTutorialLaunchers();
     // Nothing can show the remaining steps once this chat is gone. Progress is
@@ -3403,6 +3443,16 @@ class ChatController extends State<ChatPageWithRoom>
     );
   }
 
+  /// Whether the hint strip in the message bar is showing (#10084).
+  final ValueNotifier<bool> goalHintOpen = ValueNotifier(false);
+
+  /// A hint that has just arrived opens by itself; put away, it stays away
+  /// until the orchestrator writes another.
+  void _onGoalHint() {
+    goalHintOpen.value =
+        choreographer.orchestratorController.hint.value.isNotEmpty;
+  }
+
   Future<void> onManualWritingAssistance() =>
       _onRequestWritingAssistance(manual: true);
 
@@ -3454,6 +3504,14 @@ class ChatController extends State<ChatPageWithRoom>
     }
 
     if (assistanceState == AssistanceStateEnum.fetching) {
+      return;
+    }
+
+    // Nothing to check in an empty composer: the lightbulb only opens and
+    // closes the hint.
+    if (assistanceState == AssistanceStateEnum.hinting) {
+      if (!manual) return;
+      goalHintOpen.value = !goalHintOpen.value;
       return;
     }
 

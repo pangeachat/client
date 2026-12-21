@@ -10,6 +10,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/active_suggestion_model.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_awarded_goals.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_output.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_role_suggestions.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
@@ -25,6 +26,7 @@ class OrchestratorController {
     _setOrchestratorOutputSubscription();
     _setGoalCompletionSubscription();
     _setInitialSuggestion();
+    _readHint();
   }
 
   late final StreamSubscription _orchestratorOutputSubscription;
@@ -39,6 +41,21 @@ class OrchestratorController {
   ActiveSuggestionModel? _activeSuggestion;
   final Set<ActivityRoleGoal> _seenAwardedGoals = {};
 
+  /// What is still missing from the learner's current goal, as the
+  /// orchestrator last put it (#10084); empty when it has said nothing, the
+  /// goal has no progress, or the learner's part is over.
+  final ValueNotifier<String> hint = ValueNotifier('');
+
+  void _readHint() {
+    final goal = room.hasCompletedRole ? null : room.currentGoal;
+    hint.value = hintOf(goal == null ? null : room.ownGoalProgress(goal));
+  }
+
+  /// The hint a goal's stored progress carries: none for a goal with no
+  /// progress stored, or a quick one, which has no bar.
+  static String hintOf(GoalProgress? progress) =>
+      progress == null || progress.total <= 1 ? '' : progress.hint;
+
   ActiveSuggestionModel? get activeSuggestion => _activeSuggestion;
 
   bool get hasAcceptedSuggestion => _activeSuggestion?.acceptedChoice != null;
@@ -50,6 +67,7 @@ class OrchestratorController {
     _goalCompletionSubscription.cancel();
     suggestionStream.close();
     goalCompletionStream.close();
+    hint.dispose();
   }
 
   /// A room whose mode has no suggestions (a discussion, where every student
@@ -208,12 +226,14 @@ class OrchestratorController {
 
   void _setGoalCompletionSubscription() {
     _goalCompletionSubscription = room.client.onRoomState.stream
-        .where(
-          (s) =>
-              s.roomId == room.id &&
-              s.state.type == PangeaEventTypes.orchestratorAwardedGoals,
-        )
-        .listen((_) => _onGoalCompletionEvent());
+        .where((s) => s.roomId == room.id)
+        .listen((s) {
+          // A role taken or a part finished changes the goal as well.
+          _readHint();
+          if (s.state.type == PangeaEventTypes.orchestratorAwardedGoals) {
+            _onGoalCompletionEvent();
+          }
+        });
   }
 
   void _onGoalCompletionEvent() {

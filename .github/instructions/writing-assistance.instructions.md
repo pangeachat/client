@@ -55,11 +55,14 @@ The current `StartIGCButton` is updated to display a **segmented ring**, indicat
 | Re-fetch        | Icon **spins again**, old segments cleared      |
 | Suggestion waiting | Lightbulb with two primary-colored segments; tapping the ring opens the suggestion card (closes it if already open) |
 | Suggestion accepted | Lightbulb, **solid green ring**; tapping does nothing, and editing the accepted text returns the ring to the check states |
+| Hint waiting | Lightbulb in the primary colour, shown while the composer is empty and the current goal has a hint, to every learner, subscribed or not; tapping it opens the hint strip, or puts it away. In a Medium session the ring is otherwise disabled and comes alive only for this |
 | Error           | error indicator (TBD) |
 
 A **suggestion** is the activity orchestrator's proposed next message, offered while the composer is empty. It is a separate flow from grammar matches, so in the two lightbulb states the ring is named "Suggestion" rather than "Check" (its tooltip and accessible name are the same string).
 
 **Withdrawn as soon as the learner writes.** The suggestion is an offer to fill an empty composer, so the first typed character withdraws it — the ring returns to its check states, and the suggestion card closes with it. Leaving the card up would hold a set of choices, distractors included, over a message the learner has decided to write themselves; and since only one writing assistance card is on screen at a time, it would also be sitting in the place the span card needs when they ask for a check. An accepted suggestion is the exception, because its text is now the message: that card stays for its brief confirmation and then closes itself, and typing over the accepted text withdraws the suggestion like any other edit.
+
+A **hint** is the orchestrator's note on what the learner's current goal still needs ([activity session](activity-session.instructions.md#the-goal-header)). It does not use the popup slot: it is a strip at the top of the message bar, and it stays while the learner types.
 
 The ring **animates in** when segments first appear and **animates out** when the input field is cleared. When the user edits text and triggers a re-fetch, the icon spins again and old segments are discarded — the new response rebuilds the ring from scratch.
 

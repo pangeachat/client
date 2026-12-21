@@ -15,6 +15,11 @@ enum AssistanceStateEnum {
   fetched,
   suggesting,
   suggestionComplete,
+
+  /// The composer is empty and the orchestrator has a hint on the learner's
+  /// current goal (#10084): its strip opens by itself in the message bar,
+  /// and the lightbulb reopens or closes it.
+  hinting,
   igcComplete,
   error;
 
@@ -29,6 +34,7 @@ enum AssistanceStateEnum {
       case AssistanceStateEnum.notFetched:
       case AssistanceStateEnum.fetching:
       case AssistanceStateEnum.suggesting:
+      case AssistanceStateEnum.hinting:
         return Theme.of(context).colorScheme.primary;
       case AssistanceStateEnum.suggestionComplete:
       case AssistanceStateEnum.igcComplete:
@@ -45,6 +51,7 @@ enum AssistanceStateEnum {
     // The lightbulb states are named for what the button offers (#8904).
     AssistanceStateEnum.suggesting || AssistanceStateEnum.suggestionComplete =>
       L10n.of(context).writingAssistanceSuggestion,
+    AssistanceStateEnum.hinting => L10n.of(context).goalHint,
     AssistanceStateEnum.noMessage ||
     AssistanceStateEnum.fetching ||
     AssistanceStateEnum.fetched => L10n.of(context).writingAssistanceNoSub,
@@ -55,6 +62,7 @@ enum AssistanceStateEnum {
       case AssistanceStateEnum.noMessage:
       case AssistanceStateEnum.fetched:
       case AssistanceStateEnum.suggesting:
+      case AssistanceStateEnum.hinting:
         return Theme.of(context).disabledColor;
       case AssistanceStateEnum.noSub:
       case AssistanceStateEnum.error:
@@ -71,6 +79,7 @@ enum AssistanceStateEnum {
     AssistanceStateEnum.notFetched => true,
     AssistanceStateEnum.igcComplete => true,
     AssistanceStateEnum.suggesting => true,
+    AssistanceStateEnum.hinting => true,
     AssistanceStateEnum.noSub => true,
     AssistanceStateEnum.error => true,
     _ => false,
@@ -97,6 +106,7 @@ enum AssistanceStateEnum {
     AssistanceStateEnum.igcComplete => true,
     AssistanceStateEnum.suggesting => true,
     AssistanceStateEnum.suggestionComplete => true,
+    AssistanceStateEnum.hinting => true,
     _ => false,
   };
 
@@ -104,6 +114,7 @@ enum AssistanceStateEnum {
     AssistanceStateEnum.error => Icons.error,
     AssistanceStateEnum.suggesting => Icons.lightbulb_outline,
     AssistanceStateEnum.suggestionComplete => Icons.lightbulb_outline,
+    AssistanceStateEnum.hinting => Icons.lightbulb_outline,
     _ => Icons.check,
   };
 }
