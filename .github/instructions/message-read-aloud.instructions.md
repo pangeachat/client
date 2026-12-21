@@ -5,14 +5,14 @@ description: "Read-aloud of L2 chat messages — the two settings (on new messag
 
 # Message Read-Aloud (Client)
 
-Two boolean learning settings that control read-aloud for chat messages: one for messages as they arrive, one for a message the learner clicks.
+Two boolean audio settings that control read-aloud for chat messages: one for messages as they arrive, one for a message the learner clicks.
 
 Incoming messages in the learner's target language are spoken automatically, turning an ordinary chat into listening practice with nothing to tap. Pronunciation audio for a single tapped word is a separate feature — see [word-text-to-speech.instructions.md](word-text-to-speech.instructions.md).
 
 Two independent switches turn the automatic reads on: the new-message setting below, and [Voice mode](#voice-mode). They differ in what they read and in whether they may spend backend TTS, so treat them separately — `qualifies()` and `useBackendTts()` are the pure predicates that encode the difference.
 
 ## The settings
-Two toggles in the Audio section of learning settings, both **on by default** (#8264):
+Two toggles in Audio settings, both **on by default** (#8264):
 
 - **On new message** — automatic read-aloud of received messages as they arrive, stored as `audioOnNewMessage` (`ToolSetting.audioOnNewMessage`).
 - **On message click** — read-aloud of a message the learner clicks, stored as `audioOnMessageClick` (`ToolSetting.audioOnMessageClick`).

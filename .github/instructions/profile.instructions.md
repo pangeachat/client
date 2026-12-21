@@ -1,5 +1,5 @@
 ---
-applyTo: "lib/features/user/user_model.dart, lib/features/user/user_controller.dart, lib/features/bot/bot_client_extension.dart, lib/features/bot/bot_options_model.dart, lib/features/bot/bot_room_extension.dart, lib/features/bot/widgets/bot_chat_settings_dialog.dart, lib/routes/settings/settings_learning/**, lib/routes/onboarding/onboarding_step_views/pick_language_step_view.dart, lib/pangea/common/controllers/pangea_controller.dart, lib/routes/profile/user_home_page.dart"
+applyTo: "lib/features/user/user_model.dart, lib/features/user/user_controller.dart, lib/features/bot/bot_client_extension.dart, lib/features/bot/bot_options_model.dart, lib/features/bot/bot_room_extension.dart, lib/features/bot/widgets/bot_chat_settings_dialog.dart, lib/routes/settings/settings_learning/**, lib/routes/settings/settings_audio/**, lib/routes/onboarding/onboarding_step_views/pick_language_step_view.dart, lib/pangea/common/controllers/pangea_controller.dart, lib/routes/profile/user_home_page.dart"
 description: "What a learner's private profile settings store and what each one does, where and when they are created and changed, and how they sync across devices."
 ---
 
@@ -18,7 +18,7 @@ One record per account, the `profile` account-data event, kept with the learner'
 - **Country and bio** (`country`, `about`), shown on their profile page and copied to the [public profile](public-profile.instructions.md).
 - **Find me in search** (`public_profile`), a switch on the profile page. When it is off or unset, the account appears in other people's name searches, for a new chat or an invite, only if they already share a room with it ([finding-people.instructions.md](finding-people.instructions.md#who-is-findable-under-public)). Despite its stored name, it only decides who can find the account by name; what others can read about the account is the [public profile](public-profile.instructions.md).
 - **The date the account was created** (`created_at`), which sets the [free-trial window](subscriptions.instructions.md#trial-window).
-- **Date of birth** (`date_of_birth`), still saved with the record but no longer asked for or read.
+- **Date of birth** (`date_of_birth`), kept but no longer asked for or read.
 - **Tool settings** (`tool_settings`):
   - Check a message for mistakes on send (`auto_igc`); when off, the learner taps the writing-assistance button to check.
   - Play a word's audio when it is tapped (`audioWords`), and play audio for answer choices in practice (`audioChoices`).
@@ -37,7 +37,7 @@ Signing up creates the profile, and onboarding fills in the languages, level and
 
 ### Where settings are changed
 
-Learning settings open from four places, each showing the same settings and saving them the same way:
+Learning settings open from four places, each showing and saving the same settings:
 
 1. **Settings → Learning**, the Learning page in the settings panel.
 2. **A long press on the writing-assistance button**, which opens the settings as a dialog.
@@ -48,7 +48,7 @@ Inside a room, one more place changes the same profile:
 
 5. **The bot's settings**, opened from the bot's member profile, apply in that room at once.
 
-Country, bio, gender, developer options and the find-me-in-search switch are changed on the profile page. Either language can also be changed as [switching language](language-switching.instructions.md) describes.
+Country, bio, gender, developer options and the find-me-in-search switch are changed on the profile page, and audio on **Settings → Audio**. Either language can also be changed as [switching language](language-switching.instructions.md) describes.
 
 ### The teacher or learner role
 
