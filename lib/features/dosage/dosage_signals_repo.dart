@@ -16,6 +16,7 @@ import 'package:fluffychat/features/dosage/dosage_session_outcome.dart';
 import 'package:fluffychat/features/dosage/dosage_voice_message.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 import 'package:fluffychat/pangea/common/network/urls.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
@@ -462,9 +463,17 @@ class DosageSignalsRepo {
       }
       error = StateError('audio-signals 2xx without a coverage count');
       stack = StackTrace.current;
-    } catch (e, s) {
+    } catch (_, s) {
+      // Not the parse error itself: its message quotes the body.
       reason = 'undecodable';
-      error = e;
+      error = UndecodableResponseException(
+        statusCode: response.statusCode,
+        method: 'POST',
+        path: PangeaHttpException.normalizePath(
+          Uri.parse(PApiUrls.dosageAudioSignals),
+        ),
+        bodyLength: response.body.length,
+      );
       stack = s;
     }
     unawaited(
