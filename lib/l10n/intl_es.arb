@@ -8319,5 +8319,9 @@
     "safeProfilePhotoTip": "Elige una foto que tus compañeros de clase puedan ver. No tiene por qué ser tu cara.",
     "aboutMeSuggestion": "¿De qué te gusta hablar? Pasatiempos, comida, música, planes de viaje…",
     "completeProfileNudge": "Añade una foto y una biografía para que tus compañeros puedan conocerte.",
-    "orPickAnAvatar": "o elige un avatar"
+    "orPickAnAvatar": "o elige un avatar",
+    "deviceOutOfStorageTitle": "Tu dispositivo no tiene espacio de almacenamiento",
+    "deviceOutOfStorageBody": "Pangea Chat necesita espacio libre para abrir tus chats. Elimina fotos, videos o aplicaciones que no necesites y luego toca {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat no puede abrir tus chats",
+    "deviceStorageFailedBody": "Algo en este dispositivo impidió que Pangea Chat abriera los datos que guardó. Toca {button}. Si eso no funciona, reinicia tu dispositivo y abre Pangea Chat de nuevo."
 }

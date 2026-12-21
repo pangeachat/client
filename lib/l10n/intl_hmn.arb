@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Xaiv ib daim duab uas koj zoo siab rau cov phooj ywg hauv chav kawm pom. Nws tsis tas yuav yog koj lub ntsej muag.",
     "aboutMeSuggestion": "Koj nyiam tham txog dab tsi? Kev ua si, zaub mov, nkauj, kev npaj mus ncig…",
     "completeProfileNudge": "Ntxiv ib daim duab thiab ib qho bio kom cov phooj ywg paub koj.",
-    "orPickAnAvatar": "los yog xaiv ib tus avatar"
+    "orPickAnAvatar": "los yog xaiv ib tus avatar",
+    "deviceOutOfStorageTitle": "Koj lub cuab yeej tsis muaj chaw cia khoom lawm",
+    "deviceOutOfStorageBody": "Pangea Chat xav tau chaw cia khoom dawb los qhib koj cov kev sib tham. Rho tawm cov duab, yeeb yaj kiab, lossis cov apps uas koj tsis xav tau, ces coj {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat tsis tuaj yeem qhib koj cov kev sib tham",
+    "deviceStorageFailedBody": "Ib yam dab tsi hauv lub cuab yeej no tau ua rau Pangea Chat tsis qhib tau cov ntaub ntawv uas nws tau khaws tseg. Coj {button}. Yog tias qhov ntawd tsis ua haujlwm, rov pib koj lub cuab yeej thiab qhib Pangea Chat dua."
 }

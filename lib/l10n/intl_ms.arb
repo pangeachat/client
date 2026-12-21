@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Pilih foto yang anda tidak kisah untuk rakan sekelas lihat. Ia tidak semestinya muka anda.",
     "aboutMeSuggestion": "Apa yang anda suka bualkan? Hobi, makanan, muzik, rancangan perjalanan…",
     "completeProfileNudge": "Tambah foto dan bio supaya rakan kongsi dapat mengenali anda.",
-    "orPickAnAvatar": "atau pilih avatar"
+    "orPickAnAvatar": "atau pilih avatar",
+    "deviceOutOfStorageTitle": "Storan peranti anda penuh",
+    "deviceOutOfStorageBody": "Pangea Chat memerlukan ruang kosong untuk membuka sembang anda. Padamkan foto, video atau aplikasi yang tidak diperlukan, kemudian ketik {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat tidak dapat membuka sembang anda",
+    "deviceStorageFailedBody": "Sesuatu pada peranti ini menghalang Pangea Chat daripada membuka data yang disimpannya. Ketik {button}. Jika itu tidak berjaya, mulakan semula peranti anda dan buka Pangea Chat sekali lagi."
 }

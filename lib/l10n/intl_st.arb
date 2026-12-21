@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Khetha foto eo o thabelang hore bao o kenang sekolo le bona ba e bone. Ha ho hlokahale hore e be sefahleho sa hau.",
     "aboutMeSuggestion": "O rata ho bua ka eng? Lintho tseo o li ratang, lijo, 'mino, merero ea maeto…",
     "completeProfileNudge": "Kenya foto le bio e le hore balekane ba ka o tseba.",
-    "orPickAnAvatar": "kapa khetha avatar"
+    "orPickAnAvatar": "kapa khetha avatar",
+    "deviceOutOfStorageTitle": "Sesebediswa sa hao ha se sa na sebaka",
+    "deviceOutOfStorageBody": "Pangea Chat e hloka sebaka se seng sa mahala ho bula lipuisano tsa hau. Hlakola linepe, livideo kapa lisebelisoa tseo u sa li hlokeng, ebe u tlanya ho {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat e sitoa ho bula lipuisano tsa hao",
+    "deviceStorageFailedBody": "Ho hong ho sesebelisoa sena ho thibetse Pangea Chat ho bula data eo e e bolokileng. Tlanya ho {button}. Haeba seo se sa sebetse, qala sesebelisoa sa hau bocha ebe u bula Pangea Chat hape."
 }

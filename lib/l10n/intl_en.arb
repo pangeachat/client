@@ -7224,5 +7224,31 @@
     "completeProfileNudge": "Add a photo and a bio so partners can get to know you.",
     "@completeProfileNudge": {
         "description": "Reminder on the learner's own profile page while they have no photo of their own or no bio."
+    },
+    "deviceOutOfStorageTitle": "Your device is out of storage",
+    "@deviceOutOfStorageTitle": {
+        "description": "Title of the screen shown at launch instead of the app when the device has no free space left to save the app's data."
+    },
+    "deviceOutOfStorageBody": "Pangea Chat needs some free space to open your chats. Delete photos, videos or apps you don't need, then tap {button}.",
+    "@deviceOutOfStorageBody": {
+        "description": "Shown under deviceOutOfStorageTitle. {button} is the label of the button below it (tryAgain), so keep it exactly as is.",
+        "placeholders": {
+            "button": {
+                "type": "String"
+            }
+        }
+    },
+    "deviceStorageFailedTitle": "Pangea Chat can't open your chats",
+    "@deviceStorageFailedTitle": {
+        "description": "Title of the screen shown at launch instead of the app when the app cannot open or save the data it keeps on the device, for a reason other than a full device."
+    },
+    "deviceStorageFailedBody": "Something on this device stopped Pangea Chat from opening the data it saved. Tap {button}. If that doesn't work, restart your device and open Pangea Chat again.",
+    "@deviceStorageFailedBody": {
+        "description": "Shown under deviceStorageFailedTitle. {button} is the label of the button below it (tryAgain), so keep it exactly as is.",
+        "placeholders": {
+            "button": {
+                "type": "String"
+            }
+        }
     }
 }

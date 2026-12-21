@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Zgjidh një foto që je i lumtur ta shohin shokët e klasës. Nuk është e nevojshme të jetë fytyra jote.",
     "aboutMeSuggestion": "Për çfarë të pëlqen të flasësh? Hobi, ushqim, muzikë, plane udhëtimi…",
     "completeProfileNudge": "Shto një foto dhe një biografi në mënyrë që partnerët të të njohin.",
-    "orPickAnAvatar": "ose zgjidh një avatar"
+    "orPickAnAvatar": "ose zgjidh një avatar",
+    "deviceOutOfStorageTitle": "Pajisja juaj nuk ka hapësirë ruajtjeje",
+    "deviceOutOfStorageBody": "Pangea Chat ka nevojë për hapësirë të lirë për të hapur bisedat tuaja. Fshini fotot, videot ose aplikacionet që nuk ju nevojiten, pastaj prekni {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat nuk mund t'i hapë bisedat tuaja",
+    "deviceStorageFailedBody": "Diçka në këtë pajisje e pengoi Pangea Chat të hapte të dhënat që ruajti. Prekni {button}. Nëse kjo nuk funksionon, rindizni pajisjen tuaj dhe hapni Pangea Chat përsëri."
 }

@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "E koho i kiʻi āu e ʻoluʻolu ai e ʻike nā hoa papa. ʻAʻole pono ia kou maka.",
     "aboutMeSuggestion": "He aha kāu makemake e kamaʻilio ai? Nā leʻaleʻa, ka meaʻai, ke mele, nā hoʻolālā huakaʻi…",
     "completeProfileNudge": "Hoʻohui i kiʻi a me ka moʻolelo pōkole i hiki i nā hoa ke ʻike iā ʻoe.",
-    "orPickAnAvatar": "a i ʻole koho i kekahi avatar"
+    "orPickAnAvatar": "a i ʻole koho i kekahi avatar",
+    "deviceOutOfStorageTitle": "Ua piha ka waihona o kāu hāmeʻa",
+    "deviceOutOfStorageBody": "Pono ʻo Pangea Chat i wahi kaʻawale e wehe ai i kāu mau kamaʻilio. E holoi i nā kiʻi, nā wikiō, a i ʻole nā polokalamu āu e pono ʻole ai, a laila kaomi iā {button}.",
+    "deviceStorageFailedTitle": "ʻAʻole hiki iā Pangea Chat ke wehe i kāu mau kamaʻilio",
+    "deviceStorageFailedBody": "Ua hoʻōki kekahi mea ma kēia hāmeʻa iā Pangea Chat mai ka wehe ʻana i ka ʻikepili i mālama ʻia. E kaomi iā {button}. Inā ʻaʻole holo, e hoʻomaka hou i kāu hāmeʻa a wehe hou iā Pangea Chat."
 }

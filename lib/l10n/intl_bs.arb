@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Odaberi fotografiju koju želiš da vide tvoji kolege. Ne mora biti tvoje lice.",
     "aboutMeSuggestion": "O čemu voliš razgovarati? Hobiji, hrana, muzika, planovi putovanja…",
     "completeProfileNudge": "Dodaj fotografiju i biografiju kako bi te partneri mogli upoznati.",
-    "orPickAnAvatar": "ili odaberi avatar"
+    "orPickAnAvatar": "ili odaberi avatar",
+    "deviceOutOfStorageTitle": "Na vašem uređaju nema dovoljno prostora",
+    "deviceOutOfStorageBody": "Pangea Chat treba slobodan prostor za otvaranje vaših razgovora. Izbrišite fotografije, videozapise ili aplikacije koje vam ne trebaju, zatim dodirnite {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat ne može otvoriti vaše razgovore",
+    "deviceStorageFailedBody": "Nešto na ovom uređaju spriječilo je Pangea Chat da otvori spremljene podatke. Dodirnite {button}. Ako to ne uspije, ponovo pokrenite uređaj i ponovo otvorite Pangea Chat."
 }

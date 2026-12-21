@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Nonggi classmatessingna ubada nungaijaba photo amakhak khallu. Nonggi mai oiningai toude.",
     "aboutMeSuggestion": "Nong kari wari sanaba pamba? Hobbies, chak, eshei, chatthok-chattshin plan...",
     "completeProfileNudge": "Photo ama amasung bio ama hapu aduga partnersingna nangbu khangba ngamgani.",
-    "orPickAnAvatar": "natraga avatar amakhak khallu"
+    "orPickAnAvatar": "natraga avatar amakhak khallu",
+    "deviceOutOfStorageTitle": "నాతో లోకల్ స్టోరేజ్ లో స్థలం లేదు",
+    "deviceOutOfStorageBody": "Pangea Chat-na nanggi chat sing hangdoknaba khara free space darkar oi. Nangna darkar oiroi aduga delete tou, aduga {button} da tap tou.",
+    "deviceStorageFailedTitle": "పాంగియా చాట్ మీ చాట్‌లను తెరవదు",
+    "deviceStorageFailedBody": "Pangea Chat-na save touba data sing hangdoknaba device asigi kharana Pangea Chat-pu khamle. {button} da tap tou. Aduga aduna thabak toukhidrabadi, nanggi device adu restart tou aduga Pangea Chat adu amuk hangdok u."
 }

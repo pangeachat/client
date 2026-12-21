@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Dooro sawir aad ku faraxsan tahay in ay arkaan ardayda fasalka. Ma aha inuu wajigaaga noqdo.",
     "aboutMeSuggestion": "Maxaad jeceshahay inaad ka hadasho? Hiwaayadaha, cuntada, muusikada, qorshayaasha safarka…",
     "completeProfileNudge": "Ku dar sawir iyo bio si ay asxaabtu kuugu bartaan.",
-    "orPickAnAvatar": "ama dooro avatar"
+    "orPickAnAvatar": "ama dooro avatar",
+    "deviceOutOfStorageTitle": "Aaladdaadu ma laha meel bannaan oo lagu kaydiyo",
+    "deviceOutOfStorageBody": "Pangea Chat waxay u baahan tahay meel bannaan oo firaaqo ah si ay u furto sheekeysigaaga. Tirtir sawirrada, fiidyowyada ama abka aadan u baahnayn, ka dibna taabo {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat ma furi karto sheekeysigaaga",
+    "deviceStorageFailedBody": "Wax ku jira aaladdan ayaa ka joojiyay Pangea Chat inuu furo xogta uu kaydiyay. Taabo {button}. Haddii taasi shaqayn waydo, dib u billow aaladdaada oo mar kale fur Pangea Chat."
 }

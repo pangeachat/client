@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "የክፍል ጓደኞችዎ እንዲያዩት የሚፈልጉትን ፎቶ ይምረጡ። ፊትዎ መሆን የለበትም።",
     "aboutMeSuggestion": "ስለ ምን ማውራት ይወዳሉ? የትርፍ ጊዜ ማሳለፊያዎች፣ ምግብ፣ ሙዚቃ፣ የጉዞ ዕቅዶች…",
     "completeProfileNudge": "አጋሮችዎ እርስዎን እንዲያውቁ ፎቶ እና የህይወት ታሪክ ያክሉ።",
-    "orPickAnAvatar": "ወይም አምሳያ ይምረጡ"
+    "orPickAnAvatar": "ወይም አምሳያ ይምረጡ",
+    "deviceOutOfStorageTitle": "የእርስዎ መሣሪያ ማከማቻ ሞልቷል",
+    "deviceOutOfStorageBody": "Pangea Chat ቻቶችዎን ለመክፈት የተወሰነ ነጻ ቦታ ይፈልጋል። የማያስፈልጉዎትን ፎቶዎች፣ ቪዲዮዎች ወይም መተግበሪያዎች ይሰርዙ፣ ከዚያ {button}ን ይንኩ።",
+    "deviceStorageFailedTitle": "ፓንጋያ ቻት የእርስዎን ቻቶች መክፈት አልቻለም",
+    "deviceStorageFailedBody": "በዚህ መሳሪያ ላይ የሆነ ነገር Pangea Chat ያስቀመጠውን ዳታ እንዳይከፍት አግዶታል። {button}ን ይንኩ። ያ ካልሰራ፣ መሳሪያዎን እንደገና ያስጀምሩ እና Pangea Chatን እንደገና ይክፈቱ።"
 }

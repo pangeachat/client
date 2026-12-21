@@ -10344,5 +10344,9 @@
     "safeProfilePhotoTip": "Sınıf arkadaşlarının görmesinden rahatsız olmayacağın bir fotoğraf seç. Yüzün olmak zorunda değil.",
     "aboutMeSuggestion": "Neler hakkında konuşmayı seversin? Hobiler, yemek, müzik, seyahat planları…",
     "completeProfileNudge": "Partnerlerin seni tanıyabilmesi için bir fotoğraf ve biyografi ekle.",
-    "orPickAnAvatar": "veya bir avatar seç"
+    "orPickAnAvatar": "veya bir avatar seç",
+    "deviceOutOfStorageTitle": "Cihazınızın depolama alanı dolu",
+    "deviceOutOfStorageBody": "Pangea Chat'in sohbetlerinizi açabilmesi için boş alana ihtiyacı var. İhtiyacınız olmayan fotoğraf, video veya uygulamaları silin, ardından {button} düğmesine dokunun.",
+    "deviceStorageFailedTitle": "Pangea Chat sohbetlerinizi açamıyor",
+    "deviceStorageFailedBody": "Bu cihazdaki bir şey Pangea Chat'in kaydettiği verileri açmasını engelledi. {button} düğmesine dokunun. Bu işe yaramazsa, cihazınızı yeniden başlatın ve Pangea Chat'i tekrar açın."
 }

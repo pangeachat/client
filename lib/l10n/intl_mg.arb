@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Mifidiana sary tianao ho hitan'ny mpiara-mianatra. Tsy voatery ho ny tavanao izany.",
     "aboutMeSuggestion": "Inona no tianao resahina? Fialam-boly, sakafo, mozika, drafitra fitsangatsanganana…",
     "completeProfileNudge": "Ampio sary sy mombamomba anao mba hahafantaran'ny mpiara-miasa anao.",
-    "orPickAnAvatar": "na mifidiana avatar"
+    "orPickAnAvatar": "na mifidiana avatar",
+    "deviceOutOfStorageTitle": "Tsy ampy fitahirizana ny fitaovanao",
+    "deviceOutOfStorageBody": "Mila toerana malalaka ny Pangea Chat mba hanokafana ny resakao. Fafao ny sary, horonan-tsary, na fampiharana tsy ilainao, dia tsindrio ny {button}.",
+    "deviceStorageFailedTitle": "Tsy afaka manokatra ny resakao ny Pangea Chat",
+    "deviceStorageFailedBody": "Nisy zavatra tamin'ity fitaovana ity nanakana ny Pangea Chat tsy hanokatra ny angon-drakitra voatahiriny. Tsindrio ny {button}. Raha tsy mandeha izany, avereno velomina ny fitaovanao ary sokafy indray ny Pangea Chat."
 }

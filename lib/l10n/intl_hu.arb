@@ -10149,5 +10149,9 @@
     "safeProfilePhotoTip": "Válassz egy fotót, amit szívesen megmutatsz az osztálytársaidnak. Nem kell, hogy az arcod legyen rajta.",
     "aboutMeSuggestion": "Miről szeretsz beszélgetni? Hobbi, ételek, zene, utazási tervek…",
     "completeProfileNudge": "Adj hozzá egy fotót és egy bemutatkozást, hogy a partnerek megismerhessenek.",
-    "orPickAnAvatar": "vagy válassz avatart"
+    "orPickAnAvatar": "vagy válassz avatart",
+    "deviceOutOfStorageTitle": "Nincs elég tárhely a készülékén",
+    "deviceOutOfStorageBody": "A Pangea Chatnek szabad helyre van szüksége a csevegések megnyitásához. Törölje a nem szükséges fényképeket, videókat vagy alkalmazásokat, majd koppintson a {button} gombra.",
+    "deviceStorageFailedTitle": "A Pangea Chat nem tudja megnyitni a csevegéseit",
+    "deviceStorageFailedBody": "Valami megakadályozta ezen az eszközön, hogy a Pangea Chat megnyissa a mentett adatokat. Koppintson a {button} gombra. Ha ez nem működik, indítsa újra az eszközt, és nyissa meg újra a Pangea Chatet."
 }

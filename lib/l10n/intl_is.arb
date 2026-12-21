@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Veldu mynd sem þú ert sátt/ur við að bekkjarfélagar sjái. Það þarf ekki að vera andlitið þitt.",
     "aboutMeSuggestion": "Um hvað finnst þér skemmtilegt að tala? Áhugamál, matur, tónlist, ferðaplön…",
     "completeProfileNudge": "Bættu við mynd og lýsingu svo samstarfsaðilar geti kynnst þér.",
-    "orPickAnAvatar": "eða veldu avatar"
+    "orPickAnAvatar": "eða veldu avatar",
+    "deviceOutOfStorageTitle": "Geymslupláss tækisins er fullt",
+    "deviceOutOfStorageBody": "Pangea Chat þarf laust pláss til að opna spjallin þín. Eydddu myndum, myndböndum eða forritum sem þú þarft ekki, pikkaðu svo á {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat getur ekki opnað spjallin þín",
+    "deviceStorageFailedBody": "Eitthvað í þessu tæki kom í veg fyrir að Pangea Chat opnaði gögnin sem það vistaði. Pikkaðu á {button}. Ef það virkar ekki, endurræstu tækið þitt og opnaðu Pangea Chat aftur."
 }

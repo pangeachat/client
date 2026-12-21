@@ -10976,5 +10976,9 @@
     "safeProfilePhotoTip": "Selige un photo que tu es felice que tu collegas de classe vide. Illo non debe esser tu facie.",
     "aboutMeSuggestion": "De que te place parlar? Passatempore, mangiar, musica, planos de viage…",
     "completeProfileNudge": "Adde un photo e un biographia a fin que le partenarios te cognosce.",
-    "orPickAnAvatar": "o selige un avatar"
+    "orPickAnAvatar": "o selige un avatar",
+    "deviceOutOfStorageTitle": "Tu apparato ha nulle spatio de immagazinage",
+    "deviceOutOfStorageBody": "Pangea Chat necessita de un poco de spatio libere pro aperir tu chats. Dele photos, videos o applicationes que tu non necessita, e postea tocca {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat non pote aperir tu conversas",
+    "deviceStorageFailedBody": "Alicun cosa in iste apparato impediva Pangea Chat de aperir le datos que illo habeva salvate. Tocca {button}. Si isto non functiona, reinicia tu apparato e aperi Pangea Chat de novo."
 }
