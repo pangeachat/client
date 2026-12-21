@@ -198,19 +198,25 @@ class SpanCardState extends State<SpanCard> {
     WidgetsBinding.instance.addPostFrameCallback((_) => router.go(target));
   }
 
+  /// A tap on choice [index]. A right choice goes into the message; a wrong
+  /// one is only marked, and its explanation shows under the choices.
+  ///
+  /// A wrong choice used to go in on a second tap, so a learner who tapped it
+  /// again to find out why it was wrong put it in their message (#9423).
   Future<void> _onChoiceSelect(
     PangeaMatchState match,
     int index,
     PangeaMatchStatusEnum status,
   ) async {
-    final choice = match.updatedMatch.match.choices?[index];
-    final correct = choice?.type.isSuggestion == true;
-    final selected = choice?.selected == true;
+    final span = match.updatedMatch.match;
+    // Already the learner's pick: a wrong one is already explained, and a
+    // right one is already on its way into the message.
+    if (span.selectedChoiceIndex == index) return;
 
     match.selectChoice(index);
     setState(() {});
 
-    if (!correct && !selected) return;
+    if (!span.choices![index].type.isSuggestion) return;
     await Future.delayed(
       Duration(milliseconds: 600),
       () => _updateMatch(match, status),
@@ -404,6 +410,9 @@ class _MatchContent extends StatelessWidget {
     final descriptionText =
         currentMatch.bestChoice?.feedback ??
         currentMatch.type.defaultPrompt(context);
+    final wrongPick = currentMatch.isSelectedChoiceCorrection
+        ? null
+        : currentMatch.selectedChoice;
 
     return Scrollbar(
       controller: scrollController,
@@ -486,6 +495,14 @@ class _MatchContent extends StatelessWidget {
                         ),
                       ],
                     ),
+              if (isOpen && wrongPick != null)
+                _WrongChoiceExplanation(
+                  // Per pick, so moving to another wrong choice reads its
+                  // explanation out again even when the two share the
+                  // fallback line.
+                  key: ValueKey(currentMatch.selectedChoiceIndex),
+                  choice: wrongPick,
+                ),
               // The explainer owns the gap above it, so dismissing it collapses
               // the gap at once — the card only rebuilds when the write syncs.
               if (isOpen &&
@@ -497,6 +514,32 @@ class _MatchContent extends StatelessWidget {
                 ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Why the learner's pick is wrong: the choice's own explanation when the
+/// server sent one, else the general "not quite right" line.
+class _WrongChoiceExplanation extends StatelessWidget {
+  final SpanChoice choice;
+
+  const _WrongChoiceExplanation({super.key, required this.choice});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: _MatchContent._contentSpacing),
+      // Read out as it appears: the red choice is the only other sign that
+      // the pick was wrong, and a screen reader does not see colour.
+      child: Semantics(
+        container: true,
+        liveRegion: true,
+        child: Text(
+          choice.displayFeedback(context),
+          style: Theme.of(context).textTheme.bodyMedium,
+          textAlign: TextAlign.center,
         ),
       ),
     );
