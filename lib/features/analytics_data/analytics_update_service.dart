@@ -43,7 +43,9 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
   /// How long a flush waits for the server's copy of what it sent before
   /// clearing the sent batches anyway. A sync that carries new events returns
   /// at once, so this only runs out on a stalled connection.
-  static const Duration _serverCopyTimeout = Duration(seconds: 30);
+  /// Shortened by tests.
+  @visibleForTesting
+  static Duration serverCopyTimeout = const Duration(seconds: 30);
 
   /// How far the device's clock may run ahead of the server's before
   /// [_dropUsesOnServer] can miss an event.
@@ -180,6 +182,10 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
       }
       // Skip if user hasn't set their L2 yet (e.g., mid-onboarding)
       if (_l2 == null) return;
+      // Same rule as the dosage flushes above: a send from an app the OS may
+      // suspend fails or freezes (CLIENT-F2N, CLIENT-F4N). The uses stay on
+      // the device, and the first tick after the app is back sends them.
+      if (!SuspensionGate.instance.open.value) return;
       sendLocalAnalyticsToAnalyticsRoom();
     });
     unawaited(_finishInterruptedUpload());
@@ -609,12 +615,19 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     }
 
     final arrivals = ServerEventArrivals(analyticsRoom);
+    final closings = SuspensionGate.instance.closings;
+    // Whether the OS may have suspended the app during the upload. A send cut
+    // off that way fails, and a sync paused that way brings no server copy;
+    // neither says anything about the server (CLIENT-F2N, CLIENT-F4N).
+    bool suspended() =>
+        !SuspensionGate.instance.open.value ||
+        SuspensionGate.instance.closings != closings;
     try {
       final upload = await analyticsRoom.sendConstructsEvent(
         batches.map((batch) => batch.value).toList(),
       );
-      if (!upload.allAccepted) _reportRefusedUpload(upload);
-      await _waitForServerCopy(arrivals, upload);
+      if (!upload.allAccepted && !suspended()) _reportRefusedUpload(upload);
+      await _waitForServerCopy(arrivals, upload, suspended: suspended);
       await _clearAcceptedUses(language, batches, upload, unfinished);
     } finally {
       await arrivals.cancel();
@@ -735,18 +748,21 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
   /// the XP total until it does.
   Future<void> _waitForServerCopy(
     ServerEventArrivals arrivals,
-    ConstructsUploadResult upload,
-  ) async {
+    ConstructsUploadResult upload, {
+    required bool Function() suspended,
+  }) async {
     final lastEventId = upload.acceptedEventIds.lastOrNull;
     if (lastEventId == null) return;
-    final arrived = await arrivals.waitFor(lastEventId, _serverCopyTimeout);
-    if (arrived) return;
+    final arrived = await arrivals.waitFor(lastEventId, serverCopyTimeout);
+    // silent-ok: the app may have been suspended while it waited, so the sync
+    // that brings the copy was paused, not late.
+    if (arrived || suspended()) return;
     // The server has the uses, so clearing is still right: holding the batches
     // would send them a second time.
     ErrorHandler.logErrorOnce(
       key: "analytics-upload-server-copy-late",
       e: "The server's copy of an analytics upload did not arrive in time",
-      data: {"timeoutSeconds": _serverCopyTimeout.inSeconds},
+      data: {"timeoutSeconds": serverCopyTimeout.inSeconds},
       level: SentryLevel.warning,
     );
   }

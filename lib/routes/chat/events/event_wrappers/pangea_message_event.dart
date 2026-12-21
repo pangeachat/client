@@ -28,6 +28,7 @@ import 'package:fluffychat/routes/chat/events/repo/language_detection_repo.dart'
 import 'package:fluffychat/routes/chat/events/repo/language_detection_request.dart';
 import 'package:fluffychat/routes/chat/events/repo/language_detection_response.dart';
 import 'package:fluffychat/routes/chat/events/speech_to_text/audio_encoding_enum.dart';
+import 'package:fluffychat/routes/chat/events/speech_to_text/no_transcript_exception.dart';
 import 'package:fluffychat/routes/chat/events/speech_to_text/speech_to_text_repo.dart';
 import 'package:fluffychat/routes/chat/events/speech_to_text/speech_to_text_request_model.dart';
 import 'package:fluffychat/routes/chat/events/speech_to_text/speech_to_text_response_model.dart';
@@ -928,7 +929,7 @@ class PangeaMessageEvent {
       // Throw here so the existing AsyncLoader/AsyncError "transcription
       // failed" UX (select_mode_controller.dart, overlay_message.dart) keeps
       // working instead of receiving an empty model it doesn't guard for.
-      throw Exception('SpeechToText: no transcript available for audio');
+      throw NoTranscriptException();
     }
 
     _sendSttRepresentationEvent(stt);
