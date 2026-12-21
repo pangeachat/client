@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Le nethiwekhi iyawuvala umzobo.",
     "callFullScreenTitle": "Vumela iifowuni zikhale kwisikrini esipheleleyo",
     "callFullScreenMessage": "Kwangena umnxeba ngelixa i-Pangea Chat ivaliwe, kodwa ifowuni yakho ibikwazi ukubonisa kuphela isaziso esincinci ngayo. Vumela iifowuni zesikrini esipheleleyo ukuze olulandelayo lukhale kwisikrini sakho sonke, naxa ifowuni yakho itshixiwe.",
-    "callMicrophoneTitle": "Sebenzisa imakrofoni yakho kwiifowuni",
-    "callMicrophoneMessage": "I-Pangea Chat ifuna imakrofoni yakho kwiifowuni, kuquka neefowuni oziphendulayo kwisikrini esitshixiweyo.",
     "callMicrophoneOffTitle": "Ifowuni yakho ayixhunywanga",
     "callMicrophoneOffMessage": "I-Pangea Chat ayikwazi ukusebenzisa imakrofoni yakho. Cofa ukuze uyivule kwiiSetingi.",
     "goalsCompletedOfTotal": "{earned} kwezi {total} iinjongo zigqityiwe",
@@ -2667,5 +2665,6 @@
     "activityCallSendChatRequest": "Thumela isicelo sokuncokola",
     "activityCallChatRequestSent": "Isicelo sokuncokola sithunyelwe",
     "activityCallAcceptChatRequest": "Yamkela isicelo sokuncokola",
-    "cancelDescriptionPlanNotStarted": "Isicwangciso sakho esihlawulelweyo asikaqali, ngoko ke awuyi kuhlawuliswa. Isilingo sakho sasimahla siya kuqhubeka de kube ngu-{date}."
+    "cancelDescriptionPlanNotStarted": "Isicwangciso sakho esihlawulelweyo asikaqali, ngoko ke awuyi kuhlawuliswa. Isilingo sakho sasimahla siya kuqhubeka de kube ngu-{date}.",
+    "callMicrophoneAskMessage": "I-Pangea Chat ifuna imakrofoni yakho xa ufowuna. Cofa ukuze uyivumele."
 }

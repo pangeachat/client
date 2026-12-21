@@ -9818,8 +9818,6 @@
     "filteredNetworkMapBlocked": "این شبکه نقشه را مسدود می‌کند.",
     "callFullScreenTitle": "اجازه دهید تماس‌ها تمام صفحه زنگ بخورند",
     "callFullScreenMessage": "هنگامی که Pangea Chat بسته بود، تماسی دریافت شد، اما تلفن شما فقط می‌توانست یک اعلان کوچک برای آن نمایش دهد. تماس‌های تمام صفحه را فعال کنید تا تماس بعدی در کل صفحه شما زنگ بخورد، حتی زمانی که تلفن شما قفل است.",
-    "callMicrophoneTitle": "از میکروفون خود برای تماس‌ها استفاده کنید",
-    "callMicrophoneMessage": "پنگه‌آ چت برای تماس‌ها، از جمله تماس‌هایی که از صفحه قفل پاسخ می‌دهید، به میکروفون شما نیاز دارد.",
     "callMicrophoneOffTitle": "تماس شما وصل نشد",
     "callMicrophoneOffMessage": "پنگه‌آ چت نمی‌تواند از میکروفون شما استفاده کند. برای روشن کردن آن در تنظیمات ضربه بزنید.",
     "goalsCompletedOfTotal": "{earned} از {total} هدف تکمیل شد",
@@ -10125,5 +10123,6 @@
     "activityCallSendChatRequest": "ارسال درخواست چت",
     "activityCallChatRequestSent": "درخواست چت ارسال شد",
     "activityCallAcceptChatRequest": "پذیرفتن درخواست چت",
-    "cancelDescriptionPlanNotStarted": "طرح پولی شما هنوز شروع نشده است، بنابراین هزینه‌ای از شما کسر نخواهد شد. دوره آزمایشی رایگان شما تا {date} ادامه دارد."
+    "cancelDescriptionPlanNotStarted": "طرح پولی شما هنوز شروع نشده است، بنابراین هزینه‌ای از شما کسر نخواهد شد. دوره آزمایشی رایگان شما تا {date} ادامه دارد.",
+    "callMicrophoneAskMessage": "Pangea Chat برای تماس‌ها به میکروفون شما نیاز دارد. برای اجازه دادن ضربه بزنید."
 }

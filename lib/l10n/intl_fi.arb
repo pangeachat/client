@@ -9767,8 +9767,6 @@
     "filteredNetworkMapBlocked": "Tämä verkko estää kartan.",
     "callFullScreenTitle": "Anna puheluiden soida koko näytöllä",
     "callFullScreenMessage": "Puhelu saapui Pangea Chatin ollessa suljettuna, mutta puhelimesi pystyi näyttämään siitä vain pienen ilmoituksen. Salli koko näytön puhelut, jotta seuraava puhelu soi koko näytölläsi, vaikka puhelimesi olisi lukittuna.",
-    "callMicrophoneTitle": "Käytä mikrofonia puheluihin",
-    "callMicrophoneMessage": "Pangea Chat tarvitsee mikrofonisi puheluihin, myös lukitusnäytöltä vastaamiisi puheluihin.",
     "callMicrophoneOffTitle": "Puhelu ei yhdistynyt",
     "callMicrophoneOffMessage": "Pangea Chat ei voi käyttää mikrofonia. Napauta ottaaksesi sen käyttöön asetuksista.",
     "goalsCompletedOfTotal": "{earned}/{total} tavoitetta suoritettu",
@@ -10074,5 +10072,6 @@
     "activityCallSendChatRequest": "Lähetä keskustelupyyntö",
     "activityCallChatRequestSent": "Keskustelupyyntö lähetetty",
     "activityCallAcceptChatRequest": "Hyväksy keskustelupyyntö",
-    "cancelDescriptionPlanNotStarted": "Maksullinen tilauksesi ei ole vielä alkanut, joten sinua ei veloiteta. Ilmainen kokeilujaksosi jatkuu {date} asti."
+    "cancelDescriptionPlanNotStarted": "Maksullinen tilauksesi ei ole vielä alkanut, joten sinua ei veloiteta. Ilmainen kokeilujaksosi jatkuu {date} asti.",
+    "callMicrophoneAskMessage": "Pangea Chat tarvitsee mikrofonisi puheluita varten. Napauta salliaksesi sen."
 }

@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Այս ցանցն արգելափակում է քարտեզը։",
     "callFullScreenTitle": "Թողնել զանգերը զանգեն ամբողջ էկրանով",
     "callFullScreenMessage": "Զանգ է ստացվել, մինչ Pangea Chat-ը փակ էր, բայց ձեր հեռախոսը կարող էր դրա համար միայն փոքր ծանուցում ցուցադրել: Թույլ տվեք ամբողջ էկրանով զանգեր, որպեսզի հաջորդը զանգի ձեր ամբողջ էկրանին, նույնիսկ երբ ձեր հեռախոսը կողպված է:",
-    "callMicrophoneTitle": "Օգտագործեք խոսափողը զանգերի համար",
-    "callMicrophoneMessage": "Pangea Chat-ին անհրաժեշտ է ձեր խոսափողը զանգերի համար, ներառյալ այն զանգերը, որոնց պատասխանում եք կողպված էկրանից։",
     "callMicrophoneOffTitle": "Ձեր զանգը չմիացավ",
     "callMicrophoneOffMessage": "Pangea Chat-ը չի կարող օգտագործել ձեր խոսափողը։ Սեղմեք՝ այն Կարգավորումներում միացնելու համար։",
     "goalsCompletedOfTotal": "{earned} / {total} նպատակներն ավարտված են",
@@ -2667,5 +2665,6 @@
     "activityCallSendChatRequest": "Ուղարկել զրույցի հարցում",
     "activityCallChatRequestSent": "Զրույցի հարցումն ուղարկված է",
     "activityCallAcceptChatRequest": "Ընդունել զրույցի հարցումը",
-    "cancelDescriptionPlanNotStarted": "Ձեր վճարովի պլանը դեռ չի սկսվել, ուստի ձեզանից գումար չի գանձվի։ Ձեր անվճար փորձաշրջանը կշարունակվի մինչև {date}։"
+    "cancelDescriptionPlanNotStarted": "Ձեր վճարովի պլանը դեռ չի սկսվել, ուստի ձեզանից գումար չի գանձվի։ Ձեր անվճար փորձաշրջանը կշարունակվի մինչև {date}։",
+    "callMicrophoneAskMessage": "Pangea Chat-ին անհրաժեշտ է ձեր խոսափողը զանգերի համար։ Սեղմեք՝ թույլ տալու համար։"
 }

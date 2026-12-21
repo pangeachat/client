@@ -10456,8 +10456,6 @@
     "filteredNetworkMapBlocked": "Această rețea blochează harta.",
     "callFullScreenTitle": "Permite apelurilor să sune pe tot ecranul",
     "callFullScreenMessage": "A intrat un apel în timp ce Pangea Chat era închis, dar telefonul tău a putut afișa doar o notificare mică pentru acesta. Permite apeluri pe tot ecranul, astfel încât următorul să sune pe întregul ecran, chiar și atunci când telefonul este blocat.",
-    "callMicrophoneTitle": "Folosește microfonul pentru apeluri",
-    "callMicrophoneMessage": "Pangea Chat are nevoie de microfonul tău pentru apeluri, inclusiv pentru apelurile la care răspunzi din ecranul de blocare.",
     "callMicrophoneOffTitle": "Apelul tău nu s-a conectat",
     "callMicrophoneOffMessage": "Pangea Chat nu poate folosi microfonul tău. Atinge pentru a-l activa din Setări.",
     "goalsCompletedOfTotal": "{earned} din {total} obiective finalizate",
@@ -10763,5 +10761,6 @@
     "activityCallSendChatRequest": "Trimite cerere de chat",
     "activityCallChatRequestSent": "Cerere de chat trimisă",
     "activityCallAcceptChatRequest": "Acceptă cererea de chat",
-    "cancelDescriptionPlanNotStarted": "Planul tău plătit nu a început încă, așa că nu vei fi taxat. Perioada ta de încercare gratuită continuă până pe {date}."
+    "cancelDescriptionPlanNotStarted": "Planul tău plătit nu a început încă, așa că nu vei fi taxat. Perioada ta de încercare gratuită continuă până pe {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat are nevoie de microfonul tău pentru apeluri. Atinge pentru a permite."
 }

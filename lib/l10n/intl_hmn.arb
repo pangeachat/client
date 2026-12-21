@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Lub network no thaiv daim ntawv qhia.",
     "callFullScreenTitle": "Cia hu xov tooj nrov thoob plaws qhov screen",
     "callFullScreenMessage": "Muaj ib tug hu xov tooj tuaj thaum Pangea Chat raug kaw, tiam sis koj lub xov tooj tsuas qhia tau ib qho kev ceeb toom me me xwb. Tso cai hu xov tooj thoob plaws qhov screen kom lwm zaus nws nrov thoob plaws koj lub screen, txawm tias koj lub xov tooj raug kaw los xij.",
-    "callMicrophoneTitle": "Siv koj lub microphone rau kev hu",
-    "callMicrophoneMessage": "Pangea Chat xav tau koj lub microphone rau kev hu, suav nrog kev hu uas koj teb los ntawm lub vijtsam kaw.",
     "callMicrophoneOffTitle": "Koj qhov kev hu tsis txuas",
     "callMicrophoneOffMessage": "Pangea Chat tsis tuaj yeem siv koj lub microphone. Coj mus rhaub kom qhib nws hauv Chaw.",
     "goalsCompletedOfTotal": "{earned} ntawm {total} lub hom phiaj ua tiav",
@@ -2667,5 +2665,6 @@
     "activityCallSendChatRequest": "Xa lus thov sib tham",
     "activityCallChatRequestSent": "Xa lus thov sib tham lawm",
     "activityCallAcceptChatRequest": "Txais kev thov sib tham",
-    "cancelDescriptionPlanNotStarted": "Koj qhov phiaj xwm them nyiaj tseem tsis tau pib, yog li koj yuav tsis raug nqi. Koj qhov kev sim dawb tseem txuas ntxiv mus txog rau {date}."
+    "cancelDescriptionPlanNotStarted": "Koj qhov phiaj xwm them nyiaj tseem tsis tau pib, yog li koj yuav tsis raug nqi. Koj qhov kev sim dawb tseem txuas ntxiv mus txog rau {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat xav tau koj lub microphone rau kev hu. Coj mus rhiab kom tso cai."
 }

@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Ke ālai nei kēia pūnaewele i ka palapala ʻāina.",
     "callFullScreenTitle": "E kani nā kelepona ma ka pale piha",
     "callFullScreenMessage": "Ua loaʻa mai kahi kelepona i ka wā i paʻa ai ʻo Pangea Chat, akā hiki i kāu kelepona ke hōʻike i kahi leka hoʻomaopopo liʻiliʻi wale nō. E ʻae i nā kelepona pale piha i kani ka mea aʻe ma kāu pale holoʻokoʻa, ʻoiai inā paʻa kāu kelepona.",
-    "callMicrophoneTitle": "E hoʻohana i kāu microphone no nā kelepona",
-    "callMicrophoneMessage": "Pono ʻo Pangea Chat i kāu microphone no nā kelepona, me nā kelepona āu e pane ai mai ka pale laka.",
     "callMicrophoneOffTitle": "ʻAʻole i hoʻohui ʻia kāu kelepona",
     "callMicrophoneOffMessage": "ʻAʻole hiki iā Pangea Chat ke hoʻohana i kāu microphone. E kaomi e hoʻā i loko o nā Koho.",
     "goalsCompletedOfTotal": "{earned} o {total} mau pahuhopu i hoʻopau ʻia",
@@ -2667,5 +2665,6 @@
     "activityCallSendChatRequest": "E hoʻouna i ke noi kamaʻilio",
     "activityCallChatRequestSent": "Ua hoʻouna ʻia ke noi kamaʻilio",
     "activityCallAcceptChatRequest": "ʻAe i ke noi kamaʻilio",
-    "cancelDescriptionPlanNotStarted": "ʻAʻole i hoʻomaka kāu hoʻolālā uku, no laila ʻaʻole ʻoe e uku ʻia. Ke hoʻomau nei kāu hoʻāʻo manuahi a hiki i ka lā {date}."
+    "cancelDescriptionPlanNotStarted": "ʻAʻole i hoʻomaka kāu hoʻolālā uku, no laila ʻaʻole ʻoe e uku ʻia. Ke hoʻomau nei kāu hoʻāʻo manuahi a hiki i ka lā {date}.",
+    "callMicrophoneAskMessage": "Pono ʻo Pangea Chat i kāu microphone no nā kelepona. Kaomi e ʻae."
 }

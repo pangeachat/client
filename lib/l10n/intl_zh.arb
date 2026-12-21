@@ -9730,8 +9730,6 @@
     "filteredNetworkMapBlocked": "此网络阻止地图。",
     "callFullScreenTitle": "让通话全屏响铃",
     "callFullScreenMessage": "Pangea Chat 关闭时有来电，但您的手机只能显示一个小通知。允许全屏通话，这样即使手机锁屏，下次来电也会在您的整个屏幕上响铃。",
-    "callMicrophoneTitle": "使用麦克风进行通话",
-    "callMicrophoneMessage": "Pangea Chat 需要使用您的麦克风进行通话，包括您从锁定屏幕接听的电话。",
     "callMicrophoneOffTitle": "您的通话未接通",
     "callMicrophoneOffMessage": "Pangea Chat 无法使用您的麦克风。轻点以在“设置”中将其打开。",
     "goalsCompletedOfTotal": "已完成 {total} 个目标中的 {earned} 个",
@@ -10037,5 +10035,6 @@
     "activityCallSendChatRequest": "发送聊天请求",
     "activityCallChatRequestSent": "聊天请求已发送",
     "activityCallAcceptChatRequest": "接受聊天请求",
-    "cancelDescriptionPlanNotStarted": "您的付费计划尚未开始，因此不会向您收费。您的免费试用将持续到 {date}。"
+    "cancelDescriptionPlanNotStarted": "您的付费计划尚未开始，因此不会向您收费。您的免费试用将持续到 {date}。",
+    "callMicrophoneAskMessage": "Pangea Chat 需要使用您的麦克风进行通话。点击以允许。"
 }

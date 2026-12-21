@@ -10356,8 +10356,6 @@
     "filteredNetworkMapBlocked": "Blocálann an líonra seo an léarscáil.",
     "callFullScreenTitle": "Lass Anrufe im Vollbildmodus klingeln",
     "callFullScreenMessage": "Ein Anruf kam an, während Pangea Chat geschlossen war, aber dein Telefon konnte nur eine kleine Benachrichtigung dafür anzeigen. Erlaube Vollbildanrufe, damit der nächste Anruf auf deinem gesamten Bildschirm klingelt, auch wenn dein Telefon gesperrt ist.",
-    "callMicrophoneTitle": "Bain úsáid as do mhicreafón le haghaidh glaonna",
-    "callMicrophoneMessage": "Tá micreafón ag teastáil ó Pangea Chat le haghaidh glaonna, lena n-áirítear glaonna a fhreagraíonn tú ón scáileán glasála.",
     "callMicrophoneOffTitle": "Níor nasc do ghlao",
     "callMicrophoneOffMessage": "Ní féidir le Pangea Chat do mhicreafón a úsáid. Tapáil chun é a chur ar siúl i Socruithe.",
     "goalsCompletedOfTotal": "{earned} of {total} goals completed",
@@ -10663,5 +10661,6 @@
     "activityCallSendChatRequest": "Seol iarratas comhrá",
     "activityCallChatRequestSent": "Iarratas comhrá seolta",
     "activityCallAcceptChatRequest": "Glac le hiarraidh comhrá",
-    "cancelDescriptionPlanNotStarted": "Tua payat plan ne ha ancor startat, dunc tu ne va esser chargeat. Tua líber prova continua til {date}."
+    "cancelDescriptionPlanNotStarted": "Tua payat plan ne ha ancor startat, dunc tu ne va esser chargeat. Tua líber prova continua til {date}.",
+    "callMicrophoneAskMessage": "Tá micreafón ag teastáil ó Pangea Chat le haghaidh glaonna. Tapáil chun é a cheadú."
 }

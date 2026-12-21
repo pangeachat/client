@@ -106,6 +106,11 @@ class _FakeCallScreen extends IosCallScreen {
   @override
   Future<bool> microphoneAllowed() async => microphone;
 
+  bool microphoneUnasked = false;
+
+  @override
+  Future<bool> microphoneNeverAsked() async => microphoneUnasked;
+
   @override
   Future<void> tellMicrophoneOff(
     L10n l10n, {
@@ -875,6 +880,71 @@ void main() {
       await tester.pump();
       expect(screen.ended, ['CALL-1:failed']);
       expect(screen.toldMicrophoneOff, [r'$ring']);
+    });
+
+    // iOS asks for the microphone at its first use and cannot ask with the
+    // app out of sight, so a call answered on a locked phone before any ask
+    // could never be heard: it ends at once, and the notification asks.
+    testWidgets('a call answered there before any microphone ask ends', (
+      tester,
+    ) async {
+      final room = heldChat();
+      callerMembership(room, present: true);
+      final screen = _FakeCallScreen()..microphoneUnasked = true;
+      await pumpBanner(tester, callScreen: screen);
+      await showOnCallScreen(tester, screen);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      addTearDown(
+        () => tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        ),
+      );
+
+      await tester.runAsync(
+        () => screen.receive(
+          MethodCall('answer', {
+            'uuid': 'CALL-1',
+            'roomId': roomId,
+            'eventId': '\$ring',
+            'account': client.clientName,
+          }),
+        ),
+      );
+      await tester.pump();
+
+      expect(screen.ended, ['CALL-1:failed']);
+      expect(screen.toldMicrophoneOff, [r'$ring']);
+      expect(screen.audio, isEmpty, reason: 'no call took the audio session');
+      final state = tester.state<MatrixState>(find.byType(_TestMatrix));
+      expect(state.activeCall.value, isNull, reason: 'no call was started');
+    });
+
+    testWidgets('with the app in front, a first call asks as it connects', (
+      tester,
+    ) async {
+      final room = heldChat();
+      callerMembership(room, present: true);
+      final screen = _FakeCallScreen()..microphoneUnasked = true;
+      await pumpBanner(tester, callScreen: screen);
+      await showOnCallScreen(tester, screen);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+
+      await tester.runAsync(
+        () => screen.receive(
+          MethodCall('answer', {
+            'uuid': 'CALL-1',
+            'roomId': roomId,
+            'eventId': '\$ring',
+            'account': client.clientName,
+          }),
+        ),
+      );
+      await tester.pump();
+
+      expect(screen.ended, isEmpty, reason: 'the call is coming up');
+      expect(screen.toldMicrophoneOff, isEmpty);
+      final state = tester.state<MatrixState>(find.byType(_TestMatrix));
+      expect(state.activeCall.value, isNotNull);
     });
 
     // iOS turns the session off the moment the learner hangs up. LiveKit

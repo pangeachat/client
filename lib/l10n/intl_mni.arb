@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "ꯁꯤꯡꯁꯤ ꯅꯦꯠꯋꯔꯛ ꯑꯁꯤꯅ ꯃꯦꯞ ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯤ.",
     "callFullScreenTitle": "কলশিং অইংবা স্ক্রীনদা রিং তৌহনবীয়ু",
     "callFullScreenMessage": "Pangea Chat থিংদুন লৈরিঙৈদা কল অমগা লাকখি, অদুবু নখোঙগী ফোননা অইংবা নোটিফিকেসন অমা খক্তা উৎপা ঙমখি। অইংবা স্ক্রীন কলশিং অয়াবীয়ু মদুনা অহানবা কল অদু নখোঙগী স্ক্রীন পুম্নমক্তা রিং তৌরগনি, নখোঙগী ফোন লক তৌরবসু।",
-    "callMicrophoneTitle": "কোলোনগীদমক নখোঙগী মাইক্রোফোন শীজিন্নৌ",
-    "callMicrophoneMessage": "Pangea Chat না নখোঙগী মাইক্রোফোন কোলোনগীদমক মথৌ তাই, লোক্ষ স্ক্রীনদগী লৌবা কোলশিং য়াওনা.",
     "callMicrophoneOffTitle": "নখোঙগী কোল কননেক্ত তৌদ্রে",
     "callMicrophoneOffMessage": "Pangea Chat না নখোঙগী মাইক্রোফোন শীজিন্নবা ঙমদে. সেত্তিংসতা অন তৌনবা তেন তৌ.",
     "goalsCompletedOfTotal": "{total} gi manungda {earned} goal thungna loisinle",
@@ -2667,5 +2665,6 @@
     "activityCallSendChatRequest": "চ্যাট রিকুয়েস্ট থা",
     "activityCallChatRequestSent": "চ্যাট রিকুয়েস্ট থাখ্রে",
     "activityCallAcceptChatRequest": "চ্যাট রিকোয়েস্ট অসেপ্ট তৌরো",
-    "cancelDescriptionPlanNotStarted": "నంగ్గి ప్లాన్ అదు హౌద్రి, మదునా నంగ్ పైసా కట్ తోక్లోయి. నంగ్గి ఫ్రీ ట్రయల్ అదు {date} ఫావోబా చత్తోని."
+    "cancelDescriptionPlanNotStarted": "నంగ్గి ప్లాన్ అదు హౌద్రి, మదునా నంగ్ పైసా కట్ తోక్లోయి. నంగ్గి ఫ్రీ ట్రయల్ అదు {date} ఫావోబా చత్తోని.",
+    "callMicrophoneAskMessage": "Pangea Chat-na call-sing-gi damak nanggi microphone nang-ngi. Allow touba ngamnanaba tap tou."
 }

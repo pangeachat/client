@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Kini nga network nagbabag sa mapa.",
     "callFullScreenTitle": "Patingoga ang mga tawag sa tibuok screen",
     "callFullScreenMessage": "Naay tawag nga niabot samtang sirado ang Pangea Chat, pero gamay ra nga notipikasyon ang gipakita sa imong telepono. Tugoti ang full-screen nga mga tawag aron ang sunod nga tawag motungha sa tibuok nimong screen, bisan kung naka-lock ang imong telepono.",
-    "callMicrophoneTitle": "Gamita ang imong mikropono para sa mga tawag",
-    "callMicrophoneMessage": "Kinahanglan sa Pangea Chat ang imong mikropono para sa mga tawag, apil na ang mga tawag nga imong tubagon gikan sa lock screen.",
     "callMicrophoneOffTitle": "Wala nakakonekta ang imong tawag",
     "callMicrophoneOffMessage": "Dili magamit sa Pangea Chat ang imong mikropono. I-tap aron i-on kini sa Settings.",
     "goalsCompletedOfTotal": "{earned} sa {total} ka tumong ang nakompleto",
@@ -2667,5 +2665,6 @@
     "activityCallSendChatRequest": "Ipadala ang hangyo sa chat",
     "activityCallChatRequestSent": "Napadala na ang hangyo sa chat",
     "activityCallAcceptChatRequest": "Dawata ang hangyo sa chat",
-    "cancelDescriptionPlanNotStarted": "Wala pa nagsugod ang imong bayad nga plano, busa dili ka singlon. Ang imong libre nga pagsulay magpadayon hangtod sa {date}."
+    "cancelDescriptionPlanNotStarted": "Wala pa nagsugod ang imong bayad nga plano, busa dili ka singlon. Ang imong libre nga pagsulay magpadayon hangtod sa {date}.",
+    "callMicrophoneAskMessage": "Kinahanglan sa Pangea Chat ang imong mikropono para sa mga tawag. I-tap aron tugutan kini."
 }

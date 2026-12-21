@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "මෙම ජාලය සිතියම අවහිර කරයි.",
     "callFullScreenTitle": "ඇමතුම් සම්පූර්ණ තිරයෙන් නාද වීමට සලස්වන්න",
     "callFullScreenMessage": "Pangea Chat වසා තිබියදී ඇමතුමක් ලැබුණි, නමුත් ඔබගේ දුරකථනයට ඒ සඳහා කුඩා දැනුම්දීමක් පමණක් පෙන්වීමට හැකි විය. සම්පූර්ණ තිර ඇමතුම් සඳහා ඉඩ දෙන්න, එවිට ඊළඟ ඇමතුම ඔබගේ දුරකථනය අගුළු දමා තිබුණත්, ඔබගේ සම්පූර්ණ තිරය පුරා නාද වනු ඇත.",
-    "callMicrophoneTitle": "ඇමතුම් සඳහා ඔබේ මයික්‍රෆෝනය භාවිත කරන්න",
-    "callMicrophoneMessage": "අගුළු තිරයෙන් පිළිගන්නා ඇමතුම් ඇතුළුව, ඇමතුම් සඳහා Pangea Chat හට ඔබේ මයික්‍රෆෝනය අවශ්‍ය වේ.",
     "callMicrophoneOffTitle": "ඔබේ ඇමතුම සම්බන්ධ නොවීය",
     "callMicrophoneOffMessage": "Pangea Chat හට ඔබේ මයික්‍රෆෝනය භාවිත කළ නොහැක. සැකසීම් තුළ එය ක්‍රියාත්මක කිරීමට තට්ටු කරන්න.",
     "goalsCompletedOfTotal": "{total} ඉලක්ක වලින් {earned} සම්පූර්ණ කරන ලදී",
@@ -2667,5 +2665,6 @@
     "activityCallSendChatRequest": "චැට් ඉල්ලීම යවන්න",
     "activityCallChatRequestSent": "චැට් ඉල්ලීම යවන ලදී",
     "activityCallAcceptChatRequest": "චැට් ඉල්ලීම භාරගන්න",
-    "cancelDescriptionPlanNotStarted": "ඔබගේ ගෙවූ සැලැස්ම තවම ආරම්භ වී නැත, එබැවින් ඔබට අය නොකෙරේ. ඔබගේ නොමිලේ අත්හදා බැලීම {date} දක්වා පවතී."
+    "cancelDescriptionPlanNotStarted": "ඔබගේ ගෙවූ සැලැස්ම තවම ආරම්භ වී නැත, එබැවින් ඔබට අය නොකෙරේ. ඔබගේ නොමිලේ අත්හදා බැලීම {date} දක්වා පවතී.",
+    "callMicrophoneAskMessage": "ඇමතුම් සඳහා Pangea Chat හට ඔබේ මයික්‍රෆෝනය අවශ්‍ය වේ. එයට ඉඩ දීමට තට්ටු කරන්න."
 }

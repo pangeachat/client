@@ -9727,8 +9727,6 @@
     "filteredNetworkMapBlocked": "See võrk blokeerib kaardi.",
     "callFullScreenTitle": "Luba kõnedele täisekraan",
     "callFullScreenMessage": "Kõne tuli sisse, kui Pangea Chat oli suletud, kuid teie telefon sai selle kohta näidata ainult väikest teavitust. Lubage täisekraankõned, et järgmine kõne heliseks kogu ekraanil, isegi kui teie telefon on lukus.",
-    "callMicrophoneTitle": "Kasuta kõnede jaoks mikrofoni",
-    "callMicrophoneMessage": "Pangea Chat vajab kõnede jaoks teie mikrofoni, sealhulgas kõnede jaoks, millele vastate lukustuskuvalt.",
     "callMicrophoneOffTitle": "Teie kõne ei ühendunud",
     "callMicrophoneOffMessage": "Pangea Chat ei saa teie mikrofoni kasutada. Puudutage, et see seadetes sisse lülitada.",
     "goalsCompletedOfTotal": "{earned} {total}-st eesmärgist täidetud",
@@ -10034,5 +10032,6 @@
     "activityCallSendChatRequest": "Saada vestluskutse",
     "activityCallChatRequestSent": "Vestluskutse saadetud",
     "activityCallAcceptChatRequest": "Nõustu vestluse kutsega",
-    "cancelDescriptionPlanNotStarted": "Teie tasuline pakett pole veel alanud, seega teilt tasu ei võeta. Teie tasuta prooviperiood jätkub kuni {date}."
+    "cancelDescriptionPlanNotStarted": "Teie tasuline pakett pole veel alanud, seega teilt tasu ei võeta. Teie tasuta prooviperiood jätkub kuni {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat vajab kõnede jaoks teie mikrofoni. Puudutage lubamiseks."
 }

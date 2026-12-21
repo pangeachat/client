@@ -56,7 +56,6 @@ enum AppSettings<T> {
     'pangea.activity_image_as_chat_background',
     false,
   ),
-  callMicrophoneAsked<bool>('pangea.call_microphone_asked', false),
   callNotificationsAsked<bool>('pangea.call_notifications_asked', false),
   shareKeysWith<String>('chat.fluffy.share_keys_with_2', 'all'),
   noEncryptionWarningShown<bool>(

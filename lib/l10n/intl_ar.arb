@@ -10033,8 +10033,6 @@
     "filteredNetworkMapBlocked": "هذه الشبكة تحظر الخريطة.",
     "callFullScreenTitle": "السماح للمكالمات بالرنين بملء الشاشة",
     "callFullScreenMessage": "وردت مكالمة بينما كان Pangea Chat مغلقًا، ولكن هاتفك لم يتمكن سوى من عرض إشعار صغير لها. اسمح بالمكالمات بملء الشاشة لكي ترن المكالمة التالية على شاشتك بالكامل، حتى عندما يكون هاتفك مقفلاً.",
-    "callMicrophoneTitle": "استخدم الميكروفون للمكالمات",
-    "callMicrophoneMessage": "يحتاج Pangea Chat إلى الميكروفون الخاص بك للمكالمات، بما في ذلك المكالمات التي تجيب عليها من شاشة القفل.",
     "callMicrophoneOffTitle": "لم يتم توصيل مكالمتك",
     "callMicrophoneOffMessage": "لا يمكن لـ Pangea Chat استخدام الميكروفون الخاص بك. انقر لتشغيله في الإعدادات.",
     "goalsCompletedOfTotal": "{earned} من أصل {total} هدف مكتمل",
@@ -10340,5 +10338,6 @@
     "activityCallSendChatRequest": "إرسال طلب محادثة",
     "activityCallChatRequestSent": "تم إرسال طلب المحادثة",
     "activityCallAcceptChatRequest": "قبول طلب الدردشة",
-    "cancelDescriptionPlanNotStarted": "خطتك المدفوعة لم تبدأ بعد، لذلك لن يتم تحصيل أي رسوم منك. ستستمر تجربتك المجانية حتى {date}."
+    "cancelDescriptionPlanNotStarted": "خطتك المدفوعة لم تبدأ بعد، لذلك لن يتم تحصيل أي رسوم منك. ستستمر تجربتك المجانية حتى {date}.",
+    "callMicrophoneAskMessage": "يحتاج Pangea Chat إلى الميكروفون الخاص بك للمكالمات. انقر للسماح بذلك."
 }

@@ -223,25 +223,28 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
     unawaited(_tellIfMicrophoneOff(call));
   }
 
-  /// A call that failed because the microphone is off: iOS will not let the
-  /// app ask again, so the learner is told where to turn it on. Nothing is sent
-  /// to the caller: their ring runs out and becomes a missed call.
+  /// A call that failed because the microphone is off: the learner is told
+  /// how to turn it on. Nothing is sent to the caller: their ring runs out and
+  /// becomes a missed call.
   Future<void> _tellIfMicrophoneOff(call_ui.CallSession call) async {
-    if (!mounted) return;
-    final l10n = L10n.of(context);
     final eventId = call.notificationEventId;
     if (eventId == null) return;
     try {
       if (await _callScreen.microphoneAllowed()) return;
-      await _callScreen.tellMicrophoneOff(
-        l10n,
-        account: call.room.client.clientName,
-        roomId: call.room.id,
-        eventId: eventId,
-      );
+      await _tellMicrophoneOff(call.room, eventId);
     } catch (e, s) {
       ErrorHandler.logError(e: e, s: s, data: {});
     }
+  }
+
+  Future<void> _tellMicrophoneOff(matrix.Room room, String eventId) async {
+    if (!mounted) return;
+    await _callScreen.tellMicrophoneOff(
+      L10n.of(context),
+      account: room.client.clientName,
+      roomId: room.id,
+      eventId: eventId,
+    );
   }
 
   /// What the learner chose on the call screen for a ring this prompt was
@@ -378,7 +381,7 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
       if (choice == true) _returnAudioSessionIfIdle();
       return;
     }
-    if (choice == true) _answerOnCallScreen(screenRing, ring);
+    if (choice == true) unawaited(_answerOnCallScreen(screenRing, ring));
     if (choice == false) _decline(ring);
   }
 
@@ -426,14 +429,27 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
       }
       return;
     }
-    _answerOnCallScreen(screenRing, ring);
+    unawaited(_answerOnCallScreen(screenRing, ring));
   }
 
-  void _answerOnCallScreen(
+  Future<void> _answerOnCallScreen(
     CallScreenRing screenRing,
     IncomingCallNotification ring,
-  ) {
+  ) async {
     _answeredOnCallScreen = screenRing.uuid;
+    if (await _cannotAskForMicrophone()) {
+      if (_answeredOnCallScreen != screenRing.uuid) return;
+      _answeredOnCallScreen = null;
+      _endCallScreen(screenRing.uuid, CallScreenEndReason.failed);
+      try {
+        await _tellMicrophoneOff(ring.event.room, ring.event.eventId);
+      } catch (e, s) {
+        ErrorHandler.logError(e: e, s: s, data: {});
+      }
+      return;
+    }
+    // Ended on the call screen while the microphone was read.
+    if (_answeredOnCallScreen != screenRing.uuid) return;
     // Before the call connects, so LiveKit never turns the session on itself.
     unawaited(
       _callScreen.takeAudioSession().catchError((Object e, StackTrace s) {
@@ -468,6 +484,26 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
     }
     // Pangea#
     _settleCallScreenAnswer(screenRing, ring);
+  }
+
+  /// Whether a call answered on the call screen could never have a
+  /// microphone. iOS asks for it at its first use, and cannot ask while the
+  /// app is out of sight, as on a locked phone: the call would sit waiting on
+  /// a question nobody can see. So it ends at once, and the notification
+  /// gets the microphone asked for once the app is open. With the app in
+  /// front, iOS asks as the call connects.
+  Future<bool> _cannotAskForMicrophone() async {
+    if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      return false;
+    }
+    try {
+      return await _callScreen.microphoneNeverAsked();
+    } catch (e, s) {
+      // silent-ok: unreadable, the answer goes ahead as it did before the
+      // check, and the call's own failure says if the microphone is off.
+      ErrorHandler.logError(e: e, s: s, data: {});
+      return false;
+    }
   }
 
   void _settleCallScreenAnswer(
