@@ -231,6 +231,13 @@ class CourseProgressEvent {
     );
   }
 
+  /// Whether this record shows a Mission complete that [stored] does not.
+  bool completesMoreThan(CourseProgressEvent? stored) => canDos.entries.any(
+    (entry) =>
+        entry.value.completed &&
+        !(stored?.canDos[entry.key]?.completed ?? false),
+  );
+
   /// The Missions whose date is to be replayed from history
   /// ([CanDoProgress.awaitsReplay]).
   List<String> get awaitingReplay => [
