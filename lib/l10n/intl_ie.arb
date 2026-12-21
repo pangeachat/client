@@ -10663,5 +10663,5 @@
     "activityCallSendChatRequest": "Seol iarratas comhrá",
     "activityCallChatRequestSent": "Iarratas comhrá seolta",
     "activityCallAcceptChatRequest": "Glac le hiarraidh comhrá",
-    "cancelDescriptionPlanNotStarted": "Your paid plan hasn’t started yet, so you won’t be charged. Your free trial continues until {date}."
+    "cancelDescriptionPlanNotStarted": "Tua payat plan ne ha ancor startat, dunc tu ne va esser chargeat. Tua líber prova continua til {date}."
 }

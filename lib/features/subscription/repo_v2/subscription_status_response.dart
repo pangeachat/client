@@ -117,11 +117,27 @@ class SubscriptionStatusResponse extends BaseResponse {
     final trialEndsAt = activeTrial?.endsAt;
     final planEndsAt = entitlement.endsAt;
     if (trialEndsAt == null || planEndsAt == null) return false;
-    return !planEndsAt.isAfter(trialEndsAt.add(_trialEndTolerance));
+    return planEndsAt.difference(trialEndsAt).abs() <= _trialEndTolerance;
   }
 
   /// Stripe keeps the trial's end in whole seconds.
   static const _trialEndTolerance = Duration(minutes: 1);
+
+  /// The cancel confirmation's text for [cancelableEntitlement].
+  String cancelDescription(L10n l10n) {
+    final entitlement = cancelableEntitlement;
+    final endsAt = entitlement?.endsAt;
+    if (entitlement == null || endsAt == null) {
+      return l10n.cancelDescriptionWithoutRenewalDate;
+    }
+    final trialEndsAt = activeTrial?.endsAt;
+    if (trialEndsAt != null && hasNotStarted(entitlement)) {
+      return l10n.cancelDescriptionPlanNotStarted(
+        DateFormatter.format(trialEndsAt),
+      );
+    }
+    return l10n.cancelDescriptionWithRenewalDate(DateFormatter.format(endsAt));
+  }
 
   SubscriptionEntitlement? get _winningEntitlement {
     final winning = this.winning;

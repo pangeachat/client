@@ -16,7 +16,6 @@ import 'package:fluffychat/features/subscription/repo_v2/subscription_status_rep
 import 'package:fluffychat/features/subscription/repo_v2/subscription_status_request.dart';
 import 'package:fluffychat/features/subscription/repo_v2/subscription_status_response.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/utils/date_formatter.dart';
 import 'package:fluffychat/routes/settings/settings_subscription/billing_portal_provider.dart';
 import 'package:fluffychat/routes/settings/settings_subscription/invoice_history_provider.dart';
 import 'package:fluffychat/routes/settings/settings_subscription/products_provider.dart';
@@ -149,24 +148,12 @@ class SubscriptionHistoryState extends State<SubscriptionHistory> {
     final resp = await showOkCancelAlertDialog(
       context: context,
       title: L10n.of(context).areYouSure,
-      message: _cancelDescription(L10n.of(context)),
+      message:
+          _subscriptionStatus?.cancelDescription(L10n.of(context)) ??
+          L10n.of(context).cancelDescriptionWithoutRenewalDate,
       isDestructive: true,
     );
     return resp == OkCancelResult.ok;
-  }
-
-  String _cancelDescription(L10n l10n) {
-    final entitlement = _cancelableEntitlement;
-    final renewalDate = entitlement?.endsAt;
-    if (renewalDate == null) return l10n.cancelDescriptionWithoutRenewalDate;
-    if (_subscriptionStatus?.hasNotStarted(entitlement!) == true) {
-      return l10n.cancelDescriptionPlanNotStarted(
-        DateFormatter.format(renewalDate),
-      );
-    }
-    return l10n.cancelDescriptionWithRenewalDate(
-      DateFormatter.format(renewalDate),
-    );
   }
 
   Future<void> _cancelSubscription() async {
