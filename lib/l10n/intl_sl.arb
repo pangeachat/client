@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-21 12:13:11.567258",
+    "@@last_modified": "2026-12-21 14:04:12.543607",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10131,7 +10131,6 @@
     "welcome": "Dobrodošli",
     "courseRequest": "Zahteva za tečaj",
     "onboarding": "Uvod",
-    "selectImageFromDevice": "Izberite sliko iz naprave",
     "dinoAvatarLabel": "Dinozaver s sončnimi očali",
     "bearAvatarLabel": "Prijazen medved",
     "squidAvatarLabel": "Hobotnica z slušalkami",
@@ -10166,10 +10165,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10361,7 +10356,7 @@
     "audioOnMessageClickToolName": "Ob kliku na sporočilo",
     "audioOnMessageClickDescription": "Prebere sporočilo na glas v vašem ciljnem jeziku, ko kliknete nanj.",
     "audioSettingDisabledTitle": "Zvok {toolName} je onemogočen",
-    "audioSettingDisabledBody": "Zvok {toolName} lahko omogočite v nastavitvah učenja",
+    "audioSettingDisabledBody": "Zvok za {toolName} lahko omogočite v nastavitvah zvoka.",
     "audioSettingDisabledEnable": "Omogoči",
     "rejoinedTheActivity": "🔄 {username} se je znova pridružil tej dejavnosti",
     "shareAnalytics": "Deli analitiko",
@@ -10976,6 +10971,21 @@
     "activityCallAcceptChatRequest": "Sprejmi zahtevo za klepet",
     "cancelDescriptionPlanNotStarted": "Vaš plačljivi paket se še ni začel, zato vam ne bomo zaračunali. Vaša brezplačna preizkusna doba se nadaljuje do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat potrebuje vaš mikrofon za klice. Tapnite za dovoljenje.",
+    "modeTipVoiceMessage": "Poskusite poslati glasovno sporočilo: izgovorjene besede prinesejo dodatne XP.",
+    "modeTipWordEmoji": "Tapnite besedo in ji dodajte emoji, da si prislužite dodatne XP.",
+    "voiceAuto": "Samodejno",
+    "voiceAutoDescription": "Najboljši glas, ki ga lahko najdemo za vas",
+    "deviceVoicesHeader": "V tej napravi",
+    "deviceVoicesNote": "Za besede in branje na glas. Gumb Poslušaj ohrani glas Pangea.",
+    "serverVoicesHeader": "Glasovi Pangea",
+    "voiceSample": "Živjo! Tako zvenim.",
+    "playVoiceSample": "Predvajaj vzorec",
+    "noDeviceVoices": "Ta naprava nima glasov {language}.",
+    "addYourPhoto": "Dodaj svojo fotografijo",
+    "safeProfilePhotoTip": "Izberi fotografijo, ki jo lahko vidijo sošolci. Ni nujno, da je to tvoj obraz.",
+    "aboutMeSuggestion": "O čem se rad/-a pogovarjaš? Hobiji, hrana, glasba, potovalni načrti …",
+    "completeProfileNudge": "Dodaj fotografijo in biografijo, da te bodo partnerji lahko spoznali.",
+    "orPickAnAvatar": "ali izberi avatar",
     "owner": "Lastnik",
     "makeOwnerDescription": "Ko tega uporabnika določite za lastnika, lahko odstrani skrbnike in določi druge lastnike, vi pa tega morda ne boste mogli razveljaviti.",
     "removeOwnerDescription": "Znižanje ravni dovoljenj tega uporabnika bo odstranilo lastniške privilegije, tako da ne bo mogel več odstranjevati skrbnikov ali ustvarjati drugih lastnikov."

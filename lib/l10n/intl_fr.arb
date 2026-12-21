@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-21 12:13:03.331852",
+    "@@last_modified": "2026-12-21 14:04:02.957830",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -9544,7 +9544,6 @@
     "welcome": "Bienvenue",
     "courseRequest": "Demande de cours",
     "onboarding": "Intégration",
-    "selectImageFromDevice": "Sélectionner une image depuis l'appareil",
     "dinoAvatarLabel": "Un dinosaure avec des lunettes de soleil",
     "bearAvatarLabel": "Un ours amical",
     "squidAvatarLabel": "Un calmar portant des écouteurs",
@@ -9579,10 +9578,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9774,7 +9769,7 @@
     "audioOnMessageClickToolName": "Lors du clic sur un message",
     "audioOnMessageClickDescription": "Lit un message à voix haute dans votre langue cible lorsque vous cliquez dessus.",
     "audioSettingDisabledTitle": "Audio {toolName} désactivé",
-    "audioSettingDisabledBody": "Vous pouvez activer l'audio {toolName} dans vos paramètres d'apprentissage",
+    "audioSettingDisabledBody": "Vous pouvez activer l'audio de {toolName} dans vos paramètres audio",
     "audioSettingDisabledEnable": "Activer",
     "rejoinedTheActivity": "🔄 {username} a rejoint cette activité",
     "shareAnalytics": "Partager les analyses",
@@ -10389,6 +10384,21 @@
     "activityCallAcceptChatRequest": "Accepter la demande de chat",
     "cancelDescriptionPlanNotStarted": "Votre forfait payant n'a pas encore commencé, vous ne serez donc pas facturé. Votre essai gratuit se poursuit jusqu'au {date}.",
     "callMicrophoneAskMessage": "Pangea Chat a besoin de votre microphone pour les appels. Appuyez pour l'autoriser.",
+    "modeTipVoiceMessage": "Essayez d'envoyer un message vocal : les mots prononcés rapportent des XP supplémentaires.",
+    "modeTipWordEmoji": "Appuyez sur un mot et ajoutez-lui un emoji pour gagner des XP supplémentaires.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "La meilleure voix que nous puissions trouver pour vous",
+    "deviceVoicesHeader": "Sur cet appareil",
+    "deviceVoicesNote": "Pour les mots et la lecture à voix haute. Le bouton Écouter conserve une voix Pangea.",
+    "serverVoicesHeader": "Voix Pangea",
+    "voiceSample": "Bonjour ! Voici ma voix.",
+    "playVoiceSample": "Écouter un échantillon",
+    "noDeviceVoices": "Cet appareil n'a pas de voix {language}.",
+    "addYourPhoto": "Ajoute ta photo",
+    "safeProfilePhotoTip": "Choisis une photo que tes camarades de classe peuvent voir. Ce n'est pas forcément ton visage.",
+    "aboutMeSuggestion": "De quoi aimes-tu parler ? Tes hobbies, la nourriture, la musique, tes projets de voyage…",
+    "completeProfileNudge": "Ajoute une photo et une bio pour que tes partenaires puissent te connaître.",
+    "orPickAnAvatar": "ou choisis un avatar",
     "owner": "Propriétaire",
     "makeOwnerDescription": "Une fois que vous avez fait de cet utilisateur un propriétaire, il peut supprimer des administrateurs et nommer d'autres propriétaires, et vous pourriez ne pas être en mesure d'annuler cette action.",
     "removeOwnerDescription": "La réduction du niveau d'autorisation de cet utilisateur supprimera les privilèges de propriétaire, de sorte qu'il ne pourra plus supprimer les administrateurs ni nommer d'autres propriétaires."

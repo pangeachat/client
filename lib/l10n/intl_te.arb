@@ -1287,7 +1287,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-21 12:13:10.205194",
+    "@@last_modified": "2026-12-21 14:04:14.931118",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10136,7 +10136,6 @@
     "welcome": "స్వాగతం",
     "courseRequest": "కోర్సు అభ్యర్థన",
     "onboarding": "ఆన్‌బోర్డింగ్",
-    "selectImageFromDevice": "పరికరంలో నుండి చిత్రం ఎంచుకోండి",
     "dinoAvatarLabel": "చశ్మా ధరించిన డైనోసార్",
     "bearAvatarLabel": "ఒక స్నేహపూర్వక తాబేలు",
     "squidAvatarLabel": "హెడ్‌ఫోన్లు ధరించిన ఒక స్క్విడ్",
@@ -10171,10 +10170,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10366,7 +10361,7 @@
     "audioOnMessageClickToolName": "సందేశంపై క్లిక్ చేసినప్పుడు",
     "audioOnMessageClickDescription": "మీరు సందేశంపై క్లిక్ చేసినప్పుడు మీ లక్ష్య భాషలో బిగ్గరగా చదవండి.",
     "audioSettingDisabledTitle": "{toolName} ఆడియో నిలిపివేయబడింది",
-    "audioSettingDisabledBody": "మీరు మీ అభ్యాస సెట్టింగ్‌లలో {toolName} ఆడియోను ప్రారంభించవచ్చు",
+    "audioSettingDisabledBody": "మీరు మీ ఆడియో సెట్టింగ్‌లలో {toolName} ఆడియోను ప్రారంభించవచ్చు",
     "audioSettingDisabledEnable": "ప్రారంభించు",
     "rejoinedTheActivity": "🔄 {username} ఈ కార్యాచరణలో తిరిగి చేరారు",
     "shareAnalytics": "విశ్లేషణలను భాగస్వామ్యం చేయండి",
@@ -10981,6 +10976,21 @@
     "activityCallAcceptChatRequest": "చాట్ అభ్యర్థనను ఆమోదించండి",
     "cancelDescriptionPlanNotStarted": "మీరు చెల్లించిన ప్లాన్ ఇంకా ప్రారంభం కాలేదు, కాబట్టి మీకు ఛార్జ్ చేయబడదు. మీ ఉచిత ట్రయల్ {date} వరకు కొనసాగుతుంది.",
     "callMicrophoneAskMessage": "కాల్స్ కోసం పాంగియా చాట్‌కు మీ మైక్రోఫోన్ అవసరం. అనుమతించడానికి నొక్కండి.",
+    "modeTipVoiceMessage": "వాయిస్ మెసేజ్ పంపి చూడండి: మాట్లాడిన పదాలకు అదనపు XP లభిస్తుంది.",
+    "modeTipWordEmoji": "పదంపై నొక్కి, దానికి ఎమోజీని ఇవ్వండి, అదనపు XP సంపాదించండి.",
+    "voiceAuto": "ఆటో",
+    "voiceAutoDescription": "మేము మీ కోసం కనుగొనగలిగే ఉత్తమ వాయిస్",
+    "deviceVoicesHeader": "ఈ పరికరంలో",
+    "deviceVoicesNote": "పదాలు మరియు బిగ్గరగా చదవడానికి. వినండి బటన్ పాంగియా వాయిస్‌ను ఉంచుతుంది.",
+    "serverVoicesHeader": "పాంగియా వాయిస్‌లు",
+    "voiceSample": "నమస్కారం! నేను ఇలా వినిపిస్తాను.",
+    "playVoiceSample": "నమూనాను ప్లే చేయండి",
+    "noDeviceVoices": "ఈ పరికరంలో {language} వాయిస్‌లు లేవు.",
+    "addYourPhoto": "మీ ఫోటోను జోడించండి",
+    "safeProfilePhotoTip": "మీ క్లాస్‌మేట్స్ చూడటానికి మీరు సంతోషించే ఫోటోను ఎంచుకోండి. అది మీ ముఖం కానవసరం లేదు.",
+    "aboutMeSuggestion": "మీరు దేని గురించి మాట్లాడటానికి ఇష్టపడతారు? అభిరుచులు, ఆహారం, సంగీతం, ప్రయాణ ప్రణాళికలు...",
+    "completeProfileNudge": "భాగస్వాములు మిమ్మల్ని తెలుసుకోవడానికి ఫోటో మరియు బయోను జోడించండి.",
+    "orPickAnAvatar": "లేదా అవతార్‌ను ఎంచుకోండి",
     "owner": "యజమాని",
     "makeOwnerDescription": "మీరు ఈ వినియోగదారుని యజమానిగా చేసిన తర్వాత, వారు నిర్వాహకులను తీసివేయగలరు మరియు ఇతర యజమానులను చేయగలరు, మరియు మీరు దీన్ని రద్దు చేయలేకపోవచ్చు.",
     "removeOwnerDescription": "ఈ వినియోగదారుని అనుమతి స్థాయిని తగ్గించడం వలన యజమాని అధికారాలు తొలగించబడతాయి, కాబట్టి వారు ఇకపై నిర్వాహకులను తొలగించలేరు లేదా ఇతర యజమానులను చేయలేరు."

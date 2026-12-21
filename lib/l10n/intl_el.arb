@@ -3359,7 +3359,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-21 12:13:02.781337",
+    "@@last_modified": "2026-12-21 14:04:01.993802",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10061,7 +10061,6 @@
     "welcome": "Καλώς ήρθατε",
     "courseRequest": "Αίτημα μαθήματος",
     "onboarding": "Εκπαίδευση",
-    "selectImageFromDevice": "Επιλέξτε εικόνα από τη συσκευή",
     "dinoAvatarLabel": "Ένας δεινόσαυρος με γυαλιά ηλίου",
     "bearAvatarLabel": "Ένας φιλικός αρκούδος",
     "squidAvatarLabel": "Ένα καλαμάρι με ακουστικά",
@@ -10096,10 +10095,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10291,7 +10286,7 @@
     "audioOnMessageClickToolName": "Στο κλικ μηνύματος",
     "audioOnMessageClickDescription": "Ανάγνωση ενός μηνύματος δυνατά στη γλώσσα-στόχο σας όταν κάνετε κλικ σε αυτό.",
     "audioSettingDisabledTitle": "Ο ήχος {toolName} είναι απενεργοποιημένος",
-    "audioSettingDisabledBody": "Μπορείτε να ενεργοποιήσετε τον ήχο {toolName} στις ρυθμίσεις εκμάθησής σας",
+    "audioSettingDisabledBody": "Μπορείτε να ενεργοποιήσετε τον ήχο {toolName} στις ρυθμίσεις ήχου σας",
     "audioSettingDisabledEnable": "Ενεργοποίηση",
     "rejoinedTheActivity": "🔄 Ο/Η {username} επανήλθε σε αυτήν τη δραστηριότητα",
     "shareAnalytics": "Κοινή χρήση αναλυτικών στοιχείων",
@@ -10906,6 +10901,21 @@
     "activityCallAcceptChatRequest": "Αποδοχή αιτήματος συνομιλίας",
     "cancelDescriptionPlanNotStarted": "Το πρόγραμμά σας επί πληρωμή δεν έχει ξεκινήσει ακόμα, οπότε δεν θα χρεωθείτε. Η δωρεάν δοκιμή σας συνεχίζεται μέχρι τις {date}.",
     "callMicrophoneAskMessage": "Το Pangea Chat χρειάζεται το μικρόφωνό σας για κλήσεις. Πατήστε για να το επιτρέψετε.",
+    "modeTipVoiceMessage": "Δοκιμάστε να στείλετε ένα φωνητικό μήνυμα: οι προφορικές λέξεις κερδίζουν επιπλέον XP.",
+    "modeTipWordEmoji": "Πατήστε μια λέξη και δώστε της ένα emoji για να κερδίσετε επιπλέον XP.",
+    "voiceAuto": "Αυτόματα",
+    "voiceAutoDescription": "Η καλύτερη φωνή που μπορούμε να βρούμε για εσάς",
+    "deviceVoicesHeader": "Σε αυτήν τη συσκευή",
+    "deviceVoicesNote": "Για λέξεις και ανάγνωση δυνατά. Το κουμπί «Ακρόαση» διατηρεί μια φωνή Pangea.",
+    "serverVoicesHeader": "Φωνές Pangea",
+    "voiceSample": "Γεια σας! Έτσι ακούγομαι.",
+    "playVoiceSample": "Αναπαραγωγή δείγματος",
+    "noDeviceVoices": "Αυτή η συσκευή δεν έχει φωνές {language}.",
+    "addYourPhoto": "Πρόσθεσε τη φωτογραφία σου",
+    "safeProfilePhotoTip": "Διάλεξε μια φωτογραφία που θα ήθελες να βλέπουν οι συμμαθητές σου. Δεν χρειάζεται να είναι το πρόσωπό σου.",
+    "aboutMeSuggestion": "Για ποια θέματα σού αρέσει να μιλάς; Χόμπι, φαγητό, μουσική, ταξιδιωτικά σχέδια…",
+    "completeProfileNudge": "Πρόσθεσε μια φωτογραφία και ένα βιογραφικό για να σε γνωρίσουν οι συνεργάτες.",
+    "orPickAnAvatar": "ή διάλεξε ένα avatar",
     "owner": "Κάτοχος",
     "makeOwnerDescription": "Μόλις ορίσετε αυτόν τον χρήστη ως κάτοχο, θα μπορεί να αφαιρεί διαχειριστές και να ορίζει άλλους κατόχους, και ενδέχεται να μην μπορείτε να το αναιρέσετε αυτό.",
     "removeOwnerDescription": "Η υποβάθμιση του επιπέδου δικαιωμάτων αυτού του χρήστη θα αφαιρέσει τα προνόμια ιδιοκτήτη, οπότε δεν θα μπορεί πλέον να αφαιρεί διαχειριστές ή να ορίζει άλλους ιδιοκτήτες."

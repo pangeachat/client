@@ -1900,7 +1900,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-21 12:13:05.793638",
+    "@@last_modified": "2026-12-21 14:04:06.356997",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10086,7 +10086,6 @@
     "welcome": "კეთილი იყოს თქვენი მობრძანება",
     "courseRequest": "კურსის მოთხოვნა",
     "onboarding": "ონბორდინგი",
-    "selectImageFromDevice": "სურათის არჩევა მოწყობილობიდან",
     "dinoAvatarLabel": "დინოზავრი სათვალეებით",
     "bearAvatarLabel": "მეგობრული დათვი",
     "squidAvatarLabel": "კალმახი ყურსასმენებით",
@@ -10121,10 +10120,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10316,7 +10311,7 @@
     "audioOnMessageClickToolName": "შეტყობინებაზე დაწკაპუნებით",
     "audioOnMessageClickDescription": "წაიკითხეთ შეტყობინება ხმამაღლა თქვენს სამიზნე ენაზე, როდესაც დააწკაპუნებთ მასზე.",
     "audioSettingDisabledTitle": "{toolName} აუდიო გამორთულია",
-    "audioSettingDisabledBody": "შეგიძლიათ ჩართოთ {toolName} აუდიო თქვენს სასწავლო პარამეტრებში",
+    "audioSettingDisabledBody": "თქვენ შეგიძლიათ ჩართოთ {toolName} აუდიო თქვენს აუდიო პარამეტრებში",
     "audioSettingDisabledEnable": "ჩართვა",
     "rejoinedTheActivity": "🔄 {username} კვლავ შეუერთდა ამ აქტივობას",
     "shareAnalytics": "გააზიარეთ ანალიტიკა",
@@ -10931,6 +10926,21 @@
     "activityCallAcceptChatRequest": "ჩეთის მოთხოვნის მიღება",
     "cancelDescriptionPlanNotStarted": "თქვენი ფასიანი გეგმა ჯერ არ დაწყებულა, ამიტომ თანხა არ ჩამოგეჭრებათ. თქვენი უფასო საცდელი პერიოდი გრძელდება {date}-მდე.",
     "callMicrophoneAskMessage": "Pangea Chat-ს ზარებისთვის მიკროფონი სჭირდება. ნებადართვაზე დასაჭერად.",
+    "modeTipVoiceMessage": "სცადეთ ხმოვანი შეტყობინების გაგზავნა: ნათქვამი სიტყვები დამატებით XP-ს მოგიტანთ.",
+    "modeTipWordEmoji": "შეეხეთ სიტყვას და მიანიჭეთ მას ემოჯი დამატებითი XP-ის მოსაპოვებლად.",
+    "voiceAuto": "ავტომატური",
+    "voiceAutoDescription": "საუკეთესო ხმა, რისი პოვნაც შეგვიძლია თქვენთვის",
+    "deviceVoicesHeader": "ამ მოწყობილობაზე",
+    "deviceVoicesNote": "სიტყვებისა და ხმამაღლა წაკითხვისთვის. მოსმენის ღილაკი ინარჩუნებს Pangea-ს ხმას.",
+    "serverVoicesHeader": "Pangea-ს ხმები",
+    "voiceSample": "გამარჯობა! ასე ჟღერს ჩემი ხმა.",
+    "playVoiceSample": "ნიმუშის დაკვრა",
+    "noDeviceVoices": "ამ მოწყობილობას არ აქვს {language} ხმები.",
+    "addYourPhoto": "დაამატეთ თქვენი ფოტო",
+    "safeProfilePhotoTip": "აირჩიეთ ფოტო, რომლის ნახვაც თქვენს თანაკლასელებს გაუხარდებათ. არ არის აუცილებელი, რომ ეს თქვენი სახე იყოს.",
+    "aboutMeSuggestion": "რაზე გიყვართ საუბარი? ჰობი, საჭმელი, მუსიკა, მოგზაურობის გეგმები…",
+    "completeProfileNudge": "დაამატეთ ფოტო და ბიო, რათა პარტნიორებმა უკეთ გაგიცნონ.",
+    "orPickAnAvatar": "ან აირჩიეთ ავატარი",
     "owner": "მფლობელი",
     "makeOwnerDescription": "მას შემდეგ, რაც ამ მომხმარებელს მფლობელად დანიშნავთ, მას შეეძლება ადმინისტრატორების წაშლა და სხვა მფლობელების დანიშვნა, და შესაძლოა ამის გაუქმება ვეღარ შეძლოთ.",
     "removeOwnerDescription": "ამ მომხმარებლის ნებართვის დონის დაწევა გააუქმებს მფლობელის პრივილეგიებს, ასე რომ მათ ვეღარ შეეძლებათ ადმინისტრატორების წაშლა ან სხვა მფლობელების შექმნა."

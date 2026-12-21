@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/instructions/instruction_settings.dart';
@@ -280,6 +281,13 @@ class UserToolSettings {
   final bool? enableAutocorrectChoice;
   final bool showDeveloperOptions;
 
+  /// The server voice the learner picked per target language, by its short
+  /// name (`es-MX-Neural2-A`), on the Audio page (#10025). A language missing
+  /// here plays in Auto. Kept in the profile so it follows the learner to
+  /// every device, unlike a device voice, which only that device has
+  /// ([AppSettings.deviceVoicePicks]).
+  final Map<String, String> serverVoices;
+
   const UserToolSettings({
     this.autoIGC = true,
     this.audioWords = true,
@@ -290,6 +298,7 @@ class UserToolSettings {
     this.showDeveloperOptions = false,
     this.listenFirst = false,
     this.hearItFirst = false,
+    this.serverVoices = const {},
   }) : enableAutocorrectChoice = enableAutocorrect;
 
   /// Device autocorrect defaults on only where the composer can tell the
@@ -329,6 +338,9 @@ class UserToolSettings {
     showDeveloperOptions: json["showDeveloperOptions"] ?? false,
     listenFirst: json["listenFirst"] ?? false,
     hearItFirst: json["hearItFirst"] ?? false,
+    serverVoices: json["serverVoices"] is Map
+        ? Map<String, String>.from(json["serverVoices"] as Map)
+        : const {},
   );
 
   Map<String, dynamic> toJson() {
@@ -344,6 +356,7 @@ class UserToolSettings {
     data["showDeveloperOptions"] = showDeveloperOptions;
     data["listenFirst"] = listenFirst;
     data["hearItFirst"] = hearItFirst;
+    if (serverVoices.isNotEmpty) data["serverVoices"] = serverVoices;
     return data;
   }
 
@@ -377,6 +390,7 @@ class UserToolSettings {
     bool? showDeveloperOptions,
     bool? listenFirst,
     bool? hearItFirst,
+    Map<String, String>? serverVoices,
   }) {
     return UserToolSettings(
       autoIGC: autoIGC ?? this.autoIGC,
@@ -390,6 +404,7 @@ class UserToolSettings {
       showDeveloperOptions: showDeveloperOptions ?? this.showDeveloperOptions,
       listenFirst: listenFirst ?? this.listenFirst,
       hearItFirst: hearItFirst ?? this.hearItFirst,
+      serverVoices: serverVoices ?? this.serverVoices,
     );
   }
 
@@ -406,7 +421,11 @@ class UserToolSettings {
         other.enableAutocorrectChoice == enableAutocorrectChoice &&
         other.showDeveloperOptions == showDeveloperOptions &&
         other.listenFirst == listenFirst &&
-        other.hearItFirst == hearItFirst;
+        other.hearItFirst == hearItFirst &&
+        const MapEquality<String, String>().equals(
+          other.serverVoices,
+          serverVoices,
+        );
   }
 
   @override
@@ -420,6 +439,7 @@ class UserToolSettings {
     showDeveloperOptions.hashCode,
     listenFirst.hashCode,
     hearItFirst.hashCode,
+    const MapEquality<String, String>().hash(serverVoices),
   ]);
 }
 

@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-21 12:13:02.904912",
+    "@@last_modified": "2026-12-21 14:04:02.626856",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -7469,7 +7469,6 @@
     "welcome": "Bienvenido",
     "courseRequest": "Solicitud de curso",
     "onboarding": "Integración",
-    "selectImageFromDevice": "Seleccionar imagen del dispositivo",
     "dinoAvatarLabel": "Un dinosaurio con gafas de sol",
     "bearAvatarLabel": "Un oso amigable",
     "squidAvatarLabel": "Un calamar con auriculares",
@@ -7504,10 +7503,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -7699,7 +7694,7 @@
     "audioOnMessageClickToolName": "Al hacer clic en un mensaje",
     "audioOnMessageClickDescription": "Lee un mensaje en voz alta en tu idioma de destino cuando hagas clic en él.",
     "audioSettingDisabledTitle": "Audio de {toolName} deshabilitado",
-    "audioSettingDisabledBody": "Puedes habilitar el audio de {toolName} en tu configuración de aprendizaje",
+    "audioSettingDisabledBody": "Puedes activar el audio de {toolName} en tu configuración de audio",
     "audioSettingDisabledEnable": "Habilitar",
     "rejoinedTheActivity": "🔄 {username} se reincorporó a esta actividad",
     "shareAnalytics": "Compartir análisis",
@@ -8310,6 +8305,21 @@
     "activityCallAcceptChatRequest": "Aceptar solicitud de chat",
     "cancelDescriptionPlanNotStarted": "Tu plan de pago aún no ha comenzado, por lo que no se te cobrará. Tu prueba gratuita continúa hasta el {date}.",
     "callMicrophoneAskMessage": "Pangea Chat necesita tu micrófono para las llamadas. Toca para permitirlo.",
+    "modeTipVoiceMessage": "Intenta enviar un mensaje de voz: las palabras habladas ganan XP extra.",
+    "modeTipWordEmoji": "Toca una palabra y ponle un emoji para ganar XP extra.",
+    "voiceAuto": "Automático",
+    "voiceAutoDescription": "La mejor voz que podemos encontrar para ti",
+    "deviceVoicesHeader": "En este dispositivo",
+    "deviceVoicesNote": "Para palabras y lectura en voz alta. El botón Escuchar mantiene una voz de Pangea.",
+    "serverVoicesHeader": "Voces de Pangea",
+    "voiceSample": "¡Hola! Así es como sueno.",
+    "playVoiceSample": "Reproducir muestra",
+    "noDeviceVoices": "Este dispositivo no tiene voces en {language}.",
+    "addYourPhoto": "Añade tu foto",
+    "safeProfilePhotoTip": "Elige una foto que tus compañeros de clase puedan ver. No tiene por qué ser tu cara.",
+    "aboutMeSuggestion": "¿De qué te gusta hablar? Pasatiempos, comida, música, planes de viaje…",
+    "completeProfileNudge": "Añade una foto y una biografía para que tus compañeros puedan conocerte.",
+    "orPickAnAvatar": "o elige un avatar",
     "owner": "Propietario",
     "makeOwnerDescription": "Una vez que hagas a este usuario propietario, podrá eliminar administradores y nombrar a otros propietarios, y es posible que no puedas deshacer esto.",
     "removeOwnerDescription": "Al bajar el nivel de permisos de este usuario, se eliminarán los privilegios de propietario, por lo que ya no podrá eliminar administradores ni nombrar a otros propietarios."

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:03.995595",
+    "@@last_modified": "2026-12-21 14:04:03.981204",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10100,7 +10100,6 @@
     "welcome": "ברוך הבא",
     "courseRequest": "בקשת קורס",
     "onboarding": "הדרכה",
-    "selectImageFromDevice": "בחר תמונה מהמכשיר",
     "dinoAvatarLabel": "דינוזואר עם משקפי שמש",
     "bearAvatarLabel": "דוב ידידותי",
     "squidAvatarLabel": "דיונון עם אוזניות",
@@ -10135,10 +10134,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10330,7 +10325,7 @@
     "audioOnMessageClickToolName": "בלחיצה על הודעה",
     "audioOnMessageClickDescription": "הקרא הודעה בשפת היעד שלך בלחיצה עליה.",
     "audioSettingDisabledTitle": "שמע של {toolName} מושבת",
-    "audioSettingDisabledBody": "ניתן להפעיל את השמע של {toolName} בהגדרות הלמידה שלך",
+    "audioSettingDisabledBody": "באפשרותך להפעיל את שמע {toolName} בהגדרות השמע שלך",
     "audioSettingDisabledEnable": "הפעל",
     "rejoinedTheActivity": "🔄 {username} הצטרף/ה מחדש לפעילות זו",
     "shareAnalytics": "שיתוף נתונים סטטיסטיים",
@@ -10945,6 +10940,21 @@
     "activityCallAcceptChatRequest": "אשר בקשת צ'אט",
     "cancelDescriptionPlanNotStarted": "התוכנית בתשלום שלך עדיין לא התחילה, כך שלא תחויב. תקופת הניסיון החינמית שלך נמשכת עד {date}.",
     "callMicrophoneAskMessage": "Pangea Chat זקוק למיקרופון שלך לשיחות. הקש כדי לאפשר זאת.",
+    "modeTipVoiceMessage": "נסה לשלוח הודעה קולית: מילים מדוברות מזכות ב-XP נוסף.",
+    "modeTipWordEmoji": "הקש על מילה ותן לה אימוג'י כדי לזכות ב-XP נוסף.",
+    "voiceAuto": "אוטומטי",
+    "voiceAutoDescription": "הקול הטוב ביותר שנוכל למצוא עבורך",
+    "deviceVoicesHeader": "במכשיר זה",
+    "deviceVoicesNote": "למילים ולקריאה בקול רם. כפתור ההאזנה ישמור על קול של Pangea.",
+    "serverVoicesHeader": "קולות Pangea",
+    "voiceSample": "שלום! כך אני נשמע.",
+    "playVoiceSample": "השמע דוגמה",
+    "noDeviceVoices": "למכשיר זה אין קולות {language}.",
+    "addYourPhoto": "הוסף את התמונה שלך",
+    "safeProfilePhotoTip": "בחר תמונה שאתה שלם איתה שחברים לכיתה יראו. זה לא חייב להיות הפנים שלך.",
+    "aboutMeSuggestion": "על מה אתה אוהב לדבר? תחביבים, אוכל, מוזיקה, תוכניות טיול…",
+    "completeProfileNudge": "הוסף תמונה וביוגרפיה כדי ששותפים יוכלו להכיר אותך.",
+    "orPickAnAvatar": "או בחר אווטאר",
     "owner": "בעלים",
     "makeOwnerDescription": "לאחר שתהפוך משתמש זה לבעלים, הוא יוכל להסיר מנהלי מערכת ולמנות בעלים אחרים, וייתכן שלא תוכל לבטל זאת.",
     "removeOwnerDescription": "הורדת רמת ההרשאה של משתמש זה תסיר את הרשאות הבעלים, כך שהוא לא יוכל עוד להסיר מנהלי מערכת או להפוך אחרים לבעלים."

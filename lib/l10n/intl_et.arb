@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-21 12:13:03.160712",
+    "@@last_modified": "2026-12-21 14:04:02.497630",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -9189,7 +9189,6 @@
     "welcome": "Tere tulemast",
     "courseRequest": "Kursuse taotlus",
     "onboarding": "Sissejuhatus",
-    "selectImageFromDevice": "Vali seadmest pilt",
     "dinoAvatarLabel": "Dinosaurusega, kellel on prillid",
     "bearAvatarLabel": "Sõbralik karu",
     "squidAvatarLabel": "Kalamari, kes kannab kõrvaklappe",
@@ -9224,10 +9223,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9419,7 +9414,7 @@
     "audioOnMessageClickToolName": "Sõnumi klõpsamisel",
     "audioOnMessageClickDescription": "Loe sõnum sihtkeeles ette, kui sellele klõpsate.",
     "audioSettingDisabledTitle": "{toolName} heli on keelatud",
-    "audioSettingDisabledBody": "Saate lubada {toolName} heli oma õppeseadetes",
+    "audioSettingDisabledBody": "Saate lubada {toolName} heli oma heliseadetes",
     "audioSettingDisabledEnable": "Luba",
     "rejoinedTheActivity": "🔄 {username} liitus tegevusega uuesti",
     "shareAnalytics": "Jaga analüütikat",
@@ -10034,6 +10029,21 @@
     "activityCallAcceptChatRequest": "Nõustu vestluse kutsega",
     "cancelDescriptionPlanNotStarted": "Teie tasuline pakett pole veel alanud, seega teilt tasu ei võeta. Teie tasuta prooviperiood jätkub kuni {date}.",
     "callMicrophoneAskMessage": "Pangea Chat vajab kõnede jaoks teie mikrofoni. Puudutage lubamiseks.",
+    "modeTipVoiceMessage": "Proovi saata häälsõnum: räägitud sõnad annavad lisakogemust.",
+    "modeTipWordEmoji": "Puuduta sõna ja anna sellele emotikon, et teenida lisakogemust.",
+    "voiceAuto": "Automaatne",
+    "voiceAutoDescription": "Parim hääl, mille leiame",
+    "deviceVoicesHeader": "Selles seadmes",
+    "deviceVoicesNote": "Sõnade ja ettelugemise jaoks. Kuulamise nupp kasutab Pangea häält.",
+    "serverVoicesHeader": "Pangea hääled",
+    "voiceSample": "Tere! Nii ma kõlan.",
+    "playVoiceSample": "Esita näidis",
+    "noDeviceVoices": "Selles seadmes pole {language} hääli.",
+    "addYourPhoto": "Lisa oma foto",
+    "safeProfilePhotoTip": "Vali foto, mida sa ei karda klassikaaslastele näidata. See ei pea olema sinu nägu.",
+    "aboutMeSuggestion": "Millest sulle meeldib rääkida? Hobid, toit, muusika, reisiplaanid…",
+    "completeProfileNudge": "Lisa foto ja kirjeldus, et partnerid saaksid sind tundma õppida.",
+    "orPickAnAvatar": "või vali avatar",
     "owner": "Omanik",
     "makeOwnerDescription": "Kui olete selle kasutaja omanikuks määranud, saab ta eemaldada administraatoreid ja määrata teisi omanikke ning te ei pruugi seda tagasi võtta.",
     "removeOwnerDescription": "Selle kasutaja õiguste taseme langetamine eemaldab omaniku privileegid, nii et nad ei saa enam administraatoreid eemaldada ega teisi omanikke määrata."

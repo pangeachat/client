@@ -1,5 +1,5 @@
 ---
-applyTo: "lib/features/user/public_profile_model.dart, lib/features/user/analytics_profile_model.dart, lib/features/user/user_controller.dart, lib/routes/profile/user_home_page.dart, lib/widgets/users/about_me_display.dart, lib/widgets/users/country_display.dart, lib/widgets/users/level_display_name.dart, lib/features/analytics_access/join_room_analytics_access_extension.dart"
+applyTo: "lib/features/user/public_profile_model.dart, lib/features/user/analytics_profile_model.dart, lib/features/user/user_controller.dart, lib/routes/profile/user_home_page.dart, lib/routes/profile/complete_profile_tile.dart, lib/widgets/users/about_me_display.dart, lib/widgets/users/country_display.dart, lib/widgets/users/level_display_name.dart, lib/features/analytics_access/join_room_analytics_access_extension.dart"
 description: "What a learner's public profile holds, when the app publishes it from their settings and progress, and who can read it."
 ---
 
@@ -27,6 +27,10 @@ The public profile is a copy, so the learner's own numbers come from their devic
 ## Who can read it
 
 The homeserver serves the whole public profile to anyone who asks, signed in or not and whether or not they share a room with the learner: their level in each language, their banked goal total, their country and bio, their current languages and their analytics room ids. The level shown is the one computed from their activity; the self-reported level stays private.
+
+## Asking for a photo and a bio
+
+A face and a bio help partners tell learners apart and give them something to talk about, so the app asks for both. Onboarding's [profile page](onboarding.instructions.md#the-experience) puts adding their own photo first, with a tip on choosing one they are happy for classmates to see, and suggests topics for the bio. Until a learner has their own photo and a bio, their own profile page shows a reminder that opens the missing one. A [managed student](../../../.github/.github/instructions/managed-accounts.instructions.md#what-the-course-admin-controls), often a child, is not reminded; the sign-up page still offers a photo and a bio, as it does to everyone.
 
 ## Open questions
 

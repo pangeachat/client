@@ -28,6 +28,7 @@ import 'package:fluffychat/routes/chat/events/text_to_speech/tts_device_utteranc
 import 'package:fluffychat/routes/chat/events/text_to_speech/tts_disabled_popup.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/tts_routing.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/tts_use_case.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_voice_picks.dart';
 import 'package:fluffychat/utils/multi_platform_audio_player.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -154,8 +155,9 @@ class TtsController {
     String text,
     String langCode,
     List<PangeaTokenText> tokens,
-    String? ttsPhoneme,
-  ) => TextToSpeechRequestModel(
+    String? ttsPhoneme, {
+    String? voice,
+  }) => TextToSpeechRequestModel(
     text: text,
     langCode: langCode,
     tokens: tokens,
@@ -167,6 +169,7 @@ class TtsController {
         LanguageKeys.unknownLanguage,
     ttsPhoneme: ttsPhoneme,
     speakingRate: 1.0,
+    voice: voice,
   );
 
   /// Engine errors that mean the device voice could not play, which the
@@ -228,9 +231,90 @@ class TtsController {
   /// Enhanced/Premium voice after the dialog sent them to system settings, and
   /// the cached list predates it (#8282). The refreshed list is shared with
   /// playback, which then selects the new voice too.
-  static Future<bool> hasKnownGoodVoiceFor(String langCode) async {
+  ///
+  /// A voice the learner picked passes the gate (#10025): a picked server
+  /// voice plays from the server, and a picked device voice plays whatever its
+  /// quality, as long as the device still has it.
+  ///
+  /// [serverVoices] are a settings page's picks before they sync; omitted,
+  /// the profile's are used.
+  static Future<bool> hasKnownGoodVoiceFor(
+    String langCode, {
+    Map<String, String>? serverVoices,
+  }) async {
     await setAvailableLanguages();
-    return TtsRouting.selectVoice(_voices, langCode, isWeb: kIsWeb).isKnownGood;
+    final pick = TtsVoicePicks.current(
+      langCode,
+      hasDeviceVoice: hasDeviceVoice,
+      serverVoices: serverVoices,
+    );
+    if (pick.serverVoice != null) return true;
+    return TtsRouting.selectVoice(
+      _voices,
+      langCode,
+      isWeb: kIsWeb,
+      pickedVoice: pick.deviceVoice,
+    ).isKnownGood;
+  }
+
+  /// This device's voices for [langCode]'s language, as `{name, locale,
+  /// quality}` where the engine reports it, for the Audio page's voice list.
+  static Future<List<Map<String, String>>> deviceVoicesFor(
+    String langCode,
+  ) async {
+    await setAvailableLanguages();
+    final short = langCode.split('-').first.toLowerCase();
+    return _voices
+        .where(
+          (v) =>
+              (v['locale'] ?? '').toLowerCase().split(RegExp('[-_]')).first ==
+              short,
+        )
+        .toList();
+  }
+
+  /// Plays [text] in one voice, for the Audio page's voice list: a device
+  /// voice by name, or a server voice by short name. A sample is not
+  /// listening practice, so it records no listening time and no exposure.
+  static Future<void> playVoiceSample(
+    String text, {
+    required String langCode,
+    String? deviceVoice,
+    String? serverVoice,
+  }) async {
+    final requestId = ++_requestCounter;
+    _activeRequestId = requestId;
+    final tid = DateTime.now().millisecondsSinceEpoch.toString();
+    await _stop();
+    if (!_isCurrentRequestId(requestId)) return;
+    final token = PangeaTokenText(
+      offset: 0,
+      content: text,
+      length: text.length,
+    );
+    if (serverVoice != null) {
+      await _speakFromChoreo(
+        text,
+        langCode,
+        [token],
+        requestId: requestId,
+        tid: tid,
+        voice: serverVoice,
+      );
+      return;
+    }
+    await _setSpeakingLanguage(langCode, tid);
+    final voice = _voices.firstWhereOrNull((v) => v['name'] == deviceVoice);
+    await _speakFromDevice(
+      text,
+      langCode,
+      [token],
+      tid,
+      requestId: requestId,
+      voice: voice == null
+          ? null
+          : {'name': voice['name'] ?? '', 'locale': voice['locale'] ?? ''},
+    );
   }
 
   static Future<void> _setSpeakingLanguage(String langCode, String tid) async {
@@ -257,6 +341,19 @@ class TtsController {
   }
 
   static Future<void> forceStop() async => _stop();
+
+  /// Stops a voice sample, including one still loading, which would
+  /// otherwise play after the voice list closed.
+  static Future<void> stopVoiceSample() async {
+    _requestCounter++;
+    _activeRequestId = null;
+    await _stop();
+  }
+
+  /// Whether this device has a voice named [name], from the voices last read
+  /// from the engine.
+  static bool hasDeviceVoice(String name) =>
+      _voices.any((v) => v['name'] == name);
 
   static Future<void> stop({
     required String text,
@@ -592,7 +689,16 @@ class TtsController {
     chatController?.stopMediaStream.add(null);
     MatrixState.pangeaController.matrixState.audioPlayer?.stop();
 
-    await _setSpeakingLanguage(langCode, tid);
+    // The learner's regional target language is their accent (#10025): it
+    // picks the device voice and goes in the backend request, whose cache
+    // key it also splits, so a learner who changes accent is not served the
+    // old one from cache.
+    final playbackLangCode = TtsRouting.playbackLangCode(
+      langCode,
+      targetLanguage: MatrixState.pangeaController.userController.userL2Code,
+    );
+
+    await _setSpeakingLanguage(playbackLangCode, tid);
 
     // A null tool setting means the use case is ungated — see
     // TtsUseCase.voiceReply for the one case and why.
@@ -608,16 +714,25 @@ class TtsController {
         length: text.length,
       );
 
+      // A voice the learner picked wins over the activity's region and the
+      // quality bar (#10025). A picked server voice sends every playback to
+      // the server, read-aloud included: the learner chose that cost.
+      final pick = TtsVoicePicks.current(
+        playbackLangCode,
+        hasDeviceVoice: hasDeviceVoice,
+      );
+      final serverVoice = pick.serverVoice;
       final selection = TtsRouting.selectVoice(
         _voices,
-        langCode,
+        playbackLangCode,
         isWeb: kIsWeb,
+        pickedVoice: pick.deviceVoice,
       );
 
       // Callers that disallow backend playback stay silent when the device has
       // no known-good voice, rather than falling back to a poor one. See
       // message-read-aloud.instructions.md.
-      if (!allowChoreoPlay && !selection.isKnownGood) {
+      if (!allowChoreoPlay && !selection.isKnownGood && serverVoice == null) {
         _log(
           'tryToSpeak: silent, no known-good device voice and backend disallowed',
           tid,
@@ -635,16 +750,18 @@ class TtsController {
       // override needs backend; else device when it has a known-good voice;
       // else backend. Backend is Pro-only, so unsubscribed users stay on device.
       final useBackend =
-          allowChoreoPlay &&
-          TtsRouting.useBackend(
-            hasPhoneme: ttsPhoneme != null,
-            selection: selection,
-            isSubscribed: isSubscribed,
-          );
+          serverVoice != null ||
+          (allowChoreoPlay &&
+              TtsRouting.useBackend(
+                hasPhoneme: ttsPhoneme != null,
+                selection: selection,
+                isSubscribed: isSubscribed,
+              ));
       _log(
         'tryToSpeak: route=${useBackend ? "backend" : "device"} '
         'knownGood=${selection.isKnownGood} hasVoice=${selection.hasVoice} '
-        'voice=${selection.voice?['name']} subscribed=$isSubscribed '
+        'voice=${serverVoice ?? selection.voice?['name']} '
+        'subscribed=$isSubscribed '
         'phoneme=${ttsPhoneme != null}',
         tid,
       );
@@ -659,17 +776,21 @@ class TtsController {
       if (useBackend) {
         final success = await _speakFromChoreo(
           text,
-          langCode,
+          playbackLangCode,
           [token],
           requestId: requestId,
           ttsPhoneme: ttsPhoneme,
           targetID: targetID,
+          voice: serverVoice,
           // Phoneme playback gets the full deadline and no device rescue:
           // the device cannot render the phoneme, so a fast fallback plays a
-          // different reading than the transcription on screen (#8076).
+          // different reading than the transcription on screen (#8076). A
+          // picked server voice waits the full deadline too, rather than
+          // losing a one-second race to a device voice the learner did not
+          // pick.
           timeout: TtsRouting.backendTimeout(
             hasPhoneme: ttsPhoneme != null,
-            hasVoice: selection.hasVoice,
+            hasVoice: selection.hasVoice && serverVoice == null,
           ),
           tid: tid,
           speed: speed,
@@ -681,15 +802,19 @@ class TtsController {
         // time spent failing and switching routes is banked as audio heard.
         if (!success) onPlaybackAborted?.call();
 
-        final allowFallback = TtsRouting.allowDeviceFallback(
-          hasPhoneme: ttsPhoneme != null,
-          hasVoice: selection.hasVoice,
-        );
+        // Read-aloud reaches the backend only for a picked server voice, and
+        // stays silent rather than fall back to a poor device voice.
+        final allowFallback =
+            TtsRouting.allowDeviceFallback(
+              hasPhoneme: ttsPhoneme != null,
+              hasVoice: selection.hasVoice,
+            ) &&
+            (allowChoreoPlay || selection.isKnownGood);
         if (!success && allowFallback && _isCurrentRequestId(requestId)) {
           _log('tryToSpeak: speaking from device on backend failure', tid);
           final rescued = await _speakFromDevice(
             text,
-            langCode,
+            playbackLangCode,
             [token],
             tid,
             requestId: requestId,
@@ -709,7 +834,7 @@ class TtsController {
       } else {
         final outcome = await _speakFromDevice(
           text,
-          langCode,
+          playbackLangCode,
           [token],
           tid,
           requestId: requestId,
@@ -736,7 +861,7 @@ class TtsController {
           _log('tryToSpeak: speaking from backend on device failure', tid);
           final rescued = await _speakFromChoreo(
             text,
-            langCode,
+            playbackLangCode,
             [token],
             requestId: requestId,
             targetID: targetID,
@@ -917,6 +1042,9 @@ class TtsController {
     Duration timeout = const Duration(seconds: 10),
     required String tid,
     double speed = 1.0,
+
+    /// A server voice the learner picked, by short name.
+    String? voice,
     VoidCallback? onPlaybackStarted,
 
     /// A route played this utterance THROUGH TO ITS END. Distinct from
@@ -934,7 +1062,7 @@ class TtsController {
     loadingChoreoStream.add(TtsLoadingEvent(targetID, true));
     try {
       final result = await TextToSpeechRepo.instance
-          .get(_request(text, langCode, tokens, ttsPhoneme))
+          .get(_request(text, langCode, tokens, ttsPhoneme, voice: voice))
           .timeout(timeout);
       if (result.isError) {
         _log('Choreo TTS API call failed: ${result.error}', tid);

@@ -18,7 +18,8 @@ import 'package:fluffychat/widgets/matrix.dart';
 import '../get_test_client.dart';
 
 /// CLIENT-FAW: the settings page can rebuild once more after sign-out, when
-/// the client has no user. It must build without reading a user id.
+/// the client has no user. It must build without reading a user id. The same
+/// harness checks the menu's pages (#9791).
 
 class _TestMatrixState extends MatrixState {
   @override
@@ -112,5 +113,29 @@ void main() {
     expect(find.byType(Settings), findsOneWidget);
     final controller = tester.state<SettingsController>(find.byType(Settings));
     expect(controller.profileFuture, isNull);
+  });
+
+  // #9791 — Audio replaced the Chats page and sits between "Change your
+  // style" and "Notifications".
+  testWidgets('lists Audio after style and before notifications, no Chat', (
+    tester,
+  ) async {
+    final client = await tester.runAsync(() async {
+      final client = await getTestClient();
+      await client.logout();
+      return client;
+    });
+    addTearDown(() => tester.runAsync(client!.dispose));
+
+    await pumpSettings(tester, client!);
+
+    double top(String title) => tester
+        .getTopLeft(
+          find.ancestor(of: find.text(title), matching: find.byType(ListTile)),
+        )
+        .dy;
+    expect(top('Change your style'), lessThan(top('Audio')));
+    expect(top('Audio'), lessThan(top('Notifications')));
+    expect(find.text('Chat'), findsNothing);
   });
 }

@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-21 12:13:11.435454",
+    "@@last_modified": "2026-12-21 14:04:15.746821",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -9196,7 +9196,6 @@
     "welcome": "Xush kelibsiz",
     "courseRequest": "Kurs so'rovi",
     "onboarding": "O'qitish",
-    "selectImageFromDevice": "Qurilmadan rasm tanlang",
     "dinoAvatarLabel": "Kuyosh ko'zligi taqqan dinozavr",
     "bearAvatarLabel": "Do'stona ayiq",
     "squidAvatarLabel": "Quloqchin kiygan kalmar",
@@ -9231,10 +9230,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9426,7 +9421,7 @@
     "audioOnMessageClickToolName": "Xabarni bosganda",
     "audioOnMessageClickDescription": "Xabarni bosganingizda uni maqsadli tilingizda ovoz chiqarib o'qing.",
     "audioSettingDisabledTitle": "{toolName} audiosi oʻchirilgan",
-    "audioSettingDisabledBody": "Siz oʻrganish sozlamalarida {toolName} audiosini yoqishingiz mumkin",
+    "audioSettingDisabledBody": "Siz {toolName} audiosini audio sozlamalaringizda yoqishingiz mumkin",
     "audioSettingDisabledEnable": "Yoqish",
     "rejoinedTheActivity": "🔄 {username} ushbu mashg'ulotga qaytdi",
     "shareAnalytics": "Analitikani ulashish",
@@ -10041,6 +10036,21 @@
     "activityCallAcceptChatRequest": "Chat soʻrovini qabul qilish",
     "cancelDescriptionPlanNotStarted": "Pullik rejangiz hali boshlanmagan, shuning uchun sizdan toʻlov olinmaydi. Bepul sinov muddatingiz {date}gacha davom etadi.",
     "callMicrophoneAskMessage": "Pangea Chat qo'ng'iroqlar uchun mikrofoningizga muhtoj. Ruxsat berish uchun bosing.",
+    "modeTipVoiceMessage": "Ovozli xabar yuborib ko‘ring: aytilgan so‘zlar qo‘shimcha XP beradi.",
+    "modeTipWordEmoji": "Qo‘shimcha XP olish uchun so‘zga teging va unga emoji bering.",
+    "voiceAuto": "Avto",
+    "voiceAutoDescription": "Siz uchun topa oladigan eng yaxshi ovoz",
+    "deviceVoicesHeader": "Ushbu qurilmada",
+    "deviceVoicesNote": "So'zlar va ovozli o'qish uchun. Tinglash tugmasi Pangea ovozini saqlaydi.",
+    "serverVoicesHeader": "Pangea ovozlari",
+    "voiceSample": "Salom! Mening ovozim shunday eshitiladi.",
+    "playVoiceSample": "Namuna tinglash",
+    "noDeviceVoices": "Ushbu qurilmada {language} ovozlari yo'q.",
+    "addYourPhoto": "Rasmingizni qo'shing",
+    "safeProfilePhotoTip": "Sinfdoshlaringiz ko'rishi mumkin bo'lgan rasmni tanlang. Bu sizning yuzingiz bo'lishi shart emas.",
+    "aboutMeSuggestion": "Nimalar haqida gaplashishni yoqtirasiz? Sevimli mashg'ulotlar, taomlar, musiqa, sayohat rejalari...",
+    "completeProfileNudge": "Sheriklar sizni bilib olishlari uchun rasm va biografiya qo'shing.",
+    "orPickAnAvatar": "yoki avatarni tanlang",
     "owner": "Egasi",
     "makeOwnerDescription": "Ushbu foydalanuvchini egasiga aylantirganingizdan so‘ng, u administratorlarni olib tashlashi va boshqa egalarni tayinlashi mumkin, va siz buni bekor qila olmasligingiz mumkin.",
     "removeOwnerDescription": "Ushbu foydalanuvchining ruxsat darajasini pasaytirish egalik huquqini olib tashlaydi, shuning uchun ular endi administratorlarni olib tashlay olmaydi yoki boshqa egalarni yaratolmaydi."

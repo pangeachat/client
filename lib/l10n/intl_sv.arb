@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:09.921862",
+    "@@last_modified": "2026-12-21 14:04:13.971250",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -9704,7 +9704,6 @@
     "welcome": "Välkommen",
     "courseRequest": "Kursförfrågan",
     "onboarding": "Introduktion",
-    "selectImageFromDevice": "Välj bild från enhet",
     "dinoAvatarLabel": "En dinosaurie med solglasögon",
     "bearAvatarLabel": "En vänlig björn",
     "squidAvatarLabel": "En bläckfisk med hörlurar",
@@ -9739,10 +9738,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9934,7 +9929,7 @@
     "audioOnMessageClickToolName": "Vid meddelandeklick",
     "audioOnMessageClickDescription": "Läs upp ett meddelande på ditt målspråk när du klickar på det.",
     "audioSettingDisabledTitle": "{toolName}-ljud inaktiverat",
-    "audioSettingDisabledBody": "Du kan aktivera {toolName}-ljud i dina inlärningsinställningar",
+    "audioSettingDisabledBody": "Du kan aktivera ljud för {toolName} i dina ljudinställningar",
     "audioSettingDisabledEnable": "Aktivera",
     "rejoinedTheActivity": "🔄 {username} återanslöt till aktiviteten",
     "shareAnalytics": "Dela analysdata",
@@ -10549,6 +10544,21 @@
     "activityCallAcceptChatRequest": "Acceptera chattförfrågan",
     "cancelDescriptionPlanNotStarted": "Din betalplan har inte startat än, så du kommer inte att debiteras. Din kostnadsfria provperiod fortsätter till {date}.",
     "callMicrophoneAskMessage": "Pangea Chat behöver din mikrofon för samtal. Tryck för att tillåta det.",
+    "modeTipVoiceMessage": "Prova att skicka ett röstmeddelande: talade ord ger extra XP.",
+    "modeTipWordEmoji": "Tryck på ett ord och ge det en emoji för att tjäna extra XP.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Den bästa rösten vi kan hitta för dig",
+    "deviceVoicesHeader": "På den här enheten",
+    "deviceVoicesNote": "För ord och högläsning. Lyssna-knappen behåller en Pangea-röst.",
+    "serverVoicesHeader": "Pangea-röster",
+    "voiceSample": "Hej! Så här låter jag.",
+    "playVoiceSample": "Spela upp ett exempel",
+    "noDeviceVoices": "Den här enheten har inga {language}-röster.",
+    "addYourPhoto": "Lägg till ditt foto",
+    "safeProfilePhotoTip": "Välj ett foto som du är bekväm med att klasskamrater ser. Det behöver inte vara ditt ansikte.",
+    "aboutMeSuggestion": "Vad gillar du att prata om? Hobbies, mat, musik, reseplaner…",
+    "completeProfileNudge": "Lägg till ett foto och en biografi så att partners kan lära känna dig.",
+    "orPickAnAvatar": "eller välj en avatar",
     "owner": "Ägare",
     "makeOwnerDescription": "När du har gjort den här användaren till ägare kan de ta bort administratörer och göra andra till ägare, och du kanske inte kan ångra detta.",
     "removeOwnerDescription": "Om du sänker den här användarens behörighetsnivå tas ägarprivilegierna bort, så de kan inte längre ta bort administratörer eller göra andra till ägare."

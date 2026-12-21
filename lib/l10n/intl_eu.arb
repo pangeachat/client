@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-21 12:13:03.320489",
+    "@@last_modified": "2026-12-21 14:04:02.841246",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -9192,7 +9192,6 @@
     "welcome": "Ongi etorri",
     "courseRequest": "Ikastaro eskaera",
     "onboarding": "Onboarding",
-    "selectImageFromDevice": "Aukeratu irudia gailutik",
     "dinoAvatarLabel": "Eguzkitako betaurrekoak dituen dinosauro bat",
     "bearAvatarLabel": "Laguntzaile bat den hartz bat",
     "squidAvatarLabel": "Entzuleak daramatzan kalamar bat",
@@ -9227,10 +9226,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9422,7 +9417,7 @@
     "audioOnMessageClickToolName": "Mezuan klik egitean",
     "audioOnMessageClickDescription": "Mezu bat ozenki irakurri zure xede-hizkuntzan, gainean klik egitean.",
     "audioSettingDisabledTitle": "{toolName} audioa desgaituta",
-    "audioSettingDisabledBody": "{toolName} audioa gaitu dezakezu zure ikaskuntza-ezarpenetan",
+    "audioSettingDisabledBody": "Zure audio-ezarpenetan gaitu dezakezu {toolName} audioa",
     "audioSettingDisabledEnable": "Gaitu",
     "rejoinedTheActivity": "🔄 {username} jarduera honetara itzuli da",
     "shareAnalytics": "Partekatu analisiak",
@@ -10037,6 +10032,21 @@
     "activityCallAcceptChatRequest": "Txat-eskaera onartu",
     "cancelDescriptionPlanNotStarted": "Ordainpeko plana oraindik ez da hasi, beraz, ez zaizu kobratuko. Doako probak {date} arte jarraituko du.",
     "callMicrophoneAskMessage": "Pangea Chat-ek zure mikrofonoa behar du deietarako. Sakatu baimena emateko.",
+    "modeTipVoiceMessage": "Saiatu ahots-mezu bat bidaltzen: ahozko hitzek XP gehigarria irabazten dute.",
+    "modeTipWordEmoji": "Sakatu hitz bat eta eman emoji bat XP gehigarria irabazteko.",
+    "voiceAuto": "Automatikoa",
+    "voiceAutoDescription": "Aurki dezakegun ahotsik onena zuretzat",
+    "deviceVoicesHeader": "Gailu honetan",
+    "deviceVoicesNote": "Hitzetarako eta ozen irakurtzeko. Entzun botoiak Pangea ahots bat mantentzen du.",
+    "serverVoicesHeader": "Pangea ahotsak",
+    "voiceSample": "Kaixo! Horrela entzuten naiz.",
+    "playVoiceSample": "Erreproduzitu lagin bat",
+    "noDeviceVoices": "Gailu honek ez du {language} ahotsik.",
+    "addYourPhoto": "Gehitu zure argazkia",
+    "safeProfilePhotoTip": "Aukeratu ikaskideek ikustea gustatuko zaizun argazki bat. Ez du zertan zure aurpegia izan.",
+    "aboutMeSuggestion": "Zertaz hitz egitea gustatzen zaizu? Zaletasunak, janaria, musika, bidaia-planak...",
+    "completeProfileNudge": "Gehitu argazki bat eta biografia bat, bikotekideek zu ezagutu ahal izateko.",
+    "orPickAnAvatar": "edo aukeratu avatar bat",
     "owner": "Jabea",
     "makeOwnerDescription": "Erabiltzaile hau jabe bihurtzen duzunean, administratzaileak kendu eta beste jabe batzuk izendatu ahal izango ditu, eta baliteke hori desegin ezin izatea.",
     "removeOwnerDescription": "Erabiltzaile honen baimen-maila jaisteak jabe-pribilegioak kenduko dizkio, beraz, ezingo ditu administratzaileak kendu edo beste jabe batzuk sortu."

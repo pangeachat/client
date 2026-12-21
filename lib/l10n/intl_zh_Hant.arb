@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:12.143973",
+    "@@last_modified": "2026-12-21 14:04:16.366776",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -9298,7 +9298,6 @@
     "welcome": "歡迎",
     "courseRequest": "課程請求",
     "onboarding": "入門",
-    "selectImageFromDevice": "從設備選擇圖片",
     "dinoAvatarLabel": "一隻戴著太陽眼鏡的恐龍",
     "bearAvatarLabel": "一隻友善的熊",
     "squidAvatarLabel": "一隻戴著耳機的魷魚",
@@ -9333,10 +9332,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9528,7 +9523,7 @@
     "audioOnMessageClickToolName": "點擊訊息時",
     "audioOnMessageClickDescription": "當您點擊訊息時，以您的目標語言朗讀該訊息。",
     "audioSettingDisabledTitle": "{toolName} 音訊已停用",
-    "audioSettingDisabledBody": "您可以在學習設定中啟用 {toolName} 音訊",
+    "audioSettingDisabledBody": "您可以在音訊設定中啟用{toolName}音訊",
     "audioSettingDisabledEnable": "啟用",
     "rejoinedTheActivity": "🔄 {username} 已重新加入此活動",
     "shareAnalytics": "分享分析數據",
@@ -10143,6 +10138,21 @@
     "activityCallAcceptChatRequest": "接受聊天請求",
     "cancelDescriptionPlanNotStarted": "您的付費方案尚未開始，因此不會向您收費。您的免費試用將持續到 {date}。",
     "callMicrophoneAskMessage": "Pangea Chat 需要使用您的麥克風進行通話。點擊以允許。",
+    "modeTipVoiceMessage": "試著發送語音訊息：說出的話語可賺取額外經驗值。",
+    "modeTipWordEmoji": "點擊單字並給它一個表情符號，即可賺取額外經驗值。",
+    "voiceAuto": "自動",
+    "voiceAutoDescription": "我們能為您找到的最佳語音",
+    "deviceVoicesHeader": "在此裝置上",
+    "deviceVoicesNote": "用於單字和朗讀。聆聽按鈕會保留 Pangea 語音。",
+    "serverVoicesHeader": "Pangea 語音",
+    "voiceSample": "哈囉！我的聲音就是這樣。",
+    "playVoiceSample": "播放範例",
+    "noDeviceVoices": "此裝置沒有 {language} 語音。",
+    "addYourPhoto": "新增你的照片",
+    "safeProfilePhotoTip": "選擇一張你樂意讓同學看到的照片。不一定是你的臉。",
+    "aboutMeSuggestion": "你喜歡聊什麼？興趣、美食、音樂、旅行計畫…",
+    "completeProfileNudge": "新增照片和個人簡介，讓夥伴認識你。",
+    "orPickAnAvatar": "或選擇一個虛擬替身",
     "owner": "擁有者",
     "makeOwnerDescription": "一旦您將此使用者設為擁有者，他們就可以移除管理員並設定其他擁有者，而您可能無法撤銷此操作。",
     "removeOwnerDescription": "降低此使用者的權限等級將會移除擁有者權限，因此他們將無法再移除管理員或建立其他擁有者。"

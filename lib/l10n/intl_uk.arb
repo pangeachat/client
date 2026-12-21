@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-21 12:13:10.953059",
+    "@@last_modified": "2026-12-21 14:04:15.173717",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -9192,7 +9192,6 @@
     "welcome": "Ласкаво просимо",
     "courseRequest": "Запит на курс",
     "onboarding": "Ознайомлення",
-    "selectImageFromDevice": "Вибрати зображення з пристрою",
     "dinoAvatarLabel": "Динозавр у сонцезахисних окулярах",
     "bearAvatarLabel": "Дружній ведмідь",
     "squidAvatarLabel": "Кальмар у навушниках",
@@ -9227,10 +9226,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9422,7 +9417,7 @@
     "audioOnMessageClickToolName": "Натискання на повідомлення",
     "audioOnMessageClickDescription": "Читати повідомлення вголос цільовою мовою, коли ви натискаєте на нього.",
     "audioSettingDisabledTitle": "Аудіо {toolName} вимкнено",
-    "audioSettingDisabledBody": "Ви можете ввімкнути аудіо {toolName} у налаштуваннях навчання",
+    "audioSettingDisabledBody": "Ви можете ввімкнути аудіо {toolName} у налаштуваннях звуку",
     "audioSettingDisabledEnable": "Увімкнути",
     "rejoinedTheActivity": "🔄 {username} знову приєднався до цієї активності",
     "shareAnalytics": "Поділитися аналітикою",
@@ -10037,6 +10032,21 @@
     "activityCallAcceptChatRequest": "Прийняти запит на чат",
     "cancelDescriptionPlanNotStarted": "Ваш платний план ще не розпочався, тому з вас не стягуватиметься плата. Ваша безкоштовна пробна версія діє до {date}.",
     "callMicrophoneAskMessage": "Pangea Chat потрібен ваш мікрофон для дзвінків. Натисніть, щоб дозволити.",
+    "modeTipVoiceMessage": "Спробуйте надіслати голосове повідомлення: розмовні слова приносять додаткові XP.",
+    "modeTipWordEmoji": "Торкніться слова та додайте до нього емодзі, щоб отримати додаткові XP.",
+    "voiceAuto": "Автоматично",
+    "voiceAutoDescription": "Найкращий голос, який ми можемо знайти для вас",
+    "deviceVoicesHeader": "На цьому пристрої",
+    "deviceVoicesNote": "Для слів і читання вголос. Кнопка «Слухати» зберігає голос Pangea.",
+    "serverVoicesHeader": "Голоси Pangea",
+    "voiceSample": "Привіт! Ось як я звучу.",
+    "playVoiceSample": "Відтворити зразок",
+    "noDeviceVoices": "Цей пристрій не має голосів {language}.",
+    "addYourPhoto": "Додайте своє фото",
+    "safeProfilePhotoTip": "Оберіть фото, яке ви не проти показати однокласникам. Це не обов'язково має бути ваше обличчя.",
+    "aboutMeSuggestion": "Про що ви любите говорити? Хобі, їжа, музика, плани подорожей…",
+    "completeProfileNudge": "Додайте фото та біографію, щоб партнери могли вас краще пізнати.",
+    "orPickAnAvatar": "або оберіть аватар",
     "owner": "Власник",
     "makeOwnerDescription": "Зробивши цього користувача власником, він зможе видаляти адміністраторів та призначати інших власників, і ви, можливо, не зможете це скасувати.",
     "removeOwnerDescription": "Зниження рівня дозволів цього користувача призведе до видалення привілеїв власника, тому він більше не зможе видаляти адміністраторів або призначати інших власників."

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:08.416738",
+    "@@last_modified": "2026-12-21 14:04:10.195824",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -9249,7 +9249,6 @@
     "welcome": "Velkommen",
     "courseRequest": "Kursforespørsel",
     "onboarding": "Introduksjon",
-    "selectImageFromDevice": "Velg bilde fra enheten",
     "dinoAvatarLabel": "En dinosaur med solbriller",
     "bearAvatarLabel": "En vennlig bjørn",
     "squidAvatarLabel": "En blekksprut med hodetelefoner",
@@ -9284,10 +9283,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9479,7 +9474,7 @@
     "audioOnMessageClickToolName": "Ved meldingsklikk",
     "audioOnMessageClickDescription": "Les en melding høyt på målspråket ditt når du klikker på den.",
     "audioSettingDisabledTitle": "{toolName}-lyd deaktivert",
-    "audioSettingDisabledBody": "Du kan aktivere {toolName}-lyd i læringsinnstillingene dine",
+    "audioSettingDisabledBody": "Du kan aktivere {toolName}-lyd i lydinnstillingene dine",
     "audioSettingDisabledEnable": "Aktiver",
     "rejoinedTheActivity": "🔄 {username} ble med i denne aktiviteten igjen",
     "shareAnalytics": "Del analyser",
@@ -10094,6 +10089,21 @@
     "activityCallAcceptChatRequest": "Godta chatforespørsel",
     "cancelDescriptionPlanNotStarted": "Din betalte plan har ikke startet ennå, så du vil ikke bli belastet. Din gratis prøveperiode fortsetter til {date}.",
     "callMicrophoneAskMessage": "Pangea Chat trenger mikrofonen din for samtaler. Trykk for å tillate.",
+    "modeTipVoiceMessage": "Prøv å sende en talemelding: talte ord gir ekstra XP.",
+    "modeTipWordEmoji": "Trykk på et ord og gi det en emoji for å tjene ekstra XP.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Den beste stemmen vi kan finne for deg",
+    "deviceVoicesHeader": "På denne enheten",
+    "deviceVoicesNote": "For ord og høytlesing. Lytt-knappen beholder en Pangea-stemme.",
+    "serverVoicesHeader": "Pangea-stemmer",
+    "voiceSample": "Hei! Slik høres jeg ut.",
+    "playVoiceSample": "Spill av et eksempel",
+    "noDeviceVoices": "Denne enheten har ingen {language}-stemmer.",
+    "addYourPhoto": "Legg til bildet ditt",
+    "safeProfilePhotoTip": "Velg et bilde du er komfortabel med at klassekameratene ser. Det trenger ikke å være ansiktet ditt.",
+    "aboutMeSuggestion": "Hva liker du å snakke om? Hobbyer, mat, musikk, reiseplaner …",
+    "completeProfileNudge": "Legg til et bilde og en biografi slik at partnere kan bli kjent med deg.",
+    "orPickAnAvatar": "eller velg en avatar",
     "owner": "Eier",
     "makeOwnerDescription": "Når du gjør denne brukeren til eier, kan de fjerne administratorer og gjøre andre til eiere, og du kan kanskje ikke angre dette.",
     "removeOwnerDescription": "Å senke denne brukerens tillatelsesnivå vil fjerne eierrettigheter, slik at de ikke lenger kan fjerne administratorer eller gjøre andre til eiere."

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:11.382064",
+    "@@last_modified": "2026-12-21 14:04:15.232707",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -6547,7 +6547,6 @@
     "welcome": "Chào mừng",
     "courseRequest": "Yêu cầu khóa học",
     "onboarding": "Hướng dẫn sử dụng",
-    "selectImageFromDevice": "Chọn hình ảnh từ thiết bị",
     "dinoAvatarLabel": "Một con khủng long đeo kính râm",
     "bearAvatarLabel": "Một con gấu thân thiện",
     "squidAvatarLabel": "Một con mực đeo tai nghe",
@@ -6582,10 +6581,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -6777,7 +6772,7 @@
     "audioOnMessageClickToolName": "Khi nhấp vào tin nhắn",
     "audioOnMessageClickDescription": "Đọc to một tin nhắn bằng ngôn ngữ mục tiêu của bạn khi bạn nhấp vào tin nhắn đó.",
     "audioSettingDisabledTitle": "Âm thanh {toolName} đã tắt",
-    "audioSettingDisabledBody": "Bạn có thể bật âm thanh {toolName} trong phần cài đặt học tập của mình",
+    "audioSettingDisabledBody": "Bạn có thể bật âm thanh {toolName} trong cài đặt âm thanh của mình",
     "audioSettingDisabledEnable": "Bật",
     "rejoinedTheActivity": "🔄 {username} đã tham gia lại hoạt động này",
     "shareAnalytics": "Chia sẻ dữ liệu phân tích",
@@ -7388,6 +7383,21 @@
     "activityCallAcceptChatRequest": "Chấp nhận yêu cầu trò chuyện",
     "cancelDescriptionPlanNotStarted": "Gói trả phí của bạn chưa bắt đầu nên bạn sẽ không bị tính phí. Dùng thử miễn phí tiếp tục cho đến {date}.",
     "callMicrophoneAskMessage": "Pangea Chat cần micrô của bạn để thực hiện cuộc gọi. Nhấn để cho phép.",
+    "modeTipVoiceMessage": "Thử gửi tin nhắn thoại: nói các từ sẽ kiếm thêm XP.",
+    "modeTipWordEmoji": "Chạm vào một từ và thêm biểu tượng cảm xúc để kiếm thêm XP.",
+    "voiceAuto": "Tự động",
+    "voiceAutoDescription": "Giọng nói tốt nhất chúng tôi có thể tìm cho bạn",
+    "deviceVoicesHeader": "Trên thiết bị này",
+    "deviceVoicesNote": "Dành cho từ và đọc to. Nút Nghe sẽ giữ giọng Pangea.",
+    "serverVoicesHeader": "Giọng nói Pangea",
+    "voiceSample": "Xin chào! Đây là giọng của tôi.",
+    "playVoiceSample": "Phát mẫu",
+    "noDeviceVoices": "Thiết bị này không có giọng {language}.",
+    "addYourPhoto": "Thêm ảnh của bạn",
+    "safeProfilePhotoTip": "Chọn một bức ảnh mà bạn muốn bạn học nhìn thấy. Không nhất thiết phải là ảnh mặt của bạn.",
+    "aboutMeSuggestion": "Bạn thích nói về điều gì? Sở thích, đồ ăn, âm nhạc, kế hoạch du lịch…",
+    "completeProfileNudge": "Thêm ảnh và tiểu sử để đối tác có thể tìm hiểu về bạn.",
+    "orPickAnAvatar": "hoặc chọn một hình đại diện",
     "owner": "Chủ sở hữu",
     "makeOwnerDescription": "Khi bạn đã đặt người dùng này làm chủ sở hữu, họ có thể xóa quản trị viên và đặt những người khác làm chủ sở hữu, và bạn có thể không thể hoàn tác thao tác này.",
     "removeOwnerDescription": "Hạ cấp quyền của người dùng này sẽ loại bỏ đặc quyền chủ sở hữu, vì vậy họ sẽ không thể xóa quản trị viên hoặc tạo chủ sở hữu khác."

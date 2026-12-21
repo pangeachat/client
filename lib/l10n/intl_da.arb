@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-21 12:13:02.602373",
+    "@@last_modified": "2026-12-21 14:04:01.694797",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10106,7 +10106,6 @@
     "welcome": "Velkommen",
     "courseRequest": "Kursusanmodning",
     "onboarding": "Introduktion",
-    "selectImageFromDevice": "Vælg billede fra enhed",
     "dinoAvatarLabel": "En dinosaur med solbriller",
     "bearAvatarLabel": "En venlig bjørn",
     "squidAvatarLabel": "En blæksprutte med hovedtelefoner",
@@ -10141,10 +10140,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10336,7 +10331,7 @@
     "audioOnMessageClickToolName": "Ved klik på besked",
     "audioOnMessageClickDescription": "Læs en besked højt på dit målsprog, når du klikker på den.",
     "audioSettingDisabledTitle": "{toolName}-lyd deaktiveret",
-    "audioSettingDisabledBody": "Du kan aktivere {toolName}-lyd i dine læringsindstillinger",
+    "audioSettingDisabledBody": "Du kan aktivere {toolName}-lyd i dine lydindstillinger",
     "audioSettingDisabledEnable": "Aktiver",
     "rejoinedTheActivity": "🔄 {username} er vendt tilbage til denne aktivitet",
     "shareAnalytics": "Del analyser",
@@ -10951,6 +10946,21 @@
     "activityCallAcceptChatRequest": "Accepter chatanmodning",
     "cancelDescriptionPlanNotStarted": "Dit betalte abonnement er ikke startet endnu, så du bliver ikke opkrævet. Din gratis prøveperiode fortsætter indtil {date}.",
     "callMicrophoneAskMessage": "Pangea Chat skal bruge din mikrofon til opkald. Tryk for at give tilladelse.",
+    "modeTipVoiceMessage": "Prøv at sende en talebesked: Talte ord giver ekstra XP.",
+    "modeTipWordEmoji": "Tryk på et ord, og giv det en emoji for at optjene ekstra XP.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Den bedste stemme, vi kan finde til dig",
+    "deviceVoicesHeader": "På denne enhed",
+    "deviceVoicesNote": "Til ord og oplæsning. Lyt-knappen beholder en Pangea-stemme.",
+    "serverVoicesHeader": "Pangea-stemmer",
+    "voiceSample": "Hej! Sådan lyder jeg.",
+    "playVoiceSample": "Afspil en prøve",
+    "noDeviceVoices": "Denne enhed har ingen {language}-stemmer.",
+    "addYourPhoto": "Tilføj dit billede",
+    "safeProfilePhotoTip": "Vælg et billede, du er tryg ved, at klassekammerater ser. Det behøver ikke at være dit ansigt.",
+    "aboutMeSuggestion": "Hvad kan du lide at tale om? Hobbyer, mad, musik, rejseplaner…",
+    "completeProfileNudge": "Tilføj et billede og en biografi, så partnere kan lære dig at kende.",
+    "orPickAnAvatar": "eller vælg en avatar",
     "owner": "Ejer",
     "makeOwnerDescription": "Når du gør denne bruger til ejer, kan de fjerne administratorer og gøre andre til ejere, og du kan muligvis ikke fortryde dette.",
     "removeOwnerDescription": "Hvis du sænker denne brugers tilladelsesniveau, fjernes ejertilladelserne, så de ikke længere kan fjerne administratorer eller gøre andre til ejere."

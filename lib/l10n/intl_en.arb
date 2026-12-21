@@ -3474,12 +3474,12 @@
     "listenFirstDescription": "When Listen First is on, one click just plays audio and double-click selects the option.",
     "@listenFirstDescription": {
         "type": "text",
-        "description": "Dismissable instruction shown under the choices in the writing assistance card while Listen First is on, explaining the one-click/double-click split. Also the Listen First row's subtitle in the audio section of learning settings."
+        "description": "Dismissable instruction shown under the choices in the writing assistance card while Listen First is on, explaining the one-click/double-click split. Also the Listen First row's subtitle in Audio settings."
     },
     "listenFirstNeedsChoiceAudio": "Turn on Choices audio to use Listen First.",
     "@listenFirstNeedsChoiceAudio": {
         "type": "text",
-        "description": "Subtitle on the disabled Listen First row in learning settings, shown when the Choices audio toggle is off and Listen First would have nothing to play."
+        "description": "Subtitle on the disabled Listen First row in Audio settings, shown when the Choices audio toggle is off and Listen First would have nothing to play."
     },
     "trialPeriodExpired": "Your trial period has expired",
     "translations": "translations",
@@ -3980,7 +3980,7 @@
             }
         }
     },
-    "audioSettingDisabledBody": "You can enable {toolName} audio in your learning settings",
+    "audioSettingDisabledBody": "You can enable {toolName} audio in your audio settings",
     "@audioSettingDisabledBody": {
         "type": "String",
         "placeholders": {
@@ -5449,7 +5449,6 @@
     },
     "notYou": "Not you?",
     "userRole": "Role",
-    "selectImageFromDevice": "Select image from device",
     "dinoAvatarLabel": "A dinosaur with sunglasses",
     "bearAvatarLabel": "A friendly bear",
     "squidAvatarLabel": "A squid wearing headphones",
@@ -7167,5 +7166,70 @@
     "callMicrophoneAskMessage": "Pangea Chat needs your microphone for calls. Tap to allow it.",
     "@callMicrophoneAskMessage": {
         "description": "iPhone only. Body of the same notification when iOS has never asked for the microphone, as when the first call comes before any other microphone use. Tapping it opens Pangea Chat, which shows iOS's own microphone prompt."
+    },
+    "modeTipVoiceMessage": "Try sending a voice message: spoken words earn extra XP.",
+    "@modeTipVoiceMessage": {
+        "description": "Small closable tip above the message box in an activity, shown to a learner who has only typed so far"
+    },
+    "modeTipWordEmoji": "Tap a word and give it an emoji to earn extra XP.",
+    "@modeTipWordEmoji": {
+        "description": "Small closable tip above the message box in an activity, pointing a subscriber to the emoji choice on a word's card"
+    },
+    "voiceAuto": "Auto",
+    "@voiceAuto": {
+        "description": "Voice picker: let the app choose the voice"
+    },
+    "voiceAutoDescription": "The best voice we can find for you",
+    "@voiceAutoDescription": {
+        "description": "Voice picker: what Auto does"
+    },
+    "deviceVoicesHeader": "On this device",
+    "@deviceVoicesHeader": {
+        "description": "Voice picker: heading over the device's own voices"
+    },
+    "deviceVoicesNote": "For words and read-aloud. The Listen button keeps a Pangea voice.",
+    "@deviceVoicesNote": {
+        "description": "Voice picker: where a device voice is used"
+    },
+    "serverVoicesHeader": "Pangea voices",
+    "@serverVoicesHeader": {
+        "description": "Voice picker: heading over the server voices, Pro only"
+    },
+    "voiceSample": "Hello! This is how I sound.",
+    "@voiceSample": {
+        "description": "Spoken as a voice sample, in the learner's target language"
+    },
+    "playVoiceSample": "Play a sample",
+    "@playVoiceSample": {
+        "description": "Voice picker: button that plays a voice sample"
+    },
+    "noDeviceVoices": "This device has no {language} voices.",
+    "@noDeviceVoices": {
+        "description": "Voice picker: the device has no voice for the target language",
+        "placeholders": {
+            "language": {
+                "type": "String"
+            }
+        }
+    },
+    "aboutMeSuggestion": "What do you like to talk about? Hobbies, food, music, travel plans…",
+    "@aboutMeSuggestion": {
+        "description": "Example text in the empty bio field, suggesting topics that give a conversation partner something to talk about."
+    },
+    "addYourPhoto": "Add your photo",
+    "@addYourPhoto": {
+        "description": "Button on the sign-up profile page that opens the device's photos to pick a profile picture."
+    },
+    "orPickAnAvatar": "or pick an avatar",
+    "@orPickAnAvatar": {
+        "description": "Shown above the row of preset avatars, as the alternative to adding your own photo."
+    },
+    "safeProfilePhotoTip": "Pick a photo you're happy for classmates to see. It doesn't have to be your face.",
+    "@safeProfilePhotoTip": {
+        "description": "Safety guidance under the profile picture choices on the sign-up profile page."
+    },
+    "completeProfileNudge": "Add a photo and a bio so partners can get to know you.",
+    "@completeProfileNudge": {
+        "description": "Reminder on the learner's own profile page while they have no photo of their own or no bio."
     }
 }

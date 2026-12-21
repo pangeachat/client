@@ -1325,7 +1325,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-21 12:13:04.792109",
+    "@@last_modified": "2026-12-21 14:04:05.241373",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10122,7 +10122,6 @@
     "welcome": "Bonvenon",
     "courseRequest": "Kurso peto",
     "onboarding": "Ensalutado",
-    "selectImageFromDevice": "Elekti bildon de aparato",
     "dinoAvatarLabel": "Dinozaŭro kun sunokulvitroj",
     "bearAvatarLabel": "Amika urso",
     "squidAvatarLabel": "Un squid que lleva auriculares",
@@ -10157,10 +10156,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10352,7 +10347,7 @@
     "audioOnMessageClickToolName": "Super clic de message",
     "audioOnMessageClickDescription": "Lege un message a alte voce in tu lingua de scopo quando tu clicca super illo.",
     "audioSettingDisabledTitle": "Audio de {toolName} disactivate",
-    "audioSettingDisabledBody": "Tu pote activar le audio de {toolName} in tu preferentias de apprender",
+    "audioSettingDisabledBody": "Tu pote activar le audio de {toolName} in tu preferentias de audio",
     "audioSettingDisabledEnable": "Activar",
     "rejoinedTheActivity": "🔄 {username} ha reunite a iste activitate",
     "shareAnalytics": "Compartir datos analytic",
@@ -10967,6 +10962,21 @@
     "activityCallAcceptChatRequest": "Acceptar requesta de chat",
     "cancelDescriptionPlanNotStarted": "Vostre plano pagate non ha ancora comenciate, dunque vos non essera cargate. Vostre prova gratuite continua usque a le {date}.",
     "callMicrophoneAskMessage": "Pangea Chat necessita de tu microphono pro appellar. Tappa pro permitter lo.",
+    "modeTipVoiceMessage": "Prova a inviar un message vocal: parolas parlate gania XP extra.",
+    "modeTipWordEmoji": "Tocca un parola e da le un emoji pro ganiar XP extra.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Le melior voce que nos pote trovar pro vos",
+    "deviceVoicesHeader": "In iste apparato",
+    "deviceVoicesNote": "Pro parolas e lectura a alte voce. Le button Audir retine un voce Pangea.",
+    "serverVoicesHeader": "Voces Pangea",
+    "voiceSample": "Salute! Isto es como io sona.",
+    "playVoiceSample": "Reproducer un sample",
+    "noDeviceVoices": "Iste apparato non ha voces {language}.",
+    "addYourPhoto": "Adde tu photo",
+    "safeProfilePhotoTip": "Selige un photo que tu es felice que tu collegas de classe vide. Illo non debe esser tu facie.",
+    "aboutMeSuggestion": "De que te place parlar? Passatempore, mangiar, musica, planos de viage…",
+    "completeProfileNudge": "Adde un photo e un biographia a fin que le partenarios te cognosce.",
+    "orPickAnAvatar": "o selige un avatar",
     "owner": "Proprietario",
     "makeOwnerDescription": "Un vice que tu face iste usator un proprietario, ille pote remover administratores e facer altere proprietarios, e tu poterea non esser capace de disface isto.",
     "removeOwnerDescription": "Reducente le nivello de permission de iste usator removeva le privilegios de proprietario, assi illes non potera plus remover administratores o facer altere proprietarios."

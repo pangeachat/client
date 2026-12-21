@@ -2881,7 +2881,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-21 12:13:02.251032",
+    "@@last_modified": "2026-12-21 14:04:01.551232",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -8801,7 +8801,6 @@
     "welcome": "Dobrodošli",
     "courseRequest": "Zahtev za kurs",
     "onboarding": "Uvod",
-    "selectImageFromDevice": "Izaberi sliku sa uređaja",
     "dinoAvatarLabel": "Dinosaur sa naočarima za sunce",
     "bearAvatarLabel": "Prijateljski medved",
     "squidAvatarLabel": "A squid wearing headphones",
@@ -8836,10 +8835,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9031,7 +9026,7 @@
     "audioOnMessageClickToolName": "འཕྲིན་ཐུང་གི་སྟེང་དུ་མནན་སྐབས།",
     "audioOnMessageClickDescription": "འཕྲིན་ཐུང་གི་སྟེང་དུ་མནན་སྐབས་དམིགས་ཡུལ་སྐད་ཡིག་ནང་དུ་ཀློག་པ།",
     "audioSettingDisabledTitle": "{toolName} སྒྲ་མེད་པ།",
-    "audioSettingDisabledBody": "ཁྱེད་ཀྱིས་སློབ་སྦྱོང་སྒྲིག་འགོད་ནང་ {toolName} སྒྲ་སྒོ་འབྱེད་ཐུབ།",
+    "audioSettingDisabledBody": "ཁྱེད་ཀྱིས་སྒྲ་སྒྲིག་སྟངས་ནང་ {toolName} སྒྲ་སྐུལ་སློང་བྱེད་ཐུབ།",
     "audioSettingDisabledEnable": "སྒོ་འབྱེད།",
     "rejoinedTheActivity": "🔄 {username} བྱ་འགུལ་འདིར་བསྐྱར་དུ་མཉམ་ཞུགས་བྱས་སོང་།",
     "shareAnalytics": "དབྱེ་ཞིབ་གྲངས་གཞི་མཉམ་སྤྱོད།",
@@ -9646,6 +9641,21 @@
     "activityCallAcceptChatRequest": "ཁ་བརྡའི་རེ་བ་དང་ལེན་བྱེད་པ།",
     "cancelDescriptionPlanNotStarted": "ཁྱེད་ཀྱི་གླ་སྤྲོད་འཆར་གཞི་ད་དུང་མ་འགོ་བརྩམས་པས། ཁྱེད་ལ་དངུལ་བསྡུ་རྒྱུ་མིན། ཁྱེད་ཀྱི་རིན་མེད་ཚོད་ལྟ་དེ་ {date} བར་མུ་མཐུད་ནས་གནས་ཡོད།",
     "callMicrophoneAskMessage": "Pangea Chat ལ་ཁ་པར་བརྒྱུད་ནས་སྐད་ཆ་ཤོད་པར་ཁྱེད་ཀྱི་སྒྲ་སྡུད་འཕྲུལ་ཆས་དགོས། དེ་བཀོལ་སྤྱོད་ཆོག་པར་བྱེད་པར་མནོན།",
+    "modeTipVoiceMessage": "སྐད་འཕྲིན་ཞིག་བསྐུར་བར་ཚོད་ལྟ་བྱོས། ཁ་ནས་བཤད་པའི་ཚིག་ལ་ཉམས་མྱོང་སྐར་མ་འཕར་མ་ཐོབ།",
+    "modeTipWordEmoji": "ཚིག་ཅིག་ལ་རེག་ནས་དེར་ཨི་མོ་ཇི་ཞིག་སྤྲོད་དང་ཉམས་མྱོང་སྐར་མ་འཕར་མ་ཐོབ།",
+    "voiceAuto": "རང་འགུལ།",
+    "voiceAutoDescription": "ང་ཚོས་ཁྱེད་ལ་འཚོལ་ཐུབ་པའི་སྐད་གདངས་ཡག་ཤོས།",
+    "deviceVoicesHeader": "སྒྲིག་ཆས་འདིའི་ཐོག",
+    "deviceVoicesNote": "ཚིག་དང་དེ་བཞིན་སྐད་གདངས་ཀློག་པར་བཀོལ་ཆོག ཉན་པའི་ බොར་མས་པན་གྷི་ཡའི་སྐད་གདངས་གནས་པར་བྱེད།",
+    "serverVoicesHeader": "པན་གྷི་ཡའི་སྐད་གདངས།",
+    "voiceSample": "བཀྲ་ཤིས་བདེ་ལེགས། འདི་ནི་ངའི་སྐད་གདངས་ཡིན།",
+    "playVoiceSample": "དཔེ་མཚོན་ཞིག་གཏོང་བ།",
+    "noDeviceVoices": "སྒྲིག་ཆས་འདིར་{language}སྐད་གདངས་མེད།",
+    "addYourPhoto": "ཁྱེད་ཀྱི་པར་འཇུག",
+    "safeProfilePhotoTip": "སློབ་གྲོགས་ཚོས་མཐོང་ན་དགའ་བའི་པར་ཞིག་འདེམས་རོགས། ངོ་གདོང་གི་པར་ཡིན་མི་དགོས།",
+    "aboutMeSuggestion": "ཁྱེད་རང་གང་གི་སྐོར་ལ་གླེང་མོལ་བྱེད་ན་དགའ་པོ་ཡོད། དཔེར་ན། ལས་འཕྲོ། ཟ་ཆས། རོལ་མོ། འགྲུལ་བཞུད་ཀྱི་འཆར་གཞི་སོགས།",
+    "completeProfileNudge": "མཉམ་སྦྲེལ་བ་ཚོས་ཁྱེད་རང་ཤེས་རྟོགས་ཐུབ་ཆེད་པར་དང་ངོ་སྤྲོད་འགོད་རོགས།",
+    "orPickAnAvatar": "ཡང་ན་མིང་རྟགས་འདེམས་པ།",
     "owner": "བདག་པོ།",
     "makeOwnerDescription": "ཁྱེད་ཀྱིས་སྤྱོད་མཁན་འདི་བདག་པོ་བཟོས་རྗེས། ཁོང་ཚོས་དོ་དམ་པ་བསུབ་པ་དང་བདག་པོ་གཞན་བཟོ་ཐུབ་ལ། ཁྱེད་ཀྱིས་འདི་ཕྱིར་འཐེན་བྱེད་མི་ཐུབ་པ་ཡོང་སྲིད།",
     "removeOwnerDescription": "སྤྱོད་མཁན་འདིའི་ཆོག་མཆན་གྱི་གནས་རིམ་དམའ་རུ་བཏང་ན་བདག་པོའི་དབང་ཆ་འཕྲོག་རྒྱུ་ཡིན་པས། ཁོང་ཚོས་སླར་ཡང་འཛིན་སྐྱོང་པ་བསུབ་པ་དང་བདག་པོ་གཞན་བཟོ་མི་ཐུབ།"

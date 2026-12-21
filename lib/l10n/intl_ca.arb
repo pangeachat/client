@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:02.349466",
+    "@@last_modified": "2026-12-21 14:04:00.929215",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -9319,7 +9319,6 @@
     "welcome": "Benvingut",
     "courseRequest": "Sol·licitud de curs",
     "onboarding": "Integració",
-    "selectImageFromDevice": "Selecciona una imatge del dispositiu",
     "dinoAvatarLabel": "Un dinosaure amb ulleres de sol",
     "bearAvatarLabel": "Un ós amigable",
     "squidAvatarLabel": "Un calamar amb auriculars",
@@ -9354,10 +9353,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9549,7 +9544,7 @@
     "audioOnMessageClickToolName": "En fer clic al missatge",
     "audioOnMessageClickDescription": "Llegeix un missatge en veu alta en el teu idioma objectiu quan hi facis clic.",
     "audioSettingDisabledTitle": "Àudio de {toolName} desactivat",
-    "audioSettingDisabledBody": "Pots activar l'àudio de {toolName} a la configuració d'aprenentatge",
+    "audioSettingDisabledBody": "Pots activar l'àudio de {toolName} a la configuració d'àudio",
     "audioSettingDisabledEnable": "Activa",
     "rejoinedTheActivity": "🔄 {username} s'ha tornat a unir a aquesta activitat",
     "shareAnalytics": "Compartir analítiques",
@@ -10164,6 +10159,21 @@
     "activityCallAcceptChatRequest": "Acceptar sol·licitud de xat",
     "cancelDescriptionPlanNotStarted": "El teu pla de pagament encara no ha començat, així que no se't cobrarà. La teva prova gratuïta continua fins al {date}.",
     "callMicrophoneAskMessage": "Pangea Chat necessita el teu micròfon per a les trucades. Toca per permetre-ho.",
+    "modeTipVoiceMessage": "Prova d'enviar un missatge de veu: les paraules parlades guanyen XP addicional.",
+    "modeTipWordEmoji": "Toca una paraula i posa-li un emoji per guanyar XP addicional.",
+    "voiceAuto": "Automàtic",
+    "voiceAutoDescription": "La millor veu que puguem trobar per a tu",
+    "deviceVoicesHeader": "En aquest dispositiu",
+    "deviceVoicesNote": "Per a paraules i lectura en veu alta. El botó Escoltar manté una veu de Pangea.",
+    "serverVoicesHeader": "Veus de Pangea",
+    "voiceSample": "Hola! Així és com sono.",
+    "playVoiceSample": "Reproduir una mostra",
+    "noDeviceVoices": "Aquest dispositiu no té veus en {language}.",
+    "addYourPhoto": "Afegeix la teva foto",
+    "safeProfilePhotoTip": "Tria una foto que et sembli bé que vegin els companys de classe. No cal que sigui la teva cara.",
+    "aboutMeSuggestion": "De què t'agrada parlar? Aficions, menjar, música, plans de viatge...",
+    "completeProfileNudge": "Afegeix una foto i una biografia perquè els companys et puguin conèixer.",
+    "orPickAnAvatar": "o tria un avatar",
     "owner": "Propietari",
     "makeOwnerDescription": "Un cop facis aquest usuari propietari, podrà eliminar administradors i fer altres propietaris, i potser no podràs desfer-ho.",
     "removeOwnerDescription": "Rebaixar el nivell de permís d'aquest usuari eliminarà els privilegis de propietari, de manera que ja no podrà eliminar administradors ni fer altres propietaris."

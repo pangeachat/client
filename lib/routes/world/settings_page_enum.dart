@@ -5,9 +5,9 @@ enum SettingsPageEnum {
   profile,
   learning,
   style,
+  audio,
   notifications,
   devices,
-  chat,
   subscription,
   security,
   ignore,
@@ -43,12 +43,12 @@ enum SettingsPageEnum {
         return SettingsPageEnum.learning;
       case 'style':
         return SettingsPageEnum.style;
+      case 'audio':
+        return SettingsPageEnum.audio;
       case 'notifications':
         return SettingsPageEnum.notifications;
       case 'devices':
         return SettingsPageEnum.devices;
-      case 'chat':
-        return SettingsPageEnum.chat;
       case 'subscription':
         return SettingsPageEnum.subscription;
       case 'security':
@@ -73,12 +73,12 @@ enum SettingsPageEnum {
         return l10n.learningSettings;
       case SettingsPageEnum.style:
         return l10n.changeTheme;
+      case SettingsPageEnum.audio:
+        return l10n.audioSectionTitle;
       case SettingsPageEnum.notifications:
         return l10n.notifications;
       case SettingsPageEnum.devices:
         return l10n.devices;
-      case SettingsPageEnum.chat:
-        return l10n.chat;
       case SettingsPageEnum.subscription:
         return l10n.subscriptionManagement;
       case SettingsPageEnum.security:

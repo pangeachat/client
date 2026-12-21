@@ -2926,7 +2926,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-21 12:13:06.540477",
+    "@@last_modified": "2026-12-21 14:04:08.382226",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9967,7 +9967,6 @@
     "welcome": "Sveiki atvykę",
     "courseRequest": "Kurso prašymas",
     "onboarding": "Įvedimas",
-    "selectImageFromDevice": "Pasirinkite vaizdą iš įrenginio",
     "dinoAvatarLabel": "Dinozauras su akinių nuo saulės",
     "bearAvatarLabel": "Draugiškas lokys",
     "squidAvatarLabel": "Kalmaras su ausinėmis",
@@ -10002,10 +10001,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10197,7 +10192,7 @@
     "audioOnMessageClickToolName": "Paspaudus žinutę",
     "audioOnMessageClickDescription": "Perskaityti žinutę garsiai jūsų tiksline kalba, kai ją paspausite.",
     "audioSettingDisabledTitle": "{toolName} garsas išjungtas",
-    "audioSettingDisabledBody": "Galite įjungti {toolName} garsą savo mokymosi nustatymuose",
+    "audioSettingDisabledBody": "Galite įjungti {toolName} garsą savo garso nustatymuose",
     "audioSettingDisabledEnable": "Įjungti",
     "rejoinedTheActivity": "🔄 {username} vėl prisijungė prie šios veiklos",
     "shareAnalytics": "Bendrinti analizę",
@@ -10812,6 +10807,21 @@
     "activityCallAcceptChatRequest": "Priimti pokalbio užklausą",
     "cancelDescriptionPlanNotStarted": "Jūsų mokamas planas dar neprasidėjo, todėl mokestis nebus nuskaičiuotas. Jūsų nemokamas bandomasis laikotarpis tęsis iki {date}.",
     "callMicrophoneAskMessage": "„Pangea Chat“ reikalingas jūsų mikrofonas skambučiams. Bakstelėkite, kad leistumėte.",
+    "modeTipVoiceMessage": "Pabandykite siųsti balso pranešimą: ištarti žodžiai uždirba papildomų XP.",
+    "modeTipWordEmoji": "Bakstelėkite žodį ir suteikite jam jaustuką, kad uždirbtumėte papildomų XP.",
+    "voiceAuto": "Automatinis",
+    "voiceAutoDescription": "Geriausias balsas, kurį galime jums rasti",
+    "deviceVoicesHeader": "Šiame įrenginyje",
+    "deviceVoicesNote": "Žodžiams ir skaitymui balsu. Mygtukas „Klausytis“ išlaiko „Pangea“ balsą.",
+    "serverVoicesHeader": "Pangea balsai",
+    "voiceSample": "Sveiki! Štai kaip aš skambau.",
+    "playVoiceSample": "Groti pavyzdį",
+    "noDeviceVoices": "Šis įrenginys neturi {language} balsų.",
+    "addYourPhoto": "Pridėkite savo nuotrauką",
+    "safeProfilePhotoTip": "Pasirinkite nuotrauką, kurią norėtumėte, kad matytų klasės draugai. Tai nebūtinai turi būti jūsų veidas.",
+    "aboutMeSuggestion": "Apie ką mėgstate kalbėti? Pomėgiai, maistas, muzika, kelionių planai...",
+    "completeProfileNudge": "Pridėkite nuotrauką ir biografiją, kad partneriai galėtų jus pažinti.",
+    "orPickAnAvatar": "arba pasirinkite avatarą",
     "owner": "Savininkas",
     "makeOwnerDescription": "Paskyrę šį naudotoją savininku, jis galės pašalinti administratorius ir paskirti kitus savininkus, o jūs galite nebegalėti to anuliuoti.",
     "removeOwnerDescription": "Sumažinus šio naudotojo leidimų lygį, bus panaikintos savininko privilegijos, todėl jis nebegalės pašalinti administratorių ar paskirti kitų savininkų."

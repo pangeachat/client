@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-21 12:13:03.585622",
+    "@@last_modified": "2026-12-21 14:04:02.775294",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -9229,7 +9229,6 @@
     "welcome": "Tervetuloa",
     "courseRequest": "Kurssipyyntö",
     "onboarding": "Aloitus",
-    "selectImageFromDevice": "Valitse kuva laitteelta",
     "dinoAvatarLabel": "Aurinkolasillinen dinosaurus",
     "bearAvatarLabel": "Ystävällinen karhu",
     "squidAvatarLabel": "Kampela, jolla on kuulokkeet",
@@ -9264,10 +9263,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9459,7 +9454,7 @@
     "audioOnMessageClickToolName": "Viestin napsautuksesta",
     "audioOnMessageClickDescription": "Lue viesti ääneen kohdekielelläsi, kun napsautat sitä.",
     "audioSettingDisabledTitle": "{toolName}-ääni poissa käytöstä",
-    "audioSettingDisabledBody": "Voit ottaa {toolName}-äänen käyttöön oppimisasetuksistasi",
+    "audioSettingDisabledBody": "Voit ottaa {toolName}-äänen käyttöön ääniasetuksistasi",
     "audioSettingDisabledEnable": "Ota käyttöön",
     "rejoinedTheActivity": "🔄 {username} liittyi takaisin tähän aktiviteettiin",
     "shareAnalytics": "Jaa analytiikka",
@@ -10074,6 +10069,21 @@
     "activityCallAcceptChatRequest": "Hyväksy keskustelupyyntö",
     "cancelDescriptionPlanNotStarted": "Maksullinen tilauksesi ei ole vielä alkanut, joten sinua ei veloiteta. Ilmainen kokeilujaksosi jatkuu {date} asti.",
     "callMicrophoneAskMessage": "Pangea Chat tarvitsee mikrofonisi puheluita varten. Napauta salliaksesi sen.",
+    "modeTipVoiceMessage": "Kokeile ääniviestiä: puhutut sanat tuottavat lisä-XP:tä.",
+    "modeTipWordEmoji": "Napauta sanaa ja anna sille emoji ansaitaksesi lisä-XP:tä.",
+    "voiceAuto": "Automaattinen",
+    "voiceAutoDescription": "Paras ääni, jonka löydämme sinulle",
+    "deviceVoicesHeader": "Tällä laitteella",
+    "deviceVoicesNote": "Sanoille ja ääneen lukemiseen. Kuuntele-painike käyttää Pangea-ääntä.",
+    "serverVoicesHeader": "Pangea-äänet",
+    "voiceSample": "Hei! Kuulostan tältä.",
+    "playVoiceSample": "Kuuntele näyte",
+    "noDeviceVoices": "Tällä laitteella ei ole {language}-ääniä.",
+    "addYourPhoto": "Lisää kuvasi",
+    "safeProfilePhotoTip": "Valitse kuva, jonka haluat luokkatovereidesi näkevän. Sen ei tarvitse olla kasvosi.",
+    "aboutMeSuggestion": "Mistä pidät puhumisesta? Harrastukset, ruoka, musiikki, matkasuunnitelmat…",
+    "completeProfileNudge": "Lisää kuva ja esittely, jotta kumppanit voivat tutustua sinuun.",
+    "orPickAnAvatar": "tai valitse avatar",
     "owner": "Omistaja",
     "makeOwnerDescription": "Kun teet tästä käyttäjästä omistajan, hän voi poistaa ylläpitäjiä ja tehdä muista omistajia, etkä välttämättä voi kumota tätä.",
     "removeOwnerDescription": "Käyttäjän oikeustason alentaminen poistaa omistajan oikeudet, joten hän ei voi enää poistaa ylläpitäjiä tai tehdä muista omistajia."

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:05.541291",
+    "@@last_modified": "2026-12-21 14:04:06.946681",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -9385,7 +9385,6 @@
     "welcome": "환영합니다",
     "courseRequest": "강의 요청",
     "onboarding": "온보딩",
-    "selectImageFromDevice": "장치에서 이미지 선택",
     "dinoAvatarLabel": "선글라스를 쓴 공룡",
     "bearAvatarLabel": "친근한 곰",
     "squidAvatarLabel": "헤드폰을 쓴 오징어",
@@ -9420,10 +9419,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9615,7 +9610,7 @@
     "audioOnMessageClickToolName": "메시지 클릭 시",
     "audioOnMessageClickDescription": "메시지를 클릭하면 학습 언어로 소리 내어 읽습니다.",
     "audioSettingDisabledTitle": "{toolName} 오디오 비활성화됨",
-    "audioSettingDisabledBody": "학습 설정에서 {toolName} 오디오를 활성화할 수 있습니다",
+    "audioSettingDisabledBody": "오디오 설정에서 {toolName} 오디오를 활성화할 수 있습니다.",
     "audioSettingDisabledEnable": "활성화",
     "rejoinedTheActivity": "🔄 {username}님이 활동에 다시 참여했습니다",
     "shareAnalytics": "분석 공유",
@@ -10230,6 +10225,21 @@
     "activityCallAcceptChatRequest": "채팅 요청 수락",
     "cancelDescriptionPlanNotStarted": "유료 플랜이 아직 시작되지 않았으므로 요금이 청구되지 않습니다. 무료 체험은 {date}까지 계속됩니다.",
     "callMicrophoneAskMessage": "Pangea Chat 통화에 마이크가 필요합니다. 탭하여 허용하세요.",
+    "modeTipVoiceMessage": "음성 메시지를 보내보세요. 말하기 연습으로 추가 XP를 얻을 수 있습니다.",
+    "modeTipWordEmoji": "단어를 탭하고 이모티콘을 추가하여 추가 XP를 얻으세요.",
+    "voiceAuto": "자동",
+    "voiceAutoDescription": "가장 적합한 음성",
+    "deviceVoicesHeader": "이 기기에서",
+    "deviceVoicesNote": "단어 및 소리 내어 읽기용. 듣기 버튼은 Pangea 음성을 유지합니다.",
+    "serverVoicesHeader": "Pangea 음성",
+    "voiceSample": "안녕하세요! 제 목소리는 이렇습니다.",
+    "playVoiceSample": "샘플 재생",
+    "noDeviceVoices": "이 기기에는 {language} 음성이 없습니다.",
+    "addYourPhoto": "사진 추가",
+    "safeProfilePhotoTip": "반 친구들이 보아도 괜찮은 사진을 선택하세요. 꼭 본인 얼굴일 필요는 없습니다.",
+    "aboutMeSuggestion": "무엇에 대해 이야기하는 것을 좋아하시나요? 취미, 음식, 음악, 여행 계획 등...",
+    "completeProfileNudge": "파트너들이 회원님을 알아볼 수 있도록 사진과 자기소개를 추가하세요.",
+    "orPickAnAvatar": "또는 아바타 선택",
     "owner": "소유자",
     "makeOwnerDescription": "이 사용자를 소유자로 지정하면 관리자를 제거하고 다른 소유자를 지정할 수 있으며, 이 작업은 취소할 수 없습니다.",
     "removeOwnerDescription": "이 사용자의 권한 수준을 낮추면 소유자 권한이 제거되므로 더 이상 관리자를 제거하거나 다른 소유자를 만들 수 없습니다."
