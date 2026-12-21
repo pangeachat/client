@@ -1281,7 +1281,7 @@
     "inviteDesc": "Med brukernavn, kode eller lenke",
     "editCourseDesc": "Her kan du redigere kurstittel, beskrivelse osv.",
     "permissionsDesc": "Angi tillatelser som hvem som kan invitere brukere, sende meldinger, opprette chatter osv.",
-    "deleteDesc": "Kun administratorer kan slette et kurs. Dette er en destruktiv handling som fjerner alle brukere og sletter alle valgte chatter innenfor kurset. Fortsett med forsiktighet.",
+    "deleteDesc": "Kun kurseieren kan slette et kurs. Dette er en destruktiv handling som fjerner alle brukere og sletter alle valgte chatter innenfor kurset. Fortsett med forsiktighet.",
     "whatNow": "Hva nå?",
     "chooseNextActivity": "Velg din neste aktivitet!",
     "letsGo": "La oss dra",

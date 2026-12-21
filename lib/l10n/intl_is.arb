@@ -1281,7 +1281,7 @@
     "inviteDesc": "Eftir notandanafni, með kóða eða hlekk",
     "editCourseDesc": "Hér getur þú breytt titli námskeiðs, lýsingu o.s.frv.",
     "permissionsDesc": "Stilltu heimildir eins og hverjir geta boðið notendum, sent skilaboð, búið til spjallrásir o.s.frv.",
-    "deleteDesc": "Aðeins stjórnendur geta eytt námskeiði. Þetta er eyðileggjandi aðgerð sem fjarlægir alla notendur og eyðir öllum völdum spjallrásum innan námskeiðsins. Farið varlega.",
+    "deleteDesc": "Aðeins eigandi námskeiðsins getur eytt því. Þetta er óafturkræf aðgerð sem fjarlægir alla notendur og eyðir öllum völdum spjallrásum innan námskeiðsins. Farið varlega.",
     "whatNow": "Hvað nú?",
     "chooseNextActivity": "Veldu næsta verkefni þitt!",
     "letsGo": "Förum af stað",

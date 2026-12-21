@@ -3265,7 +3265,7 @@
     "inviteDesc": "Kullanıcı adı, kod veya bağlantı ile",
     "editCourseDesc": "Burada kurs başlığını, açıklamasını vb. düzenleyebilirsiniz.",
     "permissionsDesc": "Kimin kullanıcı davet edebileceği, mesaj gönderebileceği, sohbet oluşturabileceği gibi izinleri ayarlayın.",
-    "deleteDesc": "Sadece yöneticiler kursu silebilir. Bu, tüm kullanıcıları kaldıran ve kurs içindeki tüm seçili sohbetleri silen yıkıcı bir işlemdir. Dikkatli ilerleyin.",
+    "deleteDesc": "Sadece kurs sahibi bir kursu silebilir. Bu, tüm kullanıcıları kaldıran ve kurstaki seçili tüm sohbetleri silen yıkıcı bir eylemdir. Dikkatli ilerleyin.",
     "whatNow": "Şimdi ne olacak?",
     "chooseNextActivity": "Bir sonraki etkinliğinizi seçin!",
     "letsGo": "Hadi başlayalım",

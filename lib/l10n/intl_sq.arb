@@ -1281,7 +1281,7 @@
     "inviteDesc": "Me emër përdoruesi, me kod ose lidhje",
     "editCourseDesc": "Këtu mund të ndryshoni titullin e kursit, përshkrimin, etj.",
     "permissionsDesc": "Vendosni lejet si kush mund të ftojë përdorues, të dërgojë mesazhe, të krijojë biseda, etj.",
-    "deleteDesc": "Vetëm administratorët mund të fshijnë një kurs. Ky është një veprim shkatërrues që largon të gjithë përdoruesit dhe fshin të gjitha bisedat e zgjedhura brenda kursit. Vazhdoni me kujdes.",
+    "deleteDesc": "Vetëm pronari i kursit mund ta fshijë një kurs. Ky është një veprim shkatërrues që largon të gjithë përdoruesit dhe fshin të gjitha bisedat e zgjedhura brenda kursit. Vazhdoni me kujdes.",
     "whatNow": "Çfarë tani?",
     "chooseNextActivity": "Zgjidhni aktivitetin tuaj të radhës!",
     "letsGo": "Le të shkojmë",

@@ -3451,7 +3451,7 @@
     "inviteDesc": "Glaoigh ar ainm úsáideora, cód nó nasc",
     "editCourseDesc": "Anseo is féidir leat teideal na cúrsa, cur síos, srl. a chur in eagar",
     "permissionsDesc": "Socraigh ceadanna mar cé a d'fhéadfadh cuireadh a thabhairt do dhaoine, teachtaireachtaí a sheoladh, comhráite a chruthú, srl.",
-    "deleteDesc": "Ní féidir le haon riarthóirí cúrsa a scriosadh ach amháin. Is gníomh díobhálach é seo a bhaint go léir na húsáideoirí agus a scriosadh na comhráite uile roghnaithe laistigh den chúrsa. Bí cúramach le do thoil.",
+    "deleteDesc": "Ní féidir ach le húinéir an chúrsa cúrsa a scriosadh. Gníomh millteach is ea é seo a bhaineann gach úsáideoir agus a scriosann gach comhrá roghnaithe laistigh den chúrsa. Lean ar aghaidh go cúramach.",
     "whatNow": "Cad atá le déanamh anois?",
     "chooseNextActivity": "Roghnaigh do chéad ghníomhaíocht eile!",
     "letsGo": "Téimis",

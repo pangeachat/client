@@ -3349,7 +3349,7 @@
     "inviteDesc": "Felhasználónév, kód vagy link alapján",
     "editCourseDesc": "Itt szerkesztheted a kurzus címét, leírását stb.",
     "permissionsDesc": "Állíts be jogosultságokat, például ki küldhet meghívókat, üzeneteket, csoportokat hozhat létre stb.",
-    "deleteDesc": "Csak az adminok törölhetnek kurzust. Ez egy destruktív művelet, amely minden felhasználót eltávolít és törli az összes kiválasztott csoportot a kurzuson belül. Légy óvatos.",
+    "deleteDesc": "Csak a kurzus tulajdonosa törölhet kurzust. Ez egy visszafordíthatatlan művelet, amely eltávolítja az összes felhasználót és törli az összes kiválasztott csevegést a kurzuson belül. Óvatosan járjon el.",
     "whatNow": "Most mi?",
     "chooseNextActivity": "Válaszd ki a következő tevékenységet!",
     "letsGo": "Indulj el",

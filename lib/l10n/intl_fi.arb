@@ -3424,7 +3424,7 @@
     "inviteDesc": "Kutsulla käyttäjänimellä, koodilla tai linkillä",
     "editCourseDesc": "Täällä voit muokata kurssin otsikkoa, kuvausta jne.",
     "permissionsDesc": "Aseta oikeudet, kuten kuka voi kutsua käyttäjiä, lähettää viestejä, luoda keskusteluja jne.",
-    "deleteDesc": "Vain ylläpitäjät voivat poistaa kurssin. Tämä on tuhoava toimenpide, joka poistaa kaikki käyttäjät ja poistaa kaikki valitut keskustelut kurssin sisällä. Toimi varoen.",
+    "deleteDesc": "Vain kurssin omistaja voi poistaa kurssin. Tämä on peruuttamaton toimenpide, joka poistaa kaikki käyttäjät ja kaikki valitut keskustelut kurssilta. Jatka varoen.",
     "whatNow": "Mitä nyt?",
     "chooseNextActivity": "Valitse seuraava toimintosi!",
     "letsGo": "Lähdetään",

@@ -3445,7 +3445,7 @@
     "inviteDesc": "Door gebruikersnaam, code of link",
     "editCourseDesc": "Hier kunt u de cursusnaam, beschrijving, enz. bewerken.",
     "permissionsDesc": "Stel machtigingen in zoals wie gebruikers kan uitnodigen, berichten kan sturen, chats kan maken, enz.",
-    "deleteDesc": "Alleen beheerders kunnen een cursus verwijderen. Dit is een destructieve actie die alle gebruikers verwijdert en alle geselecteerde chats binnen de cursus verwijdert. Ga voorzichtig te werk.",
+    "deleteDesc": "Alleen de eigenaar van de cursus kan een cursus verwijderen. Dit is een destructieve actie die alle gebruikers verwijdert en alle geselecteerde chats binnen de cursus wist. Ga voorzichtig te werk.",
     "whatNow": "Wat nu?",
     "chooseNextActivity": "Kies je volgende activiteit!",
     "letsGo": "Laten we gaan",

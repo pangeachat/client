@@ -1971,7 +1971,7 @@
     "inviteDesc": "Sa pamamagitan ng username, code, o link",
     "editCourseDesc": "Dito maaari mong i-edit ang pamagat ng kurso, paglalarawan, atbp.",
     "permissionsDesc": "Itakda ang mga pahintulot tulad ng kung sino ang maaaring mag-imbita ng mga user, magpadala ng mga mensahe, lumikha ng mga usapan, atbp.",
-    "deleteDesc": "Tanging mga admin lamang ang maaaring magtanggal ng kurso. Ito ay isang mapanirang aksyon na nag-aalis ng lahat ng mga user at nagtatanggal ng lahat ng napiling usapan sa loob ng kurso. Mag-ingat sa pagproseso.",
+    "deleteDesc": "Ang may-ari lang ng kurso ang puwedeng mag-delete ng kurso. Ito ay isang mapanirang aksyon na nagtatanggal sa lahat ng user at nagde-delete sa lahat ng napiling chat sa loob ng kurso. Magpatuloy nang may pag-iingat.",
     "whatNow": "Ano na ngayon?",
     "chooseNextActivity": "Piliin ang iyong susunod na aktibidad!",
     "letsGo": "Tara na",

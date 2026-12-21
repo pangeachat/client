@@ -1264,7 +1264,7 @@
     "inviteDesc": "Per nomine de usator, per codice o ligamine",
     "editCourseDesc": "Ici tu pote modificar le titulo del curso, description, etc.",
     "permissionsDesc": "Configura le permissiones como qui pote invitar usatores, mandar message, crear chats, etc.",
-    "deleteDesc": "Solo le administratores pote delere un curso. Iste es un action destructive que remove tote le usatores e delere tote le chats selectate in le curso. Procede con cautela.",
+    "deleteDesc": "Solmente le proprietario del curso pote deler un curso. Isto es un action destructive que remove tote le usatores e dele tote le chats seligite intra le curso. Procede con caution.",
     "whatNow": "Que face ora?",
     "chooseNextActivity": "Selige tu proxime activitate!",
     "letsGo": "Iscamos",

@@ -1281,7 +1281,7 @@
     "inviteDesc": "Deur gebruikersnaam, kode of skakel",
     "editCourseDesc": "Hier kan jy die kursustitel, beskrywing, ens. wysig.",
     "permissionsDesc": "Stel toestemmings soos wie gebruikers kan nooi, boodskappe kan stuur, kletse kan skep, ens.",
-    "deleteDesc": "Slegs administrateurs kan 'n kursus uitvee. Hierdie is 'n vernietigende aksie wat alle gebruikers verwyder en alle geselekteerde kletse binne die kursus uitvee. Gaan versigtig voort.",
+    "deleteDesc": "Slegs die kursuseienaar kan 'n kursus uitvee. Dit is 'n vernietigende aksie wat alle gebruikers verwyder en alle geselekteerde kletse binne die kursus uitvee. Gaan versigtig voort.",
     "whatNow": "Wat nou?",
     "chooseNextActivity": "Kies jou volgende aktiwiteit!",
     "letsGo": "Kom ons gaan",

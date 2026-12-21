@@ -2636,7 +2636,7 @@
     "inviteDesc": "Po korisničkom imenu, po kodu ili linku",
     "editCourseDesc": "Ovde možete izmeniti naslov kursa, opis, itd.",
     "permissionsDesc": "Postavite dozvole kao što su ko može pozvati korisnike, slati poruke, kreirati chatove, itd.",
-    "deleteDesc": "Samo administratori mogu obrisati kurs. Ovo je destruktivna radnja koja uklanja sve korisnike i briše sve odabrane chatove unutar kursa. Budite oprezni.",
+    "deleteDesc": "Samo vlasnik kursa može da obriše kurs. Ovo je destruktivna radnja koja uklanja sve korisnike i briše sve odabrane razgovore unutar kursa. Postupite oprezno.",
     "whatNow": "Шта сада?",
     "chooseNextActivity": "Изаберите следећу активност!",
     "letsGo": "Крећемо",
