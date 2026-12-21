@@ -9,8 +9,11 @@ import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/routes/home/join_course_badge.dart';
 
 /// Which page the invitation card is on, which picks a teacher's line: the
-/// welcome screen and the sign-up page say the course is linked to the
-/// address; the login page keeps the shorter line.
+/// welcome screen suggests the address to create the account with, the
+/// sign-up page names the address the course was set up for, and the login
+/// page keeps the shorter line. None says another address cannot claim:
+/// any account that uses the claim link gets the course (knock-with-code §
+/// Claiming a course); the address matters when the link is lost.
 enum InvitationNoticePlace { welcome, signup, login }
 
 /// The invitation card on the welcome, sign-up and login pages (SPEC §4

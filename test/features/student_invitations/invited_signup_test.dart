@@ -308,12 +308,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Join Spanish 101'), findsOneWidget);
-      // #10105: the sign-up page says the course is linked to the address.
+      // #10105: the sign-up page names the address the course was set up
+      // for, without saying another address cannot claim it.
       expect(
-        find.text(
-          'Your course is linked to $invited. '
-          'Sign up with this address to claim it.',
-        ),
+        find.text('Your course was set up for $invited.'),
         findsOneWidget,
       );
       expect(

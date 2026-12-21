@@ -6517,9 +6517,9 @@
             }
         }
     },
-    "courseInviteSignupHint": "Your course is linked to {email}. Sign up with this address to claim it.",
+    "courseInviteSignupHint": "Your course was set up for {email}.",
     "@courseInviteSignupHint": {
-        "description": "Line on the same course card on the sign-up page, for a teacher who opened the link to a course made for them. Claiming makes the course theirs. The placeholder is the email address the course is linked to.",
+        "description": "Line on the course card on the sign-up page, for a teacher who opened the link to a course made for them. The placeholder is the email address the course was requested from. Any account that signs up through the link claims the course, so this says which address the course was set up for and does not require it: that address is the one that claims the course at sign-in if the link is lost.",
         "placeholders": {
             "email": {
                 "type": "String"
