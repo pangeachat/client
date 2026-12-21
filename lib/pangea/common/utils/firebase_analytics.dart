@@ -82,8 +82,10 @@ class GoogleAnalytics {
         name: 'client_version',
         value: packageInfo.version,
       );
-    } catch (error) {
-      debugPrint('Unable to set analytics client version: $error');
+    } catch (e, s) {
+      // Analytics starts without the version property; reported so a build
+      // whose events lack it can be traced here.
+      ErrorHandler.logError(e: e, s: s, data: {'step': 'client-version'});
     }
   }
 
