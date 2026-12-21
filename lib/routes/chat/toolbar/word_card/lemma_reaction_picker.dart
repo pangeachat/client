@@ -13,7 +13,7 @@ import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
-import 'package:fluffychat/pangea/common/widgets/shimmer_background.dart';
+import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/lemmas/lemma_meaning_builder.dart';
 import 'package:fluffychat/routes/analytics/analytics_navigation_util.dart';
@@ -309,7 +309,7 @@ class LemmaReactionPickerState extends State<LemmaReactionPicker>
                       : flip,
                   child: Stack(
                     children: [
-                      ShimmerBackground(
+                      PulsingGlow(
                         enabled: enabled && _selectedEmoji == null,
                         child: CompositedTransformTarget(
                           link: MatrixState.pAnyState
