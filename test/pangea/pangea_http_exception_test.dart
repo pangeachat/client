@@ -352,6 +352,15 @@ void main() {
         ),
         SentryLevel.error,
       );
+      expect(
+        PangeaHttpException.severityOf(
+          MatrixException.fromJson({
+            'errcode': 'ORG.EXAMPLE.OTHER',
+            'error': 'No known servers',
+          }),
+        ),
+        SentryLevel.error,
+      );
     });
 
     test('non-HTTP failures are errors', () {

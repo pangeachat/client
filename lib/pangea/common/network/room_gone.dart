@@ -6,9 +6,10 @@ import 'package:matrix/matrix.dart';
 /// reads as the 404 it is (CLIENT-EQ2).
 ///
 /// Matched on the message: the SDK's [MatrixException] keeps no status code,
-/// and M_UNKNOWN covers unrelated failures.
+/// and M_UNKNOWN covers unrelated failures. The raw errcode is compared because
+/// [MatrixException.error] reads any errcode it does not know as M_UNKNOWN.
 extension RoomGone on MatrixException {
   bool get isRoomGone =>
-      error == MatrixError.M_UNKNOWN &&
+      errcode == MatrixError.M_UNKNOWN.name &&
       errorMessage.contains('No known servers');
 }
