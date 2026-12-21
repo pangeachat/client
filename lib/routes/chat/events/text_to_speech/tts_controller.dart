@@ -332,6 +332,19 @@ class TtsController {
 
   static Future<void> forceStop() async => _stop();
 
+  /// Stops a voice sample, including one still loading, which would
+  /// otherwise play after the voice list closed.
+  static Future<void> stopVoiceSample() async {
+    _requestCounter++;
+    _activeRequestId = null;
+    await _stop();
+  }
+
+  /// Whether this device has a voice named [name], from the voices last read
+  /// from the engine.
+  static bool hasDeviceVoice(String name) =>
+      _voices.any((v) => v['name'] == name);
+
   static Future<void> stop({
     required String text,
     required String langCode,
@@ -776,10 +789,14 @@ class TtsController {
         // time spent failing and switching routes is banked as audio heard.
         if (!success) onPlaybackAborted?.call();
 
-        final allowFallback = TtsRouting.allowDeviceFallback(
-          hasPhoneme: ttsPhoneme != null,
-          hasVoice: selection.hasVoice,
-        );
+        // Read-aloud reaches the backend only for a picked server voice, and
+        // stays silent rather than fall back to a poor device voice.
+        final allowFallback =
+            TtsRouting.allowDeviceFallback(
+              hasPhoneme: ttsPhoneme != null,
+              hasVoice: selection.hasVoice,
+            ) &&
+            (allowChoreoPlay || selection.isKnownGood);
         if (!success && allowFallback && _isCurrentRequestId(requestId)) {
           _log('tryToSpeak: speaking from device on backend failure', tid);
           final rescued = await _speakFromDevice(

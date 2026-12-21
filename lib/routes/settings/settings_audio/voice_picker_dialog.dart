@@ -72,12 +72,14 @@ class _VoicePickerDialogState extends State<VoicePickerDialog> {
 
   /// The sample is spoken in the target language, so it is read from that
   /// language's strings, and from the learner's own where the app has none.
-  Future<String> _sampleText(L10n fallback) async {
+  Future<String> _sampleText() async {
     final base = widget.language.langCode.split('-').first;
     final supported = L10n.supportedLocales.any((l) => l.languageCode == base);
+    // Numbers are read in the voice's own language, so they make a sample
+    // of any language the app has no strings for.
     return supported
         ? (await lookupL10n(Locale(base))).voiceSample
-        : fallback.voiceSample;
+        : '1, 2, 3, 4, 5';
   }
 
   Widget _sampleButton(
@@ -85,22 +87,25 @@ class _VoicePickerDialogState extends State<VoicePickerDialog> {
     String? deviceVoice,
     String? serverVoice,
   }) {
-    final l10n = L10n.of(context);
     return IconButton(
       icon: const Icon(Icons.play_arrow_outlined),
-      tooltip: l10n.playVoiceSample,
-      onPressed: () async => TtsController.playVoiceSample(
-        await _sampleText(l10n),
-        langCode: widget.language.langCode,
-        deviceVoice: deviceVoice,
-        serverVoice: serverVoice,
-      ),
+      tooltip: L10n.of(context).playVoiceSample,
+      onPressed: () async {
+        final text = await _sampleText();
+        if (!mounted) return;
+        await TtsController.playVoiceSample(
+          text,
+          langCode: widget.language.langCode,
+          deviceVoice: deviceVoice,
+          serverVoice: serverVoice,
+        );
+      },
     );
   }
 
   @override
   void dispose() {
-    TtsController.forceStop();
+    TtsController.stopVoiceSample();
     super.dispose();
   }
 

@@ -544,6 +544,18 @@ void main() {
       expect(find.text('Mónica'), findsOneWidget, reason: 'the tile names it');
     });
 
+    testWidgets('a picked voice the device no longer has shows as Auto', (
+      tester,
+    ) async {
+      await AppSettings.deviceVoicePicks.setItem(jsonEncode({'es': 'Jorge'}));
+      final viewModel = makeViewModel();
+      await pumpSection(tester, viewModel);
+
+      expect(viewModel.pickedDeviceVoice, isNull);
+      expect(find.text('Auto'), findsOneWidget);
+      expect(find.text('Jorge'), findsNothing);
+    });
+
     testWidgets('Auto clears this device\'s pick and the profile\'s', (
       tester,
     ) async {

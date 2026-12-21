@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'package:collection/collection.dart';
 import 'package:country_picker/country_picker.dart';
 
 import 'package:fluffychat/features/instructions/instruction_settings.dart';
@@ -63,15 +64,21 @@ class LearningSettingsViewModel extends ChangeNotifier {
     final synced = MatrixState.pangeaController.userController.profile;
     if (synced == _updatedProfile) return;
 
-    final targetLanguageChanged =
+    // The voice gate is per language and passes for a picked server voice,
+    // which playback reads from the synced profile, so either change re-runs
+    // it.
+    final rerunVoiceGate =
         synced.userSettings.targetLanguage !=
-        _updatedProfile.userSettings.targetLanguage;
+            _updatedProfile.userSettings.targetLanguage ||
+        !const MapEquality<String, String>().equals(
+          synced.toolSettings.serverVoices,
+          _updatedProfile.toolSettings.serverVoices,
+        );
 
     _updatedProfile = synced;
     notifyListeners();
 
-    // The voice gate is per-language, so a new target language re-runs it.
-    if (targetLanguageChanged) refreshKnownGoodVoice();
+    if (rerunVoiceGate) refreshKnownGoodVoice();
   }
 
   bool get hasResetTooltips => _hasResetTooltips;
@@ -90,10 +97,10 @@ class LearningSettingsViewModel extends ChangeNotifier {
         langCode != null && await TtsController.hasKnownGoodVoiceFor(langCode);
     // The engine query outlives a page the learner backs out of.
     if (_disposed) return hasVoice;
-    if (hasVoice != _hasKnownGoodVoice) {
-      _hasKnownGoodVoice = hasVoice;
-      notifyListeners();
-    }
+    _hasKnownGoodVoice = hasVoice;
+    // Always: the query also refreshed the device's voices, which decide
+    // whether a picked device voice still shows.
+    notifyListeners();
     return hasVoice;
   }
 
@@ -107,10 +114,12 @@ class LearningSettingsViewModel extends ChangeNotifier {
   }
 
   /// The device voice the learner picked on this device for the selected
-  /// target language, or null.
+  /// target language, or null, as it is when the device no longer has that
+  /// voice and playback is Auto.
   String? get pickedDeviceVoice {
     final langCode = selectedTargetLanguage?.langCode;
-    return langCode == null ? null : TtsVoicePicks.deviceVoices[langCode];
+    final name = langCode == null ? null : TtsVoicePicks.deviceVoices[langCode];
+    return name != null && TtsController.hasDeviceVoice(name) ? name : null;
   }
 
   /// Saves the learner's voice for the selected target language (#10025): a
