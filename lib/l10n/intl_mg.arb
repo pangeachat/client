@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-19 11:19:09.274864",
+    "@@last_modified": "2026-12-21 12:13:06.832224",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Najanona ny fandraisam-peo",
     "activityCallSendChatRequest": "Alefaso ny fangatahana hiresaka",
     "activityCallChatRequestSent": "Voaray ny fangatahana hiresaka",
-    "activityCallAcceptChatRequest": "Ekeho ny fangatahana hiresaka"
+    "activityCallAcceptChatRequest": "Ekeho ny fangatahana hiresaka",
+    "cancelDescriptionPlanNotStarted": "Tsy mbola nanomboka ny drafitra karamanao, ka tsy ho voaloa ianao. Mitohy hatramin'ny {date} ny andrana maimaim-poana anao."
 }

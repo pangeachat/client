@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-19 11:19:09.937715",
+    "@@last_modified": "2026-12-21 12:13:08.874255",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "रेकर्डिङ रोकियो",
     "activityCallSendChatRequest": "च्याट अनुरोध पठाउनुहोस्",
     "activityCallChatRequestSent": "च्याट अनुरोध पठाइयो",
-    "activityCallAcceptChatRequest": "च्याट अनुरोध स्वीकार गर्नुहोस्"
+    "activityCallAcceptChatRequest": "च्याट अनुरोध स्वीकार गर्नुहोस्",
+    "cancelDescriptionPlanNotStarted": "तपाईंको सशुल्क योजना अझै सुरु भएको छैन, त्यसैले तपाईंलाई शुल्क लाग्ने छैन। तपाईंको निःशुल्क परीक्षण {date} सम्म जारी रहनेछ।"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-19 11:19:06.517025",
+    "@@last_modified": "2026-12-21 12:13:02.801041",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Recordio wedi'i oedi",
     "activityCallSendChatRequest": "Anfon cais sgwrsio",
     "activityCallChatRequestSent": "Cais sgwrsio wedi'i anfon",
-    "activityCallAcceptChatRequest": "Derbyn cais sgwrsio"
+    "activityCallAcceptChatRequest": "Derbyn cais sgwrsio",
+    "cancelDescriptionPlanNotStarted": "Nid yw eich cynllun taledig wedi dechrau eto, felly ni chodir tâl arnoch. Mae eich treial am ddim yn parhau tan {date}."
 }

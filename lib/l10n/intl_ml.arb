@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-19 11:19:09.445823",
+    "@@last_modified": "2026-12-21 12:13:07.057793",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "റെക്കോർഡിംഗ് താൽക്കാലികമായി നിർത്തി",
     "activityCallSendChatRequest": "ചാറ്റ് അഭ്യർത്ഥന അയയ്ക്കുക",
     "activityCallChatRequestSent": "ചാറ്റ് അഭ്യർത്ഥന അയച്ചു",
-    "activityCallAcceptChatRequest": "ചാറ്റ് അഭ്യർത്ഥന അംഗീകരിക്കുക"
+    "activityCallAcceptChatRequest": "ചാറ്റ് അഭ്യർത്ഥന അംഗീകരിക്കുക",
+    "cancelDescriptionPlanNotStarted": "നിങ്ങളുടെ പെയ്ഡ് പ്ലാൻ ഇതുവരെ ആരംഭിച്ചിട്ടില്ല, അതിനാൽ നിങ്ങൾക്ക് നിരക്ക് ഈടാക്കില്ല. നിങ്ങളുടെ സൗജന്യ ട്രയൽ {date} വരെ തുടരും."
 }

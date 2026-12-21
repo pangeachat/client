@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-19 11:19:09.856841",
+    "@@last_modified": "2026-12-21 12:13:07.822542",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Opptaket er satt på pause",
     "activityCallSendChatRequest": "Send chatforespørsel",
     "activityCallChatRequestSent": "Chatforespørsel sendt",
-    "activityCallAcceptChatRequest": "Godta chatforespørsel"
+    "activityCallAcceptChatRequest": "Godta chatforespørsel",
+    "cancelDescriptionPlanNotStarted": "Din betalte plan har ikke startet ennå, så du blir ikke belastet. Din gratis prøveperiode fortsetter til {date}."
 }

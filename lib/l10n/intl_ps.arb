@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-19 11:19:10.326200",
+    "@@last_modified": "2026-12-21 12:13:08.429694",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "ثبتول ودرول شول",
     "activityCallSendChatRequest": "د خبرو اترو غوښتنه واستوئ",
     "activityCallChatRequestSent": "د خبرو اترو غوښتنه واستول شوه",
-    "activityCallAcceptChatRequest": "د خبرو اترو غوښتنه ومنئ"
+    "activityCallAcceptChatRequest": "د خبرو اترو غوښتنه ومنئ",
+    "cancelDescriptionPlanNotStarted": "ستاسو تادیه شوی پلان تر اوسه نه دی پیل شوی، نو تاسو به چارج نه شئ. ستاسو وړیا آزموینه تر {date} پورې دوام لري."
 }

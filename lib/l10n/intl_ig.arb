@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-19 11:19:08.143763",
+    "@@last_modified": "2026-12-21 12:13:05.255025",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Ndekọ akwụsịla",
     "activityCallSendChatRequest": "Zipụ arịrịọ nkata",
     "activityCallChatRequestSent": "Ezipụla arịrịọ nkata",
-    "activityCallAcceptChatRequest": "Nara arịrịọ nkata"
+    "activityCallAcceptChatRequest": "Nara arịrịọ nkata",
+    "cancelDescriptionPlanNotStarted": "Atụmatụ ịkwụ ụgwọ gị amalitabeghị, yabụ na agaghị ana gị ụgwọ. Nnwale n'efu gị ga-aga n'ihu ruo {date}."
 }

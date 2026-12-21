@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-19 11:19:09.164742",
+    "@@last_modified": "2026-12-21 12:13:06.136544",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Registratio intermissa",
     "activityCallSendChatRequest": "Mitte chat rogationem",
     "activityCallChatRequestSent": "Rogatio colloquii missa",
-    "activityCallAcceptChatRequest": "Accipe nuntium"
+    "activityCallAcceptChatRequest": "Accipe nuntium",
+    "cancelDescriptionPlanNotStarted": "Consilium tuum solutum nondum inceptum est, ergo non oneraberis. Tua probatio gratuita usque ad {date} pergit."
 }

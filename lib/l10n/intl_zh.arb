@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-19 11:19:12.395697",
+    "@@last_modified": "2026-12-21 12:13:12.079945",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10036,5 +10036,6 @@
     "recordingPaused": "录音已暂停",
     "activityCallSendChatRequest": "发送聊天请求",
     "activityCallChatRequestSent": "聊天请求已发送",
-    "activityCallAcceptChatRequest": "接受聊天请求"
+    "activityCallAcceptChatRequest": "接受聊天请求",
+    "cancelDescriptionPlanNotStarted": "您的付费计划尚未开始，因此不会向您收费。您的免费试用将持续到 {date}。"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-19 11:19:05.882737",
+    "@@last_modified": "2026-12-21 12:13:01.895540",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Yazı dayandırıldı",
     "activityCallSendChatRequest": "Söhbət sorğusu göndər",
     "activityCallChatRequestSent": "Söhbət sorğusu göndərildi",
-    "activityCallAcceptChatRequest": "Söhbət sorğusunu qəbul et"
+    "activityCallAcceptChatRequest": "Söhbət sorğusunu qəbul et",
+    "cancelDescriptionPlanNotStarted": "Ödənişli planınız hələ başlamayıb, ona görə də sizdən ödəniş tutulmayacaq. Pulsuz sınaq müddətiniz {date} tarixinə qədər davam edir."
 }

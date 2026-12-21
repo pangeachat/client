@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-19 11:19:06.502621",
+    "@@last_modified": "2026-12-21 12:13:02.549541",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10023,5 +10023,6 @@
     "recordingPaused": "Aufnahme pausiert",
     "activityCallSendChatRequest": "Chat-Anfrage senden",
     "activityCallChatRequestSent": "Chat-Anfrage gesendet",
-    "activityCallAcceptChatRequest": "Chat-Anfrage annehmen"
+    "activityCallAcceptChatRequest": "Chat-Anfrage annehmen",
+    "cancelDescriptionPlanNotStarted": "Ihr kostenpflichtiger Plan hat noch nicht begonnen, daher wird Ihnen nichts berechnet. Ihre kostenlose Testphase läuft noch bis zum {date}."
 }

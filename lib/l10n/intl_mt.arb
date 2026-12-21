@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-19 11:19:09.865435",
+    "@@last_modified": "2026-12-21 12:13:07.517077",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Ir-reġistrazzjoni waqfet",
     "activityCallSendChatRequest": "Ibgħat talba għal chat",
     "activityCallChatRequestSent": "Talba għal chat mibgħuta",
-    "activityCallAcceptChatRequest": "Aċċetta t-talba taċ-chat"
+    "activityCallAcceptChatRequest": "Aċċetta t-talba taċ-chat",
+    "cancelDescriptionPlanNotStarted": "Il-pjan imħallas tiegħek għadu ma bediex, allura ma tiġix iċċarġjat. Il-prova b'xejn tiegħek tkompli sa {date}."
 }

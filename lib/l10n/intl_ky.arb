@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-19 11:19:08.903528",
+    "@@last_modified": "2026-12-21 12:13:06.271528",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Жазуу тындырылды",
     "activityCallSendChatRequest": "Чат суроосун жөнөтүү",
     "activityCallChatRequestSent": "Чат суроосу жөнөтүлдү",
-    "activityCallAcceptChatRequest": "Чат суроосун кабыл алуу"
+    "activityCallAcceptChatRequest": "Чат суроосун кабыл алуу",
+    "cancelDescriptionPlanNotStarted": "Сиздин акы төлөнүүчү планыңыз азырынча башталган жок, андыктан сизден акы алынбайт. Акысыз сыноо мөөнөтүңүз {date} чейин уланат."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-19 11:19:07.776350",
+    "@@last_modified": "2026-12-21 12:13:04.323621",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10469,5 +10469,6 @@
     "recordingPaused": "Snimanje pauzirano",
     "activityCallSendChatRequest": "Pošalji zahtjev za chat",
     "activityCallChatRequestSent": "Zahtjev za chat poslan",
-    "activityCallAcceptChatRequest": "Prihvati zahtjev za chat"
+    "activityCallAcceptChatRequest": "Prihvati zahtjev za chat",
+    "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije započeo, tako da vam neće biti naplaćeno. Vaše besplatno probno razdoblje traje do {date}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-19 11:19:11.335928",
+    "@@last_modified": "2026-12-21 12:13:10.234561",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Ho emisitsoe ho rekota",
     "activityCallSendChatRequest": "Romela kopo ya moqoqo",
     "activityCallChatRequestSent": "Kopo ya moqoqo e rometswe",
-    "activityCallAcceptChatRequest": "Amohela kopo ea moqoqo"
+    "activityCallAcceptChatRequest": "Amohela kopo ea moqoqo",
+    "cancelDescriptionPlanNotStarted": "Moralo oa hau o lefuoang ha o so qale, kahoo o ke ke oa lefisoa. Teko ea hau ea mahala e tsoela pele ho fihlela ka la {date}."
 }

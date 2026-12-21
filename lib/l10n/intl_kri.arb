@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-19 11:19:08.610420",
+    "@@last_modified": "2026-12-21 12:13:06.003574",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Dɛn dɔn stɔp fɔ rikɔd",
     "activityCallSendChatRequest": "Send chat request",
     "activityCallChatRequestSent": "Chat request don send",
-    "activityCallAcceptChatRequest": "Aksept chat rikwes"
+    "activityCallAcceptChatRequest": "Aksept chat rikwes",
+    "cancelDescriptionPlanNotStarted": "Yu pe plan nɔ stat yet, so dɛn nɔ go chaj yu. Yu fri trayal go kɔntinyu te {date}."
 }

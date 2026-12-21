@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:07.045047",
+    "@@last_modified": "2026-12-21 12:13:03.325275",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10124,5 +10124,6 @@
     "recordingPaused": "ضبط متوقف شد",
     "activityCallSendChatRequest": "ارسال درخواست چت",
     "activityCallChatRequestSent": "درخواست چت ارسال شد",
-    "activityCallAcceptChatRequest": "پذیرفتن درخواست چت"
+    "activityCallAcceptChatRequest": "پذیرفتن درخواست چت",
+    "cancelDescriptionPlanNotStarted": "طرح پولی شما هنوز شروع نشده است، بنابراین هزینه‌ای از شما کسر نخواهد شد. دوره آزمایشی رایگان شما تا {date} ادامه دارد."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-19 11:19:09.196882",
+    "@@last_modified": "2026-12-21 12:13:06.420428",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Opnam pauséiert",
     "activityCallSendChatRequest": "Chatufro schécken",
     "activityCallChatRequestSent": "Chatufro geschéckt",
-    "activityCallAcceptChatRequest": "Chatufro unhuelen"
+    "activityCallAcceptChatRequest": "Chatufro unhuelen",
+    "cancelDescriptionPlanNotStarted": "Äre bezuelte Plang huet nach net ugefaangen, dofir gitt Dir net verrechent. Är gratis Testperiod leeft weider bis den {date}."
 }

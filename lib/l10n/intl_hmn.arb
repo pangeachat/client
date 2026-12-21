@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-19 11:19:07.877193",
+    "@@last_modified": "2026-12-21 12:13:04.724111",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "Kaw suab lawm",
     "activityCallSendChatRequest": "Xa lus thov sib tham",
     "activityCallChatRequestSent": "Xa lus thov sib tham lawm",
-    "activityCallAcceptChatRequest": "Txais kev thov sib tham"
+    "activityCallAcceptChatRequest": "Txais kev thov sib tham",
+    "cancelDescriptionPlanNotStarted": "Koj qhov phiaj xwm them nyiaj tseem tsis tau pib, yog li koj yuav tsis raug nqi. Koj qhov kev sim dawb tseem txuas ntxiv mus txog rau {date}."
 }

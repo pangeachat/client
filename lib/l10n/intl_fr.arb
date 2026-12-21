@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-19 11:19:07.203400",
+    "@@last_modified": "2026-12-21 12:13:03.331852",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10388,5 +10388,6 @@
     "recordingPaused": "Enregistrement en pause",
     "activityCallSendChatRequest": "Envoyer une demande de chat",
     "activityCallChatRequestSent": "Demande de chat envoyée",
-    "activityCallAcceptChatRequest": "Accepter la demande de chat"
+    "activityCallAcceptChatRequest": "Accepter la demande de chat",
+    "cancelDescriptionPlanNotStarted": "Votre forfait payant n'a pas encore commencé, vous ne serez donc pas facturé. Votre essai gratuit se poursuit jusqu'au {date}."
 }

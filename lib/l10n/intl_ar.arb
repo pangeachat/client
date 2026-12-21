@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-19 11:19:05.669496",
+    "@@last_modified": "2026-12-21 12:13:01.761318",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10339,5 +10339,6 @@
     "recordingPaused": "تم إيقاف التسجيل مؤقتًا",
     "activityCallSendChatRequest": "إرسال طلب محادثة",
     "activityCallChatRequestSent": "تم إرسال طلب المحادثة",
-    "activityCallAcceptChatRequest": "قبول طلب الدردشة"
+    "activityCallAcceptChatRequest": "قبول طلب الدردشة",
+    "cancelDescriptionPlanNotStarted": "خطتك المدفوعة لم تبدأ بعد، لذلك لن يتم تحصيل أي رسوم منك. ستستمر تجربتك المجانية حتى {date}."
 }

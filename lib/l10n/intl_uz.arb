@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-19 11:19:11.877326",
+    "@@last_modified": "2026-12-21 12:13:11.435454",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10040,5 +10040,6 @@
     "recordingPaused": "Yozish toʻxtatildi",
     "activityCallSendChatRequest": "Chat soʻrovini yuborish",
     "activityCallChatRequestSent": "Chat soʻrovi yuborildi",
-    "activityCallAcceptChatRequest": "Chat soʻrovini qabul qilish"
+    "activityCallAcceptChatRequest": "Chat soʻrovini qabul qilish",
+    "cancelDescriptionPlanNotStarted": "Pullik rejangiz hali boshlanmagan, shuning uchun sizdan toʻlov olinmaydi. Bepul sinov muddatingiz {date}gacha davom etadi."
 }

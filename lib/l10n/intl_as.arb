@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-19 11:19:05.776722",
+    "@@last_modified": "2026-12-21 12:13:01.926962",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2666,5 +2666,6 @@
     "recordingPaused": "ৰেকৰ্ডিং বিৰতি দিয়া হৈছে",
     "activityCallSendChatRequest": "চাট অনুৰোধ পঠিয়াওক",
     "activityCallChatRequestSent": "চাট অনুৰোধ পঠিওৱা হ'ল",
-    "activityCallAcceptChatRequest": "চাট অনুৰোধ গ্ৰহণ কৰক"
+    "activityCallAcceptChatRequest": "চাট অনুৰোধ গ্ৰহণ কৰক",
+    "cancelDescriptionPlanNotStarted": "আপোনাৰ সशुल्क পৰিকল্পনা এতিয়ালৈকে আৰম্ভ হোৱা নাই, সেয়েহে আপোনাক কোনো মাচুল লোৱা নহ’ব। আপোনাৰ বিনামূলীয়া পৰীক্ষণ {date} লৈকে চলি থাকিব।"
 }
