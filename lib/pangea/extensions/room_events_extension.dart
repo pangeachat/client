@@ -131,7 +131,7 @@ extension EventsRoomExtension on Room {
         data: {
           "type": type,
           "parentEventId": parentEventId,
-          "content": content,
+          "content": ReportData.scrub(content),
           "roomMembership": membership.name,
           "initialMembership": initialMembership.name,
         },
