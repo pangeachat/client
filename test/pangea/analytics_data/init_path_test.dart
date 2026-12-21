@@ -18,6 +18,7 @@ import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
+import 'package:fluffychat/features/analytics_data/analytics_settings_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_events.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
@@ -774,6 +775,50 @@ void main() {
         final (service, _) = await start([]);
         expect(await earned(service, language, ['hola', 'Hola']), 2 * gain);
       });
+    }
+  });
+
+  test('a blocked spelling does not stop the word\'s other spelling earning, '
+      'in either order', () async {
+    final blocked = use(lemma: 'casa', ts: at(0)).identifier;
+    final (service, _, _) = await loggedInService(
+      seed: (client, db) async {
+        final room = ownAnalyticsRoom(client);
+        room.setState(
+          Event(
+            type: PangeaEventTypes.analyticsSettings,
+            stateKey: '',
+            content: AnalyticsSettingsModel(
+              blockedConstructs: {blocked},
+            ).toJson(),
+            eventId: '\$settings',
+            senderId: client.userID!,
+            originServerTs: DateTime.now(),
+            room: room,
+          ),
+        );
+        client.rooms.add(room);
+      },
+    );
+    await service.initCompleter.future.timeout(const Duration(seconds: 10));
+    expect(service.blockedConstructs, {blocked}, reason: 'precondition');
+
+    for (final (i, order) in [
+      ['Casa', 'casa'],
+      ['casa', 'Casa'],
+    ].indexed) {
+      final events = await service.updateLocalAnalytics(
+        AnalyticsUpdate([
+          for (final (j, lemma) in order.indexed)
+            use(lemma: lemma, ts: at(10 * i + j)),
+        ]),
+        testLang,
+      );
+      expect(
+        events.whereType<XPGainedEvent>().single.points,
+        ConstructUseTypeEnum.corPA.pointValue,
+        reason: 'order $order',
+      );
     }
   });
 

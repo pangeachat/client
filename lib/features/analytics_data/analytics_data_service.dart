@@ -915,10 +915,6 @@ class AnalyticsDataService {
         .where((c) => c.category != 'other')
         .toList();
     final updateIds = addedConstructs.map((c) => c.identifier).toSet();
-    // One identifier per word: spellings that differ only in capitals are one
-    // word, read as a group, so its XP change is counted once per update.
-    final wordIds = {for (final id in updateIds) id.string: id}.values.toList();
-
     // Everything up to the local write can fail, and a caller that has
     // already marked the work done -- a call crediting a learner's speech
     // once and only once -- needs to tell "nothing landed" from "it landed
@@ -929,10 +925,20 @@ class AnalyticsDataService {
     // same spellings of each word, and for the new-word check, which must
     // run before the new uses are added to it.
     final ConstructMergeTable table;
+    // One unblocked identifier per word: spellings that differ only in
+    // capitals are one word, read as a group, so its XP change is counted once
+    // per update. A blocked spelling is never the one read, or the word's
+    // other spellings would earn nothing.
+    final List<ConstructIdentifier> wordIds;
     try {
       prevData = await derivedData(language);
       await _ensureInitialized();
       table = await _mergeTableFor(language);
+      final blockedIds = blockedConstructs;
+      wordIds = {
+        for (final id in updateIds)
+          if (!blockedIds.contains(id)) id.string: id,
+      }.values.toList();
       prevConstructs = await _constructUsesThrough(table, wordIds, language);
 
       _invalidateCaches();
