@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:12.143973",
+    "@@last_modified": "2026-12-21 12:17:37.060694",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -9528,7 +9528,7 @@
     "audioOnMessageClickToolName": "點擊訊息時",
     "audioOnMessageClickDescription": "當您點擊訊息時，以您的目標語言朗讀該訊息。",
     "audioSettingDisabledTitle": "{toolName} 音訊已停用",
-    "audioSettingDisabledBody": "您可以在學習設定中啟用 {toolName} 音訊",
+    "audioSettingDisabledBody": "您可以在音訊設定中啟用{toolName}音訊",
     "audioSettingDisabledEnable": "啟用",
     "rejoinedTheActivity": "🔄 {username} 已重新加入此活動",
     "shareAnalytics": "分享分析數據",

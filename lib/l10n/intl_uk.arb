@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-21 12:13:10.953059",
+    "@@last_modified": "2026-12-21 12:17:36.389728",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -9422,7 +9422,7 @@
     "audioOnMessageClickToolName": "Натискання на повідомлення",
     "audioOnMessageClickDescription": "Читати повідомлення вголос цільовою мовою, коли ви натискаєте на нього.",
     "audioSettingDisabledTitle": "Аудіо {toolName} вимкнено",
-    "audioSettingDisabledBody": "Ви можете ввімкнути аудіо {toolName} у налаштуваннях навчання",
+    "audioSettingDisabledBody": "Ви можете ввімкнути аудіо {toolName} у налаштуваннях звуку",
     "audioSettingDisabledEnable": "Увімкнути",
     "rejoinedTheActivity": "🔄 {username} знову приєднався до цієї активності",
     "shareAnalytics": "Поділитися аналітикою",

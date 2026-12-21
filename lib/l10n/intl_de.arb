@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-21 12:13:02.549541",
+    "@@last_modified": "2026-12-21 12:17:29.658991",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -9409,7 +9409,7 @@
     "audioOnMessageClickToolName": "Beim Klicken auf Nachricht",
     "audioOnMessageClickDescription": "Eine Nachricht in Ihrer Zielsprache vorlesen, wenn Sie darauf klicken.",
     "audioSettingDisabledTitle": "{toolName}-Audio deaktiviert",
-    "audioSettingDisabledBody": "Sie können {toolName}-Audio in Ihren Lerneinstellungen aktivieren",
+    "audioSettingDisabledBody": "Sie können {toolName}-Audio in Ihren Audioeinstellungen aktivieren",
     "audioSettingDisabledEnable": "Aktivieren",
     "rejoinedTheActivity": "🔄 {username} ist dieser Aktivität wieder beigetreten",
     "shareAnalytics": "Analysedaten teilen",

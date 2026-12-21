@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-21 12:13:03.160712",
+    "@@last_modified": "2026-12-21 12:17:30.050692",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -9419,7 +9419,7 @@
     "audioOnMessageClickToolName": "Sõnumi klõpsamisel",
     "audioOnMessageClickDescription": "Loe sõnum sihtkeeles ette, kui sellele klõpsate.",
     "audioSettingDisabledTitle": "{toolName} heli on keelatud",
-    "audioSettingDisabledBody": "Saate lubada {toolName} heli oma õppeseadetes",
+    "audioSettingDisabledBody": "Saate lubada {toolName} heli oma heliseadetes",
     "audioSettingDisabledEnable": "Luba",
     "rejoinedTheActivity": "🔄 {username} liitus tegevusega uuesti",
     "shareAnalytics": "Jaga analüütikat",

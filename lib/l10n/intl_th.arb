@@ -3052,7 +3052,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-21 12:13:10.577310",
+    "@@last_modified": "2026-12-21 12:17:36.110908",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10048,7 +10048,7 @@
     "audioOnMessageClickToolName": "เมื่อคลิกข้อความ",
     "audioOnMessageClickDescription": "อ่านข้อความออกเสียงเป็นภาษาเป้าหมายของคุณเมื่อคุณคลิกที่ข้อความนั้น",
     "audioSettingDisabledTitle": "ปิดเสียง {toolName}",
-    "audioSettingDisabledBody": "คุณสามารถเปิดเสียง {toolName} ได้ในการตั้งค่าการเรียนรู้ของคุณ",
+    "audioSettingDisabledBody": "คุณสามารถเปิดใช้งานเสียง {toolName} ได้ในการตั้งค่าเสียงของคุณ",
     "audioSettingDisabledEnable": "เปิดใช้งาน",
     "rejoinedTheActivity": "🔄 {username} กลับเข้าร่วมกิจกรรมนี้แล้ว",
     "shareAnalytics": "แชร์ข้อมูลวิเคราะห์",

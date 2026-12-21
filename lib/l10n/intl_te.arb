@@ -1287,7 +1287,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-21 12:13:10.205194",
+    "@@last_modified": "2026-12-21 12:17:36.025279",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10366,7 +10366,7 @@
     "audioOnMessageClickToolName": "సందేశంపై క్లిక్ చేసినప్పుడు",
     "audioOnMessageClickDescription": "మీరు సందేశంపై క్లిక్ చేసినప్పుడు మీ లక్ష్య భాషలో బిగ్గరగా చదవండి.",
     "audioSettingDisabledTitle": "{toolName} ఆడియో నిలిపివేయబడింది",
-    "audioSettingDisabledBody": "మీరు మీ అభ్యాస సెట్టింగ్‌లలో {toolName} ఆడియోను ప్రారంభించవచ్చు",
+    "audioSettingDisabledBody": "మీరు మీ ఆడియో సెట్టింగ్‌లలో {toolName} ఆడియోను ప్రారంభించవచ్చు",
     "audioSettingDisabledEnable": "ప్రారంభించు",
     "rejoinedTheActivity": "🔄 {username} ఈ కార్యాచరణలో తిరిగి చేరారు",
     "shareAnalytics": "విశ్లేషణలను భాగస్వామ్యం చేయండి",

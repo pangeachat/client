@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-21 12:13:03.982388",
+    "@@last_modified": "2026-12-21 12:17:30.740517",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "સંદેશા પર ક્લિક કરવા પર",
     "audioOnMessageClickDescription": "જ્યારે તમે તેના પર ક્લિક કરો ત્યારે તમારી લક્ષ્ય ભાષામાં સંદેશ મોટેથી વાંચો.",
     "audioSettingDisabledTitle": "{toolName} ઑડિયો અક્ષમ કર્યો છે",
-    "audioSettingDisabledBody": "તમે તમારી શીખવાની સેટિંગ્સમાં {toolName} ઑડિયો સક્ષમ કરી શકો છો",
+    "audioSettingDisabledBody": "તમે તમારા ઑડિઓ સેટિંગ્સમાં {toolName} ઑડિઓ સક્ષમ કરી શકો છો",
     "audioSettingDisabledEnable": "સક્ષમ કરો",
     "rejoinedTheActivity": "🔄 {username} આ પ્રવૃત્તિમાં ફરીથી જોડાયા",
     "shareAnalytics": "એનાલિટિક્સ શેર કરો",

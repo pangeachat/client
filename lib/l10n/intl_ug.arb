@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-21 12:13:11.277883",
+    "@@last_modified": "2026-12-21 12:17:36.460725",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "ئۇچۇرنى چەككەندە",
     "audioOnMessageClickDescription": "بىر ئۇچۇرنى چەككەندە، ئۇنى نىشان تىلىڭىزدا ئاۋازلىق ئوقۇيدۇ.",
     "audioSettingDisabledTitle": "{toolName} ئاۋازى چەكلەندى",
-    "audioSettingDisabledBody": "سىز ئۆگىنىش تەڭشەكلىرىڭىزدە {toolName} ئاۋازىنى قوزغىتالايدۇ",
+    "audioSettingDisabledBody": "سىز ئاۋاز تەڭشىكىڭىزدە {toolName} ئاۋازنى قوزغىتالايدۇ",
     "audioSettingDisabledEnable": "قوزغىتىش",
     "rejoinedTheActivity": "🔄 {username} بۇ پائالىيەتكە قايتا قاتناشتى",
     "shareAnalytics": "تەھلىل سانلىق مەلۇماتلىرىنى ھەمبەھىرلەش",

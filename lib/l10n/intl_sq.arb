@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-21 12:13:11.650270",
+    "@@last_modified": "2026-12-21 12:17:35.370468",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Në klikimin e mesazhit",
     "audioOnMessageClickDescription": "Lexoni një mesazh me zë të lartë në gjuhën tuaj të synuar kur klikoni mbi të.",
     "audioSettingDisabledTitle": "Audioja {toolName} është çaktivizuar",
-    "audioSettingDisabledBody": "Mund ta aktivizosh audion {toolName} te cilësimet e të mësuarit",
+    "audioSettingDisabledBody": "Mund të aktivizosh audion e {toolName} te cilësimet e audios",
     "audioSettingDisabledEnable": "Aktivizo",
     "rejoinedTheActivity": "🔄 {username} iu bashkua sërish këtij aktiviteti",
     "shareAnalytics": "Ndani Analizat",

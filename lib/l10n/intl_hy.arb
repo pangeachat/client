@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-21 12:13:04.764229",
+    "@@last_modified": "2026-12-21 12:17:31.478957",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Հաղորդագրության վրա սեղմելիս",
     "audioOnMessageClickDescription": "Բարձրաձայն կարդալ հաղորդագրությունը ձեր թիրախային լեզվով, երբ սեղմում եք դրա վրա։",
     "audioSettingDisabledTitle": "{toolName} աուդիոն անջատված է",
-    "audioSettingDisabledBody": "Դուք կարող եք միացնել {toolName} աուդիոն ձեր ուսուցման կարգավորումներում",
+    "audioSettingDisabledBody": "Կարող եք միացնել {toolName} ձայնը ձեր ձայնի կարգավորումներում",
     "audioSettingDisabledEnable": "Միացնել",
     "rejoinedTheActivity": "🔄 {username}-ը միացավ այս ակտիվությանը",
     "shareAnalytics": "Կիսվել վերլուծություններով",

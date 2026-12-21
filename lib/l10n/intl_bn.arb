@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:01.511098",
+    "@@last_modified": "2026-12-21 12:17:28.719435",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10044,7 +10044,7 @@
     "audioOnMessageClickToolName": "মেসেজে ক্লিক করলে",
     "audioOnMessageClickDescription": "একটি মেসেজে ক্লিক করলে আপনার লক্ষ্য ভাষায় সেটি জোরে জোরে পড়ুন।",
     "audioSettingDisabledTitle": "{toolName} অডিও নিষ্ক্রিয় করা হয়েছে",
-    "audioSettingDisabledBody": "আপনি আপনার শেখার সেটিংসে {toolName} অডিও সক্ষম করতে পারেন",
+    "audioSettingDisabledBody": "আপনি আপনার অডিও সেটিংসে {toolName} অডিও সক্ষম করতে পারেন",
     "audioSettingDisabledEnable": "সক্ষম করুন",
     "rejoinedTheActivity": "🔄 {username} এই কার্যকলাপে পুনরায় যোগদান করেছেন",
     "shareAnalytics": "অ্যানালিটিক্স শেয়ার করুন",

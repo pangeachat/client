@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-21 12:13:06.136544",
+    "@@last_modified": "2026-12-21 12:17:32.657849",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "De nuntio clicto",
     "audioOnMessageClickDescription": "Nuntium clare in lingua tua discenda lege cum in eum clicaveris.",
     "audioSettingDisabledTitle": "Sonus {toolName} off",
-    "audioSettingDisabledBody": "Sonum {toolName} in optionibus discendi tuis efficere potes",
+    "audioSettingDisabledBody": "Sonum {toolName} in optionibus tuis soni efficere potes",
     "audioSettingDisabledEnable": "Efficere",
     "rejoinedTheActivity": "🔄 {username} ad hanc actionem rediit",
     "shareAnalytics": "Communica Analytica",

@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-21 12:13:03.797360",
+    "@@last_modified": "2026-12-21 12:17:30.625872",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Air cliog teachdaireachd",
     "audioOnMessageClickDescription": "Leugh teachdaireachd a-mach anns a’ chànan targaid agad nuair a bhriogas tu oirre.",
     "audioSettingDisabledTitle": "Fuaim {toolName} à comas",
-    "audioSettingDisabledBody": "Faidhidh tu fuaim {toolName} a chomasachadh ann an roghainnean an ionnsachaidh agad",
+    "audioSettingDisabledBody": "Faodaidh tu claisneachd {toolName} a chomasachadh ann an roghainnean claisneachd",
     "audioSettingDisabledEnable": "Comasaich",
     "rejoinedTheActivity": "🔄 Thill {username} don ghnìomhachd seo",
     "shareAnalytics": "Co-roinn Anailisean",

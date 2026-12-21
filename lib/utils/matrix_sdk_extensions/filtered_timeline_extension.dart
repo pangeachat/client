@@ -49,10 +49,11 @@ extension IsStateExtension on Event {
       !{EventTypes.Reaction, EventTypes.Redaction}.contains(type) &&
       // if we enabled to hide all redacted events, don't show those
       (!AppSettings.hideRedactedEvents.value || !redacted) &&
-      // if we enabled to hide all unknown events, don't show those
+      // unknown events are always hidden: the setting that could show them
+      // was retired with the Chats settings page (#9791)
       // #Pangea
       // (!AppSettings.hideUnknownEvents.value || isEventTypeKnown);
-      (!AppSettings.hideUnknownEvents.value || pangeaIsEventTypeKnown) &&
+      pangeaIsEventTypeKnown &&
       content.tryGet(MessageConstants.transcription) == null &&
       ((unsigned?['extra_content']
               as Map<String, dynamic>?)?[MessageConstants.transcription] ==

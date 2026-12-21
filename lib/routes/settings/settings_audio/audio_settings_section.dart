@@ -4,12 +4,12 @@ import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/settings/settings_learning/learning_settings_view_model.dart';
 import 'package:fluffychat/routes/settings/settings_learning/p_settings_switch_list_tile.dart';
-import 'package:fluffychat/routes/settings/settings_learning/read_aloud_voice_dialog.dart';
-import 'package:fluffychat/routes/settings/settings_learning/settings_section_header.dart';
+import 'package:fluffychat/routes/settings/settings_audio/read_aloud_voice_dialog.dart';
 import 'package:fluffychat/routes/settings/settings_learning/tool_settings_enum.dart';
 
-/// The audio section of the learning settings page: the per-surface audio
-/// toggles (words, choices, on new message, on message click).
+/// The audio settings on the Audio settings page: the per-surface audio
+/// toggles (words, choices, Listen First, Hear it first, on new message, on
+/// message click).
 class AudioSettingsSection extends StatelessWidget {
   final LearningSettingsViewModel viewModel;
 
@@ -50,7 +50,6 @@ class AudioSettingsSection extends StatelessWidget {
     final hasChoiceAudio = viewModel.getToolSetting(ToolSetting.audioChoices);
     return Column(
       children: [
-        SettingsSectionHeader(title: L10n.of(context).audioSectionTitle),
         ...ToolSetting.audioSettings
             .where(
               (setting) =>

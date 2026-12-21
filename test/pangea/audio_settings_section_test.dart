@@ -12,9 +12,10 @@ import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
-import 'package:fluffychat/routes/settings/settings_learning/audio_settings_section.dart';
+import 'package:fluffychat/routes/settings/settings_audio/audio_settings_section.dart';
 import 'package:fluffychat/routes/settings/settings_learning/learning_settings_view_model.dart';
-import 'package:fluffychat/routes/settings/settings_learning/read_aloud_voice_dialog.dart';
+import 'package:fluffychat/routes/settings/settings_audio/read_aloud_voice_dialog.dart';
+import 'package:fluffychat/routes/settings/settings_audio/settings_audio.dart';
 import 'package:fluffychat/routes/settings/settings_learning/tool_settings_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/test_client.dart';
@@ -43,6 +44,20 @@ class _StubUserController extends UserController {
   void sync(Profile updated) {
     syncedProfile = updated;
     settingsUpdateStream.add(updated);
+  }
+
+  /// Every profile a page saved, in order.
+  final List<Profile> saved = [];
+
+  /// A save that syncs at once, as a successful round trip would.
+  @override
+  Future<void> updateProfile(
+    Profile Function(Profile) update, {
+    waitForDataInSync = false,
+  }) async {
+    final updated = update(syncedProfile);
+    saved.add(updated);
+    sync(updated);
   }
 }
 
@@ -150,10 +165,12 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('renders the section header and six toggles', (tester) async {
+  testWidgets('renders six toggles and no header of its own', (tester) async {
     await pumpSection(tester, makeViewModel());
 
-    expect(find.text('Audio'), findsOneWidget);
+    // The section fills the Audio settings page (#9791), whose panel header
+    // already says Audio.
+    expect(find.text('Audio'), findsNothing);
     expect(find.text('Words'), findsOneWidget);
     expect(find.text('Choices'), findsOneWidget);
     expect(find.text('Listen first'), findsOneWidget);
@@ -381,5 +398,29 @@ void main() {
 
     expect(viewModel.getToolSetting(ToolSetting.audioWords), isTrue);
     expect(toggleValue(tester, 'Words'), isTrue);
+  });
+
+  // #9791 — the toggles moved from Learning settings to a page of their own,
+  // which must still save each change to the learner's profile.
+  testWidgets('the Audio page saves a toggle to the profile', (tester) async {
+    makeViewModel().dispose();
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: const SettingsAudio(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(AudioSettingsSection), findsOneWidget);
+    expect(toggleValue(tester, 'Words'), isTrue);
+
+    await tester.tap(find.text('Words'));
+    await tester.pumpAndSettle();
+
+    expect(userController.saved, hasLength(1));
+    expect(userController.saved.single.toolSettings.audioWords, isFalse);
+    expect(toggleValue(tester, 'Words'), isFalse);
   });
 }

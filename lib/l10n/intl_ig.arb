@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-21 12:13:05.255025",
+    "@@last_modified": "2026-12-21 12:17:31.773178",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Na ịpị ozi",
     "audioOnMessageClickDescription": "Gụọ ozi n'olu dara ụda n'asụsụ ebumnuche gị mgbe ị pịrị ya.",
     "audioSettingDisabledTitle": "Emebiela ọdịyo {toolName}",
-    "audioSettingDisabledBody": "Ị nwere ike ime ka ọdịyo {toolName} rụọ ọrụ na ntọala mmụta gị",
+    "audioSettingDisabledBody": "Ị nwere ike ime ka ọdịyo {toolName} rụọ ọrụ na ntọala ọdịyo gị",
     "audioSettingDisabledEnable": "Mee ka ọ rụọ ọrụ",
     "rejoinedTheActivity": "🔄 {username} abanyela ọrụ a ọzọ",
     "shareAnalytics": "Kekọrịta Nyocha",

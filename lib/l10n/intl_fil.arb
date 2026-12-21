@@ -2043,7 +2043,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-21 12:13:03.447496",
+    "@@last_modified": "2026-12-21 12:17:30.250193",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10276,7 +10276,7 @@
     "audioOnMessageClickToolName": "Sa pag-click ng mensahe",
     "audioOnMessageClickDescription": "Basahin nang malakas ang isang mensahe sa iyong target na wika kapag nag-click ka rito.",
     "audioSettingDisabledTitle": "Naka-disable ang audio ng {toolName}",
-    "audioSettingDisabledBody": "Puwede mong i-enable ang audio ng {toolName} sa iyong mga setting ng pag-aaral",
+    "audioSettingDisabledBody": "Puwede mong i-enable ang audio ng {toolName} sa iyong mga setting ng audio",
     "audioSettingDisabledEnable": "I-enable",
     "rejoinedTheActivity": "🔄 Muling sumali si {username} sa aktibidad na ito",
     "shareAnalytics": "Ibahagi ang Analytics",

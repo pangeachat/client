@@ -7,8 +7,6 @@ import 'package:http/http.dart' as http;
 import 'package:matrix/matrix_api_lite/utils/logs.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:fluffychat/utils/platform_infos.dart';
-
 enum AppSettings<T> {
   textMessageMaxLength<int>('textMessageMaxLength', 16384),
   audioRecordingNumChannels<int>('audioRecordingNumChannels', 1),
@@ -40,13 +38,10 @@ enum AppSettings<T> {
   // fontSizeFactor<double>('chat.fluffy.font_size_factor', 1.0),
   // Pangea#
   hideRedactedEvents<bool>('chat.fluffy.hideRedactedEvents', false),
-  hideUnknownEvents<bool>('chat.fluffy.hideUnknownEvents', true),
   separateChatTypes<bool>('chat.fluffy.separateChatTypes', false),
   autoplayImages<bool>('chat.fluffy.autoplay_images', true),
   sendTypingNotifications<bool>('chat.fluffy.send_typing_notifications', true),
   sendPublicReadReceipts<bool>('chat.fluffy.send_public_read_receipts', true),
-  swipeRightToLeftToReply<bool>('chat.fluffy.swipeRightToLeftToReply', true),
-  sendOnEnter<bool>('chat.fluffy.send_on_enter', false),
   showPresences<bool>('chat.fluffy.show_presences', true),
   displayNavigationRail<bool>('chat.fluffy.display_navigation_rail', false),
   experimentalVoip<bool>('chat.fluffy.experimental_voip', false),
@@ -106,9 +101,6 @@ enum AppSettings<T> {
     // on every cold start for every user who ever moved the old slider.
     // Pangea#
 
-    if (store.getBool(AppSettings.sendOnEnter.key) == null) {
-      await store.setBool(AppSettings.sendOnEnter.key, !PlatformInfos.isMobile);
-    }
     if (kIsWeb && loadWebConfigFile) {
       try {
         final configJsonString = utf8.decode(

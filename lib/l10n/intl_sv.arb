@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:09.921862",
+    "@@last_modified": "2026-12-21 12:17:35.612172",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -9934,7 +9934,7 @@
     "audioOnMessageClickToolName": "Vid meddelandeklick",
     "audioOnMessageClickDescription": "Läs upp ett meddelande på ditt målspråk när du klickar på det.",
     "audioSettingDisabledTitle": "{toolName}-ljud inaktiverat",
-    "audioSettingDisabledBody": "Du kan aktivera {toolName}-ljud i dina inlärningsinställningar",
+    "audioSettingDisabledBody": "Du kan aktivera ljud för {toolName} i dina ljudinställningar",
     "audioSettingDisabledEnable": "Aktivera",
     "rejoinedTheActivity": "🔄 {username} återanslöt till aktiviteten",
     "shareAnalytics": "Dela analysdata",

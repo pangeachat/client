@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-21 12:13:04.724111",
+    "@@last_modified": "2026-12-21 12:17:33.101556",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Thaum nias lus",
     "audioOnMessageClickDescription": "Nyeem ib cov lus kom nrov nrov hauv koj hom lus kaw thaum koj nias rau nws.",
     "audioSettingDisabledTitle": "{toolName} lub suab raug kaw",
-    "audioSettingDisabledBody": "Koj tuaj yeem qhib {toolName} lub suab hauv koj qhov chaw kawm",
+    "audioSettingDisabledBody": "Koj tuaj yeem qhib {toolName} lub suab hauv koj qhov chaw teeb tsa lub suab",
     "audioSettingDisabledEnable": "Qhib",
     "rejoinedTheActivity": "🔄 {username} rov koom nrog qhov kev ua no",
     "shareAnalytics": "Qhia Kev Ntsuam Xyuas",

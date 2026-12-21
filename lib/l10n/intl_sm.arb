@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-21 12:13:09.595546",
+    "@@last_modified": "2026-12-21 12:17:38.111810",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "I le kilikiina o le feʻau",
     "audioOnMessageClickDescription": "Faitau se feʻau i lau gagana o loʻo e aʻoaʻoina pe a e kiliki i ai.",
     "audioSettingDisabledTitle": "Leo {toolName} ua lē mafai",
-    "audioSettingDisabledBody": "E mafai ona e faʻagaoioia le leo {toolName} i au faʻatulagaga aʻoaʻoga",
+    "audioSettingDisabledBody": "E mafai ona e fa'agaoioia le leo o le {toolName} i au fa'atonuga leo",
     "audioSettingDisabledEnable": "Faʻagaoioia",
     "rejoinedTheActivity": "🔄 Na toe auai {username} i lenei gaioiga",
     "shareAnalytics": "Fa'asoa Fa'amaumauga",

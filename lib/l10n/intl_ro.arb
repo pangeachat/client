@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:08.915862",
+    "@@last_modified": "2026-12-21 12:17:34.792801",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10148,7 +10148,7 @@
     "audioOnMessageClickToolName": "La clic pe mesaj",
     "audioOnMessageClickDescription": "Citește un mesaj cu voce tare în limba țintă atunci când apeși pe el.",
     "audioSettingDisabledTitle": "Audio {toolName} dezactivat",
-    "audioSettingDisabledBody": "Poți activa audio {toolName} în setările tale de învățare",
+    "audioSettingDisabledBody": "Puteți activa sunetul {toolName} în setările audio",
     "audioSettingDisabledEnable": "Activează",
     "rejoinedTheActivity": "🔄 {username} s-a alăturat din nou acestei activități",
     "shareAnalytics": "Partajează datele analitice",

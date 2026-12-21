@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-21 12:13:04.242969",
+    "@@last_modified": "2026-12-21 12:17:30.789573",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "A danna saƙo",
     "audioOnMessageClickDescription": "Karanta saƙo da babbar murya a cikin yaren da kake so lokacin da ka danna shi.",
     "audioSettingDisabledTitle": "An kashe sautin {toolName}",
-    "audioSettingDisabledBody": "Kuna iya kunna sautin {toolName} a saitunan koyon ku",
+    "audioSettingDisabledBody": "Kuna iya kunna sautin {toolName} a saitunan sautinku",
     "audioSettingDisabledEnable": "Kunna",
     "rejoinedTheActivity": "🔄 {username} ya sake shiga wannan aikin",
     "shareAnalytics": "Raba Bayanan Bincike",

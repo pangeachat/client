@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-21 12:13:07.057793",
+    "@@last_modified": "2026-12-21 12:17:33.467717",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "സന്ദേശത്തിൽ ക്ലിക്ക് ചെയ്യുമ്പോൾ",
     "audioOnMessageClickDescription": "ഒരു സന്ദേശത്തിൽ ക്ലിക്ക് ചെയ്യുമ്പോൾ അത് നിങ്ങളുടെ ടാർഗെറ്റ് ഭാഷയിൽ വായിക്കുക.",
     "audioSettingDisabledTitle": "{toolName} ഓഡിയോ പ്രവർത്തനരഹിതമാക്കി",
-    "audioSettingDisabledBody": "നിങ്ങളുടെ പഠന ക്രമീകരണങ്ങളിൽ {toolName} ഓഡിയോ പ്രവർത്തനക്ഷമമാക്കാം",
+    "audioSettingDisabledBody": "നിങ്ങളുടെ ഓഡിയോ ക്രമീകരണങ്ങളിൽ {toolName} ഓഡിയോ പ്രവർത്തനക്ഷമമാക്കാം",
     "audioSettingDisabledEnable": "പ്രവർത്തനക്ഷമമാക്കുക",
     "rejoinedTheActivity": "🔄 {username} ഈ പ്രവർത്തനത്തിൽ വീണ്ടും ചേർന്നു",
     "shareAnalytics": "അനലിറ്റിക്സ് പങ്കിടുക",

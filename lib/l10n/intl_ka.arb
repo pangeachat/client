@@ -1900,7 +1900,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-21 12:13:05.793638",
+    "@@last_modified": "2026-12-21 12:17:32.089747",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10316,7 +10316,7 @@
     "audioOnMessageClickToolName": "შეტყობინებაზე დაწკაპუნებით",
     "audioOnMessageClickDescription": "წაიკითხეთ შეტყობინება ხმამაღლა თქვენს სამიზნე ენაზე, როდესაც დააწკაპუნებთ მასზე.",
     "audioSettingDisabledTitle": "{toolName} აუდიო გამორთულია",
-    "audioSettingDisabledBody": "შეგიძლიათ ჩართოთ {toolName} აუდიო თქვენს სასწავლო პარამეტრებში",
+    "audioSettingDisabledBody": "თქვენ შეგიძლიათ ჩართოთ {toolName} აუდიო თქვენს აუდიო პარამეტრებში",
     "audioSettingDisabledEnable": "ჩართვა",
     "rejoinedTheActivity": "🔄 {username} კვლავ შეუერთდა ამ აქტივობას",
     "shareAnalytics": "გააზიარეთ ანალიტიკა",

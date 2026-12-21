@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:03.995595",
+    "@@last_modified": "2026-12-21 12:17:30.884031",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10330,7 +10330,7 @@
     "audioOnMessageClickToolName": "בלחיצה על הודעה",
     "audioOnMessageClickDescription": "הקרא הודעה בשפת היעד שלך בלחיצה עליה.",
     "audioSettingDisabledTitle": "שמע של {toolName} מושבת",
-    "audioSettingDisabledBody": "ניתן להפעיל את השמע של {toolName} בהגדרות הלמידה שלך",
+    "audioSettingDisabledBody": "באפשרותך להפעיל את שמע {toolName} בהגדרות השמע שלך",
     "audioSettingDisabledEnable": "הפעל",
     "rejoinedTheActivity": "🔄 {username} הצטרף/ה מחדש לפעילות זו",
     "shareAnalytics": "שיתוף נתונים סטטיסטיים",

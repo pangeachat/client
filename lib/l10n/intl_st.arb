@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-21 12:13:10.234561",
+    "@@last_modified": "2026-12-21 12:17:35.574957",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Ha o tobetsa molaetsa",
     "audioOnMessageClickDescription": "Bala molaetsa ka lentsoe le phahameng ka puo eo u e batlang ha o tobetsa ho ona.",
     "audioSettingDisabledTitle": "Molumo oa {toolName} o tingoe",
-    "audioSettingDisabledBody": "O ka bulela molumo oa {toolName} ho di-setting tsa thuto ya hao",
+    "audioSettingDisabledBody": "O ka nolofatsa modumo wa {toolName} di-setting tsa modumo wa hao",
     "audioSettingDisabledEnable": "Bulela",
     "rejoinedTheActivity": "🔄 {username} o boetse a kenela mosebetsi ona",
     "shareAnalytics": "Arolelana Litlhahlobo",

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:10.338178",
+    "@@last_modified": "2026-12-21 12:17:35.989937",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -9514,7 +9514,7 @@
     "audioOnMessageClickToolName": "செய்தியைக் கிளிக் செய்யும்போது",
     "audioOnMessageClickDescription": "ஒரு செய்தியைக் கிளிக் செய்யும்போது அதை உங்கள் இலக்கு மொழியில் சத்தமாகப் படிக்கும்.",
     "audioSettingDisabledTitle": "{toolName} ஆடியோ முடக்கப்பட்டது",
-    "audioSettingDisabledBody": "உங்கள் கற்றல் அமைப்புகளில் {toolName} ஆடியோவை இயக்கலாம்",
+    "audioSettingDisabledBody": "உங்கள் ஆடியோ அமைப்புகளில் {toolName} ஆடியோவை இயக்கலாம்",
     "audioSettingDisabledEnable": "இயக்கு",
     "rejoinedTheActivity": "🔄 {username} இந்தச் செயல்பாட்டில் மீண்டும் இணைந்தார்",
     "shareAnalytics": "பகுப்பாய்வுகளைப் பகிரவும்",

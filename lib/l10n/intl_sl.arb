@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-21 12:13:11.567258",
+    "@@last_modified": "2026-12-21 12:17:35.300724",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10361,7 +10361,7 @@
     "audioOnMessageClickToolName": "Ob kliku na sporočilo",
     "audioOnMessageClickDescription": "Prebere sporočilo na glas v vašem ciljnem jeziku, ko kliknete nanj.",
     "audioSettingDisabledTitle": "Zvok {toolName} je onemogočen",
-    "audioSettingDisabledBody": "Zvok {toolName} lahko omogočite v nastavitvah učenja",
+    "audioSettingDisabledBody": "Zvok za {toolName} lahko omogočite v nastavitvah zvoka.",
     "audioSettingDisabledEnable": "Omogoči",
     "rejoinedTheActivity": "🔄 {username} se je znova pridružil tej dejavnosti",
     "shareAnalytics": "Deli analitiko",

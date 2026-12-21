@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-21 12:13:05.859030",
+    "@@last_modified": "2026-12-21 12:17:32.307020",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "នៅពេលចុចលើសារ",
     "audioOnMessageClickDescription": "អានសារឮៗជាភាសាគោលដៅរបស់អ្នកនៅពេលអ្នកចុចលើវា។",
     "audioSettingDisabledTitle": "សំឡេង {toolName} ត្រូវបានបិទ",
-    "audioSettingDisabledBody": "អ្នកអាចបើកសំឡេង {toolName} នៅក្នុងការកំណត់ការរៀនរបស់អ្នក",
+    "audioSettingDisabledBody": "អ្នកអាចបើកសំឡេង {toolName} នៅក្នុងការកំណត់សំឡេងរបស់អ្នក",
     "audioSettingDisabledEnable": "បើក",
     "rejoinedTheActivity": "🔄 {username} បានចូលរួមសកម្មភាពនេះឡើងវិញ",
     "shareAnalytics": "ចែករំលែកការវិភាគ",

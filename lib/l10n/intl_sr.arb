@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:09.545397",
+    "@@last_modified": "2026-12-21 12:17:35.406539",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10365,7 +10365,7 @@
     "audioOnMessageClickToolName": "Na klik poruke",
     "audioOnMessageClickDescription": "Pročitaj poruku naglas na ciljnom jeziku kada klikneš na nju.",
     "audioSettingDisabledTitle": "Zvuk za {toolName} je isključen",
-    "audioSettingDisabledBody": "Možete uključiti zvuk za {toolName} u podešavanjima učenja",
+    "audioSettingDisabledBody": "Možete omogućiti {toolName} zvuk u podešavanjima zvuka",
     "audioSettingDisabledEnable": "Omogući",
     "rejoinedTheActivity": "🔄 {username} se ponovo pridružio/la ovoj aktivnosti",
     "shareAnalytics": "Delite analitiku",

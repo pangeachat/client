@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:11.382064",
+    "@@last_modified": "2026-12-21 12:17:36.629108",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -6777,7 +6777,7 @@
     "audioOnMessageClickToolName": "Khi nhấp vào tin nhắn",
     "audioOnMessageClickDescription": "Đọc to một tin nhắn bằng ngôn ngữ mục tiêu của bạn khi bạn nhấp vào tin nhắn đó.",
     "audioSettingDisabledTitle": "Âm thanh {toolName} đã tắt",
-    "audioSettingDisabledBody": "Bạn có thể bật âm thanh {toolName} trong phần cài đặt học tập của mình",
+    "audioSettingDisabledBody": "Bạn có thể bật âm thanh {toolName} trong cài đặt âm thanh của mình",
     "audioSettingDisabledEnable": "Bật",
     "rejoinedTheActivity": "🔄 {username} đã tham gia lại hoạt động này",
     "shareAnalytics": "Chia sẻ dữ liệu phân tích",

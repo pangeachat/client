@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-21 12:13:06.721384",
+    "@@last_modified": "2026-12-21 12:17:32.434706",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "لە کاتی کرتەکردن لەسەر پەیام",
     "audioOnMessageClickDescription": "پەیامێک بە دەنگی بەرز بە زمانی ئامانجەکەت بخوێنەرەوە کاتێک کرتەی لەسەر دەکەیت.",
     "audioSettingDisabledTitle": "دەنگی {toolName} ناچالاک کراوە",
-    "audioSettingDisabledBody": "دەتوانیت دەنگی {toolName} لە ڕێکخستنەکانی فێربووندا چالاک بکەیت",
+    "audioSettingDisabledBody": "دەتوانیت دەنگی {toolName} لە ڕێکخستنەکانی دەنگدا کارا بکەیت",
     "audioSettingDisabledEnable": "چالاککردن",
     "rejoinedTheActivity": "🔄 {username} دووبارە بەشداریی ئەم چالاکییەی کردەوە",
     "shareAnalytics": "شیکردنەوەکان هاوبەش بکە",

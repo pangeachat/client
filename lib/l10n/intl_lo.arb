@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-21 12:13:06.607605",
+    "@@last_modified": "2026-12-21 12:17:32.942659",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "ເມື່ອກົດຂໍ້ຄວາມ",
     "audioOnMessageClickDescription": "ອ່ານຂໍ້ຄວາມອອກສຽງດັງໃນພາສາເປົ້າໝາຍຂອງທ່ານເມື່ອທ່ານຄລິກໃສ່ມັນ.",
     "audioSettingDisabledTitle": "ປິດສຽງ {toolName}",
-    "audioSettingDisabledBody": "ທ່ານສາມາດເປີດສຽງ {toolName} ໄດ້ໃນການຕັ້ງຄ່າການຮຽນຮູ້ຂອງທ່ານ",
+    "audioSettingDisabledBody": "ທ່ານສາມາດເປີດສຽງ {toolName} ໄດ້ໃນການຕັ້ງຄ່າສຽງຂອງທ່ານ",
     "audioSettingDisabledEnable": "ເປີດໃຊ້ງານ",
     "rejoinedTheActivity": "🔄 {username} ເຂົ້າຮ່ວມກິດຈະກຳນີ້ອີກຄັ້ງ",
     "shareAnalytics": "ແບ່ງປັນການວິເຄາະ",

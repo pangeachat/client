@@ -2926,7 +2926,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-21 12:13:06.540477",
+    "@@last_modified": "2026-12-21 12:17:32.999572",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10197,7 +10197,7 @@
     "audioOnMessageClickToolName": "Paspaudus žinutę",
     "audioOnMessageClickDescription": "Perskaityti žinutę garsiai jūsų tiksline kalba, kai ją paspausite.",
     "audioSettingDisabledTitle": "{toolName} garsas išjungtas",
-    "audioSettingDisabledBody": "Galite įjungti {toolName} garsą savo mokymosi nustatymuose",
+    "audioSettingDisabledBody": "Galite įjungti {toolName} garsą savo garso nustatymuose",
     "audioSettingDisabledEnable": "Įjungti",
     "rejoinedTheActivity": "🔄 {username} vėl prisijungė prie šios veiklos",
     "shareAnalytics": "Bendrinti analizę",

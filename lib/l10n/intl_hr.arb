@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-21 12:13:04.323621",
+    "@@last_modified": "2026-12-21 12:17:31.148872",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -9855,7 +9855,7 @@
     "audioOnMessageClickToolName": "Na klik poruke",
     "audioOnMessageClickDescription": "Pročitaj poruku naglas na ciljnom jeziku kada klikneš na nju.",
     "audioSettingDisabledTitle": "Zvuk {toolName} je onemogućen",
-    "audioSettingDisabledBody": "Zvuk {toolName} možete omogućiti u postavkama učenja",
+    "audioSettingDisabledBody": "Možete omogućiti zvuk za {toolName} u svojim audio postavkama",
     "audioSettingDisabledEnable": "Omogući",
     "rejoinedTheActivity": "🔄 {username} se ponovno pridružio ovoj aktivnosti",
     "shareAnalytics": "Dijeli analitiku",

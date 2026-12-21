@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-21 12:13:11.668603",
+    "@@last_modified": "2026-12-21 12:17:34.721088",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -10394,7 +10394,7 @@
     "audioOnMessageClickToolName": "При нажатии на сообщение",
     "audioOnMessageClickDescription": "Читать сообщение вслух на вашем целевом языке при нажатии на него.",
     "audioSettingDisabledTitle": "Аудио {toolName} отключено",
-    "audioSettingDisabledBody": "Вы можете включить аудио {toolName} в настройках обучения",
+    "audioSettingDisabledBody": "Вы можете включить звук {toolName} в настройках звука",
     "audioSettingDisabledEnable": "Включить",
     "rejoinedTheActivity": "🔄 {username} снова присоединился к занятию",
     "shareAnalytics": "Поделиться аналитикой",

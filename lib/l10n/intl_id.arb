@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:04.769448",
+    "@@last_modified": "2026-12-21 12:17:31.355780",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -9495,7 +9495,7 @@
     "audioOnMessageClickToolName": "Pada klik pesan",
     "audioOnMessageClickDescription": "Membacakan pesan dalam bahasa target Anda saat Anda mengekliknya.",
     "audioSettingDisabledTitle": "Audio {toolName} dinonaktifkan",
-    "audioSettingDisabledBody": "Anda dapat mengaktifkan audio {toolName} di pengaturan belajar Anda",
+    "audioSettingDisabledBody": "Anda dapat mengaktifkan audio {toolName} di pengaturan audio Anda",
     "audioSettingDisabledEnable": "Aktifkan",
     "rejoinedTheActivity": "🔄 {username} bergabung kembali dengan aktivitas ini",
     "shareAnalytics": "Bagikan Analitik",

@@ -3359,7 +3359,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-21 12:13:02.781337",
+    "@@last_modified": "2026-12-21 12:17:29.640513",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10291,7 +10291,7 @@
     "audioOnMessageClickToolName": "Στο κλικ μηνύματος",
     "audioOnMessageClickDescription": "Ανάγνωση ενός μηνύματος δυνατά στη γλώσσα-στόχο σας όταν κάνετε κλικ σε αυτό.",
     "audioSettingDisabledTitle": "Ο ήχος {toolName} είναι απενεργοποιημένος",
-    "audioSettingDisabledBody": "Μπορείτε να ενεργοποιήσετε τον ήχο {toolName} στις ρυθμίσεις εκμάθησής σας",
+    "audioSettingDisabledBody": "Μπορείτε να ενεργοποιήσετε τον ήχο {toolName} στις ρυθμίσεις ήχου σας",
     "audioSettingDisabledEnable": "Ενεργοποίηση",
     "rejoinedTheActivity": "🔄 Ο/Η {username} επανήλθε σε αυτήν τη δραστηριότητα",
     "shareAnalytics": "Κοινή χρήση αναλυτικών στοιχείων",

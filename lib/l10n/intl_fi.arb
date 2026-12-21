@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-21 12:13:03.585622",
+    "@@last_modified": "2026-12-21 12:17:30.286290",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -9459,7 +9459,7 @@
     "audioOnMessageClickToolName": "Viestin napsautuksesta",
     "audioOnMessageClickDescription": "Lue viesti ääneen kohdekielelläsi, kun napsautat sitä.",
     "audioSettingDisabledTitle": "{toolName}-ääni poissa käytöstä",
-    "audioSettingDisabledBody": "Voit ottaa {toolName}-äänen käyttöön oppimisasetuksistasi",
+    "audioSettingDisabledBody": "Voit ottaa {toolName}-äänen käyttöön ääniasetuksistasi",
     "audioSettingDisabledEnable": "Ota käyttöön",
     "rejoinedTheActivity": "🔄 {username} liittyi takaisin tähän aktiviteettiin",
     "shareAnalytics": "Jaa analytiikka",

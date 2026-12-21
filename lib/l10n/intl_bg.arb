@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-21 12:13:01.793977",
+    "@@last_modified": "2026-12-21 12:17:28.819107",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "При щракване върху съобщение",
     "audioOnMessageClickDescription": "Прочетете съобщение на глас на целевия език, когато щракнете върху него.",
     "audioSettingDisabledTitle": "Аудиото на {toolName} е деактивирано",
-    "audioSettingDisabledBody": "Можете да активирате аудиото на {toolName} в настройките си за обучение",
+    "audioSettingDisabledBody": "Можете да активирате аудиото на {toolName} в настройките си за звук",
     "audioSettingDisabledEnable": "Активиране",
     "rejoinedTheActivity": "🔄 {username} се присъедини отново към тази дейност",
     "shareAnalytics": "Споделяне на анализи",

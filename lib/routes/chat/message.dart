@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 import 'package:swipe_to_action/swipe_to_action.dart';
 
-import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
@@ -388,9 +387,7 @@ class Message extends StatelessWidget {
         //     : SwipeDirection.startToEnd,
         direction: event.room.isActivityFinished
             ? SwipeDirection.none
-            : AppSettings.swipeRightToLeftToReply.value
-            ? SwipeDirection.endToStart
-            : SwipeDirection.startToEnd,
+            : SwipeDirection.endToStart,
         // Pangea#
         onSwipe: (_) => onSwipe(),
         child: Semantics(

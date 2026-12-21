@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-21 12:13:01.910515",
+    "@@last_modified": "2026-12-21 12:17:28.840469",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "መልዕክት ሲጫኑ",
     "audioOnMessageClickDescription": "መልዕክትን ሲጫኑ በዒላማ ቋንቋዎ ጮክ ብሎ ያንብቡ።",
     "audioSettingDisabledTitle": "{toolName} ድምጽ ተሰናክሏል",
-    "audioSettingDisabledBody": "በመማሪያ ቅንብሮችዎ ውስጥ የ{toolName} ድምጽን ማንቃት ይችላሉ።",
+    "audioSettingDisabledBody": "የ{toolName} ድምጽን በድምጽ ቅንብሮችዎ ውስጥ ማንቃት ይችላሉ",
     "audioSettingDisabledEnable": "አንቃ",
     "rejoinedTheActivity": "🔄 {username} ወደዚህ እንቅስቃሴ ተመልሷል",
     "shareAnalytics": "ትንተና አጋራ",

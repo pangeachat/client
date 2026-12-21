@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-21 12:13:07.517077",
+    "@@last_modified": "2026-12-21 12:17:33.764214",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Fuq klikk tal-messaġġ",
     "audioOnMessageClickDescription": "Aqra messaġġ b'leħen għoli fil-lingwa fil-mira tiegħek meta tikklikkja fuqu.",
     "audioSettingDisabledTitle": "L-awdjo ta' {toolName} diżattivat",
-    "audioSettingDisabledBody": "Tista' tattiva l-awdjo ta' {toolName} fis-settings tat-tagħlim tiegħek",
+    "audioSettingDisabledBody": "Tista' tippermetti l-awdjo ta' {toolName} fis-settings tal-awdjo tiegħek",
     "audioSettingDisabledEnable": "Attiva",
     "rejoinedTheActivity": "🔄 {username} reġa' ngħaqad ma' din l-attività",
     "shareAnalytics": "Aqsam l-Analiżi",

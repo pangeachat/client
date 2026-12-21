@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-21 12:13:10.791093",
+    "@@last_modified": "2026-12-21 12:17:36.294819",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -9720,7 +9720,7 @@
     "audioOnMessageClickToolName": "Mesaj tıklamasında",
     "audioOnMessageClickDescription": "Bir mesaja tıkladığınızda hedef dilinizde yüksek sesle okuyun.",
     "audioSettingDisabledTitle": "{toolName} sesi devre dışı",
-    "audioSettingDisabledBody": "Öğrenme ayarlarınızdan {toolName} sesini etkinleştirebilirsiniz",
+    "audioSettingDisabledBody": "Ses ayarlarınızdan {toolName} sesini etkinleştirebilirsiniz",
     "audioSettingDisabledEnable": "Etkinleştir",
     "rejoinedTheActivity": "🔄 {username} bu etkinliğe yeniden katıldı",
     "shareAnalytics": "Analizleri Paylaş",
