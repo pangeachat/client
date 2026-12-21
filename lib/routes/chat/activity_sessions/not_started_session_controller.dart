@@ -695,7 +695,7 @@ class NotStartedSessionController extends State<NotStartedSession>
     if (open.isEmpty) return _SeatOutcome.noSeat;
     if (open.length > 1) return _SeatOutcome.picksRole;
     try {
-      await room.joinActivity(open.single);
+      await room.joinActivity(open.single, plan: activity);
     } on RoleException {
       // silent-ok: someone took the seat first; the caller decides what next.
       return _SeatOutcome.noSeat;

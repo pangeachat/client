@@ -1192,6 +1192,10 @@ class PangeaMessageEvent {
     Event? parent,
   }) async {
     parent ??= _latestEdit;
+    // A request that started before sign-out can return after it. The
+    // permission read needs the user ID, which sign-out clears (CLIENT-FAV),
+    // and a signed-out account has no chat to save a translation in.
+    if (!room.client.isLogged()) return null;
     if (!room.canSendEvent(PangeaEventTypes.representation)) {
       final local = RepresentationEvent(
         parentMessageEvent: parent,

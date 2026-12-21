@@ -118,7 +118,13 @@ void main() {
     },
   );
 
-  Room session(String id, {Map<String, ActivityRoleModel> roles = const {}}) {
+  /// A session room. Without [planInState] the room's own plan reads as not
+  /// yet hydrated, as a session just joined can.
+  Room session(
+    String id, {
+    Map<String, ActivityRoleModel> roles = const {},
+    bool planInState = true,
+  }) {
     final room = Room(id: id, client: client, membership: Membership.join);
     room.setState(
       stateEvent(
@@ -127,13 +133,15 @@ void main() {
         content: {'type': '${PangeaRoomTypes.activitySession}:$activityId'},
       ),
     );
-    room.setState(
-      stateEvent(
-        room,
-        type: PangeaEventTypes.activityPlan,
-        content: plan().toJson(),
-      ),
-    );
+    if (planInState) {
+      room.setState(
+        stateEvent(
+          room,
+          type: PangeaEventTypes.activityPlan,
+          content: plan().toJson(),
+        ),
+      );
+    }
     room.setState(
       stateEvent(
         room,
@@ -222,6 +230,27 @@ void main() {
       space(courseId, childId: writableRoomId);
 
       await room.joinActivity(plan().roles['r1']!);
+
+      expect(filledSends(), {
+        courseId: {
+          ActivitySessionConstants.activityId: activityId,
+          ActivitySessionConstants.sessionRoomId: writableRoomId,
+        },
+      });
+    });
+
+    test('a claim on a session whose plan has not hydrated counts seats from '
+        'the plan the caller picked the role from (CLIENT-F7Z)', () async {
+      final room = session(
+        writableRoomId,
+        roles: {
+          'r2': ActivityRoleModel(id: 'r2', userId: otherId, role: 'Candidate'),
+        },
+        planInState: false,
+      );
+      space(courseId, childId: writableRoomId);
+
+      await room.joinActivity(plan().roles['r1']!, plan: plan());
 
       expect(filledSends(), {
         courseId: {

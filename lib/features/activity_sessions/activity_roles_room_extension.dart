@@ -284,7 +284,14 @@ extension ActivityRolesRoomExtension on Room {
   bool get hasUnresolvedSeats =>
       hasUnresolvedSeatEvidence(activityRoles?.roles, _membershipOf);
 
-  Future<void> joinActivity(ActivityRole role) async {
+  /// Claims [role] for the signed-in learner. [plan] is the activity the
+  /// caller picked the role from; pass it when the caller has it, because a
+  /// session just joined may not have hydrated its own plan yet (CLIENT-F7Z),
+  /// and the seat count after the claim needs the plan's roles.
+  Future<void> joinActivity(
+    ActivityRole role, {
+    ActivityPlanModel? plan,
+  }) async {
     final currentRoles = activityRoles ?? ActivityRolesModel.empty;
     final holder = currentRoles.roles[role.id];
     guardSeatClaim(
@@ -312,7 +319,9 @@ extension ActivityRolesRoomExtension on Room {
       "",
       currentRoles.toJson(),
     );
-    if (_leavesNoOpenSeat(currentRoles)) await announceActivitySessionFilled();
+    if (_leavesNoOpenSeat(currentRoles, plan ?? activityPlan)) {
+      await announceActivitySessionFilled();
+    }
   }
 
   /// Whether [roles] — the role state just written, read from the written
@@ -320,8 +329,7 @@ extension ActivityRolesRoomExtension on Room {
   /// no open seat, by the same plan-role count [numRemainingRoles] uses. The
   /// caller just picked a role off this plan, so a missing plan is a hydration
   /// bug worth reporting, not a state to default.
-  bool _leavesNoOpenSeat(ActivityRolesModel roles) {
-    final plan = activityPlan;
+  bool _leavesNoOpenSeat(ActivityRolesModel roles, ActivityPlanModel? plan) {
     if (plan == null) {
       ErrorHandler.logError(
         e: "joinActivity without a hydrated plan",

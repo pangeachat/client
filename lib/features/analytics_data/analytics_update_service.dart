@@ -452,9 +452,22 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
   }) async {
     final lang = l2Override ?? _l2;
     if (lang == null) {
+      // A learner who has not chosen a language to learn yet, as in
+      // onboarding or signing out before choosing one, has recorded nothing
+      // to send (CLIENT-F6V). Uses left on the device with no language to
+      // send them under would be lost, so those are still reported.
+      final Set<String> pending;
+      try {
+        pending = await dataService.getLocalUseLanguages();
+      } catch (e, s) {
+        ErrorHandler.logError(e: e, s: s, data: {"l2Override": l2Override});
+        return;
+      }
+      // silent-ok: no language and nothing recorded is an ordinary state.
+      if (pending.isEmpty) return;
       ErrorHandler.logError(
         e: "No L2 language set for user",
-        data: {"l2Override": l2Override},
+        data: {"l2Override": l2Override, "pendingLanguages": pending.length},
         level: SentryLevel.warning,
       );
       return;
