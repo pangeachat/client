@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-21 12:13:05.302197",
+    "@@last_modified": "2026-12-21 12:17:31.643065",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10185,7 +10185,7 @@
     "audioOnMessageClickToolName": "メッセージクリック時",
     "audioOnMessageClickDescription": "メッセージをクリックすると、学習言語で読み上げます。",
     "audioSettingDisabledTitle": "{toolName}の音声が無効です",
-    "audioSettingDisabledBody": "学習設定で{toolName}の音声を有効にできます",
+    "audioSettingDisabledBody": "オーディオ設定で{toolName}の音声を有効にできます",
     "audioSettingDisabledEnable": "有効にする",
     "rejoinedTheActivity": "🔄 {username}がアクティビティに再参加しました",
     "shareAnalytics": "分析を共有",

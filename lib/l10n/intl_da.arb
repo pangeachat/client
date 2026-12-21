@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-21 12:13:02.602373",
+    "@@last_modified": "2026-12-21 12:17:29.407451",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10336,7 +10336,7 @@
     "audioOnMessageClickToolName": "Ved klik på besked",
     "audioOnMessageClickDescription": "Læs en besked højt på dit målsprog, når du klikker på den.",
     "audioSettingDisabledTitle": "{toolName}-lyd deaktiveret",
-    "audioSettingDisabledBody": "Du kan aktivere {toolName}-lyd i dine læringsindstillinger",
+    "audioSettingDisabledBody": "Du kan aktivere {toolName}-lyd i dine lydindstillinger",
     "audioSettingDisabledEnable": "Aktiver",
     "rejoinedTheActivity": "🔄 {username} er vendt tilbage til denne aktivitet",
     "shareAnalytics": "Del analyser",

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:02.349466",
+    "@@last_modified": "2026-12-21 12:17:29.422681",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -9549,7 +9549,7 @@
     "audioOnMessageClickToolName": "En fer clic al missatge",
     "audioOnMessageClickDescription": "Llegeix un missatge en veu alta en el teu idioma objectiu quan hi facis clic.",
     "audioSettingDisabledTitle": "Àudio de {toolName} desactivat",
-    "audioSettingDisabledBody": "Pots activar l'àudio de {toolName} a la configuració d'aprenentatge",
+    "audioSettingDisabledBody": "Pots activar l'àudio de {toolName} a la configuració d'àudio",
     "audioSettingDisabledEnable": "Activa",
     "rejoinedTheActivity": "🔄 {username} s'ha tornat a unir a aquesta activitat",
     "shareAnalytics": "Compartir analítiques",

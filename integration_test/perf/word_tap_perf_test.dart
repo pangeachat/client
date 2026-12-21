@@ -77,7 +77,7 @@ void main() => benchmark(
     ]) {
       if (user.userToolSetting(setting)) {
         fail(
-          'Turn off $name in the learning settings: it plays audio on every '
+          'Turn off $name in the audio settings: it plays audio on every '
           'tap and records it on the account.',
         );
       }

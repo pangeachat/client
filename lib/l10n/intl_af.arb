@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-21 12:13:01.689007",
+    "@@last_modified": "2026-12-21 12:17:28.989066",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Op boodskapklik",
     "audioOnMessageClickDescription": "Lees 'n boodskap hardop in jou doeltaal wanneer jy daarop klik.",
     "audioSettingDisabledTitle": "{toolName} oudio gedeaktiveer",
-    "audioSettingDisabledBody": "Jy kan {toolName} oudio in jou leerinstellings aktiveer",
+    "audioSettingDisabledBody": "Jy kan {toolName}-oudio in jou oudio-instellings aktiveer",
     "audioSettingDisabledEnable": "Aktiveer",
     "rejoinedTheActivity": "🔄 {username} het weer by hierdie aktiwiteit aangesluit",
     "shareAnalytics": "Deel Analise",

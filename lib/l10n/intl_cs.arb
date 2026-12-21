@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-21 12:13:02.636735",
+    "@@last_modified": "2026-12-21 12:17:29.564367",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -9910,7 +9910,7 @@
     "audioOnMessageClickToolName": "Při kliknutí na zprávu",
     "audioOnMessageClickDescription": "Přečíst zprávu nahlas ve vašem cílovém jazyce, když na ni kliknete.",
     "audioSettingDisabledTitle": "Zvuk {toolName} je vypnutý",
-    "audioSettingDisabledBody": "Zvuk {toolName} můžete zapnout v nastavení učení",
+    "audioSettingDisabledBody": "Zvuk {toolName} můžete povolit v nastavení zvuku",
     "audioSettingDisabledEnable": "Zapnout",
     "rejoinedTheActivity": "🔄 {username} se znovu připojil k této aktivitě",
     "shareAnalytics": "Sdílet analýzy",

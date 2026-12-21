@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-21 12:13:01.895540",
+    "@@last_modified": "2026-12-21 12:17:28.880611",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Mesaja klikləyəndə",
     "audioOnMessageClickDescription": "Mesaja kliklədiyiniz zaman onu hədəf dilinizdə ucadan oxuyun.",
     "audioSettingDisabledTitle": "{toolName} səsi deaktiv edilib",
-    "audioSettingDisabledBody": "Öyrənmə parametrlərində {toolName} səsini aktiv edə bilərsiniz",
+    "audioSettingDisabledBody": "Səs parametrlərinizdə {toolName} səsini aktiv edə bilərsiniz",
     "audioSettingDisabledEnable": "Aktiv et",
     "rejoinedTheActivity": "🔄 {username} bu fəaliyyətə yenidən qoşuldu",
     "shareAnalytics": "Analitikaları paylaşın",

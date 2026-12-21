@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-21 12:13:08.429694",
+    "@@last_modified": "2026-12-21 12:17:34.614589",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "په پیغام کلیک",
     "audioOnMessageClickDescription": "کله چې تاسو په پیغام کلیک وکړئ، په لوړ غږ یې ستاسو په هدف ژبه ولولئ.",
     "audioSettingDisabledTitle": "{toolName} آډیو غیر فعال شوی",
-    "audioSettingDisabledBody": "تاسو کولی شئ په خپلو زده کړو ترتیباتو کې {toolName} آډیو فعال کړئ",
+    "audioSettingDisabledBody": "تاسو کولی شئ د خپل غږ په ترتیباتو کې د {toolName} غږ فعال کړئ",
     "audioSettingDisabledEnable": "فعالول",
     "rejoinedTheActivity": "🔄 {username} بېرته دې فعالیت ته راستون شو",
     "shareAnalytics": "تحلیل شریک کړئ",

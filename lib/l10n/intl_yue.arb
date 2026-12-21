@@ -1226,7 +1226,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-21 12:13:12.047383",
+    "@@last_modified": "2026-12-21 12:17:36.803311",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10373,7 +10373,7 @@
     "audioOnMessageClickToolName": "點擊訊息時",
     "audioOnMessageClickDescription": "當你點擊訊息時，以你的目標語言讀出該訊息。",
     "audioSettingDisabledTitle": "{toolName} 語音已停用",
-    "audioSettingDisabledBody": "你可以在學習設定中啟用 {toolName} 語音",
+    "audioSettingDisabledBody": "你可以在音訊設定中啟用{toolName}音訊",
     "audioSettingDisabledEnable": "啟用",
     "rejoinedTheActivity": "🔄 {username} 重新加入此活動",
     "shareAnalytics": "分享分析數據",

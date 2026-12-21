@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:08.490983",
+    "@@last_modified": "2026-12-21 12:17:34.659179",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -9422,7 +9422,7 @@
     "audioOnMessageClickToolName": "Ao clicar na mensagem",
     "audioOnMessageClickDescription": "Leia uma mensagem em voz alta no seu idioma de destino ao clicar nela.",
     "audioSettingDisabledTitle": "Áudio do {toolName} desativado",
-    "audioSettingDisabledBody": "Você pode ativar o áudio do {toolName} nas suas configurações de aprendizado",
+    "audioSettingDisabledBody": "Você pode ativar o áudio {toolName} nas suas configurações de áudio",
     "audioSettingDisabledEnable": "Ativar",
     "rejoinedTheActivity": "🔄 {username} voltou para a atividade",
     "shareAnalytics": "Compartilhar Análises",

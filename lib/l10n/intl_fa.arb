@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:03.325275",
+    "@@last_modified": "2026-12-21 12:17:30.141386",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -9510,7 +9510,7 @@
     "audioOnMessageClickToolName": "با کلیک روی پیام",
     "audioOnMessageClickDescription": "با کلیک روی یک پیام، آن را با صدای بلند به زبان مقصد شما بخواند.",
     "audioSettingDisabledTitle": "صدای {toolName} غیرفعال شد",
-    "audioSettingDisabledBody": "می‌توانید صدای {toolName} را در تنظیمات یادگیری خود فعال کنید",
+    "audioSettingDisabledBody": "می‌توانید صدای {toolName} را در تنظیمات صدای خود فعال کنید",
     "audioSettingDisabledEnable": "فعال کردن",
     "rejoinedTheActivity": "🔄 {username} دوباره به این فعالیت پیوست",
     "shareAnalytics": "اشتراک‌گذاری تحلیل‌ها",

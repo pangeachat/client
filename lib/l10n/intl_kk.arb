@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-21 12:13:05.718195",
+    "@@last_modified": "2026-12-21 12:17:32.712048",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Хабарламаны басқанда",
     "audioOnMessageClickDescription": "Хабарламаны басқан кезде оны мақсатты тіліңізде дауыстап оқыңыз.",
     "audioSettingDisabledTitle": "{toolName} аудиосы өшірілген",
-    "audioSettingDisabledBody": "Оқу параметрлеріңізде {toolName} аудиосын қосуға болады",
+    "audioSettingDisabledBody": "Дыбыс параметрлерінен {toolName} дыбысын қосуға болады",
     "audioSettingDisabledEnable": "Қосу",
     "rejoinedTheActivity": "🔄 {username} бұл әрекетке қайта қосылды",
     "shareAnalytics": "Аналитикамен бөлісу",

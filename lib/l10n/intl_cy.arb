@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-21 12:13:02.801041",
+    "@@last_modified": "2026-12-21 12:17:29.686033",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Ar glic neges",
     "audioOnMessageClickDescription": "Darllenwch neges yn uchel yn eich iaith darged pan fyddwch chi'n clicio arni.",
     "audioSettingDisabledTitle": "Sain {toolName} wedi'i analluogi",
-    "audioSettingDisabledBody": "Gallwch alluogi sain {toolName} yn eich gosodiadau dysgu",
+    "audioSettingDisabledBody": "Gallwch chi alluogi sain {toolName} yn eich gosodiadau sain",
     "audioSettingDisabledEnable": "Galluogi",
     "rejoinedTheActivity": "🔄 Ymunodd {username} â'r gweithgaredd hwn eto",
     "shareAnalytics": "Rhannu Dadansoddeg",

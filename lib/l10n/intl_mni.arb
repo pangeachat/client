@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-21 12:13:07.552130",
+    "@@last_modified": "2026-12-21 12:17:33.777233",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "মেসেজ ক্লিক তৌবদা",
     "audioOnMessageClickDescription": "অদোমনা মেসেজ অমা ক্লিক তৌবদা অদোমগী লোনদা লাউডস্পীকারদা পাওনবা থমবীয়ু।",
     "audioSettingDisabledTitle": "{toolName} অডিও থিংদোকখ্রে",
-    "audioSettingDisabledBody": "নখোয়গী লার্নিং সেটিংস্টা {toolName} অডিও অন তৌবা য়াই",
+    "audioSettingDisabledBody": "নখোয়না নখোয়গী অডিও সেটিংদা {toolName} অডিও অন তৌবা য়াই",
     "audioSettingDisabledEnable": "অন তৌব",
     "rejoinedTheActivity": "🔄 {username} অসিনা হায়রিবা থবক অসিদা অমুক হিংনরে",
     "shareAnalytics": "এনালাইটিক্স শেয়ার তৌব",

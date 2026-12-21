@@ -204,11 +204,8 @@ class _UserHomePageState extends State<UserHomePage> {
             'updateProfile: user home page',
           );
     } catch (e, s) {
-      ErrorHandler.logError(
-        e: e,
-        s: s,
-        data: {"updatedProfile": _viewModel.updatedProfile.toJson()},
-      );
+      // Not the profile: it holds what the learner wrote, such as their bio.
+      ErrorHandler.logError(e: e, s: s, data: {'page': 'user home page'});
 
       if (mounted) {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();

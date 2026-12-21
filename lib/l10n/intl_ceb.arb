@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-21 12:13:02.464538",
+    "@@last_modified": "2026-12-21 12:17:29.501931",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Sa pag-klik sa mensahe",
     "audioOnMessageClickDescription": "Basahon og kusog ang usa ka mensahe sa imong target nga pinulongan kon imong i-klik kini.",
     "audioSettingDisabledTitle": "Ang {toolName} audio gi-disable",
-    "audioSettingDisabledBody": "Mahimo nimong i-enable ang {toolName} audio sa imong learning settings",
+    "audioSettingDisabledBody": "Mahimo nimong i-enable ang {toolName} audio sa imong audio settings",
     "audioSettingDisabledEnable": "I-enable",
     "rejoinedTheActivity": "🔄 Si {username} miapil pag-usab niini nga kalihokan",
     "shareAnalytics": "Ipakigbahin ang Analytics",

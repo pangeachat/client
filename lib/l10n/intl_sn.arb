@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-21 12:13:09.390740",
+    "@@last_modified": "2026-12-21 12:17:35.350156",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Pakudzvanya meseji",
     "audioOnMessageClickDescription": "Verenga meseji zvinonzwika mururimi rwako rwaunoda paunoidzvanya.",
     "audioSettingDisabledTitle": "Ruzha rwe {toolName} rwakadzimwa",
-    "audioSettingDisabledBody": "Unogona kubatidza ruzha rwe {toolName} muzvirongwa zvako zvekudzidza",
+    "audioSettingDisabledBody": "Unogona kugonesa odhiyo ye {toolName} muzvirongwa zvako zveodhiyo",
     "audioSettingDisabledEnable": "Batidza",
     "rejoinedTheActivity": "🔄 {username} akabatana zvakare chiitiko ichi",
     "shareAnalytics": "Goverana Ongororo",

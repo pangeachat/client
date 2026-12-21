@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-21 12:13:08.310712",
+    "@@last_modified": "2026-12-21 12:17:34.541255",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -9507,7 +9507,7 @@
     "audioOnMessageClickToolName": "Po kliknięciu wiadomości",
     "audioOnMessageClickDescription": "Czytaj wiadomość na głos w Twoim języku docelowym po kliknięciu.",
     "audioSettingDisabledTitle": "Dźwięk {toolName} wyłączony",
-    "audioSettingDisabledBody": "Możesz włączyć dźwięk {toolName} w ustawieniach nauki",
+    "audioSettingDisabledBody": "Możesz włączyć dźwięk {toolName} w ustawieniach audio",
     "audioSettingDisabledEnable": "Włącz",
     "rejoinedTheActivity": "🔄 Użytkownik {username} ponownie dołączył do tej aktywności",
     "shareAnalytics": "Udostępnij dane analityczne",

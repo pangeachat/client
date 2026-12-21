@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-21 12:13:07.223407",
+    "@@last_modified": "2026-12-21 12:17:33.713329",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Мессеж дээр дарахад",
     "audioOnMessageClickDescription": "Мессеж дээр дарахад таны сурч буй хэлээр чангаар уншина.",
     "audioSettingDisabledTitle": "{toolName} дууг идэвхгүй болгосон",
-    "audioSettingDisabledBody": "Та сурах тохиргооноосоо {toolName} дууг идэвхжүүлж болно",
+    "audioSettingDisabledBody": "Та {toolName} аудиог аудио тохиргооноосоо идэвхжүүлж болно",
     "audioSettingDisabledEnable": "Идэвхжүүлэх",
     "rejoinedTheActivity": "🔄 {username} энэ үйл ажиллагаанд дахин нэгдлээ",
     "shareAnalytics": "Шинжилгээгээ хуваалцах",

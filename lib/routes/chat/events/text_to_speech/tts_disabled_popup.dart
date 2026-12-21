@@ -10,7 +10,7 @@ import 'package:fluffychat/widgets/matrix.dart';
 
 /// Shown when an explicit audio button is pressed while the audio toggle
 /// gating it ([setting]) is off. Names the toggle using the same copy as
-/// learning settings, and offers to turn it back on in place.
+/// Audio settings, and offers to turn it back on in place.
 class TtsDisabledPopup extends StatelessWidget {
   static const _overlayKey = 'tts_disabled_popup';
 

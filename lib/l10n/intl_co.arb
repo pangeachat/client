@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-21 12:13:02.725961",
+    "@@last_modified": "2026-12-21 12:17:29.445506",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "À u clicu di u messagiu",
     "audioOnMessageClickDescription": "Leghje un messagiu à voce alta in a vostra lingua di destinazione quandu ci cliccate sopra.",
     "audioSettingDisabledTitle": "Audio {toolName} disattivatu",
-    "audioSettingDisabledBody": "Pudete attivà l'audio {toolName} in i vostri paràmetri d'apprendimentu",
+    "audioSettingDisabledBody": "Pudete attivà l'audio di {toolName} in i vostri paràmetri audio",
     "audioSettingDisabledEnable": "Attivà",
     "rejoinedTheActivity": "🔄 {username} hà riunitu sta attività",
     "shareAnalytics": "Sparte l'Analitiche",

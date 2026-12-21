@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-21 12:13:06.003574",
+    "@@last_modified": "2026-12-21 12:17:32.463556",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Pan messej klik",
     "audioOnMessageClickDescription": "Rɛd wan messej ɔtomatikkali insay yu tɛgɛt langwej we yu klik pan am.",
     "audioSettingDisabledTitle": "{toolName} odyo nɔ de wok",
-    "audioSettingDisabledBody": "Yu go ebul fɔ mek {toolName} odyo wok insay yu lɔn-sɛtin dɛn",
+    "audioSettingDisabledBody": "Yu kin enebul {toolName} odyo insay yu odyo setin dɛn",
     "audioSettingDisabledEnable": "Mek i wok",
     "rejoinedTheActivity": "🔄 {username} kam bak to dis aktiviti",
     "shareAnalytics": "Share Analytics",

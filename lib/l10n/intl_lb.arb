@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-21 12:13:06.420428",
+    "@@last_modified": "2026-12-21 12:17:32.955797",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Beim Message-Klick",
     "audioOnMessageClickDescription": "Liest e Message haart an Ärer Zilssprooch vir, wann Dir drop klickt.",
     "audioSettingDisabledTitle": "{toolName} Audio deaktivéiert",
-    "audioSettingDisabledBody": "Dir kënnt den {toolName} Audio an Ären Léierastellungen aktivéieren",
+    "audioSettingDisabledBody": "Dir kënnt den Toun vu(n) {toolName} an Ären Tounastellungen aktivéieren",
     "audioSettingDisabledEnable": "Aktivéieren",
     "rejoinedTheActivity": "🔄 {username} ass dëser Aktivitéit nees bäigetrueden",
     "shareAnalytics": "Analysen deelen",

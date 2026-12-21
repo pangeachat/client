@@ -293,6 +293,13 @@ class SettingsStyleView extends StatelessWidget {
                       title: L10n.of(context).useActivityImageAsChatBackground,
                       setting: AppSettings.activityImageAsChatBackground,
                     ),
+                    // Moved here from the retired Chats page (#9791): it only
+                    // changes what the timeline shows.
+                    SettingsSwitchListTile.adaptive(
+                      title: L10n.of(context).hideRedactedMessages,
+                      subtitle: L10n.of(context).hideRedactedMessagesBody,
+                      setting: AppSettings.hideRedactedEvents,
+                    ),
                   ],
                 );
               },

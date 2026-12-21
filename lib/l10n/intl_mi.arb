@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-21 12:13:07.061565",
+    "@@last_modified": "2026-12-21 12:17:33.259086",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "I te pāwhiritanga karere",
     "audioOnMessageClickDescription": "Pānuitia te karere i tō reo whāinga ina pāwhiri koe i runga.",
     "audioSettingDisabledTitle": "Kua monokia te oro {toolName}",
-    "audioSettingDisabledBody": "Ka taea e koe te whakahohe i te oro {toolName} i roto i ō tautuhinga ako",
+    "audioSettingDisabledBody": "Ka taea e koe te whakakā i te oro {toolName} i roto i ō tautuhinga oro",
     "audioSettingDisabledEnable": "Whakahohe",
     "rejoinedTheActivity": "🔄 Kua hono anō a {username} ki tēnei mahi",
     "shareAnalytics": "Tirihia ngā Tauanga",

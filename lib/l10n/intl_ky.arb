@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-21 12:13:06.271528",
+    "@@last_modified": "2026-12-21 12:17:32.547254",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Билдирүүнү басканда",
     "audioOnMessageClickDescription": "Билдирүүнү басканда аны максаттуу тилиңизде үн чыгарып окуйт.",
     "audioSettingDisabledTitle": "{toolName} аудиосу өчүрүлгөн",
-    "audioSettingDisabledBody": "Сиз {toolName} аудиосун окуу жөндөөлөрүңүздөн иштете аласыз",
+    "audioSettingDisabledBody": "Аудио жөндөөлөрүңүздөн {toolName} аудиосун иштете аласыз",
     "audioSettingDisabledEnable": "Иштетүү",
     "rejoinedTheActivity": "🔄 {username} бул аракетке кайра кошулду",
     "shareAnalytics": "Аналитика менен бөлүшүү",

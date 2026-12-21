@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-21 12:13:05.433416",
+    "@@last_modified": "2026-12-21 12:17:32.121502",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "ಸಂದೇಶದ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ",
     "audioOnMessageClickDescription": "ನೀವು ಸಂದೇಶದ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ ಅದನ್ನು ನಿಮ್ಮ ಗುರಿ ಭಾಷೆಯಲ್ಲಿ ಗಟ್ಟಿಯಾಗಿ ಓದಿ.",
     "audioSettingDisabledTitle": "{toolName} ಆಡಿಯೋ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ",
-    "audioSettingDisabledBody": "ನಿಮ್ಮ ಕಲಿಕೆಯ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನೀವು {toolName} ಆಡಿಯೋವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಬಹುದು",
+    "audioSettingDisabledBody": "ನಿಮ್ಮ ಆಡಿಯೋ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನೀವು {toolName} ಆಡಿಯೋವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಬಹುದು",
     "audioSettingDisabledEnable": "ಸಕ್ರಿಯಗೊಳಿಸಿ",
     "rejoinedTheActivity": "🔄 {username} ಈ ಚಟುವಟಿಕೆಗೆ ಮರುಸೇರ್ಪಡೆಯಾದರು",
     "shareAnalytics": "ಅನಾಲಿಟಿಕ್ಸ್ ಹಂಚಿಕೊಳ್ಳಿ",

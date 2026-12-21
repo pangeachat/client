@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-21 12:13:06.733767",
+    "@@last_modified": "2026-12-21 12:17:33.242074",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "При клик на порака",
     "audioOnMessageClickDescription": "Прочитајте порака на глас на вашиот целен јазик кога ќе кликнете на неа.",
     "audioSettingDisabledTitle": "Аудиото на {toolName} е оневозможено",
-    "audioSettingDisabledBody": "Можете да го овозможите аудиото на {toolName} во вашите поставки за учење",
+    "audioSettingDisabledBody": "Можете да го овозможите аудиото на {toolName} во вашите аудио поставки",
     "audioSettingDisabledEnable": "Овозможи",
     "rejoinedTheActivity": "🔄 {username} повторно се приклучи на оваа активност",
     "shareAnalytics": "Сподели аналитика",

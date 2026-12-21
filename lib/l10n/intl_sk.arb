@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-21 12:13:09.123699",
+    "@@last_modified": "2026-12-21 12:17:35.089154",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10361,7 +10361,7 @@
     "audioOnMessageClickToolName": "Pri kliknutí na správu",
     "audioOnMessageClickDescription": "Nahlas prečítať správu vo vašom cieľovom jazyku po kliknutí na ňu.",
     "audioSettingDisabledTitle": "Zvuk {toolName} je vypnutý",
-    "audioSettingDisabledBody": "Zvuk {toolName} môžete zapnúť v nastaveniach učenia",
+    "audioSettingDisabledBody": "Zvuk {toolName} môžete povoliť v nastaveniach zvuku",
     "audioSettingDisabledEnable": "Zapnúť",
     "rejoinedTheActivity": "🔄 {username} sa znova pripojil k tejto aktivite",
     "shareAnalytics": "Zdieľať analýzy",

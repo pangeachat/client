@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-21 12:13:01.761318",
+    "@@last_modified": "2026-12-21 12:17:28.885577",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -9725,7 +9725,7 @@
     "audioOnMessageClickToolName": "عند النقر على الرسالة",
     "audioOnMessageClickDescription": "قراءة الرسالة بصوت عالٍ بلغتك الهدف عند النقر عليها.",
     "audioSettingDisabledTitle": "تم تعطيل صوت {toolName}",
-    "audioSettingDisabledBody": "يمكنك تمكين صوت {toolName} في إعدادات التعلم الخاصة بك",
+    "audioSettingDisabledBody": "يمكنك تمكين صوت {toolName} في إعدادات الصوت لديك",
     "audioSettingDisabledEnable": "تمكين",
     "rejoinedTheActivity": "🔄 انضم {username} مرة أخرى إلى هذا النشاط",
     "shareAnalytics": "مشاركة التحليلات",

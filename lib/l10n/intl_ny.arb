@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-21 12:13:08.249272",
+    "@@last_modified": "2026-12-21 12:17:34.435490",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Pa kudina uthenga",
     "audioOnMessageClickDescription": "Werengani uthenga mokweza m'chinenero chanu chofuna kuphunzira mukadina.",
     "audioSettingDisabledTitle": "Mawu a {toolName} alephereka",
-    "audioSettingDisabledBody": "Mungathe kuyatsa mawu a {toolName} mu zoikamo zanu zophunzirira",
+    "audioSettingDisabledBody": "Mungathe kuyatsa mawu a {toolName} mu zoikamo zanu zamawu",
     "audioSettingDisabledEnable": "Yatsani",
     "rejoinedTheActivity": "🔄 {username} wabwereranso ku ntchito iyi",
     "shareAnalytics": "Gawana Zomwe Zasonyezedwa",

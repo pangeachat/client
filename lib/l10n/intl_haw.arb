@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-21 12:13:04.232692",
+    "@@last_modified": "2026-12-21 12:17:30.981744",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Ma ke kaomi 'ana i ka leka",
     "audioOnMessageClickDescription": "Heluhelu i ka leka me ka leo nui ma kāu 'ōlelo i mana'o ai ke kaomi 'oe ma luna ona.",
     "audioSettingDisabledTitle": "Ua pio ke kani o {toolName}",
-    "audioSettingDisabledBody": "Hiki iā ʻoe ke hoʻā i ke kani o {toolName} ma kāu hoʻonohonoho aʻo",
+    "audioSettingDisabledBody": "Hiki iā ʻoe ke hoʻā i ke kani {toolName} ma kāu mau hoʻonohonoho leo",
     "audioSettingDisabledEnable": "Hoʻā",
     "rejoinedTheActivity": "🔄 Ua hui hou ʻo {username} i kēia hana",
     "shareAnalytics": "Kaʻana like i nā ʻIkepili",

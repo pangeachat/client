@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-21 12:13:07.514305",
+    "@@last_modified": "2026-12-21 12:17:33.589189",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Pada klik mesej",
     "audioOnMessageClickDescription": "Baca mesej dengan kuat dalam bahasa sasaran anda apabila anda mengkliknya.",
     "audioSettingDisabledTitle": "Audio {toolName} dilumpuhkan",
-    "audioSettingDisabledBody": "Anda boleh mendayakan audio {toolName} dalam tetapan pembelajaran anda",
+    "audioSettingDisabledBody": "Anda boleh mendayakan audio {toolName} dalam tetapan audio anda",
     "audioSettingDisabledEnable": "Dayakan",
     "rejoinedTheActivity": "🔄 {username} menyertai semula aktiviti ini",
     "shareAnalytics": "Kongsi Analitis",

@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-21 12:13:09.525724",
+    "@@last_modified": "2026-12-21 12:17:35.324053",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Marka farriinta la gujiyo",
     "audioOnMessageClickDescription": "Ku akhri farriin kor adiga oo isticmaalaya luqadda aad bartay marka aad gujiso.",
     "audioSettingDisabledTitle": "Codka {toolName} waa dansan yahay",
-    "audioSettingDisabledBody": "Waxaad shidi kartaa codka {toolName} goobaha waxbarashadaada",
+    "audioSettingDisabledBody": "Waxaad kartaa in aad shido codka {toolName} ee goobaha codkaaga",
     "audioSettingDisabledEnable": "Daar",
     "rejoinedTheActivity": "🔄 {username} wuxuu dib ugu soo biiray hawshan",
     "shareAnalytics": "La wadaag Falanqaynta",

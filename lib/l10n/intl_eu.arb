@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-21 12:13:03.320489",
+    "@@last_modified": "2026-12-21 12:17:29.949036",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -9422,7 +9422,7 @@
     "audioOnMessageClickToolName": "Mezuan klik egitean",
     "audioOnMessageClickDescription": "Mezu bat ozenki irakurri zure xede-hizkuntzan, gainean klik egitean.",
     "audioSettingDisabledTitle": "{toolName} audioa desgaituta",
-    "audioSettingDisabledBody": "{toolName} audioa gaitu dezakezu zure ikaskuntza-ezarpenetan",
+    "audioSettingDisabledBody": "Zure audio-ezarpenetan gaitu dezakezu {toolName} audioa",
     "audioSettingDisabledEnable": "Gaitu",
     "rejoinedTheActivity": "🔄 {username} jarduera honetara itzuli da",
     "shareAnalytics": "Partekatu analisiak",

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:02.663180",
+    "@@last_modified": "2026-12-21 12:17:29.547598",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10361,7 +10361,7 @@
     "audioOnMessageClickToolName": "Je mesaĝklako",
     "audioOnMessageClickDescription": "Laŭtlegi mesaĝon en via cellingvo kiam vi klakas sur ĝi.",
     "audioSettingDisabledTitle": "Aŭdio de {toolName} malŝaltita",
-    "audioSettingDisabledBody": "Vi povas ŝalti la aŭdion de {toolName} en viaj lernaj agordoj",
+    "audioSettingDisabledBody": "Vi povas ebligi {toolName} sonon en viaj sonagordoj",
     "audioSettingDisabledEnable": "Ŝalti",
     "rejoinedTheActivity": "🔄 {username} realiĝis al ĉi tiu agado",
     "shareAnalytics": "Kunhavigi Analizojn",

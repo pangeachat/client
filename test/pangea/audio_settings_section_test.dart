@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -12,9 +13,10 @@ import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
-import 'package:fluffychat/routes/settings/settings_learning/audio_settings_section.dart';
+import 'package:fluffychat/routes/settings/settings_audio/audio_settings_section.dart';
+import 'package:fluffychat/routes/settings/settings_audio/read_aloud_voice_dialog.dart';
+import 'package:fluffychat/routes/settings/settings_audio/settings_audio.dart';
 import 'package:fluffychat/routes/settings/settings_learning/learning_settings_view_model.dart';
-import 'package:fluffychat/routes/settings/settings_learning/read_aloud_voice_dialog.dart';
 import 'package:fluffychat/routes/settings/settings_learning/tool_settings_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/test_client.dart';
@@ -44,11 +46,29 @@ class _StubUserController extends UserController {
     syncedProfile = updated;
     settingsUpdateStream.add(updated);
   }
+
+  /// Every profile a page saved, in order.
+  final List<Profile> saved = [];
+
+  /// Makes every save fail, as one that never syncs does.
+  bool failSaves = false;
+
+  /// A save that syncs at once, as a successful round trip would.
+  @override
+  Future<void> updateProfile(
+    Profile Function(Profile) update, {
+    waitForDataInSync = false,
+  }) async {
+    if (failSaves) throw TimeoutException('updateProfile: audio settings');
+    final updated = update(syncedProfile);
+    saved.add(updated);
+    sync(updated);
+  }
 }
 
-/// #8117 / #8264 / #8326 / #8334 / #8664 — the Audio section of learning
-/// settings: the per-surface audio toggles (Words, Choices, On new message, On
-/// message click), the known-good-voice gate on the two message toggles — which
+/// #8117 / #8264 / #8326 / #8334 / #8664 / #9791 — the Audio settings page:
+/// the per-surface audio toggles (Words, Choices, On new message, On message
+/// click), the known-good-voice gate on the two message toggles — which
 /// renders them disabled under an explanatory note when it fails — and
 /// keeping all of them current with profile changes made off this page.
 void main() {
@@ -60,13 +80,20 @@ void main() {
   /// `enhanced` clears the quality bar; `default` does not.
   List<Map<String, String>> deviceVoices = [];
 
+  /// While set, the engine's voice list waits for it, so a test can act
+  /// during a voice check.
+  Completer<void>? holdVoices;
+
   late Client client;
   late _StubUserController userController;
 
   setUpAll(() async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(ttsChannel, (call) async {
-          if (call.method == 'getVoices') return deviceVoices;
+          if (call.method == 'getVoices') {
+            await holdVoices?.future;
+            return deviceVoices;
+          }
           return 1;
         });
 
@@ -97,6 +124,7 @@ void main() {
   tearDownAll(() => client.dispose());
 
   setUp(() {
+    holdVoices = null;
     deviceVoices = [
       {'name': 'Mónica (Enhanced)', 'locale': 'es-ES', 'quality': 'enhanced'},
     ];
@@ -150,10 +178,24 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('renders the section header and six toggles', (tester) async {
+  Future<void> pumpAudioPage(WidgetTester tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: const SettingsAudio(),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('renders six toggles and no header of its own', (tester) async {
     await pumpSection(tester, makeViewModel());
 
-    expect(find.text('Audio'), findsOneWidget);
+    // The section fills the Audio settings page (#9791), whose panel header
+    // already says Audio.
+    expect(find.text('Audio'), findsNothing);
     expect(find.text('Words'), findsOneWidget);
     expect(find.text('Choices'), findsOneWidget);
     expect(find.text('Listen first'), findsOneWidget);
@@ -381,5 +423,56 @@ void main() {
 
     expect(viewModel.getToolSetting(ToolSetting.audioWords), isTrue);
     expect(toggleValue(tester, 'Words'), isTrue);
+  });
+
+  // #9791 — the toggles moved from Learning settings to a page of their own,
+  // which must still save each change to the learner's profile.
+  testWidgets('the Audio page saves a toggle to the profile', (tester) async {
+    makeViewModel().dispose();
+    await pumpAudioPage(tester);
+    expect(find.byType(AudioSettingsSection), findsOneWidget);
+    expect(toggleValue(tester, 'Words'), isTrue);
+
+    await tester.tap(find.text('Words'));
+    await tester.pumpAndSettle();
+
+    expect(userController.saved, hasLength(1));
+    expect(userController.saved.single.toolSettings.audioWords, isFalse);
+    expect(toggleValue(tester, 'Words'), isFalse);
+  });
+
+  testWidgets('the Audio page says so when a save fails', (tester) async {
+    makeViewModel().dispose();
+    userController.failSaves = true;
+    await pumpAudioPage(tester);
+
+    await tester.tap(find.text('Words'));
+    await tester.pumpAndSettle();
+
+    expect(userController.saved, isEmpty);
+    expect(find.text('Oops, something went wrong…'), findsOneWidget);
+  });
+
+  // #9791 review — a message toggle turned on waits for a voice check. A
+  // learner who closes the page meanwhile took its view model with it, so the
+  // change is dropped rather than saved through a page that is gone.
+  testWidgets('a message toggle turned on as the page closes saves nothing', (
+    tester,
+  ) async {
+    makeViewModel(
+      toolSettings: const UserToolSettings(audioOnNewMessage: false),
+    ).dispose();
+    await pumpAudioPage(tester);
+    expect(toggleValue(tester, 'On new message'), isFalse);
+
+    final voiceCheck = holdVoices = Completer<void>();
+    await tester.tap(find.text('On new message'));
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox());
+    voiceCheck.complete();
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(userController.saved, isEmpty);
   });
 }

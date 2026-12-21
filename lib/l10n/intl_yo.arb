@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-21 12:13:12.224719",
+    "@@last_modified": "2026-12-21 12:17:36.788333",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Lori tite ifiranṣẹ",
     "audioOnMessageClickDescription": "Ka ifiranṣẹ kan ni gbangba ni ede ibi-afẹde rẹ nigbati o ba tẹ lori rẹ.",
     "audioSettingDisabledTitle": "Ohun {toolName} ti wa ni pipa",
-    "audioSettingDisabledBody": "O le tan ohun {toolName} ninu eto ikẹkọ rẹ",
+    "audioSettingDisabledBody": "O lè mu ohùn {toolName} ṣiṣẹ́ nínú àwọn ètò ohùn rẹ",
     "audioSettingDisabledEnable": "Tan-an",
     "rejoinedTheActivity": "🔄 {username} ti darapọ mọ iṣẹ yii",
     "shareAnalytics": "Pín Àtúpalẹ̀",

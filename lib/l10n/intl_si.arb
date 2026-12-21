@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-21 12:13:09.212933",
+    "@@last_modified": "2026-12-21 12:17:35.119020",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "පණිවිඩය ක්ලික් කළ විට",
     "audioOnMessageClickDescription": "ඔබ පණිවිඩයක් ක්ලික් කළ විට එය ඔබේ ඉලක්ක භාෂාවෙන් ශබ්ද නඟා කියවන්න.",
     "audioSettingDisabledTitle": "{toolName} ශ්‍රව්‍ය අක්‍රිය කර ඇත",
-    "audioSettingDisabledBody": "ඔබගේ ඉගෙනුම් සැකසීම් තුළ {toolName} ශ්‍රව්‍ය සක්‍රිය කළ හැක",
+    "audioSettingDisabledBody": "ඔබට ඔබගේ ශ්‍රව්‍ය සැකසීම් තුළ {toolName} ශ්‍රව්‍ය සක්‍රිය කළ හැක",
     "audioSettingDisabledEnable": "සක්‍රිය කරන්න",
     "rejoinedTheActivity": "🔄 {username} මෙම ක්‍රියාකාරකත්වයට නැවත සම්බන්ධ විය",
     "shareAnalytics": "විශ්ලේෂණ බෙදාගන්න",

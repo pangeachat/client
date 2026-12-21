@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-21 12:13:01.602120",
+    "@@last_modified": "2026-12-21 12:17:28.896552",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Na klik poruke",
     "audioOnMessageClickDescription": "Pročitajte poruku naglas na vašem ciljnom jeziku kada kliknete na nju.",
     "audioSettingDisabledTitle": "{toolName} zvuk onemogućen",
-    "audioSettingDisabledBody": "Možete omogućiti {toolName} zvuk u postavkama učenja",
+    "audioSettingDisabledBody": "Možete omogućiti {toolName} zvuk u svojim audio postavkama",
     "audioSettingDisabledEnable": "Omogući",
     "rejoinedTheActivity": "🔄 {username} se ponovo pridružio ovoj aktivnosti",
     "shareAnalytics": "Dijeli analitiku",

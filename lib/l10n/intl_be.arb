@@ -3497,7 +3497,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-21 12:13:01.853979",
+    "@@last_modified": "2026-12-21 12:17:28.710563",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -9436,7 +9436,7 @@
     "audioOnMessageClickToolName": "Па кліку на паведамленне",
     "audioOnMessageClickDescription": "Чытаць паведамленне ўслых на вашай мэтавай мове, калі вы націскаеце на яго.",
     "audioSettingDisabledTitle": "Аўдыё {toolName} адключана",
-    "audioSettingDisabledBody": "Вы можаце ўключыць аўдыё {toolName} у наладах навучання",
+    "audioSettingDisabledBody": "Вы можаце ўключыць аўдыя {toolName} у наладах гуку",
     "audioSettingDisabledEnable": "Уключыць",
     "rejoinedTheActivity": "🔄 {username} далучыўся да занятку",
     "shareAnalytics": "Падзяліцца аналітыкай",

@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-21 12:13:04.649731",
+    "@@last_modified": "2026-12-21 12:17:31.348640",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -9525,7 +9525,7 @@
     "audioOnMessageClickToolName": "Üzenetre kattintva",
     "audioOnMessageClickDescription": "Felolvassa az üzenetet a célnyelven, ha rákattint.",
     "audioSettingDisabledTitle": "{toolName} hang letiltva",
-    "audioSettingDisabledBody": "A {toolName} hangot a tanulási beállításokban engedélyezheti",
+    "audioSettingDisabledBody": "Engedélyezheti a(z) {toolName} hangot a hangbeállításaiban",
     "audioSettingDisabledEnable": "Engedélyezés",
     "rejoinedTheActivity": "🔄 {username} újra csatlakozott ehhez a tevékenységhez",
     "shareAnalytics": "Analitika megosztása",

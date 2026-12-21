@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-21 12:13:08.874255",
+    "@@last_modified": "2026-12-21 12:17:34.097132",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "सन्देश क्लिकमा",
     "audioOnMessageClickDescription": "तपाईंले सन्देशमा क्लिक गर्दा त्यसलाई तपाईंको लक्षित भाषामा ठूलो स्वरमा पढ्नुहोस्।",
     "audioSettingDisabledTitle": "{toolName} अडियो असक्षम पारिएको छ",
-    "audioSettingDisabledBody": "तपाईंले आफ्नो सिकाइ सेटिङहरूमा {toolName} अडियो सक्षम पार्न सक्नुहुन्छ",
+    "audioSettingDisabledBody": "तपाईं आफ्नो अडियो सेटिङहरूमा {toolName} अडियो सक्षम गर्न सक्नुहुन्छ",
     "audioSettingDisabledEnable": "सक्षम पार्नुहोस्",
     "rejoinedTheActivity": "🔄 {username} यस गतिविधिमा पुन: सामेल हुनुभयो",
     "shareAnalytics": "विश्लेषणहरू साझेदारी गर्नुहोस्",

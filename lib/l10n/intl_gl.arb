@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-21 12:13:03.809399",
+    "@@last_modified": "2026-12-21 12:17:30.495618",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -9422,7 +9422,7 @@
     "audioOnMessageClickToolName": "Ao facer clic na mensaxe",
     "audioOnMessageClickDescription": "Ler unha mensaxe en voz alta no teu idioma de destino cando fagas clic nela.",
     "audioSettingDisabledTitle": "Audio de {toolName} desactivado",
-    "audioSettingDisabledBody": "Podes activar o audio de {toolName} na túa configuración de aprendizaxe",
+    "audioSettingDisabledBody": "Podes activar o audio de {toolName} na túa configuración de audio",
     "audioSettingDisabledEnable": "Activar",
     "rejoinedTheActivity": "🔄 {username} volveu unirse a esta actividade",
     "shareAnalytics": "Compartir datos de uso",

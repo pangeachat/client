@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-21 12:13:01.926962",
+    "@@last_modified": "2026-12-21 12:17:28.850051",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "বাৰ্তাত ক্লিক কৰিলে",
     "audioOnMessageClickDescription": "আপুনি ক্লিক কৰিলে আপোনাৰ লক্ষ্য ভাষাত এটা বাৰ্তা উচ্চস্বৰে পঢ়ক।",
     "audioSettingDisabledTitle": "{toolName} অডিঅ' নিষ্ক্রিয় কৰা হৈছে",
-    "audioSettingDisabledBody": "আপুনি আপোনাৰ শিক্ষণ ছেটিংছত {toolName} অডিঅ' সক্ষম কৰিব পাৰে",
+    "audioSettingDisabledBody": "আপুনি আপোনাৰ অডিঅ' ছেটিংছত {toolName} অডিঅ' সক্ষম কৰিব পাৰে",
     "audioSettingDisabledEnable": "সক্ষম কৰক",
     "rejoinedTheActivity": "🔄 {username} এই কাৰ্য্যকলাপত পুনৰ যোগদান কৰিছে",
     "shareAnalytics": "বিশ্লেষণ ভাগ বতৰা কৰক",

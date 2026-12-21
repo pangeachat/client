@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-21 12:13:12.032453",
+    "@@last_modified": "2026-12-21 12:17:36.770769",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "אויף מעסעדזש קליק",
     "audioOnMessageClickDescription": "לייענט אויס אַ מעסעדזש הויך אין דײַן צילשפּראַך ווען דו קליקסט דערויף.",
     "audioSettingDisabledTitle": "{toolName} אַודיאָ אויסגעדרייט",
-    "audioSettingDisabledBody": "איר קענט אָנצינדן {toolName} אַודיאָ אין אייערע לערנען סעטינגס",
+    "audioSettingDisabledBody": "איר קענט אַקטיווירן {toolName} אַודיאָ אין אייערע אַודיאָ סעטטינגס",
     "audioSettingDisabledEnable": "אָנצינדן",
     "rejoinedTheActivity": "🔄 {username} האָט זיך צוריק באַטייליקט אין דער אַקטיוויטעט",
     "shareAnalytics": "טיילן אַנאַליטיקס",

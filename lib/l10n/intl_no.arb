@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-21 12:13:07.822542",
+    "@@last_modified": "2026-12-21 12:17:34.099524",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2056,7 +2056,7 @@
     "audioOnMessageClickToolName": "Ved meldingsklikk",
     "audioOnMessageClickDescription": "Les en melding høyt på målspråket ditt når du klikker på den.",
     "audioSettingDisabledTitle": "{toolName}-lyd deaktivert",
-    "audioSettingDisabledBody": "Du kan aktivere {toolName}-lyd i læringsinnstillingene dine",
+    "audioSettingDisabledBody": "Du kan aktivere {toolName}-lyd i lydinnstillingene dine",
     "audioSettingDisabledEnable": "Aktiver",
     "rejoinedTheActivity": "🔄 {username} ble med i denne aktiviteten igjen",
     "shareAnalytics": "Del analyser",
