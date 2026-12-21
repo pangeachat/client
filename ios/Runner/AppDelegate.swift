@@ -159,6 +159,12 @@ final class CallScreen: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
   private var calls: [UUID: [String: Any]] = [:]
   private var answered: Set<UUID> = []
 
+  /// Whether the app has given the audio engine back since the last answer:
+  /// it does once no call from that answer has media left. iOS turns the
+  /// session off on its own schedule after the call screen ends, so this is
+  /// what keeps that from gating the engine off again after the app opened it.
+  private var audioReturned = false
+
   /// Events from before the app was listening. The app is usually launched BY
   /// the push, so it starts listening well after the call screen went up.
   private var pending: [(String, [String: Any])] = []
@@ -203,6 +209,9 @@ final class CallScreen: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
         answered.remove(uuid)
         provider.reportCall(with: uuid, endedAt: Date(), reason: Self.reason(args["reason"]))
       }
+      result(nil)
+    case "audioReturned":
+      audioReturned = true
       result(nil)
     case "update":
       if let uuid = (args["uuid"] as? String).flatMap(UUID.init) {
@@ -318,6 +327,7 @@ final class CallScreen: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
       return
     }
     answered.insert(action.callUUID)
+    audioReturned = false
     // CallKit owns the audio session for this call, so the audio engine runs
     // only while CallKit has it active: gated off here, before the call
     // connects, and opened in didActivate below. Without the gate the engine
@@ -354,7 +364,8 @@ final class CallScreen: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
 
   func provider(_ provider: CXProvider, didDeactivate audioSession: AVAudioSession) {
     // The app opens the engine again for calls made inside it, once this
-    // call has released its media.
+    // call has released its media. If it already has, the engine stays open.
+    if audioReturned { return }
     LiveKitPlugin.setEngineAvailability(isInputAvailable: false, isOutputAvailable: false)
   }
 }
