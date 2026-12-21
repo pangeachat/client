@@ -4245,7 +4245,7 @@
     "inviteDesc": "By username, by code or link",
     "editCourseDesc": "Here you can edit course title, description, etc.",
     "permissionsDesc": "Set permissions such as who can invite users, send messages, create chats, etc.",
-    "deleteDesc": "Only admins can delete a course. This is a destructive action which removes all users and deletes all selected chats within the course. Proceed with caution.",
+    "deleteDesc": "Only the course owner can delete a course. This is a destructive action which removes all users and deletes all selected chats within the course. Proceed with caution.",
     "whatNow": "What now?",
     "chooseNextActivity": "Choose your next activity!",
     "letsGo": "Let's go",
