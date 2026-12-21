@@ -11,6 +11,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:fluffychat/features/discussions/discussion_join_exceptions.dart';
 import 'package:fluffychat/features/discussions/discussion_preview.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
 /// Consumer of synapse-pangea-chat's `discussion_room` endpoint (#9647). The
@@ -211,8 +212,11 @@ abstract class DiscussionRoomRepo {
   }) async {
     final homeserver = client.homeserver;
     final token = client.accessToken;
+    // No token means the learner logged out while a start page still polled
+    // the preview (CLIENT-FA4). The error handler keeps this out of Sentry,
+    // as it does every request made after logout.
     if (homeserver == null || token == null) {
-      throw StateError('discussion_room called without a session');
+      throw const NotLoggedInException();
     }
     final request = Request(
       method,

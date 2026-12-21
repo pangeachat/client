@@ -957,6 +957,7 @@ class ChatController extends State<ChatPageWithRoom>
     _burstGoalXp(goals);
 
     final completer = Completer();
+    final waitStarted = DateTime.now();
     GoalStarAnimation.show(
       context,
       overlayKey: "goal-completion-star-${widget.room.id}",
@@ -966,11 +967,16 @@ class ChatController extends State<ChatPageWithRoom>
     );
 
     await completer.future.timeout(
-      Duration(seconds: 15),
+      GoalStarAnimation.closeTimeout,
       onTimeout: () {
         // silent-ok: with frames off (a hidden tab or a backgrounded app) the
         // star can't fly until the learner comes back, so the wait is expected.
         if (!WidgetsBinding.instance.framesEnabled) return;
+        // silent-ok: the timer fired late, on wake, after the device slept
+        // with the star waiting; frames are back on by then.
+        if (GoalStarAnimation.timedOutLate(waitStarted, DateTime.now())) {
+          return;
+        }
         ErrorHandler.logError(
           e: "Goal completion star animation timeout",
           data: {},
