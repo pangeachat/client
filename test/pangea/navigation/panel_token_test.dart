@@ -296,12 +296,22 @@ void main() {
     test(
       'a link to a settings page that does not exist opens the menu once',
       () {
-        for (final page in ['nosuchpage', 'account', 'security/nosuchpage']) {
+        for (final page in [
+          'nosuchpage',
+          'account',
+          'security/nosuchpage',
+          // Pages that need a field have nothing to show without it.
+          'security/managed',
+          'subscription/selected',
+        ]) {
           expect(
             right('/?right=settings,settingspage:$page').map((t) => t.type),
             [PanelTypesEnum.settings],
             reason: page,
           );
+          expect(right('/?right=settingspage:$page').map((t) => t.type), [
+            PanelTypesEnum.settings,
+          ], reason: '$page without the menu token');
         }
       },
     );

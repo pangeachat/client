@@ -20,7 +20,8 @@ class SettingsTokenParam extends TokenParam {
   static const String _audioPage = 'audio';
 
   /// Every page the settings panel shows, besides the ignore list, which
-  /// carries a user id after its name.
+  /// carries a user id after its name, and the two pages that need their
+  /// field. Keep in step with the switch in `RightPanelSettingsSubpage`.
   static const Set<String> _pages = {
     'learning',
     'style',
@@ -30,8 +31,6 @@ class SettingsTokenParam extends TokenParam {
     'subscription',
     'subscription/history',
     discountPage,
-    _selectedPage,
-    managedPage,
     'security',
     'security/password',
     'security/3pid',
@@ -43,10 +42,15 @@ class SettingsTokenParam extends TokenParam {
   /// Whether the panel has a page by this name. A link to a page that does
   /// not exist (one since removed, or mistyped) opens the menu alone, rather
   /// than a second copy of the menu beside it.
-  bool get isKnownPage =>
+  bool get isKnownPage => switch (subpage) {
+    // Without its plan or course these pages have nothing to show.
+    _selectedPage => planId != null,
+    managedPage => roomId != null,
+    _ =>
       _pages.contains(subpage) ||
-      subpage == _ignoreListPage ||
-      subpage.startsWith('$_ignoreListPage/');
+          subpage == _ignoreListPage ||
+          subpage.startsWith('$_ignoreListPage/'),
+  };
 
   final String subpage;
   final String? planId;

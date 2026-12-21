@@ -60,10 +60,11 @@ sealed class PanelToken<T extends TokenParam> {
 
   PanelToken? get popped => null;
 
-  /// A link to a settings page that does not exist leaves the `settings`
-  /// menu open on its own; a page token would show the menu a second time.
-  static PanelToken? _settingsPage(SettingsTokenParam param) =>
-      param.isKnownPage ? SettingsPagePanelToken(param) : null;
+  /// A link to a settings page that does not exist opens the `settings` menu
+  /// on its own. As a page it would show the menu a second time beside the
+  /// menu; the list parser drops the repeat when the link names both.
+  static PanelToken _settingsPage(SettingsTokenParam param) =>
+      param.isKnownPage ? SettingsPagePanelToken(param) : SettingsPanelToken();
 
   String get screenName {
     final param = this.param;
