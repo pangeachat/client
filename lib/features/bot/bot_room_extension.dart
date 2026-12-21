@@ -1,9 +1,11 @@
 import 'package:matrix/matrix.dart';
+import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
 import 'package:fluffychat/features/bot/bot_mode.dart';
 import 'package:fluffychat/features/bot/bot_options_model.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/self_describing_error.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 extension BotRoomExtension on Room {
@@ -63,6 +65,20 @@ extension BotRoomExtension on Room {
         );
 
         return;
+      } on TypeError catch (e, s) {
+        // The SDK checks for 200 before it reads `event_id`, so a TypeError
+        // here is a 200 whose body had no event id (CLIENT-F93): the server
+        // took the write, and another attempt only repeats the report.
+        ErrorHandler.logError(
+          e: StateWriteWithoutEventIdException(
+            roomId: id,
+            type: PangeaEventTypes.botOptions,
+            attempt: attempt,
+          ),
+          s: s,
+          data: {'cause': e.runtimeType.toString()},
+        );
+        return;
       } catch (e, s) {
         ErrorHandler.logError(
           e: e,
@@ -94,4 +110,33 @@ extension BotRoomExtension on Room {
     'check_in_type': checkInType,
     'opened_at_ts': DateTime.now().millisecondsSinceEpoch,
   }, type: PangeaEventTypes.botNotificationOpened);
+}
+
+/// A state write the homeserver answered with 200 but no `event_id`, which
+/// the SDK cannot read (CLIENT-F93). The write was accepted, so it is not
+/// retried. It is an error: a homeserver that took a state event owes its id.
+class StateWriteWithoutEventIdException implements SelfDescribingError {
+  StateWriteWithoutEventIdException({
+    required this.roomId,
+    required this.type,
+    required this.attempt,
+  });
+
+  final String roomId;
+  final String type;
+  final int attempt;
+
+  @override
+  SentryLevel? get reportLevel => SentryLevel.error;
+
+  @override
+  Map<String, dynamic> get reportData => {
+    'roomId': roomId,
+    'type': type,
+    'attempt': attempt,
+  };
+
+  @override
+  String toString() =>
+      'StateWriteWithoutEventIdException: 200 without event_id for $type';
 }
