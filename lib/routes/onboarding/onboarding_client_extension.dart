@@ -9,6 +9,7 @@ import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/spaces/client_spaces_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/onboarding/course_not_in_room_exception.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_settings_model.dart';
 import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
 
@@ -177,7 +178,13 @@ extension OnboardingClientExtension on Client {
     _onboardingSettingsModel.copyWith(showedTrialPage: true),
   );
 
-  Future<String> getCourseIdByRoomId(String roomId) async {
+  /// The course id of the joined room [roomId], waiting up to [wait] for the
+  /// room and its course plan to sync. Throws [CourseNotInRoomException],
+  /// which says what was missing, when they do not arrive.
+  Future<String> getCourseIdByRoomId(
+    String roomId, {
+    Duration wait = const Duration(seconds: 10),
+  }) async {
     // Wait for the course plan, not just the membership: a space's initial
     // state syncs event by event, so a just-claimed course can show the
     // user as joined before its course plan arrives (#9368).
@@ -186,11 +193,10 @@ extension OnboardingClientExtension on Client {
       return room?.membership == Membership.join && room?.coursePlan != null;
     }
 
-    if (!hasCourse()) {
+    final waited = !hasCourse();
+    if (waited) {
       try {
-        await onSync.stream
-            .firstWhere((_) => hasCourse())
-            .timeout(Duration(seconds: 10));
+        await onSync.stream.firstWhere((_) => hasCourse()).timeout(wait);
       } catch (e) {
         if (e is! TimeoutException) rethrow;
       }
@@ -198,7 +204,11 @@ extension OnboardingClientExtension on Client {
 
     final room = getRoomById(roomId);
     if (room?.coursePlan == null) {
-      throw "Room not found or doesn't contain course";
+      throw CourseNotInRoomException(
+        roomId: roomId,
+        room: room,
+        waited: waited,
+      );
     }
 
     return room!.coursePlan!.uuid;

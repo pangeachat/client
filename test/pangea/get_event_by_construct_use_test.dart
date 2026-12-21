@@ -1,14 +1,20 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
+import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'get_test_client.dart';
+import 'sentry_capture_harness.dart';
 
 /// #8636 — call speech anchors its construct uses to non-message events (the
 /// pangea.call card, or on the answering side the ring notification), and the
@@ -44,6 +50,7 @@ void main() {
     String eventId,
     List<MatrixEvent> events, {
     bool savedOnly = false,
+    bool activitySession = false,
   }) async {
     await client.handleSync(
       SyncUpdate(
@@ -51,6 +58,17 @@ void main() {
         rooms: RoomsUpdate(
           join: {
             roomId: JoinedRoomUpdate(
+              state: [
+                if (activitySession)
+                  MatrixEvent(
+                    eventId: '\$create$testCounter:example.com',
+                    type: EventTypes.RoomCreate,
+                    stateKey: '',
+                    senderId: '@caller:example.com',
+                    originServerTs: DateTime.utc(2026, 1, 1),
+                    content: {'type': PangeaRoomTypes.activitySession},
+                  ),
+              ],
               timeline: TimelineUpdate(prevBatch: 'prev1', events: events),
             ),
           },
@@ -171,5 +189,55 @@ void main() {
       ),
     ]);
     expect(result?.eventId, eventId);
+  });
+
+  // CLIENT-FAQ: a friend call played as an activity credits its speech to the
+  // session room, but its anchor (the call card or ring) is in the learners'
+  // direct chat, so the session never has it and the server answers 404.
+  group('a call anchor the room does not hold', () {
+    late SentryCaptureHarness sentry;
+
+    /// The server's answer for an event the room does not hold: 404.
+    void serverHasNoEvent(String roomId, String eventId) {
+      FakeMatrixApi.currentApi!.api['GET']!['/client/v3/rooms/'
+          '${Uri.encodeComponent(roomId)}/event/'
+          '${Uri.encodeComponent(eventId)}'] = (_) => {
+        'errcode': 'M_NOT_FOUND',
+        'error': 'Event not found.',
+      };
+    }
+
+    setUp(() async {
+      sentry = SentryCaptureHarness();
+      await sentry.init();
+    });
+
+    tearDown(() => sentry.close());
+
+    test('is not reported for call speech credited to a session', () async {
+      final roomId = '!session$testCounter:example.com';
+      final anchor = '\$elsewhere$testCounter:example.com';
+      serverHasNoEvent(roomId, anchor);
+      await sentry.expectNoReport(() async {
+        final result = await lookUp(roomId, anchor, [
+          message('\$saved$testCounter:example.com'),
+        ], activitySession: true);
+        expect(result, isNull);
+      });
+      expect(client.getRoomById(roomId)?.isActivitySession, isTrue);
+    });
+
+    test('is still reported outside an activity session', () async {
+      final roomId = '!room$testCounter:example.com';
+      final anchor = '\$elsewhere$testCounter:example.com';
+      serverHasNoEvent(roomId, anchor);
+      final event = await sentry.capture(() {
+        unawaited(
+          lookUp(roomId, anchor, [message('\$saved$testCounter:example.com')]),
+        );
+      });
+      expect(event.throwable.toString(), 'Event not found for construct use');
+      expect(event.level, SentryLevel.warning);
+    });
   });
 }
