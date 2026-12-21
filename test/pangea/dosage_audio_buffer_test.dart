@@ -14,6 +14,7 @@ import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_event.dart';
 import 'package:fluffychat/features/dosage/dosage_signals_repo.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
 /// The retry buffer ([DosageAudioBuffer]).
 ///
@@ -1408,6 +1409,7 @@ void main() {
             client: MockClient((_) async => http.Response(body, 202)),
           );
 
+      ErrorHandler.resetReportedOnceKeysForTest();
       expect(
         (await post(
           '{"status":"accepted","playbacks":1,"coverage":4}',
@@ -1421,13 +1423,24 @@ void main() {
         0,
         reason: 'a write that stored nothing must not license an extension',
       );
+      expect(
+        ErrorHandler.reportedOnceKeysForTest,
+        isNot(contains('dosage-audio-coverage-unreadable')),
+        reason: 'a readable count is the normal answer, not a fault',
+      );
       for (final unreadable in ['', 'not json', '[]', '{"coverage":"four"}']) {
+        ErrorHandler.resetReportedOnceKeysForTest();
         final result = await post(unreadable);
         expect(result.delivered, isTrue);
         expect(
           result.coverageWritten,
           isNull,
           reason: 'unreadable is unknown, never assumed written',
+        );
+        expect(
+          ErrorHandler.reportedOnceKeysForTest,
+          contains('dosage-audio-coverage-unreadable'),
+          reason: 'the server always sends a count, so its absence is reported',
         );
       }
     });

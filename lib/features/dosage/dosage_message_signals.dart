@@ -50,7 +50,16 @@ class DosageMessageSignals {
       settled = true;
       try {
         onEnvelopeSettled?.call(delivered);
-      } catch (_) {}
+      } catch (e, s) {
+        unawaited(
+          ErrorHandler.logErrorOnce(
+            key: 'dosage-envelope-settle',
+            e: e,
+            s: s,
+            data: {"signal": "envelope-settle", "delivered": delivered},
+          ),
+        );
+      }
     }
 
     // Best-effort BOUNDARY: nothing in the dosage emit — including the
@@ -96,7 +105,16 @@ class DosageMessageSignals {
             events: events,
             accessToken: accessToken,
             client: client,
-          ).catchError((_) {}),
+          ).catchError((Object e, StackTrace s) {
+            unawaited(
+              ErrorHandler.logErrorOnce(
+                key: 'dosage-message-events-post',
+                e: e,
+                s: s,
+                data: const {"signal": "message-events"},
+              ),
+            );
+          }),
         );
       } else {
         // Still fire-and-forget for the CALLER — nothing below is awaited — but
@@ -108,7 +126,17 @@ class DosageMessageSignals {
             client: client,
           ).then(
             (delivered) => settle(delivered: delivered),
-            onError: (_) => settle(delivered: false),
+            onError: (Object e, StackTrace s) {
+              settle(delivered: false);
+              unawaited(
+                ErrorHandler.logErrorOnce(
+                  key: 'dosage-message-events-delivery',
+                  e: e,
+                  s: s,
+                  data: const {"signal": "message-events-delivery"},
+                ),
+              );
+            },
           ),
         );
       }
@@ -179,10 +207,22 @@ class DosageMessageSignals {
     final String? resolvedId;
     try {
       resolvedId = await event.sendAgain();
-    } catch (_) {
+    } catch (e, s) {
       // The resend itself failed (e.g. a file whose bytes are no longer cached
       // makes sendAgain throw); nothing to emit, and this best-effort path must
-      // never throw into its fire-and-forget caller.
+      // never throw into its fire-and-forget caller. The failure is the
+      // learner's resend, not telemetry, and no other frame sees it.
+      unawaited(
+        ErrorHandler.logError(
+          e: e,
+          s: s,
+          data: {
+            "signal": "resend",
+            "roomId": event.room.id,
+            "messageType": event.messageType,
+          },
+        ),
+      );
       return;
     }
     // The resend already succeeded above; the dosage emit is pure telemetry and
@@ -218,7 +258,16 @@ class DosageMessageSignals {
         client: client,
         tracker: tracker,
       );
-    } catch (_) {}
+    } catch (e, s) {
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'dosage-resend-emit',
+          e: e,
+          s: s,
+          data: const {"signal": "resend-emit"},
+        ),
+      );
+    }
   }
 
   /// Emits the message envelope for a FORWARDED message's content (a
@@ -235,7 +284,19 @@ class DosageMessageSignals {
     final String? resolvedId;
     try {
       resolvedId = await room.sendEvent(content);
-    } catch (_) {
+    } catch (e, s) {
+      // The forward itself failed. Nothing to emit, and no other frame sees it.
+      unawaited(
+        ErrorHandler.logError(
+          e: e,
+          s: s,
+          data: {
+            "signal": "forward",
+            "roomId": room.id,
+            "msgtype": content['msgtype']?.toString(),
+          },
+        ),
+      );
       return;
     }
     // The forward already sent above; the dosage emit is pure telemetry and must
@@ -252,6 +313,15 @@ class DosageMessageSignals {
         client: client,
         tracker: tracker,
       );
-    } catch (_) {}
+    } catch (e, s) {
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'dosage-forward-emit',
+          e: e,
+          s: s,
+          data: const {"signal": "forward-emit"},
+        ),
+      );
+    }
   }
 }

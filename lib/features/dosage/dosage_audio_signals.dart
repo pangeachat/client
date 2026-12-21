@@ -43,8 +43,18 @@ class DosageAudioSignals {
     try {
       buffer = DosageAudioBuffer.forAccount(userId ?? "");
       buffer?.noteVoiceSendPending();
-    } catch (_) {
+    } catch (e, s) {
       buffer = null;
+      // Once per session: this runs on every voice send, so a fault here would
+      // otherwise repeat for each one.
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'dosage-voice-send-pending',
+          e: e,
+          s: s,
+          data: const {"signal": "voice-send-pending"},
+        ),
+      );
     }
     var settled = false;
     return (delivered) {
@@ -52,7 +62,16 @@ class DosageAudioSignals {
       settled = true;
       try {
         buffer?.noteVoiceSendSettled(delivered: delivered);
-      } catch (_) {}
+      } catch (e, s) {
+        unawaited(
+          ErrorHandler.logErrorOnce(
+            key: 'dosage-voice-send-settled',
+            e: e,
+            s: s,
+            data: {"signal": "voice-send-settled", "delivered": delivered},
+          ),
+        );
+      }
     };
   }
 

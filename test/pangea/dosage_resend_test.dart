@@ -17,6 +17,7 @@ import 'package:fluffychat/features/dosage/dosage_engagement_tracker.dart';
 import 'package:fluffychat/features/dosage/dosage_message_signals.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/wav_writer.dart';
 import 'get_test_client.dart';
+import 'sentry_capture_harness.dart';
 
 /// [DosageMessageSignals.emitForResend] is the real sendAgain() wiring for the
 /// chat "resend" action: it resends the failed event, then emits the envelope
@@ -188,6 +189,26 @@ void main() {
     );
   });
 
+  test('a forward that fails to send is reported, and emits nothing', () async {
+    final room = _RefusingRoom(id: roomId, client: client);
+    final sentry = SentryCaptureHarness();
+    await sentry.init();
+    addTearDown(sentry.close);
+
+    Future<void>? forward;
+    final report = await sentry.capture(
+      () => forward = DosageMessageSignals.emitForForwardedContent(room, {
+        'msgtype': 'm.text',
+        'body': 'shared learner text',
+      }, client: mock),
+    );
+    await forward;
+    await pumpEventQueue();
+
+    expect(report.throwable, isA<_SendRefused>());
+    expect(envelopes(), isEmpty, reason: 'nothing landed, so nothing counts');
+  });
+
   group('a resent voice message counts toward speaking (#9857)', () {
     const failedId = '\$failed:fakeServer.notExisting';
 
@@ -250,9 +271,18 @@ void main() {
       final event = failedVoice(infoDuration: 21100);
       event.room.sendingFilePlaceholders.clear();
 
-      await DosageMessageSignals.emitForResend(event, client: mock);
+      final sentry = SentryCaptureHarness();
+      await sentry.init();
+      addTearDown(sentry.close);
+      Future<void>? resend;
+      final report = await sentry.capture(
+        () => resend = DosageMessageSignals.emitForResend(event, client: mock),
+      );
+      await resend;
 
       expect(voiceRows(), isEmpty);
+      // The failed resend is the learner's, not telemetry, so it is reported.
+      expect(report.throwable.toString(), contains('no longer cached'));
     });
 
     test('a voice message that already sent is not counted again', () async {
@@ -298,4 +328,24 @@ class _BinaryUploads extends http.BaseClient {
     }
     return _api.send(request);
   }
+}
+
+class _SendRefused implements Exception {}
+
+/// A room whose send always throws, as the SDK does for `M_FORBIDDEN` or an
+/// event that is too large.
+class _RefusingRoom extends Room {
+  _RefusingRoom({required super.id, required super.client});
+
+  @override
+  Future<String?> sendEvent(
+    Map<String, dynamic> content, {
+    String type = EventTypes.Message,
+    String? txid,
+    Event? inReplyTo,
+    String? editEventId,
+    String? threadRootEventId,
+    String? threadLastEventId,
+    bool displayPendingEvent = true,
+  }) async => throw _SendRefused();
 }

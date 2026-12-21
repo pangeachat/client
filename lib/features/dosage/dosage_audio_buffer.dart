@@ -11,6 +11,7 @@ import 'package:fluffychat/features/dosage/dosage_call_time.dart';
 import 'package:fluffychat/features/dosage/dosage_signal_identity.dart';
 import 'package:fluffychat/features/dosage/dosage_signals_repo.dart';
 import 'package:fluffychat/features/dosage/dosage_voice_message.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
 /// One undelivered POST: the playback events observed in a period, together
 /// with that period's coverage declarations.
@@ -253,6 +254,17 @@ class DosageAudioBuffer {
           drainAll: true,
           accessToken: accessToken,
         );
+      } catch (e, s) {
+        // Rethrown unchanged, but the caller before logout swallows it, so this
+        // is the one frame that records it.
+        unawaited(
+          ErrorHandler.logError(
+            e: e,
+            s: s,
+            data: const {"signal": "audio-flush-logout"},
+          ),
+        );
+        rethrow;
       } finally {
         _closing.remove(userId);
       }
@@ -776,8 +788,17 @@ class DosageAudioBuffer {
   Future<void> _guardedDrain(bool drainAll) async {
     try {
       await _drain(drainAll: drainAll);
-    } catch (_) {
-      // Best-effort: a flush can never surface to the learner.
+    } catch (e, s) {
+      // Best-effort: a flush can never surface to the learner. Reported once
+      // per session, because a drain runs on every heartbeat.
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'dosage-audio-drain',
+          e: e,
+          s: s,
+          data: {"signal": "audio-drain", "drainAll": drainAll},
+        ),
+      );
     }
   }
 
