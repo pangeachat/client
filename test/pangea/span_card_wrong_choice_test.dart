@@ -210,6 +210,25 @@ void main() {
     expect(igc.currentText, 'Yo quería hablar.');
   });
 
+  // What goes in is the choice selected when the pause ends, so a tap during
+  // the pause must not change it.
+  testWidgets('a wrong tap while a right choice is going in changes nothing', (
+    tester,
+  ) async {
+    final match = await pumpCard(tester);
+
+    await tester.tap(find.text('quiero'));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.text('quieres'));
+    await tester.pump();
+    expect(find.text(notQuiteRight(tester)), findsNothing);
+    expect(match.updatedMatch.match.selectedChoice!.value, 'quiero');
+    await settle(tester);
+
+    expect(match.updatedMatch.status, PangeaMatchStatusEnum.accepted);
+    expect(igc.currentText, 'Yo quiero hablar.');
+  });
+
   // Listen First selects on a double tap, so a learner who double-taps again
   // to hear the choice must not put it in their message either.
   testWidgets('with Listen First on, a second double tap on a wrong choice '
