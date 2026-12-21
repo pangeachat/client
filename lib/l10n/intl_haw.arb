@@ -2681,6 +2681,10 @@
     "aboutMeSuggestion": "He aha kāu makemake e kamaʻilio ai? Nā leʻaleʻa, ka meaʻai, ke mele, nā hoʻolālā huakaʻi…",
     "completeProfileNudge": "Hoʻohui i kiʻi a me ka moʻolelo pōkole i hiki i nā hoa ke ʻike iā ʻoe.",
     "orPickAnAvatar": "a i ʻole koho i kekahi avatar",
+    "deviceOutOfStorageTitle": "Ua piha ka waihona o kāu hāmeʻa",
+    "deviceOutOfStorageBody": "Pono ʻo Pangea Chat i wahi kaʻawale e wehe ai i kāu mau kamaʻilio. E holoi i nā kiʻi, nā wikiō, a i ʻole nā polokalamu āu e pono ʻole ai, a laila kaomi iā {button}.",
+    "deviceStorageFailedTitle": "ʻAʻole hiki iā Pangea Chat ke wehe i kāu mau kamaʻilio",
+    "deviceStorageFailedBody": "Ua hoʻōki kekahi mea ma kēia hāmeʻa iā Pangea Chat mai ka wehe ʻana i ka ʻikepili i mālama ʻia. E kaomi iā {button}. Inā ʻaʻole holo, e hoʻomaka hou i kāu hāmeʻa a wehe hou iā Pangea Chat.",
     "owner": "Mea nona",
     "makeOwnerDescription": "Ke hoʻolilo ʻoe i kēia mea hoʻohana i mea nona, hiki iā ia ke wehe i nā luna hoʻomalu a hoʻolilo i nā mea ʻē aʻe i mau nona, a ʻaʻole paha hiki iā ʻoe ke hoʻihoʻi i kēia.",
     "removeOwnerDescription": "ʻO ka hoʻohaʻahaʻa ʻana i ka pae ʻae o kēia mea hoʻohana e wehe i nā pono kuleana, no laila ʻaʻole hiki iā lākou ke wehe i nā luna hoʻomalu a i ʻole e hana i nā mea nona ʻē aʻe."

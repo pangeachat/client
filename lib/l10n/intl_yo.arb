@@ -2681,6 +2681,10 @@
     "aboutMeSuggestion": "Kí lo fẹ́ sọ̀rọ̀ nípa? Àwọn ohun ìṣeré, oúnjẹ, orin, àwọn ètò ìrìn-àjò…",
     "completeProfileNudge": "Fi fọ́tò àti àlàyé síbẹ̀ kí àwọn alábàákẹ́gbẹ́ lè mọ̀ ọ́ dáadáa.",
     "orPickAnAvatar": "tàbí kó o yan àwòrán àdánidá",
+    "deviceOutOfStorageTitle": "Foonu rẹ kò ní àyè mọ́",
+    "deviceOutOfStorageBody": "Pangea Chat nilo àyè ọ̀fẹ́ láti ṣí àwọn ìjíròrò rẹ. Pa àwọn fọ́tò, fídíò tàbí àwọn ohun èlò tí o kò nílò rẹ́, lẹ́yìn náà tẹ {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat kò lè ṣí àwọn ìjíròrò rẹ",
+    "deviceStorageFailedBody": "Ohun kan lórí ẹ̀rọ yìí dá Pangea Chat dúró láti ṣí àwọn ìdáàbòbò tí ó ti fi pamọ́. Tẹ {button}. Tí èyí kò bá ṣiṣẹ́, tún ẹ̀rọ rẹ bẹ̀rẹ̀ kí o sì tún Pangea Chat ṣí.",
     "owner": "Olùní",
     "makeOwnerDescription": "Ní kété tí o bá sọ olúgbàwọlé yìí di onílé, wọ́n lè yọ àwọn alábòójútó kúrò, kí wọ́n sì sọ àwọn mìíràn di onílé, o sì lè máà lè yí èyí padà.",
     "removeOwnerDescription": "Dídín ipele ìyọ̀ǹda olùmúlò yìí yóò mú àwọn àǹfààní onílé kúrò, nítorí náà wọn kò lè yọ àwọn alámòójútó mọ́ tàbí ṣe àwọn onílé mìíràn."

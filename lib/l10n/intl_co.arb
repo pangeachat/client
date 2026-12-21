@@ -2681,6 +2681,10 @@
     "aboutMeSuggestion": "Di chì ti piace à parlà ? Passatempi, cibu, musica, prughjetti di viaghju…",
     "completeProfileNudge": "Aghjunghje una foto è una biografia per chì i partenarii ti possinu cunnosce.",
     "orPickAnAvatar": "o sceglie un avatar",
+    "deviceOutOfStorageTitle": "U vostru dispusitivu hè senza spaziu",
+    "deviceOutOfStorageBody": "Pangea Chat hà bisognu di spaziu liberu per apre e vostre cunversazione. Sguassate e foto, i video o l'applicazioni chì ùn vi servenu micca, dopu toccate {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat ùn pò micca apre e vostre cunversazioni",
+    "deviceStorageFailedBody": "Qualcosa nant'à stu dispusitivu hà impeditu à Pangea Chat d'apre i dati ch'ellu avia salvatu. Toccate {button}. S'ellu ùn funziona micca, riavviate u vostru dispusitivu è riaprite Pangea Chat.",
     "owner": "Pruprietariu",
     "makeOwnerDescription": "Una volta fattu stu utilizatore un pruprietariu, pò caccià l'amministratori è fà altri pruprietari, è pudete micca esse capace di annullà questu.",
     "removeOwnerDescription": "Abbassà u livellu di permessu di st'utilizatore cacciarà i privilegi di pruprietariu, cusì ùn puderà più caccià l'amministratori o fà altri pruprietarii."

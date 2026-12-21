@@ -10047,6 +10047,10 @@
     "aboutMeSuggestion": "Waar praat je graag over? Hobby's, eten, muziek, reisplannen…",
     "completeProfileNudge": "Voeg een foto en een biografie toe zodat partners je kunnen leren kennen.",
     "orPickAnAvatar": "of kies een avatar",
+    "deviceOutOfStorageTitle": "Je apparaat heeft geen opslagruimte meer",
+    "deviceOutOfStorageBody": "Pangea Chat heeft vrije ruimte nodig om je chats te openen. Verwijder foto's, video's of apps die je niet nodig hebt en tik vervolgens op {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat kan je chats niet openen",
+    "deviceStorageFailedBody": "Iets op dit apparaat heeft Pangea Chat ervan weerhouden de opgeslagen gegevens te openen. Tik op {button}. Als dat niet werkt, start je apparaat dan opnieuw op en open Pangea Chat opnieuw.",
     "owner": "Eigenaar",
     "makeOwnerDescription": "Zodra je deze gebruiker eigenaar maakt, kunnen ze beheerders verwijderen en andere eigenaren aanstellen, en kun je dit mogelijk niet ongedaan maken.",
     "removeOwnerDescription": "Het verlagen van het permissieniveau van deze gebruiker verwijdert eigenaarsrechten, zodat ze geen beheerders meer kunnen verwijderen of andere eigenaars kunnen aanstellen."

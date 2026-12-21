@@ -2681,6 +2681,10 @@
     "aboutMeSuggestion": "Unapenda kuzungumza nini? Burudani, chakula, muziki, mipango ya safari…",
     "completeProfileNudge": "Ongeza picha na wasifu ili washirika waweze kukufahamu.",
     "orPickAnAvatar": "au chagua avatari",
+    "deviceOutOfStorageTitle": "Kifaa chako hakina nafasi ya kutosha",
+    "deviceOutOfStorageBody": "Pangea Chat inahitaji nafasi huru ili kufungua soga zako. Futa picha, video au programu usizohitaji, kisha uguse {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat haiwezi kufungua soga zako",
+    "deviceStorageFailedBody": "Kitu kwenye kifaa hiki kimezuia Pangea Chat kufungua data iliyohifadhiwa. Gusa {button}. Ikiwa haifanyi kazi, anzisha upya kifaa chako na ufungue Pangea Chat tena.",
     "owner": "Mmiliki",
     "makeOwnerDescription": "Mara tu unapomfanya mtumiaji huyu kuwa mmiliki, anaweza kuondoa wasimamizi na kuwafanya wengine kuwa wamiliki, na huenda usiweze kutengua hili.",
     "removeOwnerDescription": "Kupunguza kiwango cha ruhusa cha mtumiaji huyu kutaondoa mapendeleo ya mmiliki, kwa hivyo hawawezi tena kuondoa wasimamizi au kuwafanya wengine kuwa wamiliki."

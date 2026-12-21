@@ -2681,6 +2681,10 @@
     "aboutMeSuggestion": "Me kake so ka tattauna akai? Abubuwan sha'awa, abinci, kiɗa, shirye-shiryen tafiye-tafiye…",
     "completeProfileNudge": "Ƙara hoto da bayani don abokan tarayya su san ka.",
     "orPickAnAvatar": "ko zaɓi avatar",
+    "deviceOutOfStorageTitle": "Wayarka bata da sarari",
+    "deviceOutOfStorageBody": "Pangea Chat yana buƙatar ɗan sarari don buɗe taɗi. Share hotuna, bidiyo ko manhajoji da ba ka buƙata, sannan ka danna {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat ba zai iya buɗe taɗi ba",
+    "deviceStorageFailedBody": "Wani abu a kan wannan na'urar ya hana Pangea Chat buɗe bayanan da ya adana. Danna {button}. Idan hakan bai yi aiki ba, sake kunna na'urarka kuma ka sake buɗe Pangea Chat.",
     "owner": "Mai shi",
     "makeOwnerDescription": "Da zarar ka mai da wannan mai amfani mai shi, zai iya cire masu gudanarwa da kuma sanya wasu masu shi, kuma mai yiwuwa ba za ka iya warware wannan ba.",
     "removeOwnerDescription": "Rage matakin izinin wannan mai amfani zai cire gatan mallaka, don haka ba za su iya cire masu gudanarwa ko yin wasu masu mallaka ba."

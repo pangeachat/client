@@ -10535,6 +10535,10 @@
     "aboutMeSuggestion": "O čem rádi mluvíte? Koníčky, jídlo, hudba, cestovní plány…",
     "completeProfileNudge": "Přidejte fotku a životopis, aby vás partneři mohli poznat.",
     "orPickAnAvatar": "nebo si vyberte avatara",
+    "deviceOutOfStorageTitle": "V zařízení není dostatek místa",
+    "deviceOutOfStorageBody": "Pangea Chat potřebuje volné místo k otevření vašich chatů. Odstraňte fotografie, videa nebo aplikace, které nepotřebujete, a poté klepněte na {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat nemůže otevřít vaše chaty",
+    "deviceStorageFailedBody": "Něco na tomto zařízení zabránilo Pangea Chatu v otevření uložených dat. Klepněte na {button}. Pokud to nepomůže, restartujte zařízení a znovu otevřete Pangea Chat.",
     "owner": "Vlastník",
     "makeOwnerDescription": "Jakmile z tohoto uživatele uděláte vlastníka, bude moci odebírat administrátory a jmenovat další vlastníky, a vy to možná nebudete moci vrátit zpět.",
     "removeOwnerDescription": "Snížení úrovně oprávnění tohoto uživatele odebere oprávnění vlastníka, takže již nebude moci odebírat administrátory ani vytvářet jiné vlastníky."

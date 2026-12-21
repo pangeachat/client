@@ -10047,6 +10047,10 @@
     "aboutMeSuggestion": "你喜欢聊些什么？爱好、美食、音乐、旅行计划……",
     "completeProfileNudge": "添加照片和个人简介，让伙伴们更好地了解你。",
     "orPickAnAvatar": "或选择一个头像",
+    "deviceOutOfStorageTitle": "您的设备存储空间不足",
+    "deviceOutOfStorageBody": "Pangea Chat 需要一些可用空间来打开您的聊天。请删除不需要的照片、视频或应用，然后点击 {button}。",
+    "deviceStorageFailedTitle": "Pangea Chat 无法打开您的聊天",
+    "deviceStorageFailedBody": "此设备上的某些内容阻止了 Pangea Chat 打开其保存的数据。点击 {button}。如果不起作用，请重启您的设备并重新打开 Pangea Chat。",
     "owner": "所有者",
     "makeOwnerDescription": "一旦您将此用户设为所有者，他们就可以移除管理员并设置其他所有者，并且您可能无法撤消此操作。",
     "removeOwnerDescription": "降低此用户的权限级别将移除所有者权限，因此他们将无法再移除管理员或任命其他所有者。"

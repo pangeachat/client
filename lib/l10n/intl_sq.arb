@@ -2681,6 +2681,10 @@
     "aboutMeSuggestion": "Për çfarë të pëlqen të flasësh? Hobi, ushqim, muzikë, plane udhëtimi…",
     "completeProfileNudge": "Shto një foto dhe një biografi në mënyrë që partnerët të të njohin.",
     "orPickAnAvatar": "ose zgjidh një avatar",
+    "deviceOutOfStorageTitle": "Pajisja juaj nuk ka hapësirë ruajtjeje",
+    "deviceOutOfStorageBody": "Pangea Chat ka nevojë për hapësirë të lirë për të hapur bisedat tuaja. Fshini fotot, videot ose aplikacionet që nuk ju nevojiten, pastaj prekni {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat nuk mund t'i hapë bisedat tuaja",
+    "deviceStorageFailedBody": "Diçka në këtë pajisje e pengoi Pangea Chat të hapte të dhënat që ruajti. Prekni {button}. Nëse kjo nuk funksionon, rindizni pajisjen tuaj dhe hapni Pangea Chat përsëri.",
     "owner": "Pronar",
     "makeOwnerDescription": "Pasi ta bëni këtë përdorues pronar, ai mund të heqë administratorët dhe të bëjë pronarë të tjerë, dhe ju mund të mos jeni në gjendje ta anuloni këtë.",
     "removeOwnerDescription": "Ulja e nivelit të lejes së këtij përdoruesi do të heqë privilegjet e pronarit, kështu që ata nuk mund të heqin më administratorët ose të bëjnë pronarë të tjerë."

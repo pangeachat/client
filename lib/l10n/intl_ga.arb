@@ -10058,6 +10058,10 @@
     "aboutMeSuggestion": "Cad is maith leat a phlé? Caitheamh aimsire, bia, ceol, pleananna taistil…",
     "completeProfileNudge": "Cuir grianghraf agus beathaisnéis leis ionas go mbeidh aithne ag comhpháirtithe ort.",
     "orPickAnAvatar": "nó roghnaigh avatar",
+    "deviceOutOfStorageTitle": "Níl spás stórála ar fáil ar do ghléas",
+    "deviceOutOfStorageBody": "Tá spás saor ag teastáil ó Pangea Chat chun do chomhráite a oscailt. Scrios grianghraif, físeáin nó aipeanna nach bhfuil uait, ansin tapáil {button}.",
+    "deviceStorageFailedTitle": "Ní féidir le Pangea Chat do chomhráite a oscailt",
+    "deviceStorageFailedBody": "Chuir rud éigin ar an ngléas seo cosc ar Pangea Chat na sonraí a shábháil sé a oscailt. Tapáil {button}. Mura n-oibríonn sé sin, atosaigh do ghléas agus oscail Pangea Chat arís.",
     "owner": "Úinéir",
     "makeOwnerDescription": "Nuair a dhéanann tú úinéir den úsáideoir seo, is féidir leo riarthóirí a bhaint agus úinéirí eile a dhéanamh, agus b'fhéidir nach mbeidh tú in ann é seo a chealú.",
     "removeOwnerDescription": "Má íslítear leibhéal ceada an úsáideora seo, bainfear pribhléidí an úinéara de, ionas nach mbeidh siad in ann riarthóirí a bhaint ná úinéirí eile a dhéanamh a thuilleadh."

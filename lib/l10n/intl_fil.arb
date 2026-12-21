@@ -10901,6 +10901,10 @@
     "aboutMeSuggestion": "Ano ang gusto mong pag-usapan? Mga libangan, pagkain, musika, plano sa paglalakbay…",
     "completeProfileNudge": "Magdagdag ng larawan at bio para makilala ka ng mga kasosyo.",
     "orPickAnAvatar": "o pumili ng avatar",
+    "deviceOutOfStorageTitle": "Naubusan ng storage ang iyong device",
+    "deviceOutOfStorageBody": "Kailangan ng Pangea Chat ng libreng espasyo para mabuksan ang iyong mga chat. Burahin ang mga litrato, video, o app na hindi mo kailangan, pagkatapos ay i-tap ang {button}.",
+    "deviceStorageFailedTitle": "Hindi mabuksan ng Pangea Chat ang iyong mga chat",
+    "deviceStorageFailedBody": "May pumigil sa Pangea Chat na buksan ang data na na-save nito. I-tap ang {button}. Kung hindi ito gumana, i-restart ang iyong device at buksan muli ang Pangea Chat.",
     "owner": "May-ari",
     "makeOwnerDescription": "Kapag ginawa mong may-ari ang user na ito, maaari nilang alisin ang mga admin at gumawa ng iba pang may-ari, at maaaring hindi mo na ito mabawi.",
     "removeOwnerDescription": "Ang pagbaba ng antas ng pahintulot ng user na ito ay magtatanggal ng mga pribilehiyo ng may-ari, kaya hindi na nila maaaring tanggalin ang mga admin o gumawa ng iba pang may-ari."

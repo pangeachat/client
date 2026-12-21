@@ -2681,6 +2681,10 @@
     "aboutMeSuggestion": "Inona no tianao resahina? Fialam-boly, sakafo, mozika, drafitra fitsangatsanganana…",
     "completeProfileNudge": "Ampio sary sy mombamomba anao mba hahafantaran'ny mpiara-miasa anao.",
     "orPickAnAvatar": "na mifidiana avatar",
+    "deviceOutOfStorageTitle": "Tsy ampy fitahirizana ny fitaovanao",
+    "deviceOutOfStorageBody": "Mila toerana malalaka ny Pangea Chat mba hanokafana ny resakao. Fafao ny sary, horonan-tsary, na fampiharana tsy ilainao, dia tsindrio ny {button}.",
+    "deviceStorageFailedTitle": "Tsy afaka manokatra ny resakao ny Pangea Chat",
+    "deviceStorageFailedBody": "Nisy zavatra tamin'ity fitaovana ity nanakana ny Pangea Chat tsy hanokatra ny angon-drakitra voatahiriny. Tsindrio ny {button}. Raha tsy mandeha izany, avereno velomina ny fitaovanao ary sokafy indray ny Pangea Chat.",
     "owner": "Tompony",
     "makeOwnerDescription": "Raha vao ataonao tompon'ny kaonty ity mpampiasa ity, dia afaka manala mpitantana izy ary manao tompon'ny kaonty hafa, ary mety tsy ho afaka hanafoana izany ianao.",
     "removeOwnerDescription": "Ny fampihenana ny haavon'ny fahazoan-dalan'ity mpampiasa ity dia hanaisotra ny tombontsoa maha-tompony, ka tsy afaka hanaisotra mpitantana na hanao tompona hafa intsony izy ireo."

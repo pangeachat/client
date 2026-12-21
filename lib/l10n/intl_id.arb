@@ -10120,6 +10120,10 @@
     "aboutMeSuggestion": "Apa yang ingin kamu bicarakan? Hobi, makanan, musik, rencana perjalanan...",
     "completeProfileNudge": "Tambahkan foto dan bio agar teman bisa mengenalmu.",
     "orPickAnAvatar": "atau pilih avatar",
+    "deviceOutOfStorageTitle": "Penyimpanan perangkat Anda penuh",
+    "deviceOutOfStorageBody": "Pangea Chat membutuhkan ruang kosong untuk membuka obrolan Anda. Hapus foto, video, atau aplikasi yang tidak Anda butuhkan, lalu ketuk {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat tidak dapat membuka obrolan Anda",
+    "deviceStorageFailedBody": "Ada sesuatu di perangkat ini yang menghentikan Pangea Chat untuk membuka data yang disimpannya. Ketuk {button}. Jika itu tidak berhasil, mulai ulang perangkat Anda dan buka Pangea Chat lagi.",
     "owner": "Pemilik",
     "makeOwnerDescription": "Setelah Anda menjadikan pengguna ini pemilik, mereka dapat menghapus admin dan menjadikan orang lain pemilik, dan Anda mungkin tidak dapat membatalkan ini.",
     "removeOwnerDescription": "Menurunkan tingkat izin pengguna ini akan menghapus hak istimewa pemilik, sehingga mereka tidak dapat lagi menghapus admin atau menjadikan orang lain pemilik."

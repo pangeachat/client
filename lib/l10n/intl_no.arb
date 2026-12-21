@@ -2681,6 +2681,10 @@
     "aboutMeSuggestion": "Hva liker du å snakke om? Hobbyer, mat, musikk, reiseplaner …",
     "completeProfileNudge": "Legg til et bilde og en biografi slik at partnere kan bli kjent med deg.",
     "orPickAnAvatar": "eller velg en avatar",
+    "deviceOutOfStorageTitle": "Enheten din har ikke nok lagringsplass",
+    "deviceOutOfStorageBody": "Pangea Chat trenger ledig plass for å åpne chattene dine. Slett bilder, videoer eller apper du ikke trenger, og trykk deretter på {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat kan ikke åpne chattene dine",
+    "deviceStorageFailedBody": "Noe på denne enheten hindret Pangea Chat i å åpne dataene den lagret. Trykk på {button}. Hvis det ikke fungerer, start enheten på nytt og åpne Pangea Chat igjen.",
     "owner": "Eier",
     "makeOwnerDescription": "Når du gjør denne brukeren til eier, kan de fjerne administratorer og gjøre andre til eiere, og du kan kanskje ikke angre dette.",
     "removeOwnerDescription": "Hvis du senker tillatelsesnivået for denne brukeren, fjernes eierrettighetene, slik at de ikke lenger kan fjerne administratorer eller gjøre andre til eiere."

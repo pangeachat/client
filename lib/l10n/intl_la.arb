@@ -2681,6 +2681,10 @@
     "aboutMeSuggestion": "De quibus rebus libet tibi loqui? Oblectamenta, cibus, musica, itinera…",
     "completeProfileNudge": "Adde imaginem et biographiam ut socii te cognoscere possint.",
     "orPickAnAvatar": "aut elige imaginem",
+    "deviceOutOfStorageTitle": "Non est spatium in fabrica tua",
+    "deviceOutOfStorageBody": "Pangea Chat spatium liberum desiderat ut colloquia tua aperiat. Imagines, pelliculas, vel applicationes inutiles dele, deinde {button} tange.",
+    "deviceStorageFailedTitle": "Pangea Chat colloquia tua aperire non potest",
+    "deviceStorageFailedBody": "Aliquid in hoc artificio Pangea Chat impedivit quominus data servata aperiret. Tange {button}. Si id non proficit, artificium tuum sile et Pangea Chat iterum aperi.",
     "owner": "Dominus",
     "makeOwnerDescription": "Postquam hunc usorem dominum feceris, administratores removere et alios dominos facere poterit, et hoc fortasse rescindere non poteris.",
     "removeOwnerDescription": "Deminutio potestatis huius usoris privilegia domini auferet, ut non iam administratores removere aut alios dominos creare possint."

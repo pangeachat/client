@@ -2681,6 +2681,10 @@
     "aboutMeSuggestion": "Unofarira kutaura nezvei? Zvaunofarira, chikafu, mimhanzi, zvirongwa zvekufamba…",
     "completeProfileNudge": "Wedzera mufananidzo uye bio kuti vaunoshanda navo vakuzive.",
     "orPickAnAvatar": "kana sarudza avatar",
+    "deviceOutOfStorageTitle": "Mudziyo wako hauna nzvimbo",
+    "deviceOutOfStorageBody": "Pangea Chat inoda nzvimbo isina chinhu kuti ivhure chats dzako. Dzima mapikicha, mavhidhiyo kana maapplication ausingade, wobva wadzvanya {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat haigoni kuvhura chats dzako",
+    "deviceStorageFailedBody": "Chimwe chinhu chiri pachigadzirwa ichi chakadzivisa Pangea Chat kuvhura data rayakachengeta. Dzvanya {button}. Kana izvozvo zvikasashanda, tangazve chigadzirwa chako wobva wavhura Pangea Chat zvakare.",
     "owner": "Muridzi",
     "makeOwnerDescription": "Kana wangogadzira mushandisi uyu muridzi, anogona kubvisa vatariri uye kugadzira vamwe varidzi, uye unogona kusakwanisa kudzima izvi.",
     "removeOwnerDescription": "Kudzikisa chinzvimbo chemvumo chemushandisi uyu kuchabvisa ropafadzo dzemuridzi, saka havachakwanisi kubvisa vatariri kana kuita vamwe varidzi."

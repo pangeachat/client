@@ -10034,6 +10034,10 @@
     "aboutMeSuggestion": "Worüber sprichst du gerne? Hobbys, Essen, Musik, Reisepläne…",
     "completeProfileNudge": "Füge ein Foto und eine Bio hinzu, damit Partner dich kennenlernen können.",
     "orPickAnAvatar": "oder wähle einen Avatar",
+    "deviceOutOfStorageTitle": "Ihr Gerät hat keinen Speicherplatz mehr",
+    "deviceOutOfStorageBody": "Pangea Chat benötigt freien Speicherplatz, um Ihre Chats zu öffnen. Löschen Sie Fotos, Videos oder Apps, die Sie nicht benötigen, und tippen Sie dann auf {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat kann Ihre Chats nicht öffnen",
+    "deviceStorageFailedBody": "Etwas auf diesem Gerät hat Pangea Chat daran gehindert, die gespeicherten Daten zu öffnen. Tippen Sie auf {button}. Wenn das nicht funktioniert, starten Sie Ihr Gerät neu und öffnen Sie Pangea Chat erneut.",
     "owner": "Inhaber",
     "makeOwnerDescription": "Sobald Sie diesen Benutzer zum Eigentümer ernennen, kann er Administratoren entfernen und andere Eigentümer ernennen, und Sie können dies möglicherweise nicht rückgängig machen.",
     "removeOwnerDescription": "Durch Herabstufung der Berechtigungsstufe dieses Benutzers werden die Eigentümerrechte entzogen, sodass er keine Administratoren mehr entfernen oder andere Eigentümer ernennen kann."

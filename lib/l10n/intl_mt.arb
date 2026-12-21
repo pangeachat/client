@@ -2681,6 +2681,10 @@
     "aboutMeSuggestion": "Fuqiex tixtieq titkellem? Passatempi, ikel, mużika, pjanijiet tal-ivvjaġġar...",
     "completeProfileNudge": "Żid ritratt u bijografija biex is-sħab ikunu jistgħu jsiru jafuk.",
     "orPickAnAvatar": "jew agħżel avatar",
+    "deviceOutOfStorageTitle": "M'hemmx biżżejjed spazju fuq it-tagħmir tiegħek",
+    "deviceOutOfStorageBody": "Pangea Chat jeħtieġ ftit spazju ħieles biex jiftaħ iċ-chats tiegħek. Ħassar ritratti, vidjows jew apps li m'għandekx bżonn, imbagħad taptap {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat ma tistax tiftaħ iċ-chats tiegħek",
+    "deviceStorageFailedBody": "Xi ħaġa fuq dan l-apparat waqqfet lil Pangea Chat milli tiftaħ id-dejta li ssejvjat. Taptap {button}. Jekk dan ma jaħdimx, erġa' ibda l-apparat tiegħek u erġa' iftaħ Pangea Chat.",
     "owner": "Sid",
     "makeOwnerDescription": "Ladarba tagħmel lil dan l-utent sid, jista' jneħħi amministraturi u jagħmel sidien oħra, u jista' jkun li ma tkunx tista' tneħħi dan.",
     "removeOwnerDescription": "It-tnaqqis tal-livell ta' permess ta' dan l-utent se jneħħi l-privileġġi tas-sid, u għalhekk ma jkunux jistgħu jneħħu amministraturi jew jagħmlu sidien oħra."

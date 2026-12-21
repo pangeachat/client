@@ -2681,6 +2681,10 @@
     "aboutMeSuggestion": "O rata ho bua ka eng? Lintho tseo o li ratang, lijo, 'mino, merero ea maeto…",
     "completeProfileNudge": "Kenya foto le bio e le hore balekane ba ka o tseba.",
     "orPickAnAvatar": "kapa khetha avatar",
+    "deviceOutOfStorageTitle": "Sesebediswa sa hao ha se sa na sebaka",
+    "deviceOutOfStorageBody": "Pangea Chat e hloka sebaka se seng sa mahala ho bula lipuisano tsa hau. Hlakola linepe, livideo kapa lisebelisoa tseo u sa li hlokeng, ebe u tlanya ho {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat e sitoa ho bula lipuisano tsa hao",
+    "deviceStorageFailedBody": "Ho hong ho sesebelisoa sena ho thibetse Pangea Chat ho bula data eo e e bolokileng. Tlanya ho {button}. Haeba seo se sa sebetse, qala sesebelisoa sa hau bocha ebe u bula Pangea Chat hape.",
     "owner": "Mong'a",
     "makeOwnerDescription": "Hang ha o se o entse mosebedisi enwa mong'a, o ka tlosa batsamaisi mme wa etsa beng ba bang, mme o kanna wa se kgone ho hlakola sena.",
     "removeOwnerDescription": "Ho theola boemo ba tumello ea mosebelisi enoa ho tla tlosa litokelo tsa mong'a, kahoo a ke ke a hlola a khona ho tlosa batsamaisi kapa ho etsa beng ba bang."

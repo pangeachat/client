@@ -10480,6 +10480,10 @@
     "aboutMeSuggestion": "O čemu voliš razgovarati? Hobiji, hrana, glazba, planovi putovanja…",
     "completeProfileNudge": "Dodaj fotografiju i biografiju kako bi te partneri mogli upoznati.",
     "orPickAnAvatar": "ili odaberi avatar",
+    "deviceOutOfStorageTitle": "Na vašem uređaju nema dovoljno prostora",
+    "deviceOutOfStorageBody": "Pangea Chat treba slobodnog prostora za otvaranje vaših razgovora. Izbrišite fotografije, videozapise ili aplikacije koje vam ne trebaju, zatim dodirnite {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat ne može otvoriti vaše razgovore",
+    "deviceStorageFailedBody": "Nešto na ovom uređaju spriječilo je Pangea Chat da otvori spremljene podatke. Dodirnite {button}. Ako to ne uspije, ponovno pokrenite uređaj i ponovno otvorite Pangea Chat.",
     "owner": "Vlasnik",
     "makeOwnerDescription": "Nakon što ovog korisnika postavite za vlasnika, on može uklanjati administratore i postavljati druge vlasnike, a vi to možda nećete moći poništiti.",
     "removeOwnerDescription": "Spuštanjem razine dopuštenja ovog korisnika uklonit će se vlasničke privilegije, tako da više neće moći uklanjati administratore ili postavljati druge vlasnike."

@@ -10132,6 +10132,10 @@
     "aboutMeSuggestion": "O czym lubisz rozmawiać? Hobby, jedzenie, muzyka, plany podróży…",
     "completeProfileNudge": "Dodaj zdjęcie i bio, aby partnerzy mogli Cię poznać.",
     "orPickAnAvatar": "lub wybierz awatar",
+    "deviceOutOfStorageTitle": "Brak miejsca na urządzeniu",
+    "deviceOutOfStorageBody": "Pangea Chat potrzebuje wolnego miejsca, aby otworzyć Twoje czaty. Usuń niepotrzebne zdjęcia, filmy lub aplikacje, a następnie naciśnij {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat nie może otworzyć Twoich czatów",
+    "deviceStorageFailedBody": "Coś na tym urządzeniu uniemożliwiło Pangea Chat otwarcie zapisanych danych. Naciśnij {button}. Jeśli to nie zadziała, uruchom ponownie urządzenie i otwórz Pangea Chat ponownie.",
     "owner": "Właściciel",
     "makeOwnerDescription": "Gdy mianujesz tego użytkownika właścicielem, będzie on mógł usuwać administratorów i mianować innych właścicieli, a Ty możesz nie być w stanie tego cofnąć.",
     "removeOwnerDescription": "Obniżenie poziomu uprawnień tego użytkownika spowoduje usunięcie uprawnień właściciela, więc nie będzie on już mógł usuwać administratorów ani mianować innych właścicieli."

@@ -2681,6 +2681,10 @@
     "aboutMeSuggestion": "Wetin yu lɛk fɔ tɔk bɔt? Hɔbi, it, myuzik, travul plan dɛn…",
     "completeProfileNudge": "Ad wan fɔto ɛn wan bɛtɛ bɔdi so dat yu patna dɛn go ebul fɔ no yu.",
     "orPickAnAvatar": "ɔ pik wan avata",
+    "deviceOutOfStorageTitle": "Yu divays ful",
+    "deviceOutOfStorageBody": "Pangea Chat nid frɛsh ples fɔ opin yu chat dɛn. Dilit foto, vidio ɔ ap dɛn we yu nɔ nid, dɛn tap {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat nɔ ebul fɔ opin yu chat dɛn",
+    "deviceStorageFailedBody": "Sɔntin pan dis divays stɔp Pangea Chat fɔ opin di data we i sev. Tap {button}. If dat nɔ wok, ristar yu divays ɛn opin Pangea Chat igen.",
     "owner": "Ona",
     "makeOwnerDescription": "If yu mek dis yuza di ona, de go ebul fɔ pul admin dɛn ɛn mek ɔda ɔna dɛn, ɛn yu nɔ go ebul fɔ chenj dis bak.",
     "removeOwnerDescription": "If yu pul dɛn pɔsin in pamíshɔn dɔŋ, dɛn nɔ go ebul fɔ pul ɔda admin dɛn, ɔ mek ɔda pɔsin dɛn ɔna."

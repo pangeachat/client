@@ -2681,6 +2681,10 @@
     "aboutMeSuggestion": "Waaroor gesels jy graag? Stokperdjies, kos, musiek, reisplanne …",
     "completeProfileNudge": "Voeg 'n foto en 'n bio by sodat vennote jou kan leer ken.",
     "orPickAnAvatar": "of kies 'n avatar",
+    "deviceOutOfStorageTitle": "Jou toestel se stoorplek is vol",
+    "deviceOutOfStorageBody": "Pangea Chat benodig vrye spasie om jou kletse oop te maak. Vee foto's, video's of programme uit wat jy nie benodig nie, tik dan {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat kan nie jou kletse oopmaak nie",
+    "deviceStorageFailedBody": "Iets op hierdie toestel het Pangea Chat verhoed om die data wat dit gestoor het, oop te maak. Tik {button}. As dit nie werk nie, herbegin jou toestel en maak Pangea Chat weer oop.",
     "owner": "Eienaar",
     "makeOwnerDescription": "Sodra jy hierdie gebruiker 'n eienaar maak, kan hulle administrateurs verwyder en ander eienaars aanstel, en jy sal dit dalk nie kan ongedaan maak nie.",
     "removeOwnerDescription": "As hierdie gebruiker se toestemmingsvlak verlaag word, sal eienaarvoorregte verwyder word, sodat hulle nie meer administrateurs kan verwyder of ander eienaars kan aanstel nie."

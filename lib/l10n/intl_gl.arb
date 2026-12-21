@@ -10047,6 +10047,10 @@
     "aboutMeSuggestion": "De que che gusta falar? Pasatempos, comida, música, plans de viaxe…",
     "completeProfileNudge": "Engade unha foto e unha biografía para que os teus compañeiros te poidan coñecer.",
     "orPickAnAvatar": "ou escolle un avatar",
+    "deviceOutOfStorageTitle": "O teu dispositivo non ten espazo de almacenamento",
+    "deviceOutOfStorageBody": "Pangea Chat necesita espazo libre para abrir os teus chats. Elimina fotos, vídeos ou aplicacións que non necesites e, a continuación, toca {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat non pode abrir os teus chats",
+    "deviceStorageFailedBody": "Algo neste dispositivo impediu que Pangea Chat abrise os datos que gardou. Toca {button}. Se iso non funciona, reinicia o teu dispositivo e abre Pangea Chat de novo.",
     "owner": "Propietario",
     "makeOwnerDescription": "Unha vez que fagas a este usuario propietario, poderá eliminar administradores e facer outros propietarios, e quizais non poidas desfacer isto.",
     "removeOwnerDescription": "Baixar o nivel de permisos deste usuario eliminará os privilexios de propietario, polo que xa non poderá eliminar administradores nin facer outros propietarios."
