@@ -2684,5 +2684,8 @@
     "deviceOutOfStorageTitle": "Geymslupláss tækisins er fullt",
     "deviceOutOfStorageBody": "Pangea Chat þarf laust pláss til að opna spjallin þín. Eydddu myndum, myndböndum eða forritum sem þú þarft ekki, pikkaðu svo á {button}.",
     "deviceStorageFailedTitle": "Pangea Chat getur ekki opnað spjallin þín",
-    "deviceStorageFailedBody": "Eitthvað í þessu tæki kom í veg fyrir að Pangea Chat opnaði gögnin sem það vistaði. Pikkaðu á {button}. Ef það virkar ekki, endurræstu tækið þitt og opnaðu Pangea Chat aftur."
+    "deviceStorageFailedBody": "Eitthvað í þessu tæki kom í veg fyrir að Pangea Chat opnaði gögnin sem það vistaði. Pikkaðu á {button}. Ef það virkar ekki, endurræstu tækið þitt og opnaðu Pangea Chat aftur.",
+    "owner": "Eigandi",
+    "makeOwnerDescription": "Þegar þú gerir þennan notanda að eiganda getur hann fjarlægt stjórnendur og gert aðra að eigendum, og þú gætir ekki getað afturkallað þetta.",
+    "removeOwnerDescription": "Með því að lækka heimildarstig þessa notanda verður eigandaréttur fjarlægður, svo hann getur ekki lengur fjarlægt stjórnendur eða gert aðra að eigendum."
 }

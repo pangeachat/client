@@ -10958,5 +10958,8 @@
     "deviceOutOfStorageTitle": "נגמר שטח האחסון במכשיר שלך",
     "deviceOutOfStorageBody": "Pangea Chat זקוק למקום פנוי כדי לפתוח את הצ'אטים שלך. מחק תמונות, סרטונים או אפליקציות שאינך צריך, ולאחר מכן הקש על {button}.",
     "deviceStorageFailedTitle": "Pangea Chat לא מצליח לפתוח את הצ'אטים שלך",
-    "deviceStorageFailedBody": "משהו במכשיר הזה מנע מ-Pangea Chat לפתוח את הנתונים ששמר. הקש על {button}. אם זה לא עובד, הפעל מחדש את המכשיר ופתח שוב את Pangea Chat."
+    "deviceStorageFailedBody": "משהו במכשיר הזה מנע מ-Pangea Chat לפתוח את הנתונים ששמר. הקש על {button}. אם זה לא עובד, הפעל מחדש את המכשיר ופתח שוב את Pangea Chat.",
+    "owner": "בעלים",
+    "makeOwnerDescription": "לאחר שתהפוך משתמש זה לבעלים, הוא יוכל להסיר מנהלי מערכת ולמנות בעלים אחרים, וייתכן שלא תוכל לבטל זאת.",
+    "removeOwnerDescription": "הורדת רמת ההרשאה של משתמש זה תסיר את הרשאות הבעלים, כך שהוא לא יוכל עוד להסיר מנהלי מערכת או להפוך אחרים לבעלים."
 }

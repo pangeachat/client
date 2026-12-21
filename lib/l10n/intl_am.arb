@@ -2684,5 +2684,8 @@
     "deviceOutOfStorageTitle": "የእርስዎ መሣሪያ ማከማቻ ሞልቷል",
     "deviceOutOfStorageBody": "Pangea Chat ቻቶችዎን ለመክፈት የተወሰነ ነጻ ቦታ ይፈልጋል። የማያስፈልጉዎትን ፎቶዎች፣ ቪዲዮዎች ወይም መተግበሪያዎች ይሰርዙ፣ ከዚያ {button}ን ይንኩ።",
     "deviceStorageFailedTitle": "ፓንጋያ ቻት የእርስዎን ቻቶች መክፈት አልቻለም",
-    "deviceStorageFailedBody": "በዚህ መሳሪያ ላይ የሆነ ነገር Pangea Chat ያስቀመጠውን ዳታ እንዳይከፍት አግዶታል። {button}ን ይንኩ። ያ ካልሰራ፣ መሳሪያዎን እንደገና ያስጀምሩ እና Pangea Chatን እንደገና ይክፈቱ።"
+    "deviceStorageFailedBody": "በዚህ መሳሪያ ላይ የሆነ ነገር Pangea Chat ያስቀመጠውን ዳታ እንዳይከፍት አግዶታል። {button}ን ይንኩ። ያ ካልሰራ፣ መሳሪያዎን እንደገና ያስጀምሩ እና Pangea Chatን እንደገና ይክፈቱ።",
+    "owner": "ባለቤት",
+    "makeOwnerDescription": "ይህን ተጠቃሚ ባለቤት ካደረጉት በኋላ አስተዳዳሪዎችን ማስወገድ እና ሌሎች ባለቤቶችን መፍጠር ይችላሉ፣ እና ይህን ለመቀልበስ ላይችሉ ይችላሉ።",
+    "removeOwnerDescription": "የዚህን ተጠቃሚ የፍቃድ ደረጃ ዝቅ ማድረግ የባለቤትነት መብቶችን ያስወግዳል፣ ስለዚህ ከእንግዲህ አስተዳዳሪዎችን ማስወገድ ወይም ሌሎች ባለቤቶችን ማድረግ አይችሉም።"
 }

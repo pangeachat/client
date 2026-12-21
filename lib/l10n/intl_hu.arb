@@ -10153,5 +10153,8 @@
     "deviceOutOfStorageTitle": "Nincs elég tárhely a készülékén",
     "deviceOutOfStorageBody": "A Pangea Chatnek szabad helyre van szüksége a csevegések megnyitásához. Törölje a nem szükséges fényképeket, videókat vagy alkalmazásokat, majd koppintson a {button} gombra.",
     "deviceStorageFailedTitle": "A Pangea Chat nem tudja megnyitni a csevegéseit",
-    "deviceStorageFailedBody": "Valami megakadályozta ezen az eszközön, hogy a Pangea Chat megnyissa a mentett adatokat. Koppintson a {button} gombra. Ha ez nem működik, indítsa újra az eszközt, és nyissa meg újra a Pangea Chatet."
+    "deviceStorageFailedBody": "Valami megakadályozta ezen az eszközön, hogy a Pangea Chat megnyissa a mentett adatokat. Koppintson a {button} gombra. Ha ez nem működik, indítsa újra az eszközt, és nyissa meg újra a Pangea Chatet.",
+    "owner": "Tulajdonos",
+    "makeOwnerDescription": "Ha ezt a felhasználót tulajdonossá teszi, eltávolíthatja az adminisztrátorokat és más tulajdonosokat is kinevezhet, és előfordulhat, hogy ezt nem tudja visszavonni.",
+    "removeOwnerDescription": "A felhasználó jogosultsági szintjének csökkentése megszünteti a tulajdonosi jogosultságokat, így többé nem távolíthat el adminisztrátorokat, és nem tehet másokat tulajdonossá."
 }

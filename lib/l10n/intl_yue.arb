@@ -11001,5 +11001,8 @@
     "deviceOutOfStorageTitle": "你部裝置冇晒儲存空間",
     "deviceOutOfStorageBody": "Pangea Chat 需要一些可用空間才能開啟你的對話。請刪除不需要嘅相片、影片或應用程式，然後點擊「{button}」。",
     "deviceStorageFailedTitle": "Pangea Chat 開唔到你嘅對話",
-    "deviceStorageFailedBody": "此裝置上嘅某些嘢阻止咗 Pangea Chat 開啟佢儲存嘅資料。點擊「{button}」。如果咁都唔得，請重新啟動你嘅裝置，然後再次開啟 Pangea Chat。"
+    "deviceStorageFailedBody": "此裝置上嘅某些嘢阻止咗 Pangea Chat 開啟佢儲存嘅資料。點擊「{button}」。如果咁都唔得，請重新啟動你嘅裝置，然後再次開啟 Pangea Chat。",
+    "owner": "擁有者",
+    "makeOwnerDescription": "一旦你將此用戶設為擁有者，佢哋就可以移除管理員同埋設定其他擁有者，而你可能無法撤銷此操作。",
+    "removeOwnerDescription": "降低此用戶嘅權限級別會移除擁有者權限，咁佢哋就唔可以再移除管理員或者委任其他擁有者。"
 }

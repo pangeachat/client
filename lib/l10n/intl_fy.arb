@@ -2684,5 +2684,8 @@
     "deviceOutOfStorageTitle": "Jo apparaat hat gjin opslachromte mear",
     "deviceOutOfStorageBody": "Pangea Chat hat wat frije romte nedich om dyn petearen te iepenjen. Wiskje foto's, fideo's of apps dy'tst net nedich hast, en tik dan op {button}.",
     "deviceStorageFailedTitle": "Pangea Chat kin jo petearen net iepenje",
-    "deviceStorageFailedBody": "Iets op dit apparaat hat Pangea Chat tsjinholden om de bewarre gegevens te iepenjen. Tik op {button}. As dat net wurket, start dyn apparaat dan opnij en iepenje Pangea Chat op 'e nij."
+    "deviceStorageFailedBody": "Iets op dit apparaat hat Pangea Chat tsjinholden om de bewarre gegevens te iepenjen. Tik op {button}. As dat net wurket, start dyn apparaat dan opnij en iepenje Pangea Chat op 'e nij.",
+    "owner": "Eigner",
+    "makeOwnerDescription": "Sadree't jo dizze brûker in eigner meitsje, kinne se behearders fuortsmite en oare eigners meitsje, en jo kinne dit miskien net weromdraaie.",
+    "removeOwnerDescription": "It ferleegjen fan it tastimmingsnivo fan dizze brûker sil de eignerprivileges fuorthelje, sadat se gjin behearders mear fuorthelje kinne of oare eigners meitsje kinne."
 }

@@ -2684,5 +2684,8 @@
     "deviceOutOfStorageTitle": "Na vašem uređaju nema dovoljno prostora",
     "deviceOutOfStorageBody": "Pangea Chat treba slobodan prostor za otvaranje vaših razgovora. Izbrišite fotografije, videozapise ili aplikacije koje vam ne trebaju, zatim dodirnite {button}.",
     "deviceStorageFailedTitle": "Pangea Chat ne može otvoriti vaše razgovore",
-    "deviceStorageFailedBody": "Nešto na ovom uređaju spriječilo je Pangea Chat da otvori spremljene podatke. Dodirnite {button}. Ako to ne uspije, ponovo pokrenite uređaj i ponovo otvorite Pangea Chat."
+    "deviceStorageFailedBody": "Nešto na ovom uređaju spriječilo je Pangea Chat da otvori spremljene podatke. Dodirnite {button}. Ako to ne uspije, ponovo pokrenite uređaj i ponovo otvorite Pangea Chat.",
+    "owner": "Vlasnik",
+    "makeOwnerDescription": "Kada ovog korisnika učinite vlasnikom, on može uklanjati administratore i postavljati druge vlasnike, a vi to možda nećete moći poništiti.",
+    "removeOwnerDescription": "Spuštanjem nivoa dozvola ovog korisnika uklonit će se privilegije vlasnika, tako da više neće moći uklanjati administratore ili postavljati druge vlasnike."
 }

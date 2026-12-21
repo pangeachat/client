@@ -2684,5 +2684,8 @@
     "deviceOutOfStorageTitle": "Ngwaọrụ gị enweghị ohere nchekwa",
     "deviceOutOfStorageBody": "Pangea Chat chọrọ ohere efu iji mepee nkata gị. Hichapụ foto, vidiyo ma ọ bụ ngwa ị na-achọghị, wee pịa {button}.",
     "deviceStorageFailedTitle": "Pangea Chat enweghị ike imepe nkata gị",
-    "deviceStorageFailedBody": "Ihe dị na ngwaọrụ a gbochiri Pangea Chat imeghe data ọ chekwaara. Pịa {button}. Ọ bụrụ na nke ahụ anaghị arụ ọrụ, malitegharịa ngwaọrụ gị wee mepee Pangea Chat ọzọ."
+    "deviceStorageFailedBody": "Ihe dị na ngwaọrụ a gbochiri Pangea Chat imeghe data ọ chekwaara. Pịa {button}. Ọ bụrụ na nke ahụ anaghị arụ ọrụ, malitegharịa ngwaọrụ gị wee mepee Pangea Chat ọzọ.",
+    "owner": "Onye nwe",
+    "makeOwnerDescription": "Ozugbo ị mere onye ọrụ a onye nwe, ha nwere ike iwepụ ndị nchịkwa ma mee ndị nwe ndị ọzọ, ma ị nwere ike ghara inwe ike ịkagbu nke a.",
+    "removeOwnerDescription": "Ịbelata ọkwa ikike onye ọrụ a ga-ewepụ ikike onye nwe ya, yabụ na ha agaghịzi enwe ike iwepụ ndị nchịkwa ma ọ bụ mee ndị nwe ndị ọzọ."
 }

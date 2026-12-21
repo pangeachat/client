@@ -2684,5 +2684,8 @@
     "deviceOutOfStorageTitle": "నాతో లోకల్ స్టోరేజ్ లో స్థలం లేదు",
     "deviceOutOfStorageBody": "Pangea Chat-na nanggi chat sing hangdoknaba khara free space darkar oi. Nangna darkar oiroi aduga delete tou, aduga {button} da tap tou.",
     "deviceStorageFailedTitle": "పాంగియా చాట్ మీ చాట్‌లను తెరవదు",
-    "deviceStorageFailedBody": "Pangea Chat-na save touba data sing hangdoknaba device asigi kharana Pangea Chat-pu khamle. {button} da tap tou. Aduga aduna thabak toukhidrabadi, nanggi device adu restart tou aduga Pangea Chat adu amuk hangdok u."
+    "deviceStorageFailedBody": "Pangea Chat-na save touba data sing hangdoknaba device asigi kharana Pangea Chat-pu khamle. {button} da tap tou. Aduga aduna thabak toukhidrabadi, nanggi device adu restart tou aduga Pangea Chat adu amuk hangdok u.",
+    "owner": "মালিক",
+    "makeOwnerDescription": "ꯑꯗꯣꯝꯅꯥ ꯃꯤꯁꯛ ꯑꯁꯤꯕꯨ ꯑꯣꯅꯔ ꯑꯣꯏꯍꯜꯂꯕꯗꯤ, ꯃꯈꯣꯌꯅꯥ ꯑꯦꯗꯃꯤꯟꯁꯤꯡꯕꯨ ꯂꯧꯊꯣꯛꯄꯥ ꯉꯃꯒꯅꯤ ꯑꯃꯁꯨꯡ ꯑꯇꯣꯞꯄꯥ ꯑꯣꯅꯔꯁꯤꯡ ꯁꯦꯝꯕꯥ ꯉꯃꯒꯅꯤ, ꯑꯃꯁꯨꯡ ꯑꯗꯣꯝꯅꯥ ꯑꯁꯤꯕꯨ ꯍꯟꯊꯣꯛꯍꯟꯕꯥ ꯉꯃꯗꯕꯥ ꯌꯥꯏ.",
+    "removeOwnerDescription": "ꯁꯤ ୟੂꯖꯔ ꯑꯁꯤꯒꯤ ꯄꯔꯃꯤꯁꯟ ꯂꯦꯚꯦꯜ ꯍꯟꯊꯍꯅꯕꯅꯥ ꯑꯣꯅꯔ ꯄ꯭ꯔꯤꯚꯤꯂꯦꯖꯁꯤꯡ ꯂꯧꯊꯣꯛꯂꯒꯅꯤ, ꯃꯗꯨꯅꯥ ꯃꯈꯣꯌꯅꯥ ꯑꯦꯗꯃꯤꯟꯁꯤꯡ ꯂꯧꯊꯣꯛꯄ ꯅꯠꯠꯔꯒꯥ ꯑꯇꯣꯞꯄ ꯑꯣꯅꯔꯁꯤꯡ ꯁꯦꯝꯕ ꯉꯃꯗ꯭ꯔꯦ."
 }

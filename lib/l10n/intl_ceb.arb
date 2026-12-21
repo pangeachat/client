@@ -2684,5 +2684,8 @@
     "deviceOutOfStorageTitle": "Puno na ang storage sa imong device",
     "deviceOutOfStorageBody": "Ang Pangea Chat nagkinahanglan og libre nga espasyo aron maablihan ang imong mga chat. Papasa ang mga litrato, video o apps nga dili nimo kinahanglan, unya i-tap ang {button}.",
     "deviceStorageFailedTitle": "Dili maablihan sa Pangea Chat ang imong mga chat",
-    "deviceStorageFailedBody": "Adunay nahitabo sa kini nga device nga nakapugong sa Pangea Chat sa pag-abli sa datos nga gitipigan niini. I-tap ang {button}. Kung dili kana molihok, i-restart ang imong device ug ablihi pag-usab ang Pangea Chat."
+    "deviceStorageFailedBody": "Adunay nahitabo sa kini nga device nga nakapugong sa Pangea Chat sa pag-abli sa datos nga gitipigan niini. I-tap ang {button}. Kung dili kana molihok, i-restart ang imong device ug ablihi pag-usab ang Pangea Chat.",
+    "owner": "Tag-iya",
+    "makeOwnerDescription": "Kung himuon nimo kining user nga tag-iya, mahimo nilang tangtangon ang mga admin ug maghimo og ubang tag-iya, ug basin dili na nimo kini mabakwi.",
+    "removeOwnerDescription": "Ang pagpaubos sa lebel sa pagtugot niini nga user magtangtang sa mga pribilehiyo sa tag-iya, aron dili na sila makatangtang sa mga admin o makahimo og ubang mga tag-iya."
 }

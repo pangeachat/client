@@ -2684,5 +2684,8 @@
     "deviceOutOfStorageTitle": "Piranti sampeyan ora ana panyimpenan",
     "deviceOutOfStorageBody": "Pangea Chat mbutuhake sawetara papan kosong kanggo mbukak obrolan sampeyan. Busak foto, video utawa aplikasi sing ora perlu, banjur tutul {button}.",
     "deviceStorageFailedTitle": "Pangea Chat ora bisa mbukak obrolan sampeyan",
-    "deviceStorageFailedBody": "Ana sing nyebabake Pangea Chat ora bisa mbukak data sing disimpen ing piranti iki. Tutul {button}. Yen ora bisa, wiwiti maneh piranti sampeyan lan bukak Pangea Chat maneh."
+    "deviceStorageFailedBody": "Ana sing nyebabake Pangea Chat ora bisa mbukak data sing disimpen ing piranti iki. Tutul {button}. Yen ora bisa, wiwiti maneh piranti sampeyan lan bukak Pangea Chat maneh.",
+    "owner": "Sing duwe",
+    "makeOwnerDescription": "Sawise sampeyan ndadekake pangguna iki dadi pemilik, dheweke bisa mbusak admin lan nggawe pemilik liyane, lan sampeyan bisa uga ora bisa mbatalake iki.",
+    "removeOwnerDescription": "Nurunake level idin pangguna iki bakal ngilangi hak istimewa pamilik, dadi dheweke ora bisa ngilangi admin utawa nggawe pamilik liyane."
 }

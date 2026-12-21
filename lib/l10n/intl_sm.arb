@@ -2684,5 +2684,8 @@
     "deviceOutOfStorageTitle": "Ua leai se avanoa e teu ai mea i lau masini",
     "deviceOutOfStorageBody": "E mana'omia e le Pangea Chat se avanoa avanoa e tatala ai au talatalanoaga. Aveese ata, vitiō po'o polokalama e te le mana'omia, ona pa'i lea i le {button}.",
     "deviceStorageFailedTitle": "E le mafai e le Pangea Chat ona tatala au talatalanoaga",
-    "deviceStorageFailedBody": "Na taofia e se mea i luga o lenei masini le Pangea Chat mai le tatalaina o fa'amatalaga na sefeina. Pa'i i le {button}. Afai e le aoga, toe amata lau masini ma toe tatala le Pangea Chat."
+    "deviceStorageFailedBody": "Na taofia e se mea i luga o lenei masini le Pangea Chat mai le tatalaina o fa'amatalaga na sefeina. Pa'i i le {button}. Afai e le aoga, toe amata lau masini ma toe tatala le Pangea Chat.",
+    "owner": "Pule",
+    "makeOwnerDescription": "O le taimi lava e te faia ai lenei tagata faʻaaoga ma pule, e mafai ona latou aveese pule ma faia isi pule, ma atonu e le mafai ona e toe faʻafoʻiina lenei mea.",
+    "removeOwnerDescription": "O le fa'aititia o le tulaga fa'atagaga a lenei tagata fa'aoga o le a aveesea ai avanoa o le pule, ina ia le mafai ai ona latou aveesea pule po'o le faia o isi pule."
 }

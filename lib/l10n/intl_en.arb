@@ -94,6 +94,10 @@
         "type": "String",
         "placeholders": {}
     },
+    "owner": "Owner",
+    "@owner": {
+        "description": "The role of whoever created a course: an admin who can also remove admins and make other owners."
+    },
     "alias": "alias",
     "@alias": {
         "type": "String",
@@ -2474,6 +2478,8 @@
     "@kickUserDescription": {},
     "makeAdminDescription": "Once you make this user admin, you may not be able to undo this as they will then have the same permissions as you.",
     "@makeAdminDescription": {},
+    "makeOwnerDescription": "Once you make this user an owner, they can remove admins and make other owners, and you may not be able to undo this.",
+    "@makeOwnerDescription": {},
     "pushNotificationsNotAvailable": "Push notifications not available",
     "@pushNotificationsNotAvailable": {},
     "learnMore": "Learn more",
@@ -4239,7 +4245,7 @@
     "inviteDesc": "By username, by code or link",
     "editCourseDesc": "Here you can edit course title, description, etc.",
     "permissionsDesc": "Set permissions such as who can invite users, send messages, create chats, etc.",
-    "deleteDesc": "Only admins can delete a course. This is a destructive action which removes all users and deletes all selected chats within the course. Proceed with caution.",
+    "deleteDesc": "Only the course owner can delete a course. This is a destructive action which removes all users and deletes all selected chats within the course. Proceed with caution.",
     "whatNow": "What now?",
     "chooseNextActivity": "Choose your next activity!",
     "letsGo": "Let's go",
@@ -5075,6 +5081,7 @@
     "errorRateLimited": "We're loading a lot right now. Please wait a moment and try again.",
     "acceptAll": "Accept all",
     "removeAdminDescription": "Lowering this user's permission level will remove admin privileges.",
+    "removeOwnerDescription": "Lowering this user's permission level will remove owner privileges, so they can no longer remove admins or make other owners.",
     "emojiToolbarInstruction": "This mode allows you to set emojis to words! Select a word to associate an emoji with it!",
     "analyticsVocabListBodyEmpty": "The vocabulary words you collect will go here. Start chatting and interacting to earn some!",
     "deletedVocabListBody": "These words are hidden from your vocabulary and don't earn XP. Restore one to bring it back.",

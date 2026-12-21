@@ -2684,5 +2684,8 @@
     "deviceOutOfStorageTitle": "Chan eil àite stòraidh air an inneal agad",
     "deviceOutOfStorageBody": "Tha feum aig Pangea Chat air beagan àite an-asgaidh gus na còmhraidhean agad fhosgladh. Sguab às dealbhan, bhideothan no aplacaidean nach eil a dhìth ort, an uairsin tap air {button}.",
     "deviceStorageFailedTitle": "Chan urrainn do Pangea Chat na còmhraidhean agad fhosgladh",
-    "deviceStorageFailedBody": "Chuir rudeigin air an inneal seo stad air Pangea Chat bho bhith a' fosgladh an dàta a shàbhail e. Tap air {button}. Mura h-eil sin ag obair, ath-thòisich an inneal agad agus fosgail Pangea Chat a-rithist."
+    "deviceStorageFailedBody": "Chuir rudeigin air an inneal seo stad air Pangea Chat bho bhith a' fosgladh an dàta a shàbhail e. Tap air {button}. Mura h-eil sin ag obair, ath-thòisich an inneal agad agus fosgail Pangea Chat a-rithist.",
+    "owner": "Sealbhair",
+    "makeOwnerDescription": "Cho luath 's a nì thu an neach-cleachdaidh seo na shealbhadair, faodaidh iad rianadairean a thoirt air falbh agus sealbhadairean eile a dhèanamh, agus is dòcha nach bi e comasach dhut seo a chur air ais.",
+    "removeOwnerDescription": "Le bhith a' lùghdachadh ìre cead an neach-cleachdaidh seo, thèid sochairean an t-sealbhadair a thoirt air falbh, agus mar sin cha bhith e comasach dhaibh tuilleadh rianadairean a thoirt air falbh no sealbhadairean eile a dhèanamh."
 }

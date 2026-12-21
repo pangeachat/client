@@ -2684,5 +2684,8 @@
     "deviceOutOfStorageTitle": "Isitoreji sedivayisi yakho sigcwele",
     "deviceOutOfStorageBody": "I-Pangea Chat idinga indawo ethile yamahhala ukuze ivule izingxoxo zakho. Susa izithombe, amavidiyo noma izinhlelo zokusebenza ongazidingi, bese ucindezela u-{button}.",
     "deviceStorageFailedTitle": "I-Pangea Chat ayikwazi ukuvula izingxoxo zakho",
-    "deviceStorageFailedBody": "Okuthile kule divayisi kuvimbele i-Pangea Chat ukuthi ingavuli idatha eyigcinile. Thepha u-{button}. Uma lokho kungasebenzi, qala kabusha idivayisi yakho bese uvula i-Pangea Chat futhi."
+    "deviceStorageFailedBody": "Okuthile kule divayisi kuvimbele i-Pangea Chat ukuthi ingavuli idatha eyigcinile. Thepha u-{button}. Uma lokho kungasebenzi, qala kabusha idivayisi yakho bese uvula i-Pangea Chat futhi.",
+    "owner": "Umnikazi",
+    "makeOwnerDescription": "Uma usumenzile lo msebenzisi umnikazi, angasusa abaphathi futhi enze abanye abanikazi, futhi ungase ungakwazi ukukuhlehlisa lokhu.",
+    "removeOwnerDescription": "Ukwehlisa izinga lemvume lalo msebenzisi kuzosusa amalungelo omnikazi, ngakho ngeke esakwazi ukususa abaphathi noma enze abanye abanikazi."
 }

@@ -411,9 +411,14 @@ class NotStartedSessionController extends State<NotStartedSession>
 
   /// Ask how to play, then pick a role; the session launches with the bot
   /// already added.
-  Future<void> playWithBot() => _startAtLevel(
-    (level) => startNewActivity(withBot: true, playLevel: level),
-  );
+  Future<void> playWithBot() async {
+    // A course the account's controls keep it out of refuses this too: the
+    // session would be in no course (#612).
+    if (_refusedInCourse(withBot: true)) return;
+    await _startAtLevel(
+      (level) => startNewActivity(withBot: true, playLevel: level),
+    );
+  }
 
   /// "Start my own": a course's refusal is said first, then ask how to play,
   /// then pick a role.
@@ -422,12 +427,17 @@ class NotStartedSessionController extends State<NotStartedSession>
     await _startAtLevel((level) => startNewActivity(playLevel: level));
   }
 
-  /// Whether this account's Protected course controls refuse a session with
-  /// other people in this course (managed-accounts.instructions.md): then the
-  /// refusal is said and nothing starts, rather than a session the server
-  /// will not let into the course. Playing with Pangea Bot is never asked.
-  bool _refusedInCourse() {
-    final refusal = widget.course?.sessionRefusal;
+  /// Whether this account's Protected course controls refuse a session in
+  /// this course (managed-accounts.instructions.md): then the refusal is said
+  /// and nothing starts, rather than a session the server will not let into
+  /// the course. A session with other people asks [Room.sessionRefusal]; one
+  /// [withBot] asks only whether the course can list it
+  /// ([Room.courseLinkRefusal]), so the managing course's own bot practice stays.
+  bool _refusedInCourse({bool withBot = false}) {
+    final course = widget.course;
+    final refusal = withBot
+        ? course?.courseLinkRefusal
+        : course?.sessionRefusal;
     if (refusal == null) return false;
     showOkAlertDialog(
       context: context,
@@ -561,15 +571,15 @@ class NotStartedSessionController extends State<NotStartedSession>
   /// Pangea Bot" that was backed out of can't carry into a later start, and
   /// how the session is played, which the session stores when it launches.
   ///
-  /// A start with other people is refused here for every caller. The entry
-  /// points that ask a level ([playWithHuman], [startOwnSession]) also refuse
+  /// A start the course's controls refuse is refused here for every caller. The entry
+  /// points that ask a level ([playWithHuman], [startOwnSession], [playWithBot]) also refuse
   /// before asking it, and return without reaching this when they do, so one
   /// tap says the refusal once. Answers whether it started.
   bool startNewActivity({
     bool withBot = false,
     PlayLevel playLevel = PlayLevel.easy,
   }) {
-    if (!withBot && _refusedInCourse()) return false;
+    if (_refusedInCourse(withBot: withBot)) return false;
     PlayWithBotIntent.set(widget.activityId, withBot: withBot);
     PlayLevelIntent.set(widget.activityId, playLevel);
     //Nothing to jump to if container is minimized, so skip

@@ -10050,5 +10050,8 @@
     "deviceOutOfStorageTitle": "Jūsu ierīcē nav vietas",
     "deviceOutOfStorageBody": "Lai atvērtu jūsu tērzēšanas sarunas, Pangea Chat ir nepieciešama brīva vieta. Izdzēsiet fotoattēlus, videoklipus vai lietotnes, kas jums nav vajadzīgas, pēc tam pieskarieties {button}.",
     "deviceStorageFailedTitle": "Pangea Chat nevar atvērt jūsu tērzēšanas sarunas",
-    "deviceStorageFailedBody": "Kaut kas šajā ierīcē neļāva Pangea Chat atvērt saglabātos datus. Pieskarieties {button}. Ja tas nedarbojas, restartējiet ierīci un vēlreiz atveriet Pangea Chat."
+    "deviceStorageFailedBody": "Kaut kas šajā ierīcē neļāva Pangea Chat atvērt saglabātos datus. Pieskarieties {button}. Ja tas nedarbojas, restartējiet ierīci un vēlreiz atveriet Pangea Chat.",
+    "owner": "Īpašnieks",
+    "makeOwnerDescription": "Kad esat iecēlis šo lietotāju par īpašnieku, viņš varēs noņemt administratorus un iecelt citus īpašniekus, un jūs, iespējams, nevarēsiet to atsaukt.",
+    "removeOwnerDescription": "Samazinot šī lietotāja atļauju līmeni, tiks atņemtas īpašnieka privilēģijas, tāpēc viņš vairs nevarēs noņemt administratorus vai iecelt citus īpašniekus."
 }

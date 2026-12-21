@@ -10243,5 +10243,8 @@
     "deviceOutOfStorageTitle": "기기 저장 공간 부족",
     "deviceOutOfStorageBody": "Pangea Chat이 채팅을 열려면 여유 공간이 필요합니다. 불필요한 사진, 동영상 또는 앱을 삭제한 다음 {button}을(를) 탭하세요.",
     "deviceStorageFailedTitle": "Pangea Chat이 채팅을 열 수 없습니다",
-    "deviceStorageFailedBody": "이 기기의 문제로 인해 Pangea Chat이 저장된 데이터를 열 수 없습니다. {button}을(를) 탭하세요. 문제가 해결되지 않으면 기기를 다시 시작하고 Pangea Chat을 다시 여세요."
+    "deviceStorageFailedBody": "이 기기의 문제로 인해 Pangea Chat이 저장된 데이터를 열 수 없습니다. {button}을(를) 탭하세요. 문제가 해결되지 않으면 기기를 다시 시작하고 Pangea Chat을 다시 여세요.",
+    "owner": "소유자",
+    "makeOwnerDescription": "이 사용자를 소유자로 지정하면 관리자를 제거하고 다른 소유자를 지정할 수 있으며, 이 작업은 취소할 수 없습니다.",
+    "removeOwnerDescription": "이 사용자의 권한 수준을 낮추면 소유자 권한이 제거되므로 더 이상 관리자를 제거하거나 다른 소유자를 만들 수 없습니다."
 }

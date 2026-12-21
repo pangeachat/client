@@ -2684,5 +2684,8 @@
     "deviceOutOfStorageTitle": "Aparèy ou a pa gen espas",
     "deviceOutOfStorageBody": "Pangea Chat bezwen espas lib pou ouvri konvèsasyon ou yo. Efase foto, videyo oswa aplikasyon ou pa bezwen, apresa tape {button}.",
     "deviceStorageFailedTitle": "Pangea Chat pa ka ouvri konvèsasyon ou yo",
-    "deviceStorageFailedBody": "Yon bagay sou aparèy sa a anpeche Pangea Chat ouvri done li te sove yo. Tape {button}. Si sa pa mache, rekòmanse aparèy ou epi ouvri Pangea Chat ankò."
+    "deviceStorageFailedBody": "Yon bagay sou aparèy sa a anpeche Pangea Chat ouvri done li te sove yo. Tape {button}. Si sa pa mache, rekòmanse aparèy ou epi ouvri Pangea Chat ankò.",
+    "owner": "Pwopriyetè",
+    "makeOwnerDescription": "Yon fwa ou fè itilizatè sa a yon pwopriyetè, li ka retire admin epi fè lòt pwopriyetè, epi ou ka pa kapab defèt sa.",
+    "removeOwnerDescription": "Diminye nivo pèmisyon itilizatè sa a ap retire privilèj pwopriyetè, kidonk yo p ap kapab retire admin oswa fè lòt pwopriyetè ankò."
 }

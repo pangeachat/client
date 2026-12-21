@@ -10676,5 +10676,8 @@
     "deviceOutOfStorageTitle": "Tá do ghléas lán",
     "deviceOutOfStorageBody": "Tá spás saor ag teastáil ó Pangea Chat chun do chomhráite a oscailt. Scrios grianghraif, físeáin nó aipeanna nach bhfuil uait, ansin tapáil {button}.",
     "deviceStorageFailedTitle": "Ní féidir le Pangea Chat do chomhráite a oscailt",
-    "deviceStorageFailedBody": "Chuir rud éigin ar an ngléas seo cosc ar Pangea Chat na sonraí a shábháil sé a oscailt. Tapáil {button}. Mura n-oibríonn sé sin, atosaigh do ghléas agus oscail Pangea Chat arís."
+    "deviceStorageFailedBody": "Chuir rud éigin ar an ngléas seo cosc ar Pangea Chat na sonraí a shábháil sé a oscailt. Tapáil {button}. Mura n-oibríonn sé sin, atosaigh do ghléas agus oscail Pangea Chat arís.",
+    "owner": "Proprietor",
+    "makeOwnerDescription": "Nuair a dhéanann tú úinéir den úsáideoir seo, is féidir leo riarthóirí a bhaint agus úinéirí eile a dhéanamh, agus b'fhéidir nach mbeidh tú in ann é seo a chealú.",
+    "removeOwnerDescription": "Má laghdaítear leibhéal ceada an úsáideora seo, bainfear pribhléidí an úinéara, ionas nach mbeidh siad in ann riarthóirí a bhaint nó úinéirí eile a dhéanamh."
 }

@@ -182,9 +182,15 @@ extension ProtectedRoomControls on Room {
 
   /// Whether starting or joining a session with other people in this course
   /// is refused: a session is one of the course's rooms, so the same
-  /// `other_courses` control as [joinChildRefusal] decides it. Playing with
-  /// Pangea Bot is not asked (owner: always allowed).
+  /// `other_courses` control as [joinChildRefusal] decides it.
   ProtectedRefusal? get sessionRefusal => joinChildRefusal(_newRoom);
+
+  /// Whether listing a new room in this course is refused: that is sending
+  /// in the course's own space, which a managing course always allows, so
+  /// only another course's `outside.other_courses` refuses it. A session with
+  /// Pangea Bot asks this: one the course cannot list would be in no course,
+  /// shown on the course's pages but unreadable from them (#612).
+  ProtectedRefusal? get courseLinkRefusal => joinChildRefusal(id);
 
   /// No room's id: a session not yet made, which is never the course itself.
   static const String _newRoom = '';

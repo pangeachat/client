@@ -2684,5 +2684,8 @@
     "deviceOutOfStorageTitle": "Foni yanu ilibe malo okwanira",
     "deviceOutOfStorageBody": "Pangea Chat ikufuna malo opanda kanthu kuti itsegule macheza anu. Chotsani zithunzi, mavidiyo kapena mapulogalamu omwe simukuwafuna, kenako dinani {button}.",
     "deviceStorageFailedTitle": "Pangea Chat siingatsegule macheza anu",
-    "deviceStorageFailedBody": "Chinachake pa chipangizochi chinalepheretsa Pangea Chat kutsegula deta yomwe idasunga. Dinani {button}. Ngati sizikugwira ntchito, yambitsaninso chipangizo chanu ndikutsegulanso Pangea Chat."
+    "deviceStorageFailedBody": "Chinachake pa chipangizochi chinalepheretsa Pangea Chat kutsegula deta yomwe idasunga. Dinani {button}. Ngati sizikugwira ntchito, yambitsaninso chipangizo chanu ndikutsegulanso Pangea Chat.",
+    "owner": "Mwini",
+    "makeOwnerDescription": "Mukangopanga wogwiritsa ntchitoyu kukhala mwini, akhoza kuchotsa oyang'anira ndikupanga eni ena, ndipo simungathe kubweza izi.",
+    "removeOwnerDescription": "Kutsitsa mulingo wa zilolezo za wogwiritsa ntchitoyu kuchotsa mwayi wa eni ake, kotero sangathe kuchotsa oyang'anira kapena kupanga eni ena."
 }

@@ -10961,5 +10961,8 @@
     "deviceOutOfStorageTitle": "O seu dispositivo está sem espaço de armazenamento",
     "deviceOutOfStorageBody": "O Pangea Chat precisa de espaço livre para abrir as suas conversas. Elimine fotos, vídeos ou aplicações de que não precisa e, em seguida, toque em {button}.",
     "deviceStorageFailedTitle": "O Pangea Chat não consegue abrir as suas conversas",
-    "deviceStorageFailedBody": "Algo neste dispositivo impediu o Pangea Chat de abrir os dados guardados. Toque em {button}. Se isso não funcionar, reinicie o seu dispositivo e abra o Pangea Chat novamente."
+    "deviceStorageFailedBody": "Algo neste dispositivo impediu o Pangea Chat de abrir os dados guardados. Toque em {button}. Se isso não funcionar, reinicie o seu dispositivo e abra o Pangea Chat novamente.",
+    "owner": "Proprietário",
+    "makeOwnerDescription": "Depois de tornar este utilizador proprietário, ele pode remover administradores e nomear outros proprietários, e poderá não conseguir anular esta ação.",
+    "removeOwnerDescription": "Diminuir o nível de permissão deste utilizador irá remover os privilégios de proprietário, para que não possa remover administradores ou tornar outros utilizadores proprietários."
 }

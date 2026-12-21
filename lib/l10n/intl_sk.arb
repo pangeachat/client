@@ -10989,5 +10989,8 @@
     "deviceOutOfStorageTitle": "Vášmu zariadeniu dochádza úložisko",
     "deviceOutOfStorageBody": "Pangea Chat potrebuje voľné miesto na otvorenie vašich chatov. Vymažte fotografie, videá alebo aplikácie, ktoré nepotrebujete, a potom klepnite na {button}.",
     "deviceStorageFailedTitle": "Pangea Chat nemôže otvoriť vaše chaty",
-    "deviceStorageFailedBody": "Niečo na tomto zariadení zabránilo Pangea Chatu otvoriť uložené dáta. Klepnite na {button}. Ak to nepomôže, reštartujte zariadenie a znova otvorte Pangea Chat."
+    "deviceStorageFailedBody": "Niečo na tomto zariadení zabránilo Pangea Chatu otvoriť uložené dáta. Klepnite na {button}. Ak to nepomôže, reštartujte zariadenie a znova otvorte Pangea Chat.",
+    "owner": "Vlastník",
+    "makeOwnerDescription": "Keď urobíte tohto používateľa vlastníkom, môže odstraňovať správcov a vytvárať ďalších vlastníkov, a vy to možno nebudete môcť vrátiť späť.",
+    "removeOwnerDescription": "Znížením úrovne oprávnení tohto používateľa sa odstránia oprávnenia vlastníka, takže už nebude môcť odstraňovať správcov ani vytvárať iných vlastníkov."
 }

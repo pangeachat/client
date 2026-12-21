@@ -1,6 +1,7 @@
-// #799 — a session with other people that a Protected course's control keeps
-// out of the course must not be left behind unlinked: owned by no course, no
-// control applies to it.
+// #799, admin-dash-api#612 — a session, with other people or with Pangea Bot,
+// that a Protected course's control keeps out of the course must not be left
+// behind unlinked: owned by no course, no control applies to it, and the
+// course's pages list it while its readers refuse it.
 
 import 'dart:convert';
 import 'dart:io';
@@ -120,12 +121,7 @@ void main() {
 
   test('a refused link leaves the session and says why', () async {
     await expectLater(
-      client.launchActivitySession(
-        plan(),
-        null,
-        primarySpace: course,
-        requireCourseLink: true,
-      ),
+      client.launchActivitySession(plan(), null, primarySpace: course),
       throwsA(
         isA<MatrixException>().having(
           (e) => ProtectedRefusal.fromError(e)?.control,
@@ -138,17 +134,10 @@ void main() {
     expect(server.forgotten, [contains(_session)]);
   });
 
-  test(
-    'without a required link the session stays, as with Pangea Bot',
-    () async {
-      final roomId = await client.launchActivitySession(
-        plan(),
-        null,
-        primarySpace: course,
-      );
-      expect(roomId, _session);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      expect(server.left, isEmpty);
-    },
-  );
+  test('a session with no course is not listed anywhere and stays', () async {
+    final roomId = await client.launchActivitySession(plan(), null);
+    expect(roomId, _session);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(server.left, isEmpty);
+  });
 }

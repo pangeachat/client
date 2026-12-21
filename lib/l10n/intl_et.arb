@@ -10047,5 +10047,8 @@
     "deviceOutOfStorageTitle": "Teie seadmes pole piisavalt ruumi",
     "deviceOutOfStorageBody": "Pangea Chat vajab vestluste avamiseks vaba ruumi. Kustuta mittevajalikud fotod, videod või rakendused, seejärel puuduta nuppu {button}.",
     "deviceStorageFailedTitle": "Pangea Chat ei saa teie vestlusi avada",
-    "deviceStorageFailedBody": "Miski selles seadmes takistas Pangea Chati salvestatud andmete avamast. Puuduta nuppu {button}. Kui see ei tööta, taaskäivita seade ja ava Pangea Chat uuesti."
+    "deviceStorageFailedBody": "Miski selles seadmes takistas Pangea Chati salvestatud andmete avamast. Puuduta nuppu {button}. Kui see ei tööta, taaskäivita seade ja ava Pangea Chat uuesti.",
+    "owner": "Omanik",
+    "makeOwnerDescription": "Kui olete selle kasutaja omanikuks määranud, saab ta eemaldada administraatoreid ja määrata teisi omanikke ning te ei pruugi seda tagasi võtta.",
+    "removeOwnerDescription": "Selle kasutaja õiguste taseme langetamine eemaldab omaniku privileegid, nii et nad ei saa enam administraatoreid eemaldada ega teisi omanikke määrata."
 }

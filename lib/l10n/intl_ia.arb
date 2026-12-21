@@ -10980,5 +10980,8 @@
     "deviceOutOfStorageTitle": "Tu apparato ha nulle spatio de immagazinage",
     "deviceOutOfStorageBody": "Pangea Chat necessita de un poco de spatio libere pro aperir tu chats. Dele photos, videos o applicationes que tu non necessita, e postea tocca {button}.",
     "deviceStorageFailedTitle": "Pangea Chat non pote aperir tu conversas",
-    "deviceStorageFailedBody": "Alicun cosa in iste apparato impediva Pangea Chat de aperir le datos que illo habeva salvate. Tocca {button}. Si isto non functiona, reinicia tu apparato e aperi Pangea Chat de novo."
+    "deviceStorageFailedBody": "Alicun cosa in iste apparato impediva Pangea Chat de aperir le datos que illo habeva salvate. Tocca {button}. Si isto non functiona, reinicia tu apparato e aperi Pangea Chat de novo.",
+    "owner": "Proprietario",
+    "makeOwnerDescription": "Un vice que tu face iste usator un proprietario, ille pote remover administratores e facer altere proprietarios, e tu poterea non esser capace de disface isto.",
+    "removeOwnerDescription": "Reducente le nivello de permission de iste usator removeva le privilegios de proprietario, assi illes non potera plus remover administratores o facer altere proprietarios."
 }

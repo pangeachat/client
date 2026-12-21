@@ -10087,5 +10087,8 @@
     "deviceOutOfStorageTitle": "Laitteesi tallennustila on täynnä",
     "deviceOutOfStorageBody": "Pangea Chat tarvitsee vapaata tilaa keskustelujesi avaamiseen. Poista tarpeettomia kuvia, videoita tai sovelluksia ja napauta sitten {button}.",
     "deviceStorageFailedTitle": "Pangea Chat ei voi avata keskustelujasi",
-    "deviceStorageFailedBody": "Jokin tällä laitteella esti Pangea Chatia avaamasta tallennettuja tietoja. Napauta {button}. Jos se ei toimi, käynnistä laite uudelleen ja avaa Pangea Chat uudelleen."
+    "deviceStorageFailedBody": "Jokin tällä laitteella esti Pangea Chatia avaamasta tallennettuja tietoja. Napauta {button}. Jos se ei toimi, käynnistä laite uudelleen ja avaa Pangea Chat uudelleen.",
+    "owner": "Omistaja",
+    "makeOwnerDescription": "Kun teet tästä käyttäjästä omistajan, hän voi poistaa ylläpitäjiä ja tehdä muista omistajia, etkä välttämättä voi kumota tätä.",
+    "removeOwnerDescription": "Käyttäjän oikeustason alentaminen poistaa omistajan oikeudet, joten hän ei voi enää poistaa ylläpitäjiä tai tehdä muista omistajia."
 }

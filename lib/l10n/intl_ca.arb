@@ -10177,5 +10177,8 @@
     "deviceOutOfStorageTitle": "El teu dispositiu no té espai d'emmagatzematge",
     "deviceOutOfStorageBody": "Pangea Chat necessita espai lliure per obrir els teus xats. Elimina fotos, vídeos o aplicacions que no necessitis i, a continuació, toca {button}.",
     "deviceStorageFailedTitle": "Pangea Chat no pot obrir els teus xats",
-    "deviceStorageFailedBody": "Alguna cosa en aquest dispositiu ha impedit que Pangea Chat obrís les dades que havia desat. Toca {button}. Si no funciona, reinicia el dispositiu i torna a obrir Pangea Chat."
+    "deviceStorageFailedBody": "Alguna cosa en aquest dispositiu ha impedit que Pangea Chat obrís les dades que havia desat. Toca {button}. Si no funciona, reinicia el dispositiu i torna a obrir Pangea Chat.",
+    "owner": "Propietari",
+    "makeOwnerDescription": "Un cop facis aquest usuari propietari, podrà eliminar administradors i fer altres propietaris, i potser no podràs desfer-ho.",
+    "removeOwnerDescription": "Rebaixar el nivell de permís d'aquest usuari eliminarà els privilegis de propietari, de manera que ja no podrà eliminar administradors ni fer altres propietaris."
 }

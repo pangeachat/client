@@ -10776,5 +10776,8 @@
     "deviceOutOfStorageTitle": "Spațiu de stocare insuficient pe dispozitiv",
     "deviceOutOfStorageBody": "Pangea Chat are nevoie de spațiu liber pentru a-ți deschide conversațiile. Șterge fotografii, videoclipuri sau aplicații de care nu ai nevoie, apoi apasă pe {button}.",
     "deviceStorageFailedTitle": "Pangea Chat nu-ți poate deschide conversațiile",
-    "deviceStorageFailedBody": "Ceva de pe acest dispozitiv a împiedicat Pangea Chat să deschidă datele salvate. Atinge {button}. Dacă nu funcționează, repornește dispozitivul și deschide Pangea Chat din nou."
+    "deviceStorageFailedBody": "Ceva de pe acest dispozitiv a împiedicat Pangea Chat să deschidă datele salvate. Atinge {button}. Dacă nu funcționează, repornește dispozitivul și deschide Pangea Chat din nou.",
+    "owner": "Proprietar",
+    "makeOwnerDescription": "Odată ce faceți acest utilizator proprietar, acesta poate elimina administratori și poate numi alți proprietari, iar este posibil să nu puteți anula această acțiune.",
+    "removeOwnerDescription": "Scăderea nivelului de permisiune al acestui utilizator va elimina privilegiile de proprietar, astfel încât acesta nu va mai putea elimina administratori sau numi alți proprietari."
 }

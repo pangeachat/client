@@ -2684,5 +2684,8 @@
     "deviceOutOfStorageTitle": "Isixhobo sakho asinandawo yokugcina",
     "deviceOutOfStorageBody": "I-Pangea Chat idinga indawo engenanto ukuze ivule iingxoxo zakho. Cima iifoto, iividiyo okanye ii-apps ongazidingiyo, emva koko ucofe {button}.",
     "deviceStorageFailedTitle": "I-Pangea Chat ayikwazi ukuvula iincoko zakho",
-    "deviceStorageFailedBody": "Okuthile kwesi sixhobo kuthintele i-Pangea Chat ekuvuleni idatha eyigcinileyo. Cofa {button}. Ukuba oko akusebenzi, qala phantsi isixhobo sakho kwaye uvule i-Pangea Chat kwakhona."
+    "deviceStorageFailedBody": "Okuthile kwesi sixhobo kuthintele i-Pangea Chat ekuvuleni idatha eyigcinileyo. Cofa {button}. Ukuba oko akusebenzi, qala phantsi isixhobo sakho kwaye uvule i-Pangea Chat kwakhona.",
+    "owner": "Umnini",
+    "makeOwnerDescription": "Wakuba umenzile lo msebenzisi umnini, angasusa abalawuli kwaye enze abanye abanini, kwaye usenokungakwazi ukuyibuyisela umva le nto.",
+    "removeOwnerDescription": "Ukwehlisa inqanaba lemvume yalo msebenzisi kuya kususa amalungelo omnini, ngoko ke abanakukwazi ukususa abalawuli okanye benze abanye abanini."
 }

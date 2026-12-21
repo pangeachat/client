@@ -2684,5 +2684,8 @@
     "deviceOutOfStorageTitle": "Panyimpenan alat anjeun béak",
     "deviceOutOfStorageBody": "Pangea Chat peryogi rohangan kosong kanggo muka obrolan anjeun. Pupus poto, video, atanapi aplikasi nu teu diperyogikeun, teras ketok {button}.",
     "deviceStorageFailedTitle": "Pangea Chat teu tiasa muka obrolan anjeun",
-    "deviceStorageFailedBody": "Aya nu ngahalangan Pangea Chat muka data nu disimpen dina alat ieu. Ketok {button}. Upami teu tiasa, balikan deui alat anjeun teras buka deui Pangea Chat."
+    "deviceStorageFailedBody": "Aya nu ngahalangan Pangea Chat muka data nu disimpen dina alat ieu. Ketok {button}. Upami teu tiasa, balikan deui alat anjeun teras buka deui Pangea Chat.",
+    "owner": "Nu boga",
+    "makeOwnerDescription": "Sakali anjeun ngajadikeun pangguna ieu salaku nu boga, maranéhna bisa ngahapus admin jeung ngajadikeun nu boga séjén, sarta anjeun moal bisa ngabatalkeun ieu.",
+    "removeOwnerDescription": "Nurunkeun tingkat idin pangguna ieu bakal ngaleungitkeun hak istimewa nu gaduh, janten aranjeunna moal tiasa ngahapus admin atanapi ngadamel nu gaduh sanés."
 }
