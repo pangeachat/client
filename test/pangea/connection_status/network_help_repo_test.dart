@@ -253,7 +253,7 @@ void main() {
   });
 
   /// #10233 — the guidance can stay open after the block clears, to show
-  /// that a help request was sent; it keeps the title it had.
+  /// that a help request was sent; it goes back to the title it opened with.
   group('the guidance\'s title', () {
     const blockedTitle = 'This network is blocking Pangea Chat';
     const partlyBlockedTitle = 'This network is blocking part of Pangea Chat';
@@ -278,7 +278,9 @@ void main() {
       expect(find.text(partlyBlockedTitle), findsNothing);
     });
 
-    testWidgets('follows a block that shrinks to one feature', (tester) async {
+    testWidgets('follows a block that clears one server at a time', (
+      tester,
+    ) async {
       blocked.value = {
         NetworkHostCategory.pangeaApi,
         NetworkHostCategory.images,
@@ -289,6 +291,24 @@ void main() {
       blocked.value = {NetworkHostCategory.images};
       await tester.pump();
       expect(find.text(partlyBlockedTitle), findsOneWidget);
+
+      blocked.value = {};
+      await tester.pump();
+      expect(find.text(blockedTitle), findsOneWidget);
+      expect(find.text(partlyBlockedTitle), findsNothing);
+    });
+
+    testWidgets('goes back to a partial opening title', (tester) async {
+      blocked.value = {NetworkHostCategory.images};
+      await openGuidance(tester, client);
+      expect(find.text(partlyBlockedTitle), findsOneWidget);
+
+      blocked.value = {
+        NetworkHostCategory.pangeaApi,
+        NetworkHostCategory.images,
+      };
+      await tester.pump();
+      expect(find.text(blockedTitle), findsOneWidget);
 
       blocked.value = {};
       await tester.pump();

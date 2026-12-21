@@ -71,13 +71,17 @@ class _FilteredNetworkDialogState extends State<FilteredNetworkDialog> {
   final TextEditingController _email = TextEditingController();
   String? _emailError;
 
-  /// Whether the title says the network blocks the whole app. It follows the
-  /// blocked servers, but keeps its last value once none is blocked: the
-  /// guidance stays open to show a help request's progress, and nothing
-  /// blocked is no partial block (#10233).
-  final ValueNotifier<bool> _blocksApp = ValueNotifier(
-    _stopsApp(FilteredNetworkController.instance.blocked.value),
+  /// Whether the guidance opened on a block that stops the whole app.
+  final bool _openedBlockingApp = _stopsApp(
+    FilteredNetworkController.instance.blocked.value,
   );
+
+  /// Whether the title says the network blocks the whole app. It follows the
+  /// blocked servers, and goes back to the opening title once none is
+  /// blocked: the guidance stays open to show a help request's progress, and
+  /// servers clear one at a time, so the last block seen can be a partial one
+  /// (#10233).
+  late final ValueNotifier<bool> _blocksApp = ValueNotifier(_openedBlockingApp);
 
   static bool _stopsApp(Set<NetworkHostCategory> blocked) =>
       blocked.any((category) => category.stopsApp);
@@ -102,7 +106,9 @@ class _FilteredNetworkDialogState extends State<FilteredNetworkDialog> {
 
   void _onBlockedChanged() {
     final blocked = FilteredNetworkController.instance.blocked.value;
-    if (blocked.isNotEmpty) _blocksApp.value = _stopsApp(blocked);
+    _blocksApp.value = blocked.isEmpty
+        ? _openedBlockingApp
+        : _stopsApp(blocked);
   }
 
   Future<void> _prefillEmail() async {
