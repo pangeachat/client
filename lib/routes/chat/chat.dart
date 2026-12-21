@@ -587,9 +587,9 @@ class ChatController extends State<ChatPageWithRoom>
 
   /// Whether Enter sends the message; Shift+Enter always adds a new line.
   /// Fixed per device since the Chats settings page was retired (#9791): on
-  /// for web and desktop, off for phones and tablets, where Return adds a new
-  /// line and the send button sends.
-  bool get _sendsOnEnter => !PlatformInfos.isMobile;
+  /// for computers, off for phones and tablets, in the app or a browser, where
+  /// Return adds a new line and the send button sends.
+  bool get _sendsOnEnter => !PlatformInfos.isPhoneOrTabletSystem;
 
   KeyEventResult _customEnterKeyHandling(FocusNode node, KeyEvent evt) {
     if (!HardwareKeyboard.instance.isShiftPressed &&

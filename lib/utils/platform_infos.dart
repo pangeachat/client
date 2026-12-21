@@ -27,6 +27,13 @@ abstract class PlatformInfos {
 
   static bool get isMobile => isAndroid || isIOS;
 
+  /// Whether the device runs a phone or tablet system (iOS or Android),
+  /// in the app or in a browser: on web, Flutter reads the system from the
+  /// browser. Unlike [isMobile], this is true for a phone's browser.
+  static bool get isPhoneOrTabletSystem =>
+      defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.android;
+
   /// For desktops which don't support ChachedNetworkImage yet
   static bool get isBetaDesktop => isWindows || isLinux;
 
