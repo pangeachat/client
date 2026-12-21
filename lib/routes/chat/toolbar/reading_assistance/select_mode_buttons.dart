@@ -825,6 +825,7 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
                                         builder: (context, shimmer, child) =>
                                             PulsingGlow(
                                               enabled: shimmer,
+                                              color: theme.toolbarGlow,
                                               borderRadius:
                                                   BorderRadius.circular(100),
                                               child: child!,

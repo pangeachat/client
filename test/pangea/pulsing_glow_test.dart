@@ -120,6 +120,34 @@ void main() {
     expect(tester.binding.hasScheduledFrame, isFalse, reason: 'clock idle');
   });
 
+  testWidgets('glows in the theme primary unless given a colour', (
+    tester,
+  ) async {
+    await tester.pumpWidget(harness());
+    await tester.pump();
+    await tester.pump(pulse ~/ 2);
+    final primary = Theme.of(
+      tester.element(find.byType(PulsingGlow)),
+    ).colorScheme.primary;
+    expect(glowOf(tester)!.color, primary);
+
+    const lavender = Color(0xFFD0BCFF);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Center(
+          child: PulsingGlow(
+            color: lavender,
+            child: SizedBox.square(dimension: 10.0),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(pulse ~/ 4);
+    expect(glowOf(tester)!.color, lavender);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets('reduced motion keeps every glow still', (tester) async {
     await tester.pumpWidget(harness(continuous: true, reduceMotion: true));
     await tester.pump();

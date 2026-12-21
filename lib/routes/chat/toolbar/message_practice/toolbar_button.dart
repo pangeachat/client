@@ -42,6 +42,7 @@ class ToolbarButton extends StatelessWidget {
           colorFactor: 0.3,
           builder: (context, depressed, shadowColor) => PulsingGlow(
             enabled: shimmer,
+            color: theme.toolbarGlow,
             borderRadius: BorderRadius.circular(20.0),
             child: Container(
               height: 40.0,

@@ -61,6 +61,9 @@ class PulsingGlow extends StatefulWidget {
   final bool enabled;
   final bool continuous;
 
+  /// The glow's colour; the theme's primary when null.
+  final Color? color;
+
   /// The shape the glow follows; the standard corner radius when null.
   final BorderRadius? borderRadius;
   final Widget child;
@@ -69,6 +72,7 @@ class PulsingGlow extends StatefulWidget {
     required this.child,
     this.enabled = true,
     this.continuous = false,
+    this.color,
     this.borderRadius,
     super.key,
   });
@@ -169,7 +173,7 @@ class _PulsingGlowState extends State<PulsingGlow> {
           ? null
           : PulsingGlowPainter(
               progress: PulsingGlow.pulseProgress(_clock.elapsed),
-              color: Theme.of(context).colorScheme.primary,
+              color: widget.color ?? Theme.of(context).colorScheme.primary,
               borderRadius:
                   widget.borderRadius ??
                   BorderRadius.circular(AppConfig.borderRadius),
