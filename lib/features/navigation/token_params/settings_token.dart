@@ -14,6 +14,40 @@ class SettingsTokenParam extends TokenParam {
   /// What the Managed by page was called before it moved under Security.
   static const String _legacyManagedPage = 'managed';
 
+  /// The Chats page, which the Audio page replaced (#9791). Old links and
+  /// history entries open Audio, where its settings went.
+  static const String _legacyChatPage = 'chat';
+  static const String _audioPage = 'audio';
+
+  /// Every page the settings panel shows, besides the ignore list, which
+  /// carries a user id after its name.
+  static const Set<String> _pages = {
+    'learning',
+    'style',
+    _audioPage,
+    'notifications',
+    'devices',
+    'subscription',
+    'subscription/history',
+    discountPage,
+    _selectedPage,
+    managedPage,
+    'security',
+    'security/password',
+    'security/3pid',
+    'profile',
+    'profile/edit',
+  };
+  static const String _ignoreListPage = 'security/ignorelist';
+
+  /// Whether the panel has a page by this name. A link to a page that does
+  /// not exist (one since removed, or mistyped) opens the menu alone, rather
+  /// than a second copy of the menu beside it.
+  bool get isKnownPage =>
+      _pages.contains(subpage) ||
+      subpage == _ignoreListPage ||
+      subpage.startsWith('$_ignoreListPage/');
+
   final String subpage;
   final String? planId;
 
@@ -72,6 +106,9 @@ class SettingsTokenParam extends TokenParam {
         promoCode: page == discountPage ? field : null,
         roomId: page == managedPage ? field : null,
       );
+    }
+    if (param == _legacyChatPage) {
+      return const SettingsTokenParam(subpage: _audioPage);
     }
     return SettingsTokenParam(subpage: param);
   }

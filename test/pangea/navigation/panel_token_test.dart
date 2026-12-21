@@ -282,6 +282,59 @@ void main() {
       expect((r[1].param as SettingsTokenParam).subpage, 'security/3pid');
     });
 
+    // #9791: the Chats page became Audio; a link to a page that no longer
+    // exists showed the settings menu twice, side by side.
+    test('an old Chats page link opens the Audio page', () {
+      final r = right('/?right=settings,settingspage:chat');
+      expect(r.map((t) => t.type), [
+        PanelTypesEnum.settings,
+        PanelTypesEnum.settingspage,
+      ]);
+      expect((r[1].param as SettingsTokenParam).subpage, 'audio');
+    });
+
+    test(
+      'a link to a settings page that does not exist opens the menu once',
+      () {
+        for (final page in ['nosuchpage', 'account', 'security/nosuchpage']) {
+          expect(
+            right('/?right=settings,settingspage:$page').map((t) => t.type),
+            [PanelTypesEnum.settings],
+            reason: page,
+          );
+        }
+      },
+    );
+
+    test('every settings page the app opens is a known page', () {
+      for (final page in [
+        'learning',
+        'style',
+        'audio',
+        'notifications',
+        'devices',
+        'subscription',
+        'subscription/history',
+        'subscription/discount.CODE',
+        'subscription/selected.plan_1',
+        'security',
+        'security/managed.!room',
+        'managed.!room',
+        'security/password',
+        'security/3pid',
+        'security/ignorelist',
+        'security/ignorelist/@someone:example.org',
+        'profile',
+        'profile/edit',
+      ]) {
+        expect(
+          SettingsTokenParam.parse(page).isKnownPage,
+          isTrue,
+          reason: page,
+        );
+      }
+    });
+
     test('the course card on its More tab, the invite page beside it', () {
       final l = left('/?c=!s&left=course:more,coursepage:invite');
       expect(l.map((t) => t.type), [
