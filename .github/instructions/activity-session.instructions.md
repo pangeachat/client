@@ -23,6 +23,7 @@ What a learner sees while playing a conversation activity, and when it ends. Fin
 
 - The goals sit in the chat's header so the media stays the focus; tapping them opens the full list over the chat.
 - Session XP is a plain number, so the eye stays on the goal. It shows only to a role-holder learning the session's language.
+- Beside the session XP, the other learners' faces open everyone's session XP, live and highest first, without the bot.
 - Diamonds keep the goals' order, and the current goal is the first unfinished one. An earned diamond flies to the current goal's place, except while a tutorial card has the learner's attention.
 - "I'm done" works early. With a goal unearned it asks first, and the learner can say they finished them all, which [records a claim for the team](../../../.github/.github/instructions/conversation-orchestrator.instructions.md#feedback-on-awards) and changes no diamond or XP. If it fails to send, the learner is told. They can undo the ending.
 - Not built yet: [each player ends only for themselves](../../../.github/.github/instructions/activities.instructions.md#where-every-mode-is-headed). In a roleplay, admins still get "End for all", except in two-person bot sessions.
