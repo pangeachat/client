@@ -12,14 +12,17 @@ import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/student_invitations/invitation_notice.dart';
+import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/whole_word_text.dart';
-import 'package:fluffychat/routes/home/class_code_notice.dart';
 import 'package:fluffychat/routes/home/pangea_logo_svg.dart';
 import 'package:fluffychat/utils/text_scaler_extension.dart';
 
 class LoginOrSignupView extends StatefulWidget {
-  const LoginOrSignupView({super.key});
+  /// For tests: the invitation look-up the course card uses.
+  final StudentInvitationApi? invitationApi;
+
+  const LoginOrSignupView({super.key, this.invitationApi});
 
   @override
   State<LoginOrSignupView> createState() => _LoginOrSignupViewState();
@@ -36,23 +39,24 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
 
   int _currentIndex = 0;
 
-  /// The card for a visitor who arrived with a link, or null without one.
+  /// The course card for a visitor who arrived from an emailed invitation (a
+  /// teacher's claim link or a student's seat invitation), or null. A plain
+  /// class link shows nothing here; its saved-code card waits on the signup
+  /// and login pages. Null leaves the screen exactly as it is without a link,
+  /// and an invitation the server no longer knows is dropped, which clears it
+  /// and rebuilds the screen without the card.
   Widget? get _arrival {
-    final joinCode = SpaceCodeRepo.pendingJoinCode;
     final invitation = SpaceCodeRepo.arrivedInvitation;
-    final codeCard = joinCode == null ? null : ClassCodeNotice(code: joinCode);
-    if (invitation != null) {
-      return InvitationNotice(
-        key: ValueKey(invitation.invitationId),
-        pending: invitation,
-        place: InvitationNoticePlace.welcome,
-        onDropped: () {
-          if (mounted) setState(() {});
-        },
-        fallback: codeCard ?? const SizedBox.shrink(),
-      );
-    }
-    return codeCard;
+    if (invitation == null) return null;
+    return InvitationNotice(
+      key: ValueKey(invitation.invitationId),
+      pending: invitation,
+      place: InvitationNoticePlace.welcome,
+      api: widget.invitationApi,
+      onDropped: () {
+        if (mounted) setState(() {});
+      },
+    );
   }
 
   /// Slide 1 carries the brand line inside its image, so it has no headline.
@@ -147,12 +151,12 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
                     ),
                   ),
                   const SizedBox(height: 24.0),
-                  // A visitor who arrived with a link sees here what it is
-                  // for, before choosing Get started or Login: the course
-                  // and the address to use, or that a code was kept. It
-                  // replaces the "Join with your code" pop-up, which read as
-                  // one more step (signup-and-login.instructions.md §
-                  // Arriving with a class code; client#10105).
+                  // A visitor who arrived from an emailed invitation sees the
+                  // course and the address to use before choosing Get started
+                  // or Login. It replaces the "Join with your code" pop-up,
+                  // which read as one more step (signup-and-login
+                  // .instructions.md § Arriving with a class code; #10105).
+                  // Without an invitation nothing is added, so no gap.
                   if (_arrival case final arrival?)
                     Center(
                       child: ConstrainedBox(

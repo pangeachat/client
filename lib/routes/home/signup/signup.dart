@@ -50,7 +50,7 @@ class SignupPageController extends State<SignupPage> {
   /// The invitation the visitor arrived with, and the address it names.
   PendingInvitation? _invitation;
   String? _invitedEmail;
-  bool _showedInvitedHint = false;
+  (bool, bool) _emailNote = (false, false);
 
   @override
   void initState() {
@@ -69,11 +69,11 @@ class SignupPageController extends State<SignupPage> {
     emailController.addListener(() {
       _setStateOnTextChange(emailText, emailController.text);
       emailText = emailController.text;
-      // The line under the field says why the invited address is there, so
-      // it comes and goes as the address is kept or changed.
-      if (emailIsInvited != _showedInvitedHint) {
-        setState(() => _showedInvitedHint = emailIsInvited);
-      }
+      // The line under the field says why the invited address is there, or
+      // warns that another address is typed, so it changes as the address
+      // is kept or changed.
+      final note = (emailIsInvited, emailDiffersFromInvited);
+      if (note != _emailNote) setState(() => _emailNote = note);
     });
 
     _setPreviousLoginMethod();
@@ -286,6 +286,26 @@ class SignupPageController extends State<SignupPage> {
     final invited = _invitedEmail;
     return invited != null &&
         emailController.text.trim().toLowerCase() == invited.toLowerCase();
+  }
+
+  /// Whether the email field holds an address other than the invited one.
+  /// The form then warns under the field without blocking: a teacher's claim
+  /// link still claims the course with any address, and a student still
+  /// joins, with the seat waiting for the teacher (#10105).
+  bool get emailDiffersFromInvited =>
+      _invitedEmail != null &&
+      emailController.text.trim().isNotEmpty &&
+      !emailIsInvited;
+
+  /// The warning under the email field while [emailDiffersFromInvited]: the
+  /// same words as the question asked when they tap Create account.
+  String? emailWarning(L10n l10n) {
+    final invited = _invitedEmail;
+    if (invited == null || !emailDiffersFromInvited) return null;
+    final consequence = _invitation?.claimCode == null
+        ? l10n.seatInviteOtherEmailApprovalMessage
+        : l10n.courseInviteOtherEmailMessage;
+    return '${l10n.seatInviteOtherEmailTitle(invited)} $consequence';
   }
 
   /// Whether to go on signing up: asks first when the typed address is not the

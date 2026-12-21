@@ -13,10 +13,10 @@ import 'package:fluffychat/routes/home/class_code_notice.dart';
 import 'package:fluffychat/routes/home/login_or_signup_view.dart';
 
 /// #9277: a signed-out visitor who opened a class link is told the code was
-/// kept (signup-and-login.instructions.md § Arriving with a class code) — a
-/// card on the landing, above Get started, and on the signup and login pages —
-/// and nothing here uses the code up. #10105: the landing shows that card in
-/// place of the "Join with your code" dialog, which read as one more step. #9527: an activity session's link
+/// kept (signup-and-login.instructions.md § Arriving with a class code) on the
+/// signup and login pages, and nothing here uses the code up. #10105: the
+/// landing has no "Join with your code" dialog, which read as one more step;
+/// only an emailed invitation adds a card there. #9527: an activity session's link
 /// carries the same kind of code, and the code can't be looked up before
 /// sign-in, so neither says the code is a course's.
 void main() {
@@ -63,14 +63,14 @@ void main() {
     Future<void> unmount(WidgetTester tester) =>
         tester.pumpWidget(const SizedBox());
 
-    testWidgets('shows the saved-code card and no dialog when a class link '
-        'is pending, and keeps the code', (tester) async {
+    testWidgets('a plain class link adds no card and no dialog to the '
+        'landing, and keeps the code', (tester) async {
       await tester.runAsync(
         () => SpaceCodeRepo.setDestination(PRoutes.joinWithCode(code)),
       );
       await pumpLanding(tester);
-      expect(find.byType(ClassCodeNotice), findsOneWidget);
-      expect(find.text('Code $code saved'), findsOneWidget);
+      expect(find.text('Get started'), findsOneWidget);
+      expect(find.byType(ClassCodeNotice), findsNothing);
       expect(find.byType(Dialog), findsNothing);
       expect(find.text('Join with your code'), findsNothing);
       expect(SpaceCodeRepo.pendingJoinCode, code);

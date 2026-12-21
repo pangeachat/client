@@ -76,6 +76,14 @@ class SignupWithEmailView extends StatelessWidget {
                               ? L10n.of(context).invitedEmailFieldHint
                               : null,
                           helperMaxLines: 3,
+                          // Another address than the invited one: a warning
+                          // in place of the line above, never an error, so
+                          // Create account stays available.
+                          helper: controller.emailDiffersFromInvited
+                              ? _EmailWarning(
+                                  controller.emailWarning(L10n.of(context))!,
+                                )
+                              : null,
                         ),
                         onTapOutside: (_) =>
                             FocusManager.instance.primaryFocus?.unfocus(),
@@ -145,6 +153,33 @@ class SignupWithEmailView extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The non-blocking warning under the email field when the typed address is
+/// not the one the invitation was sent to.
+class _EmailWarning extends StatelessWidget {
+  final String text;
+
+  const _EmailWarning(this.text);
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = theme.colorScheme.tertiary;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 6.0,
+      children: [
+        Icon(Icons.warning_amber_rounded, size: 16.0, color: color),
+        Expanded(
+          child: Text(
+            text,
+            style: theme.textTheme.bodySmall?.copyWith(color: color),
+          ),
+        ),
+      ],
     );
   }
 }

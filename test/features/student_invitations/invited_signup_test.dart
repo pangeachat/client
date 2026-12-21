@@ -20,6 +20,7 @@ import 'package:fluffychat/features/student_invitations/student_invitation_api.d
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/home/class_code_notice.dart';
 import 'package:fluffychat/routes/home/login/login.dart';
+import 'package:fluffychat/routes/home/login_or_signup_view.dart';
 import 'package:fluffychat/routes/home/p_sso_button.dart';
 import 'package:fluffychat/routes/home/signup/signup.dart';
 
@@ -88,6 +89,51 @@ void main() {
         ),
       );
 
+  Widget landing({MockClientHandler? answer}) => MaterialApp(
+    localizationsDelegates: L10n.localizationsDelegates,
+    supportedLocales: L10n.supportedLocales,
+    home: LoginOrSignupView(
+      invitationApi: StudentInvitationApi(
+        homeserver: Uri.parse('https://matrix.example.org'),
+        httpClient: MockClient(answer ?? (_) async => hint),
+      ),
+    ),
+  );
+
+  // The carousel autoplays on a timer, so the landing is torn down before
+  // each landing test ends.
+  Future<void> pumpLanding(WidgetTester tester, Widget page) async {
+    await tester.pumpWidget(page);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+  }
+
+  // #10105: the landing shows the course card, above Get started, only for an
+  // emailed invitation, in place of the "Join with your code" pop-up.
+  testWidgets('a student invitation shows the course card on the landing, '
+      'above Get started', (tester) async {
+    await pumpLanding(tester, landing());
+    expect(find.text('Join Spanish 101'), findsOneWidget);
+    expect(find.text('Use $invited so your class finds you.'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.byType(InvitationNotice)).dy,
+      lessThan(tester.getTopLeft(find.text('Get started')).dy),
+    );
+    expect(find.byType(Dialog), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('an invitation the server no longer knows leaves the landing '
+      'without a card', (tester) async {
+    await pumpLanding(
+      tester,
+      landing(answer: (_) async => http.Response('{}', 404)),
+    );
+    expect(find.byType(InvitationNotice), findsNothing);
+    expect(find.byType(ClassCodeNotice), findsNothing);
+    expect(find.text('Get started'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   Future<void> pumpEmailForm(WidgetTester tester) async {
     await tester.pumpWidget(signupPage(withEmail: true));
     await tester.pumpAndSettle();
@@ -106,6 +152,36 @@ void main() {
   testWidgets('the email form opens with the invited address', (tester) async {
     await pumpEmailForm(tester);
     expect(find.text(invited), findsOneWidget);
+  });
+
+  // #10105: a line under the field says why the invited address is there,
+  // and becomes a warning, never an error, once another address is typed.
+  testWidgets('the email field explains the invited address and warns, '
+      'without blocking, about another one', (tester) async {
+    await pumpEmailForm(tester);
+    expect(
+      find.text('This is the address your course invitation was sent to.'),
+      findsOneWidget,
+    );
+
+    await tester.enterText(find.byType(TextFormField).at(1), 'ana@gmail.com');
+    await tester.pump();
+    expect(
+      find.text('This is the address your course invitation was sent to.'),
+      findsNothing,
+    );
+    expect(
+      find.text(
+        "Not using $invited? You'll still join the course, but your teacher "
+        'will need to approve this address.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.byIcon(Icons.warning_amber_rounded), findsOneWidget);
+
+    await tester.enterText(find.byType(TextFormField).at(1), invited);
+    await tester.pump();
+    expect(find.byIcon(Icons.warning_amber_rounded), findsNothing);
   });
 
   testWidgets('a late answer leaves a typed address alone', (tester) async {
@@ -131,9 +207,10 @@ void main() {
       await submit(tester, email: 'ana@gmail.com');
 
       expect(find.text('Not using $invited?'), findsOneWidget);
+      // Once in the question, once in the warning under the field.
       expect(
         find.textContaining('your teacher will need to approve this address'),
-        findsOneWidget,
+        findsNWidgets(2),
       );
       await tester.tapAt(const Offset(5, 5));
       await tester.pumpAndSettle();
@@ -321,6 +398,20 @@ void main() {
       expect(find.textContaining('approve'), findsNothing);
     });
 
+    testWidgets('sees the course and the address on the landing', (
+      tester,
+    ) async {
+      await pumpLanding(tester, landing());
+      expect(find.text('Join Spanish 101'), findsOneWidget);
+      expect(
+        find.text(
+          'Your course is waiting. Create your account with $invited.',
+        ),
+        findsOneWidget,
+      );
+      await tester.pumpWidget(const SizedBox());
+    });
+
     testWidgets('sees the card on the login page too', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
@@ -362,6 +453,11 @@ void main() {
 
       expect(find.text('Not using $invited?'), findsOneWidget);
       expect(find.text("You'll still join the course."), findsOneWidget);
+      // The warning under the field says the same, as one line.
+      expect(
+        find.text("Not using $invited? You'll still join the course."),
+        findsOneWidget,
+      );
       expect(signupStarted, isFalse);
 
       await tester.tap(find.text('Continue anyway'));
