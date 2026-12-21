@@ -16,7 +16,7 @@ If the CMS cannot be reached on a first launch, the app uses a short list built 
 ## Which languages each choice shows
 
 - **The learner's own language (L1):** every language except same-script regional variants. English (US) and Spanish (Mexico) are left out, but a different writing system, such as Traditional Chinese, Jawi Malay or Shahmukhi Punjabi, stays.
-- **A language to learn (L2):** every language whose tier is not `na`.
+- **A language to learn (L2):** every language whose tier is not `na`. A regional version, such as Spanish 🇲🇽, is also the learner's accent: audio in that language uses a voice from that country when it is as good as any other ([known-good voice](word-text-to-speech.instructions.md#known-good-voice)).
 - **A course's language, when filtering courses:** the L2 languages without their regional variants, so "Portuguese" appears but not "Portuguese (Brazil)".
 
 ## How a language is shown

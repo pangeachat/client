@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-21 12:17:34.435490",
+    "@@last_modified": "2026-12-21 14:04:11.167322",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Dongosolo lanu lolipira silinayambe, choncho simudzalipitsidwa. Kuyesa kwanu kwaulere kukupitirira mpaka {date}.",
     "callMicrophoneAskMessage": "Pangea Chat ikufuna maikolofoni yanu pama foni. Dinani kuti mulole.",
     "modeTipVoiceMessage": "Yesani kutumiza mawu: mawu olankhulidwa amapeza XP yowonjezera.",
-    "modeTipWordEmoji": "Dinani mawu ndikuwapatsa emoji kuti mupeze XP yowonjezera."
+    "modeTipWordEmoji": "Dinani mawu ndikuwapatsa emoji kuti mupeze XP yowonjezera.",
+    "voiceAuto": "Zokha",
+    "voiceAutoDescription": "Mawu abwino kwambiri omwe tingakupezere",
+    "deviceVoicesHeader": "Pa chipangizochi",
+    "deviceVoicesNote": "Kwa mawu ndi kuwerenga mokweza. Batani la Kumvetsera limasunga mawu a Pangea.",
+    "serverVoicesHeader": "Mawu a Pangea",
+    "voiceSample": "Moni! Umu ndi momwe ndimamvekera.",
+    "playVoiceSample": "Sewerani chitsanzo",
+    "noDeviceVoices": "Chipangizochi chilibe mawu a {language}."
 }

@@ -2522,7 +2522,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-21 12:17:34.665521",
+    "@@last_modified": "2026-12-21 14:04:11.982166",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10949,5 +10949,13 @@
     "cancelDescriptionPlanNotStarted": "O seu plano pago ainda não começou, por isso não será cobrado. A sua avaliação gratuita continua até {date}.",
     "callMicrophoneAskMessage": "O Pangea Chat precisa do seu microfone para chamadas. Toque para permitir.",
     "modeTipVoiceMessage": "Experimenta enviar uma mensagem de voz: as palavras faladas dão XP extra.",
-    "modeTipWordEmoji": "Toca numa palavra e atribui-lhe um emoji para ganhares XP extra."
+    "modeTipWordEmoji": "Toca numa palavra e atribui-lhe um emoji para ganhares XP extra.",
+    "voiceAuto": "Automático",
+    "voiceAutoDescription": "A melhor voz que conseguimos encontrar para si",
+    "deviceVoicesHeader": "Neste dispositivo",
+    "deviceVoicesNote": "Para palavras e leitura em voz alta. O botão Ouvir mantém uma voz Pangea.",
+    "serverVoicesHeader": "Vozes Pangea",
+    "voiceSample": "Olá! É assim que eu soa.",
+    "playVoiceSample": "Reproduzir uma amostra",
+    "noDeviceVoices": "Este dispositivo não tem vozes {language}."
 }

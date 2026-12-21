@@ -3512,7 +3512,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-21 12:17:30.550568",
+    "@@last_modified": "2026-12-21 14:04:03.416486",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10049,5 +10049,13 @@
     "cancelDescriptionPlanNotStarted": "Níl do phlean íoctha tosaithe fós, mar sin ní ghearrfar táille ort. Leanfaidh do thriail saor in aisce go dtí an {date}.",
     "callMicrophoneAskMessage": "Teastaíonn do mhicreafón ó Pangea Chat le haghaidh glaonna. Tapáil chun é a cheadú.",
     "modeTipVoiceMessage": "Bain triail as teachtaireacht ghutha a sheoladh: tuilleann focail labhartha XP breise.",
-    "modeTipWordEmoji": "Beartaigh ar fhocal agus tabhair meangadh gáire dó chun XP breise a thuilleamh."
+    "modeTipWordEmoji": "Beartaigh ar fhocal agus tabhair meangadh gáire dó chun XP breise a thuilleamh.",
+    "voiceAuto": "Uathoibríoch",
+    "voiceAutoDescription": "An guth is fearr is féidir linn a aimsiú duit",
+    "deviceVoicesHeader": "Ar an ngléas seo",
+    "deviceVoicesNote": "Le haghaidh focal agus léamh os ard. Coimeádann an cnaipe Éist guth Pangea.",
+    "serverVoicesHeader": "Guthanna Pangea",
+    "voiceSample": "Dia duit! Seo mar a fhuaimeann mé.",
+    "playVoiceSample": "Seinn sampla",
+    "noDeviceVoices": "Níl aon ghuthanna {language} ag an ngléas seo."
 }

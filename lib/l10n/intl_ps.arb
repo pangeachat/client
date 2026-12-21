@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-21 12:17:34.614589",
+    "@@last_modified": "2026-12-21 14:04:11.511041",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "ستاسو تادیه شوی پلان تر اوسه نه دی پیل شوی، نو تاسو به چارج نه شئ. ستاسو وړیا آزموینه تر {date} پورې دوام لري.",
     "callMicrophoneAskMessage": "پنګیا چټ ستاسو مایکروفون د زنګونو لپاره غواړي. د اجازې ورکولو لپاره ټایپ کړئ.",
     "modeTipVoiceMessage": "د غږیز پیغام لیږلو هڅه وکړئ: ویل شوي ټکي اضافي XP ترلاسه کوي.",
-    "modeTipWordEmoji": "په یوه کلمه ټایپ کړئ او د اضافي XP ترلاسه کولو لپاره ورته ایموجي ورکړئ."
+    "modeTipWordEmoji": "په یوه کلمه ټایپ کړئ او د اضافي XP ترلاسه کولو لپاره ورته ایموجي ورکړئ.",
+    "voiceAuto": "اتومات",
+    "voiceAutoDescription": "غوره غږ چې موږ ستاسو لپاره موندلی شو",
+    "deviceVoicesHeader": "په دې وسیله",
+    "deviceVoicesNote": "د کلمو او لوستلو لپاره. د اوریدلو تڼۍ د پانګیا غږ ساتي.",
+    "serverVoicesHeader": "د پانګیا غږونه",
+    "voiceSample": "سلام! زه داسې غږ کوم.",
+    "playVoiceSample": "یوه نمونه پلی کړئ",
+    "noDeviceVoices": "دا وسیله د {language} غږونه نلري."
 }

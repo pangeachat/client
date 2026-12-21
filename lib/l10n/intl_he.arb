@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:17:30.884031",
+    "@@last_modified": "2026-12-21 14:04:03.981204",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10946,5 +10946,13 @@
     "cancelDescriptionPlanNotStarted": "התוכנית בתשלום שלך עדיין לא התחילה, כך שלא תחויב. תקופת הניסיון החינמית שלך נמשכת עד {date}.",
     "callMicrophoneAskMessage": "Pangea Chat זקוק למיקרופון שלך לשיחות. הקש כדי לאפשר זאת.",
     "modeTipVoiceMessage": "נסה לשלוח הודעה קולית: מילים מדוברות מזכות ב-XP נוסף.",
-    "modeTipWordEmoji": "הקש על מילה ותן לה אימוג'י כדי לזכות ב-XP נוסף."
+    "modeTipWordEmoji": "הקש על מילה ותן לה אימוג'י כדי לזכות ב-XP נוסף.",
+    "voiceAuto": "אוטומטי",
+    "voiceAutoDescription": "הקול הטוב ביותר שנוכל למצוא עבורך",
+    "deviceVoicesHeader": "במכשיר זה",
+    "deviceVoicesNote": "למילים ולקריאה בקול רם. כפתור ההאזנה ישמור על קול של Pangea.",
+    "serverVoicesHeader": "קולות Pangea",
+    "voiceSample": "שלום! כך אני נשמע.",
+    "playVoiceSample": "השמע דוגמה",
+    "noDeviceVoices": "למכשיר זה אין קולות {language}."
 }

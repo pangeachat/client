@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-21 12:17:28.840469",
+    "@@last_modified": "2026-12-21 14:04:01.144367",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "የእርስዎ የሚከፈልበት ዕቅድ ገና አልተጀመረም፣ ስለዚህ ክፍያ አይጠየቁም። የእርስዎ ነጻ የሙከራ ጊዜ እስከ {date} ይቀጥላል።",
     "callMicrophoneAskMessage": "ፓንጋያ ቻት ለጥሪዎች ማይክሮፎንዎን ይፈልጋል። ለመፍቀድ ይንኩ።",
     "modeTipVoiceMessage": "የድምጽ መልዕክት ለመላክ ይሞክሩ፡ የተነገሩ ቃላት ተጨማሪ XP ያስገኛሉ።",
-    "modeTipWordEmoji": "ተጨማሪ XP ለማግኘት አንድ ቃል ይንኩና ኢሞጂ ይስጡት።"
+    "modeTipWordEmoji": "ተጨማሪ XP ለማግኘት አንድ ቃል ይንኩና ኢሞጂ ይስጡት።",
+    "voiceAuto": "አውቶማቲክ",
+    "voiceAutoDescription": "እኛ ልናገኝልዎ የምንችለው ምርጥ ድምፅ",
+    "deviceVoicesHeader": "በዚህ መሳሪያ ላይ",
+    "deviceVoicesNote": "ለቃላት እና ጮክ ብሎ ለማንበብ። የማዳመጥ ቁልፍ የፓንጋያ ድምጽን ይይዛል።",
+    "serverVoicesHeader": "የፓንጋያ ድምፆች",
+    "voiceSample": "ሰላም! ድምፄ እንደዚህ ነው።",
+    "playVoiceSample": "ናሙና ያጫውቱ",
+    "noDeviceVoices": "ይህ መሳሪያ የ{language} ድምፆች የሉትም።"
 }

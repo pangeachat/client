@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-21 12:17:32.221149",
+    "@@last_modified": "2026-12-21 14:04:06.211294",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Paket mbayar sampeyan durung diwiwiti, dadi sampeyan ora bakal dikenani biaya. Uji coba gratis sampeyan terus nganti {date}.",
     "callMicrophoneAskMessage": "Pangea Chat mbutuhake mikrofonmu kanggo nelpon. Tutul kanggo ngidini.",
     "modeTipVoiceMessage": "Coba kirim pesen swara: tembung sing diucapake entuk XP ekstra.",
-    "modeTipWordEmoji": "Tutul tembung lan wenehi emoji kanggo entuk XP ekstra."
+    "modeTipWordEmoji": "Tutul tembung lan wenehi emoji kanggo entuk XP ekstra.",
+    "voiceAuto": "Otomatis",
+    "voiceAutoDescription": "Swara paling apik sing bisa ditemokake kanggo sampeyan",
+    "deviceVoicesHeader": "Ing piranti iki",
+    "deviceVoicesNote": "Kanggo tembung lan maca banter. Tombol Rungokake tetep nganggo swara Pangea.",
+    "serverVoicesHeader": "Swara Pangea",
+    "voiceSample": "Halo! Ngene swaraku.",
+    "playVoiceSample": "Putar conto",
+    "noDeviceVoices": "Piranti iki ora duwe swara {language}."
 }

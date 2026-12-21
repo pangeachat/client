@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-21 12:17:30.740517",
+    "@@last_modified": "2026-12-21 14:04:03.642181",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "તમારો પેઇડ પ્લાન હજી શરૂ થયો નથી, તેથી તમારી પાસેથી શુલ્ક લેવામાં આવશે નહીં. તમારી મફત અજમાયશ {date} સુધી ચાલુ રહેશે.",
     "callMicrophoneAskMessage": "કૉલ્સ માટે Pangea Chat ને તમારા માઇક્રોફોનની જરૂર છે. તેને મંજૂરી આપવા માટે ટેપ કરો.",
     "modeTipVoiceMessage": "વૉઇસ મેસેજ મોકલવાનો પ્રયાસ કરો: બોલાયેલા શબ્દોથી વધારાના XP મળે છે.",
-    "modeTipWordEmoji": "વધારાના XP મેળવવા માટે કોઈ શબ્દ પર ટૅપ કરો અને તેને ઇમોજી આપો."
+    "modeTipWordEmoji": "વધારાના XP મેળવવા માટે કોઈ શબ્દ પર ટૅપ કરો અને તેને ઇમોજી આપો.",
+    "voiceAuto": "ઑટો",
+    "voiceAutoDescription": "અમે તમારા માટે શ્રેષ્ઠ વૉઇસ શોધી શકીએ છીએ",
+    "deviceVoicesHeader": "આ ઉપકરણ પર",
+    "deviceVoicesNote": "શબ્દો અને મોટેથી વાંચવા માટે. લિસન બટન પાંગેઆ વૉઇસ રાખે છે.",
+    "serverVoicesHeader": "પાંગેઆ વૉઇસ",
+    "voiceSample": "નમસ્તે! હું આ રીતે સંભળાવું છું.",
+    "playVoiceSample": "એક નમૂનો વગાડો",
+    "noDeviceVoices": "આ ઉપકરણમાં {language} વૉઇસ નથી."
 }

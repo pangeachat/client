@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-21 12:17:36.405252",
+    "@@last_modified": "2026-12-21 14:04:15.000461",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "آپ کا ادا شدہ پلان ابھی شروع نہیں ہوا ہے، لہذا آپ سے چارج نہیں کیا جائے گا۔ آپ کا مفت ٹرائل {date} تک جاری رہے گا۔",
     "callMicrophoneAskMessage": "کالز کے لیے Pangea Chat کو آپ کے مائیکروفون کی ضرورت ہے۔ اجازت دینے کے لیے ٹیپ کریں۔",
     "modeTipVoiceMessage": "صوتی پیغام بھیجنے کی کوشش کریں: بولے گئے الفاظ سے اضافی XP حاصل کریں۔",
-    "modeTipWordEmoji": "کسی لفظ پر ٹیپ کریں اور اضافی XP حاصل کرنے کے لیے اسے ایموجی دیں۔"
+    "modeTipWordEmoji": "کسی لفظ پر ٹیپ کریں اور اضافی XP حاصل کرنے کے لیے اسے ایموجی دیں۔",
+    "voiceAuto": "خودکار",
+    "voiceAutoDescription": "بہترین آواز جو ہم آپ کے لیے تلاش کر سکتے ہیں",
+    "deviceVoicesHeader": "اس ڈیوائس پر",
+    "deviceVoicesNote": "الفاظ اور بلند آواز سے پڑھنے کے لیے۔ سنیں بٹن Pangea کی آواز کو برقرار رکھتا ہے۔",
+    "serverVoicesHeader": "Pangea کی آوازیں",
+    "voiceSample": "ہیلو! میری آواز ایسی ہے۔",
+    "playVoiceSample": "ایک نمونہ چلائیں",
+    "noDeviceVoices": "اس ڈیوائس میں {language} کی کوئی آواز نہیں ہے۔"
 }

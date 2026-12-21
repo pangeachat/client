@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-21 12:17:33.777233",
+    "@@last_modified": "2026-12-21 14:04:11.498426",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "నంగ్గి ప్లాన్ అదు హౌద్రి, మదునా నంగ్ పైసా కట్ తోక్లోయి. నంగ్గి ఫ్రీ ట్రయల్ అదు {date} ఫావోబా చత్తోని.",
     "callMicrophoneAskMessage": "Pangea Chat-na call-sing-gi damak nanggi microphone nang-ngi. Allow touba ngamnanaba tap tou.",
     "modeTipVoiceMessage": "খোনজেল থাদোকপা hotnarak-u: ৱা ঙাংবনা হেন্না XP fang-i.",
-    "modeTipWordEmoji": "ৱাহৈ amada tap tou-u aduga emoji amata pibiyu, aduna nangna henna XP fang-i."
+    "modeTipWordEmoji": "ৱাহৈ amada tap tou-u aduga emoji amata pibiyu, aduna nangna henna XP fang-i.",
+    "voiceAuto": "ꯑꯣꯇꯣ",
+    "voiceAutoDescription": "ꯅꯍꯥꯛꯀꯤꯗꯃꯛ ꯐꯕꯥ ꯈꯣꯡꯎꯞ ꯑꯗꯨ ꯐꯪꯍꯅꯕꯥ",
+    "deviceVoicesHeader": "ꯁꯤꯡꯉꯤ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯥ",
+    "deviceVoicesNote": "ꯋꯥꯍꯟꯊꯣꯛ ꯑꯃꯁꯨꯡ ꯈꯣꯡꯎꯞ ꯄꯥꯕꯥꯒꯤꯗꯃꯛ꯫ ꯇꯥꯕꯥ ꯕꯇꯟ ꯑꯗꯨꯅꯥ ꯄꯦꯟꯒꯤꯌꯥ ꯈꯣꯡꯎꯞ ꯑꯃꯥ ꯊꯝꯃꯤ꯫",
+    "serverVoicesHeader": "ꯄꯦꯟꯒꯤꯌꯥ ꯈꯣꯡꯎꯞꯁꯤꯡ",
+    "voiceSample": "ꯈꯨꯔꯨꯝꯖꯔꯤ! ꯑꯁꯤꯅꯥ ꯑꯩꯒꯤ ꯈꯣꯡꯎꯞ ꯑꯗꯨ ꯑꯣꯏ꯫",
+    "playVoiceSample": "ꯁꯦꯝꯄꯜ ꯑꯃꯥ ꯆꯥꯡꯌꯦꯡꯕꯥ",
+    "noDeviceVoices": "ꯁꯤꯡꯉꯤ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯥ {language} ꯈꯣꯡꯎꯞ ꯑꯃꯠꯇꯥ ꯂꯩꯇꯦ꯫"
 }

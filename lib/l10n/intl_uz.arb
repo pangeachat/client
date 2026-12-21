@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-21 12:17:36.532986",
+    "@@last_modified": "2026-12-21 14:04:15.746821",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10042,5 +10042,13 @@
     "cancelDescriptionPlanNotStarted": "Pullik rejangiz hali boshlanmagan, shuning uchun sizdan toʻlov olinmaydi. Bepul sinov muddatingiz {date}gacha davom etadi.",
     "callMicrophoneAskMessage": "Pangea Chat qo'ng'iroqlar uchun mikrofoningizga muhtoj. Ruxsat berish uchun bosing.",
     "modeTipVoiceMessage": "Ovozli xabar yuborib ko‘ring: aytilgan so‘zlar qo‘shimcha XP beradi.",
-    "modeTipWordEmoji": "Qo‘shimcha XP olish uchun so‘zga teging va unga emoji bering."
+    "modeTipWordEmoji": "Qo‘shimcha XP olish uchun so‘zga teging va unga emoji bering.",
+    "voiceAuto": "Avto",
+    "voiceAutoDescription": "Siz uchun topa oladigan eng yaxshi ovoz",
+    "deviceVoicesHeader": "Ushbu qurilmada",
+    "deviceVoicesNote": "So'zlar va ovozli o'qish uchun. Tinglash tugmasi Pangea ovozini saqlaydi.",
+    "serverVoicesHeader": "Pangea ovozlari",
+    "voiceSample": "Salom! Mening ovozim shunday eshitiladi.",
+    "playVoiceSample": "Namuna tinglash",
+    "noDeviceVoices": "Ushbu qurilmada {language} ovozlari yo'q."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-21 12:17:35.956692",
+    "@@last_modified": "2026-12-21 14:04:14.926384",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Нақшаи пулакии шумо ҳанӯз оғоз нашудааст, аз ин рӯ аз шумо маблағ ситонида намешавад. Озмоиши ройгони шумо то {date} идома меёбад.",
     "callMicrophoneAskMessage": "Барои зангҳо Pangea Chat ба микрофони шумо ниёз дорад. Барои иҷозат додан ламс кунед.",
     "modeTipVoiceMessage": "Кӯшиш кунед, ки паёми овозӣ фиристед: калимаҳои гуфташуда XP-и иловагӣ медиҳанд.",
-    "modeTipWordEmoji": "Ба калима ламс кунед ва ба он эмодзи диҳед, то XP-и иловагӣ ба даст оред."
+    "modeTipWordEmoji": "Ба калима ламс кунед ва ба он эмодзи диҳед, то XP-и иловагӣ ба даст оред.",
+    "voiceAuto": "Худкор",
+    "voiceAutoDescription": "Беҳтарин овоз, ки мо барои шумо пайдо карда метавонем",
+    "deviceVoicesHeader": "Дар ин дастгоҳ",
+    "deviceVoicesNote": "Барои калимаҳо ва хондани баланд. Тугмаи «Гӯш кардан» овози Pangea-ро нигоҳ медорад.",
+    "serverVoicesHeader": "Овозҳои Pangea",
+    "voiceSample": "Салом! Овози ман чунин аст.",
+    "playVoiceSample": "Намунаро навозед",
+    "noDeviceVoices": "Ин дастгоҳ овозҳои {language} надорад."
 }

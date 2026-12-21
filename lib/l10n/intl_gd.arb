@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-21 12:17:30.625872",
+    "@@last_modified": "2026-12-21 14:04:03.905016",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Chan eil am plana pàighte agad air tòiseachadh fhathast, mar sin cha tèid cosgais a chur ort. Leanaidh an deuchainn an-asgaidh agad gu {date}.",
     "callMicrophoneAskMessage": "Tha feum aig Pangea Chat air a’ mhicreofon agad airson gairmean. Tap air gus a cheadachadh.",
     "modeTipVoiceMessage": "Feuch teachdaireachd-gutha a chur: cosnaidh faclan labhairt XP a bharrachd.",
-    "modeTipWordEmoji": "Tap air facal agus thoir emoji dha gus XP a bharrachd a chosnadh."
+    "modeTipWordEmoji": "Tap air facal agus thoir emoji dha gus XP a bharrachd a chosnadh.",
+    "voiceAuto": "Fèin-ghluasadach",
+    "voiceAutoDescription": "An guth as fheàrr a lorgas sinn dhut",
+    "deviceVoicesHeader": "Air an inneal seo",
+    "deviceVoicesNote": "Airson faclan is leughadh-àrd. Cumaidh am putan Èist guth Pangea.",
+    "serverVoicesHeader": "Guthan Pangea",
+    "voiceSample": "Halò! Seo mar a tha mi a' fuaimeachadh.",
+    "playVoiceSample": "Cluich sampall",
+    "noDeviceVoices": "Chan eil guthan {language} aig an inneal seo."
 }

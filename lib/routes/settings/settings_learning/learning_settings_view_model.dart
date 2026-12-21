@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'package:collection/collection.dart';
 import 'package:country_picker/country_picker.dart';
 
 import 'package:fluffychat/features/instructions/instruction_settings.dart';
@@ -11,6 +12,7 @@ import 'package:fluffychat/features/languages/locale_provider.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/tts_controller.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_voice_picks.dart';
 import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
 import 'package:fluffychat/routes/settings/settings_learning/gender_enum.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
@@ -62,15 +64,21 @@ class LearningSettingsViewModel extends ChangeNotifier {
     final synced = MatrixState.pangeaController.userController.profile;
     if (synced == _updatedProfile) return;
 
-    final targetLanguageChanged =
+    // The voice gate is per language and passes for a picked server voice,
+    // which playback reads from the synced profile, so either change re-runs
+    // it.
+    final rerunVoiceGate =
         synced.userSettings.targetLanguage !=
-        _updatedProfile.userSettings.targetLanguage;
+            _updatedProfile.userSettings.targetLanguage ||
+        !const MapEquality<String, String>().equals(
+          synced.toolSettings.serverVoices,
+          _updatedProfile.toolSettings.serverVoices,
+        );
 
     _updatedProfile = synced;
     notifyListeners();
 
-    // The voice gate is per-language, so a new target language re-runs it.
-    if (targetLanguageChanged) refreshKnownGoodVoice();
+    if (rerunVoiceGate) refreshKnownGoodVoice();
   }
 
   bool get hasResetTooltips => _hasResetTooltips;
@@ -80,20 +88,75 @@ class LearningSettingsViewModel extends ChangeNotifier {
   /// explanatory subtitle (#8664).
   bool get hasKnownGoodVoice => _hasKnownGoodVoice;
 
-  /// Re-runs the known-good-voice gate for the selected target language and
-  /// notifies if the answer changed, so the message-audio toggles show the
-  /// device's current state after the learner downloads a voice.
+  /// Re-runs the known-good-voice gate for the selected target language,
+  /// with this page's voice picks, and notifies, so the message-audio toggles
+  /// show the device's current state after the learner downloads a voice or
+  /// picks one.
   Future<bool> refreshKnownGoodVoice() async {
     final langCode = selectedTargetLanguage?.langCode;
+    // This page's server picks, which the synced profile may not hold yet.
     final hasVoice =
-        langCode != null && await TtsController.hasKnownGoodVoiceFor(langCode);
+        langCode != null &&
+        await TtsController.hasKnownGoodVoiceFor(
+          langCode,
+          serverVoices: _updatedProfile.toolSettings.serverVoices,
+        );
     // The engine query outlives a page the learner backs out of.
     if (_disposed) return hasVoice;
-    if (hasVoice != _hasKnownGoodVoice) {
-      _hasKnownGoodVoice = hasVoice;
-      notifyListeners();
-    }
+    _hasKnownGoodVoice = hasVoice;
+    // Always: the query also refreshed the device's voices, which decide
+    // whether a picked device voice still shows.
+    notifyListeners();
     return hasVoice;
+  }
+
+  /// The server voice the learner picked for the selected target language,
+  /// or null.
+  String? get pickedServerVoice {
+    final langCode = selectedTargetLanguage?.langCode;
+    return langCode == null
+        ? null
+        : _updatedProfile.toolSettings.serverVoices[langCode];
+  }
+
+  /// The device voice the learner picked on this device for the selected
+  /// target language, or null, as it is when the device no longer has that
+  /// voice and playback is Auto.
+  String? get pickedDeviceVoice {
+    final langCode = selectedTargetLanguage?.langCode;
+    final name = langCode == null ? null : TtsVoicePicks.deviceVoices[langCode];
+    return name != null && TtsController.hasDeviceVoice(name) ? name : null;
+  }
+
+  /// Saves the learner's voice for the selected target language (#10025): a
+  /// device voice on this device, a server voice in the profile, or neither
+  /// for Auto. A device pick leaves the profile's server pick for the
+  /// learner's other devices; a server pick or Auto clears this device's pick.
+  Future<void> pickVoice({String? deviceVoice, String? serverVoice}) async {
+    final langCode = selectedTargetLanguage?.langCode;
+    if (langCode == null) return;
+    await TtsVoicePicks.setDeviceVoice(langCode, deviceVoice);
+    if (deviceVoice == null) {
+      final serverVoices = Map<String, String>.from(
+        _updatedProfile.toolSettings.serverVoices,
+      );
+      if (serverVoice == null) {
+        serverVoices.remove(langCode);
+      } else {
+        serverVoices[langCode] = serverVoice;
+      }
+      _updateProfile(
+        _updatedProfile.copyWith(
+          toolSettings: _updatedProfile.toolSettings.copyWith(
+            serverVoices: serverVoices,
+          ),
+        ),
+      );
+    }
+    if (_disposed) return;
+    notifyListeners();
+    // A picked voice passes the read-aloud gate, and Auto may not.
+    await refreshKnownGoodVoice();
   }
 
   bool get haveSettingsChanged {

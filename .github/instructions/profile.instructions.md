@@ -26,6 +26,7 @@ One record per account, the `profile` account-data event, kept with the learner'
   - Hear it first (`hearItFirst`): play the sentence before the learner records in read-aloud practice.
   - Read new messages aloud (`audioOnNewMessage`), and read a message aloud when it is tapped (`audioOnMessageClick`) ([message-read-aloud.instructions.md](message-read-aloud.instructions.md)).
   - Device autocorrect (`enableAutocorrect`) ([target-language-keyboard.instructions.md](target-language-keyboard.instructions.md#when-autocorrect-turns-on)).
+  - The voice for the target language (`serverVoices`), picked on **Settings → Audio**: a server voice, kept here so it follows the learner, or a device voice, kept on that device, which other devices lack.
   - Developer options (`showDeveloperOptions`), which show extra tools throughout the app.
 - **Tutorials** (`instructions_settings`): which tips the learner has dismissed, and how far they are through each tutorial ([tutorials.instructions.md](tutorials.instructions.md)).
 

@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-21 12:17:29.762262",
+    "@@last_modified": "2026-12-21 14:04:02.626856",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8311,5 +8311,13 @@
     "cancelDescriptionPlanNotStarted": "Tu plan de pago aún no ha comenzado, por lo que no se te cobrará. Tu prueba gratuita continúa hasta el {date}.",
     "callMicrophoneAskMessage": "Pangea Chat necesita tu micrófono para las llamadas. Toca para permitirlo.",
     "modeTipVoiceMessage": "Intenta enviar un mensaje de voz: las palabras habladas ganan XP extra.",
-    "modeTipWordEmoji": "Toca una palabra y ponle un emoji para ganar XP extra."
+    "modeTipWordEmoji": "Toca una palabra y ponle un emoji para ganar XP extra.",
+    "voiceAuto": "Automático",
+    "voiceAutoDescription": "La mejor voz que podemos encontrar para ti",
+    "deviceVoicesHeader": "En este dispositivo",
+    "deviceVoicesNote": "Para palabras y lectura en voz alta. El botón Escuchar mantiene una voz de Pangea.",
+    "serverVoicesHeader": "Voces de Pangea",
+    "voiceSample": "¡Hola! Así es como sueno.",
+    "playVoiceSample": "Reproducir muestra",
+    "noDeviceVoices": "Este dispositivo no tiene voces en {language}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-21 12:17:33.713329",
+    "@@last_modified": "2026-12-21 14:04:09.522950",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Таны төлбөртэй төлөвлөгөө хараахан эхлээгүй тул танд төлбөр ногдуулахгүй. Таны үнэгүй туршилт {date} хүртэл үргэлжилнэ.",
     "callMicrophoneAskMessage": "Pangea Chat дуудлага хийхэд таны микрофон хэрэгтэй. Зөвшөөрөхийн тулд товшино уу.",
     "modeTipVoiceMessage": "Дуут мессеж илгээж үзээрэй: ярьсан үгс нэмэлт XP авчирна.",
-    "modeTipWordEmoji": "Үгэн дээр дарж, эможи өгөөд нэмэлт XP аваарай."
+    "modeTipWordEmoji": "Үгэн дээр дарж, эможи өгөөд нэмэлт XP аваарай.",
+    "voiceAuto": "Автомат",
+    "voiceAutoDescription": "Таны хувьд хамгийн сайн дуу хоолойг бид олно",
+    "deviceVoicesHeader": "Энэ төхөөрөмж дээр",
+    "deviceVoicesNote": "Үгс болон чангаар уншихад зориулагдсан. Сонсох товчлуур нь Pangea-гийн дуу хоолойг хадгална.",
+    "serverVoicesHeader": "Pangea-гийн дуу хоолой",
+    "voiceSample": "Сайн байна уу! Би ийм дуутай.",
+    "playVoiceSample": "Жишээ сонсох",
+    "noDeviceVoices": "Энэ төхөөрөмжид {language} дуу хоолой байхгүй байна."
 }

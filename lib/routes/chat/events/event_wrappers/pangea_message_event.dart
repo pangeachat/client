@@ -37,6 +37,9 @@ import 'package:fluffychat/routes/chat/events/streaming_stt/stt_provenance.dart'
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_repo.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_request_model.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_response_model.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_controller.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_routing.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_voice_picks.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_repo.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_request_model.dart';
 import 'package:fluffychat/routes/chat/events/translation/full_text_translation_response_model.dart';
@@ -576,7 +579,7 @@ class PangeaMessageEvent {
         a.langCode.split('-').first == b.langCode.split('-').first;
   }
 
-  Event? _getTextToSpeechLocal(String langCode, String text) {
+  Event? _getTextToSpeechLocal(String langCode, String text, String? voice) {
     for (final audio in ttsEvents) {
       final dataMap = audio.content.tryGetMap(MessageConstants.transcription);
       if (dataMap == null || !dataMap.containsKey(ModelKey.tokens)) continue;
@@ -586,7 +589,9 @@ class PangeaMessageEvent {
           dataMap as dynamic,
         );
 
-        if (audioData.langCode == langCode && audioData.text == text) {
+        if (audioData.langCode == langCode &&
+            audioData.text == text &&
+            audioData.voice == voice) {
           return audio;
         }
       } catch (e, s) {
@@ -783,20 +788,42 @@ class PangeaMessageEvent {
   }
 
   Future<PangeaAudioFile> requestTextToSpeech(String langCode) async {
-    if (_getTextToSpeechLocal(langCode, messageDisplayText) == null) {
+    // Saved audio is kept per accent: a learner whose target language is a
+    // regional version (es-MX) finds and saves audio in that accent instead
+    // of reusing another member's (#10025). The text still comes from
+    // [langCode]'s representation.
+    final audioLangCode = TtsRouting.playbackLangCode(
+      langCode,
+      targetLanguage: _l2Code,
+    );
+    // A server voice the learner picked gets audio of its own too; a device
+    // voice the learner picked does not play here, where the audio comes
+    // from the server so each word can be highlighted (#10025).
+    final voice = TtsVoicePicks.current(
+      audioLangCode,
+      hasDeviceVoice: TtsController.hasDeviceVoice,
+    ).serverVoice;
+    if (_getTextToSpeechLocal(audioLangCode, messageDisplayText, voice) ==
+        null) {
       await _loadOlderRelatedEvents();
     }
     return _audioRequests.run(
-      '$eventId $langCode',
-      (saving) => _requestTextToSpeech(langCode, saving),
+      '$eventId $audioLangCode $voice',
+      (saving) => _requestTextToSpeech(langCode, audioLangCode, voice, saving),
     );
   }
 
   Future<PangeaAudioFile> _requestTextToSpeech(
     String langCode,
+    String audioLangCode,
+    String? voice,
     void Function(Future<void>) saving,
   ) async {
-    final local = _getTextToSpeechLocal(langCode, messageDisplayText);
+    final local = _getTextToSpeechLocal(
+      audioLangCode,
+      messageDisplayText,
+      voice,
+    );
     if (local != null) {
       final file = await local.getPangeaAudioFile();
       if (file != null) return file;
@@ -811,9 +838,10 @@ class PangeaMessageEvent {
     final request = TextToSpeechRequestModel(
       text: text,
       tokens: tokensResp?.result?.map((t) => t.text).toList() ?? [],
-      langCode: langCode,
+      langCode: audioLangCode,
       userL1: _l1Code ?? LanguageKeys.unknownLanguage,
       userL2: _l2Code ?? LanguageKeys.unknownLanguage,
+      voice: voice,
     );
 
     final result = await TextToSpeechRepo.instance.get(request);
@@ -831,7 +859,7 @@ class PangeaMessageEvent {
     final response = result.result!;
     final audioBytes = base64.decode(response.audioContent);
     final fileName =
-        "audio_for_${_event.eventId}_$langCode.${response.fileExtension}";
+        "audio_for_${_event.eventId}_$audioLangCode${voice == null ? '' : '_$voice'}.${response.fileExtension}";
 
     final file = PangeaAudioFile(
       bytes: audioBytes,
@@ -858,7 +886,7 @@ class PangeaMessageEvent {
             'waveform': response.waveform,
           },
           MessageConstants.transcription: response
-              .toPangeaAudioEventData(text, langCode)
+              .toPangeaAudioEventData(text, audioLangCode, voice: voice)
               .toJson(),
           "m.relates_to": {
             "rel_type": PangeaEventTypes.textToSpeech,

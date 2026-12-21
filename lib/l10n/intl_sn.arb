@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-21 12:17:35.350156",
+    "@@last_modified": "2026-12-21 14:04:17.108623",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Chirongwa chako chabhadharwa hachisati chatanga, saka hauzobhadhariswa. Yako yemahara yekuyedza inoenderera kusvika {date}.",
     "callMicrophoneAskMessage": "Pangea Chat inoda maikorofoni yako yekufona. Dhonza kuti ubvumire.",
     "modeTipVoiceMessage": "Edza kutumira meseji yezwi: mazwi akataurwa anowana mamwe maXP.",
-    "modeTipWordEmoji": "Tinya izwi woripa emoji kuti uwane mamwe maXP."
+    "modeTipWordEmoji": "Tinya izwi woripa emoji kuti uwane mamwe maXP.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Izwi rakanakisisa ratinogona kukuvawana",
+    "deviceVoicesHeader": "Pachigadzirwa ichi",
+    "deviceVoicesNote": "Kune mazwi nekuverenga zvinonzwika. Bhatani reKuteerera rinochengeta izwi rePangea.",
+    "serverVoicesHeader": "Mazwi ePangea",
+    "voiceSample": "Mhoro! Ndizvo zvandinonzwika.",
+    "playVoiceSample": "Ridza muenzaniso",
+    "noDeviceVoices": "Chigadzirwa ichi hachina mazwi e{language}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-21 12:17:33.101556",
+    "@@last_modified": "2026-12-21 14:04:04.963707",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Koj qhov phiaj xwm them nyiaj tseem tsis tau pib, yog li koj yuav tsis raug nqi. Koj qhov kev sim dawb tseem txuas ntxiv mus txog rau {date}.",
     "callMicrophoneAskMessage": "Pangea Chat xav tau koj lub microphone rau kev hu. Coj mus rhiab kom tso cai.",
     "modeTipVoiceMessage": "Sim mus xa ib tsab lus hais: cov lus hais tau XP ntxiv.",
-    "modeTipWordEmoji": "Coj tus lus thiab muab ib lub emoji rau nws kom tau XP ntxiv."
+    "modeTipWordEmoji": "Coj tus lus thiab muab ib lub emoji rau nws kom tau XP ntxiv.",
+    "voiceAuto": "Pib",
+    "voiceAutoDescription": "Lub suab zoo tshaj plaws peb tuaj yeem nrhiav tau rau koj",
+    "deviceVoicesHeader": "Ntawm lub cuab yeej no",
+    "deviceVoicesNote": "Rau cov lus thiab nyeem nrov. Lub pob Mloog khaws lub suab Pangea.",
+    "serverVoicesHeader": "Pangea lub suab",
+    "voiceSample": "Nyob zoo! Nov yog kuv lub suab.",
+    "playVoiceSample": "Ua si ib qho qauv",
+    "noDeviceVoices": "Lub cuab yeej no tsis muaj {language} lub suab."
 }

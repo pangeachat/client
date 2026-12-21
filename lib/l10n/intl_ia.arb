@@ -1325,7 +1325,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-21 12:17:31.710368",
+    "@@last_modified": "2026-12-21 14:04:05.241373",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10968,5 +10968,13 @@
     "cancelDescriptionPlanNotStarted": "Vostre plano pagate non ha ancora comenciate, dunque vos non essera cargate. Vostre prova gratuite continua usque a le {date}.",
     "callMicrophoneAskMessage": "Pangea Chat necessita de tu microphono pro appellar. Tappa pro permitter lo.",
     "modeTipVoiceMessage": "Prova a inviar un message vocal: parolas parlate gania XP extra.",
-    "modeTipWordEmoji": "Tocca un parola e da le un emoji pro ganiar XP extra."
+    "modeTipWordEmoji": "Tocca un parola e da le un emoji pro ganiar XP extra.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Le melior voce que nos pote trovar pro vos",
+    "deviceVoicesHeader": "In iste apparato",
+    "deviceVoicesNote": "Pro parolas e lectura a alte voce. Le button Audir retine un voce Pangea.",
+    "serverVoicesHeader": "Voces Pangea",
+    "voiceSample": "Salute! Isto es como io sona.",
+    "playVoiceSample": "Reproducer un sample",
+    "noDeviceVoices": "Iste apparato non ha voces {language}."
 }

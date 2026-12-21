@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-21 12:17:28.896552",
+    "@@last_modified": "2026-12-21 14:04:00.065014",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije počeo, tako da vam neće biti naplaćeno. Vaša besplatna proba se nastavlja do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat treba vaš mikrofon za pozive. Dodirnite za dozvolu.",
     "modeTipVoiceMessage": "Pokušajte poslati glasovnu poruku: izgovorene riječi donose dodatni XP.",
-    "modeTipWordEmoji": "Dodirnite riječ i dajte joj emoji da zaradite dodatni XP."
+    "modeTipWordEmoji": "Dodirnite riječ i dajte joj emoji da zaradite dodatni XP.",
+    "voiceAuto": "Automatski",
+    "voiceAutoDescription": "Najbolji glas koji možemo pronaći za vas",
+    "deviceVoicesHeader": "Na ovom uređaju",
+    "deviceVoicesNote": "Za riječi i čitanje naglas. Dugme Slušaj zadržava Pangea glas.",
+    "serverVoicesHeader": "Pangea glasovi",
+    "voiceSample": "Zdravo! Ovako zvučim.",
+    "playVoiceSample": "Reproduciraj uzorak",
+    "noDeviceVoices": "Ovaj uređaj nema {language} glasove."
 }

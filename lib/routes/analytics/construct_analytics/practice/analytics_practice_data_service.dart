@@ -11,6 +11,9 @@ import 'package:fluffychat/pangea/lemmas/lemma_info_repo.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_repo.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/text_to_speech_request_model.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_controller.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_routing.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_voice_picks.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_audio_card.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
@@ -178,12 +181,22 @@ class AnalyticsPracticeDataService {
     ReadAloudPracticeExerciseModel exercise,
   ) async {
     final userController = MatrixState.pangeaController.userController;
+    // Split per accent and picked voice like the rest of playback (#10025),
+    // so the cached reference audio does not outlive a change of either.
+    final langCode = TtsRouting.playbackLangCode(
+      exercise.langCode,
+      targetLanguage: userController.userL2Code,
+    );
     final request = TextToSpeechRequestModel(
       text: exercise.referenceText,
       tokens: [for (final token in exercise.exampleTokens) token.text],
-      langCode: exercise.langCode,
+      langCode: langCode,
       userL1: userController.userL1?.langCode ?? LanguageKeys.unknownLanguage,
       userL2: userController.userL2?.langCode ?? LanguageKeys.unknownLanguage,
+      voice: TtsVoicePicks.current(
+        langCode,
+        hasDeviceVoice: TtsController.hasDeviceVoice,
+      ).serverVoice,
     );
     try {
       final result = await TextToSpeechRepo.instance.get(request);

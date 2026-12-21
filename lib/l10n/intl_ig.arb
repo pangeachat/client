@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-21 12:17:31.773178",
+    "@@last_modified": "2026-12-21 14:04:06.040141",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Atụmatụ ịkwụ ụgwọ gị amalitabeghị, yabụ na agaghị ana gị ụgwọ. Nnwale n'efu gị ga-aga n'ihu ruo {date}.",
     "callMicrophoneAskMessage": "Pangea Chat chọrọ igwe okwu gị maka oku. Pịa ka ị kwe ya.",
     "modeTipVoiceMessage": "Gbalịa izipu ozi olu: okwu a na-ekwu na-enweta XP ọzọ.",
-    "modeTipWordEmoji": "Pịa okwu ma nye ya emoji iji nweta XP ọzọ."
+    "modeTipWordEmoji": "Pịa okwu ma nye ya emoji iji nweta XP ọzọ.",
+    "voiceAuto": "N'onwe ya",
+    "voiceAutoDescription": "Olu kacha mma anyị nwere ike ịchọtara gị",
+    "deviceVoicesHeader": "Na ngwaọrụ a",
+    "deviceVoicesNote": "Maka okwu na ịgụ-ụzụ. Bọtịnụ Gee ntị na-ejide olu Pangea.",
+    "serverVoicesHeader": "Olu Pangea",
+    "voiceSample": "Ndewo! Nke a bụ otu m si ada ụda.",
+    "playVoiceSample": "Kpọọ ihe nlele",
+    "noDeviceVoices": "Ngwaọrụ a enweghị olu {language}."
 }

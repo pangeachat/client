@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-21 12:17:35.633752",
+    "@@last_modified": "2026-12-21 14:04:13.708349",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Rencana mayar anjeun can dimimitian, jadi anjeun moal ditagih. Uji coba gratis anjeun teras dugi ka {date}.",
     "callMicrophoneAskMessage": "Pangea Chat peryogi mikropon anjeun kanggo nelepon. Ketok pikeun ngidinan.",
     "modeTipVoiceMessage": "Coba kirim pesen sora: kecap nu diucapkeun meunang XP tambahan.",
-    "modeTipWordEmoji": "Ketok kecap teras pasihan emoji kanggo kéngingkeun XP tambahan."
+    "modeTipWordEmoji": "Ketok kecap teras pasihan emoji kanggo kéngingkeun XP tambahan.",
+    "voiceAuto": "Otomatis",
+    "voiceAutoDescription": "Sora panghadéna anu tiasa kami panggihan pikeun anjeun",
+    "deviceVoicesHeader": "Dina alat ieu",
+    "deviceVoicesNote": "Pikeun kecap jeung baca-nyaring. Tombol Dengekeun ngajaga sora Pangea.",
+    "serverVoicesHeader": "Sora Pangea",
+    "voiceSample": "Halo! Kieu sora abdi.",
+    "playVoiceSample": "Putar conto",
+    "noDeviceVoices": "Alat ieu teu gaduh sora {language}."
 }

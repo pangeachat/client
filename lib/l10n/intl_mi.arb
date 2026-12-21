@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-21 12:17:33.259086",
+    "@@last_modified": "2026-12-21 14:04:08.656053",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Kāore anō tō mahere utu kia tīmata, nō reira e kore koe e utua. Ka haere tonu tō wā whakamātautau kore utu āpōpō {date}.",
     "callMicrophoneAskMessage": "Me whai hopuoro a Pangea Chat mō ngā waea. Pāwhiritia kia whakaaetia.",
     "modeTipVoiceMessage": "Whakamātauria te tuku karere reo: ka whiwhi XP anō ngā kupu kōrero.",
-    "modeTipWordEmoji": "Pāwhiritia he kupu ka hoatu he emoji ki a ia kia whiwhi XP anō."
+    "modeTipWordEmoji": "Pāwhiritia he kupu ka hoatu he emoji ki a ia kia whiwhi XP anō.",
+    "voiceAuto": "Aunoa",
+    "voiceAutoDescription": "Ko te reo pai rawa ka kitea e mātou māu",
+    "deviceVoicesHeader": "I tēnei pūrere",
+    "deviceVoicesNote": "Mō ngā kupu me te pānui-nui. Ka pupuri te pātene Whakarongo i tētahi reo Pangea.",
+    "serverVoicesHeader": "Ngā reo Pangea",
+    "voiceSample": "Kia ora! Koinei taku tangi.",
+    "playVoiceSample": "Whakatangihia tētahi tauira",
+    "noDeviceVoices": "Kāore he reo {language} i tēnei pūrere."
 }

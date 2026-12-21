@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:17:31.355780",
+    "@@last_modified": "2026-12-21 14:04:04.959272",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10111,5 +10111,13 @@
     "cancelDescriptionPlanNotStarted": "Paket berbayar Anda belum dimulai, jadi Anda tidak akan dikenakan biaya. Uji coba gratis Anda berlanjut hingga {date}.",
     "callMicrophoneAskMessage": "Pangea Chat memerlukan mikrofon Anda untuk panggilan. Ketuk untuk mengizinkan.",
     "modeTipVoiceMessage": "Coba kirim pesan suara: kata-kata yang diucapkan akan mendapatkan XP ekstra.",
-    "modeTipWordEmoji": "Ketuk sebuah kata dan berikan emoji untuk mendapatkan XP ekstra."
+    "modeTipWordEmoji": "Ketuk sebuah kata dan berikan emoji untuk mendapatkan XP ekstra.",
+    "voiceAuto": "Otomatis",
+    "voiceAutoDescription": "Suara terbaik yang dapat kami temukan untuk Anda",
+    "deviceVoicesHeader": "Di perangkat ini",
+    "deviceVoicesNote": "Untuk kata dan baca-nyaring. Tombol Dengar tetap menggunakan suara Pangea.",
+    "serverVoicesHeader": "Suara Pangea",
+    "voiceSample": "Halo! Begini suara saya.",
+    "playVoiceSample": "Putar contoh",
+    "noDeviceVoices": "Perangkat ini tidak memiliki suara {language}."
 }

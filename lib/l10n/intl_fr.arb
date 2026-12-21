@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-21 12:17:30.170257",
+    "@@last_modified": "2026-12-21 14:04:02.957830",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10390,5 +10390,13 @@
     "cancelDescriptionPlanNotStarted": "Votre forfait payant n'a pas encore commencé, vous ne serez donc pas facturé. Votre essai gratuit se poursuit jusqu'au {date}.",
     "callMicrophoneAskMessage": "Pangea Chat a besoin de votre microphone pour les appels. Appuyez pour l'autoriser.",
     "modeTipVoiceMessage": "Essayez d'envoyer un message vocal : les mots prononcés rapportent des XP supplémentaires.",
-    "modeTipWordEmoji": "Appuyez sur un mot et ajoutez-lui un emoji pour gagner des XP supplémentaires."
+    "modeTipWordEmoji": "Appuyez sur un mot et ajoutez-lui un emoji pour gagner des XP supplémentaires.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "La meilleure voix que nous puissions trouver pour vous",
+    "deviceVoicesHeader": "Sur cet appareil",
+    "deviceVoicesNote": "Pour les mots et la lecture à voix haute. Le bouton Écouter conserve une voix Pangea.",
+    "serverVoicesHeader": "Voix Pangea",
+    "voiceSample": "Bonjour ! Voici ma voix.",
+    "playVoiceSample": "Écouter un échantillon",
+    "noDeviceVoices": "Cet appareil n'a pas de voix {language}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-21 12:17:36.460725",
+    "@@last_modified": "2026-12-21 14:04:15.742894",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "ھەقلىق پىلانىڭىز تېخى باشلانمىغاچقا، سىزدىن ھەق ئېلىنمايدۇ. ھەقسىز سىناق مۇددىتىڭىز {date} گىچە داۋاملىشىدۇ.",
     "callMicrophoneAskMessage": "Pangea پاراڭلىشىش دېتالى چاقىرىش ئۈچۈن مىكروفونىڭىزغا ئېھتىياجلىق. رۇخسەت قىلىش ئۈچۈن چېكىڭ.",
     "modeTipVoiceMessage": "ئاۋازلىق ئۇچۇر ئەۋەتىپ بېقىڭ: سۆزلەنگەن سۆزلەر قوشۇمچە XP غا ئېرىشىدۇ.",
-    "modeTipWordEmoji": "بىر سۆزنى چېكىپ، ئۇنىڭغا ئىموجى بېرىڭ، قوشۇمچە XP غا ئېرىشىسىز."
+    "modeTipWordEmoji": "بىر سۆزنى چېكىپ، ئۇنىڭغا ئىموجى بېرىڭ، قوشۇمچە XP غا ئېرىشىسىز.",
+    "voiceAuto": "ئاپتوماتىك",
+    "voiceAutoDescription": "بىز سىز ئۈچۈن تاپالايدىغان ئەڭ ياخشى ئاۋاز",
+    "deviceVoicesHeader": "بۇ ئۈسكۈنىدە",
+    "deviceVoicesNote": "سۆزلۈك ۋە ئوقۇش ئۈچۈن. ئاڭلاش كۇنۇپكىسى Pangea ئاۋازىنى ساقلايدۇ.",
+    "serverVoicesHeader": "Pangea ئاۋازلىرى",
+    "voiceSample": "ياخشىمۇسىز! مېنىڭ ئاۋازىم مۇشۇنداق.",
+    "playVoiceSample": "ئاۋاز ئەۋرىشكىسىنى قويۇش",
+    "noDeviceVoices": "بۇ ئۈسكۈنىدە {language} ئاۋازى يوق."
 }

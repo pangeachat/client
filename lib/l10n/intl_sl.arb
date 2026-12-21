@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-21 12:17:35.300724",
+    "@@last_modified": "2026-12-21 14:04:12.543607",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10977,5 +10977,13 @@
     "cancelDescriptionPlanNotStarted": "Vaš plačljivi paket se še ni začel, zato vam ne bomo zaračunali. Vaša brezplačna preizkusna doba se nadaljuje do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat potrebuje vaš mikrofon za klice. Tapnite za dovoljenje.",
     "modeTipVoiceMessage": "Poskusite poslati glasovno sporočilo: izgovorjene besede prinesejo dodatne XP.",
-    "modeTipWordEmoji": "Tapnite besedo in ji dodajte emoji, da si prislužite dodatne XP."
+    "modeTipWordEmoji": "Tapnite besedo in ji dodajte emoji, da si prislužite dodatne XP.",
+    "voiceAuto": "Samodejno",
+    "voiceAutoDescription": "Najboljši glas, ki ga lahko najdemo za vas",
+    "deviceVoicesHeader": "V tej napravi",
+    "deviceVoicesNote": "Za besede in branje na glas. Gumb Poslušaj ohrani glas Pangea.",
+    "serverVoicesHeader": "Glasovi Pangea",
+    "voiceSample": "Živjo! Tako zvenim.",
+    "playVoiceSample": "Predvajaj vzorec",
+    "noDeviceVoices": "Ta naprava nima glasov {language}."
 }

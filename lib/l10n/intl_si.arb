@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-21 12:17:35.119020",
+    "@@last_modified": "2026-12-21 14:04:12.863264",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "ඔබගේ ගෙවූ සැලැස්ම තවම ආරම්භ වී නැත, එබැවින් ඔබට අය නොකෙරේ. ඔබගේ නොමිලේ අත්හදා බැලීම {date} දක්වා පවතී.",
     "callMicrophoneAskMessage": "ඇමතුම් සඳහා Pangea Chat හට ඔබේ මයික්‍රෆෝනය අවශ්‍ය වේ. එයට ඉඩ දීමට තට්ටු කරන්න.",
     "modeTipVoiceMessage": "හඬ පණිවිඩයක් යැවීමට උත්සාහ කරන්න: කතා කරන වචනවලින් අමතර XP උපයන්න.",
-    "modeTipWordEmoji": "වචනයක් තට්ටු කර අමතර XP උපයා ගැනීමට එයට ඉමොජියක් දෙන්න."
+    "modeTipWordEmoji": "වචනයක් තට්ටු කර අමතර XP උපයා ගැනීමට එයට ඉමොජියක් දෙන්න.",
+    "voiceAuto": "ස්වයංක්‍රීය",
+    "voiceAutoDescription": "අපට ඔබට සොයාගත හැකි හොඳම හඬ",
+    "deviceVoicesHeader": "මෙම උපාංගයේ",
+    "deviceVoicesNote": "වචන සහ ශබ්ද නඟා කියවීම සඳහා. සවන් දෙන්න බොත්තම Pangea හඬක් තබා ගනී.",
+    "serverVoicesHeader": "Pangea හඬවල්",
+    "voiceSample": "ආයුබෝවන්! මගේ හඬ මෙහෙමයි.",
+    "playVoiceSample": "නියැදියක් වාදනය කරන්න",
+    "noDeviceVoices": "මෙම උපාංගයේ {language} හඬවල් නොමැත."
 }

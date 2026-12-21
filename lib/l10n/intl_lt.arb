@@ -2926,7 +2926,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-21 12:17:32.999572",
+    "@@last_modified": "2026-12-21 14:04:08.382226",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10813,5 +10813,13 @@
     "cancelDescriptionPlanNotStarted": "Jūsų mokamas planas dar neprasidėjo, todėl mokestis nebus nuskaičiuotas. Jūsų nemokamas bandomasis laikotarpis tęsis iki {date}.",
     "callMicrophoneAskMessage": "„Pangea Chat“ reikalingas jūsų mikrofonas skambučiams. Bakstelėkite, kad leistumėte.",
     "modeTipVoiceMessage": "Pabandykite siųsti balso pranešimą: ištarti žodžiai uždirba papildomų XP.",
-    "modeTipWordEmoji": "Bakstelėkite žodį ir suteikite jam jaustuką, kad uždirbtumėte papildomų XP."
+    "modeTipWordEmoji": "Bakstelėkite žodį ir suteikite jam jaustuką, kad uždirbtumėte papildomų XP.",
+    "voiceAuto": "Automatinis",
+    "voiceAutoDescription": "Geriausias balsas, kurį galime jums rasti",
+    "deviceVoicesHeader": "Šiame įrenginyje",
+    "deviceVoicesNote": "Žodžiams ir skaitymui balsu. Mygtukas „Klausytis“ išlaiko „Pangea“ balsą.",
+    "serverVoicesHeader": "Pangea balsai",
+    "voiceSample": "Sveiki! Štai kaip aš skambau.",
+    "playVoiceSample": "Groti pavyzdį",
+    "noDeviceVoices": "Šis įrenginys neturi {language} balsų."
 }

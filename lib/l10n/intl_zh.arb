@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-21 12:17:37.199429",
+    "@@last_modified": "2026-12-21 14:04:15.784356",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10038,5 +10038,13 @@
     "cancelDescriptionPlanNotStarted": "您的付费计划尚未开始，因此不会向您收费。您的免费试用将持续到 {date}。",
     "callMicrophoneAskMessage": "Pangea Chat 需要使用您的麦克风进行通话。点击以允许。",
     "modeTipVoiceMessage": "尝试发送语音消息：说出单词可获得额外经验值。",
-    "modeTipWordEmoji": "点击一个单词并为其添加表情符号，可获得额外经验值。"
+    "modeTipWordEmoji": "点击一个单词并为其添加表情符号，可获得额外经验值。",
+    "voiceAuto": "自动",
+    "voiceAutoDescription": "我们能为您找到的最佳语音",
+    "deviceVoicesHeader": "在此设备上",
+    "deviceVoicesNote": "用于单词和朗读。收听按钮保留 Pangea 语音。",
+    "serverVoicesHeader": "Pangea 语音",
+    "voiceSample": "你好！我的声音是这样的。",
+    "playVoiceSample": "播放示例",
+    "noDeviceVoices": "此设备没有 {language} 语音。"
 }

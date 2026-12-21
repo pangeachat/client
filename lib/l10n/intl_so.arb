@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-21 12:17:35.324053",
+    "@@last_modified": "2026-12-21 14:04:13.930008",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2668,5 +2668,13 @@
     "cancelDescriptionPlanNotStarted": "Qorshahaaga lacagta ah weli ma bilaaban, markaa lacag lagama qaadi doono. Tijaabadaada bilaashka ah waxay sii soconaysaa ilaa {date}.",
     "callMicrophoneAskMessage": "Pangea Chat waxa ay u baahan tahay makarafoonkaaga wicitaanada. Taabo si aad u ogolaato.",
     "modeTipVoiceMessage": "Isku day inaad dirto fariin cod ah: ereyada la hadlay waxay kasbadaan XP dheeraad ah.",
-    "modeTipWordEmoji": "Taabo erey oo sii emoji si aad u kasbato XP dheeraad ah."
+    "modeTipWordEmoji": "Taabo erey oo sii emoji si aad u kasbato XP dheeraad ah.",
+    "voiceAuto": "Otomaatig",
+    "voiceAutoDescription": "Codka ugu fiican ee aan kuu heli karno",
+    "deviceVoicesHeader": "Qalabkan",
+    "deviceVoicesNote": "Erayada iyo akhriska. Badhanka Dhageyso wuxuu hayaa codka Pangea.",
+    "serverVoicesHeader": "Codadka Pangea",
+    "voiceSample": "Haye! Sidan ayaan u dhawaaqaa.",
+    "playVoiceSample": "Dhageyso tusaale",
+    "noDeviceVoices": "Qalabkani ma laha codad {language} ah."
 }
