@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-21 12:12:43.092674",
+    "@@last_modified": "2026-12-21 12:13:05.302197",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10801,5 +10801,6 @@
     "activityCallChatRequestSent": "チャットリクエストを送信しました",
     "activityCallAcceptChatRequest": "チャットリクエストを承認",
     "courseCanDoListUnavailable": "このコースの{canDo}リストは現在利用できません。しばらくしてからもう一度お試しください。",
-    "courseCanDoListUnreadable": "このコースの{canDo}リストは読み取れません。"
+    "courseCanDoListUnreadable": "このコースの{canDo}リストは読み取れません。",
+    "cancelDescriptionPlanNotStarted": "有料プランはまだ開始されていないため、料金は請求されません。無料トライアルは{date}まで継続されます。"
 }

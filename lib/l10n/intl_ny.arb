@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-21 12:12:47.477188",
+    "@@last_modified": "2026-12-21 12:13:08.249272",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Pempho locheza latumizidwa",
     "activityCallAcceptChatRequest": "Landira pempho la macheza",
     "courseCanDoListUnavailable": "Mndandanda wa {canDo} wa maphunzirowa sunapezeke pakali pano. Yesaninso pakapita nthawi.",
-    "courseCanDoListUnreadable": "Mndandanda wa {canDo} wa maphunzirowa sungathe kuwerengedwa."
+    "courseCanDoListUnreadable": "Mndandanda wa {canDo} wa maphunzirowa sungathe kuwerengedwa.",
+    "cancelDescriptionPlanNotStarted": "Dongosolo lanu lolipira silinayambe, choncho simudzalipitsidwa. Kuyesa kwanu kwaulere kukupitirira mpaka {date}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-21 12:12:47.893009",
+    "@@last_modified": "2026-12-21 12:13:08.274184",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "ਚੈਟ ਬੇਨਤੀ ਭੇਜੀ ਗਈ",
     "activityCallAcceptChatRequest": "ਚੈਟ ਬੇਨਤੀ ਸਵੀਕਾਰ ਕਰੋ",
     "courseCanDoListUnavailable": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਇਸ ਸਮੇਂ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਕੁਝ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-    "courseCanDoListUnreadable": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।"
+    "courseCanDoListUnreadable": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।",
+    "cancelDescriptionPlanNotStarted": "ਤੁਹਾਡੀ ਅਦਾਇਗੀ ਯੋਜਨਾ ਅਜੇ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਈ ਹੈ, ਇਸ ਲਈ ਤੁਹਾਨੂੰ ਚਾਰਜ ਨਹੀਂ ਕੀਤਾ ਜਾਵੇਗਾ। ਤੁਹਾਡੀ ਮੁਫ਼ਤ ਅਜ਼ਮਾਇਸ਼ {date} ਤੱਕ ਜਾਰੀ ਰਹੇਗੀ।"
 }

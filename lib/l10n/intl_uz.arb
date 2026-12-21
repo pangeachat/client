@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-21 12:12:52.933781",
+    "@@last_modified": "2026-12-21 12:13:11.435454",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10042,5 +10042,6 @@
     "activityCallChatRequestSent": "Chat soʻrovi yuborildi",
     "activityCallAcceptChatRequest": "Chat soʻrovini qabul qilish",
     "courseCanDoListUnavailable": "Bu kursning {canDo} roʻyxati hozircha mavjud emas. Bir ozdan keyin qayta urinib koʻring.",
-    "courseCanDoListUnreadable": "Bu kursning {canDo} roʻyxatini oʻqib boʻlmaydi."
+    "courseCanDoListUnreadable": "Bu kursning {canDo} roʻyxatini oʻqib boʻlmaydi.",
+    "cancelDescriptionPlanNotStarted": "Pullik rejangiz hali boshlanmagan, shuning uchun sizdan toʻlov olinmaydi. Bepul sinov muddatingiz {date}gacha davom etadi."
 }

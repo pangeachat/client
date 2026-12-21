@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:12:50.962256",
+    "@@last_modified": "2026-12-21 12:13:09.921862",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10550,5 +10550,6 @@
     "activityCallChatRequestSent": "Chattförfrågan skickad",
     "activityCallAcceptChatRequest": "Acceptera chattförfrågan",
     "courseCanDoListUnavailable": "Listan över vad du kan göra i den här kursen ({canDo}) är inte tillgänglig just nu. Försök igen om en stund.",
-    "courseCanDoListUnreadable": "Listan över vad du kan göra i den här kursen ({canDo}) kan inte läsas."
+    "courseCanDoListUnreadable": "Listan över vad du kan göra i den här kursen ({canDo}) kan inte läsas.",
+    "cancelDescriptionPlanNotStarted": "Din betalplan har inte startat än, så du kommer inte att debiteras. Din kostnadsfria provperiod fortsätter till {date}."
 }

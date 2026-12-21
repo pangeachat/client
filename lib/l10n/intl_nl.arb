@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:12:51.965937",
+    "@@last_modified": "2026-12-21 12:13:07.869972",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10038,5 +10038,6 @@
     "activityCallChatRequestSent": "Chatverzoek verzonden",
     "activityCallAcceptChatRequest": "Chatverzoek accepteren",
     "courseCanDoListUnavailable": "De {canDo}-lijst van deze cursus is momenteel niet beschikbaar. Probeer het over een moment opnieuw.",
-    "courseCanDoListUnreadable": "De {canDo}-lijst van deze cursus kan niet worden gelezen."
+    "courseCanDoListUnreadable": "De {canDo}-lijst van deze cursus kan niet worden gelezen.",
+    "cancelDescriptionPlanNotStarted": "Je betaalde abonnement is nog niet gestart, dus er worden geen kosten in rekening gebracht. Je gratis proefperiode loopt door tot {date}."
 }

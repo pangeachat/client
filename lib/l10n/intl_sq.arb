@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-21 12:12:49.951930",
+    "@@last_modified": "2026-12-21 12:13:11.650270",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Kërkesa për bisedë u dërgua",
     "activityCallAcceptChatRequest": "Prano kërkesën për bisedë",
     "courseCanDoListUnavailable": "Lista {canDo} e këtij kursi nuk është e disponueshme tani. Provoni sërish pas pak.",
-    "courseCanDoListUnreadable": "Lista {canDo} e këtij kursi nuk mund të lexohet."
+    "courseCanDoListUnreadable": "Lista {canDo} e këtij kursi nuk mund të lexohet.",
+    "cancelDescriptionPlanNotStarted": "Plani juaj me pagesë nuk ka filluar ende, kështu që nuk do të tarifoheni. Prova juaj falas vazhdon deri më {date}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-21 12:12:44.241175",
+    "@@last_modified": "2026-12-21 12:13:06.721384",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "داواکاریی چات نێردرا",
     "activityCallAcceptChatRequest": "داواکاریی چات قبووڵ بکە",
     "courseCanDoListUnavailable": "لیستی {canDo}ی ئەم خولە لە ئێستادا بەردەست نییە. دوای ماوەیەک هەوڵ بدەوە.",
-    "courseCanDoListUnreadable": "لیستی {canDo}ی ئەم خولە ناتوانرێت بخوێنرێتەوە."
+    "courseCanDoListUnreadable": "لیستی {canDo}ی ئەم خولە ناتوانرێت بخوێنرێتەوە.",
+    "cancelDescriptionPlanNotStarted": "پلانی پارەدانەکەت هێشتا دەستی پێنەکردووە، بۆیە پارەت لێ وەرناگیرێت. تاقیکردنەوەی خۆڕاییت بەردەوام دەبێت تا {date}."
 }

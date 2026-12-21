@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-21 12:12:50.884244",
+    "@@last_modified": "2026-12-21 12:13:10.148676",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Paménta obrolan geus dikirim",
     "activityCallAcceptChatRequest": "Tampa paménta obrolan",
     "courseCanDoListUnavailable": "Daptar {canDo} kursus ieu teu sayogi ayeuna. Cobi deui sakedap deui.",
-    "courseCanDoListUnreadable": "Daptar {canDo} kursus ieu teu tiasa dibaca."
+    "courseCanDoListUnreadable": "Daptar {canDo} kursus ieu teu tiasa dibaca.",
+    "cancelDescriptionPlanNotStarted": "Rencana mayar anjeun can dimimitian, jadi anjeun moal ditagih. Uji coba gratis anjeun teras dugi ka {date}."
 }

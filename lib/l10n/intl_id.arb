@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:12:42.501960",
+    "@@last_modified": "2026-12-21 12:13:04.769448",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10111,5 +10111,6 @@
     "activityCallChatRequestSent": "Permintaan obrolan terkirim",
     "activityCallAcceptChatRequest": "Terima permintaan obrolan",
     "courseCanDoListUnavailable": "Daftar {canDo} kursus ini tidak tersedia saat ini. Coba lagi sebentar lagi.",
-    "courseCanDoListUnreadable": "Daftar {canDo} kursus ini tidak dapat dibaca."
+    "courseCanDoListUnreadable": "Daftar {canDo} kursus ini tidak dapat dibaca.",
+    "cancelDescriptionPlanNotStarted": "Paket berbayar Anda belum dimulai, jadi Anda tidak akan dikenakan biaya. Uji coba gratis Anda berlanjut hingga {date}."
 }

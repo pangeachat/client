@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-21 12:12:52.921431",
+    "@@last_modified": "2026-12-21 12:13:12.079945",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10038,5 +10038,6 @@
     "activityCallChatRequestSent": "聊天请求已发送",
     "activityCallAcceptChatRequest": "接受聊天请求",
     "courseCanDoListUnavailable": "此课程的{canDo}列表暂时不可用。请稍后重试。",
-    "courseCanDoListUnreadable": "此课程的{canDo}列表无法读取。"
+    "courseCanDoListUnreadable": "此课程的{canDo}列表无法读取。",
+    "cancelDescriptionPlanNotStarted": "您的付费计划尚未开始，因此不会向您收费。您的免费试用将持续到 {date}。"
 }

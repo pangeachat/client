@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-21 12:12:39.159482",
+    "@@last_modified": "2026-12-21 12:13:01.910515",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "የውይይት ጥያቄ ተልኳል",
     "activityCallAcceptChatRequest": "የውይይት ጥያቄ ተቀበል",
     "courseCanDoListUnavailable": "የዚህ ኮርስ {canDo} ዝርዝር በአሁኑ ጊዜ አይገኝም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
-    "courseCanDoListUnreadable": "የዚህ ኮርስ {canDo} ዝርዝር ሊነበብ አይችልም።"
+    "courseCanDoListUnreadable": "የዚህ ኮርስ {canDo} ዝርዝር ሊነበብ አይችልም።",
+    "cancelDescriptionPlanNotStarted": "የእርስዎ የሚከፈልበት ዕቅድ ገና አልተጀመረም፣ ስለዚህ ክፍያ አይጠየቁም። የእርስዎ ነጻ የሙከራ ጊዜ እስከ {date} ይቀጥላል።"
 }

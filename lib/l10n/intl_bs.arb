@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-21 12:12:38.937013",
+    "@@last_modified": "2026-12-21 12:13:01.602120",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Zahtjev za chat poslan",
     "activityCallAcceptChatRequest": "Prihvati zahtjev za chat",
     "courseCanDoListUnavailable": "Lista „{canDo}“ za ovaj kurs trenutno nije dostupna. Pokušajte ponovo za trenutak.",
-    "courseCanDoListUnreadable": "Lista „{canDo}“ za ovaj kurs se ne može pročitati."
+    "courseCanDoListUnreadable": "Lista „{canDo}“ za ovaj kurs se ne može pročitati.",
+    "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije počeo, tako da vam neće biti naplaćeno. Vaša besplatna proba se nastavlja do {date}."
 }

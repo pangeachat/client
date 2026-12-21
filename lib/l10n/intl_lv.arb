@@ -3486,7 +3486,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-12-21 12:12:44.650078",
+    "@@last_modified": "2026-12-21 12:13:06.643591",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -10038,5 +10038,6 @@
     "activityCallChatRequestSent": "Tērzēšanas pieprasījums nosūtīts",
     "activityCallAcceptChatRequest": "Pieņemt tērzēšanas pieprasījumu",
     "courseCanDoListUnavailable": "Šī kursa {canDo} saraksts pašlaik nav pieejams. Mēģiniet vēlreiz pēc brīža.",
-    "courseCanDoListUnreadable": "Šī kursa {canDo} sarakstu nevar nolasīt."
+    "courseCanDoListUnreadable": "Šī kursa {canDo} sarakstu nevar nolasīt.",
+    "cancelDescriptionPlanNotStarted": "Jūsu apmaksātais plāns vēl nav sācies, tāpēc maksa netiks iekasēta. Jūsu bezmaksas izmēģinājuma periods turpināsies līdz {date}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-21 12:12:45.782422",
+    "@@last_modified": "2026-12-21 12:13:07.514305",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Permintaan sembang dihantar",
     "activityCallAcceptChatRequest": "Terima permintaan sembang",
     "courseCanDoListUnavailable": "Senarai {canDo} kursus ini tidak tersedia sekarang. Cuba sebentar lagi.",
-    "courseCanDoListUnreadable": "Senarai {canDo} kursus ini tidak boleh dibaca."
+    "courseCanDoListUnreadable": "Senarai {canDo} kursus ini tidak boleh dibaca.",
+    "cancelDescriptionPlanNotStarted": "Pelan berbayar anda belum bermula, jadi anda tidak akan dicaj. Percubaan percuma anda diteruskan sehingga {date}."
 }

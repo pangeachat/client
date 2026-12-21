@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-21 12:12:40.108047",
+    "@@last_modified": "2026-12-21 12:13:02.904912",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8311,5 +8311,6 @@
     "activityCallChatRequestSent": "Solicitud de chat enviada",
     "activityCallAcceptChatRequest": "Aceptar solicitud de chat",
     "courseCanDoListUnavailable": "La lista de {canDo} de este curso no está disponible en este momento. Inténtalo de nuevo en un instante.",
-    "courseCanDoListUnreadable": "La lista de {canDo} de este curso no se puede leer."
+    "courseCanDoListUnreadable": "La lista de {canDo} de este curso no se puede leer.",
+    "cancelDescriptionPlanNotStarted": "Tu plan de pago aún no ha comenzado, por lo que no se te cobrará. Tu prueba gratuita continúa hasta el {date}."
 }

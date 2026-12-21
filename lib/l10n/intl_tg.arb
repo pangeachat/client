@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-21 12:12:51.814340",
+    "@@last_modified": "2026-12-21 12:13:10.567102",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Дархости чат фиристода шуд",
     "activityCallAcceptChatRequest": "Қабули дархости чат",
     "courseCanDoListUnavailable": "Рӯйхати {canDo}-и ин курс ҳоло дастрас нест. Лутфан, каме пас аз нав кӯшиш кунед.",
-    "courseCanDoListUnreadable": "Рӯйхати {canDo}-и ин курс хонда намешавад."
+    "courseCanDoListUnreadable": "Рӯйхати {canDo}-и ин курс хонда намешавад.",
+    "cancelDescriptionPlanNotStarted": "Нақшаи пулакии шумо ҳанӯз оғоз нашудааст, аз ин рӯ аз шумо маблағ ситонида намешавад. Озмоиши ройгони шумо то {date} идома меёбад."
 }

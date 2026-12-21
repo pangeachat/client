@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-21 12:12:42.500484",
+    "@@last_modified": "2026-12-21 12:13:04.531463",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Demann chat voye",
     "activityCallAcceptChatRequest": "Aksepte demann chat",
     "courseCanDoListUnavailable": "Lis {canDo} kou sa a pa disponib kounye a. Eseye ankò nan yon ti moman.",
-    "courseCanDoListUnreadable": "Lis {canDo} kou sa a pa ka li."
+    "courseCanDoListUnreadable": "Lis {canDo} kou sa a pa ka li.",
+    "cancelDescriptionPlanNotStarted": "Plan peye ou a poko kòmanse, kidonk ou p ap chaje. Esè gratis ou a ap kontinye jiska {date}."
 }

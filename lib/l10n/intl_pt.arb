@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:12:47.913848",
+    "@@last_modified": "2026-12-21 12:13:08.288220",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10976,5 +10976,6 @@
     "activityCallChatRequestSent": "Pedido de chat enviado",
     "activityCallAcceptChatRequest": "Aceitar pedido de chat",
     "courseCanDoListUnavailable": "A lista de {canDo} deste curso não está disponível no momento. Tente novamente em instantes.",
-    "courseCanDoListUnreadable": "A lista de {canDo} deste curso não pode ser lida."
+    "courseCanDoListUnreadable": "A lista de {canDo} deste curso não pode ser lida.",
+    "cancelDescriptionPlanNotStarted": "Seu plano pago ainda não começou, então você não será cobrado. Sua avaliação gratuita continua até {date}."
 }

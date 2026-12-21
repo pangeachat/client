@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-21 12:12:52.053189",
+    "@@last_modified": "2026-12-21 12:13:05.433416",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "ಚಾಟ್ ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ",
     "activityCallAcceptChatRequest": "ಚಾಟ್ ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸಿ",
     "courseCanDoListUnavailable": "ಈ ಕೋರ್ಸ್‌ನ {canDo} ಪಟ್ಟಿ ಈಗ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-    "courseCanDoListUnreadable": "ಈ ಕೋರ್ಸ್‌ನ {canDo} ಪಟ್ಟಿಯನ್ನು ಓದಲು ಸಾಧ್ಯವಿಲ್ಲ."
+    "courseCanDoListUnreadable": "ಈ ಕೋರ್ಸ್‌ನ {canDo} ಪಟ್ಟಿಯನ್ನು ಓದಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+    "cancelDescriptionPlanNotStarted": "ನಿಮ್ಮ ಪಾವತಿಸಿದ ಯೋಜನೆ ಇನ್ನೂ ಪ್ರಾರಂಭವಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ನಿಮಗೆ ಶುಲ್ಕ ವಿಧಿಸಲಾಗುವುದಿಲ್ಲ. ನಿಮ್ಮ ಉಚಿತ ಪ್ರಯೋಗವು {date} ರವರೆಗೆ ಮುಂದುವರಿಯುತ್ತದೆ."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-21 12:12:48.411950",
+    "@@last_modified": "2026-12-21 12:13:07.552130",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "চ্যাট রিকুয়েস্ট থাখ্রে",
     "activityCallAcceptChatRequest": "চ্যাট রিকোয়েস্ট অসেপ্ট তৌরো",
     "courseCanDoListUnavailable": "ꯁꯤꯡꯁꯤꯡ {canDo} ꯂꯤꯁ꯭ꯠ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯐꯪꯗꯦ꯫ ꯈꯔꯥ ꯀꯥꯡꯈꯤ ꯃꯇꯨꯡꯗꯥ ꯍꯟꯅꯥ ꯊꯤꯡꯖꯤꯟꯕꯤꯌꯨ꯫",
-    "courseCanDoListUnreadable": "ꯁꯤꯡꯁꯤꯡ {canDo} ꯂꯤꯁ꯭ꯠ ꯑꯁꯤ ꯄꯥꯕꯥ ꯉꯃꯗꯦ꯫"
+    "courseCanDoListUnreadable": "ꯁꯤꯡꯁꯤꯡ {canDo} ꯂꯤꯁ꯭ꯠ ꯑꯁꯤ ꯄꯥꯕꯥ ꯉꯃꯗꯦ꯫",
+    "cancelDescriptionPlanNotStarted": "నంగ్గి ప్లాన్ అదు హౌద్రి, మదునా నంగ్ పైసా కట్ తోక్లోయి. నంగ్గి ఫ్రీ ట్రయల్ అదు {date} ఫావోబా చత్తోని."
 }

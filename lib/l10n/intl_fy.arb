@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-21 12:12:41.275794",
+    "@@last_modified": "2026-12-21 12:13:03.700835",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Petearfersyk ferstjoerd",
     "activityCallAcceptChatRequest": "Akseptearje petearfersyk",
     "courseCanDoListUnavailable": "De {canDo}-list fan dizze kursus is op it stuit net beskikber. Besykje it oer in momint nochris.",
-    "courseCanDoListUnreadable": "De {canDo}-list fan dizze kursus kin net lêzen wurde."
+    "courseCanDoListUnreadable": "De {canDo}-list fan dizze kursus kin net lêzen wurde.",
+    "cancelDescriptionPlanNotStarted": "Jo betelle abonnemint is noch net begûn, dus jo wurde net yn rekken brocht. Jo fergese proefperioade rint troch oant {date}."
 }

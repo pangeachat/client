@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-21 12:12:42.253364",
+    "@@last_modified": "2026-12-21 12:13:04.649731",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10141,5 +10141,6 @@
     "activityCallChatRequestSent": "Csevegési kérelem elküldve",
     "activityCallAcceptChatRequest": "Csevegési kérelem elfogadása",
     "courseCanDoListUnavailable": "A kurzus {canDo} listája jelenleg nem érhető el. Próbálja meg később.",
-    "courseCanDoListUnreadable": "A kurzus {canDo} listája nem olvasható."
+    "courseCanDoListUnreadable": "A kurzus {canDo} listája nem olvasható.",
+    "cancelDescriptionPlanNotStarted": "A fizetős csomagod még nem indult el, így nem terhelünk meg. Az ingyenes próbaverziód {date}-ig folytatódik."
 }

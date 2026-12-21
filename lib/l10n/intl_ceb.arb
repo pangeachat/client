@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-21 12:12:39.550380",
+    "@@last_modified": "2026-12-21 12:13:02.464538",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Napadala na ang hangyo sa chat",
     "activityCallAcceptChatRequest": "Dawata ang hangyo sa chat",
     "courseCanDoListUnavailable": "Dili magamit ang listahan sa {canDo} aning kurso karon. Sulayi pag-usab sa makadiyot.",
-    "courseCanDoListUnreadable": "Dili mabasa ang listahan sa {canDo} aning kurso."
+    "courseCanDoListUnreadable": "Dili mabasa ang listahan sa {canDo} aning kurso.",
+    "cancelDescriptionPlanNotStarted": "Wala pa nagsugod ang imong bayad nga plano, busa dili ka singlon. Ang imong libre nga pagsulay magpadayon hangtod sa {date}."
 }

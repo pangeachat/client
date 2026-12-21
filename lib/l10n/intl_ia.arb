@@ -1325,7 +1325,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-21 12:12:42.655643",
+    "@@last_modified": "2026-12-21 12:13:04.792109",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10968,5 +10968,6 @@
     "activityCallChatRequestSent": "Request de chat inviate",
     "activityCallAcceptChatRequest": "Acceptar requesta de chat",
     "courseCanDoListUnavailable": "Le lista {canDo} de iste curso non es disponibile nunc. Reprova in un momento.",
-    "courseCanDoListUnreadable": "Le lista {canDo} de iste curso non pote esser legite."
+    "courseCanDoListUnreadable": "Le lista {canDo} de iste curso non pote esser legite.",
+    "cancelDescriptionPlanNotStarted": "Vostre plano pagate non ha ancora comenciate, dunque vos non essera cargate. Vostre prova gratuite continua usque a le {date}."
 }

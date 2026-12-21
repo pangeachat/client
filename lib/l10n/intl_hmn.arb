@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-21 12:12:42.120199",
+    "@@last_modified": "2026-12-21 12:13:04.724111",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Xa lus thov sib tham lawm",
     "activityCallAcceptChatRequest": "Txais kev thov sib tham",
     "courseCanDoListUnavailable": "Daim ntawv teev {canDo} rau zaj kawm no tsis muaj tam sim no. Sim dua tom qab.",
-    "courseCanDoListUnreadable": "Daim ntawv teev {canDo} rau zaj kawm no nyeem tsis tau."
+    "courseCanDoListUnreadable": "Daim ntawv teev {canDo} rau zaj kawm no nyeem tsis tau.",
+    "cancelDescriptionPlanNotStarted": "Koj qhov phiaj xwm them nyiaj tseem tsis tau pib, yog li koj yuav tsis raug nqi. Koj qhov kev sim dawb tseem txuas ntxiv mus txog rau {date}."
 }

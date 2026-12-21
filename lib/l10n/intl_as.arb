@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-21 12:12:38.920898",
+    "@@last_modified": "2026-12-21 12:13:01.926962",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "চাট অনুৰোধ পঠিওৱা হ'ল",
     "activityCallAcceptChatRequest": "চাট অনুৰোধ গ্ৰহণ কৰক",
     "courseCanDoListUnavailable": "এই পাঠ্যক্ৰমৰ {canDo} তালিকা এতিয়া উপলব্ধ নহয়। অলপ পিছত আকৌ চেষ্টা কৰক।",
-    "courseCanDoListUnreadable": "এই পাঠ্যক্ৰমৰ {canDo} তালিকা পঢ়িব নোৱাৰি।"
+    "courseCanDoListUnreadable": "এই পাঠ্যক্ৰমৰ {canDo} তালিকা পঢ়িব নোৱাৰি।",
+    "cancelDescriptionPlanNotStarted": "আপোনাৰ সशुल्क পৰিকল্পনা এতিয়ালৈকে আৰম্ভ হোৱা নাই, সেয়েহে আপোনাক কোনো মাচুল লোৱা নহ’ব। আপোনাৰ বিনামূলীয়া পৰীক্ষণ {date} লৈকে চলি থাকিব।"
 }

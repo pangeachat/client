@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-21 12:12:50.082071",
+    "@@last_modified": "2026-12-21 12:13:09.525724",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Codsi sheekeysi waa la diray",
     "activityCallAcceptChatRequest": "Aqbal codsiga sheekaysiga",
     "courseCanDoListUnavailable": "Liiska {canDo} ee koorsadan hadda lama heli karo. Mar kale isku day daqiiqad gudaheed.",
-    "courseCanDoListUnreadable": "Liiska {canDo} ee koorsadan lama akhrin karo."
+    "courseCanDoListUnreadable": "Liiska {canDo} ee koorsadan lama akhrin karo.",
+    "cancelDescriptionPlanNotStarted": "Qorshahaaga lacagta ah weli ma bilaaban, markaa lacag lagama qaadi doono. Tijaabadaada bilaashka ah waxay sii soconaysaa ilaa {date}."
 }

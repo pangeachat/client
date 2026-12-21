@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-21 12:12:42.732122",
+    "@@last_modified": "2026-12-21 12:13:05.255025",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Ezipụla arịrịọ nkata",
     "activityCallAcceptChatRequest": "Nara arịrịọ nkata",
     "courseCanDoListUnavailable": "Ndepụta {canDo} nke nkuzi a adịghị ugbu a. Gbalịa ọzọ n'oge na-adịghị anya.",
-    "courseCanDoListUnreadable": "Enweghị ike ịgụ ndepụta {canDo} nke nkuzi a."
+    "courseCanDoListUnreadable": "Enweghị ike ịgụ ndepụta {canDo} nke nkuzi a.",
+    "cancelDescriptionPlanNotStarted": "Atụmatụ ịkwụ ụgwọ gị amalitabeghị, yabụ na agaghị ana gị ụgwọ. Nnwale n'efu gị ga-aga n'ihu ruo {date}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-21 12:12:41.454548",
+    "@@last_modified": "2026-12-21 12:13:03.982388",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "ચેટ વિનંતી મોકલી",
     "activityCallAcceptChatRequest": "ચેટ વિનંતી સ્વીકારો",
     "courseCanDoListUnavailable": "આ કોર્સની {canDo} સૂચિ અત્યારે ઉપલબ્ધ નથી. થોડીવારમાં ફરી પ્રયાસ કરો.",
-    "courseCanDoListUnreadable": "આ કોર્સની {canDo} સૂચિ વાંચી શકાતી નથી."
+    "courseCanDoListUnreadable": "આ કોર્સની {canDo} સૂચિ વાંચી શકાતી નથી.",
+    "cancelDescriptionPlanNotStarted": "તમારો પેઇડ પ્લાન હજી શરૂ થયો નથી, તેથી તમારી પાસેથી શુલ્ક લેવામાં આવશે નહીં. તમારી મફત અજમાયશ {date} સુધી ચાલુ રહેશે."
 }

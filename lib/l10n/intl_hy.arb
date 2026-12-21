@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-21 12:12:42.782342",
+    "@@last_modified": "2026-12-21 12:13:04.764229",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Զրույցի հարցումն ուղարկված է",
     "activityCallAcceptChatRequest": "Ընդունել զրույցի հարցումը",
     "courseCanDoListUnavailable": "Այս դասընթացի {canDo} ցուցակը հասանելի չէ հիմա։ Մի փոքր ուշ նորից փորձեք։",
-    "courseCanDoListUnreadable": "Այս դասընթացի {canDo} ցուցակը հնարավոր չէ կարդալ։"
+    "courseCanDoListUnreadable": "Այս դասընթացի {canDo} ցուցակը հնարավոր չէ կարդալ։",
+    "cancelDescriptionPlanNotStarted": "Ձեր վճարովի պլանը դեռ չի սկսվել, ուստի ձեզանից գումար չի գանձվի։ Ձեր անվճար փորձաշրջանը կշարունակվի մինչև {date}։"
 }

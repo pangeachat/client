@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-21 12:12:39.606972",
+    "@@last_modified": "2026-12-21 12:13:02.549541",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10025,5 +10025,6 @@
     "activityCallChatRequestSent": "Chat-Anfrage gesendet",
     "activityCallAcceptChatRequest": "Chat-Anfrage annehmen",
     "courseCanDoListUnavailable": "Die {canDo}-Liste dieses Kurses ist zurzeit nicht verfügbar. Versuchen Sie es in einem Moment noch einmal.",
-    "courseCanDoListUnreadable": "Die {canDo}-Liste dieses Kurses kann nicht gelesen werden."
+    "courseCanDoListUnreadable": "Die {canDo}-Liste dieses Kurses kann nicht gelesen werden.",
+    "cancelDescriptionPlanNotStarted": "Ihr kostenpflichtiger Plan hat noch nicht begonnen, daher wird Ihnen nichts berechnet. Ihre kostenlose Testphase läuft noch bis zum {date}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-21 12:12:50.991945",
+    "@@last_modified": "2026-12-21 12:13:08.310712",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10123,5 +10123,6 @@
     "activityCallChatRequestSent": "Wysłano prośbę o czat",
     "activityCallAcceptChatRequest": "Akceptuj prośbę o czat",
     "courseCanDoListUnavailable": "Lista {canDo} tego kursu jest obecnie niedostępna. Spróbuj ponownie za chwilę.",
-    "courseCanDoListUnreadable": "Nie można odczytać listy {canDo} tego kursu."
+    "courseCanDoListUnreadable": "Nie można odczytać listy {canDo} tego kursu.",
+    "cancelDescriptionPlanNotStarted": "Twój płatny plan jeszcze się nie rozpoczął, więc nie zostaniesz obciążony(-a) opłatą. Twój bezpłatny okres próbny trwa do {date}."
 }

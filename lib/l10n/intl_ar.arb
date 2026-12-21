@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-21 12:12:38.829784",
+    "@@last_modified": "2026-12-21 12:13:01.761318",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10341,5 +10341,6 @@
     "activityCallChatRequestSent": "تم إرسال طلب المحادثة",
     "activityCallAcceptChatRequest": "قبول طلب الدردشة",
     "courseCanDoListUnavailable": "قائمة {canDo} لهذه الدورة غير متاحة حاليًا. حاول مرة أخرى بعد قليل.",
-    "courseCanDoListUnreadable": "لا يمكن قراءة قائمة {canDo} لهذه الدورة."
+    "courseCanDoListUnreadable": "لا يمكن قراءة قائمة {canDo} لهذه الدورة.",
+    "cancelDescriptionPlanNotStarted": "خطتك المدفوعة لم تبدأ بعد، لذلك لن يتم تحصيل أي رسوم منك. ستستمر تجربتك المجانية حتى {date}."
 }

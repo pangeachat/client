@@ -1900,7 +1900,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-21 12:12:43.487003",
+    "@@last_modified": "2026-12-21 12:13:05.793638",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10932,5 +10932,6 @@
     "activityCallChatRequestSent": "ჩეთის მოთხოვნა გაგზავნილია",
     "activityCallAcceptChatRequest": "ჩეთის მოთხოვნის მიღება",
     "courseCanDoListUnavailable": "ამ კურსის {canDo} სია ამჟამად მიუწვდომელია. სცადეთ მოგვიანებით.",
-    "courseCanDoListUnreadable": "ამ კურსის {canDo} სიის წაკითხვა შეუძლებელია."
+    "courseCanDoListUnreadable": "ამ კურსის {canDo} სიის წაკითხვა შეუძლებელია.",
+    "cancelDescriptionPlanNotStarted": "თქვენი ფასიანი გეგმა ჯერ არ დაწყებულა, ამიტომ თანხა არ ჩამოგეჭრებათ. თქვენი უფასო საცდელი პერიოდი გრძელდება {date}-მდე."
 }

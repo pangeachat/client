@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-21 12:12:40.058744",
+    "@@last_modified": "2026-12-21 12:13:02.801041",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Cais sgwrsio wedi'i anfon",
     "activityCallAcceptChatRequest": "Derbyn cais sgwrsio",
     "courseCanDoListUnavailable": "Nid yw rhestr {canDo} y cwrs hwn ar gael ar hyn o bryd. Rhowch gynnig arall arni mewn ychydig.",
-    "courseCanDoListUnreadable": "Ni ellir darllen rhestr {canDo} y cwrs hwn."
+    "courseCanDoListUnreadable": "Ni ellir darllen rhestr {canDo} y cwrs hwn.",
+    "cancelDescriptionPlanNotStarted": "Nid yw eich cynllun taledig wedi dechrau eto, felly ni chodir tâl arnoch. Mae eich treial am ddim yn parhau tan {date}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-21 12:12:52.220911",
+    "@@last_modified": "2026-12-21 12:13:09.220439",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "چيٽ جي درخواست موڪلي وئي",
     "activityCallAcceptChatRequest": "چيٽ جي درخواست قبول ڪريو",
     "courseCanDoListUnavailable": "هن ڪورس جي {canDo} لسٽ هن وقت موجود ناهي. ٿوري دير کان پوءِ وري ڪوشش ڪريو.",
-    "courseCanDoListUnreadable": "هن ڪورس جي {canDo} لسٽ پڙهي نٿي سگهجي."
+    "courseCanDoListUnreadable": "هن ڪورس جي {canDo} لسٽ پڙهي نٿي سگهجي.",
+    "cancelDescriptionPlanNotStarted": "توهان جو ادا ڪيل منصوبو اڃا شروع نه ٿيو آهي، تنهنڪري توهان کان چارج نه ورتي ويندي. توهان جي مفت آزمائش {date} تائين جاري رهندي."
 }

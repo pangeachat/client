@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-21 12:12:45.588932",
+    "@@last_modified": "2026-12-21 12:13:07.322075",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "चॅट विनंती पाठवली",
     "activityCallAcceptChatRequest": "गप्पांची विनंती स्वीकारा",
     "courseCanDoListUnavailable": "या कोर्सची {canDo} सूची सध्या उपलब्ध नाही. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.",
-    "courseCanDoListUnreadable": "या कोर्सची {canDo} सूची वाचता येत नाही."
+    "courseCanDoListUnreadable": "या कोर्सची {canDo} सूची वाचता येत नाही.",
+    "cancelDescriptionPlanNotStarted": "तुमची सशुल्क योजना अजून सुरू झालेली नाही, त्यामुळे तुम्हाला शुल्क आकारले जाणार नाही. तुमची विनामूल्य चाचणी {date} पर्यंत सुरू राहील."
 }

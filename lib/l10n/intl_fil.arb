@@ -2043,7 +2043,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-21 12:12:40.930318",
+    "@@last_modified": "2026-12-21 12:13:03.447496",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10892,5 +10892,6 @@
     "activityCallChatRequestSent": "Naipadala na ang kahilingan sa chat",
     "activityCallAcceptChatRequest": "Tanggapin ang kahilingan sa chat",
     "courseCanDoListUnavailable": "Hindi available ang listahan ng {canDo} ng kursong ito sa ngayon. Subukang muli maya-maya.",
-    "courseCanDoListUnreadable": "Hindi mabasa ang listahan ng {canDo} ng kursong ito."
+    "courseCanDoListUnreadable": "Hindi mabasa ang listahan ng {canDo} ng kursong ito.",
+    "cancelDescriptionPlanNotStarted": "Hindi pa nagsisimula ang iyong bayad na plano, kaya hindi ka sisingilin. Magpapatuloy ang iyong libreng trial hanggang {date}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-21 12:12:38.840646",
+    "@@last_modified": "2026-12-21 12:13:01.793977",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Заявката за чат е изпратена",
     "activityCallAcceptChatRequest": "Приемане на заявка за чат",
     "courseCanDoListUnavailable": "Списъкът {canDo} на този курс не е наличен в момента. Опитайте отново след малко.",
-    "courseCanDoListUnreadable": "Списъкът {canDo} на този курс не може да бъде прочетен."
+    "courseCanDoListUnreadable": "Списъкът {canDo} на този курс не може да бъде прочетен.",
+    "cancelDescriptionPlanNotStarted": "Вашият платен план все още не е започнал, така че няма да бъдете таксувани. Безплатният ви пробен период продължава до {date}."
 }

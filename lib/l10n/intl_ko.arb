@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:12:43.533732",
+    "@@last_modified": "2026-12-21 12:13:05.541291",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10231,5 +10231,6 @@
     "activityCallChatRequestSent": "채팅 요청을 보냈습니다",
     "activityCallAcceptChatRequest": "채팅 요청 수락",
     "courseCanDoListUnavailable": "이 코스의 {canDo} 목록을 지금은 사용할 수 없습니다. 잠시 후에 다시 시도해 주세요.",
-    "courseCanDoListUnreadable": "이 코스의 {canDo} 목록을 읽을 수 없습니다."
+    "courseCanDoListUnreadable": "이 코스의 {canDo} 목록을 읽을 수 없습니다.",
+    "cancelDescriptionPlanNotStarted": "유료 플랜이 아직 시작되지 않았으므로 요금이 청구되지 않습니다. 무료 체험은 {date}까지 계속됩니다."
 }

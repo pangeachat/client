@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:12:46.363421",
+    "@@last_modified": "2026-12-21 12:13:08.416738",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10095,5 +10095,6 @@
     "activityCallChatRequestSent": "Chatforespørsel sendt",
     "activityCallAcceptChatRequest": "Godta chatforespørsel",
     "courseCanDoListUnavailable": "Denne {canDo}-listen er ikke tilgjengelig akkurat nå. Prøv igjen om et øyeblikk.",
-    "courseCanDoListUnreadable": "Denne {canDo}-listen kan ikke leses."
+    "courseCanDoListUnreadable": "Denne {canDo}-listen kan ikke leses.",
+    "cancelDescriptionPlanNotStarted": "Din betalte plan har ikke startet ennå, så du vil ikke bli belastet. Din gratis prøveperiode fortsetter til {date}."
 }

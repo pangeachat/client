@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-21 12:12:40.557228",
+    "@@last_modified": "2026-12-21 12:13:03.160712",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10035,5 +10035,6 @@
     "activityCallChatRequestSent": "Vestluskutse saadetud",
     "activityCallAcceptChatRequest": "Nõustu vestluse kutsega",
     "courseCanDoListUnavailable": "Selle kursuse {canDo} loend pole praegu saadaval. Proovige mõne aja pärast uuesti.",
-    "courseCanDoListUnreadable": "Selle kursuse {canDo} loendit ei saa lugeda."
+    "courseCanDoListUnreadable": "Selle kursuse {canDo} loendit ei saa lugeda.",
+    "cancelDescriptionPlanNotStarted": "Teie tasuline pakett pole veel alanud, seega teilt tasu ei võeta. Teie tasuta prooviperiood jätkub kuni {date}."
 }

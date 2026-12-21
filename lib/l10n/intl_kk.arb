@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-21 12:12:47.590178",
+    "@@last_modified": "2026-12-21 12:13:05.718195",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Чат сұрауы жіберілді",
     "activityCallAcceptChatRequest": "Чат сұрауын қабылдау",
     "courseCanDoListUnavailable": "Бұл курстың {canDo} тізімі қазір қолжетімді емес. Бір сәттен кейін қайталап көріңіз.",
-    "courseCanDoListUnreadable": "Бұл курстың {canDo} тізімін оқу мүмкін емес."
+    "courseCanDoListUnreadable": "Бұл курстың {canDo} тізімін оқу мүмкін емес.",
+    "cancelDescriptionPlanNotStarted": "Ақылы жоспарыңыз әлі басталған жоқ, сондықтан сізден ақы алынбайды. Тегін сынақ мерзіміңіз {date} дейін жалғасады."
 }

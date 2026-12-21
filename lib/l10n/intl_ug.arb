@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-21 12:12:52.456001",
+    "@@last_modified": "2026-12-21 12:13:11.277883",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "پارىڭ ئەۋەتىش تەلىپى ئەۋەتىلدى",
     "activityCallAcceptChatRequest": "پارىڭلىشىش تەلىپىنى قوبۇل قىلىش",
     "courseCanDoListUnavailable": "بۇ دەرسلىكنىڭ {canDo} تىزىملىكى ھازىر تەمىنلەنمىدى. ئازراق تۇرۇپ قايتا سىناڭ.",
-    "courseCanDoListUnreadable": "بۇ دەرسلىكنىڭ {canDo} تىزىملىكىنى ئوقۇغىلى بولمىدى."
+    "courseCanDoListUnreadable": "بۇ دەرسلىكنىڭ {canDo} تىزىملىكىنى ئوقۇغىلى بولمىدى.",
+    "cancelDescriptionPlanNotStarted": "ھەقلىق پىلانىڭىز تېخى باشلانمىغاچقا، سىزدىن ھەق ئېلىنمايدۇ. ھەقسىز سىناق مۇددىتىڭىز {date} گىچە داۋاملىشىدۇ."
 }

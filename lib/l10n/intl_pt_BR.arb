@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:12:48.049982",
+    "@@last_modified": "2026-12-21 12:13:08.490983",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10038,5 +10038,6 @@
     "activityCallChatRequestSent": "Solicitação de chat enviada",
     "activityCallAcceptChatRequest": "Aceitar pedido de bate-papo",
     "courseCanDoListUnavailable": "A lista de {canDo} deste curso não está disponível no momento. Tente novamente em instantes.",
-    "courseCanDoListUnreadable": "A lista de {canDo} deste curso não pode ser lida."
+    "courseCanDoListUnreadable": "A lista de {canDo} deste curso não pode ser lida.",
+    "cancelDescriptionPlanNotStarted": "Seu plano pago ainda não começou, então você não será cobrado. Sua avaliação gratuita continua até {date}."
 }

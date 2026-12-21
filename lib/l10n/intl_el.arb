@@ -3359,7 +3359,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-21 12:12:40.130717",
+    "@@last_modified": "2026-12-21 12:13:02.781337",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10907,5 +10907,6 @@
     "activityCallChatRequestSent": "Το αίτημα συνομιλίας εστάλη",
     "activityCallAcceptChatRequest": "Αποδοχή αιτήματος συνομιλίας",
     "courseCanDoListUnavailable": "Η λίστα {canDo} αυτού του μαθήματος δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο.",
-    "courseCanDoListUnreadable": "Η λίστα {canDo} αυτού του μαθήματος δεν μπορεί να διαβαστεί."
+    "courseCanDoListUnreadable": "Η λίστα {canDo} αυτού του μαθήματος δεν μπορεί να διαβαστεί.",
+    "cancelDescriptionPlanNotStarted": "Το πρόγραμμά σας επί πληρωμή δεν έχει ξεκινήσει ακόμα, οπότε δεν θα χρεωθείτε. Η δωρεάν δοκιμή σας συνεχίζεται μέχρι τις {date}."
 }

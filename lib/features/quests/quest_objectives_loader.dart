@@ -335,10 +335,9 @@ class QuestObjectivesLoader {
     final anchor = anchorMissionId;
     if (anchor == null) {
       if (hasResolvedProgress) return null;
-      final classIndex = CourseLoOutline.firstStillDue([
+      return groups[CourseLoOutline.openingIndexWithoutProgress([
         for (final group in groups) group.pacing?.dueAt,
-      ], DateTime.now());
-      return groups[classIndex ?? 0];
+      ], DateTime.now())];
     }
     for (final group in groups) {
       if (group.objective.id == anchor) return group;

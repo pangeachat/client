@@ -16,7 +16,6 @@ import 'package:fluffychat/features/subscription/repo_v2/subscription_status_rep
 import 'package:fluffychat/features/subscription/repo_v2/subscription_status_request.dart';
 import 'package:fluffychat/features/subscription/repo_v2/subscription_status_response.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/utils/date_formatter.dart';
 import 'package:fluffychat/routes/settings/settings_subscription/billing_portal_provider.dart';
 import 'package:fluffychat/routes/settings/settings_subscription/invoice_history_provider.dart';
 import 'package:fluffychat/routes/settings/settings_subscription/products_provider.dart';
@@ -146,15 +145,12 @@ class SubscriptionHistoryState extends State<SubscriptionHistory> {
   }
 
   Future<bool> _confirmCancelSubscription() async {
-    final renewalDate = _cancelableEntitlement?.endsAt;
     final resp = await showOkCancelAlertDialog(
       context: context,
       title: L10n.of(context).areYouSure,
-      message: renewalDate != null
-          ? L10n.of(context).cancelDescriptionWithRenewalDate(
-              DateFormatter.format(renewalDate),
-            )
-          : L10n.of(context).cancelDescriptionWithoutRenewalDate,
+      message:
+          _subscriptionStatus?.cancelDescription(L10n.of(context)) ??
+          L10n.of(context).cancelDescriptionWithoutRenewalDate,
       isDestructive: true,
     );
     return resp == OkCancelResult.ok;

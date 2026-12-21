@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-21 12:12:45.442279",
+    "@@last_modified": "2026-12-21 12:13:06.733767",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Барањето за разговор е испратено",
     "activityCallAcceptChatRequest": "Прифати барање за разговор",
     "courseCanDoListUnavailable": "Списокот со {canDo} за овој курс не е достапен во моментов. Обидете се повторно за момент.",
-    "courseCanDoListUnreadable": "Списокот со {canDo} за овој курс не може да се прочита."
+    "courseCanDoListUnreadable": "Списокот со {canDo} за овој курс не може да се прочита.",
+    "cancelDescriptionPlanNotStarted": "Вашиот платен план сè уште не е започнат, така што нема да ви биде наплатено. Вашиот бесплатен пробен период продолжува до {date}."
 }

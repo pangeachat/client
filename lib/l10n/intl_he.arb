@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:12:41.682338",
+    "@@last_modified": "2026-12-21 12:13:03.995595",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10946,5 +10946,6 @@
     "activityCallChatRequestSent": "בקשת צ'אט נשלחה",
     "activityCallAcceptChatRequest": "אשר בקשת צ'אט",
     "courseCanDoListUnavailable": "רשימת ה-{canDo} של הקורס הזה אינה זמינה כרגע. נסה שוב בעוד רגע.",
-    "courseCanDoListUnreadable": "לא ניתן לקרוא את רשימת ה-{canDo} של הקורס הזה."
+    "courseCanDoListUnreadable": "לא ניתן לקרוא את רשימת ה-{canDo} של הקורס הזה.",
+    "cancelDescriptionPlanNotStarted": "התוכנית בתשלום שלך עדיין לא התחילה, כך שלא תחויב. תקופת הניסיון החינמית שלך נמשכת עד {date}."
 }

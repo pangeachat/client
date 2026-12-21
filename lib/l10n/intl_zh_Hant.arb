@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:12:54.898304",
+    "@@last_modified": "2026-12-21 12:13:12.143973",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10144,5 +10144,6 @@
     "activityCallChatRequestSent": "已傳送聊天請求",
     "activityCallAcceptChatRequest": "接受聊天請求",
     "courseCanDoListUnavailable": "此課程的{canDo}清單目前無法使用。請稍後再試。",
-    "courseCanDoListUnreadable": "此課程的{canDo}清單無法讀取。"
+    "courseCanDoListUnreadable": "此課程的{canDo}清單無法讀取。",
+    "cancelDescriptionPlanNotStarted": "您的付費方案尚未開始，因此不會向您收費。您的免費試用將持續到 {date}。"
 }

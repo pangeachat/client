@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-21 12:12:54.551778",
+    "@@last_modified": "2026-12-21 12:13:12.032453",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "שמועס בעטן געשיקט",
     "activityCallAcceptChatRequest": "אָננעמען שמועס־פֿאַרבעטונג",
     "courseCanDoListUnavailable": "די {canDo} ליסטע פֿון דעם קורס איז איצט נישט פֿאַראַן. פּרוּווט ווידער אין אַ מאָמענט.",
-    "courseCanDoListUnreadable": "די {canDo} ליסטע פֿון דעם קורס קען מען נישט לייענען."
+    "courseCanDoListUnreadable": "די {canDo} ליסטע פֿון דעם קורס קען מען נישט לייענען.",
+    "cancelDescriptionPlanNotStarted": "אײַער באַצאָלטער פּלאַן האָט נאָך נישט אָנגעהויבן, אַזוי איר וועט נישט באַשולדיקט ווערן. אײַער פֿרײַע פּראָבע גייט ווײַטער ביז {date}."
 }

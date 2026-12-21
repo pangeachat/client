@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-21 12:12:44.443794",
+    "@@last_modified": "2026-12-21 12:13:06.420428",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Chatufro geschéckt",
     "activityCallAcceptChatRequest": "Chatufro unhuelen",
     "courseCanDoListUnavailable": "D'Lëscht „{canDo}“ vun dësem Cours ass elo net disponibel. Probéiert et an engem Moment nach eng Kéier.",
-    "courseCanDoListUnreadable": "D'Lëscht „{canDo}“ vun dësem Cours kann net gelies ginn."
+    "courseCanDoListUnreadable": "D'Lëscht „{canDo}“ vun dësem Cours kann net gelies ginn.",
+    "cancelDescriptionPlanNotStarted": "Äre bezuelte Plang huet nach net ugefaangen, dofir gitt Dir net verrechent. Är gratis Testperiod leeft weider bis den {date}."
 }

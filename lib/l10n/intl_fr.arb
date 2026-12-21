@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-21 12:12:40.831820",
+    "@@last_modified": "2026-12-21 12:13:03.331852",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10390,5 +10390,6 @@
     "activityCallChatRequestSent": "Demande de chat envoyée",
     "activityCallAcceptChatRequest": "Accepter la demande de chat",
     "courseCanDoListUnavailable": "La liste {canDo} de ce cours n'est pas disponible pour le moment. Veuillez réessayer dans un instant.",
-    "courseCanDoListUnreadable": "La liste {canDo} de ce cours ne peut pas être lue."
+    "courseCanDoListUnreadable": "La liste {canDo} de ce cours ne peut pas être lue.",
+    "cancelDescriptionPlanNotStarted": "Votre forfait payant n'a pas encore commencé, vous ne serez donc pas facturé. Votre essai gratuit se poursuit jusqu'au {date}."
 }

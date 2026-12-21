@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:12:50.068786",
+    "@@last_modified": "2026-12-21 12:13:09.545397",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10981,5 +10981,6 @@
     "activityCallChatRequestSent": "Zahtev za ćaskanje poslat",
     "activityCallAcceptChatRequest": "Prihvati zahtev za ćaskanje",
     "courseCanDoListUnavailable": "Lista {canDo} za ovaj kurs trenutno nije dostupna. Pokušajte ponovo za trenutak.",
-    "courseCanDoListUnreadable": "Lista {canDo} za ovaj kurs ne može da se pročita."
+    "courseCanDoListUnreadable": "Lista {canDo} za ovaj kurs ne može da se pročita.",
+    "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije počeo, tako da vam neće biti naplaćeno. Vaš besplatni probni period traje do {date}."
 }

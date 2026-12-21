@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-21 12:12:39.766915",
+    "@@last_modified": "2026-12-21 12:13:02.636735",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10526,5 +10526,6 @@
     "activityCallChatRequestSent": "Žádost o chat odeslána",
     "activityCallAcceptChatRequest": "Přijmout žádost o chat",
     "courseCanDoListUnavailable": "Seznam {canDo} tohoto kurzu není momentálně k dispozici. Zkuste to za chvíli znovu.",
-    "courseCanDoListUnreadable": "Seznam {canDo} tohoto kurzu nelze přečíst."
+    "courseCanDoListUnreadable": "Seznam {canDo} tohoto kurzu nelze přečíst.",
+    "cancelDescriptionPlanNotStarted": "Váš placený plán ještě nezačal, takže vám nebudou účtovány žádné poplatky. Vaše bezplatná zkušební verze pokračuje do {date}."
 }

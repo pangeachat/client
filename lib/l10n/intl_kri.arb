@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-21 12:12:43.733675",
+    "@@last_modified": "2026-12-21 12:13:06.003574",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Chat request don send",
     "activityCallAcceptChatRequest": "Aksept chat rikwes",
     "courseCanDoListUnavailable": "Dis kos in {canDo} lis nɔ de naw. Tray bak smɔl.",
-    "courseCanDoListUnreadable": "Dis kos in {canDo} lis nɔ kin rid."
+    "courseCanDoListUnreadable": "Dis kos in {canDo} lis nɔ kin rid.",
+    "cancelDescriptionPlanNotStarted": "Yu pe plan nɔ stat yet, so dɛn nɔ go chaj yu. Yu fri trayal go kɔntinyu te {date}."
 }

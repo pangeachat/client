@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:12:48.435892",
+    "@@last_modified": "2026-12-21 12:13:08.915862",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10764,5 +10764,6 @@
     "activityCallChatRequestSent": "Cerere de chat trimisă",
     "activityCallAcceptChatRequest": "Acceptă cererea de chat",
     "courseCanDoListUnavailable": "Lista {canDo} a acestui curs nu este disponibilă momentan. Încearcă din nou mai târziu.",
-    "courseCanDoListUnreadable": "Lista {canDo} a acestui curs nu poate fi citită."
+    "courseCanDoListUnreadable": "Lista {canDo} a acestui curs nu poate fi citită.",
+    "cancelDescriptionPlanNotStarted": "Planul tău plătit nu a început încă, așa că nu vei fi taxat. Perioada ta de încercare gratuită continuă până pe {date}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-21 12:12:46.417894",
+    "@@last_modified": "2026-12-21 12:13:07.613547",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "ချက်တင်တောင်းဆိုမှု ပေးပို့ပြီးပါပြီ",
     "activityCallAcceptChatRequest": "ချက်တင်တောင်းဆိုမှုကို လက်ခံပါ",
     "courseCanDoListUnavailable": "ဤသင်တန်း၏ {canDo} စာရင်းကို ယခုရရှိနိုင်ခြင်းမရှိပါ။ ခဏအကြာတွင် ထပ်မံကြိုးစားပါ။",
-    "courseCanDoListUnreadable": "ဤသင်တန်း၏ {canDo} စာရင်းကို ဖတ်၍မရပါ။"
+    "courseCanDoListUnreadable": "ဤသင်တန်း၏ {canDo} စာရင်းကို ဖတ်၍မရပါ။",
+    "cancelDescriptionPlanNotStarted": "သင်၏ အခပေးအစီအစဉ် မစတင်သေးသောကြောင့် သင့်အား ငွေကောက်ခံမည်မဟုတ်ပါ။ သင်၏ အခမဲ့အစမ်းသုံးကာလသည် {date} အထိ ဆက်လက်ရှိနေပါမည်။"
 }

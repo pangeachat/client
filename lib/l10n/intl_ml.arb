@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-21 12:12:45.221394",
+    "@@last_modified": "2026-12-21 12:13:07.057793",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "ചാറ്റ് അഭ്യർത്ഥന അയച്ചു",
     "activityCallAcceptChatRequest": "ചാറ്റ് അഭ്യർത്ഥന അംഗീകരിക്കുക",
     "courseCanDoListUnavailable": "ഈ കോഴ്സിന്റെ {canDo} ലിസ്റ്റ് ഇപ്പോൾ ലഭ്യമല്ല. കുറച്ച് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.",
-    "courseCanDoListUnreadable": "ഈ കോഴ്സിന്റെ {canDo} ലിസ്റ്റ് വായിക്കാൻ കഴിയുന്നില്ല."
+    "courseCanDoListUnreadable": "ഈ കോഴ്സിന്റെ {canDo} ലിസ്റ്റ് വായിക്കാൻ കഴിയുന്നില്ല.",
+    "cancelDescriptionPlanNotStarted": "നിങ്ങളുടെ പെയ്ഡ് പ്ലാൻ ഇതുവരെ ആരംഭിച്ചിട്ടില്ല, അതിനാൽ നിങ്ങൾക്ക് നിരക്ക് ഈടാക്കില്ല. നിങ്ങളുടെ സൗജന്യ ട്രയൽ {date} വരെ തുടരും."
 }

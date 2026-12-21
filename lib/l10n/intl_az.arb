@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-21 12:12:38.902195",
+    "@@last_modified": "2026-12-21 12:13:01.895540",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Söhbət sorğusu göndərildi",
     "activityCallAcceptChatRequest": "Söhbət sorğusunu qəbul et",
     "courseCanDoListUnavailable": "Bu kursun {canDo} siyahısı hazırda mövcud deyil. Bir azdan yenidən cəhd edin.",
-    "courseCanDoListUnreadable": "Bu kursun {canDo} siyahısı oxuna bilmir."
+    "courseCanDoListUnreadable": "Bu kursun {canDo} siyahısı oxuna bilmir.",
+    "cancelDescriptionPlanNotStarted": "Ödənişli planınız hələ başlamayıb, ona görə də sizdən ödəniş tutulmayacaq. Pulsuz sınaq müddətiniz {date} tarixinə qədər davam edir."
 }

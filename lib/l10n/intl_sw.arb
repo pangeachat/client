@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-21 12:12:50.830648",
+    "@@last_modified": "2026-12-21 12:13:10.803756",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Ombi la gumzo limetumwa",
     "activityCallAcceptChatRequest": "Kubali ombi la gumzo",
     "courseCanDoListUnavailable": "Orodha ya {canDo} ya kozi hii haipatikani kwa sasa. Jaribu tena baada ya muda mfupi.",
-    "courseCanDoListUnreadable": "Orodha ya {canDo} ya kozi hii haiwezi kusomwa."
+    "courseCanDoListUnreadable": "Orodha ya {canDo} ya kozi hii haiwezi kusomwa.",
+    "cancelDescriptionPlanNotStarted": "Mpango wako wa kulipia bado haujaanza, kwa hivyo hutatozwa. Jaribio lako la bure litaendelea hadi {date}."
 }

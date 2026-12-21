@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-21 12:12:45.238310",
+    "@@last_modified": "2026-12-21 12:13:06.832224",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Voaray ny fangatahana hiresaka",
     "activityCallAcceptChatRequest": "Ekeho ny fangatahana hiresaka",
     "courseCanDoListUnavailable": "Tsy misy amin'izao fotoana izao ny lisitry ny {canDo} an'ity taranja ity. Andramo indray afaka fotoana fohy.",
-    "courseCanDoListUnreadable": "Tsy azo vakiana ny lisitry ny {canDo} an'ity taranja ity."
+    "courseCanDoListUnreadable": "Tsy azo vakiana ny lisitry ny {canDo} an'ity taranja ity.",
+    "cancelDescriptionPlanNotStarted": "Tsy mbola nanomboka ny drafitra karamanao, ka tsy ho voaloa ianao. Mitohy hatramin'ny {date} ny andrana maimaim-poana anao."
 }

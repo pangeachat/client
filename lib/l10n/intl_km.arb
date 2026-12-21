@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-21 12:12:43.801891",
+    "@@last_modified": "2026-12-21 12:13:05.859030",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "បានផ្ញើសំណើជជែក",
     "activityCallAcceptChatRequest": "ទទួលយកសំណើជជែក",
     "courseCanDoListUnavailable": "បញ្ជី {canDo} នៃវគ្គសិក្សានេះមិនមានទេឥឡូវនេះ។ សូមព្យាយាមម្ដងទៀតនៅពេលក្រោយ។",
-    "courseCanDoListUnreadable": "បញ្ជី {canDo} នៃវគ្គសិក្សានេះមិនអាចអានបានទេ។"
+    "courseCanDoListUnreadable": "បញ្ជី {canDo} នៃវគ្គសិក្សានេះមិនអាចអានបានទេ។",
+    "cancelDescriptionPlanNotStarted": "គម្រោងបង់ប្រាក់របស់អ្នកមិនទាន់ចាប់ផ្តើមនៅឡើយទេ ដូច្នេះអ្នកនឹងមិនត្រូវបានគិតប្រាក់ទេ។ ការសាកល្បងឥតគិតថ្លៃរបស់អ្នកបន្តរហូតដល់ថ្ងៃទី {date}។"
 }

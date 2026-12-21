@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:12:50.921815",
+    "@@last_modified": "2026-12-21 12:13:10.338178",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10130,5 +10130,6 @@
     "activityCallChatRequestSent": "அரட்டை கோரிக்கை அனுப்பப்பட்டது",
     "activityCallAcceptChatRequest": "அரட்டை கோரிக்கையை ஏற்கவும்",
     "courseCanDoListUnavailable": "இந்த பாடத்திட்டத்தின் {canDo} பட்டியல் இப்போதைக்கு கிடைக்கவில்லை. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.",
-    "courseCanDoListUnreadable": "இந்த பாடத்திட்டத்தின் {canDo} பட்டியலைப் படிக்க முடியவில்லை."
+    "courseCanDoListUnreadable": "இந்த பாடத்திட்டத்தின் {canDo} பட்டியலைப் படிக்க முடியவில்லை.",
+    "cancelDescriptionPlanNotStarted": "உங்கள் கட்டணத் திட்டம் இன்னும் தொடங்கப்படவில்லை, எனவே உங்களிடம் கட்டணம் வசூலிக்கப்படாது. உங்கள் இலவசச் சோதனை {date} வரை தொடரும்."
 }

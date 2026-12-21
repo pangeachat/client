@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:12:39.384111",
+    "@@last_modified": "2026-12-21 12:13:02.349466",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10165,5 +10165,6 @@
     "activityCallChatRequestSent": "Sol·licitud de xat enviada",
     "activityCallAcceptChatRequest": "Acceptar sol·licitud de xat",
     "courseCanDoListUnavailable": "La llista de {canDo} d'aquest curs no està disponible ara mateix. Torna-ho a provar d'aquí un moment.",
-    "courseCanDoListUnreadable": "La llista de {canDo} d'aquest curs no es pot llegir."
+    "courseCanDoListUnreadable": "La llista de {canDo} d'aquest curs no es pot llegir.",
+    "cancelDescriptionPlanNotStarted": "El teu pla de pagament encara no ha començat, així que no se't cobrarà. La teva prova gratuïta continua fins al {date}."
 }

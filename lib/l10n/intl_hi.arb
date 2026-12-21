@@ -3052,7 +3052,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-21 12:12:41.710307",
+    "@@last_modified": "2026-12-21 12:13:04.293116",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10664,5 +10664,6 @@
     "activityCallChatRequestSent": "चैट अनुरोध भेजा गया",
     "activityCallAcceptChatRequest": "चैट अनुरोध स्वीकार करें",
     "courseCanDoListUnavailable": "इस कोर्स की {canDo} सूची अभी उपलब्ध नहीं है। थोड़ी देर में फिर से कोशिश करें।",
-    "courseCanDoListUnreadable": "इस कोर्स की {canDo} सूची पढ़ी नहीं जा सकती।"
+    "courseCanDoListUnreadable": "इस कोर्स की {canDo} सूची पढ़ी नहीं जा सकती।",
+    "cancelDescriptionPlanNotStarted": "आपकी सशुल्क योजना अभी शुरू नहीं हुई है, इसलिए आपसे शुल्क नहीं लिया जाएगा। आपका निःशुल्क परीक्षण {date} तक जारी रहेगा।"
 }

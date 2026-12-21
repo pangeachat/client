@@ -6,6 +6,7 @@ import 'package:async/async.dart';
 import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/adaptive_dialog_action.dart';
 
@@ -94,6 +95,17 @@ class LoginLoadingDialogState extends State<LoginLoadingDialog> {
         onInitStateChanged: _setInitState,
       );
     } catch (e, s) {
+      // A MatrixException is the homeserver's answer about the sign-in (a
+      // wrong password, a rate limit), shown to the learner below. Anything
+      // else is a sign-in that could not finish (offline, or the client's
+      // own setup after the login failed), which no other frame reports.
+      if (e is! MatrixException) {
+        ErrorHandler.logError(
+          e: e,
+          s: s,
+          data: {'loginType': widget.loginType},
+        );
+      }
       if (!mounted) return;
       widget.onError?.call();
       setState(() {

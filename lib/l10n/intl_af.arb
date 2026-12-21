@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-21 12:12:39.487397",
+    "@@last_modified": "2026-12-21 12:13:01.689007",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "Kletsversoek gestuur",
     "activityCallAcceptChatRequest": "Aanvaar kletsversoek",
     "courseCanDoListUnavailable": "Hierdie kursus se {canDo}-lys is tans nie beskikbaar nie. Probeer asseblief oor 'n rukkie weer.",
-    "courseCanDoListUnreadable": "Hierdie kursus se {canDo}-lys kan nie gelees word nie."
+    "courseCanDoListUnreadable": "Hierdie kursus se {canDo}-lys kan nie gelees word nie.",
+    "cancelDescriptionPlanNotStarted": "Jou betaalde plan het nog nie begin nie, so jy sal nie gehef word nie. Jou gratis proeftydperk duur voort tot {date}."
 }

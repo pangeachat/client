@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-21 12:12:44.487801",
+    "@@last_modified": "2026-12-21 12:13:06.607605",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "ສົ່ງຄຳຮ້ອງຂໍສົນທະນາແລ້ວ",
     "activityCallAcceptChatRequest": "ຍອມຮັບຄຳຂໍສົນທະນາ",
     "courseCanDoListUnavailable": "ລາຍການ {canDo} ຂອງຫຼັກສູດນີ້ບໍ່ສາມາດໃຊ້ໄດ້ໃນຕອນນີ້. ລອງໃໝ່ອີກຄັ້ງໃນພາຍຫຼັງ.",
-    "courseCanDoListUnreadable": "ລາຍການ {canDo} ຂອງຫຼັກສູດນີ້ບໍ່ສາມາດອ່ານໄດ້."
+    "courseCanDoListUnreadable": "ລາຍການ {canDo} ຂອງຫຼັກສູດນີ້ບໍ່ສາມາດອ່ານໄດ້.",
+    "cancelDescriptionPlanNotStarted": "ແຜນການຊໍາລະເງິນຂອງທ່ານຍັງບໍ່ທັນເລີ່ມຕົ້ນເທື່ອ, ສະນັ້ນທ່ານຈະບໍ່ຖືກຮຽກເກັບເງິນ. ການທົດລອງໃຊ້ຟຣີຂອງທ່ານຈະສືບຕໍ່ຈົນຮອດວັນທີ {date}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-21 12:12:42.047286",
+    "@@last_modified": "2026-12-21 12:13:04.323621",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10471,5 +10471,6 @@
     "activityCallChatRequestSent": "Zahtjev za chat poslan",
     "activityCallAcceptChatRequest": "Prihvati zahtjev za chat",
     "courseCanDoListUnavailable": "Popis {canDo} za ovaj tečaj trenutačno nije dostupan. Pokušajte ponovno za nekoliko trenutaka.",
-    "courseCanDoListUnreadable": "Popis {canDo} za ovaj tečaj ne može se pročitati."
+    "courseCanDoListUnreadable": "Popis {canDo} za ovaj tečaj ne može se pročitati.",
+    "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije započeo, tako da vam neće biti naplaćeno. Vaše besplatno probno razdoblje traje do {date}."
 }

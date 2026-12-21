@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-21 12:12:49.039472",
+    "@@last_modified": "2026-12-21 12:13:09.212933",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2668,5 +2668,6 @@
     "activityCallChatRequestSent": "චැට් ඉල්ලීම යවන ලදී",
     "activityCallAcceptChatRequest": "චැට් ඉල්ලීම භාරගන්න",
     "courseCanDoListUnavailable": "මෙම පාඨමාලාවේ {canDo} ලැයිස්තුව දැනට නොමැත. මොහොතකින් නැවත උත්සාහ කරන්න.",
-    "courseCanDoListUnreadable": "මෙම පාඨමාලාවේ {canDo} ලැයිස්තුව කියවිය නොහැක."
+    "courseCanDoListUnreadable": "මෙම පාඨමාලාවේ {canDo} ලැයිස්තුව කියවිය නොහැක.",
+    "cancelDescriptionPlanNotStarted": "ඔබගේ ගෙවූ සැලැස්ම තවම ආරම්භ වී නැත, එබැවින් ඔබට අය නොකෙරේ. ඔබගේ නොමිලේ අත්හදා බැලීම {date} දක්වා පවතී."
 }

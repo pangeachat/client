@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-21 12:12:40.607139",
+    "@@last_modified": "2026-12-21 12:13:03.320489",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10038,5 +10038,6 @@
     "activityCallChatRequestSent": "Txat-eskaera bidalita",
     "activityCallAcceptChatRequest": "Txat-eskaera onartu",
     "courseCanDoListUnavailable": "Ikastaro honen {canDo} zerrenda ez dago eskuragarri une honetan. Saiatu berriro pixka bat barru.",
-    "courseCanDoListUnreadable": "Ikastaro honen {canDo} zerrenda ezin da irakurri."
+    "courseCanDoListUnreadable": "Ikastaro honen {canDo} zerrenda ezin da irakurri.",
+    "cancelDescriptionPlanNotStarted": "Ordainpeko plana oraindik ez da hasi, beraz, ez zaizu kobratuko. Doako probak {date} arte jarraituko du."
 }

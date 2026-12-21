@@ -2522,7 +2522,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-21 12:12:48.215814",
+    "@@last_modified": "2026-12-21 12:13:08.616981",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10949,5 +10949,6 @@
     "activityCallChatRequestSent": "Pedido de chat enviado",
     "activityCallAcceptChatRequest": "Aceitar pedido de chat",
     "courseCanDoListUnavailable": "A lista de {canDo} deste curso não está disponível de momento. Tente novamente mais tarde.",
-    "courseCanDoListUnreadable": "A lista de {canDo} deste curso não pode ser lida."
+    "courseCanDoListUnreadable": "A lista de {canDo} deste curso não pode ser lida.",
+    "cancelDescriptionPlanNotStarted": "O seu plano pago ainda não começou, por isso não será cobrado. A sua avaliação gratuita continua até {date}."
 }
