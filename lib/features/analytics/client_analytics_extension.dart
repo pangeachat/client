@@ -363,10 +363,17 @@ extension AnalyticsClientExtension on Client {
       if (event == null) {
         // Expected offline: not every message is saved on this device.
         if (savedOnly) return null;
+        // Ids and kinds only: the use's form and lemma are words from what the
+        // learner wrote, which a report never carries (CLIENT-FAQ).
         ErrorHandler.logError(
           e: "Event not found for construct use",
           level: SentryLevel.warning,
-          data: use.toJson(),
+          data: {
+            "roomId": use.metadata.roomId,
+            "eventId": use.metadata.eventId,
+            "constructType": use.constructType.name,
+            "useType": use.useType.name,
+          },
         );
         return null;
       }

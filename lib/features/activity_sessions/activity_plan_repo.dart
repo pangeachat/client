@@ -23,6 +23,7 @@ import 'package:fluffychat/pangea/common/network/urls.dart';
 import 'package:fluffychat/pangea/common/utils/base_repo.dart';
 import 'package:fluffychat/pangea/common/utils/confirmed_removed_cache.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/pangea/common/utils/persistent_repo_cache.dart';
 import 'package:fluffychat/pangea/common/utils/suspension_gate.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -1118,7 +1119,9 @@ class ActivityPlanRepo
                   // depending on the backend ignoring fields it does not model.
                   enrichBody: false,
                 )
-                .timeout(_batchTimeout),
+                // Named, so an expired batch reads as this route in Sentry
+                // rather than a bare "Future not completed" (CLIENT-ERW).
+                .timeoutNamed(_batchTimeout, 'POST /choreo/v2/activity/batch'),
           ),
           cutOff: (sent) =>
               sent.isError &&
