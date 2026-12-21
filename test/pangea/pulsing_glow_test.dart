@@ -8,18 +8,18 @@ import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 /// WCAG 2.2.2), a continuous one that pulses until switched off, every glow
 /// still under reduced motion, and all of them on one clock (#8970).
 void main() {
-  /// The glow's shadow under the [PulsingGlow] with [key], or null when it is
+  /// The glow painted around the [PulsingGlow] with [key], or null when it is
   /// not glowing.
-  BoxShadow? glowOf(WidgetTester tester, [Key? key]) {
-    final box = tester.widget<DecoratedBox>(
+  PulsingGlowPainter? glowOf(WidgetTester tester, [Key? key]) {
+    final paint = tester.widget<CustomPaint>(
       find
           .descendant(
             of: key == null ? find.byType(PulsingGlow) : find.byKey(key),
-            matching: find.byType(DecoratedBox),
+            matching: find.byType(CustomPaint),
           )
           .first,
     );
-    return (box.decoration as BoxDecoration).boxShadow?.single;
+    return paint.painter as PulsingGlowPainter?;
   }
 
   Widget harness({
@@ -52,6 +52,24 @@ void main() {
     expect(PulsingGlow.pulseProgress(pulse + pulse ~/ 2), mid);
   });
 
+  test('paints the ring outside the outline and nothing inside it', () {
+    const size = Size(40.0, 20.0);
+    final radius = BorderRadius.circular(6.0);
+    final painter = PulsingGlowPainter(
+      progress: 0.5,
+      color: const Color(0xFF6750A4),
+      borderRadius: radius,
+    );
+    final canvas = _RecordingCanvas();
+    painter.paint(canvas, size);
+
+    final outline = radius.toRRect(Offset.zero & size);
+    expect(canvas.rings, hasLength(1));
+    expect(canvas.rings.single.inner, outline);
+    expect(canvas.rings.single.outer, outline.inflate(painter.spread));
+    expect(canvas.rings.single.paint.color.a, closeTo(painter.opacity, 1e-3));
+  });
+
   testWidgets('a short run stops after its pulses and stays stopped', (
     tester,
   ) async {
@@ -60,8 +78,8 @@ void main() {
 
     await tester.pump(pulse ~/ 2);
     final glow = glowOf(tester)!;
-    expect(glow.spreadRadius, greaterThan(0.0), reason: 'spreading outward');
-    expect(glow.color.a, greaterThan(0.0));
+    expect(glow.spread, greaterThan(0.0), reason: 'spreading outward');
+    expect(glow.opacity, greaterThan(0.0));
 
     await tester.pump(PulsingGlow.runDuration);
     expect(glowOf(tester), isNull);
@@ -94,7 +112,7 @@ void main() {
     await tester.pumpWidget(harness(continuous: true));
     await tester.pump();
     await tester.pump(PulsingGlow.runDuration * 4 + pulse ~/ 2);
-    expect(glowOf(tester)!.spreadRadius, greaterThan(0.0));
+    expect(glowOf(tester)!.spread, greaterThan(0.0));
 
     await tester.pumpWidget(harness(continuous: true, enabled: false));
     await tester.pump(pulse);
@@ -138,15 +156,29 @@ void main() {
     await tester.pumpWidget(pair(second: true));
     await tester.pump(const Duration(milliseconds: 150));
     final first = glowOf(tester, const Key('first'))!;
-    expect(first.spreadRadius, greaterThan(0.0), reason: 'mid-pulse');
-    expect(glowOf(tester, const Key('second')), first);
+    expect(first.spread, greaterThan(0.0), reason: 'mid-pulse');
+    expect(glowOf(tester, const Key('second'))!.progress, first.progress);
 
     await tester.pump(const Duration(milliseconds: 1500));
     expect(
-      glowOf(tester, const Key('second')),
-      glowOf(tester, const Key('first')),
+      glowOf(tester, const Key('second'))!.progress,
+      glowOf(tester, const Key('first'))!.progress,
     );
 
     await tester.pumpWidget(const SizedBox.shrink());
   });
+}
+
+/// Records the rings a [PulsingGlowPainter] draws; any other draw call fails
+/// the test, so a fill inside the outline cannot slip in.
+class _RecordingCanvas implements Canvas {
+  final rings = <({RRect outer, RRect inner, Paint paint})>[];
+
+  @override
+  void drawDRRect(RRect outer, RRect inner, Paint paint) =>
+      rings.add((outer: outer, inner: inner, paint: paint));
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnsupportedError('unexpected ${invocation.memberName}');
 }

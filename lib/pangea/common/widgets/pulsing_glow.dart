@@ -163,27 +163,59 @@ class _PulsingGlowState extends State<PulsingGlow> {
 
   @override
   Widget build(BuildContext context) {
-    final t = PulsingGlow.pulseProgress(_clock.elapsed);
-    final color = Theme.of(context).colorScheme.primary;
-
-    // The box stays when the glow stops, so the child isn't remounted.
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius:
-            widget.borderRadius ??
-            BorderRadius.circular(AppConfig.borderRadius),
-        boxShadow: _runStart == null
-            ? null
-            : [
-                BoxShadow(
-                  color: color.withValues(
-                    alpha: PulsingGlow.maxOpacity * (1 - t),
-                  ),
-                  spreadRadius: PulsingGlow.maxSpread * t,
-                ),
-              ],
-      ),
+    // The CustomPaint stays when the glow stops, so the child isn't remounted.
+    return CustomPaint(
+      painter: _runStart == null
+          ? null
+          : PulsingGlowPainter(
+              progress: PulsingGlow.pulseProgress(_clock.elapsed),
+              color: Theme.of(context).colorScheme.primary,
+              borderRadius:
+                  widget.borderRadius ??
+                  BorderRadius.circular(AppConfig.borderRadius),
+            ),
       child: widget.child,
     );
   }
+}
+
+/// Paints one moment of the glow: a ring around the child's outline, [progress]
+/// of the way out to [PulsingGlow.maxSpread] and faded by as much.
+///
+/// Only the ring is painted, never inside the outline, so the glow radiates
+/// outward the same way behind a see-through child (an emoji, a word in a
+/// message) as behind a solid button.
+@visibleForTesting
+class PulsingGlowPainter extends CustomPainter {
+  final double progress;
+  final Color color;
+  final BorderRadius borderRadius;
+
+  const PulsingGlowPainter({
+    required this.progress,
+    required this.color,
+    required this.borderRadius,
+  });
+
+  /// Opacity of the ring at [progress].
+  double get opacity => PulsingGlow.maxOpacity * (1 - progress);
+
+  /// How far past the child's outline the ring reaches at [progress].
+  double get spread => PulsingGlow.maxSpread * progress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final outline = borderRadius.toRRect(Offset.zero & size);
+    canvas.drawDRRect(
+      outline.inflate(spread),
+      outline,
+      Paint()..color = color.withValues(alpha: opacity),
+    );
+  }
+
+  @override
+  bool shouldRepaint(PulsingGlowPainter oldDelegate) =>
+      oldDelegate.progress != progress ||
+      oldDelegate.color != color ||
+      oldDelegate.borderRadius != borderRadius;
 }

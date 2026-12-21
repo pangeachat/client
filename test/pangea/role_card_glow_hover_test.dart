@@ -18,20 +18,21 @@ void main() {
   const a = Key('role-card-a');
   const b = Key('role-card-b');
 
-  /// The glow around the card with this [key], or null when it isn't glowing.
-  BoxShadow? glowOf(WidgetTester tester, Key key) {
-    final box = tester.widget<DecoratedBox>(
+  /// How far through its pulse the glow around the card with this [key] is,
+  /// or null when the card isn't glowing.
+  double? glowOf(WidgetTester tester, Key key) {
+    final paint = tester.widget<CustomPaint>(
       find
           .descendant(
             of: find.descendant(
               of: find.byKey(key),
               matching: find.byType(PulsingGlow),
             ),
-            matching: find.byType(DecoratedBox),
+            matching: find.byType(CustomPaint),
           )
           .first,
     );
-    return (box.decoration as BoxDecoration).boxShadow?.single;
+    return (paint.painter as PulsingGlowPainter?)?.progress;
   }
 
   Widget harness({bool shimmer = true}) => MaterialApp(
