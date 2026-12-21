@@ -2,6 +2,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
@@ -177,12 +178,12 @@ class MessagePracticeExerciseResponse {
 
   factory MessagePracticeExerciseResponse.fromJson(Map<String, dynamic> json) {
     if (!json.containsKey('activity')) {
-      Sentry.addBreadcrumb(Breadcrumb(data: {"json": json}));
+      Sentry.addBreadcrumb(Breadcrumb(data: {"json": ReportData.scrub(json)}));
       throw Exception('Exercise not found in message exercise response');
     }
 
     if (json['activity'] is! Map<String, dynamic>) {
-      Sentry.addBreadcrumb(Breadcrumb(data: {"json": json}));
+      Sentry.addBreadcrumb(Breadcrumb(data: {"json": ReportData.scrub(json)}));
       throw Exception('Exercise is not a map in message exercise response');
     }
 
