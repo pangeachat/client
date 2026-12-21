@@ -17,11 +17,12 @@ abstract final class ModeTipRules {
 
   /// Whether the session has gone far enough for a tip to be considered.
   static bool isDue(ModeTipSignals signals) =>
-      signals.typedMessages >= typedMessagesBeforeTip;
+      signals.hasPro && signals.typedMessages >= typedMessagesBeforeTip;
 
   /// [shownHere] is the tip this session already showed, if any: a session
   /// shows at most one tip, and keeps it until it is closed or no longer
-  /// applies.
+  /// applies. A null result with [shownHere] set means the learner used the
+  /// mode, so the caller records the session as finished with tips.
   static ModeTip? choose(
     ModeTipSignals signals, {
     required ModeTipUsage usage,
@@ -35,7 +36,7 @@ abstract final class ModeTipRules {
     final voiceApplies =
         signals.voiceMessages == 0 && usage.voiceMessagesSent < usesToRetireTip;
     final emojiApplies =
-        signals.canUseWordEmoji && usage.wordsWithEmoji < usesToRetireTip;
+        signals.isLearnerL2 && usage.wordsWithEmoji < usesToRetireTip;
 
     if (shownHere != null) {
       final stillApplies = switch (shownHere) {

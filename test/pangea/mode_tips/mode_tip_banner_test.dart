@@ -25,7 +25,8 @@ void main() {
     language: 'es',
     typedMessages: typedMessages,
     voiceMessages: voiceMessages,
-    canUseWordEmoji: true,
+    hasPro: true,
+    isLearnerL2: true,
   );
 
   late TextEditingController composer;
@@ -34,7 +35,7 @@ void main() {
     WidgetTester tester, {
     required ModeTipSignals? signals,
     bool isRecording = false,
-    Future<ModeTipUsage> Function(String language)? readUsage,
+    Future<ModeTipUsage> Function(ModeTipSignals signals)? readUsage,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -114,6 +115,22 @@ void main() {
     expect(find.text(voiceTip), findsNothing);
 
     await pumpBanner(tester, signals: signals(typedMessages: 5));
+    expect(find.text(voiceTip), findsNothing);
+  });
+
+  testWidgets('a tip whose mode was used stays away in its session', (
+    tester,
+  ) async {
+    await pumpBanner(tester, signals: signals());
+    expect(find.text(voiceTip), findsOneWidget);
+
+    // The learner sends a voice message: the tip goes.
+    await pumpBanner(tester, signals: signals(voiceMessages: 1));
+    expect(find.text(voiceTip), findsNothing);
+    expect(find.text(emojiTip), findsNothing);
+
+    // The chat is reopened and that message is no longer loaded.
+    await pumpBanner(tester, signals: signals(typedMessages: 4));
     expect(find.text(voiceTip), findsNothing);
   });
 

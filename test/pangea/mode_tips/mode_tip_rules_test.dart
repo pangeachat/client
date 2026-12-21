@@ -11,13 +11,15 @@ void main() {
   ModeTipSignals signals({
     int typedMessages = ModeTipRules.typedMessagesBeforeTip,
     int voiceMessages = 0,
-    bool canUseWordEmoji = true,
+    bool hasPro = true,
+    bool isLearnerL2 = true,
   }) => ModeTipSignals(
     roomId: '!session:test',
     language: 'es',
     typedMessages: typedMessages,
     voiceMessages: voiceMessages,
-    canUseWordEmoji: canUseWordEmoji,
+    hasPro: hasPro,
+    isLearnerL2: isLearnerL2,
   );
 
   ModeTip? choose(
@@ -61,8 +63,14 @@ void main() {
     );
   });
 
-  test('the emoji tip needs the word card', () {
-    expect(choose(signals(voiceMessages: 1, canUseWordEmoji: false)), isNull);
+  test('no tip without Pro, since neither mode earns XP there', () {
+    expect(ModeTipRules.isDue(signals(hasPro: false)), isFalse);
+    expect(choose(signals(hasPro: false)), isNull);
+    expect(choose(signals(hasPro: false, voiceMessages: 1)), isNull);
+  });
+
+  test('the emoji tip needs the learner\'s target language', () {
+    expect(choose(signals(voiceMessages: 1, isLearnerL2: false)), isNull);
   });
 
   test('the emoji tip retires once enough words have an emoji', () {

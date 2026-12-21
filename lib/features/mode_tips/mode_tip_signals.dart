@@ -1,5 +1,6 @@
 /// What an activity session says about a mode tip: the learner's own
-/// messages in it, and whether they can give words an emoji here.
+/// messages in it, whether they have Pro, and whether the session is in
+/// their target language.
 class ModeTipSignals {
   final String roomId;
 
@@ -9,16 +10,20 @@ class ModeTipSignals {
   final int typedMessages;
   final int voiceMessages;
 
-  /// The word card is a paid tool, and emojis are kept for the learner's
-  /// target language only.
-  final bool canUseWordEmoji;
+  /// Both tips promise XP that only Pro earns: a voice message counts once
+  /// it is transcribed, and the word card that sets emojis is a paid tool.
+  final bool hasPro;
+
+  /// Word emojis are kept for the learner's target language only.
+  final bool isLearnerL2;
 
   const ModeTipSignals({
     required this.roomId,
     required this.language,
     required this.typedMessages,
     required this.voiceMessages,
-    required this.canUseWordEmoji,
+    required this.hasPro,
+    required this.isLearnerL2,
   });
 
   @override
@@ -28,7 +33,8 @@ class ModeTipSignals {
       other.language == language &&
       other.typedMessages == typedMessages &&
       other.voiceMessages == voiceMessages &&
-      other.canUseWordEmoji == canUseWordEmoji;
+      other.hasPro == hasPro &&
+      other.isLearnerL2 == isLearnerL2;
 
   @override
   int get hashCode => Object.hash(
@@ -36,6 +42,7 @@ class ModeTipSignals {
     language,
     typedMessages,
     voiceMessages,
-    canUseWordEmoji,
+    hasPro,
+    isLearnerL2,
   );
 }

@@ -22,8 +22,8 @@ class ModeTipBanner extends StatefulWidget {
   final ValueListenable<TextEditingValue> composer;
   final bool isRecording;
 
-  /// Reads how much the learner has used each mode in a language.
-  final Future<ModeTipUsage> Function(String language) readUsage;
+  /// Reads how much the learner has used each mode in the session's language.
+  final Future<ModeTipUsage> Function(ModeTipSignals signals) readUsage;
 
   const ModeTipBanner({
     super.key,
@@ -65,7 +65,7 @@ class ModeTipBannerState extends State<ModeTipBanner> {
 
     try {
       await ModeTipStore.ready;
-      final usage = await widget.readUsage(signals.language);
+      final usage = await widget.readUsage(signals);
       if (!mounted || generation != _generation) return;
 
       final shownHere = ModeTipStore.shownIn(signals.roomId);
@@ -80,6 +80,13 @@ class ModeTipBannerState extends State<ModeTipBanner> {
       );
       if (tip != null && shownHere == null) {
         await ModeTipStore.markShown(signals.roomId, tip, now);
+        if (!mounted || generation != _generation) return;
+      }
+      // The learner used the mode the tip pointed to. Recorded like a close,
+      // so the tip stays away when a reopened chat has not loaded the message
+      // that did it.
+      if (tip == null && shownHere != null) {
+        await ModeTipStore.dismiss(signals.roomId);
         if (!mounted || generation != _generation) return;
       }
       _setTip(tip);

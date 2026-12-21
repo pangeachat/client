@@ -37,9 +37,8 @@ extension ModeTipRoomExtension on Room {
       voiceMessages: ownMessages
           .where((event) => event.messageType == MessageTypes.Audio)
           .length,
-      canUseWordEmoji:
-          language == pangea.userController.userL2?.langCodeShort &&
-          pangea.subscriptionController.showSubscriptionGatedContent,
+      hasPro: pangea.subscriptionController.showSubscriptionGatedContent,
+      isLearnerL2: language == pangea.userController.userL2?.langCodeShort,
     );
   }
 }

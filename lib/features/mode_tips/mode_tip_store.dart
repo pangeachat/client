@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/features/mode_tips/mode_tip_enum.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
 /// Per-device record of which session showed which tip, which tips were
 /// closed, and when a tip last appeared. Local, like the keyboard prompt's
@@ -27,14 +28,22 @@ abstract final class ModeTipStore {
 
   static Future<void> _hydrate() async {
     final prefs = await SharedPreferences.getInstance();
-    final shownJson = prefs.getString(_shownKey);
-    final shownByName = shownJson == null
-        ? <String, dynamic>{}
-        : jsonDecode(shownJson) as Map<String, dynamic>;
     _shown = {};
-    for (final entry in shownByName.entries) {
-      final tip = ModeTip.values.asNameMap()[entry.value];
-      if (tip != null) _shown[entry.key] = tip;
+    final shownJson = prefs.getString(_shownKey);
+    if (shownJson != null) {
+      try {
+        final shownByName = jsonDecode(shownJson) as Map<String, dynamic>;
+        for (final entry in shownByName.entries) {
+          final tip = ModeTip.values.asNameMap()[entry.value];
+          if (tip != null) _shown[entry.key] = tip;
+        }
+      } catch (e, s) {
+        // An unreadable record is reported and cleared; keeping it would turn
+        // the tips off on this device for good.
+        ErrorHandler.logError(e: e, s: s, data: {'key': _shownKey});
+        _shown = {};
+        await prefs.remove(_shownKey);
+      }
     }
     _dismissed = prefs.getStringList(_dismissedKey) ?? [];
     final lastShownMs = prefs.getInt(_lastShownKey);

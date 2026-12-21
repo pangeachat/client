@@ -37,6 +37,17 @@ void main() {
     expect(ModeTipStore.isDismissedIn('!b:test'), isFalse);
   });
 
+  test('an unreadable record is cleared instead of blocking tips', () async {
+    SharedPreferences.setMockInitialValues({
+      'mode_tip_shown_by_room': 'not json',
+    });
+    await reload();
+    expect(ModeTipStore.shownIn('!a:test'), isNull);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('mode_tip_shown_by_room'), isNull);
+  });
+
   test('the oldest sessions are forgotten first', () async {
     await ModeTipStore.ready;
     final at = DateTime(2026, 12, 21);
