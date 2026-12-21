@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/expiring_storage_box.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_download.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_merge.dart';
@@ -221,6 +222,10 @@ class CallAudioMergeCoordinator {
   bool _disposed = false;
   Timer? _drainTimer;
   bool _started = false;
+
+  /// The [ErrorHandler.logErrorOnce] key prefix a give-up spends, once per
+  /// call per app session, so a test can find it.
+  static const gaveUpKey = 'call_audio_merge_gave_up';
 
   // Index payload keys.
   static const _kFirstSeenAt = 'firstSeenAt';
@@ -510,7 +515,10 @@ class CallAudioMergeCoordinator {
           ),
           tracker,
         );
-      } on FormatException {
+      } on FormatException catch (e, s) {
+        // Both halves are written by this app, so bytes it cannot decode are
+        // a fault in the writer or the transfer, and the merge is lost.
+        _reportGaveUp(key, 'undecodable_half', cause: e, stack: s);
         await _retireTerminal(
           key,
           'undecodable half bytes (immutable bad input)',
@@ -599,12 +607,12 @@ class CallAudioMergeCoordinator {
       );
     } on _StageTimeout {
       // Step 9: a hung stage. Transient; the permit stays held via the tracker.
-      await _recordTransient(key);
-    } catch (_) {
+      await _recordTransient(key, reason: 'stage_timeout');
+    } catch (e, s) {
       // Step 9: fetch/download/upload/send threw, or a runtime mix failure.
       // TRANSIENT -- deliberately NOT a terminal catch (only the narrow
       // FormatException around the mix stage is terminal).
-      await _recordTransient(key);
+      await _recordTransient(key, reason: 'stage_failed', cause: e, stack: s);
     } finally {
       // Permit-until-settle: release only when the last underlying stage future
       // settles. A hung stage's future is still pending here, so its permit is
@@ -683,7 +691,7 @@ class CallAudioMergeCoordinator {
       complete: true,
     );
     if (sentId == null) {
-      await _recordTransient(key);
+      await _recordTransient(key, reason: 'send_unconfirmed');
       return;
     }
     await _index.remove(key);
@@ -803,7 +811,15 @@ class CallAudioMergeCoordinator {
   /// expired one is left gone (never resurrected with a fresh `firstSeenAt`),
   /// so a failure cannot renew a call's TTL lease -- creating an entry is
   /// `_keepPending`'s index-before-await job alone.
-  Future<void> _recordTransient(String key) async {
+  ///
+  /// The attempt that crosses [attemptCap] is reported with [reason], since
+  /// quarantine means no device will merge this call again.
+  Future<void> _recordTransient(
+    String key, {
+    required String reason,
+    Object? cause,
+    StackTrace? stack,
+  }) async {
     final existing = await _index.read(key);
     if (existing == null) return;
     final now = _clock();
@@ -814,6 +830,15 @@ class CallAudioMergeCoordinator {
     }
     final attemptCount = (_intOf(existing, _kAttemptCount) ?? 0) + 1;
     final quarantined = attemptCount > attemptCap;
+    if (quarantined && existing[_kQuarantined] != true) {
+      _reportGaveUp(
+        key,
+        reason,
+        cause: cause,
+        stack: stack,
+        attempts: attemptCount,
+      );
+    }
     final nextRetryAt = now.add(_backoff(attemptCount));
     unawaited(
       _writeEntry(
@@ -913,6 +938,35 @@ class CallAudioMergeCoordinator {
       Logs().i('Call audio merge retired terminal ($key): ${decided.reason}');
     }
     await _index.remove(key);
+  }
+
+  /// Reports that [key]'s merged audio is lost, once per call per app session
+  /// (a later sync can re-index a retired call and fail it the same way).
+  ///
+  /// Reason codes and the cause's type only. The key holds the room id, a
+  /// credential for the call (org voice-video-calls doc), and a caught
+  /// error's text can carry a request URL that holds it too, so neither the
+  /// key nor the cause itself reaches the report.
+  void _reportGaveUp(
+    String key,
+    String reason, {
+    Object? cause,
+    StackTrace? stack,
+    int? attempts,
+  }) {
+    unawaited(
+      ErrorHandler.logErrorOnce(
+        key: '$gaveUpKey:$key',
+        e: CallAudioMergeGaveUp(reason),
+        s: stack,
+        data: {
+          'reason': reason,
+          'causeType': ?cause?.runtimeType.toString(),
+          'attempts': ?attempts,
+        },
+        tags: {'call_audio_merge_reason': reason},
+      ),
+    );
   }
 
   Future<void> _retireTerminal(String key, String why) async {
@@ -1105,6 +1159,17 @@ class _Attempt {
 /// underlying future is still pending when a pass ends (a hung stage).
 class _StageTracker {
   Future<void>? last;
+}
+
+/// What a lost call-audio merge is reported to Sentry as: one type, so every
+/// give-up lands in one issue and the `call_audio_merge_reason` tag splits it.
+class CallAudioMergeGaveUp implements Exception {
+  final String reason;
+
+  const CallAudioMergeGaveUp(this.reason);
+
+  @override
+  String toString() => "Gave up merging a call's audio halves ($reason)";
 }
 
 /// Thrown by [CallAudioMergeCoordinator._stage] when a stage exceeds its
