@@ -778,6 +778,26 @@ void main() {
     }
   });
 
+  test('a new word written two ways in one message is one new word', () async {
+    final (service, _, _) = await loggedInService();
+    await service.initCompleter.future.timeout(const Duration(seconds: 10));
+    final sent = [
+      use(lemma: 'hola', xp: 5, ts: at(0)),
+      use(lemma: 'Hola', xp: 3, ts: at(1)),
+      use(lemma: 'perro', ts: at(2)),
+    ];
+    await service.updateLocalAnalytics(AnalyticsUpdate(sent), testLang);
+
+    expect(
+      await service.getNewConstructCount(
+        sent,
+        ConstructTypeEnum.vocab,
+        testLang,
+      ),
+      2,
+    );
+  });
+
   test('a blocked spelling does not stop the word\'s other spelling earning, '
       'in either order', () async {
     final blocked = use(lemma: 'casa', ts: at(0)).identifier;

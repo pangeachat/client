@@ -875,24 +875,27 @@ class AnalyticsDataService {
         )
         .toList();
 
-    final Map<ConstructIdentifier, int> constructPoints = {};
+    // Per word, not per spelling: the stored XP read below covers every
+    // spelling of the word, so the message's XP is totalled the same way.
+    final Map<String, ConstructIdentifier> wordIds = {};
+    final Map<String, int> wordPoints = {};
     for (final use in uses) {
-      constructPoints[use.identifier] ??= 0;
-      constructPoints[use.identifier] =
-          constructPoints[use.identifier]! + use.xp;
+      final word = use.identifier.string;
+      wordIds[word] ??= use.identifier;
+      wordPoints[word] = (wordPoints[word] ?? 0) + use.xp;
     }
 
     final constructs = await getConstructUses(
-      constructPoints.keys.toList(),
+      wordIds.values.toList(),
       language,
     );
 
     int newConstructCount = 0;
-    for (final entry in constructPoints.entries) {
+    for (final entry in wordPoints.entries) {
       // A word that gained nothing, such as a flagged one left as written, is
       // not a word the learner just collected.
       if (entry.value == 0) continue;
-      final construct = constructs[entry.key]!;
+      final construct = constructs[wordIds[entry.key]!]!;
       if (construct.points == entry.value) {
         newConstructCount++;
       }
