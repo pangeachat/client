@@ -1045,6 +1045,53 @@ void main() {
         expect(screen.ended, ['CALL-1:failed']);
         expect(screen.audio, ['return']);
       });
+
+      testWidgets('but not while another call is live', (tester) async {
+        final room = heldChat(age: const Duration(minutes: 2));
+        final screen = _FakeCallScreen();
+        await pumpBanner(tester, callScreen: screen);
+        final state = tester.state<MatrixState>(find.byType(_TestMatrix));
+        state.activeCall.value = _AnsweredCall(ring(room, id: r'$other'));
+
+        await send(tester, screen, 'incoming');
+        await send(tester, screen, 'answer');
+        await settleRead(tester);
+
+        expect(screen.ended, ['CALL-1:unanswered']);
+        expect(screen.audio, isEmpty, reason: 'the live call still uses it');
+      });
+    });
+
+    // The app ends the call screen as the caller gives up, and the learner's
+    // answer can cross that on its way back.
+    group('answered just after the ring went away', () {
+      testWidgets('starts no call and gives the audio back', (tester) async {
+        final room = heldChat();
+        callerMembership(room, present: true);
+        final screen = _FakeCallScreen();
+        await pumpBanner(tester, callScreen: screen);
+        await showOnCallScreen(tester, screen);
+
+        callerMembership(room, present: false, id: r'$mem2');
+        await tester.pumpAndSettle();
+        expect(screen.ended, ['CALL-1:remoteEnded']);
+
+        await tester.runAsync(
+          () => screen.receive(
+            MethodCall('answer', {
+              'uuid': 'CALL-1',
+              'roomId': roomId,
+              'eventId': '\$ring',
+              'account': client.clientName,
+            }),
+          ),
+        );
+        await tester.pump();
+
+        final state = tester.state<MatrixState>(find.byType(_TestMatrix));
+        expect(state.activeCall.value, isNull);
+        expect(screen.audio, ['return']);
+      });
     });
   });
 }

@@ -249,6 +249,10 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
   /// tap can beat the read. True is answer, false is decline.
   final Map<String, bool> _chosenOnCallScreen = {};
 
+  /// Rings [_onCallScreenRing] is reading, by ring event id. A choice is kept
+  /// only for these: no one else would act on it.
+  final Set<String> _readingOnCallScreen = {};
+
   final List<StreamSubscription<Object>> _callScreenSubs = [];
 
   /// Ends the call screen for [ring] as this prompt puts the ring away: its
@@ -310,7 +314,9 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
     // Before the read: a room this device has not synced yet can only arrive
     // through sync.
     if (account != null) _keepSyncingFor(screenRing, account);
+    _readingOnCallScreen.add(screenRing.eventId);
     final ring = account == null ? null : await _readRing(account, screenRing);
+    _readingOnCallScreen.remove(screenRing.eventId);
     if (!mounted) return;
     // Taken now, so a ring that cannot come up leaves no choice behind.
     final choice = _chosenOnCallScreen.remove(screenRing.eventId);
@@ -408,9 +414,16 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
   void _onCallScreenAnswer(CallScreenRing screenRing) {
     final ring = _ringing;
     if (ring == null || ring.event.eventId != screenRing.eventId) {
-      // Still being read, or the ring is gone. [_onCallScreenRing] acts on the
-      // choice once the read finishes, and ends the call screen if it cannot.
-      _chosenOnCallScreen[screenRing.eventId] = true;
+      if (_readingOnCallScreen.contains(screenRing.eventId)) {
+        // [_onCallScreenRing] acts on the choice once the read finishes, and
+        // ends the call screen if it cannot.
+        _chosenOnCallScreen[screenRing.eventId] = true;
+      } else {
+        // The ring is gone, and its call screen was ended as it went: the
+        // answer crossed that. It starts no call, so the audio session the
+        // call screen took for it goes back.
+        _returnAudioSessionIfIdle();
+      }
       return;
     }
     _answerOnCallScreen(screenRing, ring);
@@ -522,7 +535,7 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
     final ring = _ringing;
     if (ring != null && ring.event.eventId == end.ring.eventId) {
       _decline(ring);
-    } else {
+    } else if (_readingOnCallScreen.contains(end.ring.eventId)) {
       _chosenOnCallScreen[end.ring.eventId] = false;
     }
   }
