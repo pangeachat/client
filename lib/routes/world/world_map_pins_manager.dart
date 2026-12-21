@@ -451,6 +451,10 @@ class WorldMapPinsManager {
     var filled = false;
     try {
       for (final room in pending) {
+        // The map outlives sign-out, and so can a sweep it started: the rooms
+        // after a sign-out would each send a request with no access token
+        // (CLIENT-F0R, CLIENT-DVN). A signed-out account has no seats to fill.
+        if (!client.isLogged()) break;
         try {
           // `cache: true` is load-bearing: it defaults to `encrypted`, and
           // without it the SDK returns the members without writing them into
@@ -464,6 +468,9 @@ class WorldMapPinsManager {
           _participantsLoadedAtCount[room.id] = room.summary.mJoinedMemberCount;
           filled = true;
         } catch (e, s) {
+          // silent-ok: sign-out landed while this room's members were loading,
+          // so the request went out with no token; nothing in code can fix it.
+          if (!client.isLogged()) break;
           // A room that won't load its members keeps the fallback seats it
           // already had; the throttle above paces the retry.
           ErrorHandler.logError(e: e, s: s, data: {'roomId': room.id});
