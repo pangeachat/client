@@ -4,14 +4,11 @@ import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/authentication/server_sign_out_report.dart';
 import 'package:fluffychat/features/shared_signin/shared_signin_web.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/utils/error_handler.dart';
-import 'package:fluffychat/utils/init_with_restore.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/fluffy_chat_app.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
@@ -102,18 +99,6 @@ Future<void> logOutIfSignedIn(Client client) async {
   if (!client.isLogged()) return;
   client.markSignOutChosen();
   await client.logout();
-  // Else a database that later fails to open would be restored from it, to a
-  // session the learner ended (#9721).
-  try {
-    await InitWithRestoreExtension.deleteSessionBackup(client.clientName);
-  } catch (e, s) {
-    ErrorHandler.logError(
-      e: e,
-      s: s,
-      data: {'client_name': client.clientName},
-      level: SentryLevel.warning,
-    );
-  }
 }
 
 /// The logout ordering: save cached analytics, then NON-DESTRUCTIVELY flush this

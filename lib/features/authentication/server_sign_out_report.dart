@@ -1,9 +1,12 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/utils/init_with_restore.dart';
 
 /// Why the homeserver ended this device's session.
 enum ServerSignOutReason {
@@ -69,7 +72,29 @@ extension ServerSignOutReportExtension on Client {
   /// server has ended the session, that sync is answered `M_UNKNOWN_TOKEN`
   /// like a session the server ended on its own. The mark expires, so a
   /// failed deletion does not silence a later real one for long.
-  void markSignOutChosen() => _chosenSignOutAt[this] = DateTime.now();
+  ///
+  /// It also deletes the account's session backup, before the logout that
+  /// may fail: else a database that later fails to open would be restored
+  /// from it, to a session the learner ended (#9721).
+  void markSignOutChosen() {
+    _chosenSignOutAt[this] = DateTime.now();
+    final name = clientName;
+    unawaited(
+      deleteSessionBackup(name).catchError(
+        (Object e, StackTrace s) => ErrorHandler.logError(
+          e: e,
+          s: s,
+          data: {'client_name': name, 'reason': 'session_backup_not_deleted'},
+          level: SentryLevel.warning,
+        ),
+      ),
+    );
+  }
+
+  /// Replaced by tests, where the platform keeps no session backup.
+  @visibleForTesting
+  static Future<void> Function(String clientName) deleteSessionBackup =
+      InitWithRestoreExtension.deleteSessionBackup;
 
   bool get _signOutWasChosen => _within(_chosenSignOutAt[this]);
 
