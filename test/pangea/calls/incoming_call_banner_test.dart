@@ -951,5 +951,100 @@ void main() {
         reason: 'the learner already took it off the call screen',
       );
     });
+
+    // The call screen goes up from the push alone, so the learner can act on
+    // it before the ring has been read.
+    group('acted on while the ring is still being read', () {
+      Future<void> send(
+        WidgetTester tester,
+        _FakeCallScreen screen,
+        String m, {
+        bool answered = false,
+      }) => tester.runAsync(
+        () => screen.receive(
+          MethodCall(m, {
+            'uuid': 'CALL-1',
+            'roomId': roomId,
+            'eventId': '\$ring',
+            'account': client.clientName,
+            'answered': answered,
+          }),
+        ),
+      );
+
+      bool declined() => FakeMatrixApi.calledEndpoints.keys.any(
+        (k) => k.contains('/send/${PangeaEventTypes.callDecline}/'),
+      );
+
+      testWidgets('answered, then hung up: no call, and the caller is told', (
+        tester,
+      ) async {
+        final room = heldChat();
+        callerMembership(room, present: true);
+        final screen = _FakeCallScreen();
+        await pumpBanner(tester, callScreen: screen);
+
+        await send(tester, screen, 'incoming');
+        await send(tester, screen, 'answer');
+        await send(tester, screen, 'end', answered: true);
+        expect(screen.audio, [
+          'return',
+        ], reason: 'the answer took the audio engine for no call');
+        await settleRead(tester);
+
+        final state = tester.state<MatrixState>(find.byType(_TestMatrix));
+        expect(state.activeCall.value, isNull, reason: 'they hung up');
+        expect(declined(), isTrue);
+      });
+
+      testWidgets('answered, and the read finishes: the call starts', (
+        tester,
+      ) async {
+        final room = heldChat();
+        callerMembership(room, present: true);
+        final screen = _FakeCallScreen();
+        await pumpBanner(tester, callScreen: screen);
+
+        await send(tester, screen, 'incoming');
+        await send(tester, screen, 'answer');
+        await settleRead(tester);
+
+        final state = tester.state<MatrixState>(find.byType(_TestMatrix));
+        expect(state.activeCall.value, isNotNull);
+        expect(screen.audio, ['take']);
+        expect(declined(), isFalse);
+      });
+
+      testWidgets('answered, and the ring is already over: audio goes back', (
+        tester,
+      ) async {
+        heldChat(age: const Duration(minutes: 2));
+        final screen = _FakeCallScreen();
+        await pumpBanner(tester, callScreen: screen);
+
+        await send(tester, screen, 'incoming');
+        await send(tester, screen, 'answer');
+        await settleRead(tester);
+
+        expect(screen.ended, ['CALL-1:unanswered']);
+        expect(screen.audio, ['return']);
+      });
+
+      testWidgets('answered, and the ring cannot be found: audio goes back', (
+        tester,
+      ) async {
+        // Held, but the server has no such ring: the read fails.
+        client.rooms.add(directChat());
+        final screen = _FakeCallScreen();
+        await pumpBanner(tester, callScreen: screen);
+
+        await send(tester, screen, 'incoming');
+        await send(tester, screen, 'answer');
+        await settleRead(tester);
+
+        expect(screen.ended, ['CALL-1:failed']);
+        expect(screen.audio, ['return']);
+      });
+    });
   });
 }
