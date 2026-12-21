@@ -1902,7 +1902,6 @@
     "welcome": "بەخێربێیت",
     "courseRequest": "داواکاری خول",
     "onboarding": "دەستپێکردن",
-    "selectImageFromDevice": "وێنە لە ئامێرەکەت هەڵبژێرە",
     "dinoAvatarLabel": "دیناسۆرێک بە چاویلکەی خۆرەوە",
     "bearAvatarLabel": "ورچێکی دۆستانە",
     "squidAvatarLabel": "مریشکە ماسییەک بە هێدفۆنەوە",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "دەنگەکانی پانجیا",
     "voiceSample": "سڵاو! ئەمە شێوازی دەنگی منە.",
     "playVoiceSample": "نموونەیەک لێبدە",
-    "noDeviceVoices": "ئەم ئامێرە هیچ دەنگێکی {language}ی نییە."
+    "noDeviceVoices": "ئەم ئامێرە هیچ دەنگێکی {language}ی نییە.",
+    "addYourPhoto": "وێنەکەت زیاد بکە",
+    "safeProfilePhotoTip": "وێنەیەک هەڵبژێرە کە دڵخۆش بیت هاوپۆلەکانت بیبینن. پێویست ناکات وێنەی ڕوخسارت بێت.",
+    "aboutMeSuggestion": "حەزت لە قسەکردن لەسەر چییە؟ خولیای تایبەت، خواردن، مۆسیقا، پلانەکانی گەشت...",
+    "completeProfileNudge": "وێنەیەک و ژیاننامەیەک زیاد بکە بۆ ئەوەی هاوبەشەکانت بتناسن.",
+    "orPickAnAvatar": "یان وێنەیەکی سیمبولی هەڵبژێرە"
 }

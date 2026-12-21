@@ -9967,7 +9967,6 @@
     "welcome": "Sveiki atvykę",
     "courseRequest": "Kurso prašymas",
     "onboarding": "Įvedimas",
-    "selectImageFromDevice": "Pasirinkite vaizdą iš įrenginio",
     "dinoAvatarLabel": "Dinozauras su akinių nuo saulės",
     "bearAvatarLabel": "Draugiškas lokys",
     "squidAvatarLabel": "Kalmaras su ausinėmis",
@@ -10002,10 +10001,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10821,5 +10816,10 @@
     "serverVoicesHeader": "Pangea balsai",
     "voiceSample": "Sveiki! Štai kaip aš skambau.",
     "playVoiceSample": "Groti pavyzdį",
-    "noDeviceVoices": "Šis įrenginys neturi {language} balsų."
+    "noDeviceVoices": "Šis įrenginys neturi {language} balsų.",
+    "addYourPhoto": "Pridėkite savo nuotrauką",
+    "safeProfilePhotoTip": "Pasirinkite nuotrauką, kurią norėtumėte, kad matytų klasės draugai. Tai nebūtinai turi būti jūsų veidas.",
+    "aboutMeSuggestion": "Apie ką mėgstate kalbėti? Pomėgiai, maistas, muzika, kelionių planai...",
+    "completeProfileNudge": "Pridėkite nuotrauką ir biografiją, kad partneriai galėtų jus pažinti.",
+    "orPickAnAvatar": "arba pasirinkite avatarą"
 }

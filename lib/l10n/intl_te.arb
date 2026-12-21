@@ -10136,7 +10136,6 @@
     "welcome": "స్వాగతం",
     "courseRequest": "కోర్సు అభ్యర్థన",
     "onboarding": "ఆన్‌బోర్డింగ్",
-    "selectImageFromDevice": "పరికరంలో నుండి చిత్రం ఎంచుకోండి",
     "dinoAvatarLabel": "చశ్మా ధరించిన డైనోసార్",
     "bearAvatarLabel": "ఒక స్నేహపూర్వక తాబేలు",
     "squidAvatarLabel": "హెడ్‌ఫోన్లు ధరించిన ఒక స్క్విడ్",
@@ -10171,10 +10170,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10990,5 +10985,10 @@
     "serverVoicesHeader": "పాంగియా వాయిస్‌లు",
     "voiceSample": "నమస్కారం! నేను ఇలా వినిపిస్తాను.",
     "playVoiceSample": "నమూనాను ప్లే చేయండి",
-    "noDeviceVoices": "ఈ పరికరంలో {language} వాయిస్‌లు లేవు."
+    "noDeviceVoices": "ఈ పరికరంలో {language} వాయిస్‌లు లేవు.",
+    "addYourPhoto": "మీ ఫోటోను జోడించండి",
+    "safeProfilePhotoTip": "మీ క్లాస్‌మేట్స్ చూడటానికి మీరు సంతోషించే ఫోటోను ఎంచుకోండి. అది మీ ముఖం కానవసరం లేదు.",
+    "aboutMeSuggestion": "మీరు దేని గురించి మాట్లాడటానికి ఇష్టపడతారు? అభిరుచులు, ఆహారం, సంగీతం, ప్రయాణ ప్రణాళికలు...",
+    "completeProfileNudge": "భాగస్వాములు మిమ్మల్ని తెలుసుకోవడానికి ఫోటో మరియు బయోను జోడించండి.",
+    "orPickAnAvatar": "లేదా అవతార్‌ను ఎంచుకోండి"
 }

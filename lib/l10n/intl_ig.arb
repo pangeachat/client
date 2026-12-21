@@ -1902,7 +1902,6 @@
     "welcome": "Nnọọ",
     "courseRequest": "Arịrịọ ọmụmụ",
     "onboarding": "Ịbanye",
-    "selectImageFromDevice": "Họrọ onyonyo site na ngwaọrụ",
     "dinoAvatarLabel": "Dinosaur nwere ugogbe anya anwụ",
     "bearAvatarLabel": "Anụ ọhịa bea enyi na enyi",
     "squidAvatarLabel": "Squid na-eyi ekweisi",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Olu Pangea",
     "voiceSample": "Ndewo! Nke a bụ otu m si ada ụda.",
     "playVoiceSample": "Kpọọ ihe nlele",
-    "noDeviceVoices": "Ngwaọrụ a enweghị olu {language}."
+    "noDeviceVoices": "Ngwaọrụ a enweghị olu {language}.",
+    "addYourPhoto": "Tinye foto gị",
+    "safeProfilePhotoTip": "Họrọ foto ị ga-enwe obi ụtọ ka ụmụ klas gị hụ. Ọ gaghị abụ ihu gị.",
+    "aboutMeSuggestion": "Kedu ihe ị chọrọ ikwu maka ya? Ihe omume ntụrụndụ, nri, egwu, atụmatụ njem…",
+    "completeProfileNudge": "Tinye foto na bio ka ndị mmekọ wee mara gị.",
+    "orPickAnAvatar": "ma ọ bụ họrọ avatar"
 }

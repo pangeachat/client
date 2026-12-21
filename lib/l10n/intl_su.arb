@@ -1902,7 +1902,6 @@
     "welcome": "Wilujeng sumping",
     "courseRequest": "Panyuhun kursus",
     "onboarding": "Onboarding",
-    "selectImageFromDevice": "Pilih gambar tina alat",
     "dinoAvatarLabel": "Dinosaurus nganggo kacamata hideung",
     "bearAvatarLabel": "Beruang anu ramah",
     "squidAvatarLabel": "Cumi-cumi nganggo headphone",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Sora Pangea",
     "voiceSample": "Halo! Kieu sora abdi.",
     "playVoiceSample": "Putar conto",
-    "noDeviceVoices": "Alat ieu teu gaduh sora {language}."
+    "noDeviceVoices": "Alat ieu teu gaduh sora {language}.",
+    "addYourPhoto": "Tambihkeun poto anjeun",
+    "safeProfilePhotoTip": "Pilih poto nu anjeun resep ditingali ku batur sakelas. Teu kudu beungeut anjeun.",
+    "aboutMeSuggestion": "Naon nu anjeun resep dibahas? Hobi, kadaharan, musik, rencana perjalanan...",
+    "completeProfileNudge": "Tambihkeun poto sareng biografi supados mitra tiasa wawuh ka anjeun.",
+    "orPickAnAvatar": "atawa pilih avatar"
 }

@@ -1902,7 +1902,6 @@
     "welcome": "Xoş gəlmisiniz",
     "courseRequest": "Kurs sorğusu",
     "onboarding": "Bələdçi",
-    "selectImageFromDevice": "Cihazdan şəkil seçin",
     "dinoAvatarLabel": "Günəş eynəkli dinozavr",
     "bearAvatarLabel": "Dostcanlı ayı",
     "squidAvatarLabel": "Qulaqlıqlı kalmar",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Pangea səsləri",
     "voiceSample": "Salam! Mən belə səslənirəm.",
     "playVoiceSample": "Nümunəni çal",
-    "noDeviceVoices": "Bu cihazda {language} səsləri yoxdur."
+    "noDeviceVoices": "Bu cihazda {language} səsləri yoxdur.",
+    "addYourPhoto": "Şəklinizi əlavə edin",
+    "safeProfilePhotoTip": "Sinif yoldaşlarınızın görməsindən məmnun olacağınız bir şəkil seçin. Üzünüzün şəkli olmaq məcburiyyətində deyil.",
+    "aboutMeSuggestion": "Nə haqqında danışmağı xoşlayırsınız? Hobbilər, yemək, musiqi, səyahət planları…",
+    "completeProfileNudge": "Tərəfdaşların sizi tanıması üçün bir şəkil və bio əlavə edin.",
+    "orPickAnAvatar": "və ya avatar seçin"
 }

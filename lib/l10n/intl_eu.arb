@@ -9192,7 +9192,6 @@
     "welcome": "Ongi etorri",
     "courseRequest": "Ikastaro eskaera",
     "onboarding": "Onboarding",
-    "selectImageFromDevice": "Aukeratu irudia gailutik",
     "dinoAvatarLabel": "Eguzkitako betaurrekoak dituen dinosauro bat",
     "bearAvatarLabel": "Laguntzaile bat den hartz bat",
     "squidAvatarLabel": "Entzuleak daramatzan kalamar bat",
@@ -9227,10 +9226,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10046,5 +10041,10 @@
     "serverVoicesHeader": "Pangea ahotsak",
     "voiceSample": "Kaixo! Horrela entzuten naiz.",
     "playVoiceSample": "Erreproduzitu lagin bat",
-    "noDeviceVoices": "Gailu honek ez du {language} ahotsik."
+    "noDeviceVoices": "Gailu honek ez du {language} ahotsik.",
+    "addYourPhoto": "Gehitu zure argazkia",
+    "safeProfilePhotoTip": "Aukeratu ikaskideek ikustea gustatuko zaizun argazki bat. Ez du zertan zure aurpegia izan.",
+    "aboutMeSuggestion": "Zertaz hitz egitea gustatzen zaizu? Zaletasunak, janaria, musika, bidaia-planak...",
+    "completeProfileNudge": "Gehitu argazki bat eta biografia bat, bikotekideek zu ezagutu ahal izateko.",
+    "orPickAnAvatar": "edo aukeratu avatar bat"
 }

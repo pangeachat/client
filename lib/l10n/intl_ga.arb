@@ -9203,7 +9203,6 @@
     "welcome": "Fáilte",
     "courseRequest": "Iarratas ar chúrsa",
     "onboarding": "Tús",
-    "selectImageFromDevice": "Roghnaigh íomhá ón bhfeiste",
     "dinoAvatarLabel": "Dínosaur le spéaclaí gréine",
     "bearAvatarLabel": "Bear cairdiúil",
     "squidAvatarLabel": "Sceallóga ag caitheamh cluasáin",
@@ -9238,10 +9237,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10057,5 +10052,10 @@
     "serverVoicesHeader": "Guthanna Pangea",
     "voiceSample": "Dia duit! Seo mar a fhuaimeann mé.",
     "playVoiceSample": "Seinn sampla",
-    "noDeviceVoices": "Níl aon ghuthanna {language} ag an ngléas seo."
+    "noDeviceVoices": "Níl aon ghuthanna {language} ag an ngléas seo.",
+    "addYourPhoto": "Cuir do ghrianghraf leis",
+    "safeProfilePhotoTip": "Roghnaigh grianghraf a mbeifeá sásta go bhfeicfeadh do chomhghleacaithe ranga é. Ní gá gurb é d'aghaidh é.",
+    "aboutMeSuggestion": "Cad is maith leat a phlé? Caitheamh aimsire, bia, ceol, pleananna taistil…",
+    "completeProfileNudge": "Cuir grianghraf agus beathaisnéis leis ionas go mbeidh aithne ag comhpháirtithe ort.",
+    "orPickAnAvatar": "nó roghnaigh avatar"
 }

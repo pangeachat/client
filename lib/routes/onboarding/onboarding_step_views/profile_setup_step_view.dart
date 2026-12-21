@@ -9,6 +9,7 @@ import 'package:matrix/matrix.dart';
 import 'package:mime/mime.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/preset_avatar_picker.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_state_controller.dart';
@@ -44,6 +45,7 @@ class ProfileSetupStepViewState extends State<ProfileSetupStepView> {
   late final ProfileSetupOnboardingStep _step;
 
   final TextEditingController _displayNameController = TextEditingController();
+  final TextEditingController _aboutController = TextEditingController();
 
   final ValueNotifier<AvatarInfo> _avatarNotifier = ValueNotifier(AvatarInfo());
 
@@ -54,6 +56,7 @@ class ProfileSetupStepViewState extends State<ProfileSetupStepView> {
     super.initState();
     _step = widget.step;
     _displayNameController.addListener(_setDisplayName);
+    _aboutController.text = _step.state.about ?? _step.savedAbout;
     _setDefaultProfileInfo();
   }
 
@@ -62,6 +65,7 @@ class ProfileSetupStepViewState extends State<ProfileSetupStepView> {
     _debounce?.cancel();
     _displayNameController.removeListener(_setDisplayName);
     _displayNameController.dispose();
+    _aboutController.dispose();
     _avatarNotifier.dispose();
     super.dispose();
   }
@@ -158,9 +162,13 @@ class ProfileSetupStepViewState extends State<ProfileSetupStepView> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  // `explicitChildNodes` keeps the texts under the photo
+                  // button as their own nodes, read after it, rather than
+                  // folded into this label ahead of it.
                   Semantics(
                     label: L10n.of(context).changeYourAvatar,
                     container: true,
+                    explicitChildNodes: true,
                     child: ValueListenableBuilder(
                       valueListenable: _avatarNotifier,
                       builder: (context, _, _) {
@@ -171,70 +179,56 @@ class ProfileSetupStepViewState extends State<ProfileSetupStepView> {
                         return Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            SizedBox(
-                              height: 110.0,
-                              width: 110.0,
-                              child: Stack(
-                                alignment: Alignment.center,
-                                children: [
-                                  ClipRRect(
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(100.0),
+                              child: ExcludeSemantics(
+                                child: Container(
+                                  width: 100.0,
+                                  height: 100.0,
+                                  decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(100.0),
-                                    child: ExcludeSemantics(
-                                      child: Container(
-                                        width: 100.0,
-                                        height: 100.0,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            100.0,
-                                          ),
-                                          color: theme.disabledColor,
-                                        ),
-                                        child: avatarUrl != null
-                                            ? ImageByUrl(
-                                                width: 100.0,
-                                                imageUrl: avatarUrl,
-                                              )
-                                            : avatarBytes != null
-                                            ? Image.memory(
-                                                avatarBytes,
-                                                fit: BoxFit.cover,
-                                                semanticLabel: L10n.of(
-                                                  context,
-                                                ).avatarPreview,
-                                              )
-                                            : SizedBox(),
-                                      ),
-                                    ),
+                                    color: theme.disabledColor,
                                   ),
-                                  Positioned(
-                                    right: 0,
-                                    bottom: 0,
-                                    child: Semantics(
-                                      label: L10n.of(
-                                        context,
-                                      ).selectImageFromDevice,
-                                      container: true,
-                                      child: IconButton.filled(
-                                        tooltip: L10n.of(
-                                          context,
-                                        ).changeYourAvatar,
-                                        icon: Icon(Icons.file_upload_outlined),
-                                        onPressed: _uploadAvatarImage,
-                                        style: IconButton.styleFrom(
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(
-                                              12.0,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                                  child: avatarUrl != null
+                                      ? ImageByUrl(
+                                          width: 100.0,
+                                          imageUrl: avatarUrl,
+                                        )
+                                      : avatarBytes != null
+                                      ? Image.memory(
+                                          avatarBytes,
+                                          fit: BoxFit.cover,
+                                          semanticLabel: L10n.of(
+                                            context,
+                                          ).avatarPreview,
+                                        )
+                                      : SizedBox(),
+                                ),
                               ),
                             ),
-                            SizedBox(height: 20.0),
+                            SizedBox(height: 16.0),
+                            FilledButton.tonalIcon(
+                              onPressed: _uploadAvatarImage,
+                              icon: Icon(Icons.add_a_photo_outlined),
+                              label: Text(L10n.of(context).addYourPhoto),
+                            ),
+                            SizedBox(height: 16.0),
+                            Text(
+                              L10n.of(context).orPickAnAvatar,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                            SizedBox(height: 8.0),
                             PresetAvatarRow(onSelected: _setAvatarUrl),
+                            SizedBox(height: 12.0),
+                            Text(
+                              L10n.of(context).safeProfilePhotoTip,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
                           ],
                         );
                       },
@@ -259,6 +253,33 @@ class ProfileSetupStepViewState extends State<ProfileSetupStepView> {
                         controller: _displayNameController,
                         maxLength: 50,
                       ),
+                    ),
+                  ),
+                  SizedBox(height: 12.0),
+                  ExcludeSemantics(
+                    child: Text(
+                      L10n.of(context).aboutMeHint,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 8.0),
+                  Semantics(
+                    label: L10n.of(context).aboutMeHint,
+                    container: true,
+                    child: TextField(
+                      controller: _aboutController,
+                      // Typing only: a tap that moves the cursor is no edit,
+                      // so it cannot write this page's copy of the bio over
+                      // one saved since.
+                      onChanged: _step.setAbout,
+                      decoration: InputDecoration(
+                        hintText: L10n.of(context).aboutMeSuggestion,
+                      ),
+                      minLines: 1,
+                      maxLines: 3,
+                      maxLength: UserConstants.aboutMaxLength,
                     ),
                   ),
                 ],

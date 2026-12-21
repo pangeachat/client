@@ -1902,7 +1902,6 @@
     "welcome": "Mirësevini",
     "courseRequest": "Kërkesë kursi",
     "onboarding": "Orientim",
-    "selectImageFromDevice": "Zgjidh imazh nga pajisja",
     "dinoAvatarLabel": "Një dinozaur me syze dielli",
     "bearAvatarLabel": "Një ari miqësor",
     "squidAvatarLabel": "Një kallamar me kufje",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Zërat Pangea",
     "voiceSample": "Përshëndetje! Kështu tingëlloj unë.",
     "playVoiceSample": "Luaj një mostër",
-    "noDeviceVoices": "Kjo pajisje nuk ka zëra {language}."
+    "noDeviceVoices": "Kjo pajisje nuk ka zëra {language}.",
+    "addYourPhoto": "Shto foton tënde",
+    "safeProfilePhotoTip": "Zgjidh një foto që je i lumtur ta shohin shokët e klasës. Nuk është e nevojshme të jetë fytyra jote.",
+    "aboutMeSuggestion": "Për çfarë të pëlqen të flasësh? Hobi, ushqim, muzikë, plane udhëtimi…",
+    "completeProfileNudge": "Shto një foto dhe një biografi në mënyrë që partnerët të të njohin.",
+    "orPickAnAvatar": "ose zgjidh një avatar"
 }

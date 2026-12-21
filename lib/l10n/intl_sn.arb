@@ -1902,7 +1902,6 @@
     "welcome": "Tikugashirei",
     "courseRequest": "Chikumbiro chekosi",
     "onboarding": "Kupinda",
-    "selectImageFromDevice": "Sarudza mufananidzo kubva pachigadzirwa",
     "dinoAvatarLabel": "Dinosaur ane magirazi ezuva",
     "bearAvatarLabel": "Bheya rine hushamwari",
     "squidAvatarLabel": "Squid yakapfeka mahedhifoni",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Mazwi ePangea",
     "voiceSample": "Mhoro! Ndizvo zvandinonzwika.",
     "playVoiceSample": "Ridza muenzaniso",
-    "noDeviceVoices": "Chigadzirwa ichi hachina mazwi e{language}."
+    "noDeviceVoices": "Chigadzirwa ichi hachina mazwi e{language}.",
+    "addYourPhoto": "Wedzera mufananidzo wako",
+    "safeProfilePhotoTip": "Sarudza mufananidzo waunofara kuti vaunodzidza navo vaone. Hazvifanirwe kuva chiso chako.",
+    "aboutMeSuggestion": "Unofarira kutaura nezvei? Zvaunofarira, chikafu, mimhanzi, zvirongwa zvekufamba…",
+    "completeProfileNudge": "Wedzera mufananidzo uye bio kuti vaunoshanda navo vakuzive.",
+    "orPickAnAvatar": "kana sarudza avatar"
 }

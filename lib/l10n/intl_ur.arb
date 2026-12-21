@@ -1902,7 +1902,6 @@
     "welcome": "خوش آمدید",
     "courseRequest": "کورس کی درخواست",
     "onboarding": "آن بورڈنگ",
-    "selectImageFromDevice": "آلہ سے تصویر منتخب کریں",
     "dinoAvatarLabel": "دھوپ کا چشمہ پہنے ایک ڈائنوسار",
     "bearAvatarLabel": "ایک دوستانہ ریچھ",
     "squidAvatarLabel": "ہیڈ فون پہنے ایک سکویڈ",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Pangea کی آوازیں",
     "voiceSample": "ہیلو! میری آواز ایسی ہے۔",
     "playVoiceSample": "ایک نمونہ چلائیں",
-    "noDeviceVoices": "اس ڈیوائس میں {language} کی کوئی آواز نہیں ہے۔"
+    "noDeviceVoices": "اس ڈیوائس میں {language} کی کوئی آواز نہیں ہے۔",
+    "addYourPhoto": "اپنی تصویر شامل کریں",
+    "safeProfilePhotoTip": "ایک ایسی تصویر منتخب کریں جسے آپ ہم جماعتوں کو دکھانے میں خوش ہوں۔ یہ آپ کا چہرہ ہونا ضروری نہیں ہے۔",
+    "aboutMeSuggestion": "آپ کس بارے میں بات کرنا پسند کرتے ہیں؟ مشاغل، کھانا، موسیقی، سفر کے منصوبے…",
+    "completeProfileNudge": "ایک تصویر اور بائیو شامل کریں تاکہ شراکت دار آپ کو جان سکیں۔",
+    "orPickAnAvatar": "یا ایک اوتار منتخب کریں"
 }

@@ -1902,7 +1902,6 @@
     "welcome": "Takulandirani",
     "courseRequest": "Pempho la maphunziro",
     "onboarding": "Kuyambitsa",
-    "selectImageFromDevice": "Sankhani chithunzi kuchokera pa chipangizo",
     "dinoAvatarLabel": "Dinosaur yokhala ndi magalasi adzuwa",
     "bearAvatarLabel": "Chimbalangondo chochezeka",
     "squidAvatarLabel": "Nsomba yam'madzi yokhala ndi mahedifoni",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Mawu a Pangea",
     "voiceSample": "Moni! Umu ndi momwe ndimamvekera.",
     "playVoiceSample": "Sewerani chitsanzo",
-    "noDeviceVoices": "Chipangizochi chilibe mawu a {language}."
+    "noDeviceVoices": "Chipangizochi chilibe mawu a {language}.",
+    "addYourPhoto": "Onjezani chithunzi chanu",
+    "safeProfilePhotoTip": "Sankhani chithunzi chimene mungakonde kuti anzanu aku sukulu achione. Sikoyenera kukhala nkhope yanu.",
+    "aboutMeSuggestion": "Kodi mumakonda kukamba za chiyani? Zosangalatsa, chakudya, nyimbo, mapulani oyenda…",
+    "completeProfileNudge": "Onjezani chithunzi ndi mbiri yanu kuti anzanu adziwe zambiri za inu.",
+    "orPickAnAvatar": "kapena sankhani chithunzi chanu"
 }

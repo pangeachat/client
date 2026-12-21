@@ -10143,7 +10143,6 @@
     "welcome": "歡迎",
     "courseRequest": "課程請求",
     "onboarding": "入門",
-    "selectImageFromDevice": "從設備選擇圖像",
     "dinoAvatarLabel": "一隻戴著太陽眼鏡的恐龍",
     "bearAvatarLabel": "一隻友好的熊",
     "squidAvatarLabel": "一隻戴著耳機的魷魚",
@@ -10178,10 +10177,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10997,5 +10992,10 @@
     "serverVoicesHeader": "Pangea 語音",
     "voiceSample": "哈囉！我把聲係咁嘅。",
     "playVoiceSample": "播放範例",
-    "noDeviceVoices": "呢部裝置冇 {language} 語音。"
+    "noDeviceVoices": "呢部裝置冇 {language} 語音。",
+    "addYourPhoto": "加你張相",
+    "safeProfilePhotoTip": "揀張你唔介意同學仔睇到嘅相。唔一定要係你個樣。",
+    "aboutMeSuggestion": "你鍾意傾啲乜？興趣、嘢食、音樂、旅行計劃…",
+    "completeProfileNudge": "加張相同個人簡介，等拍檔可以認識你。",
+    "orPickAnAvatar": "或者揀個頭像"
 }

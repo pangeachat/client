@@ -1902,7 +1902,6 @@
     "welcome": "ସ୍ୱାଗତ",
     "courseRequest": "କୋର୍ସ ଅନୁରୋଧ",
     "onboarding": "ଅନବୋର୍ଡିଂ",
-    "selectImageFromDevice": "ଡିଭାଇସରୁ ପ୍ରତିଛବି ବାଛନ୍ତୁ",
     "dinoAvatarLabel": "ସନଗ୍ଲାସ୍ ସହିତ ଏକ ଡାଇନୋସର",
     "bearAvatarLabel": "ଏକ ବନ୍ଧୁତ୍ୱପୂର୍ଣ୍ଣ ଭାଲୁ",
     "squidAvatarLabel": "ହେଡଫୋନ୍ ପିନ୍ଧିଥିବା ଏକ ସ୍କୁଇଡ୍",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "ପାଙ୍ଗିଆ ସ୍ୱର",
     "voiceSample": "ନମସ୍କାର! ମୁଁ ଏହିପରି ଶୁଣାଯାଏ।",
     "playVoiceSample": "ଏକ ନମୁନା ବଜାନ୍ତୁ",
-    "noDeviceVoices": "ଏହି ଡିଭାଇସରେ କୌଣସି {language} ସ୍ୱର ନାହିଁ।"
+    "noDeviceVoices": "ଏହି ଡିଭାଇସରେ କୌଣସି {language} ସ୍ୱର ନାହିଁ।",
+    "addYourPhoto": "ଆପଣଙ୍କ ଫଟୋ ଯୋଡ଼ନ୍ତୁ",
+    "safeProfilePhotoTip": "ଏକ ଫଟୋ ବାଛନ୍ତୁ ଯାହାକୁ ଆପଣ ସହପାଠୀମାନଙ୍କୁ ଦେଖାଇବାକୁ ଚାହାଁନ୍ତି। ଏହା ଆପଣଙ୍କ ମୁହଁ ହେବା ଆବଶ୍ୟକ ନୁହେଁ।",
+    "aboutMeSuggestion": "ଆପଣ କେଉଁ ବିଷୟରେ କଥା ହେବାକୁ ପସନ୍ଦ କରନ୍ତି? ସଉକ, ଖାଦ୍ୟ, ସଙ୍ଗୀତ, ଭ୍ରମଣ ଯୋଜନା...",
+    "completeProfileNudge": "ଏକ ଫଟୋ ଏବଂ ଏକ ବାୟୋ ଯୋଡ଼ନ୍ତୁ ଯାହାଫଳରେ ସହଭାଗୀମାନେ ଆପଣଙ୍କୁ ଜାଣିପାରିବେ।",
+    "orPickAnAvatar": "କିମ୍ବା ଏକ ଅବତାର ବାଛନ୍ତୁ"
 }

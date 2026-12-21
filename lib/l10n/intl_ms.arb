@@ -1902,7 +1902,6 @@
     "welcome": "Selamat datang",
     "courseRequest": "Permintaan kursus",
     "onboarding": "Orientasi",
-    "selectImageFromDevice": "Pilih imej daripada peranti",
     "dinoAvatarLabel": "Dinosaur dengan cermin mata hitam",
     "bearAvatarLabel": "Beruang yang mesra",
     "squidAvatarLabel": "Sotong memakai fon kepala",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Suara Pangea",
     "voiceSample": "Helo! Beginilah bunyi saya.",
     "playVoiceSample": "Mainkan sampel",
-    "noDeviceVoices": "Peranti ini tiada suara {language}."
+    "noDeviceVoices": "Peranti ini tiada suara {language}.",
+    "addYourPhoto": "Tambah foto anda",
+    "safeProfilePhotoTip": "Pilih foto yang anda tidak kisah untuk rakan sekelas lihat. Ia tidak semestinya muka anda.",
+    "aboutMeSuggestion": "Apa yang anda suka bualkan? Hobi, makanan, muzik, rancangan perjalanan…",
+    "completeProfileNudge": "Tambah foto dan bio supaya rakan kongsi dapat mengenali anda.",
+    "orPickAnAvatar": "atau pilih avatar"
 }

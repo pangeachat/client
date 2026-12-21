@@ -1902,7 +1902,6 @@
     "welcome": "Croeso",
     "courseRequest": "Cais cwrs",
     "onboarding": "Bwrddio",
-    "selectImageFromDevice": "Dewis delwedd o ddyfais",
     "dinoAvatarLabel": "Deinosor gyda sbectol haul",
     "bearAvatarLabel": "Arth gyfeillgar",
     "squidAvatarLabel": "Sgwid yn gwisgo clustffonau",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Lleisiau Pangea",
     "voiceSample": "Helo! Dyma sut rwy'n swnio.",
     "playVoiceSample": "Chwarae sampl",
-    "noDeviceVoices": "Nid oes gan y ddyfais hon unrhyw leisiau {language}."
+    "noDeviceVoices": "Nid oes gan y ddyfais hon unrhyw leisiau {language}.",
+    "addYourPhoto": "Ychwanegu eich llun",
+    "safeProfilePhotoTip": "Dewiswch lun rydych chi'n hapus i gyd-ddisgyblion ei weld. Nid oes rhaid iddo fod yn wyneb chi.",
+    "aboutMeSuggestion": "Am beth hoffech chi siarad? Hobïau, bwyd, cerddoriaeth, cynlluniau teithio…",
+    "completeProfileNudge": "Ychwanegwch lun a bywgraffiad fel y gall partneriaid ddod i'ch adnabod chi.",
+    "orPickAnAvatar": "neu dewiswch afatar"
 }

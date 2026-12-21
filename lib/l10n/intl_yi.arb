@@ -1902,7 +1902,6 @@
     "welcome": "ברוכים הבאים",
     "courseRequest": "קורס בקשה",
     "onboarding": "אָנבאָרדינג",
-    "selectImageFromDevice": "קלויבט בילד פון מיטל",
     "dinoAvatarLabel": "אַ דינאָזאַווער מיט זונברילן",
     "bearAvatarLabel": "אַ פריינדלעכער בער",
     "squidAvatarLabel": "אַ טינטפיש מיט קאָפּהערערס",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "פּאַנגעאַ קולות",
     "voiceSample": "העלא! אַזוי קלינג איך.",
     "playVoiceSample": "שפּיל אַ מוסטער",
-    "noDeviceVoices": "דער מיטל האָט נישט קיין {language} קולות."
+    "noDeviceVoices": "דער מיטל האָט נישט קיין {language} קולות.",
+    "addYourPhoto": "לייג צו דיין פאָטאָ",
+    "safeProfilePhotoTip": "קלויב אַ פאָטאָ וואָס דו ביסט צופֿרידן אַז קלאַסמייטס זאָלן זען. עס דאַרף נישט זײַן דיין פּנים.",
+    "aboutMeSuggestion": "וועגן וואָס רעדסטו גערן? האָביס, עסן, מוזיק, רייזע פּלענער…",
+    "completeProfileNudge": "לייג צו אַ פאָטאָ און אַ ביאָ כּדי פּאַרטנערס זאָלן דיך קענען לערנען.",
+    "orPickAnAvatar": "אָדער קלויב אַן אַוואַטאַר"
 }

@@ -10106,7 +10106,6 @@
     "welcome": "Velkommen",
     "courseRequest": "Kursusanmodning",
     "onboarding": "Introduktion",
-    "selectImageFromDevice": "Vælg billede fra enhed",
     "dinoAvatarLabel": "En dinosaur med solbriller",
     "bearAvatarLabel": "En venlig bjørn",
     "squidAvatarLabel": "En blæksprutte med hovedtelefoner",
@@ -10141,10 +10140,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10960,5 +10955,10 @@
     "serverVoicesHeader": "Pangea-stemmer",
     "voiceSample": "Hej! Sådan lyder jeg.",
     "playVoiceSample": "Afspil en prøve",
-    "noDeviceVoices": "Denne enhed har ingen {language}-stemmer."
+    "noDeviceVoices": "Denne enhed har ingen {language}-stemmer.",
+    "addYourPhoto": "Tilføj dit billede",
+    "safeProfilePhotoTip": "Vælg et billede, du er tryg ved, at klassekammerater ser. Det behøver ikke at være dit ansigt.",
+    "aboutMeSuggestion": "Hvad kan du lide at tale om? Hobbyer, mad, musik, rejseplaner…",
+    "completeProfileNudge": "Tilføj et billede og en biografi, så partnere kan lære dig at kende.",
+    "orPickAnAvatar": "eller vælg en avatar"
 }

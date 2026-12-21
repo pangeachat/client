@@ -1902,7 +1902,6 @@
     "welcome": "Afio mai",
     "courseRequest": "Talosaga kosi",
     "onboarding": "Fa'afeiloa'iga",
-    "selectImageFromDevice": "Filifili ata mai le masini",
     "dinoAvatarLabel": "O se tainasoa ma matatioata la",
     "bearAvatarLabel": "O se urosa faauo",
     "squidAvatarLabel": "O se fe'e o lo'o ofuina taliga",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Leo Pangea",
     "voiceSample": "Talofa! O le auala lea ou te leo ai.",
     "playVoiceSample": "Taʻalo se faʻataʻitaʻiga",
-    "noDeviceVoices": "E leai ni leo {language} o lenei masini."
+    "noDeviceVoices": "E leai ni leo {language} o lenei masini.",
+    "addYourPhoto": "Faʻaopoopo lau ata",
+    "safeProfilePhotoTip": "Filifili se ata e te fiafia e vaʻai i ai au uo aʻoga. E le tau o lou foliga.",
+    "aboutMeSuggestion": "O le a sou fiafia e talanoa i ai? Mea e fiafia i ai, meaʻai, musika, fuafuaga mo femalagaaiga…",
+    "completeProfileNudge": "Faʻaopoopo se ata ma se talaaga ina ia mafai e paaga ona iloa oe.",
+    "orPickAnAvatar": "poʻo le filifili o se avatar"
 }

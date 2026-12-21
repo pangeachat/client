@@ -1902,7 +1902,6 @@
     "welcome": "Merħba",
     "courseRequest": "Talba għal kors",
     "onboarding": "Onboarding",
-    "selectImageFromDevice": "Agħżel immaġni mill-apparat",
     "dinoAvatarLabel": "Dinosawru bi nuċċalijiet tax-xemx",
     "bearAvatarLabel": "Ors amikevoli",
     "squidAvatarLabel": "Klamar liebes headphones",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Vuċijiet Pangea",
     "voiceSample": "Hello! Hekk ninstema'.",
     "playVoiceSample": "Iddoqq kampjun",
-    "noDeviceVoices": "Dan l-apparat m'għandux vuċijiet bil-{language}."
+    "noDeviceVoices": "Dan l-apparat m'għandux vuċijiet bil-{language}.",
+    "addYourPhoto": "Żid ir-ritratt tiegħek",
+    "safeProfilePhotoTip": "Agħżel ritratt li tkun kuntent li jaraw sħabek tal-klassi. M'għandux għalfejn ikun wiċċek.",
+    "aboutMeSuggestion": "Fuqiex tixtieq titkellem? Passatempi, ikel, mużika, pjanijiet tal-ivvjaġġar...",
+    "completeProfileNudge": "Żid ritratt u bijografija biex is-sħab ikunu jistgħu jsiru jafuk.",
+    "orPickAnAvatar": "jew agħżel avatar"
 }

@@ -9704,7 +9704,6 @@
     "welcome": "Välkommen",
     "courseRequest": "Kursförfrågan",
     "onboarding": "Introduktion",
-    "selectImageFromDevice": "Välj bild från enhet",
     "dinoAvatarLabel": "En dinosaurie med solglasögon",
     "bearAvatarLabel": "En vänlig björn",
     "squidAvatarLabel": "En bläckfisk med hörlurar",
@@ -9739,10 +9738,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10558,5 +10553,10 @@
     "serverVoicesHeader": "Pangea-röster",
     "voiceSample": "Hej! Så här låter jag.",
     "playVoiceSample": "Spela upp ett exempel",
-    "noDeviceVoices": "Den här enheten har inga {language}-röster."
+    "noDeviceVoices": "Den här enheten har inga {language}-röster.",
+    "addYourPhoto": "Lägg till ditt foto",
+    "safeProfilePhotoTip": "Välj ett foto som du är bekväm med att klasskamrater ser. Det behöver inte vara ditt ansikte.",
+    "aboutMeSuggestion": "Vad gillar du att prata om? Hobbies, mat, musik, reseplaner…",
+    "completeProfileNudge": "Lägg till ett foto och en biografi så att partners kan lära känna dig.",
+    "orPickAnAvatar": "eller välj en avatar"
 }

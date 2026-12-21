@@ -9229,7 +9229,6 @@
     "welcome": "Tervetuloa",
     "courseRequest": "Kurssipyyntö",
     "onboarding": "Aloitus",
-    "selectImageFromDevice": "Valitse kuva laitteelta",
     "dinoAvatarLabel": "Aurinkolasillinen dinosaurus",
     "bearAvatarLabel": "Ystävällinen karhu",
     "squidAvatarLabel": "Kampela, jolla on kuulokkeet",
@@ -9264,10 +9263,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10083,5 +10078,10 @@
     "serverVoicesHeader": "Pangea-äänet",
     "voiceSample": "Hei! Kuulostan tältä.",
     "playVoiceSample": "Kuuntele näyte",
-    "noDeviceVoices": "Tällä laitteella ei ole {language}-ääniä."
+    "noDeviceVoices": "Tällä laitteella ei ole {language}-ääniä.",
+    "addYourPhoto": "Lisää kuvasi",
+    "safeProfilePhotoTip": "Valitse kuva, jonka haluat luokkatovereidesi näkevän. Sen ei tarvitse olla kasvosi.",
+    "aboutMeSuggestion": "Mistä pidät puhumisesta? Harrastukset, ruoka, musiikki, matkasuunnitelmat…",
+    "completeProfileNudge": "Lisää kuva ja esittely, jotta kumppanit voivat tutustua sinuun.",
+    "orPickAnAvatar": "tai valitse avatar"
 }

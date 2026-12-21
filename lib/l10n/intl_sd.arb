@@ -1902,7 +1902,6 @@
     "welcome": "ڀليڪار",
     "courseRequest": "ڪورس جي درخواست",
     "onboarding": "آن بورڊنگ",
-    "selectImageFromDevice": "ڊوائيس مان تصوير چونڊيو",
     "dinoAvatarLabel": "چشمو پاتل هڪ ڊائنوسار",
     "bearAvatarLabel": "هڪ دوستاڻو رڇ",
     "squidAvatarLabel": "هيڊفون پاتل هڪ اسڪوڊ",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "پينگيا آواز",
     "voiceSample": "هيلو! منهنجو آواز اهڙو آهي.",
     "playVoiceSample": "هڪ نمونو هلايو",
-    "noDeviceVoices": "هن ڊوائيس ۾ {language} آواز موجود ناهن."
+    "noDeviceVoices": "هن ڊوائيس ۾ {language} آواز موجود ناهن.",
+    "addYourPhoto": "پنهنجو فوٽو شامل ڪريو",
+    "safeProfilePhotoTip": "هڪ اهڙو فوٽو چونڊيو جيڪو توهان پنهنجي هم جماعتن کي ڏيکارڻ ۾ خوش آهيو. اهو توهان جو چهرو هجڻ ضروري ناهي.",
+    "aboutMeSuggestion": "توهان کي ڪهڙين شين بابت ڳالهائڻ پسند آهي؟ شوق، کاڌو، موسيقي، سفر جا منصوبا...",
+    "completeProfileNudge": "هڪ فوٽو ۽ هڪ بايو شامل ڪريو ته جيئن ڀائيوار توهان کي سڃاڻي سگهن.",
+    "orPickAnAvatar": "يا هڪ اوتار چونڊيو"
 }

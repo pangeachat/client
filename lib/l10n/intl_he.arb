@@ -10100,7 +10100,6 @@
     "welcome": "ברוך הבא",
     "courseRequest": "בקשת קורס",
     "onboarding": "הדרכה",
-    "selectImageFromDevice": "בחר תמונה מהמכשיר",
     "dinoAvatarLabel": "דינוזואר עם משקפי שמש",
     "bearAvatarLabel": "דוב ידידותי",
     "squidAvatarLabel": "דיונון עם אוזניות",
@@ -10135,10 +10134,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10954,5 +10949,10 @@
     "serverVoicesHeader": "קולות Pangea",
     "voiceSample": "שלום! כך אני נשמע.",
     "playVoiceSample": "השמע דוגמה",
-    "noDeviceVoices": "למכשיר זה אין קולות {language}."
+    "noDeviceVoices": "למכשיר זה אין קולות {language}.",
+    "addYourPhoto": "הוסף את התמונה שלך",
+    "safeProfilePhotoTip": "בחר תמונה שאתה שלם איתה שחברים לכיתה יראו. זה לא חייב להיות הפנים שלך.",
+    "aboutMeSuggestion": "על מה אתה אוהב לדבר? תחביבים, אוכל, מוזיקה, תוכניות טיול…",
+    "completeProfileNudge": "הוסף תמונה וביוגרפיה כדי ששותפים יוכלו להכיר אותך.",
+    "orPickAnAvatar": "או בחר אווטאר"
 }

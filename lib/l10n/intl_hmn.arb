@@ -1902,7 +1902,6 @@
     "welcome": "Txais tos",
     "courseRequest": "Thov kawm",
     "onboarding": "Kev qhia pib",
-    "selectImageFromDevice": "Xaiv duab los ntawm lub cuab yeej",
     "dinoAvatarLabel": "Ib tug dinosaur nrog tsom iav dub",
     "bearAvatarLabel": "Ib tug dais phooj ywg",
     "squidAvatarLabel": "Ib tug squid hnav lub mloog pob ntseg",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Pangea lub suab",
     "voiceSample": "Nyob zoo! Nov yog kuv lub suab.",
     "playVoiceSample": "Ua si ib qho qauv",
-    "noDeviceVoices": "Lub cuab yeej no tsis muaj {language} lub suab."
+    "noDeviceVoices": "Lub cuab yeej no tsis muaj {language} lub suab.",
+    "addYourPhoto": "Ntxiv koj daim duab",
+    "safeProfilePhotoTip": "Xaiv ib daim duab uas koj zoo siab rau cov phooj ywg hauv chav kawm pom. Nws tsis tas yuav yog koj lub ntsej muag.",
+    "aboutMeSuggestion": "Koj nyiam tham txog dab tsi? Kev ua si, zaub mov, nkauj, kev npaj mus ncig…",
+    "completeProfileNudge": "Ntxiv ib daim duab thiab ib qho bio kom cov phooj ywg paub koj.",
+    "orPickAnAvatar": "los yog xaiv ib tus avatar"
 }

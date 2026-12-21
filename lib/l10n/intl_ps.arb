@@ -1902,7 +1902,6 @@
     "welcome": "ښه راغلاست",
     "courseRequest": "د کورس غوښتنه",
     "onboarding": "آن بورډینګ",
-    "selectImageFromDevice": "له وسیلې څخه انځور وټاکئ",
     "dinoAvatarLabel": "یو ډیناسور د لمر عینکې سره",
     "bearAvatarLabel": "یو دوستانه ږیره",
     "squidAvatarLabel": "یو سکویډ د هیډفونونو سره",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "د پانګیا غږونه",
     "voiceSample": "سلام! زه داسې غږ کوم.",
     "playVoiceSample": "یوه نمونه پلی کړئ",
-    "noDeviceVoices": "دا وسیله د {language} غږونه نلري."
+    "noDeviceVoices": "دا وسیله د {language} غږونه نلري.",
+    "addYourPhoto": "خپل عکس اضافه کړئ",
+    "safeProfilePhotoTip": "داسې عکس غوره کړئ چې تاسو یې د ټولګیوالو لیدلو ته خوښ یاست. دا اړینه نه ده چې ستاسو مخ وي.",
+    "aboutMeSuggestion": "تاسو د څه په اړه خبرې کول خوښوئ؟ شوقونه، خواړه، موسیقي، د سفر پلانونه…",
+    "completeProfileNudge": "یو عکس او بایو اضافه کړئ ترڅو ملګري مو وپیژني.",
+    "orPickAnAvatar": "یا یو اوتار وټاکئ"
 }

@@ -1902,7 +1902,6 @@
     "welcome": "සාදරයෙන් පිළිගනිමු",
     "courseRequest": "පාඨමාලා ඉල්ලීම",
     "onboarding": "අලුතින් එක්වීම",
-    "selectImageFromDevice": "උපාංගයෙන් රූපය තෝරන්න",
     "dinoAvatarLabel": "අඳුරු කණ්ණාඩි සහිත ඩයිනෝසරයෙක්",
     "bearAvatarLabel": "මිත්‍රශීලී වලසෙක්",
     "squidAvatarLabel": "හෙඩ්ෆෝන් පැළඳ සිටින දැල්ලෙක්",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Pangea හඬවල්",
     "voiceSample": "ආයුබෝවන්! මගේ හඬ මෙහෙමයි.",
     "playVoiceSample": "නියැදියක් වාදනය කරන්න",
-    "noDeviceVoices": "මෙම උපාංගයේ {language} හඬවල් නොමැත."
+    "noDeviceVoices": "මෙම උපාංගයේ {language} හඬවල් නොමැත.",
+    "addYourPhoto": "ඔබේ ඡායාරූපය එක් කරන්න",
+    "safeProfilePhotoTip": "පන්තියේ මිතුරන්ට දැකීමට ඔබ කැමති ඡායාරූපයක් තෝරන්න. එය ඔබේ මුහුණ විය යුතු නැත.",
+    "aboutMeSuggestion": "ඔබ කතා කිරීමට කැමති කුමක් ගැනද? විනෝදාංශ, ආහාර, සංගීතය, සංචාරක සැලසුම්...",
+    "completeProfileNudge": "හවුල්කරුවන්ට ඔබව දැන හඳුනා ගැනීමට ඡායාරූපයක් සහ චරිතාපදානයක් එක් කරන්න.",
+    "orPickAnAvatar": "නැතහොත් අවතාරයක් තෝරන්න"
 }

@@ -1902,7 +1902,6 @@
     "welcome": "Wëllkomm",
     "courseRequest": "Coursufro",
     "onboarding": "Onboarding",
-    "selectImageFromDevice": "Bild vum Apparat auswielen",
     "dinoAvatarLabel": "En Dinosaurier mat Sonnebrëll",
     "bearAvatarLabel": "E frëndleche Bier",
     "squidAvatarLabel": "E Kraken mat Kopfhörer",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Pangea Stëmmen",
     "voiceSample": "Hallo! Esou kléngen ech.",
     "playVoiceSample": "Lauschtert e Beispill",
-    "noDeviceVoices": "Dësen Apparat huet keng {language} Stëmmen."
+    "noDeviceVoices": "Dësen Apparat huet keng {language} Stëmmen.",
+    "addYourPhoto": "Foto derbäisetzen",
+    "safeProfilePhotoTip": "Wiel eng Foto aus, mat där s du zefridde bass, wann d'Klassekomeroden se gesinn. Et muss net däi Gesiicht sinn.",
+    "aboutMeSuggestion": "Iwwer wat schwätz du gär? Hobbien, Iessen, Musek, Reespläng...",
+    "completeProfileNudge": "Setz eng Foto an eng Bio derbäi, fir datt d'Partner dech kenneléiere kënnen.",
+    "orPickAnAvatar": "oder en Avatar auswielen"
 }

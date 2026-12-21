@@ -1902,7 +1902,6 @@
     "welcome": "Velkomin",
     "courseRequest": "Námskeiðsbeiðni",
     "onboarding": "Innleiðing",
-    "selectImageFromDevice": "Veldu mynd úr tæki",
     "dinoAvatarLabel": "Dínósár með sólgleraugu",
     "bearAvatarLabel": "Vingjarnlegur björn",
     "squidAvatarLabel": "Kolkrabbi með heyrnartól",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Pangea raddir",
     "voiceSample": "Halló! Svona hljóma ég.",
     "playVoiceSample": "Spila sýnishorn",
-    "noDeviceVoices": "Þetta tæki hefur engar {language} raddir."
+    "noDeviceVoices": "Þetta tæki hefur engar {language} raddir.",
+    "addYourPhoto": "Bættu við myndinni þinni",
+    "safeProfilePhotoTip": "Veldu mynd sem þú ert sátt/ur við að bekkjarfélagar sjái. Það þarf ekki að vera andlitið þitt.",
+    "aboutMeSuggestion": "Um hvað finnst þér skemmtilegt að tala? Áhugamál, matur, tónlist, ferðaplön…",
+    "completeProfileNudge": "Bættu við mynd og lýsingu svo samstarfsaðilar geti kynnst þér.",
+    "orPickAnAvatar": "eða veldu avatar"
 }

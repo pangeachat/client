@@ -9495,7 +9495,6 @@
     "welcome": "مرحبًا",
     "courseRequest": "طلب دورة",
     "onboarding": "الانضمام",
-    "selectImageFromDevice": "اختر صورة من الجهاز",
     "dinoAvatarLabel": "ديناصور يرتدي نظارات شمسية",
     "bearAvatarLabel": "دب ودود",
     "squidAvatarLabel": "حبار يرتدي سماعات",
@@ -9530,10 +9529,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10349,5 +10344,10 @@
     "serverVoicesHeader": "أصوات Pangea",
     "voiceSample": "مرحباً! هكذا أبدو.",
     "playVoiceSample": "تشغيل عينة",
-    "noDeviceVoices": "لا يحتوي هذا الجهاز على أصوات {language}."
+    "noDeviceVoices": "لا يحتوي هذا الجهاز على أصوات {language}.",
+    "addYourPhoto": "أضف صورتك",
+    "safeProfilePhotoTip": "اختر صورة يسعدك أن يراها زملاؤك. لا يجب أن تكون وجهك.",
+    "aboutMeSuggestion": "ماذا تحب أن تتحدث عنه؟ الهوايات، الطعام، الموسيقى، خطط السفر…",
+    "completeProfileNudge": "أضف صورة وسيرة ذاتية حتى يتمكن الشركاء من التعرف عليك.",
+    "orPickAnAvatar": "أو اختر صورة رمزية"
 }

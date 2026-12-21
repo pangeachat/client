@@ -6547,7 +6547,6 @@
     "welcome": "Chào mừng",
     "courseRequest": "Yêu cầu khóa học",
     "onboarding": "Hướng dẫn sử dụng",
-    "selectImageFromDevice": "Chọn hình ảnh từ thiết bị",
     "dinoAvatarLabel": "Một con khủng long đeo kính râm",
     "bearAvatarLabel": "Một con gấu thân thiện",
     "squidAvatarLabel": "Một con mực đeo tai nghe",
@@ -6582,10 +6581,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -7397,5 +7392,10 @@
     "serverVoicesHeader": "Giọng nói Pangea",
     "voiceSample": "Xin chào! Đây là giọng của tôi.",
     "playVoiceSample": "Phát mẫu",
-    "noDeviceVoices": "Thiết bị này không có giọng {language}."
+    "noDeviceVoices": "Thiết bị này không có giọng {language}.",
+    "addYourPhoto": "Thêm ảnh của bạn",
+    "safeProfilePhotoTip": "Chọn một bức ảnh mà bạn muốn bạn học nhìn thấy. Không nhất thiết phải là ảnh mặt của bạn.",
+    "aboutMeSuggestion": "Bạn thích nói về điều gì? Sở thích, đồ ăn, âm nhạc, kế hoạch du lịch…",
+    "completeProfileNudge": "Thêm ảnh và tiểu sử để đối tác có thể tìm hiểu về bạn.",
+    "orPickAnAvatar": "hoặc chọn một hình đại diện"
 }

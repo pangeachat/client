@@ -1902,7 +1902,6 @@
     "welcome": "خۇش كەپسىز",
     "courseRequest": "كۇرس تەلىپى",
     "onboarding": "ئىش باشلاش",
-    "selectImageFromDevice": "ئۈسكۈنىدىن رەسىم تاللاش",
     "dinoAvatarLabel": "كۆزئەينەكلىك دىنوزاۋر",
     "bearAvatarLabel": "دوستانە ئېيىق",
     "squidAvatarLabel": "قۇلاقلىق كىيىم كىيگەن سەككىزئاياغ",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Pangea ئاۋازلىرى",
     "voiceSample": "ياخشىمۇسىز! مېنىڭ ئاۋازىم مۇشۇنداق.",
     "playVoiceSample": "ئاۋاز ئەۋرىشكىسىنى قويۇش",
-    "noDeviceVoices": "بۇ ئۈسكۈنىدە {language} ئاۋازى يوق."
+    "noDeviceVoices": "بۇ ئۈسكۈنىدە {language} ئاۋازى يوق.",
+    "addYourPhoto": "سۈرىتىڭىزنى قوشۇڭ",
+    "safeProfilePhotoTip": "ساۋاقداشلىرىڭىزنىڭ كۆرۈشىنى خالايغان سۈرەتنى تاللاڭ. چوقۇم چىرايىڭىز بولۇشى شەرت ئەمەس.",
+    "aboutMeSuggestion": "نېمىلەرنى پاراڭلاشقۇڭىز بار؟ قىزىقىشىڭىز، تاماق، مۇزىكا، ساياھەت پىلانلىرى…",
+    "completeProfileNudge": "ھەمراھىڭىزنىڭ سىزنى چۈشىنىشى ئۈچۈن سۈرەت ۋە تەرجىمىھالىڭىزنى قوشۇڭ.",
+    "orPickAnAvatar": "ياكى ئاۋاتار تاللاڭ"
 }

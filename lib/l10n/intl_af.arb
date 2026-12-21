@@ -1902,7 +1902,6 @@
     "welcome": "Welkom",
     "courseRequest": "Kursusversoek",
     "onboarding": "Aanboordproses",
-    "selectImageFromDevice": "Kies beeld vanaf toestel",
     "dinoAvatarLabel": "'n Dinosourus met 'n sonbril",
     "bearAvatarLabel": "'n Vriendelike beer",
     "squidAvatarLabel": "'n Inkvis wat oorfone dra",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Pangea-stemme",
     "voiceSample": "Hallo! Dit is hoe ek klink.",
     "playVoiceSample": "Speel 'n voorbeeld",
-    "noDeviceVoices": "Hierdie toestel het geen {language}-stemme nie."
+    "noDeviceVoices": "Hierdie toestel het geen {language}-stemme nie.",
+    "addYourPhoto": "Voeg jou foto by",
+    "safeProfilePhotoTip": "Kies 'n foto wat jy gelukkig is dat klasmaats kan sien. Dit hoef nie jou gesig te wees nie.",
+    "aboutMeSuggestion": "Waaroor gesels jy graag? Stokperdjies, kos, musiek, reisplanne …",
+    "completeProfileNudge": "Voeg 'n foto en 'n bio by sodat vennote jou kan leer ken.",
+    "orPickAnAvatar": "of kies 'n avatar"
 }

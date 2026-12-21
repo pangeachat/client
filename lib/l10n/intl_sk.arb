@@ -10131,7 +10131,6 @@
     "welcome": "Vitajte",
     "courseRequest": "Žiadosť o kurz",
     "onboarding": "Zoznámenie",
-    "selectImageFromDevice": "Vybrať obrázok z zariadenia",
     "dinoAvatarLabel": "Dinosaur s okuliarmi",
     "bearAvatarLabel": "Priateľský medveď",
     "squidAvatarLabel": "Chobotnica s slúchadlami",
@@ -10166,10 +10165,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10985,5 +10980,10 @@
     "serverVoicesHeader": "Hlasy Pangea",
     "voiceSample": "Ahoj! Takto zniem.",
     "playVoiceSample": "Prehrať ukážku",
-    "noDeviceVoices": "Toto zariadenie nemá žiadne hlasy pre jazyk {language}."
+    "noDeviceVoices": "Toto zariadenie nemá žiadne hlasy pre jazyk {language}.",
+    "addYourPhoto": "Pridaj svoju fotku",
+    "safeProfilePhotoTip": "Vyber si fotku, ktorú môžu vidieť spolužiaci. Nemusí to byť tvoja tvár.",
+    "aboutMeSuggestion": "O čom sa rád rozprávaš? Záľuby, jedlo, hudba, cestovateľské plány...",
+    "completeProfileNudge": "Pridaj fotku a životopis, aby ťa partneri mohli spoznať.",
+    "orPickAnAvatar": "alebo si vyber avatara"
 }

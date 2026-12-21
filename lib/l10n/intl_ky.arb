@@ -1902,7 +1902,6 @@
     "welcome": "Кош келиңиз",
     "courseRequest": "Курс суроо",
     "onboarding": "Окутуу",
-    "selectImageFromDevice": "Түзмөктөн сүрөт тандоо",
     "dinoAvatarLabel": "Күндөн коргоочу көз айнек тагынган динозавр",
     "bearAvatarLabel": "Достук аюу",
     "squidAvatarLabel": "Наушник тагынган кальмар",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Pangea үндөрү",
     "voiceSample": "Салам! Мен ушундай угулам.",
     "playVoiceSample": "Үлгүнү ойнотуу",
-    "noDeviceVoices": "Бул түзмөктө {language} үндөрү жок."
+    "noDeviceVoices": "Бул түзмөктө {language} үндөрү жок.",
+    "addYourPhoto": "Сүрөтүңүздү кошуңуз",
+    "safeProfilePhotoTip": "Классташтарыңыз көрсө боло турган сүрөттү тандаңыз. Бул сиздин жүзүңүз болбошу мүмкүн.",
+    "aboutMeSuggestion": "Эмне жөнүндө сүйлөшкөндү жактырасыз? Хоббилер, тамак-аш, музыка, саякат пландары...",
+    "completeProfileNudge": "Өнөктөштөр сизди таанып-билүүсү үчүн сүрөт жана био кошуңуз.",
+    "orPickAnAvatar": "же аватар тандаңыз"
 }

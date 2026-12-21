@@ -1902,7 +1902,6 @@
     "welcome": "स्वागत आहे",
     "courseRequest": "अभ्यासक्रम विनंती",
     "onboarding": "ऑनबोर्डिंग",
-    "selectImageFromDevice": "डिव्हाइसमधून प्रतिमा निवडा",
     "dinoAvatarLabel": "सनग्लासेस घातलेला डायनासोर",
     "bearAvatarLabel": "एक मैत्रीपूर्ण अस्वल",
     "squidAvatarLabel": "हेडफोन घातलेला स्क्विड",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "पँजिया आवाज",
     "voiceSample": "नमस्कार! माझा आवाज असा आहे.",
     "playVoiceSample": "एक नमुना प्ले करा",
-    "noDeviceVoices": "या डिव्हाइसमध्ये {language} आवाज नाहीत."
+    "noDeviceVoices": "या डिव्हाइसमध्ये {language} आवाज नाहीत.",
+    "addYourPhoto": "तुमचा फोटो जोडा",
+    "safeProfilePhotoTip": "तुमच्या वर्गमित्रांना दिसेल असा फोटो निवडा. तो तुमचा चेहरा असण्याची गरज नाही.",
+    "aboutMeSuggestion": "तुम्हाला कशाबद्दल बोलायला आवडते? छंद, खाद्यपदार्थ, संगीत, प्रवासाचे नियोजन...",
+    "completeProfileNudge": "भागीदार तुम्हाला ओळखू शकतील यासाठी फोटो आणि बायो जोडा.",
+    "orPickAnAvatar": "किंवा अवतार निवडा"
 }

@@ -9818,7 +9818,6 @@
     "welcome": "Bienvenido",
     "courseRequest": "Solicitud de curso",
     "onboarding": "Integración",
-    "selectImageFromDevice": "Seleccionar imagen del dispositivo",
     "dinoAvatarLabel": "Un dinosaurio con gafas de sol",
     "bearAvatarLabel": "Un oso amigable",
     "squidAvatarLabel": "A squid wearing headphones",
@@ -9853,10 +9852,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10672,5 +10667,10 @@
     "serverVoicesHeader": "Pangea-voses",
     "voiceSample": "Salute! Disi es qual mi sona.",
     "playVoiceSample": "Lude un exemplare",
-    "noDeviceVoices": "Disi apara have null {language} voses."
+    "noDeviceVoices": "Disi apara have null {language} voses.",
+    "addYourPhoto": "Add your photo",
+    "safeProfilePhotoTip": "Pick a photo you're happy for classmates to see. It doesn't have to be your face.",
+    "aboutMeSuggestion": "What do you like to talk about? Hobbies, food, music, travel plans…",
+    "completeProfileNudge": "Add a photo and a bio so partners can get to know you.",
+    "orPickAnAvatar": "or pick an avatar"
 }

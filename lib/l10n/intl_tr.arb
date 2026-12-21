@@ -9490,7 +9490,6 @@
     "welcome": "Hoş geldiniz",
     "courseRequest": "Kurs talebi",
     "onboarding": "Eğitim",
-    "selectImageFromDevice": "Cihazdan resim seç",
     "dinoAvatarLabel": "Gözlük takan bir dinozor",
     "bearAvatarLabel": "Dostça bir ayı",
     "squidAvatarLabel": "Kulaklık takan bir ahtapot",
@@ -9525,10 +9524,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10344,5 +10339,10 @@
     "serverVoicesHeader": "Pangea sesleri",
     "voiceSample": "Merhaba! Sesim böyle.",
     "playVoiceSample": "Örnek sesi çal",
-    "noDeviceVoices": "Bu cihazda {language} sesi yok."
+    "noDeviceVoices": "Bu cihazda {language} sesi yok.",
+    "addYourPhoto": "Fotoğrafını ekle",
+    "safeProfilePhotoTip": "Sınıf arkadaşlarının görmesinden rahatsız olmayacağın bir fotoğraf seç. Yüzün olmak zorunda değil.",
+    "aboutMeSuggestion": "Neler hakkında konuşmayı seversin? Hobiler, yemek, müzik, seyahat planları…",
+    "completeProfileNudge": "Partnerlerin seni tanıyabilmesi için bir fotoğraf ve biyografi ekle.",
+    "orPickAnAvatar": "veya bir avatar seç"
 }

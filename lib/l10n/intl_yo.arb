@@ -1902,7 +1902,6 @@
     "welcome": "Ẹ kú àbọ̀",
     "courseRequest": "Ìbéèrè ìkẹ́kọ̀ọ́",
     "onboarding": "Ìgbàwọlé",
-    "selectImageFromDevice": "Yan àwòrán láti inú ẹ̀rọ",
     "dinoAvatarLabel": "Dinosaur kan pẹ̀lú gíláàsì ojú oòrùn",
     "bearAvatarLabel": "Bẹ́ẹ̀rì ọ̀rẹ́",
     "squidAvatarLabel": "Squid kan tí ó wọ agbekọri",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Àwọn ohùn Pangea",
     "voiceSample": "Pẹ̀lẹ́ o! Bí mo ṣe máa ń dún nìyí.",
     "playVoiceSample": "Ṣí àpẹẹrẹ kan",
-    "noDeviceVoices": "Ẹ̀rọ yìí kò ní ohùn {language} kankan."
+    "noDeviceVoices": "Ẹ̀rọ yìí kò ní ohùn {language} kankan.",
+    "addYourPhoto": "Fi fọ́tò rẹ síbẹ̀",
+    "safeProfilePhotoTip": "Yan fọ́tò tí inú rẹ dùn sí fún àwọn akẹ́kọ̀ọ́ láti rí. Kò ní láti jẹ́ ojú rẹ.",
+    "aboutMeSuggestion": "Kí lo fẹ́ sọ̀rọ̀ nípa? Àwọn ohun ìṣeré, oúnjẹ, orin, àwọn ètò ìrìn-àjò…",
+    "completeProfileNudge": "Fi fọ́tò àti àlàyé síbẹ̀ kí àwọn alábàákẹ́gbẹ́ lè mọ̀ ọ́ dáadáa.",
+    "orPickAnAvatar": "tàbí kó o yan àwòrán àdánidá"
 }

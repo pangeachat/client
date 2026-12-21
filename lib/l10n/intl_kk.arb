@@ -1902,7 +1902,6 @@
     "welcome": "Қош келдіңіз",
     "courseRequest": "Курс сұрауы",
     "onboarding": "Бортқа отырғызу",
-    "selectImageFromDevice": "Құрылғыдан кескінді таңдау",
     "dinoAvatarLabel": "Күннен қорғайтын көзілдірік киген динозавр",
     "bearAvatarLabel": "Достық аю",
     "squidAvatarLabel": "Құлаққап киген кальмар",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Pangea дауыстары",
     "voiceSample": "Сәлем! Мен осылай сөйлеймін.",
     "playVoiceSample": "Үлгіні ойнату",
-    "noDeviceVoices": "Бұл құрылғыда {language} дауыстары жоқ."
+    "noDeviceVoices": "Бұл құрылғыда {language} дауыстары жоқ.",
+    "addYourPhoto": "Фотоңызды қосыңыз",
+    "safeProfilePhotoTip": "Сыныптастарыңыздың көргенін қалайтын фотосуретті таңдаңыз. Бұл сіздің бетіңіз болмауы да мүмкін.",
+    "aboutMeSuggestion": "Не туралы сөйлескенді ұнатасыз? Хобби, тамақ, музыка, саяхат жоспарлары...",
+    "completeProfileNudge": "Серіктестер сізді тани алуы үшін фотосурет пен өмірбаян қосыңыз.",
+    "orPickAnAvatar": "немесе аватар таңдаңыз"
 }
