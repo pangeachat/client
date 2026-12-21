@@ -210,16 +210,18 @@ void main() {
     expect(igc.currentText, 'Yo quería hablar.');
   });
 
-  // What goes in is the choice selected when the pause ends, so a tap during
-  // the pause must not change it.
+  // What goes in is the choice selected when the pause ends, so no tap during
+  // the pause may change it: not one in the same frame as the right tap,
+  // before the choices are disabled, and not one after.
   testWidgets('a wrong tap while a right choice is going in changes nothing', (
     tester,
   ) async {
     final match = await pumpCard(tester);
 
     await tester.tap(find.text('quiero'));
-    await tester.pump(const Duration(milliseconds: 100));
     await tester.tap(find.text('quieres'));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.text('quieren'));
     await tester.pump();
     expect(find.text(notQuiteRight(tester)), findsNothing);
     expect(match.updatedMatch.match.selectedChoice!.value, 'quiero');

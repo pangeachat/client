@@ -209,9 +209,13 @@ class SpanCardState extends State<SpanCard> {
     PangeaMatchStatusEnum status,
   ) async {
     final span = match.updatedMatch.match;
-    // Already the learner's pick: a wrong one is already explained, and a
-    // right one is already on its way into the message.
-    if (span.selectedChoiceIndex == index) return;
+    // A right pick is already on its way into the message. What goes in is
+    // whatever is selected when the pause ends, and the choices are disabled
+    // only from the next frame, so a tap in the same frame still gets here.
+    // A wrong pick tapped again is already explained.
+    if (span.isSelectedChoiceCorrection || span.selectedChoiceIndex == index) {
+      return;
+    }
 
     match.selectChoice(index);
     setState(() {});
