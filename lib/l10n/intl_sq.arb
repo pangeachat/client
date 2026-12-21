@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Ky rrjet bllokon hartën.",
     "callFullScreenTitle": "Lëreni thirrjet të bien në ekran të plotë",
     "callFullScreenMessage": "Një thirrje hyri ndërsa Pangea Chat ishte e mbyllur, por telefoni juaj mund të shfaqte vetëm një njoftim të vogël për të. Lejoni thirrjet në ekran të plotë në mënyrë që tjetra të bjerë në të gjithë ekranin tuaj, edhe kur telefoni juaj është i kyçur.",
-    "callMicrophoneTitle": "Përdor mikrofonin për thirrje",
-    "callMicrophoneMessage": "Pangea Chat ka nevojë për mikrofonin tuaj për thirrje, duke përfshirë thirrjet që u përgjigjeni nga ekrani i kyçur.",
     "callMicrophoneOffTitle": "Thirrja juaj nuk u lidh",
     "callMicrophoneOffMessage": "Pangea Chat nuk mund të përdorë mikrofonin tuaj. Prekni për ta ndezur te Cilësimet.",
     "goalsCompletedOfTotal": "{earned} nga {total} objektiva të përfunduara",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "Kërkesa për bisedë u dërgua",
     "activityCallAcceptChatRequest": "Prano kërkesën për bisedë",
     "cancelDescriptionPlanNotStarted": "Plani juaj me pagesë nuk ka filluar ende, kështu që nuk do të tarifoheni. Prova juaj falas vazhdon deri më {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat ka nevojë për mikrofonin tuaj për thirrje. Trokisni për ta lejuar.",
     "owner": "Pronar",
     "makeOwnerDescription": "Pasi ta bëni këtë përdorues pronar, ai mund të heqë administratorët dhe të bëjë pronarë të tjerë, dhe ju mund të mos jeni në gjendje ta anuloni këtë.",
     "removeOwnerDescription": "Ulja e nivelit të lejes së këtij përdoruesi do të heqë privilegjet e pronarit, kështu që ata nuk mund të heqin më administratorët ose të bëjnë pronarë të tjerë."

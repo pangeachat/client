@@ -9730,8 +9730,6 @@
     "filteredNetworkMapBlocked": "Sare honek mapa blokeatzen du.",
     "callFullScreenTitle": "Deiak pantaila osoan erakutsi",
     "callFullScreenMessage": "Dei bat jaso duzu Pangea Chat itxita zegoen bitartean, baina telefonoak jakinarazpen txiki bat baino ezin izan du erakutsi. Baimendu pantaila osoko deiak, hurrengoa pantaila osoan ager dadin, telefonoa blokeatuta egon arren.",
-    "callMicrophoneTitle": "Erabili mikrofonoa deietarako",
-    "callMicrophoneMessage": "Pangea Chat-ek zure mikrofonoa behar du deietarako, blokeo-pantailatik erantzuten dituzun deiak barne.",
     "callMicrophoneOffTitle": "Zure deia ez da konektatu",
     "callMicrophoneOffMessage": "Pangea Chat-ek ezin du zure mikrofonoa erabili. Sakatu Ezarpenetan aktibatzeko.",
     "goalsCompletedOfTotal": "{earned} helburu osatuta {total} guztiratik",
@@ -10038,6 +10036,7 @@
     "activityCallChatRequestSent": "Txat-eskaera bidalita",
     "activityCallAcceptChatRequest": "Txat-eskaera onartu",
     "cancelDescriptionPlanNotStarted": "Ordainpeko plana oraindik ez da hasi, beraz, ez zaizu kobratuko. Doako probak {date} arte jarraituko du.",
+    "callMicrophoneAskMessage": "Pangea Chat-ek zure mikrofonoa behar du deietarako. Sakatu baimena emateko.",
     "owner": "Jabea",
     "makeOwnerDescription": "Erabiltzaile hau jabe bihurtzen duzunean, administratzaileak kendu eta beste jabe batzuk izendatu ahal izango ditu, eta baliteke hori desegin ezin izatea.",
     "removeOwnerDescription": "Erabiltzaile honen baimen-maila jaisteak jabe-pribilegioak kenduko dizkio, beraz, ezingo ditu administratzaileak kendu edo beste jabe batzuk sortu."

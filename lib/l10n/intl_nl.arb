@@ -9730,8 +9730,6 @@
     "filteredNetworkMapBlocked": "Dit netwerk blokkeert de kaart.",
     "callFullScreenTitle": "Laat oproepen schermvullend rinkelen",
     "callFullScreenMessage": "Er kwam een oproep binnen terwijl Pangea Chat gesloten was, maar je telefoon kon er alleen een kleine melding voor weergeven. Sta schermvullende oproepen toe, zodat de volgende oproep op je hele scherm rinkelt, zelfs als je telefoon vergrendeld is.",
-    "callMicrophoneTitle": "Gebruik je microfoon voor gesprekken",
-    "callMicrophoneMessage": "Pangea Chat heeft je microfoon nodig voor gesprekken, inclusief gesprekken die je beantwoordt vanaf het vergrendelscherm.",
     "callMicrophoneOffTitle": "Je gesprek is niet verbonden",
     "callMicrophoneOffMessage": "Pangea Chat kan je microfoon niet gebruiken. Tik om deze in te schakelen in Instellingen.",
     "goalsCompletedOfTotal": "{earned} van {total} doelen voltooid",
@@ -10038,6 +10036,7 @@
     "activityCallChatRequestSent": "Chatverzoek verzonden",
     "activityCallAcceptChatRequest": "Chatverzoek accepteren",
     "cancelDescriptionPlanNotStarted": "Je betaalde abonnement is nog niet gestart, dus er worden geen kosten in rekening gebracht. Je gratis proefperiode loopt door tot {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat heeft je microfoon nodig voor gesprekken. Tik om dit toe te staan.",
     "owner": "Eigenaar",
     "makeOwnerDescription": "Zodra je deze gebruiker eigenaar maakt, kunnen ze beheerders verwijderen en andere eigenaren aanstellen, en kun je dit mogelijk niet ongedaan maken.",
     "removeOwnerDescription": "Het verlagen van het permissieniveau van deze gebruiker verwijdert eigenaarsrechten, zodat ze geen beheerders meer kunnen verwijderen of andere eigenaars kunnen aanstellen."

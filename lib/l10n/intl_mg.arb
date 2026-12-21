@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Manakana ny sarintany ity tambajotra ity.",
     "callFullScreenTitle": "Avelao hiantso efijery feno",
     "callFullScreenMessage": "Nisy antso tonga raha nakatona ny Pangea Chat, saingy ny findainao dia tsy afaka naneho afa-tsy fampandrenesana kely momba izany. Avelao ny antso efijery feno mba hiantsoana ny efijery manontolo amin'ny manaraka, na dia voahidy aza ny findainao.",
-    "callMicrophoneTitle": "Ampiasao ny mikrôfôninao amin'ny antso",
-    "callMicrophoneMessage": "Mila ny mikrôfôninao ny Pangea Chat ho an'ny antso, anisan'izany ny antso valianao avy amin'ny efijery mihidy.",
     "callMicrophoneOffTitle": "Tsy nifandray ny antsonao",
     "callMicrophoneOffMessage": "Tsy afaka mampiasa ny mikrôfôninao ny Pangea Chat. Tsindrio raha te hampandeha azy ao amin'ny Fikirana.",
     "goalsCompletedOfTotal": "Tanjona {earned} amin'ny {total} vita",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "Voaray ny fangatahana hiresaka",
     "activityCallAcceptChatRequest": "Ekeho ny fangatahana hiresaka",
     "cancelDescriptionPlanNotStarted": "Tsy mbola nanomboka ny drafitra karamanao, ka tsy ho voaloa ianao. Mitohy hatramin'ny {date} ny andrana maimaim-poana anao.",
+    "callMicrophoneAskMessage": "Mila ny mikrôfôninao ny Pangea Chat mba hanaovana antso. Tsindrio raha te hamela izany ianao.",
     "owner": "Tompony",
     "makeOwnerDescription": "Raha vao ataonao tompon'ny kaonty ity mpampiasa ity, dia afaka manala mpitantana izy ary manao tompon'ny kaonty hafa, ary mety tsy ho afaka hanafoana izany ianao.",
     "removeOwnerDescription": "Ny fampihenana ny haavon'ny fahazoan-dalan'ity mpampiasa ity dia hanaisotra ny tombontsoa maha-tompony, ka tsy afaka hanaisotra mpitantana na hanao tompona hafa intsony izy ireo."

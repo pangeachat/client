@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Jaringan ieu meungpeuk peta.",
     "callFullScreenTitle": "Jieun telepon disada sapinuh layar",
     "callFullScreenMessage": "Telepon asup nalika Pangea Chat ditutup, tapi telepon anjeun ngan ukur tiasa nembongkeun béwara leutik. Idinan telepon sapinuh layar supados telepon salajengna disada dina sakabéh layar anjeun, sanajan telepon anjeun dikonci.",
-    "callMicrophoneTitle": "Anggo mikropon anjeun pikeun nelepon",
-    "callMicrophoneMessage": "Pangea Chat peryogi mikropon anjeun pikeun nelepon, kalebet telepon anu anjeun jawab tina layar konci.",
     "callMicrophoneOffTitle": "Telepon anjeun teu nyambung",
     "callMicrophoneOffMessage": "Pangea Chat teu tiasa nganggo mikropon anjeun. Ketok pikeun ngahurungkeunana dina Setélan.",
     "goalsCompletedOfTotal": "{earned} tina {total} tujuan réngsé",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "Paménta obrolan geus dikirim",
     "activityCallAcceptChatRequest": "Tampa paménta obrolan",
     "cancelDescriptionPlanNotStarted": "Rencana mayar anjeun can dimimitian, jadi anjeun moal ditagih. Uji coba gratis anjeun teras dugi ka {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat peryogi mikropon anjeun kanggo nelepon. Ketok pikeun ngidinan.",
     "owner": "Nu boga",
     "makeOwnerDescription": "Sakali anjeun ngajadikeun pangguna ieu salaku nu boga, maranéhna bisa ngahapus admin jeung ngajadikeun nu boga séjén, sarta anjeun moal bisa ngabatalkeun ieu.",
     "removeOwnerDescription": "Nurunkeun tingkat idin pangguna ieu bakal ngaleungitkeun hak istimewa nu gaduh, janten aranjeunna moal tiasa ngahapus admin atanapi ngadamel nu gaduh sanés."

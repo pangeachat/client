@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Dëst Netzwierk blockéiert d'Kaart.",
     "callFullScreenTitle": "Uruff am Vollbildschierm uweisen",
     "callFullScreenMessage": "En Uruff ass erakomm, wärend Pangea Chat zou war, awer Ären Telefon konnt nëmmen eng kleng Notifikatioun dofir uweisen. Erlaabt Vollbildschierm-Uriff, sou datt de nächsten Uruff op Ärem ganze Bildschierm ugewise gëtt, och wann Ären Telefon gespaart ass.",
-    "callMicrophoneTitle": "Benotzt Äre Mikro fir Uriff",
-    "callMicrophoneMessage": "Pangea Chat brauch Äre Mikro fir Uriff, och Uriff déi Dir vum Spärbildschierm beäntwert.",
     "callMicrophoneOffTitle": "Ären Uruff gouf net ugeschloss",
     "callMicrophoneOffMessage": "Pangea Chat kann Äre Mikro net benotzen. Tippen fir en an den Astellungen unzeschalten.",
     "goalsCompletedOfTotal": "{earned} vun {total} Ziler erreecht",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "Chatufro geschéckt",
     "activityCallAcceptChatRequest": "Chatufro unhuelen",
     "cancelDescriptionPlanNotStarted": "Äre bezuelte Plang huet nach net ugefaangen, dofir gitt Dir net verrechent. Är gratis Testperiod leeft weider bis den {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat brauch Äre Mikrofon fir Uriff. Tippt fir et z'erlaben.",
     "owner": "Besëtzer",
     "makeOwnerDescription": "Soubal Dir dëse Benotzer zum Besëtzer maacht, kann hien Administrateuren ewechhuelen an aner Besëtzer ernennen, an Dir kënnt dëst eventuell net méi réckgängeg maachen.",
     "removeOwnerDescription": "Wann Dir d'Permissiounsniveau vun dësem Benotzer erofsetzt, ginn d'Besëtzerprivileegien ewechgeholl, sou datt hien keng Administrateure méi ewechhuele kann oder aner Besëtzer maachen."

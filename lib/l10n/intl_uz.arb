@@ -9734,8 +9734,6 @@
     "filteredNetworkMapBlocked": "Bu tarmoq xaritani bloklaydi.",
     "callFullScreenTitle": "Qo‘ng‘iroqlar to‘liq ekranda jiringlasin",
     "callFullScreenMessage": "Pangea Chat yopiq bo‘lganida qo‘ng‘iroq keldi, ammo telefoningiz faqat kichik bildirishnoma ko‘rsata oldi. To‘liq ekranli qo‘ng‘iroqlarga ruxsat bering, shunda keyingi qo‘ng‘iroq telefoningiz qulflangan bo‘lsa ham butun ekranda jiringlaydi.",
-    "callMicrophoneTitle": "Qoʻngʻiroqlar uchun mikrofoningizdan foydalaning",
-    "callMicrophoneMessage": "Pangea Chat qoʻngʻiroqlar, shu jumladan qulflangan ekrandan javob beradigan qoʻngʻiroqlar uchun mikrofoningizga muhtoj.",
     "callMicrophoneOffTitle": "Qoʻngʻirogʻingiz ulanmadi",
     "callMicrophoneOffMessage": "Pangea Chat mikrofoningizdan foydalana olmaydi. Sozlamalarda yoqish uchun bosing.",
     "goalsCompletedOfTotal": "{total} maqsadning {earned} tasi bajarildi",
@@ -10042,6 +10040,7 @@
     "activityCallChatRequestSent": "Chat soʻrovi yuborildi",
     "activityCallAcceptChatRequest": "Chat soʻrovini qabul qilish",
     "cancelDescriptionPlanNotStarted": "Pullik rejangiz hali boshlanmagan, shuning uchun sizdan toʻlov olinmaydi. Bepul sinov muddatingiz {date}gacha davom etadi.",
+    "callMicrophoneAskMessage": "Pangea Chat qo'ng'iroqlar uchun mikrofoningizga muhtoj. Ruxsat berish uchun bosing.",
     "owner": "Egasi",
     "makeOwnerDescription": "Ushbu foydalanuvchini egasiga aylantirganingizdan so‘ng, u administratorlarni olib tashlashi va boshqa egalarni tayinlashi mumkin, va siz buni bekor qila olmasligingiz mumkin.",
     "removeOwnerDescription": "Ushbu foydalanuvchining ruxsat darajasini pasaytirish egalik huquqini olib tashlaydi, shuning uchun ular endi administratorlarni olib tashlay olmaydi yoki boshqa egalarni yaratolmaydi."

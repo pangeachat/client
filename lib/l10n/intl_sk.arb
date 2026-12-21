@@ -10669,8 +10669,6 @@
     "filteredNetworkMapBlocked": "Táto sieť blokuje mapu.",
     "callFullScreenTitle": "Nechajte hovory zvoniť na celú obrazovku",
     "callFullScreenMessage": "Prišiel hovor, keď bol Pangea Chat zatvorený, ale váš telefón naň dokázal zobraziť iba malé upozornenie. Povoľte hovory na celú obrazovku, aby ďalší hovor zvonil na celej obrazovke, aj keď je váš telefón uzamknutý.",
-    "callMicrophoneTitle": "Používať mikrofón pre hovory",
-    "callMicrophoneMessage": "Pangea Chat potrebuje váš mikrofón pre hovory, vrátane hovorov, ktoré prijmete z uzamknutej obrazovky.",
     "callMicrophoneOffTitle": "Váš hovor sa nepodarilo spojiť",
     "callMicrophoneOffMessage": "Pangea Chat nemôže používať váš mikrofón. Klepnutím ho zapnete v Nastaveniach.",
     "goalsCompletedOfTotal": "{earned} z {total} splnených cieľov",
@@ -10977,6 +10975,7 @@
     "activityCallChatRequestSent": "Žiadosť o chat odoslaná",
     "activityCallAcceptChatRequest": "Prijať žiadosť o chat",
     "cancelDescriptionPlanNotStarted": "Váš platený plán sa ešte nezačal, takže vám nebudú účtované žiadne poplatky. Vaša bezplatná skúšobná verzia pokračuje do {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat potrebuje váš mikrofón pre hovory. Klepnite pre povolenie.",
     "owner": "Vlastník",
     "makeOwnerDescription": "Keď urobíte tohto používateľa vlastníkom, môže odstraňovať správcov a vytvárať ďalších vlastníkov, a vy to možno nebudete môcť vrátiť späť.",
     "removeOwnerDescription": "Znížením úrovne oprávnení tohto používateľa sa odstránia oprávnenia vlastníka, takže už nebude môcť odstraňovať správcov ani vytvárať iných vlastníkov."

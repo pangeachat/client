@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Iyi network inovharira mepu.",
     "callFullScreenTitle": "Rega mafoni aririre skrini yese",
     "callFullScreenMessage": "Pakauya runhare Pangea Chat yakavharwa, asi foni yako yakangokwanisa kuratidza chiziviso chidiki chete. Bvumira mafoni ekuzadza skrini kuitira kuti rinotevera riririre skrini yako yese, kunyangwe foni yako yakakiyiwa.",
-    "callMicrophoneTitle": "Shandisa maikorofoni yako pakufona",
-    "callMicrophoneMessage": "Pangea Chat inoda maikorofoni yako pakufona, kusanganisira mafoni aunopindura kubva pa lock screen.",
     "callMicrophoneOffTitle": "Foni yako haina kubatana",
     "callMicrophoneOffMessage": "Pangea Chat haigone kushandisa maikorofoni yako. Dzvanya kuti uibatidze muZvirongwa.",
     "goalsCompletedOfTotal": "Zvinangwa zvakapedzwa {earned} kubva pa {total}",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "Chikumbiro chekutaura chatumirwa",
     "activityCallAcceptChatRequest": "Gamuchira chikumbiro chekutaura",
     "cancelDescriptionPlanNotStarted": "Chirongwa chako chabhadharwa hachisati chatanga, saka hauzobhadhariswa. Yako yemahara yekuyedza inoenderera kusvika {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat inoda maikorofoni yako yekufona. Dhonza kuti ubvumire.",
     "owner": "Muridzi",
     "makeOwnerDescription": "Kana wangogadzira mushandisi uyu muridzi, anogona kubvisa vatariri uye kugadzira vamwe varidzi, uye unogona kusakwanisa kudzima izvi.",
     "removeOwnerDescription": "Kudzikisa chinzvimbo chemvumo chemushandisi uyu kuchabvisa ropafadzo dzemuridzi, saka havachakwanisi kubvisa vatariri kana kuita vamwe varidzi."

@@ -9727,8 +9727,6 @@
     "filteredNetworkMapBlocked": "See võrk blokeerib kaardi.",
     "callFullScreenTitle": "Luba kõnedele täisekraan",
     "callFullScreenMessage": "Kõne tuli sisse, kui Pangea Chat oli suletud, kuid teie telefon sai selle kohta näidata ainult väikest teavitust. Lubage täisekraankõned, et järgmine kõne heliseks kogu ekraanil, isegi kui teie telefon on lukus.",
-    "callMicrophoneTitle": "Kasuta kõnede jaoks mikrofoni",
-    "callMicrophoneMessage": "Pangea Chat vajab kõnede jaoks teie mikrofoni, sealhulgas kõnede jaoks, millele vastate lukustuskuvalt.",
     "callMicrophoneOffTitle": "Teie kõne ei ühendunud",
     "callMicrophoneOffMessage": "Pangea Chat ei saa teie mikrofoni kasutada. Puudutage, et see seadetes sisse lülitada.",
     "goalsCompletedOfTotal": "{earned} {total}-st eesmärgist täidetud",
@@ -10035,6 +10033,7 @@
     "activityCallChatRequestSent": "Vestluskutse saadetud",
     "activityCallAcceptChatRequest": "Nõustu vestluse kutsega",
     "cancelDescriptionPlanNotStarted": "Teie tasuline pakett pole veel alanud, seega teilt tasu ei võeta. Teie tasuta prooviperiood jätkub kuni {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat vajab kõnede jaoks teie mikrofoni. Puudutage lubamiseks.",
     "owner": "Omanik",
     "makeOwnerDescription": "Kui olete selle kasutaja omanikuks määranud, saab ta eemaldada administraatoreid ja määrata teisi omanikke ning te ei pruugi seda tagasi võtta.",
     "removeOwnerDescription": "Selle kasutaja õiguste taseme langetamine eemaldab omaniku privileegid, nii et nad ei saa enam administraatoreid eemaldada ega teisi omanikke määrata."

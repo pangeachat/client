@@ -11,7 +11,6 @@ import 'package:just_audio/just_audio.dart';
 import 'package:matrix/encryption.dart';
 import 'package:matrix/matrix.dart';
 import 'package:pangea_call_capture/pangea_call_capture.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -56,7 +55,6 @@ import 'package:fluffychat/routes/chat/calls/call_record.dart';
 import 'package:fluffychat/routes/chat/calls/call_ringing_ask.dart';
 import 'package:fluffychat/routes/chat/calls/call_service.dart';
 import 'package:fluffychat/routes/chat/calls/call_session.dart' as call_ui;
-import 'package:fluffychat/routes/chat/calls/ios_call_screen.dart';
 import 'package:fluffychat/routes/chat/calls/recording_transcription.dart';
 import 'package:fluffychat/routes/chat/calls/transcript_repo.dart';
 import 'package:fluffychat/routes/chat/calls/whole_call_transcriber.dart';
@@ -848,54 +846,6 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       ErrorHandler.logError(e: e, s: s, data: {});
     } finally {
       _askingForCallRinging = false;
-    }
-  }
-
-  bool _askingForMicrophone = false;
-
-  /// Asks once, on iOS, for the microphone before a call can ring to this
-  /// phone: the first call is often answered from the lock screen, the wrong
-  /// moment to ask, and a microphone that will not open is no call. Only with
-  /// the app in front, never over a call, and only if iOS has never asked.
-  /// Called once the VoIP pusher is in place, and again on each return to the
-  /// app in case it was not in front then.
-  Future<void> askForMicrophoneOnce() async {
-    if (!PlatformInfos.isIOS || _askingForMicrophone) return;
-    if (AppSettings.callMicrophoneAsked.value || activeCall.value != null) {
-      return;
-    }
-    // Calls can ring here: PushKit has given this phone a VoIP token, and an
-    // account is signed in to register it.
-    if (IosCallScreen.instance.voipToken.value == null ||
-        !widget.clients.any((c) => c.isLogged()) ||
-        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
-      return;
-    }
-    _askingForMicrophone = true;
-    try {
-      // On iOS "denied" is the status before iOS has ever asked. Once the
-      // learner has answered, it is granted or permanently denied.
-      if (!(await Permission.microphone.status).isDenied) return;
-      final dialogContext =
-          FluffyChatApp.router.routerDelegate.navigatorKey.currentContext;
-      if (!mounted || dialogContext == null || !dialogContext.mounted) return;
-      // Recorded before the question, so it is asked once even if the learner
-      // puts it off.
-      await AppSettings.callMicrophoneAsked.setItem(true);
-      if (!dialogContext.mounted) return;
-      final l10n = L10n.of(dialogContext);
-      final result = await showOkCancelAlertDialog(
-        context: dialogContext,
-        title: l10n.callMicrophoneTitle,
-        message: l10n.callMicrophoneMessage,
-        okLabel: l10n.continueText,
-        cancelLabel: l10n.cancel,
-      );
-      if (result == OkCancelResult.ok) await Permission.microphone.request();
-    } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: {});
-    } finally {
-      _askingForMicrophone = false;
     }
   }
 
@@ -1794,7 +1744,6 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
 
     if (state == AppLifecycleState.resumed) {
       unawaited(askForCallRingingOnce());
-      unawaited(askForMicrophoneOnce());
       pangeaController.subscriptionController.refreshOnAppResume(client.userID);
       // A call transcript half whose publish was dropped when the app
       // backgrounded at hangup is replayed now that it is back. Each service

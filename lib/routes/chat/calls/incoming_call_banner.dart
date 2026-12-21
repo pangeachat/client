@@ -223,18 +223,15 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
     unawaited(_tellIfMicrophoneOff(call));
   }
 
-  /// A call that failed because the microphone is off: iOS will not let the
-  /// app ask again, so the learner is told where to turn it on. Nothing is sent
-  /// to the caller: their ring runs out and becomes a missed call.
+  /// A call that failed because the microphone is off: the learner is told
+  /// how to turn it on. Nothing is sent to the caller: their ring runs out and
+  /// becomes a missed call.
   Future<void> _tellIfMicrophoneOff(call_ui.CallSession call) async {
-    if (!mounted) return;
-    final l10n = L10n.of(context);
     final eventId = call.notificationEventId;
     if (eventId == null) return;
     try {
       if (await _callScreen.microphoneAllowed()) return;
-      await _callScreen.tellMicrophoneOff(
-        l10n,
+      await _tellMicrophoneOff(
         account: call.room.client.clientName,
         roomId: call.room.id,
         eventId: eventId,
@@ -242,6 +239,59 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
     } catch (e, s) {
       ErrorHandler.logError(e: e, s: s, data: {});
     }
+  }
+
+  Future<void> _tellMicrophoneOff({
+    required String account,
+    required String roomId,
+    required String eventId,
+  }) async {
+    if (!mounted) return;
+    await _callScreen.tellMicrophoneOff(
+      L10n.of(context),
+      account: account,
+      roomId: roomId,
+      eventId: eventId,
+    );
+  }
+
+  /// Rings the call screen refused to answer because iOS had never asked for
+  /// the microphone, while the ring was still being read. Like
+  /// [_chosenOnCallScreen], kept only for rings in [_readingOnCallScreen].
+  final Set<String> _refusedOnCallScreen = {};
+
+  /// The learner answered on the call screen, but iOS has never asked for the
+  /// microphone and could not ask with the app out of sight, so the call
+  /// screen refused the answer and ended (see `AppDelegate.swift`). The
+  /// notification asks once the app is open, and the ring stays up in the app
+  /// so they can still answer it there. Nothing is sent to the caller.
+  void _onAnswerWithoutMicrophone(CallScreenRing screenRing) {
+    unawaited(
+      _tellMicrophoneOff(
+        account: screenRing.account,
+        roomId: screenRing.roomId,
+        eventId: screenRing.eventId,
+      ).catchError((Object e, StackTrace s) {
+        ErrorHandler.logError(e: e, s: s, data: {});
+      }),
+    );
+    // Decided from the read, not the card: sync can put the ring up in the
+    // app before the call screen's own read is done.
+    if (_readingOnCallScreen.contains(screenRing.eventId)) {
+      // [_onCallScreenRing] hands it over once the read is done.
+      _refusedOnCallScreen.add(screenRing.eventId);
+      return;
+    }
+    // Otherwise up in the app already, or gone with nothing left to answer.
+    if (_onCallScreen.containsKey(screenRing.eventId)) {
+      _handRingToApp(screenRing.eventId);
+    }
+  }
+
+  /// Shows a ring the call screen no longer shows on the in-app prompt.
+  void _handRingToApp(String eventId) {
+    _takeOffCallScreen(eventId);
+    if (mounted) setState(() {});
   }
 
   /// What the learner chose on the call screen for a ring this prompt was
@@ -291,6 +341,7 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
     _callScreenSubs
       ..add(screen.rings.listen((ring) => unawaited(_onCallScreenRing(ring))))
       ..add(screen.answers.listen(_onCallScreenAnswer))
+      ..add(screen.answersWithoutMicrophone.listen(_onAnswerWithoutMicrophone))
       ..add(screen.ends.listen(_onCallScreenEnd))
       ..add(screen.mutes.listen(_onCallScreenMute));
     unawaited(
@@ -320,6 +371,7 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
     if (!mounted) return;
     // Taken now, so a ring that cannot come up leaves no choice behind.
     final choice = _chosenOnCallScreen.remove(screenRing.eventId);
+    final refused = _refusedOnCallScreen.remove(screenRing.eventId);
     final service = ring == null ? null : _serviceFor(ring.event.room);
     if (account == null || ring == null || service == null) {
       // The phone rang for a call nobody here can answer. Reported, because
@@ -376,6 +428,10 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
       // Answered while it was read: the call screen took the audio engine
       // for a call that will not start, and in-app calls would be silent.
       if (choice == true) _returnAudioSessionIfIdle();
+      return;
+    }
+    if (refused) {
+      _handRingToApp(screenRing.eventId);
       return;
     }
     if (choice == true) _answerOnCallScreen(screenRing, ring);

@@ -10242,8 +10242,6 @@
     "filteredNetworkMapBlocked": "Detta nätverk blockerar kartan.",
     "callFullScreenTitle": "Låt samtal ringa i helskärm",
     "callFullScreenMessage": "Ett samtal kom in när Pangea Chat var stängt, men din telefon kunde bara visa en liten notis för det. Tillåt helskärmssamtal så att nästa samtal ringer på hela skärmen, även när din telefon är låst.",
-    "callMicrophoneTitle": "Använd din mikrofon för samtal",
-    "callMicrophoneMessage": "Pangea Chat behöver din mikrofon för samtal, inklusive samtal du svarar på från låsskärmen.",
     "callMicrophoneOffTitle": "Ditt samtal kopplades inte upp",
     "callMicrophoneOffMessage": "Pangea Chat kan inte använda din mikrofon. Tryck för att aktivera den i Inställningar.",
     "goalsCompletedOfTotal": "{earned} av {total} mål slutförda",
@@ -10550,6 +10548,7 @@
     "activityCallChatRequestSent": "Chattförfrågan skickad",
     "activityCallAcceptChatRequest": "Acceptera chattförfrågan",
     "cancelDescriptionPlanNotStarted": "Din betalplan har inte startat än, så du kommer inte att debiteras. Din kostnadsfria provperiod fortsätter till {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat behöver din mikrofon för samtal. Tryck för att tillåta det.",
     "owner": "Ägare",
     "makeOwnerDescription": "När du har gjort den här användaren till ägare kan de ta bort administratörer och göra andra till ägare, och du kanske inte kan ångra detta.",
     "removeOwnerDescription": "Om du sänker den här användarens behörighetsnivå tas ägarprivilegierna bort, så de kan inte längre ta bort administratörer eller göra andra till ägare."

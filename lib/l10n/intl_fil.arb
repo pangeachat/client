@@ -10584,8 +10584,6 @@
     "filteredNetworkMapBlocked": "Hinarangan ng network na ito ang mapa.",
     "callFullScreenTitle": "Hayaang mag-ring nang full screen ang mga tawag",
     "callFullScreenMessage": "May pumasok na tawag habang sarado ang Pangea Chat, pero maliit na notification lang ang naipakita ng iyong telepono para dito. Payagan ang full-screen na tawag para sa susunod na ring sa iyong buong screen, kahit naka-lock ang iyong telepono.",
-    "callMicrophoneTitle": "Gamitin ang iyong mikropono para sa mga tawag",
-    "callMicrophoneMessage": "Kailangan ng Pangea Chat ang iyong mikropono para sa mga tawag, kasama ang mga tawag na sinasagot mo mula sa lock screen.",
     "callMicrophoneOffTitle": "Hindi nakakonekta ang iyong tawag",
     "callMicrophoneOffMessage": "Hindi magagamit ng Pangea Chat ang iyong mikropono. I-tap para i-on ito sa Settings.",
     "goalsCompletedOfTotal": "{earned} sa {total} layunin ang nakumpleto",
@@ -10892,6 +10890,7 @@
     "activityCallChatRequestSent": "Naipadala na ang kahilingan sa chat",
     "activityCallAcceptChatRequest": "Tanggapin ang kahilingan sa chat",
     "cancelDescriptionPlanNotStarted": "Hindi pa nagsisimula ang iyong bayad na plano, kaya hindi ka sisingilin. Magpapatuloy ang iyong libreng trial hanggang {date}.",
+    "callMicrophoneAskMessage": "Kailangan ng Pangea Chat ang iyong mikropono para sa mga tawag. I-tap para payagan ito.",
     "owner": "May-ari",
     "makeOwnerDescription": "Kapag ginawa mong may-ari ang user na ito, maaari nilang alisin ang mga admin at gumawa ng iba pang may-ari, at maaaring hindi mo na ito mabawi.",
     "removeOwnerDescription": "Ang pagbaba ng antas ng pahintulot ng user na ito ay magtatanggal ng mga pribilehiyo ng may-ari, kaya hindi na nila maaaring tanggalin ang mga admin o gumawa ng iba pang may-ari."

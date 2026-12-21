@@ -8003,8 +8003,6 @@
     "filteredNetworkMapBlocked": "Esta red bloquea el mapa.",
     "callFullScreenTitle": "Permitir llamadas en pantalla completa",
     "callFullScreenMessage": "Recibiste una llamada mientras Pangea Chat estaba cerrado, pero tu teléfono solo pudo mostrar una pequeña notificación. Permite las llamadas en pantalla completa para que la próxima suene en toda tu pantalla, incluso cuando tu teléfono esté bloqueado.",
-    "callMicrophoneTitle": "Usa tu micrófono para llamadas",
-    "callMicrophoneMessage": "Pangea Chat necesita tu micrófono para las llamadas, incluidas las que respondas desde la pantalla de bloqueo.",
     "callMicrophoneOffTitle": "Tu llamada no se conectó",
     "callMicrophoneOffMessage": "Pangea Chat no puede usar tu micrófono. Toca para activarlo en Ajustes.",
     "goalsCompletedOfTotal": "{earned} de {total} metas completadas",
@@ -8311,6 +8309,7 @@
     "activityCallChatRequestSent": "Solicitud de chat enviada",
     "activityCallAcceptChatRequest": "Aceptar solicitud de chat",
     "cancelDescriptionPlanNotStarted": "Tu plan de pago aún no ha comenzado, por lo que no se te cobrará. Tu prueba gratuita continúa hasta el {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat necesita tu micrófono para las llamadas. Toca para permitirlo.",
     "owner": "Propietario",
     "makeOwnerDescription": "Una vez que hagas a este usuario propietario, podrá eliminar administradores y nombrar a otros propietarios, y es posible que no puedas deshacer esto.",
     "removeOwnerDescription": "Al bajar el nivel de permisos de este usuario, se eliminarán los privilegios de propietario, por lo que ya no podrá eliminar administradores ni nombrar a otros propietarios."

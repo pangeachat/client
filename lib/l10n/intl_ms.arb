@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Rangkaian ini menyekat peta.",
     "callFullScreenTitle": "Benarkan panggilan berdering skrin penuh",
     "callFullScreenMessage": "Panggilan masuk semasa Pangea Chat ditutup, tetapi telefon anda hanya boleh menunjukkan pemberitahuan kecil untuknya. Benarkan panggilan skrin penuh supaya panggilan seterusnya berdering pada keseluruhan skrin anda, walaupun telefon anda dikunci.",
-    "callMicrophoneTitle": "Gunakan mikrofon anda untuk panggilan",
-    "callMicrophoneMessage": "Pangea Chat memerlukan mikrofon anda untuk panggilan, termasuk panggilan yang anda jawab dari skrin kunci.",
     "callMicrophoneOffTitle": "Panggilan anda tidak bersambung",
     "callMicrophoneOffMessage": "Pangea Chat tidak boleh menggunakan mikrofon anda. Ketik untuk menghidupkannya dalam Tetapan.",
     "goalsCompletedOfTotal": "{earned} daripada {total} matlamat selesai",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "Permintaan sembang dihantar",
     "activityCallAcceptChatRequest": "Terima permintaan sembang",
     "cancelDescriptionPlanNotStarted": "Pelan berbayar anda belum bermula, jadi anda tidak akan dicaj. Percubaan percuma anda diteruskan sehingga {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat memerlukan mikrofon anda untuk panggilan. Ketik untuk membenarkannya.",
     "owner": "Pemilik",
     "makeOwnerDescription": "Setelah anda menjadikan pengguna ini pemilik, mereka boleh mengalih keluar pentadbir dan menjadikan pemilik lain, dan anda mungkin tidak dapat membatalkan tindakan ini.",
     "removeOwnerDescription": "Menurunkan tahap kebenaran pengguna ini akan mengalih keluar keistimewaan pemilik, jadi mereka tidak lagi boleh mengalih keluar pentadbir atau menjadikan pemilik lain."

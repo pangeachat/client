@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Kei te aukati tēnei whatunga i te mahere.",
     "callFullScreenTitle": "Tukua ngā waea kia tangi mata-katoa",
     "callFullScreenMessage": "I tae mai he waea i te wā e kati ana a Pangea Chat, engari he paku noa te pānui i whakaatuhia e tō waea. Tukua ngā waea mata-katoa kia tangi ai te waea e whai ake nei ki tō mata katoa, ahakoa kua rākaitia tō waea.",
-    "callMicrophoneTitle": "Whakamahia tō hopuoro mō ngā waea",
-    "callMicrophoneMessage": "Me whai hopuoro a Pangea Chat mō ngā waea, tae atu ki ngā waea ka whakautua e koe mai i te mata maukati.",
     "callMicrophoneOffTitle": "Kāore i hono tō waea",
     "callMicrophoneOffMessage": "Kāore e taea e Pangea Chat te whakamahi i tō hopuoro. Pāwhiritia kia whakakāhia i ngā Tautuhinga.",
     "goalsCompletedOfTotal": "{earned} o te {total} whāinga kua oti",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "Kua tukuna te tono kōrerorero",
     "activityCallAcceptChatRequest": "Whakaae ki te tono kōrerorero",
     "cancelDescriptionPlanNotStarted": "Kāore anō tō mahere utu kia tīmata, nō reira e kore koe e utua. Ka haere tonu tō wā whakamātautau kore utu āpōpō {date}.",
+    "callMicrophoneAskMessage": "Me whai hopuoro a Pangea Chat mō ngā waea. Pāwhiritia kia whakaaetia.",
     "owner": "Kaipupuri",
     "makeOwnerDescription": "Kia oti i a koe te whakatū i tēnei kaiwhakamahi hei rangatira, ka taea e ia te tango i ngā kaiwhakahaere me te whakatū i ētahi atu rangatira, ā, tērā pea e kore e taea e koe te whakahoki i tēnei.",
     "removeOwnerDescription": "Mā te whakaheke i te taumata whakaaetanga o tēnei kaiwhakamahi ka tangohia ngā mana o te rangatira, nō reira e kore e taea e rātou te tango i ngā kaiwhakahaere, te hanga rānei i ētahi atu rangatira."

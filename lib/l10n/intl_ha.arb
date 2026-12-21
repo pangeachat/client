@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Wannan hanyar sadarwa tana toshe taswirar.",
     "callFullScreenTitle": "Bari kiran ya yi ringi cikakken allo",
     "callFullScreenMessage": "An shigo da kira yayin da Pangea Chat ke rufe, amma wayarka ta iya nuna ƙaramin sanarwa kawai. Bada izinin kiran cikakken allo don na gaba ya yi ringi a kan dukkan allonka, ko da wayarka a kulle take.",
-    "callMicrophoneTitle": "Yi amfani da makirufonka don kira",
-    "callMicrophoneMessage": "Pangea Chat na buƙatar makirufonka don kira, gami da kiran da ka amsa daga allon kulle.",
     "callMicrophoneOffTitle": "Kiran ka bai haɗu ba",
     "callMicrophoneOffMessage": "Pangea Chat ba zai iya amfani da makirufonka ba. Danna don kunna shi a Saituna.",
     "goalsCompletedOfTotal": "An kammala manufofi {earned} cikin {total}",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "An aika buƙatar taɗi",
     "activityCallAcceptChatRequest": "Karɓi buƙatar taɗi",
     "cancelDescriptionPlanNotStarted": "Shirinka mai biya bai fara ba tukuna, don haka ba za a caje ka ba. Gwajin ka na kyauta zai ci gaba har zuwa {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat na buƙatar makirfon ɗinka don kira. Danna don ba da izini.",
     "owner": "Mai shi",
     "makeOwnerDescription": "Da zarar ka mai da wannan mai amfani mai shi, zai iya cire masu gudanarwa da kuma sanya wasu masu shi, kuma mai yiwuwa ba za ka iya warware wannan ba.",
     "removeOwnerDescription": "Rage matakin izinin wannan mai amfani zai cire gatan mallaka, don haka ba za su iya cire masu gudanarwa ko yin wasu masu mallaka ba."

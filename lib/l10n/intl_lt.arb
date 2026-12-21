@@ -10505,8 +10505,6 @@
     "filteredNetworkMapBlocked": "Šis tinklas blokuoja žemėlapį.",
     "callFullScreenTitle": "Leisti skambučiams skambėti per visą ekraną",
     "callFullScreenMessage": "Skambutis atėjo, kai „Pangea Chat“ buvo uždaryta, tačiau jūsų telefonas galėjo rodyti tik nedidelį pranešimą apie jį. Leiskite skambučiams skambėti per visą ekraną, kad kitas skambutis skambėtų per visą ekraną, net kai jūsų telefonas yra užrakintas.",
-    "callMicrophoneTitle": "Naudokite mikrofoną skambučiams",
-    "callMicrophoneMessage": "„Pangea Chat“ reikalingas jūsų mikrofonas skambučiams, įskaitant tuos, kuriuos atsiliepiate iš užrakinimo ekrano.",
     "callMicrophoneOffTitle": "Nepavyko prisijungti prie skambučio",
     "callMicrophoneOffMessage": "„Pangea Chat“ negali naudoti jūsų mikrofono. Bakstelėkite, kad įjungtumėte jį nustatymuose.",
     "goalsCompletedOfTotal": "Įvykdyta {earned} iš {total} tikslų",
@@ -10813,6 +10811,7 @@
     "activityCallChatRequestSent": "Pokalbio užklausa išsiųsta",
     "activityCallAcceptChatRequest": "Priimti pokalbio užklausą",
     "cancelDescriptionPlanNotStarted": "Jūsų mokamas planas dar neprasidėjo, todėl mokestis nebus nuskaičiuotas. Jūsų nemokamas bandomasis laikotarpis tęsis iki {date}.",
+    "callMicrophoneAskMessage": "„Pangea Chat“ reikalingas jūsų mikrofonas skambučiams. Bakstelėkite, kad leistumėte.",
     "owner": "Savininkas",
     "makeOwnerDescription": "Paskyrę šį naudotoją savininku, jis galės pašalinti administratorius ir paskirti kitus savininkus, o jūs galite nebegalėti to anuliuoti.",
     "removeOwnerDescription": "Sumažinus šio naudotojo leidimų lygį, bus panaikintos savininko privilegijos, todėl jis nebegalės pašalinti administratorių ar paskirti kitų savininkų."

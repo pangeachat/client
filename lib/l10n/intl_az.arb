@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Bu şəbəkə xəritəni bloklayır.",
     "callFullScreenTitle": "Zənglərin tam ekranda çalmasına icazə verin",
     "callFullScreenMessage": "Pangea Chat bağlı olarkən zəng gəldi, lakin telefonunuz yalnız kiçik bir bildiriş göstərə bildi. Tam ekran zənglərinə icazə verin ki, növbəti zəng telefonunuz kilidli olsa belə, bütün ekranınızda çalsın.",
-    "callMicrophoneTitle": "Zənglər üçün mikrofonunuzdan istifadə edin",
-    "callMicrophoneMessage": "Pangea Chat zənglər üçün mikrofonunuza ehtiyac duyur, o cümlədən kilid ekranından cavab verdiyiniz zənglər.",
     "callMicrophoneOffTitle": "Zənginiz qoşulmadı",
     "callMicrophoneOffMessage": "Pangea Chat mikrofonunuzdan istifadə edə bilmir. Parametrlərdə onu yandırmaq üçün toxunun.",
     "goalsCompletedOfTotal": "{total} hədəfdən {earned} tamamlandı",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "Söhbət sorğusu göndərildi",
     "activityCallAcceptChatRequest": "Söhbət sorğusunu qəbul et",
     "cancelDescriptionPlanNotStarted": "Ödənişli planınız hələ başlamayıb, ona görə də sizdən ödəniş tutulmayacaq. Pulsuz sınaq müddətiniz {date} tarixinə qədər davam edir.",
+    "callMicrophoneAskMessage": "Zənglər üçün Pangea Chat-ə mikrofonunuz lazımdır. İcazə vermək üçün toxunun.",
     "owner": "Sahib",
     "makeOwnerDescription": "Bu istifadəçini sahibi etdikdən sonra, o, adminləri silə və başqa sahiblər təyin edə bilər, və siz bunu geri qaytara bilməyəcəksiniz.",
     "removeOwnerDescription": "Bu istifadəçinin icazə səviyyəsini aşağı salmaq sahib imtiyazlarını ləğv edəcək, beləliklə onlar artıq adminləri silə və ya başqa sahiblər təyin edə bilməyəcəklər."

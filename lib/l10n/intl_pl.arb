@@ -9815,8 +9815,6 @@
     "filteredNetworkMapBlocked": "Ta sieć blokuje mapę.",
     "callFullScreenTitle": "Pozwól, by połączenia dzwoniły na pełnym ekranie",
     "callFullScreenMessage": "Połączenie nadeszło, gdy Pangea Chat był zamknięty, ale Twój telefon mógł wyświetlić tylko małe powiadomienie. Zezwól na połączenia pełnoekranowe, aby następne połączenie dzwoniło na całym ekranie, nawet gdy telefon jest zablokowany.",
-    "callMicrophoneTitle": "Użyj mikrofonu do połączeń",
-    "callMicrophoneMessage": "Pangea Chat potrzebuje Twojego mikrofonu do połączeń, w tym połączeń odbieranych z ekranu blokady.",
     "callMicrophoneOffTitle": "Twoje połączenie nie zostało nawiązane",
     "callMicrophoneOffMessage": "Pangea Chat nie może używać Twojego mikrofonu. Stuknij, aby włączyć go w Ustawieniach.",
     "goalsCompletedOfTotal": "Ukończono {earned} z {total} celów",
@@ -10123,6 +10121,7 @@
     "activityCallChatRequestSent": "Wysłano prośbę o czat",
     "activityCallAcceptChatRequest": "Akceptuj prośbę o czat",
     "cancelDescriptionPlanNotStarted": "Twój płatny plan jeszcze się nie rozpoczął, więc nie zostaniesz obciążony(-a) opłatą. Twój bezpłatny okres próbny trwa do {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat potrzebuje dostępu do mikrofonu, aby nawiązywać połączenia. Stuknij, aby zezwolić.",
     "owner": "Właściciel",
     "makeOwnerDescription": "Gdy mianujesz tego użytkownika właścicielem, będzie on mógł usuwać administratorów i mianować innych właścicieli, a Ty możesz nie być w stanie tego cofnąć.",
     "removeOwnerDescription": "Obniżenie poziomu uprawnień tego użytkownika spowoduje usunięcie uprawnień właściciela, więc nie będzie on już mógł usuwać administratorów ani mianować innych właścicieli."

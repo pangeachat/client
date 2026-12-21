@@ -10673,8 +10673,6 @@
     "filteredNetworkMapBlocked": "Ova mreža blokira mapu.",
     "callFullScreenTitle": "Neka pozivi zvone preko celog ekrana",
     "callFullScreenMessage": "Poziv je stigao dok je Pangea Chat bio zatvoren, ali vaš telefon je mogao da prikaže samo malo obaveštenje o tome. Dozvolite pozive preko celog ekrana kako bi sledeći poziv zvonio preko celog ekrana, čak i kada je vaš telefon zaključan.",
-    "callMicrophoneTitle": "Koristite mikrofon za pozive",
-    "callMicrophoneMessage": "Pangea Chat-u je potreban vaš mikrofon za pozive, uključujući pozive na koje odgovarate sa zaključanog ekrana.",
     "callMicrophoneOffTitle": "Vaš poziv nije povezan",
     "callMicrophoneOffMessage": "Pangea Chat ne može da koristi vaš mikrofon. Dodirnite da biste ga uključili u Podešavanjima.",
     "goalsCompletedOfTotal": "{earned} od {total} ciljeva ispunjeno",
@@ -10981,6 +10979,7 @@
     "activityCallChatRequestSent": "Zahtev za ćaskanje poslat",
     "activityCallAcceptChatRequest": "Prihvati zahtev za ćaskanje",
     "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije počeo, tako da vam neće biti naplaćeno. Vaš besplatni probni period traje do {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat-u je potreban vaš mikrofon za pozive. Dodirnite da biste dozvolili.",
     "owner": "Vlasnik",
     "makeOwnerDescription": "Kada ovog korisnika učinite vlasnikom, on može uklanjati administratore i postavljati druge vlasnike, a vi možda nećete moći da poništite ovu radnju.",
     "removeOwnerDescription": "Smanjenje nivoa dozvola ovog korisnika će ukloniti privilegije vlasnika, tako da više neće moći da uklanja administratore ili da postavlja druge vlasnike."

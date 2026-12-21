@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Mae'r rhwydwaith hwn yn blocio'r map.",
     "callFullScreenTitle": "Gadewch i alwadau ganu sgrin lawn",
     "callFullScreenMessage": "Daeth galwad i mewn tra roedd Pangea Chat ar gau, ond dim ond hysbysiad bach y gallai eich ffôn ei ddangos ar ei gyfer. Caniatáu galwadau sgrin lawn fel bod yr un nesaf yn canu ar eich sgrin gyfan, hyd yn oed pan fydd eich ffôn wedi'i gloi.",
-    "callMicrophoneTitle": "Defnyddiwch eich meicroffon ar gyfer galwadau",
-    "callMicrophoneMessage": "Mae angen eich meicroffon ar Pangea Chat ar gyfer galwadau, gan gynnwys galwadau rydych chi'n eu hateb o'r sgrin glo.",
     "callMicrophoneOffTitle": "Ni chysylltodd eich galwad",
     "callMicrophoneOffMessage": "Ni all Pangea Chat ddefnyddio'ch meicroffon. Tapiwch i'w droi ymlaen yn Gosodiadau.",
     "goalsCompletedOfTotal": "{earned} o {total} nodau wedi'u cwblhau",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "Cais sgwrsio wedi'i anfon",
     "activityCallAcceptChatRequest": "Derbyn cais sgwrsio",
     "cancelDescriptionPlanNotStarted": "Nid yw eich cynllun taledig wedi dechrau eto, felly ni chodir tâl arnoch. Mae eich treial am ddim yn parhau tan {date}.",
+    "callMicrophoneAskMessage": "Mae angen eich meicroffon ar Pangea Chat ar gyfer galwadau. Tapiwch i'w ganiatáu.",
     "owner": "Perchennog",
     "makeOwnerDescription": "Unwaith y byddwch chi'n gwneud y defnyddiwr hwn yn berchennog, gallant dynnu gweinyddwyr a gwneud perchnogion eraill, ac efallai na fyddwch chi'n gallu dadwneud hyn.",
     "removeOwnerDescription": "By ostwng lefel caniatâd y defnyddiwr hwn bydd yn tynnu breintiau perchennog, felly ni fyddant bellach yn gallu tynnu gweinyddwyr na gwneud perchnogion eraill."

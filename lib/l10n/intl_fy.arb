@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Dit netwurk blokkearret de kaart.",
     "callFullScreenTitle": "Lit petearen folslein skerm belje",
     "callFullScreenMessage": "In petear kaam binnen wylst Pangea Chat sletten wie, mar jo tillefoan koe der mar in lytse notifikaasje foar sjen. Tastean petearen op folslein skerm, sadat de folgjende op jo hiele skerm bellet, sels as jo tillefoan beskoattele is.",
-    "callMicrophoneTitle": "Brûk dyn mikrofoan foar petearen",
-    "callMicrophoneMessage": "Pangea Chat hat dyn mikrofoan nedich foar petearen, ynklusyf petearen dy'tst beäntwurdest fanút it skoattelskerm.",
     "callMicrophoneOffTitle": "Dyn petear is net ferbûn",
     "callMicrophoneOffMessage": "Pangea Chat kin dyn mikrofoan net brûke. Tik om it ynstellings yn te skeakeljen.",
     "goalsCompletedOfTotal": "{earned} fan {total} doelen foltôge",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "Petearfersyk ferstjoerd",
     "activityCallAcceptChatRequest": "Akseptearje petearfersyk",
     "cancelDescriptionPlanNotStarted": "Jo betelle abonnemint is noch net begûn, dus jo wurde net yn rekken brocht. Jo fergese proefperioade rint troch oant {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat hat dyn mikrofoan nedich foar petearen. Tik om it ta te stean.",
     "owner": "Eigner",
     "makeOwnerDescription": "Sadree't jo dizze brûker in eigner meitsje, kinne se behearders fuortsmite en oare eigners meitsje, en jo kinne dit miskien net weromdraaie.",
     "removeOwnerDescription": "It ferleegjen fan it tastimmingsnivo fan dizze brûker sil de eignerprivileges fuorthelje, sadat se gjin behearders mear fuorthelje kinne of oare eigners meitsje kinne."

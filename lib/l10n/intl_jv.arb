@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Jaringan iki mblokir peta.",
     "callFullScreenTitle": "Telpon muni sak layar",
     "callFullScreenMessage": "Ana telpon mlebu nalika Pangea Chat ditutup, nanging telponmu mung bisa nampilake notifikasi cilik. Idinake telpon sak layar supaya telpon sabanjure muni ing sak layar, sanajan telponmu dikunci.",
-    "callMicrophoneTitle": "Gunakake mikroponmu kanggo nelpon",
-    "callMicrophoneMessage": "Pangea Chat mbutuhake mikroponmu kanggo nelpon, kalebu telpon sing kokangkat saka layar kunci.",
     "callMicrophoneOffTitle": "Telponmu ora nyambung",
     "callMicrophoneOffMessage": "Pangea Chat ora bisa nggunakake mikroponmu. Tutul kanggo nguripake ing Setelan.",
     "goalsCompletedOfTotal": "{earned} saka {total} target wis rampung",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "Panjalukan obrolan dikirim",
     "activityCallAcceptChatRequest": "Tampa panjaluk obrolan",
     "cancelDescriptionPlanNotStarted": "Paket mbayar sampeyan durung diwiwiti, dadi sampeyan ora bakal dikenani biaya. Uji coba gratis sampeyan terus nganti {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat mbutuhake mikrofonmu kanggo nelpon. Tutul kanggo ngidini.",
     "owner": "Sing duwe",
     "makeOwnerDescription": "Sawise sampeyan ndadekake pangguna iki dadi pemilik, dheweke bisa mbusak admin lan nggawe pemilik liyane, lan sampeyan bisa uga ora bisa mbatalake iki.",
     "removeOwnerDescription": "Nurunake level idin pangguna iki bakal ngilangi hak istimewa pamilik, dadi dheweke ora bisa ngilangi admin utawa nggawe pamilik liyane."

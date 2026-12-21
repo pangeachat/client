@@ -7081,8 +7081,6 @@
     "filteredNetworkMapBlocked": "Mạng này chặn bản đồ.",
     "callFullScreenTitle": "Cho phép cuộc gọi đổ chuông toàn màn hình",
     "callFullScreenMessage": "Một cuộc gọi đến khi Pangea Chat đã đóng, nhưng điện thoại của bạn chỉ có thể hiển thị một thông báo nhỏ. Cho phép cuộc gọi toàn màn hình để cuộc gọi tiếp theo đổ chuông trên toàn bộ màn hình của bạn, ngay cả khi điện thoại của bạn bị khóa.",
-    "callMicrophoneTitle": "Sử dụng micrô của bạn cho cuộc gọi",
-    "callMicrophoneMessage": "Pangea Chat cần micrô của bạn cho các cuộc gọi, bao gồm cả các cuộc gọi bạn trả lời từ màn hình khóa.",
     "callMicrophoneOffTitle": "Cuộc gọi của bạn không kết nối được",
     "callMicrophoneOffMessage": "Pangea Chat không thể sử dụng micrô của bạn. Nhấn để bật micrô trong Cài đặt.",
     "goalsCompletedOfTotal": "{earned} trên {total} mục tiêu đã hoàn thành",
@@ -7389,6 +7387,7 @@
     "activityCallChatRequestSent": "Đã gửi yêu cầu trò chuyện",
     "activityCallAcceptChatRequest": "Chấp nhận yêu cầu trò chuyện",
     "cancelDescriptionPlanNotStarted": "Gói trả phí của bạn chưa bắt đầu nên bạn sẽ không bị tính phí. Dùng thử miễn phí tiếp tục cho đến {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat cần micrô của bạn để thực hiện cuộc gọi. Nhấn để cho phép.",
     "owner": "Chủ sở hữu",
     "makeOwnerDescription": "Khi bạn đã đặt người dùng này làm chủ sở hữu, họ có thể xóa quản trị viên và đặt những người khác làm chủ sở hữu, và bạn có thể không thể hoàn tác thao tác này.",
     "removeOwnerDescription": "Hạ cấp quyền của người dùng này sẽ loại bỏ đặc quyền chủ sở hữu, vì vậy họ sẽ không thể xóa quản trị viên hoặc tạo chủ sở hữu khác."

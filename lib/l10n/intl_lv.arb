@@ -9730,8 +9730,6 @@
     "filteredNetworkMapBlocked": "Šis tīkls bloķē karti.",
     "callFullScreenTitle": "Ļaut zvaniem zvanīt pilnekrāna režīmā",
     "callFullScreenMessage": "Ienāca zvans, kamēr Pangea Chat bija aizvērts, taču jūsu tālrunis varēja parādīt tikai nelielu paziņojumu par to. Atļaujiet pilnekrāna zvanus, lai nākamais zvans zvanītu uz visu ekrānu, pat ja tālrunis ir bloķēts.",
-    "callMicrophoneTitle": "Izmantojiet mikrofonu zvaniem",
-    "callMicrophoneMessage": "Pangea Chat ir nepieciešams jūsu mikrofons zvaniem, tostarp zvaniem, ko atbildat no bloķēšanas ekrāna.",
     "callMicrophoneOffTitle": "Jūsu zvans netika savienots",
     "callMicrophoneOffMessage": "Pangea Chat nevar izmantot jūsu mikrofonu. Pieskarieties, lai to ieslēgtu iestatījumos.",
     "goalsCompletedOfTotal": "{earned} no {total} mērķiem pabeigti",
@@ -10038,6 +10036,7 @@
     "activityCallChatRequestSent": "Tērzēšanas pieprasījums nosūtīts",
     "activityCallAcceptChatRequest": "Pieņemt tērzēšanas pieprasījumu",
     "cancelDescriptionPlanNotStarted": "Jūsu apmaksātais plāns vēl nav sācies, tāpēc maksa netiks iekasēta. Jūsu bezmaksas izmēģinājuma periods turpināsies līdz {date}.",
+    "callMicrophoneAskMessage": "Lai veiktu zvanus, Pangea Chat ir nepieciešams jūsu mikrofons. Pieskarieties, lai atļautu.",
     "owner": "Īpašnieks",
     "makeOwnerDescription": "Kad esat iecēlis šo lietotāju par īpašnieku, viņš varēs noņemt administratorus un iecelt citus īpašniekus, un jūs, iespējams, nevarēsiet to atsaukt.",
     "removeOwnerDescription": "Samazinot šī lietotāja atļauju līmeni, tiks atņemtas īpašnieka privilēģijas, tāpēc viņš vairs nevarēs noņemt administratorus vai iecelt citus īpašniekus."

@@ -10644,8 +10644,6 @@
     "filteredNetworkMapBlocked": "Dette netværk blokerer kortet.",
     "callFullScreenTitle": "Lad opkald ringe på fuld skærm",
     "callFullScreenMessage": "Der kom et opkald, mens Pangea Chat var lukket, men din telefon kunne kun vise en lille notifikation for det. Tillad fuldskærmsopkald, så det næste ringer på hele din skærm, selv når din telefon er låst.",
-    "callMicrophoneTitle": "Brug din mikrofon til opkald",
-    "callMicrophoneMessage": "Pangea Chat skal bruge din mikrofon til opkald, herunder opkald, du besvarer fra låseskærmen.",
     "callMicrophoneOffTitle": "Dit opkald blev ikke forbundet",
     "callMicrophoneOffMessage": "Pangea Chat kan ikke bruge din mikrofon. Tryk for at slå den til i Indstillinger.",
     "goalsCompletedOfTotal": "{earned} ud af {total} mål fuldført",
@@ -10952,6 +10950,7 @@
     "activityCallChatRequestSent": "Chatanmodning sendt",
     "activityCallAcceptChatRequest": "Accepter chatanmodning",
     "cancelDescriptionPlanNotStarted": "Dit betalte abonnement er ikke startet endnu, så du bliver ikke opkrævet. Din gratis prøveperiode fortsætter indtil {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat skal bruge din mikrofon til opkald. Tryk for at give tilladelse.",
     "owner": "Ejer",
     "makeOwnerDescription": "Når du gør denne bruger til ejer, kan de fjerne administratorer og gøre andre til ejere, og du kan muligvis ikke fortryde dette.",
     "removeOwnerDescription": "Hvis du sænker denne brugers tilladelsesniveau, fjernes ejertilladelserne, så de ikke længere kan fjerne administratorer eller gøre andre til ejere."

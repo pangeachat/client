@@ -10493,8 +10493,6 @@
     "filteredNetworkMapBlocked": "このネットワークは地図をブロックしています。",
     "callFullScreenTitle": "着信を全画面で表示",
     "callFullScreenMessage": "Pangea Chatを閉じていたときに着信がありましたが、スマートフォンには小さな通知しか表示されませんでした。全画面表示の着信を許可すると、次回からはスマートフォンがロックされている場合でも、画面全体に着信が表示されます。",
-    "callMicrophoneTitle": "通話でマイクを使用",
-    "callMicrophoneMessage": "Pangea Chatが通話でマイクを使用できるようにしてください。ロック画面から応答する通話も含まれます。",
     "callMicrophoneOffTitle": "通話に接続できませんでした",
     "callMicrophoneOffMessage": "Pangea Chatがマイクを使用できません。タップして設定でオンにしてください。",
     "goalsCompletedOfTotal": "{total}の目標のうち{earned}を達成",
@@ -10801,6 +10799,7 @@
     "activityCallChatRequestSent": "チャットリクエストを送信しました",
     "activityCallAcceptChatRequest": "チャットリクエストを承認",
     "cancelDescriptionPlanNotStarted": "有料プランはまだ開始されていないため、料金は請求されません。無料トライアルは{date}まで継続されます。",
+    "callMicrophoneAskMessage": "通話にはマイクが必要です。タップして許可してください。",
     "owner": "オーナー",
     "makeOwnerDescription": "このユーザーをオーナーにすると、管理者を削除したり、他のオーナーを任命したりできるようになります。この操作は元に戻せない場合があります。",
     "removeOwnerDescription": "このユーザーの権限レベルを下げると、所有者権限が削除され、管理者を削除したり、他の所有者を作成したりできなくなります。"

@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Marangrang ana a thibela 'mapa.",
     "callFullScreenTitle": "Etsa hore mehala e lle skrineng kaofela",
     "callFullScreenMessage": "Mohala o kene ha Pangea Chat e koetsoe, empa fono ea hau e ne e ka bontša tsebiso e nyane feela bakeng sa ona. Lumella mehala ea skrine e felletseng e le hore e latelang e lle skrineng sa hau kaofela, le ha fono ea hau e notletsoe.",
-    "callMicrophoneTitle": "Sebelisa maekrofounu ea hau bakeng sa mehala",
-    "callMicrophoneMessage": "Pangea Chat e hloka maekrofounu ea hau bakeng sa mehala, ho kenyeletsoa le mehala eo u e arabang ho tsoa skrineng sa senotlolo.",
     "callMicrophoneOffTitle": "Mohala oa hau ha oa hokela",
     "callMicrophoneOffMessage": "Pangea Chat e ke ke ea sebelisa maekrofounu ea hau. Tlanya ho e bulela ho Litlhophiso.",
     "goalsCompletedOfTotal": "Lipakane tse {earned} ho tse {total} li phethiloe",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "Kopo ya moqoqo e rometswe",
     "activityCallAcceptChatRequest": "Amohela kopo ea moqoqo",
     "cancelDescriptionPlanNotStarted": "Moralo oa hau o lefuoang ha o so qale, kahoo o ke ke oa lefisoa. Teko ea hau ea mahala e tsoela pele ho fihlela ka la {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat e hloka maekrofounu a hao bakeng sa mehala. Tlanya ho e lumella.",
     "owner": "Mong'a",
     "makeOwnerDescription": "Hang ha o se o entse mosebedisi enwa mong'a, o ka tlosa batsamaisi mme wa etsa beng ba bang, mme o kanna wa se kgone ho hlakola sena.",
     "removeOwnerDescription": "Ho theola boemo ba tumello ea mosebelisi enoa ho tla tlosa litokelo tsa mong'a, kahoo a ke ke a hlola a khona ho tlosa batsamaisi kapa ho etsa beng ba bang."

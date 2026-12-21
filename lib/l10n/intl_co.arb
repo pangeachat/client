@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Sta reta bluccheghja a carta.",
     "callFullScreenTitle": "Lascia sunà e chjame à schermu pienu",
     "callFullScreenMessage": "Una chjama hè ghjunta mentre Pangea Chat era chjusu, ma u vostru telefunu pudia solu mustrà una piccula notificazione per quessa. Permettite e chjame à schermu pienu cusì a prossima sunerà nantu à u vostru schermu sanu, ancu quandu u vostru telefunu hè bluccatu.",
-    "callMicrophoneTitle": "Aduprate u vostru microfonu per e chjame",
-    "callMicrophoneMessage": "Pangea Chat hà bisognu di u vostru microfonu per e chjame, cumprese e chjame chì rispondi da u screnu di bloccu.",
     "callMicrophoneOffTitle": "A vostra chjama ùn s'hè cunnessa",
     "callMicrophoneOffMessage": "Pangea Chat ùn pò micca aduprà u vostru microfonu. Toccate per accende lu in i Paràmetri.",
     "goalsCompletedOfTotal": "{earned} di {total} scopi compii",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "Dumanda di chjachjarata mandata",
     "activityCallAcceptChatRequest": "Accetta a dumanda di chjachjarata",
     "cancelDescriptionPlanNotStarted": "U vostru pianu pagatu ùn hè ancu principiatu, dunque ùn vi sarà micca addebitatu. A vostra prova gratuita cuntinueghja finu à u {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat hà bisognu di u vostru microfonu per e chjame. Toccate per permette.",
     "owner": "Pruprietariu",
     "makeOwnerDescription": "Una volta fattu stu utilizatore un pruprietariu, pò caccià l'amministratori è fà altri pruprietari, è pudete micca esse capace di annullà questu.",
     "removeOwnerDescription": "Abbassà u livellu di permessu di st'utilizatore cacciarà i privilegi di pruprietariu, cusì ùn puderà più caccià l'amministratori o fà altri pruprietarii."

@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "ይህ አውታረ መረብ ካርታውን ይከለክላል።",
     "callFullScreenTitle": "ጥሪዎች ሙሉ ማያ ገጽ ላይ እንዲጠሩ ፍቀድ",
     "callFullScreenMessage": "Pangea Chat ዝግ እያለ ጥሪ ገብቶ ነበር፣ ነገር ግን ስልክዎ ትንሽ ማሳወቂያ ብቻ ማሳየት ችሏል። ቀጣዩ ጥሪ ሙሉ ማያ ገጽዎ ላይ እንዲጠራ ሙሉ ማያ ገጽ ጥሪዎችን ይፍቀዱ፣ ስልክዎ ተቆልፎ ቢሆንም እንኳ።",
-    "callMicrophoneTitle": "ለጥሪዎች ማይክሮፎንዎን ይጠቀሙ",
-    "callMicrophoneMessage": "ፓንጋያ ቻት ለጥሪዎች ማይክሮፎንዎን ይፈልጋል፣ ከመቆለፊያ ማያ ገጽ የሚመልሷቸውን ጥሪዎች ጨምሮ።",
     "callMicrophoneOffTitle": "ጥሪዎ አልተገናኘም",
     "callMicrophoneOffMessage": "ፓንጋያ ቻት ማይክሮፎንዎን መጠቀም አይችልም። በቅንብሮች ውስጥ ለማብራት ይንኩ።",
     "goalsCompletedOfTotal": "ከተጠናቀቁ {total} ግቦች ውስጥ {earned} ግቦች",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "የውይይት ጥያቄ ተልኳል",
     "activityCallAcceptChatRequest": "የውይይት ጥያቄ ተቀበል",
     "cancelDescriptionPlanNotStarted": "የእርስዎ የሚከፈልበት ዕቅድ ገና አልተጀመረም፣ ስለዚህ ክፍያ አይጠየቁም። የእርስዎ ነጻ የሙከራ ጊዜ እስከ {date} ይቀጥላል።",
+    "callMicrophoneAskMessage": "ፓንጋያ ቻት ለጥሪዎች ማይክሮፎንዎን ይፈልጋል። ለመፍቀድ ይንኩ።",
     "owner": "ባለቤት",
     "makeOwnerDescription": "ይህን ተጠቃሚ ባለቤት ካደረጉት በኋላ አስተዳዳሪዎችን ማስወገድ እና ሌሎች ባለቤቶችን መፍጠር ይችላሉ፣ እና ይህን ለመቀልበስ ላይችሉ ይችላሉ።",
     "removeOwnerDescription": "የዚህን ተጠቃሚ የፍቃድ ደረጃ ዝቅ ማድረግ የባለቤትነት መብቶችን ያስወግዳል፣ ስለዚህ ከእንግዲህ አስተዳዳሪዎችን ማስወገድ ወይም ሌሎች ባለቤቶችን ማድረግ አይችሉም።"

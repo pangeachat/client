@@ -3716,17 +3716,9 @@
     "@callNotificationsMissedMessage": {
         "description": "Android only. Body of the explanation shown after a call could not ring because notifications were off, before Android's own notifications prompt."
     },
-    "callMicrophoneTitle": "Use your microphone for calls",
-    "@callMicrophoneTitle": {
-        "description": "iPhone only. Title of the one-time explanation shown before iOS asks for the microphone, so calls answered later from the lock screen can connect."
-    },
-    "callMicrophoneMessage": "Pangea Chat needs your microphone for calls, including calls you answer from the lock screen.",
-    "@callMicrophoneMessage": {
-        "description": "iPhone only. Body of the one-time explanation shown before iOS's own microphone prompt."
-    },
     "callMicrophoneOffTitle": "Your call didn't connect",
     "@callMicrophoneOffTitle": {
-        "description": "iPhone only. Title of the notification shown when the learner answered a call but the microphone is turned off for Pangea Chat in iOS Settings."
+        "description": "iPhone only. Title of the notification shown when the learner answered a call that could not connect because Pangea Chat cannot use the microphone."
     },
     "callMicrophoneOffMessage": "Pangea Chat can't use your microphone. Tap to turn it on in Settings.",
     "@callMicrophoneOffMessage": {
@@ -7171,5 +7163,9 @@
     "recordingPaused": "Recording paused",
     "@recordingPaused": {
         "description": "Read out by a screen reader when the learner pauses a recording."
+    },
+    "callMicrophoneAskMessage": "Pangea Chat needs your microphone for calls. Tap to allow it.",
+    "@callMicrophoneAskMessage": {
+        "description": "iPhone only. Body of the same notification when iOS has never asked for the microphone, as when the first call comes before any other microphone use. Tapping it opens Pangea Chat, which shows iOS's own microphone prompt."
     }
 }

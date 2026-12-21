@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Haec rete tabulam impedit.",
     "callFullScreenTitle": "Sinite vocem totam tegere",
     "callFullScreenMessage": "Vocatio advenit dum Pangea Chat clausum erat, sed telephonum tuum tantum parvam notificationem ostendere potuit. Sinite vocationes totum tegere ut proxima vocatio in toto scrinio tuo sonet, etiam cum telephonum tuum clausum est.",
-    "callMicrophoneTitle": "Utere microphono tuo ad vocandum",
-    "callMicrophoneMessage": "Pangea Chat microphono tuo indiget ad vocandum, etiam ad vocandum quod ex velo clauso respondes.",
     "callMicrophoneOffTitle": "Vocatio tua non coniuncta est",
     "callMicrophoneOffMessage": "Pangea Chat microphono tuo uti non potest. Tange ut id in Optionibus vertere possis.",
     "goalsCompletedOfTotal": "{earned} ex {total} propositis perfectis",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "Rogatio colloquii missa",
     "activityCallAcceptChatRequest": "Accipe nuntium",
     "cancelDescriptionPlanNotStarted": "Consilium tuum solutum nondum inceptum est, ergo non oneraberis. Tua probatio gratuita usque ad {date} pergit.",
+    "callMicrophoneAskMessage": "Pangea Chat microphono tuo ad vocandum indiget. Tange ut permittas.",
     "owner": "Dominus",
     "makeOwnerDescription": "Postquam hunc usorem dominum feceris, administratores removere et alios dominos facere poterit, et hoc fortasse rescindere non poteris.",
     "removeOwnerDescription": "Deminutio potestatis huius usoris privilegia domini auferet, ut non iam administratores removere aut alios dominos creare possint."

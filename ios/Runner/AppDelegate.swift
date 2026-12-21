@@ -326,6 +326,21 @@ final class CallScreen: NSObject, PKPushRegistryDelegate, CXProviderDelegate {
       action.fail()
       return
     }
+    // iOS asks for the microphone at its first use and cannot ask with the
+    // app out of sight, as on a locked phone: the call would wait on a
+    // question nobody sees. The answer is refused here, before the audio
+    // session or the engine gate below is touched, so nothing is left for the
+    // app to give back. The app tells the learner how to allow the microphone
+    // and keeps the ring up in the app.
+    if AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined,
+      UIApplication.shared.applicationState != .active
+    {
+      calls[action.callUUID] = nil
+      action.fail()
+      provider.reportCall(with: action.callUUID, endedAt: Date(), reason: .failed)
+      send("answerWithoutMicrophone", info)
+      return
+    }
     answered.insert(action.callUUID)
     audioReturned = false
     // CallKit owns the audio session for this call, so the audio engine runs

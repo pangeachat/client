@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Netwọkụ a na-egbochi maapụ.",
     "callFullScreenTitle": "Kwe ka oku kpọọ ihuenyo zuru oke",
     "callFullScreenMessage": "Otu oku batara mgbe Pangea Chat mechiri, mana ekwentị gị nwere ike igosi naanị obere ọkwa maka ya. Kwe ka oku ihuenyo zuru oke ka nke ọzọ kpọọ na ihuenyo gị niile, ọbụlagodi mgbe ekwentị gị kpọchiri.",
-    "callMicrophoneTitle": "Jiri igwe okwu gị maka oku",
-    "callMicrophoneMessage": "Pangea Chat chọrọ igwe okwu gị maka oku, gụnyere oku ị zara site na ihuenyo mkpọchi.",
     "callMicrophoneOffTitle": "Oku gị ejikọtaghị",
     "callMicrophoneOffMessage": "Pangea Chat enweghị ike iji igwe okwu gị. Pịa ka ịgbanwuo ya na Ntọala.",
     "goalsCompletedOfTotal": "Ebumnuche {earned} n'ime {total} emezuru",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "Ezipụla arịrịọ nkata",
     "activityCallAcceptChatRequest": "Nara arịrịọ nkata",
     "cancelDescriptionPlanNotStarted": "Atụmatụ ịkwụ ụgwọ gị amalitabeghị, yabụ na agaghị ana gị ụgwọ. Nnwale n'efu gị ga-aga n'ihu ruo {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat chọrọ igwe okwu gị maka oku. Pịa ka ị kwe ya.",
     "owner": "Onye nwe",
     "makeOwnerDescription": "Ozugbo ị mere onye ọrụ a onye nwe, ha nwere ike iwepụ ndị nchịkwa ma mee ndị nwe ndị ọzọ, ma ị nwere ike ghara inwe ike ịkagbu nke a.",
     "removeOwnerDescription": "Ịbelata ọkwa ikike onye ọrụ a ga-ewepụ ikike onye nwe ya, yabụ na ha agaghịzi enwe ike iwepụ ndị nchịkwa ma ọ bụ mee ndị nwe ndị ọzọ."

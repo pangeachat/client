@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Hierdie netwerk blokkeer die kaart.",
     "callFullScreenTitle": "Laat oproepe volskerm lui",
     "callFullScreenMessage": "’n Oproep het ingekom terwyl Pangea Chat gesluit was, maar jou foon kon net ’n klein kennisgewing daarvoor wys. Laat volskerm-oproepe toe sodat die volgende een op jou hele skerm lui, selfs wanneer jou foon gesluit is.",
-    "callMicrophoneTitle": "Gebruik jou mikrofoon vir oproepe",
-    "callMicrophoneMessage": "Pangea Chat benodig jou mikrofoon vir oproepe, insluitend oproepe wat jy vanaf die sluitskerm beantwoord.",
     "callMicrophoneOffTitle": "Jou oproep het nie gekoppel nie",
     "callMicrophoneOffMessage": "Pangea Chat kan nie jou mikrofoon gebruik nie. Tik om dit in Instellings aan te skakel.",
     "goalsCompletedOfTotal": "{earned} van {total} doelwitte voltooi",
@@ -2668,6 +2666,7 @@
     "activityCallChatRequestSent": "Kletsversoek gestuur",
     "activityCallAcceptChatRequest": "Aanvaar kletsversoek",
     "cancelDescriptionPlanNotStarted": "Jou betaalde plan het nog nie begin nie, so jy sal nie gehef word nie. Jou gratis proeftydperk duur voort tot {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat benodig jou mikrofoon vir oproepe. Tik om toe te laat.",
     "owner": "Eienaar",
     "makeOwnerDescription": "Sodra jy hierdie gebruiker 'n eienaar maak, kan hulle administrateurs verwyder en ander eienaars aanstel, en jy sal dit dalk nie kan ongedaan maak nie.",
     "removeOwnerDescription": "As hierdie gebruiker se toestemmingsvlak verlaag word, sal eienaarvoorregte verwyder word, sodat hulle nie meer administrateurs kan verwyder of ander eienaars kan aanstel nie."
