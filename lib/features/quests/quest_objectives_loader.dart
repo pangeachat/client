@@ -185,11 +185,12 @@ class QuestObjectivesLoader {
   }
 
   /// Scope the progress reads to [courseId] ahead of [loadOutline], for a
-  /// surface that cannot load before its first frame — the context bar loads
-  /// from `build`, so post-frame. [loadOutline] was the only place the scope
-  /// was set, so such a surface read no course at all until its load ran and
-  /// then re-published: the bar drew the empty track for its first frames
-  /// although the shared [progression] already held this course (#8938).
+  /// surface that learns its course in `build` and so loads post-frame — the
+  /// context bar when its course arrives after it mounted. [loadOutline] was
+  /// the only place the scope was set, so such a surface read no course at all
+  /// until its load ran and then re-published: the bar drew the empty track
+  /// for its first frames although the shared [progression] already held this
+  /// course (#8938).
   ///
   /// Pure state — it notifies nothing, so it is safe to call mid-build.
   void scopeToCourse(String courseId) => _courseId = courseId;
@@ -614,14 +615,28 @@ class QuestObjectivesLoader {
       return;
     }
 
-    _updateQuest(AsyncLoading(), loadGen);
-    final outlineResult = await QuestRepo.outline(
+    final courseLoIds = rules.missions?.allLoIds ?? const <String>{};
+    // A memoized outline is seated in this call, so a widget that loads from
+    // `initState` draws it on its first frame: the course card and its
+    // collapsed bar each mount a loader over the course the other just read,
+    // and one loading frame between them blinked the Can-Do circles (#10221).
+    final cached = QuestRepo.cachedOutline(
       questId,
       courseRoomId: courseRoomId,
-      courseLoIds: rules.missions?.allLoIds ?? const {},
+      courseLoIds: courseLoIds,
       copyRevision: rules.revision,
       activityIds: rules.activityIds,
     );
+    if (cached == null) _updateQuest(AsyncLoading(), loadGen);
+    final outlineResult =
+        cached ??
+        await QuestRepo.outline(
+          questId,
+          courseRoomId: courseRoomId,
+          courseLoIds: courseLoIds,
+          copyRevision: rules.revision,
+          activityIds: rules.activityIds,
+        );
     final outline = outlineResult.result?.forRules(rules);
 
     // A slow read of a course this loader has since left must not replace what
