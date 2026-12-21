@@ -9,7 +9,7 @@ Writing assistance checks what a learner types and offers suggestions before the
 
 ## The ring
 
-The ring beside the send button spins while a check runs, then shows one segment per match, dimming each once viewed. A clean check shows a solid green ring; editing the text starts a fresh check. Matched words are highlighted in the input field. Small surface fixes, such as punctuation, accents and capitals, are applied on arrival, with a brief popup so no change is silent.
+The ring beside the send button spins while a check runs, then shows one segment per match, dimming each once viewed. A clean check shows a solid green ring; editing the text starts a fresh check. Matched words are highlighted in the input field. Small surface fixes, such as punctuation, accents and capitals, are applied on arrival; tapping one shows what changed.
 
 A **suggestion** is the activity orchestrator's proposed next message, offered in an empty composer while the ring shows a lightbulb. The first typed character withdraws it and closes its card, so its choices, distractors included, never sit over a message the learner is writing. An accepted suggestion's text is the message, so its card confirms briefly and closes itself.
 
@@ -45,7 +45,7 @@ On send, the choreographer saves a `ChoreoRecordModel` with the message: the ori
 
 **A message the server's moderation refuses goes back to the composer**, unless the learner has started another, with a dialog explaining the rule in their app language ([moderation.instructions.md](../../../synapse-pangea-chat/.github/instructions/moderation.instructions.md)).
 
-**Report content issue** sends a comment and a thumbs up or down, and the check runs again ([choreographer wa.instructions.md](https://github.com/pangeachat/2-step-choreographer/blob/main/.github/instructions/wa.instructions.md)).
+**Report content issue** sends the learner's comment, and the check runs again ([choreographer wa.instructions.md](https://github.com/pangeachat/2-step-choreographer/blob/main/.github/instructions/wa.instructions.md)).
 
 ## What a match records in analytics
 
