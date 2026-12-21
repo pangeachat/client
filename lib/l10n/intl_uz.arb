@@ -10050,5 +10050,9 @@
     "safeProfilePhotoTip": "Sinfdoshlaringiz ko'rishi mumkin bo'lgan rasmni tanlang. Bu sizning yuzingiz bo'lishi shart emas.",
     "aboutMeSuggestion": "Nimalar haqida gaplashishni yoqtirasiz? Sevimli mashg'ulotlar, taomlar, musiqa, sayohat rejalari...",
     "completeProfileNudge": "Sheriklar sizni bilib olishlari uchun rasm va biografiya qo'shing.",
-    "orPickAnAvatar": "yoki avatarni tanlang"
+    "orPickAnAvatar": "yoki avatarni tanlang",
+    "deviceOutOfStorageTitle": "Qurilmangiz xotirasi toʻlgan",
+    "deviceOutOfStorageBody": "Pangea Chat chatlaringizni ochish uchun boʻsh joyga muhtoj. Keraksiz fotosuratlar, videolar yoki ilovalarni oʻchirib tashlang, soʻngra Qayta urinish tugmasini bosing.",
+    "deviceStorageFailedTitle": "Pangea Chat chatlaringizni ocholmaydi",
+    "deviceStorageFailedBody": "Ushbu qurilmadagi nimadir Pangea Chatning saqlagan maʼlumotlarini ochishiga toʻsqinlik qildi. Qayta urinish tugmasini bosing. Agar bu ish bermasa, qurilmangizni qayta ishga tushiring va Pangea Chatni qayta oching."
 }

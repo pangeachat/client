@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Tagh dealbh a tha thu toilichte gum faic do cho-oileanaich. Chan fheum e a bhith nad aghaidh.",
     "aboutMeSuggestion": "Dè as toil leat a bhith a' bruidhinn mu dheidhinn? Cur-seachadan, biadh, ceòl, planaichean siubhail…",
     "completeProfileNudge": "Cuir ris dealbh agus eachdraidh-beatha gus an urrainn do chom-pàirtichean eòlas fhaighinn ort.",
-    "orPickAnAvatar": "no tagh avatar"
+    "orPickAnAvatar": "no tagh avatar",
+    "deviceOutOfStorageTitle": "Chan eil àite stòraidh air an inneal agad",
+    "deviceOutOfStorageBody": "Feumaidh Pangea Chat beagan àite saor gus na còmhraidhean agad fhosgladh. Sguab às dealbhan, bhideothan no aplacaidean nach eil a dhìth ort, an uairsin tap air Feuch a-rithist.",
+    "deviceStorageFailedTitle": "Chan urrainn do Pangea Chat na còmhraidhean agad fhosgladh",
+    "deviceStorageFailedBody": "Chuir rudeigin air an inneal seo stad air Pangea Chat bho bhith a' fosgladh an dàta a shàbhail e. Tap air Feuch a-rithist. Mura h-obraich sin, ath-thòisich an inneal agad agus fosgail Pangea Chat a-rithist."
 }

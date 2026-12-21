@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Zaɓi hoton da kake farin ciki abokan aji su gani. Ba lallai ne ya zama fuskarka ba.",
     "aboutMeSuggestion": "Me kake so ka tattauna akai? Abubuwan sha'awa, abinci, kiɗa, shirye-shiryen tafiye-tafiye…",
     "completeProfileNudge": "Ƙara hoto da bayani don abokan tarayya su san ka.",
-    "orPickAnAvatar": "ko zaɓi avatar"
+    "orPickAnAvatar": "ko zaɓi avatar",
+    "deviceOutOfStorageTitle": "Wayarka bata da sarari",
+    "deviceOutOfStorageBody": "Pangea Chat na buƙatar sarari don buɗe taɗi. Share hotuna, bidiyo ko manhajoji da ba ka buƙata, sannan ka danna Sake gwadawa.",
+    "deviceStorageFailedTitle": "Pangea Chat ba zai iya buɗe taɗi ba",
+    "deviceStorageFailedBody": "Wani abu a kan wannan na'urar ya hana Pangea Chat buɗe bayanan da ya adana. Danna Sake gwadawa. Idan hakan bai yi aiki ba, sake kunna na'urarka kuma ka sake buɗe Pangea Chat."
 }

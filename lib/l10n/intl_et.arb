@@ -10043,5 +10043,9 @@
     "safeProfilePhotoTip": "Vali foto, mida sa ei karda klassikaaslastele näidata. See ei pea olema sinu nägu.",
     "aboutMeSuggestion": "Millest sulle meeldib rääkida? Hobid, toit, muusika, reisiplaanid…",
     "completeProfileNudge": "Lisa foto ja kirjeldus, et partnerid saaksid sind tundma õppida.",
-    "orPickAnAvatar": "või vali avatar"
+    "orPickAnAvatar": "või vali avatar",
+    "deviceOutOfStorageTitle": "Teie seadmes pole piisavalt ruumi",
+    "deviceOutOfStorageBody": "Pangea Chat vajab teie vestluste avamiseks vaba ruumi. Kustutage ebavajalikud fotod, videod või rakendused, seejärel puudutage nuppu „Proovi uuesti”.",
+    "deviceStorageFailedTitle": "Pangea Chat ei saa teie vestlusi avada",
+    "deviceStorageFailedBody": "Miski selles seadmes takistas Pangea Chati salvestatud andmete avamisel. Puudutage nuppu „Proovi uuesti”. Kui see ei aita, taaskäivitage seade ja avage Pangea Chat uuesti."
 }

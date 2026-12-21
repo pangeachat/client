@@ -10985,5 +10985,9 @@
     "safeProfilePhotoTip": "Izberi fotografijo, ki jo lahko vidijo sošolci. Ni nujno, da je to tvoj obraz.",
     "aboutMeSuggestion": "O čem se rad/-a pogovarjaš? Hobiji, hrana, glasba, potovalni načrti …",
     "completeProfileNudge": "Dodaj fotografijo in biografijo, da te bodo partnerji lahko spoznali.",
-    "orPickAnAvatar": "ali izberi avatar"
+    "orPickAnAvatar": "ali izberi avatar",
+    "deviceOutOfStorageTitle": "V vaši napravi je zmanjkalo prostora",
+    "deviceOutOfStorageBody": "Pangea Chat potrebuje nekaj prostega prostora za odpiranje vaših klepetov. Izbrišite fotografije, videoposnetke ali aplikacije, ki jih ne potrebujete, nato tapnite Poskusi znova.",
+    "deviceStorageFailedTitle": "Pangea Chat ne more odpreti vaših klepetov",
+    "deviceStorageFailedBody": "Nekaj v tej napravi je Pangea Chatu preprečilo odpiranje shranjenih podatkov. Tapnite Poskusi znova. Če to ne deluje, znova zaženite napravo in znova odprite Pangea Chat."
 }

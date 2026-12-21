@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Sarudza mufananidzo waunofara kuti vaunodzidza navo vaone. Hazvifanirwe kuva chiso chako.",
     "aboutMeSuggestion": "Unofarira kutaura nezvei? Zvaunofarira, chikafu, mimhanzi, zvirongwa zvekufamba…",
     "completeProfileNudge": "Wedzera mufananidzo uye bio kuti vaunoshanda navo vakuzive.",
-    "orPickAnAvatar": "kana sarudza avatar"
+    "orPickAnAvatar": "kana sarudza avatar",
+    "deviceOutOfStorageTitle": "Mudziyo wako hauna nzvimbo",
+    "deviceOutOfStorageBody": "Pangea Chat inoda nzvimbo isina chinhu kuti ivhure chats dzako. Dzima mapikicha, mavhidhiyo kana maapuro aunenge usingade, wobva wadzvanya Edza zvakare.",
+    "deviceStorageFailedTitle": "Pangea Chat haigoni kuvhura chats dzako",
+    "deviceStorageFailedBody": "Chimwe chinhu pamudziyo uyu chakamisa Pangea Chat kuvhura data rayakachengeta. Dzvanya Edza zvakare. Kana zvikasashanda, tangazve mudziyo wako wovhura Pangea Chat zvakare."
 }

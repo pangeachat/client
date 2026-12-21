@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Pagpili og litrato nga malipay ka nga makita sa imong mga kauban sa klase. Dili kinahanglan nga imong nawong.",
     "aboutMeSuggestion": "Unsa ang ganahan nimong hisgutan? Mga hilig, pagkaon, musika, mga plano sa biyahe…",
     "completeProfileNudge": "Idugang ang litrato ug bio aron makaila kanimo ang mga kauban.",
-    "orPickAnAvatar": "o pagpili og avatar"
+    "orPickAnAvatar": "o pagpili og avatar",
+    "deviceOutOfStorageTitle": "Puno na ang storage sa imong device",
+    "deviceOutOfStorageBody": "Ang Pangea Chat nagkinahanglan og libreng espasyo aron maablihan ang imong mga chat. Papasa ang mga litrato, video, o apps nga dili nimo kinahanglan, unya i-tap ang Sulayi pag-usab.",
+    "deviceStorageFailedTitle": "Dili maablihan sa Pangea Chat ang imong mga chat",
+    "deviceStorageFailedBody": "Adunay nakapugong sa Pangea Chat sa pag-abli sa datos nga gitipigan niini. I-tap ang Sulayi pag-usab. Kung dili kana molihok, i-restart ang imong device ug ablihi pag-usab ang Pangea Chat."
 }

@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Chwazi yon foto ou kontan pou kamarad klas yo wè. Li pa oblije figi ou.",
     "aboutMeSuggestion": "Kisa ou renmen pale? Pastan, manje, mizik, plan vwayaj...",
     "completeProfileNudge": "Ajoute yon foto ak yon biyografi pou patnè yo ka konnen ou.",
-    "orPickAnAvatar": "oswa chwazi yon avatar"
+    "orPickAnAvatar": "oswa chwazi yon avatar",
+    "deviceOutOfStorageTitle": "Aparèy ou a pa gen espas",
+    "deviceOutOfStorageBody": "Pangea Chat bezwen espas lib pou ouvri konvèsasyon ou yo. Efase foto, videyo oswa aplikasyon ou pa bezwen, apresa tape Eseye ankò.",
+    "deviceStorageFailedTitle": "Pangea Chat pa ka ouvri konvèsasyon ou yo",
+    "deviceStorageFailedBody": "Yon bagay sou aparèy sa a anpeche Pangea Chat ouvri done li te sove yo. Tape Eseye ankò. Si sa pa mache, rekòmanse aparèy ou a epi ouvri Pangea Chat ankò."
 }

@@ -10954,5 +10954,9 @@
     "safeProfilePhotoTip": "בחר תמונה שאתה שלם איתה שחברים לכיתה יראו. זה לא חייב להיות הפנים שלך.",
     "aboutMeSuggestion": "על מה אתה אוהב לדבר? תחביבים, אוכל, מוזיקה, תוכניות טיול…",
     "completeProfileNudge": "הוסף תמונה וביוגרפיה כדי ששותפים יוכלו להכיר אותך.",
-    "orPickAnAvatar": "או בחר אווטאר"
+    "orPickAnAvatar": "או בחר אווטאר",
+    "deviceOutOfStorageTitle": "נגמר שטח האחסון במכשיר שלך",
+    "deviceOutOfStorageBody": "Pangea Chat זקוק למקום פנוי כדי לפתוח את הצ'אטים שלך. מחק תמונות, סרטונים או אפליקציות שאינך צריך, ואז הקש נסה שוב.",
+    "deviceStorageFailedTitle": "Pangea Chat לא מצליח לפתוח את הצ'אטים שלך",
+    "deviceStorageFailedBody": "משהו במכשיר הזה מנע מ-Pangea Chat לפתוח את הנתונים ששמר. הקש נסה שוב. אם זה לא עובד, הפעל מחדש את המכשיר שלך ופתח שוב את Pangea Chat."
 }

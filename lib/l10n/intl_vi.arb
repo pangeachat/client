@@ -7397,5 +7397,9 @@
     "safeProfilePhotoTip": "Chọn một bức ảnh mà bạn muốn bạn học nhìn thấy. Không nhất thiết phải là ảnh mặt của bạn.",
     "aboutMeSuggestion": "Bạn thích nói về điều gì? Sở thích, đồ ăn, âm nhạc, kế hoạch du lịch…",
     "completeProfileNudge": "Thêm ảnh và tiểu sử để đối tác có thể tìm hiểu về bạn.",
-    "orPickAnAvatar": "hoặc chọn một hình đại diện"
+    "orPickAnAvatar": "hoặc chọn một hình đại diện",
+    "deviceOutOfStorageTitle": "Thiết bị của bạn đã hết dung lượng",
+    "deviceOutOfStorageBody": "Pangea Chat cần một ít dung lượng trống để mở các cuộc trò chuyện của bạn. Hãy xóa ảnh, video hoặc ứng dụng không cần thiết, sau đó nhấn Thử lại.",
+    "deviceStorageFailedTitle": "Pangea Chat không thể mở các cuộc trò chuyện của bạn",
+    "deviceStorageFailedBody": "Một sự cố trên thiết bị này đã ngăn Pangea Chat mở dữ liệu đã lưu. Nhấn Thử lại. Nếu vẫn không được, hãy khởi động lại thiết bị của bạn và mở lại Pangea Chat."
 }

@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Kies in foto dy'tst graach oan klasgenoaten sjen lit. It hoecht dyn gesicht net te wêzen.",
     "aboutMeSuggestion": "Wêr praatsto graach oer? Hobby's, iten, muzyk, reisplannen…",
     "completeProfileNudge": "Foegje in foto en in bio ta, sadat partners dy leare kinne.",
-    "orPickAnAvatar": "of kies in avatar"
+    "orPickAnAvatar": "of kies in avatar",
+    "deviceOutOfStorageTitle": "Jo apparaat hat gjin opslachromte mear",
+    "deviceOutOfStorageBody": "Pangea Chat hat wat frije romte nedich om jo petearen te iepenjen. Wiskje foto's, fideo's of apps dy't jo net nedich hawwe, en tik dan op Op 'e nij besykje.",
+    "deviceStorageFailedTitle": "Pangea Chat kin jo petearen net iepenje",
+    "deviceStorageFailedBody": "Iets op dit apparaat hat foarkommen dat Pangea Chat de bewarre gegevens iepenet. Tik op Op 'e nij besykje. As dat net wurket, start jo apparaat dan op 'e nij en iepenje Pangea Chat op 'e nij."
 }

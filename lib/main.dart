@@ -15,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/activity_sessions/activity_rating_store.dart';
+import 'package:fluffychat/features/authentication/device_storage_exception.dart';
 import 'package:fluffychat/features/authentication/server_sign_out_report.dart';
 import 'package:fluffychat/features/connection_status/network_help_repo.dart';
 import 'package:fluffychat/features/languages/intl_locale_data_fallback.dart';
@@ -28,6 +29,7 @@ import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/pangea/common/utils/p_vguard.dart';
+import 'package:fluffychat/routes/startup/device_storage_failure_app.dart';
 import 'package:fluffychat/utils/client_manager.dart';
 import 'package:fluffychat/utils/notification_background_handler.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
@@ -127,7 +129,7 @@ Future<void> _main() async {
   // Pangea#
 
   Logs().nativeColors = !PlatformInfos.isIOS;
-  final clients = await ClientManager.getClients(store: store);
+  final clients = await _getClientsOnceStorageWorks(store);
   // Shared sign-out with the teacher dashboard (admin-dash#235): sessions that
   // began before this browser's latest sign-out are marked now, before
   // anything shows, so the first screen is the sign-in. No-op off web.
@@ -160,6 +162,31 @@ Future<void> _main() async {
     '${AppSettings.applicationName.value} started in foreground mode. Rendering GUI...',
   );
   await startGui(clients, store);
+}
+
+/// The stored accounts' clients. While the device's storage stops them
+/// starting, [DeviceStorageFailureApp] shows until a retry starts them, in
+/// place of a signed-out client (session-lifetime.instructions.md).
+Future<List<Client>> _getClientsOnceStorageWorks(
+  SharedPreferences store,
+) async {
+  try {
+    return await ClientManager.getClients(store: store);
+  } on DeviceStorageException catch (failure) {
+    final started = Completer<List<Client>>();
+    runApp(
+      DeviceStorageFailureApp(
+        failure: failure,
+        retry: (lastFailure) async => started.complete(
+          await ClientManager.getClients(
+            store: store,
+            restoreFromBackup: lastFailure.clientNamesToRestore,
+          ),
+        ),
+      ),
+    );
+    return started.future;
+  }
 }
 
 /// Fetch the pincode for the applock and start the flutter engine.

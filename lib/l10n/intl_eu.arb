@@ -10046,5 +10046,9 @@
     "safeProfilePhotoTip": "Aukeratu ikaskideek ikustea gustatuko zaizun argazki bat. Ez du zertan zure aurpegia izan.",
     "aboutMeSuggestion": "Zertaz hitz egitea gustatzen zaizu? Zaletasunak, janaria, musika, bidaia-planak...",
     "completeProfileNudge": "Gehitu argazki bat eta biografia bat, bikotekideek zu ezagutu ahal izateko.",
-    "orPickAnAvatar": "edo aukeratu avatar bat"
+    "orPickAnAvatar": "edo aukeratu avatar bat",
+    "deviceOutOfStorageTitle": "Zure gailuak ez du lekurik",
+    "deviceOutOfStorageBody": "Pangea Chat-ek leku librea behar du zure txatak irekitzeko. Ezabatu behar ez dituzun argazkiak, bideoak edo aplikazioak, eta sakatu \"Berriro saiatu\".",
+    "deviceStorageFailedTitle": "Pangea Chat-ek ezin ditu zure txatak ireki",
+    "deviceStorageFailedBody": "Gailu honetako zerbaitek Pangea Chat-ek gordetako datuak irekitzea eragotzi du. Sakatu \"Berriro saiatu\". Horrek funtzionatzen ez badu, berrabiarazi gailua eta ireki Pangea Chat berriro."
 }

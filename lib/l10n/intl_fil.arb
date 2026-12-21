@@ -10900,5 +10900,9 @@
     "safeProfilePhotoTip": "Pumili ng larawan na masaya kang makita ng mga kaklase. Hindi kailangang mukha mo.",
     "aboutMeSuggestion": "Ano ang gusto mong pag-usapan? Mga libangan, pagkain, musika, plano sa paglalakbay…",
     "completeProfileNudge": "Magdagdag ng larawan at bio para makilala ka ng mga kasosyo.",
-    "orPickAnAvatar": "o pumili ng avatar"
+    "orPickAnAvatar": "o pumili ng avatar",
+    "deviceOutOfStorageTitle": "Naubusan ng storage ang iyong device",
+    "deviceOutOfStorageBody": "Kailangan ng Pangea Chat ng libreng espasyo para mabuksan ang iyong mga chat. Mag-delete ng mga litrato, video o app na hindi mo kailangan, pagkatapos ay i-tap ang Subukang muli.",
+    "deviceStorageFailedTitle": "Hindi mabuksan ng Pangea Chat ang iyong mga chat",
+    "deviceStorageFailedBody": "May pumigil sa Pangea Chat na buksan ang data na na-save nito sa device na ito. I-tap ang Subukang muli. Kung hindi pa rin gumana, i-restart ang iyong device at buksan muli ang Pangea Chat."
 }

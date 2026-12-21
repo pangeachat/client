@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Agħżel ritratt li tkun kuntent li jaraw sħabek tal-klassi. M'għandux għalfejn ikun wiċċek.",
     "aboutMeSuggestion": "Fuqiex tixtieq titkellem? Passatempi, ikel, mużika, pjanijiet tal-ivvjaġġar...",
     "completeProfileNudge": "Żid ritratt u bijografija biex is-sħab ikunu jistgħu jsiru jafuk.",
-    "orPickAnAvatar": "jew agħżel avatar"
+    "orPickAnAvatar": "jew agħżel avatar",
+    "deviceOutOfStorageTitle": "M'hemmx biżżejjed spazju fuq it-tagħmir tiegħek",
+    "deviceOutOfStorageBody": "Pangea Chat teħtieġ spazju ħieles biex tiftaħ iċ-chats tiegħek. Ħassar ritratti, vidjows jew apps li m'għandekx bżonn, imbagħad tektek Erġa' pprova.",
+    "deviceStorageFailedTitle": "Pangea Chat ma tistax tiftaħ iċ-chats tiegħek",
+    "deviceStorageFailedBody": "Xi ħaġa fuq dan l-apparat waqqfet lil Pangea Chat milli tiftaħ id-dejta li ssejvjat. Tektek Erġa' pprova. Jekk dan ma jaħdimx, erġa' ibda t-tagħmir tiegħek u erġa' iftaħ Pangea Chat."
 }

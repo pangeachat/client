@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Pik wan fɔto we yu gladi fɔ mek yu kɔmpin dɛn si. I nɔ nid fɔ bi yu fes.",
     "aboutMeSuggestion": "Wetin yu lɛk fɔ tɔk bɔt? Hɔbi, it, myuzik, travul plan dɛn…",
     "completeProfileNudge": "Ad wan fɔto ɛn wan bɛtɛ bɔdi so dat yu patna dɛn go ebul fɔ no yu.",
-    "orPickAnAvatar": "ɔ pik wan avata"
+    "orPickAnAvatar": "ɔ pik wan avata",
+    "deviceOutOfStorageTitle": "Yu divays ful",
+    "deviceOutOfStorageBody": "Pangea Chat nid spes fɔ opin yu chat dɛn. Dilit foto, vidio ɔ ap dɛn we yu nɔ nid, dɛn tap Tray igen.",
+    "deviceStorageFailedTitle": "Pangea Chat nɔ ebul fɔ opin yu chat dɛn",
+    "deviceStorageFailedBody": "Sɔntin pan dis divays stɔp Pangea Chat frɔm opin di data we i sev. Tap Tray igen. If dat nɔ wok, ristar yu divays ɛn opin Pangea Chat igen."
 }

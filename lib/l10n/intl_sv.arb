@@ -10558,5 +10558,9 @@
     "safeProfilePhotoTip": "Välj ett foto som du är bekväm med att klasskamrater ser. Det behöver inte vara ditt ansikte.",
     "aboutMeSuggestion": "Vad gillar du att prata om? Hobbies, mat, musik, reseplaner…",
     "completeProfileNudge": "Lägg till ett foto och en biografi så att partners kan lära känna dig.",
-    "orPickAnAvatar": "eller välj en avatar"
+    "orPickAnAvatar": "eller välj en avatar",
+    "deviceOutOfStorageTitle": "Enheten har slut på lagringsutrymme",
+    "deviceOutOfStorageBody": "Pangea Chat behöver ledigt utrymme för att öppna dina chattar. Radera foton, videor eller appar du inte behöver, tryck sedan på Försök igen.",
+    "deviceStorageFailedTitle": "Pangea Chat kan inte öppna dina chattar",
+    "deviceStorageFailedBody": "Något på den här enheten hindrade Pangea Chat från att öppna den sparade informationen. Tryck på Försök igen. Om det inte fungerar, starta om enheten och öppna Pangea Chat igen."
 }

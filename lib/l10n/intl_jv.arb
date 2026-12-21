@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Pilih foto sing ora masalah yen dideleng kanca sakelas. Ora kudu fotomu dhewe.",
     "aboutMeSuggestion": "Apa sing paling koksenengi diomongke? Hobi, panganan, musik, rencana lelungan...",
     "completeProfileNudge": "Tambah foto lan bio supaya kanca bisa kenal karo kowe.",
-    "orPickAnAvatar": "utawa pilih avatar"
+    "orPickAnAvatar": "utawa pilih avatar",
+    "deviceOutOfStorageTitle": "Piranti sampeyan ora ana panyimpenan",
+    "deviceOutOfStorageBody": "Pangea Chat mbutuhake papan kosong kanggo mbukak obrolan sampeyan. Busak foto, video utawa aplikasi sing ora perlu, banjur tutul Coba maneh.",
+    "deviceStorageFailedTitle": "Pangea Chat ora bisa mbukak obrolan sampeyan",
+    "deviceStorageFailedBody": "Ana sing ing piranti iki nyegah Pangea Chat mbukak data sing disimpen. Tutul Coba maneh. Yen ora kasil, urip maneh piranti sampeyan lan bukak Pangea Chat maneh."
 }

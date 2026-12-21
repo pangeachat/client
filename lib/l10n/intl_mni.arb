@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Nonggi classmatessingna ubada nungaijaba photo amakhak khallu. Nonggi mai oiningai toude.",
     "aboutMeSuggestion": "Nong kari wari sanaba pamba? Hobbies, chak, eshei, chatthok-chattshin plan...",
     "completeProfileNudge": "Photo ama amasung bio ama hapu aduga partnersingna nangbu khangba ngamgani.",
-    "orPickAnAvatar": "natraga avatar amakhak khallu"
+    "orPickAnAvatar": "natraga avatar amakhak khallu",
+    "deviceOutOfStorageTitle": "నాతో లోకల్ స్టోరేజ్ లో స్థలం లేదు",
+    "deviceOutOfStorageBody": "మీ చాట్‌లను తెరవడానికి పాంగియా చాట్‌కు కొంత ఖాళీ స్థలం అవసరం. మీకు అవసరం లేని ఫోటోలు, వీడియోలు లేదా యాప్‌లను తొలగించి, ఆపై మళ్లీ ప్రయత్నించండి నొక్కండి.",
+    "deviceStorageFailedTitle": "పాంగియా చాట్ మీ చాట్‌లను తెరవదు",
+    "deviceStorageFailedBody": "ఈ పరికరంలో ఏదో ఒకటి పాంగియా చాట్‌ను అది సేవ్ చేసిన డేటాను తెరవకుండా నిరోధించింది. మళ్లీ ప్రయత్నించండి నొక్కండి. అది పని చేయకపోతే, మీ పరికరాన్ని పునఃప్రారంభించి, పాంగియా చాట్‌ను మళ్లీ తెరవండి."
 }

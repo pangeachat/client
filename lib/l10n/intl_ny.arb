@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Sankhani chithunzi chimene mungakonde kuti anzanu aku sukulu achione. Sikoyenera kukhala nkhope yanu.",
     "aboutMeSuggestion": "Kodi mumakonda kukamba za chiyani? Zosangalatsa, chakudya, nyimbo, mapulani oyenda…",
     "completeProfileNudge": "Onjezani chithunzi ndi mbiri yanu kuti anzanu adziwe zambiri za inu.",
-    "orPickAnAvatar": "kapena sankhani chithunzi chanu"
+    "orPickAnAvatar": "kapena sankhani chithunzi chanu",
+    "deviceOutOfStorageTitle": "Foni yanu ilibe malo okwanira",
+    "deviceOutOfStorageBody": "Pangea Chat ikufunika malo kuti mutsegule macheza anu. Chotsani zithunzi, mavidiyo kapena mapulogalamu omwe simukufuna, kenako dinani Yesaninso.",
+    "deviceStorageFailedTitle": "Pangea Chat siingatsegule macheza anu",
+    "deviceStorageFailedBody": "Chinachake pa foni iyi chaletsa Pangea Chat kutsegula deta yomwe yasunga. Dinani Yesaninso. Ngati sizikuyenda, yambitsaninso foni yanu ndikutsegulanso Pangea Chat."
 }

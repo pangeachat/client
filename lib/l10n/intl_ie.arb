@@ -10672,5 +10672,9 @@
     "safeProfilePhotoTip": "Pick a photo you're happy for classmates to see. It doesn't have to be your face.",
     "aboutMeSuggestion": "What do you like to talk about? Hobbies, food, music, travel plans…",
     "completeProfileNudge": "Add a photo and a bio so partners can get to know you.",
-    "orPickAnAvatar": "or pick an avatar"
+    "orPickAnAvatar": "or pick an avatar",
+    "deviceOutOfStorageTitle": "Tá do ghléas lán",
+    "deviceOutOfStorageBody": "Tá spás saor ag teastáil ó Pangea Chat chun do chomhráite a oscailt. Scrios grianghraif, físeáin nó aipeanna nach bhfuil uait, ansin tapáil Bain triail eile as.",
+    "deviceStorageFailedTitle": "Ní féidir le Pangea Chat do chomhráite a oscailt",
+    "deviceStorageFailedBody": "Chuir rud éigin ar an ngléas seo cosc ar Pangea Chat na sonraí a shábháil sé a oscailt. Tapáil Bain triail eile as. Mura n-oibríonn sé sin, atosaigh do ghléas agus oscail Pangea Chat arís."
 }

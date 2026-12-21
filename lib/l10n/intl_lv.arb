@@ -10046,5 +10046,9 @@
     "safeProfilePhotoTip": "Izvēlieties fotoattēlu, ko vēlaties, lai redzētu klasesbiedri. Tam nav jābūt jūsu sejai.",
     "aboutMeSuggestion": "Par ko tev patīk runāt? Hobiji, ēdiens, mūzika, ceļojumu plāni...",
     "completeProfileNudge": "Pievienojiet fotoattēlu un biogrāfiju, lai partneri varētu jūs iepazīt.",
-    "orPickAnAvatar": "vai izvēlieties iemiesojumu"
+    "orPickAnAvatar": "vai izvēlieties iemiesojumu",
+    "deviceOutOfStorageTitle": "Jūsu ierīcē nav vietas",
+    "deviceOutOfStorageBody": "Lai atvērtu tērzēšanas sarunas, Pangea Chat ir nepieciešama brīva vieta. Dzēsiet fotoattēlus, videoklipus vai lietotnes, kas jums nav vajadzīgas, un pēc tam pieskarieties \"Mēģināt vēlreiz\".",
+    "deviceStorageFailedTitle": "Pangea Chat nevar atvērt jūsu tērzēšanas sarunas",
+    "deviceStorageFailedBody": "Kaut kas šajā ierīcē neļāva Pangea Chat atvērt saglabātos datus. Pieskarieties \"Mēģināt vēlreiz\". Ja tas nedarbojas, restartējiet ierīci un vēlreiz atveriet Pangea Chat."
 }

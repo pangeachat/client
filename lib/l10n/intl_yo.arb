@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Yan fọ́tò tí inú rẹ dùn sí fún àwọn akẹ́kọ̀ọ́ láti rí. Kò ní láti jẹ́ ojú rẹ.",
     "aboutMeSuggestion": "Kí lo fẹ́ sọ̀rọ̀ nípa? Àwọn ohun ìṣeré, oúnjẹ, orin, àwọn ètò ìrìn-àjò…",
     "completeProfileNudge": "Fi fọ́tò àti àlàyé síbẹ̀ kí àwọn alábàákẹ́gbẹ́ lè mọ̀ ọ́ dáadáa.",
-    "orPickAnAvatar": "tàbí kó o yan àwòrán àdánidá"
+    "orPickAnAvatar": "tàbí kó o yan àwòrán àdánidá",
+    "deviceOutOfStorageTitle": "Foonu rẹ kò ní àyè mọ́",
+    "deviceOutOfStorageBody": "Pangea Chat nílò àyè láti ṣí àwọn ìjíròrò rẹ. Pa àwọn àwòrán, fídíò tàbí àwọn ohun èlò tí o kò nílò rẹ́, lẹ́yìn náà tẹ Gbìyànjú lẹ́ẹ̀kan sí.",
+    "deviceStorageFailedTitle": "Pangea Chat kò lè ṣí àwọn ìjíròrò rẹ",
+    "deviceStorageFailedBody": "Ohun kan lórí foonu yìí dá Pangea Chat dúró láti ṣí àwọn dáàtá tí ó ti fi pamọ́. Tẹ Gbìyànjú lẹ́ẹ̀kan sí. Bí kò bá ṣiṣẹ́, tún foonu rẹ bẹ̀rẹ̀ kí o sì tún Pangea Chat ṣí."
 }

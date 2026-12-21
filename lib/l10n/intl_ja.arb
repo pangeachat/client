@@ -10809,5 +10809,9 @@
     "safeProfilePhotoTip": "クラスメートに見られても大丈夫な写真を選んでください。顔写真である必要はありません。",
     "aboutMeSuggestion": "どんなことについて話すのが好きですか？趣味、食べ物、音楽、旅行の計画など…",
     "completeProfileNudge": "パートナーがあなたを知ることができるように、写真と自己紹介を追加してください。",
-    "orPickAnAvatar": "またはアバターを選択"
+    "orPickAnAvatar": "またはアバターを選択",
+    "deviceOutOfStorageTitle": "デバイスのストレージ容量が不足しています",
+    "deviceOutOfStorageBody": "Pangea Chatがチャットを開くには空き容量が必要です。不要な写真、動画、アプリを削除してから「再試行」をタップしてください。",
+    "deviceStorageFailedTitle": "Pangea Chatがチャットを開けません",
+    "deviceStorageFailedBody": "このデバイスで何らかの問題が発生し、Pangea Chatが保存したデータを開けませんでした。「再試行」をタップしてください。うまくいかない場合は、デバイスを再起動してPangea Chatを再度開いてください。"
 }

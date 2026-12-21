@@ -34,7 +34,14 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
     database = await construct(clientName);
     return database;
   } catch (e, s) {
-    ErrorHandler.logError(e: e, s: s, data: {"clientID": clientName});
+    // Once per app session: each try on the storage screen opens again
+    // (#9721).
+    ErrorHandler.logErrorOnce(
+      key: 'database_open_failed:$clientName',
+      e: e,
+      s: s,
+      data: {"clientID": clientName},
+    );
     Logs().wtf('Unable to construct database!', e, s);
 
     // Try to delete database so that it can created again on next init:
@@ -65,7 +72,8 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
       database = await construct(clientName);
       return database;
     } catch (retryError, retryStack) {
-      ErrorHandler.logError(
+      ErrorHandler.logErrorOnce(
+        key: 'database_open_retry_failed:$clientName',
         e: retryError,
         s: retryStack,
         data: {"clientID": clientName},
@@ -169,13 +177,15 @@ Future<MatrixSdkDatabase> _constructDatabase(String clientName) async {
   );
 }
 
-Future<String> _getDatabasePath(String clientName) async {
-  final databaseDirectory = PlatformInfos.isIOS || PlatformInfos.isMacOS
-      ? await getLibraryDirectory()
-      : await getApplicationSupportDirectory();
+/// The directory the Matrix database file is in. Not on web, where the
+/// database is in IndexedDB.
+Future<Directory> matrixDatabaseDirectory() async =>
+    PlatformInfos.isIOS || PlatformInfos.isMacOS
+    ? await getLibraryDirectory()
+    : await getApplicationSupportDirectory();
 
-  return join(databaseDirectory.path, '$clientName.sqlite');
-}
+Future<String> _getDatabasePath(String clientName) async =>
+    join((await matrixDatabaseDirectory()).path, '$clientName.sqlite');
 
 Future<void> _migrateLegacyLocation(
   String sqlFilePath,

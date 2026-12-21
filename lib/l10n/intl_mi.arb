@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Kōwhiria he whakaahua e pai ana kia kitea e ō hoa kura. Kāore e tika kia tō kanohi.",
     "aboutMeSuggestion": "He aha ngā kaupapa e pai ana ki a koe hei kōrerorero? Ngā areareka, ngā kai, ngā waiata, ngā mahere haerenga…",
     "completeProfileNudge": "Tāpirihia he whakaahua me tētahi kōrero kia mōhio ai ō hoa ki a koe.",
-    "orPickAnAvatar": "rānei kōwhiria he avatar"
+    "orPickAnAvatar": "rānei kōwhiria he avatar",
+    "deviceOutOfStorageTitle": "Kua ki tō pūrere i te rokiroki",
+    "deviceOutOfStorageBody": "Me wāhi wātea a Pangea Chat hei whakatuwhera i ō kōrerorero. Mukua ngā whakaahua, ngā ataata, ngā taupānga rānei kāore koe e hiahia ana, kātahi ka pēhi i te 'Whakamātau anō'.",
+    "deviceStorageFailedTitle": "Kāore e taea e Pangea Chat te whakatuwhera i ō kōrerorero",
+    "deviceStorageFailedBody": "Nā tētahi mea i runga i tēnei pūrere i aukati i a Pangea Chat ki te whakatuwhera i ngā raraunga i tiakina e ia. Pēhia te 'Whakamātau anō'. Ki te kore e whai hua, tīmataria anō tō pūrere ka whakatuwheratia anō a Pangea Chat."
 }

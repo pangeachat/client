@@ -10985,5 +10985,9 @@
     "safeProfilePhotoTip": "Vyber si fotku, ktorú môžu vidieť spolužiaci. Nemusí to byť tvoja tvár.",
     "aboutMeSuggestion": "O čom sa rád rozprávaš? Záľuby, jedlo, hudba, cestovateľské plány...",
     "completeProfileNudge": "Pridaj fotku a životopis, aby ťa partneri mohli spoznať.",
-    "orPickAnAvatar": "alebo si vyber avatara"
+    "orPickAnAvatar": "alebo si vyber avatara",
+    "deviceOutOfStorageTitle": "Vášmu zariadeniu dochádza úložisko",
+    "deviceOutOfStorageBody": "Pangea Chat potrebuje voľné miesto na otvorenie vašich chatov. Vymažte fotografie, videá alebo aplikácie, ktoré nepotrebujete, a potom klepnite na Skúsiť znova.",
+    "deviceStorageFailedTitle": "Pangea Chat nemôže otvoriť vaše chaty",
+    "deviceStorageFailedBody": "Niečo v tomto zariadení zabránilo aplikácii Pangea Chat otvoriť uložené dáta. Klepnite na Skúsiť znova. Ak to nepomôže, reštartujte zariadenie a znova otvorte Pangea Chat."
 }

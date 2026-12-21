@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Khetha ifoto onwabileyo ukuba abafundi bakho bayibone. Akufuneki ibe bubuso bakho.",
     "aboutMeSuggestion": "Uthanda ukuthetha ngantoni? Izinto ozithandayo, ukutya, umculo, izicwangciso zokuhamba…",
     "completeProfileNudge": "Yongeza ifoto kunye ne-bio ukuze amaqabane akwazi ukukwazi.",
-    "orPickAnAvatar": "okanye khetha i-avatar"
+    "orPickAnAvatar": "okanye khetha i-avatar",
+    "deviceOutOfStorageTitle": "Isixhobo sakho asinandawo yokugcina",
+    "deviceOutOfStorageBody": "I-Pangea Chat idinga indawo yasimahla ukuze ivule iincoko zakho. Cima iifoto, iividiyo okanye usetyenziso ongaludingiyo, emva koko ucofe Zama kwakhona.",
+    "deviceStorageFailedTitle": "I-Pangea Chat ayikwazi ukuvula iincoko zakho",
+    "deviceStorageFailedBody": "Into ethile kwesi sixhobo ithintele i-Pangea Chat ekuvuleni idatha eyigcinileyo. Cofa Zama kwakhona. Ukuba oko akusebenzi, qala kwakhona isixhobo sakho kwaye uvule i-Pangea Chat kwakhona."
 }

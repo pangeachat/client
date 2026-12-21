@@ -9,6 +9,8 @@ import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/features/authentication/client_startup.dart';
+import 'package:fluffychat/features/authentication/device_storage_exception.dart';
 import 'package:fluffychat/features/authentication/server_sign_out_report.dart';
 import 'package:fluffychat/features/connection_status/filtered_network_observer_client.dart';
 import 'package:fluffychat/features/protected_courses/stored_course_management_extension.dart';
@@ -24,9 +26,15 @@ import 'matrix_sdk_extensions/flutter_matrix_dart_sdk_database/builder.dart';
 abstract class ClientManager {
   static const String clientNamespace = 'im.fluffychat.store.clients';
 
+  /// The stored accounts' clients, started with [initialize].
+  ///
+  /// [restoreFromBackup] and the [DeviceStorageException] this throws when
+  /// the device's storage stops an account from starting are
+  /// [ClientStartup.startAll]'s.
   static Future<List<Client>> getClients({
     bool initialize = true,
     required SharedPreferences store,
+    Set<String> restoreFromBackup = const {},
   }) async {
     final clientNames = <String>{};
     try {
@@ -49,27 +57,14 @@ abstract class ClientManager {
       clientNames.add(PlatformInfos.clientName);
       await store.setStringList(clientNamespace, clientNames.toList());
     }
-    final clients = await Future.wait(
-      clientNames.map((name) => createClient(name, store)),
-    );
+    final List<Client> clients;
     if (initialize) {
+      clients = await ClientStartup(
+        createClient: (name) => createClient(name, store),
+      ).startAll(clientNames, restoreFromBackup: restoreFromBackup);
       await Future.wait(
         clients.map(
-          (client) => client
-              .initWithRestore(
-                onMigration: () async {
-                  // #Pangea
-                  // final l10n = await lookupL10n(
-                  //   PlatformDispatcher.instance.locale,
-                  // );
-                  // sendInitNotification(
-                  //   l10n.databaseMigrationTitle,
-                  //   l10n.databaseMigrationBody,
-                  // );
-                  // Pangea#
-                },
-              )
-              .then((_) => renewExpiredToken(client))
+          (client) => renewExpiredToken(client)
               .then((_) => client.loadStoredCourseManagement(store))
               .catchError((e, s) {
                 Logs().e('Unable to initialize client', e, s);
@@ -80,6 +75,10 @@ abstract class ClientManager {
                 );
               }),
         ),
+      );
+    } else {
+      clients = await Future.wait(
+        clientNames.map((name) => createClient(name, store)),
       );
     }
     if (clients.length > 1 && clients.any((c) => !c.isLogged())) {

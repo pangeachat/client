@@ -10997,5 +10997,9 @@
     "safeProfilePhotoTip": "揀張你唔介意同學仔睇到嘅相。唔一定要係你個樣。",
     "aboutMeSuggestion": "你鍾意傾啲乜？興趣、嘢食、音樂、旅行計劃…",
     "completeProfileNudge": "加張相同個人簡介，等拍檔可以認識你。",
-    "orPickAnAvatar": "或者揀個頭像"
+    "orPickAnAvatar": "或者揀個頭像",
+    "deviceOutOfStorageTitle": "你部裝置冇晒儲存空間",
+    "deviceOutOfStorageBody": "Pangea Chat 需要啲可用空間嚟開啟你嘅對話。請刪除你唔需要嘅相片、影片或應用程式，然後點擊「重試」。",
+    "deviceStorageFailedTitle": "Pangea Chat 開唔到你嘅對話",
+    "deviceStorageFailedBody": "呢部裝置有啲嘢阻止咗 Pangea Chat 開啟佢儲存嘅資料。請點擊「重試」。如果都唔得，請重新啟動你部裝置，然後再開啟 Pangea Chat。"
 }

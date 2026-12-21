@@ -2680,5 +2680,9 @@
     "safeProfilePhotoTip": "Elige imaginem quam libenter condiscipulis ostendas. Non necesse est faciem tuam esse.",
     "aboutMeSuggestion": "De quibus rebus libet tibi loqui? Oblectamenta, cibus, musica, itinera…",
     "completeProfileNudge": "Adde imaginem et biographiam ut socii te cognoscere possint.",
-    "orPickAnAvatar": "aut elige imaginem"
+    "orPickAnAvatar": "aut elige imaginem",
+    "deviceOutOfStorageTitle": "Non est spatium in fabrica tua",
+    "deviceOutOfStorageBody": "Pangea Chat spatium liberum desiderat ut colloquia tua aperiat. Imagines, videos, vel applicationes quas non desideras dele, deinde \"Iterum tenta\" tange.",
+    "deviceStorageFailedTitle": "Pangea Chat colloquia tua aperire non potest",
+    "deviceStorageFailedBody": "Aliquid in hac fabrica Pangea Chat impedivit ne notitias quas servavit aperiret. \"Iterum tenta\" tange. Si id non operatur, fabricam tuam sile et Pangea Chat iterum aperi."
 }
