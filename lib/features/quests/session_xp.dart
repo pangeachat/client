@@ -8,7 +8,8 @@ class SessionXp {
   final int goalXp;
 
   /// When the session's goals were last awarded: the time of its awards'
-  /// state event. Null when it has none.
+  /// state event, which each award rewrites, so a completion an earlier goal
+  /// made is replayed late, never early. Null when it has none.
   final DateTime? goalsAt;
 
   const SessionXp({

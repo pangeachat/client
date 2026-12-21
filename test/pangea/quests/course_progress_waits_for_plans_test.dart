@@ -50,6 +50,9 @@ import '../get_test_client.dart';
 /// plan leaves the cache after an hour, so a check in between saw its
 /// Missions without that XP and wrote that, and the check after the plan came
 /// back wrote it back, every hour the app stayed open.
+///
+/// And the check between uploads, which records only a Mission newly complete
+/// (client#9698).
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -545,6 +548,107 @@ void main() {
       lastWritten(),
       contains('"first_completed_at":"2026-05-01T12:00:00.000Z"'),
     );
+  });
+
+  // client#9698: XP from a session still running comes off if the learner
+  // leaves it, which can be before the next upload writes the record, and the
+  // record is what keeps a Mission complete.
+  group('between uploads', () {
+    List<String> written() => [
+      for (final body
+          in FakeMatrixApi.calledEndpoints[progressWrites().single]!)
+        body.toString(),
+    ];
+    String? firstCompletedAt(String record) =>
+        RegExp(r'"first_completed_at":"([^"]+)"').firstMatch(record)?.group(1);
+
+    /// A running session's 960 and the word's 50 complete the Mission, which
+    /// the record holds at 900.
+    Future<Room> completedInRunningSession() async {
+      stubOutline();
+      registerCourse();
+      registerSession(saved: false);
+      storePlan();
+      await readXp(sessionXp: 960);
+      return analyticsRoomWithRecord(900);
+    }
+
+    test('a Mission newly complete is recorded at once', () async {
+      final analyticsRoom = await completedInRunningSession();
+
+      await CourseProgressWriter(
+        readUses: (_) async => const [],
+      ).update(analyticsRoom, 'es', newCompletionsOnly: true);
+
+      expect(written().single, contains('"completed":true'));
+      expect(firstCompletedAt(written().single), isNotNull);
+    });
+
+    test('XP that completes nothing waits for the full check', () async {
+      stubOutline();
+      registerCourse();
+      registerSession(saved: false);
+      storePlan();
+      await readXp();
+      final analyticsRoom = analyticsRoomWithRecord(300);
+      final writer = CourseProgressWriter(readUses: (_) async => const []);
+
+      await writer.update(analyticsRoom, 'es', newCompletionsOnly: true);
+      expect(progressWrites(), isEmpty);
+
+      await writer.update(analyticsRoom, 'es');
+      expect(written().single, contains('"xp":350'));
+    });
+
+    test(
+      'a Mission recorded complete stays so when the learner leaves',
+      () async {
+        final analyticsRoom = await completedInRunningSession();
+        final writer = CourseProgressWriter(readUses: (_) async => const []);
+        await writer.update(analyticsRoom, 'es', newCompletionsOnly: true);
+        final completedAt = firstCompletedAt(written().single);
+
+        // The SDK drops a room the learner left from the client's rooms.
+        client.rooms.removeWhere((room) => room.id == sessionId);
+        await writer.update(analyticsRoom, 'es');
+
+        expect(written(), hasLength(2));
+        expect(written().last, matches(RegExp(r'"xp":50\b')));
+        expect(written().last, contains('"completed":true'));
+        expect(firstCompletedAt(written().last), completedAt);
+      },
+    );
+
+    test('a full check asked for during a narrow one runs in full', () async {
+      stubOutline();
+      registerCourse();
+      registerSession(saved: false);
+      storePlan();
+      await readXp();
+      final analyticsRoom = analyticsRoomWithRecord(300);
+      final upload = Completer<void>();
+      final writer = CourseProgressWriter(
+        readUses: (_) async => const [],
+        uploadEnded: () => upload.future,
+      );
+
+      final narrow = writer.update(
+        analyticsRoom,
+        'es',
+        newCompletionsOnly: true,
+      );
+      unawaited(writer.update(analyticsRoom, 'es'));
+      unawaited(writer.update(analyticsRoom, 'es', newCompletionsOnly: true));
+      upload.complete();
+      await narrow;
+      expect(progressWrites(), isEmpty, reason: 'the narrow check wrote');
+      // The waiting check starts as the narrow one ends.
+      for (var i = 0; i < 100 && progressWrites().isEmpty; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+
+      expect(written().single, contains('"xp":350'));
+    });
   });
 }
 

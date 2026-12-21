@@ -25,7 +25,8 @@ import 'package:fluffychat/widgets/future_loading_dialog.dart';
 /// the learner's analytics room, for the teacher dashboard (client#9643).
 /// Checked after every analytics upload, when a session's goals are awarded
 /// and when one is saved; a course is written only when one of its figures
-/// changed. A Mission
+/// changed. Between uploads it is also checked as the learner's Mission XP
+/// moves, and written only for a Mission newly complete ([update]). A Mission
 /// already complete when its course's record began gets its date replayed
 /// from the learner's history ([MissionCompletionReplay]).
 class CourseProgressWriter {
@@ -51,6 +52,7 @@ class CourseProgressWriter {
   Future<void>? _inflight;
   Room? _queuedRoom;
   String? _queuedLanguage;
+  bool _queuedNewCompletionsOnly = false;
 
   /// What this run last wrote per course: until the room's state carries it,
   /// a check would otherwise read the older record and date a completion a
@@ -77,19 +79,36 @@ class CourseProgressWriter {
   /// Checks the courses in [language] and writes their records to
   /// [analyticsRoom], that language's analytics room. A check asked for while
   /// one runs runs once more after it, so the last change is never missed.
-  Future<void> update(Room analyticsRoom, String language) {
+  ///
+  /// With [newCompletionsOnly], a course is written only when a Mission shows
+  /// complete that its record does not: the record is what keeps a Mission
+  /// complete, and XP from a session still running comes off if the learner
+  /// leaves it, which can be before the next upload writes the record.
+  Future<void> update(
+    Room analyticsRoom,
+    String language, {
+    bool newCompletionsOnly = false,
+  }) {
     final inflight = _inflight;
     if (inflight != null) {
+      // The waiting check is full if any check it stands for is.
+      _queuedNewCompletionsOnly =
+          newCompletionsOnly &&
+          (_queuedRoom == null || _queuedNewCompletionsOnly);
       _queuedRoom = analyticsRoom;
       _queuedLanguage = language;
       return inflight;
     }
-    return _inflight = _run(analyticsRoom, language);
+    return _inflight = _run(analyticsRoom, language, newCompletionsOnly);
   }
 
-  Future<void> _run(Room analyticsRoom, String language) async {
+  Future<void> _run(
+    Room analyticsRoom,
+    String language,
+    bool newCompletionsOnly,
+  ) async {
     try {
-      await _check(analyticsRoom, language);
+      await _check(analyticsRoom, language, newCompletionsOnly);
     } catch (e, s) {
       ErrorHandler.logError(
         e: e,
@@ -100,15 +119,27 @@ class CourseProgressWriter {
       _inflight = null;
       final queuedRoom = _queuedRoom;
       final queuedLanguage = _queuedLanguage;
+      final queuedNewCompletionsOnly = _queuedNewCompletionsOnly;
       _queuedRoom = null;
       _queuedLanguage = null;
+      _queuedNewCompletionsOnly = false;
       if (queuedRoom != null && queuedLanguage != null) {
-        unawaited(update(queuedRoom, queuedLanguage));
+        unawaited(
+          update(
+            queuedRoom,
+            queuedLanguage,
+            newCompletionsOnly: queuedNewCompletionsOnly,
+          ),
+        );
       }
     }
   }
 
-  Future<void> _check(Room analyticsRoom, String language) async {
+  Future<void> _check(
+    Room analyticsRoom,
+    String language,
+    bool newCompletionsOnly,
+  ) async {
     await _uploadEnded();
     final cache = MissionXpCache.instance..ensureWired();
     // Before the learner's XP has been read every Mission reads as zero, and
@@ -174,6 +205,9 @@ class CourseProgressWriter {
         now: now,
         appVersion: appVersion,
       );
+      // Checked before the replay below, which reads the learner's whole
+      // history.
+      if (newCompletionsOnly && !next.completesMoreThan(stored)) continue;
       final awaiting = [
         for (final missionId in next.awaitingReplay)
           if (!_unreplayable.contains('${course.id}|$missionId')) missionId,

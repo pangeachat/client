@@ -25,7 +25,8 @@ class _FakeUpdateService implements AnalyticsUpdateService {
   int progressChecks = 0;
 
   @override
-  Future<void> updateCourseProgress() async => progressChecks++;
+  Future<void> updateCourseProgress({bool newCompletionsOnly = false}) async =>
+      progressChecks++;
 
   @override
   dynamic noSuchMethod(Invocation invocation) => null;

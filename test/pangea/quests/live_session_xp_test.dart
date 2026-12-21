@@ -113,6 +113,20 @@ void main() {
     expect(client.finishedActivityIds, {testSessionActivityId});
   });
 
+  test('leaving a session takes its XP off', () {
+    final running = session(role: seat());
+    final saved = session(roomId: savedRoomId, role: seat(saved: true));
+    earnedIn([running, saved]);
+    expect(activityXp(), {testSessionActivityId: 2 * oneSessionXp});
+
+    // The SDK drops a room the learner left from the client's rooms.
+    client.rooms.remove(running);
+    expect(activityXp(), {
+      testSessionActivityId: oneSessionXp,
+    }, reason: 'only the session left comes off');
+    expect(client.finishedActivityIds, {testSessionActivityId});
+  });
+
   test('a session the learner holds no seat in counts nothing', () {
     earnedIn([session()]);
     expect(activityXp(), isEmpty);

@@ -290,14 +290,16 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
   /// Checks the course progress records once the app has opened and read the
   /// learner's Mission XP, and again after a language switch, so a threshold
   /// changed while the app was closed reaches the teacher dashboard without
-  /// waiting for an upload (quests.instructions.md, "A completed Mission
-  /// stays complete").
+  /// waiting for an upload (quests.instructions.md, "What fills a Can-Do").
+  /// After that, each time the XP moves, a Mission it completes is recorded
+  /// at once ([CourseProgressWriter.update]).
   void _onMissionXpChanged() {
     final lang = _l2OrNull?.langCodeShort;
-    if (lang == null || lang == _progressCheckedOnRead) return;
+    if (lang == null) return;
     if (!MissionXpCache.instance.hasReadFor(lang) || !_isActiveAccount) return;
+    final readBefore = lang == _progressCheckedOnRead;
     _progressCheckedOnRead = lang;
-    unawaited(updateCourseProgress());
+    unawaited(updateCourseProgress(newCompletionsOnly: readBefore));
   }
 
   /// An upload already in flight may have started before the connection was
@@ -567,9 +569,11 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
 
   /// Checks each joined course's Mission figures and stores the ones that
   /// changed for the teacher dashboard ([CourseProgressWriter]): after every
-  /// upload, and when a session's goals are awarded or it is saved. Reports
-  /// its own failures: both callers start it without waiting for it.
-  Future<void> updateCourseProgress() async {
+  /// upload, and when a session's goals are awarded or it is saved. With
+  /// [newCompletionsOnly], as the Mission XP moves between uploads, it stores
+  /// only a Mission newly complete. Reports its own failures: every caller
+  /// starts it without waiting for it.
+  Future<void> updateCourseProgress({bool newCompletionsOnly = false}) async {
     try {
       final lang = _l2OrNull;
       if (lang == null || !dataService.isLogged || !_isActiveAccount) return;
@@ -579,7 +583,11 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
       // Nothing has been uploaded in this language yet; the upload that
       // creates its room checks again.
       if (analyticsRoom == null) return;
-      await _courseProgress.update(analyticsRoom, lang.langCodeShort);
+      await _courseProgress.update(
+        analyticsRoom,
+        lang.langCodeShort,
+        newCompletionsOnly: newCompletionsOnly,
+      );
     } catch (e, s) {
       ErrorHandler.logError(e: e, s: s, data: {});
     }
