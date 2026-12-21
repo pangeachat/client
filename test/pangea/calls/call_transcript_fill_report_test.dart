@@ -82,4 +82,29 @@ void main() {
       isFalse,
     );
   });
+
+  test('two calls failing in one outage give one report', () async {
+    await reportOf(ClientException('offline'));
+    await harness.expectNoReport(
+      () => CallTranscriptFillFailed.report(
+        ClientException('offline'),
+        StackTrace.current,
+        callKey: r'!otherRoom:example.org|$otherCall',
+      ),
+    );
+  });
+
+  test('an outage already reported elsewhere this session is not reported '
+      'again here', () async {
+    await harness.capture(
+      () => ErrorHandler.logError(e: ClientException('offline'), data: {}),
+    );
+    await harness.expectNoReport(
+      () => CallTranscriptFillFailed.report(
+        ClientException('offline'),
+        StackTrace.current,
+        callKey: callKey,
+      ),
+    );
+  });
 }
