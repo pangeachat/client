@@ -40,14 +40,15 @@ const _slotHeight = 32.0;
 
 /// The homeserver a session board talks to: it answers the read-back of
 /// session XP events with [sent] (newest first), or with [readStatus] when
-/// that is not 200, records each session XP the app sends (refusing it while
-/// [sendStatus] is not 200), and passes every other request to
-/// [FakeMatrixApi].
+/// that is not 200, records each session XP the app sends (refusing the
+/// first [refusals] of them, rate-limited when [retryAfterMs] is set), and
+/// passes every other request to [FakeMatrixApi].
 class _SessionHomeserver extends http.BaseClient {
   final http.Client _matrix = FakeMatrixApi();
   List<Map<String, Object?>> sent = [];
   int readStatus = 200;
-  int sendStatus = 200;
+  int refusals = 0;
+  int? retryAfterMs;
   final List<Map<String, dynamic>> readFilters = [];
 
   /// Each session XP the app tried to send, in order.
@@ -72,8 +73,16 @@ class _SessionHomeserver extends http.BaseClient {
         segments.contains(PangeaEventTypes.sessionXp)) {
       final body = jsonDecode((request as http.Request).body) as Map;
       xpSent.add(body['xp'] as int);
-      if (sendStatus != 200) {
-        return _answer(sendStatus, {'errcode': 'M_UNKNOWN', 'error': 'down'});
+      if (refusals > 0) {
+        refusals--;
+        final limit = retryAfterMs;
+        return limit == null
+            ? _answer(500, {'errcode': 'M_UNKNOWN', 'error': 'down'})
+            : _answer(429, {
+                'errcode': 'M_LIMIT_EXCEEDED',
+                'error': 'slow down',
+                'retry_after_ms': limit,
+              });
       }
       return _answer(200, {'event_id': '\$sent${xpSent.length}'});
     }
@@ -262,17 +271,45 @@ void main() {
       expect(homeserver.xpSent, [80, 95]);
     });
 
-    test('a refused send goes again with the next change', () async {
-      homeserver.sendStatus = 500;
+    test('a refused send is tried again, waiting longer each time, with no '
+        'further change', () async {
+      homeserver.refusals = 2;
       await startBoard(session());
-      await settle(_sendDelay * 3);
-      expect(homeserver.xpSent, [80]);
 
-      homeserver.sendStatus = 200;
-      MissionXpCache.instance.seed(xpByRoom: {testSessionRoomId: 45});
+      // Held 1 wait, refused; retried after 1 more, refused; then after 2.
       await settle(_sendDelay * 3);
-      expect(homeserver.xpSent, [80, 95]);
+      expect(homeserver.xpSent, [80, 80]);
+      await settle(_sendDelay * 3);
+      expect(homeserver.xpSent, [80, 80, 80]);
+      await settle(_sendDelay * 4);
+      expect(homeserver.xpSent, [80, 80, 80]);
     });
+
+    test('a rate-limited send waits as long as the server asks', () async {
+      homeserver
+        ..refusals = 1
+        ..retryAfterMs = (_sendDelay * 5).inMilliseconds;
+      await startBoard(session());
+
+      await settle(_sendDelay * 4);
+      expect(homeserver.xpSent, [80]);
+      await settle(_sendDelay * 4);
+      expect(homeserver.xpSent, [80, 80]);
+    });
+
+    test(
+      'XP that keeps changing still goes out after the longest hold',
+      () async {
+        await startBoard(session());
+
+        // A change every two thirds of a hold, for twice the longest hold.
+        for (var i = 1; i <= 12; i++) {
+          MissionXpCache.instance.seed(xpByRoom: {testSessionRoomId: 30 + i});
+          await settle(_sendDelay * 2 ~/ 3);
+        }
+        expect(homeserver.xpSent, isNotEmpty);
+      },
+    );
 
     test('sends nothing when the server already holds the viewer\'s '
         'figure', () async {

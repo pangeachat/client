@@ -35,7 +35,8 @@ extension SessionXpRoomExtension on Room {
   static const int _pageSize = 100;
   static const int _maxPages = 5;
 
-  /// Sends the viewer's own session XP to this room.
+  /// Sends the viewer's own session XP to this room. A rate-limited send is
+  /// expected and not reported; the caller tries again after the wait.
   Future<Result<void>> sendSessionXp(int xp) async {
     try {
       await client.sendMessage(
@@ -45,6 +46,11 @@ extension SessionXpRoomExtension on Room {
         {SentSessionXp.xpKey: xp},
       );
       return Result.value(null);
+    } on MatrixException catch (e, s) {
+      if (e.error != MatrixError.M_LIMIT_EXCEEDED) {
+        ErrorHandler.logError(e: e, s: s, data: {'roomID': id, 'xp': xp});
+      }
+      return Result.error(e, s);
     } catch (e, s) {
       ErrorHandler.logError(e: e, s: s, data: {'roomID': id, 'xp': xp});
       return Result.error(e, s);
@@ -103,8 +109,10 @@ extension SessionXpRoomExtension on Room {
   }
 
   /// A session XP event no app writes: another app's bug, reported once per
-  /// room and left off the board.
+  /// room and left off the board. A redacted one has lost its content and is
+  /// no bug, so it is skipped quietly.
   void reportMalformedSessionXp(MatrixEvent event) {
+    if (event.unsigned?['redacted_because'] != null) return;
     ErrorHandler.logErrorOnce(
       key: 'session_xp_malformed:$id',
       e: 'Malformed session XP event',
