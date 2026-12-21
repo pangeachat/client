@@ -320,11 +320,17 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
         // reports it: the activity check throws rather than guess, and the
         // relations read has no reporter. One per call and error type, since
         // each merged recording that arrives asks again.
+        //
+        // The cause's type only. The call key holds the room id, a credential
+        // for the call (org voice-video-calls doc), and a caught error's text
+        // can carry a request URL that holds it too, so the key is used for
+        // dedupe here and neither it nor the cause reaches the report.
+        if (!ErrorHandler.shouldReport(e)) return;
         ErrorHandler.logErrorOnce(
           key: 'call-transcript-fill:$callKey:${e.runtimeType}',
-          e: e,
+          e: const CallTranscriptFillFailed(),
           s: s,
-          data: {'roomId': room.id, 'callKey': callKey},
+          data: {'causeType': e.runtimeType.toString()},
         );
       }),
     );
@@ -1918,4 +1924,13 @@ class _AccountBundleWithClient {
   final AccountBundle? bundle;
 
   _AccountBundleWithClient({this.client, this.bundle});
+}
+
+/// What a failed fill of a call's peer transcripts is reported to Sentry as:
+/// a fixed type, because the caught error's text can carry the call's room id.
+class CallTranscriptFillFailed implements Exception {
+  const CallTranscriptFillFailed();
+
+  @override
+  String toString() => "Could not fill in a call's peer transcripts";
 }
