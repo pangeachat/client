@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-19 11:19:07.370027",
+    "@@last_modified": "2026-12-21 12:12:41.454548",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "રેકોર્ડિંગ થોભાવેલ છે",
     "activityCallSendChatRequest": "ચેટ વિનંતી મોકલો",
     "activityCallChatRequestSent": "ચેટ વિનંતી મોકલી",
-    "activityCallAcceptChatRequest": "ચેટ વિનંતી સ્વીકારો"
+    "activityCallAcceptChatRequest": "ચેટ વિનંતી સ્વીકારો",
+    "courseCanDoListUnavailable": "આ કોર્સની {canDo} સૂચિ અત્યારે ઉપલબ્ધ નથી. થોડીવારમાં ફરી પ્રયાસ કરો.",
+    "courseCanDoListUnreadable": "આ કોર્સની {canDo} સૂચિ વાંચી શકાતી નથી."
 }

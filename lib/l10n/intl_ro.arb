@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:10.571089",
+    "@@last_modified": "2026-12-21 12:12:48.435892",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10762,5 +10762,7 @@
     "recordingPaused": "Înregistrare întreruptă",
     "activityCallSendChatRequest": "Trimite cerere de chat",
     "activityCallChatRequestSent": "Cerere de chat trimisă",
-    "activityCallAcceptChatRequest": "Acceptă cererea de chat"
+    "activityCallAcceptChatRequest": "Acceptă cererea de chat",
+    "courseCanDoListUnavailable": "Lista {canDo} a acestui curs nu este disponibilă momentan. Încearcă din nou mai târziu.",
+    "courseCanDoListUnreadable": "Lista {canDo} a acestui curs nu poate fi citită."
 }

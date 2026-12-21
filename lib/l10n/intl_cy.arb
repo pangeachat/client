@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-19 11:19:06.517025",
+    "@@last_modified": "2026-12-21 12:12:40.058744",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Recordio wedi'i oedi",
     "activityCallSendChatRequest": "Anfon cais sgwrsio",
     "activityCallChatRequestSent": "Cais sgwrsio wedi'i anfon",
-    "activityCallAcceptChatRequest": "Derbyn cais sgwrsio"
+    "activityCallAcceptChatRequest": "Derbyn cais sgwrsio",
+    "courseCanDoListUnavailable": "Nid yw rhestr {canDo} y cwrs hwn ar gael ar hyn o bryd. Rhowch gynnig arall arni mewn ychydig.",
+    "courseCanDoListUnreadable": "Ni ellir darllen rhestr {canDo} y cwrs hwn."
 }

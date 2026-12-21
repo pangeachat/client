@@ -25,6 +25,7 @@ import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../courses/course_missions_fixtures.dart';
 import '../get_test_client.dart';
 
 /// A progress check reads each course's outline, then writes the course's
@@ -101,6 +102,7 @@ void main() {
         ),
       );
     }
+    giveCourseItsList(course, {'lo-1': []});
     client.rooms.add(course);
     analyticsRoom = Room(
       id: '!analytics:fakeServer.notExisting',

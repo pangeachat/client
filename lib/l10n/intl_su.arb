@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-19 11:19:11.372045",
+    "@@last_modified": "2026-12-21 12:12:50.884244",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Ngarekam direureuhkeun",
     "activityCallSendChatRequest": "Kirim paménta obrolan",
     "activityCallChatRequestSent": "Paménta obrolan geus dikirim",
-    "activityCallAcceptChatRequest": "Tampa paménta obrolan"
+    "activityCallAcceptChatRequest": "Tampa paménta obrolan",
+    "courseCanDoListUnavailable": "Daptar {canDo} kursus ieu teu sayogi ayeuna. Cobi deui sakedap deui.",
+    "courseCanDoListUnreadable": "Daptar {canDo} kursus ieu teu tiasa dibaca."
 }

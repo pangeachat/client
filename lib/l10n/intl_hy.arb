@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-19 11:19:07.958026",
+    "@@last_modified": "2026-12-21 12:12:42.782342",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Ձայնագրությունը դադարեցված է",
     "activityCallSendChatRequest": "Ուղարկել զրույցի հարցում",
     "activityCallChatRequestSent": "Զրույցի հարցումն ուղարկված է",
-    "activityCallAcceptChatRequest": "Ընդունել զրույցի հարցումը"
+    "activityCallAcceptChatRequest": "Ընդունել զրույցի հարցումը",
+    "courseCanDoListUnavailable": "Այս դասընթացի {canDo} ցուցակը հասանելի չէ հիմա։ Մի փոքր ուշ նորից փորձեք։",
+    "courseCanDoListUnreadable": "Այս դասընթացի {canDo} ցուցակը հնարավոր չէ կարդալ։"
 }

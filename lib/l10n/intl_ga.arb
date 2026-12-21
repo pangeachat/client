@@ -3512,7 +3512,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-19 11:19:07.360356",
+    "@@last_modified": "2026-12-21 12:12:44.880854",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10047,5 +10047,7 @@
     "recordingPaused": "Taifeadadh curtha ar sos",
     "activityCallSendChatRequest": "Seol iarratas comhrá",
     "activityCallChatRequestSent": "Iarratas comhrá seolta",
-    "activityCallAcceptChatRequest": "Glac le hiarraidh comhrá"
+    "activityCallAcceptChatRequest": "Glac le hiarraidh comhrá",
+    "courseCanDoListUnavailable": "Níl liosta {canDo} an chúrsa seo ar fáil faoi láthair. Bain triail as arís i gceann tamaill.",
+    "courseCanDoListUnreadable": "Ní féidir liosta {canDo} an chúrsa seo a léamh."
 }

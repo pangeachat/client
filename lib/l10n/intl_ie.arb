@@ -3052,7 +3052,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-19 11:19:08.036645",
+    "@@last_modified": "2026-12-21 12:12:42.487932",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10662,5 +10662,7 @@
     "recordingPaused": "Tá an taifeadadh curtha ar sos",
     "activityCallSendChatRequest": "Seol iarratas comhrá",
     "activityCallChatRequestSent": "Iarratas comhrá seolta",
-    "activityCallAcceptChatRequest": "Glac le hiarraidh comhrá"
+    "activityCallAcceptChatRequest": "Glac le hiarraidh comhrá",
+    "courseCanDoListUnavailable": "Níl liosta {canDo} an chúrsa seo ar fáil faoi láthair. Bain triail as arís i gceann nóiméad.",
+    "courseCanDoListUnreadable": "Ní féidir liosta {canDo} an chúrsa seo a léamh."
 }

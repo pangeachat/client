@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-19 11:19:10.720760",
+    "@@last_modified": "2026-12-21 12:12:52.220911",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "رڪارڊنگ روڪي وئي",
     "activityCallSendChatRequest": "چيٽ جي درخواست موڪليو",
     "activityCallChatRequestSent": "چيٽ جي درخواست موڪلي وئي",
-    "activityCallAcceptChatRequest": "چيٽ جي درخواست قبول ڪريو"
+    "activityCallAcceptChatRequest": "چيٽ جي درخواست قبول ڪريو",
+    "courseCanDoListUnavailable": "هن ڪورس جي {canDo} لسٽ هن وقت موجود ناهي. ٿوري دير کان پوءِ وري ڪوشش ڪريو.",
+    "courseCanDoListUnreadable": "هن ڪورس جي {canDo} لسٽ پڙهي نٿي سگهجي."
 }

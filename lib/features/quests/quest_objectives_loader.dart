@@ -6,6 +6,8 @@ import 'package:async/async.dart';
 import 'package:matrix/matrix.dart' hide Result;
 import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
+import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
+import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/quests/course_language_scope.dart';
@@ -18,6 +20,7 @@ import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/world/joined_objective_cache.dart';
 import 'package:fluffychat/utils/stream_extension.dart';
@@ -144,7 +147,8 @@ class QuestObjectivesLoader {
   StreamSubscription? _courseMissionsSub;
   StreamSubscription? _coursePlanSub;
 
-  /// Ends the wait for a joined course's plan state ([planArrivalWait]).
+  /// Ends the wait for a joined course's plan state, or for its own Can-Do
+  /// list ([planArrivalWait]).
   Timer? _planArrivalTimer;
 
   /// How long a joined course with no plan state shows loading before the
@@ -153,6 +157,13 @@ class QuestObjectivesLoader {
   /// missing-course state, and its "Add a course plan" for an admin, mean the
   /// plan is not coming rather than not here yet.
   static const planArrivalWait = Duration(seconds: 10);
+
+  /// How long a course with no Can-Do list of its own waits for one to arrive
+  /// in sync before it is reported and an admin's app saves it: the same wait
+  /// as the plan's, since the two arrive together. Shortened only by tests
+  /// that save through a real client.
+  @visibleForTesting
+  static Duration courseListArrivalWait = planArrivalWait;
 
   /// The last [loadOutline] call, kept so a display-language change can re-run
   /// exactly the read that is now stale. Null until the first load.
@@ -495,6 +506,17 @@ class QuestObjectivesLoader {
     );
   }
 
+  /// Runs the last [loadOutline] again: the retry of a failed load.
+  void retryLoad() {
+    final request = _request;
+    if (_disposed || request == null) return;
+    loadOutline(
+      request.questId,
+      courseRoomId: request.courseRoomId,
+      previewRules: request.previewRules,
+    );
+  }
+
   /// Re-read when [roomId] is this loader's course and its copy revision no
   /// longer matches the one the shown outline was built with.
   void _reloadOnCourseMissionsChange(String roomId) {
@@ -542,6 +564,108 @@ class QuestObjectivesLoader {
     });
   }
 
+  /// A course with no Can-Do list of its own that the app can read shows none,
+  /// never its quest's (client#9828). A missing list may still be on its way
+  /// in sync, as a plan can be ([_awaitCoursePlan]), so it loads for up to
+  /// [courseListArrivalWait] first; its arrival reloads the page
+  /// ([_reloadOnCourseMissionsChange]). Then it is reported, and a course
+  /// admin's app saves the list from the quest, as at creation, which ends it
+  /// for everyone. A damaged list is shown at once: saving over it is the
+  /// admin's choice ("Add course plan").
+  void _onUnreadableCourseList(
+    CourseListProblem problem, {
+    required String questId,
+    required String? courseRoomId,
+    required int loadGen,
+  }) {
+    void settle() {
+      if (_disposed || loadGen != _loadGeneration) return;
+      final error = CourseListUnreadableException(
+        problem: problem,
+        roomId: courseRoomId,
+        questId: questId,
+      );
+      ErrorHandler.logErrorOnce(
+        key: error.reportKey,
+        e: error,
+        s: StackTrace.current,
+        data: const {},
+      );
+      final room = courseRoomId == null
+          ? null
+          : client.getRoomById(courseRoomId);
+      if (problem == CourseListProblem.missing &&
+          room != null &&
+          room.membership == Membership.join &&
+          room.isRoomAdmin) {
+        unawaited(
+          _saveMissingCourseList(room, questId, loadGen, unavailable: error),
+        );
+        return;
+      }
+      _rebuildSettled = true;
+      _updateQuest(AsyncError(error), loadGen);
+    }
+
+    if (problem == CourseListProblem.damaged) return settle();
+    _planArrivalTimer = Timer(courseListArrivalWait, () {
+      _planArrivalTimer = null;
+      settle();
+    });
+  }
+
+  /// Saves [room]'s missing Can-Do list from [questId] as this admin. Loading
+  /// stays until the saved list arrives in sync and reloads the page, for up
+  /// to [courseListArrivalWait]; then it shows [unavailable] until the list
+  /// arrives. A save that fails is reported and shows [unavailable], whose
+  /// retry saves again, or the missing-course state when the quest is gone.
+  Future<void> _saveMissingCourseList(
+    Room room,
+    String questId,
+    int loadGen, {
+    required CourseListUnreadableException unavailable,
+  }) async {
+    try {
+      await room.writeNewCanDoList(questId);
+    } on CanDoListNotSavedException catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: const {});
+      if (_disposed || loadGen != _loadGeneration) return;
+      _rebuildSettled = true;
+      _updateQuest(
+        AsyncError(
+          e.reason == CanDoListNotSavedReason.questGone
+              ? MissingQuestException()
+              : unavailable,
+        ),
+        loadGen,
+      );
+      return;
+    }
+    // The list may have reached sync before the save returned, so its reload
+    // came and went with this load still showing.
+    if (_disposed || loadGen != _loadGeneration) return;
+    if (room.courseListRules.problem == null) {
+      loadOutline(questId, courseRoomId: room.id);
+      return;
+    }
+    // A wait always ends (interaction-latency.instructions.md). The list's
+    // arrival reloads the page even after this shows the error.
+    _planArrivalTimer = Timer(courseListArrivalWait, () {
+      _planArrivalTimer = null;
+      if (_disposed || loadGen != _loadGeneration) return;
+      _rebuildSettled = true;
+      _updateQuest(AsyncError(unavailable), loadGen);
+      ErrorHandler.logError(
+        e: TimeoutException(
+          "A course's saved Can-Do list did not arrive in sync",
+          courseListArrivalWait,
+        ),
+        s: StackTrace.current,
+        data: {'room_id': room.id, 'quest_id': questId},
+      );
+    });
+  }
+
   /// Reports a quest that loaded with no activities to show, once per quest
   /// per session: nothing else says how often a course opens on an empty plan
   /// (#9902). True when this call sent the report.
@@ -564,12 +688,12 @@ class QuestObjectivesLoader {
 
   /// [courseRoomId] is the joined course room, passed by callers that have
   /// one: the outline is shown as that course shows it
-  /// ([QuestOutlineForCourse.forCourse] — its own copy, else today's
-  /// per-Mission pins), and it lets the read include the quest owner's
-  /// private activities (membership is verified server-side, so passing it
-  /// for a non-member is harmless). Without one, [previewRules] is the list
-  /// and pins of a course the learner has not joined, as its room preview
-  /// returns them (client#9848); with neither (a plan picked in "Start my
+  /// ([QuestOutlineForCourse.forCourse]: its own list, and never the quest's
+  /// when it has none it can read), and it lets the read include the quest
+  /// owner's private activities (membership is verified server-side, so
+  /// passing it for a non-member is harmless). Without one, [previewRules] is
+  /// the list of a course the learner has not joined, as its room preview
+  /// returns it (client#9848); with neither (a plan picked in "Start my
   /// own") it is the shared quest with the plan's selections. Applied as a
   /// pure copy so the shared quest-outline cache is untouched.
   Future<void> loadOutline(
@@ -615,6 +739,15 @@ class QuestObjectivesLoader {
     }
 
     _updateQuest(AsyncLoading(), loadGen);
+    if (rules.problem case final problem?) {
+      _onUnreadableCourseList(
+        problem,
+        questId: questId,
+        courseRoomId: courseRoomId,
+        loadGen: loadGen,
+      );
+      return;
+    }
     final outlineResult = await QuestRepo.outline(
       questId,
       courseRoomId: courseRoomId,
@@ -694,7 +827,7 @@ class _OutlineRequest {
   final String? questId;
   final String? courseRoomId;
 
-  /// A preview's list and pins, read again with it after a language change.
+  /// A preview's list, read again with it after a language change.
   final CourseListRules? previewRules;
   final String displayL1;
 

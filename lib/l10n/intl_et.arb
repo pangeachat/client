@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-19 11:19:06.872485",
+    "@@last_modified": "2026-12-21 12:12:40.557228",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10033,5 +10033,7 @@
     "recordingPaused": "Salvestamine peatatud",
     "activityCallSendChatRequest": "Saada vestluskutse",
     "activityCallChatRequestSent": "Vestluskutse saadetud",
-    "activityCallAcceptChatRequest": "Nõustu vestluse kutsega"
+    "activityCallAcceptChatRequest": "Nõustu vestluse kutsega",
+    "courseCanDoListUnavailable": "Selle kursuse {canDo} loend pole praegu saadaval. Proovige mõne aja pärast uuesti.",
+    "courseCanDoListUnreadable": "Selle kursuse {canDo} loendit ei saa lugeda."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-19 11:19:09.905773",
+    "@@last_modified": "2026-12-21 12:12:45.588932",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "रेकॉर्डिंग थांबवले",
     "activityCallSendChatRequest": "चॅट विनंती पाठवा",
     "activityCallChatRequestSent": "चॅट विनंती पाठवली",
-    "activityCallAcceptChatRequest": "गप्पांची विनंती स्वीकारा"
+    "activityCallAcceptChatRequest": "गप्पांची विनंती स्वीकारा",
+    "courseCanDoListUnavailable": "या कोर्सची {canDo} सूची सध्या उपलब्ध नाही. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.",
+    "courseCanDoListUnreadable": "या कोर्सची {canDo} सूची वाचता येत नाही."
 }

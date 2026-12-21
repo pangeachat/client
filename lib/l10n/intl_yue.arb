@@ -1226,7 +1226,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-19 11:19:12.256082",
+    "@@last_modified": "2026-12-21 12:12:52.881513",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10987,5 +10987,7 @@
     "recordingPaused": "錄音已暫停",
     "activityCallSendChatRequest": "傳送聊天請求",
     "activityCallChatRequestSent": "已傳送聊天請求",
-    "activityCallAcceptChatRequest": "接受聊天請求"
+    "activityCallAcceptChatRequest": "接受聊天請求",
+    "courseCanDoListUnavailable": "呢個課程嘅{canDo}清單暫時用唔到。請稍後再試。",
+    "courseCanDoListUnreadable": "呢個課程嘅{canDo}清單讀唔到。"
 }

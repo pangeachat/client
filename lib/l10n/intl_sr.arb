@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:11.201799",
+    "@@last_modified": "2026-12-21 12:12:50.068786",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10979,5 +10979,7 @@
     "recordingPaused": "Snimanje pauzirano",
     "activityCallSendChatRequest": "Pošalji zahtev za ćaskanje",
     "activityCallChatRequestSent": "Zahtev za ćaskanje poslat",
-    "activityCallAcceptChatRequest": "Prihvati zahtev za ćaskanje"
+    "activityCallAcceptChatRequest": "Prihvati zahtev za ćaskanje",
+    "courseCanDoListUnavailable": "Lista {canDo} za ovaj kurs trenutno nije dostupna. Pokušajte ponovo za trenutak.",
+    "courseCanDoListUnreadable": "Lista {canDo} za ovaj kurs ne može da se pročita."
 }

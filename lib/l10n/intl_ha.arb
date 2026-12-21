@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-19 11:19:07.642327",
+    "@@last_modified": "2026-12-21 12:12:41.608782",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "An dakatar da rikodi",
     "activityCallSendChatRequest": "Aika buƙatar taɗi",
     "activityCallChatRequestSent": "An aika buƙatar taɗi",
-    "activityCallAcceptChatRequest": "Karɓi buƙatar taɗi"
+    "activityCallAcceptChatRequest": "Karɓi buƙatar taɗi",
+    "courseCanDoListUnavailable": "Jerin {canDo} na wannan kwas ɗin baya samuwa a yanzu. Gwada kuma nan da ɗan lokaci.",
+    "courseCanDoListUnreadable": "Ba za a iya karanta jerin {canDo} na wannan kwas ɗin ba."
 }

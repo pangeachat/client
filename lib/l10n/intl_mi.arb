@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-19 11:19:09.114136",
+    "@@last_modified": "2026-12-21 12:12:47.348326",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Kua okioki te hopukanga",
     "activityCallSendChatRequest": "Tukua te tono kōrerorero",
     "activityCallChatRequestSent": "Kua tukuna te tono kōrerorero",
-    "activityCallAcceptChatRequest": "Whakaae ki te tono kōrerorero"
+    "activityCallAcceptChatRequest": "Whakaae ki te tono kōrerorero",
+    "courseCanDoListUnavailable": "Kāore i te wātea te rārangi {canDo} o tēnei akoranga i tēnei wā. Ngana anō ākuanei.",
+    "courseCanDoListUnreadable": "Kāore e taea te pānui te rārangi {canDo} o tēnei akoranga."
 }

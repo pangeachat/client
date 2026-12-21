@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-19 11:19:08.408082",
+    "@@last_modified": "2026-12-21 12:12:43.389238",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Rekaman dipause",
     "activityCallSendChatRequest": "Kirim panjalukan obrolan",
     "activityCallChatRequestSent": "Panjalukan obrolan dikirim",
-    "activityCallAcceptChatRequest": "Tampa panjaluk obrolan"
+    "activityCallAcceptChatRequest": "Tampa panjaluk obrolan",
+    "courseCanDoListUnavailable": "Dhaptar {canDo} kursus iki ora kasedhiya saiki. Coba maneh mengko.",
+    "courseCanDoListUnreadable": "Dhaptar {canDo} kursus iki ora bisa diwaca."
 }

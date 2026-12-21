@@ -757,7 +757,7 @@ class WorldMapPinsManager {
   /// ranks toward that course's next Mission even before the learner joins it
   /// (Will's decision). Skipped when the course is already a joined course (its
   /// outline is in the objective cache) or already resolved for this scope.
-  /// [rules] is the course's own list and pins: a previewed course's, from its
+  /// [rules] is the course's own list: a previewed course's, from its
   /// room preview; none for a plan picked in "Start my own". [courseRoomId] is
   /// the course's room when the learner is in it but the joined-course cache is
   /// not built yet, so this shares the course page's read.

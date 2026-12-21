@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-19 11:19:12.338709",
+    "@@last_modified": "2026-12-21 12:12:52.928999",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Ukuqoshwa kumisiwe okwethutyana",
     "activityCallSendChatRequest": "Thumela isicelo sokuncokola",
     "activityCallChatRequestSent": "Isicelo sokuncokola sithunyelwe",
-    "activityCallAcceptChatRequest": "Yamkela isicelo sokuncokola"
+    "activityCallAcceptChatRequest": "Yamkela isicelo sokuncokola",
+    "courseCanDoListUnavailable": "Uluhlu lwe-{canDo} lwale khosi alukho ngoku. Zama kwakhona emva kwexesha.",
+    "courseCanDoListUnreadable": "Uluhlu lwe-{canDo} lwale khosi alukwazi ukufundwa."
 }

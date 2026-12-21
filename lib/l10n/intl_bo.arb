@@ -2881,7 +2881,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-19 11:19:06.142184",
+    "@@last_modified": "2026-12-21 12:12:41.238792",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9645,5 +9645,7 @@
     "recordingPaused": "སྐད་སྒྲ་ལེན་པ་མཚམས་བཞག",
     "activityCallSendChatRequest": "ཁ་བརྡའི་རེ་བ་གཏོང་།",
     "activityCallChatRequestSent": "ཁ་བརྡའི་རེ་བ་བཏང་ཟིན།",
-    "activityCallAcceptChatRequest": "ཁ་བརྡའི་རེ་བ་དང་ལེན་བྱེད་པ།"
+    "activityCallAcceptChatRequest": "ཁ་བརྡའི་རེ་བ་དང་ལེན་བྱེད་པ།",
+    "courseCanDoListUnavailable": "སློབ་ཚན་འདིའི་{canDo}ཐོ་གཞུང་ད་ལྟ་མེད། ཅུང་ཙམ་ནས་བསྐྱར་དུ་ཚོད་ལྟ་བྱེད་རོགས།",
+    "courseCanDoListUnreadable": "སློབ་ཚན་འདིའི་{canDo}ཐོ་གཞུང་ཀློག་མི་ཐུབ།"
 }

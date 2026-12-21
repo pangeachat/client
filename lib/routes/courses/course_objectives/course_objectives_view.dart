@@ -10,6 +10,8 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
+import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
@@ -640,6 +642,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
               return QuestLoadErrorView(
                 error,
                 showAddCourse: widget.room?.isRoomAdmin == true,
+                onRetry: widget.objectivesProvider.retryLoad,
               );
             case AsyncLoaded():
               // Per-Mission stars still show once the shared rollup resolves; a
@@ -1001,22 +1004,34 @@ class _PingedActivityBar extends StatelessWidget {
   }
 }
 
-/// The course plan's failed-load state. A missing quest (#7479) offers an
-/// admin the re-select CTA and tells everyone else the course is gone (#380).
+/// The course plan's failed-load state. A missing quest (#7479) or a damaged
+/// Can-Do list (client#9828) offers an admin the re-select CTA and tells
+/// everyone else to ask their teacher (#380). A course list that is not
+/// available yet, or that an admin's app could not save, offers [onRetry].
 @visibleForTesting
 class QuestLoadErrorView extends StatelessWidget {
   final Object error;
   final bool showAddCourse;
+  final VoidCallback onRetry;
 
   const QuestLoadErrorView(
     this.error, {
     super.key,
     required this.showAddCourse,
+    required this.onRetry,
   });
 
   @override
   Widget build(BuildContext context) {
-    if (error is MissingQuestException) {
+    final error = this.error;
+    final l10n = L10n.of(context);
+    final String? reselectMessage = switch (error) {
+      MissingQuestException() => l10n.missingCourseOutline,
+      CourseListUnreadableException(problem: CourseListProblem.damaged) =>
+        error.message(l10n),
+      _ => null,
+    };
+    if (reselectMessage != null) {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -1026,7 +1041,7 @@ class QuestLoadErrorView extends StatelessWidget {
               Semantics(
                 container: true,
                 child: Text(
-                  L10n.of(context).missingCourseOutline,
+                  reselectMessage,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: Theme.of(context).colorScheme.outline,
@@ -1066,6 +1081,22 @@ class QuestLoadErrorView extends StatelessWidget {
                     ),
                   ),
                 ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    if (error is CourseListUnreadableException) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 12.0,
+            children: [
+              ErrorIndicator(message: error.message(l10n)),
+              TextButton(onPressed: onRetry, child: Text(l10n.tryAgain)),
             ],
           ),
         ),

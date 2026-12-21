@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-19 11:19:08.758131",
+    "@@last_modified": "2026-12-21 12:12:52.053189",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "ರೆಕಾರ್ಡಿಂಗ್ ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ",
     "activityCallSendChatRequest": "ಚಾಟ್ ವಿನಂತಿಯನ್ನು ಕಳುಹಿಸಿ",
     "activityCallChatRequestSent": "ಚಾಟ್ ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ",
-    "activityCallAcceptChatRequest": "ಚಾಟ್ ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸಿ"
+    "activityCallAcceptChatRequest": "ಚಾಟ್ ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸಿ",
+    "courseCanDoListUnavailable": "ಈ ಕೋರ್ಸ್‌ನ {canDo} ಪಟ್ಟಿ ಈಗ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "courseCanDoListUnreadable": "ಈ ಕೋರ್ಸ್‌ನ {canDo} ಪಟ್ಟಿಯನ್ನು ಓದಲು ಸಾಧ್ಯವಿಲ್ಲ."
 }

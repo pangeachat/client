@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-19 11:19:06.440179",
+    "@@last_modified": "2026-12-21 12:12:39.593489",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Registrazione in pausa",
     "activityCallSendChatRequest": "Mandà una dumanda di chjachjarata",
     "activityCallChatRequestSent": "Dumanda di chjachjarata mandata",
-    "activityCallAcceptChatRequest": "Accetta a dumanda di chjachjarata"
+    "activityCallAcceptChatRequest": "Accetta a dumanda di chjachjarata",
+    "courseCanDoListUnavailable": "A lista {canDo} di stu corsu ùn hè micca dispunibule avà. Pruvate di novu in un mumentu.",
+    "courseCanDoListUnreadable": "A lista {canDo} di stu corsu ùn pò esse letta."
 }

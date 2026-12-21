@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-19 11:19:08.304299",
+    "@@last_modified": "2026-12-21 12:12:43.092674",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10799,5 +10799,7 @@
     "recordingPaused": "録音一時停止",
     "activityCallSendChatRequest": "チャットリクエストを送信",
     "activityCallChatRequestSent": "チャットリクエストを送信しました",
-    "activityCallAcceptChatRequest": "チャットリクエストを承認"
+    "activityCallAcceptChatRequest": "チャットリクエストを承認",
+    "courseCanDoListUnavailable": "このコースの{canDo}リストは現在利用できません。しばらくしてからもう一度お試しください。",
+    "courseCanDoListUnreadable": "このコースの{canDo}リストは読み取れません。"
 }

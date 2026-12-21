@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-19 11:19:12.395697",
+    "@@last_modified": "2026-12-21 12:12:52.921431",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10036,5 +10036,7 @@
     "recordingPaused": "录音已暂停",
     "activityCallSendChatRequest": "发送聊天请求",
     "activityCallChatRequestSent": "聊天请求已发送",
-    "activityCallAcceptChatRequest": "接受聊天请求"
+    "activityCallAcceptChatRequest": "接受聊天请求",
+    "courseCanDoListUnavailable": "此课程的{canDo}列表暂时不可用。请稍后重试。",
+    "courseCanDoListUnreadable": "此课程的{canDo}列表无法读取。"
 }

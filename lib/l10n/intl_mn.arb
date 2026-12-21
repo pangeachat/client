@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-19 11:19:09.504756",
+    "@@last_modified": "2026-12-21 12:12:45.994794",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Бичлэг түр зогсоосон",
     "activityCallSendChatRequest": "Чат хүсэлт илгээх",
     "activityCallChatRequestSent": "Чат хүсэлт илгээгдсэн",
-    "activityCallAcceptChatRequest": "Чатын хүсэлтийг зөвшөөрөх"
+    "activityCallAcceptChatRequest": "Чатын хүсэлтийг зөвшөөрөх",
+    "courseCanDoListUnavailable": "Энэ хичээлийн {canDo} жагсаалт одоогоор боломжгүй байна. Хэсэг хугацааны дараа дахин оролдоно уу.",
+    "courseCanDoListUnreadable": "Энэ хичээлийн {canDo} жагсаалтыг унших боломжгүй байна."
 }

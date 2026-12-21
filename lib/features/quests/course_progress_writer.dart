@@ -263,6 +263,9 @@ class CourseProgressWriter {
     final retryAt = _outlineRetryAt[course.id];
     if (retryAt != null && DateTime.now().isBefore(retryAt)) return null;
     final rules = course.courseListRules;
+    // silent-ok: a course with no list it can read shows no Can-Dos
+    // (client#9828), so it has no progress to write; the course page reports it.
+    if (rules.problem != null) return null;
     final read = QuestRepo.outline(
       questId,
       courseRoomId: course.id,

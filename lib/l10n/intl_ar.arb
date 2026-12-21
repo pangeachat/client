@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-19 11:19:05.669496",
+    "@@last_modified": "2026-12-21 12:12:38.829784",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10339,5 +10339,7 @@
     "recordingPaused": "تم إيقاف التسجيل مؤقتًا",
     "activityCallSendChatRequest": "إرسال طلب محادثة",
     "activityCallChatRequestSent": "تم إرسال طلب المحادثة",
-    "activityCallAcceptChatRequest": "قبول طلب الدردشة"
+    "activityCallAcceptChatRequest": "قبول طلب الدردشة",
+    "courseCanDoListUnavailable": "قائمة {canDo} لهذه الدورة غير متاحة حاليًا. حاول مرة أخرى بعد قليل.",
+    "courseCanDoListUnreadable": "لا يمكن قراءة قائمة {canDo} لهذه الدورة."
 }

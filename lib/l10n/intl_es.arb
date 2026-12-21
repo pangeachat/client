@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-19 11:19:06.682340",
+    "@@last_modified": "2026-12-21 12:12:40.108047",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8309,5 +8309,7 @@
     "recordingPaused": "Grabación en pausa",
     "activityCallSendChatRequest": "Enviar solicitud de chat",
     "activityCallChatRequestSent": "Solicitud de chat enviada",
-    "activityCallAcceptChatRequest": "Aceptar solicitud de chat"
+    "activityCallAcceptChatRequest": "Aceptar solicitud de chat",
+    "courseCanDoListUnavailable": "La lista de {canDo} de este curso no está disponible en este momento. Inténtalo de nuevo en un instante.",
+    "courseCanDoListUnreadable": "La lista de {canDo} de este curso no se puede leer."
 }

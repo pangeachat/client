@@ -42,6 +42,7 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../analytics_data/analytics_fixtures.dart';
+import '../courses/course_missions_fixtures.dart';
 import '../get_test_client.dart';
 
 /// The course progress check while a saved session's plan is loading
@@ -189,6 +190,7 @@ void main() {
         content: CoursePlanEvent(uuid: questId, l2: 'es').toJson(),
       ),
     );
+    giveCourseItsList(space, {missionId: []});
     client.rooms.add(space);
   }
 

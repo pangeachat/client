@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-19 11:19:10.356435",
+    "@@last_modified": "2026-12-21 12:12:47.269367",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "ରେକର୍ଡିଂ ବିରତି ହେଲା",
     "activityCallSendChatRequest": "ଚାଟ୍ ଅନୁରୋଧ ପଠାନ୍ତୁ",
     "activityCallChatRequestSent": "ଚାଟ୍ ଅନୁରୋଧ ପଠାଯାଇଛି",
-    "activityCallAcceptChatRequest": "ଚାଟ୍ ଅନୁରୋଧ ଗ୍ରହଣ କରନ୍ତୁ"
+    "activityCallAcceptChatRequest": "ଚାଟ୍ ଅନୁରୋଧ ଗ୍ରହଣ କରନ୍ତୁ",
+    "courseCanDoListUnavailable": "ଏହି କୋର୍ସର {canDo} ତାଲିକା ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ। କିଛି ସମୟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+    "courseCanDoListUnreadable": "ଏହି କୋର୍ସର {canDo} ତାଲିକା ପଢ଼ିହେଉ ନାହିଁ।"
 }

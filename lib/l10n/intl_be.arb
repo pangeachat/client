@@ -3497,7 +3497,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-19 11:19:05.852158",
+    "@@last_modified": "2026-12-21 12:12:38.515346",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10050,5 +10050,7 @@
     "recordingPaused": "Запіс прыпынены",
     "activityCallSendChatRequest": "Адправіць запыт на чат",
     "activityCallChatRequestSent": "Запыт на чат адпраўлены",
-    "activityCallAcceptChatRequest": "Прыняць запыт на чат"
+    "activityCallAcceptChatRequest": "Прыняць запыт на чат",
+    "courseCanDoListUnavailable": "Спіс {canDo} гэтага курса зараз недаступны. Паспрабуйце яшчэ раз праз некаторы час.",
+    "courseCanDoListUnreadable": "Спіс {canDo} гэтага курса немагчыма прачытаць."
 }

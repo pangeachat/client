@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-19 11:19:10.547047",
+    "@@last_modified": "2026-12-21 12:12:47.893009",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "ਰਿਕਾਰਡਿੰਗ ਰੋਕੀ ਗਈ",
     "activityCallSendChatRequest": "ਚੈਟ ਬੇਨਤੀ ਭੇਜੋ",
     "activityCallChatRequestSent": "ਚੈਟ ਬੇਨਤੀ ਭੇਜੀ ਗਈ",
-    "activityCallAcceptChatRequest": "ਚੈਟ ਬੇਨਤੀ ਸਵੀਕਾਰ ਕਰੋ"
+    "activityCallAcceptChatRequest": "ਚੈਟ ਬੇਨਤੀ ਸਵੀਕਾਰ ਕਰੋ",
+    "courseCanDoListUnavailable": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਇਸ ਸਮੇਂ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਕੁਝ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "courseCanDoListUnreadable": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।"
 }

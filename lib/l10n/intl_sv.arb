@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:11.395933",
+    "@@last_modified": "2026-12-21 12:12:50.962256",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10548,5 +10548,7 @@
     "recordingPaused": "Inspelning pausad",
     "activityCallSendChatRequest": "Skicka chattförfrågan",
     "activityCallChatRequestSent": "Chattförfrågan skickad",
-    "activityCallAcceptChatRequest": "Acceptera chattförfrågan"
+    "activityCallAcceptChatRequest": "Acceptera chattförfrågan",
+    "courseCanDoListUnavailable": "Listan över vad du kan göra i den här kursen ({canDo}) är inte tillgänglig just nu. Försök igen om en stund.",
+    "courseCanDoListUnreadable": "Listan över vad du kan göra i den här kursen ({canDo}) kan inte läsas."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-19 11:19:09.720866",
+    "@@last_modified": "2026-12-21 12:12:48.411950",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "রেকর্ডিং থমদোকখ্রে",
     "activityCallSendChatRequest": "চ্যাট রিকুয়েস্ট থা",
     "activityCallChatRequestSent": "চ্যাট রিকুয়েস্ট থাখ্রে",
-    "activityCallAcceptChatRequest": "চ্যাট রিকোয়েস্ট অসেপ্ট তৌরো"
+    "activityCallAcceptChatRequest": "চ্যাট রিকোয়েস্ট অসেপ্ট তৌরো",
+    "courseCanDoListUnavailable": "ꯁꯤꯡꯁꯤꯡ {canDo} ꯂꯤꯁ꯭ꯠ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯐꯪꯗꯦ꯫ ꯈꯔꯥ ꯀꯥꯡꯈꯤ ꯃꯇꯨꯡꯗꯥ ꯍꯟꯅꯥ ꯊꯤꯡꯖꯤꯟꯕꯤꯌꯨ꯫",
+    "courseCanDoListUnreadable": "ꯁꯤꯡꯁꯤꯡ {canDo} ꯂꯤꯁ꯭ꯠ ꯑꯁꯤ ꯄꯥꯕꯥ ꯉꯃꯗꯦ꯫"
 }

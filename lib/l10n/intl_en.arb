@@ -7156,5 +7156,23 @@
     "recordingPaused": "Recording paused",
     "@recordingPaused": {
         "description": "Read out by a screen reader when the learner pauses a recording."
+    },
+    "courseCanDoListUnavailable": "This course's {canDo} list isn't available right now. Try again in a moment.",
+    "@courseCanDoListUnavailable": {
+        "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
+    },
+    "courseCanDoListUnreadable": "This course's {canDo} list can't be read.",
+    "@courseCanDoListUnreadable": {
+        "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
     }
 }

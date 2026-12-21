@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-19 11:19:06.359640",
+    "@@last_modified": "2026-12-21 12:12:39.945487",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10950,5 +10950,7 @@
     "recordingPaused": "Optagelse sat på pause",
     "activityCallSendChatRequest": "Send chatanmodning",
     "activityCallChatRequestSent": "Chatanmodning sendt",
-    "activityCallAcceptChatRequest": "Accepter chatanmodning"
+    "activityCallAcceptChatRequest": "Accepter chatanmodning",
+    "courseCanDoListUnavailable": "Denne {canDo}-liste for kurset er ikke tilgængelig lige nu. Prøv igen om et øjeblik.",
+    "courseCanDoListUnreadable": "Denne {canDo}-liste for kurset kan ikke læses."
 }

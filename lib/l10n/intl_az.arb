@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-19 11:19:05.882737",
+    "@@last_modified": "2026-12-21 12:12:38.902195",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Yazı dayandırıldı",
     "activityCallSendChatRequest": "Söhbət sorğusu göndər",
     "activityCallChatRequestSent": "Söhbət sorğusu göndərildi",
-    "activityCallAcceptChatRequest": "Söhbət sorğusunu qəbul et"
+    "activityCallAcceptChatRequest": "Söhbət sorğusunu qəbul et",
+    "courseCanDoListUnavailable": "Bu kursun {canDo} siyahısı hazırda mövcud deyil. Bir azdan yenidən cəhd edin.",
+    "courseCanDoListUnreadable": "Bu kursun {canDo} siyahısı oxuna bilmir."
 }

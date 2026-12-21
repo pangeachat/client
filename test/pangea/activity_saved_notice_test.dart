@@ -257,6 +257,9 @@ void main() {
       PangeaEventTypes.coursePlan,
       CoursePlanEvent(uuid: 'quest-1').toJson(),
     );
+    giveCourseItsList(course, {
+      'lo-1': [activityId],
+    });
   }
 
   /// The end card as the chat's timeline shows it, with [location]'s panels

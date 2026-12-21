@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-19 11:19:09.164742",
+    "@@last_modified": "2026-12-21 12:12:44.559123",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Registratio intermissa",
     "activityCallSendChatRequest": "Mitte chat rogationem",
     "activityCallChatRequestSent": "Rogatio colloquii missa",
-    "activityCallAcceptChatRequest": "Accipe nuntium"
+    "activityCallAcceptChatRequest": "Accipe nuntium",
+    "courseCanDoListUnavailable": "Index {canDo} huius cursus nunc praesto non est. Paulo post iterum conare.",
+    "courseCanDoListUnreadable": "Index {canDo} huius cursus legi non potest."
 }

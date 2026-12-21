@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-19 11:19:07.773137",
+    "@@last_modified": "2026-12-21 12:12:42.500484",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Anrejistreman an poz",
     "activityCallSendChatRequest": "Voye demann chat",
     "activityCallChatRequestSent": "Demann chat voye",
-    "activityCallAcceptChatRequest": "Aksepte demann chat"
+    "activityCallAcceptChatRequest": "Aksepte demann chat",
+    "courseCanDoListUnavailable": "Lis {canDo} kou sa a pa disponib kounye a. Eseye ankò nan yon ti moman.",
+    "courseCanDoListUnreadable": "Lis {canDo} kou sa a pa ka li."
 }

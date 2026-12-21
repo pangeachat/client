@@ -185,15 +185,6 @@ void main() {
       expect(sent.single.method, 'POST');
     });
 
-    test('so do its pins, when it has no list', () async {
-      const pins = CourseListRules(
-        pins: {
-          'lo1': ['x1'],
-        },
-      );
-      expect(await shown(pins, []), ['x1']);
-    });
-
     test('two courses on one quest never share an answer', () async {
       final sent = <http.Request>[];
       expect(await shown(listOf(['x1']), sent), ['x1']);

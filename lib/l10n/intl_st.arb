@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-19 11:19:11.335928",
+    "@@last_modified": "2026-12-21 12:12:50.353428",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Ho emisitsoe ho rekota",
     "activityCallSendChatRequest": "Romela kopo ya moqoqo",
     "activityCallChatRequestSent": "Kopo ya moqoqo e rometswe",
-    "activityCallAcceptChatRequest": "Amohela kopo ea moqoqo"
+    "activityCallAcceptChatRequest": "Amohela kopo ea moqoqo",
+    "courseCanDoListUnavailable": "Lenane la {canDo} la thupelo ena ha le fumanehe hajoale. Leka hape ka mor'a nakoana.",
+    "courseCanDoListUnreadable": "Lenane la {canDo} la thupelo ena le ke ke la baloa."
 }

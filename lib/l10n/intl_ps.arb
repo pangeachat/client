@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-19 11:19:10.326200",
+    "@@last_modified": "2026-12-21 12:12:59.508976",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "ثبتول ودرول شول",
     "activityCallSendChatRequest": "د خبرو اترو غوښتنه واستوئ",
     "activityCallChatRequestSent": "د خبرو اترو غوښتنه واستول شوه",
-    "activityCallAcceptChatRequest": "د خبرو اترو غوښتنه ومنئ"
+    "activityCallAcceptChatRequest": "د خبرو اترو غوښتنه ومنئ",
+    "courseCanDoListUnavailable": "د دې کورس {canDo} لیست اوس مهال شتون نلري. یو څه وروسته بیا هڅه وکړئ.",
+    "courseCanDoListUnreadable": "د دې کورس {canDo} لیست لوستل کیدی نشي."
 }

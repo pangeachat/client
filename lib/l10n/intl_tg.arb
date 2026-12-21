@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-19 11:19:11.597287",
+    "@@last_modified": "2026-12-21 12:12:51.814340",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Сабт муваққатан боздошта шуд",
     "activityCallSendChatRequest": "Дархости чатро фиристед",
     "activityCallChatRequestSent": "Дархости чат фиристода шуд",
-    "activityCallAcceptChatRequest": "Қабули дархости чат"
+    "activityCallAcceptChatRequest": "Қабули дархости чат",
+    "courseCanDoListUnavailable": "Рӯйхати {canDo}-и ин курс ҳоло дастрас нест. Лутфан, каме пас аз нав кӯшиш кунед.",
+    "courseCanDoListUnreadable": "Рӯйхати {canDo}-и ин курс хонда намешавад."
 }

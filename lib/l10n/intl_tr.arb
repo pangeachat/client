@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-19 11:19:11.766697",
+    "@@last_modified": "2026-12-21 12:12:51.878134",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10334,5 +10334,7 @@
     "recordingPaused": "Kayıt duraklatıldı",
     "activityCallSendChatRequest": "Sohbet isteği gönder",
     "activityCallChatRequestSent": "Sohbet isteği gönderildi",
-    "activityCallAcceptChatRequest": "Sohbet isteğini kabul et"
+    "activityCallAcceptChatRequest": "Sohbet isteğini kabul et",
+    "courseCanDoListUnavailable": "Bu kursun {canDo} listesi şu anda mevcut değil. Lütfen birazdan tekrar deneyin.",
+    "courseCanDoListUnreadable": "Bu kursun {canDo} listesi okunamıyor."
 }

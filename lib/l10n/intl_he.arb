@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:07.628198",
+    "@@last_modified": "2026-12-21 12:12:41.682338",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10944,5 +10944,7 @@
     "recordingPaused": "ההקלטה הושהתה",
     "activityCallSendChatRequest": "שלח בקשת צ'אט",
     "activityCallChatRequestSent": "בקשת צ'אט נשלחה",
-    "activityCallAcceptChatRequest": "אשר בקשת צ'אט"
+    "activityCallAcceptChatRequest": "אשר בקשת צ'אט",
+    "courseCanDoListUnavailable": "רשימת ה-{canDo} של הקורס הזה אינה זמינה כרגע. נסה שוב בעוד רגע.",
+    "courseCanDoListUnreadable": "לא ניתן לקרוא את רשימת ה-{canDo} של הקורס הזה."
 }

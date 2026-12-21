@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-19 11:19:05.846725",
+    "@@last_modified": "2026-12-21 12:12:38.840646",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Записът е на пауза",
     "activityCallSendChatRequest": "Изпращане на заявка за чат",
     "activityCallChatRequestSent": "Заявката за чат е изпратена",
-    "activityCallAcceptChatRequest": "Приемане на заявка за чат"
+    "activityCallAcceptChatRequest": "Приемане на заявка за чат",
+    "courseCanDoListUnavailable": "Списъкът {canDo} на този курс не е наличен в момента. Опитайте отново след малко.",
+    "courseCanDoListUnreadable": "Списъкът {canDo} на този курс не може да бъде прочетен."
 }

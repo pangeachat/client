@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:08.425783",
+    "@@last_modified": "2026-12-21 12:12:42.919463",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10109,5 +10109,7 @@
     "recordingPaused": "Registrazione in pausa",
     "activityCallSendChatRequest": "Invia richiesta di chat",
     "activityCallChatRequestSent": "Richiesta di chat inviata",
-    "activityCallAcceptChatRequest": "Accetta richiesta di chat"
+    "activityCallAcceptChatRequest": "Accetta richiesta di chat",
+    "courseCanDoListUnavailable": "L'elenco {canDo} di questo corso non è disponibile al momento. Riprova tra un istante.",
+    "courseCanDoListUnreadable": "L'elenco {canDo} di questo corso non può essere letto."
 }

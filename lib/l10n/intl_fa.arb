@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:07.045047",
+    "@@last_modified": "2026-12-21 12:12:40.528955",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10124,5 +10124,7 @@
     "recordingPaused": "ضبط متوقف شد",
     "activityCallSendChatRequest": "ارسال درخواست چت",
     "activityCallChatRequestSent": "درخواست چت ارسال شد",
-    "activityCallAcceptChatRequest": "پذیرفتن درخواست چت"
+    "activityCallAcceptChatRequest": "پذیرفتن درخواست چت",
+    "courseCanDoListUnavailable": "لیست {canDo} این دوره در حال حاضر در دسترس نیست. لطفاً لحظاتی دیگر دوباره امتحان کنید.",
+    "courseCanDoListUnreadable": "لیست {canDo} این دوره قابل خواندن نیست."
 }

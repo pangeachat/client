@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-19 11:19:08.903528",
+    "@@last_modified": "2026-12-21 12:12:44.057949",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Жазуу тындырылды",
     "activityCallSendChatRequest": "Чат суроосун жөнөтүү",
     "activityCallChatRequestSent": "Чат суроосу жөнөтүлдү",
-    "activityCallAcceptChatRequest": "Чат суроосун кабыл алуу"
+    "activityCallAcceptChatRequest": "Чат суроосун кабыл алуу",
+    "courseCanDoListUnavailable": "Бул курстун {canDo} тизмеси азыр жеткиликтүү эмес. Бир аздан кийин кайра аракет кылып көрүңүз.",
+    "courseCanDoListUnreadable": "Бул курстун {canDo} тизмесин окууга мүмкүн эмес."
 }

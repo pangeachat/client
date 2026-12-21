@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-19 11:19:06.435851",
+    "@@last_modified": "2026-12-21 12:12:39.766915",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10524,5 +10524,7 @@
     "recordingPaused": "Nahrávání pozastaveno",
     "activityCallSendChatRequest": "Odeslat žádost o chat",
     "activityCallChatRequestSent": "Žádost o chat odeslána",
-    "activityCallAcceptChatRequest": "Přijmout žádost o chat"
+    "activityCallAcceptChatRequest": "Přijmout žádost o chat",
+    "courseCanDoListUnavailable": "Seznam {canDo} tohoto kurzu není momentálně k dispozici. Zkuste to za chvíli znovu.",
+    "courseCanDoListUnreadable": "Seznam {canDo} tohoto kurzu nelze přečíst."
 }

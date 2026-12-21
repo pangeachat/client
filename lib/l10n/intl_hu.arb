@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-19 11:19:07.953937",
+    "@@last_modified": "2026-12-21 12:12:42.253364",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10139,5 +10139,7 @@
     "recordingPaused": "Felvétel szünetel",
     "activityCallSendChatRequest": "Csevegési kérelem küldése",
     "activityCallChatRequestSent": "Csevegési kérelem elküldve",
-    "activityCallAcceptChatRequest": "Csevegési kérelem elfogadása"
+    "activityCallAcceptChatRequest": "Csevegési kérelem elfogadása",
+    "courseCanDoListUnavailable": "A kurzus {canDo} listája jelenleg nem érhető el. Próbálja meg később.",
+    "courseCanDoListUnreadable": "A kurzus {canDo} listája nem olvasható."
 }

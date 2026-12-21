@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:11.925341",
+    "@@last_modified": "2026-12-21 12:12:52.615240",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7387,5 +7387,7 @@
     "recordingPaused": "Đã tạm dừng ghi âm",
     "activityCallSendChatRequest": "Gửi yêu cầu trò chuyện",
     "activityCallChatRequestSent": "Đã gửi yêu cầu trò chuyện",
-    "activityCallAcceptChatRequest": "Chấp nhận yêu cầu trò chuyện"
+    "activityCallAcceptChatRequest": "Chấp nhận yêu cầu trò chuyện",
+    "courseCanDoListUnavailable": "Danh sách {canDo} của khóa học này hiện không khả dụng. Vui lòng thử lại sau.",
+    "courseCanDoListUnreadable": "Không thể đọc danh sách {canDo} của khóa học này."
 }

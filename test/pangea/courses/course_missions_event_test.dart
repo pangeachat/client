@@ -13,6 +13,7 @@ import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
 import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
+import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
@@ -24,6 +25,7 @@ import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
+import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import '../activity_session_fixtures.dart';
@@ -34,6 +36,9 @@ import 'course_missions_fixtures.dart';
 /// counted only when a course admin sent it, snapshotted from the shown list
 /// at creation, and applied to the course-scoped map's markers.
 void main() {
+  // ErrorHandler reads the app's lifecycle state for a timeout it reports.
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   group('CourseMissionsEvent.tryParse', () {
     Map<String, dynamic> valid() => copyContent(
       {
@@ -1042,6 +1047,107 @@ void main() {
       expect(scopes, isEmpty);
       expect(copyWrites(), isEmpty);
     });
+
+    // A course page its admin opens finds no list and saves one, as at
+    // creation; that ends it for every member (client#9828). Real time, with
+    // a short wait: the client's requests do not run inside fakeAsync.
+    group('course page with no list', () {
+      const wait = Duration(milliseconds: 20);
+      setUp(() => QuestObjectivesLoader.courseListArrivalWait = wait);
+      tearDown(
+        () => QuestObjectivesLoader.courseListArrivalWait =
+            QuestObjectivesLoader.planArrivalWait,
+      );
+
+      /// The loader's state once [loader] leaves loading, or still loading
+      /// after a second.
+      Future<AsyncState<QuestOutline>> settled(
+        QuestObjectivesLoader loader,
+      ) async {
+        for (var i = 0; i < 50; i++) {
+          await Future<void>.delayed(wait);
+          if (loader.questLoader.value is! AsyncLoading) break;
+        }
+        return loader.questLoader.value;
+      }
+
+      test(
+        "its admin's page saves the list from the quest, waits a bounded "
+        "time for it, and shows it once it arrives, never the quest's",
+        () async {
+          final room = newSpace();
+          final loader = QuestObjectivesLoader(client: client);
+          addTearDown(loader.dispose);
+          unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+          await Future<void>.delayed(Duration.zero);
+          expect(copyWrites(), isEmpty, reason: 'it may still be on its way');
+
+          // This fake server never sends the saved list back in sync, so the
+          // wait for it ends; the list's arrival still shows it.
+          expect(
+            await settled(loader),
+            isA<AsyncError>().having(
+              (e) => e.error,
+              'error',
+              isA<CourseListUnreadableException>(),
+            ),
+          );
+          expect(copyWrites(), hasLength(1));
+
+          putCopy(room, {
+            'lo-1': ['a1'],
+          }, sender: self);
+          final shown = await settled(loader);
+          expect(shown, isA<AsyncLoaded<QuestOutline>>());
+          expect(
+            (shown as AsyncLoaded<QuestOutline>).value.groups.single.activities
+                .map((a) => a.activityId),
+            ['a1'],
+          );
+        },
+      );
+
+      test('a save that fails shows the list as unavailable; its retry saves '
+          'again', () async {
+        server.refusedStateWrites.add(PangeaEventTypes.courseMissions);
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(
+          await settled(loader),
+          isA<AsyncError>().having(
+            (e) => e.error,
+            'error',
+            isA<CourseListUnreadableException>().having(
+              (e) => e.problem,
+              'problem',
+              CourseListProblem.missing,
+            ),
+          ),
+        );
+
+        server.refusedStateWrites.clear();
+        loader.retryLoad();
+        await settled(loader);
+        expect(server.log, [
+          'put ${PangeaEventTypes.courseMissions}',
+          'put ${PangeaEventTypes.courseMissions}',
+        ]);
+      });
+
+      test("a member's page saves nothing and never reads the quest", () async {
+        newSpace(ownLevel: 0);
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(await settled(loader), isA<AsyncError>());
+        expect(server.log, isEmpty);
+        expect(scopes, isEmpty);
+      });
+    });
   });
 
   group('restrictCardsForCourse (course-scoped map markers)', () {
@@ -1169,14 +1275,17 @@ void main() {
       expect(card.familyIds, ['a1', 'a1-copy']);
     });
 
-    test('no copy is exactly today: the fail-open pin rule', () {
-      const pins = CourseListRules(
-        pins: {
-          'lo-a': ['a1'],
-          'lo-b': ['gone'],
-        },
-      );
-      expect(ids(restrictCardsForCourse(cards, pins)), ['a1', 'b1', 'c1']);
+    test('a course with no list it can read shows no cards (#9828)', () {
+      for (final problem in CourseListProblem.values) {
+        expect(
+          restrictCardsForCourse(cards, CourseListRules.unreadable(problem)),
+          isEmpty,
+          reason: '$problem',
+        );
+      }
+    });
+
+    test('no course: every card the plan does not narrow', () {
       expect(ids(restrictCardsForCourse(cards, CourseListRules.none)), [
         'a1',
         'a2',

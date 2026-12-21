@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-19 11:19:10.452748",
+    "@@last_modified": "2026-12-21 12:12:50.991945",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10121,5 +10121,7 @@
     "recordingPaused": "Nagrywanie wstrzymane",
     "activityCallSendChatRequest": "Wyślij prośbę o czat",
     "activityCallChatRequestSent": "Wysłano prośbę o czat",
-    "activityCallAcceptChatRequest": "Akceptuj prośbę o czat"
+    "activityCallAcceptChatRequest": "Akceptuj prośbę o czat",
+    "courseCanDoListUnavailable": "Lista {canDo} tego kursu jest obecnie niedostępna. Spróbuj ponownie za chwilę.",
+    "courseCanDoListUnreadable": "Nie można odczytać listy {canDo} tego kursu."
 }

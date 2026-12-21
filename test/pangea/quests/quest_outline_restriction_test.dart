@@ -541,20 +541,6 @@ void main() {
       },
     );
 
-    test('ignores the pins when a copy exists', () {
-      final shown = threeMissions().forRules(
-        CourseListRules(
-          missions: withCopy({
-            'lo-1': ['a1', 'a2'],
-          }).missions,
-          pins: {
-            'lo-1': ['a1'],
-          },
-        ),
-      );
-      expect(idsOf(shown, 'lo-1'), {'a1', 'a2'});
-    });
-
     test('carries the note, due date and course time zone', () {
       final shown = threeMissions().forRules(
         withCopy(
@@ -590,20 +576,21 @@ void main() {
       expect(idsOf(source, 'lo-2'), {'b1', 'b2'});
     });
 
-    test('no copy is identical to today: restrictedTo(pins)', () {
+    test('no course is the plan\'s selection: restrictedTo(null)', () {
       final source = threeMissions();
-      const pins = {
-        'lo-1': ['a1'],
-        'lo-3': ['stale'],
-      };
-      final today = source.restrictedTo(pins).toCourseLoOutline();
-      final shown = source
-          .forRules(const CourseListRules(pins: pins))
-          .toCourseLoOutline();
-      expect(shown.orderedLoIds, today.orderedLoIds);
-      expect(shown.activityIdsByLo, today.activityIdsByLo);
-      expect(shown.lemmasByLo, today.lemmasByLo);
       expect(identical(source.forRules(CourseListRules.none), source), isTrue);
+    });
+
+    test('a course with no list it can read shows no Can-Dos, never the '
+        'quest\'s (#9828)', () {
+      final source = threeMissions();
+      for (final problem in CourseListProblem.values) {
+        final shown = source.forRules(CourseListRules.unreadable(problem));
+        expect(shown.groups, isEmpty, reason: '$problem');
+        expect(shown.quest.learningObjectiveIds, isEmpty, reason: '$problem');
+        expect(shown.toCourseLoOutline().orderedLoIds, isEmpty);
+      }
+      expect(source.groups, hasLength(3), reason: 'the source is untouched');
     });
 
     test('the next Mission follows the copy order', () {

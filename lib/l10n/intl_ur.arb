@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-19 11:19:11.949510",
+    "@@last_modified": "2026-12-21 12:12:51.823298",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "ریکارڈنگ موقوف ہو گئی",
     "activityCallSendChatRequest": "چیٹ کی درخواست بھیجیں",
     "activityCallChatRequestSent": "چیٹ کی درخواست بھیج دی گئی",
-    "activityCallAcceptChatRequest": "چیٹ کی درخواست قبول کریں"
+    "activityCallAcceptChatRequest": "چیٹ کی درخواست قبول کریں",
+    "courseCanDoListUnavailable": "اس کورس کی {canDo} فہرست ابھی دستیاب نہیں ہے۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔",
+    "courseCanDoListUnreadable": "اس کورس کی {canDo} فہرست پڑھی نہیں جا سکتی۔"
 }

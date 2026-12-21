@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-19 11:19:11.884443",
+    "@@last_modified": "2026-12-21 12:12:51.944692",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10036,5 +10036,7 @@
     "recordingPaused": "Запис призупинено",
     "activityCallSendChatRequest": "Надіслати запит на чат",
     "activityCallChatRequestSent": "Запит на чат надіслано",
-    "activityCallAcceptChatRequest": "Прийняти запит на чат"
+    "activityCallAcceptChatRequest": "Прийняти запит на чат",
+    "courseCanDoListUnavailable": "Список {canDo} цього курсу зараз недоступний. Спробуйте ще раз за мить.",
+    "courseCanDoListUnreadable": "Список {canDo} цього курсу неможливо прочитати."
 }

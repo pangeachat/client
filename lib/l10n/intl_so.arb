@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-19 11:19:11.109719",
+    "@@last_modified": "2026-12-21 12:12:50.082071",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Duubista waa la hakiyay",
     "activityCallSendChatRequest": "Codsi sheekeysi u dir",
     "activityCallChatRequestSent": "Codsi sheekeysi waa la diray",
-    "activityCallAcceptChatRequest": "Aqbal codsiga sheekaysiga"
+    "activityCallAcceptChatRequest": "Aqbal codsiga sheekaysiga",
+    "courseCanDoListUnavailable": "Liiska {canDo} ee koorsadan hadda lama heli karo. Mar kale isku day daqiiqad gudaheed.",
+    "courseCanDoListUnreadable": "Liiska {canDo} ee koorsadan lama akhrin karo."
 }

@@ -1,5 +1,6 @@
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/quests/can_do_progress.dart';
@@ -70,6 +71,14 @@ Future<bool> reportCourseOutlineFailure(
   // CLIENT-CY3 volume — every new session's first rebuild re-reported every
   // dead quest (#8691).
   if (error is MissingQuestException) return Future.value(false);
+  if (error is CourseListUnreadableException) {
+    return ErrorHandler.logErrorOnce(
+      key: error.reportKey,
+      e: error,
+      s: stack,
+      data: const {},
+    );
+  }
   return ErrorHandler.logErrorOnce(
     key: '$keyPrefix:$roomId',
     e: error,
@@ -265,6 +274,14 @@ class JoinedObjectiveCache {
     required CourseListRules rules,
     String? courseRoomId,
   }) async {
+    // A course with no list it can read has no Can-Dos to place (client#9828).
+    if (rules.problem case final problem?) {
+      throw CourseListUnreadableException(
+        problem: problem,
+        roomId: courseRoomId,
+        questId: uuid,
+      );
+    }
     final outlineResult = await QuestRepo.outline(
       uuid,
       courseRoomId: courseRoomId,

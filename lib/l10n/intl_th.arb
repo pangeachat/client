@@ -3052,7 +3052,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-19 11:19:11.840228",
+    "@@last_modified": "2026-12-21 12:12:59.436084",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10662,5 +10662,7 @@
     "recordingPaused": "บันทึกเสียงหยุดชั่วคราว",
     "activityCallSendChatRequest": "ส่งคำขอแชท",
     "activityCallChatRequestSent": "ส่งคำขอแชทแล้ว",
-    "activityCallAcceptChatRequest": "ยอมรับคำขอแชท"
+    "activityCallAcceptChatRequest": "ยอมรับคำขอแชท",
+    "courseCanDoListUnavailable": "รายการ {canDo} ของหลักสูตรนี้ไม่พร้อมใช้งานในขณะนี้ โปรดลองอีกครั้งในภายหลัง",
+    "courseCanDoListUnreadable": "ไม่สามารถอ่านรายการ {canDo} ของหลักสูตรนี้ได้"
 }

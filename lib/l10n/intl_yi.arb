@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-19 11:19:12.409500",
+    "@@last_modified": "2026-12-21 12:12:54.551778",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "אויפֿנאַם פּאָזירט",
     "activityCallSendChatRequest": "שיקן שמועס בעטן",
     "activityCallChatRequestSent": "שמועס בעטן געשיקט",
-    "activityCallAcceptChatRequest": "אָננעמען שמועס־פֿאַרבעטונג"
+    "activityCallAcceptChatRequest": "אָננעמען שמועס־פֿאַרבעטונג",
+    "courseCanDoListUnavailable": "די {canDo} ליסטע פֿון דעם קורס איז איצט נישט פֿאַראַן. פּרוּווט ווידער אין אַ מאָמענט.",
+    "courseCanDoListUnreadable": "די {canDo} ליסטע פֿון דעם קורס קען מען נישט לייענען."
 }

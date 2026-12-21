@@ -512,8 +512,8 @@ class QuestRepo {
   /// include the quest owner's private activities when [courseRoomId] names a
   /// course the caller has joined.
   ///
-  /// [activityIds] is every activity the list and pins of a course the learner
-  /// has not joined name, so its preview is never cut to the quest's choices.
+  /// [activityIds] is every activity the list of a course the learner has not
+  /// joined names, so its preview is never cut to the quest's choices.
   ///
   /// Returns a [RateLimitedException] WITHOUT asking while
   /// [activityReadPause] is running. The 429 that started the pause was

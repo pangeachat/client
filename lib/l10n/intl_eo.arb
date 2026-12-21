@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:06.554440",
+    "@@last_modified": "2026-12-21 12:12:40.851280",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10975,5 +10975,7 @@
     "recordingPaused": "Registrado paŭzita",
     "activityCallSendChatRequest": "Sendi babilpeton",
     "activityCallChatRequestSent": "Babilpeto sendita",
-    "activityCallAcceptChatRequest": "Akcepti babilejan peton"
+    "activityCallAcceptChatRequest": "Akcepti babilejan peton",
+    "courseCanDoListUnavailable": "La {canDo} listo de ĉi tiu kurso ne disponeblas nun. Provu denove post momento.",
+    "courseCanDoListUnreadable": "La {canDo} listo de ĉi tiu kurso ne legeblas."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-19 11:19:11.213909",
+    "@@last_modified": "2026-12-21 12:12:49.953422",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Kurekodha kwakamira",
     "activityCallSendChatRequest": "Tumira chikumbiro chekutaura",
     "activityCallChatRequestSent": "Chikumbiro chekutaura chatumirwa",
-    "activityCallAcceptChatRequest": "Gamuchira chikumbiro chekutaura"
+    "activityCallAcceptChatRequest": "Gamuchira chikumbiro chekutaura",
+    "courseCanDoListUnavailable": "Rondedzero ye {canDo} yekosi iyi haisi kuwanikwa parizvino. Edza zvakare mushure mechinguva.",
+    "courseCanDoListUnreadable": "Rondedzero ye {canDo} yekosi iyi haigone kuverengwa."
 }

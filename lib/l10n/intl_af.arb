@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-19 11:19:05.866641",
+    "@@last_modified": "2026-12-21 12:12:39.487397",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Opname onderbreek",
     "activityCallSendChatRequest": "Stuur kletsversoek",
     "activityCallChatRequestSent": "Kletsversoek gestuur",
-    "activityCallAcceptChatRequest": "Aanvaar kletsversoek"
+    "activityCallAcceptChatRequest": "Aanvaar kletsversoek",
+    "courseCanDoListUnavailable": "Hierdie kursus se {canDo}-lys is tans nie beskikbaar nie. Probeer asseblief oor 'n rukkie weer.",
+    "courseCanDoListUnreadable": "Hierdie kursus se {canDo}-lys kan nie gelees word nie."
 }

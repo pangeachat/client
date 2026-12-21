@@ -71,7 +71,7 @@ class CoursePreviewMapContext extends CourseMapContext {
 
   const CoursePreviewMapContext(super.coursePlanId, {this.roomId});
 
-  /// The previewed course's own list and pins (client#9848); none for a plan.
+  /// The previewed course's own list (client#9848); none for a plan.
   CourseListRules get listRules =>
       CoursePreviewPlans.rulesFor(roomId) ?? CourseListRules.none;
 
@@ -86,7 +86,7 @@ class CoursePreviewMapContext extends CourseMapContext {
 }
 
 /// The browse-preview's room → plan-uuid resolution (#7826), with the
-/// course's own list and pins from the same room preview (client#9848). The
+/// course's own list from the same room preview (client#9848). The
 /// own flow's plan id rides the URL, but the browse preview only knows its
 /// room id until the room summary lands — the page publishes the resolved
 /// uuid here (which also sets the live context), and the shell reads it on

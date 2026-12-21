@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:11.591534",
+    "@@last_modified": "2026-12-21 12:12:50.921815",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10128,5 +10128,7 @@
     "recordingPaused": "பதிவு இடைநிறுத்தப்பட்டது",
     "activityCallSendChatRequest": "அரட்டை கோரிக்கையை அனுப்பு",
     "activityCallChatRequestSent": "அரட்டை கோரிக்கை அனுப்பப்பட்டது",
-    "activityCallAcceptChatRequest": "அரட்டை கோரிக்கையை ஏற்கவும்"
+    "activityCallAcceptChatRequest": "அரட்டை கோரிக்கையை ஏற்கவும்",
+    "courseCanDoListUnavailable": "இந்த பாடத்திட்டத்தின் {canDo} பட்டியல் இப்போதைக்கு கிடைக்கவில்லை. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.",
+    "courseCanDoListUnreadable": "இந்த பாடத்திட்டத்தின் {canDo} பட்டியலைப் படிக்க முடியவில்லை."
 }

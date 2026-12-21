@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-19 11:19:08.589728",
+    "@@last_modified": "2026-12-21 12:12:47.590178",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Жазу тоқтатылды",
     "activityCallSendChatRequest": "Чат сұрауын жіберу",
     "activityCallChatRequestSent": "Чат сұрауы жіберілді",
-    "activityCallAcceptChatRequest": "Чат сұрауын қабылдау"
+    "activityCallAcceptChatRequest": "Чат сұрауын қабылдау",
+    "courseCanDoListUnavailable": "Бұл курстың {canDo} тізімі қазір қолжетімді емес. Бір сәттен кейін қайталап көріңіз.",
+    "courseCanDoListUnreadable": "Бұл курстың {canDo} тізімін оқу мүмкін емес."
 }

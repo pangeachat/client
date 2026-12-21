@@ -5,14 +5,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'courses/course_missions_fixtures.dart';
 
-/// A course preview reads the course's own Can-Do list and pins from the room
-/// preview, as synapse-pangea-chat returns them to someone who has not joined
-/// (client#9848): the list projected and emptied unless a course admin sent
-/// it, the teacher settings cut down to the pins.
+/// A course preview reads the course's own Can-Do list from the room preview,
+/// as synapse-pangea-chat returns it to someone who has not joined
+/// (client#9848): projected, and emptied unless a course admin sent it.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -30,13 +30,16 @@ void main() {
     'default': {'sender': kTeacher, 'state_key': '', 'content': content},
   };
 
-  RoomSummaryResponse parse(Map<String, dynamic> events) =>
-      RoomSummaryResponse.fromJson({
-        'membership_summary': <String, String>{},
-        ...events,
-      }, l1Code: 'en');
+  RoomSummaryResponse parse(
+    Map<String, dynamic> events, {
+    bool isCourse = true,
+  }) => RoomSummaryResponse.fromJson({
+    'membership_summary': <String, String>{},
+    if (isCourse) PangeaEventTypes.coursePlan: state({'uuid': 'quest-1'}),
+    ...events,
+  }, l1Code: 'en');
 
-  test('reads the list and the pins the preview returns', () {
+  test('reads the list the preview returns', () {
     final summary = parse({
       PangeaEventTypes.courseMissions: state(
         copyContent(
@@ -48,44 +51,35 @@ void main() {
           notes: {'lo-2': 'Lesson 6'},
         ),
       ),
-      PangeaEventTypes.teacherMode: state({
-        'pinned_activities_by_objective': {
-          'lo-1': ['a1'],
-        },
-      }),
     });
 
     final rules = summary.courseListRules;
+    expect(rules.problem, isNull);
     expect(rules.revision, 4);
     expect(rules.missions!.missions.map((m) => m.loId), ['lo-2', 'lo-1']);
     expect(rules.missions!.missions.first.note, 'Lesson 6');
-    expect(rules.pins, {
-      'lo-1': ['a1'],
-    });
   });
 
-  test('an emptied list (a non-admin sent it, or it was cleared) reads as no '
-      'list, so the pins still count', () {
-    final summary = parse({
-      PangeaEventTypes.courseMissions: state(const {}),
-      PangeaEventTypes.teacherMode: state({
-        'pinned_activities_by_objective': {
-          'lo-1': ['a1'],
-        },
-      }),
-    });
+  test('an emptied list (a non-admin sent it, or it was cleared) is a '
+      "damaged list, so the preview shows none of the quest's (#9828)", () {
+    final summary = parse({PangeaEventTypes.courseMissions: state(const {})});
 
     expect(summary.courseListRules.missions, isNull);
-    expect(summary.courseListRules.revision, 0);
-    expect(summary.courseListRules.pins, {
-      'lo-1': ['a1'],
-    });
+    expect(summary.courseListRules.problem, CourseListProblem.damaged);
   });
 
-  test('a server that returns neither shows the plan, as before', () {
+  test('no list at all is unknown, not missing: the deployed homeservers do '
+      'not return it yet, so the preview shows the plan, as before', () {
     final summary = parse(const {});
 
-    expect(summary.courseListRules.missions, isNull);
-    expect(summary.courseListRules.pins, isNull);
+    expect(summary.courseListRules, same(CourseListRules.none));
+  });
+
+  test('a room with no course plan has no course list', () {
+    final summary = parse({
+      PangeaEventTypes.courseMissions: state(const {}),
+    }, isCourse: false);
+
+    expect(summary.courseListRules, same(CourseListRules.none));
   });
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-19 11:19:09.856841",
+    "@@last_modified": "2026-12-21 12:12:46.748832",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Opptaket er satt på pause",
     "activityCallSendChatRequest": "Send chatforespørsel",
     "activityCallChatRequestSent": "Chatforespørsel sendt",
-    "activityCallAcceptChatRequest": "Godta chatforespørsel"
+    "activityCallAcceptChatRequest": "Godta chatforespørsel",
+    "courseCanDoListUnavailable": "Denne {canDo}-listen for kurset er ikke tilgjengelig akkurat nå. Prøv igjen om en liten stund.",
+    "courseCanDoListUnreadable": "Denne {canDo}-listen for kurset kan ikke leses."
 }

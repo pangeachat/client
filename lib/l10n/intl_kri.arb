@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-19 11:19:08.610420",
+    "@@last_modified": "2026-12-21 12:12:43.733675",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Dɛn dɔn stɔp fɔ rikɔd",
     "activityCallSendChatRequest": "Send chat request",
     "activityCallChatRequestSent": "Chat request don send",
-    "activityCallAcceptChatRequest": "Aksept chat rikwes"
+    "activityCallAcceptChatRequest": "Aksept chat rikwes",
+    "courseCanDoListUnavailable": "Dis kos in {canDo} lis nɔ de naw. Tray bak smɔl.",
+    "courseCanDoListUnreadable": "Dis kos in {canDo} lis nɔ kin rid."
 }

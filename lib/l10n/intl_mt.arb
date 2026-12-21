@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-19 11:19:09.865435",
+    "@@last_modified": "2026-12-21 12:12:46.115896",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Ir-reġistrazzjoni waqfet",
     "activityCallSendChatRequest": "Ibgħat talba għal chat",
     "activityCallChatRequestSent": "Talba għal chat mibgħuta",
-    "activityCallAcceptChatRequest": "Aċċetta t-talba taċ-chat"
+    "activityCallAcceptChatRequest": "Aċċetta t-talba taċ-chat",
+    "courseCanDoListUnavailable": "Il-lista ta' {canDo} ta' dan il-kors mhix disponibbli bħalissa. Erġa' pprova ftit ieħor.",
+    "courseCanDoListUnreadable": "Il-lista ta' {canDo} ta' dan il-kors ma tistax tinqara."
 }

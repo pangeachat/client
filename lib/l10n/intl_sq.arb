@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-19 11:19:11.190711",
+    "@@last_modified": "2026-12-21 12:12:49.951930",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Regjistrimi u ndërpre",
     "activityCallSendChatRequest": "Dërgo kërkesë për bisedë",
     "activityCallChatRequestSent": "Kërkesa për bisedë u dërgua",
-    "activityCallAcceptChatRequest": "Prano kërkesën për bisedë"
+    "activityCallAcceptChatRequest": "Prano kërkesën për bisedë",
+    "courseCanDoListUnavailable": "Lista {canDo} e këtij kursi nuk është e disponueshme tani. Provoni sërish pas pak.",
+    "courseCanDoListUnreadable": "Lista {canDo} e këtij kursi nuk mund të lexohet."
 }

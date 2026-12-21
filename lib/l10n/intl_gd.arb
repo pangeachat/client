@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-19 11:19:07.319120",
+    "@@last_modified": "2026-12-21 12:12:41.850858",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Clàradh air a stad",
     "activityCallSendChatRequest": "Cuir iarrtas cabadaich",
     "activityCallChatRequestSent": "Iarrtas cabadaich air a chur",
-    "activityCallAcceptChatRequest": "Gabh ri iarrtas cabadaich"
+    "activityCallAcceptChatRequest": "Gabh ri iarrtas cabadaich",
+    "courseCanDoListUnavailable": "Chan eil liosta {canDo} a’ chùrsa seo ri fhaighinn an-dràsta. Feuch ris a-rithist a dh’aithghearr.",
+    "courseCanDoListUnreadable": "Chan urrainnear liosta {canDo} a’ chùrsa seo a leughadh."
 }

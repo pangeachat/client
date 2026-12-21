@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-19 11:19:07.153684",
+    "@@last_modified": "2026-12-21 12:12:41.275794",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2666,5 +2666,7 @@
     "recordingPaused": "Opname pauzearre",
     "activityCallSendChatRequest": "Stjoer petearfersyk",
     "activityCallChatRequestSent": "Petearfersyk ferstjoerd",
-    "activityCallAcceptChatRequest": "Akseptearje petearfersyk"
+    "activityCallAcceptChatRequest": "Akseptearje petearfersyk",
+    "courseCanDoListUnavailable": "De {canDo}-list fan dizze kursus is op it stuit net beskikber. Besykje it oer in momint nochris.",
+    "courseCanDoListUnreadable": "De {canDo}-list fan dizze kursus kin net lêzen wurde."
 }

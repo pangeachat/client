@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:08.440041",
+    "@@last_modified": "2026-12-21 12:12:43.533732",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10229,5 +10229,7 @@
     "recordingPaused": "녹음 일시중지됨",
     "activityCallSendChatRequest": "채팅 요청 보내기",
     "activityCallChatRequestSent": "채팅 요청을 보냈습니다",
-    "activityCallAcceptChatRequest": "채팅 요청 수락"
+    "activityCallAcceptChatRequest": "채팅 요청 수락",
+    "courseCanDoListUnavailable": "이 코스의 {canDo} 목록을 지금은 사용할 수 없습니다. 잠시 후에 다시 시도해 주세요.",
+    "courseCanDoListUnreadable": "이 코스의 {canDo} 목록을 읽을 수 없습니다."
 }

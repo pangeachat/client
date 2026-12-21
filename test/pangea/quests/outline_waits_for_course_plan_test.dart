@@ -3,6 +3,8 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart' hide Result;
 
+import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
@@ -11,6 +13,7 @@ import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import '../courses/course_missions_fixtures.dart';
 import '../get_test_client.dart';
 
 /// #9875 — a course created by a claim reaches the app as joined before its
@@ -57,9 +60,19 @@ void main() {
     await client.dispose();
   });
 
-  /// A course space as the claim delivers it: joined, no plan state yet.
-  Room joinedCourse(String roomId, {Membership membership = Membership.join}) {
+  /// A course space as the claim delivers it: joined, no plan state yet, and
+  /// its own Can-Do list unless [withList] is false.
+  Room joinedCourse(
+    String roomId, {
+    Membership membership = Membership.join,
+    bool withList = true,
+  }) {
     final room = Room(id: roomId, client: client, membership: membership);
+    if (withList) {
+      giveCourseItsList(room, const {});
+    } else {
+      putPowerLevels(room);
+    }
     client.rooms.add(room);
     return room;
   }
@@ -225,6 +238,107 @@ void main() {
         ErrorHandler.reportedOnceKeysForTest,
         isNot(contains(reportKey(roomId))),
       );
+    });
+  });
+
+  // A course with no Can-Do list of its own shows none, never its quest's
+  // (client#9828). This account is a member here, so its app saves nothing.
+  group('a course with no list of its own', () {
+    String listReportKey(String roomId) => 'course-list-unreadable:$roomId';
+
+    test('loads while the list may be on its way, then says the list is not '
+        'available, reported, and never reads the quest', () {
+      const roomId = '!nolist:fakeServer.notExisting';
+      fakeAsync((async) {
+        final room = joinedCourse(roomId, withList: false);
+        setPlan(room, 'quest-1');
+        final loader = QuestObjectivesLoader(client: client);
+
+        loader.loadOutline('quest-1', courseRoomId: roomId);
+        async.elapse(
+          QuestObjectivesLoader.courseListArrivalWait -
+              const Duration(seconds: 1),
+        );
+        expect(loader.questLoader.value, isA<AsyncLoading>());
+        expect(
+          ErrorHandler.reportedOnceKeysForTest,
+          isNot(contains(listReportKey(roomId))),
+        );
+
+        async.elapse(const Duration(seconds: 1));
+        expect(
+          loader.questLoader.value,
+          isA<AsyncError>().having(
+            (e) => e.error,
+            'error',
+            isA<CourseListUnreadableException>().having(
+              (e) => e.problem,
+              'problem',
+              CourseListProblem.missing,
+            ),
+          ),
+        );
+        expect(
+          ErrorHandler.reportedOnceKeysForTest,
+          contains(listReportKey(roomId)),
+        );
+        expect(readQuestIds, isEmpty);
+        loader.dispose();
+      });
+    });
+
+    test('a list that arrives during the wait loads the course', () {
+      const roomId = '!listarrives:fakeServer.notExisting';
+      fakeAsync((async) {
+        final room = joinedCourse(roomId, withList: false);
+        setPlan(room, 'quest-1');
+        final loader = QuestObjectivesLoader(client: client);
+
+        loader.loadOutline('quest-1', courseRoomId: roomId);
+        async.elapse(const Duration(seconds: 1));
+        putCopy(room, const {});
+        async.flushMicrotasks();
+        expect(loader.questLoader.value, isA<AsyncLoaded>());
+
+        async.elapse(QuestObjectivesLoader.courseListArrivalWait);
+        expect(loader.questLoader.value, isA<AsyncLoaded>());
+        expect(
+          ErrorHandler.reportedOnceKeysForTest,
+          isNot(contains(listReportKey(roomId))),
+        );
+        loader.dispose();
+      });
+    });
+
+    test('a damaged list is shown at once, reported', () {
+      const roomId = '!damaged:fakeServer.notExisting';
+      fakeAsync((async) {
+        final room = joinedCourse(roomId, withList: false);
+        setPlan(room, 'quest-1');
+        putCopy(room, const {}, sender: kStudent);
+        final loader = QuestObjectivesLoader(client: client);
+
+        loader.loadOutline('quest-1', courseRoomId: roomId);
+        async.flushMicrotasks();
+        expect(
+          loader.questLoader.value,
+          isA<AsyncError>().having(
+            (e) => e.error,
+            'error',
+            isA<CourseListUnreadableException>().having(
+              (e) => e.problem,
+              'problem',
+              CourseListProblem.damaged,
+            ),
+          ),
+        );
+        expect(
+          ErrorHandler.reportedOnceKeysForTest,
+          contains(listReportKey(roomId)),
+        );
+        expect(readQuestIds, isEmpty);
+        loader.dispose();
+      });
     });
   });
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:12.538090",
+    "@@last_modified": "2026-12-21 12:12:54.898304",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10142,5 +10142,7 @@
     "recordingPaused": "錄音已暫停",
     "activityCallSendChatRequest": "傳送聊天請求",
     "activityCallChatRequestSent": "已傳送聊天請求",
-    "activityCallAcceptChatRequest": "接受聊天請求"
+    "activityCallAcceptChatRequest": "接受聊天請求",
+    "courseCanDoListUnavailable": "此課程的{canDo}清單目前無法使用。請稍後再試。",
+    "courseCanDoListUnreadable": "此課程的{canDo}清單無法讀取。"
 }
