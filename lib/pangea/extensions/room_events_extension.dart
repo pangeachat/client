@@ -73,7 +73,10 @@ extension EventsRoomExtension on Room {
     final data = {'roomId': id, 'eventId': eventId};
     try {
       if (await sendReaction(eventId, key, txid: txid) != null) return;
-      ErrorHandler.logError(e: 'Reaction failed to send', data: data);
+      ErrorHandler.logError(
+        e: 'Reaction failed to send',
+        data: {...data, ...sendFailureData(txid)},
+      );
     } catch (e, s) {
       ErrorHandler.logError(e: e, s: s, data: data);
     }
