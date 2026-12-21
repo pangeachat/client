@@ -118,11 +118,18 @@ class PangeaMessageEvent {
             parentMessageEvent: _latestEdit,
             timeline: timeline,
           );
-        } catch (_) {
+        } catch (err, s) {
           // A malformed relation (e.g. a wrong-type event aggregated under the
           // representation relation) throws in RepresentationEvent's
           // constructor. Skip it so a single bad relation can never abort the
           // whole representation-list build and hide valid persisted tokens.
+          reportMalformedRepresentation(
+            err,
+            s,
+            reason: 'wrong_relation_type',
+            representationEventId: e.eventId,
+            parentEventId: _latestEdit.eventId,
+          );
           return null;
         }
       })
@@ -320,10 +327,53 @@ class PangeaMessageEvent {
     try {
       return rep.content.isCorrection &&
           hasUsableRepresentationTokens(rep.tokens);
-    } catch (_) {
+    } catch (e, s) {
+      reportMalformedRepresentation(
+        e,
+        s,
+        reason: 'unreadable_correction',
+        representationEventId: rep.event?.eventId,
+        parentEventId: rep.parentMessageEvent.eventId,
+      );
       return false;
     }
   }
+
+  /// Reports a related representation that could not be read. The display
+  /// path treats it as absent, so this report is the only record of it. It
+  /// runs on every build of every message, so each [reason] reports once per
+  /// session, with ids only: a representation holds the learner's words.
+  @visibleForTesting
+  static void reportMalformedRepresentation(
+    Object e,
+    StackTrace s, {
+    required String reason,
+    required String? representationEventId,
+    required String? parentEventId,
+  }) {
+    ErrorHandler.logErrorOnce(
+      key: '$malformedRepresentationKeyPrefix$reason',
+      e: malformedRepresentationError(reason),
+      s: s,
+      data: {
+        'reason': reason,
+        'errorType': e.runtimeType.toString(),
+        'representationEventId': representationEventId,
+        'parentEventId': parentEventId,
+      },
+    );
+  }
+
+  /// What [reportMalformedRepresentation] sends in place of the parse error.
+  /// The parse error itself is never sent: a [FormatException] quotes its
+  /// source, and the source is the learner's text.
+  @visibleForTesting
+  static Exception malformedRepresentationError(String reason) =>
+      Exception('Unreadable related representation: $reason');
+
+  /// The [ErrorHandler.logErrorOnce] key prefix for an unreadable
+  /// representation; the reason code follows it.
+  static const malformedRepresentationKeyPrefix = 'malformed-representation:';
 
   /// The sent representation with any correction applied. Language-identity
   /// and interactive-token consumers read this; provenance, choreo, and
@@ -458,8 +508,15 @@ class PangeaMessageEvent {
       try {
         final stt = rep.content.speechToText;
         if (stt != null) sttReps.add((rep, stt));
-      } catch (_) {
+      } catch (e, s) {
         // Malformed representation -> treat as absent; continue the scan.
+        reportMalformedRepresentation(
+          e,
+          s,
+          reason: 'unreadable_stt',
+          representationEventId: rep.event?.eventId,
+          parentEventId: rep.parentMessageEvent.eventId,
+        );
       }
     }
     if (sttReps.isEmpty) return null;
