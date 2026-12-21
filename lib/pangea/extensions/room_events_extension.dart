@@ -91,7 +91,8 @@ extension EventsRoomExtension on Room {
     if (!canSendEvent(type)) return null;
     final initialMembership = membership;
     try {
-      Sentry.addBreadcrumb(Breadcrumb(data: content));
+      // Scrubbed: event content holds transcripts and message text (#10191).
+      Sentry.addBreadcrumb(Breadcrumb(data: ReportData.scrub(content)));
       if (parentEventId.contains("Pangea Chat")) {
         debugger(when: kDebugMode);
         Sentry.addBreadcrumb(

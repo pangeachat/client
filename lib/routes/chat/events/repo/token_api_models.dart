@@ -5,6 +5,7 @@ import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/utils/base_request.dart';
 import 'package:fluffychat/pangea/common/utils/base_response.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_constants.dart';
 import 'package:fluffychat/routes/chat/events/models/language_detection_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
@@ -104,7 +105,7 @@ class TokensResponseModel extends BaseResponse {
     if (response.tokens.any((t) => t.pos == 'other')) {
       ErrorHandler.logError(
         e: Exception('Received token with pos "other"'),
-        data: {"response": json},
+        data: {"response": ReportData.scrub(json)},
         level: SentryLevel.warning,
       );
     }
