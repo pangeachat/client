@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-21 12:13:06.832224",
+    "@@last_modified": "2026-12-21 16:04:37.261888",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Voaray ny fangatahana hiresaka",
     "activityCallAcceptChatRequest": "Ekeho ny fangatahana hiresaka",
     "cancelDescriptionPlanNotStarted": "Tsy mbola nanomboka ny drafitra karamanao, ka tsy ho voaloa ianao. Mitohy hatramin'ny {date} ny andrana maimaim-poana anao.",
-    "callMicrophoneAskMessage": "Mila ny mikrôfôninao ny Pangea Chat mba hanaovana antso. Tsindrio raha te hamela izany ianao."
+    "callMicrophoneAskMessage": "Mila ny mikrôfôninao ny Pangea Chat mba hanaovana antso. Tsindrio raha te hamela izany ianao.",
+    "courseInviteWelcomeHint": "Miandry anao ny taranja. Mamorona kaonty amin'ny {email}.",
+    "courseInviteSignupHint": "Napetraka ho an'ny {email} ny taranjao.",
+    "invitedEmailFieldHint": "Ity no adiresy nandefasana ny fanasana taranjao."
 }

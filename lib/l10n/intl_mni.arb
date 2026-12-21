@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-21 12:13:07.552130",
+    "@@last_modified": "2026-12-21 16:13:48.859684",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "চ্যাট রিকুয়েস্ট থাখ্রে",
     "activityCallAcceptChatRequest": "চ্যাট রিকোয়েস্ট অসেপ্ট তৌরো",
     "cancelDescriptionPlanNotStarted": "నంగ్గి ప్లాన్ అదు హౌద్రి, మదునా నంగ్ పైసా కట్ తోక్లోయి. నంగ్గి ఫ్రీ ట్రయల్ అదు {date} ఫావోబా చత్తోని.",
-    "callMicrophoneAskMessage": "Pangea Chat-na call-sing-gi damak nanggi microphone nang-ngi. Allow touba ngamnanaba tap tou."
+    "callMicrophoneAskMessage": "Pangea Chat-na call-sing-gi damak nanggi microphone nang-ngi. Allow touba ngamnanaba tap tou.",
+    "courseInviteWelcomeHint": "నమస్కారం, {email} లో మీ కోర్సు సిద్ధంగా ఉంది.",
+    "courseInviteSignupHint": "మీ కోర్సు {email} కోసం ఏర్పాటు చేయబడింది.",
+    "invitedEmailFieldHint": "ఇది మీ కోర్సు ఆహ్వానం పంపబడిన చిరునామా."
 }

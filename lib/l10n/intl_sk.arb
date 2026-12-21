@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-21 12:13:09.123699",
+    "@@last_modified": "2026-12-21 16:04:39.795753",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10972,5 +10972,8 @@
     "activityCallChatRequestSent": "Žiadosť o chat odoslaná",
     "activityCallAcceptChatRequest": "Prijať žiadosť o chat",
     "cancelDescriptionPlanNotStarted": "Váš platený plán sa ešte nezačal, takže vám nebudú účtované žiadne poplatky. Vaša bezplatná skúšobná verzia pokračuje do {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat potrebuje váš mikrofón pre hovory. Klepnite pre povolenie."
+    "callMicrophoneAskMessage": "Pangea Chat potrebuje váš mikrofón pre hovory. Klepnite pre povolenie.",
+    "courseInviteWelcomeHint": "Váš kurz čaká. Vytvorte si účet pomocou {email}.",
+    "courseInviteSignupHint": "Váš kurz bol nastavený pre {email}.",
+    "invitedEmailFieldHint": "Toto je adresa, na ktorú bola odoslaná pozvánka na kurz."
 }

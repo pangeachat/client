@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:08.915862",
+    "@@last_modified": "2026-12-21 16:04:39.623573",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10759,5 +10759,8 @@
     "activityCallChatRequestSent": "Cerere de chat trimisă",
     "activityCallAcceptChatRequest": "Acceptă cererea de chat",
     "cancelDescriptionPlanNotStarted": "Planul tău plătit nu a început încă, așa că nu vei fi taxat. Perioada ta de încercare gratuită continuă până pe {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat are nevoie de microfonul tău pentru apeluri. Atinge pentru a permite."
+    "callMicrophoneAskMessage": "Pangea Chat are nevoie de microfonul tău pentru apeluri. Atinge pentru a permite.",
+    "courseInviteWelcomeHint": "Cursul tău te așteaptă. Creează-ți contul cu {email}.",
+    "courseInviteSignupHint": "Cursul tău a fost configurat pentru {email}.",
+    "invitedEmailFieldHint": "Aceasta este adresa la care a fost trimisă invitația ta la curs."
 }

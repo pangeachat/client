@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-21 12:13:03.331852",
+    "@@last_modified": "2026-12-21 16:04:33.326963",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10385,5 +10385,8 @@
     "activityCallChatRequestSent": "Demande de chat envoyée",
     "activityCallAcceptChatRequest": "Accepter la demande de chat",
     "cancelDescriptionPlanNotStarted": "Votre forfait payant n'a pas encore commencé, vous ne serez donc pas facturé. Votre essai gratuit se poursuit jusqu'au {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat a besoin de votre microphone pour les appels. Appuyez pour l'autoriser."
+    "callMicrophoneAskMessage": "Pangea Chat a besoin de votre microphone pour les appels. Appuyez pour l'autoriser.",
+    "courseInviteWelcomeHint": "Votre cours vous attend. Créez votre compte avec {email}.",
+    "courseInviteSignupHint": "Votre cours a été configuré pour {email}.",
+    "invitedEmailFieldHint": "C'est l'adresse à laquelle votre invitation de cours a été envoyée."
 }

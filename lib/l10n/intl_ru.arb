@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-21 12:13:11.668603",
+    "@@last_modified": "2026-12-21 16:04:39.383902",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11004,5 +11004,8 @@
     "activityCallChatRequestSent": "Запрос на чат отправлен",
     "activityCallAcceptChatRequest": "Принять запрос чата",
     "cancelDescriptionPlanNotStarted": "Ваш платный план еще не начался, поэтому с вас не будет взиматься плата. Ваша бесплатная пробная версия действует до {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat нужен ваш микрофон для звонков. Нажмите, чтобы разрешить."
+    "callMicrophoneAskMessage": "Pangea Chat нужен ваш микрофон для звонков. Нажмите, чтобы разрешить.",
+    "courseInviteWelcomeHint": "Ваш курс ждет вас. Создайте аккаунт, используя {email}.",
+    "courseInviteSignupHint": "Ваш курс был настроен для {email}.",
+    "invitedEmailFieldHint": "Это адрес, на который было отправлено приглашение на курс."
 }

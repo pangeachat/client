@@ -2043,7 +2043,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-21 12:13:03.447496",
+    "@@last_modified": "2026-12-21 16:04:33.315141",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10887,5 +10887,8 @@
     "activityCallChatRequestSent": "Naipadala na ang kahilingan sa chat",
     "activityCallAcceptChatRequest": "Tanggapin ang kahilingan sa chat",
     "cancelDescriptionPlanNotStarted": "Hindi pa nagsisimula ang iyong bayad na plano, kaya hindi ka sisingilin. Magpapatuloy ang iyong libreng trial hanggang {date}.",
-    "callMicrophoneAskMessage": "Kailangan ng Pangea Chat ang iyong mikropono para sa mga tawag. I-tap para payagan ito."
+    "callMicrophoneAskMessage": "Kailangan ng Pangea Chat ang iyong mikropono para sa mga tawag. I-tap para payagan ito.",
+    "courseInviteWelcomeHint": "Naghihintay ang iyong kurso. Gumawa ng account gamit ang {email}.",
+    "courseInviteSignupHint": "Na-set up ang iyong kurso para sa {email}.",
+    "invitedEmailFieldHint": "Ito ang address kung saan ipinadala ang iyong imbitasyon sa kurso."
 }

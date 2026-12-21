@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-21 12:13:07.223407",
+    "@@last_modified": "2026-12-21 16:04:37.829203",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Чат хүсэлт илгээгдсэн",
     "activityCallAcceptChatRequest": "Чатын хүсэлтийг зөвшөөрөх",
     "cancelDescriptionPlanNotStarted": "Таны төлбөртэй төлөвлөгөө хараахан эхлээгүй тул танд төлбөр ногдуулахгүй. Таны үнэгүй туршилт {date} хүртэл үргэлжилнэ.",
-    "callMicrophoneAskMessage": "Pangea Chat дуудлага хийхэд таны микрофон хэрэгтэй. Зөвшөөрөхийн тулд товшино уу."
+    "callMicrophoneAskMessage": "Pangea Chat дуудлага хийхэд таны микрофон хэрэгтэй. Зөвшөөрөхийн тулд товшино уу.",
+    "courseInviteWelcomeHint": "Таны сургалт хүлээж байна. {email} хаягаар бүртгэлээ үүсгэнэ үү.",
+    "courseInviteSignupHint": "Таны сургалтыг {email} хаягаар тохируулсан.",
+    "invitedEmailFieldHint": "Энэ бол таны сургалтын урилга илгээгдсэн хаяг юм."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:01.511098",
+    "@@last_modified": "2026-12-21 16:04:31.090747",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10655,5 +10655,8 @@
     "activityCallChatRequestSent": "চ্যাট অনুরোধ পাঠানো হয়েছে",
     "activityCallAcceptChatRequest": "চ্যাট অনুরোধ গ্রহণ করুন",
     "cancelDescriptionPlanNotStarted": "আপনার অর্থপ্রদত্ত প্ল্যান এখনও শুরু হয়নি, তাই আপনার থেকে কোনো চার্জ নেওয়া হবে না। আপনার বিনামূল্যে ট্রায়াল {date} পর্যন্ত চলবে।",
-    "callMicrophoneAskMessage": "কলের জন্য প্যাঙ্গিয়া চ্যাটের আপনার মাইক্রোফোন প্রয়োজন। অনুমতি দিতে ট্যাপ করুন।"
+    "callMicrophoneAskMessage": "কলের জন্য প্যাঙ্গিয়া চ্যাটের আপনার মাইক্রোফোন প্রয়োজন। অনুমতি দিতে ট্যাপ করুন।",
+    "courseInviteWelcomeHint": "আপনার কোর্স অপেক্ষা করছে। {email} দিয়ে আপনার অ্যাকাউন্ট তৈরি করুন।",
+    "courseInviteSignupHint": "আপনার কোর্স {email}-এর জন্য সেট আপ করা হয়েছে।",
+    "invitedEmailFieldHint": "এই ঠিকানায় আপনার কোর্সের আমন্ত্রণ পাঠানো হয়েছিল।"
 }

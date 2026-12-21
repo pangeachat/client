@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-21 12:13:01.910515",
+    "@@last_modified": "2026-12-21 16:04:31.516642",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "የውይይት ጥያቄ ተልኳል",
     "activityCallAcceptChatRequest": "የውይይት ጥያቄ ተቀበል",
     "cancelDescriptionPlanNotStarted": "የእርስዎ የሚከፈልበት ዕቅድ ገና አልተጀመረም፣ ስለዚህ ክፍያ አይጠየቁም። የእርስዎ ነጻ የሙከራ ጊዜ እስከ {date} ይቀጥላል።",
-    "callMicrophoneAskMessage": "ፓንጋያ ቻት ለጥሪዎች ማይክሮፎንዎን ይፈልጋል። ለመፍቀድ ይንኩ።"
+    "callMicrophoneAskMessage": "ፓንጋያ ቻት ለጥሪዎች ማይክሮፎንዎን ይፈልጋል። ለመፍቀድ ይንኩ።",
+    "courseInviteWelcomeHint": "ኮርስዎ እየጠበቀ ነው። መለያዎን በ{email} ይፍጠሩ።",
+    "courseInviteSignupHint": "ኮርስዎ ለ{email} ተዘጋጅቷል።",
+    "invitedEmailFieldHint": "ይህ የኮርስ ግብዣዎ የተላከበት አድራሻ ነው።"
 }

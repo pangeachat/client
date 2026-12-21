@@ -3052,7 +3052,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-21 12:13:10.577310",
+    "@@last_modified": "2026-12-21 16:04:41.938896",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10659,5 +10659,8 @@
     "activityCallChatRequestSent": "ส่งคำขอแชทแล้ว",
     "activityCallAcceptChatRequest": "ยอมรับคำขอแชท",
     "cancelDescriptionPlanNotStarted": "แผนบริการแบบชำระเงินของคุณยังไม่เริ่ม ดังนั้นคุณจะไม่ถูกเรียกเก็บเงิน ช่วงทดลองใช้ฟรีของคุณจะดำเนินต่อไปจนถึงวันที่ {date}",
-    "callMicrophoneAskMessage": "Pangea Chat ต้องการใช้ไมโครโฟนของคุณสำหรับการโทร แตะเพื่ออนุญาต"
+    "callMicrophoneAskMessage": "Pangea Chat ต้องการใช้ไมโครโฟนของคุณสำหรับการโทร แตะเพื่ออนุญาต",
+    "courseInviteWelcomeHint": "คอร์สของคุณพร้อมแล้ว สร้างบัญชีของคุณด้วย {email}",
+    "courseInviteSignupHint": "คอร์สของคุณถูกตั้งค่าสำหรับ {email} แล้ว",
+    "invitedEmailFieldHint": "นี่คือที่อยู่ที่คุณได้รับคำเชิญเข้าร่วมคอร์ส"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:02.349466",
+    "@@last_modified": "2026-12-21 16:04:32.064367",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10160,5 +10160,8 @@
     "activityCallChatRequestSent": "Sol·licitud de xat enviada",
     "activityCallAcceptChatRequest": "Acceptar sol·licitud de xat",
     "cancelDescriptionPlanNotStarted": "El teu pla de pagament encara no ha començat, així que no se't cobrarà. La teva prova gratuïta continua fins al {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat necessita el teu micròfon per a les trucades. Toca per permetre-ho."
+    "callMicrophoneAskMessage": "Pangea Chat necessita el teu micròfon per a les trucades. Toca per permetre-ho.",
+    "courseInviteWelcomeHint": "El teu curs t'està esperant. Crea el teu compte amb {email}.",
+    "courseInviteSignupHint": "El teu curs s'ha configurat per a {email}.",
+    "invitedEmailFieldHint": "Aquesta és l'adreça a la qual s'ha enviat la invitació al curs."
 }

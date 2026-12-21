@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:09.921862",
+    "@@last_modified": "2026-12-21 16:04:40.901547",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10545,5 +10545,8 @@
     "activityCallChatRequestSent": "Chattförfrågan skickad",
     "activityCallAcceptChatRequest": "Acceptera chattförfrågan",
     "cancelDescriptionPlanNotStarted": "Din betalplan har inte startat än, så du kommer inte att debiteras. Din kostnadsfria provperiod fortsätter till {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat behöver din mikrofon för samtal. Tryck för att tillåta det."
+    "callMicrophoneAskMessage": "Pangea Chat behöver din mikrofon för samtal. Tryck för att tillåta det.",
+    "courseInviteWelcomeHint": "Din kurs väntar. Skapa ditt konto med {email}.",
+    "courseInviteSignupHint": "Din kurs har ställts in för {email}.",
+    "invitedEmailFieldHint": "Detta är adressen som din kursinbjudan skickades till."
 }

@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-21 12:13:03.585622",
+    "@@last_modified": "2026-12-21 16:04:33.046486",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10070,5 +10070,8 @@
     "activityCallChatRequestSent": "Keskustelupyyntö lähetetty",
     "activityCallAcceptChatRequest": "Hyväksy keskustelupyyntö",
     "cancelDescriptionPlanNotStarted": "Maksullinen tilauksesi ei ole vielä alkanut, joten sinua ei veloiteta. Ilmainen kokeilujaksosi jatkuu {date} asti.",
-    "callMicrophoneAskMessage": "Pangea Chat tarvitsee mikrofonisi puheluita varten. Napauta salliaksesi sen."
+    "callMicrophoneAskMessage": "Pangea Chat tarvitsee mikrofonisi puheluita varten. Napauta salliaksesi sen.",
+    "courseInviteWelcomeHint": "Kurssisi odottaa. Luo tili osoitteella {email}.",
+    "courseInviteSignupHint": "Kurssisi on perustettu osoitteelle {email}.",
+    "invitedEmailFieldHint": "Tähän osoitteeseen kurssikutsusi lähetettiin."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-21 12:13:11.650270",
+    "@@last_modified": "2026-12-21 16:04:40.486590",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Kërkesa për bisedë u dërgua",
     "activityCallAcceptChatRequest": "Prano kërkesën për bisedë",
     "cancelDescriptionPlanNotStarted": "Plani juaj me pagesë nuk ka filluar ende, kështu që nuk do të tarifoheni. Prova juaj falas vazhdon deri më {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat ka nevojë për mikrofonin tuaj për thirrje. Trokisni për ta lejuar."
+    "callMicrophoneAskMessage": "Pangea Chat ka nevojë për mikrofonin tuaj për thirrje. Trokisni për ta lejuar.",
+    "courseInviteWelcomeHint": "Kursi juaj po ju pret. Krijoni llogarinë tuaj me {email}.",
+    "courseInviteSignupHint": "Kursi juaj u konfigurua për {email}.",
+    "invitedEmailFieldHint": "Kjo është adresa në të cilën u dërgua ftesa juaj për kursin."
 }

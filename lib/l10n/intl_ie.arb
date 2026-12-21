@@ -3052,7 +3052,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-21 12:13:04.860081",
+    "@@last_modified": "2026-12-21 16:04:34.825833",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10659,5 +10659,8 @@
     "activityCallChatRequestSent": "Iarratas comhrá seolta",
     "activityCallAcceptChatRequest": "Glac le hiarraidh comhrá",
     "cancelDescriptionPlanNotStarted": "Tua payat plan ne ha ancor startat, dunc tu ne va esser chargeat. Tua líber prova continua til {date}.",
-    "callMicrophoneAskMessage": "Tá micreafón ag teastáil ó Pangea Chat le haghaidh glaonna. Tapáil chun é a cheadú."
+    "callMicrophoneAskMessage": "Tá micreafón ag teastáil ó Pangea Chat le haghaidh glaonna. Tapáil chun é a cheadú.",
+    "courseInviteWelcomeHint": "Your course is waiting. Create your account with {email}.",
+    "courseInviteSignupHint": "Your course was set up for {email}.",
+    "invitedEmailFieldHint": "This is the address your course invitation was sent to."
 }

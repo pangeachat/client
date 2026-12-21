@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-21 12:13:10.234561",
+    "@@last_modified": "2026-12-21 16:04:41.095342",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Kopo ya moqoqo e rometswe",
     "activityCallAcceptChatRequest": "Amohela kopo ea moqoqo",
     "cancelDescriptionPlanNotStarted": "Moralo oa hau o lefuoang ha o so qale, kahoo o ke ke oa lefisoa. Teko ea hau ea mahala e tsoela pele ho fihlela ka la {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat e hloka maekrofounu a hao bakeng sa mehala. Tlanya ho e lumella."
+    "callMicrophoneAskMessage": "Pangea Chat e hloka maekrofounu a hao bakeng sa mehala. Tlanya ho e lumella.",
+    "courseInviteWelcomeHint": "Thupelo ea hau e emetse. Theha ak'haonte ea hau ka {email}.",
+    "courseInviteSignupHint": "Thupelo ea hau e thehiloe bakeng sa {email}.",
+    "invitedEmailFieldHint": "Ena ke aterese eo memo ea thupelo ea hau e rometsoeng ho eona."
 }

@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-21 12:13:11.567258",
+    "@@last_modified": "2026-12-21 16:04:39.987833",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10972,5 +10972,8 @@
     "activityCallChatRequestSent": "Zahteva za klepet poslana",
     "activityCallAcceptChatRequest": "Sprejmi zahtevo za klepet",
     "cancelDescriptionPlanNotStarted": "Vaš plačljivi paket se še ni začel, zato vam ne bomo zaračunali. Vaša brezplačna preizkusna doba se nadaljuje do {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat potrebuje vaš mikrofon za klice. Tapnite za dovoljenje."
+    "callMicrophoneAskMessage": "Pangea Chat potrebuje vaš mikrofon za klice. Tapnite za dovoljenje.",
+    "courseInviteWelcomeHint": "Vaš tečaj čaka. Ustvarite svoj račun z {email}.",
+    "courseInviteSignupHint": "Vaš tečaj je bil nastavljen za {email}.",
+    "invitedEmailFieldHint": "To je naslov, na katerega je bilo poslano povabilo na tečaj."
 }

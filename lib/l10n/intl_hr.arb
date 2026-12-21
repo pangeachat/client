@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-21 12:13:04.323621",
+    "@@last_modified": "2026-12-21 16:04:34.202888",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10466,5 +10466,8 @@
     "activityCallChatRequestSent": "Zahtjev za chat poslan",
     "activityCallAcceptChatRequest": "Prihvati zahtjev za chat",
     "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije započeo, tako da vam neće biti naplaćeno. Vaše besplatno probno razdoblje traje do {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat treba vaš mikrofon za pozive. Dodirnite za dopuštenje."
+    "callMicrophoneAskMessage": "Pangea Chat treba vaš mikrofon za pozive. Dodirnite za dopuštenje.",
+    "courseInviteWelcomeHint": "Vaš tečaj čeka. Izradite svoj račun s {email}.",
+    "courseInviteSignupHint": "Vaš tečaj je postavljen za {email}.",
+    "invitedEmailFieldHint": "Ovo je adresa na koju je poslana pozivnica za vaš tečaj."
 }

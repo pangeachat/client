@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-21 12:13:10.567102",
+    "@@last_modified": "2026-12-21 16:04:41.707099",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Дархости чат фиристода шуд",
     "activityCallAcceptChatRequest": "Қабули дархости чат",
     "cancelDescriptionPlanNotStarted": "Нақшаи пулакии шумо ҳанӯз оғоз нашудааст, аз ин рӯ аз шумо маблағ ситонида намешавад. Озмоиши ройгони шумо то {date} идома меёбад.",
-    "callMicrophoneAskMessage": "Барои зангҳо Pangea Chat ба микрофони шумо ниёз дорад. Барои иҷозат додан ламс кунед."
+    "callMicrophoneAskMessage": "Барои зангҳо Pangea Chat ба микрофони шумо ниёз дорад. Барои иҷозат додан ламс кунед.",
+    "courseInviteWelcomeHint": "Курси шумо интизор аст. Ҳисоби худро бо {email} эҷод кунед.",
+    "courseInviteSignupHint": "Курси шумо барои {email} таъсис дода шуд.",
+    "invitedEmailFieldHint": "Ин суроғаест, ки даъватномаи курси шумо ба он фиристода шудааст."
 }

@@ -1226,7 +1226,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-21 12:13:12.047383",
+    "@@last_modified": "2026-12-21 16:04:42.708903",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10984,5 +10984,8 @@
     "activityCallChatRequestSent": "已傳送聊天請求",
     "activityCallAcceptChatRequest": "接受聊天請求",
     "cancelDescriptionPlanNotStarted": "你嘅付費計劃仲未開始，所以唔會收你錢。你嘅免費試用會繼續用到{date}。",
-    "callMicrophoneAskMessage": "Pangea Chat需要使用咪高風通話。點擊以允許。"
+    "callMicrophoneAskMessage": "Pangea Chat需要使用咪高風通話。點擊以允許。",
+    "courseInviteWelcomeHint": "你嘅課程等緊你。用 {email} 建立你嘅帳戶。",
+    "courseInviteSignupHint": "你嘅課程已為 {email} 設定好。",
+    "invitedEmailFieldHint": "呢個係你收到課程邀請嘅電郵地址。"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-21 12:13:04.724111",
+    "@@last_modified": "2026-12-21 16:04:34.561220",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Xa lus thov sib tham lawm",
     "activityCallAcceptChatRequest": "Txais kev thov sib tham",
     "cancelDescriptionPlanNotStarted": "Koj qhov phiaj xwm them nyiaj tseem tsis tau pib, yog li koj yuav tsis raug nqi. Koj qhov kev sim dawb tseem txuas ntxiv mus txog rau {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat xav tau koj lub microphone rau kev hu. Coj mus rhiab kom tso cai."
+    "callMicrophoneAskMessage": "Pangea Chat xav tau koj lub microphone rau kev hu. Coj mus rhiab kom tso cai.",
+    "courseInviteWelcomeHint": "Koj qhov kev kawm tos koj lawm. Tsim koj tus account nrog {email}.",
+    "courseInviteSignupHint": "Koj qhov kev kawm tau teeb tsa rau {email}.",
+    "invitedEmailFieldHint": "Qhov no yog qhov chaw nyob uas koj qhov kev caw kawm tau raug xa mus."
 }

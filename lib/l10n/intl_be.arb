@@ -3497,7 +3497,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-21 12:13:01.853979",
+    "@@last_modified": "2026-12-21 16:04:31.365100",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10047,5 +10047,8 @@
     "activityCallChatRequestSent": "Запыт на чат адпраўлены",
     "activityCallAcceptChatRequest": "Прыняць запыт на чат",
     "cancelDescriptionPlanNotStarted": "Ваш платны план яшчэ не пачаўся, таму плата не будзе спаганяцца. Ваша бясплатная пробная версія працягнецца да {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat патрэбны ваш мікрафон для званкоў. Націсніце, каб дазволіць."
+    "callMicrophoneAskMessage": "Pangea Chat патрэбны ваш мікрафон для званкоў. Націсніце, каб дазволіць.",
+    "courseInviteWelcomeHint": "Ваш курс чакае. Стварыце свой уліковы запіс з {email}.",
+    "courseInviteSignupHint": "Ваш курс быў настроены для {email}.",
+    "invitedEmailFieldHint": "Гэта адрас, на які было адпраўлена запрашэнне на ваш курс."
 }

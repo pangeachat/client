@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-21 12:13:07.517077",
+    "@@last_modified": "2026-12-21 16:04:38.391623",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Talba għal chat mibgħuta",
     "activityCallAcceptChatRequest": "Aċċetta t-talba taċ-chat",
     "cancelDescriptionPlanNotStarted": "Il-pjan imħallas tiegħek għadu ma bediex, allura ma tiġix iċċarġjat. Il-prova b'xejn tiegħek tkompli sa {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat jeħtieġ il-mikrofonu tiegħek għas-sejħiet. Tektek biex tippermettih."
+    "callMicrophoneAskMessage": "Pangea Chat jeħtieġ il-mikrofonu tiegħek għas-sejħiet. Tektek biex tippermettih.",
+    "courseInviteWelcomeHint": "Il-kors tiegħek qed jistenna. Oħloq il-kont tiegħek b' {email}.",
+    "courseInviteSignupHint": "Il-kors tiegħek ġie stabbilit għal {email}.",
+    "invitedEmailFieldHint": "Dan huwa l-indirizz li ntbagħtetlu l-istedina tal-kors tiegħek."
 }

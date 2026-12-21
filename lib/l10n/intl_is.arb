@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-21 12:13:05.099957",
+    "@@last_modified": "2026-12-21 16:04:36.018250",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Spjallbeiðni send",
     "activityCallAcceptChatRequest": "Samþykkja spjallbeiðni",
     "cancelDescriptionPlanNotStarted": "Greiðsluáætlunin þín er ekki hafin enn, svo þú verður ekki rukkaður. Ókeypis prufuáskriftin þín heldur áfram til {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat þarf aðgang að hljóðnemanum þínum fyrir símtöl. Bankaðu til að leyfa."
+    "callMicrophoneAskMessage": "Pangea Chat þarf aðgang að hljóðnemanum þínum fyrir símtöl. Bankaðu til að leyfa.",
+    "courseInviteWelcomeHint": "Námskeiðið þitt bíður. Búðu til reikninginn þinn með {email}.",
+    "courseInviteSignupHint": "Námskeiðið þitt var sett upp fyrir {email}.",
+    "invitedEmailFieldHint": "Þetta er netfangið sem námskeiðsboðið þitt var sent á."
 }

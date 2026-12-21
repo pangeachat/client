@@ -1325,7 +1325,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-21 12:13:04.792109",
+    "@@last_modified": "2026-12-21 16:04:34.778623",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10963,5 +10963,8 @@
     "activityCallChatRequestSent": "Request de chat inviate",
     "activityCallAcceptChatRequest": "Acceptar requesta de chat",
     "cancelDescriptionPlanNotStarted": "Vostre plano pagate non ha ancora comenciate, dunque vos non essera cargate. Vostre prova gratuite continua usque a le {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat necessita de tu microphono pro appellar. Tappa pro permitter lo."
+    "callMicrophoneAskMessage": "Pangea Chat necessita de tu microphono pro appellar. Tappa pro permitter lo.",
+    "courseInviteWelcomeHint": "Tu curso te attende. Crea tu conto con {email}.",
+    "courseInviteSignupHint": "Tu curso esseva configurate pro {email}.",
+    "invitedEmailFieldHint": "Isto es le adresse a que tu invitation al curso esseva inviate."
 }

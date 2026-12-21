@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-21 12:13:03.320489",
+    "@@last_modified": "2026-12-21 16:04:33.122175",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10033,5 +10033,8 @@
     "activityCallChatRequestSent": "Txat-eskaera bidalita",
     "activityCallAcceptChatRequest": "Txat-eskaera onartu",
     "cancelDescriptionPlanNotStarted": "Ordainpeko plana oraindik ez da hasi, beraz, ez zaizu kobratuko. Doako probak {date} arte jarraituko du.",
-    "callMicrophoneAskMessage": "Pangea Chat-ek zure mikrofonoa behar du deietarako. Sakatu baimena emateko."
+    "callMicrophoneAskMessage": "Pangea Chat-ek zure mikrofonoa behar du deietarako. Sakatu baimena emateko.",
+    "courseInviteWelcomeHint": "Zure ikastaroa zain dago. Sortu zure kontua {email} helbidearekin.",
+    "courseInviteSignupHint": "Zure ikastaroa {email} helbiderako konfiguratu da.",
+    "invitedEmailFieldHint": "Hau da zure ikastaroaren gonbidapena bidali zen helbidea."
 }

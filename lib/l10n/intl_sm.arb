@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-21 12:13:09.595546",
+    "@@last_modified": "2026-12-21 16:04:40.444159",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Ua auina le talosaga talatalanoa",
     "activityCallAcceptChatRequest": "Talia le talosaga talatalanoa",
     "cancelDescriptionPlanNotStarted": "E leʻi amataina lau fuafuaga totogi, o lea e te le totogia ai. O loʻo faʻaauau pea lau faʻataʻitaʻiga fua seia oʻo i le {date}.",
-    "callMicrophoneAskMessage": "E mana'omia e le Pangea Chat lau masini faaleotele leo mo telefoni. Pa'i e fa'ataga."
+    "callMicrophoneAskMessage": "E mana'omia e le Pangea Chat lau masini faaleotele leo mo telefoni. Pa'i e fa'ataga.",
+    "courseInviteWelcomeHint": "O lo'o fa'atali lau kosi. Fausia lau teugatupe i le {email}.",
+    "courseInviteSignupHint": "Na fa'atulaga lau kosi mo le {email}.",
+    "invitedEmailFieldHint": "O le tuatusi lea na lafo i ai lau vala'aulia mo le kosi."
 }

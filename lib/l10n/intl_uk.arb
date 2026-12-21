@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-21 12:13:10.953059",
+    "@@last_modified": "2026-12-21 16:04:42.101189",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10033,5 +10033,8 @@
     "activityCallChatRequestSent": "Запит на чат надіслано",
     "activityCallAcceptChatRequest": "Прийняти запит на чат",
     "cancelDescriptionPlanNotStarted": "Ваш платний план ще не розпочався, тому з вас не стягуватиметься плата. Ваша безкоштовна пробна версія діє до {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat потрібен ваш мікрофон для дзвінків. Натисніть, щоб дозволити."
+    "callMicrophoneAskMessage": "Pangea Chat потрібен ваш мікрофон для дзвінків. Натисніть, щоб дозволити.",
+    "courseInviteWelcomeHint": "Ваш курс чекає. Створіть обліковий запис за допомогою {email}.",
+    "courseInviteSignupHint": "Ваш курс налаштовано для {email}.",
+    "invitedEmailFieldHint": "Це адреса, на яку було надіслано запрошення на ваш курс."
 }

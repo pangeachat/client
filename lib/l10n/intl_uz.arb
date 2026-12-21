@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-21 12:13:11.435454",
+    "@@last_modified": "2026-12-21 16:04:42.208249",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10037,5 +10037,8 @@
     "activityCallChatRequestSent": "Chat soʻrovi yuborildi",
     "activityCallAcceptChatRequest": "Chat soʻrovini qabul qilish",
     "cancelDescriptionPlanNotStarted": "Pullik rejangiz hali boshlanmagan, shuning uchun sizdan toʻlov olinmaydi. Bepul sinov muddatingiz {date}gacha davom etadi.",
-    "callMicrophoneAskMessage": "Pangea Chat qo'ng'iroqlar uchun mikrofoningizga muhtoj. Ruxsat berish uchun bosing."
+    "callMicrophoneAskMessage": "Pangea Chat qo'ng'iroqlar uchun mikrofoningizga muhtoj. Ruxsat berish uchun bosing.",
+    "courseInviteWelcomeHint": "Kursingiz sizni kutmoqda. {email} bilan hisobingizni yarating.",
+    "courseInviteSignupHint": "Kursingiz {email} uchun sozlandi.",
+    "invitedEmailFieldHint": "Bu kurs taklifnomangiz yuborilgan manzil."
 }

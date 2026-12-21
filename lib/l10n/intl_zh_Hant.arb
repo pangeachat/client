@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:12.143973",
+    "@@last_modified": "2026-12-21 16:04:42.989005",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10139,5 +10139,8 @@
     "activityCallChatRequestSent": "已傳送聊天請求",
     "activityCallAcceptChatRequest": "接受聊天請求",
     "cancelDescriptionPlanNotStarted": "您的付費方案尚未開始，因此不會向您收費。您的免費試用將持續到 {date}。",
-    "callMicrophoneAskMessage": "Pangea Chat 需要使用您的麥克風進行通話。點擊以允許。"
+    "callMicrophoneAskMessage": "Pangea Chat 需要使用您的麥克風進行通話。點擊以允許。",
+    "courseInviteWelcomeHint": "您的課程正在等候。使用 {email} 建立帳戶。",
+    "courseInviteSignupHint": "您的課程已為 {email} 設定完成。",
+    "invitedEmailFieldHint": "這是您的課程邀請函寄送的地址。"
 }

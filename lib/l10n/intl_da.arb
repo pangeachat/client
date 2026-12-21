@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-21 12:13:02.602373",
+    "@@last_modified": "2026-12-21 16:04:32.215391",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10947,5 +10947,8 @@
     "activityCallChatRequestSent": "Chatanmodning sendt",
     "activityCallAcceptChatRequest": "Accepter chatanmodning",
     "cancelDescriptionPlanNotStarted": "Dit betalte abonnement er ikke startet endnu, så du bliver ikke opkrævet. Din gratis prøveperiode fortsætter indtil {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat skal bruge din mikrofon til opkald. Tryk for at give tilladelse."
+    "callMicrophoneAskMessage": "Pangea Chat skal bruge din mikrofon til opkald. Tryk for at give tilladelse.",
+    "courseInviteWelcomeHint": "Dit kursus venter. Opret din konto med {email}.",
+    "courseInviteSignupHint": "Dit kursus blev oprettet til {email}.",
+    "invitedEmailFieldHint": "Dette er den adresse, din kursusinvitation blev sendt til."
 }

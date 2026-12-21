@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-21 12:13:12.772992",
+    "@@last_modified": "2026-12-21 16:04:43.333720",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Isicelo sokuxoxa sithunyelwe",
     "activityCallAcceptChatRequest": "Yamukela isicelo sokuxoxa",
     "cancelDescriptionPlanNotStarted": "Uhlelo lwakho olukhokhelwayo alukaqali okwamanje, ngakho-ke ngeke ukhokhiswe. Isivivinyo sakho samahhala siyaqhubeka kuze kube u-{date}.",
-    "callMicrophoneAskMessage": "I-Pangea Chat idinga imakrofoni yakho ukuze ushaye izingcingo. Thepha ukuze uyivumele."
+    "callMicrophoneAskMessage": "I-Pangea Chat idinga imakrofoni yakho ukuze ushaye izingcingo. Thepha ukuze uyivumele.",
+    "courseInviteWelcomeHint": "Isifundo sakho silindile. Dala i-akhawunti yakho nge-{email}.",
+    "courseInviteSignupHint": "Isifundo sakho sisethwele {email}.",
+    "invitedEmailFieldHint": "Lena ikheli okuthunyelwe kulo isimemo sakho sesifundo."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-21 12:13:08.874255",
+    "@@last_modified": "2026-12-21 16:04:38.525057",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "च्याट अनुरोध पठाइयो",
     "activityCallAcceptChatRequest": "च्याट अनुरोध स्वीकार गर्नुहोस्",
     "cancelDescriptionPlanNotStarted": "तपाईंको सशुल्क योजना अझै सुरु भएको छैन, त्यसैले तपाईंलाई शुल्क लाग्ने छैन। तपाईंको निःशुल्क परीक्षण {date} सम्म जारी रहनेछ।",
-    "callMicrophoneAskMessage": "कलका लागि पाङ्गिया च्याटलाई तपाईंको माइक्रोफोन चाहिन्छ। अनुमति दिन ट्याप गर्नुहोस्।"
+    "callMicrophoneAskMessage": "कलका लागि पाङ्गिया च्याटलाई तपाईंको माइक्रोफोन चाहिन्छ। अनुमति दिन ट्याप गर्नुहोस्।",
+    "courseInviteWelcomeHint": "तपाईंको पाठ्यक्रम पर्खिरहेको छ। {email} मार्फत आफ्नो खाता सिर्जना गर्नुहोस्।",
+    "courseInviteSignupHint": "तपाईंको पाठ्यक्रम {email} को लागि सेट अप गरिएको थियो।",
+    "invitedEmailFieldHint": "यो त्यो ठेगाना हो जसमा तपाईंको पाठ्यक्रम निमन्त्रणा पठाइएको थियो।"
 }

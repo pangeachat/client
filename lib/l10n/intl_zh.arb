@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-21 12:13:12.079945",
+    "@@last_modified": "2026-12-21 16:04:43.027390",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10033,5 +10033,8 @@
     "activityCallChatRequestSent": "聊天请求已发送",
     "activityCallAcceptChatRequest": "接受聊天请求",
     "cancelDescriptionPlanNotStarted": "您的付费计划尚未开始，因此不会向您收费。您的免费试用将持续到 {date}。",
-    "callMicrophoneAskMessage": "Pangea Chat 需要使用您的麦克风进行通话。点击以允许。"
+    "callMicrophoneAskMessage": "Pangea Chat 需要使用您的麦克风进行通话。点击以允许。",
+    "courseInviteWelcomeHint": "您的课程正在等待。使用 {email} 创建您的帐户。",
+    "courseInviteSignupHint": "您的课程已为 {email} 设置。",
+    "invitedEmailFieldHint": "这是您的课程邀请函发送到的地址。"
 }

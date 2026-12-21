@@ -2881,7 +2881,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-21 12:13:02.251032",
+    "@@last_modified": "2026-12-21 16:04:32.103650",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9642,5 +9642,8 @@
     "activityCallChatRequestSent": "ཁ་བརྡའི་རེ་བ་བཏང་ཟིན།",
     "activityCallAcceptChatRequest": "ཁ་བརྡའི་རེ་བ་དང་ལེན་བྱེད་པ།",
     "cancelDescriptionPlanNotStarted": "ཁྱེད་ཀྱི་གླ་སྤྲོད་འཆར་གཞི་ད་དུང་མ་འགོ་བརྩམས་པས། ཁྱེད་ལ་དངུལ་བསྡུ་རྒྱུ་མིན། ཁྱེད་ཀྱི་རིན་མེད་ཚོད་ལྟ་དེ་ {date} བར་མུ་མཐུད་ནས་གནས་ཡོད།",
-    "callMicrophoneAskMessage": "Pangea Chat ལ་ཁ་པར་བརྒྱུད་ནས་སྐད་ཆ་ཤོད་པར་ཁྱེད་ཀྱི་སྒྲ་སྡུད་འཕྲུལ་ཆས་དགོས། དེ་བཀོལ་སྤྱོད་ཆོག་པར་བྱེད་པར་མནོན།"
+    "callMicrophoneAskMessage": "Pangea Chat ལ་ཁ་པར་བརྒྱུད་ནས་སྐད་ཆ་ཤོད་པར་ཁྱེད་ཀྱི་སྒྲ་སྡུད་འཕྲུལ་ཆས་དགོས། དེ་བཀོལ་སྤྱོད་ཆོག་པར་བྱེད་པར་མནོན།",
+    "courseInviteWelcomeHint": "ཁྱེད་ཀྱི་སློབ་ཚན་སྒུག་ཡོད། {email} བརྒྱུད་ནས་ཁྱེད་ཀྱི་ལག་ཁྱེར་བཟོ་རོགས།",
+    "courseInviteSignupHint": "ཁྱེད་ཀྱི་སློབ་ཚན་ {email} ལ་སྒྲིག་འཛུགས་བྱས་ཡོད།",
+    "invitedEmailFieldHint": "འདི་ནི་ཁྱེད་ཀྱི་སློབ་ཚན་གྱི་གདན་ཞུའི་ཡིག་ཆ་བསྐུར་སའི་ཁ་བྱང་ཡིན།"
 }

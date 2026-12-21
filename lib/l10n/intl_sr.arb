@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:09.545397",
+    "@@last_modified": "2026-12-21 16:04:40.917244",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10976,5 +10976,8 @@
     "activityCallChatRequestSent": "Zahtev za ćaskanje poslat",
     "activityCallAcceptChatRequest": "Prihvati zahtev za ćaskanje",
     "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije počeo, tako da vam neće biti naplaćeno. Vaš besplatni probni period traje do {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat-u je potreban vaš mikrofon za pozive. Dodirnite da biste dozvolili."
+    "callMicrophoneAskMessage": "Pangea Chat-u je potreban vaš mikrofon za pozive. Dodirnite da biste dozvolili.",
+    "courseInviteWelcomeHint": "Vaš kurs čeka. Kreirajte nalog sa {email}.",
+    "courseInviteSignupHint": "Vaš kurs je podešen za {email}.",
+    "invitedEmailFieldHint": "Ovo je adresa na koju je poslata pozivnica za vaš kurs."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-21 12:13:06.271528",
+    "@@last_modified": "2026-12-21 16:04:36.502113",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Чат суроосу жөнөтүлдү",
     "activityCallAcceptChatRequest": "Чат суроосун кабыл алуу",
     "cancelDescriptionPlanNotStarted": "Сиздин акы төлөнүүчү планыңыз азырынча башталган жок, андыктан сизден акы алынбайт. Акысыз сыноо мөөнөтүңүз {date} чейин уланат.",
-    "callMicrophoneAskMessage": "Чакыруулар үчүн Pangea Chat'ка микрофонуңуз керек. Уруксат берүү үчүн таптаңыз."
+    "callMicrophoneAskMessage": "Чакыруулар үчүн Pangea Chat'ка микрофонуңуз керек. Уруксат берүү үчүн таптаңыз.",
+    "courseInviteWelcomeHint": "Сиздин курсуңуз күтүп жатат. {email} менен аккаунтуңузду түзүңүз.",
+    "courseInviteSignupHint": "Сиздин курсуңуз {email} үчүн орнотулган.",
+    "invitedEmailFieldHint": "Бул сиздин курс чакырууңуз жөнөтүлгөн дарек."
 }

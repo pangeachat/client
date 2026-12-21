@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-21 12:13:08.274184",
+    "@@last_modified": "2026-12-21 16:04:38.881091",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "ਚੈਟ ਬੇਨਤੀ ਭੇਜੀ ਗਈ",
     "activityCallAcceptChatRequest": "ਚੈਟ ਬੇਨਤੀ ਸਵੀਕਾਰ ਕਰੋ",
     "cancelDescriptionPlanNotStarted": "ਤੁਹਾਡੀ ਅਦਾਇਗੀ ਯੋਜਨਾ ਅਜੇ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਈ ਹੈ, ਇਸ ਲਈ ਤੁਹਾਨੂੰ ਚਾਰਜ ਨਹੀਂ ਕੀਤਾ ਜਾਵੇਗਾ। ਤੁਹਾਡੀ ਮੁਫ਼ਤ ਅਜ਼ਮਾਇਸ਼ {date} ਤੱਕ ਜਾਰੀ ਰਹੇਗੀ।",
-    "callMicrophoneAskMessage": "ਕਾਲਾਂ ਲਈ ਪੈਂਗੇਆ ਚੈਟ ਨੂੰ ਤੁਹਾਡੇ ਮਾਈਕ੍ਰੋਫੋਨ ਦੀ ਲੋੜ ਹੈ। ਇਜਾਜ਼ਤ ਦੇਣ ਲਈ ਟੈਪ ਕਰੋ।"
+    "callMicrophoneAskMessage": "ਕਾਲਾਂ ਲਈ ਪੈਂਗੇਆ ਚੈਟ ਨੂੰ ਤੁਹਾਡੇ ਮਾਈਕ੍ਰੋਫੋਨ ਦੀ ਲੋੜ ਹੈ। ਇਜਾਜ਼ਤ ਦੇਣ ਲਈ ਟੈਪ ਕਰੋ।",
+    "courseInviteWelcomeHint": "ਤੁਹਾਡਾ ਕੋਰਸ ਉਡੀਕ ਕਰ ਰਿਹਾ ਹੈ। {email} ਨਾਲ ਆਪਣਾ ਖਾਤਾ ਬਣਾਓ।",
+    "courseInviteSignupHint": "ਤੁਹਾਡਾ ਕੋਰਸ {email} ਲਈ ਸੈੱਟਅੱਪ ਕੀਤਾ ਗਿਆ ਸੀ।",
+    "invitedEmailFieldHint": "ਇਹ ਉਹ ਪਤਾ ਹੈ ਜਿਸ 'ਤੇ ਤੁਹਾਡਾ ਕੋਰਸ ਦਾ ਸੱਦਾ ਭੇਜਿਆ ਗਿਆ ਸੀ।"
 }

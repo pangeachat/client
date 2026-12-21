@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-21 12:13:09.390740",
+    "@@last_modified": "2026-12-21 16:04:40.366194",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Chikumbiro chekutaura chatumirwa",
     "activityCallAcceptChatRequest": "Gamuchira chikumbiro chekutaura",
     "cancelDescriptionPlanNotStarted": "Chirongwa chako chabhadharwa hachisati chatanga, saka hauzobhadhariswa. Yako yemahara yekuyedza inoenderera kusvika {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat inoda maikorofoni yako yekufona. Dhonza kuti ubvumire."
+    "callMicrophoneAskMessage": "Pangea Chat inoda maikorofoni yako yekufona. Dhonza kuti ubvumire.",
+    "courseInviteWelcomeHint": "Kosi yako yakamirira. Gadzira account yako ne {email}.",
+    "courseInviteSignupHint": "Kosi yako yakagadzirirwa {email}.",
+    "invitedEmailFieldHint": "Iyi ndiyo kero yakatumirwa kukoka kwekosi yako."
 }

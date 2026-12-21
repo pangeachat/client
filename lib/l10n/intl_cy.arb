@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-21 12:13:02.801041",
+    "@@last_modified": "2026-12-21 16:04:32.416090",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Cais sgwrsio wedi'i anfon",
     "activityCallAcceptChatRequest": "Derbyn cais sgwrsio",
     "cancelDescriptionPlanNotStarted": "Nid yw eich cynllun taledig wedi dechrau eto, felly ni chodir tâl arnoch. Mae eich treial am ddim yn parhau tan {date}.",
-    "callMicrophoneAskMessage": "Mae angen eich meicroffon ar Pangea Chat ar gyfer galwadau. Tapiwch i'w ganiatáu."
+    "callMicrophoneAskMessage": "Mae angen eich meicroffon ar Pangea Chat ar gyfer galwadau. Tapiwch i'w ganiatáu.",
+    "courseInviteWelcomeHint": "Mae eich cwrs yn aros. Crëwch eich cyfrif gyda {email}.",
+    "courseInviteSignupHint": "Sefydlwyd eich cwrs ar gyfer {email}.",
+    "invitedEmailFieldHint": "Dyma'r cyfeiriad y cafodd eich gwahoddiad cwrs ei anfon iddo."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-21 12:13:09.220439",
+    "@@last_modified": "2026-12-21 16:04:40.061218",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "چيٽ جي درخواست موڪلي وئي",
     "activityCallAcceptChatRequest": "چيٽ جي درخواست قبول ڪريو",
     "cancelDescriptionPlanNotStarted": "توهان جو ادا ڪيل منصوبو اڃا شروع نه ٿيو آهي، تنهنڪري توهان کان چارج نه ورتي ويندي. توهان جي مفت آزمائش {date} تائين جاري رهندي.",
-    "callMicrophoneAskMessage": "ڪالز لاءِ پينگيا چيٽ کي توهان جي مائڪروفون جي ضرورت آهي. اجازت ڏيڻ لاءِ ٽيپ ڪريو."
+    "callMicrophoneAskMessage": "ڪالز لاءِ پينگيا چيٽ کي توهان جي مائڪروفون جي ضرورت آهي. اجازت ڏيڻ لاءِ ٽيپ ڪريو.",
+    "courseInviteWelcomeHint": "توهان جو ڪورس انتظار ڪري رهيو آهي. {email} سان پنهنجو اڪائونٽ ٺاهيو.",
+    "courseInviteSignupHint": "توهان جو ڪورس {email} لاءِ سيٽ ڪيو ويو هو.",
+    "invitedEmailFieldHint": "هي اهو پتو آهي جنهن تي توهان جي ڪورس جي دعوت موڪلي وئي هئي."
 }

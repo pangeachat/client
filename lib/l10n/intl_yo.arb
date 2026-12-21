@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-21 12:13:12.224719",
+    "@@last_modified": "2026-12-21 16:04:42.930702",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "A ti fi ìbéèrè ìjíròrò ránṣẹ́",
     "activityCallAcceptChatRequest": "Gba ìbéèrè ìjùmọ̀sọ̀rọ̀",
     "cancelDescriptionPlanNotStarted": "Ètò rẹ tí o sanwó kò tíì bẹ̀rẹ̀, nítorí náà a kò ní gbà ọ́ lówó. Ìdánwò ọ̀fẹ́ rẹ yóò tẹ̀síwájú títí di {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat nilo gbohungbohun rẹ fun awọn ipe. Fọwọkan lati gba laaye."
+    "callMicrophoneAskMessage": "Pangea Chat nilo gbohungbohun rẹ fun awọn ipe. Fọwọkan lati gba laaye.",
+    "courseInviteWelcomeHint": "Ẹ̀kọ́ rẹ n dúró. Dá àkọọ́lẹ̀ rẹ pẹ̀lú {email}.",
+    "courseInviteSignupHint": "A ti ṣètò ẹ̀kọ́ rẹ fún {email}.",
+    "invitedEmailFieldHint": "Èyí ni àdírẹ́sì tí a fi ìwé ìkésíni ẹ̀kọ́ rẹ ránṣẹ́ sí."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-21 12:13:01.761318",
+    "@@last_modified": "2026-12-21 16:04:31.380102",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10336,5 +10336,8 @@
     "activityCallChatRequestSent": "تم إرسال طلب المحادثة",
     "activityCallAcceptChatRequest": "قبول طلب الدردشة",
     "cancelDescriptionPlanNotStarted": "خطتك المدفوعة لم تبدأ بعد، لذلك لن يتم تحصيل أي رسوم منك. ستستمر تجربتك المجانية حتى {date}.",
-    "callMicrophoneAskMessage": "يحتاج Pangea Chat إلى الميكروفون الخاص بك للمكالمات. انقر للسماح بذلك."
+    "callMicrophoneAskMessage": "يحتاج Pangea Chat إلى الميكروفون الخاص بك للمكالمات. انقر للسماح بذلك.",
+    "courseInviteWelcomeHint": "دورتك بانتظارك. أنشئ حسابك باستخدام {email}.",
+    "courseInviteSignupHint": "تم إعداد دورتك لـ {email}.",
+    "invitedEmailFieldHint": "هذا هو العنوان الذي أُرسلت إليه دعوة دورتك."
 }

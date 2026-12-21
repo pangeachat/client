@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:02.663180",
+    "@@last_modified": "2026-12-21 16:04:32.764682",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10972,5 +10972,8 @@
     "activityCallChatRequestSent": "Babilpeto sendita",
     "activityCallAcceptChatRequest": "Akcepti babilejan peton",
     "cancelDescriptionPlanNotStarted": "Via pagita plano ankoraŭ ne komenciĝis, do vi ne estos ŝargita. Via senpaga provo daŭras ĝis {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat bezonas vian mikrofonon por vokoj. Frapu por permesi ĝin."
+    "callMicrophoneAskMessage": "Pangea Chat bezonas vian mikrofonon por vokoj. Frapu por permesi ĝin.",
+    "courseInviteWelcomeHint": "Via kurso atendas. Kreu vian konton per {email}.",
+    "courseInviteSignupHint": "Via kurso estis starigita por {email}.",
+    "invitedEmailFieldHint": "Jen la adreso al kiu via kursinvito estis sendita."
 }

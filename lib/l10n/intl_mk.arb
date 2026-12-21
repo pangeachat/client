@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-21 12:13:06.733767",
+    "@@last_modified": "2026-12-21 16:04:37.048948",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Барањето за разговор е испратено",
     "activityCallAcceptChatRequest": "Прифати барање за разговор",
     "cancelDescriptionPlanNotStarted": "Вашиот платен план сè уште не е започнат, така што нема да ви биде наплатено. Вашиот бесплатен пробен период продолжува до {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat го бара вашиот микрофон за повици. Допрете за да дозволите."
+    "callMicrophoneAskMessage": "Pangea Chat го бара вашиот микрофон за повици. Допрете за да дозволите.",
+    "courseInviteWelcomeHint": "Вашиот курс ве чека. Создадете ја вашата сметка со {email}.",
+    "courseInviteSignupHint": "Вашиот курс е поставен за {email}.",
+    "invitedEmailFieldHint": "Ова е адресата на која е испратена поканата за вашиот курс."
 }

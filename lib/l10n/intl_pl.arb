@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-21 12:13:08.310712",
+    "@@last_modified": "2026-12-21 16:04:38.589911",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10118,5 +10118,8 @@
     "activityCallChatRequestSent": "Wysłano prośbę o czat",
     "activityCallAcceptChatRequest": "Akceptuj prośbę o czat",
     "cancelDescriptionPlanNotStarted": "Twój płatny plan jeszcze się nie rozpoczął, więc nie zostaniesz obciążony(-a) opłatą. Twój bezpłatny okres próbny trwa do {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat potrzebuje dostępu do mikrofonu, aby nawiązywać połączenia. Stuknij, aby zezwolić."
+    "callMicrophoneAskMessage": "Pangea Chat potrzebuje dostępu do mikrofonu, aby nawiązywać połączenia. Stuknij, aby zezwolić.",
+    "courseInviteWelcomeHint": "Twój kurs czeka. Utwórz konto za pomocą {email}.",
+    "courseInviteSignupHint": "Twój kurs został skonfigurowany dla {email}.",
+    "invitedEmailFieldHint": "To jest adres, na który zostało wysłane zaproszenie do kursu."
 }

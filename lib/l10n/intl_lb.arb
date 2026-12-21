@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-21 12:13:06.420428",
+    "@@last_modified": "2026-12-21 16:04:36.798138",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Chatufro geschéckt",
     "activityCallAcceptChatRequest": "Chatufro unhuelen",
     "cancelDescriptionPlanNotStarted": "Äre bezuelte Plang huet nach net ugefaangen, dofir gitt Dir net verrechent. Är gratis Testperiod leeft weider bis den {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat brauch Äre Mikrofon fir Uriff. Tippt fir et z'erlaben."
+    "callMicrophoneAskMessage": "Pangea Chat brauch Äre Mikrofon fir Uriff. Tippt fir et z'erlaben.",
+    "courseInviteWelcomeHint": "Äre Cours waart. Erstellt Äre Kont mat {email}.",
+    "courseInviteSignupHint": "Äre Cours gouf fir {email} ageriicht.",
+    "invitedEmailFieldHint": "Dëst ass d'Adress, op déi Är Cours-Invitatioun geschéckt gouf."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-21 12:13:05.859030",
+    "@@last_modified": "2026-12-21 16:04:36.558178",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "បានផ្ញើសំណើជជែក",
     "activityCallAcceptChatRequest": "ទទួលយកសំណើជជែក",
     "cancelDescriptionPlanNotStarted": "គម្រោងបង់ប្រាក់របស់អ្នកមិនទាន់ចាប់ផ្តើមនៅឡើយទេ ដូច្នេះអ្នកនឹងមិនត្រូវបានគិតប្រាក់ទេ។ ការសាកល្បងឥតគិតថ្លៃរបស់អ្នកបន្តរហូតដល់ថ្ងៃទី {date}។",
-    "callMicrophoneAskMessage": "Pangea Chat ត្រូវការមីក្រូហ្វូនរបស់អ្នកសម្រាប់ការហៅទូរសព្ទ។ ចុចដើម្បីអនុញ្ញាត។"
+    "callMicrophoneAskMessage": "Pangea Chat ត្រូវការមីក្រូហ្វូនរបស់អ្នកសម្រាប់ការហៅទូរសព្ទ។ ចុចដើម្បីអនុញ្ញាត។",
+    "courseInviteWelcomeHint": "វគ្គសិក្សារបស់អ្នកកំពុងរង់ចាំ។ បង្កើតគណនីរបស់អ្នកជាមួយ {email}។",
+    "courseInviteSignupHint": "វគ្គសិក្សារបស់អ្នកត្រូវបានរៀបចំសម្រាប់ {email}។",
+    "invitedEmailFieldHint": "នេះគឺជាអាសយដ្ឋានដែលការអញ្ជើញវគ្គសិក្សារបស់អ្នកត្រូវបានផ្ញើទៅ។"
 }

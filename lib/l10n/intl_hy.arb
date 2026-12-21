@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-21 12:13:04.764229",
+    "@@last_modified": "2026-12-21 16:04:34.738618",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Զրույցի հարցումն ուղարկված է",
     "activityCallAcceptChatRequest": "Ընդունել զրույցի հարցումը",
     "cancelDescriptionPlanNotStarted": "Ձեր վճարովի պլանը դեռ չի սկսվել, ուստի ձեզանից գումար չի գանձվի։ Ձեր անվճար փորձաշրջանը կշարունակվի մինչև {date}։",
-    "callMicrophoneAskMessage": "Pangea Chat-ին անհրաժեշտ է ձեր խոսափողը զանգերի համար։ Սեղմեք՝ թույլ տալու համար։"
+    "callMicrophoneAskMessage": "Pangea Chat-ին անհրաժեշտ է ձեր խոսափողը զանգերի համար։ Սեղմեք՝ թույլ տալու համար։",
+    "courseInviteWelcomeHint": "Ձեր դասընթացը սպասում է։ Ստեղծեք Ձեր հաշիվը՝ օգտագործելով {email} հասցեն։",
+    "courseInviteSignupHint": "Ձեր դասընթացը ստեղծվել է {email} հասցեի համար։",
+    "invitedEmailFieldHint": "Սա այն հասցեն է, որին ուղարկվել է Ձեր դասընթացի հրավերը։"
 }

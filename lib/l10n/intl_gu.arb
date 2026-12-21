@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-21 12:13:03.982388",
+    "@@last_modified": "2026-12-21 16:04:33.730241",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "ચેટ વિનંતી મોકલી",
     "activityCallAcceptChatRequest": "ચેટ વિનંતી સ્વીકારો",
     "cancelDescriptionPlanNotStarted": "તમારો પેઇડ પ્લાન હજી શરૂ થયો નથી, તેથી તમારી પાસેથી શુલ્ક લેવામાં આવશે નહીં. તમારી મફત અજમાયશ {date} સુધી ચાલુ રહેશે.",
-    "callMicrophoneAskMessage": "કૉલ્સ માટે Pangea Chat ને તમારા માઇક્રોફોનની જરૂર છે. તેને મંજૂરી આપવા માટે ટેપ કરો."
+    "callMicrophoneAskMessage": "કૉલ્સ માટે Pangea Chat ને તમારા માઇક્રોફોનની જરૂર છે. તેને મંજૂરી આપવા માટે ટેપ કરો.",
+    "courseInviteWelcomeHint": "તમારો કોર્સ રાહ જોઈ રહ્યો છે. {email} વડે તમારું એકાઉન્ટ બનાવો.",
+    "courseInviteSignupHint": "તમારો કોર્સ {email} માટે સેટ કરવામાં આવ્યો હતો.",
+    "invitedEmailFieldHint": "આ એ સરનામું છે જેના પર તમને કોર્સનું આમંત્રણ મોકલવામાં આવ્યું હતું."
 }

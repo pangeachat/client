@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-21 12:13:10.803756",
+    "@@last_modified": "2026-12-21 16:04:41.277991",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Ombi la gumzo limetumwa",
     "activityCallAcceptChatRequest": "Kubali ombi la gumzo",
     "cancelDescriptionPlanNotStarted": "Mpango wako wa kulipia bado haujaanza, kwa hivyo hutatozwa. Jaribio lako la bure litaendelea hadi {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat inahitaji maikrofoni yako kwa ajili ya simu. Gusa ili kuruhusu."
+    "callMicrophoneAskMessage": "Pangea Chat inahitaji maikrofoni yako kwa ajili ya simu. Gusa ili kuruhusu.",
+    "courseInviteWelcomeHint": "Kozi yako inakusubiri. Fungua akaunti yako ukitumia {email}.",
+    "courseInviteSignupHint": "Kozi yako iliandaliwa kwa {email}.",
+    "invitedEmailFieldHint": "Hii ndiyo anwani ambayo mwaliko wako wa kozi ulitumwa."
 }

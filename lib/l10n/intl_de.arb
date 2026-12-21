@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-21 12:13:02.549541",
+    "@@last_modified": "2026-12-21 16:04:32.251127",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10020,5 +10020,8 @@
     "activityCallChatRequestSent": "Chat-Anfrage gesendet",
     "activityCallAcceptChatRequest": "Chat-Anfrage annehmen",
     "cancelDescriptionPlanNotStarted": "Ihr kostenpflichtiger Plan hat noch nicht begonnen, daher wird Ihnen nichts berechnet. Ihre kostenlose Testphase läuft noch bis zum {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat benötigt Ihr Mikrofon für Anrufe. Tippen Sie, um dies zuzulassen."
+    "callMicrophoneAskMessage": "Pangea Chat benötigt Ihr Mikrofon für Anrufe. Tippen Sie, um dies zuzulassen.",
+    "courseInviteWelcomeHint": "Dein Kurs wartet. Erstelle dein Konto mit {email}.",
+    "courseInviteSignupHint": "Dein Kurs wurde für {email} eingerichtet.",
+    "invitedEmailFieldHint": "Dies ist die Adresse, an die deine Kurseinladung gesendet wurde."
 }

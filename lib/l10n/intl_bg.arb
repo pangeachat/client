@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-21 12:13:01.793977",
+    "@@last_modified": "2026-12-21 16:04:31.412873",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Заявката за чат е изпратена",
     "activityCallAcceptChatRequest": "Приемане на заявка за чат",
     "cancelDescriptionPlanNotStarted": "Вашият платен план все още не е започнал, така че няма да бъдете таксувани. Безплатният ви пробен период продължава до {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat се нуждае от микрофона ви за разговори. Докоснете, за да разрешите."
+    "callMicrophoneAskMessage": "Pangea Chat се нуждае от микрофона ви за разговори. Докоснете, за да разрешите.",
+    "courseInviteWelcomeHint": "Курсът ви очаква. Създайте своя акаунт с {email}.",
+    "courseInviteSignupHint": "Курсът ви е настроен за {email}.",
+    "invitedEmailFieldHint": "Това е адресът, на който е изпратена поканата за курса."
 }

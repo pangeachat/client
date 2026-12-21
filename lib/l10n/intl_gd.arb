@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-21 12:13:03.797360",
+    "@@last_modified": "2026-12-21 16:04:34.130995",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Iarrtas cabadaich air a chur",
     "activityCallAcceptChatRequest": "Gabh ri iarrtas cabadaich",
     "cancelDescriptionPlanNotStarted": "Chan eil am plana pàighte agad air tòiseachadh fhathast, mar sin cha tèid cosgais a chur ort. Leanaidh an deuchainn an-asgaidh agad gu {date}.",
-    "callMicrophoneAskMessage": "Tha feum aig Pangea Chat air a’ mhicreofon agad airson gairmean. Tap air gus a cheadachadh."
+    "callMicrophoneAskMessage": "Tha feum aig Pangea Chat air a’ mhicreofon agad airson gairmean. Tap air gus a cheadachadh.",
+    "courseInviteWelcomeHint": "Tha do chùrsa a' feitheamh. Cruthaich do chunntas le {email}.",
+    "courseInviteSignupHint": "Chaidh do chùrsa a stèidheachadh airson {email}.",
+    "invitedEmailFieldHint": "Seo an seòladh dhan deach cuireadh a' chùrsa agad a chur."
 }

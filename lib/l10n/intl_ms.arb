@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-21 12:13:07.514305",
+    "@@last_modified": "2026-12-21 16:04:37.699889",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Permintaan sembang dihantar",
     "activityCallAcceptChatRequest": "Terima permintaan sembang",
     "cancelDescriptionPlanNotStarted": "Pelan berbayar anda belum bermula, jadi anda tidak akan dicaj. Percubaan percuma anda diteruskan sehingga {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat memerlukan mikrofon anda untuk panggilan. Ketik untuk membenarkannya."
+    "callMicrophoneAskMessage": "Pangea Chat memerlukan mikrofon anda untuk panggilan. Ketik untuk membenarkannya.",
+    "courseInviteWelcomeHint": "Kursus anda sedang menunggu. Cipta akaun anda dengan {email}.",
+    "courseInviteSignupHint": "Kursus anda telah disediakan untuk {email}.",
+    "invitedEmailFieldHint": "Ini ialah alamat yang jemputan kursus anda dihantar."
 }

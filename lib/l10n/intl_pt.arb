@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:08.288220",
+    "@@last_modified": "2026-12-21 16:04:39.234537",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10971,5 +10971,8 @@
     "activityCallChatRequestSent": "Pedido de chat enviado",
     "activityCallAcceptChatRequest": "Aceitar pedido de chat",
     "cancelDescriptionPlanNotStarted": "Seu plano pago ainda não começou, então você não será cobrado. Sua avaliação gratuita continua até {date}.",
-    "callMicrophoneAskMessage": "O Pangea Chat precisa do seu microfone para chamadas. Toque para permitir."
+    "callMicrophoneAskMessage": "O Pangea Chat precisa do seu microfone para chamadas. Toque para permitir.",
+    "courseInviteWelcomeHint": "Seu curso está esperando. Crie sua conta com {email}.",
+    "courseInviteSignupHint": "Seu curso foi configurado para {email}.",
+    "invitedEmailFieldHint": "Este é o endereço para o qual o convite do seu curso foi enviado."
 }

@@ -3052,7 +3052,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-21 12:13:04.293116",
+    "@@last_modified": "2026-12-21 16:04:34.162767",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10659,5 +10659,8 @@
     "activityCallChatRequestSent": "चैट अनुरोध भेजा गया",
     "activityCallAcceptChatRequest": "चैट अनुरोध स्वीकार करें",
     "cancelDescriptionPlanNotStarted": "आपकी सशुल्क योजना अभी शुरू नहीं हुई है, इसलिए आपसे शुल्क नहीं लिया जाएगा। आपका निःशुल्क परीक्षण {date} तक जारी रहेगा।",
-    "callMicrophoneAskMessage": "कॉल के लिए पैंगिया चैट को आपके माइक्रोफ़ोन की आवश्यकता है। अनुमति देने के लिए टैप करें।"
+    "callMicrophoneAskMessage": "कॉल के लिए पैंगिया चैट को आपके माइक्रोफ़ोन की आवश्यकता है। अनुमति देने के लिए टैप करें।",
+    "courseInviteWelcomeHint": "आपका कोर्स इंतज़ार कर रहा है। {email} से अपना अकाउंट बनाएँ।",
+    "courseInviteSignupHint": "आपका कोर्स {email} के लिए सेट अप किया गया था।",
+    "invitedEmailFieldHint": "यह वह पता है जिस पर आपके कोर्स का आमंत्रण भेजा गया था।"
 }

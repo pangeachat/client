@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:03.325275",
+    "@@last_modified": "2026-12-21 16:04:33.321422",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10121,5 +10121,8 @@
     "activityCallChatRequestSent": "درخواست چت ارسال شد",
     "activityCallAcceptChatRequest": "پذیرفتن درخواست چت",
     "cancelDescriptionPlanNotStarted": "طرح پولی شما هنوز شروع نشده است، بنابراین هزینه‌ای از شما کسر نخواهد شد. دوره آزمایشی رایگان شما تا {date} ادامه دارد.",
-    "callMicrophoneAskMessage": "Pangea Chat برای تماس‌ها به میکروفون شما نیاز دارد. برای اجازه دادن ضربه بزنید."
+    "callMicrophoneAskMessage": "Pangea Chat برای تماس‌ها به میکروفون شما نیاز دارد. برای اجازه دادن ضربه بزنید.",
+    "courseInviteWelcomeHint": "دوره شما در انتظار است. حساب کاربری خود را با {email} ایجاد کنید.",
+    "courseInviteSignupHint": "دوره شما برای {email} تنظیم شده است.",
+    "invitedEmailFieldHint": "این آدرسی است که دعوت‌نامه دوره شما به آن ارسال شده است."
 }

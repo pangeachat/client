@@ -2926,7 +2926,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-21 12:13:06.540477",
+    "@@last_modified": "2026-12-21 16:04:37.268003",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10808,5 +10808,8 @@
     "activityCallChatRequestSent": "Pokalbio užklausa išsiųsta",
     "activityCallAcceptChatRequest": "Priimti pokalbio užklausą",
     "cancelDescriptionPlanNotStarted": "Jūsų mokamas planas dar neprasidėjo, todėl mokestis nebus nuskaičiuotas. Jūsų nemokamas bandomasis laikotarpis tęsis iki {date}.",
-    "callMicrophoneAskMessage": "„Pangea Chat“ reikalingas jūsų mikrofonas skambučiams. Bakstelėkite, kad leistumėte."
+    "callMicrophoneAskMessage": "„Pangea Chat“ reikalingas jūsų mikrofonas skambučiams. Bakstelėkite, kad leistumėte.",
+    "courseInviteWelcomeHint": "Jūsų kursas laukia. Susikurkite paskyrą su {email}.",
+    "courseInviteSignupHint": "Jūsų kursas buvo nustatytas {email}.",
+    "invitedEmailFieldHint": "Tai yra adresas, kuriuo buvo išsiųstas jūsų kvietimas į kursą."
 }

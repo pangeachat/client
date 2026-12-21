@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-21 12:13:06.607605",
+    "@@last_modified": "2026-12-21 16:04:37.001418",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "ສົ່ງຄຳຮ້ອງຂໍສົນທະນາແລ້ວ",
     "activityCallAcceptChatRequest": "ຍອມຮັບຄຳຂໍສົນທະນາ",
     "cancelDescriptionPlanNotStarted": "ແຜນການຊໍາລະເງິນຂອງທ່ານຍັງບໍ່ທັນເລີ່ມຕົ້ນເທື່ອ, ສະນັ້ນທ່ານຈະບໍ່ຖືກຮຽກເກັບເງິນ. ການທົດລອງໃຊ້ຟຣີຂອງທ່ານຈະສືບຕໍ່ຈົນຮອດວັນທີ {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat ຕ້ອງການໄມໂຄຣໂຟນຂອງທ່ານສຳລັບການໂທ. ແຕະເພື່ອອະນຸຍາດ."
+    "callMicrophoneAskMessage": "Pangea Chat ຕ້ອງການໄມໂຄຣໂຟນຂອງທ່ານສຳລັບການໂທ. ແຕະເພື່ອອະນຸຍາດ.",
+    "courseInviteWelcomeHint": "ຫຼັກສູດຂອງທ່ານກຳລັງລໍຖ້າຢູ່. ສ້າງບັນຊີຂອງທ່ານດ້ວຍ {email}.",
+    "courseInviteSignupHint": "ຫຼັກສູດຂອງທ່ານຖືກຕັ້ງຄ່າສຳລັບ {email}.",
+    "invitedEmailFieldHint": "ນີ້ແມ່ນທີ່ຢູ່ທີ່ຄຳເຊີນເຂົ້າຮ່ວມຫຼັກສູດຂອງທ່ານຖືກສົ່ງໄປ."
 }

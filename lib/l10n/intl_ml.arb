@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-21 12:13:07.057793",
+    "@@last_modified": "2026-12-21 16:04:37.407781",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "ചാറ്റ് അഭ്യർത്ഥന അയച്ചു",
     "activityCallAcceptChatRequest": "ചാറ്റ് അഭ്യർത്ഥന അംഗീകരിക്കുക",
     "cancelDescriptionPlanNotStarted": "നിങ്ങളുടെ പെയ്ഡ് പ്ലാൻ ഇതുവരെ ആരംഭിച്ചിട്ടില്ല, അതിനാൽ നിങ്ങൾക്ക് നിരക്ക് ഈടാക്കില്ല. നിങ്ങളുടെ സൗജന്യ ട്രയൽ {date} വരെ തുടരും.",
-    "callMicrophoneAskMessage": "കോളുകൾക്കായി Pangea Chat-ന് നിങ്ങളുടെ മൈക്രോഫോൺ ആവശ്യമാണ്. അനുവദിക്കാൻ ടാപ്പ് ചെയ്യുക."
+    "callMicrophoneAskMessage": "കോളുകൾക്കായി Pangea Chat-ന് നിങ്ങളുടെ മൈക്രോഫോൺ ആവശ്യമാണ്. അനുവദിക്കാൻ ടാപ്പ് ചെയ്യുക.",
+    "courseInviteWelcomeHint": "നിങ്ങളുടെ കോഴ്‌സ് കാത്തിരിക്കുന്നു. {email} ഉപയോഗിച്ച് നിങ്ങളുടെ അക്കൗണ്ട് ഉണ്ടാക്കുക.",
+    "courseInviteSignupHint": "നിങ്ങളുടെ കോഴ്‌സ് {email} എന്നതിനായി സജ്ജീകരിച്ചിരിക്കുന്നു.",
+    "invitedEmailFieldHint": "നിങ്ങളുടെ കോഴ്‌സ് ക്ഷണം അയച്ച വിലാസം ഇതാണ്."
 }

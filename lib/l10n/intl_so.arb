@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-21 12:13:09.525724",
+    "@@last_modified": "2026-12-21 16:04:40.715820",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Codsi sheekeysi waa la diray",
     "activityCallAcceptChatRequest": "Aqbal codsiga sheekaysiga",
     "cancelDescriptionPlanNotStarted": "Qorshahaaga lacagta ah weli ma bilaaban, markaa lacag lagama qaadi doono. Tijaabadaada bilaashka ah waxay sii soconaysaa ilaa {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat waxa ay u baahan tahay makarafoonkaaga wicitaanada. Taabo si aad u ogolaato."
+    "callMicrophoneAskMessage": "Pangea Chat waxa ay u baahan tahay makarafoonkaaga wicitaanada. Taabo si aad u ogolaato.",
+    "courseInviteWelcomeHint": "Koorsadaadu waa diyaar. Ku samee akoonkaaga {email}.",
+    "courseInviteSignupHint": "Koorsadaada waxaa loo diyaariyay {email}.",
+    "invitedEmailFieldHint": "Tani waa cinwaanka iimaylka ee laguugu soo diray martiqaadka koorsada."
 }

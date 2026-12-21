@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-21 12:13:03.160712",
+    "@@last_modified": "2026-12-21 16:04:32.917628",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10030,5 +10030,8 @@
     "activityCallChatRequestSent": "Vestluskutse saadetud",
     "activityCallAcceptChatRequest": "Nõustu vestluse kutsega",
     "cancelDescriptionPlanNotStarted": "Teie tasuline pakett pole veel alanud, seega teilt tasu ei võeta. Teie tasuta prooviperiood jätkub kuni {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat vajab kõnede jaoks teie mikrofoni. Puudutage lubamiseks."
+    "callMicrophoneAskMessage": "Pangea Chat vajab kõnede jaoks teie mikrofoni. Puudutage lubamiseks.",
+    "courseInviteWelcomeHint": "Sinu kursus ootab. Loo oma konto aadressiga {email}.",
+    "courseInviteSignupHint": "Sinu kursus seadistati aadressile {email}.",
+    "invitedEmailFieldHint": "See on aadress, kuhu sinu kursusekutse saadeti."
 }

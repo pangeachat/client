@@ -387,10 +387,7 @@ void main() {
       expect(find.text('Join Spanish 101'), findsOneWidget);
       // #10105: the sign-up page names the address the course was set up
       // for, without saying another address cannot claim it.
-      expect(
-        find.text('Your course was set up for $invited.'),
-        findsOneWidget,
-      );
+      expect(find.text('Your course was set up for $invited.'), findsOneWidget);
       expect(
         tester.getTopLeft(find.text('With Email')).dy,
         lessThan(tester.getTopLeft(find.text('With Apple')).dy),
@@ -404,9 +401,7 @@ void main() {
       await pumpLanding(tester, landing());
       expect(find.text('Join Spanish 101'), findsOneWidget);
       expect(
-        find.text(
-          'Your course is waiting. Create your account with $invited.',
-        ),
+        find.text('Your course is waiting. Create your account with $invited.'),
         findsOneWidget,
       );
       await tester.pumpWidget(const SizedBox());

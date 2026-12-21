@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-21 12:13:04.531463",
+    "@@last_modified": "2026-12-21 16:04:34.555124",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Demann chat voye",
     "activityCallAcceptChatRequest": "Aksepte demann chat",
     "cancelDescriptionPlanNotStarted": "Plan peye ou a poko kòmanse, kidonk ou p ap chaje. Esè gratis ou a ap kontinye jiska {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat bezwen mikwofòn ou pou apèl. Tape pou pèmèt li."
+    "callMicrophoneAskMessage": "Pangea Chat bezwen mikwofòn ou pou apèl. Tape pou pèmèt li.",
+    "courseInviteWelcomeHint": "Kou ou a ap tann. Kreye kont ou ak {email}.",
+    "courseInviteSignupHint": "Kou ou a te mete sou pye pou {email}.",
+    "invitedEmailFieldHint": "Sa a se adrès kote envitasyon kou ou a te voye."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-21 12:13:06.003574",
+    "@@last_modified": "2026-12-21 16:04:36.145830",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Chat request don send",
     "activityCallAcceptChatRequest": "Aksept chat rikwes",
     "cancelDescriptionPlanNotStarted": "Yu pe plan nɔ stat yet, so dɛn nɔ go chaj yu. Yu fri trayal go kɔntinyu te {date}.",
-    "callMicrophoneAskMessage": "Pangea Chat nid yu maykrofon fɔ kɔl dɛn. Tap fɔ alaw am."
+    "callMicrophoneAskMessage": "Pangea Chat nid yu maykrofon fɔ kɔl dɛn. Tap fɔ alaw am.",
+    "courseInviteWelcomeHint": "Yu kɔs de wet yu. Mek yu akawnt wit {email}.",
+    "courseInviteSignupHint": "Yu kɔs dɔn set fɔ {email}.",
+    "invitedEmailFieldHint": "Dis na di adres we dɛn sɛn yu kɔs invitɛshɔn to."
 }

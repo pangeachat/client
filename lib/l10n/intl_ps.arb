@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-21 12:13:08.429694",
+    "@@last_modified": "2026-12-21 16:04:41.610443",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "د خبرو اترو غوښتنه واستول شوه",
     "activityCallAcceptChatRequest": "د خبرو اترو غوښتنه ومنئ",
     "cancelDescriptionPlanNotStarted": "ستاسو تادیه شوی پلان تر اوسه نه دی پیل شوی، نو تاسو به چارج نه شئ. ستاسو وړیا آزموینه تر {date} پورې دوام لري.",
-    "callMicrophoneAskMessage": "پنګیا چټ ستاسو مایکروفون د زنګونو لپاره غواړي. د اجازې ورکولو لپاره ټایپ کړئ."
+    "callMicrophoneAskMessage": "پنګیا چټ ستاسو مایکروفون د زنګونو لپاره غواړي. د اجازې ورکولو لپاره ټایپ کړئ.",
+    "courseInviteWelcomeHint": "ستاسو کورس په تمه دی. خپل حساب د {email} سره جوړ کړئ.",
+    "courseInviteSignupHint": "ستاسو کورس د {email} لپاره تنظیم شوی و.",
+    "invitedEmailFieldHint": "دا هغه پته ده چې ستاسو د کورس بلنه ورته لیږل شوې وه."
 }

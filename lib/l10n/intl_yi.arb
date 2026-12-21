@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-21 12:13:12.032453",
+    "@@last_modified": "2026-12-21 16:04:42.783983",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "שמועס בעטן געשיקט",
     "activityCallAcceptChatRequest": "אָננעמען שמועס־פֿאַרבעטונג",
     "cancelDescriptionPlanNotStarted": "אײַער באַצאָלטער פּלאַן האָט נאָך נישט אָנגעהויבן, אַזוי איר וועט נישט באַשולדיקט ווערן. אײַער פֿרײַע פּראָבע גייט ווײַטער ביז {date}.",
-    "callMicrophoneAskMessage": "פּאַנגעאַ טשאַט דאַרף דיין מיקראָפאָן פֿאַר רופן. דרוק צו דערלויבן."
+    "callMicrophoneAskMessage": "פּאַנגעאַ טשאַט דאַרף דיין מיקראָפאָן פֿאַר רופן. דרוק צו דערלויבן.",
+    "courseInviteWelcomeHint": "דיין קורס וואַרט. שאַפֿן דיין חשבון מיט {email}.",
+    "courseInviteSignupHint": "דיין קורס איז איינגעשטעלט געוואָרן פֿאַר {email}.",
+    "invitedEmailFieldHint": "דאָס איז דער אַדרעס צו וועלכן דיין קורס אינוויטאַציע איז געשיקט געוואָרן."
 }

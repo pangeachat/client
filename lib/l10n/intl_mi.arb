@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-21 12:13:07.061565",
+    "@@last_modified": "2026-12-21 16:04:37.361924",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "Kua tukuna te tono kōrerorero",
     "activityCallAcceptChatRequest": "Whakaae ki te tono kōrerorero",
     "cancelDescriptionPlanNotStarted": "Kāore anō tō mahere utu kia tīmata, nō reira e kore koe e utua. Ka haere tonu tō wā whakamātautau kore utu āpōpō {date}.",
-    "callMicrophoneAskMessage": "Me whai hopuoro a Pangea Chat mō ngā waea. Pāwhiritia kia whakaaetia."
+    "callMicrophoneAskMessage": "Me whai hopuoro a Pangea Chat mō ngā waea. Pāwhiritia kia whakaaetia.",
+    "courseInviteWelcomeHint": "Kei te tatari tō akoranga. Waihangahia tō pūkete ki {email}.",
+    "courseInviteSignupHint": "I whakatūria tō akoranga mō {email}.",
+    "invitedEmailFieldHint": "Koinei te wāhitau i tukuna ai tō pōwhiri akoranga."
 }

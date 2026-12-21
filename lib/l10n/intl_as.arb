@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-21 12:13:01.926962",
+    "@@last_modified": "2026-12-21 16:04:31.734032",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2663,5 +2663,8 @@
     "activityCallChatRequestSent": "চাট অনুৰোধ পঠিওৱা হ'ল",
     "activityCallAcceptChatRequest": "চাট অনুৰোধ গ্ৰহণ কৰক",
     "cancelDescriptionPlanNotStarted": "আপোনাৰ সशुल्क পৰিকল্পনা এতিয়ালৈকে আৰম্ভ হোৱা নাই, সেয়েহে আপোনাক কোনো মাচুল লোৱা নহ’ব। আপোনাৰ বিনামূলীয়া পৰীক্ষণ {date} লৈকে চলি থাকিব।",
-    "callMicrophoneAskMessage": "কলৰ বাবে পেংগিয়া চেটক আপোনাৰ মাইক্ৰ'ফোনৰ প্ৰয়োজন। অনুমতি দিবলৈ টেপ কৰক।"
+    "callMicrophoneAskMessage": "কলৰ বাবে পেংগিয়া চেটক আপোনাৰ মাইক্ৰ'ফোনৰ প্ৰয়োজন। অনুমতি দিবলৈ টেপ কৰক।",
+    "courseInviteWelcomeHint": "আপোনাৰ পাঠ্যক্ৰম অপেক্ষাৰত। {email} ৰ সৈতে আপোনাৰ একাউণ্ট সৃষ্টি কৰক।",
+    "courseInviteSignupHint": "আপোনাৰ পাঠ্যক্ৰম {email} ৰ বাবে ছেট আপ কৰা হৈছিল।",
+    "invitedEmailFieldHint": "এই ঠিকনালৈ আপোনাৰ পাঠ্যক্ৰমৰ আমন্ত্ৰণ পঠিওৱা হৈছিল।"
 }

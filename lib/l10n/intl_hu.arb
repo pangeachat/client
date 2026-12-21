@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-21 12:13:04.649731",
+    "@@last_modified": "2026-12-21 16:04:34.566220",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10136,5 +10136,8 @@
     "activityCallChatRequestSent": "Csevegési kérelem elküldve",
     "activityCallAcceptChatRequest": "Csevegési kérelem elfogadása",
     "cancelDescriptionPlanNotStarted": "A fizetős csomagod még nem indult el, így nem terhelünk meg. Az ingyenes próbaverziód {date}-ig folytatódik.",
-    "callMicrophoneAskMessage": "A Pangea Chat-nek szüksége van a mikrofonodra a hívásokhoz. Koppints az engedélyezéshez."
+    "callMicrophoneAskMessage": "A Pangea Chat-nek szüksége van a mikrofonodra a hívásokhoz. Koppints az engedélyezéshez.",
+    "courseInviteWelcomeHint": "A kurzusod vár. Hozz létre fiókot a következő e-mail címmel: {email}.",
+    "courseInviteSignupHint": "A kurzusod beállítása megtörtént a következő e-mail címre: {email}.",
+    "invitedEmailFieldHint": "Erre a címre küldtük a kurzusmeghívót."
 }
