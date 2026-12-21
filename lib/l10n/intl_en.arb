@@ -5951,18 +5951,6 @@
     "@watchOnYoutube": {
         "description": "Button beside the note that an activity video won't play here. It opens the video in the YouTube app or the browser. YouTube is a brand name; keep it as is."
     },
-    "joinWithYourCode": "Join with your code",
-    "@joinWithYourCode": {
-        "description": "Title of the dialog a signed-out visitor sees on the welcome screen after opening a join link. The code may be for a course or for an activity, and the app can't tell which before sign-in, so don't name either."
-    },
-    "joinCodeJoinExplanation": "Log in or sign up, and we'll use your code to add you automatically.",
-    "@joinCodeJoinExplanation": {
-        "description": "Body of the dialog a signed-out visitor sees after opening a join link, telling them the saved code will join them once they sign in. The code may be for a course or for an activity, so don't name either."
-    },
-    "joinCodeLabel": "Code",
-    "@joinCodeLabel": {
-        "description": "Label shown before the join code itself (a short code like k7m2qa9) in the welcome dialog."
-    },
     "joinCodeSaved": "Code {code} saved",
     "@joinCodeSaved": {
         "description": "Heading of the card on the sign-up and login pages telling a signed-out visitor their join code was kept. The code may be for a course or for an activity, so don't name either.",
@@ -6519,6 +6507,28 @@
                 "type": "String"
             }
         }
+    },
+    "courseInviteWelcomeHint": "Your course is waiting. Create your account with {email}.",
+    "@courseInviteWelcomeHint": {
+        "description": "Line on the course card on the welcome screen, before Get started and Login, when a teacher opened the link to a course made for them. The placeholder is the email address the course was requested from, which the course is linked to.",
+        "placeholders": {
+            "email": {
+                "type": "String"
+            }
+        }
+    },
+    "courseInviteSignupHint": "Your course is linked to {email}. Sign up with this address to claim it.",
+    "@courseInviteSignupHint": {
+        "description": "Line on the same course card on the sign-up page, for a teacher who opened the link to a course made for them. Claiming makes the course theirs. The placeholder is the email address the course is linked to.",
+        "placeholders": {
+            "email": {
+                "type": "String"
+            }
+        }
+    },
+    "invitedEmailFieldHint": "This is the address your course invitation was sent to.",
+    "@invitedEmailFieldHint": {
+        "description": "Helper line under the email field of the sign-up form, shown while the field holds the address a course invitation was sent to (a teacher's course or a student's seat), which the form filled in."
     },
     "courseInviteOtherEmailMessage": "You'll still join the course.",
     "@courseInviteOtherEmailMessage": {

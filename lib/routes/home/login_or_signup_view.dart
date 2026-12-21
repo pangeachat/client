@@ -11,9 +11,10 @@ import 'package:go_router/go_router.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
+import 'package:fluffychat/features/student_invitations/invitation_notice.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/whole_word_text.dart';
-import 'package:fluffychat/routes/home/class_code_dialog.dart';
+import 'package:fluffychat/routes/home/class_code_notice.dart';
 import 'package:fluffychat/routes/home/pangea_logo_svg.dart';
 import 'package:fluffychat/utils/text_scaler_extension.dart';
 
@@ -35,18 +36,23 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
 
   int _currentIndex = 0;
 
-  @override
-  void initState() {
-    super.initState();
+  /// The card for a visitor who arrived with a link, or null without one.
+  Widget? get _arrival {
     final joinCode = SpaceCodeRepo.pendingJoinCode;
-    if (joinCode == null) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      showDialog(
-        context: context,
-        builder: (context) => ClassCodeDialog(code: joinCode),
+    final invitation = SpaceCodeRepo.arrivedInvitation;
+    final codeCard = joinCode == null ? null : ClassCodeNotice(code: joinCode);
+    if (invitation != null) {
+      return InvitationNotice(
+        key: ValueKey(invitation.invitationId),
+        pending: invitation,
+        place: InvitationNoticePlace.welcome,
+        onDropped: () {
+          if (mounted) setState(() {});
+        },
+        fallback: codeCard ?? const SizedBox.shrink(),
       );
-    });
+    }
+    return codeCard;
   }
 
   /// Slide 1 carries the brand line inside its image, so it has no headline.
@@ -141,6 +147,22 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
                     ),
                   ),
                   const SizedBox(height: 24.0),
+                  // A visitor who arrived with a link sees here what it is
+                  // for, before choosing Get started or Login: the course
+                  // and the address to use, or that a code was kept. It
+                  // replaces the "Join with your code" pop-up, which read as
+                  // one more step (signup-and-login.instructions.md §
+                  // Arriving with a class code; client#10105).
+                  if (_arrival case final arrival?)
+                    Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 400),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+                          child: arrival,
+                        ),
+                      ),
+                    ),
                   Center(
                     child: Container(
                       // Grows with the buttons' text, so their labels keep to

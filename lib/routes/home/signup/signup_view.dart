@@ -92,6 +92,7 @@ class SignupPageView extends StatelessWidget {
                         InvitationNotice(
                           key: ValueKey(invitation.invitationId),
                           pending: invitation,
+                          place: InvitationNoticePlace.signup,
                           api: controller.widget.invitationApi,
                           onDropped: controller.onInvitationDropped,
                           fallback: joinCode == null

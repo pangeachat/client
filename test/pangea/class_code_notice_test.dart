@@ -9,14 +9,14 @@ import 'package:get_storage/get_storage.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/routes/home/class_code_dialog.dart';
 import 'package:fluffychat/routes/home/class_code_notice.dart';
 import 'package:fluffychat/routes/home/login_or_signup_view.dart';
 
 /// #9277: a signed-out visitor who opened a class link is told the code was
 /// kept (signup-and-login.instructions.md § Arriving with a class code) — a
-/// dialog on arrival at the landing, a card on the signup and login pages —
-/// and nothing here uses the code up. #9527: an activity session's link
+/// card on the landing, above Get started, and on the signup and login pages —
+/// and nothing here uses the code up. #10105: the landing shows that card in
+/// place of the "Join with your code" dialog, which read as one more step. #9527: an activity session's link
 /// carries the same kind of code, and the code can't be looked up before
 /// sign-in, so neither says the code is a course's.
 void main() {
@@ -39,38 +39,6 @@ void main() {
     supportedLocales: L10n.supportedLocales,
     home: home,
   );
-
-  testWidgets('the dialog names the code, and Got it! closes it', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      app(
-        Builder(
-          builder: (context) => TextButton(
-            onPressed: () => showDialog(
-              context: context,
-              builder: (_) => const ClassCodeDialog(code: code),
-            ),
-            child: const Text('open'),
-          ),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('open'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Join with your code'), findsOneWidget);
-    expect(find.text(code), findsOneWidget);
-    expect(
-      find.textContaining(RegExp('course', caseSensitive: false)),
-      findsNothing,
-    );
-
-    await tester.tap(find.text('Got it!'));
-    await tester.pumpAndSettle();
-    expect(find.byType(ClassCodeDialog), findsNothing);
-  });
 
   testWidgets('the notice names the saved code', (tester) async {
     await tester.pumpWidget(
@@ -95,17 +63,16 @@ void main() {
     Future<void> unmount(WidgetTester tester) =>
         tester.pumpWidget(const SizedBox());
 
-    testWidgets('opens the dialog when a class link is pending, and '
-        'dismissing it keeps the code', (tester) async {
+    testWidgets('shows the saved-code card and no dialog when a class link '
+        'is pending, and keeps the code', (tester) async {
       await tester.runAsync(
         () => SpaceCodeRepo.setDestination(PRoutes.joinWithCode(code)),
       );
       await pumpLanding(tester);
-      expect(find.byType(ClassCodeDialog), findsOneWidget);
-
-      await tester.tap(find.text('Got it!'));
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      expect(find.byType(ClassCodeDialog), findsNothing);
+      expect(find.byType(ClassCodeNotice), findsOneWidget);
+      expect(find.text('Code $code saved'), findsOneWidget);
+      expect(find.byType(Dialog), findsNothing);
+      expect(find.text('Join with your code'), findsNothing);
       expect(SpaceCodeRepo.pendingJoinCode, code);
       await unmount(tester);
     });
@@ -126,13 +93,14 @@ void main() {
       semantics.dispose();
     });
 
-    testWidgets('opens nothing when no class code is pending', (tester) async {
+    testWidgets('shows no card when no class code is pending', (tester) async {
       await tester.runAsync(
         () => SpaceCodeRepo.setDestination('/?right=settings'),
       );
       await pumpLanding(tester);
       expect(find.text('Get started'), findsOneWidget);
-      expect(find.byType(ClassCodeDialog), findsNothing);
+      expect(find.byType(ClassCodeNotice), findsNothing);
+      expect(find.byType(Dialog), findsNothing);
       await unmount(tester);
     });
   });

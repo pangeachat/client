@@ -50,6 +50,7 @@ class SignupPageController extends State<SignupPage> {
   /// The invitation the visitor arrived with, and the address it names.
   PendingInvitation? _invitation;
   String? _invitedEmail;
+  bool _showedInvitedHint = false;
 
   @override
   void initState() {
@@ -68,6 +69,11 @@ class SignupPageController extends State<SignupPage> {
     emailController.addListener(() {
       _setStateOnTextChange(emailText, emailController.text);
       emailText = emailController.text;
+      // The line under the field says why the invited address is there, so
+      // it comes and goes as the address is kept or changed.
+      if (emailIsInvited != _showedInvitedHint) {
+        setState(() => _showedInvitedHint = emailIsInvited);
+      }
     });
 
     _setPreviousLoginMethod();
@@ -272,6 +278,14 @@ class SignupPageController extends State<SignupPage> {
     }
     if (!mounted || emailController.text.isNotEmpty) return;
     emailController.text = _invitedEmail ?? '';
+  }
+
+  /// Whether the email field holds the address the invitation was sent to,
+  /// so the form can say why it is filled in.
+  bool get emailIsInvited {
+    final invited = _invitedEmail;
+    return invited != null &&
+        emailController.text.trim().toLowerCase() == invited.toLowerCase();
   }
 
   /// Whether to go on signing up: asks first when the typed address is not the

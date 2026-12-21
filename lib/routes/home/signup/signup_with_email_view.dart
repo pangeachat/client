@@ -72,6 +72,10 @@ class SignupWithEmailView extends StatelessWidget {
                         controller: controller.emailController,
                         decoration: InputDecoration(
                           labelText: L10n.of(context).yourEmail,
+                          helperText: controller.emailIsInvited
+                              ? L10n.of(context).invitedEmailFieldHint
+                              : null,
+                          helperMaxLines: 3,
                         ),
                         onTapOutside: (_) =>
                             FocusManager.instance.primaryFocus?.unfocus(),

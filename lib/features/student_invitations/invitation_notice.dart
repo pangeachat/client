@@ -8,8 +8,13 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/routes/home/join_course_badge.dart';
 
-/// The invitation card on the sign-up and login pages (SPEC §4 Student 3):
-/// the course name and invited address from the public hint, so a student
+/// Which page the invitation card is on, which picks a teacher's line: the
+/// welcome screen and the sign-up page say the course is linked to the
+/// address; the login page keeps the shorter line.
+enum InvitationNoticePlace { welcome, signup, login }
+
+/// The invitation card on the welcome, sign-up and login pages (SPEC §4
+/// Student 3): the course name and invited address from the public hint, so a student
 /// signs in with the address their teacher invited, and a teacher who opened a
 /// claim link with the one the course was requested from. Nothing is sent from
 /// here; a seat invitation is opened after sign-in.
@@ -26,9 +31,12 @@ class InvitationNotice extends StatefulWidget {
   /// treating the visitor as invited.
   final VoidCallback? onDropped;
 
+  final InvitationNoticePlace place;
+
   const InvitationNotice({
     super.key,
     required this.pending,
+    this.place = InvitationNoticePlace.signup,
     this.api,
     this.fallback = const SizedBox.shrink(),
     this.onDropped,
@@ -112,7 +120,14 @@ class _InvitationNoticeState extends State<InvitationNotice> {
                     Text(
                       widget.pending.claimCode == null
                           ? l10n.seatInviteEmailHint(invitedEmail)
-                          : l10n.courseInviteEmailHint(invitedEmail),
+                          : switch (widget.place) {
+                              InvitationNoticePlace.welcome =>
+                                l10n.courseInviteWelcomeHint(invitedEmail),
+                              InvitationNoticePlace.signup =>
+                                l10n.courseInviteSignupHint(invitedEmail),
+                              InvitationNoticePlace.login =>
+                                l10n.courseInviteEmailHint(invitedEmail),
+                            },
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
