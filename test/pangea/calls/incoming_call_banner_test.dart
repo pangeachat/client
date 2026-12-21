@@ -949,6 +949,42 @@ void main() {
       expect(declineSent(), isFalse);
     });
 
+    // Sync can put the ring up in the app before the call screen's own read
+    // is done; the refusal must still outlast that read.
+    testWidgets('an answer refused after sync put the ring up keeps it', (
+      tester,
+    ) async {
+      final room = heldChat();
+      callerMembership(room, present: true);
+      final screen = _FakeCallScreen();
+      await pumpBanner(tester, callScreen: screen);
+      await tester.runAsync(() async {
+        unawaited(
+          screen.receive(
+            MethodCall('incoming', {
+              'uuid': 'CALL-1',
+              'roomId': roomId,
+              'eventId': '\$ring',
+              'account': client.clientName,
+            }),
+          ),
+        );
+      });
+      client.onTimelineEvent.add(ring(room));
+      await tester.pump();
+      await tester.runAsync(() => screen.receive(answerWithoutMicrophone()));
+      await settleRead(tester);
+      await tester.pumpAndSettle();
+
+      expect(screen.toldMicrophoneOff, [r'$ring']);
+      expect(find.byKey(const ValueKey(r'$ring')), findsOneWidget);
+
+      callerMembership(room, present: false, id: r'$mem2');
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey(r'$ring')), findsNothing);
+      expect(screen.ended, isEmpty, reason: 'the call screen already ended it');
+    });
+
     // iOS turns the session off the moment the learner hangs up. LiveKit
     // touching it then, with the call still running, crashed WebRTC.
     testWidgets('a call answered there leaves the audio session to it', (
