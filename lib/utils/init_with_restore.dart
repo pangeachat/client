@@ -148,6 +148,17 @@ extension InitWithRestoreExtension on Client {
       if (sessionBackupString == null) {
         rethrow;
       }
+      // Reported here because a restore that works hides the failure: the
+      // caller sees a client that started. A restore that fails is
+      // rethrown below and reported by the caller as its own error.
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {
+          'client_name': clientName,
+          'reason': 'init_failed_restoring_from_backup',
+        },
+      );
 
       try {
         final sessionBackup = SessionBackup.fromJsonString(sessionBackupString);
