@@ -91,10 +91,15 @@ class ChatView extends StatelessWidget {
           space: space,
           source: ChatMenuSource.chatHeader,
         ),
+        // A leave or delete closes the panel from the chat page, not from
+        // this header: once the leave, or the kick a delete sends first,
+        // lands in sync, a session's seat is empty and the chat shows its
+        // start page in place of this header (#10223, as #9417 for the
+        // waiting room).
         onSelected: (action) => handleChatContextAction(
           action,
           context: context,
-          outerContext: context,
+          outerContext: controller.context,
           room: controller.room,
           space: space,
           source: ChatMenuSource.chatHeader,
