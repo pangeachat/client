@@ -251,7 +251,7 @@ class QuestObjectivesLoader {
   /// This course's progress is on its way (#9559): a joined course in the
   /// learner's language whose resolution hasn't landed, whose language's XP
   /// is still being read (start-up, a language switch), or whose resolution
-  /// was taken while the plan of a saved session it counts was still loading
+  /// was taken while the plan of a session it counts was still loading
   /// (#9606). Its circles and Mission header shimmer meanwhile rather than
   /// show a meter that is about to jump. False for a preview or a course in
   /// another language, which show no progress at all.
@@ -285,14 +285,14 @@ class QuestObjectivesLoader {
   /// publish that carries the XP. Null until this load's first.
   bool? _plansAwaited;
 
-  /// A plan this course's rings count is on its way: a saved session of one
-  /// of its activities — or, with a course Can-Do list, of any member of
-  /// their families — whose plan read is queued or in flight. A session's
-  /// goals come from its plan, and so does whether one saved before saves
-  /// were filed by language counts at all, so a ring drawn without it grows
-  /// once it lands.
+  /// A plan this course's rings count is on its way: a session of one of
+  /// its activities — or, with a course Can-Do list, of any member of their
+  /// families — whose plan read is queued or in flight. A session's goals
+  /// come from its plan, and so does whether one saved before saves were
+  /// filed by language counts at all, so a ring drawn without it grows once
+  /// it lands.
   bool get _countedPlanLoading {
-    final loading = client.savedSessionActivitiesLoadingPlan;
+    final loading = client.countedSessionActivitiesLoadingPlan;
     return loading.isNotEmpty &&
         filteredObjectiveGroups.any(
           (group) =>

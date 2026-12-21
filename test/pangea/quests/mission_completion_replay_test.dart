@@ -12,7 +12,7 @@ import 'package:fluffychat/features/quests/mission_room_xp.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
-import 'package:fluffychat/features/quests/saved_session_xp.dart';
+import 'package:fluffychat/features/quests/session_xp.dart';
 
 /// When a Mission that was complete before its course's progress record
 /// began first reached the threshold, replayed from history by the ring's
@@ -48,25 +48,38 @@ void main() {
     xp: xp,
   );
 
-  SavedSessionXp session(String roomId, DateTime savedAt, {int goalXp = 0}) =>
-      SavedSessionXp(
+  /// A session of 'a1' in [roomId], whose goals paying [goalXp] were last
+  /// awarded at [goalsAt].
+  SessionXp session(String roomId, {DateTime? goalsAt, int goalXp = 0}) =>
+      SessionXp(
         activityId: 'a1',
         roomId: roomId,
-        savedAt: savedAt,
         goalXp: goalXp,
+        goalsAt: goalsAt,
       );
 
-  DateTime? replay(List<OneConstructUse> uses, List<SavedSessionXp> sessions) =>
+  DateTime? replay(List<OneConstructUse> uses, List<SessionXp> sessions) =>
       MissionCompletionReplay(
         uses: uses,
         sessions: sessions,
       ).firstReached(outline, 'lo1');
 
-  test('a session counts from when it was saved, not when it was played', () {
+  // client#9698: a session counts as its XP is earned, saved or not.
+  test('a session\'s messages count from when they were sent', () {
+    expect(
+      replay(
+        [use(ConstructUseTypeEnum.wa, 100, day(1), roomId: 'r1')],
+        [session('r1')],
+      ),
+      day(1),
+    );
+  });
+
+  test('its goals count from when they were awarded', () {
     expect(
       replay(
         [use(ConstructUseTypeEnum.wa, 80, day(1), roomId: 'r1')],
-        [session('r1', day(3), goalXp: 50)],
+        [session('r1', goalsAt: day(3), goalXp: 50)],
       ),
       day(3),
     );
@@ -76,7 +89,7 @@ void main() {
     expect(
       replay(
         [use(ConstructUseTypeEnum.corLM, 60, day(2))],
-        [session('r1', day(1), goalXp: 50)],
+        [session('r1', goalsAt: day(1), goalXp: 50)],
       ),
       day(2),
     );
@@ -96,32 +109,32 @@ void main() {
     expect(
       replay(
         [
-          use(ConstructUseTypeEnum.wa, 100, day(1), roomId: 'r1'),
           use(ConstructUseTypeEnum.incLM, -30, day(1), roomId: 'r1'),
+          use(ConstructUseTypeEnum.wa, 100, day(2), roomId: 'r1'),
         ],
-        [session('r1', day(2))],
+        [session('r1')],
       ),
       day(2),
     );
   });
 
-  test('practice credited to a session after it was saved counts then', () {
+  test('practice credited to a session later counts then', () {
     expect(
       replay(
         [
           use(ConstructUseTypeEnum.wa, 60, day(1), roomId: 'r1'),
           use(ConstructUseTypeEnum.corLM, 50, day(4), roomId: 'r1'),
         ],
-        [session('r1', day(2))],
+        [session('r1')],
       ),
       day(4),
     );
   });
 
-  test('a room that is not a saved session counts nothing', () {
+  test('a room that is not one of the learner\'s sessions counts nothing', () {
     expect(
       replay([
-        use(ConstructUseTypeEnum.wa, 500, day(1), roomId: 'unsaved'),
+        use(ConstructUseTypeEnum.wa, 500, day(1), roomId: 'left'),
       ], const []),
       isNull,
     );
@@ -151,28 +164,23 @@ void main() {
     );
     final replay = MissionCompletionReplay(
       uses: [use(ConstructUseTypeEnum.wa, 100, day(1), roomId: 'r1')],
-      sessions: [
-        SavedSessionXp(
+      sessions: const [
+        SessionXp(
           activityId: 'a1-copy',
           roomId: 'r1',
-          savedAt: day(2),
           goalXp: 0,
+          goalsAt: null,
         ),
       ],
     );
-    expect(replay.firstReached(withCopy, 'lo1'), day(2));
+    expect(replay.firstReached(withCopy, 'lo1'), day(1));
   });
 
   test('a session of another Mission\'s activity counts nothing', () {
     final replay = MissionCompletionReplay(
       uses: [use(ConstructUseTypeEnum.wa, 100, day(1), roomId: 'r1')],
       sessions: [
-        SavedSessionXp(
-          activityId: 'b1',
-          roomId: 'r1',
-          savedAt: day(2),
-          goalXp: 50,
-        ),
+        SessionXp(activityId: 'b1', roomId: 'r1', goalXp: 50, goalsAt: day(2)),
       ],
     );
     expect(replay.firstReached(outline, 'lo1'), isNull);
@@ -219,7 +227,7 @@ void main() {
       DateTime moment,
       CourseLoOutline outline,
       List<OneConstructUse> uses,
-      List<SavedSessionXp> sessions,
+      List<SessionXp> sessions,
       String missionId,
     ) {
       final usesThen = [
@@ -231,11 +239,12 @@ void main() {
         outlines: [outline],
         xpByActivity: sumXpByActivity([
           for (final s in sessions)
-            if (!s.savedAt.isAfter(moment))
-              (
-                activityId: s.activityId,
-                xp: (credited[s.roomId] ?? 0) + s.goalXp,
-              ),
+            (
+              activityId: s.activityId,
+              xp:
+                  (credited[s.roomId] ?? 0) +
+                  (s.goalsAt?.isAfter(moment) ?? true ? 0 : s.goalXp),
+            ),
         ]),
         practiceXpByLemma: MissionXpCache.practiceXpByLemmaOf(usesThen),
       ).quests.first.rollup[missionId]!.xp;
@@ -248,14 +257,14 @@ void main() {
         final sessionCount = 1 + random.nextInt(6);
         final sessions = [
           for (var i = 0; i < sessionCount; i++)
-            SavedSessionXp(
+            SessionXp(
               activityId: activities[random.nextInt(activities.length)],
               roomId: 'r$i',
-              savedAt: at(),
-              goalXp: kGoalXp * random.nextInt(2),
+              goalXp: kGoalXp * random.nextInt(3),
+              goalsAt: random.nextBool() ? at() : null,
             ),
         ];
-        final rooms = [for (final s in sessions) s.roomId, null, 'unsaved'];
+        final rooms = [for (final s in sessions) s.roomId, null, 'left'];
         // Scores around zero, so running sums often dip below it: where the
         // floors decide the answer.
         final useCount = random.nextInt(80);
@@ -275,7 +284,7 @@ void main() {
           sharedWord: random.nextBool(),
         );
         final moments = {
-          for (final s in sessions) s.savedAt,
+          for (final s in sessions) ?s.goalsAt,
           for (final u in uses) u.timeStamp,
         }.toList()..sort();
         final replay = MissionCompletionReplay(uses: uses, sessions: sessions);
@@ -301,7 +310,7 @@ void main() {
     expect(
       replay(
         [use(ConstructUseTypeEnum.corLM, 40, day(1))],
-        [session('r1', day(2), goalXp: 50)],
+        [session('r1', goalsAt: day(2), goalXp: 50)],
       ),
       isNull,
     );

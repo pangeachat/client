@@ -567,8 +567,8 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
 
   /// Checks each joined course's Mission figures and stores the ones that
   /// changed for the teacher dashboard ([CourseProgressWriter]): after every
-  /// upload, and when a saved session starts to count. Reports its own
-  /// failures: both callers start it without waiting for it.
+  /// upload, and when a session's goals are awarded or it is saved. Reports
+  /// its own failures: both callers start it without waiting for it.
   Future<void> updateCourseProgress() async {
     try {
       final lang = _l2OrNull;

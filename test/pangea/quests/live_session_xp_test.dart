@@ -1,0 +1,147 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:matrix/matrix.dart';
+
+import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
+import 'package:fluffychat/features/languages/language_model.dart';
+import 'package:fluffychat/features/quests/lo_progression.dart';
+import 'package:fluffychat/features/quests/mission_xp_cache.dart';
+import 'package:fluffychat/features/quests/quests_client_extension.dart';
+import 'package:fluffychat/features/user/user_controller.dart';
+import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/widgets/matrix.dart';
+import '../activity_session_fixtures.dart';
+import '../get_test_client.dart';
+
+/// client#9698: a session's XP counts toward its activity, and so its
+/// Missions, as it is earned, saved or not; an activity is finished only once
+/// a session of it is saved (quests.instructions.md, "What fills a Can-Do";
+/// #9559).
+void main() {
+  late Client client;
+
+  const savedRoomId = '!saved:fakeServer.notExisting';
+  const sessionXp = 30;
+  const awardedGoals = ['slug-1', 'slug-2'];
+
+  setUpAll(() => MatrixState.pangeaController = _Controller());
+
+  setUp(() async {
+    client = await getTestClient();
+  });
+
+  tearDown(() async {
+    MissionXpCache.instance.seed();
+    await client.dispose();
+  });
+
+  /// The learner's seat: still running unless [saved].
+  ActivityRoleModel seat({bool saved = false}) => ActivityRoleModel(
+    id: 'r1',
+    userId: testSessionUserId,
+    role: 'Fan',
+    finishedAt: saved ? DateTime.utc(2026, 12, 1) : null,
+    archivedAt: saved ? DateTime.utc(2026, 12, 1) : null,
+  );
+
+  /// A session of the test activity with two of the learner's goals awarded,
+  /// in which they earned [sessionXp].
+  Room session({
+    String roomId = testSessionRoomId,
+    ActivityRoleModel? role,
+    String targetLanguage = 'es',
+  }) {
+    final room = activitySessionRoom(
+      client,
+      roomId: roomId,
+      targetLanguage: targetLanguage,
+      roles: {'r1': ?role},
+      awarded: {'r1': awardedGoals},
+    );
+    client.rooms.add(room);
+    return room;
+  }
+
+  void earnedIn(List<Room> rooms) => MissionXpCache.instance.seed(
+    xpByRoom: {for (final room in rooms) room.id: sessionXp},
+  );
+
+  Map<String, int> activityXp() =>
+      client.userXpByActivity(MissionXpCache.instance.creditedXpByRoom);
+
+  const oneSessionXp = sessionXp + 2 * kGoalXp;
+
+  test('a session still running counts its XP and goals', () {
+    earnedIn([session(role: seat())]);
+    expect(activityXp(), {testSessionActivityId: oneSessionXp});
+    expect(
+      client.cachedXpBreakdownByActivity[testSessionActivityId]?.total,
+      oneSessionXp,
+    );
+  });
+
+  test('it finishes nothing until a session is saved', () {
+    final running = session(role: seat());
+    earnedIn([running]);
+    expect(client.finishedActivityIds, isEmpty);
+
+    final saved = session(roomId: savedRoomId, role: seat(saved: true));
+    earnedIn([running, saved]);
+    expect(client.finishedActivityIds, {testSessionActivityId});
+    expect(activityXp(), {
+      testSessionActivityId: 2 * oneSessionXp,
+    }, reason: 'the running session counts beside the saved one');
+  });
+
+  test('saving a session leaves its XP as it was', () {
+    final room = session(role: seat());
+    earnedIn([room]);
+    final whileRunning = activityXp();
+
+    room.setState(
+      activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.activityRole,
+        content: ActivityRolesModel({'r1': seat(saved: true)}).toJson(),
+      ),
+    );
+
+    expect(activityXp(), whileRunning);
+    expect(client.finishedActivityIds, {testSessionActivityId});
+  });
+
+  test('a session the learner holds no seat in counts nothing', () {
+    earnedIn([session()]);
+    expect(activityXp(), isEmpty);
+    expect(client.countedSessionsByActivity, isEmpty);
+  });
+
+  test('a session still running in another language counts nothing', () {
+    earnedIn([session(role: seat(), targetLanguage: 'fr')]);
+    expect(activityXp(), isEmpty);
+  });
+}
+
+class _Users implements UserController {
+  @override
+  LanguageModel? get userL2 =>
+      LanguageModel(langCode: 'es', displayName: 'Spanish');
+
+  @override
+  final StreamController<LanguageUpdate> languageStream =
+      StreamController<LanguageUpdate>.broadcast();
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
+
+class _Controller implements PangeaController {
+  @override
+  final UserController userController = _Users();
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}

@@ -28,9 +28,10 @@ class ActivityCarousel extends StatefulWidget {
 
   final void Function(QuestActivity) onTap;
 
-  /// The learner's total XP from an activity's saved sessions in their
-  /// current language (#9559). Above zero is what "finished" means: the card
-  /// wears the completed stamp with this number.
+  /// The learner's total XP from an activity's sessions in their current
+  /// language once they have finished it, zero before then (#9559). Above
+  /// zero is what "finished" means: the card wears the completed stamp with
+  /// this number.
   final int Function(String) xpByActivity;
 
   /// How many times the learner has finished an activity, for the ×N on its

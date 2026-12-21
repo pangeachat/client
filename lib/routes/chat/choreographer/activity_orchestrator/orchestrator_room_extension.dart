@@ -19,6 +19,14 @@ extension OrchestratorRoomExtension on Room {
     }
   }
 
+  /// When the orchestrator last awarded a goal here: the time of the awards'
+  /// state event, which it rewrites with each award. Null with none.
+  DateTime? get orchestratorAwardedGoalsAt =>
+      switch (getState(PangeaEventTypes.orchestratorAwardedGoals)) {
+        final Event awards => awards.originServerTs,
+        _ => null,
+      };
+
   /// Whether the orchestrator has awarded the learner [goalId] in this room.
   /// Read under [ActivityRolesRoomExtension.ownAwardKey], so a discussion's
   /// per-seat awards count like a roleplay's per-role ones.

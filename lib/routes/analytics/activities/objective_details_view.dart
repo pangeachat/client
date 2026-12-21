@@ -259,13 +259,14 @@ class _ObjectiveDetailsBody extends StatelessWidget {
     // Only what the learner has finished, in plan order — the record of the
     // objective, not what they could do next (#9420 prototype). Finished is
     // the one rule every stamp reads (#9559): XP from a saved session in the
-    // current language. Each card wears its stamp with that XP, and opens
-    // the latest of those sessions.
+    // current language. Each card wears its stamp with the activity's XP,
+    // and opens the latest of its saved sessions.
     final xpByActivity = client.cachedXpBreakdownByActivity;
+    final finished = client.finishedActivityIds;
     final sessionsByActivity = client.savedSessionsByActivity;
     final activities = [
       for (final activity in group.activities)
-        if ((xpByActivity[activity.activityId]?.total ?? 0) > 0 &&
+        if (finished.contains(activity.activityId) &&
             sessionsByActivity.containsKey(activity.activityId))
           activity,
     ];

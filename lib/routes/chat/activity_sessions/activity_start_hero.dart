@@ -366,9 +366,9 @@ class _ActivityStartHeroState extends State<ActivityStartHero> {
 }
 
 /// The learner's total XP from an activity, as the completed stamp with its
-/// XP — the badge the activity's card wears, larger — or nothing while they
-/// have none. Follows their XP as it is read; what counts is
-/// quests.instructions.md, "What fills a Mission".
+/// XP — the badge the activity's card wears, larger — or nothing until they
+/// have finished it. Follows their XP as it is read; what counts is
+/// quests.instructions.md, "What fills a Can-Do".
 class _ActivityXpTotalBadge extends StatelessWidget {
   final String activityId;
 
@@ -378,11 +378,10 @@ class _ActivityXpTotalBadge extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: MissionXpCache.instance,
     builder: (context, _) {
-      final xp =
-          Matrix.of(
-            context,
-          ).client.cachedXpBreakdownByActivity[activityId]?.total ??
-          0;
+      final client = Matrix.of(context).client;
+      final xp = client.finishedActivityIds.contains(activityId)
+          ? client.cachedXpBreakdownByActivity[activityId]?.total ?? 0
+          : 0;
       if (xp <= 0) return const SizedBox.shrink();
       return CompletedStamp(size: 28.0, xp: xp, labelSize: 16.0);
     },

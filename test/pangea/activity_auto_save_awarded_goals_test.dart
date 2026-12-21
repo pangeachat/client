@@ -70,8 +70,14 @@ void main() {
         room: room,
       );
 
-  Future<int> progressChecksAfterAward({required bool saved}) async {
-    final client = await getTestClient(name: 'autosave-goals-$saved');
+  /// How many course progress checks a goal award starts, on a session the
+  /// learner has [saved] or is still in, or one where they hold no seat
+  /// unless [seated].
+  Future<int> progressChecksAfterAward({
+    required bool saved,
+    bool seated = true,
+  }) async {
+    final client = await getTestClient(name: 'autosave-goals-$saved-$seated');
     addTearDown(client.dispose);
 
     final updates = _FakeUpdateService();
@@ -91,7 +97,7 @@ void main() {
         ActivityRolesModel({
           'r1': ActivityRoleModel(
             id: 'r1',
-            userId: userId,
+            userId: seated ? userId : '@other:fakeServer.notExisting',
             role: 'Caller',
             finishedAt: saved ? DateTime.utc(2026, 12, 8, 13, 36) : null,
             archivedAt: saved ? DateTime.utc(2026, 12, 8, 13, 36, 44) : null,
@@ -126,7 +132,12 @@ void main() {
     expect(await progressChecksAfterAward(saved: true), 1);
   });
 
-  test('a goal awarded on an unsaved session does not', () async {
-    expect(await progressChecksAfterAward(saved: false), 0);
+  // client#9698: a goal's XP counts toward its Missions as it is awarded.
+  test('so does a goal awarded while the session runs', () async {
+    expect(await progressChecksAfterAward(saved: false), 1);
+  });
+
+  test('a goal awarded where the learner holds no seat does not', () async {
+    expect(await progressChecksAfterAward(saved: false, seated: false), 0);
   });
 }

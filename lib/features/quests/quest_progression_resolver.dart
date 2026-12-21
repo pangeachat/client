@@ -304,7 +304,7 @@ class ProgressionResolution {
 }
 
 /// Resolve progression from each in-scope quest's [outlines] and the learner's
-/// activity XP per activity ([xpByActivity] — saved sessions' credited XP plus
+/// activity XP per activity ([xpByActivity] — its sessions' credited XP plus
 /// goal checkmarks, `Client.userXpByActivity`), plus the practice done outside
 /// any session on each Mission's words ([practiceXpByLemma], #9420
 /// prototype), and each course's progress record entries by Mission id

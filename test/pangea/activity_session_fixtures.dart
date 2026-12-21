@@ -42,6 +42,7 @@ ActivityRoleGoal _goal(int n) =>
 /// produces, so the learner's own role carries the whole total.
 ActivityPlanModel twoRoleActivityPlan({
   String activityId = testSessionActivityId,
+  String targetLanguage = 'es',
 }) => ActivityPlanModel(
   req: ActivityPlanRequest(
     topic: 'sport',
@@ -50,7 +51,7 @@ ActivityPlanModel twoRoleActivityPlan({
     media: MediaEnum.nan,
     cefrLevel: LanguageLevelTypeEnum.a1,
     languageOfInstructions: 'en',
-    targetLanguage: 'es',
+    targetLanguage: targetLanguage,
     numberOfParticipants: 2,
   ),
   title: 'Meet a Fan at the Stadium',
@@ -74,14 +75,16 @@ ActivityPlanModel twoRoleActivityPlan({
   },
 );
 
-/// A session room carrying the embedded [twoRoleActivityPlan], [roles] as seat
-/// assignments, [awarded] as the orchestrator's per-role awards, and — when
-/// [avatarUrl] is set — the activity's picture as the room avatar, which is
-/// what `launchActivitySession` writes at launch.
+/// A session room carrying the embedded [twoRoleActivityPlan] in
+/// [targetLanguage], [roles] as seat assignments, [awarded] as the
+/// orchestrator's per-role awards, and — when [avatarUrl] is set — the
+/// activity's picture as the room avatar, which is what
+/// `launchActivitySession` writes at launch.
 Room activitySessionRoom(
   Client client, {
   String roomId = testSessionRoomId,
   String activityId = testSessionActivityId,
+  String targetLanguage = 'es',
   Map<String, ActivityRoleModel> roles = const {},
   Map<String, List<String>> awarded = const {},
   Uri? avatarUrl,
@@ -98,7 +101,10 @@ Room activitySessionRoom(
     activitySessionStateEvent(
       room,
       type: PangeaEventTypes.activityPlan,
-      content: twoRoleActivityPlan(activityId: activityId).toJson(),
+      content: twoRoleActivityPlan(
+        activityId: activityId,
+        targetLanguage: targetLanguage,
+      ).toJson(),
     ),
   );
   room.setState(

@@ -23,8 +23,9 @@ import 'package:fluffychat/widgets/future_loading_dialog.dart';
 
 /// Keeps a progress record ([CourseProgressEvent]) for each joined course in
 /// the learner's analytics room, for the teacher dashboard (client#9643).
-/// Checked after every analytics upload and when a saved session starts to
-/// count; a course is written only when one of its figures changed. A Mission
+/// Checked after every analytics upload, when a session's goals are awarded
+/// and when one is saved; a course is written only when one of its figures
+/// changed. A Mission
 /// already complete when its course's record began gets its date replayed
 /// from the learner's history ([MissionCompletionReplay]).
 class CourseProgressWriter {
@@ -125,8 +126,8 @@ class CourseProgressWriter {
     // The sessions are read once, for the ring, the split and the replay: a
     // session's goals leave with its plan, which can lapse between two reads
     // or during the awaits below, and the figures would part (#10114).
-    final sessionsByActivity = client.savedSessionsByActivity;
-    final sessions = client.savedSessionXpOf(sessionsByActivity);
+    final sessionsByActivity = client.countedSessionsByActivity;
+    final sessions = client.sessionXpOf(sessionsByActivity);
     final xpByActivity = client.userXpByActivity(
       cache.creditedXpByRoom,
       sessions: sessions,
@@ -195,7 +196,7 @@ class CourseProgressWriter {
         );
       }
       if (!next.changedSince(stored)) continue;
-      // A saved session's goals, and the language of one not filed under a
+      // A session's goals, and the language of a saved one not filed under a
       // language, come from its plan, and a loaded plan leaves the cache
       // after an hour. Written while one reloads, the record would lose that
       // XP until the next check put it back (ADMIN-DASH-API-1W), so a lower
@@ -237,11 +238,11 @@ class CourseProgressWriter {
     return dates;
   }
 
-  /// Whether a saved session's plan hasn't loaded
-  /// ([QuestsClientExtension.savedSessionActivitiesAwaitingPlan]). An activity
-  /// the backend has removed never loads, so it isn't waited on.
+  /// Whether the plan of a session that counts hasn't loaded
+  /// ([QuestsClientExtension.countedSessionActivitiesAwaitingPlan]). An
+  /// activity the backend has removed never loads, so it isn't waited on.
   Future<bool> _awaitingPlan(Client client) async {
-    for (final activityId in client.savedSessionActivitiesAwaitingPlan) {
+    for (final activityId in client.countedSessionActivitiesAwaitingPlan) {
       if (!await ActivityPlanRepo.instance.isConfirmedRemoved(activityId)) {
         return true;
       }

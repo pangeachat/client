@@ -154,14 +154,16 @@ class WorldMapPinsManager {
   /// the progression.
   Map<String, int> _creditedStars = {};
 
-  /// Activity XP per activity (saved sessions' credited XP plus goal
-  /// checkmarks) — what resolves Mission completion.
+  /// Activity XP per activity (its sessions' credited XP plus goal
+  /// checkmarks, saved or still running) — what resolves Mission completion
+  /// and what a finished card's coin shows.
   Map<String, int> _xpByActivity = {};
 
-  /// Activities the learner has a saved session of — what the completed stamp
+  /// Activities the learner has finished
+  /// ([QuestsClientExtension.finishedActivityIds]) — what the completed stamp
   /// marks: finishing an activity, not filling every goal. Precomputed once
-  /// per sync (a single rooms pass) so a pin's display state is a set lookup
-  /// rather than a rooms rescan per pin.
+  /// per sync so a pin's display state is a set lookup rather than a rooms
+  /// rescan per pin.
   Set<String> _savedActivityIds = {};
 
   /// The shared next-Mission resolution the relevance band ranks toward, resolved
@@ -295,9 +297,9 @@ class WorldMapPinsManager {
     bool Function(QuestActivityCard) filter,
   ) => _pins.where(filter).toList();
 
-  /// The activities the learner has finished — XP from a saved session in
-  /// their current language (#9559) — every completed stamp the map draws,
-  /// whether or not its pin made the tier budget.
+  /// The activities the learner has finished
+  /// ([QuestsClientExtension.finishedActivityIds]) — every completed stamp
+  /// the map draws, whether or not its pin made the tier budget.
   Set<String> get savedActivityIds => _savedActivityIds;
 
   /// Whether [card] wears the completed stamp: the learner has finished it
@@ -323,9 +325,12 @@ class WorldMapPinsManager {
         : ActivityPinState.inProgress;
   }
 
-  /// The learner's total XP from [activityId]'s saved sessions in their
-  /// current language — what a played card's coin shows (#9559).
-  int? activityXpEarned(String activityId) => _xpByActivity[activityId];
+  /// The learner's total XP from [activityId]'s sessions in their current
+  /// language, once they have finished it — what a played card's coin shows
+  /// (#9559). Null before then: a session still running adds to its
+  /// Missions, and the map shows no XP for it until it is saved.
+  int? activityXpEarned(String activityId) =>
+      _savedActivityIds.contains(activityId) ? _xpByActivity[activityId] : null;
 
   /// Activity ids the learner has earned at least one goal in — the trail the
   /// ranking reserves slots for (world-map.instructions.md, "Goal Progress").
@@ -640,9 +645,7 @@ class WorldMapPinsManager {
     _xpByActivity = client.userXpByActivity(
       MissionXpCache.instance.creditedXpByRoom,
     );
-    // Finished is XP from a saved session in the current language — the
-    // one rule every completed stamp reads (#9559).
-    _savedActivityIds = _xpByActivity.keys.toSet();
+    _savedActivityIds = client.finishedActivityIds;
     resolveProgression();
   }
 

@@ -135,19 +135,22 @@ class ActivityAutoSaveService {
         .listen((event) {
           final room = client.getRoomById(event.roomId);
           if (event.state.type == PangeaEventTypes.orchestratorAwardedGoals) {
-            // A call is scored after hang-up, so its goals land on a session
-            // already saved; recount what they add to its stars and Missions.
-            if (room?.hasArchivedActivity ?? false) {
-              _publishStarTotal();
+            // A goal's XP counts toward its Missions as it is awarded, saved
+            // or not (quests.instructions.md, "What fills a Can-Do").
+            if (room?.hasPickedRole ?? false) {
               unawaited(analyticsService.updateService.updateCourseProgress());
             }
+            // Stars bank only from a saved session, and a call is scored
+            // after hang-up, so its goals land on a session already saved.
+            if (room?.hasArchivedActivity ?? false) _publishStarTotal();
             return;
           }
           _maybeSave(room);
           // Stars bank when the role archives, so the published total is
           // recounted on the same signal that banks them.
           _publishStarTotal();
-          // So does a saved session's XP, toward its Missions.
+          // Its Missions are recounted on the save too, which files the
+          // session under a language (CourseLanguageScope).
           if (room?.hasArchivedActivity ?? false) {
             unawaited(analyticsService.updateService.updateCourseProgress());
           }
