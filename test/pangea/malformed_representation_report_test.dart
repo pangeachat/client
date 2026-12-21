@@ -115,6 +115,20 @@ void main() {
     );
   });
 
+  test('the reported error never quotes the parse error', () {
+    const learnerText = 'mi secreto';
+    try {
+      throw const FormatException('Unexpected character', learnerText);
+    } on FormatException catch (parseError) {
+      expect(parseError.toString(), contains(learnerText));
+      final reported = PangeaMessageEvent.malformedRepresentationError(
+        'unreadable_correction',
+      );
+      expect(reported.toString(), isNot(contains(learnerText)));
+      expect(reported.toString(), contains('unreadable_correction'));
+    }
+  });
+
   test('an unreadable STT representation is absent and reported', () {
     relate(unreadableRepresentation());
 

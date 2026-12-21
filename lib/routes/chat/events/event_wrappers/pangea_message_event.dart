@@ -353,15 +353,23 @@ class PangeaMessageEvent {
   }) {
     ErrorHandler.logErrorOnce(
       key: '$malformedRepresentationKeyPrefix$reason',
-      e: e,
+      e: malformedRepresentationError(reason),
       s: s,
       data: {
         'reason': reason,
+        'errorType': e.runtimeType.toString(),
         'representationEventId': representationEventId,
         'parentEventId': parentEventId,
       },
     );
   }
+
+  /// What [reportMalformedRepresentation] sends in place of the parse error.
+  /// The parse error itself is never sent: a [FormatException] quotes its
+  /// source, and the source is the learner's text.
+  @visibleForTesting
+  static Exception malformedRepresentationError(String reason) =>
+      Exception('Unreadable related representation: $reason');
 
   /// The [ErrorHandler.logErrorOnce] key prefix for an unreadable
   /// representation; the reason code follows it.
