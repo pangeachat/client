@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-19 11:19:08.417506",
+    "@@last_modified": "2026-12-21 12:13:05.099957",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Þetta net lokar fyrir kortið.",
     "callFullScreenTitle": "Láta símtöl hringja á öllum skjánum",
     "callFullScreenMessage": "Símtal barst á meðan Pangea Chat var lokað, en síminn þinn gat aðeins sýnt litla tilkynningu um það. Leyfðu símtöl á öllum skjánum svo næsta símtal hringi á öllum skjánum þínum, jafnvel þegar síminn þinn er læstur.",
-    "callMicrophoneTitle": "Notaðu hljóðnemann þinn fyrir símtöl",
-    "callMicrophoneMessage": "Pangea Chat þarf aðgang að hljóðnemanum þínum fyrir símtöl, þar á meðal símtöl sem þú svarar frá lásskjánum.",
     "callMicrophoneOffTitle": "Símtalið þitt tengdist ekki",
     "callMicrophoneOffMessage": "Pangea Chat getur ekki notað hljóðnemann þinn. Bankaðu til að kveikja á honum í stillingum.",
     "goalsCompletedOfTotal": "{earned} af {total} markmiðum lokið",
@@ -2663,5 +2661,7 @@
     "recordingPaused": "Upptöku hléð",
     "activityCallSendChatRequest": "Senda spjallbeiðni",
     "activityCallChatRequestSent": "Spjallbeiðni send",
-    "activityCallAcceptChatRequest": "Samþykkja spjallbeiðni"
+    "activityCallAcceptChatRequest": "Samþykkja spjallbeiðni",
+    "cancelDescriptionPlanNotStarted": "Greiðsluáætlunin þín er ekki hafin enn, svo þú verður ekki rukkaður. Ókeypis prufuáskriftin þín heldur áfram til {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat þarf aðgang að hljóðnemanum þínum fyrir símtöl. Bankaðu til að leyfa."
 }

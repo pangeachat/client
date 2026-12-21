@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-19 11:19:07.773137",
+    "@@last_modified": "2026-12-21 12:13:04.531463",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Rezo sa a bloke kat la.",
     "callFullScreenTitle": "Kite apèl yo sonnen sou tout ekran an",
     "callFullScreenMessage": "Yon apèl te antre pandan Pangea Chat te fèmen, men telefòn ou te kapab montre sèlman yon ti notifikasyon pou li. Pèmèt apèl sou tout ekran an pou pwochen an sonnen sou tout ekran ou, menm lè telefòn ou bloke.",
-    "callMicrophoneTitle": "Sèvi ak mikwofòn ou pou apèl yo",
-    "callMicrophoneMessage": "Pangea Chat bezwen mikwofòn ou pou apèl yo, enkli apèl ou reponn depi ekran bloke a.",
     "callMicrophoneOffTitle": "Apèl ou a pa konekte",
     "callMicrophoneOffMessage": "Pangea Chat pa ka sèvi ak mikwofòn ou. Tape pou limen li nan Anviwònman.",
     "goalsCompletedOfTotal": "{earned} sou {total} objektif yo reyalize",
@@ -2663,5 +2661,7 @@
     "recordingPaused": "Anrejistreman an poz",
     "activityCallSendChatRequest": "Voye demann chat",
     "activityCallChatRequestSent": "Demann chat voye",
-    "activityCallAcceptChatRequest": "Aksepte demann chat"
+    "activityCallAcceptChatRequest": "Aksepte demann chat",
+    "cancelDescriptionPlanNotStarted": "Plan peye ou a poko kòmanse, kidonk ou p ap chaje. Esè gratis ou a ap kontinye jiska {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat bezwen mikwofòn ou pou apèl. Tape pou pèmèt li."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-19 11:19:11.372045",
+    "@@last_modified": "2026-12-21 12:13:10.148676",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Jaringan ieu meungpeuk peta.",
     "callFullScreenTitle": "Jieun telepon disada sapinuh layar",
     "callFullScreenMessage": "Telepon asup nalika Pangea Chat ditutup, tapi telepon anjeun ngan ukur tiasa nembongkeun béwara leutik. Idinan telepon sapinuh layar supados telepon salajengna disada dina sakabéh layar anjeun, sanajan telepon anjeun dikonci.",
-    "callMicrophoneTitle": "Anggo mikropon anjeun pikeun nelepon",
-    "callMicrophoneMessage": "Pangea Chat peryogi mikropon anjeun pikeun nelepon, kalebet telepon anu anjeun jawab tina layar konci.",
     "callMicrophoneOffTitle": "Telepon anjeun teu nyambung",
     "callMicrophoneOffMessage": "Pangea Chat teu tiasa nganggo mikropon anjeun. Ketok pikeun ngahurungkeunana dina Setélan.",
     "goalsCompletedOfTotal": "{earned} tina {total} tujuan réngsé",
@@ -2663,5 +2661,7 @@
     "recordingPaused": "Ngarekam direureuhkeun",
     "activityCallSendChatRequest": "Kirim paménta obrolan",
     "activityCallChatRequestSent": "Paménta obrolan geus dikirim",
-    "activityCallAcceptChatRequest": "Tampa paménta obrolan"
+    "activityCallAcceptChatRequest": "Tampa paménta obrolan",
+    "cancelDescriptionPlanNotStarted": "Rencana mayar anjeun can dimimitian, jadi anjeun moal ditagih. Uji coba gratis anjeun teras dugi ka {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat peryogi mikropon anjeun kanggo nelepon. Ketok pikeun ngidinan."
 }

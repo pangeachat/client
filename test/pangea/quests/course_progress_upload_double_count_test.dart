@@ -36,6 +36,7 @@ import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
@@ -145,12 +146,22 @@ void main() {
     await client.dispose();
   });
 
-  /// The XP of the Mission in each course progress record written, in order.
-  List<int> postedXp() => [
+  /// The Mission's entry in each course progress record written, in order.
+  List<Map> postedEntries() => [
     for (final entry in FakeMatrixApi.calledEndpoints.entries)
       if (entry.key.contains('/state/${PangeaEventTypes.courseProgress}'))
         for (final body in entry.value)
-          ((_decoded(body)['can_dos'] as Map)[_missionId] as Map)['xp'] as int,
+          (_decoded(body)['can_dos'] as Map)[_missionId] as Map,
+  ];
+
+  /// The XP of the Mission in each course progress record written, in order.
+  List<int> postedXp() => [
+    for (final entry in postedEntries()) entry['xp'] as int,
+  ];
+
+  /// Whether each record written shows the Mission complete, in order.
+  List<bool> postedCompleted() => [
+    for (final entry in postedEntries()) entry['completed'] as bool,
   ];
 
   test('the check after an upload posts its uses once', () async {
@@ -182,6 +193,55 @@ void main() {
     expect(cache.practiceXpByLemma, {'casa': 6});
     await pumpEventQueue();
     expect(postedXp(), [6]);
+  });
+
+  // client#9698: XP from a session still running comes off if the learner
+  // leaves it before the next upload, and the record is what keeps a Mission
+  // complete, so a Mission is recorded as soon as the XP completes it.
+  group('as the XP moves between uploads', () {
+    /// The course's Missions complete at 10 XP, and the app has started and
+    /// checked the course once its XP was read.
+    Future<void> started() async {
+      final course = client.getRoomById(_courseRoomId)!;
+      course.setState(
+        _stateEvent(
+          course,
+          type: PangeaEventTypes.teacherMode,
+          content: const TeacherModeModel(
+            enabled: true,
+            xpToCompleteObjective: 10,
+          ).toJson(),
+        ),
+      );
+      service.start();
+      addTearDown(service.dispose);
+      await pumpEventQueue();
+      expect(postedXp(), [6]);
+    }
+
+    Future<void> practise(int count) async {
+      await data.database.updateLocalAnalytics(
+        usesFor('casa', count: count, xpEach: 2),
+        testLang,
+      );
+      await cache.refresh();
+      await pumpEventQueue();
+    }
+
+    test('a Mission completed is recorded at once', () async {
+      await started();
+      await practise(3);
+
+      expect(postedXp(), [6, 12]);
+      expect(postedCompleted(), [false, true]);
+    });
+
+    test('XP that completes nothing waits for the upload', () async {
+      await started();
+      await practise(1);
+
+      expect(postedXp(), [6]);
+    });
   });
 
   test('a check asked for during an upload waits for it to end', () async {

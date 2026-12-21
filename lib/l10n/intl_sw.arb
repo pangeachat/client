@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-19 11:19:11.400680",
+    "@@last_modified": "2026-12-21 12:13:10.803756",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Mtandao huu unazuia ramani.",
     "callFullScreenTitle": "Ruhusu simu zijae skrini nzima",
     "callFullScreenMessage": "Simu iliingia wakati Pangea Chat ilikuwa imefungwa, lakini simu yako iliweza tu kuonyesha arifa ndogo. Ruhusu simu zijae skrini nzima ili simu inayofuata iweze kuonekana kwenye skrini yako yote, hata wakati simu yako imefungwa.",
-    "callMicrophoneTitle": "Tumia maikrofoni yako kwa simu",
-    "callMicrophoneMessage": "Pangea Chat inahitaji maikrofoni yako kwa simu, ikijumuisha simu unazopokea ukiwa kwenye skrini iliyofungwa.",
     "callMicrophoneOffTitle": "Simu yako haikuunganishwa",
     "callMicrophoneOffMessage": "Pangea Chat haiwezi kutumia maikrofoni yako. Gusa ili kuiwasha kwenye Mipangilio.",
     "goalsCompletedOfTotal": "Malengo {earned} kati ya {total} yametimizwa",
@@ -2663,5 +2661,7 @@
     "recordingPaused": "Kurekodi kumesitishwa",
     "activityCallSendChatRequest": "Tuma ombi la gumzo",
     "activityCallChatRequestSent": "Ombi la gumzo limetumwa",
-    "activityCallAcceptChatRequest": "Kubali ombi la gumzo"
+    "activityCallAcceptChatRequest": "Kubali ombi la gumzo",
+    "cancelDescriptionPlanNotStarted": "Mpango wako wa kulipia bado haujaanza, kwa hivyo hutatozwa. Jaribio lako la bure litaendelea hadi {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat inahitaji maikrofoni yako kwa ajili ya simu. Gusa ili kuruhusu."
 }

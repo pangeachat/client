@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:11.591534",
+    "@@last_modified": "2026-12-21 12:13:10.338178",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -9822,8 +9822,6 @@
     "filteredNetworkMapBlocked": "இந்த நெட்வொர்க் வரைபடத்தைத் தடுக்கிறது.",
     "callFullScreenTitle": "அழைப்புகளை முழுத்திரையில் ஒலிக்க விடுங்கள்",
     "callFullScreenMessage": "Pangea Chat மூடப்பட்டிருந்தபோது ஒரு அழைப்பு வந்தது, ஆனால் உங்கள் ஃபோன் அதற்கான சிறிய அறிவிப்பை மட்டுமே காட்ட முடிந்தது. முழுத்திரை அழைப்புகளை அனுமதிக்கவும், இதன் மூலம் அடுத்த அழைப்பு உங்கள் ஃபோன் பூட்டப்பட்டிருந்தாலும் உங்கள் முழுத்திரையிலும் ஒலிக்கும்.",
-    "callMicrophoneTitle": "அழைப்புகளுக்கு உங்கள் மைக்ரோஃபோனைப் பயன்படுத்தவும்",
-    "callMicrophoneMessage": "லாக் ஸ்கிரீனில் இருந்து நீங்கள் பதிலளிக்கும் அழைப்புகள் உட்பட, அழைப்புகளுக்கு Pangea Chat-க்கு உங்கள் மைக்ரோஃபோன் தேவை.",
     "callMicrophoneOffTitle": "உங்கள் அழைப்பு இணைக்கப்படவில்லை",
     "callMicrophoneOffMessage": "Pangea Chat உங்கள் மைக்ரோஃபோனைப் பயன்படுத்த முடியாது. அமைப்புகளில் அதை இயக்க தட்டவும்.",
     "goalsCompletedOfTotal": "{total} இலக்குகளில் {earned} முடிக்கப்பட்டது",
@@ -10125,5 +10123,7 @@
     "recordingPaused": "பதிவு இடைநிறுத்தப்பட்டது",
     "activityCallSendChatRequest": "அரட்டை கோரிக்கையை அனுப்பு",
     "activityCallChatRequestSent": "அரட்டை கோரிக்கை அனுப்பப்பட்டது",
-    "activityCallAcceptChatRequest": "அரட்டை கோரிக்கையை ஏற்கவும்"
+    "activityCallAcceptChatRequest": "அரட்டை கோரிக்கையை ஏற்கவும்",
+    "cancelDescriptionPlanNotStarted": "உங்கள் கட்டணத் திட்டம் இன்னும் தொடங்கப்படவில்லை, எனவே உங்களிடம் கட்டணம் வசூலிக்கப்படாது. உங்கள் இலவசச் சோதனை {date} வரை தொடரும்.",
+    "callMicrophoneAskMessage": "அழைப்புகளுக்கு Pangea Chat-க்கு உங்கள் மைக்ரோஃபோன் தேவை. அனுமதிக்க தட்டவும்."
 }

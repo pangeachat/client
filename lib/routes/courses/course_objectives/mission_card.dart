@@ -293,7 +293,7 @@ class MissionCard extends StatelessWidget {
               alignment: AlignmentDirectional.centerStart,
               child: PulsingGlow(
                 enabled: onPlay != null && !satisfied,
-                color: scheme.primary,
+                continuous: true,
                 borderRadius: MissionPlayButton.radius,
                 child: MissionPlayButton(
                   onPressed: onPlay,

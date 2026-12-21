@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-19 11:19:06.502621",
+    "@@last_modified": "2026-12-21 12:13:02.549541",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -9717,8 +9717,6 @@
     "filteredNetworkMapBlocked": "Dieses Netzwerk blockiert die Karte.",
     "callFullScreenTitle": "Anrufe im Vollbildmodus klingeln lassen",
     "callFullScreenMessage": "Ein Anruf kam herein, während Pangea Chat geschlossen war, aber Ihr Telefon konnte nur eine kleine Benachrichtigung dafür anzeigen. Erlauben Sie Vollbildanrufe, damit der nächste Anruf auf Ihrem gesamten Bildschirm klingelt, auch wenn Ihr Telefon gesperrt ist.",
-    "callMicrophoneTitle": "Mikrofon für Anrufe verwenden",
-    "callMicrophoneMessage": "Pangea Chat benötigt Ihr Mikrofon für Anrufe, einschließlich Anrufe, die Sie vom Sperrbildschirm aus annehmen.",
     "callMicrophoneOffTitle": "Ihr Anruf konnte nicht verbunden werden",
     "callMicrophoneOffMessage": "Pangea Chat kann Ihr Mikrofon nicht verwenden. Tippen Sie hier, um es in den Einstellungen zu aktivieren.",
     "goalsCompletedOfTotal": "{earned} von {total} Zielen erreicht",
@@ -10020,5 +10018,7 @@
     "recordingPaused": "Aufnahme pausiert",
     "activityCallSendChatRequest": "Chat-Anfrage senden",
     "activityCallChatRequestSent": "Chat-Anfrage gesendet",
-    "activityCallAcceptChatRequest": "Chat-Anfrage annehmen"
+    "activityCallAcceptChatRequest": "Chat-Anfrage annehmen",
+    "cancelDescriptionPlanNotStarted": "Ihr kostenpflichtiger Plan hat noch nicht begonnen, daher wird Ihnen nichts berechnet. Ihre kostenlose Testphase läuft noch bis zum {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat benötigt Ihr Mikrofon für Anrufe. Tippen Sie, um dies zuzulassen."
 }

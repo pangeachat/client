@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-19 11:19:07.953937",
+    "@@last_modified": "2026-12-21 12:13:04.649731",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -9833,8 +9833,6 @@
     "filteredNetworkMapBlocked": "Ez a hálózat blokkolja a térképet.",
     "callFullScreenTitle": "Hívások teljes képernyőn",
     "callFullScreenMessage": "Hívás érkezett, miközben a Pangea Chat zárva volt, de a telefon csak egy kis értesítést tudott megjeleníteni róla. Engedélyezze a teljes képernyős hívásokat, hogy a következő hívás a teljes képernyőn jelenjen meg, még akkor is, ha a telefon zárolva van.",
-    "callMicrophoneTitle": "Használja a mikrofonját hívásokhoz",
-    "callMicrophoneMessage": "A Pangea Chatnek szüksége van a mikrofonjára a hívásokhoz, beleértve a zárolási képernyőről fogadott hívásokat is.",
     "callMicrophoneOffTitle": "A hívás nem jött létre",
     "callMicrophoneOffMessage": "A Pangea Chat nem tudja használni a mikrofonját. Koppintson ide a beállításokban való bekapcsoláshoz.",
     "goalsCompletedOfTotal": "{earned}/{total} cél teljesítve",
@@ -10136,5 +10134,7 @@
     "recordingPaused": "Felvétel szünetel",
     "activityCallSendChatRequest": "Csevegési kérelem küldése",
     "activityCallChatRequestSent": "Csevegési kérelem elküldve",
-    "activityCallAcceptChatRequest": "Csevegési kérelem elfogadása"
+    "activityCallAcceptChatRequest": "Csevegési kérelem elfogadása",
+    "cancelDescriptionPlanNotStarted": "A fizetős csomagod még nem indult el, így nem terhelünk meg. Az ingyenes próbaverziód {date}-ig folytatódik.",
+    "callMicrophoneAskMessage": "A Pangea Chat-nek szüksége van a mikrofonodra a hívásokhoz. Koppints az engedélyezéshez."
 }

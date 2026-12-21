@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-19 11:19:07.051908",
+    "@@last_modified": "2026-12-21 12:13:03.585622",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -9767,8 +9767,6 @@
     "filteredNetworkMapBlocked": "Tämä verkko estää kartan.",
     "callFullScreenTitle": "Anna puheluiden soida koko näytöllä",
     "callFullScreenMessage": "Puhelu saapui Pangea Chatin ollessa suljettuna, mutta puhelimesi pystyi näyttämään siitä vain pienen ilmoituksen. Salli koko näytön puhelut, jotta seuraava puhelu soi koko näytölläsi, vaikka puhelimesi olisi lukittuna.",
-    "callMicrophoneTitle": "Käytä mikrofonia puheluihin",
-    "callMicrophoneMessage": "Pangea Chat tarvitsee mikrofonisi puheluihin, myös lukitusnäytöltä vastaamiisi puheluihin.",
     "callMicrophoneOffTitle": "Puhelu ei yhdistynyt",
     "callMicrophoneOffMessage": "Pangea Chat ei voi käyttää mikrofonia. Napauta ottaaksesi sen käyttöön asetuksista.",
     "goalsCompletedOfTotal": "{earned}/{total} tavoitetta suoritettu",
@@ -10070,5 +10068,7 @@
     "recordingPaused": "Tallennus keskeytetty",
     "activityCallSendChatRequest": "Lähetä keskustelupyyntö",
     "activityCallChatRequestSent": "Keskustelupyyntö lähetetty",
-    "activityCallAcceptChatRequest": "Hyväksy keskustelupyyntö"
+    "activityCallAcceptChatRequest": "Hyväksy keskustelupyyntö",
+    "cancelDescriptionPlanNotStarted": "Maksullinen tilauksesi ei ole vielä alkanut, joten sinua ei veloiteta. Ilmainen kokeilujaksosi jatkuu {date} asti.",
+    "callMicrophoneAskMessage": "Pangea Chat tarvitsee mikrofonisi puheluita varten. Napauta salliaksesi sen."
 }

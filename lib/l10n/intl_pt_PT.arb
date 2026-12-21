@@ -2522,7 +2522,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-19 11:19:10.563158",
+    "@@last_modified": "2026-12-21 12:13:08.616981",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10641,8 +10641,6 @@
     "filteredNetworkMapBlocked": "Esta rede bloqueia o mapa.",
     "callFullScreenTitle": "Permitir que as chamadas toquem em ecrã completo",
     "callFullScreenMessage": "Recebeu uma chamada enquanto o Pangea Chat estava fechado, mas o seu telemóvel só conseguiu mostrar uma pequena notificação. Permita chamadas em ecrã completo para que a próxima toque em todo o seu ecrã, mesmo quando o telemóvel estiver bloqueado.",
-    "callMicrophoneTitle": "Use o seu microfone para chamadas",
-    "callMicrophoneMessage": "O Pangea Chat precisa do seu microfone para chamadas, incluindo chamadas que atende a partir do ecrã de bloqueio.",
     "callMicrophoneOffTitle": "A sua chamada não foi conectada",
     "callMicrophoneOffMessage": "O Pangea Chat não consegue usar o seu microfone. Toque para ativá-lo nas Definições.",
     "goalsCompletedOfTotal": "{earned} de {total} objetivos concluídos",
@@ -10944,5 +10942,7 @@
     "recordingPaused": "Gravação em pausa",
     "activityCallSendChatRequest": "Enviar pedido de chat",
     "activityCallChatRequestSent": "Pedido de chat enviado",
-    "activityCallAcceptChatRequest": "Aceitar pedido de chat"
+    "activityCallAcceptChatRequest": "Aceitar pedido de chat",
+    "cancelDescriptionPlanNotStarted": "O seu plano pago ainda não começou, por isso não será cobrado. A sua avaliação gratuita continua até {date}.",
+    "callMicrophoneAskMessage": "O Pangea Chat precisa do seu microfone para chamadas. Toque para permitir."
 }

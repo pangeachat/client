@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-19 11:19:11.213909",
+    "@@last_modified": "2026-12-21 12:13:09.390740",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Iyi network inovharira mepu.",
     "callFullScreenTitle": "Rega mafoni aririre skrini yese",
     "callFullScreenMessage": "Pakauya runhare Pangea Chat yakavharwa, asi foni yako yakangokwanisa kuratidza chiziviso chidiki chete. Bvumira mafoni ekuzadza skrini kuitira kuti rinotevera riririre skrini yako yese, kunyangwe foni yako yakakiyiwa.",
-    "callMicrophoneTitle": "Shandisa maikorofoni yako pakufona",
-    "callMicrophoneMessage": "Pangea Chat inoda maikorofoni yako pakufona, kusanganisira mafoni aunopindura kubva pa lock screen.",
     "callMicrophoneOffTitle": "Foni yako haina kubatana",
     "callMicrophoneOffMessage": "Pangea Chat haigone kushandisa maikorofoni yako. Dzvanya kuti uibatidze muZvirongwa.",
     "goalsCompletedOfTotal": "Zvinangwa zvakapedzwa {earned} kubva pa {total}",
@@ -2663,5 +2661,7 @@
     "recordingPaused": "Kurekodha kwakamira",
     "activityCallSendChatRequest": "Tumira chikumbiro chekutaura",
     "activityCallChatRequestSent": "Chikumbiro chekutaura chatumirwa",
-    "activityCallAcceptChatRequest": "Gamuchira chikumbiro chekutaura"
+    "activityCallAcceptChatRequest": "Gamuchira chikumbiro chekutaura",
+    "cancelDescriptionPlanNotStarted": "Chirongwa chako chabhadharwa hachisati chatanga, saka hauzobhadhariswa. Yako yemahara yekuyedza inoenderera kusvika {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat inoda maikorofoni yako yekufona. Dhonza kuti ubvumire."
 }

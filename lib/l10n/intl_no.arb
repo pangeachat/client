@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-19 11:19:09.856841",
+    "@@last_modified": "2026-12-21 12:13:07.822542",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Dette nettverket blokkerer kartet.",
     "callFullScreenTitle": "La anrop ringe i fullskjerm",
     "callFullScreenMessage": "Et anrop kom inn mens Pangea Chat var lukket, men telefonen din kunne bare vise et lite varsel for det. Tillat fullskjermsanrop slik at det neste ringer på hele skjermen din, selv når telefonen din er låst.",
-    "callMicrophoneTitle": "Bruk mikrofonen din for samtaler",
-    "callMicrophoneMessage": "Pangea Chat trenger mikrofonen din for samtaler, inkludert samtaler du svarer på fra låseskjermen.",
     "callMicrophoneOffTitle": "Samtalen din ble ikke koblet til",
     "callMicrophoneOffMessage": "Pangea Chat kan ikke bruke mikrofonen din. Trykk for å slå den på i Innstillinger.",
     "goalsCompletedOfTotal": "{earned} av {total} mål fullført",
@@ -2663,5 +2661,7 @@
     "recordingPaused": "Opptaket er satt på pause",
     "activityCallSendChatRequest": "Send chatforespørsel",
     "activityCallChatRequestSent": "Chatforespørsel sendt",
-    "activityCallAcceptChatRequest": "Godta chatforespørsel"
+    "activityCallAcceptChatRequest": "Godta chatforespørsel",
+    "cancelDescriptionPlanNotStarted": "Din betalte plan har ikke startet ennå, så du blir ikke belastet. Din gratis prøveperiode fortsetter til {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat trenger mikrofonen din for samtaler. Trykk for å tillate."
 }

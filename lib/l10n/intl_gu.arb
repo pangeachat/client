@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-19 11:19:07.370027",
+    "@@last_modified": "2026-12-21 12:13:03.982388",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "આ નેટવર્ક નકશાને બ્લોક કરે છે.",
     "callFullScreenTitle": "કૉલને પૂર્ણ સ્ક્રીન પર રિંગ થવા દો",
     "callFullScreenMessage": "જ્યારે Pangea Chat બંધ હતું ત્યારે એક કૉલ આવ્યો હતો, પરંતુ તમારો ફોન તેના માટે માત્ર એક નાની સૂચના જ બતાવી શક્યો. પૂર્ણ-સ્ક્રીન કૉલ્સને મંજૂરી આપો જેથી આગલો કૉલ તમારી આખી સ્ક્રીન પર રિંગ થાય, ભલે તમારો ફોન લૉક હોય.",
-    "callMicrophoneTitle": "કૉલ માટે તમારા માઇક્રોફોનનો ઉપયોગ કરો",
-    "callMicrophoneMessage": "Pangea Chat ને કૉલ માટે તમારા માઇક્રોફોનની જરૂર છે, જેમાં લૉક સ્ક્રીન પરથી તમે જવાબ આપો છો તે કૉલનો સમાવેશ થાય છે.",
     "callMicrophoneOffTitle": "તમારો કૉલ કનેક્ટ થયો નથી",
     "callMicrophoneOffMessage": "Pangea Chat તમારા માઇક્રોફોનનો ઉપયોગ કરી શકતું નથી. સેટિંગ્સમાં તેને ચાલુ કરવા માટે ટેપ કરો.",
     "goalsCompletedOfTotal": "{total} માંથી {earned} ધ્યેય પૂર્ણ થયા",
@@ -2663,5 +2661,7 @@
     "recordingPaused": "રેકોર્ડિંગ થોભાવેલ છે",
     "activityCallSendChatRequest": "ચેટ વિનંતી મોકલો",
     "activityCallChatRequestSent": "ચેટ વિનંતી મોકલી",
-    "activityCallAcceptChatRequest": "ચેટ વિનંતી સ્વીકારો"
+    "activityCallAcceptChatRequest": "ચેટ વિનંતી સ્વીકારો",
+    "cancelDescriptionPlanNotStarted": "તમારો પેઇડ પ્લાન હજી શરૂ થયો નથી, તેથી તમારી પાસેથી શુલ્ક લેવામાં આવશે નહીં. તમારી મફત અજમાયશ {date} સુધી ચાલુ રહેશે.",
+    "callMicrophoneAskMessage": "કૉલ્સ માટે Pangea Chat ને તમારા માઇક્રોફોનની જરૂર છે. તેને મંજૂરી આપવા માટે ટેપ કરો."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:07.628198",
+    "@@last_modified": "2026-12-21 12:13:03.995595",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10638,8 +10638,6 @@
     "filteredNetworkMapBlocked": "רשת זו חוסמת את המפה.",
     "callFullScreenTitle": "אפשר לשיחות לצלצל במסך מלא",
     "callFullScreenMessage": "התקבלה שיחה כש־Pangea Chat הייתה סגורה, אבל הטלפון שלך הציג רק התראה קטנה עבורה. אפשר שיחות במסך מלא כדי שהשיחה הבאה תצלצל על כל המסך, גם כשהטלפון שלך נעול.",
-    "callMicrophoneTitle": "השתמש/י במיקרופון שלך לשיחות",
-    "callMicrophoneMessage": "Pangea Chat זקוק למיקרופון שלך לשיחות, כולל שיחות שאת/ה עונה להן ממסך הנעילה.",
     "callMicrophoneOffTitle": "השיחה שלך לא התחברה",
     "callMicrophoneOffMessage": "Pangea Chat לא יכול להשתמש במיקרופון שלך. הקש/י כדי להפעיל אותו בהגדרות.",
     "goalsCompletedOfTotal": "{earned} מתוך {total} יעדים הושלמו",
@@ -10941,5 +10939,7 @@
     "recordingPaused": "ההקלטה הושהתה",
     "activityCallSendChatRequest": "שלח בקשת צ'אט",
     "activityCallChatRequestSent": "בקשת צ'אט נשלחה",
-    "activityCallAcceptChatRequest": "אשר בקשת צ'אט"
+    "activityCallAcceptChatRequest": "אשר בקשת צ'אט",
+    "cancelDescriptionPlanNotStarted": "התוכנית בתשלום שלך עדיין לא התחילה, כך שלא תחויב. תקופת הניסיון החינמית שלך נמשכת עד {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat זקוק למיקרופון שלך לשיחות. הקש כדי לאפשר זאת."
 }

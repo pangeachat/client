@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-19 11:19:09.274864",
+    "@@last_modified": "2026-12-21 12:13:06.832224",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Manakana ny sarintany ity tambajotra ity.",
     "callFullScreenTitle": "Avelao hiantso efijery feno",
     "callFullScreenMessage": "Nisy antso tonga raha nakatona ny Pangea Chat, saingy ny findainao dia tsy afaka naneho afa-tsy fampandrenesana kely momba izany. Avelao ny antso efijery feno mba hiantsoana ny efijery manontolo amin'ny manaraka, na dia voahidy aza ny findainao.",
-    "callMicrophoneTitle": "Ampiasao ny mikrôfôninao amin'ny antso",
-    "callMicrophoneMessage": "Mila ny mikrôfôninao ny Pangea Chat ho an'ny antso, anisan'izany ny antso valianao avy amin'ny efijery mihidy.",
     "callMicrophoneOffTitle": "Tsy nifandray ny antsonao",
     "callMicrophoneOffMessage": "Tsy afaka mampiasa ny mikrôfôninao ny Pangea Chat. Tsindrio raha te hampandeha azy ao amin'ny Fikirana.",
     "goalsCompletedOfTotal": "Tanjona {earned} amin'ny {total} vita",
@@ -2663,5 +2661,7 @@
     "recordingPaused": "Najanona ny fandraisam-peo",
     "activityCallSendChatRequest": "Alefaso ny fangatahana hiresaka",
     "activityCallChatRequestSent": "Voaray ny fangatahana hiresaka",
-    "activityCallAcceptChatRequest": "Ekeho ny fangatahana hiresaka"
+    "activityCallAcceptChatRequest": "Ekeho ny fangatahana hiresaka",
+    "cancelDescriptionPlanNotStarted": "Tsy mbola nanomboka ny drafitra karamanao, ka tsy ho voaloa ianao. Mitohy hatramin'ny {date} ny andrana maimaim-poana anao.",
+    "callMicrophoneAskMessage": "Mila ny mikrôfôninao ny Pangea Chat mba hanaovana antso. Tsindrio raha te hamela izany ianao."
 }

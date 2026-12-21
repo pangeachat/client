@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:06.554440",
+    "@@last_modified": "2026-12-21 12:13:02.663180",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10669,8 +10669,6 @@
     "filteredNetworkMapBlocked": "Ĉi tiu reto blokas la mapon.",
     "callFullScreenTitle": "Permesu alvokojn sonori tutekrane",
     "callFullScreenMessage": "Alvoko venis dum Pangea Chat estis fermita, sed via telefono povis montri nur malgrandan sciigon por ĝi. Permesu tutekranajn alvokojn tiel ke la sekva sonoros sur via tuta ekrano, eĉ kiam via telefono estas ŝlosita.",
-    "callMicrophoneTitle": "Uzu vian mikrofonon por vokoj",
-    "callMicrophoneMessage": "Pangea Chat bezonas vian mikrofonon por vokoj, inkluzive de vokoj, kiujn vi respondas de la ŝlosila ekrano.",
     "callMicrophoneOffTitle": "Via voko ne konektiĝis",
     "callMicrophoneOffMessage": "Pangea Chat ne povas uzi vian mikrofonon. Frapu por ŝalti ĝin en Agordoj.",
     "goalsCompletedOfTotal": "{earned} el {total} celoj plenumitaj",
@@ -10972,5 +10970,7 @@
     "recordingPaused": "Registrado paŭzita",
     "activityCallSendChatRequest": "Sendi babilpeton",
     "activityCallChatRequestSent": "Babilpeto sendita",
-    "activityCallAcceptChatRequest": "Akcepti babilejan peton"
+    "activityCallAcceptChatRequest": "Akcepti babilejan peton",
+    "cancelDescriptionPlanNotStarted": "Via pagita plano ankoraŭ ne komenciĝis, do vi ne estos ŝargita. Via senpaga provo daŭras ĝis {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat bezonas vian mikrofonon por vokoj. Frapu por permesi ĝin."
 }

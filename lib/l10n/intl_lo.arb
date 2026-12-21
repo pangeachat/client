@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-19 11:19:09.211726",
+    "@@last_modified": "2026-12-21 12:13:06.607605",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "ເຄືອຂ່າຍນີ້ບລັອກແຜນທີ່.",
     "callFullScreenTitle": "ໃຫ້ສາຍໂທເຂົ້າເຕັມຈໍ",
     "callFullScreenMessage": "ມີສາຍໂທເຂົ້າໃນຂະນະທີ່ Pangea Chat ປິດຢູ່, ແຕ່ໂທລະສັບຂອງທ່ານສະແດງການແຈ້ງເຕືອນນ້ອຍໆເທົ່ານັ້ນ. ອະນຸຍາດໃຫ້ສາຍໂທເຂົ້າເຕັມຈໍ ເພື່ອໃຫ້ສາຍຕໍ່ໄປດັງຂຶ້ນເຕັມຈໍ, ເຖິງແມ່ນວ່າໂທລະສັບຂອງທ່ານຈະຖືກລັອກຢູ່ກໍຕາມ.",
-    "callMicrophoneTitle": "ໃຊ້ໄມໂຄຣໂຟນຂອງທ່ານສຳລັບການໂທ",
-    "callMicrophoneMessage": "Pangea Chat ຕ້ອງການໄມໂຄຣໂຟນຂອງທ່ານສຳລັບການໂທ, ລວມທັງການໂທທີ່ທ່ານຮັບຈາກໜ້າຈໍລັອກ.",
     "callMicrophoneOffTitle": "ການໂທຂອງທ່ານບໍ່ໄດ້ເຊື່ອມຕໍ່",
     "callMicrophoneOffMessage": "Pangea Chat ບໍ່ສາມາດໃຊ້ໄມໂຄຣໂຟນຂອງທ່ານໄດ້. ແຕະເພື່ອເປີດໃຊ້ໃນການຕັ້ງຄ່າ.",
     "goalsCompletedOfTotal": "ເປົ້າໝາຍສຳເລັດແລ້ວ {earned} ຈາກ {total}",
@@ -2663,5 +2661,7 @@
     "recordingPaused": "ຢຸດການບັນທຶກຊົ່ວຄາວ",
     "activityCallSendChatRequest": "ສົ່ງຄຳຮ້ອງຂໍສົນທະນາ",
     "activityCallChatRequestSent": "ສົ່ງຄຳຮ້ອງຂໍສົນທະນາແລ້ວ",
-    "activityCallAcceptChatRequest": "ຍອມຮັບຄຳຂໍສົນທະນາ"
+    "activityCallAcceptChatRequest": "ຍອມຮັບຄຳຂໍສົນທະນາ",
+    "cancelDescriptionPlanNotStarted": "ແຜນການຊໍາລະເງິນຂອງທ່ານຍັງບໍ່ທັນເລີ່ມຕົ້ນເທື່ອ, ສະນັ້ນທ່ານຈະບໍ່ຖືກຮຽກເກັບເງິນ. ການທົດລອງໃຊ້ຟຣີຂອງທ່ານຈະສືບຕໍ່ຈົນຮອດວັນທີ {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat ຕ້ອງການໄມໂຄຣໂຟນຂອງທ່ານສຳລັບການໂທ. ແຕະເພື່ອອະນຸຍາດ."
 }

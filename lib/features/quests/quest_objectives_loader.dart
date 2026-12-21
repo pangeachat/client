@@ -185,11 +185,12 @@ class QuestObjectivesLoader {
   }
 
   /// Scope the progress reads to [courseId] ahead of [loadOutline], for a
-  /// surface that cannot load before its first frame — the context bar loads
-  /// from `build`, so post-frame. [loadOutline] was the only place the scope
-  /// was set, so such a surface read no course at all until its load ran and
-  /// then re-published: the bar drew the empty track for its first frames
-  /// although the shared [progression] already held this course (#8938).
+  /// surface that learns its course in `build` and so loads post-frame — the
+  /// context bar when its course arrives after it mounted. [loadOutline] was
+  /// the only place the scope was set, so such a surface read no course at all
+  /// until its load ran and then re-published: the bar drew the empty track
+  /// for its first frames although the shared [progression] already held this
+  /// course (#8938).
   ///
   /// Pure state — it notifies nothing, so it is safe to call mid-build.
   void scopeToCourse(String courseId) => _courseId = courseId;
@@ -251,7 +252,7 @@ class QuestObjectivesLoader {
   /// This course's progress is on its way (#9559): a joined course in the
   /// learner's language whose resolution hasn't landed, whose language's XP
   /// is still being read (start-up, a language switch), or whose resolution
-  /// was taken while the plan of a saved session it counts was still loading
+  /// was taken while the plan of a session it counts was still loading
   /// (#9606). Its circles and Mission header shimmer meanwhile rather than
   /// show a meter that is about to jump. False for a preview or a course in
   /// another language, which show no progress at all.
@@ -285,14 +286,14 @@ class QuestObjectivesLoader {
   /// publish that carries the XP. Null until this load's first.
   bool? _plansAwaited;
 
-  /// A plan this course's rings count is on its way: a saved session of one
-  /// of its activities — or, with a course Can-Do list, of any member of
-  /// their families — whose plan read is queued or in flight. A session's
-  /// goals come from its plan, and so does whether one saved before saves
-  /// were filed by language counts at all, so a ring drawn without it grows
-  /// once it lands.
+  /// A plan this course's rings count is on its way: a session of one of
+  /// its activities — or, with a course Can-Do list, of any member of their
+  /// families — whose plan read is queued or in flight. A session's goals
+  /// come from its plan, and so does whether one saved before saves were
+  /// filed by language counts at all, so a ring drawn without it grows once
+  /// it lands.
   bool get _countedPlanLoading {
-    final loading = client.savedSessionActivitiesLoadingPlan;
+    final loading = client.countedSessionActivitiesLoadingPlan;
     return loading.isNotEmpty &&
         filteredObjectiveGroups.any(
           (group) =>
@@ -320,10 +321,9 @@ class QuestObjectivesLoader {
     final anchor = anchorMissionId;
     if (anchor == null) {
       if (hasResolvedProgress) return null;
-      final classIndex = CourseLoOutline.firstStillDue([
+      return groups[CourseLoOutline.openingIndexWithoutProgress([
         for (final group in groups) group.pacing?.dueAt,
-      ], DateTime.now());
-      return groups[classIndex ?? 0];
+      ], DateTime.now())];
     }
     for (final group in groups) {
       if (group.objective.id == anchor) return group;
@@ -614,14 +614,28 @@ class QuestObjectivesLoader {
       return;
     }
 
-    _updateQuest(AsyncLoading(), loadGen);
-    final outlineResult = await QuestRepo.outline(
+    final courseLoIds = rules.missions?.allLoIds ?? const <String>{};
+    // A memoized outline is seated in this call, so a widget that loads from
+    // `initState` draws it on its first frame: the course card and its
+    // collapsed bar each mount a loader over the course the other just read,
+    // and one loading frame between them blinked the Can-Do circles (#10221).
+    final cached = QuestRepo.cachedOutline(
       questId,
       courseRoomId: courseRoomId,
-      courseLoIds: rules.missions?.allLoIds ?? const {},
+      courseLoIds: courseLoIds,
       copyRevision: rules.revision,
       activityIds: rules.activityIds,
     );
+    if (cached == null) _updateQuest(AsyncLoading(), loadGen);
+    final outlineResult =
+        cached ??
+        await QuestRepo.outline(
+          questId,
+          courseRoomId: courseRoomId,
+          courseLoIds: courseLoIds,
+          copyRevision: rules.revision,
+          activityIds: rules.activityIds,
+        );
     final outline = outlineResult.result?.forRules(rules);
 
     // A slow read of a course this loader has since left must not replace what

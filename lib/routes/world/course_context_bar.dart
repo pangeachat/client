@@ -87,10 +87,12 @@ class _CourseContextBarState extends State<CourseContextBar> {
 
   Room? get _room => Matrix.of(context).client.getRoomById(widget.spaceId);
 
-  /// The course the loaded outline belongs to. Re-derived on every build
-  /// rather than loaded once in `initState`, because it can arrive late:
-  /// switching courses keeps this bar mounted (it is chrome, not a panel), and
-  /// a cold link resolves `?c=` before the sync that brings the room. A plan
+  /// The course the loaded outline belongs to. Loaded in `initState` when the
+  /// room is there — collapsing the card mounts this bar over the outline the
+  /// card just read, which then draws on the first frame (#10221) — and
+  /// re-checked on every build, because the course can also arrive late: a
+  /// new `?c=` over a column that stays empty keeps this bar mounted, and a
+  /// cold link resolves `?c=` before the sync that brings the room. A plan
   /// that arrives after its room, or is replaced, the loader reloads on its
   /// own (#9875).
   String? _loadedFor;
@@ -101,6 +103,8 @@ class _CourseContextBarState extends State<CourseContextBar> {
     _objectivesProvider = QuestObjectivesLoader(
       client: Matrix.of(context).client,
     );
+    final room = _room;
+    if (room != null) _loadOutline(room);
   }
 
   @override
@@ -109,20 +113,25 @@ class _CourseContextBarState extends State<CourseContextBar> {
     super.dispose();
   }
 
-  /// Post-frame because this runs from `build`: [loadOutline] seats its
-  /// loading state synchronously, and notifying the progress bar's listeners
-  /// mid-build is a setState-during-build. The course scope cannot wait that
-  /// long — this very build reads the progress — so it is set here, now.
+  void _loadOutline(Room room) {
+    _loadedFor = room.id;
+    _objectivesProvider.loadOutline(
+      room.coursePlan?.uuid,
+      courseRoomId: room.id,
+    );
+  }
+
+  /// A course that arrived after the first frame. Post-frame because this
+  /// runs from `build`: [loadOutline] seats its state synchronously, and
+  /// notifying the progress bar's listeners mid-build is a
+  /// setState-during-build. The course scope cannot wait that long — this
+  /// very build reads the progress — so it is set here, now.
   void _ensureOutline(Room room) {
     if (_loadedFor == room.id) return;
     _loadedFor = room.id;
     _objectivesProvider.scopeToCourse(room.id);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      _objectivesProvider.loadOutline(
-        room.coursePlan?.uuid,
-        courseRoomId: room.id,
-      );
+      if (mounted) _loadOutline(room);
     });
   }
 

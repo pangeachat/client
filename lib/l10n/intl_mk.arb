@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-19 11:19:09.350652",
+    "@@last_modified": "2026-12-21 12:13:06.733767",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Оваа мрежа ја блокира мапата.",
     "callFullScreenTitle": "Дозволи повиците да ѕвонат на цел екран",
     "callFullScreenMessage": "Дојде повик додека Pangea Chat беше затворен, но вашиот телефон можеше да прикаже само мало известување за него. Дозволете повици на цел екран за следниот повик да ѕвони на целиот екран, дури и кога телефонот е заклучен.",
-    "callMicrophoneTitle": "Користете го микрофонот за повици",
-    "callMicrophoneMessage": "Pangea Chat има потреба од вашиот микрофон за повици, вклучувајќи ги и повиците на кои одговарате од заклучениот екран.",
     "callMicrophoneOffTitle": "Вашиот повик не се поврза",
     "callMicrophoneOffMessage": "Pangea Chat не може да го користи вашиот микрофон. Допрете за да го вклучите во Поставки.",
     "goalsCompletedOfTotal": "{earned} од {total} цели завршени",
@@ -2663,5 +2661,7 @@
     "recordingPaused": "Снимањето е паузирано",
     "activityCallSendChatRequest": "Испрати барање за разговор",
     "activityCallChatRequestSent": "Барањето за разговор е испратено",
-    "activityCallAcceptChatRequest": "Прифати барање за разговор"
+    "activityCallAcceptChatRequest": "Прифати барање за разговор",
+    "cancelDescriptionPlanNotStarted": "Вашиот платен план сè уште не е започнат, така што нема да ви биде наплатено. Вашиот бесплатен пробен период продолжува до {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat го бара вашиот микрофон за повици. Допрете за да дозволите."
 }

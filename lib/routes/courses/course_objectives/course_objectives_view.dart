@@ -478,7 +478,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
   /// ([DiscussionClientExtension.discussionStandingsIn]), not per activity.
   PinSignals _signalsFor(
     String activityId,
-    Map<String, MissionXpBreakdown> xpByActivity,
+    Set<String> finished,
     Map<String, DiscussionStanding> discussionStandings,
   ) => PinSignals(
     state:
@@ -488,24 +488,31 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
         } ??
         _liveStateFor(activityId).state ??
         ActivityPinState.available,
-    completionFraction: _finished(xpByActivity, activityId) ? 1.0 : 0.0,
+    completionFraction: finished.contains(activityId) ? 1.0 : 0.0,
     pinged: activityId == _pingedActivityId,
   );
 
-  /// The learner's XP per activity from its saved sessions in their current
+  /// The learner's XP per activity from its sessions in their current
   /// language (#9559) — a preview's too, so a course they haven't joined
   /// still shows what they earned in its activities elsewhere. Read once per
   /// build: it walks the rooms.
   Map<String, MissionXpBreakdown> _xpByActivity() =>
       widget.objectivesProvider.client.cachedXpBreakdownByActivity;
 
-  /// Whether the learner has finished [activityId]: any XP from a saved
-  /// session of it in their current language (#9559) — the one rule every
-  /// completed stamp reads.
-  static bool _finished(
+  /// The activities the learner has finished
+  /// ([QuestsClientExtension.finishedActivityIds]). Read once per build: it
+  /// walks the rooms.
+  Set<String> _finishedActivityIds() =>
+      widget.objectivesProvider.client.finishedActivityIds;
+
+  /// The XP [activityId]'s card shows: its total from [xpByActivity] once the
+  /// learner has finished it, else none, so the card wears no stamp while
+  /// its only session is still running ([ActivityCarousel.xpByActivity]).
+  static int _shownXp(
     Map<String, MissionXpBreakdown> xpByActivity,
+    Set<String> finished,
     String activityId,
-  ) => (xpByActivity[activityId]?.total ?? 0) > 0;
+  ) => finished.contains(activityId) ? xpByActivity[activityId]?.total ?? 0 : 0;
 
   /// Where a Mission card anchors its language-switch popup.
   static String _languageTargetId(String missionId) =>
@@ -658,6 +665,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                 ]),
                 builder: (context, _) {
                   final xpByActivity = _xpByActivity();
+                  final finished = _finishedActivityIds();
                   final discussionStandings = widget.objectivesProvider.client
                       .discussionStandingsIn(widget.room?.id);
                   if (widget.suggestedOnly) {
@@ -680,7 +688,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                       missionGradient:
                           widget.objectivesProvider.missionGradient,
                       signalsFor: (id) =>
-                          _signalsFor(id, xpByActivity, discussionStandings),
+                          _signalsFor(id, finished, discussionStandings),
                       cap: null,
                       includeOngoing: true,
                       includeCompleted: true,
@@ -688,7 +696,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                       // where it looks.
                       canStart: (activity) => ActivityCarousel.canStart(
                         availableParticipants: _availableParticipants,
-                        complete: _finished(xpByActivity, activity.activityId),
+                        complete: finished.contains(activity.activityId),
                         live: _liveStateFor(activity.activityId).state != null,
                         roles: activity.plan.req.numberOfParticipants,
                       ),
@@ -720,7 +728,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                     final replay =
                         playTarget != null &&
                         ongoingRoomId == null &&
-                        _finished(xpByActivity, playTarget.activityId) &&
+                        finished.contains(playTarget.activityId) &&
                         _liveStateFor(playTarget.activityId).state == null;
                     final l10n = L10n.of(context);
                     final hasProgress = widget.room != null;
@@ -822,7 +830,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                                 }
                               },
                               xpByActivity: (id) =>
-                                  xpByActivity[id]?.total ?? 0,
+                                  _shownXp(xpByActivity, finished, id),
                               liveStateByActivity: _liveStateFor,
                               availableParticipants: _availableParticipants,
                               pingedActivityId: _pingedActivityId,
@@ -916,7 +924,8 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                             : null,
                         onTap: (activity) =>
                             _openActivity(activity, group.objective.id),
-                        xpByActivity: (id) => xpByActivity[id]?.total ?? 0,
+                        xpByActivity: (id) =>
+                            _shownXp(xpByActivity, finished, id),
                         liveStateByActivity: _liveStateFor,
                         availableParticipants: _availableParticipants,
                         interactive: !widget.readOnly,

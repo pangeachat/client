@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-19 11:19:11.190711",
+    "@@last_modified": "2026-12-21 12:13:11.650270",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Ky rrjet bllokon hartën.",
     "callFullScreenTitle": "Lëreni thirrjet të bien në ekran të plotë",
     "callFullScreenMessage": "Një thirrje hyri ndërsa Pangea Chat ishte e mbyllur, por telefoni juaj mund të shfaqte vetëm një njoftim të vogël për të. Lejoni thirrjet në ekran të plotë në mënyrë që tjetra të bjerë në të gjithë ekranin tuaj, edhe kur telefoni juaj është i kyçur.",
-    "callMicrophoneTitle": "Përdor mikrofonin për thirrje",
-    "callMicrophoneMessage": "Pangea Chat ka nevojë për mikrofonin tuaj për thirrje, duke përfshirë thirrjet që u përgjigjeni nga ekrani i kyçur.",
     "callMicrophoneOffTitle": "Thirrja juaj nuk u lidh",
     "callMicrophoneOffMessage": "Pangea Chat nuk mund të përdorë mikrofonin tuaj. Prekni për ta ndezur te Cilësimet.",
     "goalsCompletedOfTotal": "{earned} nga {total} objektiva të përfunduara",
@@ -2663,5 +2661,7 @@
     "recordingPaused": "Regjistrimi u ndërpre",
     "activityCallSendChatRequest": "Dërgo kërkesë për bisedë",
     "activityCallChatRequestSent": "Kërkesa për bisedë u dërgua",
-    "activityCallAcceptChatRequest": "Prano kërkesën për bisedë"
+    "activityCallAcceptChatRequest": "Prano kërkesën për bisedë",
+    "cancelDescriptionPlanNotStarted": "Plani juaj me pagesë nuk ka filluar ende, kështu që nuk do të tarifoheni. Prova juaj falas vazhdon deri më {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat ka nevojë për mikrofonin tuaj për thirrje. Trokisni për ta lejuar."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-19 11:19:06.682340",
+    "@@last_modified": "2026-12-21 12:13:02.904912",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8003,8 +8003,6 @@
     "filteredNetworkMapBlocked": "Esta red bloquea el mapa.",
     "callFullScreenTitle": "Permitir llamadas en pantalla completa",
     "callFullScreenMessage": "Recibiste una llamada mientras Pangea Chat estaba cerrado, pero tu teléfono solo pudo mostrar una pequeña notificación. Permite las llamadas en pantalla completa para que la próxima suene en toda tu pantalla, incluso cuando tu teléfono esté bloqueado.",
-    "callMicrophoneTitle": "Usa tu micrófono para llamadas",
-    "callMicrophoneMessage": "Pangea Chat necesita tu micrófono para las llamadas, incluidas las que respondas desde la pantalla de bloqueo.",
     "callMicrophoneOffTitle": "Tu llamada no se conectó",
     "callMicrophoneOffMessage": "Pangea Chat no puede usar tu micrófono. Toca para activarlo en Ajustes.",
     "goalsCompletedOfTotal": "{earned} de {total} metas completadas",
@@ -8306,5 +8304,7 @@
     "recordingPaused": "Grabación en pausa",
     "activityCallSendChatRequest": "Enviar solicitud de chat",
     "activityCallChatRequestSent": "Solicitud de chat enviada",
-    "activityCallAcceptChatRequest": "Aceptar solicitud de chat"
+    "activityCallAcceptChatRequest": "Aceptar solicitud de chat",
+    "cancelDescriptionPlanNotStarted": "Tu plan de pago aún no ha comenzado, por lo que no se te cobrará. Tu prueba gratuita continúa hasta el {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat necesita tu micrófono para las llamadas. Toca para permitirlo."
 }

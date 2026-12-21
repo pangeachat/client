@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-19 11:19:11.942472",
+    "@@last_modified": "2026-12-21 12:13:11.277883",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "بۇ تور خەرىتىنى چەكلەيدۇ.",
     "callFullScreenTitle": "چاقىرىشلارنى تولۇق ئېكراندا چالغۇزۇش",
     "callFullScreenMessage": "Pangea پاراڭلىشىش تاقالغان ۋاقىتتا تېلېفون كەلدى، ئەمما تېلېفونىڭىز پەقەت كىچىك ئۇقتۇرۇشنىلا كۆرسىتەلەيدۇ. تولۇق ئېكرانلىق چاقىرىشقا رۇخسەت قىلسىڭىز، كېيىنكىسى تېلېفونىڭىز قۇلۇپلانغان ۋاقىتتىمۇ پۈتۈن ئېكرانىڭىزدا چالىدۇ.",
-    "callMicrophoneTitle": "چاقىرىش ئۈچۈن مىكروفونىڭىزنى ئىشلىتىڭ",
-    "callMicrophoneMessage": "Pangea پاراڭ سۆھبىتى چاقىرىش ئۈچۈن مىكروفونىڭىزغا ئېھتىياجلىق، بۇنىڭ ئىچىدە قۇلۇپ ئېكرانىدىن جاۋاب بەرگەن چاقىرىشلارنىمۇ ئۆز ئىچىگە ئالىدۇ.",
     "callMicrophoneOffTitle": "چاقىرىشىڭىز ئۇلانمىدى",
     "callMicrophoneOffMessage": "Pangea پاراڭ سۆھبىتى مىكروفونىڭىزنى ئىشلىتەلمەيدۇ. تەڭشەكلەردە ئېچىش ئۈچۈن چېكىڭ.",
     "goalsCompletedOfTotal": "{total} نىڭ ئىچىدىكى {earned} نى تاماملىدىڭىز",
@@ -2663,5 +2661,7 @@
     "recordingPaused": "ئۈنئالغۇ توختىتىلدى",
     "activityCallSendChatRequest": "پارىڭ ئەۋەتىش تەلىپى ئەۋەتىش",
     "activityCallChatRequestSent": "پارىڭ ئەۋەتىش تەلىپى ئەۋەتىلدى",
-    "activityCallAcceptChatRequest": "پارىڭلىشىش تەلىپىنى قوبۇل قىلىش"
+    "activityCallAcceptChatRequest": "پارىڭلىشىش تەلىپىنى قوبۇل قىلىش",
+    "cancelDescriptionPlanNotStarted": "ھەقلىق پىلانىڭىز تېخى باشلانمىغاچقا، سىزدىن ھەق ئېلىنمايدۇ. ھەقسىز سىناق مۇددىتىڭىز {date} گىچە داۋاملىشىدۇ.",
+    "callMicrophoneAskMessage": "Pangea پاراڭلىشىش دېتالى چاقىرىش ئۈچۈن مىكروفونىڭىزغا ئېھتىياجلىق. رۇخسەت قىلىش ئۈچۈن چېكىڭ."
 }

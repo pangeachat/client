@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-19 11:19:06.300926",
+    "@@last_modified": "2026-12-21 12:13:02.349466",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -9857,8 +9857,6 @@
     "filteredNetworkMapBlocked": "Aquesta xarxa bloqueja el mapa.",
     "callFullScreenTitle": "Deixa que les trucades sonin a pantalla completa",
     "callFullScreenMessage": "Va entrar una trucada mentre Pangea Chat estava tancat, però el teu telèfon només podia mostrar una petita notificació. Permet les trucades a pantalla completa perquè la següent soni a tota la pantalla, fins i tot quan el telèfon estigui bloquejat.",
-    "callMicrophoneTitle": "Utilitza el micròfon per a les trucades",
-    "callMicrophoneMessage": "Pangea Chat necessita el teu micròfon per a les trucades, incloses les trucades que responguis des de la pantalla de bloqueig.",
     "callMicrophoneOffTitle": "La teva trucada no s'ha pogut connectar",
     "callMicrophoneOffMessage": "Pangea Chat no pot utilitzar el teu micròfon. Toca per activar-lo a Configuració.",
     "goalsCompletedOfTotal": "{earned} de {total} objectius completats",
@@ -10160,5 +10158,7 @@
     "recordingPaused": "Enregistrament en pausa",
     "activityCallSendChatRequest": "Enviar sol·licitud de xat",
     "activityCallChatRequestSent": "Sol·licitud de xat enviada",
-    "activityCallAcceptChatRequest": "Acceptar sol·licitud de xat"
+    "activityCallAcceptChatRequest": "Acceptar sol·licitud de xat",
+    "cancelDescriptionPlanNotStarted": "El teu pla de pagament encara no ha començat, així que no se't cobrarà. La teva prova gratuïta continua fins al {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat necessita el teu micròfon per a les trucades. Toca per permetre-ho."
 }

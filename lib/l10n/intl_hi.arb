@@ -3052,7 +3052,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-19 11:19:07.482707",
+    "@@last_modified": "2026-12-21 12:13:04.293116",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10356,8 +10356,6 @@
     "filteredNetworkMapBlocked": "यह नेटवर्क मानचित्र को ब्लॉक करता है।",
     "callFullScreenTitle": "कॉल को पूरी स्क्रीन पर बजने दें",
     "callFullScreenMessage": "जब पैंगिया चैट बंद था तब एक कॉल आया, लेकिन आपका फ़ोन उसके लिए केवल एक छोटी सूचना दिखा सका। पूरी स्क्रीन पर कॉल की अनुमति दें ताकि अगली कॉल आपकी पूरी स्क्रीन पर बजे, तब भी जब आपका फ़ोन लॉक हो।",
-    "callMicrophoneTitle": "कॉल के लिए अपने माइक्रोफ़ोन का उपयोग करें",
-    "callMicrophoneMessage": "Pangea Chat को कॉल के लिए आपके माइक्रोफ़ोन की आवश्यकता है, जिसमें लॉक स्क्रीन से आपके द्वारा उत्तर दिए गए कॉल भी शामिल हैं।",
     "callMicrophoneOffTitle": "आपकी कॉल कनेक्ट नहीं हुई",
     "callMicrophoneOffMessage": "Pangea Chat आपके माइक्रोफ़ोन का उपयोग नहीं कर सकता है। सेटिंग्स में इसे चालू करने के लिए टैप करें।",
     "goalsCompletedOfTotal": "{total} में से {earned} लक्ष्य पूरे हुए",
@@ -10659,5 +10657,7 @@
     "recordingPaused": "रिकॉर्डिंग रोकी गई",
     "activityCallSendChatRequest": "चैट अनुरोध भेजें",
     "activityCallChatRequestSent": "चैट अनुरोध भेजा गया",
-    "activityCallAcceptChatRequest": "चैट अनुरोध स्वीकार करें"
+    "activityCallAcceptChatRequest": "चैट अनुरोध स्वीकार करें",
+    "cancelDescriptionPlanNotStarted": "आपकी सशुल्क योजना अभी शुरू नहीं हुई है, इसलिए आपसे शुल्क नहीं लिया जाएगा। आपका निःशुल्क परीक्षण {date} तक जारी रहेगा।",
+    "callMicrophoneAskMessage": "कॉल के लिए पैंगिया चैट को आपके माइक्रोफ़ोन की आवश्यकता है। अनुमति देने के लिए टैप करें।"
 }

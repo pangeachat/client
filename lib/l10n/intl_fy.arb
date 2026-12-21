@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-19 11:19:07.153684",
+    "@@last_modified": "2026-12-21 12:13:03.700835",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2360,8 +2360,6 @@
     "filteredNetworkMapBlocked": "Dit netwurk blokkearret de kaart.",
     "callFullScreenTitle": "Lit petearen folslein skerm belje",
     "callFullScreenMessage": "In petear kaam binnen wylst Pangea Chat sletten wie, mar jo tillefoan koe der mar in lytse notifikaasje foar sjen. Tastean petearen op folslein skerm, sadat de folgjende op jo hiele skerm bellet, sels as jo tillefoan beskoattele is.",
-    "callMicrophoneTitle": "Brûk dyn mikrofoan foar petearen",
-    "callMicrophoneMessage": "Pangea Chat hat dyn mikrofoan nedich foar petearen, ynklusyf petearen dy'tst beäntwurdest fanút it skoattelskerm.",
     "callMicrophoneOffTitle": "Dyn petear is net ferbûn",
     "callMicrophoneOffMessage": "Pangea Chat kin dyn mikrofoan net brûke. Tik om it ynstellings yn te skeakeljen.",
     "goalsCompletedOfTotal": "{earned} fan {total} doelen foltôge",
@@ -2663,5 +2661,7 @@
     "recordingPaused": "Opname pauzearre",
     "activityCallSendChatRequest": "Stjoer petearfersyk",
     "activityCallChatRequestSent": "Petearfersyk ferstjoerd",
-    "activityCallAcceptChatRequest": "Akseptearje petearfersyk"
+    "activityCallAcceptChatRequest": "Akseptearje petearfersyk",
+    "cancelDescriptionPlanNotStarted": "Jo betelle abonnemint is noch net begûn, dus jo wurde net yn rekken brocht. Jo fergese proefperioade rint troch oant {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat hat dyn mikrofoan nedich foar petearen. Tik om it ta te stean."
 }
