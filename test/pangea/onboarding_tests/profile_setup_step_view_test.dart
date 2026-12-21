@@ -222,6 +222,40 @@ void main() {
     expect(step.state.about, 'I love cooking');
   });
 
+  testWidgets('a tap on the bio field without typing saves nothing', (
+    tester,
+  ) async {
+    await tester.runAsync(storeProfile);
+    storeBio('I love hiking');
+    final updater = _RecordingUpdater();
+    final step = newStep(updater: updater);
+
+    await pumpPage(tester, step);
+    await tester.tap(find.text('I love hiking'));
+    await tester.pump();
+    // Changed elsewhere, say on another device, before Next.
+    storeBio('I love cooking');
+    await tester.runAsync(step.execute);
+
+    expect(step.state.about, isNull);
+    expect(updater.saves, 0);
+  });
+
+  testWidgets('the texts under the photo button are read after it', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await tester.runAsync(storeProfile);
+
+    await pumpPage(tester, newStep());
+
+    // Each is its own node, not folded into the group's label.
+    expect(find.bySemanticsLabel('Change your avatar'), findsOneWidget);
+    expect(find.bySemanticsLabel('or pick an avatar'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('^Pick a photo you')), findsOneWidget);
+    semantics.dispose();
+  });
+
   test('Next saves a new bio', () async {
     await storeProfile();
     final updater = _RecordingUpdater();

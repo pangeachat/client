@@ -57,7 +57,6 @@ class ProfileSetupStepViewState extends State<ProfileSetupStepView> {
     _step = widget.step;
     _displayNameController.addListener(_setDisplayName);
     _aboutController.text = _step.state.about ?? _step.savedAbout;
-    _aboutController.addListener(_setAbout);
     _setDefaultProfileInfo();
   }
 
@@ -66,7 +65,6 @@ class ProfileSetupStepViewState extends State<ProfileSetupStepView> {
     _debounce?.cancel();
     _displayNameController.removeListener(_setDisplayName);
     _displayNameController.dispose();
-    _aboutController.removeListener(_setAbout);
     _aboutController.dispose();
     _avatarNotifier.dispose();
     super.dispose();
@@ -80,8 +78,6 @@ class ProfileSetupStepViewState extends State<ProfileSetupStepView> {
       _debounce = null;
     });
   }
-
-  void _setAbout() => _step.setAbout(_aboutController.text);
 
   void _setAvatarUrl(Uri url) {
     _step.setAvatarUrl(url);
@@ -166,9 +162,13 @@ class ProfileSetupStepViewState extends State<ProfileSetupStepView> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  // `explicitChildNodes` keeps the texts under the photo
+                  // button as their own nodes, read after it, rather than
+                  // folded into this label ahead of it.
                   Semantics(
                     label: L10n.of(context).changeYourAvatar,
                     container: true,
+                    explicitChildNodes: true,
                     child: ValueListenableBuilder(
                       valueListenable: _avatarNotifier,
                       builder: (context, _, _) {
@@ -270,6 +270,10 @@ class ProfileSetupStepViewState extends State<ProfileSetupStepView> {
                     container: true,
                     child: TextField(
                       controller: _aboutController,
+                      // Typing only: a tap that moves the cursor is no edit,
+                      // so it cannot write this page's copy of the bio over
+                      // one saved since.
+                      onChanged: _step.setAbout,
                       decoration: InputDecoration(
                         hintText: L10n.of(context).aboutMeSuggestion,
                       ),

@@ -2,8 +2,6 @@ import 'dart:typed_data';
 
 import 'package:fluffychat/features/moderation/moderation_refusal.dart';
 import 'package:fluffychat/features/user/own_profile_client_extension.dart';
-import 'package:fluffychat/features/user/user_constants.dart';
-import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_client_extension.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_state_controller.dart';
@@ -28,11 +26,7 @@ class ProfileSetupOnboardingStep extends OnboardingStep {
 
   /// The bio already saved to the account, so a run restarted on this page
   /// shows it.
-  String get savedAbout =>
-      Profile.fromAccountData(
-        client.accountData[UserConstants.userProfile]?.content,
-      )?.userSettings.about ??
-      '';
+  String get savedAbout => client.savedUserSettings?.about ?? '';
 
   @override
   Future<OnboardingStep?> execute() async {

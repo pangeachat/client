@@ -11,7 +11,6 @@ import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/user/own_profile_client_extension.dart';
 import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/constants/preset_avatars.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/pangea/common/widgets/preset_avatar_picker.dart';
@@ -335,30 +334,18 @@ class _UserHomePageState extends State<UserHomePage> {
                 );
               },
             ),
-            FutureBuilder<Profile>(
-              future: _profileFutureGetter,
-              builder: (context, snapshot) {
-                final profile = snapshot.data;
-                if (profile == null) return const SizedBox.shrink();
-                return ListenableBuilder(
-                  listenable: _viewModel,
-                  builder: (context, _) => CompleteProfileTile(
-                    userId: profile.userId,
-                    needsPhoto:
-                        profile.avatarUrl == null ||
-                        PresetAvatars.isPreset(profile.avatarUrl),
-                    needsBio: (_viewModel.about ?? '').trim().isEmpty,
-                    onAddPhoto: _setAvatarAction,
-                    onAddBio: _aboutFocusNode.requestFocus,
-                  ),
-                );
-              },
-            ),
             Divider(color: theme.dividerColor, height: 1),
             ListenableBuilder(
               listenable: _viewModel,
               builder: (context, _) => Column(
                 children: [
+                  CompleteProfileTile(
+                    userId: Matrix.of(context).client.userID,
+                    ownProfile: _profileFutureGetter,
+                    bio: _aboutTextController,
+                    bioFocusNode: _aboutFocusNode,
+                    onAddPhoto: _setAvatarAction,
+                  ),
                   Padding(
                     padding: EdgeInsets.symmetric(
                       vertical: 8.0,
