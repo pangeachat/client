@@ -13,7 +13,7 @@ A **construct** (`ConstructIdentifier`) is a vocabulary word or a grammar featur
 
 Each time a learner writes, says, hears, looks up or practises a word, the app records a **construct use** (`OneConstructUse`). Its use type (`ConstructUseTypeEnum`) sets its XP and the skill it counts under. Before adding a use type, work through the checklist in that enum's comment.
 
-A use from a message, or from practice on that message, records the message and its room, which credits it to that room's session. Practice from the analytics page names no room and counts by word ([What fills a Can-Do](quests.instructions.md#what-fills-a-can-do)).
+A use from a message, or from practice on that message, records the message and its room, which credits it to that room's session. Practice from the analytics page names no room and counts by word ([What fills a Can-Do](../../../.github/.github/instructions/can-do-progress.instructions.md#what-fills-a-can-do)).
 
 ## What earns XP
 
