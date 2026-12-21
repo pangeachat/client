@@ -15,6 +15,7 @@ import 'package:fluffychat/features/join_codes/knock_notification_utils.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
 import 'package:fluffychat/features/notifications/notification_avatar_attachment.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/calls/call_notification.dart';
@@ -170,6 +171,14 @@ Future<void> _tryPushHelper(
         if (room == null) {
           Logs().e(
             'Failed to join room ${event.room.id} after receiving join event',
+          );
+          // Once per session: this runs for every invite push. In the
+          // background isolate Sentry is not started, so this reaches only
+          // pushes handled while the app is open.
+          ErrorHandler.logErrorOnce(
+            key: 'push-invite-room-missing',
+            e: Exception('Invite room not found after waiting for it in sync'),
+            data: {'room_id': event.room.id},
           );
           return;
         }
@@ -478,6 +487,11 @@ class FluffyChatPushPayload {
   });
   // Pangea#
 
+  /// The [ErrorHandler.logErrorOnce] key for a payload whose additional data
+  /// does not parse.
+  static const String payloadAdditionalDataReportKey =
+      'push-payload-additional-data';
+
   factory FluffyChatPushPayload.fromString(String payload) {
     final parts = payload.split('|');
     // #Pangea
@@ -499,6 +513,17 @@ class FluffyChatPushPayload {
         );
       } catch (e, s) {
         Logs().e('Unable to parse additional data from payload', e, s);
+        // The app writes this JSON itself ([toString]), so a payload that
+        // does not parse is a bug. The error is not sent as is: a parse
+        // error quotes its input, which can hold a message body.
+        ErrorHandler.logErrorOnce(
+          key: payloadAdditionalDataReportKey,
+          e: Exception(
+            'Push payload additional data did not parse: ${e.runtimeType}',
+          ),
+          s: s,
+          data: {'part_count': parts.length},
+        );
       }
     }
     return FluffyChatPushPayload(

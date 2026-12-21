@@ -32,6 +32,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_new_badger/flutter_new_badger.dart';
 import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart';
+import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 import 'package:unifiedpush/unifiedpush.dart';
 import 'package:unifiedpush_ui/unifiedpush_ui.dart';
 
@@ -110,6 +111,11 @@ class BackgroundPush {
           );
         } catch (e, s) {
           Logs().wtf('Main Notification Tap crashed', e, s);
+          ErrorHandler.logError(
+            e: e,
+            s: s,
+            data: {'tap_source': 'main_isolate_port'},
+          );
         }
       });
       if (PlatformInfos.isAndroid) {
@@ -129,6 +135,11 @@ class BackgroundPush {
             );
           } catch (e, s) {
             Logs().wtf('Main Notification Tap crashed', e, s);
+            ErrorHandler.logError(
+              e: e,
+              s: s,
+              data: {'tap_source': 'background_tab_port'},
+            );
           }
         });
       }
@@ -222,6 +233,7 @@ class BackgroundPush {
       }
     } catch (e, s) {
       Logs().e('Unable to initialize Flutter local notifications', e, s);
+      ErrorHandler.logError(e: e, s: s, data: {});
     }
   }
 
@@ -311,8 +323,9 @@ class BackgroundPush {
     final token = IosCallScreen.instance.voipToken.value;
     final gatewayUrl = Environment.pushGatewayUrl;
     final pushers =
-        await (client.getPushers().catchError((e) {
+        await (client.getPushers().catchError((e, s) {
           Logs().w('[Push] Unable to request pushers', e);
+          _reportGetPushersFailed(e, s);
           return <Pusher>[];
         })) ??
         [];
@@ -324,8 +337,13 @@ class BackgroundPush {
       if (old != null) {
         try {
           await client.deletePusher(old);
-        } catch (e) {
+        } catch (e, s) {
           Logs().w('[Push] Failed to remove the replaced VoIP pusher', e);
+          ErrorHandler.logError(
+            e: e,
+            s: s,
+            data: {'reason': 'delete_replaced_voip_pusher'},
+          );
         }
       }
     }
@@ -439,8 +457,9 @@ class BackgroundPush {
     final clientName = PlatformInfos.clientName;
     oldTokens ??= <String>{};
     final pushers =
-        await (client.getPushers().catchError((e) {
+        await (client.getPushers().catchError((e, s) {
           Logs().w('[Push] Unable to request pushers', e);
+          _reportGetPushersFailed(e, s);
           return <Pusher>[];
         })) ??
         [];
@@ -514,8 +533,16 @@ class BackgroundPush {
         try {
           await client.deletePusher(pusher);
           Logs().i('[Push] Removed legacy pusher for this device');
-        } catch (err) {
+        } catch (err, s) {
           Logs().w('[Push] Failed to remove old pusher', err);
+          // Runs on every push setup, so a pusher that cannot be removed would
+          // otherwise report on every visit to the chat list.
+          ErrorHandler.logErrorOnce(
+            key: 'push-delete-old-pusher',
+            e: err,
+            s: s,
+            data: {'reason': 'delete_old_pusher'},
+          );
         }
       }
     }
@@ -559,6 +586,17 @@ class BackgroundPush {
       : Platform.isIOS
       ? 'ios'
       : null;
+
+  /// Push setup runs on every visit to the chat list, and on iOS reads the
+  /// pushers twice (VoIP, then ordinary), so a failed read reports once per
+  /// session.
+  static void _reportGetPushersFailed(Object e, StackTrace s) =>
+      ErrorHandler.logErrorOnce(
+        key: 'push-get-pushers',
+        e: e,
+        s: s,
+        data: {'reason': 'get_pushers'},
+      );
 
   /// Mobile only. On the web an open tab rings through the in-app banner;
   /// ringing a closed browser needs web push, a later phase
@@ -620,6 +658,19 @@ class BackgroundPush {
         if (_fcmToken == null) throw ('PushToken is null');
       } catch (e, s) {
         Logs().w('[Push] cannot get token', e, e is String ? null : s);
+        // A build without Firebase compiled in has no token by construction
+        // (see [shouldWarnNoPush]); only a build that has it is reporting a
+        // failure. Warning: a device without Google services cannot get one
+        // either, and nothing in code can fix that.
+        if (shouldWarnNoPush(firebaseEnabled: firebaseEnabled)) {
+          ErrorHandler.logErrorOnce(
+            key: 'push-fcm-token',
+            e: e,
+            s: e is String ? null : s,
+            data: {'reason': 'fcm_token_unavailable'},
+            level: SentryLevel.warning,
+          );
+        }
         await _noFcmWarning();
         return;
       }

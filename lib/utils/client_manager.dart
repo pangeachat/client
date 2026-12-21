@@ -12,6 +12,7 @@ import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/features/authentication/server_sign_out_report.dart';
 import 'package:fluffychat/features/connection_status/filtered_network_observer_client.dart';
 import 'package:fluffychat/features/protected_courses/stored_course_management_extension.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/calls/call_timeline_event.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/extensions/pangea_event_extension.dart';
@@ -34,6 +35,11 @@ abstract class ClientManager {
       clientNames.addAll(clientNamesList);
     } catch (e, s) {
       Logs().w('Client names in store are corrupted', e, s);
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {'reason': 'client_names_corrupted'},
+      );
       await store.remove(clientNamespace);
     }
     if (clientNames.isEmpty) {
@@ -65,9 +71,14 @@ abstract class ClientManager {
               )
               .then((_) => renewExpiredToken(client))
               .then((_) => client.loadStoredCourseManagement(store))
-              .catchError(
-                (e, s) => Logs().e('Unable to initialize client', e, s),
-              ),
+              .catchError((e, s) {
+                Logs().e('Unable to initialize client', e, s);
+                ErrorHandler.logError(
+                  e: e,
+                  s: s,
+                  data: {'client_name': client.clientName},
+                );
+              }),
         ),
       );
     }

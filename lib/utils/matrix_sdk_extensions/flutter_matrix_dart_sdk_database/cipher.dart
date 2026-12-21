@@ -7,6 +7,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
 const _passwordStorageKey = 'database_password';
 
@@ -49,17 +50,30 @@ Future<String?> getDatabaseCipher() async {
         .delete(key: _passwordStorageKey)
         .catchError((_) {});
     Logs().w('Database encryption is not supported on this platform', e);
+    _reportNoEncryption(e, StackTrace.current, 'missing_plugin');
     _sendNoEncryptionWarning(e);
   } catch (e, s) {
     const FlutterSecureStorage()
         .delete(key: _passwordStorageKey)
         .catchError((_) {});
     Logs().w('Unable to init database encryption', e, s);
+    _reportNoEncryption(e, s, 'secure_storage_failed');
     _sendNoEncryptionWarning(e);
   }
 
   return password;
 }
+
+/// The database opens without encryption after this, and nothing on screen
+/// says so, so the team is told. Once per session: every account's database
+/// reads the key.
+void _reportNoEncryption(Object e, StackTrace s, String reason) =>
+    ErrorHandler.logErrorOnce(
+      key: 'database-cipher-unavailable',
+      e: e,
+      s: s,
+      data: {'reason': reason},
+    );
 
 void _sendNoEncryptionWarning(Object exception) async {
   final isStored = AppSettings.noEncryptionWarningShown.value;
