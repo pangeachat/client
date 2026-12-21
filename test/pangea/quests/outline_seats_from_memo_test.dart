@@ -10,6 +10,7 @@ import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import '../courses/course_missions_fixtures.dart';
 import '../get_test_client.dart';
 
 /// #10221 — the course card and its collapsed bar each own a loader, and
@@ -67,6 +68,7 @@ void main() {
         room: room,
       ),
     );
+    giveCourseItsList(room, const {});
     client.rooms.add(room);
   });
 

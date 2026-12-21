@@ -187,6 +187,7 @@ void main() {
       PangeaEventTypes.coursePlan,
       CoursePlanEvent(uuid: 'quest-1', l2: 'es').toJson(),
     );
+    giveCourseItsList(room, {'lo-1': [], 'lo-2': []});
     return room;
   }
 
