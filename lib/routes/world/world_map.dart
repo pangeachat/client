@@ -38,6 +38,7 @@ import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
@@ -870,8 +871,21 @@ class WorldMapController extends State<WorldMap>
           // The "not enough members to start" count that dims available pins
           // (course-only; also refreshed on room sync — see the onSync handler).
           await _refreshCourseAvailableParticipants();
-        } catch (_) {
-          // Map stays usable without activity pins.
+        } catch (e, s) {
+          // Map stays usable without activity pins. The outline read reports
+          // its own failures and returns a result, so what lands here is the
+          // member read or a bug past the read; neither has another reporter.
+          ErrorHandler.logErrorOnce(
+            key:
+                'world-map-course-pins:${mapContext.coursePlanId}:'
+                '${e.runtimeType}',
+            e: e,
+            s: s,
+            data: {
+              'coursePlanId': mapContext.coursePlanId,
+              'courseRoomId': courseRoom?.id,
+            },
+          );
         }
         return;
       case WorldMapContext():
