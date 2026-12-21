@@ -203,6 +203,22 @@ void main() {
     },
   );
 
+  /// Opens the real guidance for [client]'s account.
+  Future<void> openGuidance(WidgetTester tester, Client client) async {
+    await tester.pumpWidget(
+      Provider<MatrixState>.value(
+        value: _FakeMatrixState(client),
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: const FilteredNetworkDialog(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
   group('the guidance\'s form', () {
     const connectivity = MethodChannel(
       'dev.fluttercommunity.plus/connectivity',
@@ -222,18 +238,7 @@ void main() {
       controller.blocked.value = {NetworkHostCategory.pangeaApi};
       controller.joinedCourseIds = () => const ['!a:pangea.chat'];
 
-      await tester.pumpWidget(
-        Provider<MatrixState>.value(
-          value: _FakeMatrixState(client),
-          child: MaterialApp(
-            locale: const Locale('en'),
-            localizationsDelegates: L10n.localizationsDelegates,
-            supportedLocales: L10n.supportedLocales,
-            home: const FilteredNetworkDialog(),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
+      await openGuidance(tester, client);
       await tester.enterText(find.byType(TextField), 'teacher@school.example');
 
       final ask = find.widgetWithText(FilledButton, 'Ask Pangea for help');
@@ -244,6 +249,50 @@ void main() {
       });
 
       expect(dataOf(posts.single)['courseIds'], ['!a:pangea.chat']);
+    });
+  });
+
+  /// #10233 — the guidance can stay open after the block clears, to show
+  /// that a help request was sent; it keeps the title it had.
+  group('the guidance\'s title', () {
+    const blockedTitle = 'This network is blocking Pangea Chat';
+    const partlyBlockedTitle = 'This network is blocking part of Pangea Chat';
+
+    final blocked = FilteredNetworkController.instance.blocked;
+
+    late Client client;
+
+    setUpAll(() async => client = await prepareTestClient());
+
+    tearDownAll(() => client.dispose());
+
+    testWidgets('stays the same once nothing is blocked', (tester) async {
+      blocked.value = {NetworkHostCategory.pangeaApi};
+      await openGuidance(tester, client);
+      expect(find.text(blockedTitle), findsOneWidget);
+
+      blocked.value = {};
+      await tester.pump();
+
+      expect(find.text(blockedTitle), findsOneWidget);
+      expect(find.text(partlyBlockedTitle), findsNothing);
+    });
+
+    testWidgets('follows a block that shrinks to one feature', (tester) async {
+      blocked.value = {
+        NetworkHostCategory.pangeaApi,
+        NetworkHostCategory.images,
+      };
+      await openGuidance(tester, client);
+      expect(find.text(blockedTitle), findsOneWidget);
+
+      blocked.value = {NetworkHostCategory.images};
+      await tester.pump();
+      expect(find.text(partlyBlockedTitle), findsOneWidget);
+
+      blocked.value = {};
+      await tester.pump();
+      expect(find.text(partlyBlockedTitle), findsOneWidget);
     });
   });
 

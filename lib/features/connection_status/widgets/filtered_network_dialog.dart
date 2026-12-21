@@ -71,17 +71,38 @@ class _FilteredNetworkDialogState extends State<FilteredNetworkDialog> {
   final TextEditingController _email = TextEditingController();
   String? _emailError;
 
+  /// Whether the title says the network blocks the whole app. It follows the
+  /// blocked servers, but keeps its last value once none is blocked: the
+  /// guidance stays open to show a help request's progress, and nothing
+  /// blocked is no partial block (#10233).
+  final ValueNotifier<bool> _blocksApp = ValueNotifier(
+    _stopsApp(FilteredNetworkController.instance.blocked.value),
+  );
+
+  static bool _stopsApp(Set<NetworkHostCategory> blocked) =>
+      blocked.any((category) => category.stopsApp);
+
   @override
   void initState() {
     super.initState();
+    FilteredNetworkController.instance.blocked.addListener(_onBlockedChanged);
     unawaited(NetworkHelpRepo.refreshStatus());
     unawaited(_prefillEmail());
   }
 
   @override
   void dispose() {
+    FilteredNetworkController.instance.blocked.removeListener(
+      _onBlockedChanged,
+    );
+    _blocksApp.dispose();
     _email.dispose();
     super.dispose();
+  }
+
+  void _onBlockedChanged() {
+    final blocked = FilteredNetworkController.instance.blocked.value;
+    if (blocked.isNotEmpty) _blocksApp.value = _stopsApp(blocked);
   }
 
   Future<void> _prefillEmail() async {
@@ -136,87 +157,85 @@ class _FilteredNetworkDialogState extends State<FilteredNetworkDialog> {
     final l10n = L10n.of(context);
     final theme = Theme.of(context);
     final domains = NetworkHostCategory.allAllowlistDomains.join('\n');
-    return ValueListenableBuilder<Set<NetworkHostCategory>>(
-      valueListenable: FilteredNetworkController.instance.blocked,
-      builder: (context, blocked, _) => AlertDialog(
-        title: Text(
-          blocked.any((category) => category.stopsApp)
+    return AlertDialog(
+      title: ValueListenableBuilder<bool>(
+        valueListenable: _blocksApp,
+        builder: (context, blocksApp, _) => Text(
+          blocksApp
               ? l10n.filteredNetworkBlockedTitle
               : l10n.filteredNetworkPartlyBlockedTitle,
         ),
-        content: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 440),
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  FilteredNetworkDialog.isPhone
-                      ? l10n.filteredNetworkPhoneAdvice
-                      : l10n.filteredNetworkComputerAdvice,
-                  style: theme.textTheme.bodyLarge,
-                ),
-                const SizedBox(height: 24),
-                Text(
-                  l10n.filteredNetworkItHeading,
-                  style: theme.textTheme.titleSmall,
-                ),
-                const SizedBox(height: 4),
-                Text(l10n.filteredNetworkItBody),
-                const SizedBox(height: 8),
-                SelectableText(domains),
-                TextButton.icon(
-                  onPressed: () => _copyDomains(domains),
-                  icon: const Icon(Icons.copy_outlined),
-                  label: Text(l10n.copy),
-                ),
-                const SizedBox(height: 16),
-                ValueListenableBuilder<NetworkHelpStatus>(
-                  valueListenable: NetworkHelpRepo.status,
-                  builder: (context, status, _) => switch (status) {
-                    NetworkHelpStatus.none => Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(l10n.filteredNetworkHelpExplanation),
-                        const SizedBox(height: 8),
-                        DialogTextField(
-                          controller: _email,
-                          labelText: l10n.yourEmail,
-                          keyboardType: TextInputType.emailAddress,
-                          errorText: _emailError,
-                          onSubmitted: (_) => _askForHelp(),
-                        ),
-                        const SizedBox(height: 12),
-                        FilledButton(
-                          onPressed: _askForHelp,
-                          child: Text(l10n.filteredNetworkAskForHelp),
-                        ),
-                      ],
-                    ),
-                    NetworkHelpStatus.waiting => Text(
-                      l10n.filteredNetworkHelpWaiting,
-                    ),
-                    NetworkHelpStatus.sent => Text(
-                      l10n.filteredNetworkHelpSent,
-                    ),
-                    NetworkHelpStatus.refused => Text(
-                      l10n.filteredNetworkHelpRefused,
-                    ),
-                  },
-                ),
-              ],
-            ),
+      ),
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 440),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                FilteredNetworkDialog.isPhone
+                    ? l10n.filteredNetworkPhoneAdvice
+                    : l10n.filteredNetworkComputerAdvice,
+                style: theme.textTheme.bodyLarge,
+              ),
+              const SizedBox(height: 24),
+              Text(
+                l10n.filteredNetworkItHeading,
+                style: theme.textTheme.titleSmall,
+              ),
+              const SizedBox(height: 4),
+              Text(l10n.filteredNetworkItBody),
+              const SizedBox(height: 8),
+              SelectableText(domains),
+              TextButton.icon(
+                onPressed: () => _copyDomains(domains),
+                icon: const Icon(Icons.copy_outlined),
+                label: Text(l10n.copy),
+              ),
+              const SizedBox(height: 16),
+              ValueListenableBuilder<NetworkHelpStatus>(
+                valueListenable: NetworkHelpRepo.status,
+                builder: (context, status, _) => switch (status) {
+                  NetworkHelpStatus.none => Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(l10n.filteredNetworkHelpExplanation),
+                      const SizedBox(height: 8),
+                      DialogTextField(
+                        controller: _email,
+                        labelText: l10n.yourEmail,
+                        keyboardType: TextInputType.emailAddress,
+                        errorText: _emailError,
+                        onSubmitted: (_) => _askForHelp(),
+                      ),
+                      const SizedBox(height: 12),
+                      FilledButton(
+                        onPressed: _askForHelp,
+                        child: Text(l10n.filteredNetworkAskForHelp),
+                      ),
+                    ],
+                  ),
+                  NetworkHelpStatus.waiting => Text(
+                    l10n.filteredNetworkHelpWaiting,
+                  ),
+                  NetworkHelpStatus.sent => Text(l10n.filteredNetworkHelpSent),
+                  NetworkHelpStatus.refused => Text(
+                    l10n.filteredNetworkHelpRefused,
+                  ),
+                },
+              ),
+            ],
           ),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(l10n.close),
-          ),
-        ],
       ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.close),
+        ),
+      ],
     );
   }
 }
