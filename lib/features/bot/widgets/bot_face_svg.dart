@@ -48,8 +48,10 @@ class _BotFaceAssets {
   static const viewModelName = 'BotIconViewModel';
 
   /// Rendered wide enough to stay crisp on the largest bot face at the highest
-  /// device pixel ratio; every use scales down from here.
-  static const _stillSize = 256;
+  /// device pixel ratio; every use scales down from here. The largest are 140
+  /// wide (onboarding) and about 104 (the bot call under reduced motion, which
+  /// shows only the still), so 448 covers either at 3x.
+  static const _stillSize = 448;
 
   static Future<File?>? _file;
   static final Map<int, Future<ui.Image?>> _stills = {};
