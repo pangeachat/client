@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
+import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 
 /// What the persistent world map is currently scoped to (world_v2 "Map
@@ -39,13 +40,34 @@ class CourseMapContext extends MapContext {
   /// The Mission the map shows, given this course's resolved [progress]:
   /// [missionId] when it is one of the course's Missions, else the course's
   /// current (anchor) Mission — so a stale or filtered-out `?mission=` lands
-  /// on the same Mission the course page's circles fall back to. Null before
-  /// the course's progression resolves.
-  String? selectedMissionIn(QuestProgress? progress) {
-    if (progress == null) return null;
+  /// on the same Mission the course page's circles fall back to.
+  ///
+  /// A course in another language than the learner's resolves no progress, yet
+  /// its circles still switch (#9784), so without [progress] the Mission is
+  /// read from the course's [outline] the way the course page reads it: the
+  /// picked one, else the one the class is on, else the first. Null when
+  /// neither has landed yet.
+  String? selectedMissionIn(
+    QuestProgress? progress, {
+    CourseLoOutline? outline,
+  }) {
     final picked = missionId;
-    if (picked != null && progress.rollup.containsKey(picked)) return picked;
-    return progress.anchorMissionId;
+    if (progress != null) {
+      if (picked != null && progress.rollup.containsKey(picked)) return picked;
+      return progress.anchorMissionId;
+    }
+    if (outline == null) return null;
+    // Only a Mission with an activity is shown, as in the resolver's rollup.
+    final shown = [
+      for (final id in outline.orderedLoIds)
+        if (outline.activityIdsByLo[id]?.isNotEmpty ?? false) id,
+    ];
+    if (shown.isEmpty) return null;
+    if (picked != null && shown.contains(picked)) return picked;
+    final classIndex = CourseLoOutline.firstStillDue([
+      for (final id in shown) outline.dueAtByLo[id],
+    ], DateTime.now());
+    return shown[classIndex ?? 0];
   }
 
   @override

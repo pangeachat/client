@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
 
@@ -46,5 +47,61 @@ void main() {
 
   test('nothing is selected before the course progression resolves', () {
     expect(scope(missionId: 'm3').selectedMissionIn(null), isNull);
+  });
+
+  group('a course with no progress (another language, #9784)', () {
+    CourseLoOutline outline({Map<String, DateTime> dueAtByLo = const {}}) =>
+        CourseLoOutline(
+          courseId: '!course:example.org',
+          orderedLoIds: const ['empty', 'm1', 'm2', 'm3'],
+          activityIdsByLo: const {
+            'empty': {},
+            'm1': {'a1'},
+            'm2': {'a2'},
+            'm3': {'a3'},
+          },
+          dueAtByLo: dueAtByLo,
+        );
+
+    test('the picked Mission is shown, so the map follows the circles', () {
+      expect(
+        scope(missionId: 'm3').selectedMissionIn(null, outline: outline()),
+        'm3',
+      );
+      expect(
+        scope(missionId: 'm2').selectedMissionIn(null, outline: outline()),
+        'm2',
+      );
+    });
+
+    test('nothing picked shows the first Mission with an activity', () {
+      expect(scope().selectedMissionIn(null, outline: outline()), 'm1');
+    });
+
+    test('nothing picked shows the Mission the class is on', () {
+      final now = DateTime.now();
+      final dated = outline(
+        dueAtByLo: {
+          'm1': now.subtract(const Duration(days: 7)),
+          'm2': now.add(const Duration(days: 7)),
+        },
+      );
+      expect(scope().selectedMissionIn(null, outline: dated), 'm2');
+    });
+
+    test('a stale or empty picked Mission falls back the same way', () {
+      expect(
+        scope(missionId: 'stale').selectedMissionIn(null, outline: outline()),
+        'm1',
+      );
+      expect(
+        scope(missionId: 'empty').selectedMissionIn(null, outline: outline()),
+        'm1',
+      );
+    });
+
+    test('resolved progress wins over the outline', () {
+      expect(scope().selectedMissionIn(progress, outline: outline()), 'm2');
+    });
   });
 }

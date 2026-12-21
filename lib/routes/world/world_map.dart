@@ -607,7 +607,7 @@ class WorldMapController extends State<WorldMap>
 
   /// The Mission a joined course's map is narrowed to: the one picked in the
   /// URL, else the course's current Mission. Null on the world map, in a
-  /// preview, and before the course's progression resolves.
+  /// preview, and before the course's progression or outline resolves.
   String? get selectedMissionId {
     final mapContext = MapContextController.notifier.value;
     if (mapContext is! CourseMapContext ||
@@ -616,6 +616,7 @@ class WorldMapController extends State<WorldMap>
     }
     return mapContext.selectedMissionIn(
       _pinsManager.progression.forCourse(mapContext.spaceId),
+      outline: _pinsManager.joinedOutlineFor(mapContext.spaceId),
     );
   }
 

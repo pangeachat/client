@@ -273,6 +273,16 @@ class WorldMapPinsManager {
 
   ProgressionResolution get progression => _progression;
 
+  /// The joined course [courseId]'s outline, in any language: the Mission
+  /// scope reads it when the course resolves no progress (#9784).
+  CourseLoOutline? joinedOutlineFor(String? courseId) {
+    if (courseId == null) return null;
+    for (final outline in _objectiveCache.outlines) {
+      if (outline.courseId == courseId) return outline;
+    }
+    return null;
+  }
+
   /// Resolve a [MapFocus] to a map coordinate, or null if not resolvable yet.
   /// Exhaustive over the sealed [MapFocus]: adding a focus kind makes this a
   /// compile error until its arm is added — that is the extension seam.
