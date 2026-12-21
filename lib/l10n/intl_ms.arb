@@ -1281,7 +1281,7 @@
     "inviteDesc": "Mengikut nama pengguna, mengikut kod atau pautan",
     "editCourseDesc": "Di sini anda boleh mengedit tajuk kursus, penerangan, dsb.",
     "permissionsDesc": "Tetapkan kebenaran seperti siapa yang boleh menjemput pengguna, menghantar mesej, mencipta sembang, dsb.",
-    "deleteDesc": "Hanya pentadbir boleh memadam kursus. Ini adalah tindakan merosakkan yang mengalih keluar semua pengguna dan memadam semua sembang yang dipilih dalam kursus. Teruskan dengan berhati-hati.",
+    "deleteDesc": "Hanya pemilik kursus boleh memadam kursus. Ini ialah tindakan merosakkan yang mengalih keluar semua pengguna dan memadam semua sembang terpilih dalam kursus. Teruskan dengan berhati-hati.",
     "whatNow": "Apa sekarang?",
     "chooseNextActivity": "Pilih aktiviti anda yang seterusnya!",
     "letsGo": "Mari pergi",

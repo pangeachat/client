@@ -3364,7 +3364,7 @@
     "inviteDesc": "Per nome utente, codice o link",
     "editCourseDesc": "Qui puoi modificare il titolo del corso, la descrizione, ecc.",
     "permissionsDesc": "Imposta i permessi come chi può invitare utenti, inviare messaggi, creare chat, ecc.",
-    "deleteDesc": "Solo gli amministratori possono eliminare un corso. Questa è un'azione distruttiva che rimuove tutti gli utenti e elimina tutte le chat selezionate all'interno del corso. Procedi con cautela.",
+    "deleteDesc": "Solo il proprietario del corso può eliminare un corso. Questa è un'azione distruttiva che rimuove tutti gli utenti ed elimina tutte le chat selezionate all'interno del corso. Procedi con cautela.",
     "whatNow": "E ora?",
     "chooseNextActivity": "Scegli la tua prossima attività!",
     "letsGo": "Andiamo",

@@ -1281,7 +1281,7 @@
     "inviteDesc": "Per nomen utentis, codicem aut nexum",
     "editCourseDesc": "Hic titulum cursus, descriptionem, etc. mutare potes.",
     "permissionsDesc": "Permissa constitue, ut qui utentes invitare, nuntios mittere, colloquia creare possit, etc.",
-    "deleteDesc": "Solum magistri cursum delere possunt. Haec actio destructiva est quae omnes utentes amovet et omnia colloquia selecta intra cursum delet. Cautus procede.",
+    "deleteDesc": "Solus dominus cursus cursum delere potest. Haec actio perniciosa est quae omnes usores removet et omnes sermones selectos intra cursum delet. Cautus procede.",
     "whatNow": "Quid nunc?",
     "chooseNextActivity": "Elige proximam actionem tuam!",
     "letsGo": "Eamus",

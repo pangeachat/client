@@ -1281,7 +1281,7 @@
     "inviteDesc": "Pinaagi sa username, pinaagi sa code o link",
     "editCourseDesc": "Dinhi mahimo nimong i-edit ang titulo sa kurso, deskripsyon, ug uban pa.",
     "permissionsDesc": "I-set ang mga permiso sama sa kinsa ang maka-imbitar og mga tiggamit, magpadala og mga mensahe, maghimo og mga chat, ug uban pa.",
-    "deleteDesc": "Ang mga admin lang ang makatangtang sa usa ka kurso. Kini usa ka makadaot nga aksyon nga magtangtang sa tanan nga mga tiggamit ug magtangtang sa tanan nga pinili nga mga chat sulod sa kurso. Pag-amping sa pagpadayon.",
+    "deleteDesc": "Ang tag-iya lang sa kurso ang makatangtang niini. Kini usa ka makadaot nga aksyon nga magtangtang sa tanang tiggamit ug magtangtang sa tanang piniling chat sulod sa kurso. Pag-amping sa pagpadayon.",
     "whatNow": "Unsa na karon?",
     "chooseNextActivity": "Pilia ang imong sunod nga kalihokan!",
     "letsGo": "Tara na",

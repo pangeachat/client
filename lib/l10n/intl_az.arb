@@ -1281,7 +1281,7 @@
     "inviteDesc": "İstifadəçi adı, kod və ya link ilə",
     "editCourseDesc": "Burada kursun başlığına, təsvirinə və s. düzəliş edə bilərsiniz.",
     "permissionsDesc": "Kimlərin istifadəçiləri dəvət edə, mesaj göndərə, söhbət yarada biləcəyi kimi icazələri təyin edin.",
-    "deleteDesc": "Yalnız adminlər kursu silə bilər. Bu, bütün istifadəçiləri silən və kurs daxilində seçilmiş bütün söhbətləri silən dağıdıcı bir hərəkətdir. Ehtiyatla davam edin.",
+    "deleteDesc": "Yalnız kurs sahibi kursu silə bilər. Bu, bütün istifadəçiləri silən və kurs daxilində seçilmiş bütün söhbətləri silən dağıdıcı bir hərəkətdir. Ehtiyatla davam edin.",
     "whatNow": "İndi nə edək?",
     "chooseNextActivity": "Növbəti fəaliyyətinizi seçin!",
     "letsGo": "Gedək",

@@ -3467,7 +3467,7 @@
     "inviteDesc": "Per Benutzername, Code oder Link",
     "editCourseDesc": "Hier können Sie den Kurstitel, die Beschreibung usw. bearbeiten.",
     "permissionsDesc": "Berechtigungen festlegen, z. B. wer Einladungen senden, Nachrichten schicken, Chats erstellen kann usw.",
-    "deleteDesc": "Nur Administratoren können einen Kurs löschen. Dies ist eine zerstörerische Aktion, die alle Benutzer entfernt und alle ausgewählten Chats im Kurs löscht. Bitte vorsichtig vorgehen.",
+    "deleteDesc": "Nur der Kursinhaber kann einen Kurs löschen. Dies ist eine destruktive Aktion, die alle Benutzer entfernt und alle ausgewählten Chats innerhalb des Kurses löscht. Gehen Sie mit Vorsicht vor.",
     "whatNow": "Was jetzt?",
     "chooseNextActivity": "Wählen Sie Ihre nächste Aktivität!",
     "letsGo": "Los geht's",

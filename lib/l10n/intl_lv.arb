@@ -3425,7 +3425,7 @@
     "inviteDesc": "Ar lietotājvārdu, ar kodu vai saiti",
     "editCourseDesc": "Šeit jūs varat rediģēt kursa nosaukumu, aprakstu utt.",
     "permissionsDesc": "Iestatiet atļaujas, piemēram, kas var uzaicināt lietotājus, sūtīt ziņojumus, veidot čatus utt.",
-    "deleteDesc": "Tikai administratori var dzēst kursu. Šī ir postoša darbība, kas izdzēš visus lietotājus un dzēš visus atlasītos čatus kursā. Esiet uzmanīgs.",
+    "deleteDesc": "Tikai kursa īpašnieks var dzēst kursu. Šī ir neatgriezeniska darbība, kas noņem visus lietotājus un dzēš visas atlasītās tērzēšanas sarunas kursā. Rīkojieties piesardzīgi.",
     "whatNow": "Kas tagad?",
     "chooseNextActivity": "Izvēlies nākamo aktivitāti!",
     "letsGo": "Ejam",

@@ -3329,7 +3329,7 @@
     "inviteDesc": "Per nom d'usuari, per codi o enllaç",
     "editCourseDesc": "Aquí pots editar el títol del curs, la descripció, etc.",
     "permissionsDesc": "Estableix permisos com qui pot convidar usuaris, enviar missatges, crear xats, etc.",
-    "deleteDesc": "Només els administradors poden eliminar un curs. Aquesta és una acció destructiva que elimina tots els usuaris i elimina tots els xats seleccionats dins del curs. Procedeix amb precaució.",
+    "deleteDesc": "Només el propietari del curs pot eliminar-lo. Aquesta és una acció destructiva que elimina tots els usuaris i tots els xats seleccionats dins del curs. Procedeix amb precaució.",
     "whatNow": "I ara què?",
     "chooseNextActivity": "Tria la teva propera activitat!",
     "letsGo": "Anem-hi",

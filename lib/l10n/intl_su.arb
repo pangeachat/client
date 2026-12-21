@@ -1281,7 +1281,7 @@
     "inviteDesc": "Ku ngaran pamaké, ku kode atawa tautan",
     "editCourseDesc": "Di dieu anjeun tiasa ngédit judul kursus, déskripsi, jsb.",
     "permissionsDesc": "Setel idin sapertos saha anu tiasa ngundang pangguna, ngirim pesen, nyiptakeun obrolan, jsb.",
-    "deleteDesc": "Ngan admin anu tiasa ngahapus kursus. Ieu mangrupikeun tindakan anu ngaruksak anu ngahapus sadaya pangguna sareng ngahapus sadaya obrolan anu dipilih dina kursus. Teraskeun kalayan ati-ati.",
+    "deleteDesc": "Ngan nu boga kursus nu bisa ngahapus kursus. Ieu mangrupa tindakan anu ngaruksak nu ngaleungitkeun sakabéh pamaké sarta ngahapus sakabéh obrolan nu dipilih dina kursus. Teruskeun kalawan ati-ati.",
     "whatNow": "Ayeuna kumaha?",
     "chooseNextActivity": "Pilih kagiatan anjeun salajengna!",
     "letsGo": "Hayu urang angkat",

@@ -2293,7 +2293,7 @@
     "inviteDesc": "Podľa používateľského mena, kódu alebo odkazu",
     "editCourseDesc": "Tu môžete upraviť názov kurzu, popis atď.",
     "permissionsDesc": "Nastavte oprávnenia, ako kto môže pozvať používateľov, posielať správy, vytvárať chaty atď.",
-    "deleteDesc": "Iba správcovia môžu vymazať kurz. Ide o deštruktívnu akciu, ktorá odstráni všetkých používateľov a vymaže všetky vybrané chaty v kurze. Postupujte opatrne.",
+    "deleteDesc": "Kurz môže odstrániť iba jeho vlastník. Toto je deštruktívna akcia, ktorá odstráni všetkých používateľov a vymaže všetky vybrané chaty v rámci kurzu. Postupujte opatrne.",
     "whatNow": "Čo teraz?",
     "chooseNextActivity": "Vyberte svoju ďalšiu aktivitu!",
     "letsGo": "Poďme na to",

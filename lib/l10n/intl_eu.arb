@@ -3446,7 +3446,7 @@
     "inviteDesc": "Erabiltzaile-izena, kodea edo esteka bidez",
     "editCourseDesc": "Hemen ikastaroaren izena, deskribapena, eta abar editatu ditzakezu",
     "permissionsDesc": "Ezarri baimenak, hala nola nor gonbidatu dezakeen erabiltzaileak, mezularitza bidali, txateak sortu, eta abar",
-    "deleteDesc": "Administratzaileek bakarrik ezabatu dezakete ikastaroa. Hau ekintza suntsitzailea da, erabiltzaile guztiak ezabatzen ditu eta ikastaroaren barruan aukeratutako txat guztiak ezabatzen ditu. Kontuz ibili",
+    "deleteDesc": "Ikastaroaren jabeak bakarrik ezabatu dezake ikastaroa. Ekintza suntsitzailea da, erabiltzaile guztiak ezabatzen dituena eta ikastaroaren barruan hautatutako txat guztiak ezabatzen dituena. Kontuz ibili.",
     "whatNow": "Zer orain?",
     "chooseNextActivity": "Hurrengo jarduera aukeratu!",
     "letsGo": "Goazen",

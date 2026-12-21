@@ -3061,7 +3061,7 @@
     "inviteDesc": "Podle uživatelského jména, kódu nebo odkazu",
     "editCourseDesc": "Zde můžete upravit název kurzu, popis atd.",
     "permissionsDesc": "Nastavte oprávnění, například kdo může zvát uživatele, posílat zprávy, vytvářet chaty atd.",
-    "deleteDesc": "Pouze správci mohou smazat kurz. Jedná se o destruktivní akci, která odstraní všechny uživatele a smaže všechny vybrané chaty v kurzu. Postupujte opatrně.",
+    "deleteDesc": "Kurz může smazat pouze jeho vlastník. Jedná se o destruktivní akci, která odstraní všechny uživatele a smaže všechny vybrané chaty v rámci kurzu. Postupujte opatrně.",
     "whatNow": "Co teď?",
     "chooseNextActivity": "Vyberte si další aktivitu!",
     "letsGo": "Jdeme na to",

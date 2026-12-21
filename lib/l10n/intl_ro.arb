@@ -2921,7 +2921,7 @@
     "inviteDesc": "Prin nume de utilizator, cod sau link",
     "editCourseDesc": "Aici poți edita titlul, descrierea și altele ale cursului.",
     "permissionsDesc": "Setează permisiuni precum cine poate invita utilizatori, trimite mesaje, crea chat-uri etc.",
-    "deleteDesc": "Doar administratorii pot șterge un curs. Aceasta este o acțiune distructivă care elimină toți utilizatorii și șterge toate chat-urile selectate din curs. Procedează cu precauție.",
+    "deleteDesc": "Doar proprietarul cursului poate șterge un curs. Aceasta este o acțiune distructivă care elimină toți utilizatorii și șterge toate conversațiile selectate din cadrul cursului. Procedați cu prudență.",
     "whatNow": "Ce urmează?",
     "chooseNextActivity": "Alege următoarea activitate!",
     "letsGo": "Hai să începem",

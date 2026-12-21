@@ -1281,7 +1281,7 @@
     "inviteDesc": "Miturut jeneng pangguna, miturut kode utawa tautan",
     "editCourseDesc": "Ing kene sampeyan bisa ngowahi judhul kursus, deskripsi, lsp.",
     "permissionsDesc": "Setel ijin kayata sapa sing bisa ngundang pangguna, ngirim pesen, nggawe obrolan, lsp.",
-    "deleteDesc": "Mung admin sing bisa mbusak kursus. Iki minangka tumindak sing ngrusak sing mbusak kabeh pangguna lan mbusak kabeh obrolan sing dipilih ing kursus kasebut. Terusake kanthi ati-ati.",
+    "deleteDesc": "Mung sing duwe kursus sing bisa mbusak kursus. Iki minangka tumindak sing ngrusak sing mbusak kabeh pangguna lan mbusak kabeh obrolan sing dipilih ing kursus kasebut. Terusake kanthi ati-ati.",
     "whatNow": "Saiki apa?",
     "chooseNextActivity": "Pilih aktivitas sabanjure!",
     "letsGo": "Ayo budhal",
