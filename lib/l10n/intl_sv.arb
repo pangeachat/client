@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-20 12:00:50.405475",
+    "@@last_modified": "2026-12-21 12:13:09.921862",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10549,6 +10549,7 @@
     "activityCallSendChatRequest": "Skicka chattförfrågan",
     "activityCallChatRequestSent": "Chattförfrågan skickad",
     "activityCallAcceptChatRequest": "Acceptera chattförfrågan",
+    "cancelDescriptionPlanNotStarted": "Din betalplan har inte startat än, så du kommer inte att debiteras. Din kostnadsfria provperiod fortsätter till {date}.",
     "owner": "Ägare",
     "makeOwnerDescription": "När du har gjort den här användaren till ägare kan de ta bort administratörer och göra andra till ägare, och du kanske inte kan ångra detta.",
     "removeOwnerDescription": "Om du sänker den här användarens behörighetsnivå tas ägarprivilegierna bort, så de kan inte längre ta bort administratörer eller göra andra till ägare."

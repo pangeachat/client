@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-20 12:00:41.454792",
+    "@@last_modified": "2026-12-21 12:13:01.602120",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2667,6 +2667,7 @@
     "activityCallSendChatRequest": "Pošalji zahtjev za chat",
     "activityCallChatRequestSent": "Zahtjev za chat poslan",
     "activityCallAcceptChatRequest": "Prihvati zahtjev za chat",
+    "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije počeo, tako da vam neće biti naplaćeno. Vaša besplatna proba se nastavlja do {date}.",
     "owner": "Vlasnik",
     "makeOwnerDescription": "Kada ovog korisnika učinite vlasnikom, on može uklanjati administratore i postavljati druge vlasnike, a vi to možda nećete moći poništiti.",
     "removeOwnerDescription": "Spuštanjem nivoa dozvola ovog korisnika uklonit će se privilegije vlasnika, tako da više neće moći uklanjati administratore ili postavljati druge vlasnike."

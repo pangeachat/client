@@ -118,11 +118,16 @@ class ConstructAnalyticsViewState extends State<ConstructAnalyticsView>
   Future<void> _setAnalyticsData() async {
     final l2 = _l2;
     if (l2 == null) {
-      ErrorHandler.logError(
-        e: "No L2 language set for user",
-        data: {"view": widget.view, "construct": widget.construct},
-        level: SentryLevel.warning,
-      );
+      // The page can still build while sign-out clears the profile, and a
+      // signed-out account has no language (CLIENT-FAX). Anything else
+      // without one is reported.
+      if (Matrix.of(context).client.isLogged()) {
+        ErrorHandler.logError(
+          e: "No L2 language set for user",
+          data: {"view": widget.view, "construct": widget.construct},
+          level: SentryLevel.warning,
+        );
+      }
       if (mounted && loadingAnalytics) {
         setState(() => loadingAnalytics = false);
       }

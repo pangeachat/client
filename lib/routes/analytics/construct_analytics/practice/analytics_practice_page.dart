@@ -265,7 +265,14 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
       _clearState();
       await _analyticsController.waitForUpdate();
       await startSession();
-    } catch (e) {
+    } catch (e, s) {
+      // startSession reports its own failures; what reaches here is the
+      // wait for the new language's analytics.
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {'constructType': widget.type.name},
+      );
       if (mounted) {
         practiceExerciseState.value = AsyncState.error(e);
       }
@@ -488,7 +495,15 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
       } else {
         await _completeSession();
       }
-    } catch (e) {
+    } catch (e, s) {
+      // Too little to practice is a normal state with its own screen.
+      if (e is! InsufficientDataException) {
+        ErrorHandler.logError(
+          e: e,
+          s: s,
+          data: {'constructType': widget.type.name},
+        );
+      }
       practiceExerciseState.value = AsyncState.error(e);
     }
   }
@@ -687,11 +702,22 @@ class AnalyticsPracticeState extends State<AnalyticsPractice>
         ),
       );
       final meaning = response.exercise;
-      if (meaning is! MultipleChoicePracticeExerciseModel) return null;
+      if (meaning is! MultipleChoicePracticeExerciseModel) {
+        ErrorHandler.logErrorOnce(
+          key: 'practice_meaning_instead_not_multiple_choice',
+          e: StateError('Meaning exercise is not multiple choice'),
+          data: {'modelType': meaning.runtimeType.toString()},
+        );
+        return null;
+      }
       await data.prefetchExerciseInfo(meaning, offline: model.offline);
       return meaning;
     } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: {'exercise': exercise.toJson()});
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {'eventId': exercise.eventId, 'roomId': exercise.roomId},
+      );
       return null;
     }
   }

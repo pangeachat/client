@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/expiring_storage_box.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_event.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_merge.dart';
@@ -1227,6 +1228,81 @@ void main() {
       expect(h.uploadCalls, isEmpty);
       expect(h.sendCalls, isEmpty);
       expect(await h.entry(_callKey), isNull);
+    });
+  });
+
+  group('a lost merge is reported', () {
+    setUp(ErrorHandler.resetReportedOnceKeysForTest);
+    tearDown(ErrorHandler.resetReportedOnceKeysForTest);
+
+    Iterable<String> gaveUpKeys() => ErrorHandler.reportedOnceKeysForTest.where(
+      (k) => k.startsWith(CallAudioMergeCoordinator.gaveUpKey),
+    );
+
+    Future<_Harness> harnessFor(_Scheduler scheduler) async {
+      final backend = _Backend()
+        ..setHalves(_callKey, [
+          _half(_alice, _deviceA, eventId: _aliceEvent),
+          _half(_bob, _deviceB, eventId: _bobEvent),
+        ]);
+      return _Harness(
+        backend: backend,
+        scheduler: scheduler,
+        index: await _newIndex(scheduler),
+        myUserId: _alice,
+        myDeviceId: _deviceA,
+        attemptCap: 2,
+      );
+    }
+
+    test('when the halves cannot be decoded', () async {
+      final scheduler = freshClock();
+      final h = await harnessFor(scheduler)
+        ..mixThrows = const FormatException('undecodable');
+
+      h.coordinator.onCallFinished(_room, _callKey, _alice, _deviceA);
+      await _pump();
+
+      expect(gaveUpKeys(), hasLength(1));
+    });
+
+    test('when the attempts run out, and only then', () async {
+      final scheduler = freshClock();
+      final h = await harnessFor(scheduler)
+        ..sendThrows = StateError('down');
+
+      // Attempts 1 and 2 are within the cap: retried later, not lost.
+      for (var i = 0; i < 2; i++) {
+        h.coordinator.onSyncedCallAudio(_room, _callKey);
+        await _pump();
+      }
+      expect(gaveUpKeys(), isEmpty, reason: 'still being retried');
+
+      // Attempt 3 crosses the cap and quarantines the call.
+      h.coordinator.onSyncedCallAudio(_room, _callKey);
+      await _pump();
+      expect((await h.entry(_callKey))?['quarantined'], true);
+      expect(gaveUpKeys(), hasLength(1));
+    });
+
+    test('a runtime mix failure within the cap is not reported', () async {
+      final scheduler = freshClock();
+      final h = await harnessFor(scheduler)
+        ..mixThrows = StateError('isolate spawn failed');
+
+      h.coordinator.onCallFinished(_room, _callKey, _alice, _deviceA);
+      await _pump();
+
+      expect(gaveUpKeys(), isEmpty);
+    });
+
+    test('the report names no room or call', () {
+      // The room id is a credential for the call (org voice-video-calls
+      // doc), so only the reason reaches Sentry.
+      const report = CallAudioMergeGaveUp('stage_failed');
+      expect(report.toString(), isNot(contains(_room)));
+      expect(report.toString(), isNot(contains(_callKey)));
+      expect(report.toString(), contains('stage_failed'));
     });
   });
 

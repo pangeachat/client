@@ -14,6 +14,7 @@ import 'package:fluffychat/features/discussions/discussion_join_exceptions.dart'
 import 'package:fluffychat/features/discussions/discussion_preview.dart';
 import 'package:fluffychat/features/discussions/discussion_room_repo.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import '../activity_session_fixtures.dart';
@@ -126,6 +127,19 @@ void main() {
       );
       expect(result.isError, isTrue);
       expect(result.asError!.error, isA<FormatException>());
+    });
+
+    test('a poll after logout sends nothing and is not reported '
+        '(CLIENT-FA4)', () async {
+      client.accessToken = null;
+      final result = await DiscussionRoomRepo.previewStudents(
+        client,
+        courseId: courseId,
+        activityId: activityId,
+      );
+      expect(sent, isEmpty);
+      expect(result.asError?.error, isA<NotLoggedInException>());
+      expect(ErrorHandler.shouldReport(result.asError!.error), isFalse);
     });
   });
 

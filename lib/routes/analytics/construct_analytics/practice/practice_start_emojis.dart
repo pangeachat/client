@@ -81,7 +81,7 @@ class _PracticeStartEmojisState extends State<PracticeStartEmojis> {
     try {
       emoji = await widget.fetchEmojiOf(word);
     } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: {'lemma': word.lemma});
+      ErrorHandler.logError(e: e, s: s, data: {'index': index});
     }
     if (!mounted || generation != _generation) return;
     setState(() {

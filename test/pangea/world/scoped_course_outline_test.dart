@@ -8,6 +8,7 @@ import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/routes/world/world_map_pins_manager.dart';
@@ -62,6 +63,21 @@ void main() {
 
   String? nextCanDo(WorldMapPinsManager manager) =>
       manager.progression.forCourse('q1')?.anchorMissionId;
+
+  test('an outline that throws is reported, not swallowed', () async {
+    ErrorHandler.resetReportedOnceKeysForTest();
+    addTearDown(ErrorHandler.resetReportedOnceKeysForTest);
+    QuestRepo.debugBuildOutline = (id, {courseRoomId}) =>
+        throw StateError('outline bug');
+    final manager = WorldMapPinsManager();
+    await manager.ensureScopedCourseOutline(
+      const CoursePreviewMapContext('q-throws'),
+    );
+    expect(
+      ErrorHandler.reportedOnceKeysForTest,
+      contains('world-map-scoped-outline:q-throws:StateError'),
+    );
+  });
 
   test('a plan picked in "Start my own" ranks toward the plan\'s first '
       'Can-Do', () async {

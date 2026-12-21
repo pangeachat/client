@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-20 12:00:52.693904",
+    "@@last_modified": "2026-12-21 12:13:12.224719",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2667,6 +2667,7 @@
     "activityCallSendChatRequest": "Fi ìbéèrè ìjíròrò ránṣẹ́",
     "activityCallChatRequestSent": "A ti fi ìbéèrè ìjíròrò ránṣẹ́",
     "activityCallAcceptChatRequest": "Gba ìbéèrè ìjùmọ̀sọ̀rọ̀",
+    "cancelDescriptionPlanNotStarted": "Ètò rẹ tí o sanwó kò tíì bẹ̀rẹ̀, nítorí náà a kò ní gbà ọ́ lówó. Ìdánwò ọ̀fẹ́ rẹ yóò tẹ̀síwájú títí di {date}.",
     "owner": "Olùní",
     "makeOwnerDescription": "Ní kété tí o bá sọ olúgbàwọlé yìí di onílé, wọ́n lè yọ àwọn alábòójútó kúrò, kí wọ́n sì sọ àwọn mìíràn di onílé, o sì lè máà lè yí èyí padà.",
     "removeOwnerDescription": "Dídín ipele ìyọ̀ǹda olùmúlò yìí yóò mú àwọn àǹfààní onílé kúrò, nítorí náà wọn kò lè yọ àwọn alámòójútó mọ́ tàbí ṣe àwọn onílé mìíràn."

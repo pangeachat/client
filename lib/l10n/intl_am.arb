@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-20 12:00:41.490619",
+    "@@last_modified": "2026-12-21 12:13:01.910515",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2667,6 +2667,7 @@
     "activityCallSendChatRequest": "የውይይት ጥያቄ ላክ",
     "activityCallChatRequestSent": "የውይይት ጥያቄ ተልኳል",
     "activityCallAcceptChatRequest": "የውይይት ጥያቄ ተቀበል",
+    "cancelDescriptionPlanNotStarted": "የእርስዎ የሚከፈልበት ዕቅድ ገና አልተጀመረም፣ ስለዚህ ክፍያ አይጠየቁም። የእርስዎ ነጻ የሙከራ ጊዜ እስከ {date} ይቀጥላል።",
     "owner": "ባለቤት",
     "makeOwnerDescription": "ይህን ተጠቃሚ ባለቤት ካደረጉት በኋላ አስተዳዳሪዎችን ማስወገድ እና ሌሎች ባለቤቶችን መፍጠር ይችላሉ፣ እና ይህን ለመቀልበስ ላይችሉ ይችላሉ።",
     "removeOwnerDescription": "የዚህን ተጠቃሚ የፍቃድ ደረጃ ዝቅ ማድረግ የባለቤትነት መብቶችን ያስወግዳል፣ ስለዚህ ከእንግዲህ አስተዳዳሪዎችን ማስወገድ ወይም ሌሎች ባለቤቶችን ማድረግ አይችሉም።"

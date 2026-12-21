@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-20 12:00:42.396046",
+    "@@last_modified": "2026-12-21 12:13:02.725961",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2667,6 +2667,7 @@
     "activityCallSendChatRequest": "Mandà una dumanda di chjachjarata",
     "activityCallChatRequestSent": "Dumanda di chjachjarata mandata",
     "activityCallAcceptChatRequest": "Accetta a dumanda di chjachjarata",
+    "cancelDescriptionPlanNotStarted": "U vostru pianu pagatu ùn hè ancu principiatu, dunque ùn vi sarà micca addebitatu. A vostra prova gratuita cuntinueghja finu à u {date}.",
     "owner": "Pruprietariu",
     "makeOwnerDescription": "Una volta fattu stu utilizatore un pruprietariu, pò caccià l'amministratori è fà altri pruprietari, è pudete micca esse capace di annullà questu.",
     "removeOwnerDescription": "Abbassà u livellu di permessu di st'utilizatore cacciarà i privilegi di pruprietariu, cusì ùn puderà più caccià l'amministratori o fà altri pruprietarii."

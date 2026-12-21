@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-20 12:00:49.663300",
+    "@@last_modified": "2026-12-21 12:13:09.595546",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2667,6 +2667,7 @@
     "activityCallSendChatRequest": "Auina le talosaga talatalanoa",
     "activityCallChatRequestSent": "Ua auina le talosaga talatalanoa",
     "activityCallAcceptChatRequest": "Talia le talosaga talatalanoa",
+    "cancelDescriptionPlanNotStarted": "E leʻi amataina lau fuafuaga totogi, o lea e te le totogia ai. O loʻo faʻaauau pea lau faʻataʻitaʻiga fua seia oʻo i le {date}.",
     "owner": "Pule",
     "makeOwnerDescription": "O le taimi lava e te faia ai lenei tagata faʻaaoga ma pule, e mafai ona latou aveese pule ma faia isi pule, ma atonu e le mafai ona e toe faʻafoʻiina lenei mea.",
     "removeOwnerDescription": "O le fa'aititia o le tulaga fa'atagaga a lenei tagata fa'aoga o le a aveesea ai avanoa o le pule, ina ia le mafai ai ona latou aveesea pule po'o le faia o isi pule."

@@ -154,7 +154,11 @@ class _ActivityArchiveState extends State<ActivityArchive> {
       builder: (context, _) {
         final analyticsService = Matrix.of(context).analyticsDataService;
         final client = Matrix.of(context).client;
-        final Room? analyticsRoom = client.ownAnalyticsRoomLocalByL2;
+        // The list can rebuild while sign-out clears the account, which then
+        // has no language or analytics room to read (CLIENT-FAY).
+        final Room? analyticsRoom = client.isLogged()
+            ? client.ownAnalyticsRoomLocalByL2
+            : null;
         final archive = analyticsRoom?.archivedActivities ?? [];
         // The session open in a chat beside the list, as its end card's
         // saved line leaves it.

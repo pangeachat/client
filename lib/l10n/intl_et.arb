@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-20 12:00:43.050251",
+    "@@last_modified": "2026-12-21 12:13:03.160712",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10034,6 +10034,7 @@
     "activityCallSendChatRequest": "Saada vestluskutse",
     "activityCallChatRequestSent": "Vestluskutse saadetud",
     "activityCallAcceptChatRequest": "Nõustu vestluse kutsega",
+    "cancelDescriptionPlanNotStarted": "Teie tasuline pakett pole veel alanud, seega teilt tasu ei võeta. Teie tasuta prooviperiood jätkub kuni {date}.",
     "owner": "Omanik",
     "makeOwnerDescription": "Kui olete selle kasutaja omanikuks määranud, saab ta eemaldada administraatoreid ja määrata teisi omanikke ning te ei pruugi seda tagasi võtta.",
     "removeOwnerDescription": "Selle kasutaja õiguste taseme langetamine eemaldab omaniku privileegid, nii et nad ei saa enam administraatoreid eemaldada ega teisi omanikke määrata."

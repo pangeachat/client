@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-20 12:00:47.501641",
+    "@@last_modified": "2026-12-21 12:13:07.514305",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2667,6 +2667,7 @@
     "activityCallSendChatRequest": "Hantar permintaan sembang",
     "activityCallChatRequestSent": "Permintaan sembang dihantar",
     "activityCallAcceptChatRequest": "Terima permintaan sembang",
+    "cancelDescriptionPlanNotStarted": "Pelan berbayar anda belum bermula, jadi anda tidak akan dicaj. Percubaan percuma anda diteruskan sehingga {date}.",
     "owner": "Pemilik",
     "makeOwnerDescription": "Setelah anda menjadikan pengguna ini pemilik, mereka boleh mengalih keluar pentadbir dan menjadikan pemilik lain, dan anda mungkin tidak dapat membatalkan tindakan ini.",
     "removeOwnerDescription": "Menurunkan tahap kebenaran pengguna ini akan mengalih keluar keistimewaan pemilik, jadi mereka tidak lagi boleh mengalih keluar pentadbir atau menjadikan pemilik lain."

@@ -23,20 +23,20 @@ How a learner's progress through a course's Can-Dos is counted and shown. Org do
 
 ## What fills a Can-Do
 
-- Each activity the course lists for it adds the XP of the learner's saved sessions: [message XP](analytics-system.instructions.md), 50 XP per goal, and practice done in the session. Repeat sessions add up; the per-word XP cap is the only limit on replaying.
-- A session counts once it is saved, which finishing does.
-- A saved session counts in whichever course it was played, or none, so an activity's card, its Can-Do's meter and its start page show one number.
+- Each activity the course lists for it adds the XP of every session of it the learner is in: [message XP](analytics-system.instructions.md), 50 XP per goal, and practice done in the session. Repeat sessions add up; the per-word XP cap is the only limit on replaying.
+- A session's XP counts as it is earned, so the meter moves with the session's goal header. Leaving a session takes its XP off.
+- A session counts in whichever course it was played, or none, so an activity's card, its Can-Do's meter and its start page show one number.
 - Totals are per course: two courses can give one Can-Do different activities, and each sums only its own.
 - Practice outside a session counts toward every Can-Do whose activities' suggested vocab holds the word, even a word the learner never used in a session.
 - Every surface splits a Can-Do's XP into Conversation (messages, calls and goals) and Practice, in two golds with a legend. Its detail page also splits it by skill and says how much came from goals. Hearing a message read aloud earns no XP.
 - The instructor sets the threshold on the [dashboard](../../../.github/.github/instructions/admin-dash.instructions.md#teacher-surfaces-in-the-client); the default is 1,000 XP. XP has no ceiling, so any Can-Do with an activity can be completed.
 - A completed Can-Do stays complete when the threshold is raised, and its meter counts against the threshold it was completed at. One completed before thresholds were recorded can show its star over a meter that is not full.
-- The app does not send the dashboard a lower XP while a saved session is still loading, so a teacher never sees a Can-Do drop and come back.
+- The app does not send the dashboard a lower XP while a session is still loading, so a teacher never sees a Can-Do drop and come back.
 - When a learner has the app open in two places at once, a completed Can-Do and its completion date are kept, and the dashboard keeps the higher XP for an hour, so the two do not overwrite each other's figures back and forth.
 
 ## Progress in another language
 
-- XP is kept per target language, so progress shows only for content in the language the learner is learning now. A session counts when it was saved under that language. A course with no language recorded counts.
+- XP is kept per target language, so progress shows only for content in the language the learner is learning now. A session counts when it is in that language. A course with no language recorded counts.
 - A course in another language shows "Switch to {language}" in place of its progress. Its details and Practice first offer [the switch](language-switching.instructions.md#where-a-switch-is-offered), then carry on.
 - A course in the learner's base language cannot be switched to: it says so and shows no Practice.
 
@@ -57,7 +57,3 @@ How a learner's progress through a course's Can-Dos is counted and shown. Org do
 - Pins or a selection naming none of the Can-Do's activities are ignored, so a Can-Do can always be completed.
 - A Can-Do's note is the course list's, or the plan's while the course has no list.
 - The course's map shows the same activities. The world map is never filtered by a course's choices.
-
-## Future Work
-
-- Count a session's XP as it is earned, not when the session saves ([client#9698](https://github.com/pangeachat/client/issues/9698)).

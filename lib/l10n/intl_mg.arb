@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-20 12:00:47.172327",
+    "@@last_modified": "2026-12-21 12:13:06.832224",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2667,6 +2667,7 @@
     "activityCallSendChatRequest": "Alefaso ny fangatahana hiresaka",
     "activityCallChatRequestSent": "Voaray ny fangatahana hiresaka",
     "activityCallAcceptChatRequest": "Ekeho ny fangatahana hiresaka",
+    "cancelDescriptionPlanNotStarted": "Tsy mbola nanomboka ny drafitra karamanao, ka tsy ho voaloa ianao. Mitohy hatramin'ny {date} ny andrana maimaim-poana anao.",
     "owner": "Tompony",
     "makeOwnerDescription": "Raha vao ataonao tompon'ny kaonty ity mpampiasa ity, dia afaka manala mpitantana izy ary manao tompon'ny kaonty hafa, ary mety tsy ho afaka hanafoana izany ianao.",
     "removeOwnerDescription": "Ny fampihenana ny haavon'ny fahazoan-dalan'ity mpampiasa ity dia hanaisotra ny tombontsoa maha-tompony, ka tsy afaka hanaisotra mpitantana na hanao tompona hafa intsony izy ireo."

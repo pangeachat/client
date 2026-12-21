@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-20 12:00:46.590691",
+    "@@last_modified": "2026-12-21 12:13:06.420428",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2667,6 +2667,7 @@
     "activityCallSendChatRequest": "Chatufro schécken",
     "activityCallChatRequestSent": "Chatufro geschéckt",
     "activityCallAcceptChatRequest": "Chatufro unhuelen",
+    "cancelDescriptionPlanNotStarted": "Äre bezuelte Plang huet nach net ugefaangen, dofir gitt Dir net verrechent. Är gratis Testperiod leeft weider bis den {date}.",
     "owner": "Besëtzer",
     "makeOwnerDescription": "Soubal Dir dëse Benotzer zum Besëtzer maacht, kann hien Administrateuren ewechhuelen an aner Besëtzer ernennen, an Dir kënnt dëst eventuell net méi réckgängeg maachen.",
     "removeOwnerDescription": "Wann Dir d'Permissiounsniveau vun dësem Benotzer erofsetzt, ginn d'Besëtzerprivileegien ewechgeholl, sou datt hien keng Administrateure méi ewechhuele kann oder aner Besëtzer maachen."

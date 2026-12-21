@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:fluffychat/features/dosage/dosage_engagement_span.dart';
 import 'package:fluffychat/features/dosage/dosage_signal_identity.dart';
 import 'package:fluffychat/features/dosage/dosage_signals_repo.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
 /// Tracks foreground learner engagement as best-effort spans. A span opens on
 /// the first learner activity (a sent message) and closes+flushes on the next
@@ -74,6 +75,17 @@ class DosageEngagementTracker {
     return _closing[userId] ??= () async {
       try {
         await _byAccount[userId]?.flushOpenSpan();
+      } catch (e, s) {
+        // Rethrown unchanged, but the caller before logout swallows it, so this
+        // is the one frame that records it.
+        unawaited(
+          ErrorHandler.logError(
+            e: e,
+            s: s,
+            data: const {"signal": "engagement-flush-logout"},
+          ),
+        );
+        rethrow;
       } finally {
         _closing.remove(userId);
       }
@@ -267,6 +279,15 @@ class DosageEngagementTracker {
       ],
       accessToken: accessToken,
       client: _httpClient,
-    ).catchError((_) {});
+    ).catchError((Object e, StackTrace s) {
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'dosage-engagement-span-post',
+          e: e,
+          s: s,
+          data: const {"signal": "engagement-spans"},
+        ),
+      );
+    });
   }
 }

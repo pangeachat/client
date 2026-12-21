@@ -411,6 +411,11 @@ class AnalyticsDataService {
       );
 
       if (l2 != null) {
+        // Held and seeded before the bulk sync: its updateServerAnalytics
+        // recomputes the XP total through the table, which must already group
+        // the stored spellings with the synced ones, or case variants would
+        // each get their own cap.
+        await _initMergeTable(l2.langCodeShort);
         await _syncController!.bulkUpdate(l2.langCodeShort);
       }
 
@@ -441,7 +446,6 @@ class AnalyticsDataService {
       updateService.start();
 
       if (l2 != null) {
-        await _initMergeTable(l2.langCodeShort);
         await client.combineAnalyticsRooms(l2);
       }
       loadedLanguage = l2?.langCodeShort;
@@ -470,6 +474,16 @@ class AnalyticsDataService {
   /// ([AnalyticsDatabase.getAggregateIds]) — the table never needed the uses,
   /// and deserializing them was the last full-corpus parse on the init path.
   Future<void> _initMergeTable(String language) async {
+    // Held before the reads, so a use of this language stored while they run
+    // still reaches the table rather than being skipped as another language's.
+    _mergeTable.holdLanguage(language);
+    await _seedMergeTable(_mergeTable, language);
+  }
+
+  Future<void> _seedMergeTable(
+    ConstructMergeTable table,
+    String language,
+  ) async {
     final database = _analyticsClientGetter.database;
     final (vocab, morph) = await (
       database.getAggregateIds(ConstructTypeEnum.vocab, language),
@@ -477,8 +491,18 @@ class AnalyticsDataService {
     ).wait;
 
     final blocked = blockedConstructs;
-    _mergeTable.addIdentifiers(vocab, blocked);
-    _mergeTable.addIdentifiers(morph, blocked);
+    table.addIdentifiers(vocab, blocked);
+    table.addIdentifiers(morph, blocked);
+  }
+
+  /// The merge table that groups [language]'s case variants: the held table,
+  /// or for any other language one built from that language's stored
+  /// identifiers, so its words still share one XP cap per word (#10173).
+  Future<ConstructMergeTable> _mergeTableFor(String language) async {
+    if (_mergeTable.language == language) return _mergeTable;
+    final table = ConstructMergeTable()..holdLanguage(language);
+    await _seedMergeTable(table, language);
+    return table;
   }
 
   Future<void> reinitialize() async {
@@ -694,8 +718,9 @@ class AnalyticsDataService {
     String language,
   ) async {
     await _ensureInitialized();
+    final table = await _mergeTableFor(language);
     final blocked = blockedConstructs;
-    final ids = _mergeTable.groupedIds(_mergeTable.resolve(id), blocked);
+    final ids = table.groupedIds(table.resolve(id), blocked);
     if (ids.isEmpty) {
       return ConstructUses(
         uses: [],
@@ -713,11 +738,20 @@ class AnalyticsDataService {
     String language,
   ) async {
     await _ensureInitialized();
+    return _constructUsesThrough(await _mergeTableFor(language), ids, language);
+  }
+
+  /// [getConstructUses], grouping case variants through [table].
+  Future<Map<ConstructIdentifier, ConstructUses>> _constructUsesThrough(
+    ConstructMergeTable table,
+    List<ConstructIdentifier> ids,
+    String language,
+  ) {
     final Map<ConstructIdentifier, List<ConstructIdentifier>> request = {};
     final blocked = blockedConstructs;
     for (final id in ids) {
       if (blocked.contains(id)) continue;
-      request[id] = _mergeTable.groupedIds(_mergeTable.resolve(id), blocked);
+      request[id] = table.groupedIds(table.resolve(id), blocked);
     }
 
     return _analyticsClientGetter.database.getConstructUses(request, language);
@@ -728,6 +762,7 @@ class AnalyticsDataService {
     String language,
   ) async {
     await _ensureInitialized();
+    final table = await _mergeTableFor(language);
     final combined = await _analyticsClientGetter.database
         .getAggregatedConstructs(type, language);
 
@@ -736,7 +771,7 @@ class AnalyticsDataService {
     final cleaned = <ConstructIdentifier, ConstructUses>{};
     final blocked = blockedConstructs;
     for (final entry in combined) {
-      final canonical = _mergeTable.resolve(entry.id);
+      final canonical = table.resolve(entry.id);
 
       // Insert or merge
       final existing = cleaned[canonical];
@@ -760,6 +795,7 @@ class AnalyticsDataService {
     String language,
   ) async {
     await _ensureInitialized();
+    final table = await _mergeTableFor(language);
     final ids = await _analyticsClientGetter.database.getAggregateIds(
       type,
       language,
@@ -767,7 +803,7 @@ class AnalyticsDataService {
     final blocked = blockedConstructs;
     final result = <ConstructIdentifier>{};
     for (final id in ids) {
-      final canonical = _mergeTable.resolve(id);
+      final canonical = table.resolve(id);
       if (blocked.contains(canonical) || canonical.isInvalid) continue;
       result.add(canonical);
     }
@@ -839,24 +875,27 @@ class AnalyticsDataService {
         )
         .toList();
 
-    final Map<ConstructIdentifier, int> constructPoints = {};
+    // Per word, not per spelling: the stored XP read below covers every
+    // spelling of the word, so the message's XP is totalled the same way.
+    final Map<String, ConstructIdentifier> wordIds = {};
+    final Map<String, int> wordPoints = {};
     for (final use in uses) {
-      constructPoints[use.identifier] ??= 0;
-      constructPoints[use.identifier] =
-          constructPoints[use.identifier]! + use.xp;
+      final word = use.identifier.string;
+      wordIds[word] ??= use.identifier;
+      wordPoints[word] = (wordPoints[word] ?? 0) + use.xp;
     }
 
     final constructs = await getConstructUses(
-      constructPoints.keys.toList(),
+      wordIds.values.toList(),
       language,
     );
 
     int newConstructCount = 0;
-    for (final entry in constructPoints.entries) {
+    for (final entry in wordPoints.entries) {
       // A word that gained nothing, such as a flagged one left as written, is
       // not a word the learner just collected.
       if (entry.value == 0) continue;
-      final construct = constructs[entry.key]!;
+      final construct = constructs[wordIds[entry.key]!]!;
       if (construct.points == entry.value) {
         newConstructCount++;
       }
@@ -879,16 +918,31 @@ class AnalyticsDataService {
         .where((c) => c.category != 'other')
         .toList();
     final updateIds = addedConstructs.map((c) => c.identifier).toSet();
-
     // Everything up to the local write can fail, and a caller that has
     // already marked the work done -- a call crediting a learner's speech
     // once and only once -- needs to tell "nothing landed" from "it landed
     // and something after it failed". Only the first is safe to try again.
     final DerivedAnalyticsDataModel prevData;
     final Map<ConstructIdentifier, ConstructUses> prevConstructs;
+    // One table for the reads before and after the write, so both read the
+    // same spellings of each word, and for the new-word check, which must
+    // run before the new uses are added to it.
+    final ConstructMergeTable table;
+    // One unblocked identifier per word: spellings that differ only in
+    // capitals are one word, read as a group, so its XP change is counted once
+    // per update. A blocked spelling is never the one read, or the word's
+    // other spellings would earn nothing.
+    final List<ConstructIdentifier> wordIds;
     try {
       prevData = await derivedData(language);
-      prevConstructs = await getConstructUses(updateIds.toList(), language);
+      await _ensureInitialized();
+      table = await _mergeTableFor(language);
+      final blockedIds = blockedConstructs;
+      wordIds = {
+        for (final id in updateIds)
+          if (!blockedIds.contains(id)) id.string: id,
+      }.values.toList();
+      prevConstructs = await _constructUsesThrough(table, wordIds, language);
 
       _invalidateCaches();
       await _ensureInitialized();
@@ -898,20 +952,25 @@ class AnalyticsDataService {
 
     final blocked = blockedConstructs;
     final newUnusedConstructs = updateIds
-        .where((id) => !hasUsedConstruct(id))
+        .where((id) => !table.constructUsed(id))
         .toSet();
 
-    _mergeTable.addConstructsByUses(addedConstructs, blocked);
+    table.addLanguageUses(addedConstructs, blocked, language: language);
+    if (!identical(table, _mergeTable)) {
+      // The held table may have become this language's during the awaits
+      // above (a language switch), seeded before this write.
+      _mergeTable.addLanguageUses(addedConstructs, blocked, language: language);
+    }
     await _analyticsClientGetter.database.updateLocalAnalytics(
       addedConstructs,
       language,
     );
 
-    final newConstructs = await getConstructUses(updateIds.toList(), language);
+    final newConstructs = await _constructUsesThrough(table, wordIds, language);
 
     int points = 0;
-    if (updateIds.isNotEmpty) {
-      for (final id in updateIds) {
+    if (wordIds.isNotEmpty) {
+      for (final id in wordIds) {
         final prevPoints = prevConstructs[id]?.points ?? 0;
         final newPoints = newConstructs[id]?.points ?? 0;
         points += (newPoints - prevPoints);
@@ -981,7 +1040,7 @@ class AnalyticsDataService {
       }
     }
 
-    final newUnlockedMorphs = updateIds.where((id) {
+    final newUnlockedMorphs = wordIds.where((id) {
       if (id.type != ConstructTypeEnum.morph) return false;
       final prevPoints = prevConstructs[id]?.points ?? 0;
       final newPoints = newConstructs[id]?.points ?? 0;
@@ -1031,7 +1090,11 @@ class AnalyticsDataService {
     _invalidateCaches();
     final blocked = blockedConstructs;
     for (final event in events) {
-      _mergeTable.addConstructsByUses(event.content.uses, blocked);
+      _mergeTable.addLanguageUses(
+        event.content.uses,
+        blocked,
+        language: language,
+      );
     }
     await _analyticsClientGetter.database.updateServerAnalytics(
       events,
@@ -1082,13 +1145,14 @@ class AnalyticsDataService {
   /// stored use (#8418).
   Future<void> _storeTotalXP(String language) async {
     final db = _analyticsClientGetter.database;
+    final table = await _mergeTableFor(language);
     final sums = await Future.wait([
       db.getAggregateXPSums(ConstructTypeEnum.vocab, language),
       db.getAggregateXPSums(ConstructTypeEnum.morph, language),
     ]);
     final totalXP = foldTotalXP(
       sums.expand((s) => s),
-      resolve: _mergeTable.resolve,
+      resolve: table.resolve,
       blocked: blockedConstructs,
     );
     await db.updateTotalXP(totalXP, language);

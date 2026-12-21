@@ -59,6 +59,21 @@ class RecordingMatrixApi extends http.BaseClient {
   /// While set, answers wait for it, as on a slow connection.
   Completer<void>? hold;
 
+  /// While set, a leave or a delete is answered only once it completes, so
+  /// the leave (or the kick a delete sends) can land in sync first.
+  Future<void>? exitHeldUntil;
+
+  static const _deleteRoomPath = '/_synapse/client/pangea/v1/delete_room';
+
+  /// The leaves and deletes the app sent, in order: `leave` or `delete`.
+  List<String> get exits => [
+    for (final request in requests)
+      if (request.startsWith('POST ') && request.endsWith('/leave'))
+        'leave'
+      else if (request == 'POST $_deleteRoomPath')
+        'delete',
+  ];
+
   /// The session previews the learner's courses list, by room id. Null fails
   /// the read.
   Map<String, Object?>? sessionPreviews;
@@ -153,6 +168,10 @@ class RecordingMatrixApi extends http.BaseClient {
           headers: {'content-type': 'application/json'},
         ),
       );
+    }
+    if (request.method == 'POST' &&
+        (path.endsWith('/leave') || path == _deleteRoomPath)) {
+      return (exitHeldUntil ?? Future<void>.value()).then((_) => _json({}));
     }
     if (joinedRoomIds.any(
       (id) => path == '/_matrix/client/v3/rooms/$id/members',
@@ -383,10 +402,18 @@ class StartPageHarness {
     await settle(tester);
   }
 
-  /// The chat page of [room], as a route of its own.
-  Future<void> mountChat(WidgetTester tester, Room room) {
+  /// The chat page of [room], as a route of its own, opened at [location].
+  /// [textScale] below 1 fits menus whose longer rows the test font, which
+  /// draws every glyph a full em wide, pushes past their fixed width.
+  Future<void> mountChat(
+    WidgetTester tester,
+    Room room, {
+    String location = '/',
+    double textScale = 1,
+  }) {
     MatrixState.pangeaController = ReadyPangeaController(client);
     router = GoRouter(
+      initialLocation: location,
       routes: [
         GoRoute(
           path: '/',
@@ -403,6 +430,12 @@ class StartPageHarness {
           localizationsDelegates: L10n.localizationsDelegates,
           supportedLocales: L10n.supportedLocales,
           routerConfig: router,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
         ),
       ),
     );
@@ -410,13 +443,20 @@ class StartPageHarness {
 
   /// A started session of the two-seat activity, as the chat shows it, played
   /// at [level] (no `play_level` key at all when null), with the learner and
-  /// a classmate seated, and the chat mounted on it. Waits for the timeline.
-  Future<Room> mountSession(WidgetTester tester, PlayLevel? level) async {
+  /// [partner] (a classmate unless given) seated, and the chat mounted on it
+  /// at [location]. Waits for the timeline.
+  Future<Room> mountSession(
+    WidgetTester tester,
+    PlayLevel? level, {
+    String partner = ana,
+    String location = '/',
+    double textScale = 1,
+  }) async {
     final room = activitySessionRoom(
       client,
       roles: {
         'r1': ActivityRoleModel(id: 'r1', userId: client.userID!, role: 'Fan'),
-        'r2': ActivityRoleModel(id: 'r2', userId: ana, role: 'Visitor'),
+        'r2': ActivityRoleModel(id: 'r2', userId: partner, role: 'Visitor'),
       },
     );
     final plan = Map<String, dynamic>.from(
@@ -430,7 +470,7 @@ class StartPageHarness {
         content: plan,
       ),
     );
-    for (final id in [client.userID!, ana]) {
+    for (final id in [client.userID!, partner]) {
       room.setState(
         activitySessionStateEvent(
           room,
@@ -455,7 +495,7 @@ class StartPageHarness {
       ),
     );
     client.rooms.add(room);
-    await mountChat(tester, room);
+    await mountChat(tester, room, location: location, textScale: textScale);
     // The timeline loads on the real clock.
     for (var i = 0; i < 40; i++) {
       await tester.runAsync(

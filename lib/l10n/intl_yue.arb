@@ -1226,7 +1226,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-20 12:00:52.093952",
+    "@@last_modified": "2026-12-21 12:13:12.047383",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10988,6 +10988,7 @@
     "activityCallSendChatRequest": "傳送聊天請求",
     "activityCallChatRequestSent": "已傳送聊天請求",
     "activityCallAcceptChatRequest": "接受聊天請求",
+    "cancelDescriptionPlanNotStarted": "你嘅付費計劃仲未開始，所以唔會收你錢。你嘅免費試用會繼續用到{date}。",
     "owner": "擁有者",
     "makeOwnerDescription": "一旦你將此用戶設為擁有者，佢哋就可以移除管理員同埋設定其他擁有者，而你可能無法撤銷此操作。",
     "removeOwnerDescription": "降低此用戶嘅權限級別會移除擁有者權限，咁佢哋就唔可以再移除管理員或者委任其他擁有者。"

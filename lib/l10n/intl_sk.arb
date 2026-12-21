@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-20 12:00:49.318976",
+    "@@last_modified": "2026-12-21 12:13:09.123699",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10976,6 +10976,7 @@
     "activityCallSendChatRequest": "Odoslať žiadosť o chat",
     "activityCallChatRequestSent": "Žiadosť o chat odoslaná",
     "activityCallAcceptChatRequest": "Prijať žiadosť o chat",
+    "cancelDescriptionPlanNotStarted": "Váš platený plán sa ešte nezačal, takže vám nebudú účtované žiadne poplatky. Vaša bezplatná skúšobná verzia pokračuje do {date}.",
     "owner": "Vlastník",
     "makeOwnerDescription": "Keď urobíte tohto používateľa vlastníkom, môže odstraňovať správcov a vytvárať ďalších vlastníkov, a vy to možno nebudete môcť vrátiť späť.",
     "removeOwnerDescription": "Znížením úrovne oprávnení tohto používateľa sa odstránia oprávnenia vlastníka, takže už nebude môcť odstraňovať správcov ani vytvárať iných vlastníkov."

@@ -2522,7 +2522,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-20 12:00:49.039555",
+    "@@last_modified": "2026-12-21 12:13:08.616981",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10948,6 +10948,7 @@
     "activityCallSendChatRequest": "Enviar pedido de chat",
     "activityCallChatRequestSent": "Pedido de chat enviado",
     "activityCallAcceptChatRequest": "Aceitar pedido de chat",
+    "cancelDescriptionPlanNotStarted": "O seu plano pago ainda não começou, por isso não será cobrado. A sua avaliação gratuita continua até {date}.",
     "owner": "Proprietário",
     "makeOwnerDescription": "Depois de tornar este utilizador proprietário, ele pode remover administradores e nomear outros proprietários, e poderá não conseguir anular esta ação.",
     "removeOwnerDescription": "Diminuir o nível de permissão deste utilizador irá remover os privilégios de proprietário, para que não possa remover administradores ou tornar outros utilizadores proprietários."

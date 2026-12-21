@@ -893,19 +893,17 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   bool get _hostsTutorial {
     final focused = PanelFocusController.instance.focusedLeftToken;
     if (focused == null) return true;
-    try {
-      final param = PanelToken.parse(focused)?.param;
-      if (param is ActivityTokenParam) {
-        return param.activityId == widget.activityId;
-      }
-      if (param is RoomTokenParam) {
-        final roomId = widget.roomId;
-        return roomId != null && shortRoomId(param.id) == shortRoomId(roomId);
-      }
-      return false;
-    } catch (_) {
-      return false;
+    // [PanelToken.parse] returns null for a malformed token rather than
+    // throwing, so nothing here can throw.
+    final param = PanelToken.parse(focused)?.param;
+    if (param is ActivityTokenParam) {
+      return param.activityId == widget.activityId;
     }
+    if (param is RoomTokenParam) {
+      final roomId = widget.roomId;
+      return roomId != null && shortRoomId(param.id) == shortRoomId(roomId);
+    }
+    return false;
   }
 
   /// The join list's target id, passed into the view only while this instance

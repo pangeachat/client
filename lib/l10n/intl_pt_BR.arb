@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-20 12:00:48.848851",
+    "@@last_modified": "2026-12-21 12:13:08.490983",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10037,6 +10037,7 @@
     "activityCallSendChatRequest": "Enviar solicitação de chat",
     "activityCallChatRequestSent": "Solicitação de chat enviada",
     "activityCallAcceptChatRequest": "Aceitar pedido de bate-papo",
+    "cancelDescriptionPlanNotStarted": "Seu plano pago ainda não começou, então você não será cobrado. Sua avaliação gratuita continua até {date}.",
     "owner": "Proprietário",
     "makeOwnerDescription": "Depois que você tornar este usuário um proprietário, ele poderá remover administradores e nomear outros proprietários, e talvez você não consiga desfazer isso.",
     "removeOwnerDescription": "Diminuir o nível de permissão deste usuário removerá os privilégios de proprietário, então ele não poderá mais remover administradores ou tornar outros usuários proprietários."

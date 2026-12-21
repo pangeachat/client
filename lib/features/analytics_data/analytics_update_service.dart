@@ -43,7 +43,9 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
   /// How long a flush waits for the server's copy of what it sent before
   /// clearing the sent batches anyway. A sync that carries new events returns
   /// at once, so this only runs out on a stalled connection.
-  static const Duration _serverCopyTimeout = Duration(seconds: 30);
+  /// Shortened by tests.
+  @visibleForTesting
+  static Duration serverCopyTimeout = const Duration(seconds: 30);
 
   /// How far the device's clock may run ahead of the server's before
   /// [_dropUsesOnServer] can miss an event.
@@ -180,6 +182,10 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
       }
       // Skip if user hasn't set their L2 yet (e.g., mid-onboarding)
       if (_l2 == null) return;
+      // Same rule as the dosage flushes above: a send from an app the OS may
+      // suspend fails or freezes (CLIENT-F2N, CLIENT-F4N). The uses stay on
+      // the device, and the first tick after the app is back sends them.
+      if (!SuspensionGate.instance.open.value) return;
       sendLocalAnalyticsToAnalyticsRoom();
     });
     unawaited(_finishInterruptedUpload());
@@ -284,14 +290,16 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
   /// Checks the course progress records once the app has opened and read the
   /// learner's Mission XP, and again after a language switch, so a threshold
   /// changed while the app was closed reaches the teacher dashboard without
-  /// waiting for an upload (quests.instructions.md, "A completed Mission
-  /// stays complete").
+  /// waiting for an upload (quests.instructions.md, "What fills a Can-Do").
+  /// After that, each time the XP moves, a Mission it completes is recorded
+  /// at once ([CourseProgressWriter.update]).
   void _onMissionXpChanged() {
     final lang = _l2OrNull?.langCodeShort;
-    if (lang == null || lang == _progressCheckedOnRead) return;
+    if (lang == null) return;
     if (!MissionXpCache.instance.hasReadFor(lang) || !_isActiveAccount) return;
+    final readBefore = lang == _progressCheckedOnRead;
     _progressCheckedOnRead = lang;
-    unawaited(updateCourseProgress());
+    unawaited(updateCourseProgress(newCompletionsOnly: readBefore));
   }
 
   /// An upload already in flight may have started before the connection was
@@ -452,9 +460,22 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
   }) async {
     final lang = l2Override ?? _l2;
     if (lang == null) {
+      // A learner who has not chosen a language to learn yet, as in
+      // onboarding or signing out before choosing one, has recorded nothing
+      // to send (CLIENT-F6V). Uses left on the device with no language to
+      // send them under would be lost, so those are still reported.
+      final Set<String> pending;
+      try {
+        pending = await dataService.getLocalUseLanguages();
+      } catch (e, s) {
+        ErrorHandler.logError(e: e, s: s, data: {"l2Override": l2Override});
+        return;
+      }
+      // silent-ok: no language and nothing recorded is an ordinary state.
+      if (pending.isEmpty) return;
       ErrorHandler.logError(
         e: "No L2 language set for user",
-        data: {"l2Override": l2Override},
+        data: {"l2Override": l2Override, "pendingLanguages": pending.length},
         level: SentryLevel.warning,
       );
       return;
@@ -548,9 +569,11 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
 
   /// Checks each joined course's Mission figures and stores the ones that
   /// changed for the teacher dashboard ([CourseProgressWriter]): after every
-  /// upload, and when a saved session starts to count. Reports its own
-  /// failures: both callers start it without waiting for it.
-  Future<void> updateCourseProgress() async {
+  /// upload, and when a session's goals are awarded or it is saved. With
+  /// [newCompletionsOnly], as the Mission XP moves between uploads, it stores
+  /// only a Mission newly complete. Reports its own failures: every caller
+  /// starts it without waiting for it.
+  Future<void> updateCourseProgress({bool newCompletionsOnly = false}) async {
     try {
       final lang = _l2OrNull;
       if (lang == null || !dataService.isLogged || !_isActiveAccount) return;
@@ -560,7 +583,11 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
       // Nothing has been uploaded in this language yet; the upload that
       // creates its room checks again.
       if (analyticsRoom == null) return;
-      await _courseProgress.update(analyticsRoom, lang.langCodeShort);
+      await _courseProgress.update(
+        analyticsRoom,
+        lang.langCodeShort,
+        newCompletionsOnly: newCompletionsOnly,
+      );
     } catch (e, s) {
       ErrorHandler.logError(e: e, s: s, data: {});
     }
@@ -609,12 +636,19 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     }
 
     final arrivals = ServerEventArrivals(analyticsRoom);
+    final closings = SuspensionGate.instance.closings;
+    // Whether the OS may have suspended the app during the upload. A send cut
+    // off that way fails, and a sync paused that way brings no server copy;
+    // neither says anything about the server (CLIENT-F2N, CLIENT-F4N).
+    bool suspended() =>
+        !SuspensionGate.instance.open.value ||
+        SuspensionGate.instance.closings != closings;
     try {
       final upload = await analyticsRoom.sendConstructsEvent(
         batches.map((batch) => batch.value).toList(),
       );
-      if (!upload.allAccepted) _reportRefusedUpload(upload);
-      await _waitForServerCopy(arrivals, upload);
+      if (!upload.allAccepted && !suspended()) _reportRefusedUpload(upload);
+      await _waitForServerCopy(arrivals, upload, suspended: suspended);
       await _clearAcceptedUses(language, batches, upload, unfinished);
     } finally {
       await arrivals.cancel();
@@ -735,18 +769,21 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
   /// the XP total until it does.
   Future<void> _waitForServerCopy(
     ServerEventArrivals arrivals,
-    ConstructsUploadResult upload,
-  ) async {
+    ConstructsUploadResult upload, {
+    required bool Function() suspended,
+  }) async {
     final lastEventId = upload.acceptedEventIds.lastOrNull;
     if (lastEventId == null) return;
-    final arrived = await arrivals.waitFor(lastEventId, _serverCopyTimeout);
-    if (arrived) return;
+    final arrived = await arrivals.waitFor(lastEventId, serverCopyTimeout);
+    // silent-ok: the app may have been suspended while it waited, so the sync
+    // that brings the copy was paused, not late.
+    if (arrived || suspended()) return;
     // The server has the uses, so clearing is still right: holding the batches
     // would send them a second time.
     ErrorHandler.logErrorOnce(
       key: "analytics-upload-server-copy-late",
       e: "The server's copy of an analytics upload did not arrive in time",
-      data: {"timeoutSeconds": _serverCopyTimeout.inSeconds},
+      data: {"timeoutSeconds": serverCopyTimeout.inSeconds},
       level: SentryLevel.warning,
     );
   }

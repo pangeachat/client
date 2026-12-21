@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:matrix/matrix.dart' as matrix;
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -16,6 +18,7 @@ import 'package:fluffychat/features/user/analytics_profile_model.dart';
 import 'package:fluffychat/features/user/public_profile_model.dart';
 import 'package:fluffychat/features/user/server_account_data_extension.dart';
 import 'package:fluffychat/features/user/user_constants.dart';
+import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
@@ -133,11 +136,21 @@ class UserController {
   matrix.Client get client => MatrixState.pangeaController.matrixState.client;
 
   void _onProfileUpdate(matrix.SyncUpdate sync) {
+    // Read before [_isOlderThanOwnSave] drops the saves this sync brings back.
+    final fromPendingSave =
+        _unsyncedSaves.isNotEmpty &&
+        _unsyncedSaves.contains(
+          Profile.fromAccountData(
+            client.accountData[UserConstants.userProfile]?.content,
+          ),
+        );
     _skippedSync = _isOlderThanOwnSave(sync);
-    if (!_skippedSync) _takeSyncedProfile();
+    if (!_skippedSync) _takeSyncedProfile(fromPendingSave: fromPendingSave);
   }
 
-  void _takeSyncedProfile() {
+  /// [fromPendingSave] is whether the synced profile is one this device saved
+  /// and was waiting to see come back.
+  void _takeSyncedProfile({bool fromPendingSave = false}) {
     final prevTargetLang = userL2;
     final prevBaseLang = userL1;
 
@@ -157,6 +170,13 @@ class UserController {
               'prevTargetLang': prevTargetLang?.langCode,
               'userL1': userL1?.langCode,
               'userL2': userL2?.langCode,
+              // CLIENT-BDS: whether the synced code was missing, empty, or a
+              // code the language list does not know, and whether this
+              // device wrote it. Codes only, never learner text.
+              ...syncedLanguageEvidence(
+                profileData,
+                fromPendingSave: fromPendingSave,
+              ),
             },
           );
           settingsUpdateStream.add(fromAccountData);
@@ -174,6 +194,40 @@ class UserController {
         settingsUpdateStream.add(fromAccountData);
       }
     }
+  }
+
+  /// Report data for a synced profile that left a language unresolved: each
+  /// raw code as synced (`absent`, `empty`, or the code itself), whether the
+  /// language list resolves it, and whether this device wrote the profile.
+  @visibleForTesting
+  static Map<String, Object?> syncedLanguageEvidence(
+    Map<String, dynamic>? profileData, {
+    required bool fromPendingSave,
+  }) {
+    final settings = profileData?[UserConstants.userSettings];
+    Object? raw(String key) => settings is Map ? settings[key] : null;
+    String describe(Object? code) => switch (code) {
+      null => 'absent',
+      final String c when c.isEmpty => 'empty',
+      final String c => c,
+      _ => 'not_a_string',
+    };
+    bool resolves(Object? code) {
+      if (code is! String || code.isEmpty) return false;
+      final lang = PLanguageStore.byLangCode(code);
+      return lang != null && lang.langCode != LanguageKeys.unknownLanguage;
+    }
+
+    final target = raw(ModelKey.targetLanguage);
+    final source = raw(ModelKey.sourceLanguage);
+    return {
+      'hasUserSettings': settings is Map,
+      'syncedTargetCode': describe(target),
+      'syncedSourceCode': describe(source),
+      'syncedTargetResolves': resolves(target),
+      'syncedSourceResolves': resolves(source),
+      'fromPendingSave': fromPendingSave,
+    };
   }
 
   /// Whether the synced profile is from before this device's newest save.

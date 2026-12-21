@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-20 12:00:46.402890",
+    "@@last_modified": "2026-12-21 12:13:06.003574",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2667,6 +2667,7 @@
     "activityCallSendChatRequest": "Send chat request",
     "activityCallChatRequestSent": "Chat request don send",
     "activityCallAcceptChatRequest": "Aksept chat rikwes",
+    "cancelDescriptionPlanNotStarted": "Yu pe plan nɔ stat yet, so dɛn nɔ go chaj yu. Yu fri trayal go kɔntinyu te {date}.",
     "owner": "Ona",
     "makeOwnerDescription": "If yu mek dis yuza di ona, de go ebul fɔ pul admin dɛn ɛn mek ɔda ɔna dɛn, ɛn yu nɔ go ebul fɔ chenj dis bak.",
     "removeOwnerDescription": "If yu pul dɛn pɔsin in pamíshɔn dɔŋ, dɛn nɔ go ebul fɔ pul ɔda admin dɛn, ɔ mek ɔda pɔsin dɛn ɔna."

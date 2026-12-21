@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-20 12:00:43.357094",
+    "@@last_modified": "2026-12-21 12:13:03.331852",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10389,6 +10389,7 @@
     "activityCallSendChatRequest": "Envoyer une demande de chat",
     "activityCallChatRequestSent": "Demande de chat envoyée",
     "activityCallAcceptChatRequest": "Accepter la demande de chat",
+    "cancelDescriptionPlanNotStarted": "Votre forfait payant n'a pas encore commencé, vous ne serez donc pas facturé. Votre essai gratuit se poursuit jusqu'au {date}.",
     "owner": "Propriétaire",
     "makeOwnerDescription": "Une fois que vous avez fait de cet utilisateur un propriétaire, il peut supprimer des administrateurs et nommer d'autres propriétaires, et vous pourriez ne pas être en mesure d'annuler cette action.",
     "removeOwnerDescription": "La réduction du niveau d'autorisation de cet utilisateur supprimera les privilèges de propriétaire, de sorte qu'il ne pourra plus supprimer les administrateurs ni nommer d'autres propriétaires."

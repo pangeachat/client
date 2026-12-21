@@ -4,6 +4,7 @@ import 'package:fluffychat/features/connection_status/connection_status_controll
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 
 /// Resolves which of the user's joined course spaces an activity belongs
@@ -106,10 +107,20 @@ class ActivityCourseResolver {
           if (listsActivity(outline, rules, activityId)) {
             matching.add(space);
           }
-        } catch (_) {
+        } catch (e, s) {
           // A course whose quest can't be resolved has UNKNOWN eligibility, not
           // "no match": mark the set incomplete so a lone survivor isn't pinned.
           complete = false;
+          // The outline read reports its own failures and returns a result,
+          // so a throw here is a bug past the read. Swallowed here, it never
+          // reaches the callers' own reports; one per course and error type,
+          // since every activity opened asks again.
+          ErrorHandler.logErrorOnce(
+            key: 'activity-course-resolver:${space.id}:${e.runtimeType}',
+            e: e,
+            s: s,
+            data: {'courseRoomId': space.id, 'activityId': activityId},
+          );
         }
       }),
     );

@@ -84,11 +84,21 @@ Future<void> logoutAccount(
     // NON-destructive flush of the final dosage span while the bearer is still
     // valid; the loggedOut listener disposes the services once logout lands.
     flushTelemetry: () => matrix.flushAccountTelemetry(client.clientName),
-    logout: () {
-      client.markSignOutChosen();
-      return client.logout();
-    },
+    logout: () => logOutIfSignedIn(client),
   );
+}
+
+/// Logs [client] out unless it is already signed out.
+///
+/// The save and flush before it can end the session on their own: a token the
+/// server already revoked answers M_UNKNOWN_TOKEN and the SDK signs the account
+/// out. A second logout then has no token to send and throws (CLIENT-FB2).
+/// An account already signed out is where this was going, so it returns.
+@visibleForTesting
+Future<void> logOutIfSignedIn(Client client) async {
+  if (!client.isLogged()) return;
+  client.markSignOutChosen();
+  await client.logout();
 }
 
 /// The logout ordering: save cached analytics, then NON-DESTRUCTIVELY flush this

@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-20 12:00:42.179050",
+    "@@last_modified": "2026-12-21 12:13:02.549541",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10024,6 +10024,7 @@
     "activityCallSendChatRequest": "Chat-Anfrage senden",
     "activityCallChatRequestSent": "Chat-Anfrage gesendet",
     "activityCallAcceptChatRequest": "Chat-Anfrage annehmen",
+    "cancelDescriptionPlanNotStarted": "Ihr kostenpflichtiger Plan hat noch nicht begonnen, daher wird Ihnen nichts berechnet. Ihre kostenlose Testphase läuft noch bis zum {date}.",
     "owner": "Inhaber",
     "makeOwnerDescription": "Sobald Sie diesen Benutzer zum Eigentümer ernennen, kann er Administratoren entfernen und andere Eigentümer ernennen, und Sie können dies möglicherweise nicht rückgängig machen.",
     "removeOwnerDescription": "Durch Herabstufung der Berechtigungsstufe dieses Benutzers werden die Eigentümerrechte entzogen, sodass er keine Administratoren mehr entfernen oder andere Eigentümer ernennen kann."

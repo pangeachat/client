@@ -10,6 +10,7 @@ import 'package:fluffychat/features/navigation/token_params/room_subpage_token.d
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/token_params/settings_token.dart';
 import 'package:fluffychat/features/navigation/token_params/vocab_analytics_token.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/widgets/analytics_summary/progress_indicators_enum.dart';
 
@@ -37,6 +38,27 @@ void main() {
       expect(PanelToken.parse('Bad'), isNull); // uppercase
       expect(PanelToken.parse('1abc'), isNull); // leading digit
       expect(PanelToken.parse(':param'), isNull); // empty type
+    });
+
+    test('a param its parser cannot read is skipped and reported once', () {
+      ErrorHandler.resetReportedOnceKeysForTest();
+      addTearDown(ErrorHandler.resetReportedOnceKeysForTest);
+
+      // An invite field with no content after its marker makes the parser
+      // read past the end of the field.
+      expect(PanelToken.parse('coursepage:invite.'), isNull);
+      expect(
+        ErrorHandler.reportedOnceKeysForTest,
+        contains('panel-token-param-coursepage'),
+      );
+    });
+
+    test('a param its parser reads is not reported', () {
+      ErrorHandler.resetReportedOnceKeysForTest();
+      addTearDown(ErrorHandler.resetReportedOnceKeysForTest);
+
+      expect(PanelToken.parse('coursepage:invite'), isNotNull);
+      expect(ErrorHandler.reportedOnceKeysForTest, isEmpty);
     });
 
     test('the blocked-vocab push leaf round-trips (#6803)', () {

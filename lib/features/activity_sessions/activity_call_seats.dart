@@ -186,7 +186,7 @@ Future<ActivityCallSeat> takeActivitySeat(
 
   if (!(stillWanted?.call() ?? true)) return ActivityCallSeat.withdrawn;
   try {
-    await room.joinActivity(open.first);
+    await room.joinActivity(open.first, plan: plan);
   } on RoleException {
     if (room.hasPickedRole) return ActivityCallSeat.seated;
     return full();

@@ -108,6 +108,37 @@ class SubscriptionStatusResponse extends BaseResponse {
     (e) => e.type == SubscriptionType.trial && e.isActive,
   );
 
+  /// Whether [entitlement] is a paid plan bought during the free trial that
+  /// has not started. Checkout sets such a plan to begin when the trial ends,
+  /// so its first period ends with the trial and nothing has been charged. A
+  /// plan charged at once, or one running after the trial, ends later.
+  bool hasNotStarted(SubscriptionEntitlement entitlement) {
+    if (entitlement.type != SubscriptionType.paid) return false;
+    final trialEndsAt = activeTrial?.endsAt;
+    final planEndsAt = entitlement.endsAt;
+    if (trialEndsAt == null || planEndsAt == null) return false;
+    return planEndsAt.difference(trialEndsAt).abs() <= _trialEndTolerance;
+  }
+
+  /// Stripe keeps the trial's end in whole seconds.
+  static const _trialEndTolerance = Duration(minutes: 1);
+
+  /// The cancel confirmation's text for [cancelableEntitlement].
+  String cancelDescription(L10n l10n) {
+    final entitlement = cancelableEntitlement;
+    final endsAt = entitlement?.endsAt;
+    if (entitlement == null || endsAt == null) {
+      return l10n.cancelDescriptionWithoutRenewalDate;
+    }
+    final trialEndsAt = activeTrial?.endsAt;
+    if (trialEndsAt != null && hasNotStarted(entitlement)) {
+      return l10n.cancelDescriptionPlanNotStarted(
+        DateFormatter.format(trialEndsAt),
+      );
+    }
+    return l10n.cancelDescriptionWithRenewalDate(DateFormatter.format(endsAt));
+  }
+
   SubscriptionEntitlement? get _winningEntitlement {
     final winning = this.winning;
     if (winning == null || winning.planId == null) return null;

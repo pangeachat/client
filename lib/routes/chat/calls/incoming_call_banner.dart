@@ -249,6 +249,10 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
   /// tap can beat the read. True is answer, false is decline.
   final Map<String, bool> _chosenOnCallScreen = {};
 
+  /// Rings [_onCallScreenRing] is reading, by ring event id. A choice is kept
+  /// only for these: no one else would act on it.
+  final Set<String> _readingOnCallScreen = {};
+
   final List<StreamSubscription<Object>> _callScreenSubs = [];
 
   /// Ends the call screen for [ring] as this prompt puts the ring away: its
@@ -310,8 +314,12 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
     // Before the read: a room this device has not synced yet can only arrive
     // through sync.
     if (account != null) _keepSyncingFor(screenRing, account);
+    _readingOnCallScreen.add(screenRing.eventId);
     final ring = account == null ? null : await _readRing(account, screenRing);
+    _readingOnCallScreen.remove(screenRing.eventId);
     if (!mounted) return;
+    // Taken now, so a ring that cannot come up leaves no choice behind.
+    final choice = _chosenOnCallScreen.remove(screenRing.eventId);
     final service = ring == null ? null : _serviceFor(ring.event.room);
     if (account == null || ring == null || service == null) {
       // The phone rang for a call nobody here can answer. Reported, because
@@ -327,6 +335,7 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
       );
       _takeOffCallScreen(screenRing.eventId);
       _endCallScreen(screenRing.uuid, CallScreenEndReason.failed);
+      if (choice == true) _returnAudioSessionIfIdle();
       return;
     }
     _onCallScreen[screenRing.eventId] = screenRing.uuid;
@@ -360,11 +369,13 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
         _offer(ring, account);
       }
     }
-    final choice = _chosenOnCallScreen.remove(screenRing.eventId);
     final up = _ringing?.event.eventId == ring.event.eventId;
     if (!up) {
       _takeOffCallScreen(screenRing.eventId);
       _endCallScreen(screenRing.uuid, CallScreenEndReason.unanswered);
+      // Answered while it was read: the call screen took the audio engine
+      // for a call that will not start, and in-app calls would be silent.
+      if (choice == true) _returnAudioSessionIfIdle();
       return;
     }
     if (choice == true) _answerOnCallScreen(screenRing, ring);
@@ -403,9 +414,16 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
   void _onCallScreenAnswer(CallScreenRing screenRing) {
     final ring = _ringing;
     if (ring == null || ring.event.eventId != screenRing.eventId) {
-      // Still being read, or the ring is gone. [_onCallScreenRing] acts on the
-      // choice once the read finishes, and ends the call screen if it cannot.
-      _chosenOnCallScreen[screenRing.eventId] = true;
+      if (_readingOnCallScreen.contains(screenRing.eventId)) {
+        // [_onCallScreenRing] acts on the choice once the read finishes, and
+        // ends the call screen if it cannot.
+        _chosenOnCallScreen[screenRing.eventId] = true;
+      } else {
+        // The ring is gone, and its call screen was ended as it went: the
+        // answer crossed that. It starts no call, so the audio session the
+        // call screen took for it goes back.
+        _returnAudioSessionIfIdle();
+      }
       return;
     }
     _answerOnCallScreen(screenRing, ring);
@@ -440,11 +458,7 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
           if (_answeredOnCallScreen != screenRing.uuid) {
             // Ended while the seat was taken, and nothing else is answering
             // or live: the audio session taken for it goes back.
-            if (!mounted) return;
-            final live = Matrix.of(context).activeCall.value;
-            if (_answeredOnCallScreen == null && live == null) {
-              _returnAudioSession();
-            }
+            _returnAudioSessionIfIdle();
             return;
           }
           _settleCallScreenAnswer(screenRing, ring);
@@ -488,12 +502,27 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
     }),
   );
 
+  /// Gives the audio session back for a call-screen answer that started no
+  /// call, unless another answer or a live call is using it.
+  void _returnAudioSessionIfIdle() {
+    if (!mounted) return;
+    final live = Matrix.of(context).activeCall.value;
+    if (_answeredOnCallScreen == null && live == null) _returnAudioSession();
+  }
+
   void _onCallScreenEnd(CallScreenEnd end) {
     if (end.answered) {
       // Hanging up the call the answer became.
       if (_answeredOnCallScreen == end.ring.uuid) {
         _answeredOnCallScreen = null;
         _watchCallScreenCall(null);
+      } else if (_chosenOnCallScreen.containsKey(end.ring.eventId)) {
+        // Answered and hung up while the ring was still being read: no call
+        // starts, the caller is told no, and the audio session the answer
+        // took goes back now.
+        _chosenOnCallScreen[end.ring.eventId] = false;
+        _returnAudioSessionIfIdle();
+        return;
       }
       if (!mounted) return;
       final live = Matrix.of(context).activeCall.value;
@@ -506,7 +535,7 @@ class _IncomingCallBannerState extends State<IncomingCallBanner>
     final ring = _ringing;
     if (ring != null && ring.event.eventId == end.ring.eventId) {
       _decline(ring);
-    } else {
+    } else if (_readingOnCallScreen.contains(end.ring.eventId)) {
       _chosenOnCallScreen[end.ring.eventId] = false;
     }
   }

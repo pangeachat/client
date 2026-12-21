@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-20 12:00:42.601124",
+    "@@last_modified": "2026-12-21 12:13:02.663180",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10976,6 +10976,7 @@
     "activityCallSendChatRequest": "Sendi babilpeton",
     "activityCallChatRequestSent": "Babilpeto sendita",
     "activityCallAcceptChatRequest": "Akcepti babilejan peton",
+    "cancelDescriptionPlanNotStarted": "Via pagita plano ankoraŭ ne komenciĝis, do vi ne estos ŝargita. Via senpaga provo daŭras ĝis {date}.",
     "owner": "Posedanto",
     "makeOwnerDescription": "Post kiam vi faros ĉi tiun uzanton posedanto, li povos forigi administrantojn kaj fari aliajn posedantojn, kaj vi eble ne povos malfari tion.",
     "removeOwnerDescription": "Malaltigi la permesnivelon de ĉi tiu uzanto forigos posedantajn privilegiojn, do ili ne plu povos forigi administrantojn aŭ fari aliajn posedantojn."

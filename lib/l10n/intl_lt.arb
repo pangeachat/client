@@ -2926,7 +2926,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-20 12:00:46.679211",
+    "@@last_modified": "2026-12-21 12:13:06.540477",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10812,6 +10812,7 @@
     "activityCallSendChatRequest": "Siųsti pokalbio užklausą",
     "activityCallChatRequestSent": "Pokalbio užklausa išsiųsta",
     "activityCallAcceptChatRequest": "Priimti pokalbio užklausą",
+    "cancelDescriptionPlanNotStarted": "Jūsų mokamas planas dar neprasidėjo, todėl mokestis nebus nuskaičiuotas. Jūsų nemokamas bandomasis laikotarpis tęsis iki {date}.",
     "owner": "Savininkas",
     "makeOwnerDescription": "Paskyrę šį naudotoją savininku, jis galės pašalinti administratorius ir paskirti kitus savininkus, o jūs galite nebegalėti to anuliuoti.",
     "removeOwnerDescription": "Sumažinus šio naudotojo leidimų lygį, bus panaikintos savininko privilegijos, todėl jis nebegalės pašalinti administratorių ar paskirti kitų savininkų."

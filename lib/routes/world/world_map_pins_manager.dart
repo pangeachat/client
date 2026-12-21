@@ -154,14 +154,16 @@ class WorldMapPinsManager {
   /// the progression.
   Map<String, int> _creditedStars = {};
 
-  /// Activity XP per activity (saved sessions' credited XP plus goal
-  /// checkmarks) — what resolves Mission completion.
+  /// Activity XP per activity (its sessions' credited XP plus goal
+  /// checkmarks, saved or still running) — what resolves Mission completion
+  /// and what a finished card's coin shows.
   Map<String, int> _xpByActivity = {};
 
-  /// Activities the learner has a saved session of — what the completed stamp
+  /// Activities the learner has finished
+  /// ([QuestsClientExtension.finishedActivityIds]) — what the completed stamp
   /// marks: finishing an activity, not filling every goal. Precomputed once
-  /// per sync (a single rooms pass) so a pin's display state is a set lookup
-  /// rather than a rooms rescan per pin.
+  /// per sync so a pin's display state is a set lookup rather than a rooms
+  /// rescan per pin.
   Set<String> _savedActivityIds = {};
 
   /// The shared next-Mission resolution the relevance band ranks toward, resolved
@@ -273,6 +275,20 @@ class WorldMapPinsManager {
 
   ProgressionResolution get progression => _progression;
 
+  /// The Mission [scope]'s map shows ([CourseMapContext.selectedMissionIn]):
+  /// read from the course's progress, else from its outline. A course in
+  /// another language than the learner's resolves no progress, so its
+  /// outline is looked up by room id in every language (#9784).
+  String? selectedMissionFor(CourseMapContext scope) {
+    final courseId = scope.spaceId;
+    return scope.selectedMissionIn(
+      _progression.forCourse(courseId),
+      outline: _objectiveCache.outlines
+          .where((outline) => outline.courseId == courseId)
+          .firstOrNull,
+    );
+  }
+
   /// Resolve a [MapFocus] to a map coordinate, or null if not resolvable yet.
   /// Exhaustive over the sealed [MapFocus]: adding a focus kind makes this a
   /// compile error until its arm is added — that is the extension seam.
@@ -295,9 +311,9 @@ class WorldMapPinsManager {
     bool Function(QuestActivityCard) filter,
   ) => _pins.where(filter).toList();
 
-  /// The activities the learner has finished — XP from a saved session in
-  /// their current language (#9559) — every completed stamp the map draws,
-  /// whether or not its pin made the tier budget.
+  /// The activities the learner has finished
+  /// ([QuestsClientExtension.finishedActivityIds]) — every completed stamp
+  /// the map draws, whether or not its pin made the tier budget.
   Set<String> get savedActivityIds => _savedActivityIds;
 
   /// Whether [card] wears the completed stamp: the learner has finished it
@@ -323,9 +339,12 @@ class WorldMapPinsManager {
         : ActivityPinState.inProgress;
   }
 
-  /// The learner's total XP from [activityId]'s saved sessions in their
-  /// current language — what a played card's coin shows (#9559).
-  int? activityXpEarned(String activityId) => _xpByActivity[activityId];
+  /// The learner's total XP from [activityId]'s sessions in their current
+  /// language, once they have finished it — what a played card's coin shows
+  /// (#9559). Null before then: a session still running adds to its
+  /// Missions, and the map shows no XP for it until it is saved.
+  int? activityXpEarned(String activityId) =>
+      _savedActivityIds.contains(activityId) ? _xpByActivity[activityId] : null;
 
   /// Activity ids the learner has earned at least one goal in — the trail the
   /// ranking reserves slots for (world-map.instructions.md, "Goal Progress").
@@ -388,8 +407,15 @@ class WorldMapPinsManager {
           if (id is String && id.isNotEmpty) pinged.add(id);
         }
         timeline.cancelSubscriptions();
-      } catch (_) {
-        // A space whose timeline won't load just contributes no pings.
+      } catch (e, s) {
+        // A space whose timeline won't load just contributes no pings. The
+        // scan reruns on every sync, so one report per space and error type.
+        ErrorHandler.logErrorOnce(
+          key: 'world-map-pinged-timeline:${space.id}:${e.runtimeType}',
+          e: e,
+          s: s,
+          data: {'roomId': space.id},
+        );
       }
     }
 
@@ -451,6 +477,10 @@ class WorldMapPinsManager {
     var filled = false;
     try {
       for (final room in pending) {
+        // The map outlives sign-out, and so can a sweep it started: the rooms
+        // after a sign-out would each send a request with no access token
+        // (CLIENT-F0R, CLIENT-DVN). A signed-out account has no seats to fill.
+        if (!client.isLogged()) break;
         try {
           // `cache: true` is load-bearing: it defaults to `encrypted`, and
           // without it the SDK returns the members without writing them into
@@ -464,6 +494,9 @@ class WorldMapPinsManager {
           _participantsLoadedAtCount[room.id] = room.summary.mJoinedMemberCount;
           filled = true;
         } catch (e, s) {
+          // silent-ok: sign-out landed while this room's members were loading,
+          // so the request went out with no token; nothing in code can fix it.
+          if (!client.isLogged()) break;
           // A room that won't load its members keeps the fallback seats it
           // already had; the throttle above paces the retry.
           ErrorHandler.logError(e: e, s: s, data: {'roomId': room.id});
@@ -626,9 +659,7 @@ class WorldMapPinsManager {
     _xpByActivity = client.userXpByActivity(
       MissionXpCache.instance.creditedXpByRoom,
     );
-    // Finished is XP from a saved session in the current language — the
-    // one rule every completed stamp reads (#9559).
-    _savedActivityIds = _xpByActivity.keys.toSet();
+    _savedActivityIds = client.finishedActivityIds;
     resolveProgression();
   }
 
@@ -775,8 +806,16 @@ class WorldMapPinsManager {
       // A re-scope may have raced ahead; only apply if still the active scope.
       if (_scopedCourseOutlineScope != scope) return;
       _scopedCourseOutline = outline;
-    } catch (_) {
-      // Fail soft: the band falls back to the joined-quest resolution.
+    } catch (e, s) {
+      // Fail soft: the band falls back to the joined-quest resolution. The
+      // outline read reports its own failures and returns a result, so what
+      // lands here is a bug resolving the outline, which nothing else reports.
+      ErrorHandler.logErrorOnce(
+        key: 'world-map-scoped-outline:$coursePlanId:${e.runtimeType}',
+        e: e,
+        s: s,
+        data: {'coursePlanId': coursePlanId, 'courseRoomId': courseRoomId},
+      );
     }
     resolveProgression();
   }

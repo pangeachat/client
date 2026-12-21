@@ -1,7 +1,9 @@
 import 'package:cross_file/cross_file.dart';
 import 'package:matrix/matrix.dart';
+import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 import 'package:video_compress/video_compress.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 
 extension ResizeImage on XFile {
@@ -19,6 +21,13 @@ extension ResizeImage on XFile {
       }
     } catch (e, s) {
       Logs().w('Error while fetching video media info', e, s);
+      // The video is still sent, uncompressed and without its size.
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {'reason': 'video_media_info', 'compress': compress},
+        level: SentryLevel.warning,
+      );
     }
 
     return MatrixVideoFile(
@@ -42,6 +51,13 @@ extension ResizeImage on XFile {
       return MatrixImageFile(bytes: bytes, name: name);
     } catch (e, s) {
       Logs().w('Error while compressing video', e, s);
+      // The video is still sent, without a thumbnail.
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {'reason': 'video_thumbnail'},
+        level: SentryLevel.warning,
+      );
     }
     return null;
   }

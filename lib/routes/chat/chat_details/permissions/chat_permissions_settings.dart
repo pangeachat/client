@@ -62,7 +62,7 @@ class ChatPermissionsSettingsController extends State<ChatPermissionsSettings> {
     String? category,
   }) async {
     final room = Matrix.of(context).client.getRoomById(roomId!)!;
-    if (!room.canSendEvent(EventTypes.RoomPowerLevels)) {
+    if (!room.canChangePowerLevel) {
       // #Pangea
       ScaffoldMessenger.of(context).showSnackBarAnnounced(
         SnackBar(content: Text(L10n.of(context).noPermission)),

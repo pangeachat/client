@@ -262,7 +262,12 @@ class SettingsController extends State<Settings> {
   @override
   Widget build(BuildContext context) {
     final client = Matrix.of(context).client;
-    profileFuture ??= client.getProfileFromUserId(client.userID!);
+    // The page can rebuild once more after sign-out, when the client has no
+    // user (CLIENT-FAW). Nothing on the page reads the profile then.
+    final userId = client.userID;
+    if (userId != null) {
+      profileFuture ??= client.getProfileFromUserId(userId);
+    }
     return SettingsView(this);
   }
 }

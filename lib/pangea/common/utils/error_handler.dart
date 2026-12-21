@@ -331,9 +331,12 @@ class ErrorHandler {
   /// resolves, retried on every sync (#8083) — the first event per session
   /// carries the signal (Sentry tallies affected users per issue); each repeat
   /// is pure event volume. Returns whether this call reported.
+  ///
+  /// [cause] is as for [logError].
   static Future<bool> logErrorOnce({
     required String key,
     required Object e,
+    Object? cause,
     StackTrace? s,
     required Map<String, dynamic> data,
     SentryLevel? level,
@@ -341,9 +344,16 @@ class ErrorHandler {
   }) async {
     // Checked before the key is spent, so suppressing control flow does not
     // consume the one report a genuine failure on this key is owed.
-    if (!shouldReport(e)) return false;
+    if (!shouldReport(cause ?? e)) return false;
     if (!_reportedOnceKeys.add(key)) return false;
-    await logError(e: e, s: s, data: data, level: level, tags: tags);
+    await logError(
+      e: e,
+      cause: cause,
+      s: s,
+      data: data,
+      level: level,
+      tags: tags,
+    );
     return true;
   }
 
@@ -378,14 +388,25 @@ class ErrorHandler {
   ///
   /// A [SelfDescribingError] adds its own data to the report, and is reported
   /// once however many handlers pass it here.
+  ///
+  /// [cause] is the failure [e] stands in for, when [e] is a fixed error sent
+  /// in its place because the failure's own text can carry something that
+  /// must not reach Sentry (a room id that is a credential for a call). Only
+  /// [e] is sent; [cause] decides, as if it were reported itself, whether to
+  /// report at all, the default level, and the once-per-session collapse of
+  /// an expired token or a request that never reached a server, so a stand-in
+  /// cannot report an outage a second time.
   static Future<void> logError({
     required Object e,
+    Object? cause,
     StackTrace? s,
     required Map<String, dynamic> data,
     SentryLevel? level,
     Map<String, String>? tags,
   }) async {
-    if (!shouldReport(e)) return;
+    final failure = cause ?? e;
+    if (!shouldReport(failure)) return;
+    if (cause != null) level ??= PangeaHttpException.severityOf(cause);
 
     if (e is SelfDescribingError) {
       if (_reportedErrors[e] ?? false) return;
@@ -398,9 +419,9 @@ class ErrorHandler {
     // one report per app session ([logErrorOnce] semantics — the first event
     // carries the signal, Sentry tallies users) at warning, per the 401 and
     // no-response rows of the severity table.
-    final collapsed = _isExpiredTokenError(e)
+    final collapsed = _isExpiredTokenError(failure)
         ? _expiredTokenFingerprint
-        : _isNoResponse(e)
+        : _isNoResponse(failure)
         ? _noResponseFingerprint
         : null;
     if (collapsed != null && !_reportedOnceKeys.add(collapsed.last)) return;

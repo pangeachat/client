@@ -16,6 +16,7 @@ import 'package:fluffychat/features/dosage/dosage_session_outcome.dart';
 import 'package:fluffychat/features/dosage/dosage_voice_message.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 import 'package:fluffychat/pangea/common/network/urls.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
@@ -443,15 +444,52 @@ class DosageSignalsRepo {
   /// acknowledged" and answers by opening a fresh period rather than extending.
   /// Every failure here costs one extra coverage row; none of them can produce a
   /// declaration for an interval the server does not hold.
+  ///
+  /// The server always answers a 2xx with a numeric `coverage`, so each null
+  /// here is reported, once per session because it would repeat every flush,
+  /// with a reason code saying which check failed.
   static int? _coverageWritten(http.Response response) {
+    String reason;
+    Object error;
+    StackTrace stack;
     try {
       final decoded = jsonDecode(response.body);
-      if (decoded is! Map) return null;
-      final value = decoded["coverage"];
-      return value is num ? value.toInt() : null;
-    } catch (_) {
-      return null;
+      if (decoded is! Map) {
+        reason = 'not-a-map';
+      } else {
+        final value = decoded["coverage"];
+        if (value is num) return value.toInt();
+        reason = 'no-count';
+      }
+      error = StateError('audio-signals 2xx without a coverage count');
+      stack = StackTrace.current;
+    } catch (_, s) {
+      // Not the parse error itself: its message quotes the body.
+      reason = 'undecodable';
+      error = UndecodableResponseException(
+        statusCode: response.statusCode,
+        method: 'POST',
+        path: PangeaHttpException.normalizePath(
+          Uri.parse(PApiUrls.dosageAudioSignals),
+        ),
+        bodyLength: response.bodyBytes.length,
+      );
+      stack = s;
     }
+    unawaited(
+      ErrorHandler.logErrorOnce(
+        key: 'dosage-audio-coverage-unreadable',
+        e: error,
+        s: stack,
+        data: {
+          "signal": "audio-signals",
+          "reason": reason,
+          "statusCode": response.statusCode,
+          "bodyLength": response.bodyBytes.length,
+        },
+      ),
+    );
+    return null;
   }
 
   /// Shared ship-dark gate + token guard for every signal.

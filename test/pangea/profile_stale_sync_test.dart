@@ -244,4 +244,65 @@ void main() {
 
     expect(isSeen(InstructionsEnum.worldMapTutorial), isFalse);
   });
+
+  // CLIENT-BDS: a synced profile left the target language unresolved, and the
+  // report could not say how. It now carries each raw code (or that it was
+  // missing or empty), whether the language list knows it, and whether this
+  // device wrote the profile.
+  group('what a lost language reports', () {
+    Map<String, Object?> profileWith(Map<String, Object?> settings) => {
+      UserConstants.userSettings: settings,
+    };
+
+    test('a target language that is missing', () {
+      expect(
+        UserController.syncedLanguageEvidence(
+          profileWith({ModelKey.sourceLanguage: 'en'}),
+          fromPendingSave: false,
+        ),
+        {
+          'hasUserSettings': true,
+          'syncedTargetCode': 'absent',
+          'syncedSourceCode': 'en',
+          'syncedTargetResolves': false,
+          'syncedSourceResolves': true,
+          'fromPendingSave': false,
+        },
+      );
+    });
+
+    test('a target language that is empty', () {
+      final evidence = UserController.syncedLanguageEvidence(
+        profileWith({
+          ModelKey.sourceLanguage: 'en',
+          ModelKey.targetLanguage: '',
+        }),
+        fromPendingSave: true,
+      );
+      expect(evidence['syncedTargetCode'], 'empty');
+      expect(evidence['syncedTargetResolves'], false);
+      expect(evidence['fromPendingSave'], true);
+    });
+
+    test('a code the language list does not know', () {
+      final evidence = UserController.syncedLanguageEvidence(
+        profileWith({
+          ModelKey.sourceLanguage: 'en',
+          ModelKey.targetLanguage: 'es-ES',
+        }),
+        fromPendingSave: false,
+      );
+      expect(evidence['syncedTargetCode'], 'es-ES');
+      expect(evidence['syncedTargetResolves'], false);
+    });
+
+    test('a profile with no settings', () {
+      final evidence = UserController.syncedLanguageEvidence(
+        null,
+        fromPendingSave: false,
+      );
+      expect(evidence['hasUserSettings'], false);
+      expect(evidence['syncedTargetCode'], 'absent');
+    });
+  });
 }

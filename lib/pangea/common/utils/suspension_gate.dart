@@ -24,6 +24,10 @@ class SuspensionGate with WidgetsBindingObserver {
   /// Times the gate has closed, so work can tell whether a closing cut it off.
   int _closings = 0;
 
+  /// [_closings], for work that cannot be repeated through [run] but must
+  /// still tell a failure that a closing caused from one it did not.
+  int get closings => _closings;
+
   Completer<void>? _opening;
 
   /// Whether the gate is open in a state, by this platform's rule. Replaced in

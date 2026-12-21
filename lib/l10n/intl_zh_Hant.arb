@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-20 12:00:52.540288",
+    "@@last_modified": "2026-12-21 12:13:12.143973",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10143,6 +10143,7 @@
     "activityCallSendChatRequest": "傳送聊天請求",
     "activityCallChatRequestSent": "已傳送聊天請求",
     "activityCallAcceptChatRequest": "接受聊天請求",
+    "cancelDescriptionPlanNotStarted": "您的付費方案尚未開始，因此不會向您收費。您的免費試用將持續到 {date}。",
     "owner": "擁有者",
     "makeOwnerDescription": "一旦您將此使用者設為擁有者，他們就可以移除管理員並設定其他擁有者，而您可能無法撤銷此操作。",
     "removeOwnerDescription": "降低此使用者的權限等級將會移除擁有者權限，因此他們將無法再移除管理員或建立其他擁有者。"

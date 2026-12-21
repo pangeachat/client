@@ -284,24 +284,32 @@ class SpaceDetailsController extends State<SpaceDetails> {
   );
 
   Future<void> leaveCourse() async {
+    // Read before the leave. The leave lands in sync while the course's chats
+    // are still being left, and the course's own panel then swaps this page
+    // for RoomUnavailablePanel: with an activity session to leave, this page
+    // is gone before the leave returns, and the learner was left on that
+    // error panel (#10154). Same as DeleteSpaceDialog.show.
+    final router = GoRouter.of(context);
+    final rootContext = Navigator.of(context, rootNavigator: true).context;
+    final l10n = L10n.of(context);
+    final course = room;
     final confirmed = await showOkCancelAlertDialog(
-      context: context,
-      title: L10n.of(context).areYouSure,
-      okLabel: L10n.of(context).leave,
-      cancelLabel: L10n.of(context).no,
-      message: L10n.of(context).leaveSpaceDescription,
+      context: rootContext,
+      title: l10n.areYouSure,
+      okLabel: l10n.leave,
+      cancelLabel: l10n.no,
+      message: l10n.leaveSpaceDescription,
       isDestructive: true,
     );
-    if (confirmed != OkCancelResult.ok || !mounted) return;
+    if (confirmed != OkCancelResult.ok) return;
     final resp = await showFutureLoadingDialog(
-      context: context,
-      future: room.leaveSpace,
+      context: rootContext,
+      future: course.leaveSpace,
     );
-    if (!resp.isError && mounted) {
-      // Leaving a course is the World/home reset: drop every panel and the
-      // `?c=` scope, back to the world map at its personal default.
-      context.go(WorkspaceNav.clearAll());
-    }
+    if (resp.isError) return;
+    // Leaving a course is the World/home reset: drop every panel and the
+    // `?c=` scope, back to the world map at its personal default.
+    router.go(WorkspaceNav.clearAll());
   }
 
   Future<void> addGroupChat() async {

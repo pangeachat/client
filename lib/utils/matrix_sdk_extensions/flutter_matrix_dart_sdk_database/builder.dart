@@ -37,15 +37,6 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
     ErrorHandler.logError(e: e, s: s, data: {"clientID": clientName});
     Logs().wtf('Unable to construct database!', e, s);
 
-    try {
-      // Send error notification:
-      // Disabled for Pangea:
-      // final l10n = await lookupL10n(PlatformDispatcher.instance.locale);
-      // ClientManager.sendInitNotification(l10n.initAppError, e.toString());
-    } catch (e, s) {
-      Logs().e('Unable to send error notification', e, s);
-    }
-
     // Try to delete database so that it can created again on next init:
     // Awaited, unlike upstream's fire-and-forget: the retry below reopens this
     // same path, so an unawaited delete races it. The handler also reports its

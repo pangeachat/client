@@ -2043,7 +2043,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-20 12:00:43.489772",
+    "@@last_modified": "2026-12-21 12:13:03.447496",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10891,6 +10891,7 @@
     "activityCallSendChatRequest": "Magpadala ng kahilingan sa chat",
     "activityCallChatRequestSent": "Naipadala na ang kahilingan sa chat",
     "activityCallAcceptChatRequest": "Tanggapin ang kahilingan sa chat",
+    "cancelDescriptionPlanNotStarted": "Hindi pa nagsisimula ang iyong bayad na plano, kaya hindi ka sisingilin. Magpapatuloy ang iyong libreng trial hanggang {date}.",
     "owner": "May-ari",
     "makeOwnerDescription": "Kapag ginawa mong may-ari ang user na ito, maaari nilang alisin ang mga admin at gumawa ng iba pang may-ari, at maaaring hindi mo na ito mabawi.",
     "removeOwnerDescription": "Ang pagbaba ng antas ng pahintulot ng user na ito ay magtatanggal ng mga pribilehiyo ng may-ari, kaya hindi na nila maaaring tanggalin ang mga admin o gumawa ng iba pang may-ari."

@@ -566,8 +566,11 @@ class BotCallController extends ChangeNotifier {
           _notify();
         }
         // Committing an empty buffer is an error the model reports and
-        // nothing more (the silence timer can race its own detection).
-        if (code != 'input_audio_buffer_commit_empty') {
+        // nothing more (the silence timer can race its own detection). So is
+        // cancelling a reply that finished while the cancel was on its way:
+        // the learner talked over or hung up on its last moment (CLIENT-F9J).
+        if (code != 'input_audio_buffer_commit_empty' &&
+            code != 'response_cancel_not_active') {
           ErrorHandler.logError(
             e: StateError('Voice model error'),
             data: {'code': code},

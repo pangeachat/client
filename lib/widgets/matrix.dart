@@ -316,6 +316,10 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
     unawaited(
       fill().catchError((Object e, StackTrace s) {
         Logs().w('Could not fill in a call transcript', e, s);
+        // The peer halves of this call stay untranscribed. Nothing else
+        // reports it: the activity check throws rather than guess, and the
+        // relations read has no reporter.
+        CallTranscriptFillFailed.report(e, s, callKey: callKey);
       }),
     );
   }
@@ -1321,6 +1325,12 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       Logs().w(
         'Attempted to register subscriptions for non-existing client $name',
       );
+      // Both callers pass a client they have just listed, so the account
+      // would get no sync, login or call listeners with nothing on screen.
+      ErrorHandler.logError(
+        e: StateError('Registering subscriptions for an unlisted client'),
+        data: {'clientName': name},
+      );
       return;
     }
     onRoomKeyRequestSub[name] ??= c.onRoomKeyRequest.stream.listen((
@@ -1389,6 +1399,9 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
         );
       } catch (e, s) {
         Logs().e('handleLoginStateChange failed', e, s);
+        // Swallowed so the teardown below still runs, which leaves this the
+        // one frame that can record it.
+        ErrorHandler.logError(e: e, s: s, data: {'loginState': state.name});
       }
       // Pangea#
       final loggedInWithMultipleClients = widget.clients.length > 1;
@@ -1579,17 +1592,34 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       // delivered at all. Both are bounded and independent — one timing out must
       // not cost the other its flush.
       await Future.wait([
-        DosageEngagementTracker.flushForLogout(
-          userId,
-        ).timeout(const Duration(seconds: 5)).catchError((_) {}),
+        DosageEngagementTracker.flushForLogout(userId)
+            .timeout(_flushWait)
+            .catchError(
+              (Object e, StackTrace s) =>
+                  _reportFlushTimeout(e, s, 'engagement'),
+            ),
         DosageAudioBuffer.flushForLogout(
-          userId,
-          accessToken: service?.accountAccessToken,
-        ).timeout(const Duration(seconds: 5)).catchError((_) {}),
+              userId,
+              accessToken: service?.accountAccessToken,
+            )
+            .timeout(_flushWait)
+            .catchError(
+              (Object e, StackTrace s) => _reportFlushTimeout(e, s, 'audio'),
+            ),
       ]);
-    } catch (_) {
+    } catch (e, s) {
       // Telemetry is best-effort; a flush failure must never block logout.
+      ErrorHandler.logError(e: e, s: s, data: {'signal': 'flush-telemetry'});
     }
+  }
+
+  static const _flushWait = Duration(seconds: 5);
+
+  /// A flush that failed has been reported by `flushForLogout` itself; one
+  /// that ran past [_flushWait] here has not, and its last data is lost.
+  void _reportFlushTimeout(Object e, StackTrace s, String flush) {
+    if (e is! TimeoutException || e.duration != _flushWait) return;
+    ErrorHandler.logError(e: e, s: s, data: {'signal': '$flush-flush-timeout'});
   }
 
   /// DISPOSES THIS account's dosage/analytics services (awaited). The final span
@@ -1882,4 +1912,36 @@ class _AccountBundleWithClient {
   final AccountBundle? bundle;
 
   _AccountBundleWithClient({this.client, this.bundle});
+}
+
+/// What a failed fill of a call's peer transcripts is reported to Sentry as:
+/// a fixed type, because the caught error's text can carry the call's room id.
+class CallTranscriptFillFailed implements Exception {
+  const CallTranscriptFillFailed();
+
+  /// Reports [cause] once per call and cause type, since each merged recording
+  /// that arrives asks again. Returns false when this call and cause type
+  /// were already reported, or the cause is one that is never reported.
+  ///
+  /// The cause's type only. [callKey] holds the room id, a credential for the
+  /// call (org voice-video-calls doc), and a caught error's text can carry a
+  /// request URL that holds it too, so the key is used for dedupe here and
+  /// neither it nor the cause reaches the report. Passed as `cause`, the
+  /// failure still decides whether to report, the level, and the one report
+  /// per session a dead connection gets, so an outage already reported is not
+  /// reported again here, or once per call.
+  static Future<bool> report(
+    Object cause,
+    StackTrace s, {
+    required String callKey,
+  }) => ErrorHandler.logErrorOnce(
+    key: 'call-transcript-fill:$callKey:${cause.runtimeType}',
+    e: const CallTranscriptFillFailed(),
+    cause: cause,
+    s: s,
+    data: {'causeType': cause.runtimeType.toString()},
+  );
+
+  @override
+  String toString() => "Could not fill in a call's peer transcripts";
 }

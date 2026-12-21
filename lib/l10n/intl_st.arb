@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-20 12:00:52.260881",
+    "@@last_modified": "2026-12-21 12:13:10.234561",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2667,6 +2667,7 @@
     "activityCallSendChatRequest": "Romela kopo ya moqoqo",
     "activityCallChatRequestSent": "Kopo ya moqoqo e rometswe",
     "activityCallAcceptChatRequest": "Amohela kopo ea moqoqo",
+    "cancelDescriptionPlanNotStarted": "Moralo oa hau o lefuoang ha o so qale, kahoo o ke ke oa lefisoa. Teko ea hau ea mahala e tsoela pele ho fihlela ka la {date}.",
     "owner": "Mong'a",
     "makeOwnerDescription": "Hang ha o se o entse mosebedisi enwa mong'a, o ka tlosa batsamaisi mme wa etsa beng ba bang, mme o kanna wa se kgone ho hlakola sena.",
     "removeOwnerDescription": "Ho theola boemo ba tumello ea mosebelisi enoa ho tla tlosa litokelo tsa mong'a, kahoo a ke ke a hlola a khona ho tlosa batsamaisi kapa ho etsa beng ba bang."

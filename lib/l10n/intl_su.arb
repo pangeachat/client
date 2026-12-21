@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-20 12:00:50.067706",
+    "@@last_modified": "2026-12-21 12:13:10.148676",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2667,6 +2667,7 @@
     "activityCallSendChatRequest": "Kirim paménta obrolan",
     "activityCallChatRequestSent": "Paménta obrolan geus dikirim",
     "activityCallAcceptChatRequest": "Tampa paménta obrolan",
+    "cancelDescriptionPlanNotStarted": "Rencana mayar anjeun can dimimitian, jadi anjeun moal ditagih. Uji coba gratis anjeun teras dugi ka {date}.",
     "owner": "Nu boga",
     "makeOwnerDescription": "Sakali anjeun ngajadikeun pangguna ieu salaku nu boga, maranéhna bisa ngahapus admin jeung ngajadikeun nu boga séjén, sarta anjeun moal bisa ngabatalkeun ieu.",
     "removeOwnerDescription": "Nurunkeun tingkat idin pangguna ieu bakal ngaleungitkeun hak istimewa nu gaduh, janten aranjeunna moal tiasa ngahapus admin atanapi ngadamel nu gaduh sanés."

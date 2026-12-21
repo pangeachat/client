@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-20 12:00:53.011102",
+    "@@last_modified": "2026-12-21 12:13:12.772992",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2667,6 +2667,7 @@
     "activityCallSendChatRequest": "Thumela isicelo sokuxoxa",
     "activityCallChatRequestSent": "Isicelo sokuxoxa sithunyelwe",
     "activityCallAcceptChatRequest": "Yamukela isicelo sokuxoxa",
+    "cancelDescriptionPlanNotStarted": "Uhlelo lwakho olukhokhelwayo alukaqali okwamanje, ngakho-ke ngeke ukhokhiswe. Isivivinyo sakho samahhala siyaqhubeka kuze kube u-{date}.",
     "owner": "Umnikazi",
     "makeOwnerDescription": "Uma usumenzile lo msebenzisi umnikazi, angasusa abaphathi futhi enze abanye abanikazi, futhi ungase ungakwazi ukukuhlehlisa lokhu.",
     "removeOwnerDescription": "Ukwehlisa izinga lemvume lalo msebenzisi kuzosusa amalungelo omnikazi, ngakho ngeke esakwazi ukususa abaphathi noma enze abanye abanikazi."

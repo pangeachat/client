@@ -6,6 +6,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:universal_html/html.dart' as html;
 
 import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
 abstract class PlatformInfos {
   static bool get isWeb => kIsWeb;
@@ -52,7 +53,9 @@ abstract class PlatformInfos {
     var version = kIsWeb ? 'Web' : 'Unknown';
     try {
       version = (await PackageInfo.fromPlatform()).version;
-    } catch (_) {}
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {'reason': 'package_info'});
+    }
     return version;
   }
 

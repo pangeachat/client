@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import 'package:get_storage/get_storage.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// Persisted negative cache of resource ids a backend confirmed gone (404),
@@ -76,8 +79,17 @@ class ConfirmedRemovedCache {
         }
       }
       if (lapsed) _persist();
-    } catch (_) {
-      // Degrade to in-session suppression.
+    } catch (e, s) {
+      // Degrade to in-session suppression, and say so: every new session
+      // then re-fetches and re-reports each known-dead id.
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'confirmed-removed-cache-load:$boxName',
+          e: e,
+          s: s,
+          data: {'boxName': boxName},
+        ),
+      );
     }
   }
 

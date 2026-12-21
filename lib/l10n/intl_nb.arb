@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-20 12:00:47.755374",
+    "@@last_modified": "2026-12-21 12:13:08.416738",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10094,6 +10094,7 @@
     "activityCallSendChatRequest": "Send chatforespørsel",
     "activityCallChatRequestSent": "Chatforespørsel sendt",
     "activityCallAcceptChatRequest": "Godta chatforespørsel",
+    "cancelDescriptionPlanNotStarted": "Din betalte plan har ikke startet ennå, så du vil ikke bli belastet. Din gratis prøveperiode fortsetter til {date}.",
     "owner": "Eier",
     "makeOwnerDescription": "Når du gjør denne brukeren til eier, kan de fjerne administratorer og gjøre andre til eiere, og du kan kanskje ikke angre dette.",
     "removeOwnerDescription": "Å senke denne brukerens tillatelsesnivå vil fjerne eierrettigheter, slik at de ikke lenger kan fjerne administratorer eller gjøre andre til eiere."

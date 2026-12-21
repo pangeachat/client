@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stream_channel/stream_channel.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_partial_model.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_stream_repo.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_stream_state.dart';
@@ -245,6 +246,25 @@ void main() {
         expect(await sawOpen, isFalse);
       },
     );
+
+    for (final frame in ['not json', '[1, 2]']) {
+      test('a frame that is not a JSON object is skipped and reported: '
+          '$frame', () async {
+        ErrorHandler.resetReportedOnceKeysForTest();
+        final repo = openRepoWithReadyHandshake();
+        final partials = <SttPartial>[];
+        repo.partials.listen(partials.add);
+
+        repo.debugHandleInbound(frame);
+        await pumpEventQueue();
+
+        expect(partials, isEmpty);
+        expect(
+          ErrorHandler.reportedOnceKeysForTest,
+          contains(SttStreamRepo.malformedFrameKey),
+        );
+      });
+    }
 
     test('ready frame is not surfaced as a partial', () async {
       final repo = openRepoWithReadyHandshake();

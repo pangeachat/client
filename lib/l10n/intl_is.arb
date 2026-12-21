@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-20 12:00:45.266946",
+    "@@last_modified": "2026-12-21 12:13:05.099957",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2667,6 +2667,7 @@
     "activityCallSendChatRequest": "Senda spjallbeiðni",
     "activityCallChatRequestSent": "Spjallbeiðni send",
     "activityCallAcceptChatRequest": "Samþykkja spjallbeiðni",
+    "cancelDescriptionPlanNotStarted": "Greiðsluáætlunin þín er ekki hafin enn, svo þú verður ekki rukkaður. Ókeypis prufuáskriftin þín heldur áfram til {date}.",
     "owner": "Eigandi",
     "makeOwnerDescription": "Þegar þú gerir þennan notanda að eiganda getur hann fjarlægt stjórnendur og gert aðra að eigendum, og þú gætir ekki getað afturkallað þetta.",
     "removeOwnerDescription": "Með því að lækka heimildarstig þessa notanda verður eigandaréttur fjarlægður, svo hann getur ekki lengur fjarlægt stjórnendur eða gert aðra að eigendum."

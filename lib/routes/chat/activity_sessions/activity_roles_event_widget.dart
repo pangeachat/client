@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
@@ -6,6 +8,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 
 class ActivityRolesEvent extends StatelessWidget {
@@ -31,8 +34,16 @@ class ActivityRolesEvent extends StatelessWidget {
           {};
 
       difference = currentRoles.difference(previousRoles);
-    } catch (e) {
-      debugPrint("Failed to parse activity roles: $e");
+    } catch (e, s) {
+      // Runs on every build of the timeline row, so once per session.
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'activity-roles-event-parse',
+          e: e,
+          s: s,
+          data: {'eventId': event.eventId, 'roomId': event.room.id},
+        ),
+      );
     }
 
     if (difference.isEmpty) {

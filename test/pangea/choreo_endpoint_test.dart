@@ -15,12 +15,15 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_request_m
 import 'package:fluffychat/features/activity_sessions/activity_summary_response_model.dart';
 import 'package:fluffychat/pangea/common/models/llm_feedback_model.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
+import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/pangea/lemmas/lemma_info_request.dart';
 import 'package:fluffychat/pangea/lemmas/lemma_info_response.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_request.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_response.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_request_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_response_model.dart';
+import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
+import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
 import 'package:fluffychat/routes/chat/events/phonetic_transcription/pt_v2_models.dart';
 import 'package:fluffychat/routes/chat/events/repo/language_detection_request.dart';
 import 'package:fluffychat/routes/chat/events/repo/language_detection_response.dart';
@@ -430,7 +433,20 @@ void main() {
         data: TokenInfoFeedbackRequestData(
           userId: userID,
           detectedLanguage: "es",
-          tokens: [],
+          fullText: "hola",
+          // selectedToken must index into tokens; choreo answers 422 otherwise.
+          tokens: [
+            PangeaToken(
+              text: PangeaTokenText.fromJson({
+                'content': 'hola',
+                'offset': 0,
+                'length': 4,
+              }),
+              lemma: Lemma(text: 'hola', saveVocab: true, form: 'hola'),
+              pos: 'INTJ',
+              morph: const {},
+            ),
+          ],
           selectedToken: 0,
           lemmaInfo: LemmaInfoResponse(emoji: [], meaning: ""),
           wordCardL1: "",

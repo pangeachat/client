@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:fluffychat/features/navigation/panel_types_enum.dart';
 import 'package:fluffychat/features/navigation/token_params/activity_token.dart';
 import 'package:fluffychat/features/navigation/token_params/add_course_token.dart';
@@ -11,6 +13,7 @@ import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/token_params/settings_token.dart';
 import 'package:fluffychat/features/navigation/token_params/token_param.dart';
 import 'package:fluffychat/features/navigation/token_params/vocab_analytics_token.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
 /// One open-panel token from a workspace URL list (`left=` / `right=`).
 ///
@@ -52,13 +55,7 @@ sealed class PanelToken<T extends TokenParam> {
       return null;
     }
 
-    try {
-      return _byType(parsedType, param);
-    } catch (e) {
-      // A parse method (TokenFields.decode, enum fromRoute, etc.) threw on
-      // malformed input — skip this token rather than aborting route parse.
-      return null;
-    }
+    return _byType(parsedType, param);
   }
 
   PanelToken? get popped => null;
@@ -121,7 +118,24 @@ sealed class PanelToken<T extends TokenParam> {
         PanelTypesEnum.archive => ArchivePanelToken(),
       };
       return token;
-    } catch (e) {
+    } catch (e, s) {
+      // A param parser threw: a hand-edited or truncated URL, or a parser that
+      // cannot read what our own builder wrote. The token is skipped rather
+      // than aborting the route parse. Once per panel type, because a URL is
+      // parsed again on every navigation. The error is wrapped so that no
+      // param content (a lemma, a room id) can ride its message.
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'panel-token-param-${type.name}',
+          e: StateError('Panel token param did not parse'),
+          s: s,
+          data: {
+            'panelType': type.name,
+            'errorType': e.runtimeType.toString(),
+            'paramLength': param?.length,
+          },
+        ),
+      );
       return null;
     }
   }

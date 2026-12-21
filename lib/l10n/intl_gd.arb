@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-20 12:00:43.868221",
+    "@@last_modified": "2026-12-21 12:13:03.797360",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2667,6 +2667,7 @@
     "activityCallSendChatRequest": "Cuir iarrtas cabadaich",
     "activityCallChatRequestSent": "Iarrtas cabadaich air a chur",
     "activityCallAcceptChatRequest": "Gabh ri iarrtas cabadaich",
+    "cancelDescriptionPlanNotStarted": "Chan eil am plana pàighte agad air tòiseachadh fhathast, mar sin cha tèid cosgais a chur ort. Leanaidh an deuchainn an-asgaidh agad gu {date}.",
     "owner": "Sealbhair",
     "makeOwnerDescription": "Cho luath 's a nì thu an neach-cleachdaidh seo na shealbhadair, faodaidh iad rianadairean a thoirt air falbh agus sealbhadairean eile a dhèanamh, agus is dòcha nach bi e comasach dhut seo a chur air ais.",
     "removeOwnerDescription": "Le bhith a' lùghdachadh ìre cead an neach-cleachdaidh seo, thèid sochairean an t-sealbhadair a thoirt air falbh, agus mar sin cha bhith e comasach dhaibh tuilleadh rianadairean a thoirt air falbh no sealbhadairean eile a dhèanamh."

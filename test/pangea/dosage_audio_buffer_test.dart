@@ -14,6 +14,7 @@ import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_event.dart';
 import 'package:fluffychat/features/dosage/dosage_signals_repo.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
 /// The retry buffer ([DosageAudioBuffer]).
 ///
@@ -1408,6 +1409,7 @@ void main() {
             client: MockClient((_) async => http.Response(body, 202)),
           );
 
+      ErrorHandler.resetReportedOnceKeysForTest();
       expect(
         (await post(
           '{"status":"accepted","playbacks":1,"coverage":4}',
@@ -1421,7 +1423,13 @@ void main() {
         0,
         reason: 'a write that stored nothing must not license an extension',
       );
+      expect(
+        ErrorHandler.reportedOnceKeysForTest,
+        isNot(contains('dosage-audio-coverage-unreadable')),
+        reason: 'a readable count is the normal answer, not a fault',
+      );
       for (final unreadable in ['', 'not json', '[]', '{"coverage":"four"}']) {
+        ErrorHandler.resetReportedOnceKeysForTest();
         final result = await post(unreadable);
         expect(result.delivered, isTrue);
         expect(
@@ -1429,7 +1437,34 @@ void main() {
           isNull,
           reason: 'unreadable is unknown, never assumed written',
         );
+        expect(
+          ErrorHandler.reportedOnceKeysForTest,
+          contains('dosage-audio-coverage-unreadable'),
+          reason: 'the server always sends a count, so its absence is reported',
+        );
       }
+
+      // A body that is not UTF-8 cannot even be read as text, and reporting
+      // it must not throw out of the drain.
+      ErrorHandler.resetReportedOnceKeysForTest();
+      final notUtf8 = await DosageSignalsRepo.postAudioSignals(
+        events: [playback()],
+        coverage: const [],
+        accessToken: token,
+        client: MockClient(
+          (_) async => http.Response.bytes(
+            [0xff, 0xfe, 0xfd],
+            202,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          ),
+        ),
+      );
+      expect(notUtf8.delivered, isTrue);
+      expect(notUtf8.coverageWritten, isNull);
+      expect(
+        ErrorHandler.reportedOnceKeysForTest,
+        contains('dosage-audio-coverage-unreadable'),
+      );
     });
 
     test('carries no sender: identity is bound from the bearer', () async {

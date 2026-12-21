@@ -72,6 +72,7 @@ import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/pangea/common/widgets/room_unavailable_panel.dart';
 import 'package:fluffychat/pangea/extensions/leave_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
+import 'package:fluffychat/pangea/extensions/send_failure_report_extension.dart';
 import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
 import 'package:fluffychat/pangea/morphs/morph_icon.dart';
 import 'package:fluffychat/pangea/spaces/load_participants_builder.dart';
@@ -957,6 +958,7 @@ class ChatController extends State<ChatPageWithRoom>
     _burstGoalXp(goals);
 
     final completer = Completer();
+    final waitStarted = DateTime.now();
     GoalStarAnimation.show(
       context,
       overlayKey: "goal-completion-star-${widget.room.id}",
@@ -966,11 +968,16 @@ class ChatController extends State<ChatPageWithRoom>
     );
 
     await completer.future.timeout(
-      Duration(seconds: 15),
+      GoalStarAnimation.closeTimeout,
       onTimeout: () {
         // silent-ok: with frames off (a hidden tab or a backgrounded app) the
         // star can't fly until the learner comes back, so the wait is expected.
         if (!WidgetsBinding.instance.framesEnabled) return;
+        // silent-ok: the timer fired late, on wake, after the device slept
+        // with the star waiting; frames are back on by then.
+        if (GoalStarAnimation.timedOutLate(waitStarted, DateTime.now())) {
+          return;
+        }
         ErrorHandler.logError(
           e: "Goal completion star animation timeout",
           data: {},
@@ -1809,7 +1816,7 @@ class ChatController extends State<ChatPageWithRoom>
             ErrorHandler.logError(
               e: Exception('msgEventId is null'),
               s: StackTrace.current,
-              data: sendFailureData,
+              data: {...sendFailureData, ...room.sendFailureData(tempEventId)},
             );
             return;
           }
