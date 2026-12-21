@@ -344,6 +344,8 @@ class ChatView extends StatelessWidget {
                                   .goalTextExpanded,
                               callSaving: callSaving,
                               height: goalBandHeight,
+                              sessionXpBoard:
+                                  controller.activityController.sessionXpBoard,
                             ),
                           if (!showGoalBand) ...barRows,
                         ],

@@ -2687,5 +2687,9 @@
     "deviceStorageFailedBody": "Eppes op dësem Apparat huet verhënnert datt Pangea Chat d'Donnéeën opmaache konnt, déi gespäichert goufen. Tippt op {button}. Wann dat net funktionéiert, start Ären Apparat nei an maacht Pangea Chat nach eng Kéier op.",
     "owner": "Besëtzer",
     "makeOwnerDescription": "Soubal Dir dëse Benotzer zum Besëtzer maacht, kann hien Administrateuren ewechhuelen an aner Besëtzer ernennen, an Dir kënnt dëst eventuell net méi réckgängeg maachen.",
-    "removeOwnerDescription": "Wann Dir d'Permissiounsniveau vun dësem Benotzer erofsetzt, ginn d'Besëtzerprivileegien ewechgeholl, sou datt hien keng Administrateure méi ewechhuele kann oder aner Besëtzer maachen."
+    "removeOwnerDescription": "Wann Dir d'Permissiounsniveau vun dësem Benotzer erofsetzt, ginn d'Besëtzerprivileegien ewechgeholl, sou datt hien keng Administrateure méi ewechhuele kann oder aner Besëtzer maachen.",
+    "sessionXpBoardOpen": "Jiddereen säin XP an dëser Sëtzung",
+    "sessionXpBoardTitle": "XP an dëser Sëtzung",
+    "sessionXpNotShown": "Keng XP ugewisen",
+    "sessionXpBoardLoadFailed": "Konnt net jiddereen säin XP lueden. All Léierer säin erschéngt soubal se méi verdéngen."
 }

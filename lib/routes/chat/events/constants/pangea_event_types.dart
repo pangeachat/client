@@ -34,6 +34,15 @@ class PangeaEventTypes {
   static const activityRole = "pangea.activity_roles";
   static const activitySummary = "pangea.activity_summary";
 
+  /// One player's XP in an activity session so far (#9930): the number their
+  /// goal header shows, sent by their app as it changes, so the other
+  /// players' session board can show it. A timeline event, not a slot of
+  /// [activitySummary]: any learner may send one in a roleplay or a
+  /// discussion, while apps that predate the board read every summary write
+  /// as a card landing (confetti) and as the chat list's newest line. Those
+  /// apps hide this type and ignore it.
+  static const sessionXp = "pangea.session_xp";
+
   /// Timeline event a client sends into a course space when its seat claim (or
   /// the bot's, on its behalf) fills the last open role of a session listed
   /// there. Coursemates never sync the session room, so this is the sync tick

@@ -10541,5 +10541,9 @@
     "deviceStorageFailedBody": "Něco na tomto zařízení zabránilo Pangea Chatu v otevření uložených dat. Klepněte na {button}. Pokud to nepomůže, restartujte zařízení a znovu otevřete Pangea Chat.",
     "owner": "Vlastník",
     "makeOwnerDescription": "Jakmile z tohoto uživatele uděláte vlastníka, bude moci odebírat administrátory a jmenovat další vlastníky, a vy to možná nebudete moci vrátit zpět.",
-    "removeOwnerDescription": "Snížení úrovně oprávnění tohoto uživatele odebere oprávnění vlastníka, takže již nebude moci odebírat administrátory ani vytvářet jiné vlastníky."
+    "removeOwnerDescription": "Snížení úrovně oprávnění tohoto uživatele odebere oprávnění vlastníka, takže již nebude moci odebírat administrátory ani vytvářet jiné vlastníky.",
+    "sessionXpBoardOpen": "XP všech v této relaci",
+    "sessionXpBoardTitle": "XP v této relaci",
+    "sessionXpNotShown": "Žádné XP se nezobrazuje",
+    "sessionXpBoardLoadFailed": "Nepodařilo se načíst XP všech. XP každého studenta se zobrazí, jakmile získá další."
 }

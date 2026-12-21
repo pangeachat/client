@@ -27,6 +27,7 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/widgets/feedback_dialog.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_media_visibility.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/session_xp_board.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
@@ -66,6 +67,10 @@ class ActivityChatController {
   final ValueNotifier<bool> confettiNotifier = ValueNotifier(false);
   final ActivityMediaVisibility mediaVisibility = ActivityMediaVisibility();
 
+  /// Each learner's XP in this session, for the goal band; null outside an
+  /// activity session.
+  SessionXpBoard? sessionXpBoard;
+
   /// What the activity shows where its summary goes. Recomputed on every
   /// room-state change that feeds it, and when a loading state expires.
   final ValueNotifier<ActivitySummaryView> summaryView = ValueNotifier(
@@ -91,6 +96,9 @@ class ActivityChatController {
   late final StreamSubscription _summarySubscription;
 
   void init() {
+    if (room.showActivityChatUI) {
+      sessionXpBoard = SessionXpBoard(room)..start();
+    }
     _updateUsedVocab();
     _setRolesSubscription();
     _setSummarySubscription();
@@ -108,6 +116,7 @@ class ActivityChatController {
     goalTextExpanded.dispose();
     confettiNotifier.dispose();
     mediaVisibility.dispose();
+    sessionXpBoard?.dispose();
     _summaryLoadingTimer?.cancel();
     summaryView.dispose();
     _rolesSubscription.cancel();

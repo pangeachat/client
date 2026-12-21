@@ -2687,5 +2687,9 @@
     "deviceStorageFailedBody": "Ohun kan lórí ẹ̀rọ yìí dá Pangea Chat dúró láti ṣí àwọn ìdáàbòbò tí ó ti fi pamọ́. Tẹ {button}. Tí èyí kò bá ṣiṣẹ́, tún ẹ̀rọ rẹ bẹ̀rẹ̀ kí o sì tún Pangea Chat ṣí.",
     "owner": "Olùní",
     "makeOwnerDescription": "Ní kété tí o bá sọ olúgbàwọlé yìí di onílé, wọ́n lè yọ àwọn alábòójútó kúrò, kí wọ́n sì sọ àwọn mìíràn di onílé, o sì lè máà lè yí èyí padà.",
-    "removeOwnerDescription": "Dídín ipele ìyọ̀ǹda olùmúlò yìí yóò mú àwọn àǹfààní onílé kúrò, nítorí náà wọn kò lè yọ àwọn alámòójútó mọ́ tàbí ṣe àwọn onílé mìíràn."
+    "removeOwnerDescription": "Dídín ipele ìyọ̀ǹda olùmúlò yìí yóò mú àwọn àǹfààní onílé kúrò, nítorí náà wọn kò lè yọ àwọn alámòójútó mọ́ tàbí ṣe àwọn onílé mìíràn.",
+    "sessionXpBoardOpen": "Gbogbo XP eniyan ni igba yii",
+    "sessionXpBoardTitle": "XP ni igba yii",
+    "sessionXpNotShown": "Ko si XP ti o han",
+    "sessionXpBoardLoadFailed": "Ko le gbe XP gbogbo eniyan wọle. XP olukọọkan yoo han ni kete ti wọn ba ti jo're siwaju."
 }

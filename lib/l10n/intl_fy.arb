@@ -2687,5 +2687,9 @@
     "deviceStorageFailedBody": "Iets op dit apparaat hat Pangea Chat tsjinholden om de bewarre gegevens te iepenjen. Tik op {button}. As dat net wurket, start dyn apparaat dan opnij en iepenje Pangea Chat op 'e nij.",
     "owner": "Eigner",
     "makeOwnerDescription": "Sadree't jo dizze brûker in eigner meitsje, kinne se behearders fuortsmite en oare eigners meitsje, en jo kinne dit miskien net weromdraaie.",
-    "removeOwnerDescription": "It ferleegjen fan it tastimmingsnivo fan dizze brûker sil de eignerprivileges fuorthelje, sadat se gjin behearders mear fuorthelje kinne of oare eigners meitsje kinne."
+    "removeOwnerDescription": "It ferleegjen fan it tastimmingsnivo fan dizze brûker sil de eignerprivileges fuorthelje, sadat se gjin behearders mear fuorthelje kinne of oare eigners meitsje kinne.",
+    "sessionXpBoardOpen": "Elkenien syn XP dizze sesje",
+    "sessionXpBoardTitle": "XP dizze sesje",
+    "sessionXpNotShown": "Gjin XP werjûn",
+    "sessionXpBoardLoadFailed": "Koe de XP fan elkenien net lade. De XP fan elke learder ferskynt as se mear fertsjinje."
 }

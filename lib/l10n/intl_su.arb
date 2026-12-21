@@ -2687,5 +2687,9 @@
     "deviceStorageFailedBody": "Aya nu ngahalangan Pangea Chat muka data nu disimpen dina alat ieu. Ketok {button}. Upami teu tiasa, balikan deui alat anjeun teras buka deui Pangea Chat.",
     "owner": "Nu boga",
     "makeOwnerDescription": "Sakali anjeun ngajadikeun pangguna ieu salaku nu boga, maranéhna bisa ngahapus admin jeung ngajadikeun nu boga séjén, sarta anjeun moal bisa ngabatalkeun ieu.",
-    "removeOwnerDescription": "Nurunkeun tingkat idin pangguna ieu bakal ngaleungitkeun hak istimewa nu gaduh, janten aranjeunna moal tiasa ngahapus admin atanapi ngadamel nu gaduh sanés."
+    "removeOwnerDescription": "Nurunkeun tingkat idin pangguna ieu bakal ngaleungitkeun hak istimewa nu gaduh, janten aranjeunna moal tiasa ngahapus admin atanapi ngadamel nu gaduh sanés.",
+    "sessionXpBoardOpen": "XP sadayana sési ieu",
+    "sessionXpBoardTitle": "XP sési ieu",
+    "sessionXpNotShown": "Teu aya XP anu dipidangkeun",
+    "sessionXpBoardLoadFailed": "Teu tiasa ngamuat XP sadayana. XP unggal murid bakal muncul saatos aranjeunna nampi langkung seueur."
 }

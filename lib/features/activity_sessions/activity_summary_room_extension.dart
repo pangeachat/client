@@ -316,7 +316,7 @@ extension ActivitySummaryRoomExtension on Room {
       (_cardSlot(userId) ?? _roomWideSlot)?.model.summary?.userSummary(userId);
 
   /// The learners holding a role, in role order. The bot gets no card.
-  Iterable<ActivityRoleModel> get _learnerRoles =>
+  Iterable<ActivityRoleModel> get learnerRoles =>
       (assignedRoles?.values ?? const <ActivityRoleModel>[]).where(
         (role) => role.userId != BotName.byEnvironment,
       );
@@ -326,8 +326,8 @@ extension ActivitySummaryRoomExtension on Room {
   /// ([ActivityMode.sharesSummaryCards]).
   Iterable<ActivityRoleModel> get _cardRoles =>
       (activityMode?.sharesSummaryCards ?? true)
-      ? _learnerRoles
-      : _learnerRoles.where((role) => role.userId == client.userID);
+      ? learnerRoles
+      : learnerRoles.where((role) => role.userId == client.userID);
 
   /// The learners who have finished, whose cards are due to this viewer.
   Iterable<ActivityRoleModel> get finishedLearnerRoles =>
@@ -351,7 +351,7 @@ extension ActivitySummaryRoomExtension on Room {
   bool get hasGeneratedActivitySummary {
     if (!isActivityFinished) return false;
     final roomWide = _roomWideSlot;
-    return _learnerRoles.any(
+    return learnerRoles.any(
       (role) =>
           (_cardSlot(role.userId) ?? roomWide)?.model.summary?.userSummary(
             role.userId,

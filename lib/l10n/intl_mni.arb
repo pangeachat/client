@@ -2687,5 +2687,9 @@
     "deviceStorageFailedBody": "Pangea Chat-na save touba data sing hangdoknaba device asigi kharana Pangea Chat-pu khamle. {button} da tap tou. Aduga aduna thabak toukhidrabadi, nanggi device adu restart tou aduga Pangea Chat adu amuk hangdok u.",
     "owner": "মালিক",
     "makeOwnerDescription": "ꯑꯗꯣꯝꯅꯥ ꯃꯤꯁꯛ ꯑꯁꯤꯕꯨ ꯑꯣꯅꯔ ꯑꯣꯏꯍꯜꯂꯕꯗꯤ, ꯃꯈꯣꯌꯅꯥ ꯑꯦꯗꯃꯤꯟꯁꯤꯡꯕꯨ ꯂꯧꯊꯣꯛꯄꯥ ꯉꯃꯒꯅꯤ ꯑꯃꯁꯨꯡ ꯑꯇꯣꯞꯄꯥ ꯑꯣꯅꯔꯁꯤꯡ ꯁꯦꯝꯕꯥ ꯉꯃꯒꯅꯤ, ꯑꯃꯁꯨꯡ ꯑꯗꯣꯝꯅꯥ ꯑꯁꯤꯕꯨ ꯍꯟꯊꯣꯛꯍꯟꯕꯥ ꯉꯃꯗꯕꯥ ꯌꯥꯏ.",
-    "removeOwnerDescription": "ꯁꯤ ୟੂꯖꯔ ꯑꯁꯤꯒꯤ ꯄꯔꯃꯤꯁꯟ ꯂꯦꯚꯦꯜ ꯍꯟꯊꯍꯅꯕꯅꯥ ꯑꯣꯅꯔ ꯄ꯭ꯔꯤꯚꯤꯂꯦꯖꯁꯤꯡ ꯂꯧꯊꯣꯛꯂꯒꯅꯤ, ꯃꯗꯨꯅꯥ ꯃꯈꯣꯌꯅꯥ ꯑꯦꯗꯃꯤꯟꯁꯤꯡ ꯂꯧꯊꯣꯛꯄ ꯅꯠꯠꯔꯒꯥ ꯑꯇꯣꯞꯄ ꯑꯣꯅꯔꯁꯤꯡ ꯁꯦꯝꯕ ꯉꯃꯗ꯭ꯔꯦ."
+    "removeOwnerDescription": "ꯁꯤ ୟੂꯖꯔ ꯑꯁꯤꯒꯤ ꯄꯔꯃꯤꯁꯟ ꯂꯦꯚꯦꯜ ꯍꯟꯊꯍꯅꯕꯅꯥ ꯑꯣꯅꯔ ꯄ꯭ꯔꯤꯚꯤꯂꯦꯖꯁꯤꯡ ꯂꯧꯊꯣꯛꯂꯒꯅꯤ, ꯃꯗꯨꯅꯥ ꯃꯈꯣꯌꯅꯥ ꯑꯦꯗꯃꯤꯟꯁꯤꯡ ꯂꯧꯊꯣꯛꯄ ꯅꯠꯠꯔꯒꯥ ꯑꯇꯣꯞꯄ ꯑꯣꯅꯔꯁꯤꯡ ꯁꯦꯝꯕ ꯉꯃꯗ꯭ꯔꯦ.",
+    "sessionXpBoardOpen": "ꯃꯤꯑꯣꯏ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ XP ꯑꯁꯤꯒꯤ session ꯑꯁꯤꯗꯥ",
+    "sessionXpBoardTitle": "XP ꯑꯁꯤꯒꯤ session ꯑꯁꯤꯗꯥ",
+    "sessionXpNotShown": "XP ꯎꯠꯇꯦ",
+    "sessionXpBoardLoadFailed": "ꯃꯤꯑꯣꯏ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ XP load ꯇꯧꯕꯥ ꯉꯃꯈꯤꯗꯦ. ꯂꯥꯏꯔꯤꯛ ꯇꯝꯕꯥ ꯃꯤꯑꯣꯏ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ XP ꯑꯗꯨ ꯃꯈꯣꯌꯅꯥ ꯍꯦꯟꯅꯥ ꯐꯪꯂꯕꯥ ꯃꯇꯨꯡꯗꯥ ꯎꯠꯂꯒꯅꯤ."
 }

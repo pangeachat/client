@@ -10907,5 +10907,9 @@
     "deviceStorageFailedBody": "May pumigil sa Pangea Chat na buksan ang data na na-save nito. I-tap ang {button}. Kung hindi ito gumana, i-restart ang iyong device at buksan muli ang Pangea Chat.",
     "owner": "May-ari",
     "makeOwnerDescription": "Kapag ginawa mong may-ari ang user na ito, maaari nilang alisin ang mga admin at gumawa ng iba pang may-ari, at maaaring hindi mo na ito mabawi.",
-    "removeOwnerDescription": "Ang pagbaba ng antas ng pahintulot ng user na ito ay magtatanggal ng mga pribilehiyo ng may-ari, kaya hindi na nila maaaring tanggalin ang mga admin o gumawa ng iba pang may-ari."
+    "removeOwnerDescription": "Ang pagbaba ng antas ng pahintulot ng user na ito ay magtatanggal ng mga pribilehiyo ng may-ari, kaya hindi na nila maaaring tanggalin ang mga admin o gumawa ng iba pang may-ari.",
+    "sessionXpBoardOpen": "XP ng lahat sa session na ito",
+    "sessionXpBoardTitle": "XP sa session na ito",
+    "sessionXpNotShown": "Walang XP na ipinapakita",
+    "sessionXpBoardLoadFailed": "Hindi ma-load ang XP ng lahat. Lalabas ang sa bawat mag-aaral kapag kumita sila ng higit pa."
 }

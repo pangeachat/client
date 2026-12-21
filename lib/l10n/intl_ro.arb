@@ -10779,5 +10779,9 @@
     "deviceStorageFailedBody": "Ceva de pe acest dispozitiv a împiedicat Pangea Chat să deschidă datele salvate. Atinge {button}. Dacă nu funcționează, repornește dispozitivul și deschide Pangea Chat din nou.",
     "owner": "Proprietar",
     "makeOwnerDescription": "Odată ce faceți acest utilizator proprietar, acesta poate elimina administratori și poate numi alți proprietari, iar este posibil să nu puteți anula această acțiune.",
-    "removeOwnerDescription": "Scăderea nivelului de permisiune al acestui utilizator va elimina privilegiile de proprietar, astfel încât acesta nu va mai putea elimina administratori sau numi alți proprietari."
+    "removeOwnerDescription": "Scăderea nivelului de permisiune al acestui utilizator va elimina privilegiile de proprietar, astfel încât acesta nu va mai putea elimina administratori sau numi alți proprietari.",
+    "sessionXpBoardOpen": "XP-ul tuturor din această sesiune",
+    "sessionXpBoardTitle": "XP-ul din această sesiune",
+    "sessionXpNotShown": "Niciun XP afișat",
+    "sessionXpBoardLoadFailed": "Nu s-a putut încărca XP-ul tuturor. XP-ul fiecărui cursant apare odată ce câștigă mai mult."
 }

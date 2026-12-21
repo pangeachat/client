@@ -8326,5 +8326,9 @@
     "deviceStorageFailedBody": "Algo en este dispositivo impidió que Pangea Chat abriera los datos que guardó. Toca {button}. Si eso no funciona, reinicia tu dispositivo y abre Pangea Chat de nuevo.",
     "owner": "Propietario",
     "makeOwnerDescription": "Una vez que hagas a este usuario propietario, podrá eliminar administradores y nombrar a otros propietarios, y es posible que no puedas deshacer esto.",
-    "removeOwnerDescription": "Al bajar el nivel de permisos de este usuario, se eliminarán los privilegios de propietario, por lo que ya no podrá eliminar administradores ni nombrar a otros propietarios."
+    "removeOwnerDescription": "Al bajar el nivel de permisos de este usuario, se eliminarán los privilegios de propietario, por lo que ya no podrá eliminar administradores ni nombrar a otros propietarios.",
+    "sessionXpBoardOpen": "XP de todos en esta sesión",
+    "sessionXpBoardTitle": "XP de esta sesión",
+    "sessionXpNotShown": "No se muestra XP",
+    "sessionXpBoardLoadFailed": "No se pudo cargar el XP de todos. El de cada estudiante aparece una vez que gana más."
 }

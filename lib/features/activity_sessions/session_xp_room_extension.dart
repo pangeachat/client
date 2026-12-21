@@ -1,0 +1,114 @@
+import 'dart:convert';
+
+import 'package:async/async.dart' show Result;
+import 'package:matrix/matrix.dart' hide Result;
+
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+
+/// One player's session XP as their app last sent it
+/// ([PangeaEventTypes.sessionXp]).
+class SentSessionXp {
+  static const String xpKey = 'xp';
+
+  final int xp;
+  final DateTime sentAt;
+
+  const SentSessionXp({required this.xp, required this.sentAt});
+
+  /// [event]'s XP, or null when it is not a well-formed session XP event.
+  static SentSessionXp? fromEvent(MatrixEvent event) {
+    final xp = event.content[xpKey];
+    if (event.type != PangeaEventTypes.sessionXp || xp is! int || xp < 0) {
+      return null;
+    }
+    return SentSessionXp(xp: xp, sentAt: event.originServerTs);
+  }
+}
+
+/// Sends and reads the session XP events behind the session board (#9930).
+extension SessionXpRoomExtension on Room {
+  /// Events asked for per page when reading back, and the most pages read:
+  /// each player's newest is in the first page unless the others have sent
+  /// that many since. A player still unfound after that shows no figure
+  /// until their app sends again.
+  static const int _pageSize = 100;
+  static const int _maxPages = 5;
+
+  /// Sends the viewer's own session XP to this room.
+  Future<Result<void>> sendSessionXp(int xp) async {
+    try {
+      await client.sendMessage(
+        id,
+        PangeaEventTypes.sessionXp,
+        client.generateUniqueTransactionId(),
+        {SentSessionXp.xpKey: xp},
+      );
+      return Result.value(null);
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {'roomID': id, 'xp': xp});
+      return Result.error(e, s);
+    }
+  }
+
+  /// The newest session XP each of [players] sent to this room, read back
+  /// from the server, so it holds however long ago they sent it. A player
+  /// with none sent is left out.
+  Future<Result<Map<String, SentSessionXp>>> newestSessionXp(
+    Set<String> players,
+  ) async {
+    final found = <String, SentSessionXp>{};
+    if (players.isEmpty) return Result.value(found);
+    final filter = jsonEncode({
+      'types': [PangeaEventTypes.sessionXp],
+      'senders': players.toList(),
+    });
+    String? from;
+    try {
+      for (var page = 0; page < _maxPages; page++) {
+        final response = await client.getRoomEvents(
+          id,
+          Direction.b,
+          from: from,
+          limit: _pageSize,
+          filter: filter,
+        );
+        // Newest first, so a player's first well-formed event is their newest.
+        for (final event in response.chunk) {
+          final sender = event.senderId;
+          if (found.containsKey(sender) || !players.contains(sender)) continue;
+          final sent = SentSessionXp.fromEvent(event);
+          if (sent == null) {
+            reportMalformedSessionXp(event);
+            continue;
+          }
+          found[sender] = sent;
+        }
+        from = response.end;
+        if (from == null ||
+            response.chunk.isEmpty ||
+            found.length == players.length) {
+          break;
+        }
+      }
+      return Result.value(found);
+    } catch (e, s) {
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {'roomID': id, 'players': players.length},
+      );
+      return Result.error(e, s);
+    }
+  }
+
+  /// A session XP event no app writes: another app's bug, reported once per
+  /// room and left off the board.
+  void reportMalformedSessionXp(MatrixEvent event) {
+    ErrorHandler.logErrorOnce(
+      key: 'session_xp_malformed:$id',
+      e: 'Malformed session XP event',
+      data: {'roomID': id, 'eventID': event.eventId, 'content': event.content},
+    );
+  }
+}

@@ -11,7 +11,8 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_model.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/session_xp_board.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/session_xp_board_button.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/widgets/expandable_text.dart';
 
@@ -120,6 +121,9 @@ class ActivityGoalBand extends StatelessWidget {
   /// Whether a long goal's "Show more" has been tapped.
   final ValueNotifier<bool> expandedNotifier;
 
+  /// Each learner's XP in this session, opened from the band's XP.
+  final SessionXpBoard? sessionXpBoard;
+
   const ActivityGoalBand({
     super.key,
     required this.room,
@@ -129,6 +133,7 @@ class ActivityGoalBand extends StatelessWidget {
     required this.expandedNotifier,
     required this.callSaving,
     required this.height,
+    required this.sessionXpBoard,
   });
 
   @override
@@ -151,11 +156,12 @@ class ActivityGoalBand extends StatelessWidget {
       final language = model.sessionLanguage;
 
       final showList = open && goals.isNotEmpty;
+      final bandColor = GoalHeaderConstants.bandColor(
+        theme,
+        isComplete: model.allComplete,
+      );
       return Material(
-        color: GoalHeaderConstants.bandColor(
-          theme,
-          isComplete: model.allComplete,
-        ),
+        color: bandColor,
         child: FocusRingTapTarget(
           shape: const RoundedRectangleBorder(),
           label: _mode(room).goalsLabel(l10n),
@@ -247,15 +253,15 @@ class ActivityGoalBand extends StatelessWidget {
                   ),
                   SizedBox(
                     width: GoalHeaderConstants.xpSlot,
-                    child: Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: goals.isEmpty
-                          ? null
-                          : FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: GoalHeaderSessionXp(room: room),
-                            ),
-                    ),
+                    // Fills the slot itself, so the whole slot can open the
+                    // session board.
+                    child: goals.isEmpty
+                        ? null
+                        : SessionXpBoardButton(
+                            room: room,
+                            board: sessionXpBoard,
+                            ringColor: bandColor,
+                          ),
                   ),
                 ],
               ),

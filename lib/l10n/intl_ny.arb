@@ -2687,5 +2687,9 @@
     "deviceStorageFailedBody": "Chinachake pa chipangizochi chinalepheretsa Pangea Chat kutsegula deta yomwe idasunga. Dinani {button}. Ngati sizikugwira ntchito, yambitsaninso chipangizo chanu ndikutsegulanso Pangea Chat.",
     "owner": "Mwini",
     "makeOwnerDescription": "Mukangopanga wogwiritsa ntchitoyu kukhala mwini, akhoza kuchotsa oyang'anira ndikupanga eni ena, ndipo simungathe kubweza izi.",
-    "removeOwnerDescription": "Kutsitsa mulingo wa zilolezo za wogwiritsa ntchitoyu kuchotsa mwayi wa eni ake, kotero sangathe kuchotsa oyang'anira kapena kupanga eni ena."
+    "removeOwnerDescription": "Kutsitsa mulingo wa zilolezo za wogwiritsa ntchitoyu kuchotsa mwayi wa eni ake, kotero sangathe kuchotsa oyang'anira kapena kupanga eni ena.",
+    "sessionXpBoardOpen": "XP ya aliyense pa gawo ili",
+    "sessionXpBoardTitle": "XP pa gawo ili",
+    "sessionXpNotShown": "Palibe XP yowonetsedwa",
+    "sessionXpBoardLoadFailed": "Sitheka kutsegula XP ya aliyense. XP ya wophunzira aliyense imawonekera akangopeza zambiri."
 }

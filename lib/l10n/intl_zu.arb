@@ -2687,5 +2687,9 @@
     "deviceStorageFailedBody": "Okuthile kule divayisi kuvimbele i-Pangea Chat ukuthi ingavuli idatha eyigcinile. Thepha u-{button}. Uma lokho kungasebenzi, qala kabusha idivayisi yakho bese uvula i-Pangea Chat futhi.",
     "owner": "Umnikazi",
     "makeOwnerDescription": "Uma usumenzile lo msebenzisi umnikazi, angasusa abaphathi futhi enze abanye abanikazi, futhi ungase ungakwazi ukukuhlehlisa lokhu.",
-    "removeOwnerDescription": "Ukwehlisa izinga lemvume lalo msebenzisi kuzosusa amalungelo omnikazi, ngakho ngeke esakwazi ukususa abaphathi noma enze abanye abanikazi."
+    "removeOwnerDescription": "Ukwehlisa izinga lemvume lalo msebenzisi kuzosusa amalungelo omnikazi, ngakho ngeke esakwazi ukususa abaphathi noma enze abanye abanikazi.",
+    "sessionXpBoardOpen": "I-XP yawo wonke umuntu kulesi sigaba",
+    "sessionXpBoardTitle": "I-XP yalesi sigaba",
+    "sessionXpNotShown": "Ayikho i-XP ekhonjisiwe",
+    "sessionXpBoardLoadFailed": "Ayikwazanga ukulayisha i-XP yawo wonke umuntu. I-XP yomfundi ngamunye iyavela uma eseyitholile."
 }

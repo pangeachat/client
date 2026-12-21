@@ -1,0 +1,423 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:http/http.dart' as http;
+import 'package:matrix/matrix.dart';
+
+import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
+import 'package:fluffychat/features/languages/language_model.dart';
+import 'package:fluffychat/features/quests/mission_xp_cache.dart';
+import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/coursemate_avatar_stack_widget.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/session_xp_board.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/session_xp_board_button.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/session_xp_entry.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/widgets/matrix.dart';
+import 'activity_session_fixtures.dart';
+import 'fake_pangea_controller.dart';
+import 'get_test_client.dart';
+
+const _me = testSessionUserId;
+const _alice = '@alice:fakeServer.notExisting';
+const _bob = '@bob:fakeServer.notExisting';
+const _bot = '@bot:fakeServer.notExisting';
+
+/// Short enough to wait out on the real clock: a widget test's fake clock
+/// never finishes the board's reads and sends.
+const _sendDelay = Duration(milliseconds: 300);
+
+/// The goal band's XP slot at its shortest, one line of goal text.
+const _slotHeight = 32.0;
+
+/// The homeserver a session board talks to: it answers the read-back of
+/// session XP events with [sent] (newest first), or with [readStatus] when
+/// that is not 200, records each session XP the app sends (refusing it while
+/// [sendStatus] is not 200), and passes every other request to
+/// [FakeMatrixApi].
+class _SessionHomeserver extends http.BaseClient {
+  final http.Client _matrix = FakeMatrixApi();
+  List<Map<String, Object?>> sent = [];
+  int readStatus = 200;
+  int sendStatus = 200;
+  final List<Map<String, dynamic>> readFilters = [];
+
+  /// Each session XP the app tried to send, in order.
+  final List<int> xpSent = [];
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    final segments = request.url.pathSegments;
+    if (request.method == 'GET' &&
+        segments.contains(testSessionRoomId) &&
+        segments.last == 'messages') {
+      readFilters.add(
+        jsonDecode(request.url.queryParameters['filter']!)
+            as Map<String, dynamic>,
+      );
+      if (readStatus != 200) {
+        return _answer(readStatus, {'errcode': 'M_UNKNOWN', 'error': 'down'});
+      }
+      return _answer(200, {'chunk': sent, 'start': 't0'});
+    }
+    if (request.method == 'PUT' &&
+        segments.contains(PangeaEventTypes.sessionXp)) {
+      final body = jsonDecode((request as http.Request).body) as Map;
+      xpSent.add(body['xp'] as int);
+      if (sendStatus != 200) {
+        return _answer(sendStatus, {'errcode': 'M_UNKNOWN', 'error': 'down'});
+      }
+      return _answer(200, {'event_id': '\$sent${xpSent.length}'});
+    }
+    return _matrix.send(request);
+  }
+
+  http.StreamedResponse _answer(int status, Map<String, Object?> body) =>
+      http.StreamedResponse(
+        Stream.value(utf8.encode(jsonEncode(body))),
+        status,
+        headers: {'content-type': 'application/json'},
+      );
+}
+
+Map<String, Object?> _xpEvent(String sender, Object xp, {int at = 1000}) => {
+  'type': PangeaEventTypes.sessionXp,
+  'content': {'xp': xp},
+  'sender': sender,
+  'event_id': '\$xp_${sender}_$at',
+  'origin_server_ts': at,
+  'room_id': testSessionRoomId,
+};
+
+/// #9930: the session board lists each learner's XP in this session, highest
+/// first, from what each learner's app sends, and sends the viewer's own.
+void main() {
+  late Client client;
+  late _SessionHomeserver homeserver;
+  late L10n l10n;
+  SessionXpBoard? board;
+
+  void learn(String langCode) =>
+      MatrixState.pangeaController = FakePangeaController(
+        userL2: LanguageModel(langCode: langCode, displayName: langCode),
+      );
+
+  setUpAll(() async {
+    // The faces read BotName.byEnvironment, which needs GetStorage
+    // (path_provider-backed) and dotenv.
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final tempDir = await Directory.systemTemp.createTemp('session_xp_board');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (methodCall) async => tempDir.path,
+        );
+    await GetStorage.init('env_override');
+    dotenv.testLoad(mergeWith: {'BOT_NAME': _bot});
+    l10n = await lookupL10n(const Locale('en'));
+  });
+
+  setUp(() async {
+    // The fixture's activity is in Spanish.
+    learn('es');
+    homeserver = _SessionHomeserver();
+    client = await getTestClient(httpClient: homeserver);
+    MissionXpCache.instance.seed(xpByRoom: {testSessionRoomId: 30});
+  });
+
+  tearDown(() async {
+    board?.dispose();
+    board = null;
+    MissionXpCache.instance.seed();
+    await client.dispose();
+  });
+
+  /// The viewer plays the Fan with one goal earned (30 credited + 50), Alice
+  /// and Bob the other seats unless [othersPlay] is false; the bot holds a
+  /// seat too. Each is a member, so names need no request to the server.
+  Room session({bool othersPlay = true}) {
+    final names = {
+      _me: 'Me',
+      if (othersPlay) _alice: 'Alice',
+      if (othersPlay) _bob: 'Bob',
+      _bot: 'Pangea Bot',
+    };
+    final room = activitySessionRoom(
+      client,
+      roles: {
+        'r1': ActivityRoleModel(id: 'r1', userId: _me, role: 'Fan'),
+        if (othersPlay)
+          'r2': ActivityRoleModel(id: 'r2', userId: _alice, role: 'Visitor'),
+        if (othersPlay)
+          'r3': ActivityRoleModel(id: 'r3', userId: _bob, role: 'Visitor'),
+        'r4': ActivityRoleModel(id: 'r4', userId: _bot, role: 'Visitor'),
+      },
+      awarded: {
+        'r1': ['g1'],
+      },
+    );
+    for (final MapEntry(key: userId, value: name) in names.entries) {
+      room.setState(
+        activitySessionStateEvent(
+          room,
+          type: EventTypes.RoomMember,
+          stateKey: userId,
+          senderId: userId,
+          content: {'membership': 'join', 'displayname': name},
+        ),
+      );
+    }
+    client.rooms.add(room);
+    return room;
+  }
+
+  void syncXp(Room room, String sender, Object xp, {required int at}) => client
+      .onTimelineEvent
+      .add(Event.fromJson(_xpEvent(sender, xp, at: at), room));
+
+  group('the board', () {
+    Future<SessionXpBoard> startBoard(Room room) async {
+      final started = SessionXpBoard(room, sendDelay: _sendDelay);
+      board = started;
+      await started.start();
+      return started;
+    }
+
+    /// Lets sync deliver, and, given a [wait], the board's send go out.
+    Future<void> settle([Duration wait = Duration.zero]) =>
+        Future<void>.delayed(wait);
+
+    test('lists each learner highest first, the bot never, and a learner '
+        'whose app sends nothing last with no figure', () async {
+      homeserver.sent = [_xpEvent(_alice, 120), _xpEvent(_bot, 999)];
+      final board = await startBoard(session());
+
+      expect(board.entries, const [
+        SessionXpEntry(userId: _alice, xp: 120),
+        SessionXpEntry(userId: _me, xp: 80),
+        SessionXpEntry(userId: _bob, xp: null),
+      ]);
+      expect(board.loadFailed, isFalse);
+    });
+
+    test(
+      'reads back only session XP events, and only the learners\'',
+      () async {
+        await startBoard(session());
+
+        final filter = homeserver.readFilters.single;
+        expect(filter['types'], [PangeaEventTypes.sessionXp]);
+        expect((filter['senders'] as List).toSet(), {
+          _me,
+          _alice,
+          _bob,
+        }, reason: 'the bot is no learner');
+      },
+    );
+
+    test('a newer figure from sync replaces what was read back; an older or '
+        'malformed one does not', () async {
+      homeserver.sent = [_xpEvent(_alice, 120, at: 2000)];
+      final room = session();
+      final board = await startBoard(room);
+
+      syncXp(room, _alice, 60, at: 1500);
+      syncXp(room, _bob, 'lots', at: 2500);
+      await settle();
+      expect(
+        board.entries.first,
+        const SessionXpEntry(userId: _alice, xp: 120),
+      );
+      expect(board.entries.last, const SessionXpEntry(userId: _bob, xp: null));
+
+      syncXp(room, _bob, 200, at: 3000);
+      await settle();
+      expect(board.entries.first, const SessionXpEntry(userId: _bob, xp: 200));
+    });
+
+    test('sends the viewer\'s XP once it holds still, a burst as one, and '
+        'never the same figure twice', () async {
+      await startBoard(session());
+
+      // Nothing was on the server for the viewer, so their 80 goes out.
+      expect(homeserver.xpSent, isEmpty);
+      await settle(_sendDelay * 3);
+      expect(homeserver.xpSent, [80]);
+
+      MissionXpCache.instance.seed(xpByRoom: {testSessionRoomId: 40});
+      MissionXpCache.instance.seed(xpByRoom: {testSessionRoomId: 45});
+      await settle(_sendDelay * 3);
+      expect(homeserver.xpSent, [80, 95]);
+
+      MissionXpCache.instance.seed(xpByRoom: {testSessionRoomId: 45});
+      await settle(_sendDelay * 3);
+      expect(homeserver.xpSent, [80, 95]);
+    });
+
+    test('a refused send goes again with the next change', () async {
+      homeserver.sendStatus = 500;
+      await startBoard(session());
+      await settle(_sendDelay * 3);
+      expect(homeserver.xpSent, [80]);
+
+      homeserver.sendStatus = 200;
+      MissionXpCache.instance.seed(xpByRoom: {testSessionRoomId: 45});
+      await settle(_sendDelay * 3);
+      expect(homeserver.xpSent, [80, 95]);
+    });
+
+    test('sends nothing when the server already holds the viewer\'s '
+        'figure', () async {
+      homeserver.sent = [_xpEvent(_me, 80)];
+      await startBoard(session());
+
+      await settle(_sendDelay * 3);
+      expect(homeserver.xpSent, isEmpty);
+    });
+
+    test('a session outside the language the viewer is learning shows and '
+        'sends no figure of theirs', () async {
+      learn('fr');
+      final board = await startBoard(session());
+
+      await settle(_sendDelay * 3);
+      expect(homeserver.xpSent, isEmpty);
+      expect(
+        board.entries.firstWhere((entry) => entry.userId == _me).xp,
+        isNull,
+      );
+    });
+
+    test('a failed read-back is reported on the board, and figures sent '
+        'after it still arrive', () async {
+      homeserver.readStatus = 500;
+      final room = session();
+      final board = await startBoard(room);
+
+      expect(board.loadFailed, isTrue);
+      syncXp(room, _alice, 70, at: 5000);
+      await settle();
+      expect(board.entries.first, const SessionXpEntry(userId: _me, xp: 80));
+      expect(board.entries[1], const SessionXpEntry(userId: _alice, xp: 70));
+    });
+  });
+
+  group('on the goal band', () {
+    /// The band's XP slot with a started [room] board. The board reads on the
+    /// real clock, and sends nothing while the test runs.
+    Future<void> pumpBand(WidgetTester tester, Room room) async {
+      final started = SessionXpBoard(room, sendDelay: const Duration(hours: 1));
+      board = started;
+      await tester.runAsync(started.start);
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: Center(
+              child: SizedBox(
+                width: GoalHeaderConstants.xpSlot,
+                height: _slotHeight,
+                child: SessionXpBoardButton(
+                  room: room,
+                  board: started,
+                  ringColor: Colors.purple,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      // The strings load a frame later.
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> openBoard(WidgetTester tester) async {
+      await tester.tap(find.byType(FocusRingTapTarget));
+      await tester.pumpAndSettle();
+    }
+
+    double top(WidgetTester tester, String text) =>
+        tester.getTopLeft(find.text(text)).dy;
+
+    testWidgets('with no other learner, the total shows alone and opens '
+        'nothing', (tester) async {
+      await pumpBand(tester, session(othersPlay: false));
+
+      expect(find.text(l10n.xpAmount(80)), findsOneWidget);
+      expect(find.byType(CoursemateAvatarStack), findsNothing);
+      expect(find.byType(FocusRingTapTarget), findsNothing);
+    });
+
+    testWidgets('the other learners\' faces open everyone\'s XP, highest '
+        'first, kept current while open', (tester) async {
+      homeserver.sent = [_xpEvent(_alice, 120)];
+      final room = session();
+      await pumpBand(tester, room);
+
+      final faces = tester.widget<CoursemateAvatarStack>(
+        find.byType(CoursemateAvatarStack),
+      );
+      expect(faces.coursemates.map((user) => user.id), [_alice, _bob]);
+      // A screen reader names the button, then reads the total inside it.
+      final button = tester.getSemantics(find.byType(FocusRingTapTarget));
+      expect(button.label, startsWith(l10n.sessionXpBoardOpen));
+      expect(button.label, contains(l10n.xpAmount(80)));
+
+      await openBoard(tester);
+      // The dash is read with its row: the learner's name, then this.
+      final notShown = RegExp(RegExp.escape(l10n.sessionXpNotShown));
+      expect(find.text(l10n.sessionXpBoardTitle), findsOneWidget);
+      expect(top(tester, 'Alice'), lessThan(top(tester, l10n.you)));
+      expect(top(tester, l10n.you), lessThan(top(tester, 'Bob')));
+      expect(find.text(l10n.xpAmount(120)), findsOneWidget);
+      expect(find.bySemanticsLabel(notShown), findsOneWidget);
+      expect(find.text('Pangea Bot'), findsNothing);
+      expect(find.text(l10n.sessionXpBoardLoadFailed), findsNothing);
+
+      await tester.runAsync(() async {
+        syncXp(room, _bob, 200, at: 3000);
+        await Future<void>.delayed(Duration.zero);
+      });
+      await tester.pump();
+      expect(top(tester, 'Bob'), lessThan(top(tester, 'Alice')));
+      expect(find.text(l10n.xpAmount(200)), findsOneWidget);
+      expect(find.bySemanticsLabel(notShown), findsNothing);
+    });
+
+    testWidgets('a tap anywhere in the slot opens the board, not only one on '
+        'the faces and total', (tester) async {
+      await pumpBand(tester, session());
+
+      final slot = tester.getRect(find.byType(FocusRingTapTarget));
+      expect(slot.size, const Size(GoalHeaderConstants.xpSlot, _slotHeight));
+      // Just above the faces, where a thumb aiming at them can land.
+      final faces = tester.getRect(find.byType(CoursemateAvatarStack));
+      final aboveFaces = Offset(faces.center.dx, slot.top + 2);
+      expect(faces.contains(aboveFaces), isFalse);
+
+      await tester.tapAt(aboveFaces);
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.sessionXpBoardTitle), findsOneWidget);
+    });
+
+    testWidgets('a board that could not read everyone back says so', (
+      tester,
+    ) async {
+      homeserver.readStatus = 500;
+      await pumpBand(tester, session());
+
+      await openBoard(tester);
+      expect(find.text(l10n.sessionXpBoardLoadFailed), findsOneWidget);
+    });
+  });
+}
