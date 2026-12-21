@@ -1902,7 +1902,6 @@
     "welcome": "Добре дошли",
     "courseRequest": "Заявка за курс",
     "onboarding": "Въвеждане",
-    "selectImageFromDevice": "Изберете изображение от устройството",
     "dinoAvatarLabel": "Динозавър със слънчеви очила",
     "bearAvatarLabel": "Приятелска мечка",
     "squidAvatarLabel": "Калмар със слушалки",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Гласове на Pangea",
     "voiceSample": "Здравейте! Ето как звучи гласът ми.",
     "playVoiceSample": "Пусни запис",
-    "noDeviceVoices": "Това устройство няма гласове на {language}."
+    "noDeviceVoices": "Това устройство няма гласове на {language}.",
+    "addYourPhoto": "Добавете своя снимка",
+    "safeProfilePhotoTip": "Изберете снимка, която бихте искали съучениците ви да видят. Не е задължително да е вашето лице.",
+    "aboutMeSuggestion": "За какво обичате да говорите? Хобита, храна, музика, планове за пътуване…",
+    "completeProfileNudge": "Добавете снимка и биография, за да могат партньорите да ви опознаят.",
+    "orPickAnAvatar": "или изберете аватар"
 }

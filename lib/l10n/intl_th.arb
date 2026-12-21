@@ -9818,7 +9818,6 @@
     "welcome": "ยินดีต้อนรับ",
     "courseRequest": "คำขอหลักสูตร",
     "onboarding": "การเริ่มต้นใช้งาน",
-    "selectImageFromDevice": "เลือกภาพจากอุปกรณ์",
     "dinoAvatarLabel": "ไดโนเสาร์ที่ใส่แว่นกันแดด",
     "bearAvatarLabel": "หมีที่เป็นมิตร",
     "squidAvatarLabel": "ปลาหมึกที่สวมหูฟัง",
@@ -9853,10 +9852,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10672,5 +10667,10 @@
     "serverVoicesHeader": "เสียงของ Pangea",
     "voiceSample": "สวัสดี! นี่คือเสียงของฉัน",
     "playVoiceSample": "เล่นตัวอย่างเสียง",
-    "noDeviceVoices": "อุปกรณ์นี้ไม่มีเสียงภาษา{language}"
+    "noDeviceVoices": "อุปกรณ์นี้ไม่มีเสียงภาษา{language}",
+    "addYourPhoto": "เพิ่มรูปภาพของคุณ",
+    "safeProfilePhotoTip": "เลือกรุปภาพที่คุณยินดีให้เพื่อนร่วมชั้นเรียนเห็น ไม่จำเป็นต้องเป็นรูปหน้าของคุณ",
+    "aboutMeSuggestion": "คุณชอบคุยเรื่องอะไร? งานอดิเรก, อาหาร, ดนตรี, แผนการเดินทาง...",
+    "completeProfileNudge": "เพิ่มรูปภาพและประวัติส่วนตัวเพื่อให้คู่ของคุณได้รู้จักคุณ",
+    "orPickAnAvatar": "หรือเลือกอวาตาร์"
 }

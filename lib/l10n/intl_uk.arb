@@ -9192,7 +9192,6 @@
     "welcome": "Ласкаво просимо",
     "courseRequest": "Запит на курс",
     "onboarding": "Ознайомлення",
-    "selectImageFromDevice": "Вибрати зображення з пристрою",
     "dinoAvatarLabel": "Динозавр у сонцезахисних окулярах",
     "bearAvatarLabel": "Дружній ведмідь",
     "squidAvatarLabel": "Кальмар у навушниках",
@@ -9227,10 +9226,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10046,5 +10041,10 @@
     "serverVoicesHeader": "Голоси Pangea",
     "voiceSample": "Привіт! Ось як я звучу.",
     "playVoiceSample": "Відтворити зразок",
-    "noDeviceVoices": "Цей пристрій не має голосів {language}."
+    "noDeviceVoices": "Цей пристрій не має голосів {language}.",
+    "addYourPhoto": "Додайте своє фото",
+    "safeProfilePhotoTip": "Оберіть фото, яке ви не проти показати однокласникам. Це не обов'язково має бути ваше обличчя.",
+    "aboutMeSuggestion": "Про що ви любите говорити? Хобі, їжа, музика, плани подорожей…",
+    "completeProfileNudge": "Додайте фото та біографію, щоб партнери могли вас краще пізнати.",
+    "orPickAnAvatar": "або оберіть аватар"
 }

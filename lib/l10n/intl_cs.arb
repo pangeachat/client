@@ -9680,7 +9680,6 @@
     "welcome": "Vítejte",
     "courseRequest": "Žádost o kurz",
     "onboarding": "Úvodní školení",
-    "selectImageFromDevice": "Vybrat obrázek z zařízení",
     "dinoAvatarLabel": "Dinosaur s brýlemi",
     "bearAvatarLabel": "Přátelský medvěd",
     "squidAvatarLabel": "Chobotnice s sluchátky",
@@ -9715,10 +9714,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10534,5 +10529,10 @@
     "serverVoicesHeader": "Hlasy Pangea",
     "voiceSample": "Ahoj! Takhle zním.",
     "playVoiceSample": "Přehrát ukázku",
-    "noDeviceVoices": "Toto zařízení nemá žádné hlasy {language}."
+    "noDeviceVoices": "Toto zařízení nemá žádné hlasy {language}.",
+    "addYourPhoto": "Přidejte svou fotku",
+    "safeProfilePhotoTip": "Vyberte si fotku, kterou rádi ukážete spolužákům. Nemusí to být váš obličej.",
+    "aboutMeSuggestion": "O čem rádi mluvíte? Koníčky, jídlo, hudba, cestovní plány…",
+    "completeProfileNudge": "Přidejte fotku a životopis, aby vás partneři mohli poznat.",
+    "orPickAnAvatar": "nebo si vyberte avatara"
 }

@@ -5,6 +5,7 @@ class UserConstants {
   static const String userDateOfBirth = 'date_of_birth';
   static const String userCountry = 'country';
   static const String userAbout = 'about';
+  static const int aboutMaxLength = 100;
   static const String publicProfile = 'public_profile';
   static const String toolSettings = 'tool_settings';
   static const String userSettings = 'user_settings';

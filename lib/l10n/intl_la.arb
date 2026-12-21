@@ -1902,7 +1902,6 @@
     "welcome": "Gratus",
     "courseRequest": "Petitio cursus",
     "onboarding": "Introductio",
-    "selectImageFromDevice": "Elige imaginem ex instrumento",
     "dinoAvatarLabel": "Dinosaurus cum perspicillis solaribus",
     "bearAvatarLabel": "Ursus amicus",
     "squidAvatarLabel": "Lolligo cum auscultatoribus",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Voces Pangeae",
     "voiceSample": "Salve! Sic sono.",
     "playVoiceSample": "Audi exemplum",
-    "noDeviceVoices": "Hoc artificium nullas voces {language} habet."
+    "noDeviceVoices": "Hoc artificium nullas voces {language} habet.",
+    "addYourPhoto": "Adde imaginem tuam",
+    "safeProfilePhotoTip": "Elige imaginem quam libenter condiscipulis ostendas. Non necesse est faciem tuam esse.",
+    "aboutMeSuggestion": "De quibus rebus libet tibi loqui? Oblectamenta, cibus, musica, itinera…",
+    "completeProfileNudge": "Adde imaginem et biographiam ut socii te cognoscere possint.",
+    "orPickAnAvatar": "aut elige imaginem"
 }

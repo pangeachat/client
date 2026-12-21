@@ -8801,7 +8801,6 @@
     "welcome": "Dobrodošli",
     "courseRequest": "Zahtev za kurs",
     "onboarding": "Uvod",
-    "selectImageFromDevice": "Izaberi sliku sa uređaja",
     "dinoAvatarLabel": "Dinosaur sa naočarima za sunce",
     "bearAvatarLabel": "Prijateljski medved",
     "squidAvatarLabel": "A squid wearing headphones",
@@ -8836,10 +8835,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9655,5 +9650,10 @@
     "serverVoicesHeader": "པན་གྷི་ཡའི་སྐད་གདངས།",
     "voiceSample": "བཀྲ་ཤིས་བདེ་ལེགས། འདི་ནི་ངའི་སྐད་གདངས་ཡིན།",
     "playVoiceSample": "དཔེ་མཚོན་ཞིག་གཏོང་བ།",
-    "noDeviceVoices": "སྒྲིག་ཆས་འདིར་{language}སྐད་གདངས་མེད།"
+    "noDeviceVoices": "སྒྲིག་ཆས་འདིར་{language}སྐད་གདངས་མེད།",
+    "addYourPhoto": "ཁྱེད་ཀྱི་པར་འཇུག",
+    "safeProfilePhotoTip": "སློབ་གྲོགས་ཚོས་མཐོང་ན་དགའ་བའི་པར་ཞིག་འདེམས་རོགས། ངོ་གདོང་གི་པར་ཡིན་མི་དགོས།",
+    "aboutMeSuggestion": "ཁྱེད་རང་གང་གི་སྐོར་ལ་གླེང་མོལ་བྱེད་ན་དགའ་པོ་ཡོད། དཔེར་ན། ལས་འཕྲོ། ཟ་ཆས། རོལ་མོ། འགྲུལ་བཞུད་ཀྱི་འཆར་གཞི་སོགས།",
+    "completeProfileNudge": "མཉམ་སྦྲེལ་བ་ཚོས་ཁྱེད་རང་ཤེས་རྟོགས་ཐུབ་ཆེད་པར་དང་ངོ་སྤྲོད་འགོད་རོགས།",
+    "orPickAnAvatar": "ཡང་ན་མིང་རྟགས་འདེམས་པ།"
 }

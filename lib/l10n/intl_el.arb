@@ -10061,7 +10061,6 @@
     "welcome": "Καλώς ήρθατε",
     "courseRequest": "Αίτημα μαθήματος",
     "onboarding": "Εκπαίδευση",
-    "selectImageFromDevice": "Επιλέξτε εικόνα από τη συσκευή",
     "dinoAvatarLabel": "Ένας δεινόσαυρος με γυαλιά ηλίου",
     "bearAvatarLabel": "Ένας φιλικός αρκούδος",
     "squidAvatarLabel": "Ένα καλαμάρι με ακουστικά",
@@ -10096,10 +10095,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10915,5 +10910,10 @@
     "serverVoicesHeader": "Φωνές Pangea",
     "voiceSample": "Γεια σας! Έτσι ακούγομαι.",
     "playVoiceSample": "Αναπαραγωγή δείγματος",
-    "noDeviceVoices": "Αυτή η συσκευή δεν έχει φωνές {language}."
+    "noDeviceVoices": "Αυτή η συσκευή δεν έχει φωνές {language}.",
+    "addYourPhoto": "Πρόσθεσε τη φωτογραφία σου",
+    "safeProfilePhotoTip": "Διάλεξε μια φωτογραφία που θα ήθελες να βλέπουν οι συμμαθητές σου. Δεν χρειάζεται να είναι το πρόσωπό σου.",
+    "aboutMeSuggestion": "Για ποια θέματα σού αρέσει να μιλάς; Χόμπι, φαγητό, μουσική, ταξιδιωτικά σχέδια…",
+    "completeProfileNudge": "Πρόσθεσε μια φωτογραφία και ένα βιογραφικό για να σε γνωρίσουν οι συνεργάτες.",
+    "orPickAnAvatar": "ή διάλεξε ένα avatar"
 }

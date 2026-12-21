@@ -1902,7 +1902,6 @@
     "welcome": "Siyakwamukela",
     "courseRequest": "Isicelo sesifundo",
     "onboarding": "Ukuqala",
-    "selectImageFromDevice": "Khetha isithombe kusuka kudivayisi",
     "dinoAvatarLabel": "Idinosaur enezibuko zelanga",
     "bearAvatarLabel": "Ibhere elinobungane",
     "squidAvatarLabel": "I-squid egqoke ama-headphones",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Amazwi e-Pangea",
     "voiceSample": "Sawubona! Nansi indlela engizwakala ngayo.",
     "playVoiceSample": "Dlala isampula",
-    "noDeviceVoices": "Le divayisi ayinawo amazwi esi-{language}."
+    "noDeviceVoices": "Le divayisi ayinawo amazwi esi-{language}.",
+    "addYourPhoto": "Faka isithombe sakho",
+    "safeProfilePhotoTip": "Khetha isithombe ozizwa ukhululekile ukuthi sibonwe ofunda nabo. Akudingekile ukuthi kube ubuso bakho.",
+    "aboutMeSuggestion": "Yini othanda ukukhuluma ngayo? Izinto zokuzilibazisa, ukudla, umculo, izinhlelo zokuhamba…",
+    "completeProfileNudge": "Faka isithombe kanye ne-bio ukuze ozakwethu bakwazi ukukwazi.",
+    "orPickAnAvatar": "noma khetha i-avatar"
 }

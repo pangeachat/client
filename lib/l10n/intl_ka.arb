@@ -10086,7 +10086,6 @@
     "welcome": "კეთილი იყოს თქვენი მობრძანება",
     "courseRequest": "კურსის მოთხოვნა",
     "onboarding": "ონბორდინგი",
-    "selectImageFromDevice": "სურათის არჩევა მოწყობილობიდან",
     "dinoAvatarLabel": "დინოზავრი სათვალეებით",
     "bearAvatarLabel": "მეგობრული დათვი",
     "squidAvatarLabel": "კალმახი ყურსასმენებით",
@@ -10121,10 +10120,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10940,5 +10935,10 @@
     "serverVoicesHeader": "Pangea-ს ხმები",
     "voiceSample": "გამარჯობა! ასე ჟღერს ჩემი ხმა.",
     "playVoiceSample": "ნიმუშის დაკვრა",
-    "noDeviceVoices": "ამ მოწყობილობას არ აქვს {language} ხმები."
+    "noDeviceVoices": "ამ მოწყობილობას არ აქვს {language} ხმები.",
+    "addYourPhoto": "დაამატეთ თქვენი ფოტო",
+    "safeProfilePhotoTip": "აირჩიეთ ფოტო, რომლის ნახვაც თქვენს თანაკლასელებს გაუხარდებათ. არ არის აუცილებელი, რომ ეს თქვენი სახე იყოს.",
+    "aboutMeSuggestion": "რაზე გიყვართ საუბარი? ჰობი, საჭმელი, მუსიკა, მოგზაურობის გეგმები…",
+    "completeProfileNudge": "დაამატეთ ფოტო და ბიო, რათა პარტნიორებმა უკეთ გაგიცნონ.",
+    "orPickAnAvatar": "ან აირჩიეთ ავატარი"
 }

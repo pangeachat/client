@@ -1902,7 +1902,6 @@
     "welcome": "Tongasoa",
     "courseRequest": "Fangatahana taranja",
     "onboarding": "Fampidirana",
-    "selectImageFromDevice": "Safidio ny sary avy amin'ny fitaovana",
     "dinoAvatarLabel": "Dinosaur misy solomaso mainty",
     "bearAvatarLabel": "Bera sariaka",
     "squidAvatarLabel": "Horita manao écouteur",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Feo Pangea",
     "voiceSample": "Salama! Izany no feoko.",
     "playVoiceSample": "Alefaso santionany",
-    "noDeviceVoices": "Tsy misy feo {language} ity fitaovana ity."
+    "noDeviceVoices": "Tsy misy feo {language} ity fitaovana ity.",
+    "addYourPhoto": "Ampio ny sarinao",
+    "safeProfilePhotoTip": "Mifidiana sary tianao ho hitan'ny mpiara-mianatra. Tsy voatery ho ny tavanao izany.",
+    "aboutMeSuggestion": "Inona no tianao resahina? Fialam-boly, sakafo, mozika, drafitra fitsangatsanganana…",
+    "completeProfileNudge": "Ampio sary sy mombamomba anao mba hahafantaran'ny mpiara-miasa anao.",
+    "orPickAnAvatar": "na mifidiana avatar"
 }

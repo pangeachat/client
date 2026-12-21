@@ -1902,7 +1902,6 @@
     "welcome": "Тавтай морил",
     "courseRequest": "Хичээлийн хүсэлт",
     "onboarding": "Эхлүүлэх",
-    "selectImageFromDevice": "Төхөөрөмжөөс зураг сонгох",
     "dinoAvatarLabel": "Нарны шилтэй үлэг гүрвэл",
     "bearAvatarLabel": "Найрсаг баавгай",
     "squidAvatarLabel": "Чихэвч зүүсэн наймаалж",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Pangea-гийн дуу хоолой",
     "voiceSample": "Сайн байна уу! Би ийм дуутай.",
     "playVoiceSample": "Жишээ сонсох",
-    "noDeviceVoices": "Энэ төхөөрөмжид {language} дуу хоолой байхгүй байна."
+    "noDeviceVoices": "Энэ төхөөрөмжид {language} дуу хоолой байхгүй байна.",
+    "addYourPhoto": "Зургаа нэмэх",
+    "safeProfilePhotoTip": "Ангийнхандаа харуулахад таатай зургийг сонгоорой. Энэ нь таны нүүр байх албагүй.",
+    "aboutMeSuggestion": "Та юуны тухай ярих дуртай вэ? Хобби, хоол, хөгжим, аяллын төлөвлөгөө…",
+    "completeProfileNudge": "Хамтрагчид таныг таньж мэдэхийн тулд зураг болон намтар нэмнэ үү.",
+    "orPickAnAvatar": "эсвэл аватар сонгох"
 }

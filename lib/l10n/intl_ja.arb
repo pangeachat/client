@@ -9955,7 +9955,6 @@
     "welcome": "ようこそ",
     "courseRequest": "コースリクエスト",
     "onboarding": "オンボーディング",
-    "selectImageFromDevice": "デバイスから画像を選択",
     "dinoAvatarLabel": "サングラスをかけた恐竜",
     "bearAvatarLabel": "友好的なクマ",
     "squidAvatarLabel": "ヘッドフォンを着けたイカ",
@@ -9990,10 +9989,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10809,5 +10804,10 @@
     "serverVoicesHeader": "Pangeaの音声",
     "voiceSample": "こんにちは！私の声はこんな感じです。",
     "playVoiceSample": "サンプルを再生",
-    "noDeviceVoices": "このデバイスには{language}の音声がありません。"
+    "noDeviceVoices": "このデバイスには{language}の音声がありません。",
+    "addYourPhoto": "写真をアップロード",
+    "safeProfilePhotoTip": "クラスメートに見られても大丈夫な写真を選んでください。顔写真である必要はありません。",
+    "aboutMeSuggestion": "どんなことについて話すのが好きですか？趣味、食べ物、音楽、旅行の計画など…",
+    "completeProfileNudge": "パートナーがあなたを知ることができるように、写真と自己紹介を追加してください。",
+    "orPickAnAvatar": "またはアバターを選択"
 }

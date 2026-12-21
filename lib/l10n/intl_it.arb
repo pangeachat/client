@@ -9265,7 +9265,6 @@
     "welcome": "Benvenuto",
     "courseRequest": "Richiesta di corso",
     "onboarding": "Introduzione",
-    "selectImageFromDevice": "Seleziona immagine dal dispositivo",
     "dinoAvatarLabel": "Un dinosauro con occhiali da sole",
     "bearAvatarLabel": "Un orso amichevole",
     "squidAvatarLabel": "Un calamaro con le cuffie",
@@ -9300,10 +9299,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10119,5 +10114,10 @@
     "serverVoicesHeader": "Voci Pangea",
     "voiceSample": "Ciao! Questo è il mio suono.",
     "playVoiceSample": "Riproduci un campione",
-    "noDeviceVoices": "Questo dispositivo non ha voci {language}."
+    "noDeviceVoices": "Questo dispositivo non ha voci {language}.",
+    "addYourPhoto": "Aggiungi la tua foto",
+    "safeProfilePhotoTip": "Scegli una foto che i tuoi compagni di classe possano vedere. Non deve essere per forza il tuo viso.",
+    "aboutMeSuggestion": "Di cosa ti piace parlare? Hobby, cibo, musica, piani di viaggio…",
+    "completeProfileNudge": "Aggiungi una foto e una biografia in modo che i partner possano conoscerti.",
+    "orPickAnAvatar": "o scegli un avatar"
 }

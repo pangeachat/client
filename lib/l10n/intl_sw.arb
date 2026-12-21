@@ -1902,7 +1902,6 @@
     "welcome": "Karibu",
     "courseRequest": "Ombi la kozi",
     "onboarding": "Kuanzisha",
-    "selectImageFromDevice": "Chagua picha kutoka kwenye kifaa",
     "dinoAvatarLabel": "Dinosaur mwenye miwani",
     "bearAvatarLabel": "Dubu rafiki",
     "squidAvatarLabel": "Pweza anayevaa vipokea sauti vya masikioni",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Sauti za Pangea",
     "voiceSample": "Habari! Hivi ndivyo ninavyosikika.",
     "playVoiceSample": "Cheza sampuli",
-    "noDeviceVoices": "Kifaa hiki hakina sauti za {language}."
+    "noDeviceVoices": "Kifaa hiki hakina sauti za {language}.",
+    "addYourPhoto": "Ongeza picha yako",
+    "safeProfilePhotoTip": "Chagua picha unayofurahi wanafunzi wenzako waione. Sio lazima iwe uso wako.",
+    "aboutMeSuggestion": "Unapenda kuzungumza nini? Burudani, chakula, muziki, mipango ya safari…",
+    "completeProfileNudge": "Ongeza picha na wasifu ili washirika waweze kukufahamu.",
+    "orPickAnAvatar": "au chagua avatari"
 }

@@ -1902,7 +1902,6 @@
     "welcome": "Բարի գալուստ",
     "courseRequest": "Դասընթացի հարցում",
     "onboarding": "Ներածություն",
-    "selectImageFromDevice": "Ընտրել պատկեր սարքից",
     "dinoAvatarLabel": "Արևային ակնոցներով դինոզավր",
     "bearAvatarLabel": "Բարի արջ",
     "squidAvatarLabel": "Ականջակալներով ութոտնուկ",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Pangea-ի ձայներ",
     "voiceSample": "Բարև։ Այսպես եմ ես հնչում։",
     "playVoiceSample": "Նվագարկել նմուշը",
-    "noDeviceVoices": "Այս սարքը չունի {language} ձայներ։"
+    "noDeviceVoices": "Այս սարքը չունի {language} ձայներ։",
+    "addYourPhoto": "Ավելացրեք Ձեր լուսանկարը",
+    "safeProfilePhotoTip": "Ընտրեք լուսանկար, որը դասընկերները կարող են տեսնել։ Պարտադիր չէ, որ Ձեր դեմքը լինի։",
+    "aboutMeSuggestion": "Ինչի՞ մասին եք սիրում խոսել։ Հոբբիներ, ուտելիք, երաժշտություն, ճամփորդական պլաններ…",
+    "completeProfileNudge": "Ավելացրեք լուսանկար և կենսագրություն, որպեսզի գործընկերները կարողանան Ձեզ ճանաչել։",
+    "orPickAnAvatar": "կամ ընտրեք ավատար"
 }

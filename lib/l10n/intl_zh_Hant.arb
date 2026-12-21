@@ -9298,7 +9298,6 @@
     "welcome": "歡迎",
     "courseRequest": "課程請求",
     "onboarding": "入門",
-    "selectImageFromDevice": "從設備選擇圖片",
     "dinoAvatarLabel": "一隻戴著太陽眼鏡的恐龍",
     "bearAvatarLabel": "一隻友善的熊",
     "squidAvatarLabel": "一隻戴著耳機的魷魚",
@@ -9333,10 +9332,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10152,5 +10147,10 @@
     "serverVoicesHeader": "Pangea 語音",
     "voiceSample": "哈囉！我的聲音就是這樣。",
     "playVoiceSample": "播放範例",
-    "noDeviceVoices": "此裝置沒有 {language} 語音。"
+    "noDeviceVoices": "此裝置沒有 {language} 語音。",
+    "addYourPhoto": "新增你的照片",
+    "safeProfilePhotoTip": "選擇一張你樂意讓同學看到的照片。不一定是你的臉。",
+    "aboutMeSuggestion": "你喜歡聊什麼？興趣、美食、音樂、旅行計畫…",
+    "completeProfileNudge": "新增照片和個人簡介，讓夥伴認識你。",
+    "orPickAnAvatar": "或選擇一個虛擬替身"
 }

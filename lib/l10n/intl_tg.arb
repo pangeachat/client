@@ -1902,7 +1902,6 @@
     "welcome": "Хуш омадед",
     "courseRequest": "Дархости курс",
     "onboarding": "Оғоз",
-    "selectImageFromDevice": "Тасвирро аз дастгоҳ интихоб кунед",
     "dinoAvatarLabel": "Динозавр бо айнаки офтобӣ",
     "bearAvatarLabel": "Хирси дӯстона",
     "squidAvatarLabel": "Кальмар бо гӯшмонак",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Овозҳои Pangea",
     "voiceSample": "Салом! Овози ман чунин аст.",
     "playVoiceSample": "Намунаро навозед",
-    "noDeviceVoices": "Ин дастгоҳ овозҳои {language} надорад."
+    "noDeviceVoices": "Ин дастгоҳ овозҳои {language} надорад.",
+    "addYourPhoto": "Акси худро илова кунед",
+    "safeProfilePhotoTip": "Аксеро интихоб кунед, ки ҳамсинфон диданашро дӯст доранд. Ин ҳатман рӯи шумо буданаш шарт нест.",
+    "aboutMeSuggestion": "Дар бораи чӣ сӯҳбат карданро дӯст медоред? Маҳфилҳо, хӯрок, мусиқӣ, нақшаҳои сафар…",
+    "completeProfileNudge": "Акс ва тарҷумаи ҳолро илова кунед, то шарикон шуморо шиносанд.",
+    "orPickAnAvatar": "ё аватар интихоб кунед"
 }

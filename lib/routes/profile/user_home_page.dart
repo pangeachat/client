@@ -9,10 +9,13 @@ import 'package:mime/mime.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/user/own_profile_client_extension.dart';
+import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/constants/preset_avatars.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
 import 'package:fluffychat/pangea/common/widgets/preset_avatar_picker.dart';
+import 'package:fluffychat/routes/profile/complete_profile_tile.dart';
 import 'package:fluffychat/routes/profile/public_profile_switch.dart';
 import 'package:fluffychat/routes/settings/settings.dart';
 import 'package:fluffychat/routes/settings/settings_learning/country_picker_tile.dart';
@@ -39,6 +42,7 @@ class UserHomePage extends StatefulWidget {
 
 class _UserHomePageState extends State<UserHomePage> {
   final TextEditingController _aboutTextController = TextEditingController();
+  final FocusNode _aboutFocusNode = FocusNode();
   late final LearningSettingsViewModel _viewModel;
 
   Future<Profile>? _profileFuture;
@@ -61,6 +65,7 @@ class _UserHomePageState extends State<UserHomePage> {
   @override
   void dispose() {
     _aboutTextController.dispose();
+    _aboutFocusNode.dispose();
     _viewModel.dispose();
     super.dispose();
   }
@@ -330,6 +335,25 @@ class _UserHomePageState extends State<UserHomePage> {
                 );
               },
             ),
+            FutureBuilder<Profile>(
+              future: _profileFutureGetter,
+              builder: (context, snapshot) {
+                final profile = snapshot.data;
+                if (profile == null) return const SizedBox.shrink();
+                return ListenableBuilder(
+                  listenable: _viewModel,
+                  builder: (context, _) => CompleteProfileTile(
+                    userId: profile.userId,
+                    needsPhoto:
+                        profile.avatarUrl == null ||
+                        PresetAvatars.isPreset(profile.avatarUrl),
+                    needsBio: (_viewModel.about ?? '').trim().isEmpty,
+                    onAddPhoto: _setAvatarAction,
+                    onAddBio: _aboutFocusNode.requestFocus,
+                  ),
+                );
+              },
+            ),
             Divider(color: theme.dividerColor, height: 1),
             ListenableBuilder(
               listenable: _viewModel,
@@ -362,14 +386,16 @@ class _UserHomePageState extends State<UserHomePage> {
                     ),
                     child: TextField(
                       controller: _aboutTextController,
+                      focusNode: _aboutFocusNode,
                       decoration: InputDecoration(
-                        hintText: L10n.of(context).aboutMeHint,
+                        hintText: L10n.of(context).aboutMeSuggestion,
                         labelText: L10n.of(context).aboutMeHint,
+                        floatingLabelBehavior: FloatingLabelBehavior.always,
                       ),
                       onChanged: (val) => _viewModel.setAbout(val),
                       minLines: 1,
                       maxLines: 3,
-                      maxLength: 100,
+                      maxLength: UserConstants.aboutMaxLength,
                     ),
                   ),
                   PublicProfileSwitch(

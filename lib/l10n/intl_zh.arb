@@ -9192,7 +9192,6 @@
     "welcome": "欢迎",
     "courseRequest": "课程请求",
     "onboarding": "入职培训",
-    "selectImageFromDevice": "从设备选择图像",
     "dinoAvatarLabel": "一只戴着太阳镜的恐龙",
     "bearAvatarLabel": "一只友好的熊",
     "squidAvatarLabel": "一个戴着耳机的鱿鱼",
@@ -9227,10 +9226,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10046,5 +10041,10 @@
     "serverVoicesHeader": "Pangea 语音",
     "voiceSample": "你好！我的声音是这样的。",
     "playVoiceSample": "播放示例",
-    "noDeviceVoices": "此设备没有 {language} 语音。"
+    "noDeviceVoices": "此设备没有 {language} 语音。",
+    "addYourPhoto": "添加你的照片",
+    "safeProfilePhotoTip": "选择一张你乐意让同学看到的照片。不一定是你的脸。",
+    "aboutMeSuggestion": "你喜欢聊些什么？爱好、美食、音乐、旅行计划……",
+    "completeProfileNudge": "添加照片和个人简介，让伙伴们更好地了解你。",
+    "orPickAnAvatar": "或选择一个头像"
 }

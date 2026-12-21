@@ -1902,7 +1902,6 @@
     "welcome": "স্বাগতম",
     "courseRequest": "পাঠ্যক্ৰমৰ অনুৰোধ",
     "onboarding": "অনবৰ্ডিং",
-    "selectImageFromDevice": "ডিভাইচৰ পৰা ছবি বাছনি কৰক",
     "dinoAvatarLabel": "চানগ্লাছ পিন্ধা এটা ডাইনোছৰ",
     "bearAvatarLabel": "এটা বন্ধুত্বপূৰ্ণ ভালুক",
     "squidAvatarLabel": "হেডফোন পিন্ধা এটা স্কুইড",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "পেংগিয়াৰ কণ্ঠস্বৰ",
     "voiceSample": "নমস্কাৰ! মই এনেদৰে শব্দ কৰোঁ।",
     "playVoiceSample": "এটা নমুনা বজাওক",
-    "noDeviceVoices": "এই ডিভাইচত কোনো {language} কণ্ঠস্বৰ নাই।"
+    "noDeviceVoices": "এই ডিভাইচত কোনো {language} কণ্ঠস্বৰ নাই।",
+    "addYourPhoto": "আপোনাৰ ফটো যোগ কৰক",
+    "safeProfilePhotoTip": "সহপাঠীসকলে চাবলৈ ভাল পোৱা এখন ফটো বাছনি কৰক। এইখন আপোনাৰ মুখৰ ফটো হ'ব নালাগে।",
+    "aboutMeSuggestion": "আপুনি কি বিষয়ে কথা পাতিবলৈ ভাল পায়? চখ, খাদ্য, সংগীত, ভ্ৰমণ পৰিকল্পনা…",
+    "completeProfileNudge": "এটা ফটো আৰু এটা বায়ো যোগ কৰক যাতে অংশীদাৰসকলে আপোনাক জানিব পাৰে।",
+    "orPickAnAvatar": "বা এটা অৱতাৰ বাছনি কৰক"
 }

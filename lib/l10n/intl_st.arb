@@ -1902,7 +1902,6 @@
     "welcome": "Amohela",
     "courseRequest": "Kopo ea thupelo",
     "onboarding": "Kenyelletso",
-    "selectImageFromDevice": "Khetha setšoantšo sesebelisoeng",
     "dinoAvatarLabel": "Dinasore e roetseng likhalase tsa letsatsi",
     "bearAvatarLabel": "Bere e nang le botsoalle",
     "squidAvatarLabel": "Squid e roetseng li-headphone",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Mantswe a Pangea",
     "voiceSample": "Lumela! Ke utlwahala tjena.",
     "playVoiceSample": "Bapala mohlala",
-    "noDeviceVoices": "Sesebediswa sena ha se na mantswe a {language}."
+    "noDeviceVoices": "Sesebediswa sena ha se na mantswe a {language}.",
+    "addYourPhoto": "Kenya foto ea hau",
+    "safeProfilePhotoTip": "Khetha foto eo o thabelang hore bao o kenang sekolo le bona ba e bone. Ha ho hlokahale hore e be sefahleho sa hau.",
+    "aboutMeSuggestion": "O rata ho bua ka eng? Lintho tseo o li ratang, lijo, 'mino, merero ea maeto…",
+    "completeProfileNudge": "Kenya foto le bio e le hore balekane ba ka o tseba.",
+    "orPickAnAvatar": "kapa khetha avatar"
 }

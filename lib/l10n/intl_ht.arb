@@ -1902,7 +1902,6 @@
     "welcome": "Byenveni",
     "courseRequest": "Demann kou",
     "onboarding": "Onboarding",
-    "selectImageFromDevice": "Chwazi imaj nan aparèy",
     "dinoAvatarLabel": "Yon dinozò ak linèt solèy",
     "bearAvatarLabel": "Yon lous zanmitay",
     "squidAvatarLabel": "Yon kalma ki mete kas ekoutè",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Vwa Pangea",
     "voiceSample": "Bonjou! Men ki jan mwen sonnen.",
     "playVoiceSample": "Jwe yon echantiyon",
-    "noDeviceVoices": "Aparèy sa a pa gen vwa {language}."
+    "noDeviceVoices": "Aparèy sa a pa gen vwa {language}.",
+    "addYourPhoto": "Ajoute foto ou",
+    "safeProfilePhotoTip": "Chwazi yon foto ou kontan pou kamarad klas yo wè. Li pa oblije figi ou.",
+    "aboutMeSuggestion": "Kisa ou renmen pale? Pastan, manje, mizik, plan vwayaj...",
+    "completeProfileNudge": "Ajoute yon foto ak yon biyografi pou patnè yo ka konnen ou.",
+    "orPickAnAvatar": "oswa chwazi yon avatar"
 }

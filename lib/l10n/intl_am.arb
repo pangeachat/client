@@ -1902,7 +1902,6 @@
     "welcome": "እንኳን ደህና መጡ",
     "courseRequest": "የትምህርት ጥያቄ",
     "onboarding": "መግቢያ",
-    "selectImageFromDevice": "ከመሳሪያዎ ምስል ይምረጡ",
     "dinoAvatarLabel": "የጸሐይ መነጽር ያደረገ ዳይኖሰር",
     "bearAvatarLabel": "ወዳጃዊ ድብ",
     "squidAvatarLabel": "የጆሮ ማዳመጫ ያደረገ ስኩዊድ",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "የፓንጋያ ድምፆች",
     "voiceSample": "ሰላም! ድምፄ እንደዚህ ነው።",
     "playVoiceSample": "ናሙና ያጫውቱ",
-    "noDeviceVoices": "ይህ መሳሪያ የ{language} ድምፆች የሉትም።"
+    "noDeviceVoices": "ይህ መሳሪያ የ{language} ድምፆች የሉትም።",
+    "addYourPhoto": "ፎቶዎን ያክሉ",
+    "safeProfilePhotoTip": "የክፍል ጓደኞችዎ እንዲያዩት የሚፈልጉትን ፎቶ ይምረጡ። ፊትዎ መሆን የለበትም።",
+    "aboutMeSuggestion": "ስለ ምን ማውራት ይወዳሉ? የትርፍ ጊዜ ማሳለፊያዎች፣ ምግብ፣ ሙዚቃ፣ የጉዞ ዕቅዶች…",
+    "completeProfileNudge": "አጋሮችዎ እርስዎን እንዲያውቁ ፎቶ እና የህይወት ታሪክ ያክሉ።",
+    "orPickAnAvatar": "ወይም አምሳያ ይምረጡ"
 }

@@ -1902,7 +1902,6 @@
     "welcome": "Dobrodošli",
     "courseRequest": "Zahtjev za kurs",
     "onboarding": "Uvod",
-    "selectImageFromDevice": "Odaberite sliku sa uređaja",
     "dinoAvatarLabel": "Dinosaur sa sunčanim naočalama",
     "bearAvatarLabel": "Prijateljski medvjed",
     "squidAvatarLabel": "Lignja sa slušalicama",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Pangea glasovi",
     "voiceSample": "Zdravo! Ovako zvučim.",
     "playVoiceSample": "Reproduciraj uzorak",
-    "noDeviceVoices": "Ovaj uređaj nema {language} glasove."
+    "noDeviceVoices": "Ovaj uređaj nema {language} glasove.",
+    "addYourPhoto": "Dodaj svoju fotografiju",
+    "safeProfilePhotoTip": "Odaberi fotografiju koju želiš da vide tvoji kolege. Ne mora biti tvoje lice.",
+    "aboutMeSuggestion": "O čemu voliš razgovarati? Hobiji, hrana, muzika, planovi putovanja…",
+    "completeProfileNudge": "Dodaj fotografiju i biografiju kako bi te partneri mogli upoznati.",
+    "orPickAnAvatar": "ili odaberi avatar"
 }

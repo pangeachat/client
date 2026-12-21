@@ -10131,7 +10131,6 @@
     "welcome": "Bonvenon",
     "courseRequest": "Kurso peto",
     "onboarding": "Ensalutado",
-    "selectImageFromDevice": "Elekti bildon el la aparato",
     "dinoAvatarLabel": "Dinozaŭro kun sunokulvitroj",
     "bearAvatarLabel": "Amika urso",
     "squidAvatarLabel": "Kalmar kun aŭdiloj",
@@ -10166,10 +10165,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10985,5 +10980,10 @@
     "serverVoicesHeader": "Pangea-voĉoj",
     "voiceSample": "Saluton! Tiel mi sonas.",
     "playVoiceSample": "Ludi specimenon",
-    "noDeviceVoices": "Ĉi tiu aparato ne havas {language} voĉojn."
+    "noDeviceVoices": "Ĉi tiu aparato ne havas {language} voĉojn.",
+    "addYourPhoto": "Aldonu vian foton",
+    "safeProfilePhotoTip": "Elektu foton, kiun vi volonte montrus al samklasanoj. Ne necesas esti via vizaĝo.",
+    "aboutMeSuggestion": "Pri kio vi ŝatas paroli? Ŝatokupoj, manĝaĵoj, muziko, vojaĝplanoj...",
+    "completeProfileNudge": "Aldonu foton kaj biografion por ke partneroj povu koni vin.",
+    "orPickAnAvatar": "aŭ elektu avataron"
 }

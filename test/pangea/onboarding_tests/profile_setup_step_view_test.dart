@@ -8,6 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 import 'package:provider/provider.dart';
 
+import 'package:fluffychat/features/user/user_constants.dart';
+import 'package:fluffychat/features/user/user_model.dart' as pangea;
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/onboarding/account_updater.dart';
 import 'package:fluffychat/routes/onboarding/avatar_provider.dart';
@@ -46,6 +48,26 @@ class _SlowProfileClient extends Fake implements Client {
   }) => profile.future;
 }
 
+/// Counts the profile saves and keeps the profile they leave.
+class _RecordingUpdater implements AccountUpdater {
+  pangea.Profile profile = pangea.Profile.emptyProfile;
+  int saves = 0;
+
+  @override
+  Future<void> updateProfile(
+    pangea.Profile Function(pangea.Profile) update,
+  ) async {
+    saves++;
+    profile = update(profile);
+  }
+}
+
+class _FailingUpdater implements AccountUpdater {
+  @override
+  Future<void> updateProfile(pangea.Profile Function(pangea.Profile) update) =>
+      Future.error(Exception('offline'));
+}
+
 /// Someone who leaves onboarding before their learning language is saved
 /// restarts it at the profile page, with fresh onboarding state. The page must
 /// show the avatar they already saved, and Next must not replace it with a
@@ -64,7 +86,10 @@ void main() {
     client = await getTestClient();
   });
 
-  setUp(() => FakeMatrixApi.calledEndpoints.remove(avatarEndpoint));
+  setUp(() {
+    FakeMatrixApi.calledEndpoints.remove(avatarEndpoint);
+    client.accountData.remove(UserConstants.userProfile);
+  });
 
   tearDownAll(() => client.dispose());
 
@@ -78,16 +103,25 @@ void main() {
         ),
       );
 
-  ProfileSetupOnboardingStep newStep() => ProfileSetupOnboardingStep(
-    client: client,
-    state: OnboardingStateController(
-      accountUpdater: MockAccountUpdater(),
-      courseProvider: MockCourseProvider(),
-      avatarProvider: MockAvatarProvider(),
-      trialInfoProvider: MockTrialInfoProvider(),
-    ),
-    maxRemainingSteps: 5,
-  );
+  void storeBio(String about) =>
+      client.accountData[UserConstants.userProfile] = BasicEvent(
+        type: UserConstants.userProfile,
+        content: pangea.Profile(
+          userSettings: pangea.UserSettings(about: about),
+        ).toJson(),
+      );
+
+  ProfileSetupOnboardingStep newStep({AccountUpdater? updater}) =>
+      ProfileSetupOnboardingStep(
+        client: client,
+        state: OnboardingStateController(
+          accountUpdater: updater ?? MockAccountUpdater(),
+          courseProvider: MockCourseProvider(),
+          avatarProvider: MockAvatarProvider(),
+          trialInfoProvider: MockTrialInfoProvider(),
+        ),
+        maxRemainingSteps: 5,
+      );
 
   Future<void> pumpPage(
     WidgetTester tester,
@@ -148,7 +182,7 @@ void main() {
     final slow = _SlowProfileClient();
 
     await pumpPage(tester, newStep(), pageClient: slow);
-    expect(find.byType(TextField), findsOneWidget);
+    expect(find.byType(TextField), findsNWidgets(2));
     await tester.pumpWidget(const SizedBox());
 
     slow.profile.complete(Profile(userId: slow.userID));
@@ -174,4 +208,59 @@ void main() {
       expect(step.state.avatarInfo?.avatarUrl, preset);
     },
   );
+
+  // The bio is asked for on this page (client#9680).
+  testWidgets('a restarted onboarding shows the saved bio', (tester) async {
+    await tester.runAsync(storeProfile);
+    storeBio('I love hiking');
+    final step = newStep();
+
+    await pumpPage(tester, step);
+
+    expect(find.text('I love hiking'), findsOneWidget);
+    await tester.enterText(find.text('I love hiking'), 'I love cooking');
+    expect(step.state.about, 'I love cooking');
+  });
+
+  test('Next saves a new bio', () async {
+    await storeProfile();
+    final updater = _RecordingUpdater();
+    final step = newStep(updater: updater)..setAbout('Football and films');
+
+    await step.execute();
+
+    expect(updater.saves, 1);
+    expect(updater.profile.userSettings.about, 'Football and films');
+  });
+
+  test('Next leaves an unchanged or untouched bio alone', () async {
+    await storeProfile();
+    storeBio('Football and films');
+    final updater = _RecordingUpdater();
+    final unchanged = newStep(updater: updater)..setAbout('Football and films');
+    await unchanged.execute();
+
+    await newStep(updater: updater).execute();
+
+    expect(updater.saves, 0);
+  });
+
+  test('clearing a saved bio removes it', () async {
+    await storeProfile();
+    storeBio('Football and films');
+    final updater = _RecordingUpdater();
+    final step = newStep(updater: updater)..setAbout('');
+
+    await step.execute();
+
+    expect(updater.saves, 1);
+    expect(updater.profile.userSettings.about, '');
+  });
+
+  test('a failed bio save does not stop the person', () async {
+    await storeProfile();
+    final step = newStep(updater: _FailingUpdater())..setAbout('Cooking');
+
+    expect(await step.execute(), isNotNull);
+  });
 }

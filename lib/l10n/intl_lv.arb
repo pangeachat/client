@@ -9192,7 +9192,6 @@
     "welcome": "Laipni lūdzam",
     "courseRequest": "Kursa pieprasījums",
     "onboarding": "Iepazīšanās",
-    "selectImageFromDevice": "Izvēlieties attēlu no ierīces",
     "dinoAvatarLabel": "Dinozaurs ar saulesbrillēm",
     "bearAvatarLabel": "Draudzīgs lācis",
     "squidAvatarLabel": "Astoņkājis ar austiņām",
@@ -9227,10 +9226,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10046,5 +10041,10 @@
     "serverVoicesHeader": "Pangea balsis",
     "voiceSample": "Sveiki! Tā es skanu.",
     "playVoiceSample": "Atskaņot paraugu",
-    "noDeviceVoices": "Šajā ierīcē nav {language} balsu."
+    "noDeviceVoices": "Šajā ierīcē nav {language} balsu.",
+    "addYourPhoto": "Pievienojiet savu fotoattēlu",
+    "safeProfilePhotoTip": "Izvēlieties fotoattēlu, ko vēlaties, lai redzētu klasesbiedri. Tam nav jābūt jūsu sejai.",
+    "aboutMeSuggestion": "Par ko tev patīk runāt? Hobiji, ēdiens, mūzika, ceļojumu plāni...",
+    "completeProfileNudge": "Pievienojiet fotoattēlu un biogrāfiju, lai partneri varētu jūs iepazīt.",
+    "orPickAnAvatar": "vai izvēlieties iemiesojumu"
 }

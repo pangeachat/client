@@ -9192,7 +9192,6 @@
     "welcome": "Welkom",
     "courseRequest": "Cursusaanvraag",
     "onboarding": "Inwerken",
-    "selectImageFromDevice": "Selecteer afbeelding van apparaat",
     "dinoAvatarLabel": "Een dinosaurus met een zonnebril",
     "bearAvatarLabel": "Een vriendelijke beer",
     "squidAvatarLabel": "Een inktvis met een koptelefoon",
@@ -9227,10 +9226,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10046,5 +10041,10 @@
     "serverVoicesHeader": "Pangea-stemmen",
     "voiceSample": "Hallo! Zo klink ik.",
     "playVoiceSample": "Speel een voorbeeld af",
-    "noDeviceVoices": "Dit apparaat heeft geen {language} stemmen."
+    "noDeviceVoices": "Dit apparaat heeft geen {language} stemmen.",
+    "addYourPhoto": "Voeg je foto toe",
+    "safeProfilePhotoTip": "Kies een foto die je klasgenoten mogen zien. Het hoeft niet je gezicht te zijn.",
+    "aboutMeSuggestion": "Waar praat je graag over? Hobby's, eten, muziek, reisplannen…",
+    "completeProfileNudge": "Voeg een foto en een biografie toe zodat partners je kunnen leren kennen.",
+    "orPickAnAvatar": "of kies een avatar"
 }

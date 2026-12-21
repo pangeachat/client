@@ -1902,7 +1902,6 @@
     "welcome": "Sugeng rawuh",
     "courseRequest": "Panjaluk kursus",
     "onboarding": "Onboarding",
-    "selectImageFromDevice": "Pilih gambar saka piranti",
     "dinoAvatarLabel": "Dinosaurus nganggo kacamata ireng",
     "bearAvatarLabel": "Beruang sing ramah",
     "squidAvatarLabel": "Cumi-cumi nganggo headphone",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Swara Pangea",
     "voiceSample": "Halo! Ngene swaraku.",
     "playVoiceSample": "Putar conto",
-    "noDeviceVoices": "Piranti iki ora duwe swara {language}."
+    "noDeviceVoices": "Piranti iki ora duwe swara {language}.",
+    "addYourPhoto": "Tambah fotomu",
+    "safeProfilePhotoTip": "Pilih foto sing ora masalah yen dideleng kanca sakelas. Ora kudu fotomu dhewe.",
+    "aboutMeSuggestion": "Apa sing paling koksenengi diomongke? Hobi, panganan, musik, rencana lelungan...",
+    "completeProfileNudge": "Tambah foto lan bio supaya kanca bisa kenal karo kowe.",
+    "orPickAnAvatar": "utawa pilih avatar"
 }

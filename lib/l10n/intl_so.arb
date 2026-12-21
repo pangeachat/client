@@ -1902,7 +1902,6 @@
     "welcome": "Soo dhowow",
     "courseRequest": "Codsiga koorsada",
     "onboarding": "Hordhac",
-    "selectImageFromDevice": "Ka dooro sawir qalabkaaga",
     "dinoAvatarLabel": "Dinosaur muraayadaha qorraxda wata",
     "bearAvatarLabel": "Orso saaxiibtinimo leh",
     "squidAvatarLabel": "SQUID wata sameecadaha dhegaha",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Codadka Pangea",
     "voiceSample": "Haye! Sidan ayaan u dhawaaqaa.",
     "playVoiceSample": "Dhageyso tusaale",
-    "noDeviceVoices": "Qalabkani ma laha codad {language} ah."
+    "noDeviceVoices": "Qalabkani ma laha codad {language} ah.",
+    "addYourPhoto": "Sawirkaaga ku dar",
+    "safeProfilePhotoTip": "Dooro sawir aad ku faraxsan tahay in ay arkaan ardayda fasalka. Ma aha inuu wajigaaga noqdo.",
+    "aboutMeSuggestion": "Maxaad jeceshahay inaad ka hadasho? Hiwaayadaha, cuntada, muusikada, qorshayaasha safarka…",
+    "completeProfileNudge": "Ku dar sawir iyo bio si ay asxaabtu kuugu bartaan.",
+    "orPickAnAvatar": "ama dooro avatar"
 }

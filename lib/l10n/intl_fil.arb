@@ -10046,7 +10046,6 @@
     "welcome": "Maligayang pagdating",
     "courseRequest": "Hiling sa kurso",
     "onboarding": "Pagsasanay",
-    "selectImageFromDevice": "Pumili ng larawan mula sa aparato",
     "dinoAvatarLabel": "Isang dinosaur na may salamin sa mata",
     "bearAvatarLabel": "Isang magiliw na oso",
     "squidAvatarLabel": "Isang pusit na may suot na headphone",
@@ -10081,10 +10080,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10900,5 +10895,10 @@
     "serverVoicesHeader": "Mga boses ng Pangea",
     "voiceSample": "Kumusta! Ganito ang tunog ko.",
     "playVoiceSample": "Mag-play ng sample",
-    "noDeviceVoices": "Walang boses na {language} ang device na ito."
+    "noDeviceVoices": "Walang boses na {language} ang device na ito.",
+    "addYourPhoto": "Idagdag ang iyong larawan",
+    "safeProfilePhotoTip": "Pumili ng larawan na masaya kang makita ng mga kaklase. Hindi kailangang mukha mo.",
+    "aboutMeSuggestion": "Ano ang gusto mong pag-usapan? Mga libangan, pagkain, musika, plano sa paglalakbay…",
+    "completeProfileNudge": "Magdagdag ng larawan at bio para makilala ka ng mga kasosyo.",
+    "orPickAnAvatar": "o pumili ng avatar"
 }

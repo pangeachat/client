@@ -1902,7 +1902,6 @@
     "welcome": "Fàilte",
     "courseRequest": "Iarrtas cùrsa",
     "onboarding": "Air bòrd",
-    "selectImageFromDevice": "Tagh dealbh bhon inneal",
     "dinoAvatarLabel": "Dineasaur le speuclairean-grèine",
     "bearAvatarLabel": "Mathan càirdeil",
     "squidAvatarLabel": "Sgùid le fònaichean-cluaise",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Guthan Pangea",
     "voiceSample": "Halò! Seo mar a tha mi a' fuaimeachadh.",
     "playVoiceSample": "Cluich sampall",
-    "noDeviceVoices": "Chan eil guthan {language} aig an inneal seo."
+    "noDeviceVoices": "Chan eil guthan {language} aig an inneal seo.",
+    "addYourPhoto": "Cuir ris an dealbh agad",
+    "safeProfilePhotoTip": "Tagh dealbh a tha thu toilichte gum faic do cho-oileanaich. Chan fheum e a bhith nad aghaidh.",
+    "aboutMeSuggestion": "Dè as toil leat a bhith a' bruidhinn mu dheidhinn? Cur-seachadan, biadh, ceòl, planaichean siubhail…",
+    "completeProfileNudge": "Cuir ris dealbh agus eachdraidh-beatha gus an urrainn do chom-pàirtichean eòlas fhaighinn ort.",
+    "orPickAnAvatar": "no tagh avatar"
 }

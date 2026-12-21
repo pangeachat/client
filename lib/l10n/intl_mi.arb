@@ -1902,7 +1902,6 @@
     "welcome": "Nau mai",
     "courseRequest": "Tono akoranga",
     "onboarding": "Whakauru",
-    "selectImageFromDevice": "Tīpakohia he whakaahua mai i te pūrere",
     "dinoAvatarLabel": "He mokoweri me ngā mōhiti rā",
     "bearAvatarLabel": "He pea hoa",
     "squidAvatarLabel": "He ngū e mau ana i ngā pūoro",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Ngā reo Pangea",
     "voiceSample": "Kia ora! Koinei taku tangi.",
     "playVoiceSample": "Whakatangihia tētahi tauira",
-    "noDeviceVoices": "Kāore he reo {language} i tēnei pūrere."
+    "noDeviceVoices": "Kāore he reo {language} i tēnei pūrere.",
+    "addYourPhoto": "Tāpirihia tō whakaahua",
+    "safeProfilePhotoTip": "Kōwhiria he whakaahua e pai ana kia kitea e ō hoa kura. Kāore e tika kia tō kanohi.",
+    "aboutMeSuggestion": "He aha ngā kaupapa e pai ana ki a koe hei kōrerorero? Ngā areareka, ngā kai, ngā waiata, ngā mahere haerenga…",
+    "completeProfileNudge": "Tāpirihia he whakaahua me tētahi kōrero kia mōhio ai ō hoa ki a koe.",
+    "orPickAnAvatar": "rānei kōwhiria he avatar"
 }

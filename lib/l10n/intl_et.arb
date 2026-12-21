@@ -9189,7 +9189,6 @@
     "welcome": "Tere tulemast",
     "courseRequest": "Kursuse taotlus",
     "onboarding": "Sissejuhatus",
-    "selectImageFromDevice": "Vali seadmest pilt",
     "dinoAvatarLabel": "Dinosaurusega, kellel on prillid",
     "bearAvatarLabel": "Sõbralik karu",
     "squidAvatarLabel": "Kalamari, kes kannab kõrvaklappe",
@@ -9224,10 +9223,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10043,5 +10038,10 @@
     "serverVoicesHeader": "Pangea hääled",
     "voiceSample": "Tere! Nii ma kõlan.",
     "playVoiceSample": "Esita näidis",
-    "noDeviceVoices": "Selles seadmes pole {language} hääli."
+    "noDeviceVoices": "Selles seadmes pole {language} hääli.",
+    "addYourPhoto": "Lisa oma foto",
+    "safeProfilePhotoTip": "Vali foto, mida sa ei karda klassikaaslastele näidata. See ei pea olema sinu nägu.",
+    "aboutMeSuggestion": "Millest sulle meeldib rääkida? Hobid, toit, muusika, reisiplaanid…",
+    "completeProfileNudge": "Lisa foto ja kirjeldus, et partnerid saaksid sind tundma õppida.",
+    "orPickAnAvatar": "või vali avatar"
 }

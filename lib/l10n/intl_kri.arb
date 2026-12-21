@@ -1902,7 +1902,6 @@
     "welcome": "Wɛlkɔm",
     "courseRequest": "Kos rikwest",
     "onboarding": "Ɔnbodin",
-    "selectImageFromDevice": "Sɛlɛkt imej frɔm divays",
     "dinoAvatarLabel": "Wan daynɔsɔ wit sɔn-glas",
     "bearAvatarLabel": "Wan frɛnli bia",
     "squidAvatarLabel": "Wan skwid we de wia ɛdfon",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Pangea vɔys dɛn",
     "voiceSample": "Ɛlɔ! Na so mi vɔys de sownd.",
     "playVoiceSample": "Ple wan sampul",
-    "noDeviceVoices": "Dis divays nɔ gɛt {language} vɔys dɛn."
+    "noDeviceVoices": "Dis divays nɔ gɛt {language} vɔys dɛn.",
+    "addYourPhoto": "Ad yu fɔto",
+    "safeProfilePhotoTip": "Pik wan fɔto we yu gladi fɔ mek yu kɔmpin dɛn si. I nɔ nid fɔ bi yu fes.",
+    "aboutMeSuggestion": "Wetin yu lɛk fɔ tɔk bɔt? Hɔbi, it, myuzik, travul plan dɛn…",
+    "completeProfileNudge": "Ad wan fɔto ɛn wan bɛtɛ bɔdi so dat yu patna dɛn go ebul fɔ no yu.",
+    "orPickAnAvatar": "ɔ pik wan avata"
 }

@@ -1902,7 +1902,6 @@
     "welcome": "তরাম্না ওকচরি",
     "courseRequest": "কোর্স রিকুয়েষ্ট",
     "onboarding": "ওনবোর্দিং",
-    "selectImageFromDevice": "দিভাইসতগী ইমেজ খনবীয়ু",
     "dinoAvatarLabel": "চশমা উন্দুনা লৈবা দাইনোসর অমা",
     "bearAvatarLabel": "ফ্রেন্দলী বিয়ার অমা",
     "squidAvatarLabel": "হেদফোন উন্দুনা লৈবা স্কুইদ অমা",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "ꯄꯦꯟꯒꯤꯌꯥ ꯈꯣꯡꯎꯞꯁꯤꯡ",
     "voiceSample": "ꯈꯨꯔꯨꯝꯖꯔꯤ! ꯑꯁꯤꯅꯥ ꯑꯩꯒꯤ ꯈꯣꯡꯎꯞ ꯑꯗꯨ ꯑꯣꯏ꯫",
     "playVoiceSample": "ꯁꯦꯝꯄꯜ ꯑꯃꯥ ꯆꯥꯡꯌꯦꯡꯕꯥ",
-    "noDeviceVoices": "ꯁꯤꯡꯉꯤ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯥ {language} ꯈꯣꯡꯎꯞ ꯑꯃꯠꯇꯥ ꯂꯩꯇꯦ꯫"
+    "noDeviceVoices": "ꯁꯤꯡꯉꯤ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯥ {language} ꯈꯣꯡꯎꯞ ꯑꯃꯠꯇꯥ ꯂꯩꯇꯦ꯫",
+    "addYourPhoto": "Nonggi photo hapu",
+    "safeProfilePhotoTip": "Nonggi classmatessingna ubada nungaijaba photo amakhak khallu. Nonggi mai oiningai toude.",
+    "aboutMeSuggestion": "Nong kari wari sanaba pamba? Hobbies, chak, eshei, chatthok-chattshin plan...",
+    "completeProfileNudge": "Photo ama amasung bio ama hapu aduga partnersingna nangbu khangba ngamgani.",
+    "orPickAnAvatar": "natraga avatar amakhak khallu"
 }

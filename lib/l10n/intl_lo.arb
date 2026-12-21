@@ -1902,7 +1902,6 @@
     "welcome": "ຍິນດີຕ້ອນຮັບ",
     "courseRequest": "ຄໍາຮ້ອງຂໍຫຼັກສູດ",
     "onboarding": "ການເລີ່ມຕົ້ນ",
-    "selectImageFromDevice": "ເລືອກຮູບພາບຈາກອຸປະກອນ",
     "dinoAvatarLabel": "ໄດໂນເສົາໃສ່ແວ່ນຕາກັນແດດ",
     "bearAvatarLabel": "ໝີທີ່ເປັນມິດ",
     "squidAvatarLabel": "ປາໝຶກໃສ່ຫູຟັງ",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "ສຽງ Pangea",
     "voiceSample": "ສະບາຍດີ! ນີ້ຄືສຽງຂອງຂ້ອຍ.",
     "playVoiceSample": "ຫຼິ້ນຕົວຢ່າງ",
-    "noDeviceVoices": "ອຸປະກອນນີ້ບໍ່ມີສຽງ {language}."
+    "noDeviceVoices": "ອຸປະກອນນີ້ບໍ່ມີສຽງ {language}.",
+    "addYourPhoto": "ເພີ່ມຮູບຂອງທ່ານ",
+    "safeProfilePhotoTip": "ເລືອກຮູບທີ່ທ່ານຢາກໃຫ້ໝູ່ຮ່ວມຫ້ອງຮຽນເຫັນ. ບໍ່ຈຳເປັນຕ້ອງເປັນໜ້າຂອງທ່ານ.",
+    "aboutMeSuggestion": "ເຈົ້າມັກລົມກ່ຽວກັບຫຍັງ? ວຽກອະດິເລກ, ອາຫານ, ດົນຕີ, ແຜນການທ່ອງທ່ຽວ...",
+    "completeProfileNudge": "ເພີ່ມຮູບ ແລະ ປະຫວັດຫຍໍ້ ເພື່ອໃຫ້ຄູ່ຮ່ວມງານສາມາດຮູ້ຈັກທ່ານໄດ້.",
+    "orPickAnAvatar": "ຫຼືເລືອກຮູບແທນຕົວ"
 }

@@ -9319,7 +9319,6 @@
     "welcome": "Benvingut",
     "courseRequest": "Sol·licitud de curs",
     "onboarding": "Integració",
-    "selectImageFromDevice": "Selecciona una imatge del dispositiu",
     "dinoAvatarLabel": "Un dinosaure amb ulleres de sol",
     "bearAvatarLabel": "Un ós amigable",
     "squidAvatarLabel": "Un calamar amb auriculars",
@@ -9354,10 +9353,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10173,5 +10168,10 @@
     "serverVoicesHeader": "Veus de Pangea",
     "voiceSample": "Hola! Així és com sono.",
     "playVoiceSample": "Reproduir una mostra",
-    "noDeviceVoices": "Aquest dispositiu no té veus en {language}."
+    "noDeviceVoices": "Aquest dispositiu no té veus en {language}.",
+    "addYourPhoto": "Afegeix la teva foto",
+    "safeProfilePhotoTip": "Tria una foto que et sembli bé que vegin els companys de classe. No cal que sigui la teva cara.",
+    "aboutMeSuggestion": "De què t'agrada parlar? Aficions, menjar, música, plans de viatge...",
+    "completeProfileNudge": "Afegeix una foto i una biografia perquè els companys et puguin conèixer.",
+    "orPickAnAvatar": "o tria un avatar"
 }

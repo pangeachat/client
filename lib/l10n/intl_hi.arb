@@ -9818,7 +9818,6 @@
     "welcome": "स्वागत है",
     "courseRequest": "कोर्स अनुरोध",
     "onboarding": "ऑनबोर्डिंग",
-    "selectImageFromDevice": "डिवाइस से छवि चुनें",
     "dinoAvatarLabel": "सूरज के चश्मे वाला एक डायनासोर",
     "bearAvatarLabel": "एक दोस्ताना भालू",
     "squidAvatarLabel": "हेडफ़ोन पहने एक ऑक्टोपस",
@@ -9853,10 +9852,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10672,5 +10667,10 @@
     "serverVoicesHeader": "पेंजिया आवाज़ें",
     "voiceSample": "नमस्ते! मैं ऐसी आवाज़ करती हूँ।",
     "playVoiceSample": "एक नमूना चलाएँ",
-    "noDeviceVoices": "इस डिवाइस में कोई {language} आवाज़ नहीं है।"
+    "noDeviceVoices": "इस डिवाइस में कोई {language} आवाज़ नहीं है।",
+    "addYourPhoto": "अपनी फ़ोटो जोड़ें",
+    "safeProfilePhotoTip": "एक ऐसी फ़ोटो चुनें जिसे आप सहपाठियों को दिखाने में सहज महसूस करें। यह आपका चेहरा होना ज़रूरी नहीं है।",
+    "aboutMeSuggestion": "आपको किस बारे में बात करना पसंद है? शौक, खाना, संगीत, यात्रा की योजनाएँ…",
+    "completeProfileNudge": "एक फ़ोटो और एक बायो जोड़ें ताकि पार्टनर आपको जान सकें।",
+    "orPickAnAvatar": "या एक अवतार चुनें"
 }

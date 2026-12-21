@@ -9918,7 +9918,6 @@
     "welcome": "Bine ai venit",
     "courseRequest": "Cerere de curs",
     "onboarding": "Integrare",
-    "selectImageFromDevice": "Selectați imaginea de pe dispozitiv",
     "dinoAvatarLabel": "Un dinosaur cu ochelari de soare",
     "bearAvatarLabel": "Un urs prietenos",
     "squidAvatarLabel": "Un calmar care poartă căști",
@@ -9953,10 +9952,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10772,5 +10767,10 @@
     "serverVoicesHeader": "Voci Pangea",
     "voiceSample": "Bună! Așa sun eu.",
     "playVoiceSample": "Redă un exemplu",
-    "noDeviceVoices": "Acest dispozitiv nu are voci {language}."
+    "noDeviceVoices": "Acest dispozitiv nu are voci {language}.",
+    "addYourPhoto": "Adaugă-ți fotografia",
+    "safeProfilePhotoTip": "Alege o fotografie pe care ești de acord să o vadă colegii. Nu trebuie să fie fața ta.",
+    "aboutMeSuggestion": "Despre ce îți place să vorbești? Hobby-uri, mâncare, muzică, planuri de călătorie…",
+    "completeProfileNudge": "Adaugă o fotografie și o descriere pentru ca partenerii să te poată cunoaște.",
+    "orPickAnAvatar": "sau alege un avatar"
 }

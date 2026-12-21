@@ -1902,7 +1902,6 @@
     "welcome": "Welcome",
     "courseRequest": "Hangyo sa kurso",
     "onboarding": "Onboarding",
-    "selectImageFromDevice": "Pagpili og hulagway gikan sa device",
     "dinoAvatarLabel": "Usa ka dinosaur nga naay sunglasses",
     "bearAvatarLabel": "Usa ka mahigalaon nga oso",
     "squidAvatarLabel": "Usa ka nukos nga nagsul-ob og headphones",
@@ -2676,5 +2675,10 @@
     "serverVoicesHeader": "Mga tingog sa Pangea",
     "voiceSample": "Hello! Ingon ani ang akong tingog.",
     "playVoiceSample": "Paminaw og sample",
-    "noDeviceVoices": "Kini nga device walay {language} nga mga tingog."
+    "noDeviceVoices": "Kini nga device walay {language} nga mga tingog.",
+    "addYourPhoto": "Idugang ang imong litrato",
+    "safeProfilePhotoTip": "Pagpili og litrato nga malipay ka nga makita sa imong mga kauban sa klase. Dili kinahanglan nga imong nawong.",
+    "aboutMeSuggestion": "Unsa ang ganahan nimong hisgutan? Mga hilig, pagkaon, musika, mga plano sa biyahe…",
+    "completeProfileNudge": "Idugang ang litrato ug bio aron makaila kanimo ang mga kauban.",
+    "orPickAnAvatar": "o pagpili og avatar"
 }

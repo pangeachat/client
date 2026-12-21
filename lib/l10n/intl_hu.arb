@@ -9295,7 +9295,6 @@
     "welcome": "Üdvözöljük",
     "courseRequest": "Tanfolyam kérelem",
     "onboarding": "Bevezetés",
-    "selectImageFromDevice": "Kép kiválasztása az eszközről",
     "dinoAvatarLabel": "Egy napszemüveges dinoszaurusz",
     "bearAvatarLabel": "Egy barátságos medve",
     "squidAvatarLabel": "Fejhallgatót viselő tintahal",
@@ -9330,10 +9329,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10149,5 +10144,10 @@
     "serverVoicesHeader": "Pangea hangok",
     "voiceSample": "Szia! Így hangzom.",
     "playVoiceSample": "Minta lejátszása",
-    "noDeviceVoices": "Ez az eszköz nem rendelkezik {language} hangokkal."
+    "noDeviceVoices": "Ez az eszköz nem rendelkezik {language} hangokkal.",
+    "addYourPhoto": "Fénykép hozzáadása",
+    "safeProfilePhotoTip": "Válassz egy fotót, amit szívesen megmutatsz az osztálytársaidnak. Nem kell, hogy az arcod legyen rajta.",
+    "aboutMeSuggestion": "Miről szeretsz beszélgetni? Hobbi, ételek, zene, utazási tervek…",
+    "completeProfileNudge": "Adj hozzá egy fotót és egy bemutatkozást, hogy a partnerek megismerhessenek.",
+    "orPickAnAvatar": "vagy válassz avatart"
 }

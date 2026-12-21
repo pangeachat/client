@@ -5442,7 +5442,6 @@
     },
     "notYou": "Not you?",
     "userRole": "Role",
-    "selectImageFromDevice": "Select image from device",
     "dinoAvatarLabel": "A dinosaur with sunglasses",
     "bearAvatarLabel": "A friendly bear",
     "squidAvatarLabel": "A squid wearing headphones",
@@ -7205,5 +7204,25 @@
                 "type": "String"
             }
         }
+    },
+    "aboutMeSuggestion": "What do you like to talk about? Hobbies, food, music, travel plans…",
+    "@aboutMeSuggestion": {
+        "description": "Example text in the empty bio field, suggesting topics that give a conversation partner something to talk about."
+    },
+    "addYourPhoto": "Add your photo",
+    "@addYourPhoto": {
+        "description": "Button on the sign-up profile page that opens the device's photos to pick a profile picture."
+    },
+    "orPickAnAvatar": "or pick an avatar",
+    "@orPickAnAvatar": {
+        "description": "Shown above the row of preset avatars, as the alternative to adding your own photo."
+    },
+    "safeProfilePhotoTip": "Pick a photo you're happy for classmates to see. It doesn't have to be your face.",
+    "@safeProfilePhotoTip": {
+        "description": "Safety guidance under the profile picture choices on the sign-up profile page."
+    },
+    "completeProfileNudge": "Add a photo and a bio so partners can get to know you.",
+    "@completeProfileNudge": {
+        "description": "Reminder on the learner's own profile page while they have no photo of their own or no bio."
     }
 }

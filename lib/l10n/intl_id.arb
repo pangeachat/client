@@ -9265,7 +9265,6 @@
     "welcome": "Selamat datang",
     "courseRequest": "Permintaan kursus",
     "onboarding": "Pengenalan",
-    "selectImageFromDevice": "Pilih gambar dari perangkat",
     "dinoAvatarLabel": "Seekor dinosaurus dengan kacamata hitam",
     "bearAvatarLabel": "Seekor beruang yang ramah",
     "squidAvatarLabel": "Seekor cumi-cumi yang mengenakan headphone",
@@ -9300,10 +9299,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10119,5 +10114,10 @@
     "serverVoicesHeader": "Suara Pangea",
     "voiceSample": "Halo! Begini suara saya.",
     "playVoiceSample": "Putar contoh",
-    "noDeviceVoices": "Perangkat ini tidak memiliki suara {language}."
+    "noDeviceVoices": "Perangkat ini tidak memiliki suara {language}.",
+    "addYourPhoto": "Tambahkan fotomu",
+    "safeProfilePhotoTip": "Pilih foto yang kamu tidak keberatan dilihat teman sekelas. Tidak harus wajahmu.",
+    "aboutMeSuggestion": "Apa yang ingin kamu bicarakan? Hobi, makanan, musik, rencana perjalanan...",
+    "completeProfileNudge": "Tambahkan foto dan bio agar teman bisa mengenalmu.",
+    "orPickAnAvatar": "atau pilih avatar"
 }
