@@ -4,30 +4,8 @@
 // network. Nothing is locked anymore; progression only ranks (#7186). Design:
 // quests.instructions.md.
 
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/quests/activity_family.dart';
-
-/// The XP a learner must earn under a Mission for it to count as complete
-/// (#9420) when the course sets no override: the Standard preset. Lowered
-/// together with [kGoalXp] (#9601) to stay generally balanced. The instructor
-/// picks a preset or a custom value in the admin dashboard (org
-/// admin-dash doc, "Teacher surfaces in the client").
-const int kDefaultXpToCompleteObjective = 1000;
-
-/// The XP a new course is created asking for on each Can-Do (admin-dash#569).
-/// Saved on the course, so [kDefaultXpToCompleteObjective] still holds for
-/// every course made before this that never set a number.
-const int kNewCourseXpToCompleteObjective = 2000;
-
-/// The XP one star stands for: a learner has one star on a Can-Do for each of
-/// these in their best total on it, whatever number a course asks for (#10087).
-const int kXpPerStar = 1000;
-
-/// What one fully earned activity goal pays in a session played on Easy. The
-/// harder levels pay a multiple of it (`PlayLevel.goalXp`, #10231), and each
-/// session saves its own figure when it starts (`Room.goalXp`). Lowered
-/// together with [kDefaultXpToCompleteObjective] (#9601) to stay generally
-/// balanced.
-const int kGoalXp = 50;
 
 /// One course's ordered objective sequence and the activities that satisfy each
 /// objective, plus the XP threshold that completes an objective. Built from a

@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
-import 'package:fluffychat/features/quests/lo_progression.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'activity_session_fixtures.dart';
 import 'get_test_client.dart';

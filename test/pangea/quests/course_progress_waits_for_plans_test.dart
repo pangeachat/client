@@ -19,6 +19,7 @@ import 'package:fluffychat/features/activity_sessions/activity_session_constants
 import 'package:fluffychat/features/analytics/analytics_constants.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
@@ -27,7 +28,6 @@ import 'package:fluffychat/features/quests/can_do_progress.dart';
 import 'package:fluffychat/features/quests/can_do_stars.dart';
 import 'package:fluffychat/features/quests/course_progress_event.dart';
 import 'package:fluffychat/features/quests/course_progress_writer.dart';
-import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';

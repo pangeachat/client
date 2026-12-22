@@ -1,4 +1,4 @@
-import 'package:fluffychat/features/quests/lo_progression.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
@@ -87,11 +87,7 @@ enum PlayLevel {
   /// What one fully earned goal pays in a session started at this level, for
   /// the session to save. A session's own figure is read from the session
   /// (`Room.goalXp`), never from its level.
-  int get goalXp => switch (this) {
-    easy => kGoalXp,
-    medium => 2 * kGoalXp,
-    hard => 3 * kGoalXp,
-  };
+  int get goalXp => goalXpAt(this);
 
   /// Reads a session's saved `goal_xp`: [kGoalXp] when it is absent, as in a
   /// session made before goals paid by level, or no level's figure.

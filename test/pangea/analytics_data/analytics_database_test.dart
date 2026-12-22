@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-import 'package:fluffychat/features/analytics/analytics_constants.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_entry.dart';
@@ -872,7 +872,7 @@ void main() {
         testLang,
       );
       final total = [...vocab, ...morph].fold(0, (t, c) => t + c.points);
-      expect(total, AnalyticsConstants.xpForFlower + 15 + 20);
+      expect(total, kXpForFlower + 15 + 20);
     });
   });
 

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/analytics/analytics_constants.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_level_enum.dart';
@@ -12,6 +13,7 @@ import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics/saved_analytics_extension.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_settings_extension.dart';
 import 'package:fluffychat/features/analytics_data/construct_merge_table.dart';
@@ -36,9 +38,10 @@ const regenerateCommand =
     'flutter test --dart-define=UPDATE_ANALYTICS_PARITY_FIXTURES=true '
     'test/pangea/analytics_parity/generate_expected_results_test.dart';
 
-/// Bump when the expected results' SHAPE changes (keys added, renamed or removed), so a
-/// consumer can refuse a file it does not understand. A formula change alone
-/// changes values, not the schema.
+/// Bump when the expected results' SHAPE changes in a way a consumer has to
+/// know about (keys renamed or removed), so it can refuse a file it does not
+/// understand. An added key changes nothing for a reader of the others, and a
+/// formula change alone changes values, not the schema.
 const expectedResultsSchemaVersion = 1;
 
 /// The lib/ files whose formulas the expected results exercise. A change to any of
@@ -50,6 +53,7 @@ const formulaSources = [
   'lib/features/analytics/constructs_model.dart',
   'lib/features/analytics/analytics_constants.dart',
   'lib/features/analytics/saved_analytics_extension.dart',
+  'lib/features/analytics/xp_values.dart',
   'lib/features/analytics_data/analytics_data_service.dart',
   'lib/features/analytics_data/analytics_settings_model.dart',
   'lib/features/analytics_data/construct_merge_table.dart',
@@ -98,9 +102,15 @@ Future<Map<String, dynamic>> buildExpectedResults() async {
               '$regenerateCommand',
           'formula_sources': formulaSources,
           'constants': {
-            'xpForGreens': AnalyticsConstants.xpForGreens,
-            'xpForFlower': AnalyticsConstants.xpForFlower,
+            'xpForGreens': kXpForGreens,
+            'xpForFlower': kXpForFlower,
             'levelCurveD': DerivedAnalyticsDataModel.D,
+            'goalXpByLevel': {
+              for (final level in PlayLevel.values) level.value: level.goalXp,
+            },
+            'xpPerStar': kXpPerStar,
+            'defaultXpPerCanDo': kDefaultXpToCompleteObjective,
+            'newCourseXpPerCanDo': kNewCourseXpToCompleteObjective,
           },
           'use_types': [
             for (final t in ConstructUseTypeEnum.values)

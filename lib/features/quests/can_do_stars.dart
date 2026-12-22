@@ -1,8 +1,8 @@
 import 'dart:math';
 
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/quests/can_do_totals.dart';
 import 'package:fluffychat/features/quests/course_progress_event.dart';
-import 'package:fluffychat/features/quests/lo_progression.dart';
 
 /// A learner's best on one Can-Do: the most XP they have ever had on it, and
 /// their stars for it. Neither ever goes down.

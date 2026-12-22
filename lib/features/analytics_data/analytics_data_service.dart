@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
-import 'package:fluffychat/features/analytics/analytics_constants.dart';
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
@@ -14,6 +13,7 @@ import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database_builder.dart';
 import 'package:fluffychat/features/analytics_data/analytics_sync_controller.dart';
@@ -161,7 +161,7 @@ class AnalyticsDataService {
     );
   }
 
-  static const int _morphUnlockXP = AnalyticsConstants.xpForGreens;
+  static const int _morphUnlockXP = kXpForGreens;
 
   int _cacheVersion = 0;
   int _derivedCacheVersion = -1;
@@ -1162,7 +1162,7 @@ class AnalyticsDataService {
   /// Total XP over per-row uncapped xp [sums]: rows are grouped by their
   /// merge-table canonical id ([resolve]), groups whose canonical is blocked or
   /// invalid are dropped, and each remaining group contributes
-  /// `min(sum, xpForFlower)` — exactly what summing [ConstructUses.points]
+  /// `min(sum, kXpForFlower)` — exactly what summing [ConstructUses.points]
   /// over [getAggregatedConstructs] yields.
   @visibleForTesting
   static int foldTotalXP(
@@ -1178,7 +1178,7 @@ class AnalyticsDataService {
     }
     var total = 0;
     for (final xp in byCanonical.values) {
-      total += min(xp, AnalyticsConstants.xpForFlower);
+      total += min(xp, kXpForFlower);
     }
     return total;
   }
