@@ -11,10 +11,13 @@ class InstructionSettings {
   /// [InstructionsEnum.toString()]. Allows mid-tutorial resume.
   final Map<String, int> tutorialStepProgress;
 
-  const InstructionSettings({
-    this.instructions = const {},
-    this.tutorialStepProgress = const {},
-  });
+  /// Copies both maps: the setters below change them in place, and a constant
+  /// map would make every tutorial save throw (#10252).
+  InstructionSettings({
+    Map<String, bool> instructions = const {},
+    Map<String, int> tutorialStepProgress = const {},
+  }) : instructions = Map.of(instructions),
+       tutorialStepProgress = Map.of(tutorialStepProgress);
 
   factory InstructionSettings.fromJson(Map<String, dynamic> json) {
     final Map<String, bool> instructions = {};

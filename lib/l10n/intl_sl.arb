@@ -1704,7 +1704,7 @@
     "inviteDesc": "Po uporabniškem imenu, po kodi ali povezavi",
     "editCourseDesc": "Tukaj lahko uredite naslov tečaja, opis itd.",
     "permissionsDesc": "Nastavite dovoljenja, kot so kdo lahko povabi uporabnike, pošlje sporočila, ustvari klepete itd.",
-    "deleteDesc": "Samo skrbniki lahko izbrišejo tečaj. To je uničujoča dejanje, ki odstrani vse uporabnike in izbriše vse izbrane klepete znotraj tečaja. Bodite previdni.",
+    "deleteDesc": "Samo lastnik tečaja lahko izbriše tečaj. To je uničujoče dejanje, ki odstrani vse uporabnike in izbriše vse izbrane klepete znotraj tečaja. Nadaljujte previdno.",
     "whatNow": "Kaj zdaj?",
     "chooseNextActivity": "Izberi svojo naslednjo dejavnost!",
     "letsGo": "Gremo",
@@ -6971,7 +6971,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Vrnite se jutri za posodobitve aktivnosti.",
     "languageMismatchTitle": "Neujemanje jezika",
     "languageMismatchDesc": "Vaš ciljni jezik se ne ujema z jezikom te aktivnosti. Posodobiti ciljni jezik?",
     "reportWordIssueTooltip": "Prijavi težavo z informacijami o besedi",
@@ -6983,10 +6982,6 @@
     "leaveDesc": "Zapusti ta prostor in vse klepete znotraj njega",
     "selectAll": "Izberi vse",
     "deselectAll": "Prekliči izbor vseh",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10131,7 +10126,6 @@
     "welcome": "Dobrodošli",
     "courseRequest": "Zahteva za tečaj",
     "onboarding": "Uvod",
-    "selectImageFromDevice": "Izberite sliko iz naprave",
     "dinoAvatarLabel": "Dinozaver s sončnimi očali",
     "bearAvatarLabel": "Prijazen medved",
     "squidAvatarLabel": "Hobotnica z slušalkami",
@@ -10166,10 +10160,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10361,7 +10351,7 @@
     "audioOnMessageClickToolName": "Ob kliku na sporočilo",
     "audioOnMessageClickDescription": "Prebere sporočilo na glas v vašem ciljnem jeziku, ko kliknete nanj.",
     "audioSettingDisabledTitle": "Zvok {toolName} je onemogočen",
-    "audioSettingDisabledBody": "Zvok {toolName} lahko omogočite v nastavitvah učenja",
+    "audioSettingDisabledBody": "Zvok za {toolName} lahko omogočite v nastavitvah zvoka.",
     "audioSettingDisabledEnable": "Omogoči",
     "rejoinedTheActivity": "🔄 {username} se je znova pridružil tej dejavnosti",
     "shareAnalytics": "Deli analitiko",
@@ -10975,5 +10965,27 @@
     "callMicrophoneAskMessage": "Pangea Chat potrebuje vaš mikrofon za klice. Tapnite za dovoljenje.",
     "courseInviteWelcomeHint": "Vaš tečaj čaka. Ustvarite svoj račun z {email}.",
     "courseInviteSignupHint": "Vaš tečaj je bil nastavljen za {email}.",
-    "invitedEmailFieldHint": "To je naslov, na katerega je bilo poslano povabilo na tečaj."
+    "invitedEmailFieldHint": "To je naslov, na katerega je bilo poslano povabilo na tečaj.",
+    "modeTipVoiceMessage": "Poskusite poslati glasovno sporočilo: izgovorjene besede prinesejo dodatne XP.",
+    "modeTipWordEmoji": "Tapnite besedo in ji dodajte emoji, da si prislužite dodatne XP.",
+    "voiceAuto": "Samodejno",
+    "voiceAutoDescription": "Najboljši glas, ki ga lahko najdemo za vas",
+    "deviceVoicesHeader": "V tej napravi",
+    "deviceVoicesNote": "Za besede in branje na glas. Gumb Poslušaj ohrani glas Pangea.",
+    "serverVoicesHeader": "Glasovi Pangea",
+    "voiceSample": "Živjo! Tako zvenim.",
+    "playVoiceSample": "Predvajaj vzorec",
+    "noDeviceVoices": "Ta naprava nima glasov {language}.",
+    "addYourPhoto": "Dodaj svojo fotografijo",
+    "safeProfilePhotoTip": "Izberi fotografijo, ki jo lahko vidijo sošolci. Ni nujno, da je to tvoj obraz.",
+    "aboutMeSuggestion": "O čem se rad/-a pogovarjaš? Hobiji, hrana, glasba, potovalni načrti …",
+    "completeProfileNudge": "Dodaj fotografijo in biografijo, da te bodo partnerji lahko spoznali.",
+    "orPickAnAvatar": "ali izberi avatar",
+    "deviceOutOfStorageTitle": "V vaši napravi je zmanjkalo prostora",
+    "deviceOutOfStorageBody": "Pangea Chat potrebuje nekaj prostega prostora za odpiranje klepetov. Izbrišite fotografije, videoposnetke ali aplikacije, ki jih ne potrebujete, nato tapnite {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat ne more odpreti vaših klepetov",
+    "deviceStorageFailedBody": "Nekaj v tej napravi je Pangea Chatu preprečilo odpiranje shranjenih podatkov. Tapnite {button}. Če to ne deluje, znova zaženite napravo in znova odprite Pangea Chat.",
+    "owner": "Lastnik",
+    "makeOwnerDescription": "Ko tega uporabnika določite za lastnika, lahko odstrani skrbnike in določi druge lastnike, vi pa tega morda ne boste mogli razveljaviti.",
+    "removeOwnerDescription": "Znižanje ravni dovoljenj tega uporabnika bo odstranilo lastniške privilegije, tako da ne bo mogel več odstranjevati skrbnikov ali ustvarjati drugih lastnikov."
 }

@@ -3425,7 +3425,7 @@
     "inviteDesc": "Ar lietotājvārdu, ar kodu vai saiti",
     "editCourseDesc": "Šeit jūs varat rediģēt kursa nosaukumu, aprakstu utt.",
     "permissionsDesc": "Iestatiet atļaujas, piemēram, kas var uzaicināt lietotājus, sūtīt ziņojumus, veidot čatus utt.",
-    "deleteDesc": "Tikai administratori var dzēst kursu. Šī ir postoša darbība, kas izdzēš visus lietotājus un dzēš visus atlasītos čatus kursā. Esiet uzmanīgs.",
+    "deleteDesc": "Tikai kursa īpašnieks var dzēst kursu. Šī ir neatgriezeniska darbība, kas noņem visus lietotājus un dzēš visas atlasītās tērzēšanas sarunas kursā. Rīkojieties piesardzīgi.",
     "whatNow": "Kas tagad?",
     "chooseNextActivity": "Izvēlies nākamo aktivitāti!",
     "letsGo": "Ejam",
@@ -6212,7 +6212,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Pārbaudiet rīt, lai saņemtu aktivitātes atjauninājumus.",
     "languageMismatchTitle": "Valodu neatbilstība",
     "languageMismatchDesc": "Jūsu mērķa valoda neatbilst šīs aktivitātes valodai. Vai vēlaties atjaunināt savu mērķa valodu?",
     "reportWordIssueTooltip": "Ziņot par vārda informācijas problēmu",
@@ -6224,10 +6223,6 @@
     "leaveDesc": "Atstājiet šo telpu un visas tajā esošās sarunas",
     "selectAll": "Izvēlēties visu",
     "deselectAll": "Izņemt izvēli no visa",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -9192,7 +9187,6 @@
     "welcome": "Laipni lūdzam",
     "courseRequest": "Kursa pieprasījums",
     "onboarding": "Iepazīšanās",
-    "selectImageFromDevice": "Izvēlieties attēlu no ierīces",
     "dinoAvatarLabel": "Dinozaurs ar saulesbrillēm",
     "bearAvatarLabel": "Draudzīgs lācis",
     "squidAvatarLabel": "Astoņkājis ar austiņām",
@@ -9227,10 +9221,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9422,7 +9412,7 @@
     "audioOnMessageClickToolName": "Par ziņas klikšķi",
     "audioOnMessageClickDescription": "Nolasīt ziņu skaļi jūsu mērķa valodā, kad uz tās noklikšķināt.",
     "audioSettingDisabledTitle": "{toolName} audio ir atspējots",
-    "audioSettingDisabledBody": "Jūs varat iespējot {toolName} audio savos mācību iestatījumos",
+    "audioSettingDisabledBody": "Varat iespējot {toolName} audio savos audio iestatījumos",
     "audioSettingDisabledEnable": "Iespējot",
     "rejoinedTheActivity": "🔄 {username} atkal pievienojās šai aktivitātei",
     "shareAnalytics": "Koplietot analīzi",
@@ -10036,5 +10026,27 @@
     "callMicrophoneAskMessage": "Lai veiktu zvanus, Pangea Chat ir nepieciešams jūsu mikrofons. Pieskarieties, lai atļautu.",
     "courseInviteWelcomeHint": "Jūsu kurss gaida. Izveidojiet kontu ar {email}.",
     "courseInviteSignupHint": "Jūsu kurss tika iestatīts uz {email}.",
-    "invitedEmailFieldHint": "Šī ir adrese, uz kuru tika nosūtīts jūsu kursa ielūgums."
+    "invitedEmailFieldHint": "Šī ir adrese, uz kuru tika nosūtīts jūsu kursa ielūgums.",
+    "modeTipVoiceMessage": "Mēģiniet nosūtīt balss ziņu: runātie vārdi nopelna papildu XP.",
+    "modeTipWordEmoji": "Pieskarieties vārdam un piešķiriet tam emocijzīmi, lai nopelnītu papildu XP.",
+    "voiceAuto": "Automātiski",
+    "voiceAutoDescription": "Labākā balss, ko varam atrast",
+    "deviceVoicesHeader": "Šajā ierīcē",
+    "deviceVoicesNote": "Vārdiem un lasīšanai. Klausīšanās poga saglabā Pangea balsi.",
+    "serverVoicesHeader": "Pangea balsis",
+    "voiceSample": "Sveiki! Tā es skanu.",
+    "playVoiceSample": "Atskaņot paraugu",
+    "noDeviceVoices": "Šajā ierīcē nav {language} balsu.",
+    "addYourPhoto": "Pievienojiet savu fotoattēlu",
+    "safeProfilePhotoTip": "Izvēlieties fotoattēlu, ko vēlaties, lai redzētu klasesbiedri. Tam nav jābūt jūsu sejai.",
+    "aboutMeSuggestion": "Par ko tev patīk runāt? Hobiji, ēdiens, mūzika, ceļojumu plāni...",
+    "completeProfileNudge": "Pievienojiet fotoattēlu un biogrāfiju, lai partneri varētu jūs iepazīt.",
+    "orPickAnAvatar": "vai izvēlieties iemiesojumu",
+    "deviceOutOfStorageTitle": "Jūsu ierīcē nav vietas",
+    "deviceOutOfStorageBody": "Lai atvērtu jūsu tērzēšanas sarunas, Pangea Chat ir nepieciešama brīva vieta. Izdzēsiet fotoattēlus, videoklipus vai lietotnes, kas jums nav vajadzīgas, pēc tam pieskarieties {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat nevar atvērt jūsu tērzēšanas sarunas",
+    "deviceStorageFailedBody": "Kaut kas šajā ierīcē neļāva Pangea Chat atvērt saglabātos datus. Pieskarieties {button}. Ja tas nedarbojas, restartējiet ierīci un vēlreiz atveriet Pangea Chat.",
+    "owner": "Īpašnieks",
+    "makeOwnerDescription": "Kad esat iecēlis šo lietotāju par īpašnieku, viņš varēs noņemt administratorus un iecelt citus īpašniekus, un jūs, iespējams, nevarēsiet to atsaukt.",
+    "removeOwnerDescription": "Samazinot šī lietotāja atļauju līmeni, tiks atņemtas īpašnieka privilēģijas, tāpēc viņš vairs nevarēs noņemt administratorus vai iecelt citus īpašniekus."
 }

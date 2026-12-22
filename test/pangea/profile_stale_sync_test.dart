@@ -233,6 +233,43 @@ void main() {
     expect(user.profile.userSettings.targetLanguage, 'es');
   });
 
+  // #10252: a profile written elsewhere, with no tutorial settings, then a
+  // profile save, then tutorial saves in the same session.
+  test('a profile without tutorial settings saves tutorial progress after a '
+      'profile save', () async {
+    await sync(
+      profile: {
+        UserConstants.userSettings: {
+          ModelKey.sourceLanguage: 'en',
+          ModelKey.targetLanguage: 'es',
+        },
+      },
+    );
+    await user.updateProfile(
+      (profile) => profile.copyWith(
+        userSettings: profile.userSettings.copyWith(
+          sourceLanguage: 'es',
+          targetLanguage: 'en',
+        ),
+      ),
+    );
+
+    await user.updateProfile((profile) {
+      profile.instructionSettings.setStepProgress(
+        InstructionsEnum.welcomeTutorial,
+        1,
+      );
+      return profile;
+    });
+    await markSeen(InstructionsEnum.worldMapTutorial);
+
+    final saved = saves.last[UserConstants.instructionsSettings] as Map;
+    expect(saved[InstructionsEnum.worldMapTutorial.toString()], isTrue);
+    expect(saved['tutorialStepProgress'], {
+      InstructionsEnum.welcomeTutorial.toString(): 1,
+    });
+  });
+
   test('a refused save is not waited for', () async {
     refuseSaves = true;
     await expectLater(

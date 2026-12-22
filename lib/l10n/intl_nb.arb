@@ -3346,7 +3346,7 @@
     "inviteDesc": "Med brukernavn, kode eller lenke",
     "editCourseDesc": "Her kan du redigere kursnavn, beskrivelse, osv.",
     "permissionsDesc": "Sett tillatelser som hvem som kan invitere brukere, sende meldinger, opprette chatter, osv.",
-    "deleteDesc": "Bare administratorer kan slette et kurs. Dette er en ødeleggende handling som fjerner alle brukere og sletter alle valgte chatter innen kurset. Vær forsiktig.",
+    "deleteDesc": "Kun kurseieren kan slette et kurs. Dette er en destruktiv handling som fjerner alle brukere og sletter alle valgte chatter innenfor kurset. Fortsett med forsiktighet.",
     "whatNow": "Hva nå?",
     "chooseNextActivity": "Velg din neste aktivitet!",
     "letsGo": "La oss dra",
@@ -6268,7 +6268,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Sjekk igjen i morgen for oppdateringer om aktiviteten.",
     "languageMismatchTitle": "Språkavvik",
     "languageMismatchDesc": "Mål språket ditt stemmer ikke overens med språket for denne aktiviteten. Vil du oppdatere målspråket?",
     "reportWordIssueTooltip": "Rapporter problem med ordinformasjon",
@@ -6280,10 +6279,6 @@
     "leaveDesc": "Forlat dette rommet og alle chatter i det",
     "selectAll": "Velg alle",
     "deselectAll": "Fjern valg av alle",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -9249,7 +9244,6 @@
     "welcome": "Velkommen",
     "courseRequest": "Kursforespørsel",
     "onboarding": "Introduksjon",
-    "selectImageFromDevice": "Velg bilde fra enheten",
     "dinoAvatarLabel": "En dinosaur med solbriller",
     "bearAvatarLabel": "En vennlig bjørn",
     "squidAvatarLabel": "En blekksprut med hodetelefoner",
@@ -9284,10 +9278,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9479,7 +9469,7 @@
     "audioOnMessageClickToolName": "Ved meldingsklikk",
     "audioOnMessageClickDescription": "Les en melding høyt på målspråket ditt når du klikker på den.",
     "audioSettingDisabledTitle": "{toolName}-lyd deaktivert",
-    "audioSettingDisabledBody": "Du kan aktivere {toolName}-lyd i læringsinnstillingene dine",
+    "audioSettingDisabledBody": "Du kan aktivere {toolName}-lyd i lydinnstillingene dine",
     "audioSettingDisabledEnable": "Aktiver",
     "rejoinedTheActivity": "🔄 {username} ble med i denne aktiviteten igjen",
     "shareAnalytics": "Del analyser",
@@ -10093,5 +10083,27 @@
     "callMicrophoneAskMessage": "Pangea Chat trenger mikrofonen din for samtaler. Trykk for å tillate.",
     "courseInviteWelcomeHint": "Kurset ditt venter. Opprett kontoen din med {email}.",
     "courseInviteSignupHint": "Kurset ditt ble satt opp for {email}.",
-    "invitedEmailFieldHint": "Dette er adressen kursinvitasjonen din ble sendt til."
+    "invitedEmailFieldHint": "Dette er adressen kursinvitasjonen din ble sendt til.",
+    "modeTipVoiceMessage": "Prøv å sende en talemelding: talte ord gir ekstra XP.",
+    "modeTipWordEmoji": "Trykk på et ord og gi det en emoji for å tjene ekstra XP.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Den beste stemmen vi kan finne for deg",
+    "deviceVoicesHeader": "På denne enheten",
+    "deviceVoicesNote": "For ord og høytlesing. Lytt-knappen beholder en Pangea-stemme.",
+    "serverVoicesHeader": "Pangea-stemmer",
+    "voiceSample": "Hei! Slik høres jeg ut.",
+    "playVoiceSample": "Spill av et eksempel",
+    "noDeviceVoices": "Denne enheten har ingen {language}-stemmer.",
+    "addYourPhoto": "Legg til bildet ditt",
+    "safeProfilePhotoTip": "Velg et bilde du er komfortabel med at klassekameratene ser. Det trenger ikke å være ansiktet ditt.",
+    "aboutMeSuggestion": "Hva liker du å snakke om? Hobbyer, mat, musikk, reiseplaner …",
+    "completeProfileNudge": "Legg til et bilde og en biografi slik at partnere kan bli kjent med deg.",
+    "orPickAnAvatar": "eller velg en avatar",
+    "deviceOutOfStorageTitle": "Enheten din har ikke nok lagringsplass",
+    "deviceOutOfStorageBody": "Pangea Chat trenger litt ledig plass for å åpne chattene dine. Slett bilder, videoer eller apper du ikke trenger, og trykk deretter på {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat kan ikke åpne chattene dine",
+    "deviceStorageFailedBody": "Noe på denne enheten hindret Pangea Chat i å åpne dataene den lagret. Trykk på {button}. Hvis det ikke fungerer, start enheten på nytt og åpne Pangea Chat igjen.",
+    "owner": "Eier",
+    "makeOwnerDescription": "Når du gjør denne brukeren til eier, kan de fjerne administratorer og gjøre andre til eiere, og du kan kanskje ikke angre dette.",
+    "removeOwnerDescription": "Å senke denne brukerens tillatelsesnivå vil fjerne eierrettigheter, slik at de ikke lenger kan fjerne administratorer eller gjøre andre til eiere."
 }

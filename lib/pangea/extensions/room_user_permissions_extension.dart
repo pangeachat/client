@@ -11,6 +11,25 @@ extension UserPermissionsRoomExtension on Room {
       client.userID != null &&
       ownPowerLevel >= SpaceConstants.powerLevelOfAdmin;
 
+  /// Whether the user is at the room's highest power level, ties included:
+  /// a course's owner (150), or on a course with no owner one of its admins
+  /// (100). Only they can delete the course: the Synapse module's delete
+  /// check (`user_has_highest_power_level`), read the same way. Every listed
+  /// level counts, `users_default` (0 when absent) is the floor, and a room
+  /// with no power levels, or levels that are not whole numbers, is false.
+  bool get holdsHighestPowerLevel {
+    final userId = client.userID;
+    final content = getState(EventTypes.RoomPowerLevels)?.content;
+    if (userId == null || content == null) return false;
+    final usersDefault = content['users_default'] ?? 0;
+    final users = content['users'] ?? const {};
+    if (usersDefault is! int || users is! Map) return false;
+    final levels = [usersDefault, ...users.values];
+    if (levels.any((level) => level is! int)) return false;
+    final highest = levels.cast<int>().reduce((a, b) => a > b ? a : b);
+    return (users[userId] ?? usersDefault) as int >= highest;
+  }
+
   /// False for a signed-out account: the SDK's [canInvite] reads
   /// `client.userID!`, and the course page's participant list can still build
   /// through logout (CLIENT-F1F).

@@ -7,7 +7,7 @@ description: "Client word-level TTS — Pro gate, known-good-voice gate (native 
 
 Word- and token-level pronunciation audio: the learner taps a word (word card, token overlay, vocab details) and hears it spoken. Owned by [`TtsController`](../../lib/routes/chat/events/text_to_speech/tts_controller.dart); triggered from the audio affordance in [`phonetic_transcription_widget.dart`](../../lib/routes/chat/events/phonetic_transcription/phonetic_transcription_widget.dart) and the vocab and choice surfaces. Scope is isolated word/token playback.
 
-Every `TtsController.tryToSpeak` call declares a `TtsUseCase` (words / choices / newMessage / messageClick / voiceReply). All but [`voiceReply`](message-read-aloud.instructions.md#voice-mode), which is ungated on purpose, map to a per-surface audio toggle in the Audio section of learning settings. When the toggle is off, nothing plays; explicit audio buttons (those passing a `targetID` + context) show `TtsDisabledPopup` pointing to settings.
+Every `TtsController.tryToSpeak` call declares a `TtsUseCase` (words / choices / newMessage / messageClick / voiceReply). All but [`voiceReply`](message-read-aloud.instructions.md#voice-mode), which is ungated on purpose, map to a per-surface audio toggle in Audio settings. When the toggle is off, nothing plays; explicit audio buttons (those passing a `targetID` + context) show `TtsDisabledPopup` pointing to settings.
 
 Two audio sources back the feature:
 
@@ -82,6 +82,6 @@ Backend audio is cached client-side in [`text_to_speech_repo.dart`](../../lib/ro
 
 ## Optional override setting
 
-Automatic routing (above) is the default and needs no user action; a setting the user must discover would leave the common case unaddressed. A manual override MAY be added in learning settings for users who want to force device audio (offline, latency, data) or force backend — e.g. *Pronunciation audio: Auto / High-quality / Device*, default **Auto**. It is an override on top of automatic routing, not a precondition for it.
+Automatic routing (above) is the default and needs no user action; a setting the user must discover would leave the common case unaddressed. A manual override MAY be added to Audio settings for users who want to force device audio (offline, latency, data) or force backend — e.g. *Pronunciation audio: Auto / High-quality / Device*, default **Auto**. It is an override on top of automatic routing, not a precondition for it.
 
 Because forcing backend audio depends on backend TTS, such a control is a **Pro feature**: show a "Pro Only" affordance and open subscription management on tap for unsubscribed users, consistent with other paid tools.

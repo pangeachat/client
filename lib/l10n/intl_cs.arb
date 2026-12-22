@@ -3061,7 +3061,7 @@
     "inviteDesc": "Podle uživatelského jména, kódu nebo odkazu",
     "editCourseDesc": "Zde můžete upravit název kurzu, popis atd.",
     "permissionsDesc": "Nastavte oprávnění, například kdo může zvát uživatele, posílat zprávy, vytvářet chaty atd.",
-    "deleteDesc": "Pouze správci mohou smazat kurz. Jedná se o destruktivní akci, která odstraní všechny uživatele a smaže všechny vybrané chaty v kurzu. Postupujte opatrně.",
+    "deleteDesc": "Kurz může smazat pouze jeho vlastník. Jedná se o destruktivní akci, která odstraní všechny uživatele a smaže všechny vybrané chaty v rámci kurzu. Postupujte opatrně.",
     "whatNow": "Co teď?",
     "chooseNextActivity": "Vyberte si další aktivitu!",
     "letsGo": "Jdeme na to",
@@ -6534,7 +6534,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Zítra se vraťte pro aktualizace aktivit.",
     "languageMismatchTitle": "Neshoda jazyka",
     "languageMismatchDesc": "Váš cílový jazyk se neshoduje s jazykem této aktivity. Chcete aktualizovat svůj cílový jazyk?",
     "reportWordIssueTooltip": "Nahlásit problém s informacemi o slově",
@@ -6546,10 +6545,6 @@
     "leaveDesc": "Opustit tento prostor a všechny chaty v něm",
     "selectAll": "Vybrat vše",
     "deselectAll": "Zrušit výběr všeho",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -9680,7 +9675,6 @@
     "welcome": "Vítejte",
     "courseRequest": "Žádost o kurz",
     "onboarding": "Úvodní školení",
-    "selectImageFromDevice": "Vybrat obrázek z zařízení",
     "dinoAvatarLabel": "Dinosaur s brýlemi",
     "bearAvatarLabel": "Přátelský medvěd",
     "squidAvatarLabel": "Chobotnice s sluchátky",
@@ -9715,10 +9709,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9910,7 +9900,7 @@
     "audioOnMessageClickToolName": "Při kliknutí na zprávu",
     "audioOnMessageClickDescription": "Přečíst zprávu nahlas ve vašem cílovém jazyce, když na ni kliknete.",
     "audioSettingDisabledTitle": "Zvuk {toolName} je vypnutý",
-    "audioSettingDisabledBody": "Zvuk {toolName} můžete zapnout v nastavení učení",
+    "audioSettingDisabledBody": "Zvuk {toolName} můžete povolit v nastavení zvuku",
     "audioSettingDisabledEnable": "Zapnout",
     "rejoinedTheActivity": "🔄 {username} se znovu připojil k této aktivitě",
     "shareAnalytics": "Sdílet analýzy",
@@ -10524,5 +10514,27 @@
     "callMicrophoneAskMessage": "Pangea Chat potřebuje pro hovory váš mikrofon. Klepnutím povolíte.",
     "courseInviteWelcomeHint": "Váš kurz čeká. Vytvořte si účet pomocí {email}.",
     "courseInviteSignupHint": "Váš kurz byl nastaven pro {email}.",
-    "invitedEmailFieldHint": "Toto je adresa, na kterou byla odeslána pozvánka do kurzu."
+    "invitedEmailFieldHint": "Toto je adresa, na kterou byla odeslána pozvánka do kurzu.",
+    "modeTipVoiceMessage": "Zkuste poslat hlasovou zprávu: mluvená slova získávají extra XP.",
+    "modeTipWordEmoji": "Klepněte na slovo a dejte mu emoji, abyste získali extra XP.",
+    "voiceAuto": "Automaticky",
+    "voiceAutoDescription": "Nejlepší hlas, který pro vás najdeme",
+    "deviceVoicesHeader": "Na tomto zařízení",
+    "deviceVoicesNote": "Pro slova a čtení nahlas. Tlačítko Poslechnout zachová hlas Pangea.",
+    "serverVoicesHeader": "Hlasy Pangea",
+    "voiceSample": "Ahoj! Takhle zním.",
+    "playVoiceSample": "Přehrát ukázku",
+    "noDeviceVoices": "Toto zařízení nemá žádné hlasy {language}.",
+    "addYourPhoto": "Přidejte svou fotku",
+    "safeProfilePhotoTip": "Vyberte si fotku, kterou rádi ukážete spolužákům. Nemusí to být váš obličej.",
+    "aboutMeSuggestion": "O čem rádi mluvíte? Koníčky, jídlo, hudba, cestovní plány…",
+    "completeProfileNudge": "Přidejte fotku a životopis, aby vás partneři mohli poznat.",
+    "orPickAnAvatar": "nebo si vyberte avatara",
+    "deviceOutOfStorageTitle": "V zařízení není dostatek místa",
+    "deviceOutOfStorageBody": "Pangea Chat potřebuje volné místo k otevření vašich chatů. Odstraňte fotografie, videa nebo aplikace, které nepotřebujete, a poté klepněte na {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat nemůže otevřít vaše chaty",
+    "deviceStorageFailedBody": "Něco na tomto zařízení zabránilo Pangea Chatu v otevření uložených dat. Klepněte na {button}. Pokud to nepomůže, restartujte zařízení a znovu otevřete Pangea Chat.",
+    "owner": "Vlastník",
+    "makeOwnerDescription": "Jakmile z tohoto uživatele uděláte vlastníka, bude moci odebírat administrátory a jmenovat další vlastníky, a vy to možná nebudete moci vrátit zpět.",
+    "removeOwnerDescription": "Snížení úrovně oprávnění tohoto uživatele odebere oprávnění vlastníka, takže již nebude moci odebírat administrátory ani vytvářet jiné vlastníky."
 }

@@ -3329,7 +3329,7 @@
     "inviteDesc": "Per nom d'usuari, per codi o enllaç",
     "editCourseDesc": "Aquí pots editar el títol del curs, la descripció, etc.",
     "permissionsDesc": "Estableix permisos com qui pot convidar usuaris, enviar missatges, crear xats, etc.",
-    "deleteDesc": "Només els administradors poden eliminar un curs. Aquesta és una acció destructiva que elimina tots els usuaris i elimina tots els xats seleccionats dins del curs. Procedeix amb precaució.",
+    "deleteDesc": "Només el propietari del curs pot eliminar-lo. Aquesta és una acció destructiva que elimina tots els usuaris i tots els xats seleccionats dins del curs. Procedeix amb precaució.",
     "whatNow": "I ara què?",
     "chooseNextActivity": "Tria la teva propera activitat!",
     "letsGo": "Anem-hi",
@@ -6159,7 +6159,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Revisa demà per actualitzacions de l'activitat.",
     "languageMismatchTitle": "Desajust de llengua",
     "languageMismatchDesc": "La teva llengua objectiu no coincideix amb la llengua d'aquesta activitat. Actualitzar la teva llengua objectiu?",
     "reportWordIssueTooltip": "Informar d'un problema amb la informació de la paraula",
@@ -6171,10 +6170,6 @@
     "leaveDesc": "Sortir d'aquest espai i de tots els xats dins d'ell",
     "selectAll": "Selecciona tot",
     "deselectAll": "Desselecciona tot",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -9319,7 +9314,6 @@
     "welcome": "Benvingut",
     "courseRequest": "Sol·licitud de curs",
     "onboarding": "Integració",
-    "selectImageFromDevice": "Selecciona una imatge del dispositiu",
     "dinoAvatarLabel": "Un dinosaure amb ulleres de sol",
     "bearAvatarLabel": "Un ós amigable",
     "squidAvatarLabel": "Un calamar amb auriculars",
@@ -9354,10 +9348,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9549,7 +9539,7 @@
     "audioOnMessageClickToolName": "En fer clic al missatge",
     "audioOnMessageClickDescription": "Llegeix un missatge en veu alta en el teu idioma objectiu quan hi facis clic.",
     "audioSettingDisabledTitle": "Àudio de {toolName} desactivat",
-    "audioSettingDisabledBody": "Pots activar l'àudio de {toolName} a la configuració d'aprenentatge",
+    "audioSettingDisabledBody": "Pots activar l'àudio de {toolName} a la configuració d'àudio",
     "audioSettingDisabledEnable": "Activa",
     "rejoinedTheActivity": "🔄 {username} s'ha tornat a unir a aquesta activitat",
     "shareAnalytics": "Compartir analítiques",
@@ -10163,5 +10153,27 @@
     "callMicrophoneAskMessage": "Pangea Chat necessita el teu micròfon per a les trucades. Toca per permetre-ho.",
     "courseInviteWelcomeHint": "El teu curs t'està esperant. Crea el teu compte amb {email}.",
     "courseInviteSignupHint": "El teu curs s'ha configurat per a {email}.",
-    "invitedEmailFieldHint": "Aquesta és l'adreça a la qual s'ha enviat la invitació al curs."
+    "invitedEmailFieldHint": "Aquesta és l'adreça a la qual s'ha enviat la invitació al curs.",
+    "modeTipVoiceMessage": "Prova d'enviar un missatge de veu: les paraules parlades guanyen XP addicional.",
+    "modeTipWordEmoji": "Toca una paraula i posa-li un emoji per guanyar XP addicional.",
+    "voiceAuto": "Automàtic",
+    "voiceAutoDescription": "La millor veu que puguem trobar per a tu",
+    "deviceVoicesHeader": "En aquest dispositiu",
+    "deviceVoicesNote": "Per a paraules i lectura en veu alta. El botó Escoltar manté una veu de Pangea.",
+    "serverVoicesHeader": "Veus de Pangea",
+    "voiceSample": "Hola! Així és com sono.",
+    "playVoiceSample": "Reproduir una mostra",
+    "noDeviceVoices": "Aquest dispositiu no té veus en {language}.",
+    "addYourPhoto": "Afegeix la teva foto",
+    "safeProfilePhotoTip": "Tria una foto que et sembli bé que vegin els companys de classe. No cal que sigui la teva cara.",
+    "aboutMeSuggestion": "De què t'agrada parlar? Aficions, menjar, música, plans de viatge...",
+    "completeProfileNudge": "Afegeix una foto i una biografia perquè els companys et puguin conèixer.",
+    "orPickAnAvatar": "o tria un avatar",
+    "deviceOutOfStorageTitle": "El teu dispositiu no té espai d'emmagatzematge",
+    "deviceOutOfStorageBody": "Pangea Chat necessita espai lliure per obrir els teus xats. Elimina fotos, vídeos o aplicacions que no necessitis i, a continuació, toca {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat no pot obrir els teus xats",
+    "deviceStorageFailedBody": "Alguna cosa en aquest dispositiu ha impedit que Pangea Chat obrís les dades que havia desat. Toca {button}. Si no funciona, reinicia el dispositiu i torna a obrir Pangea Chat.",
+    "owner": "Propietari",
+    "makeOwnerDescription": "Un cop facis aquest usuari propietari, podrà eliminar administradors i fer altres propietaris, i potser no podràs desfer-ho.",
+    "removeOwnerDescription": "Rebaixar el nivell de permís d'aquest usuari eliminarà els privilegis de propietari, de manera que ja no podrà eliminar administradors ni fer altres propietaris."
 }

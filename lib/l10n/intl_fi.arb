@@ -3424,7 +3424,7 @@
     "inviteDesc": "Kutsulla käyttäjänimellä, koodilla tai linkillä",
     "editCourseDesc": "Täällä voit muokata kurssin otsikkoa, kuvausta jne.",
     "permissionsDesc": "Aseta oikeudet, kuten kuka voi kutsua käyttäjiä, lähettää viestejä, luoda keskusteluja jne.",
-    "deleteDesc": "Vain ylläpitäjät voivat poistaa kurssin. Tämä on tuhoava toimenpide, joka poistaa kaikki käyttäjät ja poistaa kaikki valitut keskustelut kurssin sisällä. Toimi varoen.",
+    "deleteDesc": "Vain kurssin omistaja voi poistaa kurssin. Tämä on peruuttamaton toimenpide, joka poistaa kaikki käyttäjät ja kaikki valitut keskustelut kurssilta. Jatka varoen.",
     "whatNow": "Mitä nyt?",
     "chooseNextActivity": "Valitse seuraava toimintosi!",
     "letsGo": "Lähdetään",
@@ -6200,7 +6200,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Tarkista huomenna aktiviteettipäivitykset.",
     "languageMismatchTitle": "Kielivirhe",
     "languageMismatchDesc": "Kohdekielesi ei vastaa tämän aktiviteetin kieltä. Haluatko päivittää kohdekielesi?",
     "reportWordIssueTooltip": "Ilmoita sanan tiedoista ongelmasta",
@@ -6212,10 +6211,6 @@
     "leaveDesc": "Poistu tästä tilasta ja kaikista keskusteluista siinä",
     "selectAll": "Valitse kaikki",
     "deselectAll": "Poista valinta kaikista",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -9229,7 +9224,6 @@
     "welcome": "Tervetuloa",
     "courseRequest": "Kurssipyyntö",
     "onboarding": "Aloitus",
-    "selectImageFromDevice": "Valitse kuva laitteelta",
     "dinoAvatarLabel": "Aurinkolasillinen dinosaurus",
     "bearAvatarLabel": "Ystävällinen karhu",
     "squidAvatarLabel": "Kampela, jolla on kuulokkeet",
@@ -9264,10 +9258,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9459,7 +9449,7 @@
     "audioOnMessageClickToolName": "Viestin napsautuksesta",
     "audioOnMessageClickDescription": "Lue viesti ääneen kohdekielelläsi, kun napsautat sitä.",
     "audioSettingDisabledTitle": "{toolName}-ääni poissa käytöstä",
-    "audioSettingDisabledBody": "Voit ottaa {toolName}-äänen käyttöön oppimisasetuksistasi",
+    "audioSettingDisabledBody": "Voit ottaa {toolName}-äänen käyttöön ääniasetuksistasi",
     "audioSettingDisabledEnable": "Ota käyttöön",
     "rejoinedTheActivity": "🔄 {username} liittyi takaisin tähän aktiviteettiin",
     "shareAnalytics": "Jaa analytiikka",
@@ -10073,5 +10063,27 @@
     "callMicrophoneAskMessage": "Pangea Chat tarvitsee mikrofonisi puheluita varten. Napauta salliaksesi sen.",
     "courseInviteWelcomeHint": "Kurssisi odottaa. Luo tili osoitteella {email}.",
     "courseInviteSignupHint": "Kurssisi on perustettu osoitteelle {email}.",
-    "invitedEmailFieldHint": "Tähän osoitteeseen kurssikutsusi lähetettiin."
+    "invitedEmailFieldHint": "Tähän osoitteeseen kurssikutsusi lähetettiin.",
+    "modeTipVoiceMessage": "Kokeile ääniviestiä: puhutut sanat tuottavat lisä-XP:tä.",
+    "modeTipWordEmoji": "Napauta sanaa ja anna sille emoji ansaitaksesi lisä-XP:tä.",
+    "voiceAuto": "Automaattinen",
+    "voiceAutoDescription": "Paras ääni, jonka löydämme sinulle",
+    "deviceVoicesHeader": "Tällä laitteella",
+    "deviceVoicesNote": "Sanoille ja ääneen lukemiseen. Kuuntele-painike käyttää Pangea-ääntä.",
+    "serverVoicesHeader": "Pangea-äänet",
+    "voiceSample": "Hei! Kuulostan tältä.",
+    "playVoiceSample": "Kuuntele näyte",
+    "noDeviceVoices": "Tällä laitteella ei ole {language}-ääniä.",
+    "addYourPhoto": "Lisää kuvasi",
+    "safeProfilePhotoTip": "Valitse kuva, jonka haluat luokkatovereidesi näkevän. Sen ei tarvitse olla kasvosi.",
+    "aboutMeSuggestion": "Mistä pidät puhumisesta? Harrastukset, ruoka, musiikki, matkasuunnitelmat…",
+    "completeProfileNudge": "Lisää kuva ja esittely, jotta kumppanit voivat tutustua sinuun.",
+    "orPickAnAvatar": "tai valitse avatar",
+    "deviceOutOfStorageTitle": "Laitteesi tallennustila on täynnä",
+    "deviceOutOfStorageBody": "Pangea Chat tarvitsee vapaata tilaa keskustelujesi avaamiseen. Poista tarpeettomia kuvia, videoita tai sovelluksia ja napauta sitten {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat ei voi avata keskustelujasi",
+    "deviceStorageFailedBody": "Jokin tällä laitteella esti Pangea Chatia avaamasta tallennettuja tietoja. Napauta {button}. Jos se ei toimi, käynnistä laite uudelleen ja avaa Pangea Chat uudelleen.",
+    "owner": "Omistaja",
+    "makeOwnerDescription": "Kun teet tästä käyttäjästä omistajan, hän voi poistaa ylläpitäjiä ja tehdä muista omistajia, etkä välttämättä voi kumota tätä.",
+    "removeOwnerDescription": "Käyttäjän oikeustason alentaminen poistaa omistajan oikeudet, joten hän ei voi enää poistaa ylläpitäjiä tai tehdä muista omistajia."
 }

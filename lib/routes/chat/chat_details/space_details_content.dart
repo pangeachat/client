@@ -396,7 +396,8 @@ List<ButtonDetails> courseSettingsButtons(
       description: l10n.deleteDesc,
       icon: const Icon(Icons.delete_outline, size: 30.0),
       onPressed: () => DeleteSpaceDialog.show(room, context),
-      enabled: room.isRoomAdmin,
+      // Only the course's highest power level (its owner) may delete it.
+      enabled: room.isRoomAdmin && room.holdsHighestPowerLevel,
     ),
   ];
 }

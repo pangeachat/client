@@ -226,11 +226,6 @@ class PangeaChatInputRow extends StatelessWidget {
                         maxLines: 8,
                         autofocus: !PlatformInfos.isMobile,
                         keyboardType: TextInputType.multiline,
-                        textInputAction:
-                            AppSettings.sendOnEnter.value == true &&
-                                PlatformInfos.isMobile
-                            ? TextInputAction.send
-                            : null,
                         onSubmitted: (_) => controller.onInputBarSubmitted(),
                         onSubmitImage: controller.sendImageFromClipBoard,
                         focusNode: controller.inputFocus,

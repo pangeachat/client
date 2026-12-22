@@ -3446,7 +3446,7 @@
     "inviteDesc": "通过用户名、代码或链接",
     "editCourseDesc": "在这里你可以编辑课程标题、描述等。",
     "permissionsDesc": "设置权限，例如谁可以邀请用户、发送消息、创建聊天等。",
-    "deleteDesc": "只有管理员可以删除课程。这是一个破坏性操作，会删除所有用户和课程内的所有选定聊天。请谨慎操作。",
+    "deleteDesc": "只有课程所有者才能删除课程。这是一个破坏性操作，会移除所有用户并删除课程中所有选定的聊天。请谨慎操作。",
     "whatNow": "接下来怎么办？",
     "chooseNextActivity": "选择你的下一个活动！",
     "letsGo": "开始吧",
@@ -6212,7 +6212,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "明天回来查看活动更新。",
     "languageMismatchTitle": "语言不匹配",
     "languageMismatchDesc": "你的目标语言与此活动的语言不匹配。要更新你的目标语言吗？",
     "reportWordIssueTooltip": "报告单词信息问题",
@@ -6224,10 +6223,6 @@
     "leaveDesc": "离开此空间及其中的所有聊天",
     "selectAll": "全选",
     "deselectAll": "取消全选",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -9192,7 +9187,6 @@
     "welcome": "欢迎",
     "courseRequest": "课程请求",
     "onboarding": "入职培训",
-    "selectImageFromDevice": "从设备选择图像",
     "dinoAvatarLabel": "一只戴着太阳镜的恐龙",
     "bearAvatarLabel": "一只友好的熊",
     "squidAvatarLabel": "一个戴着耳机的鱿鱼",
@@ -9227,10 +9221,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9422,7 +9412,7 @@
     "audioOnMessageClickToolName": "点击消息时",
     "audioOnMessageClickDescription": "当您点击消息时，用您的目标语言朗读该消息。",
     "audioSettingDisabledTitle": "{toolName}音频已禁用",
-    "audioSettingDisabledBody": "您可以在学习设置中启用{toolName}音频",
+    "audioSettingDisabledBody": "您可以在音频设置中启用 {toolName} 音频",
     "audioSettingDisabledEnable": "启用",
     "rejoinedTheActivity": "🔄 {username} 重新加入了此活动",
     "shareAnalytics": "分享分析数据",
@@ -10036,5 +10026,27 @@
     "callMicrophoneAskMessage": "Pangea Chat 需要使用您的麦克风进行通话。点击以允许。",
     "courseInviteWelcomeHint": "您的课程正在等待。使用 {email} 创建您的帐户。",
     "courseInviteSignupHint": "您的课程已为 {email} 设置。",
-    "invitedEmailFieldHint": "这是您的课程邀请函发送到的地址。"
+    "invitedEmailFieldHint": "这是您的课程邀请函发送到的地址。",
+    "modeTipVoiceMessage": "尝试发送语音消息：说出单词可获得额外经验值。",
+    "modeTipWordEmoji": "点击一个单词并为其添加表情符号，可获得额外经验值。",
+    "voiceAuto": "自动",
+    "voiceAutoDescription": "我们能为您找到的最佳语音",
+    "deviceVoicesHeader": "在此设备上",
+    "deviceVoicesNote": "用于单词和朗读。收听按钮保留 Pangea 语音。",
+    "serverVoicesHeader": "Pangea 语音",
+    "voiceSample": "你好！我的声音是这样的。",
+    "playVoiceSample": "播放示例",
+    "noDeviceVoices": "此设备没有 {language} 语音。",
+    "addYourPhoto": "添加你的照片",
+    "safeProfilePhotoTip": "选择一张你乐意让同学看到的照片。不一定是你的脸。",
+    "aboutMeSuggestion": "你喜欢聊些什么？爱好、美食、音乐、旅行计划……",
+    "completeProfileNudge": "添加照片和个人简介，让伙伴们更好地了解你。",
+    "orPickAnAvatar": "或选择一个头像",
+    "deviceOutOfStorageTitle": "您的设备存储空间不足",
+    "deviceOutOfStorageBody": "Pangea Chat 需要一些可用空间来打开您的聊天。请删除不需要的照片、视频或应用，然后点击 {button}。",
+    "deviceStorageFailedTitle": "Pangea Chat 无法打开您的聊天",
+    "deviceStorageFailedBody": "此设备上的某些内容阻止了 Pangea Chat 打开其保存的数据。点击 {button}。如果不起作用，请重启您的设备并重新打开 Pangea Chat。",
+    "owner": "所有者",
+    "makeOwnerDescription": "一旦您将此用户设为所有者，他们就可以移除管理员并设置其他所有者，并且您可能无法撤消此操作。",
+    "removeOwnerDescription": "降低此用户的权限级别将移除所有者权限，因此他们将无法再移除管理员或任命其他所有者。"
 }

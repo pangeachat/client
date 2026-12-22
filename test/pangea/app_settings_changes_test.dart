@@ -27,7 +27,7 @@ void main() {
     AppSettings.changes.addListener(listener);
     addTearDown(() => AppSettings.changes.removeListener(listener));
 
-    await AppSettings.sendOnEnter.setItem(true);
+    await AppSettings.sendTypingNotifications.setItem(false);
     await AppSettings.shareKeysWith.setItem('all');
     await AppSettings.textMessageMaxLength.setItem(100);
     await AppSettings.volume.setItem(0.5);

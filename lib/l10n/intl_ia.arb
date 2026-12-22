@@ -1264,7 +1264,7 @@
     "inviteDesc": "Per nomine de usator, per codice o ligamine",
     "editCourseDesc": "Ici tu pote modificar le titulo del curso, description, etc.",
     "permissionsDesc": "Configura le permissiones como qui pote invitar usatores, mandar message, crear chats, etc.",
-    "deleteDesc": "Solo le administratores pote delere un curso. Iste es un action destructive que remove tote le usatores e delere tote le chats selectate in le curso. Procede con cautela.",
+    "deleteDesc": "Solmente le proprietario del curso pote deler un curso. Isto es un action destructive que remove tote le usatores e dele tote le chats seligite intra le curso. Procede con caution.",
     "whatNow": "Que face ora?",
     "chooseNextActivity": "Selige tu proxime activitate!",
     "letsGo": "Iscamos",
@@ -6962,7 +6962,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Revisita demanano pro actualizaciones de activity.",
     "languageMismatchTitle": "Discrepantie de lingua",
     "languageMismatchDesc": "Le lingua de destino tu non coincide con le lingua de iste activity. Actualisa tu lingua de destino?",
     "reportWordIssueTooltip": "Reportar un problema de information de parola",
@@ -6974,10 +6973,6 @@
     "leaveDesc": "Lassa iste spatio e tote le chats in illo",
     "selectAll": "Selige tote",
     "deselectAll": "Deselecte tote",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10122,7 +10117,6 @@
     "welcome": "Bonvenon",
     "courseRequest": "Kurso peto",
     "onboarding": "Ensalutado",
-    "selectImageFromDevice": "Elekti bildon de aparato",
     "dinoAvatarLabel": "Dinozaŭro kun sunokulvitroj",
     "bearAvatarLabel": "Amika urso",
     "squidAvatarLabel": "Un squid que lleva auriculares",
@@ -10157,10 +10151,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10352,7 +10342,7 @@
     "audioOnMessageClickToolName": "Super clic de message",
     "audioOnMessageClickDescription": "Lege un message a alte voce in tu lingua de scopo quando tu clicca super illo.",
     "audioSettingDisabledTitle": "Audio de {toolName} disactivate",
-    "audioSettingDisabledBody": "Tu pote activar le audio de {toolName} in tu preferentias de apprender",
+    "audioSettingDisabledBody": "Tu pote activar le audio de {toolName} in tu preferentias de audio",
     "audioSettingDisabledEnable": "Activar",
     "rejoinedTheActivity": "🔄 {username} ha reunite a iste activitate",
     "shareAnalytics": "Compartir datos analytic",
@@ -10966,5 +10956,27 @@
     "callMicrophoneAskMessage": "Pangea Chat necessita de tu microphono pro appellar. Tappa pro permitter lo.",
     "courseInviteWelcomeHint": "Tu curso te attende. Crea tu conto con {email}.",
     "courseInviteSignupHint": "Tu curso esseva configurate pro {email}.",
-    "invitedEmailFieldHint": "Isto es le adresse a que tu invitation al curso esseva inviate."
+    "invitedEmailFieldHint": "Isto es le adresse a que tu invitation al curso esseva inviate.",
+    "modeTipVoiceMessage": "Prova a inviar un message vocal: parolas parlate gania XP extra.",
+    "modeTipWordEmoji": "Tocca un parola e da le un emoji pro ganiar XP extra.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Le melior voce que nos pote trovar pro vos",
+    "deviceVoicesHeader": "In iste apparato",
+    "deviceVoicesNote": "Pro parolas e lectura a alte voce. Le button Audir retine un voce Pangea.",
+    "serverVoicesHeader": "Voces Pangea",
+    "voiceSample": "Salute! Isto es como io sona.",
+    "playVoiceSample": "Reproducer un sample",
+    "noDeviceVoices": "Iste apparato non ha voces {language}.",
+    "addYourPhoto": "Adde tu photo",
+    "safeProfilePhotoTip": "Selige un photo que tu es felice que tu collegas de classe vide. Illo non debe esser tu facie.",
+    "aboutMeSuggestion": "De que te place parlar? Passatempore, mangiar, musica, planos de viage…",
+    "completeProfileNudge": "Adde un photo e un biographia a fin que le partenarios te cognosce.",
+    "orPickAnAvatar": "o selige un avatar",
+    "deviceOutOfStorageTitle": "Tu apparato ha nulle spatio de immagazinage",
+    "deviceOutOfStorageBody": "Pangea Chat necessita de un poco de spatio libere pro aperir tu chats. Dele photos, videos o applicationes que tu non necessita, e postea tocca {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat non pote aperir tu conversas",
+    "deviceStorageFailedBody": "Alicun cosa in iste apparato impediva Pangea Chat de aperir le datos que illo habeva salvate. Tocca {button}. Si isto non functiona, reinicia tu apparato e aperi Pangea Chat de novo.",
+    "owner": "Proprietario",
+    "makeOwnerDescription": "Un vice que tu face iste usator un proprietario, ille pote remover administratores e facer altere proprietarios, e tu poterea non esser capace de disface isto.",
+    "removeOwnerDescription": "Reducente le nivello de permission de iste usator removeva le privilegios de proprietario, assi illes non potera plus remover administratores o facer altere proprietarios."
 }

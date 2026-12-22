@@ -116,6 +116,19 @@ class SettingsView extends StatelessWidget {
                     ),
                   ),
                   ListTile(
+                    leading: const Icon(Icons.volume_up_outlined),
+                    title: Text(L10n.of(context).audioSectionTitle),
+                    tileColor: activeRoute.startsWith('/settings/audio')
+                        ? theme.colorScheme.surfaceContainerHigh
+                        : null,
+                    onTap: () => context.go(
+                      WorkspaceNav.openSettings(
+                        GoRouterState.of(context).uri,
+                        page: 'audio',
+                      ),
+                    ),
+                  ),
+                  ListTile(
                     leading: const Icon(Icons.notifications_outlined),
                     title: Text(L10n.of(context).notifications),
                     tileColor: activeRoute.startsWith('/settings/notifications')
@@ -138,19 +151,6 @@ class SettingsView extends StatelessWidget {
                       ),
                     ),
                     tileColor: activeRoute.startsWith('/settings/devices')
-                        ? theme.colorScheme.surfaceContainerHigh
-                        : null,
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.forum_outlined),
-                    title: Text(L10n.of(context).chat),
-                    onTap: () => context.go(
-                      WorkspaceNav.openSettings(
-                        GoRouterState.of(context).uri,
-                        page: 'chat',
-                      ),
-                    ),
-                    tileColor: activeRoute.startsWith('/settings/chat')
                         ? theme.colorScheme.surfaceContainerHigh
                         : null,
                   ),

@@ -3357,7 +3357,7 @@
     "inviteDesc": "Przez nazwę użytkownika, kod lub link",
     "editCourseDesc": "Tutaj możesz edytować tytuł kursu, opis itp.",
     "permissionsDesc": "Ustaw uprawnienia, takie jak kto może zapraszać użytkowników, wysyłać wiadomości, tworzyć czaty itp.",
-    "deleteDesc": "Tylko administratorzy mogą usunąć kurs. To działanie destrukcyjne, które usuwa wszystkich użytkowników i kasuje wszystkie wybrane czaty w kursie. Postępuj ostrożnie.",
+    "deleteDesc": "Tylko właściciel kursu może go usunąć. Jest to działanie destrukcyjne, które usuwa wszystkich użytkowników i wszystkie wybrane czaty w ramach kursu. Postępuj ostrożnie.",
     "whatNow": "Co teraz?",
     "chooseNextActivity": "Wybierz swoją następną aktywność!",
     "letsGo": "Chodźmy",
@@ -6127,7 +6127,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Sprawdź jutro aktualizacje aktywności.",
     "languageMismatchTitle": "Niezgodność języków",
     "languageMismatchDesc": "Twój język docelowy nie zgadza się z językiem tej aktywności. Chcesz zaktualizować swój język docelowy?",
     "reportWordIssueTooltip": "Zgłoś problem z informacją o słowie",
@@ -6139,10 +6138,6 @@
     "leaveDesc": "Opuść tę przestrzeń i wszystkie czaty w niej",
     "selectAll": "Zaznacz wszystko",
     "deselectAll": "Odznacz wszystko",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -9277,7 +9272,6 @@
     "welcome": "Witamy",
     "courseRequest": "Prośba o kurs",
     "onboarding": "Wprowadzenie",
-    "selectImageFromDevice": "Wybierz obraz z urządzenia",
     "dinoAvatarLabel": "Dinozaur w okularach przeciwsłonecznych",
     "bearAvatarLabel": "Przyjazny niedźwiedź",
     "squidAvatarLabel": "Kałamarnica w słuchawkach",
@@ -9312,10 +9306,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9507,7 +9497,7 @@
     "audioOnMessageClickToolName": "Po kliknięciu wiadomości",
     "audioOnMessageClickDescription": "Czytaj wiadomość na głos w Twoim języku docelowym po kliknięciu.",
     "audioSettingDisabledTitle": "Dźwięk {toolName} wyłączony",
-    "audioSettingDisabledBody": "Możesz włączyć dźwięk {toolName} w ustawieniach nauki",
+    "audioSettingDisabledBody": "Możesz włączyć dźwięk {toolName} w ustawieniach audio",
     "audioSettingDisabledEnable": "Włącz",
     "rejoinedTheActivity": "🔄 Użytkownik {username} ponownie dołączył do tej aktywności",
     "shareAnalytics": "Udostępnij dane analityczne",
@@ -10121,5 +10111,27 @@
     "callMicrophoneAskMessage": "Pangea Chat potrzebuje dostępu do mikrofonu, aby nawiązywać połączenia. Stuknij, aby zezwolić.",
     "courseInviteWelcomeHint": "Twój kurs czeka. Utwórz konto za pomocą {email}.",
     "courseInviteSignupHint": "Twój kurs został skonfigurowany dla {email}.",
-    "invitedEmailFieldHint": "To jest adres, na który zostało wysłane zaproszenie do kursu."
+    "invitedEmailFieldHint": "To jest adres, na który zostało wysłane zaproszenie do kursu.",
+    "modeTipVoiceMessage": "Spróbuj wysłać wiadomość głosową: wypowiadane słowa dają dodatkowe PD.",
+    "modeTipWordEmoji": "Dotknij słowa i dodaj do niego emoji, aby zdobyć dodatkowe PD.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Najlepszy głos, jaki możemy dla Ciebie znaleźć",
+    "deviceVoicesHeader": "Na tym urządzeniu",
+    "deviceVoicesNote": "Do słów i czytania na głos. Przycisk Słuchaj zachowuje głos Pangea.",
+    "serverVoicesHeader": "Głosy Pangea",
+    "voiceSample": "Witaj! Tak brzmię.",
+    "playVoiceSample": "Odtwórz próbkę",
+    "noDeviceVoices": "To urządzenie nie ma głosów {language}.",
+    "addYourPhoto": "Dodaj swoje zdjęcie",
+    "safeProfilePhotoTip": "Wybierz zdjęcie, które z przyjemnością pokażesz kolegom z klasy. Nie musi to być Twoja twarz.",
+    "aboutMeSuggestion": "O czym lubisz rozmawiać? Hobby, jedzenie, muzyka, plany podróży…",
+    "completeProfileNudge": "Dodaj zdjęcie i bio, aby partnerzy mogli Cię poznać.",
+    "orPickAnAvatar": "lub wybierz awatar",
+    "deviceOutOfStorageTitle": "Brak miejsca na urządzeniu",
+    "deviceOutOfStorageBody": "Pangea Chat potrzebuje wolnego miejsca, aby otworzyć Twoje czaty. Usuń niepotrzebne zdjęcia, filmy lub aplikacje, a następnie naciśnij {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat nie może otworzyć Twoich czatów",
+    "deviceStorageFailedBody": "Coś na tym urządzeniu uniemożliwiło Pangea Chat otwarcie zapisanych danych. Naciśnij {button}. Jeśli to nie zadziała, uruchom ponownie urządzenie i otwórz Pangea Chat ponownie.",
+    "owner": "Właściciel",
+    "makeOwnerDescription": "Gdy mianujesz tego użytkownika właścicielem, będzie on mógł usuwać administratorów i mianować innych właścicieli, a Ty możesz nie być w stanie tego cofnąć.",
+    "removeOwnerDescription": "Obniżenie poziomu uprawnień tego użytkownika spowoduje usunięcie uprawnień właściciela, więc nie będzie on już mógł usuwać administratorów ani mianować innych właścicieli."
 }

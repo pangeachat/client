@@ -330,60 +330,30 @@ class ActivitySessionStartView extends StatelessWidget {
                                               CrossAxisAlignment.start,
                                           spacing: 12.0,
                                           children: [
-                                            Row(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Expanded(
-                                                  child: Linkify(
-                                                    text: activity.description,
-                                                    options:
-                                                        const LinkifyOptions(
-                                                          humanize: false,
-                                                        ),
-                                                    useMouseRegion: true,
-                                                    style: theme
-                                                        .textTheme
-                                                        .bodyLarge,
-                                                    linkStyle: theme
-                                                        .textTheme
-                                                        .bodyLarge
-                                                        ?.copyWith(
-                                                          color: theme
-                                                              .colorScheme
-                                                              .primary,
-                                                          decoration:
-                                                              TextDecoration
-                                                                  .underline,
-                                                          decorationColor: theme
-                                                              .colorScheme
-                                                              .primary,
-                                                        ),
-                                                    onOpen: (link) =>
-                                                        UrlLauncher(
-                                                          context,
-                                                          link.url,
-                                                        ).launchUrl(),
+                                            Linkify(
+                                              text: activity.description,
+                                              options: const LinkifyOptions(
+                                                humanize: false,
+                                              ),
+                                              useMouseRegion: true,
+                                              style: theme.textTheme.bodyLarge,
+                                              linkStyle: theme
+                                                  .textTheme
+                                                  .bodyLarge
+                                                  ?.copyWith(
+                                                    color: theme
+                                                        .colorScheme
+                                                        .primary,
+                                                    decoration: TextDecoration
+                                                        .underline,
+                                                    decorationColor: theme
+                                                        .colorScheme
+                                                        .primary,
                                                   ),
-                                                ),
-                                                // The flag rides the top-right of
-                                                // the text content at every size:
-                                                // out of the buttons, which hold
-                                                // only the choices, and on the
-                                                // main page alone, since the
-                                                // Completed subpage has no
-                                                // description to anchor it.
-                                                IconButton(
-                                                  tooltip: L10n.of(
-                                                    context,
-                                                  ).feedbackButton,
-                                                  icon: const Icon(
-                                                    Icons.flag_outlined,
-                                                  ),
-                                                  onPressed: controller
-                                                      .submitActivityFeedback,
-                                                ),
-                                              ],
+                                              onOpen: (link) => UrlLauncher(
+                                                context,
+                                                link.url,
+                                              ).launchUrl(),
                                             ),
                                             if (activity.vocab.isNotEmpty)
                                               ActivityVocabWidget(

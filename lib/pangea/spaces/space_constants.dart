@@ -2,6 +2,12 @@ import 'package:fluffychat/config/app_config.dart';
 
 class SpaceConstants {
   static const powerLevelOfAdmin = 100;
+
+  /// A course's owner: whoever created it. Above the admins, so only an owner
+  /// can demote or remove an admin, or make someone an owner; the server
+  /// enforces both. Every admin check is `>= powerLevelOfAdmin`, so an owner
+  /// is an admin everywhere.
+  static const powerLevelOfOwner = 150;
   static const powerLevelOfModerator = 50;
   static const String classCode = 'classcode';
   static const String introductionChatAlias = 'introductionChat';

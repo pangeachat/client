@@ -1,13 +1,13 @@
 ---
-applyTo: "lib/utils/client_manager.dart,lib/utils/init_with_restore.dart,lib/features/authentication/change_password_extension.dart"
-description: "How a learner's session lasts: day-long access tokens renewed in the background, renewal before the app's first requests, the one condition that signs a learner out, and keeping the session through a password change."
+applyTo: "lib/utils/client_manager.dart,lib/utils/init_with_restore.dart,lib/features/authentication/change_password_extension.dart,lib/features/authentication/client_startup.dart,lib/features/authentication/device_storage_*.dart,lib/routes/startup/**"
+description: "How a learner's session lasts: day-long access tokens renewed in the background, renewal before the app's first requests, the one condition that signs a learner out, what the app shows when the device's storage fails at launch, and keeping the session through a password change."
 ---
 
 # Staying Signed In — Session Lifetime and Renewal
 
 ## Goal
 
-A learner who signs in stays signed in until one of these happens: they sign out themselves, the session is ended for them, or the server rejects it. Poor connectivity never signs a learner out. Opening the app after several days away works the same as opening it after a few minutes.
+A learner who signs in stays signed in until one of these happens: they sign out themselves, the session is ended for them, or the server rejects it. Poor connectivity or a full device never signs a learner out. Opening the app after several days away works the same as opening it after a few minutes.
 
 ## How a session lasts
 
@@ -20,6 +20,8 @@ When the app starts, it renews an expired or expiring access token before it sen
 ## Sign out only when the server says so
 
 The app signs a learner out only when the homeserver rejects the session: the refresh token is invalid or revoked, or the account is deactivated. A renewal that fails because the device is offline, the homeserver is unreachable or the request times out keeps the session, and the app tries again when it next reaches the server. The Matrix SDK signs out on any failed renewal, so our fork of it (`pangeachat/matrix-dart-sdk`) is where this rule is enforced.
+
+The device's storage does not sign a learner out either, because their session is still good on the server and freeing space is the fix. When the app cannot open or save its data at launch, for example because the phone is full, it shows a screen that says what went wrong, with a Try again button, in place of the signed-out screen. It also tries again when the learner comes back to it, for example after deleting photos. The phone app keeps a copy of the session, refresh token included, in the device's keychain, so a session the full device made it lose is restored from that copy. The web app keeps no copy: if the browser's storage loses the session, the learner signs in again (client#9721).
 
 ## Changing the password
 

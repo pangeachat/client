@@ -3265,7 +3265,7 @@
     "inviteDesc": "Kullanıcı adı, kod veya bağlantı ile",
     "editCourseDesc": "Burada kurs başlığını, açıklamasını vb. düzenleyebilirsiniz.",
     "permissionsDesc": "Kimin kullanıcı davet edebileceği, mesaj gönderebileceği, sohbet oluşturabileceği gibi izinleri ayarlayın.",
-    "deleteDesc": "Sadece yöneticiler kursu silebilir. Bu, tüm kullanıcıları kaldıran ve kurs içindeki tüm seçili sohbetleri silen yıkıcı bir işlemdir. Dikkatli ilerleyin.",
+    "deleteDesc": "Sadece kurs sahibi bir kursu silebilir. Bu, tüm kullanıcıları kaldıran ve kurstaki seçili tüm sohbetleri silen yıkıcı bir eylemdir. Dikkatli ilerleyin.",
     "whatNow": "Şimdi ne olacak?",
     "chooseNextActivity": "Bir sonraki etkinliğinizi seçin!",
     "letsGo": "Hadi başlayalım",
@@ -6330,7 +6330,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Yarına kadar etkinlik güncellemelerini kontrol edin.",
     "languageMismatchTitle": "Dil uyuşmazlığı",
     "languageMismatchDesc": "Hedef diliniz, bu etkinliğin diliyle uyuşmuyor. Hedef dilinizi güncellemek ister misiniz?",
     "reportWordIssueTooltip": "Kelime bilgisi sorununu bildir",
@@ -6342,10 +6341,6 @@
     "leaveDesc": "Bu alanı ve içindeki tüm sohbetleri terk edin",
     "selectAll": "Tümünü seç",
     "deselectAll": "Tüm seçimleri kaldır",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -9490,7 +9485,6 @@
     "welcome": "Hoş geldiniz",
     "courseRequest": "Kurs talebi",
     "onboarding": "Eğitim",
-    "selectImageFromDevice": "Cihazdan resim seç",
     "dinoAvatarLabel": "Gözlük takan bir dinozor",
     "bearAvatarLabel": "Dostça bir ayı",
     "squidAvatarLabel": "Kulaklık takan bir ahtapot",
@@ -9525,10 +9519,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9720,7 +9710,7 @@
     "audioOnMessageClickToolName": "Mesaj tıklamasında",
     "audioOnMessageClickDescription": "Bir mesaja tıkladığınızda hedef dilinizde yüksek sesle okuyun.",
     "audioSettingDisabledTitle": "{toolName} sesi devre dışı",
-    "audioSettingDisabledBody": "Öğrenme ayarlarınızdan {toolName} sesini etkinleştirebilirsiniz",
+    "audioSettingDisabledBody": "Ses ayarlarınızdan {toolName} sesini etkinleştirebilirsiniz",
     "audioSettingDisabledEnable": "Etkinleştir",
     "rejoinedTheActivity": "🔄 {username} bu etkinliğe yeniden katıldı",
     "shareAnalytics": "Analizleri Paylaş",
@@ -10334,5 +10324,27 @@
     "callMicrophoneAskMessage": "Pangea Chat aramalar için mikrofonunuza ihtiyaç duyar. İzin vermek için dokunun.",
     "courseInviteWelcomeHint": "Kursunuz sizi bekliyor. {email} ile hesabınızı oluşturun.",
     "courseInviteSignupHint": "Kursunuz {email} için ayarlandı.",
-    "invitedEmailFieldHint": "Bu, kurs davetiyenizin gönderildiği adrestir."
+    "invitedEmailFieldHint": "Bu, kurs davetiyenizin gönderildiği adrestir.",
+    "modeTipVoiceMessage": "Sesli mesaj göndermeyi deneyin: konuşulan kelimeler ekstra XP kazandırır.",
+    "modeTipWordEmoji": "Ekstra XP kazanmak için bir kelimeye dokunun ve ona bir emoji verin.",
+    "voiceAuto": "Otomatik",
+    "voiceAutoDescription": "Sizin için bulabileceğimiz en iyi ses",
+    "deviceVoicesHeader": "Bu cihazda",
+    "deviceVoicesNote": "Kelimeler ve sesli okuma için. Dinle düğmesi bir Pangea sesi kullanır.",
+    "serverVoicesHeader": "Pangea sesleri",
+    "voiceSample": "Merhaba! Sesim böyle.",
+    "playVoiceSample": "Örnek sesi çal",
+    "noDeviceVoices": "Bu cihazda {language} sesi yok.",
+    "addYourPhoto": "Fotoğrafını ekle",
+    "safeProfilePhotoTip": "Sınıf arkadaşlarının görmesinden rahatsız olmayacağın bir fotoğraf seç. Yüzün olmak zorunda değil.",
+    "aboutMeSuggestion": "Neler hakkında konuşmayı seversin? Hobiler, yemek, müzik, seyahat planları…",
+    "completeProfileNudge": "Partnerlerin seni tanıyabilmesi için bir fotoğraf ve biyografi ekle.",
+    "orPickAnAvatar": "veya bir avatar seç",
+    "deviceOutOfStorageTitle": "Cihazınızın depolama alanı dolu",
+    "deviceOutOfStorageBody": "Pangea Chat'in sohbetlerinizi açabilmesi için boş alana ihtiyacı var. İhtiyacınız olmayan fotoğraf, video veya uygulamaları silin, ardından {button} düğmesine dokunun.",
+    "deviceStorageFailedTitle": "Pangea Chat sohbetlerinizi açamıyor",
+    "deviceStorageFailedBody": "Bu cihazdaki bir şey Pangea Chat'in kaydettiği verileri açmasını engelledi. {button} düğmesine dokunun. Bu işe yaramazsa, cihazınızı yeniden başlatın ve Pangea Chat'i tekrar açın.",
+    "owner": "Sahip",
+    "makeOwnerDescription": "Bu kullanıcıyı sahip yaptığınızda, yöneticileri kaldırabilir ve başka sahipler atayabilir ve bu işlemi geri alamayabilirsiniz.",
+    "removeOwnerDescription": "Bu kullanıcının izin seviyesini düşürmek, sahip ayrıcalıklarını kaldıracak ve böylece artık yöneticileri kaldıramayacak veya başka sahipler atayamayacak."
 }

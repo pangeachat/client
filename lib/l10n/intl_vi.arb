@@ -2836,7 +2836,7 @@
     "inviteDesc": "Bằng tên người dùng, mã hoặc liên kết",
     "editCourseDesc": "Tại đây bạn có thể chỉnh sửa tiêu đề, mô tả của khóa học, v.v.",
     "permissionsDesc": "Thiết lập quyền như ai có thể mời người dùng, gửi tin nhắn, tạo cuộc trò chuyện, v.v.",
-    "deleteDesc": "Chỉ quản trị viên mới có thể xóa khóa học. Đây là hành động phá hủy, sẽ xóa tất cả người dùng và tất cả các cuộc trò chuyện đã chọn trong khóa học. Hãy cẩn thận khi thực hiện.",
+    "deleteDesc": "Chỉ chủ sở hữu khóa học mới có thể xóa khóa học. Đây là một hành động phá hủy, sẽ xóa tất cả người dùng và tất cả các cuộc trò chuyện đã chọn trong khóa học. Hãy tiến hành cẩn thận.",
     "whatNow": "Bây giờ làm gì?",
     "chooseNextActivity": "Chọn hoạt động tiếp theo của bạn!",
     "letsGo": "Đi nào",
@@ -3359,7 +3359,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Kiểm tra lại vào ngày mai để cập nhật hoạt động.",
     "languageMismatchTitle": "Không khớp ngôn ngữ",
     "languageMismatchDesc": "Ngôn ngữ mục tiêu của bạn không khớp với ngôn ngữ của hoạt động này. Cập nhật ngôn ngữ mục tiêu của bạn?",
     "reportWordIssueTooltip": "Báo cáo vấn đề về thông tin từ",
@@ -3371,10 +3370,6 @@
     "leaveDesc": "Rời khỏi không gian này và tất cả các cuộc trò chuyện trong đó",
     "selectAll": "Chọn tất cả",
     "deselectAll": "Bỏ chọn tất cả",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -6547,7 +6542,6 @@
     "welcome": "Chào mừng",
     "courseRequest": "Yêu cầu khóa học",
     "onboarding": "Hướng dẫn sử dụng",
-    "selectImageFromDevice": "Chọn hình ảnh từ thiết bị",
     "dinoAvatarLabel": "Một con khủng long đeo kính râm",
     "bearAvatarLabel": "Một con gấu thân thiện",
     "squidAvatarLabel": "Một con mực đeo tai nghe",
@@ -6582,10 +6576,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -6777,7 +6767,7 @@
     "audioOnMessageClickToolName": "Khi nhấp vào tin nhắn",
     "audioOnMessageClickDescription": "Đọc to một tin nhắn bằng ngôn ngữ mục tiêu của bạn khi bạn nhấp vào tin nhắn đó.",
     "audioSettingDisabledTitle": "Âm thanh {toolName} đã tắt",
-    "audioSettingDisabledBody": "Bạn có thể bật âm thanh {toolName} trong phần cài đặt học tập của mình",
+    "audioSettingDisabledBody": "Bạn có thể bật âm thanh {toolName} trong cài đặt âm thanh của mình",
     "audioSettingDisabledEnable": "Bật",
     "rejoinedTheActivity": "🔄 {username} đã tham gia lại hoạt động này",
     "shareAnalytics": "Chia sẻ dữ liệu phân tích",
@@ -7387,5 +7377,27 @@
     "callMicrophoneAskMessage": "Pangea Chat cần micrô của bạn để thực hiện cuộc gọi. Nhấn để cho phép.",
     "courseInviteWelcomeHint": "Khóa học của bạn đang chờ. Tạo tài khoản của bạn bằng {email}.",
     "courseInviteSignupHint": "Khóa học của bạn đã được thiết lập cho {email}.",
-    "invitedEmailFieldHint": "Đây là địa chỉ mà lời mời tham gia khóa học của bạn đã được gửi đến."
+    "invitedEmailFieldHint": "Đây là địa chỉ mà lời mời tham gia khóa học của bạn đã được gửi đến.",
+    "modeTipVoiceMessage": "Thử gửi tin nhắn thoại: nói các từ sẽ kiếm thêm XP.",
+    "modeTipWordEmoji": "Chạm vào một từ và thêm biểu tượng cảm xúc để kiếm thêm XP.",
+    "voiceAuto": "Tự động",
+    "voiceAutoDescription": "Giọng nói tốt nhất chúng tôi có thể tìm cho bạn",
+    "deviceVoicesHeader": "Trên thiết bị này",
+    "deviceVoicesNote": "Dành cho từ và đọc to. Nút Nghe sẽ giữ giọng Pangea.",
+    "serverVoicesHeader": "Giọng nói Pangea",
+    "voiceSample": "Xin chào! Đây là giọng của tôi.",
+    "playVoiceSample": "Phát mẫu",
+    "noDeviceVoices": "Thiết bị này không có giọng {language}.",
+    "addYourPhoto": "Thêm ảnh của bạn",
+    "safeProfilePhotoTip": "Chọn một bức ảnh mà bạn muốn bạn học nhìn thấy. Không nhất thiết phải là ảnh mặt của bạn.",
+    "aboutMeSuggestion": "Bạn thích nói về điều gì? Sở thích, đồ ăn, âm nhạc, kế hoạch du lịch…",
+    "completeProfileNudge": "Thêm ảnh và tiểu sử để đối tác có thể tìm hiểu về bạn.",
+    "orPickAnAvatar": "hoặc chọn một hình đại diện",
+    "deviceOutOfStorageTitle": "Thiết bị của bạn đã hết dung lượng",
+    "deviceOutOfStorageBody": "Pangea Chat cần một ít dung lượng trống để mở các cuộc trò chuyện của bạn. Xóa ảnh, video hoặc ứng dụng bạn không cần, sau đó nhấn vào {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat không thể mở các cuộc trò chuyện của bạn",
+    "deviceStorageFailedBody": "Có điều gì đó trên thiết bị này đã ngăn Pangea Chat mở dữ liệu đã lưu. Nhấn vào {button}. Nếu không được, hãy khởi động lại thiết bị của bạn và mở lại Pangea Chat.",
+    "owner": "Chủ sở hữu",
+    "makeOwnerDescription": "Khi bạn đã đặt người dùng này làm chủ sở hữu, họ có thể xóa quản trị viên và đặt những người khác làm chủ sở hữu, và bạn có thể không thể hoàn tác thao tác này.",
+    "removeOwnerDescription": "Hạ cấp quyền của người dùng này sẽ loại bỏ đặc quyền chủ sở hữu, vì vậy họ sẽ không thể xóa quản trị viên hoặc tạo chủ sở hữu khác."
 }

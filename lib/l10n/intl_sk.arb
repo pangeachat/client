@@ -2293,7 +2293,7 @@
     "inviteDesc": "Podľa používateľského mena, kódu alebo odkazu",
     "editCourseDesc": "Tu môžete upraviť názov kurzu, popis atď.",
     "permissionsDesc": "Nastavte oprávnenia, ako kto môže pozvať používateľov, posielať správy, vytvárať chaty atď.",
-    "deleteDesc": "Iba správcovia môžu vymazať kurz. Ide o deštruktívnu akciu, ktorá odstráni všetkých používateľov a vymaže všetky vybrané chaty v kurze. Postupujte opatrne.",
+    "deleteDesc": "Kurz môže odstrániť iba jeho vlastník. Toto je deštruktívna akcia, ktorá odstráni všetkých používateľov a vymaže všetky vybrané chaty v rámci kurzu. Postupujte opatrne.",
     "whatNow": "Čo teraz?",
     "chooseNextActivity": "Vyberte svoju ďalšiu aktivitu!",
     "letsGo": "Poďme na to",
@@ -6971,7 +6971,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Skontrolujte zajtra aktualizácie aktivity.",
     "languageMismatchTitle": "Nesúlad jazyka",
     "languageMismatchDesc": "Váš cieľový jazyk nezodpovedá jazyku tejto aktivity. Chcete aktualizovať svoj cieľový jazyk?",
     "reportWordIssueTooltip": "Nahlásiť problém s informáciami o slove",
@@ -6983,10 +6982,6 @@
     "leaveDesc": "Opustiť tento priestor a všetky chaty v ňom",
     "selectAll": "Vybrať všetko",
     "deselectAll": "Zrušiť výber všetkého",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10131,7 +10126,6 @@
     "welcome": "Vitajte",
     "courseRequest": "Žiadosť o kurz",
     "onboarding": "Zoznámenie",
-    "selectImageFromDevice": "Vybrať obrázok z zariadenia",
     "dinoAvatarLabel": "Dinosaur s okuliarmi",
     "bearAvatarLabel": "Priateľský medveď",
     "squidAvatarLabel": "Chobotnica s slúchadlami",
@@ -10166,10 +10160,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10361,7 +10351,7 @@
     "audioOnMessageClickToolName": "Pri kliknutí na správu",
     "audioOnMessageClickDescription": "Nahlas prečítať správu vo vašom cieľovom jazyku po kliknutí na ňu.",
     "audioSettingDisabledTitle": "Zvuk {toolName} je vypnutý",
-    "audioSettingDisabledBody": "Zvuk {toolName} môžete zapnúť v nastaveniach učenia",
+    "audioSettingDisabledBody": "Zvuk {toolName} môžete povoliť v nastaveniach zvuku",
     "audioSettingDisabledEnable": "Zapnúť",
     "rejoinedTheActivity": "🔄 {username} sa znova pripojil k tejto aktivite",
     "shareAnalytics": "Zdieľať analýzy",
@@ -10975,5 +10965,27 @@
     "callMicrophoneAskMessage": "Pangea Chat potrebuje váš mikrofón pre hovory. Klepnite pre povolenie.",
     "courseInviteWelcomeHint": "Váš kurz čaká. Vytvorte si účet pomocou {email}.",
     "courseInviteSignupHint": "Váš kurz bol nastavený pre {email}.",
-    "invitedEmailFieldHint": "Toto je adresa, na ktorú bola odoslaná pozvánka na kurz."
+    "invitedEmailFieldHint": "Toto je adresa, na ktorú bola odoslaná pozvánka na kurz.",
+    "modeTipVoiceMessage": "Skúste poslať hlasovú správu: hovorené slová získavajú extra XP.",
+    "modeTipWordEmoji": "Ťuknite na slovo a dajte mu emoji, aby ste získali extra XP.",
+    "voiceAuto": "Automaticky",
+    "voiceAutoDescription": "Najlepší hlas, aký pre vás nájdeme",
+    "deviceVoicesHeader": "Na tomto zariadení",
+    "deviceVoicesNote": "Pre slová a čítanie nahlas. Tlačidlo Počúvať zachová hlas Pangea.",
+    "serverVoicesHeader": "Hlasy Pangea",
+    "voiceSample": "Ahoj! Takto zniem.",
+    "playVoiceSample": "Prehrať ukážku",
+    "noDeviceVoices": "Toto zariadenie nemá žiadne hlasy pre jazyk {language}.",
+    "addYourPhoto": "Pridaj svoju fotku",
+    "safeProfilePhotoTip": "Vyber si fotku, ktorú môžu vidieť spolužiaci. Nemusí to byť tvoja tvár.",
+    "aboutMeSuggestion": "O čom sa rád rozprávaš? Záľuby, jedlo, hudba, cestovateľské plány...",
+    "completeProfileNudge": "Pridaj fotku a životopis, aby ťa partneri mohli spoznať.",
+    "orPickAnAvatar": "alebo si vyber avatara",
+    "deviceOutOfStorageTitle": "Vášmu zariadeniu dochádza úložisko",
+    "deviceOutOfStorageBody": "Pangea Chat potrebuje voľné miesto na otvorenie vašich chatov. Vymažte fotografie, videá alebo aplikácie, ktoré nepotrebujete, a potom klepnite na {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat nemôže otvoriť vaše chaty",
+    "deviceStorageFailedBody": "Niečo na tomto zariadení zabránilo Pangea Chatu otvoriť uložené dáta. Klepnite na {button}. Ak to nepomôže, reštartujte zariadenie a znova otvorte Pangea Chat.",
+    "owner": "Vlastník",
+    "makeOwnerDescription": "Keď urobíte tohto používateľa vlastníkom, môže odstraňovať správcov a vytvárať ďalších vlastníkov, a vy to možno nebudete môcť vrátiť späť.",
+    "removeOwnerDescription": "Znížením úrovne oprávnení tohto používateľa sa odstránia oprávnenia vlastníka, takže už nebude môcť odstraňovať správcov ani vytvárať iných vlastníkov."
 }

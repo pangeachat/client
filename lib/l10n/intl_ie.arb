@@ -2991,7 +2991,7 @@
     "inviteDesc": "Per nomine de usator, per codice o ligamine",
     "editCourseDesc": "Ici tu pote editar le titulo, description, etc. de le cors.",
     "permissionsDesc": "Stabilir permissiones como qui pote invitar usatores, mandar messages, crear chats, etc.",
-    "deleteDesc": "Solmen administratores pote deletar un cors. Iste es un action destructive que remove tote usatores e delete tote le chats selectate in le cors. Procede con cautela.",
+    "deleteDesc": "Solim li possessor del cursu posse deletar un cursu. To es un action destructiv quel remove omni usatores e dele omni selectet chattes in li cursu. Procede con cautela.",
     "whatNow": "Que ora?",
     "chooseNextActivity": "Selige tu proxime activitate!",
     "letsGo": "Iva",
@@ -6658,7 +6658,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Revisa deman per actualisaziuns de l'activitate.",
     "languageMismatchTitle": "Discrepanza de lingue",
     "languageMismatchDesc": "La to target lingue no coincide cun la lingue de questa activitate. Voles actualizar la to target lingue?",
     "reportWordIssueTooltip": "Reportar un problema de informazions de paròla",
@@ -6670,10 +6669,6 @@
     "leaveDesc": "Lascia chest spazi e toti i discuors in chiel",
     "selectAll": "Selessiona tot",
     "deselectAll": "Deselessiona tot",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -9818,7 +9813,6 @@
     "welcome": "Bienvenido",
     "courseRequest": "Solicitud de curso",
     "onboarding": "Integración",
-    "selectImageFromDevice": "Seleccionar imagen del dispositivo",
     "dinoAvatarLabel": "Un dinosaurio con gafas de sol",
     "bearAvatarLabel": "Un oso amigable",
     "squidAvatarLabel": "A squid wearing headphones",
@@ -9853,10 +9847,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10048,7 +10038,7 @@
     "audioOnMessageClickToolName": "Ar chliceáil teachtaireachta",
     "audioOnMessageClickDescription": "Léigh teachtaireacht os ard i do sprioctheanga nuair a chliceálann tú uirthi.",
     "audioSettingDisabledTitle": "Fuaim {toolName} díchumasaithe",
-    "audioSettingDisabledBody": "Is féidir leat fuaim {toolName} a chumasú i do shocruithe foghlama",
+    "audioSettingDisabledBody": "Vu posse activar li audio de {toolName} in vor parametres de audio",
     "audioSettingDisabledEnable": "Cumasaigh",
     "rejoinedTheActivity": "🔄 {username} ath-cheangail an gnìomhachd seo",
     "shareAnalytics": "Roinn Anailísí",
@@ -10662,5 +10652,27 @@
     "callMicrophoneAskMessage": "Tá micreafón ag teastáil ó Pangea Chat le haghaidh glaonna. Tapáil chun é a cheadú.",
     "courseInviteWelcomeHint": "Your course is waiting. Create your account with {email}.",
     "courseInviteSignupHint": "Your course was set up for {email}.",
-    "invitedEmailFieldHint": "This is the address your course invitation was sent to."
+    "invitedEmailFieldHint": "This is the address your course invitation was sent to.",
+    "modeTipVoiceMessage": "Try sending a voice message: spoken words earn extra XP.",
+    "modeTipWordEmoji": "Tap a word and give it an emoji to earn extra XP.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Li maxim bon vose kel nus pove trova por vu",
+    "deviceVoicesHeader": "Sur disi apara",
+    "deviceVoicesNote": "Por vordes e lektet-altison. Li butone \"Askolta\" mantene un Pangea-vose.",
+    "serverVoicesHeader": "Pangea-voses",
+    "voiceSample": "Salute! Disi es qual mi sona.",
+    "playVoiceSample": "Lude un exemplare",
+    "noDeviceVoices": "Disi apara have null {language} voses.",
+    "addYourPhoto": "Add your photo",
+    "safeProfilePhotoTip": "Pick a photo you're happy for classmates to see. It doesn't have to be your face.",
+    "aboutMeSuggestion": "What do you like to talk about? Hobbies, food, music, travel plans…",
+    "completeProfileNudge": "Add a photo and a bio so partners can get to know you.",
+    "orPickAnAvatar": "or pick an avatar",
+    "deviceOutOfStorageTitle": "Tá do ghléas lán",
+    "deviceOutOfStorageBody": "Tá spás saor ag teastáil ó Pangea Chat chun do chomhráite a oscailt. Scrios grianghraif, físeáin nó aipeanna nach bhfuil uait, ansin tapáil {button}.",
+    "deviceStorageFailedTitle": "Ní féidir le Pangea Chat do chomhráite a oscailt",
+    "deviceStorageFailedBody": "Chuir rud éigin ar an ngléas seo cosc ar Pangea Chat na sonraí a shábháil sé a oscailt. Tapáil {button}. Mura n-oibríonn sé sin, atosaigh do ghléas agus oscail Pangea Chat arís.",
+    "owner": "Proprietor",
+    "makeOwnerDescription": "Nuair a dhéanann tú úinéir den úsáideoir seo, is féidir leo riarthóirí a bhaint agus úinéirí eile a dhéanamh, agus b'fhéidir nach mbeidh tú in ann é seo a chealú.",
+    "removeOwnerDescription": "Má laghdaítear leibhéal ceada an úsáideora seo, bainfear pribhléidí an úinéara, ionas nach mbeidh siad in ann riarthóirí a bhaint nó úinéirí eile a dhéanamh."
 }
