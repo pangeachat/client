@@ -6,13 +6,14 @@ import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/quests/activity_family.dart';
+import 'package:fluffychat/features/quests/can_do_totals.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_completion_replay.dart';
 import 'package:fluffychat/features/quests/mission_room_xp.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
-import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/features/quests/session_xp.dart';
+import 'can_do_totals_fixture.dart';
 
 /// When a Mission that was complete before its course's progress record
 /// began first reached the threshold, replayed from history by the ring's
@@ -58,11 +59,15 @@ void main() {
         goalsAt: goalsAt,
       );
 
-  DateTime? replay(List<OneConstructUse> uses, List<SessionXp> sessions) =>
-      MissionCompletionReplay(
-        uses: uses,
-        sessions: sessions,
-      ).firstReached(outline, 'lo1');
+  /// When 'lo1' first reached what [course] asks for.
+  DateTime? replay(
+    List<OneConstructUse> uses,
+    List<SessionXp> sessions, {
+    CourseLoOutline course = outline,
+  }) => MissionCompletionReplay(
+    uses: uses,
+    totals: CanDoTotals.of(sessions: sessions, courses: [course]),
+  ).firstReached('lo1', course.xpToComplete);
 
   // client#9698: a session counts as its XP is earned, saved or not.
   test('a session\'s messages count from when they were sent', () {
@@ -162,28 +167,38 @@ void main() {
         shownIds: {'a1'},
       ),
     );
-    final replay = MissionCompletionReplay(
-      uses: [use(ConstructUseTypeEnum.wa, 100, day(1), roomId: 'r1')],
-      sessions: const [
-        SessionXp(
-          activityId: 'a1-copy',
-          roomId: 'r1',
-          goalXp: 0,
-          goalsAt: null,
-        ),
-      ],
+    expect(
+      replay(
+        [use(ConstructUseTypeEnum.wa, 100, day(1), roomId: 'r1')],
+        const [
+          SessionXp(
+            activityId: 'a1-copy',
+            roomId: 'r1',
+            goalXp: 0,
+            goalsAt: null,
+          ),
+        ],
+        course: withCopy,
+      ),
+      day(1),
     );
-    expect(replay.firstReached(withCopy, 'lo1'), day(1));
   });
 
   test('a session of another Mission\'s activity counts nothing', () {
-    final replay = MissionCompletionReplay(
-      uses: [use(ConstructUseTypeEnum.wa, 100, day(1), roomId: 'r1')],
-      sessions: [
-        SessionXp(activityId: 'b1', roomId: 'r1', goalXp: 50, goalsAt: day(2)),
-      ],
+    expect(
+      replay(
+        [use(ConstructUseTypeEnum.wa, 100, day(1), roomId: 'r1')],
+        [
+          SessionXp(
+            activityId: 'b1',
+            roomId: 'r1',
+            goalXp: 50,
+            goalsAt: day(2),
+          ),
+        ],
+      ),
+      isNull,
     );
-    expect(replay.firstReached(outline, 'lo1'), isNull);
   });
 
   group('agrees with the ring\'s own count at every moment', () {
@@ -235,7 +250,7 @@ void main() {
           if (!use.timeStamp.isAfter(moment)) use,
       ];
       final credited = MissionRoomXp.of(usesThen).credited;
-      return resolveProgression(
+      return resolveFor(
         outlines: [outline],
         xpByActivity: sumXpByActivity([
           for (final s in sessions)
@@ -287,7 +302,10 @@ void main() {
           for (final s in sessions) ?s.goalsAt,
           for (final u in uses) u.timeStamp,
         }.toList()..sort();
-        final replay = MissionCompletionReplay(uses: uses, sessions: sessions);
+        final replay = MissionCompletionReplay(
+          uses: uses,
+          totals: CanDoTotals.of(sessions: sessions, courses: [outline]),
+        );
         for (final missionId in outline.orderedLoIds) {
           final expected = moments
               .where(
@@ -297,7 +315,7 @@ void main() {
               )
               .firstOrNull;
           expect(
-            replay.firstReached(outline, missionId),
+            replay.firstReached(missionId, outline.xpToComplete),
             expected,
             reason: missionId,
           );

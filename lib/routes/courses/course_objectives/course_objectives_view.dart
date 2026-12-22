@@ -759,12 +759,6 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                       progress: hasProgress
                           ? widget.objectivesProvider.missionProgress(missionId)
                           : null,
-                      breakdown: hasProgress
-                          ? widget.objectivesProvider.missionXpBreakdown(
-                              missionId,
-                              byActivity: xpByActivity,
-                            )
-                          : null,
                       onPlay: widget.readOnly || playTarget == null
                           ? null
                           : ongoingRoomId != null

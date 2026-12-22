@@ -1,22 +1,22 @@
 import 'dart:math';
 
 import 'package:matrix/matrix.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/session_xp_room_extension.dart';
-import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/quests/can_do_progress.dart';
+import 'package:fluffychat/features/quests/can_do_stars.dart';
+import 'package:fluffychat/features/quests/can_do_totals.dart';
 import 'package:fluffychat/features/quests/course_language_scope.dart';
+import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/features/quests/session_xp.dart';
-import 'package:fluffychat/pangea/common/utils/error_handler.dart';
-import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/world/world_map_client_extension.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
@@ -162,12 +162,11 @@ extension QuestsClientExtension on Client {
       ),
   ]);
 
-  /// The goal XP of each of [sessionsByActivity]
-  /// ([countedSessionsByActivity]) and when it was awarded: what
-  /// [userXpByActivity], [userXpBreakdownByActivity] and
-  /// `MissionCompletionReplay` count. Goals are read from the session's plan,
-  /// which can leave the cache between two reads, so figures that must agree
-  /// are built from one list (#10114).
+  /// Each of [sessionsByActivity] ([countedSessionsByActivity]) with its goal
+  /// XP, when that was awarded and the Can-Do it saved: what
+  /// [userXpByActivity], [userXpBreakdownByActivity] and [canDoTotals] count.
+  /// Goals are read from the session's plan, which can leave the cache between
+  /// two reads, so figures that must agree are built from one list (#10114).
   List<SessionXp> sessionXpOf(Map<String, List<Room>> sessionsByActivity) => [
     for (final entry in sessionsByActivity.entries)
       for (final room in entry.value)
@@ -176,13 +175,14 @@ extension QuestsClientExtension on Client {
           roomId: room.id,
           goalXp: _ownGoalXp(room),
           goalsAt: room.orchestratorAwardedGoalsAt,
+          hasSavedCanDo: room.hasSavedCanDo,
+          savedCanDoId: room.savedCanDoId,
         ),
   ];
 
   /// [userXpByActivity] split by source: the same sessions, with each room's
   /// chat, speaking and practice XP kept apart and the goal checkmarks on
-  /// their own. Feeds the Mission meters' split by source. Pass [sessions]
-  /// as for [userXpByActivity].
+  /// their own. Pass [sessions] as for [userXpByActivity].
   Map<String, MissionXpBreakdown> userXpBreakdownByActivity({
     required Map<String, int> chatXpByRoom,
     required Map<String, int> practiceXpByRoom,
@@ -204,245 +204,103 @@ extension QuestsClientExtension on Client {
   }
 
   /// [userXpBreakdownByActivity] read from the shared [MissionXpCache].
-  Map<String, MissionXpBreakdown> get cachedXpBreakdownByActivity =>
-      cachedXpBreakdownOf(sessionXpOf(countedSessionsByActivity));
-
-  /// [cachedXpBreakdownByActivity] over [sessions], read once by the caller.
-  Map<String, MissionXpBreakdown> cachedXpBreakdownOf(
-    List<SessionXp> sessions,
-  ) {
+  Map<String, MissionXpBreakdown> get cachedXpBreakdownByActivity {
     final cache = MissionXpCache.instance;
     return userXpBreakdownByActivity(
-      sessions: sessions,
       chatXpByRoom: cache.chatXpByRoom,
       practiceXpByRoom: cache.practiceXpByRoom,
       speakingXpByRoom: cache.speakingXpByRoom,
     );
   }
 
-  /// [group]'s XP by source: its activities' sessions plus practice outside
-  /// any session on its words — what the resolver totals for it.
-  /// Pass [byActivity] ([cachedXpBreakdownByActivity]) when breaking down
-  /// several Missions at once, so the rooms are walked once.
-  MissionXpBreakdown missionXpBreakdown(
-    QuestObjectiveGroup group, {
-    Map<String, MissionXpBreakdown>? byActivity,
-  }) {
-    final perActivity = byActivity ?? cachedXpBreakdownByActivity;
-    var sum = MissionXpBreakdown(
-      practice: MissionXpBreakdown.practiceFor(
-        group.creditedLemmas,
-        MissionXpCache.instance.practiceXpByLemma,
-      ),
+  /// The learner's one total on each Can-Do, over [courses], their joined ones
+  /// in the current language: every counted session and all their practice,
+  /// read from the shared [MissionXpCache].
+  CanDoTotals canDoTotals(Iterable<CourseLoOutline> courses) {
+    final cache = MissionXpCache.instance;
+    return CanDoTotals.of(
+      sessions: sessionXpOf(countedSessionsByActivity),
+      courses: courses,
+      chatXpByRoom: cache.chatXpByRoom,
+      speakingXpByRoom: cache.speakingXpByRoom,
+      practiceXpByRoom: cache.practiceXpByRoom,
+      practiceXpByLemma: cache.practiceXpByLemma,
     );
-    for (final id in _creditedActivityIds(group, perActivity.keys)) {
-      sum = sum + (perActivity[id] ?? MissionXpBreakdown.zero);
-    }
-    return sum;
   }
 
-  /// The activities out of [activityIds] whose XP counts toward [group]: its
-  /// own, or with a course Can-Do list every member of an activity's family,
-  /// which counts toward the member the course shows, hidden activities
-  /// included (activity_family.dart).
-  static Set<String> _creditedActivityIds(
-    QuestObjectiveGroup group,
-    Iterable<String> activityIds,
-  ) {
-    final credit = group.credit;
-    if (credit.isEmpty) return {for (final a in group.activities) a.activityId};
-    final ids = {
-      for (final a in group.activities) credit.canonicalOf(a.activityId),
-      for (final id
-          in credit.removedByLo[group.objective.id] ?? const <String>[])
-        credit.canonicalOf(id),
-    };
-    return {
-      for (final id in activityIds)
-        if (credit.family.containsKey(id) &&
-            ids.contains(credit.canonicalOf(id)))
-          id,
-    };
-  }
-
-  /// [outline]'s Missions for the course's progress record (client#9643):
-  /// each one's XP as its ring shows it, the split its meter shows, and
-  /// whether it shows as complete. A Mission the course shows no activity for
-  /// is included and never complete, since the course page gives it no star.
-  /// [outline] is the course's own ([QuestOutlineForCourse.forCourse]);
-  /// [xpByActivity] ([userXpByActivity]) and [byActivity]
-  /// ([cachedXpBreakdownByActivity]) are passed so several courses walk the
-  /// rooms once, both over one [sessionXpOf] list. [recorded] is the
-  /// course's stored record entries, whose recorded completions stay
-  /// complete. A caller that read [byActivity]
-  /// before an await passes the [sessionsByActivity]
-  /// ([countedSessionsByActivity]) and [practiceXpByUseByRoom]
-  /// ([MissionXpCache.practiceXpByUseByRoom]) and [speakingXpByUseByRoom]
-  /// ([MissionXpCache.speakingXpByUseByRoom]) read with it, so each entry's
-  /// practice and speaking by use add up to its breakdown's figures.
-  Map<String, CanDoProgress> canDoProgress(
-    QuestOutline outline, {
-    required int xpToComplete,
-    required Map<String, int> xpByActivity,
-    required Map<String, MissionXpBreakdown> byActivity,
-    Map<String, CanDoProgress> recorded = const {},
-    Map<String, List<Room>>? sessionsByActivity,
-    Map<String, Map<ConstructUseTypeEnum, int>>? practiceXpByUseByRoom,
-    Map<String, Map<ConstructUseTypeEnum, int>>? speakingXpByUseByRoom,
+  /// The shared resolution over [joined], the learner's joined courses, and
+  /// [viewed], courses the world map shows that they have not joined, which
+  /// credit nothing. A course in another language is left out: no progress at
+  /// all rather than its goals without its XP (#9559).
+  ProgressionResolution progressionOver(
+    Iterable<CourseLoOutline> joined, {
+    Iterable<CourseLoOutline> viewed = const [],
   }) {
-    final courseOutline = outline.toCourseLoOutline(xpToComplete: xpToComplete);
-    final rollup =
-        resolveProgression(
-          outlines: [courseOutline],
-          xpByActivity: xpByActivity,
-          practiceXpByLemma: MissionXpCache.instance.practiceXpByLemma,
-          recordedByCourse: {courseOutline.courseId: recorded},
-        ).quests.firstOrNull?.rollup ??
-        const {};
-    final sessions = sessionsByActivity ?? countedSessionsByActivity;
-    return {
-      for (final group in outline.groups)
-        group.objective.id: _canDoProgress(
-          group,
-          rollup[group.objective.id],
-          byActivity,
-          sessions,
-          practiceXpByUseByRoom,
-          speakingXpByUseByRoom,
-        ),
-    };
+    bool inScope(CourseLoOutline outline) =>
+        CourseLanguageScope.courseInTargetLanguage(
+          getRoomById(outline.courseId),
+        );
+    final courses = joined.where(inScope).toList();
+    final totals = canDoTotals(courses);
+    return resolveProgression(
+      outlines: [...courses, ...viewed.where(inScope)],
+      totals: totals,
+      stars: MissionXpCache.instance.starsOver(totals),
+    );
   }
 
-  CanDoProgress _canDoProgress(
-    QuestObjectiveGroup group,
-    MissionProgress? progress,
-    Map<String, MissionXpBreakdown> byActivity,
-    Map<String, List<Room>> sessionsByActivity,
-    Map<String, Map<ConstructUseTypeEnum, int>>? practiceXpByUseByRoom,
-    Map<String, Map<ConstructUseTypeEnum, int>>? speakingXpByUseByRoom,
-  ) {
-    final breakdown = missionXpBreakdown(group, byActivity: byActivity);
-    // The split reads the resolver's inputs, so they only part on a bug; the
-    // record keeps the ring's figure, which is what the learner sees.
-    if (progress != null && progress.xp != breakdown.total) {
-      ErrorHandler.logErrorOnce(
-        key: 'mission-split-mismatch:${group.objective.id}',
-        e: 'A Mission\'s ring and its split disagree',
-        data: {
-          'missionId': group.objective.id,
-          'ringXp': progress.xp,
-          'splitXp': breakdown.total,
-        },
-        level: SentryLevel.warning,
+  /// [outline]'s Missions for the course's progress record (client#9643): each
+  /// one's total and its parts as the app shows them, and whether it is
+  /// complete at the number the course asks for. [outline] is [course]'s own.
+  /// A Mission the course shows no activity for is included, though the course
+  /// page leaves it out. Read in one go with [totals] and [stars], so the parts
+  /// add up.
+  Map<String, CanDoProgress> canDoProgress(
+    CourseLoOutline outline, {
+    required Room course,
+    required CanDoTotals totals,
+    required CanDoStars stars,
+  }) {
+    final cache = MissionXpCache.instance;
+    final courseRoomIds = course.spaceChildIds;
+    CanDoProgress entryOf(String canDoId) {
+      final breakdown = totals.xpOf(canDoId);
+      final bestXp = max(stars.bestXpOf(canDoId), breakdown.total);
+      return CanDoProgress(
+        xp: breakdown.total,
+        breakdown: breakdown,
+        bestXp: bestXp,
+        elsewhereXp: totals.elsewhereXpOf(
+          canDoId,
+          course: outline,
+          courseRoomIds: courseRoomIds,
+        ),
+        completed: bestXp >= outline.xpToComplete,
+        skills: CanDoProgress.skillsOf(
+          totals.splitOf(
+            canDoId,
+            byRoom: cache.skillXpByRoom,
+            byLemma: cache.skillXpByLemma,
+          ),
+        ),
+        practiceByUse: CanDoProgress.practiceByUseOf(
+          totals.splitOf(
+            canDoId,
+            byRoom: cache.practiceXpByUseByRoom,
+            byLemma: cache.practiceXpByUseByLemma,
+          ),
+        ),
+        speakingByUse: CanDoProgress.speakingByUseOf(
+          totals.splitOf(canDoId, byRoom: cache.speakingXpByUseByRoom),
+        ),
       );
     }
-    return CanDoProgress(
-      xp: progress?.xp ?? breakdown.total,
-      breakdown: breakdown,
-      completed: progress?.satisfied ?? false,
-      skills: CanDoProgress.skillsOf(
-        missionSkillXp(group, sessionsByActivity: sessionsByActivity),
-      ),
-      practiceByUse: CanDoProgress.practiceByUseOf(
-        missionPracticeXpByUse(
-          group,
-          sessionsByActivity: sessionsByActivity,
-          practiceXpByUseByRoom: practiceXpByUseByRoom,
-        ),
-      ),
-      speakingByUse: CanDoProgress.speakingByUseOf(
-        missionSpeakingXpByUse(
-          group,
-          sessionsByActivity: sessionsByActivity,
-          speakingXpByUseByRoom: speakingXpByUseByRoom,
-        ),
-      ),
-    );
-  }
 
-  /// [group]'s XP by the skill it exercised — writing, speaking, listening,
-  /// reading — over the same inputs as [missionXpBreakdown]: its activities'
-  /// sessions and practice outside any session on its words. Goals are no
-  /// skill and are not in it (their XP is [MissionXpBreakdown.goals]).
-  /// Listening counts listening exercises only: hearing a message read aloud
-  /// earns no XP. Pass [sessionsByActivity] ([countedSessionsByActivity]) when
-  /// reading several Missions at once, so the rooms are walked once.
-  Map<LearningSkillsEnum, int> missionSkillXp(
-    QuestObjectiveGroup group, {
-    Map<String, List<Room>>? sessionsByActivity,
-  }) {
-    final cache = MissionXpCache.instance;
-    final xp = <LearningSkillsEnum, int>{};
-    final sessions = sessionsByActivity ?? countedSessionsByActivity;
-    for (final activityId in _creditedActivityIds(group, sessions.keys)) {
-      for (final room in sessions[activityId] ?? const <Room>[]) {
-        _addSkills(xp, cache.skillXpByRoom[room.id]);
-      }
-    }
-    for (final lemma in group.creditedLemmas) {
-      _addSkills(xp, cache.skillXpByLemma[lemma]);
-    }
-    return xp;
+    return {
+      for (final canDoId in outline.activityIdsByLo.keys)
+        canDoId: entryOf(canDoId),
+    };
   }
-
-  /// [group]'s practice XP by construct use type, over the same inputs as
-  /// [missionXpBreakdown]'s practice: the practice part of its activities'
-  /// sessions and practice outside any session on its words, so it adds up
-  /// to that figure. The teacher dashboard shows it by exercise type
-  /// (admin-dash#434). Pass [sessionsByActivity] as for [missionSkillXp],
-  /// and [practiceXpByUseByRoom] as for [canDoProgress].
-  Map<ConstructUseTypeEnum, int> missionPracticeXpByUse(
-    QuestObjectiveGroup group, {
-    Map<String, List<Room>>? sessionsByActivity,
-    Map<String, Map<ConstructUseTypeEnum, int>>? practiceXpByUseByRoom,
-  }) {
-    final cache = MissionXpCache.instance;
-    final xp = <ConstructUseTypeEnum, int>{};
-    void add(Map<ConstructUseTypeEnum, int>? byUse) =>
-        byUse?.forEach((use, value) => xp[use] = (xp[use] ?? 0) + value);
-    final sessions = sessionsByActivity ?? countedSessionsByActivity;
-    for (final activityId in _creditedActivityIds(group, sessions.keys)) {
-      for (final room in sessions[activityId] ?? const <Room>[]) {
-        add((practiceXpByUseByRoom ?? cache.practiceXpByUseByRoom)[room.id]);
-      }
-    }
-    for (final lemma in group.creditedLemmas) {
-      add(cache.practiceXpByUseByLemma[lemma]);
-    }
-    return xp;
-  }
-
-  /// [group]'s speaking XP by construct use type over the same sessions as
-  /// [missionXpBreakdown]'s speaking, so it adds up to that figure: the
-  /// teacher dashboard tells call speech from voice messages by it. Speaking
-  /// is in-room only, so no word adds to it. Pass [sessionsByActivity] as for
-  /// [missionSkillXp], and [speakingXpByUseByRoom] as for [canDoProgress].
-  Map<ConstructUseTypeEnum, int> missionSpeakingXpByUse(
-    QuestObjectiveGroup group, {
-    Map<String, List<Room>>? sessionsByActivity,
-    Map<String, Map<ConstructUseTypeEnum, int>>? speakingXpByUseByRoom,
-  }) {
-    final byRoom =
-        speakingXpByUseByRoom ?? MissionXpCache.instance.speakingXpByUseByRoom;
-    final xp = <ConstructUseTypeEnum, int>{};
-    final sessions = sessionsByActivity ?? countedSessionsByActivity;
-    for (final activityId in _creditedActivityIds(group, sessions.keys)) {
-      for (final room in sessions[activityId] ?? const <Room>[]) {
-        byRoom[room.id]?.forEach(
-          (use, value) => xp[use] = (xp[use] ?? 0) + value,
-        );
-      }
-    }
-    return xp;
-  }
-
-  /// Adds each of [skills]' XP into [into].
-  static void _addSkills(
-    Map<LearningSkillsEnum, int> into,
-    Map<LearningSkillsEnum, int>? skills,
-  ) => skills?.forEach(
-    (skill, value) => into[skill] = (into[skill] ?? 0) + value,
-  );
 
   /// [missionId]'s group in the first joined course in the learner's current
   /// language that carries it, as that course shows it (its copy, else its

@@ -17,6 +17,7 @@ import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_client_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -130,10 +131,24 @@ class ActivityAutoSaveService {
         .where(
           (event) =>
               event.state.type == PangeaEventTypes.activityRole ||
-              event.state.type == PangeaEventTypes.orchestratorAwardedGoals,
+              event.state.type == PangeaEventTypes.orchestratorAwardedGoals ||
+              event.state.type == PangeaEventTypes.canDoStars,
         )
         .listen((event) {
           final room = client.getRoomById(event.roomId);
+          if (event.state.type == PangeaEventTypes.canDoStars) {
+            // Another device may have written less than this one holds, which
+            // is then written again; and the stars go on the profile once they
+            // are stored. A teacher also sees their students' records.
+            if (room?.isAnalyticsRoomOfUser(client.userID ?? '') ?? false) {
+              unawaited(
+                analyticsService.updateService.updateCourseProgress(
+                  newCompletionsOnly: true,
+                ),
+              );
+            }
+            return;
+          }
           if (event.state.type == PangeaEventTypes.orchestratorAwardedGoals) {
             // A goal's XP counts toward its Missions as it is awarded, saved
             // or not (quests.instructions.md, "What fills a Can-Do").

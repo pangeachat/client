@@ -172,9 +172,7 @@ class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
                 return _ObjectiveDetailsBody(
                   course: found.course,
                   group: found.group,
-                  progress: QuestObjectivesLoader.sharedProgression.value
-                      .forCourse(found.course.room.id)
-                      ?.rollup[widget.missionId],
+                  progression: QuestObjectivesLoader.sharedProgression.value,
                 );
               },
             ),
@@ -238,12 +236,12 @@ class _OtherLanguageNotice extends StatelessWidget {
 class _ObjectiveDetailsBody extends StatelessWidget {
   final CourseMissions course;
   final QuestObjectiveGroup group;
-  final MissionProgress? progress;
+  final ProgressionResolution progression;
 
   const _ObjectiveDetailsBody({
     required this.course,
     required this.group,
-    required this.progress,
+    required this.progression,
   });
 
   @override
@@ -271,11 +269,17 @@ class _ObjectiveDetailsBody extends StatelessWidget {
           activity,
     ];
 
+    final missionId = group.objective.id;
+    final progress = progression.forCourse(course.room.id)?.rollup[missionId];
     final hero = ObjectiveHero(
       statement: group.objective.objective,
       progress: progress,
-      breakdown: client.missionXpBreakdown(group, byActivity: xpByActivity),
-      skillXp: client.missionSkillXp(group),
+      stars: progression.stars.starsOf(missionId),
+      skillXp: progression.totals.splitOf(
+        missionId,
+        byRoom: MissionXpCache.instance.skillXpByRoom,
+        byLemma: MissionXpCache.instance.skillXpByLemma,
+      ),
     );
 
     return MaxWidthBody(
@@ -287,7 +291,7 @@ class _ObjectiveDetailsBody extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 24.0,
           children: [
-            _CourseLink(room: course.room, missionId: group.objective.id),
+            _CourseLink(room: course.room, missionId: missionId),
             // Shimmers until the Mission's progress and the XP it counts are
             // in, like the course page's Mission card, rather than drawing an
             // empty ring beside numbers that are about to change (#9559).

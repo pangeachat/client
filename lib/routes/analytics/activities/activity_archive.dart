@@ -289,8 +289,6 @@ class _ObjectiveListState extends State<_ObjectiveList> {
     final selectedMissionId = activeObjectiveDetailFor(
       GoRouterState.of(context).uri,
     );
-    final client = Matrix.of(context).client;
-    final xpByActivity = client.cachedXpBreakdownByActivity;
     // Re-read on every resolution, which a language switch triggers.
     final listed = CourseMissions.listed(courses);
     final children = <Widget>[];
@@ -302,10 +300,7 @@ class _ObjectiveListState extends State<_ObjectiveList> {
           MissionTile(
             group: group,
             progress: quest?.rollup[missionId],
-            breakdown: client.missionXpBreakdown(
-              group,
-              byActivity: xpByActivity,
-            ),
+            stars: progression.stars.starsOf(missionId),
             courseId: course.room.id,
             selected: missionId == selectedMissionId,
           ),

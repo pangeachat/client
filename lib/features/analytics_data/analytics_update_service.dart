@@ -23,6 +23,7 @@ import 'package:fluffychat/features/connection_status/connection_status_controll
 import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
 import 'package:fluffychat/features/dosage/dosage_engagement_tracker.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
+import 'package:fluffychat/features/quests/course_progress_room_extension.dart';
 import 'package:fluffychat/features/quests/course_progress_writer.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
@@ -121,7 +122,10 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
   Timer? _periodicTimer;
   late final CourseProgressWriter _courseProgress = CourseProgressWriter(
     readUses: dataService.getUses,
-    uploadEnded: () async => _updateCompleter?.future,
+    usesHeldOnce: (language) async {
+      await _updateCompleter?.future;
+      return await dataService.getUnfinishedUpload(language) == null;
+    },
   );
 
   /// What the connection banner says. Uploads pause while it says the
@@ -567,12 +571,13 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     }
   }
 
-  /// Checks each joined course's Mission figures and stores the ones that
-  /// changed for the teacher dashboard ([CourseProgressWriter]): after every
-  /// upload, and when a session's goals are awarded or it is saved. With
-  /// [newCompletionsOnly], as the Mission XP moves between uploads, it stores
-  /// only a Mission newly complete. Reports its own failures: every caller
-  /// starts it without waiting for it.
+  /// Checks the learner's stars and each joined course's Mission figures, and
+  /// stores the ones that changed ([CourseProgressWriter]): after every upload,
+  /// and when a session's goals are awarded or it is saved. With
+  /// [newCompletionsOnly], as the Mission XP moves between uploads or the stored
+  /// stars change, it stores only a new star or a Mission newly complete. The
+  /// stored stars are then published on the learner's profile. Reports its own
+  /// failures: every caller starts it without waiting for it.
   Future<void> updateCourseProgress({bool newCompletionsOnly = false}) async {
     try {
       final lang = _l2OrNull;
@@ -587,6 +592,13 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
         analyticsRoom,
         lang.langCodeShort,
         newCompletionsOnly: newCompletionsOnly,
+      );
+      // Another account may be active by now, and it is that one's profile.
+      final stars = analyticsRoom.canDoStars;
+      if (stars == null || !_isActiveAccount) return;
+      await MatrixState.pangeaController.userController.updateCanDoStars(
+        languageCode: lang.langCodeShort,
+        canDoStars: stars.total,
       );
     } catch (e, s) {
       ErrorHandler.logError(e: e, s: s, data: {});

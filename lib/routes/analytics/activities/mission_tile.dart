@@ -10,14 +10,17 @@ import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_star.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_xp_ring.dart';
 
-/// One can-do as a self-contained unit (#9420): a gold XP ring with the
-/// Mission's star inside it, the statement and its XP over the threshold. A
+/// One can-do as a self-contained unit (#9420): a gold ring of its XP over the
+/// course's threshold with the learner's stars for it inside, the statement
+/// and that XP. A
 /// tap opens its detail page beside the list, as a word opens from the vocab
 /// list; Practice is the detail page's main action (#9559).
 class MissionTile extends StatelessWidget {
   final QuestObjectiveGroup group;
   final MissionProgress? progress;
-  final MissionXpBreakdown breakdown;
+
+  /// The learner's stars for it, whatever the course asks for (#10087).
+  final int stars;
 
   /// The course this tile's numbers come from, so its detail page shows the
   /// same course (#9559).
@@ -27,7 +30,7 @@ class MissionTile extends StatelessWidget {
   const MissionTile({
     required this.group,
     required this.progress,
-    required this.breakdown,
+    required this.stars,
     required this.courseId,
     required this.selected,
     super.key,
@@ -40,8 +43,6 @@ class MissionTile extends StatelessWidget {
     final l10n = L10n.of(context);
     final palette = MissionRingPalette.of(context);
     final progress = this.progress;
-    final satisfied = progress?.satisfied ?? false;
-    final threshold = progress?.threshold ?? 0;
     final radius = BorderRadius.circular(20.0);
 
     return Padding(
@@ -57,6 +58,7 @@ class MissionTile extends StatelessWidget {
               progress.threshold,
               CanDoTerm.singular,
             ),
+          ?MissionStar.labelFor(stars, l10n),
         ].join(', '),
         child: Material(
           color: scheme.surface,
@@ -87,8 +89,8 @@ class MissionTile extends StatelessWidget {
                       strokeWidth: 7.0,
                       trackColor: palette.track,
                       gapColor: scheme.surface,
-                      segments: palette.segmentsFor(breakdown, threshold),
-                      child: MissionStar(satisfied: satisfied, size: 26.0),
+                      segments: palette.segmentsFor(progress),
+                      child: MissionStar(stars: stars, size: 26.0),
                     ),
                   ),
                   Expanded(

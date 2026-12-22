@@ -1,6 +1,7 @@
 import 'dart:async';
 
-import 'package:matrix/matrix.dart';
+import 'package:async/async.dart' show Result;
+import 'package:matrix/matrix.dart' hide Result;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -8,6 +9,8 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
+import 'package:fluffychat/features/quests/can_do_stars.dart';
+import 'package:fluffychat/features/quests/can_do_totals.dart';
 import 'package:fluffychat/features/quests/course_language_scope.dart';
 import 'package:fluffychat/features/quests/course_progress_event.dart';
 import 'package:fluffychat/features/quests/course_progress_room_extension.dart';
@@ -21,33 +24,35 @@ import 'package:fluffychat/routes/world/joined_objective_cache.dart';
 import 'package:fluffychat/routes/world/world_map_client_extension.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 
-/// Keeps a progress record ([CourseProgressEvent]) for each joined course in
-/// the learner's analytics room, for the teacher dashboard (client#9643).
-/// Checked after every analytics upload, when a session's goals are awarded
-/// and when one is saved; a course is written only when one of its figures
-/// changed. Between uploads it is also checked as the learner's Mission XP
-/// moves, and written only for a Mission newly complete ([update]). A Mission
-/// already complete when its course's record began gets its date replayed
+/// Keeps the learner's records in their analytics room: their best XP and
+/// stars on every Mission ([CanDoStars], #10087), and a progress record
+/// ([CourseProgressEvent]) for each joined course, for the teacher dashboard
+/// (client#9643). Checked after every analytics upload, when a session's goals
+/// are awarded and when one is saved; a record is written only when one of its
+/// figures changed. Between uploads it is also checked as the learner's Mission
+/// XP moves, and written only for a new star or a Mission newly complete
+/// ([update]). A completion the app did not see happen gets its date replayed
 /// from the learner's history ([MissionCompletionReplay]).
 class CourseProgressWriter {
   /// The learner's cap-filtered uses in a language, read only when a
   /// completion date has to be replayed.
   final Future<List<OneConstructUse>> Function(String language) _readUses;
 
-  /// Completes once no analytics upload is in flight. An upload holds its
-  /// uses on the device twice until it ends, and the Mission XP read meanwhile
-  /// counts them twice (#9932).
-  final Future<void> Function() _uploadEnded;
+  /// Completes once no analytics upload is in flight, with whether the device
+  /// then holds each of the learner's uses in a language once. An upload holds
+  /// its uses on the device twice until it ends (#9932), and one that never
+  /// finished may leave them so until the next (#9964).
+  final Future<bool> Function(String language) _usesHeldOnce;
 
   CourseProgressWriter({
     required Future<List<OneConstructUse>> Function(String language) readUses,
-    Future<void> Function() uploadEnded = _noUpload,
+    Future<bool> Function(String language) usesHeldOnce = _noUpload,
     Duration outlineReadTimeout = _defaultOutlineReadTimeout,
   }) : _readUses = readUses,
-       _uploadEnded = uploadEnded,
+       _usesHeldOnce = usesHeldOnce,
        _outlineReadTimeout = outlineReadTimeout;
 
-  static Future<void> _noUpload() async {}
+  static Future<bool> _noUpload(String language) async => true;
 
   Future<void>? _inflight;
   Room? _queuedRoom;
@@ -60,12 +65,17 @@ class CourseProgressWriter {
   /// copy's ([CourseProgressEvent.storedFor]).
   final Map<String, CourseProgressEvent> _written = {};
 
-  /// Course and Mission pairs whose replay found no date this run, so a
+  /// The highest stars record this copy has read or written, by analytics
+  /// room. The record only goes up, so when the room's falls behind this, as
+  /// another copy writing from an older one makes it, it is written again.
+  final Map<String, CanDoStars> _heldStars = {};
+
+  /// Courses, Missions and numbers whose replay found no date this run, so a
   /// failing replay isn't repeated after every upload.
   final Set<String> _unreplayable = {};
 
-  /// How long the check waits for a course's outline before it moves on to
-  /// the next course: the read goes over the network.
+  /// How long the check waits for a course's outline before it goes on
+  /// without it: the read goes over the network.
   final Duration _outlineReadTimeout;
   static const _defaultOutlineReadTimeout = Duration(seconds: 5);
 
@@ -81,9 +91,10 @@ class CourseProgressWriter {
   /// one runs runs once more after it, so the last change is never missed.
   ///
   /// With [newCompletionsOnly], a course is written only when a Mission shows
-  /// complete that its record does not: the record is what keeps a Mission
-  /// complete, and XP from a session still running comes off if the learner
-  /// leaves it, which can be before the next upload writes the record.
+  /// complete that its record does not, and the stars only when there is a new
+  /// one or the room's record fell behind: the records are what keep a best,
+  /// and XP from a session still running comes off if the learner leaves it,
+  /// which can be before the next upload writes them.
   Future<void> update(
     Room analyticsRoom,
     String language, {
@@ -140,48 +151,92 @@ class CourseProgressWriter {
     String language,
     bool newCompletionsOnly,
   ) async {
-    await _uploadEnded();
     final cache = MissionXpCache.instance..ensureWired();
     // Before the learner's XP has been read every Mission reads as zero, and
     // writing that would be wrong. The next upload checks again.
     if (!cache.hasReadFor(language)) return;
     final client = analyticsRoom.client;
-    final courses = client.joinedCourseRooms
-        .where(CourseLanguageScope.courseInTargetLanguage)
-        .toList();
-    if (courses.isEmpty) return;
     // The records aren't loaded with the room at startup, since only the
     // learner's own app reads them; read the room's state in full first, or
-    // a stored completion date would be missed and overwritten.
+    // what they hold would be missed and overwritten.
     if (analyticsRoom.partial) await analyticsRoom.postLoad();
-    // The sessions are read once, for the ring, the split and the replay: a
-    // session's goals leave with its plan, which can lapse between two reads
-    // or during the awaits below, and the figures would part (#10114).
-    final sessionsByActivity = client.countedSessionsByActivity;
-    final sessions = client.sessionXpOf(sessionsByActivity);
-    final xpByActivity = client.userXpByActivity(
-      cache.creditedXpByRoom,
-      sessions: sessions,
-    );
-    final byActivity = client.cachedXpBreakdownOf(sessions);
-    // Read with [byActivity], before the awaits below: practice and speaking
-    // by use read after them could part from the breakdown figures they
-    // split. The cache replaces its maps rather than editing them, so these
-    // hold still.
-    final practiceXpByUseByRoom = cache.practiceXpByUseByRoom;
-    final speakingXpByUseByRoom = cache.speakingXpByUseByRoom;
-    final awaitingPlan = await _awaitingPlan(client);
+    // Every course before any figure: a Mission's total is over all of them.
+    final reads = await Future.wait([
+      for (final course in client.joinedCourseRooms.where(
+        CourseLanguageScope.courseInTargetLanguage,
+      ))
+        _outlineOf(course, analyticsRoom, language),
+    ]);
     final appVersion = await _appVersion();
+    // Uses counted twice would raise a best that never comes back down. The
+    // next upload clears them and checks again.
+    if (!await _usesHeldOnce(language)) return;
+    // The reads can take seconds, and a learner who logs out meanwhile leaves
+    // a client with no session to read their progress or write it; one who
+    // switches language, another language's XP.
+    if (!client.isLogged() || !cache.hasReadFor(language)) return;
+
+    // Every figure is taken in one go, with no await between them. A session's
+    // goals leave with its plan, which can lapse between two reads, and the
+    // XP moves as the learner plays, so figures read apart would not add up
+    // (#10114).
+    final courses = [
+      for (final (:course, :outline, read: _) in reads)
+        if (outline != null)
+          (
+            room: course,
+            outline: outline.toCourseLoOutline(
+              xpToComplete:
+                  course.teacherMode.xpToCompleteObjective ??
+                  kDefaultXpToCompleteObjective,
+            ),
+          ),
+    ];
+    final totals = client.canDoTotals([
+      for (final course in courses) course.outline,
+    ]);
+    final storedStars = analyticsRoom.canDoStars;
+    final heldStars = switch ((storedStars, _heldStars[analyticsRoom.id])) {
+      (final stored?, final held) => stored.mergedWith(held),
+      (null, final held) => held,
+    };
+    final stars = CanDoStars.current(
+      stored: heldStars,
+      totals: totals,
+      courseRecords: [
+        ...analyticsRoom.courseProgressRecords,
+        // Written since, and not synced back yet.
+        for (final course in courses) ?_written[course.room.id],
+      ],
+    );
+    final canDos = {
+      for (final course in courses)
+        course.room.id: client.canDoProgress(
+          course.outline,
+          course: course.room,
+          totals: totals,
+          stars: stars,
+        ),
+    };
+    final awaitingPlans = client.countedSessionActivitiesAwaitingPlan;
+
+    if (heldStars != null) _heldStars[analyticsRoom.id] = heldStars;
+    // With a plan or a course still loading, a session counts for less than it
+    // will, or toward fewer Missions, and so do the totals.
+    final settled =
+        reads.every((read) => read.read) && !await _stillLoading(awaitingPlans);
+    if (settled &&
+        (newCompletionsOnly
+            ? stars.total > (storedStars?.total ?? 0) ||
+                  (heldStars?.isAbove(storedStars) ?? false)
+            : stars.isAbove(storedStars))) {
+      await analyticsRoom.setCanDoStars(stars);
+      _heldStars[analyticsRoom.id] = stars;
+    }
+
     MissionCompletionReplay? replay;
-    for (final course in courses) {
-      final outline = await _outlineOf(course, analyticsRoom, language);
-      if (outline == null) continue;
-      // The read can take seconds, and a learner who logs out meanwhile
-      // leaves a client with no session to read their progress or write it.
+    for (final (room: course, :outline) in courses) {
       if (!client.isLogged()) return;
-      final xpToComplete =
-          course.teacherMode.xpToCompleteObjective ??
-          kDefaultXpToCompleteObjective;
       final now = DateTime.now().toUtc();
       final (record: stored, :byAnotherCopy) = CourseProgressEvent.storedFor(
         synced: analyticsRoom.courseProgress(course.id),
@@ -191,92 +246,87 @@ class CourseProgressWriter {
       var next = CourseProgressEvent.after(
         stored: stored,
         byAnotherCopy: byAnotherCopy,
-        xpToComplete: xpToComplete,
-        canDos: client.canDoProgress(
-          outline,
-          xpToComplete: xpToComplete,
-          xpByActivity: xpByActivity,
-          byActivity: byActivity,
-          recorded: stored?.canDos ?? const {},
-          sessionsByActivity: sessionsByActivity,
-          practiceXpByUseByRoom: practiceXpByUseByRoom,
-          speakingXpByUseByRoom: speakingXpByUseByRoom,
-        ),
+        xpToComplete: outline.xpToComplete,
+        canDos: canDos[course.id]!,
         now: now,
         appVersion: appVersion,
       );
       // Checked before the replay below, which reads the learner's whole
       // history.
       if (newCompletionsOnly && !next.completesMoreThan(stored)) continue;
-      final awaiting = [
-        for (final missionId in next.awaitingReplay)
-          if (!_unreplayable.contains('${course.id}|$missionId')) missionId,
-      ];
-      // Replayed without a loading plan's goals, a completion would be dated
-      // too late, and a stored date is never replaced: it stays undated until
-      // a check that has the plans.
-      if (awaiting.isNotEmpty && !awaitingPlan) {
-        final history = replay ??= MissionCompletionReplay(
-          uses: await _readUses(language),
-          sessions: sessions,
-        );
-        next = next.withReplayedDates(
-          await _replayedDates(
-            history,
-            outline.toCourseLoOutline(xpToComplete: xpToComplete),
-            course.id,
-            awaiting,
-          ),
-        );
+      // Replayed before everything has loaded, a completion would be dated too
+      // late, and a stored date is kept: it stays undated until a check that
+      // has it all.
+      if (settled) {
+        final awaiting = [
+          for (final missionId in next.awaitingReplay)
+            if (!_unreplayable.contains(_replayKey(outline, course, missionId)))
+              missionId,
+        ];
+        if (awaiting.isNotEmpty) {
+          final history = replay ??= MissionCompletionReplay(
+            uses: await _readUses(language),
+            totals: totals,
+          );
+          next = next.withReplayedDates(
+            await _replayedDates(history, totals, outline, course, awaiting),
+          );
+        }
       }
       if (!next.changedSince(stored)) continue;
-      // A session's goals, and the language of a saved one not filed under a
-      // language, come from its plan, and a loaded plan leaves the cache
-      // after an hour. Written while one reloads, the record would lose that
-      // XP until the next check put it back (ADMIN-DASH-API-1W), so a lower
-      // figure waits for the plans; a higher one is written.
-      if (awaitingPlan && next.lowersXpOf(stored)) continue;
+      // Written before everything has loaded, the record would lose the XP
+      // still to come until the next check put it back (ADMIN-DASH-API-1W), so
+      // a lower figure waits; a higher one is written.
+      if (!settled && next.lowersXpOf(stored)) continue;
       await analyticsRoom.setCourseProgress(course.id, next);
       _written[course.id] = next;
     }
   }
 
-  /// When each of [missionIds] first reached [course]'s threshold, replayed
+  static String _replayKey(
+    CourseLoOutline outline,
+    Room course,
+    String missionId,
+  ) => '${course.id}|$missionId|${outline.xpToComplete}';
+
+  /// When each of [missionIds] first had the XP [course] asks for, replayed
   /// from history, one Mission at a time with a frame let through between
-  /// them. A Mission whose replay finds no such moment is reported and left
-  /// undated.
+  /// them. A Mission whose replay finds no such moment is left undated.
   Future<Map<String, DateTime>> _replayedDates(
     MissionCompletionReplay replay,
-    CourseLoOutline course,
-    String courseRoomId,
+    CanDoTotals totals,
+    CourseLoOutline outline,
+    Room course,
     List<String> missionIds,
   ) async {
     final dates = <String, DateTime>{};
     for (final missionId in missionIds) {
       await Future<void>.delayed(Duration.zero);
-      final at = replay.firstReached(course, missionId);
+      final at = replay.firstReached(missionId, outline.xpToComplete);
       if (at != null) {
         dates[missionId] = at;
         continue;
       }
-      // It shows as complete, so some moment of its history reached the
-      // threshold; finding none means the replay and the ring disagree.
-      _unreplayable.add('$courseRoomId|$missionId');
+      _unreplayable.add(_replayKey(outline, course, missionId));
+      // Complete by a best the learner's XP has since fallen below, the moment
+      // is no longer in their history. With the XP still there some moment
+      // reached it, and finding none means the replay and the total disagree.
+      if (totals.xpOf(missionId).total < outline.xpToComplete) continue;
       ErrorHandler.logErrorOnce(
-        key: 'course-progress-replay:$courseRoomId:$missionId',
+        key: 'course-progress-replay:${course.id}:$missionId',
         e: 'A complete Mission\'s replayed history never reaches its threshold',
-        data: {'courseRoomId': courseRoomId, 'missionId': missionId},
+        data: {'courseRoomId': course.id, 'missionId': missionId},
         level: SentryLevel.warning,
       );
     }
     return dates;
   }
 
-  /// Whether the plan of a session that counts hasn't loaded
+  /// Whether the plan of any of [activityIds] is still to load
   /// ([QuestsClientExtension.countedSessionActivitiesAwaitingPlan]). An
   /// activity the backend has removed never loads, so it isn't waited on.
-  Future<bool> _awaitingPlan(Client client) async {
-    for (final activityId in client.countedSessionActivitiesAwaitingPlan) {
+  Future<bool> _stillLoading(Set<String> activityIds) async {
+    for (final activityId in activityIds) {
       if (!await ActivityPlanRepo.instance.isConfirmedRemoved(activityId)) {
         return true;
       }
@@ -285,18 +335,20 @@ class CourseProgressWriter {
   }
 
   /// [course]'s outline as the course shows it, read the way the course page
-  /// reads it. Null when the read fails, which is reported, while a failed
-  /// read waits to be retried, or while the read is slower than
+  /// reads it, and whether it has been read. Read with no outline, the course's
+  /// quest is gone. Not read when the read fails, which is reported, while a
+  /// failed read waits to be retried, or while the read is slower than
   /// [_outlineReadTimeout]: [language] is checked again once it lands.
-  Future<QuestOutline?> _outlineOf(
+  Future<_CourseRead> _outlineOf(
     Room course,
     Room analyticsRoom,
     String language,
   ) async {
+    final _CourseRead notRead = (course: course, outline: null, read: false);
     final questId = course.coursePlan?.uuid;
-    if (questId == null) return null;
+    if (questId == null) return notRead;
     final retryAt = _outlineRetryAt[course.id];
-    if (retryAt != null && DateTime.now().isBefore(retryAt)) return null;
+    if (retryAt != null && DateTime.now().isBefore(retryAt)) return notRead;
     final rules = course.courseListRules;
     final read = QuestRepo.outline(
       questId,
@@ -304,50 +356,47 @@ class CourseProgressWriter {
       courseLoIds: rules.missions?.allLoIds ?? const {},
       copyRevision: rules.revision,
     );
-    final QuestOutline? outline;
-    final Object? error;
+    final Result<QuestOutline> result;
     try {
-      final result = await read.timeout(_outlineReadTimeout);
-      outline = result.result;
-      error = result.error;
+      result = await read.timeout(_outlineReadTimeout);
     } on TimeoutException {
       // silent-ok: a slow read is not a failed one. It keeps running, the
       // course is checked again once it lands, and a failure is reported then.
       unawaited(
         read.then((landed) {
-          final settled = _settled(
-            course.id,
-            questId,
-            landed.result,
-            landed.error,
-          );
-          if (settled != null) unawaited(update(analyticsRoom, language));
+          if (_settled(course.id, questId, landed)) {
+            unawaited(update(analyticsRoom, language));
+          }
         }),
       );
-      return null;
+      return notRead;
     }
-    return _settled(course.id, questId, outline, error)?.forRules(rules);
+    return (
+      course: course,
+      outline: result.result?.forRules(rules),
+      read: _settled(course.id, questId, result),
+    );
   }
 
-  /// [outline] from a finished read, or null once the read's failure
-  /// ([error]) is reported and [courseRoomId] waits for its retry.
-  QuestOutline? _settled(
+  /// Whether a finished read answered: with an outline, or that the quest is
+  /// gone. A failure is reported, and [courseRoomId] waits for its retry.
+  bool _settled(
     String courseRoomId,
     String questId,
-    QuestOutline? outline,
-    Object? error,
+    Result<QuestOutline> result,
   ) {
-    if (outline == null) {
-      _outlineFailed(
-        courseRoomId,
-        questId,
-        error ?? MissingQuestException(),
-        StackTrace.current,
-      );
-      return null;
+    final error = result.error;
+    if (result.result != null || error is MissingQuestException) {
+      _outlineRetryAt.remove(courseRoomId);
+      return true;
     }
-    _outlineRetryAt.remove(courseRoomId);
-    return outline;
+    _outlineFailed(
+      courseRoomId,
+      questId,
+      error ?? MissingQuestException(),
+      StackTrace.current,
+    );
+    return false;
   }
 
   /// Reports [courseRoomId]'s failed outline read and skips the course until
@@ -380,3 +429,6 @@ class CourseProgressWriter {
         : '${info.version}+${info.buildNumber}';
   }
 }
+
+/// One joined course as a check reads it ([CourseProgressWriter._outlineOf]).
+typedef _CourseRead = ({Room course, QuestOutline? outline, bool read});

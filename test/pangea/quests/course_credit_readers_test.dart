@@ -13,7 +13,7 @@ import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/routes/world/joined_objective_cache.dart';
-import '../get_test_client.dart';
+import 'can_do_totals_fixture.dart';
 
 /// Where the family crediting reaches the readers beyond the parity fixture:
 /// the Mission rollup the course panel and the world map band read, the
@@ -136,7 +136,7 @@ void main() {
 
     test('the XP rollup is the plain sum over the shown activities', () {
       const xp = {'a1': 200, 'a2': 300, 'b1': 100, 'elsewhere': 900};
-      final rollup = resolveProgression(
+      final rollup = resolveFor(
         outlines: [source.forRules(rules).toCourseLoOutline()],
         xpByActivity: xp,
         practiceXpByLemma: const {'hola': 40},
@@ -149,11 +149,11 @@ void main() {
       // What a course reads from the shared quest and what it reads through
       // a v1 copy record are the same numbers.
       const xp = {'a1': 1500, 'a2': 300, 'b1': 100, 'zzz': 50};
-      final viaRecord = resolveProgression(
+      final viaRecord = resolveFor(
         outlines: [source.forRules(rules).toCourseLoOutline()],
         xpByActivity: xp,
       ).forCourse('q1')!;
-      final viaQuest = resolveProgression(
+      final viaQuest = resolveFor(
         outlines: [source.toCourseLoOutline()],
         xpByActivity: xp,
       ).forCourse('q1')!;
@@ -164,25 +164,6 @@ void main() {
       expect(viaRecord.anchorMissionId, viaQuest.anchorMissionId);
       expect(viaRecord.starSummary.earned, viaQuest.starSummary.earned);
     });
-
-    test(
-      'the Mission breakdown is the plain sum over the shown activities',
-      () async {
-        final client = await getTestClient();
-        final group = source.forRules(rules).groups.first;
-        final breakdown = client.missionXpBreakdown(
-          group,
-          byActivity: const {
-            'a1': MissionXpBreakdown(chat: 100, goals: 100),
-            'a2': MissionXpBreakdown(chat: 50),
-            'zzz': MissionXpBreakdown(chat: 999),
-          },
-        );
-        expect(breakdown.chat, 150);
-        expect(breakdown.goals, 100);
-        await client.dispose();
-      },
-    );
 
     test('the cache hands the same star map back untouched', () {
       final cache = JoinedObjectiveCache();
@@ -232,7 +213,7 @@ void main() {
     const xp = {'a1': 1200, 'c1': 300, 'a2': 100};
 
     test('the Can-Do XP sums the family onto the shown copy', () {
-      final rollup = resolveProgression(
+      final rollup = resolveFor(
         outlines: [shown.toCourseLoOutline()],
         xpByActivity: xp,
       ).forCourse('q1')!.rollup;
@@ -243,7 +224,7 @@ void main() {
     test('a teacher swapping an activity never un-completes a Can-Do', () {
       // Before: lo1 shows a1 and a2 and the learner completed it on a1's XP.
       const earned = {'a1': 1700};
-      final before = resolveProgression(
+      final before = resolveFor(
         outlines: [
           listing
               .forRules(
@@ -257,14 +238,14 @@ void main() {
       ).forCourse('q1')!;
       expect(before.rollup['lo1']!.satisfied, isTrue);
       // After: a1 is swapped for c1, which nobody has played.
-      final after = resolveProgression(
+      final after = resolveFor(
         outlines: [shown.toCourseLoOutline()],
         xpByActivity: earned,
       ).forCourse('q1')!;
       expect(after.rollup['lo1']!.satisfied, isTrue);
       expect(after.starSummary.earned, before.starSummary.earned);
       // Without the family credit the swap would have un-completed it.
-      final uncredited = resolveProgression(
+      final uncredited = resolveFor(
         outlines: [
           CourseLoOutline(
             courseId: 'q1',
@@ -279,22 +260,6 @@ void main() {
       expect(uncredited.rollup['lo1']!.satisfied, isFalse);
     });
 
-    test('the Mission breakdown sums every family member onto the shown '
-        'copy', () async {
-      final client = await getTestClient();
-      final breakdown = client.missionXpBreakdown(
-        shown.groups.single,
-        byActivity: const {
-          'a1': MissionXpBreakdown(chat: 700, goals: 500),
-          'c1': MissionXpBreakdown(chat: 300),
-          'a2': MissionXpBreakdown(goals: 100),
-        },
-      );
-      expect(breakdown.chat, 1000);
-      expect(breakdown.goals, 600);
-      await client.dispose();
-    });
-
     test('credit survives the joined-course cache re-key', () async {
       final cache = JoinedObjectiveCache();
       await cache.rebuild([
@@ -302,7 +267,10 @@ void main() {
       ], outlineOf: (_) async => shown.toCourseLoOutline());
       expect(cache.outlines.single.courseId, 'room1');
       expect(cache.outlines.single.credit.isEmpty, isFalse);
-      final rollup = cache.resolution(xp).forCourse('room1')!.rollup;
+      final rollup = resolveFor(
+        outlines: cache.outlines,
+        xpByActivity: xp,
+      ).forCourse('room1')!.rollup;
       expect(rollup['lo1']!.xp, 1600);
     });
 
@@ -381,7 +349,7 @@ void main() {
       expect(outline.lemmasByLo['lo1'], {'hola', 'nuevo'});
       // The learner completed lo1 on 1,200 session XP plus 400 practice XP
       // on a word only the now-hidden activity taught.
-      final rollup = resolveProgression(
+      final rollup = resolveFor(
         outlines: [outline],
         xpByActivity: const {'a1': 1200},
         practiceXpByLemma: const {'hola': 400},
@@ -475,7 +443,7 @@ void main() {
         'lo2': 50,
       });
       // Nothing shows for lo1, so the panel's rollup leaves it out.
-      final rollup = resolveProgression(
+      final rollup = resolveFor(
         outlines: [outline],
         xpByActivity: {'a1': 200, 'b1': 100},
       ).forCourse('q1')!.rollup;

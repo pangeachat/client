@@ -11,13 +11,13 @@ import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
-import 'package:fluffychat/features/quests/can_do_progress.dart';
+import 'package:fluffychat/features/quests/can_do_stars.dart';
+import 'package:fluffychat/features/quests/can_do_totals.dart';
 import 'package:fluffychat/features/quests/course_progress_room_extension.dart';
 import 'package:fluffychat/features/quests/mission_room_xp.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
-import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/utils/stream_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -94,24 +94,18 @@ class MissionXpCache extends ChangeNotifier {
   Map<String, Map<ConstructUseTypeEnum, int>> get speakingXpByUseByRoom =>
       _speakingXpByUseByRoom;
 
-  /// The analytics room the learner's progress records were read from, with
+  /// The analytics room the learner's records are read from, with
   /// its full state loaded.
   Room? _recordRoom;
 
-  /// The learner's progress record entries by course room id, then Mission
-  /// id: what keeps a recorded completion complete (quests.instructions.md,
-  /// "A completed Mission stays complete"). Read from room state on each call,
-  /// so a record written since the last refresh counts at once.
-  Map<String, Map<String, CanDoProgress>> get recordedByCourse {
-    final room = _recordRoom;
-    if (room == null) return const {};
-    return {
-      for (final courseId
-          in room.states[PangeaEventTypes.courseProgress]?.keys ??
-              const <String>[])
-        courseId: room.courseProgress(courseId)?.canDos ?? const {},
-    };
-  }
+  /// The learner's best and stars on each Can-Do, from their records raised to
+  /// [totals]. Read from room state on each call, so a record written since the
+  /// last refresh counts at once.
+  CanDoStars starsOver(CanDoTotals totals) => CanDoStars.current(
+    stored: _recordRoom?.canDoStars,
+    totals: totals,
+    courseRecords: _recordRoom?.courseProgressRecords ?? const [],
+  );
 
   bool _wired = false;
 

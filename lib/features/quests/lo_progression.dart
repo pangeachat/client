@@ -18,6 +18,10 @@ const int kDefaultXpToCompleteObjective = 1000;
 /// every course made before this that never set a number.
 const int kNewCourseXpToCompleteObjective = 2000;
 
+/// The XP one star stands for: a learner has one star on a Can-Do for each of
+/// these in their best total on it, whatever number a course asks for (#10087).
+const int kXpPerStar = 1000;
+
 /// What one fully earned activity goal pays in a session played on Easy. The
 /// harder levels pay a multiple of it (`PlayLevel.goalXp`, #10231), and each
 /// session saves its own figure when it starts (`Room.goalXp`). Lowered
@@ -76,6 +80,22 @@ class CourseLoOutline {
     this.credit = CourseCredit.none,
     this.dueAtByLo = const {},
   });
+
+  /// The Missions this course counts a session of [activityId] toward: those
+  /// that show it, or with a course Can-Do list any member of its family,
+  /// hidden activities included (activity_family.dart).
+  Set<String> missionsCrediting(String activityId) {
+    if (!credit.isEmpty && !credit.family.containsKey(activityId)) return {};
+    final canonical = credit.canonicalOf(activityId);
+    return {
+      for (final MapEntry(key: missionId, value: shown)
+          in activityIdsByLo.entries)
+        if (shown
+            .followedBy(credit.removedByLo[missionId] ?? const [])
+            .any((id) => credit.canonicalOf(id) == canonical))
+          missionId,
+    };
+  }
 
   /// The position in [dueDates] (each Mission's due date, in course order) of
   /// the first still due at [now]: the Mission the class is on. Null when no

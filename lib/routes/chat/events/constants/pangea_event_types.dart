@@ -96,6 +96,10 @@ class PangeaEventTypes {
   /// dashboard (client#9643).
   static const courseProgress = "pangea.course_progress";
 
+  /// The learner's best XP and stars on every Can-Do in one language, in that
+  /// language's analytics room: their own record, not any course's (#10087).
+  static const canDoStars = "pangea.can_do_stars";
+
   static const regenerationRequest = "pangea.regeneration_request";
 
   /// A notice the engagement runner sends into a learner's bot DM.

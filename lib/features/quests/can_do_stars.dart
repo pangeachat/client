@@ -1,0 +1,140 @@
+import 'dart:math';
+
+import 'package:fluffychat/features/quests/can_do_totals.dart';
+import 'package:fluffychat/features/quests/course_progress_event.dart';
+import 'package:fluffychat/features/quests/lo_progression.dart';
+
+/// A learner's best on one Can-Do: the most XP they have ever had on it, and
+/// their stars for it. Neither ever goes down.
+class CanDoBest {
+  final int bestXp;
+  final int stars;
+
+  const CanDoBest({required this.bestXp, required this.stars});
+
+  CanDoBest _raisedTo(CanDoBest other) => CanDoBest(
+    bestXp: max(bestXp, other.bestXp),
+    stars: max(stars, other.stars),
+  );
+}
+
+/// The learner's own record of their best on every Can-Do in one language
+/// (#10087): the `pangea.can_do_stars` state event of that language's
+/// analytics room. A course's Can-Do is complete once the best XP here
+/// reaches the number the course asks for now (#10086), and stars are counted
+/// from it whatever any course asks for.
+class CanDoStars {
+  final Map<String, CanDoBest> canDos;
+
+  const CanDoStars(this.canDos);
+
+  static const CanDoStars none = CanDoStars({});
+
+  static const _canDosKey = 'can_dos';
+  static const _bestXpKey = 'best_xp';
+  static const _starsKey = 'stars';
+
+  /// Null when [json] isn't a record: it is read from room state another
+  /// device may have written. An entry that can't be read is left out.
+  static CanDoStars? fromJson(Map<String, Object?> json) {
+    final canDos = json[_canDosKey];
+    if (canDos is! Map) return null;
+    return CanDoStars({
+      for (final MapEntry(:key, :value) in canDos.entries)
+        if (key is String && value is Map)
+          key: CanDoBest(
+            bestXp: _intOf(value[_bestXpKey]),
+            stars: _intOf(value[_starsKey]),
+          ),
+    });
+  }
+
+  static int _intOf(Object? value) => value is num ? value.toInt() : 0;
+
+  Map<String, Object?> toJson() => {
+    _canDosKey: {
+      for (final MapEntry(:key, :value) in canDos.entries)
+        key: {_bestXpKey: value.bestXp, _starsKey: value.stars},
+    },
+  };
+
+  int bestXpOf(String canDoId) => canDos[canDoId]?.bestXp ?? 0;
+
+  int starsOf(String canDoId) => canDos[canDoId]?.stars ?? 0;
+
+  /// The learner's stars in the language: every Can-Do's together.
+  int get total => canDos.values.fold(0, (sum, best) => sum + best.stars);
+
+  /// This record and [other] taking the higher of each number.
+  CanDoStars mergedWith(CanDoStars? other) => other == null
+      ? this
+      : CanDoStars({
+          ...canDos,
+          for (final MapEntry(:key, :value) in other.canDos.entries)
+            key: canDos[key]?._raisedTo(value) ?? value,
+        });
+
+  /// Whether any number here is higher than [other]'s.
+  bool isAbove(CanDoStars? other) => canDos.entries.any(
+    (entry) =>
+        entry.value.bestXp > (other?.bestXpOf(entry.key) ?? 0) ||
+        entry.value.stars > (other?.starsOf(entry.key) ?? 0),
+  );
+
+  /// The learner's best on each Can-Do now: what the record holds ([stored],
+  /// null before the first write), raised to [totals].
+  ///
+  /// A Can-Do the record has no entry for starts from the learner's
+  /// [courseRecords] as well, so nothing they had reached before the record
+  /// began is lost: the XP a course last posted for it, and the number it was
+  /// completed at. One already completed when the record begins has a star,
+  /// whatever number its course asked for.
+  factory CanDoStars.current({
+    required CanDoStars? stored,
+    required CanDoTotals totals,
+    required Iterable<CourseProgressEvent> courseRecords,
+  }) {
+    final ids = {
+      ...?stored?.canDos.keys,
+      ...totals.canDoIds,
+      for (final record in courseRecords) ...record.canDos.keys,
+    };
+    return CanDoStars({
+      for (final id in ids) id: ?_current(id, stored, totals, courseRecords),
+    });
+  }
+
+  static CanDoBest? _current(
+    String id,
+    CanDoStars? stored,
+    CanDoTotals totals,
+    Iterable<CourseProgressEvent> courseRecords,
+  ) {
+    final kept = stored?.canDos[id];
+    var bestXp = max(totals.xpOf(id).total, kept?.bestXp ?? 0);
+    var completed = false;
+    for (final record in courseRecords) {
+      final entry = record.canDos[id];
+      if (entry == null) continue;
+      bestXp = max(bestXp, entry.bestXp ?? 0);
+      if (kept != null) continue;
+      final completedAt =
+          entry.xpToCompleteAtFirstCompletion ??
+          (entry.completed ? record.xpToComplete : null);
+      bestXp = max(bestXp, max(entry.xp, completedAt ?? 0));
+      completed |= completedAt != null;
+    }
+    if (kept == null && bestXp <= 0) return null;
+    completed |= totals.courses.any(
+      (course) =>
+          course.orderedLoIds.contains(id) && bestXp >= course.xpToComplete,
+    );
+    return CanDoBest(
+      bestXp: bestXp,
+      stars: max(
+        kept?.stars ?? 0,
+        max(bestXp ~/ kXpPerStar, stored == null && completed ? 1 : 0),
+      ),
+    );
+  }
+}
