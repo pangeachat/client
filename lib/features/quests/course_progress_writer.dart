@@ -19,6 +19,7 @@ import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_completion_replay.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
+import 'package:fluffychat/features/quests/repo/can_do_merges_repo.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/world/joined_objective_cache.dart';
@@ -161,6 +162,12 @@ class CourseProgressWriter {
     // learner's own app reads them; read the room's state in full first, or
     // what they hold would be missed and overwritten.
     if (analyticsRoom.partial) await analyticsRoom.postLoad();
+    final mergesRead = CanDoMergesRepo.read().timeout(
+      _outlineReadTimeout,
+      // silent-ok: a slow read is not a failed one, which reports itself. The
+      // cache tells its listeners once it lands, and that checks again.
+      onTimeout: () => false,
+    );
     // Every course before any figure: a Mission's total is over all of them.
     final reads = await Future.wait([
       for (final course in client.joinedCourseRooms.where(
@@ -168,6 +175,7 @@ class CourseProgressWriter {
       ))
         _outlineOf(course, analyticsRoom, language),
     ]);
+    final mergesKnown = await mergesRead;
     final appVersion = await _appVersion();
     // Uses counted twice would raise a best that never comes back down. The
     // next upload clears them and checks again.
@@ -222,10 +230,13 @@ class CourseProgressWriter {
     final awaitingPlans = client.countedSessionActivitiesAwaitingPlan;
 
     if (heldStars != null) _heldStars[analyticsRoom.id] = heldStars;
-    // With a plan or a course still loading, a session counts for less than it
-    // will, or toward fewer Missions, and so do the totals.
+    // With a plan or a course still loading, or the merged Missions unknown, a
+    // session counts for less than it will, or toward fewer Missions, and so do
+    // the totals.
     final settled =
-        reads.every((read) => read.read) && !await _stillLoading(awaitingPlans);
+        mergesKnown &&
+        reads.every((read) => read.read) &&
+        !await _stillLoading(awaitingPlans);
     if (settled &&
         (newCompletionsOnly
             ? stars.total > (storedStars?.total ?? 0) ||

@@ -27,6 +27,7 @@ import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/quests/course_progress_room_extension.dart';
 import 'package:fluffychat/features/quests/course_progress_writer.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
+import 'package:fluffychat/features/quests/repo/can_do_merges_repo.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/suspension_gate.dart';
@@ -615,6 +616,9 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
         lang.langCodeShort,
         newCompletionsOnly: newCompletionsOnly,
       );
+      // Until the merged Can-Dos are known, one and its new one would count
+      // their stars twice, and the profile only goes up.
+      if (!CanDoMergesRepo.isRead) return;
       // Another account may be active by now, and it is that one's profile.
       final stars = analyticsRoom.canDoStars;
       if (stars == null || !_isActiveAccount) return;

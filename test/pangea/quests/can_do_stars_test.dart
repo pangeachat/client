@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/features/quests/can_do_merges.dart';
 import 'package:fluffychat/features/quests/can_do_progress.dart';
 import 'package:fluffychat/features/quests/can_do_stars.dart';
 import 'package:fluffychat/features/quests/can_do_totals.dart';
@@ -13,7 +14,12 @@ import 'package:fluffychat/features/quests/session_xp.dart';
 void main() {
   const canDo = 'lo-1';
 
-  CanDoTotals totalOf(int xp, {int xpToComplete = 1000}) => CanDoTotals.of(
+  CanDoTotals totalOf(
+    int xp, {
+    int xpToComplete = 1000,
+    CanDoMerges merges = CanDoMerges.none,
+  }) => CanDoTotals.of(
+    merges: merges,
     sessions: const [
       SessionXp(
         activityId: 'a1',
@@ -126,8 +132,38 @@ void main() {
 
   test('once the record began, only 1,000 XP gives a star', () {
     // Another Can-Do is stored, so this one was not complete that day.
-    const begun = CanDoStars({'lo-2': CanDoBest(bestXp: 40, stars: 0)});
+    final begun = CanDoStars(const {'lo-2': CanDoBest(bestXp: 40, stars: 0)});
     expect(best(600, stored: begun, xpToComplete: 500), (600, 0));
+  });
+
+  test('Can-Dos merged into one read as one, at the highest of each '
+      'number', () {
+    const saved = {
+      canDo: CanDoBest(bestXp: 1200, stars: 1),
+      'lo-old': CanDoBest(bestXp: 900, stars: 2),
+      'lo-other': CanDoBest(bestXp: 40, stars: 0),
+    };
+    const merges = CanDoMerges({canDo: 'lo-new', 'lo-old': 'lo-new'});
+    CanDoStars after(int xp) => CanDoStars.current(
+      stored: CanDoStars(saved),
+      totals: totalOf(xp, merges: merges),
+      courseRecords: const [],
+    );
+
+    final stars = after(0);
+    for (final id in [canDo, 'lo-old', 'lo-new']) {
+      expect((stars.bestXpOf(id), stars.starsOf(id)), (1200, 2), reason: id);
+    }
+    expect(stars.total, 2);
+    // Nothing has risen, so there is nothing to write.
+    expect(stars.isAbove(CanDoStars(saved, merges: merges)), isFalse);
+
+    // What was saved stays, so a run that can't look the merges up reads each
+    // Can-Do no lower than before.
+    final written = CanDoStars.fromJson(after(3100).toJson())!;
+    expect((written.bestXpOf('lo-new'), written.starsOf('lo-new')), (3100, 3));
+    expect(written.bestXpOf(canDo), 1200);
+    expect(written.starsOf('lo-old'), 2);
   });
 
   test('two copies merge to the higher of each number', () {

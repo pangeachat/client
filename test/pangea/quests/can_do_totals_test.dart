@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/quests/activity_family.dart';
+import 'package:fluffychat/features/quests/can_do_merges.dart';
 import 'package:fluffychat/features/quests/can_do_totals.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
@@ -141,6 +142,46 @@ void main() {
     expect(totals.xpOf('greet').total, 400);
     expect(totals.xpOf('order').total, 400);
     expect(totals.xpOf('travel').total, 0);
+  });
+
+  test('a merged Can-Do reads as the one it was merged into, each session '
+      'once', () {
+    final totals = CanDoTotals.of(
+      merges: const CanDoMerges({'greet': 'meet', 'order': 'meet'}),
+      sessions: [
+        saved('market', '!before', 'greet'),
+        saved('market', '!after', 'meet'),
+        // Older, and its activity carries two that are one now.
+        older('market', '!older', goalXp: 50),
+      ],
+      courses: [
+        course(
+          '!spanish',
+          {
+            'greet': {'market'},
+            'order': {'market'},
+          },
+          words: {
+            'greet': {'hola'},
+          },
+        ),
+      ],
+      chatXpByRoom: {'!before': 300, '!after': 200, '!older': 100},
+      practiceXpByLemma: {'hola': 5},
+    );
+    for (final id in ['greet', 'order', 'meet']) {
+      final xp = totals.xpOf(id);
+      expect((xp.chat, xp.goals, xp.practice), (600, 50, 5), reason: id);
+    }
+    expect(totals.canDoIds, {'meet'});
+    expect(
+      totals.elsewhereXpOf(
+        'greet',
+        course: totals.courses.single,
+        courseRoomIds: {'!before', '!older'},
+      ),
+      200,
+    );
   });
 
   test('practice counts on the words any joined course gives the Can-Do', () {

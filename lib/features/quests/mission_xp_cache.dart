@@ -16,6 +16,7 @@ import 'package:fluffychat/features/quests/can_do_stars.dart';
 import 'package:fluffychat/features/quests/can_do_totals.dart';
 import 'package:fluffychat/features/quests/course_progress_room_extension.dart';
 import 'package:fluffychat/features/quests/mission_room_xp.dart';
+import 'package:fluffychat/features/quests/repo/can_do_merges_repo.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
@@ -36,7 +37,11 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// Mission as unstarted, which is the same fail-soft the resolver already
 /// has for a missing outline.
 class MissionXpCache extends ChangeNotifier {
-  MissionXpCache._();
+  MissionXpCache._() {
+    // Every surface that reads the maps by Can-Do reads them again once the
+    // merged ones are known.
+    CanDoMergesRepo.merges.addListener(notifyListeners);
+  }
   static final MissionXpCache instance = MissionXpCache._();
 
   Map<String, int> _creditedXpByRoom = const {};
@@ -324,6 +329,7 @@ class MissionXpCache extends ChangeNotifier {
     // one's uses yet, so a read now would publish no XP as its full read. The
     // re-init's construct update calls [refresh] again (#9678).
     if (analytics.initializedLanguage != language) return false;
+    unawaited(CanDoMergesRepo.read());
     final List<OneConstructUse> uses;
     final List<GoalRecord> goalRecords;
     try {

@@ -190,7 +190,9 @@ void main() {
   });
 
   test('completed is the best XP against the number asked for now', () async {
-    const stars = CanDoStars({'shown': CanDoBest(bestXp: 1500, stars: 1)});
+    final stars = CanDoStars(const {
+      'shown': CanDoBest(bestXp: 1500, stars: 1),
+    });
     Future<CanDoProgress> at(int number) async => (await post(
       courseOf(outline, xpToComplete: number),
       sessions: [session('a1', 'r1', goalXp: 150)],

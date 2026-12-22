@@ -34,6 +34,7 @@ import 'package:fluffychat/features/quests/models/learning_objective_model.dart'
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
+import 'package:fluffychat/features/quests/repo/can_do_merges_repo.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
@@ -105,6 +106,7 @@ void main() {
     client = await getTestClient();
     QuestRepo.resetOutlineCacheForTest();
     QuestRepo.debugDisplayL1 = 'en';
+    CanDoMergesRepo.debugReadRows = () async => const [];
     ErrorHandler.resetReportedOnceKeysForTest();
     FakeMatrixApi.calledEndpoints.clear();
   });
@@ -112,6 +114,7 @@ void main() {
   tearDown(() async {
     QuestRepo.debugBuildOutline = null;
     QuestRepo.debugDisplayL1 = null;
+    CanDoMergesRepo.resetForTest();
     QuestRepo.resetOutlineCacheForTest();
     lapsePlan();
     await client.dispose();
@@ -612,6 +615,36 @@ void main() {
           Result.error(StateError('unreachable'));
       await newWriter().update(analyticsRoom, 'es');
       expect(written(), isEmpty);
+    });
+
+    test('waits until the merged Can-Dos are known', () async {
+      final analyticsRoom = await withXp();
+      storePlan();
+      analyticsRoom.setState(
+        stateEvent(
+          analyticsRoom,
+          type: PangeaEventTypes.canDoStars,
+          content: CanDoStars(const {
+            'merged': CanDoBest(bestXp: 800, stars: 0),
+          }).toJson(),
+        ),
+      );
+      CanDoMergesRepo.resetForTest();
+      CanDoMergesRepo.debugReadRows = () async => throw StateError('offline');
+      await newWriter().update(analyticsRoom, 'es');
+      expect(written(), isEmpty);
+
+      CanDoMergesRepo.resetForTest();
+      CanDoMergesRepo.debugReadRows = () async => const [
+        {'id': 'merged', 'merged_into': 'stable'},
+        {
+          'id': missionId,
+          'res': {'stable_id': 'stable'},
+        },
+      ];
+      await newWriter().update(analyticsRoom, 'es');
+      expect(figures(written().single), (1050, 1));
+      expect(written().single.bestXpOf('merged'), 800);
     });
 
     test('waits while an unfinished upload may count uses twice', () async {
