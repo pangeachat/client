@@ -17,6 +17,7 @@ import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics_data/derived_analytics_data_model.dart';
 import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
@@ -550,7 +551,8 @@ class AnalyticsDatabase with DatabaseFileStorage {
 
     final values = await _localConstructsBox.getAll(keys);
     return {
-      for (var i = 0; i < keys.length; i++) keys[i]: _parseUses(values[i]),
+      for (var i = 0; i < keys.length; i++)
+        keys[i]: [..._parseUses(values[i]), ..._parseGoalRecords(values[i])],
     };
   });
 
@@ -586,6 +588,7 @@ class AnalyticsDatabase with DatabaseFileStorage {
   /// Deserialize a stored uses list, applying the [roomId] / [types] filters
   /// on the raw JSON first so non-matching uses are never constructed. The
   /// raw fields mirror [OneConstructUse.toJson] (`chatId`, `useType`).
+  /// Pending goal records are left out: a reader of uses counts words.
   static List<OneConstructUse> _parseUses(
     List? rawList, {
     String? roomId,
@@ -594,6 +597,7 @@ class AnalyticsDatabase with DatabaseFileStorage {
     if (rawList == null) return const [];
     final List<OneConstructUse> uses = [];
     for (final raw in rawList) {
+      if (GoalRecord.isRecord(raw)) continue;
       if (roomId != null && raw['chatId'] != roomId) continue;
       if (types != null &&
           !types.contains(
@@ -605,6 +609,37 @@ class AnalyticsDatabase with DatabaseFileStorage {
     }
     return uses;
   }
+
+  static List<GoalRecord> _parseGoalRecords(Iterable<dynamic>? rawList) => [
+    for (final raw in rawList ?? const [])
+      if (GoalRecord.isRecord(raw))
+        GoalRecord.fromJson(Map<String, dynamic>.from(raw)),
+  ];
+
+  static const String _goalRecordsKey = 'goal_records';
+
+  /// The learner's goal records in [language], uploaded and pending, each id
+  /// once ([GoalRecord.eachOnce]).
+  Future<List<GoalRecord>> getGoalRecords(String language) => _guard(() async {
+    final localKeys = (await _localConstructsBox.getAllKeys())
+        .where((key) => _isLanguageKey(key, language))
+        .toList();
+    return GoalRecord.eachOnce([
+      ...await _readServerGoalRecords(language),
+      for (final batch in await _localConstructsBox.getAll(localKeys))
+        ..._parseGoalRecords(batch),
+    ]);
+  });
+
+  /// Kept beside the derived stats, as the XP total reads them on each sync
+  /// and the server's events are too many to walk for them. Like the stats,
+  /// they are dropped with the server's data and read again with it.
+  Future<List<GoalRecord>> _readServerGoalRecords(String language) async =>
+      _parseGoalRecords(
+        (await _derivedStatsBox.get(
+          _langKey(_goalRecordsKey, language),
+        ))?.values,
+      );
 
   Future<int> getLocalConstructCount(String language) => _guard(() async {
     final keys = (await _localConstructsBox.getAllKeys()).where(
@@ -1078,6 +1113,7 @@ class AnalyticsDatabase with DatabaseFileStorage {
       final List<OneConstructUse> aggregatedVocabUses = [];
       final List<OneConstructUse> aggregatedMorphUses = [];
       final Map<String, List<OneConstructUse>> pendingWrites = {};
+      final List<GoalRecord> goalRecords = [];
 
       for (final event in events) {
         if (existingEventIds.contains(event.event.eventId)) continue;
@@ -1093,6 +1129,7 @@ class AnalyticsDatabase with DatabaseFileStorage {
         if (ts.isAfter(mostRecent)) mostRecent = ts;
 
         pendingWrites[serverEventKey] = event.content.uses;
+        goalRecords.addAll(event.content.goalRecords);
         for (final u in event.content.uses) {
           u.constructType == ConstructTypeEnum.vocab
               ? aggregatedVocabUses.add(u)
@@ -1101,6 +1138,18 @@ class AnalyticsDatabase with DatabaseFileStorage {
       }
 
       if (pendingWrites.isEmpty) return;
+
+      // Before the events: if the app closes in between, the events are read
+      // again, and a record read twice still counts once.
+      if (goalRecords.isNotEmpty) {
+        final records = GoalRecord.eachOnce([
+          ...await _readServerGoalRecords(language),
+          ...goalRecords,
+        ]);
+        await _derivedStatsBox.put(_langKey(_goalRecordsKey, language), {
+          for (final record in records) record.id!: record.toJson(),
+        });
+      }
 
       // Write events sequentially
       for (final e in pendingWrites.entries) {
@@ -1169,7 +1218,10 @@ class AnalyticsDatabase with DatabaseFileStorage {
         uses.map((u) => u.toJson()).toList(),
       );
 
-      await _writeLocalAggregates(uses, language);
+      await _writeLocalAggregates([
+        for (final use in uses)
+          if (use is! GoalRecord) use,
+      ], language);
     });
 
     await _updateLastUpdated(DateTime.now(), language);

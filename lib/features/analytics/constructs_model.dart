@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_provider.dart';
 import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
@@ -14,23 +15,31 @@ import 'construct_type_enum.dart';
 class ConstructAnalyticsModel {
   List<OneConstructUse> uses;
 
-  ConstructAnalyticsModel({this.uses = const []});
+  /// Apart from [uses], whose every reader counts words.
+  final List<GoalRecord> goalRecords;
+
+  ConstructAnalyticsModel({this.uses = const [], this.goalRecords = const []});
 
   static const _usesKey = "uses";
 
   factory ConstructAnalyticsModel.fromJson(Map<String, dynamic> json) {
     final List<OneConstructUse> uses = [];
+    final List<GoalRecord> goalRecords = [];
 
     if (json[_usesKey] is List) {
       // This is the new format
       for (final useJson in json[_usesKey]) {
+        final isGoalRecord = GoalRecord.isRecord(useJson);
         // grammar construct uses are deprecated so but some are saved
         // here we're filtering from data
-        if (["grammar", "g"].contains(useJson['constructType'])) {
+        if (!isGoalRecord &&
+            ["grammar", "g"].contains(useJson['constructType'])) {
           continue;
         } else {
           try {
-            uses.add(OneConstructUse.fromJson(useJson));
+            isGoalRecord
+                ? goalRecords.add(GoalRecord.fromJson(useJson))
+                : uses.add(OneConstructUse.fromJson(useJson));
           } catch (err, s) {
             ErrorHandler.logError(e: err, s: s, data: {"useJson": useJson});
             continue;
@@ -45,11 +54,13 @@ class ConstructAnalyticsModel {
       );
     }
 
-    return ConstructAnalyticsModel(uses: uses);
+    return ConstructAnalyticsModel(uses: uses, goalRecords: goalRecords);
   }
 
   Map<String, dynamic> toJson() {
-    return {_usesKey: uses.map((use) => use.toJson()).toList()};
+    return {
+      _usesKey: [...uses, ...goalRecords].map((use) => use.toJson()).toList(),
+    };
   }
 }
 

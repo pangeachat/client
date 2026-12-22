@@ -11,6 +11,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
@@ -285,6 +286,9 @@ class _Analytics implements AnalyticsDataService {
 
   @override
   String? get initializedLanguage => 'de';
+
+  @override
+  Future<List<GoalRecord>> getGoalRecords(String language) async => const [];
 
   @override
   Future<List<OneConstructUse>> getUses(

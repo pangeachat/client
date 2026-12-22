@@ -19,6 +19,7 @@ import 'package:fluffychat/features/activity_sessions/activity_session_constants
 import 'package:fluffychat/features/analytics/analytics_constants.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
@@ -802,6 +803,9 @@ class _Analytics implements AnalyticsDataService {
   String? get initializedLanguage => loaded;
 
   final Map<String, List<OneConstructUse>> store = {};
+
+  @override
+  Future<List<GoalRecord>> getGoalRecords(String language) async => const [];
 
   @override
   Future<List<OneConstructUse>> getUses(

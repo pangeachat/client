@@ -108,6 +108,9 @@ class ActivityAutoSaveService {
   /// after "Wait, I'm not done" reports it once.
   final Set<String> _completedThisRun = {};
 
+  /// The goal records this run has written, is writing, or found written.
+  final Set<String> _recordedGoals = {};
+
   /// Files and unfiles the learner's discussion seats ([DiscussionRecord]).
   late final DiscussionRecord _discussionRecord = DiscussionRecord(
     file: analyticsService.updateService.sendActivityAnalytics,
@@ -150,6 +153,7 @@ class ActivityAutoSaveService {
             return;
           }
           if (event.state.type == PangeaEventTypes.orchestratorAwardedGoals) {
+            if (room != null) unawaited(_recordGoals(room));
             // A goal's XP counts toward its Missions as it is awarded, saved
             // or not (quests.instructions.md, "What fills a Can-Do").
             if (room?.hasPickedRole ?? false) {
@@ -234,8 +238,38 @@ class ActivityAutoSaveService {
         );
   }
 
+  /// Records what each goal the learner has met in [room] paid, once
+  /// (client#10088). Called as a goal is awarded, and again on every check of
+  /// the sessions for one that was not recorded then: its plan had not loaded,
+  /// or the learner was on another language.
+  Future<void> _recordGoals(Room room) async {
+    if (_disposed) return;
+    final records = [
+      for (final record in room.ownGoalRecords(seenAt: DateTime.now()))
+        if (!_recordedGoals.contains(record.id)) record,
+    ];
+    final language = room.activityPlan?.req.targetLanguage.split('-').first;
+    if (records.isEmpty || language == null) return;
+    // Before the first await, so that a check during the write starts no
+    // second one.
+    final ids = {for (final record in records) ?record.id};
+    _recordedGoals.addAll(ids);
+    var recorded = false;
+    try {
+      recorded = await analyticsService.updateService.addGoalRecords(
+        records,
+        language,
+      );
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {'roomId': room.id});
+    } finally {
+      if (!recorded) _recordedGoals.removeAll(ids);
+    }
+  }
+
   Future<void> _maybeSave(Room? room) async {
     if (_disposed || room == null || !room.isActivitySession) return;
+    unawaited(_recordGoals(room));
     if (room.activityMode?.endsPerSeat ?? false) {
       await _discussionRecord.sync(room);
       return;

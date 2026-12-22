@@ -19,6 +19,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
@@ -461,6 +462,10 @@ class _StoreDataService implements AnalyticsDataService {
   @override
   Future<void> saveUnfinishedUpload(String language, UnfinishedUpload upload) =>
       database.saveUnfinishedUpload(language, upload);
+
+  @override
+  Future<List<GoalRecord>> getGoalRecords(String language) =>
+      database.getGoalRecords(language);
 
   @override
   Future<List<OneConstructUse>> getUses(

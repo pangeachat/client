@@ -9,6 +9,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/quests/can_do_stars.dart';
@@ -49,6 +50,7 @@ class MissionXpCache extends ChangeNotifier {
   Map<String, Map<ConstructUseTypeEnum, int>> _practiceXpByUseByLemma =
       const {};
   Map<String, Map<ConstructUseTypeEnum, int>> _speakingXpByUseByRoom = const {};
+  Map<String, int> _goalXpByRoom = const {};
 
   /// XP credited to each room: everything the learner earned there.
   Map<String, int> get creditedXpByRoom => _creditedXpByRoom;
@@ -93,6 +95,10 @@ class MissionXpCache extends ChangeNotifier {
   /// call speech from voice messages.
   Map<String, Map<ConstructUseTypeEnum, int>> get speakingXpByUseByRoom =>
       _speakingXpByUseByRoom;
+
+  /// What the learner's goals paid in each room when they were met
+  /// ([GoalRecord]). No part of [creditedXpByRoom].
+  Map<String, int> get goalXpByRoom => _goalXpByRoom;
 
   /// The analytics room the learner's records are read from, with
   /// its full state loaded.
@@ -212,6 +218,7 @@ class MissionXpCache extends ChangeNotifier {
     _practiceXpByUseByRoom = const {};
     _practiceXpByUseByLemma = const {};
     _speakingXpByUseByRoom = const {};
+    _goalXpByRoom = const {};
     scheduleMicrotask(notifyListeners);
   }
 
@@ -318,8 +325,10 @@ class MissionXpCache extends ChangeNotifier {
     // re-init's construct update calls [refresh] again (#9678).
     if (analytics.initializedLanguage != language) return false;
     final List<OneConstructUse> uses;
+    final List<GoalRecord> goalRecords;
     try {
       uses = await analytics.getUses(language);
+      goalRecords = await analytics.getGoalRecords(language);
     } catch (e, s) {
       // The previous maps stand; a failed read must not blank every Mission
       // meter, but it must be seen (error-handling.instructions.md).
@@ -344,13 +353,13 @@ class MissionXpCache extends ChangeNotifier {
     if (!identical(analytics, _wiredAnalytics)) return false;
     _readLanguage = language;
     _recordRoom = recordRoom;
-    _publishUses(uses);
+    _publishUses(uses, goalRecords);
     return true;
   }
 
   /// Publishes the maps read from [uses], the learner's cap-filtered uses in
-  /// the current language.
-  void _publishUses(List<OneConstructUse> uses) {
+  /// the current language, and [goalRecords], theirs in it.
+  void _publishUses(List<OneConstructUse> uses, List<GoalRecord> goalRecords) {
     final byRoom = MissionRoomXp.of(uses);
     final byLemma = practiceXpByLemmaOf(uses);
     final skillByLemma = <String, Map<LearningSkillsEnum, int>>{};
@@ -375,6 +384,11 @@ class MissionXpCache extends ChangeNotifier {
       byRoom.practiceByUse,
       practiceByUseByLemma,
       byRoom.speakingByUse,
+      goalXpByRoom: {
+        for (final MapEntry(:key, :value)
+            in goalRecords.groupListsBy((record) => record.chatId!).entries)
+          key: GoalRecord.xpOf(value),
+      },
     );
   }
 
@@ -424,8 +438,9 @@ class MissionXpCache extends ChangeNotifier {
     Map<String, Map<LearningSkillsEnum, int>> skillByLemma,
     Map<String, Map<ConstructUseTypeEnum, int>> practiceByUseByRoom,
     Map<String, Map<ConstructUseTypeEnum, int>> practiceByUseByLemma,
-    Map<String, Map<ConstructUseTypeEnum, int>> speakingByUseByRoom,
-  ) {
+    Map<String, Map<ConstructUseTypeEnum, int>> speakingByUseByRoom, {
+    Map<String, int> goalXpByRoom = const {},
+  }) {
     final credited = MissionRoomXp.sumOf([chat, speaking, practice]);
     if (mapEquals(chat, _chatXpByRoom) &&
         mapEquals(speaking, _speakingXpByRoom) &&
@@ -444,7 +459,8 @@ class MissionXpCache extends ChangeNotifier {
         const DeepCollectionEquality().equals(
           speakingByUseByRoom,
           _speakingXpByUseByRoom,
-        )) {
+        ) &&
+        mapEquals(goalXpByRoom, _goalXpByRoom)) {
       return;
     }
     _creditedXpByRoom = credited;
@@ -457,6 +473,7 @@ class MissionXpCache extends ChangeNotifier {
     _practiceXpByUseByRoom = practiceByUseByRoom;
     _practiceXpByUseByLemma = practiceByUseByLemma;
     _speakingXpByUseByRoom = speakingByUseByRoom;
+    _goalXpByRoom = goalXpByRoom;
     // A loader wires this cache from its constructor, which a context bar
     // runs inside a build; notifying there would mark its builders dirty
     // mid-build. The microtask runs once the build has unwound.
@@ -491,12 +508,15 @@ class MissionXpCache extends ChangeNotifier {
     );
   }
 
-  /// Test seam: publish the maps a read of [uses] would, bypassing the
-  /// analytics read.
+  /// Test seam: publish the maps a read of [uses] and [goalRecords] would,
+  /// bypassing the analytics read.
   @visibleForTesting
-  void seedUses(List<OneConstructUse> uses) {
+  void seedUses(
+    List<OneConstructUse> uses, [
+    List<GoalRecord> goalRecords = const [],
+  ]) {
     _loading = false;
-    _publishUses(uses);
+    _publishUses(uses, goalRecords);
   }
 
   @override

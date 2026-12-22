@@ -88,6 +88,13 @@ extension ActivityRoomExtension on Room {
     )?.content[ActivitySessionConstants.playLevel],
   );
 
+  /// Whether this session saved a [playLevel] when it started.
+  bool get hasSavedPlayLevel =>
+      getState(
+        PangeaEventTypes.activityPlan,
+      )?.content[ActivitySessionConstants.playLevel] !=
+      null;
+
   /// What one fully earned goal pays in this session, as saved when it
   /// started (`goal_xp` on the `pangea.activity_plan` state event).
   int get goalXp => PlayLevel.goalXpFromStored(
@@ -95,6 +102,14 @@ extension ActivityRoomExtension on Room {
       PangeaEventTypes.activityPlan,
     )?.content[ActivitySessionConstants.goalXp],
   );
+
+  /// Whether this session saved [goalXp] when it started. One made before it
+  /// was saved did not, and its goals leave no `GoalRecord`.
+  bool get hasSavedGoalXp =>
+      getState(
+        PangeaEventTypes.activityPlan,
+      )?.content.containsKey(ActivitySessionConstants.goalXp) ??
+      false;
 
   /// Whether this session saved which Can-Do it counts toward when it started
   /// (`can_do_id` on the `pangea.activity_plan` state event): one, or null for

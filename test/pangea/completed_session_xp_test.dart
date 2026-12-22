@@ -2,7 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics/xp_values.dart';
+import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'activity_session_fixtures.dart';
 import 'get_test_client.dart';
@@ -24,19 +26,18 @@ void main() {
     await client.dispose();
   });
 
-  Room session({Map<String, List<String>> awarded = const {}}) =>
-      activitySessionRoom(
-        client,
-        roles: {
-          'r1': ActivityRoleModel(
-            id: 'r1',
-            userId: testSessionUserId,
-            role: 'Fan',
-          ),
-          'r2': ActivityRoleModel(id: 'r2', userId: otherId, role: 'Visitor'),
-        },
-        awarded: awarded,
-      );
+  Room session({
+    Map<String, List<String>> awarded = const {},
+    Map<String, Object?> saved = const {},
+  }) => activitySessionRoom(
+    client,
+    saved: saved,
+    roles: {
+      'r1': ActivityRoleModel(id: 'r1', userId: testSessionUserId, role: 'Fan'),
+      'r2': ActivityRoleModel(id: 'r2', userId: otherId, role: 'Visitor'),
+    },
+    awarded: awarded,
+  );
 
   test('credited room XP plus goal XP for each of the learner own goals', () {
     final room = session(
@@ -60,5 +61,43 @@ void main() {
 
   test('a session that paid nothing reads as zero', () {
     expect(client.sessionXp(session(), const {}), 0);
+  });
+
+  // client#10088
+  group('a goal recorded as it was met', () {
+    GoalRecord record(String goalId) => GoalRecord(
+      roomId: testSessionRoomId,
+      goalId: goalId,
+      seenAt: DateTime.utc(2026, 12, 22),
+      xp: 100,
+    );
+    tearDown(() => MissionXpCache.instance.seedUses(const []));
+
+    test('stays paid when the session shows fewer goals', () {
+      MissionXpCache.instance.seedUses(const [], [
+        record('slug-1'),
+        record('slug-2'),
+        // The same goal, written by a second device.
+        record('slug-2'),
+      ]);
+      final room = session(
+        awarded: {
+          'r1': ['slug-1'],
+        },
+        saved: {'goal_xp': 100},
+      );
+      expect(client.sessionXp(room, const {}), 200);
+    });
+
+    test('is not added to the goals the session shows', () {
+      MissionXpCache.instance.seedUses(const [], [record('slug-1')]);
+      final room = session(
+        awarded: {
+          'r1': ['slug-1', 'slug-2'],
+        },
+        saved: {'goal_xp': 100},
+      );
+      expect(client.sessionXp(room, const {}), 200);
+    });
   });
 }

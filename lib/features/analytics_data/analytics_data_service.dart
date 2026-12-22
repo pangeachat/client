@@ -13,6 +13,7 @@ import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database_builder.dart';
@@ -678,6 +679,12 @@ class AnalyticsDataService {
     return filtered;
   }
 
+  /// See [AnalyticsDatabase.getGoalRecords].
+  Future<List<GoalRecord>> getGoalRecords(String language) async {
+    await _ensureInitialized();
+    return _analyticsClientGetter.database.getGoalRecords(language);
+  }
+
   Future<List<OneConstructUse>> getLocalUses(String language) async {
     await _ensureInitialized();
     return _analyticsClientGetter.database.getLocalUses(language);
@@ -914,8 +921,10 @@ class AnalyticsDataService {
     String language,
   ) async {
     final events = <AnalyticsUpdateEvent>[];
+    // Of no word, so they skip every step below that is about words.
+    final goalRecords = update.addedConstructs.whereType<GoalRecord>().toList();
     final addedConstructs = update.addedConstructs
-        .where((c) => c.category != 'other')
+        .where((c) => c is! GoalRecord && c.category != 'other')
         .toList();
     final updateIds = addedConstructs.map((c) => c.identifier).toSet();
     // Everything up to the local write can fail, and a caller that has
@@ -961,22 +970,26 @@ class AnalyticsDataService {
       // above (a language switch), seeded before this write.
       _mergeTable.addLanguageUses(addedConstructs, blocked, language: language);
     }
-    await _analyticsClientGetter.database.updateLocalAnalytics(
-      addedConstructs,
-      language,
-    );
+    await _analyticsClientGetter.database.updateLocalAnalytics([
+      ...addedConstructs,
+      ...goalRecords,
+    ], language);
 
     final newConstructs = await _constructUsesThrough(table, wordIds, language);
 
-    int points = 0;
-    if (wordIds.isNotEmpty) {
+    int points = GoalRecord.xpOf(goalRecords);
+    if (wordIds.isNotEmpty || goalRecords.isNotEmpty) {
       for (final id in wordIds) {
         final prevPoints = prevConstructs[id]?.points ?? 0;
         final newPoints = newConstructs[id]?.points ?? 0;
         points += (newPoints - prevPoints);
       }
       events.add(
-        XPGainedEvent.fromUses(addedConstructs, points, update.targetID),
+        XPGainedEvent.fromUses(
+          [...addedConstructs, ...goalRecords],
+          points,
+          update.targetID,
+        ),
       );
     }
 
@@ -1142,7 +1155,7 @@ class AnalyticsDataService {
   /// ([AnalyticsDatabase.getAggregateXPSums]) and folds them with
   /// [foldTotalXP] — the same grouping, blocked/invalid filter and per-construct
   /// cap that [getAggregatedConstructs] applies, without deserializing every
-  /// stored use (#8418).
+  /// stored use (#8418) — then adds what the learner's goals paid, uncapped.
   Future<void> _storeTotalXP(String language) async {
     final db = _analyticsClientGetter.database;
     final table = await _mergeTableFor(language);
@@ -1150,18 +1163,20 @@ class AnalyticsDataService {
       db.getAggregateXPSums(ConstructTypeEnum.vocab, language),
       db.getAggregateXPSums(ConstructTypeEnum.morph, language),
     ]);
-    final totalXP = foldTotalXP(
+    final wordXP = foldTotalXP(
       sums.expand((s) => s),
       resolve: table.resolve,
       blocked: blockedConstructs,
     );
-    await db.updateTotalXP(totalXP, language);
+    final goalXP = GoalRecord.xpOf(await db.getGoalRecords(language));
+    await db.updateTotalXP(wordXP + goalXP, language);
     _invalidateCaches();
   }
 
-  /// Total XP over per-row uncapped xp [sums]: rows are grouped by their
-  /// merge-table canonical id ([resolve]), groups whose canonical is blocked or
-  /// invalid are dropped, and each remaining group contributes
+  /// The words' part of the XP total, over per-row uncapped xp [sums]: rows
+  /// are grouped by their merge-table canonical id ([resolve]), groups whose
+  /// canonical is blocked or invalid are dropped, and each remaining group
+  /// contributes
   /// `min(sum, kXpForFlower)` — exactly what summing [ConstructUses.points]
   /// over [getAggregatedConstructs] yields.
   @visibleForTesting

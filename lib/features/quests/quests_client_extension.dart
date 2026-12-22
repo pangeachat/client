@@ -340,10 +340,14 @@ extension QuestsClientExtension on Client {
   int sessionXp(Room room, Map<String, int> creditedXpByRoom) =>
       (creditedXpByRoom[room.id] ?? 0) + _ownGoalXp(room);
 
-  /// The learner's own goal XP in [room]: the one figure the session board
-  /// shows for anyone ([SessionXpRoomExtension.goalXpOf]).
-  int _ownGoalXp(Room room) => switch (userID) {
-    final userId? => room.goalXpOf(userId),
-    null => 0,
-  };
+  /// The learner's own goal XP in [room]: what their goals there pay
+  /// ([SessionXpRoomExtension.goalXpOf]) or what was recorded as they met them
+  /// (`GoalRecord`), whichever is higher, so a goal once paid stays paid.
+  int _ownGoalXp(Room room) {
+    final userId = userID;
+    if (userId == null) return 0;
+    final goalXp = room.goalXpOf(userId);
+    if (!room.hasSavedGoalXp) return goalXp;
+    return max(goalXp, MissionXpCache.instance.goalXpByRoom[room.id] ?? 0);
+  }
 }

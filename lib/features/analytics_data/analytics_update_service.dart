@@ -11,6 +11,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics/constructs_upload_result.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics/listening_exposure_buffer.dart';
 import 'package:fluffychat/features/analytics/saved_analytics_extension.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
@@ -381,6 +382,27 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
         difference.inMinutes > 10) {
       sendLocalAnalyticsToAnalyticsRoom();
     }
+  }
+
+  /// Records the goals among [records] that the learner holds no record of yet,
+  /// as a message's XP is recorded. False, with nothing recorded, unless this
+  /// is the account the app shows and [language] is the one its store has
+  /// loaded: in any other, what the learner already holds isn't known.
+  Future<bool> addGoalRecords(List<GoalRecord> records, String language) async {
+    // Waits for the store to load, with what the server holds.
+    final held = {
+      for (final record in await dataService.getGoalRecords(language))
+        record.id,
+    };
+    if (!_isActiveAccount || dataService.initializedLanguage != language) {
+      return false;
+    }
+    final missing = [
+      for (final record in records)
+        if (!held.contains(record.id)) record,
+    ];
+    if (missing.isNotEmpty) await addAnalytics(null, missing, language);
+    return true;
   }
 
   /// The audio store in progress. Each store runs after the last, so a caller
