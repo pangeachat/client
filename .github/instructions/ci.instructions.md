@@ -12,9 +12,9 @@ What gates a merge to `main`, why `integrate.yaml` is shaped the way it is, and 
 
 | Check | Required | Runtime | Why |
 |---|---|---|---|
-| `code_tests` | **yes** | ~6-8.5m (the gate itself ~5s) | The gate the two jobs below report through, and the only name branch protection asks for — which is what lets the work under it be reshaped without a protection change. Red if either of them is red. |
+| `code_tests` | **yes** | ~10-12m (the gate itself ~5s) | The gate the two jobs below report through, and the only name branch protection asks for — which is what lets the work under it be reshaped without a protection change. Red if either of them is red. |
 | `code_lint` | via `code_tests` | ~3m | Format / import-sort / license / analyze. Installed after red `dart format` merges broke `main` (pangeachat/client#7680). |
-| `code_test_shards` (4 jobs) | via `code_tests` | ~4m-7m each, in parallel | The Dart test suite. |
+| `code_test_shards` (4 jobs) | via `code_tests` | ~9m-11m each, in parallel | The Dart test suite. |
 | `accessibility_floor_check` | **yes** | ~5s | The source-level accessible-names gate [accessibility.instructions.md](accessibility.instructions.md) counts on to fail the build. Runs in parallel, so it costs nothing on the critical path. |
 | `build_debug_web` | no | ~7m | Runs on every PR and is visible when red, but does not block: as the slowest PR job it would set the merge-latency floor for every PR, including doc-only ones. A break is caught by the push-to-`main` run instead. |
 | `e2e_locator_check` | no | ~7s | |
@@ -36,7 +36,7 @@ The split has to be by file. `flutter test` offers its own `--total-shards`, but
 
 Four shards do not make it four times faster, and the gain moves between runs. Two runs of the same branch finished the required check in 5m39s and 8m29s. The difference was not queueing — every shard started within three seconds in both — but which shard drew the most expensive test file. In the slower run the shards took 225, 294, 311 and 428 seconds, ranking exactly by the heavy call-test file each received: the one with none finished first, the one with `active_call_test.dart` last. Round-robin balances the *number* of files, and files differ in cost by more than an order of magnitude. The shards' total also exceeds the unsplit run by about a sixth, since each repeats the fixed setup and starts its compiler cold.
 
-That sets a floor no shard count can beat: the fixed setup, a cold compile, and then however long the single slowest file takes. This is why a fifth or sixth shard buys little — the longest file already has a runner to itself. Lowering the floor means making that file cheaper, by splitting `active_call_test.dart` or moving the call tests, not by adding runners.
+That sets a floor no shard count can beat: the fixed setup, a cold compile, and then however long the single slowest file takes. This is why a fifth or sixth shard buys little — the longest file already has a runner to itself. Splitting `active_call_test.dart` in December 2026 lowered that floor; the slowest file now takes about two minutes, and per-file overhead dominates.
 
 Two more consequences worth knowing before editing. The organisation is on GitHub's Free plan, which allows 20 concurrent jobs across every repo it owns, and this change takes one pull request from four jobs to nine; when that pool is contended the shards queue and the gain erodes, so the timings above are a quiet-runner best case. And the shard list must keep matching what `flutter test` itself discovers — every file under `test/` whose name ends in `_test.dart`, symbolic links included, since Flutter resolves them. A shard that matches no files fails loudly rather than falling through to running everything, because the silent version of that mistake looks like a green build.
 
