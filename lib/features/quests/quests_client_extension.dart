@@ -335,6 +335,7 @@ extension QuestsClientExtension on Client {
         courseRoomId: room.id,
         courseLoIds: rules.missions?.allLoIds ?? const {},
         copyRevision: rules.revision,
+        activityIds: rules.activityIds,
       )).result;
       // silent-ok: a course whose outline fails is reported where it loads
       // (reportCourseOutlineFailure); the next joined course may carry it.

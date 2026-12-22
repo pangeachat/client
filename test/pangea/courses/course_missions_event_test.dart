@@ -188,30 +188,44 @@ void main() {
   });
 
   group('CourseMissionsEvent.snapshotOf (creation copy)', () {
-    test('matches the shown outline: every Can-Do in order, its activities, '
-        'revision 1, no time zone', () {
-      QuestObjectiveGroup group(String lo, List<String> ids) =>
-          QuestObjectiveGroup(
-            objective: LearningObjective(id: lo, objective: lo),
-            activities: [
-              for (final id in ids)
-                QuestActivity(activityId: id, plan: _plan(id)),
-            ],
-          );
-      final outline = QuestOutline(
-        quest: const QuestPlan(
-          id: 'q1',
-          name: '',
-          description: '',
-          targetLanguage: 'es',
-          sequence: [],
-        ),
-        groups: [
-          group('lo-2', ['b1', 'b2']),
-          group('lo-1', ['a1']),
-          group('lo-3', []),
+    QuestObjectiveGroup group(String lo, List<String> ids) =>
+        QuestObjectiveGroup(
+          objective: LearningObjective(id: lo, objective: lo),
+          activities: [
+            for (final id in ids)
+              QuestActivity(activityId: id, plan: _plan(id)),
+          ],
+        );
+    QuestObjectiveStep step(String lo, [List<String>? selected]) =>
+        QuestObjectiveStep(
+          objective: LearningObjective(id: lo, objective: lo),
+          wasMinted: false,
+          activityIds: selected,
+        );
+    // lo-2 selects two of its three listed activities; lo-1 selects none;
+    // lo-3 selects one the listing no longer returns.
+    final outline = QuestOutline(
+      quest: QuestPlan(
+        id: 'q1',
+        name: '',
+        description: '',
+        targetLanguage: 'es',
+        sequence: [
+          step('lo-2', ['b2', 'b1']),
+          step('lo-1'),
+          step('lo-3', ['gone']),
         ],
-      );
+      ),
+      groups: [
+        group('lo-2', ['b1', 'b2', 'b3']),
+        group('lo-1', ['a1', 'a2']),
+        group('lo-3', ['c1']),
+      ],
+    );
+
+    test('every Can-Do in order with its listed selection, revision 1, no '
+        'time zone; one with nothing selected starts empty, not with the '
+        'whole listing (#9864)', () {
       final json = CourseMissionsEvent.snapshotOf(outline).toJson();
       expect(json, {
         'version': 1,
@@ -219,17 +233,33 @@ void main() {
         'missions': [
           {
             'lo_id': 'lo-2',
-            'activity_ids': ['b1', 'b2'],
+            'activity_ids': ['b2', 'b1'],
           },
-          {
-            'lo_id': 'lo-1',
-            'activity_ids': ['a1'],
-          },
+          {'lo_id': 'lo-1', 'activity_ids': <String>[]},
           {'lo_id': 'lo-3', 'activity_ids': <String>[]},
         ],
       });
       // And it reads back as a valid copy.
       expect(CourseMissionsEvent.tryParse(json), isNotNull);
+    });
+
+    test('pins win over the selection; a stale pin falls to it', () {
+      final copy = CourseMissionsEvent.snapshotOf(
+        outline,
+        pins: {
+          'lo-2': ['gone'],
+          'lo-1': ['a2'],
+          'lo-3': ['c1'],
+        },
+      );
+      expect(
+        {for (final m in copy.missions) m.loId: m.activityIds},
+        {
+          'lo-2': ['b2', 'b1'],
+          'lo-1': ['a2'],
+          'lo-3': ['c1'],
+        },
+      );
     });
   });
 
@@ -358,7 +388,8 @@ void main() {
         .having((e) => e.roomId, 'roomId', spaceId)
         .having((e) => e.questId, 'questId', 'q1');
 
-    test('an admin writes the snapshot, pins applied, revision 1', () async {
+    test('an admin writes the snapshot, pins applied and a Can-Do with '
+        'nothing chosen left empty, revision 1', () async {
       answer = (_) => shown();
       await space(ownLevel: 100).addCourseToSpace('q1', targetLanguage: 'es');
       final writes = copyWrites();
@@ -371,12 +402,24 @@ void main() {
             'lo_id': 'lo-1',
             'activity_ids': ['a1'],
           },
-          {
-            'lo_id': 'lo-2',
-            'activity_ids': ['b1'],
-          },
+          {'lo_id': 'lo-2', 'activity_ids': <String>[]},
         ],
       });
+    });
+
+    test('the read asks for what the pins name, so a pinned activity the '
+        'listing would leave out is still listed', () async {
+      answer = (_) => shown();
+      await space(ownLevel: 100).addCourseToSpace('q1', targetLanguage: 'es');
+      expect(
+        QuestRepo.cachedOutline(
+          'q1',
+          courseRoomId: spaceId,
+          activityIds: {'a1'},
+        ),
+        isNotNull,
+      );
+      expect(QuestRepo.cachedOutline('q1', courseRoomId: spaceId), isNull);
     });
 
     test('a non-admin reads and writes nothing', () async {
@@ -389,13 +432,27 @@ void main() {
     test('the snapshot is the list this course shows its members: read '
         'through the course-scoped listing, so the quest owner\'s private '
         'activities stay in the copy', () async {
-      // The course-scoped read also returns 'p1', a private activity of the
-      // quest owner; an unscoped read (a preview) would not.
+      // The plan selects 'p1', a private activity of the quest owner, which
+      // the course-scoped read also returns; an unscoped read (a preview)
+      // would not.
+      const quest = QuestPlan(
+        id: 'q1',
+        name: '',
+        description: '',
+        targetLanguage: 'es',
+        sequence: [
+          QuestObjectiveStep(
+            objective: LearningObjective(id: 'lo-2', objective: ''),
+            wasMinted: false,
+            activityIds: ['b1', 'p1'],
+          ),
+        ],
+      );
       answer = (courseRoomId) {
         final base = shown();
         if (courseRoomId != spaceId) return base;
         return QuestOutline(
-          quest: base.quest,
+          quest: quest,
           groups: [
             base.groups[0],
             QuestObjectiveGroup(
@@ -903,13 +960,21 @@ void main() {
     late Client client;
     late List<String?> scopes;
 
+    /// The plan selects `a1` and the quest owner's private `p1`, which only a
+    /// read scoped to the course returns.
     QuestOutline outline({bool withPrivate = false}) => QuestOutline(
       quest: const QuestPlan(
         id: 'q1',
         name: '',
         description: '',
         targetLanguage: 'es',
-        sequence: [],
+        sequence: [
+          QuestObjectiveStep(
+            objective: LearningObjective(id: 'lo-1', objective: ''),
+            wasMinted: false,
+            activityIds: ['a1', 'p1'],
+          ),
+        ],
       ),
       groups: [
         QuestObjectiveGroup(

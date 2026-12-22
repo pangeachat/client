@@ -68,6 +68,7 @@ class ActivityCourseResolver {
         courseRoomId: course.id,
         courseLoIds: rules.missions?.allLoIds ?? const {},
         copyRevision: rules.revision,
+        activityIds: rules.activityIds,
       )).result;
       bool has(QuestObjectiveGroup group) =>
           group.activities.any((a) => a.activityId == activityId);
@@ -147,6 +148,7 @@ class ActivityCourseResolver {
             courseRoomId: space.id,
             courseLoIds: rules.missions?.allLoIds ?? const {},
             copyRevision: rules.revision,
+            activityIds: rules.activityIds,
           );
           final outline = outlineResult.result;
           if (outline == null) {

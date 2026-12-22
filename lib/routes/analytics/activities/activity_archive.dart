@@ -66,6 +66,7 @@ class CourseMissions {
         courseRoomId: room.id,
         courseLoIds: rules.missions?.allLoIds ?? const {},
         copyRevision: rules.revision,
+        activityIds: rules.activityIds,
       )).result;
       // silent-ok: a course whose outline fails is reported where it loads
       // (reportCourseOutlineFailure, once per room per session); this page
