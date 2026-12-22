@@ -2687,10 +2687,10 @@
     "owner": "Mong'a",
     "makeOwnerDescription": "Hang ha o se o entse mosebedisi enwa mong'a, o ka tlosa batsamaisi mme wa etsa beng ba bang, mme o kanna wa se kgone ho hlakola sena.",
     "removeOwnerDescription": "Ho theola boemo ba tumello ea mosebelisi enoa ho tla tlosa litokelo tsa mong'a, kahoo a ke ke a hlola a khona ho tlosa batsamaisi kapa ho etsa beng ba bang.",
-    "courseCanDoListUnavailable": "Lenane la {canDo} la thupelo ena ha le fumanehe hajoale. Leka hape ka mor'a nakoana.",
-    "courseCanDoListUnreadable": "Lenane la {canDo} la thupelo ena le ke ke la baloa.",
     "sessionXpBoardOpen": "XP ya bohle nakong ena",
     "sessionXpBoardTitle": "XP nakong ena",
     "sessionXpNotShown": "Ha ho XP e bontšitsoeng",
-    "sessionXpBoardLoadFailed": "Ha hoa khoneha ho kenya XP ya bohle. XP ya moithuti e mong le e mong e tla hlaha hang ha a fumana e eketsehileng."
+    "sessionXpBoardLoadFailed": "Ha hoa khoneha ho kenya XP ya bohle. XP ya moithuti e mong le e mong e tla hlaha hang ha a fumana e eketsehileng.",
+    "courseCanDoListUnavailable": "Lenane la {canDo} la thupelo ena ha le fumanehe hajoale. Leka hape ka mor'a nakoana.",
+    "courseCanDoListUnreadable": "Lenane la {canDo} la thupelo ena le ke ke la baloa."
 }

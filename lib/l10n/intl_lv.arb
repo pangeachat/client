@@ -10049,10 +10049,10 @@
     "owner": "Īpašnieks",
     "makeOwnerDescription": "Kad esat iecēlis šo lietotāju par īpašnieku, viņš varēs noņemt administratorus un iecelt citus īpašniekus, un jūs, iespējams, nevarēsiet to atsaukt.",
     "removeOwnerDescription": "Samazinot šī lietotāja atļauju līmeni, tiks atņemtas īpašnieka privilēģijas, tāpēc viņš vairs nevarēs noņemt administratorus vai iecelt citus īpašniekus.",
-    "courseCanDoListUnavailable": "Šī kursa {canDo} saraksts pašlaik nav pieejams. Mēģiniet vēlreiz pēc brīža.",
-    "courseCanDoListUnreadable": "Šī kursa {canDo} sarakstu nevar nolasīt.",
     "sessionXpBoardOpen": "Visu dalībnieku XP šajā sesijā",
     "sessionXpBoardTitle": "XP šajā sesijā",
     "sessionXpNotShown": "XP netiek rādīts",
-    "sessionXpBoardLoadFailed": "Neizdevās ielādēt visu dalībnieku XP. Katra audzēkņa XP parādās, tiklīdz viņš nopelna vairāk."
+    "sessionXpBoardLoadFailed": "Neizdevās ielādēt visu dalībnieku XP. Katra audzēkņa XP parādās, tiklīdz viņš nopelna vairāk.",
+    "courseCanDoListUnavailable": "Šī kursa {canDo} saraksts pašlaik nav pieejams. Mēģiniet vēlreiz pēc brīža.",
+    "courseCanDoListUnreadable": "Šī kursa {canDo} sarakstu nevar nolasīt."
 }

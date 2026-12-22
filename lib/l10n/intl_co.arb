@@ -2687,10 +2687,10 @@
     "owner": "Pruprietariu",
     "makeOwnerDescription": "Una volta fattu stu utilizatore un pruprietariu, pò caccià l'amministratori è fà altri pruprietari, è pudete micca esse capace di annullà questu.",
     "removeOwnerDescription": "Abbassà u livellu di permessu di st'utilizatore cacciarà i privilegi di pruprietariu, cusì ùn puderà più caccià l'amministratori o fà altri pruprietarii.",
-    "courseCanDoListUnavailable": "A lista {canDo} di stu corsu ùn hè micca dispunibule avà. Pruvate di novu in un mumentu.",
-    "courseCanDoListUnreadable": "A lista {canDo} di stu corsu ùn pò esse letta.",
     "sessionXpBoardOpen": "L'XP di tutti sta sessione",
     "sessionXpBoardTitle": "XP sta sessione",
     "sessionXpNotShown": "Nisun XP mustratu",
-    "sessionXpBoardLoadFailed": "Ùn si hè pussutu caricà l'XP di tutti. L'XP di ogni studiente apparisce una volta ch'ellu ne guadagna di più."
+    "sessionXpBoardLoadFailed": "Ùn si hè pussutu caricà l'XP di tutti. L'XP di ogni studiente apparisce una volta ch'ellu ne guadagna di più.",
+    "courseCanDoListUnavailable": "A lista {canDo} di stu corsu ùn hè micca dispunibule avà. Pruvate di novu in un mumentu.",
+    "courseCanDoListUnreadable": "A lista {canDo} di stu corsu ùn pò esse letta."
 }

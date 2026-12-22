@@ -10049,10 +10049,10 @@
     "owner": "所有者",
     "makeOwnerDescription": "一旦您将此用户设为所有者，他们就可以移除管理员并设置其他所有者，并且您可能无法撤消此操作。",
     "removeOwnerDescription": "降低此用户的权限级别将移除所有者权限，因此他们将无法再移除管理员或任命其他所有者。",
-    "courseCanDoListUnavailable": "此课程的{canDo}列表暂时不可用。请稍后重试。",
-    "courseCanDoListUnreadable": "此课程的{canDo}列表无法读取。",
     "sessionXpBoardOpen": "本节课所有人的经验值",
     "sessionXpBoardTitle": "本节课经验值",
     "sessionXpNotShown": "未显示经验值",
-    "sessionXpBoardLoadFailed": "无法加载所有人的经验值。每位学习者获得更多经验值后才会显示。"
+    "sessionXpBoardLoadFailed": "无法加载所有人的经验值。每位学习者获得更多经验值后才会显示。",
+    "courseCanDoListUnavailable": "此课程的{canDo}列表暂时不可用。请稍后重试。",
+    "courseCanDoListUnreadable": "此课程的{canDo}列表无法读取。"
 }

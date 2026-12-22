@@ -2687,10 +2687,10 @@
     "owner": "Umnini",
     "makeOwnerDescription": "Wakuba umenzile lo msebenzisi umnini, angasusa abalawuli kwaye enze abanye abanini, kwaye usenokungakwazi ukuyibuyisela umva le nto.",
     "removeOwnerDescription": "Ukwehlisa inqanaba lemvume yalo msebenzisi kuya kususa amalungelo omnini, ngoko ke abanakukwazi ukususa abalawuli okanye benze abanye abanini.",
-    "courseCanDoListUnavailable": "Uluhlu lwe-{canDo} lwale khosi alukho ngoku. Zama kwakhona emva kwexesha.",
-    "courseCanDoListUnreadable": "Uluhlu lwe-{canDo} lwale khosi alukwazi ukufundwa.",
     "sessionXpBoardOpen": "I-XP yomntu wonke kwesi sifundo",
     "sessionXpBoardTitle": "I-XP kwesi sifundo",
     "sessionXpNotShown": "Akukho XP ibonisiwe",
-    "sessionXpBoardLoadFailed": "Ayikwazanga ukulayisha i-XP yomntu wonke. I-XP yomfundi ngamnye ibonakala xa sele befumene okungaphezulu."
+    "sessionXpBoardLoadFailed": "Ayikwazanga ukulayisha i-XP yomntu wonke. I-XP yomfundi ngamnye ibonakala xa sele befumene okungaphezulu.",
+    "courseCanDoListUnavailable": "Uluhlu lwe-{canDo} lwale khosi alukho ngoku. Zama kwakhona emva kwexesha.",
+    "courseCanDoListUnreadable": "Uluhlu lwe-{canDo} lwale khosi alukwazi ukufundwa."
 }

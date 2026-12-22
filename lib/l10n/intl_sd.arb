@@ -2687,10 +2687,10 @@
     "owner": "مالڪ",
     "makeOwnerDescription": "هڪ دفعو توهان هن استعمال ڪندڙ کي مالڪ بڻايو، اهي منتظمين کي هٽائي سگهن ٿا ۽ ٻين کي مالڪ بڻائي سگهن ٿا، ۽ توهان شايد ان کي رد ڪرڻ جي قابل نه هوندا.",
     "removeOwnerDescription": "هن استعمال ڪندڙ جي اجازت جي سطح گھٽائڻ سان مالڪ جا اختيار ختم ٿي ويندا، ان ڪري هو هاڻي منتظمين کي هٽائي نه سگهندو يا ٻيا مالڪ نه ٺاهي سگهندو.",
-    "courseCanDoListUnavailable": "هن ڪورس جي {canDo} لسٽ هن وقت موجود ناهي. ٿوري دير کان پوءِ وري ڪوشش ڪريو.",
-    "courseCanDoListUnreadable": "هن ڪورس جي {canDo} لسٽ پڙهي نٿي سگهجي.",
     "sessionXpBoardOpen": "هن سيشن ۾ سڀني جو XP",
     "sessionXpBoardTitle": "هن سيشن ۾ XP",
     "sessionXpNotShown": "ڪو به XP نه ڏيکاريو ويو",
-    "sessionXpBoardLoadFailed": "سڀني جو XP لوڊ نه ٿي سگهيو. هر سکندڙ جو XP وڌيڪ ڪمائڻ کان پوءِ ظاهر ٿيندو."
+    "sessionXpBoardLoadFailed": "سڀني جو XP لوڊ نه ٿي سگهيو. هر سکندڙ جو XP وڌيڪ ڪمائڻ کان پوءِ ظاهر ٿيندو.",
+    "courseCanDoListUnavailable": "هن ڪورس جي {canDo} لسٽ هن وقت موجود ناهي. ٿوري دير کان پوءِ وري ڪوشش ڪريو.",
+    "courseCanDoListUnreadable": "هن ڪورس جي {canDo} لسٽ پڙهي نٿي سگهجي."
 }

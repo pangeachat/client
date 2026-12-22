@@ -10176,10 +10176,10 @@
     "owner": "Propietari",
     "makeOwnerDescription": "Un cop facis aquest usuari propietari, podrà eliminar administradors i fer altres propietaris, i potser no podràs desfer-ho.",
     "removeOwnerDescription": "Rebaixar el nivell de permís d'aquest usuari eliminarà els privilegis de propietari, de manera que ja no podrà eliminar administradors ni fer altres propietaris.",
-    "courseCanDoListUnavailable": "La llista de {canDo} d'aquest curs no està disponible ara mateix. Torna-ho a provar d'aquí un moment.",
-    "courseCanDoListUnreadable": "La llista de {canDo} d'aquest curs no es pot llegir.",
     "sessionXpBoardOpen": "XP de tothom en aquesta sessió",
     "sessionXpBoardTitle": "XP d'aquesta sessió",
     "sessionXpNotShown": "No es mostra l'XP",
-    "sessionXpBoardLoadFailed": "No s'ha pogut carregar l'XP de tothom. L'XP de cada aprenent apareix un cop en guanya més."
+    "sessionXpBoardLoadFailed": "No s'ha pogut carregar l'XP de tothom. L'XP de cada aprenent apareix un cop en guanya més.",
+    "courseCanDoListUnavailable": "La llista de {canDo} d'aquest curs no està disponible ara mateix. Torna-ho a provar d'aquí un moment.",
+    "courseCanDoListUnreadable": "La llista de {canDo} d'aquest curs no es pot llegir."
 }

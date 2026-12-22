@@ -10049,10 +10049,10 @@
     "owner": "Eigenaar",
     "makeOwnerDescription": "Zodra je deze gebruiker eigenaar maakt, kunnen ze beheerders verwijderen en andere eigenaren aanstellen, en kun je dit mogelijk niet ongedaan maken.",
     "removeOwnerDescription": "Het verlagen van het permissieniveau van deze gebruiker verwijdert eigenaarsrechten, zodat ze geen beheerders meer kunnen verwijderen of andere eigenaars kunnen aanstellen.",
-    "courseCanDoListUnavailable": "De {canDo}-lijst van deze cursus is momenteel niet beschikbaar. Probeer het over een moment opnieuw.",
-    "courseCanDoListUnreadable": "De {canDo}-lijst van deze cursus kan niet worden gelezen.",
     "sessionXpBoardOpen": "Ieders XP deze sessie",
     "sessionXpBoardTitle": "XP deze sessie",
     "sessionXpNotShown": "Geen XP getoond",
-    "sessionXpBoardLoadFailed": "Kon ieders XP niet laden. De XP van elke leerling verschijnt zodra ze meer verdienen."
+    "sessionXpBoardLoadFailed": "Kon ieders XP niet laden. De XP van elke leerling verschijnt zodra ze meer verdienen.",
+    "courseCanDoListUnavailable": "De {canDo}-lijst van deze cursus is momenteel niet beschikbaar. Probeer het over een moment opnieuw.",
+    "courseCanDoListUnreadable": "De {canDo}-lijst van deze cursus kan niet worden gelezen."
 }

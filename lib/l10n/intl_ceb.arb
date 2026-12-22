@@ -2687,10 +2687,10 @@
     "owner": "Tag-iya",
     "makeOwnerDescription": "Kung himuon nimo kining user nga tag-iya, mahimo nilang tangtangon ang mga admin ug maghimo og ubang tag-iya, ug basin dili na nimo kini mabakwi.",
     "removeOwnerDescription": "Ang pagpaubos sa lebel sa pagtugot niini nga user magtangtang sa mga pribilehiyo sa tag-iya, aron dili na sila makatangtang sa mga admin o makahimo og ubang mga tag-iya.",
-    "courseCanDoListUnavailable": "Dili magamit ang listahan sa {canDo} aning kurso karon. Sulayi pag-usab sa makadiyot.",
-    "courseCanDoListUnreadable": "Dili mabasa ang listahan sa {canDo} aning kurso.",
     "sessionXpBoardOpen": "XP sa tanan karong session",
     "sessionXpBoardTitle": "XP karong session",
     "sessionXpNotShown": "Walay XP nga gipakita",
-    "sessionXpBoardLoadFailed": "Dili ma-load ang XP sa tanan. Ang matag learner makita kung makakuha sila og dugang."
+    "sessionXpBoardLoadFailed": "Dili ma-load ang XP sa tanan. Ang matag learner makita kung makakuha sila og dugang.",
+    "courseCanDoListUnavailable": "Dili magamit ang listahan sa {canDo} aning kurso karon. Sulayi pag-usab sa makadiyot.",
+    "courseCanDoListUnreadable": "Dili mabasa ang listahan sa {canDo} aning kurso."
 }

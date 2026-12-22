@@ -7400,10 +7400,10 @@
     "owner": "Chủ sở hữu",
     "makeOwnerDescription": "Khi bạn đã đặt người dùng này làm chủ sở hữu, họ có thể xóa quản trị viên và đặt những người khác làm chủ sở hữu, và bạn có thể không thể hoàn tác thao tác này.",
     "removeOwnerDescription": "Hạ cấp quyền của người dùng này sẽ loại bỏ đặc quyền chủ sở hữu, vì vậy họ sẽ không thể xóa quản trị viên hoặc tạo chủ sở hữu khác.",
-    "courseCanDoListUnavailable": "Danh sách {canDo} của khóa học này hiện không khả dụng. Vui lòng thử lại sau.",
-    "courseCanDoListUnreadable": "Không thể đọc danh sách {canDo} của khóa học này.",
     "sessionXpBoardOpen": "XP của mọi người trong phiên này",
     "sessionXpBoardTitle": "XP phiên này",
     "sessionXpNotShown": "Không hiển thị XP",
-    "sessionXpBoardLoadFailed": "Không thể tải XP của mọi người. XP của mỗi người học sẽ hiển thị khi họ kiếm được nhiều hơn."
+    "sessionXpBoardLoadFailed": "Không thể tải XP của mọi người. XP của mỗi người học sẽ hiển thị khi họ kiếm được nhiều hơn.",
+    "courseCanDoListUnavailable": "Danh sách {canDo} của khóa học này hiện không khả dụng. Vui lòng thử lại sau.",
+    "courseCanDoListUnreadable": "Không thể đọc danh sách {canDo} của khóa học này."
 }

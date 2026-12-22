@@ -2687,10 +2687,10 @@
     "owner": "Mea nona",
     "makeOwnerDescription": "Ke hoʻolilo ʻoe i kēia mea hoʻohana i mea nona, hiki iā ia ke wehe i nā luna hoʻomalu a hoʻolilo i nā mea ʻē aʻe i mau nona, a ʻaʻole paha hiki iā ʻoe ke hoʻihoʻi i kēia.",
     "removeOwnerDescription": "ʻO ka hoʻohaʻahaʻa ʻana i ka pae ʻae o kēia mea hoʻohana e wehe i nā pono kuleana, no laila ʻaʻole hiki iā lākou ke wehe i nā luna hoʻomalu a i ʻole e hana i nā mea nona ʻē aʻe.",
-    "courseCanDoListUnavailable": "ʻAʻole loaʻa ka papa inoa {canDo} o kēia papa i kēia manawa. E hoʻāʻo hou ma hope koke iho.",
-    "courseCanDoListUnreadable": "ʻAʻole hiki ke heluhelu ʻia ka papa inoa {canDo} o kēia papa.",
     "sessionXpBoardOpen": "Ka XP o kēlā me kēia i kēia kau",
     "sessionXpBoardTitle": "XP o kēia kau",
     "sessionXpNotShown": "ʻAʻohe XP i hōʻike ʻia",
-    "sessionXpBoardLoadFailed": "ʻAʻole hiki ke hoʻouka i ka XP o kēlā me kēia. E ʻike ʻia ka XP o kēlā me kēia haumāna ke loaʻa hou aku."
+    "sessionXpBoardLoadFailed": "ʻAʻole hiki ke hoʻouka i ka XP o kēlā me kēia. E ʻike ʻia ka XP o kēlā me kēia haumāna ke loaʻa hou aku.",
+    "courseCanDoListUnavailable": "ʻAʻole loaʻa ka papa inoa {canDo} o kēia papa i kēia manawa. E hoʻāʻo hou ma hope koke iho.",
+    "courseCanDoListUnreadable": "ʻAʻole hiki ke heluhelu ʻia ka papa inoa {canDo} o kēia papa."
 }

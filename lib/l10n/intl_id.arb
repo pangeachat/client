@@ -10122,10 +10122,10 @@
     "owner": "Pemilik",
     "makeOwnerDescription": "Setelah Anda menjadikan pengguna ini pemilik, mereka dapat menghapus admin dan menjadikan orang lain pemilik, dan Anda mungkin tidak dapat membatalkan ini.",
     "removeOwnerDescription": "Menurunkan tingkat izin pengguna ini akan menghapus hak istimewa pemilik, sehingga mereka tidak dapat lagi menghapus admin atau menjadikan orang lain pemilik.",
-    "courseCanDoListUnavailable": "Daftar {canDo} kursus ini tidak tersedia saat ini. Coba lagi sebentar lagi.",
-    "courseCanDoListUnreadable": "Daftar {canDo} kursus ini tidak dapat dibaca.",
     "sessionXpBoardOpen": "XP semua orang di sesi ini",
     "sessionXpBoardTitle": "XP sesi ini",
     "sessionXpNotShown": "Tidak ada XP yang ditampilkan",
-    "sessionXpBoardLoadFailed": "Tidak dapat memuat XP semua orang. XP setiap pelajar akan muncul setelah mereka mendapatkan lebih banyak."
+    "sessionXpBoardLoadFailed": "Tidak dapat memuat XP semua orang. XP setiap pelajar akan muncul setelah mereka mendapatkan lebih banyak.",
+    "courseCanDoListUnavailable": "Daftar {canDo} kursus ini tidak tersedia saat ini. Coba lagi sebentar lagi.",
+    "courseCanDoListUnreadable": "Daftar {canDo} kursus ini tidak dapat dibaca."
 }

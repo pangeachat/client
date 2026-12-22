@@ -10988,10 +10988,10 @@
     "owner": "Vlastník",
     "makeOwnerDescription": "Keď urobíte tohto používateľa vlastníkom, môže odstraňovať správcov a vytvárať ďalších vlastníkov, a vy to možno nebudete môcť vrátiť späť.",
     "removeOwnerDescription": "Znížením úrovne oprávnení tohto používateľa sa odstránia oprávnenia vlastníka, takže už nebude môcť odstraňovať správcov ani vytvárať iných vlastníkov.",
-    "courseCanDoListUnavailable": "Zoznam {canDo} tohto kurzu momentálne nie je k dispozícii. Skúste to znova o chvíľu.",
-    "courseCanDoListUnreadable": "Zoznam {canDo} tohto kurzu sa nedá prečítať.",
     "sessionXpBoardOpen": "XP všetkých v tejto lekcii",
     "sessionXpBoardTitle": "XP v tejto lekcii",
     "sessionXpNotShown": "XP sa nezobrazuje",
-    "sessionXpBoardLoadFailed": "Nepodarilo sa načítať XP všetkých. XP každého študenta sa zobrazí, keď získa viac."
+    "sessionXpBoardLoadFailed": "Nepodarilo sa načítať XP všetkých. XP každého študenta sa zobrazí, keď získa viac.",
+    "courseCanDoListUnavailable": "Zoznam {canDo} tohto kurzu momentálne nie je k dispozícii. Skúste to znova o chvíľu.",
+    "courseCanDoListUnreadable": "Zoznam {canDo} tohto kurzu sa nedá prečítať."
 }

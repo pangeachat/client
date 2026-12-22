@@ -2687,10 +2687,10 @@
     "owner": "Mai shi",
     "makeOwnerDescription": "Da zarar ka mai da wannan mai amfani mai shi, zai iya cire masu gudanarwa da kuma sanya wasu masu shi, kuma mai yiwuwa ba za ka iya warware wannan ba.",
     "removeOwnerDescription": "Rage matakin izinin wannan mai amfani zai cire gatan mallaka, don haka ba za su iya cire masu gudanarwa ko yin wasu masu mallaka ba.",
-    "courseCanDoListUnavailable": "Jerin {canDo} na wannan kwas ɗin baya samuwa a yanzu. Gwada kuma nan da ɗan lokaci.",
-    "courseCanDoListUnreadable": "Ba za a iya karanta jerin {canDo} na wannan kwas ɗin ba.",
     "sessionXpBoardOpen": "XP na kowa a wannan zaman",
     "sessionXpBoardTitle": "XP na wannan zaman",
     "sessionXpNotShown": "Ba a nuna XP ba",
-    "sessionXpBoardLoadFailed": "An kasa ɗauko XP na kowa. XP na kowane mai koyo zai bayyana da zarar sun sami ƙari."
+    "sessionXpBoardLoadFailed": "An kasa ɗauko XP na kowa. XP na kowane mai koyo zai bayyana da zarar sun sami ƙari.",
+    "courseCanDoListUnavailable": "Jerin {canDo} na wannan kwas ɗin baya samuwa a yanzu. Gwada kuma nan da ɗan lokaci.",
+    "courseCanDoListUnreadable": "Ba za a iya karanta jerin {canDo} na wannan kwas ɗin ba."
 }

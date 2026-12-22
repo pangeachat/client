@@ -2687,10 +2687,10 @@
     "owner": "Nu boga",
     "makeOwnerDescription": "Sakali anjeun ngajadikeun pangguna ieu salaku nu boga, maranéhna bisa ngahapus admin jeung ngajadikeun nu boga séjén, sarta anjeun moal bisa ngabatalkeun ieu.",
     "removeOwnerDescription": "Nurunkeun tingkat idin pangguna ieu bakal ngaleungitkeun hak istimewa nu gaduh, janten aranjeunna moal tiasa ngahapus admin atanapi ngadamel nu gaduh sanés.",
-    "courseCanDoListUnavailable": "Daptar {canDo} kursus ieu teu sayogi ayeuna. Cobi deui sakedap deui.",
-    "courseCanDoListUnreadable": "Daptar {canDo} kursus ieu teu tiasa dibaca.",
     "sessionXpBoardOpen": "XP sadayana sési ieu",
     "sessionXpBoardTitle": "XP sési ieu",
     "sessionXpNotShown": "Teu aya XP anu dipidangkeun",
-    "sessionXpBoardLoadFailed": "Teu tiasa ngamuat XP sadayana. XP unggal murid bakal muncul saatos aranjeunna nampi langkung seueur."
+    "sessionXpBoardLoadFailed": "Teu tiasa ngamuat XP sadayana. XP unggal murid bakal muncul saatos aranjeunna nampi langkung seueur.",
+    "courseCanDoListUnavailable": "Daptar {canDo} kursus ieu teu sayogi ayeuna. Cobi deui sakedap deui.",
+    "courseCanDoListUnreadable": "Daptar {canDo} kursus ieu teu tiasa dibaca."
 }

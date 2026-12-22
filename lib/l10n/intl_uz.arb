@@ -10053,10 +10053,10 @@
     "owner": "Egasi",
     "makeOwnerDescription": "Ushbu foydalanuvchini egasiga aylantirganingizdan so‘ng, u administratorlarni olib tashlashi va boshqa egalarni tayinlashi mumkin, va siz buni bekor qila olmasligingiz mumkin.",
     "removeOwnerDescription": "Ushbu foydalanuvchining ruxsat darajasini pasaytirish egalik huquqini olib tashlaydi, shuning uchun ular endi administratorlarni olib tashlay olmaydi yoki boshqa egalarni yaratolmaydi.",
-    "courseCanDoListUnavailable": "Bu kursning {canDo} roʻyxati hozircha mavjud emas. Bir ozdan keyin qayta urinib koʻring.",
-    "courseCanDoListUnreadable": "Bu kursning {canDo} roʻyxatini oʻqib boʻlmaydi.",
     "sessionXpBoardOpen": "Hamma uchun joriy sessiyadagi XP",
     "sessionXpBoardTitle": "Joriy sessiyadagi XP",
     "sessionXpNotShown": "XP koʻrsatilmagan",
-    "sessionXpBoardLoadFailed": "Hamma uchun XP yuklab boʻlmadi. Har bir oʻquvchining XPsi ular koʻproq XP yigʻganlaridan soʻng koʻrinadi."
+    "sessionXpBoardLoadFailed": "Hamma uchun XP yuklab boʻlmadi. Har bir oʻquvchining XPsi ular koʻproq XP yigʻganlaridan soʻng koʻrinadi.",
+    "courseCanDoListUnavailable": "Bu kursning {canDo} roʻyxati hozircha mavjud emas. Bir ozdan keyin qayta urinib koʻring.",
+    "courseCanDoListUnreadable": "Bu kursning {canDo} roʻyxatini oʻqib boʻlmaydi."
 }

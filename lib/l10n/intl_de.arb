@@ -10036,10 +10036,10 @@
     "owner": "Inhaber",
     "makeOwnerDescription": "Sobald Sie diesen Benutzer zum Eigentümer ernennen, kann er Administratoren entfernen und andere Eigentümer ernennen, und Sie können dies möglicherweise nicht rückgängig machen.",
     "removeOwnerDescription": "Durch Herabstufung der Berechtigungsstufe dieses Benutzers werden die Eigentümerrechte entzogen, sodass er keine Administratoren mehr entfernen oder andere Eigentümer ernennen kann.",
-    "courseCanDoListUnavailable": "Die {canDo}-Liste dieses Kurses ist zurzeit nicht verfügbar. Versuchen Sie es in einem Moment noch einmal.",
-    "courseCanDoListUnreadable": "Die {canDo}-Liste dieses Kurses kann nicht gelesen werden.",
     "sessionXpBoardOpen": "EP aller in dieser Sitzung",
     "sessionXpBoardTitle": "EP in dieser Sitzung",
     "sessionXpNotShown": "Keine EP angezeigt",
-    "sessionXpBoardLoadFailed": "EP aller konnten nicht geladen werden. Die EP jedes Lernenden werden angezeigt, sobald sie mehr verdienen."
+    "sessionXpBoardLoadFailed": "EP aller konnten nicht geladen werden. Die EP jedes Lernenden werden angezeigt, sobald sie mehr verdienen.",
+    "courseCanDoListUnavailable": "Die {canDo}-Liste dieses Kurses ist zurzeit nicht verfügbar. Versuchen Sie es in einem Moment noch einmal.",
+    "courseCanDoListUnreadable": "Die {canDo}-Liste dieses Kurses kann nicht gelesen werden."
 }

@@ -7257,6 +7257,22 @@
             }
         }
     },
+    "sessionXpBoardOpen": "Everyone's XP this session",
+    "@sessionXpBoardOpen": {
+        "description": "Spoken name of the button beside a running activity session's XP, in its goal header, that opens the list of every learner's XP in that session."
+    },
+    "sessionXpBoardTitle": "XP this session",
+    "@sessionXpBoardTitle": {
+        "description": "Heading of the list of every learner's XP earned so far in one running activity session, highest first."
+    },
+    "sessionXpNotShown": "No XP shown",
+    "@sessionXpNotShown": {
+        "description": "Spoken in place of a dash on the session XP list for a learner whose app does not share their XP (an older app version)."
+    },
+    "sessionXpBoardLoadFailed": "Couldn't load everyone's XP. Each learner's appears once they earn more.",
+    "@sessionXpBoardLoadFailed": {
+        "description": "Note under the session XP list when the other learners' XP could not be loaded; their XP shows again the next time each of them earns XP."
+    },
     "courseCanDoListUnavailable": "This course's {canDo} list isn't available right now. Try again in a moment.",
     "@courseCanDoListUnavailable": {
         "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
@@ -7274,21 +7290,5 @@
                 "type": "String"
             }
         }
-    },
-    "sessionXpBoardOpen": "Everyone's XP this session",
-    "@sessionXpBoardOpen": {
-        "description": "Spoken name of the button beside a running activity session's XP, in its goal header, that opens the list of every learner's XP in that session."
-    },
-    "sessionXpBoardTitle": "XP this session",
-    "@sessionXpBoardTitle": {
-        "description": "Heading of the list of every learner's XP earned so far in one running activity session, highest first."
-    },
-    "sessionXpNotShown": "No XP shown",
-    "@sessionXpNotShown": {
-        "description": "Spoken in place of a dash on the session XP list for a learner whose app does not share their XP (an older app version)."
-    },
-    "sessionXpBoardLoadFailed": "Couldn't load everyone's XP. Each learner's appears once they earn more.",
-    "@sessionXpBoardLoadFailed": {
-        "description": "Note under the session XP list when the other learners' XP could not be loaded; their XP shows again the next time each of them earns XP."
     }
 }

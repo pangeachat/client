@@ -2687,10 +2687,10 @@
     "owner": "Perchennog",
     "makeOwnerDescription": "Unwaith y byddwch chi'n gwneud y defnyddiwr hwn yn berchennog, gallant dynnu gweinyddwyr a gwneud perchnogion eraill, ac efallai na fyddwch chi'n gallu dadwneud hyn.",
     "removeOwnerDescription": "By ostwng lefel caniatâd y defnyddiwr hwn bydd yn tynnu breintiau perchennog, felly ni fyddant bellach yn gallu tynnu gweinyddwyr na gwneud perchnogion eraill.",
-    "courseCanDoListUnavailable": "Nid yw rhestr {canDo} y cwrs hwn ar gael ar hyn o bryd. Rhowch gynnig arall arni mewn ychydig.",
-    "courseCanDoListUnreadable": "Ni ellir darllen rhestr {canDo} y cwrs hwn.",
     "sessionXpBoardOpen": "Profiad Pawb y Sesiwn Hon",
     "sessionXpBoardTitle": "Profiad y Sesiwn Hon",
     "sessionXpNotShown": "Dim Profiad wedi'i ddangos",
-    "sessionXpBoardLoadFailed": "Doedd dim modd llwytho profiad pawb. Mae profiad pob dysgwr yn ymddangos unwaith maen nhw'n ennill mwy."
+    "sessionXpBoardLoadFailed": "Doedd dim modd llwytho profiad pawb. Mae profiad pob dysgwr yn ymddangos unwaith maen nhw'n ennill mwy.",
+    "courseCanDoListUnavailable": "Nid yw rhestr {canDo} y cwrs hwn ar gael ar hyn o bryd. Rhowch gynnig arall arni mewn ychydig.",
+    "courseCanDoListUnreadable": "Ni ellir darllen rhestr {canDo} y cwrs hwn."
 }

@@ -8322,10 +8322,10 @@
     "owner": "Propietario",
     "makeOwnerDescription": "Una vez que hagas a este usuario propietario, podrá eliminar administradores y nombrar a otros propietarios, y es posible que no puedas deshacer esto.",
     "removeOwnerDescription": "Al bajar el nivel de permisos de este usuario, se eliminarán los privilegios de propietario, por lo que ya no podrá eliminar administradores ni nombrar a otros propietarios.",
-    "courseCanDoListUnavailable": "La lista de {canDo} de este curso no está disponible en este momento. Inténtalo de nuevo en un instante.",
-    "courseCanDoListUnreadable": "La lista de {canDo} de este curso no se puede leer.",
     "sessionXpBoardOpen": "XP de todos en esta sesión",
     "sessionXpBoardTitle": "XP de esta sesión",
     "sessionXpNotShown": "No se muestra XP",
-    "sessionXpBoardLoadFailed": "No se pudo cargar el XP de todos. El de cada estudiante aparece una vez que gana más."
+    "sessionXpBoardLoadFailed": "No se pudo cargar el XP de todos. El de cada estudiante aparece una vez que gana más.",
+    "courseCanDoListUnavailable": "La lista de {canDo} de este curso no está disponible en este momento. Inténtalo de nuevo en un instante.",
+    "courseCanDoListUnreadable": "La lista de {canDo} de este curso no se puede leer."
 }

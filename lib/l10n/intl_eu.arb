@@ -10049,10 +10049,10 @@
     "owner": "Jabea",
     "makeOwnerDescription": "Erabiltzaile hau jabe bihurtzen duzunean, administratzaileak kendu eta beste jabe batzuk izendatu ahal izango ditu, eta baliteke hori desegin ezin izatea.",
     "removeOwnerDescription": "Erabiltzaile honen baimen-maila jaisteak jabe-pribilegioak kenduko dizkio, beraz, ezingo ditu administratzaileak kendu edo beste jabe batzuk sortu.",
-    "courseCanDoListUnavailable": "Ikastaro honen {canDo} zerrenda ez dago eskuragarri une honetan. Saiatu berriro pixka bat barru.",
-    "courseCanDoListUnreadable": "Ikastaro honen {canDo} zerrenda ezin da irakurri.",
     "sessionXpBoardOpen": "Saio honetako guztien esperientzia-puntuak",
     "sessionXpBoardTitle": "Saio honetako esperientzia-puntuak",
     "sessionXpNotShown": "Ez da esperientzia-puntuarik erakusten",
-    "sessionXpBoardLoadFailed": "Ezin izan dira guztien esperientzia-puntuak kargatu. Ikasle bakoitzarenak gehiago irabazi ahala agertuko dira."
+    "sessionXpBoardLoadFailed": "Ezin izan dira guztien esperientzia-puntuak kargatu. Ikasle bakoitzarenak gehiago irabazi ahala agertuko dira.",
+    "courseCanDoListUnavailable": "Ikastaro honen {canDo} zerrenda ez dago eskuragarri une honetan. Saiatu berriro pixka bat barru.",
+    "courseCanDoListUnreadable": "Ikastaro honen {canDo} zerrenda ezin da irakurri."
 }

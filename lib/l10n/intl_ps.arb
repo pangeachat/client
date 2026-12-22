@@ -2687,10 +2687,10 @@
     "owner": "مالک",
     "makeOwnerDescription": "کله چې تاسو دا کارن مالک کړئ، دوی کولی شي مدیران لرې کړي او نور مالکین جوړ کړي، او تاسو ممکن دا بیرته نشئ کولی.",
     "removeOwnerDescription": "د دې کارونکي د اجازې کچې کمول به د مالک امتیازات لرې کړي، نو دوی به نور ونه شي کولی مدیران لرې کړي یا نور مالکین جوړ کړي.",
-    "courseCanDoListUnavailable": "د دې کورس {canDo} لیست اوس مهال شتون نلري. یو څه وروسته بیا هڅه وکړئ.",
-    "courseCanDoListUnreadable": "د دې کورس {canDo} لیست لوستل کیدی نشي.",
     "sessionXpBoardOpen": "د هرچا XP پدې سیشن کې",
     "sessionXpBoardTitle": "XP پدې سیشن کې",
     "sessionXpNotShown": "هیڅ XP نه دی ښودل شوی",
-    "sessionXpBoardLoadFailed": "د هرچا XP نشو پورته کولی. د هر زده کونکي XP هغه وخت ښکاري کله چې دوی نور ترلاسه کړي."
+    "sessionXpBoardLoadFailed": "د هرچا XP نشو پورته کولی. د هر زده کونکي XP هغه وخت ښکاري کله چې دوی نور ترلاسه کړي.",
+    "courseCanDoListUnavailable": "د دې کورس {canDo} لیست اوس مهال شتون نلري. یو څه وروسته بیا هڅه وکړئ.",
+    "courseCanDoListUnreadable": "د دې کورس {canDo} لیست لوستل کیدی نشي."
 }

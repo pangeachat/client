@@ -10482,10 +10482,10 @@
     "owner": "Vlasnik",
     "makeOwnerDescription": "Nakon što ovog korisnika postavite za vlasnika, on može uklanjati administratore i postavljati druge vlasnike, a vi to možda nećete moći poništiti.",
     "removeOwnerDescription": "Spuštanjem razine dopuštenja ovog korisnika uklonit će se vlasničke privilegije, tako da više neće moći uklanjati administratore ili postavljati druge vlasnike.",
-    "courseCanDoListUnavailable": "Popis {canDo} za ovaj tečaj trenutačno nije dostupan. Pokušajte ponovno za nekoliko trenutaka.",
-    "courseCanDoListUnreadable": "Popis {canDo} za ovaj tečaj ne može se pročitati.",
     "sessionXpBoardOpen": "XP svih u ovoj sesiji",
     "sessionXpBoardTitle": "XP u ovoj sesiji",
     "sessionXpNotShown": "Nema prikazanog XP-a",
-    "sessionXpBoardLoadFailed": "Nije bilo moguće učitati XP svih. XP svakog polaznika pojavit će se kada zaradi više."
+    "sessionXpBoardLoadFailed": "Nije bilo moguće učitati XP svih. XP svakog polaznika pojavit će se kada zaradi više.",
+    "courseCanDoListUnavailable": "Popis {canDo} za ovaj tečaj trenutačno nije dostupan. Pokušajte ponovno za nekoliko trenutaka.",
+    "courseCanDoListUnreadable": "Popis {canDo} za ovaj tečaj ne može se pročitati."
 }

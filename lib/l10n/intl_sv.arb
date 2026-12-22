@@ -10561,10 +10561,10 @@
     "owner": "Ägare",
     "makeOwnerDescription": "När du har gjort den här användaren till ägare kan de ta bort administratörer och göra andra till ägare, och du kanske inte kan ångra detta.",
     "removeOwnerDescription": "Om du sänker den här användarens behörighetsnivå tas ägarprivilegierna bort, så de kan inte längre ta bort administratörer eller göra andra till ägare.",
-    "courseCanDoListUnavailable": "Listan över vad du kan göra i den här kursen ({canDo}) är inte tillgänglig just nu. Försök igen om en stund.",
-    "courseCanDoListUnreadable": "Listan över vad du kan göra i den här kursen ({canDo}) kan inte läsas.",
     "sessionXpBoardOpen": "Allas XP den här sessionen",
     "sessionXpBoardTitle": "XP den här sessionen",
     "sessionXpNotShown": "Ingen XP visas",
-    "sessionXpBoardLoadFailed": "Kunde inte ladda allas XP. Varje elevs XP visas när de tjänar mer."
+    "sessionXpBoardLoadFailed": "Kunde inte ladda allas XP. Varje elevs XP visas när de tjänar mer.",
+    "courseCanDoListUnavailable": "Listan över vad du kan göra i den här kursen ({canDo}) är inte tillgänglig just nu. Försök igen om en stund.",
+    "courseCanDoListUnreadable": "Listan över vad du kan göra i den här kursen ({canDo}) kan inte läsas."
 }

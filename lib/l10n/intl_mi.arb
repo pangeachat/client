@@ -2687,10 +2687,10 @@
     "owner": "Kaipupuri",
     "makeOwnerDescription": "Kia oti i a koe te whakatū i tēnei kaiwhakamahi hei rangatira, ka taea e ia te tango i ngā kaiwhakahaere me te whakatū i ētahi atu rangatira, ā, tērā pea e kore e taea e koe te whakahoki i tēnei.",
     "removeOwnerDescription": "Mā te whakaheke i te taumata whakaaetanga o tēnei kaiwhakamahi ka tangohia ngā mana o te rangatira, nō reira e kore e taea e rātou te tango i ngā kaiwhakahaere, te hanga rānei i ētahi atu rangatira.",
-    "courseCanDoListUnavailable": "Kāore i te wātea te rārangi {canDo} o tēnei akoranga i tēnei wā. Ngana anō ākuanei.",
-    "courseCanDoListUnreadable": "Kāore e taea te pānui te rārangi {canDo} o tēnei akoranga.",
     "sessionXpBoardOpen": "Ngā XP a te katoa i tēnei wāhanga",
     "sessionXpBoardTitle": "XP i tēnei wāhanga",
     "sessionXpNotShown": "Kāore he XP i whakaaturia",
-    "sessionXpBoardLoadFailed": "Kāore i taea te uta i ngā XP a te katoa. Ka puta ngā XP a ia ākonga ina whiwhi anō rātou."
+    "sessionXpBoardLoadFailed": "Kāore i taea te uta i ngā XP a te katoa. Ka puta ngā XP a ia ākonga ina whiwhi anō rātou.",
+    "courseCanDoListUnavailable": "Kāore i te wātea te rārangi {canDo} o tēnei akoranga i tēnei wā. Ngana anō ākuanei.",
+    "courseCanDoListUnreadable": "Kāore e taea te pānui te rārangi {canDo} o tēnei akoranga."
 }

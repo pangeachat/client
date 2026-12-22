@@ -10347,10 +10347,10 @@
     "owner": "Sahip",
     "makeOwnerDescription": "Bu kullanıcıyı sahip yaptığınızda, yöneticileri kaldırabilir ve başka sahipler atayabilir ve bu işlemi geri alamayabilirsiniz.",
     "removeOwnerDescription": "Bu kullanıcının izin seviyesini düşürmek, sahip ayrıcalıklarını kaldıracak ve böylece artık yöneticileri kaldıramayacak veya başka sahipler atayamayacak.",
-    "courseCanDoListUnavailable": "Bu kursun {canDo} listesi şu anda mevcut değil. Lütfen birazdan tekrar deneyin.",
-    "courseCanDoListUnreadable": "Bu kursun {canDo} listesi okunamıyor.",
     "sessionXpBoardOpen": "Bu oturumdaki herkesin XP'si",
     "sessionXpBoardTitle": "Bu oturumdaki XP",
     "sessionXpNotShown": "XP gösterilmiyor",
-    "sessionXpBoardLoadFailed": "Herkesin XP'si yüklenemedi. Her öğrencinin XP'si daha fazla kazandıkça görünür."
+    "sessionXpBoardLoadFailed": "Herkesin XP'si yüklenemedi. Her öğrencinin XP'si daha fazla kazandıkça görünür.",
+    "courseCanDoListUnavailable": "Bu kursun {canDo} listesi şu anda mevcut değil. Lütfen birazdan tekrar deneyin.",
+    "courseCanDoListUnreadable": "Bu kursun {canDo} listesi okunamıyor."
 }

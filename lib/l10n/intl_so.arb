@@ -2687,10 +2687,10 @@
     "owner": "Milkiile",
     "makeOwnerDescription": "Marka aad isticmaalahan ka dhigto milkiile, wuxuu awood u yeelan doonaa inuu ka saaro maamulayaasha oo uu sameeyo milkiileyaal kale, waxaana laga yaabaa inaadan awoodin inaad tan beddesho.",
     "removeOwnerDescription": "Hoos u dhigista heerka ogolaanshaha isticmaalahan waxay ka saari doontaa mudnaanta mulkiilaha, sidaa darteed ma awoodi doonaan inay ka saaraan maamulayaasha ama ay sameeyaan mulkiilayaal kale.",
-    "courseCanDoListUnavailable": "Liiska {canDo} ee koorsadan hadda lama heli karo. Mar kale isku day daqiiqad gudaheed.",
-    "courseCanDoListUnreadable": "Liiska {canDo} ee koorsadan lama akhrin karo.",
     "sessionXpBoardOpen": "XP-da qof walba ee fadhigan",
     "sessionXpBoardTitle": "XP-da fadhigan",
     "sessionXpNotShown": "Ma jiro XP la soo bandhigay",
-    "sessionXpBoardLoadFailed": "Lama soo shubin karin XP-da qof walba. Barte kasta XP-diisa waxa ay soo muuqataa marka uu helo wax ka badan."
+    "sessionXpBoardLoadFailed": "Lama soo shubin karin XP-da qof walba. Barte kasta XP-diisa waxa ay soo muuqataa marka uu helo wax ka badan.",
+    "courseCanDoListUnavailable": "Liiska {canDo} ee koorsadan hadda lama heli karo. Mar kale isku day daqiiqad gudaheed.",
+    "courseCanDoListUnreadable": "Liiska {canDo} ee koorsadan lama akhrin karo."
 }

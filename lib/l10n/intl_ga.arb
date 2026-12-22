@@ -10060,10 +10060,10 @@
     "owner": "Úinéir",
     "makeOwnerDescription": "Nuair a dhéanann tú úinéir den úsáideoir seo, is féidir leo riarthóirí a bhaint agus úinéirí eile a dhéanamh, agus b'fhéidir nach mbeidh tú in ann é seo a chealú.",
     "removeOwnerDescription": "Má íslítear leibhéal ceada an úsáideora seo, bainfear pribhléidí an úinéara de, ionas nach mbeidh siad in ann riarthóirí a bhaint ná úinéirí eile a dhéanamh a thuilleadh.",
-    "courseCanDoListUnavailable": "Níl liosta {canDo} an chúrsa seo ar fáil faoi láthair. Bain triail as arís i gceann tamaill.",
-    "courseCanDoListUnreadable": "Ní féidir liosta {canDo} an chúrsa seo a léamh.",
     "sessionXpBoardOpen": "XP gach duine sa seisiún seo",
     "sessionXpBoardTitle": "XP sa seisiún seo",
     "sessionXpNotShown": "Gan XP ar taispeáint",
-    "sessionXpBoardLoadFailed": "Níorbh fhéidir XP gach duine a luchtú. Beidh XP gach foghlaimeora le feiceáil nuair a thuilleann siad níos mó."
+    "sessionXpBoardLoadFailed": "Níorbh fhéidir XP gach duine a luchtú. Beidh XP gach foghlaimeora le feiceáil nuair a thuilleann siad níos mó.",
+    "courseCanDoListUnavailable": "Níl liosta {canDo} an chúrsa seo ar fáil faoi láthair. Bain triail as arís i gceann tamaill.",
+    "courseCanDoListUnreadable": "Ní féidir liosta {canDo} an chúrsa seo a léamh."
 }

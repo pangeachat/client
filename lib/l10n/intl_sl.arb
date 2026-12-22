@@ -10988,10 +10988,10 @@
     "owner": "Lastnik",
     "makeOwnerDescription": "Ko tega uporabnika določite za lastnika, lahko odstrani skrbnike in določi druge lastnike, vi pa tega morda ne boste mogli razveljaviti.",
     "removeOwnerDescription": "Znižanje ravni dovoljenj tega uporabnika bo odstranilo lastniške privilegije, tako da ne bo mogel več odstranjevati skrbnikov ali ustvarjati drugih lastnikov.",
-    "courseCanDoListUnavailable": "Seznam {canDo} za ta tečaj trenutno ni na voljo. Poskusite znova čez trenutek.",
-    "courseCanDoListUnreadable": "Seznama {canDo} za ta tečaj ni mogoče prebrati.",
     "sessionXpBoardOpen": "XP vseh v tej seji",
     "sessionXpBoardTitle": "XP v tej seji",
     "sessionXpNotShown": "Ni prikazanega XP-ja",
-    "sessionXpBoardLoadFailed": "Ni bilo mogoče naložiti XP-ja vseh. XP vsakega učenca se prikaže, ko ga zasluži več."
+    "sessionXpBoardLoadFailed": "Ni bilo mogoče naložiti XP-ja vseh. XP vsakega učenca se prikaže, ko ga zasluži več.",
+    "courseCanDoListUnavailable": "Seznam {canDo} za ta tečaj trenutno ni na voljo. Poskusite znova čez trenutek.",
+    "courseCanDoListUnreadable": "Seznama {canDo} za ta tečaj ni mogoče prebrati."
 }

@@ -10963,10 +10963,10 @@
     "owner": "Ejer",
     "makeOwnerDescription": "Når du gør denne bruger til ejer, kan de fjerne administratorer og gøre andre til ejere, og du kan muligvis ikke fortryde dette.",
     "removeOwnerDescription": "Hvis du sænker denne brugers tilladelsesniveau, fjernes ejertilladelserne, så de ikke længere kan fjerne administratorer eller gøre andre til ejere.",
-    "courseCanDoListUnavailable": "Denne {canDo}-liste for kurset er ikke tilgængelig lige nu. Prøv igen om et øjeblik.",
-    "courseCanDoListUnreadable": "Denne {canDo}-liste for kurset kan ikke læses.",
     "sessionXpBoardOpen": "Alles XP i denne session",
     "sessionXpBoardTitle": "XP i denne session",
     "sessionXpNotShown": "Ingen XP vist",
-    "sessionXpBoardLoadFailed": "Kunne ikke indlæse alles XP. Hver elevs XP vises, når de har optjent mere."
+    "sessionXpBoardLoadFailed": "Kunne ikke indlæse alles XP. Hver elevs XP vises, når de har optjent mere.",
+    "courseCanDoListUnavailable": "Denne {canDo}-liste for kurset er ikke tilgængelig lige nu. Prøv igen om et øjeblik.",
+    "courseCanDoListUnreadable": "Denne {canDo}-liste for kurset kan ikke læses."
 }

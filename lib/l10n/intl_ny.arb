@@ -2687,10 +2687,10 @@
     "owner": "Mwini",
     "makeOwnerDescription": "Mukangopanga wogwiritsa ntchitoyu kukhala mwini, akhoza kuchotsa oyang'anira ndikupanga eni ena, ndipo simungathe kubweza izi.",
     "removeOwnerDescription": "Kutsitsa mulingo wa zilolezo za wogwiritsa ntchitoyu kuchotsa mwayi wa eni ake, kotero sangathe kuchotsa oyang'anira kapena kupanga eni ena.",
-    "courseCanDoListUnavailable": "Mndandanda wa {canDo} wa maphunzirowa sunapezeke pakali pano. Yesaninso pakapita nthawi.",
-    "courseCanDoListUnreadable": "Mndandanda wa {canDo} wa maphunzirowa sungathe kuwerengedwa.",
     "sessionXpBoardOpen": "XP ya aliyense pa gawo ili",
     "sessionXpBoardTitle": "XP pa gawo ili",
     "sessionXpNotShown": "Palibe XP yowonetsedwa",
-    "sessionXpBoardLoadFailed": "Sitheka kutsegula XP ya aliyense. XP ya wophunzira aliyense imawonekera akangopeza zambiri."
+    "sessionXpBoardLoadFailed": "Sitheka kutsegula XP ya aliyense. XP ya wophunzira aliyense imawonekera akangopeza zambiri.",
+    "courseCanDoListUnavailable": "Mndandanda wa {canDo} wa maphunzirowa sunapezeke pakali pano. Yesaninso pakapita nthawi.",
+    "courseCanDoListUnreadable": "Mndandanda wa {canDo} wa maphunzirowa sungathe kuwerengedwa."
 }

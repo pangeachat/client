@@ -2687,10 +2687,10 @@
     "owner": "ባለቤት",
     "makeOwnerDescription": "ይህን ተጠቃሚ ባለቤት ካደረጉት በኋላ አስተዳዳሪዎችን ማስወገድ እና ሌሎች ባለቤቶችን መፍጠር ይችላሉ፣ እና ይህን ለመቀልበስ ላይችሉ ይችላሉ።",
     "removeOwnerDescription": "የዚህን ተጠቃሚ የፍቃድ ደረጃ ዝቅ ማድረግ የባለቤትነት መብቶችን ያስወግዳል፣ ስለዚህ ከእንግዲህ አስተዳዳሪዎችን ማስወገድ ወይም ሌሎች ባለቤቶችን ማድረግ አይችሉም።",
-    "courseCanDoListUnavailable": "የዚህ ኮርስ {canDo} ዝርዝር በአሁኑ ጊዜ አይገኝም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
-    "courseCanDoListUnreadable": "የዚህ ኮርስ {canDo} ዝርዝር ሊነበብ አይችልም።",
     "sessionXpBoardOpen": "የሁሉም ተማሪዎች የዚህ ክፍለ ጊዜ XP",
     "sessionXpBoardTitle": "የዚህ ክፍለ ጊዜ XP",
     "sessionXpNotShown": "ምንም XP አልታየም",
-    "sessionXpBoardLoadFailed": "የሁሉም ተማሪዎች XP መጫን አልተቻለም። እያንዳንዱ ተማሪ ተጨማሪ ሲያገኝ ይታያል።"
+    "sessionXpBoardLoadFailed": "የሁሉም ተማሪዎች XP መጫን አልተቻለም። እያንዳንዱ ተማሪ ተጨማሪ ሲያገኝ ይታያል።",
+    "courseCanDoListUnavailable": "የዚህ ኮርስ {canDo} ዝርዝር በአሁኑ ጊዜ አይገኝም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
+    "courseCanDoListUnreadable": "የዚህ ኮርስ {canDo} ዝርዝር ሊነበብ አይችልም።"
 }

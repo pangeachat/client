@@ -10903,10 +10903,10 @@
     "owner": "May-ari",
     "makeOwnerDescription": "Kapag ginawa mong may-ari ang user na ito, maaari nilang alisin ang mga admin at gumawa ng iba pang may-ari, at maaaring hindi mo na ito mabawi.",
     "removeOwnerDescription": "Ang pagbaba ng antas ng pahintulot ng user na ito ay magtatanggal ng mga pribilehiyo ng may-ari, kaya hindi na nila maaaring tanggalin ang mga admin o gumawa ng iba pang may-ari.",
-    "courseCanDoListUnavailable": "Hindi available ang listahan ng {canDo} ng kursong ito sa ngayon. Subukang muli maya-maya.",
-    "courseCanDoListUnreadable": "Hindi mabasa ang listahan ng {canDo} ng kursong ito.",
     "sessionXpBoardOpen": "XP ng lahat sa session na ito",
     "sessionXpBoardTitle": "XP sa session na ito",
     "sessionXpNotShown": "Walang XP na ipinapakita",
-    "sessionXpBoardLoadFailed": "Hindi ma-load ang XP ng lahat. Lalabas ang sa bawat mag-aaral kapag kumita sila ng higit pa."
+    "sessionXpBoardLoadFailed": "Hindi ma-load ang XP ng lahat. Lalabas ang sa bawat mag-aaral kapag kumita sila ng higit pa.",
+    "courseCanDoListUnavailable": "Hindi available ang listahan ng {canDo} ng kursong ito sa ngayon. Subukang muli maya-maya.",
+    "courseCanDoListUnreadable": "Hindi mabasa ang listahan ng {canDo} ng kursong ito."
 }

@@ -2687,10 +2687,10 @@
     "owner": "Muridzi",
     "makeOwnerDescription": "Kana wangogadzira mushandisi uyu muridzi, anogona kubvisa vatariri uye kugadzira vamwe varidzi, uye unogona kusakwanisa kudzima izvi.",
     "removeOwnerDescription": "Kudzikisa chinzvimbo chemvumo chemushandisi uyu kuchabvisa ropafadzo dzemuridzi, saka havachakwanisi kubvisa vatariri kana kuita vamwe varidzi.",
-    "courseCanDoListUnavailable": "Rondedzero ye {canDo} yekosi iyi haisi kuwanikwa parizvino. Edza zvakare mushure mechinguva.",
-    "courseCanDoListUnreadable": "Rondedzero ye {canDo} yekosi iyi haigone kuverengwa.",
     "sessionXpBoardOpen": "XP yemunhu wese pachikamu chino",
     "sessionXpBoardTitle": "XP yechikamu chino",
     "sessionXpNotShown": "Hapana XP yatariswa",
-    "sessionXpBoardLoadFailed": "Hatina kukwanisa kurodha XP yemunhu wese. XP yemudzidzi wega wega inoonekwa kana vawana zvakawanda."
+    "sessionXpBoardLoadFailed": "Hatina kukwanisa kurodha XP yemunhu wese. XP yemudzidzi wega wega inoonekwa kana vawana zvakawanda.",
+    "courseCanDoListUnavailable": "Rondedzero ye {canDo} yekosi iyi haisi kuwanikwa parizvino. Edza zvakare mushure mechinguva.",
+    "courseCanDoListUnreadable": "Rondedzero ye {canDo} yekosi iyi haigone kuverengwa."
 }

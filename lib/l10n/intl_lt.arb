@@ -10824,10 +10824,10 @@
     "owner": "Savininkas",
     "makeOwnerDescription": "Paskyrę šį naudotoją savininku, jis galės pašalinti administratorius ir paskirti kitus savininkus, o jūs galite nebegalėti to anuliuoti.",
     "removeOwnerDescription": "Sumažinus šio naudotojo leidimų lygį, bus panaikintos savininko privilegijos, todėl jis nebegalės pašalinti administratorių ar paskirti kitų savininkų.",
-    "courseCanDoListUnavailable": "Šio kurso {canDo} sąrašas šiuo metu nepasiekiamas. Bandykite dar kartą po akimirkos.",
-    "courseCanDoListUnreadable": "Šio kurso {canDo} sąrašo negalima perskaityti.",
     "sessionXpBoardOpen": "Visų XP šioje sesijoje",
     "sessionXpBoardTitle": "XP šioje sesijoje",
     "sessionXpNotShown": "XP nerodoma",
-    "sessionXpBoardLoadFailed": "Nepavyko įkelti visų XP. Kiekvieno besimokančiojo XP rodomi, kai jie uždirba daugiau."
+    "sessionXpBoardLoadFailed": "Nepavyko įkelti visų XP. Kiekvieno besimokančiojo XP rodomi, kai jie uždirba daugiau.",
+    "courseCanDoListUnavailable": "Šio kurso {canDo} sąrašas šiuo metu nepasiekiamas. Bandykite dar kartą po akimirkos.",
+    "courseCanDoListUnreadable": "Šio kurso {canDo} sąrašo negalima perskaityti."
 }

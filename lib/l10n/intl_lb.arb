@@ -2687,10 +2687,10 @@
     "owner": "Besëtzer",
     "makeOwnerDescription": "Soubal Dir dëse Benotzer zum Besëtzer maacht, kann hien Administrateuren ewechhuelen an aner Besëtzer ernennen, an Dir kënnt dëst eventuell net méi réckgängeg maachen.",
     "removeOwnerDescription": "Wann Dir d'Permissiounsniveau vun dësem Benotzer erofsetzt, ginn d'Besëtzerprivileegien ewechgeholl, sou datt hien keng Administrateure méi ewechhuele kann oder aner Besëtzer maachen.",
-    "courseCanDoListUnavailable": "D'Lëscht „{canDo}“ vun dësem Cours ass elo net disponibel. Probéiert et an engem Moment nach eng Kéier.",
-    "courseCanDoListUnreadable": "D'Lëscht „{canDo}“ vun dësem Cours kann net gelies ginn.",
     "sessionXpBoardOpen": "Jiddereen säin XP an dëser Sëtzung",
     "sessionXpBoardTitle": "XP an dëser Sëtzung",
     "sessionXpNotShown": "Keng XP ugewisen",
-    "sessionXpBoardLoadFailed": "Konnt net jiddereen säin XP lueden. All Léierer säin erschéngt soubal se méi verdéngen."
+    "sessionXpBoardLoadFailed": "Konnt net jiddereen säin XP lueden. All Léierer säin erschéngt soubal se méi verdéngen.",
+    "courseCanDoListUnavailable": "D'Lëscht „{canDo}“ vun dësem Cours ass elo net disponibel. Probéiert et an engem Moment nach eng Kéier.",
+    "courseCanDoListUnreadable": "D'Lëscht „{canDo}“ vun dësem Cours kann net gelies ginn."
 }
