@@ -6212,7 +6212,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Pārbaudiet rīt, lai saņemtu aktivitātes atjauninājumus.",
     "languageMismatchTitle": "Valodu neatbilstība",
     "languageMismatchDesc": "Jūsu mērķa valoda neatbilst šīs aktivitātes valodai. Vai vēlaties atjaunināt savu mērķa valodu?",
     "reportWordIssueTooltip": "Ziņot par vārda informācijas problēmu",
@@ -6224,10 +6223,6 @@
     "leaveDesc": "Atstājiet šo telpu un visas tajā esošās sarunas",
     "selectAll": "Izvēlēties visu",
     "deselectAll": "Izņemt izvēli no visa",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

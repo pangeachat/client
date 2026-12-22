@@ -6940,7 +6940,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Повращайте наповращане за приятие на активности завтра",
     "languageMismatchTitle": "Неподолятность езика",
     "languageMismatchDesc": "Ваше потелно е неподолятно на езика на этото активность. Измените наше потелно езика?",
     "reportWordIssueTooltip": "Оповещайте за проблема информация за слово",
@@ -6952,10 +6951,6 @@
     "leaveDesc": "Отийдите спасаемость и вси контакты в ней",
     "selectAll": "Выбрати все",
     "deselectAll": "Отмените все",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

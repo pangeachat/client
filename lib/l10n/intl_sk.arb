@@ -6971,7 +6971,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Skontrolujte zajtra aktualizácie aktivity.",
     "languageMismatchTitle": "Nesúlad jazyka",
     "languageMismatchDesc": "Váš cieľový jazyk nezodpovedá jazyku tejto aktivity. Chcete aktualizovať svoj cieľový jazyk?",
     "reportWordIssueTooltip": "Nahlásiť problém s informáciami o slove",
@@ -6983,10 +6982,6 @@
     "leaveDesc": "Opustiť tento priestor a všetky chaty v ňom",
     "selectAll": "Vybrať všetko",
     "deselectAll": "Zrušiť výber všetkého",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

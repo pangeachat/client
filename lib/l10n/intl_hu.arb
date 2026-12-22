@@ -6135,7 +6135,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Jövőre nézz vissza az aktivitás frissítéseiért.",
     "languageMismatchTitle": "Nyelvi eltérés",
     "languageMismatchDesc": "A célnyelved nem egyezik ezzel az aktivitással. Frissíted a célnyelvet?",
     "reportWordIssueTooltip": "Szóinformációs probléma jelentése",
@@ -6147,10 +6146,6 @@
     "leaveDesc": "Hagyja el ezt a teret és az összes beszélgetést benne",
     "selectAll": "Összes kiválasztása",
     "deselectAll": "Összes kijelölés megszüntetése",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

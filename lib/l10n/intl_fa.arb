@@ -6125,7 +6125,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "فردا برای به‌روزرسانی‌های فعالیت بررسی کنید.",
     "languageMismatchTitle": "تفاوت زبان",
     "languageMismatchDesc": "زبان هدف شما با زبان این فعالیت مطابقت ندارد. می‌خواهید زبان هدف خود را به‌روزرسانی کنید؟",
     "reportWordIssueTooltip": "گزارش مشکل در اطلاعات کلمه",
@@ -6137,10 +6136,6 @@
     "leaveDesc": "این فضا و تمام چت‌های داخل آن را ترک کنید",
     "selectAll": "انتخاب همه",
     "deselectAll": "لغو انتخاب همه",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

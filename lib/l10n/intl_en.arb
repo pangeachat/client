@@ -4388,7 +4388,6 @@
     "allLanguages": "All languages",
     "directMessageBotTitle": "Direct message Pangea Bot",
     "feedbackTitle": "Activity Feedback",
-    "feedbackRespDesc": "Check back tomorrow for activity updates.",
     "feedbackHint": "Your feedback",
     "feedbackButton": "Submit feedback",
     "summaryFeedbackProcessing": "Sending your feedback and updating the summary…",

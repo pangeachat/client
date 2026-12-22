@@ -6758,7 +6758,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Verifică mâine pentru actualizări ale activității.",
     "languageMismatchTitle": "Incompatibilitate de limbaj",
     "languageMismatchDesc": "Limba țintă nu se potrivește cu limba acestei activități. Vrei să actualizezi limba țintă?",
     "reportWordIssueTooltip": "Raportează problemă cu informația cuvântului",
@@ -6770,10 +6769,6 @@
     "leaveDesc": "Părăsește acest spațiu și toate chat-urile din el",
     "selectAll": "Selectează tot",
     "deselectAll": "Deselectează tot",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

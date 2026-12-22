@@ -6962,7 +6962,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Revisita demanano pro actualizaciones de activity.",
     "languageMismatchTitle": "Discrepantie de lingua",
     "languageMismatchDesc": "Le lingua de destino tu non coincide con le lingua de iste activity. Actualisa tu lingua de destino?",
     "reportWordIssueTooltip": "Reportar un problema de information de parola",
@@ -6974,10 +6973,6 @@
     "leaveDesc": "Lassa iste spatio e tote le chats in illo",
     "selectAll": "Selige tote",
     "deselectAll": "Deselecte tote",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

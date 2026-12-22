@@ -6212,7 +6212,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "明天回来查看活动更新。",
     "languageMismatchTitle": "语言不匹配",
     "languageMismatchDesc": "你的目标语言与此活动的语言不匹配。要更新你的目标语言吗？",
     "reportWordIssueTooltip": "报告单词信息问题",
@@ -6224,10 +6223,6 @@
     "leaveDesc": "离开此空间及其中的所有聊天",
     "selectAll": "全选",
     "deselectAll": "取消全选",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

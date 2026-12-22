@@ -6971,7 +6971,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Kontrolu denove morgaŭ por agadaj ĝisdatigoj.",
     "languageMismatchTitle": "Lingva manko",
     "languageMismatchDesc": "Via celolingvo ne kongruas kun la lingvo de ĉi tiu agado. Ĉu vi volas ĝisdatigi vian celolingvon?",
     "reportWordIssueTooltip": "Raporti pri problemo kun vorto",
@@ -6983,10 +6982,6 @@
     "leaveDesc": "Forlasu ĉi tiun spacon kaj ĉiujn babiladojn ene de ĝi",
     "selectAll": "Elekti ĉiujn",
     "deselectAll": "Malselekti ĉiujn",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

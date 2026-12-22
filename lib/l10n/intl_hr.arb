@@ -6465,7 +6465,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Vratite se sutra za ažuriranja aktivnosti.",
     "languageMismatchTitle": "Neusklađenost jezika",
     "languageMismatchDesc": "Vaš ciljni jezik ne odgovara jeziku ove aktivnosti. Želite li ažurirati svoj ciljni jezik?",
     "reportWordIssueTooltip": "Prijavite problem s informacijama o riječi",
@@ -6477,10 +6476,6 @@
     "leaveDesc": "Napusti ovaj prostor i sve razgovore unutar njega",
     "selectAll": "Odaberi sve",
     "deselectAll": "Odznači sve",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

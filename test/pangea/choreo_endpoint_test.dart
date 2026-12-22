@@ -4,8 +4,6 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/src/response.dart';
 
-import 'package:fluffychat/features/activity_sessions/activity_feedback_request.dart';
-import 'package:fluffychat/features/activity_sessions/activity_feedback_response.dart';
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
@@ -358,37 +356,6 @@ void main() {
       assert(res.statusCode == 200);
       final json = jsonDecode(utf8.decode(res.bodyBytes).toString());
       ActivitySummaryResponseModel.fromJson(json);
-    });
-
-    test("Activity feedback endpoint test", () async {
-      // This endpoint fetches the activity from CMS before the LLM call, so it
-      // needs a real activity id in the target environment (mock=true replaces
-      // only the LLM call, not the CMS fetch). Set TEST_ACTIVITY_ID in .env.
-      final activityId = EndpointTestEnv.testActivityId;
-      if (activityId == null) {
-        markTestSkipped('Set TEST_ACTIVITY_ID to an activities-v2 id');
-        return;
-      }
-      // Send mock request
-      final Map<String, dynamic> request = ActivityFeedbackRequest(
-        activityId: activityId,
-        feedbackText: "test",
-        userId: userID,
-        userL1: "en",
-        userL2: "es",
-        mock: true,
-      ).toJson();
-
-      final Requests req = Requests(accessToken: authToken);
-      final Response res = await req.post(
-        url: "$choreoApi/activity_plan/feedback",
-        body: request,
-      );
-
-      // Ensure mock response is valid and compatible with response model
-      assert(res.statusCode == 200);
-      final json = jsonDecode(utf8.decode(res.bodyBytes).toString());
-      ActivityFeedbackResponse.fromJson(json);
     });
 
     test("Activity rate endpoint test", () async {

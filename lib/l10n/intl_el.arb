@@ -6901,7 +6901,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Ελέγξτε ξανά αύριο για ενημερώσεις δραστηριότητας.",
     "languageMismatchTitle": "Αντιφάσεις γλώσσας",
     "languageMismatchDesc": "Η γλώσσα στόχος σας δεν ταιριάζει με τη γλώσσα αυτής της δραστηριότητας. Θέλετε να ενημερώσετε τη γλώσσα στόχο;",
     "reportWordIssueTooltip": "Αναφορά προβλήματος με τις πληροφορίες της λέξης",
@@ -6913,10 +6912,6 @@
     "leaveDesc": "Αφήστε αυτόν τον χώρο και όλες τις συνομιλίες μέσα σε αυτόν",
     "selectAll": "Επιλογή όλων",
     "deselectAll": "Αποεπιλογή όλων",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

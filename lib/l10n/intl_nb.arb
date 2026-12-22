@@ -6268,7 +6268,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Sjekk igjen i morgen for oppdateringer om aktiviteten.",
     "languageMismatchTitle": "Språkavvik",
     "languageMismatchDesc": "Mål språket ditt stemmer ikke overens med språket for denne aktiviteten. Vil du oppdatere målspråket?",
     "reportWordIssueTooltip": "Rapporter problem med ordinformasjon",
@@ -6280,10 +6279,6 @@
     "leaveDesc": "Forlat dette rommet og alle chatter i det",
     "selectAll": "Velg alle",
     "deselectAll": "Fjern valg av alle",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

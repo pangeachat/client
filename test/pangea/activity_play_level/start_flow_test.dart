@@ -146,6 +146,22 @@ void main() {
     return room;
   }
 
+  // A learner's feedback never changes an activity (client#9828), so the
+  // start page no longer offers the form that rewrote it.
+  testWidgets('the start page offers no activity feedback form', (
+    tester,
+  ) async {
+    await h.openStartPage(tester, twoSeatId);
+
+    expect(find.text('Order at a cafe', skipOffstage: false), findsWidgets);
+    expect(find.byIcon(Icons.flag_outlined, skipOffstage: false), findsNothing);
+    expect(
+      find.byTooltip(h.l10n(tester).feedbackButton, skipOffstage: false),
+      findsNothing,
+    );
+    await leave(tester);
+  });
+
   testWidgets('the open-session list shows each session\'s level', (
     tester,
   ) async {

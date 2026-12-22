@@ -6,8 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
-import 'package:fluffychat/features/activity_sessions/activity_feedback_repo.dart';
-import 'package:fluffychat/features/activity_sessions/activity_feedback_request.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
@@ -44,8 +42,6 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
-import 'package:fluffychat/pangea/common/widgets/feedback_dialog.dart';
-import 'package:fluffychat/pangea/common/widgets/feedback_response_dialog.dart';
 import 'package:fluffychat/pangea/extensions/leave_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/archived_session_controller.dart';
@@ -713,52 +709,6 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
         content: Text(L10n.of(context).copiedToClipboard),
         showCloseIcon: true,
       ),
-    );
-  }
-
-  Future<void> submitActivityFeedback() async {
-    final feedback = await showDialog<String?>(
-      context: context,
-      builder: (context) {
-        return FeedbackDialog(
-          title: L10n.of(context).feedbackTitle,
-          onSubmit: (feedback) {
-            Navigator.of(context).pop(feedback);
-          },
-        );
-      },
-    );
-
-    if (feedback == null || feedback.isEmpty) {
-      return;
-    }
-
-    final resp = await showFutureLoadingDialog(
-      context: context,
-      future: () => ActivityFeedbackRepo.submitFeedback(
-        ActivityFeedbackRequest(
-          activityId: widget.activityId,
-          feedbackText: feedback,
-          userId: Matrix.of(context).client.userID!,
-          userL1: MatrixState.pangeaController.userController.userL1Code!,
-          userL2: MatrixState.pangeaController.userController.userL2Code!,
-        ),
-      ),
-    );
-
-    if (resp.isError) {
-      return;
-    }
-
-    await showDialog(
-      context: context,
-      builder: (context) {
-        return FeedbackResponseDialog(
-          title: L10n.of(context).feedbackTitle,
-          feedback: resp.result!.userFriendlyResponse,
-          description: L10n.of(context).feedbackRespDesc,
-        );
-      },
     );
   }
 

@@ -6946,7 +6946,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Tjek igen i morgen for opdateringer om aktiviteten.",
     "languageMismatchTitle": "Sprogfejl",
     "languageMismatchDesc": "Dit målsprog stemmer ikke overens med sproget for denne aktivitet. Vil du opdatere dit målsprog?",
     "reportWordIssueTooltip": "Rapporter problem med ordinformation",
@@ -6958,10 +6957,6 @@
     "leaveDesc": "Forlad dette rum og alle chats inden for det",
     "selectAll": "Vælg alle",
     "deselectAll": "Fravælg alle",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

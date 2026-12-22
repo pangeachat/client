@@ -6971,7 +6971,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Vrnite se jutri za posodobitve aktivnosti.",
     "languageMismatchTitle": "Neujemanje jezika",
     "languageMismatchDesc": "Vaš ciljni jezik se ne ujema z jezikom te aktivnosti. Posodobiti ciljni jezik?",
     "reportWordIssueTooltip": "Prijavi težavo z informacijami o besedi",
@@ -6983,10 +6982,6 @@
     "leaveDesc": "Zapusti ta prostor in vse klepete znotraj njega",
     "selectAll": "Izberi vse",
     "deselectAll": "Prekliči izbor vseh",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

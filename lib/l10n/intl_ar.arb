@@ -6339,7 +6339,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "تحقق مرة أخرى غدًا للحصول على تحديثات النشاط.",
     "languageMismatchTitle": "عدم تطابق اللغة",
     "languageMismatchDesc": "اللغة المستهدفة الخاصة بك لا تتطابق مع لغة هذا النشاط. هل تريد تحديث لغتك المستهدفة؟",
     "reportWordIssueTooltip": "الإبلاغ عن مشكلة في معلومات الكلمة",
@@ -6351,10 +6350,6 @@
     "leaveDesc": "غادر هذا المكان وجميع الدردشات بداخله",
     "selectAll": "اختر الكل",
     "deselectAll": "إلغاء تحديد الكل",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

@@ -6212,7 +6212,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Паглядзіце заўтра абнаўленні мерапрыемстваў.",
     "languageMismatchTitle": "Несумяшчальнасць моў",
     "languageMismatchDesc": "Мэтавая мова не адпавядае мове гэтага мерапрыемства. Хацелі б абнавіць мэту мовы?",
     "reportWordIssueTooltip": "Паведаміць пра праблему з інфармацыяй пра слова",
@@ -6224,10 +6223,6 @@
     "leaveDesc": "Пакінуць гэтае месца і ўсе чаты ў ім",
     "selectAll": "Выбраць усё",
     "deselectAll": "Адмяніць выбар усяго",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

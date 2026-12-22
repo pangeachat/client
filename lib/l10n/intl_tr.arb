@@ -6330,7 +6330,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Yarına kadar etkinlik güncellemelerini kontrol edin.",
     "languageMismatchTitle": "Dil uyuşmazlığı",
     "languageMismatchDesc": "Hedef diliniz, bu etkinliğin diliyle uyuşmuyor. Hedef dilinizi güncellemek ister misiniz?",
     "reportWordIssueTooltip": "Kelime bilgisi sorununu bildir",
@@ -6342,10 +6341,6 @@
     "leaveDesc": "Bu alanı ve içindeki tüm sohbetleri terk edin",
     "selectAll": "Tümünü seç",
     "deselectAll": "Tüm seçimleri kaldır",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

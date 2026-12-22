@@ -2024,7 +2024,6 @@
     "allLanguages": "Lahat ng wika",
     "directMessageBotTitle": "Direktang mensahe Pangea Bot",
     "feedbackTitle": "Feedback sa Aktibidad",
-    "feedbackRespDesc": "Balikan bukas para sa mga update sa aktibidad.",
     "feedbackHint": "Ang iyong feedback",
     "feedbackButton": "Isumite ang feedback",
     "directMessageBotDesc": "Mas masaya makipag-usap sa mga tao pero... laging handa ang AI!",
@@ -6866,10 +6865,6 @@
         "placeholders": {}
     },
     "@feedbackTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@feedbackRespDesc": {
         "type": "String",
         "placeholders": {}
     },

@@ -6212,7 +6212,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Перевірте завтра оновлення активності.",
     "languageMismatchTitle": "Несумісність мови",
     "languageMismatchDesc": "Мова вашої цільової мови не співпадає з мовою цієї активності. Оновити цільову мову?",
     "reportWordIssueTooltip": "Повідомити про проблему з інформацією слова",
@@ -6224,10 +6223,6 @@
     "leaveDesc": "Вийти з цього простору та всіх чатів у ньому",
     "selectAll": "Вибрати все",
     "deselectAll": "Скасувати вибір всього",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
