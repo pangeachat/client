@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Auina le talosaga talatalanoa",
     "activityCallChatRequestSent": "Ua auina le talosaga talatalanoa",
     "activityCallAcceptChatRequest": "Talia le talosaga talatalanoa",
-    "courseCanDoListUnavailable": "E le o maua le lisi {canDo} o lenei kosi i le taimi nei. Toe taumafai i se isi taimi.",
-    "courseCanDoListUnreadable": "E le mafai ona faitau le lisi {canDo} o lenei kosi.",
     "cancelDescriptionPlanNotStarted": "E leʻi amataina lau fuafuaga totogi, o lea e te le totogia ai. O loʻo faʻaauau pea lau faʻataʻitaʻiga fua seia oʻo i le {date}.",
     "callMicrophoneAskMessage": "E mana'omia e le Pangea Chat lau masini faaleotele leo mo telefoni. Pa'i e fa'ataga.",
     "modeTipVoiceMessage": "Taumafai e lafo se feʻau leo: o upu tautala e maua ai le XP faʻaopoopo.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Na taofia e se mea i luga o lenei masini le Pangea Chat mai le tatalaina o fa'amatalaga na sefeina. Pa'i i le {button}. Afai e le aoga, toe amata lau masini ma toe tatala le Pangea Chat.",
     "owner": "Pule",
     "makeOwnerDescription": "O le taimi lava e te faia ai lenei tagata faʻaaoga ma pule, e mafai ona latou aveese pule ma faia isi pule, ma atonu e le mafai ona e toe faʻafoʻiina lenei mea.",
-    "removeOwnerDescription": "O le fa'aititia o le tulaga fa'atagaga a lenei tagata fa'aoga o le a aveesea ai avanoa o le pule, ina ia le mafai ai ona latou aveesea pule po'o le faia o isi pule."
+    "removeOwnerDescription": "O le fa'aititia o le tulaga fa'atagaga a lenei tagata fa'aoga o le a aveesea ai avanoa o le pule, ina ia le mafai ai ona latou aveesea pule po'o le faia o isi pule.",
+    "courseCanDoListUnavailable": "E le o maua le lisi {canDo} o lenei kosi i le taimi nei. Toe taumafai i se isi taimi.",
+    "courseCanDoListUnreadable": "E le mafai ona faitau le lisi {canDo} o lenei kosi."
 }

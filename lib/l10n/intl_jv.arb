@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Kirim panjalukan obrolan",
     "activityCallChatRequestSent": "Panjalukan obrolan dikirim",
     "activityCallAcceptChatRequest": "Tampa panjaluk obrolan",
-    "courseCanDoListUnavailable": "Dhaptar {canDo} kursus iki ora kasedhiya saiki. Coba maneh mengko.",
-    "courseCanDoListUnreadable": "Dhaptar {canDo} kursus iki ora bisa diwaca.",
     "cancelDescriptionPlanNotStarted": "Paket mbayar sampeyan durung diwiwiti, dadi sampeyan ora bakal dikenani biaya. Uji coba gratis sampeyan terus nganti {date}.",
     "callMicrophoneAskMessage": "Pangea Chat mbutuhake mikrofonmu kanggo nelpon. Tutul kanggo ngidini.",
     "modeTipVoiceMessage": "Coba kirim pesen swara: tembung sing diucapake entuk XP ekstra.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Ana sing nyebabake Pangea Chat ora bisa mbukak data sing disimpen ing piranti iki. Tutul {button}. Yen ora bisa, wiwiti maneh piranti sampeyan lan bukak Pangea Chat maneh.",
     "owner": "Sing duwe",
     "makeOwnerDescription": "Sawise sampeyan ndadekake pangguna iki dadi pemilik, dheweke bisa mbusak admin lan nggawe pemilik liyane, lan sampeyan bisa uga ora bisa mbatalake iki.",
-    "removeOwnerDescription": "Nurunake level idin pangguna iki bakal ngilangi hak istimewa pamilik, dadi dheweke ora bisa ngilangi admin utawa nggawe pamilik liyane."
+    "removeOwnerDescription": "Nurunake level idin pangguna iki bakal ngilangi hak istimewa pamilik, dadi dheweke ora bisa ngilangi admin utawa nggawe pamilik liyane.",
+    "courseCanDoListUnavailable": "Dhaptar {canDo} kursus iki ora kasedhiya saiki. Coba maneh mengko.",
+    "courseCanDoListUnreadable": "Dhaptar {canDo} kursus iki ora bisa diwaca."
 }

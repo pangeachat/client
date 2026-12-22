@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Dërgo kërkesë për bisedë",
     "activityCallChatRequestSent": "Kërkesa për bisedë u dërgua",
     "activityCallAcceptChatRequest": "Prano kërkesën për bisedë",
-    "courseCanDoListUnavailable": "Lista {canDo} e këtij kursi nuk është e disponueshme tani. Provoni sërish pas pak.",
-    "courseCanDoListUnreadable": "Lista {canDo} e këtij kursi nuk mund të lexohet.",
     "cancelDescriptionPlanNotStarted": "Plani juaj me pagesë nuk ka filluar ende, kështu që nuk do të tarifoheni. Prova juaj falas vazhdon deri më {date}.",
     "callMicrophoneAskMessage": "Pangea Chat ka nevojë për mikrofonin tuaj për thirrje. Trokisni për ta lejuar.",
     "modeTipVoiceMessage": "Provo të dërgosh një mesazh zanor: fjalët e folura fitojnë XP shtesë.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Diçka në këtë pajisje e pengoi Pangea Chat të hapte të dhënat që ruajti. Prekni {button}. Nëse kjo nuk funksionon, rindizni pajisjen tuaj dhe hapni Pangea Chat përsëri.",
     "owner": "Pronar",
     "makeOwnerDescription": "Pasi ta bëni këtë përdorues pronar, ai mund të heqë administratorët dhe të bëjë pronarë të tjerë, dhe ju mund të mos jeni në gjendje ta anuloni këtë.",
-    "removeOwnerDescription": "Ulja e nivelit të lejes së këtij përdoruesi do të heqë privilegjet e pronarit, kështu që ata nuk mund të heqin më administratorët ose të bëjnë pronarë të tjerë."
+    "removeOwnerDescription": "Ulja e nivelit të lejes së këtij përdoruesi do të heqë privilegjet e pronarit, kështu që ata nuk mund të heqin më administratorët ose të bëjnë pronarë të tjerë.",
+    "courseCanDoListUnavailable": "Lista {canDo} e këtij kursi nuk është e disponueshme tani. Provoni sërish pas pak.",
+    "courseCanDoListUnreadable": "Lista {canDo} e këtij kursi nuk mund të lexohet."
 }

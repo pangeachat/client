@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Voye demann chat",
     "activityCallChatRequestSent": "Demann chat voye",
     "activityCallAcceptChatRequest": "Aksepte demann chat",
-    "courseCanDoListUnavailable": "Lis {canDo} kou sa a pa disponib kounye a. Eseye ankò nan yon ti moman.",
-    "courseCanDoListUnreadable": "Lis {canDo} kou sa a pa ka li.",
     "cancelDescriptionPlanNotStarted": "Plan peye ou a poko kòmanse, kidonk ou p ap chaje. Esè gratis ou a ap kontinye jiska {date}.",
     "callMicrophoneAskMessage": "Pangea Chat bezwen mikwofòn ou pou apèl. Tape pou pèmèt li.",
     "modeTipVoiceMessage": "Eseye voye yon mesaj vokal: mo pale yo fè w touche plis XP.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Yon bagay sou aparèy sa a anpeche Pangea Chat ouvri done li te sove yo. Tape {button}. Si sa pa mache, rekòmanse aparèy ou epi ouvri Pangea Chat ankò.",
     "owner": "Pwopriyetè",
     "makeOwnerDescription": "Yon fwa ou fè itilizatè sa a yon pwopriyetè, li ka retire admin epi fè lòt pwopriyetè, epi ou ka pa kapab defèt sa.",
-    "removeOwnerDescription": "Diminye nivo pèmisyon itilizatè sa a ap retire privilèj pwopriyetè, kidonk yo p ap kapab retire admin oswa fè lòt pwopriyetè ankò."
+    "removeOwnerDescription": "Diminye nivo pèmisyon itilizatè sa a ap retire privilèj pwopriyetè, kidonk yo p ap kapab retire admin oswa fè lòt pwopriyetè ankò.",
+    "courseCanDoListUnavailable": "Lis {canDo} kou sa a pa disponib kounye a. Eseye ankò nan yon ti moman.",
+    "courseCanDoListUnreadable": "Lis {canDo} kou sa a pa ka li."
 }

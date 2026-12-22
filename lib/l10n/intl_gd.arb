@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Cuir iarrtas cabadaich",
     "activityCallChatRequestSent": "Iarrtas cabadaich air a chur",
     "activityCallAcceptChatRequest": "Gabh ri iarrtas cabadaich",
-    "courseCanDoListUnavailable": "Chan eil liosta {canDo} a’ chùrsa seo ri fhaighinn an-dràsta. Feuch ris a-rithist a dh’aithghearr.",
-    "courseCanDoListUnreadable": "Chan urrainnear liosta {canDo} a’ chùrsa seo a leughadh.",
     "cancelDescriptionPlanNotStarted": "Chan eil am plana pàighte agad air tòiseachadh fhathast, mar sin cha tèid cosgais a chur ort. Leanaidh an deuchainn an-asgaidh agad gu {date}.",
     "callMicrophoneAskMessage": "Tha feum aig Pangea Chat air a’ mhicreofon agad airson gairmean. Tap air gus a cheadachadh.",
     "modeTipVoiceMessage": "Feuch teachdaireachd-gutha a chur: cosnaidh faclan labhairt XP a bharrachd.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Chuir rudeigin air an inneal seo stad air Pangea Chat bho bhith a' fosgladh an dàta a shàbhail e. Tap air {button}. Mura h-eil sin ag obair, ath-thòisich an inneal agad agus fosgail Pangea Chat a-rithist.",
     "owner": "Sealbhair",
     "makeOwnerDescription": "Cho luath 's a nì thu an neach-cleachdaidh seo na shealbhadair, faodaidh iad rianadairean a thoirt air falbh agus sealbhadairean eile a dhèanamh, agus is dòcha nach bi e comasach dhut seo a chur air ais.",
-    "removeOwnerDescription": "Le bhith a' lùghdachadh ìre cead an neach-cleachdaidh seo, thèid sochairean an t-sealbhadair a thoirt air falbh, agus mar sin cha bhith e comasach dhaibh tuilleadh rianadairean a thoirt air falbh no sealbhadairean eile a dhèanamh."
+    "removeOwnerDescription": "Le bhith a' lùghdachadh ìre cead an neach-cleachdaidh seo, thèid sochairean an t-sealbhadair a thoirt air falbh, agus mar sin cha bhith e comasach dhaibh tuilleadh rianadairean a thoirt air falbh no sealbhadairean eile a dhèanamh.",
+    "courseCanDoListUnavailable": "Chan eil liosta {canDo} a’ chùrsa seo ri fhaighinn an-dràsta. Feuch ris a-rithist a dh’aithghearr.",
+    "courseCanDoListUnreadable": "Chan urrainnear liosta {canDo} a’ chùrsa seo a leughadh."
 }

@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Aika buƙatar taɗi",
     "activityCallChatRequestSent": "An aika buƙatar taɗi",
     "activityCallAcceptChatRequest": "Karɓi buƙatar taɗi",
-    "courseCanDoListUnavailable": "Jerin {canDo} na wannan kwas ɗin baya samuwa a yanzu. Gwada kuma nan da ɗan lokaci.",
-    "courseCanDoListUnreadable": "Ba za a iya karanta jerin {canDo} na wannan kwas ɗin ba.",
     "cancelDescriptionPlanNotStarted": "Shirinka mai biya bai fara ba tukuna, don haka ba za a caje ka ba. Gwajin ka na kyauta zai ci gaba har zuwa {date}.",
     "callMicrophoneAskMessage": "Pangea Chat na buƙatar makirfon ɗinka don kira. Danna don ba da izini.",
     "modeTipVoiceMessage": "Gwada aika saƙon murya: kalmomin da aka faɗa suna samun ƙarin XP.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Wani abu a kan wannan na'urar ya hana Pangea Chat buɗe bayanan da ya adana. Danna {button}. Idan hakan bai yi aiki ba, sake kunna na'urarka kuma ka sake buɗe Pangea Chat.",
     "owner": "Mai shi",
     "makeOwnerDescription": "Da zarar ka mai da wannan mai amfani mai shi, zai iya cire masu gudanarwa da kuma sanya wasu masu shi, kuma mai yiwuwa ba za ka iya warware wannan ba.",
-    "removeOwnerDescription": "Rage matakin izinin wannan mai amfani zai cire gatan mallaka, don haka ba za su iya cire masu gudanarwa ko yin wasu masu mallaka ba."
+    "removeOwnerDescription": "Rage matakin izinin wannan mai amfani zai cire gatan mallaka, don haka ba za su iya cire masu gudanarwa ko yin wasu masu mallaka ba.",
+    "courseCanDoListUnavailable": "Jerin {canDo} na wannan kwas ɗin baya samuwa a yanzu. Gwada kuma nan da ɗan lokaci.",
+    "courseCanDoListUnreadable": "Ba za a iya karanta jerin {canDo} na wannan kwas ɗin ba."
 }

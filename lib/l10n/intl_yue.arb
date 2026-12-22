@@ -10981,8 +10981,6 @@
     "activityCallSendChatRequest": "傳送聊天請求",
     "activityCallChatRequestSent": "已傳送聊天請求",
     "activityCallAcceptChatRequest": "接受聊天請求",
-    "courseCanDoListUnavailable": "呢個課程嘅{canDo}清單暫時用唔到。請稍後再試。",
-    "courseCanDoListUnreadable": "呢個課程嘅{canDo}清單讀唔到。",
     "cancelDescriptionPlanNotStarted": "你嘅付費計劃仲未開始，所以唔會收你錢。你嘅免費試用會繼續用到{date}。",
     "callMicrophoneAskMessage": "Pangea Chat需要使用咪高風通話。點擊以允許。",
     "modeTipVoiceMessage": "試吓傳送語音訊息：講嘢可以賺取額外經驗值。",
@@ -11006,5 +11004,7 @@
     "deviceStorageFailedBody": "此裝置上嘅某些嘢阻止咗 Pangea Chat 開啟佢儲存嘅資料。點擊「{button}」。如果咁都唔得，請重新啟動你嘅裝置，然後再次開啟 Pangea Chat。",
     "owner": "擁有者",
     "makeOwnerDescription": "一旦你將此用戶設為擁有者，佢哋就可以移除管理員同埋設定其他擁有者，而你可能無法撤銷此操作。",
-    "removeOwnerDescription": "降低此用戶嘅權限級別會移除擁有者權限，咁佢哋就唔可以再移除管理員或者委任其他擁有者。"
+    "removeOwnerDescription": "降低此用戶嘅權限級別會移除擁有者權限，咁佢哋就唔可以再移除管理員或者委任其他擁有者。",
+    "courseCanDoListUnavailable": "呢個課程嘅{canDo}清單暫時用唔到。請稍後再試。",
+    "courseCanDoListUnreadable": "呢個課程嘅{canDo}清單讀唔到。"
 }

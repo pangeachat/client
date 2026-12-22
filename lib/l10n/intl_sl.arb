@@ -10969,8 +10969,6 @@
     "activityCallSendChatRequest": "Pošlji zahtevo za klepet",
     "activityCallChatRequestSent": "Zahteva za klepet poslana",
     "activityCallAcceptChatRequest": "Sprejmi zahtevo za klepet",
-    "courseCanDoListUnavailable": "Seznam {canDo} za ta tečaj trenutno ni na voljo. Poskusite znova čez trenutek.",
-    "courseCanDoListUnreadable": "Seznama {canDo} za ta tečaj ni mogoče prebrati.",
     "cancelDescriptionPlanNotStarted": "Vaš plačljivi paket se še ni začel, zato vam ne bomo zaračunali. Vaša brezplačna preizkusna doba se nadaljuje do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat potrebuje vaš mikrofon za klice. Tapnite za dovoljenje.",
     "modeTipVoiceMessage": "Poskusite poslati glasovno sporočilo: izgovorjene besede prinesejo dodatne XP.",
@@ -10994,5 +10992,7 @@
     "deviceStorageFailedBody": "Nekaj v tej napravi je Pangea Chatu preprečilo odpiranje shranjenih podatkov. Tapnite {button}. Če to ne deluje, znova zaženite napravo in znova odprite Pangea Chat.",
     "owner": "Lastnik",
     "makeOwnerDescription": "Ko tega uporabnika določite za lastnika, lahko odstrani skrbnike in določi druge lastnike, vi pa tega morda ne boste mogli razveljaviti.",
-    "removeOwnerDescription": "Znižanje ravni dovoljenj tega uporabnika bo odstranilo lastniške privilegije, tako da ne bo mogel več odstranjevati skrbnikov ali ustvarjati drugih lastnikov."
+    "removeOwnerDescription": "Znižanje ravni dovoljenj tega uporabnika bo odstranilo lastniške privilegije, tako da ne bo mogel več odstranjevati skrbnikov ali ustvarjati drugih lastnikov.",
+    "courseCanDoListUnavailable": "Seznam {canDo} za ta tečaj trenutno ni na voljo. Poskusite znova čez trenutek.",
+    "courseCanDoListUnreadable": "Seznama {canDo} za ta tečaj ni mogoče prebrati."
 }

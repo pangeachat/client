@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "E hoʻouna i ke noi kamaʻilio",
     "activityCallChatRequestSent": "Ua hoʻouna ʻia ke noi kamaʻilio",
     "activityCallAcceptChatRequest": "ʻAe i ke noi kamaʻilio",
-    "courseCanDoListUnavailable": "ʻAʻole loaʻa ka papa inoa {canDo} o kēia papa i kēia manawa. E hoʻāʻo hou ma hope koke iho.",
-    "courseCanDoListUnreadable": "ʻAʻole hiki ke heluhelu ʻia ka papa inoa {canDo} o kēia papa.",
     "cancelDescriptionPlanNotStarted": "ʻAʻole i hoʻomaka kāu hoʻolālā uku, no laila ʻaʻole ʻoe e uku ʻia. Ke hoʻomau nei kāu hoʻāʻo manuahi a hiki i ka lā {date}.",
     "callMicrophoneAskMessage": "Pono ʻo Pangea Chat i kāu microphone no nā kelepona. Kaomi e ʻae.",
     "modeTipVoiceMessage": "E hoʻāʻo e hoʻouna i kahi leka leo: ʻo nā ʻōlelo i haʻi ʻia e loaʻa ai ka XP hou.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Ua hoʻōki kekahi mea ma kēia hāmeʻa iā Pangea Chat mai ka wehe ʻana i ka ʻikepili i mālama ʻia. E kaomi iā {button}. Inā ʻaʻole holo, e hoʻomaka hou i kāu hāmeʻa a wehe hou iā Pangea Chat.",
     "owner": "Mea nona",
     "makeOwnerDescription": "Ke hoʻolilo ʻoe i kēia mea hoʻohana i mea nona, hiki iā ia ke wehe i nā luna hoʻomalu a hoʻolilo i nā mea ʻē aʻe i mau nona, a ʻaʻole paha hiki iā ʻoe ke hoʻihoʻi i kēia.",
-    "removeOwnerDescription": "ʻO ka hoʻohaʻahaʻa ʻana i ka pae ʻae o kēia mea hoʻohana e wehe i nā pono kuleana, no laila ʻaʻole hiki iā lākou ke wehe i nā luna hoʻomalu a i ʻole e hana i nā mea nona ʻē aʻe."
+    "removeOwnerDescription": "ʻO ka hoʻohaʻahaʻa ʻana i ka pae ʻae o kēia mea hoʻohana e wehe i nā pono kuleana, no laila ʻaʻole hiki iā lākou ke wehe i nā luna hoʻomalu a i ʻole e hana i nā mea nona ʻē aʻe.",
+    "courseCanDoListUnavailable": "ʻAʻole loaʻa ka papa inoa {canDo} o kēia papa i kēia manawa. E hoʻāʻo hou ma hope koke iho.",
+    "courseCanDoListUnreadable": "ʻAʻole hiki ke heluhelu ʻia ka papa inoa {canDo} o kēia papa."
 }

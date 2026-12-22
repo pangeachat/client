@@ -10030,8 +10030,6 @@
     "activityCallSendChatRequest": "Sūtīt tērzēšanas pieprasījumu",
     "activityCallChatRequestSent": "Tērzēšanas pieprasījums nosūtīts",
     "activityCallAcceptChatRequest": "Pieņemt tērzēšanas pieprasījumu",
-    "courseCanDoListUnavailable": "Šī kursa {canDo} saraksts pašlaik nav pieejams. Mēģiniet vēlreiz pēc brīža.",
-    "courseCanDoListUnreadable": "Šī kursa {canDo} sarakstu nevar nolasīt.",
     "cancelDescriptionPlanNotStarted": "Jūsu apmaksātais plāns vēl nav sācies, tāpēc maksa netiks iekasēta. Jūsu bezmaksas izmēģinājuma periods turpināsies līdz {date}.",
     "callMicrophoneAskMessage": "Lai veiktu zvanus, Pangea Chat ir nepieciešams jūsu mikrofons. Pieskarieties, lai atļautu.",
     "modeTipVoiceMessage": "Mēģiniet nosūtīt balss ziņu: runātie vārdi nopelna papildu XP.",
@@ -10055,5 +10053,7 @@
     "deviceStorageFailedBody": "Kaut kas šajā ierīcē neļāva Pangea Chat atvērt saglabātos datus. Pieskarieties {button}. Ja tas nedarbojas, restartējiet ierīci un vēlreiz atveriet Pangea Chat.",
     "owner": "Īpašnieks",
     "makeOwnerDescription": "Kad esat iecēlis šo lietotāju par īpašnieku, viņš varēs noņemt administratorus un iecelt citus īpašniekus, un jūs, iespējams, nevarēsiet to atsaukt.",
-    "removeOwnerDescription": "Samazinot šī lietotāja atļauju līmeni, tiks atņemtas īpašnieka privilēģijas, tāpēc viņš vairs nevarēs noņemt administratorus vai iecelt citus īpašniekus."
+    "removeOwnerDescription": "Samazinot šī lietotāja atļauju līmeni, tiks atņemtas īpašnieka privilēģijas, tāpēc viņš vairs nevarēs noņemt administratorus vai iecelt citus īpašniekus.",
+    "courseCanDoListUnavailable": "Šī kursa {canDo} saraksts pašlaik nav pieejams. Mēģiniet vēlreiz pēc brīža.",
+    "courseCanDoListUnreadable": "Šī kursa {canDo} sarakstu nevar nolasīt."
 }

@@ -10382,8 +10382,6 @@
     "activityCallSendChatRequest": "Envoyer une demande de chat",
     "activityCallChatRequestSent": "Demande de chat envoyée",
     "activityCallAcceptChatRequest": "Accepter la demande de chat",
-    "courseCanDoListUnavailable": "La liste {canDo} de ce cours n'est pas disponible pour le moment. Veuillez réessayer dans un instant.",
-    "courseCanDoListUnreadable": "La liste {canDo} de ce cours ne peut pas être lue.",
     "cancelDescriptionPlanNotStarted": "Votre forfait payant n'a pas encore commencé, vous ne serez donc pas facturé. Votre essai gratuit se poursuit jusqu'au {date}.",
     "callMicrophoneAskMessage": "Pangea Chat a besoin de votre microphone pour les appels. Appuyez pour l'autoriser.",
     "modeTipVoiceMessage": "Essayez d'envoyer un message vocal : les mots prononcés rapportent des XP supplémentaires.",
@@ -10407,5 +10405,7 @@
     "deviceStorageFailedBody": "Un problème sur cet appareil a empêché Pangea Chat d'ouvrir les données enregistrées. Appuyez sur {button}. Si cela ne fonctionne pas, redémarrez votre appareil et ouvrez Pangea Chat à nouveau.",
     "owner": "Propriétaire",
     "makeOwnerDescription": "Une fois que vous avez fait de cet utilisateur un propriétaire, il peut supprimer des administrateurs et nommer d'autres propriétaires, et vous pourriez ne pas être en mesure d'annuler cette action.",
-    "removeOwnerDescription": "La réduction du niveau d'autorisation de cet utilisateur supprimera les privilèges de propriétaire, de sorte qu'il ne pourra plus supprimer les administrateurs ni nommer d'autres propriétaires."
+    "removeOwnerDescription": "La réduction du niveau d'autorisation de cet utilisateur supprimera les privilèges de propriétaire, de sorte qu'il ne pourra plus supprimer les administrateurs ni nommer d'autres propriétaires.",
+    "courseCanDoListUnavailable": "La liste {canDo} de ce cours n'est pas disponible pour le moment. Veuillez réessayer dans un instant.",
+    "courseCanDoListUnreadable": "La liste {canDo} de ce cours ne peut pas être lue."
 }

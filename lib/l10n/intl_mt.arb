@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Ibgħat talba għal chat",
     "activityCallChatRequestSent": "Talba għal chat mibgħuta",
     "activityCallAcceptChatRequest": "Aċċetta t-talba taċ-chat",
-    "courseCanDoListUnavailable": "Il-lista ta' {canDo} ta' dan il-kors mhix disponibbli bħalissa. Erġa' pprova ftit ieħor.",
-    "courseCanDoListUnreadable": "Il-lista ta' {canDo} ta' dan il-kors ma tistax tinqara.",
     "cancelDescriptionPlanNotStarted": "Il-pjan imħallas tiegħek għadu ma bediex, allura ma tiġix iċċarġjat. Il-prova b'xejn tiegħek tkompli sa {date}.",
     "callMicrophoneAskMessage": "Pangea Chat jeħtieġ il-mikrofonu tiegħek għas-sejħiet. Tektek biex tippermettih.",
     "modeTipVoiceMessage": "Ipprova ibgħat messaġġ bil-vuċi: il-kliem mitkellem jaqla' XP żejjed.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Xi ħaġa fuq dan l-apparat waqqfet lil Pangea Chat milli tiftaħ id-dejta li ssejvjat. Taptap {button}. Jekk dan ma jaħdimx, erġa' ibda l-apparat tiegħek u erġa' iftaħ Pangea Chat.",
     "owner": "Sid",
     "makeOwnerDescription": "Ladarba tagħmel lil dan l-utent sid, jista' jneħħi amministraturi u jagħmel sidien oħra, u jista' jkun li ma tkunx tista' tneħħi dan.",
-    "removeOwnerDescription": "It-tnaqqis tal-livell ta' permess ta' dan l-utent se jneħħi l-privileġġi tas-sid, u għalhekk ma jkunux jistgħu jneħħu amministraturi jew jagħmlu sidien oħra."
+    "removeOwnerDescription": "It-tnaqqis tal-livell ta' permess ta' dan l-utent se jneħħi l-privileġġi tas-sid, u għalhekk ma jkunux jistgħu jneħħu amministraturi jew jagħmlu sidien oħra.",
+    "courseCanDoListUnavailable": "Il-lista ta' {canDo} ta' dan il-kors mhix disponibbli bħalissa. Erġa' pprova ftit ieħor.",
+    "courseCanDoListUnreadable": "Il-lista ta' {canDo} ta' dan il-kors ma tistax tinqara."
 }

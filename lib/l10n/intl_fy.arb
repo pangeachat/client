@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Stjoer petearfersyk",
     "activityCallChatRequestSent": "Petearfersyk ferstjoerd",
     "activityCallAcceptChatRequest": "Akseptearje petearfersyk",
-    "courseCanDoListUnavailable": "De {canDo}-list fan dizze kursus is op it stuit net beskikber. Besykje it oer in momint nochris.",
-    "courseCanDoListUnreadable": "De {canDo}-list fan dizze kursus kin net lêzen wurde.",
     "cancelDescriptionPlanNotStarted": "Jo betelle abonnemint is noch net begûn, dus jo wurde net yn rekken brocht. Jo fergese proefperioade rint troch oant {date}.",
     "callMicrophoneAskMessage": "Pangea Chat hat dyn mikrofoan nedich foar petearen. Tik om it ta te stean.",
     "modeTipVoiceMessage": "Besykje in stimberjocht te stjoeren: sprutsen wurden fertsjinje ekstra XP.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Iets op dit apparaat hat Pangea Chat tsjinholden om de bewarre gegevens te iepenjen. Tik op {button}. As dat net wurket, start dyn apparaat dan opnij en iepenje Pangea Chat op 'e nij.",
     "owner": "Eigner",
     "makeOwnerDescription": "Sadree't jo dizze brûker in eigner meitsje, kinne se behearders fuortsmite en oare eigners meitsje, en jo kinne dit miskien net weromdraaie.",
-    "removeOwnerDescription": "It ferleegjen fan it tastimmingsnivo fan dizze brûker sil de eignerprivileges fuorthelje, sadat se gjin behearders mear fuorthelje kinne of oare eigners meitsje kinne."
+    "removeOwnerDescription": "It ferleegjen fan it tastimmingsnivo fan dizze brûker sil de eignerprivileges fuorthelje, sadat se gjin behearders mear fuorthelje kinne of oare eigners meitsje kinne.",
+    "courseCanDoListUnavailable": "De {canDo}-list fan dizze kursus is op it stuit net beskikber. Besykje it oer in momint nochris.",
+    "courseCanDoListUnreadable": "De {canDo}-list fan dizze kursus kin net lêzen wurde."
 }

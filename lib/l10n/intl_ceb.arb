@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Ipadala ang hangyo sa chat",
     "activityCallChatRequestSent": "Napadala na ang hangyo sa chat",
     "activityCallAcceptChatRequest": "Dawata ang hangyo sa chat",
-    "courseCanDoListUnavailable": "Dili magamit ang listahan sa {canDo} aning kurso karon. Sulayi pag-usab sa makadiyot.",
-    "courseCanDoListUnreadable": "Dili mabasa ang listahan sa {canDo} aning kurso.",
     "cancelDescriptionPlanNotStarted": "Wala pa nagsugod ang imong bayad nga plano, busa dili ka singlon. Ang imong libre nga pagsulay magpadayon hangtod sa {date}.",
     "callMicrophoneAskMessage": "Kinahanglan sa Pangea Chat ang imong mikropono para sa mga tawag. I-tap aron tugutan kini.",
     "modeTipVoiceMessage": "Sulayi pagpadala og voice message: ang gisulti nga mga pulong makakuha og dugang XP.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Adunay nahitabo sa kini nga device nga nakapugong sa Pangea Chat sa pag-abli sa datos nga gitipigan niini. I-tap ang {button}. Kung dili kana molihok, i-restart ang imong device ug ablihi pag-usab ang Pangea Chat.",
     "owner": "Tag-iya",
     "makeOwnerDescription": "Kung himuon nimo kining user nga tag-iya, mahimo nilang tangtangon ang mga admin ug maghimo og ubang tag-iya, ug basin dili na nimo kini mabakwi.",
-    "removeOwnerDescription": "Ang pagpaubos sa lebel sa pagtugot niini nga user magtangtang sa mga pribilehiyo sa tag-iya, aron dili na sila makatangtang sa mga admin o makahimo og ubang mga tag-iya."
+    "removeOwnerDescription": "Ang pagpaubos sa lebel sa pagtugot niini nga user magtangtang sa mga pribilehiyo sa tag-iya, aron dili na sila makatangtang sa mga admin o makahimo og ubang mga tag-iya.",
+    "courseCanDoListUnavailable": "Dili magamit ang listahan sa {canDo} aning kurso karon. Sulayi pag-usab sa makadiyot.",
+    "courseCanDoListUnreadable": "Dili mabasa ang listahan sa {canDo} aning kurso."
 }

@@ -10941,8 +10941,6 @@
     "activityCallSendChatRequest": "Enviar pedido de chat",
     "activityCallChatRequestSent": "Pedido de chat enviado",
     "activityCallAcceptChatRequest": "Aceitar pedido de chat",
-    "courseCanDoListUnavailable": "A lista de {canDo} deste curso não está disponível de momento. Tente novamente mais tarde.",
-    "courseCanDoListUnreadable": "A lista de {canDo} deste curso não pode ser lida.",
     "cancelDescriptionPlanNotStarted": "O seu plano pago ainda não começou, por isso não será cobrado. A sua avaliação gratuita continua até {date}.",
     "callMicrophoneAskMessage": "O Pangea Chat precisa do seu microfone para chamadas. Toque para permitir.",
     "modeTipVoiceMessage": "Experimenta enviar uma mensagem de voz: as palavras faladas dão XP extra.",
@@ -10966,5 +10964,7 @@
     "deviceStorageFailedBody": "Algo neste dispositivo impediu o Pangea Chat de abrir os dados guardados. Toque em {button}. Se isso não funcionar, reinicie o seu dispositivo e abra o Pangea Chat novamente.",
     "owner": "Proprietário",
     "makeOwnerDescription": "Depois de tornar este utilizador proprietário, ele pode remover administradores e nomear outros proprietários, e poderá não conseguir anular esta ação.",
-    "removeOwnerDescription": "Diminuir o nível de permissão deste utilizador irá remover os privilégios de proprietário, para que não possa remover administradores ou tornar outros utilizadores proprietários."
+    "removeOwnerDescription": "Diminuir o nível de permissão deste utilizador irá remover os privilégios de proprietário, para que não possa remover administradores ou tornar outros utilizadores proprietários.",
+    "courseCanDoListUnavailable": "A lista de {canDo} deste curso não está disponível de momento. Tente novamente mais tarde.",
+    "courseCanDoListUnreadable": "A lista de {canDo} deste curso não pode ser lida."
 }

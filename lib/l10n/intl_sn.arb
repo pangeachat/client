@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Tumira chikumbiro chekutaura",
     "activityCallChatRequestSent": "Chikumbiro chekutaura chatumirwa",
     "activityCallAcceptChatRequest": "Gamuchira chikumbiro chekutaura",
-    "courseCanDoListUnavailable": "Rondedzero ye {canDo} yekosi iyi haisi kuwanikwa parizvino. Edza zvakare mushure mechinguva.",
-    "courseCanDoListUnreadable": "Rondedzero ye {canDo} yekosi iyi haigone kuverengwa.",
     "cancelDescriptionPlanNotStarted": "Chirongwa chako chabhadharwa hachisati chatanga, saka hauzobhadhariswa. Yako yemahara yekuyedza inoenderera kusvika {date}.",
     "callMicrophoneAskMessage": "Pangea Chat inoda maikorofoni yako yekufona. Dhonza kuti ubvumire.",
     "modeTipVoiceMessage": "Edza kutumira meseji yezwi: mazwi akataurwa anowana mamwe maXP.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Chimwe chinhu chiri pachigadzirwa ichi chakadzivisa Pangea Chat kuvhura data rayakachengeta. Dzvanya {button}. Kana izvozvo zvikasashanda, tangazve chigadzirwa chako wobva wavhura Pangea Chat zvakare.",
     "owner": "Muridzi",
     "makeOwnerDescription": "Kana wangogadzira mushandisi uyu muridzi, anogona kubvisa vatariri uye kugadzira vamwe varidzi, uye unogona kusakwanisa kudzima izvi.",
-    "removeOwnerDescription": "Kudzikisa chinzvimbo chemvumo chemushandisi uyu kuchabvisa ropafadzo dzemuridzi, saka havachakwanisi kubvisa vatariri kana kuita vamwe varidzi."
+    "removeOwnerDescription": "Kudzikisa chinzvimbo chemvumo chemushandisi uyu kuchabvisa ropafadzo dzemuridzi, saka havachakwanisi kubvisa vatariri kana kuita vamwe varidzi.",
+    "courseCanDoListUnavailable": "Rondedzero ye {canDo} yekosi iyi haisi kuwanikwa parizvino. Edza zvakare mushure mechinguva.",
+    "courseCanDoListUnreadable": "Rondedzero ye {canDo} yekosi iyi haigone kuverengwa."
 }

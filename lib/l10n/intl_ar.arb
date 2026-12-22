@@ -10333,8 +10333,6 @@
     "activityCallSendChatRequest": "إرسال طلب محادثة",
     "activityCallChatRequestSent": "تم إرسال طلب المحادثة",
     "activityCallAcceptChatRequest": "قبول طلب الدردشة",
-    "courseCanDoListUnavailable": "قائمة {canDo} لهذه الدورة غير متاحة حاليًا. حاول مرة أخرى بعد قليل.",
-    "courseCanDoListUnreadable": "لا يمكن قراءة قائمة {canDo} لهذه الدورة.",
     "cancelDescriptionPlanNotStarted": "خطتك المدفوعة لم تبدأ بعد، لذلك لن يتم تحصيل أي رسوم منك. ستستمر تجربتك المجانية حتى {date}.",
     "callMicrophoneAskMessage": "يحتاج Pangea Chat إلى الميكروفون الخاص بك للمكالمات. انقر للسماح بذلك.",
     "modeTipVoiceMessage": "جرّب إرسال رسالة صوتية: الكلمات المنطوقة تكسبك نقاط خبرة إضافية.",
@@ -10358,5 +10356,7 @@
     "deviceStorageFailedBody": "منع شيء ما على هذا الجهاز Pangea Chat من فتح البيانات التي حفظها. انقر على {button}. إذا لم ينجح ذلك، أعد تشغيل جهازك وافتح Pangea Chat مرة أخرى.",
     "owner": "المالك",
     "makeOwnerDescription": "بمجرد تعيين هذا المستخدم كمالك، يمكنه إزالة المسؤولين وتعيين مالكين آخرين، وقد لا تتمكن من التراجع عن هذا الإجراء.",
-    "removeOwnerDescription": "سيؤدي تخفيض مستوى صلاحيات هذا المستخدم إلى إزالة امتيازات المالك، وبالتالي لن يتمكن بعد الآن من إزالة المسؤولين أو تعيين مالكين آخرين."
+    "removeOwnerDescription": "سيؤدي تخفيض مستوى صلاحيات هذا المستخدم إلى إزالة امتيازات المالك، وبالتالي لن يتمكن بعد الآن من إزالة المسؤولين أو تعيين مالكين آخرين.",
+    "courseCanDoListUnavailable": "قائمة {canDo} لهذه الدورة غير متاحة حاليًا. حاول مرة أخرى بعد قليل.",
+    "courseCanDoListUnreadable": "لا يمكن قراءة قائمة {canDo} لهذه الدورة."
 }

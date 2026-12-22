@@ -10041,8 +10041,6 @@
     "activityCallSendChatRequest": "Seol iarratas comhrá",
     "activityCallChatRequestSent": "Iarratas comhrá seolta",
     "activityCallAcceptChatRequest": "Glac le hiarraidh comhrá",
-    "courseCanDoListUnavailable": "Níl liosta {canDo} an chúrsa seo ar fáil faoi láthair. Bain triail as arís i gceann tamaill.",
-    "courseCanDoListUnreadable": "Ní féidir liosta {canDo} an chúrsa seo a léamh.",
     "cancelDescriptionPlanNotStarted": "Níl do phlean íoctha tosaithe fós, mar sin ní ghearrfar táille ort. Leanfaidh do thriail saor in aisce go dtí an {date}.",
     "callMicrophoneAskMessage": "Teastaíonn do mhicreafón ó Pangea Chat le haghaidh glaonna. Tapáil chun é a cheadú.",
     "modeTipVoiceMessage": "Bain triail as teachtaireacht ghutha a sheoladh: tuilleann focail labhartha XP breise.",
@@ -10066,5 +10064,7 @@
     "deviceStorageFailedBody": "Chuir rud éigin ar an ngléas seo cosc ar Pangea Chat na sonraí a shábháil sé a oscailt. Tapáil {button}. Mura n-oibríonn sé sin, atosaigh do ghléas agus oscail Pangea Chat arís.",
     "owner": "Úinéir",
     "makeOwnerDescription": "Nuair a dhéanann tú úinéir den úsáideoir seo, is féidir leo riarthóirí a bhaint agus úinéirí eile a dhéanamh, agus b'fhéidir nach mbeidh tú in ann é seo a chealú.",
-    "removeOwnerDescription": "Má íslítear leibhéal ceada an úsáideora seo, bainfear pribhléidí an úinéara de, ionas nach mbeidh siad in ann riarthóirí a bhaint ná úinéirí eile a dhéanamh a thuilleadh."
+    "removeOwnerDescription": "Má íslítear leibhéal ceada an úsáideora seo, bainfear pribhléidí an úinéara de, ionas nach mbeidh siad in ann riarthóirí a bhaint ná úinéirí eile a dhéanamh a thuilleadh.",
+    "courseCanDoListUnavailable": "Níl liosta {canDo} an chúrsa seo ar fáil faoi láthair. Bain triail as arís i gceann tamaill.",
+    "courseCanDoListUnreadable": "Ní féidir liosta {canDo} an chúrsa seo a léamh."
 }

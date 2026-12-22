@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Xa lus thov sib tham",
     "activityCallChatRequestSent": "Xa lus thov sib tham lawm",
     "activityCallAcceptChatRequest": "Txais kev thov sib tham",
-    "courseCanDoListUnavailable": "Daim ntawv teev {canDo} rau zaj kawm no tsis muaj tam sim no. Sim dua tom qab.",
-    "courseCanDoListUnreadable": "Daim ntawv teev {canDo} rau zaj kawm no nyeem tsis tau.",
     "cancelDescriptionPlanNotStarted": "Koj qhov phiaj xwm them nyiaj tseem tsis tau pib, yog li koj yuav tsis raug nqi. Koj qhov kev sim dawb tseem txuas ntxiv mus txog rau {date}.",
     "callMicrophoneAskMessage": "Pangea Chat xav tau koj lub microphone rau kev hu. Coj mus rhiab kom tso cai.",
     "modeTipVoiceMessage": "Sim mus xa ib tsab lus hais: cov lus hais tau XP ntxiv.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Ib yam dab tsi hauv lub cuab yeej no tau ua rau Pangea Chat tsis qhib tau cov ntaub ntawv uas nws tau khaws tseg. Coj {button}. Yog tias qhov ntawd tsis ua haujlwm, rov pib koj lub cuab yeej thiab qhib Pangea Chat dua.",
     "owner": "Tus Tswv",
     "makeOwnerDescription": "Thaum koj ua tus neeg siv no ua tus tswv, lawv tuaj yeem tshem tawm cov thawj coj thiab ua lwm tus tswv, thiab koj yuav tsis tuaj yeem thim qhov no.",
-    "removeOwnerDescription": "Txo tus neeg siv no txoj cai yuav tshem tawm tus tswv txoj cai, yog li lawv yuav tsis tuaj yeem tshem tawm cov thawj coj lossis ua lwm tus tswv."
+    "removeOwnerDescription": "Txo tus neeg siv no txoj cai yuav tshem tawm tus tswv txoj cai, yog li lawv yuav tsis tuaj yeem tshem tawm cov thawj coj lossis ua lwm tus tswv.",
+    "courseCanDoListUnavailable": "Daim ntawv teev {canDo} rau zaj kawm no tsis muaj tam sim no. Sim dua tom qab.",
+    "courseCanDoListUnreadable": "Daim ntawv teev {canDo} rau zaj kawm no nyeem tsis tau."
 }

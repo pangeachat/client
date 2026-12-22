@@ -10030,8 +10030,6 @@
     "activityCallSendChatRequest": "Stuur chatverzoek",
     "activityCallChatRequestSent": "Chatverzoek verzonden",
     "activityCallAcceptChatRequest": "Chatverzoek accepteren",
-    "courseCanDoListUnavailable": "De {canDo}-lijst van deze cursus is momenteel niet beschikbaar. Probeer het over een moment opnieuw.",
-    "courseCanDoListUnreadable": "De {canDo}-lijst van deze cursus kan niet worden gelezen.",
     "cancelDescriptionPlanNotStarted": "Je betaalde abonnement is nog niet gestart, dus er worden geen kosten in rekening gebracht. Je gratis proefperiode loopt door tot {date}.",
     "callMicrophoneAskMessage": "Pangea Chat heeft je microfoon nodig voor gesprekken. Tik om dit toe te staan.",
     "modeTipVoiceMessage": "Probeer een spraakbericht te sturen: gesproken woorden leveren extra XP op.",
@@ -10055,5 +10053,7 @@
     "deviceStorageFailedBody": "Iets op dit apparaat heeft Pangea Chat ervan weerhouden de opgeslagen gegevens te openen. Tik op {button}. Als dat niet werkt, start je apparaat dan opnieuw op en open Pangea Chat opnieuw.",
     "owner": "Eigenaar",
     "makeOwnerDescription": "Zodra je deze gebruiker eigenaar maakt, kunnen ze beheerders verwijderen en andere eigenaren aanstellen, en kun je dit mogelijk niet ongedaan maken.",
-    "removeOwnerDescription": "Het verlagen van het permissieniveau van deze gebruiker verwijdert eigenaarsrechten, zodat ze geen beheerders meer kunnen verwijderen of andere eigenaars kunnen aanstellen."
+    "removeOwnerDescription": "Het verlagen van het permissieniveau van deze gebruiker verwijdert eigenaarsrechten, zodat ze geen beheerders meer kunnen verwijderen of andere eigenaars kunnen aanstellen.",
+    "courseCanDoListUnavailable": "De {canDo}-lijst van deze cursus is momenteel niet beschikbaar. Probeer het over een moment opnieuw.",
+    "courseCanDoListUnreadable": "De {canDo}-lijst van deze cursus kan niet worden gelezen."
 }

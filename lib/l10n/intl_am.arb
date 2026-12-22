@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "የውይይት ጥያቄ ላክ",
     "activityCallChatRequestSent": "የውይይት ጥያቄ ተልኳል",
     "activityCallAcceptChatRequest": "የውይይት ጥያቄ ተቀበል",
-    "courseCanDoListUnavailable": "የዚህ ኮርስ {canDo} ዝርዝር በአሁኑ ጊዜ አይገኝም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
-    "courseCanDoListUnreadable": "የዚህ ኮርስ {canDo} ዝርዝር ሊነበብ አይችልም።",
     "cancelDescriptionPlanNotStarted": "የእርስዎ የሚከፈልበት ዕቅድ ገና አልተጀመረም፣ ስለዚህ ክፍያ አይጠየቁም። የእርስዎ ነጻ የሙከራ ጊዜ እስከ {date} ይቀጥላል።",
     "callMicrophoneAskMessage": "ፓንጋያ ቻት ለጥሪዎች ማይክሮፎንዎን ይፈልጋል። ለመፍቀድ ይንኩ።",
     "modeTipVoiceMessage": "የድምጽ መልዕክት ለመላክ ይሞክሩ፡ የተነገሩ ቃላት ተጨማሪ XP ያስገኛሉ።",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "በዚህ መሳሪያ ላይ የሆነ ነገር Pangea Chat ያስቀመጠውን ዳታ እንዳይከፍት አግዶታል። {button}ን ይንኩ። ያ ካልሰራ፣ መሳሪያዎን እንደገና ያስጀምሩ እና Pangea Chatን እንደገና ይክፈቱ።",
     "owner": "ባለቤት",
     "makeOwnerDescription": "ይህን ተጠቃሚ ባለቤት ካደረጉት በኋላ አስተዳዳሪዎችን ማስወገድ እና ሌሎች ባለቤቶችን መፍጠር ይችላሉ፣ እና ይህን ለመቀልበስ ላይችሉ ይችላሉ።",
-    "removeOwnerDescription": "የዚህን ተጠቃሚ የፍቃድ ደረጃ ዝቅ ማድረግ የባለቤትነት መብቶችን ያስወግዳል፣ ስለዚህ ከእንግዲህ አስተዳዳሪዎችን ማስወገድ ወይም ሌሎች ባለቤቶችን ማድረግ አይችሉም።"
+    "removeOwnerDescription": "የዚህን ተጠቃሚ የፍቃድ ደረጃ ዝቅ ማድረግ የባለቤትነት መብቶችን ያስወግዳል፣ ስለዚህ ከእንግዲህ አስተዳዳሪዎችን ማስወገድ ወይም ሌሎች ባለቤቶችን ማድረግ አይችሉም።",
+    "courseCanDoListUnavailable": "የዚህ ኮርስ {canDo} ዝርዝር በአሁኑ ጊዜ አይገኝም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
+    "courseCanDoListUnreadable": "የዚህ ኮርስ {canDo} ዝርዝር ሊነበብ አይችልም።"
 }

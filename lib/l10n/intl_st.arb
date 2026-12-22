@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Romela kopo ya moqoqo",
     "activityCallChatRequestSent": "Kopo ya moqoqo e rometswe",
     "activityCallAcceptChatRequest": "Amohela kopo ea moqoqo",
-    "courseCanDoListUnavailable": "Lenane la {canDo} la thupelo ena ha le fumanehe hajoale. Leka hape ka mor'a nakoana.",
-    "courseCanDoListUnreadable": "Lenane la {canDo} la thupelo ena le ke ke la baloa.",
     "cancelDescriptionPlanNotStarted": "Moralo oa hau o lefuoang ha o so qale, kahoo o ke ke oa lefisoa. Teko ea hau ea mahala e tsoela pele ho fihlela ka la {date}.",
     "callMicrophoneAskMessage": "Pangea Chat e hloka maekrofounu a hao bakeng sa mehala. Tlanya ho e lumella.",
     "modeTipVoiceMessage": "Leka ho romela molaetsa wa lentswe: mantswe a buuwang a fumana XP e eketsehileng.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Ho hong ho sesebelisoa sena ho thibetse Pangea Chat ho bula data eo e e bolokileng. Tlanya ho {button}. Haeba seo se sa sebetse, qala sesebelisoa sa hau bocha ebe u bula Pangea Chat hape.",
     "owner": "Mong'a",
     "makeOwnerDescription": "Hang ha o se o entse mosebedisi enwa mong'a, o ka tlosa batsamaisi mme wa etsa beng ba bang, mme o kanna wa se kgone ho hlakola sena.",
-    "removeOwnerDescription": "Ho theola boemo ba tumello ea mosebelisi enoa ho tla tlosa litokelo tsa mong'a, kahoo a ke ke a hlola a khona ho tlosa batsamaisi kapa ho etsa beng ba bang."
+    "removeOwnerDescription": "Ho theola boemo ba tumello ea mosebelisi enoa ho tla tlosa litokelo tsa mong'a, kahoo a ke ke a hlola a khona ho tlosa batsamaisi kapa ho etsa beng ba bang.",
+    "courseCanDoListUnavailable": "Lenane la {canDo} la thupelo ena ha le fumanehe hajoale. Leka hape ka mor'a nakoana.",
+    "courseCanDoListUnreadable": "Lenane la {canDo} la thupelo ena le ke ke la baloa."
 }

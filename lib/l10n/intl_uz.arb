@@ -10034,8 +10034,6 @@
     "activityCallSendChatRequest": "Chat soʻrovini yuborish",
     "activityCallChatRequestSent": "Chat soʻrovi yuborildi",
     "activityCallAcceptChatRequest": "Chat soʻrovini qabul qilish",
-    "courseCanDoListUnavailable": "Bu kursning {canDo} roʻyxati hozircha mavjud emas. Bir ozdan keyin qayta urinib koʻring.",
-    "courseCanDoListUnreadable": "Bu kursning {canDo} roʻyxatini oʻqib boʻlmaydi.",
     "cancelDescriptionPlanNotStarted": "Pullik rejangiz hali boshlanmagan, shuning uchun sizdan toʻlov olinmaydi. Bepul sinov muddatingiz {date}gacha davom etadi.",
     "callMicrophoneAskMessage": "Pangea Chat qo'ng'iroqlar uchun mikrofoningizga muhtoj. Ruxsat berish uchun bosing.",
     "modeTipVoiceMessage": "Ovozli xabar yuborib ko‘ring: aytilgan so‘zlar qo‘shimcha XP beradi.",
@@ -10059,5 +10057,7 @@
     "deviceStorageFailedBody": "Bu qurilmadagi nimadir Pangea Chat'ning saqlangan ma'lumotlarni ochishiga to'sqinlik qildi. {button} tugmasini bosing. Agar bu ish bermasa, qurilmangizni qayta ishga tushiring va Pangea Chat'ni qayta oching.",
     "owner": "Egasi",
     "makeOwnerDescription": "Ushbu foydalanuvchini egasiga aylantirganingizdan so‘ng, u administratorlarni olib tashlashi va boshqa egalarni tayinlashi mumkin, va siz buni bekor qila olmasligingiz mumkin.",
-    "removeOwnerDescription": "Ushbu foydalanuvchining ruxsat darajasini pasaytirish egalik huquqini olib tashlaydi, shuning uchun ular endi administratorlarni olib tashlay olmaydi yoki boshqa egalarni yaratolmaydi."
+    "removeOwnerDescription": "Ushbu foydalanuvchining ruxsat darajasini pasaytirish egalik huquqini olib tashlaydi, shuning uchun ular endi administratorlarni olib tashlay olmaydi yoki boshqa egalarni yaratolmaydi.",
+    "courseCanDoListUnavailable": "Bu kursning {canDo} roʻyxati hozircha mavjud emas. Bir ozdan keyin qayta urinib koʻring.",
+    "courseCanDoListUnreadable": "Bu kursning {canDo} roʻyxatini oʻqib boʻlmaydi."
 }

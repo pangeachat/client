@@ -10944,8 +10944,6 @@
     "activityCallSendChatRequest": "Send chatanmodning",
     "activityCallChatRequestSent": "Chatanmodning sendt",
     "activityCallAcceptChatRequest": "Accepter chatanmodning",
-    "courseCanDoListUnavailable": "Denne {canDo}-liste for kurset er ikke tilgængelig lige nu. Prøv igen om et øjeblik.",
-    "courseCanDoListUnreadable": "Denne {canDo}-liste for kurset kan ikke læses.",
     "cancelDescriptionPlanNotStarted": "Dit betalte abonnement er ikke startet endnu, så du bliver ikke opkrævet. Din gratis prøveperiode fortsætter indtil {date}.",
     "callMicrophoneAskMessage": "Pangea Chat skal bruge din mikrofon til opkald. Tryk for at give tilladelse.",
     "modeTipVoiceMessage": "Prøv at sende en talebesked: Talte ord giver ekstra XP.",
@@ -10969,5 +10967,7 @@
     "deviceStorageFailedBody": "Noget på denne enhed forhindrede Pangea Chat i at åbne de data, den havde gemt. Tryk på {button}. Hvis det ikke virker, genstart din enhed og åbn Pangea Chat igen.",
     "owner": "Ejer",
     "makeOwnerDescription": "Når du gør denne bruger til ejer, kan de fjerne administratorer og gøre andre til ejere, og du kan muligvis ikke fortryde dette.",
-    "removeOwnerDescription": "Hvis du sænker denne brugers tilladelsesniveau, fjernes ejertilladelserne, så de ikke længere kan fjerne administratorer eller gøre andre til ejere."
+    "removeOwnerDescription": "Hvis du sænker denne brugers tilladelsesniveau, fjernes ejertilladelserne, så de ikke længere kan fjerne administratorer eller gøre andre til ejere.",
+    "courseCanDoListUnavailable": "Denne {canDo}-liste for kurset er ikke tilgængelig lige nu. Prøv igen om et øjeblik.",
+    "courseCanDoListUnreadable": "Denne {canDo}-liste for kurset kan ikke læses."
 }

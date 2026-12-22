@@ -10969,8 +10969,6 @@
     "activityCallSendChatRequest": "Odoslať žiadosť o chat",
     "activityCallChatRequestSent": "Žiadosť o chat odoslaná",
     "activityCallAcceptChatRequest": "Prijať žiadosť o chat",
-    "courseCanDoListUnavailable": "Zoznam {canDo} tohto kurzu momentálne nie je k dispozícii. Skúste to znova o chvíľu.",
-    "courseCanDoListUnreadable": "Zoznam {canDo} tohto kurzu sa nedá prečítať.",
     "cancelDescriptionPlanNotStarted": "Váš platený plán sa ešte nezačal, takže vám nebudú účtované žiadne poplatky. Vaša bezplatná skúšobná verzia pokračuje do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat potrebuje váš mikrofón pre hovory. Klepnite pre povolenie.",
     "modeTipVoiceMessage": "Skúste poslať hlasovú správu: hovorené slová získavajú extra XP.",
@@ -10994,5 +10992,7 @@
     "deviceStorageFailedBody": "Niečo na tomto zariadení zabránilo Pangea Chatu otvoriť uložené dáta. Klepnite na {button}. Ak to nepomôže, reštartujte zariadenie a znova otvorte Pangea Chat.",
     "owner": "Vlastník",
     "makeOwnerDescription": "Keď urobíte tohto používateľa vlastníkom, môže odstraňovať správcov a vytvárať ďalších vlastníkov, a vy to možno nebudete môcť vrátiť späť.",
-    "removeOwnerDescription": "Znížením úrovne oprávnení tohto používateľa sa odstránia oprávnenia vlastníka, takže už nebude môcť odstraňovať správcov ani vytvárať iných vlastníkov."
+    "removeOwnerDescription": "Znížením úrovne oprávnení tohto používateľa sa odstránia oprávnenia vlastníka, takže už nebude môcť odstraňovať správcov ani vytvárať iných vlastníkov.",
+    "courseCanDoListUnavailable": "Zoznam {canDo} tohto kurzu momentálne nie je k dispozícii. Skúste to znova o chvíľu.",
+    "courseCanDoListUnreadable": "Zoznam {canDo} tohto kurzu sa nedá prečítať."
 }

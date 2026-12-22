@@ -10793,8 +10793,6 @@
     "activityCallSendChatRequest": "チャットリクエストを送信",
     "activityCallChatRequestSent": "チャットリクエストを送信しました",
     "activityCallAcceptChatRequest": "チャットリクエストを承認",
-    "courseCanDoListUnavailable": "このコースの{canDo}リストは現在利用できません。しばらくしてからもう一度お試しください。",
-    "courseCanDoListUnreadable": "このコースの{canDo}リストは読み取れません。",
     "cancelDescriptionPlanNotStarted": "有料プランはまだ開始されていないため、料金は請求されません。無料トライアルは{date}まで継続されます。",
     "callMicrophoneAskMessage": "通話にはマイクが必要です。タップして許可してください。",
     "modeTipVoiceMessage": "音声メッセージを送ってみましょう。話した言葉で追加XPを獲得できます。",
@@ -10818,5 +10816,7 @@
     "deviceStorageFailedBody": "このデバイスで何らかの問題が発生し、Pangea Chatが保存したデータを開けませんでした。{button}をタップしてください。うまくいかない場合は、デバイスを再起動してPangea Chatをもう一度開いてください。",
     "owner": "オーナー",
     "makeOwnerDescription": "このユーザーをオーナーにすると、管理者を削除したり、他のオーナーを任命したりできるようになります。この操作は元に戻せない場合があります。",
-    "removeOwnerDescription": "このユーザーの権限レベルを下げると、所有者権限が削除され、管理者を削除したり、他の所有者を作成したりできなくなります。"
+    "removeOwnerDescription": "このユーザーの権限レベルを下げると、所有者権限が削除され、管理者を削除したり、他の所有者を作成したりできなくなります。",
+    "courseCanDoListUnavailable": "このコースの{canDo}リストは現在利用できません。しばらくしてからもう一度お試しください。",
+    "courseCanDoListUnreadable": "このコースの{canDo}リストは読み取れません。"
 }

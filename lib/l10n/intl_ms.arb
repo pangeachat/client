@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Hantar permintaan sembang",
     "activityCallChatRequestSent": "Permintaan sembang dihantar",
     "activityCallAcceptChatRequest": "Terima permintaan sembang",
-    "courseCanDoListUnavailable": "Senarai {canDo} kursus ini tidak tersedia sekarang. Cuba sebentar lagi.",
-    "courseCanDoListUnreadable": "Senarai {canDo} kursus ini tidak boleh dibaca.",
     "cancelDescriptionPlanNotStarted": "Pelan berbayar anda belum bermula, jadi anda tidak akan dicaj. Percubaan percuma anda diteruskan sehingga {date}.",
     "callMicrophoneAskMessage": "Pangea Chat memerlukan mikrofon anda untuk panggilan. Ketik untuk membenarkannya.",
     "modeTipVoiceMessage": "Cuba hantar mesej suara: perkataan yang dituturkan mendapat XP tambahan.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Sesuatu pada peranti ini menghalang Pangea Chat daripada membuka data yang disimpannya. Ketik {button}. Jika itu tidak berjaya, mulakan semula peranti anda dan buka Pangea Chat sekali lagi.",
     "owner": "Pemilik",
     "makeOwnerDescription": "Setelah anda menjadikan pengguna ini pemilik, mereka boleh mengalih keluar pentadbir dan menjadikan pemilik lain, dan anda mungkin tidak dapat membatalkan tindakan ini.",
-    "removeOwnerDescription": "Menurunkan tahap kebenaran pengguna ini akan mengalih keluar keistimewaan pemilik, jadi mereka tidak lagi boleh mengalih keluar pentadbir atau menjadikan pemilik lain."
+    "removeOwnerDescription": "Menurunkan tahap kebenaran pengguna ini akan mengalih keluar keistimewaan pemilik, jadi mereka tidak lagi boleh mengalih keluar pentadbir atau menjadikan pemilik lain.",
+    "courseCanDoListUnavailable": "Senarai {canDo} kursus ini tidak tersedia sekarang. Cuba sebentar lagi.",
+    "courseCanDoListUnreadable": "Senarai {canDo} kursus ini tidak boleh dibaca."
 }

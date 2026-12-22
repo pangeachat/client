@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Tuma ombi la gumzo",
     "activityCallChatRequestSent": "Ombi la gumzo limetumwa",
     "activityCallAcceptChatRequest": "Kubali ombi la gumzo",
-    "courseCanDoListUnavailable": "Orodha ya {canDo} ya kozi hii haipatikani kwa sasa. Jaribu tena baada ya muda mfupi.",
-    "courseCanDoListUnreadable": "Orodha ya {canDo} ya kozi hii haiwezi kusomwa.",
     "cancelDescriptionPlanNotStarted": "Mpango wako wa kulipia bado haujaanza, kwa hivyo hutatozwa. Jaribio lako la bure litaendelea hadi {date}.",
     "callMicrophoneAskMessage": "Pangea Chat inahitaji maikrofoni yako kwa ajili ya simu. Gusa ili kuruhusu.",
     "modeTipVoiceMessage": "Jaribu kutuma ujumbe wa sauti: maneno yaliyosemwa yanakupatia XP ya ziada.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Kitu kwenye kifaa hiki kimezuia Pangea Chat kufungua data iliyohifadhiwa. Gusa {button}. Ikiwa haifanyi kazi, anzisha upya kifaa chako na ufungue Pangea Chat tena.",
     "owner": "Mmiliki",
     "makeOwnerDescription": "Mara tu unapomfanya mtumiaji huyu kuwa mmiliki, anaweza kuondoa wasimamizi na kuwafanya wengine kuwa wamiliki, na huenda usiweze kutengua hili.",
-    "removeOwnerDescription": "Kupunguza kiwango cha ruhusa cha mtumiaji huyu kutaondoa mapendeleo ya mmiliki, kwa hivyo hawawezi tena kuondoa wasimamizi au kuwafanya wengine kuwa wamiliki."
+    "removeOwnerDescription": "Kupunguza kiwango cha ruhusa cha mtumiaji huyu kutaondoa mapendeleo ya mmiliki, kwa hivyo hawawezi tena kuondoa wasimamizi au kuwafanya wengine kuwa wamiliki.",
+    "courseCanDoListUnavailable": "Orodha ya {canDo} ya kozi hii haipatikani kwa sasa. Jaribu tena baada ya muda mfupi.",
+    "courseCanDoListUnreadable": "Orodha ya {canDo} ya kozi hii haiwezi kusomwa."
 }

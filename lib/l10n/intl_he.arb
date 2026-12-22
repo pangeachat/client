@@ -10938,8 +10938,6 @@
     "activityCallSendChatRequest": "שלח בקשת צ'אט",
     "activityCallChatRequestSent": "בקשת צ'אט נשלחה",
     "activityCallAcceptChatRequest": "אשר בקשת צ'אט",
-    "courseCanDoListUnavailable": "רשימת ה-{canDo} של הקורס הזה אינה זמינה כרגע. נסה שוב בעוד רגע.",
-    "courseCanDoListUnreadable": "לא ניתן לקרוא את רשימת ה-{canDo} של הקורס הזה.",
     "cancelDescriptionPlanNotStarted": "התוכנית בתשלום שלך עדיין לא התחילה, כך שלא תחויב. תקופת הניסיון החינמית שלך נמשכת עד {date}.",
     "callMicrophoneAskMessage": "Pangea Chat זקוק למיקרופון שלך לשיחות. הקש כדי לאפשר זאת.",
     "modeTipVoiceMessage": "נסה לשלוח הודעה קולית: מילים מדוברות מזכות ב-XP נוסף.",
@@ -10963,5 +10961,7 @@
     "deviceStorageFailedBody": "משהו במכשיר הזה מנע מ-Pangea Chat לפתוח את הנתונים ששמר. הקש על {button}. אם זה לא עובד, הפעל מחדש את המכשיר ופתח שוב את Pangea Chat.",
     "owner": "בעלים",
     "makeOwnerDescription": "לאחר שתהפוך משתמש זה לבעלים, הוא יוכל להסיר מנהלי מערכת ולמנות בעלים אחרים, וייתכן שלא תוכל לבטל זאת.",
-    "removeOwnerDescription": "הורדת רמת ההרשאה של משתמש זה תסיר את הרשאות הבעלים, כך שהוא לא יוכל עוד להסיר מנהלי מערכת או להפוך אחרים לבעלים."
+    "removeOwnerDescription": "הורדת רמת ההרשאה של משתמש זה תסיר את הרשאות הבעלים, כך שהוא לא יוכל עוד להסיר מנהלי מערכת או להפוך אחרים לבעלים.",
+    "courseCanDoListUnavailable": "רשימת ה-{canDo} של הקורס הזה אינה זמינה כרגע. נסה שוב בעוד רגע.",
+    "courseCanDoListUnreadable": "לא ניתן לקרוא את רשימת ה-{canDo} של הקורס הזה."
 }

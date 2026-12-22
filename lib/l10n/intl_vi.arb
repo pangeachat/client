@@ -7381,8 +7381,6 @@
     "activityCallSendChatRequest": "Gửi yêu cầu trò chuyện",
     "activityCallChatRequestSent": "Đã gửi yêu cầu trò chuyện",
     "activityCallAcceptChatRequest": "Chấp nhận yêu cầu trò chuyện",
-    "courseCanDoListUnavailable": "Danh sách {canDo} của khóa học này hiện không khả dụng. Vui lòng thử lại sau.",
-    "courseCanDoListUnreadable": "Không thể đọc danh sách {canDo} của khóa học này.",
     "cancelDescriptionPlanNotStarted": "Gói trả phí của bạn chưa bắt đầu nên bạn sẽ không bị tính phí. Dùng thử miễn phí tiếp tục cho đến {date}.",
     "callMicrophoneAskMessage": "Pangea Chat cần micrô của bạn để thực hiện cuộc gọi. Nhấn để cho phép.",
     "modeTipVoiceMessage": "Thử gửi tin nhắn thoại: nói các từ sẽ kiếm thêm XP.",
@@ -7406,5 +7404,7 @@
     "deviceStorageFailedBody": "Có điều gì đó trên thiết bị này đã ngăn Pangea Chat mở dữ liệu đã lưu. Nhấn vào {button}. Nếu không được, hãy khởi động lại thiết bị của bạn và mở lại Pangea Chat.",
     "owner": "Chủ sở hữu",
     "makeOwnerDescription": "Khi bạn đã đặt người dùng này làm chủ sở hữu, họ có thể xóa quản trị viên và đặt những người khác làm chủ sở hữu, và bạn có thể không thể hoàn tác thao tác này.",
-    "removeOwnerDescription": "Hạ cấp quyền của người dùng này sẽ loại bỏ đặc quyền chủ sở hữu, vì vậy họ sẽ không thể xóa quản trị viên hoặc tạo chủ sở hữu khác."
+    "removeOwnerDescription": "Hạ cấp quyền của người dùng này sẽ loại bỏ đặc quyền chủ sở hữu, vì vậy họ sẽ không thể xóa quản trị viên hoặc tạo chủ sở hữu khác.",
+    "courseCanDoListUnavailable": "Danh sách {canDo} của khóa học này hiện không khả dụng. Vui lòng thử lại sau.",
+    "courseCanDoListUnreadable": "Không thể đọc danh sách {canDo} của khóa học này."
 }

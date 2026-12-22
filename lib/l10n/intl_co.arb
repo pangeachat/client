@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Mandà una dumanda di chjachjarata",
     "activityCallChatRequestSent": "Dumanda di chjachjarata mandata",
     "activityCallAcceptChatRequest": "Accetta a dumanda di chjachjarata",
-    "courseCanDoListUnavailable": "A lista {canDo} di stu corsu ùn hè micca dispunibule avà. Pruvate di novu in un mumentu.",
-    "courseCanDoListUnreadable": "A lista {canDo} di stu corsu ùn pò esse letta.",
     "cancelDescriptionPlanNotStarted": "U vostru pianu pagatu ùn hè ancu principiatu, dunque ùn vi sarà micca addebitatu. A vostra prova gratuita cuntinueghja finu à u {date}.",
     "callMicrophoneAskMessage": "Pangea Chat hà bisognu di u vostru microfonu per e chjame. Toccate per permette.",
     "modeTipVoiceMessage": "Pruvate à mandà un messagiu vocale: e parolle parlate guadagnanu XP in più.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Qualcosa nant'à stu dispusitivu hà impeditu à Pangea Chat d'apre i dati ch'ellu avia salvatu. Toccate {button}. S'ellu ùn funziona micca, riavviate u vostru dispusitivu è riaprite Pangea Chat.",
     "owner": "Pruprietariu",
     "makeOwnerDescription": "Una volta fattu stu utilizatore un pruprietariu, pò caccià l'amministratori è fà altri pruprietari, è pudete micca esse capace di annullà questu.",
-    "removeOwnerDescription": "Abbassà u livellu di permessu di st'utilizatore cacciarà i privilegi di pruprietariu, cusì ùn puderà più caccià l'amministratori o fà altri pruprietarii."
+    "removeOwnerDescription": "Abbassà u livellu di permessu di st'utilizatore cacciarà i privilegi di pruprietariu, cusì ùn puderà più caccià l'amministratori o fà altri pruprietarii.",
+    "courseCanDoListUnavailable": "A lista {canDo} di stu corsu ùn hè micca dispunibule avà. Pruvate di novu in un mumentu.",
+    "courseCanDoListUnreadable": "A lista {canDo} di stu corsu ùn pò esse letta."
 }

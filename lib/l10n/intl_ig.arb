@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Zipụ arịrịọ nkata",
     "activityCallChatRequestSent": "Ezipụla arịrịọ nkata",
     "activityCallAcceptChatRequest": "Nara arịrịọ nkata",
-    "courseCanDoListUnavailable": "Ndepụta {canDo} nke nkuzi a adịghị ugbu a. Gbalịa ọzọ n'oge na-adịghị anya.",
-    "courseCanDoListUnreadable": "Enweghị ike ịgụ ndepụta {canDo} nke nkuzi a.",
     "cancelDescriptionPlanNotStarted": "Atụmatụ ịkwụ ụgwọ gị amalitabeghị, yabụ na agaghị ana gị ụgwọ. Nnwale n'efu gị ga-aga n'ihu ruo {date}.",
     "callMicrophoneAskMessage": "Pangea Chat chọrọ igwe okwu gị maka oku. Pịa ka ị kwe ya.",
     "modeTipVoiceMessage": "Gbalịa izipu ozi olu: okwu a na-ekwu na-enweta XP ọzọ.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Ihe dị na ngwaọrụ a gbochiri Pangea Chat imeghe data ọ chekwaara. Pịa {button}. Ọ bụrụ na nke ahụ anaghị arụ ọrụ, malitegharịa ngwaọrụ gị wee mepee Pangea Chat ọzọ.",
     "owner": "Onye nwe",
     "makeOwnerDescription": "Ozugbo ị mere onye ọrụ a onye nwe, ha nwere ike iwepụ ndị nchịkwa ma mee ndị nwe ndị ọzọ, ma ị nwere ike ghara inwe ike ịkagbu nke a.",
-    "removeOwnerDescription": "Ịbelata ọkwa ikike onye ọrụ a ga-ewepụ ikike onye nwe ya, yabụ na ha agaghịzi enwe ike iwepụ ndị nchịkwa ma ọ bụ mee ndị nwe ndị ọzọ."
+    "removeOwnerDescription": "Ịbelata ọkwa ikike onye ọrụ a ga-ewepụ ikike onye nwe ya, yabụ na ha agaghịzi enwe ike iwepụ ndị nchịkwa ma ọ bụ mee ndị nwe ndị ọzọ.",
+    "courseCanDoListUnavailable": "Ndepụta {canDo} nke nkuzi a adịghị ugbu a. Gbalịa ọzọ n'oge na-adịghị anya.",
+    "courseCanDoListUnreadable": "Enweghị ike ịgụ ndepụta {canDo} nke nkuzi a."
 }

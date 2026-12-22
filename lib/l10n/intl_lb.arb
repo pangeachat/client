@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Chatufro schécken",
     "activityCallChatRequestSent": "Chatufro geschéckt",
     "activityCallAcceptChatRequest": "Chatufro unhuelen",
-    "courseCanDoListUnavailable": "D'Lëscht „{canDo}“ vun dësem Cours ass elo net disponibel. Probéiert et an engem Moment nach eng Kéier.",
-    "courseCanDoListUnreadable": "D'Lëscht „{canDo}“ vun dësem Cours kann net gelies ginn.",
     "cancelDescriptionPlanNotStarted": "Äre bezuelte Plang huet nach net ugefaangen, dofir gitt Dir net verrechent. Är gratis Testperiod leeft weider bis den {date}.",
     "callMicrophoneAskMessage": "Pangea Chat brauch Äre Mikrofon fir Uriff. Tippt fir et z'erlaben.",
     "modeTipVoiceMessage": "Probéier eng Stëmmmeldung ze schécken: geschwate Wierder verdéngen extra XP.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Eppes op dësem Apparat huet verhënnert datt Pangea Chat d'Donnéeën opmaache konnt, déi gespäichert goufen. Tippt op {button}. Wann dat net funktionéiert, start Ären Apparat nei an maacht Pangea Chat nach eng Kéier op.",
     "owner": "Besëtzer",
     "makeOwnerDescription": "Soubal Dir dëse Benotzer zum Besëtzer maacht, kann hien Administrateuren ewechhuelen an aner Besëtzer ernennen, an Dir kënnt dëst eventuell net méi réckgängeg maachen.",
-    "removeOwnerDescription": "Wann Dir d'Permissiounsniveau vun dësem Benotzer erofsetzt, ginn d'Besëtzerprivileegien ewechgeholl, sou datt hien keng Administrateure méi ewechhuele kann oder aner Besëtzer maachen."
+    "removeOwnerDescription": "Wann Dir d'Permissiounsniveau vun dësem Benotzer erofsetzt, ginn d'Besëtzerprivileegien ewechgeholl, sou datt hien keng Administrateure méi ewechhuele kann oder aner Besëtzer maachen.",
+    "courseCanDoListUnavailable": "D'Lëscht „{canDo}“ vun dësem Cours ass elo net disponibel. Probéiert et an engem Moment nach eng Kéier.",
+    "courseCanDoListUnreadable": "D'Lëscht „{canDo}“ vun dësem Cours kann net gelies ginn."
 }

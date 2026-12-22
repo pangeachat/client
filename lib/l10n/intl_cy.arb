@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Anfon cais sgwrsio",
     "activityCallChatRequestSent": "Cais sgwrsio wedi'i anfon",
     "activityCallAcceptChatRequest": "Derbyn cais sgwrsio",
-    "courseCanDoListUnavailable": "Nid yw rhestr {canDo} y cwrs hwn ar gael ar hyn o bryd. Rhowch gynnig arall arni mewn ychydig.",
-    "courseCanDoListUnreadable": "Ni ellir darllen rhestr {canDo} y cwrs hwn.",
     "cancelDescriptionPlanNotStarted": "Nid yw eich cynllun taledig wedi dechrau eto, felly ni chodir tâl arnoch. Mae eich treial am ddim yn parhau tan {date}.",
     "callMicrophoneAskMessage": "Mae angen eich meicroffon ar Pangea Chat ar gyfer galwadau. Tapiwch i'w ganiatáu.",
     "modeTipVoiceMessage": "Ceisiwch anfon neges lais: mae geiriau llafar yn ennill XP ychwanegol.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Rhwystrodd rhywbeth ar y ddyfais hon Pangea Chat rhag agor y data a arbedwyd ganddo. Tapiwch {button}. Os nad yw hynny'n gweithio, ailgychwynwch eich dyfais ac agor Pangea Chat eto.",
     "owner": "Perchennog",
     "makeOwnerDescription": "Unwaith y byddwch chi'n gwneud y defnyddiwr hwn yn berchennog, gallant dynnu gweinyddwyr a gwneud perchnogion eraill, ac efallai na fyddwch chi'n gallu dadwneud hyn.",
-    "removeOwnerDescription": "By ostwng lefel caniatâd y defnyddiwr hwn bydd yn tynnu breintiau perchennog, felly ni fyddant bellach yn gallu tynnu gweinyddwyr na gwneud perchnogion eraill."
+    "removeOwnerDescription": "By ostwng lefel caniatâd y defnyddiwr hwn bydd yn tynnu breintiau perchennog, felly ni fyddant bellach yn gallu tynnu gweinyddwyr na gwneud perchnogion eraill.",
+    "courseCanDoListUnavailable": "Nid yw rhestr {canDo} y cwrs hwn ar gael ar hyn o bryd. Rhowch gynnig arall arni mewn ychydig.",
+    "courseCanDoListUnreadable": "Ni ellir darllen rhestr {canDo} y cwrs hwn."
 }

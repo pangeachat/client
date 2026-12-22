@@ -10756,8 +10756,6 @@
     "activityCallSendChatRequest": "Trimite cerere de chat",
     "activityCallChatRequestSent": "Cerere de chat trimisă",
     "activityCallAcceptChatRequest": "Acceptă cererea de chat",
-    "courseCanDoListUnavailable": "Lista {canDo} a acestui curs nu este disponibilă momentan. Încearcă din nou mai târziu.",
-    "courseCanDoListUnreadable": "Lista {canDo} a acestui curs nu poate fi citită.",
     "cancelDescriptionPlanNotStarted": "Planul tău plătit nu a început încă, așa că nu vei fi taxat. Perioada ta de încercare gratuită continuă până pe {date}.",
     "callMicrophoneAskMessage": "Pangea Chat are nevoie de microfonul tău pentru apeluri. Atinge pentru a permite.",
     "modeTipVoiceMessage": "Încearcă să trimiți un mesaj vocal: cuvintele rostite îți aduc XP suplimentar.",
@@ -10781,5 +10779,7 @@
     "deviceStorageFailedBody": "Ceva de pe acest dispozitiv a împiedicat Pangea Chat să deschidă datele salvate. Atinge {button}. Dacă nu funcționează, repornește dispozitivul și deschide Pangea Chat din nou.",
     "owner": "Proprietar",
     "makeOwnerDescription": "Odată ce faceți acest utilizator proprietar, acesta poate elimina administratori și poate numi alți proprietari, iar este posibil să nu puteți anula această acțiune.",
-    "removeOwnerDescription": "Scăderea nivelului de permisiune al acestui utilizator va elimina privilegiile de proprietar, astfel încât acesta nu va mai putea elimina administratori sau numi alți proprietari."
+    "removeOwnerDescription": "Scăderea nivelului de permisiune al acestui utilizator va elimina privilegiile de proprietar, astfel încât acesta nu va mai putea elimina administratori sau numi alți proprietari.",
+    "courseCanDoListUnavailable": "Lista {canDo} a acestui curs nu este disponibilă momentan. Încearcă din nou mai târziu.",
+    "courseCanDoListUnreadable": "Lista {canDo} a acestui curs nu poate fi citită."
 }

@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "চ্যাট রিকুয়েস্ট থা",
     "activityCallChatRequestSent": "চ্যাট রিকুয়েস্ট থাখ্রে",
     "activityCallAcceptChatRequest": "চ্যাট রিকোয়েস্ট অসেপ্ট তৌরো",
-    "courseCanDoListUnavailable": "ꯁꯤꯡꯁꯤꯡ {canDo} ꯂꯤꯁ꯭ꯠ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯐꯪꯗꯦ꯫ ꯈꯔꯥ ꯀꯥꯡꯈꯤ ꯃꯇꯨꯡꯗꯥ ꯍꯟꯅꯥ ꯊꯤꯡꯖꯤꯟꯕꯤꯌꯨ꯫",
-    "courseCanDoListUnreadable": "ꯁꯤꯡꯁꯤꯡ {canDo} ꯂꯤꯁ꯭ꯠ ꯑꯁꯤ ꯄꯥꯕꯥ ꯉꯃꯗꯦ꯫",
     "cancelDescriptionPlanNotStarted": "నంగ్గి ప్లాన్ అదు హౌద్రి, మదునా నంగ్ పైసా కట్ తోక్లోయి. నంగ్గి ఫ్రీ ట్రయల్ అదు {date} ఫావోబా చత్తోని.",
     "callMicrophoneAskMessage": "Pangea Chat-na call-sing-gi damak nanggi microphone nang-ngi. Allow touba ngamnanaba tap tou.",
     "modeTipVoiceMessage": "খোনজেল থাদোকপা hotnarak-u: ৱা ঙাংবনা হেন্না XP fang-i.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Pangea Chat-na save touba data sing hangdoknaba device asigi kharana Pangea Chat-pu khamle. {button} da tap tou. Aduga aduna thabak toukhidrabadi, nanggi device adu restart tou aduga Pangea Chat adu amuk hangdok u.",
     "owner": "মালিক",
     "makeOwnerDescription": "ꯑꯗꯣꯝꯅꯥ ꯃꯤꯁꯛ ꯑꯁꯤꯕꯨ ꯑꯣꯅꯔ ꯑꯣꯏꯍꯜꯂꯕꯗꯤ, ꯃꯈꯣꯌꯅꯥ ꯑꯦꯗꯃꯤꯟꯁꯤꯡꯕꯨ ꯂꯧꯊꯣꯛꯄꯥ ꯉꯃꯒꯅꯤ ꯑꯃꯁꯨꯡ ꯑꯇꯣꯞꯄꯥ ꯑꯣꯅꯔꯁꯤꯡ ꯁꯦꯝꯕꯥ ꯉꯃꯒꯅꯤ, ꯑꯃꯁꯨꯡ ꯑꯗꯣꯝꯅꯥ ꯑꯁꯤꯕꯨ ꯍꯟꯊꯣꯛꯍꯟꯕꯥ ꯉꯃꯗꯕꯥ ꯌꯥꯏ.",
-    "removeOwnerDescription": "ꯁꯤ ୟੂꯖꯔ ꯑꯁꯤꯒꯤ ꯄꯔꯃꯤꯁꯟ ꯂꯦꯚꯦꯜ ꯍꯟꯊꯍꯅꯕꯅꯥ ꯑꯣꯅꯔ ꯄ꯭ꯔꯤꯚꯤꯂꯦꯖꯁꯤꯡ ꯂꯧꯊꯣꯛꯂꯒꯅꯤ, ꯃꯗꯨꯅꯥ ꯃꯈꯣꯌꯅꯥ ꯑꯦꯗꯃꯤꯟꯁꯤꯡ ꯂꯧꯊꯣꯛꯄ ꯅꯠꯠꯔꯒꯥ ꯑꯇꯣꯞꯄ ꯑꯣꯅꯔꯁꯤꯡ ꯁꯦꯝꯕ ꯉꯃꯗ꯭ꯔꯦ."
+    "removeOwnerDescription": "ꯁꯤ ୟੂꯖꯔ ꯑꯁꯤꯒꯤ ꯄꯔꯃꯤꯁꯟ ꯂꯦꯚꯦꯜ ꯍꯟꯊꯍꯅꯕꯅꯥ ꯑꯣꯅꯔ ꯄ꯭ꯔꯤꯚꯤꯂꯦꯖꯁꯤꯡ ꯂꯧꯊꯣꯛꯂꯒꯅꯤ, ꯃꯗꯨꯅꯥ ꯃꯈꯣꯌꯅꯥ ꯑꯦꯗꯃꯤꯟꯁꯤꯡ ꯂꯧꯊꯣꯛꯄ ꯅꯠꯠꯔꯒꯥ ꯑꯇꯣꯞꯄ ꯑꯣꯅꯔꯁꯤꯡ ꯁꯦꯝꯕ ꯉꯃꯗ꯭ꯔꯦ.",
+    "courseCanDoListUnavailable": "ꯁꯤꯡꯁꯤꯡ {canDo} ꯂꯤꯁ꯭ꯠ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯐꯪꯗꯦ꯫ ꯈꯔꯥ ꯀꯥꯡꯈꯤ ꯃꯇꯨꯡꯗꯥ ꯍꯟꯅꯥ ꯊꯤꯡꯖꯤꯟꯕꯤꯌꯨ꯫",
+    "courseCanDoListUnreadable": "ꯁꯤꯡꯁꯤꯡ {canDo} ꯂꯤꯁ꯭ꯠ ꯑꯁꯤ ꯄꯥꯕꯥ ꯉꯃꯗꯦ꯫"
 }

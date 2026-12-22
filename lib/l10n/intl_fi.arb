@@ -10067,8 +10067,6 @@
     "activityCallSendChatRequest": "Lähetä keskustelupyyntö",
     "activityCallChatRequestSent": "Keskustelupyyntö lähetetty",
     "activityCallAcceptChatRequest": "Hyväksy keskustelupyyntö",
-    "courseCanDoListUnavailable": "Tämän kurssin {canDo}-lista ei ole saatavilla juuri nyt. Yritä hetken kuluttua uudelleen.",
-    "courseCanDoListUnreadable": "Tämän kurssin {canDo}-listaa ei voi lukea.",
     "cancelDescriptionPlanNotStarted": "Maksullinen tilauksesi ei ole vielä alkanut, joten sinua ei veloiteta. Ilmainen kokeilujaksosi jatkuu {date} asti.",
     "callMicrophoneAskMessage": "Pangea Chat tarvitsee mikrofonisi puheluita varten. Napauta salliaksesi sen.",
     "modeTipVoiceMessage": "Kokeile ääniviestiä: puhutut sanat tuottavat lisä-XP:tä.",
@@ -10092,5 +10090,7 @@
     "deviceStorageFailedBody": "Jokin tällä laitteella esti Pangea Chatia avaamasta tallennettuja tietoja. Napauta {button}. Jos se ei toimi, käynnistä laite uudelleen ja avaa Pangea Chat uudelleen.",
     "owner": "Omistaja",
     "makeOwnerDescription": "Kun teet tästä käyttäjästä omistajan, hän voi poistaa ylläpitäjiä ja tehdä muista omistajia, etkä välttämättä voi kumota tätä.",
-    "removeOwnerDescription": "Käyttäjän oikeustason alentaminen poistaa omistajan oikeudet, joten hän ei voi enää poistaa ylläpitäjiä tai tehdä muista omistajia."
+    "removeOwnerDescription": "Käyttäjän oikeustason alentaminen poistaa omistajan oikeudet, joten hän ei voi enää poistaa ylläpitäjiä tai tehdä muista omistajia.",
+    "courseCanDoListUnavailable": "Tämän kurssin {canDo}-lista ei ole saatavilla juuri nyt. Yritä hetken kuluttua uudelleen.",
+    "courseCanDoListUnreadable": "Tämän kurssin {canDo}-listaa ei voi lukea."
 }

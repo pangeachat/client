@@ -94,6 +94,10 @@
         "type": "String",
         "placeholders": {}
     },
+    "owner": "Owner",
+    "@owner": {
+        "description": "The role of whoever created a course: an admin who can also remove admins and make other owners."
+    },
     "alias": "alias",
     "@alias": {
         "type": "String",
@@ -2474,6 +2478,8 @@
     "@kickUserDescription": {},
     "makeAdminDescription": "Once you make this user admin, you may not be able to undo this as they will then have the same permissions as you.",
     "@makeAdminDescription": {},
+    "makeOwnerDescription": "Once you make this user an owner, they can remove admins and make other owners, and you may not be able to undo this.",
+    "@makeOwnerDescription": {},
     "pushNotificationsNotAvailable": "Push notifications not available",
     "@pushNotificationsNotAvailable": {},
     "learnMore": "Learn more",
@@ -5075,6 +5081,7 @@
     "errorRateLimited": "We're loading a lot right now. Please wait a moment and try again.",
     "acceptAll": "Accept all",
     "removeAdminDescription": "Lowering this user's permission level will remove admin privileges.",
+    "removeOwnerDescription": "Lowering this user's permission level will remove owner privileges, so they can no longer remove admins or make other owners.",
     "emojiToolbarInstruction": "This mode allows you to set emojis to words! Select a word to associate an emoji with it!",
     "analyticsVocabListBodyEmpty": "The vocabulary words you collect will go here. Start chatting and interacting to earn some!",
     "deletedVocabListBody": "These words are hidden from your vocabulary and don't earn XP. Restore one to bring it back.",
@@ -7156,31 +7163,6 @@
     "@recordingPaused": {
         "description": "Read out by a screen reader when the learner pauses a recording."
     },
-    "courseCanDoListUnavailable": "This course's {canDo} list isn't available right now. Try again in a moment.",
-    "@courseCanDoListUnavailable": {
-        "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
-        "placeholders": {
-            "canDo": {
-                "type": "String"
-            }
-        }
-    },
-    "courseCanDoListUnreadable": "This course's {canDo} list can't be read.",
-    "@courseCanDoListUnreadable": {
-        "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
-        "placeholders": {
-            "canDo": {
-                "type": "String"
-            }
-        }
-    },
-    "owner": "Owner",
-    "@owner": {
-        "description": "The role of whoever created a course: an admin who can also remove admins and make other owners."
-    },
-    "makeOwnerDescription": "Once you make this user an owner, they can remove admins and make other owners, and you may not be able to undo this.",
-    "@makeOwnerDescription": {},
-    "removeOwnerDescription": "Lowering this user's permission level will remove owner privileges, so they can no longer remove admins or make other owners.",
     "callMicrophoneAskMessage": "Pangea Chat needs your microphone for calls. Tap to allow it.",
     "@callMicrophoneAskMessage": {
         "description": "iPhone only. Body of the same notification when iOS has never asked for the microphone, as when the first call comes before any other microphone use. Tapping it opens Pangea Chat, which shows iOS's own microphone prompt."
@@ -7272,6 +7254,24 @@
         "description": "Shown under deviceStorageFailedTitle. {button} is the label of the button below it (tryAgain), so keep it exactly as is.",
         "placeholders": {
             "button": {
+                "type": "String"
+            }
+        }
+    },
+    "courseCanDoListUnavailable": "This course's {canDo} list isn't available right now. Try again in a moment.",
+    "@courseCanDoListUnavailable": {
+        "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
+    },
+    "courseCanDoListUnreadable": "This course's {canDo} list can't be read.",
+    "@courseCanDoListUnreadable": {
+        "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
                 "type": "String"
             }
         }

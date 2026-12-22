@@ -10133,8 +10133,6 @@
     "activityCallSendChatRequest": "Csevegési kérelem küldése",
     "activityCallChatRequestSent": "Csevegési kérelem elküldve",
     "activityCallAcceptChatRequest": "Csevegési kérelem elfogadása",
-    "courseCanDoListUnavailable": "A kurzus {canDo} listája jelenleg nem érhető el. Próbálja meg később.",
-    "courseCanDoListUnreadable": "A kurzus {canDo} listája nem olvasható.",
     "cancelDescriptionPlanNotStarted": "A fizetős csomagod még nem indult el, így nem terhelünk meg. Az ingyenes próbaverziód {date}-ig folytatódik.",
     "callMicrophoneAskMessage": "A Pangea Chat-nek szüksége van a mikrofonodra a hívásokhoz. Koppints az engedélyezéshez.",
     "modeTipVoiceMessage": "Próbálj meg hangüzenetet küldeni: a kimondott szavakért extra XP jár.",
@@ -10158,5 +10156,7 @@
     "deviceStorageFailedBody": "Valami megakadályozta ezen az eszközön, hogy a Pangea Chat megnyissa a mentett adatokat. Koppintson a {button} gombra. Ha ez nem működik, indítsa újra az eszközt, és nyissa meg újra a Pangea Chatet.",
     "owner": "Tulajdonos",
     "makeOwnerDescription": "Ha ezt a felhasználót tulajdonossá teszi, eltávolíthatja az adminisztrátorokat és más tulajdonosokat is kinevezhet, és előfordulhat, hogy ezt nem tudja visszavonni.",
-    "removeOwnerDescription": "A felhasználó jogosultsági szintjének csökkentése megszünteti a tulajdonosi jogosultságokat, így többé nem távolíthat el adminisztrátorokat, és nem tehet másokat tulajdonossá."
+    "removeOwnerDescription": "A felhasználó jogosultsági szintjének csökkentése megszünteti a tulajdonosi jogosultságokat, így többé nem távolíthat el adminisztrátorokat, és nem tehet másokat tulajdonossá.",
+    "courseCanDoListUnavailable": "A kurzus {canDo} listája jelenleg nem érhető el. Próbálja meg később.",
+    "courseCanDoListUnreadable": "A kurzus {canDo} listája nem olvasható."
 }

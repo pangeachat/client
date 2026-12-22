@@ -10960,8 +10960,6 @@
     "activityCallSendChatRequest": "Inviar request de chat",
     "activityCallChatRequestSent": "Request de chat inviate",
     "activityCallAcceptChatRequest": "Acceptar requesta de chat",
-    "courseCanDoListUnavailable": "Le lista {canDo} de iste curso non es disponibile nunc. Reprova in un momento.",
-    "courseCanDoListUnreadable": "Le lista {canDo} de iste curso non pote esser legite.",
     "cancelDescriptionPlanNotStarted": "Vostre plano pagate non ha ancora comenciate, dunque vos non essera cargate. Vostre prova gratuite continua usque a le {date}.",
     "callMicrophoneAskMessage": "Pangea Chat necessita de tu microphono pro appellar. Tappa pro permitter lo.",
     "modeTipVoiceMessage": "Prova a inviar un message vocal: parolas parlate gania XP extra.",
@@ -10985,5 +10983,7 @@
     "deviceStorageFailedBody": "Alicun cosa in iste apparato impediva Pangea Chat de aperir le datos que illo habeva salvate. Tocca {button}. Si isto non functiona, reinicia tu apparato e aperi Pangea Chat de novo.",
     "owner": "Proprietario",
     "makeOwnerDescription": "Un vice que tu face iste usator un proprietario, ille pote remover administratores e facer altere proprietarios, e tu poterea non esser capace de disface isto.",
-    "removeOwnerDescription": "Reducente le nivello de permission de iste usator removeva le privilegios de proprietario, assi illes non potera plus remover administratores o facer altere proprietarios."
+    "removeOwnerDescription": "Reducente le nivello de permission de iste usator removeva le privilegios de proprietario, assi illes non potera plus remover administratores o facer altere proprietarios.",
+    "courseCanDoListUnavailable": "Le lista {canDo} de iste curso non es disponibile nunc. Reprova in un momento.",
+    "courseCanDoListUnreadable": "Le lista {canDo} de iste curso non pote esser legite."
 }

@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Fi ìbéèrè ìjíròrò ránṣẹ́",
     "activityCallChatRequestSent": "A ti fi ìbéèrè ìjíròrò ránṣẹ́",
     "activityCallAcceptChatRequest": "Gba ìbéèrè ìjùmọ̀sọ̀rọ̀",
-    "courseCanDoListUnavailable": "A kò lè rí àtòjọ {canDo} ti ẹ̀kọ́ yìí báyìí. Jọ̀wọ́ tún gbìyànjú lẹ́ẹ̀kan sí.",
-    "courseCanDoListUnreadable": "A kò lè ka àtòjọ {canDo} ti ẹ̀kọ́ yìí.",
     "cancelDescriptionPlanNotStarted": "Ètò rẹ tí o sanwó kò tíì bẹ̀rẹ̀, nítorí náà a kò ní gbà ọ́ lówó. Ìdánwò ọ̀fẹ́ rẹ yóò tẹ̀síwájú títí di {date}.",
     "callMicrophoneAskMessage": "Pangea Chat nilo gbohungbohun rẹ fun awọn ipe. Fọwọkan lati gba laaye.",
     "modeTipVoiceMessage": "Gbiyanju lati fi ifiranṣẹ ohun ranṣẹ: awọn ọrọ ti a sọ yoo fun ọ ni afikun XP.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Ohun kan lórí ẹ̀rọ yìí dá Pangea Chat dúró láti ṣí àwọn ìdáàbòbò tí ó ti fi pamọ́. Tẹ {button}. Tí èyí kò bá ṣiṣẹ́, tún ẹ̀rọ rẹ bẹ̀rẹ̀ kí o sì tún Pangea Chat ṣí.",
     "owner": "Olùní",
     "makeOwnerDescription": "Ní kété tí o bá sọ olúgbàwọlé yìí di onílé, wọ́n lè yọ àwọn alábòójútó kúrò, kí wọ́n sì sọ àwọn mìíràn di onílé, o sì lè máà lè yí èyí padà.",
-    "removeOwnerDescription": "Dídín ipele ìyọ̀ǹda olùmúlò yìí yóò mú àwọn àǹfààní onílé kúrò, nítorí náà wọn kò lè yọ àwọn alámòójútó mọ́ tàbí ṣe àwọn onílé mìíràn."
+    "removeOwnerDescription": "Dídín ipele ìyọ̀ǹda olùmúlò yìí yóò mú àwọn àǹfààní onílé kúrò, nítorí náà wọn kò lè yọ àwọn alámòójútó mọ́ tàbí ṣe àwọn onílé mìíràn.",
+    "courseCanDoListUnavailable": "A kò lè rí àtòjọ {canDo} ti ẹ̀kọ́ yìí báyìí. Jọ̀wọ́ tún gbìyànjú lẹ́ẹ̀kan sí.",
+    "courseCanDoListUnreadable": "A kò lè ka àtòjọ {canDo} ti ẹ̀kọ́ yìí."
 }

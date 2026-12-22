@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Thumela isicelo sokuxoxa",
     "activityCallChatRequestSent": "Isicelo sokuxoxa sithunyelwe",
     "activityCallAcceptChatRequest": "Yamukela isicelo sokuxoxa",
-    "courseCanDoListUnavailable": "Uhlu lwe-{canDo} lwale khosi alutholakali okwamanje. Zama futhi emva kwesikhashana.",
-    "courseCanDoListUnreadable": "Uhlu lwe-{canDo} lwale khosi alukwazi ukufundwa.",
     "cancelDescriptionPlanNotStarted": "Uhlelo lwakho olukhokhelwayo alukaqali okwamanje, ngakho-ke ngeke ukhokhiswe. Isivivinyo sakho samahhala siyaqhubeka kuze kube u-{date}.",
     "callMicrophoneAskMessage": "I-Pangea Chat idinga imakrofoni yakho ukuze ushaye izingcingo. Thepha ukuze uyivumele.",
     "modeTipVoiceMessage": "Zama ukuthumela umlayezo wezwi: amagama akhulunywayo athola i-XP eyengeziwe.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Okuthile kule divayisi kuvimbele i-Pangea Chat ukuthi ingavuli idatha eyigcinile. Thepha u-{button}. Uma lokho kungasebenzi, qala kabusha idivayisi yakho bese uvula i-Pangea Chat futhi.",
     "owner": "Umnikazi",
     "makeOwnerDescription": "Uma usumenzile lo msebenzisi umnikazi, angasusa abaphathi futhi enze abanye abanikazi, futhi ungase ungakwazi ukukuhlehlisa lokhu.",
-    "removeOwnerDescription": "Ukwehlisa izinga lemvume lalo msebenzisi kuzosusa amalungelo omnikazi, ngakho ngeke esakwazi ukususa abaphathi noma enze abanye abanikazi."
+    "removeOwnerDescription": "Ukwehlisa izinga lemvume lalo msebenzisi kuzosusa amalungelo omnikazi, ngakho ngeke esakwazi ukususa abaphathi noma enze abanye abanikazi.",
+    "courseCanDoListUnavailable": "Uhlu lwe-{canDo} lwale khosi alutholakali okwamanje. Zama futhi emva kwesikhashana.",
+    "courseCanDoListUnreadable": "Uhlu lwe-{canDo} lwale khosi alukwazi ukufundwa."
 }

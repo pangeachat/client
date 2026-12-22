@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Send chat request",
     "activityCallChatRequestSent": "Chat request don send",
     "activityCallAcceptChatRequest": "Aksept chat rikwes",
-    "courseCanDoListUnavailable": "Dis kos in {canDo} lis nɔ de naw. Tray bak smɔl.",
-    "courseCanDoListUnreadable": "Dis kos in {canDo} lis nɔ kin rid.",
     "cancelDescriptionPlanNotStarted": "Yu pe plan nɔ stat yet, so dɛn nɔ go chaj yu. Yu fri trayal go kɔntinyu te {date}.",
     "callMicrophoneAskMessage": "Pangea Chat nid yu maykrofon fɔ kɔl dɛn. Tap fɔ alaw am.",
     "modeTipVoiceMessage": "Tray foh sen voys mesaj: toktok we yu kin toktok de go gi yu ekstra XP.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Sɔntin pan dis divays stɔp Pangea Chat fɔ opin di data we i sev. Tap {button}. If dat nɔ wok, ristar yu divays ɛn opin Pangea Chat igen.",
     "owner": "Ona",
     "makeOwnerDescription": "If yu mek dis yuza di ona, de go ebul fɔ pul admin dɛn ɛn mek ɔda ɔna dɛn, ɛn yu nɔ go ebul fɔ chenj dis bak.",
-    "removeOwnerDescription": "If yu pul dɛn pɔsin in pamíshɔn dɔŋ, dɛn nɔ go ebul fɔ pul ɔda admin dɛn, ɔ mek ɔda pɔsin dɛn ɔna."
+    "removeOwnerDescription": "If yu pul dɛn pɔsin in pamíshɔn dɔŋ, dɛn nɔ go ebul fɔ pul ɔda admin dɛn, ɔ mek ɔda pɔsin dɛn ɔna.",
+    "courseCanDoListUnavailable": "Dis kos in {canDo} lis nɔ de naw. Tray bak smɔl.",
+    "courseCanDoListUnreadable": "Dis kos in {canDo} lis nɔ kin rid."
 }

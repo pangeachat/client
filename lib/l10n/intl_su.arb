@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Kirim paménta obrolan",
     "activityCallChatRequestSent": "Paménta obrolan geus dikirim",
     "activityCallAcceptChatRequest": "Tampa paménta obrolan",
-    "courseCanDoListUnavailable": "Daptar {canDo} kursus ieu teu sayogi ayeuna. Cobi deui sakedap deui.",
-    "courseCanDoListUnreadable": "Daptar {canDo} kursus ieu teu tiasa dibaca.",
     "cancelDescriptionPlanNotStarted": "Rencana mayar anjeun can dimimitian, jadi anjeun moal ditagih. Uji coba gratis anjeun teras dugi ka {date}.",
     "callMicrophoneAskMessage": "Pangea Chat peryogi mikropon anjeun kanggo nelepon. Ketok pikeun ngidinan.",
     "modeTipVoiceMessage": "Coba kirim pesen sora: kecap nu diucapkeun meunang XP tambahan.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Aya nu ngahalangan Pangea Chat muka data nu disimpen dina alat ieu. Ketok {button}. Upami teu tiasa, balikan deui alat anjeun teras buka deui Pangea Chat.",
     "owner": "Nu boga",
     "makeOwnerDescription": "Sakali anjeun ngajadikeun pangguna ieu salaku nu boga, maranéhna bisa ngahapus admin jeung ngajadikeun nu boga séjén, sarta anjeun moal bisa ngabatalkeun ieu.",
-    "removeOwnerDescription": "Nurunkeun tingkat idin pangguna ieu bakal ngaleungitkeun hak istimewa nu gaduh, janten aranjeunna moal tiasa ngahapus admin atanapi ngadamel nu gaduh sanés."
+    "removeOwnerDescription": "Nurunkeun tingkat idin pangguna ieu bakal ngaleungitkeun hak istimewa nu gaduh, janten aranjeunna moal tiasa ngahapus admin atanapi ngadamel nu gaduh sanés.",
+    "courseCanDoListUnavailable": "Daptar {canDo} kursus ieu teu sayogi ayeuna. Cobi deui sakedap deui.",
+    "courseCanDoListUnreadable": "Daptar {canDo} kursus ieu teu tiasa dibaca."
 }

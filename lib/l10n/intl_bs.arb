@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Pošalji zahtjev za chat",
     "activityCallChatRequestSent": "Zahtjev za chat poslan",
     "activityCallAcceptChatRequest": "Prihvati zahtjev za chat",
-    "courseCanDoListUnavailable": "Lista „{canDo}“ za ovaj kurs trenutno nije dostupna. Pokušajte ponovo za trenutak.",
-    "courseCanDoListUnreadable": "Lista „{canDo}“ za ovaj kurs se ne može pročitati.",
     "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije počeo, tako da vam neće biti naplaćeno. Vaša besplatna proba se nastavlja do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat treba vaš mikrofon za pozive. Dodirnite za dozvolu.",
     "modeTipVoiceMessage": "Pokušajte poslati glasovnu poruku: izgovorene riječi donose dodatni XP.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Nešto na ovom uređaju spriječilo je Pangea Chat da otvori spremljene podatke. Dodirnite {button}. Ako to ne uspije, ponovo pokrenite uređaj i ponovo otvorite Pangea Chat.",
     "owner": "Vlasnik",
     "makeOwnerDescription": "Kada ovog korisnika učinite vlasnikom, on može uklanjati administratore i postavljati druge vlasnike, a vi to možda nećete moći poništiti.",
-    "removeOwnerDescription": "Spuštanjem nivoa dozvola ovog korisnika uklonit će se privilegije vlasnika, tako da više neće moći uklanjati administratore ili postavljati druge vlasnike."
+    "removeOwnerDescription": "Spuštanjem nivoa dozvola ovog korisnika uklonit će se privilegije vlasnika, tako da više neće moći uklanjati administratore ili postavljati druge vlasnike.",
+    "courseCanDoListUnavailable": "Lista „{canDo}“ za ovaj kurs trenutno nije dostupna. Pokušajte ponovo za trenutak.",
+    "courseCanDoListUnreadable": "Lista „{canDo}“ za ovaj kurs se ne može pročitati."
 }

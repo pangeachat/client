@@ -10969,8 +10969,6 @@
     "activityCallSendChatRequest": "Sendi babilpeton",
     "activityCallChatRequestSent": "Babilpeto sendita",
     "activityCallAcceptChatRequest": "Akcepti babilejan peton",
-    "courseCanDoListUnavailable": "La {canDo} listo de ĉi tiu kurso ne disponeblas nun. Provu denove post momento.",
-    "courseCanDoListUnreadable": "La {canDo} listo de ĉi tiu kurso ne legeblas.",
     "cancelDescriptionPlanNotStarted": "Via pagita plano ankoraŭ ne komenciĝis, do vi ne estos ŝargita. Via senpaga provo daŭras ĝis {date}.",
     "callMicrophoneAskMessage": "Pangea Chat bezonas vian mikrofonon por vokoj. Frapu por permesi ĝin.",
     "modeTipVoiceMessage": "Provu sendi voĉmesaĝon: parolitaj vortoj gajnas ekstran XP.",
@@ -10994,5 +10992,7 @@
     "deviceStorageFailedBody": "Io en ĉi tiu aparato malhelpis Pangea Chat malfermi la datumojn, kiujn ĝi konservis. Frapu {button}. Se tio ne funkcias, rekomencu vian aparaton kaj remalfermu Pangea Chat.",
     "owner": "Posedanto",
     "makeOwnerDescription": "Post kiam vi faros ĉi tiun uzanton posedanto, li povos forigi administrantojn kaj fari aliajn posedantojn, kaj vi eble ne povos malfari tion.",
-    "removeOwnerDescription": "Malaltigi la permesnivelon de ĉi tiu uzanto forigos posedantajn privilegiojn, do ili ne plu povos forigi administrantojn aŭ fari aliajn posedantojn."
+    "removeOwnerDescription": "Malaltigi la permesnivelon de ĉi tiu uzanto forigos posedantajn privilegiojn, do ili ne plu povos forigi administrantojn aŭ fari aliajn posedantojn.",
+    "courseCanDoListUnavailable": "La {canDo} listo de ĉi tiu kurso ne disponeblas nun. Provu denove post momento.",
+    "courseCanDoListUnreadable": "La {canDo} listo de ĉi tiu kurso ne legeblas."
 }

@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Alefaso ny fangatahana hiresaka",
     "activityCallChatRequestSent": "Voaray ny fangatahana hiresaka",
     "activityCallAcceptChatRequest": "Ekeho ny fangatahana hiresaka",
-    "courseCanDoListUnavailable": "Tsy misy amin'izao fotoana izao ny lisitry ny {canDo} an'ity taranja ity. Andramo indray afaka fotoana fohy.",
-    "courseCanDoListUnreadable": "Tsy azo vakiana ny lisitry ny {canDo} an'ity taranja ity.",
     "cancelDescriptionPlanNotStarted": "Tsy mbola nanomboka ny drafitra karamanao, ka tsy ho voaloa ianao. Mitohy hatramin'ny {date} ny andrana maimaim-poana anao.",
     "callMicrophoneAskMessage": "Mila ny mikrôfôninao ny Pangea Chat mba hanaovana antso. Tsindrio raha te hamela izany ianao.",
     "modeTipVoiceMessage": "Andramo mandefa hafatra am-peo: mahazo XP fanampiny ny teny lazaina.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Nisy zavatra tamin'ity fitaovana ity nanakana ny Pangea Chat tsy hanokatra ny angon-drakitra voatahiriny. Tsindrio ny {button}. Raha tsy mandeha izany, avereno velomina ny fitaovanao ary sokafy indray ny Pangea Chat.",
     "owner": "Tompony",
     "makeOwnerDescription": "Raha vao ataonao tompon'ny kaonty ity mpampiasa ity, dia afaka manala mpitantana izy ary manao tompon'ny kaonty hafa, ary mety tsy ho afaka hanafoana izany ianao.",
-    "removeOwnerDescription": "Ny fampihenana ny haavon'ny fahazoan-dalan'ity mpampiasa ity dia hanaisotra ny tombontsoa maha-tompony, ka tsy afaka hanaisotra mpitantana na hanao tompona hafa intsony izy ireo."
+    "removeOwnerDescription": "Ny fampihenana ny haavon'ny fahazoan-dalan'ity mpampiasa ity dia hanaisotra ny tombontsoa maha-tompony, ka tsy afaka hanaisotra mpitantana na hanao tompona hafa intsony izy ireo.",
+    "courseCanDoListUnavailable": "Tsy misy amin'izao fotoana izao ny lisitry ny {canDo} an'ity taranja ity. Andramo indray afaka fotoana fohy.",
+    "courseCanDoListUnreadable": "Tsy azo vakiana ny lisitry ny {canDo} an'ity taranja ity."
 }

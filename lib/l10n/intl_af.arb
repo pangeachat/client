@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Stuur kletsversoek",
     "activityCallChatRequestSent": "Kletsversoek gestuur",
     "activityCallAcceptChatRequest": "Aanvaar kletsversoek",
-    "courseCanDoListUnavailable": "Hierdie kursus se {canDo}-lys is tans nie beskikbaar nie. Probeer asseblief oor 'n rukkie weer.",
-    "courseCanDoListUnreadable": "Hierdie kursus se {canDo}-lys kan nie gelees word nie.",
     "cancelDescriptionPlanNotStarted": "Jou betaalde plan het nog nie begin nie, so jy sal nie gehef word nie. Jou gratis proeftydperk duur voort tot {date}.",
     "callMicrophoneAskMessage": "Pangea Chat benodig jou mikrofoon vir oproepe. Tik om toe te laat.",
     "modeTipVoiceMessage": "Probeer 'n stemboodskap stuur: gesproke woorde verdien ekstra XP.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Iets op hierdie toestel het Pangea Chat verhoed om die data wat dit gestoor het, oop te maak. Tik {button}. As dit nie werk nie, herbegin jou toestel en maak Pangea Chat weer oop.",
     "owner": "Eienaar",
     "makeOwnerDescription": "Sodra jy hierdie gebruiker 'n eienaar maak, kan hulle administrateurs verwyder en ander eienaars aanstel, en jy sal dit dalk nie kan ongedaan maak nie.",
-    "removeOwnerDescription": "As hierdie gebruiker se toestemmingsvlak verlaag word, sal eienaarvoorregte verwyder word, sodat hulle nie meer administrateurs kan verwyder of ander eienaars kan aanstel nie."
+    "removeOwnerDescription": "As hierdie gebruiker se toestemmingsvlak verlaag word, sal eienaarvoorregte verwyder word, sodat hulle nie meer administrateurs kan verwyder of ander eienaars kan aanstel nie.",
+    "courseCanDoListUnavailable": "Hierdie kursus se {canDo}-lys is tans nie beskikbaar nie. Probeer asseblief oor 'n rukkie weer.",
+    "courseCanDoListUnreadable": "Hierdie kursus se {canDo}-lys kan nie gelees word nie."
 }

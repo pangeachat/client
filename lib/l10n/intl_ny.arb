@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Tumiza pempho locheza",
     "activityCallChatRequestSent": "Pempho locheza latumizidwa",
     "activityCallAcceptChatRequest": "Landira pempho la macheza",
-    "courseCanDoListUnavailable": "Mndandanda wa {canDo} wa maphunzirowa sunapezeke pakali pano. Yesaninso pakapita nthawi.",
-    "courseCanDoListUnreadable": "Mndandanda wa {canDo} wa maphunzirowa sungathe kuwerengedwa.",
     "cancelDescriptionPlanNotStarted": "Dongosolo lanu lolipira silinayambe, choncho simudzalipitsidwa. Kuyesa kwanu kwaulere kukupitirira mpaka {date}.",
     "callMicrophoneAskMessage": "Pangea Chat ikufuna maikolofoni yanu pama foni. Dinani kuti mulole.",
     "modeTipVoiceMessage": "Yesani kutumiza mawu: mawu olankhulidwa amapeza XP yowonjezera.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Chinachake pa chipangizochi chinalepheretsa Pangea Chat kutsegula deta yomwe idasunga. Dinani {button}. Ngati sizikugwira ntchito, yambitsaninso chipangizo chanu ndikutsegulanso Pangea Chat.",
     "owner": "Mwini",
     "makeOwnerDescription": "Mukangopanga wogwiritsa ntchitoyu kukhala mwini, akhoza kuchotsa oyang'anira ndikupanga eni ena, ndipo simungathe kubweza izi.",
-    "removeOwnerDescription": "Kutsitsa mulingo wa zilolezo za wogwiritsa ntchitoyu kuchotsa mwayi wa eni ake, kotero sangathe kuchotsa oyang'anira kapena kupanga eni ena."
+    "removeOwnerDescription": "Kutsitsa mulingo wa zilolezo za wogwiritsa ntchitoyu kuchotsa mwayi wa eni ake, kotero sangathe kuchotsa oyang'anira kapena kupanga eni ena.",
+    "courseCanDoListUnavailable": "Mndandanda wa {canDo} wa maphunzirowa sunapezeke pakali pano. Yesaninso pakapita nthawi.",
+    "courseCanDoListUnreadable": "Mndandanda wa {canDo} wa maphunzirowa sungathe kuwerengedwa."
 }

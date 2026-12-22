@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Codsi sheekeysi u dir",
     "activityCallChatRequestSent": "Codsi sheekeysi waa la diray",
     "activityCallAcceptChatRequest": "Aqbal codsiga sheekaysiga",
-    "courseCanDoListUnavailable": "Liiska {canDo} ee koorsadan hadda lama heli karo. Mar kale isku day daqiiqad gudaheed.",
-    "courseCanDoListUnreadable": "Liiska {canDo} ee koorsadan lama akhrin karo.",
     "cancelDescriptionPlanNotStarted": "Qorshahaaga lacagta ah weli ma bilaaban, markaa lacag lagama qaadi doono. Tijaabadaada bilaashka ah waxay sii soconaysaa ilaa {date}.",
     "callMicrophoneAskMessage": "Pangea Chat waxa ay u baahan tahay makarafoonkaaga wicitaanada. Taabo si aad u ogolaato.",
     "modeTipVoiceMessage": "Isku day inaad dirto fariin cod ah: ereyada la hadlay waxay kasbadaan XP dheeraad ah.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Wax ku jira aaladdan ayaa ka joojiyay Pangea Chat inuu furo xogta uu kaydiyay. Taabo {button}. Haddii taasi shaqayn waydo, dib u billow aaladdaada oo mar kale fur Pangea Chat.",
     "owner": "Milkiile",
     "makeOwnerDescription": "Marka aad isticmaalahan ka dhigto milkiile, wuxuu awood u yeelan doonaa inuu ka saaro maamulayaasha oo uu sameeyo milkiileyaal kale, waxaana laga yaabaa inaadan awoodin inaad tan beddesho.",
-    "removeOwnerDescription": "Hoos u dhigista heerka ogolaanshaha isticmaalahan waxay ka saari doontaa mudnaanta mulkiilaha, sidaa darteed ma awoodi doonaan inay ka saaraan maamulayaasha ama ay sameeyaan mulkiilayaal kale."
+    "removeOwnerDescription": "Hoos u dhigista heerka ogolaanshaha isticmaalahan waxay ka saari doontaa mudnaanta mulkiilaha, sidaa darteed ma awoodi doonaan inay ka saaraan maamulayaasha ama ay sameeyaan mulkiilayaal kale.",
+    "courseCanDoListUnavailable": "Liiska {canDo} ee koorsadan hadda lama heli karo. Mar kale isku day daqiiqad gudaheed.",
+    "courseCanDoListUnreadable": "Liiska {canDo} ee koorsadan lama akhrin karo."
 }

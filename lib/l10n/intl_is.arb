@@ -2664,8 +2664,6 @@
     "activityCallSendChatRequest": "Senda spjallbeiðni",
     "activityCallChatRequestSent": "Spjallbeiðni send",
     "activityCallAcceptChatRequest": "Samþykkja spjallbeiðni",
-    "courseCanDoListUnavailable": "Verkefnalisti þessa námskeiðs ({canDo}) er ekki tiltækur núna. Reyndu aftur eftir smá stund.",
-    "courseCanDoListUnreadable": "Ekki er hægt að lesa verkefnalista þessa námskeiðs ({canDo}).",
     "cancelDescriptionPlanNotStarted": "Greiðsluáætlunin þín er ekki hafin enn, svo þú verður ekki rukkaður. Ókeypis prufuáskriftin þín heldur áfram til {date}.",
     "callMicrophoneAskMessage": "Pangea Chat þarf aðgang að hljóðnemanum þínum fyrir símtöl. Bankaðu til að leyfa.",
     "modeTipVoiceMessage": "Prófaðu að senda raddskilaboð: töluð orð gefa auka XP.",
@@ -2689,5 +2687,7 @@
     "deviceStorageFailedBody": "Eitthvað í þessu tæki kom í veg fyrir að Pangea Chat opnaði gögnin sem það vistaði. Pikkaðu á {button}. Ef það virkar ekki, endurræstu tækið þitt og opnaðu Pangea Chat aftur.",
     "owner": "Eigandi",
     "makeOwnerDescription": "Þegar þú gerir þennan notanda að eiganda getur hann fjarlægt stjórnendur og gert aðra að eigendum, og þú gætir ekki getað afturkallað þetta.",
-    "removeOwnerDescription": "Með því að lækka heimildarstig þessa notanda verður eigandaréttur fjarlægður, svo hann getur ekki lengur fjarlægt stjórnendur eða gert aðra að eigendum."
+    "removeOwnerDescription": "Með því að lækka heimildarstig þessa notanda verður eigandaréttur fjarlægður, svo hann getur ekki lengur fjarlægt stjórnendur eða gert aðra að eigendum.",
+    "courseCanDoListUnavailable": "Verkefnalisti þessa námskeiðs ({canDo}) er ekki tiltækur núna. Reyndu aftur eftir smá stund.",
+    "courseCanDoListUnreadable": "Ekki er hægt að lesa verkefnalista þessa námskeiðs ({canDo})."
 }

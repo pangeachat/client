@@ -10328,8 +10328,6 @@
     "activityCallSendChatRequest": "Sohbet isteği gönder",
     "activityCallChatRequestSent": "Sohbet isteği gönderildi",
     "activityCallAcceptChatRequest": "Sohbet isteğini kabul et",
-    "courseCanDoListUnavailable": "Bu kursun {canDo} listesi şu anda mevcut değil. Lütfen birazdan tekrar deneyin.",
-    "courseCanDoListUnreadable": "Bu kursun {canDo} listesi okunamıyor.",
     "cancelDescriptionPlanNotStarted": "Ücretli planınız henüz başlamadı, bu nedenle ücretlendirilmeyeceksiniz. Ücretsiz deneme sürümünüz {date} tarihine kadar devam ediyor.",
     "callMicrophoneAskMessage": "Pangea Chat aramalar için mikrofonunuza ihtiyaç duyar. İzin vermek için dokunun.",
     "modeTipVoiceMessage": "Sesli mesaj göndermeyi deneyin: konuşulan kelimeler ekstra XP kazandırır.",
@@ -10353,5 +10351,7 @@
     "deviceStorageFailedBody": "Bu cihazdaki bir şey Pangea Chat'in kaydettiği verileri açmasını engelledi. {button} düğmesine dokunun. Bu işe yaramazsa, cihazınızı yeniden başlatın ve Pangea Chat'i tekrar açın.",
     "owner": "Sahip",
     "makeOwnerDescription": "Bu kullanıcıyı sahip yaptığınızda, yöneticileri kaldırabilir ve başka sahipler atayabilir ve bu işlemi geri alamayabilirsiniz.",
-    "removeOwnerDescription": "Bu kullanıcının izin seviyesini düşürmek, sahip ayrıcalıklarını kaldıracak ve böylece artık yöneticileri kaldıramayacak veya başka sahipler atayamayacak."
+    "removeOwnerDescription": "Bu kullanıcının izin seviyesini düşürmek, sahip ayrıcalıklarını kaldıracak ve böylece artık yöneticileri kaldıramayacak veya başka sahipler atayamayacak.",
+    "courseCanDoListUnavailable": "Bu kursun {canDo} listesi şu anda mevcut değil. Lütfen birazdan tekrar deneyin.",
+    "courseCanDoListUnreadable": "Bu kursun {canDo} listesi okunamıyor."
 }
