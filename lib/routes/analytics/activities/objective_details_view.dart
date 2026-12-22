@@ -7,11 +7,13 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/quests/activity_family.dart';
 import 'package:fluffychat/features/quests/course_language_scope.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
+import 'package:fluffychat/features/quests/repo/can_do_merges_repo.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
@@ -35,7 +37,8 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// the can-do with its star and XP ring, then the activities the learner has
 /// finished toward it as a scrolling row of stamped cards, then the course's
 /// words for it. Read from the course it was opened from, as `_find`
-/// resolves it.
+/// resolves it, but for the finished activities, which come from every joined
+/// course.
 class ObjectiveDetailsView extends StatefulWidget {
   final String missionId;
 
@@ -170,6 +173,7 @@ class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
                   return _OtherLanguageNotice(room: found.course.room);
                 }
                 return _ObjectiveDetailsBody(
+                  courses: snapshot.data!,
                   course: found.course,
                   group: found.group,
                   progression: QuestObjectivesLoader.sharedProgression.value,
@@ -233,16 +237,77 @@ class _OtherLanguageNotice extends StatelessWidget {
   }
 }
 
+/// One finished activity: its card, and its saved sessions and XP, those of
+/// its course copies included.
+typedef _FinishedActivity = ({
+  QuestActivity activity,
+  List<Room> sessions,
+  int xp,
+});
+
 class _ObjectiveDetailsBody extends StatelessWidget {
+  /// Every joined course, for what the learner finished in the others.
+  final List<CourseMissions> courses;
   final CourseMissions course;
   final QuestObjectiveGroup group;
   final ProgressionResolution progression;
 
   const _ObjectiveDetailsBody({
+    required this.courses,
     required this.course,
     required this.group,
     required this.progression,
   });
+
+  /// The learner's finished activities of this Can-Do in every course that
+  /// counts toward its XP: this page's course first, each in plan order. An
+  /// activity and its course copies are one, shown as the first course that
+  /// lists it shows it.
+  ///
+  /// Finished is the one rule every stamp reads (#9559): XP from a saved
+  /// session in the current language.
+  List<_FinishedActivity> _finishedActivities(Client client) {
+    final merges = CanDoMergesRepo.merges.value;
+    final canDoId = merges.currentOf(group.objective.id);
+    final groups = [
+      group,
+      for (final course in courses)
+        if (CourseLanguageScope.courseInTargetLanguage(course.room))
+          for (final other in course.groups)
+            if (merges.currentOf(other.objective.id) == canDoId) other,
+    ];
+    final shownById = activityFamily([
+      for (final group in groups)
+        for (final activity in group.activities)
+          ListedActivity(
+            activityId: activity.activityId,
+            familyIds: group.credit.familyOf(activity.activityId),
+          ),
+    ]);
+    final idsByShown = <String, List<String>>{};
+    for (final MapEntry(key: id, value: shown) in shownById.entries) {
+      (idsByShown[shown] ??= []).add(id);
+    }
+
+    final xpByActivity = client.cachedXpBreakdownByActivity;
+    final finished = client.finishedActivityIds;
+    final sessionsByActivity = client.savedSessionsByActivity;
+    return [
+      for (final group in groups)
+        for (final activity in group.activities)
+          // Taken out as it is listed, so a second course doesn't repeat it.
+          if (idsByShown.remove(activity.activityId) case final ids?
+              when ids.any(finished.contains))
+            (
+              activity: activity,
+              sessions: [for (final id in ids) ...?sessionsByActivity[id]],
+              xp: ids.fold(
+                0,
+                (sum, id) => sum + (xpByActivity[id]?.total ?? 0),
+              ),
+            ),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -254,20 +319,13 @@ class _ObjectiveDetailsBody extends StatelessWidget {
     final vocab = group.vocab;
     final langCode = group.activities.firstOrNull?.plan.req.targetLanguage;
 
-    // Only what the learner has finished, in plan order — the record of the
-    // objective, not what they could do next (#9420 prototype). Finished is
-    // the one rule every stamp reads (#9559): XP from a saved session in the
-    // current language. Each card wears its stamp with the activity's XP,
-    // and opens the latest of its saved sessions.
-    final xpByActivity = client.cachedXpBreakdownByActivity;
-    final finished = client.finishedActivityIds;
-    final sessionsByActivity = client.savedSessionsByActivity;
-    final activities = [
-      for (final activity in group.activities)
-        if (finished.contains(activity.activityId) &&
-            sessionsByActivity.containsKey(activity.activityId))
-          activity,
-    ];
+    // Only what the learner has finished — the record of the objective, not
+    // what they could do next (#9420 prototype). Each card wears its stamp
+    // with the activity's XP, and opens the latest of its saved sessions.
+    final finished = _finishedActivities(client);
+    final finishedById = {
+      for (final entry in finished) entry.activity.activityId: entry,
+    };
 
     final missionId = group.objective.id;
     final progress = progression.forCourse(course.room.id)?.rollup[missionId];
@@ -300,8 +358,8 @@ class _ObjectiveDetailsBody extends StatelessWidget {
             else
               hero,
             _Section(
-              title: l10n.completedActivitiesTitle(activities.length),
-              child: activities.isEmpty
+              title: l10n.completedActivitiesTitle(finished.length),
+              child: finished.isEmpty
                   ? Text(
                       l10n.noCanDoActivitiesYet(CanDoTerm.singular),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -312,26 +370,28 @@ class _ObjectiveDetailsBody extends StatelessWidget {
                       // The learner's own history, from every course.
                       courseId: null,
                       discussionsInAnyCourse: true,
-                      activities: activities,
+                      activities: [
+                        for (final entry in finished) entry.activity,
+                      ],
                       onTap: (activity) =>
                           AnalyticsNavigationUtil.navigateToAnalytics(
                             context: context,
                             view: ProgressIndicatorEnum.activities,
-                            activityRoomId:
-                                sessionsByActivity[activity.activityId]!
-                                    .reduce(
-                                      (a, b) =>
-                                          b.latestEventReceivedTime.isAfter(
-                                            a.latestEventReceivedTime,
-                                          )
-                                          ? b
-                                          : a,
-                                    )
-                                    .id,
+                            activityRoomId: finishedById[activity.activityId]!
+                                .sessions
+                                .reduce(
+                                  (a, b) =>
+                                      b.latestEventReceivedTime.isAfter(
+                                        a.latestEventReceivedTime,
+                                      )
+                                      ? b
+                                      : a,
+                                )
+                                .id,
                           ),
-                      xpByActivity: (id) => xpByActivity[id]?.total ?? 0,
+                      xpByActivity: (id) => finishedById[id]!.xp,
                       timesCompletedByActivity: (id) =>
-                          sessionsByActivity[id]?.length ?? 1,
+                          finishedById[id]!.sessions.length,
                       liveStateByActivity: (_) => noActivityLiveState,
                       availableParticipants: null,
                     ),
