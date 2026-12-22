@@ -74,8 +74,11 @@ class SessionXpBoard extends ChangeNotifier {
   /// them shows no figure rather than a partial one.
   final Set<String> _messagesRead = {};
 
-  /// Learners whose messages are waiting to be read, or being read.
+  /// Learners whose messages wait for the next read.
   final Set<String> _messagesToRead = {};
+
+  /// Learners whose messages the read now out is reading.
+  final Set<String> _messagesReading = {};
 
   /// How long the board waits for its chat to open the timeline that message
   /// counting reads through, before reporting it missing.
@@ -167,28 +170,37 @@ class SessionXpBoard extends ChangeNotifier {
   /// the same pass. Only a learner filled in from messages is read, so a
   /// board whose learners all have a sent or saved figure reads none.
   void _readMessagesOf(String userId) {
-    if (_disposed || !_messagesToRead.add(userId)) return;
-    if (_messagesToRead.length > 1) return;
-    // Out of the build that asked, and batched with the others it asks for.
-    scheduleMicrotask(() async {
-      final senders = Set.of(_messagesToRead);
-      final result = await room.sessionMessagesOf(senders);
-      if (_disposed) return;
-      final read = result.asValue?.value;
-      if (read == null) _loadFailed = true;
-      // Messages that arrived from sync while the read was out are kept.
-      for (final message in read ?? const <Event>[]) {
-        _messages.putIfAbsent(message.eventId, () => message);
-      }
-      _messagesRead.addAll(senders);
-      _messagesToRead.removeAll(senders);
-      notifyListeners();
-      // Learners asked for while the read was out go next.
-      for (final waiting in Set.of(_messagesToRead)) {
-        _messagesToRead.remove(waiting);
-        _readMessagesOf(waiting);
-      }
-    });
+    if (_disposed ||
+        _messagesRead.contains(userId) ||
+        _messagesReading.contains(userId) ||
+        !_messagesToRead.add(userId)) {
+      return;
+    }
+    if (_messagesReading.isEmpty && _messagesToRead.length == 1) {
+      // Out of the build that asked, and batched with the others it asks
+      // for in the same frame.
+      scheduleMicrotask(_readWaitingMessages);
+    }
+  }
+
+  /// Reads every waiting learner's messages in one pass, then the learners
+  /// who were asked for while it was out, in one more.
+  Future<void> _readWaitingMessages() async {
+    if (_disposed || _messagesToRead.isEmpty) return;
+    _messagesReading.addAll(_messagesToRead);
+    _messagesToRead.clear();
+    final result = await room.sessionMessagesOf(_messagesReading);
+    if (_disposed) return;
+    final read = result.asValue?.value;
+    if (read == null) _loadFailed = true;
+    // Messages that arrived from sync while the read was out are kept.
+    for (final message in read ?? const <Event>[]) {
+      _messages.putIfAbsent(message.eventId, () => message);
+    }
+    _messagesRead.addAll(_messagesReading);
+    _messagesReading.clear();
+    notifyListeners();
+    if (_messagesToRead.isNotEmpty) await _readWaitingMessages();
   }
 
   /// Reads back what each learner last sent, then keeps the board current.

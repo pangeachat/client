@@ -31,7 +31,10 @@ Event activitySessionStateEvent(
   content: content,
   stateKey: stateKey,
   senderId: senderId,
-  eventId: '\$${type}_$stateKey',
+  // A state event rewritten later is a new event, with a new id.
+  eventId: originServerTs == null
+      ? '\$${type}_$stateKey'
+      : '\$${type}_${stateKey}_${originServerTs.millisecondsSinceEpoch}',
   originServerTs: originServerTs ?? DateTime.utc(2026, 1, 1, 12),
   room: room,
 );

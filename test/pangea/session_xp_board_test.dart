@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -11,6 +12,7 @@ import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_analytics_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/session_xp_room_extension.dart';
@@ -62,6 +64,9 @@ class _SessionHomeserver extends http.BaseClient {
   int? retryAfterMs;
   final List<Map<String, dynamic>> readFilters = [];
 
+  /// While set, a read of the learners' messages waits for it.
+  Completer<void>? holdMessages;
+
   /// Each session XP the app tried to send, in order.
   final List<int> xpSent = [];
 
@@ -82,6 +87,7 @@ class _SessionHomeserver extends http.BaseClient {
       final readsMessages = (filter['types'] as List).contains(
         EventTypes.Message,
       );
+      if (readsMessages) await holdMessages?.future;
       return _answer(200, {
         'chunk': readsMessages ? messages : sent,
         'start': 't0',
@@ -556,6 +562,45 @@ void main() {
       await room.getTimeline();
       await settle(const Duration(milliseconds: 1200));
       expect(xpOf(board.entries, _alice), greaterThan(0));
+    });
+
+    test('learners seated while a message read is out are read together '
+        'once it ends', () async {
+      learn('fr');
+      homeserver.messages = [
+        _message(_alice, 'hola amigos'),
+        _message(_bob, 'buenos dias amigos'),
+      ];
+      final hold = homeserver.holdMessages = Completer<void>();
+      final room = session(othersPlay: false);
+      final board = await startBoard(room);
+      board.entries;
+      await settle(const Duration(milliseconds: 50));
+      expect(homeserver.readFilters.last['senders'], [_me]);
+
+      final seats = activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.activityRole,
+        content: ActivityRolesModel({
+          'r1': ActivityRoleModel(id: 'r1', userId: _me, role: 'Fan'),
+          'r2': ActivityRoleModel(id: 'r2', userId: _alice, role: 'Visitor'),
+          'r3': ActivityRoleModel(id: 'r3', userId: _bob, role: 'Visitor'),
+        }).toJson(),
+        originServerTs: DateTime.utc(2026, 1, 2),
+      );
+      room.setState(seats);
+      client.onRoomState.add((roomId: room.id, state: seats));
+      await settle(const Duration(milliseconds: 50));
+      expect(xpOf(board.entries, _alice), isNull);
+
+      hold.complete();
+      final entries = await settled(board);
+      expect(xpOf(entries, _alice), greaterThan(0));
+      expect(xpOf(entries, _bob), greaterThan(0));
+      expect((homeserver.readFilters.last['senders'] as List).toSet(), {
+        _alice,
+        _bob,
+      });
     });
 
     test('a figure a learner\'s app sent wins over one filled in', () async {
