@@ -582,6 +582,40 @@ void main() {
       expect(sentry.levels, [SentryLevel.warning]);
     });
 
+    // The welcome screen stays under the sign-up and login pages, so its card
+    // and theirs can wait on the same look-up.
+    testWidgets('is reported once, however many cards wait on it', (
+      tester,
+    ) async {
+      final answer = Completer<http.Response>();
+      var asked = 0;
+      final shared = StudentInvitationApi(
+        httpClient: MockClient((_) {
+          asked++;
+          return answer.future;
+        }),
+        homeserver: Uri.parse(homeserver),
+      );
+      const pending = PendingInvitation(inv);
+      await tester.pumpWidget(
+        host(
+          Column(
+            children: [
+              InvitationNotice(pending: pending, api: shared),
+              InvitationNotice(pending: pending, api: shared),
+            ],
+          ),
+        ),
+      );
+      answer.complete(json(500, {'errcode': 'M_UNKNOWN'}));
+      await tester.pumpAndSettle();
+      await tester.runAsync(pumpEventQueue);
+
+      expect(asked, 1);
+      expect(sentry.events, 1);
+      expect(find.text('Join your course'), findsNWidgets(2));
+    });
+
     testWidgets('for a withdrawn invitation is not reported', (tester) async {
       await showCard(tester);
 

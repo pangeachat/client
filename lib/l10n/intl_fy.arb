@@ -2661,7 +2661,7 @@
     "activityCallAcceptChatRequest": "Akseptearje petearfersyk",
     "cancelDescriptionPlanNotStarted": "Jo betelle abonnemint is noch net begûn, dus jo wurde net yn rekken brocht. Jo fergese proefperioade rint troch oant {date}.",
     "callMicrophoneAskMessage": "Pangea Chat hat dyn mikrofoan nedich foar petearen. Tik om it ta te stean.",
-    "courseInviteWelcomeHint": "Dyn kursus wachtet. Meld dy oan of meld dy oan mei {email}.",
+    "courseInviteWelcomeHint": "Dyn kursus wachtet. Registrearje dy of meld dy oan mei {email}.",
     "courseInviteSetUpForHint": "Jo kursus is ynsteld foar {email}.",
     "invitedEmailFieldHint": "Dit is it adres dêr't jo kursusútnoeging nei ferstjoerd is.",
     "modeTipVoiceMessage": "Besykje in stimberjocht te stjoeren: sprutsen wurden fertsjinje ekstra XP.",

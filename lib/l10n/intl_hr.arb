@@ -10456,7 +10456,7 @@
     "activityCallAcceptChatRequest": "Prihvati zahtjev za chat",
     "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije započeo, tako da vam neće biti naplaćeno. Vaše besplatno probno razdoblje traje do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat treba vaš mikrofon za pozive. Dodirnite za dopuštenje.",
-    "courseInviteWelcomeHint": "Vaš tečaj čeka. Prijavite se ili se prijavite s {email}.",
+    "courseInviteWelcomeHint": "Vaš tečaj čeka. Registrirajte se ili prijavite s {email}.",
     "courseInviteSetUpForHint": "Vaš tečaj je postavljen za {email}.",
     "invitedEmailFieldHint": "Ovo je adresa na koju je poslana pozivnica za vaš tečaj.",
     "modeTipVoiceMessage": "Pokušaj poslati glasovnu poruku: izgovorene riječi donose dodatni XP.",

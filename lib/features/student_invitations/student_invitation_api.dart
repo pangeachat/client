@@ -68,7 +68,9 @@ class StudentInvitationApi {
 
   /// The course name and invited address, no token: H1 for a seat, the claim
   /// hint for a teacher's claim link. That one takes the link's code as well,
-  /// in the body because a request's address is logged.
+  /// in the body because a request's address is logged. A failed ask is
+  /// reported here once, however many pages wait on it, except the 404 of an
+  /// invitation that was used or withdrawn.
   Future<InvitationHint> hint(PendingInvitation invitation) {
     final key = invitation.encode();
     final answeredAt = _hintAnsweredAt[key];
@@ -105,8 +107,12 @@ class StudentInvitationApi {
       );
       _hintAnsweredAt[key] = DateTime.now();
       return hint;
-    } catch (_) {
+    } catch (e, s) {
       _hints.remove(key);
+      // A used or withdrawn invitation answers 404, which the card handles.
+      if (e is! PangeaHttpException || e.statusCode != 404) {
+        logInvitationError(e, s);
+      }
       rethrow;
     }
   }

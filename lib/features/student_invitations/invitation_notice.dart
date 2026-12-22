@@ -66,25 +66,21 @@ class _InvitationNoticeState extends State<InvitationNotice> {
     try {
       final hint = await _api.hint(widget.pending);
       if (mounted) setState(() => _hint = hint);
-    } on PangeaHttpException catch (e, s) {
-      if (e.statusCode != 404) {
-        _keepWithoutHint(e, s);
+      // silent-ok: StudentInvitationApi.hint reported it; the card stays.
+    } catch (e) {
+      if (e is PangeaHttpException && e.statusCode == 404) {
+        await SpaceCodeRepo.clearPendingInvitationIf(
+          widget.pending.invitationId,
+        );
+        if (!mounted) return;
+        setState(() => _gone = true);
+        widget.onDropped?.call();
         return;
       }
-      await SpaceCodeRepo.clearPendingInvitationIf(widget.pending.invitationId);
-      if (!mounted) return;
-      setState(() => _gone = true);
-      widget.onDropped?.call();
-    } catch (e, s) {
-      _keepWithoutHint(e, s);
+      // The card still shows, and the open after sign-in decides. The look-up
+      // reported the failure once, for every card that waits on it.
+      if (mounted) setState(() => _hint = const InvitationHint());
     }
-  }
-
-  /// The card still shows, and the open after sign-in decides. Reported,
-  /// because without the hint nothing tells the student which address to use.
-  void _keepWithoutHint(Object e, StackTrace s) {
-    logInvitationError(e, s);
-    if (mounted) setState(() => _hint = const InvitationHint());
   }
 
   /// An address of common length, laid out unseen while the hint loads.

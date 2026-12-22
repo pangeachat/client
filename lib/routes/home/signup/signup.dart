@@ -269,7 +269,7 @@ class SignupPageController extends State<SignupPage> {
     final String? invitedEmail;
     try {
       invitedEmail = (await api.hint(invitation)).invitedEmail;
-      // silent-ok: they can still type the address themselves.
+      // silent-ok: the look-up reported it; they can type the address.
     } catch (_) {
       return;
     }
