@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-22 14:28:43.491747",
+    "@@last_modified": "2026-12-21 16:04:43.027390",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10023,6 +10023,7 @@
     "activityCallAcceptChatRequest": "接受聊天请求",
     "cancelDescriptionPlanNotStarted": "您的付费计划尚未开始，因此不会向您收费。您的免费试用将持续到 {date}。",
     "callMicrophoneAskMessage": "Pangea Chat 需要使用您的麦克风进行通话。点击以允许。",
+    "courseInviteWelcomeHint": "您的课程正在等待。使用 {email} 注册或登录。",
     "courseInviteSetUpForHint": "您的课程已为 {email} 设置。",
     "invitedEmailFieldHint": "这是您的课程邀请函发送到的地址。",
     "modeTipVoiceMessage": "尝试发送语音消息：说出单词可获得额外经验值。",
@@ -10046,6 +10047,5 @@
     "deviceStorageFailedBody": "此设备上的某些内容阻止了 Pangea Chat 打开其保存的数据。点击 {button}。如果不起作用，请重启您的设备并重新打开 Pangea Chat。",
     "owner": "所有者",
     "makeOwnerDescription": "一旦您将此用户设为所有者，他们就可以移除管理员并设置其他所有者，并且您可能无法撤消此操作。",
-    "removeOwnerDescription": "降低此用户的权限级别将移除所有者权限，因此他们将无法再移除管理员或任命其他所有者。",
-    "courseInviteWelcomeHint": "您的课程正在等待。使用 {email} 注册或登录。"
+    "removeOwnerDescription": "降低此用户的权限级别将移除所有者权限，因此他们将无法再移除管理员或任命其他所有者。"
 }

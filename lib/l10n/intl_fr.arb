@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-22 14:28:36.806865",
+    "@@last_modified": "2026-12-21 16:04:33.326963",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10375,6 +10375,7 @@
     "activityCallAcceptChatRequest": "Accepter la demande de chat",
     "cancelDescriptionPlanNotStarted": "Votre forfait payant n'a pas encore commencé, vous ne serez donc pas facturé. Votre essai gratuit se poursuit jusqu'au {date}.",
     "callMicrophoneAskMessage": "Pangea Chat a besoin de votre microphone pour les appels. Appuyez pour l'autoriser.",
+    "courseInviteWelcomeHint": "Votre cours vous attend. Inscrivez-vous ou connectez-vous avec {email}.",
     "courseInviteSetUpForHint": "Votre cours a été configuré pour {email}.",
     "invitedEmailFieldHint": "C'est l'adresse à laquelle votre invitation de cours a été envoyée.",
     "modeTipVoiceMessage": "Essayez d'envoyer un message vocal : les mots prononcés rapportent des XP supplémentaires.",
@@ -10398,6 +10399,5 @@
     "deviceStorageFailedBody": "Un problème sur cet appareil a empêché Pangea Chat d'ouvrir les données enregistrées. Appuyez sur {button}. Si cela ne fonctionne pas, redémarrez votre appareil et ouvrez Pangea Chat à nouveau.",
     "owner": "Propriétaire",
     "makeOwnerDescription": "Une fois que vous avez fait de cet utilisateur un propriétaire, il peut supprimer des administrateurs et nommer d'autres propriétaires, et vous pourriez ne pas être en mesure d'annuler cette action.",
-    "removeOwnerDescription": "La réduction du niveau d'autorisation de cet utilisateur supprimera les privilèges de propriétaire, de sorte qu'il ne pourra plus supprimer les administrateurs ni nommer d'autres propriétaires.",
-    "courseInviteWelcomeHint": "Votre cours vous attend. Inscrivez-vous ou connectez-vous avec {email}."
+    "removeOwnerDescription": "La réduction du niveau d'autorisation de cet utilisateur supprimera les privilèges de propriétaire, de sorte qu'il ne pourra plus supprimer les administrateurs ni nommer d'autres propriétaires."
 }

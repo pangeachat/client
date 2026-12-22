@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-22 14:28:36.519230",
+    "@@last_modified": "2026-12-21 16:04:33.122175",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10023,6 +10023,7 @@
     "activityCallAcceptChatRequest": "Txat-eskaera onartu",
     "cancelDescriptionPlanNotStarted": "Ordainpeko plana oraindik ez da hasi, beraz, ez zaizu kobratuko. Doako probak {date} arte jarraituko du.",
     "callMicrophoneAskMessage": "Pangea Chat-ek zure mikrofonoa behar du deietarako. Sakatu baimena emateko.",
+    "courseInviteWelcomeHint": "Zure ikastaroa zain dago. Eman izena edo hasi saioa {email} helbidearekin.",
     "courseInviteSetUpForHint": "Zure ikastaroa {email} helbiderako konfiguratu da.",
     "invitedEmailFieldHint": "Hau da zure ikastaroaren gonbidapena bidali zen helbidea.",
     "modeTipVoiceMessage": "Saiatu ahots-mezu bat bidaltzen: ahozko hitzek XP gehigarria irabazten dute.",
@@ -10046,6 +10047,5 @@
     "deviceStorageFailedBody": "Gailu honetako zerbaitek Pangea Chat-i gordetako datuak irekitzea eragotzi dio. Sakatu {button}. Horrek funtzionatzen ez badu, berrabiarazi gailua eta ireki Pangea Chat berriro.",
     "owner": "Jabea",
     "makeOwnerDescription": "Erabiltzaile hau jabe bihurtzen duzunean, administratzaileak kendu eta beste jabe batzuk izendatu ahal izango ditu, eta baliteke hori desegin ezin izatea.",
-    "removeOwnerDescription": "Erabiltzaile honen baimen-maila jaisteak jabe-pribilegioak kenduko dizkio, beraz, ezingo ditu administratzaileak kendu edo beste jabe batzuk sortu.",
-    "courseInviteWelcomeHint": "Zure ikastaroa zain dago. Eman izena edo hasi saioa {email} helbidearekin."
+    "removeOwnerDescription": "Erabiltzaile honen baimen-maila jaisteak jabe-pribilegioak kenduko dizkio, beraz, ezingo ditu administratzaileak kendu edo beste jabe batzuk sortu."
 }

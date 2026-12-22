@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 14:28:40.821411",
+    "@@last_modified": "2026-12-21 16:04:38.317020",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10023,6 +10023,7 @@
     "activityCallAcceptChatRequest": "Chatverzoek accepteren",
     "cancelDescriptionPlanNotStarted": "Je betaalde abonnement is nog niet gestart, dus er worden geen kosten in rekening gebracht. Je gratis proefperiode loopt door tot {date}.",
     "callMicrophoneAskMessage": "Pangea Chat heeft je microfoon nodig voor gesprekken. Tik om dit toe te staan.",
+    "courseInviteWelcomeHint": "Je cursus wacht op je. Meld je aan of log in met {email}.",
     "courseInviteSetUpForHint": "Je cursus is ingesteld voor {email}.",
     "invitedEmailFieldHint": "Dit is het adres waarnaar je cursusuitnodiging is verzonden.",
     "modeTipVoiceMessage": "Probeer een spraakbericht te sturen: gesproken woorden leveren extra XP op.",
@@ -10046,6 +10047,5 @@
     "deviceStorageFailedBody": "Iets op dit apparaat heeft Pangea Chat ervan weerhouden de opgeslagen gegevens te openen. Tik op {button}. Als dat niet werkt, start je apparaat dan opnieuw op en open Pangea Chat opnieuw.",
     "owner": "Eigenaar",
     "makeOwnerDescription": "Zodra je deze gebruiker eigenaar maakt, kunnen ze beheerders verwijderen en andere eigenaren aanstellen, en kun je dit mogelijk niet ongedaan maken.",
-    "removeOwnerDescription": "Het verlagen van het permissieniveau van deze gebruiker verwijdert eigenaarsrechten, zodat ze geen beheerders meer kunnen verwijderen of andere eigenaars kunnen aanstellen.",
-    "courseInviteWelcomeHint": "Je cursus wacht op je. Meld je aan of log in met {email}."
+    "removeOwnerDescription": "Het verlagen van het permissieniveau van deze gebruiker verwijdert eigenaarsrechten, zodat ze geen beheerders meer kunnen verwijderen of andere eigenaars kunnen aanstellen."
 }

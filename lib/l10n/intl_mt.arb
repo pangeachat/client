@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-22 14:28:40.565630",
+    "@@last_modified": "2026-12-21 16:04:38.391623",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2661,6 +2661,7 @@
     "activityCallAcceptChatRequest": "Aċċetta t-talba taċ-chat",
     "cancelDescriptionPlanNotStarted": "Il-pjan imħallas tiegħek għadu ma bediex, allura ma tiġix iċċarġjat. Il-prova b'xejn tiegħek tkompli sa {date}.",
     "callMicrophoneAskMessage": "Pangea Chat jeħtieġ il-mikrofonu tiegħek għas-sejħiet. Tektek biex tippermettih.",
+    "courseInviteWelcomeHint": "Il-kors tiegħek qed jistenna. Irreġistra jew idħol b' {email}.",
     "courseInviteSetUpForHint": "Il-kors tiegħek ġie stabbilit għal {email}.",
     "invitedEmailFieldHint": "Dan huwa l-indirizz li ntbagħtetlu l-istedina tal-kors tiegħek.",
     "modeTipVoiceMessage": "Ipprova ibgħat messaġġ bil-vuċi: il-kliem mitkellem jaqla' XP żejjed.",
@@ -2684,6 +2685,5 @@
     "deviceStorageFailedBody": "Xi ħaġa fuq dan l-apparat waqqfet lil Pangea Chat milli tiftaħ id-dejta li ssejvjat. Taptap {button}. Jekk dan ma jaħdimx, erġa' ibda l-apparat tiegħek u erġa' iftaħ Pangea Chat.",
     "owner": "Sid",
     "makeOwnerDescription": "Ladarba tagħmel lil dan l-utent sid, jista' jneħħi amministraturi u jagħmel sidien oħra, u jista' jkun li ma tkunx tista' tneħħi dan.",
-    "removeOwnerDescription": "It-tnaqqis tal-livell ta' permess ta' dan l-utent se jneħħi l-privileġġi tas-sid, u għalhekk ma jkunux jistgħu jneħħu amministraturi jew jagħmlu sidien oħra.",
-    "courseInviteWelcomeHint": "Il-kors tiegħek qed jistenna. Irreġistra jew idħol b' {email}."
+    "removeOwnerDescription": "It-tnaqqis tal-livell ta' permess ta' dan l-utent se jneħħi l-privileġġi tas-sid, u għalhekk ma jkunux jistgħu jneħħu amministraturi jew jagħmlu sidien oħra."
 }

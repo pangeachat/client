@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-22 14:28:38.070345",
+    "@@last_modified": "2026-12-21 16:04:34.561220",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2661,6 +2661,7 @@
     "activityCallAcceptChatRequest": "Txais kev thov sib tham",
     "cancelDescriptionPlanNotStarted": "Koj qhov phiaj xwm them nyiaj tseem tsis tau pib, yog li koj yuav tsis raug nqi. Koj qhov kev sim dawb tseem txuas ntxiv mus txog rau {date}.",
     "callMicrophoneAskMessage": "Pangea Chat xav tau koj lub microphone rau kev hu. Coj mus rhiab kom tso cai.",
+    "courseInviteWelcomeHint": "Koj qhov kev kawm tab tom tos. Sau npe lossis nkag mus nrog {email}.",
     "courseInviteSetUpForHint": "Koj qhov kev kawm tau teeb tsa rau {email}.",
     "invitedEmailFieldHint": "Qhov no yog qhov chaw nyob uas koj qhov kev caw kawm tau raug xa mus.",
     "modeTipVoiceMessage": "Sim mus xa ib tsab lus hais: cov lus hais tau XP ntxiv.",
@@ -2684,6 +2685,5 @@
     "deviceStorageFailedBody": "Ib yam dab tsi hauv lub cuab yeej no tau ua rau Pangea Chat tsis qhib tau cov ntaub ntawv uas nws tau khaws tseg. Coj {button}. Yog tias qhov ntawd tsis ua haujlwm, rov pib koj lub cuab yeej thiab qhib Pangea Chat dua.",
     "owner": "Tus Tswv",
     "makeOwnerDescription": "Thaum koj ua tus neeg siv no ua tus tswv, lawv tuaj yeem tshem tawm cov thawj coj thiab ua lwm tus tswv, thiab koj yuav tsis tuaj yeem thim qhov no.",
-    "removeOwnerDescription": "Txo tus neeg siv no txoj cai yuav tshem tawm tus tswv txoj cai, yog li lawv yuav tsis tuaj yeem tshem tawm cov thawj coj lossis ua lwm tus tswv.",
-    "courseInviteWelcomeHint": "Koj qhov kev kawm tab tom tos. Sau npe lossis nkag mus nrog {email}."
+    "removeOwnerDescription": "Txo tus neeg siv no txoj cai yuav tshem tawm tus tswv txoj cai, yog li lawv yuav tsis tuaj yeem tshem tawm cov thawj coj lossis ua lwm tus tswv."
 }

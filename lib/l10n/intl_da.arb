@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-22 14:28:35.853919",
+    "@@last_modified": "2026-12-21 16:04:32.215391",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10937,6 +10937,7 @@
     "activityCallAcceptChatRequest": "Accepter chatanmodning",
     "cancelDescriptionPlanNotStarted": "Dit betalte abonnement er ikke startet endnu, så du bliver ikke opkrævet. Din gratis prøveperiode fortsætter indtil {date}.",
     "callMicrophoneAskMessage": "Pangea Chat skal bruge din mikrofon til opkald. Tryk for at give tilladelse.",
+    "courseInviteWelcomeHint": "Dit kursus venter. Tilmeld dig eller log ind med {email}.",
     "courseInviteSetUpForHint": "Dit kursus blev oprettet til {email}.",
     "invitedEmailFieldHint": "Dette er den adresse, din kursusinvitation blev sendt til.",
     "modeTipVoiceMessage": "Prøv at sende en talebesked: Talte ord giver ekstra XP.",
@@ -10960,6 +10961,5 @@
     "deviceStorageFailedBody": "Noget på denne enhed forhindrede Pangea Chat i at åbne de data, den havde gemt. Tryk på {button}. Hvis det ikke virker, genstart din enhed og åbn Pangea Chat igen.",
     "owner": "Ejer",
     "makeOwnerDescription": "Når du gør denne bruger til ejer, kan de fjerne administratorer og gøre andre til ejere, og du kan muligvis ikke fortryde dette.",
-    "removeOwnerDescription": "Hvis du sænker denne brugers tilladelsesniveau, fjernes ejertilladelserne, så de ikke længere kan fjerne administratorer eller gøre andre til ejere.",
-    "courseInviteWelcomeHint": "Dit kursus venter. Tilmeld dig eller log ind med {email}."
+    "removeOwnerDescription": "Hvis du sænker denne brugers tilladelsesniveau, fjernes ejertilladelserne, så de ikke længere kan fjerne administratorer eller gøre andre til ejere."
 }

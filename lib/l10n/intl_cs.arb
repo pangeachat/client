@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-22 14:28:35.960215",
+    "@@last_modified": "2026-12-21 16:04:32.186332",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10511,6 +10511,7 @@
     "activityCallAcceptChatRequest": "Přijmout žádost o chat",
     "cancelDescriptionPlanNotStarted": "Váš placený plán ještě nezačal, takže vám nebudou účtovány žádné poplatky. Vaše bezplatná zkušební verze pokračuje do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat potřebuje pro hovory váš mikrofon. Klepnutím povolíte.",
+    "courseInviteWelcomeHint": "Váš kurz čeká. Zaregistrujte se nebo se přihlaste pomocí {email}.",
     "courseInviteSetUpForHint": "Váš kurz byl nastaven pro {email}.",
     "invitedEmailFieldHint": "Toto je adresa, na kterou byla odeslána pozvánka do kurzu.",
     "modeTipVoiceMessage": "Zkuste poslat hlasovou zprávu: mluvená slova získávají extra XP.",
@@ -10534,6 +10535,5 @@
     "deviceStorageFailedBody": "Něco na tomto zařízení zabránilo Pangea Chatu v otevření uložených dat. Klepněte na {button}. Pokud to nepomůže, restartujte zařízení a znovu otevřete Pangea Chat.",
     "owner": "Vlastník",
     "makeOwnerDescription": "Jakmile z tohoto uživatele uděláte vlastníka, bude moci odebírat administrátory a jmenovat další vlastníky, a vy to možná nebudete moci vrátit zpět.",
-    "removeOwnerDescription": "Snížení úrovně oprávnění tohoto uživatele odebere oprávnění vlastníka, takže již nebude moci odebírat administrátory ani vytvářet jiné vlastníky.",
-    "courseInviteWelcomeHint": "Váš kurz čeká. Zaregistrujte se nebo se přihlaste pomocí {email}."
+    "removeOwnerDescription": "Snížení úrovně oprávnění tohoto uživatele odebere oprávnění vlastníka, takže již nebude moci odebírat administrátory ani vytvářet jiné vlastníky."
 }

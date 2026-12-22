@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-22 14:28:37.267043",
+    "@@last_modified": "2026-12-21 16:04:33.580827",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10023,6 +10023,7 @@
     "activityCallAcceptChatRequest": "Aceptar solicitude de chat",
     "cancelDescriptionPlanNotStarted": "O teu plan de pago aínda non comezou, polo que non se che cobrará. A túa proba gratuíta continúa ata o {date}.",
     "callMicrophoneAskMessage": "Pangea Chat precisa do teu micrófono para as chamadas. Toca para permitilo.",
+    "courseInviteWelcomeHint": "O teu curso está agardando. Rexístrate ou inicia sesión con {email}.",
     "courseInviteSetUpForHint": "O teu curso foi configurado para {email}.",
     "invitedEmailFieldHint": "Este é o enderezo ao que se enviou a invitación do teu curso.",
     "modeTipVoiceMessage": "Proba a enviar unha mensaxe de voz: as palabras faladas gañan XP extra.",
@@ -10046,6 +10047,5 @@
     "deviceStorageFailedBody": "Algo neste dispositivo impediu que Pangea Chat abrise os datos que gardou. Toca {button}. Se iso non funciona, reinicia o teu dispositivo e abre Pangea Chat de novo.",
     "owner": "Propietario",
     "makeOwnerDescription": "Unha vez que fagas a este usuario propietario, poderá eliminar administradores e facer outros propietarios, e quizais non poidas desfacer isto.",
-    "removeOwnerDescription": "Baixar o nivel de permisos deste usuario eliminará os privilexios de propietario, polo que xa non poderá eliminar administradores nin facer outros propietarios.",
-    "courseInviteWelcomeHint": "O teu curso está agardando. Rexístrate ou inicia sesión con {email}."
+    "removeOwnerDescription": "Baixar o nivel de permisos deste usuario eliminará os privilexios de propietario, polo que xa non poderá eliminar administradores nin facer outros propietarios."
 }

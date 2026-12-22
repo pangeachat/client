@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-22 14:28:36.644665",
+    "@@last_modified": "2026-12-21 16:04:32.917628",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10020,6 +10020,7 @@
     "activityCallAcceptChatRequest": "Nõustu vestluse kutsega",
     "cancelDescriptionPlanNotStarted": "Teie tasuline pakett pole veel alanud, seega teilt tasu ei võeta. Teie tasuta prooviperiood jätkub kuni {date}.",
     "callMicrophoneAskMessage": "Pangea Chat vajab kõnede jaoks teie mikrofoni. Puudutage lubamiseks.",
+    "courseInviteWelcomeHint": "Sinu kursus ootab. Registreeru või logi sisse e-posti aadressiga {email}.",
     "courseInviteSetUpForHint": "Sinu kursus seadistati aadressile {email}.",
     "invitedEmailFieldHint": "See on aadress, kuhu sinu kursusekutse saadeti.",
     "modeTipVoiceMessage": "Proovi saata häälsõnum: räägitud sõnad annavad lisakogemust.",
@@ -10043,6 +10044,5 @@
     "deviceStorageFailedBody": "Miski selles seadmes takistas Pangea Chati salvestatud andmete avamast. Puuduta nuppu {button}. Kui see ei tööta, taaskäivita seade ja ava Pangea Chat uuesti.",
     "owner": "Omanik",
     "makeOwnerDescription": "Kui olete selle kasutaja omanikuks määranud, saab ta eemaldada administraatoreid ja määrata teisi omanikke ning te ei pruugi seda tagasi võtta.",
-    "removeOwnerDescription": "Selle kasutaja õiguste taseme langetamine eemaldab omaniku privileegid, nii et nad ei saa enam administraatoreid eemaldada ega teisi omanikke määrata.",
-    "courseInviteWelcomeHint": "Sinu kursus ootab. Registreeru või logi sisse e-posti aadressiga {email}."
+    "removeOwnerDescription": "Selle kasutaja õiguste taseme langetamine eemaldab omaniku privileegid, nii et nad ei saa enam administraatoreid eemaldada ega teisi omanikke määrata."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-22 14:28:37.958135",
+    "@@last_modified": "2026-12-21 16:04:34.566220",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10126,6 +10126,7 @@
     "activityCallAcceptChatRequest": "Csevegési kérelem elfogadása",
     "cancelDescriptionPlanNotStarted": "A fizetős csomagod még nem indult el, így nem terhelünk meg. Az ingyenes próbaverziód {date}-ig folytatódik.",
     "callMicrophoneAskMessage": "A Pangea Chat-nek szüksége van a mikrofonodra a hívásokhoz. Koppints az engedélyezéshez.",
+    "courseInviteWelcomeHint": "A kurzusod vár. Regisztrálj vagy jelentkezz be a következővel: {email}.",
     "courseInviteSetUpForHint": "A kurzusod beállítása megtörtént a következő e-mail címre: {email}.",
     "invitedEmailFieldHint": "Erre a címre küldtük a kurzusmeghívót.",
     "modeTipVoiceMessage": "Próbálj meg hangüzenetet küldeni: a kimondott szavakért extra XP jár.",
@@ -10149,6 +10150,5 @@
     "deviceStorageFailedBody": "Valami megakadályozta ezen az eszközön, hogy a Pangea Chat megnyissa a mentett adatokat. Koppintson a {button} gombra. Ha ez nem működik, indítsa újra az eszközt, és nyissa meg újra a Pangea Chatet.",
     "owner": "Tulajdonos",
     "makeOwnerDescription": "Ha ezt a felhasználót tulajdonossá teszi, eltávolíthatja az adminisztrátorokat és más tulajdonosokat is kinevezhet, és előfordulhat, hogy ezt nem tudja visszavonni.",
-    "removeOwnerDescription": "A felhasználó jogosultsági szintjének csökkentése megszünteti a tulajdonosi jogosultságokat, így többé nem távolíthat el adminisztrátorokat, és nem tehet másokat tulajdonossá.",
-    "courseInviteWelcomeHint": "A kurzusod vár. Regisztrálj vagy jelentkezz be a következővel: {email}."
+    "removeOwnerDescription": "A felhasználó jogosultsági szintjének csökkentése megszünteti a tulajdonosi jogosultságokat, így többé nem távolíthat el adminisztrátorokat, és nem tehet másokat tulajdonossá."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-22 14:28:35.087882",
+    "@@last_modified": "2026-12-21 16:04:31.271363",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2661,6 +2661,7 @@
     "activityCallAcceptChatRequest": "Aanvaar kletsversoek",
     "cancelDescriptionPlanNotStarted": "Jou betaalde plan het nog nie begin nie, so jy sal nie gehef word nie. Jou gratis proeftydperk duur voort tot {date}.",
     "callMicrophoneAskMessage": "Pangea Chat benodig jou mikrofoon vir oproepe. Tik om toe te laat.",
+    "courseInviteWelcomeHint": "Jou kursus wag. Registreer of meld aan met {email}.",
     "courseInviteSetUpForHint": "Jou kursus is opgestel vir {email}.",
     "invitedEmailFieldHint": "Dit is die adres waarna jou kursusuitnodiging gestuur is.",
     "modeTipVoiceMessage": "Probeer 'n stemboodskap stuur: gesproke woorde verdien ekstra XP.",
@@ -2684,6 +2685,5 @@
     "deviceStorageFailedBody": "Iets op hierdie toestel het Pangea Chat verhoed om die data wat dit gestoor het, oop te maak. Tik {button}. As dit nie werk nie, herbegin jou toestel en maak Pangea Chat weer oop.",
     "owner": "Eienaar",
     "makeOwnerDescription": "Sodra jy hierdie gebruiker 'n eienaar maak, kan hulle administrateurs verwyder en ander eienaars aanstel, en jy sal dit dalk nie kan ongedaan maak nie.",
-    "removeOwnerDescription": "As hierdie gebruiker se toestemmingsvlak verlaag word, sal eienaarvoorregte verwyder word, sodat hulle nie meer administrateurs kan verwyder of ander eienaars kan aanstel nie.",
-    "courseInviteWelcomeHint": "Jou kursus wag. Registreer of meld aan met {email}."
+    "removeOwnerDescription": "As hierdie gebruiker se toestemmingsvlak verlaag word, sal eienaarvoorregte verwyder word, sodat hulle nie meer administrateurs kan verwyder of ander eienaars kan aanstel nie."
 }

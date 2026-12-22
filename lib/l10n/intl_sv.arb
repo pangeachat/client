@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 14:28:42.604604",
+    "@@last_modified": "2026-12-21 16:04:40.901547",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10535,6 +10535,7 @@
     "activityCallAcceptChatRequest": "Acceptera chattförfrågan",
     "cancelDescriptionPlanNotStarted": "Din betalplan har inte startat än, så du kommer inte att debiteras. Din kostnadsfria provperiod fortsätter till {date}.",
     "callMicrophoneAskMessage": "Pangea Chat behöver din mikrofon för samtal. Tryck för att tillåta det.",
+    "courseInviteWelcomeHint": "Din kurs väntar. Registrera dig eller logga in med {email}.",
     "courseInviteSetUpForHint": "Din kurs har ställts in för {email}.",
     "invitedEmailFieldHint": "Detta är adressen som din kursinbjudan skickades till.",
     "modeTipVoiceMessage": "Prova att skicka ett röstmeddelande: talade ord ger extra XP.",
@@ -10558,6 +10559,5 @@
     "deviceStorageFailedBody": "Något på den här enheten hindrade Pangea Chat från att öppna den sparade informationen. Tryck på {button}. Om det inte fungerar, starta om enheten och öppna Pangea Chat igen.",
     "owner": "Ägare",
     "makeOwnerDescription": "När du har gjort den här användaren till ägare kan de ta bort administratörer och göra andra till ägare, och du kanske inte kan ångra detta.",
-    "removeOwnerDescription": "Om du sänker den här användarens behörighetsnivå tas ägarprivilegierna bort, så de kan inte längre ta bort administratörer eller göra andra till ägare.",
-    "courseInviteWelcomeHint": "Din kurs väntar. Registrera dig eller logga in med {email}."
+    "removeOwnerDescription": "Om du sänker den här användarens behörighetsnivå tas ägarprivilegierna bort, så de kan inte längre ta bort administratörer eller göra andra till ägare."
 }

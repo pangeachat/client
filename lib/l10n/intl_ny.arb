@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-22 14:28:41.037072",
+    "@@last_modified": "2026-12-21 16:04:38.957851",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2661,6 +2661,7 @@
     "activityCallAcceptChatRequest": "Landira pempho la macheza",
     "cancelDescriptionPlanNotStarted": "Dongosolo lanu lolipira silinayambe, choncho simudzalipitsidwa. Kuyesa kwanu kwaulere kukupitirira mpaka {date}.",
     "callMicrophoneAskMessage": "Pangea Chat ikufuna maikolofoni yanu pama foni. Dinani kuti mulole.",
+    "courseInviteWelcomeHint": "Maphunziro anu akukuyembekezerani. Lowani kapena lembani ndi {email}.",
     "courseInviteSetUpForHint": "Maphunziro anu adakonzedwa kale pa {email}.",
     "invitedEmailFieldHint": "Iyi ndi adilesi imene kuitana kwanu kwa maphunziro kunatumizidwa.",
     "modeTipVoiceMessage": "Yesani kutumiza mawu: mawu olankhulidwa amapeza XP yowonjezera.",
@@ -2684,6 +2685,5 @@
     "deviceStorageFailedBody": "Chinachake pa chipangizochi chinalepheretsa Pangea Chat kutsegula deta yomwe idasunga. Dinani {button}. Ngati sizikugwira ntchito, yambitsaninso chipangizo chanu ndikutsegulanso Pangea Chat.",
     "owner": "Mwini",
     "makeOwnerDescription": "Mukangopanga wogwiritsa ntchitoyu kukhala mwini, akhoza kuchotsa oyang'anira ndikupanga eni ena, ndipo simungathe kubweza izi.",
-    "removeOwnerDescription": "Kutsitsa mulingo wa zilolezo za wogwiritsa ntchitoyu kuchotsa mwayi wa eni ake, kotero sangathe kuchotsa oyang'anira kapena kupanga eni ena.",
-    "courseInviteWelcomeHint": "Maphunziro anu akukuyembekezerani. Lowani kapena lembani ndi {email}."
+    "removeOwnerDescription": "Kutsitsa mulingo wa zilolezo za wogwiritsa ntchitoyu kuchotsa mwayi wa eni ake, kotero sangathe kuchotsa oyang'anira kapena kupanga eni ena."
 }

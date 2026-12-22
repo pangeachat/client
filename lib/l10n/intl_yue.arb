@@ -1225,7 +1225,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-22 14:28:43.369637",
+    "@@last_modified": "2026-12-21 16:04:42.708903",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10974,6 +10974,7 @@
     "activityCallAcceptChatRequest": "接受聊天請求",
     "cancelDescriptionPlanNotStarted": "你嘅付費計劃仲未開始，所以唔會收你錢。你嘅免費試用會繼續用到{date}。",
     "callMicrophoneAskMessage": "Pangea Chat需要使用咪高風通話。點擊以允許。",
+    "courseInviteWelcomeHint": "你嘅課程等緊你。用 {email} 註冊或登入。",
     "courseInviteSetUpForHint": "你嘅課程已為 {email} 設定好。",
     "invitedEmailFieldHint": "呢個係你收到課程邀請嘅電郵地址。",
     "modeTipVoiceMessage": "試吓傳送語音訊息：講嘢可以賺取額外經驗值。",
@@ -10997,6 +10998,5 @@
     "deviceStorageFailedBody": "此裝置上嘅某些嘢阻止咗 Pangea Chat 開啟佢儲存嘅資料。點擊「{button}」。如果咁都唔得，請重新啟動你嘅裝置，然後再次開啟 Pangea Chat。",
     "owner": "擁有者",
     "makeOwnerDescription": "一旦你將此用戶設為擁有者，佢哋就可以移除管理員同埋設定其他擁有者，而你可能無法撤銷此操作。",
-    "removeOwnerDescription": "降低此用戶嘅權限級別會移除擁有者權限，咁佢哋就唔可以再移除管理員或者委任其他擁有者。",
-    "courseInviteWelcomeHint": "你嘅課程等緊你。用 {email} 註冊或登入。"
+    "removeOwnerDescription": "降低此用戶嘅權限級別會移除擁有者權限，咁佢哋就唔可以再移除管理員或者委任其他擁有者。"
 }

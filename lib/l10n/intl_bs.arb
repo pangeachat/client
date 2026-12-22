@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-22 14:28:35.152771",
+    "@@last_modified": "2026-12-21 16:04:31.222795",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2661,6 +2661,7 @@
     "activityCallAcceptChatRequest": "Prihvati zahtjev za chat",
     "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije počeo, tako da vam neće biti naplaćeno. Vaša besplatna proba se nastavlja do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat treba vaš mikrofon za pozive. Dodirnite za dozvolu.",
+    "courseInviteWelcomeHint": "Vaš kurs čeka. Prijavite se ili se prijavite sa {email}.",
     "courseInviteSetUpForHint": "Vaš kurs je postavljen za {email}.",
     "invitedEmailFieldHint": "Ovo je adresa na koju je poslana vaša pozivnica za kurs.",
     "modeTipVoiceMessage": "Pokušajte poslati glasovnu poruku: izgovorene riječi donose dodatni XP.",
@@ -2684,6 +2685,5 @@
     "deviceStorageFailedBody": "Nešto na ovom uređaju spriječilo je Pangea Chat da otvori spremljene podatke. Dodirnite {button}. Ako to ne uspije, ponovo pokrenite uređaj i ponovo otvorite Pangea Chat.",
     "owner": "Vlasnik",
     "makeOwnerDescription": "Kada ovog korisnika učinite vlasnikom, on može uklanjati administratore i postavljati druge vlasnike, a vi to možda nećete moći poništiti.",
-    "removeOwnerDescription": "Spuštanjem nivoa dozvola ovog korisnika uklonit će se privilegije vlasnika, tako da više neće moći uklanjati administratore ili postavljati druge vlasnike.",
-    "courseInviteWelcomeHint": "Vaš kurs čeka. Prijavite se ili se prijavite sa {email}."
+    "removeOwnerDescription": "Spuštanjem nivoa dozvola ovog korisnika uklonit će se privilegije vlasnika, tako da više neće moći uklanjati administratore ili postavljati druge vlasnike."
 }

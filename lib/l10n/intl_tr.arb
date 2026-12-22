@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-22 14:28:42.925872",
+    "@@last_modified": "2026-12-21 16:04:41.696847",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10321,6 +10321,7 @@
     "activityCallAcceptChatRequest": "Sohbet isteğini kabul et",
     "cancelDescriptionPlanNotStarted": "Ücretli planınız henüz başlamadı, bu nedenle ücretlendirilmeyeceksiniz. Ücretsiz deneme sürümünüz {date} tarihine kadar devam ediyor.",
     "callMicrophoneAskMessage": "Pangea Chat aramalar için mikrofonunuza ihtiyaç duyar. İzin vermek için dokunun.",
+    "courseInviteWelcomeHint": "Kursunuz sizi bekliyor. {email} ile kaydolun veya giriş yapın.",
     "courseInviteSetUpForHint": "Kursunuz {email} için ayarlandı.",
     "invitedEmailFieldHint": "Bu, kurs davetiyenizin gönderildiği adrestir.",
     "modeTipVoiceMessage": "Sesli mesaj göndermeyi deneyin: konuşulan kelimeler ekstra XP kazandırır.",
@@ -10344,6 +10345,5 @@
     "deviceStorageFailedBody": "Bu cihazdaki bir şey Pangea Chat'in kaydettiği verileri açmasını engelledi. {button} düğmesine dokunun. Bu işe yaramazsa, cihazınızı yeniden başlatın ve Pangea Chat'i tekrar açın.",
     "owner": "Sahip",
     "makeOwnerDescription": "Bu kullanıcıyı sahip yaptığınızda, yöneticileri kaldırabilir ve başka sahipler atayabilir ve bu işlemi geri alamayabilirsiniz.",
-    "removeOwnerDescription": "Bu kullanıcının izin seviyesini düşürmek, sahip ayrıcalıklarını kaldıracak ve böylece artık yöneticileri kaldıramayacak veya başka sahipler atayamayacak.",
-    "courseInviteWelcomeHint": "Kursunuz sizi bekliyor. {email} ile kaydolun veya giriş yapın."
+    "removeOwnerDescription": "Bu kullanıcının izin seviyesini düşürmek, sahip ayrıcalıklarını kaldıracak ve böylece artık yöneticileri kaldıramayacak veya başka sahipler atayamayacak."
 }

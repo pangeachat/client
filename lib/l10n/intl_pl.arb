@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-22 14:28:40.954691",
+    "@@last_modified": "2026-12-21 16:04:38.589911",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10108,6 +10108,7 @@
     "activityCallAcceptChatRequest": "Akceptuj prośbę o czat",
     "cancelDescriptionPlanNotStarted": "Twój płatny plan jeszcze się nie rozpoczął, więc nie zostaniesz obciążony(-a) opłatą. Twój bezpłatny okres próbny trwa do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat potrzebuje dostępu do mikrofonu, aby nawiązywać połączenia. Stuknij, aby zezwolić.",
+    "courseInviteWelcomeHint": "Twój kurs czeka. Zarejestruj się lub zaloguj za pomocą {email}.",
     "courseInviteSetUpForHint": "Twój kurs został skonfigurowany dla {email}.",
     "invitedEmailFieldHint": "To jest adres, na który zostało wysłane zaproszenie do kursu.",
     "modeTipVoiceMessage": "Spróbuj wysłać wiadomość głosową: wypowiadane słowa dają dodatkowe PD.",
@@ -10131,6 +10132,5 @@
     "deviceStorageFailedBody": "Coś na tym urządzeniu uniemożliwiło Pangea Chat otwarcie zapisanych danych. Naciśnij {button}. Jeśli to nie zadziała, uruchom ponownie urządzenie i otwórz Pangea Chat ponownie.",
     "owner": "Właściciel",
     "makeOwnerDescription": "Gdy mianujesz tego użytkownika właścicielem, będzie on mógł usuwać administratorów i mianować innych właścicieli, a Ty możesz nie być w stanie tego cofnąć.",
-    "removeOwnerDescription": "Obniżenie poziomu uprawnień tego użytkownika spowoduje usunięcie uprawnień właściciela, więc nie będzie on już mógł usuwać administratorów ani mianować innych właścicieli.",
-    "courseInviteWelcomeHint": "Twój kurs czeka. Zarejestruj się lub zaloguj za pomocą {email}."
+    "removeOwnerDescription": "Obniżenie poziomu uprawnień tego użytkownika spowoduje usunięcie uprawnień właściciela, więc nie będzie on już mógł usuwać administratorów ani mianować innych właścicieli."
 }

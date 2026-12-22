@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-22 14:28:37.566599",
+    "@@last_modified": "2026-12-21 16:04:34.084820",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2661,6 +2661,7 @@
     "activityCallAcceptChatRequest": "Karɓi buƙatar taɗi",
     "cancelDescriptionPlanNotStarted": "Shirinka mai biya bai fara ba tukuna, don haka ba za a caje ka ba. Gwajin ka na kyauta zai ci gaba har zuwa {date}.",
     "callMicrophoneAskMessage": "Pangea Chat na buƙatar makirfon ɗinka don kira. Danna don ba da izini.",
+    "courseInviteWelcomeHint": "Darussanka na jiran ka. Yi rijista ko shiga da {email}.",
     "courseInviteSetUpForHint": "An saita darussan ku don {email}.",
     "invitedEmailFieldHint": "Wannan shine adireshin da aka aiko gayyatar darussan ku zuwa gare shi.",
     "modeTipVoiceMessage": "Gwada aika saƙon murya: kalmomin da aka faɗa suna samun ƙarin XP.",
@@ -2684,6 +2685,5 @@
     "deviceStorageFailedBody": "Wani abu a kan wannan na'urar ya hana Pangea Chat buɗe bayanan da ya adana. Danna {button}. Idan hakan bai yi aiki ba, sake kunna na'urarka kuma ka sake buɗe Pangea Chat.",
     "owner": "Mai shi",
     "makeOwnerDescription": "Da zarar ka mai da wannan mai amfani mai shi, zai iya cire masu gudanarwa da kuma sanya wasu masu shi, kuma mai yiwuwa ba za ka iya warware wannan ba.",
-    "removeOwnerDescription": "Rage matakin izinin wannan mai amfani zai cire gatan mallaka, don haka ba za su iya cire masu gudanarwa ko yin wasu masu mallaka ba.",
-    "courseInviteWelcomeHint": "Darussanka na jiran ka. Yi rijista ko shiga da {email}."
+    "removeOwnerDescription": "Rage matakin izinin wannan mai amfani zai cire gatan mallaka, don haka ba za su iya cire masu gudanarwa ko yin wasu masu mallaka ba."
 }

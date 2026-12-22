@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 14:28:36.270139",
+    "@@last_modified": "2026-12-21 16:04:32.764682",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10962,6 +10962,7 @@
     "activityCallAcceptChatRequest": "Akcepti babilejan peton",
     "cancelDescriptionPlanNotStarted": "Via pagita plano ankoraŭ ne komenciĝis, do vi ne estos ŝargita. Via senpaga provo daŭras ĝis {date}.",
     "callMicrophoneAskMessage": "Pangea Chat bezonas vian mikrofonon por vokoj. Frapu por permesi ĝin.",
+    "courseInviteWelcomeHint": "Via kurso atendas. Registriĝu aŭ ensalutu per {email}.",
     "courseInviteSetUpForHint": "Via kurso estis starigita por {email}.",
     "invitedEmailFieldHint": "Jen la adreso al kiu via kursinvito estis sendita.",
     "modeTipVoiceMessage": "Provu sendi voĉmesaĝon: parolitaj vortoj gajnas ekstran XP.",
@@ -10985,6 +10986,5 @@
     "deviceStorageFailedBody": "Io en ĉi tiu aparato malhelpis Pangea Chat malfermi la datumojn, kiujn ĝi konservis. Frapu {button}. Se tio ne funkcias, rekomencu vian aparaton kaj remalfermu Pangea Chat.",
     "owner": "Posedanto",
     "makeOwnerDescription": "Post kiam vi faros ĉi tiun uzanton posedanto, li povos forigi administrantojn kaj fari aliajn posedantojn, kaj vi eble ne povos malfari tion.",
-    "removeOwnerDescription": "Malaltigi la permesnivelon de ĉi tiu uzanto forigos posedantajn privilegiojn, do ili ne plu povos forigi administrantojn aŭ fari aliajn posedantojn.",
-    "courseInviteWelcomeHint": "Via kurso atendas. Registriĝu aŭ ensalutu per {email}."
+    "removeOwnerDescription": "Malaltigi la permesnivelon de ĉi tiu uzanto forigos posedantajn privilegiojn, do ili ne plu povos forigi administrantojn aŭ fari aliajn posedantojn."
 }

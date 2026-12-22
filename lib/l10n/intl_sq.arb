@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-22 14:28:42.168514",
+    "@@last_modified": "2026-12-21 16:04:40.486590",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2661,6 +2661,7 @@
     "activityCallAcceptChatRequest": "Prano kërkesën për bisedë",
     "cancelDescriptionPlanNotStarted": "Plani juaj me pagesë nuk ka filluar ende, kështu që nuk do të tarifoheni. Prova juaj falas vazhdon deri më {date}.",
     "callMicrophoneAskMessage": "Pangea Chat ka nevojë për mikrofonin tuaj për thirrje. Trokisni për ta lejuar.",
+    "courseInviteWelcomeHint": "Kursi juaj po pret. Regjistrohuni ose kyçuni me {email}.",
     "courseInviteSetUpForHint": "Kursi juaj u konfigurua për {email}.",
     "invitedEmailFieldHint": "Kjo është adresa në të cilën u dërgua ftesa juaj për kursin.",
     "modeTipVoiceMessage": "Provo të dërgosh një mesazh zanor: fjalët e folura fitojnë XP shtesë.",
@@ -2684,6 +2685,5 @@
     "deviceStorageFailedBody": "Diçka në këtë pajisje e pengoi Pangea Chat të hapte të dhënat që ruajti. Prekni {button}. Nëse kjo nuk funksionon, rindizni pajisjen tuaj dhe hapni Pangea Chat përsëri.",
     "owner": "Pronar",
     "makeOwnerDescription": "Pasi ta bëni këtë përdorues pronar, ai mund të heqë administratorët dhe të bëjë pronarë të tjerë, dhe ju mund të mos jeni në gjendje ta anuloni këtë.",
-    "removeOwnerDescription": "Ulja e nivelit të lejes së këtij përdoruesi do të heqë privilegjet e pronarit, kështu që ata nuk mund të heqin më administratorët ose të bëjnë pronarë të tjerë.",
-    "courseInviteWelcomeHint": "Kursi juaj po pret. Regjistrohuni ose kyçuni me {email}."
+    "removeOwnerDescription": "Ulja e nivelit të lejes së këtij përdoruesi do të heqë privilegjet e pronarit, kështu që ata nuk mund të heqin më administratorët ose të bëjnë pronarë të tjerë."
 }

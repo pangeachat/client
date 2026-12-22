@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-22 14:28:42.173083",
+    "@@last_modified": "2026-12-21 16:04:40.715820",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2661,6 +2661,7 @@
     "activityCallAcceptChatRequest": "Aqbal codsiga sheekaysiga",
     "cancelDescriptionPlanNotStarted": "Qorshahaaga lacagta ah weli ma bilaaban, markaa lacag lagama qaadi doono. Tijaabadaada bilaashka ah waxay sii soconaysaa ilaa {date}.",
     "callMicrophoneAskMessage": "Pangea Chat waxa ay u baahan tahay makarafoonkaaga wicitaanada. Taabo si aad u ogolaato.",
+    "courseInviteWelcomeHint": "Koorsadaadu way ku sugaysaa. Isdiiwaangeli ama soo gal {email}.",
     "courseInviteSetUpForHint": "Koorsadaada waxaa loo diyaariyay {email}.",
     "invitedEmailFieldHint": "Tani waa cinwaanka iimaylka ee laguugu soo diray martiqaadka koorsada.",
     "modeTipVoiceMessage": "Isku day inaad dirto fariin cod ah: ereyada la hadlay waxay kasbadaan XP dheeraad ah.",
@@ -2684,6 +2685,5 @@
     "deviceStorageFailedBody": "Wax ku jira aaladdan ayaa ka joojiyay Pangea Chat inuu furo xogta uu kaydiyay. Taabo {button}. Haddii taasi shaqayn waydo, dib u billow aaladdaada oo mar kale fur Pangea Chat.",
     "owner": "Milkiile",
     "makeOwnerDescription": "Marka aad isticmaalahan ka dhigto milkiile, wuxuu awood u yeelan doonaa inuu ka saaro maamulayaasha oo uu sameeyo milkiileyaal kale, waxaana laga yaabaa inaadan awoodin inaad tan beddesho.",
-    "removeOwnerDescription": "Hoos u dhigista heerka ogolaanshaha isticmaalahan waxay ka saari doontaa mudnaanta mulkiilaha, sidaa darteed ma awoodi doonaan inay ka saaraan maamulayaasha ama ay sameeyaan mulkiilayaal kale.",
-    "courseInviteWelcomeHint": "Koorsadaadu way ku sugaysaa. Isdiiwaangeli ama soo gal {email}."
+    "removeOwnerDescription": "Hoos u dhigista heerka ogolaanshaha isticmaalahan waxay ka saari doontaa mudnaanta mulkiilaha, sidaa darteed ma awoodi doonaan inay ka saaraan maamulayaasha ama ay sameeyaan mulkiilayaal kale."
 }

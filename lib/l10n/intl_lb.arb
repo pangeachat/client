@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-22 14:28:39.465749",
+    "@@last_modified": "2026-12-21 16:04:36.798138",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2661,6 +2661,7 @@
     "activityCallAcceptChatRequest": "Chatufro unhuelen",
     "cancelDescriptionPlanNotStarted": "Äre bezuelte Plang huet nach net ugefaangen, dofir gitt Dir net verrechent. Är gratis Testperiod leeft weider bis den {date}.",
     "callMicrophoneAskMessage": "Pangea Chat brauch Äre Mikrofon fir Uriff. Tippt fir et z'erlaben.",
+    "courseInviteWelcomeHint": "Äre Cours waart. Mellt Iech un oder loggt Iech mat {email} an.",
     "courseInviteSetUpForHint": "Äre Cours gouf fir {email} ageriicht.",
     "invitedEmailFieldHint": "Dëst ass d'Adress, op déi Är Cours-Invitatioun geschéckt gouf.",
     "modeTipVoiceMessage": "Probéier eng Stëmmmeldung ze schécken: geschwate Wierder verdéngen extra XP.",
@@ -2684,6 +2685,5 @@
     "deviceStorageFailedBody": "Eppes op dësem Apparat huet verhënnert datt Pangea Chat d'Donnéeën opmaache konnt, déi gespäichert goufen. Tippt op {button}. Wann dat net funktionéiert, start Ären Apparat nei an maacht Pangea Chat nach eng Kéier op.",
     "owner": "Besëtzer",
     "makeOwnerDescription": "Soubal Dir dëse Benotzer zum Besëtzer maacht, kann hien Administrateuren ewechhuelen an aner Besëtzer ernennen, an Dir kënnt dëst eventuell net méi réckgängeg maachen.",
-    "removeOwnerDescription": "Wann Dir d'Permissiounsniveau vun dësem Benotzer erofsetzt, ginn d'Besëtzerprivileegien ewechgeholl, sou datt hien keng Administrateure méi ewechhuele kann oder aner Besëtzer maachen.",
-    "courseInviteWelcomeHint": "Äre Cours waart. Mellt Iech un oder loggt Iech mat {email} an."
+    "removeOwnerDescription": "Wann Dir d'Permissiounsniveau vun dësem Benotzer erofsetzt, ginn d'Besëtzerprivileegien ewechgeholl, sou datt hien keng Administrateure méi ewechhuele kann oder aner Besëtzer maachen."
 }

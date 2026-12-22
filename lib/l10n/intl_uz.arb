@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-22 14:28:43.304707",
+    "@@last_modified": "2026-12-21 16:04:42.208249",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10027,6 +10027,7 @@
     "activityCallAcceptChatRequest": "Chat soʻrovini qabul qilish",
     "cancelDescriptionPlanNotStarted": "Pullik rejangiz hali boshlanmagan, shuning uchun sizdan toʻlov olinmaydi. Bepul sinov muddatingiz {date}gacha davom etadi.",
     "callMicrophoneAskMessage": "Pangea Chat qo'ng'iroqlar uchun mikrofoningizga muhtoj. Ruxsat berish uchun bosing.",
+    "courseInviteWelcomeHint": "Kurs sizni kutmoqda. {email} orqali roʻyxatdan oʻting yoki tizimga kiring.",
     "courseInviteSetUpForHint": "Kursingiz {email} uchun sozlandi.",
     "invitedEmailFieldHint": "Bu kurs taklifnomangiz yuborilgan manzil.",
     "modeTipVoiceMessage": "Ovozli xabar yuborib ko‘ring: aytilgan so‘zlar qo‘shimcha XP beradi.",
@@ -10050,6 +10051,5 @@
     "deviceStorageFailedBody": "Bu qurilmadagi nimadir Pangea Chat'ning saqlangan ma'lumotlarni ochishiga to'sqinlik qildi. {button} tugmasini bosing. Agar bu ish bermasa, qurilmangizni qayta ishga tushiring va Pangea Chat'ni qayta oching.",
     "owner": "Egasi",
     "makeOwnerDescription": "Ushbu foydalanuvchini egasiga aylantirganingizdan so‘ng, u administratorlarni olib tashlashi va boshqa egalarni tayinlashi mumkin, va siz buni bekor qila olmasligingiz mumkin.",
-    "removeOwnerDescription": "Ushbu foydalanuvchining ruxsat darajasini pasaytirish egalik huquqini olib tashlaydi, shuning uchun ular endi administratorlarni olib tashlay olmaydi yoki boshqa egalarni yaratolmaydi.",
-    "courseInviteWelcomeHint": "Kurs sizni kutmoqda. {email} orqali roʻyxatdan oʻting yoki tizimga kiring."
+    "removeOwnerDescription": "Ushbu foydalanuvchining ruxsat darajasini pasaytirish egalik huquqini olib tashlaydi, shuning uchun ular endi administratorlarni olib tashlay olmaydi yoki boshqa egalarni yaratolmaydi."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-22 14:28:42.103802",
+    "@@last_modified": "2026-12-21 16:04:40.444159",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2661,6 +2661,7 @@
     "activityCallAcceptChatRequest": "Talia le talosaga talatalanoa",
     "cancelDescriptionPlanNotStarted": "E leʻi amataina lau fuafuaga totogi, o lea e te le totogia ai. O loʻo faʻaauau pea lau faʻataʻitaʻiga fua seia oʻo i le {date}.",
     "callMicrophoneAskMessage": "E mana'omia e le Pangea Chat lau masini faaleotele leo mo telefoni. Pa'i e fa'ataga.",
+    "courseInviteWelcomeHint": "O lo'o fa'atali lau kosi. Saini i luga pe ulufale ma le {email}.",
     "courseInviteSetUpForHint": "Na fa'atulaga lau kosi mo le {email}.",
     "invitedEmailFieldHint": "O le tuatusi lea na lafo i ai lau vala'aulia mo le kosi.",
     "modeTipVoiceMessage": "Taumafai e lafo se feʻau leo: o upu tautala e maua ai le XP faʻaopoopo.",
@@ -2684,6 +2685,5 @@
     "deviceStorageFailedBody": "Na taofia e se mea i luga o lenei masini le Pangea Chat mai le tatalaina o fa'amatalaga na sefeina. Pa'i i le {button}. Afai e le aoga, toe amata lau masini ma toe tatala le Pangea Chat.",
     "owner": "Pule",
     "makeOwnerDescription": "O le taimi lava e te faia ai lenei tagata faʻaaoga ma pule, e mafai ona latou aveese pule ma faia isi pule, ma atonu e le mafai ona e toe faʻafoʻiina lenei mea.",
-    "removeOwnerDescription": "O le fa'aititia o le tulaga fa'atagaga a lenei tagata fa'aoga o le a aveesea ai avanoa o le pule, ina ia le mafai ai ona latou aveesea pule po'o le faia o isi pule.",
-    "courseInviteWelcomeHint": "O lo'o fa'atali lau kosi. Saini i luga pe ulufale ma le {email}."
+    "removeOwnerDescription": "O le fa'aititia o le tulaga fa'atagaga a lenei tagata fa'aoga o le a aveesea ai avanoa o le pule, ina ia le mafai ai ona latou aveesea pule po'o le faia o isi pule."
 }

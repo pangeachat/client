@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-22 14:28:35.772294",
+    "@@last_modified": "2026-12-21 16:04:32.190852",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2661,6 +2661,7 @@
     "activityCallAcceptChatRequest": "Accetta a dumanda di chjachjarata",
     "cancelDescriptionPlanNotStarted": "U vostru pianu pagatu ùn hè ancu principiatu, dunque ùn vi sarà micca addebitatu. A vostra prova gratuita cuntinueghja finu à u {date}.",
     "callMicrophoneAskMessage": "Pangea Chat hà bisognu di u vostru microfonu per e chjame. Toccate per permette.",
+    "courseInviteWelcomeHint": "U vostru corsu aspetta. Arregistratevi o cunnettatevi cù {email}.",
     "courseInviteSetUpForHint": "U vostru corsu hè statu stallatu per {email}.",
     "invitedEmailFieldHint": "Questa hè l'indirizzu à u quale hè stata inviata a vostra invitazione à u corsu.",
     "modeTipVoiceMessage": "Pruvate à mandà un messagiu vocale: e parolle parlate guadagnanu XP in più.",
@@ -2684,6 +2685,5 @@
     "deviceStorageFailedBody": "Qualcosa nant'à stu dispusitivu hà impeditu à Pangea Chat d'apre i dati ch'ellu avia salvatu. Toccate {button}. S'ellu ùn funziona micca, riavviate u vostru dispusitivu è riaprite Pangea Chat.",
     "owner": "Pruprietariu",
     "makeOwnerDescription": "Una volta fattu stu utilizatore un pruprietariu, pò caccià l'amministratori è fà altri pruprietari, è pudete micca esse capace di annullà questu.",
-    "removeOwnerDescription": "Abbassà u livellu di permessu di st'utilizatore cacciarà i privilegi di pruprietariu, cusì ùn puderà più caccià l'amministratori o fà altri pruprietarii.",
-    "courseInviteWelcomeHint": "U vostru corsu aspetta. Arregistratevi o cunnettatevi cù {email}."
+    "removeOwnerDescription": "Abbassà u livellu di permessu di st'utilizatore cacciarà i privilegi di pruprietariu, cusì ùn puderà più caccià l'amministratori o fà altri pruprietarii."
 }

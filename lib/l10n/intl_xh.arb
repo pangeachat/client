@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-22 14:28:43.417777",
+    "@@last_modified": "2026-12-21 16:04:42.639948",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2661,6 +2661,7 @@
     "activityCallAcceptChatRequest": "Yamkela isicelo sokuncokola",
     "cancelDescriptionPlanNotStarted": "Isicwangciso sakho esihlawulelweyo asikaqali, ngoko ke awuyi kuhlawuliswa. Isilingo sakho sasimahla siya kuqhubeka de kube ngu-{date}.",
     "callMicrophoneAskMessage": "I-Pangea Chat ifuna imakrofoni yakho xa ufowuna. Cofa ukuze uyivumele.",
+    "courseInviteWelcomeHint": "Ikhosi yakho ilindile. Bhalisa okanye ungene nge {email}.",
     "courseInviteSetUpForHint": "Ikhosi yakho imiselwe u {email}.",
     "invitedEmailFieldHint": "Le yidilesi ekuthunyelwe kuyo isimemo sekhosi yakho.",
     "modeTipVoiceMessage": "Zama ukuthumela umyalezo olizwi: amagama athethwayo afumana i-XP eyongezelelweyo.",
@@ -2684,6 +2685,5 @@
     "deviceStorageFailedBody": "Okuthile kwesi sixhobo kuthintele i-Pangea Chat ekuvuleni idatha eyigcinileyo. Cofa {button}. Ukuba oko akusebenzi, qala phantsi isixhobo sakho kwaye uvule i-Pangea Chat kwakhona.",
     "owner": "Umnini",
     "makeOwnerDescription": "Wakuba umenzile lo msebenzisi umnini, angasusa abalawuli kwaye enze abanye abanini, kwaye usenokungakwazi ukuyibuyisela umva le nto.",
-    "removeOwnerDescription": "Ukwehlisa inqanaba lemvume yalo msebenzisi kuya kususa amalungelo omnini, ngoko ke abanakukwazi ukususa abalawuli okanye benze abanye abanini.",
-    "courseInviteWelcomeHint": "Ikhosi yakho ilindile. Bhalisa okanye ungene nge {email}."
+    "removeOwnerDescription": "Ukwehlisa inqanaba lemvume yalo msebenzisi kuya kususa amalungelo omnini, ngoko ke abanakukwazi ukususa abalawuli okanye benze abanye abanini."
 }
