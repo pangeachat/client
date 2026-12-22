@@ -13,6 +13,11 @@ import 'package:fluffychat/features/quests/activity_family.dart';
 /// admin-dash doc, "Teacher surfaces in the client").
 const int kDefaultXpToCompleteObjective = 1000;
 
+/// The XP a new course is created asking for on each Can-Do (admin-dash#569).
+/// Saved on the course, so [kDefaultXpToCompleteObjective] still holds for
+/// every course made before this that never set a number.
+const int kNewCourseXpToCompleteObjective = 2000;
+
 /// What one awarded activity goal — a checkmark — pays into the session's
 /// activity XP, flat. Goals guide the conversation and reward it; the XP is
 /// what completes the Mission (quests.instructions.md, "What fills a
