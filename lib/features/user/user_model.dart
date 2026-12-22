@@ -455,11 +455,11 @@ class Profile {
   final UserToolSettings toolSettings;
   final InstructionSettings instructionSettings;
 
-  const Profile({
+  Profile({
     required this.userSettings,
     this.toolSettings = const UserToolSettings(),
-    this.instructionSettings = const InstructionSettings(),
-  });
+    InstructionSettings? instructionSettings,
+  }) : instructionSettings = instructionSettings ?? InstructionSettings();
 
   /// Load an instance of profile from the client's account data.
   static Profile? fromAccountData(Map<String, Object?>? profileData) {
