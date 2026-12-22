@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/features/quests/activity_family.dart';
 import 'package:fluffychat/features/quests/can_do_totals.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
@@ -27,15 +28,19 @@ void main() {
         goalsAt: null,
       );
 
-  SessionXp saved(String activityId, String roomId, String? canDoId) =>
-      SessionXp(
-        activityId: activityId,
-        roomId: roomId,
-        goalXp: 0,
-        goalsAt: null,
-        hasSavedCanDo: true,
-        savedCanDoId: canDoId,
-      );
+  SessionXp saved(
+    String activityId,
+    String roomId,
+    String? canDoId, {
+    int goalXp = 0,
+  }) => SessionXp(
+    activityId: activityId,
+    roomId: roomId,
+    goalXp: goalXp,
+    goalsAt: null,
+    hasSavedCanDo: true,
+    savedCanDoId: canDoId,
+  );
 
   // Both courses list the same activity under different Can-Dos too.
   final spanish = course('!spanish', {
@@ -55,6 +60,54 @@ void main() {
     );
     expect(totals.xpOf('order').total, 300);
     expect(totals.xpOf('greet').total, 0);
+  });
+
+  test('all of a session\'s XP follows the Can-Do it saved: messages, goals '
+      'and the practice done in it', () {
+    final totals = CanDoTotals.of(
+      sessions: [saved('market', '!s', 'order', goalXp: 100)],
+      courses: [spanish, evening],
+      chatXpByRoom: {'!s': 300},
+      practiceXpByRoom: {'!s': 25},
+    );
+    final order = totals.xpOf('order');
+    expect((order.chat, order.goals, order.practice), (300, 100, 25));
+    expect(totals.xpOf('greet').total, 0);
+  });
+
+  test('a session of a course\'s copy counts once toward the Can-Do of the '
+      'activity it stands for', () {
+    final totals = CanDoTotals.of(
+      sessions: [
+        older('market', '!original', goalXp: 500),
+        older('marketCopy', '!copy'),
+        older('cafe', '!cafe', goalXp: 100),
+      ],
+      courses: [
+        // The course shows its copy in the original's place.
+        CourseLoOutline(
+          courseId: '!copied',
+          orderedLoIds: const ['order'],
+          activityIdsByLo: const {
+            'order': {'marketCopy', 'cafe'},
+          },
+          credit: CourseCredit(
+            family: activityFamily(const [
+              ListedActivity(
+                activityId: 'marketCopy',
+                familyIds: ['market', 'marketCopy'],
+              ),
+              ListedActivity(activityId: 'cafe'),
+            ]),
+          ),
+        ),
+        // Another course still shows the original there.
+        spanish,
+      ],
+      chatXpByRoom: {'!original': 700, '!copy': 300},
+    );
+    final order = totals.xpOf('order');
+    expect((order.chat, order.goals), (1000, 600));
   });
 
   test('a saved Can-Do no joined course has still counts', () {
