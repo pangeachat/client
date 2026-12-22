@@ -7272,5 +7272,9 @@
     "sessionXpBoardLoadFailed": "Couldn't load everyone's XP. Each learner's appears once they earn more.",
     "@sessionXpBoardLoadFailed": {
         "description": "Note under the session XP list when the other learners' XP could not be loaded; their XP shows again the next time each of them earns XP."
+    },
+    "goalMet": "Goal met",
+    "@goalMet": {
+        "description": "A row in the Level page's list of what earned the learner XP: they met one of their goals in an activity. The XP it earned stands at the end of the row."
     }
 }
