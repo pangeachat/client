@@ -1971,7 +1971,7 @@
     "inviteDesc": "Sa pamamagitan ng username, code, o link",
     "editCourseDesc": "Dito maaari mong i-edit ang pamagat ng kurso, paglalarawan, atbp.",
     "permissionsDesc": "Itakda ang mga pahintulot tulad ng kung sino ang maaaring mag-imbita ng mga user, magpadala ng mga mensahe, lumikha ng mga usapan, atbp.",
-    "deleteDesc": "Tanging mga admin lamang ang maaaring magtanggal ng kurso. Ito ay isang mapanirang aksyon na nag-aalis ng lahat ng mga user at nagtatanggal ng lahat ng napiling usapan sa loob ng kurso. Mag-ingat sa pagproseso.",
+    "deleteDesc": "Ang may-ari lang ng kurso ang puwedeng mag-delete ng kurso. Ito ay isang mapanirang aksyon na nagtatanggal sa lahat ng user at nagde-delete sa lahat ng napiling chat sa loob ng kurso. Magpatuloy nang may pag-iingat.",
     "whatNow": "Ano na ngayon?",
     "chooseNextActivity": "Piliin ang iyong susunod na aktibidad!",
     "letsGo": "Tara na",
@@ -2043,7 +2043,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-21 12:13:03.447496",
+    "@@last_modified": "2026-12-21 14:04:03.378974",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10046,7 +10046,6 @@
     "welcome": "Maligayang pagdating",
     "courseRequest": "Hiling sa kurso",
     "onboarding": "Pagsasanay",
-    "selectImageFromDevice": "Pumili ng larawan mula sa aparato",
     "dinoAvatarLabel": "Isang dinosaur na may salamin sa mata",
     "bearAvatarLabel": "Isang magiliw na oso",
     "squidAvatarLabel": "Isang pusit na may suot na headphone",
@@ -10081,10 +10080,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10276,7 +10271,7 @@
     "audioOnMessageClickToolName": "Sa pag-click ng mensahe",
     "audioOnMessageClickDescription": "Basahin nang malakas ang isang mensahe sa iyong target na wika kapag nag-click ka rito.",
     "audioSettingDisabledTitle": "Naka-disable ang audio ng {toolName}",
-    "audioSettingDisabledBody": "Puwede mong i-enable ang audio ng {toolName} sa iyong mga setting ng pag-aaral",
+    "audioSettingDisabledBody": "Puwede mong i-enable ang audio ng {toolName} sa iyong mga setting ng audio",
     "audioSettingDisabledEnable": "I-enable",
     "rejoinedTheActivity": "🔄 Muling sumali si {username} sa aktibidad na ito",
     "shareAnalytics": "Ibahagi ang Analytics",
@@ -10584,8 +10579,6 @@
     "filteredNetworkMapBlocked": "Hinarangan ng network na ito ang mapa.",
     "callFullScreenTitle": "Hayaang mag-ring nang full screen ang mga tawag",
     "callFullScreenMessage": "May pumasok na tawag habang sarado ang Pangea Chat, pero maliit na notification lang ang naipakita ng iyong telepono para dito. Payagan ang full-screen na tawag para sa susunod na ring sa iyong buong screen, kahit naka-lock ang iyong telepono.",
-    "callMicrophoneTitle": "Gamitin ang iyong mikropono para sa mga tawag",
-    "callMicrophoneMessage": "Kailangan ng Pangea Chat ang iyong mikropono para sa mga tawag, kasama ang mga tawag na sinasagot mo mula sa lock screen.",
     "callMicrophoneOffTitle": "Hindi nakakonekta ang iyong tawag",
     "callMicrophoneOffMessage": "Hindi magagamit ng Pangea Chat ang iyong mikropono. I-tap para i-on ito sa Settings.",
     "goalsCompletedOfTotal": "{earned} sa {total} layunin ang nakumpleto",
@@ -10893,5 +10886,28 @@
     "activityCallAcceptChatRequest": "Tanggapin ang kahilingan sa chat",
     "courseCanDoListUnavailable": "Hindi available ang listahan ng {canDo} ng kursong ito sa ngayon. Subukang muli maya-maya.",
     "courseCanDoListUnreadable": "Hindi mabasa ang listahan ng {canDo} ng kursong ito.",
-    "cancelDescriptionPlanNotStarted": "Hindi pa nagsisimula ang iyong bayad na plano, kaya hindi ka sisingilin. Magpapatuloy ang iyong libreng trial hanggang {date}."
+    "cancelDescriptionPlanNotStarted": "Hindi pa nagsisimula ang iyong bayad na plano, kaya hindi ka sisingilin. Magpapatuloy ang iyong libreng trial hanggang {date}.",
+    "callMicrophoneAskMessage": "Kailangan ng Pangea Chat ang iyong mikropono para sa mga tawag. I-tap para payagan ito.",
+    "modeTipVoiceMessage": "Subukang magpadala ng voice message: ang mga salitang sinasalita ay nakakakuha ng dagdag na XP.",
+    "modeTipWordEmoji": "I-tap ang isang salita at lagyan ito ng emoji para makakuha ng dagdag na XP.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Ang pinakamahusay na boses na mahahanap namin para sa iyo",
+    "deviceVoicesHeader": "Sa device na ito",
+    "deviceVoicesNote": "Para sa mga salita at read-aloud. Ang pindutan ng Listen ay nagpapanatili ng boses ng Pangea.",
+    "serverVoicesHeader": "Mga boses ng Pangea",
+    "voiceSample": "Kumusta! Ganito ang tunog ko.",
+    "playVoiceSample": "Mag-play ng sample",
+    "noDeviceVoices": "Walang boses na {language} ang device na ito.",
+    "addYourPhoto": "Idagdag ang iyong larawan",
+    "safeProfilePhotoTip": "Pumili ng larawan na masaya kang makita ng mga kaklase. Hindi kailangang mukha mo.",
+    "aboutMeSuggestion": "Ano ang gusto mong pag-usapan? Mga libangan, pagkain, musika, plano sa paglalakbay…",
+    "completeProfileNudge": "Magdagdag ng larawan at bio para makilala ka ng mga kasosyo.",
+    "orPickAnAvatar": "o pumili ng avatar",
+    "deviceOutOfStorageTitle": "Naubusan ng storage ang iyong device",
+    "deviceOutOfStorageBody": "Kailangan ng Pangea Chat ng libreng espasyo para mabuksan ang iyong mga chat. Burahin ang mga litrato, video, o app na hindi mo kailangan, pagkatapos ay i-tap ang {button}.",
+    "deviceStorageFailedTitle": "Hindi mabuksan ng Pangea Chat ang iyong mga chat",
+    "deviceStorageFailedBody": "May pumigil sa Pangea Chat na buksan ang data na na-save nito. I-tap ang {button}. Kung hindi ito gumana, i-restart ang iyong device at buksan muli ang Pangea Chat.",
+    "owner": "May-ari",
+    "makeOwnerDescription": "Kapag ginawa mong may-ari ang user na ito, maaari nilang alisin ang mga admin at gumawa ng iba pang may-ari, at maaaring hindi mo na ito mabawi.",
+    "removeOwnerDescription": "Ang pagbaba ng antas ng pahintulot ng user na ito ay magtatanggal ng mga pribilehiyo ng may-ari, kaya hindi na nila maaaring tanggalin ang mga admin o gumawa ng iba pang may-ari."
 }

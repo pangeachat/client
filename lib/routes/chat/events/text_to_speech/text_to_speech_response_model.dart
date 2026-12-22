@@ -42,11 +42,16 @@ class TextToSpeechResponseModel extends BaseResponse {
     "tts_tokens": List<dynamic>.from(ttsTokens.map((x) => x.toJson())),
   };
 
-  PangeaAudioEventData toPangeaAudioEventData(String text, String langCode) {
+  PangeaAudioEventData toPangeaAudioEventData(
+    String text,
+    String langCode, {
+    String? voice,
+  }) {
     return PangeaAudioEventData(
       text: text,
       langCode: langCode,
       tokens: ttsTokens,
+      voice: voice,
     );
   }
 }
@@ -89,10 +94,15 @@ class PangeaAudioEventData {
   final String langCode;
   final List<TTSToken> tokens;
 
+  /// The server voice a learner picked for this audio, or null for the voice
+  /// choreo picked, as all audio saved before #10025 was.
+  final String? voice;
+
   PangeaAudioEventData({
     required this.text,
     required this.langCode,
     required this.tokens,
+    this.voice,
   });
 
   factory PangeaAudioEventData.fromJson(dynamic json) => PangeaAudioEventData(
@@ -103,11 +113,13 @@ class PangeaAudioEventData {
           .map((x) => TTSToken.fromJson(x))
           .toList(),
     ),
+    voice: json['voice'] as String?,
   );
 
   Map<String, dynamic> toJson() => {
     ChoreoConstants.text: text,
     ModelKey.langCode: langCode,
+    if (voice != null) 'voice': voice,
     ModelKey.tokens: List<Map<String, dynamic>>.from(
       tokens.map((x) => x.toJson()),
     ),

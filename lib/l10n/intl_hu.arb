@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-21 12:13:04.649731",
+    "@@last_modified": "2026-12-21 14:04:04.965038",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -3349,7 +3349,7 @@
     "inviteDesc": "Felhasználónév, kód vagy link alapján",
     "editCourseDesc": "Itt szerkesztheted a kurzus címét, leírását stb.",
     "permissionsDesc": "Állíts be jogosultságokat, például ki küldhet meghívókat, üzeneteket, csoportokat hozhat létre stb.",
-    "deleteDesc": "Csak az adminok törölhetnek kurzust. Ez egy destruktív művelet, amely minden felhasználót eltávolít és törli az összes kiválasztott csoportot a kurzuson belül. Légy óvatos.",
+    "deleteDesc": "Csak a kurzus tulajdonosa törölhet kurzust. Ez egy visszafordíthatatlan művelet, amely eltávolítja az összes felhasználót és törli az összes kiválasztott csevegést a kurzuson belül. Óvatosan járjon el.",
     "whatNow": "Most mi?",
     "chooseNextActivity": "Válaszd ki a következő tevékenységet!",
     "letsGo": "Indulj el",
@@ -9295,7 +9295,6 @@
     "welcome": "Üdvözöljük",
     "courseRequest": "Tanfolyam kérelem",
     "onboarding": "Bevezetés",
-    "selectImageFromDevice": "Kép kiválasztása az eszközről",
     "dinoAvatarLabel": "Egy napszemüveges dinoszaurusz",
     "bearAvatarLabel": "Egy barátságos medve",
     "squidAvatarLabel": "Fejhallgatót viselő tintahal",
@@ -9330,10 +9329,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9525,7 +9520,7 @@
     "audioOnMessageClickToolName": "Üzenetre kattintva",
     "audioOnMessageClickDescription": "Felolvassa az üzenetet a célnyelven, ha rákattint.",
     "audioSettingDisabledTitle": "{toolName} hang letiltva",
-    "audioSettingDisabledBody": "A {toolName} hangot a tanulási beállításokban engedélyezheti",
+    "audioSettingDisabledBody": "Engedélyezheti a(z) {toolName} hangot a hangbeállításaiban",
     "audioSettingDisabledEnable": "Engedélyezés",
     "rejoinedTheActivity": "🔄 {username} újra csatlakozott ehhez a tevékenységhez",
     "shareAnalytics": "Analitika megosztása",
@@ -9833,8 +9828,6 @@
     "filteredNetworkMapBlocked": "Ez a hálózat blokkolja a térképet.",
     "callFullScreenTitle": "Hívások teljes képernyőn",
     "callFullScreenMessage": "Hívás érkezett, miközben a Pangea Chat zárva volt, de a telefon csak egy kis értesítést tudott megjeleníteni róla. Engedélyezze a teljes képernyős hívásokat, hogy a következő hívás a teljes képernyőn jelenjen meg, még akkor is, ha a telefon zárolva van.",
-    "callMicrophoneTitle": "Használja a mikrofonját hívásokhoz",
-    "callMicrophoneMessage": "A Pangea Chatnek szüksége van a mikrofonjára a hívásokhoz, beleértve a zárolási képernyőről fogadott hívásokat is.",
     "callMicrophoneOffTitle": "A hívás nem jött létre",
     "callMicrophoneOffMessage": "A Pangea Chat nem tudja használni a mikrofonját. Koppintson ide a beállításokban való bekapcsoláshoz.",
     "goalsCompletedOfTotal": "{earned}/{total} cél teljesítve",
@@ -10142,5 +10135,28 @@
     "activityCallAcceptChatRequest": "Csevegési kérelem elfogadása",
     "courseCanDoListUnavailable": "A kurzus {canDo} listája jelenleg nem érhető el. Próbálja meg később.",
     "courseCanDoListUnreadable": "A kurzus {canDo} listája nem olvasható.",
-    "cancelDescriptionPlanNotStarted": "A fizetős csomagod még nem indult el, így nem terhelünk meg. Az ingyenes próbaverziód {date}-ig folytatódik."
+    "cancelDescriptionPlanNotStarted": "A fizetős csomagod még nem indult el, így nem terhelünk meg. Az ingyenes próbaverziód {date}-ig folytatódik.",
+    "callMicrophoneAskMessage": "A Pangea Chat-nek szüksége van a mikrofonodra a hívásokhoz. Koppints az engedélyezéshez.",
+    "modeTipVoiceMessage": "Próbálj meg hangüzenetet küldeni: a kimondott szavakért extra XP jár.",
+    "modeTipWordEmoji": "Koppints egy szóra, és adj hozzá egy emojit, hogy extra XP-t szerezz.",
+    "voiceAuto": "Automatikus",
+    "voiceAutoDescription": "A legjobb hang, amit találunk neked",
+    "deviceVoicesHeader": "Ezen az eszközön",
+    "deviceVoicesNote": "Szavakhoz és felolvasáshoz. A Hallgatás gomb megtartja a Pangea hangot.",
+    "serverVoicesHeader": "Pangea hangok",
+    "voiceSample": "Szia! Így hangzom.",
+    "playVoiceSample": "Minta lejátszása",
+    "noDeviceVoices": "Ez az eszköz nem rendelkezik {language} hangokkal.",
+    "addYourPhoto": "Fénykép hozzáadása",
+    "safeProfilePhotoTip": "Válassz egy fotót, amit szívesen megmutatsz az osztálytársaidnak. Nem kell, hogy az arcod legyen rajta.",
+    "aboutMeSuggestion": "Miről szeretsz beszélgetni? Hobbi, ételek, zene, utazási tervek…",
+    "completeProfileNudge": "Adj hozzá egy fotót és egy bemutatkozást, hogy a partnerek megismerhessenek.",
+    "orPickAnAvatar": "vagy válassz avatart",
+    "deviceOutOfStorageTitle": "Nincs elég tárhely a készülékén",
+    "deviceOutOfStorageBody": "A Pangea Chatnek szabad helyre van szüksége a csevegések megnyitásához. Törölje a nem szükséges fényképeket, videókat vagy alkalmazásokat, majd koppintson a {button} gombra.",
+    "deviceStorageFailedTitle": "A Pangea Chat nem tudja megnyitni a csevegéseit",
+    "deviceStorageFailedBody": "Valami megakadályozta ezen az eszközön, hogy a Pangea Chat megnyissa a mentett adatokat. Koppintson a {button} gombra. Ha ez nem működik, indítsa újra az eszközt, és nyissa meg újra a Pangea Chatet.",
+    "owner": "Tulajdonos",
+    "makeOwnerDescription": "Ha ezt a felhasználót tulajdonossá teszi, eltávolíthatja az adminisztrátorokat és más tulajdonosokat is kinevezhet, és előfordulhat, hogy ezt nem tudja visszavonni.",
+    "removeOwnerDescription": "A felhasználó jogosultsági szintjének csökkentése megszünteti a tulajdonosi jogosultságokat, így többé nem távolíthat el adminisztrátorokat, és nem tehet másokat tulajdonossá."
 }

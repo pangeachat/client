@@ -4,8 +4,10 @@ import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
+import 'package:path/path.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/flutter_matrix_dart_sdk_database/builder.dart';
 import '../../utils/store_open_counter.dart';
 
@@ -77,6 +79,45 @@ void main() {
       2,
       reason: 'a persistent failure must stop after one retry',
     );
+  });
+
+  test('says when it deleted the database file it could not open', () async {
+    final directory = await matrixDatabaseDirectory();
+    final file = File(join(directory.path, 'builder_retry_test.sqlite'));
+    await file.writeAsString('not a database');
+    var deletions = 0;
+    var attempts = 0;
+
+    await flutterMatrixSdkDatabaseBuilder(
+      'builder_retry_test',
+      onDeleted: () => deletions++,
+      constructDatabase: (_) async {
+        if (++attempts == 1) throw Exception('first open fails');
+        return workingDatabase();
+      },
+    );
+
+    expect(deletions, 1);
+    expect(await file.exists(), isFalse);
+  });
+
+  test('a failure met again by a later open is reported once', () async {
+    ErrorHandler.resetReportedOnceKeysForTest();
+
+    for (var i = 0; i < 2; i++) {
+      await expectLater(
+        flutterMatrixSdkDatabaseBuilder(
+          'builder_retry_test',
+          constructDatabase: (_) async => throw Exception('open fails'),
+        ),
+        throwsA(isA<Exception>()),
+      );
+    }
+
+    expect(ErrorHandler.reportedOnceKeysForTest, {
+      'database_open_failed:builder_retry_test',
+      'database_open_retry_failed:builder_retry_test',
+    });
   });
 
   test('does not retry when the first open succeeds', () async {

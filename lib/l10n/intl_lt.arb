@@ -2865,7 +2865,7 @@
     "inviteDesc": "Per vartotojo vardą, kodą ar nuorodą",
     "editCourseDesc": "Čia galite redaguoti kurso pavadinimą, aprašymą ir kt.",
     "permissionsDesc": "Nustatykite leidimus, pvz., kas gali pakviesti naudotojus, siųsti žinutes, kurti pokalbius ir kt.",
-    "deleteDesc": "Tik tik administratori gali ištrinti kursą. Tai yra destruktyvus veiksmas, kuris pašalina visus naudotojus ir ištrina visus pasirinktus pokalbius kurse. Būkite atsargūs.",
+    "deleteDesc": "Tik kurso savininkas gali ištrinti kursą. Tai yra destruktyvus veiksmas, kuris pašalina visus vartotojus ir ištrina visus pasirinktus pokalbius kurse. Elkitės atsargiai.",
     "whatNow": "Kas dabar?",
     "chooseNextActivity": "Pasirinkite savo kitą veiklą!",
     "letsGo": "Pradėkime",
@@ -2926,7 +2926,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-21 12:13:06.540477",
+    "@@last_modified": "2026-12-21 14:04:08.382226",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9967,7 +9967,6 @@
     "welcome": "Sveiki atvykę",
     "courseRequest": "Kurso prašymas",
     "onboarding": "Įvedimas",
-    "selectImageFromDevice": "Pasirinkite vaizdą iš įrenginio",
     "dinoAvatarLabel": "Dinozauras su akinių nuo saulės",
     "bearAvatarLabel": "Draugiškas lokys",
     "squidAvatarLabel": "Kalmaras su ausinėmis",
@@ -10002,10 +10001,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10197,7 +10192,7 @@
     "audioOnMessageClickToolName": "Paspaudus žinutę",
     "audioOnMessageClickDescription": "Perskaityti žinutę garsiai jūsų tiksline kalba, kai ją paspausite.",
     "audioSettingDisabledTitle": "{toolName} garsas išjungtas",
-    "audioSettingDisabledBody": "Galite įjungti {toolName} garsą savo mokymosi nustatymuose",
+    "audioSettingDisabledBody": "Galite įjungti {toolName} garsą savo garso nustatymuose",
     "audioSettingDisabledEnable": "Įjungti",
     "rejoinedTheActivity": "🔄 {username} vėl prisijungė prie šios veiklos",
     "shareAnalytics": "Bendrinti analizę",
@@ -10505,8 +10500,6 @@
     "filteredNetworkMapBlocked": "Šis tinklas blokuoja žemėlapį.",
     "callFullScreenTitle": "Leisti skambučiams skambėti per visą ekraną",
     "callFullScreenMessage": "Skambutis atėjo, kai „Pangea Chat“ buvo uždaryta, tačiau jūsų telefonas galėjo rodyti tik nedidelį pranešimą apie jį. Leiskite skambučiams skambėti per visą ekraną, kad kitas skambutis skambėtų per visą ekraną, net kai jūsų telefonas yra užrakintas.",
-    "callMicrophoneTitle": "Naudokite mikrofoną skambučiams",
-    "callMicrophoneMessage": "„Pangea Chat“ reikalingas jūsų mikrofonas skambučiams, įskaitant tuos, kuriuos atsiliepiate iš užrakinimo ekrano.",
     "callMicrophoneOffTitle": "Nepavyko prisijungti prie skambučio",
     "callMicrophoneOffMessage": "„Pangea Chat“ negali naudoti jūsų mikrofono. Bakstelėkite, kad įjungtumėte jį nustatymuose.",
     "goalsCompletedOfTotal": "Įvykdyta {earned} iš {total} tikslų",
@@ -10814,5 +10807,28 @@
     "activityCallAcceptChatRequest": "Priimti pokalbio užklausą",
     "courseCanDoListUnavailable": "Šio kurso {canDo} sąrašas šiuo metu nepasiekiamas. Bandykite dar kartą po akimirkos.",
     "courseCanDoListUnreadable": "Šio kurso {canDo} sąrašo negalima perskaityti.",
-    "cancelDescriptionPlanNotStarted": "Jūsų mokamas planas dar neprasidėjo, todėl mokestis nebus nuskaičiuotas. Jūsų nemokamas bandomasis laikotarpis tęsis iki {date}."
+    "cancelDescriptionPlanNotStarted": "Jūsų mokamas planas dar neprasidėjo, todėl mokestis nebus nuskaičiuotas. Jūsų nemokamas bandomasis laikotarpis tęsis iki {date}.",
+    "callMicrophoneAskMessage": "„Pangea Chat“ reikalingas jūsų mikrofonas skambučiams. Bakstelėkite, kad leistumėte.",
+    "modeTipVoiceMessage": "Pabandykite siųsti balso pranešimą: ištarti žodžiai uždirba papildomų XP.",
+    "modeTipWordEmoji": "Bakstelėkite žodį ir suteikite jam jaustuką, kad uždirbtumėte papildomų XP.",
+    "voiceAuto": "Automatinis",
+    "voiceAutoDescription": "Geriausias balsas, kurį galime jums rasti",
+    "deviceVoicesHeader": "Šiame įrenginyje",
+    "deviceVoicesNote": "Žodžiams ir skaitymui balsu. Mygtukas „Klausytis“ išlaiko „Pangea“ balsą.",
+    "serverVoicesHeader": "Pangea balsai",
+    "voiceSample": "Sveiki! Štai kaip aš skambau.",
+    "playVoiceSample": "Groti pavyzdį",
+    "noDeviceVoices": "Šis įrenginys neturi {language} balsų.",
+    "addYourPhoto": "Pridėkite savo nuotrauką",
+    "safeProfilePhotoTip": "Pasirinkite nuotrauką, kurią norėtumėte, kad matytų klasės draugai. Tai nebūtinai turi būti jūsų veidas.",
+    "aboutMeSuggestion": "Apie ką mėgstate kalbėti? Pomėgiai, maistas, muzika, kelionių planai...",
+    "completeProfileNudge": "Pridėkite nuotrauką ir biografiją, kad partneriai galėtų jus pažinti.",
+    "orPickAnAvatar": "arba pasirinkite avatarą",
+    "deviceOutOfStorageTitle": "Jūsų įrenginyje trūksta vietos",
+    "deviceOutOfStorageBody": "Kad „Pangea Chat“ atidarytų pokalbius, reikia laisvos vietos. Ištrinkite nuotraukas, vaizdo įrašus ar programas, kurių jums nereikia, tada bakstelėkite {button}.",
+    "deviceStorageFailedTitle": "„Pangea Chat“ negali atidaryti jūsų pokalbių",
+    "deviceStorageFailedBody": "Kažkas šiame įrenginyje neleido „Pangea Chat“ atidaryti išsaugotų duomenų. Bakstelėkite {button}. Jei tai nepadeda, iš naujo paleiskite įrenginį ir vėl atidarykite „Pangea Chat“.",
+    "owner": "Savininkas",
+    "makeOwnerDescription": "Paskyrę šį naudotoją savininku, jis galės pašalinti administratorius ir paskirti kitus savininkus, o jūs galite nebegalėti to anuliuoti.",
+    "removeOwnerDescription": "Sumažinus šio naudotojo leidimų lygį, bus panaikintos savininko privilegijos, todėl jis nebegalės pašalinti administratorių ar paskirti kitų savininkų."
 }

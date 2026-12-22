@@ -3468,12 +3468,12 @@
     "listenFirstDescription": "When Listen First is on, one click just plays audio and double-click selects the option.",
     "@listenFirstDescription": {
         "type": "text",
-        "description": "Dismissable instruction shown under the choices in the writing assistance card while Listen First is on, explaining the one-click/double-click split. Also the Listen First row's subtitle in the audio section of learning settings."
+        "description": "Dismissable instruction shown under the choices in the writing assistance card while Listen First is on, explaining the one-click/double-click split. Also the Listen First row's subtitle in Audio settings."
     },
     "listenFirstNeedsChoiceAudio": "Turn on Choices audio to use Listen First.",
     "@listenFirstNeedsChoiceAudio": {
         "type": "text",
-        "description": "Subtitle on the disabled Listen First row in learning settings, shown when the Choices audio toggle is off and Listen First would have nothing to play."
+        "description": "Subtitle on the disabled Listen First row in Audio settings, shown when the Choices audio toggle is off and Listen First would have nothing to play."
     },
     "trialPeriodExpired": "Your trial period has expired",
     "translations": "translations",
@@ -3710,17 +3710,9 @@
     "@callNotificationsMissedMessage": {
         "description": "Android only. Body of the explanation shown after a call could not ring because notifications were off, before Android's own notifications prompt."
     },
-    "callMicrophoneTitle": "Use your microphone for calls",
-    "@callMicrophoneTitle": {
-        "description": "iPhone only. Title of the one-time explanation shown before iOS asks for the microphone, so calls answered later from the lock screen can connect."
-    },
-    "callMicrophoneMessage": "Pangea Chat needs your microphone for calls, including calls you answer from the lock screen.",
-    "@callMicrophoneMessage": {
-        "description": "iPhone only. Body of the one-time explanation shown before iOS's own microphone prompt."
-    },
     "callMicrophoneOffTitle": "Your call didn't connect",
     "@callMicrophoneOffTitle": {
-        "description": "iPhone only. Title of the notification shown when the learner answered a call but the microphone is turned off for Pangea Chat in iOS Settings."
+        "description": "iPhone only. Title of the notification shown when the learner answered a call that could not connect because Pangea Chat cannot use the microphone."
     },
     "callMicrophoneOffMessage": "Pangea Chat can't use your microphone. Tap to turn it on in Settings.",
     "@callMicrophoneOffMessage": {
@@ -3982,7 +3974,7 @@
             }
         }
     },
-    "audioSettingDisabledBody": "You can enable {toolName} audio in your learning settings",
+    "audioSettingDisabledBody": "You can enable {toolName} audio in your audio settings",
     "@audioSettingDisabledBody": {
         "type": "String",
         "placeholders": {
@@ -4247,7 +4239,7 @@
     "inviteDesc": "By username, by code or link",
     "editCourseDesc": "Here you can edit course title, description, etc.",
     "permissionsDesc": "Set permissions such as who can invite users, send messages, create chats, etc.",
-    "deleteDesc": "Only admins can delete a course. This is a destructive action which removes all users and deletes all selected chats within the course. Proceed with caution.",
+    "deleteDesc": "Only the course owner can delete a course. This is a destructive action which removes all users and deletes all selected chats within the course. Proceed with caution.",
     "whatNow": "What now?",
     "chooseNextActivity": "Choose your next activity!",
     "letsGo": "Let's go",
@@ -5450,7 +5442,6 @@
     },
     "notYou": "Not you?",
     "userRole": "Role",
-    "selectImageFromDevice": "Select image from device",
     "dinoAvatarLabel": "A dinosaur with sunglasses",
     "bearAvatarLabel": "A friendly bear",
     "squidAvatarLabel": "A squid wearing headphones",
@@ -7179,6 +7170,108 @@
         "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
         "placeholders": {
             "canDo": {
+                "type": "String"
+            }
+        }
+    },
+    "owner": "Owner",
+    "@owner": {
+        "description": "The role of whoever created a course: an admin who can also remove admins and make other owners."
+    },
+    "makeOwnerDescription": "Once you make this user an owner, they can remove admins and make other owners, and you may not be able to undo this.",
+    "@makeOwnerDescription": {},
+    "removeOwnerDescription": "Lowering this user's permission level will remove owner privileges, so they can no longer remove admins or make other owners.",
+    "callMicrophoneAskMessage": "Pangea Chat needs your microphone for calls. Tap to allow it.",
+    "@callMicrophoneAskMessage": {
+        "description": "iPhone only. Body of the same notification when iOS has never asked for the microphone, as when the first call comes before any other microphone use. Tapping it opens Pangea Chat, which shows iOS's own microphone prompt."
+    },
+    "modeTipVoiceMessage": "Try sending a voice message: spoken words earn extra XP.",
+    "@modeTipVoiceMessage": {
+        "description": "Small closable tip above the message box in an activity, shown to a learner who has only typed so far"
+    },
+    "modeTipWordEmoji": "Tap a word and give it an emoji to earn extra XP.",
+    "@modeTipWordEmoji": {
+        "description": "Small closable tip above the message box in an activity, pointing a subscriber to the emoji choice on a word's card"
+    },
+    "voiceAuto": "Auto",
+    "@voiceAuto": {
+        "description": "Voice picker: let the app choose the voice"
+    },
+    "voiceAutoDescription": "The best voice we can find for you",
+    "@voiceAutoDescription": {
+        "description": "Voice picker: what Auto does"
+    },
+    "deviceVoicesHeader": "On this device",
+    "@deviceVoicesHeader": {
+        "description": "Voice picker: heading over the device's own voices"
+    },
+    "deviceVoicesNote": "For words and read-aloud. The Listen button keeps a Pangea voice.",
+    "@deviceVoicesNote": {
+        "description": "Voice picker: where a device voice is used"
+    },
+    "serverVoicesHeader": "Pangea voices",
+    "@serverVoicesHeader": {
+        "description": "Voice picker: heading over the server voices, Pro only"
+    },
+    "voiceSample": "Hello! This is how I sound.",
+    "@voiceSample": {
+        "description": "Spoken as a voice sample, in the learner's target language"
+    },
+    "playVoiceSample": "Play a sample",
+    "@playVoiceSample": {
+        "description": "Voice picker: button that plays a voice sample"
+    },
+    "noDeviceVoices": "This device has no {language} voices.",
+    "@noDeviceVoices": {
+        "description": "Voice picker: the device has no voice for the target language",
+        "placeholders": {
+            "language": {
+                "type": "String"
+            }
+        }
+    },
+    "aboutMeSuggestion": "What do you like to talk about? Hobbies, food, music, travel plans…",
+    "@aboutMeSuggestion": {
+        "description": "Example text in the empty bio field, suggesting topics that give a conversation partner something to talk about."
+    },
+    "addYourPhoto": "Add your photo",
+    "@addYourPhoto": {
+        "description": "Button on the sign-up profile page that opens the device's photos to pick a profile picture."
+    },
+    "orPickAnAvatar": "or pick an avatar",
+    "@orPickAnAvatar": {
+        "description": "Shown above the row of preset avatars, as the alternative to adding your own photo."
+    },
+    "safeProfilePhotoTip": "Pick a photo you're happy for classmates to see. It doesn't have to be your face.",
+    "@safeProfilePhotoTip": {
+        "description": "Safety guidance under the profile picture choices on the sign-up profile page."
+    },
+    "completeProfileNudge": "Add a photo and a bio so partners can get to know you.",
+    "@completeProfileNudge": {
+        "description": "Reminder on the learner's own profile page while they have no photo of their own or no bio."
+    },
+    "deviceOutOfStorageTitle": "Your device is out of storage",
+    "@deviceOutOfStorageTitle": {
+        "description": "Title of the screen shown at launch instead of the app when the device has no free space left to save the app's data."
+    },
+    "deviceOutOfStorageBody": "Pangea Chat needs some free space to open your chats. Delete photos, videos or apps you don't need, then tap {button}.",
+    "@deviceOutOfStorageBody": {
+        "description": "Shown under deviceOutOfStorageTitle. {button} is the label of the button below it (tryAgain), so keep it exactly as is.",
+        "placeholders": {
+            "button": {
+                "type": "String"
+            }
+        }
+    },
+    "deviceStorageFailedTitle": "Pangea Chat can't open your chats",
+    "@deviceStorageFailedTitle": {
+        "description": "Title of the screen shown at launch instead of the app when the app cannot open or save the data it keeps on the device, for a reason other than a full device."
+    },
+    "deviceStorageFailedBody": "Something on this device stopped Pangea Chat from opening the data it saved. Tap {button}. If that doesn't work, restart your device and open Pangea Chat again.",
+    "@deviceStorageFailedBody": {
+        "description": "Shown under deviceStorageFailedTitle. {button} is the label of the button below it (tryAgain), so keep it exactly as is.",
+        "placeholders": {
+            "button": {
                 "type": "String"
             }
         }

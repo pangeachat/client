@@ -127,7 +127,7 @@ class SpanCardState extends State<SpanCard> {
 
   /// Turn Listen First on or off, and remember it.
   ///
-  /// Choice audio is gated by the audio section of learning settings, and a
+  /// Choice audio is gated by its toggle in Audio settings, and a
   /// mode whose whole purpose is audio must not be enterable while that gate
   /// is shut — it would be a toggle that produces silence. The toggle is an
   /// explicit audio affordance, so it says so the way the others do, and

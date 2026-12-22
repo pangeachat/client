@@ -129,26 +129,61 @@ void main() {
         )
         .transform;
 
-    // Connecting, the face looks slowly around; held still, it doesn't.
+    BotFace face() => tester.widget<BotFace>(find.byType(BotFace));
+
+    // Connecting, the face looks slowly around; held still, it doesn't, and
+    // it is the still picture, not the animation with its own idle loop.
     await tester.pumpWidget(host(BotCallAvatarPhase.connecting));
-    expect(tester.widget<BotFace>(find.byType(BotFace)).playEntrance, isFalse);
+    expect(face().animate, isFalse);
+    expect(face().forceColor, BotCallAvatar.brandPurple);
     for (var i = 0; i < 4; i++) {
       await _run(tester, const Duration(milliseconds: 400));
       expect(pose(), Matrix4.identity());
     }
 
-    // Turned off mid-call, the face moves again.
+    // Turned off mid-call, the face moves again, animated, and comes alive
+    // in place rather than dropping in as if the call had just opened.
     tester.platformDispatcher.clearAccessibilityFeaturesTestValue();
     await _run(tester, const Duration(milliseconds: 900));
     expect(pose(), isNot(Matrix4.identity()));
+    expect(face().animate, isTrue);
+    expect(face().playEntrance, isFalse);
 
-    // Turned back on, it settles at once.
+    // Turned back on, it settles at once, on the still picture again.
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(reduceMotion: true);
     await _run(tester, const Duration(milliseconds: 32));
     expect(pose(), Matrix4.identity());
+    expect(face().animate, isFalse);
 
     expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  // The face's own idle loop runs as long as its animation does, so reduced
+  // motion shows the still picture instead (#10243).
+  for (final still in [false, true]) {
+    final face = still ? 'is the still picture' : 'animates and drops in';
+    testWidgets('the face $face (reduce motion: $still)', (tester) async {
+      await tester.pumpWidget(
+        host(BotCallAvatarPhase.connecting, still: still),
+      );
+      final botFace = tester.widget<BotFace>(find.byType(BotFace));
+      expect(botFace.animate, !still);
+      expect(botFace.playEntrance, isTrue);
+      await _run(tester, const Duration(milliseconds: 100));
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
+  // Reconnecting dims the purple, still picture included.
+  testWidgets('the still face wears the reconnecting purple', (tester) async {
+    await tester.pumpWidget(host(BotCallAvatarPhase.reconnecting, still: true));
+    expect(
+      tester.widget<BotFace>(find.byType(BotFace)).forceColor,
+      BotCallAvatar.mutedPurple,
+    );
+    await _run(tester, const Duration(milliseconds: 100));
     await tester.pumpWidget(const SizedBox());
   });
 }

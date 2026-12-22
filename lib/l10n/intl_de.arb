@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-21 12:13:02.549541",
+    "@@last_modified": "2026-12-21 14:04:02.051905",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -3467,7 +3467,7 @@
     "inviteDesc": "Per Benutzername, Code oder Link",
     "editCourseDesc": "Hier können Sie den Kurstitel, die Beschreibung usw. bearbeiten.",
     "permissionsDesc": "Berechtigungen festlegen, z. B. wer Einladungen senden, Nachrichten schicken, Chats erstellen kann usw.",
-    "deleteDesc": "Nur Administratoren können einen Kurs löschen. Dies ist eine zerstörerische Aktion, die alle Benutzer entfernt und alle ausgewählten Chats im Kurs löscht. Bitte vorsichtig vorgehen.",
+    "deleteDesc": "Nur der Kursinhaber kann einen Kurs löschen. Dies ist eine destruktive Aktion, die alle Benutzer entfernt und alle ausgewählten Chats innerhalb des Kurses löscht. Gehen Sie mit Vorsicht vor.",
     "whatNow": "Was jetzt?",
     "chooseNextActivity": "Wählen Sie Ihre nächste Aktivität!",
     "letsGo": "Los geht's",
@@ -9179,7 +9179,6 @@
     "welcome": "Willkommen",
     "courseRequest": "Kursanfrage",
     "onboarding": "Einarbeitung",
-    "selectImageFromDevice": "Bild vom Gerät auswählen",
     "dinoAvatarLabel": "Ein Dinosaurier mit Sonnenbrille",
     "bearAvatarLabel": "Ein freundlicher Bär",
     "squidAvatarLabel": "Ein Tintenfisch mit Kopfhörern",
@@ -9214,10 +9213,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9409,7 +9404,7 @@
     "audioOnMessageClickToolName": "Beim Klicken auf Nachricht",
     "audioOnMessageClickDescription": "Eine Nachricht in Ihrer Zielsprache vorlesen, wenn Sie darauf klicken.",
     "audioSettingDisabledTitle": "{toolName}-Audio deaktiviert",
-    "audioSettingDisabledBody": "Sie können {toolName}-Audio in Ihren Lerneinstellungen aktivieren",
+    "audioSettingDisabledBody": "Sie können {toolName}-Audio in Ihren Audioeinstellungen aktivieren",
     "audioSettingDisabledEnable": "Aktivieren",
     "rejoinedTheActivity": "🔄 {username} ist dieser Aktivität wieder beigetreten",
     "shareAnalytics": "Analysedaten teilen",
@@ -9717,8 +9712,6 @@
     "filteredNetworkMapBlocked": "Dieses Netzwerk blockiert die Karte.",
     "callFullScreenTitle": "Anrufe im Vollbildmodus klingeln lassen",
     "callFullScreenMessage": "Ein Anruf kam herein, während Pangea Chat geschlossen war, aber Ihr Telefon konnte nur eine kleine Benachrichtigung dafür anzeigen. Erlauben Sie Vollbildanrufe, damit der nächste Anruf auf Ihrem gesamten Bildschirm klingelt, auch wenn Ihr Telefon gesperrt ist.",
-    "callMicrophoneTitle": "Mikrofon für Anrufe verwenden",
-    "callMicrophoneMessage": "Pangea Chat benötigt Ihr Mikrofon für Anrufe, einschließlich Anrufe, die Sie vom Sperrbildschirm aus annehmen.",
     "callMicrophoneOffTitle": "Ihr Anruf konnte nicht verbunden werden",
     "callMicrophoneOffMessage": "Pangea Chat kann Ihr Mikrofon nicht verwenden. Tippen Sie hier, um es in den Einstellungen zu aktivieren.",
     "goalsCompletedOfTotal": "{earned} von {total} Zielen erreicht",
@@ -10026,5 +10019,28 @@
     "activityCallAcceptChatRequest": "Chat-Anfrage annehmen",
     "courseCanDoListUnavailable": "Die {canDo}-Liste dieses Kurses ist zurzeit nicht verfügbar. Versuchen Sie es in einem Moment noch einmal.",
     "courseCanDoListUnreadable": "Die {canDo}-Liste dieses Kurses kann nicht gelesen werden.",
-    "cancelDescriptionPlanNotStarted": "Ihr kostenpflichtiger Plan hat noch nicht begonnen, daher wird Ihnen nichts berechnet. Ihre kostenlose Testphase läuft noch bis zum {date}."
+    "cancelDescriptionPlanNotStarted": "Ihr kostenpflichtiger Plan hat noch nicht begonnen, daher wird Ihnen nichts berechnet. Ihre kostenlose Testphase läuft noch bis zum {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat benötigt Ihr Mikrofon für Anrufe. Tippen Sie, um dies zuzulassen.",
+    "modeTipVoiceMessage": "Versuche, eine Sprachnachricht zu senden: gesprochene Wörter bringen zusätzliche XP.",
+    "modeTipWordEmoji": "Tippe auf ein Wort und gib ihm ein Emoji, um zusätzliche XP zu verdienen.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Die beste Stimme, die wir für dich finden können",
+    "deviceVoicesHeader": "Auf diesem Gerät",
+    "deviceVoicesNote": "Für Wörter und Vorlesen. Die Schaltfläche „Anhören“ behält eine Pangea-Stimme bei.",
+    "serverVoicesHeader": "Pangea-Stimmen",
+    "voiceSample": "Hallo! So klinge ich.",
+    "playVoiceSample": "Beispiel abspielen",
+    "noDeviceVoices": "Dieses Gerät hat keine {language}-Stimmen.",
+    "addYourPhoto": "Füge dein Foto hinzu",
+    "safeProfilePhotoTip": "Wähle ein Foto, das deine Klassenkameraden sehen dürfen. Es muss nicht dein Gesicht sein.",
+    "aboutMeSuggestion": "Worüber sprichst du gerne? Hobbys, Essen, Musik, Reisepläne…",
+    "completeProfileNudge": "Füge ein Foto und eine Bio hinzu, damit Partner dich kennenlernen können.",
+    "orPickAnAvatar": "oder wähle einen Avatar",
+    "deviceOutOfStorageTitle": "Ihr Gerät hat keinen Speicherplatz mehr",
+    "deviceOutOfStorageBody": "Pangea Chat benötigt freien Speicherplatz, um Ihre Chats zu öffnen. Löschen Sie Fotos, Videos oder Apps, die Sie nicht benötigen, und tippen Sie dann auf {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat kann Ihre Chats nicht öffnen",
+    "deviceStorageFailedBody": "Etwas auf diesem Gerät hat Pangea Chat daran gehindert, die gespeicherten Daten zu öffnen. Tippen Sie auf {button}. Wenn das nicht funktioniert, starten Sie Ihr Gerät neu und öffnen Sie Pangea Chat erneut.",
+    "owner": "Inhaber",
+    "makeOwnerDescription": "Sobald Sie diesen Benutzer zum Eigentümer ernennen, kann er Administratoren entfernen und andere Eigentümer ernennen, und Sie können dies möglicherweise nicht rückgängig machen.",
+    "removeOwnerDescription": "Durch Herabstufung der Berechtigungsstufe dieses Benutzers werden die Eigentümerrechte entzogen, sodass er keine Administratoren mehr entfernen oder andere Eigentümer ernennen kann."
 }

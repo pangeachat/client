@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-21 12:13:01.761318",
+    "@@last_modified": "2026-12-21 14:04:00.739642",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -3262,7 +3262,7 @@
     "inviteDesc": "عن طريق اسم المستخدم، أو الرمز، أو الرابط",
     "editCourseDesc": "هنا يمكنك تحرير عنوان الدورة، الوصف، إلخ.",
     "permissionsDesc": "حدد الأذونات مثل من يمكنه دعوة المستخدمين، إرسال الرسائل، إنشاء الدردشات، إلخ.",
-    "deleteDesc": "يمكن للمسؤولين فقط حذف الدورة. هذا إجراء تدميري يزيل جميع المستخدمين ويحذف جميع الدردشات المختارة داخل الدورة. تابع بحذر.",
+    "deleteDesc": "يمكن لمالك الدورة التدريبية فقط حذفها. هذا إجراء مدمر يزيل جميع المستخدمين ويحذف جميع الدردشات المحددة داخل الدورة التدريبية. تابع بحذر.",
     "whatNow": "ماذا الآن؟",
     "chooseNextActivity": "اختر نشاطك التالي!",
     "letsGo": "لننطلق",
@@ -9495,7 +9495,6 @@
     "welcome": "مرحبًا",
     "courseRequest": "طلب دورة",
     "onboarding": "الانضمام",
-    "selectImageFromDevice": "اختر صورة من الجهاز",
     "dinoAvatarLabel": "ديناصور يرتدي نظارات شمسية",
     "bearAvatarLabel": "دب ودود",
     "squidAvatarLabel": "حبار يرتدي سماعات",
@@ -9530,10 +9529,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9725,7 +9720,7 @@
     "audioOnMessageClickToolName": "عند النقر على الرسالة",
     "audioOnMessageClickDescription": "قراءة الرسالة بصوت عالٍ بلغتك الهدف عند النقر عليها.",
     "audioSettingDisabledTitle": "تم تعطيل صوت {toolName}",
-    "audioSettingDisabledBody": "يمكنك تمكين صوت {toolName} في إعدادات التعلم الخاصة بك",
+    "audioSettingDisabledBody": "يمكنك تمكين صوت {toolName} في إعدادات الصوت لديك",
     "audioSettingDisabledEnable": "تمكين",
     "rejoinedTheActivity": "🔄 انضم {username} مرة أخرى إلى هذا النشاط",
     "shareAnalytics": "مشاركة التحليلات",
@@ -10033,8 +10028,6 @@
     "filteredNetworkMapBlocked": "هذه الشبكة تحظر الخريطة.",
     "callFullScreenTitle": "السماح للمكالمات بالرنين بملء الشاشة",
     "callFullScreenMessage": "وردت مكالمة بينما كان Pangea Chat مغلقًا، ولكن هاتفك لم يتمكن سوى من عرض إشعار صغير لها. اسمح بالمكالمات بملء الشاشة لكي ترن المكالمة التالية على شاشتك بالكامل، حتى عندما يكون هاتفك مقفلاً.",
-    "callMicrophoneTitle": "استخدم الميكروفون للمكالمات",
-    "callMicrophoneMessage": "يحتاج Pangea Chat إلى الميكروفون الخاص بك للمكالمات، بما في ذلك المكالمات التي تجيب عليها من شاشة القفل.",
     "callMicrophoneOffTitle": "لم يتم توصيل مكالمتك",
     "callMicrophoneOffMessage": "لا يمكن لـ Pangea Chat استخدام الميكروفون الخاص بك. انقر لتشغيله في الإعدادات.",
     "goalsCompletedOfTotal": "{earned} من أصل {total} هدف مكتمل",
@@ -10342,5 +10335,28 @@
     "activityCallAcceptChatRequest": "قبول طلب الدردشة",
     "courseCanDoListUnavailable": "قائمة {canDo} لهذه الدورة غير متاحة حاليًا. حاول مرة أخرى بعد قليل.",
     "courseCanDoListUnreadable": "لا يمكن قراءة قائمة {canDo} لهذه الدورة.",
-    "cancelDescriptionPlanNotStarted": "خطتك المدفوعة لم تبدأ بعد، لذلك لن يتم تحصيل أي رسوم منك. ستستمر تجربتك المجانية حتى {date}."
+    "cancelDescriptionPlanNotStarted": "خطتك المدفوعة لم تبدأ بعد، لذلك لن يتم تحصيل أي رسوم منك. ستستمر تجربتك المجانية حتى {date}.",
+    "callMicrophoneAskMessage": "يحتاج Pangea Chat إلى الميكروفون الخاص بك للمكالمات. انقر للسماح بذلك.",
+    "modeTipVoiceMessage": "جرّب إرسال رسالة صوتية: الكلمات المنطوقة تكسبك نقاط خبرة إضافية.",
+    "modeTipWordEmoji": "اضغط على كلمة وأعطها رمزًا تعبيريًا لكسب نقاط خبرة إضافية.",
+    "voiceAuto": "تلقائي",
+    "voiceAutoDescription": "أفضل صوت يمكننا العثور عليه لك",
+    "deviceVoicesHeader": "على هذا الجهاز",
+    "deviceVoicesNote": "للكلمات والقراءة بصوت عالٍ. زر الاستماع يحتفظ بصوت Pangea.",
+    "serverVoicesHeader": "أصوات Pangea",
+    "voiceSample": "مرحباً! هكذا أبدو.",
+    "playVoiceSample": "تشغيل عينة",
+    "noDeviceVoices": "لا يحتوي هذا الجهاز على أصوات {language}.",
+    "addYourPhoto": "أضف صورتك",
+    "safeProfilePhotoTip": "اختر صورة يسعدك أن يراها زملاؤك. لا يجب أن تكون وجهك.",
+    "aboutMeSuggestion": "ماذا تحب أن تتحدث عنه؟ الهوايات، الطعام، الموسيقى، خطط السفر…",
+    "completeProfileNudge": "أضف صورة وسيرة ذاتية حتى يتمكن الشركاء من التعرف عليك.",
+    "orPickAnAvatar": "أو اختر صورة رمزية",
+    "deviceOutOfStorageTitle": "مساحة تخزين جهازك ممتلئة",
+    "deviceOutOfStorageBody": "يحتاج Pangea Chat إلى بعض المساحة الخالية لفتح محادثاتك. احذف الصور أو مقاطع الفيديو أو التطبيقات التي لا تحتاجها، ثم انقر على {button}.",
+    "deviceStorageFailedTitle": "لا يمكن لـ Pangea Chat فتح محادثاتك",
+    "deviceStorageFailedBody": "منع شيء ما على هذا الجهاز Pangea Chat من فتح البيانات التي حفظها. انقر على {button}. إذا لم ينجح ذلك، أعد تشغيل جهازك وافتح Pangea Chat مرة أخرى.",
+    "owner": "المالك",
+    "makeOwnerDescription": "بمجرد تعيين هذا المستخدم كمالك، يمكنه إزالة المسؤولين وتعيين مالكين آخرين، وقد لا تتمكن من التراجع عن هذا الإجراء.",
+    "removeOwnerDescription": "سيؤدي تخفيض مستوى صلاحيات هذا المستخدم إلى إزالة امتيازات المالك، وبالتالي لن يتمكن بعد الآن من إزالة المسؤولين أو تعيين مالكين آخرين."
 }

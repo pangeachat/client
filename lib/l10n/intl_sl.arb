@@ -1704,7 +1704,7 @@
     "inviteDesc": "Po uporabniškem imenu, po kodi ali povezavi",
     "editCourseDesc": "Tukaj lahko uredite naslov tečaja, opis itd.",
     "permissionsDesc": "Nastavite dovoljenja, kot so kdo lahko povabi uporabnike, pošlje sporočila, ustvari klepete itd.",
-    "deleteDesc": "Samo skrbniki lahko izbrišejo tečaj. To je uničujoča dejanje, ki odstrani vse uporabnike in izbriše vse izbrane klepete znotraj tečaja. Bodite previdni.",
+    "deleteDesc": "Samo lastnik tečaja lahko izbriše tečaj. To je uničujoče dejanje, ki odstrani vse uporabnike in izbriše vse izbrane klepete znotraj tečaja. Nadaljujte previdno.",
     "whatNow": "Kaj zdaj?",
     "chooseNextActivity": "Izberi svojo naslednjo dejavnost!",
     "letsGo": "Gremo",
@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-21 12:13:11.567258",
+    "@@last_modified": "2026-12-21 14:04:12.543607",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10131,7 +10131,6 @@
     "welcome": "Dobrodošli",
     "courseRequest": "Zahteva za tečaj",
     "onboarding": "Uvod",
-    "selectImageFromDevice": "Izberite sliko iz naprave",
     "dinoAvatarLabel": "Dinozaver s sončnimi očali",
     "bearAvatarLabel": "Prijazen medved",
     "squidAvatarLabel": "Hobotnica z slušalkami",
@@ -10166,10 +10165,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10361,7 +10356,7 @@
     "audioOnMessageClickToolName": "Ob kliku na sporočilo",
     "audioOnMessageClickDescription": "Prebere sporočilo na glas v vašem ciljnem jeziku, ko kliknete nanj.",
     "audioSettingDisabledTitle": "Zvok {toolName} je onemogočen",
-    "audioSettingDisabledBody": "Zvok {toolName} lahko omogočite v nastavitvah učenja",
+    "audioSettingDisabledBody": "Zvok za {toolName} lahko omogočite v nastavitvah zvoka.",
     "audioSettingDisabledEnable": "Omogoči",
     "rejoinedTheActivity": "🔄 {username} se je znova pridružil tej dejavnosti",
     "shareAnalytics": "Deli analitiko",
@@ -10669,8 +10664,6 @@
     "filteredNetworkMapBlocked": "To omrežje blokira zemljevid.",
     "callFullScreenTitle": "Dovoli, da klici zvonijo na celotnem zaslonu",
     "callFullScreenMessage": "Klic je prispel, medtem ko je bil Pangea Chat zaprt, vendar je vaš telefon zanj lahko prikazal le majhno obvestilo. Dovoli klice na celotnem zaslonu, da bo naslednji klic zvonil na celotnem zaslonu, tudi ko je telefon zaklenjen.",
-    "callMicrophoneTitle": "Uporabite mikrofon za klice",
-    "callMicrophoneMessage": "Pangea Chat potrebuje vaš mikrofon za klice, vključno s klici, na katere odgovorite z zaklenjenega zaslona.",
     "callMicrophoneOffTitle": "Vaš klic se ni povezal",
     "callMicrophoneOffMessage": "Pangea Chat ne more uporabljati vašega mikrofona. Tapnite, da ga vklopite v nastavitvah.",
     "goalsCompletedOfTotal": "{earned} od {total} doseženih ciljev",
@@ -10978,5 +10971,28 @@
     "activityCallAcceptChatRequest": "Sprejmi zahtevo za klepet",
     "courseCanDoListUnavailable": "Seznam {canDo} za ta tečaj trenutno ni na voljo. Poskusite znova čez trenutek.",
     "courseCanDoListUnreadable": "Seznama {canDo} za ta tečaj ni mogoče prebrati.",
-    "cancelDescriptionPlanNotStarted": "Vaš plačljivi paket se še ni začel, zato vam ne bomo zaračunali. Vaša brezplačna preizkusna doba se nadaljuje do {date}."
+    "cancelDescriptionPlanNotStarted": "Vaš plačljivi paket se še ni začel, zato vam ne bomo zaračunali. Vaša brezplačna preizkusna doba se nadaljuje do {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat potrebuje vaš mikrofon za klice. Tapnite za dovoljenje.",
+    "modeTipVoiceMessage": "Poskusite poslati glasovno sporočilo: izgovorjene besede prinesejo dodatne XP.",
+    "modeTipWordEmoji": "Tapnite besedo in ji dodajte emoji, da si prislužite dodatne XP.",
+    "voiceAuto": "Samodejno",
+    "voiceAutoDescription": "Najboljši glas, ki ga lahko najdemo za vas",
+    "deviceVoicesHeader": "V tej napravi",
+    "deviceVoicesNote": "Za besede in branje na glas. Gumb Poslušaj ohrani glas Pangea.",
+    "serverVoicesHeader": "Glasovi Pangea",
+    "voiceSample": "Živjo! Tako zvenim.",
+    "playVoiceSample": "Predvajaj vzorec",
+    "noDeviceVoices": "Ta naprava nima glasov {language}.",
+    "addYourPhoto": "Dodaj svojo fotografijo",
+    "safeProfilePhotoTip": "Izberi fotografijo, ki jo lahko vidijo sošolci. Ni nujno, da je to tvoj obraz.",
+    "aboutMeSuggestion": "O čem se rad/-a pogovarjaš? Hobiji, hrana, glasba, potovalni načrti …",
+    "completeProfileNudge": "Dodaj fotografijo in biografijo, da te bodo partnerji lahko spoznali.",
+    "orPickAnAvatar": "ali izberi avatar",
+    "deviceOutOfStorageTitle": "V vaši napravi je zmanjkalo prostora",
+    "deviceOutOfStorageBody": "Pangea Chat potrebuje nekaj prostega prostora za odpiranje klepetov. Izbrišite fotografije, videoposnetke ali aplikacije, ki jih ne potrebujete, nato tapnite {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat ne more odpreti vaših klepetov",
+    "deviceStorageFailedBody": "Nekaj v tej napravi je Pangea Chatu preprečilo odpiranje shranjenih podatkov. Tapnite {button}. Če to ne deluje, znova zaženite napravo in znova odprite Pangea Chat.",
+    "owner": "Lastnik",
+    "makeOwnerDescription": "Ko tega uporabnika določite za lastnika, lahko odstrani skrbnike in določi druge lastnike, vi pa tega morda ne boste mogli razveljaviti.",
+    "removeOwnerDescription": "Znižanje ravni dovoljenj tega uporabnika bo odstranilo lastniške privilegije, tako da ne bo mogel več odstranjevati skrbnikov ali ustvarjati drugih lastnikov."
 }

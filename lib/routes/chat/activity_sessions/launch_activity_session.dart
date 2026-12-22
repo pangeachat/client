@@ -57,18 +57,20 @@ extension LaunchActivitySession on Client {
   /// [onStage] reports each step as it starts, so a waiting learner can be
   /// told what is happening.
   ///
-  /// With [requireCourseLink], listing the session in [primarySpace] is tried
-  /// before this returns. If a Protected course's control refuses it, the
-  /// session is left and forgotten and the refusal is thrown, so no session
-  /// is left that no course owns and no control applies to. Any other failure
-  /// to list it is reported and the session goes on, as sharing always has: a
-  /// network blip must not take a learner's session away.
+  /// With [primarySpace], listing the session there is tried before this
+  /// returns, for a session with Pangea Bot as for one with other people. If
+  /// a Protected course's control refuses it, the session is left and
+  /// forgotten and the refusal is thrown, so no session is left that no
+  /// course owns and no control applies to (#612: a bot session left
+  /// unlinked showed on the course's pages but could not be opened from
+  /// them). Any other failure to list it is reported and the session goes
+  /// on, as sharing always has: a network blip must not take a learner's
+  /// session away.
   Future<String> launchActivitySession(
     ActivityPlanModel activity,
     ActivityRole? role, {
     Room? primarySpace,
     PlayLevel playLevel = PlayLevel.easy,
-    bool requireCourseLink = false,
     void Function(ActivityLaunchStage stage)? onStage,
   }) async {
     onStage?.call(ActivityLaunchStage.findingCourses);
@@ -195,7 +197,7 @@ extension LaunchActivitySession on Client {
     // reported one slow creation twice (CLIENT-EW3 and CLIENT-F2B).
     final sessionState = _waitForSessionState(roomID);
 
-    final course = requireCourseLink ? primarySpace : null;
+    final course = primarySpace;
     if (course != null) {
       await sessionState;
       await _linkOrAbandon(roomID, course);

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:04.769448",
+    "@@last_modified": "2026-12-21 14:04:04.959272",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -3364,7 +3364,7 @@
     "inviteDesc": "Undang dengan nama pengguna, kode, atau tautan",
     "editCourseDesc": "Di sini Anda dapat mengedit judul kursus, deskripsi, dll.",
     "permissionsDesc": "Atur izin seperti siapa yang dapat mengundang pengguna, mengirim pesan, membuat obrolan, dll.",
-    "deleteDesc": "Hanya admin yang dapat menghapus kursus. Ini adalah tindakan destruktif yang menghapus semua pengguna dan menghapus semua obrolan yang dipilih dalam kursus. Lanjutkan dengan hati-hati.",
+    "deleteDesc": "Hanya pemilik kursus yang dapat menghapus kursus. Ini adalah tindakan destruktif yang menghapus semua pengguna dan menghapus semua obrolan yang dipilih dalam kursus. Lanjutkan dengan hati-hati.",
     "whatNow": "Apa sekarang?",
     "chooseNextActivity": "Pilih aktivitas berikutnya!",
     "letsGo": "Ayo mulai",
@@ -9265,7 +9265,6 @@
     "welcome": "Selamat datang",
     "courseRequest": "Permintaan kursus",
     "onboarding": "Pengenalan",
-    "selectImageFromDevice": "Pilih gambar dari perangkat",
     "dinoAvatarLabel": "Seekor dinosaurus dengan kacamata hitam",
     "bearAvatarLabel": "Seekor beruang yang ramah",
     "squidAvatarLabel": "Seekor cumi-cumi yang mengenakan headphone",
@@ -9300,10 +9299,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9495,7 +9490,7 @@
     "audioOnMessageClickToolName": "Pada klik pesan",
     "audioOnMessageClickDescription": "Membacakan pesan dalam bahasa target Anda saat Anda mengekliknya.",
     "audioSettingDisabledTitle": "Audio {toolName} dinonaktifkan",
-    "audioSettingDisabledBody": "Anda dapat mengaktifkan audio {toolName} di pengaturan belajar Anda",
+    "audioSettingDisabledBody": "Anda dapat mengaktifkan audio {toolName} di pengaturan audio Anda",
     "audioSettingDisabledEnable": "Aktifkan",
     "rejoinedTheActivity": "🔄 {username} bergabung kembali dengan aktivitas ini",
     "shareAnalytics": "Bagikan Analitik",
@@ -9803,8 +9798,6 @@
     "filteredNetworkMapBlocked": "Jaringan ini memblokir peta.",
     "callFullScreenTitle": "Biarkan panggilan berdering layar penuh",
     "callFullScreenMessage": "Panggilan masuk saat Pangea Chat ditutup, tetapi ponsel Anda hanya dapat menampilkan notifikasi kecil untuk itu. Izinkan panggilan layar penuh agar panggilan berikutnya berdering di seluruh layar Anda, bahkan saat ponsel Anda terkunci.",
-    "callMicrophoneTitle": "Gunakan mikrofon Anda untuk panggilan",
-    "callMicrophoneMessage": "Pangea Chat memerlukan mikrofon Anda untuk panggilan, termasuk panggilan yang Anda jawab dari layar kunci.",
     "callMicrophoneOffTitle": "Panggilan Anda tidak tersambung",
     "callMicrophoneOffMessage": "Pangea Chat tidak dapat menggunakan mikrofon Anda. Ketuk untuk mengaktifkannya di Pengaturan.",
     "goalsCompletedOfTotal": "{earned} dari {total} tujuan selesai",
@@ -10112,5 +10105,28 @@
     "activityCallAcceptChatRequest": "Terima permintaan obrolan",
     "courseCanDoListUnavailable": "Daftar {canDo} kursus ini tidak tersedia saat ini. Coba lagi sebentar lagi.",
     "courseCanDoListUnreadable": "Daftar {canDo} kursus ini tidak dapat dibaca.",
-    "cancelDescriptionPlanNotStarted": "Paket berbayar Anda belum dimulai, jadi Anda tidak akan dikenakan biaya. Uji coba gratis Anda berlanjut hingga {date}."
+    "cancelDescriptionPlanNotStarted": "Paket berbayar Anda belum dimulai, jadi Anda tidak akan dikenakan biaya. Uji coba gratis Anda berlanjut hingga {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat memerlukan mikrofon Anda untuk panggilan. Ketuk untuk mengizinkan.",
+    "modeTipVoiceMessage": "Coba kirim pesan suara: kata-kata yang diucapkan akan mendapatkan XP ekstra.",
+    "modeTipWordEmoji": "Ketuk sebuah kata dan berikan emoji untuk mendapatkan XP ekstra.",
+    "voiceAuto": "Otomatis",
+    "voiceAutoDescription": "Suara terbaik yang dapat kami temukan untuk Anda",
+    "deviceVoicesHeader": "Di perangkat ini",
+    "deviceVoicesNote": "Untuk kata dan baca-nyaring. Tombol Dengar tetap menggunakan suara Pangea.",
+    "serverVoicesHeader": "Suara Pangea",
+    "voiceSample": "Halo! Begini suara saya.",
+    "playVoiceSample": "Putar contoh",
+    "noDeviceVoices": "Perangkat ini tidak memiliki suara {language}.",
+    "addYourPhoto": "Tambahkan fotomu",
+    "safeProfilePhotoTip": "Pilih foto yang kamu tidak keberatan dilihat teman sekelas. Tidak harus wajahmu.",
+    "aboutMeSuggestion": "Apa yang ingin kamu bicarakan? Hobi, makanan, musik, rencana perjalanan...",
+    "completeProfileNudge": "Tambahkan foto dan bio agar teman bisa mengenalmu.",
+    "orPickAnAvatar": "atau pilih avatar",
+    "deviceOutOfStorageTitle": "Penyimpanan perangkat Anda penuh",
+    "deviceOutOfStorageBody": "Pangea Chat membutuhkan ruang kosong untuk membuka obrolan Anda. Hapus foto, video, atau aplikasi yang tidak Anda butuhkan, lalu ketuk {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat tidak dapat membuka obrolan Anda",
+    "deviceStorageFailedBody": "Ada sesuatu di perangkat ini yang menghentikan Pangea Chat untuk membuka data yang disimpannya. Ketuk {button}. Jika itu tidak berhasil, mulai ulang perangkat Anda dan buka Pangea Chat lagi.",
+    "owner": "Pemilik",
+    "makeOwnerDescription": "Setelah Anda menjadikan pengguna ini pemilik, mereka dapat menghapus admin dan menjadikan orang lain pemilik, dan Anda mungkin tidak dapat membatalkan ini.",
+    "removeOwnerDescription": "Menurunkan tingkat izin pengguna ini akan menghapus hak istimewa pemilik, sehingga mereka tidak dapat lagi menghapus admin atau menjadikan orang lain pemilik."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-21 12:13:10.791093",
+    "@@last_modified": "2026-12-21 14:04:14.944177",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -3265,7 +3265,7 @@
     "inviteDesc": "Kullanıcı adı, kod veya bağlantı ile",
     "editCourseDesc": "Burada kurs başlığını, açıklamasını vb. düzenleyebilirsiniz.",
     "permissionsDesc": "Kimin kullanıcı davet edebileceği, mesaj gönderebileceği, sohbet oluşturabileceği gibi izinleri ayarlayın.",
-    "deleteDesc": "Sadece yöneticiler kursu silebilir. Bu, tüm kullanıcıları kaldıran ve kurs içindeki tüm seçili sohbetleri silen yıkıcı bir işlemdir. Dikkatli ilerleyin.",
+    "deleteDesc": "Sadece kurs sahibi bir kursu silebilir. Bu, tüm kullanıcıları kaldıran ve kurstaki seçili tüm sohbetleri silen yıkıcı bir eylemdir. Dikkatli ilerleyin.",
     "whatNow": "Şimdi ne olacak?",
     "chooseNextActivity": "Bir sonraki etkinliğinizi seçin!",
     "letsGo": "Hadi başlayalım",
@@ -9490,7 +9490,6 @@
     "welcome": "Hoş geldiniz",
     "courseRequest": "Kurs talebi",
     "onboarding": "Eğitim",
-    "selectImageFromDevice": "Cihazdan resim seç",
     "dinoAvatarLabel": "Gözlük takan bir dinozor",
     "bearAvatarLabel": "Dostça bir ayı",
     "squidAvatarLabel": "Kulaklık takan bir ahtapot",
@@ -9525,10 +9524,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9720,7 +9715,7 @@
     "audioOnMessageClickToolName": "Mesaj tıklamasında",
     "audioOnMessageClickDescription": "Bir mesaja tıkladığınızda hedef dilinizde yüksek sesle okuyun.",
     "audioSettingDisabledTitle": "{toolName} sesi devre dışı",
-    "audioSettingDisabledBody": "Öğrenme ayarlarınızdan {toolName} sesini etkinleştirebilirsiniz",
+    "audioSettingDisabledBody": "Ses ayarlarınızdan {toolName} sesini etkinleştirebilirsiniz",
     "audioSettingDisabledEnable": "Etkinleştir",
     "rejoinedTheActivity": "🔄 {username} bu etkinliğe yeniden katıldı",
     "shareAnalytics": "Analizleri Paylaş",
@@ -10028,8 +10023,6 @@
     "filteredNetworkMapBlocked": "Bu ağ haritayı engelliyor.",
     "callFullScreenTitle": "Çağrıların tam ekranda çalmasına izin ver",
     "callFullScreenMessage": "Pangea Chat kapalıyken bir çağrı geldi, ancak telefonunuz bunun için yalnızca küçük bir bildirim gösterebildi. Tam ekran çağrılara izin verin, böylece bir sonraki çağrı telefonunuz kilitli olsa bile tüm ekranınızda çalar.",
-    "callMicrophoneTitle": "Aramalar için mikrofonunuzu kullanın",
-    "callMicrophoneMessage": "Pangea Chat'in, kilit ekranından yanıtladığınız aramalar da dahil olmak üzere aramalar için mikrofonunuza erişmesi gerekiyor.",
     "callMicrophoneOffTitle": "Aramanız bağlanmadı",
     "callMicrophoneOffMessage": "Pangea Chat mikrofonunuzu kullanamıyor. Ayarlar'dan açmak için dokunun.",
     "goalsCompletedOfTotal": "{total} hedeften {earned} tanesi tamamlandı",
@@ -10337,5 +10330,28 @@
     "activityCallAcceptChatRequest": "Sohbet isteğini kabul et",
     "courseCanDoListUnavailable": "Bu kursun {canDo} listesi şu anda mevcut değil. Lütfen birazdan tekrar deneyin.",
     "courseCanDoListUnreadable": "Bu kursun {canDo} listesi okunamıyor.",
-    "cancelDescriptionPlanNotStarted": "Ücretli planınız henüz başlamadı, bu nedenle ücretlendirilmeyeceksiniz. Ücretsiz deneme sürümünüz {date} tarihine kadar devam ediyor."
+    "cancelDescriptionPlanNotStarted": "Ücretli planınız henüz başlamadı, bu nedenle ücretlendirilmeyeceksiniz. Ücretsiz deneme sürümünüz {date} tarihine kadar devam ediyor.",
+    "callMicrophoneAskMessage": "Pangea Chat aramalar için mikrofonunuza ihtiyaç duyar. İzin vermek için dokunun.",
+    "modeTipVoiceMessage": "Sesli mesaj göndermeyi deneyin: konuşulan kelimeler ekstra XP kazandırır.",
+    "modeTipWordEmoji": "Ekstra XP kazanmak için bir kelimeye dokunun ve ona bir emoji verin.",
+    "voiceAuto": "Otomatik",
+    "voiceAutoDescription": "Sizin için bulabileceğimiz en iyi ses",
+    "deviceVoicesHeader": "Bu cihazda",
+    "deviceVoicesNote": "Kelimeler ve sesli okuma için. Dinle düğmesi bir Pangea sesi kullanır.",
+    "serverVoicesHeader": "Pangea sesleri",
+    "voiceSample": "Merhaba! Sesim böyle.",
+    "playVoiceSample": "Örnek sesi çal",
+    "noDeviceVoices": "Bu cihazda {language} sesi yok.",
+    "addYourPhoto": "Fotoğrafını ekle",
+    "safeProfilePhotoTip": "Sınıf arkadaşlarının görmesinden rahatsız olmayacağın bir fotoğraf seç. Yüzün olmak zorunda değil.",
+    "aboutMeSuggestion": "Neler hakkında konuşmayı seversin? Hobiler, yemek, müzik, seyahat planları…",
+    "completeProfileNudge": "Partnerlerin seni tanıyabilmesi için bir fotoğraf ve biyografi ekle.",
+    "orPickAnAvatar": "veya bir avatar seç",
+    "deviceOutOfStorageTitle": "Cihazınızın depolama alanı dolu",
+    "deviceOutOfStorageBody": "Pangea Chat'in sohbetlerinizi açabilmesi için boş alana ihtiyacı var. İhtiyacınız olmayan fotoğraf, video veya uygulamaları silin, ardından {button} düğmesine dokunun.",
+    "deviceStorageFailedTitle": "Pangea Chat sohbetlerinizi açamıyor",
+    "deviceStorageFailedBody": "Bu cihazdaki bir şey Pangea Chat'in kaydettiği verileri açmasını engelledi. {button} düğmesine dokunun. Bu işe yaramazsa, cihazınızı yeniden başlatın ve Pangea Chat'i tekrar açın.",
+    "owner": "Sahip",
+    "makeOwnerDescription": "Bu kullanıcıyı sahip yaptığınızda, yöneticileri kaldırabilir ve başka sahipler atayabilir ve bu işlemi geri alamayabilirsiniz.",
+    "removeOwnerDescription": "Bu kullanıcının izin seviyesini düşürmek, sahip ayrıcalıklarını kaldıracak ve böylece artık yöneticileri kaldıramayacak veya başka sahipler atayamayacak."
 }

@@ -71,8 +71,12 @@ class RoomDefaults {
     "notifications": {"room": 50},
   };
 
+  /// [ownerUserId], the creator of a new course, is its owner
+  /// ([SpaceConstants.powerLevelOfOwner]). Synapse replaces its generated
+  /// users map ({creator: 100}) with this one.
   static Map<String, dynamic> defaultSpacePowerLevelsContent({
     int spaceChild = 50,
+    String? ownerUserId,
   }) => {
     "ban": 50,
     "kick": 50,
@@ -90,5 +94,7 @@ class RoomDefaults {
     "state_default": 50,
     "users_default": 0,
     "notifications": {"room": 50},
+    if (ownerUserId != null)
+      "users": {ownerUserId: SpaceConstants.powerLevelOfOwner},
   };
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:07.869972",
+    "@@last_modified": "2026-12-21 14:04:10.200866",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -3445,7 +3445,7 @@
     "inviteDesc": "Door gebruikersnaam, code of link",
     "editCourseDesc": "Hier kunt u de cursusnaam, beschrijving, enz. bewerken.",
     "permissionsDesc": "Stel machtigingen in zoals wie gebruikers kan uitnodigen, berichten kan sturen, chats kan maken, enz.",
-    "deleteDesc": "Alleen beheerders kunnen een cursus verwijderen. Dit is een destructieve actie die alle gebruikers verwijdert en alle geselecteerde chats binnen de cursus verwijdert. Ga voorzichtig te werk.",
+    "deleteDesc": "Alleen de eigenaar van de cursus kan een cursus verwijderen. Dit is een destructieve actie die alle gebruikers verwijdert en alle geselecteerde chats binnen de cursus wist. Ga voorzichtig te werk.",
     "whatNow": "Wat nu?",
     "chooseNextActivity": "Kies je volgende activiteit!",
     "letsGo": "Laten we gaan",
@@ -9192,7 +9192,6 @@
     "welcome": "Welkom",
     "courseRequest": "Cursusaanvraag",
     "onboarding": "Inwerken",
-    "selectImageFromDevice": "Selecteer afbeelding van apparaat",
     "dinoAvatarLabel": "Een dinosaurus met een zonnebril",
     "bearAvatarLabel": "Een vriendelijke beer",
     "squidAvatarLabel": "Een inktvis met een koptelefoon",
@@ -9227,10 +9226,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9422,7 +9417,7 @@
     "audioOnMessageClickToolName": "Bij klikken op bericht",
     "audioOnMessageClickDescription": "Lees een bericht hardop voor in je doeltaal wanneer je erop klikt.",
     "audioSettingDisabledTitle": "{toolName}-audio uitgeschakeld",
-    "audioSettingDisabledBody": "Je kunt {toolName}-audio inschakelen in je leerinstellingen",
+    "audioSettingDisabledBody": "Je kunt {toolName}-audio inschakelen in je audio-instellingen",
     "audioSettingDisabledEnable": "Inschakelen",
     "rejoinedTheActivity": "🔄 {username} heeft zich weer bij deze activiteit gevoegd",
     "shareAnalytics": "Analyse delen",
@@ -9730,8 +9725,6 @@
     "filteredNetworkMapBlocked": "Dit netwerk blokkeert de kaart.",
     "callFullScreenTitle": "Laat oproepen schermvullend rinkelen",
     "callFullScreenMessage": "Er kwam een oproep binnen terwijl Pangea Chat gesloten was, maar je telefoon kon er alleen een kleine melding voor weergeven. Sta schermvullende oproepen toe, zodat de volgende oproep op je hele scherm rinkelt, zelfs als je telefoon vergrendeld is.",
-    "callMicrophoneTitle": "Gebruik je microfoon voor gesprekken",
-    "callMicrophoneMessage": "Pangea Chat heeft je microfoon nodig voor gesprekken, inclusief gesprekken die je beantwoordt vanaf het vergrendelscherm.",
     "callMicrophoneOffTitle": "Je gesprek is niet verbonden",
     "callMicrophoneOffMessage": "Pangea Chat kan je microfoon niet gebruiken. Tik om deze in te schakelen in Instellingen.",
     "goalsCompletedOfTotal": "{earned} van {total} doelen voltooid",
@@ -10039,5 +10032,28 @@
     "activityCallAcceptChatRequest": "Chatverzoek accepteren",
     "courseCanDoListUnavailable": "De {canDo}-lijst van deze cursus is momenteel niet beschikbaar. Probeer het over een moment opnieuw.",
     "courseCanDoListUnreadable": "De {canDo}-lijst van deze cursus kan niet worden gelezen.",
-    "cancelDescriptionPlanNotStarted": "Je betaalde abonnement is nog niet gestart, dus er worden geen kosten in rekening gebracht. Je gratis proefperiode loopt door tot {date}."
+    "cancelDescriptionPlanNotStarted": "Je betaalde abonnement is nog niet gestart, dus er worden geen kosten in rekening gebracht. Je gratis proefperiode loopt door tot {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat heeft je microfoon nodig voor gesprekken. Tik om dit toe te staan.",
+    "modeTipVoiceMessage": "Probeer een spraakbericht te sturen: gesproken woorden leveren extra XP op.",
+    "modeTipWordEmoji": "Tik op een woord en geef het een emoji om extra XP te verdienen.",
+    "voiceAuto": "Automatisch",
+    "voiceAutoDescription": "De beste stem die we voor je kunnen vinden",
+    "deviceVoicesHeader": "Op dit apparaat",
+    "deviceVoicesNote": "Voor woorden en voorlezen. De Luister-knop behoudt een Pangea-stem.",
+    "serverVoicesHeader": "Pangea-stemmen",
+    "voiceSample": "Hallo! Zo klink ik.",
+    "playVoiceSample": "Speel een voorbeeld af",
+    "noDeviceVoices": "Dit apparaat heeft geen {language} stemmen.",
+    "addYourPhoto": "Voeg je foto toe",
+    "safeProfilePhotoTip": "Kies een foto die je klasgenoten mogen zien. Het hoeft niet je gezicht te zijn.",
+    "aboutMeSuggestion": "Waar praat je graag over? Hobby's, eten, muziek, reisplannen…",
+    "completeProfileNudge": "Voeg een foto en een biografie toe zodat partners je kunnen leren kennen.",
+    "orPickAnAvatar": "of kies een avatar",
+    "deviceOutOfStorageTitle": "Je apparaat heeft geen opslagruimte meer",
+    "deviceOutOfStorageBody": "Pangea Chat heeft vrije ruimte nodig om je chats te openen. Verwijder foto's, video's of apps die je niet nodig hebt en tik vervolgens op {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat kan je chats niet openen",
+    "deviceStorageFailedBody": "Iets op dit apparaat heeft Pangea Chat ervan weerhouden de opgeslagen gegevens te openen. Tik op {button}. Als dat niet werkt, start je apparaat dan opnieuw op en open Pangea Chat opnieuw.",
+    "owner": "Eigenaar",
+    "makeOwnerDescription": "Zodra je deze gebruiker eigenaar maakt, kunnen ze beheerders verwijderen en andere eigenaren aanstellen, en kun je dit mogelijk niet ongedaan maken.",
+    "removeOwnerDescription": "Het verlagen van het permissieniveau van deze gebruiker verwijdert eigenaarsrechten, zodat ze geen beheerders meer kunnen verwijderen of andere eigenaars kunnen aanstellen."
 }

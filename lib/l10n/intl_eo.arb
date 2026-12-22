@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:02.663180",
+    "@@last_modified": "2026-12-21 14:04:01.999238",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -2703,7 +2703,7 @@
     "inviteDesc": "Per uzantnomo, per kodo aŭ ligilo",
     "editCourseDesc": "Ĉi tie vi povas redakti la titolon, priskribon, ktp. de la kurso.",
     "permissionsDesc": "Agordi permesojn kiel kiu povas inviti uzantojn, sendi mesaĝojn, krei babilejojn, ktp.",
-    "deleteDesc": "Nur administrantoj povas forigi kurson. Ĉi tio estas detrua ago kiu forigas ĉiujn uzantojn kaj forigas ĉiujn elektitajn babilejojn ene de la kurso. Estu singarda.",
+    "deleteDesc": "Nur la kursoposedanto povas forigi kurson. Ĉi tio estas detrua ago, kiu forigas ĉiujn uzantojn kaj forigas ĉiujn elektitajn babilejojn ene de la kurso. Procedu singarde.",
     "whatNow": "Kio nun?",
     "chooseNextActivity": "Elektu vian sekvan agadon!",
     "letsGo": "Ni ekiru",
@@ -10131,7 +10131,6 @@
     "welcome": "Bonvenon",
     "courseRequest": "Kurso peto",
     "onboarding": "Ensalutado",
-    "selectImageFromDevice": "Elekti bildon el la aparato",
     "dinoAvatarLabel": "Dinozaŭro kun sunokulvitroj",
     "bearAvatarLabel": "Amika urso",
     "squidAvatarLabel": "Kalmar kun aŭdiloj",
@@ -10166,10 +10165,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10361,7 +10356,7 @@
     "audioOnMessageClickToolName": "Je mesaĝklako",
     "audioOnMessageClickDescription": "Laŭtlegi mesaĝon en via cellingvo kiam vi klakas sur ĝi.",
     "audioSettingDisabledTitle": "Aŭdio de {toolName} malŝaltita",
-    "audioSettingDisabledBody": "Vi povas ŝalti la aŭdion de {toolName} en viaj lernaj agordoj",
+    "audioSettingDisabledBody": "Vi povas ebligi {toolName} sonon en viaj sonagordoj",
     "audioSettingDisabledEnable": "Ŝalti",
     "rejoinedTheActivity": "🔄 {username} realiĝis al ĉi tiu agado",
     "shareAnalytics": "Kunhavigi Analizojn",
@@ -10669,8 +10664,6 @@
     "filteredNetworkMapBlocked": "Ĉi tiu reto blokas la mapon.",
     "callFullScreenTitle": "Permesu alvokojn sonori tutekrane",
     "callFullScreenMessage": "Alvoko venis dum Pangea Chat estis fermita, sed via telefono povis montri nur malgrandan sciigon por ĝi. Permesu tutekranajn alvokojn tiel ke la sekva sonoros sur via tuta ekrano, eĉ kiam via telefono estas ŝlosita.",
-    "callMicrophoneTitle": "Uzu vian mikrofonon por vokoj",
-    "callMicrophoneMessage": "Pangea Chat bezonas vian mikrofonon por vokoj, inkluzive de vokoj, kiujn vi respondas de la ŝlosila ekrano.",
     "callMicrophoneOffTitle": "Via voko ne konektiĝis",
     "callMicrophoneOffMessage": "Pangea Chat ne povas uzi vian mikrofonon. Frapu por ŝalti ĝin en Agordoj.",
     "goalsCompletedOfTotal": "{earned} el {total} celoj plenumitaj",
@@ -10978,5 +10971,28 @@
     "activityCallAcceptChatRequest": "Akcepti babilejan peton",
     "courseCanDoListUnavailable": "La {canDo} listo de ĉi tiu kurso ne disponeblas nun. Provu denove post momento.",
     "courseCanDoListUnreadable": "La {canDo} listo de ĉi tiu kurso ne legeblas.",
-    "cancelDescriptionPlanNotStarted": "Via pagita plano ankoraŭ ne komenciĝis, do vi ne estos ŝargita. Via senpaga provo daŭras ĝis {date}."
+    "cancelDescriptionPlanNotStarted": "Via pagita plano ankoraŭ ne komenciĝis, do vi ne estos ŝargita. Via senpaga provo daŭras ĝis {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat bezonas vian mikrofonon por vokoj. Frapu por permesi ĝin.",
+    "modeTipVoiceMessage": "Provu sendi voĉmesaĝon: parolitaj vortoj gajnas ekstran XP.",
+    "modeTipWordEmoji": "Frapu vorton kaj donu al ĝi emojion por gajni ekstran XP.",
+    "voiceAuto": "Aŭtomata",
+    "voiceAutoDescription": "La plej bona voĉo, kiun ni povas trovi por vi",
+    "deviceVoicesHeader": "En ĉi tiu aparato",
+    "deviceVoicesNote": "Por vortoj kaj laŭtlegado. La butono Aŭskulti konservas Pangea-voĉon.",
+    "serverVoicesHeader": "Pangea-voĉoj",
+    "voiceSample": "Saluton! Tiel mi sonas.",
+    "playVoiceSample": "Ludi specimenon",
+    "noDeviceVoices": "Ĉi tiu aparato ne havas {language} voĉojn.",
+    "addYourPhoto": "Aldonu vian foton",
+    "safeProfilePhotoTip": "Elektu foton, kiun vi volonte montrus al samklasanoj. Ne necesas esti via vizaĝo.",
+    "aboutMeSuggestion": "Pri kio vi ŝatas paroli? Ŝatokupoj, manĝaĵoj, muziko, vojaĝplanoj...",
+    "completeProfileNudge": "Aldonu foton kaj biografion por ke partneroj povu koni vin.",
+    "orPickAnAvatar": "aŭ elektu avataron",
+    "deviceOutOfStorageTitle": "Via aparato ne havas sufiĉe da memoro",
+    "deviceOutOfStorageBody": "Pangea Chat bezonas liberan spacon por malfermi viajn babilojn. Forigu fotojn, filmetojn aŭ aplikaĵojn, kiujn vi ne bezonas, tiam frapu {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat ne povas malfermi viajn babilojn",
+    "deviceStorageFailedBody": "Io en ĉi tiu aparato malhelpis Pangea Chat malfermi la datumojn, kiujn ĝi konservis. Frapu {button}. Se tio ne funkcias, rekomencu vian aparaton kaj remalfermu Pangea Chat.",
+    "owner": "Posedanto",
+    "makeOwnerDescription": "Post kiam vi faros ĉi tiun uzanton posedanto, li povos forigi administrantojn kaj fari aliajn posedantojn, kaj vi eble ne povos malfari tion.",
+    "removeOwnerDescription": "Malaltigi la permesnivelon de ĉi tiu uzanto forigos posedantajn privilegiojn, do ili ne plu povos forigi administrantojn aŭ fari aliajn posedantojn."
 }

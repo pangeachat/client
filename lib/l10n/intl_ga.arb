@@ -3451,7 +3451,7 @@
     "inviteDesc": "Glaoigh ar ainm úsáideora, cód nó nasc",
     "editCourseDesc": "Anseo is féidir leat teideal na cúrsa, cur síos, srl. a chur in eagar",
     "permissionsDesc": "Socraigh ceadanna mar cé a d'fhéadfadh cuireadh a thabhairt do dhaoine, teachtaireachtaí a sheoladh, comhráite a chruthú, srl.",
-    "deleteDesc": "Ní féidir le haon riarthóirí cúrsa a scriosadh ach amháin. Is gníomh díobhálach é seo a bhaint go léir na húsáideoirí agus a scriosadh na comhráite uile roghnaithe laistigh den chúrsa. Bí cúramach le do thoil.",
+    "deleteDesc": "Ní féidir ach le húinéir an chúrsa cúrsa a scriosadh. Gníomh millteach is ea é seo a bhaineann gach úsáideoir agus a scriosann gach comhrá roghnaithe laistigh den chúrsa. Lean ar aghaidh go cúramach.",
     "whatNow": "Cad atá le déanamh anois?",
     "chooseNextActivity": "Roghnaigh do chéad ghníomhaíocht eile!",
     "letsGo": "Téimis",
@@ -3512,7 +3512,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-21 12:13:03.566987",
+    "@@last_modified": "2026-12-21 14:04:03.416486",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -9203,7 +9203,6 @@
     "welcome": "Fáilte",
     "courseRequest": "Iarratas ar chúrsa",
     "onboarding": "Tús",
-    "selectImageFromDevice": "Roghnaigh íomhá ón bhfeiste",
     "dinoAvatarLabel": "Dínosaur le spéaclaí gréine",
     "bearAvatarLabel": "Bear cairdiúil",
     "squidAvatarLabel": "Sceallóga ag caitheamh cluasáin",
@@ -9238,10 +9237,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9433,7 +9428,7 @@
     "audioOnMessageClickToolName": "Ar chliceáil teachtaireachta",
     "audioOnMessageClickDescription": "Léigh teachtaireacht os ard i do sprioc-theanga nuair a chliceálann tú uirthi.",
     "audioSettingDisabledTitle": "Fuaime {toolName} díchumasaithe",
-    "audioSettingDisabledBody": "Is féidir leat fuaim {toolName} a chumasú i do shocruithe foghlama",
+    "audioSettingDisabledBody": "Is féidir leat fuaim {toolName} a chumasú i do shocruithe fuaime",
     "audioSettingDisabledEnable": "Cumasaigh",
     "rejoinedTheActivity": "🔄 Chuaigh {username} isteach arís san ghníomhaíocht seo",
     "shareAnalytics": "Roinn Anailísíocht",
@@ -9741,8 +9736,6 @@
     "filteredNetworkMapBlocked": "Blocálann an líonra seo an léarscáil.",
     "callFullScreenTitle": "Lig do ghlaonna glaoch lánscáileáin",
     "callFullScreenMessage": "Tháinig glao isteach nuair a bhí Pangea Chat dúnta, ach ní fhéadfadh do ghuthán ach fógra beag a thaispeáint dó. Ceadaigh glaonna lánscáileáin ionas go nglaonn an chéad cheann eile ar do scáileán iomlán, fiú nuair a bhíonn do ghuthán faoi ghlas.",
-    "callMicrophoneTitle": "Úsáid do mhicreafón le haghaidh glaonna",
-    "callMicrophoneMessage": "Teastaíonn do mhicreafón ó Pangea Chat le haghaidh glaonna, lena n-áirítear glaonna a bhfreagraíonn tú dóibh ón scáileán glasála.",
     "callMicrophoneOffTitle": "Níor nascadh do ghlao",
     "callMicrophoneOffMessage": "Ní féidir le Pangea Chat do mhicreafón a úsáid. Tapáil chun é a chur ar siúl sna Socruithe.",
     "goalsCompletedOfTotal": "{earned} de {total} spriocanna curtha i gcrích",
@@ -10050,5 +10043,28 @@
     "activityCallAcceptChatRequest": "Glac le hiarraidh comhrá",
     "courseCanDoListUnavailable": "Níl liosta {canDo} an chúrsa seo ar fáil faoi láthair. Bain triail as arís i gceann tamaill.",
     "courseCanDoListUnreadable": "Ní féidir liosta {canDo} an chúrsa seo a léamh.",
-    "cancelDescriptionPlanNotStarted": "Níl do phlean íoctha tosaithe fós, mar sin ní ghearrfar táille ort. Leanfaidh do thriail saor in aisce go dtí an {date}."
+    "cancelDescriptionPlanNotStarted": "Níl do phlean íoctha tosaithe fós, mar sin ní ghearrfar táille ort. Leanfaidh do thriail saor in aisce go dtí an {date}.",
+    "callMicrophoneAskMessage": "Teastaíonn do mhicreafón ó Pangea Chat le haghaidh glaonna. Tapáil chun é a cheadú.",
+    "modeTipVoiceMessage": "Bain triail as teachtaireacht ghutha a sheoladh: tuilleann focail labhartha XP breise.",
+    "modeTipWordEmoji": "Beartaigh ar fhocal agus tabhair meangadh gáire dó chun XP breise a thuilleamh.",
+    "voiceAuto": "Uathoibríoch",
+    "voiceAutoDescription": "An guth is fearr is féidir linn a aimsiú duit",
+    "deviceVoicesHeader": "Ar an ngléas seo",
+    "deviceVoicesNote": "Le haghaidh focal agus léamh os ard. Coimeádann an cnaipe Éist guth Pangea.",
+    "serverVoicesHeader": "Guthanna Pangea",
+    "voiceSample": "Dia duit! Seo mar a fhuaimeann mé.",
+    "playVoiceSample": "Seinn sampla",
+    "noDeviceVoices": "Níl aon ghuthanna {language} ag an ngléas seo.",
+    "addYourPhoto": "Cuir do ghrianghraf leis",
+    "safeProfilePhotoTip": "Roghnaigh grianghraf a mbeifeá sásta go bhfeicfeadh do chomhghleacaithe ranga é. Ní gá gurb é d'aghaidh é.",
+    "aboutMeSuggestion": "Cad is maith leat a phlé? Caitheamh aimsire, bia, ceol, pleananna taistil…",
+    "completeProfileNudge": "Cuir grianghraf agus beathaisnéis leis ionas go mbeidh aithne ag comhpháirtithe ort.",
+    "orPickAnAvatar": "nó roghnaigh avatar",
+    "deviceOutOfStorageTitle": "Níl spás stórála ar fáil ar do ghléas",
+    "deviceOutOfStorageBody": "Tá spás saor ag teastáil ó Pangea Chat chun do chomhráite a oscailt. Scrios grianghraif, físeáin nó aipeanna nach bhfuil uait, ansin tapáil {button}.",
+    "deviceStorageFailedTitle": "Ní féidir le Pangea Chat do chomhráite a oscailt",
+    "deviceStorageFailedBody": "Chuir rud éigin ar an ngléas seo cosc ar Pangea Chat na sonraí a shábháil sé a oscailt. Tapáil {button}. Mura n-oibríonn sé sin, atosaigh do ghléas agus oscail Pangea Chat arís.",
+    "owner": "Úinéir",
+    "makeOwnerDescription": "Nuair a dhéanann tú úinéir den úsáideoir seo, is féidir leo riarthóirí a bhaint agus úinéirí eile a dhéanamh, agus b'fhéidir nach mbeidh tú in ann é seo a chealú.",
+    "removeOwnerDescription": "Má íslítear leibhéal ceada an úsáideora seo, bainfear pribhléidí an úinéara de, ionas nach mbeidh siad in ann riarthóirí a bhaint ná úinéirí eile a dhéanamh a thuilleadh."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 12:13:08.915862",
+    "@@last_modified": "2026-12-21 14:04:12.123710",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -2921,7 +2921,7 @@
     "inviteDesc": "Prin nume de utilizator, cod sau link",
     "editCourseDesc": "Aici poți edita titlul, descrierea și altele ale cursului.",
     "permissionsDesc": "Setează permisiuni precum cine poate invita utilizatori, trimite mesaje, crea chat-uri etc.",
-    "deleteDesc": "Doar administratorii pot șterge un curs. Aceasta este o acțiune distructivă care elimină toți utilizatorii și șterge toate chat-urile selectate din curs. Procedează cu precauție.",
+    "deleteDesc": "Doar proprietarul cursului poate șterge un curs. Aceasta este o acțiune distructivă care elimină toți utilizatorii și șterge toate conversațiile selectate din cadrul cursului. Procedați cu prudență.",
     "whatNow": "Ce urmează?",
     "chooseNextActivity": "Alege următoarea activitate!",
     "letsGo": "Hai să începem",
@@ -9918,7 +9918,6 @@
     "welcome": "Bine ai venit",
     "courseRequest": "Cerere de curs",
     "onboarding": "Integrare",
-    "selectImageFromDevice": "Selectați imaginea de pe dispozitiv",
     "dinoAvatarLabel": "Un dinosaur cu ochelari de soare",
     "bearAvatarLabel": "Un urs prietenos",
     "squidAvatarLabel": "Un calmar care poartă căști",
@@ -9953,10 +9952,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -10148,7 +10143,7 @@
     "audioOnMessageClickToolName": "La clic pe mesaj",
     "audioOnMessageClickDescription": "Citește un mesaj cu voce tare în limba țintă atunci când apeși pe el.",
     "audioSettingDisabledTitle": "Audio {toolName} dezactivat",
-    "audioSettingDisabledBody": "Poți activa audio {toolName} în setările tale de învățare",
+    "audioSettingDisabledBody": "Puteți activa sunetul {toolName} în setările audio",
     "audioSettingDisabledEnable": "Activează",
     "rejoinedTheActivity": "🔄 {username} s-a alăturat din nou acestei activități",
     "shareAnalytics": "Partajează datele analitice",
@@ -10456,8 +10451,6 @@
     "filteredNetworkMapBlocked": "Această rețea blochează harta.",
     "callFullScreenTitle": "Permite apelurilor să sune pe tot ecranul",
     "callFullScreenMessage": "A intrat un apel în timp ce Pangea Chat era închis, dar telefonul tău a putut afișa doar o notificare mică pentru acesta. Permite apeluri pe tot ecranul, astfel încât următorul să sune pe întregul ecran, chiar și atunci când telefonul este blocat.",
-    "callMicrophoneTitle": "Folosește microfonul pentru apeluri",
-    "callMicrophoneMessage": "Pangea Chat are nevoie de microfonul tău pentru apeluri, inclusiv pentru apelurile la care răspunzi din ecranul de blocare.",
     "callMicrophoneOffTitle": "Apelul tău nu s-a conectat",
     "callMicrophoneOffMessage": "Pangea Chat nu poate folosi microfonul tău. Atinge pentru a-l activa din Setări.",
     "goalsCompletedOfTotal": "{earned} din {total} obiective finalizate",
@@ -10765,5 +10758,28 @@
     "activityCallAcceptChatRequest": "Acceptă cererea de chat",
     "courseCanDoListUnavailable": "Lista {canDo} a acestui curs nu este disponibilă momentan. Încearcă din nou mai târziu.",
     "courseCanDoListUnreadable": "Lista {canDo} a acestui curs nu poate fi citită.",
-    "cancelDescriptionPlanNotStarted": "Planul tău plătit nu a început încă, așa că nu vei fi taxat. Perioada ta de încercare gratuită continuă până pe {date}."
+    "cancelDescriptionPlanNotStarted": "Planul tău plătit nu a început încă, așa că nu vei fi taxat. Perioada ta de încercare gratuită continuă până pe {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat are nevoie de microfonul tău pentru apeluri. Atinge pentru a permite.",
+    "modeTipVoiceMessage": "Încearcă să trimiți un mesaj vocal: cuvintele rostite îți aduc XP suplimentar.",
+    "modeTipWordEmoji": "Atinge un cuvânt și adaugă-i un emoji pentru a câștiga XP suplimentar.",
+    "voiceAuto": "Automat",
+    "voiceAutoDescription": "Cea mai bună voce pe care o putem găsi pentru tine",
+    "deviceVoicesHeader": "Pe acest dispozitiv",
+    "deviceVoicesNote": "Pentru cuvinte și citire cu voce tare. Butonul Ascultă păstrează o voce Pangea.",
+    "serverVoicesHeader": "Voci Pangea",
+    "voiceSample": "Bună! Așa sun eu.",
+    "playVoiceSample": "Redă un exemplu",
+    "noDeviceVoices": "Acest dispozitiv nu are voci {language}.",
+    "addYourPhoto": "Adaugă-ți fotografia",
+    "safeProfilePhotoTip": "Alege o fotografie pe care ești de acord să o vadă colegii. Nu trebuie să fie fața ta.",
+    "aboutMeSuggestion": "Despre ce îți place să vorbești? Hobby-uri, mâncare, muzică, planuri de călătorie…",
+    "completeProfileNudge": "Adaugă o fotografie și o descriere pentru ca partenerii să te poată cunoaște.",
+    "orPickAnAvatar": "sau alege un avatar",
+    "deviceOutOfStorageTitle": "Spațiu de stocare insuficient pe dispozitiv",
+    "deviceOutOfStorageBody": "Pangea Chat are nevoie de spațiu liber pentru a-ți deschide conversațiile. Șterge fotografii, videoclipuri sau aplicații de care nu ai nevoie, apoi apasă pe {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat nu-ți poate deschide conversațiile",
+    "deviceStorageFailedBody": "Ceva de pe acest dispozitiv a împiedicat Pangea Chat să deschidă datele salvate. Atinge {button}. Dacă nu funcționează, repornește dispozitivul și deschide Pangea Chat din nou.",
+    "owner": "Proprietar",
+    "makeOwnerDescription": "Odată ce faceți acest utilizator proprietar, acesta poate elimina administratori și poate numi alți proprietari, iar este posibil să nu puteți anula această acțiune.",
+    "removeOwnerDescription": "Scăderea nivelului de permisiune al acestui utilizator va elimina privilegiile de proprietar, astfel încât acesta nu va mai putea elimina administratori sau numi alți proprietari."
 }

@@ -166,10 +166,10 @@ The mode is an icon-only toggle in the card header, next to the `⋮` menu — o
 - **The mode only appears where there are choices to hear.** An accepted match shows a diff and an undo, so the header drops the toggle rather than offering a mode that applies to nothing.
 - Listening never changes a match's status. A match still becomes `viewed` by being opened and navigated away from.
 - The explainer under the choices is a **dismissable instruction tooltip** ([`InstructionsEnum.listenFirst`](../../lib/features/instructions/instructions_enum.dart)) — it teaches the one-click/double-click split once and then stays gone, rather than taxing the card's height for every learner who already knows.
-- With choice audio switched off in learning settings, the toggle opens the same "audio is off" popup other explicit audio buttons do, pointing at the setting, rather than entering a mode that plays nothing — and stores nothing, since being told why you can't have the mode is not choosing it. See [word-text-to-speech.instructions.md](word-text-to-speech.instructions.md).
+- With choice audio switched off in Audio settings, the toggle opens the same "audio is off" popup other explicit audio buttons do, pointing at the setting, rather than entering a mode that plays nothing — and stores nothing, since being told why you can't have the mode is not choosing it. See [word-text-to-speech.instructions.md](word-text-to-speech.instructions.md).
 - Only writing assistance gets the mode. The choices row is shared with practice and activity surfaces; their behaviour is unchanged.
 
-**Where it is set.** Two surfaces write one stored value (`ToolSetting.listenFirst`), so they cannot disagree: the card's header toggle, and a row in the **Audio** section of learning settings, next to the Choices audio it sequences. The settings row is disabled, with the reason in place of its description, whenever Choices audio is off — from settings there is no popup to open, so the tile carries the dependency itself rather than flipping into silence.
+**Where it is set.** Two surfaces write one stored value (`ToolSetting.listenFirst`), so they cannot disagree: the card's header toggle, and a row in **Audio** settings, next to the Choices audio it sequences. The settings row is disabled, with the reason in place of its description, whenever Choices audio is off — from settings there is no popup to open, so the tile carries the dependency itself rather than flipping into silence.
 
 ### Header actions and width
 

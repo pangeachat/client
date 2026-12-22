@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-21 12:13:03.320489",
+    "@@last_modified": "2026-12-21 14:04:02.841246",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -3446,7 +3446,7 @@
     "inviteDesc": "Erabiltzaile-izena, kodea edo esteka bidez",
     "editCourseDesc": "Hemen ikastaroaren izena, deskribapena, eta abar editatu ditzakezu",
     "permissionsDesc": "Ezarri baimenak, hala nola nor gonbidatu dezakeen erabiltzaileak, mezularitza bidali, txateak sortu, eta abar",
-    "deleteDesc": "Administratzaileek bakarrik ezabatu dezakete ikastaroa. Hau ekintza suntsitzailea da, erabiltzaile guztiak ezabatzen ditu eta ikastaroaren barruan aukeratutako txat guztiak ezabatzen ditu. Kontuz ibili",
+    "deleteDesc": "Ikastaroaren jabeak bakarrik ezabatu dezake ikastaroa. Ekintza suntsitzailea da, erabiltzaile guztiak ezabatzen dituena eta ikastaroaren barruan hautatutako txat guztiak ezabatzen dituena. Kontuz ibili.",
     "whatNow": "Zer orain?",
     "chooseNextActivity": "Hurrengo jarduera aukeratu!",
     "letsGo": "Goazen",
@@ -9192,7 +9192,6 @@
     "welcome": "Ongi etorri",
     "courseRequest": "Ikastaro eskaera",
     "onboarding": "Onboarding",
-    "selectImageFromDevice": "Aukeratu irudia gailutik",
     "dinoAvatarLabel": "Eguzkitako betaurrekoak dituen dinosauro bat",
     "bearAvatarLabel": "Laguntzaile bat den hartz bat",
     "squidAvatarLabel": "Entzuleak daramatzan kalamar bat",
@@ -9227,10 +9226,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9422,7 +9417,7 @@
     "audioOnMessageClickToolName": "Mezuan klik egitean",
     "audioOnMessageClickDescription": "Mezu bat ozenki irakurri zure xede-hizkuntzan, gainean klik egitean.",
     "audioSettingDisabledTitle": "{toolName} audioa desgaituta",
-    "audioSettingDisabledBody": "{toolName} audioa gaitu dezakezu zure ikaskuntza-ezarpenetan",
+    "audioSettingDisabledBody": "Zure audio-ezarpenetan gaitu dezakezu {toolName} audioa",
     "audioSettingDisabledEnable": "Gaitu",
     "rejoinedTheActivity": "🔄 {username} jarduera honetara itzuli da",
     "shareAnalytics": "Partekatu analisiak",
@@ -9730,8 +9725,6 @@
     "filteredNetworkMapBlocked": "Sare honek mapa blokeatzen du.",
     "callFullScreenTitle": "Deiak pantaila osoan erakutsi",
     "callFullScreenMessage": "Dei bat jaso duzu Pangea Chat itxita zegoen bitartean, baina telefonoak jakinarazpen txiki bat baino ezin izan du erakutsi. Baimendu pantaila osoko deiak, hurrengoa pantaila osoan ager dadin, telefonoa blokeatuta egon arren.",
-    "callMicrophoneTitle": "Erabili mikrofonoa deietarako",
-    "callMicrophoneMessage": "Pangea Chat-ek zure mikrofonoa behar du deietarako, blokeo-pantailatik erantzuten dituzun deiak barne.",
     "callMicrophoneOffTitle": "Zure deia ez da konektatu",
     "callMicrophoneOffMessage": "Pangea Chat-ek ezin du zure mikrofonoa erabili. Sakatu Ezarpenetan aktibatzeko.",
     "goalsCompletedOfTotal": "{earned} helburu osatuta {total} guztiratik",
@@ -10039,5 +10032,28 @@
     "activityCallAcceptChatRequest": "Txat-eskaera onartu",
     "courseCanDoListUnavailable": "Ikastaro honen {canDo} zerrenda ez dago eskuragarri une honetan. Saiatu berriro pixka bat barru.",
     "courseCanDoListUnreadable": "Ikastaro honen {canDo} zerrenda ezin da irakurri.",
-    "cancelDescriptionPlanNotStarted": "Ordainpeko plana oraindik ez da hasi, beraz, ez zaizu kobratuko. Doako probak {date} arte jarraituko du."
+    "cancelDescriptionPlanNotStarted": "Ordainpeko plana oraindik ez da hasi, beraz, ez zaizu kobratuko. Doako probak {date} arte jarraituko du.",
+    "callMicrophoneAskMessage": "Pangea Chat-ek zure mikrofonoa behar du deietarako. Sakatu baimena emateko.",
+    "modeTipVoiceMessage": "Saiatu ahots-mezu bat bidaltzen: ahozko hitzek XP gehigarria irabazten dute.",
+    "modeTipWordEmoji": "Sakatu hitz bat eta eman emoji bat XP gehigarria irabazteko.",
+    "voiceAuto": "Automatikoa",
+    "voiceAutoDescription": "Aurki dezakegun ahotsik onena zuretzat",
+    "deviceVoicesHeader": "Gailu honetan",
+    "deviceVoicesNote": "Hitzetarako eta ozen irakurtzeko. Entzun botoiak Pangea ahots bat mantentzen du.",
+    "serverVoicesHeader": "Pangea ahotsak",
+    "voiceSample": "Kaixo! Horrela entzuten naiz.",
+    "playVoiceSample": "Erreproduzitu lagin bat",
+    "noDeviceVoices": "Gailu honek ez du {language} ahotsik.",
+    "addYourPhoto": "Gehitu zure argazkia",
+    "safeProfilePhotoTip": "Aukeratu ikaskideek ikustea gustatuko zaizun argazki bat. Ez du zertan zure aurpegia izan.",
+    "aboutMeSuggestion": "Zertaz hitz egitea gustatzen zaizu? Zaletasunak, janaria, musika, bidaia-planak...",
+    "completeProfileNudge": "Gehitu argazki bat eta biografia bat, bikotekideek zu ezagutu ahal izateko.",
+    "orPickAnAvatar": "edo aukeratu avatar bat",
+    "deviceOutOfStorageTitle": "Zure gailuak ez du lekurik",
+    "deviceOutOfStorageBody": "Pangea Chat-ek leku librea behar du zure txatak irekitzeko. Ezabatu behar ez dituzun argazkiak, bideoak edo aplikazioak, eta sakatu {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat-ek ezin ditu zure txatak ireki",
+    "deviceStorageFailedBody": "Gailu honetako zerbaitek Pangea Chat-i gordetako datuak irekitzea eragotzi dio. Sakatu {button}. Horrek funtzionatzen ez badu, berrabiarazi gailua eta ireki Pangea Chat berriro.",
+    "owner": "Jabea",
+    "makeOwnerDescription": "Erabiltzaile hau jabe bihurtzen duzunean, administratzaileak kendu eta beste jabe batzuk izendatu ahal izango ditu, eta baliteke hori desegin ezin izatea.",
+    "removeOwnerDescription": "Erabiltzaile honen baimen-maila jaisteak jabe-pribilegioak kenduko dizkio, beraz, ezingo ditu administratzaileak kendu edo beste jabe batzuk sortu."
 }

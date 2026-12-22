@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-21 12:13:08.310712",
+    "@@last_modified": "2026-12-21 14:04:11.268576",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -3357,7 +3357,7 @@
     "inviteDesc": "Przez nazwę użytkownika, kod lub link",
     "editCourseDesc": "Tutaj możesz edytować tytuł kursu, opis itp.",
     "permissionsDesc": "Ustaw uprawnienia, takie jak kto może zapraszać użytkowników, wysyłać wiadomości, tworzyć czaty itp.",
-    "deleteDesc": "Tylko administratorzy mogą usunąć kurs. To działanie destrukcyjne, które usuwa wszystkich użytkowników i kasuje wszystkie wybrane czaty w kursie. Postępuj ostrożnie.",
+    "deleteDesc": "Tylko właściciel kursu może go usunąć. Jest to działanie destrukcyjne, które usuwa wszystkich użytkowników i wszystkie wybrane czaty w ramach kursu. Postępuj ostrożnie.",
     "whatNow": "Co teraz?",
     "chooseNextActivity": "Wybierz swoją następną aktywność!",
     "letsGo": "Chodźmy",
@@ -9277,7 +9277,6 @@
     "welcome": "Witamy",
     "courseRequest": "Prośba o kurs",
     "onboarding": "Wprowadzenie",
-    "selectImageFromDevice": "Wybierz obraz z urządzenia",
     "dinoAvatarLabel": "Dinozaur w okularach przeciwsłonecznych",
     "bearAvatarLabel": "Przyjazny niedźwiedź",
     "squidAvatarLabel": "Kałamarnica w słuchawkach",
@@ -9312,10 +9311,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9507,7 +9502,7 @@
     "audioOnMessageClickToolName": "Po kliknięciu wiadomości",
     "audioOnMessageClickDescription": "Czytaj wiadomość na głos w Twoim języku docelowym po kliknięciu.",
     "audioSettingDisabledTitle": "Dźwięk {toolName} wyłączony",
-    "audioSettingDisabledBody": "Możesz włączyć dźwięk {toolName} w ustawieniach nauki",
+    "audioSettingDisabledBody": "Możesz włączyć dźwięk {toolName} w ustawieniach audio",
     "audioSettingDisabledEnable": "Włącz",
     "rejoinedTheActivity": "🔄 Użytkownik {username} ponownie dołączył do tej aktywności",
     "shareAnalytics": "Udostępnij dane analityczne",
@@ -9815,8 +9810,6 @@
     "filteredNetworkMapBlocked": "Ta sieć blokuje mapę.",
     "callFullScreenTitle": "Pozwól, by połączenia dzwoniły na pełnym ekranie",
     "callFullScreenMessage": "Połączenie nadeszło, gdy Pangea Chat był zamknięty, ale Twój telefon mógł wyświetlić tylko małe powiadomienie. Zezwól na połączenia pełnoekranowe, aby następne połączenie dzwoniło na całym ekranie, nawet gdy telefon jest zablokowany.",
-    "callMicrophoneTitle": "Użyj mikrofonu do połączeń",
-    "callMicrophoneMessage": "Pangea Chat potrzebuje Twojego mikrofonu do połączeń, w tym połączeń odbieranych z ekranu blokady.",
     "callMicrophoneOffTitle": "Twoje połączenie nie zostało nawiązane",
     "callMicrophoneOffMessage": "Pangea Chat nie może używać Twojego mikrofonu. Stuknij, aby włączyć go w Ustawieniach.",
     "goalsCompletedOfTotal": "Ukończono {earned} z {total} celów",
@@ -10124,5 +10117,28 @@
     "activityCallAcceptChatRequest": "Akceptuj prośbę o czat",
     "courseCanDoListUnavailable": "Lista {canDo} tego kursu jest obecnie niedostępna. Spróbuj ponownie za chwilę.",
     "courseCanDoListUnreadable": "Nie można odczytać listy {canDo} tego kursu.",
-    "cancelDescriptionPlanNotStarted": "Twój płatny plan jeszcze się nie rozpoczął, więc nie zostaniesz obciążony(-a) opłatą. Twój bezpłatny okres próbny trwa do {date}."
+    "cancelDescriptionPlanNotStarted": "Twój płatny plan jeszcze się nie rozpoczął, więc nie zostaniesz obciążony(-a) opłatą. Twój bezpłatny okres próbny trwa do {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat potrzebuje dostępu do mikrofonu, aby nawiązywać połączenia. Stuknij, aby zezwolić.",
+    "modeTipVoiceMessage": "Spróbuj wysłać wiadomość głosową: wypowiadane słowa dają dodatkowe PD.",
+    "modeTipWordEmoji": "Dotknij słowa i dodaj do niego emoji, aby zdobyć dodatkowe PD.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "Najlepszy głos, jaki możemy dla Ciebie znaleźć",
+    "deviceVoicesHeader": "Na tym urządzeniu",
+    "deviceVoicesNote": "Do słów i czytania na głos. Przycisk Słuchaj zachowuje głos Pangea.",
+    "serverVoicesHeader": "Głosy Pangea",
+    "voiceSample": "Witaj! Tak brzmię.",
+    "playVoiceSample": "Odtwórz próbkę",
+    "noDeviceVoices": "To urządzenie nie ma głosów {language}.",
+    "addYourPhoto": "Dodaj swoje zdjęcie",
+    "safeProfilePhotoTip": "Wybierz zdjęcie, które z przyjemnością pokażesz kolegom z klasy. Nie musi to być Twoja twarz.",
+    "aboutMeSuggestion": "O czym lubisz rozmawiać? Hobby, jedzenie, muzyka, plany podróży…",
+    "completeProfileNudge": "Dodaj zdjęcie i bio, aby partnerzy mogli Cię poznać.",
+    "orPickAnAvatar": "lub wybierz awatar",
+    "deviceOutOfStorageTitle": "Brak miejsca na urządzeniu",
+    "deviceOutOfStorageBody": "Pangea Chat potrzebuje wolnego miejsca, aby otworzyć Twoje czaty. Usuń niepotrzebne zdjęcia, filmy lub aplikacje, a następnie naciśnij {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat nie może otworzyć Twoich czatów",
+    "deviceStorageFailedBody": "Coś na tym urządzeniu uniemożliwiło Pangea Chat otwarcie zapisanych danych. Naciśnij {button}. Jeśli to nie zadziała, uruchom ponownie urządzenie i otwórz Pangea Chat ponownie.",
+    "owner": "Właściciel",
+    "makeOwnerDescription": "Gdy mianujesz tego użytkownika właścicielem, będzie on mógł usuwać administratorów i mianować innych właścicieli, a Ty możesz nie być w stanie tego cofnąć.",
+    "removeOwnerDescription": "Obniżenie poziomu uprawnień tego użytkownika spowoduje usunięcie uprawnień właściciela, więc nie będzie on już mógł usuwać administratorów ani mianować innych właścicieli."
 }

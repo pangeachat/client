@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/adaptive_dialog_action.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/dialog_text_field.dart';
 
@@ -78,6 +79,21 @@ Future<int?> showPermissionChooser(
           },
           child: Text(L10n.of(context).setCustomPermissionLevel),
         ),
+        // #Pangea
+        // Only a course owner can make someone an owner: the server refuses
+        // raising anyone above your own level.
+        if (isCourse &&
+            maxLevel >= SpaceConstants.powerLevelOfOwner &&
+            currentLevel != SpaceConstants.powerLevelOfOwner)
+          AdaptiveDialogAction(
+            borderRadius: AdaptiveDialogAction.centerRadius,
+            bigButtons: true,
+            onPressed: () => Navigator.of(
+              context,
+            ).pop<int>(SpaceConstants.powerLevelOfOwner),
+            child: Text(L10n.of(context).owner),
+          ),
+        // Pangea#
         if (maxLevel >= 100 && currentLevel != 100)
           AdaptiveDialogAction(
             borderRadius: AdaptiveDialogAction.centerRadius,

@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-21 12:13:03.809399",
+    "@@last_modified": "2026-12-21 14:04:03.626746",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -3446,7 +3446,7 @@
     "inviteDesc": "Por nome de usuario, por código ou ligazón",
     "editCourseDesc": "Aquí podes editar o título do curso, a descrición, etc.",
     "permissionsDesc": "Establece permisos como quen pode invitar usuarios, enviar mensaxes, crear chats, etc.",
-    "deleteDesc": "Só os administradores poden eliminar un curso. Esta é unha acción destructiva que elimina a todos os usuarios e elimina todos os chats seleccionados dentro do curso. Procede con precaución.",
+    "deleteDesc": "Só o propietario do curso pode eliminalo. Esta é unha acción destrutiva que elimina todos os usuarios e todos os chats seleccionados dentro do curso. Procede con precaución.",
     "whatNow": "E agora?",
     "chooseNextActivity": "Elixe a túa próxima actividade!",
     "letsGo": "Vamos alá",
@@ -9192,7 +9192,6 @@
     "welcome": "Benvido",
     "courseRequest": "Solicitude de curso",
     "onboarding": "Integración",
-    "selectImageFromDevice": "Seleccionar imaxe do dispositivo",
     "dinoAvatarLabel": "Un dinosauro con gafas de sol",
     "bearAvatarLabel": "Un oso amigable",
     "squidAvatarLabel": "Un calamar cun auriculares",
@@ -9227,10 +9226,6 @@
         "placeholders": {}
     },
     "@onboarding": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@selectImageFromDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -9422,7 +9417,7 @@
     "audioOnMessageClickToolName": "Ao facer clic na mensaxe",
     "audioOnMessageClickDescription": "Ler unha mensaxe en voz alta no teu idioma de destino cando fagas clic nela.",
     "audioSettingDisabledTitle": "Audio de {toolName} desactivado",
-    "audioSettingDisabledBody": "Podes activar o audio de {toolName} na túa configuración de aprendizaxe",
+    "audioSettingDisabledBody": "Podes activar o audio de {toolName} na túa configuración de audio",
     "audioSettingDisabledEnable": "Activar",
     "rejoinedTheActivity": "🔄 {username} volveu unirse a esta actividade",
     "shareAnalytics": "Compartir datos de uso",
@@ -9730,8 +9725,6 @@
     "filteredNetworkMapBlocked": "Esta rede bloquea o mapa.",
     "callFullScreenTitle": "Permitir chamadas a pantalla completa",
     "callFullScreenMessage": "Recibiuse unha chamada mentres Pangea Chat estaba pechado, pero o teu teléfono só puido mostrar unha pequena notificación. Permite as chamadas a pantalla completa para que a seguinte soe en toda a pantalla, mesmo cando o teléfono estea bloqueado.",
-    "callMicrophoneTitle": "Usa o teu micrófono para as chamadas",
-    "callMicrophoneMessage": "Pangea Chat necesita o teu micrófono para as chamadas, incluídas as que respondas desde a pantalla de bloqueo.",
     "callMicrophoneOffTitle": "A túa chamada non se conectou",
     "callMicrophoneOffMessage": "Pangea Chat non pode usar o teu micrófono. Toca para activalo en Configuración.",
     "goalsCompletedOfTotal": "{earned} de {total} obxectivos completados",
@@ -10039,5 +10032,28 @@
     "activityCallAcceptChatRequest": "Aceptar solicitude de chat",
     "courseCanDoListUnavailable": "A lista de {canDo} deste curso non está dispoñible agora mesmo. Téntao de novo en un momento.",
     "courseCanDoListUnreadable": "A lista de {canDo} deste curso non se pode ler.",
-    "cancelDescriptionPlanNotStarted": "O teu plan de pago aínda non comezou, polo que non se che cobrará. A túa proba gratuíta continúa ata o {date}."
+    "cancelDescriptionPlanNotStarted": "O teu plan de pago aínda non comezou, polo que non se che cobrará. A túa proba gratuíta continúa ata o {date}.",
+    "callMicrophoneAskMessage": "Pangea Chat precisa do teu micrófono para as chamadas. Toca para permitilo.",
+    "modeTipVoiceMessage": "Proba a enviar unha mensaxe de voz: as palabras faladas gañan XP extra.",
+    "modeTipWordEmoji": "Toca unha palabra e engádelle un emoji para gañar XP extra.",
+    "voiceAuto": "Auto",
+    "voiceAutoDescription": "A mellor voz que podemos atopar para ti",
+    "deviceVoicesHeader": "Neste dispositivo",
+    "deviceVoicesNote": "Para palabras e lectura en voz alta. O botón Escoitar mantén unha voz de Pangea.",
+    "serverVoicesHeader": "Voces de Pangea",
+    "voiceSample": "Ola! Así é como soa a miña voz.",
+    "playVoiceSample": "Reproducir unha mostra",
+    "noDeviceVoices": "Este dispositivo non ten voces en {language}.",
+    "addYourPhoto": "Engade a túa foto",
+    "safeProfilePhotoTip": "Escolle unha foto que che guste que vexan os teus compañeiros de clase. Non ten por que ser a túa cara.",
+    "aboutMeSuggestion": "De que che gusta falar? Pasatempos, comida, música, plans de viaxe…",
+    "completeProfileNudge": "Engade unha foto e unha biografía para que os teus compañeiros te poidan coñecer.",
+    "orPickAnAvatar": "ou escolle un avatar",
+    "deviceOutOfStorageTitle": "O teu dispositivo non ten espazo de almacenamento",
+    "deviceOutOfStorageBody": "Pangea Chat necesita espazo libre para abrir os teus chats. Elimina fotos, vídeos ou aplicacións que non necesites e, a continuación, toca {button}.",
+    "deviceStorageFailedTitle": "Pangea Chat non pode abrir os teus chats",
+    "deviceStorageFailedBody": "Algo neste dispositivo impediu que Pangea Chat abrise os datos que gardou. Toca {button}. Se iso non funciona, reinicia o teu dispositivo e abre Pangea Chat de novo.",
+    "owner": "Propietario",
+    "makeOwnerDescription": "Unha vez que fagas a este usuario propietario, poderá eliminar administradores e facer outros propietarios, e quizais non poidas desfacer isto.",
+    "removeOwnerDescription": "Baixar o nivel de permisos deste usuario eliminará os privilexios de propietario, polo que xa non poderá eliminar administradores nin facer outros propietarios."
 }

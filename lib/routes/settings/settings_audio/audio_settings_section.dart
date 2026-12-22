@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/settings/settings_audio/read_aloud_voice_dialog.dart';
+import 'package:fluffychat/routes/settings/settings_audio/voice_picker_dialog.dart';
 import 'package:fluffychat/routes/settings/settings_learning/learning_settings_view_model.dart';
 import 'package:fluffychat/routes/settings/settings_learning/p_settings_switch_list_tile.dart';
-import 'package:fluffychat/routes/settings/settings_learning/read_aloud_voice_dialog.dart';
-import 'package:fluffychat/routes/settings/settings_learning/settings_section_header.dart';
 import 'package:fluffychat/routes/settings/settings_learning/tool_settings_enum.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 
-/// The audio section of the learning settings page: the per-surface audio
-/// toggles (words, choices, on new message, on message click).
+/// The audio settings on the Audio settings page: the voice for the target
+/// language, and the per-surface audio toggles (words, choices, Listen First,
+/// Hear it first, on new message, on message click).
 class AudioSettingsSection extends StatelessWidget {
   final LearningSettingsViewModel viewModel;
 
@@ -36,6 +39,20 @@ class AudioSettingsSection extends StatelessWidget {
     return false;
   }
 
+  String _pickedVoiceName(BuildContext context, LanguageModel language) {
+    final device = viewModel.pickedDeviceVoice;
+    if (device != null) return device;
+    final server = viewModel.pickedServerVoice;
+    final isSubscribed = MatrixState
+        .pangeaController
+        .subscriptionController
+        .showSubscriptionGatedContent;
+    if (server != null && isSubscribed) {
+      return language.displayVoiceName(server) ?? server;
+    }
+    return L10n.of(context).voiceAuto;
+  }
+
   @override
   Widget build(BuildContext context) {
     // Without a known-good voice the message-audio settings cannot do
@@ -48,9 +65,23 @@ class AudioSettingsSection extends StatelessWidget {
     // audio off releases Listen First in the same breath rather than after a
     // save.
     final hasChoiceAudio = viewModel.getToolSetting(ToolSetting.audioChoices);
+    final targetLanguage = viewModel.selectedTargetLanguage;
     return Column(
       children: [
-        SettingsSectionHeader(title: L10n.of(context).audioSectionTitle),
+        if (targetLanguage != null)
+          ListTile(
+            leading: const Icon(Icons.record_voice_over_outlined),
+            title: Text(L10n.of(context).voice),
+            subtitle: Text(_pickedVoiceName(context, targetLanguage)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => showDialog(
+              context: context,
+              builder: (context) => VoicePickerDialog(
+                viewModel: viewModel,
+                language: targetLanguage,
+              ),
+            ),
+          ),
         ...ToolSetting.audioSettings
             .where(
               (setting) =>
@@ -102,7 +133,9 @@ class AudioSettingsSection extends StatelessWidget {
                     : (v) async {
                         if (v) {
                           final enabled = await _onEnableReadAloud(context);
-                          if (!enabled) return;
+                          // A learner who closed the page during the voice
+                          // check took its view model with it.
+                          if (!enabled || !context.mounted) return;
                         }
                         viewModel.updateToolSetting(setting, v);
                       },

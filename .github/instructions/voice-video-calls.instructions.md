@@ -68,7 +68,8 @@ Decision; reason. Who re-decides is unassigned throughout.
 ### Ringing when the app is closed
 
 - A closed phone rings only when an open app would, for ninety seconds at most.
-- On iOS the system call screen is the ring; the microphone is asked for before the first ring.
+- On iOS the system call screen is the ring.
+- The microphone is asked for at first use, as Apple advises. A call answered outside the app before any ask ends; its notice opens the app to ask.
 - Android asks for notifications, then for full-screen calls, each when a call needs it.
 - No permission ask interrupts a call.
 - On the web only open tabs ring.

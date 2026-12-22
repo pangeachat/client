@@ -815,6 +815,41 @@ void main() {
     expect(protected.length, regular.length - 1);
   });
 
+  // admin-dash#584: only the course's highest power level deletes it (the
+  // Synapse module refuses anyone else), so a co-teacher beside an owner is
+  // not offered Delete.
+  testWidgets('Delete in the settings rows needs the highest level', (
+    tester,
+  ) async {
+    await open(tester, const SizedBox.shrink());
+    final context = tester.element(find.byType(Scaffold));
+    final room = client.getRoomById(adminCourse)!;
+    bool deleteEnabled(Map<String, int> users) {
+      room.setState(
+        Event(
+          type: EventTypes.RoomPowerLevels,
+          content: {'users': users, 'users_default': 0},
+          stateKey: '',
+          senderId: '@teacher:fakeServer.notExisting',
+          eventId: '\$levels${users.length}${users.values.join()}',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+      return courseSettingsButtons(
+        context,
+        SpaceDetailsController(),
+        room,
+      ).singleWhere((b) => b.title == 'Delete').enabled;
+    }
+
+    const owner = '@owner:fakeServer.notExisting';
+    expect(deleteEnabled({client.userID!: 100, owner: 150}), isFalse);
+    expect(deleteEnabled({client.userID!: 150, owner: 100}), isTrue);
+    // A course with no owner: its admins share the top level.
+    expect(deleteEnabled({client.userID!: 100, owner: 100}), isTrue);
+  });
+
   // A managed student cannot leave the course that manages them, so neither
   // place that offers Leave on a course shows it there
   // (managed-accounts.instructions.md). The student is a member of [course],
@@ -1372,6 +1407,66 @@ void main() {
     expect(own.sessionRefusal, isNull);
     expect(other.sessionRefusal, isNull);
   });
+
+  test(
+    'a session with Pangea Bot is refused only in a course it cannot join',
+    () {
+      void plan(String roomId) {
+        final room = client.getRoomById(roomId)!;
+        room.setState(
+          Event(
+            type: PangeaEventTypes.coursePlan,
+            content: {'uuid': 'plan-$roomId'},
+            stateKey: '',
+            senderId: '@teacher:fakeServer.notExisting',
+            eventId: '\$plan$roomId',
+            originServerTs: DateTime.now(),
+            room: room,
+          ),
+        );
+      }
+
+      void controls({required bool courseChats, required bool otherCourses}) =>
+          ProtectedCourseStatusStore.instance.debugSet(
+            client.userID!,
+            ProtectedCourseStatus.fromJson({
+              'courses': [
+                {
+                  'room_id': course,
+                  'admin': false,
+                  'management': {
+                    'in_course': {
+                      'other_courses': courseChats,
+                      'dms': true,
+                      'calls': true,
+                    },
+                    'outside': {
+                      'other_courses': otherCourses,
+                      'dms': false,
+                      'calls': false,
+                    },
+                  },
+                },
+              ],
+            }),
+          );
+
+      plan(course);
+      plan(adminCourse);
+      final own = client.getRoomById(course)!;
+      final other = client.getRoomById(adminCourse)!;
+
+      // The managing course always lists its own sessions; another course
+      // cannot list one while its outside control is off (#612).
+      controls(courseChats: false, otherCourses: false);
+      expect(own.courseLinkRefusal, isNull);
+      expect(other.courseLinkRefusal?.control, 'outside.other_courses');
+
+      controls(courseChats: false, otherCourses: true);
+      expect(own.courseLinkRefusal, isNull);
+      expect(other.courseLinkRefusal, isNull);
+    },
+  );
 
   testWidgets(
     'course chats off: a session shows the refusal, not a Join button',
