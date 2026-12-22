@@ -11,6 +11,12 @@ import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_summary_analytics_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/session_xp_room_extension.dart';
+import 'package:fluffychat/features/analytics/construct_type_enum.dart';
+import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
+import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -20,7 +26,11 @@ import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.d
 import 'package:fluffychat/routes/chat/activity_sessions/session_xp_board.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/session_xp_board_button.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/session_xp_entry.dart';
+import 'package:fluffychat/routes/chat/events/constants/message_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/chat/events/models/language_detection_model.dart';
+import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
+import 'package:fluffychat/routes/chat/events/models/tokens_event_content_model.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'activity_session_fixtures.dart';
 import 'fake_pangea_controller.dart';
@@ -39,13 +49,14 @@ const _sendDelay = Duration(milliseconds: 300);
 const _slotHeight = 32.0;
 
 /// The homeserver a session board talks to: it answers the read-back of
-/// session XP events with [sent] (newest first), or with [readStatus] when
-/// that is not 200, records each session XP the app sends (refusing the
+/// session XP events with [sent] (newest first) and the read of the learners'
+/// messages with [messages], or either with [readStatus] when that is not 200, records each session XP the app sends (refusing the
 /// first [refusals] of them, rate-limited when [retryAfterMs] is set), and
 /// passes every other request to [FakeMatrixApi].
 class _SessionHomeserver extends http.BaseClient {
   final http.Client _matrix = FakeMatrixApi();
   List<Map<String, Object?>> sent = [];
+  List<Map<String, Object?>> messages = [];
   int readStatus = 200;
   int refusals = 0;
   int? retryAfterMs;
@@ -60,14 +71,21 @@ class _SessionHomeserver extends http.BaseClient {
     if (request.method == 'GET' &&
         segments.contains(testSessionRoomId) &&
         segments.last == 'messages') {
-      readFilters.add(
-        jsonDecode(request.url.queryParameters['filter']!)
-            as Map<String, dynamic>,
-      );
+      final rawFilter = request.url.queryParameters['filter'];
+      // The chat's own timeline asks for history with no filter.
+      if (rawFilter == null) return _answer(200, {'chunk': [], 'start': 't0'});
+      final filter = jsonDecode(rawFilter) as Map<String, dynamic>;
+      readFilters.add(filter);
       if (readStatus != 200) {
         return _answer(readStatus, {'errcode': 'M_UNKNOWN', 'error': 'down'});
       }
-      return _answer(200, {'chunk': sent, 'start': 't0'});
+      final readsMessages = (filter['types'] as List).contains(
+        EventTypes.Message,
+      );
+      return _answer(200, {
+        'chunk': readsMessages ? messages : sent,
+        'start': 't0',
+      });
     }
     if (request.method == 'PUT' &&
         segments.contains(PangeaEventTypes.sessionXp)) {
@@ -105,6 +123,51 @@ Map<String, Object?> _xpEvent(String sender, Object xp, {int at = 1000}) => {
   'origin_server_ts': at,
   'room_id': testSessionRoomId,
 };
+
+/// [sender]'s text message [body], with its words as the app sends them.
+Map<String, Object?> _message(String sender, String body, {int at = 1000}) => {
+  'type': EventTypes.Message,
+  'content': {
+    'msgtype': MessageTypes.Text,
+    'body': body,
+    MessageConstants.tokensSent: PangeaMessageTokens(
+      tokens: [
+        for (final m in RegExp(r'\S+').allMatches(body))
+          PangeaToken.fromJson({
+            'text': {
+              'content': m[0],
+              'offset': m.start,
+              'length': m[0]!.length,
+            },
+            'lemma': {'text': m[0], 'save_vocab': true, 'form': m[0]},
+            'morph': {'pos': 'NOUN'},
+          }),
+      ],
+      detections: [LanguageDetectionModel(langCode: 'es', confidence: 1)],
+    ).toJson(),
+  },
+  'sender': sender,
+  'event_id': '\$msg_${sender}_$at',
+  'origin_server_ts': at,
+  'room_id': testSessionRoomId,
+};
+
+/// A learner's saved totals: one word used for [xp] XP.
+ActivitySummaryAnalyticsModel _saved(String userId, int xp) =>
+    ActivitySummaryAnalyticsModel()..addConstructs(userId, [
+      OneConstructUse(
+        useType: ConstructUseTypeEnum.wa,
+        lemma: 'hola',
+        constructType: ConstructTypeEnum.vocab,
+        metadata: ConstructUseMetaData(
+          roomId: testSessionRoomId,
+          timeStamp: DateTime.fromMillisecondsSinceEpoch(1000),
+        ),
+        category: 'INTJ',
+        form: 'hola',
+        xp: xp,
+      ),
+    ]);
 
 /// #9930: the session board lists each learner's XP in this session, highest
 /// first, from what each learner's app sends, and sends the viewer's own.
@@ -152,7 +215,11 @@ void main() {
   /// The viewer plays the Fan with one goal earned (30 credited + 50), Alice
   /// and Bob the other seats unless [othersPlay] is false; the bot holds a
   /// seat too. Each is a member, so names need no request to the server.
-  Room session({bool othersPlay = true}) {
+  Room session({
+    bool othersPlay = true,
+    Map<String, List<String>> awarded = const {},
+    Map<String, DateTime> finished = const {},
+  }) {
     final names = {
       _me: 'Me',
       if (othersPlay) _alice: 'Alice',
@@ -164,13 +231,19 @@ void main() {
       roles: {
         'r1': ActivityRoleModel(id: 'r1', userId: _me, role: 'Fan'),
         if (othersPlay)
-          'r2': ActivityRoleModel(id: 'r2', userId: _alice, role: 'Visitor'),
+          'r2': ActivityRoleModel(
+            id: 'r2',
+            userId: _alice,
+            role: 'Visitor',
+            finishedAt: finished[_alice],
+          ),
         if (othersPlay)
           'r3': ActivityRoleModel(id: 'r3', userId: _bob, role: 'Visitor'),
         'r4': ActivityRoleModel(id: 'r4', userId: _bot, role: 'Visitor'),
       },
       awarded: {
         'r1': ['g1'],
+        ...awarded,
       },
     );
     for (final MapEntry(key: userId, value: name) in names.entries) {
@@ -193,7 +266,9 @@ void main() {
       .add(Event.fromJson(_xpEvent(sender, xp, at: at), room));
 
   group('the board', () {
+    /// Starts a board on [room], with the timeline its chat would have open.
     Future<SessionXpBoard> startBoard(Room room) async {
+      await room.getTimeline();
       final started = SessionXpBoard(room, sendDelay: _sendDelay);
       board = started;
       await started.start();
@@ -204,33 +279,34 @@ void main() {
     Future<void> settle([Duration wait = Duration.zero]) =>
         Future<void>.delayed(wait);
 
-    test('lists each learner highest first, the bot never, and a learner '
-        'whose app sends nothing last with no figure', () async {
+    test('lists each learner highest first and the bot never', () async {
       homeserver.sent = [_xpEvent(_alice, 120), _xpEvent(_bot, 999)];
       final board = await startBoard(session());
 
       expect(board.entries, const [
         SessionXpEntry(userId: _alice, xp: 120),
         SessionXpEntry(userId: _me, xp: 80),
-        SessionXpEntry(userId: _bob, xp: null),
+        SessionXpEntry(userId: _bob, xp: 0),
       ]);
       expect(board.loadFailed, isFalse);
     });
 
-    test(
-      'reads back only session XP events, and only the learners\'',
-      () async {
-        await startBoard(session());
+    test('reads back only session XP events and messages, and only the '
+        'learners\'', () async {
+      await startBoard(session());
 
-        final filter = homeserver.readFilters.single;
-        expect(filter['types'], [PangeaEventTypes.sessionXp]);
+      expect(homeserver.readFilters.map((filter) => filter['types']), [
+        [PangeaEventTypes.sessionXp],
+        [EventTypes.Message],
+      ]);
+      for (final filter in homeserver.readFilters) {
         expect((filter['senders'] as List).toSet(), {
           _me,
           _alice,
           _bob,
         }, reason: 'the bot is no learner');
-      },
-    );
+      }
+    });
 
     test('a newer figure from sync replaces what was read back; an older or '
         'malformed one does not', () async {
@@ -245,7 +321,7 @@ void main() {
         board.entries.first,
         const SessionXpEntry(userId: _alice, xp: 120),
       );
-      expect(board.entries.last, const SessionXpEntry(userId: _bob, xp: null));
+      expect(board.entries.last, const SessionXpEntry(userId: _bob, xp: 0));
 
       syncXp(room, _bob, 200, at: 3000);
       await settle();
@@ -320,17 +396,91 @@ void main() {
       expect(homeserver.xpSent, isEmpty);
     });
 
-    test('a session outside the language the viewer is learning shows and '
-        'sends no figure of theirs', () async {
+    test('a session outside the language the viewer is learning sends no '
+        'figure of theirs, and fills theirs in from the room', () async {
       learn('fr');
       final board = await startBoard(session());
 
       await settle(_sendDelay * 3);
       expect(homeserver.xpSent, isEmpty);
-      expect(
-        board.entries.firstWhere((entry) => entry.userId == _me).xp,
-        isNull,
+      // The viewer's one goal; they wrote nothing.
+      expect(board.entries.firstWhere((entry) => entry.userId == _me).xp, 50);
+    });
+
+    test('a learner whose app sent nothing is filled in from their messages '
+        'and goals, counting messages that arrive later too', () async {
+      homeserver.messages = [_message(_alice, 'me gusta la biología')];
+      final room = session(
+        awarded: {
+          'r2': ['g4'],
+        },
       );
+      final board = await startBoard(room);
+
+      final firstXp = room.messageXp(
+        Event.fromJson(homeserver.messages.single, room),
+        room.timeline!,
+      )!;
+      expect(firstXp, greaterThan(0));
+      expect(
+        board.entries.firstWhere((entry) => entry.userId == _alice).xp,
+        firstXp + 50,
+      );
+
+      final later = _message(_alice, 'y la historia', at: 2000);
+      client.onTimelineEvent.add(Event.fromJson(later, room));
+      await settle();
+      expect(
+        board.entries.firstWhere((entry) => entry.userId == _alice).xp,
+        firstXp +
+            room.messageXp(Event.fromJson(later, room), room.timeline!)! +
+            50,
+      );
+    });
+
+    test('a learner who finished is filled in from the totals their app '
+        'saved, unless they resumed after saving', () async {
+      final room = session(
+        finished: {_alice: DateTime.fromMillisecondsSinceEpoch(5000)},
+      );
+      void save(int at) => room.setState(
+        activitySessionStateEvent(
+          room,
+          type: PangeaEventTypes.activitySummary,
+          stateKey: ActivitySummaryStateKeys.learnerAnalytics(_alice),
+          senderId: _alice,
+          content: _saved(_alice, 30).toJson(),
+          originServerTs: DateTime.fromMillisecondsSinceEpoch(at),
+        ),
+      );
+      homeserver.messages = [_message(_alice, 'hola', at: 4000)];
+
+      save(4000);
+      final stale = await startBoard(room);
+      final byMessages = room.messageXp(
+        Event.fromJson(homeserver.messages.single, room),
+        room.timeline!,
+      );
+      expect(
+        stale.entries.firstWhere((entry) => entry.userId == _alice).xp,
+        byMessages,
+        reason: 'saved before her latest finish',
+      );
+
+      save(6000);
+      expect(
+        stale.entries.firstWhere((entry) => entry.userId == _alice).xp,
+        30,
+      );
+    });
+
+    test('a figure a learner\'s app sent wins over one filled in', () async {
+      homeserver
+        ..sent = [_xpEvent(_bob, 7)]
+        ..messages = [_message(_bob, 'muchas palabras aquí')];
+      final board = await startBoard(session());
+
+      expect(board.entries.firstWhere((entry) => entry.userId == _bob).xp, 7);
     });
 
     test('a failed read-back is reported on the board, and figures sent '

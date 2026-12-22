@@ -3,8 +3,12 @@ import 'dart:convert';
 import 'package:async/async.dart' show Result;
 import 'package:matrix/matrix.dart' hide Result;
 
+import 'package:fluffychat/features/activity_sessions/activity_summary_analytics_model.dart';
+import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 
 /// One player's session XP as their app last sent it
 /// ([PangeaEventTypes.sessionXp]).
@@ -103,6 +107,75 @@ extension SessionXpRoomExtension on Room {
         e: e,
         s: s,
         data: {'roomID': id, 'players': players.length},
+      );
+      return Result.error(e, s);
+    }
+  }
+
+  /// Each message's XP once its words are known, by event id, kept for the
+  /// app's life: a message's words do not change once known, so reopening a
+  /// session counts only what is new.
+  static final Map<String, int> _messageXp = {};
+
+  /// XP for the goals the orchestrator awarded [userId] here.
+  int goalXpOf(String userId) => kGoalXp * completedGoalsOf(userId).length;
+
+  /// [message]'s XP, counted as the activity summary counts a learner's
+  /// messages, which is how their app credited them when they sent it. Null
+  /// while its words are not known yet: they can arrive after the message.
+  int? messageXp(Event message, Timeline timeline) {
+    final cached = _messageXp[message.eventId];
+    if (cached != null) return cached;
+    final pangeaMessage = PangeaMessageEvent(
+      event: message,
+      timeline: timeline,
+      ownMessage: message.senderId == client.userID,
+    );
+    if (pangeaMessage.originalSent?.tokens?.isNotEmpty != true) return null;
+    final xp =
+        (ActivitySummaryAnalyticsModel()..addMessageConstructs(pangeaMessage))
+            .xpForUser(message.senderId);
+    return _messageXp[message.eventId] = xp;
+  }
+
+  /// Every message [senders] wrote here, from the server, so a session's
+  /// whole history counts however much of it the chat has loaded. Edits are
+  /// left out: a message is counted as it was sent.
+  Future<Result<List<Event>>> sessionMessagesOf(Set<String> senders) async {
+    if (senders.isEmpty) return Result.value(const []);
+    final filter = jsonEncode({
+      'types': [EventTypes.Message],
+      'senders': senders.toList(),
+    });
+    final messages = <Event>[];
+    String? from;
+    try {
+      while (true) {
+        final response = await client.getRoomEvents(
+          id,
+          Direction.b,
+          from: from,
+          limit: _pageSize,
+          filter: filter,
+        );
+        for (final event in response.chunk) {
+          final message = Event.fromMatrixEvent(event, this);
+          if (message.relationshipType == RelationshipTypes.edit) continue;
+          messages.add(message);
+        }
+        if (response.end == null ||
+            response.end == from ||
+            response.chunk.isEmpty) {
+          break;
+        }
+        from = response.end;
+      }
+      return Result.value(messages);
+    } catch (e, s) {
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {'roomID': id, 'senders': senders.length},
       );
       return Result.error(e, s);
     }

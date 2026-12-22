@@ -25,13 +25,14 @@ Event activitySessionStateEvent(
   required Map<String, dynamic> content,
   String stateKey = '',
   String senderId = testSessionUserId,
+  DateTime? originServerTs,
 }) => Event(
   type: type,
   content: content,
   stateKey: stateKey,
   senderId: senderId,
   eventId: '\$${type}_$stateKey',
-  originServerTs: DateTime.utc(2026, 1, 1, 12),
+  originServerTs: originServerTs ?? DateTime.utc(2026, 1, 1, 12),
   room: room,
 );
 

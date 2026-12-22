@@ -426,6 +426,45 @@ extension ActivitySummaryRoomExtension on Room {
     return analytics;
   }
 
+  /// [userId]'s word and grammar XP as their app saved it to this room when
+  /// they last finished: their own slot, else an older client's room slot.
+  /// Null when they have not finished, or nothing saved covers that finish,
+  /// since messages they wrote after resuming are not in an older save.
+  int? savedLearnerXp(String userId) {
+    final finishedAt = activityRoles?.role(userId)?.finishedAt;
+    if (finishedAt == null) return null;
+
+    ActivitySummaryAnalyticsModel? read(String stateKey, {String? writer}) {
+      final event = getState(PangeaEventTypes.activitySummary, stateKey);
+      if (event is! Event ||
+          (writer != null && event.senderId != writer) ||
+          event.originServerTs.isBefore(finishedAt)) {
+        return null;
+      }
+      try {
+        return ActivitySummaryAnalyticsModel.fromJson(event.content);
+      } catch (e, s) {
+        ErrorHandler.logErrorOnce(
+          key: 'activity_summary_parse:$id:$stateKey',
+          e: e,
+          s: s,
+          data: {'roomID': id, 'stateKey': stateKey},
+        );
+        return null;
+      }
+    }
+
+    for (final saved in [
+      read(ActivitySummaryStateKeys.learnerAnalytics(userId), writer: userId),
+      read(ActivitySummaryStateKeys.analytics),
+    ]) {
+      if (saved != null && saved.constructs.containsKey(userId)) {
+        return saved.xpForUser(userId);
+      }
+    }
+    return null;
+  }
+
   /// Whether this learner's own analytics are due: they have finished, and
   /// nothing written since covers that finish. A learner who resumes and ends
   /// again is due again, since their messages changed.

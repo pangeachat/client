@@ -8,6 +8,7 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_room_exte
 import 'package:fluffychat/features/activity_sessions/session_xp_room_extension.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/session_xp_entry.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -20,6 +21,11 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 /// ([PangeaEventTypes.sessionXp]), read back once and then kept current
 /// from sync. It also sends the viewer's own as it changes, so the other
 /// learners' boards follow.
+///
+/// A learner whose app has sent nothing (a session played before the board,
+/// or an older app) is filled in from the room: the totals their app saved
+/// when they finished, else their messages, plus their goals. That leaves out
+/// XP they earned practising in the chat, which only their own record holds.
 class SessionXpBoard extends ChangeNotifier {
   /// How long the viewer's XP holds still before it is sent in the app, so a
   /// burst (a message's XP and the goal it earned) goes as one event.
@@ -59,8 +65,16 @@ class SessionXpBoard extends ChangeNotifier {
   StreamSubscription? _xpEvents;
   StreamSubscription? _roomState;
 
-  /// Whether the others' figures could not be read back. The ones they send
-  /// from now on still arrive.
+  /// The learners' messages, by event id, for filling in those whose app has
+  /// sent nothing: read once, then kept current from sync.
+  final Map<String, Event> _messages = {};
+
+  /// Whether the read of the learners' messages has ended; until then a
+  /// learner filled in from them shows no figure rather than a partial one.
+  bool _messagesRead = false;
+
+  /// Whether the others' figures could not be read back, or their messages
+  /// counted. What arrives from now on still counts.
   bool get loadFailed => _loadFailed;
 
   Set<String> get _players => {
@@ -81,7 +95,10 @@ class SessionXpBoard extends ChangeNotifier {
       for (final userId in _players)
         SessionXpEntry(
           userId: userId,
-          xp: userId == own ? ownXp : _sent[userId]?.xp,
+          xp:
+              (userId == own ? ownXp : null) ??
+              _sent[userId]?.xp ??
+              _filledInXp(userId),
         ),
     ];
     entries.sort((a, b) {
@@ -91,16 +108,38 @@ class SessionXpBoard extends ChangeNotifier {
     return entries;
   }
 
+  /// [userId]'s XP from the room, for a learner whose app sent none: their
+  /// saved totals, else their messages, plus their goals. Null until their
+  /// messages are read.
+  int? _filledInXp(String userId) {
+    final goalXp = room.goalXpOf(userId);
+    final saved = room.savedLearnerXp(userId);
+    if (saved != null) return saved + goalXp;
+    if (!_messagesRead) return null;
+    final timeline = room.timeline;
+    if (timeline == null) {
+      // The chat that holds the board has its timeline open.
+      ErrorHandler.logErrorOnce(
+        key: 'session_xp_no_timeline:${room.id}',
+        e: 'Session board has no timeline to count messages with',
+        data: {'roomID': room.id},
+      );
+      return null;
+    }
+    var xp = goalXp;
+    for (final message in _messages.values) {
+      if (message.senderId != userId) continue;
+      xp += room.messageXp(message, timeline) ?? 0;
+    }
+    return xp;
+  }
+
   /// Reads back what each learner last sent, then keeps the board current.
   Future<void> start() async {
     MissionXpCache.instance.addListener(_onChanged);
     _xpEvents = room.client.onTimelineEvent.stream
-        .where(
-          (event) =>
-              event.roomId == room.id &&
-              event.type == PangeaEventTypes.sessionXp,
-        )
-        .listen(_onXpEvent);
+        .where((event) => event.roomId == room.id)
+        .listen(_onTimelineEvent);
     // Seats change who is on the board; goals awarded change the viewer's XP.
     _roomState = room.client.onRoomState.stream
         .where(
@@ -109,6 +148,8 @@ class SessionXpBoard extends ChangeNotifier {
               {
                 PangeaEventTypes.activityRole,
                 PangeaEventTypes.orchestratorAwardedGoals,
+                // A learner's saved totals fill them in.
+                PangeaEventTypes.activitySummary,
               }.contains(update.state.type),
         )
         .listen((_) => _onChanged());
@@ -121,6 +162,34 @@ class SessionXpBoard extends ChangeNotifier {
     _lastSent = _sent[room.client.userID]?.xp;
     _loaded = true;
     _onChanged();
+
+    final messages = await room.sessionMessagesOf(_players);
+    if (_disposed) return;
+    final read = messages.asValue?.value;
+    if (read == null) _loadFailed = true;
+    // Messages that arrived from sync while the read was out are kept.
+    for (final message in read ?? const <Event>[]) {
+      _messages.putIfAbsent(message.eventId, () => message);
+    }
+    _messagesRead = true;
+    notifyListeners();
+  }
+
+  void _onTimelineEvent(Event event) {
+    switch (event.type) {
+      case PangeaEventTypes.sessionXp:
+        _onXpEvent(event);
+      case EventTypes.Message:
+        if (!_players.contains(event.senderId) ||
+            event.relationshipType == RelationshipTypes.edit) {
+          return;
+        }
+        _messages[event.eventId] = event;
+        notifyListeners();
+      // A message's words can arrive after it.
+      case PangeaEventTypes.representation:
+        notifyListeners();
+    }
   }
 
   void _onXpEvent(Event event) {
