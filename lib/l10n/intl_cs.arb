@@ -6534,7 +6534,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Zítra se vraťte pro aktualizace aktivit.",
     "languageMismatchTitle": "Neshoda jazyka",
     "languageMismatchDesc": "Váš cílový jazyk se neshoduje s jazykem této aktivity. Chcete aktualizovat svůj cílový jazyk?",
     "reportWordIssueTooltip": "Nahlásit problém s informacemi o slově",
@@ -6546,10 +6545,6 @@
     "leaveDesc": "Opustit tento prostor a všechny chaty v něm",
     "selectAll": "Vybrat vše",
     "deselectAll": "Zrušit výběr všeho",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

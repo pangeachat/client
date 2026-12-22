@@ -6212,7 +6212,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Egon etxeko egunean, eguneraketak ikusteko.",
     "languageMismatchTitle": "Hizkuntza desberdintasuna",
     "languageMismatchDesc": "Zure helburu hizkuntza ez dator bat jarduera honen hizkuntzarekin. Eguneratu zure helburu hizkuntza nahi duzun moduan?",
     "reportWordIssueTooltip": "Txosten hitzaren informazio arazoa",
@@ -6224,10 +6223,6 @@
     "leaveDesc": "Irten espazio hau eta bertako chat guztiak",
     "selectAll": "Hautatu guztiak",
     "deselectAll": "Desmarkatu guztiak",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

@@ -2503,7 +2503,6 @@
     "allLanguages": "Todas as línguas",
     "directMessageBotTitle": "Mensagem direta Pangea Bot",
     "feedbackTitle": "Feedback da atividade",
-    "feedbackRespDesc": "Volte amanhã para atualizações da atividade.",
     "feedbackHint": "Seu feedback",
     "feedbackButton": "Enviar feedback",
     "directMessageBotDesc": "Conversar com humanos é mais divertido, mas... a IA está sempre pronta!",
@@ -6923,10 +6922,6 @@
         "placeholders": {}
     },
     "@feedbackTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@feedbackRespDesc": {
         "type": "String",
         "placeholders": {}
     },

@@ -6795,7 +6795,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "明日、アクティビティの更新情報を確認してください。",
     "languageMismatchTitle": "言語の不一致",
     "languageMismatchDesc": "あなたのターゲット言語はこのアクティビティの言語と一致しません。ターゲット言語を更新しますか？",
     "reportWordIssueTooltip": "単語情報の問題を報告",
@@ -6807,10 +6806,6 @@
     "leaveDesc": "このスペースとその中のすべてのチャットを退出します",
     "selectAll": "すべて選択",
     "deselectAll": "すべて解除",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

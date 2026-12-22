@@ -6135,7 +6135,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Periksa kembali besok untuk pembaruan aktivitas.",
     "languageMismatchTitle": "Ketidaksesuaian bahasa",
     "languageMismatchDesc": "Bahasa target Anda tidak cocok dengan bahasa aktivitas ini. Perbarui bahasa target Anda?",
     "reportWordIssueTooltip": "Laporkan masalah informasi kata",
@@ -6147,10 +6146,6 @@
     "leaveDesc": "Keluar dari ruang ini dan semua obrolan di dalamnya",
     "selectAll": "Pilih semua",
     "deselectAll": "Batalkan pilihan semua",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

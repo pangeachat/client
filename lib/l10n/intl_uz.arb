@@ -3504,7 +3504,6 @@
     "allLanguages": "Barcha tillar",
     "directMessageBotTitle": "Pangea Bot bilan to'g'ridan-to'g'ri xabar",
     "feedbackTitle": "Faoliyat haqida fikr-mulohaza",
-    "feedbackRespDesc": "Ertaga faoliyat yangilanishlarini tekshiring.",
     "feedbackHint": "Sizning fikringiz",
     "feedbackButton": "Fikr-mulohazani yuborish",
     "directMessageBotDesc": "Insonlar bilan gaplashish ko'proq qiziqarli, ammo... AI har doim tayyor!",
@@ -6555,10 +6554,6 @@
         "placeholders": {}
     },
     "@feedbackTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@feedbackRespDesc": {
         "type": "String",
         "placeholders": {}
     },

@@ -53,7 +53,7 @@ class EndpointTestEnv {
   static String? get testPassword => dotenv.env['TEST_MATRIX_PASSWORD'];
 
   /// An `activities-v2` id that exists in the target CMS, for endpoints that
-  /// fetch an activity (e.g. activity_plan/feedback). Environment-specific — set
+  /// fetch an activity (e.g. v2/activity/rate). Environment-specific — set
   /// it to a real id in the environment `.env` points at. Null → those tests skip.
   static String? get testActivityId => dotenv.env['TEST_ACTIVITY_ID'];
 }

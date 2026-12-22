@@ -6975,7 +6975,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Погледајте сутра за ажурирања активности.",
     "languageMismatchTitle": "Неслагање језика",
     "languageMismatchDesc": "Ваш циљани језик се не поклапа са језиком ове активности. Желите ли да ажурирате свој циљани језик?",
     "reportWordIssueTooltip": "Пријавите проблем са информацијама о речи",
@@ -6987,10 +6986,6 @@
     "leaveDesc": "Напустите овај простор и све разговоре у њему",
     "selectAll": "Изабери све",
     "deselectAll": "Одмотај све",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

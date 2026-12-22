@@ -3359,7 +3359,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Kiểm tra lại vào ngày mai để cập nhật hoạt động.",
     "languageMismatchTitle": "Không khớp ngôn ngữ",
     "languageMismatchDesc": "Ngôn ngữ mục tiêu của bạn không khớp với ngôn ngữ của hoạt động này. Cập nhật ngôn ngữ mục tiêu của bạn?",
     "reportWordIssueTooltip": "Báo cáo vấn đề về thông tin từ",
@@ -3371,10 +3370,6 @@
     "leaveDesc": "Rời khỏi không gian này và tất cả các cuộc trò chuyện trong đó",
     "selectAll": "Chọn tất cả",
     "deselectAll": "Bỏ chọn tất cả",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

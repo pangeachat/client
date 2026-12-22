@@ -1207,7 +1207,6 @@
     "allLanguages": "所有語言",
     "directMessageBotTitle": "直接訊息 Pangea 機械人",
     "feedbackTitle": "活動反饋",
-    "feedbackRespDesc": "明日再嚟查閱活動更新。",
     "feedbackHint": "你嘅反饋",
     "feedbackButton": "提交反饋",
     "directMessageBotDesc": "同人傾計會更有趣，但... AI隨時準備好！",
@@ -6583,10 +6582,6 @@
         "placeholders": {}
     },
     "@feedbackTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@feedbackRespDesc": {
         "type": "String",
         "placeholders": {}
     },

@@ -6654,7 +6654,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "কার্যকলাপের আপডেটের জন্য আগামীকাল আবার চেক করুন।",
     "languageMismatchTitle": "ভাষার মিল নেই",
     "languageMismatchDesc": "আপনার লক্ষ্য ভাষা এই কার্যকলাপের ভাষার সাথে মিলছে না। আপনার লক্ষ্য ভাষা আপডেট করবেন?",
     "reportWordIssueTooltip": "শব্দের তথ্য সমস্যা রিপোর্ট করুন",
@@ -6666,10 +6665,6 @@
     "leaveDesc": "এই স্থান এবং এর মধ্যে সমস্ত চ্যাট ছেড়ে দিন",
     "selectAll": "সব নির্বাচন করুন",
     "deselectAll": "সব বাতিল করুন",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

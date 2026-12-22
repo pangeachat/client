@@ -6976,7 +6976,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "క్రియాశీలత నవీకరణల కోసం రేపు తిరిగి చెక్ చేయండి.",
     "languageMismatchTitle": "భాష మిస్మ్యాచ్",
     "languageMismatchDesc": "మీ లక్ష్య భాష ఈ క్రియాశీలత భాషతో సరిపోలడం లేదు. మీ లక్ష్య భాషను నవీకరించాలనుకుంటున్నారా?",
     "reportWordIssueTooltip": "పద సమాచారం సమస్యను నివేదించండి",
@@ -6988,10 +6987,6 @@
     "leaveDesc": "ఈ స్థలం మరియు దాని అంతర్గత అన్ని చాట్‌లను విడిచిపెట్టండి",
     "selectAll": "అన్ని ఎంచుకోండి",
     "deselectAll": "అన్ని తొలగించండి",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

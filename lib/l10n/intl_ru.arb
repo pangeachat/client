@@ -7119,7 +7119,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Загляните завтра за обновлениями заданий.",
     "languageMismatchTitle": "Несовпадение языка",
     "languageMismatchDesc": "Ваш целевой язык не совпадает с языком этого мероприятия. Обновить ваш целевой язык?",
     "reportWordIssueTooltip": "Сообщить о проблеме с информацией о слове",
@@ -7131,10 +7130,6 @@
     "leaveDesc": "Покинуть это пространство и все чаты внутри него",
     "selectAll": "Выбрать все",
     "deselectAll": "Снять выделение со всего",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

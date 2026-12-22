@@ -6219,7 +6219,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Seiceáil ar ais amárach le haghaidh nuashonruithe ar ghníomhaíocht.",
     "languageMismatchTitle": "Míchothrom na teangacha",
     "languageMismatchDesc": "Ní oireann do theanga sprioc an gníomhaíochta seo do theanga na gníomhaíochta. An bhfuil tú ag iarraidh do theanga sprioc a nuashonrú?",
     "reportWordIssueTooltip": "Tuairiscigh fadhb eolas focal",
@@ -6231,10 +6230,6 @@
     "leaveDesc": "Fág an spás seo agus na comhráite go léir laistigh de",
     "selectAll": "Roghnaigh gach rud",
     "deselectAll": "Dí-roghnaigh gach rud",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

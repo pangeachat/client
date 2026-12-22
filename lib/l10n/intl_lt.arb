@@ -6807,7 +6807,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Kitą dieną patikrinkite atnaujinimus apie veiklą.",
     "languageMismatchTitle": "Kalbos neatitikimas",
     "languageMismatchDesc": "Jūsų tikslinė kalba nesutampa su šios veiklos kalba. Ar norite atnaujinti savo tikslinę kalbą?",
     "reportWordIssueTooltip": "Pranešti apie žodžio informacijos problemą",
@@ -6819,10 +6818,6 @@
     "leaveDesc": "Išeikite iš šios erdvės ir visų pokalbių joje",
     "selectAll": "Pasirinkti viską",
     "deselectAll": "Atšaukti viską",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

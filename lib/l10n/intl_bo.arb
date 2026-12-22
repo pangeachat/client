@@ -6423,7 +6423,6 @@
     "allLanguages": "ທັງຫມົດພາສາ",
     "directMessageBotTitle": "ຂໍ້ຄວາມກັບບອດ Pangea",
     "feedbackTitle": "ຄວາມຄິດເຫັນກ່ອນການໃຊ້ງານ",
-    "feedbackRespDesc": "ກັບຄືນມາກວ່າງໃນມື້ອື່ນເພື່ອອັບເດດກິດຈະກຳ.",
     "feedbackHint": "ຄວາມຄິດເຫັນຂອງທ່ານ",
     "feedbackButton": "ສົ່ງຄວາມຄິດເຫັນ",
     "directMessageBotDesc": "ການສົນທະນາກັບມະນຸດແມ່ນມີຄວາມສຸກຫຼາຍກວ່າ... AI ພ້ອມທຸກເວລາ!",
@@ -6586,10 +6585,6 @@
         "placeholders": {}
     },
     "@feedbackTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@feedbackRespDesc": {
         "type": "String",
         "placeholders": {}
     },

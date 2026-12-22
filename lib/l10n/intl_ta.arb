@@ -6134,7 +6134,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "நாளை மீண்டும் செயல்பாட்டின் புதுப்பிப்புகளுக்காக சரிபார்க்கவும்.",
     "languageMismatchTitle": "மொழி பொருந்தாமை",
     "languageMismatchDesc": "உங்கள் இலக்கு மொழி இந்த செயல்பாட்டின் மொழியுடன் பொருந்தவில்லை. உங்கள் இலக்கு மொழியை புதுப்பிக்க விரும்புகிறீர்களா?",
     "reportWordIssueTooltip": "வார்த்தை தகவல் பிரச்சனையை அறிக்கையிடவும்",
@@ -6146,10 +6145,6 @@
     "leaveDesc": "இந்த இடத்தையும் அதில் உள்ள அனைத்து உரையாடல்களையும் விட்டு செல்லவும்",
     "selectAll": "அனைத்தையும் தேர்வு செய்யவும்",
     "deselectAll": "அனைத்தையும் தேர்வு நீக்கவும்",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

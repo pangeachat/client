@@ -6544,7 +6544,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Kolla tillbaka imorgon för aktivitetsuppdateringar.",
     "languageMismatchTitle": "Språkmatchning saknas",
     "languageMismatchDesc": "Ditt målspråk matchar inte språket för denna aktivitet. Vill du uppdatera ditt målspråk?",
     "reportWordIssueTooltip": "Rapportera problem med ordinformation",
@@ -6556,10 +6555,6 @@
     "leaveDesc": "Lämna detta utrymme och alla chattar inom det",
     "selectAll": "Välj alla",
     "deselectAll": "Avmarkera alla",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

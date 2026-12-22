@@ -6223,7 +6223,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Kontrollige hommikul uuesti tegevuse uuenduste jaoks.",
     "languageMismatchTitle": "Keele sobimatus",
     "languageMismatchDesc": "Teie sihtkeel ei vasta selle tegevuse keelele. Kas soovite oma sihtkeelt uuendada?",
     "reportWordIssueTooltip": "Teata sõna teabega seotud probleemist",
@@ -6235,10 +6234,6 @@
     "leaveDesc": "Lahkuge sellest ruumist ja kõigist selles olevatest vestlustest",
     "selectAll": "Vali kõik",
     "deselectAll": "Tühista valik",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

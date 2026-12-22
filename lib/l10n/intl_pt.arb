@@ -6970,7 +6970,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Verifique novamente amanhã para atualizações da atividade.",
     "languageMismatchTitle": "Incompatibilidade de idioma",
     "languageMismatchDesc": "O idioma de destino não corresponde ao idioma desta atividade. Deseja atualizar seu idioma de destino?",
     "reportWordIssueTooltip": "Relatar problema na informação da palavra",
@@ -6982,10 +6981,6 @@
     "leaveDesc": "Sair deste espaço e de todas as conversas nele",
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

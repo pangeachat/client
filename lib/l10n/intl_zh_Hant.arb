@@ -3389,7 +3389,6 @@
     "allLanguages": "所有语言",
     "directMessageBotTitle": "直接消息 Pangea 机器人",
     "feedbackTitle": "活动反馈",
-    "feedbackRespDesc": "明天回来查看活动更新。",
     "feedbackHint": "你的反馈",
     "feedbackButton": "提交反馈",
     "directMessageBotDesc": "与人类交谈更有趣，但……AI始终准备就绪！",
@@ -6118,10 +6117,6 @@
         "placeholders": {}
     },
     "@feedbackTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@feedbackRespDesc": {
         "type": "String",
         "placeholders": {}
     },

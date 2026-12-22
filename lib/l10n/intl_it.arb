@@ -6135,7 +6135,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Controlla di nuovo domani per gli aggiornamenti sull'attività.",
     "languageMismatchTitle": "Incompatibilità della lingua",
     "languageMismatchDesc": "La tua lingua di destinazione non corrisponde alla lingua di questa attività. Aggiornare la tua lingua di destinazione?",
     "reportWordIssueTooltip": "Segnala problema con le informazioni sulla parola",
@@ -6147,10 +6146,6 @@
     "leaveDesc": "Lascia questo spazio e tutte le chat al suo interno",
     "selectAll": "Seleziona tutto",
     "deselectAll": "Deseleziona tutto",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

@@ -6212,7 +6212,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Volva a consultar mañá para actualizacións da actividade.",
     "languageMismatchTitle": "Incompatibilidade de idioma",
     "languageMismatchDesc": "O teu idioma obxectivo non coincide co idioma desta actividade. Queres actualizar o teu idioma obxectivo?",
     "reportWordIssueTooltip": "Informar de problema coa información da palabra",
@@ -6224,10 +6223,6 @@
     "leaveDesc": "Saír deste espazo e de todos os chats dentro del",
     "selectAll": "Seleccionar todo",
     "deselectAll": "Desmarcar todo",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

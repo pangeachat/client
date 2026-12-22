@@ -6159,7 +6159,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Revisa demà per actualitzacions de l'activitat.",
     "languageMismatchTitle": "Desajust de llengua",
     "languageMismatchDesc": "La teva llengua objectiu no coincideix amb la llengua d'aquesta activitat. Actualitzar la teva llengua objectiu?",
     "reportWordIssueTooltip": "Informar d'un problema amb la informació de la paraula",
@@ -6171,10 +6170,6 @@
     "leaveDesc": "Sortir d'aquest espai i de tots els xats dins d'ell",
     "selectAll": "Selecciona tot",
     "deselectAll": "Desselecciona tot",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

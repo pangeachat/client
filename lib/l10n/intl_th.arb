@@ -6658,7 +6658,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "ตรวจสอบอีกครั้งในวันพรุ่งนี้เพื่ออัปเดตกิจกรรม",
     "languageMismatchTitle": "ภาษาที่ไม่ตรงกัน",
     "languageMismatchDesc": "ภาษาที่คุณตั้งเป้าหมายไม่ตรงกับภาษาของกิจกรรมนี้ ต้องการอัปเดตภาษาที่ตั้งเป้าหมายไหม?",
     "reportWordIssueTooltip": "รายงานปัญหาข้อมูลคำศัพท์",
@@ -6670,10 +6669,6 @@
     "leaveDesc": "ออกจากพื้นที่นี้และแชททั้งหมดภายใน",
     "selectAll": "เลือกทั้งหมด",
     "deselectAll": "ยกเลิกเลือกทั้งหมด",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

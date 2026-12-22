@@ -6200,7 +6200,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Tarkista huomenna aktiviteettipäivitykset.",
     "languageMismatchTitle": "Kielivirhe",
     "languageMismatchDesc": "Kohdekielesi ei vastaa tämän aktiviteetin kieltä. Haluatko päivittää kohdekielesi?",
     "reportWordIssueTooltip": "Ilmoita sanan tiedoista ongelmasta",
@@ -6212,10 +6211,6 @@
     "leaveDesc": "Poistu tästä tilasta ja kaikista keskusteluista siinä",
     "selectAll": "Valitse kaikki",
     "deselectAll": "Poista valinta kaikista",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

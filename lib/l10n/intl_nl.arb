@@ -6212,7 +6212,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Kom morgen terug voor updates over de activiteit.",
     "languageMismatchTitle": "Taal mismatch",
     "languageMismatchDesc": "Je doeltaal komt niet overeen met de taal van deze activiteit. Wil je je doeltaal bijwerken?",
     "reportWordIssueTooltip": "Meld probleem met woordinformatie",
@@ -6224,10 +6223,6 @@
     "leaveDesc": "Verlaat deze ruimte en alle chats daarin",
     "selectAll": "Alles selecteren",
     "deselectAll": "Alles deselecteren",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}

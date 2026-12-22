@@ -6127,7 +6127,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Sprawdź jutro aktualizacje aktywności.",
     "languageMismatchTitle": "Niezgodność języków",
     "languageMismatchDesc": "Twój język docelowy nie zgadza się z językiem tej aktywności. Chcesz zaktualizować swój język docelowy?",
     "reportWordIssueTooltip": "Zgłoś problem z informacją o słowie",
@@ -6139,10 +6138,6 @@
     "leaveDesc": "Opuść tę przestrzeń i wszystkie czaty w niej",
     "selectAll": "Zaznacz wszystko",
     "deselectAll": "Odznacz wszystko",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
