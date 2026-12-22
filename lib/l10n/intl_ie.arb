@@ -3052,7 +3052,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-21 16:04:34.825833",
+    "@@last_modified": "2026-12-22 13:39:39.475307",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10650,9 +10650,9 @@
     "activityCallAcceptChatRequest": "Glac le hiarraidh comhrá",
     "cancelDescriptionPlanNotStarted": "Tua payat plan ne ha ancor startat, dunc tu ne va esser chargeat. Tua líber prova continua til {date}.",
     "callMicrophoneAskMessage": "Tá micreafón ag teastáil ó Pangea Chat le haghaidh glaonna. Tapáil chun é a cheadú.",
-    "courseInviteWelcomeHint": "Your course is waiting. Create your account with {email}.",
-    "courseInviteSignupHint": "Your course was set up for {email}.",
-    "invitedEmailFieldHint": "This is the address your course invitation was sent to.",
+    "courseInviteWelcomeHint": "Tu cors es attendant. Crea tu conto con {email}.",
+    "courseInviteSignupHint": "Tu cors esset creat por {email}.",
+    "invitedEmailFieldHint": "To es li adresse a quel tu invitation al cors esset inviat.",
     "modeTipVoiceMessage": "Try sending a voice message: spoken words earn extra XP.",
     "modeTipWordEmoji": "Tap a word and give it an emoji to earn extra XP.",
     "voiceAuto": "Auto",
