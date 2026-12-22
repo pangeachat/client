@@ -1104,11 +1104,14 @@ void main() {
       );
       setUp(() {
         QuestObjectivesLoader.courseListArrivalWait = wait;
+        QuestObjectivesLoader.courseListServerReadWait = wait;
         QuestRepo.debugQuest = (id) async => Result.value(quest);
       });
       tearDown(() {
         QuestObjectivesLoader.courseListArrivalWait =
             QuestObjectivesLoader.planArrivalWait;
+        QuestObjectivesLoader.courseListServerReadWait =
+            QuestObjectivesLoader.serverReadWait;
         QuestRepo.debugQuest = null;
       });
 
@@ -1221,6 +1224,19 @@ void main() {
         expect(copyWrites(), isEmpty);
       });
 
+      test('a server that never answers ends the wait with the retry, and '
+          'writes nothing', () async {
+        server.courseListReadHangs = true;
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+        expect(server.courseListReads, 1);
+        expect(copyWrites(), isEmpty);
+      });
+
       test('a quest that is gone asks its admin to choose another', () async {
         QuestRepo.debugQuest = (id) async =>
             Result<QuestPlan>.error(MissingQuestException());
@@ -1270,6 +1286,10 @@ void main() {
         expect(server.courseListReads, 0);
         expect(scopes, isEmpty);
         expect(copyWrites(), isEmpty);
+
+        // Confirming the course's own quest replaces the damaged list.
+        await room.addCourseToSpace('q1', targetLanguage: 'es');
+        expect(copyWrites(), hasLength(1));
       });
 
       test("a member's page asks nothing and never reads the quest; its "
@@ -1574,6 +1594,9 @@ class _CourseServer extends http.BaseClient {
   /// A direct read of the course's Can-Do list fails (500).
   bool courseListReadFails = false;
 
+  /// A direct read of the course's Can-Do list never answers.
+  bool courseListReadHangs = false;
+
   /// How many times the course's Can-Do list was read directly.
   int courseListReads = 0;
 
@@ -1591,6 +1614,7 @@ class _CourseServer extends http.BaseClient {
     if (request.method == 'GET' &&
         stateType == PangeaEventTypes.courseMissions) {
       courseListReads++;
+      if (courseListReadHangs) return Completer<http.StreamedResponse>().future;
       if (courseListReadFails) {
         return Future.value(
           _json({'errcode': 'M_UNKNOWN', 'error': 'down'}, 500),

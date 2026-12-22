@@ -168,6 +168,14 @@ class QuestObjectivesLoader {
   @visibleForTesting
   static Duration courseListArrivalWait = planArrivalWait;
 
+  /// How long an admin's page waits for the server, asked directly, to say
+  /// whether a course has a Can-Do list. The app's own request limit is far
+  /// longer than a page may spin (interaction-latency: a wait always ends), so
+  /// past this the page keeps its retry. Shortened by tests.
+  static const serverReadWait = Duration(seconds: 5);
+  @visibleForTesting
+  static Duration courseListServerReadWait = serverReadWait;
+
   /// The last [loadOutline] call, kept so a display-language change can re-run
   /// exactly the read that is now stale. Null until the first load.
   _OutlineRequest? _request;
@@ -613,7 +621,7 @@ class QuestObjectivesLoader {
     int loadGen,
   ) async {
     if (_disposed || loadGen != _loadGeneration) return;
-    ErrorHandler.logErrorOnce(
+    void report() => ErrorHandler.logErrorOnce(
       key: error.reportKey,
       e: error,
       s: StackTrace.current,
@@ -621,16 +629,24 @@ class QuestObjectivesLoader {
     );
     _rebuildSettled = true;
     if (joinedCourse == null || !joinedCourse.isRoomAdmin) {
+      report();
       _updateQuest(AsyncError(error), loadGen);
       return;
     }
     // The admin's page keeps loading while it makes sure.
     _updateQuest(AsyncLoading(), loadGen);
-    if (error.problem == CourseListProblem.missing &&
-        !await _serverHasNoCourseList(joinedCourse)) {
-      _updateQuest(AsyncError(error), loadGen);
-      return;
+    if (error.problem == CourseListProblem.missing) {
+      final none = await _serverHasNoCourseList(joinedCourse);
+      if (_disposed || loadGen != _loadGeneration) return;
+      if (none != true) {
+        // A list the sync missed was reported as that; only a server that
+        // could not be asked leaves this one standing.
+        if (none == null) report();
+        _updateQuest(AsyncError(error), loadGen);
+        return;
+      }
     }
+    report();
     final quest = await QuestRepo.quest(error.questId);
     if (_disposed || loadGen != _loadGeneration) return;
     switch (quest) {
@@ -647,15 +663,14 @@ class QuestObjectivesLoader {
   /// Whether the server, asked directly, has no Can-Do list for [course]
   /// either: the retry that makes a missing list certain before its admin is
   /// asked to restore it. False when the server has one the sync has not
-  /// delivered, or could not be asked; both are reported, and the page keeps
-  /// its retry.
-  Future<bool> _serverHasNoCourseList(Room course) async {
+  /// delivered, null when it could not be asked in
+  /// [courseListServerReadWait]; both are reported, and the page keeps its
+  /// retry.
+  Future<bool?> _serverHasNoCourseList(Room course) async {
     try {
-      final content = await client.getRoomStateWithKey(
-        course.id,
-        PangeaEventTypes.courseMissions,
-        '',
-      );
+      final content = await client
+          .getRoomStateWithKey(course.id, PangeaEventTypes.courseMissions, '')
+          .timeout(courseListServerReadWait);
       if (content.isEmpty) return true;
       ErrorHandler.logErrorOnce(
         key: 'course-list-not-synced:${course.id}',
@@ -667,10 +682,18 @@ class QuestObjectivesLoader {
     } on MatrixException catch (e, s) {
       if (e.error == MatrixError.M_NOT_FOUND) return true;
       ErrorHandler.logError(e: e, s: s, data: {'room_id': course.id});
-      return false;
+      return null;
+    } on TimeoutException catch (e, s) {
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {'room_id': course.id},
+        level: SentryLevel.warning,
+      );
+      return null;
     } catch (e, s) {
       ErrorHandler.logError(e: e, s: s, data: {'room_id': course.id});
-      return false;
+      return null;
     }
   }
 
