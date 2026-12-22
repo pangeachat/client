@@ -419,6 +419,23 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  // The stored invitation expires only when it is read, an hour after the
+  // link, and a used or withdrawn one is cleared: the form reads it again, so
+  // an address the device no longer holds an invitation for is neither
+  // explained under the field nor asked about.
+  testWidgets('an invitation the device no longer holds is not asked about', (
+    tester,
+  ) async {
+    await pumpEmailForm(tester);
+    await SpaceCodeRepo.clearPendingInvitation();
+    await submit(tester, email: 'ana@gmail.com');
+
+    expect(find.text('Continue anyway'), findsNothing);
+    expect(shown('Not using $invited?'), findsNothing);
+    expect(signupStarted, isTrue);
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('a phone on its side scrolls from the whole username label to '
       'Create account', (tester) async {
     tester.view.physicalSize = const Size(667, 320);

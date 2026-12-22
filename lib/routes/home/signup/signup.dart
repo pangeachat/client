@@ -288,13 +288,20 @@ class SignupPageController extends State<SignupPage> {
     if (note != _emailNote) setState(() => _emailNote = note);
   }
 
-  /// The address the invitation was sent to, once its hint has named it.
-  String? get invitedEmail => _invitedEmail;
+  /// The address the invitation was sent to, once its hint has named it, for
+  /// as long as the device still holds that invitation. The stored invitation
+  /// expires only when it is read (SpaceCodeRepo.cacheTTL), and a link opened
+  /// since replaces it, so the form reads it again rather than trusting the one
+  /// it opened with.
+  String? get invitedEmail =>
+      SpaceCodeRepo.arrivedInvitation?.encode() == _invitation?.encode()
+      ? _invitedEmail
+      : null;
 
   /// Whether the email field holds the address the invitation was sent to,
   /// so the form can say why it is filled in.
   bool get emailIsInvited {
-    final invited = _invitedEmail;
+    final invited = invitedEmail;
     return invited != null &&
         emailController.text.trim().toLowerCase() == invited.toLowerCase();
   }
@@ -304,7 +311,7 @@ class SignupPageController extends State<SignupPage> {
   /// link still claims the course with any address, and a student still
   /// joins, with the seat waiting for the teacher (#10105).
   bool get emailDiffersFromInvited =>
-      _invitedEmail != null &&
+      invitedEmail != null &&
       emailController.text.trim().isNotEmpty &&
       !emailIsInvited;
 
@@ -320,7 +327,7 @@ class SignupPageController extends State<SignupPage> {
   /// invited one, and puts the invited one back when that is picked.
   /// Closing the question without an answer signs up with neither.
   Future<bool> _confirmEmail() async {
-    final invitedEmail = _invitedEmail;
+    final invitedEmail = this.invitedEmail;
     if (invitedEmail == null ||
         emailController.text.trim().toLowerCase() ==
             invitedEmail.toLowerCase()) {
