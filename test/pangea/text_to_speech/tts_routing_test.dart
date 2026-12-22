@@ -216,6 +216,64 @@ void main() {
     });
   });
 
+  group('activityAccent (#10025)', () {
+    bool offered(String code) => code == 'es-MX';
+
+    test('a plain target becomes the offered regional language', () {
+      expect(
+        TtsRouting.activityAccent(
+          'es',
+          activityCountry: 'mx',
+          isOffered: offered,
+        ),
+        'es-MX',
+      );
+    });
+
+    test('a regional target, no country or no offered variant keeps it', () {
+      for (final (target, country) in [
+        ('es-ES', 'MX'),
+        ('es', null),
+        ('es', 'AR'),
+        (null, 'MX'),
+        ('unk', 'MX'),
+      ]) {
+        expect(
+          TtsRouting.activityAccent(
+            target,
+            activityCountry: country,
+            isOffered: offered,
+          ),
+          target,
+        );
+      }
+    });
+  });
+
+  group('requestTargetLanguage (#10025)', () {
+    test('the target language is sent in the accent playback chose', () {
+      expect(
+        TtsRouting.requestTargetLanguage('es-MX', targetLanguage: 'es'),
+        'es-MX',
+      );
+      expect(
+        TtsRouting.requestTargetLanguage('es-MX', targetLanguage: 'es-MX'),
+        'es-MX',
+      );
+    });
+
+    test('text in another language sends the target language', () {
+      expect(
+        TtsRouting.requestTargetLanguage('en', targetLanguage: 'es'),
+        'es',
+      );
+      expect(
+        TtsRouting.requestTargetLanguage('es', targetLanguage: null),
+        'unk',
+      );
+    });
+  });
+
   group('selectVoice — a regional language (#10025)', () {
     test('native: among known-good voices, the region comes first', () {
       final s = TtsRouting.selectVoice(

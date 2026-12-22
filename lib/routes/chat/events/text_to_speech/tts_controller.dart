@@ -10,6 +10,7 @@ import 'package:flutter_tts/flutter_tts.dart' as flutter_tts;
 import 'package:just_audio/just_audio.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/analytics/listening_exposure_buffer.dart';
 import 'package:fluffychat/features/analytics/listening_exposure_declaration.dart';
 import 'package:fluffychat/features/dosage/dosage_tts_listening_probe.dart';
@@ -164,9 +165,10 @@ class TtsController {
     userL1:
         MatrixState.pangeaController.userController.userL1Code ??
         LanguageKeys.unknownLanguage,
-    userL2:
-        MatrixState.pangeaController.userController.userL2Code ??
-        LanguageKeys.unknownLanguage,
+    userL2: TtsRouting.requestTargetLanguage(
+      langCode,
+      targetLanguage: MatrixState.pangeaController.userController.userL2Code,
+    ),
     ttsPhoneme: ttsPhoneme,
     speakingRate: 1.0,
     voice: voice,
@@ -689,14 +691,20 @@ class TtsController {
     chatController?.stopMediaStream.add(null);
     MatrixState.pangeaController.matrixState.audioPlayer?.stop();
 
-    // The learner's regional target language is their accent (#10025): it
-    // picks the device voice and goes in the backend request, whose cache
-    // key it also splits, so a learner who changes accent is not served the
-    // old one from cache.
-    final playbackLangCode = TtsRouting.playbackLangCode(
+    // The accent (#10025): a voice the learner picked, else their regional
+    // target language, else the activity's country. It picks the device
+    // voice and goes in the backend request, whose cache key it also splits,
+    // so a learner who changes accent is not served the old one from cache.
+    // A picked voice wins over the activity's region and the quality bar; a
+    // picked server voice sends every playback to the server, read-aloud
+    // included: the learner chose that cost.
+    final playback = TtsVoicePicks.forPlayback(
       langCode,
-      targetLanguage: MatrixState.pangeaController.userController.userL2Code,
+      activityCountry: chatController?.room.activityPlan?.country,
+      hasDeviceVoice: hasDeviceVoice,
     );
+    final playbackLangCode = playback.langCode;
+    final pick = playback.pick;
 
     await _setSpeakingLanguage(playbackLangCode, tid);
 
@@ -714,13 +722,6 @@ class TtsController {
         length: text.length,
       );
 
-      // A voice the learner picked wins over the activity's region and the
-      // quality bar (#10025). A picked server voice sends every playback to
-      // the server, read-aloud included: the learner chose that cost.
-      final pick = TtsVoicePicks.current(
-        playbackLangCode,
-        hasDeviceVoice: hasDeviceVoice,
-      );
       final serverVoice = pick.serverVoice;
       final selection = TtsRouting.selectVoice(
         _voices,

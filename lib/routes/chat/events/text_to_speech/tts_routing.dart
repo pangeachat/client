@@ -65,6 +65,46 @@ class TtsRouting {
     return base(langCode) == base(targetLanguage) ? targetLanguage : langCode;
   }
 
+  /// The target language Auto speaks in an activity set in [activityCountry]
+  /// (an ISO 3166 code, from choreo's activity read): the regional version of
+  /// a plain [targetLanguage] for that country, when [isOffered] says the app
+  /// offers it (`es` in `MX` is `es-MX`), else [targetLanguage].
+  ///
+  /// A regional target language is the learner's own accent and is kept
+  /// (#10025).
+  static String? activityAccent(
+    String? targetLanguage, {
+    required String? activityCountry,
+    required bool Function(String langCode) isOffered,
+  }) {
+    if (targetLanguage == null ||
+        targetLanguage == LanguageKeys.unknownLanguage ||
+        targetLanguage.contains('-') ||
+        activityCountry == null) {
+      return targetLanguage;
+    }
+    final regional = '$targetLanguage-${activityCountry.toUpperCase()}';
+    return isOffered(regional) ? regional : targetLanguage;
+  }
+
+  /// The `user_l2` a backend audio request sends: [playbackLangCode] when it is
+  /// the learner's [targetLanguage] in some accent, since choreo plays a
+  /// request in its `user_l2` when the two share a language; else
+  /// [targetLanguage].
+  static String requestTargetLanguage(
+    String playbackLangCode, {
+    required String? targetLanguage,
+  }) {
+    if (targetLanguage == null ||
+        targetLanguage == LanguageKeys.unknownLanguage) {
+      return LanguageKeys.unknownLanguage;
+    }
+    String base(String code) => code.split('-').first.toLowerCase();
+    return base(playbackLangCode) == base(targetLanguage)
+        ? playbackLangCode
+        : targetLanguage;
+  }
+
   /// Pick the best device voice for [langCode] from [voices] (the shape returned
   /// by `flutter_tts.getVoices`). [isWeb] selects the signal: name patterns on
   /// web, the `quality` field on native.
