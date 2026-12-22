@@ -42,9 +42,15 @@ void main() {
         if (call == null) break;
         from = call.end;
         final text = source.substring(call.start, call.end);
-        final probe = block(text, 'DosageTtsListeningProbe(');
+        // Read-aloud builds its probe in `_listeningProbe`, which always
+        // names the message's room.
+        final helper = file.path.endsWith('message_read_aloud_controller.dart')
+            ? block(text, '_listeningProbe(')
+            : null;
+        final probe = helper ?? block(text, 'DosageTtsListeningProbe(');
         if (probe == null) continue;
-        if (!namesRoom.hasMatch(text.substring(probe.start, probe.end))) {
+        if (helper == null &&
+            !namesRoom.hasMatch(text.substring(probe.start, probe.end))) {
           continue;
         }
         knowing++;
@@ -53,8 +59,21 @@ void main() {
       }
     }
     // Guards the scan itself: a rename that matched nothing would pass.
-    expect(knowing, greaterThanOrEqualTo(6));
+    expect(knowing, greaterThanOrEqualTo(8));
     expect(missing, isEmpty);
+  });
+
+  test('read-aloud always names its room in its listening probe', () {
+    final source = File(
+      'lib/routes/chat/events/text_to_speech/message_read_aloud_controller.dart',
+    ).readAsStringSync();
+    final helper = block(source, 'DosageTtsListeningProbe _listeningProbe(');
+    expect(helper, isNotNull);
+    final body = source.substring(
+      helper!.start,
+      source.indexOf(';', helper.end),
+    );
+    expect(body, contains('roomId: room.id'));
   });
 
   test('the Listen button speaks in its room\'s activity accent', () {
