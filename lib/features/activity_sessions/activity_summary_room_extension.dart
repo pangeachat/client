@@ -426,6 +426,10 @@ extension ActivitySummaryRoomExtension on Room {
     return analytics;
   }
 
+  /// Saved totals parsed once per state event: a save is never rewritten in
+  /// place, so a new one has a new event id.
+  static final Map<String, ActivitySummaryAnalyticsModel> _savedAnalytics = {};
+
   /// [userId]'s word and grammar XP as their app saved it to this room when
   /// they last finished: their own slot, else an older client's room slot.
   /// Null when they have not finished, or nothing saved covers that finish,
@@ -441,8 +445,11 @@ extension ActivitySummaryRoomExtension on Room {
           event.originServerTs.isBefore(finishedAt)) {
         return null;
       }
+      final parsed = _savedAnalytics[event.eventId];
+      if (parsed != null) return parsed;
       try {
-        return ActivitySummaryAnalyticsModel.fromJson(event.content);
+        return _savedAnalytics[event.eventId] =
+            ActivitySummaryAnalyticsModel.fromJson(event.content);
       } catch (e, s) {
         ErrorHandler.logErrorOnce(
           key: 'activity_summary_parse:$id:$stateKey',

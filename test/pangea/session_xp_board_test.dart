@@ -266,9 +266,13 @@ void main() {
       .add(Event.fromJson(_xpEvent(sender, xp, at: at), room));
 
   group('the board', () {
-    /// Starts a board on [room], with the timeline its chat would have open.
-    Future<SessionXpBoard> startBoard(Room room) async {
-      await room.getTimeline();
+    /// Starts a board on [room], with the timeline its chat would have open
+    /// unless [openTimeline] is false.
+    Future<SessionXpBoard> startBoard(
+      Room room, {
+      bool openTimeline = true,
+    }) async {
+      if (openTimeline) await room.getTimeline();
       final started = SessionXpBoard(room, sendDelay: _sendDelay);
       board = started;
       await started.start();
@@ -279,11 +283,22 @@ void main() {
     Future<void> settle([Duration wait = Duration.zero]) =>
         Future<void>.delayed(wait);
 
+    /// [board]'s entries once the messages its first look asked for are read,
+    /// as a board on screen shows them a moment after it opens.
+    Future<List<SessionXpEntry>> settled(SessionXpBoard board) async {
+      board.entries;
+      await settle(const Duration(milliseconds: 100));
+      return board.entries;
+    }
+
+    int? xpOf(List<SessionXpEntry> entries, String userId) =>
+        entries.firstWhere((entry) => entry.userId == userId).xp;
+
     test('lists each learner highest first and the bot never', () async {
       homeserver.sent = [_xpEvent(_alice, 120), _xpEvent(_bot, 999)];
       final board = await startBoard(session());
 
-      expect(board.entries, const [
+      expect(await settled(board), const [
         SessionXpEntry(userId: _alice, xp: 120),
         SessionXpEntry(userId: _me, xp: 80),
         SessionXpEntry(userId: _bob, xp: 0),
@@ -291,21 +306,30 @@ void main() {
       expect(board.loadFailed, isFalse);
     });
 
-    test('reads back only session XP events and messages, and only the '
-        'learners\'', () async {
-      await startBoard(session());
+    test('reads back only the learners\' session XP events, then only the '
+        'messages of those filled in from them', () async {
+      homeserver.sent = [_xpEvent(_alice, 120)];
+      await settled(await startBoard(session()));
 
       expect(homeserver.readFilters.map((filter) => filter['types']), [
         [PangeaEventTypes.sessionXp],
         [EventTypes.Message],
       ]);
-      for (final filter in homeserver.readFilters) {
-        expect((filter['senders'] as List).toSet(), {
-          _me,
-          _alice,
-          _bob,
-        }, reason: 'the bot is no learner');
-      }
+      expect((homeserver.readFilters.first['senders'] as List).toSet(), {
+        _me,
+        _alice,
+        _bob,
+      }, reason: 'the bot is no learner');
+      expect(homeserver.readFilters.last['senders'], [
+        _bob,
+      ], reason: 'the viewer and Alice have figures of their own');
+    });
+
+    test('a board whose learners all have figures reads no messages', () async {
+      homeserver.sent = [_xpEvent(_alice, 120), _xpEvent(_bob, 30)];
+      await settled(await startBoard(session()));
+
+      expect(homeserver.readFilters, hasLength(1));
     });
 
     test('a newer figure from sync replaces what was read back; an older or '
@@ -316,7 +340,7 @@ void main() {
 
       syncXp(room, _alice, 60, at: 1500);
       syncXp(room, _bob, 'lots', at: 2500);
-      await settle();
+      await settled(board);
       expect(
         board.entries.first,
         const SessionXpEntry(userId: _alice, xp: 120),
@@ -404,7 +428,7 @@ void main() {
       await settle(_sendDelay * 3);
       expect(homeserver.xpSent, isEmpty);
       // The viewer's one goal; they wrote nothing.
-      expect(board.entries.firstWhere((entry) => entry.userId == _me).xp, 50);
+      expect(xpOf(await settled(board), _me), 50);
     });
 
     test('a learner whose app sent nothing is filled in from their messages '
@@ -422,10 +446,7 @@ void main() {
         room.timeline!,
       )!;
       expect(firstXp, greaterThan(0));
-      expect(
-        board.entries.firstWhere((entry) => entry.userId == _alice).xp,
-        firstXp + 50,
-      );
+      expect(xpOf(await settled(board), _alice), firstXp + 50);
 
       final later = _message(_alice, 'y la historia', at: 2000);
       client.onTimelineEvent.add(Event.fromJson(later, room));
@@ -462,7 +483,7 @@ void main() {
         room.timeline!,
       );
       expect(
-        stale.entries.firstWhere((entry) => entry.userId == _alice).xp,
+        xpOf(await settled(stale), _alice),
         byMessages,
         reason: 'saved before her latest finish',
       );
@@ -472,6 +493,69 @@ void main() {
         stale.entries.firstWhere((entry) => entry.userId == _alice).xp,
         30,
       );
+    });
+
+    test('the viewer\'s message counts once the server has it: not as its '
+        'local echo, and not when its send failed', () async {
+      learn('fr');
+      final room = session();
+      final board = await startBoard(room);
+      expect(xpOf(await settled(board), _me), 50);
+
+      final json = _message(_me, 'los barcos salen temprano');
+      final content = json['content'] as Map<String, Object?>;
+      Event echo(String id, EventStatus status) => Event(
+        type: EventTypes.Message,
+        content: content,
+        eventId: id,
+        senderId: _me,
+        originServerTs: DateTime.fromMillisecondsSinceEpoch(1000),
+        room: room,
+        status: status,
+      );
+      client.onTimelineEvent.add(echo('local-1', EventStatus.sending));
+      client.onTimelineEvent.add(echo('local-2', EventStatus.error));
+      expect(xpOf(await settled(board), _me), 50);
+
+      final sent = Event.fromJson(json, room);
+      client.onTimelineEvent.add(sent);
+      client.onTimelineEvent.add(sent);
+      expect(
+        xpOf(await settled(board), _me),
+        50 + room.messageXp(sent, room.timeline!)!,
+      );
+    });
+
+    test('a message deleted while the board is open stops counting', () async {
+      homeserver.messages = [_message(_alice, 'hola amigos')];
+      final room = session();
+      final board = await startBoard(room);
+      expect(xpOf(await settled(board), _alice), greaterThan(0));
+
+      client.onTimelineEvent.add(
+        Event(
+          type: EventTypes.Redaction,
+          content: {},
+          redacts: homeserver.messages.single['event_id'] as String,
+          eventId: r'$redaction',
+          senderId: _alice,
+          originServerTs: DateTime.fromMillisecondsSinceEpoch(3000),
+          room: room,
+        ),
+      );
+      expect(xpOf(await settled(board), _alice), 0);
+    });
+
+    test('a board that starts before its chat opens the timeline fills in '
+        'once it is open', () async {
+      homeserver.messages = [_message(_alice, 'hola amigos')];
+      final room = session();
+      final board = await startBoard(room, openTimeline: false);
+      expect(xpOf(await settled(board), _alice), isNull);
+
+      await room.getTimeline();
+      await settle(const Duration(milliseconds: 1200));
+      expect(xpOf(board.entries, _alice), greaterThan(0));
     });
 
     test('a figure a learner\'s app sent wins over one filled in', () async {

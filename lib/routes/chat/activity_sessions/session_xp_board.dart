@@ -65,13 +65,23 @@ class SessionXpBoard extends ChangeNotifier {
   StreamSubscription? _xpEvents;
   StreamSubscription? _roomState;
 
-  /// The learners' messages, by event id, for filling in those whose app has
-  /// sent nothing: read once, then kept current from sync.
+  /// The messages of learners filled in from them, by event id: each one's
+  /// read once from the server when they first need it, then kept current
+  /// from sync.
   final Map<String, Event> _messages = {};
 
-  /// Whether the read of the learners' messages has ended; until then a
-  /// learner filled in from them shows no figure rather than a partial one.
-  bool _messagesRead = false;
+  /// Learners whose messages have been read; until then one filled in from
+  /// them shows no figure rather than a partial one.
+  final Set<String> _messagesRead = {};
+
+  /// Learners whose messages are waiting to be read, or being read.
+  final Set<String> _messagesToRead = {};
+
+  /// How long the board waits for its chat to open the timeline that message
+  /// counting reads through, before reporting it missing.
+  static const Duration _timelineWait = Duration(seconds: 30);
+  DateTime? _timelineMissingSince;
+  Timer? _timelineRetry;
 
   /// Whether the others' figures could not be read back, or their messages
   /// counted. What arrives from now on still counts.
@@ -115,23 +125,70 @@ class SessionXpBoard extends ChangeNotifier {
     final goalXp = room.goalXpOf(userId);
     final saved = room.savedLearnerXp(userId);
     if (saved != null) return saved + goalXp;
-    if (!_messagesRead) return null;
-    final timeline = room.timeline;
-    if (timeline == null) {
-      // The chat that holds the board has its timeline open.
-      ErrorHandler.logErrorOnce(
-        key: 'session_xp_no_timeline:${room.id}',
-        e: 'Session board has no timeline to count messages with',
-        data: {'roomID': room.id},
-      );
+    if (!_messagesRead.contains(userId)) {
+      _readMessagesOf(userId);
       return null;
     }
+    final timeline = _timeline;
+    if (timeline == null) return null;
     var xp = goalXp;
     for (final message in _messages.values) {
       if (message.senderId != userId) continue;
       xp += room.messageXp(message, timeline) ?? 0;
     }
     return xp;
+  }
+
+  /// The chat's open timeline, which message counting reads through. The
+  /// board can start before the chat opens it, so it waits, and reports it
+  /// missing only after [_timelineWait].
+  Timeline? get _timeline {
+    final timeline = room.timeline;
+    if (timeline != null) {
+      _timelineMissingSince = null;
+      return timeline;
+    }
+    final since = _timelineMissingSince ??= DateTime.now();
+    if (DateTime.now().difference(since) > _timelineWait) {
+      ErrorHandler.logErrorOnce(
+        key: 'session_xp_no_timeline:${room.id}',
+        e: 'Session board has no timeline to count messages with',
+        data: {'roomID': room.id},
+      );
+    } else if (!(_timelineRetry?.isActive ?? false)) {
+      _timelineRetry = Timer(const Duration(seconds: 1), () {
+        if (!_disposed) notifyListeners();
+      });
+    }
+    return null;
+  }
+
+  /// Reads [userId]'s messages once, with any other learner who needs it in
+  /// the same pass. Only a learner filled in from messages is read, so a
+  /// board whose learners all have a sent or saved figure reads none.
+  void _readMessagesOf(String userId) {
+    if (_disposed || !_messagesToRead.add(userId)) return;
+    if (_messagesToRead.length > 1) return;
+    // Out of the build that asked, and batched with the others it asks for.
+    scheduleMicrotask(() async {
+      final senders = Set.of(_messagesToRead);
+      final result = await room.sessionMessagesOf(senders);
+      if (_disposed) return;
+      final read = result.asValue?.value;
+      if (read == null) _loadFailed = true;
+      // Messages that arrived from sync while the read was out are kept.
+      for (final message in read ?? const <Event>[]) {
+        _messages.putIfAbsent(message.eventId, () => message);
+      }
+      _messagesRead.addAll(senders);
+      _messagesToRead.removeAll(senders);
+      notifyListeners();
+      // Learners asked for while the read was out go next.
+      for (final waiting in Set.of(_messagesToRead)) {
+        _messagesToRead.remove(waiting);
+        _readMessagesOf(waiting);
+      }
+    });
   }
 
   /// Reads back what each learner last sent, then keeps the board current.
@@ -162,17 +219,6 @@ class SessionXpBoard extends ChangeNotifier {
     _lastSent = _sent[room.client.userID]?.xp;
     _loaded = true;
     _onChanged();
-
-    final messages = await room.sessionMessagesOf(_players);
-    if (_disposed) return;
-    final read = messages.asValue?.value;
-    if (read == null) _loadFailed = true;
-    // Messages that arrived from sync while the read was out are kept.
-    for (final message in read ?? const <Event>[]) {
-      _messages.putIfAbsent(message.eventId, () => message);
-    }
-    _messagesRead = true;
-    notifyListeners();
   }
 
   void _onTimelineEvent(Event event) {
@@ -180,12 +226,17 @@ class SessionXpBoard extends ChangeNotifier {
       case PangeaEventTypes.sessionXp:
         _onXpEvent(event);
       case EventTypes.Message:
+        // A message counts once the server has it: before that it is a local
+        // echo under a temporary id, or a send that failed.
         if (!_players.contains(event.senderId) ||
+            !event.status.isSent ||
             event.relationshipType == RelationshipTypes.edit) {
           return;
         }
         _messages[event.eventId] = event;
         notifyListeners();
+      case EventTypes.Redaction:
+        if (_messages.remove(event.redacts) != null) notifyListeners();
       // A message's words can arrive after it.
       case PangeaEventTypes.representation:
         notifyListeners();
@@ -273,6 +324,7 @@ class SessionXpBoard extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _sendTimer?.cancel();
+    _timelineRetry?.cancel();
     _xpEvents?.cancel();
     _roomState?.cancel();
     MissionXpCache.instance.removeListener(_onChanged);

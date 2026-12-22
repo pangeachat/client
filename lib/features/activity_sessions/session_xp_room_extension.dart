@@ -39,6 +39,10 @@ extension SessionXpRoomExtension on Room {
   static const int _pageSize = 100;
   static const int _maxPages = 5;
 
+  /// The most pages of messages read for filling learners in: far more than
+  /// a session holds, so reaching it is reported.
+  static const int _maxMessagePages = 10;
+
   /// Sends the viewer's own session XP to this room. A rate-limited send is
   /// expected and not reported; the caller tries again after the wait.
   Future<Result<void>> sendSessionXp(int xp) async {
@@ -122,7 +126,10 @@ extension SessionXpRoomExtension on Room {
 
   /// [message]'s XP, counted as the activity summary counts a learner's
   /// messages, which is how their app credited them when they sent it. Null
-  /// while its words are not known yet: they can arrive after the message.
+  /// while its words are not known: they can arrive after the message, and a
+  /// voice message's transcript is its own event, which [timeline] holds only
+  /// for the part of the chat it has loaded. Read through [timeline] too, an
+  /// edit counts once the chat has loaded it, like the summary's count.
   int? messageXp(Event message, Timeline timeline) {
     final cached = _messageXp[message.eventId];
     if (cached != null) return cached;
@@ -139,8 +146,8 @@ extension SessionXpRoomExtension on Room {
   }
 
   /// Every message [senders] wrote here, from the server, so a session's
-  /// whole history counts however much of it the chat has loaded. Edits are
-  /// left out: a message is counted as it was sent.
+  /// whole history counts however much of it the chat has loaded. Edit
+  /// events are left out, as they are not messages of their own.
   Future<Result<List<Event>>> sessionMessagesOf(Set<String> senders) async {
     if (senders.isEmpty) return Result.value(const []);
     final filter = jsonEncode({
@@ -150,7 +157,15 @@ extension SessionXpRoomExtension on Room {
     final messages = <Event>[];
     String? from;
     try {
-      while (true) {
+      for (var page = 0; ; page++) {
+        if (page == _maxMessagePages) {
+          ErrorHandler.logErrorOnce(
+            key: 'session_xp_messages_capped:$id',
+            e: 'Session board stopped reading messages at its page cap',
+            data: {'roomID': id, 'pages': page},
+          );
+          break;
+        }
         final response = await client.getRoomEvents(
           id,
           Direction.b,
