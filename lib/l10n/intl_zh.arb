@@ -6212,7 +6212,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "明天回来查看活动更新。",
     "languageMismatchTitle": "语言不匹配",
     "languageMismatchDesc": "你的目标语言与此活动的语言不匹配。要更新你的目标语言吗？",
     "reportWordIssueTooltip": "报告单词信息问题",
@@ -6224,10 +6223,6 @@
     "leaveDesc": "离开此空间及其中的所有聊天",
     "selectAll": "全选",
     "deselectAll": "取消全选",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10055,5 +10050,9 @@
     "makeOwnerDescription": "一旦您将此用户设为所有者，他们就可以移除管理员并设置其他所有者，并且您可能无法撤消此操作。",
     "removeOwnerDescription": "降低此用户的权限级别将移除所有者权限，因此他们将无法再移除管理员或任命其他所有者。",
     "courseCanDoListUnavailable": "此课程的{canDo}列表暂时不可用。请稍后重试。",
-    "courseCanDoListUnreadable": "此课程的{canDo}列表无法读取。"
+    "courseCanDoListUnreadable": "此课程的{canDo}列表无法读取。",
+    "sessionXpBoardOpen": "本节课所有人的经验值",
+    "sessionXpBoardTitle": "本节课经验值",
+    "sessionXpNotShown": "未显示经验值",
+    "sessionXpBoardLoadFailed": "无法加载所有人的经验值。每位学习者获得更多经验值后才会显示。"
 }

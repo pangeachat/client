@@ -1339,7 +1339,6 @@
     "allLanguages": "Alle språk",
     "directMessageBotTitle": "Direktemelding til Pangea Bot",
     "feedbackTitle": "Aktivitetstilbakemelding",
-    "feedbackRespDesc": "Kom tilbake i morgen for aktivitets-oppdateringer.",
     "feedbackHint": "Din tilbakemelding",
     "feedbackButton": "Send tilbakemelding",
     "directMessageBotDesc": "Å snakke med mennesker er morsommere, men... AI er alltid klar!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "Når du gjør denne brukeren til eier, kan de fjerne administratorer og gjøre andre til eiere, og du kan kanskje ikke angre dette.",
     "removeOwnerDescription": "Hvis du senker tillatelsesnivået for denne brukeren, fjernes eierrettighetene, slik at de ikke lenger kan fjerne administratorer eller gjøre andre til eiere.",
     "courseCanDoListUnavailable": "Denne {canDo}-listen for kurset er ikke tilgjengelig akkurat nå. Prøv igjen om en liten stund.",
-    "courseCanDoListUnreadable": "Denne {canDo}-listen for kurset kan ikke leses."
+    "courseCanDoListUnreadable": "Denne {canDo}-listen for kurset kan ikke leses.",
+    "sessionXpBoardOpen": "Alles XP denne økten",
+    "sessionXpBoardTitle": "XP denne økten",
+    "sessionXpNotShown": "Ingen XP vist",
+    "sessionXpBoardLoadFailed": "Kunne ikke laste alles XP. Hver elevs XP vises når de tjener mer."
 }

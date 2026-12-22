@@ -3359,7 +3359,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Kiểm tra lại vào ngày mai để cập nhật hoạt động.",
     "languageMismatchTitle": "Không khớp ngôn ngữ",
     "languageMismatchDesc": "Ngôn ngữ mục tiêu của bạn không khớp với ngôn ngữ của hoạt động này. Cập nhật ngôn ngữ mục tiêu của bạn?",
     "reportWordIssueTooltip": "Báo cáo vấn đề về thông tin từ",
@@ -3371,10 +3370,6 @@
     "leaveDesc": "Rời khỏi không gian này và tất cả các cuộc trò chuyện trong đó",
     "selectAll": "Chọn tất cả",
     "deselectAll": "Bỏ chọn tất cả",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -7406,5 +7401,9 @@
     "makeOwnerDescription": "Khi bạn đã đặt người dùng này làm chủ sở hữu, họ có thể xóa quản trị viên và đặt những người khác làm chủ sở hữu, và bạn có thể không thể hoàn tác thao tác này.",
     "removeOwnerDescription": "Hạ cấp quyền của người dùng này sẽ loại bỏ đặc quyền chủ sở hữu, vì vậy họ sẽ không thể xóa quản trị viên hoặc tạo chủ sở hữu khác.",
     "courseCanDoListUnavailable": "Danh sách {canDo} của khóa học này hiện không khả dụng. Vui lòng thử lại sau.",
-    "courseCanDoListUnreadable": "Không thể đọc danh sách {canDo} của khóa học này."
+    "courseCanDoListUnreadable": "Không thể đọc danh sách {canDo} của khóa học này.",
+    "sessionXpBoardOpen": "XP của mọi người trong phiên này",
+    "sessionXpBoardTitle": "XP phiên này",
+    "sessionXpNotShown": "Không hiển thị XP",
+    "sessionXpBoardLoadFailed": "Không thể tải XP của mọi người. XP của mỗi người học sẽ hiển thị khi họ kiếm được nhiều hơn."
 }

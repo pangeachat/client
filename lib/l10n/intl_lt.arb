@@ -6807,7 +6807,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Kitą dieną patikrinkite atnaujinimus apie veiklą.",
     "languageMismatchTitle": "Kalbos neatitikimas",
     "languageMismatchDesc": "Jūsų tikslinė kalba nesutampa su šios veiklos kalba. Ar norite atnaujinti savo tikslinę kalbą?",
     "reportWordIssueTooltip": "Pranešti apie žodžio informacijos problemą",
@@ -6819,10 +6818,6 @@
     "leaveDesc": "Išeikite iš šios erdvės ir visų pokalbių joje",
     "selectAll": "Pasirinkti viską",
     "deselectAll": "Atšaukti viską",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10830,5 +10825,9 @@
     "makeOwnerDescription": "Paskyrę šį naudotoją savininku, jis galės pašalinti administratorius ir paskirti kitus savininkus, o jūs galite nebegalėti to anuliuoti.",
     "removeOwnerDescription": "Sumažinus šio naudotojo leidimų lygį, bus panaikintos savininko privilegijos, todėl jis nebegalės pašalinti administratorių ar paskirti kitų savininkų.",
     "courseCanDoListUnavailable": "Šio kurso {canDo} sąrašas šiuo metu nepasiekiamas. Bandykite dar kartą po akimirkos.",
-    "courseCanDoListUnreadable": "Šio kurso {canDo} sąrašo negalima perskaityti."
+    "courseCanDoListUnreadable": "Šio kurso {canDo} sąrašo negalima perskaityti.",
+    "sessionXpBoardOpen": "Visų XP šioje sesijoje",
+    "sessionXpBoardTitle": "XP šioje sesijoje",
+    "sessionXpNotShown": "XP nerodoma",
+    "sessionXpBoardLoadFailed": "Nepavyko įkelti visų XP. Kiekvieno besimokančiojo XP rodomi, kai jie uždirba daugiau."
 }

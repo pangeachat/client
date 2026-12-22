@@ -6399,7 +6399,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Revenez demain pour les mises à jour de l'activité.",
     "languageMismatchTitle": "Incompatibilité de langue",
     "languageMismatchDesc": "La langue cible ne correspond pas à la langue de cette activité. Mettre à jour votre langue cible ?",
     "reportWordIssueTooltip": "Signaler un problème d'information sur le mot",
@@ -6411,10 +6410,6 @@
     "leaveDesc": "Quitter cet espace et toutes les discussions qui s'y trouvent",
     "selectAll": "Tout sélectionner",
     "deselectAll": "Tout désélectionner",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10407,5 +10402,9 @@
     "makeOwnerDescription": "Une fois que vous avez fait de cet utilisateur un propriétaire, il peut supprimer des administrateurs et nommer d'autres propriétaires, et vous pourriez ne pas être en mesure d'annuler cette action.",
     "removeOwnerDescription": "La réduction du niveau d'autorisation de cet utilisateur supprimera les privilèges de propriétaire, de sorte qu'il ne pourra plus supprimer les administrateurs ni nommer d'autres propriétaires.",
     "courseCanDoListUnavailable": "La liste {canDo} de ce cours n'est pas disponible pour le moment. Veuillez réessayer dans un instant.",
-    "courseCanDoListUnreadable": "La liste {canDo} de ce cours ne peut pas être lue."
+    "courseCanDoListUnreadable": "La liste {canDo} de ce cours ne peut pas être lue.",
+    "sessionXpBoardOpen": "XP de chacun pour cette session",
+    "sessionXpBoardTitle": "XP de cette session",
+    "sessionXpNotShown": "Aucun XP affiché",
+    "sessionXpBoardLoadFailed": "Impossible de charger l'XP de tout le monde. L'XP de chaque apprenant apparaît une fois qu'il en gagne davantage."
 }

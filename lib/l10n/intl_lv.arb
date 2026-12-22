@@ -6212,7 +6212,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Pārbaudiet rīt, lai saņemtu aktivitātes atjauninājumus.",
     "languageMismatchTitle": "Valodu neatbilstība",
     "languageMismatchDesc": "Jūsu mērķa valoda neatbilst šīs aktivitātes valodai. Vai vēlaties atjaunināt savu mērķa valodu?",
     "reportWordIssueTooltip": "Ziņot par vārda informācijas problēmu",
@@ -6224,10 +6223,6 @@
     "leaveDesc": "Atstājiet šo telpu un visas tajā esošās sarunas",
     "selectAll": "Izvēlēties visu",
     "deselectAll": "Izņemt izvēli no visa",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10055,5 +10050,9 @@
     "makeOwnerDescription": "Kad esat iecēlis šo lietotāju par īpašnieku, viņš varēs noņemt administratorus un iecelt citus īpašniekus, un jūs, iespējams, nevarēsiet to atsaukt.",
     "removeOwnerDescription": "Samazinot šī lietotāja atļauju līmeni, tiks atņemtas īpašnieka privilēģijas, tāpēc viņš vairs nevarēs noņemt administratorus vai iecelt citus īpašniekus.",
     "courseCanDoListUnavailable": "Šī kursa {canDo} saraksts pašlaik nav pieejams. Mēģiniet vēlreiz pēc brīža.",
-    "courseCanDoListUnreadable": "Šī kursa {canDo} sarakstu nevar nolasīt."
+    "courseCanDoListUnreadable": "Šī kursa {canDo} sarakstu nevar nolasīt.",
+    "sessionXpBoardOpen": "Visu dalībnieku XP šajā sesijā",
+    "sessionXpBoardTitle": "XP šajā sesijā",
+    "sessionXpNotShown": "XP netiek rādīts",
+    "sessionXpBoardLoadFailed": "Neizdevās ielādēt visu dalībnieku XP. Katra audzēkņa XP parādās, tiklīdz viņš nopelna vairāk."
 }

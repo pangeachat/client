@@ -53,6 +53,8 @@ class RightPanelSettingsSubpage extends StatelessWidget {
       );
     }
 
+    // The pages here are the ones `SettingsTokenParam.isKnownPage` lists; a
+    // link to any other opens the menu alone, so keep the two in step.
     switch (sub) {
       case null:
       case '':

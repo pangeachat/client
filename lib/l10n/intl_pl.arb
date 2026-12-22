@@ -6127,7 +6127,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Sprawdź jutro aktualizacje aktywności.",
     "languageMismatchTitle": "Niezgodność języków",
     "languageMismatchDesc": "Twój język docelowy nie zgadza się z językiem tej aktywności. Chcesz zaktualizować swój język docelowy?",
     "reportWordIssueTooltip": "Zgłoś problem z informacją o słowie",
@@ -6139,10 +6138,6 @@
     "leaveDesc": "Opuść tę przestrzeń i wszystkie czaty w niej",
     "selectAll": "Zaznacz wszystko",
     "deselectAll": "Odznacz wszystko",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10140,5 +10135,9 @@
     "makeOwnerDescription": "Gdy mianujesz tego użytkownika właścicielem, będzie on mógł usuwać administratorów i mianować innych właścicieli, a Ty możesz nie być w stanie tego cofnąć.",
     "removeOwnerDescription": "Obniżenie poziomu uprawnień tego użytkownika spowoduje usunięcie uprawnień właściciela, więc nie będzie on już mógł usuwać administratorów ani mianować innych właścicieli.",
     "courseCanDoListUnavailable": "Lista {canDo} tego kursu jest obecnie niedostępna. Spróbuj ponownie za chwilę.",
-    "courseCanDoListUnreadable": "Nie można odczytać listy {canDo} tego kursu."
+    "courseCanDoListUnreadable": "Nie można odczytać listy {canDo} tego kursu.",
+    "sessionXpBoardOpen": "XP wszystkich w tej sesji",
+    "sessionXpBoardTitle": "XP w tej sesji",
+    "sessionXpNotShown": "Brak wyświetlonego XP",
+    "sessionXpBoardLoadFailed": "Nie udało się załadować XP wszystkich. XP każdego ucznia pojawi się, gdy zdobędzie więcej."
 }

@@ -6200,7 +6200,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Tarkista huomenna aktiviteettipäivitykset.",
     "languageMismatchTitle": "Kielivirhe",
     "languageMismatchDesc": "Kohdekielesi ei vastaa tämän aktiviteetin kieltä. Haluatko päivittää kohdekielesi?",
     "reportWordIssueTooltip": "Ilmoita sanan tiedoista ongelmasta",
@@ -6212,10 +6211,6 @@
     "leaveDesc": "Poistu tästä tilasta ja kaikista keskusteluista siinä",
     "selectAll": "Valitse kaikki",
     "deselectAll": "Poista valinta kaikista",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10092,5 +10087,9 @@
     "makeOwnerDescription": "Kun teet tästä käyttäjästä omistajan, hän voi poistaa ylläpitäjiä ja tehdä muista omistajia, etkä välttämättä voi kumota tätä.",
     "removeOwnerDescription": "Käyttäjän oikeustason alentaminen poistaa omistajan oikeudet, joten hän ei voi enää poistaa ylläpitäjiä tai tehdä muista omistajia.",
     "courseCanDoListUnavailable": "Tämän kurssin {canDo}-lista ei ole saatavilla juuri nyt. Yritä hetken kuluttua uudelleen.",
-    "courseCanDoListUnreadable": "Tämän kurssin {canDo}-listaa ei voi lukea."
+    "courseCanDoListUnreadable": "Tämän kurssin {canDo}-listaa ei voi lukea.",
+    "sessionXpBoardOpen": "Kaikkien XP tässä sessiossa",
+    "sessionXpBoardTitle": "XP tässä sessiossa",
+    "sessionXpNotShown": "Ei XP:tä näytettävänä",
+    "sessionXpBoardLoadFailed": "Kaikkien XP:tä ei voitu ladata. Jokaisen oppijan XP näkyy, kun he ovat ansainneet lisää."
 }

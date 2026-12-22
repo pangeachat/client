@@ -6212,7 +6212,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Kom morgen terug voor updates over de activiteit.",
     "languageMismatchTitle": "Taal mismatch",
     "languageMismatchDesc": "Je doeltaal komt niet overeen met de taal van deze activiteit. Wil je je doeltaal bijwerken?",
     "reportWordIssueTooltip": "Meld probleem met woordinformatie",
@@ -6224,10 +6223,6 @@
     "leaveDesc": "Verlaat deze ruimte en alle chats daarin",
     "selectAll": "Alles selecteren",
     "deselectAll": "Alles deselecteren",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10055,5 +10050,9 @@
     "makeOwnerDescription": "Zodra je deze gebruiker eigenaar maakt, kunnen ze beheerders verwijderen en andere eigenaren aanstellen, en kun je dit mogelijk niet ongedaan maken.",
     "removeOwnerDescription": "Het verlagen van het permissieniveau van deze gebruiker verwijdert eigenaarsrechten, zodat ze geen beheerders meer kunnen verwijderen of andere eigenaars kunnen aanstellen.",
     "courseCanDoListUnavailable": "De {canDo}-lijst van deze cursus is momenteel niet beschikbaar. Probeer het over een moment opnieuw.",
-    "courseCanDoListUnreadable": "De {canDo}-lijst van deze cursus kan niet worden gelezen."
+    "courseCanDoListUnreadable": "De {canDo}-lijst van deze cursus kan niet worden gelezen.",
+    "sessionXpBoardOpen": "Ieders XP deze sessie",
+    "sessionXpBoardTitle": "XP deze sessie",
+    "sessionXpNotShown": "Geen XP getoond",
+    "sessionXpBoardLoadFailed": "Kon ieders XP niet laden. De XP van elke leerling verschijnt zodra ze meer verdienen."
 }

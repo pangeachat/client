@@ -1339,7 +1339,6 @@
     "allLanguages": "Öll tungumál",
     "directMessageBotTitle": "Bein skilaboð til Pangea Bot",
     "feedbackTitle": "Viðbrögð við virkni",
-    "feedbackRespDesc": "Kíktu aftur á morgun til að sjá uppfærslur á virkni.",
     "feedbackHint": "Viðbrögð þín",
     "feedbackButton": "Senda viðbrögð",
     "directMessageBotDesc": "Að tala við menn er skemmtilegra en... gervigreind er alltaf tilbúin!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "Þegar þú gerir þennan notanda að eiganda getur hann fjarlægt stjórnendur og gert aðra að eigendum, og þú gætir ekki getað afturkallað þetta.",
     "removeOwnerDescription": "Með því að lækka heimildarstig þessa notanda verður eigandaréttur fjarlægður, svo hann getur ekki lengur fjarlægt stjórnendur eða gert aðra að eigendum.",
     "courseCanDoListUnavailable": "Verkefnalisti þessa námskeiðs ({canDo}) er ekki tiltækur núna. Reyndu aftur eftir smá stund.",
-    "courseCanDoListUnreadable": "Ekki er hægt að lesa verkefnalista þessa námskeiðs ({canDo})."
+    "courseCanDoListUnreadable": "Ekki er hægt að lesa verkefnalista þessa námskeiðs ({canDo}).",
+    "sessionXpBoardOpen": "XP allra í þessari lotu",
+    "sessionXpBoardTitle": "XP í þessari lotu",
+    "sessionXpNotShown": "Engin XP sýnd",
+    "sessionXpBoardLoadFailed": "Ekki tókst að hlaða inn XP allra. XP hvers nemanda birtast þegar hann hefur unnið sér inn meira."
 }

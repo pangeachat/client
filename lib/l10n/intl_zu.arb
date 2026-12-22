@@ -1339,7 +1339,6 @@
     "allLanguages": "Zonke izilimi",
     "directMessageBotTitle": "Thumela umlayezo oqondile ku-Pangea Bot",
     "feedbackTitle": "Impendulo Yomsebenzi",
-    "feedbackRespDesc": "Bheka kusasa ukuze uthole izibuyekezo zomsebenzi.",
     "feedbackHint": "Impendulo yakho",
     "feedbackButton": "Thumela impendulo",
     "directMessageBotDesc": "Ukukhuluma nabantu kumnandi kakhulu kodwa... I-AI ihlale ilungele!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "Uma usumenzile lo msebenzisi umnikazi, angasusa abaphathi futhi enze abanye abanikazi, futhi ungase ungakwazi ukukuhlehlisa lokhu.",
     "removeOwnerDescription": "Ukwehlisa izinga lemvume lalo msebenzisi kuzosusa amalungelo omnikazi, ngakho ngeke esakwazi ukususa abaphathi noma enze abanye abanikazi.",
     "courseCanDoListUnavailable": "Uhlu lwe-{canDo} lwale khosi alutholakali okwamanje. Zama futhi emva kwesikhashana.",
-    "courseCanDoListUnreadable": "Uhlu lwe-{canDo} lwale khosi alukwazi ukufundwa."
+    "courseCanDoListUnreadable": "Uhlu lwe-{canDo} lwale khosi alukwazi ukufundwa.",
+    "sessionXpBoardOpen": "I-XP yawo wonke umuntu kulesi sigaba",
+    "sessionXpBoardTitle": "I-XP yalesi sigaba",
+    "sessionXpNotShown": "Ayikho i-XP ekhonjisiwe",
+    "sessionXpBoardLoadFailed": "Ayikwazanga ukulayisha i-XP yawo wonke umuntu. I-XP yomfundi ngamunye iyavela uma eseyitholile."
 }

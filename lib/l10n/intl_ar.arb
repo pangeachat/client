@@ -6339,7 +6339,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "تحقق مرة أخرى غدًا للحصول على تحديثات النشاط.",
     "languageMismatchTitle": "عدم تطابق اللغة",
     "languageMismatchDesc": "اللغة المستهدفة الخاصة بك لا تتطابق مع لغة هذا النشاط. هل تريد تحديث لغتك المستهدفة؟",
     "reportWordIssueTooltip": "الإبلاغ عن مشكلة في معلومات الكلمة",
@@ -6351,10 +6350,6 @@
     "leaveDesc": "غادر هذا المكان وجميع الدردشات بداخله",
     "selectAll": "اختر الكل",
     "deselectAll": "إلغاء تحديد الكل",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10358,5 +10353,9 @@
     "makeOwnerDescription": "بمجرد تعيين هذا المستخدم كمالك، يمكنه إزالة المسؤولين وتعيين مالكين آخرين، وقد لا تتمكن من التراجع عن هذا الإجراء.",
     "removeOwnerDescription": "سيؤدي تخفيض مستوى صلاحيات هذا المستخدم إلى إزالة امتيازات المالك، وبالتالي لن يتمكن بعد الآن من إزالة المسؤولين أو تعيين مالكين آخرين.",
     "courseCanDoListUnavailable": "قائمة {canDo} لهذه الدورة غير متاحة حاليًا. حاول مرة أخرى بعد قليل.",
-    "courseCanDoListUnreadable": "لا يمكن قراءة قائمة {canDo} لهذه الدورة."
+    "courseCanDoListUnreadable": "لا يمكن قراءة قائمة {canDo} لهذه الدورة.",
+    "sessionXpBoardOpen": "نقاط خبرة الجميع في هذه الجلسة",
+    "sessionXpBoardTitle": "نقاط الخبرة في هذه الجلسة",
+    "sessionXpNotShown": "لم يتم عرض نقاط الخبرة",
+    "sessionXpBoardLoadFailed": "تعذر تحميل نقاط خبرة الجميع. تظهر نقاط خبرة كل متعلم بمجرد حصوله على المزيد."
 }

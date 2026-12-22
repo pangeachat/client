@@ -6658,7 +6658,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Revisa deman per actualisaziuns de l'activitate.",
     "languageMismatchTitle": "Discrepanza de lingue",
     "languageMismatchDesc": "La to target lingue no coincide cun la lingue de questa activitate. Voles actualizar la to target lingue?",
     "reportWordIssueTooltip": "Reportar un problema de informazions de paròla",
@@ -6670,10 +6669,6 @@
     "leaveDesc": "Lascia chest spazi e toti i discuors in chiel",
     "selectAll": "Selessiona tot",
     "deselectAll": "Deselessiona tot",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10681,5 +10676,9 @@
     "makeOwnerDescription": "Nuair a dhéanann tú úinéir den úsáideoir seo, is féidir leo riarthóirí a bhaint agus úinéirí eile a dhéanamh, agus b'fhéidir nach mbeidh tú in ann é seo a chealú.",
     "removeOwnerDescription": "Má laghdaítear leibhéal ceada an úsáideora seo, bainfear pribhléidí an úinéara, ionas nach mbeidh siad in ann riarthóirí a bhaint nó úinéirí eile a dhéanamh.",
     "courseCanDoListUnavailable": "Níl liosta {canDo} an chúrsa seo ar fáil faoi láthair. Bain triail as arís i gceann nóiméad.",
-    "courseCanDoListUnreadable": "Ní féidir liosta {canDo} an chúrsa seo a léamh."
+    "courseCanDoListUnreadable": "Ní féidir liosta {canDo} an chúrsa seo a léamh.",
+    "sessionXpBoardOpen": "XP gach duine sa seisiún seo",
+    "sessionXpBoardTitle": "XP an seisiún seo",
+    "sessionXpNotShown": "Gan XP ar taispeáint",
+    "sessionXpBoardLoadFailed": "Níorbh fhéidir XP gach duine a luchtú. Beidh XP gach foghlaimeora le feiceáil nuair a thuilleann siad níos mó."
 }

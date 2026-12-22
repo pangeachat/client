@@ -6962,7 +6962,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Revisita demanano pro actualizaciones de activity.",
     "languageMismatchTitle": "Discrepantie de lingua",
     "languageMismatchDesc": "Le lingua de destino tu non coincide con le lingua de iste activity. Actualisa tu lingua de destino?",
     "reportWordIssueTooltip": "Reportar un problema de information de parola",
@@ -6974,10 +6973,6 @@
     "leaveDesc": "Lassa iste spatio e tote le chats in illo",
     "selectAll": "Selige tote",
     "deselectAll": "Deselecte tote",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10985,5 +10980,9 @@
     "makeOwnerDescription": "Un vice que tu face iste usator un proprietario, ille pote remover administratores e facer altere proprietarios, e tu poterea non esser capace de disface isto.",
     "removeOwnerDescription": "Reducente le nivello de permission de iste usator removeva le privilegios de proprietario, assi illes non potera plus remover administratores o facer altere proprietarios.",
     "courseCanDoListUnavailable": "Le lista {canDo} de iste curso non es disponibile nunc. Reprova in un momento.",
-    "courseCanDoListUnreadable": "Le lista {canDo} de iste curso non pote esser legite."
+    "courseCanDoListUnreadable": "Le lista {canDo} de iste curso non pote esser legite.",
+    "sessionXpBoardOpen": "Le XP de cata persona in iste session",
+    "sessionXpBoardTitle": "XP de iste session",
+    "sessionXpNotShown": "Nulle XP monstrate",
+    "sessionXpBoardLoadFailed": "Non poteva cargar le XP de cata persona. Le XP de cata apprenditor appare un vice que illes gania plus."
 }

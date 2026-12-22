@@ -6212,7 +6212,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Volva a consultar mañá para actualizacións da actividade.",
     "languageMismatchTitle": "Incompatibilidade de idioma",
     "languageMismatchDesc": "O teu idioma obxectivo non coincide co idioma desta actividade. Queres actualizar o teu idioma obxectivo?",
     "reportWordIssueTooltip": "Informar de problema coa información da palabra",
@@ -6224,10 +6223,6 @@
     "leaveDesc": "Saír deste espazo e de todos os chats dentro del",
     "selectAll": "Seleccionar todo",
     "deselectAll": "Desmarcar todo",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10055,5 +10050,9 @@
     "makeOwnerDescription": "Unha vez que fagas a este usuario propietario, poderá eliminar administradores e facer outros propietarios, e quizais non poidas desfacer isto.",
     "removeOwnerDescription": "Baixar o nivel de permisos deste usuario eliminará os privilexios de propietario, polo que xa non poderá eliminar administradores nin facer outros propietarios.",
     "courseCanDoListUnavailable": "A lista de {canDo} deste curso non está dispoñible agora mesmo. Téntao de novo en un momento.",
-    "courseCanDoListUnreadable": "A lista de {canDo} deste curso non se pode ler."
+    "courseCanDoListUnreadable": "A lista de {canDo} deste curso non se pode ler.",
+    "sessionXpBoardOpen": "XP de todos nesta sesión",
+    "sessionXpBoardTitle": "XP desta sesión",
+    "sessionXpNotShown": "Non se mostra XP",
+    "sessionXpBoardLoadFailed": "Non se puido cargar o XP de todos. O de cada alumno aparece unha vez que gaña máis."
 }

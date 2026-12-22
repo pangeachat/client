@@ -6926,7 +6926,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "ხვედრეთ ხვალისთვის აქტივობის განახლებებისთვის.",
     "languageMismatchTitle": "ენის შეუთავსებლობა",
     "languageMismatchDesc": "თქვენი სამიზნე ენა არ ემთხვევა ამ აქტივობის ენას. განაახლეთ თქვენი სამიზნე ენა?",
     "reportWordIssueTooltip": "გთხოვთ, გამოეხმაუროთ სიტყვების ინფორმაციის პრობლემას",
@@ -6938,10 +6937,6 @@
     "leaveDesc": "დაშორდეთ ამ სივრცეს და ყველა ჩათს მასში",
     "selectAll": "მთლიანი არჩევა",
     "deselectAll": "ყველას მოხსნა",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10949,5 +10944,9 @@
     "makeOwnerDescription": "მას შემდეგ, რაც ამ მომხმარებელს მფლობელად დანიშნავთ, მას შეეძლება ადმინისტრატორების წაშლა და სხვა მფლობელების დანიშვნა, და შესაძლოა ამის გაუქმება ვეღარ შეძლოთ.",
     "removeOwnerDescription": "ამ მომხმარებლის ნებართვის დონის დაწევა გააუქმებს მფლობელის პრივილეგიებს, ასე რომ მათ ვეღარ შეეძლებათ ადმინისტრატორების წაშლა ან სხვა მფლობელების შექმნა.",
     "courseCanDoListUnavailable": "ამ კურსის {canDo} სია ამჟამად მიუწვდომელია. სცადეთ მოგვიანებით.",
-    "courseCanDoListUnreadable": "ამ კურსის {canDo} სიის წაკითხვა შეუძლებელია."
+    "courseCanDoListUnreadable": "ამ კურსის {canDo} სიის წაკითხვა შეუძლებელია.",
+    "sessionXpBoardOpen": "ყველას XP ამ სესიაზე",
+    "sessionXpBoardTitle": "XP ამ სესიაზე",
+    "sessionXpNotShown": "XP არ არის ნაჩვენები",
+    "sessionXpBoardLoadFailed": "ვერ მოხერხდა ყველას XP-ის ჩატვირთვა. თითოეული მოსწავლის XP გამოჩნდება, როგორც კი მეტს გამოიმუშავებენ."
 }

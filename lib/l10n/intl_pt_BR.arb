@@ -3498,7 +3498,6 @@
     "allLanguages": "Todos os idiomas",
     "directMessageBotTitle": "Mensagem direta do Pangea Bot",
     "feedbackTitle": "Feedback sobre a atividade",
-    "feedbackRespDesc": "Volte amanhã para atualizações da atividade.",
     "feedbackHint": "Seu feedback",
     "feedbackButton": "Enviar feedback",
     "directMessageBotDesc": "Conversar com humanos é mais divertido, mas... a IA está sempre pronta!",
@@ -6192,10 +6191,6 @@
         "placeholders": {}
     },
     "@feedbackTitle": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@feedbackRespDesc": {
         "type": "String",
         "placeholders": {}
     },
@@ -10055,5 +10050,9 @@
     "makeOwnerDescription": "Depois que você tornar este usuário um proprietário, ele poderá remover administradores e nomear outros proprietários, e talvez você não consiga desfazer isso.",
     "removeOwnerDescription": "Diminuir o nível de permissão deste usuário removerá os privilégios de proprietário, então ele não poderá mais remover administradores ou tornar outros usuários proprietários.",
     "courseCanDoListUnavailable": "A lista de {canDo} deste curso não está disponível no momento. Tente novamente em instantes.",
-    "courseCanDoListUnreadable": "A lista de {canDo} deste curso não pode ser lida."
+    "courseCanDoListUnreadable": "A lista de {canDo} deste curso não pode ser lida.",
+    "sessionXpBoardOpen": "XP de todos nesta sessão",
+    "sessionXpBoardTitle": "XP desta sessão",
+    "sessionXpNotShown": "Nenhum XP exibido",
+    "sessionXpBoardLoadFailed": "Não foi possível carregar o XP de todos. O XP de cada aluno aparece assim que ele ganha mais."
 }

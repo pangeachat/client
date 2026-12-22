@@ -6658,7 +6658,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "कल फिर से जांचें गतिविधि अपडेट के लिए।",
     "languageMismatchTitle": "भाषा मेल नहीं खाती",
     "languageMismatchDesc": "आपकी लक्षित भाषा इस गतिविधि की भाषा से मेल नहीं खाती। क्या आप अपनी लक्षित भाषा अपडेट करना चाहेंगे?",
     "reportWordIssueTooltip": "शब्द जानकारी समस्या रिपोर्ट करें",
@@ -6670,10 +6669,6 @@
     "leaveDesc": "इस स्थान और इसके सभी चैट छोड़ें",
     "selectAll": "सभी चुनें",
     "deselectAll": "सभी अनचुनें",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10681,5 +10676,9 @@
     "makeOwnerDescription": "एक बार जब आप इस उपयोगकर्ता को मालिक बना देते हैं, तो वे व्यवस्थापकों को हटा सकते हैं और अन्य मालिकों को बना सकते हैं, और आप इसे पूर्ववत नहीं कर पाएंगे।",
     "removeOwnerDescription": "इस उपयोगकर्ता के अनुमति स्तर को कम करने से मालिक के विशेषाधिकार हट जाएंगे, जिससे वे अब व्यवस्थापकों को हटा नहीं पाएंगे या अन्य मालिकों को नहीं बना पाएंगे।",
     "courseCanDoListUnavailable": "इस कोर्स की {canDo} सूची अभी उपलब्ध नहीं है। थोड़ी देर में फिर से कोशिश करें।",
-    "courseCanDoListUnreadable": "इस कोर्स की {canDo} सूची पढ़ी नहीं जा सकती।"
+    "courseCanDoListUnreadable": "इस कोर्स की {canDo} सूची पढ़ी नहीं जा सकती।",
+    "sessionXpBoardOpen": "इस सत्र में सभी का XP",
+    "sessionXpBoardTitle": "इस सत्र का XP",
+    "sessionXpNotShown": "कोई XP नहीं दिखाया गया",
+    "sessionXpBoardLoadFailed": "सभी का XP लोड नहीं हो सका। प्रत्येक शिक्षार्थी का XP तब दिखाई देता है जब वे अधिक कमाते हैं।"
 }

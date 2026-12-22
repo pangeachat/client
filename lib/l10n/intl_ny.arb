@@ -1339,7 +1339,6 @@
     "allLanguages": "Zilankhulo zonse",
     "directMessageBotTitle": "Tumizirani uthenga mwachindunji Pangea Bot",
     "feedbackTitle": "Ndemanga za Zochitika",
-    "feedbackRespDesc": "Bweraninso mawa kuti muwone zosintha za zochitika.",
     "feedbackHint": "Ndemanga zanu",
     "feedbackButton": "Tumizani ndemanga",
     "directMessageBotDesc": "Kulankhula ndi anthu kumakhala kosangalatsa koma... AI nthawi zonse imakhala yokonzeka!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "Mukangopanga wogwiritsa ntchitoyu kukhala mwini, akhoza kuchotsa oyang'anira ndikupanga eni ena, ndipo simungathe kubweza izi.",
     "removeOwnerDescription": "Kutsitsa mulingo wa zilolezo za wogwiritsa ntchitoyu kuchotsa mwayi wa eni ake, kotero sangathe kuchotsa oyang'anira kapena kupanga eni ena.",
     "courseCanDoListUnavailable": "Mndandanda wa {canDo} wa maphunzirowa sunapezeke pakali pano. Yesaninso pakapita nthawi.",
-    "courseCanDoListUnreadable": "Mndandanda wa {canDo} wa maphunzirowa sungathe kuwerengedwa."
+    "courseCanDoListUnreadable": "Mndandanda wa {canDo} wa maphunzirowa sungathe kuwerengedwa.",
+    "sessionXpBoardOpen": "XP ya aliyense pa gawo ili",
+    "sessionXpBoardTitle": "XP pa gawo ili",
+    "sessionXpNotShown": "Palibe XP yowonetsedwa",
+    "sessionXpBoardLoadFailed": "Sitheka kutsegula XP ya aliyense. XP ya wophunzira aliyense imawonekera akangopeza zambiri."
 }

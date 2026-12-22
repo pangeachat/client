@@ -1339,7 +1339,6 @@
     "allLanguages": "Fiteny rehetra",
     "directMessageBotTitle": "Mandefa hafatra mivantana amin'ny Pangea Bot",
     "feedbackTitle": "Fanehoan-kevitra momba ny asa",
-    "feedbackRespDesc": "Jereo indray rahampitso ny fanavaozana ny asa.",
     "feedbackHint": "Ny fanehoan-kevitrao",
     "feedbackButton": "Alefaso ny fanehoan-kevitra",
     "directMessageBotDesc": "Mahafinaritra kokoa ny miresaka amin'ny olombelona fa... vonona foana ny AI!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "Raha vao ataonao tompon'ny kaonty ity mpampiasa ity, dia afaka manala mpitantana izy ary manao tompon'ny kaonty hafa, ary mety tsy ho afaka hanafoana izany ianao.",
     "removeOwnerDescription": "Ny fampihenana ny haavon'ny fahazoan-dalan'ity mpampiasa ity dia hanaisotra ny tombontsoa maha-tompony, ka tsy afaka hanaisotra mpitantana na hanao tompona hafa intsony izy ireo.",
     "courseCanDoListUnavailable": "Tsy misy amin'izao fotoana izao ny lisitry ny {canDo} an'ity taranja ity. Andramo indray afaka fotoana fohy.",
-    "courseCanDoListUnreadable": "Tsy azo vakiana ny lisitry ny {canDo} an'ity taranja ity."
+    "courseCanDoListUnreadable": "Tsy azo vakiana ny lisitry ny {canDo} an'ity taranja ity.",
+    "sessionXpBoardOpen": "Ny XP-n'ny tsirairay tamin'ity fotoam-pianarana ity",
+    "sessionXpBoardTitle": "XP tamin'ity fotoam-pianarana ity",
+    "sessionXpNotShown": "Tsy misy XP aseho",
+    "sessionXpBoardLoadFailed": "Tsy afaka nampiditra ny XP-n'ny tsirairay. Hiseho ny an'ny mpianatra tsirairay rehefa mahazo bebe kokoa izy ireo."
 }

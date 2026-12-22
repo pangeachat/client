@@ -6976,7 +6976,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "క్రియాశీలత నవీకరణల కోసం రేపు తిరిగి చెక్ చేయండి.",
     "languageMismatchTitle": "భాష మిస్మ్యాచ్",
     "languageMismatchDesc": "మీ లక్ష్య భాష ఈ క్రియాశీలత భాషతో సరిపోలడం లేదు. మీ లక్ష్య భాషను నవీకరించాలనుకుంటున్నారా?",
     "reportWordIssueTooltip": "పద సమాచారం సమస్యను నివేదించండి",
@@ -6988,10 +6987,6 @@
     "leaveDesc": "ఈ స్థలం మరియు దాని అంతర్గత అన్ని చాట్‌లను విడిచిపెట్టండి",
     "selectAll": "అన్ని ఎంచుకోండి",
     "deselectAll": "అన్ని తొలగించండి",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10999,5 +10994,9 @@
     "makeOwnerDescription": "మీరు ఈ వినియోగదారుని యజమానిగా చేసిన తర్వాత, వారు నిర్వాహకులను తీసివేయగలరు మరియు ఇతర యజమానులను చేయగలరు, మరియు మీరు దీన్ని రద్దు చేయలేకపోవచ్చు.",
     "removeOwnerDescription": "ఈ వినియోగదారుని అనుమతి స్థాయిని తగ్గించడం వలన యజమాని అధికారాలు తొలగించబడతాయి, కాబట్టి వారు ఇకపై నిర్వాహకులను తొలగించలేరు లేదా ఇతర యజమానులను చేయలేరు.",
     "courseCanDoListUnavailable": "ఈ కోర్సు యొక్క {canDo} జాబితా ప్రస్తుతం అందుబాటులో లేదు. దయచేసి కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",
-    "courseCanDoListUnreadable": "ఈ కోర్సు యొక్క {canDo} జాబితాను చదవలేము."
+    "courseCanDoListUnreadable": "ఈ కోర్సు యొక్క {canDo} జాబితాను చదవలేము.",
+    "sessionXpBoardOpen": "ఈ సెషన్‌లో అందరి XP",
+    "sessionXpBoardTitle": "ఈ సెషన్‌లో XP",
+    "sessionXpNotShown": "XP చూపబడలేదు",
+    "sessionXpBoardLoadFailed": "అందరి XPని లోడ్ చేయలేకపోయాము. ప్రతి అభ్యాసకుడు ఎక్కువ సంపాదించిన తర్వాత వారిది కనిపిస్తుంది."
 }

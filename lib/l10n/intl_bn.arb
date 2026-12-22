@@ -6654,7 +6654,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "কার্যকলাপের আপডেটের জন্য আগামীকাল আবার চেক করুন।",
     "languageMismatchTitle": "ভাষার মিল নেই",
     "languageMismatchDesc": "আপনার লক্ষ্য ভাষা এই কার্যকলাপের ভাষার সাথে মিলছে না। আপনার লক্ষ্য ভাষা আপডেট করবেন?",
     "reportWordIssueTooltip": "শব্দের তথ্য সমস্যা রিপোর্ট করুন",
@@ -6666,10 +6665,6 @@
     "leaveDesc": "এই স্থান এবং এর মধ্যে সমস্ত চ্যাট ছেড়ে দিন",
     "selectAll": "সব নির্বাচন করুন",
     "deselectAll": "সব বাতিল করুন",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10677,5 +10672,9 @@
     "makeOwnerDescription": "একবার আপনি এই ব্যবহারকারীকে একজন মালিক হিসেবে তৈরি করলে, তারা অ্যাডমিনদের সরাতে পারবে এবং অন্য মালিক তৈরি করতে পারবে, এবং আপনি এটি পূর্বাবস্থায় ফেরাতে পারবেন না।",
     "removeOwnerDescription": "এই ব্যবহারকারীর অনুমতির স্তর কমালে মালিকের বিশেষাধিকারগুলি সরানো হবে, তাই তারা আর প্রশাসক সরাতে বা অন্য মালিক তৈরি করতে পারবে না।",
     "courseCanDoListUnavailable": "এই কোর্সের {canDo} তালিকা এখন উপলব্ধ নেই। কিছুক্ষণ পর আবার চেষ্টা করুন।",
-    "courseCanDoListUnreadable": "এই কোর্সের {canDo} তালিকা পড়া যাচ্ছে না।"
+    "courseCanDoListUnreadable": "এই কোর্সের {canDo} তালিকা পড়া যাচ্ছে না।",
+    "sessionXpBoardOpen": "এই সেশনের সবার XP",
+    "sessionXpBoardTitle": "এই সেশনের XP",
+    "sessionXpNotShown": "কোনো XP দেখানো হয়নি",
+    "sessionXpBoardLoadFailed": "সবার XP লোড করা যায়নি। প্রতিটি শিক্ষার্থীর XP তারা আরও অর্জন করার পরে দেখা যাবে।"
 }

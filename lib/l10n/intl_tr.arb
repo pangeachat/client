@@ -6330,7 +6330,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Yarına kadar etkinlik güncellemelerini kontrol edin.",
     "languageMismatchTitle": "Dil uyuşmazlığı",
     "languageMismatchDesc": "Hedef diliniz, bu etkinliğin diliyle uyuşmuyor. Hedef dilinizi güncellemek ister misiniz?",
     "reportWordIssueTooltip": "Kelime bilgisi sorununu bildir",
@@ -6342,10 +6341,6 @@
     "leaveDesc": "Bu alanı ve içindeki tüm sohbetleri terk edin",
     "selectAll": "Tümünü seç",
     "deselectAll": "Tüm seçimleri kaldır",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10353,5 +10348,9 @@
     "makeOwnerDescription": "Bu kullanıcıyı sahip yaptığınızda, yöneticileri kaldırabilir ve başka sahipler atayabilir ve bu işlemi geri alamayabilirsiniz.",
     "removeOwnerDescription": "Bu kullanıcının izin seviyesini düşürmek, sahip ayrıcalıklarını kaldıracak ve böylece artık yöneticileri kaldıramayacak veya başka sahipler atayamayacak.",
     "courseCanDoListUnavailable": "Bu kursun {canDo} listesi şu anda mevcut değil. Lütfen birazdan tekrar deneyin.",
-    "courseCanDoListUnreadable": "Bu kursun {canDo} listesi okunamıyor."
+    "courseCanDoListUnreadable": "Bu kursun {canDo} listesi okunamıyor.",
+    "sessionXpBoardOpen": "Bu oturumdaki herkesin XP'si",
+    "sessionXpBoardTitle": "Bu oturumdaki XP",
+    "sessionXpNotShown": "XP gösterilmiyor",
+    "sessionXpBoardLoadFailed": "Herkesin XP'si yüklenemedi. Her öğrencinin XP'si daha fazla kazandıkça görünür."
 }

@@ -1339,7 +1339,6 @@
     "allLanguages": "Dhammaan luuqadaha",
     "directMessageBotTitle": "Farriin toos ah u dir Pangea Bot",
     "feedbackTitle": "Ra'yiga Waxqabadka",
-    "feedbackRespDesc": "Berri dib ugu soo noqo si aad u hesho warbixinnada waxqabadka.",
     "feedbackHint": "Ra'yigaaga",
     "feedbackButton": "Gudbi ra'yiga",
     "directMessageBotDesc": "La hadalka dadka waa ka xiiso badan yahay laakiin... AI mar walba waa diyaar!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "Marka aad isticmaalahan ka dhigto milkiile, wuxuu awood u yeelan doonaa inuu ka saaro maamulayaasha oo uu sameeyo milkiileyaal kale, waxaana laga yaabaa inaadan awoodin inaad tan beddesho.",
     "removeOwnerDescription": "Hoos u dhigista heerka ogolaanshaha isticmaalahan waxay ka saari doontaa mudnaanta mulkiilaha, sidaa darteed ma awoodi doonaan inay ka saaraan maamulayaasha ama ay sameeyaan mulkiilayaal kale.",
     "courseCanDoListUnavailable": "Liiska {canDo} ee koorsadan hadda lama heli karo. Mar kale isku day daqiiqad gudaheed.",
-    "courseCanDoListUnreadable": "Liiska {canDo} ee koorsadan lama akhrin karo."
+    "courseCanDoListUnreadable": "Liiska {canDo} ee koorsadan lama akhrin karo.",
+    "sessionXpBoardOpen": "XP-da qof walba ee fadhigan",
+    "sessionXpBoardTitle": "XP-da fadhigan",
+    "sessionXpNotShown": "Ma jiro XP la soo bandhigay",
+    "sessionXpBoardLoadFailed": "Lama soo shubin karin XP-da qof walba. Barte kasta XP-diisa waxa ay soo muuqataa marka uu helo wax ka badan."
 }

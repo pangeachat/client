@@ -1207,7 +1207,6 @@
     "allLanguages": "所有語言",
     "directMessageBotTitle": "直接訊息 Pangea 機械人",
     "feedbackTitle": "活動反饋",
-    "feedbackRespDesc": "明日再嚟查閱活動更新。",
     "feedbackHint": "你嘅反饋",
     "feedbackButton": "提交反饋",
     "directMessageBotDesc": "同人傾計會更有趣，但... AI隨時準備好！",
@@ -6586,10 +6585,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@feedbackHint": {
         "type": "String",
         "placeholders": {}
@@ -11006,5 +11001,9 @@
     "makeOwnerDescription": "一旦你將此用戶設為擁有者，佢哋就可以移除管理員同埋設定其他擁有者，而你可能無法撤銷此操作。",
     "removeOwnerDescription": "降低此用戶嘅權限級別會移除擁有者權限，咁佢哋就唔可以再移除管理員或者委任其他擁有者。",
     "courseCanDoListUnavailable": "呢個課程嘅{canDo}清單暫時用唔到。請稍後再試。",
-    "courseCanDoListUnreadable": "呢個課程嘅{canDo}清單讀唔到。"
+    "courseCanDoListUnreadable": "呢個課程嘅{canDo}清單讀唔到。",
+    "sessionXpBoardOpen": "大家今次嘅經驗值",
+    "sessionXpBoardTitle": "今次嘅經驗值",
+    "sessionXpNotShown": "冇顯示經驗值",
+    "sessionXpBoardLoadFailed": "載入唔到大家嘅經驗值。每個學習者嘅經驗值喺佢哋賺到更多之後就會出現。"
 }

@@ -1339,7 +1339,6 @@
     "allLanguages": "Il-lingwi kollha",
     "directMessageBotTitle": "Messaġġ dirett lil Pangea Bot",
     "feedbackTitle": "Feedback tal-Attività",
-    "feedbackRespDesc": "Erġa' iċċekkja għada għall-aġġornamenti tal-attività.",
     "feedbackHint": "Il-feedback tiegħek",
     "feedbackButton": "Issottometti feedback",
     "directMessageBotDesc": "Li titkellem mal-bnedmin huwa aktar divertenti imma... l-AI hija dejjem lesta!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "Ladarba tagħmel lil dan l-utent sid, jista' jneħħi amministraturi u jagħmel sidien oħra, u jista' jkun li ma tkunx tista' tneħħi dan.",
     "removeOwnerDescription": "It-tnaqqis tal-livell ta' permess ta' dan l-utent se jneħħi l-privileġġi tas-sid, u għalhekk ma jkunux jistgħu jneħħu amministraturi jew jagħmlu sidien oħra.",
     "courseCanDoListUnavailable": "Il-lista ta' {canDo} ta' dan il-kors mhix disponibbli bħalissa. Erġa' pprova ftit ieħor.",
-    "courseCanDoListUnreadable": "Il-lista ta' {canDo} ta' dan il-kors ma tistax tinqara."
+    "courseCanDoListUnreadable": "Il-lista ta' {canDo} ta' dan il-kors ma tistax tinqara.",
+    "sessionXpBoardOpen": "L-XP ta' kulħadd f'din is-sessjoni",
+    "sessionXpBoardTitle": "XP f'din is-sessjoni",
+    "sessionXpNotShown": "L-ebda XP ma ntweriet",
+    "sessionXpBoardLoadFailed": "Ma setgħetx titgħabba l-XP ta' kulħadd. Kull min jitgħallem jidher ladarba jaqla' aktar."
 }

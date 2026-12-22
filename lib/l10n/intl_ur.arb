@@ -1339,7 +1339,6 @@
     "allLanguages": "تمام زبانیں",
     "directMessageBotTitle": "پینجیا بوٹ کو براہ راست پیغام بھیجیں",
     "feedbackTitle": "سرگرمی کی رائے",
-    "feedbackRespDesc": "سرگرمی کی تازہ کاریوں کے لیے کل دوبارہ چیک کریں۔",
     "feedbackHint": "آپ کی رائے",
     "feedbackButton": "رائے جمع کروائیں",
     "directMessageBotDesc": "انسانوں سے بات کرنا زیادہ مزہ آتا ہے لیکن... AI ہمیشہ تیار ہے!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "ایک بار جب آپ اس صارف کو مالک بنا دیتے ہیں، تو وہ منتظمین کو ہٹا سکتے ہیں اور دوسرے مالکان بنا سکتے ہیں، اور آپ اسے کالعدم نہیں کر پائیں گے۔",
     "removeOwnerDescription": "اس صارف کی اجازت کی سطح کو کم کرنے سے مالک کے استحقاق ختم ہو جائیں گے، لہذا وہ مزید منتظمین کو ہٹا نہیں سکیں گے یا دوسرے مالکان نہیں بنا سکیں گے۔",
     "courseCanDoListUnavailable": "اس کورس کی {canDo} فہرست ابھی دستیاب نہیں ہے۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔",
-    "courseCanDoListUnreadable": "اس کورس کی {canDo} فہرست پڑھی نہیں جا سکتی۔"
+    "courseCanDoListUnreadable": "اس کورس کی {canDo} فہرست پڑھی نہیں جا سکتی۔",
+    "sessionXpBoardOpen": "اس سیشن میں سب کا XP",
+    "sessionXpBoardTitle": "اس سیشن کا XP",
+    "sessionXpNotShown": "کوئی XP نہیں دکھایا گیا",
+    "sessionXpBoardLoadFailed": "سب کا XP لوڈ نہیں ہو سکا۔ ہر سیکھنے والے کا XP اس کے مزید حاصل کرنے کے بعد ظاہر ہوتا ہے۔"
 }

@@ -1339,7 +1339,6 @@
     "allLanguages": "Asụsụ niile",
     "directMessageBotTitle": "Ozi ozugbo Pangea Bot",
     "feedbackTitle": "Nzaghachi Ọrụ",
-    "feedbackRespDesc": "Lelee echi maka mmelite ọrụ.",
     "feedbackHint": "Nzaghachi gị",
     "feedbackButton": "Nyefee nzaghachi",
     "directMessageBotDesc": "Ịgwa mmadụ okwu na-atọ ụtọ karịa mana... AI dị njikere mgbe niile!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "Ozugbo ị mere onye ọrụ a onye nwe, ha nwere ike iwepụ ndị nchịkwa ma mee ndị nwe ndị ọzọ, ma ị nwere ike ghara inwe ike ịkagbu nke a.",
     "removeOwnerDescription": "Ịbelata ọkwa ikike onye ọrụ a ga-ewepụ ikike onye nwe ya, yabụ na ha agaghịzi enwe ike iwepụ ndị nchịkwa ma ọ bụ mee ndị nwe ndị ọzọ.",
     "courseCanDoListUnavailable": "Ndepụta {canDo} nke nkuzi a adịghị ugbu a. Gbalịa ọzọ n'oge na-adịghị anya.",
-    "courseCanDoListUnreadable": "Enweghị ike ịgụ ndepụta {canDo} nke nkuzi a."
+    "courseCanDoListUnreadable": "Enweghị ike ịgụ ndepụta {canDo} nke nkuzi a.",
+    "sessionXpBoardOpen": "XP onye ọ bụla nwetara na nnọkọ a",
+    "sessionXpBoardTitle": "XP nwetara na nnọkọ a",
+    "sessionXpNotShown": "Egosighi XP ọ bụla",
+    "sessionXpBoardLoadFailed": "Enweghị ike ibu XP onye ọ bụla. XP onye mmụta ọ bụla ga-apụta ozugbo ha nwetara karịa."
 }

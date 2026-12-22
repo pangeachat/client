@@ -1339,7 +1339,6 @@
     "allLanguages": "Tanang pinulongan",
     "directMessageBotTitle": "Direktang mensahe sa Pangea Bot",
     "feedbackTitle": "Feedback sa Kalihokan",
-    "feedbackRespDesc": "Balik ugma para sa mga update sa kalihokan.",
     "feedbackHint": "Imong feedback",
     "feedbackButton": "Isumite ang feedback",
     "directMessageBotDesc": "Mas lingaw makig-istorya sa mga tawo pero... andam kanunay ang AI!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "Kung himuon nimo kining user nga tag-iya, mahimo nilang tangtangon ang mga admin ug maghimo og ubang tag-iya, ug basin dili na nimo kini mabakwi.",
     "removeOwnerDescription": "Ang pagpaubos sa lebel sa pagtugot niini nga user magtangtang sa mga pribilehiyo sa tag-iya, aron dili na sila makatangtang sa mga admin o makahimo og ubang mga tag-iya.",
     "courseCanDoListUnavailable": "Dili magamit ang listahan sa {canDo} aning kurso karon. Sulayi pag-usab sa makadiyot.",
-    "courseCanDoListUnreadable": "Dili mabasa ang listahan sa {canDo} aning kurso."
+    "courseCanDoListUnreadable": "Dili mabasa ang listahan sa {canDo} aning kurso.",
+    "sessionXpBoardOpen": "XP sa tanan karong session",
+    "sessionXpBoardTitle": "XP karong session",
+    "sessionXpNotShown": "Walay XP nga gipakita",
+    "sessionXpBoardLoadFailed": "Dili ma-load ang XP sa tanan. Ang matag learner makita kung makakuha sila og dugang."
 }

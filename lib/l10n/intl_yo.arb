@@ -1339,7 +1339,6 @@
     "allLanguages": "Gbogbo awọn ede",
     "directMessageBotTitle": "Firanṣẹ taara Pangea Bot",
     "feedbackTitle": "Esi Iṣẹ ṣiṣe",
-    "feedbackRespDesc": "Ṣayẹwo pada ni ọla fun awọn imudojuiwọn iṣẹ ṣiṣe.",
     "feedbackHint": "Esi rẹ",
     "feedbackButton": "Fi esi silẹ",
     "directMessageBotDesc": "Sisọ pẹlu eniyan jẹ igbadun diẹ sii ṣugbọn... AI nigbagbogbo ṣetan!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "Ní kété tí o bá sọ olúgbàwọlé yìí di onílé, wọ́n lè yọ àwọn alábòójútó kúrò, kí wọ́n sì sọ àwọn mìíràn di onílé, o sì lè máà lè yí èyí padà.",
     "removeOwnerDescription": "Dídín ipele ìyọ̀ǹda olùmúlò yìí yóò mú àwọn àǹfààní onílé kúrò, nítorí náà wọn kò lè yọ àwọn alámòójútó mọ́ tàbí ṣe àwọn onílé mìíràn.",
     "courseCanDoListUnavailable": "A kò lè rí àtòjọ {canDo} ti ẹ̀kọ́ yìí báyìí. Jọ̀wọ́ tún gbìyànjú lẹ́ẹ̀kan sí.",
-    "courseCanDoListUnreadable": "A kò lè ka àtòjọ {canDo} ti ẹ̀kọ́ yìí."
+    "courseCanDoListUnreadable": "A kò lè ka àtòjọ {canDo} ti ẹ̀kọ́ yìí.",
+    "sessionXpBoardOpen": "Gbogbo XP eniyan ni igba yii",
+    "sessionXpBoardTitle": "XP ni igba yii",
+    "sessionXpNotShown": "Ko si XP ti o han",
+    "sessionXpBoardLoadFailed": "Ko le gbe XP gbogbo eniyan wọle. XP olukọọkan yoo han ni kete ti wọn ba ti jo're siwaju."
 }

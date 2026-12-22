@@ -1339,7 +1339,6 @@
     "allLanguages": "Tout lang",
     "directMessageBotTitle": "Mesaj dirèk Pangea Bot",
     "feedbackTitle": "Feedback Aktivite",
-    "feedbackRespDesc": "Tcheke demen pou mizajou aktivite yo.",
     "feedbackHint": "Feedback ou",
     "feedbackButton": "Soumèt feedback",
     "directMessageBotDesc": "Pale ak moun pi amizan men... AI toujou pare!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "Yon fwa ou fè itilizatè sa a yon pwopriyetè, li ka retire admin epi fè lòt pwopriyetè, epi ou ka pa kapab defèt sa.",
     "removeOwnerDescription": "Diminye nivo pèmisyon itilizatè sa a ap retire privilèj pwopriyetè, kidonk yo p ap kapab retire admin oswa fè lòt pwopriyetè ankò.",
     "courseCanDoListUnavailable": "Lis {canDo} kou sa a pa disponib kounye a. Eseye ankò nan yon ti moman.",
-    "courseCanDoListUnreadable": "Lis {canDo} kou sa a pa ka li."
+    "courseCanDoListUnreadable": "Lis {canDo} kou sa a pa ka li.",
+    "sessionXpBoardOpen": "XP tout moun pou sesyon sa a",
+    "sessionXpBoardTitle": "XP pou sesyon sa a",
+    "sessionXpNotShown": "Pa gen XP ki parèt",
+    "sessionXpBoardLoadFailed": "Nou pa t' ka chaje XP tout moun. XP chak elèv ap parèt yon fwa yo touche plis."
 }

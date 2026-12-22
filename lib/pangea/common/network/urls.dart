@@ -98,9 +98,6 @@ class PApiUrls {
 
   static String activitySummary = "${PApiUrls._choreoRoute}/activity_summary";
 
-  static String activityFeedback =
-      "${PApiUrls._choreoRoute}/activity_plan/feedback";
-
   /// Single localized read path for a full activity plan, by id.
   /// `GET /choreo/v2/activity/{activity_id}?l1=<viewer_l1>` — translate-on-miss
   /// persists the row (not paywalled). The canonical client read; replaces the

@@ -1339,7 +1339,6 @@
     "allLanguages": "Alle tale",
     "directMessageBotTitle": "Stuur direkte boodskap aan Pangea Bot",
     "feedbackTitle": "Aktiwiteit Terugvoer",
-    "feedbackRespDesc": "Kyk môre weer vir aktiwiteitopdaterings.",
     "feedbackHint": "Jou terugvoer",
     "feedbackButton": "Stuur terugvoer",
     "directMessageBotDesc": "Om met mense te praat is lekkerder, maar... KI is altyd gereed!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "Sodra jy hierdie gebruiker 'n eienaar maak, kan hulle administrateurs verwyder en ander eienaars aanstel, en jy sal dit dalk nie kan ongedaan maak nie.",
     "removeOwnerDescription": "As hierdie gebruiker se toestemmingsvlak verlaag word, sal eienaarvoorregte verwyder word, sodat hulle nie meer administrateurs kan verwyder of ander eienaars kan aanstel nie.",
     "courseCanDoListUnavailable": "Hierdie kursus se {canDo}-lys is tans nie beskikbaar nie. Probeer asseblief oor 'n rukkie weer.",
-    "courseCanDoListUnreadable": "Hierdie kursus se {canDo}-lys kan nie gelees word nie."
+    "courseCanDoListUnreadable": "Hierdie kursus se {canDo}-lys kan nie gelees word nie.",
+    "sessionXpBoardOpen": "Almal se XP hierdie sessie",
+    "sessionXpBoardTitle": "XP hierdie sessie",
+    "sessionXpNotShown": "Geen XP gewys nie",
+    "sessionXpBoardLoadFailed": "Kon nie almal se XP laai nie. Elke leerder se XP verskyn sodra hulle meer verdien."
 }

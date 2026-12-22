@@ -6159,7 +6159,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Revisa demà per actualitzacions de l'activitat.",
     "languageMismatchTitle": "Desajust de llengua",
     "languageMismatchDesc": "La teva llengua objectiu no coincideix amb la llengua d'aquesta activitat. Actualitzar la teva llengua objectiu?",
     "reportWordIssueTooltip": "Informar d'un problema amb la informació de la paraula",
@@ -6171,10 +6170,6 @@
     "leaveDesc": "Sortir d'aquest espai i de tots els xats dins d'ell",
     "selectAll": "Selecciona tot",
     "deselectAll": "Desselecciona tot",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10182,5 +10177,9 @@
     "makeOwnerDescription": "Un cop facis aquest usuari propietari, podrà eliminar administradors i fer altres propietaris, i potser no podràs desfer-ho.",
     "removeOwnerDescription": "Rebaixar el nivell de permís d'aquest usuari eliminarà els privilegis de propietari, de manera que ja no podrà eliminar administradors ni fer altres propietaris.",
     "courseCanDoListUnavailable": "La llista de {canDo} d'aquest curs no està disponible ara mateix. Torna-ho a provar d'aquí un moment.",
-    "courseCanDoListUnreadable": "La llista de {canDo} d'aquest curs no es pot llegir."
+    "courseCanDoListUnreadable": "La llista de {canDo} d'aquest curs no es pot llegir.",
+    "sessionXpBoardOpen": "XP de tothom en aquesta sessió",
+    "sessionXpBoardTitle": "XP d'aquesta sessió",
+    "sessionXpNotShown": "No es mostra l'XP",
+    "sessionXpBoardLoadFailed": "No s'ha pogut carregar l'XP de tothom. L'XP de cada aprenent apareix un cop en guanya més."
 }

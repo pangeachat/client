@@ -1339,7 +1339,6 @@
     "allLanguages": "Tag nrho cov lus",
     "directMessageBotTitle": "Xa lus ncaj qha rau Pangea Bot",
     "feedbackTitle": "Kev Tawm Tswv Yim Txog Kev Ua Ub No",
-    "feedbackRespDesc": "Rov qab saib tag kis rau cov kev hloov tshiab txog kev ua ub no.",
     "feedbackHint": "Koj cov lus tawm tswv yim",
     "feedbackButton": "Xa lus tawm tswv yim",
     "directMessageBotDesc": "Tham nrog tib neeg lom zem dua tab sis... AI yeej ib txwm npaj txhij!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "Thaum koj ua tus neeg siv no ua tus tswv, lawv tuaj yeem tshem tawm cov thawj coj thiab ua lwm tus tswv, thiab koj yuav tsis tuaj yeem thim qhov no.",
     "removeOwnerDescription": "Txo tus neeg siv no txoj cai yuav tshem tawm tus tswv txoj cai, yog li lawv yuav tsis tuaj yeem tshem tawm cov thawj coj lossis ua lwm tus tswv.",
     "courseCanDoListUnavailable": "Daim ntawv teev {canDo} rau zaj kawm no tsis muaj tam sim no. Sim dua tom qab.",
-    "courseCanDoListUnreadable": "Daim ntawv teev {canDo} rau zaj kawm no nyeem tsis tau."
+    "courseCanDoListUnreadable": "Daim ntawv teev {canDo} rau zaj kawm no nyeem tsis tau.",
+    "sessionXpBoardOpen": "Txhua tus XP rau lub sijhawm no",
+    "sessionXpBoardTitle": "XP rau lub sijhawm no",
+    "sessionXpNotShown": "Tsis muaj XP qhia",
+    "sessionXpBoardLoadFailed": "Tsis tuaj yeem thauj txhua tus XP. Txhua tus neeg kawm ntawv XP yuav tshwm sim thaum lawv tau ntau dua."
 }

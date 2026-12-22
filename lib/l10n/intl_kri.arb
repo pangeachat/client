@@ -1339,7 +1339,6 @@
     "allLanguages": "Ɔl di languij dɛn",
     "directMessageBotTitle": "Dayrɛkt mɛsej Pangea Bot",
     "feedbackTitle": "Aktiviti Fidbak",
-    "feedbackRespDesc": "Chɛk bak tumara fɔ aktiviti apdet dɛn.",
     "feedbackHint": "Yu fidbak",
     "feedbackButton": "Sɔbmit fidbak",
     "directMessageBotDesc": "Tɔk to pipul dɛn bɛtɛ pas... AI rɛdi ɔltɛm!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "If yu mek dis yuza di ona, de go ebul fɔ pul admin dɛn ɛn mek ɔda ɔna dɛn, ɛn yu nɔ go ebul fɔ chenj dis bak.",
     "removeOwnerDescription": "If yu pul dɛn pɔsin in pamíshɔn dɔŋ, dɛn nɔ go ebul fɔ pul ɔda admin dɛn, ɔ mek ɔda pɔsin dɛn ɔna.",
     "courseCanDoListUnavailable": "Dis kos in {canDo} lis nɔ de naw. Tray bak smɔl.",
-    "courseCanDoListUnreadable": "Dis kos in {canDo} lis nɔ kin rid."
+    "courseCanDoListUnreadable": "Dis kos in {canDo} lis nɔ kin rid.",
+    "sessionXpBoardOpen": "Ɔlman in XP fɔ dis seshɔn",
+    "sessionXpBoardTitle": "XP fɔ dis seshɔn",
+    "sessionXpNotShown": "No XP nɔ de sho",
+    "sessionXpBoardLoadFailed": "Nɔ ebul fɔ lod ɔlman in XP. If lɔna gɛt mɔ, i go sho."
 }

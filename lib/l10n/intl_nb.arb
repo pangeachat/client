@@ -6268,7 +6268,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Sjekk igjen i morgen for oppdateringer om aktiviteten.",
     "languageMismatchTitle": "Språkavvik",
     "languageMismatchDesc": "Mål språket ditt stemmer ikke overens med språket for denne aktiviteten. Vil du oppdatere målspråket?",
     "reportWordIssueTooltip": "Rapporter problem med ordinformasjon",
@@ -6280,10 +6279,6 @@
     "leaveDesc": "Forlat dette rommet og alle chatter i det",
     "selectAll": "Velg alle",
     "deselectAll": "Fjern valg av alle",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10112,5 +10107,9 @@
     "makeOwnerDescription": "Når du gjør denne brukeren til eier, kan de fjerne administratorer og gjøre andre til eiere, og du kan kanskje ikke angre dette.",
     "removeOwnerDescription": "Å senke denne brukerens tillatelsesnivå vil fjerne eierrettigheter, slik at de ikke lenger kan fjerne administratorer eller gjøre andre til eiere.",
     "courseCanDoListUnavailable": "Denne {canDo}-listen er ikke tilgjengelig akkurat nå. Prøv igjen om et øyeblikk.",
-    "courseCanDoListUnreadable": "Denne {canDo}-listen kan ikke leses."
+    "courseCanDoListUnreadable": "Denne {canDo}-listen kan ikke leses.",
+    "sessionXpBoardOpen": "Alles XP denne økten",
+    "sessionXpBoardTitle": "XP denne økten",
+    "sessionXpNotShown": "Ingen XP vist",
+    "sessionXpBoardLoadFailed": "Kunne ikke laste alles XP. Hver elevs XP vises når de tjener mer."
 }

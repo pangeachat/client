@@ -6758,7 +6758,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Verifică mâine pentru actualizări ale activității.",
     "languageMismatchTitle": "Incompatibilitate de limbaj",
     "languageMismatchDesc": "Limba țintă nu se potrivește cu limba acestei activități. Vrei să actualizezi limba țintă?",
     "reportWordIssueTooltip": "Raportează problemă cu informația cuvântului",
@@ -6770,10 +6769,6 @@
     "leaveDesc": "Părăsește acest spațiu și toate chat-urile din el",
     "selectAll": "Selectează tot",
     "deselectAll": "Deselectează tot",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10781,5 +10776,9 @@
     "makeOwnerDescription": "Odată ce faceți acest utilizator proprietar, acesta poate elimina administratori și poate numi alți proprietari, iar este posibil să nu puteți anula această acțiune.",
     "removeOwnerDescription": "Scăderea nivelului de permisiune al acestui utilizator va elimina privilegiile de proprietar, astfel încât acesta nu va mai putea elimina administratori sau numi alți proprietari.",
     "courseCanDoListUnavailable": "Lista {canDo} a acestui curs nu este disponibilă momentan. Încearcă din nou mai târziu.",
-    "courseCanDoListUnreadable": "Lista {canDo} a acestui curs nu poate fi citită."
+    "courseCanDoListUnreadable": "Lista {canDo} a acestui curs nu poate fi citită.",
+    "sessionXpBoardOpen": "XP-ul tuturor din această sesiune",
+    "sessionXpBoardTitle": "XP-ul din această sesiune",
+    "sessionXpNotShown": "Niciun XP afișat",
+    "sessionXpBoardLoadFailed": "Nu s-a putut încărca XP-ul tuturor. XP-ul fiecărui cursant apare odată ce câștigă mai mult."
 }

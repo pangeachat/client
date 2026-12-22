@@ -6795,7 +6795,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "明日、アクティビティの更新情報を確認してください。",
     "languageMismatchTitle": "言語の不一致",
     "languageMismatchDesc": "あなたのターゲット言語はこのアクティビティの言語と一致しません。ターゲット言語を更新しますか？",
     "reportWordIssueTooltip": "単語情報の問題を報告",
@@ -6807,10 +6806,6 @@
     "leaveDesc": "このスペースとその中のすべてのチャットを退出します",
     "selectAll": "すべて選択",
     "deselectAll": "すべて解除",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10818,5 +10813,9 @@
     "makeOwnerDescription": "このユーザーをオーナーにすると、管理者を削除したり、他のオーナーを任命したりできるようになります。この操作は元に戻せない場合があります。",
     "removeOwnerDescription": "このユーザーの権限レベルを下げると、所有者権限が削除され、管理者を削除したり、他の所有者を作成したりできなくなります。",
     "courseCanDoListUnavailable": "このコースの{canDo}リストは現在利用できません。しばらくしてからもう一度お試しください。",
-    "courseCanDoListUnreadable": "このコースの{canDo}リストは読み取れません。"
+    "courseCanDoListUnreadable": "このコースの{canDo}リストは読み取れません。",
+    "sessionXpBoardOpen": "今回のセッションのXP",
+    "sessionXpBoardTitle": "今回のセッションのXP",
+    "sessionXpNotShown": "XPは表示されていません",
+    "sessionXpBoardLoadFailed": "全員のXPを読み込めませんでした。各学習者のXPは、獲得すると表示されます。"
 }

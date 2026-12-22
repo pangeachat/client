@@ -1339,7 +1339,6 @@
     "allLanguages": "Semua bahasa",
     "directMessageBotTitle": "Mesej langsung Pangea Bot",
     "feedbackTitle": "Maklum Balas Aktiviti",
-    "feedbackRespDesc": "Semak semula esok untuk kemas kini aktiviti.",
     "feedbackHint": "Maklum balas anda",
     "feedbackButton": "Hantar maklum balas",
     "directMessageBotDesc": "Berbual dengan manusia lebih menyeronokkan tetapi... AI sentiasa bersedia!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "Setelah anda menjadikan pengguna ini pemilik, mereka boleh mengalih keluar pentadbir dan menjadikan pemilik lain, dan anda mungkin tidak dapat membatalkan tindakan ini.",
     "removeOwnerDescription": "Menurunkan tahap kebenaran pengguna ini akan mengalih keluar keistimewaan pemilik, jadi mereka tidak lagi boleh mengalih keluar pentadbir atau menjadikan pemilik lain.",
     "courseCanDoListUnavailable": "Senarai {canDo} kursus ini tidak tersedia sekarang. Cuba sebentar lagi.",
-    "courseCanDoListUnreadable": "Senarai {canDo} kursus ini tidak boleh dibaca."
+    "courseCanDoListUnreadable": "Senarai {canDo} kursus ini tidak boleh dibaca.",
+    "sessionXpBoardOpen": "XP semua orang sesi ini",
+    "sessionXpBoardTitle": "XP sesi ini",
+    "sessionXpNotShown": "Tiada XP ditunjukkan",
+    "sessionXpBoardLoadFailed": "Tidak dapat memuatkan XP semua orang. XP setiap pelajar akan muncul setelah mereka memperoleh lebih banyak."
 }

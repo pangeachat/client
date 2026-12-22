@@ -1339,7 +1339,6 @@
     "allLanguages": "ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ",
     "directMessageBotTitle": "Pangea Bot ਨੂੰ ਸਿੱਧਾ ਸੁਨੇਹਾ ਭੇਜੋ",
     "feedbackTitle": "ਗਤੀਵਿਧੀ ਫੀਡਬੈਕ",
-    "feedbackRespDesc": "ਗਤੀਵਿਧੀ ਅੱਪਡੇਟ ਲਈ ਕੱਲ੍ਹ ਦੁਬਾਰਾ ਦੇਖੋ।",
     "feedbackHint": "ਤੁਹਾਡਾ ਫੀਡਬੈਕ",
     "feedbackButton": "ਫੀਡਬੈਕ ਜਮ੍ਹਾਂ ਕਰੋ",
     "directMessageBotDesc": "ਇਨਸਾਨਾਂ ਨਾਲ ਗੱਲ ਕਰਨਾ ਵਧੇਰੇ ਮਜ਼ੇਦਾਰ ਹੈ ਪਰ... AI ਹਮੇਸ਼ਾ ਤਿਆਰ ਹੈ!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "ਇੱਕ ਵਾਰ ਜਦੋਂ ਤੁਸੀਂ ਇਸ ਉਪਭੋਗਤਾ ਨੂੰ ਮਾਲਕ ਬਣਾ ਦਿੰਦੇ ਹੋ, ਤਾਂ ਉਹ ਪ੍ਰਸ਼ਾਸਕਾਂ ਨੂੰ ਹਟਾ ਸਕਦੇ ਹਨ ਅਤੇ ਹੋਰ ਮਾਲਕ ਬਣਾ ਸਕਦੇ ਹਨ, ਅਤੇ ਤੁਸੀਂ ਇਸਨੂੰ ਵਾਪਸ ਨਹੀਂ ਕਰ ਸਕੋਗੇ।",
     "removeOwnerDescription": "ਇਸ ਵਰਤੋਂਕਾਰ ਦੇ ਅਧਿਕਾਰ ਪੱਧਰ ਨੂੰ ਘਟਾਉਣ ਨਾਲ ਮਾਲਕ ਦੇ ਵਿਸ਼ੇਸ਼ ਅਧਿਕਾਰ ਹਟਾ ਦਿੱਤੇ ਜਾਣਗੇ, ਇਸ ਲਈ ਉਹ ਹੁਣ ਪ੍ਰਬੰਧਕਾਂ ਨੂੰ ਹਟਾ ਨਹੀਂ ਸਕਣਗੇ ਜਾਂ ਹੋਰ ਮਾਲਕ ਨਹੀਂ ਬਣਾ ਸਕਣਗੇ।",
     "courseCanDoListUnavailable": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਇਸ ਸਮੇਂ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਕੁਝ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-    "courseCanDoListUnreadable": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।"
+    "courseCanDoListUnreadable": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।",
+    "sessionXpBoardOpen": "ਇਸ ਸੈਸ਼ਨ ਵਿੱਚ ਸਾਰਿਆਂ ਦਾ XP",
+    "sessionXpBoardTitle": "ਇਸ ਸੈਸ਼ਨ ਦਾ XP",
+    "sessionXpNotShown": "ਕੋਈ XP ਨਹੀਂ ਦਿਖਾਇਆ ਗਿਆ",
+    "sessionXpBoardLoadFailed": "ਸਾਰਿਆਂ ਦਾ XP ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਹਰੇਕ ਸਿੱਖਿਆਰਥੀ ਦਾ XP ਇੱਕ ਵਾਰ ਹੋਰ ਕਮਾਉਣ 'ਤੇ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ।"
 }

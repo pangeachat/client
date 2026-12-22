@@ -1339,7 +1339,6 @@
     "allLanguages": "Gagana uma",
     "directMessageBotTitle": "Feau tuusaʻo Pangea Bot",
     "feedbackTitle": "Manatu Faʻaalia o Gaioiga",
-    "feedbackRespDesc": "Toe siaki taeao mo faʻafouga o gaioiga.",
     "feedbackHint": "Lau manatu faʻaalia",
     "feedbackButton": "Auina atu manatu faʻaalia",
     "directMessageBotDesc": "E sili atu le fiafia e talanoa ma tagata ae... ua sauni i taimi uma le AI!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "O le taimi lava e te faia ai lenei tagata faʻaaoga ma pule, e mafai ona latou aveese pule ma faia isi pule, ma atonu e le mafai ona e toe faʻafoʻiina lenei mea.",
     "removeOwnerDescription": "O le fa'aititia o le tulaga fa'atagaga a lenei tagata fa'aoga o le a aveesea ai avanoa o le pule, ina ia le mafai ai ona latou aveesea pule po'o le faia o isi pule.",
     "courseCanDoListUnavailable": "E le o maua le lisi {canDo} o lenei kosi i le taimi nei. Toe taumafai i se isi taimi.",
-    "courseCanDoListUnreadable": "E le mafai ona faitau le lisi {canDo} o lenei kosi."
+    "courseCanDoListUnreadable": "E le mafai ona faitau le lisi {canDo} o lenei kosi.",
+    "sessionXpBoardOpen": "XP a tagata uma i lenei sauniga",
+    "sessionXpBoardTitle": "XP i lenei sauniga",
+    "sessionXpNotShown": "Leai se XP o loʻo faʻaalia",
+    "sessionXpBoardLoadFailed": "E leʻi mafai ona uta le XP a tagata uma. E faʻaalia le XP a tagata aʻoga taʻitasi pe a latou maua atili."
 }

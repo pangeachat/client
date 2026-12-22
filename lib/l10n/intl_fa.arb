@@ -6125,7 +6125,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "فردا برای به‌روزرسانی‌های فعالیت بررسی کنید.",
     "languageMismatchTitle": "تفاوت زبان",
     "languageMismatchDesc": "زبان هدف شما با زبان این فعالیت مطابقت ندارد. می‌خواهید زبان هدف خود را به‌روزرسانی کنید؟",
     "reportWordIssueTooltip": "گزارش مشکل در اطلاعات کلمه",
@@ -6137,10 +6136,6 @@
     "leaveDesc": "این فضا و تمام چت‌های داخل آن را ترک کنید",
     "selectAll": "انتخاب همه",
     "deselectAll": "لغو انتخاب همه",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10143,5 +10138,9 @@
     "makeOwnerDescription": "هنگامی که این کاربر را مالک کنید، او می‌تواند مدیران را حذف کند و مالکان دیگری بسازد، و ممکن است نتوانید این کار را لغو کنید.",
     "removeOwnerDescription": "کاهش سطح دسترسی این کاربر، امتیازات مالک را از بین می‌برد، بنابراین دیگر نمی‌توانند مدیران را حذف کنند یا مالکان دیگری بسازند.",
     "courseCanDoListUnavailable": "لیست {canDo} این دوره در حال حاضر در دسترس نیست. لطفاً لحظاتی دیگر دوباره امتحان کنید.",
-    "courseCanDoListUnreadable": "لیست {canDo} این دوره قابل خواندن نیست."
+    "courseCanDoListUnreadable": "لیست {canDo} این دوره قابل خواندن نیست.",
+    "sessionXpBoardOpen": "امتیاز XP همه در این جلسه",
+    "sessionXpBoardTitle": "XP این جلسه",
+    "sessionXpNotShown": "امتیاز XP نمایش داده نمی‌شود",
+    "sessionXpBoardLoadFailed": "بارگیری امتیاز XP همه امکان‌پذیر نبود. امتیاز XP هر زبان‌آموز پس از کسب امتیاز بیشتر نمایش داده می‌شود."
 }

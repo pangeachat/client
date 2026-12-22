@@ -1339,7 +1339,6 @@
     "allLanguages": "Omnes linguae",
     "directMessageBotTitle": "Mitte nuntium directum ad Pangea Bot",
     "feedbackTitle": "Sententia de Actione",
-    "feedbackRespDesc": "Cras redi ut renovationes actionis videas.",
     "feedbackHint": "Tua sententia",
     "feedbackButton": "Mitte sententiam",
     "directMessageBotDesc": "Cum hominibus loqui iucundius est, sed... intellegentia artificialis semper parata est!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "Postquam hunc usorem dominum feceris, administratores removere et alios dominos facere poterit, et hoc fortasse rescindere non poteris.",
     "removeOwnerDescription": "Deminutio potestatis huius usoris privilegia domini auferet, ut non iam administratores removere aut alios dominos creare possint.",
     "courseCanDoListUnavailable": "Index {canDo} huius cursus nunc praesto non est. Paulo post iterum conare.",
-    "courseCanDoListUnreadable": "Index {canDo} huius cursus legi non potest."
+    "courseCanDoListUnreadable": "Index {canDo} huius cursus legi non potest.",
+    "sessionXpBoardOpen": "Omnium XP huius sessionis",
+    "sessionXpBoardTitle": "XP huius sessionis",
+    "sessionXpNotShown": "Nullum XP ostensum",
+    "sessionXpBoardLoadFailed": "XP omnium onerari non potuit. Uniuscuiusque discipuli XP apparet cum plus meruerit."
 }

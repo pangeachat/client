@@ -6975,7 +6975,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Погледајте сутра за ажурирања активности.",
     "languageMismatchTitle": "Неслагање језика",
     "languageMismatchDesc": "Ваш циљани језик се не поклапа са језиком ове активности. Желите ли да ажурирате свој циљани језик?",
     "reportWordIssueTooltip": "Пријавите проблем са информацијама о речи",
@@ -6987,10 +6986,6 @@
     "leaveDesc": "Напустите овај простор и све разговоре у њему",
     "selectAll": "Изабери све",
     "deselectAll": "Одмотај све",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10998,5 +10993,9 @@
     "makeOwnerDescription": "Kada ovog korisnika učinite vlasnikom, on može uklanjati administratore i postavljati druge vlasnike, a vi možda nećete moći da poništite ovu radnju.",
     "removeOwnerDescription": "Smanjenje nivoa dozvola ovog korisnika će ukloniti privilegije vlasnika, tako da više neće moći da uklanja administratore ili da postavlja druge vlasnike.",
     "courseCanDoListUnavailable": "Lista {canDo} za ovaj kurs trenutno nije dostupna. Pokušajte ponovo za trenutak.",
-    "courseCanDoListUnreadable": "Lista {canDo} za ovaj kurs ne može da se pročita."
+    "courseCanDoListUnreadable": "Lista {canDo} za ovaj kurs ne može da se pročita.",
+    "sessionXpBoardOpen": "XP svih u ovoj sesiji",
+    "sessionXpBoardTitle": "XP u ovoj sesiji",
+    "sessionXpNotShown": "Nema prikazanog XP-a",
+    "sessionXpBoardLoadFailed": "Nije bilo moguće učitati XP svih. XP svakog učenika se prikazuje kada zaradi više."
 }

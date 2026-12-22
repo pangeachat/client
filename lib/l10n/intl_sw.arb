@@ -1339,7 +1339,6 @@
     "allLanguages": "Lugha zote",
     "directMessageBotTitle": "Mtumie Pangea Bot ujumbe wa moja kwa moja",
     "feedbackTitle": "Maoni ya Shughuli",
-    "feedbackRespDesc": "Angalia tena kesho kwa masasisho ya shughuli.",
     "feedbackHint": "Maoni yako",
     "feedbackButton": "Tuma maoni",
     "directMessageBotDesc": "Kuzungumza na wanadamu kunafurahisha zaidi lakini... AI iko tayari kila wakati!",
@@ -2689,5 +2688,9 @@
     "makeOwnerDescription": "Mara tu unapomfanya mtumiaji huyu kuwa mmiliki, anaweza kuondoa wasimamizi na kuwafanya wengine kuwa wamiliki, na huenda usiweze kutengua hili.",
     "removeOwnerDescription": "Kupunguza kiwango cha ruhusa cha mtumiaji huyu kutaondoa mapendeleo ya mmiliki, kwa hivyo hawawezi tena kuondoa wasimamizi au kuwafanya wengine kuwa wamiliki.",
     "courseCanDoListUnavailable": "Orodha ya {canDo} ya kozi hii haipatikani kwa sasa. Jaribu tena baada ya muda mfupi.",
-    "courseCanDoListUnreadable": "Orodha ya {canDo} ya kozi hii haiwezi kusomwa."
+    "courseCanDoListUnreadable": "Orodha ya {canDo} ya kozi hii haiwezi kusomwa.",
+    "sessionXpBoardOpen": "XP ya kila mtu kipindi hiki",
+    "sessionXpBoardTitle": "XP kipindi hiki",
+    "sessionXpNotShown": "Hakuna XP iliyoonyeshwa",
+    "sessionXpBoardLoadFailed": "Imeshindwa kupakia XP ya kila mtu. Kila mwanafunzi anaonekana mara tu anapopata zaidi."
 }

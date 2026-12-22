@@ -6534,7 +6534,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "feedbackRespDesc": "Zítra se vraťte pro aktualizace aktivit.",
     "languageMismatchTitle": "Neshoda jazyka",
     "languageMismatchDesc": "Váš cílový jazyk se neshoduje s jazykem této aktivity. Chcete aktualizovat svůj cílový jazyk?",
     "reportWordIssueTooltip": "Nahlásit problém s informacemi o slově",
@@ -6546,10 +6545,6 @@
     "leaveDesc": "Opustit tento prostor a všechny chaty v něm",
     "selectAll": "Vybrat vše",
     "deselectAll": "Zrušit výběr všeho",
-    "@feedbackRespDesc": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@languageMismatchTitle": {
         "type": "String",
         "placeholders": {}
@@ -10543,5 +10538,9 @@
     "makeOwnerDescription": "Jakmile z tohoto uživatele uděláte vlastníka, bude moci odebírat administrátory a jmenovat další vlastníky, a vy to možná nebudete moci vrátit zpět.",
     "removeOwnerDescription": "Snížení úrovně oprávnění tohoto uživatele odebere oprávnění vlastníka, takže již nebude moci odebírat administrátory ani vytvářet jiné vlastníky.",
     "courseCanDoListUnavailable": "Seznam {canDo} tohoto kurzu není momentálně k dispozici. Zkuste to za chvíli znovu.",
-    "courseCanDoListUnreadable": "Seznam {canDo} tohoto kurzu nelze přečíst."
+    "courseCanDoListUnreadable": "Seznam {canDo} tohoto kurzu nelze přečíst.",
+    "sessionXpBoardOpen": "XP všech v této relaci",
+    "sessionXpBoardTitle": "XP v této relaci",
+    "sessionXpNotShown": "Žádné XP se nezobrazuje",
+    "sessionXpBoardLoadFailed": "Nepodařilo se načíst XP všech. XP každého studenta se zobrazí, jakmile získá další."
 }
