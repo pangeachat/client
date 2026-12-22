@@ -7,6 +7,58 @@ import 'package:fluffychat/routes/chat/events/text_to_speech/tts_voice_picks.dar
 
 // #10025: the voice a learner picks on the Audio page.
 void main() {
+  group('TtsVoicePicks.playback — an activity\'s accent (#10025)', () {
+    bool offered(String code) =>
+        const {'es-MX', 'es-ES', 'fr-CA'}.contains(code);
+
+    TtsPlayback play(
+      String langCode, {
+      String? target = 'es',
+      String? country = 'MX',
+      TtsVoicePick pick = TtsVoicePick.auto,
+    }) => TtsVoicePicks.playback(
+      langCode,
+      targetLanguage: target,
+      activityCountry: country,
+      pickFor: (_) => pick,
+      isOffered: offered,
+    );
+
+    test('Auto on a plain target speaks the activity\'s regional language', () {
+      expect(play('es').langCode, 'es-MX');
+      expect(play('es-ES').langCode, 'es-MX');
+    });
+
+    test('a regional target language is the learner\'s own accent', () {
+      expect(play('es', target: 'es-ES').langCode, 'es-ES');
+    });
+
+    test('a picked server voice wins over the activity\'s accent', () {
+      const picked = TtsVoicePick(serverVoice: 'es-US-Neural2-A');
+      final p = play('es', pick: picked);
+      expect(p.langCode, 'es');
+      expect(p.pick.serverVoice, 'es-US-Neural2-A');
+    });
+
+    test('a picked device voice keeps the pick and the activity\'s accent, '
+        'which the server plays where the device does not', () {
+      const picked = TtsVoicePick(deviceVoice: 'Paulina');
+      final p = play('es', pick: picked);
+      expect(p.langCode, 'es-MX');
+      expect(p.pick.deviceVoice, 'Paulina');
+    });
+
+    test('no country, or one the app offers no regional language for, keeps '
+        'the target', () {
+      expect(play('es', country: null).langCode, 'es');
+      expect(play('es', country: 'PE').langCode, 'es');
+    });
+
+    test('text in another language keeps its own code', () {
+      expect(play('en').langCode, 'en');
+    });
+  });
+
   group('TtsVoicePicks.resolve', () {
     const missingDeviceVoice = 'Gone';
 

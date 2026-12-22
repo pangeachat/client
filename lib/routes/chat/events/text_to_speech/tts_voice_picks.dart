@@ -1,7 +1,9 @@
 import 'dart:convert';
 
 import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/routes/chat/events/text_to_speech/tts_routing.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// The voice a learner picked on the Audio page for their target language
@@ -20,6 +22,15 @@ class TtsVoicePick {
   static const auto = TtsVoicePick();
 
   bool get isAuto => deviceVoice == null && serverVoice == null;
+}
+
+/// What one playback speaks: the language it asks for and the learner's pick.
+class TtsPlayback {
+  /// The language code playback asks for (`es-MX`).
+  final String langCode;
+  final TtsVoicePick pick;
+
+  const TtsPlayback(this.langCode, this.pick);
 }
 
 /// Where the learner's voice picks are kept, and which one applies.
@@ -77,6 +88,54 @@ class TtsVoicePicks {
           pangea.subscriptionController.showSubscriptionGatedContent,
     );
   }
+
+  /// What playback of [langCode] speaks (#10025): a server voice the learner
+  /// picked ([pickFor] the code they would hear) wins; otherwise an activity
+  /// set in [activityCountry] speaks in that country's accent when
+  /// [targetLanguage] names none and the app offers it ([isOffered]).
+  static TtsPlayback playback(
+    String langCode, {
+    required String? targetLanguage,
+    required String? activityCountry,
+    required TtsVoicePick Function(String playbackLangCode) pickFor,
+    required bool Function(String langCode) isOffered,
+  }) {
+    final learnerCode = TtsRouting.playbackLangCode(
+      langCode,
+      targetLanguage: targetLanguage,
+    );
+    final pick = pickFor(learnerCode);
+    // A picked server voice is its own accent. A picked device voice is not
+    // skipped: it still plays wherever the device plays (a voice of the
+    // language matches whatever its region), and where the server plays
+    // instead (the Listen button, a phoneme, a rescue) the learner is in
+    // effect on Auto and hears the activity's accent.
+    if (pick.serverVoice != null || activityCountry == null) {
+      return TtsPlayback(learnerCode, pick);
+    }
+    final accent = TtsRouting.activityAccent(
+      targetLanguage,
+      activityCountry: activityCountry,
+      isOffered: isOffered,
+    );
+    return TtsPlayback(
+      TtsRouting.playbackLangCode(langCode, targetLanguage: accent),
+      pick,
+    );
+  }
+
+  /// [playback] for the signed-in learner.
+  static TtsPlayback forPlayback(
+    String langCode, {
+    required String? activityCountry,
+    required bool Function(String name) hasDeviceVoice,
+  }) => playback(
+    langCode,
+    targetLanguage: MatrixState.pangeaController.userController.userL2Code,
+    activityCountry: activityCountry,
+    pickFor: (code) => current(code, hasDeviceVoice: hasDeviceVoice),
+    isOffered: (code) => PLanguageStore.byLangCode(code) != null,
+  );
 
   /// This device's picks, by target language code.
   static Map<String, String> get deviceVoices {

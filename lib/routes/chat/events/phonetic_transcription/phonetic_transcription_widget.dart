@@ -223,6 +223,7 @@ class _PhoneticTranscriptionViewState extends State<PhoneticTranscriptionView> {
         targetID: targetId,
         langCode: widget.textLanguage.langCode,
         useCase: TtsUseCase.words,
+        roomId: widget.roomId,
         pos: widget.pos,
         morph: widget.morph,
         ttsPhoneme: ttsPhoneme,

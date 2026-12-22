@@ -10,6 +10,7 @@ import 'package:matrix/matrix.dart' hide Result;
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_call_copy.dart';
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
@@ -789,20 +790,19 @@ class PangeaMessageEvent {
 
   Future<PangeaAudioFile> requestTextToSpeech(String langCode) async {
     // Saved audio is kept per accent: a learner whose target language is a
-    // regional version (es-MX) finds and saves audio in that accent instead
-    // of reusing another member's (#10025). The text still comes from
-    // [langCode]'s representation.
-    final audioLangCode = TtsRouting.playbackLangCode(
+    // regional version (es-MX), or who is in an activity set in a country
+    // with one, finds and saves audio in that accent instead of reusing
+    // another member's (#10025). The text still comes from [langCode]'s
+    // representation. A server voice the learner picked gets audio of its
+    // own too; a device voice the learner picked does not play here, where
+    // the audio comes from the server so each word can be highlighted.
+    final playback = TtsVoicePicks.forPlayback(
       langCode,
-      targetLanguage: _l2Code,
-    );
-    // A server voice the learner picked gets audio of its own too; a device
-    // voice the learner picked does not play here, where the audio comes
-    // from the server so each word can be highlighted (#10025).
-    final voice = TtsVoicePicks.current(
-      audioLangCode,
+      activityCountry: room.activityPlan?.country,
       hasDeviceVoice: TtsController.hasDeviceVoice,
-    ).serverVoice;
+    );
+    final audioLangCode = playback.langCode;
+    final voice = playback.pick.serverVoice;
     if (_getTextToSpeechLocal(audioLangCode, messageDisplayText, voice) ==
         null) {
       await _loadOlderRelatedEvents();
@@ -840,7 +840,10 @@ class PangeaMessageEvent {
       tokens: tokensResp?.result?.map((t) => t.text).toList() ?? [],
       langCode: audioLangCode,
       userL1: _l1Code ?? LanguageKeys.unknownLanguage,
-      userL2: _l2Code ?? LanguageKeys.unknownLanguage,
+      userL2: TtsRouting.requestTargetLanguage(
+        audioLangCode,
+        targetLanguage: _l2Code,
+      ),
       voice: voice,
     );
 

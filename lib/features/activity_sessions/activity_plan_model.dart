@@ -72,6 +72,12 @@ class ActivityPlanModel {
   final double? ratingAverage;
   final int? ratingCount;
 
+  /// The ISO 3166 code of the country of the activity's listed city (`MX`),
+  /// from choreo's activity read, so Auto playback speaks in that place's
+  /// accent (#10025). Null with no listed city, and for a plan read from room
+  /// state, which does not keep it: the read is its one source.
+  final String? country;
+
   ActivityPlanModel({
     required this.req,
     required this.title,
@@ -94,6 +100,7 @@ class ActivityPlanModel {
     this.ratingAverage,
     this.ratingCount,
     this.ownerId,
+    this.country,
   }) : description = (description == null || description.isEmpty)
            ? learningObjective
            : description,
@@ -123,6 +130,7 @@ class ActivityPlanModel {
         ratingAverage: ratingAverage,
         ratingCount: ratingCount,
         ownerId: ownerId,
+        country: country,
       );
 
   List<String> get placeholderImages => [
