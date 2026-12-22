@@ -50,4 +50,21 @@ void main() {
     expect(knowing, greaterThanOrEqualTo(6));
     expect(missing, isEmpty);
   });
+
+  test('the Listen button speaks in its room\'s activity accent', () {
+    // `PangeaMessageEvent.requestTextToSpeech` saves audio into the room for
+    // every member to reuse, so it must ask in the activity's accent.
+    final source = File(
+      'lib/routes/chat/events/event_wrappers/pangea_message_event.dart',
+    ).readAsStringSync();
+    final start = source.indexOf(
+      'Future<PangeaAudioFile> requestTextToSpeech(',
+    );
+    expect(start, isNot(-1));
+    final body = source.substring(start, source.indexOf('\n  }\n', start));
+    expect(
+      body,
+      matches(RegExp(r'activityCountry:\s*room\.activityPlan\?\.country')),
+    );
+  });
 }

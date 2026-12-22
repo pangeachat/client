@@ -89,10 +89,10 @@ class TtsVoicePicks {
     );
   }
 
-  /// What playback of [langCode] speaks (#10025): a voice the learner picked
-  /// ([pickFor] the code they would hear) wins; on Auto, an activity set in
-  /// [activityCountry] speaks in that country's accent when [targetLanguage]
-  /// names none and the app offers it ([isOffered]).
+  /// What playback of [langCode] speaks (#10025): a server voice the learner
+  /// picked ([pickFor] the code they would hear) wins; otherwise an activity
+  /// set in [activityCountry] speaks in that country's accent when
+  /// [targetLanguage] names none and the app offers it ([isOffered]).
   static TtsPlayback playback(
     String langCode, {
     required String? targetLanguage,
@@ -105,7 +105,12 @@ class TtsVoicePicks {
       targetLanguage: targetLanguage,
     );
     final pick = pickFor(learnerCode);
-    if (!pick.isAuto || activityCountry == null) {
+    // A picked server voice is its own accent. A picked device voice is not
+    // skipped: it still plays wherever the device plays (a voice of the
+    // language matches whatever its region), and where the server plays
+    // instead (the Listen button, a phoneme, a rescue) the learner is in
+    // effect on Auto and hears the activity's accent.
+    if (pick.serverVoice != null || activityCountry == null) {
       return TtsPlayback(learnerCode, pick);
     }
     final accent = TtsRouting.activityAccent(

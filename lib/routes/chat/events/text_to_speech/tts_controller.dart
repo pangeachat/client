@@ -698,13 +698,13 @@ class TtsController {
     chatController?.stopMediaStream.add(null);
     MatrixState.pangeaController.matrixState.audioPlayer?.stop();
 
-    // The accent (#10025): a voice the learner picked, else their regional
-    // target language, else the activity's country. It picks the device
-    // voice and goes in the backend request, whose cache key it also splits,
-    // so a learner who changes accent is not served the old one from cache.
-    // A picked voice wins over the activity's region and the quality bar; a
-    // picked server voice sends every playback to the server, read-aloud
-    // included: the learner chose that cost.
+    // The accent (#10025): a server voice the learner picked, else their
+    // regional target language, else the activity's country. It picks the
+    // device voice and goes in the backend request, whose cache key it also
+    // splits, so a learner who changes accent is not served the old one from
+    // cache. A picked voice wins over the quality bar; a picked server voice
+    // sends every playback to the server, read-aloud included: the learner
+    // chose that cost.
     final playback = TtsVoicePicks.forPlayback(
       langCode,
       activityCountry: room?.activityPlan?.country,

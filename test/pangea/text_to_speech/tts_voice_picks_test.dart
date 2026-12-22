@@ -33,11 +33,19 @@ void main() {
       expect(play('es', target: 'es-ES').langCode, 'es-ES');
     });
 
-    test('a picked voice wins over the activity\'s accent', () {
+    test('a picked server voice wins over the activity\'s accent', () {
       const picked = TtsVoicePick(serverVoice: 'es-US-Neural2-A');
       final p = play('es', pick: picked);
       expect(p.langCode, 'es');
       expect(p.pick.serverVoice, 'es-US-Neural2-A');
+    });
+
+    test('a picked device voice keeps the pick and the activity\'s accent, '
+        'which the server plays where the device does not', () {
+      const picked = TtsVoicePick(deviceVoice: 'Paulina');
+      final p = play('es', pick: picked);
+      expect(p.langCode, 'es-MX');
+      expect(p.pick.deviceVoice, 'Paulina');
     });
 
     test('no country, or one the app offers no regional language for, keeps '
