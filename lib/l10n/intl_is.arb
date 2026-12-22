@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-21 16:04:36.018250",
+    "@@last_modified": "2026-12-22 14:28:38.598163",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2634,7 +2634,6 @@
     "practiceGrammarTypeNothingNow": "Ekkert til að æfa á þennan hátt núna. Haltu áfram að spjalla, eða reyndu aftur á morgun.",
     "grammarPractice": "Málfræðiæfing",
     "vocabPractice": "Orðaforðaæfing",
-    "courseInviteEmailHint": "Notaðu {email} svo námskeiðið finni þig.",
     "courseInviteOtherEmailMessage": "Þú munt samt taka þátt í námskeiðinu.",
     "accountPausedByCourse": "{course} hefur gert hlé á reikningnum þínum. Til að spyrjast fyrir um það, hafðu samband við stjórnendur námskeiðsins.",
     "accountPausedByYourCourse": "Námskeiðið þitt hefur gert hlé á reikningnum þínum. Til að spyrjast fyrir um það, hafðu samband við stjórnendur námskeiðsins þíns.",
@@ -2662,8 +2661,7 @@
     "activityCallAcceptChatRequest": "Samþykkja spjallbeiðni",
     "cancelDescriptionPlanNotStarted": "Greiðsluáætlunin þín er ekki hafin enn, svo þú verður ekki rukkaður. Ókeypis prufuáskriftin þín heldur áfram til {date}.",
     "callMicrophoneAskMessage": "Pangea Chat þarf aðgang að hljóðnemanum þínum fyrir símtöl. Bankaðu til að leyfa.",
-    "courseInviteWelcomeHint": "Námskeiðið þitt bíður. Búðu til reikninginn þinn með {email}.",
-    "courseInviteSignupHint": "Námskeiðið þitt var sett upp fyrir {email}.",
+    "courseInviteSetUpForHint": "Námskeiðið þitt var sett upp fyrir {email}.",
     "invitedEmailFieldHint": "Þetta er netfangið sem námskeiðsboðið þitt var sent á.",
     "modeTipVoiceMessage": "Prófaðu að senda raddskilaboð: töluð orð gefa auka XP.",
     "modeTipWordEmoji": "Pikkaðu á orð og gefðu því emoji til að vinna þér inn auka XP.",
@@ -2686,5 +2684,6 @@
     "deviceStorageFailedBody": "Eitthvað í þessu tæki kom í veg fyrir að Pangea Chat opnaði gögnin sem það vistaði. Pikkaðu á {button}. Ef það virkar ekki, endurræstu tækið þitt og opnaðu Pangea Chat aftur.",
     "owner": "Eigandi",
     "makeOwnerDescription": "Þegar þú gerir þennan notanda að eiganda getur hann fjarlægt stjórnendur og gert aðra að eigendum, og þú gætir ekki getað afturkallað þetta.",
-    "removeOwnerDescription": "Með því að lækka heimildarstig þessa notanda verður eigandaréttur fjarlægður, svo hann getur ekki lengur fjarlægt stjórnendur eða gert aðra að eigendum."
+    "removeOwnerDescription": "Með því að lækka heimildarstig þessa notanda verður eigandaréttur fjarlægður, svo hann getur ekki lengur fjarlægt stjórnendur eða gert aðra að eigendum.",
+    "courseInviteWelcomeHint": "Námskeiðið þitt bíður. Skráðu þig eða skráðu þig inn með {email}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-21 16:04:34.555124",
+    "@@last_modified": "2026-12-22 14:28:37.645070",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2634,7 +2634,6 @@
     "practiceGrammarTypeNothingNow": "Pa gen anyen pou pratike konsa kounye a. Kontinye chat, oswa eseye ankò demen.",
     "grammarPractice": "Pratik gramè",
     "vocabPractice": "Pratik vokabilè",
-    "courseInviteEmailHint": "Itilize {email} pou kou a ka jwenn ou.",
     "courseInviteOtherEmailMessage": "W ap toujou antre nan kou a.",
     "accountPausedByCourse": "{course} te mete kont ou an poz. Pou mande enfòmasyon sou sa, kontakte administratè kou a.",
     "accountPausedByYourCourse": "Kou ou a te mete kont ou an poz. Pou mande enfòmasyon sou sa, kontakte administratè kou ou a.",
@@ -2662,8 +2661,7 @@
     "activityCallAcceptChatRequest": "Aksepte demann chat",
     "cancelDescriptionPlanNotStarted": "Plan peye ou a poko kòmanse, kidonk ou p ap chaje. Esè gratis ou a ap kontinye jiska {date}.",
     "callMicrophoneAskMessage": "Pangea Chat bezwen mikwofòn ou pou apèl. Tape pou pèmèt li.",
-    "courseInviteWelcomeHint": "Kou ou a ap tann. Kreye kont ou ak {email}.",
-    "courseInviteSignupHint": "Kou ou a te mete sou pye pou {email}.",
+    "courseInviteSetUpForHint": "Kou ou a te mete sou pye pou {email}.",
     "invitedEmailFieldHint": "Sa a se adrès kote envitasyon kou ou a te voye.",
     "modeTipVoiceMessage": "Eseye voye yon mesaj vokal: mo pale yo fè w touche plis XP.",
     "modeTipWordEmoji": "Tape yon mo epi ba li yon emoji pou w touche plis XP.",
@@ -2686,5 +2684,6 @@
     "deviceStorageFailedBody": "Yon bagay sou aparèy sa a anpeche Pangea Chat ouvri done li te sove yo. Tape {button}. Si sa pa mache, rekòmanse aparèy ou epi ouvri Pangea Chat ankò.",
     "owner": "Pwopriyetè",
     "makeOwnerDescription": "Yon fwa ou fè itilizatè sa a yon pwopriyetè, li ka retire admin epi fè lòt pwopriyetè, epi ou ka pa kapab defèt sa.",
-    "removeOwnerDescription": "Diminye nivo pèmisyon itilizatè sa a ap retire privilèj pwopriyetè, kidonk yo p ap kapab retire admin oswa fè lòt pwopriyetè ankò."
+    "removeOwnerDescription": "Diminye nivo pèmisyon itilizatè sa a ap retire privilèj pwopriyetè, kidonk yo p ap kapab retire admin oswa fè lòt pwopriyetè ankò.",
+    "courseInviteWelcomeHint": "Kou ou a ap tann. Enskri oswa konekte avèk {email}."
 }

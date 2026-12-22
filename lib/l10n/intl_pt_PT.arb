@@ -2521,7 +2521,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-21 16:04:39.269270",
+    "@@last_modified": "2026-12-22 14:28:41.641267",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10907,7 +10907,6 @@
     "practiceGrammarTypeNothingNow": "Nada para praticar desta forma agora. Continue a conversar ou tente novamente amanhã.",
     "grammarPractice": "Prática de gramática",
     "vocabPractice": "Prática de vocabulário",
-    "courseInviteEmailHint": "Use {email} para que o seu curso o encontre.",
     "courseInviteOtherEmailMessage": "Continuará a participar no curso.",
     "accountPausedByCourse": "{course} suspendeu a sua conta. Para perguntar sobre isso, contacte os administradores do curso.",
     "accountPausedByYourCourse": "O seu curso suspendeu a sua conta. Para perguntar sobre isso, contacte os administradores do seu curso.",
@@ -10935,8 +10934,7 @@
     "activityCallAcceptChatRequest": "Aceitar pedido de chat",
     "cancelDescriptionPlanNotStarted": "O seu plano pago ainda não começou, por isso não será cobrado. A sua avaliação gratuita continua até {date}.",
     "callMicrophoneAskMessage": "O Pangea Chat precisa do seu microfone para chamadas. Toque para permitir.",
-    "courseInviteWelcomeHint": "O seu curso está à espera. Crie a sua conta com {email}.",
-    "courseInviteSignupHint": "O seu curso foi configurado para {email}.",
+    "courseInviteSetUpForHint": "O seu curso foi configurado para {email}.",
     "invitedEmailFieldHint": "Este é o endereço para o qual o seu convite de curso foi enviado.",
     "modeTipVoiceMessage": "Experimenta enviar uma mensagem de voz: as palavras faladas dão XP extra.",
     "modeTipWordEmoji": "Toca numa palavra e atribui-lhe um emoji para ganhares XP extra.",
@@ -10959,5 +10957,6 @@
     "deviceStorageFailedBody": "Algo neste dispositivo impediu o Pangea Chat de abrir os dados guardados. Toque em {button}. Se isso não funcionar, reinicie o seu dispositivo e abra o Pangea Chat novamente.",
     "owner": "Proprietário",
     "makeOwnerDescription": "Depois de tornar este utilizador proprietário, ele pode remover administradores e nomear outros proprietários, e poderá não conseguir anular esta ação.",
-    "removeOwnerDescription": "Diminuir o nível de permissão deste utilizador irá remover os privilégios de proprietário, para que não possa remover administradores ou tornar outros utilizadores proprietários."
+    "removeOwnerDescription": "Diminuir o nível de permissão deste utilizador irá remover os privilégios de proprietário, para que não possa remover administradores ou tornar outros utilizadores proprietários.",
+    "courseInviteWelcomeHint": "O seu curso está à espera. Registe-se ou inicie sessão com {email}."
 }

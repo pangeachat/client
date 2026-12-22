@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-22 13:39:39.472412",
+    "@@last_modified": "2026-12-22 14:29:44.363857",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2634,7 +2634,6 @@
     "practiceGrammarTypeNothingNow": "হৌজিক অসিদা করিগুম্বা অমত্তা প্রেকটিস তৌনবা লৈতে। চ্যাট তৌবা চত্থোক্কনবা, নত্ত্রগা হিংনবা অমুক হন্না ট্রাই তৌবীয়ু।",
     "grammarPractice": "ব্যাকরণ অনুশীলন",
     "vocabPractice": "শব্দভান্ডার অনুশীলন",
-    "courseInviteEmailHint": "Nanggi course na nangbu phangnaba {email} sijinnau.",
     "courseInviteOtherEmailMessage": "ꯅꯍꯥꯛ ꯀꯣꯔꯁ ꯑꯗꯨꯗ ꯌꯥꯎꯔꯤꯒꯅꯤ꯫",
     "accountPausedByCourse": "{course} ना नখোঙগী একাউন্ট পাউস তৌরে। মদুগী মতাঙদা খঙনবা, কোর্স অদুনা থম্লবা এডমিনশিংদা কন্টাক্ট তৌবীয়ু।",
     "accountPausedByYourCourse": "নখোঙগী কোর্সনা নখোঙগী একাউন্ট পাউস তৌরে। মদুগী মতাঙদা খঙনবা, নখোঙগী কোর্স অদুনা থম্লবা এডমিনশিংদা কন্টাক্ট তৌবীয়ু।",
@@ -2662,8 +2661,7 @@
     "activityCallAcceptChatRequest": "চ্যাট রিকোয়েস্ট অসেপ্ট তৌরো",
     "cancelDescriptionPlanNotStarted": "నంగ్గి ప్లాన్ అదు హౌద్రి, మదునా నంగ్ పైసా కట్ తోక్లోయి. నంగ్గి ఫ్రీ ట్రయల్ అదు {date} ఫావోబా చత్తోని.",
     "callMicrophoneAskMessage": "Pangea Chat-na call-sing-gi damak nanggi microphone nang-ngi. Allow touba ngamnanaba tap tou.",
-    "courseInviteWelcomeHint": "নখোঙগী কোর্সনা ঙাইরি। {email} গা লোইননা নখোঙগী একাউন্ট শেমগৎলু।",
-    "courseInviteSignupHint": "নখোঙগী কোর্স অদু {email} গীদমক শেম শারে।",
+    "courseInviteSetUpForHint": "নখোঙগী কোর্স অদু {email} গীদমক শেম শারে।",
     "invitedEmailFieldHint": "মসি নখোঙগী কোর্সকী চে বাও পাওজেল থাবা এড্রেস অদনি।",
     "modeTipVoiceMessage": "খোনজেল থাদোকপা hotnarak-u: ৱা ঙাংবনা হেন্না XP fang-i.",
     "modeTipWordEmoji": "ৱাহৈ amada tap tou-u aduga emoji amata pibiyu, aduna nangna henna XP fang-i.",
@@ -2686,5 +2684,6 @@
     "deviceStorageFailedBody": "Pangea Chat-na save touba data sing hangdoknaba device asigi kharana Pangea Chat-pu khamle. {button} da tap tou. Aduga aduna thabak toukhidrabadi, nanggi device adu restart tou aduga Pangea Chat adu amuk hangdok u.",
     "owner": "মালিক",
     "makeOwnerDescription": "ꯑꯗꯣꯝꯅꯥ ꯃꯤꯁꯛ ꯑꯁꯤꯕꯨ ꯑꯣꯅꯔ ꯑꯣꯏꯍꯜꯂꯕꯗꯤ, ꯃꯈꯣꯌꯅꯥ ꯑꯦꯗꯃꯤꯟꯁꯤꯡꯕꯨ ꯂꯧꯊꯣꯛꯄꯥ ꯉꯃꯒꯅꯤ ꯑꯃꯁꯨꯡ ꯑꯇꯣꯞꯄꯥ ꯑꯣꯅꯔꯁꯤꯡ ꯁꯦꯝꯕꯥ ꯉꯃꯒꯅꯤ, ꯑꯃꯁꯨꯡ ꯑꯗꯣꯝꯅꯥ ꯑꯁꯤꯕꯨ ꯍꯟꯊꯣꯛꯍꯟꯕꯥ ꯉꯃꯗꯕꯥ ꯌꯥꯏ.",
-    "removeOwnerDescription": "ꯁꯤ ୟੂꯖꯔ ꯑꯁꯤꯒꯤ ꯄꯔꯃꯤꯁꯟ ꯂꯦꯚꯦꯜ ꯍꯟꯊꯍꯅꯕꯅꯥ ꯑꯣꯅꯔ ꯄ꯭ꯔꯤꯚꯤꯂꯦꯖꯁꯤꯡ ꯂꯧꯊꯣꯛꯂꯒꯅꯤ, ꯃꯗꯨꯅꯥ ꯃꯈꯣꯌꯅꯥ ꯑꯦꯗꯃꯤꯟꯁꯤꯡ ꯂꯧꯊꯣꯛꯄ ꯅꯠꯠꯔꯒꯥ ꯑꯇꯣꯞꯄ ꯑꯣꯅꯔꯁꯤꯡ ꯁꯦꯝꯕ ꯉꯃꯗ꯭ꯔꯦ."
+    "removeOwnerDescription": "ꯁꯤ ୟੂꯖꯔ ꯑꯁꯤꯒꯤ ꯄꯔꯃꯤꯁꯟ ꯂꯦꯚꯦꯜ ꯍꯟꯊꯍꯅꯕꯅꯥ ꯑꯣꯅꯔ ꯄ꯭ꯔꯤꯚꯤꯂꯦꯖꯁꯤꯡ ꯂꯧꯊꯣꯛꯂꯒꯅꯤ, ꯃꯗꯨꯅꯥ ꯃꯈꯣꯌꯅꯥ ꯑꯦꯗꯃꯤꯟꯁꯤꯡ ꯂꯧꯊꯣꯛꯄ ꯅꯠꯠꯔꯒꯥ ꯑꯇꯣꯞꯄ ꯑꯣꯅꯔꯁꯤꯡ ꯁꯦꯝꯕ ꯉꯃꯗ꯭ꯔꯦ.",
+    "courseInviteWelcomeHint": "নখোঙগী কোর্স অদুনা ঙাইরি। সাইন অপ তৌবীয়ু নত্রগা {email} গা লোইননা লগইন তৌবীয়ু।"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-21 16:04:41.277991",
+    "@@last_modified": "2026-12-22 14:28:42.515914",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2634,7 +2634,6 @@
     "practiceGrammarTypeNothingNow": "Hakuna cha kufanya mazoezi kwa njia hii kwa sasa. Endelea kupiga gumzo, au jaribu tena kesho.",
     "grammarPractice": "Mazoezi ya sarufi",
     "vocabPractice": "Mazoezi ya msamiati",
-    "courseInviteEmailHint": "Tumia {email} ili kozi yako ikupate.",
     "courseInviteOtherEmailMessage": "Bado utajiunga na kozi.",
     "accountPausedByCourse": "{course} imesitisha akaunti yako. Kuuliza kuhusu hili, wasiliana na wasimamizi wa kozi.",
     "accountPausedByYourCourse": "Kozi yako imesitisha akaunti yako. Kuuliza kuhusu hili, wasiliana na wasimamizi wa kozi yako.",
@@ -2662,8 +2661,7 @@
     "activityCallAcceptChatRequest": "Kubali ombi la gumzo",
     "cancelDescriptionPlanNotStarted": "Mpango wako wa kulipia bado haujaanza, kwa hivyo hutatozwa. Jaribio lako la bure litaendelea hadi {date}.",
     "callMicrophoneAskMessage": "Pangea Chat inahitaji maikrofoni yako kwa ajili ya simu. Gusa ili kuruhusu.",
-    "courseInviteWelcomeHint": "Kozi yako inakusubiri. Fungua akaunti yako ukitumia {email}.",
-    "courseInviteSignupHint": "Kozi yako iliandaliwa kwa {email}.",
+    "courseInviteSetUpForHint": "Kozi yako iliandaliwa kwa {email}.",
     "invitedEmailFieldHint": "Hii ndiyo anwani ambayo mwaliko wako wa kozi ulitumwa.",
     "modeTipVoiceMessage": "Jaribu kutuma ujumbe wa sauti: maneno yaliyosemwa yanakupatia XP ya ziada.",
     "modeTipWordEmoji": "Gonga neno na ulipe emoji ili upate XP ya ziada.",
@@ -2686,5 +2684,6 @@
     "deviceStorageFailedBody": "Kitu kwenye kifaa hiki kimezuia Pangea Chat kufungua data iliyohifadhiwa. Gusa {button}. Ikiwa haifanyi kazi, anzisha upya kifaa chako na ufungue Pangea Chat tena.",
     "owner": "Mmiliki",
     "makeOwnerDescription": "Mara tu unapomfanya mtumiaji huyu kuwa mmiliki, anaweza kuondoa wasimamizi na kuwafanya wengine kuwa wamiliki, na huenda usiweze kutengua hili.",
-    "removeOwnerDescription": "Kupunguza kiwango cha ruhusa cha mtumiaji huyu kutaondoa mapendeleo ya mmiliki, kwa hivyo hawawezi tena kuondoa wasimamizi au kuwafanya wengine kuwa wamiliki."
+    "removeOwnerDescription": "Kupunguza kiwango cha ruhusa cha mtumiaji huyu kutaondoa mapendeleo ya mmiliki, kwa hivyo hawawezi tena kuondoa wasimamizi au kuwafanya wengine kuwa wamiliki.",
+    "courseInviteWelcomeHint": "Kozi yako inakusubiri. Jisajili au ingia ukitumia {email}."
 }

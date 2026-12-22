@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'package:get_storage/get_storage.dart';
 
 import 'package:fluffychat/features/navigation/route_facts.dart';
@@ -66,6 +68,7 @@ class SpaceCodeRepo {
       _spaceStorage.write(key, value),
       _spaceStorage.write(stampKey, DateTime.now().millisecondsSinceEpoch),
     ]);
+    _changes.value++;
   }
 
   /// Clear both keys in one synchronous step, for the same reason
@@ -76,7 +79,15 @@ class SpaceCodeRepo {
       _spaceStorage.remove(key),
       _spaceStorage.remove(stampKey),
     ]);
+    _changes.value++;
   }
+
+  /// Fires after an entry is stored or cleared, so a screen that shows one
+  /// reads it again: a link opened while the welcome screen is up is stored
+  /// after the screen was drawn, and an invitation the server no longer knows
+  /// is dropped while it shows.
+  static Listenable get changes => _changes;
+  static final ValueNotifier<int> _changes = ValueNotifier(0);
 
   /// The workspace location ferried across the login bounce, exactly as the
   /// router resolved it (`/?<query>`), or null. Written by the bounce and
@@ -220,8 +231,8 @@ class SpaceCodeRepo {
     );
   }
 
-  /// The invitation the sign-up and login pages show. A claim link comes
-  /// first, because it counts only while it is the last link opened.
+  /// The invitation the welcome, sign-up and login pages show. A claim link
+  /// comes first, because it counts only while it is the last link opened.
   static PendingInvitation? get arrivedInvitation =>
       pendingCourseInvitation ?? pendingInvitation;
 

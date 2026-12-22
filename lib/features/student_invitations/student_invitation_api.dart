@@ -25,18 +25,39 @@ class StudentInvitationApi {
   /// (long sync polls), far too long for a sign-in step to hang on.
   final Duration requestTimeout;
 
-  const StudentInvitationApi({
+  /// How long a [hint]'s answer is reused: long enough for one visitor to go
+  /// from the welcome screen to the email form on one ask, and short enough
+  /// that an invitation withdrawn or used meanwhile soon shows as gone.
+  final Duration hintFreshFor;
+
+  StudentInvitationApi({
     required this.httpClient,
     required this.homeserver,
     this.requestTimeout = const Duration(seconds: 30),
+    this.hintFreshFor = const Duration(minutes: 2),
   });
 
-  /// For the sign-up and login pages, before any client is signed in.
-  StudentInvitationApi.signedOut()
-    : this(
-        httpClient: http.Client(),
-        homeserver: AppConfig.defaultHomeserverUri,
-      );
+  /// For the welcome, sign-up and login pages, before any client is signed
+  /// in. They share one per homeserver, so they share its [hint]s.
+  factory StudentInvitationApi.signedOut() {
+    final homeserver = AppConfig.defaultHomeserverUri;
+    return _signedOut[homeserver] ??= StudentInvitationApi(
+      httpClient: http.Client(),
+      homeserver: homeserver,
+    );
+  }
+
+  static final Map<Uri, StudentInvitationApi> _signedOut = {};
+
+  /// The hints asked for, by invitation, while in flight or fresh. The
+  /// welcome screen, the sign-up page's card and its form each show the hint,
+  /// and the claim hint is rate-limited per network address, which a class
+  /// signing up at school shares. A failed ask is forgotten, so the next one
+  /// asks again.
+  final Map<String, Future<InvitationHint>> _hints = {};
+
+  /// When each answer in [_hints] came.
+  final Map<String, DateTime> _hintAnsweredAt = {};
 
   static const String _prefix = '/_synapse/client/pangea/v1';
 
@@ -48,25 +69,46 @@ class StudentInvitationApi {
   /// The course name and invited address, no token: H1 for a seat, the claim
   /// hint for a teacher's claim link. That one takes the link's code as well,
   /// in the body because a request's address is logged.
-  Future<InvitationHint> hint(PendingInvitation invitation) async {
-    final json = invitation.claimCode == null
-        ? await _send(
-            'GET',
-            'student_invitations/hint',
-            query: {'invitation_id': invitation.invitationId},
-          )
-        : await _send(
-            'POST',
-            'course_invitations/hint',
-            body: {
-              'invitation_id': invitation.invitationId,
-              'access_code': invitation.claimCode,
-            },
-          );
-    return InvitationHint(
-      courseName: _nonEmpty(json['course_name']),
-      invitedEmail: _nonEmpty(json['invited_email']),
-    );
+  Future<InvitationHint> hint(PendingInvitation invitation) {
+    final key = invitation.encode();
+    final answeredAt = _hintAnsweredAt[key];
+    if (answeredAt != null &&
+        DateTime.now().difference(answeredAt) >= hintFreshFor) {
+      _hints.remove(key);
+      _hintAnsweredAt.remove(key);
+    }
+    return _hints[key] ??= _askHint(invitation, key);
+  }
+
+  Future<InvitationHint> _askHint(
+    PendingInvitation invitation,
+    String key,
+  ) async {
+    try {
+      final json = invitation.claimCode == null
+          ? await _send(
+              'GET',
+              'student_invitations/hint',
+              query: {'invitation_id': invitation.invitationId},
+            )
+          : await _send(
+              'POST',
+              'course_invitations/hint',
+              body: {
+                'invitation_id': invitation.invitationId,
+                'access_code': invitation.claimCode,
+              },
+            );
+      final hint = InvitationHint(
+        courseName: _nonEmpty(json['course_name']),
+        invitedEmail: _nonEmpty(json['invited_email']),
+      );
+      _hintAnsweredAt[key] = DateTime.now();
+      return hint;
+    } catch (_) {
+      _hints.remove(key);
+      rethrow;
+    }
   }
 
   /// Open an invitation as the signed-in student (`POST …/{id}/open`, body

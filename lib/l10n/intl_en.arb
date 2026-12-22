@@ -6454,7 +6454,7 @@
     },
     "seatInviteTitle": "Join {course}",
     "@seatInviteTitle": {
-        "description": "Heading of the seat invitation card on the sign-up and login pages and of the confirmation, naming the course the student was invited to.",
+        "description": "Heading of the invitation card on the welcome, sign-up and login pages, naming the course a student was invited to, or the course made for a teacher who opened its link.",
         "placeholders": {
             "course": {
                 "type": "String"
@@ -6480,7 +6480,7 @@
     },
     "seatInviteOtherEmailTitle": "Not using {email}?",
     "@seatInviteOtherEmailTitle": {
-        "description": "Title of the confirmation when an invited student signs up with another address than the invited one. The placeholder is the invited address.",
+        "description": "Title of the confirmation when an invited student or teacher signs up with another address than the invited one, and the first line of the warning under the sign-up form's email field while another address is typed. The placeholder is the invited address.",
         "placeholders": {
             "email": {
                 "type": "String"
@@ -6489,7 +6489,7 @@
     },
     "seatInviteOtherEmailApprovalMessage": "You'll still join the course, but your teacher will need to approve this address.",
     "@seatInviteOtherEmailApprovalMessage": {
-        "description": "Body of the confirmation when an invited student signs up with another address than the invited one."
+        "description": "Body of the confirmation when an invited student signs up with another address than the invited one, and the second line of the warning under the sign-up form's email field."
     },
     "seatInviteUseInvitedEmail": "Use {email}",
     "@seatInviteUseInvitedEmail": {
@@ -6504,27 +6504,18 @@
     "@seatInviteContinueAnyway": {
         "description": "Second button of that confirmation: signs up with the address the student typed."
     },
-    "courseInviteEmailHint": "Use {email} so your course finds you.",
-    "@courseInviteEmailHint": {
-        "description": "Line on the same invitation card when a teacher opened the link to a course made for them; seatInviteEmailHint is the line a student sees. The placeholder is the email address the teacher requested the course from.",
-        "placeholders": {
-            "email": {
-                "type": "String"
-            }
-        }
-    },
-    "courseInviteWelcomeHint": "Your course is waiting. Create your account with {email}.",
+    "courseInviteWelcomeHint": "Your course is waiting. Sign up or log in with {email}.",
     "@courseInviteWelcomeHint": {
-        "description": "Line on the course card on the welcome screen, before Get started and Login, when a teacher opened the link to a course made for them. The placeholder is the email address the course was requested from, which the course is linked to.",
+        "description": "Line on the course card on the welcome screen, before Get started and Login, when a teacher opened the link to a course made for them. It suggests the address without requiring it: a teacher who already has an account with it logs in, and a new one signs up with it. The placeholder is the email address the course was requested from, which the course is linked to.",
         "placeholders": {
             "email": {
                 "type": "String"
             }
         }
     },
-    "courseInviteSignupHint": "Your course was set up for {email}.",
-    "@courseInviteSignupHint": {
-        "description": "Line on the course card on the sign-up page, for a teacher who opened the link to a course made for them. The placeholder is the email address the course was requested from. Any account that signs up through the link claims the course, so this says which address the course was set up for and does not require it: that address is the one that claims the course at sign-in if the link is lost.",
+    "courseInviteSetUpForHint": "Your course was set up for {email}.",
+    "@courseInviteSetUpForHint": {
+        "description": "Line on the course card on the sign-up and login pages, for a teacher who opened the link to a course made for them. The placeholder is the email address the course was requested from. Any account that signs up or logs in through the link claims the course, so this says which address the course was set up for and does not require it: that address is the one that claims the course at sign-in if the link is lost.",
         "placeholders": {
             "email": {
                 "type": "String"
@@ -6537,7 +6528,7 @@
     },
     "courseInviteOtherEmailMessage": "You'll still join the course.",
     "@courseInviteOtherEmailMessage": {
-        "description": "Body of the same confirmation when a teacher who opened the link to their course signs up with another address than the one they requested it from; seatInviteOtherEmailApprovalMessage is the student's. A teacher needs no approval."
+        "description": "Body of the same confirmation, and second line of the same warning, when a teacher who opened the link to their course signs up with another address than the one they requested it from; seatInviteOtherEmailApprovalMessage is the student's. A teacher needs no approval."
     },
     "seatInviteClaimed": "You're in {course}.",
     "@seatInviteClaimed": {

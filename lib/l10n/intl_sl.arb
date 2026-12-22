@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-21 16:04:39.987833",
+    "@@last_modified": "2026-12-22 14:28:41.929462",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10935,7 +10935,6 @@
     "practiceGrammarTypeNothingNow": "Trenutno ni ničesar za vadbo na ta način. Nadaljujte s klepetom ali poskusite znova jutri.",
     "grammarPractice": "Vadba slovnice",
     "vocabPractice": "Vadba besedišča",
-    "courseInviteEmailHint": "Uporabite {email}, da vas bo tečaj našel.",
     "courseInviteOtherEmailMessage": "Še vedno se boste pridružili tečaju.",
     "accountPausedByCourse": "{course} je začasno ustavil vaš račun. Za vprašanja se obrnite na skrbnike tečaja.",
     "accountPausedByYourCourse": "Vaš tečaj je začasno ustavil vaš račun. Za vprašanja se obrnite na skrbnike tečaja.",
@@ -10963,8 +10962,7 @@
     "activityCallAcceptChatRequest": "Sprejmi zahtevo za klepet",
     "cancelDescriptionPlanNotStarted": "Vaš plačljivi paket se še ni začel, zato vam ne bomo zaračunali. Vaša brezplačna preizkusna doba se nadaljuje do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat potrebuje vaš mikrofon za klice. Tapnite za dovoljenje.",
-    "courseInviteWelcomeHint": "Vaš tečaj čaka. Ustvarite svoj račun z {email}.",
-    "courseInviteSignupHint": "Vaš tečaj je bil nastavljen za {email}.",
+    "courseInviteSetUpForHint": "Vaš tečaj je bil nastavljen za {email}.",
     "invitedEmailFieldHint": "To je naslov, na katerega je bilo poslano povabilo na tečaj.",
     "modeTipVoiceMessage": "Poskusite poslati glasovno sporočilo: izgovorjene besede prinesejo dodatne XP.",
     "modeTipWordEmoji": "Tapnite besedo in ji dodajte emoji, da si prislužite dodatne XP.",
@@ -10987,5 +10985,6 @@
     "deviceStorageFailedBody": "Nekaj v tej napravi je Pangea Chatu preprečilo odpiranje shranjenih podatkov. Tapnite {button}. Če to ne deluje, znova zaženite napravo in znova odprite Pangea Chat.",
     "owner": "Lastnik",
     "makeOwnerDescription": "Ko tega uporabnika določite za lastnika, lahko odstrani skrbnike in določi druge lastnike, vi pa tega morda ne boste mogli razveljaviti.",
-    "removeOwnerDescription": "Znižanje ravni dovoljenj tega uporabnika bo odstranilo lastniške privilegije, tako da ne bo mogel več odstranjevati skrbnikov ali ustvarjati drugih lastnikov."
+    "removeOwnerDescription": "Znižanje ravni dovoljenj tega uporabnika bo odstranilo lastniške privilegije, tako da ne bo mogel več odstranjevati skrbnikov ali ustvarjati drugih lastnikov.",
+    "courseInviteWelcomeHint": "Vaš tečaj čaka. Prijavite se ali se vpišite z {email}."
 }

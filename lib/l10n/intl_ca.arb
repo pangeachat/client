@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 16:04:32.064367",
+    "@@last_modified": "2026-12-22 14:28:36.007890",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10123,7 +10123,6 @@
     "practiceGrammarTypeNothingNow": "Res a practicar d'aquesta manera ara mateix. Continua xatejant o torna-ho a provar demà.",
     "grammarPractice": "Pràctica de gramàtica",
     "vocabPractice": "Pràctica de vocabulari",
-    "courseInviteEmailHint": "Utilitza {email} perquè el teu curs et trobi.",
     "courseInviteOtherEmailMessage": "Igualment t'uniràs al curs.",
     "accountPausedByCourse": "{course} ha posat en pausa el teu compte. Per a més informació, contacta amb els administradors del curs.",
     "accountPausedByYourCourse": "El teu curs ha posat en pausa el teu compte. Per a més informació, contacta amb els administradors del curs.",
@@ -10151,8 +10150,7 @@
     "activityCallAcceptChatRequest": "Acceptar sol·licitud de xat",
     "cancelDescriptionPlanNotStarted": "El teu pla de pagament encara no ha començat, així que no se't cobrarà. La teva prova gratuïta continua fins al {date}.",
     "callMicrophoneAskMessage": "Pangea Chat necessita el teu micròfon per a les trucades. Toca per permetre-ho.",
-    "courseInviteWelcomeHint": "El teu curs t'està esperant. Crea el teu compte amb {email}.",
-    "courseInviteSignupHint": "El teu curs s'ha configurat per a {email}.",
+    "courseInviteSetUpForHint": "El teu curs s'ha configurat per a {email}.",
     "invitedEmailFieldHint": "Aquesta és l'adreça a la qual s'ha enviat la invitació al curs.",
     "modeTipVoiceMessage": "Prova d'enviar un missatge de veu: les paraules parlades guanyen XP addicional.",
     "modeTipWordEmoji": "Toca una paraula i posa-li un emoji per guanyar XP addicional.",
@@ -10175,5 +10173,6 @@
     "deviceStorageFailedBody": "Alguna cosa en aquest dispositiu ha impedit que Pangea Chat obrís les dades que havia desat. Toca {button}. Si no funciona, reinicia el dispositiu i torna a obrir Pangea Chat.",
     "owner": "Propietari",
     "makeOwnerDescription": "Un cop facis aquest usuari propietari, podrà eliminar administradors i fer altres propietaris, i potser no podràs desfer-ho.",
-    "removeOwnerDescription": "Rebaixar el nivell de permís d'aquest usuari eliminarà els privilegis de propietari, de manera que ja no podrà eliminar administradors ni fer altres propietaris."
+    "removeOwnerDescription": "Rebaixar el nivell de permís d'aquest usuari eliminarà els privilegis de propietari, de manera que ja no podrà eliminar administradors ni fer altres propietaris.",
+    "courseInviteWelcomeHint": "El teu curs t'està esperant. Registra't o inicia sessió amb {email}."
 }

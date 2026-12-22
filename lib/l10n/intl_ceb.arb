@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-21 16:04:32.368196",
+    "@@last_modified": "2026-12-22 14:28:35.867859",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2634,7 +2634,6 @@
     "practiceGrammarTypeNothingNow": "Wala'y mahimo nga praktison karon. Padayon sa pag-chat, o sulayi pag-usab ugma.",
     "grammarPractice": "Pagpraktis sa gramatika",
     "vocabPractice": "Pagpraktis sa bokabularyo",
-    "courseInviteEmailHint": "Gamita ang {email} aron makit-an ka sa imong kurso.",
     "courseInviteOtherEmailMessage": "Apil ka gihapon sa kurso.",
     "accountPausedByCourse": "Gipahunong sa {course} ang imong account. Aron mangutana bahin niini, kontaka ang mga admin sa kurso.",
     "accountPausedByYourCourse": "Gipahunong sa imong kurso ang imong account. Aron mangutana bahin niini, kontaka ang mga admin sa imong kurso.",
@@ -2662,8 +2661,7 @@
     "activityCallAcceptChatRequest": "Dawata ang hangyo sa chat",
     "cancelDescriptionPlanNotStarted": "Wala pa nagsugod ang imong bayad nga plano, busa dili ka singlon. Ang imong libre nga pagsulay magpadayon hangtod sa {date}.",
     "callMicrophoneAskMessage": "Kinahanglan sa Pangea Chat ang imong mikropono para sa mga tawag. I-tap aron tugutan kini.",
-    "courseInviteWelcomeHint": "Naghuwat ang imong kurso. Paghimo og account gamit ang {email}.",
-    "courseInviteSignupHint": "Gi-set up ang imong kurso para sa {email}.",
+    "courseInviteSetUpForHint": "Gi-set up ang imong kurso para sa {email}.",
     "invitedEmailFieldHint": "Kini ang adres diin gipadala ang imbitasyon sa imong kurso.",
     "modeTipVoiceMessage": "Sulayi pagpadala og voice message: ang gisulti nga mga pulong makakuha og dugang XP.",
     "modeTipWordEmoji": "I-tap ang usa ka pulong ug hatagi kini og emoji aron makakuha og dugang XP.",
@@ -2686,5 +2684,6 @@
     "deviceStorageFailedBody": "Adunay nahitabo sa kini nga device nga nakapugong sa Pangea Chat sa pag-abli sa datos nga gitipigan niini. I-tap ang {button}. Kung dili kana molihok, i-restart ang imong device ug ablihi pag-usab ang Pangea Chat.",
     "owner": "Tag-iya",
     "makeOwnerDescription": "Kung himuon nimo kining user nga tag-iya, mahimo nilang tangtangon ang mga admin ug maghimo og ubang tag-iya, ug basin dili na nimo kini mabakwi.",
-    "removeOwnerDescription": "Ang pagpaubos sa lebel sa pagtugot niini nga user magtangtang sa mga pribilehiyo sa tag-iya, aron dili na sila makatangtang sa mga admin o makahimo og ubang mga tag-iya."
+    "removeOwnerDescription": "Ang pagpaubos sa lebel sa pagtugot niini nga user magtangtang sa mga pribilehiyo sa tag-iya, aron dili na sila makatangtang sa mga admin o makahimo og ubang mga tag-iya.",
+    "courseInviteWelcomeHint": "Naghuwat ang imong kurso. Pag-sign up o pag-log in gamit ang {email}."
 }

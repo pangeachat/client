@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-21 16:04:32.917628",
+    "@@last_modified": "2026-12-22 14:28:36.644665",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -9993,7 +9993,6 @@
     "practiceGrammarTypeNothingNow": "Hetkel pole sel viisil midagi harjutada. Jätka vestlemist või proovi homme uuesti.",
     "grammarPractice": "Grammatikaharjutus",
     "vocabPractice": "Sõnavaraharjutus",
-    "courseInviteEmailHint": "Kasuta {email}, et kursus sind leiaks.",
     "courseInviteOtherEmailMessage": "Liitud kursusega ikkagi.",
     "accountPausedByCourse": "{course} on teie konto peatanud. Selle kohta küsimiseks võtke ühendust kursuse administraatoritega.",
     "accountPausedByYourCourse": "Teie kursus on teie konto peatanud. Selle kohta küsimiseks võtke ühendust oma kursuse administraatoritega.",
@@ -10021,8 +10020,7 @@
     "activityCallAcceptChatRequest": "Nõustu vestluse kutsega",
     "cancelDescriptionPlanNotStarted": "Teie tasuline pakett pole veel alanud, seega teilt tasu ei võeta. Teie tasuta prooviperiood jätkub kuni {date}.",
     "callMicrophoneAskMessage": "Pangea Chat vajab kõnede jaoks teie mikrofoni. Puudutage lubamiseks.",
-    "courseInviteWelcomeHint": "Sinu kursus ootab. Loo oma konto aadressiga {email}.",
-    "courseInviteSignupHint": "Sinu kursus seadistati aadressile {email}.",
+    "courseInviteSetUpForHint": "Sinu kursus seadistati aadressile {email}.",
     "invitedEmailFieldHint": "See on aadress, kuhu sinu kursusekutse saadeti.",
     "modeTipVoiceMessage": "Proovi saata häälsõnum: räägitud sõnad annavad lisakogemust.",
     "modeTipWordEmoji": "Puuduta sõna ja anna sellele emotikon, et teenida lisakogemust.",
@@ -10045,5 +10043,6 @@
     "deviceStorageFailedBody": "Miski selles seadmes takistas Pangea Chati salvestatud andmete avamast. Puuduta nuppu {button}. Kui see ei tööta, taaskäivita seade ja ava Pangea Chat uuesti.",
     "owner": "Omanik",
     "makeOwnerDescription": "Kui olete selle kasutaja omanikuks määranud, saab ta eemaldada administraatoreid ja määrata teisi omanikke ning te ei pruugi seda tagasi võtta.",
-    "removeOwnerDescription": "Selle kasutaja õiguste taseme langetamine eemaldab omaniku privileegid, nii et nad ei saa enam administraatoreid eemaldada ega teisi omanikke määrata."
+    "removeOwnerDescription": "Selle kasutaja õiguste taseme langetamine eemaldab omaniku privileegid, nii et nad ei saa enam administraatoreid eemaldada ega teisi omanikke määrata.",
+    "courseInviteWelcomeHint": "Sinu kursus ootab. Registreeru või logi sisse e-posti aadressiga {email}."
 }

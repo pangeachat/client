@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 16:04:42.324348",
+    "@@last_modified": "2026-12-22 14:28:43.383780",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7347,7 +7347,6 @@
     "practiceGrammarTypeNothingNow": "Hiện tại không có gì để luyện tập theo cách này. Hãy tiếp tục trò chuyện hoặc thử lại vào ngày mai.",
     "grammarPractice": "Luyện ngữ pháp",
     "vocabPractice": "Luyện từ vựng",
-    "courseInviteEmailHint": "Sử dụng {email} để khóa học tìm thấy bạn.",
     "courseInviteOtherEmailMessage": "Bạn vẫn sẽ tham gia khóa học.",
     "accountPausedByCourse": "{course} đã tạm dừng tài khoản của bạn. Để hỏi về vấn đề này, hãy liên hệ với quản trị viên của khóa học.",
     "accountPausedByYourCourse": "Khóa học của bạn đã tạm dừng tài khoản của bạn. Để hỏi về vấn đề này, hãy liên hệ với quản trị viên khóa học của bạn.",
@@ -7375,8 +7374,7 @@
     "activityCallAcceptChatRequest": "Chấp nhận yêu cầu trò chuyện",
     "cancelDescriptionPlanNotStarted": "Gói trả phí của bạn chưa bắt đầu nên bạn sẽ không bị tính phí. Dùng thử miễn phí tiếp tục cho đến {date}.",
     "callMicrophoneAskMessage": "Pangea Chat cần micrô của bạn để thực hiện cuộc gọi. Nhấn để cho phép.",
-    "courseInviteWelcomeHint": "Khóa học của bạn đang chờ. Tạo tài khoản của bạn bằng {email}.",
-    "courseInviteSignupHint": "Khóa học của bạn đã được thiết lập cho {email}.",
+    "courseInviteSetUpForHint": "Khóa học của bạn đã được thiết lập cho {email}.",
     "invitedEmailFieldHint": "Đây là địa chỉ mà lời mời tham gia khóa học của bạn đã được gửi đến.",
     "modeTipVoiceMessage": "Thử gửi tin nhắn thoại: nói các từ sẽ kiếm thêm XP.",
     "modeTipWordEmoji": "Chạm vào một từ và thêm biểu tượng cảm xúc để kiếm thêm XP.",
@@ -7399,5 +7397,6 @@
     "deviceStorageFailedBody": "Có điều gì đó trên thiết bị này đã ngăn Pangea Chat mở dữ liệu đã lưu. Nhấn vào {button}. Nếu không được, hãy khởi động lại thiết bị của bạn và mở lại Pangea Chat.",
     "owner": "Chủ sở hữu",
     "makeOwnerDescription": "Khi bạn đã đặt người dùng này làm chủ sở hữu, họ có thể xóa quản trị viên và đặt những người khác làm chủ sở hữu, và bạn có thể không thể hoàn tác thao tác này.",
-    "removeOwnerDescription": "Hạ cấp quyền của người dùng này sẽ loại bỏ đặc quyền chủ sở hữu, vì vậy họ sẽ không thể xóa quản trị viên hoặc tạo chủ sở hữu khác."
+    "removeOwnerDescription": "Hạ cấp quyền của người dùng này sẽ loại bỏ đặc quyền chủ sở hữu, vì vậy họ sẽ không thể xóa quản trị viên hoặc tạo chủ sở hữu khác.",
+    "courseInviteWelcomeHint": "Khóa học của bạn đang chờ. Đăng ký hoặc đăng nhập bằng {email}."
 }

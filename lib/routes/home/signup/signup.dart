@@ -69,11 +69,7 @@ class SignupPageController extends State<SignupPage> {
     emailController.addListener(() {
       _setStateOnTextChange(emailText, emailController.text);
       emailText = emailController.text;
-      // The line under the field says why the invited address is there, or
-      // warns that another address is typed, so it changes as the address
-      // is kept or changed.
-      final note = (emailIsInvited, emailDiffersFromInvited);
-      if (note != _emailNote) setState(() => _emailNote = note);
+      _updateEmailNote();
     });
 
     _setPreviousLoginMethod();
@@ -270,15 +266,30 @@ class SignupPageController extends State<SignupPage> {
     final invitation = _invitation = SpaceCodeRepo.arrivedInvitation;
     if (invitation == null) return;
     final api = widget.invitationApi ?? StudentInvitationApi.signedOut();
+    final String? invitedEmail;
     try {
-      _invitedEmail = (await api.hint(invitation)).invitedEmail;
+      invitedEmail = (await api.hint(invitation)).invitedEmail;
       // silent-ok: they can still type the address themselves.
     } catch (_) {
       return;
     }
-    if (!mounted || emailController.text.isNotEmpty) return;
-    emailController.text = _invitedEmail ?? '';
+    if (!mounted) return;
+    _invitedEmail = invitedEmail;
+    if (emailController.text.isEmpty) emailController.text = invitedEmail ?? '';
+    // An address typed before the answer is judged now, not at the next key.
+    _updateEmailNote();
   }
+
+  /// The line under the email field says why the invited address is there,
+  /// or warns that another address is typed, so it changes as the address is
+  /// kept or changed.
+  void _updateEmailNote() {
+    final note = (emailIsInvited, emailDiffersFromInvited);
+    if (note != _emailNote) setState(() => _emailNote = note);
+  }
+
+  /// The address the invitation was sent to, once its hint has named it.
+  String? get invitedEmail => _invitedEmail;
 
   /// Whether the email field holds the address the invitation was sent to,
   /// so the form can say why it is filled in.
@@ -297,16 +308,13 @@ class SignupPageController extends State<SignupPage> {
       emailController.text.trim().isNotEmpty &&
       !emailIsInvited;
 
-  /// The warning under the email field while [emailDiffersFromInvited]: the
-  /// same words as the question asked when they tap Create account.
-  String? emailWarning(L10n l10n) {
-    final invited = _invitedEmail;
-    if (invited == null || !emailDiffersFromInvited) return null;
-    final consequence = _invitation?.claimCode == null
-        ? l10n.seatInviteOtherEmailApprovalMessage
-        : l10n.courseInviteOtherEmailMessage;
-    return '${l10n.seatInviteOtherEmailTitle(invited)} $consequence';
-  }
+  /// What signing up with another address than the invited one leads to, said
+  /// under the email field and asked when they tap Create account: a
+  /// student's teacher approves the address, and a teacher still gets the
+  /// course.
+  String otherEmailMessage(L10n l10n) => _invitation?.claimCode == null
+      ? l10n.seatInviteOtherEmailApprovalMessage
+      : l10n.courseInviteOtherEmailMessage;
 
   /// Whether to go on signing up: asks first when the typed address is not the
   /// invited one, and puts the invited one back when that is picked.
@@ -322,9 +330,7 @@ class SignupPageController extends State<SignupPage> {
     final result = await showOkCancelAlertDialog(
       context: context,
       title: l10n.seatInviteOtherEmailTitle(invitedEmail),
-      message: _invitation?.claimCode == null
-          ? l10n.seatInviteOtherEmailApprovalMessage
-          : l10n.courseInviteOtherEmailMessage,
+      message: otherEmailMessage(l10n),
       okLabel: l10n.seatInviteUseInvitedEmail(invitedEmail),
       cancelLabel: l10n.seatInviteContinueAnyway,
       // There is no Cancel: tapping outside is the way back to the form, and

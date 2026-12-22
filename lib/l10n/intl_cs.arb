@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-21 16:04:32.186332",
+    "@@last_modified": "2026-12-22 14:28:35.960215",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10484,7 +10484,6 @@
     "practiceGrammarTypeNothingNow": "Momentálně nic k procvičování. Pokračujte v chatování, nebo to zkuste zítra znovu.",
     "grammarPractice": "Procvičování gramatiky",
     "vocabPractice": "Procvičování slovní zásoby",
-    "courseInviteEmailHint": "Použijte {email}, aby vás kurz našel.",
     "courseInviteOtherEmailMessage": "Do kurzu se i tak připojíte.",
     "accountPausedByCourse": "{course} pozastavil váš účet. Chcete-li se na to zeptat, kontaktujte správce kurzu.",
     "accountPausedByYourCourse": "Váš kurz pozastavil váš účet. Chcete-li se na to zeptat, kontaktujte správce kurzu.",
@@ -10512,8 +10511,7 @@
     "activityCallAcceptChatRequest": "Přijmout žádost o chat",
     "cancelDescriptionPlanNotStarted": "Váš placený plán ještě nezačal, takže vám nebudou účtovány žádné poplatky. Vaše bezplatná zkušební verze pokračuje do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat potřebuje pro hovory váš mikrofon. Klepnutím povolíte.",
-    "courseInviteWelcomeHint": "Váš kurz čeká. Vytvořte si účet pomocí {email}.",
-    "courseInviteSignupHint": "Váš kurz byl nastaven pro {email}.",
+    "courseInviteSetUpForHint": "Váš kurz byl nastaven pro {email}.",
     "invitedEmailFieldHint": "Toto je adresa, na kterou byla odeslána pozvánka do kurzu.",
     "modeTipVoiceMessage": "Zkuste poslat hlasovou zprávu: mluvená slova získávají extra XP.",
     "modeTipWordEmoji": "Klepněte na slovo a dejte mu emoji, abyste získali extra XP.",
@@ -10536,5 +10534,6 @@
     "deviceStorageFailedBody": "Něco na tomto zařízení zabránilo Pangea Chatu v otevření uložených dat. Klepněte na {button}. Pokud to nepomůže, restartujte zařízení a znovu otevřete Pangea Chat.",
     "owner": "Vlastník",
     "makeOwnerDescription": "Jakmile z tohoto uživatele uděláte vlastníka, bude moci odebírat administrátory a jmenovat další vlastníky, a vy to možná nebudete moci vrátit zpět.",
-    "removeOwnerDescription": "Snížení úrovně oprávnění tohoto uživatele odebere oprávnění vlastníka, takže již nebude moci odebírat administrátory ani vytvářet jiné vlastníky."
+    "removeOwnerDescription": "Snížení úrovně oprávnění tohoto uživatele odebere oprávnění vlastníka, takže již nebude moci odebírat administrátory ani vytvářet jiné vlastníky.",
+    "courseInviteWelcomeHint": "Váš kurz čeká. Zaregistrujte se nebo se přihlaste pomocí {email}."
 }

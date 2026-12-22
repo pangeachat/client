@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-21 16:04:42.930702",
+    "@@last_modified": "2026-12-22 14:28:43.994929",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2634,7 +2634,6 @@
     "practiceGrammarTypeNothingNow": "Kò sí ohun tí o lè ṣe nípa èyí báyìí. Máa bá ìjíròrò rẹ lọ, tàbí gbìyànjú lẹ́ẹ̀kan sí ní ọ̀la.",
     "grammarPractice": "Ìdánilẹ́kọ̀ọ́ girama",
     "vocabPractice": "Ìdánilẹ́kọ̀ọ́ fún àwọn ọ̀rọ̀ tuntun",
-    "courseInviteEmailHint": "Lo {email} kí ìkẹ́kọ̀ọ́ rẹ lè rí ọ.",
     "courseInviteOtherEmailMessage": "Wàá ṣì darapọ̀ mọ́ ìkẹ́kọ̀ọ́ náà.",
     "accountPausedByCourse": "{course} ti da akọọlẹ rẹ duro. Lati beere nipa rẹ, kan si awọn alakoso ẹkọ naa.",
     "accountPausedByYourCourse": "Ẹkọ rẹ ti da akọọlẹ rẹ duro. Lati beere nipa rẹ, kan si awọn alakoso ẹkọ rẹ.",
@@ -2662,8 +2661,7 @@
     "activityCallAcceptChatRequest": "Gba ìbéèrè ìjùmọ̀sọ̀rọ̀",
     "cancelDescriptionPlanNotStarted": "Ètò rẹ tí o sanwó kò tíì bẹ̀rẹ̀, nítorí náà a kò ní gbà ọ́ lówó. Ìdánwò ọ̀fẹ́ rẹ yóò tẹ̀síwájú títí di {date}.",
     "callMicrophoneAskMessage": "Pangea Chat nilo gbohungbohun rẹ fun awọn ipe. Fọwọkan lati gba laaye.",
-    "courseInviteWelcomeHint": "Ẹ̀kọ́ rẹ n dúró. Dá àkọọ́lẹ̀ rẹ pẹ̀lú {email}.",
-    "courseInviteSignupHint": "A ti ṣètò ẹ̀kọ́ rẹ fún {email}.",
+    "courseInviteSetUpForHint": "A ti ṣètò ẹ̀kọ́ rẹ fún {email}.",
     "invitedEmailFieldHint": "Èyí ni àdírẹ́sì tí a fi ìwé ìkésíni ẹ̀kọ́ rẹ ránṣẹ́ sí.",
     "modeTipVoiceMessage": "Gbiyanju lati fi ifiranṣẹ ohun ranṣẹ: awọn ọrọ ti a sọ yoo fun ọ ni afikun XP.",
     "modeTipWordEmoji": "Tẹ ọrọ kan ki o si fun ni emoji lati jere afikun XP.",
@@ -2686,5 +2684,6 @@
     "deviceStorageFailedBody": "Ohun kan lórí ẹ̀rọ yìí dá Pangea Chat dúró láti ṣí àwọn ìdáàbòbò tí ó ti fi pamọ́. Tẹ {button}. Tí èyí kò bá ṣiṣẹ́, tún ẹ̀rọ rẹ bẹ̀rẹ̀ kí o sì tún Pangea Chat ṣí.",
     "owner": "Olùní",
     "makeOwnerDescription": "Ní kété tí o bá sọ olúgbàwọlé yìí di onílé, wọ́n lè yọ àwọn alábòójútó kúrò, kí wọ́n sì sọ àwọn mìíràn di onílé, o sì lè máà lè yí èyí padà.",
-    "removeOwnerDescription": "Dídín ipele ìyọ̀ǹda olùmúlò yìí yóò mú àwọn àǹfààní onílé kúrò, nítorí náà wọn kò lè yọ àwọn alámòójútó mọ́ tàbí ṣe àwọn onílé mìíràn."
+    "removeOwnerDescription": "Dídín ipele ìyọ̀ǹda olùmúlò yìí yóò mú àwọn àǹfààní onílé kúrò, nítorí náà wọn kò lè yọ àwọn alámòójútó mọ́ tàbí ṣe àwọn onílé mìíràn.",
+    "courseInviteWelcomeHint": "Ẹ̀kọ́ rẹ n dúró. Forúkọsílẹ̀ tàbí wọlé pẹ̀lú {email}."
 }

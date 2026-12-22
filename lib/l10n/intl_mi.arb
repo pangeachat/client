@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-21 16:04:37.361924",
+    "@@last_modified": "2026-12-22 14:28:39.875783",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2634,7 +2634,6 @@
     "practiceGrammarTypeNothingNow": "Kāore he mea hei whakaharatau i tēnei wā. Me kōrero tonu, me ngana anō āpōpō.",
     "grammarPractice": "Mahi wetereo",
     "vocabPractice": "Mahi kupu",
-    "courseInviteEmailHint": "Whakamahia {email} kia kitea ai koe e tō akoranga.",
     "courseInviteOtherEmailMessage": "Ka uru tonu koe ki te akoranga.",
     "accountPausedByCourse": "Kua whakatārewatia tō pūkete e {course}. Ki te pātai mō tēnei, whakapā atu ki ngā kaiwhakahaere o te akoranga.",
     "accountPausedByYourCourse": "Kua whakatārewatia tō pūkete e tō akoranga. Ki te pātai mō tēnei, whakapā atu ki ngā kaiwhakahaere o tō akoranga.",
@@ -2662,8 +2661,7 @@
     "activityCallAcceptChatRequest": "Whakaae ki te tono kōrerorero",
     "cancelDescriptionPlanNotStarted": "Kāore anō tō mahere utu kia tīmata, nō reira e kore koe e utua. Ka haere tonu tō wā whakamātautau kore utu āpōpō {date}.",
     "callMicrophoneAskMessage": "Me whai hopuoro a Pangea Chat mō ngā waea. Pāwhiritia kia whakaaetia.",
-    "courseInviteWelcomeHint": "Kei te tatari tō akoranga. Waihangahia tō pūkete ki {email}.",
-    "courseInviteSignupHint": "I whakatūria tō akoranga mō {email}.",
+    "courseInviteSetUpForHint": "I whakatūria tō akoranga mō {email}.",
     "invitedEmailFieldHint": "Koinei te wāhitau i tukuna ai tō pōwhiri akoranga.",
     "modeTipVoiceMessage": "Whakamātauria te tuku karere reo: ka whiwhi XP anō ngā kupu kōrero.",
     "modeTipWordEmoji": "Pāwhiritia he kupu ka hoatu he emoji ki a ia kia whiwhi XP anō.",
@@ -2686,5 +2684,6 @@
     "deviceStorageFailedBody": "Nā tētahi mea i tēnei pūrere i kore ai a Pangea Chat e āhei ki te whakatuwhera i ngā raraunga i tiakina e ia. Pēhi i te {button}. Ki te kore e whai hua, tīmata anō i tō pūrere ka whakatuwhera anō i a Pangea Chat.",
     "owner": "Kaipupuri",
     "makeOwnerDescription": "Kia oti i a koe te whakatū i tēnei kaiwhakamahi hei rangatira, ka taea e ia te tango i ngā kaiwhakahaere me te whakatū i ētahi atu rangatira, ā, tērā pea e kore e taea e koe te whakahoki i tēnei.",
-    "removeOwnerDescription": "Mā te whakaheke i te taumata whakaaetanga o tēnei kaiwhakamahi ka tangohia ngā mana o te rangatira, nō reira e kore e taea e rātou te tango i ngā kaiwhakahaere, te hanga rānei i ētahi atu rangatira."
+    "removeOwnerDescription": "Mā te whakaheke i te taumata whakaaetanga o tēnei kaiwhakamahi ka tangohia ngā mana o te rangatira, nō reira e kore e taea e rātou te tango i ngā kaiwhakahaere, te hanga rānei i ētahi atu rangatira.",
+    "courseInviteWelcomeHint": "Kei te tatari tō akoranga. Waitohu, takiuru rānei me {email}."
 }

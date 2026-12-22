@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-21 16:04:36.145830",
+    "@@last_modified": "2026-12-22 14:28:39.005474",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2634,7 +2634,6 @@
     "practiceGrammarTypeNothingNow": "Natin nɔ de fɔ praktis naw. Kian chat, ɔ tray bak tumara.",
     "grammarPractice": "Grammar patis",
     "vocabPractice": "Vocab patis",
-    "courseInviteEmailHint": "Yuz {email} so dat yu kɔs go fɛn yu.",
     "courseInviteOtherEmailMessage": "Yu go stil jɔyn di kɔs.",
     "accountPausedByCourse": "{course} dɔn pɔz yu akawnt. If yu want fɔ aks bɔt am, kɔntakt di kɔs in admin dɛn.",
     "accountPausedByYourCourse": "Yu kɔs dɔn pɔz yu akawnt. If yu want fɔ aks bɔt am, kɔntakt yu kɔs in admin dɛn.",
@@ -2662,8 +2661,7 @@
     "activityCallAcceptChatRequest": "Aksept chat rikwes",
     "cancelDescriptionPlanNotStarted": "Yu pe plan nɔ stat yet, so dɛn nɔ go chaj yu. Yu fri trayal go kɔntinyu te {date}.",
     "callMicrophoneAskMessage": "Pangea Chat nid yu maykrofon fɔ kɔl dɛn. Tap fɔ alaw am.",
-    "courseInviteWelcomeHint": "Yu kɔs de wet yu. Mek yu akawnt wit {email}.",
-    "courseInviteSignupHint": "Yu kɔs dɔn set fɔ {email}.",
+    "courseInviteSetUpForHint": "Yu kɔs dɔn set fɔ {email}.",
     "invitedEmailFieldHint": "Dis na di adres we dɛn sɛn yu kɔs invitɛshɔn to.",
     "modeTipVoiceMessage": "Tray foh sen voys mesaj: toktok we yu kin toktok de go gi yu ekstra XP.",
     "modeTipWordEmoji": "Tap wan wod ɛn gi am wan ɛmoji foh gɛt ekstra XP.",
@@ -2686,5 +2684,6 @@
     "deviceStorageFailedBody": "Sɔntin pan dis divays stɔp Pangea Chat fɔ opin di data we i sev. Tap {button}. If dat nɔ wok, ristar yu divays ɛn opin Pangea Chat igen.",
     "owner": "Ona",
     "makeOwnerDescription": "If yu mek dis yuza di ona, de go ebul fɔ pul admin dɛn ɛn mek ɔda ɔna dɛn, ɛn yu nɔ go ebul fɔ chenj dis bak.",
-    "removeOwnerDescription": "If yu pul dɛn pɔsin in pamíshɔn dɔŋ, dɛn nɔ go ebul fɔ pul ɔda admin dɛn, ɔ mek ɔda pɔsin dɛn ɔna."
+    "removeOwnerDescription": "If yu pul dɛn pɔsin in pamíshɔn dɔŋ, dɛn nɔ go ebul fɔ pul ɔda admin dɛn, ɔ mek ɔda pɔsin dɛn ɔna.",
+    "courseInviteWelcomeHint": "Yu kos de wet. Sign up o log in wit {email}."
 }

@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-21 16:04:33.046486",
+    "@@last_modified": "2026-12-22 14:28:36.812150",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10033,7 +10033,6 @@
     "practiceGrammarTypeNothingNow": "Ei harjoiteltavaa tällä tavalla juuri nyt. Jatka keskustelua tai yritä uudelleen huomenna.",
     "grammarPractice": "Kielioppiharjoittelu",
     "vocabPractice": "Sanastoharjoittelu",
-    "courseInviteEmailHint": "Käytä sähköpostiosoitetta {email}, jotta kurssisi löytää sinut.",
     "courseInviteOtherEmailMessage": "Liityt silti kurssille.",
     "accountPausedByCourse": "{course} on keskeyttänyt tilisi. Voit kysyä asiasta ottamalla yhteyttä kurssin ylläpitäjiin.",
     "accountPausedByYourCourse": "Kurssisi on keskeyttänyt tilisi. Voit kysyä asiasta ottamalla yhteyttä kurssisi ylläpitäjiin.",
@@ -10061,8 +10060,7 @@
     "activityCallAcceptChatRequest": "Hyväksy keskustelupyyntö",
     "cancelDescriptionPlanNotStarted": "Maksullinen tilauksesi ei ole vielä alkanut, joten sinua ei veloiteta. Ilmainen kokeilujaksosi jatkuu {date} asti.",
     "callMicrophoneAskMessage": "Pangea Chat tarvitsee mikrofonisi puheluita varten. Napauta salliaksesi sen.",
-    "courseInviteWelcomeHint": "Kurssisi odottaa. Luo tili osoitteella {email}.",
-    "courseInviteSignupHint": "Kurssisi on perustettu osoitteelle {email}.",
+    "courseInviteSetUpForHint": "Kurssisi on perustettu osoitteelle {email}.",
     "invitedEmailFieldHint": "Tähän osoitteeseen kurssikutsusi lähetettiin.",
     "modeTipVoiceMessage": "Kokeile ääniviestiä: puhutut sanat tuottavat lisä-XP:tä.",
     "modeTipWordEmoji": "Napauta sanaa ja anna sille emoji ansaitaksesi lisä-XP:tä.",
@@ -10085,5 +10083,6 @@
     "deviceStorageFailedBody": "Jokin tällä laitteella esti Pangea Chatia avaamasta tallennettuja tietoja. Napauta {button}. Jos se ei toimi, käynnistä laite uudelleen ja avaa Pangea Chat uudelleen.",
     "owner": "Omistaja",
     "makeOwnerDescription": "Kun teet tästä käyttäjästä omistajan, hän voi poistaa ylläpitäjiä ja tehdä muista omistajia, etkä välttämättä voi kumota tätä.",
-    "removeOwnerDescription": "Käyttäjän oikeustason alentaminen poistaa omistajan oikeudet, joten hän ei voi enää poistaa ylläpitäjiä tai tehdä muista omistajia."
+    "removeOwnerDescription": "Käyttäjän oikeustason alentaminen poistaa omistajan oikeudet, joten hän ei voi enää poistaa ylläpitäjiä tai tehdä muista omistajia.",
+    "courseInviteWelcomeHint": "Kurssisi odottaa. Rekisteröidy tai kirjaudu sisään sähköpostiosoitteella {email}."
 }

@@ -9,11 +9,11 @@ import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/routes/home/join_course_badge.dart';
 
 /// Which page the invitation card is on, which picks a teacher's line: the
-/// welcome screen suggests the address to create the account with, the
-/// sign-up page names the address the course was set up for, and the login
-/// page keeps the shorter line. None says another address cannot claim:
-/// any account that uses the claim link gets the course (knock-with-code §
-/// Claiming a course); the address matters when the link is lost.
+/// welcome screen suggests the address to sign up or log in with, and the
+/// sign-up and login pages name the address the course was set up for. None
+/// says another address cannot claim: any account that uses the claim link
+/// gets the course (knock-with-code § Claiming a course); the address matters
+/// when the link is lost.
 enum InvitationNoticePlace { welcome, signup, login }
 
 /// The invitation card on the welcome, sign-up and login pages (SPEC §4
@@ -87,6 +87,20 @@ class _InvitationNoticeState extends State<InvitationNotice> {
     if (mounted) setState(() => _hint = const InvitationHint());
   }
 
+  /// An address of common length, laid out unseen while the hint loads.
+  static const _standInAddress = 'firstname.lastname@school.edu';
+
+  /// The line under the course name: a student's seat names the address
+  /// their teacher invited, and a teacher's claim link the one the course
+  /// was requested from.
+  String _line(L10n l10n, String email) => widget.pending.claimCode == null
+      ? l10n.seatInviteEmailHint(email)
+      : switch (widget.place) {
+          InvitationNoticePlace.welcome => l10n.courseInviteWelcomeHint(email),
+          InvitationNoticePlace.signup ||
+          InvitationNoticePlace.login => l10n.courseInviteSetUpForHint(email),
+        };
+
   @override
   Widget build(BuildContext context) {
     if (_gone) return widget.fallback;
@@ -119,20 +133,21 @@ class _InvitationNoticeState extends State<InvitationNotice> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  if (invitedEmail != null)
-                    Text(
-                      widget.pending.claimCode == null
-                          ? l10n.seatInviteEmailHint(invitedEmail)
-                          : switch (widget.place) {
-                              InvitationNoticePlace.welcome =>
-                                l10n.courseInviteWelcomeHint(invitedEmail),
-                              InvitationNoticePlace.signup =>
-                                l10n.courseInviteSignupHint(invitedEmail),
-                              InvitationNoticePlace.login =>
-                                l10n.courseInviteEmailHint(invitedEmail),
-                            },
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                  // While the hint loads, the line's room is kept with a
+                  // stand-in address, so the card keeps its height when the
+                  // answer comes and what sits around it stays put: on the
+                  // welcome screen, the carousel it would otherwise push out.
+                  if (hint == null || invitedEmail != null)
+                    Visibility(
+                      visible: hint != null,
+                      maintainState: true,
+                      maintainAnimation: true,
+                      maintainSize: true,
+                      child: Text(
+                        _line(l10n, invitedEmail ?? _standInAddress),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ),
                 ],

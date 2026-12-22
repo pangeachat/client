@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-21 16:04:39.795753",
+    "@@last_modified": "2026-12-22 14:28:41.791863",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10935,7 +10935,6 @@
     "practiceGrammarTypeNothingNow": "Momentálne tu nie je nič na precvičovanie. Pokračujte v chatovaní alebo to skúste zajtra.",
     "grammarPractice": "Gramatické cvičenia",
     "vocabPractice": "Slovíčkové cvičenia",
-    "courseInviteEmailHint": "Použite {email}, aby vás váš kurz našiel.",
     "courseInviteOtherEmailMessage": "Stále sa pripojíte ku kurzu.",
     "accountPausedByCourse": "Kurz {course} pozastavil váš účet. Ak sa chcete opýtať na dôvod, kontaktujte správcov kurzu.",
     "accountPausedByYourCourse": "Váš kurz pozastavil váš účet. Ak sa chcete opýtať na dôvod, kontaktujte správcov kurzu.",
@@ -10963,8 +10962,7 @@
     "activityCallAcceptChatRequest": "Prijať žiadosť o chat",
     "cancelDescriptionPlanNotStarted": "Váš platený plán sa ešte nezačal, takže vám nebudú účtované žiadne poplatky. Vaša bezplatná skúšobná verzia pokračuje do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat potrebuje váš mikrofón pre hovory. Klepnite pre povolenie.",
-    "courseInviteWelcomeHint": "Váš kurz čaká. Vytvorte si účet pomocou {email}.",
-    "courseInviteSignupHint": "Váš kurz bol nastavený pre {email}.",
+    "courseInviteSetUpForHint": "Váš kurz bol nastavený pre {email}.",
     "invitedEmailFieldHint": "Toto je adresa, na ktorú bola odoslaná pozvánka na kurz.",
     "modeTipVoiceMessage": "Skúste poslať hlasovú správu: hovorené slová získavajú extra XP.",
     "modeTipWordEmoji": "Ťuknite na slovo a dajte mu emoji, aby ste získali extra XP.",
@@ -10987,5 +10985,6 @@
     "deviceStorageFailedBody": "Niečo na tomto zariadení zabránilo Pangea Chatu otvoriť uložené dáta. Klepnite na {button}. Ak to nepomôže, reštartujte zariadenie a znova otvorte Pangea Chat.",
     "owner": "Vlastník",
     "makeOwnerDescription": "Keď urobíte tohto používateľa vlastníkom, môže odstraňovať správcov a vytvárať ďalších vlastníkov, a vy to možno nebudete môcť vrátiť späť.",
-    "removeOwnerDescription": "Znížením úrovne oprávnení tohto používateľa sa odstránia oprávnenia vlastníka, takže už nebude môcť odstraňovať správcov ani vytvárať iných vlastníkov."
+    "removeOwnerDescription": "Znížením úrovne oprávnení tohto používateľa sa odstránia oprávnenia vlastníka, takže už nebude môcť odstraňovať správcov ani vytvárať iných vlastníkov.",
+    "courseInviteWelcomeHint": "Váš kurz čaká. Zaregistrujte sa alebo sa prihláste pomocou {email}."
 }

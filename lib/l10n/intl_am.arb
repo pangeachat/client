@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-21 16:04:31.516642",
+    "@@last_modified": "2026-12-22 14:28:35.190076",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2634,7 +2634,6 @@
     "practiceGrammarTypeNothingNow": "በአሁኑ ጊዜ በዚህ መንገድ የሚለማመዱት ምንም ነገር የለም። ማውራትዎን ይቀጥሉ ወይም ነገ እንደገና ይሞክሩ።",
     "grammarPractice": "ሰዋሰው ልምምድ",
     "vocabPractice": "የቃላት ልምምድ",
-    "courseInviteEmailHint": "ኮርስዎ እርስዎን እንዲያገኝ {email} ይጠቀሙ።",
     "courseInviteOtherEmailMessage": "አሁንም ኮርሱን ይቀላቀላሉ።",
     "accountPausedByCourse": "{course} የእርስዎን መለያ አግዷል። ስለዚህ ጉዳይ ለመጠየቅ፣ የኮርሱን አስተዳዳሪዎች ያግኙ።",
     "accountPausedByYourCourse": "ኮርስዎ የእርስዎን መለያ አግዷል። ስለዚህ ጉዳይ ለመጠየቅ፣ የኮርስዎን አስተዳዳሪዎች ያግኙ።",
@@ -2662,8 +2661,7 @@
     "activityCallAcceptChatRequest": "የውይይት ጥያቄ ተቀበል",
     "cancelDescriptionPlanNotStarted": "የእርስዎ የሚከፈልበት ዕቅድ ገና አልተጀመረም፣ ስለዚህ ክፍያ አይጠየቁም። የእርስዎ ነጻ የሙከራ ጊዜ እስከ {date} ይቀጥላል።",
     "callMicrophoneAskMessage": "ፓንጋያ ቻት ለጥሪዎች ማይክሮፎንዎን ይፈልጋል። ለመፍቀድ ይንኩ።",
-    "courseInviteWelcomeHint": "ኮርስዎ እየጠበቀ ነው። መለያዎን በ{email} ይፍጠሩ።",
-    "courseInviteSignupHint": "ኮርስዎ ለ{email} ተዘጋጅቷል።",
+    "courseInviteSetUpForHint": "ኮርስዎ ለ{email} ተዘጋጅቷል።",
     "invitedEmailFieldHint": "ይህ የኮርስ ግብዣዎ የተላከበት አድራሻ ነው።",
     "modeTipVoiceMessage": "የድምጽ መልዕክት ለመላክ ይሞክሩ፡ የተነገሩ ቃላት ተጨማሪ XP ያስገኛሉ።",
     "modeTipWordEmoji": "ተጨማሪ XP ለማግኘት አንድ ቃል ይንኩና ኢሞጂ ይስጡት።",
@@ -2686,5 +2684,6 @@
     "deviceStorageFailedBody": "በዚህ መሳሪያ ላይ የሆነ ነገር Pangea Chat ያስቀመጠውን ዳታ እንዳይከፍት አግዶታል። {button}ን ይንኩ። ያ ካልሰራ፣ መሳሪያዎን እንደገና ያስጀምሩ እና Pangea Chatን እንደገና ይክፈቱ።",
     "owner": "ባለቤት",
     "makeOwnerDescription": "ይህን ተጠቃሚ ባለቤት ካደረጉት በኋላ አስተዳዳሪዎችን ማስወገድ እና ሌሎች ባለቤቶችን መፍጠር ይችላሉ፣ እና ይህን ለመቀልበስ ላይችሉ ይችላሉ።",
-    "removeOwnerDescription": "የዚህን ተጠቃሚ የፍቃድ ደረጃ ዝቅ ማድረግ የባለቤትነት መብቶችን ያስወግዳል፣ ስለዚህ ከእንግዲህ አስተዳዳሪዎችን ማስወገድ ወይም ሌሎች ባለቤቶችን ማድረግ አይችሉም።"
+    "removeOwnerDescription": "የዚህን ተጠቃሚ የፍቃድ ደረጃ ዝቅ ማድረግ የባለቤትነት መብቶችን ያስወግዳል፣ ስለዚህ ከእንግዲህ አስተዳዳሪዎችን ማስወገድ ወይም ሌሎች ባለቤቶችን ማድረግ አይችሉም።",
+    "courseInviteWelcomeHint": "ኮርስዎ እየጠበቀ ነው። በ{email} ይመዝገቡ ወይም ይግቡ።"
 }

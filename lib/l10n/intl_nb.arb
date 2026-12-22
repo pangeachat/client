@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 16:04:38.084708",
+    "@@last_modified": "2026-12-22 14:28:40.551298",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10053,7 +10053,6 @@
     "practiceGrammarTypeNothingNow": "Ingenting å øve på akkurat nå. Fortsett å chatte, eller prøv igjen i morgen.",
     "grammarPractice": "Grammatikkøvelse",
     "vocabPractice": "Ordforrådsøvelse",
-    "courseInviteEmailHint": "Bruk {email} slik at kurset finner deg.",
     "courseInviteOtherEmailMessage": "Du blir fortsatt med på kurset.",
     "accountPausedByCourse": "{course} har satt kontoen din på pause. For å spørre om dette, kontakt kursets administratorer.",
     "accountPausedByYourCourse": "Kurset ditt har satt kontoen din på pause. For å spørre om dette, kontakt kursets administratorer.",
@@ -10081,8 +10080,7 @@
     "activityCallAcceptChatRequest": "Godta chatforespørsel",
     "cancelDescriptionPlanNotStarted": "Din betalte plan har ikke startet ennå, så du vil ikke bli belastet. Din gratis prøveperiode fortsetter til {date}.",
     "callMicrophoneAskMessage": "Pangea Chat trenger mikrofonen din for samtaler. Trykk for å tillate.",
-    "courseInviteWelcomeHint": "Kurset ditt venter. Opprett kontoen din med {email}.",
-    "courseInviteSignupHint": "Kurset ditt ble satt opp for {email}.",
+    "courseInviteSetUpForHint": "Kurset ditt ble satt opp for {email}.",
     "invitedEmailFieldHint": "Dette er adressen kursinvitasjonen din ble sendt til.",
     "modeTipVoiceMessage": "Prøv å sende en talemelding: talte ord gir ekstra XP.",
     "modeTipWordEmoji": "Trykk på et ord og gi det en emoji for å tjene ekstra XP.",
@@ -10105,5 +10103,6 @@
     "deviceStorageFailedBody": "Noe på denne enheten hindret Pangea Chat i å åpne dataene den lagret. Trykk på {button}. Hvis det ikke fungerer, start enheten på nytt og åpne Pangea Chat igjen.",
     "owner": "Eier",
     "makeOwnerDescription": "Når du gjør denne brukeren til eier, kan de fjerne administratorer og gjøre andre til eiere, og du kan kanskje ikke angre dette.",
-    "removeOwnerDescription": "Å senke denne brukerens tillatelsesnivå vil fjerne eierrettigheter, slik at de ikke lenger kan fjerne administratorer eller gjøre andre til eiere."
+    "removeOwnerDescription": "Å senke denne brukerens tillatelsesnivå vil fjerne eierrettigheter, slik at de ikke lenger kan fjerne administratorer eller gjøre andre til eiere.",
+    "courseInviteWelcomeHint": "Kurset ditt venter. Registrer deg eller logg inn med {email}."
 }

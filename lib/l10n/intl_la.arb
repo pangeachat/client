@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-21 16:04:36.669669",
+    "@@last_modified": "2026-12-22 14:28:39.383085",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2634,7 +2634,6 @@
     "practiceGrammarTypeNothingNow": "Nihil est quod hoc modo nunc exerceas. Perge fabulari, aut cras iterum conare.",
     "grammarPractice": "Grammatica exercitatio",
     "vocabPractice": "Vocabulorum exercitatio",
-    "courseInviteEmailHint": "Utere {email} ut cursus tuus te inveniat.",
     "courseInviteOtherEmailMessage": "Tamen cursum coniunges.",
     "accountPausedByCourse": "{course} rationem tuam intermisit. Ut de hoc quaeras, administratores cursus tui attinge.",
     "accountPausedByYourCourse": "Cursus tuus rationem tuam intermisit. Ut de hoc quaeras, administratores cursus tui attinge.",
@@ -2662,8 +2661,7 @@
     "activityCallAcceptChatRequest": "Accipe nuntium",
     "cancelDescriptionPlanNotStarted": "Consilium tuum solutum nondum inceptum est, ergo non oneraberis. Tua probatio gratuita usque ad {date} pergit.",
     "callMicrophoneAskMessage": "Pangea Chat microphono tuo ad vocandum indiget. Tange ut permittas.",
-    "courseInviteWelcomeHint": "Cursus tuus te exspectat. Rationem tuam cum {email} crea.",
-    "courseInviteSignupHint": "Cursus tuus pro {email} paratus est.",
+    "courseInviteSetUpForHint": "Cursus tuus pro {email} paratus est.",
     "invitedEmailFieldHint": "Haec est inscriptio ad quam invitatio cursus tui missa est.",
     "modeTipVoiceMessage": "Conare nuntium vocis mittere: verba dicta XP additicium merentur.",
     "modeTipWordEmoji": "Verbum tange et emoji adde ut XP additicium merearis.",
@@ -2686,5 +2684,6 @@
     "deviceStorageFailedBody": "Aliquid in hoc artificio Pangea Chat impedivit quominus data servata aperiret. Tange {button}. Si id non proficit, artificium tuum sile et Pangea Chat iterum aperi.",
     "owner": "Dominus",
     "makeOwnerDescription": "Postquam hunc usorem dominum feceris, administratores removere et alios dominos facere poterit, et hoc fortasse rescindere non poteris.",
-    "removeOwnerDescription": "Deminutio potestatis huius usoris privilegia domini auferet, ut non iam administratores removere aut alios dominos creare possint."
+    "removeOwnerDescription": "Deminutio potestatis huius usoris privilegia domini auferet, ut non iam administratores removere aut alios dominos creare possint.",
+    "courseInviteWelcomeHint": "Cursus tuus te exspectat. Inscribe te vel inire cum {email}."
 }

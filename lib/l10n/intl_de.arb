@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-21 16:04:32.251127",
+    "@@last_modified": "2026-12-22 14:28:35.830705",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -9983,7 +9983,6 @@
     "practiceGrammarTypeNothingNow": "Im Moment gibt es nichts zu üben. Chatte weiter oder versuche es morgen noch einmal.",
     "grammarPractice": "Grammatikübung",
     "vocabPractice": "Vokabelübung",
-    "courseInviteEmailHint": "Verwende {email}, damit dein Kurs dich findet.",
     "courseInviteOtherEmailMessage": "Du nimmst trotzdem am Kurs teil.",
     "accountPausedByCourse": "{course} hat dein Konto pausiert. Um dich danach zu erkundigen, kontaktiere die Administratoren des Kurses.",
     "accountPausedByYourCourse": "Dein Kurs hat dein Konto pausiert. Um dich danach zu erkundigen, kontaktiere die Administratoren deines Kurses.",
@@ -10011,8 +10010,7 @@
     "activityCallAcceptChatRequest": "Chat-Anfrage annehmen",
     "cancelDescriptionPlanNotStarted": "Ihr kostenpflichtiger Plan hat noch nicht begonnen, daher wird Ihnen nichts berechnet. Ihre kostenlose Testphase läuft noch bis zum {date}.",
     "callMicrophoneAskMessage": "Pangea Chat benötigt Ihr Mikrofon für Anrufe. Tippen Sie, um dies zuzulassen.",
-    "courseInviteWelcomeHint": "Dein Kurs wartet. Erstelle dein Konto mit {email}.",
-    "courseInviteSignupHint": "Dein Kurs wurde für {email} eingerichtet.",
+    "courseInviteSetUpForHint": "Dein Kurs wurde für {email} eingerichtet.",
     "invitedEmailFieldHint": "Dies ist die Adresse, an die deine Kurseinladung gesendet wurde.",
     "modeTipVoiceMessage": "Versuche, eine Sprachnachricht zu senden: gesprochene Wörter bringen zusätzliche XP.",
     "modeTipWordEmoji": "Tippe auf ein Wort und gib ihm ein Emoji, um zusätzliche XP zu verdienen.",
@@ -10035,5 +10033,6 @@
     "deviceStorageFailedBody": "Etwas auf diesem Gerät hat Pangea Chat daran gehindert, die gespeicherten Daten zu öffnen. Tippen Sie auf {button}. Wenn das nicht funktioniert, starten Sie Ihr Gerät neu und öffnen Sie Pangea Chat erneut.",
     "owner": "Inhaber",
     "makeOwnerDescription": "Sobald Sie diesen Benutzer zum Eigentümer ernennen, kann er Administratoren entfernen und andere Eigentümer ernennen, und Sie können dies möglicherweise nicht rückgängig machen.",
-    "removeOwnerDescription": "Durch Herabstufung der Berechtigungsstufe dieses Benutzers werden die Eigentümerrechte entzogen, sodass er keine Administratoren mehr entfernen oder andere Eigentümer ernennen kann."
+    "removeOwnerDescription": "Durch Herabstufung der Berechtigungsstufe dieses Benutzers werden die Eigentümerrechte entzogen, sodass er keine Administratoren mehr entfernen oder andere Eigentümer ernennen kann.",
+    "courseInviteWelcomeHint": "Dein Kurs wartet. Registriere dich oder melde dich mit {email} an."
 }

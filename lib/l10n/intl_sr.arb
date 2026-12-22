@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 16:04:40.917244",
+    "@@last_modified": "2026-12-22 14:28:42.238534",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10939,7 +10939,6 @@
     "practiceGrammarTypeNothingNow": "Trenutno nema ničega za vežbanje na ovaj način. Nastavite sa ćaskanjem ili pokušajte ponovo sutra.",
     "grammarPractice": "Vežbanje gramatike",
     "vocabPractice": "Vežbanje rečnika",
-    "courseInviteEmailHint": "Koristite {email} kako bi vas kurs pronašao.",
     "courseInviteOtherEmailMessage": "I dalje ćete se pridružiti kursu.",
     "accountPausedByCourse": "{course} je pauzirao vaš nalog. Da biste se raspitali o tome, kontaktirajte administratore kursa.",
     "accountPausedByYourCourse": "Vaš kurs je pauzirao vaš nalog. Da biste se raspitali o tome, kontaktirajte administratore vašeg kursa.",
@@ -10967,8 +10966,7 @@
     "activityCallAcceptChatRequest": "Prihvati zahtev za ćaskanje",
     "cancelDescriptionPlanNotStarted": "Vaš plaćeni plan još nije počeo, tako da vam neće biti naplaćeno. Vaš besplatni probni period traje do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat-u je potreban vaš mikrofon za pozive. Dodirnite da biste dozvolili.",
-    "courseInviteWelcomeHint": "Vaš kurs čeka. Kreirajte nalog sa {email}.",
-    "courseInviteSignupHint": "Vaš kurs je podešen za {email}.",
+    "courseInviteSetUpForHint": "Vaš kurs je podešen za {email}.",
     "invitedEmailFieldHint": "Ovo je adresa na koju je poslata pozivnica za vaš kurs.",
     "modeTipVoiceMessage": "Pokušajte da pošaljete glasovnu poruku: izgovorene reči donose dodatni XP.",
     "modeTipWordEmoji": "Dodirnite reč i dajte joj emotikon da biste zaradili dodatni XP.",
@@ -10991,5 +10989,6 @@
     "deviceStorageFailedBody": "Nešto na ovom uređaju je sprečilo Pangea Chat da otvori sačuvane podatke. Dodirnite {button}. Ako to ne uspe, ponovo pokrenite uređaj i ponovo otvorite Pangea Chat.",
     "owner": "Vlasnik",
     "makeOwnerDescription": "Kada ovog korisnika učinite vlasnikom, on može uklanjati administratore i postavljati druge vlasnike, a vi možda nećete moći da poništite ovu radnju.",
-    "removeOwnerDescription": "Smanjenje nivoa dozvola ovog korisnika će ukloniti privilegije vlasnika, tako da više neće moći da uklanja administratore ili da postavlja druge vlasnike."
+    "removeOwnerDescription": "Smanjenje nivoa dozvola ovog korisnika će ukloniti privilegije vlasnika, tako da više neće moći da uklanja administratore ili da postavlja druge vlasnike.",
+    "courseInviteWelcomeHint": "Vaš kurs čeka. Prijavite se ili se ulogujte sa {email}."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 16:04:34.959210",
+    "@@last_modified": "2026-12-22 14:28:38.080640",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10069,7 +10069,6 @@
     "practiceGrammarTypeNothingNow": "Tidak ada yang bisa dilatih dengan cara ini sekarang. Teruslah mengobrol, atau coba lagi besok.",
     "grammarPractice": "Latihan tata bahasa",
     "vocabPractice": "Latihan kosakata",
-    "courseInviteEmailHint": "Gunakan {email} agar kursus Anda dapat menemukan Anda.",
     "courseInviteOtherEmailMessage": "Anda akan tetap bergabung dengan kursus.",
     "accountPausedByCourse": "{course} telah menjeda akun Anda. Untuk menanyakannya, hubungi admin kursus.",
     "accountPausedByYourCourse": "Kursus Anda telah menjeda akun Anda. Untuk menanyakannya, hubungi admin kursus Anda.",
@@ -10097,8 +10096,7 @@
     "activityCallAcceptChatRequest": "Terima permintaan obrolan",
     "cancelDescriptionPlanNotStarted": "Paket berbayar Anda belum dimulai, jadi Anda tidak akan dikenakan biaya. Uji coba gratis Anda berlanjut hingga {date}.",
     "callMicrophoneAskMessage": "Pangea Chat memerlukan mikrofon Anda untuk panggilan. Ketuk untuk mengizinkan.",
-    "courseInviteWelcomeHint": "Kursus Anda sudah menunggu. Buat akun Anda dengan {email}.",
-    "courseInviteSignupHint": "Kursus Anda telah disiapkan untuk {email}.",
+    "courseInviteSetUpForHint": "Kursus Anda telah disiapkan untuk {email}.",
     "invitedEmailFieldHint": "Ini adalah alamat tempat undangan kursus Anda dikirim.",
     "modeTipVoiceMessage": "Coba kirim pesan suara: kata-kata yang diucapkan akan mendapatkan XP ekstra.",
     "modeTipWordEmoji": "Ketuk sebuah kata dan berikan emoji untuk mendapatkan XP ekstra.",
@@ -10121,5 +10119,6 @@
     "deviceStorageFailedBody": "Ada sesuatu di perangkat ini yang menghentikan Pangea Chat untuk membuka data yang disimpannya. Ketuk {button}. Jika itu tidak berhasil, mulai ulang perangkat Anda dan buka Pangea Chat lagi.",
     "owner": "Pemilik",
     "makeOwnerDescription": "Setelah Anda menjadikan pengguna ini pemilik, mereka dapat menghapus admin dan menjadikan orang lain pemilik, dan Anda mungkin tidak dapat membatalkan ini.",
-    "removeOwnerDescription": "Menurunkan tingkat izin pengguna ini akan menghapus hak istimewa pemilik, sehingga mereka tidak dapat lagi menghapus admin atau menjadikan orang lain pemilik."
+    "removeOwnerDescription": "Menurunkan tingkat izin pengguna ini akan menghapus hak istimewa pemilik, sehingga mereka tidak dapat lagi menghapus admin atau menjadikan orang lain pemilik.",
+    "courseInviteWelcomeHint": "Kursus Anda menunggu. Daftar atau masuk dengan {email}."
 }

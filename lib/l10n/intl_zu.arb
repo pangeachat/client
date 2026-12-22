@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-21 16:04:43.333720",
+    "@@last_modified": "2026-12-22 14:28:44.113523",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2634,7 +2634,6 @@
     "practiceGrammarTypeNothingNow": "Akukho ongakuzijwayeza ngale ndlela okwamanje. Qhubeka uxoxe, noma uzame futhi kusasa.",
     "grammarPractice": "Ukuzijwayeza uhlelo lolimi",
     "vocabPractice": "Ukuzijwayeza amagama",
-    "courseInviteEmailHint": "Sebenzisa {email} ukuze ikhosi yakho ikuthole.",
     "courseInviteOtherEmailMessage": "Usazojoyina ikhosi.",
     "accountPausedByCourse": "{course} imise okwesikhashana i-akhawunti yakho. Ukuze ubuzise ngakho, thintana nabaphathi bekhosi.",
     "accountPausedByYourCourse": "Ikhosi yakho imise okwesikhashana i-akhawunti yakho. Ukuze ubuzise ngakho, thintana nabaphathi bekhosi yakho.",
@@ -2662,8 +2661,7 @@
     "activityCallAcceptChatRequest": "Yamukela isicelo sokuxoxa",
     "cancelDescriptionPlanNotStarted": "Uhlelo lwakho olukhokhelwayo alukaqali okwamanje, ngakho-ke ngeke ukhokhiswe. Isivivinyo sakho samahhala siyaqhubeka kuze kube u-{date}.",
     "callMicrophoneAskMessage": "I-Pangea Chat idinga imakrofoni yakho ukuze ushaye izingcingo. Thepha ukuze uyivumele.",
-    "courseInviteWelcomeHint": "Isifundo sakho silindile. Dala i-akhawunti yakho nge-{email}.",
-    "courseInviteSignupHint": "Isifundo sakho sisethwele {email}.",
+    "courseInviteSetUpForHint": "Isifundo sakho sisethwele {email}.",
     "invitedEmailFieldHint": "Lena ikheli okuthunyelwe kulo isimemo sakho sesifundo.",
     "modeTipVoiceMessage": "Zama ukuthumela umlayezo wezwi: amagama akhulunywayo athola i-XP eyengeziwe.",
     "modeTipWordEmoji": "Thepha igama bese ulinika i-emoji ukuze uthole i-XP eyengeziwe.",
@@ -2686,5 +2684,6 @@
     "deviceStorageFailedBody": "Okuthile kule divayisi kuvimbele i-Pangea Chat ukuthi ingavuli idatha eyigcinile. Thepha u-{button}. Uma lokho kungasebenzi, qala kabusha idivayisi yakho bese uvula i-Pangea Chat futhi.",
     "owner": "Umnikazi",
     "makeOwnerDescription": "Uma usumenzile lo msebenzisi umnikazi, angasusa abaphathi futhi enze abanye abanikazi, futhi ungase ungakwazi ukukuhlehlisa lokhu.",
-    "removeOwnerDescription": "Ukwehlisa izinga lemvume lalo msebenzisi kuzosusa amalungelo omnikazi, ngakho ngeke esakwazi ukususa abaphathi noma enze abanye abanikazi."
+    "removeOwnerDescription": "Ukwehlisa izinga lemvume lalo msebenzisi kuzosusa amalungelo omnikazi, ngakho ngeke esakwazi ukususa abaphathi noma enze abanye abanikazi.",
+    "courseInviteWelcomeHint": "Isifundo sakho silindile. Bhalisa noma ungene ngemvume nge-{email}."
 }

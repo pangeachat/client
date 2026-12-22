@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-21 16:04:32.190852",
+    "@@last_modified": "2026-12-22 14:28:35.772294",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2634,7 +2634,6 @@
     "practiceGrammarTypeNothingNow": "Nunda da praticà cusì per avà. Cuntinuvate à chjachjarà, o riprovate dumane.",
     "grammarPractice": "Pratica di grammatica",
     "vocabPractice": "Pratica di vucabulariu",
-    "courseInviteEmailHint": "Aduprate {email} per chì u vostru corsu vi trovi.",
     "courseInviteOtherEmailMessage": "Vi unirete sempre à u corsu.",
     "accountPausedByCourse": "{course} hà messu in pausa u vostru contu. Per dumandà, cuntattate l'amministratori di u corsu.",
     "accountPausedByYourCourse": "U vostru corsu hà messu in pausa u vostru contu. Per dumandà, cuntattate l'amministratori di u vostru corsu.",
@@ -2662,8 +2661,7 @@
     "activityCallAcceptChatRequest": "Accetta a dumanda di chjachjarata",
     "cancelDescriptionPlanNotStarted": "U vostru pianu pagatu ùn hè ancu principiatu, dunque ùn vi sarà micca addebitatu. A vostra prova gratuita cuntinueghja finu à u {date}.",
     "callMicrophoneAskMessage": "Pangea Chat hà bisognu di u vostru microfonu per e chjame. Toccate per permette.",
-    "courseInviteWelcomeHint": "U vostru corsu aspetta. Create u vostru contu cù {email}.",
-    "courseInviteSignupHint": "U vostru corsu hè statu stallatu per {email}.",
+    "courseInviteSetUpForHint": "U vostru corsu hè statu stallatu per {email}.",
     "invitedEmailFieldHint": "Questa hè l'indirizzu à u quale hè stata inviata a vostra invitazione à u corsu.",
     "modeTipVoiceMessage": "Pruvate à mandà un messagiu vocale: e parolle parlate guadagnanu XP in più.",
     "modeTipWordEmoji": "Toccate una parolla è date li un emoji per guadagnà XP in più.",
@@ -2686,5 +2684,6 @@
     "deviceStorageFailedBody": "Qualcosa nant'à stu dispusitivu hà impeditu à Pangea Chat d'apre i dati ch'ellu avia salvatu. Toccate {button}. S'ellu ùn funziona micca, riavviate u vostru dispusitivu è riaprite Pangea Chat.",
     "owner": "Pruprietariu",
     "makeOwnerDescription": "Una volta fattu stu utilizatore un pruprietariu, pò caccià l'amministratori è fà altri pruprietari, è pudete micca esse capace di annullà questu.",
-    "removeOwnerDescription": "Abbassà u livellu di permessu di st'utilizatore cacciarà i privilegi di pruprietariu, cusì ùn puderà più caccià l'amministratori o fà altri pruprietarii."
+    "removeOwnerDescription": "Abbassà u livellu di permessu di st'utilizatore cacciarà i privilegi di pruprietariu, cusì ùn puderà più caccià l'amministratori o fà altri pruprietarii.",
+    "courseInviteWelcomeHint": "U vostru corsu aspetta. Arregistratevi o cunnettatevi cù {email}."
 }

@@ -1325,7 +1325,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-21 16:04:34.778623",
+    "@@last_modified": "2026-12-22 14:28:38.232086",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10926,7 +10926,6 @@
     "practiceGrammarTypeNothingNow": "Nihil a practicar de iste maniera nunc. Continua a chatear, o reprova deman.",
     "grammarPractice": "Practica de grammatica",
     "vocabPractice": "Practica de vocabulario",
-    "courseInviteEmailHint": "Usa {email} pro que tu curso te trova.",
     "courseInviteOtherEmailMessage": "Tu adhuc adherera al curso.",
     "accountPausedByCourse": "{course} ha pausate tu conto. Pro questionar super illo, contacta le administratores del curso.",
     "accountPausedByYourCourse": "Tu curso ha pausate tu conto. Pro questionar super illo, contacta le administratores de tu curso.",
@@ -10954,8 +10953,7 @@
     "activityCallAcceptChatRequest": "Acceptar requesta de chat",
     "cancelDescriptionPlanNotStarted": "Vostre plano pagate non ha ancora comenciate, dunque vos non essera cargate. Vostre prova gratuite continua usque a le {date}.",
     "callMicrophoneAskMessage": "Pangea Chat necessita de tu microphono pro appellar. Tappa pro permitter lo.",
-    "courseInviteWelcomeHint": "Tu curso te attende. Crea tu conto con {email}.",
-    "courseInviteSignupHint": "Tu curso esseva configurate pro {email}.",
+    "courseInviteSetUpForHint": "Tu curso esseva configurate pro {email}.",
     "invitedEmailFieldHint": "Isto es le adresse a que tu invitation al curso esseva inviate.",
     "modeTipVoiceMessage": "Prova a inviar un message vocal: parolas parlate gania XP extra.",
     "modeTipWordEmoji": "Tocca un parola e da le un emoji pro ganiar XP extra.",
@@ -10978,5 +10976,6 @@
     "deviceStorageFailedBody": "Alicun cosa in iste apparato impediva Pangea Chat de aperir le datos que illo habeva salvate. Tocca {button}. Si isto non functiona, reinicia tu apparato e aperi Pangea Chat de novo.",
     "owner": "Proprietario",
     "makeOwnerDescription": "Un vice que tu face iste usator un proprietario, ille pote remover administratores e facer altere proprietarios, e tu poterea non esser capace de disface isto.",
-    "removeOwnerDescription": "Reducente le nivello de permission de iste usator removeva le privilegios de proprietario, assi illes non potera plus remover administratores o facer altere proprietarios."
+    "removeOwnerDescription": "Reducente le nivello de permission de iste usator removeva le privilegios de proprietario, assi illes non potera plus remover administratores o facer altere proprietarios.",
+    "courseInviteWelcomeHint": "Tu curso te attende. Registra te o aperi session con {email}."
 }

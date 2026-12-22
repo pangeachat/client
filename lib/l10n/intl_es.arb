@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-21 16:04:32.937440",
+    "@@last_modified": "2026-12-22 14:28:36.402111",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8269,7 +8269,6 @@
     "practiceGrammarTypeNothingNow": "No hay nada que practicar de esta manera ahora mismo. Sigue chateando o inténtalo de nuevo mañana.",
     "grammarPractice": "Práctica de gramática",
     "vocabPractice": "Práctica de vocabulario",
-    "courseInviteEmailHint": "Usa {email} para que tu curso te encuentre.",
     "courseInviteOtherEmailMessage": "De todas formas te unirás al curso.",
     "accountPausedByCourse": "{course} ha pausado tu cuenta. Para preguntar al respecto, contacta a los administradores del curso.",
     "accountPausedByYourCourse": "Tu curso ha pausado tu cuenta. Para preguntar al respecto, contacta a los administradores de tu curso.",
@@ -8297,8 +8296,7 @@
     "activityCallAcceptChatRequest": "Aceptar solicitud de chat",
     "cancelDescriptionPlanNotStarted": "Tu plan de pago aún no ha comenzado, por lo que no se te cobrará. Tu prueba gratuita continúa hasta el {date}.",
     "callMicrophoneAskMessage": "Pangea Chat necesita tu micrófono para las llamadas. Toca para permitirlo.",
-    "courseInviteWelcomeHint": "Tu curso te espera. Crea tu cuenta con {email}.",
-    "courseInviteSignupHint": "Tu curso se configuró para {email}.",
+    "courseInviteSetUpForHint": "Tu curso se configuró para {email}.",
     "invitedEmailFieldHint": "Esta es la dirección a la que se envió la invitación a tu curso.",
     "modeTipVoiceMessage": "Intenta enviar un mensaje de voz: las palabras habladas ganan XP extra.",
     "modeTipWordEmoji": "Toca una palabra y ponle un emoji para ganar XP extra.",
@@ -8321,5 +8319,6 @@
     "deviceStorageFailedBody": "Algo en este dispositivo impidió que Pangea Chat abriera los datos que guardó. Toca {button}. Si eso no funciona, reinicia tu dispositivo y abre Pangea Chat de nuevo.",
     "owner": "Propietario",
     "makeOwnerDescription": "Una vez que hagas a este usuario propietario, podrá eliminar administradores y nombrar a otros propietarios, y es posible que no puedas deshacer esto.",
-    "removeOwnerDescription": "Al bajar el nivel de permisos de este usuario, se eliminarán los privilegios de propietario, por lo que ya no podrá eliminar administradores ni nombrar a otros propietarios."
+    "removeOwnerDescription": "Al bajar el nivel de permisos de este usuario, se eliminarán los privilegios de propietario, por lo que ya no podrá eliminar administradores ni nombrar a otros propietarios.",
+    "courseInviteWelcomeHint": "Tu curso te espera. Regístrate o inicia sesión con {email}."
 }

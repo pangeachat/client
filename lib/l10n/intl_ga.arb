@@ -3512,7 +3512,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-21 16:04:33.565113",
+    "@@last_modified": "2026-12-22 14:28:36.867958",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10007,7 +10007,6 @@
     "practiceGrammarTypeNothingNow": "Níl aon rud le cleachtadh ar an mbealach seo faoi láthair. Lean ort ag comhrá, nó bain triail eile as amárach.",
     "grammarPractice": "Cleachtadh gramadaí",
     "vocabPractice": "Cleachtadh foclóra",
-    "courseInviteEmailHint": "Úsáid {email} ionas go bhfaighidh do chúrsa thú.",
     "courseInviteOtherEmailMessage": "Rachaidh tú isteach sa chúrsa fós.",
     "accountPausedByCourse": "Chuir {course} do chuntas ar sos. Chun fiosrú faoi, déan teagmháil le riarthóirí an chúrsa.",
     "accountPausedByYourCourse": "Chuir do chúrsa do chuntas ar sos. Chun fiosrú faoi, déan teagmháil le riarthóirí do chúrsa.",
@@ -10035,8 +10034,7 @@
     "activityCallAcceptChatRequest": "Glac le hiarraidh comhrá",
     "cancelDescriptionPlanNotStarted": "Níl do phlean íoctha tosaithe fós, mar sin ní ghearrfar táille ort. Leanfaidh do thriail saor in aisce go dtí an {date}.",
     "callMicrophoneAskMessage": "Teastaíonn do mhicreafón ó Pangea Chat le haghaidh glaonna. Tapáil chun é a cheadú.",
-    "courseInviteWelcomeHint": "Tá do chúrsa ag fanacht. Cruthaigh do chuntas le {email}.",
-    "courseInviteSignupHint": "Socraíodh do chúrsa do {email}.",
+    "courseInviteSetUpForHint": "Socraíodh do chúrsa do {email}.",
     "invitedEmailFieldHint": "Seo an seoladh ar seoladh cuireadh do chúrsa chuige.",
     "modeTipVoiceMessage": "Bain triail as teachtaireacht ghutha a sheoladh: tuilleann focail labhartha XP breise.",
     "modeTipWordEmoji": "Beartaigh ar fhocal agus tabhair meangadh gáire dó chun XP breise a thuilleamh.",
@@ -10059,5 +10057,6 @@
     "deviceStorageFailedBody": "Chuir rud éigin ar an ngléas seo cosc ar Pangea Chat na sonraí a shábháil sé a oscailt. Tapáil {button}. Mura n-oibríonn sé sin, atosaigh do ghléas agus oscail Pangea Chat arís.",
     "owner": "Úinéir",
     "makeOwnerDescription": "Nuair a dhéanann tú úinéir den úsáideoir seo, is féidir leo riarthóirí a bhaint agus úinéirí eile a dhéanamh, agus b'fhéidir nach mbeidh tú in ann é seo a chealú.",
-    "removeOwnerDescription": "Má íslítear leibhéal ceada an úsáideora seo, bainfear pribhléidí an úinéara de, ionas nach mbeidh siad in ann riarthóirí a bhaint ná úinéirí eile a dhéanamh a thuilleadh."
+    "removeOwnerDescription": "Má íslítear leibhéal ceada an úsáideora seo, bainfear pribhléidí an úinéara de, ionas nach mbeidh siad in ann riarthóirí a bhaint ná úinéirí eile a dhéanamh a thuilleadh.",
+    "courseInviteWelcomeHint": "Tá do chúrsa ag fanacht. Cláraigh nó logáil isteach le {email}."
 }

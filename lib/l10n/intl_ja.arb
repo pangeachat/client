@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-21 16:04:36.358174",
+    "@@last_modified": "2026-12-22 14:28:38.659327",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10759,7 +10759,6 @@
     "practiceGrammarTypeNothingNow": "現在、この方法で練習できるものはありません。チャットを続けるか、明日もう一度お試しください。",
     "grammarPractice": "文法練習",
     "vocabPractice": "語彙練習",
-    "courseInviteEmailHint": "コースであなたを見つけられるように、{email}を使用してください。",
     "courseInviteOtherEmailMessage": "それでもコースに参加できます。",
     "accountPausedByCourse": "{course}によりアカウントが一時停止されました。詳細については、コースの管理者に問い合わせてください。",
     "accountPausedByYourCourse": "コースによりアカウントが一時停止されました。詳細については、コースの管理者に問い合わせてください。",
@@ -10787,8 +10786,7 @@
     "activityCallAcceptChatRequest": "チャットリクエストを承認",
     "cancelDescriptionPlanNotStarted": "有料プランはまだ開始されていないため、料金は請求されません。無料トライアルは{date}まで継続されます。",
     "callMicrophoneAskMessage": "通話にはマイクが必要です。タップして許可してください。",
-    "courseInviteWelcomeHint": "コースの準備ができました。{email}でアカウントを作成してください。",
-    "courseInviteSignupHint": "コースは{email}で設定されました。",
+    "courseInviteSetUpForHint": "コースは{email}で設定されました。",
     "invitedEmailFieldHint": "これはコースの招待状が送信されたアドレスです。",
     "modeTipVoiceMessage": "音声メッセージを送ってみましょう。話した言葉で追加XPを獲得できます。",
     "modeTipWordEmoji": "単語をタップして絵文字を付けると、追加XPを獲得できます。",
@@ -10811,5 +10809,6 @@
     "deviceStorageFailedBody": "このデバイスで何らかの問題が発生し、Pangea Chatが保存したデータを開けませんでした。{button}をタップしてください。うまくいかない場合は、デバイスを再起動してPangea Chatをもう一度開いてください。",
     "owner": "オーナー",
     "makeOwnerDescription": "このユーザーをオーナーにすると、管理者を削除したり、他のオーナーを任命したりできるようになります。この操作は元に戻せない場合があります。",
-    "removeOwnerDescription": "このユーザーの権限レベルを下げると、所有者権限が削除され、管理者を削除したり、他の所有者を作成したりできなくなります。"
+    "removeOwnerDescription": "このユーザーの権限レベルを下げると、所有者権限が削除され、管理者を削除したり、他の所有者を作成したりできなくなります。",
+    "courseInviteWelcomeHint": "コースがあなたを待っています。{email}でサインアップまたはログインしてください。"
 }

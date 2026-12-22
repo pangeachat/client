@@ -18,6 +18,7 @@ import 'package:fluffychat/features/student_invitations/pending_claims.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims_flow.dart';
 import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/courses/private/course_code_page.dart';
 import '../../pangea/sentry_capture_harness.dart';
@@ -418,6 +419,72 @@ void main() {
       'invitation_id': inv,
       'access_code': 'abc2def',
     });
+  });
+
+  // #10105: the welcome screen, the sign-up page's card and its form each show
+  // the hint, and the claim hint is rate-limited per network address.
+  test('a hint is asked for once, and again after an ask failed', () async {
+    var status = 500;
+    routes['GET $prefix/student_invitations/hint'] = (_) => json(status, {
+      'course_name': 'Spanish 101',
+      'invited_email': 'ana@school.edu',
+    });
+    final lookUp = api();
+
+    await expectLater(
+      lookUp.hint(const PendingInvitation(inv)),
+      throwsA(isA<PangeaHttpException>()),
+    );
+    status = 200;
+    final first = await lookUp.hint(const PendingInvitation(inv));
+    final again = await lookUp.hint(const PendingInvitation(inv));
+
+    expect(again, same(first));
+    expect(sent, hasLength(2));
+  });
+
+  test('asks made at the same time share one request', () async {
+    routes['GET $prefix/student_invitations/hint'] = (_) => json(200, {
+      'course_name': 'Spanish 101',
+      'invited_email': 'ana@school.edu',
+    });
+    final lookUp = api();
+
+    final first = lookUp.hint(const PendingInvitation(inv));
+    final second = lookUp.hint(const PendingInvitation(inv));
+    expect(second, same(first));
+    await first;
+
+    expect(sent, hasLength(1));
+  });
+
+  // A withdrawn or used invitation soon shows as gone.
+  test(
+    'a hint is asked for again once its answer is no longer fresh',
+    () async {
+      routes['GET $prefix/student_invitations/hint'] = (_) => json(200, {
+        'course_name': 'Spanish 101',
+        'invited_email': 'ana@school.edu',
+      });
+      final lookUp = StudentInvitationApi(
+        httpClient: module,
+        homeserver: Uri.parse(homeserver),
+        hintFreshFor: Duration.zero,
+      );
+
+      final first = await lookUp.hint(const PendingInvitation(inv));
+      final again = await lookUp.hint(const PendingInvitation(inv));
+
+      expect(again, isNot(same(first)));
+      expect(sent, hasLength(2));
+    },
+  );
+
+  test('the signed-out pages share one look-up', () {
+    expect(
+      StudentInvitationApi.signedOut(),
+      same(StudentInvitationApi.signedOut()),
+    );
   });
 
   test('no email or Matrix id is ever put in a request URL', () async {

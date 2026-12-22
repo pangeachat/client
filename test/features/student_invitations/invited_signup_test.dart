@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
@@ -67,38 +68,43 @@ void main() {
     200,
   );
 
-  Widget signupPage({bool withEmail = false, MockClientHandler? answer}) =>
-      MaterialApp(
-        localizationsDelegates: L10n.localizationsDelegates,
-        supportedLocales: L10n.supportedLocales,
-        // The app's fields have an outline, with the label across its top.
-        builder: (context, child) => Theme(
-          data: FluffyThemes.buildTheme(
-            context,
-            Brightness.light,
-            Colors.deepPurple,
-          ),
-          child: child!,
-        ),
-        home: SignupPage(
-          withEmail: withEmail,
-          invitationApi: StudentInvitationApi(
-            homeserver: Uri.parse('https://matrix.example.org'),
-            httpClient: MockClient(answer ?? (_) async => hint),
-          ),
-        ),
-      );
-
-  Widget landing({MockClientHandler? answer}) => MaterialApp(
-    localizationsDelegates: L10n.localizationsDelegates,
-    supportedLocales: L10n.supportedLocales,
-    home: LoginOrSignupView(
-      invitationApi: StudentInvitationApi(
+  StudentInvitationApi lookUp([MockClientHandler? answer]) =>
+      StudentInvitationApi(
         homeserver: Uri.parse('https://matrix.example.org'),
         httpClient: MockClient(answer ?? (_) async => hint),
+      );
+
+  Widget app(Widget home) => MaterialApp(
+    localizationsDelegates: L10n.localizationsDelegates,
+    supportedLocales: L10n.supportedLocales,
+    // The app's theme: fields have an outline, with the label across its top,
+    // and buttons are the app's size.
+    builder: (context, child) => Theme(
+      data: FluffyThemes.buildTheme(
+        context,
+        Brightness.light,
+        Colors.deepPurple,
       ),
+      child: child!,
     ),
+    home: home,
   );
+
+  Widget signupPage({
+    bool withEmail = false,
+    MockClientHandler? answer,
+    StudentInvitationApi? api,
+  }) => app(
+    SignupPage(withEmail: withEmail, invitationApi: api ?? lookUp(answer)),
+  );
+
+  Widget landing({MockClientHandler? answer, StudentInvitationApi? api}) =>
+      app(LoginOrSignupView(invitationApi: api ?? lookUp(answer)));
+
+  /// Text a person sees and a screen reader reads: a line that keeps its room
+  /// while hidden is neither.
+  Finder shown(String text) =>
+      find.bySemanticsLabel(RegExp(RegExp.escape(text)));
 
   // The carousel autoplays on a timer, so the landing is torn down before
   // each landing test ends.
@@ -134,6 +140,131 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('a link opened while the landing is up shows its card at once', (
+    tester,
+  ) async {
+    await SpaceCodeRepo.clearPendingInvitation();
+    await pumpLanding(tester, landing());
+    expect(find.byType(InvitationNotice), findsNothing);
+
+    await SpaceCodeRepo.setPendingInvitation(pending);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('Join Spanish 101'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  // #10105: Get started and Login keep their place in the tree when the card
+  // comes or goes, so keyboard and screen-reader focus on them stays.
+  for (final appears in [true, false]) {
+    testWidgets('focus on Login stays when the card '
+        '${appears ? 'appears' : 'goes away'}', (tester) async {
+      final answer = Completer<http.Response>();
+      if (appears) await SpaceCodeRepo.clearPendingInvitation();
+      await pumpLanding(tester, landing(answer: (_) => answer.future));
+      Focus.of(tester.element(find.text('Login to my account'))).requestFocus();
+      await tester.pump();
+      final focused = FocusManager.instance.primaryFocus;
+      expect(focused, isNotNull);
+
+      if (appears) await SpaceCodeRepo.setPendingInvitation(pending);
+      answer.complete(appears ? hint : http.Response('{}', 404));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      expect(
+        find.byType(InvitationNotice),
+        appears ? findsOneWidget : findsNothing,
+      );
+      expect(FocusManager.instance.primaryFocus, same(focused));
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
+  // #10105: the card takes its room from the carousel, never from Get started
+  // and Login, and scrolls when the whole space above them is too short.
+  final crowded = {
+    const Size(375, 667): 2.0,
+    const Size(393, 852): 2.0,
+    const Size(844, 390): 1.0,
+    const Size(683, 325): 1.0,
+  };
+  for (final MapEntry(key: window, value: textSize) in crowded.entries) {
+    testWidgets('the card keeps Get started and Login on a '
+        '${window.width.round()}x${window.height.round()} screen with text at '
+        '${textSize}x', (tester) async {
+      tester.view.physicalSize = window;
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = textSize;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+      await pumpLanding(tester, landing());
+
+      expect(tester.takeException(), isNull);
+      final getStarted = tester.getRect(
+        find.widgetWithText(ElevatedButton, 'Get started'),
+      );
+      final login = tester.getRect(
+        find.widgetWithText(ElevatedButton, 'Login to my account'),
+      );
+      expect(getStarted.top, greaterThanOrEqualTo(0));
+      expect(login.bottom, lessThanOrEqualTo(window.height));
+      final title = tester.getRect(find.text('Join Spanish 101'));
+      expect(title.top, greaterThanOrEqualTo(0));
+      expect(title.bottom, lessThanOrEqualTo(getStarted.top));
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
+  // #10105: the card keeps the room of its address line while the hint loads,
+  // so on a crowded screen the carousel is not shown and then taken away.
+  testWidgets('the carousel is not taken away when the course details '
+      'arrive', (tester) async {
+    tester.view.physicalSize = const Size(375, 667);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final answer = Completer<http.Response>();
+    await pumpLanding(tester, landing(answer: (_) => answer.future));
+    final carousels = find.byType(CarouselSlider).evaluate().length;
+    final loading = tester.getSize(find.byType(InvitationNotice)).height;
+
+    answer.complete(hint);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    expect(find.text('Join Spanish 101'), findsOneWidget);
+    expect(
+      find.byType(CarouselSlider).evaluate().length,
+      greaterThanOrEqualTo(carousels),
+    );
+    expect(
+      tester.getSize(find.byType(InvitationNotice)).height,
+      lessThanOrEqualTo(loading),
+    );
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  // #10105: the landing, the sign-up page's card and its form each show the
+  // hint, and the claim hint is rate-limited per network address.
+  testWidgets('the landing and the sign-up pages ask for the hint once', (
+    tester,
+  ) async {
+    var asked = 0;
+    final api = lookUp((_) async {
+      asked++;
+      return hint;
+    });
+    await pumpLanding(tester, landing(api: api));
+    await tester.pumpWidget(signupPage(api: api));
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(signupPage(withEmail: true, api: api));
+    await tester.pumpAndSettle();
+
+    expect(find.text(invited), findsOneWidget);
+    expect(asked, 1);
+  });
+
   Future<void> pumpEmailForm(WidgetTester tester) async {
     await tester.pumpWidget(signupPage(withEmail: true));
     await tester.pumpAndSettle();
@@ -156,46 +287,62 @@ void main() {
 
   // #10105: a line under the field says why the invited address is there,
   // and becomes a warning, never an error, once another address is typed.
+  // Both keep their room, so the field stays where it is, and the warning is
+  // announced as it appears.
   testWidgets('the email field explains the invited address and warns, '
       'without blocking, about another one', (tester) async {
+    const why = 'This is the address your course invitation was sent to.';
+    const approval =
+        "You'll still join the course, but your teacher will need to approve "
+        'this address.';
+    final email = find.byType(TextFormField).at(1);
     await pumpEmailForm(tester);
-    expect(
-      find.text('This is the address your course invitation was sent to.'),
-      findsOneWidget,
-    );
-
-    await tester.enterText(find.byType(TextFormField).at(1), 'ana@gmail.com');
+    await tester.enterText(email, invited);
     await tester.pump();
-    expect(
-      find.text('This is the address your course invitation was sent to.'),
-      findsNothing,
-    );
-    expect(
-      find.text(
-        "Not using $invited? You'll still join the course, but your teacher "
-        'will need to approve this address.',
-      ),
-      findsOneWidget,
-    );
-    expect(find.byIcon(Icons.warning_amber_rounded), findsOneWidget);
+    final field = tester.getRect(email);
+    expect(shown(why), findsOneWidget);
+    expect(shown(approval), findsNothing);
 
-    await tester.enterText(find.byType(TextFormField).at(1), invited);
+    await tester.enterText(email, 'ana@gmail.com');
     await tester.pump();
-    expect(find.byIcon(Icons.warning_amber_rounded), findsNothing);
+    expect(shown(why), findsNothing);
+    expect(shown('Not using $invited?'), findsOneWidget);
+    expect(shown(approval), findsOneWidget);
+    expect(
+      tester.getSemantics(find.text('Not using $invited?')),
+      isSemantics(isLiveRegion: true),
+    );
+    expect(tester.getRect(email), field);
+
+    await tester.enterText(email, '');
+    await tester.pump();
+    expect(shown(why), findsNothing);
+    expect(shown(approval), findsNothing);
+    expect(tester.getRect(email), field);
+
+    await tester.enterText(email, invited);
+    await tester.pump();
+    expect(shown(why), findsOneWidget);
+    expect(shown(approval), findsNothing);
+    expect(tester.getRect(email), field);
   });
 
-  testWidgets('a late answer leaves a typed address alone', (tester) async {
+  testWidgets('a late answer leaves a typed address alone, and warns about it '
+      'at once', (tester) async {
     final answer = Completer<http.Response>();
     await tester.pumpWidget(
       signupPage(withEmail: true, answer: (_) => answer.future),
     );
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField).at(1), 'ana@gmail.com');
+    // The typed address is drawn before the answer comes.
+    await tester.pumpAndSettle();
     answer.complete(hint);
     await tester.pumpAndSettle();
 
     expect(find.text('ana@gmail.com'), findsOneWidget);
     expect(find.text(invited), findsNothing);
+    expect(shown('Not using $invited?'), findsOneWidget);
   });
 
   testWidgets(
@@ -206,8 +353,9 @@ void main() {
       await pumpEmailForm(tester);
       await submit(tester, email: 'ana@gmail.com');
 
-      expect(find.text('Not using $invited?'), findsOneWidget);
+      expect(find.text('Continue anyway'), findsOneWidget);
       // Once in the question, once in the warning under the field.
+      expect(find.text('Not using $invited?'), findsNWidgets(2));
       expect(
         find.textContaining('your teacher will need to approve this address'),
         findsNWidgets(2),
@@ -215,7 +363,7 @@ void main() {
       await tester.tapAt(const Offset(5, 5));
       await tester.pumpAndSettle();
 
-      expect(find.text('Not using $invited?'), findsNothing);
+      expect(find.text('Continue anyway'), findsNothing);
       expect(find.text('ana@gmail.com'), findsOneWidget);
       expect(signupStarted, isFalse);
     },
@@ -230,7 +378,7 @@ void main() {
       await tester.tapAt(const Offset(5, 5));
       await tester.pumpAndSettle();
 
-      expect(find.text('Not using $invited?'), findsNothing);
+      expect(find.text('Continue anyway'), findsNothing);
       expect(signupStarted, isFalse);
     },
   );
@@ -266,7 +414,7 @@ void main() {
     await pumpEmailForm(tester);
     await submit(tester, email: 'Ana@School.edu');
 
-    expect(find.text('Not using $invited?'), findsNothing);
+    expect(find.text('Continue anyway'), findsNothing);
     expect(signupStarted, isTrue);
     await tester.pumpAndSettle();
   });
@@ -401,22 +549,20 @@ void main() {
       await pumpLanding(tester, landing());
       expect(find.text('Join Spanish 101'), findsOneWidget);
       expect(
-        find.text('Your course is waiting. Create your account with $invited.'),
+        find.text('Your course is waiting. Sign up or log in with $invited.'),
         findsOneWidget,
       );
       await tester.pumpWidget(const SizedBox());
     });
 
-    testWidgets('sees the card on the login page too', (tester) async {
-      await tester.pumpWidget(
-        const MaterialApp(
-          localizationsDelegates: L10n.localizationsDelegates,
-          supportedLocales: L10n.supportedLocales,
-          home: Login(),
-        ),
-      );
+    testWidgets('sees the course and the address on the login page too', (
+      tester,
+    ) async {
+      await tester.pumpWidget(app(Login(invitationApi: lookUp())));
       await tester.pumpAndSettle();
-      expect(find.byType(InvitationNotice), findsOneWidget);
+      expect(find.text('Join Spanish 101'), findsOneWidget);
+      // #10105: the address the course was set up for, not one it needs.
+      expect(find.text('Your course was set up for $invited.'), findsOneWidget);
     });
 
     testWidgets('once the course is taken, sees the student invitation opened '
@@ -446,13 +592,10 @@ void main() {
       expect(find.text(invited), findsOneWidget);
       await submit(tester, email: 'ana@gmail.com');
 
-      expect(find.text('Not using $invited?'), findsOneWidget);
-      expect(find.text("You'll still join the course."), findsOneWidget);
-      // The warning under the field says the same, as one line.
-      expect(
-        find.text("Not using $invited? You'll still join the course."),
-        findsOneWidget,
-      );
+      expect(find.text('Continue anyway'), findsOneWidget);
+      // Once in the question, once in the warning under the field.
+      expect(find.text('Not using $invited?'), findsNWidgets(2));
+      expect(find.text("You'll still join the course."), findsNWidgets(2));
       expect(signupStarted, isFalse);
 
       await tester.tap(find.text('Continue anyway'));

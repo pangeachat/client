@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-21 16:04:31.396098",
+    "@@last_modified": "2026-12-22 14:28:35.316048",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2634,7 +2634,6 @@
     "practiceGrammarTypeNothingNow": "Hal-hazırda bu şəkildə məşq etmək üçün heç nə yoxdur. Söhbətə davam edin və ya sabah yenidən cəhd edin.",
     "grammarPractice": "Qrammatika təcrübəsi",
     "vocabPractice": "Lüğət təcrübəsi",
-    "courseInviteEmailHint": "Kursunuz sizi tapsın deyə {email} istifadə edin.",
     "courseInviteOtherEmailMessage": "Yenə də kursa qoşulacaqsınız.",
     "accountPausedByCourse": "{course} hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün kursun adminləri ilə əlaqə saxlayın.",
     "accountPausedByYourCourse": "Kursunuz hesabınızı dayandırıb. Bununla bağlı soruşmaq üçün kursunuzun adminləri ilə əlaqə saxlayın.",
@@ -2662,8 +2661,7 @@
     "activityCallAcceptChatRequest": "Söhbət sorğusunu qəbul et",
     "cancelDescriptionPlanNotStarted": "Ödənişli planınız hələ başlamayıb, ona görə də sizdən ödəniş tutulmayacaq. Pulsuz sınaq müddətiniz {date} tarixinə qədər davam edir.",
     "callMicrophoneAskMessage": "Zənglər üçün Pangea Chat-ə mikrofonunuz lazımdır. İcazə vermək üçün toxunun.",
-    "courseInviteWelcomeHint": "Kursunuz sizi gözləyir. {email} ilə hesabınızı yaradın.",
-    "courseInviteSignupHint": "Kursunuz {email} üçün quruldu.",
+    "courseInviteSetUpForHint": "Kursunuz {email} üçün quruldu.",
     "invitedEmailFieldHint": "Bu, kurs dəvətinizin göndərildiyi ünvandır.",
     "modeTipVoiceMessage": "Səsli mesaj göndərməyə çalışın: danışılan sözlər əlavə XP qazandırır.",
     "modeTipWordEmoji": "Əlavə XP qazanmaq üçün bir sözə toxunun və ona emoji verin.",
@@ -2686,5 +2684,6 @@
     "deviceStorageFailedBody": "Bu cihazda nəsə Pangea Chat-ın yaddaşda saxladığı məlumatları açmasına mane oldu. {button} üzərinə toxunun. Əgər bu işə yaramazsa, cihazınızı yenidən başladın və Pangea Chat-ı yenidən açın.",
     "owner": "Sahib",
     "makeOwnerDescription": "Bu istifadəçini sahibi etdikdən sonra, o, adminləri silə və başqa sahiblər təyin edə bilər, və siz bunu geri qaytara bilməyəcəksiniz.",
-    "removeOwnerDescription": "Bu istifadəçinin icazə səviyyəsini aşağı salmaq sahib imtiyazlarını ləğv edəcək, beləliklə onlar artıq adminləri silə və ya başqa sahiblər təyin edə bilməyəcəklər."
+    "removeOwnerDescription": "Bu istifadəçinin icazə səviyyəsini aşağı salmaq sahib imtiyazlarını ləğv edəcək, beləliklə onlar artıq adminləri silə və ya başqa sahiblər təyin edə bilməyəcəklər.",
+    "courseInviteWelcomeHint": "Kursunuz sizi gözləyir. Qeydiyyatdan keçin və ya {email} ilə daxil olun."
 }

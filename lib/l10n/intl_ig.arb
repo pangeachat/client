@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-21 16:04:35.047928",
+    "@@last_modified": "2026-12-22 14:28:38.360042",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2634,7 +2634,6 @@
     "practiceGrammarTypeNothingNow": "Ọ dịghị ihe ị ga-eme n'ụzọ a ugbu a. Gaa n'ihu na-akparịta ụka, ma ọ bụ gbalịa ọzọ echi.",
     "grammarPractice": "Mmegharị ahịrịokwu",
     "vocabPractice": "Mmegharị okwu",
-    "courseInviteEmailHint": "Jiri {email} ka nkuzi gị chọta gị.",
     "courseInviteOtherEmailMessage": "Ị ka ga-esonye na nkuzi ahụ.",
     "accountPausedByCourse": "{course} akwụsịla akaụntụ gị. Iji jụọ maka ya, kpọtụrụ ndị nchịkwa ọmụmụ ihe ahụ.",
     "accountPausedByYourCourse": "Ọmụmụ ihe gị akwụsịla akaụntụ gị. Iji jụọ maka ya, kpọtụrụ ndị nchịkwa ọmụmụ ihe gị.",
@@ -2662,8 +2661,7 @@
     "activityCallAcceptChatRequest": "Nara arịrịọ nkata",
     "cancelDescriptionPlanNotStarted": "Atụmatụ ịkwụ ụgwọ gị amalitabeghị, yabụ na agaghị ana gị ụgwọ. Nnwale n'efu gị ga-aga n'ihu ruo {date}.",
     "callMicrophoneAskMessage": "Pangea Chat chọrọ igwe okwu gị maka oku. Pịa ka ị kwe ya.",
-    "courseInviteWelcomeHint": "Ọmụmụ ihe gị na-echere. Mepụta akaụntụ gị na {email}.",
-    "courseInviteSignupHint": "Edoziri ọmụmụ ihe gị maka {email}.",
+    "courseInviteSetUpForHint": "Edoziri ọmụmụ ihe gị maka {email}.",
     "invitedEmailFieldHint": "Nke a bụ adreesị ezigara akwụkwọ ịkpọ òkù ọmụmụ ihe gị.",
     "modeTipVoiceMessage": "Gbalịa izipu ozi olu: okwu a na-ekwu na-enweta XP ọzọ.",
     "modeTipWordEmoji": "Pịa okwu ma nye ya emoji iji nweta XP ọzọ.",
@@ -2686,5 +2684,6 @@
     "deviceStorageFailedBody": "Ihe dị na ngwaọrụ a gbochiri Pangea Chat imeghe data ọ chekwaara. Pịa {button}. Ọ bụrụ na nke ahụ anaghị arụ ọrụ, malitegharịa ngwaọrụ gị wee mepee Pangea Chat ọzọ.",
     "owner": "Onye nwe",
     "makeOwnerDescription": "Ozugbo ị mere onye ọrụ a onye nwe, ha nwere ike iwepụ ndị nchịkwa ma mee ndị nwe ndị ọzọ, ma ị nwere ike ghara inwe ike ịkagbu nke a.",
-    "removeOwnerDescription": "Ịbelata ọkwa ikike onye ọrụ a ga-ewepụ ikike onye nwe ya, yabụ na ha agaghịzi enwe ike iwepụ ndị nchịkwa ma ọ bụ mee ndị nwe ndị ọzọ."
+    "removeOwnerDescription": "Ịbelata ọkwa ikike onye ọrụ a ga-ewepụ ikike onye nwe ya, yabụ na ha agaghịzi enwe ike iwepụ ndị nchịkwa ma ọ bụ mee ndị nwe ndị ọzọ.",
+    "courseInviteWelcomeHint": "Ihe ọmụmụ gị na-echere. Debanye aha ma ọ bụ banye na {email}."
 }

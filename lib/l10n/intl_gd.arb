@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-21 16:04:34.130995",
+    "@@last_modified": "2026-12-22 14:28:37.242442",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2634,7 +2634,6 @@
     "practiceGrammarTypeNothingNow": "Chan eil dad ri chleachdadh san dòigh seo an-dràsta. Cùm a’ cabadaich, no feuch a-rithist a-màireach.",
     "grammarPractice": "Cleachdadh gràmair",
     "vocabPractice": "Cleachdadh briathrachais",
-    "courseInviteEmailHint": "Cleachd {email} gus am faigh do chùrsa thu.",
     "courseInviteOtherEmailMessage": "Thèid thu fhathast a-steach don chùrsa.",
     "accountPausedByCourse": "Tha {course} air stad a chur air a’ chunntas agad. Gus faighneachd mu dheidhinn, cuir fios gu rianadairean a’ chùrsa.",
     "accountPausedByYourCourse": "Tha an cùrsa agad air stad a chur air a’ chunntas agad. Gus faighneachd mu dheidhinn, cuir fios gu rianadairean a’ chùrsa agad.",
@@ -2662,8 +2661,7 @@
     "activityCallAcceptChatRequest": "Gabh ri iarrtas cabadaich",
     "cancelDescriptionPlanNotStarted": "Chan eil am plana pàighte agad air tòiseachadh fhathast, mar sin cha tèid cosgais a chur ort. Leanaidh an deuchainn an-asgaidh agad gu {date}.",
     "callMicrophoneAskMessage": "Tha feum aig Pangea Chat air a’ mhicreofon agad airson gairmean. Tap air gus a cheadachadh.",
-    "courseInviteWelcomeHint": "Tha do chùrsa a' feitheamh. Cruthaich do chunntas le {email}.",
-    "courseInviteSignupHint": "Chaidh do chùrsa a stèidheachadh airson {email}.",
+    "courseInviteSetUpForHint": "Chaidh do chùrsa a stèidheachadh airson {email}.",
     "invitedEmailFieldHint": "Seo an seòladh dhan deach cuireadh a' chùrsa agad a chur.",
     "modeTipVoiceMessage": "Feuch teachdaireachd-gutha a chur: cosnaidh faclan labhairt XP a bharrachd.",
     "modeTipWordEmoji": "Tap air facal agus thoir emoji dha gus XP a bharrachd a chosnadh.",
@@ -2686,5 +2684,6 @@
     "deviceStorageFailedBody": "Chuir rudeigin air an inneal seo stad air Pangea Chat bho bhith a' fosgladh an dàta a shàbhail e. Tap air {button}. Mura h-eil sin ag obair, ath-thòisich an inneal agad agus fosgail Pangea Chat a-rithist.",
     "owner": "Sealbhair",
     "makeOwnerDescription": "Cho luath 's a nì thu an neach-cleachdaidh seo na shealbhadair, faodaidh iad rianadairean a thoirt air falbh agus sealbhadairean eile a dhèanamh, agus is dòcha nach bi e comasach dhut seo a chur air ais.",
-    "removeOwnerDescription": "Le bhith a' lùghdachadh ìre cead an neach-cleachdaidh seo, thèid sochairean an t-sealbhadair a thoirt air falbh, agus mar sin cha bhith e comasach dhaibh tuilleadh rianadairean a thoirt air falbh no sealbhadairean eile a dhèanamh."
+    "removeOwnerDescription": "Le bhith a' lùghdachadh ìre cead an neach-cleachdaidh seo, thèid sochairean an t-sealbhadair a thoirt air falbh, agus mar sin cha bhith e comasach dhaibh tuilleadh rianadairean a thoirt air falbh no sealbhadairean eile a dhèanamh.",
+    "courseInviteWelcomeHint": "Tha a’ chùrsa agad a’ feitheamh. Clàraich no log a-steach le {email}."
 }

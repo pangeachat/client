@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 16:04:39.201129",
+    "@@last_modified": "2026-12-22 14:28:41.325581",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -9996,7 +9996,6 @@
     "practiceGrammarTypeNothingNow": "Nada para praticar assim agora. Continue conversando ou tente novamente amanhã.",
     "grammarPractice": "Prática de gramática",
     "vocabPractice": "Prática de vocabulário",
-    "courseInviteEmailHint": "Use {email} para que seu curso te encontre.",
     "courseInviteOtherEmailMessage": "Você ainda entrará no curso.",
     "accountPausedByCourse": "{course} pausou sua conta. Para perguntar sobre isso, entre em contato com os administradores do curso.",
     "accountPausedByYourCourse": "Seu curso pausou sua conta. Para perguntar sobre isso, entre em contato com os administradores do seu curso.",
@@ -10024,8 +10023,7 @@
     "activityCallAcceptChatRequest": "Aceitar pedido de bate-papo",
     "cancelDescriptionPlanNotStarted": "Seu plano pago ainda não começou, então você não será cobrado. Sua avaliação gratuita continua até {date}.",
     "callMicrophoneAskMessage": "O Pangea Chat precisa do seu microfone para chamadas. Toque para permitir.",
-    "courseInviteWelcomeHint": "Seu curso está esperando. Crie sua conta com {email}.",
-    "courseInviteSignupHint": "Seu curso foi configurado para {email}.",
+    "courseInviteSetUpForHint": "Seu curso foi configurado para {email}.",
     "invitedEmailFieldHint": "Este é o endereço para o qual o convite do seu curso foi enviado.",
     "modeTipVoiceMessage": "Tente enviar uma mensagem de voz: palavras faladas rendem XP extra.",
     "modeTipWordEmoji": "Toque em uma palavra e adicione um emoji para ganhar XP extra.",
@@ -10048,5 +10046,6 @@
     "deviceStorageFailedBody": "Algo neste aparelho impediu o Pangea Chat de abrir os dados que ele salvou. Toque em {button}. Se isso não funcionar, reinicie seu aparelho e abra o Pangea Chat novamente.",
     "owner": "Proprietário",
     "makeOwnerDescription": "Depois que você tornar este usuário um proprietário, ele poderá remover administradores e nomear outros proprietários, e talvez você não consiga desfazer isso.",
-    "removeOwnerDescription": "Diminuir o nível de permissão deste usuário removerá os privilégios de proprietário, então ele não poderá mais remover administradores ou tornar outros usuários proprietários."
+    "removeOwnerDescription": "Diminuir o nível de permissão deste usuário removerá os privilégios de proprietário, então ele não poderá mais remover administradores ou tornar outros usuários proprietários.",
+    "courseInviteWelcomeHint": "Seu curso está esperando. Cadastre-se ou faça login com {email}."
 }
