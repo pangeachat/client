@@ -5,12 +5,12 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/session_xp_room_extension.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/quests/can_do_progress.dart';
 import 'package:fluffychat/features/quests/course_language_scope.dart';
-import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
@@ -141,9 +141,10 @@ extension QuestsClientExtension on Client {
   /// The learner's activity XP per activity: every session of it whose XP
   /// counts ([countedSessionsByActivity]), each counting the XP credited to
   /// its room ([creditedXpByRoom] — the chat XP earned there plus practice
-  /// credited to it, MissionXpCache) and a flat [kGoalXp] per goal the
-  /// learner was awarded in it. Repeat sessions accumulate — XP is effort —
-  /// and a session counts as its XP is earned, saved or not
+  /// credited to it, MissionXpCache) and what the goals the learner was
+  /// awarded in it pay ([SessionXpRoomExtension.goalXpOf]). Repeat sessions
+  /// accumulate — XP is effort — and a session counts as its XP is earned,
+  /// saved or not
   /// (quests.instructions.md, "What fills a Can-Do").
   ///
   /// Raw per member: readers that answer for a course credit it across the
@@ -173,7 +174,7 @@ extension QuestsClientExtension on Client {
         SessionXp(
           activityId: entry.key,
           roomId: room.id,
-          goalXp: kGoalXp * room.ownCompletedGoals.length,
+          goalXp: _ownGoalXp(room),
           goalsAt: room.orchestratorAwardedGoalsAt,
         ),
   ];
@@ -479,6 +480,12 @@ extension QuestsClientExtension on Client {
   /// What [userXpByActivity] counts for it, and what the goal header's
   /// number shows while it runs.
   int sessionXp(Room room, Map<String, int> creditedXpByRoom) =>
-      (creditedXpByRoom[room.id] ?? 0) +
-      kGoalXp * room.ownCompletedGoals.length;
+      (creditedXpByRoom[room.id] ?? 0) + _ownGoalXp(room);
+
+  /// The learner's own goal XP in [room]: the one figure the session board
+  /// shows for anyone ([SessionXpRoomExtension.goalXpOf]).
+  int _ownGoalXp(Room room) => switch (userID) {
+    final userId? => room.goalXpOf(userId),
+    null => 0,
+  };
 }

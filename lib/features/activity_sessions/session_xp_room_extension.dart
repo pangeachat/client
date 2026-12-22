@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:async/async.dart' show Result;
 import 'package:matrix/matrix.dart' hide Result;
 
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_analytics_model.dart';
-import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -122,7 +122,7 @@ extension SessionXpRoomExtension on Room {
   static final Map<String, int> _messageXp = {};
 
   /// XP for the goals the orchestrator awarded [userId] here.
-  int goalXpOf(String userId) => kGoalXp * completedGoalsOf(userId).length;
+  int goalXpOf(String userId) => goalXp * completedGoalsOf(userId).length;
 
   /// [message]'s XP, counted as the activity summary counts a learner's
   /// messages, which is how their app credited them when they sent it. Null

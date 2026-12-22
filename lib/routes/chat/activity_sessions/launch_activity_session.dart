@@ -52,7 +52,8 @@ extension LaunchActivitySession on Client {
   /// still be running.
   ///
   /// [playLevel] is how the starter chose to play; it is written once into the
-  /// plan reference as `play_level` (see [PlayLevel.storedFor]).
+  /// plan reference as `play_level` (see [PlayLevel.storedFor]), with what a
+  /// goal pays at that level as `goal_xp`.
   ///
   /// [onStage] reports each step as it starts, so a waiting learner can be
   /// told what is happening.
@@ -113,6 +114,11 @@ extension LaunchActivitySession on Client {
       joinCode: joinCode,
     );
 
+    final storedLevel = PlayLevel.storedFor(
+      playLevel,
+      seats: activity.req.numberOfParticipants,
+    );
+
     onStage?.call(ActivityLaunchStage.creatingRoom);
     final roomID = await createPangeaRoom(
       createRoom(
@@ -135,10 +141,8 @@ extension LaunchActivitySession on Client {
                 ActivitySessionConstants.versionId: activity.versionId,
               if (primarySpace != null)
                 ActivitySessionConstants.sourceCourseId: primarySpace.id,
-              ActivitySessionConstants.playLevel: PlayLevel.storedFor(
-                playLevel,
-                seats: activity.req.numberOfParticipants,
-              ).value,
+              ActivitySessionConstants.playLevel: storedLevel.value,
+              ActivitySessionConstants.goalXp: storedLevel.goalXp,
             },
           ),
           if (activity.sessionAvatarURL case final avatarURL?)

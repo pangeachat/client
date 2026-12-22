@@ -88,6 +88,14 @@ extension ActivityRoomExtension on Room {
     )?.content[ActivitySessionConstants.playLevel],
   );
 
+  /// What one fully earned goal pays in this session, as saved when it
+  /// started (`goal_xp` on the `pangea.activity_plan` state event).
+  int get goalXp => PlayLevel.goalXpFromStored(
+    getState(
+      PangeaEventTypes.activityPlan,
+    )?.content[ActivitySessionConstants.goalXp],
+  );
+
   /// The course-space id this session pinned at creation (the `source_course_id`
   /// on the `pangea.activity_plan` state event), or null when it was launched
   /// outside a course. The SPECIFIC launching course space — not an arbitrary

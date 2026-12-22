@@ -37,6 +37,12 @@ class ActivitySessionConstants {
   /// How the session is played (`easy`, `medium` or `hard`), written once into
   /// the `pangea.activity_plan` content at creation. Absent reads as easy.
   static const String playLevel = 'play_level';
+
+  /// What one fully earned goal of the session pays (`PlayLevel.goalXp`),
+  /// written once into the `pangea.activity_plan` content at creation, so a
+  /// session never changes value. Absent reads as `kGoalXp`.
+  static const String goalXp = 'goal_xp';
+
   // Pin-resolution outcome carried alongside the plan for analytics: whether
   // the pinned version was evicted (latest served instead) and why it degraded.
   static const String usedFallbackVersion = 'used_fallback_version';

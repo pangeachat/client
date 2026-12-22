@@ -55,7 +55,6 @@ import 'package:fluffychat/features/overlay/overlay_position.dart';
 import 'package:fluffychat/features/overlay/transparent_backdrop.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/features/protected_courses/room_controls.dart';
-import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/subscription/widgets/paywall_card.dart';
 import 'package:fluffychat/features/tutorials/chat_tutorial_trigger.dart';
 import 'package:fluffychat/features/tutorials/tutorial_constants.dart';
@@ -945,7 +944,7 @@ class ChatController extends State<ChatPageWithRoom>
     // XP, so several goals at once look the same as one.
     PointsGainedAnimation.show(
       earningMessage.eventId,
-      kGoalXp,
+      room.goalXp,
       tag: 'goal_points',
     );
   }

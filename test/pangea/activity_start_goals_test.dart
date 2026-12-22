@@ -31,7 +31,7 @@ void main() {
     MatrixState.pAnyState = PangeaAnyState();
   });
 
-  Future<L10n> pump(WidgetTester tester, {bool showGoalXp = true}) async {
+  Future<L10n> pump(WidgetTester tester, {int? goalXp = 50}) async {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('en'),
@@ -44,7 +44,7 @@ void main() {
               ActivityStartGoals(
                 goals: goals,
                 completedGoalIds: const {'g1'},
-                showGoalXp: showGoalXp,
+                goalXp: goalXp,
               ),
             ],
           ),
@@ -83,10 +83,10 @@ void main() {
   testWidgets('what a goal pays shows only where its XP counts', (
     tester,
   ) async {
-    final l10n = await pump(tester);
-    expect(find.text(l10n.goalXpEach(50)), findsOneWidget);
+    final l10n = await pump(tester, goalXp: 150);
+    expect(find.text(l10n.goalXpEach(150)), findsOneWidget);
 
-    await pump(tester, showGoalXp: false);
-    expect(find.text(l10n.goalXpEach(50)), findsNothing);
+    await pump(tester, goalXp: null);
+    expect(find.text(l10n.goalXpEach(150)), findsNothing);
   });
 }

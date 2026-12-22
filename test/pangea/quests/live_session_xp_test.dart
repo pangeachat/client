@@ -5,6 +5,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
+import 'package:fluffychat/features/activity_sessions/session_xp_room_extension.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
@@ -53,6 +54,7 @@ void main() {
     String roomId = testSessionRoomId,
     ActivityRoleModel? role,
     String targetLanguage = 'es',
+    Map<String, Object?> saved = const {},
   }) {
     final room = activitySessionRoom(
       client,
@@ -60,6 +62,7 @@ void main() {
       targetLanguage: targetLanguage,
       roles: {'r1': ?role},
       awarded: {'r1': awardedGoals},
+      saved: saved,
     );
     client.rooms.add(room);
     return room;
@@ -81,6 +84,17 @@ void main() {
       client.cachedXpBreakdownByActivity[testSessionActivityId]?.total,
       oneSessionXp,
     );
+  });
+
+  test('a goal pays what its session saved, in every figure', () {
+    final room = session(role: seat(), saved: {'goal_xp': 150});
+    earnedIn([room]);
+    expect(room.goalXpOf(testSessionUserId), 300);
+    expect(
+      client.sessionXp(room, MissionXpCache.instance.creditedXpByRoom),
+      sessionXp + 300,
+    );
+    expect(activityXp(), {testSessionActivityId: sessionXp + 300});
   });
 
   test('it finishes nothing until a session is saved', () {

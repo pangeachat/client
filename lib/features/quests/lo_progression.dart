@@ -18,10 +18,9 @@ const int kDefaultXpToCompleteObjective = 1000;
 /// every course made before this that never set a number.
 const int kNewCourseXpToCompleteObjective = 2000;
 
-/// What one awarded activity goal — a checkmark — pays into the session's
-/// activity XP, flat. Goals guide the conversation and reward it; the XP is
-/// what completes the Mission (quests.instructions.md, "What fills a
-/// Mission"). Lowered
+/// What one fully earned activity goal pays in a session played on Easy. The
+/// harder levels pay a multiple of it (`PlayLevel.goalXp`, #10231), and each
+/// session saves its own figure when it starts (`Room.goalXp`). Lowered
 /// together with [kDefaultXpToCompleteObjective] (#9601) to stay generally
 /// balanced.
 const int kGoalXp = 50;
