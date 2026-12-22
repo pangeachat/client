@@ -25,13 +25,17 @@ Event activitySessionStateEvent(
   required Map<String, dynamic> content,
   String stateKey = '',
   String senderId = testSessionUserId,
+  DateTime? originServerTs,
 }) => Event(
   type: type,
   content: content,
   stateKey: stateKey,
   senderId: senderId,
-  eventId: '\$${type}_$stateKey',
-  originServerTs: DateTime.utc(2026, 1, 1, 12),
+  // A state event rewritten later is a new event, with a new id.
+  eventId: originServerTs == null
+      ? '\$${type}_$stateKey'
+      : '\$${type}_${stateKey}_${originServerTs.millisecondsSinceEpoch}',
+  originServerTs: originServerTs ?? DateTime.utc(2026, 1, 1, 12),
   room: room,
 );
 

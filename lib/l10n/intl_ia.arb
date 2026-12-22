@@ -10978,5 +10978,9 @@
     "deviceStorageFailedBody": "Alicun cosa in iste apparato impediva Pangea Chat de aperir le datos que illo habeva salvate. Tocca {button}. Si isto non functiona, reinicia tu apparato e aperi Pangea Chat de novo.",
     "owner": "Proprietario",
     "makeOwnerDescription": "Un vice que tu face iste usator un proprietario, ille pote remover administratores e facer altere proprietarios, e tu poterea non esser capace de disface isto.",
-    "removeOwnerDescription": "Reducente le nivello de permission de iste usator removeva le privilegios de proprietario, assi illes non potera plus remover administratores o facer altere proprietarios."
+    "removeOwnerDescription": "Reducente le nivello de permission de iste usator removeva le privilegios de proprietario, assi illes non potera plus remover administratores o facer altere proprietarios.",
+    "sessionXpBoardOpen": "Le XP de cata persona in iste session",
+    "sessionXpBoardTitle": "XP de iste session",
+    "sessionXpNotShown": "Nulle XP monstrate",
+    "sessionXpBoardLoadFailed": "Non poteva cargar le XP de cata persona. Le XP de cata apprenditor appare un vice que illes gania plus."
 }

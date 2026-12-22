@@ -2686,5 +2686,9 @@
     "deviceStorageFailedBody": "Iets op hierdie toestel het Pangea Chat verhoed om die data wat dit gestoor het, oop te maak. Tik {button}. As dit nie werk nie, herbegin jou toestel en maak Pangea Chat weer oop.",
     "owner": "Eienaar",
     "makeOwnerDescription": "Sodra jy hierdie gebruiker 'n eienaar maak, kan hulle administrateurs verwyder en ander eienaars aanstel, en jy sal dit dalk nie kan ongedaan maak nie.",
-    "removeOwnerDescription": "As hierdie gebruiker se toestemmingsvlak verlaag word, sal eienaarvoorregte verwyder word, sodat hulle nie meer administrateurs kan verwyder of ander eienaars kan aanstel nie."
+    "removeOwnerDescription": "As hierdie gebruiker se toestemmingsvlak verlaag word, sal eienaarvoorregte verwyder word, sodat hulle nie meer administrateurs kan verwyder of ander eienaars kan aanstel nie.",
+    "sessionXpBoardOpen": "Almal se XP hierdie sessie",
+    "sessionXpBoardTitle": "XP hierdie sessie",
+    "sessionXpNotShown": "Geen XP gewys nie",
+    "sessionXpBoardLoadFailed": "Kon nie almal se XP laai nie. Elke leerder se XP verskyn sodra hulle meer verdien."
 }

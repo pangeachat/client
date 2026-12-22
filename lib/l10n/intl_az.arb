@@ -2686,5 +2686,9 @@
     "deviceStorageFailedBody": "Bu cihazda nəsə Pangea Chat-ın yaddaşda saxladığı məlumatları açmasına mane oldu. {button} üzərinə toxunun. Əgər bu işə yaramazsa, cihazınızı yenidən başladın və Pangea Chat-ı yenidən açın.",
     "owner": "Sahib",
     "makeOwnerDescription": "Bu istifadəçini sahibi etdikdən sonra, o, adminləri silə və başqa sahiblər təyin edə bilər, və siz bunu geri qaytara bilməyəcəksiniz.",
-    "removeOwnerDescription": "Bu istifadəçinin icazə səviyyəsini aşağı salmaq sahib imtiyazlarını ləğv edəcək, beləliklə onlar artıq adminləri silə və ya başqa sahiblər təyin edə bilməyəcəklər."
+    "removeOwnerDescription": "Bu istifadəçinin icazə səviyyəsini aşağı salmaq sahib imtiyazlarını ləğv edəcək, beləliklə onlar artıq adminləri silə və ya başqa sahiblər təyin edə bilməyəcəklər.",
+    "sessionXpBoardOpen": "Bu sessiyada hər kəsin XP-si",
+    "sessionXpBoardTitle": "Bu sessiyada XP",
+    "sessionXpNotShown": "XP göstərilməyib",
+    "sessionXpBoardLoadFailed": "Hər kəsin XP-si yüklənmədi. Hər bir tələbənin XP-si daha çox qazandıqca görünür."
 }

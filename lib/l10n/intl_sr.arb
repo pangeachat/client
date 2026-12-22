@@ -10991,5 +10991,9 @@
     "deviceStorageFailedBody": "Nešto na ovom uređaju je sprečilo Pangea Chat da otvori sačuvane podatke. Dodirnite {button}. Ako to ne uspe, ponovo pokrenite uređaj i ponovo otvorite Pangea Chat.",
     "owner": "Vlasnik",
     "makeOwnerDescription": "Kada ovog korisnika učinite vlasnikom, on može uklanjati administratore i postavljati druge vlasnike, a vi možda nećete moći da poništite ovu radnju.",
-    "removeOwnerDescription": "Smanjenje nivoa dozvola ovog korisnika će ukloniti privilegije vlasnika, tako da više neće moći da uklanja administratore ili da postavlja druge vlasnike."
+    "removeOwnerDescription": "Smanjenje nivoa dozvola ovog korisnika će ukloniti privilegije vlasnika, tako da više neće moći da uklanja administratore ili da postavlja druge vlasnike.",
+    "sessionXpBoardOpen": "XP svih u ovoj sesiji",
+    "sessionXpBoardTitle": "XP u ovoj sesiji",
+    "sessionXpNotShown": "Nema prikazanog XP-a",
+    "sessionXpBoardLoadFailed": "Nije bilo moguće učitati XP svih. XP svakog učenika se prikazuje kada zaradi više."
 }

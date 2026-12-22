@@ -10085,5 +10085,9 @@
     "deviceStorageFailedBody": "Jokin tällä laitteella esti Pangea Chatia avaamasta tallennettuja tietoja. Napauta {button}. Jos se ei toimi, käynnistä laite uudelleen ja avaa Pangea Chat uudelleen.",
     "owner": "Omistaja",
     "makeOwnerDescription": "Kun teet tästä käyttäjästä omistajan, hän voi poistaa ylläpitäjiä ja tehdä muista omistajia, etkä välttämättä voi kumota tätä.",
-    "removeOwnerDescription": "Käyttäjän oikeustason alentaminen poistaa omistajan oikeudet, joten hän ei voi enää poistaa ylläpitäjiä tai tehdä muista omistajia."
+    "removeOwnerDescription": "Käyttäjän oikeustason alentaminen poistaa omistajan oikeudet, joten hän ei voi enää poistaa ylläpitäjiä tai tehdä muista omistajia.",
+    "sessionXpBoardOpen": "Kaikkien XP tässä sessiossa",
+    "sessionXpBoardTitle": "XP tässä sessiossa",
+    "sessionXpNotShown": "Ei XP:tä näytettävänä",
+    "sessionXpBoardLoadFailed": "Kaikkien XP:tä ei voitu ladata. Jokaisen oppijan XP näkyy, kun he ovat ansainneet lisää."
 }

@@ -316,7 +316,7 @@ extension ActivitySummaryRoomExtension on Room {
       (_cardSlot(userId) ?? _roomWideSlot)?.model.summary?.userSummary(userId);
 
   /// The learners holding a role, in role order. The bot gets no card.
-  Iterable<ActivityRoleModel> get _learnerRoles =>
+  Iterable<ActivityRoleModel> get learnerRoles =>
       (assignedRoles?.values ?? const <ActivityRoleModel>[]).where(
         (role) => role.userId != BotName.byEnvironment,
       );
@@ -326,8 +326,8 @@ extension ActivitySummaryRoomExtension on Room {
   /// ([ActivityMode.sharesSummaryCards]).
   Iterable<ActivityRoleModel> get _cardRoles =>
       (activityMode?.sharesSummaryCards ?? true)
-      ? _learnerRoles
-      : _learnerRoles.where((role) => role.userId == client.userID);
+      ? learnerRoles
+      : learnerRoles.where((role) => role.userId == client.userID);
 
   /// The learners who have finished, whose cards are due to this viewer.
   Iterable<ActivityRoleModel> get finishedLearnerRoles =>
@@ -351,7 +351,7 @@ extension ActivitySummaryRoomExtension on Room {
   bool get hasGeneratedActivitySummary {
     if (!isActivityFinished) return false;
     final roomWide = _roomWideSlot;
-    return _learnerRoles.any(
+    return learnerRoles.any(
       (role) =>
           (_cardSlot(role.userId) ?? roomWide)?.model.summary?.userSummary(
             role.userId,
@@ -424,6 +424,52 @@ extension ActivitySummaryRoomExtension on Room {
       }
     }
     return analytics;
+  }
+
+  /// Saved totals parsed once per state event: a save is never rewritten in
+  /// place, so a new one has a new event id.
+  static final Map<String, ActivitySummaryAnalyticsModel> _savedAnalytics = {};
+
+  /// [userId]'s word and grammar XP as their app saved it to this room when
+  /// they last finished: their own slot, else an older client's room slot.
+  /// Null when they have not finished, or nothing saved covers that finish,
+  /// since messages they wrote after resuming are not in an older save.
+  int? savedLearnerXp(String userId) {
+    final finishedAt = activityRoles?.role(userId)?.finishedAt;
+    if (finishedAt == null) return null;
+
+    ActivitySummaryAnalyticsModel? read(String stateKey, {String? writer}) {
+      final event = getState(PangeaEventTypes.activitySummary, stateKey);
+      if (event is! Event ||
+          (writer != null && event.senderId != writer) ||
+          event.originServerTs.isBefore(finishedAt)) {
+        return null;
+      }
+      final parsed = _savedAnalytics[event.eventId];
+      if (parsed != null) return parsed;
+      try {
+        return _savedAnalytics[event.eventId] =
+            ActivitySummaryAnalyticsModel.fromJson(event.content);
+      } catch (e, s) {
+        ErrorHandler.logErrorOnce(
+          key: 'activity_summary_parse:$id:$stateKey',
+          e: e,
+          s: s,
+          data: {'roomID': id, 'stateKey': stateKey},
+        );
+        return null;
+      }
+    }
+
+    for (final saved in [
+      read(ActivitySummaryStateKeys.learnerAnalytics(userId), writer: userId),
+      read(ActivitySummaryStateKeys.analytics),
+    ]) {
+      if (saved != null && saved.constructs.containsKey(userId)) {
+        return saved.xpForUser(userId);
+      }
+    }
+    return null;
   }
 
   /// Whether this learner's own analytics are due: they have finished, and

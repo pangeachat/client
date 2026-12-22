@@ -10823,5 +10823,9 @@
     "deviceStorageFailedBody": "Kažkas šiame įrenginyje neleido „Pangea Chat“ atidaryti išsaugotų duomenų. Bakstelėkite {button}. Jei tai nepadeda, iš naujo paleiskite įrenginį ir vėl atidarykite „Pangea Chat“.",
     "owner": "Savininkas",
     "makeOwnerDescription": "Paskyrę šį naudotoją savininku, jis galės pašalinti administratorius ir paskirti kitus savininkus, o jūs galite nebegalėti to anuliuoti.",
-    "removeOwnerDescription": "Sumažinus šio naudotojo leidimų lygį, bus panaikintos savininko privilegijos, todėl jis nebegalės pašalinti administratorių ar paskirti kitų savininkų."
+    "removeOwnerDescription": "Sumažinus šio naudotojo leidimų lygį, bus panaikintos savininko privilegijos, todėl jis nebegalės pašalinti administratorių ar paskirti kitų savininkų.",
+    "sessionXpBoardOpen": "Visų XP šioje sesijoje",
+    "sessionXpBoardTitle": "XP šioje sesijoje",
+    "sessionXpNotShown": "XP nerodoma",
+    "sessionXpBoardLoadFailed": "Nepavyko įkelti visų XP. Kiekvieno besimokančiojo XP rodomi, kai jie uždirba daugiau."
 }

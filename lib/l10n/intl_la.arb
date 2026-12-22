@@ -2686,5 +2686,9 @@
     "deviceStorageFailedBody": "Aliquid in hoc artificio Pangea Chat impedivit quominus data servata aperiret. Tange {button}. Si id non proficit, artificium tuum sile et Pangea Chat iterum aperi.",
     "owner": "Dominus",
     "makeOwnerDescription": "Postquam hunc usorem dominum feceris, administratores removere et alios dominos facere poterit, et hoc fortasse rescindere non poteris.",
-    "removeOwnerDescription": "Deminutio potestatis huius usoris privilegia domini auferet, ut non iam administratores removere aut alios dominos creare possint."
+    "removeOwnerDescription": "Deminutio potestatis huius usoris privilegia domini auferet, ut non iam administratores removere aut alios dominos creare possint.",
+    "sessionXpBoardOpen": "Omnium XP huius sessionis",
+    "sessionXpBoardTitle": "XP huius sessionis",
+    "sessionXpNotShown": "Nullum XP ostensum",
+    "sessionXpBoardLoadFailed": "XP omnium onerari non potuit. Uniuscuiusque discipuli XP apparet cum plus meruerit."
 }

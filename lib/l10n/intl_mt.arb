@@ -2686,5 +2686,9 @@
     "deviceStorageFailedBody": "Xi ħaġa fuq dan l-apparat waqqfet lil Pangea Chat milli tiftaħ id-dejta li ssejvjat. Taptap {button}. Jekk dan ma jaħdimx, erġa' ibda l-apparat tiegħek u erġa' iftaħ Pangea Chat.",
     "owner": "Sid",
     "makeOwnerDescription": "Ladarba tagħmel lil dan l-utent sid, jista' jneħħi amministraturi u jagħmel sidien oħra, u jista' jkun li ma tkunx tista' tneħħi dan.",
-    "removeOwnerDescription": "It-tnaqqis tal-livell ta' permess ta' dan l-utent se jneħħi l-privileġġi tas-sid, u għalhekk ma jkunux jistgħu jneħħu amministraturi jew jagħmlu sidien oħra."
+    "removeOwnerDescription": "It-tnaqqis tal-livell ta' permess ta' dan l-utent se jneħħi l-privileġġi tas-sid, u għalhekk ma jkunux jistgħu jneħħu amministraturi jew jagħmlu sidien oħra.",
+    "sessionXpBoardOpen": "L-XP ta' kulħadd f'din is-sessjoni",
+    "sessionXpBoardTitle": "XP f'din is-sessjoni",
+    "sessionXpNotShown": "L-ebda XP ma ntweriet",
+    "sessionXpBoardLoadFailed": "Ma setgħetx titgħabba l-XP ta' kulħadd. Kull min jitgħallem jidher ladarba jaqla' aktar."
 }

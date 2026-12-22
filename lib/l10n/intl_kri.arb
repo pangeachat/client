@@ -2686,5 +2686,9 @@
     "deviceStorageFailedBody": "Sɔntin pan dis divays stɔp Pangea Chat fɔ opin di data we i sev. Tap {button}. If dat nɔ wok, ristar yu divays ɛn opin Pangea Chat igen.",
     "owner": "Ona",
     "makeOwnerDescription": "If yu mek dis yuza di ona, de go ebul fɔ pul admin dɛn ɛn mek ɔda ɔna dɛn, ɛn yu nɔ go ebul fɔ chenj dis bak.",
-    "removeOwnerDescription": "If yu pul dɛn pɔsin in pamíshɔn dɔŋ, dɛn nɔ go ebul fɔ pul ɔda admin dɛn, ɔ mek ɔda pɔsin dɛn ɔna."
+    "removeOwnerDescription": "If yu pul dɛn pɔsin in pamíshɔn dɔŋ, dɛn nɔ go ebul fɔ pul ɔda admin dɛn, ɔ mek ɔda pɔsin dɛn ɔna.",
+    "sessionXpBoardOpen": "Ɔlman in XP fɔ dis seshɔn",
+    "sessionXpBoardTitle": "XP fɔ dis seshɔn",
+    "sessionXpNotShown": "No XP nɔ de sho",
+    "sessionXpBoardLoadFailed": "Nɔ ebul fɔ lod ɔlman in XP. If lɔna gɛt mɔ, i go sho."
 }

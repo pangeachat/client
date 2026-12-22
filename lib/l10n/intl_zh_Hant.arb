@@ -10154,5 +10154,9 @@
     "deviceStorageFailedBody": "此裝置上的某些內容導致 Pangea Chat 無法開啟其儲存的資料。請點擊「{button}」。如果無效，請重新啟動您的裝置並再次開啟 Pangea Chat。",
     "owner": "擁有者",
     "makeOwnerDescription": "一旦您將此使用者設為擁有者，他們就可以移除管理員並設定其他擁有者，而您可能無法撤銷此操作。",
-    "removeOwnerDescription": "降低此使用者的權限等級將會移除擁有者權限，因此他們將無法再移除管理員或建立其他擁有者。"
+    "removeOwnerDescription": "降低此使用者的權限等級將會移除擁有者權限，因此他們將無法再移除管理員或建立其他擁有者。",
+    "sessionXpBoardOpen": "本回合所有人的經驗值",
+    "sessionXpBoardTitle": "本回合經驗值",
+    "sessionXpNotShown": "未顯示經驗值",
+    "sessionXpBoardLoadFailed": "無法載入所有人的經驗值。每位學習者的經驗值會在他們獲得更多經驗值後顯示。"
 }

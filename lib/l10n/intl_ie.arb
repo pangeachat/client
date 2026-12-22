@@ -10674,5 +10674,9 @@
     "deviceStorageFailedBody": "Chuir rud éigin ar an ngléas seo cosc ar Pangea Chat na sonraí a shábháil sé a oscailt. Tapáil {button}. Mura n-oibríonn sé sin, atosaigh do ghléas agus oscail Pangea Chat arís.",
     "owner": "Proprietor",
     "makeOwnerDescription": "Nuair a dhéanann tú úinéir den úsáideoir seo, is féidir leo riarthóirí a bhaint agus úinéirí eile a dhéanamh, agus b'fhéidir nach mbeidh tú in ann é seo a chealú.",
-    "removeOwnerDescription": "Má laghdaítear leibhéal ceada an úsáideora seo, bainfear pribhléidí an úinéara, ionas nach mbeidh siad in ann riarthóirí a bhaint nó úinéirí eile a dhéanamh."
+    "removeOwnerDescription": "Má laghdaítear leibhéal ceada an úsáideora seo, bainfear pribhléidí an úinéara, ionas nach mbeidh siad in ann riarthóirí a bhaint nó úinéirí eile a dhéanamh.",
+    "sessionXpBoardOpen": "XP gach duine sa seisiún seo",
+    "sessionXpBoardTitle": "XP an seisiún seo",
+    "sessionXpNotShown": "Gan XP ar taispeáint",
+    "sessionXpBoardLoadFailed": "Níorbh fhéidir XP gach duine a luchtú. Beidh XP gach foghlaimeora le feiceáil nuair a thuilleann siad níos mó."
 }

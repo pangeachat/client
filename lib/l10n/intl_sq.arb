@@ -2686,5 +2686,9 @@
     "deviceStorageFailedBody": "Diçka në këtë pajisje e pengoi Pangea Chat të hapte të dhënat që ruajti. Prekni {button}. Nëse kjo nuk funksionon, rindizni pajisjen tuaj dhe hapni Pangea Chat përsëri.",
     "owner": "Pronar",
     "makeOwnerDescription": "Pasi ta bëni këtë përdorues pronar, ai mund të heqë administratorët dhe të bëjë pronarë të tjerë, dhe ju mund të mos jeni në gjendje ta anuloni këtë.",
-    "removeOwnerDescription": "Ulja e nivelit të lejes së këtij përdoruesi do të heqë privilegjet e pronarit, kështu që ata nuk mund të heqin më administratorët ose të bëjnë pronarë të tjerë."
+    "removeOwnerDescription": "Ulja e nivelit të lejes së këtij përdoruesi do të heqë privilegjet e pronarit, kështu që ata nuk mund të heqin më administratorët ose të bëjnë pronarë të tjerë.",
+    "sessionXpBoardOpen": "Përvoja e të gjithëve në këtë sesion",
+    "sessionXpBoardTitle": "Përvoja në këtë sesion",
+    "sessionXpNotShown": "Asnjë përvojë e shfaqur",
+    "sessionXpBoardLoadFailed": "Nuk mund të ngarkohej përvoja e të gjithëve. Përvoja e çdo nxënësi shfaqet pasi ata fitojnë më shumë."
 }

@@ -75,12 +75,24 @@ extension OrchestratorRoomExtension on Room {
   }
 
   List<ActivityRoleGoal> get ownCompletedGoals {
-    final ownGoals = ownRole?.allGoals;
-    if (ownGoals == null) return [];
+    final userId = client.userID;
+    return userId == null ? [] : completedGoalsOf(userId);
+  }
+
+  /// The goals of [userId]'s role that the orchestrator has awarded them,
+  /// read under [ActivityRolesRoomExtension.awardKeyFor] like their own.
+  List<ActivityRoleGoal> completedGoalsOf(String userId) {
+    final roleId = activityRoles?.role(userId)?.id;
+    final goals = roleId == null ? null : activityPlan?.roles[roleId]?.allGoals;
+    final key = awardKeyFor(userId);
+    if (goals == null || key == null) return [];
 
     final awarded = orchestratorAwardedGoals;
-    return ownGoals
-        .where((g) => _isOwnGoalAwarded(awarded, g.id, goalSlug: g.goalSlug))
+    return goals
+        .where(
+          (g) =>
+              awarded.isGoalCompletedForRole(key, g.id, goalSlug: g.goalSlug),
+        )
         .toList();
   }
 

@@ -11,7 +11,7 @@ What a learner sees while playing a conversation activity, and when it ends. Fin
 
 1. The chat opens with the activity's media on top. The chat's header carries a diamond for each goal, the current goal and the session's XP.
 2. Target vocab the learner uses turns gold, in messages and in the vocab chips.
-3. Earning a goal fills its diamond and shows its XP on the learner's message that earned it, when there is one. Earning them all turns the goal line gold, pointing to "I'm done".
+3. Earning a goal fills its diamond and shows its XP on the message that earned it, if any. Earning them all turns the goal line gold, pointing to "I'm done".
 4. The learner taps "I'm done" and their summary appears at once, with a rating card. In a roleplay, others' summaries join as each finishes.
 5. The session saves itself and leaves Chats. Its transcript downloads from the chat's menu.
 
@@ -21,8 +21,9 @@ What a learner sees while playing a conversation activity, and when it ends. Fin
 
 ## The goal header
 
-- The goals sit in the chat's header so the media stays the focus; tapping them opens the full list over the chat.
+- The goals sit in the header so the media stays the focus; tapping opens their full list.
 - Session XP is a plain number, so the eye stays on the goal. It shows only to a role-holder learning the session's language.
+- Learners' faces beside the XP open everyone's session XP, live, highest first, bot excluded.
 - Diamonds keep the goals' order, and the current goal is the first unfinished one. An earned diamond flies to the current goal's place, except while a tutorial card has the learner's attention.
 - "I'm done" works early. With a goal unearned it asks first, and the learner can say they finished them all, which [records a claim for the team](../../../.github/.github/instructions/conversation-orchestrator.instructions.md#feedback-on-awards) and changes no diamond or XP. If it fails to send, the learner is told. They can undo the ending.
 - Not built yet: [each player ends only for themselves](../../../.github/.github/instructions/activities.instructions.md#where-every-mode-is-headed). In a roleplay, admins still get "End for all", except in two-person bot sessions.
@@ -56,7 +57,7 @@ What a learner sees while playing a conversation activity, and when it ends. Fin
 
 ## The chat background
 
-- No activity image shows behind the chat, as it was too busy over the map. A per-device setting fades it in as the media scrolls away, in place of the wallpaper.
+- No activity image shows behind the chat; it was too busy over the map. A per-device setting fades it in as the media scrolls away, in place of the wallpaper.
 
 ## The rating card
 
@@ -66,7 +67,7 @@ What a learner sees while playing a conversation activity, and when it ends. Fin
 
 ## Downloading the transcript
 
-- Any member can download, since it shows only what they can read; web only until the native path is tested.
+- Any member can download what they can read; web only until native is tested.
 
 ## Open questions
 

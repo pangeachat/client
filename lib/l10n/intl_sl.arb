@@ -10987,5 +10987,9 @@
     "deviceStorageFailedBody": "Nekaj v tej napravi je Pangea Chatu preprečilo odpiranje shranjenih podatkov. Tapnite {button}. Če to ne deluje, znova zaženite napravo in znova odprite Pangea Chat.",
     "owner": "Lastnik",
     "makeOwnerDescription": "Ko tega uporabnika določite za lastnika, lahko odstrani skrbnike in določi druge lastnike, vi pa tega morda ne boste mogli razveljaviti.",
-    "removeOwnerDescription": "Znižanje ravni dovoljenj tega uporabnika bo odstranilo lastniške privilegije, tako da ne bo mogel več odstranjevati skrbnikov ali ustvarjati drugih lastnikov."
+    "removeOwnerDescription": "Znižanje ravni dovoljenj tega uporabnika bo odstranilo lastniške privilegije, tako da ne bo mogel več odstranjevati skrbnikov ali ustvarjati drugih lastnikov.",
+    "sessionXpBoardOpen": "XP vseh v tej seji",
+    "sessionXpBoardTitle": "XP v tej seji",
+    "sessionXpNotShown": "Ni prikazanega XP-ja",
+    "sessionXpBoardLoadFailed": "Ni bilo mogoče naložiti XP-ja vseh. XP vsakega učenca se prikaže, ko ga zasluži več."
 }

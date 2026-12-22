@@ -2686,5 +2686,9 @@
     "deviceStorageFailedBody": "Yon bagay sou aparèy sa a anpeche Pangea Chat ouvri done li te sove yo. Tape {button}. Si sa pa mache, rekòmanse aparèy ou epi ouvri Pangea Chat ankò.",
     "owner": "Pwopriyetè",
     "makeOwnerDescription": "Yon fwa ou fè itilizatè sa a yon pwopriyetè, li ka retire admin epi fè lòt pwopriyetè, epi ou ka pa kapab defèt sa.",
-    "removeOwnerDescription": "Diminye nivo pèmisyon itilizatè sa a ap retire privilèj pwopriyetè, kidonk yo p ap kapab retire admin oswa fè lòt pwopriyetè ankò."
+    "removeOwnerDescription": "Diminye nivo pèmisyon itilizatè sa a ap retire privilèj pwopriyetè, kidonk yo p ap kapab retire admin oswa fè lòt pwopriyetè ankò.",
+    "sessionXpBoardOpen": "XP tout moun pou sesyon sa a",
+    "sessionXpBoardTitle": "XP pou sesyon sa a",
+    "sessionXpNotShown": "Pa gen XP ki parèt",
+    "sessionXpBoardLoadFailed": "Nou pa t' ka chaje XP tout moun. XP chak elèv ap parèt yon fwa yo touche plis."
 }

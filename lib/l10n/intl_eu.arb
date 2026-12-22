@@ -10048,5 +10048,9 @@
     "deviceStorageFailedBody": "Gailu honetako zerbaitek Pangea Chat-i gordetako datuak irekitzea eragotzi dio. Sakatu {button}. Horrek funtzionatzen ez badu, berrabiarazi gailua eta ireki Pangea Chat berriro.",
     "owner": "Jabea",
     "makeOwnerDescription": "Erabiltzaile hau jabe bihurtzen duzunean, administratzaileak kendu eta beste jabe batzuk izendatu ahal izango ditu, eta baliteke hori desegin ezin izatea.",
-    "removeOwnerDescription": "Erabiltzaile honen baimen-maila jaisteak jabe-pribilegioak kenduko dizkio, beraz, ezingo ditu administratzaileak kendu edo beste jabe batzuk sortu."
+    "removeOwnerDescription": "Erabiltzaile honen baimen-maila jaisteak jabe-pribilegioak kenduko dizkio, beraz, ezingo ditu administratzaileak kendu edo beste jabe batzuk sortu.",
+    "sessionXpBoardOpen": "Saio honetako guztien esperientzia-puntuak",
+    "sessionXpBoardTitle": "Saio honetako esperientzia-puntuak",
+    "sessionXpNotShown": "Ez da esperientzia-puntuarik erakusten",
+    "sessionXpBoardLoadFailed": "Ezin izan dira guztien esperientzia-puntuak kargatu. Ikasle bakoitzarenak gehiago irabazi ahala agertuko dira."
 }

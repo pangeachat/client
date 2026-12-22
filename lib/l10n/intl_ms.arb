@@ -2686,5 +2686,9 @@
     "deviceStorageFailedBody": "Sesuatu pada peranti ini menghalang Pangea Chat daripada membuka data yang disimpannya. Ketik {button}. Jika itu tidak berjaya, mulakan semula peranti anda dan buka Pangea Chat sekali lagi.",
     "owner": "Pemilik",
     "makeOwnerDescription": "Setelah anda menjadikan pengguna ini pemilik, mereka boleh mengalih keluar pentadbir dan menjadikan pemilik lain, dan anda mungkin tidak dapat membatalkan tindakan ini.",
-    "removeOwnerDescription": "Menurunkan tahap kebenaran pengguna ini akan mengalih keluar keistimewaan pemilik, jadi mereka tidak lagi boleh mengalih keluar pentadbir atau menjadikan pemilik lain."
+    "removeOwnerDescription": "Menurunkan tahap kebenaran pengguna ini akan mengalih keluar keistimewaan pemilik, jadi mereka tidak lagi boleh mengalih keluar pentadbir atau menjadikan pemilik lain.",
+    "sessionXpBoardOpen": "XP semua orang sesi ini",
+    "sessionXpBoardTitle": "XP sesi ini",
+    "sessionXpNotShown": "Tiada XP ditunjukkan",
+    "sessionXpBoardLoadFailed": "Tidak dapat memuatkan XP semua orang. XP setiap pelajar akan muncul setelah mereka memperoleh lebih banyak."
 }

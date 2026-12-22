@@ -2686,5 +2686,9 @@
     "deviceStorageFailedBody": "Ana sing nyebabake Pangea Chat ora bisa mbukak data sing disimpen ing piranti iki. Tutul {button}. Yen ora bisa, wiwiti maneh piranti sampeyan lan bukak Pangea Chat maneh.",
     "owner": "Sing duwe",
     "makeOwnerDescription": "Sawise sampeyan ndadekake pangguna iki dadi pemilik, dheweke bisa mbusak admin lan nggawe pemilik liyane, lan sampeyan bisa uga ora bisa mbatalake iki.",
-    "removeOwnerDescription": "Nurunake level idin pangguna iki bakal ngilangi hak istimewa pamilik, dadi dheweke ora bisa ngilangi admin utawa nggawe pamilik liyane."
+    "removeOwnerDescription": "Nurunake level idin pangguna iki bakal ngilangi hak istimewa pamilik, dadi dheweke ora bisa ngilangi admin utawa nggawe pamilik liyane.",
+    "sessionXpBoardOpen": "XP saben uwong ing sesi iki",
+    "sessionXpBoardTitle": "XP ing sesi iki",
+    "sessionXpNotShown": "Ora ana XP sing ditampilake",
+    "sessionXpBoardLoadFailed": "Ora bisa ngemot XP saben uwong. XP saben siswa bakal katon sawise entuk luwih akeh."
 }

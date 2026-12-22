@@ -10105,5 +10105,9 @@
     "deviceStorageFailedBody": "Noe på denne enheten hindret Pangea Chat i å åpne dataene den lagret. Trykk på {button}. Hvis det ikke fungerer, start enheten på nytt og åpne Pangea Chat igjen.",
     "owner": "Eier",
     "makeOwnerDescription": "Når du gjør denne brukeren til eier, kan de fjerne administratorer og gjøre andre til eiere, og du kan kanskje ikke angre dette.",
-    "removeOwnerDescription": "Å senke denne brukerens tillatelsesnivå vil fjerne eierrettigheter, slik at de ikke lenger kan fjerne administratorer eller gjøre andre til eiere."
+    "removeOwnerDescription": "Å senke denne brukerens tillatelsesnivå vil fjerne eierrettigheter, slik at de ikke lenger kan fjerne administratorer eller gjøre andre til eiere.",
+    "sessionXpBoardOpen": "Alles XP denne økten",
+    "sessionXpBoardTitle": "XP denne økten",
+    "sessionXpNotShown": "Ingen XP vist",
+    "sessionXpBoardLoadFailed": "Kunne ikke laste alles XP. Hver elevs XP vises når de tjener mer."
 }

@@ -2686,5 +2686,9 @@
     "deviceStorageFailedBody": "Na taofia e se mea i luga o lenei masini le Pangea Chat mai le tatalaina o fa'amatalaga na sefeina. Pa'i i le {button}. Afai e le aoga, toe amata lau masini ma toe tatala le Pangea Chat.",
     "owner": "Pule",
     "makeOwnerDescription": "O le taimi lava e te faia ai lenei tagata faʻaaoga ma pule, e mafai ona latou aveese pule ma faia isi pule, ma atonu e le mafai ona e toe faʻafoʻiina lenei mea.",
-    "removeOwnerDescription": "O le fa'aititia o le tulaga fa'atagaga a lenei tagata fa'aoga o le a aveesea ai avanoa o le pule, ina ia le mafai ai ona latou aveesea pule po'o le faia o isi pule."
+    "removeOwnerDescription": "O le fa'aititia o le tulaga fa'atagaga a lenei tagata fa'aoga o le a aveesea ai avanoa o le pule, ina ia le mafai ai ona latou aveesea pule po'o le faia o isi pule.",
+    "sessionXpBoardOpen": "XP a tagata uma i lenei sauniga",
+    "sessionXpBoardTitle": "XP i lenei sauniga",
+    "sessionXpNotShown": "Leai se XP o loʻo faʻaalia",
+    "sessionXpBoardLoadFailed": "E leʻi mafai ona uta le XP a tagata uma. E faʻaalia le XP a tagata aʻoga taʻitasi pe a latou maua atili."
 }

@@ -10133,5 +10133,9 @@
     "deviceStorageFailedBody": "Coś na tym urządzeniu uniemożliwiło Pangea Chat otwarcie zapisanych danych. Naciśnij {button}. Jeśli to nie zadziała, uruchom ponownie urządzenie i otwórz Pangea Chat ponownie.",
     "owner": "Właściciel",
     "makeOwnerDescription": "Gdy mianujesz tego użytkownika właścicielem, będzie on mógł usuwać administratorów i mianować innych właścicieli, a Ty możesz nie być w stanie tego cofnąć.",
-    "removeOwnerDescription": "Obniżenie poziomu uprawnień tego użytkownika spowoduje usunięcie uprawnień właściciela, więc nie będzie on już mógł usuwać administratorów ani mianować innych właścicieli."
+    "removeOwnerDescription": "Obniżenie poziomu uprawnień tego użytkownika spowoduje usunięcie uprawnień właściciela, więc nie będzie on już mógł usuwać administratorów ani mianować innych właścicieli.",
+    "sessionXpBoardOpen": "XP wszystkich w tej sesji",
+    "sessionXpBoardTitle": "XP w tej sesji",
+    "sessionXpNotShown": "Brak wyświetlonego XP",
+    "sessionXpBoardLoadFailed": "Nie udało się załadować XP wszystkich. XP każdego ucznia pojawi się, gdy zdobędzie więcej."
 }

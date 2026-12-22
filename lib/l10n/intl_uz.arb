@@ -10052,5 +10052,9 @@
     "deviceStorageFailedBody": "Bu qurilmadagi nimadir Pangea Chat'ning saqlangan ma'lumotlarni ochishiga to'sqinlik qildi. {button} tugmasini bosing. Agar bu ish bermasa, qurilmangizni qayta ishga tushiring va Pangea Chat'ni qayta oching.",
     "owner": "Egasi",
     "makeOwnerDescription": "Ushbu foydalanuvchini egasiga aylantirganingizdan so‘ng, u administratorlarni olib tashlashi va boshqa egalarni tayinlashi mumkin, va siz buni bekor qila olmasligingiz mumkin.",
-    "removeOwnerDescription": "Ushbu foydalanuvchining ruxsat darajasini pasaytirish egalik huquqini olib tashlaydi, shuning uchun ular endi administratorlarni olib tashlay olmaydi yoki boshqa egalarni yaratolmaydi."
+    "removeOwnerDescription": "Ushbu foydalanuvchining ruxsat darajasini pasaytirish egalik huquqini olib tashlaydi, shuning uchun ular endi administratorlarni olib tashlay olmaydi yoki boshqa egalarni yaratolmaydi.",
+    "sessionXpBoardOpen": "Hamma uchun joriy sessiyadagi XP",
+    "sessionXpBoardTitle": "Joriy sessiyadagi XP",
+    "sessionXpNotShown": "XP koʻrsatilmagan",
+    "sessionXpBoardLoadFailed": "Hamma uchun XP yuklab boʻlmadi. Har bir oʻquvchining XPsi ular koʻproq XP yigʻganlaridan soʻng koʻrinadi."
 }

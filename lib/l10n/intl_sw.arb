@@ -2686,5 +2686,9 @@
     "deviceStorageFailedBody": "Kitu kwenye kifaa hiki kimezuia Pangea Chat kufungua data iliyohifadhiwa. Gusa {button}. Ikiwa haifanyi kazi, anzisha upya kifaa chako na ufungue Pangea Chat tena.",
     "owner": "Mmiliki",
     "makeOwnerDescription": "Mara tu unapomfanya mtumiaji huyu kuwa mmiliki, anaweza kuondoa wasimamizi na kuwafanya wengine kuwa wamiliki, na huenda usiweze kutengua hili.",
-    "removeOwnerDescription": "Kupunguza kiwango cha ruhusa cha mtumiaji huyu kutaondoa mapendeleo ya mmiliki, kwa hivyo hawawezi tena kuondoa wasimamizi au kuwafanya wengine kuwa wamiliki."
+    "removeOwnerDescription": "Kupunguza kiwango cha ruhusa cha mtumiaji huyu kutaondoa mapendeleo ya mmiliki, kwa hivyo hawawezi tena kuondoa wasimamizi au kuwafanya wengine kuwa wamiliki.",
+    "sessionXpBoardOpen": "XP ya kila mtu kipindi hiki",
+    "sessionXpBoardTitle": "XP kipindi hiki",
+    "sessionXpNotShown": "Hakuna XP iliyoonyeshwa",
+    "sessionXpBoardLoadFailed": "Imeshindwa kupakia XP ya kila mtu. Kila mwanafunzi anaonekana mara tu anapopata zaidi."
 }

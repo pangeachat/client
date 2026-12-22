@@ -2686,5 +2686,9 @@
     "deviceStorageFailedBody": "Wani abu a kan wannan na'urar ya hana Pangea Chat buɗe bayanan da ya adana. Danna {button}. Idan hakan bai yi aiki ba, sake kunna na'urarka kuma ka sake buɗe Pangea Chat.",
     "owner": "Mai shi",
     "makeOwnerDescription": "Da zarar ka mai da wannan mai amfani mai shi, zai iya cire masu gudanarwa da kuma sanya wasu masu shi, kuma mai yiwuwa ba za ka iya warware wannan ba.",
-    "removeOwnerDescription": "Rage matakin izinin wannan mai amfani zai cire gatan mallaka, don haka ba za su iya cire masu gudanarwa ko yin wasu masu mallaka ba."
+    "removeOwnerDescription": "Rage matakin izinin wannan mai amfani zai cire gatan mallaka, don haka ba za su iya cire masu gudanarwa ko yin wasu masu mallaka ba.",
+    "sessionXpBoardOpen": "XP na kowa a wannan zaman",
+    "sessionXpBoardTitle": "XP na wannan zaman",
+    "sessionXpNotShown": "Ba a nuna XP ba",
+    "sessionXpBoardLoadFailed": "An kasa ɗauko XP na kowa. XP na kowane mai koyo zai bayyana da zarar sun sami ƙari."
 }

@@ -10987,5 +10987,9 @@
     "deviceStorageFailedBody": "Io en ĉi tiu aparato malhelpis Pangea Chat malfermi la datumojn, kiujn ĝi konservis. Frapu {button}. Se tio ne funkcias, rekomencu vian aparaton kaj remalfermu Pangea Chat.",
     "owner": "Posedanto",
     "makeOwnerDescription": "Post kiam vi faros ĉi tiun uzanton posedanto, li povos forigi administrantojn kaj fari aliajn posedantojn, kaj vi eble ne povos malfari tion.",
-    "removeOwnerDescription": "Malaltigi la permesnivelon de ĉi tiu uzanto forigos posedantajn privilegiojn, do ili ne plu povos forigi administrantojn aŭ fari aliajn posedantojn."
+    "removeOwnerDescription": "Malaltigi la permesnivelon de ĉi tiu uzanto forigos posedantajn privilegiojn, do ili ne plu povos forigi administrantojn aŭ fari aliajn posedantojn.",
+    "sessionXpBoardOpen": "Ĉies sperto-poentoj en ĉi tiu sesio",
+    "sessionXpBoardTitle": "Sperto-poentoj en ĉi tiu sesio",
+    "sessionXpNotShown": "Neniuj sperto-poentoj montritaj",
+    "sessionXpBoardLoadFailed": "Ne eblis ŝargi la sperto-poentojn de ĉiuj. Tiuj de ĉiu lernanto aperas post kiam ili gajnas pli."
 }
