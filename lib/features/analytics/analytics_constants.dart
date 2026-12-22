@@ -31,6 +31,12 @@ class AnalyticsConstants {
   static const String level = 'level';
   static const String xpOffset = 'xp_offset';
   static const String analyticsRoomId = 'analytics_room_id';
+
+  /// The goals a learner has banked. Named before goals stopped being stars
+  /// (#9420), and kept: older versions of the app publish and read it.
   static const String stars = 'stars';
+
+  /// A learner's Can-Do stars, one for every 1,000 XP on each (#10087).
+  static const String canDoStars = 'can_do_stars';
   static const String roomIds = 'room_ids';
 }
