@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-21 14:04:00.586331",
+    "@@last_modified": "2026-12-22 15:33:53.090833",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "XP göstərilməyib",
     "sessionXpBoardLoadFailed": "Hər kəsin XP-si yüklənmədi. Hər bir tələbənin XP-si daha çox qazandıqca görünür.",
     "courseCanDoListUnavailable": "Bu kursun {canDo} siyahısı hazırda mövcud deyil. Bir azdan yenidən cəhd edin.",
-    "courseCanDoListUnreadable": "Bu kursun {canDo} siyahısı oxuna bilmir."
+    "courseCanDoListUnreadable": "Bu kursun {canDo} siyahısı oxuna bilmir.",
+    "courseCanDoListMissing": "Bu kursun {canDo} siyahısı yoxdur.",
+    "confirmCourseQuestPrompt": "Onu bu kursun planından, “{planName}”dən quraşdırırsınız?",
+    "confirmCourseQuest": "Bu kurs planından istifadə edin"
 }

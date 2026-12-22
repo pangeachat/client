@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-21 14:04:12.543607",
+    "@@last_modified": "2026-12-22 15:34:01.270882",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10993,5 +10993,8 @@
     "sessionXpNotShown": "Ni prikazanega XP-ja",
     "sessionXpBoardLoadFailed": "Ni bilo mogoče naložiti XP-ja vseh. XP vsakega učenca se prikaže, ko ga zasluži več.",
     "courseCanDoListUnavailable": "Seznam {canDo} za ta tečaj trenutno ni na voljo. Poskusite znova čez trenutek.",
-    "courseCanDoListUnreadable": "Seznama {canDo} za ta tečaj ni mogoče prebrati."
+    "courseCanDoListUnreadable": "Seznama {canDo} za ta tečaj ni mogoče prebrati.",
+    "courseCanDoListMissing": "Ta tečaj nima seznama {canDo}.",
+    "confirmCourseQuestPrompt": "Nastavi ga iz načrta tega tečaja, »{planName}«?",
+    "confirmCourseQuest": "Uporabi ta načrt tečaja"
 }

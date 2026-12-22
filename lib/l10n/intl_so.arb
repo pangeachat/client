@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-21 14:04:13.930008",
+    "@@last_modified": "2026-12-22 15:34:01.823685",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Ma jiro XP la soo bandhigay",
     "sessionXpBoardLoadFailed": "Lama soo shubin karin XP-da qof walba. Barte kasta XP-diisa waxa ay soo muuqataa marka uu helo wax ka badan.",
     "courseCanDoListUnavailable": "Liiska {canDo} ee koorsadan hadda lama heli karo. Mar kale isku day daqiiqad gudaheed.",
-    "courseCanDoListUnreadable": "Liiska {canDo} ee koorsadan lama akhrin karo."
+    "courseCanDoListUnreadable": "Liiska {canDo} ee koorsadan lama akhrin karo.",
+    "courseCanDoListMissing": "Koorsadan ma laha liiska {canDo}.",
+    "confirmCourseQuestPrompt": "Ma ka dejisaa qorshaha koorsadan, “{planName}”?",
+    "confirmCourseQuest": "Isticmaal qorshahan koorsada"
 }

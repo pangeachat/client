@@ -3052,7 +3052,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-21 14:04:14.868268",
+    "@@last_modified": "2026-12-22 15:34:02.388245",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10680,5 +10680,8 @@
     "sessionXpNotShown": "ไม่มี XP แสดง",
     "sessionXpBoardLoadFailed": "ไม่สามารถโหลด XP ของทุกคนได้ XP ของผู้เรียนแต่ละคนจะแสดงขึ้นเมื่อได้รับเพิ่ม",
     "courseCanDoListUnavailable": "รายการ {canDo} ของหลักสูตรนี้ไม่พร้อมใช้งานในขณะนี้ โปรดลองอีกครั้งในภายหลัง",
-    "courseCanDoListUnreadable": "ไม่สามารถอ่านรายการ {canDo} ของหลักสูตรนี้ได้"
+    "courseCanDoListUnreadable": "ไม่สามารถอ่านรายการ {canDo} ของหลักสูตรนี้ได้",
+    "courseCanDoListMissing": "หลักสูตรนี้ไม่มีรายการ {canDo}",
+    "confirmCourseQuestPrompt": "ตั้งค่าจากแผนของหลักสูตรนี้ “{planName}” ใช่หรือไม่",
+    "confirmCourseQuest": "ใช้แผนหลักสูตรนี้"
 }

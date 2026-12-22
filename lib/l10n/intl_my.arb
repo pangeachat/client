@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-21 14:04:10.539308",
+    "@@last_modified": "2026-12-22 15:33:59.588085",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "XP မပြထားပါ",
     "sessionXpBoardLoadFailed": "လူတိုင်းရဲ့ XP ကို တင်မရခဲ့ပါ။ သင်ယူသူတစ်ဦးစီရဲ့ XP က ပိုရရှိလာတာနဲ့အမျှ ပေါ်လာပါလိမ့်မယ်။",
     "courseCanDoListUnavailable": "ဤသင်တန်း၏ {canDo} စာရင်းကို ယခုရရှိနိုင်ခြင်းမရှိပါ။ ခဏအကြာတွင် ထပ်မံကြိုးစားပါ။",
-    "courseCanDoListUnreadable": "ဤသင်တန်း၏ {canDo} စာရင်းကို ဖတ်၍မရပါ။"
+    "courseCanDoListUnreadable": "ဤသင်တန်း၏ {canDo} စာရင်းကို ဖတ်၍မရပါ။",
+    "courseCanDoListMissing": "ဤသင်တန်းတွင် {canDo} စာရင်း မရှိပါ။",
+    "confirmCourseQuestPrompt": "ဤသင်တန်း၏ အစီအစဉ်ဖြစ်သော “{planName}” မှ သတ်မှတ်မလား။",
+    "confirmCourseQuest": "ဤသင်တန်းအစီအစဉ်ကို အသုံးပြုပါ"
 }

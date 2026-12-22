@@ -1089,16 +1089,28 @@ void main() {
     });
 
     // A course page finds no list: it waits for one, then says the list is
-    // not available, and its admin's app saves it, as at creation; that ends
-    // it for every member (client#9828). Real time, with a short wait: the
-    // client's requests do not run inside fakeAsync.
+    // not available. For its admin it asks the server directly, then asks the
+    // admin to confirm the quest, which saves the list; the app never saves
+    // it alone (client#9828, pangeachat/.github#1130). Real time, with a
+    // short wait: the client's requests do not run inside fakeAsync.
     group('course page with no list', () {
       const wait = Duration(milliseconds: 20);
-      setUp(() => QuestObjectivesLoader.courseListArrivalWait = wait);
-      tearDown(
-        () => QuestObjectivesLoader.courseListArrivalWait =
-            QuestObjectivesLoader.planArrivalWait,
+      const quest = QuestPlan(
+        id: 'q1',
+        name: 'Cafe Spanish',
+        description: '',
+        targetLanguage: 'es',
+        sequence: [],
       );
+      setUp(() {
+        QuestObjectivesLoader.courseListArrivalWait = wait;
+        QuestRepo.debugQuest = (id) async => Result.value(quest);
+      });
+      tearDown(() {
+        QuestObjectivesLoader.courseListArrivalWait =
+            QuestObjectivesLoader.planArrivalWait;
+        QuestRepo.debugQuest = null;
+      });
 
       /// The loader's state once [loader] leaves loading, or still loading
       /// after a second.
@@ -1112,37 +1124,41 @@ void main() {
         return loader.questLoader.value;
       }
 
-      /// Waits up to a second for [done].
-      Future<void> until(bool Function() done) async {
-        for (var i = 0; i < 50 && !done(); i++) {
-          await Future<void>.delayed(wait);
-        }
-      }
-
-      TypeMatcher<AsyncError> unreadable(CourseListProblem problem) =>
-          isA<AsyncError>().having(
-            (e) => e.error,
-            'error',
-            isA<CourseListUnreadableException>().having(
-              (e) => e.problem,
-              'problem',
-              problem,
+      TypeMatcher<AsyncError> unreadable(
+        CourseListProblem problem, {
+        bool confirm = false,
+      }) => isA<AsyncError>().having(
+        (e) => e.error,
+        'error',
+        isA<CourseListUnreadableException>()
+            .having((e) => e.problem, 'problem', problem)
+            .having(
+              (e) => e.questToConfirm?.id,
+              'quest to confirm',
+              confirm ? 'q1' : isNull,
             ),
-          );
+      );
 
-      test("its admin's page waits for the list, then says it is not available "
-          'and saves it from the quest; the saved list shows once it arrives, '
-          "never the quest's", () async {
+      test("its admin's page waits for the list, asks the server, then asks "
+          'the admin to confirm the quest and writes nothing; the confirmed '
+          "list shows once it arrives, never the quest's", () async {
         final room = newSpace();
         final loader = QuestObjectivesLoader(client: client);
         addTearDown(loader.dispose);
         unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
         await Future<void>.delayed(Duration.zero);
-        expect(copyWrites(), isEmpty, reason: 'it may still be on its way');
+        expect(server.courseListReads, 0, reason: 'it may still be on its way');
 
-        // This fake server never sends the saved list back in sync.
-        expect(await settled(loader), unreadable(CourseListProblem.missing));
-        await until(() => copyWrites().isNotEmpty);
+        expect(
+          await settled(loader),
+          unreadable(CourseListProblem.missing, confirm: true),
+        );
+        expect(server.courseListReads, 1);
+        expect(copyWrites(), isEmpty);
+
+        // The admin confirms: the page's button saves it as "Add a course
+        // plan" does. This fake server never sends it back in sync.
+        await room.addCourseToSpace('q1', targetLanguage: 'es');
         expect(copyWrites(), hasLength(1));
 
         putCopy(room, {
@@ -1157,48 +1173,64 @@ void main() {
         );
       });
 
-      test('a save that fails leaves the list unavailable; its retry says so '
-          'at once and saves again', () async {
-        server.refusedStateWrites.add(PangeaEventTypes.courseMissions);
+      test('an emptied list on the server counts as none', () async {
+        server.courseListOnServer = const {};
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(
+          await settled(loader),
+          unreadable(CourseListProblem.missing, confirm: true),
+        );
+      });
+
+      test('a list on the server that the sync missed keeps the retry, asks '
+          'nothing and writes nothing', () async {
+        server.courseListOnServer = copyContent({
+          'lo-1': ['a1'],
+        });
         newSpace();
         final loader = QuestObjectivesLoader(client: client);
         addTearDown(loader.dispose);
         unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
 
         expect(await settled(loader), unreadable(CourseListProblem.missing));
-        await until(() => server.log.isNotEmpty);
-
-        server.refusedStateWrites.clear();
-        loader.retryLoad();
-        expect(
-          loader.questLoader.value,
-          unreadable(CourseListProblem.missing),
-          reason: 'the list was already waited for',
-        );
-        await until(() => server.log.length > 1);
-        expect(server.log, [
-          'put ${PangeaEventTypes.courseMissions}',
-          'put ${PangeaEventTypes.courseMissions}',
-        ]);
+        expect(copyWrites(), isEmpty);
       });
 
-      test('a quest that is gone asks its admin to choose another', () async {
-        QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
-            Result<QuestOutline>.error(MissingQuestException());
+      test('a server that cannot be asked keeps the retry; the retry asks '
+          'again at once', () async {
+        server.courseListReadFails = true;
         newSpace();
         final loader = QuestObjectivesLoader(client: client);
         addTearDown(loader.dispose);
         unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
 
-        await settled(loader);
-        await until(
-          () => switch (loader.questLoader.value) {
-            AsyncError(error: MissingQuestException()) => true,
-            _ => false,
-          },
-        );
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+        expect(server.courseListReads, 1);
+
+        server.courseListReadFails = false;
+        loader.retryLoad();
         expect(
-          loader.questLoader.value,
+          await settled(loader),
+          unreadable(CourseListProblem.missing, confirm: true),
+        );
+        expect(server.courseListReads, 2);
+        expect(copyWrites(), isEmpty);
+      });
+
+      test('a quest that is gone asks its admin to choose another', () async {
+        QuestRepo.debugQuest = (id) async =>
+            Result<QuestPlan>.error(MissingQuestException());
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(
+          await settled(loader),
           isA<AsyncError>().having(
             (e) => e.error,
             'error',
@@ -1208,8 +1240,20 @@ void main() {
         expect(copyWrites(), isEmpty);
       });
 
-      test("a damaged list that arrives during the wait shows as damaged, and "
-          "its admin's app saves nothing over it", () async {
+      test('a quest that cannot be read keeps the retry', () async {
+        QuestRepo.debugQuest = (id) async => Result<QuestPlan>.error('boom');
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+        expect(copyWrites(), isEmpty);
+      });
+
+      test('a damaged list that arrives during the wait asks its admin to '
+          'confirm the quest, without asking the server, and writes nothing '
+          'over it', () async {
         final room = newSpace();
         final loader = QuestObjectivesLoader(client: client);
         addTearDown(loader.dispose);
@@ -1219,14 +1263,22 @@ void main() {
         putState(room, PangeaEventTypes.courseMissions, const {
           'version': 99,
         }, sender: self);
-        expect(await settled(loader), unreadable(CourseListProblem.damaged));
-        await Future<void>.delayed(wait * 3);
+        expect(
+          await settled(loader),
+          unreadable(CourseListProblem.damaged, confirm: true),
+        );
+        expect(server.courseListReads, 0);
         expect(scopes, isEmpty);
         expect(copyWrites(), isEmpty);
       });
 
-      test("a member's page saves nothing and never reads the quest; its "
+      test("a member's page asks nothing and never reads the quest; its "
           'retry says so at once', () async {
+        var questReads = 0;
+        QuestRepo.debugQuest = (id) async {
+          questReads++;
+          return Result.value(quest);
+        };
         newSpace(ownLevel: 0);
         final loader = QuestObjectivesLoader(client: client);
         addTearDown(loader.dispose);
@@ -1237,6 +1289,8 @@ void main() {
         expect(loader.questLoader.value, unreadable(CourseListProblem.missing));
         await Future<void>.delayed(wait * 3);
         expect(server.log, isEmpty);
+        expect(server.courseListReads, 0);
+        expect(questReads, 0);
         expect(scopes, isEmpty);
       });
     });
@@ -1513,10 +1567,42 @@ class _CourseServer extends http.BaseClient {
   /// their own entries (a read) to place the writes among them.
   final List<String> log = [];
 
+  /// What a direct read of the course's Can-Do list answers: none (404) when
+  /// null.
+  Map<String, Object?>? courseListOnServer;
+
+  /// A direct read of the course's Can-Do list fails (500).
+  bool courseListReadFails = false;
+
+  /// How many times the course's Can-Do list was read directly.
+  int courseListReads = 0;
+
+  static http.StreamedResponse _json(Object body, int status) =>
+      http.StreamedResponse(
+        Stream.value(utf8.encode(jsonEncode(body))),
+        status,
+        headers: {'content-type': 'application/json'},
+      );
+
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) {
     final path = Uri.decodeComponent(request.url.path);
     final stateType = RegExp(r'/state/([^/]+)').firstMatch(path)?.group(1);
+    if (request.method == 'GET' &&
+        stateType == PangeaEventTypes.courseMissions) {
+      courseListReads++;
+      if (courseListReadFails) {
+        return Future.value(
+          _json({'errcode': 'M_UNKNOWN', 'error': 'down'}, 500),
+        );
+      }
+      final list = courseListOnServer;
+      return Future.value(
+        list == null
+            ? _json({'errcode': 'M_NOT_FOUND', 'error': 'none'}, 404)
+            : _json(list, 200),
+      );
+    }
     if (request.method == 'PUT' && stateType != null) {
       log.add('put $stateType');
       if (refusedStateWrites.contains(stateType)) {

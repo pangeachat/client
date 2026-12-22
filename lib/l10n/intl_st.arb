@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-21 14:04:13.940492",
+    "@@last_modified": "2026-12-22 15:34:02.152662",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Ha ho XP e bontšitsoeng",
     "sessionXpBoardLoadFailed": "Ha hoa khoneha ho kenya XP ya bohle. XP ya moithuti e mong le e mong e tla hlaha hang ha a fumana e eketsehileng.",
     "courseCanDoListUnavailable": "Lenane la {canDo} la thupelo ena ha le fumanehe hajoale. Leka hape ka mor'a nakoana.",
-    "courseCanDoListUnreadable": "Lenane la {canDo} la thupelo ena le ke ke la baloa."
+    "courseCanDoListUnreadable": "Lenane la {canDo} la thupelo ena le ke ke la baloa.",
+    "courseCanDoListMissing": "Thupelo ena ha e na lenane la {canDo}.",
+    "confirmCourseQuestPrompt": "E hlophise ho tsoa morerong oa thupelo ena, “{planName}”?",
+    "confirmCourseQuest": "Sebelisa morero ona oa thupelo"
 }

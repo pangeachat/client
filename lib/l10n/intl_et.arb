@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-21 14:04:02.497630",
+    "@@last_modified": "2026-12-22 15:33:54.707797",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10051,5 +10051,8 @@
     "sessionXpNotShown": "XP-d ei kuvata",
     "sessionXpBoardLoadFailed": "Kõigi XP-d ei õnnestunud laadida. Iga õppija oma ilmub siis, kui ta teenib rohkem.",
     "courseCanDoListUnavailable": "Selle kursuse {canDo} loend pole praegu saadaval. Proovige mõne aja pärast uuesti.",
-    "courseCanDoListUnreadable": "Selle kursuse {canDo} loendit ei saa lugeda."
+    "courseCanDoListUnreadable": "Selle kursuse {canDo} loendit ei saa lugeda.",
+    "courseCanDoListMissing": "Sellel kursusel puudub {canDo} nimekiri.",
+    "confirmCourseQuestPrompt": "Kas seadistada see selle kursuse plaanist „{planName}“?",
+    "confirmCourseQuest": "Kasuta seda kursuseplaani"
 }

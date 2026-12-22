@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-21 14:04:11.498426",
+    "@@last_modified": "2026-12-22 15:34:10.135577",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "XP ꯎꯠꯇꯦ",
     "sessionXpBoardLoadFailed": "ꯃꯤꯑꯣꯏ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ XP load ꯇꯧꯕꯥ ꯉꯃꯈꯤꯗꯦ. ꯂꯥꯏꯔꯤꯛ ꯇꯝꯕꯥ ꯃꯤꯑꯣꯏ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ XP ꯑꯗꯨ ꯃꯈꯣꯌꯅꯥ ꯍꯦꯟꯅꯥ ꯐꯪꯂꯕꯥ ꯃꯇꯨꯡꯗꯥ ꯎꯠꯂꯒꯅꯤ.",
     "courseCanDoListUnavailable": "ꯁꯤꯡꯁꯤꯡ {canDo} ꯂꯤꯁ꯭ꯠ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯐꯪꯗꯦ꯫ ꯈꯔꯥ ꯀꯥꯡꯈꯤ ꯃꯇꯨꯡꯗꯥ ꯍꯟꯅꯥ ꯊꯤꯡꯖꯤꯟꯕꯤꯌꯨ꯫",
-    "courseCanDoListUnreadable": "ꯁꯤꯡꯁꯤꯡ {canDo} ꯂꯤꯁ꯭ꯠ ꯑꯁꯤ ꯄꯥꯕꯥ ꯉꯃꯗꯦ꯫"
+    "courseCanDoListUnreadable": "ꯁꯤꯡꯁꯤꯡ {canDo} ꯂꯤꯁ꯭ꯠ ꯑꯁꯤ ꯄꯥꯕꯥ ꯉꯃꯗꯦ꯫",
+    "courseCanDoListMissing": "असी खुदिबा {canDo} लिस्त अमत्त लेत्त्रे।",
+    "confirmCourseQuestPrompt": "असी खुदिबा प्लान, “{planName}” दगी सेत् तौबियु?",
+    "confirmCourseQuest": "असी खुदिबा प्लान असि शिज़िनबियु"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-21 14:04:04.963707",
+    "@@last_modified": "2026-12-22 15:33:56.172927",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Tsis muaj XP qhia",
     "sessionXpBoardLoadFailed": "Tsis tuaj yeem thauj txhua tus XP. Txhua tus neeg kawm ntawv XP yuav tshwm sim thaum lawv tau ntau dua.",
     "courseCanDoListUnavailable": "Daim ntawv teev {canDo} rau zaj kawm no tsis muaj tam sim no. Sim dua tom qab.",
-    "courseCanDoListUnreadable": "Daim ntawv teev {canDo} rau zaj kawm no nyeem tsis tau."
+    "courseCanDoListUnreadable": "Daim ntawv teev {canDo} rau zaj kawm no nyeem tsis tau.",
+    "courseCanDoListMissing": "Txoj kev kawm no tsis muaj daim ntawv teev {canDo}.",
+    "confirmCourseQuestPrompt": "Teem nws los ntawm txoj kev kawm no txoj phiaj xwm, “{planName}”?",
+    "confirmCourseQuest": "Siv txoj kev kawm no txoj phiaj xwm"
 }

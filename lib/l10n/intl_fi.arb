@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-21 14:04:02.775294",
+    "@@last_modified": "2026-12-22 15:33:54.958975",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10091,5 +10091,8 @@
     "sessionXpNotShown": "Ei XP:tä näytettävänä",
     "sessionXpBoardLoadFailed": "Kaikkien XP:tä ei voitu ladata. Jokaisen oppijan XP näkyy, kun he ovat ansainneet lisää.",
     "courseCanDoListUnavailable": "Tämän kurssin {canDo}-lista ei ole saatavilla juuri nyt. Yritä hetken kuluttua uudelleen.",
-    "courseCanDoListUnreadable": "Tämän kurssin {canDo}-listaa ei voi lukea."
+    "courseCanDoListUnreadable": "Tämän kurssin {canDo}-listaa ei voi lukea.",
+    "courseCanDoListMissing": "Tällä kurssilla ei ole {canDo}-luetteloa.",
+    "confirmCourseQuestPrompt": "Määritetäänkö se tämän kurssin suunnitelmasta, ”{planName}”?",
+    "confirmCourseQuest": "Käytä tätä kurssisuunnitelmaa"
 }

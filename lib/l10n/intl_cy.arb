@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-21 14:04:02.042722",
+    "@@last_modified": "2026-12-22 15:33:54.349057",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Dim Profiad wedi'i ddangos",
     "sessionXpBoardLoadFailed": "Doedd dim modd llwytho profiad pawb. Mae profiad pob dysgwr yn ymddangos unwaith maen nhw'n ennill mwy.",
     "courseCanDoListUnavailable": "Nid yw rhestr {canDo} y cwrs hwn ar gael ar hyn o bryd. Rhowch gynnig arall arni mewn ychydig.",
-    "courseCanDoListUnreadable": "Ni ellir darllen rhestr {canDo} y cwrs hwn."
+    "courseCanDoListUnreadable": "Ni ellir darllen rhestr {canDo} y cwrs hwn.",
+    "courseCanDoListMissing": "Nid oes gan y cwrs hwn restr {canDo}.",
+    "confirmCourseQuestPrompt": "Sefydlu o gynllun y cwrs hwn, “{planName}”?",
+    "confirmCourseQuest": "Defnyddio cynllun y cwrs hwn"
 }

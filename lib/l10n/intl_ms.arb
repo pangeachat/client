@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-21 14:04:09.527241",
+    "@@last_modified": "2026-12-22 15:33:59.170490",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Tiada XP ditunjukkan",
     "sessionXpBoardLoadFailed": "Tidak dapat memuatkan XP semua orang. XP setiap pelajar akan muncul setelah mereka memperoleh lebih banyak.",
     "courseCanDoListUnavailable": "Senarai {canDo} kursus ini tidak tersedia sekarang. Cuba sebentar lagi.",
-    "courseCanDoListUnreadable": "Senarai {canDo} kursus ini tidak boleh dibaca."
+    "courseCanDoListUnreadable": "Senarai {canDo} kursus ini tidak boleh dibaca.",
+    "courseCanDoListMissing": "Kursus ini tiada senarai {canDo}.",
+    "confirmCourseQuestPrompt": "Sediakannya daripada rancangan kursus ini, “{planName}”?",
+    "confirmCourseQuest": "Gunakan rancangan kursus ini"
 }

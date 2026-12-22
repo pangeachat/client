@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 14:04:06.946681",
+    "@@last_modified": "2026-12-22 15:34:00.122194",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10247,5 +10247,8 @@
     "sessionXpNotShown": "표시된 XP 없음",
     "sessionXpBoardLoadFailed": "모든 XP를 로드할 수 없습니다. 학습자가 더 많은 XP를 얻으면 각 학습자의 XP가 표시됩니다.",
     "courseCanDoListUnavailable": "이 코스의 {canDo} 목록을 지금은 사용할 수 없습니다. 잠시 후에 다시 시도해 주세요.",
-    "courseCanDoListUnreadable": "이 코스의 {canDo} 목록을 읽을 수 없습니다."
+    "courseCanDoListUnreadable": "이 코스의 {canDo} 목록을 읽을 수 없습니다.",
+    "courseCanDoListMissing": "이 코스에는 {canDo} 목록이 없습니다.",
+    "confirmCourseQuestPrompt": "이 코스의 계획인 “{planName}”에서 설정하시겠습니까?",
+    "confirmCourseQuest": "이 코스 계획 사용"
 }

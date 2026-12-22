@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-21 14:04:14.944177",
+    "@@last_modified": "2026-12-22 15:34:02.498497",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10352,5 +10352,8 @@
     "sessionXpNotShown": "XP gösterilmiyor",
     "sessionXpBoardLoadFailed": "Herkesin XP'si yüklenemedi. Her öğrencinin XP'si daha fazla kazandıkça görünür.",
     "courseCanDoListUnavailable": "Bu kursun {canDo} listesi şu anda mevcut değil. Lütfen birazdan tekrar deneyin.",
-    "courseCanDoListUnreadable": "Bu kursun {canDo} listesi okunamıyor."
+    "courseCanDoListUnreadable": "Bu kursun {canDo} listesi okunamıyor.",
+    "courseCanDoListMissing": "Bu kursun {canDo} listesi yok.",
+    "confirmCourseQuestPrompt": "Bu kursun planından, “{planName}”den mi ayarlansın?",
+    "confirmCourseQuest": "Bu kurs planını kullan"
 }

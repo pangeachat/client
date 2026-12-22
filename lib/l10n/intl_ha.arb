@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-21 14:04:04.208579",
+    "@@last_modified": "2026-12-22 15:33:55.853334",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Ba a nuna XP ba",
     "sessionXpBoardLoadFailed": "An kasa ɗauko XP na kowa. XP na kowane mai koyo zai bayyana da zarar sun sami ƙari.",
     "courseCanDoListUnavailable": "Jerin {canDo} na wannan kwas ɗin baya samuwa a yanzu. Gwada kuma nan da ɗan lokaci.",
-    "courseCanDoListUnreadable": "Ba za a iya karanta jerin {canDo} na wannan kwas ɗin ba."
+    "courseCanDoListUnreadable": "Ba za a iya karanta jerin {canDo} na wannan kwas ɗin ba.",
+    "courseCanDoListMissing": "Wannan kwas ɗin bashi da jerin {canDo}.",
+    "confirmCourseQuestPrompt": "Saita shi daga shirin wannan kwas ɗin, “{planName}”?",
+    "confirmCourseQuest": "Yi amfani da wannan shirin kwas ɗin"
 }

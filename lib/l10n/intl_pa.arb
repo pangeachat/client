@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-21 14:04:11.493158",
+    "@@last_modified": "2026-12-22 15:34:00.514766",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "ਕੋਈ XP ਨਹੀਂ ਦਿਖਾਇਆ ਗਿਆ",
     "sessionXpBoardLoadFailed": "ਸਾਰਿਆਂ ਦਾ XP ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਹਰੇਕ ਸਿੱਖਿਆਰਥੀ ਦਾ XP ਇੱਕ ਵਾਰ ਹੋਰ ਕਮਾਉਣ 'ਤੇ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ।",
     "courseCanDoListUnavailable": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਇਸ ਸਮੇਂ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਕੁਝ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-    "courseCanDoListUnreadable": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।"
+    "courseCanDoListUnreadable": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।",
+    "courseCanDoListMissing": "ਇਸ ਕੋਰਸ ਵਿੱਚ ਕੋਈ {canDo} ਸੂਚੀ ਨਹੀਂ ਹੈ।",
+    "confirmCourseQuestPrompt": "ਇਸਨੂੰ ਇਸ ਕੋਰਸ ਦੀ ਯੋਜਨਾ, “{planName}” ਤੋਂ ਸੈੱਟਅੱਪ ਕਰੀਏ?",
+    "confirmCourseQuest": "ਇਸ ਕੋਰਸ ਯੋਜਨਾ ਦੀ ਵਰਤੋਂ ਕਰੋ"
 }

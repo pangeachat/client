@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-21 14:04:09.354770",
+    "@@last_modified": "2026-12-22 15:34:00.503315",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "XP കാണിക്കുന്നില്ല",
     "sessionXpBoardLoadFailed": "എല്ലാവരുടെയും XP ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ഓരോ പഠിതാവിൻ്റെയും XP അവർ കൂടുതൽ നേടുമ്പോൾ ദൃശ്യമാകും.",
     "courseCanDoListUnavailable": "ഈ കോഴ്സിന്റെ {canDo} ലിസ്റ്റ് ഇപ്പോൾ ലഭ്യമല്ല. കുറച്ച് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.",
-    "courseCanDoListUnreadable": "ഈ കോഴ്സിന്റെ {canDo} ലിസ്റ്റ് വായിക്കാൻ കഴിയുന്നില്ല."
+    "courseCanDoListUnreadable": "ഈ കോഴ്സിന്റെ {canDo} ലിസ്റ്റ് വായിക്കാൻ കഴിയുന്നില്ല.",
+    "courseCanDoListMissing": "ഈ കോഴ്സിന് {canDo} ലിസ്റ്റ് ഇല്ല.",
+    "confirmCourseQuestPrompt": "ഈ കോഴ്സിന്റെ പ്ലാനിൽ നിന്ന്, “{planName}” ഇത് സജ്ജീകരിക്കണോ?",
+    "confirmCourseQuest": "ഈ കോഴ്സ് പ്ലാൻ ഉപയോഗിക്കുക"
 }

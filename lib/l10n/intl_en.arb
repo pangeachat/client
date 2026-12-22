@@ -7290,5 +7290,28 @@
                 "type": "String"
             }
         }
+    },
+    "courseCanDoListMissing": "This course has no {canDo} list.",
+    "@courseCanDoListMissing": {
+        "description": "Shown to a course admin once the app is sure the course has no Can-Do list. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
+    },
+    "confirmCourseQuestPrompt": "Set it up from this course's plan, “{planName}”?",
+    "@confirmCourseQuestPrompt": {
+        "description": "Asks a course admin to confirm the course plan its missing or damaged Can-Do list is rebuilt from. planName is the course plan's title.",
+        "placeholders": {
+            "planName": {
+                "type": "String"
+            }
+        }
+    },
+    "confirmCourseQuest": "Use this course plan",
+    "@confirmCourseQuest": {
+        "description": "Button: rebuilds the course's Can-Do list from its course plan.",
+        "placeholders": {}
     }
 }

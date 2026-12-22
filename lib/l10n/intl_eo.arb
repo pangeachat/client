@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 14:04:01.999238",
+    "@@last_modified": "2026-12-22 15:33:54.189133",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10993,5 +10993,8 @@
     "sessionXpNotShown": "Neniuj sperto-poentoj montritaj",
     "sessionXpBoardLoadFailed": "Ne eblis ŝargi la sperto-poentojn de ĉiuj. Tiuj de ĉiu lernanto aperas post kiam ili gajnas pli.",
     "courseCanDoListUnavailable": "La {canDo} listo de ĉi tiu kurso ne disponeblas nun. Provu denove post momento.",
-    "courseCanDoListUnreadable": "La {canDo} listo de ĉi tiu kurso ne legeblas."
+    "courseCanDoListUnreadable": "La {canDo} listo de ĉi tiu kurso ne legeblas.",
+    "courseCanDoListMissing": "Ĉi tiu kurso ne havas liston de {canDo}.",
+    "confirmCourseQuestPrompt": "Ĉu agordi ĝin el la plano de ĉi tiu kurso, “{planName}”?",
+    "confirmCourseQuest": "Uzu ĉi tiun kursplanon"
 }

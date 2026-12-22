@@ -21,6 +21,7 @@ import 'package:fluffychat/features/navigation/token_params/room_subpage_token.d
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/quests/course_language_scope.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
+import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
@@ -53,6 +54,7 @@ import 'package:fluffychat/routes/world/world_map_ranking.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:fluffychat/utils/stream_extension.dart';
+import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// The Activities / Course-plan tab of a selected course (world_v2): the
@@ -115,6 +117,22 @@ class CourseObjectivesList extends StatefulWidget {
 }
 
 class _CourseObjectivesListState extends State<CourseObjectivesList> {
+  /// Rebuilds [course]'s Can-Do list from the quest its admin confirmed, the
+  /// way "Add a course plan" saves one. The saved list's arrival reloads the
+  /// page; a failure is shown and loads again, which shows the missing-course
+  /// state for a quest that has since gone.
+  Future<void> _confirmCourseQuest(Room course, QuestPlan quest) async {
+    final result = await showFutureLoadingDialog(
+      context: context,
+      future: () => course.addCourseToSpace(
+        quest.id,
+        targetLanguage: course.coursePlan?.l2 ?? quest.targetLanguage,
+      ),
+    );
+    if (!mounted || !result.isError) return;
+    widget.objectivesProvider.retryLoad();
+  }
+
   final ScrollController _scrollController = ScrollController();
 
   /// Course members available to fill activity roles (the start page's invite
@@ -646,13 +664,17 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
             case AsyncIdle():
               return const Center(child: CircularProgressIndicator.adaptive());
             case AsyncError(error: final error):
+              final course = widget.room;
               return QuestLoadErrorView(
                 error,
-                showAddCourse: widget.room?.isRoomAdmin == true,
+                showAddCourse: course?.isRoomAdmin == true,
                 // A preview's retry would read the same preview again.
-                onRetry: widget.room == null
+                onRetry: course == null
                     ? null
                     : widget.objectivesProvider.retryLoad,
+                onConfirmQuest: course == null
+                    ? null
+                    : (quest) => _confirmCourseQuest(course, quest),
               );
             case AsyncLoaded():
               // Per-Mission stars still show once the shared rollup resolves; a
@@ -1016,10 +1038,12 @@ class _PingedActivityBar extends StatelessWidget {
   }
 }
 
-/// The course plan's failed-load state. A missing quest (#7479) or a damaged
-/// Can-Do list (client#9828) offers an admin the re-select CTA and tells
-/// everyone else to ask their teacher (#380). A course list that is not
-/// available yet, or that an admin's app could not save, offers [onRetry].
+/// The course plan's failed-load state. A missing quest (#7479) offers an
+/// admin the re-select CTA and tells everyone else to ask their teacher
+/// (#380). A Can-Do list the app is sure is missing or damaged (client#9828)
+/// asks an admin to confirm the course's quest ([onConfirmQuest]); a damaged
+/// one tells everyone else to ask their teacher. A course list that is not
+/// available yet offers [onRetry].
 @visibleForTesting
 class QuestLoadErrorView extends StatelessWidget {
   final Object error;
@@ -1028,17 +1052,72 @@ class QuestLoadErrorView extends StatelessWidget {
   /// Loads again, for a course whose list is not there yet; null offers none.
   final VoidCallback? onRetry;
 
+  /// Rebuilds the course's Can-Do list from the quest its admin confirmed;
+  /// null offers none.
+  final ValueChanged<QuestPlan>? onConfirmQuest;
+
   const QuestLoadErrorView(
     this.error, {
     super.key,
     required this.showAddCourse,
     required this.onRetry,
+    this.onConfirmQuest,
   });
 
   @override
   Widget build(BuildContext context) {
     final error = this.error;
     final l10n = L10n.of(context);
+    final onConfirmQuest = this.onConfirmQuest;
+    if (error is CourseListUnreadableException &&
+        showAddCourse &&
+        onConfirmQuest != null) {
+      if (error.questToConfirm case final quest?) {
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24.0),
+            child: Column(
+              spacing: 12.0,
+              children: [
+                Semantics(
+                  container: true,
+                  child: Text(
+                    error.message(l10n),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: Theme.of(context).colorScheme.outline,
+                    ),
+                  ),
+                ),
+                Text(
+                  l10n.confirmCourseQuestPrompt(quest.name),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.outline,
+                  ),
+                ),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.tonalIcon(
+                    onPressed: () => onConfirmQuest(quest),
+                    icon: const Icon(Icons.check, size: 20.0),
+                    label: Text(l10n.confirmCourseQuest),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: Theme.of(context).colorScheme.primary,
+                      foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                      padding: const EdgeInsets.symmetric(vertical: 14.0),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+    }
     final String? reselectMessage = switch (error) {
       MissingQuestException() => l10n.missingCourseOutline,
       CourseListUnreadableException(problem: CourseListProblem.damaged) =>

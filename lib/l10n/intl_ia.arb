@@ -1325,7 +1325,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-21 14:04:05.241373",
+    "@@last_modified": "2026-12-22 15:33:56.395598",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10984,5 +10984,8 @@
     "sessionXpNotShown": "Nulle XP monstrate",
     "sessionXpBoardLoadFailed": "Non poteva cargar le XP de cata persona. Le XP de cata apprenditor appare un vice que illes gania plus.",
     "courseCanDoListUnavailable": "Le lista {canDo} de iste curso non es disponibile nunc. Reprova in un momento.",
-    "courseCanDoListUnreadable": "Le lista {canDo} de iste curso non pote esser legite."
+    "courseCanDoListUnreadable": "Le lista {canDo} de iste curso non pote esser legite.",
+    "courseCanDoListMissing": "Iste curso non ha un lista de {canDo}.",
+    "confirmCourseQuestPrompt": "Configurar lo del plano de iste curso, “{planName}”?",
+    "confirmCourseQuest": "Usar iste plano de curso"
 }

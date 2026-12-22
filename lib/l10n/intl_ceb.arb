@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-21 14:04:01.422630",
+    "@@last_modified": "2026-12-22 15:33:54.179380",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Walay XP nga gipakita",
     "sessionXpBoardLoadFailed": "Dili ma-load ang XP sa tanan. Ang matag learner makita kung makakuha sila og dugang.",
     "courseCanDoListUnavailable": "Dili magamit ang listahan sa {canDo} aning kurso karon. Sulayi pag-usab sa makadiyot.",
-    "courseCanDoListUnreadable": "Dili mabasa ang listahan sa {canDo} aning kurso."
+    "courseCanDoListUnreadable": "Dili mabasa ang listahan sa {canDo} aning kurso.",
+    "courseCanDoListMissing": "Kini nga kurso walay {canDo} listahan.",
+    "confirmCourseQuestPrompt": "I-set up kini gikan sa plano niining kurso, “{planName}”?",
+    "confirmCourseQuest": "Gamita kini nga plano sa kurso"
 }

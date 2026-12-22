@@ -614,6 +614,10 @@ class QuestRepo {
     accessToken: MatrixState.pangeaController.userController.accessToken,
   );
 
+  /// Test seam for [quest]: answers it when set, without the CMS.
+  @visibleForTesting
+  static Future<Result<QuestPlan>> Function(String questId)? debugQuest;
+
   /// The quest with its ordered Learning Objective ids (one read). LO text is
   /// NOT populated by depth (Payload leaves the relationship-in-array a bare
   /// id); the outline read supplies it, in the display language.
@@ -627,6 +631,7 @@ class QuestRepo {
     String questId, {
     bool forceRefresh = false,
   }) async {
+    if (debugQuest case final read?) return read(questId);
     if (!forceRefresh && await removedQuests.contains(questId)) {
       return Result.error(MissingQuestException());
     }

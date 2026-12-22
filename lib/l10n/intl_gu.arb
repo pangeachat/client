@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-21 14:04:03.642181",
+    "@@last_modified": "2026-12-22 15:33:55.494082",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "કોઈ XP દર્શાવેલ નથી",
     "sessionXpBoardLoadFailed": "દરેકનો XP લોડ કરી શકાયો નથી. દરેક શીખનારનો XP તેઓ વધુ કમાય પછી દેખાશે.",
     "courseCanDoListUnavailable": "આ કોર્સની {canDo} સૂચિ અત્યારે ઉપલબ્ધ નથી. થોડીવારમાં ફરી પ્રયાસ કરો.",
-    "courseCanDoListUnreadable": "આ કોર્સની {canDo} સૂચિ વાંચી શકાતી નથી."
+    "courseCanDoListUnreadable": "આ કોર્સની {canDo} સૂચિ વાંચી શકાતી નથી.",
+    "courseCanDoListMissing": "આ કોર્સમાં કોઈ {canDo} સૂચિ નથી.",
+    "confirmCourseQuestPrompt": "આ કોર્સના પ્લાન, “{planName}” માંથી તેને સેટ કરો?",
+    "confirmCourseQuest": "આ કોર્સ પ્લાનનો ઉપયોગ કરો"
 }

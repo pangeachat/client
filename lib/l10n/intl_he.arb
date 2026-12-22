@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 14:04:03.981204",
+    "@@last_modified": "2026-12-22 15:33:55.897914",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10962,5 +10962,8 @@
     "sessionXpNotShown": "לא הוצג XP",
     "sessionXpBoardLoadFailed": "לא ניתן היה לטעון את ה-XP של כולם. ה-XP של כל לומד יופיע ברגע שירוויח עוד.",
     "courseCanDoListUnavailable": "רשימת ה-{canDo} של הקורס הזה אינה זמינה כרגע. נסה שוב בעוד רגע.",
-    "courseCanDoListUnreadable": "לא ניתן לקרוא את רשימת ה-{canDo} של הקורס הזה."
+    "courseCanDoListUnreadable": "לא ניתן לקרוא את רשימת ה-{canDo} של הקורס הזה.",
+    "courseCanDoListMissing": "לקורס זה אין רשימת {canDo}.",
+    "confirmCourseQuestPrompt": "להגדיר אותו מתוך התוכנית של הקורס, \"{planName}\"?",
+    "confirmCourseQuest": "השתמש בתוכנית קורס זו"
 }

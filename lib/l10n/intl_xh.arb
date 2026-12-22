@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-21 14:04:16.497114",
+    "@@last_modified": "2026-12-22 15:34:03.100369",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Akukho XP ibonisiwe",
     "sessionXpBoardLoadFailed": "Ayikwazanga ukulayisha i-XP yomntu wonke. I-XP yomfundi ngamnye ibonakala xa sele befumene okungaphezulu.",
     "courseCanDoListUnavailable": "Uluhlu lwe-{canDo} lwale khosi alukho ngoku. Zama kwakhona emva kwexesha.",
-    "courseCanDoListUnreadable": "Uluhlu lwe-{canDo} lwale khosi alukwazi ukufundwa."
+    "courseCanDoListUnreadable": "Uluhlu lwe-{canDo} lwale khosi alukwazi ukufundwa.",
+    "courseCanDoListMissing": "Le khosi ayinayo uluhlu lwe-{canDo}.",
+    "confirmCourseQuestPrompt": "Yimise kwisicwangciso sale khosi, “{planName}”?",
+    "confirmCourseQuest": "Sebenzisa esi sicwangciso sekhosi"
 }

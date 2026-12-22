@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 14:04:02.705721",
+    "@@last_modified": "2026-12-22 15:33:54.659663",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10142,5 +10142,8 @@
     "sessionXpNotShown": "امتیاز XP نمایش داده نمی‌شود",
     "sessionXpBoardLoadFailed": "بارگیری امتیاز XP همه امکان‌پذیر نبود. امتیاز XP هر زبان‌آموز پس از کسب امتیاز بیشتر نمایش داده می‌شود.",
     "courseCanDoListUnavailable": "لیست {canDo} این دوره در حال حاضر در دسترس نیست. لطفاً لحظاتی دیگر دوباره امتحان کنید.",
-    "courseCanDoListUnreadable": "لیست {canDo} این دوره قابل خواندن نیست."
+    "courseCanDoListUnreadable": "لیست {canDo} این دوره قابل خواندن نیست.",
+    "courseCanDoListMissing": "این دوره لیست {canDo} ندارد.",
+    "confirmCourseQuestPrompt": "آن را از برنامه این دوره، «{planName}» تنظیم کنید؟",
+    "confirmCourseQuest": "از این برنامه درسی استفاده کنید"
 }

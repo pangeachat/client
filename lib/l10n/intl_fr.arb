@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-21 14:04:02.957830",
+    "@@last_modified": "2026-12-22 15:33:54.932339",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10406,5 +10406,8 @@
     "sessionXpNotShown": "Aucun XP affiché",
     "sessionXpBoardLoadFailed": "Impossible de charger l'XP de tout le monde. L'XP de chaque apprenant apparaît une fois qu'il en gagne davantage.",
     "courseCanDoListUnavailable": "La liste {canDo} de ce cours n'est pas disponible pour le moment. Veuillez réessayer dans un instant.",
-    "courseCanDoListUnreadable": "La liste {canDo} de ce cours ne peut pas être lue."
+    "courseCanDoListUnreadable": "La liste {canDo} de ce cours ne peut pas être lue.",
+    "courseCanDoListMissing": "Ce cours n'a pas de liste {canDo}.",
+    "confirmCourseQuestPrompt": "Le configurer à partir du plan de ce cours, « {planName} » ?",
+    "confirmCourseQuest": "Utiliser ce plan de cours"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-21 14:04:03.545392",
+    "@@last_modified": "2026-12-22 15:33:54.983795",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Gjin XP werjûn",
     "sessionXpBoardLoadFailed": "Koe de XP fan elkenien net lade. De XP fan elke learder ferskynt as se mear fertsjinje.",
     "courseCanDoListUnavailable": "De {canDo}-list fan dizze kursus is op it stuit net beskikber. Besykje it oer in momint nochris.",
-    "courseCanDoListUnreadable": "De {canDo}-list fan dizze kursus kin net lêzen wurde."
+    "courseCanDoListUnreadable": "De {canDo}-list fan dizze kursus kin net lêzen wurde.",
+    "courseCanDoListMissing": "Dizze kursus hat gjin {canDo}-list.",
+    "confirmCourseQuestPrompt": "Ynstelle fan it plan fan dizze kursus, “{planName}”?",
+    "confirmCourseQuest": "Brûk dit kursusplan"
 }

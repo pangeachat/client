@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-21 14:04:13.442268",
+    "@@last_modified": "2026-12-22 15:33:59.911879",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Ingen XP vist",
     "sessionXpBoardLoadFailed": "Kunne ikke laste alles XP. Hver elevs XP vises når de tjener mer.",
     "courseCanDoListUnavailable": "Denne {canDo}-listen for kurset er ikke tilgjengelig akkurat nå. Prøv igjen om en liten stund.",
-    "courseCanDoListUnreadable": "Denne {canDo}-listen for kurset kan ikke leses."
+    "courseCanDoListUnreadable": "Denne {canDo}-listen for kurset kan ikke leses.",
+    "courseCanDoListMissing": "Dette kurset har ingen «{canDo}»-liste.",
+    "confirmCourseQuestPrompt": "Vil du sette det opp fra kursplanen «{planName}»?",
+    "confirmCourseQuest": "Bruk denne kursplanen"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 14:04:13.307604",
+    "@@last_modified": "2026-12-22 15:34:01.736643",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10997,5 +10997,8 @@
     "sessionXpNotShown": "Nema prikazanog XP-a",
     "sessionXpBoardLoadFailed": "Nije bilo moguće učitati XP svih. XP svakog učenika se prikazuje kada zaradi više.",
     "courseCanDoListUnavailable": "Lista {canDo} za ovaj kurs trenutno nije dostupna. Pokušajte ponovo za trenutak.",
-    "courseCanDoListUnreadable": "Lista {canDo} za ovaj kurs ne može da se pročita."
+    "courseCanDoListUnreadable": "Lista {canDo} za ovaj kurs ne može da se pročita.",
+    "courseCanDoListMissing": "Ovaj kurs nema listu {canDo}.",
+    "confirmCourseQuestPrompt": "Podesiti je iz plana ovog kursa, „{planName}“?",
+    "confirmCourseQuest": "Koristi ovaj plan kursa"
 }

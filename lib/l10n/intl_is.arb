@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-21 14:04:06.952356",
+    "@@last_modified": "2026-12-22 15:33:56.822260",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Engin XP sýnd",
     "sessionXpBoardLoadFailed": "Ekki tókst að hlaða inn XP allra. XP hvers nemanda birtast þegar hann hefur unnið sér inn meira.",
     "courseCanDoListUnavailable": "Verkefnalisti þessa námskeiðs ({canDo}) er ekki tiltækur núna. Reyndu aftur eftir smá stund.",
-    "courseCanDoListUnreadable": "Ekki er hægt að lesa verkefnalista þessa námskeiðs ({canDo})."
+    "courseCanDoListUnreadable": "Ekki er hægt að lesa verkefnalista þessa námskeiðs ({canDo}).",
+    "courseCanDoListMissing": "Þetta námskeið er ekki með {canDo} lista.",
+    "confirmCourseQuestPrompt": "Setja þetta upp úr námskeiðsáætlun þessa námskeiðs, „{planName}“?",
+    "confirmCourseQuest": "Nota þessa námskeiðsáætlun"
 }

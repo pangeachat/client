@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-21 14:04:12.992095",
+    "@@last_modified": "2026-12-22 15:34:01.374533",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Leai se XP o loʻo faʻaalia",
     "sessionXpBoardLoadFailed": "E leʻi mafai ona uta le XP a tagata uma. E faʻaalia le XP a tagata aʻoga taʻitasi pe a latou maua atili.",
     "courseCanDoListUnavailable": "E le o maua le lisi {canDo} o lenei kosi i le taimi nei. Toe taumafai i se isi taimi.",
-    "courseCanDoListUnreadable": "E le mafai ona faitau le lisi {canDo} o lenei kosi."
+    "courseCanDoListUnreadable": "E le mafai ona faitau le lisi {canDo} o lenei kosi.",
+    "courseCanDoListMissing": "E leai se lisi {canDo} o lenei kosi.",
+    "confirmCourseQuestPrompt": "Fa'atulaga mai le fuafuaga o lenei kosi, “{planName}”?",
+    "confirmCourseQuest": "Fa'aaoga lenei fuafuaga o le kosi"
 }

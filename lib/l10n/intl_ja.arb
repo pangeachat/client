@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-21 14:04:06.352601",
+    "@@last_modified": "2026-12-22 15:33:56.843460",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10817,5 +10817,8 @@
     "sessionXpNotShown": "XPは表示されていません",
     "sessionXpBoardLoadFailed": "全員のXPを読み込めませんでした。各学習者のXPは、獲得すると表示されます。",
     "courseCanDoListUnavailable": "このコースの{canDo}リストは現在利用できません。しばらくしてからもう一度お試しください。",
-    "courseCanDoListUnreadable": "このコースの{canDo}リストは読み取れません。"
+    "courseCanDoListUnreadable": "このコースの{canDo}リストは読み取れません。",
+    "courseCanDoListMissing": "このコースには{canDo}リストがありません。",
+    "confirmCourseQuestPrompt": "このコースのプラン「{planName}」から設定しますか？",
+    "confirmCourseQuest": "このコースプランを使用"
 }

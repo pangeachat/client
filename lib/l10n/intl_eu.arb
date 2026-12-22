@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-21 14:04:02.841246",
+    "@@last_modified": "2026-12-22 15:33:54.746622",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10054,5 +10054,8 @@
     "sessionXpNotShown": "Ez da esperientzia-puntuarik erakusten",
     "sessionXpBoardLoadFailed": "Ezin izan dira guztien esperientzia-puntuak kargatu. Ikasle bakoitzarenak gehiago irabazi ahala agertuko dira.",
     "courseCanDoListUnavailable": "Ikastaro honen {canDo} zerrenda ez dago eskuragarri une honetan. Saiatu berriro pixka bat barru.",
-    "courseCanDoListUnreadable": "Ikastaro honen {canDo} zerrenda ezin da irakurri."
+    "courseCanDoListUnreadable": "Ikastaro honen {canDo} zerrenda ezin da irakurri.",
+    "courseCanDoListMissing": "Ikastaro honek ez du {canDo} zerrendarik.",
+    "confirmCourseQuestPrompt": "Konfiguratu ikastaro honen planetik, “{planName}”?",
+    "confirmCourseQuest": "Erabili ikastaro-plan hau"
 }

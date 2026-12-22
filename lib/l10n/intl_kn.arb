@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-21 14:04:07.044965",
+    "@@last_modified": "2026-12-22 15:33:57.468906",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "ಯಾವುದೇ XP ತೋರಿಸಿಲ್ಲ",
     "sessionXpBoardLoadFailed": "ಎಲ್ಲರ XP ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಪ್ರತಿಯೊಬ್ಬ ಕಲಿಯುವವರ XP ಅವರು ಹೆಚ್ಚು ಗಳಿಸಿದ ನಂತರ ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತದೆ.",
     "courseCanDoListUnavailable": "ಈ ಕೋರ್ಸ್‌ನ {canDo} ಪಟ್ಟಿ ಈಗ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-    "courseCanDoListUnreadable": "ಈ ಕೋರ್ಸ್‌ನ {canDo} ಪಟ್ಟಿಯನ್ನು ಓದಲು ಸಾಧ್ಯವಿಲ್ಲ."
+    "courseCanDoListUnreadable": "ಈ ಕೋರ್ಸ್‌ನ {canDo} ಪಟ್ಟಿಯನ್ನು ಓದಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+    "courseCanDoListMissing": "ಈ ಕೋರ್ಸ್‌ಗೆ {canDo} ಪಟ್ಟಿ ಇಲ್ಲ.",
+    "confirmCourseQuestPrompt": "ಈ ಕೋರ್ಸ್‌ನ ಯೋಜನೆ, “{planName}” ನಿಂದ ಇದನ್ನು ಹೊಂದಿಸುವುದೇ?",
+    "confirmCourseQuest": "ಈ ಕೋರ್ಸ್ ಯೋಜನೆಯನ್ನು ಬಳಸಿ"
 }

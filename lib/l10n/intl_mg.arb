@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-21 14:04:08.741314",
+    "@@last_modified": "2026-12-22 15:33:58.678964",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Tsy misy XP aseho",
     "sessionXpBoardLoadFailed": "Tsy afaka nampiditra ny XP-n'ny tsirairay. Hiseho ny an'ny mpianatra tsirairay rehefa mahazo bebe kokoa izy ireo.",
     "courseCanDoListUnavailable": "Tsy misy amin'izao fotoana izao ny lisitry ny {canDo} an'ity taranja ity. Andramo indray afaka fotoana fohy.",
-    "courseCanDoListUnreadable": "Tsy azo vakiana ny lisitry ny {canDo} an'ity taranja ity."
+    "courseCanDoListUnreadable": "Tsy azo vakiana ny lisitry ny {canDo} an'ity taranja ity.",
+    "courseCanDoListMissing": "Tsy misy lisitra {canDo} ity taranja ity.",
+    "confirmCourseQuestPrompt": "Halamina avy amin'ny drafitr'ity taranja ity ve, “{planName}”?",
+    "confirmCourseQuest": "Ampiasao ity drafitra taranja ity"
 }

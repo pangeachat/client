@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-21 14:04:11.167322",
+    "@@last_modified": "2026-12-22 15:34:00.210271",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Palibe XP yowonetsedwa",
     "sessionXpBoardLoadFailed": "Sitheka kutsegula XP ya aliyense. XP ya wophunzira aliyense imawonekera akangopeza zambiri.",
     "courseCanDoListUnavailable": "Mndandanda wa {canDo} wa maphunzirowa sunapezeke pakali pano. Yesaninso pakapita nthawi.",
-    "courseCanDoListUnreadable": "Mndandanda wa {canDo} wa maphunzirowa sungathe kuwerengedwa."
+    "courseCanDoListUnreadable": "Mndandanda wa {canDo} wa maphunzirowa sungathe kuwerengedwa.",
+    "courseCanDoListMissing": "Maphunziro awa alibe mndandanda wa {canDo}.",
+    "confirmCourseQuestPrompt": "Kodi mukufuna kukhazikitsa kuchokera pa dongosolo la maphunziro awa, “{planName}”?",
+    "confirmCourseQuest": "Gwiritsani ntchito dongosolo la maphunziro awa"
 }

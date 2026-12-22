@@ -6,7 +6,6 @@ import 'package:async/async.dart';
 import 'package:matrix/matrix.dart' hide Result;
 import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
-import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
@@ -163,9 +162,9 @@ class QuestObjectivesLoader {
   static const planArrivalWait = Duration(seconds: 10);
 
   /// How long a course with no Can-Do list of its own waits for one to arrive
-  /// in sync before it is reported and an admin's app saves it: the same wait
-  /// as the plan's, since the two arrive together. Shortened only by tests
-  /// that save through a real client.
+  /// in sync before it is reported and its admin asked to confirm the quest:
+  /// the same wait as the plan's, since the two arrive together. Shortened by
+  /// tests.
   @visibleForTesting
   static Duration courseListArrivalWait = planArrivalWait;
 
@@ -590,25 +589,29 @@ class QuestObjectivesLoader {
     if (joinedCourse == null ||
         error.problem != CourseListProblem.missing ||
         _courseListsAwaited.contains(joinedCourse.id)) {
-      _settleUnreadableCourseList(error, joinedCourse, loadGen);
+      unawaited(_settleUnreadableCourseList(error, joinedCourse, loadGen));
       return;
     }
     _planArrivalTimer = Timer(courseListArrivalWait, () {
       _planArrivalTimer = null;
       _courseListsAwaited.add(joinedCourse.id);
-      _settleUnreadableCourseList(error, joinedCourse, loadGen);
+      unawaited(_settleUnreadableCourseList(error, joinedCourse, loadGen));
     });
   }
 
-  /// Shows and reports [error]. When [joinedCourse] still has no list at all
-  /// and this account is its admin, its app then saves the list from the
-  /// quest, as at creation, which ends it for everyone. Saving over a damaged
-  /// list is the admin's choice ("Add course plan").
-  void _settleUnreadableCourseList(
+  /// Reports [error] and shows it. For a joined course's admin it first makes
+  /// sure: a missing list is asked of the server directly, since the synced
+  /// state can lag ([_serverHasNoCourseList]), and the quest is looked up. A
+  /// list confirmed missing, or a damaged one, then asks the admin to confirm
+  /// the quest, which rebuilds the list (Will, pangeachat/.github#1130); a
+  /// quest the CMS no longer has shows the missing-course state, whose "Add a
+  /// course plan" sets another. Anything less certain keeps the retry. The
+  /// app never writes the list without the admin.
+  Future<void> _settleUnreadableCourseList(
     CourseListUnreadableException error,
     Room? joinedCourse,
     int loadGen,
-  ) {
+  ) async {
     if (_disposed || loadGen != _loadGeneration) return;
     ErrorHandler.logErrorOnce(
       key: error.reportKey,
@@ -617,34 +620,57 @@ class QuestObjectivesLoader {
       data: const {},
     );
     _rebuildSettled = true;
-    _updateQuest(AsyncError(error), loadGen);
-    if (joinedCourse != null &&
-        joinedCourse.isRoomAdmin &&
-        joinedCourse.courseListRules.problem == CourseListProblem.missing) {
-      unawaited(_saveMissingCourseList(joinedCourse, error.questId, loadGen));
+    if (joinedCourse == null || !joinedCourse.isRoomAdmin) {
+      _updateQuest(AsyncError(error), loadGen);
+      return;
+    }
+    // The admin's page keeps loading while it makes sure.
+    _updateQuest(AsyncLoading(), loadGen);
+    if (error.problem == CourseListProblem.missing &&
+        !await _serverHasNoCourseList(joinedCourse)) {
+      _updateQuest(AsyncError(error), loadGen);
+      return;
+    }
+    final quest = await QuestRepo.quest(error.questId);
+    if (_disposed || loadGen != _loadGeneration) return;
+    switch (quest) {
+      case ValueResult(:final value):
+        _updateQuest(AsyncError(error.withQuestToConfirm(value)), loadGen);
+      case ErrorResult(error: MissingQuestException()):
+        _updateQuest(AsyncError(MissingQuestException()), loadGen);
+      case ErrorResult():
+        // The repo reported it; the retry asks again.
+        _updateQuest(AsyncError(error), loadGen);
     }
   }
 
-  /// Saves [course]'s missing Can-Do list from [questId] while the page shows
-  /// it unavailable. The saved list's arrival reloads the page. A quest that
-  /// is gone shows the missing-course state, whose "Add course plan" picks
-  /// another; any other failure leaves the retry, which saves again.
-  Future<void> _saveMissingCourseList(
-    Room course,
-    String questId,
-    int loadGen,
-  ) async {
+  /// Whether the server, asked directly, has no Can-Do list for [course]
+  /// either: the retry that makes a missing list certain before its admin is
+  /// asked to restore it. False when the server has one the sync has not
+  /// delivered, or could not be asked; both are reported, and the page keeps
+  /// its retry.
+  Future<bool> _serverHasNoCourseList(Room course) async {
     try {
-      await course.writeNewCanDoList(questId);
-    } on CanDoListNotSavedException catch (e, s) {
-      // At its cause's level: an admin offline is one warning a session.
-      ErrorHandler.logError(e: e, cause: e.cause, s: s, data: const {});
-      if (_disposed ||
-          loadGen != _loadGeneration ||
-          e.reason != CanDoListNotSavedReason.questGone) {
-        return;
-      }
-      _updateQuest(AsyncError(MissingQuestException()), loadGen);
+      final content = await client.getRoomStateWithKey(
+        course.id,
+        PangeaEventTypes.courseMissions,
+        '',
+      );
+      if (content.isEmpty) return true;
+      ErrorHandler.logErrorOnce(
+        key: 'course-list-not-synced:${course.id}',
+        e: const CourseListNotSyncedException(),
+        s: StackTrace.current,
+        data: {'room_id': course.id},
+      );
+      return false;
+    } on MatrixException catch (e, s) {
+      if (e.error == MatrixError.M_NOT_FOUND) return true;
+      ErrorHandler.logError(e: e, s: s, data: {'room_id': course.id});
+      return false;
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {'room_id': course.id});
+      return false;
     }
   }
 

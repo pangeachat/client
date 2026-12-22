@@ -3359,7 +3359,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-21 14:04:01.993802",
+    "@@last_modified": "2026-12-22 15:33:54.051119",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10923,5 +10923,8 @@
     "sessionXpNotShown": "Δεν εμφανίζεται XP",
     "sessionXpBoardLoadFailed": "Δεν ήταν δυνατή η φόρτωση του XP όλων. Το XP κάθε εκπαιδευόμενου εμφανίζεται μόλις κερδίσει περισσότερα.",
     "courseCanDoListUnavailable": "Η λίστα {canDo} αυτού του μαθήματος δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο.",
-    "courseCanDoListUnreadable": "Η λίστα {canDo} αυτού του μαθήματος δεν μπορεί να διαβαστεί."
+    "courseCanDoListUnreadable": "Η λίστα {canDo} αυτού του μαθήματος δεν μπορεί να διαβαστεί.",
+    "courseCanDoListMissing": "Αυτό το μάθημα δεν έχει λίστα {canDo}.",
+    "confirmCourseQuestPrompt": "Να το ρυθμίσετε από το πρόγραμμα αυτού του μαθήματος, «{planName}»;",
+    "confirmCourseQuest": "Χρησιμοποιήστε αυτό το πρόγραμμα μαθήματος"
 }

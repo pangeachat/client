@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
+import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
@@ -148,6 +149,61 @@ void main() {
       expect(find.text('Add a course plan'), findsNothing);
       await tester.tap(find.text('Try again'));
       expect(retries, 1);
+    });
+
+    // Once the app is sure (pangeachat/.github#1130), an admin confirms the
+    // course's quest; the app never rebuilds the list without them.
+    const quest = QuestPlan(
+      id: 'quest-1',
+      name: 'Cafe Spanish',
+      description: '',
+      targetLanguage: 'es',
+      sequence: [],
+    );
+
+    for (final (problem, message) in [
+      (CourseListProblem.missing, "This course has no Can-Do list."),
+      (CourseListProblem.damaged, "This course's Can-Do list can't be read."),
+    ]) {
+      testWidgets('a ${problem.name} list the app is sure of asks an admin to '
+          'confirm the quest by name', (tester) async {
+        final confirmed = <QuestPlan>[];
+        await pump(
+          tester,
+          QuestLoadErrorView(
+            unreadable(problem).withQuestToConfirm(quest),
+            showAddCourse: true,
+            onRetry: () {},
+            onConfirmQuest: confirmed.add,
+          ),
+        );
+
+        expect(find.text(message), findsOneWidget);
+        expect(
+          find.text("Set it up from this course's plan, “Cafe Spanish”?"),
+          findsOneWidget,
+        );
+        expect(find.text('Add a course plan'), findsNothing);
+        expect(find.text('Try again'), findsNothing);
+        await tester.tap(find.text('Use this course plan'));
+        expect(confirmed.single.id, 'quest-1');
+      });
+    }
+
+    testWidgets("a member never sees the confirm step: a missing list stays "
+        'unavailable', (tester) async {
+      await pump(
+        tester,
+        QuestLoadErrorView(
+          unreadable(CourseListProblem.missing).withQuestToConfirm(quest),
+          showAddCourse: false,
+          onRetry: () {},
+          onConfirmQuest: (_) {},
+        ),
+      );
+
+      expect(find.text('Use this course plan'), findsNothing);
+      expect(find.text('Try again'), findsOneWidget);
     });
 
     testWidgets("a preview's missing list says so, with no retry: it would "

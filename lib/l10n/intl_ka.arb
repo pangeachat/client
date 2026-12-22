@@ -1900,7 +1900,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-21 14:04:06.356997",
+    "@@last_modified": "2026-12-22 15:33:58.330761",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10948,5 +10948,8 @@
     "sessionXpNotShown": "XP არ არის ნაჩვენები",
     "sessionXpBoardLoadFailed": "ვერ მოხერხდა ყველას XP-ის ჩატვირთვა. თითოეული მოსწავლის XP გამოჩნდება, როგორც კი მეტს გამოიმუშავებენ.",
     "courseCanDoListUnavailable": "ამ კურსის {canDo} სია ამჟამად მიუწვდომელია. სცადეთ მოგვიანებით.",
-    "courseCanDoListUnreadable": "ამ კურსის {canDo} სიის წაკითხვა შეუძლებელია."
+    "courseCanDoListUnreadable": "ამ კურსის {canDo} სიის წაკითხვა შეუძლებელია.",
+    "courseCanDoListMissing": "ამ კურსს არ აქვს {canDo} სია.",
+    "confirmCourseQuestPrompt": "დავაყენო ამ კურსის გეგმიდან, „{planName}“?",
+    "confirmCourseQuest": "გამოიყენე ეს კურსის გეგმა"
 }

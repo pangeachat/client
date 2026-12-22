@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-21 14:04:15.784356",
+    "@@last_modified": "2026-12-22 15:34:03.349227",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10054,5 +10054,8 @@
     "sessionXpNotShown": "未显示经验值",
     "sessionXpBoardLoadFailed": "无法加载所有人的经验值。每位学习者获得更多经验值后才会显示。",
     "courseCanDoListUnavailable": "此课程的{canDo}列表暂时不可用。请稍后重试。",
-    "courseCanDoListUnreadable": "此课程的{canDo}列表无法读取。"
+    "courseCanDoListUnreadable": "此课程的{canDo}列表无法读取。",
+    "courseCanDoListMissing": "此课程没有{canDo}列表。",
+    "confirmCourseQuestPrompt": "要从本课程的计划“{planName}”中设置吗？",
+    "confirmCourseQuest": "使用此课程计划"
 }

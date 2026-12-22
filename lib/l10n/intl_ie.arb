@@ -3052,7 +3052,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-21 14:04:06.034653",
+    "@@last_modified": "2026-12-22 15:33:56.674770",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10680,5 +10680,8 @@
     "sessionXpNotShown": "Gan XP ar taispeáint",
     "sessionXpBoardLoadFailed": "Níorbh fhéidir XP gach duine a luchtú. Beidh XP gach foghlaimeora le feiceáil nuair a thuilleann siad níos mó.",
     "courseCanDoListUnavailable": "Níl liosta {canDo} an chúrsa seo ar fáil faoi láthair. Bain triail as arís i gceann nóiméad.",
-    "courseCanDoListUnreadable": "Ní féidir liosta {canDo} an chúrsa seo a léamh."
+    "courseCanDoListUnreadable": "Ní féidir liosta {canDo} an chúrsa seo a léamh.",
+    "courseCanDoListMissing": "Níl liosta {canDo} ag an gcúrsa seo.",
+    "confirmCourseQuestPrompt": "Ar mhaith leat é a shocrú ó phlean an chúrsa seo, “{planName}”?",
+    "confirmCourseQuest": "Úsáid an plean cúrsa seo"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-21 14:04:13.689085",
+    "@@last_modified": "2026-12-22 15:34:01.620949",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Asnjë përvojë e shfaqur",
     "sessionXpBoardLoadFailed": "Nuk mund të ngarkohej përvoja e të gjithëve. Përvoja e çdo nxënësi shfaqet pasi ata fitojnë më shumë.",
     "courseCanDoListUnavailable": "Lista {canDo} e këtij kursi nuk është e disponueshme tani. Provoni sërish pas pak.",
-    "courseCanDoListUnreadable": "Lista {canDo} e këtij kursi nuk mund të lexohet."
+    "courseCanDoListUnreadable": "Lista {canDo} e këtij kursi nuk mund të lexohet.",
+    "courseCanDoListMissing": "Ky kurs nuk ka listë {canDo}.",
+    "confirmCourseQuestPrompt": "Ta konfiguroni nga plani i këtij kursi, “{planName}”?",
+    "confirmCourseQuest": "Përdorni këtë plan kursi"
 }

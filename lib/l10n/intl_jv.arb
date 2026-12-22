@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-21 14:04:06.211294",
+    "@@last_modified": "2026-12-22 15:33:56.727407",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Ora ana XP sing ditampilake",
     "sessionXpBoardLoadFailed": "Ora bisa ngemot XP saben uwong. XP saben siswa bakal katon sawise entuk luwih akeh.",
     "courseCanDoListUnavailable": "Dhaptar {canDo} kursus iki ora kasedhiya saiki. Coba maneh mengko.",
-    "courseCanDoListUnreadable": "Dhaptar {canDo} kursus iki ora bisa diwaca."
+    "courseCanDoListUnreadable": "Dhaptar {canDo} kursus iki ora bisa diwaca.",
+    "courseCanDoListMissing": "Kursus iki ora duwe dhaptar {canDo}.",
+    "confirmCourseQuestPrompt": "Setel saka rencana kursus iki, “{planName}”?",
+    "confirmCourseQuest": "Gunakake rencana kursus iki"
 }

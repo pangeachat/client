@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-21 14:04:08.656053",
+    "@@last_modified": "2026-12-22 15:33:58.704554",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Kāore he XP i whakaaturia",
     "sessionXpBoardLoadFailed": "Kāore i taea te uta i ngā XP a te katoa. Ka puta ngā XP a ia ākonga ina whiwhi anō rātou.",
     "courseCanDoListUnavailable": "Kāore i te wātea te rārangi {canDo} o tēnei akoranga i tēnei wā. Ngana anō ākuanei.",
-    "courseCanDoListUnreadable": "Kāore e taea te pānui te rārangi {canDo} o tēnei akoranga."
+    "courseCanDoListUnreadable": "Kāore e taea te pānui te rārangi {canDo} o tēnei akoranga.",
+    "courseCanDoListMissing": "Kāore he rārangi {canDo} o tēnei akoranga.",
+    "confirmCourseQuestPrompt": "Me whakarite mai i te mahere o tēnei akoranga, “{planName}”?",
+    "confirmCourseQuest": "Whakamahia tēnei mahere akoranga"
 }

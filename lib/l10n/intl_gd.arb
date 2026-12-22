@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-21 14:04:03.905016",
+    "@@last_modified": "2026-12-22 15:33:55.170732",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Cha deach XP a shealltainn",
     "sessionXpBoardLoadFailed": "Cha b' urrainn dhuinn XP a h-uile duine a luchdadh. Nochdaidh XP gach neach-ionnsachaidh nuair a chosnas iad barrachd.",
     "courseCanDoListUnavailable": "Chan eil liosta {canDo} a’ chùrsa seo ri fhaighinn an-dràsta. Feuch ris a-rithist a dh’aithghearr.",
-    "courseCanDoListUnreadable": "Chan urrainnear liosta {canDo} a’ chùrsa seo a leughadh."
+    "courseCanDoListUnreadable": "Chan urrainnear liosta {canDo} a’ chùrsa seo a leughadh.",
+    "courseCanDoListMissing": "Chan eil liosta {canDo} aig a' chùrsa seo.",
+    "confirmCourseQuestPrompt": "An cuir thu air dòigh e bho phlana a' chùrsa seo, “{planName}”?",
+    "confirmCourseQuest": "Cleachd am plana cùrsa seo"
 }

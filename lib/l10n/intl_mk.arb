@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-21 14:04:08.899349",
+    "@@last_modified": "2026-12-22 15:33:58.857251",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "Нема прикажани искуствени поени",
     "sessionXpBoardLoadFailed": "Не можев да ги вчитам искуствените поени на сите. Искуствените поени на секој ученик се појавуваат откако ќе заработи повеќе.",
     "courseCanDoListUnavailable": "Списокот со {canDo} за овој курс не е достапен во моментов. Обидете се повторно за момент.",
-    "courseCanDoListUnreadable": "Списокот со {canDo} за овој курс не може да се прочита."
+    "courseCanDoListUnreadable": "Списокот со {canDo} за овој курс не може да се прочита.",
+    "courseCanDoListMissing": "Овој курс нема листа со {canDo}.",
+    "confirmCourseQuestPrompt": "Дали да се постави од планот на овој курс, „{planName}“?",
+    "confirmCourseQuest": "Користи го овој план за курс"
 }

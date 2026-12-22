@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-21 14:04:02.232950",
+    "@@last_modified": "2026-12-22 15:33:54.096640",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10542,5 +10542,8 @@
     "sessionXpNotShown": "Žádné XP se nezobrazuje",
     "sessionXpBoardLoadFailed": "Nepodařilo se načíst XP všech. XP každého studenta se zobrazí, jakmile získá další.",
     "courseCanDoListUnavailable": "Seznam {canDo} tohoto kurzu není momentálně k dispozici. Zkuste to za chvíli znovu.",
-    "courseCanDoListUnreadable": "Seznam {canDo} tohoto kurzu nelze přečíst."
+    "courseCanDoListUnreadable": "Seznam {canDo} tohoto kurzu nelze přečíst.",
+    "courseCanDoListMissing": "Tento kurz nemá seznam {canDo}.",
+    "confirmCourseQuestPrompt": "Nastavit z plánu tohoto kurzu, „{planName}“?",
+    "confirmCourseQuest": "Použít tento plán kurzu"
 }

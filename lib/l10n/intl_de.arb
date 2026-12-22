@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-21 14:04:02.051905",
+    "@@last_modified": "2026-12-22 15:33:54.002728",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10041,5 +10041,8 @@
     "sessionXpNotShown": "Keine EP angezeigt",
     "sessionXpBoardLoadFailed": "EP aller konnten nicht geladen werden. Die EP jedes Lernenden werden angezeigt, sobald sie mehr verdienen.",
     "courseCanDoListUnavailable": "Die {canDo}-Liste dieses Kurses ist zurzeit nicht verfügbar. Versuchen Sie es in einem Moment noch einmal.",
-    "courseCanDoListUnreadable": "Die {canDo}-Liste dieses Kurses kann nicht gelesen werden."
+    "courseCanDoListUnreadable": "Die {canDo}-Liste dieses Kurses kann nicht gelesen werden.",
+    "courseCanDoListMissing": "Dieser Kurs hat keine {canDo}-Liste.",
+    "confirmCourseQuestPrompt": "Soll sie über den Kursplan „{planName}“ eingerichtet werden?",
+    "confirmCourseQuest": "Diesen Kursplan verwenden"
 }

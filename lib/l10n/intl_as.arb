@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-21 14:04:00.909072",
+    "@@last_modified": "2026-12-22 15:33:53.213018",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2692,5 +2692,8 @@
     "sessionXpNotShown": "কোনো XP দেখুওৱা হোৱা নাই",
     "sessionXpBoardLoadFailed": "সকলোৰে XP লোড কৰিব পৰা নগ'ল। প্ৰতিজন শিক্ষকে অধিক উপাৰ্জন কৰাৰ লগে লগে তেওঁলোকৰ XP দেখা যাব।",
     "courseCanDoListUnavailable": "এই পাঠ্যক্ৰমৰ {canDo} তালিকা এতিয়া উপলব্ধ নহয়। অলপ পিছত আকৌ চেষ্টা কৰক।",
-    "courseCanDoListUnreadable": "এই পাঠ্যক্ৰমৰ {canDo} তালিকা পঢ়িব নোৱাৰি।"
+    "courseCanDoListUnreadable": "এই পাঠ্যক্ৰমৰ {canDo} তালিকা পঢ়িব নোৱাৰি।",
+    "courseCanDoListMissing": "এই পাঠ্যক্ৰমত কোনো {canDo} তালিকা নাই।",
+    "confirmCourseQuestPrompt": "এই পাঠ্যক্ৰমৰ পৰিকল্পনা, “{planName}”ৰ পৰা ইয়াক ছেট আপ কৰিবনে?",
+    "confirmCourseQuest": "এই পাঠ্যক্ৰমৰ পৰিকল্পনা ব্যৱহাৰ কৰক"
 }
