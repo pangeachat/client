@@ -96,6 +96,27 @@ extension ActivityRoomExtension on Room {
     )?.content[ActivitySessionConstants.goalXp],
   );
 
+  /// Whether this session saved which Can-Do it counts toward when it started
+  /// (`can_do_id` on the `pangea.activity_plan` state event): one, or null for
+  /// none. Without it, a session made before Can-Dos were saved counts toward
+  /// every Can-Do the learner's courses credit its activity to.
+  bool get hasSavedCanDo {
+    final content = getState(PangeaEventTypes.activityPlan)?.content;
+    return savedCanDoId != null ||
+        (content != null &&
+            content.containsKey(ActivitySessionConstants.canDoId) &&
+            content[ActivitySessionConstants.canDoId] == null);
+  }
+
+  /// The one Can-Do this session counts toward, or null when it counts toward
+  /// none or saved nothing usable ([hasSavedCanDo] tells the two apart).
+  String? get savedCanDoId => switch (getState(
+    PangeaEventTypes.activityPlan,
+  )?.content[ActivitySessionConstants.canDoId]) {
+    final String id when id.isNotEmpty => id,
+    _ => null,
+  };
+
   /// The course-space id this session pinned at creation (the `source_course_id`
   /// on the `pangea.activity_plan` state event), or null when it was launched
   /// outside a course. The SPECIFIC launching course space — not an arbitrary

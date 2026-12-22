@@ -1,4 +1,6 @@
-import 'package:matrix/matrix.dart';
+import 'package:async/async.dart' show Result;
+import 'package:collection/collection.dart';
+import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
@@ -45,6 +47,52 @@ class ActivityCourseResolver {
       .forRules(rules)
       .groups
       .any((group) => group.activities.any((a) => a.activityId == activityId));
+
+  /// The one Can-Do a new session of the activity counts toward (#10087): the
+  /// one it was opened from ([openedFromCanDoId]) if the activity is tied to
+  /// it, else the first [course] lists it under, else the first it is tied to.
+  /// Null when it is tied to none; an error when that can't be told now.
+  ///
+  /// A course's own outline answers for what it lists, from memory once the
+  /// course has loaded, so only an activity started outside a course, or one
+  /// its course doesn't list, is asked for.
+  static Future<Result<String?>> sessionCanDo(
+    String activityId, {
+    Room? course,
+    String? openedFromCanDoId,
+  }) async {
+    final questId = course?.coursePlan?.uuid;
+    if (course != null && questId != null) {
+      final rules = course.courseListRules;
+      final outline = (await QuestRepo.outline(
+        questId,
+        courseRoomId: course.id,
+        courseLoIds: rules.missions?.allLoIds ?? const {},
+        copyRevision: rules.revision,
+      )).result;
+      bool has(QuestObjectiveGroup group) =>
+          group.activities.any((a) => a.activityId == activityId);
+      final listed = [
+        // Everything tied to the Can-Do, shown by this course or not.
+        ...?outline?.groups.where((g) => g.objective.id == openedFromCanDoId),
+        ...?outline?.addedGroups.where(
+          (g) => g.objective.id == openedFromCanDoId,
+        ),
+        ...?outline?.forRules(rules).groups,
+      ].firstWhereOrNull(has);
+      if (listed != null) return Result.value(listed.objective.id);
+      // Whether the course lists it is unknown, not no.
+      if (outline == null) return Result.error('course outline not read');
+    }
+    final refs = await QuestRepo.activityLearningObjectiveRefs(activityId);
+    final tiedTo = refs.result;
+    if (tiedTo == null) return Result.error(refs.error ?? 'refs not read');
+    return Result.value(
+      tiedTo.contains(openedFromCanDoId)
+          ? openedFromCanDoId
+          : tiedTo.firstOrNull,
+    );
+  }
 
   /// Joined course spaces the activity is **eligible** for: those whose
   /// course page shows it ([listsActivity]), at a matching target language
