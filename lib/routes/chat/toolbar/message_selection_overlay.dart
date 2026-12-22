@@ -247,6 +247,7 @@ class MessageOverlayController extends State<MessageSelectionOverlay>
         selectedToken!.text.content,
         langCode: pangeaMessageEvent.messageDisplayLangCode,
         useCase: TtsUseCase.words,
+        room: pangeaMessageEvent.room,
         pos: selectedToken!.pos,
         morph: selectedToken!.morph.map((k, v) => MapEntry(k.name, v)),
         // Listening category 5 (#104): a WORD the learner tapped.

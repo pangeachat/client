@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter_tts/flutter_tts.dart' as flutter_tts;
 import 'package:just_audio/just_audio.dart';
+import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
@@ -466,6 +467,10 @@ class TtsController {
     String? targetID,
     BuildContext? context,
     ChatController? chatController,
+
+    /// The room the text belongs to, when there is one: an activity session
+    /// speaks in the accent of the activity's place on Auto (#10025).
+    Room? room,
     VoidCallback? onStart,
     VoidCallback? onStop,
     double speed = 1.0,
@@ -611,6 +616,7 @@ class TtsController {
         targetID: targetID,
         context: context,
         chatController: chatController,
+        room: room ?? chatController?.room,
         onStart: onStart,
         onStop: onStop,
         tid: transactionId,
@@ -674,6 +680,7 @@ class TtsController {
     String? targetID,
     BuildContext? context,
     ChatController? chatController,
+    Room? room,
     VoidCallback? onStart,
     VoidCallback? onStop,
     String? ttsPhoneme,
@@ -700,7 +707,7 @@ class TtsController {
     // included: the learner chose that cost.
     final playback = TtsVoicePicks.forPlayback(
       langCode,
-      activityCountry: chatController?.room.activityPlan?.country,
+      activityCountry: room?.activityPlan?.country,
       hasDeviceVoice: hasDeviceVoice,
     );
     final playbackLangCode = playback.langCode;

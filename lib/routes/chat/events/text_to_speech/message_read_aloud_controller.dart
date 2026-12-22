@@ -244,6 +244,7 @@ class MessageReadAloudController {
       message.messageDisplayText,
       langCode: message.messageDisplayLangCode,
       useCase: TtsUseCase.messageClick,
+      room: message.room,
       allowChoreoPlay: false,
       // `allowChoreoPlay: false` with no known-good device voice returns near
       // instantly and still fires `onStop`, so the returned future cannot tell
@@ -291,6 +292,7 @@ class MessageReadAloudController {
       message.messageDisplayText,
       langCode: message.messageDisplayLangCode,
       useCase: voiceReply ? TtsUseCase.voiceReply : TtsUseCase.newMessage,
+      room: message.room,
       allowChoreoPlay: voiceReply,
       // The probe opens only when a route is asked to play, so the silent
       // exits — no known-good device voice with the backend disallowed, tool
