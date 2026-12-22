@@ -711,17 +711,23 @@ void main() {
     });
 
     testWidgets('a tap anywhere in the slot opens the board, not only one on '
-        'the faces and total', (tester) async {
+        'the faces and total, whose button alone wears the focus ring', (
+      tester,
+    ) async {
+      learn('fr');
       await pumpBand(tester, session());
 
-      final slot = tester.getRect(find.byType(FocusRingTapTarget));
-      expect(slot.size, const Size(GoalHeaderConstants.xpSlot, _slotHeight));
-      // Just above the faces, where a thumb aiming at them can land.
+      final slot = tester.getRect(find.byType(SessionXpBoardButton));
+      final button = tester.getRect(find.byType(FocusRingTapTarget));
       final faces = tester.getRect(find.byType(CoursemateAvatarStack));
-      final aboveFaces = Offset(faces.center.dx, slot.top + 2);
-      expect(faces.contains(aboveFaces), isFalse);
+      // With no total shown, the ring fits the faces and its padding.
+      expect(button.width, faces.width + 8);
+      expect(button.right, slot.right);
+      // Left of the button, where the slot is otherwise empty.
+      final leftOfButton = Offset(slot.left + 4, slot.center.dy);
+      expect(button.contains(leftOfButton), isFalse);
 
-      await tester.tapAt(aboveFaces);
+      await tester.tapAt(leftOfButton);
       await tester.pumpAndSettle();
       expect(find.text(l10n.sessionXpBoardTitle), findsOneWidget);
     });

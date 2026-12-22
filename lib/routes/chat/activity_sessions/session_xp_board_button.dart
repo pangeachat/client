@@ -14,7 +14,9 @@ import 'package:fluffychat/routes/chat/activity_sessions/session_xp_board_sheet.
 /// board (#9930). The faces fit the band's XP slot, so the band keeps its
 /// height and the media keeps its place. The whole slot opens the board, not
 /// just the faces and total in it: they are about 20 px tall, and a thumb
-/// that misses them would open the goal list instead.
+/// that misses them would open the goal list instead. The button itself, and
+/// so its focus ring, fits the faces and total; the rest of the slot is only
+/// a wider place to tap it.
 class SessionXpBoardButton extends StatelessWidget {
   /// Faces before the +N badge: two fit the slot beside a total.
   static const int _maxFaces = 2;
@@ -53,30 +55,39 @@ class SessionXpBoardButton extends StatelessWidget {
         if (others.isEmpty) {
           return _XpSlotFit(child: GoalHeaderSessionXp(room: room));
         }
-        return FocusRingTapTarget(
-          shape: const StadiumBorder(),
-          label: L10n.of(context).sessionXpBoardOpen,
-          // The total inside is read after the label.
-          excludeChildSemantics: false,
-          onTap: () => SessionXpBoardSheet.show(context, board),
+        void open() => SessionXpBoardSheet.show(context, board);
+        return GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          // The button inside is the one a screen reader or keyboard reaches.
+          excludeFromSemantics: true,
+          onTap: open,
           child: _XpSlotFit(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 4.0,
-                vertical: 2.0,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: 4.0,
-                children: [
-                  CoursemateAvatarStack(
-                    coursemates: others,
-                    avatarSize: _faceSize,
-                    ringColor: ringColor,
-                    maxAvatars: _maxFaces,
-                  ),
-                  GoalHeaderSessionXp(room: room),
-                ],
+            child: FocusRingTapTarget(
+              shape: const StadiumBorder(),
+              label: L10n.of(context).sessionXpBoardOpen,
+              // The total inside is read after the label.
+              excludeChildSemantics: false,
+              onTap: open,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 4.0,
+                  vertical: 2.0,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 4.0,
+                  children: [
+                    CoursemateAvatarStack(
+                      coursemates: others,
+                      avatarSize: _faceSize,
+                      ringColor: ringColor,
+                      maxAvatars: _maxFaces,
+                    ),
+                    // Left out where it shows nothing, so no gap is kept for it.
+                    if (GoalHeaderSessionXp.shows(room))
+                      GoalHeaderSessionXp(room: room),
+                  ],
+                ),
               ),
             ),
           ),
