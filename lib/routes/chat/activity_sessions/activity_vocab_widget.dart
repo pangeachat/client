@@ -196,11 +196,7 @@ class _VocabChipsState extends State<_VocabChips> with CollectableTokensMixin {
       vocab.lemma,
       langCode: widget.langCode,
       useCase: TtsUseCase.words,
-      room: widget.roomId == null
-          ? null
-          : MatrixState.pangeaController.matrixState.client.getRoomById(
-              widget.roomId!,
-            ),
+      roomId: widget.roomId,
       // Listening category 5 (#104): a WORD the learner tapped.
       //
       // The room comes from whichever surface built this widget and is null on

@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter_tts/flutter_tts.dart' as flutter_tts;
 import 'package:just_audio/just_audio.dart';
-import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
@@ -470,7 +469,8 @@ class TtsController {
 
     /// The room the text belongs to, when there is one: an activity session
     /// speaks in the accent of the activity's place on Auto (#10025).
-    Room? room,
+    /// Omitted, [chatController]'s room is used.
+    String? roomId,
     VoidCallback? onStart,
     VoidCallback? onStop,
     double speed = 1.0,
@@ -616,7 +616,7 @@ class TtsController {
         targetID: targetID,
         context: context,
         chatController: chatController,
-        room: room ?? chatController?.room,
+        roomId: roomId,
         onStart: onStart,
         onStop: onStop,
         tid: transactionId,
@@ -680,7 +680,7 @@ class TtsController {
     String? targetID,
     BuildContext? context,
     ChatController? chatController,
-    Room? room,
+    String? roomId,
     VoidCallback? onStart,
     VoidCallback? onStop,
     String? ttsPhoneme,
@@ -705,6 +705,19 @@ class TtsController {
     // cache. A picked voice wins over the quality bar; a picked server voice
     // sends every playback to the server, read-aloud included: the learner
     // chose that cost.
+    //
+    // A null tool setting means the use case is ungated — see
+    // TtsUseCase.voiceReply for the one case and why. The room is looked up
+    // only for audio that will play.
+    final gate = useCase.toolSetting;
+    final audioEnabled =
+        gate == null ||
+        MatrixState.pangeaController.userController.isToolEnabled(gate);
+    final room = !audioEnabled
+        ? null
+        : roomId == null
+        ? chatController?.room
+        : MatrixState.pangeaController.matrixState.client.getRoomById(roomId);
     final playback = TtsVoicePicks.forPlayback(
       langCode,
       activityCountry: room?.activityPlan?.country,
@@ -714,13 +727,6 @@ class TtsController {
     final pick = playback.pick;
 
     await _setSpeakingLanguage(playbackLangCode, tid);
-
-    // A null tool setting means the use case is ungated — see
-    // TtsUseCase.voiceReply for the one case and why.
-    final gate = useCase.toolSetting;
-    final audioEnabled =
-        gate == null ||
-        MatrixState.pangeaController.userController.isToolEnabled(gate);
 
     if (audioEnabled) {
       final token = PangeaTokenText(

@@ -223,11 +223,7 @@ class _PhoneticTranscriptionViewState extends State<PhoneticTranscriptionView> {
         targetID: targetId,
         langCode: widget.textLanguage.langCode,
         useCase: TtsUseCase.words,
-        room: widget.roomId == null
-            ? null
-            : MatrixState.pangeaController.matrixState.client.getRoomById(
-                widget.roomId!,
-              ),
+        roomId: widget.roomId,
         pos: widget.pos,
         morph: widget.morph,
         ttsPhoneme: ttsPhoneme,

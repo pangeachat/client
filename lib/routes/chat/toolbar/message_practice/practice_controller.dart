@@ -444,7 +444,7 @@ class PracticeController with ChangeNotifier {
         token.text.content,
         langCode: MatrixState.pangeaController.userController.userL2!.langCode,
         useCase: TtsUseCase.choices,
-        room: pangeaMessageEvent.room,
+        roomId: pangeaMessageEvent.room.id,
         pos: token.pos,
         morph: token.morph.map((k, v) => MapEntry(k.name, v)),
         // Listening category 6 (#104): audio a DRILL played — here, the token

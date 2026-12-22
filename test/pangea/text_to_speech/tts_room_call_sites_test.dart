@@ -4,32 +4,28 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// An activity session speaks in the accent of the activity's place on Auto
 /// (#10025), and [TtsController.tryToSpeak] learns the place only from the
-/// `room` its caller passes. A caller that leaves it out compiles, passes
+/// `roomId` its caller passes. A caller that leaves it out compiles, passes
 /// every other test and plays the default accent, which is how word taps and
 /// read-aloud first missed it. So every call that knows its room, because
-/// its listening probe names one, must also pass that room.
+/// its listening probe names one, must also pass that room to playback: the
+/// call names `roomId:` twice, once for the probe and once for playback.
 void main() {
-  /// The argument list of each `TtsController.tryToSpeak(` call in [source].
-  List<String> calls(String source) {
-    final found = <String>[];
-    var from = 0;
-    while (true) {
-      final start = source.indexOf('TtsController.tryToSpeak(', from);
-      if (start < 0) return found;
-      var depth = 0;
-      var end = start;
-      for (var i = source.indexOf('(', start); i < source.length; i++) {
-        if (source[i] == '(') depth++;
-        if (source[i] == ')') depth--;
-        if (depth == 0) {
-          end = i;
-          break;
-        }
-      }
-      found.add(source.substring(start, end + 1));
-      from = end + 1;
+  /// The balanced `(...)` block that opens at the first [opener] in
+  /// [source] from [from], or null.
+  ({int start, int end})? block(String source, String opener, [int from = 0]) {
+    final start = source.indexOf(opener, from);
+    if (start < 0) return null;
+    var depth = 0;
+    for (var i = source.indexOf('(', start); i < source.length; i++) {
+      if (source[i] == '(') depth++;
+      if (source[i] == ')') depth--;
+      if (depth == 0) return (start: start, end: i + 1);
     }
+    return null;
   }
+
+  /// A room id argument that is not `null`.
+  final namesRoom = RegExp(r'\broomId:(?!\s*null\b)');
 
   test('every tryToSpeak call that knows its room passes it', () {
     final missing = <String>[];
@@ -39,11 +35,21 @@ void main() {
             .listSync(recursive: true)
             .whereType<File>()
             .where((f) => f.path.endsWith('.dart'))) {
-      for (final call in calls(file.readAsStringSync())) {
-        // `roomId: null` is a caller with no room to pass.
-        if (!RegExp(r'\broomId:(?!\s*null\b)').hasMatch(call)) continue;
+      final source = file.readAsStringSync();
+      var from = 0;
+      while (true) {
+        final call = block(source, 'TtsController.tryToSpeak(', from);
+        if (call == null) break;
+        from = call.end;
+        final text = source.substring(call.start, call.end);
+        final probe = block(text, 'DosageTtsListeningProbe(');
+        if (probe == null) continue;
+        if (!namesRoom.hasMatch(text.substring(probe.start, probe.end))) {
+          continue;
+        }
         knowing++;
-        if (!RegExp(r'\broom:').hasMatch(call)) missing.add(file.path);
+        final rest = text.substring(0, probe.start) + text.substring(probe.end);
+        if (!namesRoom.hasMatch(rest)) missing.add(file.path);
       }
     }
     // Guards the scan itself: a rename that matched nothing would pass.

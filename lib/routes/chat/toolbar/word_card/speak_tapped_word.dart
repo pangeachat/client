@@ -20,9 +20,7 @@ void speakTappedWord(PangeaToken token, String langCode, {String? roomId}) {
     token.text.content,
     langCode: langCode,
     useCase: TtsUseCase.words,
-    room: roomId == null
-        ? null
-        : MatrixState.pangeaController.matrixState.client.getRoomById(roomId),
+    roomId: roomId,
     pos: token.pos,
     morph: token.morph.map((k, v) => MapEntry(k.name, v)),
     // A fresh probe per call: it holds a running measurement. Identity is read
