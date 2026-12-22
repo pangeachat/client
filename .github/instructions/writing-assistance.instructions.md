@@ -28,7 +28,7 @@ One slot above the input field holds the span card or the suggestion card, so th
 Learners who know a language by ear before its script cannot tell choices apart on sight, and tapping one to hear it would pick it. With **Listen First** on, one tap plays a choice and a second tap on the same choice, inside the double-tap window, selects it. A tap elsewhere or too late only plays, so a mistake costs a replay, never a wrong word.
 
 - It is off until turned on, and remembered per learner, because hearing before reading belongs to the learner rather than to one correction.
-- One setting, `ToolSetting.listenFirst`, has two controls: the header toggle and a row in learning settings' Audio section. With choice audio off, the toggle explains why instead of starting a silent mode, and the row is disabled with the reason shown.
+- One setting, `ToolSetting.listenFirst`, has two controls: the header toggle and a row in Audio settings. With choice audio off, the toggle explains why instead of starting a silent mode, and the row is disabled with the reason shown.
 - A dismissable instruction under the choices teaches the two taps. Practice and activities share the choices row without this mode.
 
 ### Header actions and width
