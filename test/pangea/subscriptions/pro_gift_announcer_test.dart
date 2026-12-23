@@ -172,6 +172,22 @@ void main() {
     expect(server.saved, isNull);
   });
 
+  testWidgets('a gift whose save is slow or fails is not announced twice in '
+      'one session', (tester) async {
+    await setUpClient(tester);
+    server.failSaves = true;
+    await pumpShell(tester);
+    subscription.value = active(['seat:1']);
+    await settleRequests(tester);
+    expect(find.byType(ProGiftDialog), findsOneWidget);
+
+    await closeNotice(tester);
+    subscription.value = active(['seat:1']);
+    await settleRequests(tester);
+    expect(find.byType(ProGiftDialog), findsNothing);
+    expect(server.saved, isNull);
+  });
+
   testWidgets('a failed read announces nothing and records nothing', (
     tester,
   ) async {
@@ -190,6 +206,7 @@ void main() {
 class _RecordServer extends FakeMatrixApi {
   Map<String, Object?>? saved;
   bool failReads = false;
+  bool failSaves = false;
   Completer<void>? holdReads;
 
   @override
@@ -206,6 +223,9 @@ class _RecordServer extends FakeMatrixApi {
           request: request,
         );
     if (request.method == 'PUT') {
+      if (failSaves) {
+        return answer(500, {'errcode': 'M_UNKNOWN', 'error': 'down'});
+      }
       saved = jsonDecode((request as http.Request).body);
       return answer(200, {});
     }

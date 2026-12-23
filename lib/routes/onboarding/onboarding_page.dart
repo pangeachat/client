@@ -103,7 +103,11 @@ class OnboardingController extends State<Onboarding> {
   /// status gives: the notice of given Pro, not the free-trial offer.
   void _reopenResumedRun() {
     if (!mounted || _moved || _loading.value) return;
+    // Working out the path puts the saved level back into the run's state,
+    // so a level the person has just picked is kept.
+    final pickedLevel = _state.languageLevel;
     final path = resumedOnboardingPath(_step.value.client, _state);
+    if (pickedLevel != null) _state.setLanguageLevel(pickedLevel);
     if (path.last.runtimeType == _step.value.runtimeType) return;
     _openOn(path);
     _step.value = path.last;

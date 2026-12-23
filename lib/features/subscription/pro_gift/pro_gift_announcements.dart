@@ -65,20 +65,25 @@ extension ProGiftAnnouncements on Client {
         .toList();
   }
 
+  void _setLocallyAnnouncedProGiftRefs(Set<String> refs) =>
+      accountData[PangeaEventTypes.announcedProGifts] = BasicEvent(
+        type: PangeaEventTypes.announcedProGifts,
+        content: {_refsKey: refs.toList()},
+      );
+
   /// Records [gifts] as announced, added to what the account already holds.
+  ///
+  /// This device's copy takes them at once, before any request: the save can
+  /// be slow or fail, and a status refresh meanwhile must not announce the
+  /// same gift again this session. A save that failed repeats the notice on
+  /// the next open, when the copy is the account's again.
   Future<void> markProGiftsAnnounced(Iterable<ProGift> gifts) async {
-    final content = {
-      _refsKey: {
-        ...await _announcedProGiftRefs(),
-        for (final gift in gifts) gift.entitlementRef,
-      }.toList(),
-    };
-    await setAccountData(userID!, PangeaEventTypes.announcedProGifts, content);
-    // The device's copy follows only when the save syncs back; a status
-    // refresh before then must not announce the same gift again.
-    accountData[PangeaEventTypes.announcedProGifts] = BasicEvent(
-      type: PangeaEventTypes.announcedProGifts,
-      content: content,
-    );
+    final refs = {for (final gift in gifts) gift.entitlementRef};
+    _setLocallyAnnouncedProGiftRefs({..._locallyAnnouncedProGiftRefs, ...refs});
+    final all = {...await _announcedProGiftRefs(), ...refs};
+    await setAccountData(userID!, PangeaEventTypes.announcedProGifts, {
+      _refsKey: all.toList(),
+    });
+    _setLocallyAnnouncedProGiftRefs({..._locallyAnnouncedProGiftRefs, ...all});
   }
 }
