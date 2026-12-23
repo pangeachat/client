@@ -69,7 +69,6 @@ void main() {
     dotenv.testLoad(fileInput: 'BOT_NAME=@bot:example.org');
     // The dialog's picture and the languages store want a folder.
     final directory = Directory.systemTemp.createTempSync('requests');
-    addTearDown(() => directory.deleteSync(recursive: true));
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
           const MethodChannel('plugins.flutter.io/path_provider'),
