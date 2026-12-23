@@ -96,6 +96,7 @@ class PracticeMatchItemState extends State<PracticeMatchItem> {
             targetID: _targetId,
             langCode: l2,
             useCase: TtsUseCase.choices,
+            roomId: widget.controller.pangeaMessageEvent.room.id,
             pos: widget.token?.pos,
             morph: widget.token?.morph.map((k, v) => MapEntry(k.name, v)),
             speed: widget.playbackSpeedController.playbackSpeed.value,

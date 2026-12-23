@@ -20,6 +20,8 @@ class ActivityPlanFetchResponse extends BaseResponse {
   // Why the read degraded (e.g. version_evicted, l1_missing); null on a clean
   // pin hit. Carried into the model for the `fallback_cause` analytics dimension.
   final String? fallbackCause;
+  // The ISO code of the activity's country (`MX`); null with no listed city.
+  final String? country;
 
   ActivityPlanFetchResponse({
     required this.rawPlan,
@@ -28,6 +30,7 @@ class ActivityPlanFetchResponse extends BaseResponse {
     this.usedFallback = false,
     this.usedFallbackVersion = false,
     this.fallbackCause,
+    this.country,
   });
 
   /// The plan body mapped into the client model (media `upload_id`s unresolved).
@@ -37,6 +40,7 @@ class ActivityPlanFetchResponse extends BaseResponse {
     'version_id': versionId,
     'used_fallback_version': usedFallbackVersion,
     'fallback_cause': fallbackCause,
+    'country': country,
   });
 
   factory ActivityPlanFetchResponse.fromJson(Map<String, dynamic> json) {
@@ -48,6 +52,7 @@ class ActivityPlanFetchResponse extends BaseResponse {
       usedFallback: json['used_fallback'] == true,
       usedFallbackVersion: json['used_fallback_version'] == true,
       fallbackCause: json['fallback_cause'] as String?,
+      country: json['country'] as String?,
     );
   }
 
@@ -59,5 +64,6 @@ class ActivityPlanFetchResponse extends BaseResponse {
     'used_fallback': usedFallback,
     'used_fallback_version': usedFallbackVersion,
     'fallback_cause': fallbackCause,
+    'country': country,
   };
 }

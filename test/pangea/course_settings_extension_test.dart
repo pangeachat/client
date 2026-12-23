@@ -10,8 +10,7 @@ import 'get_test_client.dart';
 
 /// #9589 — changing "Require analytics access" rewrote `pangea.course_settings`
 /// from a model that knows only that one key, so every other key on the event
-/// was dropped. A central course's `central` mark lives on the same event
-/// (course-spaces.instructions.md, in the org .github repo), and toggling the setting erased it.
+/// was dropped. Keys the client does not know must survive the change.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -73,26 +72,26 @@ void main() {
     return written.single;
   }
 
-  test('turning the setting on keeps the central mark', () async {
+  test('turning the setting on keeps the other keys', () async {
     final room = courseRoom({
       'require_analytics_access': false,
-      'central': true,
+      'other_flag': true,
     });
     expect(await contentWritten(() => room.setRequireAnalyticsAccess(true)), {
       'require_analytics_access': true,
-      'central': true,
+      'other_flag': true,
     });
   });
 
   test('toggling keeps every key the client does not know', () async {
     final room = courseRoom({
       'require_analytics_access': true,
-      'central': true,
+      'other_flag': true,
       'added_later': {'any': 'shape'},
     });
     expect(await contentWritten(room.toggleRequireAnalyticsAccess), {
       'require_analytics_access': false,
-      'central': true,
+      'other_flag': true,
       'added_later': {'any': 'shape'},
     });
   });
