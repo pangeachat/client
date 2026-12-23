@@ -14,6 +14,7 @@ void main() {
     WidgetTester tester, {
     ActivityMode mode = ActivityMode.roleplay,
     bool reduceMotion = false,
+    DateTime? since,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -26,7 +27,9 @@ void main() {
           ).copyWith(disableAnimations: reduceMotion),
           child: child!,
         ),
-        home: Scaffold(body: ActivitySummaryCardLoading(mode: mode)),
+        home: Scaffold(
+          body: ActivitySummaryCardLoading(mode: mode, since: since),
+        ),
       ),
     );
     // Two frames, not pumpAndSettle: the localization delegates resolve a
@@ -72,20 +75,68 @@ void main() {
     expect(find.text(l10n.activitySummaryCheckingGoals), findsNothing);
   });
 
-  testWidgets('the line is announced and the outline is not', (tester) async {
+  testWidgets('a wait already under way takes up where it is', (tester) async {
+    // Scrolled out of the chat and back, or picked again in the picker, the
+    // card does not read the conversation a second time.
+    final l10n = await pump(
+      tester,
+      since: DateTime.now().subtract(const Duration(seconds: 4)),
+    );
+    expect(find.text(l10n.activitySummaryCheckingGoals), findsOneWidget);
+
+    // Its next line is due 6 seconds into the wait, not 3 seconds from now.
+    await tester.pump(const Duration(milliseconds: 2500));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text(l10n.activitySummaryWritingFeedback), findsOneWidget);
+  });
+
+  testWidgets('a long wait opens on the last line', (tester) async {
+    final l10n = await pump(
+      tester,
+      since: DateTime.now().subtract(const Duration(minutes: 1)),
+    );
+    expect(find.text(l10n.activitySummaryWritingFeedback), findsOneWidget);
+  });
+
+  testWidgets('a start in the future counts from now', (tester) async {
+    // The device's clock is behind the server's.
+    final l10n = await pump(
+      tester,
+      since: DateTime.now().add(const Duration(minutes: 5)),
+    );
+    expect(find.text(l10n.activitySummaryReadingChat), findsOneWidget);
+
+    await nextLine(tester);
+    expect(find.text(l10n.activitySummaryCheckingGoals), findsOneWidget);
+  });
+
+  testWidgets('each line is announced alone and the outline is not', (
+    tester,
+  ) async {
     final handle = tester.ensureSemantics();
     final l10n = await pump(tester);
 
-    final line = tester.getSemantics(
-      find.text(l10n.activitySummaryReadingChat),
-    );
-    expect(line.flagsCollection.isLiveRegion, isTrue);
+    final region = find.bySemanticsLabel(l10n.activitySummaryReadingChat);
+    expect(tester.getSemantics(region).flagsCollection.isLiveRegion, isTrue);
     // The bars are decoration: the line is the only thing to read.
     expect(
       find.descendant(
         of: find.byType(ActivitySummaryCardLoading),
         matching: find.bySemanticsLabel(RegExp('.+')),
       ),
+      findsOneWidget,
+    );
+
+    // Mid-fade both lines are drawn, and only the new one is announced.
+    await tester.pump(ActivitySummaryCardLoading.lineDuration);
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(find.text(l10n.activitySummaryReadingChat), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp(l10n.activitySummaryReadingChat)),
+      findsNothing,
+    );
+    expect(
+      find.bySemanticsLabel(l10n.activitySummaryCheckingGoals),
       findsOneWidget,
     );
     handle.dispose();
@@ -97,5 +148,15 @@ void main() {
 
     await pump(tester);
     expect(tester.widget<Shimmer>(find.byType(Shimmer)).enabled, isTrue);
+  });
+
+  testWidgets('iOS Reduce Motion holds the outline still too', (tester) async {
+    // iOS reports it as an accessibility feature, not through MediaQuery.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(reduceMotion: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
+    await pump(tester);
+    expect(tester.widget<Shimmer>(find.byType(Shimmer)).enabled, isFalse);
   });
 }

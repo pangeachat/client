@@ -11,6 +11,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/activity_summary_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_response_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -341,10 +342,14 @@ class ActivityParticipantSummaries extends StatelessWidget {
           ),
         if (selected.isLoading)
           // Keyed by learner, so picking another card that is still being
-          // written starts its lines from the first.
+          // written shows that card's own place in its wait.
           ActivitySummaryCardLoading(
             key: ValueKey(selected.userId),
             mode: room.activityMode ?? ActivityMode.roleplay,
+            // Every wait ends a fixed time after it began.
+            since: selected.loadingDeadline?.subtract(
+              ActivitySummaryModel.requestTimeout,
+            ),
           )
         else if (participant != null) ...[
           if (selected.updateFailed)

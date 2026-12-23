@@ -8,30 +8,35 @@ import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/reduce_motion.dart';
 
 /// A summary card's waiting state, shown where the card will land: a line
 /// saying what the bot is doing, over the card's outline (#9414).
 ///
 /// The summary is one AI call, so the lines are not progress reports. They
 /// name, in order, the three things that call does, and the last one stays
-/// up until the card arrives: a line never comes round a second time, because
-/// that would say the conversation is being read again.
+/// up until the card arrives. The line is worked out from when the wait
+/// began, so a card scrolled out of the chat and back, or picked again, takes
+/// up where it was instead of reading the conversation a second time.
 class ActivitySummaryCardLoading extends StatefulWidget {
   /// How long each line but the last stays up.
   static const Duration lineDuration = Duration(seconds: 3);
 
   final ActivityMode mode;
 
-  const ActivitySummaryCardLoading({super.key, required this.mode});
+  /// When the wait for this card began; null counts from when this shows.
+  final DateTime? since;
+
+  const ActivitySummaryCardLoading({super.key, required this.mode, this.since});
 
   @override
   State<ActivitySummaryCardLoading> createState() =>
       _ActivitySummaryCardLoadingState();
 }
 
-class _ActivitySummaryCardLoadingState
-    extends State<ActivitySummaryCardLoading> {
-  static const int _lineCount = 3;
+class _ActivitySummaryCardLoadingState extends State<ActivitySummaryCardLoading>
+    with ReduceMotionState {
+  static const int _lastLine = 2;
 
   int _line = 0;
   Timer? _timer;
@@ -39,10 +44,25 @@ class _ActivitySummaryCardLoadingState
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(ActivitySummaryCardLoading.lineDuration, (timer) {
-      setState(() => _line++);
-      if (_line == _lineCount - 1) timer.cancel();
-    });
+    const step = ActivitySummaryCardLoading.lineDuration;
+    final since = widget.since;
+    // A start in the future is a clock that disagrees with the server's:
+    // count from now.
+    final waited = since == null || since.isAfter(DateTime.now())
+        ? Duration.zero
+        : DateTime.now().difference(since);
+    final passed = waited.inMicroseconds ~/ step.inMicroseconds;
+    _line = passed < _lastLine ? passed : _lastLine;
+    if (_line < _lastLine) {
+      _timer = Timer(step - (waited - step * passed), _nextLine);
+    }
+  }
+
+  void _nextLine() {
+    setState(() => _line++);
+    if (_line < _lastLine) {
+      _timer = Timer(ActivitySummaryCardLoading.lineDuration, _nextLine);
+    }
   }
 
   @override
@@ -54,30 +74,33 @@ class _ActivitySummaryCardLoadingState
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
-    final lines = [
+    final line = [
       l10n.activitySummaryReadingChat,
       widget.mode.summaryCheckingLine(l10n),
       l10n.activitySummaryWritingFeedback,
-    ];
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    ][_line];
 
     return Column(
       spacing: 12.0,
       mainAxisSize: MainAxisSize.min,
       children: [
         // Each line is announced as it comes up, so a screen reader hears
-        // that the card is on its way.
+        // that the card is on its way. The label is the new line alone: the
+        // switcher holds the old line too while it fades.
         Semantics(
           liveRegion: true,
-          child: AnimatedSwitcher(
-            duration: reduceMotion
-                ? Duration.zero
-                : FluffyThemes.animationDuration,
-            child: Text(
-              lines[_line],
-              key: ValueKey(_line),
-              style: const TextStyle(fontStyle: FontStyle.italic),
-              textAlign: TextAlign.center,
+          label: line,
+          child: ExcludeSemantics(
+            child: AnimatedSwitcher(
+              duration: reduceMotion
+                  ? Duration.zero
+                  : FluffyThemes.animationDuration,
+              child: Text(
+                line,
+                key: ValueKey(_line),
+                style: const TextStyle(fontStyle: FontStyle.italic),
+                textAlign: TextAlign.center,
+              ),
             ),
           ),
         ),

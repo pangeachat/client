@@ -204,7 +204,9 @@ void main() {
 
     // The card's own waiting state: what the bot is doing, over the card's
     // outline, with no spinner (#9414).
-    expect(find.text(l10n.activitySummaryReadingChat), findsOneWidget);
+    // The marker is almost two minutes old, so the card opens on its last
+    // line: the lines follow the wait, not when the card came on screen.
+    expect(find.text(l10n.activitySummaryWritingFeedback), findsOneWidget);
     expect(find.byType(ActivitySummaryCardLoading), findsOneWidget);
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(find.text(l10n.waitingForOthersToFinish), findsOneWidget);
