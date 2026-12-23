@@ -237,7 +237,7 @@ extension QuestsClientExtension on Client {
   ///
   /// Callers keep their outlines between syncs, so each joined course's XP
   /// number is read from its room here: one a teacher changes reaches an open
-  /// app without a reload (#10086).
+  /// app without a reload (#10260).
   ProgressionResolution progressionOver(
     Iterable<CourseLoOutline> joined, {
     Iterable<CourseLoOutline> viewed = const [],

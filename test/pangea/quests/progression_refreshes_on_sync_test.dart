@@ -371,7 +371,7 @@ void main() {
     expect(loader.progression.value.questStars(courseRoomId)?.earned, 1);
   });
 
-  /// #10086: the amount a teacher sets reached an open app only on a reload.
+  /// #10260: the amount a teacher sets reached an open app only on a reload.
   /// The map publishes from outlines of its own, so an amount fixed when they
   /// were read came back over the course page's newer one.
   test('a new XP amount from the teacher decides completion again without a '
