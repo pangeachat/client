@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -23,6 +25,17 @@ import '../get_test_client.dart';
 /// (subscriptions.instructions.md § Managing a subscription).
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  // The notice draws the star art, a CachedNetworkImage, whose cache manager
+  // needs path_provider.
+  setUpAll(() {
+    final tempDir = Directory.systemTemp.createTempSync('pro_gift_announcer');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (methodCall) async => tempDir.path,
+        );
+  });
 
   late _RecordServer server;
   late Client client;

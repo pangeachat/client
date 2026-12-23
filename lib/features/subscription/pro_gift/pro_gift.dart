@@ -1,6 +1,7 @@
+import 'package:intl/intl.dart';
+
 import 'package:fluffychat/features/subscription/enums/subscription_type_enum.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/utils/date_formatter.dart';
 
 /// Who gave an account Pro it did not pay for. A seat comes from a teacher's
 /// class; the status does not say which course, so none is named. Every comp
@@ -45,6 +46,8 @@ class ProGift {
     final endsAt = this.endsAt;
     return endsAt == null
         ? l10n.proGiftNoEnd
-        : l10n.proGiftUntil(DateFormatter.format(endsAt));
+        : l10n.proGiftUntil(
+            DateFormat.yMMMd(l10n.localeName).format(endsAt.toLocal()),
+          );
   }
 }

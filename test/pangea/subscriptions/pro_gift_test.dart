@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
+import 'package:intl/intl.dart';
 import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -15,7 +16,6 @@ import 'package:fluffychat/features/subscription/pro_gift/pro_gift_notice.dart';
 import 'package:fluffychat/features/subscription/repo_v2/subscription_status_response.dart';
 import 'package:fluffychat/features/subscription/widgets/pro_features_card.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/utils/date_formatter.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/onboarding/account_updater.dart';
 import 'package:fluffychat/routes/onboarding/avatar_provider.dart';
@@ -306,7 +306,10 @@ void main() {
       expect(find.text('You have Pro!'), findsOneWidget);
       expect(find.text('A gift from your teacher'), findsOneWidget);
       expect(
-        find.text('Yours until ${DateFormatter.format(ends)}'),
+        // The date is written the way the reader's language writes it.
+        find.text(
+          'Yours until ${DateFormat.yMMMd('en').format(ends.toLocal())}',
+        ),
         findsOneWidget,
       );
       expect(find.text('A gift from Pangea Chat'), findsOneWidget);
