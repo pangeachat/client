@@ -36,7 +36,7 @@ jobs:
       # flutter_rust_bridge_codegen, and building wasm — to produce two files.
       # The output depends only on the pinned flutter_vodozemac version and the
       # script, so an exact-key cache (no restore-keys — a stale binding would be
-      # wrong) makes it a restore. See ci.instructions.md.
+      # wrong) makes it a restore.
       - name: Resolve vodozemac version
         id: vodozemac
         run: echo "version=$(yq '.dependencies.flutter_vodozemac' pubspec.yaml | tr -d '^')" >> $GITHUB_OUTPUT
@@ -59,17 +59,17 @@ jobs:
         # minified in Sentry. Resolving the stamp once here and feeding it to
         # both the build and the upload is what keeps the two sides equal.
         run: |
-          DIST=$(date -u +%d%H%M)
+          DIST=$(date -u +%y%m%d%H%M)
           NAME=$(yq '.name' pubspec.yaml)
           VERSION=$(yq '.version' pubspec.yaml | cut -d'+' -f1)
           echo "dist=$DIST" >> $GITHUB_OUTPUT
           echo "release=$NAME@$VERSION+$DIST" >> $GITHUB_OUTPUT
       - name: Build Release Web
-        # UTC ddHHMM stamp, identical scheme in release.yaml, so staging and
+        # UTC YYMMDDHHmm stamp, identical scheme in release.yaml, so staging and
         # production share one sequence instead of each workflow's own run_number
         # (those had drifted to 3890 vs 104). Build-time only — nothing is
         # committed back, and the release tag still reads pubspec's `+N`.
-        # Resets monthly, so it identifies a build, never orders one — the
+        # Sentry orders web and mobile builds by this stamp; the
         # BUILD_COMMIT_SHA dart-define is what says which code is running, and
         # Settings shows it next to the version. Same define in release.yaml
         # and both mobile workflows. See ci.instructions.md.

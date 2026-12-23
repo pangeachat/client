@@ -139,7 +139,13 @@ jobs:
         # which code is in the build — fastlane derives the build number from
         # TestFlight state, so it orders builds without identifying them.
         # See ci.instructions.md.
-        run: flutter build ios --release --no-codesign --dart-define=BUILD_COMMIT_SHA=${GITHUB_SHA::8}
+        # The Sentry SDK reads SENTRY_RELEASE by itself. Sentry orders web and
+        # mobile releases together, so its build number is the UTC stamp web
+        # uses, not the store's, which would sort below every web build.
+        run: |
+          VERSION=$(yq '.version' pubspec.yaml | cut -d'+' -f1)
+          flutter build ios --release --no-codesign --dart-define=BUILD_COMMIT_SHA=${GITHUB_SHA::8} \
+            --dart-define=SENTRY_RELEASE=com.talktolearn.chat@$VERSION+$(date -u +%y%m%d%H%M)
       - name: Load match repo deploy key
         uses: webfactory/ssh-agent@a6f90b1f127823b31d4d4a8d96047790581349bd # v0.9.1
         with:
