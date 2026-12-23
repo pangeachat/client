@@ -468,8 +468,7 @@ void main() {
       });
     });
 
-    test('a first plan keeps a number the space already has, as on a retry '
-        'after the plan failed to save', () async {
+    test('a first plan keeps a number the space already has', () async {
       final room = space(ownLevel: 100, planId: null);
       putState(room, PangeaEventTypes.teacherMode, {
         'enabled': false,
