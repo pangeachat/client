@@ -3310,7 +3310,6 @@
     "inviteFriends": "Προσκαλέστε φίλους",
     "waitNotDone": "Περίμενε, δεν έχω τελειώσει!",
     "waitingForOthersToFinish": "Αναμονή για τους υπόλοιπους να τελειώσουν...",
-    "generatingSummary": "Ανάλυση συνομιλίας και δημιουργία αποτελεσμάτων",
     "pingParticipantsNotification": "{user} ψάχνει χρήστες να συμμετάσχουν στη συνεδρία δραστηριότητας στο {room}",
     "course": "Μάθημα",
     "courses": "Μαθήματα",
@@ -3359,7 +3358,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-23 10:15:03.570500",
+    "@@last_modified": "2026-12-23 12:45:50.188702",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -6689,10 +6688,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10928,5 +10923,9 @@
     "confirmCourseQuestPrompt": "Να το ρυθμίσετε από το πρόγραμμα αυτού του μαθήματος, «{planName}»;",
     "confirmCourseQuest": "Χρησιμοποιήστε αυτό το πρόγραμμα μαθήματος",
     "botCallMicrophoneOffApp": "Για να καλέσετε το Pangea Bot, επιτρέψτε στο Pangea Chat να χρησιμοποιήσει το μικρόφωνο στις ρυθμίσεις της συσκευής σας. Στη συνέχεια, δοκιμάστε ξανά.",
-    "botCallMicrophoneOffWeb": "Για να καλέσετε το Pangea Bot, επιτρέψτε το μικρόφωνο για αυτόν τον ιστότοπο στις ρυθμίσεις του προγράμματος περιήγησής σας. Στη συνέχεια, δοκιμάστε ξανά."
+    "botCallMicrophoneOffWeb": "Για να καλέσετε το Pangea Bot, επιτρέψτε το μικρόφωνο για αυτόν τον ιστότοπο στις ρυθμίσεις του προγράμματος περιήγησής σας. Στη συνέχεια, δοκιμάστε ξανά.",
+    "activitySummaryReadingChat": "Ανάγνωση συνομιλίας",
+    "activitySummaryCheckingGoals": "Έλεγχος στόχων",
+    "activitySummaryCheckingAnswers": "Έλεγχος απαντήσεων",
+    "activitySummaryWritingFeedback": "Σύνταξη σχολίων"
 }

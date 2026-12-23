@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 10:15:11.798609",
+    "@@last_modified": "2026-12-23 12:45:57.086086",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -3102,7 +3102,6 @@
     "inviteFriends": "Bjud in vänner",
     "waitNotDone": "Vänta, jag är inte klar!",
     "waitingForOthersToFinish": "Väntar på att resten ska bli klara...",
-    "generatingSummary": "Analyserar chatten och genererar resultat",
     "pingParticipantsNotification": "{user} letar efter användare att delta i aktivitetssessionen i {room}",
     "course": "Kurs",
     "courses": "Kurser",
@@ -6332,10 +6331,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10571,5 +10566,9 @@
     "confirmCourseQuestPrompt": "Vill du ställa in den från kursplanen, ”{planName}”?",
     "confirmCourseQuest": "Använd den här kursplanen",
     "botCallMicrophoneOffApp": "För att ringa Pangea Bot, tillåt Pangea Chat att använda mikrofonen i enhetens inställningar. Försök sedan igen.",
-    "botCallMicrophoneOffWeb": "För att ringa Pangea Bot, tillåt mikrofonen för den här webbplatsen i webbläsarens inställningar. Försök sedan igen."
+    "botCallMicrophoneOffWeb": "För att ringa Pangea Bot, tillåt mikrofonen för den här webbplatsen i webbläsarens inställningar. Försök sedan igen.",
+    "activitySummaryReadingChat": "Läser konversationen",
+    "activitySummaryCheckingGoals": "Kontrollerar målen",
+    "activitySummaryCheckingAnswers": "Kontrollerar svaren",
+    "activitySummaryWritingFeedback": "Skriver feedbacken"
 }

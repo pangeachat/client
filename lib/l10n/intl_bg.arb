@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-23 10:15:01.977025",
+    "@@last_modified": "2026-12-23 12:45:53.595532",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Играй с Pangea Bot",
     "waitNotDone": "Чакай, не съм готов!",
     "waitingForOthersToFinish": "Изчакване останалите да приключат...",
-    "generatingSummary": "Анализиране на чата и генериране на резултати",
     "pingParticipantsNotification": "{user} търси потребители, които да се присъединят към сесията на дейността в {room}",
     "course": "Курс",
     "courses": "Курсове",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Да го настроите от плана на този курс, „{planName}“?",
     "confirmCourseQuest": "Използвайте този план на курса",
     "botCallMicrophoneOffApp": "За да се обадите на Pangea Bot, разрешете на Pangea Chat да използва микрофона в настройките на вашето устройство. След това опитайте отново.",
-    "botCallMicrophoneOffWeb": "За да се обадите на Pangea Bot, разрешете микрофона за този сайт в настройките на браузъра си. След това опитайте отново."
+    "botCallMicrophoneOffWeb": "За да се обадите на Pangea Bot, разрешете микрофона за този сайт в настройките на браузъра си. След това опитайте отново.",
+    "activitySummaryReadingChat": "Четене на разговора",
+    "activitySummaryCheckingGoals": "Проверка на целите",
+    "activitySummaryCheckingAnswers": "Проверка на отговорите",
+    "activitySummaryWritingFeedback": "Писане на обратна връзка"
 }

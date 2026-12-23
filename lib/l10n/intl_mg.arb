@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-23 10:15:07.948513",
+    "@@last_modified": "2026-12-23 12:45:54.318992",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Milalao amin'ny Pangea Bot",
     "waitNotDone": "Andraso, mbola tsy vita aho!",
     "waitingForOthersToFinish": "Miandry ny hafa hamita...",
-    "generatingSummary": "Mandini-teny ny chat ary mamorona valiny",
     "pingParticipantsNotification": "Mitady mpampiasa hiditra amin'ny fotoam-pivoriana asa ao amin'ny {room} i {user}",
     "course": "Taranja",
     "courses": "Taranja",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Halamina avy amin'ny drafitr'ity taranja ity ve, “{planName}”?",
     "confirmCourseQuest": "Ampiasao ity drafitra taranja ity",
     "botCallMicrophoneOffApp": "Mba hiantsoana an'i Pangea Bot, avelao ny Pangea Chat hampiasa ny mikrô ao amin'ny fanovan'ny fitaovanao. Avy eo andramo indray.",
-    "botCallMicrophoneOffWeb": "Mba hiantsoana an'i Pangea Bot, avelao ny mikrô ho an'ity tranonkala ity ao amin'ny fanovan'ny navigateur-nao. Avy eo andramo indray."
+    "botCallMicrophoneOffWeb": "Mba hiantsoana an'i Pangea Bot, avelao ny mikrô ho an'ity tranonkala ity ao amin'ny fanovan'ny navigateur-nao. Avy eo andramo indray.",
+    "activitySummaryReadingChat": "Mamaky ny resaka",
+    "activitySummaryCheckingGoals": "Manamarina ny tanjona",
+    "activitySummaryCheckingAnswers": "Manamarina ny valiny",
+    "activitySummaryWritingFeedback": "Manoratra ny fanehoan-kevitra"
 }

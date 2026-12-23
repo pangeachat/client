@@ -3003,7 +3003,6 @@
     "inviteFriends": "เชิญเพื่อน",
     "waitNotDone": "รอหน่อย ฉันยังไม่เสร็จ!",
     "waitingForOthersToFinish": "รอให้คนอื่นเสร็จสิ้น...",
-    "generatingSummary": "วิเคราะห์แชทและสร้างผลลัพธ์",
     "pingParticipantsNotification": "{user} กำลังมองหาผู้ใช้เพื่อเข้าร่วมเซสชันกิจกรรมใน {room}",
     "course": "หลักสูตร",
     "courses": "หลักสูตร",
@@ -3052,7 +3051,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-23 10:15:12.029373",
+    "@@last_modified": "2026-12-23 12:45:57.520785",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -6446,10 +6445,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10685,5 +10680,9 @@
     "confirmCourseQuestPrompt": "ตั้งค่าจากแผนของหลักสูตรนี้ “{planName}” ใช่หรือไม่",
     "confirmCourseQuest": "ใช้แผนหลักสูตรนี้",
     "botCallMicrophoneOffApp": "หากต้องการโทรหา Pangea Bot โปรดอนุญาตให้ Pangea Chat ใช้ไมโครโฟนในการตั้งค่าอุปกรณ์ของคุณ แล้วลองอีกครั้ง",
-    "botCallMicrophoneOffWeb": "หากต้องการโทรหา Pangea Bot โปรดอนุญาตให้เว็บไซต์นี้ใช้ไมโครโฟนในการตั้งค่าเบราว์เซอร์ของคุณ แล้วลองอีกครั้ง"
+    "botCallMicrophoneOffWeb": "หากต้องการโทรหา Pangea Bot โปรดอนุญาตให้เว็บไซต์นี้ใช้ไมโครโฟนในการตั้งค่าเบราว์เซอร์ของคุณ แล้วลองอีกครั้ง",
+    "activitySummaryReadingChat": "กำลังอ่านการสนทนา",
+    "activitySummaryCheckingGoals": "กำลังตรวจสอบเป้าหมาย",
+    "activitySummaryCheckingAnswers": "กำลังตรวจสอบคำตอบ",
+    "activitySummaryWritingFeedback": "กำลังเขียนข้อเสนอแนะ"
 }

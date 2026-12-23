@@ -1165,7 +1165,6 @@
     "playWithBot": "同 Pangea 機械人玩",
     "waitNotDone": "等我仲未做完！",
     "waitingForOthersToFinish": "等其他人完成...",
-    "generatingSummary": "分析聊天並生成結果",
     "pingParticipantsNotification": "{user} 正在尋找用戶加入 {room} 的活動會話",
     "course": "課程",
     "courses": "課程",
@@ -1225,7 +1224,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-23 10:15:13.328974",
+    "@@last_modified": "2026-12-23 12:45:58.448477",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -6400,10 +6399,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@generatingSummary": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@pingParticipantsNotification": {
         "type": "String",
         "placeholders": {
@@ -11010,5 +11005,9 @@
     "confirmCourseQuestPrompt": "想喺呢個課程嘅計劃「{planName}」度設定？",
     "confirmCourseQuest": "使用呢個課程計劃",
     "botCallMicrophoneOffApp": "要致電 Pangea 機械人，請喺裝置設定中允許 Pangea Chat 使用咪高峰。然後再試一次。",
-    "botCallMicrophoneOffWeb": "要致電 Pangea 機械人，請喺瀏覽器設定中允許此網站使用咪高峰。然後再試一次。"
+    "botCallMicrophoneOffWeb": "要致電 Pangea 機械人，請喺瀏覽器設定中允許此網站使用咪高峰。然後再試一次。",
+    "activitySummaryReadingChat": "讀取對話",
+    "activitySummaryCheckingGoals": "檢查目標",
+    "activitySummaryCheckingAnswers": "檢查答案",
+    "activitySummaryWritingFeedback": "撰寫意見回饋"
 }

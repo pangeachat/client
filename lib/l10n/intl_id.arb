@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 10:15:05.626844",
+    "@@last_modified": "2026-12-23 12:45:52.189385",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -3376,7 +3376,6 @@
     "inviteFriends": "Undang teman",
     "waitNotDone": "Tunggu, saya belum selesai!",
     "waitingForOthersToFinish": "Menunggu yang lain selesai...",
-    "generatingSummary": "Menganalisis obrolan dan menghasilkan hasil",
     "pingParticipantsNotification": "{user} sedang mencari pengguna untuk bergabung dalam sesi aktivitas di {room}",
     "course": "Kursus",
     "courses": "Kursus",
@@ -5923,10 +5922,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10132,5 +10127,9 @@
     "confirmCourseQuestPrompt": "Atur dari rencana kursus ini, “{planName}”?",
     "confirmCourseQuest": "Gunakan rencana kursus ini",
     "botCallMicrophoneOffApp": "Untuk menelepon Bot Pangea, izinkan Pangea Chat menggunakan mikrofon di pengaturan perangkat Anda. Lalu coba lagi.",
-    "botCallMicrophoneOffWeb": "Untuk menelepon Bot Pangea, izinkan mikrofon untuk situs ini di pengaturan browser Anda. Lalu coba lagi."
+    "botCallMicrophoneOffWeb": "Untuk menelepon Bot Pangea, izinkan mikrofon untuk situs ini di pengaturan browser Anda. Lalu coba lagi.",
+    "activitySummaryReadingChat": "Membaca percakapan",
+    "activitySummaryCheckingGoals": "Memeriksa tujuan",
+    "activitySummaryCheckingAnswers": "Memeriksa jawaban",
+    "activitySummaryWritingFeedback": "Menulis masukan"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-23 10:15:06.037743",
+    "@@last_modified": "2026-12-23 12:45:52.532724",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Spila með Pangea Bot",
     "waitNotDone": "Bíddu, ég er ekki búinn!",
     "waitingForOthersToFinish": "Bíð eftir að hinir klári...",
-    "generatingSummary": "Greini spjall og bý til niðurstöður",
     "pingParticipantsNotification": "{user} er að leita að notendum til að taka þátt í verkefninu í {room}",
     "course": "Námskeið",
     "courses": "Námskeið",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Setja þetta upp úr námskeiðsáætlun þessa námskeiðs, „{planName}“?",
     "confirmCourseQuest": "Nota þessa námskeiðsáætlun",
     "botCallMicrophoneOffApp": "Til að hringja í Pangea Bot, leyfðu Pangea Chat að nota hljóðnemann í stillingum tækisins þíns. Reyndu svo aftur.",
-    "botCallMicrophoneOffWeb": "Til að hringja í Pangea Bot, leyfðu hljóðnemanum fyrir þessa síðu í stillingum vafrans þíns. Reyndu svo aftur."
+    "botCallMicrophoneOffWeb": "Til að hringja í Pangea Bot, leyfðu hljóðnemanum fyrir þessa síðu í stillingum vafrans þíns. Reyndu svo aftur.",
+    "activitySummaryReadingChat": "Les samtalið",
+    "activitySummaryCheckingGoals": "Athuga markmiðin",
+    "activitySummaryCheckingAnswers": "Athuga svörin",
+    "activitySummaryWritingFeedback": "Skrifa endurgjöfina"
 }

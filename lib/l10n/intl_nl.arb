@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 10:15:08.869119",
+    "@@last_modified": "2026-12-23 12:45:55.482933",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -3457,7 +3457,6 @@
     "inviteFriends": "Nodig vrienden uit",
     "waitNotDone": "Wacht, ik ben nog niet klaar!",
     "waitingForOthersToFinish": "Wachten tot de rest klaar is...",
-    "generatingSummary": "Chat analyseren en resultaten genereren",
     "pingParticipantsNotification": "{user} zoekt gebruikers om deel te nemen aan de activiteitensessie in {room}",
     "course": "Cursus",
     "courses": "Cursussen",
@@ -6000,10 +5999,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10059,5 +10054,9 @@
     "confirmCourseQuestPrompt": "Instellen via het plan van deze cursus, “{planName}”?",
     "confirmCourseQuest": "Gebruik dit cursusplan",
     "botCallMicrophoneOffApp": "Om Pangea Bot te bellen, geef Pangea Chat toestemming om de microfoon te gebruiken in de instellingen van je apparaat. Probeer het daarna opnieuw.",
-    "botCallMicrophoneOffWeb": "Om Pangea Bot te bellen, geef de microfoon voor deze site toestemming in de instellingen van je browser. Probeer het daarna opnieuw."
+    "botCallMicrophoneOffWeb": "Om Pangea Bot te bellen, geef de microfoon voor deze site toestemming in de instellingen van je browser. Probeer het daarna opnieuw.",
+    "activitySummaryReadingChat": "Gesprek lezen",
+    "activitySummaryCheckingGoals": "Doelen controleren",
+    "activitySummaryCheckingAnswers": "Antwoorden controleren",
+    "activitySummaryWritingFeedback": "Feedback schrijven"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-23 10:15:10.578700",
+    "@@last_modified": "2026-12-23 12:45:56.288958",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -2305,7 +2305,6 @@
     "inviteFriends": "Pozvať priateľov",
     "waitNotDone": "Čakaj, ešte som neskončil!",
     "waitingForOthersToFinish": "Čakáme na ostatných, aby dokončili...",
-    "generatingSummary": "Analyzujeme chat a generujeme výsledky",
     "pingParticipantsNotification": "{user} hľadá používateľov na pripojenie k relácii aktivity v {room}",
     "course": "Kurz",
     "courses": "Kurzy",
@@ -6762,10 +6761,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@generatingSummary": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@pingParticipantsNotification": {
         "type": "String",
         "placeholders": {
@@ -10998,5 +10993,9 @@
     "confirmCourseQuestPrompt": "Nastaviť ho z plánu tohto kurzu, „{planName}“?",
     "confirmCourseQuest": "Použiť tento plán kurzu",
     "botCallMicrophoneOffApp": "Ak chcete zavolať Pangea Botovi, povoľte aplikácii Pangea Chat používať mikrofón v nastaveniach vášho zariadenia. Potom to skúste znova.",
-    "botCallMicrophoneOffWeb": "Ak chcete zavolať Pangea Botovi, povoľte mikrofón pre túto stránku v nastaveniach vášho prehliadača. Potom to skúste znova."
+    "botCallMicrophoneOffWeb": "Ak chcete zavolať Pangea Botovi, povoľte mikrofón pre túto stránku v nastaveniach vášho prehliadača. Potom to skúste znova.",
+    "activitySummaryReadingChat": "Čítanie konverzácie",
+    "activitySummaryCheckingGoals": "Kontrola cieľov",
+    "activitySummaryCheckingAnswers": "Kontrola odpovedí",
+    "activitySummaryWritingFeedback": "Písanie spätnej väzby"
 }

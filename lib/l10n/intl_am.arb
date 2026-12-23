@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-23 10:15:02.344179",
+    "@@last_modified": "2026-12-23 12:45:49.042040",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -1292,7 +1292,6 @@
     "playWithBot": "ከፓንጂያ ቦት ጋር ይጫወቱ",
     "waitNotDone": "ቆይ፣ ገና አልጨረስኩም!",
     "waitingForOthersToFinish": "ቀሪዎቹ እስኪጨርሱ በመጠበቅ ላይ...",
-    "generatingSummary": "ውይይቱን በመተንተን እና ውጤቶችን በማመንጨት ላይ",
     "pingParticipantsNotification": "{user} በ {room} ውስጥ የእንቅስቃሴ ክፍለ-ጊዜውን የሚቀላቀሉ ተጠቃሚዎችን ይፈልጋል።",
     "course": "ኮርስ",
     "courses": "ኮርሶች",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "ከዚህ ኮርስ እቅድ፣ “{planName}” ያዘጋጁት?",
     "confirmCourseQuest": "ይህን የኮርስ እቅድ ተጠቀም",
     "botCallMicrophoneOffApp": "Pangea Botን ለመጥራት፣ Pangea Chat በማይክሮፎንዎ እንዲጠቀም በመሣሪያዎ ቅንብሮች ውስጥ ይፍቀዱለት። ከዚያ እንደገና ይሞክሩ።",
-    "botCallMicrophoneOffWeb": "Pangea Botን ለመጥራት፣ የማይክሮፎን አጠቃቀምን ለዚህ ድረ-ገጽ በአሳሽዎ ቅንብሮች ውስጥ ይፍቀዱለት። ከዚያ እንደገና ይሞክሩ።"
+    "botCallMicrophoneOffWeb": "Pangea Botን ለመጥራት፣ የማይክሮፎን አጠቃቀምን ለዚህ ድረ-ገጽ በአሳሽዎ ቅንብሮች ውስጥ ይፍቀዱለት። ከዚያ እንደገና ይሞክሩ።",
+    "activitySummaryReadingChat": "ውይይቱን በማንበብ ላይ",
+    "activitySummaryCheckingGoals": "ግብን በመፈተሽ ላይ",
+    "activitySummaryCheckingAnswers": "መልሶችን በመፈተሽ ላይ",
+    "activitySummaryWritingFeedback": "ግብረመልስ በመጻፍ ላይ"
 }

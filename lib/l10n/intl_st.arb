@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-23 10:15:11.261167",
+    "@@last_modified": "2026-12-23 12:45:57.122447",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Bapala le Pangea Bot",
     "waitNotDone": "Ema, ha ke eso qete!",
     "waitingForOthersToFinish": "Ho emetsoe ba bang hore ba qete...",
-    "generatingSummary": "Ho hlahloba moqoqo le ho hlahisa liphetho",
     "pingParticipantsNotification": "{user} o batla basebelisi ho kenela nako ea mosebetsi ho {room}",
     "course": "Thuto",
     "courses": "Lithuto",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "E hlophise ho tsoa morerong oa thupelo ena, “{planName}”?",
     "confirmCourseQuest": "Sebelisa morero ona oa thupelo",
     "botCallMicrophoneOffApp": "Ho letsetsa Pangea Bot, lumella Pangea Chat ho sebelisa maekrofono litlhophisong tsa sesebelisoa sa hau. Ebe o leka hape.",
-    "botCallMicrophoneOffWeb": "Ho letsetsa Pangea Bot, lumella maekrofono bakeng sa sebaka sena litlhophisong tsa sebatli sa hau. Ebe o leka hape."
+    "botCallMicrophoneOffWeb": "Ho letsetsa Pangea Bot, lumella maekrofono bakeng sa sebaka sena litlhophisong tsa sebatli sa hau. Ebe o leka hape.",
+    "activitySummaryReadingChat": "Ho bala moqoqo",
+    "activitySummaryCheckingGoals": "Ho hlahloba lipakane",
+    "activitySummaryCheckingAnswers": "Ho hlahloba likarabo",
+    "activitySummaryWritingFeedback": "Ho ngola maikutlo"
 }

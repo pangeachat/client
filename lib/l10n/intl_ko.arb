@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 10:15:06.834769",
+    "@@last_modified": "2026-12-23 12:45:54.006866",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -3311,7 +3311,6 @@
     "inviteFriends": "친구 초대하기",
     "waitNotDone": "기다려, 아직 끝나지 않았어!",
     "waitingForOthersToFinish": "나머지 사람들이 끝내기를 기다리는 중...",
-    "generatingSummary": "채팅 분석 및 결과 생성 중",
     "pingParticipantsNotification": "{user}님이 {room}에서 활동 세션에 참여할 사용자를 찾고 있습니다",
     "course": "코스",
     "courses": "코스들",
@@ -6013,10 +6012,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10252,5 +10247,9 @@
     "confirmCourseQuestPrompt": "이 코스의 계획인 “{planName}”에서 설정하시겠습니까?",
     "confirmCourseQuest": "이 코스 계획 사용",
     "botCallMicrophoneOffApp": "Pangea Bot에 전화하려면 기기 설정에서 Pangea Chat이 마이크를 사용하도록 허용하세요. 그런 다음 다시 시도하세요.",
-    "botCallMicrophoneOffWeb": "Pangea Bot에 전화하려면 브라우저 설정에서 이 사이트의 마이크를 허용하세요. 그런 다음 다시 시도하세요."
+    "botCallMicrophoneOffWeb": "Pangea Bot에 전화하려면 브라우저 설정에서 이 사이트의 마이크를 허용하세요. 그런 다음 다시 시도하세요.",
+    "activitySummaryReadingChat": "대화 읽는 중",
+    "activitySummaryCheckingGoals": "목표 확인 중",
+    "activitySummaryCheckingAnswers": "답변 확인 중",
+    "activitySummaryWritingFeedback": "피드백 작성 중"
 }

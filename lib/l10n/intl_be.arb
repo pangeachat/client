@@ -3448,7 +3448,6 @@
     "inviteFriends": "Запрасіць сяброў",
     "waitNotDone": "Пачакай, я яшчэ не скончыў!",
     "waitingForOthersToFinish": "Чакаю, пакуль астатнія скончаць...",
-    "generatingSummary": "Аналізуючы чат і генеруючы вынікі",
     "pingParticipantsNotification": "{user} шукае карыстальнікаў для далучэння да сесіі мерапрыемства ў {room}",
     "course": "Курс",
     "courses": "Курсы",
@@ -3497,7 +3496,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-23 10:15:02.198327",
+    "@@last_modified": "2026-12-23 12:45:48.805332",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -6000,10 +5999,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10073,5 +10068,9 @@
     "confirmCourseQuestPrompt": "Наладзіць яго з плана гэтага курса, «{planName}»?",
     "confirmCourseQuest": "Выкарыстоўваць гэты план курса",
     "botCallMicrophoneOffApp": "Каб патэлефанаваць Pangea Bot, дазвольце Pangea Chat выкарыстоўваць мікрафон у наладах вашай прылады. Затым паспрабуйце яшчэ раз.",
-    "botCallMicrophoneOffWeb": "Каб патэлефанаваць Pangea Bot, дазвольце выкарыстоўваць мікрафон для гэтага сайта ў наладах вашага браўзера. Затым паспрабуйце яшчэ раз."
+    "botCallMicrophoneOffWeb": "Каб патэлефанаваць Pangea Bot, дазвольце выкарыстоўваць мікрафон для гэтага сайта ў наладах вашага браўзера. Затым паспрабуйце яшчэ раз.",
+    "activitySummaryReadingChat": "Чытанне размовы",
+    "activitySummaryCheckingGoals": "Праверка мэт",
+    "activitySummaryCheckingAnswers": "Праверка адказаў",
+    "activitySummaryWritingFeedback": "Напісанне водгуку"
 }

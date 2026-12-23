@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-23 10:15:02.256705",
+    "@@last_modified": "2026-12-23 12:45:49.008120",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Pangea Bot ilə oyna",
     "waitNotDone": "Gözləyin, hələ bitirməmişəm!",
     "waitingForOthersToFinish": "Qalanların bitirməsi gözlənilir...",
-    "generatingSummary": "Söhbət analiz edilir və nəticələr hazırlanır",
     "pingParticipantsNotification": "{user} {room} otağındakı fəaliyyət sessiyasına qoşulmaq üçün istifadəçi axtarır",
     "course": "Kurs",
     "courses": "Kurslar",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Onu bu kursun planından, “{planName}”dən quraşdırırsınız?",
     "confirmCourseQuest": "Bu kurs planından istifadə edin",
     "botCallMicrophoneOffApp": "Pangea Bot-u zəng etmək üçün Pangea Chat-ə cihazınızın parametrlərində mikrofonu istifadə etməyə icazə verin. Sonra yenidən cəhd edin.",
-    "botCallMicrophoneOffWeb": "Pangea Bot-u zəng etmək üçün brauzerinizin parametrlərində bu sayt üçün mikrofona icazə verin. Sonra yenidən cəhd edin."
+    "botCallMicrophoneOffWeb": "Pangea Bot-u zəng etmək üçün brauzerinizin parametrlərində bu sayt üçün mikrofona icazə verin. Sonra yenidən cəhd edin.",
+    "activitySummaryReadingChat": "Söhbət oxunur",
+    "activitySummaryCheckingGoals": "Məqsədlər yoxlanılır",
+    "activitySummaryCheckingAnswers": "Cavablar yoxlanılır",
+    "activitySummaryWritingFeedback": "Rəy yazılır"
 }

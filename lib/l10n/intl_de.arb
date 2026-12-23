@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-23 10:15:03.325350",
+    "@@last_modified": "2026-12-23 12:45:49.946705",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -3479,7 +3479,6 @@
     "inviteFriends": "Freunde einladen",
     "waitNotDone": "Warte, ich bin noch nicht fertig!",
     "waitingForOthersToFinish": "Warte, bis die anderen fertig sind...",
-    "generatingSummary": "Chat wird analysiert und Ergebnisse werden generiert",
     "pingParticipantsNotification": "{user} sucht nach Nutzern, die an der Sitzung in {room} teilnehmen möchten",
     "course": "Kurs",
     "courses": "Kurse",
@@ -6021,10 +6020,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10046,5 +10041,9 @@
     "confirmCourseQuestPrompt": "Soll sie über den Kursplan „{planName}“ eingerichtet werden?",
     "confirmCourseQuest": "Diesen Kursplan verwenden",
     "botCallMicrophoneOffApp": "Um den Pangea Bot anzurufen, erlaube Pangea Chat die Nutzung des Mikrofons in den Einstellungen deines Geräts. Versuche es dann erneut.",
-    "botCallMicrophoneOffWeb": "Um den Pangea Bot anzurufen, erlaube die Nutzung des Mikrofons für diese Seite in den Einstellungen deines Browsers. Versuche es dann erneut."
+    "botCallMicrophoneOffWeb": "Um den Pangea Bot anzurufen, erlaube die Nutzung des Mikrofons für diese Seite in den Einstellungen deines Browsers. Versuche es dann erneut.",
+    "activitySummaryReadingChat": "Konversation wird gelesen",
+    "activitySummaryCheckingGoals": "Ziele werden überprüft",
+    "activitySummaryCheckingAnswers": "Antworten werden überprüft",
+    "activitySummaryWritingFeedback": "Feedback wird geschrieben"
 }

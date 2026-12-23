@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 10:15:11.851508",
+    "@@last_modified": "2026-12-23 12:45:57.355058",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -3367,7 +3367,6 @@
     "inviteFriends": "நண்பர்களை அழை",
     "waitNotDone": "காத்திருங்கள், நான் முடிக்கவில்லை!",
     "waitingForOthersToFinish": "மற்றவர்களும் முடிக்க காத்திருக்கிறது...",
-    "generatingSummary": "செயல்பாட்டை பகுப்பாய்வு செய்து முடிவுகளை உருவாக்குகிறது",
     "pingParticipantsNotification": "{user} {room} இல் செயல்பாட்டில் சேர பங்கேற்பாளர்களை தேடுகிறார்",
     "course": "பாடம்",
     "courses": "பாடங்கள்",
@@ -5922,10 +5921,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10151,5 +10146,9 @@
     "confirmCourseQuestPrompt": "இந்த பாடத்திட்டத்தின் திட்டத்திலிருந்து, “{planName}” என்பதை அமைக்கவா?",
     "confirmCourseQuest": "இந்த பாடத்திட்டத் திட்டத்தைப் பயன்படுத்து",
     "botCallMicrophoneOffApp": "பாங்கியா பாட்டை அழைக்க, உங்கள் சாதனத்தின் அமைப்புகளில் Pangea Chat செயலியை மைக்ரோஃபோனைப் பயன்படுத்த அனுமதிக்கவும். பிறகு மீண்டும் முயற்சிக்கவும்.",
-    "botCallMicrophoneOffWeb": "பாங்கேயா பாட்டுக்கு அழைக்க, உங்கள் உலாவியின் அமைப்புகளில் இந்த தளத்திற்கான மைக்ரோஃபோனை அனுமதிக்கவும். பிறகு மீண்டும் முயற்சிக்கவும்."
+    "botCallMicrophoneOffWeb": "பாங்கேயா பாட்டுக்கு அழைக்க, உங்கள் உலாவியின் அமைப்புகளில் இந்த தளத்திற்கான மைக்ரோஃபோனை அனுமதிக்கவும். பிறகு மீண்டும் முயற்சிக்கவும்.",
+    "activitySummaryReadingChat": "உரையாடலைப் படிக்கிறது",
+    "activitySummaryCheckingGoals": "இலக்குகளைச் சரிபார்க்கிறது",
+    "activitySummaryCheckingAnswers": "பதில்களைச் சரிபார்க்கிறது",
+    "activitySummaryWritingFeedback": "கருத்தை எழுதுகிறது"
 }

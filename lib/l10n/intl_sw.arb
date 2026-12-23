@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-23 10:15:11.773710",
+    "@@last_modified": "2026-12-23 12:45:57.247232",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Cheza na Pangea Bot",
     "waitNotDone": "Subiri, sijamaliza!",
     "waitingForOthersToFinish": "Inasubiri wengine wamalize...",
-    "generatingSummary": "Inachambua gumzo na kutoa matokeo",
     "pingParticipantsNotification": "{user} anatafuta watumiaji wa kujiunga na kipindi cha shughuli katika {room}",
     "course": "Kozi",
     "courses": "Kozi",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Iweke kutoka kwenye mpango wa kozi hii, “{planName}”?",
     "confirmCourseQuest": "Tumia mpango huu wa kozi",
     "botCallMicrophoneOffApp": "Ili kumpigia Pangea Bot, ruhusu Pangea Chat kutumia maikrofoni katika mipangilio ya kifaa chako. Kisha jaribu tena.",
-    "botCallMicrophoneOffWeb": "Ili kumpigia Pangea Bot, ruhusu maikrofoni kwa tovuti hii katika mipangilio ya kivinjari chako. Kisha jaribu tena."
+    "botCallMicrophoneOffWeb": "Ili kumpigia Pangea Bot, ruhusu maikrofoni kwa tovuti hii katika mipangilio ya kivinjari chako. Kisha jaribu tena.",
+    "activitySummaryReadingChat": "Inasoma mazungumzo",
+    "activitySummaryCheckingGoals": "Inakagua malengo",
+    "activitySummaryCheckingAnswers": "Inakagua majibu",
+    "activitySummaryWritingFeedback": "Inaandika maoni"
 }

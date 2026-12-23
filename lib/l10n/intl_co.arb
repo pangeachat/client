@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-23 10:15:03.191726",
+    "@@last_modified": "2026-12-23 12:45:49.640563",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Ghjucà cù Pangea Bot",
     "waitNotDone": "Aspettate, ùn aghju micca finitu !",
     "waitingForOthersToFinish": "In attesa chì l'altri finiscinu...",
-    "generatingSummary": "Analisi di u chat è generazione di i risultati",
     "pingParticipantsNotification": "{user} cerca utilizatori per raghjunghje a sessione d'attività in {room}",
     "course": "Corsu",
     "courses": "Corsi",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Configurallu da u pianu di stu corsu, « {planName} »?",
     "confirmCourseQuest": "Aduprà stu pianu di corsu",
     "botCallMicrophoneOffApp": "Per chjamà Pangea Bot, permettite à Pangea Chat d'utilizà u microfonu in i paràmetri di u vostru dispositivu. Dopu riprovate.",
-    "botCallMicrophoneOffWeb": "Per chjamà Pangea Bot, permettite u microfonu per stu situ in i paràmetri di u vostru navigatore. Dopu riprovate."
+    "botCallMicrophoneOffWeb": "Per chjamà Pangea Bot, permettite u microfonu per stu situ in i paràmetri di u vostru navigatore. Dopu riprovate.",
+    "activitySummaryReadingChat": "Leghjendu a cunversazione",
+    "activitySummaryCheckingGoals": "Verifichendu l'ubbiettivi",
+    "activitySummaryCheckingAnswers": "Verifichendu e risposte",
+    "activitySummaryWritingFeedback": "Scrivendu u cummentu"
 }

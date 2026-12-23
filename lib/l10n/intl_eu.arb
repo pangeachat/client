@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-23 10:15:04.174929",
+    "@@last_modified": "2026-12-23 12:45:50.485830",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -3458,7 +3458,6 @@
     "inviteFriends": "Gonbidatu lagunak",
     "waitNotDone": "Itxaron, ez naiz amaitu!",
     "waitingForOthersToFinish": "Itxaron besteek amaitu arte...",
-    "generatingSummary": "Txataren analisia eta emaitzak sortzen",
     "pingParticipantsNotification": "{user} erabiltzaileak bilatzen ari da {room} gelan jarduera saioan parte hartzeko erabiltzaileak",
     "course": "Ikastaroa",
     "courses": "Ikastaroak",
@@ -6000,10 +5999,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10059,5 +10054,9 @@
     "confirmCourseQuestPrompt": "Konfiguratu ikastaro honen planetik, “{planName}”?",
     "confirmCourseQuest": "Erabili ikastaro-plan hau",
     "botCallMicrophoneOffApp": "Pangea Bot-i deitzeko, baimendu Pangea Chat-i mikrofonoa erabiltzea zure gailuaren ezarpenetan. Ondoren, saiatu berriro.",
-    "botCallMicrophoneOffWeb": "Pangea Bot-i deitzeko, baimendu mikrofonoa gune honetarako zure nabigatzailearen ezarpenetan. Ondoren, saiatu berriro."
+    "botCallMicrophoneOffWeb": "Pangea Bot-i deitzeko, baimendu mikrofonoa gune honetarako zure nabigatzailearen ezarpenetan. Ondoren, saiatu berriro.",
+    "activitySummaryReadingChat": "Elkarrizketa irakurtzen",
+    "activitySummaryCheckingGoals": "Helburuak egiaztatzen",
+    "activitySummaryCheckingAnswers": "Erantzunak egiaztatzen",
+    "activitySummaryWritingFeedback": "Iritzia idazten"
 }

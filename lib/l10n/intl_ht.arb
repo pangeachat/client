@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-23 10:15:05.322483",
+    "@@last_modified": "2026-12-23 12:45:51.790873",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Jwe ak Pangea Bot",
     "waitNotDone": "Tann, mwen poko fini!",
     "waitingForOthersToFinish": "Ap tann pou lòt moun fini...",
-    "generatingSummary": "Analize chat ak jenere rezilta",
     "pingParticipantsNotification": "{user} ap chèche itilizatè pou rantre nan sesyon aktivite a nan {room}",
     "course": "Kou",
     "courses": "Kou",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Èske w vle mete l kanpe apati plan kou sa a, “{planName}”?",
     "confirmCourseQuest": "Sèvi ak plan kou sa a",
     "botCallMicrophoneOffApp": "Pou w rele Pangea Bot, pèmèt Pangea Chat itilize mikwofòn nan paramèt aparèy ou an. Apre sa, eseye ankò.",
-    "botCallMicrophoneOffWeb": "Pou w rele Pangea Bot, pèmèt mikwofòn pou sit sa a nan paramèt navigatè w la. Apre sa, eseye ankò."
+    "botCallMicrophoneOffWeb": "Pou w rele Pangea Bot, pèmèt mikwofòn pou sit sa a nan paramèt navigatè w la. Apre sa, eseye ankò.",
+    "activitySummaryReadingChat": "Li konvèsasyon an",
+    "activitySummaryCheckingGoals": "Tcheke objektif yo",
+    "activitySummaryCheckingAnswers": "Tcheke repons yo",
+    "activitySummaryWritingFeedback": "Ekri fidbak la"
 }

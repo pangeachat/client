@@ -1851,7 +1851,6 @@
     "inviteFriends": "პატიჟეთ მეგობრები",
     "waitNotDone": "მოლოდინი, ჯერ არ დამისრულებია!",
     "waitingForOthersToFinish": "მოსალოდნელია დანარჩენების დასრულება...",
-    "generatingSummary": "საუბრის ანალიზი და შედეგების გენერირება",
     "pingParticipantsNotification": "{user} ეძებს მომხმარებლებს, რომ შეუერთდნენ აქტივობის სესიას {room}-ში",
     "course": "კურსი",
     "courses": "კურსები",
@@ -1900,7 +1899,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-23 10:15:06.764296",
+    "@@last_modified": "2026-12-23 12:45:52.952088",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -6717,10 +6716,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@generatingSummary": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@pingParticipantsNotification": {
         "type": "String",
         "placeholders": {
@@ -10953,5 +10948,9 @@
     "confirmCourseQuestPrompt": "დავაყენო ამ კურსის გეგმიდან, „{planName}“?",
     "confirmCourseQuest": "გამოიყენე ეს კურსის გეგმა",
     "botCallMicrophoneOffApp": "Pangea Bot-თან დასარეკად, Pangea Chat-ს მიეცით მიკროფონის გამოყენების ნებართვა თქვენი მოწყობილობის პარამეტრებში. შემდეგ სცადეთ ხელახლა.",
-    "botCallMicrophoneOffWeb": "Pangea Bot-თან დასარეკად, ამ საიტს მიეცით მიკროფონის გამოყენების ნებართვა თქვენი ბრაუზერის პარამეტრებში. შემდეგ სცადეთ ხელახლა."
+    "botCallMicrophoneOffWeb": "Pangea Bot-თან დასარეკად, ამ საიტს მიეცით მიკროფონის გამოყენების ნებართვა თქვენი ბრაუზერის პარამეტრებში. შემდეგ სცადეთ ხელახლა.",
+    "activitySummaryReadingChat": "საუბრის კითხვა",
+    "activitySummaryCheckingGoals": "მიზნების შემოწმება",
+    "activitySummaryCheckingAnswers": "პასუხების შემოწმება",
+    "activitySummaryWritingFeedback": "უკუკავშირის წერა"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-23 10:15:11.333354",
+    "@@last_modified": "2026-12-23 12:45:56.694051",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Tamba nePangea Bot",
     "waitNotDone": "Mira, handisati ndapedza!",
     "waitingForOthersToFinish": "Kumirira kuti vamwe vapedze...",
-    "generatingSummary": "Kuongorora chat uye kugadzira mhinduro",
     "pingParticipantsNotification": "{user} ari kutsvaga vashandisi kuti vabatane nechiitiko chechikamu mu{room}",
     "course": "Chikamu",
     "courses": "Zvikamu",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Iise kubva kurongwa rwekosi iyi, “{planName}”?",
     "confirmCourseQuest": "Shandisa urongwa hwekosi iyi",
     "botCallMicrophoneOffApp": "Kuti ufonere Pangea Bot, bvumira Pangea Chat kushandisa maikorofoni muzvirongwa zvemudziyo wako. Wobva waedza zvakare.",
-    "botCallMicrophoneOffWeb": "Kuti ufonere Pangea Bot, bvumira maikorofoni yesaiti ino muzvirongwa zvebhurawuza rako. Wobva waedza zvakare."
+    "botCallMicrophoneOffWeb": "Kuti ufonere Pangea Bot, bvumira maikorofoni yesaiti ino muzvirongwa zvebhurawuza rako. Wobva waedza zvakare.",
+    "activitySummaryReadingChat": "Kuverenga hurukuro",
+    "activitySummaryCheckingGoals": "Kuongorora zvinangwa",
+    "activitySummaryCheckingAnswers": "Kuongorora mhinduro",
+    "activitySummaryWritingFeedback": "Kunyora mhinduro"
 }

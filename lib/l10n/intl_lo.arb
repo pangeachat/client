@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-23 10:15:07.681771",
+    "@@last_modified": "2026-12-23 12:45:53.832928",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "ຫຼິ້ນກັບ Pangea Bot",
     "waitNotDone": "ລໍຖ້າ, ຂ້ອຍຍັງບໍ່ແລ້ວ!",
     "waitingForOthersToFinish": "ກຳລັງລໍຖ້າຄົນອື່ນສຳເລັດ...",
-    "generatingSummary": "ກຳລັງວິເຄາະການສົນທະນາ ແລະ ສ້າງຜົນໄດ້ຮັບ",
     "pingParticipantsNotification": "{user} ກຳລັງຊອກຫາຜູ້ໃຊ້ເພື່ອເຂົ້າຮ່ວມກິດຈະກຳໃນ {room}",
     "course": "ຫຼັກສູດ",
     "courses": "ຫຼັກສູດ",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "ຕັ້ງຄ່າຈາກແຜນຂອງຫຼັກສູດນີ້, “{planName}” ບໍ?",
     "confirmCourseQuest": "ໃຊ້ແຜນຫຼັກສູດນີ້",
     "botCallMicrophoneOffApp": "ເພື່ອໂທຫາ Pangea Bot, ອະນຸຍາດໃຫ້ Pangea Chat ໃຊ້ໄມໂຄຣໂຟນໃນການຕັ້ງຄ່າອຸປະກອນຂອງທ່ານ. ຈາກນັ້ນລອງໃໝ່ອີກຄັ້ງ.",
-    "botCallMicrophoneOffWeb": "ເພື່ອໂທຫາ Pangea Bot, ອະນຸຍາດໃຫ້ໄມໂຄຣໂຟນສຳລັບເວັບໄຊນີ້ໃນການຕັ້ງຄ່າບຣາວເຊີຂອງທ່ານ. ຈາກນັ້ນລອງໃໝ່ອີກຄັ້ງ."
+    "botCallMicrophoneOffWeb": "ເພື່ອໂທຫາ Pangea Bot, ອະນຸຍາດໃຫ້ໄມໂຄຣໂຟນສຳລັບເວັບໄຊນີ້ໃນການຕັ້ງຄ່າບຣາວເຊີຂອງທ່ານ. ຈາກນັ້ນລອງໃໝ່ອີກຄັ້ງ.",
+    "activitySummaryReadingChat": "ກຳລັງອ່ານການສົນທະນາ",
+    "activitySummaryCheckingGoals": "ກຳລັງກວດສອບເປົ້າໝາຍ",
+    "activitySummaryCheckingAnswers": "ກຳລັງກວດສອບຄຳຕອບ",
+    "activitySummaryWritingFeedback": "ກຳລັງຂຽນຄຳຕິຊົມ"
 }

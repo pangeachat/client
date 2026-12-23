@@ -17,6 +17,7 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_room_exte
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_finished_status_message.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_summary_card_loading.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_user_summaries_widget.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -201,7 +202,11 @@ void main() {
 
     final l10n = await pump(tester, room);
 
-    expect(find.text(l10n.generatingSummary), findsOneWidget);
+    // The card's own waiting state: what the bot is doing, over the card's
+    // outline, with no spinner (#9414).
+    expect(find.text(l10n.activitySummaryReadingChat), findsOneWidget);
+    expect(find.byType(ActivitySummaryCardLoading), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(find.text(l10n.waitingForOthersToFinish), findsOneWidget);
 
     // A bot that never answers ends in the error, not an endless spinner.
@@ -209,7 +214,7 @@ void main() {
       () => Future.delayed(const Duration(milliseconds: 400)),
     );
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text(l10n.generatingSummary), findsNothing);
+    expect(find.byType(ActivitySummaryCardLoading), findsNothing);
     expect(find.text(l10n.activitySummaryError), findsOneWidget);
   });
 

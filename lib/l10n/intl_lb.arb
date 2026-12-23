@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-23 10:15:07.273985",
+    "@@last_modified": "2026-12-23 12:45:55.042650",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Mat Pangea Bot spillen",
     "waitNotDone": "Waart, ech sinn nach net fäerdeg!",
     "waitingForOthersToFinish": "Waarden op de Rescht fir fäerdeg ze ginn...",
-    "generatingSummary": "Chat analyséieren an Resultater generéieren",
     "pingParticipantsNotification": "{user} sicht Benotzer fir un der Aktivitéitssessioun am {room} deelzehuelen",
     "course": "Cours",
     "courses": "Coursen",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Soll et aus dem Coursplang, „{planName}“, ageriicht ginn?",
     "confirmCourseQuest": "Dëse Coursplang benotzen",
     "botCallMicrophoneOffApp": "Fir de Pangea Bot unzeruffen, erlaabt dem Pangea Chat de Mikrofon an den Astellunge vun Ärem Apparat ze benotzen. Probéiert et dann nach eng Kéier.",
-    "botCallMicrophoneOffWeb": "Fir de Pangea Bot unzeruffen, erlaabt de Mikrofon fir dës Säit an den Astellunge vun Ärem Browser. Probéiert et dann nach eng Kéier."
+    "botCallMicrophoneOffWeb": "Fir de Pangea Bot unzeruffen, erlaabt de Mikrofon fir dës Säit an den Astellunge vun Ärem Browser. Probéiert et dann nach eng Kéier.",
+    "activitySummaryReadingChat": "Liest d'Gespréich",
+    "activitySummaryCheckingGoals": "Kontrolléiert d'Ziler",
+    "activitySummaryCheckingAnswers": "Kontrolléiert d'Äntwerten",
+    "activitySummaryWritingFeedback": "Schreift de Feedback"
 }

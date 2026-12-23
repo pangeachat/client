@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 10:15:12.781950",
+    "@@last_modified": "2026-12-23 12:45:57.791325",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -2848,7 +2848,6 @@
     "inviteFriends": "Mời bạn bè",
     "waitNotDone": "Chờ một chút, tôi chưa xong!",
     "waitingForOthersToFinish": "Đang chờ những người khác hoàn thành...",
-    "generatingSummary": "Phân tích cuộc trò chuyện và tạo kết quả",
     "pingParticipantsNotification": "{user} đang tìm kiếm người dùng để tham gia phiên hoạt động trong {room}",
     "course": "Khóa học",
     "courses": "Các khóa học",
@@ -3147,10 +3146,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -7410,5 +7405,9 @@
     "confirmCourseQuestPrompt": "Thiết lập từ kế hoạch của khóa học này, “{planName}”?",
     "confirmCourseQuest": "Sử dụng kế hoạch khóa học này",
     "botCallMicrophoneOffApp": "Để gọi Pangea Bot, hãy cho phép Pangea Chat sử dụng micrô trong cài đặt thiết bị của bạn. Sau đó thử lại.",
-    "botCallMicrophoneOffWeb": "Để gọi Pangea Bot, hãy cho phép trang web này sử dụng micrô trong cài đặt trình duyệt của bạn. Sau đó thử lại."
+    "botCallMicrophoneOffWeb": "Để gọi Pangea Bot, hãy cho phép trang web này sử dụng micrô trong cài đặt trình duyệt của bạn. Sau đó thử lại.",
+    "activitySummaryReadingChat": "Đang đọc cuộc trò chuyện",
+    "activitySummaryCheckingGoals": "Đang kiểm tra mục tiêu",
+    "activitySummaryCheckingAnswers": "Đang kiểm tra câu trả lời",
+    "activitySummaryWritingFeedback": "Đang viết phản hồi"
 }

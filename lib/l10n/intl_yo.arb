@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-23 10:15:13.309862",
+    "@@last_modified": "2026-12-23 12:45:58.620660",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Ṣere pẹlu Pangea Bot",
     "waitNotDone": "Duro, Emi ko pari!",
     "waitingForOthersToFinish": "Nduro fun awọn iyokù lati pari...",
-    "generatingSummary": "Nṣe itupalẹ iwiregbe ati ṣiṣe awọn abajade",
     "pingParticipantsNotification": "{user} n wa awọn olumulo lati darapọ mọ akoko iṣẹ ṣiṣe ni {room}",
     "course": "Ikẹkọ",
     "courses": "Awọn ikẹkọ",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Ṣeto rẹ lati inu eto ẹkọ yii, “{planName}”?",
     "confirmCourseQuest": "Lo eto ẹkọ yii",
     "botCallMicrophoneOffApp": "Lati pe Pangea Bot, gba Pangea Chat laaye lati lo gbohungbohun ninu eto ẹrọ rẹ. Lẹhinna tun gbiyanju.",
-    "botCallMicrophoneOffWeb": "Lati pe Pangea Bot, gba gbohungbohun laaye fun aaye yii ninu eto aṣawakiri rẹ. Lẹhinna tun gbiyanju."
+    "botCallMicrophoneOffWeb": "Lati pe Pangea Bot, gba gbohungbohun laaye fun aaye yii ninu eto aṣawakiri rẹ. Lẹhinna tun gbiyanju.",
+    "activitySummaryReadingChat": "Kíkà ìjíròrò náà",
+    "activitySummaryCheckingGoals": "Ṣíṣàyẹ̀wò àwọn àfojúsùn",
+    "activitySummaryCheckingAnswers": "Ṣíṣàyẹ̀wò àwọn ìdáhùn",
+    "activitySummaryWritingFeedback": "Kíkọ ìdáhùn padà"
 }

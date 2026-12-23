@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-23 10:15:09.025500",
+    "@@last_modified": "2026-12-23 12:45:55.200796",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Spill med Pangea Bot",
     "waitNotDone": "Vent, jeg er ikke ferdig!",
     "waitingForOthersToFinish": "Venter på at resten skal fullføre...",
-    "generatingSummary": "Analyserer chat og genererer resultater",
     "pingParticipantsNotification": "{user} leter etter brukere til å bli med i aktivitetssesjonen i {room}",
     "course": "Kurs",
     "courses": "Kurs",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Vil du sette det opp fra kursplanen «{planName}»?",
     "confirmCourseQuest": "Bruk denne kursplanen",
     "botCallMicrophoneOffApp": "For å ringe Pangea Bot, tillat Pangea Chat å bruke mikrofonen i enhetens innstillinger. Prøv deretter igjen.",
-    "botCallMicrophoneOffWeb": "For å ringe Pangea Bot, tillat mikrofonen for dette nettstedet i nettleserens innstillinger. Prøv deretter igjen."
+    "botCallMicrophoneOffWeb": "For å ringe Pangea Bot, tillat mikrofonen for dette nettstedet i nettleserens innstillinger. Prøv deretter igjen.",
+    "activitySummaryReadingChat": "Leser samtalen",
+    "activitySummaryCheckingGoals": "Sjekker målene",
+    "activitySummaryCheckingAnswers": "Sjekker svarene",
+    "activitySummaryWritingFeedback": "Skriver tilbakemeldingen"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-23 10:15:12.242600",
+    "@@last_modified": "2026-12-23 12:45:57.739526",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Бо Pangea Bot бозӣ кунед",
     "waitNotDone": "Ист, ман тамом накардаам!",
     "waitingForOthersToFinish": "Интизори анҷом ёфтани дигарон...",
-    "generatingSummary": "Чат таҳлил карда мешавад ва натиҷаҳо тавлид мешаванд",
     "pingParticipantsNotification": "{user} дар ҷустуҷӯи корбарон барои ҳамроҳ шудан ба ҷаласаи фаъолият дар {room} аст",
     "course": "Курс",
     "courses": "Курсҳо",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Онро аз нақшаи ин курс, «{planName}» танзим кунам?",
     "confirmCourseQuest": "Ин нақшаи курсиро истифода баред",
     "botCallMicrophoneOffApp": "Барои занг задан ба Pangea Bot, ба Pangea Chat иҷозат диҳед, ки микрофонро дар танзимоти дастгоҳи шумо истифода барад. Сипас дубора кӯшиш кунед.",
-    "botCallMicrophoneOffWeb": "Барои занг задан ба Pangea Bot, ба микрофон барои ин сайт дар танзимоти браузери худ иҷозат диҳед. Сипас дубора кӯшиш кунед."
+    "botCallMicrophoneOffWeb": "Барои занг задан ба Pangea Bot, ба микрофон барои ин сайт дар танзимоти браузери худ иҷозат диҳед. Сипас дубора кӯшиш кунед.",
+    "activitySummaryReadingChat": "Муколамаро мехонад",
+    "activitySummaryCheckingGoals": "Ҳадафҳоро тафтиш мекунад",
+    "activitySummaryCheckingAnswers": "Ҷавобҳоро тафтиш мекунад",
+    "activitySummaryWritingFeedback": "Фикру мулоҳизаҳоро менависад"
 }

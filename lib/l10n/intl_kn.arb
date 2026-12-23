@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-23 10:15:06.445349",
+    "@@last_modified": "2026-12-23 12:45:53.093026",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "ಪ್ಯಾಂಗಿಯಾ ಬಾಟ್‌ನೊಂದಿಗೆ ಆಟವಾಡಿ",
     "waitNotDone": "ನಿರೀಕ್ಷಿಸಿ, ನಾನು ಮುಗಿಸಿಲ್ಲ!",
     "waitingForOthersToFinish": "ಉಳಿದವರು ಮುಗಿಸಲು ಕಾಯಲಾಗುತ್ತಿದೆ...",
-    "generatingSummary": "ಚಾಟ್ ಅನ್ನು ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ ಮತ್ತು ಫಲಿತಾಂಶಗಳನ್ನು ರಚಿಸಲಾಗುತ್ತಿದೆ",
     "pingParticipantsNotification": "{user} {room} ನಲ್ಲಿ ಚಟುವಟಿಕೆ ಸೆಷನ್‌ಗೆ ಸೇರಲು ಬಳಕೆದಾರರನ್ನು ಹುಡುಕುತ್ತಿದೆ",
     "course": "ಕೋರ್ಸ್",
     "courses": "ಕೋರ್ಸ್‌ಗಳು",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "ಈ ಕೋರ್ಸ್‌ನ ಯೋಜನೆ, “{planName}” ನಿಂದ ಇದನ್ನು ಹೊಂದಿಸುವುದೇ?",
     "confirmCourseQuest": "ಈ ಕೋರ್ಸ್ ಯೋಜನೆಯನ್ನು ಬಳಸಿ",
     "botCallMicrophoneOffApp": "Pangea Bot ಗೆ ಕರೆ ಮಾಡಲು, ನಿಮ್ಮ ಸಾಧನದ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ Pangea Chat ಮೈಕ್ರೊಫೋನ್ ಬಳಸಲು ಅನುಮತಿಸಿ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-    "botCallMicrophoneOffWeb": "Pangea Bot ಗೆ ಕರೆ ಮಾಡಲು, ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಈ ಸೈಟ್‌ಗೆ ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿಸಿ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+    "botCallMicrophoneOffWeb": "Pangea Bot ಗೆ ಕರೆ ಮಾಡಲು, ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಈ ಸೈಟ್‌ಗೆ ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿಸಿ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "activitySummaryReadingChat": "ಸಂಭಾಷಣೆ ಓದಲಾಗುತ್ತಿದೆ",
+    "activitySummaryCheckingGoals": "ಗುರಿಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ",
+    "activitySummaryCheckingAnswers": "ಉತ್ತರಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ",
+    "activitySummaryWritingFeedback": "ಪ್ರತಿಕ್ರಿಯೆ ಬರೆಯಲಾಗುತ್ತಿದೆ"
 }

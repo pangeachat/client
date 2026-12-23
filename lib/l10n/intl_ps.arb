@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-23 10:15:09.974967",
+    "@@last_modified": "2026-12-23 12:45:55.834702",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "د پینګیا بوټ سره لوبې وکړئ",
     "waitNotDone": "انتظار وکړئ، زه لا تر اوسه نه یم بشپړ شوی!",
     "waitingForOthersToFinish": "د نورو پای ته رسیدو ته انتظار...",
-    "generatingSummary": "د چټ تحلیل او د پایلو تولید",
     "pingParticipantsNotification": "{user} په {room} کې د فعالیت سیشن کې د ګډون لپاره کاروونکي لټوي",
     "course": "کورس",
     "courses": "کورسونه",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "ایا دا د دې کورس له پلان، “{planName}” څخه تنظیم کړئ؟",
     "confirmCourseQuest": "د دې کورس پلان وکاروئ",
     "botCallMicrophoneOffApp": "د پانګیا بوټ ته د زنګ وهلو لپاره، Pangea Chat ته اجازه ورکړئ چې ستاسو د وسیلې په ترتیباتو کې مایکروفون وکاروي. بیا بیا هڅه وکړئ.",
-    "botCallMicrophoneOffWeb": "د پینګیا بوټ ته زنګ وهلو لپاره، پدې سایټ کې مایکروفون ته اجازه ورکړئ چې ستاسو د براوزر په ترتیباتو کې وکارول شي. بیا بیا هڅه وکړئ."
+    "botCallMicrophoneOffWeb": "د پینګیا بوټ ته زنګ وهلو لپاره، پدې سایټ کې مایکروفون ته اجازه ورکړئ چې ستاسو د براوزر په ترتیباتو کې وکارول شي. بیا بیا هڅه وکړئ.",
+    "activitySummaryReadingChat": "خبرې اترې لوستل",
+    "activitySummaryCheckingGoals": "هدفونه کتل",
+    "activitySummaryCheckingAnswers": "ځوابونه کتل",
+    "activitySummaryWritingFeedback": "فیډبیک لیکل"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-23 10:15:05.136716",
+    "@@last_modified": "2026-12-23 12:45:51.730722",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Ua si nrog Pangea Bot",
     "waitNotDone": "Tos, kuv tseem tsis tau ua tiav!",
     "waitingForOthersToFinish": "Tab tom tos kom lwm tus ua tiav...",
-    "generatingSummary": "Tshuaj ntsuam kev sib tham thiab tsim cov txiaj ntsig",
     "pingParticipantsNotification": "{user} tab tom nrhiav cov neeg siv los koom nrog kev ua haujlwm hauv {room}",
     "course": "Chav kawm",
     "courses": "Cov chav kawm",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Teem nws los ntawm txoj kev kawm no txoj phiaj xwm, “{planName}”?",
     "confirmCourseQuest": "Siv txoj kev kawm no txoj phiaj xwm",
     "botCallMicrophoneOffApp": "Yuav hu Pangea Bot, cia Pangea Chat siv lub microphone hauv koj lub cuab yeej qhov chaw. Tom qab ntawd sim dua.",
-    "botCallMicrophoneOffWeb": "Yuav hu Pangea Bot, cia lub microphone rau lub vev xaib no hauv koj tus browser qhov chaw. Tom qab ntawd sim dua."
+    "botCallMicrophoneOffWeb": "Yuav hu Pangea Bot, cia lub microphone rau lub vev xaib no hauv koj tus browser qhov chaw. Tom qab ntawd sim dua.",
+    "activitySummaryReadingChat": "Nyeem kev sib tham",
+    "activitySummaryCheckingGoals": "Tshawb xyuas lub hom phiaj",
+    "activitySummaryCheckingAnswers": "Tshawb xyuas cov lus teb",
+    "activitySummaryWritingFeedback": "Sau cov lus tawm tswv yim"
 }

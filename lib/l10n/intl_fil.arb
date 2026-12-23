@@ -1982,7 +1982,6 @@
     "playWithBot": "Maglaro kasama ang Pangea Bot",
     "waitNotDone": "Hintayin mo, hindi pa ako tapos!",
     "waitingForOthersToFinish": "Naghihintay na matapos ang iba...",
-    "generatingSummary": "Sinusuri ang chat at bumubuo ng mga resulta",
     "pingParticipantsNotification": "{user} ay naghahanap ng mga user na sumali sa sesyon ng aktibidad sa {room}",
     "course": "Kurso",
     "courses": "Mga kurso",
@@ -2042,7 +2041,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-23 10:15:03.842626",
+    "@@last_modified": "2026-12-23 12:45:50.577256",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -6683,10 +6682,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@generatingSummary": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@pingParticipantsNotification": {
         "type": "String",
         "placeholders": {
@@ -10913,5 +10908,9 @@
     "confirmCourseQuestPrompt": "I-set up ito mula sa plano ng kursong ito, “{planName}”?",
     "confirmCourseQuest": "Gamitin ang planong ito ng kurso",
     "botCallMicrophoneOffApp": "Para tawagan ang Pangea Bot, payagan ang Pangea Chat na gamitin ang mikropono sa mga setting ng iyong device. Pagkatapos, subukang muli.",
-    "botCallMicrophoneOffWeb": "Para tawagan ang Pangea Bot, payagan ang mikropono para sa site na ito sa mga setting ng iyong browser. Pagkatapos, subukang muli."
+    "botCallMicrophoneOffWeb": "Para tawagan ang Pangea Bot, payagan ang mikropono para sa site na ito sa mga setting ng iyong browser. Pagkatapos, subukang muli.",
+    "activitySummaryReadingChat": "Binabasa ang usapan",
+    "activitySummaryCheckingGoals": "Sinusuri ang mga layunin",
+    "activitySummaryCheckingAnswers": "Sinusuri ang mga sagot",
+    "activitySummaryWritingFeedback": "Isinusulat ang feedback"
 }

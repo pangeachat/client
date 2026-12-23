@@ -19,6 +19,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controlle
 import 'package:fluffychat/routes/chat/activity_sessions/activity_participant_indicator.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_practice_button.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_saved_notice.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_summary_card_loading.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_summary_goals.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_summary_unsubscribed_card.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
@@ -192,14 +193,13 @@ class _SummaryBlock extends StatelessWidget {
   }
 }
 
-/// Placeholder shown where a card will land while it is being generated.
-/// The summary's waiting state: an italic line over a spinner. Also what an
-/// activity played by call shows while the call is saved before the summary
-/// can be made, with [text] saying so.
+/// What an activity played by call shows while the call is saved before the
+/// summary can be made: an italic line saying so over a spinner. A card being
+/// written has its own waiting state, [ActivitySummaryCardLoading].
 class ActivitySummaryLoading extends StatelessWidget {
-  final String? text;
+  final String text;
 
-  const ActivitySummaryLoading({super.key, this.text});
+  const ActivitySummaryLoading({super.key, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -208,7 +208,7 @@ class ActivitySummaryLoading extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          text ?? L10n.of(context).generatingSummary,
+          text,
           style: const TextStyle(fontStyle: FontStyle.italic),
           textAlign: TextAlign.center,
         ),
@@ -340,7 +340,12 @@ class ActivityParticipantSummaries extends StatelessWidget {
             participantId: selected.userId,
           ),
         if (selected.isLoading)
-          const ActivitySummaryLoading()
+          // Keyed by learner, so picking another card that is still being
+          // written starts its lines from the first.
+          ActivitySummaryCardLoading(
+            key: ValueKey(selected.userId),
+            mode: room.activityMode ?? ActivityMode.roleplay,
+          )
         else if (participant != null) ...[
           if (selected.updateFailed)
             Text(

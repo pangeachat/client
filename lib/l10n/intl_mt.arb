@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-23 10:15:08.573741",
+    "@@last_modified": "2026-12-23 12:45:54.813093",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Ilagħab mal-Bot ta' Pangea",
     "waitNotDone": "Stenna, għadni ma spiċċajtx!",
     "waitingForOthersToFinish": "Qed nistennew lill-oħrajn jispiċċaw...",
-    "generatingSummary": "Qed tanalizza ċ-chat u tiġġenera r-riżultati",
     "pingParticipantsNotification": "{user} qed ifittex utenti biex jingħaqdu mas-sessjoni tal-attività f'{room}'",
     "course": "Kors",
     "courses": "Korsijiet",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Twaqqafha mill-pjan ta' dan il-kors, “{planName}”?",
     "confirmCourseQuest": "Uża dan il-pjan tal-kors",
     "botCallMicrophoneOffApp": "Biex iċċempel lil Pangea Bot, ħalli lil Pangea Chat tuża l-mikrofonu fis-settings tat-tagħmir tiegħek. Imbagħad erġa' pprova.",
-    "botCallMicrophoneOffWeb": "Biex iċċempel lil Pangea Bot, ħalli l-mikrofonu għal dan is-sit fis-settings tal-browser tiegħek. Imbagħad erġa' pprova."
+    "botCallMicrophoneOffWeb": "Biex iċċempel lil Pangea Bot, ħalli l-mikrofonu għal dan is-sit fis-settings tal-browser tiegħek. Imbagħad erġa' pprova.",
+    "activitySummaryReadingChat": "Qed naqra l-konverżazzjoni",
+    "activitySummaryCheckingGoals": "Qed niċċekkja l-miri",
+    "activitySummaryCheckingAnswers": "Qed niċċekkja t-tweġibiet",
+    "activitySummaryWritingFeedback": "Qed nikteb il-feedback"
 }

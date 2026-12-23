@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-23 10:15:03.848328",
+    "@@last_modified": "2026-12-23 12:45:50.607070",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -3262,7 +3262,6 @@
     "inviteFriends": "Inviter des amis",
     "waitNotDone": "Attendez, je n'ai pas fini !",
     "waitingForOthersToFinish": "En attente que les autres terminent...",
-    "generatingSummary": "Analyse de la conversation et génération des résultats",
     "pingParticipantsNotification": "{user} cherche des utilisateurs pour rejoindre la session d'activité dans {room}",
     "course": "Cours",
     "courses": "Cours",
@@ -6187,10 +6186,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10411,5 +10406,9 @@
     "confirmCourseQuestPrompt": "Le configurer à partir du plan de ce cours, « {planName} » ?",
     "confirmCourseQuest": "Utiliser ce plan de cours",
     "botCallMicrophoneOffApp": "Pour appeler Pangea Bot, autorisez Pangea Chat à utiliser le microphone dans les réglages de votre appareil. Réessayez ensuite.",
-    "botCallMicrophoneOffWeb": "Pour appeler Pangea Bot, autorisez le microphone pour ce site dans les réglages de votre navigateur. Réessayez ensuite."
+    "botCallMicrophoneOffWeb": "Pour appeler Pangea Bot, autorisez le microphone pour ce site dans les réglages de votre navigateur. Réessayez ensuite.",
+    "activitySummaryReadingChat": "Lecture de la conversation",
+    "activitySummaryCheckingGoals": "Vérification des objectifs",
+    "activitySummaryCheckingAnswers": "Vérification des réponses",
+    "activitySummaryWritingFeedback": "Rédaction du feedback"
 }

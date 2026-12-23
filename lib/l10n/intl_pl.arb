@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-23 10:15:09.716899",
+    "@@last_modified": "2026-12-23 12:45:55.925071",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -3369,7 +3369,6 @@
     "inviteFriends": "Zaproś znajomych",
     "waitNotDone": "Czekaj, nie skończyłem!",
     "waitingForOthersToFinish": "Czekanie na resztę do ukończenia...",
-    "generatingSummary": "Analiza czatu i generowanie wyników",
     "pingParticipantsNotification": "{user} szuka użytkowników do dołączenia do sesji aktywności w {room}",
     "course": "Kurs",
     "courses": "Kursy",
@@ -5915,10 +5914,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10144,5 +10139,9 @@
     "confirmCourseQuestPrompt": "Skonfigurować ją z planu tego kursu, „{planName}”?",
     "confirmCourseQuest": "Użyj tego planu kursu",
     "botCallMicrophoneOffApp": "Aby zadzwonić do Pangea Bota, zezwól Pangea Chat na używanie mikrofonu w ustawieniach urządzenia. Następnie spróbuj ponownie.",
-    "botCallMicrophoneOffWeb": "Aby zadzwonić do Pangea Bota, zezwól na używanie mikrofonu dla tej witryny w ustawieniach przeglądarki. Następnie spróbuj ponownie."
+    "botCallMicrophoneOffWeb": "Aby zadzwonić do Pangea Bota, zezwól na używanie mikrofonu dla tej witryny w ustawieniach przeglądarki. Następnie spróbuj ponownie.",
+    "activitySummaryReadingChat": "Wczytywanie rozmowy",
+    "activitySummaryCheckingGoals": "Sprawdzanie celów",
+    "activitySummaryCheckingAnswers": "Sprawdzanie odpowiedzi",
+    "activitySummaryWritingFeedback": "Pisanie opinii"
 }

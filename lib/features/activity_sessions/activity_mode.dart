@@ -78,6 +78,13 @@ enum ActivityMode {
     discussion => l10n.activityQuestions,
   };
 
+  /// The summary's waiting line for the part of its call that checks what
+  /// the learner earned.
+  String summaryCheckingLine(L10n l10n) => switch (this) {
+    roleplay => l10n.activitySummaryCheckingGoals,
+    discussion => l10n.activitySummaryCheckingAnswers,
+  };
+
   /// The goal band's line once every goal is earned, telling the learner
   /// where to finish. [touch] words it for a finger rather than a pointer.
   String allGoalsDoneHint(L10n l10n, {required bool touch}) => switch (this) {

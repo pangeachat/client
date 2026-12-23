@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 10:15:08.746994",
+    "@@last_modified": "2026-12-23 12:45:55.222598",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -3358,7 +3358,6 @@
     "inviteFriends": "Inviter venner",
     "waitNotDone": "Vent, jeg er ikke ferdig!",
     "waitingForOthersToFinish": "Venter på at de andre skal bli ferdige...",
-    "generatingSummary": "Analyserer chat og genererer resultater",
     "pingParticipantsNotification": "{user} ser etter brukere for å delta i aktivitetsøkten i {room}",
     "course": "Kurs",
     "courses": "Kurs",
@@ -6056,10 +6055,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10116,5 +10111,9 @@
     "confirmCourseQuestPrompt": "Vil du sette det opp fra kursplanen «{planName}»?",
     "confirmCourseQuest": "Bruk denne kursplanen",
     "botCallMicrophoneOffApp": "For å ringe Pangea Bot, tillat Pangea Chat å bruke mikrofonen i enhetsinnstillingene dine. Prøv igjen etterpå.",
-    "botCallMicrophoneOffWeb": "For å ringe Pangea Bot, tillat mikrofonen for dette nettstedet i nettleserinnstillingene dine. Prøv igjen etterpå."
+    "botCallMicrophoneOffWeb": "For å ringe Pangea Bot, tillat mikrofonen for dette nettstedet i nettleserinnstillingene dine. Prøv igjen etterpå.",
+    "activitySummaryReadingChat": "Leser samtalen",
+    "activitySummaryCheckingGoals": "Sjekker målene",
+    "activitySummaryCheckingAnswers": "Sjekker svarene",
+    "activitySummaryWritingFeedback": "Skriver tilbakemeldingen"
 }

@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-23 10:15:13.066827",
+    "@@last_modified": "2026-12-23 12:45:58.007618",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -3461,7 +3461,6 @@
     "playWithBot": "Pangea Bot bilan o'ynash",
     "waitNotDone": "Kut, men hali tugatmadim!",
     "waitingForOthersToFinish": "Qolganlar tugashini kutyapman...",
-    "generatingSummary": "Chatni tahlil qilmoqda va natijalarni ishlab chiqmoqda",
     "pingParticipantsNotification": "{user} {room}da faoliyat sessiyasiga qatnashish uchun foydalanuvchilarni qidiryapti",
     "course": "Kurs",
     "courses": "Kurslar",
@@ -6365,10 +6364,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10063,5 +10058,9 @@
     "confirmCourseQuestPrompt": "Uni ushbu kurs rejasidan, “{planName}”dan sozlash kerakmi?",
     "confirmCourseQuest": "Ushbu kurs rejasidan foydalanish",
     "botCallMicrophoneOffApp": "Pangea Bot'ga qo'ng'iroq qilish uchun Pangea Chat'ga qurilmangiz sozlamalarida mikrofonni ishlatishga ruxsat bering. Keyin qayta urinib ko'ring.",
-    "botCallMicrophoneOffWeb": "Pangea Bot'ga qo'ng'iroq qilish uchun brauzeringiz sozlamalarida ushbu sayt uchun mikrofonga ruxsat bering. Keyin qayta urinib ko'ring."
+    "botCallMicrophoneOffWeb": "Pangea Bot'ga qo'ng'iroq qilish uchun brauzeringiz sozlamalarida ushbu sayt uchun mikrofonga ruxsat bering. Keyin qayta urinib ko'ring.",
+    "activitySummaryReadingChat": "Suhbatni o'qish",
+    "activitySummaryCheckingGoals": "Maqsadlarni tekshirish",
+    "activitySummaryCheckingAnswers": "Javoblarni tekshirish",
+    "activitySummaryWritingFeedback": "Fikr-mulohaza yozish"
 }

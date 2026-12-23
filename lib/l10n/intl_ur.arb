@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-23 10:15:12.673985",
+    "@@last_modified": "2026-12-23 12:45:57.840891",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -1292,7 +1292,6 @@
     "playWithBot": "پینجیا بوٹ کے ساتھ کھیلیں",
     "waitNotDone": "انتظار کریں، میں نے ابھی ختم نہیں کیا!",
     "waitingForOthersToFinish": "باقی کے ختم ہونے کا انتظار ہے...",
-    "generatingSummary": "چیٹ کا تجزیہ اور نتائج تیار کیے جا رہے ہیں",
     "pingParticipantsNotification": "{user} {room} میں سرگرمی سیشن میں شامل ہونے کے لیے صارفین کی تلاش میں ہے",
     "course": "کورس",
     "courses": "کورسز",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "کیا اسے اس کورس کے پلان، ”{planName}“ سے سیٹ اپ کریں؟",
     "confirmCourseQuest": "یہ کورس پلان استعمال کریں",
     "botCallMicrophoneOffApp": "Pangea Bot کو کال کرنے کے لیے، Pangea Chat کو اپنی ڈیوائس کی سیٹنگز میں مائیکروفون استعمال کرنے کی اجازت دیں۔ پھر دوبارہ کوشش کریں۔",
-    "botCallMicrophoneOffWeb": "Pangea Bot کو کال کرنے کے لیے، اپنے براؤزر کی سیٹنگز میں اس سائٹ کے لیے مائیکروفون کی اجازت دیں۔ پھر دوبارہ کوشش کریں۔"
+    "botCallMicrophoneOffWeb": "Pangea Bot کو کال کرنے کے لیے، اپنے براؤزر کی سیٹنگز میں اس سائٹ کے لیے مائیکروفون کی اجازت دیں۔ پھر دوبارہ کوشش کریں۔",
+    "activitySummaryReadingChat": "گفتگو پڑھ رہا ہے",
+    "activitySummaryCheckingGoals": "اہداف کی جانچ کر رہا ہے",
+    "activitySummaryCheckingAnswers": "جوابات کی جانچ کر رہا ہے",
+    "activitySummaryWritingFeedback": "تاثرات لکھ رہا ہے"
 }

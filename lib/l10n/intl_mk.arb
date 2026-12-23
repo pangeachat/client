@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-23 10:15:07.864381",
+    "@@last_modified": "2026-12-23 12:45:54.402182",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Играј со Pangea Bot",
     "waitNotDone": "Чекај, не сум завршил!",
     "waitingForOthersToFinish": "Се чека останатите да завршат...",
-    "generatingSummary": "Анализирање на разговорот и генерирање резултати",
     "pingParticipantsNotification": "{user} бара корисници да се приклучат на сесијата за активност во {room}",
     "course": "Курс",
     "courses": "Курсеви",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Дали да се постави од планот на овој курс, „{planName}“?",
     "confirmCourseQuest": "Користи го овој план за курс",
     "botCallMicrophoneOffApp": "За да го повикате Pangea Bot, дозволете му на Pangea Chat да го користи микрофонот во поставките на вашиот уред. Потоа обидете се повторно.",
-    "botCallMicrophoneOffWeb": "За да го повикате Pangea Bot, дозволете го микрофонот за оваа страница во поставките на вашиот прелистувач. Потоа обидете се повторно."
+    "botCallMicrophoneOffWeb": "За да го повикате Pangea Bot, дозволете го микрофонот за оваа страница во поставките на вашиот прелистувач. Потоа обидете се повторно.",
+    "activitySummaryReadingChat": "Читање на разговорот",
+    "activitySummaryCheckingGoals": "Проверка на целите",
+    "activitySummaryCheckingAnswers": "Проверка на одговорите",
+    "activitySummaryWritingFeedback": "Пишување повратни информации"
 }

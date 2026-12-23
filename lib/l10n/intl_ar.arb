@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-23 10:15:02.169942",
+    "@@last_modified": "2026-12-23 12:45:48.623124",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -3274,7 +3274,6 @@
     "inviteFriends": "دعوة الأصدقاء",
     "waitNotDone": "انتظر، لم أنتهِ بعد!",
     "waitingForOthersToFinish": "انتظار باقي المشاركين لإنهاء المهمة...",
-    "generatingSummary": "تحليل الدردشة وتوليد النتائج",
     "pingParticipantsNotification": "{user} يبحث عن مستخدمين للانضمام إلى جلسة النشاط في {room}",
     "course": "دورة",
     "courses": "دورات",
@@ -6127,10 +6126,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10362,5 +10357,9 @@
     "confirmCourseQuestPrompt": "هل تريد إعداده من خطة هذا الكورس، «{planName}»؟",
     "confirmCourseQuest": "استخدم خطة الكورس هذه",
     "botCallMicrophoneOffApp": "للاتصال بـ Pangea Bot، اسمح لـ Pangea Chat باستخدام الميكروفون في إعدادات جهازك. ثم حاول مرة أخرى.",
-    "botCallMicrophoneOffWeb": "للاتصال ببوت بانجيا، اسمح للميكروفون لهذا الموقع في إعدادات متصفحك. ثم حاول مرة أخرى."
+    "botCallMicrophoneOffWeb": "للاتصال ببوت بانجيا، اسمح للميكروفون لهذا الموقع في إعدادات متصفحك. ثم حاول مرة أخرى.",
+    "activitySummaryReadingChat": "جارٍ قراءة المحادثة",
+    "activitySummaryCheckingGoals": "جارٍ التحقق من الأهداف",
+    "activitySummaryCheckingAnswers": "جارٍ التحقق من الإجابات",
+    "activitySummaryWritingFeedback": "جارٍ كتابة الملاحظات"
 }

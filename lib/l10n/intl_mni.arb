@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-23 10:15:08.798498",
+    "@@last_modified": "2026-12-23 12:45:55.104452",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -1292,7 +1292,6 @@
     "playWithBot": "ꯄꯦꯡꯒꯤꯌꯥ ꯕꯣꯠꯀꯥ ꯂꯣꯌꯅꯅꯥ ꯁꯛꯇꯤ ꯇꯧꯕꯥ",
     "waitNotDone": "ꯉꯥꯏꯌꯨ, ꯑꯩ ꯂꯣꯟꯊꯣꯛ ꯇꯧꯗ꯭ꯔꯤ!",
     "waitingForOthersToFinish": "ꯑꯇꯣꯞꯄꯁꯤꯡ ꯂꯣꯟꯊꯣꯛ ꯇꯧꯅꯕꯥ ꯉꯥꯏꯔꯤ...",
-    "generatingSummary": "ꯆꯦꯠ ꯑꯦꯅꯥꯂꯥꯏꯖ ꯇꯧꯔꯤ ꯑꯃꯁꯨꯡ ꯔꯤꯖꯜꯇꯁꯤꯡ ꯁꯦꯝꯃꯤ",
     "pingParticipantsNotification": "{user} ꯅꯥ {room} ꯗꯥ ꯑꯦꯛꯇꯤꯕꯤꯇꯤ ꯁꯦꯁꯟ ꯗꯥ ꯌꯨꯖꯔꯁꯤꯡ ꯀꯥꯠꯅꯕꯥ ꯊꯤꯔꯤ",
     "course": "ꯀꯣꯔꯁ",
     "courses": "ꯀꯣꯔꯁꯁꯤꯡ",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "असी खुदिबा प्लान, “{planName}” दगी सेत् तौबियु?",
     "confirmCourseQuest": "असी खुदिबा प्लान असि शिज़िनबियु",
     "botCallMicrophoneOffApp": "Pangea Bot দা ফোন তৌনবা, অদোমগী দিভাইসকী সেত্তিংসতা Pangea Chat দা মাইক্রোফোন শীজিন্নবা অয়াবা পীবীয়ু। অদুগা অমুক হন্না হোৎনবীবিড়কউ।",
-    "botCallMicrophoneOffWeb": "Pangea Bot দা ফোন তৌনবা, অদোমগী ব্রাউজরগী সেত্তিংসতা সাইট অসিগীদমক মাইক্রোফোন অয়াবা পীবীয়ু। অদুগা অমুক হন্না হোৎনবীবিড়কউ।"
+    "botCallMicrophoneOffWeb": "Pangea Bot দা ফোন তৌনবা, অদোমগী ব্রাউজরগী সেত্তিংসতা সাইট অসিগীদমক মাইক্রোফোন অয়াবা পীবীয়ু। অদুগা অমুক হন্না হোৎনবীবিড়কউ।",
+    "activitySummaryReadingChat": "ꯋାରꯤꯁাং ꯄꯥꯕꯥ",
+    "activitySummaryCheckingGoals": "ꯄꯥꯟꯊꯣꯡꯁꯤꯡ ꯌꯦꯡꯕꯥ",
+    "activitySummaryCheckingAnswers": "ꯈꯨꯃꯐꯝꯁꯤꯡ ꯌꯦꯡꯕꯥ",
+    "activitySummaryWritingFeedback": "ꯐꯤꯗꯕꯦꯛ ꯏꯕꯥ"
 }

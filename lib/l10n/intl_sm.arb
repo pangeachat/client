@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-23 10:15:11.056269",
+    "@@last_modified": "2026-12-23 12:45:56.805009",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Taʻalo ma Pangea Bot",
     "waitNotDone": "Faʻatali, e leʻi maeʻa aʻu!",
     "waitingForOthersToFinish": "O loʻo faʻatali isi e maeʻa...",
-    "generatingSummary": "Suʻesuʻeina le talanoaga ma faʻatupuina faʻaiʻuga",
     "pingParticipantsNotification": "O loʻo suʻe e {user} ni tagata faʻaoga e auai i le vasega gaioiga i le {room}",
     "course": "Kosi",
     "courses": "Kosi",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Fa'atulaga mai le fuafuaga o lenei kosi, “{planName}”?",
     "confirmCourseQuest": "Fa'aaoga lenei fuafuaga o le kosi",
     "botCallMicrophoneOffApp": "Ina ia valaʻau le Pangea Bot, faʻataga le Pangea Chat e faʻaaoga le masini faaleotele leo i tulaga o lau masini. Ona toe taumafai lea.",
-    "botCallMicrophoneOffWeb": "Ina ia valaʻau le Pangea Bot, faʻataga le masini faaleotele leo mo lenei 'upega tafaʻilagi i tulaga o lau suʻesuʻega. Ona toe taumafai lea."
+    "botCallMicrophoneOffWeb": "Ina ia valaʻau le Pangea Bot, faʻataga le masini faaleotele leo mo lenei 'upega tafaʻilagi i tulaga o lau suʻesuʻega. Ona toe taumafai lea.",
+    "activitySummaryReadingChat": "Faitauina o le talanoaga",
+    "activitySummaryCheckingGoals": "Siakiina o sini",
+    "activitySummaryCheckingAnswers": "Siakiina o tali",
+    "activitySummaryWritingFeedback": "Tusitusiina o manatu faaalia"
 }

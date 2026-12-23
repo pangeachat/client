@@ -2852,7 +2852,6 @@
     "inviteFriends": "གྲོགས་མཇལ་འབར་བ།",
     "waitNotDone": "Aguarda, não terminei!",
     "waitingForOthersToFinish": "མི་ཚེས་བརྒྱབ་ནས་ལོག་བྱེད་འདུག...",
-    "generatingSummary": "ཚོད་ལམ་གྱིས་གནད་སྣང་བྱེད་ནས་ལོག་བྱེད།",
     "pingParticipantsNotification": "{user} གིས་ {room} ནང་གི་བྱེད་སྒོའི་ཚོགས་འདུར་ཞུགས་མཁན་འཚོལ་བཞིན་འདུག",
     "course": "ཚོང་ཁང།",
     "courses": "ཚོང་ཁང་ཚོད།",
@@ -2881,7 +2880,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-23 10:15:03.186180",
+    "@@last_modified": "2026-12-23 12:45:49.075621",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -5848,10 +5847,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -9668,5 +9663,9 @@
     "confirmCourseQuestPrompt": "སློབ་ཚན་འདིའི་འཆར་གཞི་ནས་སྒྲིག་འགོད་བྱེད་དམ། “{planName}”?",
     "confirmCourseQuest": "སློབ་ཚན་འཆར་གཞི་འདི་བེད་སྤྱོད་གྱིས།",
     "botCallMicrophoneOffApp": "Pangea Botལ་ཁ་པར་གཏོང་བར་ཐོག་མར་ཁྱེད་ཀྱི་སྒྲིག་ཆས་ཀྱི་སྒྲིག་འགོད་ནང་ Pangea Chat ལ་སྐད་སྡུད་ཆས་བེད་སྤྱོད་བྱེད་དུ་འཇུག དེ་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་གནང་རོགས།",
-    "botCallMicrophoneOffWeb": "Pangea Botལ་ཁ་པར་གཏོང་བར་ཐོག་མར་ཁྱེད་ཀྱི་དྲ་བཤེར་ཆས་ཀྱི་སྒྲིག་འགོད་ནང་དྲ་ཚིགས་འདིར་སྐད་སྡུད་ཆས་བེད་སྤྱོད་བྱེད་དུ་འཇུག དེ་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་གནང་རོགས།"
+    "botCallMicrophoneOffWeb": "Pangea Botལ་ཁ་པར་གཏོང་བར་ཐོག་མར་ཁྱེད་ཀྱི་དྲ་བཤེར་ཆས་ཀྱི་སྒྲིག་འགོད་ནང་དྲ་ཚིགས་འདིར་སྐད་སྡུད་ཆས་བེད་སྤྱོད་བྱེད་དུ་འཇུག དེ་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་གནང་རོགས།",
+    "activitySummaryReadingChat": "ཁ་བརྡ་ཀློག་བཞིན་པ།",
+    "activitySummaryCheckingGoals": "དམིགས་ཡུལ་ཞིབ་བཤེར་བྱེད་བཞིན་པ།",
+    "activitySummaryCheckingAnswers": "ལན་ལ་ཞིབ་བཤེར་བྱེད་བཞིན་པ།",
+    "activitySummaryWritingFeedback": "ལན་འདེབས་འབྲི་བཞིན་པ།"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-23 10:15:07.159121",
+    "@@last_modified": "2026-12-23 12:45:53.577119",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Lude cum Pangea Bot",
     "waitNotDone": "Exspecta, non complevi!",
     "waitingForOthersToFinish": "Exspectans ceteros ut finiant...",
-    "generatingSummary": "Colloquium examinans et exitus generans",
     "pingParticipantsNotification": "{user} utentes quaerit ut sessioni actionis in {room} intersint",
     "course": "Cursus",
     "courses": "Cursus",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Constitue ex consilio huius cursus, “{planName}”?",
     "confirmCourseQuest": "Hoc consilio cursus utere",
     "botCallMicrophoneOffApp": "Ut Pangea Bot telephonice appelles, sine ut Pangea Chat microphono in apparatūs tui praeferentiis utatur. Deinde iterum conare.",
-    "botCallMicrophoneOffWeb": "Ut Pangea Bot telephonice appelles, microphono pro hoc situ in navigatri tui praeferentiis uti sine. Deinde iterum conare."
+    "botCallMicrophoneOffWeb": "Ut Pangea Bot telephonice appelles, microphono pro hoc situ in navigatri tui praeferentiis uti sine. Deinde iterum conare.",
+    "activitySummaryReadingChat": "Sermonem legens",
+    "activitySummaryCheckingGoals": "Proposita recognoscens",
+    "activitySummaryCheckingAnswers": "Responsiones recognoscens",
+    "activitySummaryWritingFeedback": "Responsionem scribens"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-23 10:15:02.086293",
+    "@@last_modified": "2026-12-23 12:45:48.820628",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Igraj se s Pangea Botom",
     "waitNotDone": "Čekaj, nisam gotov/a!",
     "waitingForOthersToFinish": "Čeka se da ostali završe...",
-    "generatingSummary": "Analiziranje chata i generisanje rezultata",
     "pingParticipantsNotification": "{user} traži korisnike da se pridruže sesiji aktivnosti u {room}",
     "course": "Kurs",
     "courses": "Kursevi",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Postaviti je iz plana ovog kursa, „{planName}“?",
     "confirmCourseQuest": "Koristi ovaj plan kursa",
     "botCallMicrophoneOffApp": "Da biste pozvali Pangea Bota, dozvolite Pangea Chatu da koristi mikrofon u postavkama vašeg uređaja. Zatim pokušajte ponovo.",
-    "botCallMicrophoneOffWeb": "Da biste pozvali Pangea Bota, dozvolite mikrofon za ovu stranicu u postavkama vašeg pretraživača. Zatim pokušajte ponovo."
+    "botCallMicrophoneOffWeb": "Da biste pozvali Pangea Bota, dozvolite mikrofon za ovu stranicu u postavkama vašeg pretraživača. Zatim pokušajte ponovo.",
+    "activitySummaryReadingChat": "Čitanje razgovora",
+    "activitySummaryCheckingGoals": "Provjera ciljeva",
+    "activitySummaryCheckingAnswers": "Provjera odgovora",
+    "activitySummaryWritingFeedback": "Pisanje povratnih informacija"
 }

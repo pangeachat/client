@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-23 10:15:06.079987",
+    "@@last_modified": "2026-12-23 12:45:52.621112",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -2859,7 +2859,6 @@
     "inviteFriends": "友達を招待",
     "waitNotDone": "待って、私はまだ終わっていません！",
     "waitingForOthersToFinish": "他の人が終わるのを待っています...",
-    "generatingSummary": "チャットを分析して結果を生成しています",
     "pingParticipantsNotification": "{user}が{room}のアクティビティセッションに参加するユーザーを探しています",
     "course": "コース",
     "courses": "コース",
@@ -6583,10 +6582,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10822,5 +10817,9 @@
     "confirmCourseQuestPrompt": "このコースのプラン「{planName}」から設定しますか？",
     "confirmCourseQuest": "このコースプランを使用",
     "botCallMicrophoneOffApp": "Pangea Botに電話をかけるには、デバイスの設定でPangea Chatがマイクを使用することを許可してください。その後、もう一度お試しください。",
-    "botCallMicrophoneOffWeb": "Pangea Botに電話をかけるには、ブラウザの設定でこのサイトのマイクを許可してください。その後、もう一度お試しください。"
+    "botCallMicrophoneOffWeb": "Pangea Botに電話をかけるには、ブラウザの設定でこのサイトのマイクを許可してください。その後、もう一度お試しください。",
+    "activitySummaryReadingChat": "会話を読み込み中",
+    "activitySummaryCheckingGoals": "目標を確認中",
+    "activitySummaryCheckingAnswers": "解答を確認中",
+    "activitySummaryWritingFeedback": "フィードバックを作成中"
 }

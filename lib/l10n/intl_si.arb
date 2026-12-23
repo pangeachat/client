@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-23 10:15:10.885055",
+    "@@last_modified": "2026-12-23 12:45:56.561669",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Pangea Bot සමඟ සෙල්ලම් කරන්න",
     "waitNotDone": "ඉන්න, මම තවම අවසන් නැහැ!",
     "waitingForOthersToFinish": "අනෙක් අය අවසන් වන තෙක් බලා සිටී...",
-    "generatingSummary": "කතාබහ විශ්ලේෂණය කර ප්‍රතිඵල ජනනය කරයි",
     "pingParticipantsNotification": "{user} {room} හි ක්‍රියාකාරකම් සැසියට සම්බන්ධ වීමට පරිශීලකයන් සොයයි",
     "course": "පාඨමාලාව",
     "courses": "පාඨමාලා",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "මෙම පාඨමාලාවේ සැලැස්ම, “{planName}” වෙතින් එය සකසන්නද?",
     "confirmCourseQuest": "මෙම පාඨමාලා සැලැස්ම භාවිතා කරන්න",
     "botCallMicrophoneOffApp": "Pangea Bot ඇමතීමට, ඔබගේ උපාංගයේ සැකසීම් තුළ Pangea Chat හට මයික්‍රෆෝනය භාවිත කිරීමට ඉඩ දෙන්න. ඉන්පසු නැවත උත්සාහ කරන්න.",
-    "botCallMicrophoneOffWeb": "Pangea Bot ඇමතීමට, ඔබගේ බ්‍රවුසරයේ සැකසීම් තුළ මෙම වෙබ් අඩවිය සඳහා මයික්‍රෆෝනයට ඉඩ දෙන්න. ඉන්පසු නැවත උත්සාහ කරන්න."
+    "botCallMicrophoneOffWeb": "Pangea Bot ඇමතීමට, ඔබගේ බ්‍රවුසරයේ සැකසීම් තුළ මෙම වෙබ් අඩවිය සඳහා මයික්‍රෆෝනයට ඉඩ දෙන්න. ඉන්පසු නැවත උත්සාහ කරන්න.",
+    "activitySummaryReadingChat": "සංවාදය කියවමින්",
+    "activitySummaryCheckingGoals": "ඉලක්ක පරීක්ෂා කරමින්",
+    "activitySummaryCheckingAnswers": "පිළිතුරු පරීක්ෂා කරමින්",
+    "activitySummaryWritingFeedback": "ප්‍රතිපෝෂණ ලියමින්"
 }

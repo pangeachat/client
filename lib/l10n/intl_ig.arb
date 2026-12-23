@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-23 10:15:05.956448",
+    "@@last_modified": "2026-12-23 12:45:52.313144",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Soro Pangea Bot gwuo egwu",
     "waitNotDone": "Chere, emechabeghị m!",
     "waitingForOthersToFinish": "Na-echere ka ndị ọzọ mechaa...",
-    "generatingSummary": "Na-enyocha nkata ma na-emepụta nsonaazụ",
     "pingParticipantsNotification": "{user} na-achọ ndị ọrụ ka ha sonye na nnọkọ ọrụ na {room}",
     "course": "Kọọsụ",
     "courses": "Kọọsụ",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Hazie ya site na atụmatụ ọmụmụ ihe a, “{planName}”?",
     "confirmCourseQuest": "Jiri atụmatụ ọmụmụ ihe a",
     "botCallMicrophoneOffApp": "Iji kpọọ Pangea Bot, kwe ka Pangea Chat jiri igwe okwu dị na ntọala ngwaọrụ gị. Mgbe ahụ gbalịa ọzọ.",
-    "botCallMicrophoneOffWeb": "Iji kpọọ Pangea Bot, kwe ka igwe okwu maka saịtị a na ntọala ihe nchọgharị gị. Mgbe ahụ gbalịa ọzọ."
+    "botCallMicrophoneOffWeb": "Iji kpọọ Pangea Bot, kwe ka igwe okwu maka saịtị a na ntọala ihe nchọgharị gị. Mgbe ahụ gbalịa ọzọ.",
+    "activitySummaryReadingChat": "Na-agụ mkparịta ụka",
+    "activitySummaryCheckingGoals": "Na-enyocha ebumnuche",
+    "activitySummaryCheckingAnswers": "Na-enyocha azịza",
+    "activitySummaryWritingFeedback": "Na-ede nzaghachi"
 }

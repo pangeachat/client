@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-23 10:15:03.987246",
+    "@@last_modified": "2026-12-23 12:45:50.122381",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -5795,7 +5795,6 @@
     "inviteFriends": "Kutsu sõpru",
     "waitNotDone": "Oota, ma ei ole veel valmis!",
     "waitingForOthersToFinish": "Ootan, kuni teised lõpetavad...",
-    "generatingSummary": "Vestluse analüüs ja tulemuste genereerimine",
     "pingParticipantsNotification": "{user} otsib kasutajaid tegevusnõupidamisse {room}",
     "course": "Kursus",
     "courses": "Kursused",
@@ -6011,10 +6010,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10056,5 +10051,9 @@
     "confirmCourseQuestPrompt": "Kas seadistada see selle kursuse plaanist „{planName}“?",
     "confirmCourseQuest": "Kasuta seda kursuseplaani",
     "botCallMicrophoneOffApp": "Pangea Botiga helistamiseks luba Pangea Chatil kasutada mikrofoni oma seadme seadetes. Seejärel proovi uuesti.",
-    "botCallMicrophoneOffWeb": "Pangea Botiga helistamiseks luba sellel saidil mikrofon oma brauseri seadetes. Seejärel proovi uuesti."
+    "botCallMicrophoneOffWeb": "Pangea Botiga helistamiseks luba sellel saidil mikrofon oma brauseri seadetes. Seejärel proovi uuesti.",
+    "activitySummaryReadingChat": "Vestluse lugemine",
+    "activitySummaryCheckingGoals": "Eesmärkide kontrollimine",
+    "activitySummaryCheckingAnswers": "Vastuste kontrollimine",
+    "activitySummaryWritingFeedback": "Tagasiside kirjutamine"
 }

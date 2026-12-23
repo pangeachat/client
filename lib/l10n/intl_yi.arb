@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-23 10:15:13.574493",
+    "@@last_modified": "2026-12-23 12:45:58.484063",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "שפּילן מיט פּאַנגעאַ באָט",
     "waitNotDone": "וואַרט, איך בין נאָך נישט פֿאַרטיק!",
     "waitingForOthersToFinish": "וואַרטן ביז די איבעריקע וועלן פֿאַרענדיקן...",
-    "generatingSummary": "אַנאַליזירן שמועס און דזשענערירן רעזולטאַטן",
     "pingParticipantsNotification": "{user} זוכט באַניצערס צו באַטייליקן זיך אין דער אַקטיוויטעט סעסיע אין {room}",
     "course": "קורס",
     "courses": "קורסן",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "איינשטעלן עס פון דעם קורס'ס פלאן, \"{planName}\"?",
     "confirmCourseQuest": "ניצן דעם קורס פלאן",
     "botCallMicrophoneOffApp": "כּדי צו רופֿן פּאַנגעאַ־באָט, דערלויבט Pangea Chat צו נוצן דעם מיקראָפֿאָן אין די אײַנשטעלונגען פֿון אײַער מיטל. דערנאָך פּרוּװט נאָך אַ מאָל.",
-    "botCallMicrophoneOffWeb": "כּדי צו רופן פּאַנגעאַ באָט, דערלויבט דעם מיקראָפאָן פֿאַר דעם פּלאַץ אין די סעטטינגס פון אייער בלעטערער. דערנאָך פּרוּווט ווידער."
+    "botCallMicrophoneOffWeb": "כּדי צו רופן פּאַנגעאַ באָט, דערלויבט דעם מיקראָפאָן פֿאַר דעם פּלאַץ אין די סעטטינגס פון אייער בלעטערער. דערנאָך פּרוּווט ווידער.",
+    "activitySummaryReadingChat": "לייענען דעם שמועס",
+    "activitySummaryCheckingGoals": "קאָנטראָלירן די צילן",
+    "activitySummaryCheckingAnswers": "קאָנטראָלירן די ענטפֿערס",
+    "activitySummaryWritingFeedback": "שרייבן דעם פֿידבעק"
 }

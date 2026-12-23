@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-23 10:15:02.346213",
+    "@@last_modified": "2026-12-23 12:45:49.043719",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Pangea Bot-ৰ সৈতে খেলক",
     "waitNotDone": "ৰ'ব, মোৰ হোৱা নাই!",
     "waitingForOthersToFinish": "বাকীসকলৰ শেষ হোৱালৈ অপেক্ষা কৰি আছে...",
-    "generatingSummary": "চেট বিশ্লেষণ কৰি ফলাফল প্ৰস্তুত কৰা হৈছে",
     "pingParticipantsNotification": "{user}-এ {room}-ত কাৰ্যকলাপ অধিবেশনত যোগদান কৰিবলৈ ব্যৱহাৰকাৰী বিচাৰি আছে",
     "course": "পাঠ্যক্ৰম",
     "courses": "পাঠ্যক্ৰমসমূহ",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "এই পাঠ্যক্ৰমৰ পৰিকল্পনা, “{planName}”ৰ পৰা ইয়াক ছেট আপ কৰিবনে?",
     "confirmCourseQuest": "এই পাঠ্যক্ৰমৰ পৰিকল্পনা ব্যৱহাৰ কৰক",
     "botCallMicrophoneOffApp": "Pangea Bot-ক কল কৰিবলৈ, আপোনাৰ ডিভাইচৰ ছেটিংছত Pangea Chat-ক মাইক্ৰ'ফোন ব্যৱহাৰ কৰাৰ অনুমতি দিয়ক। তাৰ পিছত পুনৰ চেষ্টা কৰক।",
-    "botCallMicrophoneOffWeb": "পেংগিয়া বটক কল কৰিবলৈ, আপোনাৰ ব্ৰাউজাৰৰ ছেটিংছত এই ছাইটৰ বাবে মাইক্ৰ'ফোনক অনুমতি দিয়ক। তাৰ পিছত পুনৰ চেষ্টা কৰক।"
+    "botCallMicrophoneOffWeb": "পেংগিয়া বটক কল কৰিবলৈ, আপোনাৰ ব্ৰাউজাৰৰ ছেটিংছত এই ছাইটৰ বাবে মাইক্ৰ'ফোনক অনুমতি দিয়ক। তাৰ পিছত পুনৰ চেষ্টা কৰক।",
+    "activitySummaryReadingChat": "কথা-বতৰা পঢ়ি আছে",
+    "activitySummaryCheckingGoals": "লক্ষ্যসমূহ পৰীক্ষা কৰি আছে",
+    "activitySummaryCheckingAnswers": "উত্তৰসমূহ পৰীক্ষা কৰি আছে",
+    "activitySummaryWritingFeedback": "মতামত লিখি আছে"
 }

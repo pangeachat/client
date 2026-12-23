@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-23 10:15:06.827182",
+    "@@last_modified": "2026-12-23 12:45:52.762396",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Pangea Bot-пен ойнау",
     "waitNotDone": "Күте тұрыңыз, мен әлі біткен жоқпын!",
     "waitingForOthersToFinish": "Қалғандарының аяқтауын күтуде...",
-    "generatingSummary": "Чатты талдау және нәтижелерді жасау",
     "pingParticipantsNotification": "{user} {room} бөлмесіндегі әрекет сессиясына қосылатын пайдаланушыларды іздеуде",
     "course": "Курс",
     "courses": "Курстар",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Оны осы курстың жоспарынан, «{planName}» арқылы орнату керек пе?",
     "confirmCourseQuest": "Осы курс жоспарын пайдалану",
     "botCallMicrophoneOffApp": "Pangea Bot-қа қоңырау шалу үшін, құрылғыңыздың параметрлерінде Pangea Chat-қа микрофонды пайдалануға рұқсат беріңіз. Содан кейін қайталап көріңіз.",
-    "botCallMicrophoneOffWeb": "Pangea Bot-қа қоңырау шалу үшін, браузеріңіздің параметрлерінде осы сайтқа микрофонға рұқсат беріңіз. Содан кейін қайталап көріңіз."
+    "botCallMicrophoneOffWeb": "Pangea Bot-қа қоңырау шалу үшін, браузеріңіздің параметрлерінде осы сайтқа микрофонға рұқсат беріңіз. Содан кейін қайталап көріңіз.",
+    "activitySummaryReadingChat": "Сөйлесуді оқу",
+    "activitySummaryCheckingGoals": "Мақсаттарды тексеру",
+    "activitySummaryCheckingAnswers": "Жауаптарды тексеру",
+    "activitySummaryWritingFeedback": "Кері байланыс жазу"
 }

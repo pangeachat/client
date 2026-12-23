@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-23 10:15:10.859734",
+    "@@last_modified": "2026-12-23 12:45:56.295233",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "پينگيا بوٽ سان راند ڪريو",
     "waitNotDone": "انتظار ڪريو، مان اڃا ختم نه ٿيو آهيان!",
     "waitingForOthersToFinish": "ٻين جي ختم ٿيڻ جو انتظار ڪري رهيا آهيون...",
-    "generatingSummary": "چيٽ جو تجزيو ۽ نتيجا پيدا ڪري رهيا آهيون",
     "pingParticipantsNotification": "{user} {room} ۾ سرگرمي سيشن ۾ شامل ٿيڻ لاءِ استعمال ڪندڙن کي ڳولي رهيو آهي",
     "course": "ڪورس",
     "courses": "ڪورسز",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "ڇا ان کي هن ڪورس جي منصوبي، ”{planName}“ مان سيٽ ڪجي؟",
     "confirmCourseQuest": "هي ڪورس پلان استعمال ڪريو",
     "botCallMicrophoneOffApp": "پینجيا بوٽ کي ڪال ڪرڻ لاءِ، پنهنجي ڊوائيس جي سيٽنگز ۾ پينجيا چيٽ کي مائڪروفون استعمال ڪرڻ جي اجازت ڏيو. پوءِ وري ڪوشش ڪريو.",
-    "botCallMicrophoneOffWeb": "پينجيا بوٽ کي ڪال ڪرڻ لاءِ، پنهنجي برائوزر جي سيٽنگز ۾ هن سائيٽ لاءِ مائڪروفون جي اجازت ڏيو. پوءِ وري ڪوشش ڪريو."
+    "botCallMicrophoneOffWeb": "پينجيا بوٽ کي ڪال ڪرڻ لاءِ، پنهنجي برائوزر جي سيٽنگز ۾ هن سائيٽ لاءِ مائڪروفون جي اجازت ڏيو. پوءِ وري ڪوشش ڪريو.",
+    "activitySummaryReadingChat": "ڳالهه ٻولهه پڙهجي رهي آهي",
+    "activitySummaryCheckingGoals": "هدف چيڪ ڪيا پيا وڃن",
+    "activitySummaryCheckingAnswers": "جواب چيڪ ڪيا پيا وڃن",
+    "activitySummaryWritingFeedback": "موٽ لکي پئي وڃي"
 }

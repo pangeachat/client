@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-23 10:15:11.098525",
+    "@@last_modified": "2026-12-23 12:45:56.797290",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "La ciyaar Pangea Bot",
     "waitNotDone": "Sug, weli ma dhammayn!",
     "waitingForOthersToFinish": "Sugaya inta kale inay dhammaystiraan...",
-    "generatingSummary": "Falanqaynta sheekada iyo soo saarista natiijooyinka",
     "pingParticipantsNotification": "{user} wuxuu raadinayaa isticmaalayaal ku soo biira kalfadhiga hawsha ee {room}",
     "course": "Koorso",
     "courses": "Koorsooyin",
@@ -2697,5 +2696,9 @@
     "confirmCourseQuestPrompt": "Ma ka dejisaa qorshaha koorsadan, “{planName}”?",
     "confirmCourseQuest": "Isticmaal qorshahan koorsada",
     "botCallMicrophoneOffApp": "Si aad u wacdo Pangea Bot, u oggolow Pangea Chat inuu isticmaalo makarafoonka goobaha qalabkaaga. Kadibna isku day mar kale.",
-    "botCallMicrophoneOffWeb": "Si aad u wacdo Pangea Bot, u oggolow makarafoonka goobahan biraawsarkaaga. Kadibna isku day mar kale."
+    "botCallMicrophoneOffWeb": "Si aad u wacdo Pangea Bot, u oggolow makarafoonka goobahan biraawsarkaaga. Kadibna isku day mar kale.",
+    "activitySummaryReadingChat": "Akhrinta wada sheekaysiga",
+    "activitySummaryCheckingGoals": "Hubinta yoolalka",
+    "activitySummaryCheckingAnswers": "Hubinta jawaabaha",
+    "activitySummaryWritingFeedback": "Qorista jawaab celinta"
 }

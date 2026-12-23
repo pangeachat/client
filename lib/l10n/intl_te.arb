@@ -1238,7 +1238,6 @@
     "inviteFriends": "స్నేహితులను ఆహ్వానించండి",
     "waitNotDone": "కాస్త ఆగండి, నేను ఇంకా పూర్తిగా చేయలేదు!",
     "waitingForOthersToFinish": "మిగతావారు ముగించడానికి వేచివున్నారు...",
-    "generatingSummary": "చాట్‌ను విశ్లేషించి ఫలితాలను సృష్టించడం",
     "pingParticipantsNotification": "{user} {room}లో కార్యకలాప సెషన్‌లో చేరడానికి వినియోగదారులను చూస్తున్నారు",
     "course": "కోర్సు",
     "courses": "కోర్సులు",
@@ -1287,7 +1286,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-23 10:15:12.229843",
+    "@@last_modified": "2026-12-23 12:45:57.655792",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -6767,10 +6766,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@generatingSummary": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@pingParticipantsNotification": {
         "type": "String",
         "placeholders": {
@@ -11003,5 +10998,9 @@
     "confirmCourseQuestPrompt": "ఈ కోర్సు ప్లాన్, “{planName}” నుండి దీన్ని సెటప్ చేయాలా?",
     "confirmCourseQuest": "ఈ కోర్సు ప్లాన్‌ను ఉపయోగించండి",
     "botCallMicrophoneOffApp": "పాంగియా బాట్‌కు కాల్ చేయడానికి, మీ పరికరం సెట్టింగ్‌లలో మైక్రోఫోన్‌ను ఉపయోగించడానికి పాంగియా చాట్‌ను అనుమతించండి. ఆపై మళ్లీ ప్రయత్నించండి.",
-    "botCallMicrophoneOffWeb": "పాంగియా బాట్‌కు కాల్ చేయడానికి, మీ బ్రౌజర్ సెట్టింగ్‌లలో ఈ సైట్ కోసం మైక్రోఫోన్‌ను అనుమతించండి. ఆపై మళ్లీ ప్రయత్నించండి."
+    "botCallMicrophoneOffWeb": "పాంగియా బాట్‌కు కాల్ చేయడానికి, మీ బ్రౌజర్ సెట్టింగ్‌లలో ఈ సైట్ కోసం మైక్రోఫోన్‌ను అనుమతించండి. ఆపై మళ్లీ ప్రయత్నించండి.",
+    "activitySummaryReadingChat": "సంభాషణను చదువుతోంది",
+    "activitySummaryCheckingGoals": "లక్ష్యాలను తనిఖీ చేస్తోంది",
+    "activitySummaryCheckingAnswers": "సమాధానాలను తనిఖీ చేస్తోంది",
+    "activitySummaryWritingFeedback": "అభిప్రాయాన్ని వ్రాస్తోంది"
 }
