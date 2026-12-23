@@ -86,8 +86,10 @@ class _ActivitySummaryCardLoadingState extends State<ActivitySummaryCardLoading>
       children: [
         // Each line is announced as it comes up, so a screen reader hears
         // that the card is on its way. The label is the new line alone: the
-        // switcher holds the old line too while it fades.
+        // switcher holds the old line too while it fades. Its own node, so
+        // text beside it in the chat row is not read out with every line.
         Semantics(
+          container: true,
           liveRegion: true,
           label: line,
           child: ExcludeSemantics(

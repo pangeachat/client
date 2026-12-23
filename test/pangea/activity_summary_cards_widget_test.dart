@@ -156,7 +156,12 @@ void main() {
           body: SingleChildScrollView(
             child: Column(
               children: [
-                ActivitySummaryCards(activityController: controller),
+                // The chat's list wraps each row like this, which lets the
+                // row's plain text merge into one semantics node.
+                IndexedSemantics(
+                  index: 0,
+                  child: ActivitySummaryCards(activityController: controller),
+                ),
                 ActivityFinishedStatusMessage(activityController: controller),
               ],
             ),
@@ -218,6 +223,42 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(ActivitySummaryCardLoading), findsNothing);
     expect(find.text(l10n.activitySummaryError), findsOneWidget);
+  });
+
+  testWidgets('a screen reader hears the waiting line alone, not the text '
+      'around it', (tester) async {
+    final handle = tester.ensureSemantics();
+    // With the bot as the only partner the whole activity is finished, so
+    // "all finished" sits in the same block as the waiting line.
+    final room = activityRoom(botPartner: true);
+    // The loading marker's deadline, which reads the real clock, is close.
+    setCard(
+      room,
+      learner,
+      ActivitySummaryModel(
+        requestedAt: DateTime.now().subtract(
+          ActivitySummaryModel.requestTimeout -
+              const Duration(milliseconds: 300),
+        ),
+      ),
+    );
+
+    final l10n = await pump(tester, room);
+
+    expect(find.text(l10n.activityFinishedMessage), findsOneWidget);
+    // What is announced is the live node's whole label.
+    final announced = [
+      for (final node in tester.semantics.simulatedAccessibilityTraversal())
+        if (node.flagsCollection.isLiveRegion) node.label,
+    ];
+    expect(announced, [l10n.activitySummaryWritingFeedback]);
+    handle.dispose();
+
+    // Let the deadline pass, so its timer is not left pending.
+    await tester.runAsync(
+      () => Future.delayed(const Duration(milliseconds: 400)),
+    );
+    await tester.pump(const Duration(seconds: 1));
   });
 
   testWidgets('a failed card offers a retry where the card would be', (
