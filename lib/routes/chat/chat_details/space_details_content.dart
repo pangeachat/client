@@ -27,6 +27,7 @@ import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat_list/course_chats_page.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objective_circles.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objectives_view.dart';
+import 'package:fluffychat/routes/courses/course_objectives/empty_course_plan_view.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_progress_circles.dart';
 import 'package:fluffychat/routes/world/left_panel/course_card_reveal.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_close_button.dart';
@@ -275,7 +276,6 @@ class CoursePeekProgressBar extends StatelessWidget {
 /// The course card's body in its low phone panel: the Can-Do circles, or while
 /// there are none to draw, what the page would show in their place. Without it
 /// a course that failed to load opened as a blank panel (client#9828).
-/// Scrollable, because a message with its buttons can be taller than the panel.
 class CourseCollapsedPeek extends StatelessWidget {
   final Room room;
   final QuestObjectivesLoader objectivesProvider;
@@ -290,16 +290,17 @@ class CourseCollapsedPeek extends StatelessWidget {
   Widget build(BuildContext context) => ValueListenableBuilder(
     valueListenable: objectivesProvider.questLoader,
     builder: (context, state, _) => switch (state) {
-      AsyncError(:final error) => SingleChildScrollView(
-        child: CourseLoadErrorView(
-          error,
-          room: room,
-          objectivesProvider: objectivesProvider,
-        ),
+      AsyncError(:final error) => CourseLoadErrorView(
+        error,
+        room: room,
+        objectivesProvider: objectivesProvider,
+        compact: true,
       ),
       AsyncIdle() || AsyncLoading() => const Center(
         child: CircularProgressIndicator.adaptive(),
       ),
+      AsyncLoaded() when objectivesProvider.filteredObjectiveGroups.isEmpty =>
+        const SingleChildScrollView(child: EmptyCoursePlanView()),
       AsyncLoaded() => CoursePeekProgressBar(
         objectivesProvider: objectivesProvider,
       ),

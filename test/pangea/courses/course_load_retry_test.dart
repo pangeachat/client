@@ -6,15 +6,22 @@ import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart' hide Result;
 
+import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
+import 'package:fluffychat/features/navigation/app_section.dart';
 import 'package:fluffychat/features/quests/course_reload_requests.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
+import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/courses/course_info_chip_widget.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objectives_view.dart';
+import 'package:fluffychat/routes/courses/course_objectives/empty_course_plan_view.dart';
+import 'package:fluffychat/routes/world/panel_header.dart';
+import 'package:fluffychat/widgets/layouts/mobile_nav_widget.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
@@ -95,42 +102,126 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('the low phone panel shows the failure and its retry, then '
-      'loads', (tester) async {
-    final room = Room(id: spaceId, client: client, membership: Membership.join);
-    client.rooms.add(room);
-    putState(room, EventTypes.RoomCreate, {'type': RoomCreationTypes.mSpace});
-    giveCourseItsList(room, {'lo-1': [], 'lo-2': []});
-    await loader.loadOutline('quest-1', courseRoomId: spaceId);
-    await tester.pumpWidget(
+  /// The course's low panel in the app's own bottom sheet, under the course's
+  /// title row, with a phone's button sizes.
+  Future<void> pumpLowPanel(WidgetTester tester, Widget panel, Size size) {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    MobileNavWidget.resetHeightMemoryForTest();
+    return tester.pumpWidget(
       MaterialApp(
+        theme: ThemeData(
+          platform: TargetPlatform.android,
+          materialTapTargetSize: MaterialTapTargetSize.padded,
+          visualDensity: VisualDensity.standard,
+        ),
         localizationsDelegates: L10n.localizationsDelegates,
         supportedLocales: L10n.supportedLocales,
         home: Scaffold(
-          body: SizedBox(
-            width: 360,
-            height: 150,
-            child: CourseCollapsedPeek(room: room, objectivesProvider: loader),
+          body: MobileNavWidget(
+            activeSection: AppSection.courses,
+            courseShortcutIcon: const Icon(Icons.add),
+            courseShortcutLabel: 'Add a course',
+            onCourseShortcutTap: () {},
+            onSectionTap: (_) {},
+            cavityKey: 'course',
+            cavityDefaultsToPeek: true,
+            maxHeightFraction: 0.8,
+            cavityChild: Column(
+              children: [
+                const PanelHeader(leading: SizedBox(), title: 'Course'),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                      top: SpaceDetailsContent.bodyTopInset,
+                    ),
+                    child: panel,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
     );
-    await tester.pump(const Duration(seconds: 1));
-    expect(find.text('Try again').hitTestable(), findsOneWidget);
+  }
 
-    final answer = Completer<void>();
-    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async {
-      await answer.future;
-      return Result.value(twoCanDoOutline());
-    };
-    await tester.tap(find.text('Try again'));
-    await tester.pump();
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+  for (final size in const [Size(390, 664), Size(667, 320)]) {
+    testWidgets('the low phone panel shows the failure and its retry, then '
+        'loads, at $size', (tester) async {
+      final room = Room(
+        id: spaceId,
+        client: client,
+        membership: Membership.join,
+      );
+      client.rooms.add(room);
+      putState(room, EventTypes.RoomCreate, {'type': RoomCreationTypes.mSpace});
+      giveCourseItsList(room, {'lo-1': [], 'lo-2': []});
+      await loader.loadOutline('quest-1', courseRoomId: spaceId);
+      await pumpLowPanel(
+        tester,
+        CourseCollapsedPeek(room: room, objectivesProvider: loader),
+        size,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(ErrorIndicator).hitTestable(), findsOneWidget);
+      expect(find.text('Try again').hitTestable(), findsOneWidget);
 
-    answer.complete();
-    await tester.idle();
-    expect(loader.questLoader.value, isA<AsyncLoaded<QuestOutline>>());
-    await tester.pumpWidget(const SizedBox());
+      final answer = Completer<void>();
+      QuestRepo.debugBuildOutline = (id, {courseRoomId}) async {
+        await answer.future;
+        return Result.value(twoCanDoOutline());
+      };
+      await tester.tap(find.text('Try again'));
+      await tester.pump();
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+      answer.complete();
+      await tester.idle();
+      expect(loader.questLoader.value, isA<AsyncLoaded<QuestOutline>>());
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets("a longer message keeps its button in view at $size", (
+      tester,
+    ) async {
+      var confirmed = 0;
+      await pumpLowPanel(
+        tester,
+        QuestLoadErrorView(
+          CourseListUnreadableException(
+            problem: CourseListProblem.missing,
+            roomId: spaceId,
+            questId: 'quest-1',
+            questToConfirm: twoCanDoOutline().quest,
+          ),
+          compact: true,
+          showAddCourse: true,
+          onRetry: null,
+          onConfirmQuest: (_) => confirmed++,
+        ),
+        size,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Use this course plan').hitTestable());
+      expect(confirmed, 1);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('the low panel says a course has no activities', (tester) async {
+    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
+        Result.value(QuestOutline(quest: twoCanDoOutline().quest, groups: []));
+    final room = Room(id: spaceId, client: client, membership: Membership.join);
+    await loader.loadOutline('quest-1');
+    await pumpLowPanel(
+      tester,
+      CourseCollapsedPeek(room: room, objectivesProvider: loader),
+      const Size(390, 664),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(EmptyCoursePlanView), findsOneWidget);
   });
 
   testWidgets("the course's language and level show after a retry", (
