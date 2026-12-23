@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'package:async/async.dart';
@@ -10,16 +11,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
+import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/world/activity_course_resolver.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/routes/world/world_map_pins_manager.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../courses/course_missions_fixtures.dart';
 import '../fake_pangea_controller.dart';
+import '../get_test_client.dart';
 
 /// The course listing with the course's activity copies (Content Studio v2): a
 /// member's read asks for them (`include_activity_copies`, `extra_lo_ids`),
@@ -80,22 +87,24 @@ void main() {
   };
 
   /// Serves the quest row (Can-Do `lo1` only) and the choreo listing [body],
-  /// recording each listing request's query.
+  /// recording what each listing request asks for: its JSON body, since every
+  /// read is a POST (#9864). A listing answers once [answerAfter] completes.
   Future<T> serving<T>(
     Map<String, dynamic> body,
-    List<Uri> listingRequests,
+    List<Map<String, dynamic>> listingRequests,
     Future<T> Function() run, {
     List<http.Request>? sent,
-    Map<String, dynamic> Function(Uri request)? bodyFor,
+    Map<String, dynamic> Function(Map<String, dynamic> asked)? bodyFor,
+    Future<void>? Function(Map<String, dynamic> asked)? answerAfter,
   }) => http.runWithClient(run, () {
     return MockClient((request) async {
       if (request.url.path.endsWith('/quests/q1/activities')) {
-        listingRequests.add(request.url);
+        expect(request.method, 'POST');
+        final asked = jsonDecode(request.body) as Map<String, dynamic>;
+        listingRequests.add(asked);
         sent?.add(request);
-        return http.Response(
-          jsonEncode(bodyFor?.call(request.url) ?? body),
-          200,
-        );
+        await answerAfter?.call(asked);
+        return http.Response(jsonEncode(bodyFor?.call(asked) ?? body), 200);
       }
       if (request.url.path.endsWith('/quest-plans/q1')) {
         return http.Response(
@@ -150,21 +159,20 @@ void main() {
       CourseListRules rules,
       List<http.Request> sent, {
       String? courseRoomId,
+      List<Map<String, dynamic>>? asked,
     }) => serving(
       const {},
-      [],
+      asked ?? [],
       sent: sent,
-      bodyFor: (_) {
-        final body = sent.last.body;
-        final asked = body.isEmpty
-            ? const <String>[]
-            : (jsonDecode(body)['activity_ids'] as List).cast<String>();
+      bodyFor: (request) {
+        final ids = (request['activity_ids'] as List? ?? const [])
+            .cast<String>();
         return {
           'missions': [
             {'lo_id': 'lo1', 'objective': 'Can order.'},
           ],
           'activities': [
-            for (final id in {'a1', ...asked}) planEntry(id, refs: ['lo1']),
+            for (final id in {'a1', ...ids}) planEntry(id, refs: ['lo1']),
           ],
         };
       },
@@ -192,15 +200,24 @@ void main() {
       expect(sent, hasLength(2));
     });
 
-    test(
-      'a joined course and a plan with no course keep the plain read',
-      () async {
-        final sent = <http.Request>[];
-        await shown(listOf(['a1']), sent, courseRoomId: '!c:x');
-        await shown(CourseListRules.none, sent);
-        expect(sent.map((r) => r.method), ['GET', 'GET']);
-      },
-    );
+    test('a joined course asks with its room and the ids its list names; a '
+        'plan with no course asks with neither (#9864)', () async {
+      final asked = <Map<String, dynamic>>[];
+      expect(
+        await shown(
+          listOf(['x1', 'a1']),
+          [],
+          courseRoomId: '!c:x',
+          asked: asked,
+        ),
+        ['x1', 'a1'],
+      );
+      await shown(CourseListRules.none, [], asked: asked);
+      expect(asked.first['course_room_id'], '!c:x');
+      expect(asked.first['include_activity_copies'], isTrue);
+      expect(asked.first['activity_ids'], unorderedEquals(['x1', 'a1']));
+      expect(asked.last.keys, ['l1']);
+    });
 
     test('its preview asks for and shows the Can-Dos its list added', () async {
       final rules = CourseListRules(
@@ -230,10 +247,7 @@ void main() {
       });
       final body = jsonDecode(sent.single.body) as Map<String, dynamic>;
       expect(body['extra_lo_ids'], ['lo-added']);
-      expect(
-        sent.single.url.queryParametersAll.containsKey('course_room_id'),
-        isFalse,
-      );
+      expect(body.containsKey('course_room_id'), isFalse);
       final shown = outline.forRules(rules);
       expect(
         {
@@ -250,19 +264,13 @@ void main() {
     test(
       'with no activities to name, it still asks for the added Can-Dos',
       () async {
-        final requests = <Uri>[];
+        final requests = <Map<String, dynamic>>[];
         await serving(listing(), requests, () async {
           await QuestRepo.outline('q1', courseLoIds: {'lo1', 'lo-added'});
         });
-        expect(requests.single.queryParametersAll['extra_lo_ids'], [
-          'lo-added',
-        ]);
-        expect(
-          requests.single.queryParametersAll.containsKey(
-            'include_activity_copies',
-          ),
-          isFalse,
-        );
+        expect(requests.single['extra_lo_ids'], ['lo-added']);
+        expect(requests.single.containsKey('include_activity_copies'), isFalse);
+        expect(requests.single.containsKey('activity_ids'), isFalse);
       },
     );
 
@@ -299,7 +307,7 @@ void main() {
       entry['plan']['coordinates'] = [2.35, 48.85];
     }
     test('shares the course page\'s one read of the listing', () async {
-      final requests = <Uri>[];
+      final requests = <Map<String, dynamic>>[];
       final manager = WorldMapPinsManager();
       await serving(placed, requests, () async {
         await Future.wait([
@@ -338,7 +346,7 @@ void main() {
     });
 
     test('ranks from the course page\'s one read too', () async {
-      final requests = <Uri>[];
+      final requests = <Map<String, dynamic>>[];
       final manager = WorldMapPinsManager();
       await serving(placed, requests, () async {
         await Future.wait([
@@ -354,7 +362,7 @@ void main() {
 
     test('keeps its pins while the server has asked us to wait', () async {
       addTearDown(QuestRepo.activityReadPause.reset);
-      final requests = <Uri>[];
+      final requests = <Map<String, dynamic>>[];
       final manager = WorldMapPinsManager();
       await serving(placed, requests, () async {
         await manager.loadCourseScopedPins('q1', courseRoomId: '!r');
@@ -385,21 +393,182 @@ void main() {
     });
   });
 
-  test('a member read asks for copies and the added Can-Dos', () async {
-    final requests = <Uri>[];
+  test('a member read asks with its room for copies, the added Can-Dos and '
+      'every activity its list names', () async {
+    final requests = <Map<String, dynamic>>[];
     await serving(listing(), requests, () async {
       await QuestRepo.outline(
         'q1',
         courseRoomId: '!room:test',
         courseLoIds: {'lo1', 'lo-added', 'lo-gone'},
         copyRevision: 4,
+        activityIds: {'a1', 'p1'},
       );
     });
     expect(requests, hasLength(1));
-    final query = requests.single.queryParametersAll;
-    expect(query['course_room_id'], ['!room:test']);
-    expect(query['include_activity_copies'], ['1']);
-    expect(query['extra_lo_ids'], ['lo-added', 'lo-gone']);
+    expect(requests.single, {
+      'l1': 'en',
+      'course_room_id': '!room:test',
+      'include_activity_copies': true,
+      'extra_lo_ids': ['lo-added', 'lo-gone'],
+      'activity_ids': ['a1', 'p1'],
+    });
+  });
+
+  test('a course\'s read asks for every activity its list names, removed ones '
+      'and those of removed Can-Dos included', () {
+    final rules = CourseListRules(
+      missions: CourseMissionsEvent.tryParse({
+        'version': 1,
+        'revision': 2,
+        'missions': [
+          {
+            'lo_id': 'lo1',
+            'activity_ids': ['a1'],
+            'removed_activity_ids': ['a2'],
+          },
+        ],
+        'removed_missions': [
+          {
+            'lo_id': 'lo-old',
+            'activity_ids': ['o1'],
+            'shown_count': 1,
+          },
+        ],
+      }),
+    );
+    expect(rules.missions, isNotNull);
+    expect(rules.activityIds, {'a1', 'a2', 'o1'});
+  });
+
+  test(
+    'ids no read accepts are left out of it, so the course still reads',
+    () async {
+      final longest = 'y' * QuestRepo.maxIdLength;
+      final requests = <Map<String, dynamic>>[];
+      final outline = await serving(listing(), requests, () {
+        return QuestRepo.outline(
+          'q1',
+          courseRoomId: '!room:test',
+          courseLoIds: {'lo1', 'lo-added', ''},
+          copyRevision: 1,
+          activityIds: {'a1', '', '  ', longest, '${longest}y'},
+        );
+      });
+      expect(outline.result, isNotNull);
+      expect(requests.single['extra_lo_ids'], ['lo-added']);
+      expect(requests.single['activity_ids'], ['a1', longest]);
+    },
+  );
+
+  test('a new session counts toward the Can-Do its course added the activity '
+      'to, which the quest never chose (#10087)', () async {
+    final client = await getTestClient();
+    addTearDown(client.dispose);
+    final course = Room(
+      id: '!course:fakeServer.notExisting',
+      client: client,
+      membership: Membership.join,
+    );
+    putState(course, EventTypes.RoomCreate, {'type': RoomCreationTypes.mSpace});
+    putPowerLevels(course);
+    putState(
+      course,
+      PangeaEventTypes.coursePlan,
+      CoursePlanEvent(uuid: 'q1', l2: 'es').toJson(),
+    );
+    putCopy(course, {
+      'lo1': ['t1'],
+    });
+
+    final requests = <Map<String, dynamic>>[];
+    final canDo = await serving(
+      listing(),
+      requests,
+      () => ActivityCourseResolver.sessionCanDo('t1', course: course),
+      // As choreo answers: an activity the quest did not choose comes back
+      // only when the read asks for it.
+      bodyFor: (asked) => {
+        ...listing(),
+        'activities': [
+          ...listing()['activities'] as List,
+          if ((asked['activity_ids'] as List?)?.contains('t1') ?? false)
+            planEntry('t1', refs: ['lo1']),
+        ],
+      },
+    );
+
+    expect(canDo.asValue?.value, 'lo1');
+    expect(requests.single['activity_ids'], ['t1']);
+  });
+
+  test('more activities than one read accepts are each asked for with every '
+      'batch of Can-Dos, none dropped', () async {
+    final extras = [
+      for (var i = 0; i <= QuestRepo.extraLoIdsPerRead; i++) 'x$i',
+    ];
+    final ids = {
+      for (var i = 0; i <= QuestRepo.activityIdsPerRead; i++) 'id$i',
+    };
+    final requests = <Map<String, dynamic>>[];
+    await serving(listing(), requests, () async {
+      await QuestRepo.outline(
+        'q1',
+        courseRoomId: '!room:test',
+        courseLoIds: extras.toSet(),
+        activityIds: ids,
+      );
+    });
+    List<String> asked(Map<String, dynamic> r, String key) =>
+        (r[key] as List).cast<String>();
+    expect(requests, hasLength(4));
+    for (final r in requests) {
+      expect(asked(r, 'activity_ids').length, lessThanOrEqualTo(3000));
+      expect(asked(r, 'extra_lo_ids').length, lessThanOrEqualTo(30));
+    }
+    // Each batch of Can-Dos goes with every activity.
+    for (final batch in {for (final r in requests) asked(r, 'extra_lo_ids')}) {
+      expect({
+        for (final r in requests)
+          if (listEquals(asked(r, 'extra_lo_ids'), batch))
+            ...asked(r, 'activity_ids'),
+      }, ids);
+    }
+  });
+
+  test('a listing read with no answer fails once its time is up, and the '
+      'next read asks again', () async {
+    final limit = QuestRepo.listingReadTimeout;
+    addTearDown(() {
+      QuestRepo.listingReadTimeout = limit;
+      QuestRepo.resetOutlineCacheForTest();
+    });
+    QuestRepo.listingReadTimeout = const Duration(milliseconds: 50);
+    QuestRepo.resetOutlineCacheForTest();
+    final requests = <Map<String, dynamic>>[];
+    final never = Completer<void>();
+    final unanswered = await serving(
+      listing(),
+      requests,
+      () => QuestRepo.outline('q1', courseRoomId: '!room:test'),
+      answerAfter: (_) => never.future,
+    );
+    expect(
+      unanswered.asError?.error,
+      isA<TimeoutException>().having(
+        (e) => e.message,
+        'message',
+        allOf(startsWith('POST '), endsWith('/choreo/quests/q1/activities')),
+      ),
+    );
+    // The failure is not kept: the next read asks again and is answered.
+    final answered = await serving(
+      listing(),
+      requests,
+      () => QuestRepo.outline('q1', courseRoomId: '!room:test'),
+    );
+    expect(answered.isValue, isTrue);
+    expect(requests, hasLength(2));
   });
 
   test('more extra Can-Dos than one read accepts are read in batches and '
@@ -407,10 +576,11 @@ void main() {
     final extras = [
       for (var i = 0; i < 40; i++) 'x${i.toString().padLeft(2, '0')}',
     ];
-    final requests = <Uri>[];
+    final requests = <Map<String, dynamic>>[];
     // Each read answers only for the Can-Dos it was asked about.
-    Map<String, dynamic> answer(Uri request) {
-      final asked = request.queryParametersAll['extra_lo_ids'] ?? const [];
+    Map<String, dynamic> answer(Map<String, dynamic> request) {
+      final asked = (request['extra_lo_ids'] as List? ?? const [])
+          .cast<String>();
       return {
         'missions': [
           for (final id in asked) {'lo_id': id, 'objective': id},
@@ -431,7 +601,7 @@ void main() {
     }, bodyFor: answer);
     final asked = [
       for (final r in requests)
-        r.queryParametersAll['extra_lo_ids'] ?? const <String>[],
+        (r['extra_lo_ids'] as List? ?? const []).cast<String>(),
     ];
     expect(asked.map((a) => a.length), [
       QuestRepo.extraLoIdsPerRead,
@@ -452,28 +622,24 @@ void main() {
   });
 
   test('a read outside a course with no record asks for neither', () async {
-    final requests = <Uri>[];
+    final requests = <Map<String, dynamic>>[];
     await serving(listing(), requests, () async {
       await QuestRepo.outline('q1');
     });
-    final query = requests.single.queryParametersAll;
-    expect(query.containsKey('include_activity_copies'), isFalse);
-    expect(query.containsKey('extra_lo_ids'), isFalse);
-    expect(query.containsKey('course_room_id'), isFalse);
+    expect(requests.single, {'l1': 'en'});
   });
 
   test('a course with no record asks for no extras', () async {
-    final requests = <Uri>[];
+    final requests = <Map<String, dynamic>>[];
     await serving(listing(), requests, () async {
       await QuestRepo.outline('q1', courseRoomId: '!room:test');
     });
-    final query = requests.single.queryParametersAll;
-    expect(query['include_activity_copies'], ['1']);
-    expect(query.containsKey('extra_lo_ids'), isFalse);
+    expect(requests.single['include_activity_copies'], isTrue);
+    expect(requests.single.containsKey('extra_lo_ids'), isFalse);
   });
 
   test('family ids and the added Can-Do come back into the outline', () async {
-    final requests = <Uri>[];
+    final requests = <Map<String, dynamic>>[];
     final outline = await serving(listing(), requests, () async {
       return (await QuestRepo.outline(
         'q1',
@@ -496,7 +662,7 @@ void main() {
 
   test('forRules shows the record, not every listed copy, and the added '
       'Can-Do', () async {
-    final requests = <Uri>[];
+    final requests = <Map<String, dynamic>>[];
     final outline = await serving(listing(), requests, () async {
       return (await QuestRepo.outline(
         'q1',
@@ -537,7 +703,7 @@ void main() {
   });
 
   test('a read that waited asks in the language it is kept under', () async {
-    final requests = <Uri>[];
+    final requests = <Map<String, dynamic>>[];
     await serving(listing(), requests, () async {
       final reads = [
         for (var i = 0; i <= QuestRepo.maxOutlineReads; i++)
@@ -546,14 +712,11 @@ void main() {
       QuestRepo.debugDisplayL1 = 'es';
       await Future.wait(reads);
     });
-    expect(
-      {for (final request in requests) request.queryParameters['l1']},
-      {'en'},
-    );
+    expect({for (final request in requests) request['l1']}, {'en'});
   });
 
   test('a new record revision misses the cached listing', () async {
-    final requests = <Uri>[];
+    final requests = <Map<String, dynamic>>[];
     await serving(listing(), requests, () async {
       await QuestRepo.outline('q1', courseRoomId: '!r', copyRevision: 1);
       await QuestRepo.outline('q1', courseRoomId: '!r', copyRevision: 1);

@@ -899,7 +899,7 @@ const Duration courseScopedOutlineRetryDelay = Duration(seconds: 1);
 /// saving the course's own Can-Do list. Read through the course-scoped listing
 /// ([QuestRepo.outline] with [courseRoomId]), which also returns the quest
 /// owner's private activities to a joined member, so the list names exactly
-/// the activities the course page shows.
+/// the activities the course page shows, and every one of [activityIds].
 ///
 /// A course must not be left without its own list, so a failed read is tried
 /// again after [retryDelay], up to [attempts] tries, when another try can
@@ -911,6 +911,7 @@ const Duration courseScopedOutlineRetryDelay = Duration(seconds: 1);
 Future<Result<QuestOutline>> courseScopedOutline(
   String questId,
   String courseRoomId, {
+  Set<String> activityIds = const {},
   int attempts = courseScopedOutlineAttempts,
   Duration wait = courseScopedOutlineWait,
   Duration retryDelay = courseScopedOutlineRetryDelay,
@@ -925,6 +926,7 @@ Future<Result<QuestOutline>> courseScopedOutline(
         final result = await QuestRepo.outline(
           questId,
           courseRoomId: courseRoomId,
+          activityIds: activityIds,
         );
         lastFailure = result.asError;
         if (lastFailure == null) return result;

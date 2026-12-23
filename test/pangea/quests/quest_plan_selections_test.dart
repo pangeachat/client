@@ -235,16 +235,25 @@ void main() {
     });
 
     test('a new copy starts from the selection and the note', () async {
-      final copy = CourseMissionsEvent.snapshotOf(
-        (await servedOutline()).restrictedTo(null),
-      );
+      final copy = CourseMissionsEvent.snapshotOf(await servedOutline());
       expect(copy.missions.first.activityIds, ['a3', 'a1']);
       expect(copy.missions.first.note, 'Textbook unit 3');
-      expect(copy.missions.last.activityIds, ['b1', 'b2']);
       expect(copy.missions.last.note, isNull);
       // What it writes reads back as a valid copy.
       expect(CourseMissionsEvent.tryParse(copy.toJson()), isNotNull);
     });
+
+    test(
+      'a Can-Do the plan selects nothing for starts empty, not with the '
+      'whole listing, and shows its quest entry\'s activities (#9864)',
+      () async {
+        final source = await servedOutline();
+        final copy = CourseMissionsEvent.snapshotOf(source);
+        expect(copy.missions.last.activityIds, isEmpty);
+        final course = source.forRules(CourseListRules(missions: copy));
+        expect(shown(course, 'lo2'), ['b1', 'b2']);
+      },
+    );
 
     test('a note longer than a copy allows is left out of it', () {
       final long = 'x' * (CourseMissionsEvent.maxNoteLength + 1);

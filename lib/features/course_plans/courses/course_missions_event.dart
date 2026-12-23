@@ -191,14 +191,19 @@ class CourseMissionsEvent {
     );
   }
 
-  /// The copy a new course starts with: a snapshot of the list it shows
-  /// without one — every Can-Do in order, each with the activities shown for
-  /// it and the plan's note. A note longer than [maxNoteLength] is left out,
-  /// since it would make readers refuse the whole copy ([longNoteLoIds]). No
-  /// time zone (dates show in the viewer's zone until the Studio's first
-  /// publish sets one).
+  /// The copy a new course starts with: every Can-Do of [outline] in order,
+  /// each with the listed activities its [pins] name, else its quest entry's
+  /// selection ([chosenActivityIds]), and the plan's note. A Can-Do with
+  /// neither starts empty and shows the short list
+  /// [missionShownActivityIds] picks on each read, which is ranked once choreo
+  /// ranks a member's read of its own course. Copying the whole listing froze
+  /// dozens of activities at any level into it (#9864). A note longer than
+  /// [maxNoteLength] is left out, since it would make readers refuse the
+  /// whole copy ([longNoteLoIds]). No time zone (dates show in the viewer's
+  /// zone until the Studio's first publish sets one).
   static CourseMissionsEvent snapshotOf(
     QuestOutline outline, {
+    Map<String, List<String>>? pins,
     int revision = 1,
   }) => CourseMissionsEvent(
     revision: revision,
@@ -206,7 +211,13 @@ class CourseMissionsEvent {
       for (final group in outline.groups)
         CourseMission(
           loId: group.objective.id,
-          activityIds: [for (final a in group.activities) a.activityId],
+          activityIds: [
+            ...?chosenActivityIds(
+              {for (final a in group.activities) a.activityId},
+              pins?[group.objective.id],
+              selected: outline.quest.activitySelections[group.objective.id],
+            ),
+          ],
           note: (group.pacing?.note?.length ?? 0) <= maxNoteLength
               ? group.pacing?.note
               : null,
@@ -281,10 +292,17 @@ class CourseListRules {
   /// The copy's revision, 0 when there is none — what a refresh compares.
   int get revision => missions?.revision ?? 0;
 
-  /// Every activity the course shows by its own choice.
+  /// Every activity the course's list names, removed ones included because
+  /// the course still credits them: what a read of its outline asks for, so
+  /// the listing lists them all (#9864).
   Set<String> get activityIds => {
-    for (final m in missions?.missions ?? const <CourseMission>[])
-      ...m.activityIds,
+    if (missions case final copy?) ...[
+      for (final m in copy.missions) ...[
+        ...m.activityIds,
+        ...m.removedActivityIds,
+      ],
+      for (final m in copy.removedMissions) ...m.activityIds,
+    ],
   };
 }
 
@@ -366,8 +384,9 @@ List<String> missionShownActivityIds(
   // The entry's own selection is shown whole, as the quest shows it. Without
   // one, the quest shows a short ranked list, so the fallback is cut to the
   // same length rather than every activity the listing returns for the
-  // Can-Do. In a course room the listing is newest first, not ranked, until
-  // client#9864.
+  // Can-Do. Choreo still answers a member's read of its own course newest
+  // first, not ranked; it ranks that read once every reader sends its
+  // course's ids (client#9864).
   final entryWins = entrySelection?.any(candidates.toSet().contains) ?? false;
   return entryWins || limit == null ? shown : shown.take(limit).toList();
 }

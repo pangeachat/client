@@ -257,13 +257,23 @@ extension CoursePlanRoomExtension on Room {
   }
 
   /// [questId]'s list as this course shows it to its members
-  /// ([courseScopedOutline]), the source of its own Can-Do list. Throws
-  /// [CanDoListNotSavedException] when it cannot be read.
+  /// ([courseScopedOutline]), with the activities its pins name, the source
+  /// of its own Can-Do list. Throws [CanDoListNotSavedException] when it
+  /// cannot be read.
   Future<QuestOutline> _readCanDoListSource(
     String questId,
     CanDoListSave save,
   ) async {
-    final read = await courseScopedOutline(questId, id);
+    final read = await courseScopedOutline(
+      questId,
+      id,
+      activityIds: {
+        for (final ids
+            in teacherMode.pinnedActivitiesByObjective?.values ??
+                const <List<String>>[])
+          ...ids,
+      },
+    );
     final failure = read.asError;
     if (failure == null) return read.asValue!.value;
     throw CanDoListNotSavedException(
@@ -275,18 +285,17 @@ extension CoursePlanRoomExtension on Room {
     );
   }
 
-  /// Writes the course's own Can-Do list from [outline]: the list the course
-  /// shows without a list of its own, so this space's pins apply, else the
-  /// plan's selections, with the plan's notes. A revision above the old
-  /// list's lets open surfaces refresh. Readers ignore a list whose sender is
-  /// below power level 100, so callers write it only as an admin.
+  /// Writes the course's own Can-Do list from [outline]: each Can-Do with this
+  /// space's pins, else the plan's selection, with the plan's notes
+  /// ([CourseMissionsEvent.snapshotOf]). A revision above the old list's lets
+  /// open surfaces refresh. Readers ignore a list whose sender is below power
+  /// level 100, so callers write it only as an admin.
   Future<void> _writeCanDoList(
     QuestOutline outline, {
     required String questId,
     required CanDoListSave save,
   }) async {
-    final shown = outline.restrictedTo(teacherMode.pinnedActivitiesByObjective);
-    final longNotes = CourseMissionsEvent.longNoteLoIds(shown);
+    final longNotes = CourseMissionsEvent.longNoteLoIds(outline);
     if (longNotes.isNotEmpty) {
       ErrorHandler.logError(
         e: 'Plan note too long for a Can-Do list; left out of it',
@@ -295,7 +304,8 @@ extension CoursePlanRoomExtension on Room {
       );
     }
     final snapshot = CourseMissionsEvent.snapshotOf(
-      shown,
+      outline,
+      pins: teacherMode.pinnedActivitiesByObjective,
       revision: (courseMissions?.revision ?? 0) + 1,
     );
     try {

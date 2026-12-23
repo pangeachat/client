@@ -374,6 +374,7 @@ class CourseProgressWriter {
       courseRoomId: course.id,
       courseLoIds: rules.missions?.allLoIds ?? const {},
       copyRevision: rules.revision,
+      activityIds: rules.activityIds,
     );
     final Result<QuestOutline> result;
     try {

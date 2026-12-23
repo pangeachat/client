@@ -195,6 +195,7 @@ class _LeftPanelCoursesListViewState extends State<LeftPanelCoursesListView> {
           courseRoomId: entry.key,
           courseLoIds: rules[entry.key]?.missions?.allLoIds ?? const {},
           copyRevision: rules[entry.key]?.revision ?? 0,
+          activityIds: rules[entry.key]?.activityIds ?? const {},
         ),
       ),
     );
