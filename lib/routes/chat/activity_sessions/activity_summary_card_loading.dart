@@ -113,7 +113,8 @@ class _ActivitySummaryCardLoadingState extends State<ActivitySummaryCardLoading>
 }
 
 /// The card's own box and colours with bars where its avatar, name, feedback
-/// and level will be, so the summary does not jump when the card lands.
+/// and level will be. The card that lands is rarely this height; the
+/// summary eases the difference.
 class _CardOutline extends StatelessWidget {
   final bool animate;
 

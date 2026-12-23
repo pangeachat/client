@@ -313,6 +313,39 @@ class ActivityParticipantSummaries extends StatelessWidget {
     );
     final participant = selected.participant;
 
+    final cardArea = Column(
+      spacing: 12.0,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (selected.isLoading)
+          // Keyed by learner, so picking another card that is still being
+          // written shows that card's own place in its wait.
+          ActivitySummaryCardLoading(
+            key: ValueKey(selected.userId),
+            mode: room.activityMode ?? ActivityMode.roleplay,
+            // Every wait ends a fixed time after it began.
+            since: selected.loadingDeadline?.subtract(
+              ActivitySummaryModel.requestTimeout,
+            ),
+          )
+        else if (participant != null) ...[
+          if (selected.updateFailed)
+            Text(
+              L10n.of(context).activitySummaryUpdateFailed,
+              style: const TextStyle(fontStyle: FontStyle.italic),
+              textAlign: TextAlign.center,
+            ),
+          _ParticipantSummaryCard(participant: participant, room: room),
+        ] else
+          _SummaryError(
+            onRetry: selected.canRequest
+                ? () =>
+                      activityController.requestSummary(userId: selected.userId)
+                : null,
+          ),
+      ],
+    );
+
     return Column(
       spacing: 12.0,
       mainAxisSize: MainAxisSize.min,
@@ -344,46 +377,18 @@ class ActivityParticipantSummaries extends StatelessWidget {
         // The card is rarely the height of its outline, so the box grows or
         // shrinks to it instead of jumping: the chat is anchored at its
         // bottom, and a jump throws the goals above out of place (#9414).
-        AnimatedSize(
-          alignment: Alignment.topCenter,
-          duration: reduceMotionOf(context)
-              ? Duration.zero
-              : FluffyThemes.animationDuration,
-          curve: FluffyThemes.animationCurve,
-          child: Column(
-            spacing: 12.0,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (selected.isLoading)
-                // Keyed by learner, so picking another card that is still being
-                // written shows that card's own place in its wait.
-                ActivitySummaryCardLoading(
-                  key: ValueKey(selected.userId),
-                  mode: room.activityMode ?? ActivityMode.roleplay,
-                  // Every wait ends a fixed time after it began.
-                  since: selected.loadingDeadline?.subtract(
-                    ActivitySummaryModel.requestTimeout,
-                  ),
-                )
-              else if (participant != null) ...[
-                if (selected.updateFailed)
-                  Text(
-                    L10n.of(context).activitySummaryUpdateFailed,
-                    style: const TextStyle(fontStyle: FontStyle.italic),
-                    textAlign: TextAlign.center,
-                  ),
-                _ParticipantSummaryCard(participant: participant, room: room),
-              ] else
-                _SummaryError(
-                  onRetry: selected.canRequest
-                      ? () => activityController.requestSummary(
-                          userId: selected.userId,
-                        )
-                      : null,
-                ),
-            ],
+        // With reduced motion there is no AnimatedSize at all: one with no
+        // duration finishes inside its own layout, which the framework
+        // asserts against.
+        if (reduceMotionOf(context))
+          cardArea
+        else
+          AnimatedSize(
+            alignment: Alignment.topCenter,
+            duration: FluffyThemes.animationDuration,
+            curve: FluffyThemes.animationCurve,
+            child: cardArea,
           ),
-        ),
       ],
     );
   }

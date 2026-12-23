@@ -295,6 +295,41 @@ void main() {
     expect(height(), greaterThan(midway));
   });
 
+  testWidgets('with reduced motion the box takes the card\'s height at once', (
+    tester,
+  ) async {
+    // iOS reports it as an accessibility feature, not through MediaQuery.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(reduceMotion: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
+    final room = activityRoom();
+    setCard(room, learner, ActivitySummaryModel(requestedAt: DateTime.now()));
+    await pump(tester, room);
+    final waiting = tester.getSize(find.byType(ActivitySummaryCards)).height;
+
+    setCard(
+      room,
+      learner,
+      card(learner, List.filled(40, 'You ordered well.').join(' ')),
+    );
+    client.onRoomState.add((
+      roomId: roomId,
+      state: room.getState(
+        PangeaEventTypes.activitySummary,
+        ActivitySummaryStateKeys.card(learner),
+      )!,
+    ));
+    await tester.pump();
+    await tester.pump();
+
+    final landed = tester.getSize(find.byType(ActivitySummaryCards)).height;
+    expect(landed, greaterThan(waiting));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(find.byType(ActivitySummaryCards)).height, landed);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a failed card offers a retry where the card would be', (
     tester,
   ) async {
