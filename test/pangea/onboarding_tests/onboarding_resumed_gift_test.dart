@@ -19,6 +19,7 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 import 'package:fluffychat/routes/onboarding/onboarding_page.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/pick_cefr_level_step_view.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/pro_gift_step_view.dart';
+import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../get_test_client.dart';
 import 'seed_language_store.dart';
@@ -130,5 +131,61 @@ void main() {
 
     // Lets the confetti and the account line's email lookup finish.
     await tester.pump(const Duration(seconds: 6));
+  });
+
+  testWidgets('a level picked before the status loads is kept, and the run '
+      'stays on the level page so Next can save it', (tester) async {
+    final subscription =
+        MatrixState.pangeaController.subscriptionController.state;
+    subscription.value = SubscriptionLoading();
+
+    await tester.pumpWidget(
+      Provider<MatrixState>.value(
+        value: _FakeMatrixState(client),
+        child: ChangeNotifierProvider(
+          create: (_) => LocaleProvider(),
+          child: MaterialApp(
+            locale: const Locale('en'),
+            localizationsDelegates: L10n.localizationsDelegates,
+            supportedLocales: L10n.supportedLocales,
+            home: const Onboarding(),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(Duration.zero);
+    await tester.pump(Duration.zero);
+    expect(find.byType(PickCefrLevelStepView), findsOneWidget);
+
+    final step = tester
+        .widget<PickCefrLevelStepView>(find.byType(PickCefrLevelStepView))
+        .step;
+    step.selectCefrLevel(LanguageLevelTypeEnum.a1);
+    subscription.value = SubscriptionActive(
+      SubscriptionStatusResponse.fromJson({
+        'access_level': 'full',
+        'entitlements': [
+          {
+            'entitlementRef': 'seat:1',
+            'type': 'seat',
+            'status': 'active',
+            'ends_at': DateTime.now()
+                .add(const Duration(days: 30))
+                .toIso8601String(),
+          },
+        ],
+        'trial_eligible': false,
+        'trial_claimed': false,
+      }),
+    );
+    await tester.pump();
+    await tester.pump(Duration.zero);
+
+    expect(find.byType(PickCefrLevelStepView), findsOneWidget);
+    expect(find.byType(ProGiftStepView), findsNothing);
+    expect(step.state.languageLevel, LanguageLevelTypeEnum.a1);
+
+    // Lets the account line's email lookup finish.
+    await tester.pump(const Duration(milliseconds: 600));
   });
 }
