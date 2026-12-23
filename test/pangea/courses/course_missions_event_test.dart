@@ -24,6 +24,7 @@ import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
+import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import '../activity_session_fixtures.dart';
@@ -261,7 +262,7 @@ void main() {
       client.dispose();
     });
 
-    Room space({required int ownLevel, String planId = 'q1'}) {
+    Room space({required int ownLevel, String? planId = 'q1'}) {
       final room = Room(
         id: spaceId,
         client: client,
@@ -271,13 +272,16 @@ void main() {
         'users': {self: ownLevel},
         'events': {'m.space.child': 0},
       }, sender: self);
-      // Already on this plan, so only the copy is left to write.
-      putState(
-        room,
-        PangeaEventTypes.coursePlan,
-        CoursePlanEvent(uuid: planId, l2: 'es').toJson(),
-        sender: self,
-      );
+      // Already on this plan, so only the copy is left to write. Null: a space
+      // that is not a course yet.
+      if (planId != null) {
+        putState(
+          room,
+          PangeaEventTypes.coursePlan,
+          CoursePlanEvent(uuid: planId, l2: 'es').toJson(),
+          sender: self,
+        );
+      }
       putState(room, PangeaEventTypes.teacherMode, {
         'enabled': false,
         'pinned_activities_by_objective': {
@@ -440,6 +444,28 @@ void main() {
         [for (final m in written['missions'] as List) (m as Map)['lo_id']],
         ['lo-1', 'lo-2'],
       );
+    });
+
+    test('a space\'s first plan makes it a new course: it asks for 2,000 XP on '
+        'each Can-Do and keeps its other settings', () async {
+      await replacePlan(space(ownLevel: 100, planId: null));
+      expect(server.log, [
+        'read',
+        'put ${PangeaEventTypes.teacherMode}',
+        'put ${PangeaEventTypes.coursePlan}',
+        'put ${PangeaEventTypes.courseMissions}',
+      ]);
+      final write = FakeMatrixApi.calledEndpoints.entries
+          .singleWhere(
+            (e) => e.key.contains('/state/${PangeaEventTypes.teacherMode}'),
+          )
+          .value
+          .single;
+      final saved = TeacherModeModel.fromJson(jsonDecode(write as String));
+      expect(saved.xpToCompleteObjective, 2000);
+      expect(saved.pinnedActivitiesByObjective, {
+        'lo-1': ['a1'],
+      });
     });
 
     for (final hasOldCopy in [true, false]) {
