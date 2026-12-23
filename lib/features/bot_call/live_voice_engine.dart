@@ -35,6 +35,11 @@ enum VoiceConnection {
   closed,
 }
 
+/// The learner has not allowed the microphone: their answer, not a failure.
+class MicrophoneRefused implements Exception {
+  const MicrophoneRefused();
+}
+
 /// Trades this device's SDP offer for the voice model's answer, through
 /// choreo (no key on the phone). Throws on a refusal.
 typedef NegotiateVoiceCall = Future<String> Function(String offerSdp);
@@ -46,6 +51,7 @@ typedef NegotiateVoiceCall = Future<String> Function(String offerSdp);
 /// knows only this, so the engine can be swapped.
 abstract class LiveVoiceEngine {
   /// Opens the microphone, negotiates through [negotiate] and connects.
+  /// Throws [MicrophoneRefused] when the learner has not allowed it.
   Future<void> start(NegotiateVoiceCall negotiate);
 
   /// Sends one client event to the model (for example `response.create`).
