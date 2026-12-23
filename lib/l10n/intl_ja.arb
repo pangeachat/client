@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-23 14:05:31.156991",
+    "@@last_modified": "2026-12-23 14:41:00.497970",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -8814,11 +8814,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "メール通知を有効にする",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "学習分析",
     "@learningAnalytics": {
         "type": "String",
@@ -8835,7 +8830,6 @@
     },
     "welcomeBackLogin": "お帰りなさい！以前は{platform}でサインインしていました。",
     "emailLoginMethod": "メール",
-    "clickToAddEmail": "ここをクリックしてメールアドレスを追加してください。",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8845,10 +8839,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10829,5 +10819,41 @@
     "proGiftUntil": "{date}まで有効",
     "proGiftNoEnd": "期限なしでご利用いただけます",
     "showAllLevels": "すべてのレベルを表示",
-    "noCoursesAtLevel": "{level}のコースはまだありません。"
+    "noCoursesAtLevel": "{level}のコースはまだありません。",
+    "emailSentTo": "{address}に送信済み",
+    "emailGroupPeople": "他のユーザーから連絡があった場合",
+    "emailGroupPangea": "Pangeaからのリマインダーとニュース",
+    "emailGroupTeachers": "教師向け",
+    "emailPauseAllTitle": "すべてのリマインダーとニュースを一時停止",
+    "emailPauseAllDesc": "誰かがあなたにメッセージを送ったり、コースに招待したりした場合は、引き続きメールが届きます。",
+    "emailNotSentWhilePaused": "一時停止中は送信されません。",
+    "emailMissedMessagesTitle": "不在メッセージ",
+    "emailMissedMessagesDesc": "誰かがあなたにメッセージを送り、あなたがアプリを開いていない場合。",
+    "emailCourseInvitesTitle": "コースへの招待",
+    "emailCourseInvitesDesc": "教師があなたをコースに招待した場合。",
+    "emailActivityRemindersTitle": "アクティビティのリマインダー",
+    "emailActivityRemindersDesc": "開始したアクティビティや開いているセッションに戻るよう促します。",
+    "emailSuggestionsTitle": "おすすめ",
+    "emailSuggestionsDesc": "次に練習する内容のアイデア。",
+    "emailClassMessagesTitle": "クラスからのメッセージ",
+    "emailClassMessagesDesc": "教師がPangeaを通じて送信するメモ（週次レポートなど）。",
+    "emailGettingStartedTitle": "はじめに",
+    "emailGettingStartedDesc": "アカウント設定中のヒント。",
+    "emailProOffersTitle": "Pangea Proの特典",
+    "emailProOffersDesc": "Pangea Proのトライアルと特典。",
+    "emailNewsTitle": "Pangeaからのニュース",
+    "emailNewsDesc": "新機能と発表。",
+    "emailCourseSetupTitle": "コース設定のヘルプ",
+    "emailCourseSetupDesc": "コースの作成と設定に関するヘルプ。",
+    "emailWeeklyClassReportTitle": "週次クラスレポート",
+    "emailWeeklyClassReportDesc": "クラスの週ごとの概要。",
+    "emailAccountAlwaysSent": "パスワードのリセットなど、アカウントに関するメールは常に送信されます。",
+    "emailNoAddressTitle": "このアカウントにメールアドレスがありません",
+    "emailNoAddressBody": "誰かがあなたにメッセージを送ったときに通知を受け取るなど、Pangeaからのメールを受信するにはメールアドレスを追加してください。",
+    "emailAddAddress": "メールアドレスを追加",
+    "emailUndeliverableTitle": "一部のメールが保留中です",
+    "emailUndeliverableBody": "お客様のメールアドレスへのほとんどのメール送信を停止しました。そのため、以下の設定がすべて有効にならない可能性があります。アドレスが間違っている場合は変更してください。",
+    "emailChangeAddress": "メールアドレスを変更",
+    "emailLoadErrorTitle": "メール設定を読み込めませんでした",
+    "emailLoadErrorBody": "接続を確認して、もう一度お試しください。"
 }

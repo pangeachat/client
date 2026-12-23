@@ -3484,7 +3484,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-23 14:05:28.027308",
+    "@@last_modified": "2026-12-23 14:40:52.180915",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -8088,11 +8088,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Ota sähköposti-ilmoitukset käyttöön",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Oppimisanalytiikka",
     "@learningAnalytics": {
         "type": "String",
@@ -8109,7 +8104,6 @@
     },
     "welcomeBackLogin": "Tervetuloa takaisin! Kirjauduit aiemmin sisään {platform} kanssa.",
     "emailLoginMethod": "sähköposti",
-    "clickToAddEmail": "Napsauta tästä lisätäksesi sähköpostiosoitteen.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8119,10 +8113,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10103,5 +10093,41 @@
     "proGiftUntil": "Sinun {date} asti",
     "proGiftNoEnd": "Sinun ikuisesti, ilman päättymispäivää",
     "showAllLevels": "Näytä kaikki tasot",
-    "noCoursesAtLevel": "Ei kursseja tasolla {level} vielä."
+    "noCoursesAtLevel": "Ei kursseja tasolla {level} vielä.",
+    "emailSentTo": "Lähetetty osoitteeseen {address}",
+    "emailGroupPeople": "Kun ihmiset tavoittavat sinut",
+    "emailGroupPangea": "Muistutukset ja uutiset Pangeasta",
+    "emailGroupTeachers": "Opettajille",
+    "emailPauseAllTitle": "Keskeytä kaikki muistutukset ja uutiset",
+    "emailPauseAllDesc": "Saat edelleen sähköpostia, kun joku kirjoittaa sinulle tai kutsuu sinut kurssille.",
+    "emailNotSentWhilePaused": "Ei lähetetä keskeytyksen aikana.",
+    "emailMissedMessagesTitle": "Vastaamattomat viestit",
+    "emailMissedMessagesDesc": "Kun joku kirjoittaa sinulle, etkä ole avannut sovellusta.",
+    "emailCourseInvitesTitle": "Kurssikutsut",
+    "emailCourseInvitesDesc": "Kun opettaja kutsuu sinut kurssille.",
+    "emailActivityRemindersTitle": "Toimintamuistutukset",
+    "emailActivityRemindersDesc": "Muistutus palata aloittamaasi toimintaan tai avoinna olevaan istuntoon.",
+    "emailSuggestionsTitle": "Ehdotukset",
+    "emailSuggestionsDesc": "Ideat siitä, mitä harjoitella seuraavaksi.",
+    "emailClassMessagesTitle": "Viestit luokaltasi",
+    "emailClassMessagesDesc": "Opettajasi Pangean kautta lähettämät muistiinpanot, kuten viikkoraportti.",
+    "emailGettingStartedTitle": "Aloittaminen",
+    "emailGettingStartedDesc": "Vinkkejä tilin määrityksen aikana.",
+    "emailProOffersTitle": "Pangea Pro -tarjoukset",
+    "emailProOffersDesc": "Pangea Pron kokeilujaksot ja tarjoukset.",
+    "emailNewsTitle": "Uutisia Pangeasta",
+    "emailNewsDesc": "Uudet ominaisuudet ja ilmoitukset.",
+    "emailCourseSetupTitle": "Kurssin asennusapu",
+    "emailCourseSetupDesc": "Apua kurssin luomiseen ja sen käyttöönottoon.",
+    "emailWeeklyClassReportTitle": "Viikoittainen luokkaraportti",
+    "emailWeeklyClassReportDesc": "Yhteenveto luokkasi viikosta.",
+    "emailAccountAlwaysSent": "Tiliäsi koskevat sähköpostit, kuten salasanan palautus, lähetetään aina.",
+    "emailNoAddressTitle": "Tällä tilillä ei ole sähköpostiosoitetta",
+    "emailNoAddressBody": "Lisää sähköpostiosoite saadaksesi sähköpostia Pangeasta, kuten ilmoituksen, kun joku kirjoittaa sinulle.",
+    "emailAddAddress": "Lisää sähköpostiosoite",
+    "emailUndeliverableTitle": "Jotkin sähköpostit ovat odotustilassa",
+    "emailUndeliverableBody": "Olemme lopettaneet useimpien sähköpostien lähettämisen osoitteeseesi, joten et ehkä saa kaikkea alla olevaa käyttöön. Jos osoite on väärä, muuta se.",
+    "emailChangeAddress": "Vaihda sähköpostiosoite",
+    "emailLoadErrorTitle": "Sähköpostiasetuksiasi ei voitu ladata",
+    "emailLoadErrorBody": "Tarkista yhteytesi ja yritä uudelleen."
 }

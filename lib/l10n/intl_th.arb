@@ -3051,7 +3051,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-23 14:05:38.761889",
+    "@@last_modified": "2026-12-23 14:41:22.460378",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -8677,11 +8677,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "เปิดการแจ้งเตือนทางอีเมล",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "การวิเคราะห์การเรียนรู้",
     "@learningAnalytics": {
         "type": "String",
@@ -8698,7 +8693,6 @@
     },
     "welcomeBackLogin": "ยินดีต้อนรับกลับ! คุณเคยลงชื่อเข้าใช้ด้วย {platform} มาก่อน.",
     "emailLoginMethod": "อีเมล",
-    "clickToAddEmail": "คลิกที่นี่เพื่อเพิ่มที่อยู่อีเมล.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8708,10 +8702,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10692,5 +10682,41 @@
     "proGiftUntil": "ของคุณจนถึง {date}",
     "proGiftNoEnd": "เป็นของคุณตลอดไป ไม่มีวันหมดอายุ",
     "showAllLevels": "แสดงทุกระดับ",
-    "noCoursesAtLevel": "ยังไม่มีคอร์สในระดับ {level}"
+    "noCoursesAtLevel": "ยังไม่มีคอร์สในระดับ {level}",
+    "emailSentTo": "ส่งถึง {address}",
+    "emailGroupPeople": "เมื่อมีคนติดต่อคุณ",
+    "emailGroupPangea": "การแจ้งเตือนและข่าวสารจาก Pangea",
+    "emailGroupTeachers": "สำหรับครู",
+    "emailPauseAllTitle": "หยุดการแจ้งเตือนและข่าวสารทั้งหมดชั่วคราว",
+    "emailPauseAllDesc": "คุณยังคงได้รับอีเมลเมื่อมีคนเขียนถึงคุณหรือเชิญคุณเข้าร่วมคอร์ส",
+    "emailNotSentWhilePaused": "จะไม่ส่งในขณะที่หยุดชั่วคราว",
+    "emailMissedMessagesTitle": "ข้อความที่พลาดไป",
+    "emailMissedMessagesDesc": "เมื่อมีคนเขียนถึงคุณและคุณยังไม่ได้เปิดแอป",
+    "emailCourseInvitesTitle": "คำเชิญเข้าร่วมคอร์ส",
+    "emailCourseInvitesDesc": "เมื่อครูเชิญคุณเข้าร่วมคอร์ส",
+    "emailActivityRemindersTitle": "การแจ้งเตือนกิจกรรม",
+    "emailActivityRemindersDesc": "การแจ้งเตือนให้กลับไปทำกิจกรรมที่คุณเริ่มไว้หรือเซสชันที่เปิดอยู่",
+    "emailSuggestionsTitle": "คำแนะนำ",
+    "emailSuggestionsDesc": "แนวคิดสำหรับสิ่งที่จะฝึกฝนต่อไป",
+    "emailClassMessagesTitle": "ข้อความจากชั้นเรียนของคุณ",
+    "emailClassMessagesDesc": "บันทึกที่ครูส่งถึงคุณผ่าน Pangea เช่น รายงานประจำสัปดาห์",
+    "emailGettingStartedTitle": "เริ่มต้นใช้งาน",
+    "emailGettingStartedDesc": "เคล็ดลับขณะที่คุณตั้งค่าบัญชีของคุณ",
+    "emailProOffersTitle": "ข้อเสนอ Pangea Pro",
+    "emailProOffersDesc": "การทดลองใช้และข้อเสนอสำหรับ Pangea Pro",
+    "emailNewsTitle": "ข่าวสารจาก Pangea",
+    "emailNewsDesc": "คุณสมบัติใหม่และการประกาศ",
+    "emailCourseSetupTitle": "ความช่วยเหลือในการตั้งค่าคอร์ส",
+    "emailCourseSetupDesc": "ความช่วยเหลือในการสร้างและตั้งค่าคอร์สเรียน",
+    "emailWeeklyClassReportTitle": "รายงานชั้นเรียนประจำสัปดาห์",
+    "emailWeeklyClassReportDesc": "สรุปสัปดาห์ของชั้นเรียนของคุณ",
+    "emailAccountAlwaysSent": "อีเมลเกี่ยวกับบัญชีของคุณ เช่น การรีเซ็ตรหัสผ่าน จะถูกส่งเสมอ",
+    "emailNoAddressTitle": "ไม่มีที่อยู่อีเมลในบัญชีนี้",
+    "emailNoAddressBody": "เพิ่มที่อยู่อีเมลเพื่อรับอีเมลจาก Pangea เช่น บันทึกเมื่อมีคนเขียนถึงคุณ",
+    "emailAddAddress": "เพิ่มที่อยู่อีเมล",
+    "emailUndeliverableTitle": "อีเมลบางฉบับถูกระงับ",
+    "emailUndeliverableBody": "เราได้หยุดส่งอีเมลส่วนใหญ่ไปยังที่อยู่ของคุณแล้ว ดังนั้นคุณอาจไม่ได้รับทุกอย่างที่เปิดใช้งานด้านล่าง หากที่อยู่ไม่ถูกต้อง โปรดเปลี่ยน",
+    "emailChangeAddress": "เปลี่ยนที่อยู่อีเมล",
+    "emailLoadErrorTitle": "เราไม่สามารถโหลดการตั้งค่าอีเมลของคุณได้",
+    "emailLoadErrorBody": "ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง"
 }

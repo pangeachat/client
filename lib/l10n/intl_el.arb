@@ -3358,7 +3358,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-23 14:05:26.864114",
+    "@@last_modified": "2026-12-23 14:40:51.053223",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -8920,11 +8920,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Ενεργοποίηση ειδοποιήσεων μέσω email",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Αναλυτικά στοιχεία μάθησης",
     "@learningAnalytics": {
         "type": "String",
@@ -8941,7 +8936,6 @@
     },
     "welcomeBackLogin": "Καλώς ήρθατε πίσω! Έχετε συνδεθεί προηγουμένως με {platform}.",
     "emailLoginMethod": "ηλεκτρονικό ταχυδρομείο",
-    "clickToAddEmail": "Κάντε κλικ εδώ για να προσθέσετε μια διεύθυνση ηλεκτρονικού ταχυδρομείου.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8951,10 +8945,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10935,5 +10925,41 @@
     "proGiftUntil": "Δικό σου μέχρι {date}",
     "proGiftNoEnd": "Δικό σου για πάντα, χωρίς ημερομηνία λήξης",
     "showAllLevels": "Εμφάνιση όλων των επιπέδων",
-    "noCoursesAtLevel": "Δεν υπάρχουν ακόμη μαθήματα στο επίπεδο {level}."
+    "noCoursesAtLevel": "Δεν υπάρχουν ακόμη μαθήματα στο επίπεδο {level}.",
+    "emailSentTo": "Στάλθηκε σε {address}",
+    "emailGroupPeople": "Όταν επικοινωνούν μαζί σας",
+    "emailGroupPangea": "Υπενθυμίσεις και νέα από την Pangea",
+    "emailGroupTeachers": "Για εκπαιδευτικούς",
+    "emailPauseAllTitle": "Παύση όλων των υπενθυμίσεων και των νέων",
+    "emailPauseAllDesc": "Θα λαμβάνετε ακόμα email όταν κάποιος σας γράφει ή σας προσκαλεί σε ένα μάθημα.",
+    "emailNotSentWhilePaused": "Δεν στάλθηκε κατά την παύση.",
+    "emailMissedMessagesTitle": "Αναπάντητα μηνύματα",
+    "emailMissedMessagesDesc": "Όταν κάποιος σας γράφει και δεν έχετε ανοίξει την εφαρμογή.",
+    "emailCourseInvitesTitle": "Προσκλήσεις μαθημάτων",
+    "emailCourseInvitesDesc": "Όταν ένας εκπαιδευτικός σας προσκαλεί σε ένα μάθημα.",
+    "emailActivityRemindersTitle": "Υπενθυμίσεις δραστηριότητας",
+    "emailActivityRemindersDesc": "Μια υπενθύμιση για να επιστρέψετε σε μια δραστηριότητα που ξεκινήσατε ή σε μια συνεδρία που είναι ανοιχτή.",
+    "emailSuggestionsTitle": "Προτάσεις",
+    "emailSuggestionsDesc": "Ιδέες για το τι να εξασκήσετε στη συνέχεια.",
+    "emailClassMessagesTitle": "Μηνύματα από την τάξη σας",
+    "emailClassMessagesDesc": "Σημειώσεις που σας στέλνει ο εκπαιδευτικός σας μέσω της Pangea, όπως μια εβδομαδιαία αναφορά.",
+    "emailGettingStartedTitle": "Ξεκινώντας",
+    "emailGettingStartedDesc": "Συμβουλές κατά τη ρύθμιση του λογαριασμού σας.",
+    "emailProOffersTitle": "Προσφορές Pangea Pro",
+    "emailProOffersDesc": "Δοκιμαστικές εκδόσεις και προσφορές για το Pangea Pro.",
+    "emailNewsTitle": "Νέα από την Pangea",
+    "emailNewsDesc": "Νέες λειτουργίες και ανακοινώσεις.",
+    "emailCourseSetupTitle": "Βοήθεια ρύθμισης μαθήματος",
+    "emailCourseSetupDesc": "Βοήθεια με τη δημιουργία και τη ρύθμιση ενός μαθήματος.",
+    "emailWeeklyClassReportTitle": "Εβδομαδιαία αναφορά τάξης",
+    "emailWeeklyClassReportDesc": "Μια σύνοψη της εβδομάδας της τάξης σας.",
+    "emailAccountAlwaysSent": "Τα email σχετικά με τον λογαριασμό σας, όπως η επαναφορά κωδικού πρόσβασης, αποστέλλονται πάντα.",
+    "emailNoAddressTitle": "Δεν υπάρχει διεύθυνση email σε αυτόν τον λογαριασμό",
+    "emailNoAddressBody": "Προσθέστε μια διεύθυνση email για να λαμβάνετε email από την Pangea, όπως μια σημείωση όταν κάποιος σας γράφει.",
+    "emailAddAddress": "Προσθήκη διεύθυνσης email",
+    "emailUndeliverableTitle": "Ορισμένα email βρίσκονται σε αναμονή",
+    "emailUndeliverableBody": "Έχουμε σταματήσει να στέλνουμε τα περισσότερα email στη διεύθυνσή σας, οπότε ενδέχεται να μην λάβετε όλα όσα είναι ενεργοποιημένα παρακάτω. Εάν η διεύθυνση είναι λανθασμένη, αλλάξτε την.",
+    "emailChangeAddress": "Αλλαγή διεύθυνσης email",
+    "emailLoadErrorTitle": "Δεν μπορέσαμε να φορτώσουμε τις ρυθμίσεις email σας",
+    "emailLoadErrorBody": "Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά."
 }

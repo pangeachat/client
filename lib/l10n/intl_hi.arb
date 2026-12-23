@@ -3051,7 +3051,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-23 14:05:29.820468",
+    "@@last_modified": "2026-12-23 14:40:54.985746",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -8677,11 +8677,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "ईमेल सूचनाएँ सक्षम करें",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "शिक्षण विश्लेषण",
     "@learningAnalytics": {
         "type": "String",
@@ -8698,7 +8693,6 @@
     },
     "welcomeBackLogin": "स्वागत है! आपने पहले {platform} के साथ साइन इन किया था।",
     "emailLoginMethod": "ईमेल",
-    "clickToAddEmail": "ईमेल पता जोड़ने के लिए यहाँ क्लिक करें।",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8708,10 +8702,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10692,5 +10682,41 @@
     "proGiftUntil": "{date} तक आपका",
     "proGiftNoEnd": "आपका हमेशा के लिए, कोई अंतिम तिथि नहीं",
     "showAllLevels": "सभी स्तर दिखाएँ",
-    "noCoursesAtLevel": "{level} पर अभी कोई कोर्स नहीं है।"
+    "noCoursesAtLevel": "{level} पर अभी कोई कोर्स नहीं है।",
+    "emailSentTo": "{address} को भेजा गया",
+    "emailGroupPeople": "जब लोग आप तक पहुँचते हैं",
+    "emailGroupPangea": "पेंजिया से रिमाइंडर और समाचार",
+    "emailGroupTeachers": "शिक्षकों के लिए",
+    "emailPauseAllTitle": "सभी रिमाइंडर और समाचार रोकें",
+    "emailPauseAllDesc": "जब कोई आपको लिखता है या आपको किसी कोर्स में आमंत्रित करता है, तो आपको अभी भी ईमेल प्राप्त होता है।",
+    "emailNotSentWhilePaused": "रोके जाने पर नहीं भेजा गया।",
+    "emailMissedMessagesTitle": "छूटे हुए संदेश",
+    "emailMissedMessagesDesc": "जब कोई आपको लिखता है और आपने ऐप नहीं खोला है।",
+    "emailCourseInvitesTitle": "कोर्स आमंत्रण",
+    "emailCourseInvitesDesc": "जब कोई शिक्षक आपको किसी कोर्स में आमंत्रित करता है।",
+    "emailActivityRemindersTitle": "गतिविधि रिमाइंडर",
+    "emailActivityRemindersDesc": "आपके द्वारा शुरू की गई गतिविधि या खुले सत्र पर वापस आने के लिए एक संकेत।",
+    "emailSuggestionsTitle": "सुझाव",
+    "emailSuggestionsDesc": "आगे क्या अभ्यास करना है, इसके लिए विचार।",
+    "emailClassMessagesTitle": "आपकी कक्षा से संदेश",
+    "emailClassMessagesDesc": "आपके शिक्षक आपको पेंजिया के माध्यम से भेजते हैं, जैसे साप्ताहिक रिपोर्ट।",
+    "emailGettingStartedTitle": "शुरू करना",
+    "emailGettingStartedDesc": "खाता सेट करते समय सुझाव।",
+    "emailProOffersTitle": "पेंजिया प्रो ऑफ़र",
+    "emailProOffersDesc": "पेंजिया प्रो के लिए परीक्षण और ऑफ़र।",
+    "emailNewsTitle": "पेंजिया से समाचार",
+    "emailNewsDesc": "नई सुविधाएँ और घोषणाएँ।",
+    "emailCourseSetupTitle": "कोर्स सेटअप सहायता",
+    "emailCourseSetupDesc": "कोर्स बनाने और उसे सेट अप करने में मदद करें।",
+    "emailWeeklyClassReportTitle": "साप्ताहिक कक्षा रिपोर्ट",
+    "emailWeeklyClassReportDesc": "आपकी कक्षा के सप्ताह का सारांश।",
+    "emailAccountAlwaysSent": "आपके खाते के बारे में ईमेल, जैसे पासवर्ड रीसेट, हमेशा भेजा जाता है।",
+    "emailNoAddressTitle": "इस खाते पर कोई ईमेल पता नहीं है",
+    "emailNoAddressBody": "पेंजिया से ईमेल प्राप्त करने के लिए एक ईमेल पता जोड़ें, जैसे जब कोई आपको लिखता है तो एक नोट।",
+    "emailAddAddress": "ईमेल पता जोड़ें",
+    "emailUndeliverableTitle": "कुछ ईमेल रोके गए हैं",
+    "emailUndeliverableBody": "हमने आपके पते पर ज़्यादातर ईमेल भेजना बंद कर दिया है, इसलिए हो सकता है कि आपको नीचे स्विच की गई सभी चीज़ें न मिलें। यदि पता गलत है, तो इसे बदल दें।",
+    "emailChangeAddress": "ईमेल पता बदलें",
+    "emailLoadErrorTitle": "हम आपकी ईमेल सेटिंग्स लोड नहीं कर सके",
+    "emailLoadErrorBody": "अपना कनेक्शन जांचें और फिर से कोशिश करें।"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:05:27.071939",
+    "@@last_modified": "2026-12-23 14:40:50.533992",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -8990,11 +8990,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Aktivigi retpoŝtajn sciigojn",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Lernado-analitiko",
     "@learningAnalytics": {
         "type": "String",
@@ -9011,7 +9006,6 @@
     },
     "welcomeBackLogin": "Bonvenon reen! Vi antaŭe ensalutis per {platform}.",
     "emailLoginMethod": "retpoŝto",
-    "clickToAddEmail": "Klaku ĉi tie por aldoni retpoŝtan adreson.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -9021,10 +9015,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -11005,5 +10995,41 @@
     "proGiftUntil": "Via ĝis {date}",
     "proGiftNoEnd": "Via por ĉiam, sen findato",
     "showAllLevels": "Montri ĉiujn nivelojn",
-    "noCoursesAtLevel": "Ankoraŭ neniuj kursoj je nivelo {level}."
+    "noCoursesAtLevel": "Ankoraŭ neniuj kursoj je nivelo {level}.",
+    "emailSentTo": "Sendita al {address}",
+    "emailGroupPeople": "Kiam homoj atingas vin",
+    "emailGroupPangea": "Memorigiloj kaj novaĵoj de Pangea",
+    "emailGroupTeachers": "Por instruistoj",
+    "emailPauseAllTitle": "Paŭzigi ĉiujn memorigilojn kaj novaĵojn",
+    "emailPauseAllDesc": "Vi ankoraŭ ricevos retpoŝton kiam iu skribas al vi aŭ invitas vin al kurso.",
+    "emailNotSentWhilePaused": "Ne sendita dum paŭzite.",
+    "emailMissedMessagesTitle": "Mankantaj mesaĝoj",
+    "emailMissedMessagesDesc": "Kiam iu skribas al vi kaj vi ne malfermis la apon.",
+    "emailCourseInvitesTitle": "Kursaj invitoj",
+    "emailCourseInvitesDesc": "Kiam instruisto invitas vin al kurso.",
+    "emailActivityRemindersTitle": "Agadaj memorigiloj",
+    "emailActivityRemindersDesc": "Instigo reveni al agado, kiun vi komencis, aŭ al malfermita sesio.",
+    "emailSuggestionsTitle": "Sugestoj",
+    "emailSuggestionsDesc": "Ideoj por kion praktiki poste.",
+    "emailClassMessagesTitle": "Mesaĝoj de via klaso",
+    "emailClassMessagesDesc": "Notoj, kiujn via instruisto sendas al vi per Pangea, kiel semajna raporto.",
+    "emailGettingStartedTitle": "Komencante",
+    "emailGettingStartedDesc": "Konsiletoj dum vi agordas vian konton.",
+    "emailProOffersTitle": "Pangea Pro-ofertoj",
+    "emailProOffersDesc": "Provoj kaj ofertoj por Pangea Pro.",
+    "emailNewsTitle": "Novaĵoj de Pangea",
+    "emailNewsDesc": "Novaj funkcioj kaj anoncoj.",
+    "emailCourseSetupTitle": "Helpo pri kursa agordo",
+    "emailCourseSetupDesc": "Helpo pri kreado kaj agordo de kurso.",
+    "emailWeeklyClassReportTitle": "Semajna klasa raporto",
+    "emailWeeklyClassReportDesc": "Resumo de la semajno de via klaso.",
+    "emailAccountAlwaysSent": "Retpoŝto pri via konto, kiel rekomencigo de pasvorto, ĉiam estas sendita.",
+    "emailNoAddressTitle": "Neniu retpoŝtadreso en ĉi tiu konto",
+    "emailNoAddressBody": "Aldonu retpoŝtadreson por ricevi retpoŝton de Pangea, kiel noton kiam iu skribas al vi.",
+    "emailAddAddress": "Aldoni retpoŝtadreson",
+    "emailUndeliverableTitle": "Iuj retpoŝtoj estas atendataj",
+    "emailUndeliverableBody": "Ni ĉesis sendi la plej multajn retpoŝtojn al via adreso, do vi eble ne ricevos ĉion ŝaltitan sube. Se la adreso estas malĝusta, ŝanĝu ĝin.",
+    "emailChangeAddress": "Ŝanĝi retpoŝtadreson",
+    "emailLoadErrorTitle": "Ni ne povis ŝargi viajn retpoŝtajn agordojn",
+    "emailLoadErrorBody": "Kontrolu vian konekton kaj reprovu."
 }

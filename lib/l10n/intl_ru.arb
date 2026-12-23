@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-23 14:05:36.267515",
+    "@@last_modified": "2026-12-23 14:41:16.121819",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -9032,11 +9032,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Включить уведомления по электронной почте",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "alreadySpeak": "Я уже говорю...",
     "@alreadySpeak": {
         "type": "String",
@@ -9044,7 +9039,6 @@
     },
     "welcomeBackLogin": "С возвращением! Вы ранее входили с помощью {platform}.",
     "emailLoginMethod": "электронная почта",
-    "clickToAddEmail": "Нажмите здесь, чтобы добавить адрес электронной почты.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -9054,10 +9048,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -11037,5 +11027,41 @@
     "proGiftUntil": "Ваш до {date}",
     "proGiftNoEnd": "Ваш навсегда, без срока действия",
     "showAllLevels": "Показать все уровни",
-    "noCoursesAtLevel": "На уровне {level} пока нет курсов."
+    "noCoursesAtLevel": "На уровне {level} пока нет курсов.",
+    "emailSentTo": "Отправлено на {address}",
+    "emailGroupPeople": "Когда люди связываются с вами",
+    "emailGroupPangea": "Напоминания и новости от Pangea",
+    "emailGroupTeachers": "Для преподавателей",
+    "emailPauseAllTitle": "Приостановить все напоминания и новости",
+    "emailPauseAllDesc": "Вы по-прежнему будете получать электронные письма, когда кто-то пишет вам или приглашает вас на курс.",
+    "emailNotSentWhilePaused": "Не отправляется, пока приостановлено.",
+    "emailMissedMessagesTitle": "Пропущенные сообщения",
+    "emailMissedMessagesDesc": "Когда кто-то пишет вам, а вы не открыли приложение.",
+    "emailCourseInvitesTitle": "Приглашения на курс",
+    "emailCourseInvitesDesc": "Когда преподаватель приглашает вас на курс.",
+    "emailActivityRemindersTitle": "Напоминания об активности",
+    "emailActivityRemindersDesc": "Напоминание вернуться к начатому занятию или открытой сессии.",
+    "emailSuggestionsTitle": "Предложения",
+    "emailSuggestionsDesc": "Идеи, что практиковать дальше.",
+    "emailClassMessagesTitle": "Сообщения из вашего класса",
+    "emailClassMessagesDesc": "Заметки, которые ваш преподаватель отправляет вам через Pangea, например, еженедельный отчет.",
+    "emailGettingStartedTitle": "Начало работы",
+    "emailGettingStartedDesc": "Советы по настройке вашей учетной записи.",
+    "emailProOffersTitle": "Предложения Pangea Pro",
+    "emailProOffersDesc": "Пробные версии и предложения для Pangea Pro.",
+    "emailNewsTitle": "Новости от Pangea",
+    "emailNewsDesc": "Новые функции и объявления.",
+    "emailCourseSetupTitle": "Помощь в настройке курса",
+    "emailCourseSetupDesc": "Помощь в создании и настройке курса.",
+    "emailWeeklyClassReportTitle": "Еженедельный отчет по классу",
+    "emailWeeklyClassReportDesc": "Краткий обзор недели вашего класса.",
+    "emailAccountAlwaysSent": "Электронные письма, касающиеся вашей учетной записи, например, сброс пароля, отправляются всегда.",
+    "emailNoAddressTitle": "На этом аккаунте нет адреса электронной почты",
+    "emailNoAddressBody": "Добавьте адрес электронной почты, чтобы получать письма от Pangea, например, уведомления, когда кто-то пишет вам.",
+    "emailAddAddress": "Добавить адрес электронной почты",
+    "emailUndeliverableTitle": "Некоторые письма приостановлены",
+    "emailUndeliverableBody": "Мы перестали отправлять большинство писем на ваш адрес, поэтому вы можете не получить всё, что включено ниже. Если адрес указан неверно, измените его.",
+    "emailChangeAddress": "Изменить адрес электронной почты",
+    "emailLoadErrorTitle": "Не удалось загрузить ваши настройки электронной почты",
+    "emailLoadErrorBody": "Проверьте соединение и повторите попытку."
 }

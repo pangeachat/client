@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:05:26.030822",
+    "@@last_modified": "2026-12-23 14:40:48.067847",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -8178,11 +8178,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Activar les notificacions per correu electrònic",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Anàlisi de l'aprenentatge",
     "@learningAnalytics": {
         "type": "String",
@@ -8199,7 +8194,6 @@
     },
     "welcomeBackLogin": "Benvingut de nou! Anteriorment et vas registrar amb {platform}.",
     "emailLoginMethod": "correu electrònic",
-    "clickToAddEmail": "Fes clic aquí per afegir una adreça de correu electrònic.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8209,10 +8203,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10193,5 +10183,41 @@
     "proGiftUntil": "Teu fins al {date}",
     "proGiftNoEnd": "Teu per sempre, sense data de caducitat",
     "showAllLevels": "Mostra tots els nivells",
-    "noCoursesAtLevel": "Encara no hi ha cursos a {level}."
+    "noCoursesAtLevel": "Encara no hi ha cursos a {level}.",
+    "emailSentTo": "Enviat a {address}",
+    "emailGroupPeople": "Quan la gent et contacta",
+    "emailGroupPangea": "Recordatoris i notícies de Pangea",
+    "emailGroupTeachers": "Per a professors",
+    "emailPauseAllTitle": "Pausa tots els recordatoris i notícies",
+    "emailPauseAllDesc": "Continuaràs rebent correus electrònics quan algú t'escrigui o et convidi a un curs.",
+    "emailNotSentWhilePaused": "No s'envia mentre està en pausa.",
+    "emailMissedMessagesTitle": "Missatges perduts",
+    "emailMissedMessagesDesc": "Quan algú t'escriu i no has obert l'aplicació.",
+    "emailCourseInvitesTitle": "Invitacions a cursos",
+    "emailCourseInvitesDesc": "Quan un professor et convida a un curs.",
+    "emailActivityRemindersTitle": "Recordatoris d'activitat",
+    "emailActivityRemindersDesc": "Un avís per tornar a una activitat que vas començar o a una sessió que està oberta.",
+    "emailSuggestionsTitle": "Suggeriments",
+    "emailSuggestionsDesc": "Idees per al que pots practicar a continuació.",
+    "emailClassMessagesTitle": "Missatges de la teva classe",
+    "emailClassMessagesDesc": "Notes que el teu professor t'envia a través de Pangea, com ara un informe setmanal.",
+    "emailGettingStartedTitle": "Començant",
+    "emailGettingStartedDesc": "Consells mentre configures el teu compte.",
+    "emailProOffersTitle": "Ofertes de Pangea Pro",
+    "emailProOffersDesc": "Proves i ofertes per a Pangea Pro.",
+    "emailNewsTitle": "Notícies de Pangea",
+    "emailNewsDesc": "Noves funcions i anuncis.",
+    "emailCourseSetupTitle": "Ajuda per a la configuració del curs",
+    "emailCourseSetupDesc": "Ajuda per crear i configurar un curs.",
+    "emailWeeklyClassReportTitle": "Informe setmanal de la classe",
+    "emailWeeklyClassReportDesc": "Un resum de la setmana de la teva classe.",
+    "emailAccountAlwaysSent": "Els correus electrònics sobre el teu compte, com ara el restabliment de la contrasenya, sempre s'envien.",
+    "emailNoAddressTitle": "No hi ha cap adreça de correu electrònic en aquest compte",
+    "emailNoAddressBody": "Afegeix una adreça de correu electrònic per rebre correus de Pangea, com ara una nota quan algú t'escriu.",
+    "emailAddAddress": "Afegeix una adreça de correu electrònic",
+    "emailUndeliverableTitle": "Alguns correus electrònics estan en espera",
+    "emailUndeliverableBody": "Hem deixat d'enviar la majoria de correus electrònics a la teva adreça, així que potser no rebràs tot el que s'activi a continuació. Si l'adreça és incorrecta, canvia-la.",
+    "emailChangeAddress": "Canvia l'adreça de correu electrònic",
+    "emailLoadErrorTitle": "No hem pogut carregar la configuració del teu correu electrònic",
+    "emailLoadErrorBody": "Comprova la teva connexió i torna-ho a provar."
 }

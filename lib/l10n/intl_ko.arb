@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:05:31.973784",
+    "@@last_modified": "2026-12-23 14:41:03.249236",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -8244,11 +8244,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "이메일 알림 활성화",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "학습 분석",
     "@learningAnalytics": {
         "type": "String",
@@ -8265,7 +8260,6 @@
     },
     "welcomeBackLogin": "다시 오신 것을 환영합니다! 이전에 {platform}으로 로그인하셨습니다.",
     "emailLoginMethod": "이메일",
-    "clickToAddEmail": "이곳을 클릭하여 이메일 주소를 추가하세요.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8275,10 +8269,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10259,5 +10249,41 @@
     "proGiftUntil": "{date}까지 이용 가능",
     "proGiftNoEnd": "만료일 없이 계속 이용 가능",
     "showAllLevels": "모든 레벨 표시",
-    "noCoursesAtLevel": "{level} 레벨에는 아직 코스가 없습니다."
+    "noCoursesAtLevel": "{level} 레벨에는 아직 코스가 없습니다.",
+    "emailSentTo": "{address}으로 전송됨",
+    "emailGroupPeople": "다른 사람이 회원님에게 연락할 때",
+    "emailGroupPangea": "Pangea의 알림 및 소식",
+    "emailGroupTeachers": "선생님용",
+    "emailPauseAllTitle": "모든 알림 및 소식 일시 중지",
+    "emailPauseAllDesc": "다른 사람이 회원님에게 메시지를 보내거나 코스에 초대할 때 이메일은 계속 수신됩니다.",
+    "emailNotSentWhilePaused": "일시 중지된 동안에는 전송되지 않습니다.",
+    "emailMissedMessagesTitle": "부재중 메시지",
+    "emailMissedMessagesDesc": "다른 사람이 회원님에게 메시지를 보냈지만 앱을 열지 않았을 때",
+    "emailCourseInvitesTitle": "코스 초대",
+    "emailCourseInvitesDesc": "선생님이 회원님을 코스에 초대할 때",
+    "emailActivityRemindersTitle": "활동 알림",
+    "emailActivityRemindersDesc": "시작한 활동이나 열려 있는 세션으로 돌아오도록 알려줍니다.",
+    "emailSuggestionsTitle": "제안",
+    "emailSuggestionsDesc": "다음에 연습할 내용에 대한 아이디어입니다.",
+    "emailClassMessagesTitle": "수업 메시지",
+    "emailClassMessagesDesc": "선생님이 주간 보고서와 같이 Pangea를 통해 보내는 메모입니다.",
+    "emailGettingStartedTitle": "시작하기",
+    "emailGettingStartedDesc": "계정을 설정하는 동안의 팁입니다.",
+    "emailProOffersTitle": "Pangea Pro 혜택",
+    "emailProOffersDesc": "Pangea Pro 체험 및 혜택입니다.",
+    "emailNewsTitle": "Pangea 소식",
+    "emailNewsDesc": "새로운 기능 및 공지사항입니다.",
+    "emailCourseSetupTitle": "코스 설정 도움말",
+    "emailCourseSetupDesc": "코스 생성 및 설정 지원",
+    "emailWeeklyClassReportTitle": "주간 수업 보고서",
+    "emailWeeklyClassReportDesc": "수업의 주간 요약입니다.",
+    "emailAccountAlwaysSent": "비밀번호 재설정과 같은 계정 관련 이메일은 항상 전송됩니다.",
+    "emailNoAddressTitle": "이 계정에 이메일 주소가 없습니다.",
+    "emailNoAddressBody": "다른 사람이 회원님에게 메시지를 보낼 때 알림과 같이 Pangea에서 이메일을 받으려면 이메일 주소를 추가하세요.",
+    "emailAddAddress": "이메일 주소 추가",
+    "emailUndeliverableTitle": "일부 이메일이 보류 중입니다",
+    "emailUndeliverableBody": "회원님의 주소로 대부분의 이메일 전송이 중단되었으므로, 아래에서 모든 항목이 켜지지 않을 수 있습니다. 주소가 잘못된 경우 변경하세요.",
+    "emailChangeAddress": "이메일 주소 변경",
+    "emailLoadErrorTitle": "이메일 설정을 로드할 수 없습니다.",
+    "emailLoadErrorBody": "연결을 확인하고 다시 시도하세요."
 }

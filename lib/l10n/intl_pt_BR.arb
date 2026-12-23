@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:05:35.631856",
+    "@@last_modified": "2026-12-23 14:41:14.207873",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -8051,11 +8051,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Ativar notificações por e-mail",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Análise de aprendizagem",
     "@learningAnalytics": {
         "type": "String",
@@ -8072,7 +8067,6 @@
     },
     "welcomeBackLogin": "Bem-vindo de volta! Você se conectou anteriormente com {platform}.",
     "emailLoginMethod": "email",
-    "clickToAddEmail": "Clique aqui para adicionar um endereço de e-mail.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8082,10 +8076,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10066,5 +10056,41 @@
     "proGiftUntil": "Seu até {date}",
     "proGiftNoEnd": "Seu para sempre, sem data de término",
     "showAllLevels": "Mostrar todos os níveis",
-    "noCoursesAtLevel": "Nenhum curso no nível {level} ainda."
+    "noCoursesAtLevel": "Nenhum curso no nível {level} ainda.",
+    "emailSentTo": "Enviado para {address}",
+    "emailGroupPeople": "Quando as pessoas entram em contato com você",
+    "emailGroupPangea": "Lembretes e notícias da Pangea",
+    "emailGroupTeachers": "Para professores",
+    "emailPauseAllTitle": "Pausar todos os lembretes e notícias",
+    "emailPauseAllDesc": "Você ainda receberá e-mails quando alguém escrever para você ou convidá-lo para um curso.",
+    "emailNotSentWhilePaused": "Não enviado enquanto pausado.",
+    "emailMissedMessagesTitle": "Mensagens perdidas",
+    "emailMissedMessagesDesc": "Quando alguém escreve para você e você não abriu o aplicativo.",
+    "emailCourseInvitesTitle": "Convites para cursos",
+    "emailCourseInvitesDesc": "Quando um professor convida você para um curso.",
+    "emailActivityRemindersTitle": "Lembretes de atividade",
+    "emailActivityRemindersDesc": "Um lembrete para retornar a uma atividade que você iniciou ou a uma sessão que está aberta.",
+    "emailSuggestionsTitle": "Sugestões",
+    "emailSuggestionsDesc": "Ideias para o que praticar em seguida.",
+    "emailClassMessagesTitle": "Mensagens da sua turma",
+    "emailClassMessagesDesc": "Notas que seu professor envia a você através da Pangea, como um relatório semanal.",
+    "emailGettingStartedTitle": "Primeiros passos",
+    "emailGettingStartedDesc": "Dicas enquanto você configura sua conta.",
+    "emailProOffersTitle": "Ofertas Pangea Pro",
+    "emailProOffersDesc": "Testes e ofertas para Pangea Pro.",
+    "emailNewsTitle": "Notícias da Pangea",
+    "emailNewsDesc": "Novos recursos e anúncios.",
+    "emailCourseSetupTitle": "Ajuda na configuração do curso",
+    "emailCourseSetupDesc": "Ajuda para criar e configurar um curso.",
+    "emailWeeklyClassReportTitle": "Relatório semanal da turma",
+    "emailWeeklyClassReportDesc": "Um resumo da semana da sua turma.",
+    "emailAccountAlwaysSent": "E-mails sobre sua conta, como redefinição de senha, são sempre enviados.",
+    "emailNoAddressTitle": "Nenhum endereço de e-mail nesta conta",
+    "emailNoAddressBody": "Adicione um endereço de e-mail para receber e-mails da Pangea, como uma nota quando alguém escrever para você.",
+    "emailAddAddress": "Adicionar endereço de e-mail",
+    "emailUndeliverableTitle": "Alguns e-mails estão em espera",
+    "emailUndeliverableBody": "Paramos de enviar a maioria dos e-mails para o seu endereço, então você pode não receber tudo o que está ativado abaixo. Se o endereço estiver incorreto, altere-o.",
+    "emailChangeAddress": "Alterar endereço de e-mail",
+    "emailLoadErrorTitle": "Não foi possível carregar suas configurações de e-mail",
+    "emailLoadErrorBody": "Verifique sua conexão e tente novamente."
 }

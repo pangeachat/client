@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-23 14:05:27.121970",
+    "@@last_modified": "2026-12-23 14:40:51.912564",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -8048,11 +8048,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Luba e-posti teavitused",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Õppimise analüüs",
     "@learningAnalytics": {
         "type": "String",
@@ -8069,7 +8064,6 @@
     },
     "welcomeBackLogin": "Tere tagasi! Te olete varem sisse loginud {platform} kaudu.",
     "emailLoginMethod": "e-post",
-    "clickToAddEmail": "Klõpsake siia, et lisada e-posti aadress.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8079,10 +8073,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10063,5 +10053,41 @@
     "proGiftUntil": "Sinu kuni {date}",
     "proGiftNoEnd": "Sinu jäädavalt, ilma lõppkuupäevata",
     "showAllLevels": "Näita kõiki tasemeid",
-    "noCoursesAtLevel": "Tasemel {level} pole veel kursuseid."
+    "noCoursesAtLevel": "Tasemel {level} pole veel kursuseid.",
+    "emailSentTo": "Saadetud aadressile {address}",
+    "emailGroupPeople": "Kui inimesed teiega ühendust võtavad",
+    "emailGroupPangea": "Meeldetuletused ja uudised Pangealt",
+    "emailGroupTeachers": "Õpetajatele",
+    "emailPauseAllTitle": "Peata kõik meeldetuletused ja uudised",
+    "emailPauseAllDesc": "Saate endiselt e-kirju, kui keegi teile kirjutab või teid kursusele kutsub.",
+    "emailNotSentWhilePaused": "Peatamise ajal ei saadeta.",
+    "emailMissedMessagesTitle": "Vastamata sõnumid",
+    "emailMissedMessagesDesc": "Kui keegi teile kirjutab ja te pole rakendust avanud.",
+    "emailCourseInvitesTitle": "Kursuse kutsed",
+    "emailCourseInvitesDesc": "Kui õpetaja kutsub teid kursusele.",
+    "emailActivityRemindersTitle": "Tegevuse meeldetuletused",
+    "emailActivityRemindersDesc": "Meeldetuletus naasta alustatud tegevuse või avatud seansi juurde.",
+    "emailSuggestionsTitle": "Soovitused",
+    "emailSuggestionsDesc": "Ideed, mida järgmiseks harjutada.",
+    "emailClassMessagesTitle": "Sõnumid teie klassist",
+    "emailClassMessagesDesc": "Märkused, mille õpetaja teile Pangea kaudu saadab, näiteks iganädalane aruanne.",
+    "emailGettingStartedTitle": "Alustamine",
+    "emailGettingStartedDesc": "Nõuanded konto seadistamisel.",
+    "emailProOffersTitle": "Pangea Pro pakkumised",
+    "emailProOffersDesc": "Pangea Pro prooviversioonid ja pakkumised.",
+    "emailNewsTitle": "Uudised Pangealt",
+    "emailNewsDesc": "Uued funktsioonid ja teadaanded.",
+    "emailCourseSetupTitle": "Kursuse seadistamise abi",
+    "emailCourseSetupDesc": "Abi kursuse loomisel ja seadistamisel.",
+    "emailWeeklyClassReportTitle": "Iganädalane klassi aruanne",
+    "emailWeeklyClassReportDesc": "Teie klassi nädala kokkuvõte.",
+    "emailAccountAlwaysSent": "Teie konto kohta käivad e-kirjad, näiteks parooli lähtestamine, saadetakse alati.",
+    "emailNoAddressTitle": "Sellel kontol pole e-posti aadressi",
+    "emailNoAddressBody": "Lisage e-posti aadress, et saada Pangealt e-kirju, näiteks teade, kui keegi teile kirjutab.",
+    "emailAddAddress": "Lisa e-posti aadress",
+    "emailUndeliverableTitle": "Mõned e-kirjad on ootel",
+    "emailUndeliverableBody": "Oleme peatanud enamiku e-kirjade saatmise teie aadressile, seega ei pruugi te kõike allpool sisselülitatut kätte saada. Kui aadress on vale, muutke seda.",
+    "emailChangeAddress": "Muuda e-posti aadressi",
+    "emailLoadErrorTitle": "Me ei saanud teie e-posti seadeid laadida",
+    "emailLoadErrorBody": "Kontrollige oma ühendust ja proovige uuesti."
 }

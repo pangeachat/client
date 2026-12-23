@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:05:29.038694",
+    "@@last_modified": "2026-12-23 14:40:55.139801",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -8959,11 +8959,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "אפשר התראות דוא\"ל",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "אנליטיקה של למידה",
     "@learningAnalytics": {
         "type": "String",
@@ -8980,7 +8975,6 @@
     },
     "welcomeBackLogin": "ברוך שובך! נכנסת בעבר עם {platform}.",
     "emailLoginMethod": "דוא\"ל",
-    "clickToAddEmail": "לחץ כאן כדי להוסיף כתובת דוא\"ל.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8990,10 +8984,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10974,5 +10964,41 @@
     "proGiftUntil": "שלך עד ה-{date}",
     "proGiftNoEnd": "שלך לתמיד, ללא תאריך סיום",
     "showAllLevels": "הצג את כל הרמות",
-    "noCoursesAtLevel": "אין עדיין קורסים ברמה {level}."
+    "noCoursesAtLevel": "אין עדיין קורסים ברמה {level}.",
+    "emailSentTo": "נשלח אל {address}",
+    "emailGroupPeople": "כשמגיעים אליך אנשים",
+    "emailGroupPangea": "תזכורות וחדשות מפנגיאה",
+    "emailGroupTeachers": "למורים",
+    "emailPauseAllTitle": "השהה את כל התזכורות והחדשות",
+    "emailPauseAllDesc": "עדיין תקבל אימייל כשמישהו כותב לך או מזמין אותך לקורס.",
+    "emailNotSentWhilePaused": "לא נשלח בזמן שהושהה.",
+    "emailMissedMessagesTitle": "הודעות שלא נקראו",
+    "emailMissedMessagesDesc": "כשמישהו כותב לך ולא פתחת את האפליקציה.",
+    "emailCourseInvitesTitle": "הזמנות לקורסים",
+    "emailCourseInvitesDesc": "כשמורה מזמין אותך לקורס.",
+    "emailActivityRemindersTitle": "תזכורות לפעילות",
+    "emailActivityRemindersDesc": "דחיפה לחזור לפעילות שהתחלת או למפגש פתוח.",
+    "emailSuggestionsTitle": "הצעות",
+    "emailSuggestionsDesc": "רעיונות למה לתרגל הלאה.",
+    "emailClassMessagesTitle": "הודעות מהכיתה שלך",
+    "emailClassMessagesDesc": "הערות שהמורה שלך שולח לך דרך פנגיאה, כגון דוח שבועי.",
+    "emailGettingStartedTitle": "תחילת העבודה",
+    "emailGettingStartedDesc": "טיפים בזמן שאתה מגדיר את חשבונך.",
+    "emailProOffersTitle": "הצעות Pangea Pro",
+    "emailProOffersDesc": "ניסיונות והצעות עבור Pangea Pro.",
+    "emailNewsTitle": "חדשות מפנגיאה",
+    "emailNewsDesc": "תכונות חדשות והודעות.",
+    "emailCourseSetupTitle": "עזרה בהגדרת קורס",
+    "emailCourseSetupDesc": "עזרה ביצירת קורס ובהגדרתו.",
+    "emailWeeklyClassReportTitle": "דוח כיתה שבועי",
+    "emailWeeklyClassReportDesc": "סיכום השבוע של הכיתה שלך.",
+    "emailAccountAlwaysSent": "אימיילים לגבי חשבונך, כגון איפוס סיסמה, נשלחים תמיד.",
+    "emailNoAddressTitle": "אין כתובת אימייל בחשבון זה",
+    "emailNoAddressBody": "הוסף כתובת אימייל כדי לקבל אימייל מפנגיאה, כגון הערה כשמישהו כותב לך.",
+    "emailAddAddress": "הוסף כתובת אימייל",
+    "emailUndeliverableTitle": "חלק מהאימיילים בהמתנה",
+    "emailUndeliverableBody": "הפסקנו לשלוח את רוב האימיילים לכתובת שלך, כך שייתכן שלא תקבל את כל מה שמופעל למטה. אם הכתובת שגויה, שנה אותה.",
+    "emailChangeAddress": "שנה כתובת אימייל",
+    "emailLoadErrorTitle": "לא הצלחנו לטעון את הגדרות האימייל שלך",
+    "emailLoadErrorBody": "בדוק את החיבור שלך ונסה שוב."
 }

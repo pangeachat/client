@@ -4964,7 +4964,6 @@
     "notificationDeviceSubtitle": "View and manage devices that send you push notifications.",
     "notificationRuleDM": "Direct Message",
     "notificationRuleDMDescription": "Notifies the user about messages in direct message rooms.",
-    "enableEmailNotifications": "Enable email notifications",
     "learningAnalytics": "Learning analytics",
     "searchLanguagesHint": "Search languages",
     "switchLanguageChipLabel": "Switch to {language}",
@@ -4996,7 +4995,6 @@
         }
     },
     "emailLoginMethod": "email",
-    "clickToAddEmail": "Click here to add an email address.",
     "clickToLogin": "Click here to sign back in.",
     "spanTypeDefinition": "Definition",
     "spanTypeVerbConjugation": "Verb Conjugation",
@@ -7375,5 +7373,115 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "emailSentTo": "Sent to {address}",
+    "@emailSentTo": {
+        "description": "Under the Email heading in notification settings. {address} is the account's email address.",
+        "placeholders": {
+            "address": {
+                "type": "String"
+            }
+        }
+    },
+    "emailGroupPeople": "When people reach you",
+    "@emailGroupPeople": {
+        "description": "Heading over the email switches for mail caused by another person, such as a missed message."
+    },
+    "emailGroupPangea": "Reminders and news from Pangea",
+    "@emailGroupPangea": {
+        "description": "Heading over the email switches for mail Pangea sends by itself."
+    },
+    "emailGroupTeachers": "For teachers",
+    "@emailGroupTeachers": {
+        "description": "Heading over the email switches that only a course's teacher gets."
+    },
+    "emailPauseAllTitle": "Pause all reminders and news",
+    "@emailPauseAllTitle": {
+        "description": "Switch that stops every reminder and news email at once."
+    },
+    "emailPauseAllDesc": "You still get email when someone writes to you or invites you to a course.",
+    "@emailPauseAllDesc": {
+        "description": "Under the pause switch in email settings."
+    },
+    "emailNotSentWhilePaused": "Not sent while paused.",
+    "@emailNotSentWhilePaused": {
+        "description": "Shown under an email switch that the pause switch has turned off."
+    },
+    "emailMissedMessagesTitle": "Missed messages",
+    "@emailMissedMessagesTitle": {
+        "description": "Email switch: mail about chat messages the person has not read."
+    },
+    "emailMissedMessagesDesc": "When someone writes to you and you haven't opened the app.",
+    "emailCourseInvitesTitle": "Course invitations",
+    "@emailCourseInvitesTitle": {
+        "description": "Email switch: mail inviting the person to a course."
+    },
+    "emailCourseInvitesDesc": "When a teacher invites you to a course.",
+    "emailActivityRemindersTitle": "Activity reminders",
+    "@emailActivityRemindersTitle": {
+        "description": "Email switch: reminders about conversation activities."
+    },
+    "emailActivityRemindersDesc": "A nudge to come back to an activity you started or a session that is open.",
+    "emailSuggestionsTitle": "Suggestions",
+    "@emailSuggestionsTitle": {
+        "description": "Email switch: suggestions of what to practice."
+    },
+    "emailSuggestionsDesc": "Ideas for what to practice next.",
+    "emailClassMessagesTitle": "Messages from your class",
+    "@emailClassMessagesTitle": {
+        "description": "Email switch: notes a teacher sends a student through Pangea."
+    },
+    "emailClassMessagesDesc": "Notes your teacher sends you through Pangea, such as a weekly report.",
+    "emailGettingStartedTitle": "Getting started",
+    "@emailGettingStartedTitle": {
+        "description": "Email switch: tips sent to a new account."
+    },
+    "emailGettingStartedDesc": "Tips while you set up your account.",
+    "emailProOffersTitle": "Pangea Pro offers",
+    "@emailProOffersTitle": {
+        "description": "Email switch: offers for the paid plan, Pangea Pro."
+    },
+    "emailProOffersDesc": "Trials and offers for Pangea Pro.",
+    "emailNewsTitle": "News from Pangea",
+    "@emailNewsTitle": {
+        "description": "Email switch: product news."
+    },
+    "emailNewsDesc": "New features and announcements.",
+    "emailCourseSetupTitle": "Course setup help",
+    "@emailCourseSetupTitle": {
+        "description": "Email switch, teachers only: reminders to finish setting up a course."
+    },
+    "emailCourseSetupDesc": "Help with creating a course and setting it up.",
+    "emailWeeklyClassReportTitle": "Weekly class report",
+    "@emailWeeklyClassReportTitle": {
+        "description": "Email switch, teachers only: a weekly summary of the class."
+    },
+    "emailWeeklyClassReportDesc": "A summary of your class's week.",
+    "emailAccountAlwaysSent": "Email about your account, such as a password reset, is always sent.",
+    "@emailAccountAlwaysSent": {
+        "description": "Note under the email switches."
+    },
+    "emailNoAddressTitle": "No email address on this account",
+    "@emailNoAddressTitle": {
+        "description": "Shown in email settings when the account has no email address."
+    },
+    "emailNoAddressBody": "Add an email address to get email from Pangea, such as a note when someone writes to you.",
+    "emailAddAddress": "Add email address",
+    "@emailAddAddress": {
+        "description": "Button that opens the page for adding an email address."
+    },
+    "emailUndeliverableTitle": "Some email is on hold",
+    "@emailUndeliverableTitle": {
+        "description": "Warning in email settings when mail to the account's address fails."
+    },
+    "emailUndeliverableBody": "We have stopped sending most email to your address, so you may not get everything switched on below. If the address is wrong, change it.",
+    "emailChangeAddress": "Change email address",
+    "@emailChangeAddress": {
+        "description": "Button that opens the page for changing the email address."
+    },
+    "emailLoadErrorTitle": "We couldn't load your email settings",
+    "@emailLoadErrorTitle": {
+        "description": "Shown in place of the email switches when they could not be loaded."
+    },
+    "emailLoadErrorBody": "Check your connection and try again."
 }

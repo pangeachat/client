@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:05:38.090434",
+    "@@last_modified": "2026-12-23 14:41:20.354505",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -8563,11 +8563,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Aktivera e-postaviseringar",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Lärandeanalys",
     "@learningAnalytics": {
         "type": "String",
@@ -8584,7 +8579,6 @@
     },
     "welcomeBackLogin": "Välkommen tillbaka! Du har tidigare loggat in med {platform}.",
     "emailLoginMethod": "e-post",
-    "clickToAddEmail": "Klicka här för att lägga till en e-postadress.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8594,10 +8588,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10578,5 +10568,41 @@
     "proGiftUntil": "Din till {date}",
     "proGiftNoEnd": "Din att behålla, utan slutdatum",
     "showAllLevels": "Visa alla nivåer",
-    "noCoursesAtLevel": "Inga kurser på nivå {level} ännu."
+    "noCoursesAtLevel": "Inga kurser på nivå {level} ännu.",
+    "emailSentTo": "Skickat till {address}",
+    "emailGroupPeople": "När folk kontaktar dig",
+    "emailGroupPangea": "Påminnelser och nyheter från Pangea",
+    "emailGroupTeachers": "För lärare",
+    "emailPauseAllTitle": "Pausa alla påminnelser och nyheter",
+    "emailPauseAllDesc": "Du får fortfarande e-post när någon skriver till dig eller bjuder in dig till en kurs.",
+    "emailNotSentWhilePaused": "Skickas inte när pausad.",
+    "emailMissedMessagesTitle": "Missade meddelanden",
+    "emailMissedMessagesDesc": "När någon skriver till dig och du inte har öppnat appen.",
+    "emailCourseInvitesTitle": "Kursinbjudningar",
+    "emailCourseInvitesDesc": "När en lärare bjuder in dig till en kurs.",
+    "emailActivityRemindersTitle": "Aktivitetspåminnelser",
+    "emailActivityRemindersDesc": "En påminnelse om att återgå till en aktivitet du påbörjat eller en session som är öppen.",
+    "emailSuggestionsTitle": "Förslag",
+    "emailSuggestionsDesc": "Idéer för vad du ska öva på härnäst.",
+    "emailClassMessagesTitle": "Meddelanden från din klass",
+    "emailClassMessagesDesc": "Anteckningar din lärare skickar till dig via Pangea, till exempel en veckorapport.",
+    "emailGettingStartedTitle": "Komma igång",
+    "emailGettingStartedDesc": "Tips medan du ställer in ditt konto.",
+    "emailProOffersTitle": "Pangea Pro-erbjudanden",
+    "emailProOffersDesc": "Provperioder och erbjudanden för Pangea Pro.",
+    "emailNewsTitle": "Nyheter från Pangea",
+    "emailNewsDesc": "Nya funktioner och meddelanden.",
+    "emailCourseSetupTitle": "Hjälp med kursinställningar",
+    "emailCourseSetupDesc": "Hjälp med att skapa och konfigurera en kurs.",
+    "emailWeeklyClassReportTitle": "Veckorapport för klassen",
+    "emailWeeklyClassReportDesc": "En sammanfattning av din klass vecka.",
+    "emailAccountAlwaysSent": "E-post om ditt konto, till exempel en återställning av lösenord, skickas alltid.",
+    "emailNoAddressTitle": "Ingen e-postadress på detta konto",
+    "emailNoAddressBody": "Lägg till en e-postadress för att få e-post från Pangea, till exempel en notis när någon skriver till dig.",
+    "emailAddAddress": "Lägg till e-postadress",
+    "emailUndeliverableTitle": "Vissa e-postmeddelanden är pausade",
+    "emailUndeliverableBody": "Vi har slutat skicka de flesta e-postmeddelanden till din adress, så du kanske inte får allt som aktiveras nedan. Om adressen är felaktig, ändra den.",
+    "emailChangeAddress": "Ändra e-postadress",
+    "emailLoadErrorTitle": "Vi kunde inte ladda dina e-postinställningar",
+    "emailLoadErrorBody": "Kontrollera din anslutning och försök igen."
 }

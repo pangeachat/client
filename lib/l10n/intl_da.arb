@@ -1296,7 +1296,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-23 14:05:26.511833",
+    "@@last_modified": "2026-12-23 14:40:48.826745",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -8965,11 +8965,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Aktivér e-mail-notifikationer",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Læring analytics",
     "@learningAnalytics": {
         "type": "String",
@@ -8986,7 +8981,6 @@
     },
     "welcomeBackLogin": "Velkommen tilbage! Du har tidligere logget ind med {platform}.",
     "emailLoginMethod": "email",
-    "clickToAddEmail": "Klik her for at tilføje en e-mailadresse.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8996,10 +8990,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10980,5 +10970,41 @@
     "proGiftUntil": "Din indtil {date}",
     "proGiftNoEnd": "Din for altid, uden udløbsdato",
     "showAllLevels": "Vis alle niveauer",
-    "noCoursesAtLevel": "Ingen kurser på niveau {level} endnu."
+    "noCoursesAtLevel": "Ingen kurser på niveau {level} endnu.",
+    "emailSentTo": "Sendt til {address}",
+    "emailGroupPeople": "Når folk kontakter dig",
+    "emailGroupPangea": "Påmindelser og nyheder fra Pangea",
+    "emailGroupTeachers": "Til undervisere",
+    "emailPauseAllTitle": "Sæt alle påmindelser og nyheder på pause",
+    "emailPauseAllDesc": "Du modtager stadig e-mail, når nogen skriver til dig eller inviterer dig til et kursus.",
+    "emailNotSentWhilePaused": "Sendes ikke, mens den er sat på pause.",
+    "emailMissedMessagesTitle": "Gåede beskeder",
+    "emailMissedMessagesDesc": "Når nogen skriver til dig, og du ikke har åbnet appen.",
+    "emailCourseInvitesTitle": "Kursusinvitationer",
+    "emailCourseInvitesDesc": "Når en underviser inviterer dig til et kursus.",
+    "emailActivityRemindersTitle": "Aktivitetspåmindelser",
+    "emailActivityRemindersDesc": "Et puf til at vende tilbage til en aktivitet, du startede, eller en session, der er åben.",
+    "emailSuggestionsTitle": "Forslag",
+    "emailSuggestionsDesc": "Idéer til, hvad du skal øve dig på næste gang.",
+    "emailClassMessagesTitle": "Beskeder fra din klasse",
+    "emailClassMessagesDesc": "Noter din underviser sender dig via Pangea, f.eks. en ugentlig rapport.",
+    "emailGettingStartedTitle": "Kom godt i gang",
+    "emailGettingStartedDesc": "Tips, mens du opretter din konto.",
+    "emailProOffersTitle": "Pangea Pro-tilbud",
+    "emailProOffersDesc": "Prøveperioder og tilbud på Pangea Pro.",
+    "emailNewsTitle": "Nyheder fra Pangea",
+    "emailNewsDesc": "Nye funktioner og meddelelser.",
+    "emailCourseSetupTitle": "Hjælp til kursusopsætning",
+    "emailCourseSetupDesc": "Hjælp til at oprette et kursus og sætte det op.",
+    "emailWeeklyClassReportTitle": "Ugentlig klasserapport",
+    "emailWeeklyClassReportDesc": "Et resumé af din klasses uge.",
+    "emailAccountAlwaysSent": "E-mails om din konto, f.eks. nulstilling af adgangskode, sendes altid.",
+    "emailNoAddressTitle": "Ingen e-mailadresse på denne konto",
+    "emailNoAddressBody": "Tilføj en e-mailadresse for at modtage e-mails fra Pangea, f.eks. en note, når nogen skriver til dig.",
+    "emailAddAddress": "Tilføj e-mailadresse",
+    "emailUndeliverableTitle": "Nogle e-mails er sat på pause",
+    "emailUndeliverableBody": "Vi er stoppet med at sende de fleste e-mails til din adresse, så du får muligvis ikke alt slået til nedenfor. Hvis adressen er forkert, skal du ændre den.",
+    "emailChangeAddress": "Skift e-mailadresse",
+    "emailLoadErrorTitle": "Vi kunne ikke indlæse dine e-mailindstillinger",
+    "emailLoadErrorBody": "Tjek din forbindelse, og prøv igen."
 }

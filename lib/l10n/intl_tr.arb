@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-23 14:05:38.853097",
+    "@@last_modified": "2026-12-23 14:41:22.723702",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -8349,11 +8349,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "E-posta bildirimlerini etkinleştir",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Öğrenme analitiği",
     "@learningAnalytics": {
         "type": "String",
@@ -8370,7 +8365,6 @@
     },
     "welcomeBackLogin": "Hoş geldin! Daha önce {platform} ile oturum açtın.",
     "emailLoginMethod": "e-posta",
-    "clickToAddEmail": "Bir e-posta adresi eklemek için buraya tıklayın.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8380,10 +8374,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10364,5 +10354,41 @@
     "proGiftUntil": "{date} tarihine kadar sizin",
     "proGiftNoEnd": "Sonsuza dek sizin",
     "showAllLevels": "Tüm seviyeleri göster",
-    "noCoursesAtLevel": "{level} seviyesinde henüz kurs yok."
+    "noCoursesAtLevel": "{level} seviyesinde henüz kurs yok.",
+    "emailSentTo": "{address} adresine gönderildi",
+    "emailGroupPeople": "Kişiler size ulaştığında",
+    "emailGroupPangea": "Pangea'dan hatırlatıcılar ve haberler",
+    "emailGroupTeachers": "Öğretmenler için",
+    "emailPauseAllTitle": "Tüm hatırlatıcıları ve haberleri duraklat",
+    "emailPauseAllDesc": "Biri size yazdığında veya sizi bir kursa davet ettiğinde yine de e-posta alırsınız.",
+    "emailNotSentWhilePaused": "Duraklatıldığında gönderilmez.",
+    "emailMissedMessagesTitle": "Cevapsız mesajlar",
+    "emailMissedMessagesDesc": "Biri size yazdığında ve uygulamayı açmadığınızda.",
+    "emailCourseInvitesTitle": "Kurs davetleri",
+    "emailCourseInvitesDesc": "Bir öğretmen sizi bir kursa davet ettiğinde.",
+    "emailActivityRemindersTitle": "Etkinlik hatırlatıcıları",
+    "emailActivityRemindersDesc": "Başladığınız bir etkinliğe veya açık olan bir oturuma geri dönmeniz için bir hatırlatma.",
+    "emailSuggestionsTitle": "Öneriler",
+    "emailSuggestionsDesc": "Sırada ne pratik edeceğinize dair fikirler.",
+    "emailClassMessagesTitle": "Sınıfınızdan mesajlar",
+    "emailClassMessagesDesc": "Öğretmeninizin Pangea aracılığıyla size gönderdiği haftalık rapor gibi notlar.",
+    "emailGettingStartedTitle": "Başlarken",
+    "emailGettingStartedDesc": "Hesabınızı kurarken ipuçları.",
+    "emailProOffersTitle": "Pangea Pro teklifleri",
+    "emailProOffersDesc": "Pangea Pro için denemeler ve teklifler.",
+    "emailNewsTitle": "Pangea'dan haberler",
+    "emailNewsDesc": "Yeni özellikler ve duyurular.",
+    "emailCourseSetupTitle": "Kurs kurulum yardımı",
+    "emailCourseSetupDesc": "Bir kurs oluşturma ve kurma konusunda yardım alın.",
+    "emailWeeklyClassReportTitle": "Haftalık sınıf raporu",
+    "emailWeeklyClassReportDesc": "Sınıfınızın haftasının bir özeti.",
+    "emailAccountAlwaysSent": "Şifre sıfırlama gibi hesabınızla ilgili e-postalar her zaman gönderilir.",
+    "emailNoAddressTitle": "Bu hesapta e-posta adresi yok",
+    "emailNoAddressBody": "Biri size yazdığında bir not gibi Pangea'dan e-posta almak için bir e-posta adresi ekleyin.",
+    "emailAddAddress": "E-posta adresi ekle",
+    "emailUndeliverableTitle": "Bazı e-postalar beklemede",
+    "emailUndeliverableBody": "Adresinize çoğu e-postayı göndermeyi durdurduk, bu nedenle aşağıda etkinleştirilen her şeyi alamayabilirsiniz. Adres yanlışsa, değiştirin.",
+    "emailChangeAddress": "E-posta adresini değiştir",
+    "emailLoadErrorTitle": "E-posta ayarlarınızı yükleyemedik",
+    "emailLoadErrorBody": "Bağlantınızı kontrol edin ve tekrar deneyin."
 }

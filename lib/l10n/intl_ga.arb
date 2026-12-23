@@ -3511,7 +3511,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-23 14:05:28.523167",
+    "@@last_modified": "2026-12-23 14:40:55.799912",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -8062,11 +8062,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Cuir ar siúl fógraí ríomhphoist",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Anailísíocht foghlama",
     "@learningAnalytics": {
         "type": "String",
@@ -8083,7 +8078,6 @@
     },
     "welcomeBackLogin": "Fáilte ar ais! Sínigh isteach roimhe seo le {platform}.",
     "emailLoginMethod": "ríomhphost",
-    "clickToAddEmail": "Cliceáil anseo chun seoladh ríomhphoist a chur leis.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8093,10 +8087,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10077,5 +10067,41 @@
     "proGiftUntil": "Leatsa go dtí {date}",
     "proGiftNoEnd": "Leatsa go deo, gan dáta deiridh",
     "showAllLevels": "Taispeáin gach leibhéal",
-    "noCoursesAtLevel": "Níl aon chúrsaí ag {level} fós."
+    "noCoursesAtLevel": "Níl aon chúrsaí ag {level} fós.",
+    "emailSentTo": "Seolta chuig {address}",
+    "emailGroupPeople": "Nuair a shroicheann daoine thú",
+    "emailGroupPangea": "Meabhrúcháin agus nuacht ó Pangea",
+    "emailGroupTeachers": "Do mhúinteoirí",
+    "emailPauseAllTitle": "Cuir gach meabhrúchán agus nuacht ar sos",
+    "emailPauseAllDesc": "Faigheann tú ríomhphost fós nuair a scríobhann duine éigin chugat nó nuair a thugann sé cuireadh duit chuig cúrsa.",
+    "emailNotSentWhilePaused": "Ní sheoltar é nuair atá sé ar sos.",
+    "emailMissedMessagesTitle": "Teachtaireachtaí caillte",
+    "emailMissedMessagesDesc": "Nuair a scríobhann duine éigin chugat agus nár oscail tú an aip.",
+    "emailCourseInvitesTitle": "Cuirí cúrsa",
+    "emailCourseInvitesDesc": "Nuair a thugann múinteoir cuireadh duit chuig cúrsa.",
+    "emailActivityRemindersTitle": "Meabhrúcháin gníomhaíochta",
+    "emailActivityRemindersDesc": "Spreagadh chun filleadh ar ghníomhaíocht a thosaigh tú nó ar sheisiún atá oscailte.",
+    "emailSuggestionsTitle": "Moltaí",
+    "emailSuggestionsDesc": "Smaointe maidir le cad ba cheart a chleachtadh ina dhiaidh sin.",
+    "emailClassMessagesTitle": "Teachtaireachtaí ó do rang",
+    "emailClassMessagesDesc": "Nótaí a sheolann do mhúinteoir chugat trí Pangea, amhail tuarascáil sheachtainiúil.",
+    "emailGettingStartedTitle": "Ag tosú",
+    "emailGettingStartedDesc": "Leideanna agus tú ag socrú do chuntais.",
+    "emailProOffersTitle": "Tairiscintí Pangea Pro",
+    "emailProOffersDesc": "Trialacha agus tairiscintí do Pangea Pro.",
+    "emailNewsTitle": "Nuacht ó Pangea",
+    "emailNewsDesc": "Gnéithe nua agus fógraí.",
+    "emailCourseSetupTitle": "Cabhair le socrú cúrsa",
+    "emailCourseSetupDesc": "Cabhair le cúrsa a chruthú agus a shocrú.",
+    "emailWeeklyClassReportTitle": "Tuarascáil ranga sheachtainiúil",
+    "emailWeeklyClassReportDesc": "Achoimre ar sheachtain do ranga.",
+    "emailAccountAlwaysSent": "Seoltar ríomhphost faoi do chuntas i gcónaí, amhail athshocrú pasfhocail.",
+    "emailNoAddressTitle": "Níl aon seoladh ríomhphoist ar an gcuntas seo",
+    "emailNoAddressBody": "Cuir seoladh ríomhphoist leis chun ríomhphost a fháil ó Pangea, amhail nóta nuair a scríobhann duine éigin chugat.",
+    "emailAddAddress": "Cuir seoladh ríomhphoist leis",
+    "emailUndeliverableTitle": "Tá roinnt ríomhphoist ar feitheamh",
+    "emailUndeliverableBody": "Tá stop curtha againn le formhór na ríomhphoist a sheoladh chuig do sheoladh, mar sin b'fhéidir nach bhfaighidh tú gach rud atá curtha ar siúl thíos. Má tá an seoladh mícheart, athraigh é.",
+    "emailChangeAddress": "Athraigh seoladh ríomhphoist",
+    "emailLoadErrorTitle": "Níorbh fhéidir linn do shocruithe ríomhphoist a luchtú",
+    "emailLoadErrorBody": "Seiceáil do nasc agus bain triail eile as."
 }

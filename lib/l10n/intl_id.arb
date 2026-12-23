@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:05:30.925277",
+    "@@last_modified": "2026-12-23 14:40:57.909187",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -8124,11 +8124,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Aktifkan notifikasi email",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Analitik pembelajaran",
     "@learningAnalytics": {
         "type": "String",
@@ -8145,7 +8140,6 @@
     },
     "welcomeBackLogin": "Selamat datang kembali! Anda sebelumnya masuk dengan {platform}.",
     "emailLoginMethod": "email",
-    "clickToAddEmail": "Klik di sini untuk menambahkan alamat email.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8155,10 +8149,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10139,5 +10129,41 @@
     "proGiftUntil": "Milik Anda hingga {date}",
     "proGiftNoEnd": "Milik Anda selamanya, tanpa tanggal kedaluwarsa",
     "showAllLevels": "Tampilkan semua level",
-    "noCoursesAtLevel": "Belum ada kursus di level {level}."
+    "noCoursesAtLevel": "Belum ada kursus di level {level}.",
+    "emailSentTo": "Dikirim ke {address}",
+    "emailGroupPeople": "Saat orang menghubungi Anda",
+    "emailGroupPangea": "Pengingat dan berita dari Pangea",
+    "emailGroupTeachers": "Untuk pengajar",
+    "emailPauseAllTitle": "Jeda semua pengingat dan berita",
+    "emailPauseAllDesc": "Anda masih akan menerima email saat seseorang menulis kepada Anda atau mengundang Anda ke kursus.",
+    "emailNotSentWhilePaused": "Tidak dikirim saat dijeda.",
+    "emailMissedMessagesTitle": "Pesan yang terlewat",
+    "emailMissedMessagesDesc": "Saat seseorang menulis kepada Anda dan Anda belum membuka aplikasi.",
+    "emailCourseInvitesTitle": "Undangan kursus",
+    "emailCourseInvitesDesc": "Saat pengajar mengundang Anda ke kursus.",
+    "emailActivityRemindersTitle": "Pengingat aktivitas",
+    "emailActivityRemindersDesc": "Dorongan untuk kembali ke aktivitas yang Anda mulai atau sesi yang terbuka.",
+    "emailSuggestionsTitle": "Saran",
+    "emailSuggestionsDesc": "Ide untuk apa yang akan dipraktikkan selanjutnya.",
+    "emailClassMessagesTitle": "Pesan dari kelas Anda",
+    "emailClassMessagesDesc": "Catatan yang dikirim pengajar kepada Anda melalui Pangea, seperti laporan mingguan.",
+    "emailGettingStartedTitle": "Memulai",
+    "emailGettingStartedDesc": "Tips saat Anda menyiapkan akun Anda.",
+    "emailProOffersTitle": "Penawaran Pangea Pro",
+    "emailProOffersDesc": "Uji coba dan penawaran untuk Pangea Pro.",
+    "emailNewsTitle": "Berita dari Pangea",
+    "emailNewsDesc": "Fitur dan pengumuman baru.",
+    "emailCourseSetupTitle": "Bantuan pengaturan kursus",
+    "emailCourseSetupDesc": "Bantuan untuk membuat dan menyiapkan kursus.",
+    "emailWeeklyClassReportTitle": "Laporan kelas mingguan",
+    "emailWeeklyClassReportDesc": "Ringkasan minggu kelas Anda.",
+    "emailAccountAlwaysSent": "Email tentang akun Anda, seperti pengaturan ulang kata sandi, selalu dikirim.",
+    "emailNoAddressTitle": "Tidak ada alamat email di akun ini",
+    "emailNoAddressBody": "Tambahkan alamat email untuk menerima email dari Pangea, seperti catatan saat seseorang menulis kepada Anda.",
+    "emailAddAddress": "Tambahkan alamat email",
+    "emailUndeliverableTitle": "Beberapa email ditahan",
+    "emailUndeliverableBody": "Kami telah berhenti mengirim sebagian besar email ke alamat Anda, jadi Anda mungkin tidak mendapatkan semua yang diaktifkan di bawah ini. Jika alamatnya salah, ubah.",
+    "emailChangeAddress": "Ubah alamat email",
+    "emailLoadErrorTitle": "Kami tidak dapat memuat pengaturan email Anda",
+    "emailLoadErrorBody": "Periksa koneksi Anda dan coba lagi."
 }

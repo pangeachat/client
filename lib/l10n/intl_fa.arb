@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:05:27.822456",
+    "@@last_modified": "2026-12-23 14:40:52.129575",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -8139,11 +8139,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "فعال‌سازی اعلان‌های ایمیلی",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "تحلیل یادگیری",
     "@learningAnalytics": {
         "type": "String",
@@ -8160,7 +8155,6 @@
     },
     "welcomeBackLogin": "خوش آمدید! شما قبلاً با {platform} وارد شده‌اید.",
     "emailLoginMethod": "ایمیل",
-    "clickToAddEmail": "اینجا کلیک کنید تا یک آدرس ایمیل اضافه کنید.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8170,10 +8164,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10154,5 +10144,41 @@
     "proGiftUntil": "مال شما تا {date}",
     "proGiftNoEnd": "مال شماست، بدون تاریخ انقضا",
     "showAllLevels": "نمایش همه سطوح",
-    "noCoursesAtLevel": "هنوز هیچ دوره‌ای در سطح {level} وجود ندارد."
+    "noCoursesAtLevel": "هنوز هیچ دوره‌ای در سطح {level} وجود ندارد.",
+    "emailSentTo": "ارسال شده به {address}",
+    "emailGroupPeople": "وقتی افراد با شما تماس می‌گیرند",
+    "emailGroupPangea": "یادآوری‌ها و اخبار از Pangea",
+    "emailGroupTeachers": "برای معلمان",
+    "emailPauseAllTitle": "توقف همه یادآوری‌ها و اخبار",
+    "emailPauseAllDesc": "همچنان وقتی کسی به شما پیام می‌دهد یا شما را به دوره‌ای دعوت می‌کند، ایمیل دریافت خواهید کرد.",
+    "emailNotSentWhilePaused": "در حالت توقف ارسال نمی‌شود.",
+    "emailMissedMessagesTitle": "پیام‌های از دست رفته",
+    "emailMissedMessagesDesc": "وقتی کسی به شما پیام می‌دهد و شما برنامه را باز نکرده‌اید.",
+    "emailCourseInvitesTitle": "دعوت‌نامه‌های دوره",
+    "emailCourseInvitesDesc": "وقتی معلمی شما را به دوره‌ای دعوت می‌کند.",
+    "emailActivityRemindersTitle": "یادآوری‌های فعالیت",
+    "emailActivityRemindersDesc": "یادآوری برای بازگشت به فعالیتی که شروع کرده‌اید یا جلسه‌ای که باز است.",
+    "emailSuggestionsTitle": "پیشنهادات",
+    "emailSuggestionsDesc": "ایده‌هایی برای اینکه در ادامه چه چیزی را تمرین کنید.",
+    "emailClassMessagesTitle": "پیام‌ها از کلاس شما",
+    "emailClassMessagesDesc": "یادداشت‌هایی که معلم شما از طریق Pangea برایتان ارسال می‌کند، مانند گزارش هفتگی.",
+    "emailGettingStartedTitle": "شروع به کار",
+    "emailGettingStartedDesc": "نکاتی در حین راه‌اندازی حساب کاربری شما.",
+    "emailProOffersTitle": "پیشنهادات Pangea Pro",
+    "emailProOffersDesc": "آزمایشی‌ها و پیشنهادات برای Pangea Pro.",
+    "emailNewsTitle": "اخبار از Pangea",
+    "emailNewsDesc": "ویژگی‌های جدید و اطلاعیه‌ها.",
+    "emailCourseSetupTitle": "راهنمای راه‌اندازی دوره",
+    "emailCourseSetupDesc": "کمک در ایجاد و راه‌اندازی یک دوره.",
+    "emailWeeklyClassReportTitle": "گزارش هفتگی کلاس",
+    "emailWeeklyClassReportDesc": "خلاصه‌ای از هفته کلاس شما.",
+    "emailAccountAlwaysSent": "ایمیل‌های مربوط به حساب کاربری شما، مانند بازنشانی رمز عبور، همیشه ارسال می‌شوند.",
+    "emailNoAddressTitle": "آدرس ایمیلی برای این حساب وجود ندارد",
+    "emailNoAddressBody": "برای دریافت ایمیل از Pangea، مانند یادداشتی وقتی کسی به شما پیام می‌دهد، یک آدرس ایمیل اضافه کنید.",
+    "emailAddAddress": "افزودن آدرس ایمیل",
+    "emailUndeliverableTitle": "برخی از ایمیل‌ها در حالت تعلیق هستند",
+    "emailUndeliverableBody": "ما ارسال بیشتر ایمیل‌ها به آدرس شما را متوقف کرده‌ایم، بنابراین ممکن است همه چیزهایی که در زیر فعال شده‌اند را دریافت نکنید. اگر آدرس اشتباه است، آن را تغییر دهید.",
+    "emailChangeAddress": "تغییر آدرس ایمیل",
+    "emailLoadErrorTitle": "نتوانستیم تنظیمات ایمیل شما را بارگذاری کنیم",
+    "emailLoadErrorBody": "اتصال خود را بررسی کرده و دوباره امتحان کنید."
 }

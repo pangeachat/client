@@ -3051,7 +3051,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-23 14:05:39.154238",
+    "@@last_modified": "2026-12-23 14:40:57.980194",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -8677,11 +8677,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Aktivuj e-poštne obvestila",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Anailísíocht foghlama",
     "@learningAnalytics": {
         "type": "String",
@@ -8698,7 +8693,6 @@
     },
     "welcomeBackLogin": "Fáilte ar ais! Sínigh tú isteach roimhe seo le {platform}.",
     "emailLoginMethod": "ríomhphost",
-    "clickToAddEmail": "Cliceáil anseo chun seoladh ríomhphoist a chur leis.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8708,10 +8702,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10692,5 +10682,41 @@
     "proGiftUntil": "Tu es til {date}",
     "proGiftNoEnd": "Tu es por sempre, sin fine",
     "showAllLevels": "Monstrar omni nivelles",
-    "noCoursesAtLevel": "Null curses a nivelle {level} ancor."
+    "noCoursesAtLevel": "Null curses a nivelle {level} ancor.",
+    "emailSentTo": "Inviat a {address}",
+    "emailGroupPeople": "Quande persones contata te",
+    "emailGroupPangea": "Memoris e novas de Pangea",
+    "emailGroupTeachers": "Por instructores",
+    "emailPauseAllTitle": "Pausar omni memores e novas",
+    "emailPauseAllDesc": "Tu ancor va reciver emails quande alquí scri a te o invita te a un curs.",
+    "emailNotSentWhilePaused": "Ne inviat durante li pause.",
+    "emailMissedMessagesTitle": "Missat missages",
+    "emailMissedMessagesDesc": "Quande alquí scri a te e tu ne ha apertet li app.",
+    "emailCourseInvitesTitle": "Invitationes a curses",
+    "emailCourseInvitesDesc": "Quande un instructor invita te a un curs.",
+    "emailActivityRemindersTitle": "Memoris de activitá",
+    "emailActivityRemindersDesc": "Un micri memorigation por revenir a un activitá quel tu ha comensat o a un session quel es apert.",
+    "emailSuggestionsTitle": "Sugestiones",
+    "emailSuggestionsDesc": "Ideas pri quo practicar poy.",
+    "emailClassMessagesTitle": "Missages de tui classe",
+    "emailClassMessagesDesc": "Notes quel tui instructor invia a te per Pangea, quam un raport semanal.",
+    "emailGettingStartedTitle": "Comensar",
+    "emailGettingStartedDesc": "Consilies durante que tu configura tui conto.",
+    "emailProOffersTitle": "Ofertas de Pangea Pro",
+    "emailProOffersDesc": "Provas e ofertas por Pangea Pro.",
+    "emailNewsTitle": "Novas de Pangea",
+    "emailNewsDesc": "Nov functiones e anuncies.",
+    "emailCourseSetupTitle": "Auxilie por configurar curses",
+    "emailCourseSetupDesc": "Auxilie con crear un curs e configurar it.",
+    "emailWeeklyClassReportTitle": "Raport semanal del classe",
+    "emailWeeklyClassReportDesc": "Un summarium del semane de tui classe.",
+    "emailAccountAlwaysSent": "Emails pri tui conto, quam un reinicialisation del parol-clave, es sempre inviat.",
+    "emailNoAddressTitle": "Ne hay un adresse email in ti-ci conto",
+    "emailNoAddressBody": "Adjunte un adresse email por reciver emails de Pangea, quam un note quande alquí scri a te.",
+    "emailAddAddress": "Adjunter un adresse email",
+    "emailUndeliverableTitle": "Alcun e-mail es retenet",
+    "emailUndeliverableBody": "Noi ha cessat inviar li pluparte del e-mails a vor adresse, dunc vu forsan ne va reciver omnicos activat ci-infra. Si li adresse es incorect, change it.",
+    "emailChangeAddress": "Changer li adresse email",
+    "emailLoadErrorTitle": "Noi ne posset cargar tui preferenties de email",
+    "emailLoadErrorBody": "Controla vor conexion e prova denov."
 }

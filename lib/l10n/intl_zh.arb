@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-23 14:05:40.074786",
+    "@@last_modified": "2026-12-23 14:41:26.616011",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -8051,11 +8051,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "启用电子邮件通知",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "学习分析",
     "@learningAnalytics": {
         "type": "String",
@@ -8072,7 +8067,6 @@
     },
     "welcomeBackLogin": "欢迎回来！您之前使用 {platform} 登录。",
     "emailLoginMethod": "电子邮件",
-    "clickToAddEmail": "点击这里添加电子邮件地址。",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8082,10 +8076,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10066,5 +10056,41 @@
     "proGiftUntil": "有效期至 {date}",
     "proGiftNoEnd": "永久拥有，无截止日期",
     "showAllLevels": "显示所有级别",
-    "noCoursesAtLevel": "{level} 还没有课程。"
+    "noCoursesAtLevel": "{level} 还没有课程。",
+    "emailSentTo": "发送至 {address}",
+    "emailGroupPeople": "当有人联系您时",
+    "emailGroupPangea": "来自 Pangea 的提醒和新闻",
+    "emailGroupTeachers": "面向教师",
+    "emailPauseAllTitle": "暂停所有提醒和新闻",
+    "emailPauseAllDesc": "当有人给您写信或邀请您参加课程时，您仍然会收到电子邮件。",
+    "emailNotSentWhilePaused": "暂停期间不发送。",
+    "emailMissedMessagesTitle": "未读消息",
+    "emailMissedMessagesDesc": "当有人给您写信而您没有打开应用时。",
+    "emailCourseInvitesTitle": "课程邀请",
+    "emailCourseInvitesDesc": "当老师邀请您参加课程时。",
+    "emailActivityRemindersTitle": "活动提醒",
+    "emailActivityRemindersDesc": "提醒您回到已开始的活动或开放的会话。",
+    "emailSuggestionsTitle": "建议",
+    "emailSuggestionsDesc": "关于接下来练习什么的建议。",
+    "emailClassMessagesTitle": "来自您班级的消息",
+    "emailClassMessagesDesc": "老师通过 Pangea 发送给您的通知，例如每周报告。",
+    "emailGettingStartedTitle": "入门",
+    "emailGettingStartedDesc": "设置帐户时的提示。",
+    "emailProOffersTitle": "Pangea Pro 优惠",
+    "emailProOffersDesc": "Pangea Pro 的试用和优惠。",
+    "emailNewsTitle": "Pangea 新闻",
+    "emailNewsDesc": "新功能和公告。",
+    "emailCourseSetupTitle": "课程设置帮助",
+    "emailCourseSetupDesc": "协助创建和设置课程。",
+    "emailWeeklyClassReportTitle": "每周班级报告",
+    "emailWeeklyClassReportDesc": "您班级一周的总结。",
+    "emailAccountAlwaysSent": "关于您帐户的电子邮件，例如密码重置，始终会发送。",
+    "emailNoAddressTitle": "此帐户没有电子邮件地址",
+    "emailNoAddressBody": "添加电子邮件地址以接收来自 Pangea 的电子邮件，例如当有人给您写信时的通知。",
+    "emailAddAddress": "添加电子邮件地址",
+    "emailUndeliverableTitle": "部分邮件被暂停发送",
+    "emailUndeliverableBody": "我们已停止向您的地址发送大部分邮件，因此您可能无法收到下面开启的所有内容。如果地址有误，请更改。",
+    "emailChangeAddress": "更改电子邮件地址",
+    "emailLoadErrorTitle": "我们无法加载您的电子邮件设置",
+    "emailLoadErrorBody": "请检查您的网络连接，然后重试。"
 }

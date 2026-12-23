@@ -3485,7 +3485,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-12-23 14:05:32.777347",
+    "@@last_modified": "2026-12-23 14:41:06.651166",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -8051,11 +8051,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Iespējot e-pasta paziņojumus",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Mācību analītika",
     "@learningAnalytics": {
         "type": "String",
@@ -8072,7 +8067,6 @@
     },
     "welcomeBackLogin": "Laipni atpakaļ! Jūs iepriekš pierakstījāties ar {platform}.",
     "emailLoginMethod": "e-pasts",
-    "clickToAddEmail": "Noklikšķiniet šeit, lai pievienotu e-pasta adresi.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8082,10 +8076,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10066,5 +10056,41 @@
     "proGiftUntil": "Jūsu līdz {date}",
     "proGiftNoEnd": "Jūsu uz visiem laikiem, bez beigu datuma",
     "showAllLevels": "Rādīt visus līmeņus",
-    "noCoursesAtLevel": "Vēl nav kursu {level} līmenī."
+    "noCoursesAtLevel": "Vēl nav kursu {level} līmenī.",
+    "emailSentTo": "Nosūtīts uz {address}",
+    "emailGroupPeople": "Kad cilvēki ar jums sazinās",
+    "emailGroupPangea": "Atgādinājumi un jaunumi no Pangea",
+    "emailGroupTeachers": "Skolotājiem",
+    "emailPauseAllTitle": "Apturēt visus atgādinājumus un jaunumus",
+    "emailPauseAllDesc": "Jūs joprojām saņemsiet e-pastu, ja kāds jums rakstīs vai uzaicinās uz kursu.",
+    "emailNotSentWhilePaused": "Netiek sūtīts, kamēr apturēts.",
+    "emailMissedMessagesTitle": "Neatbildētas ziņas",
+    "emailMissedMessagesDesc": "Kad kāds jums raksta un jūs neesat atvēris lietotni.",
+    "emailCourseInvitesTitle": "Kursu ielūgumi",
+    "emailCourseInvitesDesc": "Kad skolotājs jūs uzaicina uz kursu.",
+    "emailActivityRemindersTitle": "Aktivitātes atgādinājumi",
+    "emailActivityRemindersDesc": "Atgādinājums atgriezties pie iesāktās aktivitātes vai atvērtās sesijas.",
+    "emailSuggestionsTitle": "Ieteikumi",
+    "emailSuggestionsDesc": "Idejas, ko praktizēt tālāk.",
+    "emailClassMessagesTitle": "Ziņas no jūsu klases",
+    "emailClassMessagesDesc": "Piezīmes, ko jūsu skolotājs jums sūta caur Pangea, piemēram, iknedēļas atskaite.",
+    "emailGettingStartedTitle": "Darba sākšana",
+    "emailGettingStartedDesc": "Padomi, kamēr iestatāt savu kontu.",
+    "emailProOffersTitle": "Pangea Pro piedāvājumi",
+    "emailProOffersDesc": "Pangea Pro izmēģinājumi un piedāvājumi.",
+    "emailNewsTitle": "Jaunumi no Pangea",
+    "emailNewsDesc": "Jaunas funkcijas un paziņojumi.",
+    "emailCourseSetupTitle": "Kursu iestatīšanas palīdzība",
+    "emailCourseSetupDesc": "Palīdzība kursa izveidē un iestatīšanā.",
+    "emailWeeklyClassReportTitle": "Iknedēļas klases atskaite",
+    "emailWeeklyClassReportDesc": "Jūsu klases nedēļas kopsavilkums.",
+    "emailAccountAlwaysSent": "E-pasts par jūsu kontu, piemēram, paroles atiestatīšana, vienmēr tiek nosūtīts.",
+    "emailNoAddressTitle": "Šim kontam nav e-pasta adreses",
+    "emailNoAddressBody": "Pievienojiet e-pasta adresi, lai saņemtu e-pastus no Pangea, piemēram, piezīmi, kad kāds jums raksta.",
+    "emailAddAddress": "Pievienot e-pasta adresi",
+    "emailUndeliverableTitle": "Dažas e-pasta vēstules ir aizturētas",
+    "emailUndeliverableBody": "Mēs esam pārtraukuši sūtīt lielāko daļu e-pasta vēstuļu uz jūsu adresi, tāpēc, iespējams, nesaņemsiet visu, kas ir ieslēgts zemāk. Ja adrese ir nepareiza, mainiet to.",
+    "emailChangeAddress": "Mainīt e-pasta adresi",
+    "emailLoadErrorTitle": "Mēs nevarējām ielādēt jūsu e-pasta iestatījumus",
+    "emailLoadErrorBody": "Pārbaudiet savienojumu un mēģiniet vēlreiz."
 }

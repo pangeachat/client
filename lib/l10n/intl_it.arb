@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:05:31.298196",
+    "@@last_modified": "2026-12-23 14:41:00.107584",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -8124,11 +8124,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Abilita le notifiche email",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Analisi dell'apprendimento",
     "@learningAnalytics": {
         "type": "String",
@@ -8145,7 +8140,6 @@
     },
     "welcomeBackLogin": "Bentornato! Ti sei precedentemente registrato con {platform}.",
     "emailLoginMethod": "email",
-    "clickToAddEmail": "Clicca qui per aggiungere un indirizzo email.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8155,10 +8149,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10139,5 +10129,41 @@
     "proGiftUntil": "Tuo fino al {date}",
     "proGiftNoEnd": "Tuo per sempre, senza scadenza",
     "showAllLevels": "Mostra tutti i livelli",
-    "noCoursesAtLevel": "Nessun corso al livello {level} ancora."
+    "noCoursesAtLevel": "Nessun corso al livello {level} ancora.",
+    "emailSentTo": "Inviato a {address}",
+    "emailGroupPeople": "Quando le persone ti contattano",
+    "emailGroupPangea": "Promemoria e notizie da Pangea",
+    "emailGroupTeachers": "Per gli insegnanti",
+    "emailPauseAllTitle": "Metti in pausa tutti i promemoria e le notizie",
+    "emailPauseAllDesc": "Riceverai comunque e-mail quando qualcuno ti scrive o ti invita a un corso.",
+    "emailNotSentWhilePaused": "Non inviato mentre in pausa.",
+    "emailMissedMessagesTitle": "Messaggi persi",
+    "emailMissedMessagesDesc": "Quando qualcuno ti scrive e non hai aperto l'app.",
+    "emailCourseInvitesTitle": "Inviti ai corsi",
+    "emailCourseInvitesDesc": "Quando un insegnante ti invita a un corso.",
+    "emailActivityRemindersTitle": "Promemoria attività",
+    "emailActivityRemindersDesc": "Un promemoria per tornare a un'attività che hai iniziato o a una sessione aperta.",
+    "emailSuggestionsTitle": "Suggerimenti",
+    "emailSuggestionsDesc": "Idee su cosa praticare dopo.",
+    "emailClassMessagesTitle": "Messaggi dalla tua classe",
+    "emailClassMessagesDesc": "Note che il tuo insegnante ti invia tramite Pangea, come un rapporto settimanale.",
+    "emailGettingStartedTitle": "Per iniziare",
+    "emailGettingStartedDesc": "Consigli mentre configuri il tuo account.",
+    "emailProOffersTitle": "Offerte Pangea Pro",
+    "emailProOffersDesc": "Prove e offerte per Pangea Pro.",
+    "emailNewsTitle": "Notizie da Pangea",
+    "emailNewsDesc": "Nuove funzionalità e annunci.",
+    "emailCourseSetupTitle": "Aiuto configurazione corso",
+    "emailCourseSetupDesc": "Aiuto per creare e configurare un corso.",
+    "emailWeeklyClassReportTitle": "Rapporto settimanale della classe",
+    "emailWeeklyClassReportDesc": "Un riepilogo della settimana della tua classe.",
+    "emailAccountAlwaysSent": "Le e-mail relative al tuo account, come il ripristino della password, vengono sempre inviate.",
+    "emailNoAddressTitle": "Nessun indirizzo e-mail su questo account",
+    "emailNoAddressBody": "Aggiungi un indirizzo e-mail per ricevere e-mail da Pangea, come una nota quando qualcuno ti scrive.",
+    "emailAddAddress": "Aggiungi indirizzo e-mail",
+    "emailUndeliverableTitle": "Alcune email sono in sospeso",
+    "emailUndeliverableBody": "Abbiamo interrotto l'invio della maggior parte delle email al tuo indirizzo, quindi potresti non ricevere tutto ciò che è attivato di seguito. Se l'indirizzo è sbagliato, cambialo.",
+    "emailChangeAddress": "Cambia indirizzo e-mail",
+    "emailLoadErrorTitle": "Non è stato possibile caricare le impostazioni e-mail",
+    "emailLoadErrorBody": "Controlla la tua connessione e riprova."
 }

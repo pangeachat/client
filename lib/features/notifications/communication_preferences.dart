@@ -29,12 +29,18 @@ class CommunicationPreferences {
   CommunicationPreferences withMissedMessageEmailRefused(
     bool refuse,
     DateTime now,
+  ) => withCategoryRefused(missedMessageCategory, refuse, now);
+
+  CommunicationPreferences withCategoryRefused(
+    String category,
+    bool refuse,
+    DateTime now,
   ) {
     final updated = {...refused};
     if (refuse) {
-      updated.add(missedMessageCategory);
+      updated.add(category);
     } else {
-      updated.remove(missedMessageCategory);
+      updated.remove(category);
     }
     return CommunicationPreferences(
       refused: updated,
@@ -43,6 +49,14 @@ class CommunicationPreferences {
       source: sourceApp,
     );
   }
+
+  CommunicationPreferences withAllOff(bool off, DateTime now) =>
+      CommunicationPreferences(
+        refused: refused,
+        allOff: off,
+        updatedTs: now.millisecondsSinceEpoch,
+        source: sourceApp,
+      );
 
   /// A malformed list reads as nothing refused, as it does in the module:
   /// silencing someone who never asked is the worse failure.
