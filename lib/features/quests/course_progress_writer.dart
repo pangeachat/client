@@ -209,6 +209,8 @@ class CourseProgressWriter {
       (final stored?, final held) => stored.mergedWith(held),
       (null, final held) => held,
     };
+    // Counts a session still running too: XP counts as it is earned, and leaving
+    // a session takes no star away (org can-do-progress doc, "Stars").
     final stars = CanDoStars.current(
       stored: heldStars,
       totals: totals,
