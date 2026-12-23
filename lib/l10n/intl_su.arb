@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-23 10:15:11.769294",
+    "@@last_modified": "2026-12-23 12:45:57.069203",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Maén sareng Pangea Bot",
     "waitNotDone": "Antosan, abdi teu acan réngsé!",
     "waitingForOthersToFinish": "Nungguan anu sanés réngsé...",
-    "generatingSummary": "Nganalisis obrolan sareng ngahasilkeun hasil",
     "pingParticipantsNotification": "{user} milarian pangguna pikeun ngiringan sési kagiatan di {room}",
     "course": "Kursus",
     "courses": "Kursus-kursus",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "Atur tina rencana kursus ieu, “{planName}”?",
     "confirmCourseQuest": "Anggo rencana kursus ieu",
     "botCallMicrophoneOffApp": "Pikeun nelepon Pangea Bot, idinan Pangea Chat ngagunakeun mikropon dina setélan alat anjeun. Teras cobian deui.",
-    "botCallMicrophoneOffWeb": "Pikeun nelepon Pangea Bot, idinan mikropon pikeun situs ieu dina setélan panyungsi anjeun. Teras cobian deui."
+    "botCallMicrophoneOffWeb": "Pikeun nelepon Pangea Bot, idinan mikropon pikeun situs ieu dina setélan panyungsi anjeun. Teras cobian deui.",
+    "activitySummaryReadingChat": "Maca paguneman",
+    "activitySummaryCheckingGoals": "Mariksa tujuan",
+    "activitySummaryCheckingAnswers": "Mariksa jawaban",
+    "activitySummaryWritingFeedback": "Nulis eupan balik"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-23 10:15:09.041822",
+    "@@last_modified": "2026-12-23 12:45:55.061553",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -1292,7 +1292,6 @@
     "playWithBot": "पान्गेया बोटसँग खेल्नुहोस्",
     "waitNotDone": "पर्खनुहोस्, मैले सकिनँ!",
     "waitingForOthersToFinish": "अरूलाई समाप्त गर्न पर्खँदै...",
-    "generatingSummary": "च्याट विश्लेषण गर्दै र परिणामहरू उत्पन्न गर्दै",
     "pingParticipantsNotification": "{user} ले {room} मा गतिविधि सत्रमा सामेल हुन प्रयोगकर्ताहरू खोज्दै हुनुहुन्छ",
     "course": "कोर्स",
     "courses": "कोर्सहरू",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "यस कोर्सको योजना, “{planName}” बाट सेटअप गर्ने?",
     "confirmCourseQuest": "यो कोर्स योजना प्रयोग गर्नुहोस्",
     "botCallMicrophoneOffApp": "Pangea Bot लाई कल गर्न, तपाईंको यन्त्रको सेटिङहरूमा Pangea Chat लाई माइक्रोफोन प्रयोग गर्न अनुमति दिनुहोस्। त्यसपछि फेरि प्रयास गर्नुहोस्।",
-    "botCallMicrophoneOffWeb": "पान्गेया बटलाई कल गर्न, आफ्नो ब्राउजरको सेटिङमा यो साइटका लागि माइक्रोफोनलाई अनुमति दिनुहोस्। त्यसपछि फेरि प्रयास गर्नुहोस्।"
+    "botCallMicrophoneOffWeb": "पान्गेया बटलाई कल गर्न, आफ्नो ब्राउजरको सेटिङमा यो साइटका लागि माइक्रोफोनलाई अनुमति दिनुहोस्। त्यसपछि फेरि प्रयास गर्नुहोस्।",
+    "activitySummaryReadingChat": "कुराकानी पढ्दै",
+    "activitySummaryCheckingGoals": "लक्ष्यहरू जाँच्दै",
+    "activitySummaryCheckingAnswers": "उत्तरहरू जाँच्दै",
+    "activitySummaryWritingFeedback": "प्रतिक्रिया लेख्दै"
 }

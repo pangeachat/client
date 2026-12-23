@@ -1716,7 +1716,6 @@
     "inviteFriends": "Vabite prijatelje",
     "waitNotDone": "Počakaj, še nisem končal!",
     "waitingForOthersToFinish": "Čakam, da ostali zaključijo...",
-    "generatingSummary": "Analiziram klepet in ustvarjam rezultate",
     "pingParticipantsNotification": "{user} išče uporabnike za sodelovanje v aktivnosti v {room}",
     "course": "Tečaj",
     "courses": "Tečaji",
@@ -1765,7 +1764,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-23 10:15:10.710503",
+    "@@last_modified": "2026-12-23 12:45:56.346217",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -6762,10 +6761,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@generatingSummary": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@pingParticipantsNotification": {
         "type": "String",
         "placeholders": {
@@ -10997,5 +10992,9 @@
     "confirmCourseQuestPrompt": "Nastavi ga iz načrta tega tečaja, »{planName}«?",
     "confirmCourseQuest": "Uporabi ta načrt tečaja",
     "botCallMicrophoneOffApp": "Za klic Pangea Bota dovolite Pangea Chatu uporabo mikrofona v nastavitvah vaše naprave. Nato poskusite znova.",
-    "botCallMicrophoneOffWeb": "Za klic Pangea Bota dovolite mikrofon za to spletno mesto v nastavitvah vašega brskalnika. Nato poskusite znova."
+    "botCallMicrophoneOffWeb": "Za klic Pangea Bota dovolite mikrofon za to spletno mesto v nastavitvah vašega brskalnika. Nato poskusite znova.",
+    "activitySummaryReadingChat": "Branje pogovora",
+    "activitySummaryCheckingGoals": "Preverjanje ciljev",
+    "activitySummaryCheckingAnswers": "Preverjanje odgovorov",
+    "activitySummaryWritingFeedback": "Pisanje povratnih informacij"
 }

@@ -276,7 +276,7 @@ class _HardSessionCallBarState extends State<HardSessionCallBar> {
     final since = finisher.savingSince(widget.room.id);
     _watchSaving(since);
     if (since != null) {
-      // The summary's own waiting state, saying what is being waited on.
+      // The call is saved before the summary can be made: say so.
       return Padding(
         padding: const EdgeInsets.all(16),
         child: ActivitySummaryLoading(

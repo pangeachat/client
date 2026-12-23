@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-23 10:15:08.533972",
+    "@@last_modified": "2026-12-23 12:45:54.678081",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Bermain dengan Pangea Bot",
     "waitNotDone": "Tunggu, saya belum selesai!",
     "waitingForOthersToFinish": "Menunggu yang lain selesai...",
-    "generatingSummary": "Menganalisis sembang dan menjana hasil",
     "pingParticipantsNotification": "{user} sedang mencari pengguna untuk menyertai sesi aktiviti di {room}",
     "course": "Kursus",
     "courses": "Kursus",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "Sediakannya daripada rancangan kursus ini, “{planName}”?",
     "confirmCourseQuest": "Gunakan rancangan kursus ini",
     "botCallMicrophoneOffApp": "Untuk memanggil Pangea Bot, benarkan Pangea Chat menggunakan mikrofon dalam tetapan peranti anda. Kemudian cuba lagi.",
-    "botCallMicrophoneOffWeb": "Untuk memanggil Pangea Bot, benarkan mikrofon untuk tapak ini dalam tetapan pelayar anda. Kemudian cuba lagi."
+    "botCallMicrophoneOffWeb": "Untuk memanggil Pangea Bot, benarkan mikrofon untuk tapak ini dalam tetapan pelayar anda. Kemudian cuba lagi.",
+    "activitySummaryReadingChat": "Membaca perbualan",
+    "activitySummaryCheckingGoals": "Menyemak matlamat",
+    "activitySummaryCheckingAnswers": "Menyemak jawapan",
+    "activitySummaryWritingFeedback": "Menulis maklum balas"
 }

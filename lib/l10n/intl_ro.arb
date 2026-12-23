@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 10:15:09.908074",
+    "@@last_modified": "2026-12-23 12:45:56.111724",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -2933,7 +2933,6 @@
     "inviteFriends": "Invită prieteni",
     "waitNotDone": "Așteaptă, nu am terminat!",
     "waitingForOthersToFinish": "Aștept ca ceilalți să termine...",
-    "generatingSummary": "Analizăm chat-ul și generăm rezultate",
     "pingParticipantsNotification": "{user} caută utilizatori pentru a se alătura sesiunii de activitate în {room}",
     "course": "Curs",
     "courses": "Cursuri",
@@ -6546,10 +6545,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10784,5 +10779,9 @@
     "confirmCourseQuestPrompt": "Să o configurezi din planul acestui curs, „{planName}”?",
     "confirmCourseQuest": "Folosește acest plan de curs",
     "botCallMicrophoneOffApp": "Pentru a apela Pangea Bot, permiteți Pangea Chat să utilizeze microfonul în setările dispozitivului. Apoi încercați din nou.",
-    "botCallMicrophoneOffWeb": "Pentru a apela Pangea Bot, permiteți microfonul pentru acest site în setările browserului. Apoi încercați din nou."
+    "botCallMicrophoneOffWeb": "Pentru a apela Pangea Bot, permiteți microfonul pentru acest site în setările browserului. Apoi încercați din nou.",
+    "activitySummaryReadingChat": "Se citește conversația",
+    "activitySummaryCheckingGoals": "Se verifică obiectivele",
+    "activitySummaryCheckingAnswers": "Se verifică răspunsurile",
+    "activitySummaryWritingFeedback": "Se scrie feedbackul"
 }

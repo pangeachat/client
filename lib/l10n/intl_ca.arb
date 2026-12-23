@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 10:15:02.812110",
+    "@@last_modified": "2026-12-23 12:45:49.430579",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -3341,7 +3341,6 @@
     "inviteFriends": "Convida amics",
     "waitNotDone": "Espera, encara no he acabat!",
     "waitingForOthersToFinish": "Esperant que la resta acabi...",
-    "generatingSummary": "Analitzant el xat i generant resultats",
     "pingParticipantsNotification": "{user} busca usuaris per unir-se a la sessió d'activitat a {room}",
     "course": "Curs",
     "courses": "Cursos",
@@ -5947,10 +5946,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10185,5 +10180,9 @@
     "confirmCourseQuestPrompt": "Configurar-ho des del pla d'aquest curs, “{planName}”?",
     "confirmCourseQuest": "Utilitza aquest pla de curs",
     "botCallMicrophoneOffApp": "Per trucar al bot de Pangea, permet que Pangea Chat utilitzi el micròfon a la configuració del teu dispositiu. Després, torna-ho a provar.",
-    "botCallMicrophoneOffWeb": "Per trucar al bot de Pangea, permet el micròfon per a aquest lloc a la configuració del teu navegador. Després, torna-ho a provar."
+    "botCallMicrophoneOffWeb": "Per trucar al bot de Pangea, permet el micròfon per a aquest lloc a la configuració del teu navegador. Després, torna-ho a provar.",
+    "activitySummaryReadingChat": "Llegint la conversa",
+    "activitySummaryCheckingGoals": "Comprovant els objectius",
+    "activitySummaryCheckingAnswers": "Comprovant les respostes",
+    "activitySummaryWritingFeedback": "Escrivint els comentaris"
 }

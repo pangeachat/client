@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-23 10:15:04.358027",
+    "@@last_modified": "2026-12-23 12:45:50.648636",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Mei Pangea Bot boartsje",
     "waitNotDone": "Wachtsje, ik bin noch net klear!",
     "waitingForOthersToFinish": "Wachtsje oant de rest klear is...",
-    "generatingSummary": "Chat analysearje en resultaten generearje",
     "pingParticipantsNotification": "{user} siket brûkers om mei te dwaan oan de aktiviteitsesje yn {room}",
     "course": "Kursus",
     "courses": "Kursussen",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "Ynstelle fan it plan fan dizze kursus, “{planName}”?",
     "confirmCourseQuest": "Brûk dit kursusplan",
     "botCallMicrophoneOffApp": "Om Pangea Bot te skiljen, tastean Pangea Chat om de mikrofoan te brûken yn de ynstellings fan jo apparaat. Besykje it dan opnij.",
-    "botCallMicrophoneOffWeb": "Om Pangea Bot te skiljen, tastean de mikrofoan foar dizze side ta yn de ynstellings fan jo browser. Besykje it dan opnij."
+    "botCallMicrophoneOffWeb": "Om Pangea Bot te skiljen, tastean de mikrofoan foar dizze side ta yn de ynstellings fan jo browser. Besykje it dan opnij.",
+    "activitySummaryReadingChat": "Konversaasje lêze",
+    "activitySummaryCheckingGoals": "Doelen kontrolearje",
+    "activitySummaryCheckingAnswers": "Antwurden kontrolearje",
+    "activitySummaryWritingFeedback": "Feedback skriuwe"
 }

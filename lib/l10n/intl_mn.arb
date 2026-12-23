@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-23 10:15:08.946782",
+    "@@last_modified": "2026-12-23 12:45:54.694171",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Pangea Bot-той тоглох",
     "waitNotDone": "Түр хүлээнэ үү, би дуусаагүй байна!",
     "waitingForOthersToFinish": "Бусдыг дуусгахыг хүлээж байна...",
-    "generatingSummary": "Чатыг шинжилж, үр дүнг гаргаж байна",
     "pingParticipantsNotification": "{user} нь {room}-д үйл ажиллагааны хуралдаанд нэгдэх хэрэглэгчдийг хайж байна",
     "course": "Хичээл",
     "courses": "Хичээлүүд",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "Үүнийг энэ хичээлийн төлөвлөгөөнөөс, “{planName}”-ээс тохируулах уу?",
     "confirmCourseQuest": "Энэ хичээлийн төлөвлөгөөг ашиглах",
     "botCallMicrophoneOffApp": "Pangea Bot-той ярихын тулд таны төхөөрөмжийн тохиргооноос Pangea Chat-д микрофон ашиглахыг зөвшөөрнө үү. Дараа нь дахин оролдоно уу.",
-    "botCallMicrophoneOffWeb": "Пангеа Ботод залгахын тулд хөтчийнхөө тохиргооноос энэ сайтад микрофон ашиглахыг зөвшөөрнө үү. Дараа нь дахин оролдоно уу."
+    "botCallMicrophoneOffWeb": "Пангеа Ботод залгахын тулд хөтчийнхөө тохиргооноос энэ сайтад микрофон ашиглахыг зөвшөөрнө үү. Дараа нь дахин оролдоно уу.",
+    "activitySummaryReadingChat": "Харилцан яриаг уншиж байна",
+    "activitySummaryCheckingGoals": "Зорилгыг шалгаж байна",
+    "activitySummaryCheckingAnswers": "Хариултыг шалгаж байна",
+    "activitySummaryWritingFeedback": "Санал хүсэлт бичиж байна"
 }

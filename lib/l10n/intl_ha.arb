@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-23 10:15:04.806435",
+    "@@last_modified": "2026-12-23 12:45:51.441290",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Yi wasa da Pangea Bot",
     "waitNotDone": "Dakata, ban gama ba!",
     "waitingForOthersToFinish": "Ana jiran sauran su gama...",
-    "generatingSummary": "Ana nazarin hira da samar da sakamako",
     "pingParticipantsNotification": "{user} na neman masu amfani da za su shiga zaman aiki a {room}",
     "course": "Kwas",
     "courses": "Kwasashe",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "Saita shi daga shirin wannan kwas ɗin, “{planName}”?",
     "confirmCourseQuest": "Yi amfani da wannan shirin kwas ɗin",
     "botCallMicrophoneOffApp": "Don kiran Pangea Bot, ba Pangea Chat izinin amfani da makirufo a saitunan na'urarka. Sannan a sake gwadawa.",
-    "botCallMicrophoneOffWeb": "Don kiran Pangea Bot, ba da izinin makirufo don wannan shafin a saitunan burauzarka. Sannan a sake gwadawa."
+    "botCallMicrophoneOffWeb": "Don kiran Pangea Bot, ba da izinin makirufo don wannan shafin a saitunan burauzarka. Sannan a sake gwadawa.",
+    "activitySummaryReadingChat": "Ana karanta tattaunawar",
+    "activitySummaryCheckingGoals": "Ana duba manufofin",
+    "activitySummaryCheckingAnswers": "Ana duba amsoshin",
+    "activitySummaryWritingFeedback": "Ana rubuta ra'ayi"
 }

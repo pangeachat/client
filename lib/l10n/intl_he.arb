@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 10:15:05.105961",
+    "@@last_modified": "2026-12-23 12:45:51.176956",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -2272,7 +2272,6 @@
     "inviteFriends": "הזמן חברים",
     "waitNotDone": "חכה, אני לא סיימתי!",
     "waitingForOthersToFinish": "מחכה לשאר לסיים...",
-    "generatingSummary": "אנליזת שיחה ויצירת תוצאות",
     "pingParticipantsNotification": "{user} מחפש משתמשים להצטרף למפגש הפעילות ב-{room}",
     "course": "קורס",
     "courses": "קורסים",
@@ -6731,10 +6730,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@generatingSummary": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@pingParticipantsNotification": {
         "type": "String",
         "placeholders": {
@@ -10966,5 +10961,9 @@
     "confirmCourseQuestPrompt": "להגדיר אותו מתוך התוכנית של הקורס, \"{planName}\"?",
     "confirmCourseQuest": "השתמש בתוכנית קורס זו",
     "botCallMicrophoneOffApp": "כדי להתקשר לבוט Pangea, אפשר ל-Pangea Chat להשתמש במיקרופון בהגדרות המכשיר שלך. לאחר מכן נסה שוב.",
-    "botCallMicrophoneOffWeb": "כדי להתקשר לבוט Pangea, אפשר את המיקרופון עבור אתר זה בהגדרות הדפדפן שלך. לאחר מכן נסה שוב."
+    "botCallMicrophoneOffWeb": "כדי להתקשר לבוט Pangea, אפשר את המיקרופון עבור אתר זה בהגדרות הדפדפן שלך. לאחר מכן נסה שוב.",
+    "activitySummaryReadingChat": "קורא את השיחה",
+    "activitySummaryCheckingGoals": "בודק את היעדים",
+    "activitySummaryCheckingAnswers": "בודק את התשובות",
+    "activitySummaryWritingFeedback": "כותב את המשוב"
 }

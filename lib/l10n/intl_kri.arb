@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-23 10:15:07.508078",
+    "@@last_modified": "2026-12-23 12:45:53.515165",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Ple wit Pangea Bɔt",
     "waitNotDone": "Wɛt, a nɔ dɔn yet!",
     "waitingForOthersToFinish": "De wɛt fɔ di ɔda wan dɛn fɔ dɔn...",
-    "generatingSummary": "De analiz chat ɛn de jenarɛt rizɔlt dɛn",
     "pingParticipantsNotification": "{user} de luk fɔ yuzas fɔ jɔyn di aktiviti seshɔn insay {room}",
     "course": "Kos",
     "courses": "Kos dɛn",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "Sɛt am frɔm dis kos in plan, “{planName}”?",
     "confirmCourseQuest": "Yuz dis kos plan",
     "botCallMicrophoneOffApp": "Foh kɔl Pangea Bot, mek Pangea Chat yuz di maykrofone insay yu divays in setin dɛn. Dɛn tray bak.",
-    "botCallMicrophoneOffWeb": "Foh kɔl Pangea Bot, mek di maykrofone foh dis sayt insay yu braowza in setin dɛn. Dɛn tray bak."
+    "botCallMicrophoneOffWeb": "Foh kɔl Pangea Bot, mek di maykrofone foh dis sayt insay yu braowza in setin dɛn. Dɛn tray bak.",
+    "activitySummaryReadingChat": "De de rid di kɔnvɛseshɔn",
+    "activitySummaryCheckingGoals": "De de chɛk di gol dɛn",
+    "activitySummaryCheckingAnswers": "De de chɛk di ansa dɛn",
+    "activitySummaryWritingFeedback": "De de rayt di fidbak"
 }

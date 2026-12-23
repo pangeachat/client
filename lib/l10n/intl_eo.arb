@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 10:15:03.039915",
+    "@@last_modified": "2026-12-23 12:45:49.798174",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -2715,7 +2715,6 @@
     "inviteFriends": "Inviti amikojn",
     "waitNotDone": "Atendu, mi ne finisis!",
     "waitingForOthersToFinish": "Atendas la aliajn finiĝi...",
-    "generatingSummary": "Analizante babiladon kaj generante rezultojn",
     "pingParticipantsNotification": "{user} serĉas uzantojn por aliĝi al la aktivec-sesio en {room}",
     "course": "Kurso",
     "courses": "Kursoj",
@@ -6759,10 +6758,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10997,5 +10992,9 @@
     "confirmCourseQuestPrompt": "Ĉu agordi ĝin el la plano de ĉi tiu kurso, “{planName}”?",
     "confirmCourseQuest": "Uzu ĉi tiun kursplanon",
     "botCallMicrophoneOffApp": "Por voki Pangea Bot, permesu al Pangea Chat uzi la mikrofonon en la agordoj de via aparato. Poste reprovu.",
-    "botCallMicrophoneOffWeb": "Por voki Pangea Bot, permesu la mikrofonon por ĉi tiu retejo en la agordoj de via retumilo. Poste reprovu."
+    "botCallMicrophoneOffWeb": "Por voki Pangea Bot, permesu la mikrofonon por ĉi tiu retejo en la agordoj de via retumilo. Poste reprovu.",
+    "activitySummaryReadingChat": "Legante la konversacion",
+    "activitySummaryCheckingGoals": "Kontrolante la celojn",
+    "activitySummaryCheckingAnswers": "Kontrolante la respondojn",
+    "activitySummaryWritingFeedback": "Skribante la retrokuplon"
 }

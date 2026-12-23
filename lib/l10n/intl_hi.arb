@@ -3003,7 +3003,6 @@
     "inviteFriends": "मित्रों को आमंत्रित करें",
     "waitNotDone": "रुको, मैं अभी खत्म नहीं हुआ हूँ!",
     "waitingForOthersToFinish": "बाकियों के समाप्त होने का इंतजार कर रहा हूँ...",
-    "generatingSummary": "चैट का विश्लेषण कर रहे हैं और परिणाम उत्पन्न कर रहे हैं",
     "pingParticipantsNotification": "{user} गतिविधि सत्र में शामिल होने के लिए उपयोगकर्ताओं की तलाश कर रहा है {room}",
     "course": "कोर्स",
     "courses": "कोर्स",
@@ -3052,7 +3051,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-23 10:15:04.871860",
+    "@@last_modified": "2026-12-23 12:45:51.484545",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -6446,10 +6445,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10684,5 +10679,9 @@
     "confirmCourseQuestPrompt": "इसे इस कोर्स की योजना, “{planName}” से सेट करें?",
     "confirmCourseQuest": "इस कोर्स योजना का उपयोग करें",
     "botCallMicrophoneOffApp": "Pangea Bot को कॉल करने के लिए, अपने डिवाइस की सेटिंग में Pangea Chat को माइक्रोफ़ोन इस्तेमाल करने की अनुमति दें। फिर दोबारा कोशिश करें।",
-    "botCallMicrophoneOffWeb": "पंगिया बॉट को कॉल करने के लिए, अपने ब्राउज़र की सेटिंग में इस साइट के लिए माइक्रोफ़ोन की अनुमति दें। फिर से कोशिश करें।"
+    "botCallMicrophoneOffWeb": "पंगिया बॉट को कॉल करने के लिए, अपने ब्राउज़र की सेटिंग में इस साइट के लिए माइक्रोफ़ोन की अनुमति दें। फिर से कोशिश करें।",
+    "activitySummaryReadingChat": "बातचीत पढ़ रहा है",
+    "activitySummaryCheckingGoals": "लक्ष्यों की जाँच कर रहा है",
+    "activitySummaryCheckingAnswers": "उत्तरों की जाँच कर रहा है",
+    "activitySummaryWritingFeedback": "प्रतिक्रिया लिख रहा है"
 }

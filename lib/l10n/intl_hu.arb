@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-23 10:15:05.502992",
+    "@@last_modified": "2026-12-23 12:45:52.018455",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -3361,7 +3361,6 @@
     "inviteFriends": "Barátok meghívása",
     "waitNotDone": "Várj, még nem végeztem!",
     "waitingForOthersToFinish": "Várakozás a többiek befejezésére...",
-    "generatingSummary": "Chat elemzése és eredmények generálása",
     "pingParticipantsNotification": "{user} keres felhasználókat a {room} szobában a tevékenységhez",
     "course": "Kurzus",
     "courses": "Kurzusok",
@@ -5923,10 +5922,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10161,5 +10156,9 @@
     "confirmCourseQuestPrompt": "Beállítja a kurzus tervéből, „{planName}”?",
     "confirmCourseQuest": "Használja ezt a kurzustervet",
     "botCallMicrophoneOffApp": "A Pangea Bot hívásához engedélyezze a Pangea Chat számára a mikrofon használatát az eszköz beállításaiban. Ezután próbálja újra.",
-    "botCallMicrophoneOffWeb": "A Pangea Bot hívásához engedélyezze a mikrofont ehhez az oldalhoz a böngészője beállításaiban. Ezután próbálja újra."
+    "botCallMicrophoneOffWeb": "A Pangea Bot hívásához engedélyezze a mikrofont ehhez az oldalhoz a böngészője beállításaiban. Ezután próbálja újra.",
+    "activitySummaryReadingChat": "Beszélgetés olvasása",
+    "activitySummaryCheckingGoals": "Célok ellenőrzése",
+    "activitySummaryCheckingAnswers": "Válaszok ellenőrzése",
+    "activitySummaryWritingFeedback": "Visszajelzés írása"
 }

@@ -1276,7 +1276,6 @@
     "inviteFriends": "Invitar amicos",
     "waitNotDone": "Aguarda, no he terminado!",
     "waitingForOthersToFinish": "Spere que le alios finisca...",
-    "generatingSummary": "Analizando le chat e generate resultatos",
     "pingParticipantsNotification": "{user} cerca usatores pro aderir a le session de activitate in {room}",
     "course": "Curso",
     "courses": "Cursus",
@@ -1325,7 +1324,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-23 10:15:05.661507",
+    "@@last_modified": "2026-12-23 12:45:52.146849",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -6753,10 +6752,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@generatingSummary": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@pingParticipantsNotification": {
         "type": "String",
         "placeholders": {
@@ -10988,5 +10983,9 @@
     "confirmCourseQuestPrompt": "Configurar lo del plano de iste curso, “{planName}”?",
     "confirmCourseQuest": "Usar iste plano de curso",
     "botCallMicrophoneOffApp": "Pro appellar Pangea Bot, permitte a Pangea Chat usar le microphono in le configurationes de tu apparato. Postea reprova.",
-    "botCallMicrophoneOffWeb": "Pro appellar Pangea Bot, permitte le microphono pro iste sito in le configurationes de tu navigator. Postea reprova."
+    "botCallMicrophoneOffWeb": "Pro appellar Pangea Bot, permitte le microphono pro iste sito in le configurationes de tu navigator. Postea reprova.",
+    "activitySummaryReadingChat": "Lege le conversation",
+    "activitySummaryCheckingGoals": "Verificante le scopos",
+    "activitySummaryCheckingAnswers": "Verificante le responsas",
+    "activitySummaryWritingFeedback": "Scribente le feedback"
 }

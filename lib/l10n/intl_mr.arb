@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-23 10:15:08.432385",
+    "@@last_modified": "2026-12-23 12:45:54.590437",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "पँजिया बॉटसोबत खेळा",
     "waitNotDone": "थांबा, मी पूर्ण केले नाही!",
     "waitingForOthersToFinish": "इतरांनी पूर्ण करण्याची वाट पाहत आहे...",
-    "generatingSummary": "चॅटचे विश्लेषण करत आहे आणि परिणाम तयार करत आहे",
     "pingParticipantsNotification": "{user} {room} मध्ये क्रियाकलाप सत्रात सामील होण्यासाठी वापरकर्त्यांना शोधत आहे",
     "course": "अभ्यासक्रम",
     "courses": "अभ्यासक्रम",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "या कोर्सच्या प्लॅनमधून, “{planName}” मधून सेट करायचे?",
     "confirmCourseQuest": "हा कोर्स प्लॅन वापरा",
     "botCallMicrophoneOffApp": "पँजिआ बॉटला कॉल करण्यासाठी, तुमच्या डिव्हाइसच्या सेटिंग्जमध्ये Pangea Chat ला मायक्रोफोन वापरण्याची परवानगी द्या. मग पुन्हा प्रयत्न करा.",
-    "botCallMicrophoneOffWeb": "पँजिया बॉटला कॉल करण्यासाठी, तुमच्या ब्राउझरच्या सेटिंग्जमध्ये या साइटसाठी मायक्रोफोनला परवानगी द्या. त्यानंतर पुन्हा प्रयत्न करा."
+    "botCallMicrophoneOffWeb": "पँजिया बॉटला कॉल करण्यासाठी, तुमच्या ब्राउझरच्या सेटिंग्जमध्ये या साइटसाठी मायक्रोफोनला परवानगी द्या. त्यानंतर पुन्हा प्रयत्न करा.",
+    "activitySummaryReadingChat": "संभाषण वाचत आहे",
+    "activitySummaryCheckingGoals": "ध्येये तपासत आहे",
+    "activitySummaryCheckingAnswers": "उत्तरे तपासत आहे",
+    "activitySummaryWritingFeedback": "अभिप्राय लिहित आहे"
 }

@@ -3003,7 +3003,6 @@
     "inviteFriends": "Invitar amics",
     "waitNotDone": "Acht, ich bin noch nicht fertig!",
     "waitingForOthersToFinish": "Spetant que los otros terminen...",
-    "generatingSummary": "Analizando le chat e generant resultâts",
     "pingParticipantsNotification": "{user} es cercant usatôrs pro jontar a la session de activitât in {room}",
     "course": "Cors",
     "courses": "Cors",
@@ -3052,7 +3051,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-23 10:15:05.890454",
+    "@@last_modified": "2026-12-23 12:45:52.384514",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -6446,10 +6445,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10684,5 +10679,9 @@
     "confirmCourseQuestPrompt": "Ar mhaith leat é a shocrú ó phlean an chúrsa seo, “{planName}”?",
     "confirmCourseQuest": "Úsáid an plean cúrsa seo",
     "botCallMicrophoneOffApp": "Por far un telefonada a Pangea Bot, permisse que Pangea Chat usa li microfon in li preferenties de vor device. Poy prova denov.",
-    "botCallMicrophoneOffWeb": "Por far un telefonada a Pangea Bot, permisse li microfon por ti-ci págine web in li preferenties de vor navigator. Poy prova denov."
+    "botCallMicrophoneOffWeb": "Por far un telefonada a Pangea Bot, permisse li microfon por ti-ci págine web in li preferenties de vor navigator. Poy prova denov.",
+    "activitySummaryReadingChat": "Leciente li conversation",
+    "activitySummaryCheckingGoals": "Verificante li scopes",
+    "activitySummaryCheckingAnswers": "Verificante li responses",
+    "activitySummaryWritingFeedback": "Scriente li retroaction"
 }

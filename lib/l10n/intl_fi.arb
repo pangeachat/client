@@ -3436,7 +3436,6 @@
     "inviteFriends": "Kutsu ystäviä",
     "waitNotDone": "Odota, en ole vielä valmis!",
     "waitingForOthersToFinish": "Odotetaan muiden valmistumista...",
-    "generatingSummary": "Analysoidaan keskustelua ja luodaan tuloksia",
     "pingParticipantsNotification": "{user} etsii käyttäjiä liittymään aktiviteettisessioon {room}",
     "course": "Kurssi",
     "courses": "Kurssit",
@@ -3485,7 +3484,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-23 10:15:03.881188",
+    "@@last_modified": "2026-12-23 12:45:50.572163",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -5988,10 +5987,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10095,5 +10090,9 @@
     "confirmCourseQuestPrompt": "Määritetäänkö se tämän kurssin suunnitelmasta, ”{planName}”?",
     "confirmCourseQuest": "Käytä tätä kurssisuunnitelmaa",
     "botCallMicrophoneOffApp": "Soittaaksesi Pangea Botille, anna Pangea Chatin käyttää mikrofonia laitteesi asetuksissa. Yritä sitten uudelleen.",
-    "botCallMicrophoneOffWeb": "Soittaaksesi Pangea Botille, salli mikrofonin käyttö tälle sivustolle selaimesi asetuksissa. Yritä sitten uudelleen."
+    "botCallMicrophoneOffWeb": "Soittaaksesi Pangea Botille, salli mikrofonin käyttö tälle sivustolle selaimesi asetuksissa. Yritä sitten uudelleen.",
+    "activitySummaryReadingChat": "Luetaan keskustelua",
+    "activitySummaryCheckingGoals": "Tarkistetaan tavoitteita",
+    "activitySummaryCheckingAnswers": "Tarkistetaan vastauksia",
+    "activitySummaryWritingFeedback": "Kirjoitetaan palautetta"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-23 10:15:09.619047",
+    "@@last_modified": "2026-12-23 12:45:55.339298",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Sewerani ndi Pangea Bot",
     "waitNotDone": "Dikirani, sindinamalize!",
     "waitingForOthersToFinish": "Zikudikirira ena kuti amalize...",
-    "generatingSummary": "Kusanthula macheza ndikupanga zotsatira",
     "pingParticipantsNotification": "{user} akufunafuna ogwiritsa ntchito kuti alowe nawo mu gawo la ntchito mu {room}",
     "course": "Kosi",
     "courses": "Makosi",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "Kodi mukufuna kukhazikitsa kuchokera pa dongosolo la maphunziro awa, “{planName}”?",
     "confirmCourseQuest": "Gwiritsani ntchito dongosolo la maphunziro awa",
     "botCallMicrophoneOffApp": "Kuti muyimbire Pangea Bot, lolani Pangea Chat kugwiritsa ntchito maikolofoni mu zoikamo za chipangizo chanu. Kenako yesaninso.",
-    "botCallMicrophoneOffWeb": "Kuti muyimbire Pangea Bot, lolani maikolofoni patsamba lino mu zoikamo za msakatuli wanu. Kenako yesaninso."
+    "botCallMicrophoneOffWeb": "Kuti muyimbire Pangea Bot, lolani maikolofoni patsamba lino mu zoikamo za msakatuli wanu. Kenako yesaninso.",
+    "activitySummaryReadingChat": "Kuwerenga macheza",
+    "activitySummaryCheckingGoals": "Kuyang'ana zolinga",
+    "activitySummaryCheckingAnswers": "Kuyang'ana mayankho",
+    "activitySummaryWritingFeedback": "Kulemba ndemanga"
 }

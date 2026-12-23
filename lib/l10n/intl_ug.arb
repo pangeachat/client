@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-23 10:15:12.762994",
+    "@@last_modified": "2026-12-23 12:45:57.823469",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Pangea Bot بىلەن ئويناڭ",
     "waitNotDone": "تۇرۇڭ، مەن تېخى تۈگىتىمىدىم!",
     "waitingForOthersToFinish": "باشقىلارنىڭ تۈگىتىشىنى كۈتمەكتە...",
-    "generatingSummary": "پاراڭنى تەھلىل قىلىپ نەتىجىلەرنى ھاسىل قىلىۋاتىدۇ",
     "pingParticipantsNotification": "{user} {room} دىكى پائالىيەت يىغىنىغا قاتنىشىدىغان ئىشلەتكۈچىلەرنى ئىزدەۋاتىدۇ",
     "course": "دەرسلىك",
     "courses": "دەرسلىكلەر",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "بۇ دەرسلىكنىڭ پىلانى، «{planName}» دىن تەڭشەمسىز؟",
     "confirmCourseQuest": "بۇ دەرسلىك پىلانىنى ئىشلىتىڭ",
     "botCallMicrophoneOffApp": "Pangea Botقا تېلېفون قىلىش ئۈچۈن، ئۈسكۈنىڭىزنىڭ تەڭشىكىدە Pangea Chat نىڭ مىكروفون ئىشلىتىشىگە رۇخسەت قىلىڭ. ئاندىن قايتا سىناڭ.",
-    "botCallMicrophoneOffWeb": "Pangea Botقا تېلېفون قىلىش ئۈچۈن، تور كۆرگۈچىڭىزنىڭ تەڭشەكلىرىدە بۇ تور بېكەتكە مىكروفونغا رۇخسەت قىلىڭ. ئاندىن قايتا سىناڭ."
+    "botCallMicrophoneOffWeb": "Pangea Botقا تېلېفون قىلىش ئۈچۈن، تور كۆرگۈچىڭىزنىڭ تەڭشەكلىرىدە بۇ تور بېكەتكە مىكروفونغا رۇخسەت قىلىڭ. ئاندىن قايتا سىناڭ.",
+    "activitySummaryReadingChat": "سۆھبەتنى ئوقۇۋاتىدۇ",
+    "activitySummaryCheckingGoals": "نىشانلارنى تەكشۈرۈۋاتىدۇ",
+    "activitySummaryCheckingAnswers": "جاۋابلارنى تەكشۈرۈۋاتىدۇ",
+    "activitySummaryWritingFeedback": "پىكىر يېزىۋاتىدۇ"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 10:15:04.135741",
+    "@@last_modified": "2026-12-23 12:45:50.441288",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -3366,7 +3366,6 @@
     "inviteFriends": "دعوت دوستان",
     "waitNotDone": "صبر کن، من هنوز تمام نکرده‌ام!",
     "waitingForOthersToFinish": "در انتظار پایان دیگران...",
-    "generatingSummary": "در حال تحلیل چت و تولید نتایج",
     "pingParticipantsNotification": "{user} در حال جستجوی کاربران برای پیوستن به جلسه فعالیت در {room} است",
     "course": "دوره",
     "courses": "دوره‌ها",
@@ -5913,10 +5912,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10146,5 +10141,9 @@
     "confirmCourseQuestPrompt": "آن را از برنامه این دوره، «{planName}» تنظیم کنید؟",
     "confirmCourseQuest": "از این برنامه درسی استفاده کنید",
     "botCallMicrophoneOffApp": "برای تماس با ربات Pangea، به Pangea Chat اجازه دهید از میکروفون در تنظیمات دستگاه شما استفاده کند. سپس دوباره امتحان کنید.",
-    "botCallMicrophoneOffWeb": "برای تماس با ربات Pangea، به این سایت اجازه دهید از میکروفون در تنظیمات مرورگر شما استفاده کند. سپس دوباره امتحان کنید."
+    "botCallMicrophoneOffWeb": "برای تماس با ربات Pangea، به این سایت اجازه دهید از میکروفون در تنظیمات مرورگر شما استفاده کند. سپس دوباره امتحان کنید.",
+    "activitySummaryReadingChat": "در حال خواندن مکالمه",
+    "activitySummaryCheckingGoals": "در حال بررسی اهداف",
+    "activitySummaryCheckingAnswers": "در حال بررسی پاسخ‌ها",
+    "activitySummaryWritingFeedback": "در حال نوشتن بازخورد"
 }

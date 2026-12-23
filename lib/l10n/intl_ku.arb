@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-23 10:15:08.038623",
+    "@@last_modified": "2026-12-23 12:45:53.779834",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "یاری لەگەڵ بۆتی پەنەگایا بکە",
     "waitNotDone": "وەستە، تەواو نەبووم!",
     "waitingForOthersToFinish": "چاوەڕوانی تەواوکردنی ئەوانی تر...",
-    "generatingSummary": "شیکاریکردنی چات و دروستکردنی ئەنجامەکان",
     "pingParticipantsNotification": "{user} بەدوای بەکارهێنەراندا دەگەڕێت بۆ ئەوەی بچنە دانیشتنی چالاکییەکە لە {room}",
     "course": "خول",
     "courses": "خولەکان",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "لە پلانی ئەم خولە دایبنێ، \"{planName}\"؟",
     "confirmCourseQuest": "ئەم پلانی خولە بەکاربهێنە",
     "botCallMicrophoneOffApp": "بۆ پەیوەندیکردن بە Pangea Bot، ڕێگە بدە Pangea Chat مایکرۆفۆن بەکاربهێنێت لە ڕێکخستنەکانی ئامێرەکەتدا. پاشان دووبارە هەوڵبدەرەوە.",
-    "botCallMicrophoneOffWeb": "بۆ پەیوەندیکردن بە بۆتی پانگەیا، ڕێگە بدە بە مایکرۆفۆن بۆ ئەم ماڵپەڕە لە ڕێکخستنەکانی وێبگەڕەکەت. پاشان دووبارە هەوڵبدەوە."
+    "botCallMicrophoneOffWeb": "بۆ پەیوەندیکردن بە بۆتی پانگەیا، ڕێگە بدە بە مایکرۆفۆن بۆ ئەم ماڵپەڕە لە ڕێکخستنەکانی وێبگەڕەکەت. پاشان دووبارە هەوڵبدەوە.",
+    "activitySummaryReadingChat": "خوێندنەوەی گفتوگۆکە",
+    "activitySummaryCheckingGoals": "پشکنینی ئامانجەکان",
+    "activitySummaryCheckingAnswers": "پشکنینی وەڵامەکان",
+    "activitySummaryWritingFeedback": "نووسینی فیدباک"
 }

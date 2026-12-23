@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-23 10:15:10.095075",
+    "@@last_modified": "2026-12-23 12:45:56.299711",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -4066,7 +4066,6 @@
     "inviteFriends": "Пригласить друзей",
     "waitNotDone": "Подожди, я еще не закончил!",
     "waitingForOthersToFinish": "Ждём, пока остальные закончат...",
-    "generatingSummary": "Анализ чата и генерация результатов",
     "pingParticipantsNotification": "{user} ищет участников для присоединения к сессии в {room}",
     "course": "Курс",
     "courses": "Курсы",
@@ -6847,10 +6846,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -11029,5 +11024,9 @@
     "confirmCourseQuestPrompt": "Настроить его из плана этого курса, «{planName}»?",
     "confirmCourseQuest": "Использовать этот план курса",
     "botCallMicrophoneOffApp": "Чтобы позвонить Pangea Bot, разрешите Pangea Chat использовать микрофон в настройках вашего устройства. Затем повторите попытку.",
-    "botCallMicrophoneOffWeb": "Чтобы позвонить Pangea Bot, разрешите микрофон для этого сайта в настройках вашего браузера. Затем повторите попытку."
+    "botCallMicrophoneOffWeb": "Чтобы позвонить Pangea Bot, разрешите микрофон для этого сайта в настройках вашего браузера. Затем повторите попытку.",
+    "activitySummaryReadingChat": "Чтение беседы",
+    "activitySummaryCheckingGoals": "Проверка целей",
+    "activitySummaryCheckingAnswers": "Проверка ответов",
+    "activitySummaryWritingFeedback": "Написание отзыва"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-23 10:15:05.079922",
+    "@@last_modified": "2026-12-23 12:45:51.800750",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -3174,7 +3174,6 @@
     "inviteFriends": "Pozovi prijatelje",
     "waitNotDone": "Čekaj, još nisam gotov!",
     "waitingForOthersToFinish": "Čekam da ostali završe...",
-    "generatingSummary": "Analiziranje chata i generiranje rezultata",
     "pingParticipantsNotification": "{user} traži korisnike za pridruživanje sesiji aktivnosti u {room}",
     "course": "Tečaj",
     "courses": "Tečajevi",
@@ -6253,10 +6252,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10491,5 +10486,9 @@
     "confirmCourseQuestPrompt": "Postaviti ga iz plana ovog tečaja, „{planName}“?",
     "confirmCourseQuest": "Koristi ovaj plan tečaja",
     "botCallMicrophoneOffApp": "Da biste nazvali Pangea Bota, dopustite Pangea Chatu korištenje mikrofona u postavkama uređaja. Zatim pokušajte ponovno.",
-    "botCallMicrophoneOffWeb": "Da biste nazvali Pangea Bota, dopustite mikrofon za ovu stranicu u postavkama preglednika. Zatim pokušajte ponovno."
+    "botCallMicrophoneOffWeb": "Da biste nazvali Pangea Bota, dopustite mikrofon za ovu stranicu u postavkama preglednika. Zatim pokušajte ponovno.",
+    "activitySummaryReadingChat": "Čitanje razgovora",
+    "activitySummaryCheckingGoals": "Provjera ciljeva",
+    "activitySummaryCheckingAnswers": "Provjera odgovora",
+    "activitySummaryWritingFeedback": "Pisanje povratnih informacija"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-23 10:15:11.062434",
+    "@@last_modified": "2026-12-23 12:45:56.743105",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Luaj me Pangea Bot",
     "waitNotDone": "Prit, nuk kam mbaruar!",
     "waitingForOthersToFinish": "Duke pritur që të tjerët të mbarojnë...",
-    "generatingSummary": "Duke analizuar bisedën dhe duke gjeneruar rezultatet",
     "pingParticipantsNotification": "{user} po kërkon përdorues për t'u bashkuar me seancën e aktivitetit në {room}",
     "course": "Kurs",
     "courses": "Kurse",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "Ta konfiguroni nga plani i këtij kursi, “{planName}”?",
     "confirmCourseQuest": "Përdorni këtë plan kursi",
     "botCallMicrophoneOffApp": "Për të thirrur Pangea Bot, lejo Pangea Chat të përdorë mikrofonin në cilësimet e pajisjes tënde. Pastaj provo përsëri.",
-    "botCallMicrophoneOffWeb": "Për të thirrur Pangea Bot, lejo mikrofonin për këtë faqe në cilësimet e shfletuesit tënd. Pastaj provo përsëri."
+    "botCallMicrophoneOffWeb": "Për të thirrur Pangea Bot, lejo mikrofonin për këtë faqe në cilësimet e shfletuesit tënd. Pastaj provo përsëri.",
+    "activitySummaryReadingChat": "Po lexoj bisedën",
+    "activitySummaryCheckingGoals": "Po kontrolloj qëllimet",
+    "activitySummaryCheckingAnswers": "Po kontrolloj përgjigjet",
+    "activitySummaryWritingFeedback": "Po shkruaj komente"
 }

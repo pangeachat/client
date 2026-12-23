@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-23 10:15:02.967827",
+    "@@last_modified": "2026-12-23 12:45:49.744142",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Pakigdula sa Pangea Bot",
     "waitNotDone": "Kadiyot, wala pa ko nahuman!",
     "waitingForOthersToFinish": "Naghuwat sa uban nga mahuman...",
-    "generatingSummary": "Nag-analisar sa chat ug nagmugna og mga resulta",
     "pingParticipantsNotification": "Si {user} nangita og mga tiggamit nga moapil sa sesyon sa kalihokan sa {room}",
     "course": "Kurso",
     "courses": "Mga Kurso",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "I-set up kini gikan sa plano niining kurso, “{planName}”?",
     "confirmCourseQuest": "Gamita kini nga plano sa kurso",
     "botCallMicrophoneOffApp": "Aron tawagan ang Pangea Bot, tugoti ang Pangea Chat nga mogamit sa mikropono sa mga setting sa imong device. Unya sulayi pag-usab.",
-    "botCallMicrophoneOffWeb": "Aron tawagan ang Pangea Bot, tugoti ang mikropono alang niini nga site sa mga setting sa imong browser. Unya sulayi pag-usab."
+    "botCallMicrophoneOffWeb": "Aron tawagan ang Pangea Bot, tugoti ang mikropono alang niini nga site sa mga setting sa imong browser. Unya sulayi pag-usab.",
+    "activitySummaryReadingChat": "Nagbasa sa panag-istoryahanay",
+    "activitySummaryCheckingGoals": "Nag-susi sa mga tumong",
+    "activitySummaryCheckingAnswers": "Nag-susi sa mga tubag",
+    "activitySummaryWritingFeedback": "Nagsulat sa feedback"
 }

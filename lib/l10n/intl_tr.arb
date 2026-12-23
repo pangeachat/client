@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-23 10:15:12.216228",
+    "@@last_modified": "2026-12-23 12:45:57.502216",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -3277,7 +3277,6 @@
     "inviteFriends": "Arkadaşları davet et",
     "waitNotDone": "Bekle, henüz bitirmedim!",
     "waitingForOthersToFinish": "Diğerlerinin bitirmesini bekliyorum...",
-    "generatingSummary": "Sohbeti analiz ediyor ve sonuçlar oluşturuyor",
     "pingParticipantsNotification": "{user} {room} içindeki etkinlik oturumuna katılacak kullanıcılar arıyor",
     "course": "Kurs",
     "courses": "Kurslar",
@@ -6118,10 +6117,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10356,5 +10351,9 @@
     "confirmCourseQuestPrompt": "Bu kursun planından, “{planName}”den mi ayarlansın?",
     "confirmCourseQuest": "Bu kurs planını kullan",
     "botCallMicrophoneOffApp": "Pangea Bot'u aramak için Pangea Chat'in cihazınızın ayarlarından mikrofonu kullanmasına izin verin. Ardından tekrar deneyin.",
-    "botCallMicrophoneOffWeb": "Pangea Bot'u aramak için tarayıcınızın ayarlarından bu site için mikrofona izin verin. Ardından tekrar deneyin."
+    "botCallMicrophoneOffWeb": "Pangea Bot'u aramak için tarayıcınızın ayarlarından bu site için mikrofona izin verin. Ardından tekrar deneyin.",
+    "activitySummaryReadingChat": "Sohbet okunuyor",
+    "activitySummaryCheckingGoals": "Hedefler kontrol ediliyor",
+    "activitySummaryCheckingAnswers": "Cevaplar kontrol ediliyor",
+    "activitySummaryWritingFeedback": "Geri bildirim yazılıyor"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-23 10:15:13.984981",
+    "@@last_modified": "2026-12-23 12:45:58.704019",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Dlala ne-Pangea Bot",
     "waitNotDone": "Linda, angikaqedi!",
     "waitingForOthersToFinish": "Kulindeleke abanye ukuba baqede...",
-    "generatingSummary": "Kuhlaziywa ingxoxo futhi kukhiqizwa imiphumela",
     "pingParticipantsNotification": "{user} ufuna abasebenzisi ukuba bajoyine isikhathi somsebenzi ku-{room}",
     "course": "Ikhosi",
     "courses": "Amakhosi",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "Kusethwe kusukela ohlelweni lwale khosi, “{planName}”?",
     "confirmCourseQuest": "Sebenzisa lolu hlelo lwekhosi",
     "botCallMicrophoneOffApp": "Ukuze ushayele i-Pangea Bot, vumela i-Pangea Chat ukuthi isebenzise imakrofoni kuzilungiselelo zedivayisi yakho. Bese uzama futhi.",
-    "botCallMicrophoneOffWeb": "Ukuze ushayele i-Pangea Bot, vumela imakrofoni yale sayithi kuzilungiselelo zesiphequluli sakho. Bese uzama futhi."
+    "botCallMicrophoneOffWeb": "Ukuze ushayele i-Pangea Bot, vumela imakrofoni yale sayithi kuzilungiselelo zesiphequluli sakho. Bese uzama futhi.",
+    "activitySummaryReadingChat": "Ifunda ingxoxo",
+    "activitySummaryCheckingGoals": "Ihlola izinhloso",
+    "activitySummaryCheckingAnswers": "Ihlola izimpendulo",
+    "activitySummaryWritingFeedback": "Ibhalela impendulo"
 }

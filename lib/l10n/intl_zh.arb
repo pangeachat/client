@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-23 10:15:13.060598",
+    "@@last_modified": "2026-12-23 12:45:58.437498",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -3458,7 +3458,6 @@
     "inviteFriends": "邀请朋友",
     "waitNotDone": "等一下，我还没完成！",
     "waitingForOthersToFinish": "等待其他人完成...",
-    "generatingSummary": "正在分析聊天内容并生成结果",
     "pingParticipantsNotification": "{user} 正在寻找用户加入 {room} 中的活动会话",
     "course": "课程",
     "courses": "课程",
@@ -6000,10 +5999,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10058,5 +10053,9 @@
     "confirmCourseQuestPrompt": "要从本课程的计划“{planName}”中设置吗？",
     "confirmCourseQuest": "使用此课程计划",
     "botCallMicrophoneOffApp": "要呼叫 Pangea Bot，请在设备设置中允许 Pangea Chat 使用麦克风。然后重试。",
-    "botCallMicrophoneOffWeb": "要呼叫 Pangea Bot，请在浏览器设置中允许此网站使用麦克风。然后重试。"
+    "botCallMicrophoneOffWeb": "要呼叫 Pangea Bot，请在浏览器设置中允许此网站使用麦克风。然后重试。",
+    "activitySummaryReadingChat": "正在读取对话",
+    "activitySummaryCheckingGoals": "正在检查目标",
+    "activitySummaryCheckingAnswers": "正在检查答案",
+    "activitySummaryWritingFeedback": "正在撰写反馈"
 }

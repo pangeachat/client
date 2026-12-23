@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-23 10:15:07.878496",
+    "@@last_modified": "2026-12-23 12:45:54.642787",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Tākaro ki a Pangea Bot",
     "waitNotDone": "Tatari, kāore anō ahau kia oti!",
     "waitingForOthersToFinish": "E tatari ana kia oti i ētahi atu...",
-    "generatingSummary": "E tātari ana i te kōrerorero, e whakaputa ana i ngā hua",
     "pingParticipantsNotification": "E rapu ana a {user} i ngā kaiwhakamahi kia uru mai ki te hui mahi i {room}",
     "course": "Akoranga",
     "courses": "Ngā Akoranga",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "Me whakarite mai i te mahere o tēnei akoranga, “{planName}”?",
     "confirmCourseQuest": "Whakamahia tēnei mahere akoranga",
     "botCallMicrophoneOffApp": "Kia waea atu ki a Pangea Bot, tukua a Pangea Chat kia whakamahi i te hopuoro i ngā tautuhinga o tō pūrere. Kātahi ka ngana anō.",
-    "botCallMicrophoneOffWeb": "Kia waea atu ki a Pangea Bot, tukua te hopuoro mō tēnei pae i ngā tautuhinga o tō pūtirotiro. Kātahi ka ngana anō."
+    "botCallMicrophoneOffWeb": "Kia waea atu ki a Pangea Bot, tukua te hopuoro mō tēnei pae i ngā tautuhinga o tō pūtirotiro. Kātahi ka ngana anō.",
+    "activitySummaryReadingChat": "E pānui ana i te kōrerorero",
+    "activitySummaryCheckingGoals": "E tirotiro ana i ngā whāinga",
+    "activitySummaryCheckingAnswers": "E tirotiro ana i ngā whakautu",
+    "activitySummaryWritingFeedback": "E tuhi ana i te urupare"
 }

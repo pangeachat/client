@@ -3463,7 +3463,6 @@
     "inviteFriends": "Cuireadh cairde",
     "waitNotDone": "Fan, níl mé críochnaithe!",
     "waitingForOthersToFinish": "Ag fanacht ar na daoine eile chun críochnú...",
-    "generatingSummary": "Ag anailísiú comhrá agus torthaí a ghiniúint",
     "pingParticipantsNotification": "{user} ag lorg úsáideoirí chun rannpháirtíocht sa seisiún gníomhaíochta i {room}",
     "course": "Cúrsa",
     "courses": "Cúrsaí",
@@ -3512,7 +3511,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-23 10:15:04.375424",
+    "@@last_modified": "2026-12-23 12:45:50.989224",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -6007,10 +6006,6 @@
         "placeholders": {}
     },
     "@waitingForOthersToFinish": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@generatingSummary": {
         "type": "String",
         "placeholders": {}
     },
@@ -10069,5 +10064,9 @@
     "confirmCourseQuestPrompt": "Ar mhaith leat é a shocrú ó phlean an chúrsa seo, “{planName}”?",
     "confirmCourseQuest": "Úsáid an plean cúrsa seo",
     "botCallMicrophoneOffApp": "Chun glaoch ar Pangea Bot, ceadaigh do Pangea Chat an micreafón a úsáid i socruithe do ghléis. Ansin bain triail eile as.",
-    "botCallMicrophoneOffWeb": "Chun glaoch ar Pangea Bot, ceadaigh an micreafón don suíomh seo i socruithe do bhrabhsálaí. Ansin bain triail eile as."
+    "botCallMicrophoneOffWeb": "Chun glaoch ar Pangea Bot, ceadaigh an micreafón don suíomh seo i socruithe do bhrabhsálaí. Ansin bain triail eile as.",
+    "activitySummaryReadingChat": "Ag léamh an chomhrá",
+    "activitySummaryCheckingGoals": "Ag seiceáil na spriocanna",
+    "activitySummaryCheckingAnswers": "Ag seiceáil na bhfreagraí",
+    "activitySummaryWritingFeedback": "Ag scríobh an aiseolais"
 }

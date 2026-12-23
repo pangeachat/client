@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-23 10:15:04.825970",
+    "@@last_modified": "2026-12-23 12:45:51.247892",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Cluich le Pangea Bot",
     "waitNotDone": "Fuirich, chan eil mi deiseil!",
     "waitingForOthersToFinish": "A' feitheamh ris a' chòrr crìochnachadh...",
-    "generatingSummary": "A' dèanamh anailis air còmhradh agus a' gineadh toraidhean",
     "pingParticipantsNotification": "Tha {user} a' coimhead airson luchd-cleachdaidh airson a dhol a-steach don t-seisean gnìomhachd ann an {room}",
     "course": "Cùrsa",
     "courses": "Cùrsaichean",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "An cuir thu air dòigh e bho phlana a' chùrsa seo, “{planName}”?",
     "confirmCourseQuest": "Cleachd am plana cùrsa seo",
     "botCallMicrophoneOffApp": "Gus fòn a chur gu Pangea Bot, ceadaich do Pangea Chat am micreofon a chleachdadh ann an roghainnean an uidheim agad. An uairsin, feuch ris a-rithist.",
-    "botCallMicrophoneOffWeb": "Gus fòn a chur gu Pangea Bot, ceadaich am micreofon airson na làraich seo ann an roghainnean a' bhrabhsair agad. An uairsin, feuch ris a-rithist."
+    "botCallMicrophoneOffWeb": "Gus fòn a chur gu Pangea Bot, ceadaich am micreofon airson na làraich seo ann an roghainnean a' bhrabhsair agad. An uairsin, feuch ris a-rithist.",
+    "activitySummaryReadingChat": "A' leughadh a' chòmhraidh",
+    "activitySummaryCheckingGoals": "A' sgrùdadh nan amasan",
+    "activitySummaryCheckingAnswers": "A' sgrùdadh nam freagairtean",
+    "activitySummaryWritingFeedback": "A' sgrìobhadh an fhios-air-ais"
 }

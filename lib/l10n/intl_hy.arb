@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-23 10:15:05.728235",
+    "@@last_modified": "2026-12-23 12:45:52.073880",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Խաղալ Pangea Bot-ի հետ",
     "waitNotDone": "Սպասեք, ես չեմ ավարտել։",
     "waitingForOthersToFinish": "Սպասում ենք, որ մյուսները ավարտեն...",
-    "generatingSummary": "Վերլուծվում է չաթը և ստեղծվում են արդյունքներ",
     "pingParticipantsNotification": "{user}-ը փնտրում է օգտատերերի՝ միանալու գործողության նիստին {room}-ում",
     "course": "Դասընթաց",
     "courses": "Դասընթացներ",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "Կարգավորե՞լ այն այս դասընթացի պլանից՝ «{planName}»։",
     "confirmCourseQuest": "Օգտագործել այս դասընթացի պլանը",
     "botCallMicrophoneOffApp": "Pangea Bot-ին զանգահարելու համար թույլատրեք Pangea Chat-ին օգտագործել խոսափողը Ձեր սարքի կարգավորումներում։ Այնուհետև նորից փորձեք։",
-    "botCallMicrophoneOffWeb": "Pangea Bot-ին զանգահարելու համար թույլատրեք խոսափողը այս կայքի համար Ձեր դիտարկիչի կարգավորումներում։ Այնուհետև նորից փորձեք։"
+    "botCallMicrophoneOffWeb": "Pangea Bot-ին զանգահարելու համար թույլատրեք խոսափողը այս կայքի համար Ձեր դիտարկիչի կարգավորումներում։ Այնուհետև նորից փորձեք։",
+    "activitySummaryReadingChat": "Զրույցը կարդալիս",
+    "activitySummaryCheckingGoals": "Նպատակները ստուգելիս",
+    "activitySummaryCheckingAnswers": "Պատասխանները ստուգելիս",
+    "activitySummaryWritingFeedback": "Հետադարձ կապ գրելիս"
 }

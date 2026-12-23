@@ -1248,7 +1248,6 @@
     "inviteFriends": "Inviter venner",
     "waitNotDone": "Vent, jeg er ikke færdig!",
     "waitingForOthersToFinish": "Venter på, at de andre bliver færdige...",
-    "generatingSummary": "Analyserer chat og genererer resultater",
     "pingParticipantsNotification": "{user} leder efter brugere til at deltage i aktivitetssessionen i {room}",
     "course": "Kursus",
     "courses": "Kurser",
@@ -1297,7 +1296,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-23 10:15:03.092307",
+    "@@last_modified": "2026-12-23 12:45:49.846605",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -6737,10 +6736,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@generatingSummary": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@pingParticipantsNotification": {
         "type": "String",
         "placeholders": {
@@ -10972,5 +10967,9 @@
     "confirmCourseQuestPrompt": "Skal det opsættes fra dette kursus' plan, \"{planName}\"?",
     "confirmCourseQuest": "Brug denne kursusplan",
     "botCallMicrophoneOffApp": "For at ringe til Pangea Bot skal du give Pangea Chat tilladelse til at bruge mikrofonen i din enheds indstillinger. Prøv derefter igen.",
-    "botCallMicrophoneOffWeb": "For at ringe til Pangea Bot skal du give tilladelse til mikrofonen for dette websted i din browsers indstillinger. Prøv derefter igen."
+    "botCallMicrophoneOffWeb": "For at ringe til Pangea Bot skal du give tilladelse til mikrofonen for dette websted i din browsers indstillinger. Prøv derefter igen.",
+    "activitySummaryReadingChat": "Indlæser samtale",
+    "activitySummaryCheckingGoals": "Kontrollerer mål",
+    "activitySummaryCheckingAnswers": "Kontrollerer svar",
+    "activitySummaryWritingFeedback": "Skriver feedback"
 }

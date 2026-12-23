@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-23 10:15:04.863977",
+    "@@last_modified": "2026-12-23 12:45:51.546731",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Pāʻani me Pangea Bot",
     "waitNotDone": "E kali, ʻaʻole au i pau!",
     "waitingForOthersToFinish": "Ke kali nei i ka pau ʻana o nā mea ʻē aʻe...",
-    "generatingSummary": "Ke kālailai nei i ke kamaʻilio a me ka hoʻomākaukau ʻana i nā hopena",
     "pingParticipantsNotification": "Ke ʻimi nei ʻo {user} i mau mea hoʻohana e hui pū i ke kau haʻawina ma {room}",
     "course": "Papa",
     "courses": "Nā Papa",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "E hoʻonohonoho mai ka hoʻolālā o kēia papa, “{planName}”?",
     "confirmCourseQuest": "E hoʻohana i kēia hoʻolālā papa",
     "botCallMicrophoneOffApp": "No ke kelepona ʻana iā Pangea Bot, e ʻae iā Pangea Chat e hoʻohana i ka microphone ma nā hoʻonohonoho o kāu hāmeʻa. A laila e hoʻāʻo hou.",
-    "botCallMicrophoneOffWeb": "No ke kelepona ʻana iā Pangea Bot, e ʻae i ka microphone no kēia pūnaewele ma nā hoʻonohonoho o kāu polokalamu kele pūnaewele. A laila e hoʻāʻo hou."
+    "botCallMicrophoneOffWeb": "No ke kelepona ʻana iā Pangea Bot, e ʻae i ka microphone no kēia pūnaewele ma nā hoʻonohonoho o kāu polokalamu kele pūnaewele. A laila e hoʻāʻo hou.",
+    "activitySummaryReadingChat": "Ke heluhelu nei i ke kamaʻilio",
+    "activitySummaryCheckingGoals": "Ke nānā nei i nā pahuhopu",
+    "activitySummaryCheckingAnswers": "Ke nānā nei i nā pane",
+    "activitySummaryWritingFeedback": "Ke kākau nei i ka manaʻo hoʻopuka"
 }

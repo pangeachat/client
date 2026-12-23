@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-23 10:15:09.376684",
+    "@@last_modified": "2026-12-23 12:45:55.505714",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -1292,7 +1292,6 @@
     "playWithBot": "Pangea Bot ဖြင့် ကစားပါ",
     "waitNotDone": "ခဏလေး၊ ကျွန်တော် မပြီးသေးဘူး။",
     "waitingForOthersToFinish": "ကျန်သူများ ပြီးဆုံးရန် စောင့်ဆိုင်းနေသည်...",
-    "generatingSummary": "ချတ်ကို ခွဲခြမ်းစိတ်ဖြာပြီး ရလဒ်များ ထုတ်လုပ်နေသည်",
     "pingParticipantsNotification": "{user} သည် {room} ရှိ လုပ်ဆောင်ချက်အစည်းအဝေးတွင် ပါဝင်ရန် အသုံးပြုသူများကို ရှာဖွေနေသည်",
     "course": "သင်တန်း",
     "courses": "သင်တန်းများ",
@@ -2696,5 +2695,9 @@
     "confirmCourseQuestPrompt": "ဤသင်တန်း၏ အစီအစဉ်ဖြစ်သော “{planName}” မှ သတ်မှတ်မလား။",
     "confirmCourseQuest": "ဤသင်တန်းအစီအစဉ်ကို အသုံးပြုပါ",
     "botCallMicrophoneOffApp": "Pangea Bot ကို ခေါ်ဆိုရန်၊ သင့်စက်၏ ဆက်တင်များတွင် Pangea Chat မှ မိုက်ခရိုဖုန်းကို အသုံးပြုခွင့်ပြုပါ။ ထို့နောက် ထပ်မံကြိုးစားပါ။",
-    "botCallMicrophoneOffWeb": "Pangea Bot ကို ခေါ်ဆိုရန်၊ သင့်ဘရောက်ဆာ၏ ဆက်တင်များတွင် ဤဆိုက်အတွက် မိုက်ခရိုဖုန်းကို ခွင့်ပြုပါ။ ထို့နောက် ထပ်မံကြိုးစားပါ။"
+    "botCallMicrophoneOffWeb": "Pangea Bot ကို ခေါ်ဆိုရန်၊ သင့်ဘရောက်ဆာ၏ ဆက်တင်များတွင် ဤဆိုက်အတွက် မိုက်ခရိုဖုန်းကို ခွင့်ပြုပါ။ ထို့နောက် ထပ်မံကြိုးစားပါ။",
+    "activitySummaryReadingChat": "စကားဝိုင်းဖတ်နေသည်",
+    "activitySummaryCheckingGoals": "ပန်းတိုင်များ စစ်ဆေးနေသည်",
+    "activitySummaryCheckingAnswers": "အဖြေများ စစ်ဆေးနေသည်",
+    "activitySummaryWritingFeedback": "တုံ့ပြန်ချက် ရေးနေသည်"
 }
