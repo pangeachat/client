@@ -307,6 +307,7 @@ class WorldMapController extends State<WorldMap>
 
     MapContextController.notifier.addListener(_onContextChange);
     MapCameraFocusRequests.notifier.addListener(_onCameraFocusRequest);
+    MapCourseReloadRequests.notifier.addListener(_onCourseReloadRequest);
 
     _registerTutorialLaunchers();
 
@@ -454,6 +455,17 @@ class WorldMapController extends State<WorldMap>
     }
   }
 
+  /// The page's own retry reads the same outline, so these share its read. The
+  /// objective cache too: it lacks a course whose outline failed, and the map
+  /// picks the Can-Do to show from it.
+  void _onCourseReloadRequest() {
+    final client = _client;
+    if (!mounted || client == null) return;
+    if (MapContextController.notifier.value is! CourseMapContext) return;
+    _rebuildObjectiveCache(client);
+    _loadForContext(debounceFit: true);
+  }
+
   void _onCourseMissionsChange(Client client, String roomId) {
     if (!mounted) return;
     _maybeRebuildObjectiveCache(client);
@@ -484,6 +496,7 @@ class WorldMapController extends State<WorldMap>
     _cameraAnimationController.dispose();
     MapContextController.notifier.removeListener(_onContextChange);
     MapCameraFocusRequests.notifier.removeListener(_onCameraFocusRequest);
+    MapCourseReloadRequests.notifier.removeListener(_onCourseReloadRequest);
     ActivityPlanRepo.instance.removeListener(_onPlanHydrate);
     DiscoveredSessionsCache.instance.removeListener(
       _onDiscoveredPreviewsChanged,

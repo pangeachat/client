@@ -50,6 +50,7 @@ import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_section.dart';
 import 'package:fluffychat/routes/courses/course_objectives/suggested_activities.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_mismatch_popup.dart';
+import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
@@ -671,7 +672,10 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                 // A preview's retry would read the same preview again.
                 onRetry: course == null
                     ? null
-                    : widget.objectivesProvider.retryLoad,
+                    : () {
+                        widget.objectivesProvider.retryLoad();
+                        MapCourseReloadRequests.request();
+                      },
                 onConfirmQuest: course == null
                     ? null
                     : (quest) => _confirmCourseQuest(course, quest),
@@ -1036,8 +1040,8 @@ class _PingedActivityBar extends StatelessWidget {
 /// admin the re-select CTA and tells everyone else to ask their teacher
 /// (#380). A Can-Do list the app is sure is missing or damaged (client#9828)
 /// asks an admin to confirm the course's quest ([onConfirmQuest]); a damaged
-/// one tells everyone else to ask their teacher. A course list that is not
-/// available yet offers [onRetry].
+/// one tells everyone else to ask their teacher. Any other failure offers
+/// [onRetry].
 @visibleForTesting
 class QuestLoadErrorView extends StatelessWidget {
   final Object error;

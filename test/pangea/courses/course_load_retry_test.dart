@@ -1,0 +1,100 @@
+import 'package:flutter/material.dart';
+
+import 'package:async/async.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:matrix/matrix.dart' hide Result;
+
+import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
+import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/async_state.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/courses/course_objectives/course_objectives_view.dart';
+import 'package:fluffychat/routes/world/map_context.dart';
+import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_pangea_controller.dart';
+import '../get_test_client.dart';
+import '../quests/quest_outline_fixtures.dart';
+import 'course_missions_fixtures.dart';
+
+/// A course whose Can-Dos failed to load, as with the connection lost, offers
+/// Try again, which loads them and has the map read the course again (#9828).
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  const spaceId = '!course:fakeServer.notExisting';
+  late Client client;
+  late QuestObjectivesLoader loader;
+
+  setUp(() async {
+    client = await getTestClient();
+    MatrixState.pangeaController = FakePangeaController(client: client);
+    QuestRepo.resetOutlineCacheForTest();
+    QuestRepo.debugDisplayL1 = 'en';
+    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
+        Result.error(Exception('no connection'));
+    loader = QuestObjectivesLoader(client: client);
+  });
+
+  tearDown(() async {
+    loader.dispose();
+    QuestRepo.debugBuildOutline = null;
+    QuestRepo.debugDisplayL1 = null;
+    QuestRepo.resetOutlineCacheForTest();
+    await client.dispose();
+  });
+
+  Future<void> pump(WidgetTester tester, Room? room) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: Scaffold(
+          body: CourseObjectivesList(
+            objectivesProvider: loader,
+            room: room,
+            questId: 'quest-1',
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 1));
+  }
+
+  testWidgets('a joined course loads on Try again, and so does its map', (
+    tester,
+  ) async {
+    final room = Room(id: spaceId, client: client, membership: Membership.join);
+    client.rooms.add(room);
+    putState(room, EventTypes.RoomCreate, {'type': RoomCreationTypes.mSpace});
+    putState(
+      room,
+      PangeaEventTypes.courseMissions,
+      copyContent({
+        'lo-1': ['a1'],
+        'lo-2': ['b1'],
+      }),
+    );
+    await loader.loadOutline('quest-1', courseRoomId: spaceId);
+    expect(loader.questLoader.value, isA<AsyncError>());
+    await pump(tester, room);
+
+    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
+        Result.value(twoCanDoOutline());
+    final mapReloads = MapCourseReloadRequests.notifier.value;
+    await tester.tap(find.text('Try again'));
+    await tester.idle();
+
+    expect(loader.questLoader.value, isA<AsyncLoaded<QuestOutline>>());
+    expect(MapCourseReloadRequests.notifier.value, mapReloads + 1);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a preview offers no retry', (tester) async {
+    await loader.loadOutline('quest-1');
+    await pump(tester, null);
+
+    expect(loader.questLoader.value, isA<AsyncError>());
+    expect(find.text('Try again'), findsNothing);
+  });
+}
