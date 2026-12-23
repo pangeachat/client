@@ -80,9 +80,13 @@ class EmptyQuestException implements Exception {
 /// Since #8691, [reportCourseOutlineFailure] short-circuits
 /// [MissingQuestException] before computing a level — [QuestRepo.quest] owns
 /// that report now. The warning branch stays as the classification any other
-/// reporter of this exception must keep to.
+/// reporter of this exception must keep to. Any other failure takes the level
+/// the repo reported it at ([PangeaHttpException.severityOf]), so a listing
+/// read with no answer is a warning here too (#9864).
 SentryLevel courseOutlineErrorLevel(Object error) =>
-    error is MissingQuestException ? SentryLevel.warning : SentryLevel.error;
+    error is MissingQuestException
+    ? SentryLevel.warning
+    : PangeaHttpException.severityOf(error);
 
 /// The single home of the rule for which of a Mission's [available] activity
 /// ids a course without its own copy shows (org quests doc, client#7748): the
@@ -372,6 +376,19 @@ class QuestRepo {
   /// The most `activity_ids` one listing read accepts.
   static const int activityIdsPerRead = 3000;
 
+  /// The longest id, once trimmed, a listing read accepts. Choreo refuses the
+  /// whole read (422) for a longer or blank one in either list.
+  static const int maxIdLength = 200;
+
+  /// The ids of [ids] a listing read accepts ([maxIdLength]). A course's list
+  /// or pins can hold an id no activity or Can-Do has, such as a blank one,
+  /// and sending it would fail every read of that course. It could never be
+  /// listed, so leaving it out changes nothing the course shows.
+  static List<String> _readableIds(Iterable<String> ids) => ids.where((id) {
+    final trimmed = id.trim();
+    return trimmed.isNotEmpty && trimmed.length <= maxIdLength;
+  }).toList();
+
   /// The Can-Dos of a course record that [questLoIds] does not carry, in a
   /// stable order: what to ask for as `extra_lo_ids`. More than one read's
   /// worth is asked for over several reads ([_questOutlineBodies]).
@@ -389,7 +406,8 @@ class QuestRepo {
   /// across reads is dropped by id downstream). Every group of Can-Dos is read
   /// with every group of activities, since a read lists an activity it asks
   /// for only under a Can-Do it also asks for. The first failed read is the
-  /// result.
+  /// result. Ids no read accepts are left out and reported once
+  /// ([_readableIds]).
   static Future<Result<Map<String, dynamic>>> _questOutlineBodies(
     String questId, {
     required String l1,
@@ -397,9 +415,29 @@ class QuestRepo {
     List<String> extraLoIds = const [],
     Set<String> activityIds = const {},
   }) async {
+    final loIdsToRead = _readableIds(extraLoIds);
+    final idsToRead = _readableIds(activityIds);
+    final unreadable =
+        extraLoIds.length -
+        loIdsToRead.length +
+        activityIds.length -
+        idsToRead.length;
+    if (unreadable > 0) {
+      ErrorHandler.logErrorOnce(
+        key: 'quest-listing-unreadable-ids:$questId:${courseRoomId ?? ''}',
+        e: 'A course list names ids the activity listing refuses',
+        s: StackTrace.current,
+        data: {
+          'quest_id': questId,
+          'course_room_id': ?courseRoomId,
+          'unreadable_ids': unreadable,
+        },
+        level: SentryLevel.warning,
+      );
+    }
     Map<String, dynamic>? merged;
-    for (final loIds in _perRead(extraLoIds, extraLoIdsPerRead)) {
-      for (final ids in _perRead(activityIds, activityIdsPerRead)) {
+    for (final loIds in _perRead(loIdsToRead, extraLoIdsPerRead)) {
+      for (final ids in _perRead(idsToRead, activityIdsPerRead)) {
         final result = await _questOutlineBody(
           questId,
           l1: l1,
@@ -463,7 +501,7 @@ class QuestRepo {
     return out;
   }
 
-  /// Parse the choreo `GET /choreo/quests/{id}/activities` body into its raw
+  /// Parse the choreo `/choreo/quests/{id}/activities` answer into its raw
   /// activity entries (`{plan, version_id, learning_objective_refs}` maps).
   /// Canonical-only filtering, translation-row exclusion, and hidden/private
   /// gating all happen server-side now — the client no longer builds an

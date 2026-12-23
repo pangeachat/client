@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/world/joined_objective_cache.dart';
@@ -48,6 +51,19 @@ void main() {
         courseOutlineErrorLevel(Exception('choreo unreachable')),
         SentryLevel.error,
       );
+    });
+
+    test('a listing read with no answer keeps the warning the repo reported '
+        'it at (#9864)', () {
+      final noAnswer = TimeoutException(
+        'POST /choreo/quests/q1/activities',
+        const Duration(seconds: 20),
+      );
+      expect(
+        courseOutlineErrorLevel(noAnswer),
+        PangeaHttpException.severityOf(noAnswer),
+      );
+      expect(courseOutlineErrorLevel(noAnswer), SentryLevel.warning);
     });
   });
 

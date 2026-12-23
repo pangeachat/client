@@ -194,9 +194,10 @@ class CourseMissionsEvent {
   /// The copy a new course starts with: every Can-Do of [outline] in order,
   /// each with the listed activities its [pins] name, else its quest entry's
   /// selection ([chosenActivityIds]), and the plan's note. A Can-Do with
-  /// neither starts empty and shows its quest entry's short list
-  /// ([missionShownActivityIds]): copying the whole listing froze dozens of
-  /// activities at any level into it (#9864). A note longer than
+  /// neither starts empty and shows the short list
+  /// [missionShownActivityIds] picks on each read, which is ranked once choreo
+  /// ranks a member's read of its own course. Copying the whole listing froze
+  /// dozens of activities at any level into it (#9864). A note longer than
   /// [maxNoteLength] is left out, since it would make readers refuse the
   /// whole copy ([longNoteLoIds]). No time zone (dates show in the viewer's
   /// zone until the Studio's first publish sets one).
@@ -383,8 +384,9 @@ List<String> missionShownActivityIds(
   // The entry's own selection is shown whole, as the quest shows it. Without
   // one, the quest shows a short ranked list, so the fallback is cut to the
   // same length rather than every activity the listing returns for the
-  // Can-Do. In a course room the listing is newest first, not ranked, until
-  // client#9864.
+  // Can-Do. Choreo still answers a member's read of its own course newest
+  // first, not ranked; it ranks that read once every reader sends its
+  // course's ids (client#9864).
   final entryWins = entrySelection?.any(candidates.toSet().contains) ?? false;
   return entryWins || limit == null ? shown : shown.take(limit).toList();
 }

@@ -115,11 +115,11 @@ class PApiUrls {
   static String activityBatch = "${PApiUrls._choreoRoute}/v2/activity/batch";
 
   /// The quest's activities (full canonical plans + LO refs) in one read —
-  /// the membership-aware course listing. Query: course_room_id? — when it
-  /// names a course the caller is a joined member of, the quest owner's
-  /// private activities are included. Replaces the direct CMS activity list
-  /// for course scope. See pangeachat/.github activities.instructions.md
-  /// § Ownership, visibility, and removal.
+  /// the membership-aware course listing, read by POST. When the body's
+  /// `course_room_id` names a course the caller is a joined member of, the
+  /// quest owner's private activities are included. Replaces the direct CMS
+  /// activity list for course scope. See pangeachat/.github
+  /// activities.instructions.md § Ownership, visibility, and removal.
   static String questActivities(String questId) =>
       "${PApiUrls._choreoRoute}/quests/$questId/activities";
 

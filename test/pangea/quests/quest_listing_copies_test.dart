@@ -441,6 +441,26 @@ void main() {
     expect(rules.activityIds, {'a1', 'a2', 'o1'});
   });
 
+  test(
+    'ids no read accepts are left out of it, so the course still reads',
+    () async {
+      final longest = 'y' * QuestRepo.maxIdLength;
+      final requests = <Map<String, dynamic>>[];
+      final outline = await serving(listing(), requests, () {
+        return QuestRepo.outline(
+          'q1',
+          courseRoomId: '!room:test',
+          courseLoIds: {'lo1', 'lo-added', ''},
+          copyRevision: 1,
+          activityIds: {'a1', '', '  ', longest, '${longest}y'},
+        );
+      });
+      expect(outline.result, isNotNull);
+      expect(requests.single['extra_lo_ids'], ['lo-added']);
+      expect(requests.single['activity_ids'], ['a1', longest]);
+    },
+  );
+
   test('a new session counts toward the Can-Do its course added the activity '
       'to, which the quest never chose (#10087)', () async {
     final client = await getTestClient();
