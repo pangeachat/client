@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-22 19:10:48.620517",
+    "@@last_modified": "2026-12-23 10:15:09.376684",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "ဤသင်တန်း၏ {canDo} စာရင်းကို ဖတ်၍မရပါ။",
     "courseCanDoListMissing": "ဤသင်တန်းတွင် {canDo} စာရင်း မရှိပါ။",
     "confirmCourseQuestPrompt": "ဤသင်တန်း၏ အစီအစဉ်ဖြစ်သော “{planName}” မှ သတ်မှတ်မလား။",
-    "confirmCourseQuest": "ဤသင်တန်းအစီအစဉ်ကို အသုံးပြုပါ"
+    "confirmCourseQuest": "ဤသင်တန်းအစီအစဉ်ကို အသုံးပြုပါ",
+    "botCallMicrophoneOffApp": "Pangea Bot ကို ခေါ်ဆိုရန်၊ သင့်စက်၏ ဆက်တင်များတွင် Pangea Chat မှ မိုက်ခရိုဖုန်းကို အသုံးပြုခွင့်ပြုပါ။ ထို့နောက် ထပ်မံကြိုးစားပါ။",
+    "botCallMicrophoneOffWeb": "Pangea Bot ကို ခေါ်ဆိုရန်၊ သင့်ဘရောက်ဆာ၏ ဆက်တင်များတွင် ဤဆိုက်အတွက် မိုက်ခရိုဖုန်းကို ခွင့်ပြုပါ။ ထို့နောက် ထပ်မံကြိုးစားပါ။"
 }

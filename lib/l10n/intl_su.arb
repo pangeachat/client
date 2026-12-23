@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-22 19:10:48.785587",
+    "@@last_modified": "2026-12-23 10:15:11.769294",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Daptar {canDo} kursus ieu teu tiasa dibaca.",
     "courseCanDoListMissing": "Kursus ieu teu gaduh daptar {canDo}.",
     "confirmCourseQuestPrompt": "Atur tina rencana kursus ieu, “{planName}”?",
-    "confirmCourseQuest": "Anggo rencana kursus ieu"
+    "confirmCourseQuest": "Anggo rencana kursus ieu",
+    "botCallMicrophoneOffApp": "Pikeun nelepon Pangea Bot, idinan Pangea Chat ngagunakeun mikropon dina setélan alat anjeun. Teras cobian deui.",
+    "botCallMicrophoneOffWeb": "Pikeun nelepon Pangea Bot, idinan mikropon pikeun situs ieu dina setélan panyungsi anjeun. Teras cobian deui."
 }

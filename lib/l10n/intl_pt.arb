@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 19:10:48.637479",
+    "@@last_modified": "2026-12-23 10:15:09.505968",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10995,5 +10995,7 @@
     "courseCanDoListUnreadable": "A lista de {canDo} deste curso não pode ser lida.",
     "courseCanDoListMissing": "Este curso não tem uma lista de {canDo}.",
     "confirmCourseQuestPrompt": "Configurá-lo a partir do plano deste curso, “{planName}”?",
-    "confirmCourseQuest": "Usar este plano de curso"
+    "confirmCourseQuest": "Usar este plano de curso",
+    "botCallMicrophoneOffApp": "Para ligar para o Pangea Bot, permita que o Pangea Chat use o microfone nas configurações do seu dispositivo. Depois, tente novamente.",
+    "botCallMicrophoneOffWeb": "Para ligar para o Pangea Bot, permita o uso do microfone para este site nas configurações do seu navegador. Depois, tente novamente."
 }

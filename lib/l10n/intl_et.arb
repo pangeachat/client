@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-22 19:10:47.528639",
+    "@@last_modified": "2026-12-23 10:15:03.987246",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10054,5 +10054,7 @@
     "courseCanDoListUnreadable": "Selle kursuse {canDo} loendit ei saa lugeda.",
     "courseCanDoListMissing": "Sellel kursusel puudub {canDo} nimekiri.",
     "confirmCourseQuestPrompt": "Kas seadistada see selle kursuse plaanist „{planName}“?",
-    "confirmCourseQuest": "Kasuta seda kursuseplaani"
+    "confirmCourseQuest": "Kasuta seda kursuseplaani",
+    "botCallMicrophoneOffApp": "Pangea Botiga helistamiseks luba Pangea Chatil kasutada mikrofoni oma seadme seadetes. Seejärel proovi uuesti.",
+    "botCallMicrophoneOffWeb": "Pangea Botiga helistamiseks luba sellel saidil mikrofon oma brauseri seadetes. Seejärel proovi uuesti."
 }

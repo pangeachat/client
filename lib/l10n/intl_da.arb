@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-22 19:10:47.487231",
+    "@@last_modified": "2026-12-23 10:15:03.092307",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10971,5 +10971,7 @@
     "courseCanDoListUnreadable": "Denne {canDo}-liste for kurset kan ikke læses.",
     "courseCanDoListMissing": "Dette kursus har ingen {canDo}-liste.",
     "confirmCourseQuestPrompt": "Skal det opsættes fra dette kursus' plan, \"{planName}\"?",
-    "confirmCourseQuest": "Brug denne kursusplan"
+    "confirmCourseQuest": "Brug denne kursusplan",
+    "botCallMicrophoneOffApp": "For at ringe til Pangea Bot skal du give Pangea Chat tilladelse til at bruge mikrofonen i din enheds indstillinger. Prøv derefter igen.",
+    "botCallMicrophoneOffWeb": "For at ringe til Pangea Bot skal du give tilladelse til mikrofonen for dette websted i din browsers indstillinger. Prøv derefter igen."
 }

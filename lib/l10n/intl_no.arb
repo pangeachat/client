@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-22 19:10:48.605818",
+    "@@last_modified": "2026-12-23 10:15:09.025500",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Denne {canDo}-listen for kurset kan ikke leses.",
     "courseCanDoListMissing": "Dette kurset har ingen «{canDo}»-liste.",
     "confirmCourseQuestPrompt": "Vil du sette det opp fra kursplanen «{planName}»?",
-    "confirmCourseQuest": "Bruk denne kursplanen"
+    "confirmCourseQuest": "Bruk denne kursplanen",
+    "botCallMicrophoneOffApp": "For å ringe Pangea Bot, tillat Pangea Chat å bruke mikrofonen i enhetens innstillinger. Prøv deretter igjen.",
+    "botCallMicrophoneOffWeb": "For å ringe Pangea Bot, tillat mikrofonen for dette nettstedet i nettleserens innstillinger. Prøv deretter igjen."
 }

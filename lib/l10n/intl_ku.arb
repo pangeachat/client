@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-22 19:10:48.374803",
+    "@@last_modified": "2026-12-23 10:15:08.038623",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "لیستی {canDo}ی ئەم خولە ناتوانرێت بخوێنرێتەوە.",
     "courseCanDoListMissing": "ئەم خولە لیستی {canDo}ی نییە.",
     "confirmCourseQuestPrompt": "لە پلانی ئەم خولە دایبنێ، \"{planName}\"؟",
-    "confirmCourseQuest": "ئەم پلانی خولە بەکاربهێنە"
+    "confirmCourseQuest": "ئەم پلانی خولە بەکاربهێنە",
+    "botCallMicrophoneOffApp": "بۆ پەیوەندیکردن بە Pangea Bot، ڕێگە بدە Pangea Chat مایکرۆفۆن بەکاربهێنێت لە ڕێکخستنەکانی ئامێرەکەتدا. پاشان دووبارە هەوڵبدەرەوە.",
+    "botCallMicrophoneOffWeb": "بۆ پەیوەندیکردن بە بۆتی پانگەیا، ڕێگە بدە بە مایکرۆفۆن بۆ ئەم ماڵپەڕە لە ڕێکخستنەکانی وێبگەڕەکەت. پاشان دووبارە هەوڵبدەوە."
 }

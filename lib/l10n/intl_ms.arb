@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-22 19:10:48.422155",
+    "@@last_modified": "2026-12-23 10:15:08.533972",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Senarai {canDo} kursus ini tidak boleh dibaca.",
     "courseCanDoListMissing": "Kursus ini tiada senarai {canDo}.",
     "confirmCourseQuestPrompt": "Sediakannya daripada rancangan kursus ini, “{planName}”?",
-    "confirmCourseQuest": "Gunakan rancangan kursus ini"
+    "confirmCourseQuest": "Gunakan rancangan kursus ini",
+    "botCallMicrophoneOffApp": "Untuk memanggil Pangea Bot, benarkan Pangea Chat menggunakan mikrofon dalam tetapan peranti anda. Kemudian cuba lagi.",
+    "botCallMicrophoneOffWeb": "Untuk memanggil Pangea Bot, benarkan mikrofon untuk tapak ini dalam tetapan pelayar anda. Kemudian cuba lagi."
 }

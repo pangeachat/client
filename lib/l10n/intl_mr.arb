@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-22 19:10:48.435792",
+    "@@last_modified": "2026-12-23 10:15:08.432385",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "या कोर्सची {canDo} सूची वाचता येत नाही.",
     "courseCanDoListMissing": "या कोर्समध्ये {canDo} सूची नाही.",
     "confirmCourseQuestPrompt": "या कोर्सच्या प्लॅनमधून, “{planName}” मधून सेट करायचे?",
-    "confirmCourseQuest": "हा कोर्स प्लॅन वापरा"
+    "confirmCourseQuest": "हा कोर्स प्लॅन वापरा",
+    "botCallMicrophoneOffApp": "पँजिआ बॉटला कॉल करण्यासाठी, तुमच्या डिव्हाइसच्या सेटिंग्जमध्ये Pangea Chat ला मायक्रोफोन वापरण्याची परवानगी द्या. मग पुन्हा प्रयत्न करा.",
+    "botCallMicrophoneOffWeb": "पँजिया बॉटला कॉल करण्यासाठी, तुमच्या ब्राउझरच्या सेटिंग्जमध्ये या साइटसाठी मायक्रोफोनला परवानगी द्या. त्यानंतर पुन्हा प्रयत्न करा."
 }

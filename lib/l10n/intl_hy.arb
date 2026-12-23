@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-22 19:10:48.055027",
+    "@@last_modified": "2026-12-23 10:15:05.728235",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Այս դասընթացի {canDo} ցուցակը հնարավոր չէ կարդալ։",
     "courseCanDoListMissing": "Այս դասընթացը չունի {canDo} ցուցակ։",
     "confirmCourseQuestPrompt": "Կարգավորե՞լ այն այս դասընթացի պլանից՝ «{planName}»։",
-    "confirmCourseQuest": "Օգտագործել այս դասընթացի պլանը"
+    "confirmCourseQuest": "Օգտագործել այս դասընթացի պլանը",
+    "botCallMicrophoneOffApp": "Pangea Bot-ին զանգահարելու համար թույլատրեք Pangea Chat-ին օգտագործել խոսափողը Ձեր սարքի կարգավորումներում։ Այնուհետև նորից փորձեք։",
+    "botCallMicrophoneOffWeb": "Pangea Bot-ին զանգահարելու համար թույլատրեք խոսափողը այս կայքի համար Ձեր դիտարկիչի կարգավորումներում։ Այնուհետև նորից փորձեք։"
 }

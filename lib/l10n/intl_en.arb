@@ -7318,5 +7318,13 @@
     "@confirmCourseQuest": {
         "description": "Button: rebuilds the course's Can-Do list from its course plan.",
         "placeholders": {}
+    },
+    "botCallMicrophoneOffApp": "To call Pangea Bot, allow Pangea Chat to use the microphone in your device's settings. Then try again.",
+    "@botCallMicrophoneOffApp": {
+        "description": "Shown in the phone app when the learner calls Pangea Bot with the microphone not allowed, above a button that opens the settings."
+    },
+    "botCallMicrophoneOffWeb": "To call Pangea Bot, allow the microphone for this site in your browser's settings. Then try again.",
+    "@botCallMicrophoneOffWeb": {
+        "description": "Shown in a web browser when the learner calls Pangea Bot with the microphone not allowed."
     }
 }

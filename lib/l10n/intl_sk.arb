@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-22 19:10:48.731883",
+    "@@last_modified": "2026-12-23 10:15:10.578700",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10996,5 +10996,7 @@
     "courseCanDoListUnreadable": "Zoznam {canDo} tohto kurzu sa nedá prečítať.",
     "courseCanDoListMissing": "Tento kurz nemá zoznam {canDo}.",
     "confirmCourseQuestPrompt": "Nastaviť ho z plánu tohto kurzu, „{planName}“?",
-    "confirmCourseQuest": "Použiť tento plán kurzu"
+    "confirmCourseQuest": "Použiť tento plán kurzu",
+    "botCallMicrophoneOffApp": "Ak chcete zavolať Pangea Botovi, povoľte aplikácii Pangea Chat používať mikrofón v nastaveniach vášho zariadenia. Potom to skúste znova.",
+    "botCallMicrophoneOffWeb": "Ak chcete zavolať Pangea Botovi, povoľte mikrofón pre túto stránku v nastaveniach vášho prehliadača. Potom to skúste znova."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-22 19:10:48.910786",
+    "@@last_modified": "2026-12-23 10:15:13.984981",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Uhlu lwe-{canDo} lwale khosi alukwazi ukufundwa.",
     "courseCanDoListMissing": "Le khosi ayinalo uhlu lwe-{canDo}.",
     "confirmCourseQuestPrompt": "Kusethwe kusukela ohlelweni lwale khosi, “{planName}”?",
-    "confirmCourseQuest": "Sebenzisa lolu hlelo lwekhosi"
+    "confirmCourseQuest": "Sebenzisa lolu hlelo lwekhosi",
+    "botCallMicrophoneOffApp": "Ukuze ushayele i-Pangea Bot, vumela i-Pangea Chat ukuthi isebenzise imakrofoni kuzilungiselelo zedivayisi yakho. Bese uzama futhi.",
+    "botCallMicrophoneOffWeb": "Ukuze ushayele i-Pangea Bot, vumela imakrofoni yale sayithi kuzilungiselelo zesiphequluli sakho. Bese uzama futhi."
 }

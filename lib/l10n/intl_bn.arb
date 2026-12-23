@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 19:10:47.320045",
+    "@@last_modified": "2026-12-23 10:15:01.837207",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10679,5 +10679,7 @@
     "courseCanDoListUnreadable": "এই কোর্সের {canDo} তালিকা পড়া যাচ্ছে না।",
     "courseCanDoListMissing": "এই কোর্সের কোনো {canDo} তালিকা নেই।",
     "confirmCourseQuestPrompt": "এই কোর্সের পরিকল্পনা, “{planName}” থেকে এটি সেট আপ করবেন?",
-    "confirmCourseQuest": "এই কোর্স পরিকল্পনা ব্যবহার করুন"
+    "confirmCourseQuest": "এই কোর্স পরিকল্পনা ব্যবহার করুন",
+    "botCallMicrophoneOffApp": "Pangea Bot-কে কল করতে, আপনার ডিভাইসের সেটিংসে Pangea Chat-কে মাইক্রোফোন ব্যবহার করার অনুমতি দিন। তারপর আবার চেষ্টা করুন।",
+    "botCallMicrophoneOffWeb": "Pangea Bot-কে কল করতে, আপনার ব্রাউজারের সেটিংসে এই সাইটের জন্য মাইক্রোফোনকে অনুমতি দিন। তারপর আবার চেষ্টা করুন।"
 }

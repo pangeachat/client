@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-22 19:10:48.148791",
+    "@@last_modified": "2026-12-23 10:15:06.771632",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "បញ្ជី {canDo} នៃវគ្គសិក្សានេះមិនអាចអានបានទេ។",
     "courseCanDoListMissing": "វគ្គសិក្សានេះគ្មានបញ្ជី {canDo} ទេ។",
     "confirmCourseQuestPrompt": "រៀបចំវាពីផែនការវគ្គសិក្សានេះ “{planName}” មែនទេ?",
-    "confirmCourseQuest": "ប្រើផែនការវគ្គសិក្សានេះ"
+    "confirmCourseQuest": "ប្រើផែនការវគ្គសិក្សានេះ",
+    "botCallMicrophoneOffApp": "ដើម្បីហៅ Pangea Bot សូមអនុញ្ញាតឱ្យ Pangea Chat ប្រើមីក្រូហ្វូននៅក្នុងការកំណត់ឧបករណ៍របស់អ្នក។ បន្ទាប់មកព្យាយាមម្តងទៀត។",
+    "botCallMicrophoneOffWeb": "ដើម្បីហៅ Pangea Bot សូមអនុញ្ញាតមីក្រូហ្វូនសម្រាប់គេហទំព័រនេះនៅក្នុងការកំណត់កម្មវិធីរុករករបស់អ្នក។ បន្ទាប់មកព្យាយាមម្តងទៀត។"
 }

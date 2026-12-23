@@ -1,9 +1,7 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import 'package:app_settings/app_settings.dart' as app_settings;
-
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/chat/microphone_off_dialog.dart';
 import 'package:fluffychat/routes/chat/recording_controller.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
@@ -14,7 +12,11 @@ abstract final class RecordingProblemMessage {
     final l10n = L10n.of(context);
     switch (problem) {
       case RecordingProblem.refused:
-        _showMicrophoneOff(context);
+        MicrophoneOffDialog.show(
+          context,
+          webMessage: l10n.recordingMicrophoneOffWeb,
+          appMessage: l10n.recordingMicrophoneOffApp,
+        );
       case RecordingProblem.microphoneUnavailable:
         showOkAlertDialog(
           context: context,
@@ -36,26 +38,4 @@ abstract final class RecordingProblemMessage {
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBarAnnounced(SnackBar(content: Text(message)));
-
-  static Future<void> _showMicrophoneOff(BuildContext context) async {
-    final l10n = L10n.of(context);
-    // A browser gives no way to open its settings.
-    if (kIsWeb) {
-      await showOkAlertDialog(
-        context: context,
-        title: l10n.recordingMicrophoneOffTitle,
-        message: l10n.recordingMicrophoneOffWeb,
-      );
-      return;
-    }
-    final answer = await showOkCancelAlertDialog(
-      context: context,
-      title: l10n.recordingMicrophoneOffTitle,
-      message: l10n.recordingMicrophoneOffApp,
-      okLabel: l10n.settings,
-    );
-    if (answer == OkCancelResult.ok) {
-      await app_settings.AppSettings.openAppSettings();
-    }
-  }
 }

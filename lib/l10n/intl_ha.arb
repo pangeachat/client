@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-22 19:10:47.932938",
+    "@@last_modified": "2026-12-23 10:15:04.806435",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Ba za a iya karanta jerin {canDo} na wannan kwas ɗin ba.",
     "courseCanDoListMissing": "Wannan kwas ɗin bashi da jerin {canDo}.",
     "confirmCourseQuestPrompt": "Saita shi daga shirin wannan kwas ɗin, “{planName}”?",
-    "confirmCourseQuest": "Yi amfani da wannan shirin kwas ɗin"
+    "confirmCourseQuest": "Yi amfani da wannan shirin kwas ɗin",
+    "botCallMicrophoneOffApp": "Don kiran Pangea Bot, ba Pangea Chat izinin amfani da makirufo a saitunan na'urarka. Sannan a sake gwadawa.",
+    "botCallMicrophoneOffWeb": "Don kiran Pangea Bot, ba da izinin makirufo don wannan shafin a saitunan burauzarka. Sannan a sake gwadawa."
 }

@@ -2881,7 +2881,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-22 19:10:47.455938",
+    "@@last_modified": "2026-12-23 10:15:03.186180",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9666,5 +9666,7 @@
     "courseCanDoListUnreadable": "སློབ་ཚན་འདིའི་{canDo}ཐོ་གཞུང་ཀློག་མི་ཐུབ།",
     "courseCanDoListMissing": "སློབ་ཚན་འདིར་ {canDo} ཐོ་གཞུང་མི་འདུག།",
     "confirmCourseQuestPrompt": "སློབ་ཚན་འདིའི་འཆར་གཞི་ནས་སྒྲིག་འགོད་བྱེད་དམ། “{planName}”?",
-    "confirmCourseQuest": "སློབ་ཚན་འཆར་གཞི་འདི་བེད་སྤྱོད་གྱིས།"
+    "confirmCourseQuest": "སློབ་ཚན་འཆར་གཞི་འདི་བེད་སྤྱོད་གྱིས།",
+    "botCallMicrophoneOffApp": "Pangea Botལ་ཁ་པར་གཏོང་བར་ཐོག་མར་ཁྱེད་ཀྱི་སྒྲིག་ཆས་ཀྱི་སྒྲིག་འགོད་ནང་ Pangea Chat ལ་སྐད་སྡུད་ཆས་བེད་སྤྱོད་བྱེད་དུ་འཇུག དེ་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་གནང་རོགས།",
+    "botCallMicrophoneOffWeb": "Pangea Botལ་ཁ་པར་གཏོང་བར་ཐོག་མར་ཁྱེད་ཀྱི་དྲ་བཤེར་ཆས་ཀྱི་སྒྲིག་འགོད་ནང་དྲ་ཚིགས་འདིར་སྐད་སྡུད་ཆས་བེད་སྤྱོད་བྱེད་དུ་འཇུག དེ་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་གནང་རོགས།"
 }

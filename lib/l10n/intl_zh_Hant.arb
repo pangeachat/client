@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 19:10:48.905561",
+    "@@last_modified": "2026-12-23 10:15:12.990689",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10163,5 +10163,7 @@
     "courseCanDoListUnreadable": "此課程的{canDo}清單無法讀取。",
     "courseCanDoListMissing": "此課程沒有{canDo}清單。",
     "confirmCourseQuestPrompt": "從此課程的計劃「{planName}」設定嗎？",
-    "confirmCourseQuest": "使用此課程計劃"
+    "confirmCourseQuest": "使用此課程計劃",
+    "botCallMicrophoneOffApp": "若要通話 Pangea Bot，請在裝置設定中允許 Pangea Chat 使用麥克風。然後再試一次。",
+    "botCallMicrophoneOffWeb": "若要通話 Pangea Bot，請在瀏覽器設定中允許此網站使用麥克風。然後再試一次。"
 }

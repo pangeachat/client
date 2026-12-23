@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-22 19:10:48.653885",
+    "@@last_modified": "2026-12-23 10:15:09.716899",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10142,5 +10142,7 @@
     "courseCanDoListUnreadable": "Nie można odczytać listy {canDo} tego kursu.",
     "courseCanDoListMissing": "Ten kurs nie ma listy {canDo}.",
     "confirmCourseQuestPrompt": "Skonfigurować ją z planu tego kursu, „{planName}”?",
-    "confirmCourseQuest": "Użyj tego planu kursu"
+    "confirmCourseQuest": "Użyj tego planu kursu",
+    "botCallMicrophoneOffApp": "Aby zadzwonić do Pangea Bota, zezwól Pangea Chat na używanie mikrofonu w ustawieniach urządzenia. Następnie spróbuj ponownie.",
+    "botCallMicrophoneOffWeb": "Aby zadzwonić do Pangea Bota, zezwól na używanie mikrofonu dla tej witryny w ustawieniach przeglądarki. Następnie spróbuj ponownie."
 }

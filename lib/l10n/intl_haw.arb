@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-22 19:10:47.989803",
+    "@@last_modified": "2026-12-23 10:15:04.863977",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "ʻAʻole hiki ke heluhelu ʻia ka papa inoa {canDo} o kēia papa.",
     "courseCanDoListMissing": "ʻAʻohe papa inoa {canDo} o kēia papa.",
     "confirmCourseQuestPrompt": "E hoʻonohonoho mai ka hoʻolālā o kēia papa, “{planName}”?",
-    "confirmCourseQuest": "E hoʻohana i kēia hoʻolālā papa"
+    "confirmCourseQuest": "E hoʻohana i kēia hoʻolālā papa",
+    "botCallMicrophoneOffApp": "No ke kelepona ʻana iā Pangea Bot, e ʻae iā Pangea Chat e hoʻohana i ka microphone ma nā hoʻonohonoho o kāu hāmeʻa. A laila e hoʻāʻo hou.",
+    "botCallMicrophoneOffWeb": "No ke kelepona ʻana iā Pangea Bot, e ʻae i ka microphone no kēia pūnaewele ma nā hoʻonohonoho o kāu polokalamu kele pūnaewele. A laila e hoʻāʻo hou."
 }

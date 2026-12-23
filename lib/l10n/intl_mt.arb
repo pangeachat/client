@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-22 19:10:48.458665",
+    "@@last_modified": "2026-12-23 10:15:08.573741",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Il-lista ta' {canDo} ta' dan il-kors ma tistax tinqara.",
     "courseCanDoListMissing": "Dan il-kors m'għandux lista ta' {canDo}.",
     "confirmCourseQuestPrompt": "Twaqqafha mill-pjan ta' dan il-kors, “{planName}”?",
-    "confirmCourseQuest": "Uża dan il-pjan tal-kors"
+    "confirmCourseQuest": "Uża dan il-pjan tal-kors",
+    "botCallMicrophoneOffApp": "Biex iċċempel lil Pangea Bot, ħalli lil Pangea Chat tuża l-mikrofonu fis-settings tat-tagħmir tiegħek. Imbagħad erġa' pprova.",
+    "botCallMicrophoneOffWeb": "Biex iċċempel lil Pangea Bot, ħalli l-mikrofonu għal dan is-sit fis-settings tal-browser tiegħek. Imbagħad erġa' pprova."
 }

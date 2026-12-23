@@ -95,7 +95,7 @@ class OpenAiRealtimeWebRtcEngine extends LiveVoiceEngine {
     }
     if (_closed) return;
     // The friend call's own capture options.
-    final mic = _mic = await LocalAudioTrack.create(CallMedia.microphone);
+    final mic = _mic = await _openMicrophone();
     if (_closed) return;
     mic.mediaStreamTrack.enabled = !_muted;
     final pc = _pc = await rtc.createPeerConnection({});
@@ -118,6 +118,17 @@ class OpenAiRealtimeWebRtcEngine extends LiveVoiceEngine {
     final answer = await negotiate(offer.sdp ?? '');
     if (_closed) return;
     await pc.setRemoteDescription(rtc.RTCSessionDescription(answer, 'answer'));
+  }
+
+  /// A refusal reaches here as text on every platform, with the browser's name
+  /// for it: flutter_webrtc uses `NotAllowedError` on Android and iOS too.
+  Future<LocalAudioTrack> _openMicrophone() async {
+    try {
+      return await LocalAudioTrack.create(CallMedia.microphone);
+    } catch (e) {
+      if ('$e'.contains('NotAllowedError')) throw const MicrophoneRefused();
+      rethrow;
+    }
   }
 
   void _onConnectionState(rtc.RTCPeerConnectionState state) {

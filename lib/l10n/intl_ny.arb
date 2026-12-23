@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-22 19:10:48.628324",
+    "@@last_modified": "2026-12-23 10:15:09.619047",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Mndandanda wa {canDo} wa maphunzirowa sungathe kuwerengedwa.",
     "courseCanDoListMissing": "Maphunziro awa alibe mndandanda wa {canDo}.",
     "confirmCourseQuestPrompt": "Kodi mukufuna kukhazikitsa kuchokera pa dongosolo la maphunziro awa, “{planName}”?",
-    "confirmCourseQuest": "Gwiritsani ntchito dongosolo la maphunziro awa"
+    "confirmCourseQuest": "Gwiritsani ntchito dongosolo la maphunziro awa",
+    "botCallMicrophoneOffApp": "Kuti muyimbire Pangea Bot, lolani Pangea Chat kugwiritsa ntchito maikolofoni mu zoikamo za chipangizo chanu. Kenako yesaninso.",
+    "botCallMicrophoneOffWeb": "Kuti muyimbire Pangea Bot, lolani maikolofoni patsamba lino mu zoikamo za msakatuli wanu. Kenako yesaninso."
 }

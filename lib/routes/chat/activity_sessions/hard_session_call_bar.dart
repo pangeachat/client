@@ -12,6 +12,7 @@ import 'package:fluffychat/features/activity_sessions/activity_roles_room_extens
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/bot_call/bot_call_repo.dart';
 import 'package:fluffychat/features/bot_call/bot_call_session.dart';
+import 'package:fluffychat/features/bot_call/live_voice_engine.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/user/direct_chat_contacts_extension.dart';
 import 'package:fluffychat/features/user/widgets/user_result_tile.dart';
@@ -24,6 +25,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_user_summaries
 import 'package:fluffychat/routes/chat/calls/call_service.dart';
 import 'package:fluffychat/routes/chat/calls/call_session.dart' as call_ui;
 import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
+import 'package:fluffychat/routes/chat/microphone_off_dialog.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
@@ -334,7 +336,8 @@ class _HardSessionCallBarState extends State<HardSessionCallBar> {
 
 /// Calls Pangea Bot for the Hard session [session]. Without Pro the
 /// subscription page opens, as for any paid feature; a refusal is said the
-/// way a failed friend call is, in a snackbar.
+/// way a failed friend call is, in a snackbar. A microphone the learner has not
+/// allowed is explained in a dialog, as for a voice message.
 Future<void> startBotCall(BuildContext context, Room session) async {
   final l10n = L10n.of(context);
   final messenger = ScaffoldMessenger.of(context);
@@ -385,6 +388,15 @@ Future<void> startBotCall(BuildContext context, Room session) async {
         refused = l10n.botCallNotThisActivity;
       case BotCallRefusal.unavailable:
         refused = l10n.botCallUnavailable;
+    }
+  } on MicrophoneRefused {
+    // silent-ok: the learner refused the microphone, which is an answer.
+    if (context.mounted) {
+      await MicrophoneOffDialog.show(
+        context,
+        webMessage: l10n.botCallMicrophoneOffWeb,
+        appMessage: l10n.botCallMicrophoneOffApp,
+      );
     }
   } catch (e, s) {
     ErrorHandler.logError(e: e, s: s, data: {'sessionRoomId': session.id});

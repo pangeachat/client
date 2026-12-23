@@ -3512,7 +3512,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-22 19:10:47.781466",
+    "@@last_modified": "2026-12-23 10:15:04.375424",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10068,5 +10068,7 @@
     "courseCanDoListUnreadable": "Ní féidir liosta {canDo} an chúrsa seo a léamh.",
     "courseCanDoListMissing": "Níl liosta {canDo} ag an gcúrsa seo.",
     "confirmCourseQuestPrompt": "Ar mhaith leat é a shocrú ó phlean an chúrsa seo, “{planName}”?",
-    "confirmCourseQuest": "Úsáid an plean cúrsa seo"
+    "confirmCourseQuest": "Úsáid an plean cúrsa seo",
+    "botCallMicrophoneOffApp": "Chun glaoch ar Pangea Bot, ceadaigh do Pangea Chat an micreafón a úsáid i socruithe do ghléis. Ansin bain triail eile as.",
+    "botCallMicrophoneOffWeb": "Chun glaoch ar Pangea Bot, ceadaigh an micreafón don suíomh seo i socruithe do bhrabhsálaí. Ansin bain triail eile as."
 }

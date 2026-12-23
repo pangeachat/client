@@ -1900,7 +1900,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-22 19:10:48.141251",
+    "@@last_modified": "2026-12-23 10:15:06.764296",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10951,5 +10951,7 @@
     "courseCanDoListUnreadable": "ამ კურსის {canDo} სიის წაკითხვა შეუძლებელია.",
     "courseCanDoListMissing": "ამ კურსს არ აქვს {canDo} სია.",
     "confirmCourseQuestPrompt": "დავაყენო ამ კურსის გეგმიდან, „{planName}“?",
-    "confirmCourseQuest": "გამოიყენე ეს კურსის გეგმა"
+    "confirmCourseQuest": "გამოიყენე ეს კურსის გეგმა",
+    "botCallMicrophoneOffApp": "Pangea Bot-თან დასარეკად, Pangea Chat-ს მიეცით მიკროფონის გამოყენების ნებართვა თქვენი მოწყობილობის პარამეტრებში. შემდეგ სცადეთ ხელახლა.",
+    "botCallMicrophoneOffWeb": "Pangea Bot-თან დასარეკად, ამ საიტს მიეცით მიკროფონის გამოყენების ნებართვა თქვენი ბრაუზერის პარამეტრებში. შემდეგ სცადეთ ხელახლა."
 }

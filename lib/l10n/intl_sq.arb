@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-22 19:10:48.759406",
+    "@@last_modified": "2026-12-23 10:15:11.062434",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Lista {canDo} e këtij kursi nuk mund të lexohet.",
     "courseCanDoListMissing": "Ky kurs nuk ka listë {canDo}.",
     "confirmCourseQuestPrompt": "Ta konfiguroni nga plani i këtij kursi, “{planName}”?",
-    "confirmCourseQuest": "Përdorni këtë plan kursi"
+    "confirmCourseQuest": "Përdorni këtë plan kursi",
+    "botCallMicrophoneOffApp": "Për të thirrur Pangea Bot, lejo Pangea Chat të përdorë mikrofonin në cilësimet e pajisjes tënde. Pastaj provo përsëri.",
+    "botCallMicrophoneOffWeb": "Për të thirrur Pangea Bot, lejo mikrofonin për këtë faqe në cilësimet e shfletuesit tënd. Pastaj provo përsëri."
 }

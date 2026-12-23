@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-22 19:10:48.706764",
+    "@@last_modified": "2026-12-23 10:15:10.859734",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "هن ڪورس جي {canDo} لسٽ پڙهي نٿي سگهجي.",
     "courseCanDoListMissing": "هن ڪورس ۾ ڪا به {canDo} لسٽ ناهي.",
     "confirmCourseQuestPrompt": "ڇا ان کي هن ڪورس جي منصوبي، ”{planName}“ مان سيٽ ڪجي؟",
-    "confirmCourseQuest": "هي ڪورس پلان استعمال ڪريو"
+    "confirmCourseQuest": "هي ڪورس پلان استعمال ڪريو",
+    "botCallMicrophoneOffApp": "پینجيا بوٽ کي ڪال ڪرڻ لاءِ، پنهنجي ڊوائيس جي سيٽنگز ۾ پينجيا چيٽ کي مائڪروفون استعمال ڪرڻ جي اجازت ڏيو. پوءِ وري ڪوشش ڪريو.",
+    "botCallMicrophoneOffWeb": "پينجيا بوٽ کي ڪال ڪرڻ لاءِ، پنهنجي برائوزر جي سيٽنگز ۾ هن سائيٽ لاءِ مائڪروفون جي اجازت ڏيو. پوءِ وري ڪوشش ڪريو."
 }

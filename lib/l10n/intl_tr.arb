@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-22 19:10:48.819769",
+    "@@last_modified": "2026-12-23 10:15:12.216228",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10355,5 +10355,7 @@
     "courseCanDoListUnreadable": "Bu kursun {canDo} listesi okunamıyor.",
     "courseCanDoListMissing": "Bu kursun {canDo} listesi yok.",
     "confirmCourseQuestPrompt": "Bu kursun planından, “{planName}”den mi ayarlansın?",
-    "confirmCourseQuest": "Bu kurs planını kullan"
+    "confirmCourseQuest": "Bu kurs planını kullan",
+    "botCallMicrophoneOffApp": "Pangea Bot'u aramak için Pangea Chat'in cihazınızın ayarlarından mikrofonu kullanmasına izin verin. Ardından tekrar deneyin.",
+    "botCallMicrophoneOffWeb": "Pangea Bot'u aramak için tarayıcınızın ayarlarından bu site için mikrofona izin verin. Ardından tekrar deneyin."
 }

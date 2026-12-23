@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 19:10:48.005944",
+    "@@last_modified": "2026-12-23 10:15:05.105961",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10965,5 +10965,7 @@
     "courseCanDoListUnreadable": "לא ניתן לקרוא את רשימת ה-{canDo} של הקורס הזה.",
     "courseCanDoListMissing": "לקורס זה אין רשימת {canDo}.",
     "confirmCourseQuestPrompt": "להגדיר אותו מתוך התוכנית של הקורס, \"{planName}\"?",
-    "confirmCourseQuest": "השתמש בתוכנית קורס זו"
+    "confirmCourseQuest": "השתמש בתוכנית קורס זו",
+    "botCallMicrophoneOffApp": "כדי להתקשר לבוט Pangea, אפשר ל-Pangea Chat להשתמש במיקרופון בהגדרות המכשיר שלך. לאחר מכן נסה שוב.",
+    "botCallMicrophoneOffWeb": "כדי להתקשר לבוט Pangea, אפשר את המיקרופון עבור אתר זה בהגדרות הדפדפן שלך. לאחר מכן נסה שוב."
 }

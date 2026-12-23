@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-22 19:10:48.362462",
+    "@@last_modified": "2026-12-23 10:15:05.502992",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10160,5 +10160,7 @@
     "courseCanDoListUnreadable": "A kurzus {canDo} listája nem olvasható.",
     "courseCanDoListMissing": "Ehhez a kurzushoz nem tartozik {canDo} lista.",
     "confirmCourseQuestPrompt": "Beállítja a kurzus tervéből, „{planName}”?",
-    "confirmCourseQuest": "Használja ezt a kurzustervet"
+    "confirmCourseQuest": "Használja ezt a kurzustervet",
+    "botCallMicrophoneOffApp": "A Pangea Bot hívásához engedélyezze a Pangea Chat számára a mikrofon használatát az eszköz beállításaiban. Ezután próbálja újra.",
+    "botCallMicrophoneOffWeb": "A Pangea Bot hívásához engedélyezze a mikrofont ehhez az oldalhoz a böngészője beállításaiban. Ezután próbálja újra."
 }

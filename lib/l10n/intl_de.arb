@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-22 19:10:47.477314",
+    "@@last_modified": "2026-12-23 10:15:03.325350",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10044,5 +10044,7 @@
     "courseCanDoListUnreadable": "Die {canDo}-Liste dieses Kurses kann nicht gelesen werden.",
     "courseCanDoListMissing": "Dieser Kurs hat keine {canDo}-Liste.",
     "confirmCourseQuestPrompt": "Soll sie über den Kursplan „{planName}“ eingerichtet werden?",
-    "confirmCourseQuest": "Diesen Kursplan verwenden"
+    "confirmCourseQuest": "Diesen Kursplan verwenden",
+    "botCallMicrophoneOffApp": "Um den Pangea Bot anzurufen, erlaube Pangea Chat die Nutzung des Mikrofons in den Einstellungen deines Geräts. Versuche es dann erneut.",
+    "botCallMicrophoneOffWeb": "Um den Pangea Bot anzurufen, erlaube die Nutzung des Mikrofons für diese Seite in den Einstellungen deines Browsers. Versuche es dann erneut."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-22 19:10:48.380830",
+    "@@last_modified": "2026-12-23 10:15:07.273985",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "D'Lëscht „{canDo}“ vun dësem Cours kann net gelies ginn.",
     "courseCanDoListMissing": "Dëse Cours huet keng {canDo} Lëscht.",
     "confirmCourseQuestPrompt": "Soll et aus dem Coursplang, „{planName}“, ageriicht ginn?",
-    "confirmCourseQuest": "Dëse Coursplang benotzen"
+    "confirmCourseQuest": "Dëse Coursplang benotzen",
+    "botCallMicrophoneOffApp": "Fir de Pangea Bot unzeruffen, erlaabt dem Pangea Chat de Mikrofon an den Astellunge vun Ärem Apparat ze benotzen. Probéiert et dann nach eng Kéier.",
+    "botCallMicrophoneOffWeb": "Fir de Pangea Bot unzeruffen, erlaabt de Mikrofon fir dës Säit an den Astellunge vun Ärem Browser. Probéiert et dann nach eng Kéier."
 }

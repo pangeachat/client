@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-22 19:10:48.721798",
+    "@@last_modified": "2026-12-23 10:15:10.885055",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "මෙම පාඨමාලාවේ {canDo} ලැයිස්තුව කියවිය නොහැක.",
     "courseCanDoListMissing": "මෙම පාඨමාලාවට {canDo} ලැයිස්තුවක් නොමැත.",
     "confirmCourseQuestPrompt": "මෙම පාඨමාලාවේ සැලැස්ම, “{planName}” වෙතින් එය සකසන්නද?",
-    "confirmCourseQuest": "මෙම පාඨමාලා සැලැස්ම භාවිතා කරන්න"
+    "confirmCourseQuest": "මෙම පාඨමාලා සැලැස්ම භාවිතා කරන්න",
+    "botCallMicrophoneOffApp": "Pangea Bot ඇමතීමට, ඔබගේ උපාංගයේ සැකසීම් තුළ Pangea Chat හට මයික්‍රෆෝනය භාවිත කිරීමට ඉඩ දෙන්න. ඉන්පසු නැවත උත්සාහ කරන්න.",
+    "botCallMicrophoneOffWeb": "Pangea Bot ඇමතීමට, ඔබගේ බ්‍රවුසරයේ සැකසීම් තුළ මෙම වෙබ් අඩවිය සඳහා මයික්‍රෆෝනයට ඉඩ දෙන්න. ඉන්පසු නැවත උත්සාහ කරන්න."
 }

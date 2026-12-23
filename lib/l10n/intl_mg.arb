@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-22 19:10:48.397132",
+    "@@last_modified": "2026-12-23 10:15:07.948513",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Tsy azo vakiana ny lisitry ny {canDo} an'ity taranja ity.",
     "courseCanDoListMissing": "Tsy misy lisitra {canDo} ity taranja ity.",
     "confirmCourseQuestPrompt": "Halamina avy amin'ny drafitr'ity taranja ity ve, “{planName}”?",
-    "confirmCourseQuest": "Ampiasao ity drafitra taranja ity"
+    "confirmCourseQuest": "Ampiasao ity drafitra taranja ity",
+    "botCallMicrophoneOffApp": "Mba hiantsoana an'i Pangea Bot, avelao ny Pangea Chat hampiasa ny mikrô ao amin'ny fanovan'ny fitaovanao. Avy eo andramo indray.",
+    "botCallMicrophoneOffWeb": "Mba hiantsoana an'i Pangea Bot, avelao ny mikrô ho an'ity tranonkala ity ao amin'ny fanovan'ny navigateur-nao. Avy eo andramo indray."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-22 19:10:48.848732",
+    "@@last_modified": "2026-12-23 10:15:12.673985",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "اس کورس کی {canDo} فہرست پڑھی نہیں جا سکتی۔",
     "courseCanDoListMissing": "اس کورس میں {canDo} فہرست نہیں ہے۔",
     "confirmCourseQuestPrompt": "کیا اسے اس کورس کے پلان، ”{planName}“ سے سیٹ اپ کریں؟",
-    "confirmCourseQuest": "یہ کورس پلان استعمال کریں"
+    "confirmCourseQuest": "یہ کورس پلان استعمال کریں",
+    "botCallMicrophoneOffApp": "Pangea Bot کو کال کرنے کے لیے، Pangea Chat کو اپنی ڈیوائس کی سیٹنگز میں مائیکروفون استعمال کرنے کی اجازت دیں۔ پھر دوبارہ کوشش کریں۔",
+    "botCallMicrophoneOffWeb": "Pangea Bot کو کال کرنے کے لیے، اپنے براؤزر کی سیٹنگز میں اس سائٹ کے لیے مائیکروفون کی اجازت دیں۔ پھر دوبارہ کوشش کریں۔"
 }

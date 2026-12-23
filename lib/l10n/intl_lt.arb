@@ -2926,7 +2926,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-22 19:10:49.144481",
+    "@@last_modified": "2026-12-23 10:15:07.670229",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10832,5 +10832,7 @@
     "courseCanDoListUnreadable": "Šio kurso {canDo} sąrašo negalima perskaityti.",
     "courseCanDoListMissing": "Šis kursas neturi {canDo} sąrašo.",
     "confirmCourseQuestPrompt": "Nustatyti jį iš šio kurso plano „{planName}“?",
-    "confirmCourseQuest": "Naudoti šį kurso planą"
+    "confirmCourseQuest": "Naudoti šį kurso planą",
+    "botCallMicrophoneOffApp": "Norėdami skambinti Pangea Bot, leiskite Pangea Chat naudoti mikrofoną savo įrenginio nustatymuose. Tada bandykite dar kartą.",
+    "botCallMicrophoneOffWeb": "Norėdami skambinti Pangea Bot, leiskite šiai svetainei naudoti mikrofoną savo naršyklės nustatymuose. Tada bandykite dar kartą."
 }

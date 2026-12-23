@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-22 19:10:47.345358",
+    "@@last_modified": "2026-12-23 10:15:02.344179",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "የዚህ ኮርስ {canDo} ዝርዝር ሊነበብ አይችልም።",
     "courseCanDoListMissing": "ይህ ኮርስ የ{canDo} ዝርዝር የለውም።",
     "confirmCourseQuestPrompt": "ከዚህ ኮርስ እቅድ፣ “{planName}” ያዘጋጁት?",
-    "confirmCourseQuest": "ይህን የኮርስ እቅድ ተጠቀም"
+    "confirmCourseQuest": "ይህን የኮርስ እቅድ ተጠቀም",
+    "botCallMicrophoneOffApp": "Pangea Botን ለመጥራት፣ Pangea Chat በማይክሮፎንዎ እንዲጠቀም በመሣሪያዎ ቅንብሮች ውስጥ ይፍቀዱለት። ከዚያ እንደገና ይሞክሩ።",
+    "botCallMicrophoneOffWeb": "Pangea Botን ለመጥራት፣ የማይክሮፎን አጠቃቀምን ለዚህ ድረ-ገጽ በአሳሽዎ ቅንብሮች ውስጥ ይፍቀዱለት። ከዚያ እንደገና ይሞክሩ።"
 }

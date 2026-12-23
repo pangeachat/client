@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 19:10:48.158300",
+    "@@last_modified": "2026-12-23 10:15:06.834769",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10250,5 +10250,7 @@
     "courseCanDoListUnreadable": "이 코스의 {canDo} 목록을 읽을 수 없습니다.",
     "courseCanDoListMissing": "이 코스에는 {canDo} 목록이 없습니다.",
     "confirmCourseQuestPrompt": "이 코스의 계획인 “{planName}”에서 설정하시겠습니까?",
-    "confirmCourseQuest": "이 코스 계획 사용"
+    "confirmCourseQuest": "이 코스 계획 사용",
+    "botCallMicrophoneOffApp": "Pangea Bot에 전화하려면 기기 설정에서 Pangea Chat이 마이크를 사용하도록 허용하세요. 그런 다음 다시 시도하세요.",
+    "botCallMicrophoneOffWeb": "Pangea Bot에 전화하려면 브라우저 설정에서 이 사이트의 마이크를 허용하세요. 그런 다음 다시 시도하세요."
 }

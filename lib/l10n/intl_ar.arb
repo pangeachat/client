@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-22 19:10:47.330584",
+    "@@last_modified": "2026-12-23 10:15:02.169942",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10360,5 +10360,7 @@
     "courseCanDoListUnreadable": "لا يمكن قراءة قائمة {canDo} لهذه الدورة.",
     "courseCanDoListMissing": "لا يحتوي هذا الكورس على قائمة {canDo}.",
     "confirmCourseQuestPrompt": "هل تريد إعداده من خطة هذا الكورس، «{planName}»؟",
-    "confirmCourseQuest": "استخدم خطة الكورس هذه"
+    "confirmCourseQuest": "استخدم خطة الكورس هذه",
+    "botCallMicrophoneOffApp": "للاتصال بـ Pangea Bot، اسمح لـ Pangea Chat باستخدام الميكروفون في إعدادات جهازك. ثم حاول مرة أخرى.",
+    "botCallMicrophoneOffWeb": "للاتصال ببوت بانجيا، اسمح للميكروفون لهذا الموقع في إعدادات متصفحك. ثم حاول مرة أخرى."
 }

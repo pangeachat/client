@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-22 19:10:48.125691",
+    "@@last_modified": "2026-12-23 10:15:06.079987",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10820,5 +10820,7 @@
     "courseCanDoListUnreadable": "このコースの{canDo}リストは読み取れません。",
     "courseCanDoListMissing": "このコースには{canDo}リストがありません。",
     "confirmCourseQuestPrompt": "このコースのプラン「{planName}」から設定しますか？",
-    "confirmCourseQuest": "このコースプランを使用"
+    "confirmCourseQuest": "このコースプランを使用",
+    "botCallMicrophoneOffApp": "Pangea Botに電話をかけるには、デバイスの設定でPangea Chatがマイクを使用することを許可してください。その後、もう一度お試しください。",
+    "botCallMicrophoneOffWeb": "Pangea Botに電話をかけるには、ブラウザの設定でこのサイトのマイクを許可してください。その後、もう一度お試しください。"
 }

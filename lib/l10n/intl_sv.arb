@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 19:10:48.773441",
+    "@@last_modified": "2026-12-23 10:15:11.798609",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10569,5 +10569,7 @@
     "courseCanDoListUnreadable": "Listan över vad du kan göra i den här kursen ({canDo}) kan inte läsas.",
     "courseCanDoListMissing": "Den här kursen har ingen {canDo}-lista.",
     "confirmCourseQuestPrompt": "Vill du ställa in den från kursplanen, ”{planName}”?",
-    "confirmCourseQuest": "Använd den här kursplanen"
+    "confirmCourseQuest": "Använd den här kursplanen",
+    "botCallMicrophoneOffApp": "För att ringa Pangea Bot, tillåt Pangea Chat att använda mikrofonen i enhetens inställningar. Försök sedan igen.",
+    "botCallMicrophoneOffWeb": "För att ringa Pangea Bot, tillåt mikrofonen för den här webbplatsen i webbläsarens inställningar. Försök sedan igen."
 }

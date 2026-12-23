@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-22 19:10:48.165172",
+    "@@last_modified": "2026-12-23 10:15:06.827182",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Бұл курстың {canDo} тізімін оқу мүмкін емес.",
     "courseCanDoListMissing": "Бұл курста {canDo} тізімі жоқ.",
     "confirmCourseQuestPrompt": "Оны осы курстың жоспарынан, «{planName}» арқылы орнату керек пе?",
-    "confirmCourseQuest": "Осы курс жоспарын пайдалану"
+    "confirmCourseQuest": "Осы курс жоспарын пайдалану",
+    "botCallMicrophoneOffApp": "Pangea Bot-қа қоңырау шалу үшін, құрылғыңыздың параметрлерінде Pangea Chat-қа микрофонды пайдалануға рұқсат беріңіз. Содан кейін қайталап көріңіз.",
+    "botCallMicrophoneOffWeb": "Pangea Bot-қа қоңырау шалу үшін, браузеріңіздің параметрлерінде осы сайтқа микрофонға рұқсат беріңіз. Содан кейін қайталап көріңіз."
 }

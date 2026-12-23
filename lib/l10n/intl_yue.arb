@@ -1225,7 +1225,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-22 19:10:48.888037",
+    "@@last_modified": "2026-12-23 10:15:13.328974",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11008,5 +11008,7 @@
     "courseCanDoListUnreadable": "呢個課程嘅{canDo}清單讀唔到。",
     "courseCanDoListMissing": "呢個課程冇{canDo}清單。",
     "confirmCourseQuestPrompt": "想喺呢個課程嘅計劃「{planName}」度設定？",
-    "confirmCourseQuest": "使用呢個課程計劃"
+    "confirmCourseQuest": "使用呢個課程計劃",
+    "botCallMicrophoneOffApp": "要致電 Pangea 機械人，請喺裝置設定中允許 Pangea Chat 使用咪高峰。然後再試一次。",
+    "botCallMicrophoneOffWeb": "要致電 Pangea 機械人，請喺瀏覽器設定中允許此網站使用咪高峰。然後再試一次。"
 }

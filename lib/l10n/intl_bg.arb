@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-22 19:10:47.338426",
+    "@@last_modified": "2026-12-23 10:15:01.977025",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Списъкът {canDo} на този курс не може да бъде прочетен.",
     "courseCanDoListMissing": "Този курс няма списък с {canDo}.",
     "confirmCourseQuestPrompt": "Да го настроите от плана на този курс, „{planName}“?",
-    "confirmCourseQuest": "Използвайте този план на курса"
+    "confirmCourseQuest": "Използвайте този план на курса",
+    "botCallMicrophoneOffApp": "За да се обадите на Pangea Bot, разрешете на Pangea Chat да използва микрофона в настройките на вашето устройство. След това опитайте отново.",
+    "botCallMicrophoneOffWeb": "За да се обадите на Pangea Bot, разрешете микрофона за този сайт в настройките на браузъра си. След това опитайте отново."
 }

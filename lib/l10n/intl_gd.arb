@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-22 19:10:47.893591",
+    "@@last_modified": "2026-12-23 10:15:04.825970",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Chan urrainnear liosta {canDo} a’ chùrsa seo a leughadh.",
     "courseCanDoListMissing": "Chan eil liosta {canDo} aig a' chùrsa seo.",
     "confirmCourseQuestPrompt": "An cuir thu air dòigh e bho phlana a' chùrsa seo, “{planName}”?",
-    "confirmCourseQuest": "Cleachd am plana cùrsa seo"
+    "confirmCourseQuest": "Cleachd am plana cùrsa seo",
+    "botCallMicrophoneOffApp": "Gus fòn a chur gu Pangea Bot, ceadaich do Pangea Chat am micreofon a chleachdadh ann an roghainnean an uidheim agad. An uairsin, feuch ris a-rithist.",
+    "botCallMicrophoneOffWeb": "Gus fòn a chur gu Pangea Bot, ceadaich am micreofon airson na làraich seo ann an roghainnean a' bhrabhsair agad. An uairsin, feuch ris a-rithist."
 }
