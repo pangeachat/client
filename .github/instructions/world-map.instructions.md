@@ -8,7 +8,7 @@ description: "World map design — the discovery surface: what appears on it, wh
 The map is the canvas the whole app sits on; every other surface is a panel over it ([routing](routing.instructions.md)). It is where a learner discovers what to do next and, above all, whom to do it with. Its base tiles are in [world-map-tiles](world-map-tiles.instructions.md), and Google Maps is the reference for how it should feel. Separate docs cover [pins](world-map-pins.instructions.md), [ranking](world-map-ranking.instructions.md), [search and filters](world-map-search.instructions.md) and [a course's map](world-map-course.instructions.md).
 ## The experience
 
-1. The map opens on activities in the learner's target language around the camera, with no search or filter set.
+1. The map opens showing activities in the learner's target language in the area on screen, with no search or filter set.
 2. Each activity is a pin in the colour of its state. The most relevant few show as cards, more as mid pins and the rest as dots.
 3. Open sessions the learner can join rank first, because joining someone is more social and easier than starting alone.
 4. One tap on a pin opens the activity.
