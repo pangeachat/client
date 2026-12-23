@@ -25,6 +25,7 @@ import 'package:fluffychat/features/navigation/panel_types_enum.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/courses_list_client_extension.dart';
+import 'package:fluffychat/features/quests/course_reload_requests.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
@@ -307,7 +308,7 @@ class WorldMapController extends State<WorldMap>
 
     MapContextController.notifier.addListener(_onContextChange);
     MapCameraFocusRequests.notifier.addListener(_onCameraFocusRequest);
-    MapCourseReloadRequests.notifier.addListener(_onCourseReloadRequest);
+    CourseReloadRequests.notifier.addListener(_onCourseReloadRequest);
 
     _registerTutorialLaunchers();
 
@@ -496,7 +497,7 @@ class WorldMapController extends State<WorldMap>
     _cameraAnimationController.dispose();
     MapContextController.notifier.removeListener(_onContextChange);
     MapCameraFocusRequests.notifier.removeListener(_onCameraFocusRequest);
-    MapCourseReloadRequests.notifier.removeListener(_onCourseReloadRequest);
+    CourseReloadRequests.notifier.removeListener(_onCourseReloadRequest);
     ActivityPlanRepo.instance.removeListener(_onPlanHydrate);
     DiscoveredSessionsCache.instance.removeListener(
       _onDiscoveredPreviewsChanged,

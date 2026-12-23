@@ -4,6 +4,7 @@ import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/languages/context_language_switch_target.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
+import 'package:fluffychat/features/quests/course_reload_requests.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -125,7 +126,18 @@ class CourseInfoChipsState extends State<CourseInfoChips> {
   @override
   void initState() {
     super.initState();
+    CourseReloadRequests.notifier.addListener(_retryFailedLoad);
     _loadOutline();
+  }
+
+  @override
+  void dispose() {
+    CourseReloadRequests.notifier.removeListener(_retryFailedLoad);
+    super.dispose();
+  }
+
+  void _retryFailedLoad() {
+    if (_outline == null) _loadOutline();
   }
 
   @override

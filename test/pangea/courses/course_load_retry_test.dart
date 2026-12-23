@@ -4,13 +4,14 @@ import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart' hide Result;
 
+import 'package:fluffychat/features/quests/course_reload_requests.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/courses/course_info_chip_widget.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objectives_view.dart';
-import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
@@ -18,7 +19,8 @@ import '../quests/quest_outline_fixtures.dart';
 import 'course_missions_fixtures.dart';
 
 /// A course whose Can-Dos failed to load, as with the connection lost, offers
-/// Try again, which loads them and has the map read the course again (#9828).
+/// Try again, which loads them and has the map
+/// and the course's info chips read the course again (#9828).
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -61,7 +63,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
   }
 
-  testWidgets('a joined course loads on Try again, and so does its map', (
+  testWidgets('a joined course loads on Try again, and asks the map to', (
     tester,
   ) async {
     final room = Room(id: spaceId, client: client, membership: Membership.join);
@@ -81,13 +83,35 @@ void main() {
 
     QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
         Result.value(twoCanDoOutline());
-    final mapReloads = MapCourseReloadRequests.notifier.value;
+    final reloads = CourseReloadRequests.notifier.value;
     await tester.tap(find.text('Try again'));
     await tester.idle();
 
     expect(loader.questLoader.value, isA<AsyncLoaded<QuestOutline>>());
-    expect(MapCourseReloadRequests.notifier.value, mapReloads + 1);
+    expect(CourseReloadRequests.notifier.value, reloads + 1);
     await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets("the course's language and level show after a retry", (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: Scaffold(body: CourseInfoChips('quest-1')),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(CourseInfoChip), findsNothing);
+
+    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
+        Result.value(twoCanDoOutline());
+    CourseReloadRequests.request();
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.language), findsOneWidget);
+    expect(find.byIcon(Icons.school), findsOneWidget);
   });
 
   testWidgets('a preview offers no retry', (tester) async {

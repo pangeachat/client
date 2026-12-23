@@ -168,16 +168,6 @@ abstract class MapCameraFocusRequests {
   static void request() => notifier.value++;
 }
 
-/// "Read the course on the map again": the course page's Try again after a
-/// failed load. The map reads the same outline on its own, and a failed read
-/// leaves it with none of the course's activities (client#9828). A one-shot
-/// tick, like [MapCameraFocusRequests].
-abstract class MapCourseReloadRequests {
-  static final ValueNotifier<int> notifier = ValueNotifier<int>(0);
-
-  static void request() => notifier.value++;
-}
-
 /// How tall the activity plan's mobile CTA area is at the minimized rest, as
 /// the start page measures it. The shell sizes the sheet's minimized rest from
 /// it, so buttons that stack or wrap onto a second line still fit. See
