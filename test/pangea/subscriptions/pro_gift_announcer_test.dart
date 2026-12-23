@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -27,13 +26,13 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   // The notice draws the star art, a CachedNetworkImage, whose cache manager
-  // needs path_provider.
+  // asks path_provider for a folder first. The answer never comes, so the
+  // cache does no file work and leaves no cleanup timer running after a test.
   setUpAll(() {
-    final tempDir = Directory.systemTemp.createTempSync('pro_gift_announcer');
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
           const MethodChannel('plugins.flutter.io/path_provider'),
-          (methodCall) async => tempDir.path,
+          (methodCall) => Completer<Object?>().future,
         );
   });
 
