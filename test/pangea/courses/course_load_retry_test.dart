@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -237,6 +238,17 @@ void main() {
         tester.getSize(find.byType(SingleChildScrollView).last).height,
         greaterThan(30.0),
         reason: 'the message keeps room for a line',
+      );
+      final label = tester.renderObject<RenderParagraph>(
+        find.descendant(
+          of: find.text('Use this course plan'),
+          matching: find.byType(RichText),
+        ),
+      );
+      expect(
+        label.size.height,
+        greaterThanOrEqualTo(label.getMaxIntrinsicHeight(label.size.width)),
+        reason: 'the label is not cut off',
       );
       await tester.tap(find.text('Use this course plan').hitTestable());
       expect(confirmed, 1);

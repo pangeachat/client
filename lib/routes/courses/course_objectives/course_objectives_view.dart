@@ -1218,7 +1218,19 @@ class QuestLoadErrorView extends StatelessWidget {
                       constraints: BoxConstraints(
                         maxWidth: constraints.maxWidth * _maxButtonShare,
                       ),
-                      child: action,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        // Without the space around it that a button normally
+                        // keeps, it hardly has to shrink.
+                        child: Theme(
+                          data: theme.copyWith(
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                            visualDensity: VisualDensity.compact,
+                          ),
+                          child: action,
+                        ),
+                      ),
                     ),
                 ],
               );
