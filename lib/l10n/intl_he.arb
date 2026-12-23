@@ -10739,7 +10739,7 @@
     "discussionStartIt": "היה הראשון להתחיל את הדיון הזה",
     "discussionRemoved": "אינך יכול/ה להצטרף לדיון זה.",
     "discussionJoinArriving": "אתה בפנים! הדיון ייפתח ברגע שהוא יגיע.",
-    "canDoAnalyticsTooltipBody": "פעילויות ותרגול מוסיפים נקודות ניסיון.\n1,000 נקודות ניסיון ב-{canDo} מזכות בכוכב אחד.",
+    "canDoAnalyticsTooltipBody": "פעילויות ותרגול מוסיפים נקודות ניסיון.\n{xp} נקודות ניסיון ב-{canDo} מזכות בכוכב אחד.",
     "canDoStarListLabel": "{canDos} ופעילויות שמורות",
     "canDoNofM": "{canDo} {index} מתוך {count}",
     "xpOfThresholdTowardCanDo": "{xp} מתוך {threshold} נקודות XP לקראת {canDo} זה",

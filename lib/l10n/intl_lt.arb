@@ -10606,7 +10606,7 @@
     "discussionStartIt": "Būkite pirmas, pradėjęs šią diskusiją",
     "discussionRemoved": "Negalite prisijungti prie šios diskusijos.",
     "discussionJoinArriving": "Jūs prisijungėte! Diskusija prasidės, kai tik atsiras.",
-    "canDoAnalyticsTooltipBody": "Veiklos ir praktika prideda XP.\n1 000 XP už {canDo} pelno 1 žvaigždutę.",
+    "canDoAnalyticsTooltipBody": "Veiklos ir praktika prideda XP.\n{xp} XP už {canDo} pelno 1 žvaigždutę.",
     "canDoStarListLabel": "{canDos} ir išsaugotos veiklos",
     "canDoNofM": "{canDo} {index} iš {count}",
     "xpOfThresholdTowardCanDo": "{xp} iš {threshold} XP link šio {canDo}",

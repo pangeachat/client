@@ -10803,7 +10803,7 @@
     "discussionStartIt": "Будьте первым, кто начнет это обсуждение",
     "discussionRemoved": "Вы не можете присоединиться к этому обсуждению.",
     "discussionJoinArriving": "Вы внутри! Обсуждение начнется, как только оно появится.",
-    "canDoAnalyticsTooltipBody": "Действия и практика добавляют XP.\n1000 XP за {canDo} приносят 1 звезду.",
+    "canDoAnalyticsTooltipBody": "Действия и практика добавляют XP.\n{xp} XP за {canDo} приносят 1 звезду.",
     "canDoStarListLabel": "{canDos} и сохраненные действия",
     "canDoNofM": "{canDo} {index} из {count}",
     "xpOfThresholdTowardCanDo": "{xp} из {threshold} XP для этого {canDo}",

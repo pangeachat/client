@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Биди прв што ќе ја започне оваа дискусија",
     "discussionRemoved": "Не можете да се приклучите на оваа дискусија.",
     "discussionJoinArriving": "Внатре сте! Дискусијата ќе се отвори веднаш штом ќе пристигне.",
-    "canDoAnalyticsTooltipBody": "Активностите и вежбањето додаваат XP.\n1.000 XP на {canDo} заработува 1 ѕвезда.",
+    "canDoAnalyticsTooltipBody": "Активностите и вежбањето додаваат XP.\n{xp} XP на {canDo} заработува 1 ѕвезда.",
     "canDoStarListLabel": "{canDos} и зачувани активности",
     "canDoNofM": "{canDo} {index} од {count}",
     "xpOfThresholdTowardCanDo": "{xp} од {threshold} XP кон овој {canDo}",

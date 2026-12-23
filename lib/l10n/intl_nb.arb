@@ -9888,7 +9888,7 @@
     "discussionStartIt": "Vær den første til å starte denne diskusjonen",
     "discussionRemoved": "Du kan ikke bli med i denne diskusjonen.",
     "discussionJoinArriving": "Du er med! Diskusjonen åpnes så snart den er klar.",
-    "canDoAnalyticsTooltipBody": "Aktiviteter og øvelser gir XP.\n1000 XP på en {canDo} gir 1 stjerne.",
+    "canDoAnalyticsTooltipBody": "Aktiviteter og øvelser gir XP.\n{xp} XP på en {canDo} gir 1 stjerne.",
     "canDoStarListLabel": "{canDos} og lagrede aktiviteter",
     "canDoNofM": "{canDo} {index} av {count}",
     "xpOfThresholdTowardCanDo": "{xp} av {threshold} XP mot denne {canDo}",

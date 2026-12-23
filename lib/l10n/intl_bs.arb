@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Budite prvi koji će započeti ovu diskusiju",
     "discussionRemoved": "Ne možete se pridružiti ovoj diskusiji.",
     "discussionJoinArriving": "Ušli ste! Diskusija će se otvoriti čim stigne.",
-    "canDoAnalyticsTooltipBody": "Aktivnosti i vježba dodaju XP.\n1.000 XP na {canDo} donosi 1 zvjezdicu.",
+    "canDoAnalyticsTooltipBody": "Aktivnosti i vježba dodaju XP.\n{xp} XP na {canDo} donosi 1 zvjezdicu.",
     "canDoStarListLabel": "{canDos} i sačuvane aktivnosti",
     "canDoNofM": "{canDo} {index} od {count}",
     "xpOfThresholdTowardCanDo": "{xp} od {threshold} XP-a za ovaj {canDo}",

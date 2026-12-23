@@ -9904,7 +9904,7 @@
     "discussionStartIt": "Jadilah yang pertama memulai diskusi ini",
     "discussionRemoved": "Anda tidak dapat bergabung dengan diskusi ini.",
     "discussionJoinArriving": "Anda masuk! Diskusi akan dibuka segera setelah tiba.",
-    "canDoAnalyticsTooltipBody": "Aktivitas dan latihan menambah XP.\n1.000 XP pada {canDo} menghasilkan 1 bintang.",
+    "canDoAnalyticsTooltipBody": "Aktivitas dan latihan menambah XP.\n{xp} XP pada {canDo} menghasilkan 1 bintang.",
     "canDoStarListLabel": "{canDos} dan aktivitas tersimpan",
     "canDoNofM": "{canDo} {index} dari {count}",
     "xpOfThresholdTowardCanDo": "{xp} dari {threshold} XP untuk {canDo} ini",

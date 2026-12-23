@@ -9831,7 +9831,7 @@
     "discussionStartIt": "Будьте першим, хто розпочне це обговорення",
     "discussionRemoved": "Ви не можете приєднатися до цього обговорення.",
     "discussionJoinArriving": "Ви приєдналися! Обговорення розпочнеться, щойно воно з'явиться.",
-    "canDoAnalyticsTooltipBody": "Дії та практика додають XP.\n1000 XP за {canDo} приносять 1 зірку.",
+    "canDoAnalyticsTooltipBody": "Дії та практика додають XP.\n{xp} XP за {canDo} приносять 1 зірку.",
     "canDoStarListLabel": "{canDos} та збережені дії",
     "canDoNofM": "{canDo} {index} з {count}",
     "xpOfThresholdTowardCanDo": "{xp} з {threshold} XP для цього {canDo}",

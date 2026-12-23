@@ -10343,7 +10343,7 @@
     "discussionStartIt": "Bli först med att starta diskussionen",
     "discussionRemoved": "Du kan inte gå med i den här diskussionen.",
     "discussionJoinArriving": "Du är med! Diskussionen öppnas så snart den anländer.",
-    "canDoAnalyticsTooltipBody": "Aktiviteter och övningar ger XP.\n1 000 XP på en {canDo} ger 1 stjärna.",
+    "canDoAnalyticsTooltipBody": "Aktiviteter och övningar ger XP.\n{xp} XP på en {canDo} ger 1 stjärna.",
     "canDoStarListLabel": "{canDos} och sparade aktiviteter",
     "canDoNofM": "{canDo} {index} av {count}",
     "xpOfThresholdTowardCanDo": "{xp} av {threshold} XP mot detta {canDo}",

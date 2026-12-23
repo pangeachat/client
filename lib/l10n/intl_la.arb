@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Primus hanc disceptationem incipe",
     "discussionRemoved": "Hac disceptatione iungere non potes.",
     "discussionJoinArriving": "Intra! Disceptatio mox aperietur.",
-    "canDoAnalyticsTooltipBody": "Actus et exercitatio XP addunt.\nMille XP in {canDo} unam stellam merentur.",
+    "canDoAnalyticsTooltipBody": "Actus et exercitatio XP addunt.\n{xp} XP in {canDo} unam stellam merentur.",
     "canDoStarListLabel": "{canDos} et actiones servatae",
     "canDoNofM": "{canDo} {index} de {count}",
     "xpOfThresholdTowardCanDo": "{xp} de {threshold} XP ad hanc {canDo}",

@@ -10770,7 +10770,7 @@
     "discussionStartIt": "Bodite prvi, ki bo začel to razpravo",
     "discussionRemoved": "Ne morete se pridružiti tej razpravi.",
     "discussionJoinArriving": "Ste notri! Razprava se bo odprla takoj, ko prispe.",
-    "canDoAnalyticsTooltipBody": "Dejavnosti in vaje dodajo XP.\n1.000 XP na {canDo} prinese 1 zvezdico.",
+    "canDoAnalyticsTooltipBody": "Dejavnosti in vaje dodajo XP.\n{xp} XP na {canDo} prinese 1 zvezdico.",
     "canDoStarListLabel": "{canDos} in shranjene dejavnosti",
     "canDoNofM": "{canDo} {index} od {count}",
     "xpOfThresholdTowardCanDo": "{xp} od {threshold} XP-jev za ta {canDo}",

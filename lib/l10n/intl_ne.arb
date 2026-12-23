@@ -2473,7 +2473,7 @@
     "discussionStartIt": "यो छलफल सुरु गर्ने पहिलो व्यक्ति बन्नुहोस्",
     "discussionRemoved": "तपाईं यो छलफलमा सामेल हुन सक्नुहुन्न।",
     "discussionJoinArriving": "तपाईं भित्र हुनुहुन्छ! छलफल आउने बित्तिकै खुल्नेछ।",
-    "canDoAnalyticsTooltipBody": "गतिविधिहरू र अभ्यासले XP थप्छ।\n{canDo} मा 1,000 XP ले 1 तारा कमाउँछ।",
+    "canDoAnalyticsTooltipBody": "गतिविधिहरू र अभ्यासले XP थप्छ।\n{canDo} मा {xp} XP ले 1 तारा कमाउँछ।",
     "canDoStarListLabel": "{canDos} र सुरक्षित गरिएका गतिविधिहरू",
     "canDoNofM": "{canDo} {index} मध्ये {count}",
     "xpOfThresholdTowardCanDo": "यो {canDo} को लागि {threshold} XP मध्ये {xp} XP",

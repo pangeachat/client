@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Jadilah yang pertama memulakan perbincangan ini",
     "discussionRemoved": "Anda tidak boleh menyertai perbincangan ini.",
     "discussionJoinArriving": "Anda sudah masuk! Perbincangan akan dibuka sebaik sahaja ia tiba.",
-    "canDoAnalyticsTooltipBody": "Aktiviti dan latihan menambah XP.\n1,000 XP pada {canDo} memperoleh 1 bintang.",
+    "canDoAnalyticsTooltipBody": "Aktiviti dan latihan menambah XP.\n{xp} XP pada {canDo} memperoleh 1 bintang.",
     "canDoStarListLabel": "{canDos} dan aktiviti yang disimpan",
     "canDoNofM": "{canDo} {index} daripada {count}",
     "xpOfThresholdTowardCanDo": "{xp} daripada {threshold} XP ke arah {canDo} ini",

@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Ka fara wannan tattaunawar",
     "discussionRemoved": "Ba za ka iya shiga wannan tattaunawar ba.",
     "discussionJoinArriving": "Ka shiga! Tattaunawar za ta buɗe da zarar ta iso.",
-    "canDoAnalyticsTooltipBody": "Ayyuka da aiki suna ƙara XP.\n1,000 XP akan {canDo} yana samun tauraro 1.",
+    "canDoAnalyticsTooltipBody": "Ayyuka da aiki suna ƙara XP.\n{xp} XP akan {canDo} yana samun tauraro 1.",
     "canDoStarListLabel": "{canDos} da ayyukan da aka ajiye",
     "canDoNofM": "{canDo} {index} na {count}",
     "xpOfThresholdTowardCanDo": "{xp} na {threshold} XP zuwa wannan {canDo}",

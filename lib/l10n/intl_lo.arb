@@ -2473,7 +2473,7 @@
     "discussionStartIt": "ເປັນຄົນທຳອິດທີ່ເລີ່ມການສົນທະນານີ້",
     "discussionRemoved": "ທ່ານບໍ່ສາມາດເຂົ້າຮ່ວມການສົນທະນານີ້ໄດ້.",
     "discussionJoinArriving": "ທ່ານເຂົ້າຮ່ວມແລ້ວ! ການສົນທະນາຈະເປີດທັນທີທີ່ມັນມາຮອດ.",
-    "canDoAnalyticsTooltipBody": "ກິດຈະກຳ ແລະ ການຝຶກຊ້ອມເພີ່ມ XP.\n1,000 XP ໃນ {canDo} ຈະໄດ້ຮັບ 1 ດາວ.",
+    "canDoAnalyticsTooltipBody": "ກິດຈະກຳ ແລະ ການຝຶກຊ້ອມເພີ່ມ XP.\n{xp} XP ໃນ {canDo} ຈະໄດ້ຮັບ 1 ດາວ.",
     "canDoStarListLabel": "{canDos} ແລະ ກິດຈະກຳທີ່ບັນທຶກໄວ້",
     "canDoNofM": "{canDo} {index} ຈາກ {count}",
     "xpOfThresholdTowardCanDo": "{xp} ຈາກ {threshold} XP ສໍາລັບ {canDo} ນີ້",

@@ -2473,7 +2473,7 @@
     "discussionStartIt": "ଏହି ଆଲୋଚନା ଆରମ୍ଭ କରିବାରେ ପ୍ରଥମ ହୁଅନ୍ତୁ",
     "discussionRemoved": "ଆପଣ ଏହି ଆଲୋଚନାରେ ଯୋଗ ଦେଇପାରିବେ ନାହିଁ।",
     "discussionJoinArriving": "ଆପଣ ଭିତରେ ଅଛନ୍ତି! ଆଲୋଚନା ଆସିବା ମାତ୍ରେ ଖୋଲିଯିବ।",
-    "canDoAnalyticsTooltipBody": "କାର୍ଯ୍ୟକଳାପ ଏବଂ ଅଭ୍ୟାସ XP ଯୋଗ କରିଥାଏ।\nଏକ {canDo} ଉପରେ 1,000 XP 1 ଷ୍ଟାର୍ ଅର୍ଜନ କରେ।",
+    "canDoAnalyticsTooltipBody": "କାର୍ଯ୍ୟକଳାପ ଏବଂ ଅଭ୍ୟାସ XP ଯୋଗ କରିଥାଏ।\nଏକ {canDo} ଉପରେ {xp} XP 1 ଷ୍ଟାର୍ ଅର୍ଜନ କରେ।",
     "canDoStarListLabel": "{canDos} ଏବଂ ସଂରକ୍ଷିତ କାର୍ଯ୍ୟକଳାପ",
     "canDoNofM": "{canDo} {count} ରୁ {index}",
     "xpOfThresholdTowardCanDo": "ଏହି {canDo} ପାଇଁ {threshold} XP ରୁ {xp} XP",

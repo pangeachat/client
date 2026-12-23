@@ -9831,7 +9831,7 @@
     "discussionStartIt": "成为第一个开始此讨论的人",
     "discussionRemoved": "您无法加入此讨论。",
     "discussionJoinArriving": "您已加入！讨论将在到达后立即开始。",
-    "canDoAnalyticsTooltipBody": "活动和练习可增加经验值。\n在{canDo}上获得1,000经验值可赢得1颗星。",
+    "canDoAnalyticsTooltipBody": "活动和练习可增加经验值。\n在{canDo}上获得{xp}经验值可赢得1颗星。",
     "canDoStarListLabel": "{canDos}和已保存的活动",
     "canDoNofM": "{canDo} {index} / {count}",
     "xpOfThresholdTowardCanDo": "此{canDo}的经验值：{xp} / {threshold}",

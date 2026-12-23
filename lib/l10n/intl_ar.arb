@@ -10134,7 +10134,7 @@
     "discussionStartIt": "كن أول من يبدأ هذه المناقشة",
     "discussionRemoved": "لا يمكنك الانضمام إلى هذه المناقشة.",
     "discussionJoinArriving": "لقد انضممت! ستفتح المناقشة حالما تصل.",
-    "canDoAnalyticsTooltipBody": "تضيف الأنشطة والتدريب نقاط الخبرة.\n1000 نقطة خبرة في {canDo} تكسب نجمة واحدة.",
+    "canDoAnalyticsTooltipBody": "تضيف الأنشطة والتدريب نقاط الخبرة.\n{xp} نقطة خبرة في {canDo} تكسب نجمة واحدة.",
     "canDoStarListLabel": "{canDos} والأنشطة المحفوظة",
     "canDoNofM": "{canDo} {index} من {count}",
     "xpOfThresholdTowardCanDo": "{xp} من {threshold} نقطة خبرة نحو هذا {canDo}",

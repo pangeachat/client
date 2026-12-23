@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Аввалин шуда ин муҳокимаро оғоз кунед",
     "discussionRemoved": "Шумо наметавонед ба ин муҳокима ҳамроҳ шавед.",
     "discussionJoinArriving": "Шумо дохил шудед! Муҳокима баробари расиданаш кушода мешавад.",
-    "canDoAnalyticsTooltipBody": "Фаъолиятҳо ва машқҳо XP илова мекунанд.\n1,000 XP дар {canDo} 1 ситора ба даст меорад.",
+    "canDoAnalyticsTooltipBody": "Фаъолиятҳо ва машқҳо XP илова мекунанд.\n{xp} XP дар {canDo} 1 ситора ба даст меорад.",
     "canDoStarListLabel": "{canDos} ва фаъолиятҳои захирашуда",
     "canDoNofM": "{canDo} {index} аз {count}",
     "xpOfThresholdTowardCanDo": "{xp} аз {threshold} XP ба ин {canDo}",

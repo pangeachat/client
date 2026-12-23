@@ -9831,7 +9831,7 @@
     "discussionStartIt": "Izan zaitez eztabaida hau hasten lehena",
     "discussionRemoved": "Ezin zara eztabaida honetan sartu.",
     "discussionJoinArriving": "Barruan zaude! Eztabaida iritsi bezain laster irekiko da.",
-    "canDoAnalyticsTooltipBody": "Jarduerek eta praktikak XP gehitzen dute.\n{canDo} batean 1.000 XP-k izar 1 irabazten du.",
+    "canDoAnalyticsTooltipBody": "Jarduerek eta praktikak XP gehitzen dute.\n{canDo} batean {xp} XP-k izar 1 irabazten du.",
     "canDoStarListLabel": "{canDos} eta gordetako jarduerak",
     "canDoNofM": "{canDo} {index}/{count}",
     "xpOfThresholdTowardCanDo": "{xp}/{threshold} XP «{canDo}» honetarako",

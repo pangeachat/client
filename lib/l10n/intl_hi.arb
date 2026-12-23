@@ -10457,7 +10457,7 @@
     "discussionStartIt": "इस चर्चा को शुरू करने वाले पहले व्यक्ति बनें",
     "discussionRemoved": "आप इस चर्चा में शामिल नहीं हो सकते।",
     "discussionJoinArriving": "आप अंदर हैं! चर्चा आते ही खुल जाएगी।",
-    "canDoAnalyticsTooltipBody": "गतिविधियाँ और अभ्यास XP जोड़ते हैं।\nएक {canDo} पर 1,000 XP से 1 स्टार मिलता है।",
+    "canDoAnalyticsTooltipBody": "गतिविधियाँ और अभ्यास XP जोड़ते हैं।\nएक {canDo} पर {xp} XP से 1 स्टार मिलता है।",
     "canDoStarListLabel": "{canDos} और सहेजी गई गतिविधियाँ",
     "canDoNofM": "{canDo} {index} में से {count}",
     "xpOfThresholdTowardCanDo": "इस {canDo} के लिए {threshold} XP में से {xp} XP",

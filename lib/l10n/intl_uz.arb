@@ -9835,7 +9835,7 @@
     "discussionStartIt": "Ushbu munozarani birinchi boʻlib boshlang",
     "discussionRemoved": "Siz ushbu munozaraga qoʻshila olmaysiz.",
     "discussionJoinArriving": "Siz kirdingiz! Munozara kelishi bilan ochiladi.",
-    "canDoAnalyticsTooltipBody": "Faoliyatlar va mashg'ulotlar XP qo'shadi.\n{canDo} bo'yicha 1000 XP 1 yulduz beradi.",
+    "canDoAnalyticsTooltipBody": "Faoliyatlar va mashg'ulotlar XP qo'shadi.\n{canDo} bo'yicha {xp} XP 1 yulduz beradi.",
     "canDoStarListLabel": "{canDos} va saqlangan mashgʻulotlar",
     "canDoNofM": "{canDo} {index} / {count}",
     "xpOfThresholdTowardCanDo": "Ushbu {canDo} uchun {threshold} XP dan {xp} XP",

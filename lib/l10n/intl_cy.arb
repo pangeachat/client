@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Byddwch y cyntaf i ddechrau'r drafodaeth hon",
     "discussionRemoved": "Ni allwch ymuno â'r drafodaeth hon.",
     "discussionJoinArriving": "Rydych chi i mewn! Bydd y drafodaeth yn agor cyn gynted ag y bydd yn cyrraedd.",
-    "canDoAnalyticsTooltipBody": "Mae gweithgareddau ac ymarfer yn ychwanegu XP.\nMae 1,000 XP ar {canDo} yn ennill 1 seren.",
+    "canDoAnalyticsTooltipBody": "Mae gweithgareddau ac ymarfer yn ychwanegu XP.\nMae {xp} XP ar {canDo} yn ennill 1 seren.",
     "canDoStarListLabel": "{canDos} a gweithgareddau a arbedwyd",
     "canDoNofM": "{canDo} {index} o {count}",
     "xpOfThresholdTowardCanDo": "{xp} o {threshold} XP tuag at y {canDo} hwn",

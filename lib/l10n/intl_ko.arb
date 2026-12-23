@@ -10024,7 +10024,7 @@
     "discussionStartIt": "가장 먼저 토론을 시작해 보세요",
     "discussionRemoved": "이 토론에 참여할 수 없습니다.",
     "discussionJoinArriving": "참여 완료! 토론이 시작되면 바로 열립니다.",
-    "canDoAnalyticsTooltipBody": "활동과 연습으로 XP를 얻습니다.\n{canDo}에서 XP 1,000점을 얻으면 별 1개를 받습니다.",
+    "canDoAnalyticsTooltipBody": "활동과 연습으로 XP를 얻습니다.\n{canDo}에서 XP {xp}점을 얻으면 별 1개를 받습니다.",
     "canDoStarListLabel": "{canDos} 및 저장된 활동",
     "canDoNofM": "{canDo} {count}개 중 {index}개",
     "xpOfThresholdTowardCanDo": "이 {canDo}를 위한 {threshold} XP 중 {xp} XP",

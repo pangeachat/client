@@ -2473,7 +2473,7 @@
     "discussionStartIt": "এই আলোচনা আৰম্ভ কৰা প্ৰথমজন হওক",
     "discussionRemoved": "আপুনি এই আলোচনাত যোগদান কৰিব নোৱাৰে।",
     "discussionJoinArriving": "আপুনি ভিতৰত আছে! আলোচনা আহি পোৱাৰ লগে লগে খুলিব।",
-    "canDoAnalyticsTooltipBody": "কাৰ্য্যকলাপ আৰু অনুশীলনে XP যোগ কৰে।\nএটা {canDo} ত 1,000 XP এ 1 টা তৰা অৰ্জন কৰে।",
+    "canDoAnalyticsTooltipBody": "কাৰ্য্যকলাপ আৰু অনুশীলনে XP যোগ কৰে।\nএটা {canDo} ত {xp} XP এ 1 টা তৰা অৰ্জন কৰে।",
     "canDoStarListLabel": "{canDos} আৰু সংৰক্ষিত কাৰ্য্যকলাপ",
     "canDoNofM": "{canDo} {count} ৰ ভিতৰত {index}",
     "xpOfThresholdTowardCanDo": "এই {canDo} ৰ বাবে {threshold} XP ৰ ভিতৰত {xp} XP",

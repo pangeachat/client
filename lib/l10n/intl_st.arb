@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Eba oa pele ho qala puisano ena",
     "discussionRemoved": "Ha o kgone ho kena puisano ena.",
     "discussionJoinArriving": "O kene! Puisano e tla bula hang ha e fihla.",
-    "canDoAnalyticsTooltipBody": "Mesebetsi le boikoetliso li eketsa XP.\n1,000 XP ho {canDo} e fumana naleli e le 'ngoe.",
+    "canDoAnalyticsTooltipBody": "Mesebetsi le boikoetliso li eketsa XP.\n{xp} XP ho {canDo} e fumana naleli e le 'ngoe.",
     "canDoStarListLabel": "{canDos} le mesebetsi e bolokiloeng",
     "canDoNofM": "{canDo} {index} ho tse {count}",
     "xpOfThresholdTowardCanDo": "{xp} ho tse {threshold} XP ho ea ho {canDo} ena",

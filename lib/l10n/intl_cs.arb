@@ -10319,7 +10319,7 @@
     "discussionStartIt": "Buďte první, kdo zahájí tuto diskuzi",
     "discussionRemoved": "Nemůžete se připojit k této diskuzi.",
     "discussionJoinArriving": "Jste tam! Diskuze se otevře, jakmile dorazí.",
-    "canDoAnalyticsTooltipBody": "Aktivity a cvičení přidávají ZK.\n1 000 ZK za {canDo} = 1 hvězda.",
+    "canDoAnalyticsTooltipBody": "Aktivity a cvičení přidávají ZK.\n{xp} ZK za {canDo} = 1 hvězda.",
     "canDoStarListLabel": "{canDos} a uložené aktivity",
     "canDoNofM": "{canDo} {index} z {count}",
     "xpOfThresholdTowardCanDo": "{xp} z {threshold} XP k tomuto {canDo}",

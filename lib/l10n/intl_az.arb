@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Bu müzakirəni ilk başlayan siz olun",
     "discussionRemoved": "Bu müzakirəyə qoşula bilməzsiniz.",
     "discussionJoinArriving": "Siz içəridəsiniz! Müzakirə gələn kimi açılacaq.",
-    "canDoAnalyticsTooltipBody": "Fəaliyyətlər və təcrübə XP qazandırır.\nBir {canDo} üzrə 1000 XP 1 ulduz qazandırır.",
+    "canDoAnalyticsTooltipBody": "Fəaliyyətlər və təcrübə XP qazandırır.\nBir {canDo} üzrə {xp} XP 1 ulduz qazandırır.",
     "canDoStarListLabel": "{canDos} və yadda saxlanılan fəaliyyətlər",
     "canDoNofM": "{canDo} {count} içindən {index}",
     "xpOfThresholdTowardCanDo": "Bu {canDo} üçün {threshold} XP-dən {xp} XP",

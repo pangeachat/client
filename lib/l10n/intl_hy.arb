@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Եղեք առաջինը, ով կսկսի այս քննարկումը",
     "discussionRemoved": "Դուք չեք կարող միանալ այս քննարկմանը։",
     "discussionJoinArriving": "Դուք ներսում եք։ Քննարկումը կբացվի հենց որ այն հասնի։",
-    "canDoAnalyticsTooltipBody": "Գործողությունները և վարժությունները ավելացնում են XP-ն:\n1000 XP {canDo}-ի վրա վաստակում է 1 աստղ:",
+    "canDoAnalyticsTooltipBody": "Գործողությունները և վարժությունները ավելացնում են XP-ն:\n{xp} XP {canDo}-ի վրա վաստակում է 1 աստղ:",
     "canDoStarListLabel": "{canDos} և պահպանված գործունեություններ",
     "canDoNofM": "{canDo} {index}-ը {count}-ից",
     "xpOfThresholdTowardCanDo": "{xp}-ը {threshold} XP-ից դեպի այս {canDo}",
