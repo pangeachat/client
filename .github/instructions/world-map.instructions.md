@@ -5,8 +5,7 @@ description: "World map design — the discovery surface: what appears on it, wh
 
 # World Map
 
-The map is the canvas the whole app sits on; every other surface is a panel over it ([routing](routing.instructions.md)). It is where a learner discovers what to do next and, above all, whom to do it with. Its base tiles are in [world-map-tiles](world-map-tiles.instructions.md), and Google Maps is the reference for how it should feel. Separate docs cover [pins](world-map-pins.instructions.md), [ranking](world-map-ranking.instructions.md), [search and filters](world-map-search.instructions.md) and [a course's map](world-map-course.instructions.md). [Design frames](https://www.figma.com/design/n2qX4WsnVhYqT2KV6pMVbl/Everything-outside-of-Chat?node-id=13673-111364).
-
+The map is the canvas the whole app sits on; every other surface is a panel over it ([routing](routing.instructions.md)). It is where a learner discovers what to do next and, above all, whom to do it with. Its base tiles are in [world-map-tiles](world-map-tiles.instructions.md), and Google Maps is the reference for how it should feel. Separate docs cover [pins](world-map-pins.instructions.md), [ranking](world-map-ranking.instructions.md), [search and filters](world-map-search.instructions.md) and [a course's map](world-map-course.instructions.md).
 ## The experience
 
 1. The map opens on activities in the learner's target language around the camera, with no search or filter set.
