@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
-import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_dropdown_content.dart';
@@ -22,9 +21,9 @@ class ActivityStartGoals extends StatefulWidget {
   final List<ActivityRoleGoal> goals;
   final Set<String> completedGoalIds;
 
-  /// Whether to say what a goal pays: only for a session in the learner's
-  /// current language, where its XP counts (#9559).
-  final bool showGoalXp;
+  /// What one goal pays, shown beside them; null says nothing. Only for a
+  /// session in the learner's current language, where its XP counts (#9559).
+  final int? goalXp;
 
   /// Called once the block is on the page, having taken some of its height,
   /// and again once it has opened and grown.
@@ -37,7 +36,7 @@ class ActivityStartGoals extends StatefulWidget {
     super.key,
     required this.goals,
     required this.completedGoalIds,
-    this.showGoalXp = true,
+    required this.goalXp,
     this.onShown,
     this.mode = ActivityMode.roleplay,
   });
@@ -112,10 +111,11 @@ class _ActivityStartGoalsState extends State<ActivityStartGoals>
                     isGoalCompleted: _isComplete,
                     activeGoalId: active?.id,
                   );
-                  if (!widget.showGoalXp) return Center(child: diamonds);
+                  final goalXp = widget.goalXp;
+                  if (goalXp == null) return Center(child: diamonds);
                   final xp = FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: GoalXpText(l10n.goalXpEach(kGoalXp)),
+                    child: GoalXpText(l10n.goalXpEach(goalXp)),
                   );
                   final sidesFit =
                       constraints.maxWidth >=

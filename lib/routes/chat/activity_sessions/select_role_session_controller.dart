@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
+import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
@@ -8,6 +9,7 @@ import 'package:fluffychat/features/activity_sessions/activity_roles_room_extens
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/activity_sessions/play_with_bot_intent.dart';
+import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -215,6 +217,10 @@ class SelectRoleSessionController extends State<SelectRoleSession>
       // Read once, so the bot's seat below matches the launch even if the
       // intent expires during it.
       final withBot = PlayWithBotIntent.isPending(activity.activityId);
+      // The Can-Do on show in the course the activity was opened from.
+      final openedFromCanDoId = selectedMissionIdFor(
+        GoRouterState.of(context).uri,
+      );
       final resp = await showFutureLoadingDialog(
         context: context,
         futureWithStatus: (setStatus) => client.launchActivitySession(
@@ -222,6 +228,7 @@ class SelectRoleSessionController extends State<SelectRoleSession>
           activity.roles[selectedRoleId],
           primarySpace: widget.course,
           playLevel: level,
+          openedFromCanDoId: openedFromCanDoId,
           onStage: (stage) => setStatus(stage.label(l10n)),
         ),
       );

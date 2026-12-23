@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-21 14:04:02.775294",
+    "@@last_modified": "2026-12-22 19:10:47.556380",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -9877,7 +9877,7 @@
     "discussionRemoved": "Et voi liittyä tähän keskusteluun.",
     "discussionJoinArriving": "Olet mukana! Keskustelu avautuu heti, kun se saapuu.",
     "roleplayLabel": "Roolipeli",
-    "canDoAnalyticsTooltipBody": "Jokainen {canDo} täyttyy XP:llä sen aktiviteeteista ja harjoittelusta. Täysi {canDo} ansaitsee tähden.",
+    "canDoAnalyticsTooltipBody": "Aktiviteetit ja harjoittelu lisäävät XP:tä.\n1 000 XP:tä {canDo}-osiossa ansaitsee yhden tähden.",
     "canDoStarListLabel": "{canDos} ja tallennetut aktiviteetit",
     "canDoNofM": "{canDo} {index}/{count}",
     "xpOfThresholdTowardCanDo": "{xp}/{threshold} XP kohti tätä {canDo}ta",
@@ -10089,5 +10089,6 @@
     "sessionXpBoardOpen": "Kaikkien XP tässä sessiossa",
     "sessionXpBoardTitle": "XP tässä sessiossa",
     "sessionXpNotShown": "Ei XP:tä näytettävänä",
-    "sessionXpBoardLoadFailed": "Kaikkien XP:tä ei voitu ladata. Jokaisen oppijan XP näkyy, kun he ovat ansainneet lisää."
+    "sessionXpBoardLoadFailed": "Kaikkien XP:tä ei voitu ladata. Jokaisen oppijan XP näkyy, kun he ovat ansainneet lisää.",
+    "goalMet": "Tavoite saavutettu"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-21 14:04:03.905016",
+    "@@last_modified": "2026-12-22 19:10:47.893591",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Chan urrainn dhut a dhol a-steach don chòmhradh seo.",
     "discussionJoinArriving": "Tha thu a-staigh! Fosglaidh an còmhradh cho luath ‘s a ruigeas e.",
     "roleplayLabel": "Cluich-dhreuchd",
-    "canDoAnalyticsTooltipBody": "Bidh gach {canDo} a' lìonadh le XP bho na gnìomhan agus an cleachdadh aige. Bidh {canDo} làn a' cosnadh rionnag.",
+    "canDoAnalyticsTooltipBody": "Bidh gnìomhachdan is cleachdadh a' cur ri XP.\nBidh 1,000 XP air {canDo} a' cosnadh 1 rionnag.",
     "canDoStarListLabel": "{canDos} agus gnìomhan sàbhalaichte",
     "canDoNofM": "{canDo} {index} de {count}",
     "xpOfThresholdTowardCanDo": "{xp} de {threshold} XP a dh'ionnsaigh an {canDo} seo",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "XP a h-uile duine san t-seisean seo",
     "sessionXpBoardTitle": "XP san t-seisean seo",
     "sessionXpNotShown": "Cha deach XP a shealltainn",
-    "sessionXpBoardLoadFailed": "Cha b' urrainn dhuinn XP a h-uile duine a luchdadh. Nochdaidh XP gach neach-ionnsachaidh nuair a chosnas iad barrachd."
+    "sessionXpBoardLoadFailed": "Cha b' urrainn dhuinn XP a h-uile duine a luchdadh. Nochdaidh XP gach neach-ionnsachaidh nuair a chosnas iad barrachd.",
+    "goalMet": "Amas air a choileanadh"
 }

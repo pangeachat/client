@@ -91,8 +91,9 @@ class CourseProgressEvent {
   /// One account can be open in several copies at once (web and a phone, or
   /// two tabs), each reading its own device's data (client#9985). The record
   /// is this copy's own write while it hasn't synced back, else the room's,
-  /// with the room's completion dates winning, so a stored date is never
-  /// dropped or moved. An entry another copy set can't be lowered ([after])
+  /// with the room's completion dates and any higher best XP kept
+  /// ([CanDoProgress.keepingFrom]), so neither is dropped. An entry another
+  /// copy set can't be lowered ([after])
   /// until [anotherCopyHoldsFor] after that copy wrote it, by [now]; this
   /// copy's own writes keep that time. After a restart this copy can't tell
   /// its own earlier write from another's, and a real fall in XP has to
@@ -138,12 +139,12 @@ class CourseProgressEvent {
     // the dates are taken from [synced] either way.
     if (synced.computedAt.isBefore(ownLast.computedAt)) {
       return (
-        record: ownLast._withDates(winning: synced),
+        record: ownLast._keepingFrom(winning: synced),
         byAnotherCopy: ownLast.keptFromAnotherCopy,
       );
     }
     return (
-      record: synced._withDates(winning: synced, filling: ownLast),
+      record: synced._keepingFrom(winning: synced, filling: ownLast),
       byAnotherCopy: synced._allSetNow,
     );
   }
@@ -153,9 +154,9 @@ class CourseProgressEvent {
     for (final id in canDos.keys) id: computedAt,
   };
 
-  /// This record with [winning]'s completion dates, and [filling]'s where
-  /// [winning] has none.
-  CourseProgressEvent _withDates({
+  /// This record with what [winning] and [filling] hold that must not be lost
+  /// ([CanDoProgress.keepingFrom]), [winning] over [filling].
+  CourseProgressEvent _keepingFrom({
     required CourseProgressEvent winning,
     CourseProgressEvent? filling,
   }) => CourseProgressEvent(
@@ -164,10 +165,15 @@ class CourseProgressEvent {
     xpToComplete: xpToComplete,
     keptFromAnotherCopy: keptFromAnotherCopy,
     canDos: {
-      for (final entry in canDos.entries)
-        entry.key: entry.value
-            .withDateOf(filling?.canDos[entry.key])
-            .withDateOf(winning.canDos[entry.key]),
+      for (final MapEntry(key: id, value: entry) in canDos.entries)
+        id: [?filling, winning].fold(
+          entry,
+          (kept, other) => kept.keepingFrom(
+            other.canDos[id],
+            number: xpToComplete,
+            otherNumber: other.xpToComplete,
+          ),
+        ),
     },
   );
 
@@ -180,7 +186,8 @@ class CourseProgressEvent {
   /// same XP and no field an older version left out, or shows it not
   /// complete: a copy with less of the learner's activity on
   /// its device would otherwise lower it, and two copies would overwrite
-  /// each other's figures back and forth (client#9985).
+  /// each other's figures back and forth (client#9985). An older version's
+  /// entry is never kept: it counts only what its own course credits.
   static CourseProgressEvent after({
     required CourseProgressEvent? stored,
     required int xpToComplete,
@@ -195,15 +202,21 @@ class CourseProgressEvent {
     for (final MapEntry(key: id, value: canDo) in canDos.entries) {
       final before = stored?.canDos[id];
       if (before != null &&
+          before.bestXp != null &&
           sameThreshold &&
           byAnotherCopy.containsKey(id) &&
           (canDo.xp < before.xp ||
               (canDo.xp == before.xp && !canDo.fillsFieldsOf(before))) &&
           (before.completed || !canDo.completed)) {
         kept[id] = byAnotherCopy[id]!;
-        next[id] = before.datedAfter(before, now, xpToComplete);
+        next[id] = before.raisedTo(canDo.bestXp ?? 0, number: xpToComplete);
       } else {
-        next[id] = canDo.datedAfter(before, now, xpToComplete);
+        next[id] = canDo.datedAfter(
+          before,
+          numberBefore: stored?.xpToComplete,
+          number: xpToComplete,
+          now: now,
+        );
       }
     }
     return CourseProgressEvent(

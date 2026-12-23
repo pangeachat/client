@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-21 14:04:06.952356",
+    "@@last_modified": "2026-12-22 19:10:48.070869",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Þú getur ekki tekið þátt í þessari umræðu.",
     "discussionJoinArriving": "Þú ert komin/n inn! Umræðan opnast um leið og hún kemur.",
     "roleplayLabel": "Hlutverkaleikur",
-    "canDoAnalyticsTooltipBody": "Hvert {canDo} fyllist af XP frá verkefnum og æfingum. Fullt {canDo} gefur stjörnu.",
+    "canDoAnalyticsTooltipBody": "Virkni og æfingar gefa XP.\n1.000 XP í {canDo} gefa 1 stjörnu.",
     "canDoStarListLabel": "{canDos} og vistuð verkefni",
     "canDoNofM": "{canDo} {index} af {count}",
     "xpOfThresholdTowardCanDo": "{xp} af {threshold} XP í átt að þessu {canDo}",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "XP allra í þessari lotu",
     "sessionXpBoardTitle": "XP í þessari lotu",
     "sessionXpNotShown": "Engin XP sýnd",
-    "sessionXpBoardLoadFailed": "Ekki tókst að hlaða inn XP allra. XP hvers nemanda birtast þegar hann hefur unnið sér inn meira."
+    "sessionXpBoardLoadFailed": "Ekki tókst að hlaða inn XP allra. XP hvers nemanda birtast þegar hann hefur unnið sér inn meira.",
+    "goalMet": "Markmiði náð"
 }

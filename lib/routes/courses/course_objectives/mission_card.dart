@@ -26,8 +26,8 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// 2. **What it asks** — the star and can-do statement, a quiet link to the
 ///    Mission's detail page.
 /// 3. **How far along** — where the XP came from (conversation, practice),
-///    then a full-width bar of it toward the star in the same golds, its
-///    count at the end. The detail page splits it further, by skill.
+///    then a full-width bar of it toward what the course asks for in the same
+///    golds, its count at the end. The detail page splits it further, by skill.
 /// 4. **What to do next** — Play, the one solid, pulsing button, the width of
 ///    the card it opens and sitting directly on it (the row's first card,
 ///    labelled "Up next" in Play's colour), then the rest of the Mission's
@@ -38,13 +38,10 @@ class MissionCard extends StatelessWidget {
   /// 1-based position among the course's Missions, or null when unknown.
   final int? index;
 
-  /// The Mission's XP over its threshold; null before progress resolves (or
-  /// in a preview), which draws an empty bar with no count.
+  /// The Mission's XP over its threshold and by source; null before progress
+  /// resolves (or in a preview), which draws an empty bar with no count and
+  /// reads as all zero.
   final MissionProgress? progress;
-
-  /// The Mission's XP by source, for the legend and the bar's segments; null
-  /// before progress resolves (or in a preview), which reads as all zero.
-  final MissionXpBreakdown? breakdown;
 
   /// Null draws Play disabled (no activity to open).
   final VoidCallback? onPlay;
@@ -88,7 +85,6 @@ class MissionCard extends StatelessWidget {
     required this.group,
     required this.index,
     required this.progress,
-    required this.breakdown,
     required this.onPlay,
     required this.playLabel,
     required this.onPractice,
@@ -118,7 +114,7 @@ class MissionCard extends StatelessWidget {
     final wordCount = group.lemmas.length;
     final dueAt = group.pacing?.dueAt;
     final note = group.pacing?.note;
-    final breakdown = this.breakdown ?? MissionXpBreakdown.zero;
+    final breakdown = progress?.breakdown ?? MissionXpBreakdown.zero;
 
     // The course panel's own surface, so the card reads as part of the page;
     // only its brand-purple edge and the hard lip below it set it apart.
@@ -136,13 +132,7 @@ class MissionCard extends StatelessWidget {
       label: xpLabel,
       child: ExcludeSemantics(
         child: Tooltip(
-          message: progress == null
-              ? ''
-              : satisfied
-              ? l10n.missionStarEarned
-              : l10n.xpToYourStar(
-                  numbers.format(progress.threshold - progress.xp),
-                ),
+          message: satisfied ? l10n.activityCompleted : xpLabel ?? '',
           child: Row(
             spacing: 10.0,
             children: [
@@ -151,9 +141,7 @@ class MissionCard extends StatelessWidget {
                   height: 8.0,
                   trackColor: palette.track,
                   gapColor: cardFill,
-                  segments: progress == null
-                      ? const []
-                      : palette.segmentsFor(breakdown, progress.threshold),
+                  segments: palette.segmentsFor(progress),
                 ),
               ),
               if (progress != null)
@@ -423,9 +411,9 @@ class _MissionLink extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final onTap = this.onTap;
-    // The star leads the statement: it is this Mission's star — the one the
-    // analytics bar counts — there from the start and filled once the Mission
-    // is complete (quests.instructions.md, "Stars and goal diamonds").
+    // The star leads the statement, there from the start and lit once the
+    // Mission is complete in this course. The learner's own stars, which the
+    // analytics bar counts, are on their Can-Dos page.
     final content = Padding(
       // Vertical only, so the star lines up with the label above it.
       padding: const EdgeInsets.symmetric(vertical: 4.0),
@@ -433,7 +421,7 @@ class _MissionLink extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 6.0,
         children: [
-          MissionStar(satisfied: satisfied, size: _starSize),
+          MissionStar.inCourse(complete: satisfied, size: _starSize),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(top: 2.0),

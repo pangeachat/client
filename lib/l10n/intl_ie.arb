@@ -3052,7 +3052,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-21 14:04:06.034653",
+    "@@last_modified": "2026-12-22 19:10:48.091518",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10466,7 +10466,7 @@
     "discussionRemoved": "Ní féidir leat páirt a ghlacadh sa phlé seo.",
     "discussionJoinArriving": "Tá tú istigh! Osclófar an plé a luaithe a thiocfaidh sé.",
     "roleplayLabel": "Rólghlacadh",
-    "canDoAnalyticsTooltipBody": "Gach {canDo} líonann le XP óna ghníomhaíochtaí agus cleachtadh. Tuilleann {canDo} iomlán réalta.",
+    "canDoAnalyticsTooltipBody": "Cuireann gníomhaíochtaí agus cleachtadh XP leis.\nTuilleann 1,000 XP ar {canDo} 1 réalta.",
     "canDoStarListLabel": "{canDos} agus gníomhaíochtaí sábháilte",
     "canDoNofM": "{canDo} {index} de {count}",
     "xpOfThresholdTowardCanDo": "{xp} de {threshold} XP i dtreo an {canDo} seo",
@@ -10678,5 +10678,6 @@
     "sessionXpBoardOpen": "XP gach duine sa seisiún seo",
     "sessionXpBoardTitle": "XP an seisiún seo",
     "sessionXpNotShown": "Gan XP ar taispeáint",
-    "sessionXpBoardLoadFailed": "Níorbh fhéidir XP gach duine a luchtú. Beidh XP gach foghlaimeora le feiceáil nuair a thuilleann siad níos mó."
+    "sessionXpBoardLoadFailed": "Níorbh fhéidir XP gach duine a luchtú. Beidh XP gach foghlaimeora le feiceáil nuair a thuilleann siad níos mó.",
+    "goalMet": "Sprioc bainte amach"
 }

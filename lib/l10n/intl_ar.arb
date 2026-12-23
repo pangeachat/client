@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-21 14:04:00.739642",
+    "@@last_modified": "2026-12-22 19:10:47.330584",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10143,7 +10143,7 @@
     "discussionRemoved": "لا يمكنك الانضمام إلى هذه المناقشة.",
     "discussionJoinArriving": "لقد انضممت! ستفتح المناقشة حالما تصل.",
     "roleplayLabel": "لعب الأدوار",
-    "canDoAnalyticsTooltipBody": "كل {canDo} يمتلئ بنقاط الخبرة من أنشطته وممارسته. {canDo} الممتلئ يكسب نجمة.",
+    "canDoAnalyticsTooltipBody": "تضيف الأنشطة والتدريب نقاط الخبرة.\n1000 نقطة خبرة في {canDo} تكسب نجمة واحدة.",
     "canDoStarListLabel": "{canDos} والأنشطة المحفوظة",
     "canDoNofM": "{canDo} {index} من {count}",
     "xpOfThresholdTowardCanDo": "{xp} من {threshold} نقطة خبرة نحو هذا {canDo}",
@@ -10355,5 +10355,6 @@
     "sessionXpBoardOpen": "نقاط خبرة الجميع في هذه الجلسة",
     "sessionXpBoardTitle": "نقاط الخبرة في هذه الجلسة",
     "sessionXpNotShown": "لم يتم عرض نقاط الخبرة",
-    "sessionXpBoardLoadFailed": "تعذر تحميل نقاط خبرة الجميع. تظهر نقاط خبرة كل متعلم بمجرد حصوله على المزيد."
+    "sessionXpBoardLoadFailed": "تعذر تحميل نقاط خبرة الجميع. تظهر نقاط خبرة كل متعلم بمجرد حصوله على المزيد.",
+    "goalMet": "تم تحقيق الهدف"
 }

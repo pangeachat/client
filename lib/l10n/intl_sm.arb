@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-21 14:04:12.992095",
+    "@@last_modified": "2026-12-22 19:10:48.745107",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "E le mafai ona e auai i lenei talanoaga.",
     "discussionJoinArriving": "Ua e i totonu! O le a tatala le talanoaga pe a taunuu.",
     "roleplayLabel": "Faʻataʻitaʻiga",
-    "canDoAnalyticsTooltipBody": "E tumu {canDo} taʻitasi i le XP mai ana gaioiga ma faʻataʻitaʻiga. O le {canDo} atoa e maua ai se fetu.",
+    "canDoAnalyticsTooltipBody": "O gaioiga ma faʻataʻitaʻiga e faʻaopoopoina ai le XP.\n1,000 XP i luga o se {canDo} e maua ai le 1 fetu.",
     "canDoStarListLabel": "{canDos} ma gaioiga ua sefe",
     "canDoNofM": "{canDo} {index} o le {count}",
     "xpOfThresholdTowardCanDo": "{xp} o le {threshold} XP agai i lenei {canDo}",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "XP a tagata uma i lenei sauniga",
     "sessionXpBoardTitle": "XP i lenei sauniga",
     "sessionXpNotShown": "Leai se XP o loʻo faʻaalia",
-    "sessionXpBoardLoadFailed": "E leʻi mafai ona uta le XP a tagata uma. E faʻaalia le XP a tagata aʻoga taʻitasi pe a latou maua atili."
+    "sessionXpBoardLoadFailed": "E leʻi mafai ona uta le XP a tagata uma. E faʻaalia le XP a tagata aʻoga taʻitasi pe a latou maua atili.",
+    "goalMet": "Ua ausia le sini"
 }

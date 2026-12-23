@@ -4,22 +4,8 @@
 // network. Nothing is locked anymore; progression only ranks (#7186). Design:
 // quests.instructions.md.
 
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/quests/activity_family.dart';
-
-/// The XP a learner must earn under a Mission for it to count as complete
-/// (#9420) when the course sets no override: the Standard preset. Lowered
-/// together with [kGoalXp] (#9601) to stay generally balanced. The instructor
-/// picks a preset or a custom value in the admin dashboard (org
-/// admin-dash doc, "Teacher surfaces in the client").
-const int kDefaultXpToCompleteObjective = 1000;
-
-/// What one awarded activity goal — a checkmark — pays into the session's
-/// activity XP, flat. Goals guide the conversation and reward it; the XP is
-/// what completes the Mission (quests.instructions.md, "What fills a
-/// Mission"). Lowered
-/// together with [kDefaultXpToCompleteObjective] (#9601) to stay generally
-/// balanced.
-const int kGoalXp = 50;
 
 /// One course's ordered objective sequence and the activities that satisfy each
 /// objective, plus the XP threshold that completes an objective. Built from a
@@ -72,6 +58,22 @@ class CourseLoOutline {
     this.credit = CourseCredit.none,
     this.dueAtByLo = const {},
   });
+
+  /// The Missions this course counts a session of [activityId] toward: those
+  /// that show it, or with a course Can-Do list any member of its family,
+  /// hidden activities included (activity_family.dart).
+  Set<String> missionsCrediting(String activityId) {
+    if (!credit.isEmpty && !credit.family.containsKey(activityId)) return {};
+    final canonical = credit.canonicalOf(activityId);
+    return {
+      for (final MapEntry(key: missionId, value: shown)
+          in activityIdsByLo.entries)
+        if (shown
+            .followedBy(credit.removedByLo[missionId] ?? const [])
+            .any((id) => credit.canonicalOf(id) == canonical))
+          missionId,
+    };
+  }
 
   /// The position in [dueDates] (each Mission's due date, in course order) of
   /// the first still due at [now]: the Mission the class is on. Null when no

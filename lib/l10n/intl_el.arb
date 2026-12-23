@@ -3359,7 +3359,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-21 14:04:01.993802",
+    "@@last_modified": "2026-12-22 19:10:47.509179",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10709,7 +10709,7 @@
     "discussionRemoved": "Δεν μπορείτε να συμμετάσχετε σε αυτή τη συζήτηση.",
     "discussionJoinArriving": "Είστε μέσα! Η συζήτηση θα ανοίξει μόλις φτάσει.",
     "roleplayLabel": "Παιχνίδι ρόλων",
-    "canDoAnalyticsTooltipBody": "Κάθε {canDo} γεμίζει με XP από τις δραστηριότητές του και την εξάσκηση. Ένα πλήρες {canDo} κερδίζει ένα αστέρι.",
+    "canDoAnalyticsTooltipBody": "Οι δραστηριότητες και η εξάσκηση προσθέτουν XP.\n1.000 XP σε ένα {canDo} κερδίζουν 1 αστέρι.",
     "canDoStarListLabel": "{canDos} και αποθηκευμένες δραστηριότητες",
     "canDoNofM": "{canDo} {index} από {count}",
     "xpOfThresholdTowardCanDo": "{xp} από {threshold} XP για αυτό το {canDo}",
@@ -10921,5 +10921,6 @@
     "sessionXpBoardOpen": "XP όλων σε αυτήν τη συνεδρία",
     "sessionXpBoardTitle": "XP αυτής της συνεδρίας",
     "sessionXpNotShown": "Δεν εμφανίζεται XP",
-    "sessionXpBoardLoadFailed": "Δεν ήταν δυνατή η φόρτωση του XP όλων. Το XP κάθε εκπαιδευόμενου εμφανίζεται μόλις κερδίσει περισσότερα."
+    "sessionXpBoardLoadFailed": "Δεν ήταν δυνατή η φόρτωση του XP όλων. Το XP κάθε εκπαιδευόμενου εμφανίζεται μόλις κερδίσει περισσότερα.",
+    "goalMet": "Ο στόχος επετεύχθη"
 }

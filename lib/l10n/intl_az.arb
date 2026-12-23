@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-21 14:04:00.586331",
+    "@@last_modified": "2026-12-22 19:10:47.437653",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Bu müzakirəyə qoşula bilməzsiniz.",
     "discussionJoinArriving": "Siz içəridəsiniz! Müzakirə gələn kimi açılacaq.",
     "roleplayLabel": "Rolların ifası",
-    "canDoAnalyticsTooltipBody": "Hər bir {canDo} fəaliyyətlərindən və təcrübədən qazanılan XP ilə dolur. Tam {canDo} bir ulduz qazandırır.",
+    "canDoAnalyticsTooltipBody": "Fəaliyyətlər və təcrübə XP qazandırır.\nBir {canDo} üzrə 1000 XP 1 ulduz qazandırır.",
     "canDoStarListLabel": "{canDos} və yadda saxlanılan fəaliyyətlər",
     "canDoNofM": "{canDo} {count} içindən {index}",
     "xpOfThresholdTowardCanDo": "Bu {canDo} üçün {threshold} XP-dən {xp} XP",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "Bu sessiyada hər kəsin XP-si",
     "sessionXpBoardTitle": "Bu sessiyada XP",
     "sessionXpNotShown": "XP göstərilməyib",
-    "sessionXpBoardLoadFailed": "Hər kəsin XP-si yüklənmədi. Hər bir tələbənin XP-si daha çox qazandıqca görünür."
+    "sessionXpBoardLoadFailed": "Hər kəsin XP-si yüklənmədi. Hər bir tələbənin XP-si daha çox qazandıqca görünür.",
+    "goalMet": "Məqsədə çatıldı"
 }

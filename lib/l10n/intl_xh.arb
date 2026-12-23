@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-21 14:04:16.497114",
+    "@@last_modified": "2026-12-22 19:10:48.880612",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Awukwazi ukuyijoyina le ngxoxo.",
     "discussionJoinArriving": "Ungaphakathi! Ingxoxo izovulwa nje yakufika.",
     "roleplayLabel": "Ukulinganisa indima",
-    "canDoAnalyticsTooltipBody": "I- {canDo} nganye izala nge-XP evela kwimisebenzi yayo kunye nokuziqhelanisa. I- {canDo} epheleleyo ifumana inkwenkwezi.",
+    "canDoAnalyticsTooltipBody": "Imisebenzi kunye nokuziqhelanisa kongeza i-XP.\nI-1,000 XP kwi-{canDo} ifumana inkwenkwezi e-1.",
     "canDoStarListLabel": "{canDos} kunye nemisebenzi egciniweyo",
     "canDoNofM": "{canDo} {index} ye {count}",
     "xpOfThresholdTowardCanDo": "{xp} ye {threshold} XP kule {canDo}",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "I-XP yomntu wonke kwesi sifundo",
     "sessionXpBoardTitle": "I-XP kwesi sifundo",
     "sessionXpNotShown": "Akukho XP ibonisiwe",
-    "sessionXpBoardLoadFailed": "Ayikwazanga ukulayisha i-XP yomntu wonke. I-XP yomfundi ngamnye ibonakala xa sele befumene okungaphezulu."
+    "sessionXpBoardLoadFailed": "Ayikwazanga ukulayisha i-XP yomntu wonke. I-XP yomfundi ngamnye ibonakala xa sele befumene okungaphezulu.",
+    "goalMet": "Injongo ifezekisiwe"
 }

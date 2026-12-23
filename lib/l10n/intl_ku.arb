@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-21 14:04:07.845592",
+    "@@last_modified": "2026-12-22 19:10:48.374803",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "ناتوانیت بەژداری ئەم گفتوگۆیە بکەیت.",
     "discussionJoinArriving": "تۆ لەناویت! گفتوگۆکە بە زوویی دەست پێدەکات.",
     "roleplayLabel": "ڕۆڵبینین",
-    "canDoAnalyticsTooltipBody": "هەر {canDo}یەک بە XPی چالاکییەکانی و ڕاهێنانەکانی پڕ دەبێتەوە. {canDo}یەکی پڕ ئەستێرەیەک بەدەست دەهێنێت.",
+    "canDoAnalyticsTooltipBody": "چالاکییەکان و ڕاهێنانەکان XP زیاد دەکەن.\n1,000 XP لەسەر {canDo} یەک ئەستێرە بەدەست دەهێنێت.",
     "canDoStarListLabel": "{canDos} و چالاکییە پاشەکەوتکراوەکان",
     "canDoNofM": "{canDo} {index} لە {count}",
     "xpOfThresholdTowardCanDo": "{xp} لە {threshold} XP بەرەو ئەم {canDo}یە",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "خاڵەکانی ئەزموونی هەمووان لەم دانیشتنەدا",
     "sessionXpBoardTitle": "خاڵی ئەزموون لەم دانیشتنەدا",
     "sessionXpNotShown": "هیچ خاڵێکی ئەزموون نیشان نەدراوە",
-    "sessionXpBoardLoadFailed": "نەتوانرا خاڵەکانی ئەزموونی هەمووان باربکرێت. خاڵەکانی ئەزموونی هەر فێرخوازێک کاتێک دەردەکەوێت کە زیاتر بەدەستبهێنێت."
+    "sessionXpBoardLoadFailed": "نەتوانرا خاڵەکانی ئەزموونی هەمووان باربکرێت. خاڵەکانی ئەزموونی هەر فێرخوازێک کاتێک دەردەکەوێت کە زیاتر بەدەستبهێنێت.",
+    "goalMet": "ئامانج بەدەست هات"
 }

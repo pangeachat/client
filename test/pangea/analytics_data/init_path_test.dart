@@ -16,11 +16,13 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/analytics_data/analytics_settings_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_events.dart';
+import 'package:fluffychat/features/analytics_data/derived_analytics_data_model.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/user/analytics_profile_model.dart';
 import 'package:fluffychat/features/user/public_profile_model.dart';
@@ -644,6 +646,73 @@ void main() {
 
     expect(service.initError, isNull);
     expect(await service.getLocalUses(testLang), isEmpty);
+  });
+
+  // client#10088
+  test('goal records raise XP and level with no cap, each once, and count as '
+      'no word', () async {
+    final (service, api, db) = await loggedInService(
+      seed: (client, db) async => client.rooms.add(ownAnalyticsRoom(client)),
+    );
+    await service.initCompleter.future.timeout(const Duration(seconds: 10));
+    GoalRecord record(int goal, {DateTime? seenAt}) => GoalRecord(
+      roomId: '!session:fakeServer.notExisting',
+      goalId: 'slug-$goal',
+      seenAt: seenAt ?? at(goal),
+      xp: 150,
+    );
+    final levels = <int>[];
+    service.updateDispatcher.levelUpdateStream.stream.listen(
+      (update) => levels.add(update.newLevel),
+    );
+    final records = [for (var goal = 1; goal <= 8; goal++) record(goal)];
+    final level = DerivedAnalyticsDataModel.calculateLevelWithXp(8 * 150);
+
+    expect(
+      await service.updateService.addGoalRecords(records, testLang),
+      isTrue,
+    );
+    // Held already, whenever they are seen again.
+    expect(
+      await service.updateService.addGoalRecords([
+        record(1, seenAt: at(60)),
+      ], testLang),
+      isTrue,
+    );
+    await pumpEventQueue();
+    var stats = await service.derivedData(testLang);
+    expect(stats.totalXP, 8 * 150);
+    expect(stats.level, level);
+    expect(level, greaterThan(1));
+    expect(levels, [level]);
+    expect(
+      (api.puts.last['analytics'] as Map)[testLang]['level'],
+      level,
+      reason: 'the level classmates see',
+    );
+
+    // What the upload sends comes back in the learner's events, beside the
+    // device's own copy, with one a second device wrote later.
+    final pending = await service.getLocalUseBatches(testLang);
+    final events = await ServerEventFactory.create();
+    addTearDown(events.dispose);
+    await service.updateServerAnalytics([
+      events.event(pending.values.single, ts: at(100)),
+      events.event([record(1, seenAt: at(90))], ts: at(101)),
+    ], testLang);
+    stats = await service.derivedData(testLang);
+    expect(stats.totalXP, 8 * 150);
+    await service.clearLocalAnalytics(testLang, pending.keys);
+    stats = await service.derivedData(testLang);
+    expect(stats.totalXP, 8 * 150);
+    final held = await service.getGoalRecords(testLang);
+    expect(held, hasLength(8));
+    expect(held.firstWhere((r) => r.goalId == 'slug-1').timeStamp, at(1));
+
+    expect(await service.getUses(testLang), isEmpty);
+    expect(await db.getUses(testLang), isEmpty);
+    expect(await db.getAggregateIds(ConstructTypeEnum.vocab, testLang), []);
+    expect(service.numConstructs(ConstructTypeEnum.vocab), 0);
   });
 
   group('uses in a language that is not the selected one (#10173)', () {

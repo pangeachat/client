@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-21 14:04:01.144367",
+    "@@last_modified": "2026-12-22 19:10:47.345358",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "ይህን ውይይት መቀላቀል አይችሉም።",
     "discussionJoinArriving": "ገብተዋል! ውይይቱ እንደደረሰ ይከፈታል።",
     "roleplayLabel": "የሚና ጨዋታ",
-    "canDoAnalyticsTooltipBody": "እያንዳንዱ {canDo} በእንቅስቃሴዎቹ እና ልምምዶቹ በXP ይሞላል። ሙሉ {canDo} ኮከብ ያስገኛል።",
+    "canDoAnalyticsTooltipBody": "እንቅስቃሴዎች እና ልምምዶች XP ይጨምራሉ።\nበ{canDo} ላይ 1,000 XP 1 ኮከብ ያስገኛል።",
     "canDoStarListLabel": "{canDos} እና የተቀመጡ እንቅስቃሴዎች",
     "canDoNofM": "{canDo} {index} ከ {count}",
     "xpOfThresholdTowardCanDo": "ለዚህ {canDo} {xp} ከ {threshold} XP",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "የሁሉም ተማሪዎች የዚህ ክፍለ ጊዜ XP",
     "sessionXpBoardTitle": "የዚህ ክፍለ ጊዜ XP",
     "sessionXpNotShown": "ምንም XP አልታየም",
-    "sessionXpBoardLoadFailed": "የሁሉም ተማሪዎች XP መጫን አልተቻለም። እያንዳንዱ ተማሪ ተጨማሪ ሲያገኝ ይታያል።"
+    "sessionXpBoardLoadFailed": "የሁሉም ተማሪዎች XP መጫን አልተቻለም። እያንዳንዱ ተማሪ ተጨማሪ ሲያገኝ ይታያል።",
+    "goalMet": "ግብ ተሳክቷል"
 }

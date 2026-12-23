@@ -18,7 +18,6 @@ import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/token_params/analytics_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
-import 'package:fluffychat/features/quests/course_language_scope.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
@@ -103,8 +102,8 @@ class WorldUserClusterViewModel implements UserClusterViewModel {
               .showSubscriptionGatedContent,
         );
     ActivityPlanRepo.instance.addListener(_onPlanHydrate);
-    // A star is a completed Mission (#9436), read from the shared progression
-    // the map and the course panel resolve; recount when it changes.
+    // Stars are read from the shared progression the map and the course panel
+    // resolve; recount when it changes.
     QuestObjectivesLoader.sharedProgression.addListener(_onProgression);
     // The star count shows a loading state while the XP it counts is read.
     MissionXpCache.instance.addListener(_onProgression);
@@ -185,25 +184,12 @@ class WorldUserClusterViewModel implements UserClusterViewModel {
   LanguageModel? get userL2 =>
       MatrixState.pangeaController.userController.userL2;
 
-  /// Stars are completed Missions (#9436), counted once per Mission across
-  /// the JOINED courses in the learner's target language — never a course
-  /// the map is only previewing (#9559). A course with no language recorded
-  /// counts, the same fallback a chat's member cards use.
+  /// The learner's stars in their target language, one for every 1,000 XP on a
+  /// Mission (#10087): theirs, whichever courses they are in now.
   @override
-  int get starsEarned {
-    final userL2 = this.userL2;
-    if (userL2 == null) return 0;
-    return QuestObjectivesLoader.sharedProgression.value
-        .completedMissionIds(inScope: _joinedInTargetLanguage)
-        .length;
-  }
-
-  bool _joinedInTargetLanguage(String courseId) {
-    final course = client.getRoomById(courseId);
-    return course != null &&
-        course.membership == Membership.join &&
-        CourseLanguageScope.courseInTargetLanguage(course);
-  }
+  int get starsEarned => userL2 == null
+      ? 0
+      : QuestObjectivesLoader.sharedProgression.value.stars.total;
 
   @override
   bool get starsLoading =>

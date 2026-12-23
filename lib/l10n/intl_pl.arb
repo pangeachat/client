@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-21 14:04:11.268576",
+    "@@last_modified": "2026-12-22 19:10:48.653885",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -9925,7 +9925,7 @@
     "discussionRemoved": "Nie możesz dołączyć do tej dyskusji.",
     "discussionJoinArriving": "Jesteś w środku! Dyskusja rozpocznie się, gdy tylko nadejdzie.",
     "roleplayLabel": "Odgrywanie ról",
-    "canDoAnalyticsTooltipBody": "Każde {canDo} wypełnia się PD z aktywności i ćwiczeń. Pełne {canDo} zdobywa gwiazdkę.",
+    "canDoAnalyticsTooltipBody": "Aktywności i ćwiczenia dodają PD.\n1000 PD w {canDo} to 1 gwiazdka.",
     "canDoStarListLabel": "{canDos} i zapisane aktywności",
     "canDoNofM": "{canDo} {index} z {count}",
     "xpOfThresholdTowardCanDo": "{xp} z {threshold} PD do tego {canDo}",
@@ -10137,5 +10137,6 @@
     "sessionXpBoardOpen": "XP wszystkich w tej sesji",
     "sessionXpBoardTitle": "XP w tej sesji",
     "sessionXpNotShown": "Brak wyświetlonego XP",
-    "sessionXpBoardLoadFailed": "Nie udało się załadować XP wszystkich. XP każdego ucznia pojawi się, gdy zdobędzie więcej."
+    "sessionXpBoardLoadFailed": "Nie udało się załadować XP wszystkich. XP każdego ucznia pojawi się, gdy zdobędzie więcej.",
+    "goalMet": "Cel osiągnięty"
 }

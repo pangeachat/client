@@ -482,6 +482,15 @@ void main() {
 
         expect(h.launching, isTrue);
         expect(PlayLevelIntent.peek(twoSeatId), PlayLevel.medium);
+        // What the role screen says a goal pays, before there is a session.
+        expect(
+          tester
+              .state<ActivitySessionStartState>(
+                find.byType(ActivitySessionStartPage),
+              )
+              .goalXp,
+          100,
+        );
         // Starting your own, or with the bot, joins nothing.
         expect(h.api.joinedRoomIds, isEmpty);
         final body = await pickRoleAndConfirm(tester, 'Waiter');

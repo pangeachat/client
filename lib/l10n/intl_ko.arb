@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 14:04:06.946681",
+    "@@last_modified": "2026-12-22 19:10:48.158300",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10033,7 +10033,7 @@
     "discussionRemoved": "이 토론에 참여할 수 없습니다.",
     "discussionJoinArriving": "참여 완료! 토론이 시작되면 바로 열립니다.",
     "roleplayLabel": "역할극",
-    "canDoAnalyticsTooltipBody": "각 {canDo}는 활동과 연습으로 얻은 XP로 채워집니다. {canDo}가 가득 차면 별을 얻습니다.",
+    "canDoAnalyticsTooltipBody": "활동과 연습으로 XP를 얻습니다.\n{canDo}에서 XP 1,000점을 얻으면 별 1개를 받습니다.",
     "canDoStarListLabel": "{canDos} 및 저장된 활동",
     "canDoNofM": "{canDo} {count}개 중 {index}개",
     "xpOfThresholdTowardCanDo": "이 {canDo}를 위한 {threshold} XP 중 {xp} XP",
@@ -10245,5 +10245,6 @@
     "sessionXpBoardOpen": "이번 세션의 모든 XP",
     "sessionXpBoardTitle": "이번 세션 XP",
     "sessionXpNotShown": "표시된 XP 없음",
-    "sessionXpBoardLoadFailed": "모든 XP를 로드할 수 없습니다. 학습자가 더 많은 XP를 얻으면 각 학습자의 XP가 표시됩니다."
+    "sessionXpBoardLoadFailed": "모든 XP를 로드할 수 없습니다. 학습자가 더 많은 XP를 얻으면 각 학습자의 XP가 표시됩니다.",
+    "goalMet": "목표 달성"
 }

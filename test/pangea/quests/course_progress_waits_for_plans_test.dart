@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -18,19 +19,22 @@ import 'package:fluffychat/features/activity_sessions/activity_session_constants
 import 'package:fluffychat/features/analytics/analytics_constants.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/quests/can_do_progress.dart';
+import 'package:fluffychat/features/quests/can_do_stars.dart';
 import 'package:fluffychat/features/quests/course_progress_event.dart';
 import 'package:fluffychat/features/quests/course_progress_writer.dart';
-import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
+import 'package:fluffychat/features/quests/repo/can_do_merges_repo.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
@@ -102,6 +106,7 @@ void main() {
     client = await getTestClient();
     QuestRepo.resetOutlineCacheForTest();
     QuestRepo.debugDisplayL1 = 'en';
+    CanDoMergesRepo.debugReadRows = () async => const [];
     ErrorHandler.resetReportedOnceKeysForTest();
     FakeMatrixApi.calledEndpoints.clear();
   });
@@ -109,6 +114,7 @@ void main() {
   tearDown(() async {
     QuestRepo.debugBuildOutline = null;
     QuestRepo.debugDisplayL1 = null;
+    CanDoMergesRepo.resetForTest();
     QuestRepo.resetOutlineCacheForTest();
     lapsePlan();
     await client.dispose();
@@ -540,7 +546,7 @@ void main() {
 
     await writer.update(analyticsRoom, 'es');
     expect(lastWritten(), contains('"completed":true'));
-    expect(lastWritten(), contains('"first_completed_at":null'));
+    expect(lastWritten(), isNot(contains('"first_completed_at"')));
 
     storePlan();
     await writer.update(analyticsRoom, 'es');
@@ -548,6 +554,142 @@ void main() {
       lastWritten(),
       contains('"first_completed_at":"2026-05-01T12:00:00.000Z"'),
     );
+  });
+
+  // client#10087: the numbers only go up, so one written from figures that are
+  // still loading, or lost to another device's older copy, would stay wrong.
+  group('the stars record', () {
+    List<CanDoStars> written() => [
+      for (final MapEntry(key: path, value: bodies)
+          in FakeMatrixApi.calledEndpoints.entries)
+        if (path.contains('/state/${PangeaEventTypes.canDoStars}'))
+          for (final body in bodies)
+            CanDoStars.fromJson(
+              jsonDecode(body.toString()) as Map<String, Object?>,
+            )!,
+    ];
+    (int, int) figures(CanDoStars stars) =>
+        (stars.bestXpOf(missionId), stars.starsOf(missionId));
+    void sync(Room analyticsRoom, {required int bestXp, required int stars}) =>
+        analyticsRoom.setState(
+          stateEvent(
+            analyticsRoom,
+            type: PangeaEventTypes.canDoStars,
+            content: CanDoStars({
+              missionId: CanDoBest(bestXp: bestXp, stars: stars),
+            }).toJson(),
+          ),
+        );
+
+    /// The learner's 1,000 in the session and 50 on its word.
+    Future<Room> withXp() async {
+      stubOutline();
+      registerCourse();
+      registerSession();
+      await readXp(sessionXp: 1000);
+      return analyticsRoomWithRecord(null, filesSession: true);
+    }
+
+    CourseProgressWriter newWriter() =>
+        CourseProgressWriter(readUses: (_) async => const []);
+
+    test('waits for the plans, then is written once', () async {
+      final analyticsRoom = await withXp();
+      final writer = newWriter();
+      await writer.update(analyticsRoom, 'es');
+      expect(written(), isEmpty);
+
+      storePlan();
+      await writer.update(analyticsRoom, 'es');
+      expect(figures(written().single), (1050, 1));
+
+      sync(analyticsRoom, bestXp: 1050, stars: 1);
+      await writer.update(analyticsRoom, 'es');
+      expect(written(), hasLength(1));
+    });
+
+    test('waits for a course whose Can-Dos could not be read', () async {
+      final analyticsRoom = await withXp();
+      storePlan();
+      QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
+          Result.error(StateError('unreachable'));
+      await newWriter().update(analyticsRoom, 'es');
+      expect(written(), isEmpty);
+    });
+
+    test('waits until the merged Can-Dos are known', () async {
+      final analyticsRoom = await withXp();
+      storePlan();
+      analyticsRoom.setState(
+        stateEvent(
+          analyticsRoom,
+          type: PangeaEventTypes.canDoStars,
+          content: CanDoStars(const {
+            'merged': CanDoBest(bestXp: 800, stars: 0),
+          }).toJson(),
+        ),
+      );
+      CanDoMergesRepo.resetForTest();
+      CanDoMergesRepo.debugReadRows = () async => throw StateError('offline');
+      await newWriter().update(analyticsRoom, 'es');
+      expect(written(), isEmpty);
+
+      CanDoMergesRepo.resetForTest();
+      CanDoMergesRepo.debugReadRows = () async => const [
+        {'id': 'merged', 'merged_into': 'stable'},
+        {
+          'id': missionId,
+          'res': {'stable_id': 'stable'},
+        },
+      ];
+      await newWriter().update(analyticsRoom, 'es');
+      expect(figures(written().single), (1050, 1));
+      expect(written().single.bestXpOf('merged'), 800);
+    });
+
+    test('waits while an unfinished upload may count uses twice', () async {
+      final analyticsRoom = await withXp();
+      storePlan();
+      var heldOnce = false;
+      final writer = CourseProgressWriter(
+        readUses: (_) async => const [],
+        usesHeldOnce: (_) async => heldOnce,
+      );
+      await writer.update(analyticsRoom, 'es');
+      expect(written(), isEmpty);
+      expect(progressWrites(), isEmpty);
+
+      heldOnce = true;
+      await writer.update(analyticsRoom, 'es');
+      expect(figures(written().single), (1050, 1));
+    });
+
+    test('is written again when a lower one syncs over it', () async {
+      final analyticsRoom = await withXp();
+      storePlan();
+      final writer = newWriter();
+      sync(analyticsRoom, bestXp: 2300, stars: 2);
+      await writer.update(analyticsRoom, 'es');
+      expect(written(), isEmpty);
+
+      // Another device, writing from an older copy.
+      sync(analyticsRoom, bestXp: 1500, stars: 1);
+      await writer.update(analyticsRoom, 'es', newCompletionsOnly: true);
+      expect(figures(written().single), (2300, 2));
+    });
+
+    test('between uploads, only a new star is written', () async {
+      final analyticsRoom = await withXp();
+      storePlan();
+      sync(analyticsRoom, bestXp: 1010, stars: 1);
+      final writer = newWriter();
+      await writer.update(analyticsRoom, 'es', newCompletionsOnly: true);
+      expect(written(), isEmpty);
+
+      sync(analyticsRoom, bestXp: 1010, stars: 0);
+      await newWriter().update(analyticsRoom, 'es', newCompletionsOnly: true);
+      expect(figures(written().single), (1050, 1));
+    });
   });
 
   // client#9698: XP from a session still running comes off if the learner
@@ -577,11 +719,14 @@ void main() {
       final analyticsRoom = await completedInRunningSession();
 
       await CourseProgressWriter(
-        readUses: (_) async => const [],
+        readUses: (language) async => analytics.store[language]!,
       ).update(analyticsRoom, 'es', newCompletionsOnly: true);
 
       expect(written().single, contains('"completed":true'));
-      expect(firstCompletedAt(written().single), isNotNull);
+      expect(
+        firstCompletedAt(written().single),
+        at(1).toUtc().toIso8601String(),
+      );
     });
 
     test('XP that completes nothing waits for the full check', () async {
@@ -604,9 +749,12 @@ void main() {
       'a Mission recorded complete stays so when the learner leaves',
       () async {
         final analyticsRoom = await completedInRunningSession();
-        final writer = CourseProgressWriter(readUses: (_) async => const []);
+        final writer = CourseProgressWriter(
+          readUses: (language) async => analytics.store[language]!,
+        );
         await writer.update(analyticsRoom, 'es', newCompletionsOnly: true);
         final completedAt = firstCompletedAt(written().single);
+        expect(completedAt, isNotNull);
 
         // The SDK drops a room the learner left from the client's rooms.
         client.rooms.removeWhere((room) => room.id == sessionId);
@@ -626,10 +774,10 @@ void main() {
       storePlan();
       await readXp();
       final analyticsRoom = analyticsRoomWithRecord(300);
-      final upload = Completer<void>();
+      final upload = Completer<bool>();
       final writer = CourseProgressWriter(
         readUses: (_) async => const [],
-        uploadEnded: () => upload.future,
+        usesHeldOnce: (_) => upload.future,
       );
 
       final narrow = writer.update(
@@ -639,7 +787,7 @@ void main() {
       );
       unawaited(writer.update(analyticsRoom, 'es'));
       unawaited(writer.update(analyticsRoom, 'es', newCompletionsOnly: true));
-      upload.complete();
+      upload.complete(true);
       await narrow;
       expect(progressWrites(), isEmpty, reason: 'the narrow check wrote');
       // The waiting check starts as the narrow one ends.
@@ -688,6 +836,9 @@ class _Analytics implements AnalyticsDataService {
   String? get initializedLanguage => loaded;
 
   final Map<String, List<OneConstructUse>> store = {};
+
+  @override
+  Future<List<GoalRecord>> getGoalRecords(String language) async => const [];
 
   @override
   Future<List<OneConstructUse>> getUses(

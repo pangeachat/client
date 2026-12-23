@@ -1900,7 +1900,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-21 14:04:06.356997",
+    "@@last_modified": "2026-12-22 19:10:48.141251",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10734,7 +10734,7 @@
     "discussionRemoved": "თქვენ არ შეგიძლიათ ამ დისკუსიაში გაწევრიანება.",
     "discussionJoinArriving": "თქვენ შიგნით ხართ! დისკუსია გაიხსნება, როგორც კი მოვა.",
     "roleplayLabel": "როლური თამაში",
-    "canDoAnalyticsTooltipBody": "თითოეული {canDo} ივსება XP-ით თავისი აქტივობებიდან და პრაქტიკიდან. სრული {canDo} ვარსკვლავს იღებს.",
+    "canDoAnalyticsTooltipBody": "აქტივობები და სავარჯიშოები XP-ს მატებს.\n1,000 XP {canDo}-ზე 1 ვარსკვლავს მოგიტანთ.",
     "canDoStarListLabel": "{canDos} და შენახული აქტივობები",
     "canDoNofM": "{canDo} {index} {count}-დან",
     "xpOfThresholdTowardCanDo": "{xp} {threshold} XP-დან ამ {canDo}-სკენ",
@@ -10946,5 +10946,6 @@
     "sessionXpBoardOpen": "ყველას XP ამ სესიაზე",
     "sessionXpBoardTitle": "XP ამ სესიაზე",
     "sessionXpNotShown": "XP არ არის ნაჩვენები",
-    "sessionXpBoardLoadFailed": "ვერ მოხერხდა ყველას XP-ის ჩატვირთვა. თითოეული მოსწავლის XP გამოჩნდება, როგორც კი მეტს გამოიმუშავებენ."
+    "sessionXpBoardLoadFailed": "ვერ მოხერხდა ყველას XP-ის ჩატვირთვა. თითოეული მოსწავლის XP გამოჩნდება, როგორც კი მეტს გამოიმუშავებენ.",
+    "goalMet": "მიზანი მიღწეულია"
 }

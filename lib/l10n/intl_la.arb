@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-21 14:04:08.377104",
+    "@@last_modified": "2026-12-22 19:10:48.368945",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Hac disceptatione iungere non potes.",
     "discussionJoinArriving": "Intra! Disceptatio mox aperietur.",
     "roleplayLabel": "Partes agere",
-    "canDoAnalyticsTooltipBody": "Singulae {canDo} ex actionibus et exercitatione XP impletur. Plena {canDo} stellam meretur.",
+    "canDoAnalyticsTooltipBody": "Actus et exercitatio XP addunt.\nMille XP in {canDo} unam stellam merentur.",
     "canDoStarListLabel": "{canDos} et actiones servatae",
     "canDoNofM": "{canDo} {index} de {count}",
     "xpOfThresholdTowardCanDo": "{xp} de {threshold} XP ad hanc {canDo}",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "Omnium XP huius sessionis",
     "sessionXpBoardTitle": "XP huius sessionis",
     "sessionXpNotShown": "Nullum XP ostensum",
-    "sessionXpBoardLoadFailed": "XP omnium onerari non potuit. Uniuscuiusque discipuli XP apparet cum plus meruerit."
+    "sessionXpBoardLoadFailed": "XP omnium onerari non potuit. Uniuscuiusque discipuli XP apparet cum plus meruerit.",
+    "goalMet": "Propositum assecutum"
 }

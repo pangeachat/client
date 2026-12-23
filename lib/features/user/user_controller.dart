@@ -751,6 +751,20 @@ class UserController {
     await _savePublicProfileUpdate();
   }
 
+  /// Publishes [canDoStars] as the learner's Can-Do stars in [languageCode],
+  /// raising the published number and never lowering it.
+  Future<void> updateCanDoStars({
+    required String languageCode,
+    required int canDoStars,
+  }) async {
+    if (!_publicProfileIsOwn) return;
+
+    if (!publicProfile!.analytics.raiseCanDoStars(languageCode, canDoStars)) {
+      return;
+    }
+    await _savePublicProfileUpdate();
+  }
+
   static String _shortCode(String langCode) => langCode.split('-').first;
 
   /// The id of this user's own analytics room for [language] (a short code).

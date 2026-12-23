@@ -5,6 +5,7 @@ import 'package:matrix/matrix.dart' hide Result;
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
@@ -16,6 +17,7 @@ import 'package:fluffychat/routes/settings/settings_learning/language_level_type
 import 'package:fluffychat/routes/world/joined_objective_cache.dart';
 import 'courses/course_missions_fixtures.dart';
 import 'get_test_client.dart';
+import 'quests/can_do_totals_fixture.dart';
 
 CourseLoOutline _outline(
   List<String> los, {
@@ -261,7 +263,7 @@ void main() {
 
       final cache = JoinedObjectiveCache();
       await cache.rebuildFromJoinedCourses(client);
-      final progression = cache.resolution(const {});
+      final progression = resolveFor(outlines: cache.outlines);
 
       expect(progression.forCourse('!dated:x')!.anchorMissionId, 'lo-2');
       expect(progression.forCourse('!undated:x')!.anchorMissionId, 'lo-1');

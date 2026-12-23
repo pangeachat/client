@@ -447,7 +447,9 @@ extension AnalyticsClientExtension on Client {
         final constructEvents =
             roomConstructEvents ?? <ConstructAnalyticsEvent>[];
         final upload = await canonicalAnalyticsRoom.sendConstructsEvent(
-          constructEvents.map((e) => e.content.uses).toList(),
+          constructEvents
+              .map((e) => [...e.content.uses, ...e.content.goalRecords])
+              .toList(),
         );
         // The room stays unmerged so the next combine tries again. That sends
         // the accepted part again too, which the canonical room then holds

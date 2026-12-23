@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-21 14:04:06.212567",
+    "@@last_modified": "2026-12-22 19:10:48.165172",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Бұл талқылауға қосыла алмайсыз.",
     "discussionJoinArriving": "Сіз кірдіңіз! Талқылау келгеннен кейін бірден ашылады.",
     "roleplayLabel": "Рөлдік ойын",
-    "canDoAnalyticsTooltipBody": "Әрбір {canDo} өз әрекеттері мен жаттығуларынан XP-мен толады. Толық {canDo} жұлдызшаға ие болады.",
+    "canDoAnalyticsTooltipBody": "Әрекеттер мен жаттығулар XP қосады.\n{canDo} бойынша 1000 XP 1 жұлдыз береді.",
     "canDoStarListLabel": "{canDos} және сақталған әрекеттер",
     "canDoNofM": "{canDo} {count} ішінен {index}",
     "xpOfThresholdTowardCanDo": "Осы {canDo} үшін {threshold} XP-дан {xp} XP",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "Осы сессиядағы барлығының XP-сы",
     "sessionXpBoardTitle": "Осы сессиядағы XP",
     "sessionXpNotShown": "XP көрсетілмеген",
-    "sessionXpBoardLoadFailed": "Барлығының XP-сын жүктеп болмады. Әрбір оқушының XP-сы олар көбірек тапқаннан кейін пайда болады."
+    "sessionXpBoardLoadFailed": "Барлығының XP-сын жүктеп болмады. Әрбір оқушының XP-сы олар көбірек тапқаннан кейін пайда болады.",
+    "goalMet": "Мақсат орындалды"
 }

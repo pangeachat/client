@@ -81,7 +81,8 @@ ActivityPlanModel twoRoleActivityPlan({
 
 /// A session room carrying the embedded [twoRoleActivityPlan] in
 /// [targetLanguage], [roles] as seat assignments, [awarded] as the
-/// orchestrator's per-role awards, and — when [avatarUrl] is set — the
+/// orchestrator's per-role awards, [saved] as what the session saved beside its
+/// plan (`goal_xp`, `can_do_id`), and — when [avatarUrl] is set — the
 /// activity's picture as the room avatar, which is what
 /// `launchActivitySession` writes at launch.
 Room activitySessionRoom(
@@ -91,6 +92,7 @@ Room activitySessionRoom(
   String targetLanguage = 'es',
   Map<String, ActivityRoleModel> roles = const {},
   Map<String, List<String>> awarded = const {},
+  Map<String, Object?> saved = const {},
   Uri? avatarUrl,
 }) {
   final room = Room(id: roomId, client: client, membership: Membership.join);
@@ -105,10 +107,13 @@ Room activitySessionRoom(
     activitySessionStateEvent(
       room,
       type: PangeaEventTypes.activityPlan,
-      content: twoRoleActivityPlan(
-        activityId: activityId,
-        targetLanguage: targetLanguage,
-      ).toJson(),
+      content: {
+        ...twoRoleActivityPlan(
+          activityId: activityId,
+          targetLanguage: targetLanguage,
+        ).toJson(),
+        ...saved,
+      },
     ),
   );
   room.setState(

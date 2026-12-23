@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
 
-import 'package:fluffychat/features/analytics/analytics_constants.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_level_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_model.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/widgets/analytics_future_builder.dart';
 import 'package:fluffychat/widgets/animated_progress_bar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -41,7 +41,7 @@ class ConstructXPProgressBar extends StatelessWidget {
             ),
       builder: (context, snapshot) {
         final points = snapshot.data?.points ?? 0;
-        final progress = min(1.0, points / AnalyticsConstants.xpForFlower);
+        final progress = min(1.0, points / kXpForFlower);
         final level = snapshot.data?.constructLevel ?? ConstructLevelEnum.seeds;
         const iconSize = 40.0;
         return Column(

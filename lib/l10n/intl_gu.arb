@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-21 14:04:03.642181",
+    "@@last_modified": "2026-12-22 19:10:47.952179",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "તમે આ ચર્ચામાં જોડાઈ શકતા નથી.",
     "discussionJoinArriving": "તમે અંદર છો! ચર્ચા આવતાની સાથે જ ખુલશે.",
     "roleplayLabel": "ભૂમિકા ભજવો",
-    "canDoAnalyticsTooltipBody": "દરેક {canDo} તેની પ્રવૃત્તિઓ અને પ્રેક્ટિસમાંથી XP થી ભરાય છે. એક સંપૂર્ણ {canDo} એક સ્ટાર કમાય છે.",
+    "canDoAnalyticsTooltipBody": "પ્રવૃત્તિઓ અને પ્રેક્ટિસ XP ઉમેરે છે.\n{canDo} પર 1,000 XP 1 સ્ટાર કમાય છે.",
     "canDoStarListLabel": "{canDos} અને સાચવેલી પ્રવૃત્તિઓ",
     "canDoNofM": "{canDo} {count} માંથી {index}",
     "xpOfThresholdTowardCanDo": "આ {canDo} માટે {threshold} XP માંથી {xp} XP",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "આ સત્રમાં દરેકનો XP",
     "sessionXpBoardTitle": "આ સત્રમાં XP",
     "sessionXpNotShown": "કોઈ XP દર્શાવેલ નથી",
-    "sessionXpBoardLoadFailed": "દરેકનો XP લોડ કરી શકાયો નથી. દરેક શીખનારનો XP તેઓ વધુ કમાય પછી દેખાશે."
+    "sessionXpBoardLoadFailed": "દરેકનો XP લોડ કરી શકાયો નથી. દરેક શીખનારનો XP તેઓ વધુ કમાય પછી દેખાશે.",
+    "goalMet": "લક્ષ્ય પ્રાપ્ત થયું"
 }

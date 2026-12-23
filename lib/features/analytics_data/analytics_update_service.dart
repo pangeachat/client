@@ -11,6 +11,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics/constructs_upload_result.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics/listening_exposure_buffer.dart';
 import 'package:fluffychat/features/analytics/saved_analytics_extension.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
@@ -23,8 +24,10 @@ import 'package:fluffychat/features/connection_status/connection_status_controll
 import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
 import 'package:fluffychat/features/dosage/dosage_engagement_tracker.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
+import 'package:fluffychat/features/quests/course_progress_room_extension.dart';
 import 'package:fluffychat/features/quests/course_progress_writer.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
+import 'package:fluffychat/features/quests/repo/can_do_merges_repo.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/suspension_gate.dart';
@@ -121,7 +124,10 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
   Timer? _periodicTimer;
   late final CourseProgressWriter _courseProgress = CourseProgressWriter(
     readUses: dataService.getUses,
-    uploadEnded: () async => _updateCompleter?.future,
+    usesHeldOnce: (language) async {
+      await _updateCompleter?.future;
+      return await dataService.getUnfinishedUpload(language) == null;
+    },
   );
 
   /// What the connection banner says. Uploads pause while it says the
@@ -379,6 +385,27 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     }
   }
 
+  /// Records the goals among [records] that the learner holds no record of yet,
+  /// as a message's XP is recorded. False, with nothing recorded, unless this
+  /// is the account the app shows and [language] is the one its store has
+  /// loaded: in any other, what the learner already holds isn't known.
+  Future<bool> addGoalRecords(List<GoalRecord> records, String language) async {
+    // Waits for the store to load, with what the server holds.
+    final held = {
+      for (final record in await dataService.getGoalRecords(language))
+        record.id,
+    };
+    if (!_isActiveAccount || dataService.initializedLanguage != language) {
+      return false;
+    }
+    final missing = [
+      for (final record in records)
+        if (!held.contains(record.id)) record,
+    ];
+    if (missing.isNotEmpty) await addAnalytics(null, missing, language);
+    return true;
+  }
+
   /// The audio store in progress. Each store runs after the last, so a caller
   /// that awaits one has every earlier entry on disk: the pre-logout save would
   /// otherwise find the buffer empty mid-write and let the store be deleted.
@@ -567,12 +594,13 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     }
   }
 
-  /// Checks each joined course's Mission figures and stores the ones that
-  /// changed for the teacher dashboard ([CourseProgressWriter]): after every
-  /// upload, and when a session's goals are awarded or it is saved. With
-  /// [newCompletionsOnly], as the Mission XP moves between uploads, it stores
-  /// only a Mission newly complete. Reports its own failures: every caller
-  /// starts it without waiting for it.
+  /// Checks the learner's stars and each joined course's Mission figures, and
+  /// stores the ones that changed ([CourseProgressWriter]): after every upload,
+  /// and when a session's goals are awarded or it is saved. With
+  /// [newCompletionsOnly], as the Mission XP moves between uploads or the stored
+  /// stars change, it stores only a new star or a Mission newly complete. The
+  /// stored stars are then published on the learner's profile. Reports its own
+  /// failures: every caller starts it without waiting for it.
   Future<void> updateCourseProgress({bool newCompletionsOnly = false}) async {
     try {
       final lang = _l2OrNull;
@@ -587,6 +615,16 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
         analyticsRoom,
         lang.langCodeShort,
         newCompletionsOnly: newCompletionsOnly,
+      );
+      // Until the merged Can-Dos are known, one and its new one would count
+      // their stars twice, and the profile only goes up.
+      if (!CanDoMergesRepo.isRead) return;
+      // Another account may be active by now, and it is that one's profile.
+      final stars = analyticsRoom.canDoStars;
+      if (stars == null || !_isActiveAccount) return;
+      await MatrixState.pangeaController.userController.updateCanDoStars(
+        languageCode: lang.langCodeShort,
+        canDoStars: stars.total,
       );
     } catch (e, s) {
       ErrorHandler.logError(e: e, s: s, data: {});

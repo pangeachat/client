@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-21 14:04:06.211294",
+    "@@last_modified": "2026-12-22 19:10:48.132086",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Sampeyan ora bisa gabung diskusi iki.",
     "discussionJoinArriving": "Sampeyan wis mlebu! Diskusi bakal dibukak sanalika teka.",
     "roleplayLabel": "Dolanan Peran",
-    "canDoAnalyticsTooltipBody": "Saben {canDo} diisi karo XP saka aktivitas lan latihan. {canDo} sing kebak entuk bintang.",
+    "canDoAnalyticsTooltipBody": "Kegiatan lan gladhen nambah XP.\n1.000 XP ing {canDo} entuk 1 lintang.",
     "canDoStarListLabel": "{canDos} lan aktivitas sing disimpen",
     "canDoNofM": "{canDo} {index} saka {count}",
     "xpOfThresholdTowardCanDo": "{xp} saka {threshold} XP menyang {canDo} iki",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "XP saben uwong ing sesi iki",
     "sessionXpBoardTitle": "XP ing sesi iki",
     "sessionXpNotShown": "Ora ana XP sing ditampilake",
-    "sessionXpBoardLoadFailed": "Ora bisa ngemot XP saben uwong. XP saben siswa bakal katon sawise entuk luwih akeh."
+    "sessionXpBoardLoadFailed": "Ora bisa ngemot XP saben uwong. XP saben siswa bakal katon sawise entuk luwih akeh.",
+    "goalMet": "Target wis kagayuh"
 }

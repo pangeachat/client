@@ -1,60 +1,51 @@
 import 'dart:math';
 
 import 'package:fluffychat/features/analytics/constructs_model.dart';
-import 'package:fluffychat/features/quests/lo_progression.dart';
+import 'package:fluffychat/features/quests/can_do_totals.dart';
 import 'package:fluffychat/features/quests/mission_room_xp.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
-import 'package:fluffychat/features/quests/session_xp.dart';
 
-/// When a Mission's XP first reached its course's threshold, replayed from
-/// the learner's history, for a Mission that was already complete when its
-/// course's progress record began (client#9643).
+/// When a Mission's XP first reached the number a course asks for, replayed
+/// from the learner's history, for a completion the app did not see happen
+/// (client#9643).
 ///
-/// The XP at each moment is what the Mission's ring counts now, over only
+/// The XP at each moment is what the Mission's total counts now, over only
 /// what existed then: the uses recorded by that moment and the goals awarded
 /// by it. A word's XP cap keeps its earliest uses, so the uses up to a moment
-/// are the ones the app counted then. The course's threshold and activities
-/// are today's.
+/// are the ones the app counted then. The number, and which sessions and words
+/// count, are today's.
 class MissionCompletionReplay {
-  /// Cap-filtered uses in the learner's current language that can count
-  /// toward a Mission: practice outside any session, and uses in a session's
-  /// room.
+  /// Cap-filtered uses in the learner's current language, as
+  /// `AnalyticsDataService.getUses` returns them.
   final List<OneConstructUse> _uses;
-  final List<SessionXp> _sessions;
 
-  const MissionCompletionReplay._(this._uses, this._sessions);
+  /// Which sessions and words count toward each Mission.
+  final CanDoTotals _totals;
 
-  /// [uses] as `AnalyticsDataService.getUses` returns them, and [sessions]
-  /// as `Client.sessionXpOf` lists them.
-  factory MissionCompletionReplay({
+  MissionCompletionReplay({
     required Iterable<OneConstructUse> uses,
-    required List<SessionXp> sessions,
-  }) {
-    final rooms = {for (final session in sessions) session.roomId};
-    return MissionCompletionReplay._([
-      for (final use in uses)
-        if (use.xp != 0 &&
-            (use.metadata.roomId == null ||
-                rooms.contains(use.metadata.roomId)))
-          use,
-    ], sessions);
-  }
+    required CanDoTotals totals,
+  }) : _uses = [
+         for (final use in uses)
+           if (use.xp != 0) use,
+       ],
+       _totals = totals;
 
-  /// When [missionId]'s XP in [outline]'s course first reached the course's
-  /// threshold, or null when it never has. One pass over the Mission's own
-  /// history in time order — the sessions of the activities it credits and
-  /// the practice on its words, since nothing else moves its XP.
-  DateTime? firstReached(CourseLoOutline outline, String missionId) {
-    final sessions = _sessionsOf(outline, missionId);
+  /// When [missionId]'s XP first reached [xpToComplete], or null when its
+  /// history never does. One pass over the Mission's own history in time
+  /// order — its sessions and the practice on its words, since nothing else
+  /// moves its XP.
+  DateTime? firstReached(String missionId, int xpToComplete) {
+    final sessions = _totals.sessionsOf(missionId);
     final rooms = {for (final session in sessions) session.roomId};
-    final lemmas = outline.lemmasByLo[missionId] ?? const <String>{};
+    final words = _totals.wordsOf(missionId);
     final steps = [
       for (final session in sessions)
         if (session.goalsAt case final at? when session.goalXp != 0)
           _ReplayStep.goals(session.goalXp, at),
       for (final use in _uses)
         if (use.metadata.roomId == null
-            ? lemmas.contains(QuestObjectiveGroup.lemmaKey(use.lemma))
+            ? words.contains(QuestObjectiveGroup.lemmaKey(use.lemma))
             : rooms.contains(use.metadata.roomId))
           _ReplayStep.use(use),
     ]..sort((a, b) => a.at.compareTo(b.at));
@@ -64,30 +55,9 @@ class MissionCompletionReplay {
       // Everything recorded at one moment counts together.
       final lastAtMoment =
           i == steps.length - 1 || steps[i + 1].at.isAfter(steps[i].at);
-      if (lastAtMoment && tally.xp >= outline.xpToComplete) return steps[i].at;
+      if (lastAtMoment && tally.xp >= xpToComplete) return steps[i].at;
     }
     return null;
-  }
-
-  /// The sessions [missionId] is credited with, crediting as the resolver
-  /// does (activity_family.dart): each session's activity counts through its
-  /// family's canonical id, and with a course Can-Do list only an activity in
-  /// a family counts at all.
-  List<SessionXp> _sessionsOf(CourseLoOutline outline, String missionId) {
-    final credit = outline.credit;
-    final creditedIds = {
-      for (final id in [
-        ...?outline.activityIdsByLo[missionId],
-        ...?credit.removedByLo[missionId],
-      ])
-        credit.canonicalOf(id),
-    };
-    return [
-      for (final session in _sessions)
-        if ((credit.isEmpty || credit.family.containsKey(session.activityId)) &&
-            creditedIds.contains(credit.canonicalOf(session.activityId)))
-          session,
-    ];
   }
 }
 

@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-21 14:04:13.708349",
+    "@@last_modified": "2026-12-22 19:10:48.785587",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Anjeun teu tiasa ngiringan diskusi ieu.",
     "discussionJoinArriving": "Anjeun lebet! Diskusi bakal dibuka pas sumping.",
     "roleplayLabel": "Roleplay",
-    "canDoAnalyticsTooltipBody": "Unggal {canDo} dieusian ku XP tina kagiatan sareng latihanana. {canDo} anu pinuh kénging béntang.",
+    "canDoAnalyticsTooltipBody": "Kagiatan sareng latihan nambihan XP.\n1.000 XP dina {canDo} kénging 1 béntang.",
     "canDoStarListLabel": "{canDos} sareng kagiatan anu disimpen",
     "canDoNofM": "{canDo} {index} tina {count}",
     "xpOfThresholdTowardCanDo": "{xp} tina {threshold} XP pikeun {canDo} ieu",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "XP sadayana sési ieu",
     "sessionXpBoardTitle": "XP sési ieu",
     "sessionXpNotShown": "Teu aya XP anu dipidangkeun",
-    "sessionXpBoardLoadFailed": "Teu tiasa ngamuat XP sadayana. XP unggal murid bakal muncul saatos aranjeunna nampi langkung seueur."
+    "sessionXpBoardLoadFailed": "Teu tiasa ngamuat XP sadayana. XP unggal murid bakal muncul saatos aranjeunna nampi langkung seueur.",
+    "goalMet": "Tujuan kahontal"
 }

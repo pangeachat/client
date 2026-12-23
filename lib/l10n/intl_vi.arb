@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 14:04:15.232707",
+    "@@last_modified": "2026-12-22 19:10:48.867419",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7191,7 +7191,7 @@
     "discussionRemoved": "Bạn không thể tham gia cuộc thảo luận này.",
     "discussionJoinArriving": "Bạn đã vào! Cuộc thảo luận sẽ mở ngay khi đến.",
     "roleplayLabel": "Nhập vai",
-    "canDoAnalyticsTooltipBody": "Mỗi {canDo} được lấp đầy bằng XP từ các hoạt động và bài luyện tập. Một {canDo} đầy đủ sẽ kiếm được một ngôi sao.",
+    "canDoAnalyticsTooltipBody": "Hoạt động và luyện tập sẽ cộng thêm XP.\n1.000 XP cho một {canDo} sẽ kiếm được 1 sao.",
     "canDoStarListLabel": "{canDos} và các hoạt động đã lưu",
     "canDoNofM": "{canDo} {index} trên {count}",
     "xpOfThresholdTowardCanDo": "{xp} trên {threshold} XP cho {canDo} này",
@@ -7403,5 +7403,6 @@
     "sessionXpBoardOpen": "XP của mọi người trong phiên này",
     "sessionXpBoardTitle": "XP phiên này",
     "sessionXpNotShown": "Không hiển thị XP",
-    "sessionXpBoardLoadFailed": "Không thể tải XP của mọi người. XP của mỗi người học sẽ hiển thị khi họ kiếm được nhiều hơn."
+    "sessionXpBoardLoadFailed": "Không thể tải XP của mọi người. XP của mỗi người học sẽ hiển thị khi họ kiếm được nhiều hơn.",
+    "goalMet": "Đã đạt mục tiêu"
 }

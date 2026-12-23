@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-21 14:04:10.933856",
+    "@@last_modified": "2026-12-22 19:10:48.458665",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Ma tistax tingħaqad ma' din id-diskussjoni.",
     "discussionJoinArriving": "Dħalt! Id-diskussjoni se tiftaħ malli tasal.",
     "roleplayLabel": "Roleplay",
-    "canDoAnalyticsTooltipBody": "Kull {canDo} jimtela bl-XP mill-attivitajiet u l-prattika tiegħu. {canDo} mimli jaqla' stilla.",
+    "canDoAnalyticsTooltipBody": "L-attivitajiet u l-prattika jżidu l-XP.\n1,000 XP fuq {canDo} jaqilgħu stilla waħda.",
     "canDoStarListLabel": "{canDos} u attivitajiet salvati",
     "canDoNofM": "{canDo} {index} minn {count}",
     "xpOfThresholdTowardCanDo": "{xp} minn {threshold} XP lejn dan il-{canDo}",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "L-XP ta' kulħadd f'din is-sessjoni",
     "sessionXpBoardTitle": "XP f'din is-sessjoni",
     "sessionXpNotShown": "L-ebda XP ma ntweriet",
-    "sessionXpBoardLoadFailed": "Ma setgħetx titgħabba l-XP ta' kulħadd. Kull min jitgħallem jidher ladarba jaqla' aktar."
+    "sessionXpBoardLoadFailed": "Ma setgħetx titgħabba l-XP ta' kulħadd. Kull min jitgħallem jidher ladarba jaqla' aktar.",
+    "goalMet": "Miri milħuqa"
 }

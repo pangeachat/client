@@ -3052,7 +3052,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-21 14:04:04.213764",
+    "@@last_modified": "2026-12-22 19:10:48.080202",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10466,7 +10466,7 @@
     "discussionRemoved": "आप इस चर्चा में शामिल नहीं हो सकते।",
     "discussionJoinArriving": "आप अंदर हैं! चर्चा आते ही खुल जाएगी।",
     "roleplayLabel": "भूमिका निभाना",
-    "canDoAnalyticsTooltipBody": "प्रत्येक {canDo} अपनी गतिविधियों और अभ्यास से XP से भरता है। एक पूर्ण {canDo} एक स्टार अर्जित करता है।",
+    "canDoAnalyticsTooltipBody": "गतिविधियाँ और अभ्यास XP जोड़ते हैं।\nएक {canDo} पर 1,000 XP से 1 स्टार मिलता है।",
     "canDoStarListLabel": "{canDos} और सहेजी गई गतिविधियाँ",
     "canDoNofM": "{canDo} {index} में से {count}",
     "xpOfThresholdTowardCanDo": "इस {canDo} के लिए {threshold} XP में से {xp} XP",
@@ -10678,5 +10678,6 @@
     "sessionXpBoardOpen": "इस सत्र में सभी का XP",
     "sessionXpBoardTitle": "इस सत्र का XP",
     "sessionXpNotShown": "कोई XP नहीं दिखाया गया",
-    "sessionXpBoardLoadFailed": "सभी का XP लोड नहीं हो सका। प्रत्येक शिक्षार्थी का XP तब दिखाई देता है जब वे अधिक कमाते हैं।"
+    "sessionXpBoardLoadFailed": "सभी का XP लोड नहीं हो सका। प्रत्येक शिक्षार्थी का XP तब दिखाई देता है जब वे अधिक कमाते हैं।",
+    "goalMet": "लक्ष्य पूरा हुआ"
 }

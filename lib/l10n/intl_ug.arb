@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-21 14:04:15.742894",
+    "@@last_modified": "2026-12-22 19:10:48.841961",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "بۇ مۇنازىرىگە قاتنىشالمايسىز.",
     "discussionJoinArriving": "سىز كىردىڭىز! مۇنازىرە يېتىپ كەلگەندىن كېيىنلا ئېچىلىدۇ.",
     "roleplayLabel": "رول ئېلىش",
-    "canDoAnalyticsTooltipBody": "ھەر بىر {canDo} ئۆز پائالىيەتلىرى ۋە مەشىقلىرىدىن XP بىلەن تولىدۇ. تولۇق {canDo} بىر يۇلتۇزغا ئېرىشىدۇ.",
+    "canDoAnalyticsTooltipBody": "پائالىيەت ۋە مەشىقلەر XP قوشىدۇ.\nبىر {canDo} دىكى 1,000 XP بىر يۇلتۇزغا ئېرىشتۈرىدۇ.",
     "canDoStarListLabel": "{canDos} ۋە ساقلانغان پائالىيەتلەر",
     "canDoNofM": "{canDo} {count} نىڭ {index} ى",
     "xpOfThresholdTowardCanDo": "بۇ {canDo} غا قاراپ {threshold} XP نىڭ {xp} ى",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "بۇ قېتىملىق دەرسلىكتىكى ھەممە ئادەمنىڭ XP نومۇرى",
     "sessionXpBoardTitle": "بۇ قېتىملىق دەرسلىكتىكى XP نومۇرى",
     "sessionXpNotShown": "XP نومۇرى كۆرسىتىلمىدى",
-    "sessionXpBoardLoadFailed": "ھەممە ئادەمنىڭ XP نومۇرىنى يۈكلىگىلى بولمىدى. ھەر بىر ئۆگەنگۈچىنىڭ نومۇرى ئۇلار تېخىمۇ كۆپ نومۇرغا ئېرىشكەندە كۆرسىتىلىدۇ."
+    "sessionXpBoardLoadFailed": "ھەممە ئادەمنىڭ XP نومۇرىنى يۈكلىگىلى بولمىدى. ھەر بىر ئۆگەنگۈچىنىڭ نومۇرى ئۇلار تېخىمۇ كۆپ نومۇرغا ئېرىشكەندە كۆرسىتىلىدۇ.",
+    "goalMet": "نىشانغا يەتتىڭىز"
 }

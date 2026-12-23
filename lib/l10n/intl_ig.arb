@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-21 14:04:06.040141",
+    "@@last_modified": "2026-12-22 19:10:48.117510",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Ị nweghị ike isonye na mkparịta ụka a.",
     "discussionJoinArriving": "Ị nọ n'ime! Mkparịta ụka ga-emeghe ozugbo ọ bịarutere.",
     "roleplayLabel": "Ịme ihe nkiri",
-    "canDoAnalyticsTooltipBody": "Onye ọ bụla {canDo} na-eji XP sitere na mmemme ya na omume ya juputa. Onye {canDo} zuru ezu na-enweta kpakpando.",
+    "canDoAnalyticsTooltipBody": "Ọrụ na omume na-agbakwunye XP.\n1,000 XP na {canDo} na-enweta otu kpakpando.",
     "canDoStarListLabel": "{canDos} na mmemme echekwara",
     "canDoNofM": "{canDo} {index} nke {count}",
     "xpOfThresholdTowardCanDo": "{xp} nke {threshold} XP maka {canDo} a",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "XP onye ọ bụla nwetara na nnọkọ a",
     "sessionXpBoardTitle": "XP nwetara na nnọkọ a",
     "sessionXpNotShown": "Egosighi XP ọ bụla",
-    "sessionXpBoardLoadFailed": "Enweghị ike ibu XP onye ọ bụla. XP onye mmụta ọ bụla ga-apụta ozugbo ha nwetara karịa."
+    "sessionXpBoardLoadFailed": "Enweghị ike ibu XP onye ọ bụla. XP onye mmụta ọ bụla ga-apụta ozugbo ha nwetara karịa.",
+    "goalMet": "Ebumnuche emezuru"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-21 14:04:00.909072",
+    "@@last_modified": "2026-12-22 19:10:47.915443",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "আপুনি এই আলোচনাত যোগদান কৰিব নোৱাৰে।",
     "discussionJoinArriving": "আপুনি ভিতৰত আছে! আলোচনা আহি পোৱাৰ লগে লগে খুলিব।",
     "roleplayLabel": "ভূমিকা পালন",
-    "canDoAnalyticsTooltipBody": "প্ৰতিটো {canDo} ইয়াৰ কাৰ্য্যকলাপ আৰু অনুশীলনৰ পৰা XP-ৰে ভৰি পৰে। এটা সম্পূৰ্ণ {canDo}-এ এটা তাৰকা অৰ্জন কৰে।",
+    "canDoAnalyticsTooltipBody": "কাৰ্য্যকলাপ আৰু অনুশীলনে XP যোগ কৰে।\nএটা {canDo} ত 1,000 XP এ 1 টা তৰা অৰ্জন কৰে।",
     "canDoStarListLabel": "{canDos} আৰু সংৰক্ষিত কাৰ্য্যকলাপ",
     "canDoNofM": "{canDo} {count} ৰ ভিতৰত {index}",
     "xpOfThresholdTowardCanDo": "এই {canDo} ৰ বাবে {threshold} XP ৰ ভিতৰত {xp} XP",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "এই অধিবেশনত সকলোৰে XP",
     "sessionXpBoardTitle": "এই অধিবেশনত XP",
     "sessionXpNotShown": "কোনো XP দেখুওৱা হোৱা নাই",
-    "sessionXpBoardLoadFailed": "সকলোৰে XP লোড কৰিব পৰা নগ'ল। প্ৰতিজন শিক্ষকে অধিক উপাৰ্জন কৰাৰ লগে লগে তেওঁলোকৰ XP দেখা যাব।"
+    "sessionXpBoardLoadFailed": "সকলোৰে XP লোড কৰিব পৰা নগ'ল। প্ৰতিজন শিক্ষকে অধিক উপাৰ্জন কৰাৰ লগে লগে তেওঁলোকৰ XP দেখা যাব।",
+    "goalMet": "লক্ষ্য পূৰণ হ'ল"
 }

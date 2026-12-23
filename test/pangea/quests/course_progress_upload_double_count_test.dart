@@ -19,6 +19,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
@@ -32,6 +33,7 @@ import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
+import 'package:fluffychat/features/quests/repo/can_do_merges_repo.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
@@ -97,6 +99,7 @@ void main() {
     FakeMatrixApi.calledEndpoints.clear();
     QuestRepo.resetOutlineCacheForTest();
     QuestRepo.debugDisplayL1 = 'en';
+    CanDoMergesRepo.debugReadRows = () async => const [];
     QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
         Result.value(_outline());
     _registerCourse(client);
@@ -142,6 +145,7 @@ void main() {
     cache.clear();
     QuestRepo.debugBuildOutline = null;
     QuestRepo.debugDisplayL1 = null;
+    CanDoMergesRepo.resetForTest();
     QuestRepo.resetOutlineCacheForTest();
     await client.dispose();
   });
@@ -461,6 +465,10 @@ class _StoreDataService implements AnalyticsDataService {
   @override
   Future<void> saveUnfinishedUpload(String language, UnfinishedUpload upload) =>
       database.saveUnfinishedUpload(language, upload);
+
+  @override
+  Future<List<GoalRecord>> getGoalRecords(String language) =>
+      database.getGoalRecords(language);
 
   @override
   Future<List<OneConstructUse>> getUses(

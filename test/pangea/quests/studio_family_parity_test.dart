@@ -13,6 +13,7 @@ import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
+import 'can_do_totals_fixture.dart';
 
 /// The parity fixture shared byte-for-byte with admin-dash-api
 /// (`studio-family-parity.json`, CONTRACT-V2): each case is a course record, a
@@ -171,7 +172,7 @@ void main() {
         // The real Mission XP rollup, whatever the threshold.
         test('$student: Can-Do XP', () {
           final rollup =
-              resolveProgression(
+              resolveFor(
                 outlines: [courseOutline],
                 xpByActivity: xp,
               ).forCourse(courseOutline.courseId)?.rollup ??

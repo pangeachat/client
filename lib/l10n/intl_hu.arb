@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-21 14:04:04.965038",
+    "@@last_modified": "2026-12-22 19:10:48.362462",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -9943,7 +9943,7 @@
     "discussionRemoved": "Nem csatlakozhatsz ehhez a beszélgetéshez.",
     "discussionJoinArriving": "Bent vagy! A beszélgetés azonnal megnyílik, amint megérkezik.",
     "roleplayLabel": "Szerepjáték",
-    "canDoAnalyticsTooltipBody": "Minden {canDo} XP-vel töltődik fel a tevékenységekből és a gyakorlásból. Egy teljes {canDo} egy csillagot ér.",
+    "canDoAnalyticsTooltipBody": "A tevékenységek és a gyakorlás XP-t ad.\n1000 XP egy {canDo} esetén 1 csillagot ér.",
     "canDoStarListLabel": "{canDos} és mentett tevékenységek",
     "canDoNofM": "{canDo} {index}/{count}",
     "xpOfThresholdTowardCanDo": "{xp}/{threshold} XP ehhez a {canDo}-hoz",
@@ -10155,5 +10155,6 @@
     "sessionXpBoardOpen": "Mindenki XP-je ebben a munkamenetben",
     "sessionXpBoardTitle": "XP ebben a munkamenetben",
     "sessionXpNotShown": "Nincs megjelenített XP",
-    "sessionXpBoardLoadFailed": "Nem sikerült betölteni mindenki XP-jét. Minden tanuló XP-je megjelenik, amint többet szerez."
+    "sessionXpBoardLoadFailed": "Nem sikerült betölteni mindenki XP-jét. Minden tanuló XP-je megjelenik, amint többet szerez.",
+    "goalMet": "Cél elérve"
 }

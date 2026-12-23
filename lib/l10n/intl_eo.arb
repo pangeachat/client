@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 14:04:01.999238",
+    "@@last_modified": "2026-12-22 19:10:47.519495",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10779,7 +10779,7 @@
     "discussionRemoved": "Vi ne povas aliĝi al ĉi tiu diskuto.",
     "discussionJoinArriving": "Vi estas en! La diskuto malfermiĝos tuj kiam ĝi alvenos.",
     "roleplayLabel": "Roluludo",
-    "canDoAnalyticsTooltipBody": "Ĉiu {canDo} pleniĝas per SP el siaj agadoj kaj praktikado. Plena {canDo} gajnas stelon.",
+    "canDoAnalyticsTooltipBody": "Agadoj kaj praktikado aldonas SP.\n1 000 SP pri {canDo} gajnas 1 stelon.",
     "canDoStarListLabel": "{canDos} kaj konservitaj agadoj",
     "canDoNofM": "{canDo} {index} el {count}",
     "xpOfThresholdTowardCanDo": "{xp} el {threshold} SP al ĉi tiu {canDo}",
@@ -10991,5 +10991,6 @@
     "sessionXpBoardOpen": "Ĉies sperto-poentoj en ĉi tiu sesio",
     "sessionXpBoardTitle": "Sperto-poentoj en ĉi tiu sesio",
     "sessionXpNotShown": "Neniuj sperto-poentoj montritaj",
-    "sessionXpBoardLoadFailed": "Ne eblis ŝargi la sperto-poentojn de ĉiuj. Tiuj de ĉiu lernanto aperas post kiam ili gajnas pli."
+    "sessionXpBoardLoadFailed": "Ne eblis ŝargi la sperto-poentojn de ĉiuj. Tiuj de ĉiu lernanto aperas post kiam ili gajnas pli.",
+    "goalMet": "Celo atingita"
 }
