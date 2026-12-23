@@ -18,6 +18,7 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_room_exte
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_finished_status_message.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_saved_notice.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_summary_card_loading.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_user_summaries_widget.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -375,9 +376,17 @@ void main() {
     expect(height(), before);
     await tester.pump(FluffyThemes.animationDuration ~/ 2);
     final midway = height();
+    // Only the height eases: the line is at its full width from the start,
+    // not opening sideways from the centre.
+    final foot = find.ancestor(
+      of: find.byType(ActivitySavedNotice),
+      matching: find.byType(AnimatedSize),
+    );
+    final midwayWidth = tester.getSize(foot).width;
     await tester.pumpAndSettle();
     expect(midway, greaterThan(before));
     expect(height(), greaterThan(midway));
+    expect(midwayWidth, tester.getSize(foot).width);
   });
 
   testWidgets('a failed card offers a retry where the card would be', (

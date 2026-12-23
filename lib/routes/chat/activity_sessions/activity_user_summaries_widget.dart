@@ -132,13 +132,18 @@ class _SummaryBlock extends StatelessWidget {
       if (groupSummary != null) Text(groupSummary, textAlign: TextAlign.center),
     ];
 
-    final savedFoot = Column(
-      spacing: 12.0,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        ActivitySavedNotice(room: room),
-        ActivityPracticeButton(room: room),
-      ],
+    // Full width from the start, so only its height eases: an empty column
+    // has no width, and the line and button would open sideways.
+    final savedFoot = SizedBox(
+      width: double.infinity,
+      child: Column(
+        spacing: 12.0,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ActivitySavedNotice(room: room),
+          ActivityPracticeButton(room: room),
+        ],
+      ),
     );
 
     return Center(
