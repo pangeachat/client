@@ -20,16 +20,11 @@ A use from a message, or from practice on that message, records the message and 
 The more of the work the learner did, the more a use pays (`pointValue`).
 
 - A word the learner wrote or spoke themselves earns on the word and each grammar feature it shows. A message sent with no writing assistance running is assumed correct and earns the same.
+- A word writing assistance supplied or corrected, automatic fixes included, earns on the word only, at a reduced rate: the tool supplied the grammar. A flagged word left as written earns nothing.
 - Most correct practice answers pay more than any other use. A wrong multiple-choice answer usually costs a little, to discourage guessing.
-- Giving a word an emoji earns once per word, and looking up a new word earns a little.
+- Giving a word an emoji earns once per word. Looking up a new word earns a little, no more than accepting a translation.
 
-**Intended — not yet implemented** ([#10060](https://github.com/pangeachat/client/issues/10060)). Heavy use of translation still pays 53% of the unassisted rate; these rules make it 33%, and typical use loses 6%.
-
-- A word writing assistance supplied or corrected, automatic fixes included, earns on the word only, at its reduced rate: the tool supplied the grammar.
-- A flagged word left as written records an ignored use at 0 XP.
-- A lookup pays 1 XP, no more than accepting a translation, and every wrong choice costs 1.
-- Practice started from a finished session credits that session.
-- A basic check runs on every message, alongside tokenization, and marks one that might contain an error. A marked message earns no XP and shows a flag in the chat, where the learner can fix it themselves, say there is no error, or ask what is wrong. Until it exists every unchecked message earns in full, so free messages and activities played with writing assistance off keep earning ([.github#1080](https://github.com/pangeachat/.github/issues/1080)).
+**Intended — not yet implemented.** A basic check runs on every message, alongside tokenization, and marks one that might contain an error. A marked message earns no XP and shows a flag in the chat, where the learner can fix it themselves, say there is no error, or ask what is wrong. Until it exists every unchecked message earns in full, so free messages and activities played with writing assistance off keep earning ([.github#1080](https://github.com/pangeachat/.github/issues/1080)).
 
 ## Growth and levels
 
