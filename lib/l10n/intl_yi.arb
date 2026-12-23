@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP אין דער סעסיע",
     "sessionXpNotShown": "קיין XP נישט געוויזן",
     "sessionXpBoardLoadFailed": "ס׳איז נישט געקענט לאָדן ווערן אַלעמענס XP. יעדער לערנערס XP באַווײַזט זיך אַמאָל זיי פאַרדינען מער.",
-    "goalMet": "ציל דערגרייכט"
+    "goalMet": "ציל דערגרייכט",
+    "courseCanDoListUnavailable": "די {canDo} ליסטע פֿון דעם קורס איז איצט נישט פֿאַראַן. פּרוּווט ווידער אין אַ מאָמענט.",
+    "courseCanDoListUnreadable": "די {canDo} ליסטע פֿון דעם קורס קען מען נישט לייענען.",
+    "courseCanDoListMissing": "דער קורס האט נישט קיין {canDo} ליסטע.",
+    "confirmCourseQuestPrompt": "איינשטעלן עס פון דעם קורס'ס פלאן, \"{planName}\"?",
+    "confirmCourseQuest": "ניצן דעם קורס פלאן"
 }

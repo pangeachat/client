@@ -10052,5 +10052,10 @@
     "sessionXpBoardTitle": "XP desta sessão",
     "sessionXpNotShown": "Nenhum XP exibido",
     "sessionXpBoardLoadFailed": "Não foi possível carregar o XP de todos. O XP de cada aluno aparece assim que ele ganha mais.",
-    "goalMet": "Meta atingida"
+    "goalMet": "Meta atingida",
+    "courseCanDoListUnavailable": "A lista de {canDo} deste curso não está disponível no momento. Tente novamente em instantes.",
+    "courseCanDoListUnreadable": "A lista de {canDo} deste curso não pode ser lida.",
+    "courseCanDoListMissing": "Este curso não tem uma lista de {canDo}.",
+    "confirmCourseQuestPrompt": "Configurar a partir do plano deste curso, “{planName}”?",
+    "confirmCourseQuest": "Usar este plano de curso"
 }

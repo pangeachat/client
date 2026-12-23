@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP yechikamu chino",
     "sessionXpNotShown": "Hapana XP yatariswa",
     "sessionXpBoardLoadFailed": "Hatina kukwanisa kurodha XP yemunhu wese. XP yemudzidzi wega wega inoonekwa kana vawana zvakawanda.",
-    "goalMet": "Chinangwa chazadzikiswa"
+    "goalMet": "Chinangwa chazadzikiswa",
+    "courseCanDoListUnavailable": "Rondedzero ye {canDo} yekosi iyi haisi kuwanikwa parizvino. Edza zvakare mushure mechinguva.",
+    "courseCanDoListUnreadable": "Rondedzero ye {canDo} yekosi iyi haigone kuverengwa.",
+    "courseCanDoListMissing": "Kosi iyi haina runyoro rwe {canDo}.",
+    "confirmCourseQuestPrompt": "Iise kubva kurongwa rwekosi iyi, “{planName}”?",
+    "confirmCourseQuest": "Shandisa urongwa hwekosi iyi"
 }

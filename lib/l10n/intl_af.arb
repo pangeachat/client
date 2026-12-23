@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP hierdie sessie",
     "sessionXpNotShown": "Geen XP gewys nie",
     "sessionXpBoardLoadFailed": "Kon nie almal se XP laai nie. Elke leerder se XP verskyn sodra hulle meer verdien.",
-    "goalMet": "Doel bereik"
+    "goalMet": "Doel bereik",
+    "courseCanDoListUnavailable": "Hierdie kursus se {canDo}-lys is tans nie beskikbaar nie. Probeer asseblief oor 'n rukkie weer.",
+    "courseCanDoListUnreadable": "Hierdie kursus se {canDo}-lys kan nie gelees word nie.",
+    "courseCanDoListMissing": "Hierdie kursus het geen {canDo}-lys nie.",
+    "confirmCourseQuestPrompt": "Stel dit op vanaf hierdie kursus se plan, “{planName}”?",
+    "confirmCourseQuest": "Gebruik hierdie kursusplan"
 }

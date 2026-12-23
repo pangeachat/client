@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP rau lub sijhawm no",
     "sessionXpNotShown": "Tsis muaj XP qhia",
     "sessionXpBoardLoadFailed": "Tsis tuaj yeem thauj txhua tus XP. Txhua tus neeg kawm ntawv XP yuav tshwm sim thaum lawv tau ntau dua.",
-    "goalMet": "Ua tiav lub hom phiaj"
+    "goalMet": "Ua tiav lub hom phiaj",
+    "courseCanDoListUnavailable": "Daim ntawv teev {canDo} rau zaj kawm no tsis muaj tam sim no. Sim dua tom qab.",
+    "courseCanDoListUnreadable": "Daim ntawv teev {canDo} rau zaj kawm no nyeem tsis tau.",
+    "courseCanDoListMissing": "Txoj kev kawm no tsis muaj daim ntawv teev {canDo}.",
+    "confirmCourseQuestPrompt": "Teem nws los ntawm txoj kev kawm no txoj phiaj xwm, “{planName}”?",
+    "confirmCourseQuest": "Siv txoj kev kawm no txoj phiaj xwm"
 }

@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP huius sessionis",
     "sessionXpNotShown": "Nullum XP ostensum",
     "sessionXpBoardLoadFailed": "XP omnium onerari non potuit. Uniuscuiusque discipuli XP apparet cum plus meruerit.",
-    "goalMet": "Propositum assecutum"
+    "goalMet": "Propositum assecutum",
+    "courseCanDoListUnavailable": "Index {canDo} huius cursus nunc praesto non est. Paulo post iterum conare.",
+    "courseCanDoListUnreadable": "Index {canDo} huius cursus legi non potest.",
+    "courseCanDoListMissing": "Hic cursus {canDo} indicem non habet.",
+    "confirmCourseQuestPrompt": "Constitue ex consilio huius cursus, “{planName}”?",
+    "confirmCourseQuest": "Hoc consilio cursus utere"
 }

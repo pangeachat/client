@@ -13,6 +13,7 @@ import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
 import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
+import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
@@ -24,6 +25,7 @@ import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
+import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
@@ -35,6 +37,9 @@ import 'course_missions_fixtures.dart';
 /// counted only when a course admin sent it, snapshotted from the shown list
 /// at creation, and applied to the course-scoped map's markers.
 void main() {
+  // ErrorHandler reads the app's lifecycle state for a timeout it reports.
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   group('CourseMissionsEvent.tryParse', () {
     Map<String, dynamic> valid() => copyContent(
       {
@@ -164,6 +169,15 @@ void main() {
 
     test('no copy reads as none', () {
       expect(room.courseMissions, isNull);
+    });
+
+    test('an emptied copy is no list at all, as Matrix clears state; a '
+        'malformed one is a damaged list', () {
+      putState(room, PangeaEventTypes.courseMissions, const {});
+      expect(room.courseListRules.problem, CourseListProblem.missing);
+
+      putState(room, PangeaEventTypes.courseMissions, const {'version': 99});
+      expect(room.courseListRules.problem, CourseListProblem.damaged);
     });
   });
 
@@ -1082,6 +1096,298 @@ void main() {
       expect(scopes, isEmpty);
       expect(copyWrites(), isEmpty);
     });
+
+    test("a course with a list it cannot read reads and writes nothing: saving "
+        "over it is its admin's choice", () async {
+      final room = newSpace();
+      putState(room, PangeaEventTypes.courseMissions, const {
+        'version': 99,
+      }, sender: self);
+      await room.writeNewCanDoList('q1');
+      expect(scopes, isEmpty);
+      expect(copyWrites(), isEmpty);
+    });
+
+    test('an emptied list counts as none, so it is saved', () async {
+      final room = newSpace();
+      putState(room, PangeaEventTypes.courseMissions, const {}, sender: self);
+      await room.writeNewCanDoList('q1');
+      expect(copyWrites(), hasLength(1));
+    });
+
+    test('a list that arrives during the read is not written over', () async {
+      final pending = Completer<Result<QuestOutline>>();
+      QuestRepo.debugBuildOutline = (id, {courseRoomId}) => pending.future;
+      final room = newSpace();
+      final save = room.writeNewCanDoList('q1');
+      putCopy(room, {
+        'lo-1': ['a1'],
+      }, sender: self);
+      pending.complete(Result.value(outline()));
+      await save;
+      expect(copyWrites(), isEmpty);
+    });
+
+    // A course page finds no list: it waits for one, then says the list is
+    // not available. For its admin it asks the server directly, then asks the
+    // admin to confirm the quest, which saves the list; the app never saves
+    // it alone (client#9828, pangeachat/.github#1130). Real time, with a
+    // short wait: the client's requests do not run inside fakeAsync.
+    group('course page with no list', () {
+      const wait = Duration(milliseconds: 20);
+      const quest = QuestPlan(
+        id: 'q1',
+        name: 'Cafe Spanish',
+        description: '',
+        targetLanguage: 'es',
+        sequence: [],
+      );
+      setUp(() {
+        QuestObjectivesLoader.courseListArrivalWait = wait;
+        QuestObjectivesLoader.courseListServerReadWait = wait;
+        QuestRepo.debugQuest = (id) async => Result.value(quest);
+      });
+      tearDown(() {
+        QuestObjectivesLoader.courseListArrivalWait =
+            QuestObjectivesLoader.planArrivalWait;
+        QuestObjectivesLoader.courseListServerReadWait =
+            QuestObjectivesLoader.serverReadWait;
+        QuestRepo.debugQuest = null;
+      });
+
+      /// The loader's state once [loader] leaves loading, or still loading
+      /// after a second.
+      Future<AsyncState<QuestOutline>> settled(
+        QuestObjectivesLoader loader,
+      ) async {
+        for (var i = 0; i < 50; i++) {
+          await Future<void>.delayed(wait);
+          if (loader.questLoader.value is! AsyncLoading) break;
+        }
+        return loader.questLoader.value;
+      }
+
+      TypeMatcher<AsyncError> unreadable(
+        CourseListProblem problem, {
+        bool confirm = false,
+      }) => isA<AsyncError>().having(
+        (e) => e.error,
+        'error',
+        isA<CourseListUnreadableException>()
+            .having((e) => e.problem, 'problem', problem)
+            .having(
+              (e) => e.questToConfirm?.id,
+              'quest to confirm',
+              confirm ? 'q1' : isNull,
+            ),
+      );
+
+      test("its admin's page waits for the list, asks the server, then asks "
+          'the admin to confirm the quest and writes nothing; the confirmed '
+          "list shows once it arrives, never the quest's", () async {
+        final room = newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+        await Future<void>.delayed(Duration.zero);
+        expect(server.courseListReads, 0, reason: 'it may still be on its way');
+
+        expect(
+          await settled(loader),
+          unreadable(CourseListProblem.missing, confirm: true),
+        );
+        expect(server.courseListReads, 1);
+        expect(copyWrites(), isEmpty);
+
+        // The admin confirms: the page's button saves it as "Add a course
+        // plan" does. This fake server never sends it back in sync.
+        await room.addCourseToSpace('q1', targetLanguage: 'es');
+        expect(copyWrites(), hasLength(1));
+
+        putCopy(room, {
+          'lo-1': ['a1'],
+        }, sender: self);
+        final shown = await settled(loader);
+        expect(shown, isA<AsyncLoaded<QuestOutline>>());
+        expect(
+          (shown as AsyncLoaded<QuestOutline>).value.groups.single.activities
+              .map((a) => a.activityId),
+          ['a1'],
+        );
+      });
+
+      test('an emptied list on the server counts as none', () async {
+        server.courseListOnServer = const {};
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(
+          await settled(loader),
+          unreadable(CourseListProblem.missing, confirm: true),
+        );
+      });
+
+      test('a list on the server that the sync missed keeps the retry, asks '
+          'nothing and writes nothing', () async {
+        server.courseListOnServer = copyContent({
+          'lo-1': ['a1'],
+        });
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+        expect(copyWrites(), isEmpty);
+      });
+
+      test('a server that cannot be asked keeps the retry; the retry asks '
+          'again at once', () async {
+        server.courseListReadFails = true;
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+        expect(server.courseListReads, 1);
+
+        server.courseListReadFails = false;
+        loader.retryLoad();
+        expect(
+          await settled(loader),
+          unreadable(CourseListProblem.missing, confirm: true),
+        );
+        expect(server.courseListReads, 2);
+        expect(copyWrites(), isEmpty);
+      });
+
+      test('a server that never answers ends the wait with the retry, and '
+          'writes nothing', () async {
+        server.courseListReadHangs = true;
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+        expect(server.courseListReads, 1);
+        expect(copyWrites(), isEmpty);
+      });
+
+      test('a quest that is gone asks its admin to choose another', () async {
+        QuestRepo.debugQuest = (id) async =>
+            Result<QuestPlan>.error(MissingQuestException());
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(
+          await settled(loader),
+          isA<AsyncError>().having(
+            (e) => e.error,
+            'error',
+            isA<MissingQuestException>(),
+          ),
+        );
+        expect(copyWrites(), isEmpty);
+      });
+
+      test('a quest that cannot be read keeps the retry', () async {
+        QuestRepo.debugQuest = (id) async => Result<QuestPlan>.error('boom');
+        newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+        expect(copyWrites(), isEmpty);
+      });
+
+      test('a damaged list that arrives during the wait asks its admin to '
+          'confirm the quest, without asking the server, and writes nothing '
+          'over it', () async {
+        final room = newSpace();
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+        await Future<void>.delayed(Duration.zero);
+
+        putState(room, PangeaEventTypes.courseMissions, const {
+          'version': 99,
+        }, sender: self);
+        expect(
+          await settled(loader),
+          unreadable(CourseListProblem.damaged, confirm: true),
+        );
+        expect(server.courseListReads, 0);
+        expect(scopes, isEmpty);
+        expect(copyWrites(), isEmpty);
+
+        // Confirming the course's own quest replaces the damaged list.
+        await room.addCourseToSpace('q1', targetLanguage: 'es');
+        expect(copyWrites(), hasLength(1));
+      });
+
+      test('a damaged list whose quest cannot be read keeps the retry, which '
+          'then asks its admin to confirm; only a quest that is gone asks for '
+          'another', () async {
+        QuestRepo.debugQuest = (id) async => Result<QuestPlan>.error('boom');
+        final room = newSpace();
+        putState(room, PangeaEventTypes.courseMissions, const {
+          'version': 99,
+        }, sender: self);
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+        expect(await settled(loader), unreadable(CourseListProblem.damaged));
+
+        QuestRepo.debugQuest = (id) async => Result.value(quest);
+        loader.retryLoad();
+        expect(
+          await settled(loader),
+          unreadable(CourseListProblem.damaged, confirm: true),
+        );
+
+        QuestRepo.debugQuest = (id) async =>
+            Result<QuestPlan>.error(MissingQuestException());
+        loader.retryLoad();
+        expect(
+          await settled(loader),
+          isA<AsyncError>().having(
+            (e) => e.error,
+            'error',
+            isA<MissingQuestException>(),
+          ),
+        );
+        expect(copyWrites(), isEmpty);
+      });
+
+      test("a member's page asks nothing and never reads the quest; its "
+          'retry says so at once', () async {
+        var questReads = 0;
+        QuestRepo.debugQuest = (id) async {
+          questReads++;
+          return Result.value(quest);
+        };
+        newSpace(ownLevel: 0);
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+
+        expect(await settled(loader), unreadable(CourseListProblem.missing));
+        loader.retryLoad();
+        expect(loader.questLoader.value, unreadable(CourseListProblem.missing));
+        await Future<void>.delayed(wait * 3);
+        expect(server.log, isEmpty);
+        expect(server.courseListReads, 0);
+        expect(questReads, 0);
+        expect(scopes, isEmpty);
+      });
+    });
   });
 
   group('restrictCardsForCourse (course-scoped map markers)', () {
@@ -1209,14 +1515,17 @@ void main() {
       expect(card.familyIds, ['a1', 'a1-copy']);
     });
 
-    test('no copy is exactly today: the fail-open pin rule', () {
-      const pins = CourseListRules(
-        pins: {
-          'lo-a': ['a1'],
-          'lo-b': ['gone'],
-        },
-      );
-      expect(ids(restrictCardsForCourse(cards, pins)), ['a1', 'b1', 'c1']);
+    test('a course with no list it can read shows no cards (#9828)', () {
+      for (final problem in CourseListProblem.values) {
+        expect(
+          restrictCardsForCourse(cards, CourseListRules.unreadable(problem)),
+          isEmpty,
+          reason: '$problem',
+        );
+      }
+    });
+
+    test('no course: every card the plan does not narrow', () {
       expect(ids(restrictCardsForCourse(cards, CourseListRules.none)), [
         'a1',
         'a2',
@@ -1352,10 +1661,46 @@ class _CourseServer extends http.BaseClient {
   /// their own entries (a read) to place the writes among them.
   final List<String> log = [];
 
+  /// What a direct read of the course's Can-Do list answers: none (404) when
+  /// null.
+  Map<String, Object?>? courseListOnServer;
+
+  /// A direct read of the course's Can-Do list fails (500).
+  bool courseListReadFails = false;
+
+  /// A direct read of the course's Can-Do list never answers.
+  bool courseListReadHangs = false;
+
+  /// How many times the course's Can-Do list was read directly.
+  int courseListReads = 0;
+
+  static http.StreamedResponse _json(Object body, int status) =>
+      http.StreamedResponse(
+        Stream.value(utf8.encode(jsonEncode(body))),
+        status,
+        headers: {'content-type': 'application/json'},
+      );
+
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) {
     final path = Uri.decodeComponent(request.url.path);
     final stateType = RegExp(r'/state/([^/]+)').firstMatch(path)?.group(1);
+    if (request.method == 'GET' &&
+        stateType == PangeaEventTypes.courseMissions) {
+      courseListReads++;
+      if (courseListReadHangs) return Completer<http.StreamedResponse>().future;
+      if (courseListReadFails) {
+        return Future.value(
+          _json({'errcode': 'M_UNKNOWN', 'error': 'down'}, 500),
+        );
+      }
+      final list = courseListOnServer;
+      return Future.value(
+        list == null
+            ? _json({'errcode': 'M_NOT_FOUND', 'error': 'none'}, 404)
+            : _json(list, 200),
+      );
+    }
     if (request.method == 'PUT' && stateType != null) {
       log.add('put $stateType');
       if (refusedStateWrites.contains(stateType)) {

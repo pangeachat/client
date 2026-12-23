@@ -10155,5 +10155,10 @@
     "sessionXpBoardTitle": "XP ebben a munkamenetben",
     "sessionXpNotShown": "Nincs megjelenített XP",
     "sessionXpBoardLoadFailed": "Nem sikerült betölteni mindenki XP-jét. Minden tanuló XP-je megjelenik, amint többet szerez.",
-    "goalMet": "Cél elérve"
+    "goalMet": "Cél elérve",
+    "courseCanDoListUnavailable": "A kurzus {canDo} listája jelenleg nem érhető el. Próbálja meg később.",
+    "courseCanDoListUnreadable": "A kurzus {canDo} listája nem olvasható.",
+    "courseCanDoListMissing": "Ehhez a kurzushoz nem tartozik {canDo} lista.",
+    "confirmCourseQuestPrompt": "Beállítja a kurzus tervéből, „{planName}”?",
+    "confirmCourseQuest": "Használja ezt a kurzustervet"
 }

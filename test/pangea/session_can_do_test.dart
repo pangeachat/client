@@ -12,6 +12,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/launch_activity_session
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'activity_session_fixtures.dart';
+import 'courses/course_missions_fixtures.dart';
 import 'fake_pangea_controller.dart';
 import 'launch_activity_session_harness.dart';
 import 'quests/quest_outline_fixtures.dart';
@@ -37,7 +38,7 @@ void main() {
 
   /// A joined course on [twoCanDoOutline], where activity `both` is listed
   /// under `lo-1` and then `lo-2`.
-  Room course() {
+  Room course({bool withList = true}) {
     final outline = twoCanDoOutline();
     final both = QuestActivity(
       activityId: 'both',
@@ -67,6 +68,11 @@ void main() {
       room.setState(
         activitySessionStateEvent(room, type: type, content: content),
       );
+    }
+    if (withList) {
+      giveCourseItsList(room, {
+        for (final group in outline.groups) group.objective.id: [],
+      });
     }
     client.rooms.add(room);
     return room;
@@ -120,6 +126,17 @@ void main() {
       ))['can_do_id'],
       'lo-2',
     );
+  });
+
+  test('in a course with no Can-Do list it can read, what it lists is '
+      'unknown: the session starts and saves no Can-Do', () async {
+    final sent = await planSent(
+      'both',
+      primarySpace: course(withList: false),
+      refs: ['lo-2'],
+    );
+    expect(sent['activity_id'], 'both');
+    expect(sent.containsKey('can_do_id'), isFalse);
   });
 
   test('outside a course: the first the activity is tied to', () async {

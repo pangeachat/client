@@ -347,7 +347,7 @@ class CourseProgressWriter {
 
   /// [course]'s outline as the course shows it, read the way the course page
   /// reads it, and whether it has been read. Read with no outline, the course's
-  /// quest is gone. Not read when the read fails, which is reported, while a
+  /// quest is gone or it has no Can-Do list it can read. Not read when the read fails, which is reported, while a
   /// failed read waits to be retried, or while the read is slower than
   /// [_outlineReadTimeout]: [language] is checked again once it lands.
   Future<_CourseRead> _outlineOf(
@@ -361,6 +361,14 @@ class CourseProgressWriter {
     final retryAt = _outlineRetryAt[course.id];
     if (retryAt != null && DateTime.now().isBefore(retryAt)) return notRead;
     final rules = course.courseListRules;
+    // A course with no list it can read shows no Can-Dos (client#9828), so it
+    // has no progress to write. That is an answer, as a quest that is gone is:
+    // left unread, one such course would hold back the learner's stars and
+    // completion dates in all the others.
+    // silent-ok: the course page reports it.
+    if (rules.problem != null) {
+      return (course: course, outline: null, read: true);
+    }
     final read = QuestRepo.outline(
       questId,
       courseRoomId: course.id,

@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP pou sesyon sa a",
     "sessionXpNotShown": "Pa gen XP ki parèt",
     "sessionXpBoardLoadFailed": "Nou pa t' ka chaje XP tout moun. XP chak elèv ap parèt yon fwa yo touche plis.",
-    "goalMet": "Objektif atenn"
+    "goalMet": "Objektif atenn",
+    "courseCanDoListUnavailable": "Lis {canDo} kou sa a pa disponib kounye a. Eseye ankò nan yon ti moman.",
+    "courseCanDoListUnreadable": "Lis {canDo} kou sa a pa ka li.",
+    "courseCanDoListMissing": "Kou sa a pa gen lis {canDo}.",
+    "confirmCourseQuestPrompt": "Èske w vle mete l kanpe apati plan kou sa a, “{planName}”?",
+    "confirmCourseQuest": "Sèvi ak plan kou sa a"
 }

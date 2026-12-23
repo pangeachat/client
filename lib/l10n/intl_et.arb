@@ -10049,5 +10049,10 @@
     "sessionXpBoardTitle": "Selle seansi XP",
     "sessionXpNotShown": "XP-d ei kuvata",
     "sessionXpBoardLoadFailed": "Kõigi XP-d ei õnnestunud laadida. Iga õppija oma ilmub siis, kui ta teenib rohkem.",
-    "goalMet": "Eesmärk täidetud"
+    "goalMet": "Eesmärk täidetud",
+    "courseCanDoListUnavailable": "Selle kursuse {canDo} loend pole praegu saadaval. Proovige mõne aja pärast uuesti.",
+    "courseCanDoListUnreadable": "Selle kursuse {canDo} loendit ei saa lugeda.",
+    "courseCanDoListMissing": "Sellel kursusel puudub {canDo} nimekiri.",
+    "confirmCourseQuestPrompt": "Kas seadistada see selle kursuse plaanist „{planName}“?",
+    "confirmCourseQuest": "Kasuta seda kursuseplaani"
 }

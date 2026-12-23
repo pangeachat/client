@@ -33,12 +33,11 @@ class ActivityCourseResolver {
       : null;
 
   /// Whether a course reading [outline] through its [rules] lists the
-  /// activity: exactly when its course page shows it. That is its own Can-Do
-  /// list, else its pins, else the plan's selection, else every activity of
-  /// the Can-Do ([QuestOutlineForCourse.forRules]; quests.instructions.md,
-  /// "Which activities a Can-Do shows"). So an activity the course hid or
-  /// never picked, or one under a removed Can-Do, is not this course's, and
-  /// one under a Can-Do the teacher added is.
+  /// activity: exactly when its course page shows it, from its own Can-Do
+  /// list ([QuestOutlineForCourse.forRules]; quests.instructions.md, "Which
+  /// activities a Can-Do shows"). So an activity the course hid or never
+  /// picked, or one under a removed Can-Do, is not this course's, and one
+  /// under a Can-Do the teacher added is.
   static bool listsActivity(
     QuestOutline outline,
     CourseListRules rules,
@@ -83,6 +82,9 @@ class ActivityCourseResolver {
       if (listed != null) return Result.value(listed.objective.id);
       // Whether the course lists it is unknown, not no.
       if (outline == null) return Result.error('course outline not read');
+      if (rules.problem != null) {
+        return Result.error('course has no Can-Do list it can read');
+      }
     }
     final refs = await QuestRepo.activityLearningObjectiveRefs(activityId);
     final tiedTo = refs.result;
@@ -134,6 +136,12 @@ class ActivityCourseResolver {
       spaces.map((space) async {
         try {
           final rules = space.courseListRules;
+          // A course with no list it can read shows nothing until one is
+          // saved, so what it lists is unknown, not "none of this".
+          if (rules.problem != null) {
+            complete = false;
+            return;
+          }
           final outlineResult = await QuestRepo.outline(
             space.coursePlan!.uuid,
             courseRoomId: space.id,

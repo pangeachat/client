@@ -10063,5 +10063,10 @@
     "sessionXpBoardTitle": "XP sa seisiún seo",
     "sessionXpNotShown": "Gan XP ar taispeáint",
     "sessionXpBoardLoadFailed": "Níorbh fhéidir XP gach duine a luchtú. Beidh XP gach foghlaimeora le feiceáil nuair a thuilleann siad níos mó.",
-    "goalMet": "Sprioc bainte amach"
+    "goalMet": "Sprioc bainte amach",
+    "courseCanDoListUnavailable": "Níl liosta {canDo} an chúrsa seo ar fáil faoi láthair. Bain triail as arís i gceann tamaill.",
+    "courseCanDoListUnreadable": "Ní féidir liosta {canDo} an chúrsa seo a léamh.",
+    "courseCanDoListMissing": "Níl liosta {canDo} ag an gcúrsa seo.",
+    "confirmCourseQuestPrompt": "Ar mhaith leat é a shocrú ó phlean an chúrsa seo, “{planName}”?",
+    "confirmCourseQuest": "Úsáid an plean cúrsa seo"
 }

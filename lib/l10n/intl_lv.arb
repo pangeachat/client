@@ -10052,5 +10052,10 @@
     "sessionXpBoardTitle": "XP šajā sesijā",
     "sessionXpNotShown": "XP netiek rādīts",
     "sessionXpBoardLoadFailed": "Neizdevās ielādēt visu dalībnieku XP. Katra audzēkņa XP parādās, tiklīdz viņš nopelna vairāk.",
-    "goalMet": "Mērķis sasniegts"
+    "goalMet": "Mērķis sasniegts",
+    "courseCanDoListUnavailable": "Šī kursa {canDo} saraksts pašlaik nav pieejams. Mēģiniet vēlreiz pēc brīža.",
+    "courseCanDoListUnreadable": "Šī kursa {canDo} sarakstu nevar nolasīt.",
+    "courseCanDoListMissing": "Šim kursam nav {canDo} saraksta.",
+    "confirmCourseQuestPrompt": "Iestatīt to no šī kursa plāna, “{planName}”?",
+    "confirmCourseQuest": "Izmantot šo kursa plānu"
 }

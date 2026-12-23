@@ -10140,5 +10140,10 @@
     "sessionXpBoardTitle": "XP این جلسه",
     "sessionXpNotShown": "امتیاز XP نمایش داده نمی‌شود",
     "sessionXpBoardLoadFailed": "بارگیری امتیاز XP همه امکان‌پذیر نبود. امتیاز XP هر زبان‌آموز پس از کسب امتیاز بیشتر نمایش داده می‌شود.",
-    "goalMet": "هدف محقق شد"
+    "goalMet": "هدف محقق شد",
+    "courseCanDoListUnavailable": "لیست {canDo} این دوره در حال حاضر در دسترس نیست. لطفاً لحظاتی دیگر دوباره امتحان کنید.",
+    "courseCanDoListUnreadable": "لیست {canDo} این دوره قابل خواندن نیست.",
+    "courseCanDoListMissing": "این دوره لیست {canDo} ندارد.",
+    "confirmCourseQuestPrompt": "آن را از برنامه این دوره، «{planName}» تنظیم کنید؟",
+    "confirmCourseQuest": "از این برنامه درسی استفاده کنید"
 }

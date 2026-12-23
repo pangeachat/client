@@ -10158,5 +10158,10 @@
     "sessionXpBoardTitle": "本回合經驗值",
     "sessionXpNotShown": "未顯示經驗值",
     "sessionXpBoardLoadFailed": "無法載入所有人的經驗值。每位學習者的經驗值會在他們獲得更多經驗值後顯示。",
-    "goalMet": "達成目標"
+    "goalMet": "達成目標",
+    "courseCanDoListUnavailable": "此課程的{canDo}清單目前無法使用。請稍後再試。",
+    "courseCanDoListUnreadable": "此課程的{canDo}清單無法讀取。",
+    "courseCanDoListMissing": "此課程沒有{canDo}清單。",
+    "confirmCourseQuestPrompt": "從此課程的計劃「{planName}」設定嗎？",
+    "confirmCourseQuest": "使用此課程計劃"
 }

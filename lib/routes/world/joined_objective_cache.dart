@@ -1,6 +1,7 @@
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/analytics/xp_values.dart';
+import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
@@ -68,6 +69,11 @@ Future<bool> reportCourseOutlineFailure(
   // CLIENT-CY3 volume — every new session's first rebuild re-reported every
   // dead quest (#8691).
   if (error is MissingQuestException) return Future.value(false);
+  // A new course has no list until its creator's app saves it, so a rebuild
+  // can meet a healthy course without one. The course page reports a list
+  // that is still not there after its wait (client#9828).
+  // silent-ok: the course page reports it, after the list's arrival wait
+  if (error is CourseListUnreadableException) return Future.value(false);
   return ErrorHandler.logErrorOnce(
     key: '$keyPrefix:$roomId',
     e: error,
@@ -174,12 +180,12 @@ class JoinedObjectiveCache {
   }
 
   /// [rebuild] from the client's joined courses — each course room with its
-  /// quest uuid and teacher config (XP-per-Mission override + per-Mission
-  /// activity pins). The single home for that mapping: the world map's pins
+  /// quest uuid, its own Can-Do list and its XP-per-Mission override. The
+  /// single home for that mapping: the world map's pins
   /// manager and the course panel's star display both rebuild through here, so
-  /// every surface resolves identical outlines. Pins are applied as a pure copy
-  /// per course (never to the shared quest-outline cache), so two courses
-  /// sharing a quest can restrict differently.
+  /// every surface resolves identical outlines. Each course's own list is
+  /// applied as a pure copy per course (never to the shared quest-outline
+  /// cache), so two courses sharing a quest can restrict differently.
   ///
   /// Keyed by course ROOM id, not quest uuid: one quest launched into two
   /// rooms is two courses, and uuid keys collapsed them to a single entry
@@ -232,6 +238,14 @@ class JoinedObjectiveCache {
     required CourseListRules rules,
     String? courseRoomId,
   }) async {
+    // A course with no list it can read has no Can-Dos to place (client#9828).
+    if (rules.problem case final problem?) {
+      throw CourseListUnreadableException(
+        problem: problem,
+        roomId: courseRoomId,
+        questId: uuid,
+      );
+    }
     final outlineResult = await QuestRepo.outline(
       uuid,
       courseRoomId: courseRoomId,

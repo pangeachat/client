@@ -10066,5 +10066,10 @@
     "sessionXpBoardTitle": "Вопыт у гэтай сесіі",
     "sessionXpNotShown": "Вопыт не паказаны",
     "sessionXpBoardLoadFailed": "Не ўдалося загрузіць вопыт усіх. Вопыт кожнага навучэнца з'явіцца, як толькі ён заробіць больш.",
-    "goalMet": "Мэта дасягнута"
+    "goalMet": "Мэта дасягнута",
+    "courseCanDoListUnavailable": "Спіс {canDo} гэтага курса зараз недаступны. Паспрабуйце яшчэ раз праз некаторы час.",
+    "courseCanDoListUnreadable": "Спіс {canDo} гэтага курса немагчыма прачытаць.",
+    "courseCanDoListMissing": "Гэты курс не мае спісу {canDo}.",
+    "confirmCourseQuestPrompt": "Наладзіць яго з плана гэтага курса, «{planName}»?",
+    "confirmCourseQuest": "Выкарыстоўваць гэты план курса"
 }

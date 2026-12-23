@@ -122,7 +122,7 @@ void main() {
       PangeaEventTypes.coursePlan,
       CoursePlanEvent(uuid: 'quest-$roomId', l2: 'es').toJson(),
     );
-    if (copies.isNotEmpty) putCopy(room, {canDoId: activityIds});
+    giveCourseItsList(room, {canDoId: activityIds});
 
     const canDo = LearningObjective(id: canDoId, objective: 'Can say hello.');
     final buildOthers = QuestRepo.debugBuildOutline;

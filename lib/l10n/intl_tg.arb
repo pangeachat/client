@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP дар ин сессия",
     "sessionXpNotShown": "XP нишон дода нашудааст",
     "sessionXpBoardLoadFailed": "XP-и ҳамаро бор кардан ғайриимкон буд. XP-и ҳар як омӯзанда пас аз ба даст овардани он пайдо мешавад.",
-    "goalMet": "Ҳадаф иҷро шуд"
+    "goalMet": "Ҳадаф иҷро шуд",
+    "courseCanDoListUnavailable": "Рӯйхати {canDo}-и ин курс ҳоло дастрас нест. Лутфан, каме пас аз нав кӯшиш кунед.",
+    "courseCanDoListUnreadable": "Рӯйхати {canDo}-и ин курс хонда намешавад.",
+    "courseCanDoListMissing": "Ин курс рӯйхати {canDo} надорад.",
+    "confirmCourseQuestPrompt": "Онро аз нақшаи ин курс, «{planName}» танзим кунам?",
+    "confirmCourseQuest": "Ин нақшаи курсиро истифода баред"
 }

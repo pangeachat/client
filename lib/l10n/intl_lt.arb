@@ -10827,5 +10827,10 @@
     "sessionXpBoardTitle": "XP šioje sesijoje",
     "sessionXpNotShown": "XP nerodoma",
     "sessionXpBoardLoadFailed": "Nepavyko įkelti visų XP. Kiekvieno besimokančiojo XP rodomi, kai jie uždirba daugiau.",
-    "goalMet": "Tikslas pasiektas"
+    "goalMet": "Tikslas pasiektas",
+    "courseCanDoListUnavailable": "Šio kurso {canDo} sąrašas šiuo metu nepasiekiamas. Bandykite dar kartą po akimirkos.",
+    "courseCanDoListUnreadable": "Šio kurso {canDo} sąrašo negalima perskaityti.",
+    "courseCanDoListMissing": "Šis kursas neturi {canDo} sąrašo.",
+    "confirmCourseQuestPrompt": "Nustatyti jį iš šio kurso plano „{planName}“?",
+    "confirmCourseQuest": "Naudoti šį kurso planą"
 }

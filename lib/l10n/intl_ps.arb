@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP پدې سیشن کې",
     "sessionXpNotShown": "هیڅ XP نه دی ښودل شوی",
     "sessionXpBoardLoadFailed": "د هرچا XP نشو پورته کولی. د هر زده کونکي XP هغه وخت ښکاري کله چې دوی نور ترلاسه کړي.",
-    "goalMet": "هدف ترلاسه شو"
+    "goalMet": "هدف ترلاسه شو",
+    "courseCanDoListUnavailable": "د دې کورس {canDo} لیست اوس مهال شتون نلري. یو څه وروسته بیا هڅه وکړئ.",
+    "courseCanDoListUnreadable": "د دې کورس {canDo} لیست لوستل کیدی نشي.",
+    "courseCanDoListMissing": "دا کورس د {canDo} لیست نلري.",
+    "confirmCourseQuestPrompt": "ایا دا د دې کورس له پلان، “{planName}” څخه تنظیم کړئ؟",
+    "confirmCourseQuest": "د دې کورس پلان وکاروئ"
 }

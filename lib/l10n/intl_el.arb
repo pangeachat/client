@@ -10921,5 +10921,10 @@
     "sessionXpBoardTitle": "XP αυτής της συνεδρίας",
     "sessionXpNotShown": "Δεν εμφανίζεται XP",
     "sessionXpBoardLoadFailed": "Δεν ήταν δυνατή η φόρτωση του XP όλων. Το XP κάθε εκπαιδευόμενου εμφανίζεται μόλις κερδίσει περισσότερα.",
-    "goalMet": "Ο στόχος επετεύχθη"
+    "goalMet": "Ο στόχος επετεύχθη",
+    "courseCanDoListUnavailable": "Η λίστα {canDo} αυτού του μαθήματος δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο.",
+    "courseCanDoListUnreadable": "Η λίστα {canDo} αυτού του μαθήματος δεν μπορεί να διαβαστεί.",
+    "courseCanDoListMissing": "Αυτό το μάθημα δεν έχει λίστα {canDo}.",
+    "confirmCourseQuestPrompt": "Να το ρυθμίσετε από το πρόγραμμα αυτού του μαθήματος, «{planName}»;",
+    "confirmCourseQuest": "Χρησιμοποιήστε αυτό το πρόγραμμα μαθήματος"
 }

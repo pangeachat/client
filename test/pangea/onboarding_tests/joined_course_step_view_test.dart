@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:async/async.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:matrix/matrix.dart' show Client, Event, Membership, Room;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -20,6 +19,7 @@ import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/onboarding/account_updater.dart';
 import 'package:fluffychat/routes/onboarding/avatar_provider.dart';
 import 'package:fluffychat/routes/onboarding/course_provider.dart';
@@ -29,7 +29,11 @@ import 'package:fluffychat/routes/onboarding/onboarding_steps/joined_course_onbo
 import 'package:fluffychat/routes/onboarding/trial_info_provider.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../courses/course_missions_fixtures.dart';
 import '../get_test_client.dart';
+
+import 'package:matrix/matrix.dart'
+    show Client, Event, EventTypes, Membership, Room;
 
 /// Skips `initMatrix()` — the course card only wants a client on the subtree
 /// for its info chips to resolve the course room off.
@@ -228,6 +232,14 @@ void main() {
 
   testWidgets('with a quest the full course card is shown', (tester) async {
     seedOutline();
+    // The card counts the activities of the course's own Can-Do list; a
+    // course without one shows none (client#9828).
+    final space = client.getRoomById(spaceId)!;
+    giveCourseItsList(space, {'lo-a': [], 'lo-b': []});
+    addTearDown(() {
+      space.states.remove(PangeaEventTypes.courseMissions);
+      space.states.remove(EventTypes.RoomPowerLevels);
+    });
     await pumpPage(tester, course: quest());
 
     expect(find.text('German A1: Your Journey'), findsOneWidget);

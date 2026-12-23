@@ -10674,5 +10674,10 @@
     "sessionXpBoardTitle": "এই সেশনের XP",
     "sessionXpNotShown": "কোনো XP দেখানো হয়নি",
     "sessionXpBoardLoadFailed": "সবার XP লোড করা যায়নি। প্রতিটি শিক্ষার্থীর XP তারা আরও অর্জন করার পরে দেখা যাবে।",
-    "goalMet": "লক্ষ্য পূরণ হয়েছে"
+    "goalMet": "লক্ষ্য পূরণ হয়েছে",
+    "courseCanDoListUnavailable": "এই কোর্সের {canDo} তালিকা এখন উপলব্ধ নেই। কিছুক্ষণ পর আবার চেষ্টা করুন।",
+    "courseCanDoListUnreadable": "এই কোর্সের {canDo} তালিকা পড়া যাচ্ছে না।",
+    "courseCanDoListMissing": "এই কোর্সের কোনো {canDo} তালিকা নেই।",
+    "confirmCourseQuestPrompt": "এই কোর্সের পরিকল্পনা, “{planName}” থেকে এটি সেট আপ করবেন?",
+    "confirmCourseQuest": "এই কোর্স পরিকল্পনা ব্যবহার করুন"
 }

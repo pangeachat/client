@@ -10039,5 +10039,10 @@
     "sessionXpBoardTitle": "EP in dieser Sitzung",
     "sessionXpNotShown": "Keine EP angezeigt",
     "sessionXpBoardLoadFailed": "EP aller konnten nicht geladen werden. Die EP jedes Lernenden werden angezeigt, sobald sie mehr verdienen.",
-    "goalMet": "Ziel erreicht"
+    "goalMet": "Ziel erreicht",
+    "courseCanDoListUnavailable": "Die {canDo}-Liste dieses Kurses ist zurzeit nicht verfügbar. Versuchen Sie es in einem Moment noch einmal.",
+    "courseCanDoListUnreadable": "Die {canDo}-Liste dieses Kurses kann nicht gelesen werden.",
+    "courseCanDoListMissing": "Dieser Kurs hat keine {canDo}-Liste.",
+    "confirmCourseQuestPrompt": "Soll sie über den Kursplan „{planName}“ eingerichtet werden?",
+    "confirmCourseQuest": "Diesen Kursplan verwenden"
 }

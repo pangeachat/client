@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP-ն այս դասընթացի համար",
     "sessionXpNotShown": "XP ցույց չի տրվում",
     "sessionXpBoardLoadFailed": "Չհաջողվեց բեռնել բոլորի XP-ն։ Յուրաքանչյուր սովորողի XP-ն կհայտնվի, երբ նրանք ավելին վաստակեն։",
-    "goalMet": "Նպատակը իրականացված է"
+    "goalMet": "Նպատակը իրականացված է",
+    "courseCanDoListUnavailable": "Այս դասընթացի {canDo} ցուցակը հասանելի չէ հիմա։ Մի փոքր ուշ նորից փորձեք։",
+    "courseCanDoListUnreadable": "Այս դասընթացի {canDo} ցուցակը հնարավոր չէ կարդալ։",
+    "courseCanDoListMissing": "Այս դասընթացը չունի {canDo} ցուցակ։",
+    "confirmCourseQuestPrompt": "Կարգավորե՞լ այն այս դասընթացի պլանից՝ «{planName}»։",
+    "confirmCourseQuest": "Օգտագործել այս դասընթացի պլանը"
 }

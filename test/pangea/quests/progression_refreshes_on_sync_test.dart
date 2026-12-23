@@ -129,6 +129,7 @@ void main() {
         content: CoursePlanEvent(uuid: questId, l2: 'de').toJson(),
       ),
     );
+    giveCourseItsList(space, {missionId: []});
     client.rooms.add(space);
   }
 

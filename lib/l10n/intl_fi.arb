@@ -10089,5 +10089,10 @@
     "sessionXpBoardTitle": "XP tässä sessiossa",
     "sessionXpNotShown": "Ei XP:tä näytettävänä",
     "sessionXpBoardLoadFailed": "Kaikkien XP:tä ei voitu ladata. Jokaisen oppijan XP näkyy, kun he ovat ansainneet lisää.",
-    "goalMet": "Tavoite saavutettu"
+    "goalMet": "Tavoite saavutettu",
+    "courseCanDoListUnavailable": "Tämän kurssin {canDo}-lista ei ole saatavilla juuri nyt. Yritä hetken kuluttua uudelleen.",
+    "courseCanDoListUnreadable": "Tämän kurssin {canDo}-listaa ei voi lukea.",
+    "courseCanDoListMissing": "Tällä kurssilla ei ole {canDo}-luetteloa.",
+    "confirmCourseQuestPrompt": "Määritetäänkö se tämän kurssin suunnitelmasta, ”{planName}”?",
+    "confirmCourseQuest": "Käytä tätä kurssisuunnitelmaa"
 }

@@ -10678,5 +10678,10 @@
     "sessionXpBoardTitle": "XP ในเซสชันนี้",
     "sessionXpNotShown": "ไม่มี XP แสดง",
     "sessionXpBoardLoadFailed": "ไม่สามารถโหลด XP ของทุกคนได้ XP ของผู้เรียนแต่ละคนจะแสดงขึ้นเมื่อได้รับเพิ่ม",
-    "goalMet": "บรรลุเป้าหมายแล้ว"
+    "goalMet": "บรรลุเป้าหมายแล้ว",
+    "courseCanDoListUnavailable": "รายการ {canDo} ของหลักสูตรนี้ไม่พร้อมใช้งานในขณะนี้ โปรดลองอีกครั้งในภายหลัง",
+    "courseCanDoListUnreadable": "ไม่สามารถอ่านรายการ {canDo} ของหลักสูตรนี้ได้",
+    "courseCanDoListMissing": "หลักสูตรนี้ไม่มีรายการ {canDo}",
+    "confirmCourseQuestPrompt": "ตั้งค่าจากแผนของหลักสูตรนี้ “{planName}” ใช่หรือไม่",
+    "confirmCourseQuest": "ใช้แผนหลักสูตรนี้"
 }

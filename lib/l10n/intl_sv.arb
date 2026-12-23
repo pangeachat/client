@@ -10564,5 +10564,10 @@
     "sessionXpBoardTitle": "XP den här sessionen",
     "sessionXpNotShown": "Ingen XP visas",
     "sessionXpBoardLoadFailed": "Kunde inte ladda allas XP. Varje elevs XP visas när de tjänar mer.",
-    "goalMet": "Mål uppnått"
+    "goalMet": "Mål uppnått",
+    "courseCanDoListUnavailable": "Listan över vad du kan göra i den här kursen ({canDo}) är inte tillgänglig just nu. Försök igen om en stund.",
+    "courseCanDoListUnreadable": "Listan över vad du kan göra i den här kursen ({canDo}) kan inte läsas.",
+    "courseCanDoListMissing": "Den här kursen har ingen {canDo}-lista.",
+    "confirmCourseQuestPrompt": "Vill du ställa in den från kursplanen, ”{planName}”?",
+    "confirmCourseQuest": "Använd den här kursplanen"
 }

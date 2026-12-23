@@ -23,8 +23,8 @@ abstract class AddCourseTileContent {
   /// chips read the same quest outline the course itself does.
   String? get courseRoomId => null;
 
-  /// The list and pins of a course the learner has not joined, from its room
-  /// preview, so the info chips count what the course shows (client#9848).
+  /// The list of a course the learner has not joined, from its room preview,
+  /// so the info chips count what the course shows (client#9848).
   CourseListRules? get courseListRules => null;
 
   /// The course space behind this tile, for the tile chrome that needs the

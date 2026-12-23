@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP an dëser Sëtzung",
     "sessionXpNotShown": "Keng XP ugewisen",
     "sessionXpBoardLoadFailed": "Konnt net jiddereen säin XP lueden. All Léierer säin erschéngt soubal se méi verdéngen.",
-    "goalMet": "Zil erreecht"
+    "goalMet": "Zil erreecht",
+    "courseCanDoListUnavailable": "D'Lëscht „{canDo}“ vun dësem Cours ass elo net disponibel. Probéiert et an engem Moment nach eng Kéier.",
+    "courseCanDoListUnreadable": "D'Lëscht „{canDo}“ vun dësem Cours kann net gelies ginn.",
+    "courseCanDoListMissing": "Dëse Cours huet keng {canDo} Lëscht.",
+    "confirmCourseQuestPrompt": "Soll et aus dem Coursplang, „{planName}“, ageriicht ginn?",
+    "confirmCourseQuest": "Dëse Coursplang benotzen"
 }

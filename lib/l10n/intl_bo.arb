@@ -9661,5 +9661,10 @@
     "sessionXpBoardTitle": "ཚན་པའི་ནང་གི་ཉམས་མྱོང་།",
     "sessionXpNotShown": "ཉམས་མྱོང་གང་ཡང་མི་མངོན།",
     "sessionXpBoardLoadFailed": "མི་ཚང་མའི་ཉམས་མྱོང་འགོ་འདྲེན་མ་ཐུབ། སློབ་མ་རེ་རེའི་ཉམས་མྱོང་དེ་ཚོ་མང་དུ་སོང་ན་མངོན་ཡོང་།",
-    "goalMet": "དམིགས་ཡུལ་འགྲུབ་སོང་།"
+    "goalMet": "དམིགས་ཡུལ་འགྲུབ་སོང་།",
+    "courseCanDoListUnavailable": "སློབ་ཚན་འདིའི་{canDo}ཐོ་གཞུང་ད་ལྟ་མེད། ཅུང་ཙམ་ནས་བསྐྱར་དུ་ཚོད་ལྟ་བྱེད་རོགས།",
+    "courseCanDoListUnreadable": "སློབ་ཚན་འདིའི་{canDo}ཐོ་གཞུང་ཀློག་མི་ཐུབ།",
+    "courseCanDoListMissing": "སློབ་ཚན་འདིར་ {canDo} ཐོ་གཞུང་མི་འདུག།",
+    "confirmCourseQuestPrompt": "སློབ་ཚན་འདིའི་འཆར་གཞི་ནས་སྒྲིག་འགོད་བྱེད་དམ། “{planName}”?",
+    "confirmCourseQuest": "སློབ་ཚན་འཆར་གཞི་འདི་བེད་སྤྱོད་གྱིས།"
 }

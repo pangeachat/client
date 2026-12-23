@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP sta sessione",
     "sessionXpNotShown": "Nisun XP mustratu",
     "sessionXpBoardLoadFailed": "Ùn si hè pussutu caricà l'XP di tutti. L'XP di ogni studiente apparisce una volta ch'ellu ne guadagna di più.",
-    "goalMet": "Ughjettivu rializatu"
+    "goalMet": "Ughjettivu rializatu",
+    "courseCanDoListUnavailable": "A lista {canDo} di stu corsu ùn hè micca dispunibule avà. Pruvate di novu in un mumentu.",
+    "courseCanDoListUnreadable": "A lista {canDo} di stu corsu ùn pò esse letta.",
+    "courseCanDoListMissing": "Stu corsu ùn hà micca una lista di {canDo}.",
+    "confirmCourseQuestPrompt": "Configurallu da u pianu di stu corsu, « {planName} »?",
+    "confirmCourseQuest": "Aduprà stu pianu di corsu"
 }

@@ -513,8 +513,8 @@ class QuestRepo {
   /// include the quest owner's private activities when [courseRoomId] names a
   /// course the caller has joined.
   ///
-  /// [activityIds] is every activity the list and pins of a course the learner
-  /// has not joined name, so its preview is never cut to the quest's choices.
+  /// [activityIds] is every activity the list of a course the learner has not
+  /// joined names, so its preview is never cut to the quest's choices.
   ///
   /// Returns a [RateLimitedException] WITHOUT asking while
   /// [activityReadPause] is running. The 429 that started the pause was
@@ -615,6 +615,10 @@ class QuestRepo {
     accessToken: MatrixState.pangeaController.userController.accessToken,
   );
 
+  /// Test seam for [quest]: answers it when set, without the CMS.
+  @visibleForTesting
+  static Future<Result<QuestPlan>> Function(String questId)? debugQuest;
+
   /// The quest with its ordered Learning Objective ids (one read). LO text is
   /// NOT populated by depth (Payload leaves the relationship-in-array a bare
   /// id); the outline read supplies it, in the display language.
@@ -628,6 +632,7 @@ class QuestRepo {
     String questId, {
     bool forceRefresh = false,
   }) async {
+    if (debugQuest case final read?) return read(questId);
     if (!forceRefresh && await removedQuests.contains(questId)) {
       return Result.error(MissingQuestException());
     }

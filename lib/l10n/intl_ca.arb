@@ -10179,5 +10179,10 @@
     "sessionXpBoardTitle": "XP d'aquesta sessió",
     "sessionXpNotShown": "No es mostra l'XP",
     "sessionXpBoardLoadFailed": "No s'ha pogut carregar l'XP de tothom. L'XP de cada aprenent apareix un cop en guanya més.",
-    "goalMet": "Objectiu assolit"
+    "goalMet": "Objectiu assolit",
+    "courseCanDoListUnavailable": "La llista de {canDo} d'aquest curs no està disponible ara mateix. Torna-ho a provar d'aquí un moment.",
+    "courseCanDoListUnreadable": "La llista de {canDo} d'aquest curs no es pot llegir.",
+    "courseCanDoListMissing": "Aquest curs no té cap llista de {canDo}.",
+    "confirmCourseQuestPrompt": "Configurar-ho des del pla d'aquest curs, “{planName}”?",
+    "confirmCourseQuest": "Utilitza aquest pla de curs"
 }

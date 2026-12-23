@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP na wannan zaman",
     "sessionXpNotShown": "Ba a nuna XP ba",
     "sessionXpBoardLoadFailed": "An kasa ɗauko XP na kowa. XP na kowane mai koyo zai bayyana da zarar sun sami ƙari.",
-    "goalMet": "An cimma burin"
+    "goalMet": "An cimma burin",
+    "courseCanDoListUnavailable": "Jerin {canDo} na wannan kwas ɗin baya samuwa a yanzu. Gwada kuma nan da ɗan lokaci.",
+    "courseCanDoListUnreadable": "Ba za a iya karanta jerin {canDo} na wannan kwas ɗin ba.",
+    "courseCanDoListMissing": "Wannan kwas ɗin bashi da jerin {canDo}.",
+    "confirmCourseQuestPrompt": "Saita shi daga shirin wannan kwas ɗin, “{planName}”?",
+    "confirmCourseQuest": "Yi amfani da wannan shirin kwas ɗin"
 }

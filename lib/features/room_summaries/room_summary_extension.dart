@@ -22,7 +22,6 @@ import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart'
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
-import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 extension RoomSummaryExtension on Api {
@@ -128,12 +127,13 @@ class RoomSummaryResponse {
   final ActivitySummaryAnalyticsModel? activitySummaryAnalytics;
   final CoursePlanEvent? coursePlan;
 
-  /// The course's own Can-Do list and activity pins, as the room preview
-  /// returns them to someone who has not joined: projected, and with an empty
-  /// list unless a course admin sent it, so the server has already applied
-  /// the check [CourseMissionsRoomExtension.courseMissions] makes for members
+  /// The course's own Can-Do list, as the room preview returns it to someone
+  /// who has not joined: projected, and with an empty list unless a course
+  /// admin sent it, so the server has already applied the check
+  /// [CourseMissionsRoomExtension.courseMissions] makes for members
   /// (synapse-pangea-chat room-preview.instructions.md). What a course
-  /// preview shows in place of the plan's selection (client#9848).
+  /// preview shows in place of the plan's selection (client#9848); a course
+  /// with no list it can read shows none (client#9828).
   final CourseListRules courseListRules;
 
   final JoinRules? joinRule;
@@ -374,18 +374,15 @@ class RoomSummaryResponse {
       coursePlan = CoursePlanEvent.tryParse(coursePlanEntry);
     }
 
-    final teacherModeEntry =
-        json[PangeaEventTypes.teacherMode]?['default']?['content'];
-    final courseListRules = CourseListRules(
-      missions: CourseMissionsEvent.tryParse(
-        json[PangeaEventTypes.courseMissions]?['default']?['content'],
-      ),
-      pins: teacherModeEntry is Map<String, dynamic>
-          ? TeacherModeModel.fromJson(
-              teacherModeEntry,
-            ).pinnedActivitiesByObjective
-          : null,
-    );
+    // The server returns every course's list, empty unless a course admin
+    // sent a list the app can read (synapse-pangea-chat#409), so any list
+    // here counts as the admin's.
+    final courseListRules = coursePlan == null
+        ? CourseListRules.none
+        : CourseListRules.ofCourse(
+            json[PangeaEventTypes.courseMissions]?['default']?['content'],
+            sentByAdmin: true,
+          );
 
     final powerLevelsEntry =
         json[EventTypes.RoomPowerLevels]?['default']?['content']?['users'];

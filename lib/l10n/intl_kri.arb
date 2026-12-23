@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP fɔ dis seshɔn",
     "sessionXpNotShown": "No XP nɔ de sho",
     "sessionXpBoardLoadFailed": "Nɔ ebul fɔ lod ɔlman in XP. If lɔna gɛt mɔ, i go sho.",
-    "goalMet": "Yu rich yu gol"
+    "goalMet": "Yu rich yu gol",
+    "courseCanDoListUnavailable": "Dis kos in {canDo} lis nɔ de naw. Tray bak smɔl.",
+    "courseCanDoListUnreadable": "Dis kos in {canDo} lis nɔ kin rid.",
+    "courseCanDoListMissing": "Dis kos gɛt no {canDo} lis.",
+    "confirmCourseQuestPrompt": "Sɛt am frɔm dis kos in plan, “{planName}”?",
+    "confirmCourseQuest": "Yuz dis kos plan"
 }

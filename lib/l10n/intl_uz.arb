@@ -10056,5 +10056,10 @@
     "sessionXpBoardTitle": "Joriy sessiyadagi XP",
     "sessionXpNotShown": "XP koʻrsatilmagan",
     "sessionXpBoardLoadFailed": "Hamma uchun XP yuklab boʻlmadi. Har bir oʻquvchining XPsi ular koʻproq XP yigʻganlaridan soʻng koʻrinadi.",
-    "goalMet": "Maqsadga erishildi"
+    "goalMet": "Maqsadga erishildi",
+    "courseCanDoListUnavailable": "Bu kursning {canDo} roʻyxati hozircha mavjud emas. Bir ozdan keyin qayta urinib koʻring.",
+    "courseCanDoListUnreadable": "Bu kursning {canDo} roʻyxatini oʻqib boʻlmaydi.",
+    "courseCanDoListMissing": "Bu kursda {canDo} roʻyxati yoʻq.",
+    "confirmCourseQuestPrompt": "Uni ushbu kurs rejasidan, “{planName}”dan sozlash kerakmi?",
+    "confirmCourseQuest": "Ushbu kurs rejasidan foydalanish"
 }

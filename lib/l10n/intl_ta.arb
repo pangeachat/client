@@ -10144,5 +10144,10 @@
     "sessionXpBoardTitle": "இந்த அமர்வில் XP",
     "sessionXpNotShown": "XP காட்டப்படவில்லை",
     "sessionXpBoardLoadFailed": "அனைவரின் XPயையும் ஏற்ற முடியவில்லை. ஒவ்வொரு கற்பவரும் மேலும் சம்பாதித்தவுடன் தோன்றும்.",
-    "goalMet": "இலக்கு எட்டப்பட்டது"
+    "goalMet": "இலக்கு எட்டப்பட்டது",
+    "courseCanDoListUnavailable": "இந்த பாடத்திட்டத்தின் {canDo} பட்டியல் இப்போதைக்கு கிடைக்கவில்லை. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.",
+    "courseCanDoListUnreadable": "இந்த பாடத்திட்டத்தின் {canDo} பட்டியலைப் படிக்க முடியவில்லை.",
+    "courseCanDoListMissing": "இந்த பாடத்திட்டத்தில் {canDo} பட்டியல் இல்லை.",
+    "confirmCourseQuestPrompt": "இந்த பாடத்திட்டத்தின் திட்டத்திலிருந்து, “{planName}” என்பதை அமைக்கவா?",
+    "confirmCourseQuest": "இந்த பாடத்திட்டத் திட்டத்தைப் பயன்படுத்து"
 }

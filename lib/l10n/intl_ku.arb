@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "خاڵی ئەزموون لەم دانیشتنەدا",
     "sessionXpNotShown": "هیچ خاڵێکی ئەزموون نیشان نەدراوە",
     "sessionXpBoardLoadFailed": "نەتوانرا خاڵەکانی ئەزموونی هەمووان باربکرێت. خاڵەکانی ئەزموونی هەر فێرخوازێک کاتێک دەردەکەوێت کە زیاتر بەدەستبهێنێت.",
-    "goalMet": "ئامانج بەدەست هات"
+    "goalMet": "ئامانج بەدەست هات",
+    "courseCanDoListUnavailable": "لیستی {canDo}ی ئەم خولە لە ئێستادا بەردەست نییە. دوای ماوەیەک هەوڵ بدەوە.",
+    "courseCanDoListUnreadable": "لیستی {canDo}ی ئەم خولە ناتوانرێت بخوێنرێتەوە.",
+    "courseCanDoListMissing": "ئەم خولە لیستی {canDo}ی نییە.",
+    "confirmCourseQuestPrompt": "لە پلانی ئەم خولە دایبنێ، \"{planName}\"؟",
+    "confirmCourseQuest": "ئەم پلانی خولە بەکاربهێنە"
 }

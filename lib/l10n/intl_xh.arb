@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "I-XP kwesi sifundo",
     "sessionXpNotShown": "Akukho XP ibonisiwe",
     "sessionXpBoardLoadFailed": "Ayikwazanga ukulayisha i-XP yomntu wonke. I-XP yomfundi ngamnye ibonakala xa sele befumene okungaphezulu.",
-    "goalMet": "Injongo ifezekisiwe"
+    "goalMet": "Injongo ifezekisiwe",
+    "courseCanDoListUnavailable": "Uluhlu lwe-{canDo} lwale khosi alukho ngoku. Zama kwakhona emva kwexesha.",
+    "courseCanDoListUnreadable": "Uluhlu lwe-{canDo} lwale khosi alukwazi ukufundwa.",
+    "courseCanDoListMissing": "Le khosi ayinayo uluhlu lwe-{canDo}.",
+    "confirmCourseQuestPrompt": "Yimise kwisicwangciso sale khosi, “{planName}”?",
+    "confirmCourseQuest": "Sebenzisa esi sicwangciso sekhosi"
 }

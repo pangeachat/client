@@ -10350,5 +10350,10 @@
     "sessionXpBoardTitle": "Bu oturumdaki XP",
     "sessionXpNotShown": "XP gösterilmiyor",
     "sessionXpBoardLoadFailed": "Herkesin XP'si yüklenemedi. Her öğrencinin XP'si daha fazla kazandıkça görünür.",
-    "goalMet": "Hedefe ulaşıldı"
+    "goalMet": "Hedefe ulaşıldı",
+    "courseCanDoListUnavailable": "Bu kursun {canDo} listesi şu anda mevcut değil. Lütfen birazdan tekrar deneyin.",
+    "courseCanDoListUnreadable": "Bu kursun {canDo} listesi okunamıyor.",
+    "courseCanDoListMissing": "Bu kursun {canDo} listesi yok.",
+    "confirmCourseQuestPrompt": "Bu kursun planından, “{planName}”den mi ayarlansın?",
+    "confirmCourseQuest": "Bu kurs planını kullan"
 }

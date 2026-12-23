@@ -10052,5 +10052,10 @@
     "sessionXpBoardTitle": "本节课经验值",
     "sessionXpNotShown": "未显示经验值",
     "sessionXpBoardLoadFailed": "无法加载所有人的经验值。每位学习者获得更多经验值后才会显示。",
-    "goalMet": "目标达成"
+    "goalMet": "目标达成",
+    "courseCanDoListUnavailable": "此课程的{canDo}列表暂时不可用。请稍后重试。",
+    "courseCanDoListUnreadable": "此课程的{canDo}列表无法读取。",
+    "courseCanDoListMissing": "此课程没有{canDo}列表。",
+    "confirmCourseQuestPrompt": "要从本课程的计划“{planName}”中设置吗？",
+    "confirmCourseQuest": "使用此课程计划"
 }

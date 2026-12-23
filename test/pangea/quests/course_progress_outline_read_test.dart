@@ -15,6 +15,7 @@ import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
+import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/quests/course_progress_writer.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
@@ -27,6 +28,7 @@ import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../courses/course_missions_fixtures.dart';
 import '../get_test_client.dart';
 
 /// A progress check reads each course's outline, then writes the course's
@@ -71,6 +73,8 @@ void main() {
     client = await getTestClient(httpClient: server);
     QuestRepo.resetOutlineCacheForTest();
     QuestRepo.debugDisplayL1 = 'en';
+    // A read before this one, with no backend, left its pause on.
+    CanDoMergesRepo.resetForTest();
     CanDoMergesRepo.debugReadRows = () async => const [];
     ErrorHandler.resetReportedOnceKeysForTest();
     errors = [];
@@ -104,6 +108,7 @@ void main() {
         ),
       );
     }
+    giveCourseItsList(course, {'lo-1': []});
     client.rooms.add(course);
     analyticsRoom = Room(
       id: '!analytics:fakeServer.notExisting',
@@ -161,6 +166,58 @@ void main() {
     expect(server.progressWrites, 1);
     expect(errors, isEmpty);
   });
+
+  test(
+    'a joined course with no Can-Do list it can read holds nothing back in '
+    'the others: the figures that wait for every course are written',
+    () async {
+      QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
+          Result.value(outline());
+      final damaged = Room(
+        id: '!damaged:fakeServer.notExisting',
+        client: client,
+        membership: Membership.join,
+      );
+      putState(damaged, EventTypes.RoomCreate, {
+        'type': RoomCreationTypes.mSpace,
+      });
+      putState(
+        damaged,
+        PangeaEventTypes.coursePlan,
+        CoursePlanEvent(uuid: 'quest-2', l2: 'de').toJson(),
+      );
+      putState(damaged, PangeaEventTypes.courseMissions, const {'version': 99});
+      client.rooms.add(damaged);
+      // More XP than the learner has now: the write lowers it, and their stars
+      // are saved from it. Both wait until every course has been read.
+      analyticsRoom.setState(
+        Event(
+          type: PangeaEventTypes.courseProgress,
+          content: {
+            'computed_at': '2026-01-01T00:00:00.000Z',
+            'app_version': '5.0.18+1',
+            'xp_to_complete': client
+                .getRoomById(courseRoomId)!
+                .xpToCompleteMission,
+            'can_dos': {
+              'lo-1': {'xp': 5, 'completed': false},
+            },
+          },
+          stateKey: courseRoomId,
+          senderId: userId,
+          eventId: r'$stored',
+          originServerTs: DateTime.utc(2026, 1, 1),
+          room: analyticsRoom,
+        ),
+      );
+
+      await writer().update(analyticsRoom, 'de');
+
+      expect(server.starsWrites, 1);
+      expect(server.progressWrites, 1);
+      expect(errors, isEmpty);
+    },
+  );
 
   test('a logout during the outline read stops the check before its write, '
       'and nothing is reported', () async {
@@ -254,21 +311,24 @@ Future<void> _until(bool Function() done) async {
   expect(done(), isTrue, reason: 'the check never got there');
 }
 
-/// Answers the progress record's state write itself and counts it; everything
-/// else goes to [FakeMatrixApi].
+/// Answers the state writes of the progress record and the stars itself and
+/// counts them; everything else goes to [FakeMatrixApi].
 class _ProgressServer extends http.BaseClient {
   final FakeMatrixApi _fallback = FakeMatrixApi();
   int progressWrites = 0;
+  int starsWrites = 0;
 
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
-    if (request.method != 'PUT' ||
-        !request.url.path.contains(
-          '/state/${PangeaEventTypes.courseProgress}/',
-        )) {
+    bool writes(String type) =>
+        request.method == 'PUT' && request.url.path.contains('/state/$type');
+    if (writes(PangeaEventTypes.canDoStars)) {
+      starsWrites++;
+    } else if (writes(PangeaEventTypes.courseProgress)) {
+      progressWrites++;
+    } else {
       return _fallback.send(request);
     }
-    progressWrites++;
     return http.StreamedResponse(
       Stream.value(utf8.encode(jsonEncode({'event_id': '\$progress'}))),
       200,

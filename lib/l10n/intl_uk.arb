@@ -10052,5 +10052,10 @@
     "sessionXpBoardTitle": "Досвід цієї сесії",
     "sessionXpNotShown": "Досвід не відображається",
     "sessionXpBoardLoadFailed": "Не вдалося завантажити досвід усіх учасників. Досвід кожного учня з'являється, коли він заробляє більше.",
-    "goalMet": "Ціль досягнуто"
+    "goalMet": "Ціль досягнуто",
+    "courseCanDoListUnavailable": "Список {canDo} цього курсу зараз недоступний. Спробуйте ще раз за мить.",
+    "courseCanDoListUnreadable": "Список {canDo} цього курсу неможливо прочитати.",
+    "courseCanDoListMissing": "Цей курс не має списку «{canDo}».",
+    "confirmCourseQuestPrompt": "Налаштувати його з плану цього курсу, «{planName}»?",
+    "confirmCourseQuest": "Використати цей план курсу"
 }

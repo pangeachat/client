@@ -10052,5 +10052,10 @@
     "sessionXpBoardTitle": "XP deze sessie",
     "sessionXpNotShown": "Geen XP getoond",
     "sessionXpBoardLoadFailed": "Kon ieders XP niet laden. De XP van elke leerling verschijnt zodra ze meer verdienen.",
-    "goalMet": "Doel bereikt"
+    "goalMet": "Doel bereikt",
+    "courseCanDoListUnavailable": "De {canDo}-lijst van deze cursus is momenteel niet beschikbaar. Probeer het over een moment opnieuw.",
+    "courseCanDoListUnreadable": "De {canDo}-lijst van deze cursus kan niet worden gelezen.",
+    "courseCanDoListMissing": "Deze cursus heeft geen {canDo}-lijst.",
+    "confirmCourseQuestPrompt": "Instellen via het plan van deze cursus, “{planName}”?",
+    "confirmCourseQuest": "Gebruik dit cursusplan"
 }

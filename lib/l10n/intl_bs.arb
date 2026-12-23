@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP ove sesije",
     "sessionXpNotShown": "Nema prikazanog XP-a",
     "sessionXpBoardLoadFailed": "Nije moguće učitati XP svih. XP svakog polaznika će se pojaviti kada zaradi više.",
-    "goalMet": "Cilj postignut"
+    "goalMet": "Cilj postignut",
+    "courseCanDoListUnavailable": "Lista „{canDo}“ za ovaj kurs trenutno nije dostupna. Pokušajte ponovo za trenutak.",
+    "courseCanDoListUnreadable": "Lista „{canDo}“ za ovaj kurs se ne može pročitati.",
+    "courseCanDoListMissing": "Ovaj kurs nema listu {canDo}.",
+    "confirmCourseQuestPrompt": "Postaviti je iz plana ovog kursa, „{planName}“?",
+    "confirmCourseQuest": "Koristi ovaj plan kursa"
 }

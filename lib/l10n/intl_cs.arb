@@ -10540,5 +10540,10 @@
     "sessionXpBoardTitle": "XP v této relaci",
     "sessionXpNotShown": "Žádné XP se nezobrazuje",
     "sessionXpBoardLoadFailed": "Nepodařilo se načíst XP všech. XP každého studenta se zobrazí, jakmile získá další.",
-    "goalMet": "Cíl splněn"
+    "goalMet": "Cíl splněn",
+    "courseCanDoListUnavailable": "Seznam {canDo} tohoto kurzu není momentálně k dispozici. Zkuste to za chvíli znovu.",
+    "courseCanDoListUnreadable": "Seznam {canDo} tohoto kurzu nelze přečíst.",
+    "courseCanDoListMissing": "Tento kurz nemá seznam {canDo}.",
+    "confirmCourseQuestPrompt": "Nastavit z plánu tohoto kurzu, „{planName}“?",
+    "confirmCourseQuest": "Použít tento plán kurzu"
 }

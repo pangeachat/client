@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP sési ieu",
     "sessionXpNotShown": "Teu aya XP anu dipidangkeun",
     "sessionXpBoardLoadFailed": "Teu tiasa ngamuat XP sadayana. XP unggal murid bakal muncul saatos aranjeunna nampi langkung seueur.",
-    "goalMet": "Tujuan kahontal"
+    "goalMet": "Tujuan kahontal",
+    "courseCanDoListUnavailable": "Daptar {canDo} kursus ieu teu sayogi ayeuna. Cobi deui sakedap deui.",
+    "courseCanDoListUnreadable": "Daptar {canDo} kursus ieu teu tiasa dibaca.",
+    "courseCanDoListMissing": "Kursus ieu teu gaduh daptar {canDo}.",
+    "confirmCourseQuestPrompt": "Atur tina rencana kursus ieu, “{planName}”?",
+    "confirmCourseQuest": "Anggo rencana kursus ieu"
 }

@@ -11023,5 +11023,10 @@
     "sessionXpBoardTitle": "Опыт за эту сессию",
     "sessionXpNotShown": "Опыт не отображается",
     "sessionXpBoardLoadFailed": "Не удалось загрузить опыт всех участников. Опыт каждого учащегося отображается после того, как он заработает больше.",
-    "goalMet": "Цель достигнута"
+    "goalMet": "Цель достигнута",
+    "courseCanDoListUnavailable": "Список «{canDo}» для этого курса сейчас недоступен. Повторите попытку через некоторое время.",
+    "courseCanDoListUnreadable": "Список «{canDo}» для этого курса невозможно прочитать.",
+    "courseCanDoListMissing": "У этого курса нет списка «{canDo}».",
+    "confirmCourseQuestPrompt": "Настроить его из плана этого курса, «{planName}»?",
+    "confirmCourseQuest": "Использовать этот план курса"
 }

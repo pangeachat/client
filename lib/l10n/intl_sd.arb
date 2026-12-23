@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "هن سيشن ۾ XP",
     "sessionXpNotShown": "ڪو به XP نه ڏيکاريو ويو",
     "sessionXpBoardLoadFailed": "سڀني جو XP لوڊ نه ٿي سگهيو. هر سکندڙ جو XP وڌيڪ ڪمائڻ کان پوءِ ظاهر ٿيندو.",
-    "goalMet": "مقصد حاصل ٿيو"
+    "goalMet": "مقصد حاصل ٿيو",
+    "courseCanDoListUnavailable": "هن ڪورس جي {canDo} لسٽ هن وقت موجود ناهي. ٿوري دير کان پوءِ وري ڪوشش ڪريو.",
+    "courseCanDoListUnreadable": "هن ڪورس جي {canDo} لسٽ پڙهي نٿي سگهجي.",
+    "courseCanDoListMissing": "هن ڪورس ۾ ڪا به {canDo} لسٽ ناهي.",
+    "confirmCourseQuestPrompt": "ڇا ان کي هن ڪورس جي منصوبي، ”{planName}“ مان سيٽ ڪجي؟",
+    "confirmCourseQuest": "هي ڪورس پلان استعمال ڪريو"
 }

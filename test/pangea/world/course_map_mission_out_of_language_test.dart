@@ -72,6 +72,7 @@ void main() {
       PangeaEventTypes.coursePlan,
       CoursePlanEvent(uuid: 'q1', l2: 'es').toJson(),
     );
+    giveCourseItsList(course, {'lo-1': [], 'lo-2': []});
     client.rooms.add(course);
     // The map reads each course's language through the client it last
     // recomputed progress from, as it does on every sync.

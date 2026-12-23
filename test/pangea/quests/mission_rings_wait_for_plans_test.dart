@@ -35,6 +35,7 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../courses/course_missions_fixtures.dart';
 import '../get_test_client.dart';
 
 /// #9606 — the course page's Mission rings stop shimmering only once the
@@ -175,6 +176,7 @@ void main() {
         content: CoursePlanEvent(uuid: questId, l2: 'es').toJson(),
       ),
     );
+    giveCourseItsList(space, {missionId: []});
     client.rooms.add(space);
   }
 

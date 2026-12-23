@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "Искуствени поени за оваа сесија",
     "sessionXpNotShown": "Нема прикажани искуствени поени",
     "sessionXpBoardLoadFailed": "Не можев да ги вчитам искуствените поени на сите. Искуствените поени на секој ученик се појавуваат откако ќе заработи повеќе.",
-    "goalMet": "Целта е постигната"
+    "goalMet": "Целта е постигната",
+    "courseCanDoListUnavailable": "Списокот со {canDo} за овој курс не е достапен во моментов. Обидете се повторно за момент.",
+    "courseCanDoListUnreadable": "Списокот со {canDo} за овој курс не може да се прочита.",
+    "courseCanDoListMissing": "Овој курс нема листа со {canDo}.",
+    "confirmCourseQuestPrompt": "Дали да се постави од планот на овој курс, „{planName}“?",
+    "confirmCourseQuest": "Користи го овој план за курс"
 }

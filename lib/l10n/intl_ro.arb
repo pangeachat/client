@@ -10778,5 +10778,10 @@
     "sessionXpBoardTitle": "XP-ul din această sesiune",
     "sessionXpNotShown": "Niciun XP afișat",
     "sessionXpBoardLoadFailed": "Nu s-a putut încărca XP-ul tuturor. XP-ul fiecărui cursant apare odată ce câștigă mai mult.",
-    "goalMet": "Obiectiv atins"
+    "goalMet": "Obiectiv atins",
+    "courseCanDoListUnavailable": "Lista {canDo} a acestui curs nu este disponibilă momentan. Încearcă din nou mai târziu.",
+    "courseCanDoListUnreadable": "Lista {canDo} a acestui curs nu poate fi citită.",
+    "courseCanDoListMissing": "Acest curs nu are o listă de „{canDo}”.",
+    "confirmCourseQuestPrompt": "Să o configurezi din planul acestui curs, „{planName}”?",
+    "confirmCourseQuest": "Folosește acest plan de curs"
 }

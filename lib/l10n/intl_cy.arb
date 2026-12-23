@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "Profiad y Sesiwn Hon",
     "sessionXpNotShown": "Dim Profiad wedi'i ddangos",
     "sessionXpBoardLoadFailed": "Doedd dim modd llwytho profiad pawb. Mae profiad pob dysgwr yn ymddangos unwaith maen nhw'n ennill mwy.",
-    "goalMet": "Nod wedi'i gyrraedd"
+    "goalMet": "Nod wedi'i gyrraedd",
+    "courseCanDoListUnavailable": "Nid yw rhestr {canDo} y cwrs hwn ar gael ar hyn o bryd. Rhowch gynnig arall arni mewn ychydig.",
+    "courseCanDoListUnreadable": "Ni ellir darllen rhestr {canDo} y cwrs hwn.",
+    "courseCanDoListMissing": "Nid oes gan y cwrs hwn restr {canDo}.",
+    "confirmCourseQuestPrompt": "Sefydlu o gynllun y cwrs hwn, “{planName}”?",
+    "confirmCourseQuest": "Defnyddio cynllun y cwrs hwn"
 }

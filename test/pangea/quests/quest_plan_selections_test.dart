@@ -214,7 +214,7 @@ void main() {
       a.activityId,
   ];
 
-  group('a course without its own copy', () {
+  group('no course: the quest on its own', () {
     test(
       'the shared outline keeps every activity and carries the note',
       () async {
@@ -225,33 +225,13 @@ void main() {
       },
     );
 
-    test('previews and courses without pins show the plan selection', () async {
+    test('previews of a quest show the plan selection', () async {
       final outline = (await servedOutline()).forRules(CourseListRules.none);
       expect(shown(outline, 'lo1'), ['a3', 'a1']);
       // An empty selection shows every activity.
       expect(shown(outline, 'lo2'), ['b1', 'b2']);
       expect(outline.groups.first.pacing?.note, 'Textbook unit 3');
       expect(outline.toCourseLoOutline().activityIdsByLo['lo1'], {'a3', 'a1'});
-    });
-
-    test('pins win; a stale pin falls to the plan selection', () async {
-      final source = await servedOutline();
-      final pinned = source.forRules(
-        const CourseListRules(
-          pins: {
-            'lo1': ['a2'],
-          },
-        ),
-      );
-      expect(shown(pinned, 'lo1'), ['a2']);
-      final stale = source.forRules(
-        const CourseListRules(
-          pins: {
-            'lo1': ['gone'],
-          },
-        ),
-      );
-      expect(shown(stale, 'lo1'), ['a3', 'a1']);
     });
 
     test('a new copy starts from the selection and the note', () async {
@@ -318,7 +298,7 @@ void main() {
       for (final c in cards) c.activityId,
     ];
 
-    test('without pins shows the plan selection, failing open', () {
+    test('no course shows the plan selection, failing open', () {
       expect(
         ids(
           restrictCardsForCourse(
@@ -331,25 +311,6 @@ void main() {
           ),
         ),
         ['a2', 'b1'],
-      );
-    });
-
-    test('pins win over the plan selection', () {
-      expect(
-        ids(
-          restrictCardsForCourse(
-            cards,
-            const CourseListRules(
-              pins: {
-                'lo1': ['a1'],
-              },
-            ),
-            selections: {
-              'lo1': ['a2'],
-            },
-          ),
-        ),
-        ['a1', 'b1'],
       );
     });
 
@@ -379,27 +340,6 @@ void main() {
           ),
         ),
         ['a2', 'b1'],
-      );
-    });
-
-    test('a pin outside the quest does not let an unpinned one in', () {
-      expect(
-        ids(
-          restrictCardsForCourse(
-            [
-              ...cards,
-              multi('x1', ['lo1', 'outside']),
-            ],
-            const CourseListRules(
-              pins: {
-                'lo1': ['a1'],
-                'outside': ['x1'],
-              },
-            ),
-            listedLoIds: {'lo1', 'lo2'},
-          ),
-        ),
-        ['a1', 'b1'],
       );
     });
 

@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP pa gawo ili",
     "sessionXpNotShown": "Palibe XP yowonetsedwa",
     "sessionXpBoardLoadFailed": "Sitheka kutsegula XP ya aliyense. XP ya wophunzira aliyense imawonekera akangopeza zambiri.",
-    "goalMet": "Cholinga chakwaniritsidwa"
+    "goalMet": "Cholinga chakwaniritsidwa",
+    "courseCanDoListUnavailable": "Mndandanda wa {canDo} wa maphunzirowa sunapezeke pakali pano. Yesaninso pakapita nthawi.",
+    "courseCanDoListUnreadable": "Mndandanda wa {canDo} wa maphunzirowa sungathe kuwerengedwa.",
+    "courseCanDoListMissing": "Maphunziro awa alibe mndandanda wa {canDo}.",
+    "confirmCourseQuestPrompt": "Kodi mukufuna kukhazikitsa kuchokera pa dongosolo la maphunziro awa, “{planName}”?",
+    "confirmCourseQuest": "Gwiritsani ntchito dongosolo la maphunziro awa"
 }

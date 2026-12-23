@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP-da fadhigan",
     "sessionXpNotShown": "Ma jiro XP la soo bandhigay",
     "sessionXpBoardLoadFailed": "Lama soo shubin karin XP-da qof walba. Barte kasta XP-diisa waxa ay soo muuqataa marka uu helo wax ka badan.",
-    "goalMet": "Hadafka la gaaray"
+    "goalMet": "Hadafka la gaaray",
+    "courseCanDoListUnavailable": "Liiska {canDo} ee koorsadan hadda lama heli karo. Mar kale isku day daqiiqad gudaheed.",
+    "courseCanDoListUnreadable": "Liiska {canDo} ee koorsadan lama akhrin karo.",
+    "courseCanDoListMissing": "Koorsadan ma laha liiska {canDo}.",
+    "confirmCourseQuestPrompt": "Ma ka dejisaa qorshaha koorsadan, “{planName}”?",
+    "confirmCourseQuest": "Isticmaal qorshahan koorsada"
 }

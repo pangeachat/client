@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP ni igba yii",
     "sessionXpNotShown": "Ko si XP ti o han",
     "sessionXpBoardLoadFailed": "Ko le gbe XP gbogbo eniyan wọle. XP olukọọkan yoo han ni kete ti wọn ba ti jo're siwaju.",
-    "goalMet": "A ti dé ibi tí a fẹ́"
+    "goalMet": "A ti dé ibi tí a fẹ́",
+    "courseCanDoListUnavailable": "A kò lè rí àtòjọ {canDo} ti ẹ̀kọ́ yìí báyìí. Jọ̀wọ́ tún gbìyànjú lẹ́ẹ̀kan sí.",
+    "courseCanDoListUnreadable": "A kò lè ka àtòjọ {canDo} ti ẹ̀kọ́ yìí.",
+    "courseCanDoListMissing": "Ẹkọ yii ko ni atokọ {canDo}.",
+    "confirmCourseQuestPrompt": "Ṣeto rẹ lati inu eto ẹkọ yii, “{planName}”?",
+    "confirmCourseQuest": "Lo eto ẹkọ yii"
 }

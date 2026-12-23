@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "ଏହି ସେସନରେ XP",
     "sessionXpNotShown": "କୌଣସି XP ଦେଖାଯାଇ ନାହିଁ",
     "sessionXpBoardLoadFailed": "ସମସ୍ତଙ୍କର XP ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ପ୍ରତ୍ୟେକ ଶିକ୍ଷାର୍ଥୀଙ୍କର XP ଅଧିକ ଅର୍ଜନ କରିବା ପରେ ଦେଖାଯିବ।",
-    "goalMet": "ଲକ୍ଷ୍ୟ ପୂରଣ ହେଲା"
+    "goalMet": "ଲକ୍ଷ୍ୟ ପୂରଣ ହେଲା",
+    "courseCanDoListUnavailable": "ଏହି କୋର୍ସର {canDo} ତାଲିକା ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ। କିଛି ସମୟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+    "courseCanDoListUnreadable": "ଏହି କୋର୍ସର {canDo} ତାଲିକା ପଢ଼ିହେଉ ନାହିଁ।",
+    "courseCanDoListMissing": "ଏହି କୋର୍ସରେ କୌଣସି {canDo} ତାଲିକା ନାହିଁ।",
+    "confirmCourseQuestPrompt": "ଏହି କୋର୍ସର ଯୋଜନା, “{planName}” ରୁ ଏହାକୁ ସେଟ୍ ଅପ୍ କରିବେ କି?",
+    "confirmCourseQuest": "ଏହି କୋର୍ସ ଯୋଜନା ବ୍ୟବହାର କରନ୍ତୁ"
 }

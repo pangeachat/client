@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "ဒီအစည်းအဝေးရဲ့ XP",
     "sessionXpNotShown": "XP မပြထားပါ",
     "sessionXpBoardLoadFailed": "လူတိုင်းရဲ့ XP ကို တင်မရခဲ့ပါ။ သင်ယူသူတစ်ဦးစီရဲ့ XP က ပိုရရှိလာတာနဲ့အမျှ ပေါ်လာပါလိမ့်မယ်။",
-    "goalMet": "ပန်းတိုင်ရောက်ရှိပါပြီ"
+    "goalMet": "ပန်းတိုင်ရောက်ရှိပါပြီ",
+    "courseCanDoListUnavailable": "ဤသင်တန်း၏ {canDo} စာရင်းကို ယခုရရှိနိုင်ခြင်းမရှိပါ။ ခဏအကြာတွင် ထပ်မံကြိုးစားပါ။",
+    "courseCanDoListUnreadable": "ဤသင်တန်း၏ {canDo} စာရင်းကို ဖတ်၍မရပါ။",
+    "courseCanDoListMissing": "ဤသင်တန်းတွင် {canDo} စာရင်း မရှိပါ။",
+    "confirmCourseQuestPrompt": "ဤသင်တန်း၏ အစီအစဉ်ဖြစ်သော “{planName}” မှ သတ်မှတ်မလား။",
+    "confirmCourseQuest": "ဤသင်တန်းအစီအစဉ်ကို အသုံးပြုပါ"
 }

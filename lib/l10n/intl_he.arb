@@ -10960,5 +10960,10 @@
     "sessionXpBoardTitle": "XP בשיעור זה",
     "sessionXpNotShown": "לא הוצג XP",
     "sessionXpBoardLoadFailed": "לא ניתן היה לטעון את ה-XP של כולם. ה-XP של כל לומד יופיע ברגע שירוויח עוד.",
-    "goalMet": "היעד הושג"
+    "goalMet": "היעד הושג",
+    "courseCanDoListUnavailable": "רשימת ה-{canDo} של הקורס הזה אינה זמינה כרגע. נסה שוב בעוד רגע.",
+    "courseCanDoListUnreadable": "לא ניתן לקרוא את רשימת ה-{canDo} של הקורס הזה.",
+    "courseCanDoListMissing": "לקורס זה אין רשימת {canDo}.",
+    "confirmCourseQuestPrompt": "להגדיר אותו מתוך התוכנית של הקורס, \"{planName}\"?",
+    "confirmCourseQuest": "השתמש בתוכנית קורס זו"
 }

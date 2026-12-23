@@ -1,6 +1,5 @@
 import 'package:matrix/matrix.dart';
 
-import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/quests/activity_family.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
@@ -65,10 +64,9 @@ class RemovedMission {
 }
 
 /// The `pangea.course_missions` course-space state event: the course's own
-/// frozen copy of its Can-Do list (content-studio.instructions.md). When it is
-/// valid the course reads only this list; when it is absent or invalid every
-/// reader behaves exactly as before it existed (shared quest order, with the
-/// teacher-mode pins, else the plan's selections).
+/// frozen copy of its Can-Do list (content-studio.instructions.md). The course
+/// reads only this list; a course with none it can read shows no Can-Dos
+/// ([CourseListRules]).
 class CourseMissionsEvent {
   static const int schemaVersion = 1;
   static const int maxNoteLength = 280;
@@ -235,26 +233,58 @@ class CourseMissionsEvent {
   }
 }
 
-/// What a course room says about its own Can-Do list: its copy, if valid, and
-/// the teacher-mode pins (used only when there is no copy).
+/// Why a course has no Can-Do list of its own that the app can read.
+enum CourseListProblem {
+  /// The course has no list at all: its creator's save never landed, or an
+  /// older app emptied it, as Matrix clears state.
+  missing,
+
+  /// The course has a list the app cannot use: malformed, or sent by someone
+  /// who is not a course admin now.
+  damaged,
+}
+
+/// What a course says about its own Can-Do list: its copy, or why there is
+/// none it can read. A course never shows its quest in place of its own list
+/// (content-lifecycle, "Course spaces"; client#9828), so a course with a
+/// [problem] shows no Can-Dos at all.
 class CourseListRules {
   final CourseMissionsEvent? missions;
-  final Map<String, List<String>>? pins;
-  const CourseListRules({this.missions, this.pins});
+  final CourseListProblem? problem;
 
-  /// No room: the shared quest, unrestricted.
+  /// A course's readable list; null [missions] is [none].
+  const CourseListRules({this.missions}) : problem = null;
+
+  const CourseListRules.unreadable(CourseListProblem this.problem)
+    : missions = null;
+
+  /// No course: a quest on its own (the plan picker, a quest preview) shows
+  /// the quest with the plan's selections.
   static const none = CourseListRules();
+
+  /// A course's rules from its `pangea.course_missions` state [content]: null
+  /// or empty when the course has none, and [sentByAdmin] whether its sender
+  /// is a course admin now.
+  factory CourseListRules.ofCourse(
+    Object? content, {
+    required bool sentByAdmin,
+  }) {
+    if (content == null || content is Map && content.isEmpty) {
+      return const CourseListRules.unreadable(CourseListProblem.missing);
+    }
+    final missions = sentByAdmin ? CourseMissionsEvent.tryParse(content) : null;
+    return missions == null
+        ? const CourseListRules.unreadable(CourseListProblem.damaged)
+        : CourseListRules(missions: missions);
+  }
 
   /// The copy's revision, 0 when there is none — what a refresh compares.
   int get revision => missions?.revision ?? 0;
 
-  /// Every activity the course shows by its own choice: its list's, else its
-  /// pins'.
+  /// Every activity the course shows by its own choice.
   Set<String> get activityIds => {
-    if (missions case final copy?)
-      for (final m in copy.missions) ...m.activityIds
-    else
-      for (final ids in pins?.values ?? const <List<String>>[]) ...ids,
+    for (final m in missions?.missions ?? const <CourseMission>[])
+      ...m.activityIds,
   };
 }
 
@@ -262,20 +292,19 @@ extension CourseMissionsRoomExtension on Room {
   /// The course's own copy, or null when absent, malformed, or sent by
   /// someone who is not a course admin (power level 100) in this room now — a
   /// student can never forge their own list or due dates.
-  CourseMissionsEvent? get courseMissions {
-    final event = getState(PangeaEventTypes.courseMissions);
-    if (event == null) return null;
-    if (getPowerLevelByUserId(event.senderId) <
-        SpaceConstants.powerLevelOfAdmin) {
-      return null;
-    }
-    return CourseMissionsEvent.tryParse(event.content);
-  }
+  CourseMissionsEvent? get courseMissions => courseListRules.missions;
 
-  CourseListRules get courseListRules => CourseListRules(
-    missions: courseMissions,
-    pins: teacherMode.pinnedActivitiesByObjective,
-  );
+  /// This course's list, or why it has none it can read.
+  CourseListRules get courseListRules {
+    final event = getState(PangeaEventTypes.courseMissions);
+    return CourseListRules.ofCourse(
+      event?.content,
+      sentByAdmin:
+          event != null &&
+          getPowerLevelByUserId(event.senderId) >=
+              SpaceConstants.powerLevelOfAdmin,
+    );
+  }
 }
 
 /// The activity ids a course's Can-Do shows, out of what the listing returns
@@ -371,10 +400,19 @@ extension QuestOutlineForCourse on QuestOutline {
   /// ids the copy lists are shown. Everything the copy credits — shown,
   /// hidden, and in removed Can-Dos — is gathered into [QuestOutline.credit]
   /// so progress follows an activity across its copies.
-  /// Without a copy: the pins, else the plan's selections ([restrictedTo]).
+  /// A course with no list it can read ([CourseListRules.problem]) shows no
+  /// Can-Dos, never the quest's. No course ([CourseListRules.none]): the
+  /// plan's selections ([restrictedTo]).
   QuestOutline forRules(CourseListRules rules) {
+    if (rules.problem != null) {
+      return withCourse(
+        quest: quest.withSequence(const []),
+        groups: const [],
+        credit: CourseCredit.none,
+      );
+    }
     final copy = rules.missions;
-    if (copy == null) return restrictedTo(rules.pins);
+    if (copy == null) return restrictedTo(null);
 
     final groupsById = {
       for (final g in [...groups, ...addedGroups]) g.objective.id: g,
@@ -530,20 +568,21 @@ extension QuestOutlineForCourse on QuestOutline {
 /// show. With a copy, a card stays when a listed Can-Do it satisfies shows it
 /// ([missionShownActivityIds], so an empty selection falls back to the quest
 /// entry's [selections] exactly as on the course page; [cards] must be the
-/// whole listing, placed or not, for the two to agree); without one, the
-/// fail-open rule over the pins and then the plan's
-/// [selections] ([QuestPlan.activitySelections], [effectivePinnedActivityIds]).
-/// Without a copy, only the quest's Can-Dos ([listedLoIds]) decide, as on the
-/// course page: a card stays when one of them shows it, and a Can-Do the
-/// quest does not list never lets an unselected card in (client#9839). With
-/// [listedLoIds] unknown (the outline read failed), every Can-Do of a card
-/// counts.
+/// whole listing, placed or not, for the two to agree). A course with no list
+/// it can read shows no cards, never the quest's (client#9828). No course
+/// ([CourseListRules.none]): the plan's [selections]
+/// ([QuestPlan.activitySelections], [effectivePinnedActivityIds]), where only
+/// the quest's Can-Dos ([listedLoIds]) decide, as on the quest's own page: a
+/// card stays when one of them shows it, and a Can-Do the quest does not list
+/// never lets an unselected card in (client#9839). With [listedLoIds] unknown
+/// (the outline read failed), every Can-Do of a card counts.
 List<QuestActivityCard> restrictCardsForCourse(
   List<QuestActivityCard> cards,
   CourseListRules rules, {
   Map<String, List<String>> selections = const {},
   Set<String>? listedLoIds,
 }) {
+  if (rules.problem != null) return const [];
   final copy = rules.missions;
   if (copy != null) {
     final availableByLo = <String, List<String>>{};
@@ -573,8 +612,7 @@ List<QuestActivityCard> restrictCardsForCourse(
         )
         .toList();
   }
-  final pinnedByObjective = rules.pins ?? const <String, List<String>>{};
-  if (pinnedByObjective.isEmpty && selections.isEmpty) return cards;
+  if (selections.isEmpty) return cards;
   bool counts(String loId) => listedLoIds?.contains(loId) ?? true;
   final availableByLo = <String, Set<String>>{};
   for (final card in cards) {
@@ -586,7 +624,7 @@ List<QuestActivityCard> restrictCardsForCourse(
     for (final entry in availableByLo.entries)
       entry.key: effectivePinnedActivityIds(
         entry.value,
-        pinnedByObjective[entry.key],
+        null,
         selected: selections[entry.key],
       ),
   };

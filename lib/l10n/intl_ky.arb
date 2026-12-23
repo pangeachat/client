@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "Бул сессиядагы XP упайлары",
     "sessionXpNotShown": "XP упайлары көрсөтүлгөн жок",
     "sessionXpBoardLoadFailed": "Баардыгынын XP упайларын жүктөй алган жокпуз. Ар бир окуучунун упайы көбөйгөндө көрсөтүлөт.",
-    "goalMet": "Максат аткарылды"
+    "goalMet": "Максат аткарылды",
+    "courseCanDoListUnavailable": "Бул курстун {canDo} тизмеси азыр жеткиликтүү эмес. Бир аздан кийин кайра аракет кылып көрүңүз.",
+    "courseCanDoListUnreadable": "Бул курстун {canDo} тизмесин окууга мүмкүн эмес.",
+    "courseCanDoListMissing": "Бул курста {canDo} тизмеси жок.",
+    "confirmCourseQuestPrompt": "Аны бул курстун планынан, “{planName}” аркылуу орнотосузбу?",
+    "confirmCourseQuest": "Бул курс планын колдонуу"
 }

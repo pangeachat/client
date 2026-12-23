@@ -75,3 +75,23 @@ void putCopy(
   ),
   sender: sender,
 );
+
+/// Gives [room] its own Can-Do list, as every course has one: a course without
+/// one shows no Can-Dos (client#9828). [missions] maps each Can-Do to its
+/// activity ids; an empty list shows the quest entry's activities. Sent by
+/// [kTeacher], who joins the room's power levels at 100 without changing
+/// anyone else's, this account's included.
+void giveCourseItsList(Room room, Map<String, List<String>> missions) {
+  final ownId = room.client.userID;
+  final ownLevel = ownId == null ? null : room.getPowerLevelByUserId(ownId);
+  final levels = Map<String, dynamic>.from(
+    room.getState(EventTypes.RoomPowerLevels)?.content ?? const {},
+  );
+  levels['users'] = {
+    ...Map<String, dynamic>.from(levels['users'] as Map? ?? const {}),
+    if (ownId != null && ownLevel != null) ownId: ownLevel,
+    kTeacher: 100,
+  };
+  putState(room, EventTypes.RoomPowerLevels, levels);
+  putCopy(room, missions);
+}

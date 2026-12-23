@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP nakong ena",
     "sessionXpNotShown": "Ha ho XP e bontšitsoeng",
     "sessionXpBoardLoadFailed": "Ha hoa khoneha ho kenya XP ya bohle. XP ya moithuti e mong le e mong e tla hlaha hang ha a fumana e eketsehileng.",
-    "goalMet": "Sepheo se fihletsoe"
+    "goalMet": "Sepheo se fihletsoe",
+    "courseCanDoListUnavailable": "Lenane la {canDo} la thupelo ena ha le fumanehe hajoale. Leka hape ka mor'a nakoana.",
+    "courseCanDoListUnreadable": "Lenane la {canDo} la thupelo ena le ke ke la baloa.",
+    "courseCanDoListMissing": "Thupelo ena ha e na lenane la {canDo}.",
+    "confirmCourseQuestPrompt": "E hlophise ho tsoa morerong oa thupelo ena, “{planName}”?",
+    "confirmCourseQuest": "Sebelisa morero ona oa thupelo"
 }

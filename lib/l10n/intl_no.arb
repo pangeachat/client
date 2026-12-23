@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP denne økten",
     "sessionXpNotShown": "Ingen XP vist",
     "sessionXpBoardLoadFailed": "Kunne ikke laste alles XP. Hver elevs XP vises når de tjener mer.",
-    "goalMet": "Mål nådd"
+    "goalMet": "Mål nådd",
+    "courseCanDoListUnavailable": "Denne {canDo}-listen for kurset er ikke tilgjengelig akkurat nå. Prøv igjen om en liten stund.",
+    "courseCanDoListUnreadable": "Denne {canDo}-listen for kurset kan ikke leses.",
+    "courseCanDoListMissing": "Dette kurset har ingen «{canDo}»-liste.",
+    "confirmCourseQuestPrompt": "Vil du sette det opp fra kursplanen «{planName}»?",
+    "confirmCourseQuest": "Bruk denne kursplanen"
 }

@@ -10991,5 +10991,10 @@
     "sessionXpBoardTitle": "XP v tejto lekcii",
     "sessionXpNotShown": "XP sa nezobrazuje",
     "sessionXpBoardLoadFailed": "Nepodarilo sa načítať XP všetkých. XP každého študenta sa zobrazí, keď získa viac.",
-    "goalMet": "Cieľ splnený"
+    "goalMet": "Cieľ splnený",
+    "courseCanDoListUnavailable": "Zoznam {canDo} tohto kurzu momentálne nie je k dispozícii. Skúste to znova o chvíľu.",
+    "courseCanDoListUnreadable": "Zoznam {canDo} tohto kurzu sa nedá prečítať.",
+    "courseCanDoListMissing": "Tento kurz nemá zoznam {canDo}.",
+    "confirmCourseQuestPrompt": "Nastaviť ho z plánu tohto kurzu, „{planName}“?",
+    "confirmCourseQuest": "Použiť tento plán kurzu"
 }

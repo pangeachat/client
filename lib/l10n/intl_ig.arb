@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP nwetara na nnọkọ a",
     "sessionXpNotShown": "Egosighi XP ọ bụla",
     "sessionXpBoardLoadFailed": "Enweghị ike ibu XP onye ọ bụla. XP onye mmụta ọ bụla ga-apụta ozugbo ha nwetara karịa.",
-    "goalMet": "Ebumnuche emezuru"
+    "goalMet": "Ebumnuche emezuru",
+    "courseCanDoListUnavailable": "Ndepụta {canDo} nke nkuzi a adịghị ugbu a. Gbalịa ọzọ n'oge na-adịghị anya.",
+    "courseCanDoListUnreadable": "Enweghị ike ịgụ ndepụta {canDo} nke nkuzi a.",
+    "courseCanDoListMissing": "Ọmụmụ ihe a enweghị ndepụta {canDo}.",
+    "confirmCourseQuestPrompt": "Hazie ya site na atụmatụ ọmụmụ ihe a, “{planName}”?",
+    "confirmCourseQuest": "Jiri atụmatụ ọmụmụ ihe a"
 }

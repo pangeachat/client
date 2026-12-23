@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP o kēia kau",
     "sessionXpNotShown": "ʻAʻohe XP i hōʻike ʻia",
     "sessionXpBoardLoadFailed": "ʻAʻole hiki ke hoʻouka i ka XP o kēlā me kēia. E ʻike ʻia ka XP o kēlā me kēia haumāna ke loaʻa hou aku.",
-    "goalMet": "Ua hoʻokō ʻia ka pahuhopu"
+    "goalMet": "Ua hoʻokō ʻia ka pahuhopu",
+    "courseCanDoListUnavailable": "ʻAʻole loaʻa ka papa inoa {canDo} o kēia papa i kēia manawa. E hoʻāʻo hou ma hope koke iho.",
+    "courseCanDoListUnreadable": "ʻAʻole hiki ke heluhelu ʻia ka papa inoa {canDo} o kēia papa.",
+    "courseCanDoListMissing": "ʻAʻohe papa inoa {canDo} o kēia papa.",
+    "confirmCourseQuestPrompt": "E hoʻonohonoho mai ka hoʻolālā o kēia papa, “{planName}”?",
+    "confirmCourseQuest": "E hoʻohana i kēia hoʻolālā papa"
 }

@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "এই অধিবেশনত XP",
     "sessionXpNotShown": "কোনো XP দেখুওৱা হোৱা নাই",
     "sessionXpBoardLoadFailed": "সকলোৰে XP লোড কৰিব পৰা নগ'ল। প্ৰতিজন শিক্ষকে অধিক উপাৰ্জন কৰাৰ লগে লগে তেওঁলোকৰ XP দেখা যাব।",
-    "goalMet": "লক্ষ্য পূৰণ হ'ল"
+    "goalMet": "লক্ষ্য পূৰণ হ'ল",
+    "courseCanDoListUnavailable": "এই পাঠ্যক্ৰমৰ {canDo} তালিকা এতিয়া উপলব্ধ নহয়। অলপ পিছত আকৌ চেষ্টা কৰক।",
+    "courseCanDoListUnreadable": "এই পাঠ্যক্ৰমৰ {canDo} তালিকা পঢ়িব নোৱাৰি।",
+    "courseCanDoListMissing": "এই পাঠ্যক্ৰমত কোনো {canDo} তালিকা নাই।",
+    "confirmCourseQuestPrompt": "এই পাঠ্যক্ৰমৰ পৰিকল্পনা, “{planName}”ৰ পৰা ইয়াক ছেট আপ কৰিবনে?",
+    "confirmCourseQuest": "এই পাঠ্যক্ৰমৰ পৰিকল্পনা ব্যৱহাৰ কৰক"
 }

@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP sesi ini",
     "sessionXpNotShown": "Tiada XP ditunjukkan",
     "sessionXpBoardLoadFailed": "Tidak dapat memuatkan XP semua orang. XP setiap pelajar akan muncul setelah mereka memperoleh lebih banyak.",
-    "goalMet": "Matlamat tercapai"
+    "goalMet": "Matlamat tercapai",
+    "courseCanDoListUnavailable": "Senarai {canDo} kursus ini tidak tersedia sekarang. Cuba sebentar lagi.",
+    "courseCanDoListUnreadable": "Senarai {canDo} kursus ini tidak boleh dibaca.",
+    "courseCanDoListMissing": "Kursus ini tiada senarai {canDo}.",
+    "confirmCourseQuestPrompt": "Sediakannya daripada rancangan kursus ini, “{planName}”?",
+    "confirmCourseQuest": "Gunakan rancangan kursus ini"
 }

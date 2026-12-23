@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP í þessari lotu",
     "sessionXpNotShown": "Engin XP sýnd",
     "sessionXpBoardLoadFailed": "Ekki tókst að hlaða inn XP allra. XP hvers nemanda birtast þegar hann hefur unnið sér inn meira.",
-    "goalMet": "Markmiði náð"
+    "goalMet": "Markmiði náð",
+    "courseCanDoListUnavailable": "Verkefnalisti þessa námskeiðs ({canDo}) er ekki tiltækur núna. Reyndu aftur eftir smá stund.",
+    "courseCanDoListUnreadable": "Ekki er hægt að lesa verkefnalista þessa námskeiðs ({canDo}).",
+    "courseCanDoListMissing": "Þetta námskeið er ekki með {canDo} lista.",
+    "confirmCourseQuestPrompt": "Setja þetta upp úr námskeiðsáætlun þessa námskeiðs, „{planName}“?",
+    "confirmCourseQuest": "Nota þessa námskeiðsáætlun"
 }

@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP karong session",
     "sessionXpNotShown": "Walay XP nga gipakita",
     "sessionXpBoardLoadFailed": "Dili ma-load ang XP sa tanan. Ang matag learner makita kung makakuha sila og dugang.",
-    "goalMet": "Naabot ang tumong"
+    "goalMet": "Naabot ang tumong",
+    "courseCanDoListUnavailable": "Dili magamit ang listahan sa {canDo} aning kurso karon. Sulayi pag-usab sa makadiyot.",
+    "courseCanDoListUnreadable": "Dili mabasa ang listahan sa {canDo} aning kurso.",
+    "courseCanDoListMissing": "Kini nga kurso walay {canDo} listahan.",
+    "confirmCourseQuestPrompt": "I-set up kini gikan sa plano niining kurso, “{planName}”?",
+    "confirmCourseQuest": "Gamita kini nga plano sa kurso"
 }

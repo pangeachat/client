@@ -11003,5 +11003,10 @@
     "sessionXpBoardTitle": "今次嘅經驗值",
     "sessionXpNotShown": "冇顯示經驗值",
     "sessionXpBoardLoadFailed": "載入唔到大家嘅經驗值。每個學習者嘅經驗值喺佢哋賺到更多之後就會出現。",
-    "goalMet": "達到目標"
+    "goalMet": "達到目標",
+    "courseCanDoListUnavailable": "呢個課程嘅{canDo}清單暫時用唔到。請稍後再試。",
+    "courseCanDoListUnreadable": "呢個課程嘅{canDo}清單讀唔到。",
+    "courseCanDoListMissing": "呢個課程冇{canDo}清單。",
+    "confirmCourseQuestPrompt": "想喺呢個課程嘅計劃「{planName}」度設定？",
+    "confirmCourseQuest": "使用呢個課程計劃"
 }

@@ -10991,5 +10991,10 @@
     "sessionXpBoardTitle": "Sperto-poentoj en ĉi tiu sesio",
     "sessionXpNotShown": "Neniuj sperto-poentoj montritaj",
     "sessionXpBoardLoadFailed": "Ne eblis ŝargi la sperto-poentojn de ĉiuj. Tiuj de ĉiu lernanto aperas post kiam ili gajnas pli.",
-    "goalMet": "Celo atingita"
+    "goalMet": "Celo atingita",
+    "courseCanDoListUnavailable": "La {canDo} listo de ĉi tiu kurso ne disponeblas nun. Provu denove post momento.",
+    "courseCanDoListUnreadable": "La {canDo} listo de ĉi tiu kurso ne legeblas.",
+    "courseCanDoListMissing": "Ĉi tiu kurso ne havas liston de {canDo}.",
+    "confirmCourseQuestPrompt": "Ĉu agordi ĝin el la plano de ĉi tiu kurso, “{planName}”?",
+    "confirmCourseQuest": "Uzu ĉi tiun kursplanon"
 }

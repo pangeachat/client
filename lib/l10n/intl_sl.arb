@@ -10991,5 +10991,10 @@
     "sessionXpBoardTitle": "XP v tej seji",
     "sessionXpNotShown": "Ni prikazanega XP-ja",
     "sessionXpBoardLoadFailed": "Ni bilo mogoče naložiti XP-ja vseh. XP vsakega učenca se prikaže, ko ga zasluži več.",
-    "goalMet": "Cilj dosežen"
+    "goalMet": "Cilj dosežen",
+    "courseCanDoListUnavailable": "Seznam {canDo} za ta tečaj trenutno ni na voljo. Poskusite znova čez trenutek.",
+    "courseCanDoListUnreadable": "Seznama {canDo} za ta tečaj ni mogoče prebrati.",
+    "courseCanDoListMissing": "Ta tečaj nima seznama {canDo}.",
+    "confirmCourseQuestPrompt": "Nastavi ga iz načrta tega tečaja, »{planName}«?",
+    "confirmCourseQuest": "Uporabi ta načrt tečaja"
 }

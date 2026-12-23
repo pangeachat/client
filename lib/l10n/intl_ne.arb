@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "यस सत्रको XP",
     "sessionXpNotShown": "कुनै XP देखाइएको छैन",
     "sessionXpBoardLoadFailed": "सबैको XP लोड गर्न सकिएन। प्रत्येक सिक्नेको XP उनीहरूले थप कमाए पछि देखिनेछ।",
-    "goalMet": "लक्ष्य पूरा भयो"
+    "goalMet": "लक्ष्य पूरा भयो",
+    "courseCanDoListUnavailable": "यस कोर्सको {canDo} सूची अहिले उपलब्ध छैन। एकैछिनमा फेरि प्रयास गर्नुहोस्।",
+    "courseCanDoListUnreadable": "यस कोर्सको {canDo} सूची पढ्न सकिँदैन।",
+    "courseCanDoListMissing": "यो कोर्समा {canDo} सूची छैन।",
+    "confirmCourseQuestPrompt": "यस कोर्सको योजना, “{planName}” बाट सेटअप गर्ने?",
+    "confirmCourseQuest": "यो कोर्स योजना प्रयोग गर्नुहोस्"
 }

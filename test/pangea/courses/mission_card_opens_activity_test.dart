@@ -174,6 +174,7 @@ void main() {
       PangeaEventTypes.coursePlan,
       CoursePlanEvent(uuid: 'quest-1', l2: 'es').toJson(),
     );
+    putCopy(room, {'lo-1': [], 'lo-2': []});
     // The session rooms the course lists, as synapse makes a discussion's.
     for (final id in sessionRoomIds) {
       room.setState(

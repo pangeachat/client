@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "بۇ قېتىملىق دەرسلىكتىكى XP نومۇرى",
     "sessionXpNotShown": "XP نومۇرى كۆرسىتىلمىدى",
     "sessionXpBoardLoadFailed": "ھەممە ئادەمنىڭ XP نومۇرىنى يۈكلىگىلى بولمىدى. ھەر بىر ئۆگەنگۈچىنىڭ نومۇرى ئۇلار تېخىمۇ كۆپ نومۇرغا ئېرىشكەندە كۆرسىتىلىدۇ.",
-    "goalMet": "نىشانغا يەتتىڭىز"
+    "goalMet": "نىشانغا يەتتىڭىز",
+    "courseCanDoListUnavailable": "بۇ دەرسلىكنىڭ {canDo} تىزىملىكى ھازىر تەمىنلەنمىدى. ئازراق تۇرۇپ قايتا سىناڭ.",
+    "courseCanDoListUnreadable": "بۇ دەرسلىكنىڭ {canDo} تىزىملىكىنى ئوقۇغىلى بولمىدى.",
+    "courseCanDoListMissing": "بۇ دەرسلىكنىڭ {canDo} تىزىملىكى يوق.",
+    "confirmCourseQuestPrompt": "بۇ دەرسلىكنىڭ پىلانى، «{planName}» دىن تەڭشەمسىز؟",
+    "confirmCourseQuest": "بۇ دەرسلىك پىلانىنى ئىشلىتىڭ"
 }

@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart' hide Result;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
@@ -117,6 +118,7 @@ void main() {
       PangeaEventTypes.coursePlan,
       CoursePlanEvent(uuid: 'quest-1', l2: 'es').toJson(),
     );
+    giveCourseItsList(room, {'lo-1': [], 'lo-2': []});
     client.rooms.add(room);
     // The learner's XP is read, as it is long before they open a card.
     MissionXpCache.instance.seed();
@@ -135,9 +137,16 @@ void main() {
   testWidgets('its first frame draws the circles the bar already read', (
     tester,
   ) async {
-    // The bar's read of its course.
+    // The bar's read of its course, through the course's own list.
+    final rules = room.courseListRules;
     await tester.runAsync(
-      () => QuestRepo.outline('quest-1', courseRoomId: spaceId),
+      () => QuestRepo.outline(
+        'quest-1',
+        courseRoomId: spaceId,
+        courseLoIds: rules.missions!.allLoIds,
+        copyRevision: rules.revision,
+        activityIds: rules.activityIds,
+      ),
     );
 
     tester.view.physicalSize = const Size(1280, 800);

@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP ក្នុង​វគ្គ​នេះ",
     "sessionXpNotShown": "មិន​បាន​បង្ហាញ XP ទេ",
     "sessionXpBoardLoadFailed": "មិន​អាច​ផ្ទុក XP របស់​អ្នក​រាល់​គ្នា​បាន​ទេ។ XP របស់​អ្នក​សិក្សា​ម្នាក់ៗ​នឹង​បង្ហាញ​នៅ​ពេល​ដែល​ពួក​គេ​ទទួល​បាន​ច្រើន​ទៀត។",
-    "goalMet": "សម្រេចគោលដៅ"
+    "goalMet": "សម្រេចគោលដៅ",
+    "courseCanDoListUnavailable": "បញ្ជី {canDo} នៃវគ្គសិក្សានេះមិនមានទេឥឡូវនេះ។ សូមព្យាយាមម្ដងទៀតនៅពេលក្រោយ។",
+    "courseCanDoListUnreadable": "បញ្ជី {canDo} នៃវគ្គសិក្សានេះមិនអាចអានបានទេ។",
+    "courseCanDoListMissing": "វគ្គសិក្សានេះគ្មានបញ្ជី {canDo} ទេ។",
+    "confirmCourseQuestPrompt": "រៀបចំវាពីផែនការវគ្គសិក្សានេះ “{planName}” មែនទេ?",
+    "confirmCourseQuest": "ប្រើផែនការវគ្គសិក្សានេះ"
 }

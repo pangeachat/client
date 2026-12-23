@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP в тази сесия",
     "sessionXpNotShown": "Няма показано XP",
     "sessionXpBoardLoadFailed": "Не може да се зареди XP на всички. XP на всеки обучаем се показва, след като спечели повече.",
-    "goalMet": "Целта е постигната"
+    "goalMet": "Целта е постигната",
+    "courseCanDoListUnavailable": "Списъкът {canDo} на този курс не е наличен в момента. Опитайте отново след малко.",
+    "courseCanDoListUnreadable": "Списъкът {canDo} на този курс не може да бъде прочетен.",
+    "courseCanDoListMissing": "Този курс няма списък с {canDo}.",
+    "confirmCourseQuestPrompt": "Да го настроите от плана на този курс, „{planName}“?",
+    "confirmCourseQuest": "Използвайте този план на курса"
 }

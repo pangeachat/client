@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "የዚህ ክፍለ ጊዜ XP",
     "sessionXpNotShown": "ምንም XP አልታየም",
     "sessionXpBoardLoadFailed": "የሁሉም ተማሪዎች XP መጫን አልተቻለም። እያንዳንዱ ተማሪ ተጨማሪ ሲያገኝ ይታያል።",
-    "goalMet": "ግብ ተሳክቷል"
+    "goalMet": "ግብ ተሳክቷል",
+    "courseCanDoListUnavailable": "የዚህ ኮርስ {canDo} ዝርዝር በአሁኑ ጊዜ አይገኝም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
+    "courseCanDoListUnreadable": "የዚህ ኮርስ {canDo} ዝርዝር ሊነበብ አይችልም።",
+    "courseCanDoListMissing": "ይህ ኮርስ የ{canDo} ዝርዝር የለውም።",
+    "confirmCourseQuestPrompt": "ከዚህ ኮርስ እቅድ፣ “{planName}” ያዘጋጁት?",
+    "confirmCourseQuest": "ይህን የኮርስ እቅድ ተጠቀም"
 }

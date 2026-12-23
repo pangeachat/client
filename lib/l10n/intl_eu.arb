@@ -10052,5 +10052,10 @@
     "sessionXpBoardTitle": "Saio honetako esperientzia-puntuak",
     "sessionXpNotShown": "Ez da esperientzia-puntuarik erakusten",
     "sessionXpBoardLoadFailed": "Ezin izan dira guztien esperientzia-puntuak kargatu. Ikasle bakoitzarenak gehiago irabazi ahala agertuko dira.",
-    "goalMet": "Helburua lortuta"
+    "goalMet": "Helburua lortuta",
+    "courseCanDoListUnavailable": "Ikastaro honen {canDo} zerrenda ez dago eskuragarri une honetan. Saiatu berriro pixka bat barru.",
+    "courseCanDoListUnreadable": "Ikastaro honen {canDo} zerrenda ezin da irakurri.",
+    "courseCanDoListMissing": "Ikastaro honek ez du {canDo} zerrendarik.",
+    "confirmCourseQuestPrompt": "Konfiguratu ikastaro honen planetik, “{planName}”?",
+    "confirmCourseQuest": "Erabili ikastaro-plan hau"
 }

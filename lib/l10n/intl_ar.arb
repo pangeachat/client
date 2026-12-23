@@ -10355,5 +10355,10 @@
     "sessionXpBoardTitle": "نقاط الخبرة في هذه الجلسة",
     "sessionXpNotShown": "لم يتم عرض نقاط الخبرة",
     "sessionXpBoardLoadFailed": "تعذر تحميل نقاط خبرة الجميع. تظهر نقاط خبرة كل متعلم بمجرد حصوله على المزيد.",
-    "goalMet": "تم تحقيق الهدف"
+    "goalMet": "تم تحقيق الهدف",
+    "courseCanDoListUnavailable": "قائمة {canDo} لهذه الدورة غير متاحة حاليًا. حاول مرة أخرى بعد قليل.",
+    "courseCanDoListUnreadable": "لا يمكن قراءة قائمة {canDo} لهذه الدورة.",
+    "courseCanDoListMissing": "لا يحتوي هذا الكورس على قائمة {canDo}.",
+    "confirmCourseQuestPrompt": "هل تريد إعداده من خطة هذا الكورس، «{planName}»؟",
+    "confirmCourseQuest": "استخدم خطة الكورس هذه"
 }

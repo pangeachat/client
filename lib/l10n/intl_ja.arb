@@ -10815,5 +10815,10 @@
     "sessionXpBoardTitle": "今回のセッションのXP",
     "sessionXpNotShown": "XPは表示されていません",
     "sessionXpBoardLoadFailed": "全員のXPを読み込めませんでした。各学習者のXPは、獲得すると表示されます。",
-    "goalMet": "目標達成"
+    "goalMet": "目標達成",
+    "courseCanDoListUnavailable": "このコースの{canDo}リストは現在利用できません。しばらくしてからもう一度お試しください。",
+    "courseCanDoListUnreadable": "このコースの{canDo}リストは読み取れません。",
+    "courseCanDoListMissing": "このコースには{canDo}リストがありません。",
+    "confirmCourseQuestPrompt": "このコースのプラン「{planName}」から設定しますか？",
+    "confirmCourseQuest": "このコースプランを使用"
 }

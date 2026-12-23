@@ -46,7 +46,7 @@ How a learner's progress through a course's Can-Dos is shown. The org [Can-Do pr
 
 ## Which activities a Can-Do shows
 
-- A course with its own Can-Do list shows that list's activities ([content lifecycle](../../../.github/.github/instructions/content-lifecycle.instructions.md#course-spaces)). A course never shows the quest in place of its own list. Not built yet ([pangeachat/client#9828](https://github.com/pangeachat/client/issues/9828)): a course with no list of its own, or one that cannot be read, still shows for each Can-Do the course's pins, else what [its quest entry shows](../../../.github/.github/instructions/quests.instructions.md#each-entry-in-the-can-do-sequence). A course preview shows the course's list.
-- Pins or a selection naming none of the Can-Do's activities are ignored, so a Can-Do can always be completed.
-- A Can-Do's note is the course list's, or the plan's while the course has no list.
+- A course shows its own Can-Do list's activities ([content lifecycle](../../../.github/.github/instructions/content-lifecycle.instructions.md#course-spaces)). A course with no list it can read shows no Can-Dos and says so; once the app is sure, an admin is asked to confirm the course's quest, which rebuilds the list. A course preview shows the course's list.
+- A list naming none of a Can-Do's activities shows what [its quest entry shows](../../../.github/.github/instructions/quests.instructions.md#each-entry-in-the-can-do-sequence), so a Can-Do can always be completed.
+- A Can-Do's note is the course list's.
 - The course's map shows the same activities. The world map is never filtered by a course's choices.

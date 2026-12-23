@@ -253,7 +253,8 @@ void main() {
     expect(find.text('1 activity'), findsOneWidget);
   });
 
-  testWidgets("the course's activity pin narrows the count", (tester) async {
+  testWidgets("a course with no list of its own counts none of the quest's "
+      'activities (#9828)', (tester) async {
     seedCourseRoom({
       'lo-1': ['a', 'b'],
     });
@@ -266,10 +267,7 @@ void main() {
       courseRoomId: spaceId,
     );
 
-    // lo-1 pinned to two of its three, lo-2 unpinned and so unrestricted — a
-    // count that matches neither the Mission count (2) nor the unpinned
-    // activity count (5).
-    expect(find.text('4 activities'), findsOneWidget);
+    expect(find.text('0 activities'), findsOneWidget);
   });
 
   testWidgets("the course's own copy sets the count, not its pins", (
@@ -298,7 +296,7 @@ void main() {
     expect(find.text('4 activities'), findsOneWidget);
   });
 
-  testWidgets("a non-admin's copy is ignored: the pins still count", (
+  testWidgets("a non-admin's copy is a damaged list: nothing counts (#9828)", (
     tester,
   ) async {
     seedCourseRoom({
@@ -309,7 +307,6 @@ void main() {
     putCopy(room, {
       'lo-2': ['d'],
     }, sender: kStudent);
-    // A valid copy would count 1; the pin counts 1 + 2.
     await pumpChips(
       tester,
       outline([
@@ -319,7 +316,7 @@ void main() {
       courseRoomId: spaceId,
     );
 
-    expect(find.text('3 activities'), findsOneWidget);
+    expect(find.text('0 activities'), findsOneWidget);
   });
 
   testWidgets('a preview with no course room counts what the quest holds', (
@@ -357,24 +354,22 @@ void main() {
     expect(find.text('3 activities'), findsOneWidget);
   });
 
-  testWidgets("a preview of a course with no list counts the course's pins", (
-    tester,
-  ) async {
-    await pumpChips(
-      tester,
-      outline([
-        group('lo-1', ['a', 'b', 'c']),
-        group('lo-2', ['d', 'e']),
-      ]),
-      listRules: const CourseListRules(
-        pins: {
-          'lo-1': ['a'],
-        },
-      ),
-    );
+  testWidgets(
+    "a preview of a course whose list can't be read counts none of the "
+    "quest's activities (#9828)",
+    (tester) async {
+      await pumpChips(
+        tester,
+        outline([
+          group('lo-1', ['a', 'b', 'c']),
+          group('lo-2', ['d', 'e']),
+        ]),
+        listRules: const CourseListRules.unreadable(CourseListProblem.damaged),
+      );
 
-    expect(find.text('3 activities'), findsOneWidget);
-  });
+      expect(find.text('0 activities'), findsOneWidget);
+    },
+  );
 
   // #9129 — on a narrow course tile the member count wrapped as its own
   // block beside the course chips, centered against them instead of lined up.

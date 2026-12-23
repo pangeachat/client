@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP tamin'ity fotoam-pianarana ity",
     "sessionXpNotShown": "Tsy misy XP aseho",
     "sessionXpBoardLoadFailed": "Tsy afaka nampiditra ny XP-n'ny tsirairay. Hiseho ny an'ny mpianatra tsirairay rehefa mahazo bebe kokoa izy ireo.",
-    "goalMet": "Tanjona tratra"
+    "goalMet": "Tanjona tratra",
+    "courseCanDoListUnavailable": "Tsy misy amin'izao fotoana izao ny lisitry ny {canDo} an'ity taranja ity. Andramo indray afaka fotoana fohy.",
+    "courseCanDoListUnreadable": "Tsy azo vakiana ny lisitry ny {canDo} an'ity taranja ity.",
+    "courseCanDoListMissing": "Tsy misy lisitra {canDo} ity taranja ity.",
+    "confirmCourseQuestPrompt": "Halamina avy amin'ny drafitr'ity taranja ity ve, “{planName}”?",
+    "confirmCourseQuest": "Ampiasao ity drafitra taranja ity"
 }

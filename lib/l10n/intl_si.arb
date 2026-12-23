@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "මෙම සැසියේ XP",
     "sessionXpNotShown": "XP නොපෙන්වයි",
     "sessionXpBoardLoadFailed": "සියලු දෙනාගේ XP පූරණය කිරීමට නොහැකි විය. එක් එක් ඉගෙනුම්කරුගේ XP ඔවුන් වැඩිපුර උපයාගත් පසු දිස්වේ.",
-    "goalMet": "ඉලක්කය සපුරා ඇත"
+    "goalMet": "ඉලක්කය සපුරා ඇත",
+    "courseCanDoListUnavailable": "මෙම පාඨමාලාවේ {canDo} ලැයිස්තුව දැනට නොමැත. මොහොතකින් නැවත උත්සාහ කරන්න.",
+    "courseCanDoListUnreadable": "මෙම පාඨමාලාවේ {canDo} ලැයිස්තුව කියවිය නොහැක.",
+    "courseCanDoListMissing": "මෙම පාඨමාලාවට {canDo} ලැයිස්තුවක් නොමැත.",
+    "confirmCourseQuestPrompt": "මෙම පාඨමාලාවේ සැලැස්ම, “{planName}” වෙතින් එය සකසන්නද?",
+    "confirmCourseQuest": "මෙම පාඨමාලා සැලැස්ම භාවිතා කරන්න"
 }

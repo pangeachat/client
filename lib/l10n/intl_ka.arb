@@ -10946,5 +10946,10 @@
     "sessionXpBoardTitle": "XP ამ სესიაზე",
     "sessionXpNotShown": "XP არ არის ნაჩვენები",
     "sessionXpBoardLoadFailed": "ვერ მოხერხდა ყველას XP-ის ჩატვირთვა. თითოეული მოსწავლის XP გამოჩნდება, როგორც კი მეტს გამოიმუშავებენ.",
-    "goalMet": "მიზანი მიღწეულია"
+    "goalMet": "მიზანი მიღწეულია",
+    "courseCanDoListUnavailable": "ამ კურსის {canDo} სია ამჟამად მიუწვდომელია. სცადეთ მოგვიანებით.",
+    "courseCanDoListUnreadable": "ამ კურსის {canDo} სიის წაკითხვა შეუძლებელია.",
+    "courseCanDoListMissing": "ამ კურსს არ აქვს {canDo} სია.",
+    "confirmCourseQuestPrompt": "დავაყენო ამ კურსის გეგმიდან, „{planName}“?",
+    "confirmCourseQuest": "გამოიყენე ეს კურსის გეგმა"
 }

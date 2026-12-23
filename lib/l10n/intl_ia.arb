@@ -10982,5 +10982,10 @@
     "sessionXpBoardTitle": "XP de iste session",
     "sessionXpNotShown": "Nulle XP monstrate",
     "sessionXpBoardLoadFailed": "Non poteva cargar le XP de cata persona. Le XP de cata apprenditor appare un vice que illes gania plus.",
-    "goalMet": "Objectivo attingite"
+    "goalMet": "Objectivo attingite",
+    "courseCanDoListUnavailable": "Le lista {canDo} de iste curso non es disponibile nunc. Reprova in un momento.",
+    "courseCanDoListUnreadable": "Le lista {canDo} de iste curso non pote esser legite.",
+    "courseCanDoListMissing": "Iste curso non ha un lista de {canDo}.",
+    "confirmCourseQuestPrompt": "Configurar lo del plano de iste curso, “{planName}”?",
+    "confirmCourseQuest": "Usar iste plano de curso"
 }

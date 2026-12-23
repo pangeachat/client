@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP i tēnei wāhanga",
     "sessionXpNotShown": "Kāore he XP i whakaaturia",
     "sessionXpBoardLoadFailed": "Kāore i taea te uta i ngā XP a te katoa. Ka puta ngā XP a ia ākonga ina whiwhi anō rātou.",
-    "goalMet": "Kua tutuki te whāinga"
+    "goalMet": "Kua tutuki te whāinga",
+    "courseCanDoListUnavailable": "Kāore i te wātea te rārangi {canDo} o tēnei akoranga i tēnei wā. Ngana anō ākuanei.",
+    "courseCanDoListUnreadable": "Kāore e taea te pānui te rārangi {canDo} o tēnei akoranga.",
+    "courseCanDoListMissing": "Kāore he rārangi {canDo} o tēnei akoranga.",
+    "confirmCourseQuestPrompt": "Me whakarite mai i te mahere o tēnei akoranga, “{planName}”?",
+    "confirmCourseQuest": "Whakamahia tēnei mahere akoranga"
 }

@@ -7403,5 +7403,10 @@
     "sessionXpBoardTitle": "XP phiên này",
     "sessionXpNotShown": "Không hiển thị XP",
     "sessionXpBoardLoadFailed": "Không thể tải XP của mọi người. XP của mỗi người học sẽ hiển thị khi họ kiếm được nhiều hơn.",
-    "goalMet": "Đã đạt mục tiêu"
+    "goalMet": "Đã đạt mục tiêu",
+    "courseCanDoListUnavailable": "Danh sách {canDo} của khóa học này hiện không khả dụng. Vui lòng thử lại sau.",
+    "courseCanDoListUnreadable": "Không thể đọc danh sách {canDo} của khóa học này.",
+    "courseCanDoListMissing": "Khóa học này không có danh sách {canDo}.",
+    "confirmCourseQuestPrompt": "Thiết lập từ kế hoạch của khóa học này, “{planName}”?",
+    "confirmCourseQuest": "Sử dụng kế hoạch khóa học này"
 }

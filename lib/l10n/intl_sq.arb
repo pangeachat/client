@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "Përvoja në këtë sesion",
     "sessionXpNotShown": "Asnjë përvojë e shfaqur",
     "sessionXpBoardLoadFailed": "Nuk mund të ngarkohej përvoja e të gjithëve. Përvoja e çdo nxënësi shfaqet pasi ata fitojnë më shumë.",
-    "goalMet": "Qëllimi u arrit"
+    "goalMet": "Qëllimi u arrit",
+    "courseCanDoListUnavailable": "Lista {canDo} e këtij kursi nuk është e disponueshme tani. Provoni sërish pas pak.",
+    "courseCanDoListUnreadable": "Lista {canDo} e këtij kursi nuk mund të lexohet.",
+    "courseCanDoListMissing": "Ky kurs nuk ka listë {canDo}.",
+    "confirmCourseQuestPrompt": "Ta konfiguroni nga plani i këtij kursi, “{planName}”?",
+    "confirmCourseQuest": "Përdorni këtë plan kursi"
 }

@@ -2690,5 +2690,10 @@
     "sessionXpBoardTitle": "XP kipindi hiki",
     "sessionXpNotShown": "Hakuna XP iliyoonyeshwa",
     "sessionXpBoardLoadFailed": "Imeshindwa kupakia XP ya kila mtu. Kila mwanafunzi anaonekana mara tu anapopata zaidi.",
-    "goalMet": "Lengo limefikiwa"
+    "goalMet": "Lengo limefikiwa",
+    "courseCanDoListUnavailable": "Orodha ya {canDo} ya kozi hii haipatikani kwa sasa. Jaribu tena baada ya muda mfupi.",
+    "courseCanDoListUnreadable": "Orodha ya {canDo} ya kozi hii haiwezi kusomwa.",
+    "courseCanDoListMissing": "Kozi hii haina orodha ya {canDo}.",
+    "confirmCourseQuestPrompt": "Iweke kutoka kwenye mpango wa kozi hii, “{planName}”?",
+    "confirmCourseQuest": "Tumia mpango huu wa kozi"
 }
