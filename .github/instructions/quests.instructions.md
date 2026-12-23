@@ -21,7 +21,7 @@ How a learner's progress through a course's Can-Dos is shown. The org [Can-Do pr
 - A **goal diamond** marks one activity goal: outlined while open, gold once earned.
 - Diamonds show while a learner plays, in the session's goal header and the start page's role cards. Anywhere else, a session or an activity shows the XP it earned and counts no goals. Goals are suggested, like the target vocab, so a session that leaves some open is not a failed one, and a best-session diamond count undersold a replayed activity.
 
-**Intended — not yet implemented:** today a star marks a Can-Do completed in a course, the analytics bar counts the Can-Dos completed in joined courses, and the Can-Dos page's session rows and course member cards still count goals.
+**Intended — not yet implemented:** today the Can-Dos page's session rows and course member cards still count goals.
 
 <a id="what-fills-a-can-do"></a>
 

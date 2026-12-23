@@ -22,7 +22,7 @@ Top to bottom, for the Can-Do on show:
 
 1. The Can-Do's number, the teacher's due date, and **Practice** with the Can-Do's word count, which opens [practice on its words](practice-exercises.instructions.md#objective-practice). The course's note sits below.
 2. Its star and statement, linking to the Can-Do's detail page.
-3. The Conversation and Practice legend and a bar of XP toward the star.
+3. The Conversation and Practice legend and a bar of XP toward what the course asks for.
 4. **Play**, the page's one solid button, pulsing while the Can-Do is unfinished. It opens the activity row's first card. Its label says whether it continues a session the learner is in, starts the next activity or replays a finished one.
 5. The activity row.
 
