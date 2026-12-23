@@ -330,6 +330,56 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the save landing eases its line in, with no jump', (
+    tester,
+  ) async {
+    final room = activityRoom();
+    setCard(room, learner, card(learner, 'You ordered well.'));
+    final l10n = await pump(tester, room);
+
+    double height() => tester.getSize(find.byType(ActivitySummaryCards)).height;
+    final before = height();
+    expect(find.byType(TextButton), findsNothing);
+
+    // The save archives the learner's role.
+    setState(
+      room,
+      PangeaEventTypes.activityRole,
+      '',
+      ActivityRolesModel({
+        'role1': ActivityRoleModel(
+          id: 'role1',
+          userId: learner,
+          role: 'Customer',
+          finishedAt: DateTime.utc(2026),
+          archivedAt: DateTime.utc(2026, 1, 1, 14),
+        ),
+        'role2': ActivityRoleModel(
+          id: 'role2',
+          userId: coursemate,
+          role: 'Barista',
+        ),
+      }).toJson(),
+    );
+    client.onRoomState.add((
+      roomId: roomId,
+      state: room.getState(PangeaEventTypes.activityRole)!,
+    ));
+    await tester.pump();
+    await tester.pump();
+
+    expect(
+      find.textContaining(l10n.activitySavedTo('').trim()),
+      findsOneWidget,
+    );
+    expect(height(), before);
+    await tester.pump(FluffyThemes.animationDuration ~/ 2);
+    final midway = height();
+    await tester.pumpAndSettle();
+    expect(midway, greaterThan(before));
+    expect(height(), greaterThan(midway));
+  });
+
   testWidgets('a failed card offers a retry where the card would be', (
     tester,
   ) async {

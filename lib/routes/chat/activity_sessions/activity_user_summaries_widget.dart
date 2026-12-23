@@ -132,6 +132,15 @@ class _SummaryBlock extends StatelessWidget {
       if (groupSummary != null) Text(groupSummary, textAlign: TextAlign.center),
     ];
 
+    final savedFoot = Column(
+      spacing: 12.0,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ActivitySavedNotice(room: room),
+        ActivityPracticeButton(room: room),
+      ],
+    );
+
     return Center(
       child: Stack(
         children: [
@@ -169,8 +178,19 @@ class _SummaryBlock extends StatelessWidget {
                   selected: selected,
                   activityController: activityController,
                 ),
-                ActivitySavedNotice(room: room),
-                ActivityPracticeButton(room: room),
+                // The save lands partway through the wait for the card, so its
+                // line and button ease in instead of pushing the summary up in
+                // one step (#9414). No AnimatedSize with reduced motion: see
+                // the card's place below.
+                if (reduceMotionOf(context))
+                  savedFoot
+                else
+                  AnimatedSize(
+                    alignment: Alignment.topCenter,
+                    duration: FluffyThemes.animationDuration,
+                    curve: FluffyThemes.animationCurve,
+                    child: savedFoot,
+                  ),
               ],
             ),
           ),
