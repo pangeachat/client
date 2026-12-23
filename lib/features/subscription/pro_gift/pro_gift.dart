@@ -47,7 +47,9 @@ class ProGift {
     return endsAt == null
         ? l10n.proGiftNoEnd
         : l10n.proGiftUntil(
-            DateFormat.yMMMd(l10n.localeName).format(endsAt.toLocal()),
+            // The same day the plan card shows, which does not convert the
+            // server's time either.
+            DateFormat.yMMMd(l10n.localeName).format(endsAt),
           );
   }
 }

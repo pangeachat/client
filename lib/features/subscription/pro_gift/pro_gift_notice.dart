@@ -115,6 +115,9 @@ class ProGiftDialog extends StatelessWidget {
                 children: [
                   Flexible(
                     child: SingleChildScrollView(
+                      // The route's primary scroll view, so the arrow and
+                      // page keys scroll the cards with focus on the button.
+                      primary: true,
                       // Names the dialog for a screen reader when it opens,
                       // except on iOS, as in AlertDialog.
                       child: Semantics(

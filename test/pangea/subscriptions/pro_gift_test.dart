@@ -15,6 +15,7 @@ import 'package:fluffychat/features/subscription/pro_gift/pro_gift_announcements
 import 'package:fluffychat/features/subscription/pro_gift/pro_gift_notice.dart';
 import 'package:fluffychat/features/subscription/repo_v2/subscription_status_response.dart';
 import 'package:fluffychat/features/subscription/widgets/pro_features_card.dart';
+import 'package:fluffychat/features/subscription/widgets/star_background.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/onboarding/account_updater.dart';
@@ -307,14 +308,61 @@ void main() {
       expect(find.text('A gift from your teacher'), findsOneWidget);
       expect(
         // The date is written the way the reader's language writes it.
-        find.text(
-          'Yours until ${DateFormat.yMMMd('en').format(ends.toLocal())}',
-        ),
+        find.text('Yours until ${DateFormat.yMMMd('en').format(ends)}'),
         findsOneWidget,
       );
       expect(find.text('A gift from Pangea Chat'), findsOneWidget);
       expect(find.text('Yours to keep, with no end date'), findsOneWidget);
       expect(find.widgetWithText(ElevatedButton, 'Got it!'), findsOneWidget);
+    });
+
+    testWidgets('the dialog shows the same cards as the signup page, over '
+        'the star art', (tester) async {
+      await tester.pumpWidget(app(Scaffold(body: ProGiftDialog(gifts: gifts))));
+      await tester.pump(Duration.zero);
+      await tester.pump(Duration.zero);
+
+      final dialog = find.byType(ProGiftDialog);
+      expect(
+        find.descendant(of: dialog, matching: find.byType(StarBackground)),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: dialog, matching: find.byType(ProGiftCards)),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: dialog, matching: find.byType(ProFeaturesCard)),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('on a short screen the button stays in sight and the keyboard '
+        'scrolls the cards', (tester) async {
+      tester.view.physicalSize = const Size(667, 320);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(app(Scaffold(body: ProGiftDialog(gifts: gifts))));
+      await tester.pump(Duration.zero);
+      await tester.pump(Duration.zero);
+
+      final button = tester.getRect(
+        find.widgetWithText(ElevatedButton, 'Got it!'),
+      );
+      expect(button.top, greaterThanOrEqualTo(0));
+      expect(button.bottom, lessThanOrEqualTo(320));
+
+      final scrollable = tester.state<ScrollableState>(
+        find.descendant(
+          of: find.byType(ProGiftDialog),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      expect(scrollable.position.maxScrollExtent, greaterThan(0));
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+      await tester.pumpAndSettle();
+      expect(scrollable.position.pixels, greaterThan(0));
     });
 
     testWidgets('onboarding shows the notice with confetti and the Pro '
