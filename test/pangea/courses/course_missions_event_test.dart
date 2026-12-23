@@ -468,6 +468,21 @@ void main() {
       });
     });
 
+    test('a first plan keeps a number the space already has, as on a retry '
+        'after the plan failed to save', () async {
+      final room = space(ownLevel: 100, planId: null);
+      putState(room, PangeaEventTypes.teacherMode, {
+        'enabled': false,
+        'xp_to_complete_objective': 5000,
+      }, sender: self);
+      await replacePlan(room);
+      expect(
+        server.log,
+        isNot(contains('put ${PangeaEventTypes.teacherMode}')),
+      );
+      expect(planWrites(), isNotEmpty);
+    });
+
     for (final hasOldCopy in [true, false]) {
       test('replacing the plan when the new quest\'s list cannot be read '
           'writes nothing, so the course keeps its quest'
