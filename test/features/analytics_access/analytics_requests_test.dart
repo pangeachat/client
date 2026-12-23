@@ -1,17 +1,21 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/pangea/spaces/space_constants.dart';
+import 'package:fluffychat/routes/analytics/analytics_page_constants.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_catch_up.dart';
 import 'package:fluffychat/utils/client_manager.dart';
 import '../../pangea/get_test_client.dart';
@@ -67,13 +71,22 @@ void main() {
 
   setUpAll(() {
     dotenv.testLoad(fileInput: 'BOT_NAME=@bot:example.org');
-    // The dialog's picture and the languages store want a folder.
+    // The languages store wants a folder.
     final directory = Directory.systemTemp.createTempSync('requests');
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
           const MethodChannel('plugins.flutter.io/path_provider'),
           (_) async => directory.path,
         );
+    // The dialog's picture stays loading, so no test reads the image files the
+    // app keeps on disk: on Linux, as in CI, a finished read schedules their
+    // cleanup, a timer that outlives the test.
+    imageCache.putIfAbsent(
+      CachedNetworkImageProvider(
+        '${AppConfig.assetsBaseURL}/${AnalyticsPageConstants.dinoBotFileName}',
+      ),
+      () => OneFrameImageStreamCompleter(Completer<ImageInfo>().future),
+    );
   });
 
   setUp(() async {
