@@ -1043,7 +1043,8 @@ class QuestLoadErrorView extends StatelessWidget {
   final Object error;
   final bool showAddCourse;
 
-  /// Loads again, for a course whose list is not there yet; null offers none.
+  /// Loads again after a failure that may pass, such as a lost connection or a
+  /// list that is not there yet; null offers none.
   final VoidCallback? onRetry;
 
   /// Rebuilds the course's Can-Do list from the quest its admin confirmed;
@@ -1178,25 +1179,23 @@ class QuestLoadErrorView extends StatelessWidget {
       );
     }
 
-    if (error is CourseListUnreadableException) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 12.0,
-            children: [
-              ErrorIndicator(message: error.message(l10n)),
-              if (onRetry != null)
-                TextButton(onPressed: onRetry, child: Text(l10n.tryAgain)),
-            ],
-          ),
-        ),
-      );
-    }
-
     return Center(
-      child: ErrorIndicator(message: error.toLocalizedString(context)),
+      child: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 12.0,
+          children: [
+            ErrorIndicator(
+              message: error is CourseListUnreadableException
+                  ? error.message(l10n)
+                  : error.toLocalizedString(context),
+            ),
+            if (onRetry != null)
+              TextButton(onPressed: onRetry, child: Text(l10n.tryAgain)),
+          ],
+        ),
+      ),
     );
   }
 }
