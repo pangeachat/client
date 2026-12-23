@@ -2474,7 +2474,6 @@
     "discussionStartIt": "Осы талқылауды бірінші болып бастаңыз",
     "discussionRemoved": "Бұл талқылауға қосыла алмайсыз.",
     "discussionJoinArriving": "Сіз кірдіңіз! Талқылау келгеннен кейін бірден ашылады.",
-    "roleplayLabel": "Рөлдік ойын",
     "canDoAnalyticsTooltipBody": "Әрекеттер мен жаттығулар XP қосады.\n{canDo} бойынша 1000 XP 1 жұлдыз береді.",
     "canDoStarListLabel": "{canDos} және сақталған әрекеттер",
     "canDoNofM": "{canDo} {count} ішінен {index}",

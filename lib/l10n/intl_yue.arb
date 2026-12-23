@@ -10787,7 +10787,6 @@
     "discussionStartIt": "成為第一個開始此討論的人",
     "discussionRemoved": "你無法加入此討論。",
     "discussionJoinArriving": "你已加入！討論一到就會開啟。",
-    "roleplayLabel": "角色扮演",
     "canDoAnalyticsTooltipBody": "活動同練習會增加經驗值。\n喺 {canDo} 獲得 1,000 經驗值就可以得到 1 粒星。",
     "canDoStarListLabel": "{canDos} 同已儲存嘅活動",
     "canDoNofM": "{canDo} {index} / {count}",

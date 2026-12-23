@@ -10562,7 +10562,6 @@
     "discussionStartIt": "Fii primul care începe această discuție",
     "discussionRemoved": "Nu te poți alătura acestei discuții.",
     "discussionJoinArriving": "Ai intrat! Discuția se va deschide imediat ce sosește.",
-    "roleplayLabel": "Joc de rol",
     "canDoAnalyticsTooltipBody": "Activitățile și exercițiile aduc XP.\n1.000 XP într-un {canDo} câștigă 1 stea.",
     "canDoStarListLabel": "{canDos} și activități salvate",
     "canDoNofM": "{canDo} {index} din {count}",

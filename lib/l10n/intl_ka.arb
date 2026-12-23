@@ -10730,7 +10730,6 @@
     "discussionStartIt": "იყავით პირველი, ვინც დაიწყებს ამ დისკუსიას",
     "discussionRemoved": "თქვენ არ შეგიძლიათ ამ დისკუსიაში გაწევრიანება.",
     "discussionJoinArriving": "თქვენ შიგნით ხართ! დისკუსია გაიხსნება, როგორც კი მოვა.",
-    "roleplayLabel": "როლური თამაში",
     "canDoAnalyticsTooltipBody": "აქტივობები და სავარჯიშოები XP-ს მატებს.\n1,000 XP {canDo}-ზე 1 ვარსკვლავს მოგიტანთ.",
     "canDoStarListLabel": "{canDos} და შენახული აქტივობები",
     "canDoNofM": "{canDo} {index} {count}-დან",

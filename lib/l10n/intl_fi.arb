@@ -9873,7 +9873,6 @@
     "discussionStartIt": "Aloita tämä keskustelu ensimmäisenä",
     "discussionRemoved": "Et voi liittyä tähän keskusteluun.",
     "discussionJoinArriving": "Olet mukana! Keskustelu avautuu heti, kun se saapuu.",
-    "roleplayLabel": "Roolipeli",
     "canDoAnalyticsTooltipBody": "Aktiviteetit ja harjoittelu lisäävät XP:tä.\n1 000 XP:tä {canDo}-osiossa ansaitsee yhden tähden.",
     "canDoStarListLabel": "{canDos} ja tallennetut aktiviteetit",
     "canDoNofM": "{canDo} {index}/{count}",

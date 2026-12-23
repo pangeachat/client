@@ -10324,7 +10324,6 @@
     "discussionStartIt": "Buďte první, kdo zahájí tuto diskuzi",
     "discussionRemoved": "Nemůžete se připojit k této diskuzi.",
     "discussionJoinArriving": "Jste tam! Diskuze se otevře, jakmile dorazí.",
-    "roleplayLabel": "Hraní rolí",
     "canDoAnalyticsTooltipBody": "Aktivity a cvičení přidávají ZK.\n1 000 ZK za {canDo} = 1 hvězda.",
     "canDoStarListLabel": "{canDos} a uložené aktivity",
     "canDoNofM": "{canDo} {index} z {count}",

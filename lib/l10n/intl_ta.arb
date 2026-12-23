@@ -9928,7 +9928,6 @@
     "discussionStartIt": "இந்தக் கலந்துரையாடலைத் தொடங்கும் முதல் நபராக இருங்கள்",
     "discussionRemoved": "இந்தக் கலந்துரையாடலில் நீங்கள் சேர முடியாது.",
     "discussionJoinArriving": "நீங்கள் உள்ளே வந்துவிட்டீர்கள்! கலந்துரையாடல் வந்தவுடன் திறக்கப்படும்.",
-    "roleplayLabel": "பங்கு வகிக்கும் நாடகம்",
     "canDoAnalyticsTooltipBody": "செயல்பாடுகளும் பயிற்சியும் XP-ஐ சேர்க்கும்.\nஒரு {canDo} இல் 1,000 XP 1 நட்சத்திரத்தைப் பெறும்.",
     "canDoStarListLabel": "{canDos} மற்றும் சேமிக்கப்பட்ட செயல்பாடுகள்",
     "canDoNofM": "{canDo} {count} இல் {index}",

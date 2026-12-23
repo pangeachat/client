@@ -2474,7 +2474,6 @@
     "discussionStartIt": "Bi mar a’ chiad fhear a thòisicheas an còmhradh seo",
     "discussionRemoved": "Chan urrainn dhut a dhol a-steach don chòmhradh seo.",
     "discussionJoinArriving": "Tha thu a-staigh! Fosglaidh an còmhradh cho luath ‘s a ruigeas e.",
-    "roleplayLabel": "Cluich-dhreuchd",
     "canDoAnalyticsTooltipBody": "Bidh gnìomhachdan is cleachdadh a' cur ri XP.\nBidh 1,000 XP air {canDo} a' cosnadh 1 rionnag.",
     "canDoStarListLabel": "{canDos} agus gnìomhan sàbhalaichte",
     "canDoNofM": "{canDo} {index} de {count}",

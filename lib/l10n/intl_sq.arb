@@ -2474,7 +2474,6 @@
     "discussionStartIt": "Bëhu i pari që fillon këtë diskutim",
     "discussionRemoved": "Nuk mund t'i bashkoheni këtij diskutimi.",
     "discussionJoinArriving": "Jeni brenda! Diskutimi do të hapet sapo të mbërrijë.",
-    "roleplayLabel": "Rolet",
     "canDoAnalyticsTooltipBody": "Aktivitetet dhe praktika shtojnë XP.\n1,000 XP në një {canDo} fitojnë 1 yll.",
     "canDoStarListLabel": "{canDos} dhe aktivitete të ruajtura",
     "canDoNofM": "{canDo} {index} nga {count}",

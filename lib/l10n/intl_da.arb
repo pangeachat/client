@@ -10750,7 +10750,6 @@
     "discussionStartIt": "Vær den første til at starte denne diskussion",
     "discussionRemoved": "Du kan ikke deltage i denne diskussion.",
     "discussionJoinArriving": "Du er med! Diskussionen åbnes, så snart den ankommer.",
-    "roleplayLabel": "Rollespil",
     "canDoAnalyticsTooltipBody": "Aktiviteter og øvelse giver XP.\n1.000 XP på en {canDo} giver 1 stjerne.",
     "canDoStarListLabel": "{canDos} og gemte aktiviteter",
     "canDoNofM": "{canDo} {index} af {count}",

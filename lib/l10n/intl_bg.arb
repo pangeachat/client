@@ -2474,7 +2474,6 @@
     "discussionStartIt": "Бъдете първият, който ще започне тази дискусия",
     "discussionRemoved": "Не можете да се присъедините към тази дискусия.",
     "discussionJoinArriving": "Вътре сте! Дискусията ще започне веднага щом пристигне.",
-    "roleplayLabel": "Ролева игра",
     "canDoAnalyticsTooltipBody": "Дейностите и упражненията добавят XP.\n1000 XP за {canDo} печелят 1 звезда.",
     "canDoStarListLabel": "{canDos} и запазени дейности",
     "canDoNofM": "{canDo} {index} от {count}",

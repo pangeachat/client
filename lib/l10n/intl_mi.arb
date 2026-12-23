@@ -2474,7 +2474,6 @@
     "discussionStartIt": "Ko koe te tuatahi ki te tīmata i tēnei matapaki",
     "discussionRemoved": "Kāore e taea e koe te uru ki tēnei matapaki.",
     "discussionJoinArriving": "Kua uru koe! Ka tuwhera te matapaki ina tae mai.",
-    "roleplayLabel": "Tākaro tūranga",
     "canDoAnalyticsTooltipBody": "Ka taapirihia e ngā mahi me ngā whakaharatau he XP.\n1,000 XP i runga i te {canDo} ka whiwhi 1 whetū.",
     "canDoStarListLabel": "{canDos} me ngā mahi kua tiakina",
     "canDoNofM": "{canDo} {index} o {count}",

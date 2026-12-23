@@ -9836,7 +9836,6 @@
     "discussionStartIt": "Izan zaitez eztabaida hau hasten lehena",
     "discussionRemoved": "Ezin zara eztabaida honetan sartu.",
     "discussionJoinArriving": "Barruan zaude! Eztabaida iritsi bezain laster irekiko da.",
-    "roleplayLabel": "Rol-jokoa",
     "canDoAnalyticsTooltipBody": "Jarduerek eta praktikak XP gehitzen dute.\n{canDo} batean 1.000 XP-k izar 1 irabazten du.",
     "canDoStarListLabel": "{canDos} eta gordetako jarduerak",
     "canDoNofM": "{canDo} {index}/{count}",

@@ -9840,7 +9840,6 @@
     "discussionStartIt": "Ushbu munozarani birinchi boʻlib boshlang",
     "discussionRemoved": "Siz ushbu munozaraga qoʻshila olmaysiz.",
     "discussionJoinArriving": "Siz kirdingiz! Munozara kelishi bilan ochiladi.",
-    "roleplayLabel": "Rolli oʻyin",
     "canDoAnalyticsTooltipBody": "Faoliyatlar va mashg'ulotlar XP qo'shadi.\n{canDo} bo'yicha 1000 XP 1 yulduz beradi.",
     "canDoStarListLabel": "{canDos} va saqlangan mashgʻulotlar",
     "canDoNofM": "{canDo} {index} / {count}",

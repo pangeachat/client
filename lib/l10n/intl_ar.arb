@@ -10139,7 +10139,6 @@
     "discussionStartIt": "كن أول من يبدأ هذه المناقشة",
     "discussionRemoved": "لا يمكنك الانضمام إلى هذه المناقشة.",
     "discussionJoinArriving": "لقد انضممت! ستفتح المناقشة حالما تصل.",
-    "roleplayLabel": "لعب الأدوار",
     "canDoAnalyticsTooltipBody": "تضيف الأنشطة والتدريب نقاط الخبرة.\n1000 نقطة خبرة في {canDo} تكسب نجمة واحدة.",
     "canDoStarListLabel": "{canDos} والأنشطة المحفوظة",
     "canDoNofM": "{canDo} {index} من {count}",

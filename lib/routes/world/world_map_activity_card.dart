@@ -46,8 +46,8 @@ class WorldMapActivityCard extends StatelessWidget {
   /// A coursemate pinged the course to fill its open session.
   final bool pinged;
 
-  /// The session level the card names after its mode, or null for none
-  /// ([PlayLevel.shownOnCard]).
+  /// The session level the card names after its language level, or null for
+  /// none ([PlayLevel.shownOnCard]).
   final PlayLevel? playLevel;
 
   /// The course can't fill this activity's roles yet: the card dims to 50%,

@@ -9924,7 +9924,6 @@
     "discussionStartIt": "اولین نفری باشید که این بحث را شروع می‌کند",
     "discussionRemoved": "نمی‌توانید به این بحث بپیوندید.",
     "discussionJoinArriving": "شما وارد شدید! بحث به محض رسیدن باز می‌شود.",
-    "roleplayLabel": "نقش‌آفرینی",
     "canDoAnalyticsTooltipBody": "فعالیت‌ها و تمرین‌ها XP اضافه می‌کنند.\nبا ۱۰۰۰ XP در یک {canDo}، یک ستاره کسب می‌کنید.",
     "canDoStarListLabel": "{canDos} و فعالیت‌های ذخیره‌شده",
     "canDoNofM": "{canDo} {index} از {count}",

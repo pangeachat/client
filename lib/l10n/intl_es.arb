@@ -8109,7 +8109,6 @@
     "discussionStartIt": "Sé el primero en iniciar este debate",
     "discussionRemoved": "No puedes unirte a este debate.",
     "discussionJoinArriving": "¡Ya estás dentro! El debate se abrirá en cuanto llegue.",
-    "roleplayLabel": "Juego de rol",
     "canDoAnalyticsTooltipBody": "Las actividades y la práctica suman XP.\n1,000 XP en un {canDo} otorgan 1 estrella.",
     "canDoStarListLabel": "{canDos} y actividades guardadas",
     "canDoNofM": "{canDo} {index} de {count}",

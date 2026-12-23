@@ -2474,7 +2474,6 @@
     "discussionStartIt": "بۇ مۇنازىرىنى تۇنجى باشلىغۇچى بولۇڭ",
     "discussionRemoved": "بۇ مۇنازىرىگە قاتنىشالمايسىز.",
     "discussionJoinArriving": "سىز كىردىڭىز! مۇنازىرە يېتىپ كەلگەندىن كېيىنلا ئېچىلىدۇ.",
-    "roleplayLabel": "رول ئېلىش",
     "canDoAnalyticsTooltipBody": "پائالىيەت ۋە مەشىقلەر XP قوشىدۇ.\nبىر {canDo} دىكى 1,000 XP بىر يۇلتۇزغا ئېرىشتۈرىدۇ.",
     "canDoStarListLabel": "{canDos} ۋە ساقلانغان پائالىيەتلەر",
     "canDoNofM": "{canDo} {count} نىڭ {index} ى",

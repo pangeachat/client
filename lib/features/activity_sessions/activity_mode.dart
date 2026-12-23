@@ -51,9 +51,10 @@ enum ActivityMode {
       ? discussion
       : roleplay;
 
-  /// The tag on its cards.
-  String label(L10n l10n) => switch (this) {
-    roleplay => l10n.roleplayLabel,
+  /// What a card says after the activity's level; null for a roleplay, which
+  /// most activities are.
+  String? cardLabel(L10n l10n) => switch (this) {
+    roleplay => null,
     discussion => l10n.discussionLabel,
   };
 
@@ -89,7 +90,7 @@ enum ActivityMode {
           : l10n.allQuestionsAnsweredHint,
   };
 
-  /// The icon beside that tag, and the glyph on its map pins.
+  /// The glyph on its map pins.
   IconData get icon => switch (this) {
     roleplay => Icons.theater_comedy_outlined,
     discussion => Icons.live_help_outlined,

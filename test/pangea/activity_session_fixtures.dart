@@ -47,13 +47,14 @@ ActivityRoleGoal _goal(int n) =>
 ActivityPlanModel twoRoleActivityPlan({
   String activityId = testSessionActivityId,
   String targetLanguage = 'es',
+  LanguageLevelTypeEnum cefrLevel = LanguageLevelTypeEnum.a1,
 }) => ActivityPlanModel(
   req: ActivityPlanRequest(
     topic: 'sport',
     mode: 'Roleplay',
     objective: 'meet a fan',
     media: MediaEnum.nan,
-    cefrLevel: LanguageLevelTypeEnum.a1,
+    cefrLevel: cefrLevel,
     languageOfInstructions: 'en',
     targetLanguage: targetLanguage,
     numberOfParticipants: 2,
@@ -158,13 +159,14 @@ const testDiscussionCourseId = '!course:fakeServer.notExisting';
 /// role, whose goals are the questions.
 ActivityPlanModel discussionActivityPlan({
   String activityId = testSessionActivityId,
+  LanguageLevelTypeEnum cefrLevel = LanguageLevelTypeEnum.a1,
 }) => ActivityPlanModel(
   req: ActivityPlanRequest(
     topic: 'market',
     mode: 'Discussion',
     objective: 'talk about the market',
     media: MediaEnum.nan,
-    cefrLevel: LanguageLevelTypeEnum.a1,
+    cefrLevel: cefrLevel,
     languageOfInstructions: 'en',
     targetLanguage: 'es',
     numberOfParticipants: 1,
