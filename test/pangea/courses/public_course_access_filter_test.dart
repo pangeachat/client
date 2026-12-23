@@ -333,6 +333,79 @@ void main() {
       }, cms);
     });
 
+    test(
+      'text typed during a load does not make it fetch extra pages',
+      () async {
+        final secondPage = Completer<void>();
+        var requests = 0;
+        await http.runWithClient(() async {
+          final client = await clientServing((query) async {
+            requests++;
+            final since = query['since'];
+            if (since == null) {
+              return {
+                'chunk': [
+                  'one',
+                  'two',
+                  'three',
+                  'four',
+                  'five',
+                ].map(named).toList(),
+                'next_batch': 'page-2',
+              };
+            }
+            if (since == 'page-2') await secondPage.future;
+            return {
+              'chunk': [for (var i = 0; i < 5; i++) named('match-$since-$i')],
+              'next_batch': 'after-$since',
+            };
+          });
+          final controller = PublicCourseSearchController(client: client);
+          addTearDown(controller.disposeCourseSearch);
+          controller.initCourseSearch();
+          await settled(controller);
+          expect(requests, 1);
+
+          final load = controller.loadMore();
+          await drain();
+          controller.searchController.text = 'match';
+          secondPage.complete();
+          await load;
+
+          expect(listed(controller), hasLength(5));
+          expect(requests, 2, reason: 'one page of matches ends the load');
+        }, cms);
+      },
+    );
+
+    test(
+      'a failed page under a search that shows nothing shows the error',
+      () async {
+        await http.runWithClient(() async {
+          final client = await clientServing((query) async {
+            if (query['since'] != null) {
+              throw http.ClientException('Failed to fetch');
+            }
+            return {
+              'chunk': [named('one')],
+              'next_batch': 'page-2',
+            };
+          });
+          final controller = PublicCourseSearchController(client: client);
+          addTearDown(controller.disposeCourseSearch);
+          controller.searchController.text = 'merc';
+          controller.initCourseSearch();
+          await settled(controller);
+          await drain();
+          expect(controller.filteredCoursesLoader.value, isA<AsyncError>());
+
+          // The course the search hid is still there once it closes.
+          controller.stopSearching();
+          expect(listed(controller), ['one']);
+        }, cms);
+      },
+    );
+
     test('a search finds a name whatever its accents', () async {
       await http.runWithClient(() async {
         final controller = PublicCourseSearchController(

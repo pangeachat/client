@@ -181,12 +181,16 @@ class PublicCourseSearchController
 
   @override
   Future<void> fetchAndAppend(int generation) async {
-    // Progress is counted in courses shown, so a load under a name search
-    // keeps fetching until it adds a page of matches. Measured before anything
-    // is shown, so courses surfaced from the cache count as progress for this
-    // load rather than triggering further round trips for results the user
-    // can already see.
-    final int startingCount = filteredCourses.length;
+    // Progress is the courses this load added that the name search shows as
+    // it stands now, so a load under a search keeps fetching until it adds a
+    // page of matches, and text typed while it runs cannot make the courses
+    // loaded before it count against it. Measured before anything is shown, so
+    // courses surfaced from the cache count as progress for this load rather
+    // than triggering further round trips for results the user can already
+    // see.
+    final int startingCount = loadedCourses.length;
+    int shownByThisLoad() =>
+        loadedCourses.skip(startingCount).where(matchesSearch).length;
 
     // First, get any courses from the cache that should be visible and show
     setLoadedCourses([...loadedCourses, ..._coursesToAdd]);
@@ -197,14 +201,16 @@ class PublicCourseSearchController
         loadingMore.value &&
         !fullyLoaded &&
         batches < _maxBatchesPerLoad &&
-        filteredCourses.length - startingCount < _pageTarget) {
+        shownByThisLoad() < _pageTarget) {
       final error = await _loadNextBatch(generation);
       if (disposed || loadGeneration != generation) return;
       // A failed request ends the load. Publishing the unchanged list would
       // start another load whenever it is empty (setFilteredCourses), which
-      // retries the failing server as fast as it answers (#9704).
+      // retries the failing server as fast as it answers (#9704). The error
+      // is shown whenever no course is: loaded courses a name search hides
+      // would otherwise leave an empty list with nothing said.
       if (error != null) {
-        if (loadedCourses.isEmpty) setFilteredCourses(AsyncError(error));
+        if (filteredCourses.isEmpty) setFilteredCourses(AsyncError(error));
         return;
       }
       setLoadedCourses([...loadedCourses, ..._coursesToAdd]);

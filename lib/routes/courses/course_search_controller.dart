@@ -101,14 +101,22 @@ abstract class CourseSearchController<T> {
   int get loadGeneration => _loadGeneration;
   bool get disposed => _disposed;
 
+  String get _searchQuery =>
+      SearchTextUtil.normalize(_searchController.text.trim());
+
+  /// Whether [course] is shown under the name search as it stands now. Every
+  /// course is when nothing is typed.
+  bool matchesSearch(T course) {
+    final query = _searchQuery;
+    return query.isEmpty ||
+        SearchTextUtil.normalize(getCourseName(course)).contains(query);
+  }
+
   List<T> get filteredCourses {
-    final query = SearchTextUtil.normalize(_searchController.text.trim());
+    final query = _searchQuery;
     if (query.isEmpty) return [..._loadedCourses];
 
-    final filtered = _loadedCourses.where((c) {
-      final normalizedTitle = SearchTextUtil.normalize(getCourseName(c));
-      return normalizedTitle.contains(query);
-    }).toList();
+    final filtered = _loadedCourses.where(matchesSearch).toList();
 
     filtered.sort((a, b) {
       final normalizedA = SearchTextUtil.normalize(getCourseName(a));
