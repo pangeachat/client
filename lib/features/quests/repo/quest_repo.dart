@@ -89,14 +89,16 @@ SentryLevel courseOutlineErrorLevel(Object error) =>
     : PangeaHttpException.severityOf(error);
 
 /// The single home of the rule for which of a Mission's [available] activity
-/// ids a course without its own copy shows (org quests doc, client#7748): the
-/// course's [pinned] ids, else the plan's [selected] ids (the quest entry's
-/// `activity_ids`), else [available] unchanged. Each applies only when it
-/// names an activity in [available]: no pin, an empty pin, or a pin whose ids
-/// are all stale falls through to the plan's selection, and the selection
-/// likewise, so neither can make a Mission unsatisfiable. Pinned ids keep
-/// [available]'s order; selected ids keep the selection's. Consumers:
-/// [QuestOutline.restrictedTo] and the course-scoped map's marker filter.
+/// ids a quest shows (org quests doc, client#7748): the [pinned] ids, else
+/// the plan's [selected] ids (the quest entry's `activity_ids`), else
+/// [available] unchanged. Each applies only when it names an activity in
+/// [available]: no pin, an empty pin, or a pin whose ids are all stale falls
+/// through to the plan's selection, and the selection likewise, so neither
+/// can make a Mission unsatisfiable. Pinned ids keep [available]'s order;
+/// selected ids keep the selection's. Every caller passes no pins: a course's
+/// pins only seed the list it is saved with (`CourseMissionsEvent.snapshotOf`,
+/// through [chosenActivityIds]). Consumers: [QuestOutline.restrictedTo] and
+/// the course-scoped map's marker filter.
 Set<String> effectivePinnedActivityIds(
   Set<String> available,
   List<String>? pinned, {
@@ -248,13 +250,13 @@ class QuestOutline {
     listedCards: listedCards,
   );
 
-  /// A copy with each Mission's activities filtered to the course's pins for
-  /// it, else to the plan's selection for it — per-course activity pinning and
-  /// the plan's selected activities (org quests doc; client#7748), by the
-  /// fail-open rule in [effectivePinnedActivityIds]. A PURE COPY: the outline
-  /// cache is shared across courses referencing the same quest, so the same
-  /// quest can run restricted in one course and open in another only because
-  /// this never mutates the source.
+  /// A copy with each Mission's activities filtered to [pinnedByObjective]'s
+  /// ids for it, else to the plan's selection for it, by the fail-open rule in
+  /// [effectivePinnedActivityIds] (org quests doc; client#7748). Its one
+  /// caller passes no pins: it is the quest as it shows with no course, since
+  /// a course shows its own list (`forRules`). A PURE COPY: the outline cache
+  /// is shared across courses built from the same quest, so this never mutates
+  /// the source.
   QuestOutline restrictedTo(Map<String, List<String>>? pinnedByObjective) {
     final pins = pinnedByObjective ?? const <String, List<String>>{};
     final selections = quest.activitySelections;
