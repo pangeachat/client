@@ -231,11 +231,6 @@ class PublicCourseSearchController
     if (coursesResult.isError) return coursesResult.error;
 
     final coursesResp = coursesResult.result!;
-    _nextBatch = coursesResp.nextBatch;
-    if (_nextBatch == null) {
-      setFullyLoaded(true);
-    }
-
     for (final course in coursesResp.courses) {
       if (!_resultsCache.any((c) => c.room.roomId == course.room.roomId)) {
         _resultsCache.add(course);
@@ -255,6 +250,14 @@ class PublicCourseSearchController
     final searchResult = coursePlansResult.result!;
     for (final entry in searchResult.entries) {
       _coursePlans[entry.key] = entry.value;
+    }
+
+    // The page counts as read only now that its plans resolved. Moved on
+    // earlier, a failed plans request left the page's courses with no card and
+    // no way to ask again, and on the last page nothing left to load at all.
+    _nextBatch = coursesResp.nextBatch;
+    if (_nextBatch == null) {
+      setFullyLoaded(true);
     }
     return null;
   }

@@ -448,6 +448,43 @@ void main() {
     }, cms);
   });
 
+  test('a page whose plans failed to load is read again by Try again', () async {
+    var plansFail = true;
+    final cursors = <String?>[];
+    await http.runWithClient(
+      () async {
+        final client = await clientServing((query) async {
+          cursors.add(query['since']);
+          return {
+            'chunk': [course('!open', 'public')],
+            'next_batch': null,
+          };
+        });
+        final controller = PublicCourseSearchController(client: client);
+        addTearDown(controller.disposeCourseSearch);
+        controller.initCourseSearch();
+        await settled(controller);
+        await drain();
+        expect(controller.filteredCoursesLoader.value, isA<AsyncError>());
+        expect(controller.fullyLoaded, isFalse);
+
+        plansFail = false;
+        await controller.loadMore(); // Try again
+        await drain();
+        expect(shown(controller), ['!open']);
+        expect(controller.fullyLoaded, isTrue);
+        expect(cursors, [null, null], reason: 'the same page is asked for');
+      },
+      () => cms(
+        hold: (_) async {
+          // A turn of the event loop first, as in the failed first load above.
+          await Future<void>.delayed(Duration.zero);
+          if (plansFail) throw http.ClientException('Failed to fetch');
+        },
+      ),
+    );
+  });
+
   test('a failed later page keeps the courses already shown', () async {
     var requests = 0;
     await http.runWithClient(() async {
