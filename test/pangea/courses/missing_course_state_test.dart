@@ -63,18 +63,40 @@ void main() {
       expect(find.text('Add a course plan'), findsNothing);
     });
 
-    testWidgets('any other failure stays a generic error', (tester) async {
+    for (final admin in [true, false]) {
+      testWidgets('any other failure offers ${admin ? 'an admin' : 'a member'} '
+          'a retry, and never a re-select', (tester) async {
+        var retries = 0;
+        await pump(
+          tester,
+          QuestLoadErrorView(
+            Exception('network'),
+            showAddCourse: admin,
+            onRetry: () => retries++,
+          ),
+        );
+
+        expect(find.byType(ErrorIndicator), findsOneWidget);
+        expect(find.text('Add a course plan'), findsNothing);
+        await tester.tap(find.text('Try again'));
+        expect(retries, 1);
+      });
+    }
+
+    testWidgets('a preview shows any other failure with no retry', (
+      tester,
+    ) async {
       await pump(
         tester,
         QuestLoadErrorView(
           Exception('network'),
-          showAddCourse: true,
-          onRetry: () {},
+          showAddCourse: false,
+          onRetry: null,
         ),
       );
 
       expect(find.byType(ErrorIndicator), findsOneWidget);
-      expect(find.text('Add a course plan'), findsNothing);
+      expect(find.text('Try again'), findsNothing);
     });
   });
 

@@ -20,6 +20,7 @@ import 'package:fluffychat/features/navigation/panel_entry_intent.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/quests/course_language_scope.dart';
+import 'package:fluffychat/features/quests/course_reload_requests.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
@@ -117,22 +118,6 @@ class CourseObjectivesList extends StatefulWidget {
 }
 
 class _CourseObjectivesListState extends State<CourseObjectivesList> {
-  /// Rebuilds [course]'s Can-Do list from the quest its admin confirmed, the
-  /// way "Add a course plan" saves one. The saved list's arrival reloads the
-  /// page; a failure is shown and loads again, which shows the missing-course
-  /// state for a quest that has since gone.
-  Future<void> _confirmCourseQuest(Room course, QuestPlan quest) async {
-    final result = await showFutureLoadingDialog(
-      context: context,
-      future: () => course.addCourseToSpace(
-        quest.id,
-        targetLanguage: course.coursePlan?.l2 ?? quest.targetLanguage,
-      ),
-    );
-    if (!mounted || !result.isError) return;
-    widget.objectivesProvider.retryLoad();
-  }
-
   final ScrollController _scrollController = ScrollController();
 
   /// Course members available to fill activity roles (the start page's invite
@@ -664,17 +649,10 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
             case AsyncIdle():
               return const Center(child: CircularProgressIndicator.adaptive());
             case AsyncError(error: final error):
-              final course = widget.room;
-              return QuestLoadErrorView(
+              return CourseLoadErrorView(
                 error,
-                showAddCourse: course?.isRoomAdmin == true,
-                // A preview's retry would read the same preview again.
-                onRetry: course == null
-                    ? null
-                    : widget.objectivesProvider.retryLoad,
-                onConfirmQuest: course == null
-                    ? null
-                    : (quest) => _confirmCourseQuest(course, quest),
+                room: widget.room,
+                objectivesProvider: widget.objectivesProvider,
               );
             case AsyncLoaded():
               // Per-Mission stars still show once the shared rollup resolves; a
@@ -1032,23 +1010,94 @@ class _PingedActivityBar extends StatelessWidget {
   }
 }
 
+/// [QuestLoadErrorView] with the actions of a joined course, for the course
+/// page and its low phone panel alike. A preview ([room] null) offers none: its
+/// retry would read the same preview again.
+class CourseLoadErrorView extends StatelessWidget {
+  final Object error;
+  final Room? room;
+  final QuestObjectivesLoader objectivesProvider;
+
+  /// See [QuestLoadErrorView.compact].
+  final bool compact;
+
+  const CourseLoadErrorView(
+    this.error, {
+    required this.room,
+    required this.objectivesProvider,
+    this.compact = false,
+    super.key,
+  });
+
+  /// Rebuilds [course]'s Can-Do list from the quest its admin confirmed, the
+  /// way "Add a course plan" saves one. The saved list's arrival reloads the
+  /// page; a failure is shown and loads again, which shows the missing-course
+  /// state for a quest that has since gone.
+  Future<void> _confirmQuest(
+    BuildContext context,
+    Room course,
+    QuestPlan quest,
+  ) async {
+    final result = await showFutureLoadingDialog(
+      context: context,
+      future: () => course.addCourseToSpace(
+        quest.id,
+        targetLanguage: course.coursePlan?.l2 ?? quest.targetLanguage,
+      ),
+    );
+    if (!context.mounted || !result.isError) return;
+    objectivesProvider.retryLoad();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final course = room;
+    return QuestLoadErrorView(
+      error,
+      compact: compact,
+      showAddCourse: course?.isRoomAdmin == true,
+      onRetry: course == null
+          ? null
+          : () {
+              objectivesProvider.retryLoad();
+              CourseReloadRequests.request();
+            },
+      onConfirmQuest: course == null
+          ? null
+          : (quest) => _confirmQuest(context, course, quest),
+    );
+  }
+}
+
 /// The course plan's failed-load state. A missing quest (#7479) offers an
 /// admin the re-select CTA and tells everyone else to ask their teacher
 /// (#380). A Can-Do list the app is sure is missing or damaged (client#9828)
 /// asks an admin to confirm the course's quest ([onConfirmQuest]); a damaged
-/// one tells everyone else to ask their teacher. A course list that is not
-/// available yet offers [onRetry].
+/// one tells everyone else to ask their teacher. Any other failure offers
+/// [onRetry].
 @visibleForTesting
 class QuestLoadErrorView extends StatelessWidget {
   final Object error;
   final bool showAddCourse;
 
-  /// Loads again, for a course whose list is not there yet; null offers none.
+  /// Loads again after a failure that may pass, such as a lost connection or a
+  /// list that is not there yet; null offers none.
   final VoidCallback? onRetry;
 
   /// Rebuilds the course's Can-Do list from the quest its admin confirmed;
   /// null offers none.
   final ValueChanged<QuestPlan>? onConfirmQuest;
+
+  /// For the low phone panel, whose body is about 92 px high: the button stays
+  /// in view and the message scrolls in what is left. Needs a bounded height.
+  final bool compact;
+
+  /// The least height that stacks a line of text on a button.
+  static const double _stackedMinHeight = 72.0;
+
+  /// The most of the compact form its button may take; a full-size button fits
+  /// in it at a phone's normal height.
+  static const double _maxButtonShare = 0.6;
 
   const QuestLoadErrorView(
     this.error, {
@@ -1056,62 +1105,22 @@ class QuestLoadErrorView extends StatelessWidget {
     required this.showAddCourse,
     required this.onRetry,
     this.onConfirmQuest,
+    this.compact = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final error = this.error;
     final l10n = L10n.of(context);
+    final theme = Theme.of(context);
+    final onRetry = this.onRetry;
     final onConfirmQuest = this.onConfirmQuest;
-    if (error is CourseListUnreadableException &&
-        showAddCourse &&
-        onConfirmQuest != null) {
-      if (error.questToConfirm case final quest?) {
-        return Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24.0),
-            child: Column(
-              spacing: 12.0,
-              children: [
-                Semantics(
-                  container: true,
-                  child: Text(
-                    error.message(l10n),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: Theme.of(context).colorScheme.outline,
-                    ),
-                  ),
-                ),
-                Text(
-                  l10n.confirmCourseQuestPrompt(quest.name),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.outline,
-                  ),
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.tonalIcon(
-                    onPressed: () => onConfirmQuest(quest),
-                    icon: const Icon(Icons.check, size: 20.0),
-                    label: Text(l10n.confirmCourseQuest),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: Theme.of(context).colorScheme.primary,
-                      foregroundColor: Theme.of(context).colorScheme.onPrimary,
-                      padding: const EdgeInsets.symmetric(vertical: 14.0),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      }
-    }
+    final questToConfirm =
+        error is CourseListUnreadableException &&
+            showAddCourse &&
+            onConfirmQuest != null
+        ? error.questToConfirm
+        : null;
     // An admin whose list is damaged, with no quest to confirm, is offered a
     // retry below: the quest could not be read, and only a quest the CMS says
     // is gone asks for a new plan (Will, client#10229).
@@ -1122,81 +1131,166 @@ class QuestLoadErrorView extends StatelessWidget {
         error.message(l10n),
       _ => null,
     };
-    if (reselectMessage != null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            spacing: 12.0,
-            children: [
-              Semantics(
-                container: true,
-                child: Text(
-                  reselectMessage,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: Theme.of(context).colorScheme.outline,
-                  ),
-                ),
-              ),
-              // The next step: an admin re-selects; a member can't, so they
-              // are pointed at who can.
-              Text(
-                showAddCourse
-                    ? L10n.of(context).pickNewCoursePlan
-                    : L10n.of(context).askTeacherForNewCourse,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.outline,
-                ),
-              ),
-              if (showAddCourse)
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.tonalIcon(
-                    onPressed: () => context.go(
-                      WorkspaceNav.openCoursePage(
-                        GoRouterState.of(context).uri,
-                        RoomSubpageEnum.addcourse,
-                      ),
-                    ),
-                    icon: Icon(Icons.map_outlined, size: 20.0),
-                    label: Text(L10n.of(context).addCoursePlan),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: Theme.of(context).colorScheme.primary,
-                      foregroundColor: Theme.of(context).colorScheme.onPrimary,
-                      padding: const EdgeInsets.symmetric(vertical: 14.0),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
+
+    final String message;
+    // The next step, under a message with no retry of its own.
+    String? nextStep;
+    Widget? action;
+    if (questToConfirm != null && onConfirmQuest != null) {
+      message = (error as CourseListUnreadableException).message(l10n);
+      nextStep = l10n.confirmCourseQuestPrompt(questToConfirm.name);
+      action = _LoadErrorButton(
+        onPressed: () => onConfirmQuest(questToConfirm),
+        icon: Icons.check,
+        label: l10n.confirmCourseQuest,
+      );
+    } else if (reselectMessage != null) {
+      message = reselectMessage;
+      // An admin re-selects; a member can't, so they are pointed at who can.
+      nextStep = showAddCourse
+          ? l10n.pickNewCoursePlan
+          : l10n.askTeacherForNewCourse;
+      if (showAddCourse) {
+        action = _LoadErrorButton(
+          onPressed: () => context.go(
+            WorkspaceNav.openCoursePage(
+              GoRouterState.of(context).uri,
+              RoomSubpageEnum.addcourse,
+            ),
           ),
+          icon: Icons.map_outlined,
+          label: l10n.addCoursePlan,
+        );
+      }
+    } else {
+      message = error is CourseListUnreadableException
+          ? error.message(l10n)
+          : error.toLocalizedString(context);
+      if (onRetry != null) {
+        action = TextButton(onPressed: onRetry, child: Text(l10n.tryAgain));
+      }
+    }
+
+    final messageStyle = compact
+        ? theme.textTheme.bodyMedium
+        : theme.textTheme.bodyLarge;
+    final text = Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: compact ? 0.0 : 12.0,
+      children: [
+        if (nextStep == null)
+          ErrorIndicator(message: message)
+        else ...[
+          Semantics(
+            container: true,
+            child: Text(
+              message,
+              textAlign: TextAlign.center,
+              style: messageStyle?.copyWith(color: theme.colorScheme.outline),
+            ),
+          ),
+          Text(
+            nextStep,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.outline,
+            ),
+          ),
+        ],
+      ],
+    );
+
+    if (compact) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final message = Expanded(
+              child: Center(child: SingleChildScrollView(child: text)),
+            );
+            // A phone on its side leaves room for one line only.
+            if (constraints.maxHeight < _stackedMinHeight) {
+              return Row(
+                children: [
+                  message,
+                  if (action != null)
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: constraints.maxWidth * _maxButtonShare,
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        // Without the space around it that a button normally
+                        // keeps, it hardly has to shrink.
+                        child: Theme(
+                          data: theme.copyWith(
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                            visualDensity: VisualDensity.compact,
+                          ),
+                          child: action,
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            }
+            return Column(
+              children: [
+                message,
+                // At a large text size the button shrinks to its share, so it
+                // never pushes the message or itself out of view.
+                if (action != null)
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxHeight: constraints.maxHeight * _maxButtonShare,
+                    ),
+                    child: FittedBox(fit: BoxFit.scaleDown, child: action),
+                  ),
+              ],
+            );
+          },
         ),
       );
     }
-
-    if (error is CourseListUnreadableException) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 12.0,
-            children: [
-              ErrorIndicator(message: error.message(l10n)),
-              if (onRetry != null)
-                TextButton(onPressed: onRetry, child: Text(l10n.tryAgain)),
-            ],
-          ),
-        ),
-      );
-    }
-
     return Center(
-      child: ErrorIndicator(message: error.toLocalizedString(context)),
+      child: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: action is _LoadErrorButton
+              ? CrossAxisAlignment.stretch
+              : CrossAxisAlignment.center,
+          spacing: 12.0,
+          children: [text, ?action],
+        ),
+      ),
     );
   }
+}
+
+/// The filled button of [QuestLoadErrorView].
+class _LoadErrorButton extends StatelessWidget {
+  final VoidCallback onPressed;
+  final IconData icon;
+  final String label;
+
+  const _LoadErrorButton({
+    required this.onPressed,
+    required this.icon,
+    required this.label,
+  });
+
+  @override
+  Widget build(BuildContext context) => FilledButton.tonalIcon(
+    onPressed: onPressed,
+    icon: Icon(icon, size: 20.0),
+    label: Text(label),
+    style: FilledButton.styleFrom(
+      backgroundColor: Theme.of(context).colorScheme.primary,
+      foregroundColor: Theme.of(context).colorScheme.onPrimary,
+      padding: const EdgeInsets.symmetric(vertical: 14.0, horizontal: 16.0),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+    ),
+  );
 }

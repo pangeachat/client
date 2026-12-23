@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart' hide Result;
@@ -153,6 +155,51 @@ void main() {
       expect(nextCanDo(manager), 'lo-2');
     },
   );
+
+  // A learner's Try again can come while the map still waits on its other
+  // courses, after this one's read has failed (client#9828).
+  test('a queued rebuild reads again a course whose read failed in the one '
+      'running; without it the call is dropped', () async {
+    final client = await getTestClient();
+    addTearDown(client.dispose);
+    final joined = Room(
+      id: '!joined:fakeServer.notExisting',
+      client: client,
+      membership: Membership.join,
+    );
+    putState(joined, EventTypes.RoomCreate, {'type': RoomCreationTypes.mSpace});
+    putState(
+      joined,
+      PangeaEventTypes.coursePlan,
+      CoursePlanEvent(uuid: 'q1', l2: 'es').toJson(),
+    );
+    putState(
+      joined,
+      PangeaEventTypes.courseMissions,
+      copyContent({
+        'lo-1': ['a1'],
+      }),
+    );
+    client.rooms.add(joined);
+    var reads = 0;
+    late Completer<void> failRead;
+    QuestRepo.debugBuildOutline = (id, {courseRoomId}) async {
+      reads++;
+      await failRead.future;
+      return Result.error(Exception('no connection'));
+    };
+    final manager = WorldMapPinsManager();
+
+    for (final (queue, expected) in [(false, 1), (true, 2)]) {
+      reads = 0;
+      failRead = Completer();
+      final running = manager.rebuildObjectiveCache(client);
+      await manager.rebuildObjectiveCache(client, queue: queue);
+      failRead.complete();
+      await running;
+      expect(reads, expected, reason: 'queue: $queue');
+    }
+  });
 }
 
 QuestObjectiveGroup _group(String loId, String activityId) =>

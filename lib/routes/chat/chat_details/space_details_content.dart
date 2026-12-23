@@ -16,6 +16,7 @@ import 'package:fluffychat/features/protected_courses/protected_course_status_st
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_header_actions.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_overview.dart';
@@ -26,6 +27,7 @@ import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat_list/course_chats_page.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objective_circles.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objectives_view.dart';
+import 'package:fluffychat/routes/courses/course_objectives/empty_course_plan_view.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_progress_circles.dart';
 import 'package:fluffychat/routes/world/left_panel/course_card_reveal.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_close_button.dart';
@@ -134,7 +136,12 @@ class SpaceDetailsContent extends StatelessWidget {
         final compact =
             constraints.maxHeight.isFinite &&
             constraints.maxHeight < _kCompactCardMaxHeight;
-        return compact ? peek : page;
+        return compact
+            ? CourseCollapsedPeek(
+                room: room,
+                objectivesProvider: controller.objectivesProvider,
+              )
+            : page;
       },
     );
   }
@@ -263,6 +270,41 @@ class CoursePeekProgressBar extends StatelessWidget {
         ),
       ),
     ),
+  );
+}
+
+/// The course card's body in its low phone panel: the Can-Do circles, or while
+/// there are none to draw, what the page would show in their place. Without it
+/// a course that failed to load opened as a blank panel (client#9828).
+class CourseCollapsedPeek extends StatelessWidget {
+  final Room room;
+  final QuestObjectivesLoader objectivesProvider;
+
+  const CourseCollapsedPeek({
+    required this.room,
+    required this.objectivesProvider,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: objectivesProvider.questLoader,
+    builder: (context, state, _) => switch (state) {
+      AsyncError(:final error) => CourseLoadErrorView(
+        error,
+        room: room,
+        objectivesProvider: objectivesProvider,
+        compact: true,
+      ),
+      AsyncIdle() || AsyncLoading() => const Center(
+        child: CircularProgressIndicator.adaptive(),
+      ),
+      AsyncLoaded() when objectivesProvider.filteredObjectiveGroups.isEmpty =>
+        const SingleChildScrollView(child: EmptyCoursePlanView()),
+      AsyncLoaded() => CoursePeekProgressBar(
+        objectivesProvider: objectivesProvider,
+      ),
+    },
   );
 }
 
