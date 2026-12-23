@@ -234,6 +234,10 @@ extension QuestsClientExtension on Client {
   /// [viewed], courses the world map shows that they have not joined, which
   /// credit nothing. A course in another language is left out: no progress at
   /// all rather than its goals without its XP (#9559).
+  ///
+  /// Callers keep their outlines between syncs, so each joined course's XP
+  /// number is read from its room here: one a teacher changes reaches an open
+  /// app without a reload (#10086).
   ProgressionResolution progressionOver(
     Iterable<CourseLoOutline> joined, {
     Iterable<CourseLoOutline> viewed = const [],
@@ -242,7 +246,13 @@ extension QuestsClientExtension on Client {
         CourseLanguageScope.courseInTargetLanguage(
           getRoomById(outline.courseId),
         );
-    final courses = joined.where(inScope).toList();
+    final courses = [
+      for (final outline in joined.where(inScope))
+        switch (getRoomById(outline.courseId)) {
+          final course? => outline.withXpToComplete(course.xpToCompleteMission),
+          null => outline,
+        },
+    ];
     final totals = canDoTotals(courses);
     return resolveProgression(
       outlines: [...courses, ...viewed.where(inScope)],

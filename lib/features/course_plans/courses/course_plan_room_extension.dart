@@ -321,6 +321,11 @@ extension CoursePlanRoomExtension on Room {
 
   bool get isTeacherMode => teacherMode.enabled && isRoomAdmin;
 
+  /// The XP that completes a Mission in this course now: the instructor's
+  /// number, else the default.
+  int get xpToCompleteMission =>
+      teacherMode.xpToCompleteObjective ?? kDefaultXpToCompleteObjective;
+
   Future<void> setTeacherMode(TeacherModeModel model) async {
     await client.setRoomStateWithKey(
       id,

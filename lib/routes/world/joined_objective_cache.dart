@@ -7,7 +7,6 @@ import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
-import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/world/world_map_client_extension.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 
@@ -204,8 +203,8 @@ class JoinedObjectiveCache {
     final questIdByRoom = <String, String>{
       for (final room in rooms) room.id: room.coursePlan!.uuid,
     };
-    final modes = <String, TeacherModeModel>{
-      for (final room in rooms) room.id: room.teacherMode,
+    final xpToComplete = <String, int>{
+      for (final room in rooms) room.id: room.xpToCompleteMission,
     };
     final rules = <String, CourseListRules>{
       for (final room in rooms) room.id: room.courseListRules,
@@ -221,8 +220,7 @@ class JoinedObjectiveCache {
         rules: rules[roomId] ?? CourseListRules.none,
         courseRoomId: roomId,
       ),
-      xpToCompleteOf: (roomId) =>
-          modes[roomId]?.xpToCompleteObjective ?? kDefaultXpToCompleteObjective,
+      xpToCompleteOf: (roomId) => xpToComplete[roomId]!,
       onError: onError == null
           ? null
           : (roomId, e, s) => onError(roomId, questIdByRoom[roomId]!, e, s),
