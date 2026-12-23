@@ -463,7 +463,7 @@ class WorldMapController extends State<WorldMap>
     final client = _client;
     if (!mounted || client == null) return;
     if (MapContextController.notifier.value is! CourseMapContext) return;
-    _rebuildObjectiveCache(client);
+    _rebuildObjectiveCache(client, queue: true);
     _loadForContext(debounceFit: true);
   }
 
@@ -783,8 +783,11 @@ class WorldMapController extends State<WorldMap>
     }
   }
 
-  Future<void> _rebuildObjectiveCache(Client client) async {
-    await _pinsManager.rebuildObjectiveCache(client);
+  Future<void> _rebuildObjectiveCache(
+    Client client, {
+    bool queue = false,
+  }) async {
+    await _pinsManager.rebuildObjectiveCache(client, queue: queue);
     if (mounted) setState(() {});
   }
 

@@ -202,6 +202,7 @@ class WorldMapPinsManager {
   /// Guards against overlapping objective-cache rebuilds (and stops a
   /// persistently-failing course from rebuilding on every single sync).
   bool _objectiveCacheRebuilding = false;
+  bool _objectiveCacheRebuildQueued = false;
 
   /// When the last objective-cache rebuild completed — the empty-cache
   /// self-heal retry waits [kEmptyObjectiveCacheRetryCooldown] from here, so a
@@ -703,8 +704,17 @@ class WorldMapPinsManager {
   /// Logged once per course per session — the self-heal retry re-attempts the
   /// same failing course for as long as the map is open, and each repeat
   /// carries no new signal (#8083).
-  Future<void> rebuildObjectiveCache(Client client) async {
-    if (_objectiveCacheRebuilding) return;
+  /// A call during a rebuild does nothing, unless [queue] asks for one more
+  /// after it: a learner's retry must not be lost to a rebuild that may
+  /// already have failed to read their course (client#9828).
+  Future<void> rebuildObjectiveCache(
+    Client client, {
+    bool queue = false,
+  }) async {
+    if (_objectiveCacheRebuilding) {
+      if (queue) _objectiveCacheRebuildQueued = true;
+      return;
+    }
     _objectiveCacheRebuilding = true;
     _client = client;
     try {
@@ -728,6 +738,10 @@ class WorldMapPinsManager {
     } finally {
       _objectiveCacheRebuilding = false;
       _lastObjectiveCacheRebuildAt = DateTime.now();
+    }
+    if (_objectiveCacheRebuildQueued) {
+      _objectiveCacheRebuildQueued = false;
+      await rebuildObjectiveCache(client);
     }
   }
 
