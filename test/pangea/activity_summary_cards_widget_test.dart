@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_analytics_model.dart';
@@ -259,6 +260,74 @@ void main() {
       () => Future.delayed(const Duration(milliseconds: 400)),
     );
     await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('the card arriving grows the box, with no jump', (tester) async {
+    final room = activityRoom();
+    setCard(room, learner, ActivitySummaryModel(requestedAt: DateTime.now()));
+    await pump(tester, room);
+
+    double height() => tester.getSize(find.byType(ActivitySummaryCards)).height;
+    final waiting = height();
+
+    // Feedback long enough that the card is taller than its outline.
+    setCard(
+      room,
+      learner,
+      card(learner, List.filled(40, 'You ordered well.').join(' ')),
+    );
+    client.onRoomState.add((
+      roomId: roomId,
+      state: room.getState(
+        PangeaEventTypes.activitySummary,
+        ActivitySummaryStateKeys.card(learner),
+      )!,
+    ));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.byType(ActivitySummaryCardLoading), findsNothing);
+    expect(height(), waiting);
+    await tester.pump(FluffyThemes.animationDuration ~/ 2);
+    final midway = height();
+    await tester.pumpAndSettle();
+    expect(midway, greaterThan(waiting));
+    expect(height(), greaterThan(midway));
+  });
+
+  testWidgets('with reduced motion the box takes the card\'s height at once', (
+    tester,
+  ) async {
+    // iOS reports it as an accessibility feature, not through MediaQuery.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(reduceMotion: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
+    final room = activityRoom();
+    setCard(room, learner, ActivitySummaryModel(requestedAt: DateTime.now()));
+    await pump(tester, room);
+    final waiting = tester.getSize(find.byType(ActivitySummaryCards)).height;
+
+    setCard(
+      room,
+      learner,
+      card(learner, List.filled(40, 'You ordered well.').join(' ')),
+    );
+    client.onRoomState.add((
+      roomId: roomId,
+      state: room.getState(
+        PangeaEventTypes.activitySummary,
+        ActivitySummaryStateKeys.card(learner),
+      )!,
+    ));
+    await tester.pump();
+    await tester.pump();
+
+    final landed = tester.getSize(find.byType(ActivitySummaryCards)).height;
+    expect(landed, greaterThan(waiting));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(find.byType(ActivitySummaryCards)).height, landed);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a failed card offers a retry where the card would be', (
