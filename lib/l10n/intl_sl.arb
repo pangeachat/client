@@ -10962,7 +10962,7 @@
     "activityCallAcceptChatRequest": "Sprejmi zahtevo za klepet",
     "cancelDescriptionPlanNotStarted": "Vaš plačljivi paket se še ni začel, zato vam ne bomo zaračunali. Vaša brezplačna preizkusna doba se nadaljuje do {date}.",
     "callMicrophoneAskMessage": "Pangea Chat potrebuje vaš mikrofon za klice. Tapnite za dovoljenje.",
-    "courseInviteWelcomeHint": "Vaš tečaj čaka. Prijavite se ali se vpišite z {email}.",
+    "courseInviteWelcomeHint": "Vaš tečaj čaka. Registrirajte se ali se prijavite z {email}.",
     "courseInviteSetUpForHint": "Vaš tečaj je bil nastavljen za {email}.",
     "invitedEmailFieldHint": "To je naslov, na katerega je bilo poslano povabilo na tečaj.",
     "modeTipVoiceMessage": "Poskusite poslati glasovno sporočilo: izgovorjene besede prinesejo dodatne XP.",

@@ -2663,7 +2663,7 @@
     "callMicrophoneAskMessage": "Pangea Chat peryogi mikropon anjeun kanggo nelepon. Ketok pikeun ngidinan.",
     "courseInviteWelcomeHint": "Kursus anjeun ngantosan. Daptar atanapi lebet nganggo {email}.",
     "courseInviteSetUpForHint": "Kursus anjeun parantos disetel pikeun {email}.",
-    "invitedEmailFieldHint": "Ieu alamat nu dianggo pikeun ngirim uleman kursus anjeun.",
+    "invitedEmailFieldHint": "Uleman kursus anjeun dikirim ka alamat ieu.",
     "modeTipVoiceMessage": "Coba kirim pesen sora: kecap nu diucapkeun meunang XP tambahan.",
     "modeTipWordEmoji": "Ketok kecap teras pasihan emoji kanggo kéngingkeun XP tambahan.",
     "voiceAuto": "Otomatis",
