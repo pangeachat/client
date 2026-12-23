@@ -59,6 +59,18 @@ class CourseLoOutline {
     this.dueAtByLo = const {},
   });
 
+  /// This outline asking for [xpToComplete] XP on each Mission.
+  CourseLoOutline withXpToComplete(int xpToComplete) => CourseLoOutline(
+    courseId: courseId,
+    questId: questId,
+    orderedLoIds: orderedLoIds,
+    activityIdsByLo: activityIdsByLo,
+    lemmasByLo: lemmasByLo,
+    xpToComplete: xpToComplete,
+    credit: credit,
+    dueAtByLo: dueAtByLo,
+  );
+
   /// The Missions this course counts a session of [activityId] toward: those
   /// that show it, or with a course Can-Do list any member of its family,
   /// hidden activities included (activity_family.dart).

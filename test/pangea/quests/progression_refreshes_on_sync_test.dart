@@ -16,6 +16,7 @@ import 'package:fluffychat/features/quests/models/learning_objective_model.dart'
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_awarded_goals.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
@@ -368,6 +369,49 @@ void main() {
     expect(loader.missionProgress(missionId)?.xp, seeded + 2 * kGoalXp);
     expect(loader.missionProgress(missionId)?.satisfied, isTrue);
     expect(loader.progression.value.questStars(courseRoomId)?.earned, 1);
+  });
+
+  /// #10260: the amount a teacher sets reached an open app only on a reload.
+  /// The map publishes from outlines of its own, so an amount fixed when they
+  /// were read came back over the course page's newer one.
+  test('a new XP amount from the teacher decides completion again without a '
+      'reload, whichever surface resolves', () async {
+    stubOutline();
+    registerCourseSpace();
+    registerSession();
+    MissionXpCache.instance.seed(xpByRoom: {sessionId: 2500});
+    final space = client.getRoomById(courseRoomId)!;
+    void setAmount(int xp) => space.setState(
+      stateEvent(
+        space,
+        type: PangeaEventTypes.teacherMode,
+        content: TeacherModeModel(
+          enabled: false,
+          xpToCompleteObjective: xp,
+        ).toJson(),
+      ),
+    );
+    setAmount(2000);
+
+    final map = WorldMapPinsManager();
+    map.recomputeProgress(client);
+    await map.rebuildObjectiveCache(client);
+    final loader = QuestObjectivesLoader(client: client);
+    addTearDown(loader.dispose);
+    await loader.loadOutline(questId, courseRoomId: courseRoomId);
+    expect(loader.missionProgress(missionId)?.threshold, 2000);
+    expect(loader.missionProgress(missionId)?.satisfied, isTrue);
+
+    setAmount(3000);
+    emitRoomSync();
+    await pumpEventQueue();
+    expect(loader.missionProgress(missionId)?.threshold, 3000);
+    expect(loader.missionProgress(missionId)?.satisfied, isFalse);
+
+    map.recomputeProgress(client);
+    await pumpEventQueue();
+    expect(loader.missionProgress(missionId)?.threshold, 3000);
+    expect(loader.missionProgress(missionId)?.satisfied, isFalse);
   });
 
   test(
