@@ -70,11 +70,13 @@ void main() {
     };
     expect(recordsOf(room), [json]);
 
-    // Read back whole, and never as a use of a word.
+    // Read back whole, and never as a use of a word. A broken row costs only
+    // itself.
     final read = ConstructAnalyticsModel.fromJson({
       'uses': [
-        json,
+        'not a row',
         {...json, 'xp': 1000},
+        json,
       ],
     });
     expect(read.uses, isEmpty);

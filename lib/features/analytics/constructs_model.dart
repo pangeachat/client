@@ -29,21 +29,16 @@ class ConstructAnalyticsModel {
     if (json[_usesKey] is List) {
       // This is the new format
       for (final useJson in json[_usesKey]) {
-        final isGoalRecord = GoalRecord.isRecord(useJson);
-        // grammar construct uses are deprecated so but some are saved
-        // here we're filtering from data
-        if (!isGoalRecord &&
-            ["grammar", "g"].contains(useJson['constructType'])) {
-          continue;
-        } else {
-          try {
-            isGoalRecord
-                ? goalRecords.add(GoalRecord.fromJson(useJson))
-                : uses.add(OneConstructUse.fromJson(useJson));
-          } catch (err, s) {
-            ErrorHandler.logError(e: err, s: s, data: {"useJson": useJson});
-            continue;
+        try {
+          if (GoalRecord.isRecord(useJson)) {
+            goalRecords.add(GoalRecord.fromJson(useJson));
+          } else if (!["grammar", "g"].contains(useJson['constructType'])) {
+            // grammar construct uses are deprecated so but some are saved
+            // here we're filtering from data
+            uses.add(OneConstructUse.fromJson(useJson));
           }
+        } catch (err, s) {
+          ErrorHandler.logError(e: err, s: s, data: {"useJson": useJson});
         }
       }
     } else {
