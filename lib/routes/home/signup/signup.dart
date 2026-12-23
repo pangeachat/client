@@ -50,6 +50,7 @@ class SignupPageController extends State<SignupPage> {
   /// The invitation the visitor arrived with, and the address it names.
   PendingInvitation? _invitation;
   String? _invitedEmail;
+  (bool, bool) _emailNote = (false, false);
 
   @override
   void initState() {
@@ -68,6 +69,7 @@ class SignupPageController extends State<SignupPage> {
     emailController.addListener(() {
       _setStateOnTextChange(emailText, emailController.text);
       emailText = emailController.text;
+      _updateEmailNote();
     });
 
     _setPreviousLoginMethod();
@@ -264,21 +266,68 @@ class SignupPageController extends State<SignupPage> {
     final invitation = _invitation = SpaceCodeRepo.arrivedInvitation;
     if (invitation == null) return;
     final api = widget.invitationApi ?? StudentInvitationApi.signedOut();
+    final String? invitedEmail;
     try {
-      _invitedEmail = (await api.hint(invitation)).invitedEmail;
-      // silent-ok: they can still type the address themselves.
+      invitedEmail = (await api.hint(invitation)).invitedEmail;
+      // silent-ok: the look-up reported it; they can type the address.
     } catch (_) {
       return;
     }
-    if (!mounted || emailController.text.isNotEmpty) return;
-    emailController.text = _invitedEmail ?? '';
+    if (!mounted) return;
+    _invitedEmail = invitedEmail;
+    if (emailController.text.isEmpty) emailController.text = invitedEmail ?? '';
+    // An address typed before the answer is judged now, not at the next key.
+    _updateEmailNote();
   }
+
+  /// The line under the email field says why the invited address is there,
+  /// or warns that another address is typed, so it changes as the address is
+  /// kept or changed.
+  void _updateEmailNote() {
+    final note = (emailIsInvited, emailDiffersFromInvited);
+    if (note != _emailNote) setState(() => _emailNote = note);
+  }
+
+  /// The address the invitation was sent to, once its hint has named it, for
+  /// as long as the device still holds that invitation. The stored invitation
+  /// expires only when it is read (SpaceCodeRepo.cacheTTL), and a link opened
+  /// since replaces it, so the form reads it again rather than trusting the one
+  /// it opened with.
+  String? get invitedEmail =>
+      SpaceCodeRepo.arrivedInvitation?.encode() == _invitation?.encode()
+      ? _invitedEmail
+      : null;
+
+  /// Whether the email field holds the address the invitation was sent to,
+  /// so the form can say why it is filled in.
+  bool get emailIsInvited {
+    final invited = invitedEmail;
+    return invited != null &&
+        emailController.text.trim().toLowerCase() == invited.toLowerCase();
+  }
+
+  /// Whether the email field holds an address other than the invited one.
+  /// The form then warns under the field without blocking: a teacher's claim
+  /// link still claims the course with any address, and a student still
+  /// joins, with the seat waiting for the teacher (#10105).
+  bool get emailDiffersFromInvited =>
+      invitedEmail != null &&
+      emailController.text.trim().isNotEmpty &&
+      !emailIsInvited;
+
+  /// What signing up with another address than the invited one leads to, said
+  /// under the email field and asked when they tap Create account: a
+  /// student's teacher approves the address, and a teacher still gets the
+  /// course.
+  String otherEmailMessage(L10n l10n) => _invitation?.claimCode == null
+      ? l10n.seatInviteOtherEmailApprovalMessage
+      : l10n.courseInviteOtherEmailMessage;
 
   /// Whether to go on signing up: asks first when the typed address is not the
   /// invited one, and puts the invited one back when that is picked.
   /// Closing the question without an answer signs up with neither.
   Future<bool> _confirmEmail() async {
-    final invitedEmail = _invitedEmail;
+    final invitedEmail = this.invitedEmail;
     if (invitedEmail == null ||
         emailController.text.trim().toLowerCase() ==
             invitedEmail.toLowerCase()) {
@@ -288,9 +337,7 @@ class SignupPageController extends State<SignupPage> {
     final result = await showOkCancelAlertDialog(
       context: context,
       title: l10n.seatInviteOtherEmailTitle(invitedEmail),
-      message: _invitation?.claimCode == null
-          ? l10n.seatInviteOtherEmailApprovalMessage
-          : l10n.courseInviteOtherEmailMessage,
+      message: otherEmailMessage(l10n),
       okLabel: l10n.seatInviteUseInvitedEmail(invitedEmail),
       cancelLabel: l10n.seatInviteContinueAnyway,
       // There is no Cancel: tapping outside is the way back to the form, and

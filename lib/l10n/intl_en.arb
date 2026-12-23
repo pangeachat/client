@@ -5956,18 +5956,6 @@
     "@watchOnYoutube": {
         "description": "Button beside the note that an activity video won't play here. It opens the video in the YouTube app or the browser. YouTube is a brand name; keep it as is."
     },
-    "joinWithYourCode": "Join with your code",
-    "@joinWithYourCode": {
-        "description": "Title of the dialog a signed-out visitor sees on the welcome screen after opening a join link. The code may be for a course or for an activity, and the app can't tell which before sign-in, so don't name either."
-    },
-    "joinCodeJoinExplanation": "Log in or sign up, and we'll use your code to add you automatically.",
-    "@joinCodeJoinExplanation": {
-        "description": "Body of the dialog a signed-out visitor sees after opening a join link, telling them the saved code will join them once they sign in. The code may be for a course or for an activity, so don't name either."
-    },
-    "joinCodeLabel": "Code",
-    "@joinCodeLabel": {
-        "description": "Label shown before the join code itself (a short code like k7m2qa9) in the welcome dialog."
-    },
     "joinCodeSaved": "Code {code} saved",
     "@joinCodeSaved": {
         "description": "Heading of the card on the sign-up and login pages telling a signed-out visitor their join code was kept. The code may be for a course or for an activity, so don't name either.",
@@ -6466,7 +6454,7 @@
     },
     "seatInviteTitle": "Join {course}",
     "@seatInviteTitle": {
-        "description": "Heading of the seat invitation card on the sign-up and login pages and of the confirmation, naming the course the student was invited to.",
+        "description": "Heading of the invitation card on the welcome, sign-up and login pages, naming the course a student was invited to, or the course made for a teacher who opened its link.",
         "placeholders": {
             "course": {
                 "type": "String"
@@ -6492,7 +6480,7 @@
     },
     "seatInviteOtherEmailTitle": "Not using {email}?",
     "@seatInviteOtherEmailTitle": {
-        "description": "Title of the confirmation when an invited student signs up with another address than the invited one. The placeholder is the invited address.",
+        "description": "Title of the confirmation when an invited student or teacher signs up with another address than the invited one, and the first line of the warning under the sign-up form's email field while another address is typed. The placeholder is the invited address.",
         "placeholders": {
             "email": {
                 "type": "String"
@@ -6501,7 +6489,7 @@
     },
     "seatInviteOtherEmailApprovalMessage": "You'll still join the course, but your teacher will need to approve this address.",
     "@seatInviteOtherEmailApprovalMessage": {
-        "description": "Body of the confirmation when an invited student signs up with another address than the invited one."
+        "description": "Body of the confirmation when an invited student signs up with another address than the invited one, and the second line of the warning under the sign-up form's email field."
     },
     "seatInviteUseInvitedEmail": "Use {email}",
     "@seatInviteUseInvitedEmail": {
@@ -6516,18 +6504,31 @@
     "@seatInviteContinueAnyway": {
         "description": "Second button of that confirmation: signs up with the address the student typed."
     },
-    "courseInviteEmailHint": "Use {email} so your course finds you.",
-    "@courseInviteEmailHint": {
-        "description": "Line on the same invitation card when a teacher opened the link to a course made for them; seatInviteEmailHint is the line a student sees. The placeholder is the email address the teacher requested the course from.",
+    "courseInviteWelcomeHint": "Your course is waiting. Sign up or log in with {email}.",
+    "@courseInviteWelcomeHint": {
+        "description": "Line on the course card on the welcome screen, before Get started and Login, when a teacher opened the link to a course made for them. It suggests the address without requiring it: a teacher who already has an account with it logs in, and a new one signs up with it. The placeholder is the email address the course was requested from, which the course is linked to.",
         "placeholders": {
             "email": {
                 "type": "String"
             }
         }
     },
+    "courseInviteSetUpForHint": "Your course was set up for {email}.",
+    "@courseInviteSetUpForHint": {
+        "description": "Line on the course card on the sign-up and login pages, for a teacher who opened the link to a course made for them. The placeholder is the email address the course was requested from. Any account that signs up or logs in through the link claims the course, so this says which address the course was set up for and does not require it: that address is the one that claims the course at sign-in if the link is lost.",
+        "placeholders": {
+            "email": {
+                "type": "String"
+            }
+        }
+    },
+    "invitedEmailFieldHint": "This is the address your course invitation was sent to.",
+    "@invitedEmailFieldHint": {
+        "description": "Helper line under the email field of the sign-up form, shown while the field holds the address a course invitation was sent to (a teacher's course or a student's seat), which the form filled in."
+    },
     "courseInviteOtherEmailMessage": "You'll still join the course.",
     "@courseInviteOtherEmailMessage": {
-        "description": "Body of the same confirmation when a teacher who opened the link to their course signs up with another address than the one they requested it from; seatInviteOtherEmailApprovalMessage is the student's. A teacher needs no approval."
+        "description": "Body of the same confirmation, and second line of the same warning, when a teacher who opened the link to their course signs up with another address than the one they requested it from; seatInviteOtherEmailApprovalMessage is the student's. A teacher needs no approval."
     },
     "seatInviteClaimed": "You're in {course}.",
     "@seatInviteClaimed": {

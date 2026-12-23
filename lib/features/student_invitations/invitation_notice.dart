@@ -8,8 +8,16 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/routes/home/join_course_badge.dart';
 
-/// The invitation card on the sign-up and login pages (SPEC §4 Student 3):
-/// the course name and invited address from the public hint, so a student
+/// Which page the invitation card is on, which picks a teacher's line: the
+/// welcome screen suggests the address to sign up or log in with, and the
+/// sign-up and login pages name the address the course was set up for. None
+/// says another address cannot claim: any account that uses the claim link
+/// gets the course (knock-with-code § Claiming a course); the address matters
+/// when the link is lost.
+enum InvitationNoticePlace { welcome, signup, login }
+
+/// The invitation card on the welcome, sign-up and login pages (SPEC §4
+/// Student 3): the course name and invited address from the public hint, so a student
 /// signs in with the address their teacher invited, and a teacher who opened a
 /// claim link with the one the course was requested from. Nothing is sent from
 /// here; a seat invitation is opened after sign-in.
@@ -26,9 +34,12 @@ class InvitationNotice extends StatefulWidget {
   /// treating the visitor as invited.
   final VoidCallback? onDropped;
 
+  final InvitationNoticePlace place;
+
   const InvitationNotice({
     super.key,
     required this.pending,
+    this.place = InvitationNoticePlace.signup,
     this.api,
     this.fallback = const SizedBox.shrink(),
     this.onDropped,
@@ -55,26 +66,36 @@ class _InvitationNoticeState extends State<InvitationNotice> {
     try {
       final hint = await _api.hint(widget.pending);
       if (mounted) setState(() => _hint = hint);
-    } on PangeaHttpException catch (e, s) {
-      if (e.statusCode != 404) {
-        _keepWithoutHint(e, s);
+      // silent-ok: StudentInvitationApi.hint reported it; the card stays.
+    } catch (e) {
+      if (e is PangeaHttpException && e.statusCode == 404) {
+        await SpaceCodeRepo.clearPendingInvitationIf(
+          widget.pending.invitationId,
+        );
+        if (!mounted) return;
+        setState(() => _gone = true);
+        widget.onDropped?.call();
         return;
       }
-      await SpaceCodeRepo.clearPendingInvitationIf(widget.pending.invitationId);
-      if (!mounted) return;
-      setState(() => _gone = true);
-      widget.onDropped?.call();
-    } catch (e, s) {
-      _keepWithoutHint(e, s);
+      // The card still shows, and the open after sign-in decides. The look-up
+      // reported the failure once, for every card that waits on it.
+      if (mounted) setState(() => _hint = const InvitationHint());
     }
   }
 
-  /// The card still shows, and the open after sign-in decides. Reported,
-  /// because without the hint nothing tells the student which address to use.
-  void _keepWithoutHint(Object e, StackTrace s) {
-    logInvitationError(e, s);
-    if (mounted) setState(() => _hint = const InvitationHint());
-  }
+  /// An address of common length, laid out unseen while the hint loads.
+  static const _standInAddress = 'firstname.lastname@school.edu';
+
+  /// The line under the course name: a student's seat names the address
+  /// their teacher invited, and a teacher's claim link the one the course
+  /// was requested from.
+  String _line(L10n l10n, String email) => widget.pending.claimCode == null
+      ? l10n.seatInviteEmailHint(email)
+      : switch (widget.place) {
+          InvitationNoticePlace.welcome => l10n.courseInviteWelcomeHint(email),
+          InvitationNoticePlace.signup ||
+          InvitationNoticePlace.login => l10n.courseInviteSetUpForHint(email),
+        };
 
   @override
   Widget build(BuildContext context) {
@@ -108,13 +129,21 @@ class _InvitationNoticeState extends State<InvitationNotice> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  if (invitedEmail != null)
-                    Text(
-                      widget.pending.claimCode == null
-                          ? l10n.seatInviteEmailHint(invitedEmail)
-                          : l10n.courseInviteEmailHint(invitedEmail),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                  // While the hint loads, the line's room is kept with a
+                  // stand-in address, so the card keeps its height when the
+                  // answer comes and what sits around it stays put: on the
+                  // welcome screen, the carousel it would otherwise push out.
+                  if (hint == null || invitedEmail != null)
+                    Visibility(
+                      visible: hint != null,
+                      maintainState: true,
+                      maintainAnimation: true,
+                      maintainSize: true,
+                      child: Text(
+                        _line(l10n, invitedEmail ?? _standInAddress),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ),
                 ],

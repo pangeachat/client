@@ -82,6 +82,8 @@ class LoginOptionsViewState extends State<LoginOptionsView> {
                       InvitationNotice(
                         key: ValueKey(invitation.invitationId),
                         pending: invitation,
+                        place: InvitationNoticePlace.login,
+                        api: widget.controller.widget.invitationApi,
                         fallback: joinCode == null
                             ? const SizedBox.shrink()
                             : ClassCodeNotice(code: joinCode),
