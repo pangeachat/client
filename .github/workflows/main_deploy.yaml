@@ -36,7 +36,7 @@ jobs:
       # flutter_rust_bridge_codegen, and building wasm — to produce two files.
       # The output depends only on the pinned flutter_vodozemac version and the
       # script, so an exact-key cache (no restore-keys — a stale binding would be
-      # wrong) makes it a restore. See ci.instructions.md.
+      # wrong) makes it a restore.
       - name: Resolve vodozemac version
         id: vodozemac
         run: echo "version=$(yq '.dependencies.flutter_vodozemac' pubspec.yaml | tr -d '^')" >> $GITHUB_OUTPUT

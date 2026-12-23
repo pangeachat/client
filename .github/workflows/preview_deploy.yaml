@@ -211,7 +211,7 @@ jobs:
         id: vodozemac
         run: echo "version=$(yq '.dependencies.flutter_vodozemac' pubspec.yaml | tr -d '^')" >> $GITHUB_OUTPUT
       - name: Cache vodozemac bindings
-        # Exact key, no restore-keys — see ci.instructions.md.
+        # Exact key, no restore-keys — see the note in main_deploy.yaml.
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: assets/vodozemac/vodozemac_bindings_dart*

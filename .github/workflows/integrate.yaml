@@ -5,9 +5,16 @@ on:
   merge_group:
   # Explicit pre-merge native validation for toolchain changes.
   workflow_dispatch:
-  # Native builds (APK, iOS) run here on merge, not on every PR push. This also
-  # warms the default-branch cache scope that PR web builds restore the Rust
-  # target/debug from. See ci.instructions.md.
+  # Native builds (APK, iOS) run here on merge, not on every PR push. See
+  # ci.instructions.md.
+  #
+  # Caches: a PR run writes to its own scope and can read main's. actions/cache
+  # does read main's, so the Flutter, pub and vodozemac caches hit on PRs.
+  # moonrepo/setup-rust does not, so its cache never hits on a PR. Two fixes
+  # failed and were reverted (a debug web build on main, and `cache-base: main`),
+  # and the step costs 2 seconds, so leave it. A cache nobody reads looks like a
+  # cold one in the log: in `gh cache list`, lastAccessedAt equal to createdAt
+  # means it was never restored (pangeachat/client#6781).
   push:
     branches:
       - main
@@ -70,8 +77,14 @@ jobs:
   # The whole test suite, split across runners by test file. Roughly half the
   # cost of a test run is compiling the files, not running them, so the split
   # has to be by file — `flutter test`'s own --total-shards slices the tests
-  # *inside* each file and would leave every shard compiling all of them. See
-  # ci.instructions.md.
+  # *inside* each file and would leave every shard compiling all of them.
+  #
+  # In September 2026 four shards took the check from about 15 minutes to 6-8.5.
+  # The gain varies because shards get equal numbers of files, not equal work:
+  # the slowest shard is the one that drew the slowest file. Since
+  # active_call_test.dart was split in December 2026 the slowest file takes about
+  # two minutes, so more shards would shorten the check again, at the cost of the
+  # 20 concurrent jobs all our repos share.
   code_test_shards:
     runs-on: ubuntu-latest
     environment: staging

@@ -128,7 +128,8 @@ class AppVersionUtil {
       mandatoryUpdate = true;
     }
 
-    // also compare the build numbers
+    // also compare the build numbers. Unused in practice: updates are gated by
+    // version, and the endpoint's build number is no longer maintained.
     if (!isDifferentVersion && currentBuildNumberInt < remoteBuildNumberInt) {
       isOlderCurrentVersion = true;
     }
