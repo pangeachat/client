@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-22 19:10:49.151849",
+    "@@last_modified": "2026-12-23 10:15:09.875724",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "ଏହି କୋର୍ସର {canDo} ତାଲିକା ପଢ଼ିହେଉ ନାହିଁ।",
     "courseCanDoListMissing": "ଏହି କୋର୍ସରେ କୌଣସି {canDo} ତାଲିକା ନାହିଁ।",
     "confirmCourseQuestPrompt": "ଏହି କୋର୍ସର ଯୋଜନା, “{planName}” ରୁ ଏହାକୁ ସେଟ୍ ଅପ୍ କରିବେ କି?",
-    "confirmCourseQuest": "ଏହି କୋର୍ସ ଯୋଜନା ବ୍ୟବହାର କରନ୍ତୁ"
+    "confirmCourseQuest": "ଏହି କୋର୍ସ ଯୋଜନା ବ୍ୟବହାର କରନ୍ତୁ",
+    "botCallMicrophoneOffApp": "Pangea Bot କୁ କଲ୍ କରିବାକୁ, ଆପଣଙ୍କ ଡିଭାଇସର ସେଟିଂସରେ Pangea Chat କୁ ମାଇକ୍ରୋଫୋନ୍ ବ୍ୟବହାର କରିବାକୁ ଅନୁମତି ଦିଅନ୍ତୁ। ତାପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+    "botCallMicrophoneOffWeb": "Pangea Bot କୁ କଲ୍ କରିବାକୁ, ଆପଣଙ୍କ ବ୍ରାଉଜରର ସେଟିଂସରେ ଏହି ସାଇଟ୍ ପାଇଁ ମାଇକ୍ରୋଫୋନ୍ ଅନୁମତି ଦିଅନ୍ତୁ। ତାପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
 }

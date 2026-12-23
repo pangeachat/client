@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-22 19:10:47.915443",
+    "@@last_modified": "2026-12-23 10:15:02.346213",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "এই পাঠ্যক্ৰমৰ {canDo} তালিকা পঢ়িব নোৱাৰি।",
     "courseCanDoListMissing": "এই পাঠ্যক্ৰমত কোনো {canDo} তালিকা নাই।",
     "confirmCourseQuestPrompt": "এই পাঠ্যক্ৰমৰ পৰিকল্পনা, “{planName}”ৰ পৰা ইয়াক ছেট আপ কৰিবনে?",
-    "confirmCourseQuest": "এই পাঠ্যক্ৰমৰ পৰিকল্পনা ব্যৱহাৰ কৰক"
+    "confirmCourseQuest": "এই পাঠ্যক্ৰমৰ পৰিকল্পনা ব্যৱহাৰ কৰক",
+    "botCallMicrophoneOffApp": "Pangea Bot-ক কল কৰিবলৈ, আপোনাৰ ডিভাইচৰ ছেটিংছত Pangea Chat-ক মাইক্ৰ'ফোন ব্যৱহাৰ কৰাৰ অনুমতি দিয়ক। তাৰ পিছত পুনৰ চেষ্টা কৰক।",
+    "botCallMicrophoneOffWeb": "পেংগিয়া বটক কল কৰিবলৈ, আপোনাৰ ব্ৰাউজাৰৰ ছেটিংছত এই ছাইটৰ বাবে মাইক্ৰ'ফোনক অনুমতি দিয়ক। তাৰ পিছত পুনৰ চেষ্টা কৰক।"
 }

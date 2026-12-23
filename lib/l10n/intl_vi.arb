@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 19:10:48.867419",
+    "@@last_modified": "2026-12-23 10:15:12.781950",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7408,5 +7408,7 @@
     "courseCanDoListUnreadable": "Không thể đọc danh sách {canDo} của khóa học này.",
     "courseCanDoListMissing": "Khóa học này không có danh sách {canDo}.",
     "confirmCourseQuestPrompt": "Thiết lập từ kế hoạch của khóa học này, “{planName}”?",
-    "confirmCourseQuest": "Sử dụng kế hoạch khóa học này"
+    "confirmCourseQuest": "Sử dụng kế hoạch khóa học này",
+    "botCallMicrophoneOffApp": "Để gọi Pangea Bot, hãy cho phép Pangea Chat sử dụng micrô trong cài đặt thiết bị của bạn. Sau đó thử lại.",
+    "botCallMicrophoneOffWeb": "Để gọi Pangea Bot, hãy cho phép trang web này sử dụng micrô trong cài đặt trình duyệt của bạn. Sau đó thử lại."
 }

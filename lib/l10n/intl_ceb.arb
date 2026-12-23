@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-22 19:10:48.347590",
+    "@@last_modified": "2026-12-23 10:15:02.967827",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Dili mabasa ang listahan sa {canDo} aning kurso.",
     "courseCanDoListMissing": "Kini nga kurso walay {canDo} listahan.",
     "confirmCourseQuestPrompt": "I-set up kini gikan sa plano niining kurso, “{planName}”?",
-    "confirmCourseQuest": "Gamita kini nga plano sa kurso"
+    "confirmCourseQuest": "Gamita kini nga plano sa kurso",
+    "botCallMicrophoneOffApp": "Aron tawagan ang Pangea Bot, tugoti ang Pangea Chat nga mogamit sa mikropono sa mga setting sa imong device. Unya sulayi pag-usab.",
+    "botCallMicrophoneOffWeb": "Aron tawagan ang Pangea Bot, tugoti ang mikropono alang niini nga site sa mga setting sa imong browser. Unya sulayi pag-usab."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-22 19:10:47.585481",
+    "@@last_modified": "2026-12-23 10:15:04.174929",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10057,5 +10057,7 @@
     "courseCanDoListUnreadable": "Ikastaro honen {canDo} zerrenda ezin da irakurri.",
     "courseCanDoListMissing": "Ikastaro honek ez du {canDo} zerrendarik.",
     "confirmCourseQuestPrompt": "Konfiguratu ikastaro honen planetik, “{planName}”?",
-    "confirmCourseQuest": "Erabili ikastaro-plan hau"
+    "confirmCourseQuest": "Erabili ikastaro-plan hau",
+    "botCallMicrophoneOffApp": "Pangea Bot-i deitzeko, baimendu Pangea Chat-i mikrofonoa erabiltzea zure gailuaren ezarpenetan. Ondoren, saiatu berriro.",
+    "botCallMicrophoneOffWeb": "Pangea Bot-i deitzeko, baimendu mikrofonoa gune honetarako zure nabigatzailearen ezarpenetan. Ondoren, saiatu berriro."
 }

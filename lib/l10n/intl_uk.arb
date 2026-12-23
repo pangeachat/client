@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-22 19:10:48.835327",
+    "@@last_modified": "2026-12-23 10:15:12.186816",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10057,5 +10057,7 @@
     "courseCanDoListUnreadable": "Список {canDo} цього курсу неможливо прочитати.",
     "courseCanDoListMissing": "Цей курс не має списку «{canDo}».",
     "confirmCourseQuestPrompt": "Налаштувати його з плану цього курсу, «{planName}»?",
-    "confirmCourseQuest": "Використати цей план курсу"
+    "confirmCourseQuest": "Використати цей план курсу",
+    "botCallMicrophoneOffApp": "Щоб зателефонувати Pangea Bot, дозвольте Pangea Chat використовувати мікрофон у налаштуваннях вашого пристрою. Потім спробуйте ще раз.",
+    "botCallMicrophoneOffWeb": "Щоб зателефонувати Pangea Bot, дозвольте використовувати мікрофон для цього сайту в налаштуваннях вашого браузера. Потім спробуйте ще раз."
 }

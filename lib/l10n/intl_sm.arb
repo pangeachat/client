@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-22 19:10:48.745107",
+    "@@last_modified": "2026-12-23 10:15:11.056269",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "E le mafai ona faitau le lisi {canDo} o lenei kosi.",
     "courseCanDoListMissing": "E leai se lisi {canDo} o lenei kosi.",
     "confirmCourseQuestPrompt": "Fa'atulaga mai le fuafuaga o lenei kosi, “{planName}”?",
-    "confirmCourseQuest": "Fa'aaoga lenei fuafuaga o le kosi"
+    "confirmCourseQuest": "Fa'aaoga lenei fuafuaga o le kosi",
+    "botCallMicrophoneOffApp": "Ina ia valaʻau le Pangea Bot, faʻataga le Pangea Chat e faʻaaoga le masini faaleotele leo i tulaga o lau masini. Ona toe taumafai lea.",
+    "botCallMicrophoneOffWeb": "Ina ia valaʻau le Pangea Bot, faʻataga le masini faaleotele leo mo lenei 'upega tafaʻilagi i tulaga o lau suʻesuʻega. Ona toe taumafai lea."
 }

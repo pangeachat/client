@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 19:10:48.612779",
+    "@@last_modified": "2026-12-23 10:15:08.869119",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10057,5 +10057,7 @@
     "courseCanDoListUnreadable": "De {canDo}-lijst van deze cursus kan niet worden gelezen.",
     "courseCanDoListMissing": "Deze cursus heeft geen {canDo}-lijst.",
     "confirmCourseQuestPrompt": "Instellen via het plan van deze cursus, “{planName}”?",
-    "confirmCourseQuest": "Gebruik dit cursusplan"
+    "confirmCourseQuest": "Gebruik dit cursusplan",
+    "botCallMicrophoneOffApp": "Om Pangea Bot te bellen, geef Pangea Chat toestemming om de microfoon te gebruiken in de instellingen van je apparaat. Probeer het daarna opnieuw.",
+    "botCallMicrophoneOffWeb": "Om Pangea Bot te bellen, geef de microfoon voor deze site toestemming in de instellingen van je browser. Probeer het daarna opnieuw."
 }

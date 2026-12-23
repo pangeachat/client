@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-22 19:10:48.670860",
+    "@@last_modified": "2026-12-23 10:15:09.974967",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "د دې کورس {canDo} لیست لوستل کیدی نشي.",
     "courseCanDoListMissing": "دا کورس د {canDo} لیست نلري.",
     "confirmCourseQuestPrompt": "ایا دا د دې کورس له پلان، “{planName}” څخه تنظیم کړئ؟",
-    "confirmCourseQuest": "د دې کورس پلان وکاروئ"
+    "confirmCourseQuest": "د دې کورس پلان وکاروئ",
+    "botCallMicrophoneOffApp": "د پانګیا بوټ ته د زنګ وهلو لپاره، Pangea Chat ته اجازه ورکړئ چې ستاسو د وسیلې په ترتیباتو کې مایکروفون وکاروي. بیا بیا هڅه وکړئ.",
+    "botCallMicrophoneOffWeb": "د پینګیا بوټ ته زنګ وهلو لپاره، پدې سایټ کې مایکروفون ته اجازه ورکړئ چې ستاسو د براوزر په ترتیباتو کې وکارول شي. بیا بیا هڅه وکړئ."
 }

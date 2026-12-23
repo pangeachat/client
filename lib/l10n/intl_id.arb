@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 19:10:48.046426",
+    "@@last_modified": "2026-12-23 10:15:05.626844",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10130,5 +10130,7 @@
     "courseCanDoListUnreadable": "Daftar {canDo} kursus ini tidak dapat dibaca.",
     "courseCanDoListMissing": "Kursus ini tidak memiliki daftar {canDo}.",
     "confirmCourseQuestPrompt": "Atur dari rencana kursus ini, “{planName}”?",
-    "confirmCourseQuest": "Gunakan rencana kursus ini"
+    "confirmCourseQuest": "Gunakan rencana kursus ini",
+    "botCallMicrophoneOffApp": "Untuk menelepon Bot Pangea, izinkan Pangea Chat menggunakan mikrofon di pengaturan perangkat Anda. Lalu coba lagi.",
+    "botCallMicrophoneOffWeb": "Untuk menelepon Bot Pangea, izinkan mikrofon untuk situs ini di pengaturan browser Anda. Lalu coba lagi."
 }

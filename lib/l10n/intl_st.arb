@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-22 19:10:48.780318",
+    "@@last_modified": "2026-12-23 10:15:11.261167",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Lenane la {canDo} la thupelo ena le ke ke la baloa.",
     "courseCanDoListMissing": "Thupelo ena ha e na lenane la {canDo}.",
     "confirmCourseQuestPrompt": "E hlophise ho tsoa morerong oa thupelo ena, “{planName}”?",
-    "confirmCourseQuest": "Sebelisa morero ona oa thupelo"
+    "confirmCourseQuest": "Sebelisa morero ona oa thupelo",
+    "botCallMicrophoneOffApp": "Ho letsetsa Pangea Bot, lumella Pangea Chat ho sebelisa maekrofono litlhophisong tsa sesebelisoa sa hau. Ebe o leka hape.",
+    "botCallMicrophoneOffWeb": "Ho letsetsa Pangea Bot, lumella maekrofono bakeng sa sebaka sena litlhophisong tsa sebatli sa hau. Ebe o leka hape."
 }

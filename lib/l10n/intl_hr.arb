@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-22 19:10:48.064470",
+    "@@last_modified": "2026-12-23 10:15:05.079922",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10490,5 +10490,7 @@
     "courseCanDoListUnreadable": "Popis {canDo} za ovaj tečaj ne može se pročitati.",
     "courseCanDoListMissing": "Ovaj tečaj nema popis {canDo}.",
     "confirmCourseQuestPrompt": "Postaviti ga iz plana ovog tečaja, „{planName}“?",
-    "confirmCourseQuest": "Koristi ovaj plan tečaja"
+    "confirmCourseQuest": "Koristi ovaj plan tečaja",
+    "botCallMicrophoneOffApp": "Da biste nazvali Pangea Bota, dopustite Pangea Chatu korištenje mikrofona u postavkama uređaja. Zatim pokušajte ponovno.",
+    "botCallMicrophoneOffWeb": "Da biste nazvali Pangea Bota, dopustite mikrofon za ovu stranicu u postavkama preglednika. Zatim pokušajte ponovno."
 }

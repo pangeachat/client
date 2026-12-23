@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-22 19:10:47.350416",
+    "@@last_modified": "2026-12-23 10:15:02.074961",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Hierdie kursus se {canDo}-lys kan nie gelees word nie.",
     "courseCanDoListMissing": "Hierdie kursus het geen {canDo}-lys nie.",
     "confirmCourseQuestPrompt": "Stel dit op vanaf hierdie kursus se plan, “{planName}”?",
-    "confirmCourseQuest": "Gebruik hierdie kursusplan"
+    "confirmCourseQuest": "Gebruik hierdie kursusplan",
+    "botCallMicrophoneOffApp": "Om Pangea Bot te bel, laat Pangea Chat toe om die mikrofoon in jou toestel se instellings te gebruik. Probeer dan weer.",
+    "botCallMicrophoneOffWeb": "Om Pangea Bot te bel, laat die mikrofoon vir hierdie webwerf toe in jou blaaier se instellings. Probeer dan weer."
 }

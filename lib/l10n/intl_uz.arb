@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-22 19:10:48.857317",
+    "@@last_modified": "2026-12-23 10:15:13.066827",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10061,5 +10061,7 @@
     "courseCanDoListUnreadable": "Bu kursning {canDo} roʻyxatini oʻqib boʻlmaydi.",
     "courseCanDoListMissing": "Bu kursda {canDo} roʻyxati yoʻq.",
     "confirmCourseQuestPrompt": "Uni ushbu kurs rejasidan, “{planName}”dan sozlash kerakmi?",
-    "confirmCourseQuest": "Ushbu kurs rejasidan foydalanish"
+    "confirmCourseQuest": "Ushbu kurs rejasidan foydalanish",
+    "botCallMicrophoneOffApp": "Pangea Bot'ga qo'ng'iroq qilish uchun Pangea Chat'ga qurilmangiz sozlamalarida mikrofonni ishlatishga ruxsat bering. Keyin qayta urinib ko'ring.",
+    "botCallMicrophoneOffWeb": "Pangea Bot'ga qo'ng'iroq qilish uchun brauzeringiz sozlamalarida ushbu sayt uchun mikrofonga ruxsat bering. Keyin qayta urinib ko'ring."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 19:10:47.519495",
+    "@@last_modified": "2026-12-23 10:15:03.039915",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10996,5 +10996,7 @@
     "courseCanDoListUnreadable": "La {canDo} listo de ĉi tiu kurso ne legeblas.",
     "courseCanDoListMissing": "Ĉi tiu kurso ne havas liston de {canDo}.",
     "confirmCourseQuestPrompt": "Ĉu agordi ĝin el la plano de ĉi tiu kurso, “{planName}”?",
-    "confirmCourseQuest": "Uzu ĉi tiun kursplanon"
+    "confirmCourseQuest": "Uzu ĉi tiun kursplanon",
+    "botCallMicrophoneOffApp": "Por voki Pangea Bot, permesu al Pangea Chat uzi la mikrofonon en la agordoj de via aparato. Poste reprovu.",
+    "botCallMicrophoneOffWeb": "Por voki Pangea Bot, permesu la mikrofonon por ĉi tiu retejo en la agordoj de via retumilo. Poste reprovu."
 }

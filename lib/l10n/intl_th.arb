@@ -3052,7 +3052,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-22 19:10:48.811011",
+    "@@last_modified": "2026-12-23 10:15:12.029373",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10683,5 +10683,7 @@
     "courseCanDoListUnreadable": "ไม่สามารถอ่านรายการ {canDo} ของหลักสูตรนี้ได้",
     "courseCanDoListMissing": "หลักสูตรนี้ไม่มีรายการ {canDo}",
     "confirmCourseQuestPrompt": "ตั้งค่าจากแผนของหลักสูตรนี้ “{planName}” ใช่หรือไม่",
-    "confirmCourseQuest": "ใช้แผนหลักสูตรนี้"
+    "confirmCourseQuest": "ใช้แผนหลักสูตรนี้",
+    "botCallMicrophoneOffApp": "หากต้องการโทรหา Pangea Bot โปรดอนุญาตให้ Pangea Chat ใช้ไมโครโฟนในการตั้งค่าอุปกรณ์ของคุณ แล้วลองอีกครั้ง",
+    "botCallMicrophoneOffWeb": "หากต้องการโทรหา Pangea Bot โปรดอนุญาตให้เว็บไซต์นี้ใช้ไมโครโฟนในการตั้งค่าเบราว์เซอร์ของคุณ แล้วลองอีกครั้ง"
 }

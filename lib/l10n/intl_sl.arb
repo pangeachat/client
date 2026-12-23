@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-22 19:10:48.752864",
+    "@@last_modified": "2026-12-23 10:15:10.710503",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10996,5 +10996,7 @@
     "courseCanDoListUnreadable": "Seznama {canDo} za ta tečaj ni mogoče prebrati.",
     "courseCanDoListMissing": "Ta tečaj nima seznama {canDo}.",
     "confirmCourseQuestPrompt": "Nastavi ga iz načrta tega tečaja, »{planName}«?",
-    "confirmCourseQuest": "Uporabi ta načrt tečaja"
+    "confirmCourseQuest": "Uporabi ta načrt tečaja",
+    "botCallMicrophoneOffApp": "Za klic Pangea Bota dovolite Pangea Chatu uporabo mikrofona v nastavitvah vaše naprave. Nato poskusite znova.",
+    "botCallMicrophoneOffWeb": "Za klic Pangea Bota dovolite mikrofon za to spletno mesto v nastavitvah vašega brskalnika. Nato poskusite znova."
 }

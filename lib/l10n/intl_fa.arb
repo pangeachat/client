@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 19:10:47.538797",
+    "@@last_modified": "2026-12-23 10:15:04.135741",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10145,5 +10145,7 @@
     "courseCanDoListUnreadable": "لیست {canDo} این دوره قابل خواندن نیست.",
     "courseCanDoListMissing": "این دوره لیست {canDo} ندارد.",
     "confirmCourseQuestPrompt": "آن را از برنامه این دوره، «{planName}» تنظیم کنید؟",
-    "confirmCourseQuest": "از این برنامه درسی استفاده کنید"
+    "confirmCourseQuest": "از این برنامه درسی استفاده کنید",
+    "botCallMicrophoneOffApp": "برای تماس با ربات Pangea، به Pangea Chat اجازه دهید از میکروفون در تنظیمات دستگاه شما استفاده کند. سپس دوباره امتحان کنید.",
+    "botCallMicrophoneOffWeb": "برای تماس با ربات Pangea، به این سایت اجازه دهید از میکروفون در تنظیمات مرورگر شما استفاده کند. سپس دوباره امتحان کنید."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-22 19:10:48.897421",
+    "@@last_modified": "2026-12-23 10:15:13.060598",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10057,5 +10057,7 @@
     "courseCanDoListUnreadable": "此课程的{canDo}列表无法读取。",
     "courseCanDoListMissing": "此课程没有{canDo}列表。",
     "confirmCourseQuestPrompt": "要从本课程的计划“{planName}”中设置吗？",
-    "confirmCourseQuest": "使用此课程计划"
+    "confirmCourseQuest": "使用此课程计划",
+    "botCallMicrophoneOffApp": "要呼叫 Pangea Bot，请在设备设置中允许 Pangea Chat 使用麦克风。然后重试。",
+    "botCallMicrophoneOffWeb": "要呼叫 Pangea Bot，请在浏览器设置中允许此网站使用麦克风。然后重试。"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 19:10:49.133825",
+    "@@last_modified": "2026-12-23 10:15:11.064218",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -11000,5 +11000,7 @@
     "courseCanDoListUnreadable": "Lista {canDo} za ovaj kurs ne može da se pročita.",
     "courseCanDoListMissing": "Ovaj kurs nema listu {canDo}.",
     "confirmCourseQuestPrompt": "Podesiti je iz plana ovog kursa, „{planName}“?",
-    "confirmCourseQuest": "Koristi ovaj plan kursa"
+    "confirmCourseQuest": "Koristi ovaj plan kursa",
+    "botCallMicrophoneOffApp": "Da biste pozvali Pangea Bota, dozvolite Pangea Chatu da koristi mikrofon u podešavanjima vašeg uređaja. Zatim pokušajte ponovo.",
+    "botCallMicrophoneOffWeb": "Da biste pozvali Pangea Bota, dozvolite mikrofon za ovaj sajt u podešavanjima vašeg pregledača. Zatim pokušajte ponovo."
 }

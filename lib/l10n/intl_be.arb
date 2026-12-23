@@ -3497,7 +3497,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-22 19:10:47.308285",
+    "@@last_modified": "2026-12-23 10:15:02.198327",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10071,5 +10071,7 @@
     "courseCanDoListUnreadable": "Спіс {canDo} гэтага курса немагчыма прачытаць.",
     "courseCanDoListMissing": "Гэты курс не мае спісу {canDo}.",
     "confirmCourseQuestPrompt": "Наладзіць яго з плана гэтага курса, «{planName}»?",
-    "confirmCourseQuest": "Выкарыстоўваць гэты план курса"
+    "confirmCourseQuest": "Выкарыстоўваць гэты план курса",
+    "botCallMicrophoneOffApp": "Каб патэлефанаваць Pangea Bot, дазвольце Pangea Chat выкарыстоўваць мікрафон у наладах вашай прылады. Затым паспрабуйце яшчэ раз.",
+    "botCallMicrophoneOffWeb": "Каб патэлефанаваць Pangea Bot, дазвольце выкарыстоўваць мікрафон для гэтага сайта ў наладах вашага браўзера. Затым паспрабуйце яшчэ раз."
 }

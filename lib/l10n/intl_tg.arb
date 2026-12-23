@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-22 19:10:48.826867",
+    "@@last_modified": "2026-12-23 10:15:12.242600",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2695,5 +2695,7 @@
     "courseCanDoListUnreadable": "Рӯйхати {canDo}-и ин курс хонда намешавад.",
     "courseCanDoListMissing": "Ин курс рӯйхати {canDo} надорад.",
     "confirmCourseQuestPrompt": "Онро аз нақшаи ин курс, «{planName}» танзим кунам?",
-    "confirmCourseQuest": "Ин нақшаи курсиро истифода баред"
+    "confirmCourseQuest": "Ин нақшаи курсиро истифода баред",
+    "botCallMicrophoneOffApp": "Барои занг задан ба Pangea Bot, ба Pangea Chat иҷозат диҳед, ки микрофонро дар танзимоти дастгоҳи шумо истифода барад. Сипас дубора кӯшиш кунед.",
+    "botCallMicrophoneOffWeb": "Барои занг задан ба Pangea Bot, ба микрофон барои ин сайт дар танзимоти браузери худ иҷозат диҳед. Сипас дубора кӯшиш кунед."
 }
