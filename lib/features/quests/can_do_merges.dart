@@ -9,5 +9,8 @@ class CanDoMerges {
   static const CanDoMerges none = CanDoMerges({});
 
   /// The Can-Do [id] is read as: the one it was merged into, else itself.
+  /// One step is enough. When that one is merged too, the CMS moves the earlier
+  /// ids along, so `merged_into` never names a merged Can-Do (cms
+  /// `merge-can-dos.ts`).
   String currentOf(String id) => _newIdByOldId[id] ?? id;
 }
