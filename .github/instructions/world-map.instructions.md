@@ -6,6 +6,7 @@ description: "World map design — the discovery surface: what appears on it, wh
 # World Map
 
 The map is the canvas the whole app sits on; every other surface is a panel over it ([routing](routing.instructions.md)). It is where a learner discovers what to do next and, above all, whom to do it with. Its base tiles are in [world-map-tiles](world-map-tiles.instructions.md), and Google Maps is the reference for how it should feel. Separate docs cover [pins](world-map-pins.instructions.md), [ranking](world-map-ranking.instructions.md), [search and filters](world-map-search.instructions.md) and [a course's map](world-map-course.instructions.md).
+
 ## What appears on the map
 
 - Located activities and their open sessions. Location belongs to the activity, not to its course or quest ([quests](../../../.github/.github/instructions/quests.instructions.md)).
