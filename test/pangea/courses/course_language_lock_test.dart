@@ -12,12 +12,18 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/course_plans/courses/course_language_lock.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
+import 'package:fluffychat/features/course_plans/courses/course_plan_model.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
+import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/courses/add_course_tile_content.dart';
+import 'package:fluffychat/routes/courses/course_language_filter.dart';
 import 'package:fluffychat/routes/courses/course_search_controller.dart';
+import 'package:fluffychat/routes/courses/course_search_view.dart';
+import 'package:fluffychat/routes/courses/new_course_search_controller.dart';
 import '../get_test_client.dart';
 import 'course_missions_fixtures.dart';
 
@@ -172,6 +178,115 @@ void main() {
       await room.checkCourseLanguageAllows('fr');
       expect(server.memberReads, 0);
     });
+  });
+
+  group('Change course search', () {
+    late List<String?> searched;
+
+    NewCourseSearchController search({String? spaceId}) {
+      searched = [];
+      return NewCourseSearchController(
+        client: client,
+        spaceId: spaceId,
+        searchPlans: ({required filter, page = 1}) async {
+          searched.add(filter.targetLanguage?.langCodeShort);
+          return (quests: <CoursePlanModel>[], hasNextPage: false);
+        },
+      );
+    }
+
+    final spanish = LanguageModel(langCode: 'es', displayName: 'Spanish');
+
+    test('a course with a student is searched in its own language from the '
+        'first load', () async {
+      course(members: {student: Membership.join});
+      final controller = search(spaceId: spaceId)
+        ..targetLanguageFilter.value = spanish;
+      await controller.loadMore();
+      expect(searched, ['fr']);
+      expect(controller.lockedTargetLanguage.value?.langCode, 'fr');
+      controller.disposeCourseSearch();
+    });
+
+    test('a course with no students keeps the chosen filter', () async {
+      course();
+      final controller = search(spaceId: spaceId)
+        ..targetLanguageFilter.value = spanish;
+      await controller.loadMore();
+      expect(searched, ['es']);
+      expect(controller.lockedTargetLanguage.value, isNull);
+      controller.disposeCourseSearch();
+    });
+
+    test('creating a course holds nothing', () async {
+      course(members: {student: Membership.join});
+      final controller = search()..targetLanguageFilter.value = spanish;
+      await controller.loadMore();
+      expect(searched, ['es']);
+      expect(controller.lockedTargetLanguage.value, isNull);
+      controller.disposeCourseSearch();
+    });
+
+    test('a member list that fails to load shows the error, searches '
+        'nothing, and is read again on Try again', () async {
+      course(membersUnloaded: true);
+      final controller = search(spaceId: spaceId);
+      await controller.loadMore();
+      expect(controller.filteredCoursesLoader.value, isA<AsyncError>());
+      expect(searched, isEmpty);
+      expect(server.memberReads, 1);
+
+      await controller.loadMore();
+      expect(searched, isEmpty);
+      expect(server.memberReads, 2);
+      controller.disposeCourseSearch();
+    });
+
+    test('a filter changed while the members load still ends held', () async {
+      course(members: {student: Membership.join});
+      final controller = search(spaceId: spaceId);
+      final first = controller.loadMore();
+      controller.setTargetLanguageFilter(spanish);
+      await first;
+      await pumpEventQueue();
+      expect(controller.lockedTargetLanguage.value?.langCode, 'fr');
+      expect(controller.targetLanguageFilter.value?.langCode, 'fr');
+      expect(searched, isNot(contains('es')));
+      controller.disposeCourseSearch();
+    });
+  });
+
+  testWidgets('a held search shows its language in place of the filter', (
+    tester,
+  ) async {
+    final held = _Search()
+      ..lockTargetLanguage(
+        LanguageModel(langCode: 'fr', displayName: 'French'),
+      );
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: CourseSearchView<String>(
+          title: 'Add a course plan',
+          actions: null,
+          closeButton: null,
+          notFoundMessage: '',
+          notFoundButtonLabel: '',
+          labelText: '',
+          courseSearch: held,
+        ),
+      ),
+    );
+    // The localisations load over a few frames; the list's spinner never
+    // settles.
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byType(CourseLanguageFilter), findsNothing);
+    expect(find.textContaining('only French plans are shown'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    held.disposeCourseSearch();
   });
 
   group('a search held to one language', () {

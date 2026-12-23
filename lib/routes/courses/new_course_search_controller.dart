@@ -26,8 +26,18 @@ class NewCourseSearchController
   final Client client;
   final String? spaceId;
 
-  NewCourseSearchController({required this.client, this.spaceId})
-    : super(getCourseName: (c) => c.title);
+  /// One page of the plan search. Tests replace the CMS read.
+  final Future<({List<CoursePlanModel> quests, bool hasNextPage})> Function({
+    required CourseFilter filter,
+    int page,
+  })
+  searchPlans;
+
+  NewCourseSearchController({
+    required this.client,
+    this.spaceId,
+    this.searchPlans = QuestPlansRepo.searchByFilter,
+  }) : super(getCourseName: (c) => c.title);
 
   /// Whether the course being changed has been checked for the language it is
   /// held to. Kept only once the check succeeds, so Try again repeats one that
@@ -174,10 +184,7 @@ class NewCourseSearchController
       // renders it; the quest's uuid is shared with the room's
       // `pangea.course_plan` state event, lighting up the Course Plan tab and
       // world map after creation.
-      final questsResp = await QuestPlansRepo.searchByFilter(
-        filter: _filter,
-        page: _currentPage,
-      );
+      final questsResp = await searchPlans(filter: _filter, page: _currentPage);
       if (disposed || loadGeneration != generation) return;
       final sorted = questsResp.quests.sorted(
         (a, b) => LanguageLevelTypeEnum.values
