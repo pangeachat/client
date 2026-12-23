@@ -358,7 +358,7 @@ class WorldMapController extends State<WorldMap>
 
     // No settings-driven level default: the Level pill starts at "All levels"
     // and only the learner changes it, so a CEFR settings change never re-seats
-    // it (world-map.instructions.md, "Filters").
+    // it (world-map-search.instructions.md, "Filters").
   }
 
   @override
@@ -998,7 +998,8 @@ class WorldMapController extends State<WorldMap>
   /// filter mutation AND after every pin load, the two things that can change
   /// whether the chosen level has content. Candidates are the renderable pins
   /// passing everything except the level term, so a fallback only ever names a
-  /// level the learner can actually see (world-map.instructions.md, "Empty
+  /// level the learner can actually see (world-map-search.instructions.md,
+  /// "Empty
   /// levels fall back to the nearest one with content").
   void _resolveCefrFallback() {
     _filterState.resolveCefrFallback(

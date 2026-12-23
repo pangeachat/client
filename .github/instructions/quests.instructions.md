@@ -40,7 +40,7 @@ How a learner's progress through a course's Can-Dos is shown. The org [Can-Do pr
 
 - In a course with due dates, a learner's next Can-Do is the one [the class is on](course-page.instructions.md#the-can-do-circles), the first still due, until they complete it. Course order alone sent students back to an earlier lesson while their class reviewed for a test.
 - Otherwise, including after the last date, a course's next Can-Do is its first incomplete one in course order, so learners catch up on what they missed. A raised XP requirement can move it back to an earlier Can-Do. A course with every Can-Do complete has none, because naming one sent a finished learner back to completed work.
-- Every surface reads the same answer, so they cannot disagree: the [world map](world-map.instructions.md#priority-matrix)'s ranking, the course page and the [Can-Dos page](activities.instructions.md#the-can-dos-page).
+- Every surface reads the same answer, so they cannot disagree: the [world map](world-map-ranking.instructions.md#priority-matrix)'s ranking, the course page and the [Can-Dos page](activities.instructions.md#the-can-dos-page).
 
 <a id="per-course-activity-pinning"></a>
 

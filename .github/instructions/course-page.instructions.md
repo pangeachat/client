@@ -10,7 +10,7 @@ The course page is a course's main view. It opens on the **Can-Do circles** and 
 ## The Can-Do circles
 
 - One numbered circle per Can-Do that has activities, in course order. Each shows the learner's [progress on that Can-Do](quests.instructions.md#stars-and-goal-diamonds), and the [next Can-Do](quests.instructions.md#the-next-can-do) is tinted. Its tooltip is its statement and its accessible name carries its state and XP, so colour is never the only carrier.
-- A tap shows that Can-Do. A pointer marks the **Can-Do on show**: the one the learner picked, else the next Can-Do. The [course's map](world-map.instructions.md#the-can-do-on-show) and the [collapsed course bar](world-map.instructions.md#the-course-context-bar) show the same one. Opening an activity sets it to that activity's Can-Do, so closing the session returns there.
+- A tap shows that Can-Do. A pointer marks the **Can-Do on show**: the one the learner picked, else the next Can-Do. The [course's map](world-map-course.instructions.md#the-can-do-on-show) and the [collapsed course bar](world-map-course.instructions.md#the-course-context-bar) show the same one. Opening an activity sets it to that activity's Can-Do, so closing the session returns there.
 - **Class location:** a quiet grey bubble marks the circle the teacher's due dates put the class on: the first Can-Do still due, else the last dated one. Today a due date blocks, hides and locks nothing; locking is being brought back ([course progression](../../../.github/.github/instructions/course-spaces.instructions.md#progression)).
 - **A bell** marks a circle not on show when a coursemate has pinged one of its sessions and it is still open, because the map shows only the Can-Do on show.
 - While progress loads the circles shimmer, so nothing reads as zero. A course preview shows empty rings.
@@ -38,7 +38,7 @@ The row holds every activity of the Can-Do, as [activity cards](activities.instr
 3. what they have finished;
 4. what they can't start yet, dimmed: more roles than the course can fill and no live session to join.
 
-- Within each group the row uses the world map's [priority matrix](world-map.instructions.md#priority-matrix), so the page and the map agree. The map's first-map, dismissal and recency terms do not apply: the course's author picked its activities, nothing is dismissed here, and the row should not reorder while a learner reads it.
+- Within each group the row uses the world map's [priority matrix](world-map-ranking.instructions.md#priority-matrix), so the page and the map agree. The map's first-map, dismissal and recency terms do not apply: the course's author picked its activities, nothing is dismissed here, and the row should not reorder while a learner reads it.
 - A card whose session the learner is in reopens that session, at its waiting room until the seats fill; any other opens the activity's start page.
 
 ## The full course plan

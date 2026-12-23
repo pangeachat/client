@@ -328,7 +328,8 @@ class WorkspaceOrder {
   /// Tab only. The zoom controls are children of the map's semantic group,
   /// so they have no browse position of their own; the keyboard reaches
   /// them before the map's single stop (its Activities group —
-  /// world-map.instructions.md → Keyboard access), leaving the map as the
+  /// world-map-search.instructions.md → Keyboard access), leaving the map as
+  /// the
   /// last stop before the cycle wraps back to the rail.
   static const mapControls = WorkspaceOrder._(6);
   static const map = WorkspaceOrder._(7);
@@ -907,7 +908,8 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
             canZoomOut: () => mapController.canZoomOut,
             // Drives the level-fallback notice: when the chosen Level pill has
             // no content, the map matches the nearest level that does and says
-            // so here (world-map.instructions.md, "Empty levels fall back to
+            // so here (world-map-search.instructions.md, "Empty levels fall
+            // back to
             // the nearest one with content").
             filter: () => mapController.filter,
             onWidenSearch: mapController.widenFilters,
@@ -937,7 +939,7 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
     // always mounted at least at its peek, and that peek IS this same header
     // in this same slot — a bar here would be a verbatim duplicate of the
     // panel it points at (#8816, narrowing #8736 to wide; see
-    // world-map.instructions.md -> The course context bar).
+    // world-map-course.instructions.md -> The course context bar).
     final topAttachment = searchBar;
 
     // Full height: the widget grows until whatever rides above it sits
@@ -1812,7 +1814,8 @@ class _ShellLayout {
         : (hasLeftTokens ? layout.mapLeftOverlay : columnWidth);
 
     // A course panel at its floor is not an open side panel for the map
-    // (world-map.instructions.md → Priority matrix): its one-line bar covers
+    // (world-map-ranking.instructions.md → Priority matrix): its one-line bar
+    // covers
     // only its own band, not the column's full height. So the map keeps the
     // rail as its left overlay and gets the bar's footprint on its own, which
     // card placement and camera fits keep clear of (#9291). The canvas keeps

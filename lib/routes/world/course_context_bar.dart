@@ -40,7 +40,7 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// **Wide only** (#8816). Narrow has no bar at all: the course panel there is
 /// always mounted at least at its peek, and that peek is this same header in
 /// this same place, so a bar would duplicate the panel it points at. See
-/// world-map.instructions.md → The course context bar.
+/// world-map-course.instructions.md → The course context bar.
 ///
 /// Owns its own [QuestObjectivesLoader] rather than borrowing the card's:
 /// the card is not built while this is, so there is none to borrow.

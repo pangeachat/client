@@ -21,7 +21,7 @@ How learners find and start activities, and the record they leave. What an activ
 
 - Every list of activities draws the same card: the activity's first media item, name, CEFR level, and its role count or the word "Discussion".
 - Cards and pins load the whole activity before opening. A screen over the read budget fills in over seconds, not blanking for a minute.
-- A card shows its activity's state as the map does ([pin state](world-map.instructions.md#pin-state), [understaffed pins](world-map.instructions.md#understaffed-pins)): a frame, and a pill on its photo that names the state, so it is never colour alone. The pill reads "Open (N)" for N open sessions the course lists, "Ongoing", or "Waiting" with its players while seats fill.
+- A card shows its activity's state as the map does ([pin state](world-map-pins.instructions.md#pin-state), [understaffed pins](world-map-pins.instructions.md#understaffed-pins)): a frame, and a pill on its photo that names the state, so it is never colour alone. The pill reads "Open (N)" for N open sessions the course lists, "Ongoing", or "Waiting" with its players while seats fill.
 - A finished activity wears a gold stamp with the learner's XP from it, beside any live state. Finished means XP from a saved session in the learner's current language, on every surface, so each shows the same number, the activity's XP [across every course](../../../.github/.github/instructions/can-do-progress.instructions.md#what-fills-a-can-do). A course preview shows stamps too.
 
 ## A running activity is a chat room

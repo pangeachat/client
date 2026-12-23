@@ -8,7 +8,8 @@ import 'package:fluffychat/routes/world/world_map_ranking.dart';
 
 /// The scope-dependence of the candidate filter (#7716). A selected course
 /// narrows WHICH activities compete, not whether the learner can search or
-/// filter within them (world-map.instructions.md, "Filters") — so the pills and
+/// filter within them (world-map-search.instructions.md, "Filters") — so the
+/// pills and
 /// the query apply in both scopes. The one term that does not is the
 /// settings-fixed language: course pins are fetched at the COURSE's own L2, so
 /// applying the learner's settings L2 there would empty the map of a course

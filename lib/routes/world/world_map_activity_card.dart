@@ -52,7 +52,7 @@ class WorldMapActivityCard extends StatelessWidget {
 
   /// The course can't fill this activity's roles yet: the card dims to 50%,
   /// like its mid pin — purely cosmetic, it still taps and opens the plan
-  /// (world-map.instructions.md, "Understaffed pins").
+  /// (world-map-pins.instructions.md, "Understaffed pins").
   final bool understaffed;
   final bool isFocused;
   final VoidCallback onTap;

@@ -113,7 +113,7 @@ class _WorldMapLargeCardAnimatedState extends State<WorldMapLargeCardAnimated>
 }
 
 /// The large featured map card. Eligible for four colour-states
-/// (world-map.instructions.md, "Pins"): only the completed trail star
+/// (world-map-pins.instructions.md, "Pins"): only the completed trail star
 /// (`inProgress`) never renders here — it is drawn as its played stamp,
 /// excluded by the ranking/placement gate before this widget is ever built.
 ///
@@ -187,7 +187,7 @@ class WorldMapLargeCard extends StatelessWidget {
 
   /// When true, this `available` card's activity can't currently be staffed by
   /// the course — the whole card renders at 50% opacity, the large-tier mirror
-  /// of an understaffed mid pin (world-map.instructions.md, "Understaffed
+  /// of an understaffed mid pin (world-map-pins.instructions.md, "Understaffed
   /// pins"). Course-scoped only; never set for a live/completed card.
   final bool understaffed;
 
@@ -255,7 +255,8 @@ class WorldMapLargeCard extends StatelessWidget {
     // but the title is TEXT on `colorScheme.surface`, where the raw brand
     // purple measures 4.2:1 in both themes — under WCAG AA for 13px/14px type
     // (#8968). The three purple states resolve it through the theme instead
-    // (world-map.instructions.md, "Pin state"); `joinable` keeps its green, so
+    // (world-map-pins.instructions.md, "Pin state"); `joinable` keeps its
+    // green, so
     // there labelColor == accent and this stays a no-op.
     final labelColor = state.labelColor(context);
     final titleColor = isFocused
@@ -422,7 +423,8 @@ class WorldMapLargeCard extends StatelessWidget {
         : CompletionStarBelowTip(child: cardVisual);
 
     // An understaffed `available` card dims to 50%, matching its mid pin — purely
-    // cosmetic, it still taps and opens the plan (world-map.instructions.md,
+    // cosmetic, it still taps and opens the plan
+    // (world-map-pins.instructions.md,
     // "Understaffed pins").
     return understaffed ? Opacity(opacity: 0.5, child: content) : content;
   }
@@ -467,7 +469,7 @@ class _LeadingGutter extends StatelessWidget {
 }
 
 /// The large-card title row: the bold, [titleColor]ed activity name
-/// (world-map.instructions.md, "Pins", world-map Figma). The dismiss X
+/// (world-map-pins.instructions.md, "Pins", world-map Figma). The dismiss X
 /// used to sit inline ahead of it (#7207); it now rides the card's top-left
 /// corner as a badge, where it neither crowds the title nor splits the
 /// thumbnail off from the text beside it (#8278).
@@ -508,7 +510,7 @@ class _CardTitleRow extends StatelessWidget {
 /// Dispatches to the one content layout that's real for this card's state.
 /// `inProgress` never reaches here in production (the completed trail star is a
 /// played stamp, excluded by the ranking/placement gate before this widget is
-/// ever built — world-map.instructions.md, "Pins"), so it renders a
+/// ever built — world-map-pins.instructions.md, "Pins"), so it renders a
 /// defensive empty body if a test constructs it directly.
 class _CardBody extends StatelessWidget {
   final QuestActivityCard card;
@@ -556,7 +558,7 @@ class _CardBody extends StatelessWidget {
   };
 }
 
-/// The Available body (world-map.instructions.md, "Pins"): the activity's
+/// The Available body (world-map-pins.instructions.md, "Pins"): the activity's
 /// L2 language flag, its CEFR level, and its designed party size — a people
 /// glyph and the role count. No session exists yet, so there is no participant
 /// row, rating, or star row; the [card]'s thin metadata (`l2`, `cefr`,

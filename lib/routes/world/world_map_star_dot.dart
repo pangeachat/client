@@ -5,7 +5,7 @@ import 'package:fluffychat/widgets/completed_stamp.dart';
 
 /// The completed-activity **trail marker** on a pin: the [CompletedStamp] at
 /// [PinSize.starDotDiameter], so a saved activity reads the same on its card
-/// and its pin (world-map.instructions.md, "Pin state" / "Goal Progress").
+/// and its pin (world-map-pins.instructions.md, "Pin state" / "Goal Progress").
 /// Shared by the pin ([WorldMapDot]) and the large card ([WorldMapLargeCard]).
 class WorldMapStarDot extends StatelessWidget {
   const WorldMapStarDot({super.key});
