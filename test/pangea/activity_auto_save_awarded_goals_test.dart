@@ -14,6 +14,7 @@ import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart'
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
+import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_service.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_awarded_goals.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -53,6 +54,10 @@ class _FakeAnalyticsService implements AnalyticsDataService {
 
   @override
   final AnalyticsUpdateService updateService;
+
+  @override
+  late final AnalyticsUpdateDispatcher updateDispatcher =
+      AnalyticsUpdateDispatcher(this);
 
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
@@ -167,9 +172,10 @@ void main() {
     final client = await getTestClient(name: 'autosave-goal-records');
     addTearDown(client.dispose);
     final updates = _FakeUpdateService()..holds = false;
+    final analytics = _FakeAnalyticsService(updates);
     final service = ActivityAutoSaveService(
       client: client,
-      analyticsService: _FakeAnalyticsService(updates),
+      analyticsService: analytics,
     );
     addTearDown(service.dispose);
     final room = activitySessionRoom(
@@ -222,5 +228,17 @@ void main() {
     award(['slug-1', 'slug-2']);
     await pumpEventQueue();
     expect(recorded(), ['goal:$testSessionRoomId:slug-2']);
+
+    // One met on another language is brought again once the store has loaded
+    // the learner's next one, with nothing new in the session.
+    updates.holds = false;
+    award(['slug-1', 'slug-2', 'slug-3']);
+    await pumpEventQueue();
+    updates
+      ..holds = true
+      ..goalRecords.clear();
+    analytics.updateDispatcher.sendActivityAnalyticsUpdate(null);
+    await pumpEventQueue();
+    expect(recorded(), ['goal:$testSessionRoomId:slug-3']);
   });
 }

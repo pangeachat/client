@@ -77,6 +77,7 @@ class ActivityAutoSaveService {
   }) : _loRefsResolver = loRefsResolver ?? defaultLoRefsResolver;
 
   StreamSubscription? _roleStateSub;
+  StreamSubscription? _analyticsLoadedSub;
   final Set<String> _saving = {};
 
   /// DURABLE idempotency (across process restarts) is NOT in-memory state — it
@@ -175,6 +176,18 @@ class ActivityAutoSaveService {
           }
         });
 
+    // A goal met on another language is recorded once the store has loaded the
+    // goal's own, which it says here.
+    _analyticsLoadedSub = analyticsService
+        .updateDispatcher
+        .activityAnalyticsStream
+        .stream
+        .listen((_) {
+          for (final room in client.rooms) {
+            if (room.isActivitySession) unawaited(_recordGoals(room));
+          }
+        });
+
     // Reference plans hydrate asynchronously; a room skipped because its plan
     // hadn't resolved yet is retried when the repo notifies.
     ActivityPlanRepo.instance.addListener(_sweep);
@@ -184,6 +197,7 @@ class ActivityAutoSaveService {
   void dispose() {
     _disposed = true;
     _roleStateSub?.cancel();
+    _analyticsLoadedSub?.cancel();
     ActivityPlanRepo.instance.removeListener(_sweep);
   }
 
