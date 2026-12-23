@@ -9,7 +9,7 @@ The map is the canvas the whole app sits on; every other surface is a panel over
 
 ## What appears on the map
 
-- Located activities and their open sessions. Location belongs to the activity, not to its course or quest ([quests](../../../.github/.github/instructions/quests.instructions.md)).
+- Activities that have a location, and their open sessions. Each pin sits at its activity's own location ([quests](../../../.github/.github/instructions/quests.instructions.md#locations-in-the-plan)).
 - Never the whole library: a crowded map discovers nothing, so the map draws a ranked subset sized to the screen.
 - A course's map shows only that course's activities, and a course preview scopes the map the same way before joining ([course-preview](course-preview.instructions.md)). The scope changes which activities compete; ranking and display stay the same.
 - A [discussion](../../../.github/.github/instructions/activities.instructions.md#mode-discussion) shows on the map of a course whose Can-Dos list it, never on the world map. Its pin's state and the room a tap opens come from the learner's seat in that course's room; without a seat the tap opens its start page. It never reads as an open session to join.
