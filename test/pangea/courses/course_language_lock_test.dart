@@ -289,6 +289,47 @@ void main() {
     held.disposeCourseSearch();
   });
 
+  testWidgets('on a short screen the search row scrolls away with the results '
+      'in place of overflowing', (tester) async {
+    // A phone held sideways leaves the sheet about this much room.
+    tester.view.physicalSize = const Size(400, 120);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    final held = _Search()
+      ..lockTargetLanguage(
+        LanguageModel(langCode: 'fr', displayName: 'French'),
+      );
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: CourseSearchView<String>(
+          title: 'Add a course plan',
+          actions: null,
+          closeButton: null,
+          notFoundMessage: '',
+          notFoundButtonLabel: '',
+          labelText: '',
+          courseSearch: held,
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.takeException(), isNull);
+    final notice = find.textContaining('only French plans are shown');
+    expect(notice, findsOneWidget);
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -200));
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(notice, findsNothing);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    held.disposeCourseSearch();
+  });
+
   group('a search held to one language', () {
     final french = LanguageModel(langCode: 'fr', displayName: 'French');
     final spanish = LanguageModel(langCode: 'es', displayName: 'Spanish');

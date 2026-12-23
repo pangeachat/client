@@ -4,7 +4,9 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
+import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 import 'package:fluffychat/routes/courses/add_course_error_message.dart';
+import 'package:fluffychat/routes/courses/add_course_tile_content.dart';
 import 'package:fluffychat/routes/courses/add_course_tile_list.dart';
 import 'package:fluffychat/routes/courses/course_language_filter.dart';
 import 'package:fluffychat/routes/courses/course_search_controller.dart';
@@ -54,160 +56,182 @@ class CourseSearchView<T> extends StatelessWidget {
         titleSpacing: 0,
         actions: actions,
       ),
-      body: Center(
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12.0),
-          child: Column(
-            spacing: 20.0,
-            children: [
-              ValueListenableBuilder(
-                valueListenable: courseSearch.searchingNotifier,
-                builder: (context, searching, _) => Row(
-                  spacing: 4.0,
-                  children: [
-                    Expanded(
-                      // The toggle button below stays mounted while the bar
-                      // opens, and the filter<->bar swap is immediate. On web
-                      // with the semantics tree on, removing a node near the
-                      // field AFTER it is focused (an unmounting just-clicked
-                      // button, an AnimatedSwitcher dropping its faded-out
-                      // child) makes Blink drop the field's focus, leaving a
-                      // bar that swallows keystrokes (#8581).
-                      child: searching
-                          ? PangeaSearchBar(
-                              controller: courseSearch.searchController,
-                              labelText: labelText,
-                              autofocus: true,
-                              focusNode: courseSearch.focusNode,
-                              suffixIcon: IconButton(
-                                icon: Icon(Icons.close),
-                                tooltip: L10n.of(context).closeSearch,
-                                onPressed: courseSearch.stopSearching,
-                              ),
-                            )
-                          : ListenableBuilder(
-                              listenable: Listenable.merge([
-                                courseSearch.targetLanguageFilter,
-                                courseSearch.lockedTargetLanguage,
-                              ]),
-                              builder: (context, _) {
-                                final locked =
-                                    courseSearch.lockedTargetLanguage.value;
-                                if (locked != null) {
-                                  final l10n = L10n.of(context);
-                                  return Text(
-                                    l10n.courseLanguageLockedTo(
-                                      locked.getDisplayName(l10n),
-                                    ),
-                                    style: theme.textTheme.bodyMedium,
-                                  );
-                                }
-                                return CourseLanguageFilter(
-                                  value:
-                                      courseSearch.targetLanguageFilter.value,
-                                  onChanged:
-                                      courseSearch.setTargetLanguageFilter,
-                                );
-                              },
-                            ),
+      // The search row and filters scroll with the courses. Pinned above the
+      // list they took the whole sheet on a phone held sideways, and no course
+      // could be reached (#10258).
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12.0),
+        child: ListenableBuilder(
+          listenable: Listenable.merge([
+            courseSearch.filteredCoursesLoader,
+            courseSearch.loadingMore,
+          ]),
+          builder: (context, _) {
+            final state = courseSearch.filteredCoursesLoader.value;
+            final courses = state is AsyncLoaded<List<T>> ? state.value : <T>[];
+            final isLoadingMore = courseSearch.loadingMore.value;
+            final nothingFound =
+                state is AsyncLoaded<List<T>> &&
+                courses.isEmpty &&
+                !isLoadingMore &&
+                courseSearch.fullyLoaded;
+            final content = nothingFound
+                ? const <AddCourseTileContent>[]
+                : courses.map(courseSearch.courseToTileContent).toList();
+
+            final Widget results;
+            switch (state) {
+              case AsyncLoading():
+              case AsyncIdle():
+                results = const SliverToBoxAdapter(
+                  child: Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(32.0),
+                      child: CircularProgressIndicator.adaptive(),
                     ),
-                    IconButton(
-                      icon: Icon(Icons.search),
-                      tooltip: L10n.of(context).search,
-                      isSelected: searching,
-                      onPressed: searching
-                          ? courseSearch.stopSearching
-                          : courseSearch.startSearching,
-                    ),
-                  ],
-                ),
-              ),
-              ?filters,
-              ValueListenableBuilder(
-                valueListenable: courseSearch.filteredCoursesLoader,
-                builder: (context, state, _) {
-                  switch (state) {
-                    case AsyncLoading():
-                    case AsyncIdle():
-                      return const Center(
-                        child: Padding(
-                          padding: EdgeInsets.all(32.0),
-                          child: CircularProgressIndicator.adaptive(),
+                  ),
+                );
+              case AsyncError(:final error):
+                final refusal = ProtectedRefusal.fromError(error);
+                final offersRetry = courseSearchOffersRetry(error);
+                results = SliverToBoxAdapter(
+                  child: AddCourseErrorMessage(
+                    message:
+                        refusal?.message(
+                          L10n.of(context),
+                          viewer: Matrix.of(context).client.userID,
+                        ) ??
+                        L10n.of(context).oopsSomethingWentWrong,
+                    buttonLabel: offersRetry ? L10n.of(context).tryAgain : null,
+                    onPressed: offersRetry ? courseSearch.loadMore : null,
+                  ),
+                );
+              case AsyncLoaded():
+                results = nothingFound
+                    ? SliverToBoxAdapter(
+                        child: AddCourseErrorMessage(
+                          message: notFoundMessage,
+                          buttonLabel: notFoundButtonLabel,
+                          onPressed: () => courseSearch.onNotFound(context),
                         ),
-                      );
-                    case AsyncError(:final error):
-                      final refusal = ProtectedRefusal.fromError(error);
-                      if (!courseSearchOffersRetry(error)) {
-                        return AddCourseErrorMessage(
-                          message: refusal!.message(
-                            L10n.of(context),
-                            viewer: Matrix.of(context).client.userID,
-                          ),
-                        );
-                      }
-                      return AddCourseErrorMessage(
-                        message:
-                            refusal?.message(
-                              L10n.of(context),
-                              viewer: Matrix.of(context).client.userID,
-                            ) ??
-                            L10n.of(context).oopsSomethingWentWrong,
-                        buttonLabel: L10n.of(context).tryAgain,
-                        onPressed: courseSearch.loadMore,
-                      );
-                    case AsyncLoaded(value: final courses):
-                      return ValueListenableBuilder(
-                        valueListenable: courseSearch.loadingMore,
-                        builder: (context, isLoadingMore, _) {
-                          if (courses.isEmpty &&
-                              !isLoadingMore &&
-                              courseSearch.fullyLoaded) {
-                            return AddCourseErrorMessage(
-                              message: notFoundMessage,
-                              buttonLabel: notFoundButtonLabel,
-                              onPressed: () => courseSearch.onNotFound(context),
-                            );
-                          }
-
-                          final loadingIndicator =
-                              !isLoadingMore && courseSearch.fullyLoaded
-                              ? SizedBox.shrink()
-                              : SizedBox(
-                                  height: 60,
-                                  child: Center(
-                                    child: isLoadingMore
-                                        ? const CircularProgressIndicator.adaptive()
-                                        : !courseSearch.fullyLoaded
-                                        ? TextButton(
-                                            onPressed: courseSearch.loadMore,
-                                            child: Text(
-                                              L10n.of(context).loadMore,
-                                            ),
-                                          )
-                                        : const SizedBox(),
-                                  ),
-                                );
-
-                          return Expanded(
-                            child: AddCourseTileList(
-                              content: courses
-                                  .map(courseSearch.courseToTileContent)
-                                  .toList(),
-                              onTap: (index) => courseSearch.onSelect(
+                      )
+                    : SliverList.separated(
+                        separatorBuilder: (_, _) => const SizedBox(height: 8.0),
+                        // The last item is the list's footer.
+                        itemCount: content.length + 1,
+                        itemBuilder: (context, index) {
+                          if (index < content.length) {
+                            return AddCourseTileListItem(
+                              content: content[index],
+                              onTap: () => courseSearch.onSelect(
                                 courses[index],
                                 context,
                               ),
-                              extraContent: [loadingIndicator],
-                              controller: courseSearch.scrollController,
+                              rovingId: '$index',
+                            );
+                          }
+                          if (!isLoadingMore && courseSearch.fullyLoaded) {
+                            return const SizedBox.shrink();
+                          }
+                          return SizedBox(
+                            height: 60,
+                            child: Center(
+                              child: isLoadingMore
+                                  ? const CircularProgressIndicator.adaptive()
+                                  : TextButton(
+                                      onPressed: courseSearch.loadMore,
+                                      child: Text(L10n.of(context).loadMore),
+                                    ),
                             ),
                           );
                         },
                       );
-                  }
-                },
+            }
+
+            const gap = SliverToBoxAdapter(child: SizedBox(height: 20.0));
+            // The group and the search row keep their place in the tree
+            // through every state, so a load never remounts the search field.
+            return RovingFocusGroup(
+              ids: [for (var i = 0; i < content.length; i++) '$i'],
+              child: CustomScrollView(
+                controller: courseSearch.scrollController,
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: ValueListenableBuilder(
+                      valueListenable: courseSearch.searchingNotifier,
+                      builder: (context, searching, _) => Row(
+                        spacing: 4.0,
+                        children: [
+                          Expanded(
+                            // The toggle button below stays mounted while the bar
+                            // opens, and the filter<->bar swap is immediate. On web
+                            // with the semantics tree on, removing a node near the
+                            // field AFTER it is focused (an unmounting just-clicked
+                            // button, an AnimatedSwitcher dropping its faded-out
+                            // child) makes Blink drop the field's focus, leaving a
+                            // bar that swallows keystrokes (#8581).
+                            child: searching
+                                ? PangeaSearchBar(
+                                    controller: courseSearch.searchController,
+                                    labelText: labelText,
+                                    autofocus: true,
+                                    focusNode: courseSearch.focusNode,
+                                    suffixIcon: IconButton(
+                                      icon: Icon(Icons.close),
+                                      tooltip: L10n.of(context).closeSearch,
+                                      onPressed: courseSearch.stopSearching,
+                                    ),
+                                  )
+                                : ListenableBuilder(
+                                    listenable: Listenable.merge([
+                                      courseSearch.targetLanguageFilter,
+                                      courseSearch.lockedTargetLanguage,
+                                    ]),
+                                    builder: (context, _) {
+                                      final locked = courseSearch
+                                          .lockedTargetLanguage
+                                          .value;
+                                      if (locked != null) {
+                                        final l10n = L10n.of(context);
+                                        return Text(
+                                          l10n.courseLanguageLockedTo(
+                                            locked.getDisplayName(l10n),
+                                          ),
+                                          style: theme.textTheme.bodyMedium,
+                                        );
+                                      }
+                                      return CourseLanguageFilter(
+                                        value: courseSearch
+                                            .targetLanguageFilter
+                                            .value,
+                                        onChanged: courseSearch
+                                            .setTargetLanguageFilter,
+                                      );
+                                    },
+                                  ),
+                          ),
+                          IconButton(
+                            icon: Icon(Icons.search),
+                            tooltip: L10n.of(context).search,
+                            isSelected: searching,
+                            onPressed: searching
+                                ? courseSearch.stopSearching
+                                : courseSearch.startSearching,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  gap,
+                  if (filters != null) ...[
+                    SliverToBoxAdapter(child: filters),
+                    gap,
+                  ],
+                  results,
+                ],
               ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
