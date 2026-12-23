@@ -1095,6 +1095,10 @@ class QuestLoadErrorView extends StatelessWidget {
   /// The least height that stacks a line of text on a button.
   static const double _stackedMinHeight = 72.0;
 
+  /// The most of the compact form its button may take; a full-size button fits
+  /// in it at a phone's normal height.
+  static const double _maxButtonShare = 0.6;
+
   const QuestLoadErrorView(
     this.error, {
     super.key,
@@ -1200,18 +1204,40 @@ class QuestLoadErrorView extends StatelessWidget {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: LayoutBuilder(
-          builder: (context, constraints) => Flex(
+          builder: (context, constraints) {
+            final message = Expanded(
+              child: Center(child: SingleChildScrollView(child: text)),
+            );
             // A phone on its side leaves room for one line only.
-            direction: constraints.maxHeight < _stackedMinHeight
-                ? Axis.horizontal
-                : Axis.vertical,
-            children: [
-              Expanded(
-                child: Center(child: SingleChildScrollView(child: text)),
-              ),
-              ?action,
-            ],
-          ),
+            if (constraints.maxHeight < _stackedMinHeight) {
+              return Row(
+                children: [
+                  message,
+                  if (action != null)
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: constraints.maxWidth * _maxButtonShare,
+                      ),
+                      child: action,
+                    ),
+                ],
+              );
+            }
+            return Column(
+              children: [
+                message,
+                // At a large text size the button shrinks to its share, so it
+                // never pushes the message or itself out of view.
+                if (action != null)
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxHeight: constraints.maxHeight * _maxButtonShare,
+                    ),
+                    child: FittedBox(fit: BoxFit.scaleDown, child: action),
+                  ),
+              ],
+            );
+          },
         ),
       );
     }

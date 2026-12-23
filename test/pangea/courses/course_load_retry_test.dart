@@ -104,10 +104,17 @@ void main() {
 
   /// The course's low panel in the app's own bottom sheet, under the course's
   /// title row, with a phone's button sizes.
-  Future<void> pumpLowPanel(WidgetTester tester, Widget panel, Size size) {
+  Future<void> pumpLowPanel(
+    WidgetTester tester,
+    Widget panel,
+    Size size, {
+    double textScale = 1.0,
+  }) {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
+    tester.platformDispatcher.textScaleFactorTestValue = textScale;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     MobileNavWidget.resetHeightMemoryForTest();
     return tester.pumpWidget(
       MaterialApp(
@@ -127,10 +134,17 @@ void main() {
             onSectionTap: (_) {},
             cavityKey: 'course',
             cavityDefaultsToPeek: true,
-            maxHeightFraction: 0.8,
+            // What the app's shell leaves the sheet at each height.
+            maxHeightFraction: size.height < 400 ? 0.41 : 0.8,
             cavityChild: Column(
               children: [
-                const PanelHeader(leading: SizedBox(), title: 'Course'),
+                PanelHeader(
+                  leading: IconButton(
+                    icon: const Icon(Icons.expand_less),
+                    onPressed: () {},
+                  ),
+                  title: 'Course',
+                ),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.only(
@@ -182,10 +196,19 @@ void main() {
       expect(loader.questLoader.value, isA<AsyncLoaded<QuestOutline>>());
       await tester.pumpWidget(const SizedBox());
     });
+  }
 
-    testWidgets("a longer message keeps its button in view at $size", (
-      tester,
-    ) async {
+  const upright = Size(390, 664);
+  const sideways = Size(667, 320);
+  for (final (size, textScale, bodyHeight) in [
+    (upright, 1.0, 92.0),
+    (const Size(320, 568), 2.0, 92.0),
+    // The title grows with the text, which leaves the body less.
+    (upright, 3.0, 68.0),
+    (sideways, 1.0, 37.0),
+  ]) {
+    testWidgets('a longer message and its button both show at $size with '
+        '${textScale}x text', (tester) async {
       var confirmed = 0;
       await pumpLowPanel(
         tester,
@@ -202,8 +225,19 @@ void main() {
           onConfirmQuest: (_) => confirmed++,
         ),
         size,
+        textScale: textScale,
       );
       await tester.pumpAndSettle();
+      final body = tester.getRect(find.byType(QuestLoadErrorView));
+      expect(body.height, moreOrLessEquals(bodyHeight, epsilon: 2.0));
+      final button = tester.getRect(find.text('Use this course plan'));
+      expect(body.contains(button.topLeft), isTrue);
+      expect(body.contains(button.bottomRight), isTrue);
+      expect(
+        tester.getSize(find.byType(SingleChildScrollView).last).height,
+        greaterThan(30.0),
+        reason: 'the message keeps room for a line',
+      );
       await tester.tap(find.text('Use this course plan').hitTestable());
       expect(confirmed, 1);
       expect(tester.takeException(), isNull);
