@@ -46,7 +46,8 @@ class PublicCourseSearchController
   /// 2) Are not a course that the user is already in
   /// 3) Have a resolved plan, so a card can be rendered for them
   /// 4) Match the access filter
-  /// 5) Match the search term, if any exists
+  /// 5) Match the level filter
+  /// 6) Match the search term, if any exists
   List<PublicCoursesChunk> get _coursesToAdd {
     final courses = List<PublicCoursesChunk>.from(_resultsCache);
 
@@ -77,8 +78,17 @@ class PublicCourseSearchController
       accessFilter.value.includes,
     );
 
+    // The catalog does not filter by level either, so the level narrows the
+    // fetched pages the same way, from each course's resolved plan.
+    final level = levelFilter.value;
+    final levelCourses = level == null
+        ? accessibleCourses
+        : accessibleCourses.where(
+            (c) => _coursePlans[c.courseId]?.cefrLevel == level,
+          );
+
     // filter by search term
-    List<PublicCoursesChunk> filtered = accessibleCourses.toList();
+    List<PublicCoursesChunk> filtered = levelCourses.toList();
     final searchText = searchController.text.trim().toLowerCase();
     if (searchText.isNotEmpty) {
       filtered = filtered.where((chunk) {
@@ -132,7 +142,12 @@ class PublicCourseSearchController
 
   @override
   bool get emptyResultIsUnexpected =>
+      super.emptyResultIsUnexpected &&
       accessFilter.value == CourseAccessFilter.all;
+
+  @override
+  bool get levelAloneNarrows =>
+      super.levelAloneNarrows && accessFilter.value == CourseAccessFilter.all;
 
   @override
   void disposeCourseSearch() {
@@ -160,6 +175,8 @@ class PublicCourseSearchController
         AddCourseSubpageEnum.browse,
         previewRoomId: course.room.roomId,
         accessFilter: accessFilter.value,
+        levelFilter: levelFilter.value,
+        allLevelsFilter: levelFilter.value == null,
         initialLanguageFilter: lang,
         allLanguagesFilter: lang == null,
       ),

@@ -10790,5 +10790,7 @@
     "proGiftFromTeacher": "Un cadou de la profesorul tău",
     "proGiftFromPangeaChat": "Un cadou de la Pangea Chat",
     "proGiftUntil": "Al tău până la {date}",
-    "proGiftNoEnd": "Al tău pentru totdeauna, fără dată de expirare"
+    "proGiftNoEnd": "Al tău pentru totdeauna, fără dată de expirare",
+    "showAllLevels": "Afișează toate nivelurile",
+    "noCoursesAtLevel": "Încă nu există cursuri la nivelul {level}."
 }

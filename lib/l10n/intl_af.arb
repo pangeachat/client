@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "’n Geskenk van jou onderwyser",
     "proGiftFromPangeaChat": "’n Geskenk van Pangea Chat",
     "proGiftUntil": "Joune tot {date}",
-    "proGiftNoEnd": "Joune om te hou, sonder einddatum"
+    "proGiftNoEnd": "Joune om te hou, sonder einddatum",
+    "showAllLevels": "Wys alle vlakke",
+    "noCoursesAtLevel": "Nog geen kursusse op vlak {level} nie."
 }

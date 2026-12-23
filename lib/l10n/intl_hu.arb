@@ -10167,5 +10167,7 @@
     "proGiftFromTeacher": "Ajándék a tanárodtól",
     "proGiftFromPangeaChat": "Ajándék a Pangea Chat-től",
     "proGiftUntil": "A tiéd {date}-ig",
-    "proGiftNoEnd": "A tiéd örökre, lejárati dátum nélkül"
+    "proGiftNoEnd": "A tiéd örökre, lejárati dátum nélkül",
+    "showAllLevels": "Összes szint megjelenítése",
+    "noCoursesAtLevel": "Még nincsenek kurzusok ezen a szinten: {level}."
 }

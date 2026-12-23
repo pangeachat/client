@@ -68,6 +68,7 @@ class LeftPanelRoomDetailsSubpage extends StatelessWidget {
           spaceId: roomId,
           closeButton: closeButton,
           initialLanguageCode: param.initialLanguageFilter,
+          initialLevelFilter: param.levelFilter,
         );
     }
   }

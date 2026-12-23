@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "तुमच्या शिक्षकांकडून भेट",
     "proGiftFromPangeaChat": "पँजिया चॅटकडून भेट",
     "proGiftUntil": "{date} पर्यंत तुमचे",
-    "proGiftNoEnd": "कोणत्याही अंतिम मुदतीशिवाय, कायमचे तुमचे"
+    "proGiftNoEnd": "कोणत्याही अंतिम मुदतीशिवाय, कायमचे तुमचे",
+    "showAllLevels": "सर्व स्तर दाखवा",
+    "noCoursesAtLevel": "{level} स्तरावर अजून अभ्यासक्रम नाहीत."
 }

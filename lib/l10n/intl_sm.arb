@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "O se meaalofa mai lou faiaoga",
     "proGiftFromPangeaChat": "O se meaalofa mai le Pangea Chat",
     "proGiftUntil": "E a oe seia oo i le aso {date}",
-    "proGiftNoEnd": "E a oe e faavavau, e leai se aso e muta ai"
+    "proGiftNoEnd": "E a oe e faavavau, e leai se aso e muta ai",
+    "showAllLevels": "Fa'aali tulaga uma",
+    "noCoursesAtLevel": "Leai ni kosi i le tulaga {level} i le taimi nei."
 }

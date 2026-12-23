@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Подарък от вашия учител",
     "proGiftFromPangeaChat": "Подарък от Pangea Chat",
     "proGiftUntil": "Ваш до {date}",
-    "proGiftNoEnd": "Ваш завинаги, без крайна дата"
+    "proGiftNoEnd": "Ваш завинаги, без крайна дата",
+    "showAllLevels": "Покажи всички нива",
+    "noCoursesAtLevel": "Все още няма курсове на ниво {level}."
 }

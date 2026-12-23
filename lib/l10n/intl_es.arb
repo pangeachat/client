@@ -8337,5 +8337,7 @@
     "proGiftFromTeacher": "Un regalo de tu profesor",
     "proGiftFromPangeaChat": "Un regalo de Pangea Chat",
     "proGiftUntil": "Tuyo hasta el {date}",
-    "proGiftNoEnd": "Tuyo para siempre, sin fecha de finalización"
+    "proGiftNoEnd": "Tuyo para siempre, sin fecha de finalización",
+    "showAllLevels": "Mostrar todos los niveles",
+    "noCoursesAtLevel": "Aún no hay cursos en el nivel {level}."
 }

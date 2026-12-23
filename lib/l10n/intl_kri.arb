@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Wan gift frɔm yu ticha",
     "proGiftFromPangeaChat": "Wan gift frɔm Pangea Chat",
     "proGiftUntil": "Na yu yon te {date}",
-    "proGiftNoEnd": "Na yu yon fɔ kip, nɔ gɛt ɛnd det"
+    "proGiftNoEnd": "Na yu yon fɔ kip, nɔ gɛt ɛnd det",
+    "showAllLevels": "Sho ɔl level dɛn",
+    "noCoursesAtLevel": "No kos dɛn de na {level} yet."
 }

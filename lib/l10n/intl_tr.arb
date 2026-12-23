@@ -10362,5 +10362,7 @@
     "proGiftFromTeacher": "Öğretmeninizden bir hediye",
     "proGiftFromPangeaChat": "Pangea Chat'ten bir hediye",
     "proGiftUntil": "{date} tarihine kadar sizin",
-    "proGiftNoEnd": "Sonsuza dek sizin"
+    "proGiftNoEnd": "Sonsuza dek sizin",
+    "showAllLevels": "Tüm seviyeleri göster",
+    "noCoursesAtLevel": "{level} seviyesinde henüz kurs yok."
 }

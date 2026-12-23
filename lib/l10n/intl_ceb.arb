@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Usa ka regalo gikan sa imong magtutudlo",
     "proGiftFromPangeaChat": "Usa ka regalo gikan sa Pangea Chat",
     "proGiftUntil": "Imoha hangtod {date}",
-    "proGiftNoEnd": "Imoha na, walay katapusan"
+    "proGiftNoEnd": "Imoha na, walay katapusan",
+    "showAllLevels": "Ipakita tanang lebel",
+    "noCoursesAtLevel": "Wala pay kurso sa {level}."
 }

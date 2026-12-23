@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "He koha nā tō kaiako",
     "proGiftFromPangeaChat": "He koha nā Pangea Chat",
     "proGiftUntil": "Māu tae noa ki te {date}",
-    "proGiftNoEnd": "Māu tonu, kāore he rā mutunga"
+    "proGiftNoEnd": "Māu tonu, kāore he rā mutunga",
+    "showAllLevels": "Whakaatuhia ngā taumata katoa",
+    "noCoursesAtLevel": "Kāore anō kia whai akoranga i te taumata {level}."
 }

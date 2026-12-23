@@ -10068,5 +10068,7 @@
     "proGiftFromTeacher": "O'qituvchingizdan sovg'a",
     "proGiftFromPangeaChat": "Pangea Chat'dan sovg'a",
     "proGiftUntil": "{date}gacha sizniki",
-    "proGiftNoEnd": "Muddatsiz sizniki"
+    "proGiftNoEnd": "Muddatsiz sizniki",
+    "showAllLevels": "Barcha darajalarni koʻrsatish",
+    "noCoursesAtLevel": "{level} darajasida hali kurslar yoʻq."
 }

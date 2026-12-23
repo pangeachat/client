@@ -181,6 +181,8 @@ void main() {
   });
 
   group('Change course search', () {
+    // One entry per catalog read. A load makes two: the Pre-A1 courses, then
+    // the other levels (#9409).
     late List<String?> searched;
 
     NewCourseSearchController search({String? spaceId}) {
@@ -203,7 +205,7 @@ void main() {
       final controller = search(spaceId: spaceId)
         ..targetLanguageFilter.value = spanish;
       await controller.loadMore();
-      expect(searched, ['fr']);
+      expect(searched.toSet(), {'fr'});
       expect(controller.lockedTargetLanguage.value?.langCode, 'fr');
       controller.disposeCourseSearch();
     });
@@ -213,7 +215,7 @@ void main() {
       final controller = search(spaceId: spaceId)
         ..targetLanguageFilter.value = spanish;
       await controller.loadMore();
-      expect(searched, ['es']);
+      expect(searched.toSet(), {'es'});
       expect(controller.lockedTargetLanguage.value, isNull);
       controller.disposeCourseSearch();
     });
@@ -222,7 +224,7 @@ void main() {
       course(members: {student: Membership.join});
       final controller = search()..targetLanguageFilter.value = spanish;
       await controller.loadMore();
-      expect(searched, ['es']);
+      expect(searched.toSet(), {'es'});
       expect(controller.lockedTargetLanguage.value, isNull);
       controller.disposeCourseSearch();
     });

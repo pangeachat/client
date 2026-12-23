@@ -10101,5 +10101,7 @@
     "proGiftFromTeacher": "Lahja opettajaltasi",
     "proGiftFromPangeaChat": "Lahja Pangea Chatilta",
     "proGiftUntil": "Sinun {date} asti",
-    "proGiftNoEnd": "Sinun ikuisesti, ilman päättymispäivää"
+    "proGiftNoEnd": "Sinun ikuisesti, ilman päättymispäivää",
+    "showAllLevels": "Näytä kaikki tasot",
+    "noCoursesAtLevel": "Ei kursseja tasolla {level} vielä."
 }

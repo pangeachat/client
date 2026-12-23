@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "নখোয়গী ওজা অমনা পীরকপা খুদোল",
     "proGiftFromPangeaChat": "Pangea Chat ঙোনদগী খুদোল অমা",
     "proGiftUntil": "{date} ফাওবা নখোয়গী ওইরগনি",
-    "proGiftNoEnd": "মতুং তারকপা ফাওবা নখোয়গী ওইরগনি"
+    "proGiftNoEnd": "মতুং তারকপা ফাওবা নখোয়গী ওইরগনি",
+    "showAllLevels": "পুম্নমক থাকশিং উৎলু",
+    "noCoursesAtLevel": "{level}দা হৌজিক ফাওবদা কোর্স অমত্তা লৈতে।"
 }

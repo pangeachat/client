@@ -9,6 +9,7 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/search_text.dart';
 import 'package:fluffychat/pangea/common/utils/web_search_focus_keeper.dart';
 import 'package:fluffychat/routes/courses/add_course_tile_content.dart';
+import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 
 typedef CoursesLoader<T> = ValueNotifier<AsyncState<List<T>>>;
 
@@ -29,6 +30,9 @@ abstract class CourseSearchController<T> {
   final ValueNotifier<LanguageModel?> _lockedTargetLanguage = ValueNotifier(
     null,
   );
+
+  /// The level the list is narrowed to; null shows every level (#9409).
+  final ValueNotifier<LanguageLevelTypeEnum?> levelFilter = ValueNotifier(null);
 
   final TextEditingController _searchController = TextEditingController();
   final ValueNotifier<bool> _searchingNotifier = ValueNotifier(false);
@@ -64,6 +68,7 @@ abstract class CourseSearchController<T> {
     _debounce?.cancel();
     _targetLanguageFilter.dispose();
     _lockedTargetLanguage.dispose();
+    levelFilter.dispose();
     _loadingMore.dispose();
   }
 
@@ -126,6 +131,12 @@ abstract class CourseSearchController<T> {
     if (_lockedTargetLanguage.value != null) return;
     if (_targetLanguageFilter.value == language) return;
     _targetLanguageFilter.value = language;
+    reload();
+  }
+
+  void setLevelFilter(LanguageLevelTypeEnum? level) {
+    if (levelFilter.value == level) return;
+    levelFilter.value = level;
     reload();
   }
 
@@ -212,7 +223,10 @@ abstract class CourseSearchController<T> {
         _filteredCoursesLoader.value is AsyncLoaded) {
       ErrorHandler.logError(
         e: "No courses found",
-        data: {'filter': _targetLanguageFilter.value?.toJson()},
+        data: {
+          'filter': _targetLanguageFilter.value?.toJson(),
+          'level': levelFilter.value?.string,
+        },
       );
     }
   }
@@ -221,5 +235,10 @@ abstract class CourseSearchController<T> {
 
   /// Whether a load that finds no courses is reported. A filter that is
   /// expected to match few or no courses turns this off.
-  bool get emptyResultIsUnexpected => true;
+  bool get emptyResultIsUnexpected => levelFilter.value == null;
+
+  /// Whether the picked level is the only thing narrowing the list beyond
+  /// its language, so an empty list can truthfully be blamed on the level.
+  bool get levelAloneNarrows =>
+      levelFilter.value != null && _searchController.text.trim().isEmpty;
 }

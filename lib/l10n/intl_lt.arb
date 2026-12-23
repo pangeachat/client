@@ -10839,5 +10839,7 @@
     "proGiftFromTeacher": "Dovana nuo jūsų mokytojo",
     "proGiftFromPangeaChat": "Dovana nuo „Pangea Chat“",
     "proGiftUntil": "Jūsų iki {date}",
-    "proGiftNoEnd": "Jūsų visam laikui, be pabaigos datos"
+    "proGiftNoEnd": "Jūsų visam laikui, be pabaigos datos",
+    "showAllLevels": "Rodyti visus lygius",
+    "noCoursesAtLevel": "Kol kas nėra kursų {level} lygyje."
 }

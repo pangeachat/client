@@ -10064,5 +10064,7 @@
     "proGiftFromTeacher": "Dāvana no jūsu skolotāja",
     "proGiftFromPangeaChat": "Dāvana no Pangea Chat",
     "proGiftUntil": "Jūsu līdz {date}",
-    "proGiftNoEnd": "Jūsu uz visiem laikiem, bez beigu datuma"
+    "proGiftNoEnd": "Jūsu uz visiem laikiem, bez beigu datuma",
+    "showAllLevels": "Rādīt visus līmeņus",
+    "noCoursesAtLevel": "Vēl nav kursu {level} līmenī."
 }

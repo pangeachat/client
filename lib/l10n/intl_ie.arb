@@ -10690,5 +10690,7 @@
     "proGiftFromTeacher": "Un don de ton instruktor",
     "proGiftFromPangeaChat": "Un don de Pangea Chat",
     "proGiftUntil": "Tu es til {date}",
-    "proGiftNoEnd": "Tu es por sempre, sin fine"
+    "proGiftNoEnd": "Tu es por sempre, sin fine",
+    "showAllLevels": "Monstrar omni nivelles",
+    "noCoursesAtLevel": "Null curses a nivelle {level} ancor."
 }

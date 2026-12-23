@@ -10064,5 +10064,7 @@
     "proGiftFromTeacher": "Zure irakaslearen opari bat",
     "proGiftFromPangeaChat": "Pangea Chat-en opari bat",
     "proGiftUntil": "Zurea {date} arte",
-    "proGiftNoEnd": "Zurea da, amaiera datarik gabe"
+    "proGiftNoEnd": "Zurea da, amaiera datarik gabe",
+    "showAllLevels": "Maila guztiak erakutsi",
+    "noCoursesAtLevel": "Ez dago ikastarorik {level} mailan oraindik."
 }

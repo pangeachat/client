@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Chipo kubva kumudzidzisi wako",
     "proGiftFromPangeaChat": "Chipo kubva kuPangea Chat",
     "proGiftUntil": "Yako kusvika {date}",
-    "proGiftNoEnd": "Yako zvachose, isina zuva rekupera"
+    "proGiftNoEnd": "Yako zvachose, isina zuva rekupera",
+    "showAllLevels": "Ratidza mazinga ese",
+    "noCoursesAtLevel": "Hapana makosi pa {level} parizvino."
 }

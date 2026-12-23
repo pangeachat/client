@@ -10152,5 +10152,7 @@
     "proGiftFromTeacher": "هدیه‌ای از طرف معلم شما",
     "proGiftFromPangeaChat": "هدیه‌ای از طرف Pangea Chat",
     "proGiftUntil": "مال شما تا {date}",
-    "proGiftNoEnd": "مال شماست، بدون تاریخ انقضا"
+    "proGiftNoEnd": "مال شماست، بدون تاریخ انقضا",
+    "showAllLevels": "نمایش همه سطوح",
+    "noCoursesAtLevel": "هنوز هیچ دوره‌ای در سطح {level} وجود ندارد."
 }

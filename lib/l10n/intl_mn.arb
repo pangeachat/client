@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Багшаас тань бэлэг",
     "proGiftFromPangeaChat": "Pangea Chat-аас бэлэг",
     "proGiftUntil": "{date} хүртэл таны өмч",
-    "proGiftNoEnd": "Хугацаагүйгээр таны өмч"
+    "proGiftNoEnd": "Хугацаагүйгээр таны өмч",
+    "showAllLevels": "Бүх түвшинг харуулах",
+    "noCoursesAtLevel": "{level} түвшинд одоогоор хичээл байхгүй байна."
 }

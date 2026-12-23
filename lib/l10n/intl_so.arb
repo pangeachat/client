@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Hadiyad ka timid macallinkaaga",
     "proGiftFromPangeaChat": "Hadiyad ka timid Pangea Chat",
     "proGiftUntil": "Adigaa leh ilaa {date}",
-    "proGiftNoEnd": "Adigaa leh, oo aan lahayn taariikh dhammaad ah"
+    "proGiftNoEnd": "Adigaa leh, oo aan lahayn taariikh dhammaad ah",
+    "showAllLevels": "Muuji dhammaan heerarka",
+    "noCoursesAtLevel": "Ma jiraan koorsooyin heerka {level} weli."
 }

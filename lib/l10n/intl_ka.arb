@@ -10958,5 +10958,7 @@
     "proGiftFromTeacher": "საჩუქარი თქვენი მასწავლებლისგან",
     "proGiftFromPangeaChat": "საჩუქარი Pangea Chat-ისგან",
     "proGiftUntil": "თქვენია {date}-მდე",
-    "proGiftNoEnd": "თქვენია სამუდამოდ, ვადის გარეშე"
+    "proGiftNoEnd": "თქვენია სამუდამოდ, ვადის გარეშე",
+    "showAllLevels": "ყველა დონის ჩვენება",
+    "noCoursesAtLevel": "ჯერ არ არის კურსები {level} დონეზე."
 }

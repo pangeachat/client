@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Ib qho khoom plig los ntawm koj tus xib fwb",
     "proGiftFromPangeaChat": "Ib qho khoom plig los ntawm Pangea Chat",
     "proGiftUntil": "Koj li mus txog rau {date}",
-    "proGiftNoEnd": "Koj li mus ib txhis, tsis muaj hnub kawg"
+    "proGiftNoEnd": "Koj li mus ib txhis, tsis muaj hnub kawg",
+    "showAllLevels": "Qhia tag nrho cov qib",
+    "noCoursesAtLevel": "Tsis muaj kev kawm ntawm {level} tseem."
 }

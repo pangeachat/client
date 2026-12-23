@@ -10367,5 +10367,7 @@
     "proGiftFromTeacher": "هدية من معلمك",
     "proGiftFromPangeaChat": "هدية من Pangea Chat",
     "proGiftUntil": "لك حتى {date}",
-    "proGiftNoEnd": "لك مدى الحياة، بدون تاريخ انتهاء"
+    "proGiftNoEnd": "لك مدى الحياة، بدون تاريخ انتهاء",
+    "showAllLevels": "عرض جميع المستويات",
+    "noCoursesAtLevel": "لا توجد دورات في المستوى {level} بعد."
 }

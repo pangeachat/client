@@ -11003,5 +11003,7 @@
     "proGiftFromTeacher": "Donaco de via instruisto",
     "proGiftFromPangeaChat": "Donaco de Pangea Chat",
     "proGiftUntil": "Via ĝis {date}",
-    "proGiftNoEnd": "Via por ĉiam, sen findato"
+    "proGiftNoEnd": "Via por ĉiam, sen findato",
+    "showAllLevels": "Montri ĉiujn nivelojn",
+    "noCoursesAtLevel": "Ankoraŭ neniuj kursoj je nivelo {level}."
 }

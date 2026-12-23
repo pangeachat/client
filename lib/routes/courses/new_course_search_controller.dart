@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:collection/collection.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
@@ -58,8 +57,22 @@ class NewCourseSearchController
   int _currentPage = 1;
   List<CoursePlanModel> _accumulatedCourses = [];
 
+  /// With no level picked the list runs lowest level first (#9409). The
+  /// catalog orders levels by their code, which puts Pre-A1 after C2, so the
+  /// Pre-A1 courses are read first and every other level after them.
+  bool _preA1Loaded = false;
+
+  bool get _readingPreA1 => levelFilter.value == null && !_preA1Loaded;
+
   CourseFilter get _filter {
-    return CourseFilter(targetLanguage: targetLanguageFilter.value);
+    final level = levelFilter.value;
+    return CourseFilter(
+      targetLanguage: targetLanguageFilter.value,
+      cefrLevel: level ?? (_readingPreA1 ? LanguageLevelTypeEnum.preA1 : null),
+      exceptCefrLevel: level == null && !_readingPreA1
+          ? LanguageLevelTypeEnum.preA1
+          : null,
+    );
   }
 
   @override
@@ -70,6 +83,7 @@ class NewCourseSearchController
   void reset() {
     _currentPage = 1;
     _accumulatedCourses = [];
+    _preA1Loaded = false;
   }
 
   @override
@@ -83,6 +97,7 @@ class NewCourseSearchController
           RoomSubpageEnum.addcourse,
           courseId: course.uuid,
           initialLanguageFilter: targetLanguageFilter.value?.langCode,
+          levelFilter: levelFilter.value,
         ),
       );
       return;
@@ -164,6 +179,8 @@ class NewCourseSearchController
         GoRouterState.of(context).uri,
         AddCourseSubpageEnum.own,
         createCourseId: courseId,
+        levelFilter: levelFilter.value,
+        allLevelsFilter: levelFilter.value == null,
         initialLanguageFilter: lang,
         allLanguagesFilter: lang == null,
       ),
@@ -184,16 +201,24 @@ class NewCourseSearchController
       // renders it; the quest's uuid is shared with the room's
       // `pangea.course_plan` state event, lighting up the Course Plan tab and
       // world map after creation.
-      final questsResp = await searchPlans(filter: _filter, page: _currentPage);
+      var questsResp = await searchPlans(filter: _filter, page: _currentPage);
       if (disposed || loadGeneration != generation) return;
-      final sorted = questsResp.quests.sorted(
-        (a, b) => LanguageLevelTypeEnum.values
-            .indexOf(a.cefrLevel)
-            .compareTo(LanguageLevelTypeEnum.values.indexOf(b.cefrLevel)),
-      );
-      _accumulatedCourses = [..._accumulatedCourses, ...sorted];
-      setFullyLoaded(!questsResp.hasNextPage);
+      _accumulatedCourses = [..._accumulatedCourses, ...questsResp.quests];
       _currentPage++;
+
+      // The last Pre-A1 page is followed at once by the first page of the
+      // other levels: few languages have Pre-A1 courses, and an empty first
+      // load would read as an empty catalog.
+      if (_readingPreA1 && !questsResp.hasNextPage) {
+        _preA1Loaded = true;
+        _currentPage = 1;
+        questsResp = await searchPlans(filter: _filter, page: _currentPage);
+        if (disposed || loadGeneration != generation) return;
+        _accumulatedCourses = [..._accumulatedCourses, ...questsResp.quests];
+        _currentPage++;
+      }
+
+      setFullyLoaded(!questsResp.hasNextPage);
       setLoadedCourses(_accumulatedCourses);
       setFilteredCourses(AsyncLoaded(filteredCourses));
     } catch (e, s) {

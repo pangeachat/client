@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "আপোনাৰ শিক্ষকৰ পৰা এটা উপহাৰ",
     "proGiftFromPangeaChat": "পেংগিয়া চেটৰ পৰা এটা উপহাৰ",
     "proGiftUntil": "{date} লৈকে আপোনাৰ",
-    "proGiftNoEnd": "কোনো শেষৰ তাৰিখ নোহোৱাকৈ আপোনাৰ হৈ থাকিব"
+    "proGiftNoEnd": "কোনো শেষৰ তাৰিখ নোহোৱাকৈ আপোনাৰ হৈ থাকিব",
+    "showAllLevels": "সকলো স্তৰ দেখুৱাওক",
+    "noCoursesAtLevel": "{level} ত এতিয়ালৈকে কোনো পাঠ্যক্ৰম নাই।"
 }

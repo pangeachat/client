@@ -10918,5 +10918,7 @@
     "proGiftFromTeacher": "Isang regalo mula sa iyong guro",
     "proGiftFromPangeaChat": "Isang regalo mula sa Pangea Chat",
     "proGiftUntil": "Sa iyo hanggang {date}",
-    "proGiftNoEnd": "Sa iyo na, walang katapusan"
+    "proGiftNoEnd": "Sa iyo na, walang katapusan",
+    "showAllLevels": "Ipakita lahat ng antas",
+    "noCoursesAtLevel": "Wala pang kurso sa antas na {level}."
 }

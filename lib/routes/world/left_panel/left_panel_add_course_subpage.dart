@@ -60,6 +60,7 @@ class LeftPanelAddCourseSubpage extends StatelessWidget {
           initialLanguageCode: param.initialLanguageFilter,
           showAll: param.allLanguagesFilter,
           initialAccessFilter: param.accessFilter,
+          initialLevelFilter: param.levelFilter,
         );
       case AddCourseSubpageEnum.private:
         return CourseCodePage(
@@ -84,6 +85,7 @@ class LeftPanelAddCourseSubpage extends StatelessWidget {
         return NewCoursePage(
           initialLanguageCode: param.initialLanguageFilter,
           showAll: param.allLanguagesFilter,
+          initialLevelFilter: param.levelFilter,
           closeButton: closeButton,
         );
     }

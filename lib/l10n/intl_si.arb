@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "ඔබේ ගුරුවරයාගෙන් තෑග්ගක්",
     "proGiftFromPangeaChat": "Pangea Chat වෙතින් තෑග්ගක්",
     "proGiftUntil": "{date} දක්වා ඔබගේය",
-    "proGiftNoEnd": "අවසාන දිනයක් නොමැතිව ඔබ සතුයි"
+    "proGiftNoEnd": "අවසාන දිනයක් නොමැතිව ඔබ සතුයි",
+    "showAllLevels": "සියලු මට්ටම් පෙන්වන්න",
+    "noCoursesAtLevel": "{level} හි පාඨමාලා තවම නැත."
 }

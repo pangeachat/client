@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Onyinye sitere n'aka onye nkuzi gị",
     "proGiftFromPangeaChat": "Onyinye sitere na Pangea Chat",
     "proGiftUntil": "Nke gị ruo {date}",
-    "proGiftNoEnd": "Nke gị ka ị ga-edebe, na-enweghị ụbọchị njedebe"
+    "proGiftNoEnd": "Nke gị ka ị ga-edebe, na-enweghị ụbọchị njedebe",
+    "showAllLevels": "Gosi ọkwa niile",
+    "noCoursesAtLevel": "Enweghị nkuzi na {level} etu a."
 }

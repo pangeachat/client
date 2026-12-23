@@ -11008,5 +11008,7 @@
     "proGiftFromTeacher": "మీ గురువు నుండి బహుమతి",
     "proGiftFromPangeaChat": "పాంగియా చాట్ నుండి బహుమతి",
     "proGiftUntil": "{date} వరకు మీది",
-    "proGiftNoEnd": "అంతం లేని తేదీతో మీ వద్ద ఉంచుకోండి"
+    "proGiftNoEnd": "అంతం లేని తేదీతో మీ వద్ద ఉంచుకోండి",
+    "showAllLevels": "అన్ని స్థాయిలను చూపించు",
+    "noCoursesAtLevel": "{level}లో ఇంకా కోర్సులు లేవు."
 }

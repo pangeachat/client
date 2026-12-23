@@ -10972,5 +10972,7 @@
     "proGiftFromTeacher": "מתנה מהמורה שלך",
     "proGiftFromPangeaChat": "מתנה מ-Pangea Chat",
     "proGiftUntil": "שלך עד ה-{date}",
-    "proGiftNoEnd": "שלך לתמיד, ללא תאריך סיום"
+    "proGiftNoEnd": "שלך לתמיד, ללא תאריך סיום",
+    "showAllLevels": "הצג את כל הרמות",
+    "noCoursesAtLevel": "אין עדיין קורסים ברמה {level}."
 }

@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "دیارییەک لە مامۆستاکەتەوە",
     "proGiftFromPangeaChat": "دیارییەک لە پەنجه‌یا چاتەوە",
     "proGiftUntil": "هی تۆیە تا {date}",
-    "proGiftNoEnd": "هی تۆیە، بەبێ کاتی کۆتایی"
+    "proGiftNoEnd": "هی تۆیە، بەبێ کاتی کۆتایی",
+    "showAllLevels": "هەموو ئاستەکان نیشان بدە",
+    "noCoursesAtLevel": "هێشتا هیچ خولێک لە ئاستی {level} نییە."
 }

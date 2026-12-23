@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "E Kaddo vun dengem Enseignant",
     "proGiftFromPangeaChat": "E Kaddo vu Pangea Chat",
     "proGiftUntil": "Däint bis {date}",
-    "proGiftNoEnd": "Däint fir ëmmer, ouni Enndatum"
+    "proGiftNoEnd": "Däint fir ëmmer, ouni Enndatum",
+    "showAllLevels": "All Niveauen uweisen",
+    "noCoursesAtLevel": "Nach keng Coursen um Niveau {level}."
 }

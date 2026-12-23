@@ -10156,5 +10156,7 @@
     "proGiftFromTeacher": "உங்கள் ஆசிரியரிடமிருந்து ஒரு பரிசு",
     "proGiftFromPangeaChat": "பாங்கேயா சாட்டிலிருந்து ஒரு பரிசு",
     "proGiftUntil": "{date} வரை உங்களுடையது",
-    "proGiftNoEnd": "காலவரையின்றி உங்களுடையது"
+    "proGiftNoEnd": "காலவரையின்றி உங்களுடையது",
+    "showAllLevels": "அனைத்து நிலைகளையும் காட்டு",
+    "noCoursesAtLevel": "{level} நிலையில் இன்னும் படிப்புகள் இல்லை."
 }

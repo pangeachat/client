@@ -10064,5 +10064,7 @@
     "proGiftFromTeacher": "Подарунок від вашого вчителя",
     "proGiftFromPangeaChat": "Подарунок від Pangea Chat",
     "proGiftUntil": "Ваш до {date}",
-    "proGiftNoEnd": "Ваш назавжди, без кінцевої дати"
+    "proGiftNoEnd": "Ваш назавжди, без кінцевої дати",
+    "showAllLevels": "Показати всі рівні",
+    "noCoursesAtLevel": "На рівні {level} ще немає курсів."
 }

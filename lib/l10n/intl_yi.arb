@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "אַ מתּנה פֿון אײַער לערער",
     "proGiftFromPangeaChat": "אַ מתּנה פֿון פּאַנגעאַ טשאַט",
     "proGiftUntil": "אײַערס ביז {date}",
-    "proGiftNoEnd": "אײַערס אויף שטענדיק, אָן אַ סוף־דאַטע"
+    "proGiftNoEnd": "אײַערס אויף שטענדיק, אָן אַ סוף־דאַטע",
+    "showAllLevels": "ווייַזן אַלע לעוועלס",
+    "noCoursesAtLevel": "קיין קורסן בייַ {level} נאָך."
 }

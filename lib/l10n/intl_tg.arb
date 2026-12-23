@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Тӯҳфа аз муаллими шумо",
     "proGiftFromPangeaChat": "Тӯҳфа аз Pangea Chat",
     "proGiftUntil": "Аз они шумо то {date}",
-    "proGiftNoEnd": "Аз они шумост, бе санаи анҷом"
+    "proGiftNoEnd": "Аз они шумост, бе санаи анҷом",
+    "showAllLevels": "Ҳамаи сатҳҳоро нишон диҳед",
+    "noCoursesAtLevel": "Ҳанӯз дар сатҳи {level} курсҳо вуҷуд надоранд."
 }

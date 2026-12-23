@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "သင့်ဆရာ/မထံမှ လက်ဆောင်",
     "proGiftFromPangeaChat": "Pangea Chat ထံမှ လက်ဆောင်",
     "proGiftUntil": "{date} အထိ သင့်အတွက်",
-    "proGiftNoEnd": "သက်တမ်းကုန်ဆုံးရက်မရှိဘဲ သင့်အတွက်"
+    "proGiftNoEnd": "သက်တမ်းကုန်ဆုံးရက်မရှိဘဲ သင့်အတွက်",
+    "showAllLevels": "အဆင့်အားလုံးကို ပြပါ",
+    "noCoursesAtLevel": "{level} တွင် သင်တန်းများ မရှိသေးပါ"
 }

@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "तपाईंको शिक्षकबाट उपहार",
     "proGiftFromPangeaChat": "Pangea Chat बाट उपहार",
     "proGiftUntil": "{date} सम्म तपाईंको",
-    "proGiftNoEnd": "अन्तिम मिति बिना, तपाईंको लागि"
+    "proGiftNoEnd": "अन्तिम मिति बिना, तपाईंको लागि",
+    "showAllLevels": "सबै स्तरहरू देखाउनुहोस्",
+    "noCoursesAtLevel": "{level} मा कुनै पाठ्यक्रमहरू छैनन्।"
 }
