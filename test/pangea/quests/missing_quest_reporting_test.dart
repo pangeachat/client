@@ -46,7 +46,7 @@ void main() {
       );
     });
 
-    test('any other outline failure stays an error', () {
+    test('an outline failure the repo rates an error stays an error', () {
       expect(
         courseOutlineErrorLevel(Exception('choreo unreachable')),
         SentryLevel.error,

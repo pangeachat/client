@@ -60,8 +60,8 @@ class EmptyQuestException implements Exception {
 /// panel renders it as a known state — so re-reporting it at `error`
 /// re-severitized a handled condition (CLIENT-DQC, #8094). It still reports at
 /// `warning` (once per course per session) because a dropped course blanks
-/// relevance banding with no other visible signal. Everything else keeps
-/// `error`: the outline read failing for any other reason is real breakage.
+/// relevance banding with no other visible signal. Everything else takes the
+/// level the repo gives that failure (see the last paragraph).
 ///
 /// [RateLimitedException] never reaches this function: [reportCourseOutlineFailure]
 /// short-circuits on it before computing a level at all, because
