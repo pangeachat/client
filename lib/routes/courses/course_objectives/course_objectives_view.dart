@@ -118,22 +118,6 @@ class CourseObjectivesList extends StatefulWidget {
 }
 
 class _CourseObjectivesListState extends State<CourseObjectivesList> {
-  /// Rebuilds [course]'s Can-Do list from the quest its admin confirmed, the
-  /// way "Add a course plan" saves one. The saved list's arrival reloads the
-  /// page; a failure is shown and loads again, which shows the missing-course
-  /// state for a quest that has since gone.
-  Future<void> _confirmCourseQuest(Room course, QuestPlan quest) async {
-    final result = await showFutureLoadingDialog(
-      context: context,
-      future: () => course.addCourseToSpace(
-        quest.id,
-        targetLanguage: course.coursePlan?.l2 ?? quest.targetLanguage,
-      ),
-    );
-    if (!mounted || !result.isError) return;
-    widget.objectivesProvider.retryLoad();
-  }
-
   final ScrollController _scrollController = ScrollController();
 
   /// Course members available to fill activity roles (the start page's invite
@@ -665,20 +649,10 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
             case AsyncIdle():
               return const Center(child: CircularProgressIndicator.adaptive());
             case AsyncError(error: final error):
-              final course = widget.room;
-              return QuestLoadErrorView(
+              return CourseLoadErrorView(
                 error,
-                showAddCourse: course?.isRoomAdmin == true,
-                // A preview's retry would read the same preview again.
-                onRetry: course == null
-                    ? null
-                    : () {
-                        widget.objectivesProvider.retryLoad();
-                        CourseReloadRequests.request();
-                      },
-                onConfirmQuest: course == null
-                    ? null
-                    : (quest) => _confirmCourseQuest(course, quest),
+                room: widget.room,
+                objectivesProvider: widget.objectivesProvider,
               );
             case AsyncLoaded():
               // Per-Mission stars still show once the shared rollup resolves; a
@@ -1032,6 +1006,60 @@ class _PingedActivityBar extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// [QuestLoadErrorView] with the actions of a joined course, for the course
+/// page and its low phone panel alike. A preview ([room] null) offers none: its
+/// retry would read the same preview again.
+class CourseLoadErrorView extends StatelessWidget {
+  final Object error;
+  final Room? room;
+  final QuestObjectivesLoader objectivesProvider;
+
+  const CourseLoadErrorView(
+    this.error, {
+    required this.room,
+    required this.objectivesProvider,
+    super.key,
+  });
+
+  /// Rebuilds [course]'s Can-Do list from the quest its admin confirmed, the
+  /// way "Add a course plan" saves one. The saved list's arrival reloads the
+  /// page; a failure is shown and loads again, which shows the missing-course
+  /// state for a quest that has since gone.
+  Future<void> _confirmQuest(
+    BuildContext context,
+    Room course,
+    QuestPlan quest,
+  ) async {
+    final result = await showFutureLoadingDialog(
+      context: context,
+      future: () => course.addCourseToSpace(
+        quest.id,
+        targetLanguage: course.coursePlan?.l2 ?? quest.targetLanguage,
+      ),
+    );
+    if (!context.mounted || !result.isError) return;
+    objectivesProvider.retryLoad();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final course = room;
+    return QuestLoadErrorView(
+      error,
+      showAddCourse: course?.isRoomAdmin == true,
+      onRetry: course == null
+          ? null
+          : () {
+              objectivesProvider.retryLoad();
+              CourseReloadRequests.request();
+            },
+      onConfirmQuest: course == null
+          ? null
+          : (quest) => _confirmQuest(context, course, quest),
     );
   }
 }
