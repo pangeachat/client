@@ -16,6 +16,7 @@ import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/spaces/course_access_filter.dart';
+import 'package:fluffychat/pangea/spaces/public_course_extension.dart';
 import 'package:fluffychat/routes/courses/public_course_search_controller.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../fake_pangea_controller.dart';
@@ -111,7 +112,11 @@ void main() {
       httpClient: MockClient((request) async {
         expect(request.url.path, endsWith('/public_courses'));
         final body = await catalog(request.url.queryParameters);
-        return http.Response(jsonEncode(body), 200);
+        return http.Response(
+          jsonEncode(body),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
       }),
       database: await MatrixSdkDatabase.init(
         'browse-access-filter-test',
@@ -254,6 +259,93 @@ void main() {
       );
     },
   );
+
+  /// The catalog does not search by name either, so a search narrows what is
+  /// shown, never what the list holds.
+  group('name search', () {
+    Map<String, dynamic> named(String name) =>
+        course('!$name', 'public')..['name'] = name;
+
+    List<String> listed(PublicCourseSearchController controller) =>
+        (controller.filteredCoursesLoader.value
+                as AsyncLoaded<List<PublicCoursesChunk>>)
+            .value
+            .map((c) => c.room.name!)
+            .toList();
+
+    /// A first page that fills one load, then a last page holding one course
+    /// that matches "caf" and one that does not.
+    Future<Client> twoPageCatalog() => clientServing(
+      (query) async => switch (query['since']) {
+        null => {
+          'chunk': ['one', 'two', 'three', 'four', 'five'].map(named).toList(),
+          'next_batch': 'page-2',
+        },
+        _ => {
+          'chunk': [named('Café'), named('Mercado')],
+          'next_batch': null,
+        },
+      },
+    );
+
+    test('closing the search shows the courses fetched during it', () async {
+      await http.runWithClient(() async {
+        final controller = PublicCourseSearchController(
+          client: await twoPageCatalog(),
+        );
+        addTearDown(controller.disposeCourseSearch);
+        controller.initCourseSearch();
+        await settled(controller);
+        expect(listed(controller), hasLength(5));
+
+        controller.searchController.text = 'caf';
+        await controller.loadMore();
+        expect(listed(controller), ['Café']);
+        expect(controller.fullyLoaded, isTrue);
+
+        controller.stopSearching();
+        expect(
+          listed(controller),
+          unorderedEquals([
+            'one',
+            'two',
+            'three',
+            'four',
+            'five',
+            'Café',
+            'Mercado',
+          ]),
+          reason: 'Mercado was fetched while it did not match, then lost',
+        );
+      }, cms);
+    });
+
+    test('a search keeps paging until it finds a match', () async {
+      await http.runWithClient(() async {
+        final controller = PublicCourseSearchController(
+          client: await twoPageCatalog(),
+        );
+        addTearDown(controller.disposeCourseSearch);
+        controller.searchController.text = 'merc';
+        controller.initCourseSearch();
+        await settled(controller);
+        expect(listed(controller), ['Mercado']);
+      }, cms);
+    });
+
+    test('a search finds a name whatever its accents', () async {
+      await http.runWithClient(() async {
+        final controller = PublicCourseSearchController(
+          client: await twoPageCatalog(),
+        );
+        addTearDown(controller.disposeCourseSearch);
+        controller.searchController.text = 'cafe';
+        controller.initCourseSearch();
+        await settled(controller);
+        expect(listed(controller), ['Café']);
+      }, cms);
+    });
+  });
 
   test('a failed first load waits for Try again instead of retrying', () async {
     var requests = 0;

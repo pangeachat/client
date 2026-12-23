@@ -47,7 +47,11 @@ class PublicCourseSearchController
   /// 3) Have a resolved plan, so a card can be rendered for them
   /// 4) Match the access filter
   /// 5) Match the level filter
-  /// 6) Match the search term, if any exists
+  ///
+  /// The name search is not applied here. It narrows what is shown
+  /// ([filteredCourses]), never what is loaded: a course kept out of the
+  /// loaded list for not matching was lost when the search closed, with
+  /// nothing left to load.
   List<PublicCoursesChunk> get _coursesToAdd {
     final courses = List<PublicCoursesChunk>.from(_resultsCache);
 
@@ -87,36 +91,11 @@ class PublicCourseSearchController
             (c) => _coursePlans[c.courseId]?.cefrLevel == level,
           );
 
-    // filter by search term
-    List<PublicCoursesChunk> filtered = levelCourses.toList();
-    final searchText = searchController.text.trim().toLowerCase();
-    if (searchText.isNotEmpty) {
-      filtered = filtered.where((chunk) {
-        final course = _coursePlans[chunk.courseId];
-        if (course == null) return false;
-        final name = chunk.room.name?.toLowerCase() ?? '';
-        return name.contains(searchText);
-      }).toList();
-    }
-
     // sort by
-    // 1) beginning matching search term
-    // 2) number of participants
-    // 3) join rule (public > knock)
+    // 1) number of participants
+    // 2) join rule (public > knock)
+    final filtered = levelCourses.toList();
     filtered.sort((a, b) {
-      final searchText = searchController.text.trim().toLowerCase();
-
-      if (searchText.isNotEmpty) {
-        final aName = a.room.name?.toLowerCase() ?? '';
-        final bName = b.room.name?.toLowerCase() ?? '';
-
-        final aStartsWith = aName.startsWith(searchText);
-        final bStartsWith = bName.startsWith(searchText);
-
-        if (aStartsWith && !bStartsWith) return -1;
-        if (!aStartsWith && bStartsWith) return 1;
-      }
-
       final participantsDiff =
           b.room.numJoinedMembers - a.room.numJoinedMembers;
       if (participantsDiff != 0) return participantsDiff;
@@ -202,10 +181,12 @@ class PublicCourseSearchController
 
   @override
   Future<void> fetchAndAppend(int generation) async {
-    // Measured before anything is shown, so courses surfaced from the cache
-    // count as progress for this load rather than triggering further round
-    // trips for results the user can already see.
-    final int startingCount = loadedCourses.length;
+    // Progress is counted in courses shown, so a load under a name search
+    // keeps fetching until it adds a page of matches. Measured before anything
+    // is shown, so courses surfaced from the cache count as progress for this
+    // load rather than triggering further round trips for results the user
+    // can already see.
+    final int startingCount = filteredCourses.length;
 
     // First, get any courses from the cache that should be visible and show
     setLoadedCourses([...loadedCourses, ..._coursesToAdd]);
@@ -216,7 +197,7 @@ class PublicCourseSearchController
         loadingMore.value &&
         !fullyLoaded &&
         batches < _maxBatchesPerLoad &&
-        loadedCourses.length - startingCount < _pageTarget) {
+        filteredCourses.length - startingCount < _pageTarget) {
       final error = await _loadNextBatch(generation);
       if (disposed || loadGeneration != generation) return;
       // A failed request ends the load. Publishing the unchanged list would
