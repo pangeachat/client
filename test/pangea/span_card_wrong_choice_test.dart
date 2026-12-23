@@ -28,7 +28,7 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// and that tap put it in their message. A wrong choice is now only marked,
 /// with its explanation under the choices; only a right one goes in.
 ///
-/// See writing-assistance.instructions.md § Interaction Model.
+/// See writing-assistance.instructions.md § The span card.
 void main() {
   const typed = 'Yo querer hablar.';
   const youForm = 'That is the "you" form.';
