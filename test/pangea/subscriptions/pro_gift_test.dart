@@ -161,6 +161,35 @@ void main() {
       );
     });
 
+    test(
+      'a device whose copy is older than the account\'s neither repeats '
+      'what another device announced nor drops it on its next save',
+      () async {
+        client.accountData[PangeaEventTypes.announcedProGifts] = BasicEvent(
+          type: PangeaEventTypes.announcedProGifts,
+          content: {
+            'refs': ['seat:1'],
+          },
+        );
+        server.saved = {
+          'refs': ['seat:1', 'promise:x'],
+        };
+        final all = status([
+          entitlement('seat'),
+          entitlement('comp', ref: 'promise:x'),
+          entitlement('comp', ref: 'gift:y'),
+        ]);
+        final gifts = await client.unannouncedProGifts(all);
+        expect(gifts.map((g) => g.entitlementRef), ['gift:y']);
+
+        await client.markProGiftsAnnounced(gifts);
+        expect(
+          server.saved?['refs'],
+          unorderedEquals(['seat:1', 'promise:x', 'gift:y']),
+        );
+      },
+    );
+
     test('an account that cannot be read announces nothing', () async {
       server.failReads = true;
       await expectLater(

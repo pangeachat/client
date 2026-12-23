@@ -68,6 +68,7 @@ class ProGiftDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
+    final theme = Theme.of(context);
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0)),
       child: ConstrainedBox(
@@ -79,7 +80,10 @@ class ProGiftDialog extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // Names the dialog for a screen reader when it opens, except on
+              // iOS, as in AlertDialog.
               Semantics(
+                namesRoute: theme.platform != TargetPlatform.iOS,
                 container: true,
                 label: ProGiftNotice.label(l10n, gifts),
                 child: ExcludeSemantics(child: ProGiftNotice(gifts: gifts)),
