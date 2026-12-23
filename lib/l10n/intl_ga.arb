@@ -3511,7 +3511,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-23 12:45:50.989224",
+    "@@last_modified": "2026-12-23 12:48:38.962288",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10068,5 +10068,7 @@
     "activitySummaryReadingChat": "Ag léamh an chomhrá",
     "activitySummaryCheckingGoals": "Ag seiceáil na spriocanna",
     "activitySummaryCheckingAnswers": "Ag seiceáil na bhfreagraí",
-    "activitySummaryWritingFeedback": "Ag scríobh an aiseolais"
+    "activitySummaryWritingFeedback": "Ag scríobh an aiseolais",
+    "courseLanguageLocked": "Tá mic léinn tar éis dul isteach sa chúrsa seo, mar sin ní féidir a phlean a athrú ach go ceann eile sa teanga chéanna.",
+    "courseLanguageLockedTo": "Tá mic léinn tar éis dul isteach sa chúrsa seo, mar sin ní thaispeántar ach pleananna {language}."
 }

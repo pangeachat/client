@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-23 12:45:55.834702",
+    "@@last_modified": "2026-12-23 12:48:43.978827",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "خبرې اترې لوستل",
     "activitySummaryCheckingGoals": "هدفونه کتل",
     "activitySummaryCheckingAnswers": "ځوابونه کتل",
-    "activitySummaryWritingFeedback": "فیډبیک لیکل"
+    "activitySummaryWritingFeedback": "فیډبیک لیکل",
+    "courseLanguageLocked": "زده کوونکو په دې کورس کې ګډون کړی، نو د دې پلان یوازې په ورته ژبه کې بل ته بدلیدلی شي.",
+    "courseLanguageLockedTo": "زده کوونکو په دې کورس کې ګډون کړی، نو یوازې د {language} پلانونه ښودل کیږي."
 }

@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
-import 'package:fluffychat/pangea/spaces/knocking_users_builder.dart';
-import 'package:fluffychat/routes/courses/add_course_tile.dart';
 import 'package:fluffychat/routes/courses/add_course_tile_content.dart';
+import 'package:fluffychat/routes/courses/add_course_tile_list_item.dart';
 
 class AddCourseTileList extends StatelessWidget {
   final List<AddCourseTileContent> content;
@@ -40,28 +39,10 @@ class AddCourseTileList extends StatelessWidget {
             return extraContent?[adjustedIndex] ?? SizedBox.shrink();
           }
 
-          // Mobile has no nav rail, so the courses list is where an admin sees
-          // that someone is knocking — the same red "!" the rail's course avatar
-          // wears (#8246). Only room-backed tiles can have a knock; previews and
-          // course-plan suggestions skip the member request entirely.
-          final tileContent = content[index];
-          final space = tileContent.space;
-          if (space == null) {
-            return AddCourseTile(
-              content: tileContent,
-              onTap: () => onTap(index),
-              rovingId: '$index',
-            );
-          }
-
-          return KnockingUsersBuilder(
-            room: space,
-            builder: (context, knockingUsers) => AddCourseTile(
-              content: tileContent,
-              onTap: () => onTap(index),
-              hasKnockingUsers: knockingUsers.isNotEmpty,
-              rovingId: '$index',
-            ),
+          return AddCourseTileListItem(
+            content: content[index],
+            onTap: () => onTap(index),
+            rovingId: '$index',
           );
         },
       ),

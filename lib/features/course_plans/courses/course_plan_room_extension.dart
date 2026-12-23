@@ -10,6 +10,7 @@ import 'package:fluffychat/features/activity_sessions/activity_room_extension.da
 import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
+import 'package:fluffychat/features/course_plans/courses/course_language_lock.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
@@ -111,10 +112,15 @@ extension CoursePlanRoomExtension on Room {
   /// old quest. A list that fails to save after the plan changed is owed, and
   /// the next call saves it unless a newer list arrived meanwhile
   /// ([_canDoListOwedAfterPlanChange]).
+  ///
+  /// Throws [CourseLanguageLockedException], before anything is read or
+  /// written, when the course has students and [targetLanguage] is not its
+  /// language.
   Future<void> addCourseToSpace(
     String courseId, {
     required String targetLanguage,
   }) async {
+    await checkCourseLanguageAllows(targetLanguage);
     final current = coursePlan;
     final planChanged = current?.uuid != courseId;
     final listRevision = courseMissions?.revision;

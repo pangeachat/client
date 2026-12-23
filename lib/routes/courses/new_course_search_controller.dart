@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/course_plans/courses/course_filter.dart';
+import 'package:fluffychat/features/course_plans/courses/course_language_lock.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_client_extension.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_model.dart';
 import 'package:fluffychat/features/navigation/route_paths.dart';
@@ -25,8 +26,34 @@ class NewCourseSearchController
   final Client client;
   final String? spaceId;
 
-  NewCourseSearchController({required this.client, this.spaceId})
-    : super(getCourseName: (c) => c.title);
+  /// One page of the plan search. Tests replace the CMS read.
+  final Future<({List<CoursePlanModel> quests, bool hasNextPage})> Function({
+    required CourseFilter filter,
+    int page,
+  })
+  searchPlans;
+
+  NewCourseSearchController({
+    required this.client,
+    this.spaceId,
+    this.searchPlans = QuestPlansRepo.searchByFilter,
+  }) : super(getCourseName: (c) => c.title);
+
+  /// Whether the course being changed has been checked for the language it is
+  /// held to. Kept only once the check succeeds, so Try again repeats one that
+  /// failed.
+  bool _languageLockChecked = false;
+
+  /// Holds the search to the course's language when "Change course" may not
+  /// leave it ([CourseLanguageLock.lockedCourseLanguage]). Creating a course
+  /// has no space, and nothing to hold.
+  Future<void> _applyCourseLanguageLock() async {
+    final spaceId = this.spaceId;
+    if (_languageLockChecked || spaceId == null) return;
+    final locked = await client.getRoomById(spaceId)?.lockedCourseLanguage();
+    _languageLockChecked = true;
+    if (locked != null) lockTargetLanguage(locked);
+  }
 
   int _currentPage = 1;
   List<CoursePlanModel> _accumulatedCourses = [];
@@ -149,16 +176,15 @@ class NewCourseSearchController
   @override
   Future<void> fetchAndAppend(int generation) async {
     try {
+      await _applyCourseLanguageLock();
+      if (disposed || loadGeneration != generation) return;
       // world_v2: the picker lists v3 quest-plans only — the v1 course-plans
       // collection is retired. [QuestPlansRepo] adapts each quest into a
       // synthesized [CoursePlanModel] so the existing card / chip / detail UI
       // renders it; the quest's uuid is shared with the room's
       // `pangea.course_plan` state event, lighting up the Course Plan tab and
       // world map after creation.
-      final questsResp = await QuestPlansRepo.searchByFilter(
-        filter: _filter,
-        page: _currentPage,
-      );
+      final questsResp = await searchPlans(filter: _filter, page: _currentPage);
       if (disposed || loadGeneration != generation) return;
       final sorted = questsResp.quests.sorted(
         (a, b) => LanguageLevelTypeEnum.values

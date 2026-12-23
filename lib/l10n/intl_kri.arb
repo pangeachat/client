@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-23 12:45:53.515165",
+    "@@last_modified": "2026-12-23 12:48:41.353704",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "De de rid di kɔnvɛseshɔn",
     "activitySummaryCheckingGoals": "De de chɛk di gol dɛn",
     "activitySummaryCheckingAnswers": "De de chɛk di ansa dɛn",
-    "activitySummaryWritingFeedback": "De de rayt di fidbak"
+    "activitySummaryWritingFeedback": "De de rayt di fidbak",
+    "courseLanguageLocked": "Di studɛnt dɛn dɔn jɔyn dis kos, so in plan kin chenj ɔnli to wan ɔda wan we gɛt di sem langwej.",
+    "courseLanguageLockedTo": "Di studɛnt dɛn dɔn jɔyn dis kos, so na ɔnli {language} plan dɛn de sho."
 }

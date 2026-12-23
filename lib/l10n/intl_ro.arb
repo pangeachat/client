@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:45:56.111724",
+    "@@last_modified": "2026-12-23 12:48:44.262471",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10783,5 +10783,7 @@
     "activitySummaryReadingChat": "Se citește conversația",
     "activitySummaryCheckingGoals": "Se verifică obiectivele",
     "activitySummaryCheckingAnswers": "Se verifică răspunsurile",
-    "activitySummaryWritingFeedback": "Se scrie feedbackul"
+    "activitySummaryWritingFeedback": "Se scrie feedbackul",
+    "courseLanguageLocked": "La acest curs s-au înscris studenți, așa că planul său poate fi schimbat doar cu un altul în aceeași limbă.",
+    "courseLanguageLockedTo": "La acest curs s-au înscris studenți, așa că sunt afișate doar planurile în {language}."
 }

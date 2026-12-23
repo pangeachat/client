@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-23 12:45:55.042650",
+    "@@last_modified": "2026-12-23 12:48:41.756308",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Liest d'Gespréich",
     "activitySummaryCheckingGoals": "Kontrolléiert d'Ziler",
     "activitySummaryCheckingAnswers": "Kontrolléiert d'Äntwerten",
-    "activitySummaryWritingFeedback": "Schreift de Feedback"
+    "activitySummaryWritingFeedback": "Schreift de Feedback",
+    "courseLanguageLocked": "Et hu sech Schüler fir dëse Cours ageschriwwen, dofir kann de Plang nëmmen an eng aner Sprooch geännert ginn.",
+    "courseLanguageLockedTo": "Et hu sech Schüler fir dëse Cours ageschriwwen, dofir ginn nëmmen {language} Pläng ugewisen."
 }

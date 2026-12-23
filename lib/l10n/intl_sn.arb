@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-23 12:45:56.694051",
+    "@@last_modified": "2026-12-23 12:48:45.309383",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Kuverenga hurukuro",
     "activitySummaryCheckingGoals": "Kuongorora zvinangwa",
     "activitySummaryCheckingAnswers": "Kuongorora mhinduro",
-    "activitySummaryWritingFeedback": "Kunyora mhinduro"
+    "activitySummaryWritingFeedback": "Kunyora mhinduro",
+    "courseLanguageLocked": "Vadzidzi vabatana nekosi iyi, saka chirongwa chayo chinogona kungochinja kuita chimwe chiri mumutauro mumwe chete.",
+    "courseLanguageLockedTo": "Vadzidzi vabatana nekosi iyi, saka zvirongwa zvechi{language} chete ndizvo zvinoratidzwa."
 }

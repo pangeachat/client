@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-23 12:45:54.402182",
+    "@@last_modified": "2026-12-23 12:48:42.208692",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Читање на разговорот",
     "activitySummaryCheckingGoals": "Проверка на целите",
     "activitySummaryCheckingAnswers": "Проверка на одговорите",
-    "activitySummaryWritingFeedback": "Пишување повратни информации"
+    "activitySummaryWritingFeedback": "Пишување повратни информации",
+    "courseLanguageLocked": "Учениците се приклучија на овој курс, така што неговиот план може да се промени само во друг на истиот јазик.",
+    "courseLanguageLockedTo": "Учениците се приклучија на овој курс, така што се прикажуваат само планови на {language}."
 }

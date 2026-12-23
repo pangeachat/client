@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-23 12:45:54.813093",
+    "@@last_modified": "2026-12-23 12:48:42.708259",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Qed naqra l-konverżazzjoni",
     "activitySummaryCheckingGoals": "Qed niċċekkja l-miri",
     "activitySummaryCheckingAnswers": "Qed niċċekkja t-tweġibiet",
-    "activitySummaryWritingFeedback": "Qed nikteb il-feedback"
+    "activitySummaryWritingFeedback": "Qed nikteb il-feedback",
+    "courseLanguageLocked": "Studenti ngħaqdu ma' dan il-kors, għalhekk il-pjan tiegħu jista' jinbidel biss għal ieħor fl-istess lingwa.",
+    "courseLanguageLockedTo": "Studenti ngħaqdu ma' dan il-kors, għalhekk jintwerew biss pjanijiet ta' {language}."
 }

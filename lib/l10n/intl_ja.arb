@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-23 12:45:52.621112",
+    "@@last_modified": "2026-12-23 12:48:40.599261",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10820,5 +10820,7 @@
     "activitySummaryReadingChat": "会話を読み込み中",
     "activitySummaryCheckingGoals": "目標を確認中",
     "activitySummaryCheckingAnswers": "解答を確認中",
-    "activitySummaryWritingFeedback": "フィードバックを作成中"
+    "activitySummaryWritingFeedback": "フィードバックを作成中",
+    "courseLanguageLocked": "このコースにはすでに生徒が参加しているため、プランは同じ言語の別のプランにのみ変更できます。",
+    "courseLanguageLockedTo": "このコースにはすでに生徒が参加しているため、{language}のプランのみが表示されます。"
 }

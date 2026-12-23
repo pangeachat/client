@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-23 12:45:52.018455",
+    "@@last_modified": "2026-12-23 12:48:39.749822",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10160,5 +10160,7 @@
     "activitySummaryReadingChat": "Beszélgetés olvasása",
     "activitySummaryCheckingGoals": "Célok ellenőrzése",
     "activitySummaryCheckingAnswers": "Válaszok ellenőrzése",
-    "activitySummaryWritingFeedback": "Visszajelzés írása"
+    "activitySummaryWritingFeedback": "Visszajelzés írása",
+    "courseLanguageLocked": "Diákok csatlakoztak ehhez a kurzushoz, így a tanterve csak egy másik, azonos nyelvűre változtatható.",
+    "courseLanguageLockedTo": "Diákok csatlakoztak ehhez a kurzushoz, így csak a(z) {language} tantervek jelennek meg."
 }

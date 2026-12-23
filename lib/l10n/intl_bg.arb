@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-23 12:45:53.595532",
+    "@@last_modified": "2026-12-23 12:48:35.975026",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Четене на разговора",
     "activitySummaryCheckingGoals": "Проверка на целите",
     "activitySummaryCheckingAnswers": "Проверка на отговорите",
-    "activitySummaryWritingFeedback": "Писане на обратна връзка"
+    "activitySummaryWritingFeedback": "Писане на обратна връзка",
+    "courseLanguageLocked": "Курсът има записани студенти, така че планът му може да бъде променен само на друг план на същия език.",
+    "courseLanguageLockedTo": "Курсът има записани студенти, така че се показват само планове на {language}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-23 12:45:53.435812",
+    "@@last_modified": "2026-12-23 12:48:41.363415",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Маекти окуу",
     "activitySummaryCheckingGoals": "Максаттарды текшерүү",
     "activitySummaryCheckingAnswers": "Жоопторду текшерүү",
-    "activitySummaryWritingFeedback": "Пикир жазуу"
+    "activitySummaryWritingFeedback": "Пикир жазуу",
+    "courseLanguageLocked": "Бул курска студенттер кошулган, андыктан анын планын ошол эле тилдеги башка планга гана өзгөртүүгө болот.",
+    "courseLanguageLockedTo": "Бул курска студенттер кошулган, андыктан {language} пландары гана көрсөтүлөт."
 }

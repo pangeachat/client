@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-23 12:45:56.295233",
+    "@@last_modified": "2026-12-23 12:48:45.093686",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "ڳالهه ٻولهه پڙهجي رهي آهي",
     "activitySummaryCheckingGoals": "هدف چيڪ ڪيا پيا وڃن",
     "activitySummaryCheckingAnswers": "جواب چيڪ ڪيا پيا وڃن",
-    "activitySummaryWritingFeedback": "موٽ لکي پئي وڃي"
+    "activitySummaryWritingFeedback": "موٽ لکي پئي وڃي",
+    "courseLanguageLocked": "شاگرد هن ڪورس ۾ شامل ٿي چڪا آهن، تنهنڪري ان جو منصوبو صرف ساڳي ٻوليءَ ۾ ٻئي منصوبي ۾ تبديل ٿي سگهي ٿو.",
+    "courseLanguageLockedTo": "شاگرد هن ڪورس ۾ شامل ٿي چڪا آهن، تنهنڪري صرف {language} منصوبا ڏيکاريا ويا آهن."
 }

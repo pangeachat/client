@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-23 12:45:56.805009",
+    "@@last_modified": "2026-12-23 12:48:45.169009",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Faitauina o le talanoaga",
     "activitySummaryCheckingGoals": "Siakiina o sini",
     "activitySummaryCheckingAnswers": "Siakiina o tali",
-    "activitySummaryWritingFeedback": "Tusitusiina o manatu faaalia"
+    "activitySummaryWritingFeedback": "Tusitusiina o manatu faaalia",
+    "courseLanguageLocked": "Ua auai tamaiti aʻoga i lenei kosi, o lea e mafai ai ona suia lana fuafuaga i se isi fuafuaga i le gagana lava e tasi.",
+    "courseLanguageLockedTo": "Ua auai tamaiti aʻoga i lenei kosi, o lea e naʻo fuafuaga {language} e faʻaalia."
 }

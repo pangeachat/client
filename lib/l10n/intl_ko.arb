@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:45:54.006866",
+    "@@last_modified": "2026-12-23 12:48:41.092187",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10250,5 +10250,7 @@
     "activitySummaryReadingChat": "대화 읽는 중",
     "activitySummaryCheckingGoals": "목표 확인 중",
     "activitySummaryCheckingAnswers": "답변 확인 중",
-    "activitySummaryWritingFeedback": "피드백 작성 중"
+    "activitySummaryWritingFeedback": "피드백 작성 중",
+    "courseLanguageLocked": "학생들이 이 코스에 참여했으므로, 플랜은 동일한 언어의 다른 플랜으로만 변경할 수 있습니다.",
+    "courseLanguageLockedTo": "학생들이 이 코스에 참여했으므로, {language} 플랜만 표시됩니다."
 }

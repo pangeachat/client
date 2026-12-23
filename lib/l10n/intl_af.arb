@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-23 12:45:48.778000",
+    "@@last_modified": "2026-12-23 12:48:35.895451",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Lees die gesprek",
     "activitySummaryCheckingGoals": "Kontroleer die doelwitte",
     "activitySummaryCheckingAnswers": "Kontroleer die antwoorde",
-    "activitySummaryWritingFeedback": "Skryf die terugvoer"
+    "activitySummaryWritingFeedback": "Skryf die terugvoer",
+    "courseLanguageLocked": "Studente het by hierdie kursus aangesluit, so die plan kan net verander na 'n ander een in dieselfde taal.",
+    "courseLanguageLockedTo": "Studente het by hierdie kursus aangesluit, so slegs {language} planne word gewys."
 }

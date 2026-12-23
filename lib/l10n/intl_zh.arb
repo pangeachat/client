@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-23 12:45:58.437498",
+    "@@last_modified": "2026-12-23 12:48:47.310954",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10057,5 +10057,7 @@
     "activitySummaryReadingChat": "正在读取对话",
     "activitySummaryCheckingGoals": "正在检查目标",
     "activitySummaryCheckingAnswers": "正在检查答案",
-    "activitySummaryWritingFeedback": "正在撰写反馈"
+    "activitySummaryWritingFeedback": "正在撰写反馈",
+    "courseLanguageLocked": "已有学生加入此课程，因此其计划只能更改为同语言的另一计划。",
+    "courseLanguageLockedTo": "已有学生加入此课程，因此只显示{language}计划。"
 }

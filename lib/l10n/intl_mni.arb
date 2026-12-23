@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-23 12:45:55.104452",
+    "@@last_modified": "2026-12-23 12:51:33.433421",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "ꯋꯥꯔꯤ ꯁꯥꯟꯅꯔꯤꯕꯗꯨ ꯄꯥꯔꯤ",
     "activitySummaryCheckingGoals": "ꯄꯥꯟꯗꯝꯁꯤꯡ ꯌꯦꯡꯁꯤꯜꯂꯤ",
     "activitySummaryCheckingAnswers": "ꯄꯥꯎꯈꯨꯝꯁꯤꯡ ꯌꯦꯡꯁꯤꯜꯂꯤ",
-    "activitySummaryWritingFeedback": "ꯑꯆꯨꯝ ꯑꯂꯥꯟ ꯌꯦꯡꯕꯒꯤ ꯋꯥꯍꯩ ꯏꯔꯤ"
+    "activitySummaryWritingFeedback": "ꯑꯆꯨꯝ ꯑꯂꯥꯟ ꯌꯦꯡꯕꯒꯤ ꯋꯥꯍꯩ ꯏꯔꯤ",
+    "courseLanguageLocked": "মহৈরোইশিং অসিনা কোর্স অসিদা শরুক য়াখ্রে, অদুগা মহাক্কী প্লান অদু অতোপ্পা লোন অমদা হোংদোকপা ঙম্লোই।",
+    "courseLanguageLockedTo": "মহৈরোইশিং অসিনা কোর্স অসিদা শরুক য়াখ্রে, অদুগা {language} প্লানশিং খক্তা উৎলি।"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-23 12:45:53.779834",
+    "@@last_modified": "2026-12-23 12:48:41.681865",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "خوێندنەوەی گفتوگۆکە",
     "activitySummaryCheckingGoals": "پشکنینی ئامانجەکان",
     "activitySummaryCheckingAnswers": "پشکنینی وەڵامەکان",
-    "activitySummaryWritingFeedback": "نووسینی فیدباک"
+    "activitySummaryWritingFeedback": "نووسینی فیدباک",
+    "courseLanguageLocked": "قوتابیان بەشدارییان لەم خولەدا کردووە، بۆیە پلانی خولەکە تەنها دەتوانرێت بگۆڕدرێت بۆ یەکێکی تر لە هەمان زماندا.",
+    "courseLanguageLockedTo": "قوتابیان بەشدارییان لەم خولەدا کردووە، بۆیە تەنها پلانەکانی {language} نیشان دەدرێن."
 }

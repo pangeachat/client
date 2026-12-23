@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-23 12:45:55.664136",
+    "@@last_modified": "2026-12-23 12:48:43.706489",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "ਗੱਲਬਾਤ ਪੜ੍ਹ ਰਿਹਾ ਹੈ",
     "activitySummaryCheckingGoals": "ਟੀਚਿਆਂ ਦੀ ਜਾਂਚ ਕਰ ਰਿਹਾ ਹੈ",
     "activitySummaryCheckingAnswers": "ਜਵਾਬਾਂ ਦੀ ਜਾਂਚ ਕਰ ਰਿਹਾ ਹੈ",
-    "activitySummaryWritingFeedback": "ਫੀਡਬੈਕ ਲਿਖ ਰਿਹਾ ਹੈ"
+    "activitySummaryWritingFeedback": "ਫੀਡਬੈਕ ਲਿਖ ਰਿਹਾ ਹੈ",
+    "courseLanguageLocked": "ਵਿਦਿਆਰਥੀ ਇਸ ਕੋਰਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਗਏ ਹਨ, ਇਸ ਲਈ ਇਸਦੀ ਯੋਜਨਾ ਸਿਰਫ਼ ਉਸੇ ਭਾਸ਼ਾ ਵਿੱਚ ਕਿਸੇ ਹੋਰ ਵਿੱਚ ਬਦਲ ਸਕਦੀ ਹੈ।",
+    "courseLanguageLockedTo": "ਵਿਦਿਆਰਥੀ ਇਸ ਕੋਰਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਗਏ ਹਨ, ਇਸ ਲਈ ਸਿਰਫ਼ {language} ਯੋਜਨਾਵਾਂ ਦਿਖਾਈਆਂ ਗਈਆਂ ਹਨ।"
 }

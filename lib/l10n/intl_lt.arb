@@ -2925,7 +2925,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-23 12:45:53.745178",
+    "@@last_modified": "2026-12-23 12:48:41.738275",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10832,5 +10832,7 @@
     "activitySummaryReadingChat": "Skaitoma pokalbio istorija",
     "activitySummaryCheckingGoals": "Tikrinami tikslai",
     "activitySummaryCheckingAnswers": "Tikrinami atsakymai",
-    "activitySummaryWritingFeedback": "Rašomas atsiliepimas"
+    "activitySummaryWritingFeedback": "Rašomas atsiliepimas",
+    "courseLanguageLocked": "Prie šio kurso prisijungė studentai, todėl jo planas gali būti pakeistas tik į kitą tos pačios kalbos planą.",
+    "courseLanguageLockedTo": "Prie šio kurso prisijungė studentai, todėl rodomi tik {language} planai."
 }

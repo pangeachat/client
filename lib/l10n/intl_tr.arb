@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-23 12:45:57.502216",
+    "@@last_modified": "2026-12-23 12:48:46.138214",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10355,5 +10355,7 @@
     "activitySummaryReadingChat": "Sohbet okunuyor",
     "activitySummaryCheckingGoals": "Hedefler kontrol ediliyor",
     "activitySummaryCheckingAnswers": "Cevaplar kontrol ediliyor",
-    "activitySummaryWritingFeedback": "Geri bildirim yazılıyor"
+    "activitySummaryWritingFeedback": "Geri bildirim yazılıyor",
+    "courseLanguageLocked": "Bu kursa öğrenciler katıldı, bu nedenle planı yalnızca aynı dildeki başka bir plana değiştirilebilir.",
+    "courseLanguageLockedTo": "Bu kursa öğrenciler katıldı, bu nedenle yalnızca {language} planları gösterilir."
 }

@@ -2041,7 +2041,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-23 12:45:50.577256",
+    "@@last_modified": "2026-12-23 12:48:37.763435",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10911,5 +10911,7 @@
     "activitySummaryReadingChat": "Binabasa ang usapan",
     "activitySummaryCheckingGoals": "Sinusuri ang mga layunin",
     "activitySummaryCheckingAnswers": "Sinusuri ang mga sagot",
-    "activitySummaryWritingFeedback": "Isinusulat ang feedback"
+    "activitySummaryWritingFeedback": "Isinusulat ang feedback",
+    "courseLanguageLocked": "May mga estudyante na ang sumali sa kursong ito, kaya ang plano nito ay maaari lang palitan ng isa pang plano na nasa parehong wika.",
+    "courseLanguageLockedTo": "May mga estudyante na ang sumali sa kursong ito, kaya ang mga planong {language} lang ang ipinapakita."
 }

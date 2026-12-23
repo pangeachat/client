@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-23 12:45:57.823469",
+    "@@last_modified": "2026-12-23 12:48:46.866674",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "سۆھبەتنى ئوقۇۋاتىدۇ",
     "activitySummaryCheckingGoals": "نىشانلارنى تەكشۈرۈۋاتىدۇ",
     "activitySummaryCheckingAnswers": "جاۋابلارنى تەكشۈرۈۋاتىدۇ",
-    "activitySummaryWritingFeedback": "پىكىر يېزىۋاتىدۇ"
+    "activitySummaryWritingFeedback": "پىكىر يېزىۋاتىدۇ",
+    "courseLanguageLocked": "ئوقۇغۇچىلار بۇ دەرسكە قاتناشقانلىقتىن، ئۇنىڭ پىلانىنى پەقەت ئوخشاش تىلدىكى باشقا بىر پىلانغا ئۆزگەرتكىلى بولىدۇ.",
+    "courseLanguageLockedTo": "ئوقۇغۇچىلار بۇ دەرسكە قاتناشقانلىقتىن، پەقەت {language} پىلانلىرى كۆرسىتىلىدۇ."
 }

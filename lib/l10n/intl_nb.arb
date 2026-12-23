@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:45:55.222598",
+    "@@last_modified": "2026-12-23 12:48:42.854630",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10114,5 +10114,7 @@
     "activitySummaryReadingChat": "Leser samtalen",
     "activitySummaryCheckingGoals": "Sjekker målene",
     "activitySummaryCheckingAnswers": "Sjekker svarene",
-    "activitySummaryWritingFeedback": "Skriver tilbakemeldingen"
+    "activitySummaryWritingFeedback": "Skriver tilbakemeldingen",
+    "courseLanguageLocked": "Studenter har blitt med på dette kurset, så planen kan bare endres til en annen på samme språk.",
+    "courseLanguageLockedTo": "Studenter har blitt med på dette kurset, så bare {language}-planer vises."
 }

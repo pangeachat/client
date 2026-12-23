@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-23 12:45:50.648636",
+    "@@last_modified": "2026-12-23 12:48:38.739151",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Konversaasje lêze",
     "activitySummaryCheckingGoals": "Doelen kontrolearje",
     "activitySummaryCheckingAnswers": "Antwurden kontrolearje",
-    "activitySummaryWritingFeedback": "Feedback skriuwe"
+    "activitySummaryWritingFeedback": "Feedback skriuwe",
+    "courseLanguageLocked": "Studinten hawwe meidien oan dizze kursus, dus it plan kin allinich feroarje nei in oar yn deselde taal.",
+    "courseLanguageLockedTo": "Studinten hawwe meidien oan dizze kursus, dus allinich {language} plannen wurde werjûn."
 }

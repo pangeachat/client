@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-23 12:45:57.247232",
+    "@@last_modified": "2026-12-23 12:48:45.867445",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Inasoma mazungumzo",
     "activitySummaryCheckingGoals": "Inakagua malengo",
     "activitySummaryCheckingAnswers": "Inakagua majibu",
-    "activitySummaryWritingFeedback": "Inaandika maoni"
+    "activitySummaryWritingFeedback": "Inaandika maoni",
+    "courseLanguageLocked": "Wanafunzi wamejiunga na kozi hii, kwa hivyo mpango wake unaweza kubadilika tu kuwa mwingine katika lugha ileile.",
+    "courseLanguageLockedTo": "Wanafunzi wamejiunga na kozi hii, kwa hivyo mipango ya {language} pekee ndiyo inayoonyeshwa."
 }

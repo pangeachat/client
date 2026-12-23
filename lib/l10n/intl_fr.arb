@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-23 12:45:50.607070",
+    "@@last_modified": "2026-12-23 12:48:37.797214",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10409,5 +10409,7 @@
     "activitySummaryReadingChat": "Lecture de la conversation",
     "activitySummaryCheckingGoals": "Vérification des objectifs",
     "activitySummaryCheckingAnswers": "Vérification des réponses",
-    "activitySummaryWritingFeedback": "Rédaction du feedback"
+    "activitySummaryWritingFeedback": "Rédaction du feedback",
+    "courseLanguageLocked": "Des étudiants ont rejoint ce cours, son programme ne peut donc être modifié que pour un autre dans la même langue.",
+    "courseLanguageLockedTo": "Des étudiants ont rejoint ce cours, seuls les programmes en {language} sont donc affichés."
 }

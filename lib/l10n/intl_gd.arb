@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-23 12:45:51.247892",
+    "@@last_modified": "2026-12-23 12:48:39.035015",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "A' leughadh a' chòmhraidh",
     "activitySummaryCheckingGoals": "A' sgrùdadh nan amasan",
     "activitySummaryCheckingAnswers": "A' sgrùdadh nam freagairtean",
-    "activitySummaryWritingFeedback": "A' sgrìobhadh an fhios-air-ais"
+    "activitySummaryWritingFeedback": "A' sgrìobhadh an fhios-air-ais",
+    "courseLanguageLocked": "Tha oileanaich air a’ chùrsa seo a thòiseachadh, mar sin chan urrainnear a phlana atharrachadh ach gu tè eile san aon chànan.",
+    "courseLanguageLockedTo": "Tha oileanaich air a’ chùrsa seo a thòiseachadh, mar sin chan eilear a’ sealltainn ach planaichean {language}."
 }

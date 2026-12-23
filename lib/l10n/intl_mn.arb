@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-23 12:45:54.694171",
+    "@@last_modified": "2026-12-23 12:48:42.769356",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Харилцан яриаг уншиж байна",
     "activitySummaryCheckingGoals": "Зорилгыг шалгаж байна",
     "activitySummaryCheckingAnswers": "Хариултыг шалгаж байна",
-    "activitySummaryWritingFeedback": "Санал хүсэлт бичиж байна"
+    "activitySummaryWritingFeedback": "Санал хүсэлт бичиж байна",
+    "courseLanguageLocked": "Энэ хичээлд оюутнууд нэгдсэн тул хичээлийн төлөвлөгөөг зөвхөн ижил хэл дээрх өөр төлөвлөгөөгөөр өөрчлөх боломжтой.",
+    "courseLanguageLockedTo": "Энэ хичээлд оюутнууд нэгдсэн тул зөвхөн {language} төлөвлөгөөнүүдийг харуулна."
 }

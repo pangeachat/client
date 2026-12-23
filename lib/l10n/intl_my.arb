@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-23 12:45:55.505714",
+    "@@last_modified": "2026-12-23 12:48:43.221393",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "စကားဝိုင်းဖတ်နေသည်",
     "activitySummaryCheckingGoals": "ပန်းတိုင်များ စစ်ဆေးနေသည်",
     "activitySummaryCheckingAnswers": "အဖြေများ စစ်ဆေးနေသည်",
-    "activitySummaryWritingFeedback": "တုံ့ပြန်ချက် ရေးနေသည်"
+    "activitySummaryWritingFeedback": "တုံ့ပြန်ချက် ရေးနေသည်",
+    "courseLanguageLocked": "ကျောင်းသားများ ဤသင်တန်းသို့ ဝင်ရောက်ပြီးဖြစ်သောကြောင့် ၎င်း၏အစီအစဉ်ကို ဘာသာစကားတူ အခြားတစ်ခုသို့သာ ပြောင်းလဲနိုင်ပါသည်။",
+    "courseLanguageLockedTo": "ကျောင်းသားများ ဤသင်တန်းသို့ ဝင်ရောက်ပြီးဖြစ်သောကြောင့် {language} အစီအစဉ်များကိုသာ ပြသထားပါသည်။"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:45:50.441288",
+    "@@last_modified": "2026-12-23 12:48:37.438473",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10145,5 +10145,7 @@
     "activitySummaryReadingChat": "در حال خواندن مکالمه",
     "activitySummaryCheckingGoals": "در حال بررسی اهداف",
     "activitySummaryCheckingAnswers": "در حال بررسی پاسخ‌ها",
-    "activitySummaryWritingFeedback": "در حال نوشتن بازخورد"
+    "activitySummaryWritingFeedback": "در حال نوشتن بازخورد",
+    "courseLanguageLocked": "دانش‌آموزان به این دوره پیوسته‌اند، بنابراین طرح آن فقط می‌تواند به طرح دیگری در همان زبان تغییر کند.",
+    "courseLanguageLockedTo": "دانش‌آموزان به این دوره پیوسته‌اند، بنابراین فقط طرح‌های {language} نمایش داده می‌شوند."
 }

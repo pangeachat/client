@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-23 12:45:57.069203",
+    "@@last_modified": "2026-12-23 12:48:45.961270",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Maca paguneman",
     "activitySummaryCheckingGoals": "Mariksa tujuan",
     "activitySummaryCheckingAnswers": "Mariksa jawaban",
-    "activitySummaryWritingFeedback": "Nulis eupan balik"
+    "activitySummaryWritingFeedback": "Nulis eupan balik",
+    "courseLanguageLocked": "Murid-murid geus ngagabung kana kursus ieu, jadi rencanana ngan bisa dirobah kana basa nu sarua.",
+    "courseLanguageLockedTo": "Murid-murid geus ngagabung kana kursus ieu, jadi ngan rencana {language} nu dipidangkeun."
 }

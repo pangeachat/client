@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:45:58.487946",
+    "@@last_modified": "2026-12-23 12:48:47.356529",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10163,5 +10163,7 @@
     "activitySummaryReadingChat": "正在讀取對話",
     "activitySummaryCheckingGoals": "正在檢查目標",
     "activitySummaryCheckingAnswers": "正在檢查答案",
-    "activitySummaryWritingFeedback": "正在撰寫回饋"
+    "activitySummaryWritingFeedback": "正在撰寫回饋",
+    "courseLanguageLocked": "已有學生加入此課程，因此其課程計畫只能變更為相同語言的另一個計畫。",
+    "courseLanguageLockedTo": "已有學生加入此課程，因此只會顯示{language}計畫。"
 }

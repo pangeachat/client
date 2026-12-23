@@ -1224,7 +1224,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-23 12:45:58.448477",
+    "@@last_modified": "2026-12-23 12:48:47.150035",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11008,5 +11008,7 @@
     "activitySummaryReadingChat": "讀取對話",
     "activitySummaryCheckingGoals": "檢查目標",
     "activitySummaryCheckingAnswers": "檢查答案",
-    "activitySummaryWritingFeedback": "撰寫意見回饋"
+    "activitySummaryWritingFeedback": "撰寫意見回饋",
+    "courseLanguageLocked": "已有學生加入此課程，因此其學習計劃只能更改為相同語言的另一個計劃。",
+    "courseLanguageLockedTo": "已有學生加入此課程，因此只會顯示{language}的學習計劃。"
 }

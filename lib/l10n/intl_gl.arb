@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-23 12:45:51.006423",
+    "@@last_modified": "2026-12-23 12:48:39.047234",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10057,5 +10057,7 @@
     "activitySummaryReadingChat": "Lendo a conversa",
     "activitySummaryCheckingGoals": "Comprobando os obxectivos",
     "activitySummaryCheckingAnswers": "Comprobando as respostas",
-    "activitySummaryWritingFeedback": "Escribindo os comentarios"
+    "activitySummaryWritingFeedback": "Escribindo os comentarios",
+    "courseLanguageLocked": "Os estudantes uníronse a este curso, polo que o seu plan só pode cambiar a outro no mesmo idioma.",
+    "courseLanguageLockedTo": "Os estudantes uníronse a este curso, polo que só se mostran os plans de {language}."
 }

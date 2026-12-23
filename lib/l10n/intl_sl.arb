@@ -1764,7 +1764,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-23 12:45:56.346217",
+    "@@last_modified": "2026-12-23 12:48:44.678428",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10996,5 +10996,7 @@
     "activitySummaryReadingChat": "Branje pogovora",
     "activitySummaryCheckingGoals": "Preverjanje ciljev",
     "activitySummaryCheckingAnswers": "Preverjanje odgovorov",
-    "activitySummaryWritingFeedback": "Pisanje povratnih informacij"
+    "activitySummaryWritingFeedback": "Pisanje povratnih informacij",
+    "courseLanguageLocked": "Študenti so se pridružili temu tečaju, zato se njegov načrt lahko spremeni le v drugega v istem jeziku.",
+    "courseLanguageLockedTo": "Študenti so se pridružili temu tečaju, zato so prikazani samo načrti v {language}."
 }

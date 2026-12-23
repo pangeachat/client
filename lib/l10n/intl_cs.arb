@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-23 12:45:49.480113",
+    "@@last_modified": "2026-12-23 12:48:36.589919",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10545,5 +10545,7 @@
     "activitySummaryReadingChat": "Načítání konverzace",
     "activitySummaryCheckingGoals": "Kontrola cílů",
     "activitySummaryCheckingAnswers": "Kontrola odpovědí",
-    "activitySummaryWritingFeedback": "Psaní zpětné vazby"
+    "activitySummaryWritingFeedback": "Psaní zpětné vazby",
+    "courseLanguageLocked": "Do tohoto kurzu se připojili studenti, takže jeho plán lze změnit pouze na jiný ve stejném jazyce.",
+    "courseLanguageLockedTo": "Do tohoto kurzu se připojili studenti, takže se zobrazují pouze plány v jazyce {language}."
 }

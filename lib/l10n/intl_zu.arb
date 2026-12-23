@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-23 12:45:58.704019",
+    "@@last_modified": "2026-12-23 12:48:47.970396",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Ifunda ingxoxo",
     "activitySummaryCheckingGoals": "Ihlola izinhloso",
     "activitySummaryCheckingAnswers": "Ihlola izimpendulo",
-    "activitySummaryWritingFeedback": "Ibhalela impendulo"
+    "activitySummaryWritingFeedback": "Ibhalela impendulo",
+    "courseLanguageLocked": "Abafundi bajoyine le khosi, ngakho uhlelo lwayo lungashintsha kuphela lube kolunye olulolimi olufanayo.",
+    "courseLanguageLockedTo": "Abafundi bajoyine le khosi, ngakho kukhonjiswa kuphela izinhlelo zesi-{language}."
 }

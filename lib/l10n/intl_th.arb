@@ -3051,7 +3051,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-23 12:45:57.520785",
+    "@@last_modified": "2026-12-23 12:48:46.161415",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10683,5 +10683,7 @@
     "activitySummaryReadingChat": "กำลังอ่านการสนทนา",
     "activitySummaryCheckingGoals": "กำลังตรวจสอบเป้าหมาย",
     "activitySummaryCheckingAnswers": "กำลังตรวจสอบคำตอบ",
-    "activitySummaryWritingFeedback": "กำลังเขียนข้อเสนอแนะ"
+    "activitySummaryWritingFeedback": "กำลังเขียนข้อเสนอแนะ",
+    "courseLanguageLocked": "มีนักเรียนเข้าร่วมคอร์สนี้แล้ว ดังนั้นแผนการเรียนจะเปลี่ยนได้เฉพาะแผนที่ใช้ภาษาเดียวกันเท่านั้น",
+    "courseLanguageLockedTo": "มีนักเรียนเข้าร่วมคอร์สนี้แล้ว ดังนั้นจะแสดงเฉพาะแผนการเรียนภาษา {language} เท่านั้น"
 }

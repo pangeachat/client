@@ -11,6 +11,7 @@ import 'package:provider/provider.dart';
 import 'package:fluffychat/features/authentication/delete_account_exception.dart';
 import 'package:fluffychat/features/authentication/email_link_not_clicked.dart';
 import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
+import 'package:fluffychat/features/course_plans/courses/course_language_lock.dart';
 import 'package:fluffychat/features/discussions/discussion_join_exceptions.dart';
 import 'package:fluffychat/features/moderation/moderation_refusal.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
@@ -65,6 +66,10 @@ extension LocalizedExceptionExtension on Object {
     // #Pangea
     if (this is CanDoListNotSavedException) {
       return (this as CanDoListNotSavedException).message(L10n.of(context));
+    }
+
+    if (this is CourseLanguageLockedException) {
+      return L10n.of(context).courseLanguageLocked;
     }
 
     if (this is DiscussionRemovedException) {

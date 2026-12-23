@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-23 12:45:55.925071",
+    "@@last_modified": "2026-12-23 12:48:43.570824",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10142,5 +10142,7 @@
     "activitySummaryReadingChat": "Wczytywanie rozmowy",
     "activitySummaryCheckingGoals": "Sprawdzanie celów",
     "activitySummaryCheckingAnswers": "Sprawdzanie odpowiedzi",
-    "activitySummaryWritingFeedback": "Pisanie opinii"
+    "activitySummaryWritingFeedback": "Pisanie opinii",
+    "courseLanguageLocked": "Do tego kursu dołączyli studenci, więc jego plan może zostać zmieniony tylko na inny plan w tym samym języku.",
+    "courseLanguageLockedTo": "Do tego kursu dołączyli studenci, więc wyświetlane są tylko plany w języku {language}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-23 12:45:48.623124",
+    "@@last_modified": "2026-12-23 12:48:35.799195",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10360,5 +10360,7 @@
     "activitySummaryReadingChat": "جارٍ قراءة المحادثة",
     "activitySummaryCheckingGoals": "جارٍ التحقق من الأهداف",
     "activitySummaryCheckingAnswers": "جارٍ التحقق من الإجابات",
-    "activitySummaryWritingFeedback": "جارٍ كتابة الملاحظات"
+    "activitySummaryWritingFeedback": "جارٍ كتابة الملاحظات",
+    "courseLanguageLocked": "انضم الطلاب إلى هذه الدورة التدريبية، لذا لا يمكن تغيير خطتها إلا إلى خطة أخرى بنفس اللغة.",
+    "courseLanguageLockedTo": "انضم الطلاب إلى هذه الدورة التدريبية، لذا لا تظهر إلا خطط {language}."
 }

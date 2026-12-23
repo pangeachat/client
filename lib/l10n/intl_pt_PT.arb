@@ -2520,7 +2520,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-23 12:45:55.722295",
+    "@@last_modified": "2026-12-23 12:48:43.963486",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10968,5 +10968,7 @@
     "activitySummaryReadingChat": "A ler a conversa",
     "activitySummaryCheckingGoals": "A verificar os objetivos",
     "activitySummaryCheckingAnswers": "A verificar as respostas",
-    "activitySummaryWritingFeedback": "A escrever o feedback"
+    "activitySummaryWritingFeedback": "A escrever o feedback",
+    "courseLanguageLocked": "Os alunos já se juntaram a este curso, por isso o plano só pode ser alterado para outro no mesmo idioma.",
+    "courseLanguageLockedTo": "Os alunos já se juntaram a este curso, por isso apenas são mostrados planos em {language}."
 }
