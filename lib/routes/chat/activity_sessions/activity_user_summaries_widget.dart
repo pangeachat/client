@@ -15,6 +15,7 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_model.dar
 import 'package:fluffychat/features/activity_sessions/activity_summary_response_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/reduce_motion.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_participant_indicator.dart';
@@ -340,32 +341,49 @@ class ActivityParticipantSummaries extends StatelessWidget {
             role: selectedRole,
             participantId: selected.userId,
           ),
-        if (selected.isLoading)
-          // Keyed by learner, so picking another card that is still being
-          // written shows that card's own place in its wait.
-          ActivitySummaryCardLoading(
-            key: ValueKey(selected.userId),
-            mode: room.activityMode ?? ActivityMode.roleplay,
-            // Every wait ends a fixed time after it began.
-            since: selected.loadingDeadline?.subtract(
-              ActivitySummaryModel.requestTimeout,
-            ),
-          )
-        else if (participant != null) ...[
-          if (selected.updateFailed)
-            Text(
-              L10n.of(context).activitySummaryUpdateFailed,
-              style: const TextStyle(fontStyle: FontStyle.italic),
-              textAlign: TextAlign.center,
-            ),
-          _ParticipantSummaryCard(participant: participant, room: room),
-        ] else
-          _SummaryError(
-            onRetry: selected.canRequest
-                ? () =>
-                      activityController.requestSummary(userId: selected.userId)
-                : null,
+        // The card is rarely the height of its outline, so the box grows or
+        // shrinks to it instead of jumping: the chat is anchored at its
+        // bottom, and a jump throws the goals above out of place (#9414).
+        AnimatedSize(
+          alignment: Alignment.topCenter,
+          duration: reduceMotionOf(context)
+              ? Duration.zero
+              : FluffyThemes.animationDuration,
+          curve: FluffyThemes.animationCurve,
+          child: Column(
+            spacing: 12.0,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (selected.isLoading)
+                // Keyed by learner, so picking another card that is still being
+                // written shows that card's own place in its wait.
+                ActivitySummaryCardLoading(
+                  key: ValueKey(selected.userId),
+                  mode: room.activityMode ?? ActivityMode.roleplay,
+                  // Every wait ends a fixed time after it began.
+                  since: selected.loadingDeadline?.subtract(
+                    ActivitySummaryModel.requestTimeout,
+                  ),
+                )
+              else if (participant != null) ...[
+                if (selected.updateFailed)
+                  Text(
+                    L10n.of(context).activitySummaryUpdateFailed,
+                    style: const TextStyle(fontStyle: FontStyle.italic),
+                    textAlign: TextAlign.center,
+                  ),
+                _ParticipantSummaryCard(participant: participant, room: room),
+              ] else
+                _SummaryError(
+                  onRetry: selected.canRequest
+                      ? () => activityController.requestSummary(
+                          userId: selected.userId,
+                        )
+                      : null,
+                ),
+            ],
           ),
+        ),
       ],
     );
   }
