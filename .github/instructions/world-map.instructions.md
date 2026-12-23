@@ -9,7 +9,7 @@ The map is the canvas the whole app sits on; every other surface is a panel over
 ## The experience
 
 1. The map opens showing activities in the learner's target language in the area on screen, with no search or filter set.
-2. Each activity is a pin in the colour of its state. The most relevant few show as cards, more as mid pins and the rest as dots.
+2. Each activity is a pin. Its colour and icon show whether the learner is in a session, can join one, has finished the activity or can start it ([pin state](world-map-pins.instructions.md#pin-state)). The most relevant few show as cards, more as mid pins and the rest as dots.
 3. Open sessions the learner can join rank first, because joining someone is more social and easier than starting alone.
 4. One tap on a pin opens the activity.
 5. Search and three filters narrow the map. An empty map says why and offers the way out.
