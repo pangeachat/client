@@ -7182,7 +7182,7 @@
     "discussionStartIt": "Hãy là người đầu tiên bắt đầu cuộc thảo luận này",
     "discussionRemoved": "Bạn không thể tham gia cuộc thảo luận này.",
     "discussionJoinArriving": "Bạn đã vào! Cuộc thảo luận sẽ mở ngay khi đến.",
-    "canDoAnalyticsTooltipBody": "Hoạt động và luyện tập sẽ cộng thêm XP.\n1.000 XP cho một {canDo} sẽ kiếm được 1 sao.",
+    "canDoAnalyticsTooltipBody": "Hoạt động và luyện tập sẽ cộng thêm XP.\n{xp} XP cho một {canDo} sẽ kiếm được 1 sao.",
     "canDoStarListLabel": "{canDos} và các hoạt động đã lưu",
     "canDoNofM": "{canDo} {index} trên {count}",
     "xpOfThresholdTowardCanDo": "{xp} trên {threshold} XP cho {canDo} này",

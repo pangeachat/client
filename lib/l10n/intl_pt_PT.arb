@@ -10742,7 +10742,7 @@
     "discussionStartIt": "Sê o primeiro a iniciar esta discussão",
     "discussionRemoved": "Não podes aderir a esta discussão.",
     "discussionJoinArriving": "Entraste! A discussão abrirá assim que chegar.",
-    "canDoAnalyticsTooltipBody": "As atividades e a prática adicionam XP.\n1.000 XP num {canDo} valem 1 estrela.",
+    "canDoAnalyticsTooltipBody": "As atividades e a prática adicionam XP.\n{xp} XP num {canDo} valem 1 estrela.",
     "canDoStarListLabel": "{canDos} e atividades guardadas",
     "canDoNofM": "{canDo} {index} de {count}",
     "xpOfThresholdTowardCanDo": "{xp} de {threshold} XP para este {canDo}",

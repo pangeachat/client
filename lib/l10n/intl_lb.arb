@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Sief deen éischten, deen dës Diskussioun ufänkt",
     "discussionRemoved": "Du kanns net bei dës Diskussioun derbäi kommen.",
     "discussionJoinArriving": "Du bass derbäi! D'Diskussioun geet op soubal se ukënnt.",
-    "canDoAnalyticsTooltipBody": "Aktivitéiten an Übunge ginn XP.\n1.000 XP op engem {canDo} ginn 1 Stär.",
+    "canDoAnalyticsTooltipBody": "Aktivitéiten an Übunge ginn XP.\n{xp} XP op engem {canDo} ginn 1 Stär.",
     "canDoStarListLabel": "{canDos} an gespäichert Aktivitéiten",
     "canDoNofM": "{canDo} {index} vun {count}",
     "xpOfThresholdTowardCanDo": "{xp} vun {threshold} XP fir dësen {canDo}",

@@ -10770,7 +10770,7 @@
     "discussionStartIt": "Buďte prvý, kto začne túto diskusiu",
     "discussionRemoved": "Nemôžete sa zapojiť do tejto diskusie.",
     "discussionJoinArriving": "Ste dnu! Diskusia sa otvorí hneď, ako dorazí.",
-    "canDoAnalyticsTooltipBody": "Aktivity a cvičenia pridávajú XP.\n1 000 XP za {canDo} získa 1 hviezdičku.",
+    "canDoAnalyticsTooltipBody": "Aktivity a cvičenia pridávajú XP.\n{xp} XP za {canDo} získa 1 hviezdičku.",
     "canDoStarListLabel": "{canDos} a uložené aktivity",
     "canDoNofM": "{canDo} {index} z {count}",
     "xpOfThresholdTowardCanDo": "{xp} z {threshold} XP k tomuto {canDo}",

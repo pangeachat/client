@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Ikaw ang unang magsugod niini nga diskasyon",
     "discussionRemoved": "Dili ka makaapil niini nga diskasyon.",
     "discussionJoinArriving": "Naa ka na! Moabli ang diskasyon sa diha nga moabot na kini.",
-    "canDoAnalyticsTooltipBody": "Ang mga kalihokan ug pagpraktis makadugang og XP.\nAng 1,000 XP sa usa ka {canDo} makakuha og 1 ka bituon.",
+    "canDoAnalyticsTooltipBody": "Ang mga kalihokan ug pagpraktis makadugang og XP.\nAng {xp} XP sa usa ka {canDo} makakuha og 1 ka bituon.",
     "canDoStarListLabel": "{canDos} ug naluwas nga mga kalihokan",
     "canDoNofM": "{canDo} {index} sa {count}",
     "xpOfThresholdTowardCanDo": "{xp} sa {threshold} XP padulong niining {canDo}",

@@ -10761,7 +10761,7 @@
     "discussionStartIt": "Sii le prime a initiar iste discussion",
     "discussionRemoved": "Tu non pote participar a iste discussion.",
     "discussionJoinArriving": "Tu es intra! Le discussion se aperira tosto que illo arriva.",
-    "canDoAnalyticsTooltipBody": "Activitates e practica adde XP.\n1000 XP super un {canDo} gania 1 stella.",
+    "canDoAnalyticsTooltipBody": "Activitates e practica adde XP.\n{xp} XP super un {canDo} gania 1 stella.",
     "canDoStarListLabel": "{canDos} e activitates salvate",
     "canDoNofM": "{canDo} {index} de {count}",
     "xpOfThresholdTowardCanDo": "{xp} de {threshold} XP verso iste {canDo}",

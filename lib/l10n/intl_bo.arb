@@ -9440,7 +9440,7 @@
     "discussionStartIt": "གྲོས་མོལ་འདི་འགོ་འཛུགས་མཁན་དང་པོ་བྱེད་པ།",
     "discussionRemoved": "ཁྱེད་ཀྱིས་གྲོས་མོལ་འདིའི་ནང་མཉམ་ཞུགས་བྱེད་མི་ཐུབ།",
     "discussionJoinArriving": "ཁྱེད་ནང་དུ་ཡོད། གྲོས་མོལ་འདི་འབྱོར་མ་ཐག་ཏུ་འགོ་འཛུགས་བྱ་རྒྱུ་རེད།",
-    "canDoAnalyticsTooltipBody": "བྱ་བ་དང་སྦྱོང་བརྡར་གྱིས་ཉམས་མྱོང་འཕར་སྣོན་བྱེད་ཀྱི་རེད།\n{canDo} ཐོག་ཉམས་མྱོང་ 1,000 གིས་སྐར་མ་ 1 ཐོབ་ཀྱི་རེད།",
+    "canDoAnalyticsTooltipBody": "བྱ་བ་དང་སྦྱོང་བརྡར་གྱིས་ཉམས་མྱོང་འཕར་སྣོན་བྱེད་ཀྱི་རེད།\n{canDo} ཐོག་ཉམས་མྱོང་ {xp} གིས་སྐར་མ་ 1 ཐོབ་ཀྱི་རེད།",
     "canDoStarListLabel": "{canDos} and saved activities",
     "canDoNofM": "{canDo} {index} of {count}",
     "xpOfThresholdTowardCanDo": "{xp} of {threshold} XP toward this {canDo}",

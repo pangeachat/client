@@ -2473,7 +2473,7 @@
     "discussionStartIt": "اس گفتگو کو شروع کرنے والے پہلے فرد بنیں",
     "discussionRemoved": "آپ اس گفتگو میں شامل نہیں ہو سکتے۔",
     "discussionJoinArriving": "آپ اندر ہیں! گفتگو جیسے ہی پہنچے گی کھل جائے گی۔",
-    "canDoAnalyticsTooltipBody": "سرگرمیوں اور مشق سے XP میں اضافہ ہوتا ہے۔\nایک {canDo} پر 1,000 XP سے 1 ستارہ حاصل ہوتا ہے۔",
+    "canDoAnalyticsTooltipBody": "سرگرمیوں اور مشق سے XP میں اضافہ ہوتا ہے۔\nایک {canDo} پر {xp} XP سے 1 ستارہ حاصل ہوتا ہے۔",
     "canDoStarListLabel": "{canDos} اور محفوظ کردہ سرگرمیاں",
     "canDoNofM": "{canDo} {count} میں سے {index}",
     "xpOfThresholdTowardCanDo": "اس {canDo} کے لیے {threshold} XP میں سے {xp} XP",

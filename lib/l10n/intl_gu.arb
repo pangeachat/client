@@ -2473,7 +2473,7 @@
     "discussionStartIt": "આ ચર્ચા શરૂ કરનાર પ્રથમ બનો",
     "discussionRemoved": "તમે આ ચર્ચામાં જોડાઈ શકતા નથી.",
     "discussionJoinArriving": "તમે અંદર છો! ચર્ચા આવતાની સાથે જ ખુલશે.",
-    "canDoAnalyticsTooltipBody": "પ્રવૃત્તિઓ અને પ્રેક્ટિસ XP ઉમેરે છે.\n{canDo} પર 1,000 XP 1 સ્ટાર કમાય છે.",
+    "canDoAnalyticsTooltipBody": "પ્રવૃત્તિઓ અને પ્રેક્ટિસ XP ઉમેરે છે.\n{canDo} પર {xp} XP 1 સ્ટાર કમાય છે.",
     "canDoStarListLabel": "{canDos} અને સાચવેલી પ્રવૃત્તિઓ",
     "canDoNofM": "{canDo} {count} માંથી {index}",
     "xpOfThresholdTowardCanDo": "આ {canDo} માટે {threshold} XP માંથી {xp} XP",

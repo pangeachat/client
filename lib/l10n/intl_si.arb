@@ -2473,7 +2473,7 @@
     "discussionStartIt": "මෙම සාකච්ඡාව ආරම්භ කරන පළමු පුද්ගලයා වන්න",
     "discussionRemoved": "ඔබට මෙම සාකච්ඡාවට එක් විය නොහැක.",
     "discussionJoinArriving": "ඔබ ඇතුළත්! සාකච්ඡාව පැමිණි විගස විවෘත වනු ඇත.",
-    "canDoAnalyticsTooltipBody": "ක්‍රියාකාරකම් සහ පුහුණුව XP එක් කරයි.\n{canDo} එකක XP 1,000ක් තරු 1ක් උපයයි.",
+    "canDoAnalyticsTooltipBody": "ක්‍රියාකාරකම් සහ පුහුණුව XP එක් කරයි.\n{canDo} එකක XP {xp}ක් තරු 1ක් උපයයි.",
     "canDoStarListLabel": "{canDos} සහ සුරැකි ක්‍රියාකාරකම්",
     "canDoNofM": "{canDo} {count} න් {index}",
     "xpOfThresholdTowardCanDo": "මෙම {canDo} සඳහා {threshold} XP වලින් {xp} XP",

@@ -9916,7 +9916,7 @@
     "discussionStartIt": "Bądź pierwszą osobą, która rozpocznie tę dyskusję",
     "discussionRemoved": "Nie możesz dołączyć do tej dyskusji.",
     "discussionJoinArriving": "Jesteś w środku! Dyskusja rozpocznie się, gdy tylko nadejdzie.",
-    "canDoAnalyticsTooltipBody": "Aktywności i ćwiczenia dodają PD.\n1000 PD w {canDo} to 1 gwiazdka.",
+    "canDoAnalyticsTooltipBody": "Aktywności i ćwiczenia dodają PD.\n{xp} PD w {canDo} to 1 gwiazdka.",
     "canDoStarListLabel": "{canDos} i zapisane aktywności",
     "canDoNofM": "{canDo} {index} z {count}",
     "xpOfThresholdTowardCanDo": "{xp} z {threshold} PD do tego {canDo}",

@@ -9831,7 +9831,7 @@
     "discussionStartIt": "Esi pirmais, kurš uzsāk šo diskusiju",
     "discussionRemoved": "Jūs nevarat pievienoties šai diskusijai.",
     "discussionJoinArriving": "Jūs esat iekšā! Diskusija sāksies, tiklīdz tā būs pieejama.",
-    "canDoAnalyticsTooltipBody": "Darbības un prakse pievieno XP.\n1000 XP par {canDo} nopelna 1 zvaigzni.",
+    "canDoAnalyticsTooltipBody": "Darbības un prakse pievieno XP.\n{xp} XP par {canDo} nopelna 1 zvaigzni.",
     "canDoStarListLabel": "{canDos} un saglabātās aktivitātes",
     "canDoNofM": "{canDo} {index} no {count}",
     "xpOfThresholdTowardCanDo": "{xp} no {threshold} XP šim {canDo}",

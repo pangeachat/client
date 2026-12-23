@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Осы талқылауды бірінші болып бастаңыз",
     "discussionRemoved": "Бұл талқылауға қосыла алмайсыз.",
     "discussionJoinArriving": "Сіз кірдіңіз! Талқылау келгеннен кейін бірден ашылады.",
-    "canDoAnalyticsTooltipBody": "Әрекеттер мен жаттығулар XP қосады.\n{canDo} бойынша 1000 XP 1 жұлдыз береді.",
+    "canDoAnalyticsTooltipBody": "Әрекеттер мен жаттығулар XP қосады.\n{canDo} бойынша {xp} XP 1 жұлдыз береді.",
     "canDoStarListLabel": "{canDos} және сақталған әрекеттер",
     "canDoNofM": "{canDo} {count} ішінен {index}",
     "xpOfThresholdTowardCanDo": "Осы {canDo} үшін {threshold} XP-дан {xp} XP",

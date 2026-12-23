@@ -2473,7 +2473,7 @@
     "discussionStartIt": "ಈ ಚರ್ಚೆಯನ್ನು ಪ್ರಾರಂಭಿಸುವವರಲ್ಲಿ ಮೊದಲಿಗರಾಗಿರಿ",
     "discussionRemoved": "ನೀವು ಈ ಚರ್ಚೆಗೆ ಸೇರಲು ಸಾಧ್ಯವಿಲ್ಲ.",
     "discussionJoinArriving": "ನೀವು ಸೇರಿಕೊಂಡಿದ್ದೀರಿ! ಚರ್ಚೆ ಬಂದ ತಕ್ಷಣ ತೆರೆಯುತ್ತದೆ.",
-    "canDoAnalyticsTooltipBody": "ಚಟುವಟಿಕೆಗಳು ಮತ್ತು ಅಭ್ಯಾಸವು XP ಅನ್ನು ಸೇರಿಸುತ್ತದೆ.\n{canDo} ನಲ್ಲಿ 1,000 XP 1 ನಕ್ಷತ್ರವನ್ನು ಗಳಿಸುತ್ತದೆ.",
+    "canDoAnalyticsTooltipBody": "ಚಟುವಟಿಕೆಗಳು ಮತ್ತು ಅಭ್ಯಾಸವು XP ಅನ್ನು ಸೇರಿಸುತ್ತದೆ.\n{canDo} ನಲ್ಲಿ {xp} XP 1 ನಕ್ಷತ್ರವನ್ನು ಗಳಿಸುತ್ತದೆ.",
     "canDoStarListLabel": "{canDos} ಮತ್ತು ಉಳಿಸಿದ ಚಟುವಟಿಕೆಗಳು",
     "canDoNofM": "{canDo} {count} ರಲ್ಲಿ {index}",
     "xpOfThresholdTowardCanDo": "ಈ {canDo} ಕಡೆಗೆ {threshold} XP ಯಲ್ಲಿ {xp}",

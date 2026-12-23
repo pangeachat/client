@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Avea ma tagata muamua e amata lenei talanoaga",
     "discussionRemoved": "E le mafai ona e auai i lenei talanoaga.",
     "discussionJoinArriving": "Ua e i totonu! O le a tatala le talanoaga pe a taunuu.",
-    "canDoAnalyticsTooltipBody": "O gaioiga ma faʻataʻitaʻiga e faʻaopoopoina ai le XP.\n1,000 XP i luga o se {canDo} e maua ai le 1 fetu.",
+    "canDoAnalyticsTooltipBody": "O gaioiga ma faʻataʻitaʻiga e faʻaopoopoina ai le XP.\n{xp} XP i luga o se {canDo} e maua ai le 1 fetu.",
     "canDoStarListLabel": "{canDos} ma gaioiga ua sefe",
     "canDoNofM": "{canDo} {index} o le {count}",
     "xpOfThresholdTowardCanDo": "{xp} o le {threshold} XP agai i lenei {canDo}",

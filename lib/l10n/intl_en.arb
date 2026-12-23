@@ -4484,12 +4484,16 @@
     "addCourseEnterCode": "Enter code for private course",
     "addCourseBrowsePublic": "Browse public courses",
     "vocabLevelsDesc": "This is where vocab words will go once you’ve leveled them up!",
-    "canDoAnalyticsTooltipBody": "Activities and practice add XP.\n1,000 XP on a {canDo} earns 1 star.",
+    "canDoAnalyticsTooltipBody": "Activities and practice add XP.\n{xp} XP on a {canDo} earns 1 star.",
     "@canDoAnalyticsTooltipBody": {
         "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
         "placeholders": {
             "canDo": {
                 "type": "String"
+            },
+            "xp": {
+                "type": "int",
+                "format": "decimalPattern"
             }
         }
     },

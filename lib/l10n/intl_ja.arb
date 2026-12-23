@@ -10594,7 +10594,7 @@
     "discussionStartIt": "このディスカッションを最初に始めましょう",
     "discussionRemoved": "このディスカッションには参加できません。",
     "discussionJoinArriving": "参加しました！到着次第、ディスカッションが開始されます。",
-    "canDoAnalyticsTooltipBody": "アクティビティと練習でXPを獲得。\n{canDo}で1,000 XP獲得すると、星1つ獲得。",
+    "canDoAnalyticsTooltipBody": "アクティビティと練習でXPを獲得。\n{canDo}で{xp} XP獲得すると、星1つ獲得。",
     "canDoStarListLabel": "{canDos}と保存されたアクティビティ",
     "canDoNofM": "{canDo} {count}個中{index}個目",
     "xpOfThresholdTowardCanDo": "この{canDo}に向けて{threshold}XP中{xp}XP",

@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Aoka ianao no ho voalohany hanomboka ity dinika ity",
     "discussionRemoved": "Tsy afaka miditra amin'ity dinika ity ianao.",
     "discussionJoinArriving": "Tafiditra ianao! Hisokatra ny dinika raha vao tonga izany.",
-    "canDoAnalyticsTooltipBody": "Ny asa sy ny fanazaran-tena dia manampy XP.\nMahazo kintana 1 ny 1 000 XP amin'ny {canDo}.",
+    "canDoAnalyticsTooltipBody": "Ny asa sy ny fanazaran-tena dia manampy XP.\nMahazo kintana 1 ny {xp} XP amin'ny {canDo}.",
     "canDoStarListLabel": "{canDos} sy asa voatahiry",
     "canDoNofM": "{canDo} {index} amin'ny {count}",
     "xpOfThresholdTowardCanDo": "{xp} amin'ny {threshold} XP mankany amin'ity {canDo} ity",

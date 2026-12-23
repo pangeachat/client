@@ -2473,7 +2473,7 @@
     "discussionStartIt": "یەکەم کەس بە کە ئەم گفتوگۆیە دەست پێدەکات",
     "discussionRemoved": "ناتوانیت بەژداری ئەم گفتوگۆیە بکەیت.",
     "discussionJoinArriving": "تۆ لەناویت! گفتوگۆکە بە زوویی دەست پێدەکات.",
-    "canDoAnalyticsTooltipBody": "چالاکییەکان و ڕاهێنانەکان XP زیاد دەکەن.\n1,000 XP لەسەر {canDo} یەک ئەستێرە بەدەست دەهێنێت.",
+    "canDoAnalyticsTooltipBody": "چالاکییەکان و ڕاهێنانەکان XP زیاد دەکەن.\n{xp} XP لەسەر {canDo} یەک ئەستێرە بەدەست دەهێنێت.",
     "canDoStarListLabel": "{canDos} و چالاکییە پاشەکەوتکراوەکان",
     "canDoNofM": "{canDo} {index} لە {count}",
     "xpOfThresholdTowardCanDo": "{xp} لە {threshold} XP بەرەو ئەم {canDo}یە",

@@ -9845,7 +9845,7 @@
     "discussionStartIt": "Будзьце першым, хто пачне гэтае абмеркаванне",
     "discussionRemoved": "Вы не можаце далучыцца да гэтага абмеркавання.",
     "discussionJoinArriving": "Вы ўдзельнічаеце! Абмеркаванне пачнецца, як толькі яно з'явіцца.",
-    "canDoAnalyticsTooltipBody": "Дзейнасці і практыка дадаюць XP.\n1000 XP на {canDo} прыносяць 1 зорку.",
+    "canDoAnalyticsTooltipBody": "Дзейнасці і практыка дадаюць XP.\n{xp} XP на {canDo} прыносяць 1 зорку.",
     "canDoStarListLabel": "{canDos} і захаваныя заняткі",
     "canDoNofM": "{canDo} {index} з {count}",
     "xpOfThresholdTowardCanDo": "{xp} з {threshold} XP да гэтага {canDo}",

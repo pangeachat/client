@@ -10700,7 +10700,7 @@
     "discussionStartIt": "Γίνετε ο πρώτος που θα ξεκινήσει αυτή τη συζήτηση",
     "discussionRemoved": "Δεν μπορείτε να συμμετάσχετε σε αυτή τη συζήτηση.",
     "discussionJoinArriving": "Είστε μέσα! Η συζήτηση θα ανοίξει μόλις φτάσει.",
-    "canDoAnalyticsTooltipBody": "Οι δραστηριότητες και η εξάσκηση προσθέτουν XP.\n1.000 XP σε ένα {canDo} κερδίζουν 1 αστέρι.",
+    "canDoAnalyticsTooltipBody": "Οι δραστηριότητες και η εξάσκηση προσθέτουν XP.\n{xp} XP σε ένα {canDo} κερδίζουν 1 αστέρι.",
     "canDoStarListLabel": "{canDos} και αποθηκευμένες δραστηριότητες",
     "canDoNofM": "{canDo} {index} από {count}",
     "xpOfThresholdTowardCanDo": "{xp} από {threshold} XP για αυτό το {canDo}",

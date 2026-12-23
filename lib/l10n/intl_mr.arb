@@ -2473,7 +2473,7 @@
     "discussionStartIt": "या चर्चेला सुरुवात करणारे पहिले व्हा",
     "discussionRemoved": "तुम्ही या चर्चेत सामील होऊ शकत नाही.",
     "discussionJoinArriving": "तुम्ही सामील झाला आहात! चर्चा सुरू होताच ती उघडेल.",
-    "canDoAnalyticsTooltipBody": "उपक्रम आणि सराव XP मिळवून देतात.\nएका {canDo} वर 1,000 XP मिळाल्यास 1 स्टार मिळतो.",
+    "canDoAnalyticsTooltipBody": "उपक्रम आणि सराव XP मिळवून देतात.\nएका {canDo} वर {xp} XP मिळाल्यास 1 स्टार मिळतो.",
     "canDoStarListLabel": "{canDos} आणि जतन केलेले क्रियाकलाप",
     "canDoNofM": "{canDo} {count} पैकी {index}",
     "xpOfThresholdTowardCanDo": "या {canDo} साठी {threshold} XP पैकी {xp} XP",

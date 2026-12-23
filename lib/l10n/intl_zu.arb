@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Yiba ngowokuqala ukuqala le ngxoxo",
     "discussionRemoved": "Awukwazi ukuyijoyina le ngxoxo.",
     "discussionJoinArriving": "Usuphakathi! Ingxoxo izovulwa ngokushesha nje lapho ifika.",
-    "canDoAnalyticsTooltipBody": "Imisebenzi nokuzijwayeza kungeza i-XP.\nI-1,000 XP ku-{canDo} ihola inkanyezi eyi-1.",
+    "canDoAnalyticsTooltipBody": "Imisebenzi nokuzijwayeza kungeza i-XP.\nI-{xp} XP ku-{canDo} ihola inkanyezi eyi-1.",
     "canDoStarListLabel": "{canDos} nemisebenzi elondoloziwe",
     "canDoNofM": "{canDo} {index} kweziyi-{count}",
     "xpOfThresholdTowardCanDo": "{xp} kweziyi-{threshold} XP kule {canDo}",

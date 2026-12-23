@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Bi di fɔs pɔsin fɔ stat dis diskos",
     "discussionRemoved": "Yu nɔ go ebul jɔyn dis diskos.",
     "discussionJoinArriving": "Yu dɔn insay! Di diskos go opin as yu rich.",
-    "canDoAnalyticsTooltipBody": "Wok ɛn praktis de gi yu XP.\n1,000 XP na wan {canDo} de gi wan sta.",
+    "canDoAnalyticsTooltipBody": "Wok ɛn praktis de gi yu XP.\n{xp} XP na wan {canDo} de gi wan sta.",
     "canDoStarListLabel": "{canDos} ɛn aktiviti dɛn we yu sev",
     "canDoNofM": "{canDo} {index} insay {count}",
     "xpOfThresholdTowardCanDo": "{xp} frɔm {threshold} XP fɔ dis {canDo}",

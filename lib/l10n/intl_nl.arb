@@ -9831,7 +9831,7 @@
     "discussionStartIt": "Wees de eerste die deze discussie start",
     "discussionRemoved": "Je kunt niet deelnemen aan deze discussie.",
     "discussionJoinArriving": "Je bent erbij! De discussie begint zodra deze arriveert.",
-    "canDoAnalyticsTooltipBody": "Activiteiten en oefeningen leveren XP op.\n1.000 XP op een {canDo} levert 1 ster op.",
+    "canDoAnalyticsTooltipBody": "Activiteiten en oefeningen leveren XP op.\n{xp} XP op een {canDo} levert 1 ster op.",
     "canDoStarListLabel": "{canDos} en opgeslagen activiteiten",
     "canDoNofM": "{canDo} {index} van {count}",
     "xpOfThresholdTowardCanDo": "{xp} van {threshold} XP voor deze {canDo}",

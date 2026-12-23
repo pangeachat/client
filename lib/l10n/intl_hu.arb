@@ -9934,7 +9934,7 @@
     "discussionStartIt": "Légy te az első, aki elindítja ezt a beszélgetést",
     "discussionRemoved": "Nem csatlakozhatsz ehhez a beszélgetéshez.",
     "discussionJoinArriving": "Bent vagy! A beszélgetés azonnal megnyílik, amint megérkezik.",
-    "canDoAnalyticsTooltipBody": "A tevékenységek és a gyakorlás XP-t ad.\n1000 XP egy {canDo} esetén 1 csillagot ér.",
+    "canDoAnalyticsTooltipBody": "A tevékenységek és a gyakorlás XP-t ad.\n{xp} XP egy {canDo} esetén 1 csillagot ér.",
     "canDoStarListLabel": "{canDos} és mentett tevékenységek",
     "canDoNofM": "{canDo} {index}/{count}",
     "xpOfThresholdTowardCanDo": "{xp}/{threshold} XP ehhez a {canDo}-hoz",

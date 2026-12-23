@@ -2473,7 +2473,7 @@
     "discussionStartIt": "Dadi sing pertama miwiti diskusi iki",
     "discussionRemoved": "Sampeyan ora bisa gabung diskusi iki.",
     "discussionJoinArriving": "Sampeyan wis mlebu! Diskusi bakal dibukak sanalika teka.",
-    "canDoAnalyticsTooltipBody": "Kegiatan lan gladhen nambah XP.\n1.000 XP ing {canDo} entuk 1 lintang.",
+    "canDoAnalyticsTooltipBody": "Kegiatan lan gladhen nambah XP.\n{xp} XP ing {canDo} entuk 1 lintang.",
     "canDoStarListLabel": "{canDos} lan aktivitas sing disimpen",
     "canDoNofM": "{canDo} {index} saka {count}",
     "xpOfThresholdTowardCanDo": "{xp} saka {threshold} XP menyang {canDo} iki",

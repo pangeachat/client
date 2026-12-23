@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -125,7 +126,7 @@ extension InstructionsEnumExtension on InstructionsEnum {
       case InstructionsEnum.morphAnalyticsList:
         return l10n.morphAnalyticsListBody;
       case InstructionsEnum.activityAnalyticsList:
-        return l10n.canDoAnalyticsTooltipBody(CanDoTerm.singular);
+        return l10n.canDoAnalyticsTooltipBody(CanDoTerm.singular, kXpPerStar);
       case InstructionsEnum.emptyChatWarning:
         return l10n.emptyChatWarningDesc;
       case InstructionsEnum.activityStatsMenu:

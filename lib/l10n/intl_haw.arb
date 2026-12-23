@@ -2473,7 +2473,7 @@
     "discussionStartIt": "E lilo ʻoe i mea mua e hoʻomaka i kēia kūkākūkā",
     "discussionRemoved": "ʻAʻole hiki iā ʻoe ke hui i kēia kūkākūkā.",
     "discussionJoinArriving": "Ua komo ʻoe! E wehe ʻia ke kūkākūkā ke hōʻea mai.",
-    "canDoAnalyticsTooltipBody": "Hoʻohui nā hana a me nā hoʻomaʻamaʻa i ka XP.\nLoaʻa ka hōkū 1 me 1,000 XP ma kahi {canDo}.",
+    "canDoAnalyticsTooltipBody": "Hoʻohui nā hana a me nā hoʻomaʻamaʻa i ka XP.\nLoaʻa ka hōkū 1 me {xp} XP ma kahi {canDo}.",
     "canDoStarListLabel": "{canDos} a me nā hana i mālama ʻia",
     "canDoNofM": "{canDo} {index} o {count}",
     "xpOfThresholdTowardCanDo": "{xp} o {threshold} XP no kēia {canDo}",

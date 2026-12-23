@@ -10775,7 +10775,7 @@
     "discussionStartIt": "ఈ చర్చను ప్రారంభించిన మొదటి వ్యక్తి మీరే అవ్వండి",
     "discussionRemoved": "మీరు ఈ చర్చలో చేరలేరు.",
     "discussionJoinArriving": "మీరు లోపల ఉన్నారు! చర్చ వచ్చిన వెంటనే తెరవబడుతుంది.",
-    "canDoAnalyticsTooltipBody": "కార్యకలాపాలు మరియు అభ్యాసం XPని జోడిస్తాయి.\n{canDo}లో 1,000 XP 1 నక్షత్రాన్ని సంపాదిస్తుంది.",
+    "canDoAnalyticsTooltipBody": "కార్యకలాపాలు మరియు అభ్యాసం XPని జోడిస్తాయి.\n{canDo}లో {xp} XP 1 నక్షత్రాన్ని సంపాదిస్తుంది.",
     "canDoStarListLabel": "{canDos} మరియు సేవ్ చేయబడిన కార్యకలాపాలు",
     "canDoNofM": "{canDo} {count}లో {index}",
     "xpOfThresholdTowardCanDo": "ఈ {canDo} కోసం {threshold} XPలో {xp} XP",
