@@ -23,6 +23,7 @@ The more of the work the learner did, the more a use pays (`pointValue`).
 - A word writing assistance supplied or corrected, automatic fixes included, earns on the word only, at a reduced rate: the tool supplied the grammar. A flagged word left as written earns nothing.
 - Most correct practice answers pay more than any other use. A wrong multiple-choice answer usually costs a little, to discourage guessing.
 - Giving a word an emoji earns once per word. Looking up a new word earns a little, no more than accepting a translation.
+- Each activity goal met earns too, more on a harder level ([what a goal pays](../../../.github/.github/instructions/can-do-progress.instructions.md#what-a-goal-pays)). It belongs to no word, so the cap on a word's XP does not apply.
 
 **Intended — not yet implemented.** A basic check runs on every message, alongside tokenization, and marks one that might contain an error. A marked message earns no XP and shows a flag in the chat, where the learner can fix it themselves, say there is no error, or ask what is wrong. Until it exists every unchecked message earns in full, so free messages and activities played with writing assistance off keep earning ([.github#1080](https://github.com/pangeachat/.github/issues/1080)).
 
@@ -30,7 +31,7 @@ The more of the work the learner did, the more a use pays (`pointValue`).
 
 A word starts as a seed, turns green at 50 XP and flowers at 100. XP past 100 does not count, so repeating familiar words does not raise the level. A grammar feature shows as locked until its first use, and is celebrated when it turns green.
 
-Total XP sets the level. Wrong answers do not lower the level shown, because losing a level discourages trying. Hiding words can lower it.
+Total XP, goals included, sets the level. Wrong answers do not lower the level shown, because losing a level discourages trying. Hiding words can lower it.
 
 **Intended — not yet implemented.** The cap varies with how hard the construct is, and is set so that a learner who reaches it can reasonably be said to understand that word or feature.
 
