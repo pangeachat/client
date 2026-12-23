@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "توهان جي استاد طرفان هڪ تحفو",
     "proGiftFromPangeaChat": "پينگيا چيٽ طرفان هڪ تحفو",
     "proGiftUntil": "توهان جو {date} تائين",
-    "proGiftNoEnd": "توهان جو رکڻ لاءِ، بغير ڪنهن آخري تاريخ جي"
+    "proGiftNoEnd": "توهان جو رکڻ لاءِ، بغير ڪنهن آخري تاريخ جي",
+    "showAllLevels": "سڀئي ليول ڏيکاريو",
+    "noCoursesAtLevel": "{level} تي اڃا تائين ڪو به ڪورس ناهي."
 }

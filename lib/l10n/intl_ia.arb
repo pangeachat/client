@@ -10994,5 +10994,7 @@
     "proGiftFromTeacher": "Un dono de tu inseniator",
     "proGiftFromPangeaChat": "Un dono de Pangea Chat",
     "proGiftUntil": "Le vostre usque a {date}",
-    "proGiftNoEnd": "Le vostre a retener, sin data de fin"
+    "proGiftNoEnd": "Le vostre a retener, sin data de fin",
+    "showAllLevels": "Monstrar tote le nivellos",
+    "noCoursesAtLevel": "Nulle cursos a {level} ancora."
 }

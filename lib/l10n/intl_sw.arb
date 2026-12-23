@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Zawadi kutoka kwa mwalimu wako",
     "proGiftFromPangeaChat": "Zawadi kutoka Pangea Chat",
     "proGiftUntil": "Yako hadi {date}",
-    "proGiftNoEnd": "Yako ya kudumu, bila tarehe ya mwisho"
+    "proGiftNoEnd": "Yako ya kudumu, bila tarehe ya mwisho",
+    "showAllLevels": "Onyesha viwango vyote",
+    "noCoursesAtLevel": "Hakuna kozi katika {level} bado."
 }

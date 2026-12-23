@@ -7415,5 +7415,7 @@
     "proGiftFromTeacher": "Một món quà từ giáo viên của bạn",
     "proGiftFromPangeaChat": "Một món quà từ Pangea Chat",
     "proGiftUntil": "Của bạn cho đến {date}",
-    "proGiftNoEnd": "Của bạn mãi mãi, không có ngày kết thúc"
+    "proGiftNoEnd": "Của bạn mãi mãi, không có ngày kết thúc",
+    "showAllLevels": "Hiển thị tất cả các cấp độ",
+    "noCoursesAtLevel": "Chưa có khóa học nào ở cấp độ {level}."
 }

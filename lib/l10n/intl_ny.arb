@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Mphatso yochokera kwa mphunzitsi wanu",
     "proGiftFromPangeaChat": "Mphatso yochokera ku Pangea Chat",
     "proGiftUntil": "Yanu mpaka {date}",
-    "proGiftNoEnd": "Yanu mpaka kalekale, yopanda tsiku lotha"
+    "proGiftNoEnd": "Yanu mpaka kalekale, yopanda tsiku lotha",
+    "showAllLevels": "Onetsani magawo onse",
+    "noCoursesAtLevel": "Palibe maphunziro pa {level} pano."
 }

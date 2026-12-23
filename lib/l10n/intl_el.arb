@@ -10933,5 +10933,7 @@
     "proGiftFromTeacher": "Ένα δώρο από τον καθηγητή σου",
     "proGiftFromPangeaChat": "Ένα δώρο από το Pangea Chat",
     "proGiftUntil": "Δικό σου μέχρι {date}",
-    "proGiftNoEnd": "Δικό σου για πάντα, χωρίς ημερομηνία λήξης"
+    "proGiftNoEnd": "Δικό σου για πάντα, χωρίς ημερομηνία λήξης",
+    "showAllLevels": "Εμφάνιση όλων των επιπέδων",
+    "noCoursesAtLevel": "Δεν υπάρχουν ακόμη μαθήματα στο επίπεδο {level}."
 }

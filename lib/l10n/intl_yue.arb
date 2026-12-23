@@ -11015,5 +11015,7 @@
     "proGiftFromTeacher": "你嘅老師送嘅禮物",
     "proGiftFromPangeaChat": "Pangea Chat 送嘅禮物",
     "proGiftUntil": "你可以用到 {date}",
-    "proGiftNoEnd": "永久擁有，冇到期日"
+    "proGiftNoEnd": "永久擁有，冇到期日",
+    "showAllLevels": "顯示所有程度",
+    "noCoursesAtLevel": "暫時未有{level}程度嘅課程。"
 }

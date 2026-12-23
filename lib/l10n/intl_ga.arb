@@ -10075,5 +10075,7 @@
     "proGiftFromTeacher": "Bronntanas ó do mhúinteoir",
     "proGiftFromPangeaChat": "Bronntanas ó Pangea Chat",
     "proGiftUntil": "Leatsa go dtí {date}",
-    "proGiftNoEnd": "Leatsa go deo, gan dáta deiridh"
+    "proGiftNoEnd": "Leatsa go deo, gan dáta deiridh",
+    "showAllLevels": "Taispeáin gach leibhéal",
+    "noCoursesAtLevel": "Níl aon chúrsaí ag {level} fós."
 }

@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Një dhuratë nga mësuesi juaj",
     "proGiftFromPangeaChat": "Një dhuratë nga Pangea Chat",
     "proGiftUntil": "E jotja deri më {date}",
-    "proGiftNoEnd": "E jotja përgjithmonë, pa datë skadence"
+    "proGiftNoEnd": "E jotja përgjithmonë, pa datë skadence",
+    "showAllLevels": "Shfaq të gjitha nivelet",
+    "noCoursesAtLevel": "Nuk ka kurse në nivelin {level} ende."
 }

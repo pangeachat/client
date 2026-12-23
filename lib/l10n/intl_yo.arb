@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Ẹbun láti ọ̀dọ̀ olùkọ́ rẹ",
     "proGiftFromPangeaChat": "Ẹbun láti ọ̀dọ̀ Pangea Chat",
     "proGiftUntil": "Tirẹ títí di {date}",
-    "proGiftNoEnd": "Tirẹ láìsí ọjọ́ ìparí"
+    "proGiftNoEnd": "Tirẹ láìsí ọjọ́ ìparí",
+    "showAllLevels": "Fi gbogbo ipele han",
+    "noCoursesAtLevel": "Ko si ikẹkọ ni ipele {level} sibẹ."
 }

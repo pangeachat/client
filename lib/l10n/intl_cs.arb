@@ -10552,5 +10552,7 @@
     "proGiftFromTeacher": "Dárek od vašeho učitele",
     "proGiftFromPangeaChat": "Dárek od Pangea Chat",
     "proGiftUntil": "Váš do {date}",
-    "proGiftNoEnd": "Váš navždy, bez data vypršení"
+    "proGiftNoEnd": "Váš navždy, bez data vypršení",
+    "showAllLevels": "Zobrazit všechny úrovně",
+    "noCoursesAtLevel": "Zatím žádné kurzy na úrovni {level}."
 }

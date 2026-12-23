@@ -9,6 +9,7 @@ import 'package:fluffychat/pangea/spaces/course_access_filter.dart';
 import 'package:fluffychat/pangea/spaces/public_course_extension.dart';
 import 'package:fluffychat/routes/courses/course_search_view.dart';
 import 'package:fluffychat/routes/courses/public_course_search_controller.dart';
+import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 class FindCoursePage extends StatefulWidget {
@@ -16,12 +17,14 @@ class FindCoursePage extends StatefulWidget {
   final String? initialLanguageCode;
   final bool showAll;
   final CourseAccessFilter initialAccessFilter;
+  final LanguageLevelTypeEnum? initialLevelFilter;
   const FindCoursePage({
     super.key,
     required this.closeButton,
     this.initialLanguageCode,
     this.showAll = false,
     this.initialAccessFilter = CourseAccessFilter.all,
+    this.initialLevelFilter,
   });
 
   @override
@@ -59,6 +62,7 @@ class FindCoursePageState extends State<FindCoursePage> {
 
     _controller.targetLanguageFilter.value = targetLang;
     _controller.accessFilter.value = widget.initialAccessFilter;
+    _controller.levelFilter.value = widget.initialLevelFilter;
     _controller.initCourseSearch();
   }
 

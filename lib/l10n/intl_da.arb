@@ -10978,5 +10978,7 @@
     "proGiftFromTeacher": "En gave fra din lærer",
     "proGiftFromPangeaChat": "En gave fra Pangea Chat",
     "proGiftUntil": "Din indtil {date}",
-    "proGiftNoEnd": "Din for altid, uden udløbsdato"
+    "proGiftNoEnd": "Din for altid, uden udløbsdato",
+    "showAllLevels": "Vis alle niveauer",
+    "noCoursesAtLevel": "Ingen kurser på niveau {level} endnu."
 }

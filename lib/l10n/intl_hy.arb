@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Նվեր ձեր ուսուցչից",
     "proGiftFromPangeaChat": "Նվեր Pangea Chat-ից",
     "proGiftUntil": "Ձերն է մինչև {date}",
-    "proGiftNoEnd": "Ձերն է՝ առանց վերջնաժամկետի"
+    "proGiftNoEnd": "Ձերն է՝ առանց վերջնաժամկետի",
+    "showAllLevels": "Ցուցադրել բոլոր մակարդակները",
+    "noCoursesAtLevel": "{level} մակարդակում դեռևս դասընթացներ չկան։"
 }

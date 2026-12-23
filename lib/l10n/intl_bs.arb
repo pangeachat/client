@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Poklon od vašeg učitelja",
     "proGiftFromPangeaChat": "Poklon od Pangea Chat-a",
     "proGiftUntil": "Vaše do {date}",
-    "proGiftNoEnd": "Vaše zauvijek, bez datuma isteka"
+    "proGiftNoEnd": "Vaše zauvijek, bez datuma isteka",
+    "showAllLevels": "Prikaži sve nivoe",
+    "noCoursesAtLevel": "Još nema kurseva na nivou {level}."
 }

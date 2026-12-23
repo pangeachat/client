@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "ನಿಮ್ಮ ಶಿಕ್ಷಕರಿಂದ ಉಡುಗೊರೆ",
     "proGiftFromPangeaChat": "ಪ್ಯಾಂಗಿಯಾ ಚಾಟ್‌ನಿಂದ ಉಡುಗೊರೆ",
     "proGiftUntil": "{date} ರವರೆಗೆ ನಿಮ್ಮದು",
-    "proGiftNoEnd": "ಅಂತ್ಯವಿಲ್ಲದೆ ನಿಮ್ಮದಾಗಿಸಿಕೊಳ್ಳಿ"
+    "proGiftNoEnd": "ಅಂತ್ಯವಿಲ್ಲದೆ ನಿಮ್ಮದಾಗಿಸಿಕೊಳ್ಳಿ",
+    "showAllLevels": "ಎಲ್ಲಾ ಹಂತಗಳನ್ನು ತೋರಿಸಿ",
+    "noCoursesAtLevel": "{level} ನಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ಕೋರ್ಸ್‌ಗಳಿಲ್ಲ."
 }

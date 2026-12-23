@@ -10690,5 +10690,7 @@
     "proGiftFromTeacher": "ของขวัญจากครูของคุณ",
     "proGiftFromPangeaChat": "ของขวัญจาก Pangea Chat",
     "proGiftUntil": "ของคุณจนถึง {date}",
-    "proGiftNoEnd": "เป็นของคุณตลอดไป ไม่มีวันหมดอายุ"
+    "proGiftNoEnd": "เป็นของคุณตลอดไป ไม่มีวันหมดอายุ",
+    "showAllLevels": "แสดงทุกระดับ",
+    "noCoursesAtLevel": "ยังไม่มีคอร์สในระดับ {level}"
 }

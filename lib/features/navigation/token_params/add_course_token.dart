@@ -4,6 +4,7 @@ import 'package:fluffychat/features/navigation/room_id_url.dart';
 import 'package:fluffychat/features/navigation/token_fields.dart';
 import 'package:fluffychat/features/navigation/token_params/token_param.dart';
 import 'package:fluffychat/pangea/spaces/course_access_filter.dart';
+import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 
 enum AddCourseSubpageEnum {
   own,
@@ -31,6 +32,10 @@ class AddCoursePageTokenParam extends TokenParam {
   // survives opening a course preview and coming back.
   final CourseAccessFilter accessFilter;
 
+  // Carried like the language filter by the browse and own lists, so the
+  // level survives opening a course preview and coming back (#9409).
+  final LanguageLevelTypeEnum? levelFilter;
+
   // new course options
   final String? createCourseId;
   final bool showNewCourseInvitePage;
@@ -44,6 +49,7 @@ class AddCoursePageTokenParam extends TokenParam {
     this.allLanguagesFilter = false,
     this.previewRoomId,
     this.accessFilter = CourseAccessFilter.all,
+    this.levelFilter,
     this.createCourseId,
     this.privateCourseJoinCode,
     this.showNewCourseInvitePage = false,
@@ -91,6 +97,7 @@ class AddCoursePageTokenParam extends TokenParam {
           initialLanguageFilter: initialLanguageFilter,
           allLanguagesFilter: allLanguagesFilter,
           accessFilter: accessFilter,
+          levelFilter: levelFilter,
         );
       case AddCourseSubpageEnum.private:
         return null;
@@ -108,6 +115,7 @@ class AddCoursePageTokenParam extends TokenParam {
           subpage: subpage,
           initialLanguageFilter: initialLanguageFilter,
           allLanguagesFilter: allLanguagesFilter,
+          levelFilter: levelFilter,
         );
     }
   }
@@ -138,6 +146,11 @@ class AddCoursePageTokenParam extends TokenParam {
         ? 'r${accessFilter.name}'
         : null;
 
+    final levelFilter = this.levelFilter;
+    final encodedLevelFilter = levelFilter != null
+        ? 'c${levelFilter.string}'
+        : null;
+
     switch (subpage) {
       case AddCourseSubpageEnum.browse:
         final encodedPreviewRoomId =
@@ -154,6 +167,7 @@ class AddCoursePageTokenParam extends TokenParam {
           ?encodedLanguage,
           ?encodedAllLanguagesFilter,
           ?encodedAccessFilter,
+          ?encodedLevelFilter,
         ]);
       case AddCourseSubpageEnum.private:
         return TokenFields.join([encodedSubpage, ?encodedJoinCode]);
@@ -167,12 +181,14 @@ class AddCoursePageTokenParam extends TokenParam {
             '$encodedSubpage/$encodedCourseId',
             ?encodedLanguage,
             ?encodedAllLanguagesFilter,
+            ?encodedLevelFilter,
           ]);
         }
         return TokenFields.join([
           encodedSubpage,
           ?encodedLanguage,
           ?encodedAllLanguagesFilter,
+          ?encodedLevelFilter,
         ]);
     }
   }
@@ -219,6 +235,14 @@ class AddCoursePageTokenParam extends TokenParam {
             : null) ??
         CourseAccessFilter.all;
 
+    // Matched against the known codes, so an unknown one opens every level.
+    final encodedLevelEntry = params
+        .firstWhereOrNull((p) => p.startsWith('c'))
+        ?.substring(1);
+    final levelFilter = LanguageLevelTypeEnum.values.firstWhereOrNull(
+      (level) => level.string == encodedLevelEntry,
+    );
+
     switch (subpage) {
       case AddCourseSubpageEnum.browse:
         if (parts.length > 1) {
@@ -230,6 +254,7 @@ class AddCoursePageTokenParam extends TokenParam {
             initialLanguageFilter: languageFilter,
             allLanguagesFilter: allLanguagesFilter,
             accessFilter: accessFilter,
+            levelFilter: levelFilter,
           );
         }
 
@@ -238,6 +263,7 @@ class AddCoursePageTokenParam extends TokenParam {
           initialLanguageFilter: languageFilter,
           allLanguagesFilter: allLanguagesFilter,
           accessFilter: accessFilter,
+          levelFilter: levelFilter,
         );
       case AddCourseSubpageEnum.private:
         return AddCoursePageTokenParam(
@@ -262,6 +288,7 @@ class AddCoursePageTokenParam extends TokenParam {
             createCourseId: createCourseId,
             initialLanguageFilter: languageFilter,
             allLanguagesFilter: allLanguagesFilter,
+            levelFilter: levelFilter,
           );
         }
 
@@ -269,6 +296,7 @@ class AddCoursePageTokenParam extends TokenParam {
           subpage: subpage,
           initialLanguageFilter: languageFilter,
           allLanguagesFilter: allLanguagesFilter,
+          levelFilter: levelFilter,
         );
     }
   }
@@ -281,6 +309,7 @@ class AddCoursePageTokenParam extends TokenParam {
       other.createCourseId == createCourseId &&
       other.initialLanguageFilter == initialLanguageFilter &&
       other.accessFilter == accessFilter &&
+      other.levelFilter == levelFilter &&
       other.privateCourseJoinCode == privateCourseJoinCode &&
       other.showNewCourseInvitePage == showNewCourseInvitePage;
 
@@ -291,6 +320,7 @@ class AddCoursePageTokenParam extends TokenParam {
     createCourseId,
     initialLanguageFilter,
     accessFilter,
+    levelFilter,
     privateCourseJoinCode,
     showNewCourseInvitePage,
   );

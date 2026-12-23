@@ -10061,5 +10061,7 @@
     "proGiftFromTeacher": "Kingitus sinu õpetajalt",
     "proGiftFromPangeaChat": "Kingitus Pangea Chatilt",
     "proGiftUntil": "Sinu kuni {date}",
-    "proGiftNoEnd": "Sinu jäädavalt, ilma lõppkuupäevata"
+    "proGiftNoEnd": "Sinu jäädavalt, ilma lõppkuupäevata",
+    "showAllLevels": "Näita kõiki tasemeid",
+    "noCoursesAtLevel": "Tasemel {level} pole veel kursuseid."
 }

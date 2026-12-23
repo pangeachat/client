@@ -7365,5 +7365,15 @@
     "proGiftNoEnd": "Yours to keep, with no end date",
     "@proGiftNoEnd": {
         "description": "In the notice that an account was given Pro: said in place of an end date when the gift never ends."
+    },
+    "showAllLevels": "Show all levels",
+    "noCoursesAtLevel": "No courses at {level} yet.",
+    "@noCoursesAtLevel": {
+        "type": "String",
+        "placeholders": {
+            "level": {
+                "type": "String"
+            }
+        }
     }
 }

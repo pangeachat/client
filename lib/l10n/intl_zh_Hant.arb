@@ -10170,5 +10170,7 @@
     "proGiftFromTeacher": "您的老師贈送的禮物",
     "proGiftFromPangeaChat": "Pangea Chat 贈送的禮物",
     "proGiftUntil": "您可使用至 {date}",
-    "proGiftNoEnd": "永久擁有，沒有結束日期"
+    "proGiftNoEnd": "永久擁有，沒有結束日期",
+    "showAllLevels": "顯示所有等級",
+    "noCoursesAtLevel": "{level} 尚無課程。"
 }

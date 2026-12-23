@@ -8,6 +8,7 @@ import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 import 'package:fluffychat/routes/courses/add_course_error_message.dart';
 import 'package:fluffychat/routes/courses/add_course_tile_content.dart';
 import 'package:fluffychat/routes/courses/add_course_tile_list_item.dart';
+import 'package:fluffychat/routes/courses/course_filter_row.dart';
 import 'package:fluffychat/routes/courses/course_language_filter.dart';
 import 'package:fluffychat/routes/courses/course_search_controller.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -107,13 +108,28 @@ class CourseSearchView<T> extends StatelessWidget {
                   ),
                 );
               case AsyncLoaded():
+                // An empty level is one tap from every level, which beats
+                // leaving the list (#9409). Only when nothing else narrows
+                // the list: with a name search or an access pill on, the
+                // level may not be why it is empty.
+                final level = courseSearch.levelFilter.value;
                 results = nothingFound
                     ? SliverToBoxAdapter(
-                        child: AddCourseErrorMessage(
-                          message: notFoundMessage,
-                          buttonLabel: notFoundButtonLabel,
-                          onPressed: () => courseSearch.onNotFound(context),
-                        ),
+                        child: level != null && courseSearch.levelAloneNarrows
+                            ? AddCourseErrorMessage(
+                                message: L10n.of(
+                                  context,
+                                ).noCoursesAtLevel(level.title(context)),
+                                buttonLabel: L10n.of(context).showAllLevels,
+                                onPressed: () =>
+                                    courseSearch.setLevelFilter(null),
+                              )
+                            : AddCourseErrorMessage(
+                                message: notFoundMessage,
+                                buttonLabel: notFoundButtonLabel,
+                                onPressed: () =>
+                                    courseSearch.onNotFound(context),
+                              ),
                       )
                     : SliverList.separated(
                         separatorBuilder: (_, _) => const SizedBox(height: 8.0),
@@ -163,10 +179,8 @@ class CourseSearchView<T> extends StatelessWidget {
                     sliver: SliverToBoxAdapter(
                       child: ValueListenableBuilder(
                         valueListenable: courseSearch.searchingNotifier,
-                        builder: (context, searching, _) => Row(
-                          spacing: 4.0,
-                          children: [
-                            Expanded(
+                        builder: (context, searching, _) {
+                          final languageOrSearch =
                               // The toggle button below stays mounted while the bar
                               // opens, and the filter<->bar swap is immediate. On web
                               // with the semantics tree on, removing a node near the
@@ -174,56 +188,66 @@ class CourseSearchView<T> extends StatelessWidget {
                               // button, an AnimatedSwitcher dropping its faded-out
                               // child) makes Blink drop the field's focus, leaving a
                               // bar that swallows keystrokes (#8581).
-                              child: searching
-                                  ? PangeaSearchBar(
-                                      controller: courseSearch.searchController,
-                                      labelText: labelText,
-                                      autofocus: true,
-                                      focusNode: courseSearch.focusNode,
-                                      suffixIcon: IconButton(
-                                        icon: Icon(Icons.close),
-                                        tooltip: L10n.of(context).closeSearch,
-                                        onPressed: courseSearch.stopSearching,
-                                      ),
-                                    )
-                                  : ListenableBuilder(
-                                      listenable: Listenable.merge([
-                                        courseSearch.targetLanguageFilter,
-                                        courseSearch.lockedTargetLanguage,
-                                      ]),
-                                      builder: (context, _) {
-                                        final locked = courseSearch
-                                            .lockedTargetLanguage
-                                            .value;
-                                        if (locked != null) {
-                                          final l10n = L10n.of(context);
-                                          return Text(
-                                            l10n.courseLanguageLockedTo(
-                                              locked.getDisplayName(l10n),
-                                            ),
-                                            style: theme.textTheme.bodyMedium,
-                                          );
-                                        }
-                                        return CourseLanguageFilter(
-                                          value: courseSearch
-                                              .targetLanguageFilter
-                                              .value,
-                                          onChanged: courseSearch
-                                              .setTargetLanguageFilter,
-                                        );
-                                      },
-                                    ),
+                              searching
+                              ? PangeaSearchBar(
+                                  controller: courseSearch.searchController,
+                                  labelText: labelText,
+                                  autofocus: true,
+                                  focusNode: courseSearch.focusNode,
+                                  suffixIcon: IconButton(
+                                    icon: Icon(Icons.close),
+                                    tooltip: L10n.of(context).closeSearch,
+                                    onPressed: courseSearch.stopSearching,
+                                  ),
+                                )
+                              : ListenableBuilder(
+                                  listenable: Listenable.merge([
+                                    courseSearch.targetLanguageFilter,
+                                    courseSearch.lockedTargetLanguage,
+                                  ]),
+                                  builder: (context, _) {
+                                    final locked =
+                                        courseSearch.lockedTargetLanguage.value;
+                                    if (locked != null) {
+                                      final l10n = L10n.of(context);
+                                      return Text(
+                                        l10n.courseLanguageLockedTo(
+                                          locked.getDisplayName(l10n),
+                                        ),
+                                        style: theme.textTheme.bodyMedium,
+                                      );
+                                    }
+                                    return CourseLanguageFilter(
+                                      value: courseSearch
+                                          .targetLanguageFilter
+                                          .value,
+                                      onChanged:
+                                          courseSearch.setTargetLanguageFilter,
+                                    );
+                                  },
+                                );
+                          final searchToggle = IconButton(
+                            icon: Icon(Icons.search),
+                            tooltip: L10n.of(context).search,
+                            isSelected: searching,
+                            onPressed: searching
+                                ? courseSearch.stopSearching
+                                : courseSearch.startSearching,
+                          );
+                          // The level menu stays mounted while the name
+                          // search is open, for the same focus reason as the
+                          // toggle, and so a level that is narrowing the
+                          // search stays in view.
+                          return ValueListenableBuilder(
+                            valueListenable: courseSearch.levelFilter,
+                            builder: (context, level, _) => CourseFilterRow(
+                              languageOrSearch: languageOrSearch,
+                              level: level,
+                              onLevelChanged: courseSearch.setLevelFilter,
+                              searchToggle: searchToggle,
                             ),
-                            IconButton(
-                              icon: Icon(Icons.search),
-                              tooltip: L10n.of(context).search,
-                              isSelected: searching,
-                              onPressed: searching
-                                  ? courseSearch.stopSearching
-                                  : courseSearch.startSearching,
-                            ),
-                          ],
-                        ),
+                          );
+                        },
                       ),
                     ),
                   ),

@@ -10137,5 +10137,7 @@
     "proGiftFromTeacher": "Hadiah dari guru Anda",
     "proGiftFromPangeaChat": "Hadiah dari Pangea Chat",
     "proGiftUntil": "Milik Anda hingga {date}",
-    "proGiftNoEnd": "Milik Anda selamanya, tanpa tanggal kedaluwarsa"
+    "proGiftNoEnd": "Milik Anda selamanya, tanpa tanggal kedaluwarsa",
+    "showAllLevels": "Tampilkan semua level",
+    "noCoursesAtLevel": "Belum ada kursus di level {level}."
 }

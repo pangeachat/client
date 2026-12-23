@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Tiodhlac bhon tidsear agad",
     "proGiftFromPangeaChat": "Tiodhlac bho Pangea Chat",
     "proGiftUntil": "Leatsa gu {date}",
-    "proGiftNoEnd": "Leatsa gu bràth, gun cheann-latha crìochnachaidh"
+    "proGiftNoEnd": "Leatsa gu bràth, gun cheann-latha crìochnachaidh",
+    "showAllLevels": "Seall a h-uile ìre",
+    "noCoursesAtLevel": "Chan eil cùrsaichean aig an ìre {level} fhathast."
 }

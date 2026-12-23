@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Hadiah ti guru anjeun",
     "proGiftFromPangeaChat": "Hadiah ti Pangea Chat",
     "proGiftUntil": "Anjeun gaduh dugi ka {date}",
-    "proGiftNoEnd": "Anjeun gaduh salamina, tanpa wates waktu"
+    "proGiftNoEnd": "Anjeun gaduh salamina, tanpa wates waktu",
+    "showAllLevels": "Témbongkeun sadaya tingkat",
+    "noCoursesAtLevel": "Tacan aya kursus di {level}."
 }

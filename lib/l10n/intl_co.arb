@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Un rigalu da u vostru maestru",
     "proGiftFromPangeaChat": "Un rigalu da Pangea Chat",
     "proGiftUntil": "Vostru finu à u {date}",
-    "proGiftNoEnd": "Vostru per sempre, senza data di fine"
+    "proGiftNoEnd": "Vostru per sempre, senza data di fine",
+    "showAllLevels": "Mostra tutti i livelli",
+    "noCoursesAtLevel": "Nisun corsu à u livellu {level} ancu."
 }

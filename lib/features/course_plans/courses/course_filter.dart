@@ -6,10 +6,14 @@ class CourseFilter {
   final LanguageModel? languageOfInstructions;
   final LanguageLevelTypeEnum? cefrLevel;
 
+  /// Every level but this one. Read by the quest search only.
+  final LanguageLevelTypeEnum? exceptCefrLevel;
+
   CourseFilter({
     this.targetLanguage,
     this.languageOfInstructions,
     this.cefrLevel,
+    this.exceptCefrLevel,
   });
 
   Map<String, dynamic> get whereFilter {
@@ -61,6 +65,7 @@ class CourseFilter {
       "targetLanguage": targetLanguage?.toJson(),
       "languageOfInstructions": languageOfInstructions?.toJson(),
       "cefrLevel": cefrLevel?.string,
+      "exceptCefrLevel": exceptCefrLevel?.string,
     };
   }
 
@@ -71,12 +76,14 @@ class CourseFilter {
     return other is CourseFilter &&
         other.targetLanguage == targetLanguage &&
         other.languageOfInstructions == languageOfInstructions &&
-        other.cefrLevel == cefrLevel;
+        other.cefrLevel == cefrLevel &&
+        other.exceptCefrLevel == exceptCefrLevel;
   }
 
   @override
   int get hashCode =>
       targetLanguage.hashCode ^
       languageOfInstructions.hashCode ^
-      cefrLevel.hashCode;
+      cefrLevel.hashCode ^
+      exceptCefrLevel.hashCode;
 }

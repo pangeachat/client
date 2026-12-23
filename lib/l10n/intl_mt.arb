@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Rigal mill-għalliem tiegħek",
     "proGiftFromPangeaChat": "Rigal minn Pangea Chat",
     "proGiftUntil": "Tiegħek sa {date}",
-    "proGiftNoEnd": "Tiegħek biex iżżomm, mingħajr data ta' tmiem"
+    "proGiftNoEnd": "Tiegħek biex iżżomm, mingħajr data ta' tmiem",
+    "showAllLevels": "Uri l-livelli kollha",
+    "noCoursesAtLevel": "Għad m'hemmx korsijiet fil-{level}."
 }

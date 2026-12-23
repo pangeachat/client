@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "ئوقۇتقۇچىڭىزدىن سوۋغا",
     "proGiftFromPangeaChat": "Pangea Chatتىن سوۋغا",
     "proGiftUntil": "{date} گىچە سىزنىڭ",
-    "proGiftNoEnd": "مۇددەتسىز سىزنىڭ"
+    "proGiftNoEnd": "مۇددەتسىز سىزنىڭ",
+    "showAllLevels": "ھەممە سەۋىيەلەرنى كۆرسەت",
+    "noCoursesAtLevel": "تېخى {level} سەۋىيەدە دەرس يوق."
 }

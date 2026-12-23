@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Isipho esivela kumfundisi wakho",
     "proGiftFromPangeaChat": "Isipho esivela ku-Pangea Chat",
     "proGiftUntil": "Okungokwakho kuze kube u-{date}",
-    "proGiftNoEnd": "Okungokwakho, ngaphandle kosuku lokuphela"
+    "proGiftNoEnd": "Okungokwakho, ngaphandle kosuku lokuphela",
+    "showAllLevels": "Bonisa wonke amazinga",
+    "noCoursesAtLevel": "Azikho izifundo ku-{level} okwamanje."
 }

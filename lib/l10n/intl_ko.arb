@@ -10257,5 +10257,7 @@
     "proGiftFromTeacher": "선생님으로부터의 선물",
     "proGiftFromPangeaChat": "Pangea Chat으로부터의 선물",
     "proGiftUntil": "{date}까지 이용 가능",
-    "proGiftNoEnd": "만료일 없이 계속 이용 가능"
+    "proGiftNoEnd": "만료일 없이 계속 이용 가능",
+    "showAllLevels": "모든 레벨 표시",
+    "noCoursesAtLevel": "{level} 레벨에는 아직 코스가 없습니다."
 }

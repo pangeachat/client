@@ -9673,5 +9673,7 @@
     "proGiftFromTeacher": "ཁྱེད་ཀྱི་དགེ་རྒན་གྱི་ལེགས་སྐྱེས།",
     "proGiftFromPangeaChat": "Pangea Chat ནས་བྱུང་བའི་ལེགས་སྐྱེས།",
     "proGiftUntil": "ཉིན་གྲངས་ {date} བར་ཁྱེད་ཀྱི་ཡིན།",
-    "proGiftNoEnd": "མཇུག་རྫོགས་རྒྱུ་མེད་པར་ཁྱེད་ཀྱི་ཡིན།"
+    "proGiftNoEnd": "མཇུག་རྫོགས་རྒྱུ་མེད་པར་ཁྱེད་ཀྱི་ཡིན།",
+    "showAllLevels": "རིམ་པ་ཚང་མ་མངོན་པ།",
+    "noCoursesAtLevel": "ད་ལྟ་རིམ་པ་{level}ལ་སློབ་ཚན་མེད།"
 }

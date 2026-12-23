@@ -10064,5 +10064,7 @@
     "proGiftFromTeacher": "您的老师赠送的礼物",
     "proGiftFromPangeaChat": "Pangea Chat 赠送的礼物",
     "proGiftUntil": "有效期至 {date}",
-    "proGiftNoEnd": "永久拥有，无截止日期"
+    "proGiftNoEnd": "永久拥有，无截止日期",
+    "showAllLevels": "显示所有级别",
+    "noCoursesAtLevel": "{level} 还没有课程。"
 }

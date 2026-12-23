@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Fanomezana avy amin'ny mpampianatra anao",
     "proGiftFromPangeaChat": "Fanomezana avy amin'ny Pangea Chat",
     "proGiftUntil": "Anao hatramin'ny {date}",
-    "proGiftNoEnd": "Anjaranao mandrakizay, tsy misy daty farany"
+    "proGiftNoEnd": "Anjaranao mandrakizay, tsy misy daty farany",
+    "showAllLevels": "Asehoy avokoa ny ambaratonga rehetra",
+    "noCoursesAtLevel": "Tsy misy taranja amin'ny ambaratonga {level} aloha."
 }

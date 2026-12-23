@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "Donum a magistro tuo",
     "proGiftFromPangeaChat": "Donum a Pangea Chat",
     "proGiftUntil": "Tuum usque ad {date}",
-    "proGiftNoEnd": "Tuum perpetuo, sine fine"
+    "proGiftNoEnd": "Tuum perpetuo, sine fine",
+    "showAllLevels": "Monstra omnes gradus",
+    "noCoursesAtLevel": "Nulli cursus in gradu {level} adhuc."
 }

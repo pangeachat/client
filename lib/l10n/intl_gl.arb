@@ -10064,5 +10064,7 @@
     "proGiftFromTeacher": "Un agasallo do teu profesor",
     "proGiftFromPangeaChat": "Un agasallo de Pangea Chat",
     "proGiftUntil": "Teu ata o {date}",
-    "proGiftNoEnd": "Teu para sempre, sen data de caducidade"
+    "proGiftNoEnd": "Teu para sempre, sen data de caducidade",
+    "showAllLevels": "Mostrar todos os niveis",
+    "noCoursesAtLevel": "Aínda non hai cursos en {level}."
 }

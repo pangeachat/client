@@ -2706,5 +2706,7 @@
     "proGiftFromTeacher": "កាដូពីគ្រូរបស់អ្នក",
     "proGiftFromPangeaChat": "កាដូពី Pangea Chat",
     "proGiftUntil": "ជារបស់អ្នករហូតដល់ {date}",
-    "proGiftNoEnd": "ជារបស់អ្នកជារៀងរហូត គ្មានថ្ងៃផុតកំណត់"
+    "proGiftNoEnd": "ជារបស់អ្នកជារៀងរហូត គ្មានថ្ងៃផុតកំណត់",
+    "showAllLevels": "បង្ហាញគ្រប់កម្រិត",
+    "noCoursesAtLevel": "មិនទាន់មានវគ្គសិក្សានៅកម្រិត {level} នៅឡើយទេ។"
 }

@@ -10827,5 +10827,7 @@
     "proGiftFromTeacher": "先生からのプレゼント",
     "proGiftFromPangeaChat": "Pangea Chatからのプレゼント",
     "proGiftUntil": "{date}まで有効",
-    "proGiftNoEnd": "期限なしでご利用いただけます"
+    "proGiftNoEnd": "期限なしでご利用いただけます",
+    "showAllLevels": "すべてのレベルを表示",
+    "noCoursesAtLevel": "{level}のコースはまだありません。"
 }
