@@ -89,6 +89,11 @@ class PangeaEventTypes {
   /// (managed-accounts.instructions.md).
   static const courseManagement = "pangea.course_management";
 
+  /// Whether the learner shares their analytics with a course, or who asked
+  /// them to: in their analytics room, keyed by the course's room id, written
+  /// by the chat server (course-analytics-access.instructions.md).
+  static const courseShare = "pangea.course_share";
+
   static const analyticsSettings = "pangea.analytics_settings";
 
   /// One course's Mission figures as the learner's app shows them, in their
