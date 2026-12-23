@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-23 12:45:50.122381",
+    "@@last_modified": "2026-12-23 12:48:37.910823",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10054,5 +10054,7 @@
     "activitySummaryReadingChat": "Vestluse lugemine",
     "activitySummaryCheckingGoals": "Eesmärkide kontrollimine",
     "activitySummaryCheckingAnswers": "Vastuste kontrollimine",
-    "activitySummaryWritingFeedback": "Tagasiside kirjutamine"
+    "activitySummaryWritingFeedback": "Tagasiside kirjutamine",
+    "courseLanguageLocked": "Sellele kursusele on liitunud õpilasi, seega saab selle plaani muuta ainult samas keeles teiseks plaaniks.",
+    "courseLanguageLockedTo": "Sellele kursusele on liitunud õpilasi, seega kuvatakse ainult {language} plaane."
 }

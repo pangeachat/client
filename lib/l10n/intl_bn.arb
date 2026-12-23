@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:45:48.988538",
+    "@@last_modified": "2026-12-23 12:48:35.784286",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10679,5 +10679,7 @@
     "activitySummaryReadingChat": "কথোপকথন পড়ছি",
     "activitySummaryCheckingGoals": "লক্ষ্যগুলি পরীক্ষা করছি",
     "activitySummaryCheckingAnswers": "উত্তরগুলি পরীক্ষা করছি",
-    "activitySummaryWritingFeedback": "মতামত লিখছি"
+    "activitySummaryWritingFeedback": "মতামত লিখছি",
+    "courseLanguageLocked": "শিক্ষার্থীরা এই কোর্সে যোগ দিয়েছে, তাই এর পরিকল্পনা শুধুমাত্র একই ভাষার অন্য একটিতে পরিবর্তন করা যাবে।",
+    "courseLanguageLockedTo": "শিক্ষার্থীরা এই কোর্সে যোগ দিয়েছে, তাই শুধুমাত্র {language} পরিকল্পনা দেখানো হচ্ছে।"
 }

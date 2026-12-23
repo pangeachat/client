@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-23 12:45:51.730722",
+    "@@last_modified": "2026-12-23 12:48:39.651961",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Nyeem kev sib tham",
     "activitySummaryCheckingGoals": "Tshawb xyuas lub hom phiaj",
     "activitySummaryCheckingAnswers": "Tshawb xyuas cov lus teb",
-    "activitySummaryWritingFeedback": "Sau cov lus tawm tswv yim"
+    "activitySummaryWritingFeedback": "Sau cov lus tawm tswv yim",
+    "courseLanguageLocked": "Cov tub ntxhais kawm tau koom nrog cov hoob kawm no lawm, yog li ntawd nws txoj kev npaj tsuas tuaj yeem hloov mus rau lwm qhov hauv tib hom lus xwb.",
+    "courseLanguageLockedTo": "Cov tub ntxhais kawm tau koom nrog cov hoob kawm no lawm, yog li ntawd tsuas yog {language} cov phiaj xwm thiaj raug qhia."
 }

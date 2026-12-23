@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:45:49.798174",
+    "@@last_modified": "2026-12-23 12:48:37.154743",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10996,5 +10996,7 @@
     "activitySummaryReadingChat": "Legante la konversacion",
     "activitySummaryCheckingGoals": "Kontrolante la celojn",
     "activitySummaryCheckingAnswers": "Kontrolante la respondojn",
-    "activitySummaryWritingFeedback": "Skribante la retrokuplon"
+    "activitySummaryWritingFeedback": "Skribante la retrokuplon",
+    "courseLanguageLocked": "Studentoj aliĝis al ĉi tiu kurso, do ĝia plano povas ŝanĝiĝi nur al alia en la sama lingvo.",
+    "courseLanguageLockedTo": "Studentoj aliĝis al ĉi tiu kurso, do nur {language} planoj estas montrataj."
 }

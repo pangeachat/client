@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:45:57.355058",
+    "@@last_modified": "2026-12-23 12:48:46.042037",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10149,5 +10149,7 @@
     "activitySummaryReadingChat": "உரையாடலைப் படிக்கிறது",
     "activitySummaryCheckingGoals": "இலக்குகளைச் சரிபார்க்கிறது",
     "activitySummaryCheckingAnswers": "பதில்களைச் சரிபார்க்கிறது",
-    "activitySummaryWritingFeedback": "கருத்தை எழுதுகிறது"
+    "activitySummaryWritingFeedback": "கருத்தை எழுதுகிறது",
+    "courseLanguageLocked": "மாணவர்கள் இந்தக் கல்விநெறியில் சேர்ந்துள்ளதால், இதன் திட்டம் அதே மொழியில் உள்ள வேறொரு திட்டத்திற்கு மட்டுமே மாற்றப்பட முடியும்.",
+    "courseLanguageLockedTo": "மாணவர்கள் இந்தக் கல்விநெறியில் சேர்ந்துள்ளதால், {language} திட்டங்கள் மட்டுமே காட்டப்படும்."
 }

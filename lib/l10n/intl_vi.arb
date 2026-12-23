@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:45:57.791325",
+    "@@last_modified": "2026-12-23 12:48:46.848836",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7408,5 +7408,7 @@
     "activitySummaryReadingChat": "Đang đọc cuộc trò chuyện",
     "activitySummaryCheckingGoals": "Đang kiểm tra mục tiêu",
     "activitySummaryCheckingAnswers": "Đang kiểm tra câu trả lời",
-    "activitySummaryWritingFeedback": "Đang viết phản hồi"
+    "activitySummaryWritingFeedback": "Đang viết phản hồi",
+    "courseLanguageLocked": "Học viên đã tham gia khóa học này, vì vậy gói học chỉ có thể thay đổi sang gói khác cùng ngôn ngữ.",
+    "courseLanguageLockedTo": "Học viên đã tham gia khóa học này, vì vậy chỉ hiển thị các gói học bằng tiếng {language}."
 }

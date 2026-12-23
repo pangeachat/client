@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-23 12:45:49.640563",
+    "@@last_modified": "2026-12-23 12:48:36.567624",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Leghjendu a cunversazione",
     "activitySummaryCheckingGoals": "Verifichendu l'ubbiettivi",
     "activitySummaryCheckingAnswers": "Verifichendu e risposte",
-    "activitySummaryWritingFeedback": "Scrivendu u cummentu"
+    "activitySummaryWritingFeedback": "Scrivendu u cummentu",
+    "courseLanguageLocked": "I studienti si sò uniti à stu corsu, dunque u so pianu pò cambià solu à un altru in a stessa lingua.",
+    "courseLanguageLockedTo": "I studienti si sò uniti à stu corsu, dunque solu i piani in {language} sò mustrati."
 }

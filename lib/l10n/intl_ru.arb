@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-23 12:45:56.299711",
+    "@@last_modified": "2026-12-23 12:48:44.273133",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11028,5 +11028,7 @@
     "activitySummaryReadingChat": "Чтение беседы",
     "activitySummaryCheckingGoals": "Проверка целей",
     "activitySummaryCheckingAnswers": "Проверка ответов",
-    "activitySummaryWritingFeedback": "Написание отзыва"
+    "activitySummaryWritingFeedback": "Написание отзыва",
+    "courseLanguageLocked": "К этому курсу присоединились студенты, поэтому его план можно изменить только на другой план на том же языке.",
+    "courseLanguageLockedTo": "К этому курсу присоединились студенты, поэтому отображаются только планы на {language}."
 }

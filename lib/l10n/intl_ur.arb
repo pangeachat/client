@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-23 12:45:57.840891",
+    "@@last_modified": "2026-12-23 12:48:46.585402",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "گفتگو پڑھ رہا ہے",
     "activitySummaryCheckingGoals": "اہداف کی جانچ کر رہا ہے",
     "activitySummaryCheckingAnswers": "جوابات کی جانچ کر رہا ہے",
-    "activitySummaryWritingFeedback": "تاثرات لکھ رہا ہے"
+    "activitySummaryWritingFeedback": "تاثرات لکھ رہا ہے",
+    "courseLanguageLocked": "طلباء اس کورس میں شامل ہو چکے ہیں، لہذا اس کا منصوبہ صرف اسی زبان کے کسی دوسرے منصوبے میں تبدیل ہو سکتا ہے۔",
+    "courseLanguageLockedTo": "طلباء اس کورس میں شامل ہو چکے ہیں، لہذا صرف {language} کے منصوبے دکھائے گئے ہیں۔"
 }

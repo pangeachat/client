@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-23 12:45:51.800750",
+    "@@last_modified": "2026-12-23 12:48:39.627071",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10490,5 +10490,7 @@
     "activitySummaryReadingChat": "Čitanje razgovora",
     "activitySummaryCheckingGoals": "Provjera ciljeva",
     "activitySummaryCheckingAnswers": "Provjera odgovora",
-    "activitySummaryWritingFeedback": "Pisanje povratnih informacija"
+    "activitySummaryWritingFeedback": "Pisanje povratnih informacija",
+    "courseLanguageLocked": "Učenici su se pridružili ovom tečaju, tako da se njegov plan može promijeniti samo u drugi plan na istom jeziku.",
+    "courseLanguageLockedTo": "Učenici su se pridružili ovom tečaju, tako da su prikazani samo planovi na jeziku {language}."
 }

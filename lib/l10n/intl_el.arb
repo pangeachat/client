@@ -3358,7 +3358,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-23 12:45:50.188702",
+    "@@last_modified": "2026-12-23 12:48:38.183603",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10926,5 +10926,7 @@
     "activitySummaryReadingChat": "Ανάγνωση συνομιλίας",
     "activitySummaryCheckingGoals": "Έλεγχος στόχων",
     "activitySummaryCheckingAnswers": "Έλεγχος απαντήσεων",
-    "activitySummaryWritingFeedback": "Σύνταξη σχολίων"
+    "activitySummaryWritingFeedback": "Σύνταξη σχολίων",
+    "courseLanguageLocked": "Έχουν εγγραφεί μαθητές σε αυτό το μάθημα, οπότε το πρόγραμμά του μπορεί να αλλάξει μόνο σε άλλο στην ίδια γλώσσα.",
+    "courseLanguageLockedTo": "Έχουν εγγραφεί μαθητές σε αυτό το μάθημα, οπότε εμφανίζονται μόνο προγράμματα {language}."
 }

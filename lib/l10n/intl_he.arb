@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:45:51.176956",
+    "@@last_modified": "2026-12-23 12:48:38.809740",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10965,5 +10965,7 @@
     "activitySummaryReadingChat": "קורא את השיחה",
     "activitySummaryCheckingGoals": "בודק את היעדים",
     "activitySummaryCheckingAnswers": "בודק את התשובות",
-    "activitySummaryWritingFeedback": "כותב את המשוב"
+    "activitySummaryWritingFeedback": "כותב את המשוב",
+    "courseLanguageLocked": "סטודנטים הצטרפו לקורס זה, ולכן התוכנית שלו יכולה להשתנות רק לתוכנית אחרת באותה שפה.",
+    "courseLanguageLockedTo": "סטודנטים הצטרפו לקורס זה, ולכן מוצגות רק תוכניות ב{language}."
 }

@@ -7325,5 +7325,16 @@
     "botCallMicrophoneOffWeb": "To call Pangea Bot, allow the microphone for this site in your browser's settings. Then try again.",
     "@botCallMicrophoneOffWeb": {
         "description": "Shown in a web browser when the learner calls Pangea Bot with the microphone not allowed."
+    },
+    "courseLanguageLocked": "Students have joined this course, so its plan can only change to another one in the same language.",
+    "@courseLanguageLocked": {},
+    "courseLanguageLockedTo": "Students have joined this course, so only {language} plans are shown.",
+    "@courseLanguageLockedTo": {
+        "description": "Shown above the list of course plans when a teacher changes the plan of a course that has students. language is the name of the course's language.",
+        "placeholders": {
+            "language": {
+                "type": "String"
+            }
+        }
     }
 }

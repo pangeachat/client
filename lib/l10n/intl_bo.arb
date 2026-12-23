@@ -2880,7 +2880,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-23 12:45:49.075621",
+    "@@last_modified": "2026-12-23 12:48:36.338996",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9666,5 +9666,7 @@
     "activitySummaryReadingChat": "ཁ་བརྡ་ཀློག་བཞིན་པ།",
     "activitySummaryCheckingGoals": "དམིགས་ཡུལ་ཞིབ་བཤེར་བྱེད་བཞིན་པ།",
     "activitySummaryCheckingAnswers": "ལན་ལ་ཞིབ་བཤེར་བྱེད་བཞིན་པ།",
-    "activitySummaryWritingFeedback": "ལན་འདེབས་འབྲི་བཞིན་པ།"
+    "activitySummaryWritingFeedback": "ལན་འདེབས་འབྲི་བཞིན་པ།",
+    "courseLanguageLocked": "སློབ་མ་ཚོས་སློབ་ཚན་འདིར་ཞུགས་ཟིན་པས། དེའི་འཆར་གཞི་སྐད་ཡིག་གཅིག་པའི་ནང་དུ་མ་གཏོགས་བསྒྱུར་མི་ཆོག",
+    "courseLanguageLockedTo": "སློབ་མ་ཚོས་སློབ་ཚན་འདིར་ཞུགས་ཟིན་པས། {language} འཆར་གཞི་ཁོ་ན་བསྟན་ཡོད།"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-23 12:45:54.391694",
+    "@@last_modified": "2026-12-23 12:48:42.134435",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "സംഭാഷണം വായിക്കുന്നു",
     "activitySummaryCheckingGoals": "ലക്ഷ്യങ്ങൾ പരിശോധിക്കുന്നു",
     "activitySummaryCheckingAnswers": "ഉത്തരങ്ങൾ പരിശോധിക്കുന്നു",
-    "activitySummaryWritingFeedback": "ഫീഡ്‌ബാക്ക് എഴുതുന്നു"
+    "activitySummaryWritingFeedback": "ഫീഡ്‌ബാക്ക് എഴുതുന്നു",
+    "courseLanguageLocked": "വിദ്യാർത്ഥികൾ ഈ കോഴ്സിൽ ചേർന്നിട്ടുള്ളതിനാൽ, ഇതിന്റെ പ്ലാൻ അതേ ഭാഷയിലുള്ള മറ്റൊന്നിലേക്ക് മാത്രമേ മാറ്റാൻ കഴിയൂ.",
+    "courseLanguageLockedTo": "വിദ്യാർത്ഥികൾ ഈ കോഴ്സിൽ ചേർന്നിട്ടുള്ളതിനാൽ, {language} പ്ലാനുകൾ മാത്രമേ കാണിക്കൂ."
 }

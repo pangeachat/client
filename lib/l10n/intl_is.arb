@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-23 12:45:52.532724",
+    "@@last_modified": "2026-12-23 12:48:40.034410",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Les samtalið",
     "activitySummaryCheckingGoals": "Athuga markmiðin",
     "activitySummaryCheckingAnswers": "Athuga svörin",
-    "activitySummaryWritingFeedback": "Skrifa endurgjöfina"
+    "activitySummaryWritingFeedback": "Skrifa endurgjöfina",
+    "courseLanguageLocked": "Nemendur hafa gengið í þetta námskeið, svo aðeins er hægt að breyta áætlun þess í aðra á sama tungumáli.",
+    "courseLanguageLockedTo": "Nemendur hafa gengið í þetta námskeið, svo aðeins {language} áætlanir eru sýndar."
 }

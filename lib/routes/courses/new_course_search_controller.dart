@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/course_plans/courses/course_filter.dart';
+import 'package:fluffychat/features/course_plans/courses/course_language_lock.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_client_extension.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_model.dart';
 import 'package:fluffychat/features/navigation/route_paths.dart';
@@ -27,6 +28,22 @@ class NewCourseSearchController
 
   NewCourseSearchController({required this.client, this.spaceId})
     : super(getCourseName: (c) => c.title);
+
+  /// Whether the course being changed has been checked for the language it is
+  /// held to. Kept only once the check succeeds, so Try again repeats one that
+  /// failed.
+  bool _languageLockChecked = false;
+
+  /// Holds the search to the course's language when "Change course" may not
+  /// leave it ([CourseLanguageLock.lockedCourseLanguage]). Creating a course
+  /// has no space, and nothing to hold.
+  Future<void> _applyCourseLanguageLock() async {
+    final spaceId = this.spaceId;
+    if (_languageLockChecked || spaceId == null) return;
+    final locked = await client.getRoomById(spaceId)?.lockedCourseLanguage();
+    _languageLockChecked = true;
+    if (locked != null) lockTargetLanguage(locked);
+  }
 
   int _currentPage = 1;
   List<CoursePlanModel> _accumulatedCourses = [];
@@ -149,6 +166,8 @@ class NewCourseSearchController
   @override
   Future<void> fetchAndAppend(int generation) async {
     try {
+      await _applyCourseLanguageLock();
+      if (disposed || loadGeneration != generation) return;
       // world_v2: the picker lists v3 quest-plans only — the v1 course-plans
       // collection is retired. [QuestPlansRepo] adapts each quest into a
       // synthesized [CoursePlanModel] so the existing card / chip / detail UI

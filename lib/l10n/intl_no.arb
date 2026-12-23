@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-23 12:45:55.200796",
+    "@@last_modified": "2026-12-23 12:48:43.146214",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Leser samtalen",
     "activitySummaryCheckingGoals": "Sjekker målene",
     "activitySummaryCheckingAnswers": "Sjekker svarene",
-    "activitySummaryWritingFeedback": "Skriver tilbakemeldingen"
+    "activitySummaryWritingFeedback": "Skriver tilbakemeldingen",
+    "courseLanguageLocked": "Elever har blitt med på dette kurset, så planen kan bare endres til en annen på samme språk.",
+    "courseLanguageLockedTo": "Elever har blitt med på dette kurset, så bare {language}-planer vises."
 }

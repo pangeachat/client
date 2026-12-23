@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-23 12:45:54.678081",
+    "@@last_modified": "2026-12-23 12:48:42.675456",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Membaca perbualan",
     "activitySummaryCheckingGoals": "Menyemak matlamat",
     "activitySummaryCheckingAnswers": "Menyemak jawapan",
-    "activitySummaryWritingFeedback": "Menulis maklum balas"
+    "activitySummaryWritingFeedback": "Menulis maklum balas",
+    "courseLanguageLocked": "Pelajar telah menyertai kursus ini, jadi rancangannya hanya boleh ditukar kepada yang lain dalam bahasa yang sama.",
+    "courseLanguageLockedTo": "Pelajar telah menyertai kursus ini, jadi hanya rancangan {language} yang dipaparkan."
 }

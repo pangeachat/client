@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-23 12:45:51.336162",
+    "@@last_modified": "2026-12-23 12:48:38.869157",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "વાતચીત વાંચી રહ્યા છીએ",
     "activitySummaryCheckingGoals": "લક્ષ્યો તપાસી રહ્યા છીએ",
     "activitySummaryCheckingAnswers": "જવાબો તપાસી રહ્યા છીએ",
-    "activitySummaryWritingFeedback": "પ્રતિસાદ લખી રહ્યા છીએ"
+    "activitySummaryWritingFeedback": "પ્રતિસાદ લખી રહ્યા છીએ",
+    "courseLanguageLocked": "વિદ્યાર્થીઓ આ કોર્સમાં જોડાયા છે, તેથી તેની યોજના ફક્ત તે જ ભાષામાં બીજી યોજનામાં બદલી શકાય છે.",
+    "courseLanguageLockedTo": "વિદ્યાર્થીઓ આ કોર્સમાં જોડાયા છે, તેથી ફક્ત {language} યોજનાઓ બતાવવામાં આવી છે."
 }

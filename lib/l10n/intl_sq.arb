@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-23 12:45:56.743105",
+    "@@last_modified": "2026-12-23 12:48:45.621092",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Po lexoj bisedën",
     "activitySummaryCheckingGoals": "Po kontrolloj qëllimet",
     "activitySummaryCheckingAnswers": "Po kontrolloj përgjigjet",
-    "activitySummaryWritingFeedback": "Po shkruaj komente"
+    "activitySummaryWritingFeedback": "Po shkruaj komente",
+    "courseLanguageLocked": "Studentët i janë bashkuar këtij kursi, kështu që plani i tij mund të ndryshojë vetëm në një tjetër në të njëjtën gjuhë.",
+    "courseLanguageLockedTo": "Studentët i janë bashkuar këtij kursi, kështu që shfaqen vetëm planet {language}."
 }

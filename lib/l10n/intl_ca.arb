@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:45:49.430579",
+    "@@last_modified": "2026-12-23 12:48:36.543913",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10184,5 +10184,7 @@
     "activitySummaryReadingChat": "Llegint la conversa",
     "activitySummaryCheckingGoals": "Comprovant els objectius",
     "activitySummaryCheckingAnswers": "Comprovant les respostes",
-    "activitySummaryWritingFeedback": "Escrivint els comentaris"
+    "activitySummaryWritingFeedback": "Escrivint els comentaris",
+    "courseLanguageLocked": "Els estudiants s'han unit a aquest curs, de manera que el seu pla només pot canviar a un altre en el mateix idioma.",
+    "courseLanguageLockedTo": "Els estudiants s'han unit a aquest curs, de manera que només es mostren els plans de {language}."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-23 12:45:52.867917",
+    "@@last_modified": "2026-12-23 12:48:40.678524",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Maca pacelathon",
     "activitySummaryCheckingGoals": "Mriksa tujuan",
     "activitySummaryCheckingAnswers": "Mriksa wangsulan",
-    "activitySummaryWritingFeedback": "Nulis tanggapan"
+    "activitySummaryWritingFeedback": "Nulis tanggapan",
+    "courseLanguageLocked": "Murid wis gabung kursus iki, dadi rencanane mung bisa diganti menyang liyane ing basa sing padha.",
+    "courseLanguageLockedTo": "Murid wis gabung kursus iki, dadi mung rencana {language} sing ditampilake."
 }

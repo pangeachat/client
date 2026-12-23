@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:45:55.482933",
+    "@@last_modified": "2026-12-23 12:48:43.167543",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10057,5 +10057,7 @@
     "activitySummaryReadingChat": "Gesprek lezen",
     "activitySummaryCheckingGoals": "Doelen controleren",
     "activitySummaryCheckingAnswers": "Antwoorden controleren",
-    "activitySummaryWritingFeedback": "Feedback schrijven"
+    "activitySummaryWritingFeedback": "Feedback schrijven",
+    "courseLanguageLocked": "Er hebben studenten deelgenomen aan deze cursus, dus het lesplan kan alleen worden gewijzigd naar een ander lesplan in dezelfde taal.",
+    "courseLanguageLockedTo": "Er hebben studenten deelgenomen aan deze cursus, dus alleen {language}-lesplannen worden weergegeven."
 }

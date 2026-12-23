@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-23 12:45:48.820628",
+    "@@last_modified": "2026-12-23 12:48:35.702544",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Čitanje razgovora",
     "activitySummaryCheckingGoals": "Provjera ciljeva",
     "activitySummaryCheckingAnswers": "Provjera odgovora",
-    "activitySummaryWritingFeedback": "Pisanje povratnih informacija"
+    "activitySummaryWritingFeedback": "Pisanje povratnih informacija",
+    "courseLanguageLocked": "Učenici su se pridružili ovom kursu, tako da se njegov plan može promijeniti samo u drugi na istom jeziku.",
+    "courseLanguageLockedTo": "Učenici su se pridružili ovom kursu, tako da su prikazani samo planovi za {language}."
 }

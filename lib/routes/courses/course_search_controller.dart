@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/languages/language_model.dart';
@@ -19,6 +20,13 @@ abstract class CourseSearchController<T> {
   final CoursesLoader<T> _filteredCoursesLoader = CoursesLoader(AsyncLoading());
 
   final ValueNotifier<LanguageModel?> _targetLanguageFilter = ValueNotifier(
+    null,
+  );
+
+  /// The one language this search is held to, or null when the language
+  /// filter is the user's to change. While it is set the view shows it in
+  /// place of the filter, and [setTargetLanguageFilter] changes nothing.
+  final ValueNotifier<LanguageModel?> _lockedTargetLanguage = ValueNotifier(
     null,
   );
 
@@ -55,6 +63,7 @@ abstract class CourseSearchController<T> {
     _focusNode.dispose();
     _debounce?.cancel();
     _targetLanguageFilter.dispose();
+    _lockedTargetLanguage.dispose();
     _loadingMore.dispose();
   }
 
@@ -65,6 +74,17 @@ abstract class CourseSearchController<T> {
 
   ValueNotifier<LanguageModel?> get targetLanguageFilter =>
       _targetLanguageFilter;
+
+  ValueListenable<LanguageModel?> get lockedTargetLanguage =>
+      _lockedTargetLanguage;
+
+  /// Holds the search to [language]. A load already running reads the filter
+  /// after this, so it needs no reload.
+  void lockTargetLanguage(LanguageModel language) {
+    if (_disposed) return;
+    _targetLanguageFilter.value = language;
+    _lockedTargetLanguage.value = language;
+  }
 
   ValueNotifier<AsyncState<List<T>>> get filteredCoursesLoader =>
       _filteredCoursesLoader;
@@ -103,6 +123,7 @@ abstract class CourseSearchController<T> {
   void setFullyLoaded(bool value) => _fullyLoaded = value;
 
   void setTargetLanguageFilter(LanguageModel? language) {
+    if (_lockedTargetLanguage.value != null) return;
     if (_targetLanguageFilter.value == language) return;
     _targetLanguageFilter.value = language;
     reload();

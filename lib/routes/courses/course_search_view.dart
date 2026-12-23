@@ -85,10 +85,23 @@ class CourseSearchView<T> extends StatelessWidget {
                                 onPressed: courseSearch.stopSearching,
                               ),
                             )
-                          : ValueListenableBuilder(
-                              valueListenable:
-                                  courseSearch.targetLanguageFilter,
-                              builder: (context, value, _) {
+                          : ListenableBuilder(
+                              listenable: Listenable.merge([
+                                courseSearch.targetLanguageFilter,
+                                courseSearch.lockedTargetLanguage,
+                              ]),
+                              builder: (context, _) {
+                                final locked =
+                                    courseSearch.lockedTargetLanguage.value;
+                                if (locked != null) {
+                                  final l10n = L10n.of(context);
+                                  return Text(
+                                    l10n.courseLanguageLockedTo(
+                                      locked.getDisplayName(l10n),
+                                    ),
+                                    style: theme.textTheme.bodyMedium,
+                                  );
+                                }
                                 return CourseLanguageFilter(
                                   value:
                                       courseSearch.targetLanguageFilter.value,

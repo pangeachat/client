@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-23 12:45:55.339298",
+    "@@last_modified": "2026-12-23 12:48:43.792623",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Kuwerenga macheza",
     "activitySummaryCheckingGoals": "Kuyang'ana zolinga",
     "activitySummaryCheckingAnswers": "Kuyang'ana mayankho",
-    "activitySummaryWritingFeedback": "Kulemba ndemanga"
+    "activitySummaryWritingFeedback": "Kulemba ndemanga",
+    "courseLanguageLocked": "Ophunzira alowa nawo maphunzirowa, kotero dongosolo lake likhoza kusinthidwa kukhala lina la chilankhulo chomwecho.",
+    "courseLanguageLockedTo": "Ophunzira alowa nawo maphunzirowa, kotero mapulani a {language} okha ndi omwe akuwonetsedwa."
 }

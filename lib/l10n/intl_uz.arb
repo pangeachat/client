@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-23 12:45:58.007618",
+    "@@last_modified": "2026-12-23 12:48:46.803973",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10061,5 +10061,7 @@
     "activitySummaryReadingChat": "Suhbatni o'qish",
     "activitySummaryCheckingGoals": "Maqsadlarni tekshirish",
     "activitySummaryCheckingAnswers": "Javoblarni tekshirish",
-    "activitySummaryWritingFeedback": "Fikr-mulohaza yozish"
+    "activitySummaryWritingFeedback": "Fikr-mulohaza yozish",
+    "courseLanguageLocked": "Ushbu kursga talabalar qoʻshilgan, shuning uchun uning rejasi faqat shu tildagi boshqa rejaga oʻzgartirilishi mumkin.",
+    "courseLanguageLockedTo": "Ushbu kursga talabalar qoʻshilgan, shuning uchun faqat {language} rejalari koʻrsatiladi."
 }

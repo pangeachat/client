@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:45:55.990217",
+    "@@last_modified": "2026-12-23 12:48:43.830681",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10057,5 +10057,7 @@
     "activitySummaryReadingChat": "Lendo a conversa",
     "activitySummaryCheckingGoals": "Verificando as metas",
     "activitySummaryCheckingAnswers": "Verificando as respostas",
-    "activitySummaryWritingFeedback": "Escrevendo o feedback"
+    "activitySummaryWritingFeedback": "Escrevendo o feedback",
+    "courseLanguageLocked": "Alunos entraram neste curso, então seu plano só pode ser alterado para outro no mesmo idioma.",
+    "courseLanguageLockedTo": "Alunos entraram neste curso, então apenas planos em {language} são exibidos."
 }

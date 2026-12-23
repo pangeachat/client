@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-23 12:45:53.577119",
+    "@@last_modified": "2026-12-23 12:48:41.458473",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Sermonem legens",
     "activitySummaryCheckingGoals": "Proposita recognoscens",
     "activitySummaryCheckingAnswers": "Responsiones recognoscens",
-    "activitySummaryWritingFeedback": "Responsionem scribens"
+    "activitySummaryWritingFeedback": "Responsionem scribens",
+    "courseLanguageLocked": "Discipuli huic cursu se coniunxerunt, ergo eius consilium solum in aliud eiusdem linguae mutari potest.",
+    "courseLanguageLockedTo": "Discipuli huic cursu se coniunxerunt, ergo solum consilia {language} ostenduntur."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-23 12:45:49.042040",
+    "@@last_modified": "2026-12-23 12:48:35.828590",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "ውይይቱን በማንበብ ላይ",
     "activitySummaryCheckingGoals": "ግብን በመፈተሽ ላይ",
     "activitySummaryCheckingAnswers": "መልሶችን በመፈተሽ ላይ",
-    "activitySummaryWritingFeedback": "ግብረመልስ በመጻፍ ላይ"
+    "activitySummaryWritingFeedback": "ግብረመልስ በመጻፍ ላይ",
+    "courseLanguageLocked": "ተማሪዎች ይህንን ኮርስ ተቀላቅለዋል፣ ስለዚህ እቅዱ ወደ ሌላ ተመሳሳይ ቋንቋ ብቻ ሊቀየር ይችላል።",
+    "courseLanguageLockedTo": "ተማሪዎች ይህንን ኮርስ ተቀላቅለዋል፣ ስለዚህ የ{language} እቅዶች ብቻ ይታያሉ።"
 }

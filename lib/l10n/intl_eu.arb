@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-23 12:45:50.485830",
+    "@@last_modified": "2026-12-23 12:48:37.647081",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10057,5 +10057,7 @@
     "activitySummaryReadingChat": "Elkarrizketa irakurtzen",
     "activitySummaryCheckingGoals": "Helburuak egiaztatzen",
     "activitySummaryCheckingAnswers": "Erantzunak egiaztatzen",
-    "activitySummaryWritingFeedback": "Iritzia idazten"
+    "activitySummaryWritingFeedback": "Iritzia idazten",
+    "courseLanguageLocked": "Ikasleak batu dira ikastaro honetara, beraz, bere plana hizkuntza bereko beste batera bakarrik alda daiteke.",
+    "courseLanguageLockedTo": "Ikasleak batu dira ikastaro honetara, beraz, {language} planak bakarrik erakusten dira."
 }

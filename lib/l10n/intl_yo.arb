@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-23 12:45:58.620660",
+    "@@last_modified": "2026-12-23 12:48:47.447449",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Kíkà ìjíròrò náà",
     "activitySummaryCheckingGoals": "Ṣíṣàyẹ̀wò àwọn àfojúsùn",
     "activitySummaryCheckingAnswers": "Ṣíṣàyẹ̀wò àwọn ìdáhùn",
-    "activitySummaryWritingFeedback": "Kíkọ ìdáhùn padà"
+    "activitySummaryWritingFeedback": "Kíkọ ìdáhùn padà",
+    "courseLanguageLocked": "Àwọn akẹ́kọ̀ọ́ ti darapọ̀ mọ́ ìkẹ́kọ̀ọ́ yìí, nítorí náà ètò rẹ̀ lè yí padà sí èyí mìíràn nínú èdè kan náà.",
+    "courseLanguageLockedTo": "Àwọn akẹ́kọ̀ọ́ ti darapọ̀ mọ́ ìkẹ́kọ̀ọ́ yìí, nítorí náà àwọn ètò {language} nìkan ni a fi hàn."
 }

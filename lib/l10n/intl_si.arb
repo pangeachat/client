@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-23 12:45:56.561669",
+    "@@last_modified": "2026-12-23 12:48:44.662751",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "සංවාදය කියවමින්",
     "activitySummaryCheckingGoals": "ඉලක්ක පරීක්ෂා කරමින්",
     "activitySummaryCheckingAnswers": "පිළිතුරු පරීක්ෂා කරමින්",
-    "activitySummaryWritingFeedback": "ප්‍රතිපෝෂණ ලියමින්"
+    "activitySummaryWritingFeedback": "ප්‍රතිපෝෂණ ලියමින්",
+    "courseLanguageLocked": "සිසුන් මෙම පාඨමාලාවට සම්බන්ධ වී ඇති බැවින්, එහි සැලැස්ම වෙනස් කළ හැක්කේ එකම භාෂාවෙන් ඇති වෙනත් සැලැස්මකට පමණි.",
+    "courseLanguageLockedTo": "සිසුන් මෙම පාඨමාලාවට සම්බන්ධ වී ඇති බැවින්, {language} සැලසුම් පමණක් පෙන්වනු ලැබේ."
 }

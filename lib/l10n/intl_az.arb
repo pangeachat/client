@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-23 12:45:49.008120",
+    "@@last_modified": "2026-12-23 12:48:36.229367",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Söhbət oxunur",
     "activitySummaryCheckingGoals": "Məqsədlər yoxlanılır",
     "activitySummaryCheckingAnswers": "Cavablar yoxlanılır",
-    "activitySummaryWritingFeedback": "Rəy yazılır"
+    "activitySummaryWritingFeedback": "Rəy yazılır",
+    "courseLanguageLocked": "Tələbələr bu kursa qoşulublar, ona görə də onun planı yalnız eyni dildə başqa bir planla dəyişdirilə bilər.",
+    "courseLanguageLockedTo": "Tələbələr bu kursa qoşulublar, ona görə də yalnız {language} planları göstərilir."
 }

@@ -3051,7 +3051,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-23 12:45:52.384514",
+    "@@last_modified": "2026-12-23 12:48:40.081134",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10683,5 +10683,7 @@
     "activitySummaryReadingChat": "Leciente li conversation",
     "activitySummaryCheckingGoals": "Verificante li scopes",
     "activitySummaryCheckingAnswers": "Verificante li responses",
-    "activitySummaryWritingFeedback": "Scriente li retroaction"
+    "activitySummaryWritingFeedback": "Scriente li retroaction",
+    "courseLanguageLocked": "Studentes ha associat se a ti-ci cursu, dunc su plan posse solmen esser changeat a un altri in li sam lingue.",
+    "courseLanguageLockedTo": "Studentes ha associat se a ti-ci cursu, dunc solmen planes in {language} es monstrat."
 }

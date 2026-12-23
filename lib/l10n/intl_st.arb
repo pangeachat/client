@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-23 12:45:57.122447",
+    "@@last_modified": "2026-12-23 12:48:45.616161",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Ho bala moqoqo",
     "activitySummaryCheckingGoals": "Ho hlahloba lipakane",
     "activitySummaryCheckingAnswers": "Ho hlahloba likarabo",
-    "activitySummaryWritingFeedback": "Ho ngola maikutlo"
+    "activitySummaryWritingFeedback": "Ho ngola maikutlo",
+    "courseLanguageLocked": "Baithuti ba kene thupelong ena, kahoo moralo oa eona o ka fetoha feela ho o mong oa puo e tšoanang.",
+    "courseLanguageLockedTo": "Baithuti ba kene thupelong ena, kahoo ho bontšoa merero ea {language} feela."
 }

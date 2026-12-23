@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-23 12:45:52.762396",
+    "@@last_modified": "2026-12-23 12:48:40.734235",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "Сөйлесуді оқу",
     "activitySummaryCheckingGoals": "Мақсаттарды тексеру",
     "activitySummaryCheckingAnswers": "Жауаптарды тексеру",
-    "activitySummaryWritingFeedback": "Кері байланыс жазу"
+    "activitySummaryWritingFeedback": "Кері байланыс жазу",
+    "courseLanguageLocked": "Бұл курсқа студенттер қосылған, сондықтан оның жоспары тек сол тілдегі басқа жоспарға өзгере алады.",
+    "courseLanguageLockedTo": "Бұл курсқа студенттер қосылған, сондықтан тек {language} жоспарлары көрсетіледі."
 }

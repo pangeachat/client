@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-23 12:45:57.804290",
+    "@@last_modified": "2026-12-23 12:48:46.404514",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10057,5 +10057,7 @@
     "activitySummaryReadingChat": "Читання розмови",
     "activitySummaryCheckingGoals": "Перевірка цілей",
     "activitySummaryCheckingAnswers": "Перевірка відповідей",
-    "activitySummaryWritingFeedback": "Написання відгуку"
+    "activitySummaryWritingFeedback": "Написання відгуку",
+    "courseLanguageLocked": "До цього курсу приєдналися студенти, тому його план можна змінити лише на інший план тією ж мовою.",
+    "courseLanguageLockedTo": "До цього курсу приєдналися студенти, тому відображаються лише плани {language}."
 }

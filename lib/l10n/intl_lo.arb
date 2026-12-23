@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-23 12:45:53.832928",
+    "@@last_modified": "2026-12-23 12:48:41.730196",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2699,5 +2699,7 @@
     "activitySummaryReadingChat": "ກຳລັງອ່ານການສົນທະນາ",
     "activitySummaryCheckingGoals": "ກຳລັງກວດສອບເປົ້າໝາຍ",
     "activitySummaryCheckingAnswers": "ກຳລັງກວດສອບຄຳຕອບ",
-    "activitySummaryWritingFeedback": "ກຳລັງຂຽນຄຳຕິຊົມ"
+    "activitySummaryWritingFeedback": "ກຳລັງຂຽນຄຳຕິຊົມ",
+    "courseLanguageLocked": "ນັກຮຽນໄດ້ເຂົ້າຮ່ວມຫຼັກສູດນີ້ແລ້ວ, ດັ່ງນັ້ນແຜນການຂອງມັນສາມາດປ່ຽນເປັນແຜນອື່ນໃນພາສາດຽວກັນເທົ່ານັ້ນ.",
+    "courseLanguageLockedTo": "ນັກຮຽນໄດ້ເຂົ້າຮ່ວມຫຼັກສູດນີ້ແລ້ວ, ດັ່ງນັ້ນຈຶ່ງສະແດງແຜນການ {language} ເທົ່ານັ້ນ."
 }
