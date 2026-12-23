@@ -3485,7 +3485,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-21 16:04:33.046486",
+    "@@last_modified": "2026-12-21 14:04:02.775294",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}

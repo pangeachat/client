@@ -2042,7 +2042,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-21 16:04:33.315141",
+    "@@last_modified": "2026-12-21 14:04:03.378974",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}

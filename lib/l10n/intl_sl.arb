@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-21 16:04:39.987833",
+    "@@last_modified": "2026-12-21 14:04:12.543607",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}

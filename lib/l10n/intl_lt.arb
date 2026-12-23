@@ -2926,7 +2926,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-21 16:04:37.268003",
+    "@@last_modified": "2026-12-21 14:04:08.382226",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}

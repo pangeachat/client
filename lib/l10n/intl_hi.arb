@@ -3052,7 +3052,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-21 16:04:34.162767",
+    "@@last_modified": "2026-12-21 14:04:04.213764",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}

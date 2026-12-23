@@ -3052,7 +3052,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-22 13:39:39.475307",
+    "@@last_modified": "2026-12-21 14:04:06.034653",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
