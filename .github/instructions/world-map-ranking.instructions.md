@@ -23,6 +23,7 @@ One score ranks every activity. Score never hides or locks anything; it decides 
 | Dismissed | −0.5 | its card was [closed](world-map-pins.instructions.md#closing-a-card) in the last ten minutes |
 | First map | −2 | a learner who has finished nothing, on the world map, for an activity with three or more roles and no live session |
 
+- Joinable carries the largest weight, because joining someone is more social and easier than starting alone.
 - At most one of joinable and ongoing applies. The gap between them sets how far the map favours joining others over resuming.
 - The first-map term exists because a new learner alone cannot start an activity the bot cannot fill. It never applies in a course, whose author chose its activities.
 - Ratings only reorder. They show on the activity's page, not on pins.

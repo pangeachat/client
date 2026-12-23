@@ -37,6 +37,8 @@ The bot fills one role, so an activity needs one person fewer than its roles. An
 
 ## Played stamps
 
+Finished activities leave a trail of gold stamps around the world.
+
 - Finished means XP from a saved session in the learner's current language, the rule every [completed stamp](activities.instructions.md#activity-cards) follows. It does not mean every goal earned: the trail records what the learner did.
 - With nothing live, the stamp is the activity's pin, reduced at dot size to a gold ring round a check. It never becomes a card.
 - With a live session, the pin shows the live state. Its card wears the stamp and the learner's XP; its mid pin and dot carry no played mark.
