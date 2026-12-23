@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-21 14:04:07.417574",
+    "@@last_modified": "2026-12-22 19:10:49.224133",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Бул талкууга кошула албайсыз.",
     "discussionJoinArriving": "Сиз кирдиңиз! Талкуу келээри менен ачылат.",
     "roleplayLabel": "Ролдук оюн",
-    "canDoAnalyticsTooltipBody": "Ар бир {canDo} өз иш-аракеттеринен жана практикасынан XP менен толот. Толук {canDo} жылдызга ээ болот.",
+    "canDoAnalyticsTooltipBody": "Иш-аракеттер жана машыгуулар XP кошот.\n{canDo} боюнча 1000 XP 1 жылдызга ээ болот.",
     "canDoStarListLabel": "{canDos} жана сакталган иш-аракеттер",
     "canDoNofM": "{canDo} {count} ичинен {index}",
     "xpOfThresholdTowardCanDo": "Бул {canDo} үчүн {threshold} XP ичинен {xp} XP",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "Бул сессиядагы бардыгынын XP упайлары",
     "sessionXpBoardTitle": "Бул сессиядагы XP упайлары",
     "sessionXpNotShown": "XP упайлары көрсөтүлгөн жок",
-    "sessionXpBoardLoadFailed": "Баардыгынын XP упайларын жүктөй алган жокпуз. Ар бир окуучунун упайы көбөйгөндө көрсөтүлөт."
+    "sessionXpBoardLoadFailed": "Баардыгынын XP упайларын жүктөй алган жокпуз. Ар бир окуучунун упайы көбөйгөндө көрсөтүлөт.",
+    "goalMet": "Максат аткарылды"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-21 14:04:03.626746",
+    "@@last_modified": "2026-12-22 19:10:47.764831",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -9840,7 +9840,7 @@
     "discussionRemoved": "Non podes unirte a este debate.",
     "discussionJoinArriving": "Xa estás dentro! O debate abrirase en canto chegue.",
     "roleplayLabel": "Roleplay",
-    "canDoAnalyticsTooltipBody": "Cada {canDo} énchese de XP das súas actividades e prácticas. Un {canDo} completo gaña unha estrela.",
+    "canDoAnalyticsTooltipBody": "As actividades e a práctica engaden XP.\n1.000 XP nun {canDo} gañan 1 estrela.",
     "canDoStarListLabel": "{canDos} e actividades gardadas",
     "canDoNofM": "{canDo} {index} de {count}",
     "xpOfThresholdTowardCanDo": "{xp} de {threshold} XP para este {canDo}",
@@ -10052,5 +10052,6 @@
     "sessionXpBoardOpen": "XP de todos nesta sesión",
     "sessionXpBoardTitle": "XP desta sesión",
     "sessionXpNotShown": "Non se mostra XP",
-    "sessionXpBoardLoadFailed": "Non se puido cargar o XP de todos. O de cada alumno aparece unha vez que gaña máis."
+    "sessionXpBoardLoadFailed": "Non se puido cargar o XP de todos. O de cada alumno aparece unha vez que gaña máis.",
+    "goalMet": "Obxectivo acadado"
 }

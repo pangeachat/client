@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 14:04:13.307604",
+    "@@last_modified": "2026-12-22 19:10:49.133825",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10783,7 +10783,7 @@
     "discussionRemoved": "Ne možete se pridružiti ovoj diskusiji.",
     "discussionJoinArriving": "Ušli ste! Diskusija će se otvoriti čim stigne.",
     "roleplayLabel": "Igranje uloga",
-    "canDoAnalyticsTooltipBody": "Svaki {canDo} se popunjava XP-om iz aktivnosti i vežbanja. Pun {canDo} donosi zvezdicu.",
+    "canDoAnalyticsTooltipBody": "Aktivnosti i vežbanje dodaju XP.\n1.000 XP na {canDo} donosi 1 zvezdicu.",
     "canDoStarListLabel": "{canDos} i sačuvane aktivnosti",
     "canDoNofM": "{canDo} {index} od {count}",
     "xpOfThresholdTowardCanDo": "{xp} od {threshold} XP-a za ovaj {canDo}",
@@ -10995,5 +10995,6 @@
     "sessionXpBoardOpen": "XP svih u ovoj sesiji",
     "sessionXpBoardTitle": "XP u ovoj sesiji",
     "sessionXpNotShown": "Nema prikazanog XP-a",
-    "sessionXpBoardLoadFailed": "Nije bilo moguće učitati XP svih. XP svakog učenika se prikazuje kada zaradi više."
+    "sessionXpBoardLoadFailed": "Nije bilo moguće učitati XP svih. XP svakog učenika se prikazuje kada zaradi više.",
+    "goalMet": "Cilj ispunjen"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-21 14:04:03.545392",
+    "@@last_modified": "2026-12-22 19:10:47.742823",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Jo kinne net meidwaan oan dizze diskusje.",
     "discussionJoinArriving": "Jo binne deryn! De diskusje sil iepenje sa gau as it oankomt.",
     "roleplayLabel": "Rollespul",
-    "canDoAnalyticsTooltipBody": "Elke {canDo} follet him mei XP fan syn aktiviteiten en oefening. In folle {canDo} fertsjinnet in stjer.",
+    "canDoAnalyticsTooltipBody": "Aktiviteiten en oefeningen jouwe XP.\n1.000 XP op in {canDo} fertsjinnet 1 stjer.",
     "canDoStarListLabel": "{canDos} en bewarre aktiviteiten",
     "canDoNofM": "{canDo} {index} fan {count}",
     "xpOfThresholdTowardCanDo": "{xp} fan {threshold} XP foar dizze {canDo}",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "Elkenien syn XP dizze sesje",
     "sessionXpBoardTitle": "XP dizze sesje",
     "sessionXpNotShown": "Gjin XP werjûn",
-    "sessionXpBoardLoadFailed": "Koe de XP fan elkenien net lade. De XP fan elke learder ferskynt as se mear fertsjinje."
+    "sessionXpBoardLoadFailed": "Koe de XP fan elkenien net lade. De XP fan elke learder ferskynt as se mear fertsjinje.",
+    "goalMet": "Doel berikt"
 }

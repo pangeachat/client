@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-21 14:04:12.863264",
+    "@@last_modified": "2026-12-22 19:10:48.721798",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "ඔබට මෙම සාකච්ඡාවට එක් විය නොහැක.",
     "discussionJoinArriving": "ඔබ ඇතුළත්! සාකච්ඡාව පැමිණි විගස විවෘත වනු ඇත.",
     "roleplayLabel": "භූමිකා නිරූපණය",
-    "canDoAnalyticsTooltipBody": "සෑම {canDo} එකක්ම එහි ක්‍රියාකාරකම් සහ පුහුණුවීම් වලින් XP වලින් පිරී යයි. සම්පූර්ණ {canDo} එකකින් තාරකාවක් ලැබේ.",
+    "canDoAnalyticsTooltipBody": "ක්‍රියාකාරකම් සහ පුහුණුව XP එක් කරයි.\n{canDo} එකක XP 1,000ක් තරු 1ක් උපයයි.",
     "canDoStarListLabel": "{canDos} සහ සුරැකි ක්‍රියාකාරකම්",
     "canDoNofM": "{canDo} {count} න් {index}",
     "xpOfThresholdTowardCanDo": "මෙම {canDo} සඳහා {threshold} XP වලින් {xp} XP",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "මෙම සැසියේ සියලු දෙනාගේ XP",
     "sessionXpBoardTitle": "මෙම සැසියේ XP",
     "sessionXpNotShown": "XP නොපෙන්වයි",
-    "sessionXpBoardLoadFailed": "සියලු දෙනාගේ XP පූරණය කිරීමට නොහැකි විය. එක් එක් ඉගෙනුම්කරුගේ XP ඔවුන් වැඩිපුර උපයාගත් පසු දිස්වේ."
+    "sessionXpBoardLoadFailed": "සියලු දෙනාගේ XP පූරණය කිරීමට නොහැකි විය. එක් එක් ඉගෙනුම්කරුගේ XP ඔවුන් වැඩිපුර උපයාගත් පසු දිස්වේ.",
+    "goalMet": "ඉලක්කය සපුරා ඇත"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 14:04:13.971250",
+    "@@last_modified": "2026-12-22 19:10:48.773441",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10352,7 +10352,7 @@
     "discussionRemoved": "Du kan inte gå med i den här diskussionen.",
     "discussionJoinArriving": "Du är med! Diskussionen öppnas så snart den anländer.",
     "roleplayLabel": "Rollspel",
-    "canDoAnalyticsTooltipBody": "Varje {canDo} fylls med XP från dess aktiviteter och övningar. Ett fullt {canDo} ger en stjärna.",
+    "canDoAnalyticsTooltipBody": "Aktiviteter och övningar ger XP.\n1 000 XP på en {canDo} ger 1 stjärna.",
     "canDoStarListLabel": "{canDos} och sparade aktiviteter",
     "canDoNofM": "{canDo} {index} av {count}",
     "xpOfThresholdTowardCanDo": "{xp} av {threshold} XP mot detta {canDo}",
@@ -10564,5 +10564,6 @@
     "sessionXpBoardOpen": "Allas XP den här sessionen",
     "sessionXpBoardTitle": "XP den här sessionen",
     "sessionXpNotShown": "Ingen XP visas",
-    "sessionXpBoardLoadFailed": "Kunde inte ladda allas XP. Varje elevs XP visas när de tjänar mer."
+    "sessionXpBoardLoadFailed": "Kunde inte ladda allas XP. Varje elevs XP visas när de tjänar mer.",
+    "goalMet": "Mål uppnått"
 }

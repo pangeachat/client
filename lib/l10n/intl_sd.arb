@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-21 14:04:12.973775",
+    "@@last_modified": "2026-12-22 19:10:48.706764",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "توهان هن بحث ۾ شامل نٿا ٿي سگهو.",
     "discussionJoinArriving": "توهان اندر آهيو! بحث جلد ئي شروع ٿيندو.",
     "roleplayLabel": "ڪردار ادا ڪرڻ",
-    "canDoAnalyticsTooltipBody": "هر {canDo} پنهنجي سرگرمين ۽ مشق مان XP سان ڀرجي ٿو. هڪ مڪمل {canDo} هڪ اسٽار حاصل ڪري ٿو.",
+    "canDoAnalyticsTooltipBody": "سرگرميون ۽ مشقون XP شامل ڪن ٿيون.\nهڪ {canDo} تي 1,000 XP 1 اسٽار حاصل ڪري ٿو.",
     "canDoStarListLabel": "{canDos} ۽ محفوظ ڪيل سرگرميون",
     "canDoNofM": "{canDo} {count} مان {index}",
     "xpOfThresholdTowardCanDo": "هن {canDo} لاءِ {threshold} XP مان {xp} XP",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "هن سيشن ۾ سڀني جو XP",
     "sessionXpBoardTitle": "هن سيشن ۾ XP",
     "sessionXpNotShown": "ڪو به XP نه ڏيکاريو ويو",
-    "sessionXpBoardLoadFailed": "سڀني جو XP لوڊ نه ٿي سگهيو. هر سکندڙ جو XP وڌيڪ ڪمائڻ کان پوءِ ظاهر ٿيندو."
+    "sessionXpBoardLoadFailed": "سڀني جو XP لوڊ نه ٿي سگهيو. هر سکندڙ جو XP وڌيڪ ڪمائڻ کان پوءِ ظاهر ٿيندو.",
+    "goalMet": "مقصد حاصل ٿيو"
 }

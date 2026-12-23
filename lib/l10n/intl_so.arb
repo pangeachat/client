@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-21 14:04:13.930008",
+    "@@last_modified": "2026-12-22 19:10:48.765215",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Kuma biiri kartid dooda.",
     "discussionJoinArriving": "Waad ku jirtaa! Dooddu way furmi doontaa isla marka ay timaado.",
     "roleplayLabel": "Jilid",
-    "canDoAnalyticsTooltipBody": "Mid kasta oo {canDo} ah wuxuu ku buuxsamaa XP ka yimid hawlihiisa iyo laylisyadiisa. {canDo} buuxa wuxuu kasbadaa xiddig.",
+    "canDoAnalyticsTooltipBody": "Waxqabadyada iyo ku celcelinta waxay ku darayaan XP.\n1,000 XP oo ku saabsan {canDo} waxay kasbataa 1 xiddig.",
     "canDoStarListLabel": "{canDos} iyo hawlo la kaydiyay",
     "canDoNofM": "{canDo} {index} ee {count}",
     "xpOfThresholdTowardCanDo": "{xp} oo {threshold} XP ah oo ku socda {canDo}kan",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "XP-da qof walba ee fadhigan",
     "sessionXpBoardTitle": "XP-da fadhigan",
     "sessionXpNotShown": "Ma jiro XP la soo bandhigay",
-    "sessionXpBoardLoadFailed": "Lama soo shubin karin XP-da qof walba. Barte kasta XP-diisa waxa ay soo muuqataa marka uu helo wax ka badan."
+    "sessionXpBoardLoadFailed": "Lama soo shubin karin XP-da qof walba. Barte kasta XP-diisa waxa ay soo muuqataa marka uu helo wax ka badan.",
+    "goalMet": "Hadafka la gaaray"
 }

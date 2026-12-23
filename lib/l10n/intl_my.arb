@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-21 14:04:10.539308",
+    "@@last_modified": "2026-12-22 19:10:48.620517",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "ဤဆွေးနွေးခန်းတွင် သင် ပါဝင်၍မရပါ။",
     "discussionJoinArriving": "သင် ပါဝင်ပြီးပါပြီ။ ဆွေးနွေးခန်း ရောက်သည်နှင့် ဖွင့်ပါမည်။",
     "roleplayLabel": "အခန်းကဏ္ဍသရုပ်ဆောင်ခြင်း",
-    "canDoAnalyticsTooltipBody": "လှုပ်ရှားမှုများနှင့် လေ့ကျင့်မှုများမှ ရရှိသော XP များဖြင့် {canDo} တစ်ခုစီ ပြည့်သွားပါသည်။ ပြည့်သွားသော {canDo} တစ်ခုသည် ကြယ်တစ်ပွင့် ရရှိမည်ဖြစ်သည်။",
+    "canDoAnalyticsTooltipBody": "လုပ်ဆောင်မှုများနှင့် လေ့ကျင့်မှုများက XP ကို ​​ထပ်ပေါင်းပေးပါသည်။\n{canDo} တွင် XP 1,000 ရရှိပါက ကြယ် ၁ ပွင့် ရရှိမည်ဖြစ်သည်။",
     "canDoStarListLabel": "{canDos} နှင့် သိမ်းဆည်းထားသော လှုပ်ရှားမှုများ",
     "canDoNofM": "{canDo} {index}/{count}",
     "xpOfThresholdTowardCanDo": "ဤ {canDo} အတွက် {threshold} XP မှ {xp} XP",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "ဒီအစည်းအဝေးရဲ့ XP အားလုံး",
     "sessionXpBoardTitle": "ဒီအစည်းအဝေးရဲ့ XP",
     "sessionXpNotShown": "XP မပြထားပါ",
-    "sessionXpBoardLoadFailed": "လူတိုင်းရဲ့ XP ကို တင်မရခဲ့ပါ။ သင်ယူသူတစ်ဦးစီရဲ့ XP က ပိုရရှိလာတာနဲ့အမျှ ပေါ်လာပါလိမ့်မယ်။"
+    "sessionXpBoardLoadFailed": "လူတိုင်းရဲ့ XP ကို တင်မရခဲ့ပါ။ သင်ယူသူတစ်ဦးစီရဲ့ XP က ပိုရရှိလာတာနဲ့အမျှ ပေါ်လာပါလိမ့်မယ်။",
+    "goalMet": "ပန်းတိုင်ရောက်ရှိပါပြီ"
 }

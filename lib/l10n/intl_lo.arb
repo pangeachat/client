@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-21 14:04:08.146515",
+    "@@last_modified": "2026-12-22 19:10:49.158573",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "ທ່ານບໍ່ສາມາດເຂົ້າຮ່ວມການສົນທະນານີ້ໄດ້.",
     "discussionJoinArriving": "ທ່ານເຂົ້າຮ່ວມແລ້ວ! ການສົນທະນາຈະເປີດທັນທີທີ່ມັນມາຮອດ.",
     "roleplayLabel": "ຫຼິ້ນບົດບາດ",
-    "canDoAnalyticsTooltipBody": "ແຕ່ລະ {canDo} ຈະເຕັມໄປດ້ວຍ XP ຈາກກິດຈະກຳ ແລະ ການຝຶກຊ້ອມຂອງມັນ. {canDo} ທີ່ເຕັມແລ້ວຈະໄດ້ຮັບດາວ.",
+    "canDoAnalyticsTooltipBody": "ກິດຈະກຳ ແລະ ການຝຶກຊ້ອມເພີ່ມ XP.\n1,000 XP ໃນ {canDo} ຈະໄດ້ຮັບ 1 ດາວ.",
     "canDoStarListLabel": "{canDos} ແລະ ກິດຈະກຳທີ່ບັນທຶກໄວ້",
     "canDoNofM": "{canDo} {index} ຈາກ {count}",
     "xpOfThresholdTowardCanDo": "{xp} ຈາກ {threshold} XP ສໍາລັບ {canDo} ນີ້",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "XP ຂອງທຸກຄົນໃນຮອບນີ້",
     "sessionXpBoardTitle": "XP ໃນຮອບນີ້",
     "sessionXpNotShown": "ບໍ່ມີ XP ສະແດງ",
-    "sessionXpBoardLoadFailed": "ບໍ່ສາມາດໂຫຼດ XP ຂອງທຸກຄົນໄດ້. XP ຂອງຜູ້ຮຽນແຕ່ລະຄົນຈະສະແດງຂຶ້ນເມື່ອພວກເຂົາໄດ້ຮັບເພີ່ມເຕີມ."
+    "sessionXpBoardLoadFailed": "ບໍ່ສາມາດໂຫຼດ XP ຂອງທຸກຄົນໄດ້. XP ຂອງຜູ້ຮຽນແຕ່ລະຄົນຈະສະແດງຂຶ້ນເມື່ອພວກເຂົາໄດ້ຮັບເພີ່ມເຕີມ.",
+    "goalMet": "ເປົ້າໝາຍສຳເລັດ"
 }

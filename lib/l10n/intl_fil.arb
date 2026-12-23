@@ -2042,7 +2042,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-21 14:04:03.378974",
+    "@@last_modified": "2026-12-22 19:10:47.575843",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10694,7 +10694,7 @@
     "discussionRemoved": "Hindi ka makakasali sa talakayang ito.",
     "discussionJoinArriving": "Nakasali ka na! Magbubukas ang talakayan pagdating nito.",
     "roleplayLabel": "Roleplay",
-    "canDoAnalyticsTooltipBody": "Ang bawat {canDo} ay napupuno ng XP mula sa mga aktibidad at pagsasanay nito. Ang isang buong {canDo} ay nakakakuha ng bituin.",
+    "canDoAnalyticsTooltipBody": "Ang mga aktibidad at pagsasanay ay nagdaragdag ng XP.\nAng 1,000 XP sa isang {canDo} ay nakakakuha ng 1 bituin.",
     "canDoStarListLabel": "{canDos} at mga na-save na aktibidad",
     "canDoNofM": "{canDo} {index} ng {count}",
     "xpOfThresholdTowardCanDo": "{xp} ng {threshold} XP patungo sa {canDo} na ito",
@@ -10906,5 +10906,6 @@
     "sessionXpBoardOpen": "XP ng lahat sa session na ito",
     "sessionXpBoardTitle": "XP sa session na ito",
     "sessionXpNotShown": "Walang XP na ipinapakita",
-    "sessionXpBoardLoadFailed": "Hindi ma-load ang XP ng lahat. Lalabas ang sa bawat mag-aaral kapag kumita sila ng higit pa."
+    "sessionXpBoardLoadFailed": "Hindi ma-load ang XP ng lahat. Lalabas ang sa bawat mag-aaral kapag kumita sila ng higit pa.",
+    "goalMet": "Naabot ang layunin"
 }

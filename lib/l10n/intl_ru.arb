@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-21 14:04:12.279973",
+    "@@last_modified": "2026-12-22 19:10:48.688443",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -10812,7 +10812,7 @@
     "discussionRemoved": "Вы не можете присоединиться к этому обсуждению.",
     "discussionJoinArriving": "Вы внутри! Обсуждение начнется, как только оно появится.",
     "roleplayLabel": "Ролевая игра",
-    "canDoAnalyticsTooltipBody": "Каждый {canDo} заполняется очками опыта (XP) от его действий и практики. Полный {canDo} приносит звезду.",
+    "canDoAnalyticsTooltipBody": "Действия и практика добавляют XP.\n1000 XP за {canDo} приносят 1 звезду.",
     "canDoStarListLabel": "{canDos} и сохраненные действия",
     "canDoNofM": "{canDo} {index} из {count}",
     "xpOfThresholdTowardCanDo": "{xp} из {threshold} XP для этого {canDo}",
@@ -11023,5 +11023,6 @@
     "sessionXpBoardOpen": "Опыт всех участников за эту сессию",
     "sessionXpBoardTitle": "Опыт за эту сессию",
     "sessionXpNotShown": "Опыт не отображается",
-    "sessionXpBoardLoadFailed": "Не удалось загрузить опыт всех участников. Опыт каждого учащегося отображается после того, как он заработает больше."
+    "sessionXpBoardLoadFailed": "Не удалось загрузить опыт всех участников. Опыт каждого учащегося отображается после того, как он заработает больше.",
+    "goalMet": "Цель достигнута"
 }

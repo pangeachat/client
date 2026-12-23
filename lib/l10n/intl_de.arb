@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-21 14:04:02.051905",
+    "@@last_modified": "2026-12-22 19:10:47.477314",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -9827,7 +9827,7 @@
     "discussionRemoved": "Du kannst dieser Diskussion nicht beitreten.",
     "discussionJoinArriving": "Du bist dabei! Die Diskussion wird geöffnet, sobald sie eintrifft.",
     "roleplayLabel": "Rollenspiel",
-    "canDoAnalyticsTooltipBody": "Jedes {canDo} füllt sich mit XP aus seinen Aktivitäten und Übungen. Ein volles {canDo} bringt einen Stern.",
+    "canDoAnalyticsTooltipBody": "Aktivitäten und Übungen bringen EP.\n1.000 EP auf einem {canDo} bringen 1 Stern.",
     "canDoStarListLabel": "{canDos} und gespeicherte Aktivitäten",
     "canDoNofM": "{canDo} {index} von {count}",
     "xpOfThresholdTowardCanDo": "{xp} von {threshold} XP für dieses {canDo}",
@@ -10039,5 +10039,6 @@
     "sessionXpBoardOpen": "EP aller in dieser Sitzung",
     "sessionXpBoardTitle": "EP in dieser Sitzung",
     "sessionXpNotShown": "Keine EP angezeigt",
-    "sessionXpBoardLoadFailed": "EP aller konnten nicht geladen werden. Die EP jedes Lernenden werden angezeigt, sobald sie mehr verdienen."
+    "sessionXpBoardLoadFailed": "EP aller konnten nicht geladen werden. Die EP jedes Lernenden werden angezeigt, sobald sie mehr verdienen.",
+    "goalMet": "Ziel erreicht"
 }

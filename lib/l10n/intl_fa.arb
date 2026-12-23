@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 14:04:02.705721",
+    "@@last_modified": "2026-12-22 19:10:47.538797",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -9928,7 +9928,7 @@
     "discussionRemoved": "نمی‌توانید به این بحث بپیوندید.",
     "discussionJoinArriving": "شما وارد شدید! بحث به محض رسیدن باز می‌شود.",
     "roleplayLabel": "نقش‌آفرینی",
-    "canDoAnalyticsTooltipBody": "هر {canDo} با XP فعالیت‌ها و تمرین‌هایش پر می‌شود. یک {canDo} کامل یک ستاره به دست می‌آورد.",
+    "canDoAnalyticsTooltipBody": "فعالیت‌ها و تمرین‌ها XP اضافه می‌کنند.\nبا ۱۰۰۰ XP در یک {canDo}، یک ستاره کسب می‌کنید.",
     "canDoStarListLabel": "{canDos} و فعالیت‌های ذخیره‌شده",
     "canDoNofM": "{canDo} {index} از {count}",
     "xpOfThresholdTowardCanDo": "{xp} از {threshold} XP برای این {canDo}",
@@ -10140,5 +10140,6 @@
     "sessionXpBoardOpen": "امتیاز XP همه در این جلسه",
     "sessionXpBoardTitle": "XP این جلسه",
     "sessionXpNotShown": "امتیاز XP نمایش داده نمی‌شود",
-    "sessionXpBoardLoadFailed": "بارگیری امتیاز XP همه امکان‌پذیر نبود. امتیاز XP هر زبان‌آموز پس از کسب امتیاز بیشتر نمایش داده می‌شود."
+    "sessionXpBoardLoadFailed": "بارگیری امتیاز XP همه امکان‌پذیر نبود. امتیاز XP هر زبان‌آموز پس از کسب امتیاز بیشتر نمایش داده می‌شود.",
+    "goalMet": "هدف محقق شد"
 }

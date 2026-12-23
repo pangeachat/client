@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-21 14:04:14.944177",
+    "@@last_modified": "2026-12-22 19:10:48.819769",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10138,7 +10138,7 @@
     "discussionRemoved": "Bu tartışmaya katılamazsın.",
     "discussionJoinArriving": "İçeridesin! Tartışma gelir gelmez açılacak.",
     "roleplayLabel": "Rol Yapma",
-    "canDoAnalyticsTooltipBody": "Her bir {canDo}, etkinliklerinden ve alıştırmalarından kazanılan DP ile dolar. Dolu bir {canDo} bir yıldız kazandırır.",
+    "canDoAnalyticsTooltipBody": "Etkinlikler ve alıştırmalar XP kazandırır.\nBir {canDo} üzerinde 1.000 XP, 1 yıldız kazandırır.",
     "canDoStarListLabel": "{canDos} ve kaydedilen etkinlikler",
     "canDoNofM": "{count} üzerinden {index}. {canDo}",
     "xpOfThresholdTowardCanDo": "Bu {canDo} için {threshold} DP'den {xp} DP",
@@ -10350,5 +10350,6 @@
     "sessionXpBoardOpen": "Bu oturumdaki herkesin XP'si",
     "sessionXpBoardTitle": "Bu oturumdaki XP",
     "sessionXpNotShown": "XP gösterilmiyor",
-    "sessionXpBoardLoadFailed": "Herkesin XP'si yüklenemedi. Her öğrencinin XP'si daha fazla kazandıkça görünür."
+    "sessionXpBoardLoadFailed": "Herkesin XP'si yüklenemedi. Her öğrencinin XP'si daha fazla kazandıkça görünür.",
+    "goalMet": "Hedefe ulaşıldı"
 }

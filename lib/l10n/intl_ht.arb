@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-21 14:04:04.777751",
+    "@@last_modified": "2026-12-22 19:10:48.016790",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Ou pa ka antre nan diskisyon sa a.",
     "discussionJoinArriving": "Ou antre! Diskisyon an ap ouvri le pli vit ke li rive.",
     "roleplayLabel": "Jwèt wòl",
-    "canDoAnalyticsTooltipBody": "Chak {canDo} ranpli ak XP nan aktivite ak pratik li yo. Yon {canDo} konplè touche yon etwal.",
+    "canDoAnalyticsTooltipBody": "Aktivite ak pratik ajoute XP.\n1,000 XP sou yon {canDo} fè ou genyen 1 etwal.",
     "canDoStarListLabel": "{canDos} ak aktivite ki anrejistre",
     "canDoNofM": "{canDo} {index} sou {count}",
     "xpOfThresholdTowardCanDo": "{xp} sou {threshold} XP pou {canDo} sa a",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "XP tout moun pou sesyon sa a",
     "sessionXpBoardTitle": "XP pou sesyon sa a",
     "sessionXpNotShown": "Pa gen XP ki parèt",
-    "sessionXpBoardLoadFailed": "Nou pa t' ka chaje XP tout moun. XP chak elèv ap parèt yon fwa yo touche plis."
+    "sessionXpBoardLoadFailed": "Nou pa t' ka chaje XP tout moun. XP chak elèv ap parèt yon fwa yo touche plis.",
+    "goalMet": "Objektif atenn"
 }

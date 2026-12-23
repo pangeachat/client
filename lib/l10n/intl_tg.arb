@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-21 14:04:14.926384",
+    "@@last_modified": "2026-12-22 19:10:48.826867",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Шумо наметавонед ба ин муҳокима ҳамроҳ шавед.",
     "discussionJoinArriving": "Шумо дохил шудед! Муҳокима баробари расиданаш кушода мешавад.",
     "roleplayLabel": "Нақшофарӣ",
-    "canDoAnalyticsTooltipBody": "Ҳар як {canDo} бо XP аз фаъолиятҳо ва машқҳои худ пур мешавад. Як {canDo}-и пурра ситора ба даст меорад.",
+    "canDoAnalyticsTooltipBody": "Фаъолиятҳо ва машқҳо XP илова мекунанд.\n1,000 XP дар {canDo} 1 ситора ба даст меорад.",
     "canDoStarListLabel": "{canDos} ва фаъолиятҳои захирашуда",
     "canDoNofM": "{canDo} {index} аз {count}",
     "xpOfThresholdTowardCanDo": "{xp} аз {threshold} XP ба ин {canDo}",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "XP-и ҳама дар ин сессия",
     "sessionXpBoardTitle": "XP дар ин сессия",
     "sessionXpNotShown": "XP нишон дода нашудааст",
-    "sessionXpBoardLoadFailed": "XP-и ҳамаро бор кардан ғайриимкон буд. XP-и ҳар як омӯзанда пас аз ба даст овардани он пайдо мешавад."
+    "sessionXpBoardLoadFailed": "XP-и ҳамаро бор кардан ғайриимкон буд. XP-и ҳар як омӯзанда пас аз ба даст овардани он пайдо мешавад.",
+    "goalMet": "Ҳадаф иҷро шуд"
 }

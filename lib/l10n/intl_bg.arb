@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-21 14:04:00.587850",
+    "@@last_modified": "2026-12-22 19:10:47.338426",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Не можете да се присъедините към тази дискусия.",
     "discussionJoinArriving": "Вътре сте! Дискусията ще започне веднага щом пристигне.",
     "roleplayLabel": "Ролева игра",
-    "canDoAnalyticsTooltipBody": "Всяко {canDo} се запълва с XP от дейностите и практиката си. Пълното {canDo} носи звезда.",
+    "canDoAnalyticsTooltipBody": "Дейностите и упражненията добавят XP.\n1000 XP за {canDo} печелят 1 звезда.",
     "canDoStarListLabel": "{canDos} и запазени дейности",
     "canDoNofM": "{canDo} {index} от {count}",
     "xpOfThresholdTowardCanDo": "{xp} от {threshold} XP за това {canDo}",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "XP на всички в тази сесия",
     "sessionXpBoardTitle": "XP в тази сесия",
     "sessionXpNotShown": "Няма показано XP",
-    "sessionXpBoardLoadFailed": "Не може да се зареди XP на всички. XP на всеки обучаем се показва, след като спечели повече."
+    "sessionXpBoardLoadFailed": "Не може да се зареди XP на всички. XP на всеки обучаем се показва, след като спечели повече.",
+    "goalMet": "Целта е постигната"
 }

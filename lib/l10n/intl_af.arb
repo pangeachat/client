@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-21 14:04:00.296438",
+    "@@last_modified": "2026-12-22 19:10:47.350416",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Jy kan nie by hierdie bespreking aansluit nie.",
     "discussionJoinArriving": "Jy is in! Die bespreking sal oopmaak sodra dit arriveer.",
     "roleplayLabel": "Rolspel",
-    "canDoAnalyticsTooltipBody": "Elke {canDo} vul met XP van sy aktiwiteite en oefening. 'n Volle {canDo} verdien 'n ster.",
+    "canDoAnalyticsTooltipBody": "Aktiwiteite en oefening voeg XP by.\n1 000 XP op 'n {canDo} verdien 1 ster.",
     "canDoStarListLabel": "{canDos} en gestoorde aktiwiteite",
     "canDoNofM": "{canDo} {index} van {count}",
     "xpOfThresholdTowardCanDo": "{xp} van {threshold} XP vir hierdie {canDo}",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "Almal se XP hierdie sessie",
     "sessionXpBoardTitle": "XP hierdie sessie",
     "sessionXpNotShown": "Geen XP gewys nie",
-    "sessionXpBoardLoadFailed": "Kon nie almal se XP laai nie. Elke leerder se XP verskyn sodra hulle meer verdien."
+    "sessionXpBoardLoadFailed": "Kon nie almal se XP laai nie. Elke leerder se XP verskyn sodra hulle meer verdien.",
+    "goalMet": "Doel bereik"
 }

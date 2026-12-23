@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-21 14:04:10.200866",
+    "@@last_modified": "2026-12-22 19:10:48.612779",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -9840,7 +9840,7 @@
     "discussionRemoved": "Je kunt niet deelnemen aan deze discussie.",
     "discussionJoinArriving": "Je bent erbij! De discussie begint zodra deze arriveert.",
     "roleplayLabel": "Rollenspel",
-    "canDoAnalyticsTooltipBody": "Elke {canDo} vult zich met XP van de activiteiten en oefeningen. Een volle {canDo} levert een ster op.",
+    "canDoAnalyticsTooltipBody": "Activiteiten en oefeningen leveren XP op.\n1.000 XP op een {canDo} levert 1 ster op.",
     "canDoStarListLabel": "{canDos} en opgeslagen activiteiten",
     "canDoNofM": "{canDo} {index} van {count}",
     "xpOfThresholdTowardCanDo": "{xp} van {threshold} XP voor deze {canDo}",
@@ -10052,5 +10052,6 @@
     "sessionXpBoardOpen": "Ieders XP deze sessie",
     "sessionXpBoardTitle": "XP deze sessie",
     "sessionXpNotShown": "Geen XP getoond",
-    "sessionXpBoardLoadFailed": "Kon ieders XP niet laden. De XP van elke leerling verschijnt zodra ze meer verdienen."
+    "sessionXpBoardLoadFailed": "Kon ieders XP niet laden. De XP van elke leerling verschijnt zodra ze meer verdienen.",
+    "goalMet": "Doel bereikt"
 }

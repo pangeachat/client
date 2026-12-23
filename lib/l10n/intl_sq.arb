@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-21 14:04:13.689085",
+    "@@last_modified": "2026-12-22 19:10:48.759406",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Nuk mund t'i bashkoheni këtij diskutimi.",
     "discussionJoinArriving": "Jeni brenda! Diskutimi do të hapet sapo të mbërrijë.",
     "roleplayLabel": "Rolet",
-    "canDoAnalyticsTooltipBody": "Çdo {canDo} mbushet me XP nga aktivitetet dhe praktika e tij. Një {canDo} i plotë fiton një yll.",
+    "canDoAnalyticsTooltipBody": "Aktivitetet dhe praktika shtojnë XP.\n1,000 XP në një {canDo} fitojnë 1 yll.",
     "canDoStarListLabel": "{canDos} dhe aktivitete të ruajtura",
     "canDoNofM": "{canDo} {index} nga {count}",
     "xpOfThresholdTowardCanDo": "{xp} nga {threshold} XP drejt këtij {canDo}",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "Përvoja e të gjithëve në këtë sesion",
     "sessionXpBoardTitle": "Përvoja në këtë sesion",
     "sessionXpNotShown": "Asnjë përvojë e shfaqur",
-    "sessionXpBoardLoadFailed": "Nuk mund të ngarkohej përvoja e të gjithëve. Përvoja e çdo nxënësi shfaqet pasi ata fitojnë më shumë."
+    "sessionXpBoardLoadFailed": "Nuk mund të ngarkohej përvoja e të gjithëve. Përvoja e çdo nxënësi shfaqet pasi ata fitojnë më shumë.",
+    "goalMet": "Qëllimi u arrit"
 }

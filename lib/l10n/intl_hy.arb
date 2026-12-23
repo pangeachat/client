@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-21 14:04:05.523626",
+    "@@last_modified": "2026-12-22 19:10:48.055027",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2478,7 +2478,7 @@
     "discussionRemoved": "Դուք չեք կարող միանալ այս քննարկմանը։",
     "discussionJoinArriving": "Դուք ներսում եք։ Քննարկումը կբացվի հենց որ այն հասնի։",
     "roleplayLabel": "Դերախաղ",
-    "canDoAnalyticsTooltipBody": "Յուրաքանչյուր {canDo} լցվում է XP-ով իր գործունեությունից և պրակտիկայից։ Լիարժեք {canDo}-ն աստղ է վաստակում։",
+    "canDoAnalyticsTooltipBody": "Գործողությունները և վարժությունները ավելացնում են XP-ն:\n1000 XP {canDo}-ի վրա վաստակում է 1 աստղ:",
     "canDoStarListLabel": "{canDos} և պահպանված գործունեություններ",
     "canDoNofM": "{canDo} {index}-ը {count}-ից",
     "xpOfThresholdTowardCanDo": "{xp}-ը {threshold} XP-ից դեպի այս {canDo}",
@@ -2690,5 +2690,6 @@
     "sessionXpBoardOpen": "Բոլորի XP-ն այս դասընթացի համար",
     "sessionXpBoardTitle": "XP-ն այս դասընթացի համար",
     "sessionXpNotShown": "XP ցույց չի տրվում",
-    "sessionXpBoardLoadFailed": "Չհաջողվեց բեռնել բոլորի XP-ն։ Յուրաքանչյուր սովորողի XP-ն կհայտնվի, երբ նրանք ավելին վաստակեն։"
+    "sessionXpBoardLoadFailed": "Չհաջողվեց բեռնել բոլորի XP-ն։ Յուրաքանչյուր սովորողի XP-ն կհայտնվի, երբ նրանք ավելին վաստակեն։",
+    "goalMet": "Նպատակը իրականացված է"
 }
