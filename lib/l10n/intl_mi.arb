@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-23 12:48:42.281000",
+    "@@last_modified": "2026-12-23 14:05:33.625835",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "E tirotiro ana i ngā whakautu",
     "activitySummaryWritingFeedback": "E tuhi ana i te urupare",
     "courseLanguageLocked": "Kua uru ngā ākonga ki tēnei akoranga, nō reira ka taea anake te huri i tana mahere ki tētahi atu i te reo kotahi.",
-    "courseLanguageLockedTo": "Kua uru ngā ākonga ki tēnei akoranga, nō reira ko ngā mahere {language} anake ka whakaatuhia."
+    "courseLanguageLockedTo": "Kua uru ngā ākonga ki tēnei akoranga, nō reira ko ngā mahere {language} anake ka whakaatuhia.",
+    "proGiftTitle": "He Pro tōu!",
+    "proGiftFromTeacher": "He koha nā tō kaiako",
+    "proGiftFromPangeaChat": "He koha nā Pangea Chat",
+    "proGiftUntil": "Māu tae noa ki te {date}",
+    "proGiftNoEnd": "Māu tonu, kāore he rā mutunga"
 }

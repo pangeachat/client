@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:48:43.167543",
+    "@@last_modified": "2026-12-23 14:05:34.785896",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10059,5 +10059,10 @@
     "activitySummaryCheckingAnswers": "Antwoorden controleren",
     "activitySummaryWritingFeedback": "Feedback schrijven",
     "courseLanguageLocked": "Er hebben studenten deelgenomen aan deze cursus, dus het lesplan kan alleen worden gewijzigd naar een ander lesplan in dezelfde taal.",
-    "courseLanguageLockedTo": "Er hebben studenten deelgenomen aan deze cursus, dus alleen {language}-lesplannen worden weergegeven."
+    "courseLanguageLockedTo": "Er hebben studenten deelgenomen aan deze cursus, dus alleen {language}-lesplannen worden weergegeven.",
+    "proGiftTitle": "Je hebt Pro!",
+    "proGiftFromTeacher": "Een cadeau van je docent",
+    "proGiftFromPangeaChat": "Een cadeau van Pangea Chat",
+    "proGiftUntil": "Van jou tot {date}",
+    "proGiftNoEnd": "Voor jou, zonder einddatum"
 }

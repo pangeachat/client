@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-23 12:48:41.730196",
+    "@@last_modified": "2026-12-23 14:05:33.005114",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "ກຳລັງກວດສອບຄຳຕອບ",
     "activitySummaryWritingFeedback": "ກຳລັງຂຽນຄຳຕິຊົມ",
     "courseLanguageLocked": "ນັກຮຽນໄດ້ເຂົ້າຮ່ວມຫຼັກສູດນີ້ແລ້ວ, ດັ່ງນັ້ນແຜນການຂອງມັນສາມາດປ່ຽນເປັນແຜນອື່ນໃນພາສາດຽວກັນເທົ່ານັ້ນ.",
-    "courseLanguageLockedTo": "ນັກຮຽນໄດ້ເຂົ້າຮ່ວມຫຼັກສູດນີ້ແລ້ວ, ດັ່ງນັ້ນຈຶ່ງສະແດງແຜນການ {language} ເທົ່ານັ້ນ."
+    "courseLanguageLockedTo": "ນັກຮຽນໄດ້ເຂົ້າຮ່ວມຫຼັກສູດນີ້ແລ້ວ, ດັ່ງນັ້ນຈຶ່ງສະແດງແຜນການ {language} ເທົ່ານັ້ນ.",
+    "proGiftTitle": "ທ່ານໄດ້ຮັບ Pro ແລ້ວ!",
+    "proGiftFromTeacher": "ຂອງຂວັນຈາກຄູສອນຂອງທ່ານ",
+    "proGiftFromPangeaChat": "ຂອງຂວັນຈາກ Pangea Chat",
+    "proGiftUntil": "ຂອງທ່ານຈົນເຖິງ {date}",
+    "proGiftNoEnd": "ຂອງທ່ານຕະຫຼອດໄປ, ບໍ່ມີວັນສິ້ນສຸດ"
 }

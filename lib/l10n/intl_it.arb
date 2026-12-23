@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:48:40.436683",
+    "@@last_modified": "2026-12-23 14:05:31.298196",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10132,5 +10132,10 @@
     "activitySummaryCheckingAnswers": "Controllo delle risposte",
     "activitySummaryWritingFeedback": "Scrittura del feedback",
     "courseLanguageLocked": "Gli studenti si sono uniti a questo corso, quindi il suo piano può essere modificato solo con un altro nella stessa lingua.",
-    "courseLanguageLockedTo": "Gli studenti si sono uniti a questo corso, quindi vengono mostrati solo i piani in {language}."
+    "courseLanguageLockedTo": "Gli studenti si sono uniti a questo corso, quindi vengono mostrati solo i piani in {language}.",
+    "proGiftTitle": "Hai Pro!",
+    "proGiftFromTeacher": "Un regalo dal tuo insegnante",
+    "proGiftFromPangeaChat": "Un regalo da Pangea Chat",
+    "proGiftUntil": "Tuo fino al {date}",
+    "proGiftNoEnd": "Tuo per sempre, senza scadenza"
 }

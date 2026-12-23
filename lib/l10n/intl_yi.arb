@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-23 12:48:47.377385",
+    "@@last_modified": "2026-12-23 14:05:40.131419",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "קאָנטראָלירן די ענטפֿערס",
     "activitySummaryWritingFeedback": "שרייבן דעם פֿידבעק",
     "courseLanguageLocked": "סטודענטן האָבן זיך צוגעשלאָסן צו דעם קורס, אַזוי זײַן פּלאַן קען נאָר טוישן צו אַן אַנדערן אין דער זעלביקער שפּראַך.",
-    "courseLanguageLockedTo": "סטודענטן האָבן זיך צוגעשלאָסן צו דעם קורס, אַזוי עס ווערן נאָר געוויזן {language} פּלענער."
+    "courseLanguageLockedTo": "סטודענטן האָבן זיך צוגעשלאָסן צו דעם קורס, אַזוי עס ווערן נאָר געוויזן {language} פּלענער.",
+    "proGiftTitle": "איר האָט פּראָ!",
+    "proGiftFromTeacher": "אַ מתּנה פֿון אײַער לערער",
+    "proGiftFromPangeaChat": "אַ מתּנה פֿון פּאַנגעאַ טשאַט",
+    "proGiftUntil": "אײַערס ביז {date}",
+    "proGiftNoEnd": "אײַערס אויף שטענדיק, אָן אַ סוף־דאַטע"
 }

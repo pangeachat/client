@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:48:46.042037",
+    "@@last_modified": "2026-12-23 14:05:38.428744",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10151,5 +10151,10 @@
     "activitySummaryCheckingAnswers": "பதில்களைச் சரிபார்க்கிறது",
     "activitySummaryWritingFeedback": "கருத்தை எழுதுகிறது",
     "courseLanguageLocked": "மாணவர்கள் இந்தக் கல்விநெறியில் சேர்ந்துள்ளதால், இதன் திட்டம் அதே மொழியில் உள்ள வேறொரு திட்டத்திற்கு மட்டுமே மாற்றப்பட முடியும்.",
-    "courseLanguageLockedTo": "மாணவர்கள் இந்தக் கல்விநெறியில் சேர்ந்துள்ளதால், {language} திட்டங்கள் மட்டுமே காட்டப்படும்."
+    "courseLanguageLockedTo": "மாணவர்கள் இந்தக் கல்விநெறியில் சேர்ந்துள்ளதால், {language} திட்டங்கள் மட்டுமே காட்டப்படும்.",
+    "proGiftTitle": "உங்களுக்கு புரோ கிடைத்துள்ளது!",
+    "proGiftFromTeacher": "உங்கள் ஆசிரியரிடமிருந்து ஒரு பரிசு",
+    "proGiftFromPangeaChat": "பாங்கேயா சாட்டிலிருந்து ஒரு பரிசு",
+    "proGiftUntil": "{date} வரை உங்களுடையது",
+    "proGiftNoEnd": "காலவரையின்றி உங்களுடையது"
 }

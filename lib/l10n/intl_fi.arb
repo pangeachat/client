@@ -3484,7 +3484,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-23 12:48:37.581309",
+    "@@last_modified": "2026-12-23 14:05:28.027308",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10096,5 +10096,10 @@
     "activitySummaryCheckingAnswers": "Tarkistetaan vastauksia",
     "activitySummaryWritingFeedback": "Kirjoitetaan palautetta",
     "courseLanguageLocked": "Tälle kurssille on liittynyt opiskelijoita, joten sen suunnitelma voidaan muuttaa vain toiseen samankieliseen suunnitelmaan.",
-    "courseLanguageLockedTo": "Tälle kurssille on liittynyt opiskelijoita, joten näytetään vain {language}-suunnitelmat."
+    "courseLanguageLockedTo": "Tälle kurssille on liittynyt opiskelijoita, joten näytetään vain {language}-suunnitelmat.",
+    "proGiftTitle": "Sinulla on Pro!",
+    "proGiftFromTeacher": "Lahja opettajaltasi",
+    "proGiftFromPangeaChat": "Lahja Pangea Chatilta",
+    "proGiftUntil": "Sinun {date} asti",
+    "proGiftNoEnd": "Sinun ikuisesti, ilman päättymispäivää"
 }

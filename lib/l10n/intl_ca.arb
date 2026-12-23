@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:48:36.543913",
+    "@@last_modified": "2026-12-23 14:05:26.030822",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10186,5 +10186,10 @@
     "activitySummaryCheckingAnswers": "Comprovant les respostes",
     "activitySummaryWritingFeedback": "Escrivint els comentaris",
     "courseLanguageLocked": "Els estudiants s'han unit a aquest curs, de manera que el seu pla només pot canviar a un altre en el mateix idioma.",
-    "courseLanguageLockedTo": "Els estudiants s'han unit a aquest curs, de manera que només es mostren els plans de {language}."
+    "courseLanguageLockedTo": "Els estudiants s'han unit a aquest curs, de manera que només es mostren els plans de {language}.",
+    "proGiftTitle": "Tens Pro!",
+    "proGiftFromTeacher": "Un regal del teu professor",
+    "proGiftFromPangeaChat": "Un regal de Pangea Chat",
+    "proGiftUntil": "Teu fins al {date}",
+    "proGiftNoEnd": "Teu per sempre, sense data de caducitat"
 }

@@ -1286,7 +1286,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-23 12:48:45.779608",
+    "@@last_modified": "2026-12-23 14:05:38.575570",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -11003,5 +11003,10 @@
     "activitySummaryCheckingAnswers": "సమాధానాలను తనిఖీ చేస్తోంది",
     "activitySummaryWritingFeedback": "అభిప్రాయాన్ని వ్రాస్తోంది",
     "courseLanguageLocked": "ఈ కోర్సులో విద్యార్థులు చేరారు, కాబట్టి దీని ప్లాన్ అదే భాషలోని మరొక ప్లాన్‌కు మాత్రమే మారగలదు.",
-    "courseLanguageLockedTo": "ఈ కోర్సులో విద్యార్థులు చేరారు, కాబట్టి {language} ప్లాన్‌లు మాత్రమే చూపబడతాయి."
+    "courseLanguageLockedTo": "ఈ కోర్సులో విద్యార్థులు చేరారు, కాబట్టి {language} ప్లాన్‌లు మాత్రమే చూపబడతాయి.",
+    "proGiftTitle": "మీరు ప్రోని కలిగి ఉన్నారు!",
+    "proGiftFromTeacher": "మీ గురువు నుండి బహుమతి",
+    "proGiftFromPangeaChat": "పాంగియా చాట్ నుండి బహుమతి",
+    "proGiftUntil": "{date} వరకు మీది",
+    "proGiftNoEnd": "అంతం లేని తేదీతో మీ వద్ద ఉంచుకోండి"
 }

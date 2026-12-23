@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-23 12:48:45.961270",
+    "@@last_modified": "2026-12-23 14:05:37.737024",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Mariksa jawaban",
     "activitySummaryWritingFeedback": "Nulis eupan balik",
     "courseLanguageLocked": "Murid-murid geus ngagabung kana kursus ieu, jadi rencanana ngan bisa dirobah kana basa nu sarua.",
-    "courseLanguageLockedTo": "Murid-murid geus ngagabung kana kursus ieu, jadi ngan rencana {language} nu dipidangkeun."
+    "courseLanguageLockedTo": "Murid-murid geus ngagabung kana kursus ieu, jadi ngan rencana {language} nu dipidangkeun.",
+    "proGiftTitle": "Anjeun gaduh Pro!",
+    "proGiftFromTeacher": "Hadiah ti guru anjeun",
+    "proGiftFromPangeaChat": "Hadiah ti Pangea Chat",
+    "proGiftUntil": "Anjeun gaduh dugi ka {date}",
+    "proGiftNoEnd": "Anjeun gaduh salamina, tanpa wates waktu"
 }

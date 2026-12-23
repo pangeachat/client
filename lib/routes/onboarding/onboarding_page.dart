@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
 
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/features/subscription/models/subscription_state.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/routes/onboarding/account_updater.dart';
@@ -39,7 +41,7 @@ class Onboarding extends StatefulWidget {
 }
 
 class OnboardingController extends State<Onboarding> {
-  late final OnboardingNavigationController _navigation;
+  late OnboardingNavigationController _navigation;
   late final OnboardingStateController _state;
 
   late final ValueNotifier<OnboardingStep> _step;
@@ -63,13 +65,10 @@ class OnboardingController extends State<Onboarding> {
         client: client,
         inTrialWindow: MatrixState.pangeaController.userController
             .inTrialWindow(),
-        hasSeat: () =>
-            MatrixState
-                .pangeaController
-                .subscriptionController
-                .subscriptionStatus
-                ?.hasActiveSeat ??
-            false,
+        subscriptionStatus: () => MatrixState
+            .pangeaController
+            .subscriptionController
+            .subscriptionStatus,
         invitationWaiting: () => SpaceCodeRepo.seatInvitationWaiting,
       ),
       userType: client.selfIdentifiedRole,
@@ -81,10 +80,42 @@ class OnboardingController extends State<Onboarding> {
     );
 
     _step = ValueNotifier(path.last);
-    _navigation = OnboardingNavigationController(
-      initialStep: path.last,
-      previousSteps: path.sublist(0, path.length - 1),
-    );
+    _openOn(path);
+    _updateNavigationButton();
+    _subscription.addListener(_reopenResumedRun);
+  }
+
+  final ValueListenable<SubscriptionState> _subscription =
+      MatrixState.pangeaController.subscriptionController.state;
+
+  /// Whether the person has moved off the page the run opened on.
+  bool _moved = false;
+
+  void _openOn(List<OnboardingStep> path) =>
+      _navigation = OnboardingNavigationController(
+        initialStep: path.last,
+        previousSteps: path.sublist(0, path.length - 1),
+      );
+
+  /// A resumed run can open on its closing page, which is decided from the
+  /// subscription status, and the status is often still loading then. Once
+  /// it loads, a run the person has not moved in opens again on the page the
+  /// status gives: the notice of given Pro, not the free-trial offer.
+  void _reopenResumedRun() {
+    if (!mounted || _moved || _loading.value) return;
+    // Working out the path puts the saved level back into the run's state.
+    // A level the person has just picked is kept, and the run stays on the
+    // level page: only its Next saves the level, and it leads to the page
+    // the status gives anyway.
+    final pickedLevel = _state.languageLevel;
+    final path = resumedOnboardingPath(_step.value.client, _state);
+    if (pickedLevel != null && pickedLevel != _state.languageLevel) {
+      _state.setLanguageLevel(pickedLevel);
+      return;
+    }
+    if (path.last.runtimeType == _step.value.runtimeType) return;
+    _openOn(path);
+    _step.value = path.last;
     _updateNavigationButton();
   }
 
@@ -102,6 +133,7 @@ class OnboardingController extends State<Onboarding> {
 
   @override
   void dispose() {
+    _subscription.removeListener(_reopenResumedRun);
     _step.dispose();
     _loading.dispose();
     _error.dispose();
@@ -120,13 +152,20 @@ class OnboardingController extends State<Onboarding> {
       'onboarding',
       _navigation.currentStepIndex,
     );
+    _moved = true;
     _loading.value = true;
     _dispatchNavigationResult(_finishAtEnd(await _navigation.forward()));
   }
 
-  void _skip() => _dispatchNavigationResult(_finishAtEnd(_navigation.skip()));
+  void _skip() {
+    _moved = true;
+    _dispatchNavigationResult(_finishAtEnd(_navigation.skip()));
+  }
 
-  void _back() => _dispatchNavigationResult(_navigation.back());
+  void _back() {
+    _moved = true;
+    _dispatchNavigationResult(_navigation.back());
+  }
 
   /// The page's name for a screen reader, from what the page is rather than
   /// where it sits in the run.

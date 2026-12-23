@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:48:39.836620",
+    "@@last_modified": "2026-12-23 14:05:30.925277",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10132,5 +10132,10 @@
     "activitySummaryCheckingAnswers": "Memeriksa jawaban",
     "activitySummaryWritingFeedback": "Menulis masukan",
     "courseLanguageLocked": "Siswa telah bergabung dengan kursus ini, jadi rencananya hanya dapat diubah ke rencana lain dalam bahasa yang sama.",
-    "courseLanguageLockedTo": "Siswa telah bergabung dengan kursus ini, jadi hanya rencana {language} yang ditampilkan."
+    "courseLanguageLockedTo": "Siswa telah bergabung dengan kursus ini, jadi hanya rencana {language} yang ditampilkan.",
+    "proGiftTitle": "Anda memiliki Pro!",
+    "proGiftFromTeacher": "Hadiah dari guru Anda",
+    "proGiftFromPangeaChat": "Hadiah dari Pangea Chat",
+    "proGiftUntil": "Milik Anda hingga {date}",
+    "proGiftNoEnd": "Milik Anda selamanya, tanpa tanggal kedaluwarsa"
 }

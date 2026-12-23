@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-23 12:48:43.706489",
+    "@@last_modified": "2026-12-23 14:05:35.722102",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "ਜਵਾਬਾਂ ਦੀ ਜਾਂਚ ਕਰ ਰਿਹਾ ਹੈ",
     "activitySummaryWritingFeedback": "ਫੀਡਬੈਕ ਲਿਖ ਰਿਹਾ ਹੈ",
     "courseLanguageLocked": "ਵਿਦਿਆਰਥੀ ਇਸ ਕੋਰਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਗਏ ਹਨ, ਇਸ ਲਈ ਇਸਦੀ ਯੋਜਨਾ ਸਿਰਫ਼ ਉਸੇ ਭਾਸ਼ਾ ਵਿੱਚ ਕਿਸੇ ਹੋਰ ਵਿੱਚ ਬਦਲ ਸਕਦੀ ਹੈ।",
-    "courseLanguageLockedTo": "ਵਿਦਿਆਰਥੀ ਇਸ ਕੋਰਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਗਏ ਹਨ, ਇਸ ਲਈ ਸਿਰਫ਼ {language} ਯੋਜਨਾਵਾਂ ਦਿਖਾਈਆਂ ਗਈਆਂ ਹਨ।"
+    "courseLanguageLockedTo": "ਵਿਦਿਆਰਥੀ ਇਸ ਕੋਰਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਗਏ ਹਨ, ਇਸ ਲਈ ਸਿਰਫ਼ {language} ਯੋਜਨਾਵਾਂ ਦਿਖਾਈਆਂ ਗਈਆਂ ਹਨ।",
+    "proGiftTitle": "ਤੁਹਾਡੇ ਕੋਲ ਪ੍ਰੋ ਹੈ!",
+    "proGiftFromTeacher": "ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਵੱਲੋਂ ਇੱਕ ਤੋਹਫ਼ਾ",
+    "proGiftFromPangeaChat": "ਪੈਂਜੀਆ ਚੈਟ ਵੱਲੋਂ ਇੱਕ ਤੋਹਫ਼ਾ",
+    "proGiftUntil": "ਤੁਹਾਡਾ {date} ਤੱਕ",
+    "proGiftNoEnd": "ਤੁਹਾਡਾ ਹਮੇਸ਼ਾ ਲਈ, ਬਿਨਾਂ ਕਿਸੇ ਅੰਤਮ ਮਿਤੀ ਦੇ"
 }

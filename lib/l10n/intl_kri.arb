@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-23 12:48:41.353704",
+    "@@last_modified": "2026-12-23 14:05:32.038179",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "De de chɛk di ansa dɛn",
     "activitySummaryWritingFeedback": "De de rayt di fidbak",
     "courseLanguageLocked": "Di studɛnt dɛn dɔn jɔyn dis kos, so in plan kin chenj ɔnli to wan ɔda wan we gɛt di sem langwej.",
-    "courseLanguageLockedTo": "Di studɛnt dɛn dɔn jɔyn dis kos, so na ɔnli {language} plan dɛn de sho."
+    "courseLanguageLockedTo": "Di studɛnt dɛn dɔn jɔyn dis kos, so na ɔnli {language} plan dɛn de sho.",
+    "proGiftTitle": "Yu gɛt Pro!",
+    "proGiftFromTeacher": "Wan gift frɔm yu ticha",
+    "proGiftFromPangeaChat": "Wan gift frɔm Pangea Chat",
+    "proGiftUntil": "Na yu yon te {date}",
+    "proGiftNoEnd": "Na yu yon fɔ kip, nɔ gɛt ɛnd det"
 }

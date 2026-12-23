@@ -7340,5 +7340,30 @@
                 "type": "String"
             }
         }
+    },
+    "proGiftTitle": "You have Pro!",
+    "@proGiftTitle": {
+        "description": "Title of the one-time notice, shown with confetti, telling a person their account was given Pro, the paid tier of Pangea Chat, without paying."
+    },
+    "proGiftFromTeacher": "A gift from your teacher",
+    "@proGiftFromTeacher": {
+        "description": "In the notice that an account was given Pro: says who gave it, when a teacher's class paid for the student's seat."
+    },
+    "proGiftFromPangeaChat": "A gift from Pangea Chat",
+    "@proGiftFromPangeaChat": {
+        "description": "In the notice that an account was given Pro: says who gave it, when Pangea Chat, the company, granted it."
+    },
+    "proGiftUntil": "Yours until {date}",
+    "@proGiftUntil": {
+        "description": "In the notice that an account was given Pro: the day the gift ends.",
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "proGiftNoEnd": "Yours to keep, with no end date",
+    "@proGiftNoEnd": {
+        "description": "In the notice that an account was given Pro: said in place of an end date when the gift never ends."
     }
 }

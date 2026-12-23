@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-23 12:48:45.867445",
+    "@@last_modified": "2026-12-23 14:05:38.211210",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Inakagua majibu",
     "activitySummaryWritingFeedback": "Inaandika maoni",
     "courseLanguageLocked": "Wanafunzi wamejiunga na kozi hii, kwa hivyo mpango wake unaweza kubadilika tu kuwa mwingine katika lugha ileile.",
-    "courseLanguageLockedTo": "Wanafunzi wamejiunga na kozi hii, kwa hivyo mipango ya {language} pekee ndiyo inayoonyeshwa."
+    "courseLanguageLockedTo": "Wanafunzi wamejiunga na kozi hii, kwa hivyo mipango ya {language} pekee ndiyo inayoonyeshwa.",
+    "proGiftTitle": "Una Pro!",
+    "proGiftFromTeacher": "Zawadi kutoka kwa mwalimu wako",
+    "proGiftFromPangeaChat": "Zawadi kutoka Pangea Chat",
+    "proGiftUntil": "Yako hadi {date}",
+    "proGiftNoEnd": "Yako ya kudumu, bila tarehe ya mwisho"
 }

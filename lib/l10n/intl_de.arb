@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-23 12:48:36.710729",
+    "@@last_modified": "2026-12-23 14:05:27.239267",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10046,5 +10046,10 @@
     "activitySummaryCheckingAnswers": "Antworten werden überprüft",
     "activitySummaryWritingFeedback": "Feedback wird geschrieben",
     "courseLanguageLocked": "Schüler sind diesem Kurs beigetreten, daher kann der Plan nur zu einem anderen in derselben Sprache geändert werden.",
-    "courseLanguageLockedTo": "Schüler sind diesem Kurs beigetreten, daher werden nur {language}-Pläne angezeigt."
+    "courseLanguageLockedTo": "Schüler sind diesem Kurs beigetreten, daher werden nur {language}-Pläne angezeigt.",
+    "proGiftTitle": "Du hast Pro!",
+    "proGiftFromTeacher": "Ein Geschenk von deinem Lehrer",
+    "proGiftFromPangeaChat": "Ein Geschenk von Pangea Chat",
+    "proGiftUntil": "Deins bis {date}",
+    "proGiftNoEnd": "Deins für immer, ohne Enddatum"
 }

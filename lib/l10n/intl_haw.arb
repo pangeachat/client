@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-23 12:48:39.080537",
+    "@@last_modified": "2026-12-23 14:05:29.164999",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Ke nānā nei i nā pane",
     "activitySummaryWritingFeedback": "Ke kākau nei i ka manaʻo hoʻopuka",
     "courseLanguageLocked": "Ua komo nā haumāna i kēia papa, no laila hiki ke hoʻololi wale ʻia kāna hoʻolālā i kekahi ma ka ʻōlelo like.",
-    "courseLanguageLockedTo": "Ua komo nā haumāna i kēia papa, no laila, hōʻike wale ʻia nā hoʻolālā {language}."
+    "courseLanguageLockedTo": "Ua komo nā haumāna i kēia papa, no laila, hōʻike wale ʻia nā hoʻolālā {language}.",
+    "proGiftTitle": "Loaʻa iā ʻoe ʻo Pro!",
+    "proGiftFromTeacher": "He makana mai kāu kumu",
+    "proGiftFromPangeaChat": "He makana mai Pangea Chat",
+    "proGiftUntil": "Nau a hiki i {date}",
+    "proGiftNoEnd": "Nau mau loa, me ka lā pau ʻole"
 }

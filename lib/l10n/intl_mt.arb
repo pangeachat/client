@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-23 12:48:42.708259",
+    "@@last_modified": "2026-12-23 14:05:34.528277",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Qed niċċekkja t-tweġibiet",
     "activitySummaryWritingFeedback": "Qed nikteb il-feedback",
     "courseLanguageLocked": "Studenti ngħaqdu ma' dan il-kors, għalhekk il-pjan tiegħu jista' jinbidel biss għal ieħor fl-istess lingwa.",
-    "courseLanguageLockedTo": "Studenti ngħaqdu ma' dan il-kors, għalhekk jintwerew biss pjanijiet ta' {language}."
+    "courseLanguageLockedTo": "Studenti ngħaqdu ma' dan il-kors, għalhekk jintwerew biss pjanijiet ta' {language}.",
+    "proGiftTitle": "Għandek Pro!",
+    "proGiftFromTeacher": "Rigal mill-għalliem tiegħek",
+    "proGiftFromPangeaChat": "Rigal minn Pangea Chat",
+    "proGiftUntil": "Tiegħek sa {date}",
+    "proGiftNoEnd": "Tiegħek biex iżżomm, mingħajr data ta' tmiem"
 }

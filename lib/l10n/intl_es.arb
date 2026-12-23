@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-23 12:48:37.233402",
+    "@@last_modified": "2026-12-23 14:05:26.923116",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8332,5 +8332,10 @@
     "activitySummaryCheckingAnswers": "Comprobando las respuestas",
     "activitySummaryWritingFeedback": "Escribiendo la retroalimentación",
     "courseLanguageLocked": "Los estudiantes se han unido a este curso, por lo que su plan solo puede cambiar a otro en el mismo idioma.",
-    "courseLanguageLockedTo": "Los estudiantes se han unido a este curso, por lo que solo se muestran los planes de {language}."
+    "courseLanguageLockedTo": "Los estudiantes se han unido a este curso, por lo que solo se muestran los planes de {language}.",
+    "proGiftTitle": "¡Tienes Pro!",
+    "proGiftFromTeacher": "Un regalo de tu profesor",
+    "proGiftFromPangeaChat": "Un regalo de Pangea Chat",
+    "proGiftUntil": "Tuyo hasta el {date}",
+    "proGiftNoEnd": "Tuyo para siempre, sin fecha de finalización"
 }

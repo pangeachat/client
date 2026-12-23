@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:48:47.356529",
+    "@@last_modified": "2026-12-23 14:05:40.299505",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10165,5 +10165,10 @@
     "activitySummaryCheckingAnswers": "正在檢查答案",
     "activitySummaryWritingFeedback": "正在撰寫回饋",
     "courseLanguageLocked": "已有學生加入此課程，因此其課程計畫只能變更為相同語言的另一個計畫。",
-    "courseLanguageLockedTo": "已有學生加入此課程，因此只會顯示{language}計畫。"
+    "courseLanguageLockedTo": "已有學生加入此課程，因此只會顯示{language}計畫。",
+    "proGiftTitle": "您已擁有專業版！",
+    "proGiftFromTeacher": "您的老師贈送的禮物",
+    "proGiftFromPangeaChat": "Pangea Chat 贈送的禮物",
+    "proGiftUntil": "您可使用至 {date}",
+    "proGiftNoEnd": "永久擁有，沒有結束日期"
 }

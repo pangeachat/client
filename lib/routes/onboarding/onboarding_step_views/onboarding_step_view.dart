@@ -6,6 +6,7 @@ import 'package:fluffychat/routes/onboarding/onboarding_step_views/free_trial_st
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/joined_course_step_view.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/pick_cefr_level_step_view.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/pick_language_step_view.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_step_views/pro_gift_step_view.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/profile_setup_step_view.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/user_type_step_view.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_steps/course_code_onboarding_step.dart';
@@ -15,6 +16,7 @@ import 'package:fluffychat/routes/onboarding/onboarding_steps/joined_course_onbo
 import 'package:fluffychat/routes/onboarding/onboarding_steps/onboarding_step.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_steps/pick_cefr_level_onboarding_step.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_steps/pick_language_onboarding_step.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_steps/pro_gift_step.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_steps/profile_setup_onboarding_step.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_steps/user_type_onboarding_step.dart';
 
@@ -115,6 +117,14 @@ class OnboardingStepView extends StatelessWidget {
 
     if (step is FreeTrialOnboardingStep) {
       return FreeTrialStepView(client: step.client, forward: forward);
+    }
+
+    if (step is ProGiftOnboardingStep) {
+      return ProGiftStepView(
+        client: step.client,
+        gifts: step.gifts,
+        forward: forward,
+      );
     }
 
     return SizedBox();

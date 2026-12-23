@@ -1899,7 +1899,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-23 12:48:40.799947",
+    "@@last_modified": "2026-12-23 14:05:31.654486",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10953,5 +10953,10 @@
     "activitySummaryCheckingAnswers": "პასუხების შემოწმება",
     "activitySummaryWritingFeedback": "უკუკავშირის წერა",
     "courseLanguageLocked": "ამ კურსს სტუდენტები შეუერთდნენ, ამიტომ მისი გეგმა შეიძლება შეიცვალოს მხოლოდ იმავე ენის სხვა გეგმით.",
-    "courseLanguageLockedTo": "ამ კურსს სტუდენტები შეუერთდნენ, ამიტომ ნაჩვენებია მხოლოდ {language} გეგმები."
+    "courseLanguageLockedTo": "ამ კურსს სტუდენტები შეუერთდნენ, ამიტომ ნაჩვენებია მხოლოდ {language} გეგმები.",
+    "proGiftTitle": "თქვენ გაქვთ Pro!",
+    "proGiftFromTeacher": "საჩუქარი თქვენი მასწავლებლისგან",
+    "proGiftFromPangeaChat": "საჩუქარი Pangea Chat-ისგან",
+    "proGiftUntil": "თქვენია {date}-მდე",
+    "proGiftNoEnd": "თქვენია სამუდამოდ, ვადის გარეშე"
 }

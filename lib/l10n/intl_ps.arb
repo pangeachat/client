@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-23 12:48:43.978827",
+    "@@last_modified": "2026-12-23 14:05:35.766816",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "ځوابونه کتل",
     "activitySummaryWritingFeedback": "فیډبیک لیکل",
     "courseLanguageLocked": "زده کوونکو په دې کورس کې ګډون کړی، نو د دې پلان یوازې په ورته ژبه کې بل ته بدلیدلی شي.",
-    "courseLanguageLockedTo": "زده کوونکو په دې کورس کې ګډون کړی، نو یوازې د {language} پلانونه ښودل کیږي."
+    "courseLanguageLockedTo": "زده کوونکو په دې کورس کې ګډون کړی، نو یوازې د {language} پلانونه ښودل کیږي.",
+    "proGiftTitle": "تاسو پرو لرئ!",
+    "proGiftFromTeacher": "ستاسو د ښوونکي لخوا یوه ډالۍ",
+    "proGiftFromPangeaChat": "د پینګیا چیټ لخوا یوه ډالۍ",
+    "proGiftUntil": "ستاسو تر {date} پورې",
+    "proGiftNoEnd": "ستاسو د ساتلو لپاره، د پای نیټې پرته"
 }

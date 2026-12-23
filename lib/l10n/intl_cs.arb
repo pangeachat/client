@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-23 12:48:36.589919",
+    "@@last_modified": "2026-12-23 14:05:26.211544",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10547,5 +10547,10 @@
     "activitySummaryCheckingAnswers": "Kontrola odpovědí",
     "activitySummaryWritingFeedback": "Psaní zpětné vazby",
     "courseLanguageLocked": "Do tohoto kurzu se připojili studenti, takže jeho plán lze změnit pouze na jiný ve stejném jazyce.",
-    "courseLanguageLockedTo": "Do tohoto kurzu se připojili studenti, takže se zobrazují pouze plány v jazyce {language}."
+    "courseLanguageLockedTo": "Do tohoto kurzu se připojili studenti, takže se zobrazují pouze plány v jazyce {language}.",
+    "proGiftTitle": "Máte Pro!",
+    "proGiftFromTeacher": "Dárek od vašeho učitele",
+    "proGiftFromPangeaChat": "Dárek od Pangea Chat",
+    "proGiftUntil": "Váš do {date}",
+    "proGiftNoEnd": "Váš navždy, bez data vypršení"
 }

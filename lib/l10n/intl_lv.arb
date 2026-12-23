@@ -3485,7 +3485,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-12-23 12:48:42.117250",
+    "@@last_modified": "2026-12-23 14:05:32.777347",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -10059,5 +10059,10 @@
     "activitySummaryCheckingAnswers": "Pārbaudu atbildes",
     "activitySummaryWritingFeedback": "Rakstu atsauksmi",
     "courseLanguageLocked": "Šim kursam ir pievienojušies studenti, tāpēc tā plānu var mainīt tikai uz citu plānu tajā pašā valodā.",
-    "courseLanguageLockedTo": "Šim kursam ir pievienojušies studenti, tāpēc tiek rādīti tikai {language} plāni."
+    "courseLanguageLockedTo": "Šim kursam ir pievienojušies studenti, tāpēc tiek rādīti tikai {language} plāni.",
+    "proGiftTitle": "Jums ir Pro!",
+    "proGiftFromTeacher": "Dāvana no jūsu skolotāja",
+    "proGiftFromPangeaChat": "Dāvana no Pangea Chat",
+    "proGiftUntil": "Jūsu līdz {date}",
+    "proGiftNoEnd": "Jūsu uz visiem laikiem, bez beigu datuma"
 }

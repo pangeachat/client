@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-23 12:48:39.627071",
+    "@@last_modified": "2026-12-23 14:05:29.628831",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10492,5 +10492,10 @@
     "activitySummaryCheckingAnswers": "Provjera odgovora",
     "activitySummaryWritingFeedback": "Pisanje povratnih informacija",
     "courseLanguageLocked": "Učenici su se pridružili ovom tečaju, tako da se njegov plan može promijeniti samo u drugi plan na istom jeziku.",
-    "courseLanguageLockedTo": "Učenici su se pridružili ovom tečaju, tako da su prikazani samo planovi na jeziku {language}."
+    "courseLanguageLockedTo": "Učenici su se pridružili ovom tečaju, tako da su prikazani samo planovi na jeziku {language}.",
+    "proGiftTitle": "Imate Pro!",
+    "proGiftFromTeacher": "Poklon od vašeg učitelja",
+    "proGiftFromPangeaChat": "Poklon od Pangea Chata",
+    "proGiftUntil": "Vaše do {date}",
+    "proGiftNoEnd": "Vaše zauvijek, bez datuma isteka"
 }

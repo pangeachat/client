@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-23 12:48:39.905782",
+    "@@last_modified": "2026-12-23 14:05:30.345777",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Պատասխանները ստուգելիս",
     "activitySummaryWritingFeedback": "Հետադարձ կապ գրելիս",
     "courseLanguageLocked": "Ուսանողներն արդեն միացել են այս դասընթացին, ուստի դրա պլանը կարող է փոխվել միայն նույն լեզվով այլ պլանի։",
-    "courseLanguageLockedTo": "Ուսանողներն արդեն միացել են այս դասընթացին, ուստի ցուցադրվում են միայն {language} պլանները։"
+    "courseLanguageLockedTo": "Ուսանողներն արդեն միացել են այս դասընթացին, ուստի ցուցադրվում են միայն {language} պլանները։",
+    "proGiftTitle": "Դուք ունեք Pro!",
+    "proGiftFromTeacher": "Նվեր ձեր ուսուցչից",
+    "proGiftFromPangeaChat": "Նվեր Pangea Chat-ից",
+    "proGiftUntil": "Ձերն է մինչև {date}",
+    "proGiftNoEnd": "Ձերն է՝ առանց վերջնաժամկետի"
 }

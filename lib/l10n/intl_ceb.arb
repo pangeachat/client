@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-23 12:48:37.301993",
+    "@@last_modified": "2026-12-23 14:05:26.179443",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Nag-susi sa mga tubag",
     "activitySummaryWritingFeedback": "Nagsulat sa feedback",
     "courseLanguageLocked": "Naa nay mga estudyante niining kursoha, busa ang plano niini mahimo lang mausab ngadto sa lain nga parehas og pinulongan.",
-    "courseLanguageLockedTo": "Naa nay mga estudyante niining kursoha, busa {language} nga mga plano lang ang gipakita."
+    "courseLanguageLockedTo": "Naa nay mga estudyante niining kursoha, busa {language} nga mga plano lang ang gipakita.",
+    "proGiftTitle": "Ikaw naay Pro!",
+    "proGiftFromTeacher": "Usa ka regalo gikan sa imong magtutudlo",
+    "proGiftFromPangeaChat": "Usa ka regalo gikan sa Pangea Chat",
+    "proGiftUntil": "Imoha hangtod {date}",
+    "proGiftNoEnd": "Imoha na, walay katapusan"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-23 12:48:47.310954",
+    "@@last_modified": "2026-12-23 14:05:40.074786",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10059,5 +10059,10 @@
     "activitySummaryCheckingAnswers": "正在检查答案",
     "activitySummaryWritingFeedback": "正在撰写反馈",
     "courseLanguageLocked": "已有学生加入此课程，因此其计划只能更改为同语言的另一计划。",
-    "courseLanguageLockedTo": "已有学生加入此课程，因此只显示{language}计划。"
+    "courseLanguageLockedTo": "已有学生加入此课程，因此只显示{language}计划。",
+    "proGiftTitle": "您已拥有专业版！",
+    "proGiftFromTeacher": "您的老师赠送的礼物",
+    "proGiftFromPangeaChat": "Pangea Chat 赠送的礼物",
+    "proGiftUntil": "有效期至 {date}",
+    "proGiftNoEnd": "永久拥有，无截止日期"
 }

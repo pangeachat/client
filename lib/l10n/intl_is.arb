@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-23 12:48:40.034410",
+    "@@last_modified": "2026-12-23 14:05:30.979557",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Athuga svörin",
     "activitySummaryWritingFeedback": "Skrifa endurgjöfina",
     "courseLanguageLocked": "Nemendur hafa gengið í þetta námskeið, svo aðeins er hægt að breyta áætlun þess í aðra á sama tungumáli.",
-    "courseLanguageLockedTo": "Nemendur hafa gengið í þetta námskeið, svo aðeins {language} áætlanir eru sýndar."
+    "courseLanguageLockedTo": "Nemendur hafa gengið í þetta námskeið, svo aðeins {language} áætlanir eru sýndar.",
+    "proGiftTitle": "Þú ert með Pro!",
+    "proGiftFromTeacher": "Gjöf frá kennaranum þínum",
+    "proGiftFromPangeaChat": "Gjöf frá Pangea Chat",
+    "proGiftUntil": "Þitt til {date}",
+    "proGiftNoEnd": "Þitt til að halda, án lokadagsetningar"
 }

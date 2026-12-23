@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:48:46.848836",
+    "@@last_modified": "2026-12-23 14:05:39.583995",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7410,5 +7410,10 @@
     "activitySummaryCheckingAnswers": "Đang kiểm tra câu trả lời",
     "activitySummaryWritingFeedback": "Đang viết phản hồi",
     "courseLanguageLocked": "Học viên đã tham gia khóa học này, vì vậy gói học chỉ có thể thay đổi sang gói khác cùng ngôn ngữ.",
-    "courseLanguageLockedTo": "Học viên đã tham gia khóa học này, vì vậy chỉ hiển thị các gói học bằng tiếng {language}."
+    "courseLanguageLockedTo": "Học viên đã tham gia khóa học này, vì vậy chỉ hiển thị các gói học bằng tiếng {language}.",
+    "proGiftTitle": "Bạn có Pro!",
+    "proGiftFromTeacher": "Một món quà từ giáo viên của bạn",
+    "proGiftFromPangeaChat": "Một món quà từ Pangea Chat",
+    "proGiftUntil": "Của bạn cho đến {date}",
+    "proGiftNoEnd": "Của bạn mãi mãi, không có ngày kết thúc"
 }

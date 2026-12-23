@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-23 12:48:35.895451",
+    "@@last_modified": "2026-12-23 14:05:25.081214",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Kontroleer die antwoorde",
     "activitySummaryWritingFeedback": "Skryf die terugvoer",
     "courseLanguageLocked": "Studente het by hierdie kursus aangesluit, so die plan kan net verander na 'n ander een in dieselfde taal.",
-    "courseLanguageLockedTo": "Studente het by hierdie kursus aangesluit, so slegs {language} planne word gewys."
+    "courseLanguageLockedTo": "Studente het by hierdie kursus aangesluit, so slegs {language} planne word gewys.",
+    "proGiftTitle": "Jy het Pro!",
+    "proGiftFromTeacher": "’n Geskenk van jou onderwyser",
+    "proGiftFromPangeaChat": "’n Geskenk van Pangea Chat",
+    "proGiftUntil": "Joune tot {date}",
+    "proGiftNoEnd": "Joune om te hou, sonder einddatum"
 }

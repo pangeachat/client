@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-23 12:48:36.693312",
+    "@@last_modified": "2026-12-23 14:05:27.426467",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Yn gwirio'r atebion",
     "activitySummaryWritingFeedback": "Yn ysgrifennu'r adborth",
     "courseLanguageLocked": "Mae myfyrwyr wedi ymuno â'r cwrs hwn, felly dim ond i gynllun arall yn yr un iaith y gall ei gynllun newid.",
-    "courseLanguageLockedTo": "Mae myfyrwyr wedi ymuno â'r cwrs hwn, felly dim ond cynlluniau {language} sy'n cael eu dangos."
+    "courseLanguageLockedTo": "Mae myfyrwyr wedi ymuno â'r cwrs hwn, felly dim ond cynlluniau {language} sy'n cael eu dangos.",
+    "proGiftTitle": "Mae gennych chi Pro!",
+    "proGiftFromTeacher": "Rhodd gan eich athro",
+    "proGiftFromPangeaChat": "Rhodd gan Pangea Chat",
+    "proGiftUntil": "Eich un chi tan {date}",
+    "proGiftNoEnd": "Eich un chi i'w gadw, heb ddyddiad dod i ben"
 }

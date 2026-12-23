@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-23 12:48:39.035015",
+    "@@last_modified": "2026-12-23 14:05:28.740748",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "A' sgrùdadh nam freagairtean",
     "activitySummaryWritingFeedback": "A' sgrìobhadh an fhios-air-ais",
     "courseLanguageLocked": "Tha oileanaich air a’ chùrsa seo a thòiseachadh, mar sin chan urrainnear a phlana atharrachadh ach gu tè eile san aon chànan.",
-    "courseLanguageLockedTo": "Tha oileanaich air a’ chùrsa seo a thòiseachadh, mar sin chan eilear a’ sealltainn ach planaichean {language}."
+    "courseLanguageLockedTo": "Tha oileanaich air a’ chùrsa seo a thòiseachadh, mar sin chan eilear a’ sealltainn ach planaichean {language}.",
+    "proGiftTitle": "Tha Pro agad!",
+    "proGiftFromTeacher": "Tiodhlac bhon tidsear agad",
+    "proGiftFromPangeaChat": "Tiodhlac bho Pangea Chat",
+    "proGiftUntil": "Leatsa gu {date}",
+    "proGiftNoEnd": "Leatsa gu bràth, gun cheann-latha crìochnachaidh"
 }

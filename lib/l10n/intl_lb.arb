@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-23 12:48:41.756308",
+    "@@last_modified": "2026-12-23 14:05:32.827774",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Kontrolléiert d'Äntwerten",
     "activitySummaryWritingFeedback": "Schreift de Feedback",
     "courseLanguageLocked": "Et hu sech Schüler fir dëse Cours ageschriwwen, dofir kann de Plang nëmmen an eng aner Sprooch geännert ginn.",
-    "courseLanguageLockedTo": "Et hu sech Schüler fir dëse Cours ageschriwwen, dofir ginn nëmmen {language} Pläng ugewisen."
+    "courseLanguageLockedTo": "Et hu sech Schüler fir dëse Cours ageschriwwen, dofir ginn nëmmen {language} Pläng ugewisen.",
+    "proGiftTitle": "Du hues Pro!",
+    "proGiftFromTeacher": "E Kaddo vun dengem Enseignant",
+    "proGiftFromPangeaChat": "E Kaddo vu Pangea Chat",
+    "proGiftUntil": "Däint bis {date}",
+    "proGiftNoEnd": "Däint fir ëmmer, ouni Enndatum"
 }

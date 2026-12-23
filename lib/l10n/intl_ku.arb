@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-23 12:48:41.681865",
+    "@@last_modified": "2026-12-23 14:05:32.400624",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "پشکنینی وەڵامەکان",
     "activitySummaryWritingFeedback": "نووسینی فیدباک",
     "courseLanguageLocked": "قوتابیان بەشدارییان لەم خولەدا کردووە، بۆیە پلانی خولەکە تەنها دەتوانرێت بگۆڕدرێت بۆ یەکێکی تر لە هەمان زماندا.",
-    "courseLanguageLockedTo": "قوتابیان بەشدارییان لەم خولەدا کردووە، بۆیە تەنها پلانەکانی {language} نیشان دەدرێن."
+    "courseLanguageLockedTo": "قوتابیان بەشدارییان لەم خولەدا کردووە، بۆیە تەنها پلانەکانی {language} نیشان دەدرێن.",
+    "proGiftTitle": "تۆ پرۆت هەیە!",
+    "proGiftFromTeacher": "دیارییەک لە مامۆستاکەتەوە",
+    "proGiftFromPangeaChat": "دیارییەک لە پەنجه‌یا چاتەوە",
+    "proGiftUntil": "هی تۆیە تا {date}",
+    "proGiftNoEnd": "هی تۆیە، بەبێ کاتی کۆتایی"
 }

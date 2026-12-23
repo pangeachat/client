@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-23 12:48:42.675456",
+    "@@last_modified": "2026-12-23 14:05:37.957034",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Menyemak jawapan",
     "activitySummaryWritingFeedback": "Menulis maklum balas",
     "courseLanguageLocked": "Pelajar telah menyertai kursus ini, jadi rancangannya hanya boleh ditukar kepada yang lain dalam bahasa yang sama.",
-    "courseLanguageLockedTo": "Pelajar telah menyertai kursus ini, jadi hanya rancangan {language} yang dipaparkan."
+    "courseLanguageLockedTo": "Pelajar telah menyertai kursus ini, jadi hanya rancangan {language} yang dipaparkan.",
+    "proGiftTitle": "Anda mempunyai Pro!",
+    "proGiftFromTeacher": "Hadiah daripada guru anda",
+    "proGiftFromPangeaChat": "Hadiah daripada Pangea Chat",
+    "proGiftUntil": "Milik anda sehingga {date}",
+    "proGiftNoEnd": "Milik anda untuk disimpan, tanpa tarikh tamat"
 }

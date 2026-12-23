@@ -1224,7 +1224,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-23 12:48:47.150035",
+    "@@last_modified": "2026-12-23 14:05:40.020490",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11010,5 +11010,10 @@
     "activitySummaryCheckingAnswers": "檢查答案",
     "activitySummaryWritingFeedback": "撰寫意見回饋",
     "courseLanguageLocked": "已有學生加入此課程，因此其學習計劃只能更改為相同語言的另一個計劃。",
-    "courseLanguageLockedTo": "已有學生加入此課程，因此只會顯示{language}的學習計劃。"
+    "courseLanguageLockedTo": "已有學生加入此課程，因此只會顯示{language}的學習計劃。",
+    "proGiftTitle": "你已擁有專業版！",
+    "proGiftFromTeacher": "你嘅老師送嘅禮物",
+    "proGiftFromPangeaChat": "Pangea Chat 送嘅禮物",
+    "proGiftUntil": "你可以用到 {date}",
+    "proGiftNoEnd": "永久擁有，冇到期日"
 }

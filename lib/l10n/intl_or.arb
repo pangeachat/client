@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-23 12:48:43.996896",
+    "@@last_modified": "2026-12-23 14:05:35.643768",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "ଉତ୍ତରଗୁଡ଼ିକ ଯାଞ୍ଚ କରାଯାଉଛି",
     "activitySummaryWritingFeedback": "ମତାମତ ଲେଖାଯାଉଛି",
     "courseLanguageLocked": "ଏହି କୋର୍ସରେ ଛାତ୍ରଛାତ୍ରୀମାନେ ଯୋଗ ଦେଇଛନ୍ତି, ତେଣୁ ଏହାର ଯୋଜନା କେବଳ ସମାନ ଭାଷାର ଅନ୍ୟ ଏକ ଯୋଜନାରେ ପରିବର୍ତ୍ତନ ହୋଇପାରିବ।",
-    "courseLanguageLockedTo": "ଏହି କୋର୍ସରେ ଛାତ୍ରଛାତ୍ରୀମାନେ ଯୋଗ ଦେଇଛନ୍ତି, ତେଣୁ କେବଳ {language} ଯୋଜନାଗୁଡ଼ିକ ପ୍ରଦର୍ଶିତ ହେଉଛି।"
+    "courseLanguageLockedTo": "ଏହି କୋର୍ସରେ ଛାତ୍ରଛାତ୍ରୀମାନେ ଯୋଗ ଦେଇଛନ୍ତି, ତେଣୁ କେବଳ {language} ଯୋଜନାଗୁଡ଼ିକ ପ୍ରଦର୍ଶିତ ହେଉଛି।",
+    "proGiftTitle": "ଆପଣଙ୍କ ପାଖରେ ପ୍ରୋ ଅଛି!",
+    "proGiftFromTeacher": "ଆପଣଙ୍କ ଶିକ୍ଷକଙ୍କ ତରଫରୁ ଏକ ଉପହାର",
+    "proGiftFromPangeaChat": "Pangea Chat ତରଫରୁ ଏକ ଉପହାର",
+    "proGiftUntil": "ଆପଣଙ୍କର {date} ପର୍ଯ୍ୟନ୍ତ",
+    "proGiftNoEnd": "ଆପଣଙ୍କ ପାଖରେ ରହିବ, କୌଣସି ଶେଷ ତାରିଖ ନାହିଁ"
 }
