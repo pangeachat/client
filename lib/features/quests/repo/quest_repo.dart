@@ -9,6 +9,7 @@ import 'package:fluffychat/features/activity_sessions/activity_media_block.dart'
 import 'package:fluffychat/features/activity_sessions/activity_media_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/connection_status/connection_status_controller.dart';
 import 'package:fluffychat/features/connection_status/device_offline_exception.dart';
 import 'package:fluffychat/features/course_plans/payload_client/payload_client.dart';

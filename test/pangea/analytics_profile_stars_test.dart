@@ -77,6 +77,24 @@ void main() {
     });
   });
 
+  // client#10087: the learner's stars have a field of their own, because what
+  // [AnalyticsProfileModel.raiseStars] publishes is their banked goals.
+  test('Can-Do stars are apart from banked goals, and only go up', () {
+    final profile = withStars('fr', 12);
+    expect(profile.raiseCanDoStars('fr', 3), isTrue);
+    expect(profile.raiseCanDoStars('fr', 2), isFalse);
+    expect(profile.raiseCanDoStars('it', 0), isFalse);
+    expect(
+      (profile.toJson()[AnalyticsConstants.analytics] as Map)['fr'],
+      allOf(containsPair('stars', 12), containsPair('can_do_stars', 3)),
+    );
+    final read = AnalyticsProfileModel.fromJson({
+      PangeaEventTypes.profileAnalytics: profile.toJson(),
+    });
+    expect(read.languageAnalytics!['fr']!.canDoStars, 3);
+    expect(read.starsByLanguage('fr'), 12);
+  });
+
   group('serialization', () {
     test('a published total survives a round trip', () {
       final parsed = AnalyticsProfileModel.fromJson({

@@ -1287,7 +1287,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-22 15:34:02.210270",
+    "@@last_modified": "2026-12-22 19:10:48.800987",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10784,7 +10784,7 @@
     "discussionRemoved": "మీరు ఈ చర్చలో చేరలేరు.",
     "discussionJoinArriving": "మీరు లోపల ఉన్నారు! చర్చ వచ్చిన వెంటనే తెరవబడుతుంది.",
     "roleplayLabel": "రోల్‌ప్లే",
-    "canDoAnalyticsTooltipBody": "ప్రతి {canDo} దాని కార్యకలాపాలు మరియు అభ్యాసం నుండి XPతో నిండుతుంది. పూర్తి {canDo} ఒక నక్షత్రాన్ని సంపాదిస్తుంది.",
+    "canDoAnalyticsTooltipBody": "కార్యకలాపాలు మరియు అభ్యాసం XPని జోడిస్తాయి.\n{canDo}లో 1,000 XP 1 నక్షత్రాన్ని సంపాదిస్తుంది.",
     "canDoStarListLabel": "{canDos} మరియు సేవ్ చేయబడిన కార్యకలాపాలు",
     "canDoNofM": "{canDo} {count}లో {index}",
     "xpOfThresholdTowardCanDo": "ఈ {canDo} కోసం {threshold} XPలో {xp} XP",
@@ -10997,6 +10997,7 @@
     "sessionXpBoardTitle": "ఈ సెషన్‌లో XP",
     "sessionXpNotShown": "XP చూపబడలేదు",
     "sessionXpBoardLoadFailed": "అందరి XPని లోడ్ చేయలేకపోయాము. ప్రతి అభ్యాసకుడు ఎక్కువ సంపాదించిన తర్వాత వారిది కనిపిస్తుంది.",
+    "goalMet": "లక్ష్యం చేరుకుంది",
     "courseCanDoListUnavailable": "ఈ కోర్సు యొక్క {canDo} జాబితా ప్రస్తుతం అందుబాటులో లేదు. దయచేసి కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",
     "courseCanDoListUnreadable": "ఈ కోర్సు యొక్క {canDo} జాబితాను చదవలేము.",
     "courseCanDoListMissing": "ఈ కోర్సులో {canDo} జాబితా లేదు.",

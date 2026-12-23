@@ -2881,7 +2881,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-22 15:33:53.543002",
+    "@@last_modified": "2026-12-22 19:10:47.455938",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9449,7 +9449,7 @@
     "discussionRemoved": "ཁྱེད་ཀྱིས་གྲོས་མོལ་འདིའི་ནང་མཉམ་ཞུགས་བྱེད་མི་ཐུབ།",
     "discussionJoinArriving": "ཁྱེད་ནང་དུ་ཡོད། གྲོས་མོལ་འདི་འབྱོར་མ་ཐག་ཏུ་འགོ་འཛུགས་བྱ་རྒྱུ་རེད།",
     "roleplayLabel": "འཁྲབ་སྟོན།",
-    "canDoAnalyticsTooltipBody": "Each {canDo} fills with XP from its activities and practice. A full {canDo} earns a star.",
+    "canDoAnalyticsTooltipBody": "བྱ་བ་དང་སྦྱོང་བརྡར་གྱིས་ཉམས་མྱོང་འཕར་སྣོན་བྱེད་ཀྱི་རེད།\n{canDo} ཐོག་ཉམས་མྱོང་ 1,000 གིས་སྐར་མ་ 1 ཐོབ་ཀྱི་རེད།",
     "canDoStarListLabel": "{canDos} and saved activities",
     "canDoNofM": "{canDo} {index} of {count}",
     "xpOfThresholdTowardCanDo": "{xp} of {threshold} XP toward this {canDo}",
@@ -9662,6 +9662,7 @@
     "sessionXpBoardTitle": "ཚན་པའི་ནང་གི་ཉམས་མྱོང་།",
     "sessionXpNotShown": "ཉམས་མྱོང་གང་ཡང་མི་མངོན།",
     "sessionXpBoardLoadFailed": "མི་ཚང་མའི་ཉམས་མྱོང་འགོ་འདྲེན་མ་ཐུབ། སློབ་མ་རེ་རེའི་ཉམས་མྱོང་དེ་ཚོ་མང་དུ་སོང་ན་མངོན་ཡོང་།",
+    "goalMet": "དམིགས་ཡུལ་འགྲུབ་སོང་།",
     "courseCanDoListUnavailable": "སློབ་ཚན་འདིའི་{canDo}ཐོ་གཞུང་ད་ལྟ་མེད། ཅུང་ཙམ་ནས་བསྐྱར་དུ་ཚོད་ལྟ་བྱེད་རོགས།",
     "courseCanDoListUnreadable": "སློབ་ཚན་འདིའི་{canDo}ཐོ་གཞུང་ཀློག་མི་ཐུབ།",
     "courseCanDoListMissing": "སློབ་ཚན་འདིར་ {canDo} ཐོ་གཞུང་མི་འདུག།",

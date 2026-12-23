@@ -4481,7 +4481,7 @@
     "addCourseEnterCode": "Enter code for private course",
     "addCourseBrowsePublic": "Browse public courses",
     "vocabLevelsDesc": "This is where vocab words will go once you’ve leveled them up!",
-    "canDoAnalyticsTooltipBody": "Each {canDo} fills with XP from its activities and practice. A full {canDo} earns a star.",
+    "canDoAnalyticsTooltipBody": "Activities and practice add XP.\n1,000 XP on a {canDo} earns 1 star.",
     "@canDoAnalyticsTooltipBody": {
         "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
         "placeholders": {
@@ -7272,6 +7272,10 @@
     "sessionXpBoardLoadFailed": "Couldn't load everyone's XP. Each learner's appears once they earn more.",
     "@sessionXpBoardLoadFailed": {
         "description": "Note under the session XP list when the other learners' XP could not be loaded; their XP shows again the next time each of them earns XP."
+    },
+    "goalMet": "Goal met",
+    "@goalMet": {
+        "description": "A row in the Level page's list of what earned the learner XP: they met one of their goals in an activity. The XP it earned stands at the end of the row."
     },
     "courseCanDoListUnavailable": "This course's {canDo} list isn't available right now. Try again in a moment.",
     "@courseCanDoListUnavailable": {

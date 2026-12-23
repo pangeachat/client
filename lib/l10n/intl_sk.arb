@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-22 15:34:01.286776",
+    "@@last_modified": "2026-12-22 19:10:48.731883",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10779,7 +10779,7 @@
     "discussionRemoved": "Nemôžete sa zapojiť do tejto diskusie.",
     "discussionJoinArriving": "Ste dnu! Diskusia sa otvorí hneď, ako dorazí.",
     "roleplayLabel": "Hranie rolí",
-    "canDoAnalyticsTooltipBody": "Každé {canDo} sa naplní XP z jeho aktivít a cvičenia. Plné {canDo} získa hviezdu.",
+    "canDoAnalyticsTooltipBody": "Aktivity a cvičenia pridávajú XP.\n1 000 XP za {canDo} získa 1 hviezdičku.",
     "canDoStarListLabel": "{canDos} a uložené aktivity",
     "canDoNofM": "{canDo} {index} z {count}",
     "xpOfThresholdTowardCanDo": "{xp} z {threshold} XP k tomuto {canDo}",
@@ -10992,6 +10992,7 @@
     "sessionXpBoardTitle": "XP v tejto lekcii",
     "sessionXpNotShown": "XP sa nezobrazuje",
     "sessionXpBoardLoadFailed": "Nepodarilo sa načítať XP všetkých. XP každého študenta sa zobrazí, keď získa viac.",
+    "goalMet": "Cieľ splnený",
     "courseCanDoListUnavailable": "Zoznam {canDo} tohto kurzu momentálne nie je k dispozícii. Skúste to znova o chvíľu.",
     "courseCanDoListUnreadable": "Zoznam {canDo} tohto kurzu sa nedá prečítať.",
     "courseCanDoListMissing": "Tento kurz nemá zoznam {canDo}.",

@@ -5,6 +5,7 @@ import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
+import 'quests/can_do_totals_fixture.dart';
 
 QuestActivityCard _card(
   String id, {
@@ -24,19 +25,18 @@ QuestActivityCard _card(
 
 /// A one-quest progression whose anchor (next) Mission is [anchor], built so the
 /// band ranks an activity carrying [anchor] at gradient 1.0 (no XP earned).
-ProgressionResolution _progressionWithAnchor(String anchor) =>
-    resolveProgression(
-      outlines: [
-        CourseLoOutline(
-          courseId: 'c1',
-          orderedLoIds: [anchor],
-          activityIdsByLo: {
-            anchor: const {'someActivity'},
-          },
-        ),
-      ],
-      xpByActivity: const {},
-    );
+ProgressionResolution _progressionWithAnchor(String anchor) => resolveFor(
+  outlines: [
+    CourseLoOutline(
+      courseId: 'c1',
+      orderedLoIds: [anchor],
+      activityIdsByLo: {
+        anchor: const {'someActivity'},
+      },
+    ),
+  ],
+  xpByActivity: const {},
+);
 
 void main() {
   const userL2 = 'es';
@@ -78,7 +78,7 @@ void main() {
     test('an accumulating multi-quest gradient outranks the level-fit floor', () {
       // An activity carrying both quests' anchors accumulates to 2.0, above the
       // 1.0 objective-bearing level-fit floor a non-quest pin tops out at.
-      final p = resolveProgression(
+      final p = resolveFor(
         outlines: [
           CourseLoOutline(
             courseId: 'c1',
@@ -518,7 +518,7 @@ void main() {
       // A single available pin with a maxed score (saturated multi-quest band +
       // pinged + full recency): with the live-only gate removed it earns the
       // large slot (the completed trail star is the only state that never does).
-      final progression = resolveProgression(
+      final progression = resolveFor(
         outlines: [
           CourseLoOutline(
             courseId: 'c1',

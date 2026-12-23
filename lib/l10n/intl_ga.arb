@@ -3512,7 +3512,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-22 15:33:55.177640",
+    "@@last_modified": "2026-12-22 19:10:47.781466",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -9851,7 +9851,7 @@
     "discussionRemoved": "Ní féidir leat páirt a ghlacadh sa phlé seo.",
     "discussionJoinArriving": "Tá tú istigh! Osclófar an plé a luaithe is a thiocfaidh sé.",
     "roleplayLabel": "Rólghlacadh",
-    "canDoAnalyticsTooltipBody": "Líontar gach {canDo} le XP óna ghníomhaíochtaí agus óna chleachtadh. Tuilleann {canDo} iomlán réalta.",
+    "canDoAnalyticsTooltipBody": "Cuireann gníomhaíochtaí agus cleachtadh XP leis.\nTuilleann 1,000 XP ar {canDo} 1 réalta.",
     "canDoStarListLabel": "{canDos} agus gníomhaíochtaí sábháilte",
     "canDoNofM": "{canDo} {index} de {count}",
     "xpOfThresholdTowardCanDo": "{xp} de {threshold} XP i dtreo an {canDo} seo",
@@ -10064,6 +10064,7 @@
     "sessionXpBoardTitle": "XP sa seisiún seo",
     "sessionXpNotShown": "Gan XP ar taispeáint",
     "sessionXpBoardLoadFailed": "Níorbh fhéidir XP gach duine a luchtú. Beidh XP gach foghlaimeora le feiceáil nuair a thuilleann siad níos mó.",
+    "goalMet": "Sprioc bainte amach",
     "courseCanDoListUnavailable": "Níl liosta {canDo} an chúrsa seo ar fáil faoi láthair. Bain triail as arís i gceann tamaill.",
     "courseCanDoListUnreadable": "Ní féidir liosta {canDo} an chúrsa seo a léamh.",
     "courseCanDoListMissing": "Níl liosta {canDo} ag an gcúrsa seo.",

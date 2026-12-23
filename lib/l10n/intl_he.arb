@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 15:33:55.897914",
+    "@@last_modified": "2026-12-22 19:10:48.005944",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10748,7 +10748,7 @@
     "discussionRemoved": "אינך יכול/ה להצטרף לדיון זה.",
     "discussionJoinArriving": "אתה בפנים! הדיון ייפתח ברגע שהוא יגיע.",
     "roleplayLabel": "משחק תפקידים",
-    "canDoAnalyticsTooltipBody": "כל {canDo} מתמלא בנקודות XP מהפעילויות והתרגול שלו. {canDo} מלא מזכה בכוכב.",
+    "canDoAnalyticsTooltipBody": "פעילויות ותרגול מוסיפים נקודות ניסיון.\n1,000 נקודות ניסיון ב-{canDo} מזכות בכוכב אחד.",
     "canDoStarListLabel": "{canDos} ופעילויות שמורות",
     "canDoNofM": "{canDo} {index} מתוך {count}",
     "xpOfThresholdTowardCanDo": "{xp} מתוך {threshold} נקודות XP לקראת {canDo} זה",
@@ -10961,6 +10961,7 @@
     "sessionXpBoardTitle": "XP בשיעור זה",
     "sessionXpNotShown": "לא הוצג XP",
     "sessionXpBoardLoadFailed": "לא ניתן היה לטעון את ה-XP של כולם. ה-XP של כל לומד יופיע ברגע שירוויח עוד.",
+    "goalMet": "היעד הושג",
     "courseCanDoListUnavailable": "רשימת ה-{canDo} של הקורס הזה אינה זמינה כרגע. נסה שוב בעוד רגע.",
     "courseCanDoListUnreadable": "לא ניתן לקרוא את רשימת ה-{canDo} של הקורס הזה.",
     "courseCanDoListMissing": "לקורס זה אין רשימת {canDo}.",

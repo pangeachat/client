@@ -15,6 +15,7 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_analytics
 import 'package:fluffychat/features/activity_sessions/activity_summary_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
@@ -116,6 +117,10 @@ class RoomSummaryResponse {
   /// How the session is played, read from the `play_level` key the room
   /// preview projects beside the plan's other keys. Absent reads as easy.
   final PlayLevel playLevel;
+
+  /// What one goal of the session pays, read from the `goal_xp` key beside it
+  /// ([PlayLevel.goalXpFromStored]).
+  final int goalXp;
   final ActivityPlanModel? activityPlan;
   final ActivityRolesModel? activityRoles;
   final ActivitySummaryModel? activitySummary;
@@ -141,6 +146,7 @@ class RoomSummaryResponse {
     required this.membershipSummary,
     this.activityId,
     this.playLevel = PlayLevel.easy,
+    this.goalXp = kGoalXp,
     this.activityPlan,
     this.activityRoles,
     this.activitySummary,
@@ -412,6 +418,11 @@ class RoomSummaryResponse {
             ? planEntry[ActivitySessionConstants.playLevel]
             : null,
       ),
+      goalXp: PlayLevel.goalXpFromStored(
+        planEntry is Map<String, dynamic>
+            ? planEntry[ActivitySessionConstants.goalXp]
+            : null,
+      ),
       activityPlan: plan,
       activityRoles: roles,
       activitySummary: summary,
@@ -431,6 +442,7 @@ class RoomSummaryResponse {
   Map<String, dynamic> toJson() {
     return {
       'playLevel': playLevel.value,
+      'goalXp': goalXp,
       'activityPlan': activityPlan?.toJson(),
       'activityRoles': activityRoles?.toJson(),
       'activitySummary': activitySummary?.toJson(),

@@ -16,9 +16,18 @@ void main() {
     anchorMissionId: 'm2',
     indexByMission: {'m1': 0, 'm2': 1, 'm3': 2, 'unscored': 3},
     rollup: {
-      'm1': MissionProgress(xp: 300, threshold: 300),
-      'm2': MissionProgress(xp: 40, threshold: 300),
-      'm3': MissionProgress(xp: 0, threshold: 300),
+      'm1': MissionProgress(
+        breakdown: MissionXpBreakdown(chat: 300),
+        threshold: 300,
+      ),
+      'm2': MissionProgress(
+        breakdown: MissionXpBreakdown(chat: 40),
+        threshold: 300,
+      ),
+      'm3': MissionProgress(
+        breakdown: MissionXpBreakdown(chat: 0),
+        threshold: 300,
+      ),
     },
   );
 

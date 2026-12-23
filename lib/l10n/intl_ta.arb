@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 15:34:02.166535",
+    "@@last_modified": "2026-12-22 19:10:49.216154",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -9932,7 +9932,7 @@
     "discussionRemoved": "இந்தக் கலந்துரையாடலில் நீங்கள் சேர முடியாது.",
     "discussionJoinArriving": "நீங்கள் உள்ளே வந்துவிட்டீர்கள்! கலந்துரையாடல் வந்தவுடன் திறக்கப்படும்.",
     "roleplayLabel": "பங்கு வகிக்கும் நாடகம்",
-    "canDoAnalyticsTooltipBody": "ஒவ்வொரு {canDo}வும் அதன் செயல்பாடுகள் மற்றும் பயிற்சியிலிருந்து XP மூலம் நிரப்பப்படுகிறது. ஒரு முழு {canDo} ஒரு நட்சத்திரத்தைப் பெறுகிறது.",
+    "canDoAnalyticsTooltipBody": "செயல்பாடுகளும் பயிற்சியும் XP-ஐ சேர்க்கும்.\nஒரு {canDo} இல் 1,000 XP 1 நட்சத்திரத்தைப் பெறும்.",
     "canDoStarListLabel": "{canDos} மற்றும் சேமிக்கப்பட்ட செயல்பாடுகள்",
     "canDoNofM": "{canDo} {count} இல் {index}",
     "xpOfThresholdTowardCanDo": "இந்த {canDo}க்கு {threshold} XP இல் {xp} XP",
@@ -10145,6 +10145,7 @@
     "sessionXpBoardTitle": "இந்த அமர்வில் XP",
     "sessionXpNotShown": "XP காட்டப்படவில்லை",
     "sessionXpBoardLoadFailed": "அனைவரின் XPயையும் ஏற்ற முடியவில்லை. ஒவ்வொரு கற்பவரும் மேலும் சம்பாதித்தவுடன் தோன்றும்.",
+    "goalMet": "இலக்கு எட்டப்பட்டது",
     "courseCanDoListUnavailable": "இந்த பாடத்திட்டத்தின் {canDo} பட்டியல் இப்போதைக்கு கிடைக்கவில்லை. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.",
     "courseCanDoListUnreadable": "இந்த பாடத்திட்டத்தின் {canDo} பட்டியலைப் படிக்க முடியவில்லை.",
     "courseCanDoListMissing": "இந்த பாடத்திட்டத்தில் {canDo} பட்டியல் இல்லை.",

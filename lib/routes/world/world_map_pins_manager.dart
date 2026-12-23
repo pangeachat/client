@@ -13,7 +13,6 @@ import 'package:fluffychat/features/course_plans/courses/course_missions_event.d
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
-import 'package:fluffychat/features/quests/course_language_scope.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
@@ -155,8 +154,7 @@ class WorldMapPinsManager {
   Map<String, int> _creditedStars = {};
 
   /// Activity XP per activity (its sessions' credited XP plus goal
-  /// checkmarks, saved or still running) — what resolves Mission completion
-  /// and what a finished card's coin shows.
+  /// checkmarks, saved or still running) — what a finished card's coin shows.
   Map<String, int> _xpByActivity = {};
 
   /// Activities the learner has finished
@@ -167,7 +165,7 @@ class WorldMapPinsManager {
   Set<String> _savedActivityIds = {};
 
   /// The shared next-Mission resolution the relevance band ranks toward, resolved
-  /// from the objective cache's outlines + [_xpByActivity]. Recomputed where its
+  /// from the objective cache's outlines and the learner's XP. Recomputed where its
   /// inputs change — the objective cache rebuilds (course join/leave) and the
   /// learner's XP changes on room sync — NOT per frame. See
   /// world-map.instructions.md.
@@ -663,15 +661,15 @@ class WorldMapPinsManager {
     resolveProgression();
   }
 
-  /// The client [recomputeProgress] last read, for [resolveProgression]'s
-  /// language scope.
+  /// The client last read, whose progress [resolveProgression] resolves. Null
+  /// until the first [recomputeProgress] or [rebuildObjectiveCache], which
+  /// resolve once they have it.
   Client? _client;
 
   /// Re-resolve the cached [_progression] from the objective cache's outlines
-  /// (+ any course-scoped outline) and the learner's current per-activity XP.
+  /// (+ any course-scoped outline) and the learner's current XP.
   /// Called where the inputs change — XP and goals on room sync, the objective
   /// cache on course join/leave, and a course re-scope — never per frame.
-
   void resolveProgression() {
     _creditedStars = _objectiveCache.creditedStars(
       _userStars,
@@ -679,16 +677,11 @@ class WorldMapPinsManager {
           ? const []
           : [_scopedCourseOutline!],
     );
-    _progression = _objectiveCache.resolution(
-      _xpByActivity,
-      practiceXpByLemma: MissionXpCache.instance.practiceXpByLemma,
-      recordedByCourse: MissionXpCache.instance.recordedByCourse,
-      extraOutlines: _scopedCourseOutline == null
-          ? const []
-          : [_scopedCourseOutline!],
-      inScope: (courseId) => CourseLanguageScope.courseInTargetLanguage(
-        _client?.getRoomById(courseId),
-      ),
+    final client = _client;
+    if (client == null) return;
+    _progression = client.progressionOver(
+      _objectiveCache.outlines,
+      viewed: [?_scopedCourseOutline],
     );
     // One shared answer (quests.instructions.md): the course panel and the
     // analytics bar read what the map resolved, and the map resolves first in
@@ -696,10 +689,8 @@ class WorldMapPinsManager {
     // Only once the outlines it resolves from are in: before that the
     // resolution is empty, and publishing it would read as zero stars
     // (#9559). A learner with no joined course publishes their real zero.
-    final client = _client;
     if (_objectiveCache.ids.isNotEmpty ||
-        (_objectiveCacheBuilt &&
-            (client == null || client.joinedCourseRooms.isEmpty))) {
+        (_objectiveCacheBuilt && client.joinedCourseRooms.isEmpty)) {
       QuestObjectivesLoader.publishProgression(_progression);
     }
   }
@@ -715,6 +706,7 @@ class WorldMapPinsManager {
   Future<void> rebuildObjectiveCache(Client client) async {
     if (_objectiveCacheRebuilding) return;
     _objectiveCacheRebuilding = true;
+    _client = client;
     try {
       final rooms = client.joinedCourseRooms;
       // Read before the rebuild, which reads each course's list at this same

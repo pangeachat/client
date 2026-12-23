@@ -5,8 +5,11 @@
 // activity start page). Pure logic — no Matrix or network — so it stays
 // unit-testable. Design: quests.instructions.md, world-map.instructions.md.
 
+import 'dart:math';
+
 import 'package:fluffychat/features/quests/activity_family.dart';
-import 'package:fluffychat/features/quests/can_do_progress.dart';
+import 'package:fluffychat/features/quests/can_do_stars.dart';
+import 'package:fluffychat/features/quests/can_do_totals.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 
 /// How far along a quest the next-Mission gradient reaches before decaying to
@@ -21,34 +24,38 @@ const int kBandFalloffMissions = 3;
 /// `joinable` score term (world-map.instructions.md Priority matrix).
 const double kBandCeiling = 2.0;
 
-/// One Mission's XP rollup: the XP the learner has earned toward it — in
-/// sessions of its activities and in practice of its vocabulary — against the
-/// threshold that completes it (#9420).
+/// One Mission's XP rollup in one course: the learner's one total on it, by
+/// source, against the number the course asks for (#9420). The total is the
+/// same in every course that carries the Mission (#10087).
 class MissionProgress {
-  final int xp;
+  final MissionXpBreakdown breakdown;
 
-  /// What the Mission's meter counts against: the threshold it was completed
-  /// at when its progress record holds one, else the course's.
+  /// The best XP on the learner's own record of the Mission.
+  final int recordedBest;
+
+  /// What the Mission's meter counts against: the number the course asks for
+  /// now.
   final int threshold;
 
-  /// The learner's progress record dates this Mission complete, which keeps it
-  /// complete whatever its XP or the course's threshold is now (#9681).
-  final bool recordedComplete;
-
   const MissionProgress({
-    required this.xp,
+    required this.breakdown,
     required this.threshold,
-    this.recordedComplete = false,
+    this.recordedBest = 0,
   });
 
-  /// A Mission is complete — one star — once its XP reaches the
-  /// (teacher-overridable) threshold, and stays complete once that is
-  /// recorded. See quests.instructions.md.
-  bool get satisfied => recordedComplete || xp >= threshold;
+  /// The most XP the learner has ever had on the Mission, which completes it.
+  int get bestXp => max(recordedBest, xp);
 
-  /// How full the Mission's meter is. Surplus XP shows raw in the count (e.g.
-  /// 340/300); only the bar clamps.
-  double get fraction => threshold <= 0 ? 0 : (xp / threshold).clamp(0.0, 1.0);
+  int get xp => breakdown.total;
+
+  /// A Mission is complete once the learner's best XP on it reaches the number
+  /// the course asks for now, so a teacher's new number decides it again
+  /// (#10086). See quests.instructions.md.
+  bool get satisfied => bestXp >= threshold;
+
+  /// How full the Mission's meter is: full once complete, whatever the XP is
+  /// now. Surplus XP shows raw in the count (e.g. 340/300).
+  double get fraction => satisfied ? 1 : (xp / threshold).clamp(0.0, 1.0);
 }
 
 /// Where a Mission's (or an activity's) XP came from: chat messages, voice
@@ -98,10 +105,10 @@ class MissionXpBreakdown {
   );
 }
 
-/// A quest's star summary: [earned] is the number of its Missions the learner
-/// has completed (a star is a completed Mission), [total] the number of
-/// Missions that can be — so earned/total is the full plan's progress
-/// fraction. See quests.instructions.md ("Star display on the course panel").
+/// How much of a course is done: [earned] is the number of its Missions the
+/// learner has completed, [total] the number that can be — so earned/total is
+/// the full plan's progress fraction. Not the learner's stars
+/// ([ProgressionResolution.stars]).
 class QuestStarSummary {
   final int earned;
   final int total;
@@ -138,15 +145,8 @@ class QuestProgress {
   /// ([_learnerOrder]), which [missionGradient] measures along.
   final Map<String, int> indexByMission;
 
-  /// This quest's OWN per-Mission rollup, scoped to the activities its outline
-  /// lists — the course's own list.
-  ///
-  /// Scoping is the whole point. Missions are a shared catalog reused across
-  /// quests, so two joined courses routinely carry the same Mission with
-  /// different activities; rolling them up globally would credit one course's
-  /// XP to another's content (#7771). Where two courses genuinely list the
-  /// SAME activity, each still counts it — that case needs no union, since
-  /// both outlines carry it.
+  /// Each Mission's rollup in this course: the learner's one total on it
+  /// against this course's own number.
   ///
   /// Holds only the quest's **scored** Missions — those the outline gives at
   /// least one activity. A Mission with no activities offers no XP and the
@@ -212,29 +212,27 @@ class QuestProgress {
 /// course's star numbers.
 class ProgressionResolution {
   /// One entry per in-scope quest, each carrying its resolved anchor and its
-  /// own per-Mission rollup. There is deliberately no cross-quest rollup: a
-  /// star total only means something within the course whose activities it was
-  /// summed over (see [QuestProgress.rollup]).
+  /// own per-Mission rollup. A Mission's XP is the same in each; what it is
+  /// counted against is the course's ([QuestProgress.rollup]).
   final List<QuestProgress> quests;
 
-  const ProgressionResolution({required this.quests});
+  /// The learner's one total on each Mission, and the courses it was taken
+  /// over.
+  final CanDoTotals totals;
+
+  /// The learner's best on each Mission in the current language, and their
+  /// stars: theirs, not any course's, so the analytics bar counts these.
+  final CanDoStars stars;
+
+  const ProgressionResolution({
+    required this.quests,
+    this.totals = CanDoTotals.none,
+    this.stars = CanDoStars.none,
+  });
 
   /// Fail-soft: a surface that asks before the resolver is built (or a learner
   /// with no in-scope quest) gets a neutral band, never a wall.
   static const ProgressionResolution empty = ProgressionResolution(quests: []);
-
-  /// This resolution with [courseId]'s entry replaced by the one in [other],
-  /// or removed when [other] has none (the course is out of scope there).
-  ProgressionResolution withCourseFrom(
-    ProgressionResolution other,
-    String courseId,
-  ) => ProgressionResolution(
-    quests: [
-      for (final quest in quests)
-        if (quest.courseId != courseId) quest,
-      ?other.forCourse(courseId),
-    ],
-  );
 
   /// This course's resolved quest, or null when it isn't in scope (not joined,
   /// or the resolution hasn't landed). Callers fail soft on null rather than
@@ -247,25 +245,12 @@ class ProgressionResolution {
     return null;
   }
 
-  /// [courseId]'s star summary, from that course's own rollup — never a
-  /// cross-course blend. Null when the course isn't in scope (a preview, or
+  /// How many of [courseId]'s Missions are complete in it, from that course's
+  /// own rollup. Null when the course isn't in scope (a preview, or
   /// before the resolution lands); the header then renders its muted empty bar
   /// rather than a denominator invented from default thresholds.
   QuestStarSummary? questStars(String? courseId) =>
       forCourse(courseId)?.starSummary;
-
-  /// The learner's stars: every Mission complete in any in-scope quest, by
-  /// Mission id — a Mission two courses share is one star, not two, since the
-  /// star is the learner's competency and not a course's bookkeeping. The
-  /// analytics bar's count (#9436). [inScope] narrows to the quests whose
-  /// course passes it (the bar counts one language at a time).
-  Set<String> completedMissionIds({bool Function(String courseId)? inScope}) =>
-      {
-        for (final quest in quests)
-          if (inScope == null || inScope(quest.courseId))
-            for (final entry in quest.rollup.entries)
-              if (entry.value.satisfied) entry.key,
-      };
 
   /// The next-Mission gradient (0..[kBandCeiling]) for an activity carrying
   /// [objectiveRefs]: 1.0 at a quest's anchor Mission, decaying linearly to 0
@@ -303,76 +288,37 @@ class ProgressionResolution {
   }
 }
 
-/// Resolve progression from each in-scope quest's [outlines] and the learner's
-/// activity XP per activity ([xpByActivity] — its sessions' credited XP plus
-/// goal checkmarks, `Client.userXpByActivity`), plus the practice done outside
-/// any session on each Mission's words ([practiceXpByLemma], #9420
-/// prototype), and each course's progress record entries by Mission id
-/// ([recordedByCourse], keyed like [CourseLoOutline.courseId]). Pure. In-scope
-/// quests are the
-/// learner's joined courses by default, or whatever the world map's quest filter
-/// selects — the caller decides which outlines to pass; this only resolves them.
-/// [now], the current time by default, decides which due dates are still ahead.
+/// Resolve progression in each in-scope quest's [outlines] from the learner's
+/// one total on each Mission ([totals]) and their best ([stars]). Pure.
+/// In-scope quests are the learner's joined courses by default, or whatever the
+/// world map's quest filter selects — the caller decides which outlines to
+/// pass; this only resolves them. [now], the current time by default, decides
+/// which due dates are still ahead.
 ProgressionResolution resolveProgression({
   required Iterable<CourseLoOutline> outlines,
-  required Map<String, int> xpByActivity,
-  Map<String, int> practiceXpByLemma = const {},
-  Map<String, Map<String, CanDoProgress>> recordedByCourse = const {},
+  required CanDoTotals totals,
+  CanDoStars stars = CanDoStars.none,
   DateTime? now,
 }) {
-  // Resolved per outline, NOT unioned across them. A Mission's XP total is
-  // only meaningful against the activity set it was summed over, and Missions
-  // are a shared catalog: two joined courses commonly carry the same Mission
-  // with different activities, so a global rollup would credit one course's
-  // XP to the other's content and undo its activity pins (#7771). An activity
-  // two courses genuinely share still counts in both — each outline lists it,
-  // so nothing needs merging.
   final quests = <QuestProgress>[];
 
   for (final outline in outlines) {
     final seq = outline.orderedLoIds;
     if (seq.isEmpty) continue;
 
-    // XP on any copy of an activity counts toward the one the course shows; a
-    // no-op for a course without a copy (activity_family.dart).
-    final credited = outline.credit.creditedBy(xpByActivity);
-    final recorded = recordedByCourse[outline.courseId] ?? const {};
-
-    final rollup = <String, MissionProgress>{};
-    for (final missionId in seq) {
-      final activities = outline.activityIdsByLo[missionId] ?? const <String>{};
-      // A Mission the outline gives NO activities offers no XP, and the panel
-      // doesn't render it (#7114). Leave it out of the rollup entirely rather
-      // than scoring it: counting it would add a Mission to the denominator
-      // that no content backs (#7663). Its credit is not lost: it is reported
-      // by [creditedByMission] and [creditedCourseTotal], and a Mission that
-      // still shows an activity keeps the XP earned on its hidden ones.
-      if (activities.isEmpty) continue;
-
-      // Activity XP summed across the Mission's activities, every member of
-      // an activity's family credited to the one the course shows and hidden
-      // activities included (activity_family.dart). No ceiling clamp: XP is
-      // unbounded, so every Mission with an activity is completable at any
-      // threshold (quests.instructions.md, "What fills a Mission").
-      var xp = creditedForMission(
-        shownIds: activities,
-        loId: missionId,
-        credit: outline.credit,
-        credited: credited,
-      ).toInt();
-      xp += MissionXpBreakdown.practiceFor(
-        outline.lemmasByLo[missionId] ?? const {},
-        practiceXpByLemma,
-      );
-      // Only a dated entry carries a threshold of its own.
-      final record = recorded[missionId];
-      rollup[missionId] = MissionProgress(
-        xp: xp,
-        threshold:
-            record?.xpToCompleteAtFirstCompletion ?? outline.xpToComplete,
-        recordedComplete: record?.firstCompletedAt != null,
-      );
-    }
+    final rollup = {
+      for (final missionId in seq)
+        // A Mission the outline gives NO activities has nothing to play, and
+        // the panel doesn't render it (#7114). Leave it out of the rollup
+        // entirely rather than scoring it: counting it would add a Mission to
+        // the denominator that no content backs (#7663).
+        if (outline.activityIdsByLo[missionId]?.isNotEmpty ?? false)
+          missionId: MissionProgress(
+            breakdown: totals.xpOf(missionId),
+            recordedBest: stars.bestXpOf(missionId),
+            threshold: outline.xpToComplete,
+          ),
+    };
 
     final order = _learnerOrder(outline, rollup, now ?? DateTime.now());
     quests.add(
@@ -390,7 +336,7 @@ ProgressionResolution resolveProgression({
     );
   }
 
-  return ProgressionResolution(quests: quests);
+  return ProgressionResolution(quests: quests, totals: totals, stars: stars);
 }
 
 /// The order the learner takes [outline]'s Missions in: the course's own, with
@@ -442,12 +388,13 @@ String? _anchorFor(List<String> seq, Map<String, MissionProgress> rollup) {
 
 /// [outline]'s credited value per Can-Do, from one value per activity
 /// ([perMember], already reduced per member: best session for stars, summed
-/// sessions for XP). The same crediting [resolveProgression] applies to stars,
-/// exposed so the per-Can-Do XP reader (client#9450) shares it.
+/// sessions for XP). The crediting older sessions count by
+/// ([CourseLoOutline.missionsCrediting]), as the parity fixture shared with
+/// the dashboard server pins it.
 ///
 /// Includes a Can-Do whose activities are all hidden: nothing shows for it,
-/// but its credit is real and stays reported. (The star rollup above leaves
-/// such a Can-Do out because the panel does not render it, #7114.)
+/// but its credit is real and stays reported. (The rollup above leaves such a
+/// Can-Do out because the panel does not render it, #7114.)
 Map<String, num> creditedByMission(
   CourseLoOutline outline,
   Map<String, num> perMember,

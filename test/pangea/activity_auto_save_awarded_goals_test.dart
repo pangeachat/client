@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:matrix/matrix.dart';
@@ -11,10 +12,13 @@ import 'package:fluffychat/features/activity_sessions/activity_auto_save_service
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
+import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_service.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_awarded_goals.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'activity_session_fixtures.dart';
 import 'get_test_client.dart';
 
 /// A call is scored after hang-up: the orchestrator's awarded goals land after
@@ -23,6 +27,19 @@ import 'get_test_client.dart';
 /// awards 31 s later, nothing rewritten until the app reopened.
 class _FakeUpdateService implements AnalyticsUpdateService {
   int progressChecks = 0;
+
+  /// The goal records each call was given.
+  final List<List<GoalRecord>> goalRecords = [];
+
+  /// What [addGoalRecords] answers: whether the records are now held.
+  bool holds = true;
+
+  @override
+  Future<bool> addGoalRecords(List<GoalRecord> records, String language) async {
+    expect(language, 'es');
+    goalRecords.add(records);
+    return holds;
+  }
 
   @override
   Future<void> updateCourseProgress({bool newCompletionsOnly = false}) async =>
@@ -37,6 +54,10 @@ class _FakeAnalyticsService implements AnalyticsDataService {
 
   @override
   final AnalyticsUpdateService updateService;
+
+  @override
+  late final AnalyticsUpdateDispatcher updateDispatcher =
+      AnalyticsUpdateDispatcher(this);
 
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
@@ -55,7 +76,10 @@ void main() {
         (methodCall) async => tempDir.path,
       );
 
-  setUpAll(() => GetStorage.init('activity_plan_storage'));
+  setUpAll(() {
+    dotenv.testLoad(mergeWith: {'BOT_NAME': 'pangeabot'});
+    return GetStorage.init('activity_plan_storage');
+  });
 
   const userId = '@test:fakeServer.notExisting';
   const roomId = '!session:fakeServer.notExisting';
@@ -140,5 +164,81 @@ void main() {
 
   test('a goal awarded where the learner holds no seat does not', () async {
     expect(await progressChecksAfterAward(saved: false, seated: false), 0);
+  });
+
+  // client#10088
+  test('a goal is recorded as it is awarded, once, and one that could not be '
+      'is recorded at the next check', () async {
+    final client = await getTestClient(name: 'autosave-goal-records');
+    addTearDown(client.dispose);
+    final updates = _FakeUpdateService()..holds = false;
+    final analytics = _FakeAnalyticsService(updates);
+    final service = ActivityAutoSaveService(
+      client: client,
+      analyticsService: analytics,
+    );
+    addTearDown(service.dispose);
+    final room = activitySessionRoom(
+      client,
+      roles: {'r1': ActivityRoleModel(id: 'r1', userId: userId, role: 'Fan')},
+      saved: {'goal_xp': 100},
+    );
+    client.rooms.add(room);
+    await service.start();
+    await pumpEventQueue();
+    expect(updates.goalRecords, isEmpty);
+
+    void award(List<String> goals) => room.setState(
+      activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.orchestratorAwardedGoals,
+        content: OrchestratorAwardedGoals(awards: {'r1': goals}).toJson(),
+        originServerTs: DateTime.utc(2026, 12, 22, 13, goals.length),
+      ),
+    );
+    List<String?> recorded() => [
+      for (final record in updates.goalRecords.expand((records) => records))
+        record.id,
+    ];
+
+    award(['slug-1']);
+    await pumpEventQueue();
+    expect(recorded(), ['goal:$testSessionRoomId:slug-1']);
+
+    // It was not held, so the next check of the session brings it again: here,
+    // the one a change of its seats makes.
+    updates
+      ..holds = true
+      ..goalRecords.clear();
+    room.setState(
+      activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.activityRole,
+        content: ActivityRolesModel({
+          'r1': ActivityRoleModel(id: 'r1', userId: userId, role: 'Fan'),
+          'r2': ActivityRoleModel(id: 'r2', userId: '@o:x', role: 'Visitor'),
+        }).toJson(),
+        originServerTs: DateTime.utc(2026, 12, 22, 14),
+      ),
+    );
+    await pumpEventQueue();
+    expect(recorded(), ['goal:$testSessionRoomId:slug-1']);
+
+    updates.goalRecords.clear();
+    award(['slug-1', 'slug-2']);
+    await pumpEventQueue();
+    expect(recorded(), ['goal:$testSessionRoomId:slug-2']);
+
+    // One met on another language is brought again once the store has loaded
+    // the learner's next one, with nothing new in the session.
+    updates.holds = false;
+    award(['slug-1', 'slug-2', 'slug-3']);
+    await pumpEventQueue();
+    updates
+      ..holds = true
+      ..goalRecords.clear();
+    analytics.updateDispatcher.sendActivityAnalyticsUpdate(null);
+    await pumpEventQueue();
+    expect(recorded(), ['goal:$testSessionRoomId:slug-3']);
   });
 }

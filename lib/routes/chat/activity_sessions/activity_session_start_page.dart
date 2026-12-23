@@ -16,6 +16,7 @@ import 'package:fluffychat/features/activity_sessions/activity_session_discovery
 import 'package:fluffychat/features/activity_sessions/activity_session_preview_repo.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/navigation/panel_focus.dart';
@@ -50,6 +51,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart'
 import 'package:fluffychat/routes/chat/activity_sessions/full_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/not_started_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/select_role_session_controller.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
@@ -377,6 +379,18 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
             room.activityMode == ActivityMode.roleplay
         ? room
         : null;
+  }
+
+  /// What one goal pays in the session on this page: what the session saved,
+  /// from its room once that has synced, else from its preview. Before there
+  /// is a session, what the level picked for it will pay.
+  int get goalXp {
+    final roomId = widget.roomId;
+    if (roomId == null) return PlayLevelIntent.peek(widget.activityId).goalXp;
+    final room = activityRoom;
+    return room?.getState(PangeaEventTypes.activityPlan) != null
+        ? room!.goalXp
+        : _roomSummariesModel.getRoomSummary(roomId)?.goalXp ?? kGoalXp;
   }
 
   /// The preview hasn't said yet whether this learner's invite still has a

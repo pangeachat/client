@@ -8,6 +8,7 @@ import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics_data/construct_merge_table.dart';
 import 'package:fluffychat/features/analytics_data/derived_analytics_data_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -190,7 +191,8 @@ class SpaceAnalyticsSummaryModel {
 
     final totalXP =
         cleanedVocab.values.fold<int>(0, (sum, entry) => sum + entry.points) +
-        cleanedMorph.values.fold<int>(0, (sum, entry) => sum + entry.points);
+        cleanedMorph.values.fold<int>(0, (sum, entry) => sum + entry.points) +
+        GoalRecord.xpOf(events.expand((e) => e.content.goalRecords));
 
     final level = DerivedAnalyticsDataModel.calculateLevelWithXp(totalXP);
     final uniqueVocabCount = cleanedVocab.length;

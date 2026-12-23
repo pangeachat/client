@@ -4,6 +4,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_awarded_goals.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -94,6 +95,31 @@ extension OrchestratorRoomExtension on Room {
               awarded.isGoalCompletedForRole(key, g.id, goalSlug: g.goalSlug),
         )
         .toList();
+  }
+
+  /// A record of each goal the learner has met here, dated [seenAt]. None in
+  /// a session that saved no goal XP, one made before goals were recorded.
+  List<GoalRecord> ownGoalRecords({required DateTime seenAt}) {
+    if (!hasSavedGoalXp) return [];
+    final key = ownAwardKey;
+    if (key == null) return [];
+    final awarded = orchestratorAwardedGoals;
+    return [
+      for (final goalId in {
+        for (final goal in ownCompletedGoals)
+          ?awarded.awardedIdForRole(key, goal.id, goalSlug: goal.goalSlug),
+      })
+        GoalRecord(
+          roomId: id,
+          goalId: goalId,
+          seenAt: seenAt,
+          xp: goalXp,
+          activityId: activityId,
+          versionId: pinnedActivityVersionId,
+          playLevel: hasSavedPlayLevel ? playLevel : null,
+          canDoId: savedCanDoId,
+        ),
+    ];
   }
 
   bool get haveAllRolesCompletedAllGoals {

@@ -1,3 +1,4 @@
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
@@ -82,6 +83,17 @@ enum PlayLevel {
     final levels = open.toSet();
     return levels.length == 1 ? levels.single : null;
   }
+
+  /// What one fully earned goal pays in a session started at this level, for
+  /// the session to save. A session's own figure is read from the session
+  /// (`Room.goalXp`), never from its level.
+  int get goalXp => goalXpAt(this);
+
+  /// Reads a session's saved `goal_xp`: [kGoalXp] when it is absent, as in a
+  /// session made before goals paid by level, or no level's figure.
+  static int goalXpFromStored(Object? stored) => values
+      .map((level) => level.goalXp)
+      .firstWhere((xp) => xp == stored, orElse: () => kGoalXp);
 
   /// Whether writing assistance runs in a session played at this level.
   bool get writingAssistanceOn => this == easy;

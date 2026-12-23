@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-22 15:33:56.843460",
+    "@@last_modified": "2026-12-22 19:10:48.125691",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10603,7 +10603,7 @@
     "discussionRemoved": "このディスカッションには参加できません。",
     "discussionJoinArriving": "参加しました！到着次第、ディスカッションが開始されます。",
     "roleplayLabel": "ロールプレイ",
-    "canDoAnalyticsTooltipBody": "それぞれの{canDo}は、アクティビティや練習で得たXPで満たされます。満たされた{canDo}はスターを獲得します。",
+    "canDoAnalyticsTooltipBody": "アクティビティと練習でXPを獲得。\n{canDo}で1,000 XP獲得すると、星1つ獲得。",
     "canDoStarListLabel": "{canDos}と保存されたアクティビティ",
     "canDoNofM": "{canDo} {count}個中{index}個目",
     "xpOfThresholdTowardCanDo": "この{canDo}に向けて{threshold}XP中{xp}XP",
@@ -10816,6 +10816,7 @@
     "sessionXpBoardTitle": "今回のセッションのXP",
     "sessionXpNotShown": "XPは表示されていません",
     "sessionXpBoardLoadFailed": "全員のXPを読み込めませんでした。各学習者のXPは、獲得すると表示されます。",
+    "goalMet": "目標達成",
     "courseCanDoListUnavailable": "このコースの{canDo}リストは現在利用できません。しばらくしてからもう一度お試しください。",
     "courseCanDoListUnreadable": "このコースの{canDo}リストは読み取れません。",
     "courseCanDoListMissing": "このコースには{canDo}リストがありません。",

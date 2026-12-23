@@ -3052,7 +3052,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-22 15:34:02.388245",
+    "@@last_modified": "2026-12-22 19:10:48.811011",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10466,7 +10466,7 @@
     "discussionRemoved": "คุณไม่สามารถเข้าร่วมการสนทนานี้ได้",
     "discussionJoinArriving": "คุณเข้าร่วมแล้ว! การสนทนาจะเปิดขึ้นทันทีที่มาถึง",
     "roleplayLabel": "สวมบทบาท",
-    "canDoAnalyticsTooltipBody": "{canDo} แต่ละอันจะเต็มไปด้วย XP จากกิจกรรมและการฝึกฝน เมื่อ {canDo} เต็ม คุณจะได้รับดาวหนึ่งดวง",
+    "canDoAnalyticsTooltipBody": "กิจกรรมและการฝึกฝนจะเพิ่ม XP\n1,000 XP ใน {canDo} จะได้รับ 1 ดาว",
     "canDoStarListLabel": "{canDos} และกิจกรรมที่บันทึกไว้",
     "canDoNofM": "{canDo} ที่ {index} จาก {count}",
     "xpOfThresholdTowardCanDo": "{xp} จาก {threshold} XP สำหรับ {canDo} นี้",
@@ -10679,6 +10679,7 @@
     "sessionXpBoardTitle": "XP ในเซสชันนี้",
     "sessionXpNotShown": "ไม่มี XP แสดง",
     "sessionXpBoardLoadFailed": "ไม่สามารถโหลด XP ของทุกคนได้ XP ของผู้เรียนแต่ละคนจะแสดงขึ้นเมื่อได้รับเพิ่ม",
+    "goalMet": "บรรลุเป้าหมายแล้ว",
     "courseCanDoListUnavailable": "รายการ {canDo} ของหลักสูตรนี้ไม่พร้อมใช้งานในขณะนี้ โปรดลองอีกครั้งในภายหลัง",
     "courseCanDoListUnreadable": "ไม่สามารถอ่านรายการ {canDo} ของหลักสูตรนี้ได้",
     "courseCanDoListMissing": "หลักสูตรนี้ไม่มีรายการ {canDo}",

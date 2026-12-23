@@ -1765,7 +1765,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-22 15:34:01.270882",
+    "@@last_modified": "2026-12-22 19:10:48.752864",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10779,7 +10779,7 @@
     "discussionRemoved": "Ne morete se pridružiti tej razpravi.",
     "discussionJoinArriving": "Ste notri! Razprava se bo odprla takoj, ko prispe.",
     "roleplayLabel": "Igranje vlog",
-    "canDoAnalyticsTooltipBody": "Vsak {canDo} se napolni z XP-ji iz svojih dejavnosti in vadbe. Poln {canDo} prinese zvezdico.",
+    "canDoAnalyticsTooltipBody": "Dejavnosti in vaje dodajo XP.\n1.000 XP na {canDo} prinese 1 zvezdico.",
     "canDoStarListLabel": "{canDos} in shranjene dejavnosti",
     "canDoNofM": "{canDo} {index} od {count}",
     "xpOfThresholdTowardCanDo": "{xp} od {threshold} XP-jev za ta {canDo}",
@@ -10992,6 +10992,7 @@
     "sessionXpBoardTitle": "XP v tej seji",
     "sessionXpNotShown": "Ni prikazanega XP-ja",
     "sessionXpBoardLoadFailed": "Ni bilo mogoče naložiti XP-ja vseh. XP vsakega učenca se prikaže, ko ga zasluži več.",
+    "goalMet": "Cilj dosežen",
     "courseCanDoListUnavailable": "Seznam {canDo} za ta tečaj trenutno ni na voljo. Poskusite znova čez trenutek.",
     "courseCanDoListUnreadable": "Seznama {canDo} za ta tečaj ni mogoče prebrati.",
     "courseCanDoListMissing": "Ta tečaj nima seznama {canDo}.",

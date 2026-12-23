@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
+import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
@@ -184,7 +185,16 @@ class PracticeSessionController {
       return PracticeSessionXp.measure(
         sessionUses: session.state.recordedUses,
         learnerUses: await analytics.getUses(language),
-        missionLemmas: mission?.creditedLemmas,
+        // The words the Mission's total counts: every joined course's for it,
+        // not only this one's (`CanDoTotals`).
+        missionLemmas: mission == null
+            ? null
+            : {
+                ...mission.creditedLemmas,
+                ...QuestObjectivesLoader.sharedProgression.value.totals.wordsOf(
+                  mission.objective.id,
+                ),
+              },
       );
     } catch (e, s) {
       ErrorHandler.logError(

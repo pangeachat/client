@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-22 15:33:54.707797",
+    "@@last_modified": "2026-12-22 19:10:47.528639",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -9837,7 +9837,7 @@
     "discussionRemoved": "Te ei saa selle aruteluga liituda.",
     "discussionJoinArriving": "Olete sees! Arutelu avaneb kohe, kui see saabub.",
     "roleplayLabel": "Rollimäng",
-    "canDoAnalyticsTooltipBody": "Iga {canDo} täitub tegevustest ja harjutamisest saadud XP-ga. Täis {canDo} annab tähe.",
+    "canDoAnalyticsTooltipBody": "Tegevused ja harjutamine annavad XP-d.\n1000 XP-d {canDo} pealt annab 1 tähe.",
     "canDoStarListLabel": "{canDos} ja salvestatud tegevused",
     "canDoNofM": "{canDo} {index} / {count}",
     "xpOfThresholdTowardCanDo": "{xp} / {threshold} XP selle {canDo} suunas",
@@ -10050,6 +10050,7 @@
     "sessionXpBoardTitle": "Selle seansi XP",
     "sessionXpNotShown": "XP-d ei kuvata",
     "sessionXpBoardLoadFailed": "Kõigi XP-d ei õnnestunud laadida. Iga õppija oma ilmub siis, kui ta teenib rohkem.",
+    "goalMet": "Eesmärk täidetud",
     "courseCanDoListUnavailable": "Selle kursuse {canDo} loend pole praegu saadaval. Proovige mõne aja pärast uuesti.",
     "courseCanDoListUnreadable": "Selle kursuse {canDo} loendit ei saa lugeda.",
     "courseCanDoListMissing": "Sellel kursusel puudub {canDo} nimekiri.",

@@ -7,10 +7,10 @@ import 'package:fluffychat/features/course_plans/courses/course_missions_event.d
 import 'package:fluffychat/features/quests/activity_family.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
-import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import '../courses/course_missions_fixtures.dart';
+import 'can_do_totals_fixture.dart';
 
 /// Per-course activity pinning (client#7748): [QuestOutline.restrictedTo] is a
 /// PURE COPY transform — the quest-outline cache is shared across courses that
@@ -158,7 +158,7 @@ void main() {
       final o = outline({
         'lo-1': [activity('a1'), activity('a2')],
       });
-      final resolution = resolveProgression(
+      final resolution = resolveFor(
         outlines: [
           o.restrictedTo({
             'lo-1': ['a1'],
@@ -594,7 +594,7 @@ void main() {
     });
 
     test('the next Mission follows the copy order', () {
-      final resolution = resolveProgression(
+      final resolution = resolveFor(
         outlines: [
           threeMissions()
               .forRules(

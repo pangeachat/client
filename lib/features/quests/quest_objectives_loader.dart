@@ -392,22 +392,6 @@ class QuestObjectivesLoader {
   MissionProgress? missionProgress(String missionId) =>
       _scopedQuest?.rollup[missionId];
 
-  /// Where this course's XP for [missionId] came from — chats, goals and
-  /// practice — summed over the same activities [missionProgress] counts.
-  /// Null when the rollup hasn't resolved.
-  /// Pass [byActivity] (`Client.cachedXpBreakdownByActivity`) when the
-  /// caller already holds it, so the rooms aren't walked twice in a build.
-  MissionXpBreakdown? missionXpBreakdown(
-    String missionId, {
-    Map<String, MissionXpBreakdown>? byActivity,
-  }) {
-    if (_scopedQuest == null) return null;
-    final group = objectiveGroup(missionId);
-    return group == null
-        ? null
-        : client.missionXpBreakdown(group, byActivity: byActivity);
-  }
-
   List<QuestObjectiveGroup> get filteredObjectiveGroups =>
       switch (_questLoader.value) {
         AsyncLoaded(value: final outline) => objectiveGroupsWithActivities(
@@ -427,9 +411,10 @@ class QuestObjectivesLoader {
   /// a count across courses waits for all of them.
   void _resolveProgression(int loadGen) {
     final allCourses = _objectiveCache.outlines.isNotEmpty;
-    final cache = allCourses ? _objectiveCache : _ownCourseCache;
-    if (_disposed || cache.outlines.isEmpty) return;
-    final resolution = _resolutionOf(cache);
+    if (_disposed || (!allCourses && _ownCourseCache.outlines.isEmpty)) return;
+    final resolution = allCourses
+        ? client.progressionOver(_objectiveCache.outlines)
+        : _sharedWithOwnCourse();
     if (loadGen != _loadGeneration) return;
     // Checked after the resolution, whose reads are what start reloading a
     // plan that has just expired from the cache.
@@ -439,22 +424,21 @@ class QuestObjectivesLoader {
     if (allCourses) {
       _setShared(resolution);
     } else {
-      _progression.value = _progression.value.withCourseFrom(
-        resolution,
-        cache.outlines.single.courseId,
-      );
+      _progression.value = resolution;
     }
   }
 
-  ProgressionResolution _resolutionOf(JoinedObjectiveCache cache) =>
-      cache.resolution(
-        client.userXpByActivity(MissionXpCache.instance.creditedXpByRoom),
-        practiceXpByLemma: MissionXpCache.instance.practiceXpByLemma,
-        recordedByCourse: MissionXpCache.instance.recordedByCourse,
-        inScope: (courseId) => CourseLanguageScope.courseInTargetLanguage(
-          client.getRoomById(courseId),
-        ),
-      );
+  /// The shared resolution taken again with this loader's own course in it.
+  /// Over all of its courses, not only this one: each Can-Do's total is over
+  /// every course the learner is in.
+  ProgressionResolution _sharedWithOwnCourse() {
+    final own = _ownCourseCache.outlines.single;
+    return client.progressionOver([
+      for (final course in _progression.value.totals.courses)
+        if (course.courseId != own.courseId) course,
+      own,
+    ]);
+  }
 
   /// Puts this loader's course back when another publisher left it out: the
   /// map resolves without a course whose read failed for it, which took an
@@ -469,10 +453,10 @@ class QuestObjectivesLoader {
         client.getRoomById(courseId)?.membership != Membership.join) {
       return;
     }
-    final own = _resolutionOf(_ownCourseCache);
+    final resolution = _sharedWithOwnCourse();
     // Out of the learner's language: left out on purpose.
-    if (own.quests.isEmpty) return;
-    _progression.value = _progression.value.withCourseFrom(own, courseId);
+    if (resolution.forCourse(courseId) == null) return;
+    _progression.value = resolution;
   }
 
   /// While a plan this course counts is loading, checks every

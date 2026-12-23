@@ -3497,7 +3497,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-22 15:33:53.167687",
+    "@@last_modified": "2026-12-22 19:10:47.308285",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -9854,7 +9854,7 @@
     "discussionRemoved": "Вы не можаце далучыцца да гэтага абмеркавання.",
     "discussionJoinArriving": "Вы ўдзельнічаеце! Абмеркаванне пачнецца, як толькі яно з'явіцца.",
     "roleplayLabel": "Ролевая гульня",
-    "canDoAnalyticsTooltipBody": "Кожны {canDo} запаўняецца XP з яго дзейнасці і практыкі. Поўны {canDo} прыносіць зорку.",
+    "canDoAnalyticsTooltipBody": "Дзейнасці і практыка дадаюць XP.\n1000 XP на {canDo} прыносяць 1 зорку.",
     "canDoStarListLabel": "{canDos} і захаваныя заняткі",
     "canDoNofM": "{canDo} {index} з {count}",
     "xpOfThresholdTowardCanDo": "{xp} з {threshold} XP да гэтага {canDo}",
@@ -10067,6 +10067,7 @@
     "sessionXpBoardTitle": "Вопыт у гэтай сесіі",
     "sessionXpNotShown": "Вопыт не паказаны",
     "sessionXpBoardLoadFailed": "Не ўдалося загрузіць вопыт усіх. Вопыт кожнага навучэнца з'явіцца, як толькі ён заробіць больш.",
+    "goalMet": "Мэта дасягнута",
     "courseCanDoListUnavailable": "Спіс {canDo} гэтага курса зараз недаступны. Паспрабуйце яшчэ раз праз некаторы час.",
     "courseCanDoListUnreadable": "Спіс {canDo} гэтага курса немагчыма прачытаць.",
     "courseCanDoListMissing": "Гэты курс не мае спісу {canDo}.",

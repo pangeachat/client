@@ -61,6 +61,15 @@ void main() {
     ),
   );
 
+  /// The map of a learner who has joined no course.
+  Future<WorldMapPinsManager> openMap() async {
+    final client = await getTestClient();
+    addTearDown(client.dispose);
+    final manager = WorldMapPinsManager();
+    await manager.rebuildObjectiveCache(client);
+    return manager;
+  }
+
   String? nextCanDo(WorldMapPinsManager manager) =>
       manager.progression.forCourse('q1')?.anchorMissionId;
 
@@ -81,7 +90,7 @@ void main() {
 
   test('a plan picked in "Start my own" ranks toward the plan\'s first '
       'Can-Do', () async {
-    final manager = WorldMapPinsManager();
+    final manager = await openMap();
     await manager.ensureScopedCourseOutline(
       const CoursePreviewMapContext('q1'),
     );
@@ -91,7 +100,7 @@ void main() {
   test(
     'a previewed course ranks toward the first Can-Do of its own list',
     () async {
-      final manager = WorldMapPinsManager();
+      final manager = await openMap();
       await manager.ensureScopedCourseOutline(
         const CoursePreviewMapContext('q1', roomId: '!a'),
         rules: ownList,
@@ -103,7 +112,7 @@ void main() {
   test(
     'previewing another course on the same plan reads that course',
     () async {
-      final manager = WorldMapPinsManager();
+      final manager = await openMap();
       await manager.ensureScopedCourseOutline(
         const CoursePreviewMapContext('q1', roomId: '!a'),
         rules: ownList,

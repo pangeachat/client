@@ -130,6 +130,12 @@ class CourseCredit {
   /// The canonical id [id] is credited to.
   String canonicalOf(String id) => family[id] ?? id;
 
+  /// Every id of [id]'s family; empty when it has none here.
+  List<String> familyOf(String id) => [
+    for (final member in family.entries)
+      if (member.value == family[id]) member.key,
+  ];
+
   /// [perMember] (one value per activity, already reduced per member) summed
   /// onto canonical ids. A no-op without a course Can-Do list.
   ///

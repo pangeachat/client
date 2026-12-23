@@ -1225,7 +1225,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-22 15:34:03.105115",
+    "@@last_modified": "2026-12-22 19:10:48.888037",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10791,7 +10791,7 @@
     "discussionRemoved": "你無法加入此討論。",
     "discussionJoinArriving": "你已加入！討論一到就會開啟。",
     "roleplayLabel": "角色扮演",
-    "canDoAnalyticsTooltipBody": "每個 {canDo} 都會透過活動同練習嚟獲得經驗值。一個完整嘅 {canDo} 會獲得一粒星。",
+    "canDoAnalyticsTooltipBody": "活動同練習會增加經驗值。\n喺 {canDo} 獲得 1,000 經驗值就可以得到 1 粒星。",
     "canDoStarListLabel": "{canDos} 同已儲存嘅活動",
     "canDoNofM": "{canDo} {index} / {count}",
     "xpOfThresholdTowardCanDo": "呢個 {canDo} 嘅 {threshold} 經驗值入面，你已經有 {xp} 經驗值",
@@ -11004,6 +11004,7 @@
     "sessionXpBoardTitle": "今次嘅經驗值",
     "sessionXpNotShown": "冇顯示經驗值",
     "sessionXpBoardLoadFailed": "載入唔到大家嘅經驗值。每個學習者嘅經驗值喺佢哋賺到更多之後就會出現。",
+    "goalMet": "達到目標",
     "courseCanDoListUnavailable": "呢個課程嘅{canDo}清單暫時用唔到。請稍後再試。",
     "courseCanDoListUnreadable": "呢個課程嘅{canDo}清單讀唔到。",
     "courseCanDoListMissing": "呢個課程冇{canDo}清單。",

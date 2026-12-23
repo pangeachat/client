@@ -1297,7 +1297,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-22 15:33:54.301621",
+    "@@last_modified": "2026-12-22 19:10:47.487231",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10754,7 +10754,7 @@
     "discussionRemoved": "Du kan ikke deltage i denne diskussion.",
     "discussionJoinArriving": "Du er med! Diskussionen åbnes, så snart den ankommer.",
     "roleplayLabel": "Rollespil",
-    "canDoAnalyticsTooltipBody": "Hver {canDo} fyldes med XP fra dens aktiviteter og øvelse. En fuld {canDo} giver en stjerne.",
+    "canDoAnalyticsTooltipBody": "Aktiviteter og øvelse giver XP.\n1.000 XP på en {canDo} giver 1 stjerne.",
     "canDoStarListLabel": "{canDos} og gemte aktiviteter",
     "canDoNofM": "{canDo} {index} af {count}",
     "xpOfThresholdTowardCanDo": "{xp} af {threshold} XP mod denne {canDo}",
@@ -10967,6 +10967,7 @@
     "sessionXpBoardTitle": "XP i denne session",
     "sessionXpNotShown": "Ingen XP vist",
     "sessionXpBoardLoadFailed": "Kunne ikke indlæse alles XP. Hver elevs XP vises, når de har optjent mere.",
+    "goalMet": "Mål nået",
     "courseCanDoListUnavailable": "Denne {canDo}-liste for kurset er ikke tilgængelig lige nu. Prøv igen om et øjeblik.",
     "courseCanDoListUnreadable": "Denne {canDo}-liste for kurset kan ikke læses.",
     "courseCanDoListMissing": "Dette kursus har ingen {canDo}-liste.",

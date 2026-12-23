@@ -55,24 +55,27 @@ class OrchestratorAwardedGoals {
     return cited;
   }
 
-  /// Whether [roleId] has completed the goal. Matches on [goalSlug] first —
-  /// the bot now awards on the content-derived slug, which survives owner
-  /// edits — then falls back to the Payload [goalId] so awards written before
-  /// the slug cutover still render during the migration window.
+  /// The id [roleId]'s award of the goal names, or null when it was not
+  /// awarded. [goalSlug] first — the bot now awards on the content-derived
+  /// slug, which survives owner edits — then the Payload [goalId], so awards
+  /// written before the slug cutover still render during the migration window.
+  String? awardedIdForRole(String roleId, String goalId, {String? goalSlug}) {
+    final roleAwards = awards[roleId];
+    for (final id in [?goalSlug, goalId]) {
+      if ((roleAwards?.contains(id) ?? false) ||
+          legacyFlatGoalIds.contains(id)) {
+        return id;
+      }
+    }
+    return null;
+  }
+
+  /// Whether [roleId] has completed the goal ([awardedIdForRole]).
   bool isGoalCompletedForRole(
     String roleId,
     String goalId, {
     String? goalSlug,
-  }) {
-    final roleAwards = awards[roleId];
-    if (goalSlug != null &&
-        ((roleAwards?.contains(goalSlug) ?? false) ||
-            legacyFlatGoalIds.contains(goalSlug))) {
-      return true;
-    }
-    return (roleAwards?.contains(goalId) ?? false) ||
-        legacyFlatGoalIds.contains(goalId);
-  }
+  }) => awardedIdForRole(roleId, goalId, goalSlug: goalSlug) != null;
 
   static OrchestratorAwardedGoals fromJson(Map<String, dynamic> json) {
     if (json["awards"] == null && json["goal_ids"] != null) {

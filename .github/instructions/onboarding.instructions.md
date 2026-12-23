@@ -62,4 +62,4 @@ A teacher gives their name, institution, and textbook or curriculum. Submitting 
 ## Future work
 
 - Keep choices on the device when a save fails offline, and save them once back online.
-- Offer a learner with no class code or link their L2's central course, or a course of their own if they decline, so every learner lands in a course. Teachers aren't offered one.
+- Offer a learner with no class code or link a public course for their L2, as [where a learner lands](../../../.github/.github/instructions/course-spaces.instructions.md#where-a-learner-lands) describes.

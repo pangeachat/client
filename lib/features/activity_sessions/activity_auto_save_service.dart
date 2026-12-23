@@ -17,6 +17,7 @@ import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_client_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -76,6 +77,7 @@ class ActivityAutoSaveService {
   }) : _loRefsResolver = loRefsResolver ?? defaultLoRefsResolver;
 
   StreamSubscription? _roleStateSub;
+  StreamSubscription? _analyticsLoadedSub;
   final Set<String> _saving = {};
 
   /// DURABLE idempotency (across process restarts) is NOT in-memory state — it
@@ -107,6 +109,9 @@ class ActivityAutoSaveService {
   /// after "Wait, I'm not done" reports it once.
   final Set<String> _completedThisRun = {};
 
+  /// The goal records this run has written, is writing, or found written.
+  final Set<String> _recordedGoals = {};
+
   /// Files and unfiles the learner's discussion seats ([DiscussionRecord]).
   late final DiscussionRecord _discussionRecord = DiscussionRecord(
     file: analyticsService.updateService.sendActivityAnalytics,
@@ -130,11 +135,26 @@ class ActivityAutoSaveService {
         .where(
           (event) =>
               event.state.type == PangeaEventTypes.activityRole ||
-              event.state.type == PangeaEventTypes.orchestratorAwardedGoals,
+              event.state.type == PangeaEventTypes.orchestratorAwardedGoals ||
+              event.state.type == PangeaEventTypes.canDoStars,
         )
         .listen((event) {
           final room = client.getRoomById(event.roomId);
+          if (event.state.type == PangeaEventTypes.canDoStars) {
+            // Another device may have written less than this one holds, which
+            // is then written again; and the stars go on the profile once they
+            // are stored. A teacher also sees their students' records.
+            if (room?.isAnalyticsRoomOfUser(client.userID ?? '') ?? false) {
+              unawaited(
+                analyticsService.updateService.updateCourseProgress(
+                  newCompletionsOnly: true,
+                ),
+              );
+            }
+            return;
+          }
           if (event.state.type == PangeaEventTypes.orchestratorAwardedGoals) {
+            if (room != null) unawaited(_recordGoals(room));
             // A goal's XP counts toward its Missions as it is awarded, saved
             // or not (quests.instructions.md, "What fills a Can-Do").
             if (room?.hasPickedRole ?? false) {
@@ -156,6 +176,18 @@ class ActivityAutoSaveService {
           }
         });
 
+    // A goal met on another language is recorded once the store has loaded the
+    // goal's own, which it says here.
+    _analyticsLoadedSub = analyticsService
+        .updateDispatcher
+        .activityAnalyticsStream
+        .stream
+        .listen((_) {
+          for (final room in client.rooms) {
+            if (room.isActivitySession) unawaited(_recordGoals(room));
+          }
+        });
+
     // Reference plans hydrate asynchronously; a room skipped because its plan
     // hadn't resolved yet is retried when the repo notifies.
     ActivityPlanRepo.instance.addListener(_sweep);
@@ -165,6 +197,7 @@ class ActivityAutoSaveService {
   void dispose() {
     _disposed = true;
     _roleStateSub?.cancel();
+    _analyticsLoadedSub?.cancel();
     ActivityPlanRepo.instance.removeListener(_sweep);
   }
 
@@ -219,8 +252,38 @@ class ActivityAutoSaveService {
         );
   }
 
+  /// Records what each goal the learner has met in [room] paid, once
+  /// (client#10088). Called as a goal is awarded, and again on every check of
+  /// the sessions for one that was not recorded then: its plan had not loaded,
+  /// or the learner was on another language.
+  Future<void> _recordGoals(Room room) async {
+    if (_disposed) return;
+    final records = [
+      for (final record in room.ownGoalRecords(seenAt: DateTime.now()))
+        if (!_recordedGoals.contains(record.id)) record,
+    ];
+    final language = room.activityPlan?.req.targetLanguage.split('-').first;
+    if (records.isEmpty || language == null) return;
+    // Before the first await, so that a check during the write starts no
+    // second one.
+    final ids = {for (final record in records) ?record.id};
+    _recordedGoals.addAll(ids);
+    var recorded = false;
+    try {
+      recorded = await analyticsService.updateService.addGoalRecords(
+        records,
+        language,
+      );
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {'roomId': room.id});
+    } finally {
+      if (!recorded) _recordedGoals.removeAll(ids);
+    }
+  }
+
   Future<void> _maybeSave(Room? room) async {
     if (_disposed || room == null || !room.isActivitySession) return;
+    unawaited(_recordGoals(room));
     if (room.activityMode?.endsPerSeat ?? false) {
       await _discussionRecord.sync(room);
       return;

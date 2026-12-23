@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 15:33:53.108212",
+    "@@last_modified": "2026-12-22 19:10:47.320045",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10462,7 +10462,7 @@
     "discussionRemoved": "আপনি এই আলোচনায় যোগ দিতে পারবেন না।",
     "discussionJoinArriving": "আপনি যোগ দিয়েছেন! আলোচনাটি আসার সাথে সাথেই খুলে যাবে।",
     "roleplayLabel": "ভূমিকাভিনয়",
-    "canDoAnalyticsTooltipBody": "প্রতিটি {canDo} তার কার্যকলাপ এবং অনুশীলন থেকে XP দিয়ে পূর্ণ হয়। একটি সম্পূর্ণ {canDo} একটি তারকা অর্জন করে।",
+    "canDoAnalyticsTooltipBody": "কার্যকলাপ এবং অনুশীলন XP যোগ করে।\nএকটি {canDo}-এ 1,000 XP অর্জন করলে 1টি তারকা পাওয়া যায়।",
     "canDoStarListLabel": "{canDos} এবং সংরক্ষিত কার্যকলাপ",
     "canDoNofM": "{canDo} {count} এর মধ্যে {index}",
     "xpOfThresholdTowardCanDo": "এই {canDo} এর জন্য {threshold} XP এর মধ্যে {xp} XP",
@@ -10675,6 +10675,7 @@
     "sessionXpBoardTitle": "এই সেশনের XP",
     "sessionXpNotShown": "কোনো XP দেখানো হয়নি",
     "sessionXpBoardLoadFailed": "সবার XP লোড করা যায়নি। প্রতিটি শিক্ষার্থীর XP তারা আরও অর্জন করার পরে দেখা যাবে।",
+    "goalMet": "লক্ষ্য পূরণ হয়েছে",
     "courseCanDoListUnavailable": "এই কোর্সের {canDo} তালিকা এখন উপলব্ধ নেই। কিছুক্ষণ পর আবার চেষ্টা করুন।",
     "courseCanDoListUnreadable": "এই কোর্সের {canDo} তালিকা পড়া যাচ্ছে না।",
     "courseCanDoListMissing": "এই কোর্সের কোনো {canDo} তালিকা নেই।",

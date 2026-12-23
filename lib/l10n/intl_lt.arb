@@ -2926,7 +2926,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-22 15:33:58.132966",
+    "@@last_modified": "2026-12-22 19:10:49.144481",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10615,7 +10615,7 @@
     "discussionRemoved": "Negalite prisijungti prie šios diskusijos.",
     "discussionJoinArriving": "Jūs prisijungėte! Diskusija prasidės, kai tik atsiras.",
     "roleplayLabel": "Vaidmenų žaidimas",
-    "canDoAnalyticsTooltipBody": "Kiekvienas {canDo} užpildomas XP iš jo veiklų ir praktikos. Pilnas {canDo} uždirba žvaigždę.",
+    "canDoAnalyticsTooltipBody": "Veiklos ir praktika prideda XP.\n1 000 XP už {canDo} pelno 1 žvaigždutę.",
     "canDoStarListLabel": "{canDos} ir išsaugotos veiklos",
     "canDoNofM": "{canDo} {index} iš {count}",
     "xpOfThresholdTowardCanDo": "{xp} iš {threshold} XP link šio {canDo}",
@@ -10828,6 +10828,7 @@
     "sessionXpBoardTitle": "XP šioje sesijoje",
     "sessionXpNotShown": "XP nerodoma",
     "sessionXpBoardLoadFailed": "Nepavyko įkelti visų XP. Kiekvieno besimokančiojo XP rodomi, kai jie uždirba daugiau.",
+    "goalMet": "Tikslas pasiektas",
     "courseCanDoListUnavailable": "Šio kurso {canDo} sąrašas šiuo metu nepasiekiamas. Bandykite dar kartą po akimirkos.",
     "courseCanDoListUnreadable": "Šio kurso {canDo} sąrašo negalima perskaityti.",
     "courseCanDoListMissing": "Šis kursas neturi {canDo} sąrašo.",

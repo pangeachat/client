@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 15:33:59.539530",
+    "@@last_modified": "2026-12-22 19:10:48.451798",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -9897,7 +9897,7 @@
     "discussionRemoved": "Du kan ikke bli med i denne diskusjonen.",
     "discussionJoinArriving": "Du er med! Diskusjonen åpnes så snart den er klar.",
     "roleplayLabel": "Rollespill",
-    "canDoAnalyticsTooltipBody": "Hver {canDo} fylles med XP fra aktiviteter og øvelser. En full {canDo} gir en stjerne.",
+    "canDoAnalyticsTooltipBody": "Aktiviteter og øvelser gir XP.\n1000 XP på en {canDo} gir 1 stjerne.",
     "canDoStarListLabel": "{canDos} og lagrede aktiviteter",
     "canDoNofM": "{canDo} {index} av {count}",
     "xpOfThresholdTowardCanDo": "{xp} av {threshold} XP mot denne {canDo}",
@@ -10110,6 +10110,7 @@
     "sessionXpBoardTitle": "XP denne økten",
     "sessionXpNotShown": "Ingen XP vist",
     "sessionXpBoardLoadFailed": "Kunne ikke laste alles XP. Hver elevs XP vises når de tjener mer.",
+    "goalMet": "Mål nådd",
     "courseCanDoListUnavailable": "Denne {canDo}-listen er ikke tilgjengelig akkurat nå. Prøv igjen om et øyeblikk.",
     "courseCanDoListUnreadable": "Denne {canDo}-listen kan ikke leses.",
     "courseCanDoListMissing": "Dette kurset har ingen «{canDo}»-liste.",

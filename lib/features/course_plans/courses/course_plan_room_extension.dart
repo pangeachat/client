@@ -7,6 +7,7 @@ import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
@@ -142,6 +143,16 @@ extension CoursePlanRoomExtension on Room {
         EventTypes.RoomPowerLevels,
         '',
         powerLevels,
+      );
+    }
+
+    // A space's first plan makes it a new course, so it asks for a new course's
+    // XP. Saved before the plan, so a failure here leaves the space as it was.
+    final mode = teacherMode;
+    if (getState(PangeaEventTypes.coursePlan) == null &&
+        mode.xpToCompleteObjective == null) {
+      await setTeacherMode(
+        mode.copyWith(xpToCompleteObjective: kNewCourseXpToCompleteObjective),
       );
     }
 
@@ -314,6 +325,11 @@ extension CoursePlanRoomExtension on Room {
   }
 
   bool get isTeacherMode => teacherMode.enabled && isRoomAdmin;
+
+  /// The XP that completes a Mission in this course now: the instructor's
+  /// number, else the default.
+  int get xpToCompleteMission =>
+      teacherMode.xpToCompleteObjective ?? kDefaultXpToCompleteObjective;
 
   Future<void> setTeacherMode(TeacherModeModel model) async {
     await client.setRoomStateWithKey(

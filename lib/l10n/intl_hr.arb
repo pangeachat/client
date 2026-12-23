@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-22 15:33:55.867862",
+    "@@last_modified": "2026-12-22 19:10:48.064470",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10273,7 +10273,7 @@
     "discussionRemoved": "Ne možete se pridružiti ovoj raspravi.",
     "discussionJoinArriving": "Ušli ste! Rasprava će se otvoriti čim stigne.",
     "roleplayLabel": "Igranje uloga",
-    "canDoAnalyticsTooltipBody": "Svaki se {canDo} puni XP-om iz aktivnosti i vježbe. Puni {canDo} donosi zvjezdicu.",
+    "canDoAnalyticsTooltipBody": "Aktivnosti i vježba dodaju XP.\n1000 XP na {canDo} donosi 1 zvjezdicu.",
     "canDoStarListLabel": "{canDos} i spremljene aktivnosti",
     "canDoNofM": "{canDo} {index} od {count}",
     "xpOfThresholdTowardCanDo": "{xp} od {threshold} XP-a za ovaj {canDo}",
@@ -10486,6 +10486,7 @@
     "sessionXpBoardTitle": "XP u ovoj sesiji",
     "sessionXpNotShown": "Nema prikazanog XP-a",
     "sessionXpBoardLoadFailed": "Nije bilo moguće učitati XP svih. XP svakog polaznika pojavit će se kada zaradi više.",
+    "goalMet": "Cilj postignut",
     "courseCanDoListUnavailable": "Popis {canDo} za ovaj tečaj trenutačno nije dostupan. Pokušajte ponovno za nekoliko trenutaka.",
     "courseCanDoListUnreadable": "Popis {canDo} za ovaj tečaj ne može se pročitati.",
     "courseCanDoListMissing": "Ovaj tečaj nema popis {canDo}.",

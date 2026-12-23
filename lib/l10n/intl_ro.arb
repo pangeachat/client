@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 15:34:01.275495",
+    "@@last_modified": "2026-12-22 19:10:48.698502",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10566,7 +10566,7 @@
     "discussionRemoved": "Nu te poți alătura acestei discuții.",
     "discussionJoinArriving": "Ai intrat! Discuția se va deschide imediat ce sosește.",
     "roleplayLabel": "Joc de rol",
-    "canDoAnalyticsTooltipBody": "Fiecare {canDo} se umple cu XP din activitățile și exercițiile sale. Un {canDo} complet îți aduce o stea.",
+    "canDoAnalyticsTooltipBody": "Activitățile și exercițiile aduc XP.\n1.000 XP într-un {canDo} câștigă 1 stea.",
     "canDoStarListLabel": "{canDos} și activități salvate",
     "canDoNofM": "{canDo} {index} din {count}",
     "xpOfThresholdTowardCanDo": "{xp} din {threshold} XP pentru acest {canDo}",
@@ -10779,6 +10779,7 @@
     "sessionXpBoardTitle": "XP-ul din această sesiune",
     "sessionXpNotShown": "Niciun XP afișat",
     "sessionXpBoardLoadFailed": "Nu s-a putut încărca XP-ul tuturor. XP-ul fiecărui cursant apare odată ce câștigă mai mult.",
+    "goalMet": "Obiectiv atins",
     "courseCanDoListUnavailable": "Lista {canDo} a acestui curs nu este disponibilă momentan. Încearcă din nou mai târziu.",
     "courseCanDoListUnreadable": "Lista {canDo} a acestui curs nu poate fi citită.",
     "courseCanDoListMissing": "Acest curs nu are o listă de „{canDo}”.",

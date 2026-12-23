@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 15:33:56.670136",
+    "@@last_modified": "2026-12-22 19:10:48.099991",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -9913,7 +9913,7 @@
     "discussionRemoved": "Non puoi partecipare a questa discussione.",
     "discussionJoinArriving": "Ci sei! La discussione si aprirà non appena arriverà.",
     "roleplayLabel": "Gioco di ruolo",
-    "canDoAnalyticsTooltipBody": "Ogni {canDo} si riempie di XP dalle sue attività e dalla pratica. Un {canDo} completo ti fa guadagnare una stella.",
+    "canDoAnalyticsTooltipBody": "Le attività e la pratica aggiungono XP.\n1.000 XP su un {canDo} fanno guadagnare 1 stella.",
     "canDoStarListLabel": "{canDos} e attività salvate",
     "canDoNofM": "{canDo} {index} di {count}",
     "xpOfThresholdTowardCanDo": "{xp} di {threshold} XP per questo {canDo}",
@@ -10126,6 +10126,7 @@
     "sessionXpBoardTitle": "XP di questa sessione",
     "sessionXpNotShown": "Nessun XP mostrato",
     "sessionXpBoardLoadFailed": "Impossibile caricare gli XP di tutti. Quelli di ogni studente appaiono una volta che ne guadagnano di più.",
+    "goalMet": "Obiettivo raggiunto",
     "courseCanDoListUnavailable": "L'elenco {canDo} di questo corso non è disponibile al momento. Riprova tra un istante.",
     "courseCanDoListUnreadable": "L'elenco {canDo} di questo corso non può essere letto.",
     "courseCanDoListMissing": "Questo corso non ha un elenco {canDo}.",

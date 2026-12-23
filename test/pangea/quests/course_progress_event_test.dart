@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/quests/can_do_progress.dart';
@@ -5,17 +7,33 @@ import 'package:fluffychat/features/quests/course_progress_event.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 
 /// The course progress record the teacher dashboard reads (client#9643):
-/// written only when a figure changed, with a completion date that is never
-/// cleared or moved and never guessed.
+/// written only when a figure changed, with a completion date that belongs to
+/// the number the course asks for and is never guessed.
 void main() {
   final t0 = DateTime.utc(2026, 10, 20, 15);
   final t1 = DateTime.utc(2026, 10, 26, 14);
   final t2 = DateTime.utc(2026, 10, 27, 9);
 
-  CanDoProgress canDo(int xp, {bool completed = false}) => CanDoProgress(
+  /// An entry at [xp], which is the learner's best unless [best] says more.
+  CanDoProgress canDo(int xp, {bool completed = false, int? best}) =>
+      CanDoProgress(
+        xp: xp,
+        breakdown: MissionXpBreakdown(chat: xp),
+        bestXp: best ?? xp,
+        completed: completed,
+      );
+
+  /// An entry as the versions before the best XP wrote it.
+  CanDoProgress olderEntry(
+    int xp, {
+    DateTime? firstCompletedAt,
+    int? completedAtNumber,
+  }) => CanDoProgress(
     xp: xp,
     breakdown: MissionXpBreakdown(chat: xp),
-    completed: completed,
+    completed: firstCompletedAt != null,
+    firstCompletedAt: firstCompletedAt,
+    xpToCompleteAtFirstCompletion: completedAtNumber,
   );
 
   /// The record the writer stores after [stored], or null when it writes
@@ -69,6 +87,7 @@ void main() {
           'speaking': 0,
           'goals': 0,
           'practice': 0,
+          'best_xp': 1200,
           'completed': true,
           'first_completed_at': '2026-10-20T15:00:00.000Z',
           'completed_before_tracking': true,
@@ -138,57 +157,100 @@ void main() {
       final done = write(first, {
         'lo1': canDo(1100, completed: true),
       }, now: t1)!;
-      final raised = write(done, {'lo1': canDo(1100)}, now: t2)!;
-      expect(raised.canDos['lo1']!.completed, isFalse);
-      expect(raised.canDos['lo1']!.firstCompletedAt, t1);
-      final again = write(raised, {
-        'lo1': canDo(1600, completed: true),
-      }, now: t2.add(const Duration(days: 1)))!;
-      expect(again.canDos['lo1']!.firstCompletedAt, t1);
-    });
-
-    test('a Mission marked complete before tracking stays undated', () {
-      final first = write(null, {
-        'lo1': canDo(1200, completed: true),
-      }, now: t0)!;
-      final raised = write(first, {'lo1': canDo(1200)}, now: t1)!;
-      final again = write(raised, {
-        'lo1': canDo(2000, completed: true),
+      final fell = write(done, {
+        'lo1': canDo(900, best: 1100, completed: true),
       }, now: t2)!;
-      expect(again.canDos['lo1']!.firstCompletedAt, isNull);
-      expect(again.canDos['lo1']!.completedBeforeTracking, isTrue);
+      expect(fell.canDos['lo1']!.firstCompletedAt, t1);
+      expect(fell.canDos['lo1']!.completedBeforeTracking, isFalse);
     });
 
-    test('a Mission seen to become complete keeps the threshold it met', () {
-      final first = write(
-        null,
-        {'lo1': canDo(300)},
-        now: t0,
-        xpToComplete: 500,
-      )!;
-      final done = write(
-        first,
-        {'lo1': canDo(600, completed: true)},
-        now: t1,
-        xpToComplete: 500,
-      )!;
-      expect(done.canDos['lo1']!.xpToCompleteAtFirstCompletion, 500);
-      expect(
-        done.toJson()['can_dos'],
-        containsPair(
-          'lo1',
-          containsPair('xp_to_complete_at_first_completion', 500),
-        ),
-      );
+    // client#10086: the course's number decides completion again.
+    test('a raised number clears the date; what it was completed at stays', () {
+      final first = write(null, {'lo1': canDo(300)}, now: t0)!;
+      final done = write(first, {
+        'lo1': canDo(1100, completed: true),
+      }, now: t1)!;
+      expect(done.canDos['lo1']!.xpToCompleteAtFirstCompletion, 1000);
       final read = CourseProgressEvent.fromJson(done.toJson())!;
       final raised = write(
         read,
-        {'lo1': canDo(600, completed: true)},
+        {'lo1': canDo(1100)},
         now: t2,
-        xpToComplete: 1500,
+        xpToComplete: 2000,
       )!;
-      expect(raised.canDos['lo1']!.xpToCompleteAtFirstCompletion, 500);
-      expect(raised.canDos['lo1']!.firstCompletedAt, t1);
+      expect((raised.toJson()['can_dos'] as Map)['lo1'], {
+        'xp': 1100,
+        'chat': 1100,
+        'speaking': 0,
+        'goals': 0,
+        'practice': 0,
+        'best_xp': 1100,
+        'completed': false,
+        'xp_to_complete_at_first_completion': 1000,
+      });
+
+      // Reached again under the app's eyes, it is dated then.
+      final t3 = t2.add(const Duration(days: 1));
+      final again = write(
+        raised,
+        {'lo1': canDo(2050, completed: true)},
+        now: t3,
+        xpToComplete: 2000,
+      )!;
+      expect(again.canDos['lo1']!.firstCompletedAt, t3);
+      expect(again.canDos['lo1']!.xpToCompleteAtFirstCompletion, 1000);
+    });
+
+    test('a completion by a changed number is dated from history, not now', () {
+      final open = write(null, {'lo1': canDo(700)}, now: t0)!;
+      final lowered = write(
+        open,
+        {'lo1': canDo(700, completed: true)},
+        now: t1,
+        xpToComplete: 500,
+      )!;
+      expect(lowered.awaitingReplay, ['lo1']);
+      expect(lowered.canDos['lo1']!.xpToCompleteAtFirstCompletion, isNull);
+
+      // Complete at both numbers, but not from the same day.
+      final done = write(open, {'lo1': canDo(2100, completed: true)}, now: t1)!;
+      final raised = write(
+        done,
+        {'lo1': canDo(2100, completed: true)},
+        now: t2,
+        xpToComplete: 2000,
+      )!;
+      expect(raised.awaitingReplay, ['lo1']);
+    });
+
+    test('an older version\'s date is kept for the number it was for', () {
+      CourseProgressEvent older(CanDoProgress entry) => CourseProgressEvent(
+        computedAt: t1,
+        appVersion: '5.1.1+1',
+        xpToComplete: 1000,
+        canDos: {'lo1': entry},
+      );
+      final now = {'lo1': canDo(1100, completed: true)};
+      final kept = write(
+        older(olderEntry(1100, firstCompletedAt: t0, completedAtNumber: 1000)),
+        now,
+        now: t2,
+      )!;
+      expect(kept.canDos['lo1']!.firstCompletedAt, t0);
+
+      // First completed at 500, before the course asked for 1,000.
+      final moved = write(
+        older(olderEntry(1100, firstCompletedAt: t0, completedAtNumber: 500)),
+        now,
+        now: t2,
+      )!;
+      expect(moved.awaitingReplay, ['lo1']);
+      expect(moved.canDos['lo1']!.xpToCompleteAtFirstCompletion, 500);
+
+      // It counted only its own course's sessions, so the learner may have
+      // been there long before this version counts them all.
+      final counted = write(older(olderEntry(300)), now, now: t2)!;
+      expect(counted.awaitingReplay, ['lo1']);
     });
 
     test('a Mission complete at the first write, or replayed, has none', () {
@@ -443,7 +505,7 @@ void main() {
         stored: stored,
         byAnotherCopy: byAnotherCopy,
         xpToComplete: 1000,
-        canDos: {'lo1': canDo(900)},
+        canDos: {'lo1': canDo(900, best: 1200, completed: true)},
         now: t1.add(const Duration(minutes: 5)),
         appVersion: '5.0.20+2',
       ).withReplayedDates({'lo1': t0});
@@ -544,6 +606,8 @@ void main() {
             goals: 300,
             practice: 210,
           ),
+          bestXp: 1300,
+          elsewhereXp: 80,
           completed: true,
         ),
       }, now: t1)!;
@@ -558,8 +622,9 @@ void main() {
             'speaking': 120,
             'goals': 300,
             'practice': 210,
+            'best_xp': 1300,
+            'elsewhere_xp': 80,
             'completed': true,
-            'first_completed_at': null,
             'completed_before_tracking': true,
           },
         },
@@ -688,6 +753,7 @@ void main() {
         'lo1': const CanDoProgress(
           xp: 30,
           breakdown: MissionXpBreakdown(practice: 30),
+          bestXp: 30,
           completed: false,
           practiceByUse: byUse,
         ),
@@ -696,6 +762,7 @@ void main() {
         'lo1': const CanDoProgress(
           xp: 1030,
           breakdown: MissionXpBreakdown(chat: 1000, practice: 30),
+          bestXp: 1030,
           completed: true,
           practiceByUse: byUse,
         ),
@@ -726,7 +793,8 @@ void main() {
 }
 
 /// One copy of the app, writing the way [CourseProgressWriter] does: a Mission
-/// shows as complete at the threshold or once its stored entry is dated.
+/// is complete once the best XP this copy or the room's record has for it
+/// reaches the threshold.
 class _Copy {
   final String appVersion;
   CourseProgressEvent? _written;
@@ -745,19 +813,27 @@ class _Copy {
       ownLast: _written,
       now: now,
     );
+    CanDoProgress entryOf(String id, int xp) {
+      final best = [
+        xp,
+        for (final record in [synced, _written])
+          record?.canDos[id]?.bestXp ?? 0,
+      ].reduce(max);
+      return CanDoProgress(
+        xp: xp,
+        breakdown: MissionXpBreakdown(chat: xp),
+        bestXp: best,
+        completed: best >= xpToComplete,
+      );
+    }
+
     final next = CourseProgressEvent.after(
       stored: stored,
       byAnotherCopy: byAnotherCopy,
       xpToComplete: xpToComplete,
       canDos: {
-        for (final entry in xp.entries)
-          entry.key: CanDoProgress(
-            xp: entry.value,
-            breakdown: MissionXpBreakdown(chat: entry.value),
-            completed:
-                entry.value >= xpToComplete ||
-                stored?.canDos[entry.key]?.firstCompletedAt != null,
-          ),
+        for (final MapEntry(:key, :value) in xp.entries)
+          key: entryOf(key, value),
       },
       now: now,
       appVersion: appVersion,

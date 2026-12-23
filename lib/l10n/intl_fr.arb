@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-22 15:33:54.932339",
+    "@@last_modified": "2026-12-22 19:10:47.565498",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10192,7 +10192,7 @@
     "discussionRemoved": "Vous ne pouvez pas rejoindre cette discussion.",
     "discussionJoinArriving": "Vous êtes là ! La discussion s’ouvrira dès qu’elle arrivera.",
     "roleplayLabel": "Jeu de rôle",
-    "canDoAnalyticsTooltipBody": "Chaque {canDo} se remplit d'XP grâce à ses activités et à sa pratique. Un {canDo} complet rapporte une étoile.",
+    "canDoAnalyticsTooltipBody": "Les activités et la pratique ajoutent des XP.\n1 000 XP sur un {canDo} rapportent 1 étoile.",
     "canDoStarListLabel": "{canDos} et activités enregistrées",
     "canDoNofM": "{canDo} {index} sur {count}",
     "xpOfThresholdTowardCanDo": "{xp} sur {threshold} XP pour ce {canDo}",
@@ -10405,6 +10405,7 @@
     "sessionXpBoardTitle": "XP de cette session",
     "sessionXpNotShown": "Aucun XP affiché",
     "sessionXpBoardLoadFailed": "Impossible de charger l'XP de tout le monde. L'XP de chaque apprenant apparaît une fois qu'il en gagne davantage.",
+    "goalMet": "Objectif atteint",
     "courseCanDoListUnavailable": "La liste {canDo} de ce cours n'est pas disponible pour le moment. Veuillez réessayer dans un instant.",
     "courseCanDoListUnreadable": "La liste {canDo} de ce cours ne peut pas être lue.",
     "courseCanDoListMissing": "Ce cours n'a pas de liste {canDo}.",

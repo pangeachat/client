@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-22 15:33:53.773656",
+    "@@last_modified": "2026-12-22 19:10:47.446114",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -9967,7 +9967,7 @@
     "discussionRemoved": "No pots unir-te a aquesta discussió.",
     "discussionJoinArriving": "Ja hi ets! La discussió s'obrirà tan aviat com arribi.",
     "roleplayLabel": "Joc de rol",
-    "canDoAnalyticsTooltipBody": "Cada {canDo} s'omple amb XP de les seves activitats i pràctiques. Un {canDo} complet guanya una estrella.",
+    "canDoAnalyticsTooltipBody": "Les activitats i la pràctica sumen XP.\n1.000 XP en un {canDo} sumen 1 estrella.",
     "canDoStarListLabel": "{canDos} i activitats guardades",
     "canDoNofM": "{canDo} {index} de {count}",
     "xpOfThresholdTowardCanDo": "{xp} de {threshold} XP per a aquest {canDo}",
@@ -10180,6 +10180,7 @@
     "sessionXpBoardTitle": "XP d'aquesta sessió",
     "sessionXpNotShown": "No es mostra l'XP",
     "sessionXpBoardLoadFailed": "No s'ha pogut carregar l'XP de tothom. L'XP de cada aprenent apareix un cop en guanya més.",
+    "goalMet": "Objectiu assolit",
     "courseCanDoListUnavailable": "La llista de {canDo} d'aquest curs no està disponible ara mateix. Torna-ho a provar d'aquí un moment.",
     "courseCanDoListUnreadable": "La llista de {canDo} d'aquest curs no es pot llegir.",
     "courseCanDoListMissing": "Aquest curs no té cap llista de {canDo}.",

@@ -15,6 +15,7 @@ import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/bold_tonal_button.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_xp_bar.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import '../audio_players_stub.dart';
 
@@ -64,6 +65,10 @@ void main() {
     String? otherLanguageName,
     VoidCallback? onSwitchLanguage,
     bool loading = false,
+    MissionProgress progress = const MissionProgress(
+      breakdown: MissionXpBreakdown(chat: 200, goals: 200),
+      threshold: 1000,
+    ),
   }) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -80,8 +85,7 @@ void main() {
             child: MissionCard(
               group: group,
               index: 2,
-              progress: const MissionProgress(xp: 400, threshold: 1000),
-              breakdown: const MissionXpBreakdown(chat: 200, goals: 200),
+              progress: progress,
               onPlay: onPlay,
               onPractice: canPractice ? onPractice ?? () {} : null,
               playLabel: playLabel,
@@ -118,6 +122,28 @@ void main() {
     expect(find.text('Conversation 400'), findsOneWidget);
     expect(find.text('Practice 0'), findsOneWidget);
     expect(find.text('400 / 1,000 XP'), findsOneWidget);
+  });
+
+  // client#10086: the best XP the learner has had decides it.
+  testWidgets('a complete Mission\'s bar is full, however far its XP has '
+      'fallen', (tester) async {
+    double filled() => tester
+        .widget<MissionXpBar>(find.byType(MissionXpBar))
+        .segments
+        .fold(0, (sum, segment) => sum + segment.fraction);
+    MissionProgress at(int number) => MissionProgress(
+      breakdown: const MissionXpBreakdown(chat: 150, practice: 50),
+      recordedBest: 1400,
+      threshold: number,
+    );
+
+    await pump(tester, onPlay: () {}, progress: at(1000));
+    expect(filled(), 1.0);
+    expect(find.text('200 / 1,000 XP'), findsOneWidget);
+
+    // The teacher asks for more than that best.
+    await pump(tester, onPlay: () {}, progress: at(2000));
+    expect(filled(), 0.1);
   });
 
   testWidgets('Play names the activity it opens', (tester) async {
