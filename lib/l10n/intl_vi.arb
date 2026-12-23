@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:05:39.583995",
+    "@@last_modified": "2026-12-23 14:41:24.211490",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -5406,11 +5406,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Bật thông báo qua email",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Phân tích học tập",
     "@learningAnalytics": {
         "type": "String",
@@ -5427,7 +5422,6 @@
     },
     "welcomeBackLogin": "Chào mừng trở lại! Bạn đã đăng nhập trước đó bằng {platform}.",
     "emailLoginMethod": "email",
-    "clickToAddEmail": "Nhấp vào đây để thêm địa chỉ email.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -5437,10 +5431,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -7417,5 +7407,41 @@
     "proGiftUntil": "Của bạn cho đến {date}",
     "proGiftNoEnd": "Của bạn mãi mãi, không có ngày kết thúc",
     "showAllLevels": "Hiển thị tất cả các cấp độ",
-    "noCoursesAtLevel": "Chưa có khóa học nào ở cấp độ {level}."
+    "noCoursesAtLevel": "Chưa có khóa học nào ở cấp độ {level}.",
+    "emailSentTo": "Đã gửi đến {address}",
+    "emailGroupPeople": "Khi mọi người liên hệ với bạn",
+    "emailGroupPangea": "Lời nhắc và tin tức từ Pangea",
+    "emailGroupTeachers": "Dành cho giáo viên",
+    "emailPauseAllTitle": "Tạm dừng tất cả lời nhắc và tin tức",
+    "emailPauseAllDesc": "Bạn vẫn nhận được email khi ai đó viết thư cho bạn hoặc mời bạn tham gia một khóa học.",
+    "emailNotSentWhilePaused": "Không gửi khi đang tạm dừng.",
+    "emailMissedMessagesTitle": "Tin nhắn bị bỏ lỡ",
+    "emailMissedMessagesDesc": "Khi ai đó viết thư cho bạn và bạn chưa mở ứng dụng.",
+    "emailCourseInvitesTitle": "Lời mời tham gia khóa học",
+    "emailCourseInvitesDesc": "Khi giáo viên mời bạn tham gia một khóa học.",
+    "emailActivityRemindersTitle": "Lời nhắc hoạt động",
+    "emailActivityRemindersDesc": "Một lời nhắc để quay lại hoạt động bạn đã bắt đầu hoặc phiên đang mở.",
+    "emailSuggestionsTitle": "Gợi ý",
+    "emailSuggestionsDesc": "Ý tưởng cho những gì cần thực hành tiếp theo.",
+    "emailClassMessagesTitle": "Tin nhắn từ lớp học của bạn",
+    "emailClassMessagesDesc": "Ghi chú giáo viên gửi cho bạn qua Pangea, chẳng hạn như báo cáo hàng tuần.",
+    "emailGettingStartedTitle": "Bắt đầu",
+    "emailGettingStartedDesc": "Mẹo trong khi bạn thiết lập tài khoản của mình.",
+    "emailProOffersTitle": "Ưu đãi Pangea Pro",
+    "emailProOffersDesc": "Dùng thử và ưu đãi cho Pangea Pro.",
+    "emailNewsTitle": "Tin tức từ Pangea",
+    "emailNewsDesc": "Các tính năng và thông báo mới.",
+    "emailCourseSetupTitle": "Trợ giúp thiết lập khóa học",
+    "emailCourseSetupDesc": "Trợ giúp tạo và thiết lập khóa học.",
+    "emailWeeklyClassReportTitle": "Báo cáo lớp học hàng tuần",
+    "emailWeeklyClassReportDesc": "Tóm tắt tuần học của lớp bạn.",
+    "emailAccountAlwaysSent": "Email về tài khoản của bạn, chẳng hạn như đặt lại mật khẩu, luôn được gửi.",
+    "emailNoAddressTitle": "Không có địa chỉ email trên tài khoản này",
+    "emailNoAddressBody": "Thêm địa chỉ email để nhận email từ Pangea, chẳng hạn như ghi chú khi ai đó viết thư cho bạn.",
+    "emailAddAddress": "Thêm địa chỉ email",
+    "emailUndeliverableTitle": "Một số email đang bị tạm giữ",
+    "emailUndeliverableBody": "Chúng tôi đã ngừng gửi hầu hết email đến địa chỉ của bạn, vì vậy bạn có thể không nhận được tất cả các thông báo được bật bên dưới. Nếu địa chỉ sai, hãy thay đổi.",
+    "emailChangeAddress": "Thay đổi địa chỉ email",
+    "emailLoadErrorTitle": "Chúng tôi không thể tải cài đặt email của bạn",
+    "emailLoadErrorBody": "Kiểm tra kết nối của bạn và thử lại."
 }

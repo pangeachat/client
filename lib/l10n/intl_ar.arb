@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-23 14:05:33.558971",
+    "@@last_modified": "2026-12-23 14:40:45.278965",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -8358,11 +8358,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "تفعيل إشعارات البريد الإلكتروني",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "تحليلات التعلم",
     "@learningAnalytics": {
         "type": "String",
@@ -8379,7 +8374,6 @@
     },
     "welcomeBackLogin": "مرحبًا بعودتك! لقد قمت بتسجيل الدخول سابقًا باستخدام {platform}.",
     "emailLoginMethod": "البريد الإلكتروني",
-    "clickToAddEmail": "انقر هنا لإضافة عنوان بريد إلكتروني.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8389,10 +8383,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10369,5 +10359,41 @@
     "proGiftUntil": "لك حتى {date}",
     "proGiftNoEnd": "لك مدى الحياة، بدون تاريخ انتهاء",
     "showAllLevels": "عرض جميع المستويات",
-    "noCoursesAtLevel": "لا توجد دورات في المستوى {level} بعد."
+    "noCoursesAtLevel": "لا توجد دورات في المستوى {level} بعد.",
+    "emailSentTo": "أُرسل إلى {address}",
+    "emailGroupPeople": "عندما يتواصل معك الأشخاص",
+    "emailGroupPangea": "تذكيرات وأخبار من Pangea",
+    "emailGroupTeachers": "للمعلمين",
+    "emailPauseAllTitle": "إيقاف جميع التذكيرات والأخبار مؤقتًا",
+    "emailPauseAllDesc": "ستظل تتلقى رسائل بريد إلكتروني عندما يكتب إليك شخص ما أو يدعوك إلى دورة تدريبية.",
+    "emailNotSentWhilePaused": "لم يتم الإرسال أثناء الإيقاف المؤقت.",
+    "emailMissedMessagesTitle": "الرسائل الفائتة",
+    "emailMissedMessagesDesc": "عندما يكتب إليك شخص ما ولم تفتح التطبيق.",
+    "emailCourseInvitesTitle": "دعوات الدورات التدريبية",
+    "emailCourseInvitesDesc": "عندما يدعوك معلم إلى دورة تدريبية.",
+    "emailActivityRemindersTitle": "تذكيرات النشاط",
+    "emailActivityRemindersDesc": "تذكير للعودة إلى نشاط بدأته أو جلسة مفتوحة.",
+    "emailSuggestionsTitle": "اقتراحات",
+    "emailSuggestionsDesc": "أفكار لما يجب ممارسته بعد ذلك.",
+    "emailClassMessagesTitle": "رسائل من صفك",
+    "emailClassMessagesDesc": "ملاحظات يرسلها لك معلمك عبر Pangea، مثل تقرير أسبوعي.",
+    "emailGettingStartedTitle": "البدء",
+    "emailGettingStartedDesc": "نصائح أثناء إعداد حسابك.",
+    "emailProOffersTitle": "عروض Pangea Pro",
+    "emailProOffersDesc": "تجارب وعروض لـ Pangea Pro.",
+    "emailNewsTitle": "أخبار من Pangea",
+    "emailNewsDesc": "ميزات وإعلانات جديدة.",
+    "emailCourseSetupTitle": "مساعدة إعداد الدورة التدريبية",
+    "emailCourseSetupDesc": "مساعدة في إنشاء دورة تدريبية وإعدادها.",
+    "emailWeeklyClassReportTitle": "تقرير الصف الأسبوعي",
+    "emailWeeklyClassReportDesc": "ملخص لأسبوع صفك.",
+    "emailAccountAlwaysSent": "يتم دائمًا إرسال رسائل البريد الإلكتروني المتعلقة بحسابك، مثل إعادة تعيين كلمة المرور.",
+    "emailNoAddressTitle": "لا يوجد عنوان بريد إلكتروني لهذا الحساب",
+    "emailNoAddressBody": "أضف عنوان بريد إلكتروني لتلقي رسائل البريد الإلكتروني من Pangea، مثل ملاحظة عندما يكتب إليك شخص ما.",
+    "emailAddAddress": "إضافة عنوان بريد إلكتروني",
+    "emailUndeliverableTitle": "بعض رسائل البريد الإلكتروني معلقة",
+    "emailUndeliverableBody": "لقد أوقفنا إرسال معظم رسائل البريد الإلكتروني إلى عنوانك، لذلك قد لا تتلقى كل شيء تم تشغيله أدناه. إذا كان العنوان خاطئًا، فقم بتغييره.",
+    "emailChangeAddress": "تغيير عنوان البريد الإلكتروني",
+    "emailLoadErrorTitle": "تعذر علينا تحميل إعدادات بريدك الإلكتروني",
+    "emailLoadErrorBody": "تحقق من اتصالك وحاول مرة أخرى."
 }

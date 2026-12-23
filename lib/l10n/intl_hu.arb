@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-23 14:05:29.830199",
+    "@@last_modified": "2026-12-23 14:40:58.378143",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -8154,11 +8154,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Engedélyezze az e-mail értesítéseket",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Tanulási analitika",
     "@learningAnalytics": {
         "type": "String",
@@ -8175,7 +8170,6 @@
     },
     "welcomeBackLogin": "Üdvözöljük vissza! Korábban a {platform} platformon jelentkezett be.",
     "emailLoginMethod": "email",
-    "clickToAddEmail": "Kattintson ide egy email cím hozzáadásához.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8185,10 +8179,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10169,5 +10159,41 @@
     "proGiftUntil": "A tiéd {date}-ig",
     "proGiftNoEnd": "A tiéd örökre, lejárati dátum nélkül",
     "showAllLevels": "Összes szint megjelenítése",
-    "noCoursesAtLevel": "Még nincsenek kurzusok ezen a szinten: {level}."
+    "noCoursesAtLevel": "Még nincsenek kurzusok ezen a szinten: {level}.",
+    "emailSentTo": "Elküldve ide: {address}",
+    "emailGroupPeople": "Amikor emberek keresnek",
+    "emailGroupPangea": "Emlékeztetők és hírek a Pangeától",
+    "emailGroupTeachers": "Tanároknak",
+    "emailPauseAllTitle": "Összes emlékeztető és hír szüneteltetése",
+    "emailPauseAllDesc": "Továbbra is kapsz e-mailt, ha valaki ír neked, vagy meghív egy kurzusra.",
+    "emailNotSentWhilePaused": "Szüneteltetés alatt nem küldjük el.",
+    "emailMissedMessagesTitle": "Nem fogadott üzenetek",
+    "emailMissedMessagesDesc": "Amikor valaki ír neked, és nem nyitottad meg az alkalmazást.",
+    "emailCourseInvitesTitle": "Kurzusmeghívók",
+    "emailCourseInvitesDesc": "Amikor egy tanár meghív egy kurzusra.",
+    "emailActivityRemindersTitle": "Tevékenység-emlékeztetők",
+    "emailActivityRemindersDesc": "Emlékeztető, hogy térj vissza egy megkezdett tevékenységhez vagy egy nyitott munkamenethez.",
+    "emailSuggestionsTitle": "Javaslatok",
+    "emailSuggestionsDesc": "Ötletek, hogy mit gyakorolj legközelebb.",
+    "emailClassMessagesTitle": "Üzenetek az osztályodból",
+    "emailClassMessagesDesc": "Jegyzetek, amelyeket a tanárod küld neked a Pangeán keresztül, például heti jelentés.",
+    "emailGettingStartedTitle": "Kezdő lépések",
+    "emailGettingStartedDesc": "Tippek a fiók beállításához.",
+    "emailProOffersTitle": "Pangea Pro ajánlatok",
+    "emailProOffersDesc": "Próbaverziók és ajánlatok a Pangea Pro-hoz.",
+    "emailNewsTitle": "Hírek a Pangeától",
+    "emailNewsDesc": "Új funkciók és bejelentések.",
+    "emailCourseSetupTitle": "Kurzusbeállítási segítség",
+    "emailCourseSetupDesc": "Segítség a kurzus létrehozásához és beállításához.",
+    "emailWeeklyClassReportTitle": "Heti osztályjelentés",
+    "emailWeeklyClassReportDesc": "Az osztályod heti összefoglalója.",
+    "emailAccountAlwaysSent": "A fiókoddal kapcsolatos e-mailek, például a jelszó-visszaállítás, mindig elküldésre kerülnek.",
+    "emailNoAddressTitle": "Nincs e-mail cím ehhez a fiókhoz",
+    "emailNoAddressBody": "Adj hozzá egy e-mail címet, hogy e-maileket kapj a Pangeától, például értesítést, ha valaki ír neked.",
+    "emailAddAddress": "E-mail cím hozzáadása",
+    "emailUndeliverableTitle": "Néhány e-mail függőben van",
+    "emailUndeliverableBody": "Leállítottuk a legtöbb e-mail küldését az Ön címére, így előfordulhat, hogy nem kap meg mindent, amit alább bekapcsolt. Ha a cím hibás, módosítsa.",
+    "emailChangeAddress": "E-mail cím módosítása",
+    "emailLoadErrorTitle": "Nem sikerült betölteni az e-mail beállításaidat",
+    "emailLoadErrorBody": "Ellenőrizze a kapcsolatot, és próbálja újra."
 }

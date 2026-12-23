@@ -1224,7 +1224,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-23 14:05:40.020490",
+    "@@last_modified": "2026-12-23 14:41:25.534619",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -9002,11 +9002,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "啟用電子郵件通知",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "學習分析",
     "@learningAnalytics": {
         "type": "String",
@@ -9023,7 +9018,6 @@
     },
     "welcomeBackLogin": "歡迎回來！你之前是用 {platform} 登入的。",
     "emailLoginMethod": "電子郵件",
-    "clickToAddEmail": "點擊這裡添加電子郵件地址。",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -9033,10 +9027,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -11017,5 +11007,41 @@
     "proGiftUntil": "你可以用到 {date}",
     "proGiftNoEnd": "永久擁有，冇到期日",
     "showAllLevels": "顯示所有程度",
-    "noCoursesAtLevel": "暫時未有{level}程度嘅課程。"
+    "noCoursesAtLevel": "暫時未有{level}程度嘅課程。",
+    "emailSentTo": "寄到 {address}",
+    "emailGroupPeople": "當有人聯絡你時",
+    "emailGroupPangea": "來自 Pangea 的提醒和消息",
+    "emailGroupTeachers": "老師專用",
+    "emailPauseAllTitle": "暫停所有提醒和消息",
+    "emailPauseAllDesc": "當有人寫信給你或邀請你參加課程時，你仍然會收到電子郵件。",
+    "emailNotSentWhilePaused": "暫停期間不會發送。",
+    "emailMissedMessagesTitle": "錯過嘅訊息",
+    "emailMissedMessagesDesc": "當有人寫信俾你，而你又未打開應用程式時。",
+    "emailCourseInvitesTitle": "課程邀請",
+    "emailCourseInvitesDesc": "當老師邀請你參加課程時。",
+    "emailActivityRemindersTitle": "活動提醒",
+    "emailActivityRemindersDesc": "提醒你返回已開始嘅活動或開放中嘅課程。",
+    "emailSuggestionsTitle": "建議",
+    "emailSuggestionsDesc": "關於下一步練習嘅建議。",
+    "emailClassMessagesTitle": "來自你班級嘅訊息",
+    "emailClassMessagesDesc": "老師透過 Pangea 發送俾你嘅筆記，例如每週報告。",
+    "emailGettingStartedTitle": "開始使用",
+    "emailGettingStartedDesc": "設定帳戶時嘅提示。",
+    "emailProOffersTitle": "Pangea Pro 優惠",
+    "emailProOffersDesc": "Pangea Pro 嘅試用同優惠。",
+    "emailNewsTitle": "Pangea 最新消息",
+    "emailNewsDesc": "新功能同公告。",
+    "emailCourseSetupTitle": "課程設定協助",
+    "emailCourseSetupDesc": "協助建立同設定課程。",
+    "emailWeeklyClassReportTitle": "每週班級報告",
+    "emailWeeklyClassReportDesc": "你班級一週嘅摘要。",
+    "emailAccountAlwaysSent": "關於你帳戶嘅電子郵件，例如重設密碼，會一直發送。",
+    "emailNoAddressTitle": "此帳戶無電郵地址",
+    "emailNoAddressBody": "新增電郵地址以接收來自 Pangea 嘅電郵，例如當有人寫信俾你時嘅通知。",
+    "emailAddAddress": "新增電郵地址",
+    "emailUndeliverableTitle": "部分電郵暫停發送",
+    "emailUndeliverableBody": "我哋已經停止向你嘅地址發送大部分電郵，所以你可能收唔到下面所有已開啟嘅嘢。如果地址錯咗，請更改。",
+    "emailChangeAddress": "更改電郵地址",
+    "emailLoadErrorTitle": "我哋無法載入你嘅電郵設定",
+    "emailLoadErrorBody": "檢查你嘅連線，然後再試一次。"
 }

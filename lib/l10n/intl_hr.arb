@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-23 14:05:29.628831",
+    "@@last_modified": "2026-12-23 14:40:57.501769",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -8484,11 +8484,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Omogući obavijesti putem e-pošte",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Analitika učenja",
     "@learningAnalytics": {
         "type": "String",
@@ -8505,7 +8500,6 @@
     },
     "welcomeBackLogin": "Dobrodošli natrag! Prije ste se prijavili s {platform}.",
     "emailLoginMethod": "e-pošta",
-    "clickToAddEmail": "Kliknite ovdje da dodate adresu e-pošte.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8515,10 +8509,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10499,5 +10489,41 @@
     "proGiftUntil": "Vaše do {date}",
     "proGiftNoEnd": "Vaše zauvijek, bez datuma isteka",
     "showAllLevels": "Prikaži sve razine",
-    "noCoursesAtLevel": "Još nema tečajeva na razini {level}."
+    "noCoursesAtLevel": "Još nema tečajeva na razini {level}.",
+    "emailSentTo": "Poslano na {address}",
+    "emailGroupPeople": "Kad vas ljudi kontaktiraju",
+    "emailGroupPangea": "Podsjetnici i vijesti iz Pangee",
+    "emailGroupTeachers": "Za učitelje",
+    "emailPauseAllTitle": "Pauziraj sve podsjetnike i vijesti",
+    "emailPauseAllDesc": "I dalje ćete primati e-poštu kada vam netko piše ili vas pozove na tečaj.",
+    "emailNotSentWhilePaused": "Nije poslano dok je pauzirano.",
+    "emailMissedMessagesTitle": "Propuštene poruke",
+    "emailMissedMessagesDesc": "Kada vam netko piše, a niste otvorili aplikaciju.",
+    "emailCourseInvitesTitle": "Pozivnice za tečajeve",
+    "emailCourseInvitesDesc": "Kada vas učitelj pozove na tečaj.",
+    "emailActivityRemindersTitle": "Podsjetnici za aktivnost",
+    "emailActivityRemindersDesc": "Podsjetnik da se vratite na aktivnost koju ste započeli ili sesiju koja je otvorena.",
+    "emailSuggestionsTitle": "Prijedlozi",
+    "emailSuggestionsDesc": "Ideje što sljedeće vježbati.",
+    "emailClassMessagesTitle": "Poruke iz vašeg razreda",
+    "emailClassMessagesDesc": "Bilješke koje vam učitelj šalje putem Pangee, poput tjednog izvješća.",
+    "emailGettingStartedTitle": "Početak rada",
+    "emailGettingStartedDesc": "Savjeti dok postavljate svoj račun.",
+    "emailProOffersTitle": "Pangea Pro ponude",
+    "emailProOffersDesc": "Probne verzije i ponude za Pangea Pro.",
+    "emailNewsTitle": "Vijesti iz Pangee",
+    "emailNewsDesc": "Nove značajke i najave.",
+    "emailCourseSetupTitle": "Pomoć pri postavljanju tečaja",
+    "emailCourseSetupDesc": "Pomoć pri izradi tečaja i njegovom postavljanju.",
+    "emailWeeklyClassReportTitle": "Tjedno izvješće o razredu",
+    "emailWeeklyClassReportDesc": "Sažetak tjedna vašeg razreda.",
+    "emailAccountAlwaysSent": "E-pošta o vašem računu, poput resetiranja lozinke, uvijek se šalje.",
+    "emailNoAddressTitle": "Nema adrese e-pošte na ovom računu",
+    "emailNoAddressBody": "Dodajte adresu e-pošte kako biste primali e-poštu od Pangee, na primjer bilješku kada vam netko piše.",
+    "emailAddAddress": "Dodaj adresu e-pošte",
+    "emailUndeliverableTitle": "Neka e-pošta je na čekanju",
+    "emailUndeliverableBody": "Prestali smo slati većinu e-pošte na vašu adresu, tako da možda nećete dobiti sve što je dolje uključeno. Ako je adresa pogrešna, promijenite je.",
+    "emailChangeAddress": "Promijeni adresu e-pošte",
+    "emailLoadErrorTitle": "Nismo mogli učitati vaše postavke e-pošte",
+    "emailLoadErrorBody": "Provjerite vezu i pokušajte ponovno."
 }

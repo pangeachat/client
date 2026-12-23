@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:05:40.299505",
+    "@@last_modified": "2026-12-23 14:41:27.261274",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -8157,11 +8157,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "啟用電子郵件通知",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "學習分析",
     "@learningAnalytics": {
         "type": "String",
@@ -8178,7 +8173,6 @@
     },
     "welcomeBackLogin": "歡迎回來！您之前使用 {platform} 登入。",
     "emailLoginMethod": "電子郵件",
-    "clickToAddEmail": "點擊這裡添加電子郵件地址。",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8188,10 +8182,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10172,5 +10162,41 @@
     "proGiftUntil": "您可使用至 {date}",
     "proGiftNoEnd": "永久擁有，沒有結束日期",
     "showAllLevels": "顯示所有等級",
-    "noCoursesAtLevel": "{level} 尚無課程。"
+    "noCoursesAtLevel": "{level} 尚無課程。",
+    "emailSentTo": "寄送至 {address}",
+    "emailGroupPeople": "當有人聯絡您時",
+    "emailGroupPangea": "來自 Pangea 的提醒和新聞",
+    "emailGroupTeachers": "適用於教師",
+    "emailPauseAllTitle": "暫停所有提醒和新聞",
+    "emailPauseAllDesc": "當有人寫信給您或邀請您參加課程時，您仍然會收到電子郵件。",
+    "emailNotSentWhilePaused": "暫停期間不會寄送。",
+    "emailMissedMessagesTitle": "錯過的訊息",
+    "emailMissedMessagesDesc": "當有人寫信給您而您尚未開啟應用程式時。",
+    "emailCourseInvitesTitle": "課程邀請",
+    "emailCourseInvitesDesc": "當老師邀請您參加課程時。",
+    "emailActivityRemindersTitle": "活動提醒",
+    "emailActivityRemindersDesc": "提醒您回到您已開始的活動或正在進行的課程。",
+    "emailSuggestionsTitle": "建議",
+    "emailSuggestionsDesc": "關於接下來要練習什麼的建議。",
+    "emailClassMessagesTitle": "來自您班級的訊息",
+    "emailClassMessagesDesc": "您的老師透過 Pangea 傳送給您的筆記，例如每週報告。",
+    "emailGettingStartedTitle": "開始使用",
+    "emailGettingStartedDesc": "設定帳戶時的提示。",
+    "emailProOffersTitle": "Pangea Pro 優惠",
+    "emailProOffersDesc": "Pangea Pro 的試用和優惠。",
+    "emailNewsTitle": "來自 Pangea 的新聞",
+    "emailNewsDesc": "新功能和公告。",
+    "emailCourseSetupTitle": "課程設定協助",
+    "emailCourseSetupDesc": "協助建立和設定課程。",
+    "emailWeeklyClassReportTitle": "每週班級報告",
+    "emailWeeklyClassReportDesc": "您班級一週的摘要。",
+    "emailAccountAlwaysSent": "關於您帳戶的電子郵件，例如密碼重設，將始終寄送。",
+    "emailNoAddressTitle": "此帳戶沒有電子郵件地址",
+    "emailNoAddressBody": "新增電子郵件地址以接收來自 Pangea 的電子郵件，例如當有人寫信給您時的通知。",
+    "emailAddAddress": "新增電子郵件地址",
+    "emailUndeliverableTitle": "部分電子郵件已暫停寄送",
+    "emailUndeliverableBody": "我們已停止向您的地址寄送大部分電子郵件，因此您可能無法收到以下所有已開啟的內容。如果地址有誤，請進行更改。",
+    "emailChangeAddress": "更改電子郵件地址",
+    "emailLoadErrorTitle": "我們無法載入您的電子郵件設定",
+    "emailLoadErrorBody": "檢查您的連線並重試。"
 }

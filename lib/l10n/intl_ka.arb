@@ -1899,7 +1899,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-23 14:05:31.654486",
+    "@@last_modified": "2026-12-23 14:41:02.581642",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -8945,11 +8945,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "გამოიყენეთ ელ.ფოსტის შეტყობინებები",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "სწავლების ანალიტიკა",
     "@learningAnalytics": {
         "type": "String",
@@ -8966,7 +8961,6 @@
     },
     "welcomeBackLogin": "მოგესალმებით! თქვენ ადრე შესულხართ {platform}-ით.",
     "emailLoginMethod": "ელ. ფოსტა",
-    "clickToAddEmail": "დააჭირეთ აქ, რომ დაამატოთ ელ. ფოსტის მისამართი.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8976,10 +8970,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10960,5 +10950,41 @@
     "proGiftUntil": "თქვენია {date}-მდე",
     "proGiftNoEnd": "თქვენია სამუდამოდ, ვადის გარეშე",
     "showAllLevels": "ყველა დონის ჩვენება",
-    "noCoursesAtLevel": "ჯერ არ არის კურსები {level} დონეზე."
+    "noCoursesAtLevel": "ჯერ არ არის კურსები {level} დონეზე.",
+    "emailSentTo": "გაგზავნილია {address}-ზე",
+    "emailGroupPeople": "როცა ხალხი გიკავშირდებათ",
+    "emailGroupPangea": "შეხსენებები და სიახლეები Pangea-სგან",
+    "emailGroupTeachers": "მასწავლებლებისთვის",
+    "emailPauseAllTitle": "ყველა შეხსენებისა და სიახლის დაპაუზება",
+    "emailPauseAllDesc": "თქვენ მაინც მიიღებთ ელფოსტას, როცა ვინმე მოგწერთ ან კურსზე დაგპატიჟებთ.",
+    "emailNotSentWhilePaused": "დაპაუზებისას არ გაიგზავნება.",
+    "emailMissedMessagesTitle": "გამოტოვებული შეტყობინებები",
+    "emailMissedMessagesDesc": "როცა ვინმე მოგწერთ და თქვენ არ გაგიხსნიათ აპლიკაცია.",
+    "emailCourseInvitesTitle": "კურსის მოწვევები",
+    "emailCourseInvitesDesc": "როცა მასწავლებელი კურსზე გპატიჟებთ.",
+    "emailActivityRemindersTitle": "აქტივობის შეხსენებები",
+    "emailActivityRemindersDesc": "შეხსენება, რომ დაუბრუნდეთ დაწყებულ აქტივობას ან ღია სესიას.",
+    "emailSuggestionsTitle": "შემოთავაზებები",
+    "emailSuggestionsDesc": "იდეები, თუ რა ივარჯიშოთ შემდეგ.",
+    "emailClassMessagesTitle": "შეტყობინებები თქვენი კლასიდან",
+    "emailClassMessagesDesc": "შენიშვნები, რომლებსაც თქვენი მასწავლებელი გიგზავნით Pangea-ს მეშვეობით, მაგალითად, ყოველკვირეული ანგარიში.",
+    "emailGettingStartedTitle": "დაწყება",
+    "emailGettingStartedDesc": "რჩევები ანგარიშის დაყენებისას.",
+    "emailProOffersTitle": "Pangea Pro-ს შეთავაზებები",
+    "emailProOffersDesc": "საცდელი ვერსიები და შეთავაზებები Pangea Pro-სთვის.",
+    "emailNewsTitle": "სიახლეები Pangea-სგან",
+    "emailNewsDesc": "ახალი ფუნქციები და განცხადებები.",
+    "emailCourseSetupTitle": "კურსის დაყენების დახმარება",
+    "emailCourseSetupDesc": "დაგეხმარებით კურსის შექმნასა და დაყენებაში.",
+    "emailWeeklyClassReportTitle": "კლასის ყოველკვირეული ანგარიში",
+    "emailWeeklyClassReportDesc": "თქვენი კლასის კვირის შეჯამება.",
+    "emailAccountAlwaysSent": "თქვენი ანგარიშის შესახებ ელფოსტა, როგორიცაა პაროლის გადატვირთვა, ყოველთვის იგზავნება.",
+    "emailNoAddressTitle": "ამ ანგარიშზე ელფოსტის მისამართი არ არის",
+    "emailNoAddressBody": "დაამატეთ ელფოსტის მისამართი, რათა მიიღოთ ელფოსტა Pangea-სგან, მაგალითად, შეტყობინება, როცა ვინმე მოგწერთ.",
+    "emailAddAddress": "ელფოსტის მისამართის დამატება",
+    "emailUndeliverableTitle": "ზოგიერთი ელფოსტა შეჩერებულია",
+    "emailUndeliverableBody": "თქვენს მისამართზე ელფოსტის უმეტესობის გაგზავნა შევაჩერეთ, ამიტომ შესაძლოა, ქვემოთ მოცემული ყველაფერი არ მიიღოთ. თუ მისამართი არასწორია, შეცვალეთ იგი.",
+    "emailChangeAddress": "ელფოსტის მისამართის შეცვლა",
+    "emailLoadErrorTitle": "თქვენი ელფოსტის პარამეტრების ჩატვირთვა ვერ მოხერხდა",
+    "emailLoadErrorBody": "შეამოწმეთ კავშირი და სცადეთ ხელახლა."
 }

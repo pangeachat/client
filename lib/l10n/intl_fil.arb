@@ -2041,7 +2041,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-23 14:05:27.895077",
+    "@@last_modified": "2026-12-23 14:40:52.617668",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -8905,11 +8905,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "I-enable ang mga abiso sa email",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Pagsusuri ng pagkatuto",
     "@learningAnalytics": {
         "type": "String",
@@ -8926,7 +8921,6 @@
     },
     "welcomeBackLogin": "Maligayang pagbabalik! Nakapag-sign in ka na dati gamit ang {platform}.",
     "emailLoginMethod": "email",
-    "clickToAddEmail": "I-click dito upang magdagdag ng email address.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8936,10 +8930,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10920,5 +10910,41 @@
     "proGiftUntil": "Sa iyo hanggang {date}",
     "proGiftNoEnd": "Sa iyo na, walang katapusan",
     "showAllLevels": "Ipakita lahat ng antas",
-    "noCoursesAtLevel": "Wala pang kurso sa antas na {level}."
+    "noCoursesAtLevel": "Wala pang kurso sa antas na {level}.",
+    "emailSentTo": "Ipinadala sa {address}",
+    "emailGroupPeople": "Kapag may kumausap sa iyo",
+    "emailGroupPangea": "Mga paalala at balita mula sa Pangea",
+    "emailGroupTeachers": "Para sa mga guro",
+    "emailPauseAllTitle": "I-pause ang lahat ng paalala at balita",
+    "emailPauseAllDesc": "Makakatanggap ka pa rin ng email kapag may sumulat sa iyo o nag-imbita sa iyo sa isang kurso.",
+    "emailNotSentWhilePaused": "Hindi ipinadala habang naka-pause.",
+    "emailMissedMessagesTitle": "Mga hindi nabasang mensahe",
+    "emailMissedMessagesDesc": "Kapag may sumulat sa iyo at hindi mo pa nabubuksan ang app.",
+    "emailCourseInvitesTitle": "Mga imbitasyon sa kurso",
+    "emailCourseInvitesDesc": "Kapag inanyayahan ka ng isang guro sa isang kurso.",
+    "emailActivityRemindersTitle": "Mga paalala sa aktibidad",
+    "emailActivityRemindersDesc": "Isang paalala na bumalik sa isang aktibidad na sinimulan mo o isang sesyon na bukas.",
+    "emailSuggestionsTitle": "Mga mungkahi",
+    "emailSuggestionsDesc": "Mga ideya para sa susunod na pagsasanay.",
+    "emailClassMessagesTitle": "Mga mensahe mula sa iyong klase",
+    "emailClassMessagesDesc": "Mga tala na ipinapadala sa iyo ng iyong guro sa pamamagitan ng Pangea, tulad ng lingguhang ulat.",
+    "emailGettingStartedTitle": "Pagsisimula",
+    "emailGettingStartedDesc": "Mga tip habang inaayos mo ang iyong account.",
+    "emailProOffersTitle": "Mga alok ng Pangea Pro",
+    "emailProOffersDesc": "Mga pagsubok at alok para sa Pangea Pro.",
+    "emailNewsTitle": "Balita mula sa Pangea",
+    "emailNewsDesc": "Mga bagong feature at anunsyo.",
+    "emailCourseSetupTitle": "Tulong sa pag-setup ng kurso",
+    "emailCourseSetupDesc": "Tulong sa paggawa at pag-set up ng kurso.",
+    "emailWeeklyClassReportTitle": "Lingguhang ulat ng klase",
+    "emailWeeklyClassReportDesc": "Isang buod ng linggo ng iyong klase.",
+    "emailAccountAlwaysSent": "Ang email tungkol sa iyong account, tulad ng pag-reset ng password, ay palaging ipinapadala.",
+    "emailNoAddressTitle": "Walang email address sa account na ito",
+    "emailNoAddressBody": "Magdagdag ng email address upang makatanggap ng email mula sa Pangea, tulad ng isang tala kapag may sumulat sa iyo.",
+    "emailAddAddress": "Magdagdag ng email address",
+    "emailUndeliverableTitle": "May email na naka-hold",
+    "emailUndeliverableBody": "Itinigil namin ang pagpapadala ng karamihan sa mga email sa iyong address, kaya maaaring hindi mo matanggap ang lahat ng naka-on sa ibaba. Kung mali ang address, palitan ito.",
+    "emailChangeAddress": "Baguhin ang email address",
+    "emailLoadErrorTitle": "Hindi namin ma-load ang iyong mga setting ng email",
+    "emailLoadErrorBody": "Suriin ang iyong koneksyon at subukang muli."
 }

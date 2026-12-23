@@ -2925,7 +2925,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-23 14:05:32.845305",
+    "@@last_modified": "2026-12-23 14:41:06.153483",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -8826,11 +8826,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Įjungti el. pašto pranešimus",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Mokymosi analizė",
     "@learningAnalytics": {
         "type": "String",
@@ -8847,7 +8842,6 @@
     },
     "welcomeBackLogin": "Sveiki sugrįžę! Anksčiau prisijungėte per {platform}.",
     "emailLoginMethod": "el. paštas",
-    "clickToAddEmail": "Paspauskite čia, kad pridėtumėte el. pašto adresą.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8857,10 +8851,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10841,5 +10831,41 @@
     "proGiftUntil": "Jūsų iki {date}",
     "proGiftNoEnd": "Jūsų visam laikui, be pabaigos datos",
     "showAllLevels": "Rodyti visus lygius",
-    "noCoursesAtLevel": "Kol kas nėra kursų {level} lygyje."
+    "noCoursesAtLevel": "Kol kas nėra kursų {level} lygyje.",
+    "emailSentTo": "Išsiųsta į {address}",
+    "emailGroupPeople": "Kai žmonės su jumis susisiekia",
+    "emailGroupPangea": "Pangea priminimai ir naujienos",
+    "emailGroupTeachers": "Mokytojams",
+    "emailPauseAllTitle": "Pristabdyti visus priminimus ir naujienas",
+    "emailPauseAllDesc": "Vis tiek gausite el. laišką, kai kas nors jums parašys arba pakvies į kursą.",
+    "emailNotSentWhilePaused": "Neprisiunčiama, kol pristabdyta.",
+    "emailMissedMessagesTitle": "Praleistos žinutės",
+    "emailMissedMessagesDesc": "Kai kas nors jums parašo, o jūs neatidarėte programėlės.",
+    "emailCourseInvitesTitle": "Kvietimai į kursus",
+    "emailCourseInvitesDesc": "Kai mokytojas pakviečia jus į kursą.",
+    "emailActivityRemindersTitle": "Veiklos priminimai",
+    "emailActivityRemindersDesc": "Paskatinimas grįžti prie pradėtos veiklos arba atviros sesijos.",
+    "emailSuggestionsTitle": "Pasiūlymai",
+    "emailSuggestionsDesc": "Idėjos, ką toliau praktikuoti.",
+    "emailClassMessagesTitle": "Žinutės iš jūsų klasės",
+    "emailClassMessagesDesc": "Užrašai, kuriuos mokytojas siunčia jums per Pangea, pvz., savaitės ataskaita.",
+    "emailGettingStartedTitle": "Pradžia",
+    "emailGettingStartedDesc": "Patarimai, kol nustatote savo paskyrą.",
+    "emailProOffersTitle": "Pangea Pro pasiūlymai",
+    "emailProOffersDesc": "Pangea Pro bandomosios versijos ir pasiūlymai.",
+    "emailNewsTitle": "Naujienos iš Pangea",
+    "emailNewsDesc": "Naujos funkcijos ir pranešimai.",
+    "emailCourseSetupTitle": "Pagalba nustatant kursą",
+    "emailCourseSetupDesc": "Pagalba kuriant ir nustatant kursą.",
+    "emailWeeklyClassReportTitle": "Savaitinė klasės ataskaita",
+    "emailWeeklyClassReportDesc": "Jūsų klasės savaitės santrauka.",
+    "emailAccountAlwaysSent": "El. laiškai apie jūsų paskyrą, pvz., slaptažodžio nustatymas iš naujo, visada siunčiami.",
+    "emailNoAddressTitle": "Šioje paskyroje nėra el. pašto adreso",
+    "emailNoAddressBody": "Pridėkite el. pašto adresą, kad gautumėte el. laiškus iš Pangea, pvz., pranešimą, kai kas nors jums parašo.",
+    "emailAddAddress": "Pridėti el. pašto adresą",
+    "emailUndeliverableTitle": "Kai kurie el. laiškai sulaikyti",
+    "emailUndeliverableBody": "Nustojome siųsti daugumą el. laiškų jūsų adresu, todėl galite negauti visko, kas nurodyta toliau. Jei adresas neteisingas, pakeiskite jį.",
+    "emailChangeAddress": "Pakeisti el. pašto adresą",
+    "emailLoadErrorTitle": "Nepavyko įkelti jūsų el. pašto nustatymų",
+    "emailLoadErrorBody": "Patikrinkite ryšį ir bandykite dar kartą."
 }

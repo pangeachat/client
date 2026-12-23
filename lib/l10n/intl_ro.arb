@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:05:36.354457",
+    "@@last_modified": "2026-12-23 14:41:14.691054",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -8777,11 +8777,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Activează notificările prin email",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Analitica învățării",
     "@learningAnalytics": {
         "type": "String",
@@ -8798,7 +8793,6 @@
     },
     "welcomeBackLogin": "Bine ai revenit! Te-ai conectat anterior cu {platform}.",
     "emailLoginMethod": "email",
-    "clickToAddEmail": "Click aici pentru a adăuga o adresă de email.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8808,10 +8802,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10792,5 +10782,41 @@
     "proGiftUntil": "Al tău până la {date}",
     "proGiftNoEnd": "Al tău pentru totdeauna, fără dată de expirare",
     "showAllLevels": "Afișează toate nivelurile",
-    "noCoursesAtLevel": "Încă nu există cursuri la nivelul {level}."
+    "noCoursesAtLevel": "Încă nu există cursuri la nivelul {level}.",
+    "emailSentTo": "Trimis la {address}",
+    "emailGroupPeople": "Când oamenii te contactează",
+    "emailGroupPangea": "Mementouri și știri de la Pangea",
+    "emailGroupTeachers": "Pentru profesori",
+    "emailPauseAllTitle": "Pauză pentru toate mementourile și știrile",
+    "emailPauseAllDesc": "Veți primi în continuare e-mailuri când cineva vă scrie sau vă invită la un curs.",
+    "emailNotSentWhilePaused": "Nu se trimite în timpul pauzei.",
+    "emailMissedMessagesTitle": "Mesaje pierdute",
+    "emailMissedMessagesDesc": "Când cineva îți scrie și nu ai deschis aplicația.",
+    "emailCourseInvitesTitle": "Invitații la cursuri",
+    "emailCourseInvitesDesc": "Când un profesor te invită la un curs.",
+    "emailActivityRemindersTitle": "Mementouri de activitate",
+    "emailActivityRemindersDesc": "O încurajare să revii la o activitate pe care ai început-o sau la o sesiune deschisă.",
+    "emailSuggestionsTitle": "Sugestii",
+    "emailSuggestionsDesc": "Idei pentru ce să exersezi în continuare.",
+    "emailClassMessagesTitle": "Mesaje de la clasa ta",
+    "emailClassMessagesDesc": "Notițe pe care profesorul tău ți le trimite prin Pangea, cum ar fi un raport săptămânal.",
+    "emailGettingStartedTitle": "Noțiuni introductive",
+    "emailGettingStartedDesc": "Sfaturi în timp ce îți configurezi contul.",
+    "emailProOffersTitle": "Oferte Pangea Pro",
+    "emailProOffersDesc": "Încercări și oferte pentru Pangea Pro.",
+    "emailNewsTitle": "Noutăți de la Pangea",
+    "emailNewsDesc": "Funcții noi și anunțuri.",
+    "emailCourseSetupTitle": "Ajutor pentru configurarea cursului",
+    "emailCourseSetupDesc": "Ajutor pentru crearea și configurarea unui curs.",
+    "emailWeeklyClassReportTitle": "Raport săptămânal al clasei",
+    "emailWeeklyClassReportDesc": "Un rezumat al săptămânii clasei tale.",
+    "emailAccountAlwaysSent": "E-mailurile despre contul tău, cum ar fi o resetare a parolei, sunt întotdeauna trimise.",
+    "emailNoAddressTitle": "Nicio adresă de e-mail pentru acest cont",
+    "emailNoAddressBody": "Adaugă o adresă de e-mail pentru a primi e-mailuri de la Pangea, cum ar fi o notă când cineva îți scrie.",
+    "emailAddAddress": "Adaugă adresă de e-mail",
+    "emailUndeliverableTitle": "Unele e-mailuri sunt în așteptare",
+    "emailUndeliverableBody": "Am oprit trimiterea majorității e-mailurilor către adresa dvs., așa că este posibil să nu primiți tot ce este activat mai jos. Dacă adresa este greșită, schimbați-o.",
+    "emailChangeAddress": "Schimbă adresa de e-mail",
+    "emailLoadErrorTitle": "Nu am putut încărca setările tale de e-mail",
+    "emailLoadErrorBody": "Verificați conexiunea și încercați din nou."
 }

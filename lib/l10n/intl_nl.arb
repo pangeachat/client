@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:05:34.785896",
+    "@@last_modified": "2026-12-23 14:41:11.050703",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -8051,11 +8051,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Schakel e-mailmeldingen in",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Leeranalyses",
     "@learningAnalytics": {
         "type": "String",
@@ -8072,7 +8067,6 @@
     },
     "welcomeBackLogin": "Welkom terug! Je hebt je eerder aangemeld met {platform}.",
     "emailLoginMethod": "e-mail",
-    "clickToAddEmail": "Klik hier om een e-mailadres toe te voegen.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8082,10 +8076,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10066,5 +10056,41 @@
     "proGiftUntil": "Van jou tot {date}",
     "proGiftNoEnd": "Voor jou, zonder einddatum",
     "showAllLevels": "Toon alle niveaus",
-    "noCoursesAtLevel": "Nog geen cursussen op niveau {level}."
+    "noCoursesAtLevel": "Nog geen cursussen op niveau {level}.",
+    "emailSentTo": "Verzonden naar {address}",
+    "emailGroupPeople": "Wanneer mensen je bereiken",
+    "emailGroupPangea": "Herinneringen en nieuws van Pangea",
+    "emailGroupTeachers": "Voor docenten",
+    "emailPauseAllTitle": "Pauzeer alle herinneringen en nieuws",
+    "emailPauseAllDesc": "Je ontvangt nog steeds e-mail wanneer iemand je schrijft of je uitnodigt voor een cursus.",
+    "emailNotSentWhilePaused": "Niet verzonden tijdens pauze.",
+    "emailMissedMessagesTitle": "Gemiste berichten",
+    "emailMissedMessagesDesc": "Wanneer iemand je schrijft en je de app niet hebt geopend.",
+    "emailCourseInvitesTitle": "Cursusuitnodigingen",
+    "emailCourseInvitesDesc": "Wanneer een docent je uitnodigt voor een cursus.",
+    "emailActivityRemindersTitle": "Activiteitsherinneringen",
+    "emailActivityRemindersDesc": "Een seintje om terug te komen naar een activiteit die je bent begonnen of een sessie die openstaat.",
+    "emailSuggestionsTitle": "Suggesties",
+    "emailSuggestionsDesc": "Ideeën voor wat je hierna kunt oefenen.",
+    "emailClassMessagesTitle": "Berichten van je klas",
+    "emailClassMessagesDesc": "Notities die je docent via Pangea stuurt, zoals een weekrapport.",
+    "emailGettingStartedTitle": "Aan de slag",
+    "emailGettingStartedDesc": "Tips terwijl je je account instelt.",
+    "emailProOffersTitle": "Pangea Pro aanbiedingen",
+    "emailProOffersDesc": "Proefversies en aanbiedingen voor Pangea Pro.",
+    "emailNewsTitle": "Nieuws van Pangea",
+    "emailNewsDesc": "Nieuwe functies en aankondigingen.",
+    "emailCourseSetupTitle": "Hulp bij cursusinstelling",
+    "emailCourseSetupDesc": "Hulp bij het maken en instellen van een cursus.",
+    "emailWeeklyClassReportTitle": "Wekelijks klasrapport",
+    "emailWeeklyClassReportDesc": "Een samenvatting van de week van je klas.",
+    "emailAccountAlwaysSent": "E-mail over je account, zoals een wachtwoordreset, wordt altijd verzonden.",
+    "emailNoAddressTitle": "Geen e-mailadres voor dit account",
+    "emailNoAddressBody": "Voeg een e-mailadres toe om e-mail van Pangea te ontvangen, zoals een melding wanneer iemand je schrijft.",
+    "emailAddAddress": "E-mailadres toevoegen",
+    "emailUndeliverableTitle": "Sommige e-mails zijn in de wachtrij geplaatst",
+    "emailUndeliverableBody": "We zijn gestopt met het verzenden van de meeste e-mails naar uw adres, dus het kan zijn dat u niet alles ontvangt wat hieronder is ingeschakeld. Als het adres onjuist is, wijzig dit dan.",
+    "emailChangeAddress": "E-mailadres wijzigen",
+    "emailLoadErrorTitle": "We konden je e-mailinstellingen niet laden",
+    "emailLoadErrorBody": "Controleer uw verbinding en probeer het opnieuw."
 }

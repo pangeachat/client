@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-23 14:05:27.630342",
+    "@@last_modified": "2026-12-23 14:40:52.430356",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -8051,11 +8051,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Gaitu posta elektronikoaren jakinarazpenak",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Ikaskuntza analitika",
     "@learningAnalytics": {
         "type": "String",
@@ -8072,7 +8067,6 @@
     },
     "welcomeBackLogin": "Ongi etorri berriro! Aurretik {platform} erabiliz saioa hasi zenuen.",
     "emailLoginMethod": "posta elektronikoa",
-    "clickToAddEmail": "Egin klik hemen posta elektroniko helbide bat gehitzeko.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8082,10 +8076,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10066,5 +10056,41 @@
     "proGiftUntil": "Zurea {date} arte",
     "proGiftNoEnd": "Zurea da, amaiera datarik gabe",
     "showAllLevels": "Maila guztiak erakutsi",
-    "noCoursesAtLevel": "Ez dago ikastarorik {level} mailan oraindik."
+    "noCoursesAtLevel": "Ez dago ikastarorik {level} mailan oraindik.",
+    "emailSentTo": "{address}ra bidalita",
+    "emailGroupPeople": "Jendea zuregana iristen denean",
+    "emailGroupPangea": "Pangearen abisuak eta berriak",
+    "emailGroupTeachers": "Irakasleentzat",
+    "emailPauseAllTitle": "Gelditu abisu eta berri guztiak",
+    "emailPauseAllDesc": "Oraindik jasoko dituzu mezu elektronikoak norbaitek idazten dizunean edo ikastaro batera gonbidatzen zaituenean.",
+    "emailNotSentWhilePaused": "Ez da bidaliko pausatuta dagoen bitartean.",
+    "emailMissedMessagesTitle": "Galdutako mezuak",
+    "emailMissedMessagesDesc": "Norbaitek idazten dizunean eta aplikazioa ireki ez duzunean.",
+    "emailCourseInvitesTitle": "Ikastaro-gonbidapenak",
+    "emailCourseInvitesDesc": "Irakasle batek ikastaro batera gonbidatzen zaituenean.",
+    "emailActivityRemindersTitle": "Jarduera-abisuak",
+    "emailActivityRemindersDesc": "Hasi duzun jarduera batera edo irekita dagoen saio batera itzultzeko abisua.",
+    "emailSuggestionsTitle": "Iradokizunak",
+    "emailSuggestionsDesc": "Ondoren zer praktikatu ideiak.",
+    "emailClassMessagesTitle": "Zure klaseko mezuak",
+    "emailClassMessagesDesc": "Zure irakasleak Pangea bidez bidaltzen dizkizun oharrak, asteko txostena adibidez.",
+    "emailGettingStartedTitle": "Hasten",
+    "emailGettingStartedDesc": "Zure kontua konfiguratzen duzun bitartean aholkuak.",
+    "emailProOffersTitle": "Pangea Pro eskaintzak",
+    "emailProOffersDesc": "Pangea Pro-ren probak eta eskaintzak.",
+    "emailNewsTitle": "Pangearen berriak",
+    "emailNewsDesc": "Ezaugarri berriak eta iragarkiak.",
+    "emailCourseSetupTitle": "Ikastaroa konfiguratzeko laguntza",
+    "emailCourseSetupDesc": "Ikastaro bat sortzen eta konfiguratzen laguntzeko.",
+    "emailWeeklyClassReportTitle": "Asteko klase-txostena",
+    "emailWeeklyClassReportDesc": "Zure klasearen asteko laburpena.",
+    "emailAccountAlwaysSent": "Zure kontuari buruzko mezu elektronikoak, hala nola pasahitza berrezartzeko mezuak, beti bidaltzen dira.",
+    "emailNoAddressTitle": "Kontu honek ez du helbide elektronikorik",
+    "emailNoAddressBody": "Gehitu helbide elektroniko bat Pangeatik mezu elektronikoak jasotzeko, adibidez, norbaitek idazten dizunean ohar bat.",
+    "emailAddAddress": "Gehitu helbide elektronikoa",
+    "emailUndeliverableTitle": "Posta elektroniko batzuk zain daude",
+    "emailUndeliverableBody": "Zure helbidera mezu elektroniko gehienak bidaltzeari utzi diogu, beraz, baliteke behean aktibatutako guztia ez jasotzea. Helbidea okerra bada, aldatu.",
+    "emailChangeAddress": "Aldatu helbide elektronikoa",
+    "emailLoadErrorTitle": "Ezin izan ditugu zure posta elektronikoko ezarpenak kargatu",
+    "emailLoadErrorBody": "Egiaztatu konexioa eta saiatu berriro."
 }

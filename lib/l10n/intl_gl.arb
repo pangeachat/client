@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-23 14:05:28.694644",
+    "@@last_modified": "2026-12-23 14:40:54.507001",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8051,11 +8051,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Activar notificacións por correo electrónico",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Analítica de aprendizaxe",
     "@learningAnalytics": {
         "type": "String",
@@ -8072,7 +8067,6 @@
     },
     "welcomeBackLogin": "Benvido de novo! Iniciaches sesión anteriormente con {platform}.",
     "emailLoginMethod": "correo electrónico",
-    "clickToAddEmail": "Fai clic aquí para engadir unha dirección de correo electrónico.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8082,10 +8076,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10066,5 +10056,41 @@
     "proGiftUntil": "Teu ata o {date}",
     "proGiftNoEnd": "Teu para sempre, sen data de caducidade",
     "showAllLevels": "Mostrar todos os niveis",
-    "noCoursesAtLevel": "Aínda non hai cursos en {level}."
+    "noCoursesAtLevel": "Aínda non hai cursos en {level}.",
+    "emailSentTo": "Enviado a {address}",
+    "emailGroupPeople": "Cando a xente te contacta",
+    "emailGroupPangea": "Recordatorios e noticias de Pangea",
+    "emailGroupTeachers": "Para profesores",
+    "emailPauseAllTitle": "Pausar todos os recordatorios e noticias",
+    "emailPauseAllDesc": "Seguirás recibindo correos electrónicos cando alguén che escriba ou te invite a un curso.",
+    "emailNotSentWhilePaused": "Non enviado mentres está en pausa.",
+    "emailMissedMessagesTitle": "Mensaxes perdidas",
+    "emailMissedMessagesDesc": "Cando alguén che escribe e non abriches a aplicación.",
+    "emailCourseInvitesTitle": "Invitacións a cursos",
+    "emailCourseInvitesDesc": "Cando un profesor te invita a un curso.",
+    "emailActivityRemindersTitle": "Recordatorios de actividade",
+    "emailActivityRemindersDesc": "Un empurrón para volver a unha actividade que comezaches ou a unha sesión que está aberta.",
+    "emailSuggestionsTitle": "Suxestións",
+    "emailSuggestionsDesc": "Ideas para o que practicar a continuación.",
+    "emailClassMessagesTitle": "Mensaxes da túa clase",
+    "emailClassMessagesDesc": "Notas que o teu profesor che envía a través de Pangea, como un informe semanal.",
+    "emailGettingStartedTitle": "Primeiros pasos",
+    "emailGettingStartedDesc": "Consellos mentres configuras a túa conta.",
+    "emailProOffersTitle": "Ofertas de Pangea Pro",
+    "emailProOffersDesc": "Probas e ofertas para Pangea Pro.",
+    "emailNewsTitle": "Novidades de Pangea",
+    "emailNewsDesc": "Novas funcións e anuncios.",
+    "emailCourseSetupTitle": "Axuda para a configuración do curso",
+    "emailCourseSetupDesc": "Axuda para crear un curso e configuralo.",
+    "emailWeeklyClassReportTitle": "Informe semanal da clase",
+    "emailWeeklyClassReportDesc": "Un resumo da semana da túa clase.",
+    "emailAccountAlwaysSent": "Os correos electrónicos sobre a túa conta, como o restablecemento do contrasinal, sempre se envían.",
+    "emailNoAddressTitle": "Non hai enderezo de correo electrónico nesta conta",
+    "emailNoAddressBody": "Engade un enderezo de correo electrónico para recibir correos de Pangea, como unha nota cando alguén che escriba.",
+    "emailAddAddress": "Engadir enderezo de correo electrónico",
+    "emailUndeliverableTitle": "Algúns correos electrónicos están en espera",
+    "emailUndeliverableBody": "Deixamos de enviar a maioría dos correos electrónicos ao teu enderezo, polo que é posible que non recibas todo o que se active a continuación. Se o enderezo é incorrecto, cámbiao.",
+    "emailChangeAddress": "Cambiar enderezo de correo electrónico",
+    "emailLoadErrorTitle": "Non puidemos cargar a túa configuración de correo electrónico",
+    "emailLoadErrorBody": "Comproba a túa conexión e téntao de novo."
 }

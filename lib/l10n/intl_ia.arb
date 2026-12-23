@@ -1324,7 +1324,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-23 14:05:30.055093",
+    "@@last_modified": "2026-12-23 14:40:59.430698",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -8981,11 +8981,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Aktivuj e-poštne obvestila",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Analytikë e të mësuarit",
     "@learningAnalytics": {
         "type": "String",
@@ -9002,7 +8997,6 @@
     },
     "welcomeBackLogin": "Bona reveno! Vi antaŭe ensalutis per {platform}.",
     "emailLoginMethod": "retpoŝto",
-    "clickToAddEmail": "Klaku ĉi tie por aldoni retpoŝtan adreson.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -9012,10 +9006,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10996,5 +10986,41 @@
     "proGiftUntil": "Le vostre usque a {date}",
     "proGiftNoEnd": "Le vostre a retener, sin data de fin",
     "showAllLevels": "Monstrar tote le nivellos",
-    "noCoursesAtLevel": "Nulle cursos a {level} ancora."
+    "noCoursesAtLevel": "Nulle cursos a {level} ancora.",
+    "emailSentTo": "Inviate a {address}",
+    "emailGroupPeople": "Quando le personas te attinge",
+    "emailGroupPangea": "Rememoratorios e novas de Pangea",
+    "emailGroupTeachers": "Pro professores",
+    "emailPauseAllTitle": "Pausa tote le rememoratorios e novas",
+    "emailPauseAllDesc": "Tu ancora recipe e-mail quando alcuno te scribe o te invita a un curso.",
+    "emailNotSentWhilePaused": "Non inviate durante le pausa.",
+    "emailMissedMessagesTitle": "Messages mancate",
+    "emailMissedMessagesDesc": "Quando alcuno te scribe e tu non ha aperite le app.",
+    "emailCourseInvitesTitle": "Invitationes a cursos",
+    "emailCourseInvitesDesc": "Quando un professor te invita a un curso.",
+    "emailActivityRemindersTitle": "Rememoratorios de activitate",
+    "emailActivityRemindersDesc": "Un stimulo pro retornar a un activitate que tu ha initiate o a un session que es aperte.",
+    "emailSuggestionsTitle": "Suggestion",
+    "emailSuggestionsDesc": "Ideas pro lo que practicar postea.",
+    "emailClassMessagesTitle": "Messages de tu classe",
+    "emailClassMessagesDesc": "Notas que tu professor te invia via Pangea, como un reporto septimanal.",
+    "emailGettingStartedTitle": "Initio",
+    "emailGettingStartedDesc": "Consilios durante que tu configura tu conto.",
+    "emailProOffersTitle": "Offertas de Pangea Pro",
+    "emailProOffersDesc": "Essayos e offertas pro Pangea Pro.",
+    "emailNewsTitle": "Novas de Pangea",
+    "emailNewsDesc": "Nove functionalitates e annuncios.",
+    "emailCourseSetupTitle": "Adjuta al configuration del curso",
+    "emailCourseSetupDesc": "Adjuta con le creation de un curso e su configuration.",
+    "emailWeeklyClassReportTitle": "Reporto septimanal del classe",
+    "emailWeeklyClassReportDesc": "Un summario del septimana de tu classe.",
+    "emailAccountAlwaysSent": "E-mail re tu conto, como un reinitialisation de contrasigno, es semper inviate.",
+    "emailNoAddressTitle": "Nulle adresse de e-mail in iste conto",
+    "emailNoAddressBody": "Adde un adresse de e-mail pro reciper e-mail de Pangea, como un nota quando alcuno te scribe.",
+    "emailAddAddress": "Adder adresse de e-mail",
+    "emailUndeliverableTitle": "Alicun e-mail es in attesa",
+    "emailUndeliverableBody": "Nos ha cessate inviar le major parte del e-mail a tu adresse, dunque il es possibile que tu non recipe toto lo que es activate hic infra. Si le adresse es incorrecte, cambia la.",
+    "emailChangeAddress": "Cambiar adresse de e-mail",
+    "emailLoadErrorTitle": "Nos non poteva cargar tu configurationes de e-mail",
+    "emailLoadErrorBody": "Verifica tu connexion e reprova."
 }

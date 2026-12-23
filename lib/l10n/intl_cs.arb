@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-23 14:05:26.211544",
+    "@@last_modified": "2026-12-23 14:40:48.287582",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -8539,11 +8539,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Povolit e-mailová oznámení",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Analytika učení",
     "@learningAnalytics": {
         "type": "String",
@@ -8560,7 +8555,6 @@
     },
     "welcomeBackLogin": "Vítejte zpět! Předtím jste se přihlásili pomocí {platform}.",
     "emailLoginMethod": "email",
-    "clickToAddEmail": "Klikněte sem pro přidání e-mailové adresy.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8570,10 +8564,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10554,5 +10544,41 @@
     "proGiftUntil": "Váš do {date}",
     "proGiftNoEnd": "Váš navždy, bez data vypršení",
     "showAllLevels": "Zobrazit všechny úrovně",
-    "noCoursesAtLevel": "Zatím žádné kurzy na úrovni {level}."
+    "noCoursesAtLevel": "Zatím žádné kurzy na úrovni {level}.",
+    "emailSentTo": "Odesláno na {address}",
+    "emailGroupPeople": "Když vás lidé kontaktují",
+    "emailGroupPangea": "Připomenutí a novinky z Pangea",
+    "emailGroupTeachers": "Pro učitele",
+    "emailPauseAllTitle": "Pozastavit všechna připomenutí a novinky",
+    "emailPauseAllDesc": "Stále budete dostávat e-maily, když vám někdo napíše nebo vás pozve do kurzu.",
+    "emailNotSentWhilePaused": "Během pozastavení neodesláno.",
+    "emailMissedMessagesTitle": "Zmeškané zprávy",
+    "emailMissedMessagesDesc": "Když vám někdo napíše a vy jste neotevřeli aplikaci.",
+    "emailCourseInvitesTitle": "Pozvánky do kurzu",
+    "emailCourseInvitesDesc": "Když vás učitel pozve do kurzu.",
+    "emailActivityRemindersTitle": "Připomenutí aktivity",
+    "emailActivityRemindersDesc": "Pobídka k návratu k aktivitě, kterou jste začali, nebo k otevřené relaci.",
+    "emailSuggestionsTitle": "Návrhy",
+    "emailSuggestionsDesc": "Nápady, co si procvičit dál.",
+    "emailClassMessagesTitle": "Zprávy z vaší třídy",
+    "emailClassMessagesDesc": "Poznámky, které vám učitel posílá přes Pangea, například týdenní zpráva.",
+    "emailGettingStartedTitle": "Začínáme",
+    "emailGettingStartedDesc": "Tipy při nastavování účtu.",
+    "emailProOffersTitle": "Nabídky Pangea Pro",
+    "emailProOffersDesc": "Zkušební verze a nabídky pro Pangea Pro.",
+    "emailNewsTitle": "Novinky z Pangea",
+    "emailNewsDesc": "Nové funkce a oznámení.",
+    "emailCourseSetupTitle": "Nápověda k nastavení kurzu",
+    "emailCourseSetupDesc": "Pomoc s vytvořením a nastavením kurzu.",
+    "emailWeeklyClassReportTitle": "Týdenní zpráva o třídě",
+    "emailWeeklyClassReportDesc": "Souhrn týdne vaší třídy.",
+    "emailAccountAlwaysSent": "E-maily týkající se vašeho účtu, jako je reset hesla, jsou vždy odesílány.",
+    "emailNoAddressTitle": "K tomuto účtu není přidána žádná e-mailová adresa",
+    "emailNoAddressBody": "Přidejte e-mailovou adresu, abyste dostávali e-maily z Pangea, například poznámku, když vám někdo napíše.",
+    "emailAddAddress": "Přidat e-mailovou adresu",
+    "emailUndeliverableTitle": "Některé e-maily jsou pozastaveny",
+    "emailUndeliverableBody": "Přestali jsme na vaši adresu odesílat většinu e-mailů, takže se vám nemusí doručit vše, co je níže zapnuto. Pokud je adresa chybná, změňte ji.",
+    "emailChangeAddress": "Změnit e-mailovou adresu",
+    "emailLoadErrorTitle": "Nepodařilo se nám načíst vaše nastavení e-mailu",
+    "emailLoadErrorBody": "Zkontrolujte připojení a zkuste to znovu."
 }

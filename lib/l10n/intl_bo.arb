@@ -2880,7 +2880,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-23 14:05:26.022322",
+    "@@last_modified": "2026-12-23 14:40:50.567176",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -7393,11 +7393,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Buka notifikasi email",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "chatCapacity": "གླེང་མོལ་ཚད་བཀག",
     "roomFull": "ཁང་མིག་འདི་ཚད་བཀག་ལ་སླེབས་ཟིན།",
     "chatCapacityHasBeenChanged": "གླེང་མོལ་ཚད་བཀག་བསྒྱུར་ཟིན།",
@@ -7681,7 +7676,6 @@
     },
     "welcomeBackLogin": "Bongu! U se njiye na {platform}.",
     "emailLoginMethod": "imeyl",
-    "clickToAddEmail": "Dik klik hia untuk nambah alamat imeyl.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -7691,10 +7685,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -9675,5 +9665,41 @@
     "proGiftUntil": "ཉིན་གྲངས་ {date} བར་ཁྱེད་ཀྱི་ཡིན།",
     "proGiftNoEnd": "མཇུག་རྫོགས་རྒྱུ་མེད་པར་ཁྱེད་ཀྱི་ཡིན།",
     "showAllLevels": "རིམ་པ་ཚང་མ་མངོན་པ།",
-    "noCoursesAtLevel": "ད་ལྟ་རིམ་པ་{level}ལ་སློབ་ཚན་མེད།"
+    "noCoursesAtLevel": "ད་ལྟ་རིམ་པ་{level}ལ་སློབ་ཚན་མེད།",
+    "emailSentTo": "{address}ལ་བསྐུར་ཟིན།",
+    "emailGroupPeople": "མི་གཞན་གྱིས་ཁྱེད་ལ་འབྲེལ་བ་བྱེད་སྐབས།",
+    "emailGroupPangea": "Pangeaནས་དྲན་སྐུལ་དང་གསར་འགྱུར།",
+    "emailGroupTeachers": "དགེ་རྒན་ཚོའི་ཆེད།",
+    "emailPauseAllTitle": "དྲན་སྐུལ་དང་གསར་འགྱུར་ཚང་མ་མཚམས་འཇོག",
+    "emailPauseAllDesc": "མི་གཞན་གྱིས་ཁྱེད་ལ་འབྲེལ་བ་བྱེད་སྐབས་དང་ཡང་ན་སློབ་ཚན་ལ་གདན་ཞུ་བྱེད་སྐབས་ཁྱེད་ལ་ད་དུང་ཡང་གློག་འཕྲིན་འབྱོར་ངེས།",
+    "emailNotSentWhilePaused": "མཚམས་བཞག་ཡོད་པས་བསྐུར་མེད།",
+    "emailMissedMessagesTitle": "འཕྲིན་ཐོ་མ་འབྱོར་བ།",
+    "emailMissedMessagesDesc": "མི་གཞན་གྱིས་ཁྱེད་ལ་འབྲེལ་བ་བྱེད་སྐབས་ཁྱེད་ཀྱིས་མཉེན་ཆས་མ་ཕྱེས་པ།",
+    "emailCourseInvitesTitle": "སློབ་ཚན་གདན་ཞུ།",
+    "emailCourseInvitesDesc": "དགེ་རྒན་གྱིས་ཁྱེད་ལ་སློབ་ཚན་ལ་གདན་ཞུ་བྱེད་སྐབས།",
+    "emailActivityRemindersTitle": "བྱེད་སྒོའི་དྲན་སྐུལ།",
+    "emailActivityRemindersDesc": "ཁྱེད་ཀྱིས་འགོ་བཙུགས་པའི་བྱེད་སྒོ་ཞིག་གམ་ཡང་ན་སྒོ་ཕྱེ་བའི་དུས་ཚོད་ཅིག་ལ་སླར་ཡང་ལོག་ཡོང་བར་སྐུལ་མ།",
+    "emailSuggestionsTitle": "བསམ་འཆར།",
+    "emailSuggestionsDesc": "རྗེས་སུ་སྦྱོང་བརྡར་བྱེད་དགོས་པའི་བསམ་འཆར།",
+    "emailClassMessagesTitle": "སློབ་གྲྭ་ནས་འབྱོར་བའི་འཕྲིན་ཐོ།",
+    "emailClassMessagesDesc": "དགེ་རྒན་གྱིས་ Pangea བརྒྱུད་ནས་ཁྱེད་ལ་བསྐུར་བའི་ཟིན་ཐོ་དཔེར་ན་བདུན་རེའི་སྙན་ཞུ་ལྟ་བུ།",
+    "emailGettingStartedTitle": "འགོ་འཛུགས།",
+    "emailGettingStartedDesc": "ཁྱེད་ཀྱིས་རང་གི་དྲ་ཐོག་བེད་སྤྱོད་བྱེད་སྒོ་སྒྲིག་འགོད་བྱེད་སྐབས་ཀྱི་ལམ་སྟོན།",
+    "emailProOffersTitle": "Pangea Pro གི་མཁོ་སྤྲོད།",
+    "emailProOffersDesc": "Pangea Pro གི་ཚོད་ལྟ་དང་མཁོ་སྤྲོད།",
+    "emailNewsTitle": "Pangea ནས་གསར་འགྱུར།",
+    "emailNewsDesc": "རྣམ་གྲངས་གསར་པ་དང་གསལ་བསྒྲགས།",
+    "emailCourseSetupTitle": "སློབ་ཚན་སྒྲིག་འགོད་ལ་རོགས་རམ།",
+    "emailCourseSetupDesc": "སློབ་ཚན་གསར་པ་བཟོ་བ་དང་སྒྲིག་འགོད་བྱེད་པར་རོགས་རམ་བྱེད་པ།",
+    "emailWeeklyClassReportTitle": "བདུན་རེའི་སློབ་གྲྭའི་སྙན་ཞུ།",
+    "emailWeeklyClassReportDesc": "ཁྱེད་ཀྱི་སློབ་གྲྭའི་བདུན་རེའི་སྙན་ཞུའི་སྤྱི་བསྡུས།",
+    "emailAccountAlwaysSent": "ཁྱེད་ཀྱི་དྲ་ཐོག་བེད་སྤྱོད་བྱེད་སྒོ་དང་འབྲེལ་བའི་གློག་འཕྲིན་དཔེར་ན་གསང་གྲངས་བསྐྱར་སྒྲིག་ལྟ་བུ་ནམ་ཡང་བསྐུར་ངེས།",
+    "emailNoAddressTitle": "དྲ་ཐོག་བེད་སྤྱོད་བྱེད་སྒོ་འདིར་གློག་འཕྲིན་ཁ་བྱང་མེད།",
+    "emailNoAddressBody": "Pangea ནས་གློག་འཕྲིན་འབྱོར་བར་གློག་འཕྲིན་ཁ་བྱང་ཞིག་ཁ་སྣོན་བྱེད་རོགས། དཔེར་ན་མི་གཞན་གྱིས་ཁྱེད་ལ་འབྲེལ་བ་བྱེད་སྐབས་ཀྱི་ཟིན་ཐོ་ལྟ་བུ།",
+    "emailAddAddress": "གློག་འཕྲིན་ཁ་བྱང་ཁ་སྣོན་བྱེད་པ།",
+    "emailUndeliverableTitle": "དྲ་ཡིག་འགའ་ཞིག་བསྐུར་མེད།",
+    "emailUndeliverableBody": "ཁྱེད་ཀྱི་དྲ་ཡིག་ཁ་བྱང་ལ་དྲ་ཡིག་མང་ཆེ་བ་བསྐུར་མཚམས་བཞག་ཡོད། དེར་བརྟེན་ཁྱེད་ཀྱིས་གཤམ་གྱི་ཆ་ཚང་མི་ཐོབ་པའང་སྲིད། གལ་ཏེ་ཁ་བྱང་ནོར་འཁྲུལ་ཡོད་ན་བསྒྱུར་བཅོས་བྱེད་རོགས།",
+    "emailChangeAddress": "གློག་འཕྲིན་ཁ་བྱང་བསྒྱུར་བ།",
+    "emailLoadErrorTitle": "ང་ཚོས་ཁྱེད་ཀྱི་གློག་འཕྲིན་སྒྲིག་འགོད་འཇུག་སྤྱོད་བྱེད་མ་ཐུབ།",
+    "emailLoadErrorBody": "ཁྱེད་ཀྱི་དྲ་འབྲེལ་ཞིབ་བཤེར་བྱས་ནས་བསྐྱར་དུ་ཚོད་ལྟ་བྱེད་རོགས།"
 }

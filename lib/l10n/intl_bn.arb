@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:05:25.045430",
+    "@@last_modified": "2026-12-23 14:40:44.421423",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -8673,11 +8673,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "ইমেইল বিজ্ঞপ্তি সক্রিয় করুন",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "শিক্ষণ বিশ্লেষণ",
     "@learningAnalytics": {
         "type": "String",
@@ -8694,7 +8689,6 @@
     },
     "welcomeBackLogin": "স্বাগতম ফিরে! আপনি পূর্বে {platform} এর সাথে সাইন ইন করেছিলেন।",
     "emailLoginMethod": "ইমেইল",
-    "clickToAddEmail": "একটি ইমেইল ঠিকানা যোগ করতে এখানে ক্লিক করুন।",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8704,10 +8698,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10688,5 +10678,41 @@
     "proGiftUntil": "{date} পর্যন্ত আপনার",
     "proGiftNoEnd": "কোনো শেষ তারিখ ছাড়াই আপনার কাছে থাকবে",
     "showAllLevels": "সমস্ত স্তর দেখান",
-    "noCoursesAtLevel": "{level} স্তরে এখনও কোনো কোর্স নেই।"
+    "noCoursesAtLevel": "{level} স্তরে এখনও কোনো কোর্স নেই।",
+    "emailSentTo": "{address}-এ পাঠানো হয়েছে",
+    "emailGroupPeople": "যখন লোকেরা আপনার কাছে পৌঁছায়",
+    "emailGroupPangea": "Pangea থেকে অনুস্মারক এবং খবর",
+    "emailGroupTeachers": "শিক্ষকদের জন্য",
+    "emailPauseAllTitle": "সমস্ত অনুস্মারক এবং খবর বিরতি দিন",
+    "emailPauseAllDesc": "কেউ আপনাকে লিখলে বা কোনো কোর্সে আমন্ত্রণ জানালে আপনি এখনও ইমেল পাবেন।",
+    "emailNotSentWhilePaused": "বিরতি থাকাকালীন পাঠানো হয়নি।",
+    "emailMissedMessagesTitle": "মিস করা বার্তা",
+    "emailMissedMessagesDesc": "কেউ আপনাকে লিখলে এবং আপনি অ্যাপটি না খুললে।",
+    "emailCourseInvitesTitle": "কোর্স আমন্ত্রণ",
+    "emailCourseInvitesDesc": "যখন একজন শিক্ষক আপনাকে একটি কোর্সে আমন্ত্রণ জানান।",
+    "emailActivityRemindersTitle": "ক্রিয়াকলাপের অনুস্মারক",
+    "emailActivityRemindersDesc": "আপনি শুরু করা একটি কার্যকলাপ বা খোলা থাকা একটি সেশনে ফিরে আসার জন্য একটি ইঙ্গিত।",
+    "emailSuggestionsTitle": "পরামর্শ",
+    "emailSuggestionsDesc": "এরপর কী অনুশীলন করবেন তার জন্য ধারণা।",
+    "emailClassMessagesTitle": "আপনার ক্লাস থেকে বার্তা",
+    "emailClassMessagesDesc": "আপনার শিক্ষক Pangea-এর মাধ্যমে আপনাকে যে নোট পাঠান, যেমন একটি সাপ্তাহিক প্রতিবেদন।",
+    "emailGettingStartedTitle": "শুরু করা",
+    "emailGettingStartedDesc": "আপনার অ্যাকাউন্ট সেট আপ করার সময় টিপস।",
+    "emailProOffersTitle": "Pangea Pro অফার",
+    "emailProOffersDesc": "Pangea Pro-এর জন্য ট্রায়াল এবং অফার।",
+    "emailNewsTitle": "Pangea থেকে খবর",
+    "emailNewsDesc": "নতুন বৈশিষ্ট্য এবং ঘোষণা।",
+    "emailCourseSetupTitle": "কোর্স সেটআপ সহায়তা",
+    "emailCourseSetupDesc": "একটি কোর্স তৈরি করতে এবং সেট আপ করতে সহায়তা করুন।",
+    "emailWeeklyClassReportTitle": "সাপ্তাহিক ক্লাস রিপোর্ট",
+    "emailWeeklyClassReportDesc": "আপনার ক্লাসের সপ্তাহের একটি সারাংশ।",
+    "emailAccountAlwaysSent": "আপনার অ্যাকাউন্ট সম্পর্কিত ইমেল, যেমন পাসওয়ার্ড রিসেট, সর্বদা পাঠানো হয়।",
+    "emailNoAddressTitle": "এই অ্যাকাউন্টে কোনো ইমেল ঠিকানা নেই",
+    "emailNoAddressBody": "Pangea থেকে ইমেল পেতে একটি ইমেল ঠিকানা যোগ করুন, যেমন কেউ আপনাকে লিখলে একটি নোট।",
+    "emailAddAddress": "ইমেল ঠিকানা যোগ করুন",
+    "emailUndeliverableTitle": "কিছু ইমেল স্থগিত আছে",
+    "emailUndeliverableBody": "আমরা আপনার ঠিকানায় বেশিরভাগ ইমেল পাঠানো বন্ধ করে দিয়েছি, তাই আপনি নিচে চালু করা সবকিছু নাও পেতে পারেন। ঠিকানা ভুল হলে, এটি পরিবর্তন করুন।",
+    "emailChangeAddress": "ইমেল ঠিকানা পরিবর্তন করুন",
+    "emailLoadErrorTitle": "আমরা আপনার ইমেল সেটিংস লোড করতে পারিনি",
+    "emailLoadErrorBody": "আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।"
 }

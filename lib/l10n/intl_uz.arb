@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-23 14:05:39.364046",
+    "@@last_modified": "2026-12-23 14:41:25.452223",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -8055,11 +8055,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Email xabarnomalarini yoqish",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "O'qitish tahlillari",
     "@learningAnalytics": {
         "type": "String",
@@ -8076,7 +8071,6 @@
     },
     "welcomeBackLogin": "Xush kelibsiz! Siz ilgari {platform} orqali tizimga kirgansiz.",
     "emailLoginMethod": "elektron pochta",
-    "clickToAddEmail": "Elektron pochta manzilini qo'shish uchun bu yerga bosing.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8086,10 +8080,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10070,5 +10060,41 @@
     "proGiftUntil": "{date}gacha sizniki",
     "proGiftNoEnd": "Muddatsiz sizniki",
     "showAllLevels": "Barcha darajalarni koʻrsatish",
-    "noCoursesAtLevel": "{level} darajasida hali kurslar yoʻq."
+    "noCoursesAtLevel": "{level} darajasida hali kurslar yoʻq.",
+    "emailSentTo": "{address} ga yuborildi",
+    "emailGroupPeople": "Odamlar sizga murojaat qilganda",
+    "emailGroupPangea": "Pangeadan eslatmalar va yangiliklar",
+    "emailGroupTeachers": "Oʻqituvchilar uchun",
+    "emailPauseAllTitle": "Barcha eslatmalar va yangiliklarni toʻxtatish",
+    "emailPauseAllDesc": "Kimdir sizga yozsa yoki kursga taklif qilsa, baribir elektron pochta xabarlarini olasiz.",
+    "emailNotSentWhilePaused": "Toʻxtatilgan vaqtda yuborilmaydi.",
+    "emailMissedMessagesTitle": "Oʻtkazib yuborilgan xabarlar",
+    "emailMissedMessagesDesc": "Kimdir sizga yozganda va siz ilovani ochmaganingizda.",
+    "emailCourseInvitesTitle": "Kursga taklifnomalar",
+    "emailCourseInvitesDesc": "Oʻqituvchi sizni kursga taklif qilganda.",
+    "emailActivityRemindersTitle": "Faoliyat eslatmalari",
+    "emailActivityRemindersDesc": "Boshlagan faoliyatingizga yoki ochiq boʻlgan sessiyaga qaytish uchun turtki.",
+    "emailSuggestionsTitle": "Takliflar",
+    "emailSuggestionsDesc": "Keyingi mashqlar uchun gʻoyalar.",
+    "emailClassMessagesTitle": "Sinfingizdan xabarlar",
+    "emailClassMessagesDesc": "Oʻqituvchingiz Pangea orqali sizga yuboradigan eslatmalar, masalan, haftalik hisobot.",
+    "emailGettingStartedTitle": "Boshlash",
+    "emailGettingStartedDesc": "Hisobingizni sozlayotganda maslahatlar.",
+    "emailProOffersTitle": "Pangea Pro takliflari",
+    "emailProOffersDesc": "Pangea Pro uchun sinovlar va takliflar.",
+    "emailNewsTitle": "Pangeadan yangiliklar",
+    "emailNewsDesc": "Yangi funksiyalar va eʼlonlar.",
+    "emailCourseSetupTitle": "Kursni sozlashga yordam",
+    "emailCourseSetupDesc": "Kurs yaratish va uni sozlashda yordam.",
+    "emailWeeklyClassReportTitle": "Haftalik sinf hisoboti",
+    "emailWeeklyClassReportDesc": "Sinfingizning haftalik xulosasi.",
+    "emailAccountAlwaysSent": "Hisobingiz haqidagi elektron pochta xabarlari, masalan, parolni tiklash, har doim yuboriladi.",
+    "emailNoAddressTitle": "Bu hisobda elektron pochta manzili yoʻq",
+    "emailNoAddressBody": "Kimdir sizga yozganda eslatma kabi Pangeadan elektron pochta xabarlarini olish uchun elektron pochta manzilini qoʻshing.",
+    "emailAddAddress": "Elektron pochta manzilini qoʻshish",
+    "emailUndeliverableTitle": "Ba'zi elektron pochta xabarlari to'xtatilgan",
+    "emailUndeliverableBody": "Biz sizning manzilingizga ko'pgina elektron pochta xabarlarini yuborishni to'xtatdik, shuning uchun siz quyida yoqilgan barcha narsalarni olmasligingiz mumkin. Agar manzil noto'g'ri bo'lsa, uni o'zgartiring.",
+    "emailChangeAddress": "Elektron pochta manzilini oʻzgartirish",
+    "emailLoadErrorTitle": "Elektron pochta sozlamalaringizni yuklay olmadik",
+    "emailLoadErrorBody": "Ulanishingizni tekshiring va qayta urinib ko'ring."
 }

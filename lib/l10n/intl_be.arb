@@ -3496,7 +3496,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-23 14:05:25.138767",
+    "@@last_modified": "2026-12-23 14:40:46.011450",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -8065,11 +8065,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Уключыць апавяшчэнні па электроннай пошце",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Аналіз навучання",
     "@learningAnalytics": {
         "type": "String",
@@ -8086,7 +8081,6 @@
     },
     "welcomeBackLogin": "Сардэчна запрашаем назад! Вы раней уваходзілі з {platform}.",
     "emailLoginMethod": "электронная пошта",
-    "clickToAddEmail": "Націсніце тут, каб дадаць адрас электроннай пошты.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8096,10 +8090,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10080,5 +10070,41 @@
     "proGiftUntil": "Ваш да {date}",
     "proGiftNoEnd": "Ваш назаўжды, без даты заканчэння",
     "showAllLevels": "Паказаць усе ўзроўні",
-    "noCoursesAtLevel": "Пакуль няма курсаў на ўзроўні {level}."
+    "noCoursesAtLevel": "Пакуль няма курсаў на ўзроўні {level}.",
+    "emailSentTo": "Адпраўлена на {address}",
+    "emailGroupPeople": "Калі людзі звяртаюцца да вас",
+    "emailGroupPangea": "Напаміны і навіны ад Pangea",
+    "emailGroupTeachers": "Для настаўнікаў",
+    "emailPauseAllTitle": "Прыпыніць усе напаміны і навіны",
+    "emailPauseAllDesc": "Вы ўсё яшчэ атрымліваеце электронныя лісты, калі хтосьці піша вам або запрашае вас на курс.",
+    "emailNotSentWhilePaused": "Не адпраўляецца, пакуль прыпынена.",
+    "emailMissedMessagesTitle": "Прапушчаныя паведамленні",
+    "emailMissedMessagesDesc": "Калі хтосьці піша вам, а вы не адкрылі праграму.",
+    "emailCourseInvitesTitle": "Запрашэнні на курс",
+    "emailCourseInvitesDesc": "Калі настаўнік запрашае вас на курс.",
+    "emailActivityRemindersTitle": "Напаміны аб актыўнасці",
+    "emailActivityRemindersDesc": "Напамін вярнуцца да занятку, які вы пачалі, або да сесіі, якая адкрыта.",
+    "emailSuggestionsTitle": "Прапановы",
+    "emailSuggestionsDesc": "Ідэі, што практыкаваць далей.",
+    "emailClassMessagesTitle": "Паведамленні з вашага класа",
+    "emailClassMessagesDesc": "Нататкі, якія ваш настаўнік дасылае вам праз Pangea, напрыклад, штотыднёвы справаздачу.",
+    "emailGettingStartedTitle": "Пачатак працы",
+    "emailGettingStartedDesc": "Парады падчас наладжвання ўліковага запісу.",
+    "emailProOffersTitle": "Прапановы Pangea Pro",
+    "emailProOffersDesc": "Пробныя версіі і прапановы для Pangea Pro.",
+    "emailNewsTitle": "Навіны ад Pangea",
+    "emailNewsDesc": "Новыя функцыі і аб'явы.",
+    "emailCourseSetupTitle": "Дапамога ў наладжванні курса",
+    "emailCourseSetupDesc": "Дапамога ў стварэнні і наладжванні курса.",
+    "emailWeeklyClassReportTitle": "Штотыднёвы справаздача класа",
+    "emailWeeklyClassReportDesc": "Зводка тыдня вашага класа.",
+    "emailAccountAlwaysSent": "Электронныя лісты аб вашым уліковым запісе, напрыклад, аб скідзе пароля, заўсёды адпраўляюцца.",
+    "emailNoAddressTitle": "На гэтым уліковым запісе няма адраса электроннай пошты",
+    "emailNoAddressBody": "Дадайце адрас электроннай пошты, каб атрымліваць лісты ад Pangea, напрыклад, нататку, калі хтосьці піша вам.",
+    "emailAddAddress": "Дадаць адрас электроннай пошты",
+    "emailUndeliverableTitle": "Некаторыя электронныя лісты прыпынены",
+    "emailUndeliverableBody": "Мы спынілі адпраўку большасці электронных лістоў на ваш адрас, таму вы можаце не атрымаць усё, што ўключана ніжэй. Калі адрас няправільны, змяніце яго.",
+    "emailChangeAddress": "Змяніць адрас электроннай пошты",
+    "emailLoadErrorTitle": "Не ўдалося загрузіць вашыя налады электроннай пошты",
+    "emailLoadErrorBody": "Праверце злучэнне і паспрабуйце яшчэ раз."
 }

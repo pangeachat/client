@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-23 14:05:39.516649",
+    "@@last_modified": "2026-12-23 14:41:23.715182",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -8051,11 +8051,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Увімкнути сповіщення електронною поштою",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Аналітика навчання",
     "@learningAnalytics": {
         "type": "String",
@@ -8072,7 +8067,6 @@
     },
     "welcomeBackLogin": "Ласкаво просимо назад! Ви раніше входили за допомогою {platform}.",
     "emailLoginMethod": "електронна пошта",
-    "clickToAddEmail": "Натисніть тут, щоб додати адресу електронної пошти.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8082,10 +8076,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10066,5 +10056,41 @@
     "proGiftUntil": "Ваш до {date}",
     "proGiftNoEnd": "Ваш назавжди, без кінцевої дати",
     "showAllLevels": "Показати всі рівні",
-    "noCoursesAtLevel": "На рівні {level} ще немає курсів."
+    "noCoursesAtLevel": "На рівні {level} ще немає курсів.",
+    "emailSentTo": "Надіслано на {address}",
+    "emailGroupPeople": "Коли люди звертаються до вас",
+    "emailGroupPangea": "Нагадування та новини від Pangea",
+    "emailGroupTeachers": "Для вчителів",
+    "emailPauseAllTitle": "Призупинити всі нагадування та новини",
+    "emailPauseAllDesc": "Ви все одно отримуватимете електронні листи, коли хтось напише вам або запросить вас на курс.",
+    "emailNotSentWhilePaused": "Не надсилається під час паузи.",
+    "emailMissedMessagesTitle": "Пропущені повідомлення",
+    "emailMissedMessagesDesc": "Коли хтось пише вам, а ви не відкрили додаток.",
+    "emailCourseInvitesTitle": "Запрошення на курс",
+    "emailCourseInvitesDesc": "Коли вчитель запрошує вас на курс.",
+    "emailActivityRemindersTitle": "Нагадування про активність",
+    "emailActivityRemindersDesc": "Нагадування повернутися до розпочатої вами активності або відкритої сесії.",
+    "emailSuggestionsTitle": "Пропозиції",
+    "emailSuggestionsDesc": "Ідеї, що практикувати далі.",
+    "emailClassMessagesTitle": "Повідомлення від вашого класу",
+    "emailClassMessagesDesc": "Нотатки, які ваш вчитель надсилає вам через Pangea, наприклад, щотижневий звіт.",
+    "emailGettingStartedTitle": "Початок роботи",
+    "emailGettingStartedDesc": "Поради під час налаштування вашого облікового запису.",
+    "emailProOffersTitle": "Пропозиції Pangea Pro",
+    "emailProOffersDesc": "Пробні версії та пропозиції для Pangea Pro.",
+    "emailNewsTitle": "Новини від Pangea",
+    "emailNewsDesc": "Нові функції та оголошення.",
+    "emailCourseSetupTitle": "Допомога з налаштуванням курсу",
+    "emailCourseSetupDesc": "Допомога зі створенням та налаштуванням курсу.",
+    "emailWeeklyClassReportTitle": "Щотижневий звіт класу",
+    "emailWeeklyClassReportDesc": "Підсумок тижня вашого класу.",
+    "emailAccountAlwaysSent": "Електронні листи щодо вашого облікового запису, наприклад, скидання пароля, надсилаються завжди.",
+    "emailNoAddressTitle": "На цьому обліковому записі немає електронної адреси",
+    "emailNoAddressBody": "Додайте електронну адресу, щоб отримувати листи від Pangea, наприклад, повідомлення, коли хтось пише вам.",
+    "emailAddAddress": "Додати електронну адресу",
+    "emailUndeliverableTitle": "Деякі листи призупинено",
+    "emailUndeliverableBody": "Ми призупинили надсилання більшості листів на вашу адресу, тому ви можете не отримувати все, що ввімкнено нижче. Якщо адреса неправильна, змініть її.",
+    "emailChangeAddress": "Змінити електронну адресу",
+    "emailLoadErrorTitle": "Не вдалося завантажити ваші налаштування електронної пошти",
+    "emailLoadErrorBody": "Перевірте з’єднання та спробуйте ще раз."
 }

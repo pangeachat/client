@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:05:38.428744",
+    "@@last_modified": "2026-12-23 14:41:21.703927",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -8143,11 +8143,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "மின்னஞ்சல் அறிவிப்புகளை செயல்படுத்தவும்",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "கற்றல் பகுப்பாய்வு",
     "@learningAnalytics": {
         "type": "String",
@@ -8164,7 +8159,6 @@
     },
     "welcomeBackLogin": "மீண்டும் வரவேற்கிறோம்! நீங்கள் முந்தையதாக {platform} மூலம் உள்நுழைந்திருந்தீர்கள்.",
     "emailLoginMethod": "மின்னஞ்சல்",
-    "clickToAddEmail": "மின்னஞ்சல் முகவரியைச் சேர்க்க இங்கே கிளிக் செய்யவும்.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -8174,10 +8168,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -10158,5 +10148,41 @@
     "proGiftUntil": "{date} வரை உங்களுடையது",
     "proGiftNoEnd": "காலவரையின்றி உங்களுடையது",
     "showAllLevels": "அனைத்து நிலைகளையும் காட்டு",
-    "noCoursesAtLevel": "{level} நிலையில் இன்னும் படிப்புகள் இல்லை."
+    "noCoursesAtLevel": "{level} நிலையில் இன்னும் படிப்புகள் இல்லை.",
+    "emailSentTo": "{address} க்கு அனுப்பப்பட்டது",
+    "emailGroupPeople": "மக்கள் உங்களைத் தொடர்பு கொள்ளும்போது",
+    "emailGroupPangea": "Pangea-விலிருந்து நினைவூட்டல்களும் செய்திகளும்",
+    "emailGroupTeachers": "ஆசிரியர்களுக்காக",
+    "emailPauseAllTitle": "அனைத்து நினைவூட்டல்களையும் செய்திகளையும் இடைநிறுத்து",
+    "emailPauseAllDesc": "யாராவது உங்களுக்கு எழுதும்போது அல்லது ஒரு பாடத்திட்டத்திற்கு உங்களை அழைக்கும்போது உங்களுக்கு மின்னஞ்சல் வரும்.",
+    "emailNotSentWhilePaused": "இடைநிறுத்தப்பட்டிருக்கும்போது அனுப்பப்படவில்லை.",
+    "emailMissedMessagesTitle": "தவறவிட்ட செய்திகள்",
+    "emailMissedMessagesDesc": "யாராவது உங்களுக்கு எழுதி, நீங்கள் பயன்பாட்டைத் திறக்காதபோது.",
+    "emailCourseInvitesTitle": "பாடத்திட்ட அழைப்புகள்",
+    "emailCourseInvitesDesc": "ஒரு ஆசிரியர் உங்களை ஒரு பாடத்திட்டத்திற்கு அழைக்கும்போது.",
+    "emailActivityRemindersTitle": "செயல்பாட்டு நினைவூட்டல்கள்",
+    "emailActivityRemindersDesc": "நீங்கள் தொடங்கிய ஒரு செயல்பாட்டிற்கோ அல்லது திறந்திருக்கும் ஒரு அமர்விற்கோ மீண்டும் வர ஒரு தூண்டுதல்.",
+    "emailSuggestionsTitle": "பரிந்துரைகள்",
+    "emailSuggestionsDesc": "அடுத்து என்ன பயிற்சி செய்ய வேண்டும் என்பதற்கான யோசனைகள்.",
+    "emailClassMessagesTitle": "உங்கள் வகுப்பிலிருந்து வரும் செய்திகள்",
+    "emailClassMessagesDesc": "வாராந்திர அறிக்கை போன்ற Pangea வழியாக உங்கள் ஆசிரியர் உங்களுக்கு அனுப்பும் குறிப்புகள்.",
+    "emailGettingStartedTitle": "தொடங்குதல்",
+    "emailGettingStartedDesc": "உங்கள் கணக்கை அமைக்கும்போது குறிப்புகள்.",
+    "emailProOffersTitle": "Pangea Pro சலுகைகள்",
+    "emailProOffersDesc": "Pangea Pro-விற்கான சோதனைகள் மற்றும் சலுகைகள்.",
+    "emailNewsTitle": "Pangea-விலிருந்து செய்திகள்",
+    "emailNewsDesc": "புதிய அம்சங்கள் மற்றும் அறிவிப்புகள்.",
+    "emailCourseSetupTitle": "பாடத்திட்ட அமைப்பு உதவி",
+    "emailCourseSetupDesc": "ஒரு பாடத்திட்டத்தை உருவாக்கி அதை அமைப்பதற்கான உதவி.",
+    "emailWeeklyClassReportTitle": "வாராந்திர வகுப்பு அறிக்கை",
+    "emailWeeklyClassReportDesc": "உங்கள் வகுப்பின் வாராந்திர சுருக்கம்.",
+    "emailAccountAlwaysSent": "கடவுச்சொல் மீட்டமைப்பு போன்ற உங்கள் கணக்கு பற்றிய மின்னஞ்சல் எப்போதும் அனுப்பப்படும்.",
+    "emailNoAddressTitle": "இந்தக் கணக்கில் மின்னஞ்சல் முகவரி இல்லை",
+    "emailNoAddressBody": "யாராவது உங்களுக்கு எழுதும்போது ஒரு குறிப்பு போன்ற Pangea-விலிருந்து மின்னஞ்சல் பெற ஒரு மின்னஞ்சல் முகவரியைச் சேர்க்கவும்.",
+    "emailAddAddress": "மின்னஞ்சல் முகவரியைச் சேர்",
+    "emailUndeliverableTitle": "சில மின்னஞ்சல்கள் நிறுத்தி வைக்கப்பட்டுள்ளன",
+    "emailUndeliverableBody": "உங்கள் முகவரிக்கு பெரும்பாலான மின்னஞ்சல்களை அனுப்புவதை நாங்கள் நிறுத்திவிட்டோம், எனவே கீழே உள்ள அனைத்தும் உங்களுக்குக் கிடைக்காமல் போகலாம். முகவரி தவறாக இருந்தால், அதை மாற்றவும்.",
+    "emailChangeAddress": "மின்னஞ்சல் முகவரியை மாற்று",
+    "emailLoadErrorTitle": "உங்கள் மின்னஞ்சல் அமைப்புகளை எங்களால் ஏற்ற முடியவில்லை",
+    "emailLoadErrorBody": "உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்."
 }

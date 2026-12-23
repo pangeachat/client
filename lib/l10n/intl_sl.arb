@@ -1764,7 +1764,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-23 14:05:36.657923",
+    "@@last_modified": "2026-12-23 14:41:17.739348",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -8990,11 +8990,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "enableEmailNotifications": "Omogoči obvestila po elektronski pošti",
-    "@enableEmailNotifications": {
-        "type": "String",
-        "placeholders": {}
-    },
     "learningAnalytics": "Analitika učenja",
     "@learningAnalytics": {
         "type": "String",
@@ -9011,7 +9006,6 @@
     },
     "welcomeBackLogin": "Dobrodošli nazaj! Prej ste se prijavili z {platform}.",
     "emailLoginMethod": "e-pošta",
-    "clickToAddEmail": "Kliknite tukaj, da dodate e-poštni naslov.",
     "@welcomeBackLogin": {
         "type": "String",
         "placeholders": {
@@ -9021,10 +9015,6 @@
         }
     },
     "@emailLoginMethod": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@clickToAddEmail": {
         "type": "String",
         "placeholders": {}
     },
@@ -11005,5 +10995,41 @@
     "proGiftUntil": "Vaše do {date}",
     "proGiftNoEnd": "Vaše za vedno, brez datuma poteka",
     "showAllLevels": "Pokaži vse ravni",
-    "noCoursesAtLevel": "Na ravni {level} še ni tečajev."
+    "noCoursesAtLevel": "Na ravni {level} še ni tečajev.",
+    "emailSentTo": "Poslano na {address}",
+    "emailGroupPeople": "Ko vas ljudje dosežejo",
+    "emailGroupPangea": "Opomniki in novice iz Pangee",
+    "emailGroupTeachers": "Za učitelje",
+    "emailPauseAllTitle": "Začasno ustavi vse opomnike in novice",
+    "emailPauseAllDesc": "Še vedno boste prejemali e-pošto, ko vam nekdo piše ali vas povabi na tečaj.",
+    "emailNotSentWhilePaused": "Ni poslano, ko je začasno ustavljeno.",
+    "emailMissedMessagesTitle": "Zgrešena sporočila",
+    "emailMissedMessagesDesc": "Ko vam nekdo piše in niste odprli aplikacije.",
+    "emailCourseInvitesTitle": "Vabila na tečaj",
+    "emailCourseInvitesDesc": "Ko vas učitelj povabi na tečaj.",
+    "emailActivityRemindersTitle": "Opomniki za dejavnosti",
+    "emailActivityRemindersDesc": "Spodbuda za vrnitev k dejavnosti, ki ste jo začeli, ali seji, ki je odprta.",
+    "emailSuggestionsTitle": "Predlogi",
+    "emailSuggestionsDesc": "Ideje, kaj vaditi naslednje.",
+    "emailClassMessagesTitle": "Sporočila iz vašega razreda",
+    "emailClassMessagesDesc": "Opombe, ki vam jih učitelj pošlje prek Pangee, na primer tedensko poročilo.",
+    "emailGettingStartedTitle": "Začetek",
+    "emailGettingStartedDesc": "Nasveti med nastavitvijo vašega računa.",
+    "emailProOffersTitle": "Ponudbe Pangea Pro",
+    "emailProOffersDesc": "Preizkusi in ponudbe za Pangea Pro.",
+    "emailNewsTitle": "Novice iz Pangee",
+    "emailNewsDesc": "Nove funkcije in objave.",
+    "emailCourseSetupTitle": "Pomoč pri nastavitvi tečaja",
+    "emailCourseSetupDesc": "Pomoč pri ustvarjanju in nastavitvi tečaja.",
+    "emailWeeklyClassReportTitle": "Tedensko poročilo o razredu",
+    "emailWeeklyClassReportDesc": "Povzetek tedna vašega razreda.",
+    "emailAccountAlwaysSent": "E-pošta o vašem računu, kot je ponastavitev gesla, je vedno poslana.",
+    "emailNoAddressTitle": "Na tem računu ni e-poštnega naslova",
+    "emailNoAddressBody": "Dodajte e-poštni naslov, da boste prejemali e-pošto iz Pangee, na primer obvestilo, ko vam nekdo piše.",
+    "emailAddAddress": "Dodaj e-poštni naslov",
+    "emailUndeliverableTitle": "Nekatera e-pošta je na čakanju",
+    "emailUndeliverableBody": "Prenehali smo pošiljati večino e-pošte na vaš naslov, zato morda ne boste prejeli vsega, kar je spodaj vklopljeno. Če je naslov napačen, ga spremenite.",
+    "emailChangeAddress": "Spremeni e-poštni naslov",
+    "emailLoadErrorTitle": "Nastavitev e-pošte ni bilo mogoče naložiti",
+    "emailLoadErrorBody": "Preverite svojo povezavo in poskusite znova."
 }
