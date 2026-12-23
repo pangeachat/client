@@ -1332,6 +1332,40 @@ void main() {
         expect(copyWrites(), hasLength(1));
       });
 
+      test('a damaged list whose quest cannot be read keeps the retry, which '
+          'then asks its admin to confirm; only a quest that is gone asks for '
+          'another', () async {
+        QuestRepo.debugQuest = (id) async => Result<QuestPlan>.error('boom');
+        final room = newSpace();
+        putState(room, PangeaEventTypes.courseMissions, const {
+          'version': 99,
+        }, sender: self);
+        final loader = QuestObjectivesLoader(client: client);
+        addTearDown(loader.dispose);
+        unawaited(loader.loadOutline('q1', courseRoomId: spaceId));
+        expect(await settled(loader), unreadable(CourseListProblem.damaged));
+
+        QuestRepo.debugQuest = (id) async => Result.value(quest);
+        loader.retryLoad();
+        expect(
+          await settled(loader),
+          unreadable(CourseListProblem.damaged, confirm: true),
+        );
+
+        QuestRepo.debugQuest = (id) async =>
+            Result<QuestPlan>.error(MissingQuestException());
+        loader.retryLoad();
+        expect(
+          await settled(loader),
+          isA<AsyncError>().having(
+            (e) => e.error,
+            'error',
+            isA<MissingQuestException>(),
+          ),
+        );
+        expect(copyWrites(), isEmpty);
+      });
+
       test("a member's page asks nothing and never reads the quest; its "
           'retry says so at once', () async {
         var questReads = 0;

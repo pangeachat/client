@@ -88,22 +88,31 @@ void main() {
           questId: 'quest-1',
         );
 
-    testWidgets('a damaged list sends an admin to choose the quest again', (
-      tester,
-    ) async {
+    testWidgets('a damaged list whose quest could not be read offers an admin '
+        'a retry, and never a new course plan', (tester) async {
+      var retries = 0;
       await pump(
         tester,
         QuestLoadErrorView(
           unreadable(CourseListProblem.damaged),
           showAddCourse: true,
-          onRetry: () {},
+          onRetry: () => retries++,
+          onConfirmQuest: (_) {},
         ),
       );
 
-      expect(find.text("This course's Can-Do list can't be read."), findsOne);
-      expect(find.text('Pick a new course plan.'), findsOneWidget);
-      expect(find.text('Add a course plan'), findsOneWidget);
-      expect(find.text('Try again'), findsNothing);
+      expect(
+        find.textContaining(
+          "This course's Can-Do list can't be read.",
+          findRichText: true,
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Pick a new course plan.'), findsNothing);
+      expect(find.text('Add a course plan'), findsNothing);
+      expect(find.text('Use this course plan'), findsNothing);
+      await tester.tap(find.text('Try again'));
+      expect(retries, 1);
     });
 
     testWidgets('a damaged list sends a member to their teacher', (

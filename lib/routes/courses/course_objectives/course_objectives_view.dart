@@ -1112,9 +1112,13 @@ class QuestLoadErrorView extends StatelessWidget {
         );
       }
     }
+    // An admin whose list is damaged, with no quest to confirm, is offered a
+    // retry below: the quest could not be read, and only a quest the CMS says
+    // is gone asks for a new plan (Will, client#10229).
     final String? reselectMessage = switch (error) {
       MissingQuestException() => l10n.missingCourseOutline,
-      CourseListUnreadableException(problem: CourseListProblem.damaged) =>
+      CourseListUnreadableException(problem: CourseListProblem.damaged)
+          when !showAddCourse =>
         error.message(l10n),
       _ => null,
     };
