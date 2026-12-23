@@ -221,14 +221,14 @@ jobs:
       - run: rm ./assets/vodozemac/.gitignore
       - run: flutter pub get
       - name: Build Release Web
-        # Same UTC ddHHMM build-number stamp as staging; BUILD_COMMIT_SHA is the PR
+        # Same UTC YYMMDDHHmm build-number stamp as staging; BUILD_COMMIT_SHA is the PR
         # head, which is what Settings shows. Profile mode, like staging.
         run: |
           flutter config --enable-web
           flutter clean
           flutter pub get
           ./scripts/build-web-versioned-canvaskit.sh --pwa-strategy=none --profile --source-maps \
-            --build-number=$(date -u +%d%H%M) --dart-define=BUILD_COMMIT_SHA=${HEAD_SHA::8}
+            --build-number=$(date -u +%y%m%d%H%M) --dart-define=BUILD_COMMIT_SHA=${HEAD_SHA::8}
       - name: Version Material Icons font
         run: |
           VERSION=${HEAD_SHA::8}
