@@ -9,7 +9,7 @@ import 'package:fluffychat/routes/chat/choreographer/igc/span_card.dart';
 /// with a place in the header itself; everything else lives behind the overflow
 /// menu. The category name is what the learner opened the card to read, so when
 /// it cannot sit beside both, Listen First folds into the menu too.
-/// See writing-assistance.instructions.md § Header actions and width.
+/// See writing-assistance.instructions.md § The span card.
 void main() {
   late List<String> listenToggles;
   late int autoIGCToggles;
