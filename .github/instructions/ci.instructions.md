@@ -16,7 +16,7 @@ A PR merges when these required checks pass:
 | Check | What it covers |
 |---|---|
 | `code_tests` | Formatting, import order, licenses, static analysis and the whole Dart test suite. It passes only if both `code_lint` and `code_test_shards` do. |
-| `accessibility_floor_check` | Every control and image in the source has an accessible name, or is marked decorative. See [accessibility.instructions.md](accessibility.instructions.md). |
+| `accessibility_floor_check` | Icon buttons, floating action buttons and images in the source have an accessible name, or are marked decorative. It is a minimum, not a full accessibility check. See [accessibility.instructions.md](accessibility.instructions.md). |
 
 - **Web build:** `build_debug_web` runs on every PR and shows red when it breaks, but does not block. It is among the slowest jobs, and requiring it would slow every merge, including doc-only ones. `e2e_locator_check` is also visible and not required.
 - **Android and iOS builds:** these run after a merge to `main`. A native break is found soon after it lands, without paying for a native build on every push to a PR.
@@ -38,12 +38,12 @@ Settings shows the version, the build number and the commit a build was made fro
 | Web | the UTC build time, `YYMMDDHHmm`, the same on staging and production |
 | Android, iOS | a date code, `YYMMDDnn`: `26081103` is the third build on 2026-08-11 |
 
-- **One date code serves both stores.** Google and Apple each require a number that rises with every upload. We use the date code or the store's highest number plus one, whichever is higher.
-- **Sentry gets one stamp from every platform.** Each build reports its UTC build time, `YYMMDDHHmm`, to Sentry as its build number. Sentry orders web and mobile builds together, so they must share one clock, or a returning error can stay closed. On web this is also the number in Settings. The stores keep their own number, because this one is over Google's limit.
-- **Update prompts go by version, not build number.** See [client-version-gating.instructions.md](https://github.com/pangeachat/2-step-choreographer/blob/main/.github/instructions/client-version-gating.instructions.md).
+- **One date code serves both stores.** Google and Apple each require a number that rises with every upload. We use the date code, or one more than the latest test build in that store (Google's internal track, Apple's TestFlight), whichever is higher.
+- **Sentry gets one stamp from every platform.** Each staging and production build reports its UTC build time, `YYMMDDHHmm`, to Sentry as its build number. Sentry orders web and mobile builds together, so they must share one clock, or a returning error can stay closed. On web this is also the number in Settings. The stores keep their own number, because this one is over Google's limit.
+- **Update prompts are meant to go by version, not build number.** The app still compares build numbers when the versions match, so a server that sent a real build number would trigger prompts. See [client-version-gating.instructions.md](https://github.com/pangeachat/2-step-choreographer/blob/main/.github/instructions/client-version-gating.instructions.md).
 
 ## Changing CI
 
-- **A required check has to report on every PR.** GitHub waits forever for a required check that a path filter kept from starting, and counts a skipped job as passed. So a required job runs on every PR and is not path-filtered, and the native builds stay not required.
+- **A required check has to report on every PR.** GitHub waits forever for a required check that a path filter kept from starting, and counts a skipped job as passed. So a required job runs on every PR and is not path-filtered, and the native builds stay not required. To run a job only sometimes, put an `if:` on the job.
 - **Required checks are named in GitHub's branch protection settings, not in this repo.** Renaming a required job means changing both together, or PRs wait on a check that no longer exists.
 - **Measure a step before speeding it up.** We once spent two rounds of work on a cache for a 2-second step, while the step beside it took four minutes.

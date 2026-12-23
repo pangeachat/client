@@ -8,13 +8,12 @@ on:
   # Native builds (APK, iOS) run here on merge, not on every PR push. See
   # ci.instructions.md.
   #
-  # Caches: a PR run writes to its own scope and can read main's. actions/cache
-  # does read main's, so the Flutter, pub and vodozemac caches hit on PRs.
-  # moonrepo/setup-rust does not, so its cache never hits on a PR. Two fixes
-  # failed and were reverted (a debug web build on main, and `cache-base: main`),
-  # and the step costs 2 seconds, so leave it. A cache nobody reads looks like a
-  # cold one in the log: in `gh cache list`, lastAccessedAt equal to createdAt
-  # means it was never restored (pangeachat/client#6781).
+  # Caches: a PR run writes to its own scope and can read main's, never another
+  # PR's. Use actions/cache for anything PRs should share: it reads main's scope.
+  # moonrepo/setup-rust's own cache did not, so it never hit on a PR and is
+  # turned off below; the step takes 2 seconds without it. A cache nobody reads
+  # looks like a cold one in the log: in `gh cache list`, lastAccessedAt equal to
+  # createdAt means it was never restored (pangeachat/client#6781).
   push:
     branches:
       - main

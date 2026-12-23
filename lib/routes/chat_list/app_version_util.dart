@@ -128,8 +128,9 @@ class AppVersionUtil {
       mandatoryUpdate = true;
     }
 
-    // also compare the build numbers. Unused in practice: updates are gated by
-    // version, and the endpoint's build number is no longer maintained.
+    // also compare the build numbers. The update gate is meant to go by version
+    // (client-version-gating.instructions.md in 2-step-choreographer), so this
+    // prompts only if the endpoint sends a build number above this build's.
     if (!isDifferentVersion && currentBuildNumberInt < remoteBuildNumberInt) {
       isOlderCurrentVersion = true;
     }
