@@ -10690,7 +10690,6 @@
     "discussionStartIt": "Ikaw ang unang magsimula ng talakayang ito",
     "discussionRemoved": "Hindi ka makakasali sa talakayang ito.",
     "discussionJoinArriving": "Nakasali ka na! Magbubukas ang talakayan pagdating nito.",
-    "roleplayLabel": "Roleplay",
     "canDoAnalyticsTooltipBody": "Ang mga aktibidad at pagsasanay ay nagdaragdag ng XP.\nAng 1,000 XP sa isang {canDo} ay nakakakuha ng 1 bituin.",
     "canDoStarListLabel": "{canDos} at mga na-save na aktibidad",
     "canDoNofM": "{canDo} {index} ng {count}",

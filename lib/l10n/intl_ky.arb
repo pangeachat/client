@@ -2474,7 +2474,6 @@
     "discussionStartIt": "Бул талкууну биринчи баштаңыз",
     "discussionRemoved": "Бул талкууга кошула албайсыз.",
     "discussionJoinArriving": "Сиз кирдиңиз! Талкуу келээри менен ачылат.",
-    "roleplayLabel": "Ролдук оюн",
     "canDoAnalyticsTooltipBody": "Иш-аракеттер жана машыгуулар XP кошот.\n{canDo} боюнча 1000 XP 1 жылдызга ээ болот.",
     "canDoStarListLabel": "{canDos} жана сакталган иш-аракеттер",
     "canDoNofM": "{canDo} {count} ичинен {index}",

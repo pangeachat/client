@@ -9823,7 +9823,6 @@
     "discussionStartIt": "Sei der Erste, der diese Diskussion startet",
     "discussionRemoved": "Du kannst dieser Diskussion nicht beitreten.",
     "discussionJoinArriving": "Du bist dabei! Die Diskussion wird geöffnet, sobald sie eintrifft.",
-    "roleplayLabel": "Rollenspiel",
     "canDoAnalyticsTooltipBody": "Aktivitäten und Übungen bringen EP.\n1.000 EP auf einem {canDo} bringen 1 Stern.",
     "canDoStarListLabel": "{canDos} und gespeicherte Aktivitäten",
     "canDoNofM": "{canDo} {index} von {count}",

@@ -10269,7 +10269,6 @@
     "discussionStartIt": "Budite prvi koji će započeti ovu raspravu",
     "discussionRemoved": "Ne možete se pridružiti ovoj raspravi.",
     "discussionJoinArriving": "Ušli ste! Rasprava će se otvoriti čim stigne.",
-    "roleplayLabel": "Igranje uloga",
     "canDoAnalyticsTooltipBody": "Aktivnosti i vježba dodaju XP.\n1000 XP na {canDo} donosi 1 zvjezdicu.",
     "canDoStarListLabel": "{canDos} i spremljene aktivnosti",
     "canDoNofM": "{canDo} {index} od {count}",

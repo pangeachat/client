@@ -9833,7 +9833,6 @@
     "discussionStartIt": "Ole esimene, kes selle arutelu algatab",
     "discussionRemoved": "Te ei saa selle aruteluga liituda.",
     "discussionJoinArriving": "Olete sees! Arutelu avaneb kohe, kui see saabub.",
-    "roleplayLabel": "Rollimäng",
     "canDoAnalyticsTooltipBody": "Tegevused ja harjutamine annavad XP-d.\n1000 XP-d {canDo} pealt annab 1 tähe.",
     "canDoStarListLabel": "{canDos} ja salvestatud tegevused",
     "canDoNofM": "{canDo} {index} / {count}",

@@ -9963,7 +9963,6 @@
     "discussionStartIt": "Sigues el primer a iniciar aquesta discussió",
     "discussionRemoved": "No pots unir-te a aquesta discussió.",
     "discussionJoinArriving": "Ja hi ets! La discussió s'obrirà tan aviat com arribi.",
-    "roleplayLabel": "Joc de rol",
     "canDoAnalyticsTooltipBody": "Les activitats i la pràctica sumen XP.\n1.000 XP en un {canDo} sumen 1 estrella.",
     "canDoStarListLabel": "{canDos} i activitats guardades",
     "canDoNofM": "{canDo} {index} de {count}",

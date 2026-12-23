@@ -2474,7 +2474,6 @@
     "discussionStartIt": "Kuwa wa kwanza kuanzisha majadiliano haya",
     "discussionRemoved": "Huwezi kujiunga na majadiliano haya.",
     "discussionJoinArriving": "Umeingia! Majadiliano yatafunguliwa pindi yatakapofika.",
-    "roleplayLabel": "Kuigiza",
     "canDoAnalyticsTooltipBody": "Shughuli na mazoezi huongeza XP.\nXP 1,000 kwenye {canDo} hupata nyota 1.",
     "canDoStarListLabel": "{canDos} na shughuli zilizohifadhiwa",
     "canDoNofM": "{canDo} {index} kati ya {count}",

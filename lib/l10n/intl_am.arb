@@ -2474,7 +2474,6 @@
     "discussionStartIt": "ይህን ውይይት ለመጀመር የመጀመሪያው ይሁኑ",
     "discussionRemoved": "ይህን ውይይት መቀላቀል አይችሉም።",
     "discussionJoinArriving": "ገብተዋል! ውይይቱ እንደደረሰ ይከፈታል።",
-    "roleplayLabel": "የሚና ጨዋታ",
     "canDoAnalyticsTooltipBody": "እንቅስቃሴዎች እና ልምምዶች XP ይጨምራሉ።\nበ{canDo} ላይ 1,000 XP 1 ኮከብ ያስገኛል።",
     "canDoStarListLabel": "{canDos} እና የተቀመጡ እንቅስቃሴዎች",
     "canDoNofM": "{canDo} {index} ከ {count}",

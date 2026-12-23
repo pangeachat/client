@@ -10462,7 +10462,6 @@
     "discussionStartIt": "เป็นคนแรกที่เริ่มการสนทนานี้",
     "discussionRemoved": "คุณไม่สามารถเข้าร่วมการสนทนานี้ได้",
     "discussionJoinArriving": "คุณเข้าร่วมแล้ว! การสนทนาจะเปิดขึ้นทันทีที่มาถึง",
-    "roleplayLabel": "สวมบทบาท",
     "canDoAnalyticsTooltipBody": "กิจกรรมและการฝึกฝนจะเพิ่ม XP\n1,000 XP ใน {canDo} จะได้รับ 1 ดาว",
     "canDoStarListLabel": "{canDos} และกิจกรรมที่บันทึกไว้",
     "canDoNofM": "{canDo} ที่ {index} จาก {count}",

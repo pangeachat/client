@@ -71,8 +71,8 @@ class ActivitySuggestionCard extends StatelessWidget {
 
   final ActivityCardStatePill? statePill;
 
-  /// The session level to name after the mode ("Roleplay · Hard"), or null
-  /// for none. The caller decides when a level is true
+  /// The session level to name after the language level ("A1 · Hard"), or
+  /// null for none. The caller decides when a level is true
   /// ([PlayLevel.shownOnCard]).
   final PlayLevel? playLevel;
 
@@ -127,10 +127,17 @@ class ActivitySuggestionCard extends StatelessWidget {
         ? WorldMapSelection.darken(restingFrame)
         : restingFrame;
 
-    // Shared style for the mode + participant-count labels
+    // Shared style for the level + participant-count labels
     final labelStyle = fontSizeSmall != null
         ? TextStyle(fontSize: fontSizeSmall)
         : theme.textTheme.labelSmall;
+
+    final l10n = L10n.of(context);
+    final levelLabels = [
+      activity.req.cefrLevel.shortLabel,
+      ?activity.activityMode.cardLabel(l10n),
+      ?playLevel?.title(l10n),
+    ];
 
     return SizedBox(
       height: height,
@@ -233,7 +240,7 @@ class ActivitySuggestionCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // Fixed-height card: cap the title and let it yield space
-                          // (Flexible) so the participant/mode row below
+                          // (Flexible) so the participant/level row below
                           // can't be pushed past the card's bottom edge and clipped by
                           // the ClipRRect when a long title wraps (#7675).
                           Flexible(
@@ -246,7 +253,6 @@ class ActivitySuggestionCard extends StatelessWidget {
                           ),
                           Row(
                             mainAxisSize: MainAxisSize.min,
-                            spacing: 8.0,
                             children: [
                               Expanded(
                                 child: Padding(
@@ -255,17 +261,14 @@ class ActivitySuggestionCard extends StatelessWidget {
                                     spacing: 4.0,
                                     children: [
                                       Icon(
-                                        activity.activityMode.icon,
+                                        Icons.school_outlined,
                                         size: iconSize ?? 12.0,
                                       ),
                                       Flexible(
                                         child: Text(
-                                          [
-                                            activity.activityMode.label(
-                                              L10n.of(context),
-                                            ),
-                                            ?playLevel?.title(L10n.of(context)),
-                                          ].join(' · '),
+                                          levelLabels.join(' · '),
+                                          semanticsLabel:
+                                              "${l10n.cefrLevelLabel}: ${levelLabels.join(', ')}",
                                           style: labelStyle,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,

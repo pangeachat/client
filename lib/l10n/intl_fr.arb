@@ -10188,7 +10188,6 @@
     "discussionStartIt": "Soyez le premier à lancer cette discussion",
     "discussionRemoved": "Vous ne pouvez pas rejoindre cette discussion.",
     "discussionJoinArriving": "Vous êtes là ! La discussion s’ouvrira dès qu’elle arrivera.",
-    "roleplayLabel": "Jeu de rôle",
     "canDoAnalyticsTooltipBody": "Les activités et la pratique ajoutent des XP.\n1 000 XP sur un {canDo} rapportent 1 étoile.",
     "canDoStarListLabel": "{canDos} et activités enregistrées",
     "canDoNofM": "{canDo} {index} sur {count}",

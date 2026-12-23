@@ -2474,7 +2474,6 @@
     "discussionStartIt": "Энэ хэлэлцүүлгийг эхлүүлсэн анхны хүн болоорой",
     "discussionRemoved": "Та энэ хэлэлцүүлэгт нэгдэх боломжгүй.",
     "discussionJoinArriving": "Та нэгдлээ! Хэлэлцүүлэг ирмэгц нээгдэнэ.",
-    "roleplayLabel": "Дүрд тоглох",
     "canDoAnalyticsTooltipBody": "Үйл ажиллагаа болон дадлага нь XP нэмнэ.\n{canDo} дээрх 1,000 XP нь 1 од олгоно.",
     "canDoStarListLabel": "{canDos} болон хадгалсан үйл ажиллагаанууд",
     "canDoNofM": "{canDo} {count}-ийн {index}",

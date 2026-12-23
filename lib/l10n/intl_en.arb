@@ -6649,10 +6649,6 @@
     "@discussionJoinArriving": {
         "description": "Shown after tapping Join on a discussion when the learner was placed in its chat but the chat has not reached their device yet; it opens by itself once it does."
     },
-    "roleplayLabel": "Roleplay",
-    "@roleplayLabel": {
-        "description": "Mode tag on an activity card for a roleplay: learners take roles and work toward goals in a structured conversation."
-    },
     "changeBaseLanguageTitle": "Change base language?",
     "@changeBaseLanguageTitle": {
         "description": "Title of the confirmation shown before a new base language switches the language of the app's menus and buttons."

@@ -9909,7 +9909,6 @@
     "discussionStartIt": "Jadilah yang pertama memulai diskusi ini",
     "discussionRemoved": "Anda tidak dapat bergabung dengan diskusi ini.",
     "discussionJoinArriving": "Anda masuk! Diskusi akan dibuka segera setelah tiba.",
-    "roleplayLabel": "Permainan Peran",
     "canDoAnalyticsTooltipBody": "Aktivitas dan latihan menambah XP.\n1.000 XP pada {canDo} menghasilkan 1 bintang.",
     "canDoStarListLabel": "{canDos} dan aktivitas tersimpan",
     "canDoNofM": "{canDo} {index} dari {count}",

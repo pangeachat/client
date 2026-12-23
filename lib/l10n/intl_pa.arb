@@ -2474,7 +2474,6 @@
     "discussionStartIt": "ਇਸ ਚਰਚਾ ਨੂੰ ਸ਼ੁਰੂ ਕਰਨ ਵਾਲੇ ਪਹਿਲੇ ਵਿਅਕਤੀ ਬਣੋ",
     "discussionRemoved": "ਤੁਸੀਂ ਇਸ ਚਰਚਾ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ ਹੋ ਸਕਦੇ।",
     "discussionJoinArriving": "ਤੁਸੀਂ ਅੰਦਰ ਹੋ! ਚਰਚਾ ਆਉਂਦੇ ਹੀ ਖੁੱਲ੍ਹ ਜਾਵੇਗੀ।",
-    "roleplayLabel": "ਰੋਲਪਲੇ",
     "canDoAnalyticsTooltipBody": "ਗਤੀਵਿਧੀਆਂ ਅਤੇ ਅਭਿਆਸ XP ਜੋੜਦੇ ਹਨ।\nਇੱਕ {canDo} 'ਤੇ 1,000 XP 1 ਸਟਾਰ ਕਮਾਉਂਦਾ ਹੈ।",
     "canDoStarListLabel": "{canDos} ਅਤੇ ਸੁਰੱਖਿਅਤ ਕੀਤੀਆਂ ਗਤੀਵਿਧੀਆਂ",
     "canDoNofM": "{canDo} {count} ਵਿੱਚੋਂ {index}",

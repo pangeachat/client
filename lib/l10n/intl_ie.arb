@@ -10462,7 +10462,6 @@
     "discussionStartIt": "Bí ar an gcéad duine a chuirfidh tús leis an bplé seo",
     "discussionRemoved": "Ní féidir leat páirt a ghlacadh sa phlé seo.",
     "discussionJoinArriving": "Tá tú istigh! Osclófar an plé a luaithe a thiocfaidh sé.",
-    "roleplayLabel": "Rólghlacadh",
     "canDoAnalyticsTooltipBody": "Cuireann gníomhaíochtaí agus cleachtadh XP leis.\nTuilleann 1,000 XP ar {canDo} 1 réalta.",
     "canDoStarListLabel": "{canDos} agus gníomhaíochtaí sábháilte",
     "canDoNofM": "{canDo} {index} de {count}",

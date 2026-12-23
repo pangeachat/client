@@ -2474,7 +2474,6 @@
     "discussionStartIt": "Wees die eerste om hierdie bespreking te begin",
     "discussionRemoved": "Jy kan nie by hierdie bespreking aansluit nie.",
     "discussionJoinArriving": "Jy is in! Die bespreking sal oopmaak sodra dit arriveer.",
-    "roleplayLabel": "Rolspel",
     "canDoAnalyticsTooltipBody": "Aktiwiteite en oefening voeg XP by.\n1 000 XP op 'n {canDo} verdien 1 ster.",
     "canDoStarListLabel": "{canDos} en gestoorde aktiwiteite",
     "canDoNofM": "{canDo} {index} van {count}",

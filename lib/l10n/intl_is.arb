@@ -2474,7 +2474,6 @@
     "discussionStartIt": "Vertu fyrst/ur til að hefja þessa umræðu",
     "discussionRemoved": "Þú getur ekki tekið þátt í þessari umræðu.",
     "discussionJoinArriving": "Þú ert komin/n inn! Umræðan opnast um leið og hún kemur.",
-    "roleplayLabel": "Hlutverkaleikur",
     "canDoAnalyticsTooltipBody": "Virkni og æfingar gefa XP.\n1.000 XP í {canDo} gefa 1 stjörnu.",
     "canDoStarListLabel": "{canDos} og vistuð verkefni",
     "canDoNofM": "{canDo} {index} af {count}",

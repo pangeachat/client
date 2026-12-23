@@ -2474,7 +2474,6 @@
     "discussionStartIt": "د دې بحث پیل کوونکی شئ",
     "discussionRemoved": "تاسو په دې بحث کې ګډون نشئ کولی.",
     "discussionJoinArriving": "تاسو دننه یاست! بحث به ژر تر ژره پیل شي.",
-    "roleplayLabel": "رول پلی",
     "canDoAnalyticsTooltipBody": "فعالیتونه او تمرین XP اضافه کوي.\nپه {canDo} کې 1,000 XP 1 ستوری ترلاسه کوي.",
     "canDoStarListLabel": "{canDos} او خوندي شوي فعالیتونه",
     "canDoNofM": "{canDo} {count} څخه {index}",

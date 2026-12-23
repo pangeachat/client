@@ -10458,7 +10458,6 @@
     "discussionStartIt": "এই আলোচনা শুরু করার প্রথম ব্যক্তি হন",
     "discussionRemoved": "আপনি এই আলোচনায় যোগ দিতে পারবেন না।",
     "discussionJoinArriving": "আপনি যোগ দিয়েছেন! আলোচনাটি আসার সাথে সাথেই খুলে যাবে।",
-    "roleplayLabel": "ভূমিকাভিনয়",
     "canDoAnalyticsTooltipBody": "কার্যকলাপ এবং অনুশীলন XP যোগ করে।\nএকটি {canDo}-এ 1,000 XP অর্জন করলে 1টি তারকা পাওয়া যায়।",
     "canDoStarListLabel": "{canDos} এবং সংরক্ষিত কার্যকলাপ",
     "canDoNofM": "{canDo} {count} এর মধ্যে {index}",

@@ -10134,7 +10134,6 @@
     "discussionStartIt": "Bu tartışmayı ilk başlatan sen ol",
     "discussionRemoved": "Bu tartışmaya katılamazsın.",
     "discussionJoinArriving": "İçeridesin! Tartışma gelir gelmez açılacak.",
-    "roleplayLabel": "Rol Yapma",
     "canDoAnalyticsTooltipBody": "Etkinlikler ve alıştırmalar XP kazandırır.\nBir {canDo} üzerinde 1.000 XP, 1 yıldız kazandırır.",
     "canDoStarListLabel": "{canDos} ve kaydedilen etkinlikler",
     "canDoNofM": "{count} üzerinden {index}. {canDo}",
