@@ -320,6 +320,15 @@ void main() {
     expect(tester.takeException(), isNull);
     final notice = find.textContaining('only French plans are shown');
     expect(notice, findsOneWidget);
+    // Scrolled away, the row must stay in the semantics tree: on web the
+    // search field's input otherwise leaves the page and loses its text.
+    expect(
+      find.ancestor(
+        of: find.byIcon(Icons.search),
+        matching: find.byType(SliverEnsureSemantics),
+      ),
+      findsOneWidget,
+    );
 
     await tester.drag(find.byType(CustomScrollView), const Offset(0, -200));
     await tester.pump();
