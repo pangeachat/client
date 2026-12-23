@@ -53,37 +53,38 @@ class AnalyticsRequestsBuilderState extends State<AnalyticsRequestsBuilder> {
   }
 
   Future<void> _init() async {
-    final analyticsRooms = widget.room.client.allMyAnalyticsRooms;
     // Subscribe FIRST, so an update landing while the initial load is in
     // flight isn't missed — and so a failed initial load still leaves the
     // section live for later updates.
-    final analyticsRoomIds = analyticsRooms.map((r) => r.id).toSet();
     _analyticsRoomSub?.cancel();
     _analyticsRoomSub = widget.room.client.onSync.stream.listen((update) async {
-      final updated = <Room>[];
-      var adminsChanged = false;
-      for (final MapEntry(key: roomId, value: changes)
-          in update.rooms?.join?.entries ??
-              const <MapEntry<String, JoinedRoomUpdate>>[]) {
-        final types = {
-          for (final event in [...?changes.state, ...?changes.timeline?.events])
+      Set<String> changesIn(Room room) {
+        final changes = update.rooms?.join?[room.id];
+        return {
+          for (final event in [
+            ...?changes?.state,
+            ...?changes?.timeline?.events,
+          ])
             event.type,
         };
-        if (roomId == widget.room.id) {
-          adminsChanged = types.contains(EventTypes.RoomPowerLevels);
-        } else if (analyticsRoomIds.contains(roomId) &&
-            (types.contains(EventTypes.RoomMember) ||
-                types.contains(PangeaEventTypes.courseShare))) {
-          final room = widget.room.client.getRoomById(roomId);
-          if (room != null) updated.add(room);
-        }
       }
+
+      // Asked anew each time: the learner's first room can come while the
+      // course is open.
+      final updated = widget.room.client.allMyAnalyticsRooms.where((room) {
+        final changes = changesIn(room);
+        return changes.contains(EventTypes.RoomMember) ||
+            changes.contains(PangeaEventTypes.courseShare);
+      }).toList();
+      final adminsChanged = changesIn(
+        widget.room,
+      ).contains(EventTypes.RoomPowerLevels);
 
       if (updated.isEmpty && !adminsChanged) return;
       await _load(updated);
     });
 
-    await _load(analyticsRooms);
+    await _load(widget.room.client.allMyAnalyticsRooms);
   }
 
   /// Brings the requests on [analyticsRooms] into memory, with the names of

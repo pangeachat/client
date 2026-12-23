@@ -232,18 +232,18 @@ void main() {
     expect(find.text(l10n.adminRequestedAccess), findsNothing);
   });
 
-  testWidgets('a request ends when who asked is no longer an admin', (
-    tester,
-  ) async {
-    await tester.runAsync(() async {
-      await course(courseA);
-      await analyticsRoom([
+  testWidgets('a request shows as it arrives, even with a new room, and ends '
+      'when who asked is no longer an admin', (tester) async {
+    await tester.runAsync(() => course(courseA));
+    final l10n = await openCourse(tester, courseA);
+    await tester.runAsync(
+      () => analyticsRoom([
         record(courseA, {
           'asked': [teacher],
         }),
-      ]);
-    });
-    final l10n = await openCourse(tester, courseA);
+      ]),
+    );
+    await settle(tester);
     expect(find.text(l10n.adminRequestedAccess), findsOneWidget);
 
     await tester.runAsync(
