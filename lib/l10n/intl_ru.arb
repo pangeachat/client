@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-23 12:48:44.273133",
+    "@@last_modified": "2026-12-23 14:05:36.267515",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11030,5 +11030,10 @@
     "activitySummaryCheckingAnswers": "Проверка ответов",
     "activitySummaryWritingFeedback": "Написание отзыва",
     "courseLanguageLocked": "К этому курсу присоединились студенты, поэтому его план можно изменить только на другой план на том же языке.",
-    "courseLanguageLockedTo": "К этому курсу присоединились студенты, поэтому отображаются только планы на {language}."
+    "courseLanguageLockedTo": "К этому курсу присоединились студенты, поэтому отображаются только планы на {language}.",
+    "proGiftTitle": "У вас Pro!",
+    "proGiftFromTeacher": "Подарок от вашего учителя",
+    "proGiftFromPangeaChat": "Подарок от Pangea Chat",
+    "proGiftUntil": "Ваш до {date}",
+    "proGiftNoEnd": "Ваш навсегда, без срока действия"
 }

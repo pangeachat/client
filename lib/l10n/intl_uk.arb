@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-23 12:48:46.404514",
+    "@@last_modified": "2026-12-23 14:05:39.516649",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10059,5 +10059,10 @@
     "activitySummaryCheckingAnswers": "Перевірка відповідей",
     "activitySummaryWritingFeedback": "Написання відгуку",
     "courseLanguageLocked": "До цього курсу приєдналися студенти, тому його план можна змінити лише на інший план тією ж мовою.",
-    "courseLanguageLockedTo": "До цього курсу приєдналися студенти, тому відображаються лише плани {language}."
+    "courseLanguageLockedTo": "До цього курсу приєдналися студенти, тому відображаються лише плани {language}.",
+    "proGiftTitle": "У вас є Pro!",
+    "proGiftFromTeacher": "Подарунок від вашого вчителя",
+    "proGiftFromPangeaChat": "Подарунок від Pangea Chat",
+    "proGiftUntil": "Ваш до {date}",
+    "proGiftNoEnd": "Ваш назавжди, без кінцевої дати"
 }

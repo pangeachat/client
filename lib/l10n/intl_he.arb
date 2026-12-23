@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:48:38.809740",
+    "@@last_modified": "2026-12-23 14:05:29.038694",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10967,5 +10967,10 @@
     "activitySummaryCheckingAnswers": "בודק את התשובות",
     "activitySummaryWritingFeedback": "כותב את המשוב",
     "courseLanguageLocked": "סטודנטים הצטרפו לקורס זה, ולכן התוכנית שלו יכולה להשתנות רק לתוכנית אחרת באותה שפה.",
-    "courseLanguageLockedTo": "סטודנטים הצטרפו לקורס זה, ולכן מוצגות רק תוכניות ב{language}."
+    "courseLanguageLockedTo": "סטודנטים הצטרפו לקורס זה, ולכן מוצגות רק תוכניות ב{language}.",
+    "proGiftTitle": "יש לך פרו!",
+    "proGiftFromTeacher": "מתנה מהמורה שלך",
+    "proGiftFromPangeaChat": "מתנה מ-Pangea Chat",
+    "proGiftUntil": "שלך עד ה-{date}",
+    "proGiftNoEnd": "שלך לתמיד, ללא תאריך סיום"
 }

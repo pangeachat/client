@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:48:44.262471",
+    "@@last_modified": "2026-12-23 14:05:36.354457",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10785,5 +10785,10 @@
     "activitySummaryCheckingAnswers": "Se verifică răspunsurile",
     "activitySummaryWritingFeedback": "Se scrie feedbackul",
     "courseLanguageLocked": "La acest curs s-au înscris studenți, așa că planul său poate fi schimbat doar cu un altul în aceeași limbă.",
-    "courseLanguageLockedTo": "La acest curs s-au înscris studenți, așa că sunt afișate doar planurile în {language}."
+    "courseLanguageLockedTo": "La acest curs s-au înscris studenți, așa că sunt afișate doar planurile în {language}.",
+    "proGiftTitle": "Ai Pro!",
+    "proGiftFromTeacher": "Un cadou de la profesorul tău",
+    "proGiftFromPangeaChat": "Un cadou de la Pangea Chat",
+    "proGiftUntil": "Al tău până la {date}",
+    "proGiftNoEnd": "Al tău pentru totdeauna, fără dată de expirare"
 }

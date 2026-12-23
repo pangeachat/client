@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-23 12:48:37.910823",
+    "@@last_modified": "2026-12-23 14:05:27.121970",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10056,5 +10056,10 @@
     "activitySummaryCheckingAnswers": "Vastuste kontrollimine",
     "activitySummaryWritingFeedback": "Tagasiside kirjutamine",
     "courseLanguageLocked": "Sellele kursusele on liitunud õpilasi, seega saab selle plaani muuta ainult samas keeles teiseks plaaniks.",
-    "courseLanguageLockedTo": "Sellele kursusele on liitunud õpilasi, seega kuvatakse ainult {language} plaane."
+    "courseLanguageLockedTo": "Sellele kursusele on liitunud õpilasi, seega kuvatakse ainult {language} plaane.",
+    "proGiftTitle": "Sul on Pro!",
+    "proGiftFromTeacher": "Kingitus sinu õpetajalt",
+    "proGiftFromPangeaChat": "Kingitus Pangea Chatilt",
+    "proGiftUntil": "Sinu kuni {date}",
+    "proGiftNoEnd": "Sinu jäädavalt, ilma lõppkuupäevata"
 }

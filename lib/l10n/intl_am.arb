@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-23 12:48:35.828590",
+    "@@last_modified": "2026-12-23 14:05:25.367332",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "መልሶችን በመፈተሽ ላይ",
     "activitySummaryWritingFeedback": "ግብረመልስ በመጻፍ ላይ",
     "courseLanguageLocked": "ተማሪዎች ይህንን ኮርስ ተቀላቅለዋል፣ ስለዚህ እቅዱ ወደ ሌላ ተመሳሳይ ቋንቋ ብቻ ሊቀየር ይችላል።",
-    "courseLanguageLockedTo": "ተማሪዎች ይህንን ኮርስ ተቀላቅለዋል፣ ስለዚህ የ{language} እቅዶች ብቻ ይታያሉ።"
+    "courseLanguageLockedTo": "ተማሪዎች ይህንን ኮርስ ተቀላቅለዋል፣ ስለዚህ የ{language} እቅዶች ብቻ ይታያሉ።",
+    "proGiftTitle": "ፕሮ አለዎት!",
+    "proGiftFromTeacher": "ከአስተማሪዎ የተሰጠ ስጦታ",
+    "proGiftFromPangeaChat": "ከPangea Chat የተሰጠ ስጦታ",
+    "proGiftUntil": "እስከ {date} ድረስ የእርስዎ ነው",
+    "proGiftNoEnd": "የእርስዎ ነው፣ ምንም የማብቂያ ቀን የለውም"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-23 12:48:42.208692",
+    "@@last_modified": "2026-12-23 14:05:33.610178",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Проверка на одговорите",
     "activitySummaryWritingFeedback": "Пишување повратни информации",
     "courseLanguageLocked": "Учениците се приклучија на овој курс, така што неговиот план може да се промени само во друг на истиот јазик.",
-    "courseLanguageLockedTo": "Учениците се приклучија на овој курс, така што се прикажуваат само планови на {language}."
+    "courseLanguageLockedTo": "Учениците се приклучија на овој курс, така што се прикажуваат само планови на {language}.",
+    "proGiftTitle": "Имате Про!",
+    "proGiftFromTeacher": "Подарок од вашиот наставник",
+    "proGiftFromPangeaChat": "Подарок од Pangea Chat",
+    "proGiftUntil": "Ваше до {date}",
+    "proGiftNoEnd": "Ваше засекогаш, без краен датум"
 }

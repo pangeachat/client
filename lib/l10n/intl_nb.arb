@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:48:42.854630",
+    "@@last_modified": "2026-12-23 14:05:34.596627",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10116,5 +10116,10 @@
     "activitySummaryCheckingAnswers": "Sjekker svarene",
     "activitySummaryWritingFeedback": "Skriver tilbakemeldingen",
     "courseLanguageLocked": "Studenter har blitt med på dette kurset, så planen kan bare endres til en annen på samme språk.",
-    "courseLanguageLockedTo": "Studenter har blitt med på dette kurset, så bare {language}-planer vises."
+    "courseLanguageLockedTo": "Studenter har blitt med på dette kurset, så bare {language}-planer vises.",
+    "proGiftTitle": "Du har Pro!",
+    "proGiftFromTeacher": "En gave fra læreren din",
+    "proGiftFromPangeaChat": "En gave fra Pangea Chat",
+    "proGiftUntil": "Din til {date}",
+    "proGiftNoEnd": "Din for alltid, uten sluttdato"
 }

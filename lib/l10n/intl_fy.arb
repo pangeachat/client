@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-23 12:48:38.739151",
+    "@@last_modified": "2026-12-23 14:05:28.175856",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Antwurden kontrolearje",
     "activitySummaryWritingFeedback": "Feedback skriuwe",
     "courseLanguageLocked": "Studinten hawwe meidien oan dizze kursus, dus it plan kin allinich feroarje nei in oar yn deselde taal.",
-    "courseLanguageLockedTo": "Studinten hawwe meidien oan dizze kursus, dus allinich {language} plannen wurde werjûn."
+    "courseLanguageLockedTo": "Studinten hawwe meidien oan dizze kursus, dus allinich {language} plannen wurde werjûn.",
+    "proGiftTitle": "Jo hawwe Pro!",
+    "proGiftFromTeacher": "In kado fan jo learaar",
+    "proGiftFromPangeaChat": "In kado fan Pangea Chat",
+    "proGiftUntil": "Fan jo oant {date}",
+    "proGiftNoEnd": "Fan jo om te hâlden, sûnder eindatum"
 }

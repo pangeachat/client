@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-23 12:48:45.093686",
+    "@@last_modified": "2026-12-23 14:05:36.675018",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "جواب چيڪ ڪيا پيا وڃن",
     "activitySummaryWritingFeedback": "موٽ لکي پئي وڃي",
     "courseLanguageLocked": "شاگرد هن ڪورس ۾ شامل ٿي چڪا آهن، تنهنڪري ان جو منصوبو صرف ساڳي ٻوليءَ ۾ ٻئي منصوبي ۾ تبديل ٿي سگهي ٿو.",
-    "courseLanguageLockedTo": "شاگرد هن ڪورس ۾ شامل ٿي چڪا آهن، تنهنڪري صرف {language} منصوبا ڏيکاريا ويا آهن."
+    "courseLanguageLockedTo": "شاگرد هن ڪورس ۾ شامل ٿي چڪا آهن، تنهنڪري صرف {language} منصوبا ڏيکاريا ويا آهن.",
+    "proGiftTitle": "توهان وٽ پرو آهي!",
+    "proGiftFromTeacher": "توهان جي استاد طرفان هڪ تحفو",
+    "proGiftFromPangeaChat": "پينگيا چيٽ طرفان هڪ تحفو",
+    "proGiftUntil": "توهان جو {date} تائين",
+    "proGiftNoEnd": "توهان جو رکڻ لاءِ، بغير ڪنهن آخري تاريخ جي"
 }

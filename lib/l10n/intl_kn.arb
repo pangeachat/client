@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-23 12:48:41.006491",
+    "@@last_modified": "2026-12-23 14:05:32.031609",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "ಉತ್ತರಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ",
     "activitySummaryWritingFeedback": "ಪ್ರತಿಕ್ರಿಯೆ ಬರೆಯಲಾಗುತ್ತಿದೆ",
     "courseLanguageLocked": "ವಿದ್ಯಾರ್ಥಿಗಳು ಈ ಕೋರ್ಸ್‌ಗೆ ಸೇರಿಕೊಂಡಿದ್ದಾರೆ, ಆದ್ದರಿಂದ ಅದರ ಯೋಜನೆಯನ್ನು ಅದೇ ಭಾಷೆಯಲ್ಲಿ ಇನ್ನೊಂದಕ್ಕೆ ಮಾತ್ರ ಬದಲಾಯಿಸಬಹುದು.",
-    "courseLanguageLockedTo": "ವಿದ್ಯಾರ್ಥಿಗಳು ಈ ಕೋರ್ಸ್‌ಗೆ ಸೇರಿಕೊಂಡಿದ್ದಾರೆ, ಆದ್ದರಿಂದ {language} ಯೋಜನೆಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ."
+    "courseLanguageLockedTo": "ವಿದ್ಯಾರ್ಥಿಗಳು ಈ ಕೋರ್ಸ್‌ಗೆ ಸೇರಿಕೊಂಡಿದ್ದಾರೆ, ಆದ್ದರಿಂದ {language} ಯೋಜನೆಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ.",
+    "proGiftTitle": "ನಿಮಗೆ ಪ್ರೊ ಇದೆ!",
+    "proGiftFromTeacher": "ನಿಮ್ಮ ಶಿಕ್ಷಕರಿಂದ ಉಡುಗೊರೆ",
+    "proGiftFromPangeaChat": "ಪ್ಯಾಂಗಿಯಾ ಚಾಟ್‌ನಿಂದ ಉಡುಗೊರೆ",
+    "proGiftUntil": "{date} ರವರೆಗೆ ನಿಮ್ಮದು",
+    "proGiftNoEnd": "ಅಂತ್ಯವಿಲ್ಲದೆ ನಿಮ್ಮದಾಗಿಸಿಕೊಳ್ಳಿ"
 }

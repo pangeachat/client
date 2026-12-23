@@ -1324,7 +1324,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-23 12:48:40.165389",
+    "@@last_modified": "2026-12-23 14:05:30.055093",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10989,5 +10989,10 @@
     "activitySummaryCheckingAnswers": "Verificante le responsas",
     "activitySummaryWritingFeedback": "Scribente le feedback",
     "courseLanguageLocked": "Studentes ha adherite a iste curso, dunque su plano pote solmente cambiar a un altere in le mesme lingua.",
-    "courseLanguageLockedTo": "Studentes ha adherite a iste curso, dunque solmente planos in {language} es monstrate."
+    "courseLanguageLockedTo": "Studentes ha adherite a iste curso, dunque solmente planos in {language} es monstrate.",
+    "proGiftTitle": "Tu ha Pro!",
+    "proGiftFromTeacher": "Un dono de tu inseniator",
+    "proGiftFromPangeaChat": "Un dono de Pangea Chat",
+    "proGiftUntil": "Le vostre usque a {date}",
+    "proGiftNoEnd": "Le vostre a retener, sin data de fin"
 }

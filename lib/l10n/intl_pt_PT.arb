@@ -2520,7 +2520,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-23 12:48:43.963486",
+    "@@last_modified": "2026-12-23 14:05:36.154475",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10970,5 +10970,10 @@
     "activitySummaryCheckingAnswers": "A verificar as respostas",
     "activitySummaryWritingFeedback": "A escrever o feedback",
     "courseLanguageLocked": "Os alunos já se juntaram a este curso, por isso o plano só pode ser alterado para outro no mesmo idioma.",
-    "courseLanguageLockedTo": "Os alunos já se juntaram a este curso, por isso apenas são mostrados planos em {language}."
+    "courseLanguageLockedTo": "Os alunos já se juntaram a este curso, por isso apenas são mostrados planos em {language}.",
+    "proGiftTitle": "Tem Pro!",
+    "proGiftFromTeacher": "Um presente do seu professor",
+    "proGiftFromPangeaChat": "Um presente do Pangea Chat",
+    "proGiftUntil": "Seu até {date}",
+    "proGiftNoEnd": "Seu para sempre, sem data de fim"
 }

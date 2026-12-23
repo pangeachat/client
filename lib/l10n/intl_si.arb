@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-23 12:48:44.662751",
+    "@@last_modified": "2026-12-23 14:05:36.689803",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "පිළිතුරු පරීක්ෂා කරමින්",
     "activitySummaryWritingFeedback": "ප්‍රතිපෝෂණ ලියමින්",
     "courseLanguageLocked": "සිසුන් මෙම පාඨමාලාවට සම්බන්ධ වී ඇති බැවින්, එහි සැලැස්ම වෙනස් කළ හැක්කේ එකම භාෂාවෙන් ඇති වෙනත් සැලැස්මකට පමණි.",
-    "courseLanguageLockedTo": "සිසුන් මෙම පාඨමාලාවට සම්බන්ධ වී ඇති බැවින්, {language} සැලසුම් පමණක් පෙන්වනු ලැබේ."
+    "courseLanguageLockedTo": "සිසුන් මෙම පාඨමාලාවට සම්බන්ධ වී ඇති බැවින්, {language} සැලසුම් පමණක් පෙන්වනු ලැබේ.",
+    "proGiftTitle": "ඔබට Pro ඇත!",
+    "proGiftFromTeacher": "ඔබේ ගුරුවරයාගෙන් තෑග්ගක්",
+    "proGiftFromPangeaChat": "Pangea Chat වෙතින් තෑග්ගක්",
+    "proGiftUntil": "{date} දක්වා ඔබගේය",
+    "proGiftNoEnd": "අවසාන දිනයක් නොමැතිව ඔබ සතුයි"
 }

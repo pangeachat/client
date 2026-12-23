@@ -3358,7 +3358,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-23 12:48:38.183603",
+    "@@last_modified": "2026-12-23 14:05:26.864114",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10928,5 +10928,10 @@
     "activitySummaryCheckingAnswers": "Έλεγχος απαντήσεων",
     "activitySummaryWritingFeedback": "Σύνταξη σχολίων",
     "courseLanguageLocked": "Έχουν εγγραφεί μαθητές σε αυτό το μάθημα, οπότε το πρόγραμμά του μπορεί να αλλάξει μόνο σε άλλο στην ίδια γλώσσα.",
-    "courseLanguageLockedTo": "Έχουν εγγραφεί μαθητές σε αυτό το μάθημα, οπότε εμφανίζονται μόνο προγράμματα {language}."
+    "courseLanguageLockedTo": "Έχουν εγγραφεί μαθητές σε αυτό το μάθημα, οπότε εμφανίζονται μόνο προγράμματα {language}.",
+    "proGiftTitle": "Έχεις Pro!",
+    "proGiftFromTeacher": "Ένα δώρο από τον καθηγητή σου",
+    "proGiftFromPangeaChat": "Ένα δώρο από το Pangea Chat",
+    "proGiftUntil": "Δικό σου μέχρι {date}",
+    "proGiftNoEnd": "Δικό σου για πάντα, χωρίς ημερομηνία λήξης"
 }

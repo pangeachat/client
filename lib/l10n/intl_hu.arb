@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-23 12:48:39.749822",
+    "@@last_modified": "2026-12-23 14:05:29.830199",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10162,5 +10162,10 @@
     "activitySummaryCheckingAnswers": "Válaszok ellenőrzése",
     "activitySummaryWritingFeedback": "Visszajelzés írása",
     "courseLanguageLocked": "Diákok csatlakoztak ehhez a kurzushoz, így a tanterve csak egy másik, azonos nyelvűre változtatható.",
-    "courseLanguageLockedTo": "Diákok csatlakoztak ehhez a kurzushoz, így csak a(z) {language} tantervek jelennek meg."
+    "courseLanguageLockedTo": "Diákok csatlakoztak ehhez a kurzushoz, így csak a(z) {language} tantervek jelennek meg.",
+    "proGiftTitle": "Pro-d van!",
+    "proGiftFromTeacher": "Ajándék a tanárodtól",
+    "proGiftFromPangeaChat": "Ajándék a Pangea Chat-től",
+    "proGiftUntil": "A tiéd {date}-ig",
+    "proGiftNoEnd": "A tiéd örökre, lejárati dátum nélkül"
 }

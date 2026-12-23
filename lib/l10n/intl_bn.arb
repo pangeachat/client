@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:48:35.784286",
+    "@@last_modified": "2026-12-23 14:05:25.045430",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10681,5 +10681,10 @@
     "activitySummaryCheckingAnswers": "উত্তরগুলি পরীক্ষা করছি",
     "activitySummaryWritingFeedback": "মতামত লিখছি",
     "courseLanguageLocked": "শিক্ষার্থীরা এই কোর্সে যোগ দিয়েছে, তাই এর পরিকল্পনা শুধুমাত্র একই ভাষার অন্য একটিতে পরিবর্তন করা যাবে।",
-    "courseLanguageLockedTo": "শিক্ষার্থীরা এই কোর্সে যোগ দিয়েছে, তাই শুধুমাত্র {language} পরিকল্পনা দেখানো হচ্ছে।"
+    "courseLanguageLockedTo": "শিক্ষার্থীরা এই কোর্সে যোগ দিয়েছে, তাই শুধুমাত্র {language} পরিকল্পনা দেখানো হচ্ছে।",
+    "proGiftTitle": "আপনার প্রো আছে!",
+    "proGiftFromTeacher": "আপনার শিক্ষকের কাছ থেকে একটি উপহার",
+    "proGiftFromPangeaChat": "প্যানগিয়া চ্যাটের পক্ষ থেকে একটি উপহার",
+    "proGiftUntil": "{date} পর্যন্ত আপনার",
+    "proGiftNoEnd": "কোনো শেষ তারিখ ছাড়াই আপনার কাছে থাকবে"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-23 12:48:42.134435",
+    "@@last_modified": "2026-12-23 14:05:33.820179",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "ഉത്തരങ്ങൾ പരിശോധിക്കുന്നു",
     "activitySummaryWritingFeedback": "ഫീഡ്‌ബാക്ക് എഴുതുന്നു",
     "courseLanguageLocked": "വിദ്യാർത്ഥികൾ ഈ കോഴ്സിൽ ചേർന്നിട്ടുള്ളതിനാൽ, ഇതിന്റെ പ്ലാൻ അതേ ഭാഷയിലുള്ള മറ്റൊന്നിലേക്ക് മാത്രമേ മാറ്റാൻ കഴിയൂ.",
-    "courseLanguageLockedTo": "വിദ്യാർത്ഥികൾ ഈ കോഴ്സിൽ ചേർന്നിട്ടുള്ളതിനാൽ, {language} പ്ലാനുകൾ മാത്രമേ കാണിക്കൂ."
+    "courseLanguageLockedTo": "വിദ്യാർത്ഥികൾ ഈ കോഴ്സിൽ ചേർന്നിട്ടുള്ളതിനാൽ, {language} പ്ലാനുകൾ മാത്രമേ കാണിക്കൂ.",
+    "proGiftTitle": "നിങ്ങൾക്ക് പ്രോ ലഭിച്ചു!",
+    "proGiftFromTeacher": "നിങ്ങളുടെ അധ്യാപകനിൽ നിന്നുള്ള സമ്മാനം",
+    "proGiftFromPangeaChat": "പാഞ്ജിയ ചാറ്റിൽ നിന്നുള്ള സമ്മാനം",
+    "proGiftUntil": "{date} വരെ നിങ്ങളുടേത്",
+    "proGiftNoEnd": "അവസാന തീയതിയില്ലാതെ നിങ്ങളുടേതായിരിക്കും"
 }

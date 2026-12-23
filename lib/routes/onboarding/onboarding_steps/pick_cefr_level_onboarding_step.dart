@@ -1,6 +1,6 @@
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/routes/onboarding/onboarding_steps/closing_onboarding_step.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_steps/custom_course_onboarding_step.dart';
-import 'package:fluffychat/routes/onboarding/onboarding_steps/free_trial_step.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_steps/joined_course_onboarding_step.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_steps/onboarding_step.dart';
 import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
@@ -56,19 +56,12 @@ class PickCefrLevelOnboardingStep extends OnboardingStep {
     }
 
     return switch (type) {
-      UserType.student =>
-        state.trialInfoProvider.shouldShowTrialPage
-            ? FreeTrialOnboardingStep(
-                client: client,
-                state: state,
-                maxRemainingSteps: maxRemainingSteps,
-              )
-            : null,
-      // The trial page can follow, so the request's button says Next then.
+      UserType.student => closingOnboardingStep(client: client, state: state),
+      // A closing page can follow, so the request's button says Next then.
       UserType.teacher => CustomCourseOnboardingStep(
         client: client,
         state: state,
-        maxRemainingSteps: state.trialInfoProvider.shouldShowTrialPage ? 1 : 0,
+        maxRemainingSteps: hasClosingOnboardingStep(state) ? 1 : 0,
       ),
     };
   }

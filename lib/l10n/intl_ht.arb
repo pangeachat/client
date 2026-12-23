@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-23 12:48:39.776222",
+    "@@last_modified": "2026-12-23 14:05:30.537172",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Tcheke repons yo",
     "activitySummaryWritingFeedback": "Ekri fidbak la",
     "courseLanguageLocked": "Gen elèv ki enskri nan kou sa a, kidonk plan li ka chanje sèlman pou yon lòt plan nan menm lang lan.",
-    "courseLanguageLockedTo": "Gen elèv ki enskri nan kou sa a, kidonk se sèlman plan {language} yo ki ap parèt."
+    "courseLanguageLockedTo": "Gen elèv ki enskri nan kou sa a, kidonk se sèlman plan {language} yo ki ap parèt.",
+    "proGiftTitle": "Ou gen Pro!",
+    "proGiftFromTeacher": "Yon kado nan men pwofesè w",
+    "proGiftFromPangeaChat": "Yon kado nan men Pangea Chat",
+    "proGiftUntil": "Pou ou jiska {date}",
+    "proGiftNoEnd": "Pou ou pou toutan, san dat limit"
 }

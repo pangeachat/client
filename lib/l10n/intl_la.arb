@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-23 12:48:41.458473",
+    "@@last_modified": "2026-12-23 14:05:32.833541",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Responsiones recognoscens",
     "activitySummaryWritingFeedback": "Responsionem scribens",
     "courseLanguageLocked": "Discipuli huic cursu se coniunxerunt, ergo eius consilium solum in aliud eiusdem linguae mutari potest.",
-    "courseLanguageLockedTo": "Discipuli huic cursu se coniunxerunt, ergo solum consilia {language} ostenduntur."
+    "courseLanguageLockedTo": "Discipuli huic cursu se coniunxerunt, ergo solum consilia {language} ostenduntur.",
+    "proGiftTitle": "Pro tibi est!",
+    "proGiftFromTeacher": "Donum a magistro tuo",
+    "proGiftFromPangeaChat": "Donum a Pangea Chat",
+    "proGiftUntil": "Tuum usque ad {date}",
+    "proGiftNoEnd": "Tuum perpetuo, sine fine"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-23 12:48:45.616161",
+    "@@last_modified": "2026-12-23 14:05:38.168782",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Ho hlahloba likarabo",
     "activitySummaryWritingFeedback": "Ho ngola maikutlo",
     "courseLanguageLocked": "Baithuti ba kene thupelong ena, kahoo moralo oa eona o ka fetoha feela ho o mong oa puo e tšoanang.",
-    "courseLanguageLockedTo": "Baithuti ba kene thupelong ena, kahoo ho bontšoa merero ea {language} feela."
+    "courseLanguageLockedTo": "Baithuti ba kene thupelong ena, kahoo ho bontšoa merero ea {language} feela.",
+    "proGiftTitle": "O na le Pro!",
+    "proGiftFromTeacher": "Mpho e tswang ho mosuwe wa hao",
+    "proGiftFromPangeaChat": "Mpho e tswang ho Pangea Chat",
+    "proGiftUntil": "Ya hao ho fihlela ka {date}",
+    "proGiftNoEnd": "Ya hao ho fihlela neng le neng"
 }

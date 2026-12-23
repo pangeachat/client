@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-23 12:48:42.349837",
+    "@@last_modified": "2026-12-23 14:05:33.500092",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Manamarina ny valiny",
     "activitySummaryWritingFeedback": "Manoratra ny fanehoan-kevitra",
     "courseLanguageLocked": "Misy mpianatra efa niditra tamin'ity taranja ity, ka ny drafitra dia tsy afaka miova ho amin'ny iray hafa amin'ny fiteny mitovy ihany.",
-    "courseLanguageLockedTo": "Misy mpianatra efa niditra tamin'ity taranja ity, ka ny drafitra {language} ihany no aseho."
+    "courseLanguageLockedTo": "Misy mpianatra efa niditra tamin'ity taranja ity, ka ny drafitra {language} ihany no aseho.",
+    "proGiftTitle": "Manana Pro ianao!",
+    "proGiftFromTeacher": "Fanomezana avy amin'ny mpampianatra anao",
+    "proGiftFromPangeaChat": "Fanomezana avy amin'ny Pangea Chat",
+    "proGiftUntil": "Anao hatramin'ny {date}",
+    "proGiftNoEnd": "Anjaranao mandrakizay, tsy misy daty farany"
 }

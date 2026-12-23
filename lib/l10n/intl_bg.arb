@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-23 12:48:35.975026",
+    "@@last_modified": "2026-12-23 14:05:40.522118",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Проверка на отговорите",
     "activitySummaryWritingFeedback": "Писане на обратна връзка",
     "courseLanguageLocked": "Курсът има записани студенти, така че планът му може да бъде променен само на друг план на същия език.",
-    "courseLanguageLockedTo": "Курсът има записани студенти, така че се показват само планове на {language}."
+    "courseLanguageLockedTo": "Курсът има записани студенти, така че се показват само планове на {language}.",
+    "proGiftTitle": "Имате Pro!",
+    "proGiftFromTeacher": "Подарък от вашия учител",
+    "proGiftFromPangeaChat": "Подарък от Pangea Chat",
+    "proGiftUntil": "Ваш до {date}",
+    "proGiftNoEnd": "Ваш завинаги, без крайна дата"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-23 12:48:39.651961",
+    "@@last_modified": "2026-12-23 14:05:30.332701",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Tshawb xyuas cov lus teb",
     "activitySummaryWritingFeedback": "Sau cov lus tawm tswv yim",
     "courseLanguageLocked": "Cov tub ntxhais kawm tau koom nrog cov hoob kawm no lawm, yog li ntawd nws txoj kev npaj tsuas tuaj yeem hloov mus rau lwm qhov hauv tib hom lus xwb.",
-    "courseLanguageLockedTo": "Cov tub ntxhais kawm tau koom nrog cov hoob kawm no lawm, yog li ntawd tsuas yog {language} cov phiaj xwm thiaj raug qhia."
+    "courseLanguageLockedTo": "Cov tub ntxhais kawm tau koom nrog cov hoob kawm no lawm, yog li ntawd tsuas yog {language} cov phiaj xwm thiaj raug qhia.",
+    "proGiftTitle": "Koj muaj Pro!",
+    "proGiftFromTeacher": "Ib qho khoom plig los ntawm koj tus xib fwb",
+    "proGiftFromPangeaChat": "Ib qho khoom plig los ntawm Pangea Chat",
+    "proGiftUntil": "Koj li mus txog rau {date}",
+    "proGiftNoEnd": "Koj li mus ib txhis, tsis muaj hnub kawg"
 }

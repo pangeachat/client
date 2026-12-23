@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-23 12:48:43.146214",
+    "@@last_modified": "2026-12-23 14:05:34.590140",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Sjekker svarene",
     "activitySummaryWritingFeedback": "Skriver tilbakemeldingen",
     "courseLanguageLocked": "Elever har blitt med på dette kurset, så planen kan bare endres til en annen på samme språk.",
-    "courseLanguageLockedTo": "Elever har blitt med på dette kurset, så bare {language}-planer vises."
+    "courseLanguageLockedTo": "Elever har blitt med på dette kurset, så bare {language}-planer vises.",
+    "proGiftTitle": "Du har Pro!",
+    "proGiftFromTeacher": "En gave fra læreren din",
+    "proGiftFromPangeaChat": "En gave fra Pangea Chat",
+    "proGiftUntil": "Din til {date}",
+    "proGiftNoEnd": "Din for alltid, uten sluttdato"
 }

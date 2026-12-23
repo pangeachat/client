@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-23 12:48:46.138214",
+    "@@last_modified": "2026-12-23 14:05:38.853097",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10357,5 +10357,10 @@
     "activitySummaryCheckingAnswers": "Cevaplar kontrol ediliyor",
     "activitySummaryWritingFeedback": "Geri bildirim yazılıyor",
     "courseLanguageLocked": "Bu kursa öğrenciler katıldı, bu nedenle planı yalnızca aynı dildeki başka bir plana değiştirilebilir.",
-    "courseLanguageLockedTo": "Bu kursa öğrenciler katıldı, bu nedenle yalnızca {language} planları gösterilir."
+    "courseLanguageLockedTo": "Bu kursa öğrenciler katıldı, bu nedenle yalnızca {language} planları gösterilir.",
+    "proGiftTitle": "Pro sürümünüz var!",
+    "proGiftFromTeacher": "Öğretmeninizden bir hediye",
+    "proGiftFromPangeaChat": "Pangea Chat'ten bir hediye",
+    "proGiftUntil": "{date} tarihine kadar sizin",
+    "proGiftNoEnd": "Sonsuza dek sizin"
 }

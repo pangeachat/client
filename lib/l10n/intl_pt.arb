@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:48:43.935606",
+    "@@last_modified": "2026-12-23 14:05:35.412283",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10997,5 +10997,10 @@
     "activitySummaryCheckingAnswers": "Verificando as respostas",
     "activitySummaryWritingFeedback": "Escrevendo o feedback",
     "courseLanguageLocked": "Alunos entraram neste curso, então seu plano só pode ser alterado para outro no mesmo idioma.",
-    "courseLanguageLockedTo": "Alunos entraram neste curso, então apenas planos em {language} são exibidos."
+    "courseLanguageLockedTo": "Alunos entraram neste curso, então apenas planos em {language} são exibidos.",
+    "proGiftTitle": "Você tem Pro!",
+    "proGiftFromTeacher": "Um presente do seu professor",
+    "proGiftFromPangeaChat": "Um presente do Pangea Chat",
+    "proGiftUntil": "Seu até {date}",
+    "proGiftNoEnd": "Seu para sempre, sem data de término"
 }

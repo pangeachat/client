@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-23 12:48:47.447449",
+    "@@last_modified": "2026-12-23 14:05:40.124634",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Ṣíṣàyẹ̀wò àwọn ìdáhùn",
     "activitySummaryWritingFeedback": "Kíkọ ìdáhùn padà",
     "courseLanguageLocked": "Àwọn akẹ́kọ̀ọ́ ti darapọ̀ mọ́ ìkẹ́kọ̀ọ́ yìí, nítorí náà ètò rẹ̀ lè yí padà sí èyí mìíràn nínú èdè kan náà.",
-    "courseLanguageLockedTo": "Àwọn akẹ́kọ̀ọ́ ti darapọ̀ mọ́ ìkẹ́kọ̀ọ́ yìí, nítorí náà àwọn ètò {language} nìkan ni a fi hàn."
+    "courseLanguageLockedTo": "Àwọn akẹ́kọ̀ọ́ ti darapọ̀ mọ́ ìkẹ́kọ̀ọ́ yìí, nítorí náà àwọn ètò {language} nìkan ni a fi hàn.",
+    "proGiftTitle": "O ní Pro!",
+    "proGiftFromTeacher": "Ẹbun láti ọ̀dọ̀ olùkọ́ rẹ",
+    "proGiftFromPangeaChat": "Ẹbun láti ọ̀dọ̀ Pangea Chat",
+    "proGiftUntil": "Tirẹ títí di {date}",
+    "proGiftNoEnd": "Tirẹ láìsí ọjọ́ ìparí"
 }

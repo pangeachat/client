@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-23 12:48:36.317913",
+    "@@last_modified": "2026-12-23 14:05:29.733748",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "উত্তৰসমূহ পৰীক্ষা কৰি আছে",
     "activitySummaryWritingFeedback": "মতামত লিখি আছে",
     "courseLanguageLocked": "শিক্ষার্থীসকলে এই পাঠ্যক্ৰমত যোগদান কৰিছে, সেয়েহে ইয়াৰ পৰিকল্পনা কেৱল একে ভাষাত আন এটা পৰিকল্পনালৈ সলনি কৰিব পাৰি।",
-    "courseLanguageLockedTo": "শিক্ষার্থীসকলে এই পাঠ্যক্ৰমত যোগদান কৰিছে, সেয়েহে কেৱল {language} পৰিকল্পনাসমূহ দেখুওৱা হৈছে।"
+    "courseLanguageLockedTo": "শিক্ষার্থীসকলে এই পাঠ্যক্ৰমত যোগদান কৰিছে, সেয়েহে কেৱল {language} পৰিকল্পনাসমূহ দেখুওৱা হৈছে।",
+    "proGiftTitle": "আপোনাৰ ওচৰত প্ৰ' আছে!",
+    "proGiftFromTeacher": "আপোনাৰ শিক্ষকৰ পৰা এটা উপহাৰ",
+    "proGiftFromPangeaChat": "পেংগিয়া চেটৰ পৰা এটা উপহাৰ",
+    "proGiftUntil": "{date} লৈকে আপোনাৰ",
+    "proGiftNoEnd": "কোনো শেষৰ তাৰিখ নোহোৱাকৈ আপোনাৰ হৈ থাকিব"
 }

@@ -3496,7 +3496,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-23 12:48:35.769874",
+    "@@last_modified": "2026-12-23 14:05:25.138767",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10073,5 +10073,10 @@
     "activitySummaryCheckingAnswers": "Праверка адказаў",
     "activitySummaryWritingFeedback": "Напісанне водгуку",
     "courseLanguageLocked": "Да гэтага курса далучыліся студэнты, таму яго план можа быць зменены толькі на іншы план на той жа мове.",
-    "courseLanguageLockedTo": "Да гэтага курса далучыліся студэнты, таму паказваюцца толькі планы на {language}."
+    "courseLanguageLockedTo": "Да гэтага курса далучыліся студэнты, таму паказваюцца толькі планы на {language}.",
+    "proGiftTitle": "У вас ёсць Pro!",
+    "proGiftFromTeacher": "Падарунак ад вашага настаўніка",
+    "proGiftFromPangeaChat": "Падарунак ад Pangea Chat",
+    "proGiftUntil": "Ваш да {date}",
+    "proGiftNoEnd": "Ваш назаўжды, без даты заканчэння"
 }

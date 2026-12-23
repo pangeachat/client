@@ -1296,7 +1296,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-23 12:48:36.666883",
+    "@@last_modified": "2026-12-23 14:05:26.511833",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10973,5 +10973,10 @@
     "activitySummaryCheckingAnswers": "Kontrollerer svar",
     "activitySummaryWritingFeedback": "Skriver feedback",
     "courseLanguageLocked": "Der er studerende på dette kursus, så dets plan kan kun ændres til en anden på samme sprog.",
-    "courseLanguageLockedTo": "Der er studerende på dette kursus, så kun {language}-planer vises."
+    "courseLanguageLockedTo": "Der er studerende på dette kursus, så kun {language}-planer vises.",
+    "proGiftTitle": "Du har Pro!",
+    "proGiftFromTeacher": "En gave fra din lærer",
+    "proGiftFromPangeaChat": "En gave fra Pangea Chat",
+    "proGiftUntil": "Din indtil {date}",
+    "proGiftNoEnd": "Din for altid, uden udløbsdato"
 }

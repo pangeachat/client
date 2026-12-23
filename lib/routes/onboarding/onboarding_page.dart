@@ -63,13 +63,10 @@ class OnboardingController extends State<Onboarding> {
         client: client,
         inTrialWindow: MatrixState.pangeaController.userController
             .inTrialWindow(),
-        hasSeat: () =>
-            MatrixState
-                .pangeaController
-                .subscriptionController
-                .subscriptionStatus
-                ?.hasActiveSeat ??
-            false,
+        subscriptionStatus: () => MatrixState
+            .pangeaController
+            .subscriptionController
+            .subscriptionStatus,
         invitationWaiting: () => SpaceCodeRepo.seatInvitationWaiting,
       ),
       userType: client.selfIdentifiedRole,

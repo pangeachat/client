@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-23 12:48:36.229367",
+    "@@last_modified": "2026-12-23 14:05:25.275310",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Cavablar yoxlanılır",
     "activitySummaryWritingFeedback": "Rəy yazılır",
     "courseLanguageLocked": "Tələbələr bu kursa qoşulublar, ona görə də onun planı yalnız eyni dildə başqa bir planla dəyişdirilə bilər.",
-    "courseLanguageLockedTo": "Tələbələr bu kursa qoşulublar, ona görə də yalnız {language} planları göstərilir."
+    "courseLanguageLockedTo": "Tələbələr bu kursa qoşulublar, ona görə də yalnız {language} planları göstərilir.",
+    "proGiftTitle": "Sizdə Pro var!",
+    "proGiftFromTeacher": "Müəlliminizdən hədiyyə",
+    "proGiftFromPangeaChat": "Pangea Chat-dən hədiyyə",
+    "proGiftUntil": "{date} tarixinə qədər sizindir",
+    "proGiftNoEnd": "Son tarixi olmadan sizə məxsusdur"
 }

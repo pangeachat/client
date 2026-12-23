@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-23 12:48:37.797214",
+    "@@last_modified": "2026-12-23 14:05:28.152774",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10411,5 +10411,10 @@
     "activitySummaryCheckingAnswers": "Vérification des réponses",
     "activitySummaryWritingFeedback": "Rédaction du feedback",
     "courseLanguageLocked": "Des étudiants ont rejoint ce cours, son programme ne peut donc être modifié que pour un autre dans la même langue.",
-    "courseLanguageLockedTo": "Des étudiants ont rejoint ce cours, seuls les programmes en {language} sont donc affichés."
+    "courseLanguageLockedTo": "Des étudiants ont rejoint ce cours, seuls les programmes en {language} sont donc affichés.",
+    "proGiftTitle": "Vous avez Pro !",
+    "proGiftFromTeacher": "Un cadeau de votre professeur",
+    "proGiftFromPangeaChat": "Un cadeau de Pangea Chat",
+    "proGiftUntil": "À vous jusqu'au {date}",
+    "proGiftNoEnd": "À vous pour toujours, sans date de fin"
 }

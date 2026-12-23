@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-23 12:48:46.803973",
+    "@@last_modified": "2026-12-23 14:05:39.364046",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10063,5 +10063,10 @@
     "activitySummaryCheckingAnswers": "Javoblarni tekshirish",
     "activitySummaryWritingFeedback": "Fikr-mulohaza yozish",
     "courseLanguageLocked": "Ushbu kursga talabalar qoʻshilgan, shuning uchun uning rejasi faqat shu tildagi boshqa rejaga oʻzgartirilishi mumkin.",
-    "courseLanguageLockedTo": "Ushbu kursga talabalar qoʻshilgan, shuning uchun faqat {language} rejalari koʻrsatiladi."
+    "courseLanguageLockedTo": "Ushbu kursga talabalar qoʻshilgan, shuning uchun faqat {language} rejalari koʻrsatiladi.",
+    "proGiftTitle": "Sizda Pro bor!",
+    "proGiftFromTeacher": "O'qituvchingizdan sovg'a",
+    "proGiftFromPangeaChat": "Pangea Chat'dan sovg'a",
+    "proGiftUntil": "{date}gacha sizniki",
+    "proGiftNoEnd": "Muddatsiz sizniki"
 }

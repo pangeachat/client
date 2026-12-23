@@ -4,6 +4,7 @@ import 'package:fluffychat/features/subscription/enums/manage_account_kind_enum.
 import 'package:fluffychat/features/subscription/enums/subscription_access_level_enum.dart';
 import 'package:fluffychat/features/subscription/enums/subscription_duration_enum.dart';
 import 'package:fluffychat/features/subscription/enums/subscription_type_enum.dart';
+import 'package:fluffychat/features/subscription/pro_gift/pro_gift.dart';
 import 'package:fluffychat/features/subscription/repo_v2/products_response.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/base_response.dart';
@@ -77,9 +78,22 @@ class SubscriptionStatusResponse extends BaseResponse {
 
   bool get isTrialOfferable => trialEligible == true && trialClaimed != true;
 
-  /// Access from a seat a teacher or institution bought for this account.
-  bool get hasActiveSeat =>
-      entitlements.any((e) => e.isActive && e.type == SubscriptionType.seat);
+  /// Access the account already has without spending its free trial: a paid
+  /// plan, a seat or a comp.
+  bool get hasActiveNonTrialAccess =>
+      entitlements.any((e) => e.isActive && e.type != SubscriptionType.trial);
+
+  /// The Pro this account was given and still has, for the one-time notice.
+  List<ProGift> get proGifts => [
+    for (final e in entitlements)
+      if (e.isActive)
+        if (ProGiver.of(e.type) case final giver?)
+          ProGift(
+            entitlementRef: e.entitlementRef,
+            giver: giver,
+            endsAt: e.hasNoEnd ? null : e.endsAt,
+          ),
+  ];
 
   /// A billable entitlement whose `planId` is missing. The catalog plan is
   /// reverse-mapped from the Stripe price the CMS stored, so a paid winner
@@ -327,6 +341,14 @@ class SubscriptionEntitlement {
 
   bool get isInGracePeriod => _gracePeriodStatuses.contains(status);
 
+  /// A lifetime grant is stored with no end or one far in the future.
+  static final _lifetimeEndsAfter = DateTime(2100);
+
+  bool get hasNoEnd {
+    final endsAt = this.endsAt;
+    return endsAt == null || endsAt.isAfter(_lifetimeEndsAfter);
+  }
+
   bool get isActive {
     if (status != 'active') return false;
     final endsAt = this.endsAt;
@@ -368,9 +390,7 @@ class SubscriptionEntitlement {
         return _renewalLine(l10n, endsAt, plan) ??
             l10n.subscriptionRenewsOn(DateFormatter.format(endsAt));
       case SubscriptionType.comp:
-        if (endsAt == null || endsAt.isAfter(DateTime(2100))) {
-          return l10n.lifetimeSubscription;
-        }
+        if (endsAt == null || hasNoEnd) return l10n.lifetimeSubscription;
         return l10n.subscriptionEndsOn(DateFormatter.format(endsAt));
       case SubscriptionType.trial:
         if (endsAt == null) return l10n.freeTrialDescription;

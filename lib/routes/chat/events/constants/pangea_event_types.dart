@@ -130,6 +130,11 @@ class PangeaEventTypes {
 
   static const onboardingSettings = "org.pangea.onboarding_settings";
 
+  /// The entitlement refs of the given Pro this account has been told about,
+  /// so each gift is announced once across its devices
+  /// (subscriptions.instructions.md § Managing a subscription).
+  static const announcedProGifts = "org.pangea.announced_pro_gifts";
+
   /// Whether this account's onboarding started and finished, so an unfinished
   /// one resumes (onboarding.instructions.md). Kept apart from
   /// [onboardingSettings]: the finished mark is written right after the trial

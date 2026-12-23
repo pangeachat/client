@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-23 12:48:45.169009",
+    "@@last_modified": "2026-12-23 14:05:37.388920",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Siakiina o tali",
     "activitySummaryWritingFeedback": "Tusitusiina o manatu faaalia",
     "courseLanguageLocked": "Ua auai tamaiti aʻoga i lenei kosi, o lea e mafai ai ona suia lana fuafuaga i se isi fuafuaga i le gagana lava e tasi.",
-    "courseLanguageLockedTo": "Ua auai tamaiti aʻoga i lenei kosi, o lea e naʻo fuafuaga {language} e faʻaalia."
+    "courseLanguageLockedTo": "Ua auai tamaiti aʻoga i lenei kosi, o lea e naʻo fuafuaga {language} e faʻaalia.",
+    "proGiftTitle": "Ua ia te oe le Pro!",
+    "proGiftFromTeacher": "O se meaalofa mai lou faiaoga",
+    "proGiftFromPangeaChat": "O se meaalofa mai le Pangea Chat",
+    "proGiftUntil": "E a oe seia oo i le aso {date}",
+    "proGiftNoEnd": "E a oe e faavavau, e leai se aso e muta ai"
 }

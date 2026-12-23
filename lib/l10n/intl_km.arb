@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-23 12:48:40.991494",
+    "@@last_modified": "2026-12-23 14:05:31.943210",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "កំពុងពិនិត្យចម្លើយ",
     "activitySummaryWritingFeedback": "កំពុងសរសេរមតិកែលម្អ",
     "courseLanguageLocked": "សិស្សបានចូលរួមវគ្គសិក្សានេះហើយ ដូច្នេះផែនការរបស់វាអាចផ្លាស់ប្តូរទៅជាផែនការមួយផ្សេងទៀតដែលមានភាសាដូចគ្នា។",
-    "courseLanguageLockedTo": "សិស្សបានចូលរួមវគ្គសិក្សានេះហើយ ដូច្នេះមានតែផែនការភាសា{language}ប៉ុណ្ណោះដែលត្រូវបានបង្ហាញ។"
+    "courseLanguageLockedTo": "សិស្សបានចូលរួមវគ្គសិក្សានេះហើយ ដូច្នេះមានតែផែនការភាសា{language}ប៉ុណ្ណោះដែលត្រូវបានបង្ហាញ។",
+    "proGiftTitle": "អ្នកមាន Pro!",
+    "proGiftFromTeacher": "កាដូពីគ្រូរបស់អ្នក",
+    "proGiftFromPangeaChat": "កាដូពី Pangea Chat",
+    "proGiftUntil": "ជារបស់អ្នករហូតដល់ {date}",
+    "proGiftNoEnd": "ជារបស់អ្នកជារៀងរហូត គ្មានថ្ងៃផុតកំណត់"
 }

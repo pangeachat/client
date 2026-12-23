@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-23 12:48:39.047234",
+    "@@last_modified": "2026-12-23 14:05:28.694644",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10059,5 +10059,10 @@
     "activitySummaryCheckingAnswers": "Comprobando as respostas",
     "activitySummaryWritingFeedback": "Escribindo os comentarios",
     "courseLanguageLocked": "Os estudantes uníronse a este curso, polo que o seu plan só pode cambiar a outro no mesmo idioma.",
-    "courseLanguageLockedTo": "Os estudantes uníronse a este curso, polo que só se mostran os plans de {language}."
+    "courseLanguageLockedTo": "Os estudantes uníronse a este curso, polo que só se mostran os plans de {language}.",
+    "proGiftTitle": "Tes Pro!",
+    "proGiftFromTeacher": "Un agasallo do teu profesor",
+    "proGiftFromPangeaChat": "Un agasallo de Pangea Chat",
+    "proGiftUntil": "Teu ata o {date}",
+    "proGiftNoEnd": "Teu para sempre, sen data de caducidade"
 }

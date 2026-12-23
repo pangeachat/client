@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-23 12:48:46.678825",
+    "@@last_modified": "2026-12-23 14:05:39.039350",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Ҷавобҳоро тафтиш мекунад",
     "activitySummaryWritingFeedback": "Фикру мулоҳизаҳоро менависад",
     "courseLanguageLocked": "Донишҷӯён ба ин курс ҳамроҳ шудаанд, аз ин рӯ нақшаи он танҳо метавонад ба нақшаи дигари ҳамон забон тағйир ёбад.",
-    "courseLanguageLockedTo": "Донишҷӯён ба ин курс ҳамроҳ шудаанд, аз ин рӯ танҳо нақшаҳои {language} нишон дода мешаванд."
+    "courseLanguageLockedTo": "Донишҷӯён ба ин курс ҳамроҳ шудаанд, аз ин рӯ танҳо нақшаҳои {language} нишон дода мешаванд.",
+    "proGiftTitle": "Шумо Pro доред!",
+    "proGiftFromTeacher": "Тӯҳфа аз муаллими шумо",
+    "proGiftFromPangeaChat": "Тӯҳфа аз Pangea Chat",
+    "proGiftUntil": "Аз они шумо то {date}",
+    "proGiftNoEnd": "Аз они шумост, бе санаи анҷом"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-23 12:48:43.570824",
+    "@@last_modified": "2026-12-23 14:05:35.450308",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10144,5 +10144,10 @@
     "activitySummaryCheckingAnswers": "Sprawdzanie odpowiedzi",
     "activitySummaryWritingFeedback": "Pisanie opinii",
     "courseLanguageLocked": "Do tego kursu dołączyli studenci, więc jego plan może zostać zmieniony tylko na inny plan w tym samym języku.",
-    "courseLanguageLockedTo": "Do tego kursu dołączyli studenci, więc wyświetlane są tylko plany w języku {language}."
+    "courseLanguageLockedTo": "Do tego kursu dołączyli studenci, więc wyświetlane są tylko plany w języku {language}.",
+    "proGiftTitle": "Masz Pro!",
+    "proGiftFromTeacher": "Prezent od Twojego nauczyciela",
+    "proGiftFromPangeaChat": "Prezent od Pangea Chat",
+    "proGiftUntil": "Twój do {date}",
+    "proGiftNoEnd": "Twój na zawsze, bez daty ważności"
 }

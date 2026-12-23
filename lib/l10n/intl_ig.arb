@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-23 12:48:40.221528",
+    "@@last_modified": "2026-12-23 14:05:30.976066",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Na-enyocha azịza",
     "activitySummaryWritingFeedback": "Na-ede nzaghachi",
     "courseLanguageLocked": "Ụmụ akwụkwọ abanyela na nkuzi a, yabụ na atụmatụ ya nwere ike ịgbanwe gaa na nke ọzọ n'otu asụsụ ahụ.",
-    "courseLanguageLockedTo": "Ụmụ akwụkwọ abanyela na nkuzi a, yabụ na-egosi naanị atụmatụ {language}."
+    "courseLanguageLockedTo": "Ụmụ akwụkwọ abanyela na nkuzi a, yabụ na-egosi naanị atụmatụ {language}.",
+    "proGiftTitle": "Ị nwere Pro!",
+    "proGiftFromTeacher": "Onyinye sitere n'aka onye nkuzi gị",
+    "proGiftFromPangeaChat": "Onyinye sitere na Pangea Chat",
+    "proGiftUntil": "Nke gị ruo {date}",
+    "proGiftNoEnd": "Nke gị ka ị ga-edebe, na-enweghị ụbọchị njedebe"
 }

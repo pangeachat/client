@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 12:48:41.092187",
+    "@@last_modified": "2026-12-23 14:05:31.973784",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10252,5 +10252,10 @@
     "activitySummaryCheckingAnswers": "답변 확인 중",
     "activitySummaryWritingFeedback": "피드백 작성 중",
     "courseLanguageLocked": "학생들이 이 코스에 참여했으므로, 플랜은 동일한 언어의 다른 플랜으로만 변경할 수 있습니다.",
-    "courseLanguageLockedTo": "학생들이 이 코스에 참여했으므로, {language} 플랜만 표시됩니다."
+    "courseLanguageLockedTo": "학생들이 이 코스에 참여했으므로, {language} 플랜만 표시됩니다.",
+    "proGiftTitle": "Pro를 이용 중입니다!",
+    "proGiftFromTeacher": "선생님으로부터의 선물",
+    "proGiftFromPangeaChat": "Pangea Chat으로부터의 선물",
+    "proGiftUntil": "{date}까지 이용 가능",
+    "proGiftNoEnd": "만료일 없이 계속 이용 가능"
 }

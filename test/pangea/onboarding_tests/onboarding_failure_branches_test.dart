@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart' hide Profile;
 
 import 'package:fluffychat/features/languages/language_model.dart';
+import 'package:fluffychat/features/subscription/pro_gift/pro_gift.dart';
 import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/routes/onboarding/account_updater.dart';
 import 'package:fluffychat/routes/onboarding/avatar_provider.dart';
@@ -133,4 +134,9 @@ class _TrialShown implements TrialInfoProvider {
 
   @override
   Future<void> setShowedTrialPage() async {}
+  @override
+  List<ProGift> get proGiftsToAnnounce => const [];
+
+  @override
+  Future<void> markProGiftsAnnounced(List<ProGift> gifts) async {}
 }

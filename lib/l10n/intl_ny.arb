@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-23 12:48:43.792623",
+    "@@last_modified": "2026-12-23 14:05:35.435615",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Kuyang'ana mayankho",
     "activitySummaryWritingFeedback": "Kulemba ndemanga",
     "courseLanguageLocked": "Ophunzira alowa nawo maphunzirowa, kotero dongosolo lake likhoza kusinthidwa kukhala lina la chilankhulo chomwecho.",
-    "courseLanguageLockedTo": "Ophunzira alowa nawo maphunzirowa, kotero mapulani a {language} okha ndi omwe akuwonetsedwa."
+    "courseLanguageLockedTo": "Ophunzira alowa nawo maphunzirowa, kotero mapulani a {language} okha ndi omwe akuwonetsedwa.",
+    "proGiftTitle": "Muli ndi Pro!",
+    "proGiftFromTeacher": "Mphatso yochokera kwa mphunzitsi wanu",
+    "proGiftFromPangeaChat": "Mphatso yochokera ku Pangea Chat",
+    "proGiftUntil": "Yanu mpaka {date}",
+    "proGiftNoEnd": "Yanu mpaka kalekale, yopanda tsiku lotha"
 }

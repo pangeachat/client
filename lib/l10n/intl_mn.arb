@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-23 12:48:42.769356",
+    "@@last_modified": "2026-12-23 14:05:33.875946",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Хариултыг шалгаж байна",
     "activitySummaryWritingFeedback": "Санал хүсэлт бичиж байна",
     "courseLanguageLocked": "Энэ хичээлд оюутнууд нэгдсэн тул хичээлийн төлөвлөгөөг зөвхөн ижил хэл дээрх өөр төлөвлөгөөгөөр өөрчлөх боломжтой.",
-    "courseLanguageLockedTo": "Энэ хичээлд оюутнууд нэгдсэн тул зөвхөн {language} төлөвлөгөөнүүдийг харуулна."
+    "courseLanguageLockedTo": "Энэ хичээлд оюутнууд нэгдсэн тул зөвхөн {language} төлөвлөгөөнүүдийг харуулна.",
+    "proGiftTitle": "Та Pro эрхтэй боллоо!",
+    "proGiftFromTeacher": "Багшаас тань бэлэг",
+    "proGiftFromPangeaChat": "Pangea Chat-аас бэлэг",
+    "proGiftUntil": "{date} хүртэл таны өмч",
+    "proGiftNoEnd": "Хугацаагүйгээр таны өмч"
 }

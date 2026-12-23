@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-23 12:48:40.599261",
+    "@@last_modified": "2026-12-23 14:05:31.156991",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10822,5 +10822,10 @@
     "activitySummaryCheckingAnswers": "解答を確認中",
     "activitySummaryWritingFeedback": "フィードバックを作成中",
     "courseLanguageLocked": "このコースにはすでに生徒が参加しているため、プランは同じ言語の別のプランにのみ変更できます。",
-    "courseLanguageLockedTo": "このコースにはすでに生徒が参加しているため、{language}のプランのみが表示されます。"
+    "courseLanguageLockedTo": "このコースにはすでに生徒が参加しているため、{language}のプランのみが表示されます。",
+    "proGiftTitle": "Proをご利用いただけます！",
+    "proGiftFromTeacher": "先生からのプレゼント",
+    "proGiftFromPangeaChat": "Pangea Chatからのプレゼント",
+    "proGiftUntil": "{date}まで有効",
+    "proGiftNoEnd": "期限なしでご利用いただけます"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-23 12:48:37.647081",
+    "@@last_modified": "2026-12-23 14:05:27.630342",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10059,5 +10059,10 @@
     "activitySummaryCheckingAnswers": "Erantzunak egiaztatzen",
     "activitySummaryWritingFeedback": "Iritzia idazten",
     "courseLanguageLocked": "Ikasleak batu dira ikastaro honetara, beraz, bere plana hizkuntza bereko beste batera bakarrik alda daiteke.",
-    "courseLanguageLockedTo": "Ikasleak batu dira ikastaro honetara, beraz, {language} planak bakarrik erakusten dira."
+    "courseLanguageLockedTo": "Ikasleak batu dira ikastaro honetara, beraz, {language} planak bakarrik erakusten dira.",
+    "proGiftTitle": "Pro duzu!",
+    "proGiftFromTeacher": "Zure irakaslearen opari bat",
+    "proGiftFromPangeaChat": "Pangea Chat-en opari bat",
+    "proGiftUntil": "Zurea {date} arte",
+    "proGiftNoEnd": "Zurea da, amaiera datarik gabe"
 }

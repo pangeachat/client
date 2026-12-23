@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-23 12:48:42.474186",
+    "@@last_modified": "2026-12-23 14:05:33.763108",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "उत्तरे तपासत आहे",
     "activitySummaryWritingFeedback": "अभिप्राय लिहित आहे",
     "courseLanguageLocked": "विद्यार्थ्यांनी हा कोर्स जॉईन केला आहे, त्यामुळे त्याचा प्लॅन फक्त त्याच भाषेतील दुसऱ्या प्लॅनमध्ये बदलला जाऊ शकतो.",
-    "courseLanguageLockedTo": "विद्यार्थ्यांनी हा कोर्स जॉईन केला आहे, त्यामुळे फक्त {language} प्लॅन दाखवले आहेत."
+    "courseLanguageLockedTo": "विद्यार्थ्यांनी हा कोर्स जॉईन केला आहे, त्यामुळे फक्त {language} प्लॅन दाखवले आहेत.",
+    "proGiftTitle": "तुमच्याकडे प्रो आहे!",
+    "proGiftFromTeacher": "तुमच्या शिक्षकांकडून भेट",
+    "proGiftFromPangeaChat": "पँजिया चॅटकडून भेट",
+    "proGiftUntil": "{date} पर्यंत तुमचे",
+    "proGiftNoEnd": "कोणत्याही अंतिम मुदतीशिवाय, कायमचे तुमचे"
 }

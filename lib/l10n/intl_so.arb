@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-23 12:48:45.203185",
+    "@@last_modified": "2026-12-23 14:05:37.704579",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2701,5 +2701,10 @@
     "activitySummaryCheckingAnswers": "Hubinta jawaabaha",
     "activitySummaryWritingFeedback": "Qorista jawaab celinta",
     "courseLanguageLocked": "Ardaydu waxay ku biireen koorsadan, sidaa darteed qorshaheeda waxa kaliya oo loo beddeli karaa mid kale oo isku luqad ah.",
-    "courseLanguageLockedTo": "Ardaydu waxay ku biireen koorsadan, sidaa darteed waxa la soo bandhigayaa oo kaliya qorshayaasha {language}."
+    "courseLanguageLockedTo": "Ardaydu waxay ku biireen koorsadan, sidaa darteed waxa la soo bandhigayaa oo kaliya qorshayaasha {language}.",
+    "proGiftTitle": "Waxaad haysataa Pro!",
+    "proGiftFromTeacher": "Hadiyad ka timid macallinkaaga",
+    "proGiftFromPangeaChat": "Hadiyad ka timid Pangea Chat",
+    "proGiftUntil": "Adigaa leh ilaa {date}",
+    "proGiftNoEnd": "Adigaa leh, oo aan lahayn taariikh dhammaad ah"
 }

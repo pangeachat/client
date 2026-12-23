@@ -24,6 +24,7 @@ import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/courses_list_client_extension.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/student_invitations/pending_claims_consumer.dart';
+import 'package:fluffychat/features/subscription/pro_gift/pro_gift_announcer.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/course_avatar.dart';
 import 'package:fluffychat/pangea/common/widgets/invited_course_badge.dart';
@@ -446,6 +447,10 @@ class WorkspaceShell extends StatelessWidget {
                 /// Headless: after sign-in, opens a ferried seat invitation
                 /// and shows the outcome (SPEC §4 Student).
                 PendingClaimsConsumer(uri: state.uri),
+
+                /// Headless: tells an account once that it was given Pro,
+                /// over the app, so never during onboarding.
+                const ProGiftAnnouncer(),
 
                 /// Headless: asks an account with no role for one, once the
                 /// shell is up, so never during onboarding.
