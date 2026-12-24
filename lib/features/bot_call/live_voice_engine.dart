@@ -62,9 +62,6 @@ abstract class LiveVoiceEngine {
   /// commit, so the model transcribes it.
   void commit() => send({'type': 'input_audio_buffer.commit'});
 
-  /// Asks the model for one spoken reply.
-  void createResponse() => send({'type': 'response.create'});
-
   /// Mutes or unmutes the microphone.
   void setMuted(bool muted);
 

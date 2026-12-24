@@ -27,7 +27,6 @@ class OnboardingStepView extends StatelessWidget {
   final bool hasNextStep;
   final VoidCallback forward;
   final VoidCallback skip;
-  final VoidCallback updateNavigationButton;
 
   const OnboardingStepView({
     super.key,
@@ -37,7 +36,6 @@ class OnboardingStepView extends StatelessWidget {
     required this.hasNextStep,
     required this.forward,
     required this.skip,
-    required this.updateNavigationButton,
   });
 
   @override

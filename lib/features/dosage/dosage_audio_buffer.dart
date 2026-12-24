@@ -282,7 +282,9 @@ class DosageAudioBuffer {
     if (inFlight != null) {
       try {
         await inFlight;
-      } catch (_) {}
+      } catch (_) {
+        // silent-ok: whoever started that flush receives its failure.
+      }
     }
     await (_closing[userId] ??= () async {
       try {

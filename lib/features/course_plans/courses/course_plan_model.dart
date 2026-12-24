@@ -86,9 +86,6 @@ class CoursePlanModel {
   LanguageModel? get targetLanguageModel =>
       PLanguageStore.byLangCode(targetLanguage);
 
-  LanguageModel? get baseLanguageModel =>
-      PLanguageStore.byLangCode(languageOfInstructions);
-
   String get targetLanguageDisplay =>
       targetLanguageModel?.langCode.toUpperCase() ??
       targetLanguage.toUpperCase();

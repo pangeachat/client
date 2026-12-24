@@ -33,8 +33,8 @@ extension StringColor on String {
   ];
 
   // Name text (lightness, alpha) per bucket. Kept buckets carry exactly the
-  // pre-tuning values of [color] / [lightColorText] / [darkColor]; failing
-  // buckets go solid: alpha 1.0 at L 0.20 (light theme) / 0.80 (dark theme).
+  // pre-tuning values; failing buckets go solid: alpha 1.0 at L 0.20 (light
+  // theme) / 0.80 (dark theme).
   static const List<(double, double)> _timelineNameLight = [
     (0.30, 0.75), (0.20, 1.0), (0.20, 1.0), (0.20, 1.0), // buckets 0-3
     (0.20, 1.0), (0.20, 1.0), (0.20, 1.0), (0.20, 1.0), // buckets 4-7
@@ -65,12 +65,6 @@ extension StringColor on String {
   }
 
   Color get color => _cached(0.75, 0.3);
-
-  Color get darkColor => _cached(0.75, 0.2);
-
-  Color get lightColorText => _cached(0.75, 0.7);
-
-  Color get lightColorAvatar => _cached(0.75, 0.45);
 
   /// Avatar fallback fill carrying a white initial, light theme.
   Color get avatarColorLight =>

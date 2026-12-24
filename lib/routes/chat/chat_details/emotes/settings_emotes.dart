@@ -298,13 +298,6 @@ class EmotesSettingsController extends State<EmotesSettings> {
     setState(() {});
   }
 
-  void saveAction() async {
-    await save(context);
-    setState(() {
-      showSave = false;
-    });
-  }
-
   void createStickers() async {
     final pickedFiles = await selectFiles(
       context,

@@ -94,10 +94,6 @@ abstract class PanelAllocator {
   /// Gap between two adjacent panels in the same column.
   static const double panelGap = 16.0;
 
-  /// Max width of an opaque detail/canvas (chat, course) — the map peeks beyond.
-  /// The route-driven center detail caps to this.
-  static const double detailMax = 720.0;
-
   /// Default nav-rail width in column mode (caller may override).
   static const double defaultRailWidth = 73.0;
 

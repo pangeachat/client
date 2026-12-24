@@ -319,23 +319,6 @@ class ActivityPlanModel {
   Set<String> get vocabLemmas =>
       vocab.map((v) => v.lemma.toLowerCase()).toSet();
 
-  String get vocabString {
-    final List<String> vocabList = [];
-    String vocabString = "";
-    // cycle through vocab with index
-    for (var i = 0; i < vocab.length; i++) {
-      // if the lemma appears more than once in the vocab list, show the pos
-      // vocab is a wrapped list of string, separated by commas
-      final v = vocab[i];
-      final bool showPos =
-          vocab.where((vocab) => vocab.lemma == v.lemma).length > 1;
-      vocabString +=
-          '${v.lemma}${showPos ? ' (${v.pos})' : ''}${i + 1 < vocab.length ? ', ' : ''}';
-      vocabList.add("${v.lemma}${showPos ? ' (${v.pos})' : ''}");
-    }
-    return vocabString;
-  }
-
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;

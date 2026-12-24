@@ -9,7 +9,6 @@ import 'package:fluffychat/features/course_plans/courses/course_plan_room_extens
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
-import 'package:fluffychat/routes/world/world_map_search_overlay.dart';
 import 'package:fluffychat/routes/world/world_map_signals.dart';
 
 /// Whether the learner has a saved session of a map activity — the completed
@@ -142,24 +141,6 @@ extension WorldMapClientExtension on Client {
       ownRoleArchived: r.hasArchivedActivity,
     ),
   );
-
-  Map<String, MapCompletionFilter> get activityCompletionStatuses {
-    final facts = <ActivityCompletionFacts>[];
-    for (final room in rooms) {
-      final activityId = room.activityId;
-      if (activityId == null) continue;
-
-      final role = room.ownRole;
-      if (role == null) continue;
-
-      facts.add((
-        activityId: activityId,
-        totalGoals: role.allGoals.length,
-        collectedGoals: room.ownCompletedGoals.length,
-      ));
-    }
-    return WorldMapSignalUtils.reduceActivityCompletions(facts);
-  }
 
   /// A discussion room gives no fact here: its pin's state comes from the
   /// learner's standing in the course on show only

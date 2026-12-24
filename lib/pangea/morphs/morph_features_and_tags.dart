@@ -164,8 +164,6 @@ class MorphFeatureTags {
   GrammarTag? getTag(String tag) =>
       tags.firstWhereOrNull((t) => t.value.toLowerCase() == tag.toLowerCase());
 
-  List<String> get tagValues => tags.map((t) => t.value).toList();
-
   /// This feature's tags as construct ids, in display order — the analytics
   /// row's chips, and the ids the row's roving focus group is keyed by.
   List<ConstructIdentifier> get constructIds => [

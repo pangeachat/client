@@ -1,5 +1,4 @@
 import 'package:fluffychat/features/user/user_constants.dart';
-import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/routes/settings/settings_learning/gender_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -14,20 +13,6 @@ mixin BaseRequestModel {
 
   /// User's CEFR proficiency level (defaults to "pre_a1")
   String get userCefr;
-
-  /// Convert to JSON map with common fields
-  Map<String, dynamic> toBaseJson() => {
-    ModelKey.userL1: userL1,
-    ModelKey.userL2: userL2,
-    UserConstants.cefrLevel: userCefr,
-    UserConstants.userGender: MatrixState
-        .pangeaController
-        .userController
-        .profile
-        .userSettings
-        .gender
-        .string,
-  };
 
   /// Injects user context (CEFR level, gender) into a request body.
   /// Safely handles cases where MatrixState is not yet initialized.

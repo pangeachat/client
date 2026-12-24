@@ -208,13 +208,6 @@ class GoogleAnalytics {
     logEvent('message_translate');
   }
 
-  static void createClass(String className, String classCode) {
-    logEvent(
-      'create_class',
-      parameters: {'name': className, 'group_id': classCode},
-    );
-  }
-
   static void createChat(String newChatRoomId) {
     logEvent('create_chat', parameters: {"chat_id": newChatRoomId});
   }
@@ -222,13 +215,6 @@ class GoogleAnalytics {
   static void addParent(String chatRoomId, String classCode) {
     logEvent(
       'add_room_to_class',
-      parameters: {"chat_id": chatRoomId, 'group_id': classCode},
-    );
-  }
-
-  static void removeChatFromClass(String chatRoomId, String classCode) {
-    logEvent(
-      'remove_room_from_class',
       parameters: {"chat_id": chatRoomId, 'group_id': classCode},
     );
   }

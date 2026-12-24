@@ -63,17 +63,6 @@ enum ConstructLevelEnum {
     }
   }
 
-  String get xpString {
-    switch (this) {
-      case ConstructLevelEnum.flowers:
-        return ">$kXpForFlower";
-      case ConstructLevelEnum.greens:
-        return ">$kXpForGreens";
-      case ConstructLevelEnum.seeds:
-        return "<$kXpForGreens";
-    }
-  }
-
   int get xpNeeded {
     switch (this) {
       case ConstructLevelEnum.flowers:

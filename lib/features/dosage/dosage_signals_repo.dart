@@ -71,7 +71,7 @@ class DosageAudioPostResult {
 ///  * **Non-blocking / never throws.** Every failure path is swallowed and, at
 ///    most, logged at warning. Callers fire-and-forget; a failed POST can never
 ///    surface to the user or break the send / analytics / activity flow.
-///  * **Ships dark, triple-gated.** A no-op unless [Environment.analyticsDualWriteEnabled]
+///  * **Off by default, on in staging and production.** A no-op unless [Environment.analyticsDualWriteEnabled]
 ///    AND [Environment.dosageSignalsEnabled] are set AND [Environment.teacherBffApi]
 ///    is configured. Dosage rides the same BFF door as the analytics dual-write,
 ///    so it inherits that flag plus its own.

@@ -137,6 +137,7 @@ class DosageAudioSignals {
           s: s,
           level: SentryLevel.warning,
           data: const {"signal": "voice-message"},
+          // silent-ok: this is the error report itself failing.
         ).catchError((_) {}),
       );
     }
@@ -192,6 +193,7 @@ class DosageAudioSignals {
           s: s,
           level: SentryLevel.warning,
           data: const {"signal": "call-time"},
+          // silent-ok: this is the error report itself failing.
         ).catchError((_) {}),
       );
     }
@@ -281,6 +283,7 @@ class DosageAudioSignals {
           s: s,
           level: SentryLevel.warning,
           data: {"category": category.wireName},
+          // silent-ok: this is the error report itself failing.
         ).catchError((_) {}),
       );
     }

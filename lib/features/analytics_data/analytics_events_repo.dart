@@ -23,7 +23,7 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 ///  * **Non-blocking / never throws.** Every failure path is swallowed and, at
 ///    most, logged. A dual-write failure must never surface to the user or break
 ///    the normal analytics/Matrix flow. Callers can fire-and-forget.
-///  * **Ships dark.** A no-op unless BOTH [Environment.analyticsDualWriteEnabled]
+///  * **Off by default, on in staging and production.** A no-op unless BOTH [Environment.analyticsDualWriteEnabled]
 ///    is set AND [Environment.teacherBffApi] is configured. Either being unset
 ///    means the POST is skipped entirely.
 ///  * **Contract-exact body.** The wire body is exactly

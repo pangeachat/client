@@ -121,7 +121,9 @@ void notificationTapBackground(
     for (final c in clients) {
       try {
         await c.dispose(closeDatabase: false);
-      } catch (_) {}
+      } catch (_) {
+        // silent-ok: the isolate is ending and takes the client with it.
+      }
     }
     pushIsolateReceivePort.sendPort.send('DONE');
     IsolateNameServer.removePortNameMapping(AppConfig.pushIsolatePortName);
