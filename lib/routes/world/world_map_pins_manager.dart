@@ -156,6 +156,10 @@ class WorldMapPinsManager {
   /// put its pins on the map.
   Object? _courseLoad;
 
+  /// Counts the world reads, and the latest one whose answer reached the map.
+  int _worldLoads = 0;
+  int _worldLoadShown = 0;
+
   /// Repeats the read behind [_pins] while its cards are being translated.
   PendingTranslationReread<Object>? _translationReread;
 
@@ -942,6 +946,7 @@ class WorldMapPinsManager {
     // one answers, since its pins stay if this read fails.
     if (_courseLoad != null) _translationReread?.cancel();
     _courseLoad = null;
+    final load = ++_worldLoads;
     final pins = (await ActivityMapRepo.bboxPins(
       bounds: bounds,
       l2: l2,
@@ -954,6 +959,10 @@ class WorldMapPinsManager {
     // viewport, and the next camera settle refetches. Only a successful empty
     // list means the viewport is genuinely empty, and that still clears.
     if (pins == null || _courseLoad != null) return;
+    // A slow answer for a viewport the learner has since moved on from must
+    // not replace the newer one, nor keep being read again.
+    if (load < _worldLoadShown) return;
+    _worldLoadShown = load;
     _pins = _worldPins(pins);
     _translationReread?.cancel();
     _translationReread = PendingTranslationReread<List<QuestActivityCard>>(

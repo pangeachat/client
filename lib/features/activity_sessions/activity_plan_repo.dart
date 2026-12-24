@@ -764,7 +764,12 @@ class ActivityPlanRepo
     }
     // Declines WITHOUT parking: a saturated backlog is a statement about the
     // queue, not about this key, so the next frame must be free to re-offer it.
-    if (_queued.length >= _maxQueued) return false;
+    if (_queued.length >= _maxQueued) {
+      // Nor does it spend the once-per-session revalidate on a call that
+      // never fetched.
+      if (doRevalidate) _revalidated.remove(key);
+      return false;
+    }
     // PARK BEFORE THE I/O, not after it resolves. Every failure mode — 429,
     // 5xx, network, timeout, a `.plan` mapping throw, and anything added
     // later — is covered by this single line, because it does not depend on
@@ -880,6 +885,7 @@ class ActivityPlanRepo
         for (final item in _queued) {
           _hydrating.remove(item.key);
           _nextAttempt.remove(item.key);
+          if (item.forceRefresh) _revalidated.remove(item.key);
         }
         _queued.clear();
         return;

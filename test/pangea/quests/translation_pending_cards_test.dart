@@ -51,6 +51,9 @@ void main() {
   /// Reads, counted from 1, the server refuses with this `Retry-After`.
   late Map<int, int> refused;
 
+  /// Reads, counted from 1, the server takes this long to answer.
+  late Map<int, Duration> slow;
+
   setUpAll(() async {
     final tempDir = await Directory.systemTemp.createTemp('translation_cards');
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -75,6 +78,7 @@ void main() {
     questReads = 0;
     translatedFrom = 2;
     refused = {};
+    slow = {};
     client = await getTestClient();
     QuestRepo.debugDisplayL1 = 'es';
     // The real read waits on storage, which a fake clock cannot advance.
@@ -125,6 +129,7 @@ void main() {
     if (refused[read] case final retryAfter?) {
       return http.Response('{}', 429, headers: {'retry-after': '$retryAfter'});
     }
+    if (slow[read] case final wait?) await Future<void>.delayed(wait);
     final done = translatedFrom != null && read >= translatedFrom!;
     final text = {
       'activity_id': 'a1',
@@ -179,11 +184,12 @@ void main() {
   const oneInterval = Duration(seconds: 15);
   const longAfter = Duration(minutes: 10);
 
-  void loadWorld(WorldMapPinsManager map) => map.loadWorldScopedPins(
-    bounds: LatLngBounds(const LatLng(0, 0), const LatLng(1, 1)),
-    l2: 'de',
-    l1: 'es',
-  );
+  void loadWorld(WorldMapPinsManager map, {double north = 1}) =>
+      map.loadWorldScopedPins(
+        bounds: LatLngBounds(const LatLng(0, 0), LatLng(north, 1)),
+        l2: 'de',
+        l1: 'es',
+      );
 
   group('the world map', () {
     test('shows a translation once a re-read has it, then stops', () {
@@ -202,6 +208,21 @@ void main() {
         expect(activityReads, hasLength(2));
         expect(activityReads[1], activityReads[0]);
       });
+    });
+
+    test('a late answer for a viewport moved on from is not read again', () {
+      translatedFrom = 99;
+      slow = {1: const Duration(seconds: 5)};
+      onFakeClock((async) {
+        final map = WorldMapPinsManager();
+        loadWorld(map);
+        loadWorld(map, north: 2);
+        async.elapse(settle + oneInterval + oneInterval);
+        map.dispose();
+      });
+      expect(activityReads, hasLength(4));
+      expect(activityReads[1], isNot(activityReads[0]));
+      expect(activityReads.sublist(2), everyElement(activityReads[1]));
     });
 
     test('a server that does not send the flag is read once', () {
@@ -437,6 +458,21 @@ void main() {
         expect(await draw(listed('p2', translated)), original);
         expect(planReads, hasLength(2));
         expect(await draw(listed('p2', translated)), translated);
+      });
+    });
+
+    test('keeps its second read when a 429 drops it before it is sent', () {
+      return onServer(() async {
+        await draw(listed('p4', original, pending: true));
+
+        WorldMapPinsManager.largeCardPlan(listed('p4', translated));
+        ActivityPlanRepo.instance.rateLimitedForTesting();
+        await landed();
+        expect(planReads, hasLength(1));
+
+        RateLimitPause.choreoReads.reset();
+        await draw(listed('p4', translated));
+        expect(planReads, hasLength(2));
       });
     });
 
