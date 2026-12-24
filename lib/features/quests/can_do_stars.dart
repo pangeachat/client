@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:fluffychat/features/analytics/xp_values.dart';
-import 'package:fluffychat/features/quests/can_do_merges.dart';
 import 'package:fluffychat/features/quests/can_do_totals.dart';
 import 'package:fluffychat/features/quests/course_progress_event.dart';
 
@@ -24,34 +23,13 @@ class CanDoBest {
 /// analytics room. A course's Can-Do is complete once the best XP here
 /// reaches the number the course asks for now (#10086), and stars are counted
 /// from it whatever any course asks for.
-///
-/// Can-Dos merged into one ([merges]) read as that one, at the highest of each
-/// number any of them holds. Their own entries stay as they were saved, so
-/// without the merges none reads lower than it did.
 class CanDoStars {
-  /// Each entry by the id it was saved under.
+  /// The learner's best by Can-Do id.
   final Map<String, CanDoBest> canDos;
 
-  final CanDoMerges merges;
+  const CanDoStars(this.canDos);
 
-  /// [canDos] read through [merges].
-  final Map<String, CanDoBest> _current;
-
-  const CanDoStars._(this.canDos, this.merges, this._current);
-
-  factory CanDoStars(
-    Map<String, CanDoBest> canDos, {
-    CanDoMerges merges = CanDoMerges.none,
-  }) {
-    final current = <String, CanDoBest>{};
-    for (final MapEntry(:key, :value) in canDos.entries) {
-      final id = merges.currentOf(key);
-      current[id] = current[id]?._raisedTo(value) ?? value;
-    }
-    return CanDoStars._(canDos, merges, current);
-  }
-
-  static const CanDoStars none = CanDoStars._({}, CanDoMerges.none, {});
+  static const CanDoStars none = CanDoStars({});
 
   static const _canDosKey = 'can_dos';
   static const _bestXpKey = 'best_xp';
@@ -59,10 +37,7 @@ class CanDoStars {
 
   /// Null when [json] isn't a record: it is read from room state another
   /// device may have written. An entry that can't be read is left out.
-  static CanDoStars? fromJson(
-    Map<String, Object?> json, {
-    CanDoMerges merges = CanDoMerges.none,
-  }) {
+  static CanDoStars? fromJson(Map<String, Object?> json) {
     final canDos = json[_canDosKey];
     if (canDos is! Map) return null;
     return CanDoStars({
@@ -72,7 +47,7 @@ class CanDoStars {
             bestXp: _intOf(value[_bestXpKey]),
             stars: _intOf(value[_starsKey]),
           ),
-    }, merges: merges);
+    });
   }
 
   static int _intOf(Object? value) => value is num ? value.toInt() : 0;
@@ -84,14 +59,12 @@ class CanDoStars {
     },
   };
 
-  int bestXpOf(String canDoId) => _bestOf(canDoId)?.bestXp ?? 0;
+  int bestXpOf(String canDoId) => canDos[canDoId]?.bestXp ?? 0;
 
-  int starsOf(String canDoId) => _bestOf(canDoId)?.stars ?? 0;
-
-  CanDoBest? _bestOf(String canDoId) => _current[merges.currentOf(canDoId)];
+  int starsOf(String canDoId) => canDos[canDoId]?.stars ?? 0;
 
   /// The learner's stars in the language: every Can-Do's together.
-  int get total => _current.values.fold(0, (sum, best) => sum + best.stars);
+  int get total => canDos.values.fold(0, (sum, best) => sum + best.stars);
 
   /// This record and [other] taking the higher of each number.
   CanDoStars mergedWith(CanDoStars? other) => other == null
@@ -100,7 +73,7 @@ class CanDoStars {
           ...canDos,
           for (final MapEntry(:key, :value) in other.canDos.entries)
             key: canDos[key]?._raisedTo(value) ?? value,
-        }, merges: merges);
+        });
 
   /// Whether any number here is higher than [other]'s.
   bool isAbove(CanDoStars? other) => canDos.entries.any(
@@ -122,20 +95,15 @@ class CanDoStars {
     required CanDoTotals totals,
     required Iterable<CourseProgressEvent> courseRecords,
   }) {
-    final merges = totals.merges;
-    final held = stored == null
-        ? null
-        : CanDoStars(stored.canDos, merges: merges);
     final ids = {
-      ...?held?._current.keys,
+      ...?stored?.canDos.keys,
       ...totals.canDoIds,
-      for (final record in courseRecords)
-        ...record.canDos.keys.map(merges.currentOf),
+      for (final record in courseRecords) ...record.canDos.keys,
     };
     return CanDoStars({
-      ...?held?.canDos,
-      for (final id in ids) id: ?_bestNow(id, held, totals, courseRecords),
-    }, merges: merges);
+      ...?stored?.canDos,
+      for (final id in ids) id: ?_bestNow(id, stored, totals, courseRecords),
+    });
   }
 
   static CanDoBest? _bestNow(
@@ -144,14 +112,12 @@ class CanDoStars {
     CanDoTotals totals,
     Iterable<CourseProgressEvent> courseRecords,
   ) {
-    final merges = totals.merges;
-    final kept = stored?._bestOf(id);
+    final kept = stored?.canDos[id];
     var bestXp = max(totals.xpOf(id).total, kept?.bestXp ?? 0);
     var completed = false;
     for (final (record, entry) in [
       for (final record in courseRecords)
-        for (final MapEntry(:key, :value) in record.canDos.entries)
-          if (merges.currentOf(key) == id) (record, value),
+        if (record.canDos[id] case final entry?) (record, entry),
     ]) {
       bestXp = max(bestXp, entry.bestXp ?? 0);
       if (kept != null) continue;
@@ -164,8 +130,7 @@ class CanDoStars {
     if (kept == null && bestXp <= 0) return null;
     completed |= totals.courses.any(
       (course) =>
-          bestXp >= course.xpToComplete &&
-          course.orderedLoIds.any((loId) => merges.currentOf(loId) == id),
+          bestXp >= course.xpToComplete && course.orderedLoIds.contains(id),
     );
     return CanDoBest(
       bestXp: bestXp,

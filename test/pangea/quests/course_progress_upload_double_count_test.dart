@@ -33,7 +33,6 @@ import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
-import 'package:fluffychat/features/quests/repo/can_do_merges_repo.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
@@ -100,7 +99,6 @@ void main() {
     FakeMatrixApi.calledEndpoints.clear();
     QuestRepo.resetOutlineCacheForTest();
     QuestRepo.debugDisplayL1 = 'en';
-    CanDoMergesRepo.debugReadRows = () async => const [];
     QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
         Result.value(_outline());
     _registerCourse(client);
@@ -146,7 +144,6 @@ void main() {
     cache.clear();
     QuestRepo.debugBuildOutline = null;
     QuestRepo.debugDisplayL1 = null;
-    CanDoMergesRepo.resetForTest();
     QuestRepo.resetOutlineCacheForTest();
     await client.dispose();
   });
