@@ -1,11 +1,11 @@
 ---
 applyTo: ""
-description: "Which platforms a client change can break, and so which labels an issue's TO TEST items for a person get."
+description: "Which platforms a client change can break, and so which platforms the developer ticks on an issue whose TO TEST has items for a person."
 ---
 
 # QA Platform Labeling (Client)
 
-When a client issue's `TO TEST` has items for a person, the developer whose PR closes it ticks **Evaluated** and the platforms in the issue's TESTING PLATFORMS checklist. The org [qa-testing-process](../../../.github/.github/instructions/qa-testing-process.instructions.md) owns everything else.
+When a client issue's `TO TEST` has items for a person, the developer whose PR closes it ticks **Evaluated** and the platforms in the issue's TESTING PLATFORMS checklist. Ticking is the developer's whole part: when the issue closes, a workflow reads the ticked boxes and adds the `needs <platform> testing` labels. NEVER add those labels yourself. The org [qa-testing-process](../../../.github/.github/instructions/qa-testing-process.instructions.md) owns everything else.
 
 **INVARIANT: every unclear case resolves to more testing.** Tagged `TO TEST` items with a missing or unevaluated checklist get all four labels. NEVER change this so that ambiguity yields fewer labels.
 
