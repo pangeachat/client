@@ -103,7 +103,8 @@ extension LocalizedExceptionExtension on Object {
         case DeleteAccountError.P_FORBIDDEN:
           return L10n.of(context).noPermission;
         default:
-          return (this as DeleteAccountException).errorMessage;
+          return (this as DeleteAccountException).serverMessage ??
+              L10n.of(context).oopsSomethingWentWrong;
       }
     }
     // Pangea#
