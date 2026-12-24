@@ -51,16 +51,6 @@ class PracticeRecord {
   int get completeResponses =>
       responses.where((element) => element.isCorrect).length;
 
-  /// get the latest response index according to the response timeStamp
-  /// sort the responses by timestamp and get the index of the last response
-  PracticeExerciseRecordResponse? get latestResponse {
-    if (responses.isEmpty) {
-      return null;
-    }
-    responses.sort((a, b) => a.timestamp.compareTo(b.timestamp));
-    return responses[responses.length - 1];
-  }
-
   bool alreadyHasMatchResponse(ConstructIdentifier cId, String text) =>
       responses.any((element) => element.cId == cId && element.text == text);
 

@@ -27,7 +27,6 @@ const double tokenButtonHeight = 40.0;
 /// window or phone (#10024).
 const double shortScreenTokenButtonHeight = 30.0;
 const double tokenButtonDefaultFontSize = 10;
-const int maxEmojisPerLemma = 1;
 
 class TokenPracticeButton extends StatelessWidget {
   final PracticeController controller;

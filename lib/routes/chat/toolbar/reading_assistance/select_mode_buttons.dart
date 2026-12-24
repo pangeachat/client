@@ -185,7 +185,6 @@ class SelectModeButtons extends StatefulWidget {
 }
 
 class SelectModeButtonsState extends State<SelectModeButtons> {
-  static const double iconWidth = 36.0;
   static const double buttonSize = 40.0;
 
   /// The mode buttons the host's [config] leaves visible.

@@ -42,7 +42,6 @@ class SignupPageController extends State<SignupPage> {
 
   bool loadingSignup = false;
   bool showPassword = false;
-  bool noEmailWarningConfirmed = false;
   bool displaySecondPasswordField = false;
 
   PreviousLoginInfo? prevInfo;
@@ -113,14 +112,6 @@ class SignupPageController extends State<SignupPage> {
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  void onPasswordType(String text) {
-    if (text.length >= minPassLength && !displaySecondPasswordField) {
-      setState(() {
-        displaySecondPasswordField = true;
-      });
-    }
-  }
-
   String? password1TextFieldValidator(String? value) {
     if (value!.isEmpty) {
       return L10n.of(context).chooseAStrongPassword;
@@ -129,16 +120,6 @@ class SignupPageController extends State<SignupPage> {
       return L10n.of(
         context,
       ).pleaseChooseAtLeastChars(minPassLength.toString());
-    }
-    return null;
-  }
-
-  String? password2TextFieldValidator(String? value) {
-    if (value!.isEmpty) {
-      return L10n.of(context).repeatPassword;
-    }
-    if (value != passwordController.text) {
-      return L10n.of(context).passwordsDoNotMatch;
     }
     return null;
   }

@@ -56,10 +56,6 @@ import 'platform_infos.dart';
 
 //<GOOGLE_SERVICES>import 'package:fcm_shared_isolate/fcm_shared_isolate.dart';
 
-class NoTokenException implements Exception {
-  String get cause => 'Cannot get firebase token';
-}
-
 class BackgroundPush {
   static BackgroundPush? _instance;
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
@@ -78,12 +74,9 @@ class BackgroundPush {
         (await L10n.delegate.load(PlatformDispatcher.instance.locale));
   }
 
-  final pendingTests = <String, Completer<void>>{};
   bool firebaseEnabled = false;
 
   //<GOOGLE_SERVICES>final firebase = FcmSharedIsolate();
-
-  DateTime? lastReceivedPush;
 
   bool upAction = false;
 

@@ -23,8 +23,6 @@ abstract class PlatformInfos {
   static bool get isIOS => !kIsWeb && Platform.isIOS;
   static bool get isAndroid => !kIsWeb && Platform.isAndroid;
 
-  static bool get isCupertinoStyle => isIOS || isMacOS;
-
   static bool get isMobile => isAndroid || isIOS;
 
   /// Whether the device runs a phone or tablet system (iOS or Android),
@@ -33,9 +31,6 @@ abstract class PlatformInfos {
   static bool get isPhoneOrTabletSystem =>
       defaultTargetPlatform == TargetPlatform.iOS ||
       defaultTargetPlatform == TargetPlatform.android;
-
-  /// For desktops which don't support ChachedNetworkImage yet
-  static bool get isBetaDesktop => isWindows || isLinux;
 
   static bool get isDesktop => isLinux || isWindows || isMacOS;
 

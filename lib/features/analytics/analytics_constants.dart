@@ -6,9 +6,6 @@ class AnalyticsConstants {
   static const String emojiForGreen = "🌱";
   static const String emojiForFlower = "🌸";
   static const levelUpAudioFileName = "LevelUp_chime.mp3";
-  static const levelUpImageFileName = "LvL_Up_Full_Banner.png";
-  static const vocabIconFileName = "Vocabulary_icon.png";
-  static const morphIconFileName = "grammar_icon.png";
 
   /// Default days-since-last-used when a construct has never been practiced.
   static const int defaultDaysSinceLastUsed = 20;

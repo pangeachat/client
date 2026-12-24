@@ -16,50 +16,6 @@ class CourseFilter {
     this.exceptCefrLevel,
   });
 
-  Map<String, dynamic> get whereFilter {
-    final Map<String, dynamic> where = {};
-    int numberOfFilter = 0;
-    if (cefrLevel != null) {
-      numberOfFilter += 1;
-    }
-    if (languageOfInstructions != null) {
-      numberOfFilter += 1;
-    }
-    if (targetLanguage != null) {
-      numberOfFilter += 1;
-    }
-    if (numberOfFilter > 1) {
-      where["and"] = [];
-      if (cefrLevel != null) {
-        where["and"].add({
-          "cefrLevel": {"equals": cefrLevel!.string},
-        });
-      }
-      if (languageOfInstructions != null) {
-        where["and"].add({
-          "l1": {"equals": languageOfInstructions!.langCodeShort},
-        });
-      }
-      if (targetLanguage != null) {
-        where["and"].add({
-          "l2": {"equals": targetLanguage!.langCodeShort},
-        });
-      }
-    } else if (numberOfFilter == 1) {
-      if (cefrLevel != null) {
-        where["cefrLevel"] = {"equals": cefrLevel!.string};
-      }
-      if (languageOfInstructions != null) {
-        where["l1"] = {"equals": languageOfInstructions!.langCodeShort};
-      }
-      if (targetLanguage != null) {
-        where["l2"] = {"equals": targetLanguage!.langCodeShort};
-      }
-    }
-
-    return where;
-  }
-
   Map<String, dynamic> toJson() {
     return {
       "targetLanguage": targetLanguage?.toJson(),

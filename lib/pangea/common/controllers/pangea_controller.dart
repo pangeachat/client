@@ -244,10 +244,6 @@ class PangeaController {
     matrixState.client.addAnalyticsRoomsToSpaces();
   }
 
-  Future<void> resetAnalytics() async {
-    await _initAnalytics();
-  }
-
   Future<void> _onLanguageUpdate(LanguageUpdate update) async {
     // Both languages come off the update, which carries them already resolved.
     // `baseLang` is the L1 and `targetLang` the L2 (see [LanguageUpdate]) — this

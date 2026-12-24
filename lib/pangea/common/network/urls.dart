@@ -94,7 +94,6 @@ class PApiUrls {
       "${PApiUrls._choreoRoute}/practice";
 
   static String lemmaDictionary = "${PApiUrls._choreoRoute}/lemma_definition";
-  static String morphDictionary = "${PApiUrls._choreoRoute}/morph_meaning";
 
   static String activitySummary = "${PApiUrls._choreoRoute}/activity_summary";
 
@@ -157,15 +156,10 @@ class PApiUrls {
   static String orchestratorGoalClaim =
       "${PApiUrls._choreoRoute}/orchestrate/goal_claim";
 
-  static String tokenFeedback = "${PApiUrls._choreoRoute}/token/feedback";
   static String tokenFeedbackV2 = "${PApiUrls._choreoRoute}/token/feedback_v2";
-
-  static String morphFeaturesAndTags = "${PApiUrls._choreoRoute}/morphs";
 
   static String grammarConstructs =
       "${PApiUrls._choreoRoute}/grammar_constructs";
-  static String grammarConstructFeatures =
-      "${PApiUrls._choreoRoute}/grammar_constructs/canonical";
   static String grammarConstructMeaning =
       "${PApiUrls._choreoRoute}/grammar_constructs/meaning";
 
