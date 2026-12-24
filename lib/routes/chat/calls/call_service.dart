@@ -2769,7 +2769,9 @@ class CallService {
       // that is stuck would otherwise leave them open for as long as it hung.
       try {
         await _entering?.timeout(_settleEnterWithin);
-      } catch (_) {}
+      } catch (_) {
+        // silent-ok: the call that issued the enter handles its failure.
+      }
       // Retried here, holding the session, because releasing it first left
       // nothing to retry WITH — a later attempt would find nothing to leave and
       // report success it had not achieved. The SDK's own leave() also stops

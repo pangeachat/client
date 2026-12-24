@@ -46,6 +46,7 @@ Future<String?> getDatabaseCipher() async {
       );
     }
   } on MissingPluginException catch (e) {
+    // silent-ok: clean-up of a key that is unusable; the cause is reported below.
     const FlutterSecureStorage()
         .delete(key: _passwordStorageKey)
         .catchError((_) {});
@@ -53,6 +54,7 @@ Future<String?> getDatabaseCipher() async {
     _reportNoEncryption(e, StackTrace.current, 'missing_plugin');
     _sendNoEncryptionWarning(e);
   } catch (e, s) {
+    // silent-ok: clean-up of a key that is unusable; the cause is reported below.
     const FlutterSecureStorage()
         .delete(key: _passwordStorageKey)
         .catchError((_) {});

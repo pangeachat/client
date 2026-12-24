@@ -63,6 +63,7 @@ class SessionCallPlayerSlot<P extends Object> {
     if (!isAlive()) return;
     final previous = readShared();
     if (previous != null) {
+      // silent-ok: a player on its way out; nothing plays from it again.
       unawaited(pause(previous).catchError((_) {}));
       unawaited(dispose(previous).catchError((_) {}));
     }
@@ -112,6 +113,7 @@ class SessionCallPlayerSlot<P extends Object> {
       _player = null;
       _playerId = null;
     }
+    // silent-ok: a player on its way out; nothing plays from it again.
     unawaited(pause(player).catchError((_) {}));
     unawaited(dispose(player).catchError((_) {}));
   }

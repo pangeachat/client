@@ -250,8 +250,6 @@ class ChatEventList extends StatelessWidget {
                   onInfoTab: (_) => {},
                   // onInfoTab: controller.showEventInfo,
                   // Pangea#
-                  onMention: () => controller.sendController.text +=
-                      '${event.senderFromMemoryOrFallback.mention} ',
                   highlightMarker:
                       controller.scrollToEventIdMarker == event.eventId,
                   // #Pangea
@@ -264,7 +262,6 @@ class ChatEventList extends StatelessWidget {
                   // #Pangea
                   controller: controller,
                   isButton: event.eventId == controller.buttonEventID,
-                  canRefresh: event.eventId == controller.refreshEventID,
                   // Pangea#
                   selected: controller.selectedEvents.any(
                     (e) => e.eventId == event.eventId,
@@ -272,7 +269,6 @@ class ChatEventList extends StatelessWidget {
                   singleSelected:
                       controller.selectedEvents.singleOrNull?.eventId ==
                       event.eventId,
-                  onEdit: () => controller.editSelectedEventAction(),
                   timeline: timeline,
                   displayReadMarker:
                       i > 0 && controller.readMarkerEventId == event.eventId,

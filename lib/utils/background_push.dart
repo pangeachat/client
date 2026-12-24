@@ -717,7 +717,9 @@ class BackgroundPush {
     try {
       //<GOOGLE_SERVICES>final fcmToken = await firebase.getToken();
       //<GOOGLE_SERVICES>oldTokens.add(fcmToken);
-    } catch (_) {}
+    } catch (_) {
+      // silent-ok: no Google token means no old pusher to replace.
+    }
     await setupPusher(
       gatewayUrl: endpoint,
       token: newEndpoint,

@@ -116,6 +116,7 @@ class ConfirmedRemovedCache {
             for (final entry in _ids.entries)
               entry.key: entry.value.millisecondsSinceEpoch,
           })
+          // silent-ok: a lost write costs one repeated lookup next session.
           .catchError((_) {});
     });
   }

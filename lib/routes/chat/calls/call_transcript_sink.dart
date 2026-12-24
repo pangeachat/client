@@ -391,6 +391,7 @@ class CallTranscriptSink implements CallAudioSink {
         return _drainComplete = false;
       }
       try {
+        // silent-ok: each transcription records its own failure.
         await Future.wait(
           List.of(_running.values).map((work) => work.catchError((_) {})),
         ).timeout(left);

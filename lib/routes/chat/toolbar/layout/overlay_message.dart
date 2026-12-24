@@ -46,7 +46,6 @@ class OverlayMessage extends StatelessWidget {
   final bool isTransitionAnimation;
   final ReadingAssistanceMode? readingAssistanceMode;
   final String overlayKey;
-  final bool canRefresh;
   final bool useTokenKeys;
 
   const OverlayMessage(
@@ -62,7 +61,6 @@ class OverlayMessage extends StatelessWidget {
     this.sizeAnimation,
     this.isTransitionAnimation = false,
     this.readingAssistanceMode,
-    this.canRefresh = false,
     this.useTokenKeys = false,
     super.key,
   });

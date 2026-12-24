@@ -166,6 +166,7 @@ class DosageMessageSignals {
           s: s,
           level: SentryLevel.warning,
           data: {"roomId": roomId},
+          // silent-ok: this is the error report itself failing.
         ).catchError((_) {}),
       );
     }
