@@ -106,6 +106,12 @@ class QuestActivityCard {
   /// from the library row it was made from. Empty when not projected.
   final List<String> familyIds;
 
+  /// The text is still the original and its translation into the display
+  /// language is on its way, so a later read has it. False does not mean the
+  /// text is translated, and a server that does not send the flag reads as
+  /// false.
+  final bool translationPending;
+
   const QuestActivityCard({
     required this.activityId,
     required this.title,
@@ -123,6 +129,7 @@ class QuestActivityCard {
     this.ratingCount,
     this.originalL1,
     this.familyIds = const [],
+    this.translationPending = false,
   });
 
   /// True when [query] matches the activity's searchable text (title +
@@ -177,6 +184,7 @@ class QuestActivityCard {
         for (final id in (json['family_ids'] as List?) ?? const [])
           id as String,
       ],
+      translationPending: json['translation_pending'] == true,
     );
   }
 
@@ -216,6 +224,7 @@ class QuestActivityCard {
       ratingAverage: (json['rating_average'] as num?)?.toDouble(),
       ratingCount: json['rating_count'] as int?,
       originalL1: json['original_l1'] as String?,
+      translationPending: json['translation_pending'] == true,
     );
   }
 }

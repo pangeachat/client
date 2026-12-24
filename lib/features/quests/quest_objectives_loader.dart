@@ -14,6 +14,7 @@ import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
+import 'package:fluffychat/features/quests/repo/pending_translation_reread.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
@@ -176,6 +177,9 @@ class QuestObjectivesLoader {
   @visibleForTesting
   static Duration courseListServerReadWait = serverReadWait;
 
+  /// Repeats this page's read while its cards are being translated.
+  PendingTranslationReread<QuestOutline>? _translationReread;
+
   /// The last [loadOutline] call, kept so a display-language change can re-run
   /// exactly the read that is now stale. Null until the first load.
   _OutlineRequest? _request;
@@ -201,6 +205,7 @@ class QuestObjectivesLoader {
     _coursePlanSub?.cancel();
     _planArrivalTimer?.cancel();
     _planRecheck?.cancel();
+    _translationReread?.cancel();
     _questLoader.dispose();
     // _progression is shared across loaders — never disposed with one of them.
     _disposed = true;
@@ -724,6 +729,7 @@ class QuestObjectivesLoader {
     final loadGen = _loadGeneration;
     _planArrivalTimer?.cancel();
     _planArrivalTimer = null;
+    _translationReread?.cancel();
     _courseId = courseRoomId ?? questId;
     _rebuildSettled = false;
     _plansAwaited = null;
@@ -795,13 +801,14 @@ class QuestObjectivesLoader {
           copyRevision: rules.revision,
           activityIds: rules.activityIds,
         );
-    final outline = outlineResult.result?.forRules(rules);
+    final listing = outlineResult.result;
+    final outline = listing?.forRules(rules);
 
     // A slow read of a course this loader has since left must not replace what
     // it holds for the one it shows now.
     if (_disposed || loadGen != _loadGeneration) return;
 
-    if (outline == null) {
+    if (listing == null || outline == null) {
       _rebuildSettled = true;
       _updateQuest(
         AsyncError(outlineResult.error ?? MissingQuestException()),
@@ -814,6 +821,18 @@ class QuestObjectivesLoader {
       reportEmptyQuest(questId, courseRoomId: courseRoomId);
     }
     _updateQuest(AsyncLoaded(outline), loadGen);
+    _translationReread = PendingTranslationReread(
+      read: () => QuestRepo.rereadOutline(
+        questId,
+        courseRoomId: courseRoomId,
+        courseLoIds: courseLoIds,
+        copyRevision: rules.revision,
+        activityIds: rules.activityIds,
+      ),
+      isPending: (listing) => listing.translationPending,
+      onRead: (listing) =>
+          _updateQuest(AsyncLoaded(listing.forRules(rules)), loadGen),
+    )..follow(listing);
 
     try {
       if (courseRoomId != null) {
