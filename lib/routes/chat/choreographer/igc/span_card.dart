@@ -14,6 +14,7 @@ import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/pangea/common/widgets/choice_array.dart';
 import 'package:fluffychat/pangea/common/widgets/feedback_dialog.dart';
 import 'package:fluffychat/routes/chat/choreographer/assistance_state_enum.dart';
@@ -242,7 +243,7 @@ class SpanCardState extends State<SpanCard> {
         e: e,
         s: s,
         level: SentryLevel.warning,
-        data: {"match": match.toJson()},
+        data: {"match": ReportData.scrub(match.toJson())},
       );
       _choreographer.clearMatches(e);
       return;

@@ -6,6 +6,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/routes/chat/calls/call_notification.dart';
 import 'package:fluffychat/routes/chat/calls/call_record.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
@@ -49,7 +50,7 @@ extension PangeaEvent on Event {
     if (type != EventTypes.Message || messageType != MessageTypes.Audio) {
       ErrorHandler.logError(
         e: "Event is not an audio message",
-        data: {"event": toJson()},
+        data: {"event": ReportData.scrub(toJson())},
       );
       return null;
     }
