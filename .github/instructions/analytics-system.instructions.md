@@ -25,7 +25,7 @@ The more of the work the learner did, the more a use pays (`pointValue`).
 - Giving a word an emoji earns once per word. Looking up a new word earns a little, no more than accepting a translation.
 - Each activity goal met earns too, more on a harder level ([what a goal pays](../../../.github/.github/instructions/can-do-progress.instructions.md#what-a-goal-pays)). It belongs to no word, so the cap on a word's XP does not apply.
 
-**Intended — not yet implemented** ([.github#1080](https://github.com/pangeachat/.github/issues/1080)). Alongside tokenization, a basic check runs on every message in the languages where it has tested accurate. It flags only when very sure, because wrongly flagging a correct message is worse than missing an error. A flagged message earns no XP until the learner taps the flag and chooses:
+**Intended — not yet implemented** ([.github#1080](https://github.com/pangeachat/.github/issues/1080)). The [check that keeps doubtful messages out of practice](practice-targets.instructions.md#which-messages-practice-shows) could also flag a message to its writer, only when very sure, because wrongly flagging a correct message is worse than missing an error. A flagged message earns no XP until the learner taps the flag and chooses:
 
 - **It's correct:** it earns in full, and the choice is recorded for review.
 - **Fix it myself:** the learner edits it and it is checked again. If it passes, it earns in full.
