@@ -11,6 +11,18 @@ import 'package:fluffychat/widgets/matrix.dart';
 import '../../utils/test_client.dart';
 import '../fake_matrix.dart';
 
+/// #8327 — a `coursepage:<page>` panel reads its space id from `?c=`, and
+/// [LeftPanelRoomDetailsSubpage] hands it straight to the page with no
+/// room-existence gate of its own. A stale or hand-edited id (e.g.
+/// `?c=!fakecourseId&left=coursepage:invite`) therefore reaches the page's own
+/// "oops, something went wrong" state, which used to render a bare app bar with
+/// no leading control — stranding the learner on a panel they could not close.
+/// Each error state now carries the panel's injected close control, the same
+/// fix the course card got in #8322 and [LeftPanelRoomSubpage] in #7746.
+///
+/// The `room:<id>/...` path needs no equivalent test: [LeftPanelRoomSubpage]
+/// intercepts an unresolvable room with its own #7746 empty state before any
+/// of these pages build.
 void main() {
   late Client client;
 

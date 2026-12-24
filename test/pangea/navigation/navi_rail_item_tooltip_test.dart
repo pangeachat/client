@@ -11,6 +11,14 @@ import 'package:fluffychat/widgets/navi_rail_item.dart';
 import '../../utils/test_client.dart';
 import '../fake_matrix.dart';
 
+/// #8215: a bare [Tooltip] shows the moment the pointer enters, so items
+/// sweeping under the cursor while the rail scrolls each spawned a tooltip
+/// and made the scroll jitter. The rail item's tooltip must sit out a brief
+/// scroll sweep but still appear on an intentional hover.
+///
+/// #8857: once a tooltip has shown, scrolling on carries it up under the
+/// cursor, where a [Tooltip]'s overlay swallowed the scroll. The rail item's
+/// label must pass the scroll through to the rail beneath.
 void main() {
   const toolTip = 'My course';
 

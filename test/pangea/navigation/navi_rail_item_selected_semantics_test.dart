@@ -10,6 +10,11 @@ import 'package:fluffychat/widgets/navi_rail_item.dart';
 import '../../utils/test_client.dart';
 import '../fake_matrix.dart';
 
+/// #8743 (finding 13 of the 2026-09 a11y triage, #8689): the rail's active
+/// section was conveyed by the visual highlight only — no rail item exposed a
+/// selected state to assistive tech, so "All chats" announced identically
+/// whether or not the chat list was open. The item's semantics must carry the
+/// same [NaviRailItem.isSelected] that drives the highlight.
 void main() {
   late Client client;
 

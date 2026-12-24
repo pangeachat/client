@@ -9,6 +9,10 @@ import 'package:fluffychat/widgets/matrix.dart';
 import '../../utils/test_client.dart';
 import '../fake_matrix.dart';
 
+/// #8233: the avatar on an activity role card flickered back to the letter
+/// placeholder whenever a chat event rebuilt the timeline around it. The
+/// profile lookup is always a future, so both a remount and a plain dependency
+/// change used to hand the builder a null profile again for a frame or more.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

@@ -26,6 +26,9 @@ class _StubUserController extends UserController {
       profiles[userId];
 }
 
+/// What a course page shows about another member (#8438): their banked goal checkmarks
+/// and level in THE COURSE'S language, which is not necessarily the language
+/// that member is studying now.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

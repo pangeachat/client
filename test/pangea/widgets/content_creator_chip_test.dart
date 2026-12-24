@@ -19,6 +19,10 @@ import 'package:fluffychat/widgets/matrix.dart';
 import '../../utils/test_client.dart';
 import '../fake_matrix.dart';
 
+/// Content is credited to whoever made it. The failure these lock down is
+/// misattribution: PangeaChat's name and logo may appear ONLY over content the
+/// system user genuinely owns, never over a teacher's — not when their profile
+/// carries no name, and not when no owner was recorded at all.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

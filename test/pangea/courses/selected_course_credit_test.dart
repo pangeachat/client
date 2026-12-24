@@ -20,6 +20,11 @@ import 'package:fluffychat/widgets/matrix.dart';
 import '../../utils/test_client.dart';
 import '../fake_matrix.dart';
 
+/// The create-course page is the ONE course surface where the credit is
+/// prominent: a teacher deciding whether to build their class on someone
+/// else's plan is deciding partly on who made it. After the space exists the
+/// same credit moves to the course page's More section, where it is a detail
+/// rather than a banner over the teacher's own description (#8819).
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

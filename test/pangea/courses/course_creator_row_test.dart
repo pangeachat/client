@@ -21,6 +21,14 @@ import 'package:fluffychat/widgets/matrix.dart';
 import '../../utils/test_client.dart';
 import '../fake_matrix.dart';
 
+/// The course page credits whoever made the course, from the quest the page is
+/// already loading. The credit follows the quest's own owner — Pangea's name
+/// only over Pangea's own courses.
+///
+/// The credit is a **labelled detail** here, not a bare name row: it lives in
+/// the More section among the course's settings, where an unlabelled avatar
+/// would read as a person to contact or a control to tap rather than as
+/// attribution (#8819).
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

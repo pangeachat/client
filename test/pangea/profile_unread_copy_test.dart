@@ -41,6 +41,8 @@ const _serverProfile = {
   UserConstants.instructionsSettings: <String, Object?>{},
 };
 
+/// #10068 — a browser tab whose local copy had lost the account's `profile`
+/// saved a blank one over it, and the account went back to onboarding.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   sqfliteFfiInit();

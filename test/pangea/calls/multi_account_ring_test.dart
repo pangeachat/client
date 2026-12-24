@@ -18,6 +18,24 @@ import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 
+/// The app supports several logged-in accounts, and the incoming-call banner
+/// used to listen on the ACTIVE one alone. A call placed to a second account
+/// reached nobody: no prompt, no sound, and no trace on the callee's screen,
+/// while the caller rang out and wrote a missed-call card.
+///
+/// Every test here pumps the banner with TWO logged-in clients and makes the
+/// SECOND one — never the active one — the account being called.
+///
+/// KNOWN LIMIT OF THIS FIXTURE. Both clients end up with the SAME Matrix user
+/// id: `FakeMatrixApi` returns one canned `/login` response and exposes no way
+/// to vary it, so `client.userID` is `@test:fakeServer.notExisting` for both.
+/// What separates the accounts here is their `clientName` — which is the key
+/// every per-account service is held under — and their streams, which is what
+/// the fix actually binds to. So these tests DO prove the banner subscribes
+/// per client and acts through the right client's service, and they CANNOT
+/// prove anything that turns on two distinct user ids, such as
+/// `answeredOnAnotherDevice` filtering room state by `client.userID`. Real
+/// two-account behaviour still needs two accounts on a live homeserver.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

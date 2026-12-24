@@ -23,6 +23,14 @@ import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 
+/// Coverage for #9183 and #9239: the course page's Chats section shows only
+/// when it has something in it, fills the rows joined chats leave open with
+/// group chats the user can join, and shows "See all" only when the All chats
+/// subpage holds a chat the section does not — more joined or joinable chats
+/// than fit, or an invite. An admin keeps the section, since it is where they
+/// create the course's chats. Which hierarchy
+/// children count as joinable is covered in
+/// course_hierarchy_extension_test.dart.
 void main() {
   tearDownAll(AudioPlayersStub.uninstall);
   TestWidgetsFlutterBinding.ensureInitialized();

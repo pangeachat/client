@@ -14,6 +14,13 @@ import 'package:fluffychat/widgets/navi_rail_item.dart';
 import '../../utils/test_client.dart';
 import '../fake_matrix.dart';
 
+/// Covers the course-avatar half of #8724 (finding 5 of the 2026-09 a11y
+/// triage, #8689): a rail item's InkWell paints its focus highlight on a
+/// transparent Material BEHIND the icon, so the opaque course-avatar banner
+/// hides all but ~350 of its pixels (measured imperceptible on staging).
+/// With [NaviRailItem.focusRingShape] set, the item wears the app's explicit
+/// gold focus ring — a [MapBorder], tracing the avatar's own silhouette in
+/// the foreground — and Enter still activates it.
 void main() {
   late Client client;
 

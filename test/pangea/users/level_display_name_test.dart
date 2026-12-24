@@ -30,6 +30,10 @@ class _StubUserController extends UserController {
   }
 }
 
+/// Regression coverage for #8238 ("Don't reserve space below activeness status
+/// in profile"): the bot has no language pair and no level, but the chip padded
+/// itself and drew a spacer regardless, so every profile that showed it kept a
+/// band of empty space for a widget that was never there.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

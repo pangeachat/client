@@ -25,6 +25,8 @@ const _accountDataRoute =
     '/client/v3/user/%40test%3AfakeServer.notExisting/account_data/'
     '${UserConstants.userProfile}';
 
+/// #9872 — a tutorial the learner skipped came straight back, because a sync
+/// still carrying the profile from before the skip replaced the one in memory.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   sqfliteFfiInit();

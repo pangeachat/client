@@ -123,6 +123,12 @@ Future<void> _pump(WidgetTester tester, GoRouter router) => tester.pumpWidget(
   ),
 );
 
+/// #9586 — a `course` token naming a course the learner is not in (a
+/// join-course notice's path, a stale or hand-edited `?c=`) has no card to
+/// render. Once the room list is complete, the token is replaced in place by
+/// the course's preview, where the learner can join. Until then the panel
+/// shows its loading state with the injected close control, so the learner
+/// is never stranded on a panel they cannot close (#8322).
 void main() {
   late Client syncedClient;
   late FakeMatrixApi syncedApi;
