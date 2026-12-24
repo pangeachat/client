@@ -1,53 +1,9 @@
-import 'package:go_router/go_router.dart';
-import 'package:matrix/matrix.dart';
-
-import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
-import 'package:fluffychat/features/instructions/instructions_enum.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_mismatch_repo.dart';
-import 'package:fluffychat/utils/matrix_sdk_extensions/filtered_timeline_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 extension ActivityMenuLogic on ChatController {
-  bool get shouldShowActivityInstructions {
-    if (InstructionsEnum.showedActivityMenu.isToggledOff ||
-        InstructionsEnum.activityStatsMenu.isToggledOff ||
-        MatrixState.pAnyState.isOverlayOpen(
-          regex: RegExp(r"^word-zoom-card-.*$"),
-        ) ||
-        timeline == null ||
-        isToolbarOpen ||
-        GoRouterState.of(context).fullPath?.endsWith(':roomid') != true) {
-      return false;
-    }
-
-    final userID = Matrix.of(context).client.userID!;
-    final activityRoles = room.activityRoles?.roles.values ?? [];
-    final finishedRoles = activityRoles.where((r) => r.isFinished);
-
-    if (finishedRoles.isNotEmpty) {
-      return !finishedRoles.any((r) => r.userId == userID);
-    }
-
-    final events = timeline!.events.map((e) => Event.fromMatrixEvent(e, room));
-    final count = events
-        .where(
-          (event) =>
-              event.senderId == userID &&
-              event.type == EventTypes.Message &&
-              {
-                MessageTypes.Text,
-                MessageTypes.Audio,
-              }.contains(event.messageType) &&
-              event.status.isSynced &&
-              event.isVisibleInGui,
-        )
-        .length;
-
-    return count >= 3;
-  }
-
   bool get shouldShowLanguageMismatchPopupByActivity {
     if (!LanguageMismatchRepo.shouldShowByRoom(roomId)) {
       return false;

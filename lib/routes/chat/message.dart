@@ -46,8 +46,6 @@ class Message extends StatelessWidget {
   final void Function(Event) onInfoTab;
   final void Function(String) scrollToEventId;
   final void Function() onSwipe;
-  final void Function() onMention;
-  final void Function() onEdit;
   final void Function(String eventId)? enterThread;
   final bool longPressSelect;
   final bool selected;
@@ -64,7 +62,6 @@ class Message extends StatelessWidget {
   final bool moreEventButtonExpands;
   final ChatController controller;
   final bool isButton;
-  final bool canRefresh;
   // Pangea#
 
   const Message(
@@ -78,14 +75,12 @@ class Message extends StatelessWidget {
     required this.scrollToEventId,
     required this.onSwipe,
     this.selected = false,
-    required this.onEdit,
     required this.singleSelected,
     required this.timeline,
     this.highlightMarker = false,
     this.animateIn = false,
     this.resetAnimateIn,
     this.wallpaperMode = false,
-    required this.onMention,
     required this.scrollController,
     this.onExpand,
     required this.enterThread,
@@ -94,7 +89,6 @@ class Message extends StatelessWidget {
     required this.controller,
     this.moreEventButtonExpands = true,
     this.isButton = false,
-    this.canRefresh = false,
     // Pangea#
     super.key,
   });

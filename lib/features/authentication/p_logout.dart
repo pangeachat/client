@@ -128,6 +128,7 @@ Future<void> saveFlushAndLogout({
   } catch (_) {
     // Swallow failure/timeout and detach the abandoned save so a late error
     // from a timed-out write never surfaces as an unhandled async error.
+    // silent-ok: the learner is signing out, and nothing here can retry it.
     unawaited(save.catchError((_) {}));
   }
   try {

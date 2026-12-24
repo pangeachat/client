@@ -229,7 +229,6 @@ class OnboardingController extends State<Onboarding> {
           builder: (context, _) {
             return OnboardingStepView(
               step: step,
-              updateNavigationButton: _updateNavigationButton,
               error: _error.value,
               loading: _loading.value,
               hasNextStep: _navigation.hasNextStep,

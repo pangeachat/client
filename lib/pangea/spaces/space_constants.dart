@@ -9,7 +9,6 @@ class SpaceConstants {
   /// is an admin everywhere.
   static const powerLevelOfOwner = 150;
   static const powerLevelOfModerator = 50;
-  static const String classCode = 'classcode';
   static const String introductionChatAlias = 'introductionChat';
   static const String announcementsChatAlias = 'announcementsChat';
 

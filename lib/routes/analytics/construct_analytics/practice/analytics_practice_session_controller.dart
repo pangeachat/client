@@ -1,14 +1,11 @@
 import 'dart:async';
 import 'dart:collection';
 
-import 'package:flutter/material.dart';
-
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
-import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
@@ -59,20 +56,12 @@ class PracticeSessionController {
 
   double get progress => session?.progress ?? 0;
 
-  String getCompletionMessage(BuildContext context) =>
-      session?.getCompletionMessage(context) ??
-      L10n.of(context).youveCompletedPractice;
-
   void updateElapsedTime(int seconds) {
     session?.setElapsedSeconds(seconds);
   }
 
   void updateHintsPressed() {
     session?.useHint();
-  }
-
-  void updateElapsedSeconds(int seconds) {
-    session?.setElapsedSeconds(seconds);
   }
 
   void completeExercise() {

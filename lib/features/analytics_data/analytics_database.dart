@@ -582,9 +582,6 @@ class AnalyticsDatabase with DatabaseFileStorage {
     return uses;
   }
 
-  Future<List<OneConstructUse>> getServerUses(String key) =>
-      _guard(() async => _parseUses(await _serverConstructsBox.get(key)));
-
   /// Deserialize a stored uses list, applying the [roomId] / [types] filters
   /// on the raw JSON first so non-matching uses are never constructed. The
   /// raw fields mirror [OneConstructUse.toJson] (`chatId`, `useType`).

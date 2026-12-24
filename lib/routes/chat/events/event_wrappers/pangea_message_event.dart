@@ -91,8 +91,6 @@ class PangeaMessageEvent {
 
   bool get isAudioMessage => _event.messageType == MessageTypes.Audio;
 
-  bool get isTextMessage => _event.messageType == MessageTypes.Text;
-
   String? get _l2Code => MatrixState.pangeaController.userController.userL2Code;
 
   String? get _l1Code =>

@@ -1581,14 +1581,13 @@ class MatrixPill extends StatelessWidget {
       return;
     }
 
-    bool noProfileWarning = false;
     Profile profile;
     try {
       profile = await Matrix.of(
         outerContext,
       ).client.getProfileFromUserId(userId);
     } catch (_) {
-      noProfileWarning = true;
+      // silent-ok: the dialog shows what the mention itself says.
       profile = Profile(userId: userId, displayName: name, avatarUrl: avatar);
     }
     if (!outerContext.mounted) return;
@@ -1596,7 +1595,6 @@ class MatrixPill extends StatelessWidget {
     await UserDialog.show(
       context: outerContext,
       profile: profile,
-      noProfileWarning: noProfileWarning,
       // From the router, NOT `GoRouterState.of` — the message toolbar renders
       // its own copy of the message in an `OverlayEntry`, so a pill in a
       // selected message has no `ModalRoute` above it and this read threw.

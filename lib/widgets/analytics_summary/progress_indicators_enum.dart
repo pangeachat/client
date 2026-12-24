@@ -44,9 +44,6 @@ enum ProgressIndicatorEnum {
     }
   }
 
-  static bool isDarkMode(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.dark;
-
   Color color(BuildContext context) {
     return Theme.of(context).colorScheme.primary;
   }

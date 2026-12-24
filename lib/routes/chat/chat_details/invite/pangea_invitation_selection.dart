@@ -43,9 +43,6 @@ enum InvitationFilter {
         ? InvitationFilter.space
         : InvitationFilter.contacts;
   }
-
-  static InvitationFilter? fromNullableString(String? value) =>
-      value == null ? null : fromString(value);
 }
 
 /// Which filters the invite page can offer for a given room. Kept on [Room] so

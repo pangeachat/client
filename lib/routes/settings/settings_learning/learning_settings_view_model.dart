@@ -159,11 +159,6 @@ class LearningSettingsViewModel extends ChangeNotifier {
     await refreshKnownGoodVoice();
   }
 
-  bool get haveSettingsChanged {
-    final originalProfile = MatrixState.pangeaController.userController.profile;
-    return originalProfile != _updatedProfile;
-  }
-
   bool get hasIdenticalLanguages =>
       selectedSourceLanguage?.langCodeShort ==
       selectedTargetLanguage?.langCodeShort;

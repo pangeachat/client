@@ -152,33 +152,31 @@ jobs:
           # automated and assistive-tech testing can read the canvas. NOT set on
           # production (release.yaml), where semantics stays on-demand per user.
           echo "ENABLE_SEMANTICS=true" >> build/web/.env
-          # Staging only: enable the best-effort analytics dual-write to the
-          # teacher-BFF (admin-dash-api). BOTH must be set for it to fire (no-op if
-          # either is missing). Points at the STAGING BFF; NOT set on production
-          # (release.yaml) until validated on staging. The BFF's CORS allowlist must
+          # Enable the best-effort analytics dual-write to the teacher-BFF
+          # (admin-dash-api). BOTH must be set for it to fire (no-op if either is
+          # missing). Points at the STAGING BFF; production sets its own values in
+          # the environment's WEB_APP_ENV variable. The BFF's CORS allowlist must
           # include this web origin (app.staging.pangea.chat) — see admin-dash-api
           # task_definition_staging.json CORS_ORIGINS.
           echo "ANALYTICS_DUAL_WRITE_ENABLED=true" >> build/web/.env
           echo "TEACHER_BFF_API=https://admin-dash-api.staging.pangea.chat" >> build/web/.env
-          # Staging only: enable the best-effort DOSAGE signals — the third gate on top
+          # Enable the best-effort DOSAGE signals — the third gate on top
           # of the dual-write + BFF above (all three must be set). Turns on the client ->
           # admin-dash-api dosage ingest; requires DOSAGE_INGEST_ENABLED=true on the BFF
-          # (task_definition_staging.json). NOT set on production (release.yaml) until
-          # validated on staging.
+          # (task_definition_staging.json). Production sets it in WEB_APP_ENV.
           echo "DOSAGE_SIGNALS_ENABLED=true" >> build/web/.env
-          # Staging only: enable the client-reported voice-message DURATIONS lane that
+          # Enable the client-reported voice-message DURATIONS lane that
           # populates speaking minutes / voice-messages-sent. The learner's own client
           # is the only party that can supply info.duration for DM/1:1 rooms a teacher
           # token cannot read. Requires the BFF to accept the voice_messages field
-          # (admin-dash-api #150, deployed). NOT set on production (release.yaml) until
-          # validated on staging.
+          # (admin-dash-api #150, deployed). Production sets it in WEB_APP_ENV.
           echo "DOSAGE_VOICE_MESSAGES_ENABLED=true" >> build/web/.env
-          # Staging only: turn on the live streaming-STT capture path so voice
+          # Turn on the live streaming-STT capture path so voice
           # messages transcribe over the choreo WebSocket relay instead of batch.
           # The choreo master flag (STREAMING_LIVE_ENABLED) is already on in staging;
           # this is the matching client gate (Environment.liveStreamingSttEnabled).
-          # Client falls back to batch on any relay/provider failure. NOT set on
-          # production (release.yaml) until validated on staging.
+          # Client falls back to batch on any relay/provider failure. Production
+          # sets it in release.yaml, and the native builds in their own workflows.
           echo "LIVE_STREAMING_STT_ENABLED=true" >> build/web/.env
       - name: Set up AWS CLI
         uses: aws-actions/configure-aws-credentials@e3dd6a429d7300a6a4c196c26e071d42e0343502 # v4

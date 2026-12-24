@@ -149,7 +149,9 @@ class _ActivityCarouselState extends State<ActivityCarousel> {
   bool get _showBackArrow {
     try {
       return _scrollController.hasClients && _scrollController.offset > 0;
-    } catch (_) {}
+    } catch (_) {
+      // silent-ok: not laid out yet, so there is no arrow to show.
+    }
     return false;
   }
 
@@ -161,7 +163,9 @@ class _ActivityCarouselState extends State<ActivityCarousel> {
           return position.pixels < position.maxScrollExtent;
         }
       }
-    } catch (_) {}
+    } catch (_) {
+      // silent-ok: not laid out yet, so there is no arrow to show.
+    }
     return false;
   }
 

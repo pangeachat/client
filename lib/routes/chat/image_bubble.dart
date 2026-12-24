@@ -16,7 +16,6 @@ class ImageBubble extends StatelessWidget {
   final Color? backgroundColor;
   final Color? textColor;
   final Color? linkColor;
-  final bool thumbnailOnly;
   final bool animated;
   final double width;
   final double height;
@@ -29,7 +28,6 @@ class ImageBubble extends StatelessWidget {
     this.tapToView = true,
     this.backgroundColor,
     this.fit = BoxFit.contain,
-    this.thumbnailOnly = true,
     this.width = 400,
     this.height = 300,
     this.animated = false,

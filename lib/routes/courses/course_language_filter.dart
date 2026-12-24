@@ -54,7 +54,6 @@ class CourseLanguageFilter extends StatelessWidget {
       searchMatchFn: (item, searchValue) =>
           LanguageModel.search(item.value, searchValue, context),
       itemSemanticLabel: (v) => v.getDisplayName(l10n),
-      searchHint: l10n.search,
       buttonSemanticLabel: l10n.targetLanguage,
     );
   }

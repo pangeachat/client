@@ -1586,7 +1586,9 @@ class CallSession extends ChangeNotifier {
           .whenComplete(() async {
             try {
               await call.settled;
-            } catch (_) {}
+            } catch (_) {
+              // silent-ok: whoever started the call receives its failure.
+            }
             // A device that did not carry on with the call -- chosen against,
             // or given up on because nobody chose it -- writes no transcript
             // half and no analytics (doc "keeps nothing"). `_onCallChanged`

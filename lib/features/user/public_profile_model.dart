@@ -1,5 +1,3 @@
-import 'package:country_picker/country_picker.dart';
-
 import 'package:fluffychat/features/user/analytics_profile_model.dart';
 import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -15,9 +13,6 @@ class PublicProfileModel {
   final String? about;
 
   const PublicProfileModel({required this.analytics, this.country, this.about});
-
-  String? get countryEmoji =>
-      country != null ? CountryService().findByName(country!)?.flagEmoji : null;
 
   Map<String, dynamic> toJson() {
     final json = analytics.toJson();

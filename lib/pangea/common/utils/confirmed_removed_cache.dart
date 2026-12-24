@@ -1,7 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
-
 import 'package:get_storage/get_storage.dart';
 
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -118,6 +116,7 @@ class ConfirmedRemovedCache {
             for (final entry in _ids.entries)
               entry.key: entry.value.millisecondsSinceEpoch,
           })
+          // silent-ok: a lost write costs one repeated lookup next session.
           .catchError((_) {});
     });
   }
@@ -152,7 +151,4 @@ class ConfirmedRemovedCache {
     _ids.clear();
     _persist();
   }
-
-  @visibleForTesting
-  int get lengthForTesting => _ids.length;
 }

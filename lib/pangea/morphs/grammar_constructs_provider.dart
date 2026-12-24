@@ -35,11 +35,6 @@ class GrammarConstructsProvider {
   static String? getTagTitle({required String feature, required String tag}) =>
       getTag(feature: feature, tag: tag)?.title;
 
-  static Future<String?> fetchTagDescription({
-    required String feature,
-    required String tag,
-  }) async => (await fetchTag(feature: feature, tag: tag))?.description;
-
   static GrammarTag? getTag({required String feature, required String tag}) {
     final morphs = getFeaturesAndTags();
     return morphs.getTag(feature, tag);
@@ -55,9 +50,6 @@ class GrammarConstructsProvider {
 
   static List<GrammarTag> getTags({required String feature}) =>
       getFeaturesAndTags().getTags(feature);
-
-  static Future<List<GrammarTag>> fetchTags({required String feature}) async =>
-      (await fetchFeaturesAndTags()).getTags(feature);
 
   /// Eligible distractor tag values for a morph practice question on
   /// [feature] with correct answer [answerTag]. Single source of truth for

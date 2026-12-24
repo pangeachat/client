@@ -12,8 +12,6 @@ import 'package:fluffychat/routes/chat/toolbar/message_selection_overlay.dart';
 import 'package:fluffychat/routes/chat/toolbar/word_card/word_zoom_widget.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
-const double minCardHeight = 70;
-
 class ReadingAssistanceContent extends StatelessWidget {
   final MessageOverlayController overlayController;
   final Duration animationDuration;

@@ -508,7 +508,9 @@ class StreamingSttSession {
     if (synthesisFuture != null) {
       try {
         await synthesisFuture;
-      } catch (_) {}
+      } catch (_) {
+        // silent-ok: whoever asked for the WAV receives its failure.
+      }
     }
     _pcm.clear();
     _amplitudeTimeline.clear();

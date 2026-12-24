@@ -66,7 +66,6 @@ abstract class AsyncLoader<T> {
   final ValueNotifier<AsyncState<T>> state = ValueNotifier(AsyncState.idle());
   bool _disposed = false;
 
-  bool get isIdle => state.value is AsyncIdle<T>;
   bool get isLoading => state.value is AsyncLoading<T>;
   bool get isLoaded => state.value is AsyncLoaded<T>;
   bool get isError => state.value is AsyncError<T>;

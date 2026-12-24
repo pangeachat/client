@@ -1,6 +1,5 @@
 import 'dart:developer';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:async/async.dart' as async;
@@ -46,17 +45,6 @@ extension LocalizedBody on Event {
   bool get isThumbnailSmallEnough =>
       thumbnailInfoMap['size'] is int &&
       (thumbnailInfoMap['size'] as int) < room.client.database.maxFileSize;
-
-  bool get showThumbnail =>
-      [
-        MessageTypes.Image,
-        MessageTypes.Sticker,
-        MessageTypes.Video,
-      ].contains(messageType) &&
-      (kIsWeb ||
-          isAttachmentSmallEnough ||
-          isThumbnailSmallEnough ||
-          (content['url'] is String));
 
   String? get sizeString => content
       .tryGetMap<String, dynamic>('info')

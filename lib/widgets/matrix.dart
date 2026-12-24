@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:app_links/app_links.dart';
 import 'package:collection/collection.dart';
 import 'package:desktop_notifications/desktop_notifications.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:matrix/encryption.dart';
 import 'package:matrix/matrix.dart';
@@ -176,8 +175,6 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
   // Pangea#
   SharedPreferences get store => widget.store;
 
-  XFile? loginAvatar;
-  String? loginUsername;
   bool? loginRegistrationSupported;
 
   BackgroundPush? backgroundPush;
@@ -893,8 +890,6 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
       ErrorHandler.logError(e: e, s: s, data: {});
     }
   }
-
-  bool get isMultiAccount => widget.clients.length > 1;
 
   int getClientIndexByMatrixId(String matrixId) =>
       widget.clients.indexWhere((client) => client.userID == matrixId);
