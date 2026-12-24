@@ -366,8 +366,6 @@ class IgcController {
     final lastRequest = _lastRequest;
     final currentText = _currentText;
 
-    debugPrint('rerunWithFeedback called with: $feedbackText');
-    debugPrint('_lastRequest: $lastRequest, _lastResponse: $lastResponse');
     if (lastRequest == null || lastResponse == null) {
       ErrorHandler.logError(
         e: StateError(
@@ -382,7 +380,6 @@ class IgcController {
       return false;
     }
     if (_isFetching) {
-      debugPrint('rerunWithFeedback: already fetching, returning false');
       return false;
     }
 
@@ -398,12 +395,6 @@ class IgcController {
 
     // Create request with feedback attached
     final requestWithFeedback = lastRequest.copyWithFeedback([feedback], text);
-    debugPrint(
-      'requestWithFeedback.feedback.length: ${requestWithFeedback.feedback.length}',
-    );
-    debugPrint('requestWithFeedback.hashCode: ${requestWithFeedback.hashCode}');
-    debugPrint('_lastRequest.hashCode: ${lastRequest.hashCode}');
-    debugPrint('Calling IgcRepo.get...');
     return fetchIGC(requestWithFeedback);
   }
 
@@ -432,7 +423,6 @@ class IgcController {
       return false;
     }
 
-    debugPrint('IgcRepo.get success, calling onFetch');
     onFetch();
 
     if (!_isFetching) return false;
