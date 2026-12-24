@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -16,6 +17,7 @@ import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
+import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
@@ -40,7 +42,6 @@ void main() {
   /// The listing and map reads the server got, as `METHOD path?query body`.
   late List<String> activityReads;
   late int questReads;
-  late String activityId;
   late Client client;
 
   /// The read, counted from 1, whose answer is the first one translated; null
@@ -72,7 +73,6 @@ void main() {
   setUp(() async {
     activityReads = [];
     questReads = 0;
-    activityId = 'a1';
     translatedFrom = 2;
     refused = {};
     client = await getTestClient();
@@ -127,7 +127,7 @@ void main() {
     }
     final done = translatedFrom != null && read >= translatedFrom!;
     final text = {
-      'activity_id': activityId,
+      'activity_id': 'a1',
       'title': done ? translated : original,
       'l2': 'de',
       'coordinates': [0.5, 0.5],
@@ -179,7 +179,7 @@ void main() {
   const oneInterval = Duration(seconds: 15);
   const longAfter = Duration(minutes: 10);
 
-  Future<void> loadWorld(WorldMapPinsManager map) => map.loadWorldScopedPins(
+  void loadWorld(WorldMapPinsManager map) => map.loadWorldScopedPins(
     bounds: LatLngBounds(const LatLng(0, 0), const LatLng(1, 1)),
     l2: 'de',
     l1: 'es',
@@ -202,68 +202,6 @@ void main() {
         expect(activityReads, hasLength(2));
         expect(activityReads[1], activityReads[0]);
       });
-    });
-
-    /// Whether the read that brings the translation also asks for the plan a
-    /// large card shows, once that plan is in memory with [planTitle]. That
-    /// read is the re-read, or with [byPanning] a camera move before it.
-    Future<bool> asksForPlanTitled(
-      String planTitle, {
-      bool byPanning = false,
-    }) async {
-      final plans = ActivityPlanRepo.instance;
-      addTearDown(plans.resetForTesting);
-      plans.resetForTesting();
-      await http.runWithClient(
-        () => plans.getPlan(activityId, forceRefresh: true),
-        () => MockClient(
-          (_) async => json({
-            'plan': {
-              'activity_id': activityId,
-              'title': planTitle,
-              'user_id': '@teacher:test',
-              'roles': [
-                {'role_id': 'r1', 'name': 'r1'},
-              ],
-            },
-            'l1': 'en',
-            'version_id': 'v1',
-          }),
-        ),
-      );
-      expect(plans.cachedPlan(activityId)?.title, planTitle);
-
-      var asked = false;
-      onFakeClock((async) {
-        final map = WorldMapPinsManager(
-          onPinsReread: () => asked = plans.isHydrating(activityId),
-        );
-        loadWorld(map);
-        async.elapse(settle);
-        if (byPanning) {
-          loadWorld(map).then((_) => asked = plans.isHydrating(activityId));
-          async.elapse(settle);
-        } else {
-          async.elapse(oneInterval);
-        }
-        expect(titlesOn(map), [translated]);
-      });
-      return asked;
-    }
-
-    test('leaves a plan alone that is already translated', () async {
-      expect(await asksForPlanTitled(translated), isFalse);
-    });
-
-    test('reads a plan again that is still in the original text', () async {
-      expect(await asksForPlanTitled(original), isTrue);
-    });
-
-    test('reads it again too when a camera move brings the translation '
-        'first', () async {
-      // Another activity: the repo reads each one again once per session.
-      activityId = 'a2';
-      expect(await asksForPlanTitled(original, byPanning: true), isTrue);
     });
 
     test('a server that does not send the flag is read once', () {
@@ -403,6 +341,111 @@ void main() {
         expect(titlesOn(map), [translated]);
         page.dispose();
         map.dispose();
+      });
+    });
+  });
+
+  group('the plan behind a large card', () {
+    late List<String> planReads;
+    late String planTitle;
+    late Completer<void> answer;
+
+    setUp(() {
+      ActivityPlanRepo.instance.resetForTesting();
+      planReads = [];
+      planTitle = original;
+      answer = Completer()..complete();
+    });
+    tearDown(() => ActivityPlanRepo.instance.resetForTesting());
+
+    // Each test has its own activity: the repo reads a plan again only once
+    // per session.
+    QuestActivityCard listed(String id, String title, {bool pending = false}) =>
+        QuestActivityCard(
+          activityId: id,
+          title: title,
+          l2: 'de',
+          coordinates: null,
+          learningObjectiveRefs: const [],
+          translationPending: pending,
+        );
+
+    Future<void> onServer(Future<void> Function() body) => http.runWithClient(
+      body,
+      () {
+        return MockClient((request) async {
+          final id = (jsonDecode(request.body)['activity_ids'] as List).single;
+          planReads.add(id as String);
+          final title = planTitle;
+          await answer.future;
+          return json({
+            'activities': {
+              id: {
+                'plan': {
+                  'activity_id': id,
+                  'title': title,
+                  'user_id': '@teacher:test',
+                  'roles': [
+                    {'role_id': 'r1', 'name': 'r1'},
+                  ],
+                },
+                'l1': 'en',
+                'version_id': 'v1',
+              },
+            },
+            'removed': <String>[],
+            'unavailable': <String>[],
+          });
+        });
+      },
+    );
+
+    Future<void> landed() =>
+        Future<void>.delayed(const Duration(milliseconds: 50));
+
+    /// Draws [card] and waits for whatever that asked for.
+    Future<String?> draw(QuestActivityCard card) async {
+      final title = WorldMapPinsManager.largeCardPlan(card)?.title;
+      await landed();
+      return title;
+    }
+
+    test('is read again once the listing is translated and it is not', () {
+      return onServer(() async {
+        await draw(listed('p1', original, pending: true));
+        expect(await draw(listed('p1', original, pending: true)), original);
+        expect(planReads, hasLength(1));
+
+        planTitle = translated;
+        await draw(listed('p1', translated));
+        expect(planReads, hasLength(2));
+        expect(await draw(listed('p1', translated)), translated);
+        expect(planReads, hasLength(2));
+      });
+    });
+
+    test('is read again when it was still loading as the translation came', () {
+      return onServer(() async {
+        answer = Completer();
+        await draw(listed('p2', original, pending: true));
+        expect(await draw(listed('p2', translated)), isNull);
+        expect(planReads, hasLength(1));
+
+        planTitle = translated;
+        answer.complete();
+        await landed();
+        expect(await draw(listed('p2', translated)), original);
+        expect(planReads, hasLength(2));
+        expect(await draw(listed('p2', translated)), translated);
+      });
+    });
+
+    test('that never matches is read again only once', () {
+      return onServer(() async {
+        for (var i = 0; i < 5; i++) {
+          await draw(listed('p3', translated));
+        }
+        expect(planReads, hasLength(2));
       });
     });
   });

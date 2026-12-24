@@ -5,6 +5,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
+import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
@@ -878,7 +879,7 @@ class WorldMapPinsManager {
       return true;
     }
 
-    _replacePins(_coursePins(outline, rules));
+    _pins = _coursePins(outline, rules);
     _translationReread = PendingTranslationReread<QuestOutline>(
       read: () => QuestRepo.rereadOutline(
         courseId,
@@ -910,25 +911,26 @@ class WorldMapPinsManager {
   ).where((card) => card.point != null).toList();
 
   void _showReread(List<QuestActivityCard> pins) {
-    _replacePins(pins);
+    _pins = pins;
     onPinsReread?.call();
   }
 
-  /// Puts fresh [pins] on the map. A large card shows its full plan's title,
-  /// so where a pin's text has moved on from the one its plan still has, the
-  /// plan is read again too; the repo limits that to once per activity per
-  /// session.
-  void _replacePins(List<QuestActivityCard> pins) {
-    final titleBefore = {for (final pin in _pins) pin.activityId: pin.title};
-    _pins = pins;
+  /// The full plan a large card draws, loading it when it is not in memory.
+  ///
+  /// The card shows the plan's title over the listing's, so a plan that does
+  /// not match a listing that is no longer being translated may still hold the
+  /// original text, and is read again. Asked on every rebuild, so it does not
+  /// matter whether the plan or the listing arrived first; the repo limits the
+  /// second read to once per activity per session.
+  static ActivityPlanModel? largeCardPlan(QuestActivityCard card) {
     final plans = ActivityPlanRepo.instance;
-    for (final pin in pins) {
-      final original = titleBefore[pin.activityId];
-      if (original == null || original == pin.title) continue;
-      if (plans.cachedPlan(pin.activityId)?.title == original) {
-        plans.ensure(pin.activityId, revalidate: true);
-      }
-    }
+    final plan = plans.cachedPlan(card.activityId);
+    plans.ensure(
+      card.activityId,
+      revalidate:
+          plan != null && !card.translationPending && plan.title != card.title,
+    );
+    return plan;
   }
 
   Future<void> loadWorldScopedPins({
@@ -952,7 +954,7 @@ class WorldMapPinsManager {
     // viewport, and the next camera settle refetches. Only a successful empty
     // list means the viewport is genuinely empty, and that still clears.
     if (pins == null || _courseLoad != null) return;
-    _replacePins(_worldPins(pins));
+    _pins = _worldPins(pins);
     _translationReread?.cancel();
     _translationReread = PendingTranslationReread<List<QuestActivityCard>>(
       read: () => ActivityMapRepo.bboxPins(bounds: bounds, l2: l2, l1: l1),
