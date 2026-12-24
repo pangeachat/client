@@ -12,6 +12,7 @@ import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/network/urls.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 class _ActivitySummaryCacheItem {
@@ -98,7 +99,9 @@ class ActivitySummaryRepo {
         ErrorHandler.logError(
           e: e,
           s: s,
-          data: {'activity_summary_request': request.toJson()},
+          data: {
+            'activity_summary_request': ReportData.scrub(request.toJson()),
+          },
           level: PangeaHttpException.severityOf(e),
         );
       }

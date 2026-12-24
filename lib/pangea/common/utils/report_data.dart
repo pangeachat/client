@@ -34,7 +34,10 @@ abstract final class ReportData {
     'activity_id',
     'room_id',
     'event_id',
+    'sender',
     // Labels from a fixed set.
+    'type',
+    'msgtype',
     'version',
     'encoding',
     'pos',

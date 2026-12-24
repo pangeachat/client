@@ -307,7 +307,11 @@ class IgcController {
         }
       });
     } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: {"currentText": currentText});
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {"currentTextLength": currentText?.length},
+      );
       if (!completer.isCompleted) completer.complete();
     }
 
@@ -372,7 +376,7 @@ class IgcController {
         data: {
           'hasLastRequest': lastRequest != null,
           'hasLastResponse': lastResponse != null,
-          'currentText': currentText,
+          'currentTextLength': currentText?.length,
         },
       );
       return false;

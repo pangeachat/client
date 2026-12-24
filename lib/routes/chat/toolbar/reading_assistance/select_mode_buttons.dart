@@ -21,6 +21,7 @@ import 'package:fluffychat/features/tutorials/tutorial_model.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/pangea/common/widgets/pressable_button.dart';
 import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
@@ -615,7 +616,7 @@ class SelectModeButtonsState extends State<SelectModeButtons> {
       ErrorHandler.logError(
         e: e,
         s: s,
-        data: {'event': messageEvent.event.toJson()},
+        data: {'event': ReportData.scrub(messageEvent.event.toJson())},
       );
     }
   }

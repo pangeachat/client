@@ -106,6 +106,24 @@ void main() {
       expect(prev['content'], '<redacted, ${_secret.length} chars>');
     });
 
+    test('keeps what a chat event is and who sent it, not what it says', () {
+      final event = ReportData.scrub({
+        'type': 'm.room.message',
+        'sender': '@learner:pangea.chat',
+        'event_id': r'$event',
+        'content': {
+          'msgtype': 'm.text',
+          'body': _secret,
+          'm.new_content': {'msgtype': 'm.text', 'body': _secret},
+        },
+      });
+      expect(event['type'], 'm.room.message');
+      expect(event['sender'], '@learner:pangea.chat');
+      expect(event['event_id'], r'$event');
+      expect((event['content'] as Map)['msgtype'], 'm.text');
+      expect(jsonEncode(event), isNot(contains(_secret)));
+    });
+
     test('redacts a text in a list with no key to vouch for it', () {
       expect(
         ReportData.scrub({

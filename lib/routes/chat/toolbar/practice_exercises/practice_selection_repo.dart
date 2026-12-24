@@ -1,6 +1,7 @@
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/expiring_storage_box.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_provider.dart';
 import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
@@ -66,7 +67,9 @@ class PracticeSelectionRepo {
           "messageLanguage": langCode,
           "userL2":
               MatrixState.pangeaController.userController.userL2?.langCodeShort,
-          ModelKey.tokens: tokens.map((t) => t.text.toJson()).toList(),
+          ModelKey.tokens: tokens
+              .map((t) => ReportData.scrub(t.text.toJson()))
+              .toList(),
         },
       );
       return PracticeSelection({});
