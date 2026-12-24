@@ -11,6 +11,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -113,7 +114,7 @@ class RepresentationEvent {
           'should not have more than one choreoEvent per representation ${_event?.eventId}',
         ),
         s: StackTrace.current,
-        data: {"event": _event?.toJson()},
+        data: {"event": ReportData.scrub(_event?.toJson() ?? {})},
       );
     }
 

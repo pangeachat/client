@@ -1,4 +1,3 @@
-import 'package:fluffychat/features/quests/can_do_merges.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/session_xp.dart';
@@ -12,16 +11,11 @@ import 'package:fluffychat/features/quests/session_xp.dart';
 /// it was played, and toward none when it saved none. An older session that
 /// saved nothing counts toward each Can-Do any of [courses] credits its
 /// activity to, once per Can-Do however many courses do. Practice outside
-/// sessions counts by the Can-Do's words in all of [courses] together.
-///
-/// A Can-Do merged into another ([merges]) is that one: either id reads the
-/// one total. Pure.
+/// sessions counts by the Can-Do's words in all of [courses] together. Pure.
 class CanDoTotals {
   /// The learner's joined courses in the language the XP is of: the courses
   /// whose lists credit older sessions and name each Can-Do's words.
   final List<CourseLoOutline> courses;
-
-  final CanDoMerges merges;
 
   final Map<String, List<SessionXp>> _sessions;
   final Map<String, Set<String>> _words;
@@ -32,7 +26,6 @@ class CanDoTotals {
 
   const CanDoTotals._(
     this.courses,
-    this.merges,
     this._sessions,
     this._words,
     this._chatXpByRoom,
@@ -41,23 +34,13 @@ class CanDoTotals {
     this._practiceXpByLemma,
   );
 
-  static const CanDoTotals none = CanDoTotals._(
-    [],
-    CanDoMerges.none,
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
-  );
+  static const CanDoTotals none = CanDoTotals._([], {}, {}, {}, {}, {}, {});
 
   /// [sessions] as `Client.sessionXpOf` lists the learner's counted ones, and
   /// the XP maps as `MissionXpCache` holds them.
   factory CanDoTotals.of({
     required Iterable<SessionXp> sessions,
     required Iterable<CourseLoOutline> courses,
-    CanDoMerges merges = CanDoMerges.none,
     Map<String, int> chatXpByRoom = const {},
     Map<String, int> speakingXpByRoom = const {},
     Map<String, int> practiceXpByRoom = const {},
@@ -67,14 +50,13 @@ class CanDoTotals {
     final creditedByActivity = <String, Set<String>>{};
     Set<String> creditedBy(String activityId) =>
         creditedByActivity[activityId] ??= {
-          for (final course in joined)
-            ...course.missionsCrediting(activityId).map(merges.currentOf),
+          for (final course in joined) ...course.missionsCrediting(activityId),
         };
 
     final sessionsByCanDo = <String, List<SessionXp>>{};
     for (final session in sessions) {
       final canDoIds = session.hasSavedCanDo
-          ? {if (session.savedCanDoId case final id?) merges.currentOf(id)}
+          ? {?session.savedCanDoId}
           : creditedBy(session.activityId);
       for (final id in canDoIds) {
         (sessionsByCanDo[id] ??= []).add(session);
@@ -83,12 +65,11 @@ class CanDoTotals {
     final words = <String, Set<String>>{};
     for (final course in joined) {
       for (final entry in course.lemmasByLo.entries) {
-        (words[merges.currentOf(entry.key)] ??= {}).addAll(entry.value);
+        (words[entry.key] ??= {}).addAll(entry.value);
       }
     }
     return CanDoTotals._(
       joined,
-      merges,
       sessionsByCanDo,
       words,
       chatXpByRoom,
@@ -98,17 +79,14 @@ class CanDoTotals {
     );
   }
 
-  /// Every Can-Do that can have XP: one with a session or with words. A
-  /// merged one is listed by its new id.
+  /// Every Can-Do that can have XP: one with a session or with words.
   Set<String> get canDoIds => {..._sessions.keys, ..._words.keys};
 
   /// The sessions that count toward [canDoId], each once.
-  List<SessionXp> sessionsOf(String canDoId) =>
-      _sessions[merges.currentOf(canDoId)] ?? const [];
+  List<SessionXp> sessionsOf(String canDoId) => _sessions[canDoId] ?? const [];
 
   /// The words whose practice outside a session counts toward [canDoId].
-  Set<String> wordsOf(String canDoId) =>
-      _words[merges.currentOf(canDoId)] ?? const {};
+  Set<String> wordsOf(String canDoId) => _words[canDoId] ?? const {};
 
   /// The learner's one total on [canDoId], by source.
   MissionXpBreakdown xpOf(String canDoId) {
@@ -161,15 +139,12 @@ class CanDoTotals {
     required CourseLoOutline course,
     required Set<String> courseRoomIds,
   }) {
-    final current = merges.currentOf(canDoId);
     var xp = 0;
     for (final session in sessionsOf(canDoId)) {
       final fromCourse =
           courseRoomIds.contains(session.roomId) &&
           (session.hasSavedCanDo ||
-              course
-                  .missionsCrediting(session.activityId)
-                  .any((id) => merges.currentOf(id) == current));
+              course.missionsCrediting(session.activityId).contains(canDoId));
       if (!fromCourse) xp += _sessionXp(session).conversation;
     }
     return xp;

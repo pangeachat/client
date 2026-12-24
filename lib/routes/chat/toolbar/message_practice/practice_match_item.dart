@@ -124,7 +124,11 @@ class PracticeMatchItemState extends State<PracticeMatchItem> {
         }
       } catch (e, s) {
         debugger(when: kDebugMode);
-        ErrorHandler.logError(e: e, s: s, data: {"text": widget.audioContent});
+        ErrorHandler.logError(
+          e: e,
+          s: s,
+          data: {"textLength": widget.audioContent?.length},
+        );
       } finally {
         if (mounted) {
           setState(() => _isPlaying = false);

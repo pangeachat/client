@@ -8,6 +8,7 @@ import 'package:http/http.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/network/urls.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/grammar_error_practice_generator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/morph_category_practice_exercise_generator.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_practice_exercise_generator.dart';
@@ -52,7 +53,7 @@ class PracticeRepo {
         s: s,
         data: {
           'message': 'Error fetching practice exercise',
-          'request': req.toJson(),
+          'request': ReportData.scrub(req.toJson()),
         },
       );
       return Result.error(e, s);
