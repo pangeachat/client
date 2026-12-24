@@ -368,9 +368,8 @@ Duration _callLength(Map<String, dynamic> copy, Map marker) {
 
 /// Finds this device's own half of one call in a room: the event of [relType]
 /// sent by [senderId] from [deviceId] for [callKey], never a peer half
-/// carrying `spoken_by`. The same own-half rule as `ownCallHalfInRoom`
-/// (`call_half_resume.dart`), returning the event rather than whether it is
-/// there.
+/// carrying `spoken_by`. `ownCallHalfInRoom` (`call_half_resume.dart`) asks
+/// through this whether the half is there.
 ///
 /// Null when the read finished without one; throws when the room could not be
 /// read or the read stopped at its ceiling, so "not there" is never guessed.
