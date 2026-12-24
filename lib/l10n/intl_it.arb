@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:41:00.107584",
+    "@@last_modified": "2026-12-24 17:02:36.047253",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10165,5 +10165,6 @@
     "emailUndeliverableBody": "Abbiamo interrotto l'invio della maggior parte delle email al tuo indirizzo, quindi potresti non ricevere tutto ciò che è attivato di seguito. Se l'indirizzo è sbagliato, cambialo.",
     "emailChangeAddress": "Cambia indirizzo e-mail",
     "emailLoadErrorTitle": "Non è stato possibile caricare le impostazioni e-mail",
-    "emailLoadErrorBody": "Controlla la tua connessione e riprova."
+    "emailLoadErrorBody": "Controlla la tua connessione e riprova.",
+    "writingAssistanceChoicesDescription": "Pangea Chat non si limita a correggere o tradurre il tuo messaggio. Ti offre delle scelte. Alcune sono giuste e alcune sono sbagliate, e a volte più di una è giusta."
 }

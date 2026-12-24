@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-23 14:41:05.495971",
+    "@@last_modified": "2026-12-24 17:02:37.524598",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Plurimas epistulas ad tuam inscriptionem mittere desivimus, ne omnia infra excitata accipias. Si inscriptio falsa est, muta eam.",
     "emailChangeAddress": "Muta inscriptionem electronicam",
     "emailLoadErrorTitle": "Optiones epistularum tuarum onerare non potuimus",
-    "emailLoadErrorBody": "Coniunctionem tuam verifica et iterum conare."
+    "emailLoadErrorBody": "Coniunctionem tuam verifica et iterum conare.",
+    "writingAssistanceChoicesDescription": "Pangea Chat nōn sōlum tuum nūntium corrigit aut trānsfert. Optiōnēs tibi dat. Quaedam rēctae sunt et quaedam errātae, et interdum plūrēs quam ūna rēcta est."
 }

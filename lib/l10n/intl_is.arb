@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-23 14:41:01.176247",
+    "@@last_modified": "2026-12-24 17:02:36.490370",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Við höfum hætt að senda flesta tölvupósta á netfangið þitt, svo þú færð kannski ekki allt sem er virkjað hér fyrir neðan. Ef netfangið er rangt, breyttu því.",
     "emailChangeAddress": "Breyta tölvupóstfangi",
     "emailLoadErrorTitle": "Við gátum ekki hlaðið tölvupóststillingunum þínum",
-    "emailLoadErrorBody": "Athugaðu tenginguna þína og reyndu aftur."
+    "emailLoadErrorBody": "Athugaðu tenginguna þína og reyndu aftur.",
+    "writingAssistanceChoicesDescription": "Pangea Chat leiðréttir eða þýðir ekki bara skilaboðin þín. Það gefur þér valmöguleika. Sumir eru réttir og sumir rangir, og stundum eru fleiri en einn réttur."
 }

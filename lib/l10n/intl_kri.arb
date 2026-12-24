@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-23 14:41:04.600497",
+    "@@last_modified": "2026-12-24 17:02:37.160465",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Wi dɔn stɔp fɔ sɛn bɔku imel to yu adres, so yu nɔ go gɛt ɔl di tin dɛn we dɛn dɔn tɔn ɔn dɔŋ ya. If di adres nɔ korekt, chenj am.",
     "emailChangeAddress": "Chenj imel adrɛs",
     "emailLoadErrorTitle": "Wi nɔ ebul lod yu imel sɛtin dɛn",
-    "emailLoadErrorBody": "Chɛk yu kɔnɛkshɔn ɛn tray bak."
+    "emailLoadErrorBody": "Chɛk yu kɔnɛkshɔn ɛn tray bak.",
+    "writingAssistanceChoicesDescription": "Pangea Chat nɔ jɔs kɔrɛkt ɔ translɛt yu mɛsej. I gi yu chɔys dɛn. Sɔm rɛt ɛn sɔm rɔŋ, ɛn sɔntɛm mɔ pas wan rɛt."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-23 14:40:58.378143",
+    "@@last_modified": "2026-12-24 17:02:35.797593",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10195,5 +10195,6 @@
     "emailUndeliverableBody": "Leállítottuk a legtöbb e-mail küldését az Ön címére, így előfordulhat, hogy nem kap meg mindent, amit alább bekapcsolt. Ha a cím hibás, módosítsa.",
     "emailChangeAddress": "E-mail cím módosítása",
     "emailLoadErrorTitle": "Nem sikerült betölteni az e-mail beállításaidat",
-    "emailLoadErrorBody": "Ellenőrizze a kapcsolatot, és próbálja újra."
+    "emailLoadErrorBody": "Ellenőrizze a kapcsolatot, és próbálja újra.",
+    "writingAssistanceChoicesDescription": "A Pangea Chat nem csak kijavítja vagy lefordítja az üzenetedet. Választási lehetőségeket kínál. Némelyik helyes, némelyik helytelen, és néha több is helyes."
 }

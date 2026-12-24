@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-23 14:40:46.830354",
+    "@@last_modified": "2026-12-24 17:02:32.800159",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "አብዛኛዎቹን ኢሜይሎች ወደ አድራሻዎ መላክ አቁመናል፣ ስለዚህ ከዚህ በታች የተዘረዘሩትን ሁሉ ላያገኙ ይችላሉ። አድራሻው የተሳሳተ ከሆነ፣ ይቀይሩት።",
     "emailChangeAddress": "የኢሜይል አድራሻ ይቀይሩ",
     "emailLoadErrorTitle": "የኢሜይል ቅንብሮችዎን መጫን አልቻልንም",
-    "emailLoadErrorBody": "ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።"
+    "emailLoadErrorBody": "ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
+    "writingAssistanceChoicesDescription": "ፓንጋያ ቻት መልዕክትዎን አያርምም ወይም አይተረጉምም ብቻ። ምርጫዎችን ይሰጥዎታል። አንዳንዶቹ ትክክል ናቸው አንዳንዶቹ ደግሞ ስህተት ናቸው፣ እና አንዳንድ ጊዜ ከአንድ በላይ ትክክል ናቸው።"
 }

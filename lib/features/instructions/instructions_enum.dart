@@ -48,6 +48,7 @@ enum InstructionsEnum {
   activityRolesTutorial,
   playLevelsTutorial,
   listenFirst,
+  writingAssistanceChoices,
 }
 
 extension InstructionsEnumExtension on InstructionsEnum {
@@ -92,6 +93,7 @@ extension InstructionsEnumExtension on InstructionsEnum {
       case InstructionsEnum.activityRolesTutorial:
       case InstructionsEnum.playLevelsTutorial:
       case InstructionsEnum.listenFirst:
+      case InstructionsEnum.writingAssistanceChoices:
         ErrorHandler.logError(
           e: Exception("No title for this instruction"),
           data: {'this': this},
@@ -168,6 +170,8 @@ extension InstructionsEnumExtension on InstructionsEnum {
         return l10n.courseDescription;
       case InstructionsEnum.listenFirst:
         return l10n.listenFirstDescription;
+      case InstructionsEnum.writingAssistanceChoices:
+        return l10n.writingAssistanceChoicesDescription;
     }
   }
 

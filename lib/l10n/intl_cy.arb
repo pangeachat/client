@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-23 14:40:51.458823",
+    "@@last_modified": "2026-12-24 17:02:33.531849",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Rydym wedi rhoi'r gorau i anfon y rhan fwyaf o e-byst i'ch cyfeiriad, felly efallai na fyddwch yn cael popeth sydd wedi'i droi ymlaen isod. Os yw'r cyfeiriad yn anghywir, newidiwch ef.",
     "emailChangeAddress": "Newid cyfeiriad e-bost",
     "emailLoadErrorTitle": "Ni allem lwytho eich gosodiadau e-bost",
-    "emailLoadErrorBody": "Gwiriwch eich cysylltiad a rhowch gynnig arall arni."
+    "emailLoadErrorBody": "Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
+    "writingAssistanceChoicesDescription": "Nid yw Pangea Chat yn cywiro nac yn cyfieithu eich neges yn unig. Mae'n rhoi dewisiadau i chi. Mae rhai'n gywir ac mae rhai'n anghywir, ac weithiau mae mwy nag un yn gywir."
 }

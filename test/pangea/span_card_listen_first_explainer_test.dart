@@ -39,6 +39,12 @@ void main() {
 
   setUp(() {
     user = _FakeUserController();
+    // The choices explainer is closed, so the Listen First one is the only
+    // explainer on the card and the only X to tap.
+    user.profile.instructionSettings.setStatus(
+      InstructionsEnum.writingAssistanceChoices,
+      true,
+    );
     MatrixState.pangeaController = _FakePangeaController(user);
     igc = IgcController((_) {}, () {}, composerText: () => '');
   });
@@ -125,6 +131,32 @@ void main() {
 
     await toggleListenFirst(tester);
     expect(user.listenFirst, isTrue);
+    expect(cardHeight(tester), dismissed);
+  });
+
+  // The choices explainer shows on a learner's first cards whatever their
+  // settings, and closing it is remembered and leaves no gap either.
+  testWidgets('the choices explainer shows until it is closed', (tester) async {
+    user.profile.instructionSettings.setStatus(
+      InstructionsEnum.writingAssistanceChoices,
+      false,
+    );
+    await pumpCard(tester);
+    final l10n = L10n.of(tester.element(find.byType(SpanCard)));
+    expect(find.text(l10n.writingAssistanceChoicesDescription), findsOneWidget);
+    final showing = cardHeight(tester);
+
+    await tester.tap(find.byIcon(Icons.close_outlined));
+    await tester.pumpAndSettle();
+    expect(InstructionsEnum.writingAssistanceChoices.isToggledOff, isTrue);
+    final dismissed = cardHeight(tester);
+    expect(dismissed, lessThan(showing));
+
+    // The next rebuild drops the explainer from the tree; the card must not
+    // move again when it does.
+    await toggleListenFirst(tester);
+    await toggleListenFirst(tester);
+    expect(find.text(l10n.writingAssistanceChoicesDescription), findsNothing);
     expect(cardHeight(tester), dismissed);
   });
 

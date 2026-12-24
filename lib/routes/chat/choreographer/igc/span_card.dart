@@ -507,8 +507,19 @@ class _MatchContent extends StatelessWidget {
                   key: ValueKey(currentMatch.selectedChoiceIndex),
                   choice: wrongPick,
                 ),
-              // The explainer owns the gap above it, so dismissing it collapses
-              // the gap at once — the card only rebuilds when the write syncs.
+              // Each explainer owns the gap above it, so dismissing it
+              // collapses the gap at once — the card only rebuilds when the
+              // write syncs.
+              //
+              // Why the card offers choices at all, until the learner closes
+              // it: a learner expecting a corrector or a translator does not
+              // know some choices are wrong on purpose.
+              if (isOpen &&
+                  !InstructionsEnum.writingAssistanceChoices.isToggledOff)
+                const InstructionsInlineTooltip(
+                  instructionsEnum: InstructionsEnum.writingAssistanceChoices,
+                  padding: EdgeInsets.only(top: _contentSpacing),
+                ),
               if (isOpen &&
                   listenFirst &&
                   !InstructionsEnum.listenFirst.isToggledOff)

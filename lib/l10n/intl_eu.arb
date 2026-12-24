@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-23 14:40:52.430356",
+    "@@last_modified": "2026-12-24 17:02:34.120387",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10092,5 +10092,6 @@
     "emailUndeliverableBody": "Zure helbidera mezu elektroniko gehienak bidaltzeari utzi diogu, beraz, baliteke behean aktibatutako guztia ez jasotzea. Helbidea okerra bada, aldatu.",
     "emailChangeAddress": "Aldatu helbide elektronikoa",
     "emailLoadErrorTitle": "Ezin izan ditugu zure posta elektronikoko ezarpenak kargatu",
-    "emailLoadErrorBody": "Egiaztatu konexioa eta saiatu berriro."
+    "emailLoadErrorBody": "Egiaztatu konexioa eta saiatu berriro.",
+    "writingAssistanceChoicesDescription": "Pangea Chat-ek ez du zure mezua zuzendu edo itzultzen soilik. Aukerak ematen dizkizu. Batzuk zuzenak dira eta beste batzuk okerrak, eta batzuetan bat baino gehiago zuzena da."
 }

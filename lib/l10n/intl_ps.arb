@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-23 14:41:15.685500",
+    "@@last_modified": "2026-12-24 17:02:39.886247",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "موږ ستاسو پته ته د ډیری بریښنالیکونو لیږل بند کړي دي، نو تاسو ممکن لاندې هرڅه فعال نه کړئ. که پته غلطه وي، بدله یې کړئ.",
     "emailChangeAddress": "بریښنالیک پته بدله کړئ",
     "emailLoadErrorTitle": "موږ نشو کولی ستاسو د بریښنالیک تنظیمات پورته کړو",
-    "emailLoadErrorBody": "خپله اړیکه وګورئ او بیا هڅه وکړئ."
+    "emailLoadErrorBody": "خپله اړیکه وګورئ او بیا هڅه وکړئ.",
+    "writingAssistanceChoicesDescription": "Pangea Chat یوازې ستاسو پیغام سم یا ژباړي نه. دا تاسو ته انتخابونه درکوي. ځینې سم دي او ځینې غلط دي، او کله ناکله له یو څخه ډیر سم وي."
 }

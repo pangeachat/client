@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-23 14:40:54.507001",
+    "@@last_modified": "2026-12-24 17:02:34.804492",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10092,5 +10092,6 @@
     "emailUndeliverableBody": "Deixamos de enviar a maioría dos correos electrónicos ao teu enderezo, polo que é posible que non recibas todo o que se active a continuación. Se o enderezo é incorrecto, cámbiao.",
     "emailChangeAddress": "Cambiar enderezo de correo electrónico",
     "emailLoadErrorTitle": "Non puidemos cargar a túa configuración de correo electrónico",
-    "emailLoadErrorBody": "Comproba a túa conexión e téntao de novo."
+    "emailLoadErrorBody": "Comproba a túa conexión e téntao de novo.",
+    "writingAssistanceChoicesDescription": "Pangea Chat non só corrixe ou traduce a túa mensaxe. Ofréceche opcións. Algunhas son correctas e outras incorrectas, e ás veces máis dunha é correcta."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-23 14:41:21.224486",
+    "@@last_modified": "2026-12-24 17:02:42.213825",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Re emisitse ho romela li-imeile tse ngata atereseng ea hau, kahoo o kanna oa se fumane ntho e 'ngoe le e 'ngoe e buletsoeng ka tlase. Haeba aterese e fosahetse, e fetole.",
     "emailChangeAddress": "Fetola aterese ea lengolo-tsoibila",
     "emailLoadErrorTitle": "Re ne re sa khone ho kenya li-setting tsa lengolo-tsoibila la hau",
-    "emailLoadErrorBody": "Lekola khokahano ea hau ebe u leka hape."
+    "emailLoadErrorBody": "Lekola khokahano ea hau ebe u leka hape.",
+    "writingAssistanceChoicesDescription": "Pangea Chat ha e lokise kapa ho fetole molaetsa oa hau feela. E u fa likhetho. Tse ling li nepahetse ha tse ling li fosahetse, 'me ka linako tse ling ho na le tse fetang bonngoe tse nepahetseng."
 }

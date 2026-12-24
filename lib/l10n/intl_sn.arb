@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-23 14:41:19.537994",
+    "@@last_modified": "2026-12-24 17:02:41.662843",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Tamisa kutumira maemail mazhinji kukero yako, saka unogona kusawana zvese zvakabatidzwa pazasi. Kana kero yacho isiri iyo, ichinje.",
     "emailChangeAddress": "Chinja email kero",
     "emailLoadErrorTitle": "Hatigoni kurodha marongero ako e-email",
-    "emailLoadErrorBody": "Tarisa kubatana kwako woedza zvakare."
+    "emailLoadErrorBody": "Tarisa kubatana kwako woedza zvakare.",
+    "writingAssistanceChoicesDescription": "Pangea Chat haingogadzirise kana kushandura meseji yako. Inokupa sarudzo. Dzimwe dzakarurama uye dzimwe dzakakanganisa, uye dzimwe nguva dzinopfuura imwe chete dzinenge dzakarurama."
 }

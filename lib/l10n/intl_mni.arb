@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-23 14:41:11.372862",
+    "@@last_modified": "2026-12-24 17:02:39.101869",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "অদোমগী ইমেল এড্রেসতা ঐখোয়না ইমেল থাবশিং থিংখ্রে, অদুন অদোমনা মখাদা অন থম্লিবশিং অদু ফংলোইদবা য়াওরি. এড্রেস অদু লান্থোক্লবদি, হোংবীয়ু.",
     "emailChangeAddress": "Email address hongdok-u",
     "emailLoadErrorTitle": "Nanggi email setting sing load touba ngamkhide",
-    "emailLoadErrorBody": "অদোমগী কনেক্সন চেক তৌবীয়ু অমসুং অমুক হন্না ট্রাই তৌবীয়ু."
+    "emailLoadErrorBody": "অদোমগী কনেক্সন চেক তৌবীয়ু অমসুং অমুক হন্না ট্রাই তৌবীয়ু.",
+    "writingAssistanceChoicesDescription": "Pangea Chat-na nanggi message-bu correct touba natraga translate touba khaktana natte. Mahakna nangbu choices pibani. Adugi kharana chummi aduga kharana chumna natte, aduga kharana amagidi henna chumbasu yaori."
 }

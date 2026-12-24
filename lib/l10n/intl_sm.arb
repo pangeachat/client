@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-23 14:41:19.327671",
+    "@@last_modified": "2026-12-24 17:02:41.691756",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Ua matou taofia le lafoina o le tele o imeli i lau tuatusi, atonu la e te le maua mea uma o loʻo ki i lalo. Afai e sese le tuatusi, faʻamolemole sui.",
     "emailChangeAddress": "Suia le tuatusi imeli",
     "emailLoadErrorTitle": "E le mafai ona matou utaina au faʻatulagaga imeli",
-    "emailLoadErrorBody": "Siaki lau fesoʻotaʻiga ma toe taumafai."
+    "emailLoadErrorBody": "Siaki lau fesoʻotaʻiga ma toe taumafai.",
+    "writingAssistanceChoicesDescription": "E lē gata ina faasaʻo pe faaliliu e le Pangea Chat lau feʻau. E avatu ai filifiliga. O nisi e saʻo ae o nisi e sese, ma o nisi taimi e sili atu ma le tasi e saʻo."
 }

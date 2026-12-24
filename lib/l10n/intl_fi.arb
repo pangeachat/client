@@ -3484,7 +3484,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-23 14:40:52.180915",
+    "@@last_modified": "2026-12-24 17:02:34.150591",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10129,5 +10129,6 @@
     "emailUndeliverableBody": "Olemme lopettaneet useimpien sähköpostien lähettämisen osoitteeseesi, joten et ehkä saa kaikkea alla olevaa käyttöön. Jos osoite on väärä, muuta se.",
     "emailChangeAddress": "Vaihda sähköpostiosoite",
     "emailLoadErrorTitle": "Sähköpostiasetuksiasi ei voitu ladata",
-    "emailLoadErrorBody": "Tarkista yhteytesi ja yritä uudelleen."
+    "emailLoadErrorBody": "Tarkista yhteytesi ja yritä uudelleen.",
+    "writingAssistanceChoicesDescription": "Pangea Chat ei ainoastaan korjaa tai käännä viestiäsi. Se antaa sinulle vaihtoehtoja. Jotkut ovat oikein ja jotkut väärin, ja joskus useampi kuin yksi on oikein."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-23 14:41:20.734576",
+    "@@last_modified": "2026-12-24 17:02:42.507669",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Kami geus ngeureunkeun ngirim lolobana email ka alamat anjeun, jadi anjeun meureun moal meunang sagalana nu dihurungkeun di handap. Lamun alamatna salah, robah.",
     "emailChangeAddress": "Robih alamat email",
     "emailLoadErrorTitle": "Kami teu tiasa ngamuat setélan email anjeun",
-    "emailLoadErrorBody": "Pariksa sambungan anjeun sarta coba deui."
+    "emailLoadErrorBody": "Pariksa sambungan anjeun sarta coba deui.",
+    "writingAssistanceChoicesDescription": "Pangea Chat henteu ngan ukur ngabenerkeun atanapi narjamahkeun pesen anjeun. Éta masihan anjeun pilihan. Sababaraha leres sareng sababaraha salah, sareng kadang langkung ti hiji anu leres."
 }

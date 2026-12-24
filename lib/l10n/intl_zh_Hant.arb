@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:41:27.261274",
+    "@@last_modified": "2026-12-24 17:02:44.682467",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10198,5 +10198,6 @@
     "emailUndeliverableBody": "我們已停止向您的地址寄送大部分電子郵件，因此您可能無法收到以下所有已開啟的內容。如果地址有誤，請進行更改。",
     "emailChangeAddress": "更改電子郵件地址",
     "emailLoadErrorTitle": "我們無法載入您的電子郵件設定",
-    "emailLoadErrorBody": "檢查您的連線並重試。"
+    "emailLoadErrorBody": "檢查您的連線並重試。",
+    "writingAssistanceChoicesDescription": "Pangea Chat 不僅會更正或翻譯您的訊息，它還會提供多種選擇。有些是正確的，有些是錯誤的，有時甚至有多個正確答案。"
 }

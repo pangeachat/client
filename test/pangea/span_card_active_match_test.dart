@@ -156,6 +156,10 @@ class _FakeUserController implements UserController {
   final StreamController<Profile> settingsUpdateStream =
       StreamController<Profile>.broadcast();
 
+  /// Still loading, so no dismissable explainer shows under the choices.
+  @override
+  final Completer<void> initCompleter = Completer<void>();
+
   /// Listen First off, the fresh-profile default for this card.
   @override
   bool isToolEnabled(ToolSetting setting) => false;

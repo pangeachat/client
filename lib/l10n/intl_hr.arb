@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-23 14:40:57.501769",
+    "@@last_modified": "2026-12-24 17:02:35.354709",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10525,5 +10525,6 @@
     "emailUndeliverableBody": "Prestali smo slati većinu e-pošte na vašu adresu, tako da možda nećete dobiti sve što je dolje uključeno. Ako je adresa pogrešna, promijenite je.",
     "emailChangeAddress": "Promijeni adresu e-pošte",
     "emailLoadErrorTitle": "Nismo mogli učitati vaše postavke e-pošte",
-    "emailLoadErrorBody": "Provjerite vezu i pokušajte ponovno."
+    "emailLoadErrorBody": "Provjerite vezu i pokušajte ponovno.",
+    "writingAssistanceChoicesDescription": "Pangea Chat ne ispravlja niti prevodi samo vašu poruku. Nudi vam opcije. Neke su točne, neke netočne, a ponekad je više njih točno."
 }

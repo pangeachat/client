@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-23 14:41:21.650224",
+    "@@last_modified": "2026-12-24 17:02:42.514463",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Tumesitisha kutuma barua pepe nyingi kwenye anwani yako, kwa hivyo huenda usipate kila kitu kilichowashwa hapa chini. Ikiwa anwani si sahihi, ibadilishe.",
     "emailChangeAddress": "Badilisha anwani ya barua pepe",
     "emailLoadErrorTitle": "Hatukuweza kupakia mipangilio yako ya barua pepe",
-    "emailLoadErrorBody": "Angalia muunganisho wako kisha ujaribu tena."
+    "emailLoadErrorBody": "Angalia muunganisho wako kisha ujaribu tena.",
+    "writingAssistanceChoicesDescription": "Pangea Chat hairekebishi au kutafsiri ujumbe wako tu. Inakupa chaguo. Baadhi ni sahihi na baadhi si sahihi, na wakati mwingine zaidi ya moja ni sahihi."
 }

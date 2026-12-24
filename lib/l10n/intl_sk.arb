@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-23 14:41:16.993057",
+    "@@last_modified": "2026-12-24 17:02:41.086353",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -11031,5 +11031,6 @@
     "emailUndeliverableBody": "Prestali sme posielať väčšinu e-mailov na vašu adresu, takže sa vám nemusia zobraziť všetky možnosti uvedené nižšie. Ak je adresa nesprávna, zmeňte ju.",
     "emailChangeAddress": "Zmeniť e-mailovú adresu",
     "emailLoadErrorTitle": "Nepodarilo sa nám načítať vaše nastavenia e-mailu",
-    "emailLoadErrorBody": "Skontrolujte pripojenie a skúste to znova."
+    "emailLoadErrorBody": "Skontrolujte pripojenie a skúste to znova.",
+    "writingAssistanceChoicesDescription": "Pangea Chat vašu správu nielen opraví alebo preloží. Ponúka vám možnosti. Niektoré sú správne, iné nesprávne a niekedy je správnych aj viacero možností."
 }

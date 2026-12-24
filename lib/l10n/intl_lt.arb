@@ -2925,7 +2925,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-23 14:41:06.153483",
+    "@@last_modified": "2026-12-24 17:02:37.690965",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10867,5 +10867,6 @@
     "emailUndeliverableBody": "Nustojome siųsti daugumą el. laiškų jūsų adresu, todėl galite negauti visko, kas nurodyta toliau. Jei adresas neteisingas, pakeiskite jį.",
     "emailChangeAddress": "Pakeisti el. pašto adresą",
     "emailLoadErrorTitle": "Nepavyko įkelti jūsų el. pašto nustatymų",
-    "emailLoadErrorBody": "Patikrinkite ryšį ir bandykite dar kartą."
+    "emailLoadErrorBody": "Patikrinkite ryšį ir bandykite dar kartą.",
+    "writingAssistanceChoicesDescription": "„Pangea Chat“ ne tik pataiso ar išverčia jūsų žinutę. Jis suteikia jums pasirinkimų. Kai kurie yra teisingi, o kai kurie – klaidingi, o kartais teisingi yra keli."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-23 14:41:08.081799",
+    "@@last_modified": "2026-12-24 17:02:38.159677",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Najanona ny fandefasana mailaka maro ho any amin'ny adiresinao, ka mety tsy ho azonao daholo izay rehetra alefa eto ambany. Raha diso ny adiresy, ovay.",
     "emailChangeAddress": "Ovay ny adiresy mailaka",
     "emailLoadErrorTitle": "Tsy afaka nampiditra ny firafitry ny mailakao izahay",
-    "emailLoadErrorBody": "Hamarino ny fifandraisanao ary andramo indray."
+    "emailLoadErrorBody": "Hamarino ny fifandraisanao ary andramo indray.",
+    "writingAssistanceChoicesDescription": "Tsy manitsy na mandika ny hafatrao fotsiny i Pangea Chat. Manome safidy anao izy. Misy marina ary misy diso, ary indraindray mihoatra ny iray no marina."
 }

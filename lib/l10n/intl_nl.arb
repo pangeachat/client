@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:41:11.050703",
+    "@@last_modified": "2026-12-24 17:02:39.369638",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10092,5 +10092,6 @@
     "emailUndeliverableBody": "We zijn gestopt met het verzenden van de meeste e-mails naar uw adres, dus het kan zijn dat u niet alles ontvangt wat hieronder is ingeschakeld. Als het adres onjuist is, wijzig dit dan.",
     "emailChangeAddress": "E-mailadres wijzigen",
     "emailLoadErrorTitle": "We konden je e-mailinstellingen niet laden",
-    "emailLoadErrorBody": "Controleer uw verbinding en probeer het opnieuw."
+    "emailLoadErrorBody": "Controleer uw verbinding en probeer het opnieuw.",
+    "writingAssistanceChoicesDescription": "Pangea Chat corrigeert of vertaalt je bericht niet alleen. Het geeft je keuzes. Sommige zijn goed en sommige zijn fout, en soms zijn er meerdere goed."
 }
