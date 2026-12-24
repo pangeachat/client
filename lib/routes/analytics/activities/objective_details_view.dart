@@ -13,7 +13,6 @@ import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
-import 'package:fluffychat/features/quests/repo/can_do_merges_repo.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
@@ -267,14 +266,12 @@ class _ObjectiveDetailsBody extends StatelessWidget {
   /// Finished is the one rule every stamp reads (#9559): XP from a saved
   /// session in the current language.
   List<_FinishedActivity> _finishedActivities(Client client) {
-    final merges = CanDoMergesRepo.merges.value;
-    final canDoId = merges.currentOf(group.objective.id);
     final groups = [
       group,
       for (final course in courses)
         if (CourseLanguageScope.courseInTargetLanguage(course.room))
           for (final other in course.groups)
-            if (merges.currentOf(other.objective.id) == canDoId) other,
+            if (other.objective.id == group.objective.id) other,
     ];
     final shownById = activityFamily([
       for (final group in groups)
