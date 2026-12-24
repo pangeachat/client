@@ -19,23 +19,7 @@ import 'package:fluffychat/pangea/common/widgets/user_profile_builder.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_creator_row.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../../utils/test_client.dart';
-
-/// The course page credits whoever made the course, from the quest the page is
-/// already loading. The credit follows the quest's own owner — Pangea's name
-/// only over Pangea's own courses.
-///
-/// The credit is a **labelled detail** here, not a bare name row: it lives in
-/// the More section among the course's settings, where an unlabelled avatar
-/// would read as a person to contact or a control to tap rather than as
-/// attribution (#8819).
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
+import '../fake_matrix.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -98,7 +82,7 @@ void main() {
         localizationsDelegates: L10n.localizationsDelegates,
         supportedLocales: L10n.supportedLocales,
         home: Provider<MatrixState>.value(
-          value: _FakeMatrixState(client),
+          value: FakeMatrixState(client),
           child: Scaffold(body: CourseCreatorRow(questLoader: loader)),
         ),
       ),

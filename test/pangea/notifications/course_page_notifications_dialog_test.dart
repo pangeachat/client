@@ -20,6 +20,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_participants_preview.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 import '../settle_participants.dart';
@@ -29,25 +30,6 @@ import '../tutorials/fake_tutorial_progress.dart';
 /// on a course page. The dialog gives way: while a tutorial is running or
 /// about to start there, that visit gets no dialog, and the visit does not
 /// count as having seen it (get-the-app.instructions.md).
-
-/// Skips `initMatrix()`: the page only needs a client and a navigator.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-    super.key,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 /// The tutorial backfill reads the signed-in user off the live [MatrixState].
 class _CoursePageTestPangeaController extends FakePangeaController {
@@ -151,7 +133,7 @@ void main() {
       ],
     );
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         key: matrixKey,
         clients: [client],
         store: store,

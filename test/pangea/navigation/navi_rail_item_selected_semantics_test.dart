@@ -8,20 +8,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/navi_rail_item.dart';
 import '../../utils/test_client.dart';
-
-/// #8743 (finding 13 of the 2026-09 a11y triage, #8689): the rail's active
-/// section was conveyed by the visual highlight only — no rail item exposed a
-/// selected state to assistive tech, so "All chats" announced identically
-/// whether or not the chat list was open. The item's semantics must carry the
-/// same [NaviRailItem.isSelected] that drives the highlight.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
+import '../fake_matrix.dart';
 
 void main() {
   late Client client;
@@ -39,7 +26,7 @@ void main() {
         supportedLocales: L10n.supportedLocales,
         home: Scaffold(
           body: Provider<MatrixState>.value(
-            value: _FakeMatrixState(client),
+            value: FakeMatrixState(client),
             child: Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,

@@ -13,22 +13,8 @@ import 'package:fluffychat/routes/chat/chat_details/chat_details.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_course_details_subpage.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../../utils/test_client.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
-
-/// #9586 — a `course` token naming a course the learner is not in (a
-/// join-course notice's path, a stale or hand-edited `?c=`) has no card to
-/// render. Once the room list is complete, the token is replaced in place by
-/// the course's preview, where the learner can join. Until then the panel
-/// shows its loading state with the injected close control, so the learner
-/// is never stranded on a panel they cannot close (#8322).
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
 
 // Bare: no home domain is set in a widget test, so the id rides as typed.
 const _courseId = '!notheld';
@@ -162,7 +148,7 @@ void main() {
     expect(syncedClient.prevBatch, isNotNull);
     expect(syncedClient.getRoomById(_courseId), isNull);
 
-    final router = _router(_FakeMatrixState(syncedClient));
+    final router = _router(FakeMatrixState(syncedClient));
     // The panel awaits the client's room-list future, which completes on the
     // real event loop, never inside the fake-async zone.
     await tester.runAsync(() async {
@@ -198,7 +184,7 @@ void main() {
       reads = _serveState(syncedApi, syncedClient, roomId, 'join');
     });
 
-    final router = _router(_FakeMatrixState(syncedClient), roomId);
+    final router = _router(FakeMatrixState(syncedClient), roomId);
     await tester.runAsync(() async {
       await _pump(tester, router);
       // The router reads the address on the real event loop.
@@ -236,7 +222,7 @@ void main() {
     });
     expect(syncedClient.getRoomById(roomId)?.membership, Membership.join);
 
-    final router = _router(_FakeMatrixState(syncedClient), roomId);
+    final router = _router(FakeMatrixState(syncedClient), roomId);
     await _settle(tester, router);
 
     // The panel asked the server instead of showing the empty room.
@@ -258,7 +244,7 @@ void main() {
   ) async {
     expect(freshClient.prevBatch, isNull);
 
-    final router = _router(_FakeMatrixState(freshClient));
+    final router = _router(FakeMatrixState(freshClient));
     await _pump(tester, router);
     // Not pumpAndSettle: the loading spinner never settles.
     await tester.pump(const Duration(milliseconds: 100));

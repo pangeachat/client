@@ -17,7 +17,7 @@ import 'package:fluffychat/routes/chat/audio_player.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/send_file_failure.dart';
 import 'package:fluffychat/routes/chat/toolbar/reading_assistance/select_mode_controller.dart';
-import 'package:fluffychat/widgets/matrix.dart';
+import 'fake_matrix.dart';
 import 'get_test_client.dart';
 import 'sentry_capture_harness.dart';
 
@@ -149,7 +149,7 @@ void main() {
     final store = await SharedPreferences.getInstance();
     final unsent = _UnsentEvent(Room(id: '!1:example.com', client: client));
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp(
@@ -244,22 +244,4 @@ class _UnsentEvent extends Event {
     downloads++;
     return MatrixFile(bytes: Uint8List(1), name: 'recording.wav');
   }
-}
-
-/// Skips the app start-up in [MatrixState.initState], which needs plugins.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
 }

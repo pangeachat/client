@@ -16,26 +16,10 @@ import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/chat_details/participant_card.dart';
 import 'package:fluffychat/routes/chat/chat_details/room_participants_widget.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'fake_matrix.dart';
 import 'fake_pangea_controller.dart';
 import 'get_test_client.dart';
 import 'settle_participants.dart';
-
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 /// A chat's member list says who is in the chat and ranks nobody: admins come
 /// first, whatever anyone's level, and no avatar wears a medal ring.
@@ -120,7 +104,7 @@ void main() {
     cacheMemberPresence(room);
 
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp(

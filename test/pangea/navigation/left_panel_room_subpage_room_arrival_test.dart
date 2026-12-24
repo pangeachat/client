@@ -17,17 +17,9 @@ import 'package:fluffychat/routes/chat/chat.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_room_subpage.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
 
 /// #9297 — a new activity session opens as soon as /createRoom returns, before
 /// the room reaches the local store. The room panel waits, bounded, for the
@@ -51,7 +43,7 @@ void main() {
         localizationsDelegates: L10n.localizationsDelegates,
         supportedLocales: L10n.supportedLocales,
         home: Provider<MatrixState>.value(
-          value: _FakeMatrixState(client),
+          value: FakeMatrixState(client),
           child: LeftPanelRoomSubpage(
             tokenType: PanelTypesEnum.session,
             param: RoomTokenParam(id: roomId),
@@ -83,7 +75,7 @@ void main() {
         GoRoute(
           path: '/',
           builder: (context, state) => Provider<MatrixState>.value(
-            value: _FakeMatrixState(client),
+            value: FakeMatrixState(client),
             child: LeftPanelRoomSubpage(
               tokenType: PanelTypesEnum.room,
               param: RoomTokenParam(id: roomId, eventId: eventId),

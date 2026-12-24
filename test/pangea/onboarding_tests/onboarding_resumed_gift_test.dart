@@ -21,21 +21,9 @@ import 'package:fluffychat/routes/onboarding/onboarding_step_views/pick_cefr_lev
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/pro_gift_step_view.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 import 'seed_language_store.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  // ignore: must_call_super
-  void initState() {}
-
-  @override
-  Client get client => _client;
-}
 
 /// A resumed run decides its closing page from the subscription status, which
 /// is often still loading when the run opens. A student given Pro who reloads
@@ -74,7 +62,7 @@ void main() {
       },
     );
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
   });
 
@@ -89,7 +77,7 @@ void main() {
 
     await tester.pumpWidget(
       Provider<MatrixState>.value(
-        value: _FakeMatrixState(client),
+        value: FakeMatrixState(client),
         child: ChangeNotifierProvider(
           create: (_) => LocaleProvider(),
           child: MaterialApp(
@@ -141,7 +129,7 @@ void main() {
 
     await tester.pumpWidget(
       Provider<MatrixState>.value(
-        value: _FakeMatrixState(client),
+        value: FakeMatrixState(client),
         child: ChangeNotifierProvider(
           create: (_) => LocaleProvider(),
           child: MaterialApp(

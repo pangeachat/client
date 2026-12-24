@@ -17,28 +17,9 @@ import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_knock_requests.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
-
-/// Skips `initMatrix()` — background push, notification listeners and the
-/// Pangea controller are all irrelevant here and none of them stand up under
-/// `flutter test`. The member-actions menu only wants `Matrix.of(context)`.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 /// Coverage for the course page's join-request card (#8462, split out of the
 /// Catch up card of #8357): the in-course knock review surface the avatar
@@ -149,7 +130,7 @@ void main() {
     double textScale = 1.0,
   }) async {
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp(

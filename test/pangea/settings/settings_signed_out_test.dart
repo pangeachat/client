@@ -15,28 +15,12 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/routes/settings/settings.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 
 /// CLIENT-FAW: the settings page can rebuild once more after sign-out, when
 /// the client has no user. It must build without reading a user id. The same
 /// harness checks the menu's pages (#9791).
-
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 class _UserController implements UserController {
   @override
@@ -82,7 +66,7 @@ void main() {
       routes: [GoRoute(path: '/', builder: (_, _) => const Settings())],
     );
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp.router(

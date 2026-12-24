@@ -19,25 +19,9 @@ import 'package:fluffychat/routes/chat_list/chat_list_item.dart';
 import 'package:fluffychat/routes/chat_list/unjoined_chat_list_item.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../audio_players_stub.dart';
+import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
-
-/// Coverage for #9183 and #9239: the course page's Chats section shows only
-/// when it has something in it, fills the rows joined chats leave open with
-/// group chats the user can join, and shows "See all" only when the All chats
-/// subpage holds a chat the section does not — more joined or joinable chats
-/// than fit, or an invite. An admin keeps the section, since it is where they
-/// create the course's chats. Which hierarchy
-/// children count as joinable is covered in
-/// course_hierarchy_extension_test.dart.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
 
 void main() {
   tearDownAll(AudioPlayersStub.uninstall);
@@ -174,7 +158,7 @@ void main() {
     supportedLocales: L10n.supportedLocales,
     home: Scaffold(
       body: Provider<MatrixState>.value(
-        value: _FakeMatrixState(client),
+        value: FakeMatrixState(client),
         child: SingleChildScrollView(
           child: SizedBox(
             width: 380,

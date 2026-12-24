@@ -34,15 +34,7 @@ import 'package:fluffychat/routes/settings/settings_learning/learning_settings_v
 import 'package:fluffychat/routes/settings/settings_learning/p_language_dropdown.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/test_client.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
+import 'fake_matrix.dart';
 
 /// #9410 — the app's menus follow the base language, so a new base language
 /// that would switch them waits for the learner to confirm it, in learning
@@ -102,7 +94,7 @@ void main() {
     await PLanguageStore.initialize();
 
     client = await prepareTestClient();
-    matrixState = _FakeMatrixState(client);
+    matrixState = FakeMatrixState(client);
     MatrixState.pangeaController = PangeaController(matrixState: matrixState);
 
     // Loading a translation is real async work, which a test body's fake

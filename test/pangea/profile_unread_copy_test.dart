@@ -20,17 +20,7 @@ import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-
-/// #10068 — a browser tab whose local copy had lost the account's `profile`
-/// saved a blank one over it, and the account went back to onboarding.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
+import 'fake_matrix.dart';
 
 const _accountDataRoute =
     '/client/v3/user/%40test%3AfakeServer.notExisting/account_data/'
@@ -136,7 +126,7 @@ void main() {
 
     client.accountData.remove(UserConstants.userProfile);
     client.accountData.remove(PangeaEventTypes.onboardingProgress);
-    final controller = PangeaController(matrixState: _FakeMatrixState(client));
+    final controller = PangeaController(matrixState: FakeMatrixState(client));
     MatrixState.pangeaController = controller;
     user = controller.userController;
     await user.initialize();

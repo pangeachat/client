@@ -14,47 +14,9 @@ import 'package:fluffychat/routes/chat/calls/call_notification.dart';
 import 'package:fluffychat/routes/chat/calls/incoming_call_banner.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
-
-/// The app supports several logged-in accounts, and the incoming-call banner
-/// used to listen on the ACTIVE one alone. A call placed to a second account
-/// reached nobody: no prompt, no sound, and no trace on the callee's screen,
-/// while the caller rang out and wrote a missed-call card.
-///
-/// Every test here pumps the banner with TWO logged-in clients and makes the
-/// SECOND one — never the active one — the account being called.
-///
-/// KNOWN LIMIT OF THIS FIXTURE. Both clients end up with the SAME Matrix user
-/// id: `FakeMatrixApi` returns one canned `/login` response and exposes no way
-/// to vary it, so `client.userID` is `@test:fakeServer.notExisting` for both.
-/// What separates the accounts here is their `clientName` — which is the key
-/// every per-account service is held under — and their streams, which is what
-/// the fix actually binds to. So these tests DO prove the banner subscribes
-/// per client and acts through the right client's service, and they CANNOT
-/// prove anything that turns on two distinct user ids, such as
-/// `answeredOnAnotherDevice` filtering room state by `client.userID`. Real
-/// two-account behaviour still needs two accounts on a live homeserver.
-///
-/// Skips `initMatrix()` for the same reason the single-account banner test
-/// does: push, notification listeners and the Pangea controller are all
-/// irrelevant here and none of them stand up under `flutter test`.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -178,7 +140,7 @@ void main() {
   }) async {
     final list = clients ?? [active, other];
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: list,
         store: store,
         child: MaterialApp(
@@ -191,7 +153,7 @@ void main() {
         ),
       ),
     );
-    final state = tester.state<MatrixState>(find.byType(_TestMatrix));
+    final state = tester.state<MatrixState>(find.byType(TestMatrix));
     // The first client is the active one. Without this the active index is
     // -1 and `client` falls back, which is not the state under test.
     state.setActiveClient(list.first);

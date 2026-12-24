@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/chat_details/invite/pangea_invitation_selection.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'fake_matrix.dart';
 import 'fake_pangea_controller.dart';
 
 /// Pumps the real invite page ([PangeaInvitationSelection]) under a [Matrix]
@@ -57,7 +58,7 @@ class InvitePageHarness {
     required String roomId,
   }) async {
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: _store,
         child: MaterialApp(
@@ -74,21 +75,4 @@ class InvitePageHarness {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
   }
-}
-
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
 }

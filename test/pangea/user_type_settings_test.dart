@@ -11,16 +11,8 @@ import 'package:fluffychat/routes/settings/settings_learning/learning_settings_v
 import 'package:fluffychat/routes/settings/settings_learning/user_type_dropdown.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/test_client.dart';
+import 'fake_matrix.dart';
 import 'onboarding_tests/seed_language_store.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
 
 /// Any account can set or change its self-identified role in learning
 /// settings, the same value onboarding saves (profile.instructions.md).
@@ -34,7 +26,7 @@ void main() {
     // The view model listens to the user controller's profile streams.
     client = await prepareTestClient();
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
     // Loading a translation is real async work, which a test body's fake
     // clock never runs.
