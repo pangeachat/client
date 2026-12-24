@@ -878,7 +878,7 @@ class WorldMapPinsManager {
       return true;
     }
 
-    _pins = _coursePins(outline, rules);
+    _replacePins(_coursePins(outline, rules));
     _translationReread = PendingTranslationReread<QuestOutline>(
       read: () => QuestRepo.rereadOutline(
         courseId,
@@ -909,10 +909,16 @@ class WorldMapPinsManager {
     listedLoIds: outline.quest.learningObjectiveIds.toSet(),
   ).where((card) => card.point != null).toList();
 
-  /// Puts re-read [pins] on the map. A large card shows its full plan's title,
-  /// so a plan still in the original text is read again too; the repo limits
-  /// that to once per activity per session.
   void _showReread(List<QuestActivityCard> pins) {
+    _replacePins(pins);
+    onPinsReread?.call();
+  }
+
+  /// Puts fresh [pins] on the map. A large card shows its full plan's title,
+  /// so where a pin's text has moved on from the one its plan still has, the
+  /// plan is read again too; the repo limits that to once per activity per
+  /// session.
+  void _replacePins(List<QuestActivityCard> pins) {
     final titleBefore = {for (final pin in _pins) pin.activityId: pin.title};
     _pins = pins;
     final plans = ActivityPlanRepo.instance;
@@ -923,7 +929,6 @@ class WorldMapPinsManager {
         plans.ensure(pin.activityId, revalidate: true);
       }
     }
-    onPinsReread?.call();
   }
 
   Future<void> loadWorldScopedPins({
@@ -947,7 +952,7 @@ class WorldMapPinsManager {
     // viewport, and the next camera settle refetches. Only a successful empty
     // list means the viewport is genuinely empty, and that still clears.
     if (pins == null || _courseLoad != null) return;
-    _pins = _worldPins(pins);
+    _replacePins(_worldPins(pins));
     _translationReread?.cancel();
     _translationReread = PendingTranslationReread<List<QuestActivityCard>>(
       read: () => ActivityMapRepo.bboxPins(bounds: bounds, l2: l2, l1: l1),

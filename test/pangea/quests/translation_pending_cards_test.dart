@@ -40,6 +40,7 @@ void main() {
   /// The listing and map reads the server got, as `METHOD path?query body`.
   late List<String> activityReads;
   late int questReads;
+  late String activityId;
   late Client client;
 
   /// The read, counted from 1, whose answer is the first one translated; null
@@ -71,6 +72,7 @@ void main() {
   setUp(() async {
     activityReads = [];
     questReads = 0;
+    activityId = 'a1';
     translatedFrom = 2;
     refused = {};
     client = await getTestClient();
@@ -125,7 +127,7 @@ void main() {
     }
     final done = translatedFrom != null && read >= translatedFrom!;
     final text = {
-      'activity_id': 'a1',
+      'activity_id': activityId,
       'title': done ? translated : original,
       'l2': 'de',
       'coordinates': [0.5, 0.5],
@@ -177,7 +179,7 @@ void main() {
   const oneInterval = Duration(seconds: 15);
   const longAfter = Duration(minutes: 10);
 
-  void loadWorld(WorldMapPinsManager map) => map.loadWorldScopedPins(
+  Future<void> loadWorld(WorldMapPinsManager map) => map.loadWorldScopedPins(
     bounds: LatLngBounds(const LatLng(0, 0), const LatLng(1, 1)),
     l2: 'de',
     l1: 'es',
@@ -202,18 +204,22 @@ void main() {
       });
     });
 
-    /// Whether the re-read that brings the translation also asks for the plan
-    /// a large card shows, once that plan is in memory with [planTitle].
-    Future<bool> asksForPlanTitled(String planTitle) async {
+    /// Whether the read that brings the translation also asks for the plan a
+    /// large card shows, once that plan is in memory with [planTitle]. That
+    /// read is the re-read, or with [byPanning] a camera move before it.
+    Future<bool> asksForPlanTitled(
+      String planTitle, {
+      bool byPanning = false,
+    }) async {
       final plans = ActivityPlanRepo.instance;
       addTearDown(plans.resetForTesting);
       plans.resetForTesting();
       await http.runWithClient(
-        () => plans.getPlan('a1', forceRefresh: true),
+        () => plans.getPlan(activityId, forceRefresh: true),
         () => MockClient(
           (_) async => json({
             'plan': {
-              'activity_id': 'a1',
+              'activity_id': activityId,
               'title': planTitle,
               'user_id': '@teacher:test',
               'roles': [
@@ -225,15 +231,21 @@ void main() {
           }),
         ),
       );
-      expect(plans.cachedPlan('a1')?.title, planTitle);
+      expect(plans.cachedPlan(activityId)?.title, planTitle);
 
       var asked = false;
       onFakeClock((async) {
         final map = WorldMapPinsManager(
-          onPinsReread: () => asked = plans.isHydrating('a1'),
+          onPinsReread: () => asked = plans.isHydrating(activityId),
         );
         loadWorld(map);
-        async.elapse(settle + oneInterval);
+        async.elapse(settle);
+        if (byPanning) {
+          loadWorld(map).then((_) => asked = plans.isHydrating(activityId));
+          async.elapse(settle);
+        } else {
+          async.elapse(oneInterval);
+        }
         expect(titlesOn(map), [translated]);
       });
       return asked;
@@ -245,6 +257,13 @@ void main() {
 
     test('reads a plan again that is still in the original text', () async {
       expect(await asksForPlanTitled(original), isTrue);
+    });
+
+    test('reads it again too when a camera move brings the translation '
+        'first', () async {
+      // Another activity: the repo reads each one again once per session.
+      activityId = 'a2';
+      expect(await asksForPlanTitled(original, byPanning: true), isTrue);
     });
 
     test('a server that does not send the flag is read once', () {
