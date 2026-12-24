@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_auto_save_service.dart';
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
@@ -7,9 +8,16 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
+import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'get_test_client.dart';
+import 'sentry_capture_harness.dart';
+
+class _FakeAnalyticsService implements AnalyticsDataService {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
 
 /// The dosage session-outcome is attributed with data-minimized identifiers:
 /// the PINNED course-space id (`source_course_id` on the session's
@@ -122,4 +130,25 @@ void main() {
       );
     },
   );
+
+  test('a session outcome that cannot be resolved is reported', () async {
+    final sentry = SentryCaptureHarness();
+    await sentry.init();
+    addTearDown(sentry.close);
+    final service = ActivityAutoSaveService(
+      client: client,
+      analyticsService: _FakeAnalyticsService(),
+      loRefsResolver: (_) async => throw StateError('no refs'),
+    );
+
+    final event = await sentry.capture(
+      () => service.emitDosageSessionOutcome(
+        sessionRoom(),
+        DateTime.utc(2026, 1, 1, 12, 30),
+      ),
+    );
+
+    expect(event.throwable, isA<StateError>());
+    expect(event.level, SentryLevel.warning);
+  });
 }
