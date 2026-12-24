@@ -1,6 +1,6 @@
 ---
 applyTo: "lib/routes/chat/toolbar/practice_exercises/practice_selection*,lib/routes/analytics/construct_analytics/practice/*target_generator.dart,lib/routes/analytics/construct_analytics/practice/construct_practice_extension.dart,lib/routes/chat/toolbar/message_practice/**"
-description: "Which words and grammar practice drills and in what order: the one score and three tiers every entry point shares, and how message practice picks and keeps a message's targets."
+description: "Which words and grammar practice drills and in what order: the one score and three tiers every entry point shares, and which messages practice shows as examples, and how message practice picks and keeps a message's targets."
 ---
 
 # Practice Targets
@@ -20,6 +20,14 @@ In standalone practice, ties come in random order so sessions vary, and a word a
 A vocab session shares its words, one exercise each, as evenly as it can among the exercise types the learner has on, which keeps [speaking](speaking-practice.instructions.md) in most sessions without letting an item that needs a microphone and the network dominate it. Listening and read-aloud both need a word with an example message, so they take turns at the few such words.
 
 **Intended — not yet implemented:** a word typed with no writing assistance run is suppressed too, and a few correct practice answers in a row move an active word to maintenance.
+
+## Which messages practice shows
+
+**Intended — not yet implemented** ([.github#1080](https://github.com/pangeachat/.github/issues/1080)). Practice shows a learner real messages as examples, so a message with a mistake in it would be taught as correct. To prevent that, a basic check runs on every sent message alongside tokenization and saves how likely the message is to contain an error. Practice leaves out a message the check doubts, whether the learner or a classmate wrote it, and uses another example or another exercise type for the word.
+
+The bar for doubt is one setting, the same in every language, and it is set low: leaving out a correct message costs one example, while showing a mistake teaches it. A message the check could not read is left out too. The learner sees nothing of the check, and XP is unchanged.
+
+A message sent before the check existed has no result and stays in practice. Later steps, each waiting on a need for it: checking such a message when practice picks it, turning a doubted message into a correction exercise, and [flagging a message to its writer](analytics-system.instructions.md#what-earns-xp).
 
 ## Message practice
 
