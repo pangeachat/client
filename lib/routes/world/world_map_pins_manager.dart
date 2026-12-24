@@ -5,6 +5,8 @@ import 'package:latlong2/latlong.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
+import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_discovery.dart';
@@ -20,6 +22,7 @@ import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/features/quests/repo/activity_map_repo.dart';
+import 'package:fluffychat/features/quests/repo/pending_translation_reread.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/features/room_summaries/activity_session_previews_extension.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
@@ -121,6 +124,14 @@ List<ActivitySessionFacts> discoveredSessionFacts(
 ];
 
 class WorldMapPinsManager {
+  WorldMapPinsManager({this.onPinsReread, this.isMapShowing});
+
+  /// The pins were read again and may carry new text, with no load behind it.
+  final VoidCallback? onPinsReread;
+
+  /// Whether the learner can see the map ([PendingTranslationReread.isShowing]).
+  final bool Function()? isMapShowing;
+
   static final ValueNotifier<bool> notifier = ValueNotifier<bool>(false);
 
   static void set(bool open) {
@@ -130,6 +141,9 @@ class WorldMapPinsManager {
   /// Clears the process-global [pingedActivityIds] so a later map, or a
   /// course page opened without one, never reads this map's stale pings.
   void dispose() {
+    // A load still running must not start a re-read nobody would cancel.
+    _courseLoad = Object();
+    _translationReread?.cancel();
     pingedActivityIds.value = const {};
   }
 
@@ -141,6 +155,13 @@ class WorldMapPinsManager {
   /// reads can finish out of order, so one the learner has since left must not
   /// put its pins on the map.
   Object? _courseLoad;
+
+  /// Counts the world reads, and the latest one whose answer reached the map.
+  int _worldLoads = 0;
+  int _worldLoadShown = 0;
+
+  /// Repeats the read behind [_pins] while its cards are being translated.
+  PendingTranslationReread<Object>? _translationReread;
 
   Map<String, PinSignals> _signals = {};
 
@@ -838,6 +859,7 @@ class WorldMapPinsManager {
     CourseListRules rules = CourseListRules.none,
     String? courseRoomId,
   }) async {
+    _translationReread?.cancel();
     final load = _courseLoad = Object();
     _courseScopedCopyRevision = rules.revision;
     // The outline the course page reads, so the two share one read.
@@ -861,18 +883,58 @@ class WorldMapPinsManager {
       return true;
     }
 
-    // The course's own list: its copy's per-Mission activities, none when it
-    // has no list it can read, else (no course) the plan's selections, as on
-    // the course page. The WORLD-scoped map is deliberately never filtered.
-    // Restricted over the whole listing, then the unplaced dropped, so the
-    // course map agrees with the course page on what a Can-Do shows.
-    _pins = restrictCardsForCourse(
-      outline.listedCards,
-      rules,
-      selections: outline.quest.activitySelections,
-      listedLoIds: outline.quest.learningObjectiveIds.toSet(),
-    ).where((card) => card.point != null).toList();
+    _pins = _coursePins(outline, rules);
+    _translationReread = PendingTranslationReread<QuestOutline>(
+      read: () => QuestRepo.rereadOutline(
+        courseId,
+        courseRoomId: courseRoomId,
+        courseLoIds: rules.missions?.allLoIds ?? const {},
+        copyRevision: rules.revision,
+        activityIds: rules.activityIds,
+      ),
+      isPending: (outline) => outline.translationPending,
+      onRead: (outline) => _showReread(_coursePins(outline, rules)),
+      isShowing: isMapShowing,
+    )..follow(outline);
     return true;
+  }
+
+  /// The course's own list: its copy's per-Mission activities, none when it
+  /// has no list it can read, else (no course) the plan's selections, as on
+  /// the course page. The WORLD-scoped map is deliberately never filtered.
+  /// Restricted over the whole listing, then the unplaced dropped, so the
+  /// course map agrees with the course page on what a Can-Do shows.
+  static List<QuestActivityCard> _coursePins(
+    QuestOutline outline,
+    CourseListRules rules,
+  ) => restrictCardsForCourse(
+    outline.listedCards,
+    rules,
+    selections: outline.quest.activitySelections,
+    listedLoIds: outline.quest.learningObjectiveIds.toSet(),
+  ).where((card) => card.point != null).toList();
+
+  void _showReread(List<QuestActivityCard> pins) {
+    _pins = pins;
+    onPinsReread?.call();
+  }
+
+  /// The full plan a large card draws, loading it when it is not in memory.
+  ///
+  /// The card shows the plan's title over the listing's, so a plan that does
+  /// not match a listing that is no longer being translated may still hold the
+  /// original text, and is read again. Asked on every rebuild, so it does not
+  /// matter whether the plan or the listing arrived first; the repo limits the
+  /// second read to once per activity per session.
+  static ActivityPlanModel? largeCardPlan(QuestActivityCard card) {
+    final plans = ActivityPlanRepo.instance;
+    final plan = plans.cachedPlan(card.activityId);
+    plans.ensure(
+      card.activityId,
+      revalidate:
+          plan != null && !card.translationPending && plan.title != card.title,
+    );
+    return plan;
   }
 
   Future<void> loadWorldScopedPins({
@@ -880,7 +942,11 @@ class WorldMapPinsManager {
     String? l2,
     String? l1,
   }) async {
+    // A course's re-read ends here. The last viewport's runs on until this
+    // one answers, since its pins stay if this read fails.
+    if (_courseLoad != null) _translationReread?.cancel();
     _courseLoad = null;
+    final load = ++_worldLoads;
     final pins = (await ActivityMapRepo.bboxPins(
       bounds: bounds,
       l2: l2,
@@ -893,12 +959,25 @@ class WorldMapPinsManager {
     // viewport, and the next camera settle refetches. Only a successful empty
     // list means the viewport is genuinely empty, and that still clears.
     if (pins == null || _courseLoad != null) return;
-    // A discussion is a course's activity: it shows on a course's map, never
-    // the world map. The bbox read leaves discussions out too; this keeps the
-    // rule if an older server sends one.
-    _pins = [
-      for (final pin in pins)
-        if (pin.activityMode != ActivityMode.discussion) pin,
-    ];
+    // A slow answer for a viewport the learner has since moved on from must
+    // not replace the newer one, nor keep being read again.
+    if (load < _worldLoadShown) return;
+    _worldLoadShown = load;
+    _pins = _worldPins(pins);
+    _translationReread?.cancel();
+    _translationReread = PendingTranslationReread<List<QuestActivityCard>>(
+      read: () => ActivityMapRepo.bboxPins(bounds: bounds, l2: l2, l1: l1),
+      isPending: (pins) => pins.any((pin) => pin.translationPending),
+      onRead: (pins) => _showReread(_worldPins(pins)),
+      isShowing: isMapShowing,
+    )..follow(pins);
   }
+
+  /// A discussion is a course's activity: it shows on a course's map, never
+  /// the world map. The bbox read leaves discussions out too; this keeps the
+  /// rule if an older server sends one.
+  static List<QuestActivityCard> _worldPins(List<QuestActivityCard> pins) => [
+    for (final pin in pins)
+      if (pin.activityMode != ActivityMode.discussion) pin,
+  ];
 }

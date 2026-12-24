@@ -21,6 +21,7 @@ import 'package:fluffychat/features/quests/models/learning_objective_model.dart'
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/activity_v2_mapper.dart';
+import 'package:fluffychat/features/quests/repo/pending_translation_reread.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/network/concurrent_read_limit.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
@@ -234,6 +235,10 @@ class QuestOutline {
     this.credit = CourseCredit.none,
     this.listedCards = const [],
   });
+
+  /// Whether any listed activity's translation is still on its way.
+  bool get translationPending =>
+      listedCards.any((card) => card.translationPending);
 
   /// This outline with [groups], [quest] and [credit] replaced and everything
   /// else carried over — so a transform never silently drops listing data.
@@ -536,6 +541,7 @@ class QuestRepo {
       // The course map tells a course's activity copy from its original by
       // it (QuestActivityCard.familyIds).
       'family_ids': entry['family_ids'],
+      'translation_pending': entry['translation_pending'],
     };
   }
 
@@ -927,6 +933,9 @@ class QuestRepo {
   static final Map<String, Result<QuestOutline>> _outlineCache = {};
   static final Map<String, Future<Result<QuestOutline>>> _outlineInflight = {};
 
+  /// When each [_outlineCache] row was read, on [RateLimitPause.now].
+  static final Map<String, DateTime> _outlineReadAt = {};
+
   /// The app start asks for every joined course's outline together, and each
   /// costs the server about 14 reads of its own: 41 at once made choreo answer
   /// 503 (#9864).
@@ -962,6 +971,7 @@ class QuestRepo {
   static void resetOutlineCacheForTest() {
     _outlineCache.clear();
     _outlineInflight.clear();
+    _outlineReadAt.clear();
     _outlineReads = _newOutlineReads();
   }
 
@@ -1015,6 +1025,76 @@ class QuestRepo {
       }
     }
 
+    return _readOutline(
+      questId,
+      cacheKey: cacheKey,
+      l1: l1,
+      courseRoomId: courseRoomId,
+      forceRefresh: forceRefresh,
+      courseLoIds: courseLoIds,
+      activityIds: activityIds,
+    );
+  }
+
+  /// [outline] asked of the server again although it is in the memo, for the
+  /// translations that have arrived since, and the memo row replaced by the
+  /// answer. A failed read leaves the row as it was.
+  ///
+  /// The course page and its map each repeat the same read, so an answer the
+  /// other got within [_sharedRereadAge] serves both, as does one in flight.
+  /// The quest row is not read again: no translation changes it.
+  static Future<Result<QuestOutline>> rereadOutline(
+    String questId, {
+    String? courseRoomId,
+    Set<String> courseLoIds = const {},
+    int copyRevision = 0,
+    Set<String> activityIds = const {},
+  }) async {
+    final l1 = displayL1;
+    final cacheKey = _outlineCacheKey(
+      questId,
+      l1: l1,
+      courseRoomId: courseRoomId,
+      courseLoIds: courseLoIds,
+      copyRevision: copyRevision,
+      activityIds: activityIds,
+    );
+    final inflight = _outlineInflight[cacheKey];
+    if (inflight != null) return inflight;
+    final cached = _outlineCache[cacheKey];
+    final readAt = _outlineReadAt[cacheKey];
+    if (cached != null &&
+        readAt != null &&
+        RateLimitPause.now().difference(readAt) < _sharedRereadAge) {
+      return cached;
+    }
+    return _readOutline(
+      questId,
+      cacheKey: cacheKey,
+      l1: l1,
+      courseRoomId: courseRoomId,
+      courseLoIds: courseLoIds,
+      activityIds: activityIds,
+      knownQuest: cached?.asValue?.value.quest,
+    );
+  }
+
+  /// Just under one interval, so a page's own last answer is never what its
+  /// next re-read gets.
+  static final Duration _sharedRereadAge =
+      PendingTranslationReread.interval - const Duration(seconds: 1);
+
+  /// Reads the outline from the server and seats it in the memo.
+  static Future<Result<QuestOutline>> _readOutline(
+    String questId, {
+    required String cacheKey,
+    required String l1,
+    String? courseRoomId,
+    bool forceRefresh = false,
+    Set<String> courseLoIds = const {},
+    Set<String> activityIds = const {},
+    QuestPlan? knownQuest,
+  }) async {
     final future = _outlineReads.run(
       cacheKey,
       () => debugBuildOutline != null
@@ -1028,6 +1108,7 @@ class QuestRepo {
               forceRefresh: forceRefresh,
               courseLoIds: courseLoIds,
               activityIds: activityIds,
+              knownQuest: knownQuest,
             ),
     );
     _outlineInflight[cacheKey] = future;
@@ -1036,6 +1117,7 @@ class QuestRepo {
 
     if (outline.isValue || outline.error is MissingQuestException) {
       _outlineCache[cacheKey] = outline;
+      _outlineReadAt[cacheKey] = RateLimitPause.now();
     }
     _outlineInflight.remove(cacheKey);
 
@@ -1080,6 +1162,7 @@ class QuestRepo {
 
   /// Build a fresh outline — two reads (the quest, then the choreo outline read
   /// for its Missions and activities). Uncached; callers use [outline].
+  /// [knownQuest] stands in for the first read.
   static Future<Result<QuestOutline>> _buildOutline(
     String questId, {
     required String l1,
@@ -1087,9 +1170,12 @@ class QuestRepo {
     bool forceRefresh = false,
     Set<String> courseLoIds = const {},
     Set<String> activityIds = const {},
+    QuestPlan? knownQuest,
   }) async {
     try {
-      final result = await QuestRepo.quest(questId, forceRefresh: forceRefresh);
+      final result = knownQuest != null
+          ? Result.value(knownQuest)
+          : await QuestRepo.quest(questId, forceRefresh: forceRefresh);
       final quest = result.result;
       if (quest == null) {
         return Result.error(result.error ?? MissingQuestException());

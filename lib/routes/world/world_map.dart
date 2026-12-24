@@ -241,7 +241,10 @@ class WorldMapController extends State<WorldMap>
   String? _pinsDisplayLanguage;
 
   final WorldMapFilterState _filterState = WorldMapFilterState();
-  final WorldMapPinsManager _pinsManager = WorldMapPinsManager();
+  late final WorldMapPinsManager _pinsManager = WorldMapPinsManager(
+    onPinsReread: _onPinsReread,
+    isMapShowing: () => !_chatCoversMap,
+  );
 
   /// Ticks on every gesture-driven camera move (a user pan/pinch) so the
   /// single-column filter surface can collapse itself out of the way while the
@@ -972,6 +975,20 @@ class WorldMapController extends State<WorldMap>
       }
     }
   }
+
+  /// Fresh card text for the pins already shown: the camera, the loading state
+  /// and the tiers' inputs are untouched.
+  void _onPinsReread() {
+    if (!mounted) return;
+    setState(_resolveCefrFallback);
+    viewRevision.value++;
+  }
+
+  /// A chat or session drawn full-screen over the map on a narrow screen; any
+  /// other panel leaves the map in view.
+  bool get _chatCoversMap =>
+      !FluffyThemes.isColumnMode(context) &&
+      parseOpenPanels(_uri).left.any((token) => token.type.isRoomPanel);
 
   /// Refetch the world pins when the resolved display language no longer
   /// matches the one the current set was requested with (#8398): a settings
