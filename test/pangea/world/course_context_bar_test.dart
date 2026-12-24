@@ -27,6 +27,7 @@ import 'package:fluffychat/routes/world/left_panel/floor_chevron.dart';
 import 'package:fluffychat/routes/world/panel_header.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../courses/course_missions_fixtures.dart';
+import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 import '../quests/quest_outline_fixtures.dart';
@@ -48,25 +49,6 @@ import '../quests/quest_outline_fixtures.dart';
 /// progress track share the header's content inset (the track ends where the
 /// buttons end), it stands exactly the height the card's reveal starts from,
 /// and docked above an activity plan it drops the actions the plan repeats.
-
-/// Skips `initMatrix()` — the bar only wants a routed, localized subtree with
-/// a client on it.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -149,7 +131,7 @@ void main() {
       ],
     );
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp.router(

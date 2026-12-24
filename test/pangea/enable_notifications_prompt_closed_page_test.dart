@@ -15,26 +15,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/local_notifications_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/test_client.dart';
-
-/// Skips `initState` (and so `initMatrix()`), which wires push, notification
-/// listeners and the Pangea controller; the prompt reads only `client`.
-/// Mirrors `matrix_state_login_race_test.dart`.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
+import 'fake_matrix.dart';
 
 /// #9528 (CLIENT-F0K) — the "turn on notifications" prompt awaits the
 /// permission check before it opens its dialog. When the page that asked
@@ -86,7 +67,7 @@ void main() {
         navigatorKey: navigator,
         localizationsDelegates: L10n.localizationsDelegates,
         supportedLocales: L10n.supportedLocales,
-        home: _TestMatrix(
+        home: TestMatrix(
           clients: [client],
           store: store,
           child: const SizedBox(),
@@ -94,7 +75,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle(); // the navigator builds once L10n has loaded
-    final matrix = tester.state<_TestMatrixState>(find.byType(_TestMatrix));
+    final matrix = tester.state<TestMatrixState>(find.byType(TestMatrix));
     navigator.currentState!.push(
       MaterialPageRoute<void>(builder: (_) => const Text('course page')),
     );

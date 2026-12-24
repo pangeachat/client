@@ -21,6 +21,7 @@ import 'package:fluffychat/features/user/public_profile_model.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 
 /// An account that is not the one [FakeMatrixApi] logs in as.
 const _otherUserId = '@other:fakeServer.notExisting';
@@ -44,15 +45,6 @@ class _PublicProfileApi extends FakeMatrixApi {
     }
     return super.mockIntercept(request);
   }
-}
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
 }
 
 /// What reaches the server when a star total is published (#8438).
@@ -124,7 +116,7 @@ void main() {
       password: '1234',
     );
 
-    controller = PangeaController(matrixState: _FakeMatrixState(client));
+    controller = PangeaController(matrixState: FakeMatrixState(client));
     MatrixState.pangeaController = controller;
   });
 

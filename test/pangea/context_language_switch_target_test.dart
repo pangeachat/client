@@ -24,16 +24,8 @@ import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_switcher_sheet.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/test_client.dart';
+import 'fake_matrix.dart';
 import 'one_node_control.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
 
 /// #8495 — the tap/tint decision every context language chip shares
 /// (language-switching.instructions.md, point 1): the
@@ -119,7 +111,7 @@ void main() {
       ).toJson(),
     );
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
   }
 

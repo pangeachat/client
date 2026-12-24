@@ -26,27 +26,11 @@ import 'package:fluffychat/routes/world/world_analytics_bar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/users/level_ribbon.dart';
 import 'audio_players_stub.dart';
+import 'fake_matrix.dart';
 import 'fake_pangea_controller.dart';
 import 'get_test_client.dart';
 import 'navigation/mock_user_cluster_view_model.dart';
 import 'settle_participants.dart';
-
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 class _ActiveLearner extends MockUserClusterViewModel {
   @override
@@ -333,7 +317,7 @@ void main() {
 
     for (final textSize in [0.85, ...textSizes]) {
       await tester.pumpWidget(
-        _TestMatrix(
+        TestMatrix(
           clients: [client],
           store: store,
           child: app(

@@ -26,6 +26,7 @@ import 'package:fluffychat/routes/world/left_panel/floor_chevron.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_close_button.dart';
 import 'package:fluffychat/routes/world/panel_card.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 import '../settle_participants.dart';
@@ -37,26 +38,6 @@ import '../settle_participants.dart';
 /// shrinks to the bar's height first, then its token drops — it is
 /// pointer-only, so the chevron stays the card's one announced, focusable
 /// control, and the header's actions keep winning their own taps.
-
-/// Skips `initMatrix()` — the card only wants a routed, localized subtree
-/// with a client on it.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-    super.key,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 /// The card's course-plan section asks the controller for the live
 /// [MatrixState] (the tutorial backfill reads the signed-in user off it),
@@ -186,7 +167,7 @@ void main() {
       ],
     );
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         key: matrixKey,
         clients: [client],
         store: store,

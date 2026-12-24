@@ -15,17 +15,9 @@ import 'package:fluffychat/routes/onboarding/onboarding_step_views/user_type_ste
 import 'package:fluffychat/routes/onboarding/onboarding_steps/user_type_onboarding_step.dart';
 import 'package:fluffychat/routes/onboarding/trial_info_provider.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 import 'announcement_capture.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
 
 /// #8639 — the selected option must not share the forward CTA's styling, and
 /// once a choice is made the unselected option dims to half opacity so the
@@ -39,7 +31,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     client = await getTestClient();
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
   });
 

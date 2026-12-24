@@ -27,6 +27,7 @@ import 'package:fluffychat/routes/onboarding/trial_info_provider.dart';
 import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 import 'seed_language_store.dart';
 
@@ -274,7 +275,7 @@ void main() {
     setUpAll(() async {
       client = await getTestClient(name: 'view_client');
       MatrixState.pangeaController = PangeaController(
-        matrixState: _FakeMatrixState(client),
+        matrixState: FakeMatrixState(client),
       );
     });
     tearDownAll(() => client.dispose());
@@ -378,13 +379,4 @@ class _CachedCodeCourseProvider extends MockCourseProvider {
     joinAttempts++;
     return super.joinSpaceWithCode(code);
   }
-}
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
 }

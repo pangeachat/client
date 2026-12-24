@@ -19,20 +19,8 @@ import 'package:fluffychat/routes/onboarding/onboarding_step_views/profile_setup
 import 'package:fluffychat/routes/onboarding/onboarding_steps/profile_setup_onboarding_step.dart';
 import 'package:fluffychat/routes/onboarding/trial_info_provider.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  // ignore: must_call_super
-  void initState() {}
-
-  @override
-  Client get client => _client;
-}
 
 /// Answers the page's profile request when the test says so.
 class _SlowProfileClient extends Fake implements Client {
@@ -130,7 +118,7 @@ void main() {
   }) async {
     await tester.pumpWidget(
       Provider<MatrixState>.value(
-        value: _FakeMatrixState(pageClient ?? client),
+        value: FakeMatrixState(pageClient ?? client),
         child: MaterialApp(
           locale: const Locale('en'),
           localizationsDelegates: L10n.localizationsDelegates,

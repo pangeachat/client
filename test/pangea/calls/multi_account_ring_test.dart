@@ -14,6 +14,7 @@ import 'package:fluffychat/routes/chat/calls/call_notification.dart';
 import 'package:fluffychat/routes/chat/calls/incoming_call_banner.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 
@@ -35,27 +36,6 @@ import '../get_test_client.dart';
 /// prove anything that turns on two distinct user ids, such as
 /// `answeredOnAnotherDevice` filtering room state by `client.userID`. Real
 /// two-account behaviour still needs two accounts on a live homeserver.
-///
-/// Skips `initMatrix()` for the same reason the single-account banner test
-/// does: push, notification listeners and the Pangea controller are all
-/// irrelevant here and none of them stand up under `flutter test`.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
-
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -178,7 +158,7 @@ void main() {
   }) async {
     final list = clients ?? [active, other];
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: list,
         store: store,
         child: MaterialApp(
@@ -191,7 +171,7 @@ void main() {
         ),
       ),
     );
-    final state = tester.state<MatrixState>(find.byType(_TestMatrix));
+    final state = tester.state<MatrixState>(find.byType(TestMatrix));
     // The first client is the active one. Without this the active index is
     // -1 and `client` falls back, which is not the state under test.
     state.setActiveClient(list.first);

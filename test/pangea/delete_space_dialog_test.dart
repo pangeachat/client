@@ -24,6 +24,7 @@ import 'package:fluffychat/routes/chat/chat_details/delete_space_dialog.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'fake_matrix.dart';
 import 'fake_pangea_controller.dart';
 import 'get_test_client.dart';
 import 'settle_participants.dart';
@@ -33,25 +34,6 @@ import 'tutorials/fake_tutorial_progress.dart';
 /// gone. On a phone the keyboard for the course code takes most of the course
 /// sheet's height, and a short sheet swaps its page for the circles-only peek,
 /// so the row is unmounted while the teacher is still confirming.
-
-/// Skips `initMatrix()`: the page only needs a client and a navigator.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-    super.key,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 class _CoursePageTestPangeaController extends FakePangeaController {
   final GlobalKey<MatrixState> matrixKey;
@@ -214,7 +196,7 @@ void main() {
     );
     addTearDown(router.dispose);
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         key: matrixKey,
         clients: [client],
         store: store,
