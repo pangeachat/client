@@ -17,26 +17,7 @@ import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/test_client.dart';
-
-/// Skips `initState` (and `initMatrix()`) the same way
-/// `matrix_state_login_race_test.dart` does — none of what it wires is read
-/// here, and none of it stands up under `flutter test`.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
+import 'fake_matrix.dart';
 
 /// Serves a fixed profile so the locale can be resolved without a synced
 /// account.
@@ -102,14 +83,14 @@ void main() {
     await tester.pumpWidget(
       ChangeNotifierProvider<LocaleProvider>.value(
         value: localeProvider,
-        child: _TestMatrix(
+        child: TestMatrix(
           clients: <Client>[client],
           store: store,
           child: const SizedBox(),
         ),
       ),
     );
-    final state = tester.state<_TestMatrixState>(find.byType(_TestMatrix));
+    final state = tester.state<TestMatrixState>(find.byType(TestMatrix));
     MatrixState.pangeaController = PangeaController(matrixState: state);
     MatrixState.pangeaController.userController = _FixedProfileUserController(
       Profile(userSettings: settings),

@@ -3,7 +3,6 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/quests/can_do_stars.dart';
 import 'package:fluffychat/features/quests/course_progress_event.dart';
-import 'package:fluffychat/features/quests/repo/can_do_merges_repo.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
@@ -40,10 +39,7 @@ extension CourseProgressRoomExtension on Room {
   /// The learner's best XP and stars on each Can-Do, or null when none are
   /// stored yet.
   CanDoStars? get canDoStars => switch (getState(PangeaEventTypes.canDoStars)) {
-    final state? => CanDoStars.fromJson(
-      state.content,
-      merges: CanDoMergesRepo.merges.value,
-    ),
+    final state? => CanDoStars.fromJson(state.content),
     null => null,
   };
 

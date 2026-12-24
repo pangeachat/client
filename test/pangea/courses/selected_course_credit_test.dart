@@ -18,21 +18,13 @@ import 'package:fluffychat/routes/courses/own/selected_course_view.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../../utils/test_client.dart';
+import '../fake_matrix.dart';
 
 /// The create-course page is the ONE course surface where the credit is
 /// prominent: a teacher deciding whether to build their class on someone
 /// else's plan is deciding partly on who made it. After the space exists the
 /// same credit moves to the course page's More section, where it is a detail
 /// rather than a banner over the teacher's own description (#8819).
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
-
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -89,7 +81,7 @@ void main() {
         localizationsDelegates: L10n.localizationsDelegates,
         supportedLocales: L10n.supportedLocales,
         home: Provider<MatrixState>.value(
-          value: _FakeMatrixState(client),
+          value: FakeMatrixState(client),
           child: SelectedCourseView(
             title: 'New course',
             course: plan(ownerId),

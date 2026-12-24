@@ -15,6 +15,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
+import 'package:fluffychat/pangea/common/utils/deferred_part_reload.dart';
 import 'package:fluffychat/pangea/common/utils/repeated_error_counter.dart';
 import 'package:fluffychat/pangea/common/utils/self_describing_error.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
@@ -406,6 +407,9 @@ class ErrorHandler {
   }) async {
     final failure = cause ?? e;
     if (!shouldReport(failure)) return;
+    // silent-ok: the page is reloading, which is the fix. If the part fails
+    // again after the reload, that failure is reported.
+    if (DeferredPartReload.instance.handle(failure)) return;
     if (cause != null) level ??= PangeaHttpException.severityOf(cause);
 
     if (e is SelfDescribingError) {

@@ -31,6 +31,7 @@ import 'package:fluffychat/routes/onboarding/teacher_language_prompt.dart';
 import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
 import 'package:fluffychat/routes/settings/settings_learning/p_language_dropdown.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 import 'seed_language_store.dart';
 import 'taught_course.dart';
@@ -39,24 +40,6 @@ import 'taught_course.dart';
 /// give one, is asked for it over the app, and can't close the question
 /// unanswered (client#10026). Which language its courses give is tested in
 /// taught_course_answers_test.dart. See `onboarding.instructions.md`.
-
-/// Skips `initMatrix()`: the prompt only needs a client and a navigator.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 /// The tutorial backfill reads the signed-in client off this.
 class _ClientMatrixState extends MatrixState {
@@ -208,7 +191,7 @@ void main() {
   Future<void> openApp(WidgetTester tester, {bool teacherSetUp = true}) async {
     if (teacherSetUp) client.markTeacherSetUpHere();
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp(

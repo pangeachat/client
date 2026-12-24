@@ -18,29 +18,13 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/routes/courses/preview/public_course_preview.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 import '../sentry_capture_harness.dart';
 
 /// CLIENT-EQP / CLIENT-EQQ: a link to a course that does not exist was
 /// reported twice, once as "Room summary not found" and again as "No course
 /// plan found in room summary". One state is one report.
-
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 class _UserController implements UserController {
   @override
@@ -126,7 +110,7 @@ void main() {
       ],
     );
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp.router(

@@ -24,6 +24,7 @@ import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 
 const _profileFieldRoute =
     '/client/unstable/uk.tcpip.msc4133/profile/'
@@ -67,15 +68,6 @@ class _Api extends FakeMatrixApi {
     }
     return super.mockIntercept(request);
   }
-}
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
 }
 
 /// A language's analytics room is created lazily, by the first upload or
@@ -141,7 +133,7 @@ void main() {
       password: '1234',
     );
 
-    controller = PangeaController(matrixState: _FakeMatrixState(client));
+    controller = PangeaController(matrixState: FakeMatrixState(client));
     MatrixState.pangeaController = controller;
     controller.userController.setPublicProfile(
       PublicProfileModel(analytics: AnalyticsProfileModel()),

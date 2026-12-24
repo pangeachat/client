@@ -23,17 +23,9 @@ import 'package:fluffychat/routes/onboarding/onboarding_steps/pick_language_onbo
 import 'package:fluffychat/routes/onboarding/trial_info_provider.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_mismatch_popup.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 import 'announcement_capture.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
 
 /// #8690 — the target-language grid must reach assistive tech: each tile
 /// reads as a button with a selected state, the scroll view reports how many
@@ -59,7 +51,7 @@ void main() {
 
     client = await getTestClient();
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
     // The CMS is unreachable in tests, so this settles on the hardcoded
     // fallback list — enough to fill targetOptions before any widget builds.

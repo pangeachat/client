@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import 'package:matrix/matrix.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
@@ -343,7 +344,7 @@ class ActivityAutoSaveService {
 
       // Best-effort dosage session outcome at the archive moment (stars bank
       // here). Fire-and-forget + fully guarded; never blocks or fails the save.
-      _emitDosageSessionOutcome(room, archivedAt);
+      emitDosageSessionOutcome(room, archivedAt);
 
       if (!isRepair) {
         GoogleAnalytics.completeActivity(
@@ -368,7 +369,7 @@ class ActivityAutoSaveService {
     ActivityPlanModel plan,
     DateTime archivedAt,
   ) {
-    _emitDosageSessionOutcome(room, archivedAt);
+    emitDosageSessionOutcome(room, archivedAt);
     if (!_completedThisRun.add(room.id)) return;
     GoogleAnalytics.completeActivity(
       plan.activityId,
@@ -387,7 +388,8 @@ class ActivityAutoSaveService {
   /// [archivedAt] is the canonical marker archiveActivity persisted (never a
   /// re-read of racy room state); a null means the archive did not happen, so
   /// there is nothing to emit.
-  void _emitDosageSessionOutcome(Room room, DateTime? archivedAt) {
+  @visibleForTesting
+  void emitDosageSessionOutcome(Room room, DateTime? archivedAt) {
     // WHOLE body guarded: this is best-effort telemetry invoked from the save
     // path AFTER the archive is marked, so even its synchronous setup (room
     // field reads, dedupe) must never throw into the save flow.
@@ -410,7 +412,15 @@ class ActivityAutoSaveService {
             outcomes: [outcome],
             accessToken: client.accessToken,
           );
-        }().catchError((_) {}),
+        }().catchError((Object e, StackTrace s) {
+          // The repo reports a failed post; this is a failure to resolve one.
+          ErrorHandler.logError(
+            e: e,
+            s: s,
+            level: SentryLevel.warning,
+            data: {'roomId': room.id, 'signal': 'session-outcomes'},
+          );
+        }),
       );
     } catch (e, s) {
       // Best-effort telemetry — never disturb the save that already committed.

@@ -14,7 +14,6 @@ import 'package:fluffychat/features/quests/course_language_scope.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
-import 'package:fluffychat/features/quests/repo/can_do_merges_repo.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/features/quests/session_xp.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
@@ -222,7 +221,6 @@ extension QuestsClientExtension on Client {
     return CanDoTotals.of(
       sessions: sessionXpOf(countedSessionsByActivity),
       courses: courses,
-      merges: CanDoMergesRepo.merges.value,
       chatXpByRoom: cache.chatXpByRoom,
       speakingXpByRoom: cache.speakingXpByRoom,
       practiceXpByRoom: cache.practiceXpByRoom,

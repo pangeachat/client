@@ -15,6 +15,7 @@ import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/models/llm_feedback_model.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/pangea/common/utils/shared_requests.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_record_model.dart';
@@ -67,7 +68,7 @@ class PangeaMessageEvent {
         e: Exception(
           "${event.type} should not be used to make a PangeaMessageEvent",
         ),
-        data: {"event": event.toJson()},
+        data: {"event": ReportData.scrub(event.toJson())},
       );
     }
     _event = event;
@@ -154,7 +155,11 @@ class PangeaMessageEvent {
         originalWrittenContent,
       );
     } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: _latestEdit.content);
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: ReportData.scrub(_latestEdit.content),
+      );
       return null;
     }
   }
@@ -165,7 +170,7 @@ class PangeaMessageEvent {
       return PangeaMessageTokens.fromJson(content);
     } catch (e, s) {
       debugger(when: kDebugMode);
-      ErrorHandler.logError(e: e, s: s, data: content ?? {});
+      ErrorHandler.logError(e: e, s: s, data: ReportData.scrub(content ?? {}));
       return null;
     }
   }
@@ -247,7 +252,7 @@ class PangeaMessageEvent {
       ErrorHandler.logError(
         e: err,
         s: s,
-        data: {"event": _latestEdit.toJson()},
+        data: {"event": ReportData.scrub(_latestEdit.toJson())},
       );
     }
 
@@ -271,7 +276,7 @@ class PangeaMessageEvent {
         ErrorHandler.logError(
           e: err,
           s: s,
-          data: {"event": _latestEdit.toJson()},
+          data: {"event": ReportData.scrub(_latestEdit.toJson())},
         );
       }
     }
@@ -595,7 +600,11 @@ class PangeaMessageEvent {
         }
       } catch (e, s) {
         debugger(when: kDebugMode);
-        ErrorHandler.logError(e: e, s: s, data: {"event": audio.toJson()});
+        ErrorHandler.logError(
+          e: e,
+          s: s,
+          data: {"event": ReportData.scrub(audio.toJson())},
+        );
       }
     }
     return null;
@@ -664,7 +673,11 @@ class PangeaMessageEvent {
       } catch (err, s) {
         // A parse error on the embed is not fatal: fall through to a
         // representation that may hold a valid transcript.
-        ErrorHandler.logError(e: err, s: s, data: {"event": _event.toJson()});
+        ErrorHandler.logError(
+          e: err,
+          s: s,
+          data: {"event": ReportData.scrub(_event.toJson())},
+        );
       }
     }
 
@@ -683,7 +696,11 @@ class PangeaMessageEvent {
             matchEmbed: embedded,
           )?.content.speechToText;
         } catch (err, s) {
-          ErrorHandler.logError(e: err, s: s, data: {"event": _event.toJson()});
+          ErrorHandler.logError(
+            e: err,
+            s: s,
+            data: {"event": ReportData.scrub(_event.toJson())},
+          );
           return null;
         }
       },
@@ -726,7 +743,7 @@ class PangeaMessageEvent {
             message: "Failed to parse STT translation",
             data: {
               "eventID": event.eventId,
-              "content": event.content,
+              "content": ReportData.scrub(event.content),
               "error": e.toString(),
             },
           ),

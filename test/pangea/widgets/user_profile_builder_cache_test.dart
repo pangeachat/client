@@ -7,20 +7,12 @@ import 'package:provider/provider.dart';
 import 'package:fluffychat/pangea/common/widgets/user_profile_builder.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../../utils/test_client.dart';
+import '../fake_matrix.dart';
 
 /// #8233: the avatar on an activity role card flickered back to the letter
 /// placeholder whenever a chat event rebuilt the timeline around it. The
 /// profile lookup is always a future, so both a remount and a plain dependency
 /// change used to hand the builder a null profile again for a frame or more.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
-
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -58,7 +50,7 @@ void main() {
       MaterialApp(
         theme: ThemeData(brightness: brightness),
         home: Provider<MatrixState>.value(
-          value: _FakeMatrixState(client),
+          value: FakeMatrixState(client),
           child: UserProfileBuilder(
             key: key,
             userId: userId,

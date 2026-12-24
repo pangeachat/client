@@ -14,15 +14,7 @@ import 'package:fluffychat/routes/settings/settings_learning/learning_settings_v
 import 'package:fluffychat/routes/settings/settings_learning/tool_settings_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/test_client.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
+import 'fake_matrix.dart';
 
 /// #8112 — on desktop web the autocorrect toggle is disabled with a "Mobile
 /// only" subtitle instead of opening a warning dialog. Tapping the disabled
@@ -44,7 +36,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     client = await prepareTestClient();
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
   });
 

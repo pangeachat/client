@@ -58,29 +58,12 @@ import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/navi_rail_item.dart';
 import 'package:fluffychat/widgets/navigation_rail.dart';
+import '../../pangea/fake_matrix.dart';
 import '../../pangea/get_test_client.dart';
 
 /// The student side of Protected courses (managed-accounts.instructions.md):
 /// the ask to manage the account, the graduation news, "Managed by", and the
 /// refusal sentence where a refusal surfaces.
-
-/// Skips `initMatrix()`: these widgets only need a client and a navigator.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 class _LoadedUserController implements UserController {
   @override
@@ -314,7 +297,7 @@ void main() {
     List<NavigatorObserver> observers = const [],
   }) async {
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp(
@@ -340,7 +323,7 @@ void main() {
       ],
     );
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp.router(

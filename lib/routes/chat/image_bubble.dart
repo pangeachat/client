@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/routes/chat/linked_message_text.dart';
 import 'package:fluffychat/utils/file_description.dart';
-import 'package:fluffychat/utils/text_scaler_extension.dart';
-import 'package:fluffychat/utils/url_launcher.dart';
 import 'package:fluffychat/widgets/image_viewer/image_viewer.dart';
 import 'package:fluffychat/widgets/url_image_widget.dart';
 import '../../widgets/blur_hash.dart';
@@ -140,25 +138,10 @@ class ImageBubble extends StatelessWidget {
             width: width,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Linkify(
-                text: fileDescription,
-                // Linkify defaults this multiplier to 1.0 (= no scaling) and must
-                // be given one; see TextScalerFactorExtension.factorAt.
-                textScaleFactor: MediaQuery.textScalerOf(
-                  context,
-                ).factorAt(AppConfig.messageFontSize),
-                style: TextStyle(
-                  color: textColor,
-                  fontSize: AppConfig.messageFontSize,
-                ),
-                options: const LinkifyOptions(humanize: false),
-                linkStyle: TextStyle(
-                  color: linkColor,
-                  fontSize: AppConfig.messageFontSize,
-                  decoration: TextDecoration.underline,
-                  decorationColor: linkColor,
-                ),
-                onOpen: (url) => UrlLauncher(context, url.url).launchUrl(),
+              child: LinkedMessageText(
+                fileDescription,
+                textColor: textColor,
+                linkColor: linkColor,
               ),
             ),
           ),

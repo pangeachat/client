@@ -32,28 +32,10 @@ import 'package:fluffychat/routes/courses/course_objectives/mission_play_button.
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../activity_session_fixtures.dart';
+import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 import 'course_missions_fixtures.dart';
-
-/// Skips `initMatrix()` — the list only wants a routed, localized subtree with
-/// a client on it.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 /// #9632 — an activity opened from the course card carries its Mission in the
 /// URL (`?mission=`) and the card's mark on its token, so the session started
@@ -234,7 +216,7 @@ void main() {
       ],
     );
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp.router(

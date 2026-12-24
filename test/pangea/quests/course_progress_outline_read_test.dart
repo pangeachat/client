@@ -21,7 +21,6 @@ import 'package:fluffychat/features/quests/course_progress_writer.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
-import 'package:fluffychat/features/quests/repo/can_do_merges_repo.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
@@ -73,9 +72,6 @@ void main() {
     client = await getTestClient(httpClient: server);
     QuestRepo.resetOutlineCacheForTest();
     QuestRepo.debugDisplayL1 = 'en';
-    // A read before this one, with no backend, left its pause on.
-    CanDoMergesRepo.resetForTest();
-    CanDoMergesRepo.debugReadRows = () async => const [];
     ErrorHandler.resetReportedOnceKeysForTest();
     errors = [];
     debugPrint = (message, {wrapWidth}) {
@@ -122,7 +118,6 @@ void main() {
     debugPrint = debugPrintBefore;
     QuestRepo.debugBuildOutline = null;
     QuestRepo.debugDisplayL1 = null;
-    CanDoMergesRepo.resetForTest();
     QuestRepo.resetOutlineCacheForTest();
     await client.dispose();
   });

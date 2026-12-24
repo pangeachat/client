@@ -27,23 +27,9 @@ import 'package:fluffychat/routes/courses/course_info_chip_widget.dart';
 import 'package:fluffychat/routes/courses/course_members_chip.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 import 'course_missions_fixtures.dart';
-
-/// Skips `initMatrix()` — the chips only want a client to resolve the course
-/// room's activity pin off.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  // ignore: must_call_super
-  void initState() {}
-
-  @override
-  Client get client => _client;
-}
 
 /// #8949 — the course info chips count **activities**, not Missions: a Mission
 /// carries anywhere from 1 to 6 of them, so its count said little about how
@@ -124,7 +110,7 @@ void main() {
     // The language chip resolves the learner's own languages through the
     // controller; an unset profile just leaves it untinted.
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
   });
 
@@ -173,7 +159,7 @@ void main() {
 
     await tester.pumpWidget(
       Provider<MatrixState>.value(
-        value: _FakeMatrixState(client),
+        value: FakeMatrixState(client),
         child: MaterialApp(
           locale: const Locale('en'),
           localizationsDelegates: L10n.localizationsDelegates,

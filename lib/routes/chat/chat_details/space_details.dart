@@ -195,7 +195,17 @@ class SpaceDetailsController extends State<SpaceDetails> {
 
     try {
       await room.setReadMarker(event.eventId);
-    } catch (_) {}
+    } catch (e, s) {
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {
+          'where': 'setReadMarker',
+          'eventId': event.eventId,
+          'roomId': room.id,
+        },
+      );
+    }
   }
 
   /// Open the invite flow beside the card, seated on the most relevant contact

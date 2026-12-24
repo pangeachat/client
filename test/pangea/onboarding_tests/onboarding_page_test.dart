@@ -17,21 +17,9 @@ import 'package:fluffychat/routes/onboarding/onboarding_header.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_page.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/user_type_step_view.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 import 'seed_language_store.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  // ignore: must_call_super
-  void initState() {}
-
-  @override
-  Client get client => _client;
-}
 
 /// Every onboarding page names the signed-in account and offers a way out of
 /// it, above the page's own content, since the teacher dashboard can sign a
@@ -66,7 +54,7 @@ void main() {
       content: {'started': true, 'profile_saved': true},
     );
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
   });
 
@@ -75,7 +63,7 @@ void main() {
   Future<void> openOnboarding(WidgetTester tester) async {
     await tester.pumpWidget(
       Provider<MatrixState>.value(
-        value: _FakeMatrixState(client),
+        value: FakeMatrixState(client),
         child: ChangeNotifierProvider(
           create: (_) => LocaleProvider(),
           child: MaterialApp(
