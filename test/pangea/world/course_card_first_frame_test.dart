@@ -26,6 +26,7 @@ import 'package:fluffychat/routes/world/left_panel/course_card_reveal.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_close_button.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../courses/course_missions_fixtures.dart';
+import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 import '../quests/quest_outline_fixtures.dart';
@@ -36,26 +37,6 @@ import '../settle_participants.dart';
 /// shows is its peek: the bar's own body, the Can-Do circles. The card's
 /// first frame must draw them as the bar's last frame did; an empty row
 /// there blinks the circles at the start of every expand.
-
-/// Skips `initMatrix()` — the card only wants a routed, localized subtree
-/// with a client on it.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-    super.key,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 /// The card's course-plan section asks the controller for the live
 /// [MatrixState], where the base fake's `noSuchMethod` null would throw.
@@ -183,7 +164,7 @@ void main() {
       ],
     );
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         key: matrixKey,
         clients: [client],
         store: store,

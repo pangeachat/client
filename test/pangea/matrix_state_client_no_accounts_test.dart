@@ -11,28 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/test_client.dart';
-
-/// Keeps [MatrixState]'s real `client` getter but skips `initMatrix()`, which
-/// wires background push, notification listeners and the Pangea controller —
-/// none of which the getter reads, and none of which stand up under
-/// `flutter test`. `initState` itself reads `client`, so it cannot run here
-/// either.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
+import 'fake_matrix.dart';
 
 /// #8368 — `MatrixState.client` threw `Bad state: No element` on `/home`.
 ///
@@ -77,9 +56,9 @@ void main() {
     List<Client> clients,
   ) async {
     await tester.pumpWidget(
-      _TestMatrix(clients: clients, store: store, child: const SizedBox()),
+      TestMatrix(clients: clients, store: store, child: const SizedBox()),
     );
-    return tester.state<_TestMatrixState>(find.byType(_TestMatrix));
+    return tester.state<TestMatrixState>(find.byType(TestMatrix));
   }
 
   testWidgets('client survives the last account logging out', (tester) async {

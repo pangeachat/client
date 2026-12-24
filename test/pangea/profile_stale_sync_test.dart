@@ -19,22 +19,14 @@ import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-
-/// #9872 — a tutorial the learner skipped came straight back, because a sync
-/// still carrying the profile from before the skip replaced the one in memory.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
+import 'fake_matrix.dart';
 
 const _accountDataRoute =
     '/client/v3/user/%40test%3AfakeServer.notExisting/account_data/'
     '${UserConstants.userProfile}';
 
+/// #9872 — a tutorial the learner skipped came straight back, because a sync
+/// still carrying the profile from before the skip replaced the one in memory.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   sqfliteFfiInit();
@@ -134,7 +126,7 @@ void main() {
         UserConstants.instructionsSettings: <String, Object?>{},
       },
     );
-    final controller = PangeaController(matrixState: _FakeMatrixState(client));
+    final controller = PangeaController(matrixState: FakeMatrixState(client));
     MatrixState.pangeaController = controller;
     user = controller.userController;
     await user.initialize();

@@ -11,28 +11,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/settings/settings_security/settings_password/settings_password.dart';
-import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 
 /// #9751 — a server refusal of the current password is shown under the
 /// current-password field; every other failure stays under the repeated one.
-
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -75,7 +58,7 @@ void main() {
 
   Future<L10n> submitValidForm(WidgetTester tester) async {
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp(

@@ -9,6 +9,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/navi_rail_item.dart';
 import '../../utils/test_client.dart';
+import '../fake_matrix.dart';
 
 /// #8215: a bare [Tooltip] shows the moment the pointer enters, so items
 /// sweeping under the cursor while the rail scrolls each spawned a tooltip
@@ -18,15 +19,6 @@ import '../../utils/test_client.dart';
 /// #8857: once a tooltip has shown, scrolling on carries it up under the
 /// cursor, where a [Tooltip]'s overlay swallowed the scroll. The rail item's
 /// label must pass the scroll through to the rail beneath.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
-
 void main() {
   const toolTip = 'My course';
 
@@ -49,7 +41,7 @@ void main() {
         supportedLocales: L10n.supportedLocales,
         home: Scaffold(
           body: Provider<MatrixState>.value(
-            value: _FakeMatrixState(client),
+            value: FakeMatrixState(client),
             child: Stack(
               children: [
                 Listener(

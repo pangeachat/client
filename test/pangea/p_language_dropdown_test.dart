@@ -25,15 +25,7 @@ import 'package:fluffychat/routes/settings/settings_learning/p_language_dropdown
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../utils/test_client.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
+import 'fake_matrix.dart';
 
 /// #8495 — languages the learner already has analytics in sort to the top
 /// of the target-language dropdown, so the two or three they actually move
@@ -101,7 +93,7 @@ void main() {
 
     client = await prepareTestClient();
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
 
     enL10n = await lookupL10n(const Locale('en'));

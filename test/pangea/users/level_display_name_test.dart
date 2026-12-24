@@ -13,19 +13,7 @@ import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/users/level_display_name.dart';
 import '../../utils/test_client.dart';
-
-/// Regression coverage for #8238 ("Don't reserve space below activeness status
-/// in profile"): the bot has no language pair and no level, but the chip padded
-/// itself and drew a spacer regardless, so every profile that showed it kept a
-/// band of empty space for a widget that was never there.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
+import '../fake_matrix.dart';
 
 /// Stands in for the network fetch, which is all [LevelDisplayName] uses the
 /// controller for.
@@ -42,6 +30,10 @@ class _StubUserController extends UserController {
   }
 }
 
+/// Regression coverage for #8238 ("Don't reserve space below activeness status
+/// in profile"): the bot has no language pair and no level, but the chip padded
+/// itself and drew a spacer regardless, so every profile that showed it kept a
+/// band of empty space for a widget that was never there.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -61,7 +53,7 @@ void main() {
     // shared preferences on construction.
     SharedPreferences.setMockInitialValues({});
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
     stubController = _StubUserController({
       // What the bot and any account that hasn't started learning resolve to.

@@ -30,25 +30,11 @@ import 'package:fluffychat/routes/onboarding/trial_info_provider.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../courses/course_missions_fixtures.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 
 import 'package:matrix/matrix.dart'
     show Client, Event, EventTypes, Membership, Room;
-
-/// Skips `initMatrix()` — the course card only wants a client on the subtree
-/// for its info chips to resolve the course room off.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  // ignore: must_call_super
-  void initState() {}
-
-  @override
-  Client get client => _client;
-}
 
 /// #8593 — the joined-course page is where a link join now finishes even when
 /// the course's quest doesn't resolve, so it has to say what was joined from
@@ -110,7 +96,7 @@ void main() {
     // The info chips' language chip reads the learner's languages off the
     // controller.
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
   });
 
@@ -196,7 +182,7 @@ void main() {
 
     await tester.pumpWidget(
       Provider<MatrixState>.value(
-        value: _FakeMatrixState(client),
+        value: FakeMatrixState(client),
         child: MaterialApp(
           locale: const Locale('en'),
           localizationsDelegates: L10n.localizationsDelegates,

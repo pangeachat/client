@@ -20,28 +20,10 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/users/course_member_stats.dart';
 import '../audio_players_stub.dart';
+import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 import '../settle_participants.dart';
-
-/// Skips `initMatrix()` — the member-actions menu on each row only wants
-/// `Matrix.of(context)`.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 /// Coverage for #9776, the course page's Participants section
 /// (course-participants.instructions.md): one line of cards without stats,
@@ -177,7 +159,7 @@ void main() {
     onInviteCalls = 0;
     cacheMemberPresence(room);
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp(

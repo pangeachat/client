@@ -12,6 +12,7 @@ import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/navi_rail_item.dart';
 import '../../utils/test_client.dart';
+import '../fake_matrix.dart';
 
 /// Covers the course-avatar half of #8724 (finding 5 of the 2026-09 a11y
 /// triage, #8689): a rail item's InkWell paints its focus highlight on a
@@ -20,15 +21,6 @@ import '../../utils/test_client.dart';
 /// With [NaviRailItem.focusRingShape] set, the item wears the app's explicit
 /// gold focus ring — a [MapBorder], tracing the avatar's own silhouette in
 /// the foreground — and Enter still activates it.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
-
 void main() {
   late Client client;
 
@@ -74,7 +66,7 @@ void main() {
           supportedLocales: L10n.supportedLocales,
           home: Scaffold(
             body: Provider<MatrixState>.value(
-              value: _FakeMatrixState(client),
+              value: FakeMatrixState(client),
               child: Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
