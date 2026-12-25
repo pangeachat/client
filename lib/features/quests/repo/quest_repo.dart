@@ -128,7 +128,16 @@ Set<String>? chosenActivityIds(
 class QuestActivity {
   final String activityId;
   final ActivityPlanModel plan;
-  const QuestActivity({required this.activityId, required this.plan});
+
+  /// The plan's text is still the original and the page is waiting for its
+  /// translation ([QuestOutline.markTranslating]).
+  final bool translating;
+
+  const QuestActivity({
+    required this.activityId,
+    required this.plan,
+    this.translating = false,
+  });
 }
 
 /// A course's own note and soft due date for one Mission, from its copy
@@ -172,6 +181,15 @@ class QuestObjectiveGroup {
     this.credit = CourseCredit.none,
     this.hiddenActivities = const [],
   });
+
+  QuestObjectiveGroup withActivities(List<QuestActivity> activities) =>
+      QuestObjectiveGroup(
+        objective: objective,
+        activities: activities,
+        pacing: pacing,
+        credit: credit,
+        hiddenActivities: hiddenActivities,
+      );
 
   /// The Mission's target vocabulary: every suggested word across its
   /// activities, once per lemma ([lemmaKey]). What its Practice drills.
@@ -240,6 +258,32 @@ class QuestOutline {
   bool get translationPending =>
       listedCards.any((card) => card.translationPending);
 
+  /// A copy whose activities still waiting for their translation say so
+  /// ([QuestActivity.translating]). For a page that is reading them again; the
+  /// outline in memory never says it, since nothing may be reading.
+  QuestOutline markTranslating() {
+    final waiting = {
+      for (final card in listedCards)
+        if (card.translationPending) card.activityId,
+    };
+    if (waiting.isEmpty) return this;
+    return withCourse(
+      groups: [
+        for (final group in groups)
+          group.withActivities([
+            for (final activity in group.activities)
+              waiting.contains(activity.activityId)
+                  ? QuestActivity(
+                      activityId: activity.activityId,
+                      plan: activity.plan,
+                      translating: true,
+                    )
+                  : activity,
+          ]),
+      ],
+    );
+  }
+
   /// This outline with [groups], [quest] and [credit] replaced and everything
   /// else carried over — so a transform never silently drops listing data.
   QuestOutline withCourse({
@@ -291,13 +335,7 @@ class QuestOutline {
     );
     final shown = [for (final id in allowed) byId[id]!];
     if (listEquals(shown, group.activities)) return group;
-    return QuestObjectiveGroup(
-      objective: group.objective,
-      activities: shown,
-      pacing: group.pacing,
-      credit: group.credit,
-      hiddenActivities: group.hiddenActivities,
-    );
+    return group.withActivities(shown);
   }
 
   /// Project this outline into the pure [CourseLoOutline] the progression gate

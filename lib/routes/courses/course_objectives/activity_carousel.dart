@@ -287,6 +287,7 @@ class _ActivityCarouselState extends State<ActivityCarousel> {
                       final framed = switch (ref.plan.activityMode.cardStyle) {
                         ActivityCardStyle.discussion => DiscussionCard(
                           plan: ref.plan,
+                          translating: ref.translating,
                           standing:
                               discussionStandings[ref.activityId] ??
                               const DiscussionStanding(),
@@ -306,6 +307,7 @@ class _ActivityCarouselState extends State<ActivityCarousel> {
                               opacity: canStart ? 1.0 : 0.5,
                               child: ActivitySuggestionCard(
                                 activity: ref.plan,
+                                translating: ref.translating,
                                 width: _cardWidth,
                                 height: _cardHeight,
                                 fontSize: _isColumnMode ? 16.0 : 12.0,

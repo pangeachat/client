@@ -9,6 +9,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
+import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
@@ -591,6 +592,8 @@ class WorldMapController extends State<WorldMap>
 
   WorldMapFilter get filter => _filterState.filter;
   Map<String, PinSignals> get signals => _pinsManager.signals;
+  bool isTranslating(QuestActivityCard card, ActivityPlanModel? plan) =>
+      _pinsManager.isTranslating(card, plan);
   int? get courseAvailableParticipants =>
       _pinsManager.courseAvailableParticipants;
   ProgressionResolution get progression => _pinsManager.progression;

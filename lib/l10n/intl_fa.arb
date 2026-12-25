@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 17:02:34.138849",
+    "@@last_modified": "2026-12-24 19:15:08.502215",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10181,5 +10181,6 @@
     "emailChangeAddress": "تغییر آدرس ایمیل",
     "emailLoadErrorTitle": "نتوانستیم تنظیمات ایمیل شما را بارگذاری کنیم",
     "emailLoadErrorBody": "اتصال خود را بررسی کرده و دوباره امتحان کنید.",
-    "writingAssistanceChoicesDescription": "Pangea Chat فقط پیام شما را تصحیح یا ترجمه نمی‌کند. به شما گزینه‌هایی می‌دهد. برخی درست و برخی نادرست هستند و گاهی اوقات بیش از یک گزینه درست است."
+    "writingAssistanceChoicesDescription": "Pangea Chat فقط پیام شما را تصحیح یا ترجمه نمی‌کند. به شما گزینه‌هایی می‌دهد. برخی درست و برخی نادرست هستند و گاهی اوقات بیش از یک گزینه درست است.",
+    "translatingLabel": "در حال ترجمه…"
 }

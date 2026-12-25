@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-24 17:02:35.674960",
+    "@@last_modified": "2026-12-24 19:15:09.254224",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2743,5 +2743,6 @@
     "emailChangeAddress": "Hloov email chaw nyob",
     "emailLoadErrorTitle": "Peb tsis tuaj yeem thauj koj cov chaw email",
     "emailLoadErrorBody": "Kuaj koj qhov kev sib txuas thiab sim dua.",
-    "writingAssistanceChoicesDescription": "Pangea Chat tsis yog kho los yog txhais koj cov lus xwb. Nws muab kev xaiv rau koj. Qee qhov yog lawm thiab qee qhov tsis yog, thiab qee zaum muaj ntau tshaj ib qhov yog."
+    "writingAssistanceChoicesDescription": "Pangea Chat tsis yog kho los yog txhais koj cov lus xwb. Nws muab kev xaiv rau koj. Qee qhov yog lawm thiab qee qhov tsis yog, thiab qee zaum muaj ntau tshaj ib qhov yog.",
+    "translatingLabel": "Tab tom txhais…"
 }

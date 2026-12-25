@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-24 17:02:37.129809",
+    "@@last_modified": "2026-12-24 19:15:10.955456",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2743,5 +2743,6 @@
     "emailChangeAddress": "E-Mail Adress änneren",
     "emailLoadErrorTitle": "Mir konnten deng E-Mail Astellungen net lueden",
     "emailLoadErrorBody": "Kontrolléiert Är Verbindung a probéiert et nach eng Kéier.",
-    "writingAssistanceChoicesDescription": "Pangea Chat korrigéiert oder iwwersetzt Är Noriicht net just. Et gëtt Iech Choixen. E puer si richteg an e puer si falsch, an heiansdo si méi wéi ee richteg."
+    "writingAssistanceChoicesDescription": "Pangea Chat korrigéiert oder iwwersetzt Är Noriicht net just. Et gëtt Iech Choixen. E puer si richteg an e puer si falsch, an heiansdo si méi wéi ee richteg.",
+    "translatingLabel": "Iwwersetzen…"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-24 17:02:41.984644",
+    "@@last_modified": "2026-12-24 19:15:13.583127",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2743,5 +2743,6 @@
     "emailChangeAddress": "Beddel cinwaanka iimaylka",
     "emailLoadErrorTitle": "Ma shubin karno goobaha iimaylkaaga",
     "emailLoadErrorBody": "Hubi xiriirkaaga oo isku day mar kale.",
-    "writingAssistanceChoicesDescription": "Pangea Chat kaliya ma saxdo ama ma turjunto fariintaada. Waxay ku siinaysaa doorashooyin. Qaarkood waa sax, qaarkoodna waa khalad, mararka qaarkoodna in ka badan hal ayaa sax ah."
+    "writingAssistanceChoicesDescription": "Pangea Chat kaliya ma saxdo ama ma turjunto fariintaada. Waxay ku siinaysaa doorashooyin. Qaarkood waa sax, qaarkoodna waa khalad, mararka qaarkoodna in ka badan hal ayaa sax ah.",
+    "translatingLabel": "Tarjumid…"
 }

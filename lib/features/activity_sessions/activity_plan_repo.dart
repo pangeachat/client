@@ -709,8 +709,10 @@ class ActivityPlanRepo
   /// canonical version, which a re-translation does NOT bump, so without this a
   /// localized-content change (re-translation / cascade) never reaches a client
   /// holding a cached plan until the TTL lapses. Used on session open so the
-  /// learner sees current goal text / role names; the world map intentionally
-  /// does NOT revalidate (one fetch per visible pin would be a fetch storm).
+  /// learner sees current goal text / role names; the world map asks for it
+  /// only for a large card whose text is not the listing's
+  /// (`WorldMapPinsManager.largeCardPlan`), since one fetch per visible pin
+  /// would be a fetch storm.
   /// Stale-while-revalidate: [cachedPlan] keeps serving the old plan until the
   /// fresh one lands, so there is no loading flicker.
   /// Returns whether this call ACCEPTED the work — dispatched it, or queued it

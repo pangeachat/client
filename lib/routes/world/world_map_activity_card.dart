@@ -5,6 +5,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_label.dart';
 import 'package:fluffychat/routes/chat/chat_details/activity_suggestion_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/discussion_card.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
@@ -54,6 +55,9 @@ class WorldMapActivityCard extends StatelessWidget {
   /// like its mid pin — purely cosmetic, it still taps and opens the plan
   /// (world-map.instructions.md, "Understaffed pins").
   final bool understaffed;
+
+  /// The card shows its original text while the translation is on its way.
+  final bool translating;
   final bool isFocused;
   final VoidCallback onTap;
   final VoidCallback? onClose;
@@ -70,6 +74,7 @@ class WorldMapActivityCard extends StatelessWidget {
     this.pinged = false,
     this.playLevel,
     this.understaffed = false,
+    this.translating = false,
     required this.onTap,
     this.isFocused = false,
     this.onClose,
@@ -101,7 +106,12 @@ class WorldMapActivityCard extends StatelessWidget {
     final title = plan?.title ?? card.title;
 
     final body = plan == null
-        ? _PlainCard(title: title, live: _live, selected: isFocused)
+        ? _PlainCard(
+            title: title,
+            live: _live,
+            selected: isFocused,
+            translating: translating,
+          )
         // The loaded plan's mode: the thin card's projection can lack the
         // mode or roles and read a discussion as a roleplay.
         : switch (plan.activityMode.cardStyle) {
@@ -126,6 +136,7 @@ class WorldMapActivityCard extends StatelessWidget {
                   fontSizeSmall: 9.0,
                   iconSize: 9.0,
                   xpEarned: xpEarned,
+                  translating: translating,
                   frameWhenResting: true,
                   selected: isFocused,
                 );
@@ -149,6 +160,7 @@ class WorldMapActivityCard extends StatelessWidget {
               timesCompleted: played ? 1 : 0,
               xpEarned: played ? xpEarned : 0,
               playLevel: playLevel,
+              translating: translating,
             ),
           };
 
@@ -214,10 +226,13 @@ class _PlainCard extends StatelessWidget {
   /// Focused: the outline darkens, as the loaded card's frame does.
   final bool selected;
 
+  final bool translating;
+
   const _PlainCard({
     required this.title,
     required this.live,
     required this.selected,
+    required this.translating,
   });
 
   @override
@@ -242,11 +257,18 @@ class _PlainCard extends StatelessWidget {
       ),
       padding: const EdgeInsets.all(8.0),
       alignment: Alignment.bottomLeft,
-      child: Text(
-        title,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: theme.textTheme.labelLarge,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelLarge,
+          ),
+          if (translating) const TranslatingLabel(fontSize: 9.0),
+        ],
       ),
     );
   }

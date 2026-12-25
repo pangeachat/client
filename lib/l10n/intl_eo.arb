@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 17:02:33.448264",
+    "@@last_modified": "2026-12-24 19:15:07.963818",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11032,5 +11032,6 @@
     "emailChangeAddress": "Ŝanĝi retpoŝtadreson",
     "emailLoadErrorTitle": "Ni ne povis ŝargi viajn retpoŝtajn agordojn",
     "emailLoadErrorBody": "Kontrolu vian konekton kaj reprovu.",
-    "writingAssistanceChoicesDescription": "Pangea Chat ne nur korektas aŭ tradukas vian mesaĝon. Ĝi donas al vi elektojn. Kelkaj estas ĝustaj kaj kelkaj estas malĝustaj, kaj foje pli ol unu estas ĝusta."
+    "writingAssistanceChoicesDescription": "Pangea Chat ne nur korektas aŭ tradukas vian mesaĝon. Ĝi donas al vi elektojn. Kelkaj estas ĝustaj kaj kelkaj estas malĝustaj, kaj foje pli ol unu estas ĝusta.",
+    "translatingLabel": "Tradukante…"
 }

@@ -82,6 +82,46 @@ void main() {
     expect(readAt, [15, 30, 45, 60, 75, 90, 105, 120]);
   });
 
+  test('is active until it stops, and shows the last answer again then', () {
+    withReread((_) => Result.error('offline'), (async, reread) {
+      expect(reread.isActive, isFalse);
+      reread.follow(true);
+      async.elapse(const Duration(seconds: 119));
+      expect(reread.isActive, isTrue);
+      expect(shown, isEmpty);
+
+      async.elapse(const Duration(seconds: 2));
+      expect(reread.isActive, isFalse);
+      expect(shown, [true]);
+    });
+  });
+
+  test('is no longer active when it shows the finished answer', () {
+    fakeAsync((async) {
+      RateLimitPause.now = async.getClock(DateTime(2026, 12, 24)).now;
+      final activeWhenShown = <bool>[];
+      late final PendingTranslationReread<bool> reread;
+      reread = PendingTranslationReread(
+        read: () async => Result.value(false),
+        isPending: (pending) => pending,
+        onRead: (_) => activeWhenShown.add(reread.isActive),
+      )..follow(true);
+      async.elapse(const Duration(minutes: 10));
+      expect(activeWhenShown, [false]);
+    });
+  });
+
+  test('is not active once the learner left', () {
+    withReread((_) => Result.value(true), (async, reread) {
+      reread
+        ..follow(true)
+        ..cancel();
+      expect(reread.isActive, isFalse);
+      async.elapse(const Duration(minutes: 10));
+    });
+    expect(shown, isEmpty);
+  });
+
   test('stops when the learner leaves', () {
     withReread((_) => Result.value(true), (async, reread) {
       reread.follow(true);

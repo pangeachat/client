@@ -15,7 +15,10 @@ import 'package:http/testing.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:matrix/matrix.dart' hide Result;
 
+import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
+import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
+import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
@@ -23,6 +26,7 @@ import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
+import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/routes/world/world_map_pins_manager.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -180,6 +184,35 @@ void main() {
         for (final activity in group.activities) activity.plan.title,
   ];
 
+  List<bool> signsOn(WorldMapPinsManager map) => [
+    for (final pin in map.filteredPins((_) => true))
+      map.isTranslating(pin, null),
+  ];
+
+  List<bool> signsOnPage(QuestObjectivesLoader page) => [
+    if (page.questLoader.value case AsyncLoaded(value: final outline))
+      for (final group in outline.groups)
+        for (final activity in group.activities) activity.translating,
+  ];
+
+  ActivityPlanModel planTitled(String title) => ActivityPlanModel(
+    req: ActivityPlanRequest(
+      topic: '',
+      mode: '',
+      objective: '',
+      media: MediaEnum.nan,
+      cefrLevel: LanguageLevelTypeEnum.a1,
+      languageOfInstructions: 'es',
+      targetLanguage: 'de',
+      numberOfParticipants: 2,
+    ),
+    title: title,
+    learningObjective: '',
+    instructions: '',
+    vocab: const [],
+    activityId: 'a1',
+  );
+
   const settle = Duration(seconds: 1);
   const oneInterval = Duration(seconds: 15);
   const longAfter = Duration(minutes: 10);
@@ -207,6 +240,66 @@ void main() {
         async.elapse(longAfter);
         expect(activityReads, hasLength(2));
         expect(activityReads[1], activityReads[0]);
+      });
+    });
+
+    test('a card says it is being translated until the translation is in', () {
+      onFakeClock((async) {
+        final map = WorldMapPinsManager();
+        loadWorld(map);
+        async.elapse(settle);
+        expect(signsOn(map), [true]);
+
+        async.elapse(oneInterval);
+        expect(titlesOn(map), [translated]);
+        expect(signsOn(map), [false]);
+      });
+    });
+
+    test('a card stops saying so when the re-reads stop after 2 minutes', () {
+      translatedFrom = 99;
+      onFakeClock((async) {
+        late final WorldMapPinsManager map;
+        final signsDrawn = <bool>[];
+        map = WorldMapPinsManager(
+          onPinsReread: () => signsDrawn.addAll(signsOn(map)),
+        );
+        loadWorld(map);
+        async.elapse(const Duration(seconds: 100));
+        expect(signsOn(map), [true]);
+
+        async.elapse(const Duration(seconds: 25));
+        expect(titlesOn(map), [original]);
+        expect(signsOn(map), [false]);
+        expect(signsDrawn.last, isFalse);
+      });
+    });
+
+    test('a card stops saying so when the learner leaves for a course', () {
+      translatedFrom = 99;
+      slow = {2: const Duration(seconds: 5)};
+      onFakeClock((async) {
+        final map = WorldMapPinsManager();
+        loadWorld(map);
+        async.elapse(settle);
+        map.loadCourseScopedPins('q1');
+        expect(titlesOn(map), [original]);
+        expect(signsOn(map), [false]);
+        map.dispose();
+        async.elapse(longAfter);
+      });
+    });
+
+    test('a card already showing a translated plan does not say so', () {
+      translatedFrom = 99;
+      onFakeClock((async) {
+        final map = WorldMapPinsManager();
+        loadWorld(map);
+        async.elapse(settle);
+        final card = map.filteredPins((_) => true).single;
+        expect(map.isTranslating(card, planTitled(original)), isTrue);
+        expect(map.isTranslating(card, planTitled(translated)), isFalse);
+        map.dispose();
       });
     });
 
@@ -321,6 +414,39 @@ void main() {
         page.dispose();
       });
       expect(activityReads, hasLength(1));
+    });
+
+    test('a card says it is being translated until the translation is in, and '
+        'the in-memory outline never does', () {
+      onFakeClock((async) {
+        final page = QuestObjectivesLoader(client: client);
+        page.loadOutline('q1');
+        async.elapse(settle);
+        expect(titlesOnPage(page), [original]);
+        expect(signsOnPage(page), [true]);
+        final kept = QuestRepo.cachedOutline('q1')!.result!;
+        expect(kept.groups.single.activities.single.translating, isFalse);
+
+        async.elapse(oneInterval);
+        expect(titlesOnPage(page), [translated]);
+        expect(signsOnPage(page), [false]);
+        page.dispose();
+      });
+    });
+
+    test('a card stops saying so when the re-reads stop after 2 minutes', () {
+      translatedFrom = 99;
+      onFakeClock((async) {
+        final page = QuestObjectivesLoader(client: client);
+        page.loadOutline('q1');
+        async.elapse(const Duration(seconds: 100));
+        expect(signsOnPage(page), [true]);
+
+        async.elapse(const Duration(seconds: 25));
+        expect(titlesOnPage(page), [original]);
+        expect(signsOnPage(page), [false]);
+        page.dispose();
+      });
     });
 
     test('a page left reads nothing more', () {

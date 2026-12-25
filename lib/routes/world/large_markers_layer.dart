@@ -56,6 +56,7 @@ class LargeMarkersLayer {
                       card: snap.card,
                       state: snap.state,
                       plan: snap.plan,
+                      translating: snap.translating,
                       participants: snap.participants,
                       openSlots: snap.openSlots,
                       openSessions: snap.openSessions,
