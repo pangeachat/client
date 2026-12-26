@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-23 14:41:01.118979",
+    "@@last_modified": "2026-12-24 17:02:36.437267",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Kita wis mandheg ngirim email menyang alamat sampeyan, dadi sampeyan bisa uga ora entuk kabeh sing diuripake ing ngisor iki. Yen alamat salah, ganti.",
     "emailChangeAddress": "Ganti alamat email",
     "emailLoadErrorTitle": "Kita ora bisa ngemot setelan email sampeyan",
-    "emailLoadErrorBody": "Priksa sambungan sampeyan banjur coba maneh."
+    "emailLoadErrorBody": "Priksa sambungan sampeyan banjur coba maneh.",
+    "writingAssistanceChoicesDescription": "Pangea Chat ora mung mbenerake utawa nerjemahake pesenmu. Nanging menehi pilihan. Sawetara bener lan sawetara salah, lan kadhangkala luwih saka siji bener."
 }

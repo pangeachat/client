@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-23 14:41:11.798285",
+    "@@last_modified": "2026-12-24 17:02:38.888020",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Waqqafna nibagħtu l-biċċa l-kbira tal-emails lill-indirizz tiegħek, għalhekk jista' jkun li ma tirċevix kollox attivat hawn taħt. Jekk l-indirizz huwa ħażin, ibdlu.",
     "emailChangeAddress": "Ibdel l-indirizz tal-email",
     "emailLoadErrorTitle": "Ma stajniex nitgħabbew is-settings tal-email tiegħek",
-    "emailLoadErrorBody": "Iċċekkja l-konnessjoni tiegħek u erġa' pprova."
+    "emailLoadErrorBody": "Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
+    "writingAssistanceChoicesDescription": "Pangea Chat mhux biss jikkoreġi jew jittraduċi l-messaġġ tiegħek. Jagħtik għażliet. Xi wħud huma tajbin u xi wħud huma ħżiena, u xi drabi aktar minn waħda hija tajba."
 }

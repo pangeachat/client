@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-23 14:40:49.541014",
+    "@@last_modified": "2026-12-24 17:02:33.322170",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10079,5 +10079,6 @@
     "emailUndeliverableBody": "Wir haben die meisten E-Mails an Ihre Adresse eingestellt, sodass Sie möglicherweise nicht alles erhalten, was unten aktiviert ist. Wenn die Adresse falsch ist, ändern Sie sie.",
     "emailChangeAddress": "E-Mail-Adresse ändern",
     "emailLoadErrorTitle": "Wir konnten deine E-Mail-Einstellungen nicht laden",
-    "emailLoadErrorBody": "Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+    "emailLoadErrorBody": "Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "writingAssistanceChoicesDescription": "Pangea Chat korrigiert oder übersetzt Ihre Nachricht nicht nur. Es bietet Ihnen Auswahlmöglichkeiten. Einige sind richtig und einige sind falsch, und manchmal sind mehrere richtig."
 }

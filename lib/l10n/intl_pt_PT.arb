@@ -2520,7 +2520,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-23 14:41:14.364184",
+    "@@last_modified": "2026-12-24 17:02:41.159463",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11003,5 +11003,6 @@
     "emailUndeliverableBody": "Parámos de enviar a maioria dos e-mails para o seu endereço, por isso pode não receber tudo o que está ativado abaixo. Se o endereço estiver incorreto, altere-o.",
     "emailChangeAddress": "Alterar endereço de e-mail",
     "emailLoadErrorTitle": "Não foi possível carregar as suas definições de e-mail",
-    "emailLoadErrorBody": "Verifique a sua ligação e tente novamente."
+    "emailLoadErrorBody": "Verifique a sua ligação e tente novamente.",
+    "writingAssistanceChoicesDescription": "O Pangea Chat não se limita a corrigir ou traduzir a sua mensagem. Oferece-lhe escolhas. Algumas estão certas e outras erradas, e por vezes mais do que uma está certa."
 }

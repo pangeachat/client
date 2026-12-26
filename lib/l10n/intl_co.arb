@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-23 14:40:48.040395",
+    "@@last_modified": "2026-12-24 17:02:33.502056",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Avemu smessu di mandà a maiò parte di l'email à u vostru indirizzu, cusì pudete micca riceve tuttu ciò chì hè attivatu quì sottu. Se l'indirizzu hè sbagliatu, cambialu.",
     "emailChangeAddress": "Cambia indirizzu email",
     "emailLoadErrorTitle": "Ùn pudemu micca caricà i vostri paràmetri email",
-    "emailLoadErrorBody": "Verificate a vostra cunnessione è riprovate."
+    "emailLoadErrorBody": "Verificate a vostra cunnessione è riprovate.",
+    "writingAssistanceChoicesDescription": "Pangea Chat ùn corregge micca solu o traduce u vostru messagiu. Vi dà scelte. Alcune sò ghjuste è alcune sò sbagliate, è qualchì volta più di una hè ghjusta."
 }

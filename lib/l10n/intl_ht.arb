@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-23 14:40:58.650568",
+    "@@last_modified": "2026-12-24 17:02:35.442405",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Nou sispann voye pifò imèl nan adrès ou a, kidonk ou ka pa resevwa tout sa ki aktive anba a. Si adrès la pa kòrèk, chanje li.",
     "emailChangeAddress": "Chanje adrès imèl",
     "emailLoadErrorTitle": "Nou pa t ka chaje paramèt imèl ou yo",
-    "emailLoadErrorBody": "Tcheke koneksyon ou epi eseye ankò."
+    "emailLoadErrorBody": "Tcheke koneksyon ou epi eseye ankò.",
+    "writingAssistanceChoicesDescription": "Pangea Chat pa sèlman korije oswa tradui mesaj ou. Li ba ou chwa. Genyen ki bon e genyen ki pa bon, e pafwa gen plis pase youn ki bon."
 }

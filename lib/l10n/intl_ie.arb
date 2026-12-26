@@ -3051,7 +3051,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-23 14:40:57.980194",
+    "@@last_modified": "2026-12-24 17:02:35.808420",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10718,5 +10718,6 @@
     "emailUndeliverableBody": "Noi ha cessat inviar li pluparte del e-mails a vor adresse, dunc vu forsan ne va reciver omnicos activat ci-infra. Si li adresse es incorect, change it.",
     "emailChangeAddress": "Changer li adresse email",
     "emailLoadErrorTitle": "Noi ne posset cargar tui preferenties de email",
-    "emailLoadErrorBody": "Controla vor conexion e prova denov."
+    "emailLoadErrorBody": "Controla vor conexion e prova denov.",
+    "writingAssistanceChoicesDescription": "Pangea Chat ne just correcte o traduce your message. It dona you choices. Alcun es recte e alcun es fals, e a veces plus quam un es recte."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:41:13.873110",
+    "@@last_modified": "2026-12-24 17:02:40.205251",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -11030,5 +11030,6 @@
     "emailUndeliverableBody": "Paramos de enviar a maioria dos e-mails para o seu endereço, então você pode não receber tudo o que está ativado abaixo. Se o endereço estiver incorreto, altere-o.",
     "emailChangeAddress": "Alterar endereço de e-mail",
     "emailLoadErrorTitle": "Não foi possível carregar suas configurações de e-mail",
-    "emailLoadErrorBody": "Verifique sua conexão e tente novamente."
+    "emailLoadErrorBody": "Verifique sua conexão e tente novamente.",
+    "writingAssistanceChoicesDescription": "O Pangea Chat não apenas corrige ou traduz sua mensagem. Ele oferece opções. Algumas estão certas e outras erradas, e às vezes mais de uma está certa."
 }

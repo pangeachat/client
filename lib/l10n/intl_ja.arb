@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-23 14:41:00.497970",
+    "@@last_modified": "2026-12-24 17:02:36.211701",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10855,5 +10855,6 @@
     "emailUndeliverableBody": "お客様のメールアドレスへのほとんどのメール送信を停止しました。そのため、以下の設定がすべて有効にならない可能性があります。アドレスが間違っている場合は変更してください。",
     "emailChangeAddress": "メールアドレスを変更",
     "emailLoadErrorTitle": "メール設定を読み込めませんでした",
-    "emailLoadErrorBody": "接続を確認して、もう一度お試しください。"
+    "emailLoadErrorBody": "接続を確認して、もう一度お試しください。",
+    "writingAssistanceChoicesDescription": "Pangea Chatは、メッセージを修正したり翻訳したりするだけではありません。選択肢を提示します。正しいものもあれば間違っているものもあり、複数の選択肢が正しい場合もあります。"
 }

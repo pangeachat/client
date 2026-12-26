@@ -33,6 +33,8 @@ The span card appears above the input field and shows the selected match: its ca
 
 When a correct choice is selected, the corresponding text is replaced in the input field. An incorrect choice stays out of the message; selecting one turns it red, and a line under the choices says it is wrong.
 
+A learner who expects a corrector or a translator does not know that some choices are wrong on purpose. So under the choices, a tip says that writing assistance turns a correction or translation into a choice: some choices are right and some are wrong, and where the answer is subjective more than one can be right. The tip shows on every card with choices until the learner closes it, and then stays closed.
+
 When an accepted match is selected, the span card shows `original → replacement` with an undo, which restores the original text and the choices.
 
 The span card's header holds the title, the Listen First toggle and a `⋮` menu: **Autocheck on send**, **Report content issue** and **Learning settings**. An accepted match has no choices to hear and no toggle. Reporting a content issue sends the learner's comment on a suggestion, and the check runs again ([choreographer wa.instructions.md](https://github.com/pangeachat/2-step-choreographer/blob/main/.github/instructions/wa.instructions.md)).

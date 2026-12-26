@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:41:03.249236",
+    "@@last_modified": "2026-12-24 17:02:37.367212",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10285,5 +10285,6 @@
     "emailUndeliverableBody": "회원님의 주소로 대부분의 이메일 전송이 중단되었으므로, 아래에서 모든 항목이 켜지지 않을 수 있습니다. 주소가 잘못된 경우 변경하세요.",
     "emailChangeAddress": "이메일 주소 변경",
     "emailLoadErrorTitle": "이메일 설정을 로드할 수 없습니다.",
-    "emailLoadErrorBody": "연결을 확인하고 다시 시도하세요."
+    "emailLoadErrorBody": "연결을 확인하고 다시 시도하세요.",
+    "writingAssistanceChoicesDescription": "Pangea Chat은 메시지를 수정하거나 번역하는 데 그치지 않습니다. 여러 가지 선택지를 제공합니다. 어떤 것은 맞고 어떤 것은 틀리며, 때로는 두 가지 이상이 맞을 수도 있습니다."
 }

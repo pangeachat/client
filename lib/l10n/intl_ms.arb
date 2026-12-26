@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-23 14:41:09.430919",
+    "@@last_modified": "2026-12-24 17:02:38.571307",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Kami telah berhenti menghantar kebanyakan e-mel ke alamat anda, jadi anda mungkin tidak mendapat semua yang dihidupkan di bawah. Jika alamat itu salah, ubahnya.",
     "emailChangeAddress": "Tukar alamat e-mel",
     "emailLoadErrorTitle": "Kami tidak dapat memuatkan tetapan e-mel anda",
-    "emailLoadErrorBody": "Semak sambungan anda dan cuba lagi."
+    "emailLoadErrorBody": "Semak sambungan anda dan cuba lagi.",
+    "writingAssistanceChoicesDescription": "Pangea Chat bukan sahaja membetulkan atau menterjemah mesej anda. Ia memberi anda pilihan. Ada yang betul dan ada yang salah, dan kadang-kadang lebih daripada satu adalah betul."
 }

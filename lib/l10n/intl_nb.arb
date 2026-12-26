@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-23 14:41:11.321243",
+    "@@last_modified": "2026-12-24 17:02:38.965294",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10149,5 +10149,6 @@
     "emailUndeliverableBody": "Vi har sluttet å sende de fleste e-poster til adressen din, så det kan hende du ikke får alt aktivert nedenfor. Hvis adressen er feil, endre den.",
     "emailChangeAddress": "Endre e-postadresse",
     "emailLoadErrorTitle": "Vi kunne ikke laste inn e-postinnstillingene dine",
-    "emailLoadErrorBody": "Sjekk tilkoblingen din og prøv igjen."
+    "emailLoadErrorBody": "Sjekk tilkoblingen din og prøv igjen.",
+    "writingAssistanceChoicesDescription": "Pangea Chat korrigerer eller oversetter ikke bare meldingen din. Den gir deg valg. Noen er riktige og noen er feil, og noen ganger er mer enn én riktig."
 }

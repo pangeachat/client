@@ -2041,7 +2041,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-23 14:40:52.617668",
+    "@@last_modified": "2026-12-24 17:02:34.579616",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10946,5 +10946,6 @@
     "emailUndeliverableBody": "Itinigil namin ang pagpapadala ng karamihan sa mga email sa iyong address, kaya maaaring hindi mo matanggap ang lahat ng naka-on sa ibaba. Kung mali ang address, palitan ito.",
     "emailChangeAddress": "Baguhin ang email address",
     "emailLoadErrorTitle": "Hindi namin ma-load ang iyong mga setting ng email",
-    "emailLoadErrorBody": "Suriin ang iyong koneksyon at subukang muli."
+    "emailLoadErrorBody": "Suriin ang iyong koneksyon at subukang muli.",
+    "writingAssistanceChoicesDescription": "Hindi lang kinokorek o isinasalin ng Pangea Chat ang iyong mensahe. Nagbibigay ito sa iyo ng mga pagpipilian. Ang ilan ay tama at ang ilan ay mali, at kung minsan higit sa isa ang tama."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-23 14:40:44.582409",
+    "@@last_modified": "2026-12-24 17:02:32.345625",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Ons het opgehou om die meeste e-posse na jou adres te stuur, so jy sal dalk nie alles aangeskakel kry hieronder nie. As die adres verkeerd is, verander dit.",
     "emailChangeAddress": "Verander e-posadres",
     "emailLoadErrorTitle": "Ons kon nie jou e-posinstellings laai nie",
-    "emailLoadErrorBody": "Kontroleer jou verbinding en probeer weer."
+    "emailLoadErrorBody": "Kontroleer jou verbinding en probeer weer.",
+    "writingAssistanceChoicesDescription": "Pangea Chat korrigeer of vertaal nie net jou boodskap nie. Dit gee jou keuses. Sommige is reg en sommige is verkeerd, en soms is meer as een reg."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-23 14:41:19.841843",
+    "@@last_modified": "2026-12-24 17:02:41.884277",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Ne kemi ndaluar dërgimin e shumicës së emaileve në adresën tuaj, kështu që mund të mos merrni gjithçka të aktivizuar më poshtë. Nëse adresa është e gabuar, ndryshojeni atë.",
     "emailChangeAddress": "Ndrysho adresën e emailit",
     "emailLoadErrorTitle": "Nuk mundëm të ngarkonim cilësimet tuaja të emailit",
-    "emailLoadErrorBody": "Kontrolloni lidhjen tuaj dhe provoni përsëri."
+    "emailLoadErrorBody": "Kontrolloni lidhjen tuaj dhe provoni përsëri.",
+    "writingAssistanceChoicesDescription": "Pangea Chat nuk e korrigjon apo përkthen mesazhin tuaj. Ai ju jep zgjedhje. Disa janë të sakta dhe disa janë të gabuara, dhe ndonjëherë më shumë se një është e saktë."
 }

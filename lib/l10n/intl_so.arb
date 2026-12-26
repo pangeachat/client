@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-23 14:41:21.013321",
+    "@@last_modified": "2026-12-24 17:02:41.984644",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2742,5 +2742,6 @@
     "emailUndeliverableBody": "Waxaan joojinay dirista inta badan fariimaha emailka ah ee cinwaankaaga, sidaa darteed waxaa laga yaabaa inaadan helin wax kasta oo hoos ku xusan. Haddii cinwaanku khaldan yahay, beddel.",
     "emailChangeAddress": "Beddel cinwaanka iimaylka",
     "emailLoadErrorTitle": "Ma shubin karno goobaha iimaylkaaga",
-    "emailLoadErrorBody": "Hubi xiriirkaaga oo isku day mar kale."
+    "emailLoadErrorBody": "Hubi xiriirkaaga oo isku day mar kale.",
+    "writingAssistanceChoicesDescription": "Pangea Chat kaliya ma saxdo ama ma turjunto fariintaada. Waxay ku siinaysaa doorashooyin. Qaarkood waa sax, qaarkoodna waa khalad, mararka qaarkoodna in ka badan hal ayaa sax ah."
 }
