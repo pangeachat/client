@@ -5,8 +5,8 @@ import 'package:async/async.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/utils/suspension_gate.dart';
 
-/// Repeats a page's activity read while the server is still translating some
-/// of its cards (`translation_pending`), so they fill in without a restart
+/// Repeats a page's activity read while the server is still translating it, or
+/// some of its cards (`translation_pending`), so they fill in without a restart
 /// (pangeachat/2-step-choreographer#3104). One per open page, which cancels it
 /// when the learner leaves.
 class PendingTranslationReread<T> {
@@ -15,6 +15,7 @@ class PendingTranslationReread<T> {
     required this.isPending,
     required this.onRead,
     this.isShowing,
+    this.every = interval,
   });
 
   /// The same request again. It reports its own failures; a failed one leaves
@@ -31,6 +32,9 @@ class PendingTranslationReread<T> {
 
   /// Whether the learner can see the page now; no read goes out while not.
   final bool Function()? isShowing;
+
+  /// How long between reads.
+  final Duration every;
 
   static const Duration interval = Duration(seconds: 15);
 
@@ -61,7 +65,7 @@ class PendingTranslationReread<T> {
     _active = true;
     _lastAnswer = answer;
     _limit = Timer(maxWait, _giveUp);
-    _schedule(interval);
+    _schedule(every);
   }
 
   void cancel() {
@@ -92,7 +96,7 @@ class PendingTranslationReread<T> {
     final pause = RateLimitPause.choreoReads.remaining;
     if (pause > Duration.zero) return _schedule(pause);
     if (!SuspensionGate.instance.open.value || isShowing?.call() == false) {
-      return _schedule(interval);
+      return _schedule(every);
     }
 
     final result = await read();
@@ -104,6 +108,6 @@ class PendingTranslationReread<T> {
       // the wait again.
       onRead(value);
     }
-    if (_active) _schedule(interval);
+    if (_active) _schedule(every);
   }
 }

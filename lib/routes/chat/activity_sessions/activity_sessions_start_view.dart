@@ -22,6 +22,7 @@ import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/content_creator_chip.dart';
 import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_label.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_rating_meter.dart';
@@ -117,15 +118,25 @@ class ActivitySessionStartView extends StatelessWidget {
             // it was set from the plan's title at room creation.
             title: (activity?.title ?? _archivedRoomName(context)) == null
                 ? null
-                : Text(
-                    activity?.title ?? _archivedRoomName(context)!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: FluffyThemes.isColumnMode(context)
-                        ? theme.textTheme.titleLarge
-                        : theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        activity?.title ?? _archivedRoomName(context)!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        // The smaller style where the label shares the bar.
+                        style:
+                            FluffyThemes.isColumnMode(context) &&
+                                !controller.translating
+                            ? theme.textTheme.titleLarge
+                            : theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                      ),
+                      if (controller.translating) const TranslatingLabel(),
+                    ],
                   ),
             centerTitle: false,
             titleSpacing: 4,

@@ -42,6 +42,16 @@ typedef _QueuedHydration = ({
   bool forceRefresh,
 });
 
+/// A plan served in its original language, read again until its translation
+/// arrives ([ActivityPlanRepo._followTranslation]).
+class _AwaitedTranslation {
+  final ActivityPlanFetchRequest request;
+  DateTime due;
+  int readsLeft = 8;
+
+  _AwaitedTranslation(this.request, {required this.due});
+}
+
 /// How a plan [ActivityPlanRepo.lookup] resolved.
 enum ActivityPlanLookupStatus {
   /// The plan was fetched, or served from the cache.
@@ -70,7 +80,17 @@ class ActivityPlanLookup {
   /// declined because the controller isn't up yet.
   final Object? error;
 
-  const ActivityPlanLookup(this.status, [this.plan, this.error]);
+  /// Whether [plan] is still the original, its translation being on its way.
+  final bool translationPending;
+
+  const ActivityPlanLookup(this.status, [this.plan, this.error])
+    : translationPending = false;
+
+  const ActivityPlanLookup.found(
+    ActivityPlanModel this.plan, {
+    required this.translationPending,
+  }) : status = ActivityPlanLookupStatus.found,
+       error = null;
 }
 
 /// The single cached read path for activity plans.
@@ -104,8 +124,7 @@ class ActivityPlanRepo
   /// How long a caller waits on one plan before the read fails. The start
   /// page shows its spinner for exactly this long on a dead or half-open
   /// connection, so a minute of it read as a hang with no way out (#9883).
-  /// Twenty seconds, the upper end of the range the issue proposed, to leave
-  /// room for a cold read that the server must translate first.
+  /// Twenty seconds, the upper end of the range the issue proposed.
   ///
   /// Bounds the caller's WAIT, whichever request carries the plan: a [lookup]
   /// that joins a batch already fetching its key is held to it too.
@@ -313,6 +332,21 @@ class ActivityPlanRepo
   /// [_nextAttempt] (so dropping one cannot produce a frame-rate retry).
   final Queue<_QueuedHydration> _queued = Queue();
 
+  /// Plans whose translation is on its way, by storage key. One that is out of
+  /// reads stays, so that nothing starts it over.
+  final Map<String, _AwaitedTranslation> _awaited = {};
+  Timer? _rereadTimer;
+
+  /// No re-read goes out before this: a backlog larger than one request goes
+  /// out one request per [_rereadInterval], leaving the read allowance to what
+  /// the learner opens.
+  DateTime? _rereadsHeldUntil;
+
+  /// A translation that need not wait for others takes the server two to three
+  /// seconds.
+  static const Duration _firstReread = Duration(seconds: 4);
+  static const Duration _rereadInterval = Duration(seconds: 15);
+
   @visibleForTesting
   int get inFlightCount => _inFlight;
 
@@ -358,6 +392,9 @@ class ActivityPlanRepo
       _hydrating.remove(item.key);
     }
     _queued.clear();
+    _awaited.clear();
+    _rereadsHeldUntil = null;
+    _rereadTimer?.cancel();
   }
 
   /// Test seam: drop in-flight accounting as well as backoff state.
@@ -402,6 +439,8 @@ class ActivityPlanRepo
         // The session's pinned content-signature; omitted for discovery reads,
         // which want the latest.
         if (request.version != null) 'version': request.version!,
+        // The original at once, rather than nothing until it is translated.
+        'defer_translation': 'true',
       },
     );
     return req.get(url: uri.toString());
@@ -633,6 +672,7 @@ class ActivityPlanRepo
     }
 
     _confirmedRemoved.unmark(activityId);
+    _followTranslation(request, result.asValue!.value);
     final resolved = await resolveMedia(result.asValue!.value.plan);
     _resolved[request.storageKey] = resolved;
     _unsatisfied.remove(request.storageKey);
@@ -642,7 +682,10 @@ class ActivityPlanRepo
     // exactly what we want.
     _nextAttempt.remove(request.storageKey);
     notifyListeners();
-    return ActivityPlanLookup(ActivityPlanLookupStatus.found, resolved);
+    return ActivityPlanLookup.found(
+      resolved,
+      translationPending: result.asValue!.value.translationPending,
+    );
   }
 
   /// Refuse to memoize a body whose mapping throws.
@@ -699,6 +742,73 @@ class ActivityPlanRepo
       return null;
     }
     return _resolved[request.storageKey] ?? raw.plan;
+  }
+
+  /// Reads a plan again while its translation is on its way, so that every
+  /// surface showing it gets the translation. A few tries over about two
+  /// minutes, then the original stays.
+  void _followTranslation(
+    ActivityPlanFetchRequest request,
+    ActivityPlanFetchResponse response,
+  ) {
+    final key = request.storageKey;
+    if (!response.translationPending) {
+      _awaited.remove(key);
+      return;
+    }
+    if (_awaited.containsKey(key)) return;
+    _awaited[key] = _AwaitedTranslation(request, due: now().add(_firstReread));
+    _armReread();
+  }
+
+  Iterable<_AwaitedTranslation> get _toReread =>
+      _awaited.values.where((plan) => plan.readsLeft > 0);
+
+  void _armReread() {
+    _rereadTimer?.cancel();
+    if (_toReread.isEmpty) return;
+    var at = _toReread
+        .map((p) => p.due)
+        .reduce((a, b) => a.isBefore(b) ? a : b);
+    final held = _rereadsHeldUntil;
+    if (held != null && at.isBefore(held)) at = held;
+    final wait = at.difference(now());
+    _rereadTimer = Timer(
+      wait.isNegative ? Duration.zero : wait,
+      readAwaitedAgain,
+    );
+  }
+
+  @visibleForTesting
+  void readAwaitedAgain() {
+    final pause = _rateLimitPause.remaining;
+    if (pause > Duration.zero) {
+      _rereadsHeldUntil = now().add(pause);
+      _armReread();
+      return;
+    }
+    final at = now();
+    final due = _toReread.where((p) => !p.due.isAfter(at)).toList()
+      ..sort((a, b) => a.due.compareTo(b.due));
+    for (final plan in due.take(_maxBatchSize)) {
+      plan.due = at.add(_rereadInterval);
+      final key = plan.request.storageKey;
+      // Being read already: that answer counts as this one.
+      if (!_hydrating.add(key)) continue;
+      plan.readsLeft--;
+      _queued.add((
+        activityId: plan.request.activityId,
+        l1: plan.request.l1,
+        version: plan.request.version,
+        key: key,
+        forceRefresh: true,
+      ));
+    }
+    _rereadsHeldUntil = due.length > _maxBatchSize
+        ? at.add(_rereadInterval)
+        : null;
+    _schedulePump();
+    _armReread();
   }
 
   /// Fire-and-forget hydration for the synchronous getter. No-op when a
@@ -973,10 +1083,8 @@ class ActivityPlanRepo
   /// a screen fill in should not see it rearranged to suit the transport. In
   /// practice one screen shares one display language and the cut never fires.
   ///
-  /// A `forceRefresh` (revalidating) key is taken alone. The batch read always
-  /// returns current content, so it cannot express "ignore your cache for this
-  /// one and not those" — grouping them would silently downgrade a revalidate
-  /// into an ordinary read.
+  /// A `forceRefresh` (revalidating) key travels only with others like it, so
+  /// that a card's first plan never waits behind a refresh.
   /// One activity appears at most ONCE per request. The wire format keys pinned
   /// versions by activity id, so the same activity at two versions — a pinned
   /// session read and an unpinned map read, say — cannot both be expressed, and
@@ -986,13 +1094,14 @@ class ActivityPlanRepo
   List<_QueuedHydration> _takeBatch(int capacity) {
     if (_queued.isEmpty || capacity <= 0) return const [];
     final first = _queued.removeFirst();
-    if (first.forceRefresh) return [first];
     final batch = <_QueuedHydration>[first];
     final taken = {first.activityId};
     final deferred = <_QueuedHydration>[];
     while (batch.length < capacity && _queued.isNotEmpty) {
       final next = _queued.first;
-      if (next.l1 != first.l1 || next.forceRefresh) break;
+      if (next.l1 != first.l1 || next.forceRefresh != first.forceRefresh) {
+        break;
+      }
       _queued.removeFirst();
       if (taken.add(next.activityId)) {
         batch.add(next);
@@ -1280,6 +1389,7 @@ class ActivityPlanRepo
         result.asError!.error,
       );
     }
+    _followTranslation(request, result.asValue!.value);
     final resolved = await resolveMedia(result.asValue!.value.plan);
     _resolved[request.storageKey] = resolved;
     _unsatisfied.remove(request.storageKey);
@@ -1289,7 +1399,10 @@ class ActivityPlanRepo
     // reload it for the rest of the minute and the card simply empties.
     _nextAttempt.remove(request.storageKey);
     notifyListeners();
-    return ActivityPlanLookup(ActivityPlanLookupStatus.found, resolved);
+    return ActivityPlanLookup.found(
+      resolved,
+      translationPending: result.asValue!.value.translationPending,
+    );
   }
 
   ActivityPlanFetchRequest _requestFor(_QueuedHydration item, String l1) =>

@@ -3,8 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:async/async.dart' show Result;
 import 'package:go_router/go_router.dart';
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
@@ -28,6 +29,7 @@ import 'package:fluffychat/features/navigation/token_params/activity_token.dart'
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
+import 'package:fluffychat/features/quests/repo/pending_translation_reread.dart';
 import 'package:fluffychat/features/room_summaries/activity_session_previews_extension.dart';
 import 'package:fluffychat/features/room_summaries/room_summaries_model.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
@@ -162,6 +164,16 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   bool activityRemoved = false;
 
   ActivityPlanModel? activity;
+
+  /// Reads the plan again while it is shown in its original language and its
+  /// translation is on its way.
+  PendingTranslationReread<ActivityPlanLookup>? _translationReread;
+
+  /// About as long as one translation takes.
+  static const Duration _translationInterval = Duration(seconds: 3);
+
+  /// Whether the page says that its text is being translated.
+  bool get translating => _translationReread?.isActive ?? false;
   late ActivitySessionSummariesModel _roomSummariesModel;
 
   /// The learner's saved sessions of this activity outside the course in
@@ -316,6 +328,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   void dispose() {
     // The next activity opens at the usual height until its CTAs measure.
     ActivitySheetCtaHeight.set(ActivitySheetCtaHeight.defaultHeight);
+    _translationReread?.cancel();
     scrollController.dispose();
     pickedRoleNotifier.dispose();
     stepBack.dispose();
@@ -443,6 +456,8 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     final activityId = widget.activityId;
     final roomId = widget.roomId;
     final keepsPlan = _showsSessionPlan;
+    _translationReread?.cancel();
+    _translationReread = null;
     try {
       setState(() {
         loading = !keepsPlan;
@@ -674,6 +689,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     switch (lookup.status) {
       case ActivityPlanLookupStatus.found:
         activity = lookup.plan;
+        _followTranslation(lookup);
       case ActivityPlanLookupStatus.removed:
         // Removed-activity fallback ladder
         // (activity-start-page.instructions.md, "When the activity can't be
@@ -694,6 +710,33 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
         // connection") (#8705).
         throw lookup.error ?? Exception("Activity plan fetch failed");
     }
+  }
+
+  void _followTranslation(ActivityPlanLookup first) {
+    final activityId = widget.activityId;
+    final roomId = widget.roomId;
+    final version = activityRoom?.pinnedActivityVersionId;
+    final repo = ActivityPlanRepo.instance;
+    _translationReread?.cancel();
+    _translationReread = PendingTranslationReread(
+      every: _translationInterval,
+      read: () async {
+        final lookup = await repo.lookup(
+          activityId,
+          version: version,
+          forceRefresh: true,
+        );
+        return lookup.plan == null
+            ? Result.error(lookup.error ?? lookup.status)
+            : Result.value(lookup);
+      },
+      isPending: (lookup) => lookup.translationPending,
+      onRead: (lookup) {
+        if (_stillShows(activityId, roomId)) {
+          setState(() => activity = lookup.plan);
+        }
+      },
+    )..follow(first);
   }
 
   /// Copy the activity's standalone shareable link to the clipboard. Mirrors
