@@ -1,7 +1,12 @@
+// ignore_for_file: depend_on_referenced_packages
+
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -15,6 +20,18 @@ import 'package:fluffychat/widgets/matrix.dart';
 import '../fake_pangea_controller.dart';
 import 'start_page_harness.dart';
 
+/// Never answers an image. The real cache starts a ten-second cleanup timer
+/// once its index is read, on the real clock, so it can start as a test ends.
+class _NoImages extends Fake implements BaseCacheManager {
+  @override
+  Stream<FileResponse> getFileStream(
+    String url, {
+    String? key,
+    Map<String, String>? headers,
+    bool? withProgress,
+  }) => StreamController<FileResponse>().stream;
+}
+
 /// An opened activity whose translation is on its way shows its original text
 /// with "Translating…" in place of a spinner, then the translation.
 void main() {
@@ -24,7 +41,10 @@ void main() {
   const translated = 'Pedir en una cafetería';
   final harness = StartPageHarness();
 
-  setUpAll(harness.setUpAll);
+  setUpAll(() {
+    CachedNetworkImageProvider.defaultCacheManager = _NoImages();
+    return harness.setUpAll();
+  });
   setUp(() async {
     await harness.setUp();
     MatrixState.pangeaController = FakePangeaController(
