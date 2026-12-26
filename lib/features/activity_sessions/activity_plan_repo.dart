@@ -388,8 +388,20 @@ class ActivityPlanRepo
     // requests are deliberately NOT touched — [_inFlight] is decremented by
     // their own completion, and zeroing it here would let the next [_pump]
     // exceed [_maxInFlight].
+    onSignOut();
+  }
+
+  /// Counts sign-outs, so that an answer the last account asked for is known.
+  int _signOuts = 0;
+
+  /// Drops what the account signing out was still waiting for: this repo
+  /// outlives it, and would go on under the next account's sign-in and read
+  /// allowance.
+  void onSignOut() {
+    _signOuts++;
     for (final item in _queued) {
       _hydrating.remove(item.key);
+      _nextAttempt.remove(item.key);
     }
     _queued.clear();
     _awaited.clear();
@@ -656,6 +668,7 @@ class ActivityPlanRepo
         RateLimitedException(),
       );
     }
+    final signOuts = _signOuts;
     final result = await get(request, forceRefresh: forceRefresh);
     if (result.isError) {
       final error = result.asError!.error;
@@ -672,7 +685,9 @@ class ActivityPlanRepo
     }
 
     _confirmedRemoved.unmark(activityId);
-    _followTranslation(request, result.asValue!.value);
+    if (signOuts == _signOuts) {
+      _followTranslation(request, result.asValue!.value);
+    }
     final resolved = await resolveMedia(result.asValue!.value.plan);
     _resolved[request.storageKey] = resolved;
     _unsatisfied.remove(request.storageKey);
@@ -1142,6 +1157,7 @@ class ActivityPlanRepo
   /// to forget anything in.
   Future<Set<String>> _prefetchBatch(List<_QueuedHydration> batch) async {
     final l1 = batch.first.l1;
+    final signOuts = _signOuts;
 
     // What the batch should actually ask for. A key already answerable without
     // the network is resolved on the spot instead of being fetched again.
@@ -1249,6 +1265,10 @@ class ActivityPlanRepo
           jsonDecode(res.body) as Map<String, dynamic>,
         );
         for (final item in wanted) {
+          if (signOuts != _signOuts) {
+            handled.add(item.key);
+            continue;
+          }
           final fetched = result.activities[item.activityId];
           if (fetched != null) {
             // The ONLY write this method performs, and it is a network

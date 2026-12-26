@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
+import 'package:fluffychat/features/navigation/panel_focus.dart';
 import 'package:fluffychat/pangea/common/widgets/translating_label.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../fake_pangea_controller.dart';
@@ -29,7 +30,10 @@ void main() {
       accessToken: 'test-token',
     );
   });
-  tearDown(harness.tearDown);
+  tearDown(() {
+    PanelFocusController.instance.set(null);
+    return harness.tearDown();
+  });
 
   for (final wide in [false, true]) {
     testWidgets('the original with the sign, then the translation, '
@@ -38,7 +42,7 @@ void main() {
       var pending = true;
       final reads = <Uri>[];
       final server = MockClient((request) async {
-        reads.add(request.url);
+        if (request.url.path.contains('/activity/')) reads.add(request.url);
         return http.Response(
           jsonEncode({
             'plan': {
@@ -71,6 +75,17 @@ void main() {
           tester.getTopLeft(find.byType(TranslatingLabel)).dy,
           greaterThanOrEqualTo(tester.getBottomLeft(find.text(original)).dy),
         );
+
+        // Behind another panel it asks nothing.
+        PanelFocusController.instance.set('settings');
+        final unfocused = reads.length;
+        await tester.pump(const Duration(seconds: 3));
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+        expect(reads.length, unfocused);
+        PanelFocusController.instance.set(null);
 
         pending = false;
         final before = reads.length;

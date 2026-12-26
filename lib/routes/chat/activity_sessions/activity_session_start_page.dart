@@ -724,7 +724,9 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
         final lookup = await repo.lookup(
           activityId,
           version: version,
-          forceRefresh: true,
+          // Behind another panel it asks nothing of its own, and takes what
+          // the repo's slower re-reads bring.
+          forceRefresh: _isFocused,
         );
         return lookup.plan == null
             ? Result.error(lookup.error ?? lookup.status)
@@ -892,12 +894,13 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   bool _tutorialLaunchersRegistered = false;
 
   /// Whether THIS instance is the focused start page — the only one allowed to
-  /// claim the tutorial targets and drive the sequences, because the page can
+  /// claim the tutorial targets, drive the sequences and keep asking for its
+  /// translation, because the page can
   /// be mounted twice at once (an `activity` panel and a session room's start
   /// view) and a target id has one claimant ([TutorialTarget]). Mirrors
   /// [ChatController.isFocused]: the shell publishes the one live left token;
   /// with none published, this is the single route-driven mount.
-  bool get _hostsTutorial {
+  bool get _isFocused {
     final focused = PanelFocusController.instance.focusedLeftToken;
     if (focused == null) return true;
     // [PanelToken.parse] returns null for a malformed token rather than
@@ -916,15 +919,15 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   /// The join list's target id, passed into the view only while this instance
   /// hosts — the non-hosting mount gets null and stays a pass-through.
   String? get openSessionsTargetId =>
-      _hostsTutorial ? TutorialTargetIds.openSessionsList : null;
+      _isFocused ? TutorialTargetIds.openSessionsList : null;
 
   /// The role grid's target id; same hosting rule as [openSessionsTargetId].
   String? get activityRolesTargetId =>
-      _hostsTutorial ? TutorialTargetIds.activityRolesList : null;
+      _isFocused ? TutorialTargetIds.activityRolesList : null;
 
   /// A level tile's target id; same hosting rule as [openSessionsTargetId].
   String? playLevelTargetId(PlayLevel level) =>
-      _hostsTutorial ? TutorialTargetIds.playLevel(level.name) : null;
+      _isFocused ? TutorialTargetIds.playLevel(level.name) : null;
 
   /// A tutorial surface changed below this state's own setState horizon —
   /// the sub-page switched ([NotStartedSessionController]), or a target
@@ -934,7 +937,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
 
   void _onPanelFocusChanged() {
     if (!mounted) return;
-    // The target-id getters read [_hostsTutorial]; rebuild so the pass-downs
+    // The target-id getters read [_isFocused]; rebuild so the pass-downs
     // re-evaluate before the registration check runs post-frame.
     setState(() {});
     _syncTutorialRegistration();
@@ -945,7 +948,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   /// when focus moves — a non-hosting instance left registered would win the
   /// launcher slot and no-op forever.
   void _syncTutorialRegistration() {
-    final shouldHost = _hostsTutorial;
+    final shouldHost = _isFocused;
     if (shouldHost == _tutorialLaunchersRegistered) return;
     if (shouldHost) {
       _tutorials.registerLauncher(
@@ -1011,7 +1014,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   }
 
   void _checkStartPageTutorials() {
-    if (!mounted || !_hostsTutorial) return;
+    if (!mounted || !_isFocused) return;
     // An unloaded profile reports every tutorial as already seen — not a "no".
     if (!MatrixState
         .pangeaController
@@ -1115,7 +1118,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
             ),
         ],
       ),
-      isFocused: _hostsTutorial,
+      isFocused: _isFocused,
     );
   }
 
@@ -1152,7 +1155,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
           ),
         ],
       ),
-      isFocused: _hostsTutorial,
+      isFocused: _isFocused,
     );
   }
 

@@ -257,6 +257,43 @@ void main() {
       expect(repo.cachedPlan('never-1', l1: 'es')?.title, 'At the market');
     });
 
+    test('is not read again once the learner signs out', () async {
+      final requests = await capture(
+        (request) async => answer(request, pending: true),
+        () async {
+          repo.ensure('left-1', l1: 'es');
+          await settle();
+          repo.onSignOut();
+          clock = clock.add(const Duration(seconds: 15));
+          repo.readAwaitedAgain();
+          await settle();
+        },
+      );
+      expect(requests, hasLength(1));
+    });
+
+    test('an answer that lands after signing out starts nothing', () async {
+      final gate = Completer<void>();
+      final requests = await capture(
+        (request) async {
+          await gate.future;
+          return answer(request, pending: true);
+        },
+        () async {
+          repo.ensure('late-1', l1: 'es');
+          await settle();
+          repo.onSignOut();
+          gate.complete();
+          await settle();
+          clock = clock.add(const Duration(seconds: 15));
+          repo.readAwaitedAgain();
+          await settle();
+        },
+      );
+      expect(requests, hasLength(1));
+      expect(repo.cachedPlan('late-1', l1: 'es'), isNull);
+    });
+
     test('a long backlog goes out one request at a time', () async {
       final sizes = <int>[];
       await capture(

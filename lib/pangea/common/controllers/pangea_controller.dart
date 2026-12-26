@@ -8,6 +8,7 @@ import 'package:matrix/matrix.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/bot/bot_client_extension.dart';
@@ -143,6 +144,8 @@ class PangeaController {
     // one's XP and records, and its progress record would be written from them
     // (#9681).
     MissionXpCache.instance.clear();
+    // And the activity plans it was still waiting for.
+    ActivityPlanRepo.instance.onSignOut();
     // And the help-request limit is one a day per account, so the next
     // account can ask for help with a filtered network (#9592).
     unawaited(NetworkHelpRepo.onSignOut());
