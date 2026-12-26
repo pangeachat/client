@@ -3485,7 +3485,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-12-24 17:02:37.812229",
+    "@@last_modified": "2026-12-24 19:15:10.958497",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -10093,5 +10093,6 @@
     "emailChangeAddress": "Mainīt e-pasta adresi",
     "emailLoadErrorTitle": "Mēs nevarējām ielādēt jūsu e-pasta iestatījumus",
     "emailLoadErrorBody": "Pārbaudiet savienojumu un mēģiniet vēlreiz.",
-    "writingAssistanceChoicesDescription": "Pangea Chat ne tikai izlabo vai iztulko jūsu ziņojumu. Tas piedāvā jums izvēles iespējas. Dažas ir pareizas, dažas ir nepareizas, un dažreiz vairākas ir pareizas."
+    "writingAssistanceChoicesDescription": "Pangea Chat ne tikai izlabo vai iztulko jūsu ziņojumu. Tas piedāvā jums izvēles iespējas. Dažas ir pareizas, dažas ir nepareizas, un dažreiz vairākas ir pareizas.",
+    "translatingLabel": "Tulkojam…"
 }

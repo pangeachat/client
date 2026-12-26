@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-24 17:02:34.603786",
+    "@@last_modified": "2026-12-24 19:15:09.611959",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2743,5 +2743,6 @@
     "emailChangeAddress": "E-mailadres feroarje",
     "emailLoadErrorTitle": "Wy koene jo e-mailynstellingen net lade",
     "emailLoadErrorBody": "Kontrolearje jo ferbining en besykje it opnij.",
-    "writingAssistanceChoicesDescription": "Pangea Chat korrizjearret of oerset jo berjocht net allinnich. It jout jo karren. Guon binne goed en guon binne ferkeard, en soms binne mear as ien goed."
+    "writingAssistanceChoicesDescription": "Pangea Chat korrizjearret of oerset jo berjocht net allinnich. It jout jo karren. Guon binne goed en guon binne ferkeard, en soms binne mear as ien goed.",
+    "translatingLabel": "Oersetten…"
 }

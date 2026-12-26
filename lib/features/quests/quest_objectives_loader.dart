@@ -820,8 +820,16 @@ class QuestObjectivesLoader {
     if (objectiveGroupsWithActivities(outline.groups).isEmpty) {
       reportEmptyQuest(questId, courseRoomId: courseRoomId);
     }
-    _updateQuest(AsyncLoaded(outline), loadGen);
-    _translationReread = PendingTranslationReread(
+    late final PendingTranslationReread<QuestOutline> reread;
+    void show(QuestOutline listing) {
+      final shown = listing.forRules(rules);
+      _updateQuest(
+        AsyncLoaded(reread.isActive ? shown.markTranslating() : shown),
+        loadGen,
+      );
+    }
+
+    _translationReread = reread = PendingTranslationReread(
       read: () => QuestRepo.rereadOutline(
         questId,
         courseRoomId: courseRoomId,
@@ -830,9 +838,9 @@ class QuestObjectivesLoader {
         activityIds: rules.activityIds,
       ),
       isPending: (listing) => listing.translationPending,
-      onRead: (listing) =>
-          _updateQuest(AsyncLoaded(listing.forRules(rules)), loadGen),
+      onRead: show,
     )..follow(listing);
+    show(listing);
 
     try {
       if (courseRoomId != null) {

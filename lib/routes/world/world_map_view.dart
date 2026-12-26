@@ -179,6 +179,10 @@ class LargeCardSnapshot {
   /// set on the world map or for a live/completed card.
   final bool understaffed;
 
+  /// The card shows its original text while the translation is on its way
+  /// ([WorldMapPinsManager.isTranslating]).
+  final bool translating;
+
   const LargeCardSnapshot({
     required this.card,
     required this.state,
@@ -192,6 +196,7 @@ class LargeCardSnapshot {
     this.playLevel,
     required this.starLevel,
     this.understaffed = false,
+    this.translating = false,
   });
 }
 
@@ -935,6 +940,7 @@ class _WorldMapViewState extends State<WorldMapView>
       state: state,
       pinged: render.pingedOf(card.activityId),
       plan: plan,
+      translating: widget.controller.isTranslating(card, plan),
       liveRoom: liveRoom,
       xpEarned: widget.controller.activityXpEarned(card.activityId) ?? 0,
       participants: participants,

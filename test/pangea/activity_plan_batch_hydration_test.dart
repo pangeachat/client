@@ -188,6 +188,194 @@ void main() {
     });
   });
 
+  group('a plan whose translation is on its way', () {
+    http.Response answer(http.Request request, {required bool pending}) {
+      final sent = jsonDecode(request.body) as Map<String, dynamic>;
+      return http.Response(
+        jsonEncode({
+          'activities': {
+            for (final id in (sent['activity_ids'] as List).cast<String>())
+              id: {
+                'plan': {
+                  ...planBody(id),
+                  'title': pending ? 'At the market' : 'En el mercado',
+                },
+                'l1': 'es',
+                'version_id': 'v1',
+                'translation_pending': pending,
+              },
+          },
+        }),
+        200,
+      );
+    }
+
+    test('is shown at once and read again, many in one request', () async {
+      var pending = true;
+      final requests = await capture(
+        (request) async => answer(request, pending: pending),
+        () async {
+          for (final id in ['wait-1', 'wait-2', 'wait-3']) {
+            repo.ensure(id, l1: 'es');
+          }
+          await settle();
+          expect(repo.cachedPlan('wait-1', l1: 'es')?.title, 'At the market');
+
+          // Not before a translation can have been made.
+          repo.readAwaitedAgain();
+          await settle();
+
+          pending = false;
+          clock = clock.add(const Duration(seconds: 4));
+          repo.readAwaitedAgain();
+          await settle();
+        },
+      );
+      expect(requests, hasLength(2));
+      for (final request in requests) {
+        final sent = jsonDecode(request.body) as Map<String, dynamic>;
+        expect(sent['activity_ids'], ['wait-1', 'wait-2', 'wait-3']);
+        expect(sent['defer_translation'], isTrue);
+      }
+      expect(repo.cachedPlan('wait-3', l1: 'es')?.title, 'En el mercado');
+    });
+
+    test('is given up on after a few reads', () async {
+      final requests = await capture(
+        (request) async => answer(request, pending: true),
+        () async {
+          repo.ensure('never-1', l1: 'es');
+          await settle();
+          for (var i = 0; i < 12; i++) {
+            clock = clock.add(const Duration(seconds: 15));
+            repo.readAwaitedAgain();
+            await settle();
+          }
+        },
+      );
+      expect(requests, hasLength(1 + 8));
+      expect(repo.cachedPlan('never-1', l1: 'es')?.title, 'At the market');
+    });
+
+    test('is not read again once the learner signs out', () async {
+      final requests = await capture(
+        (request) async => answer(request, pending: true),
+        () async {
+          repo.ensure('left-1', l1: 'es');
+          await settle();
+          repo.onSignOut();
+          clock = clock.add(const Duration(seconds: 15));
+          repo.readAwaitedAgain();
+          await settle();
+        },
+      );
+      expect(requests, hasLength(1));
+    });
+
+    test(
+      'a batch still being prepared is not sent after signing out',
+      () async {
+        final requests = await capture(
+          (request) async => answer(request, pending: true),
+          () async {
+            repo.ensure('prep-1', l1: 'es');
+            // The queue has been taken, nothing has gone out.
+            scheduleMicrotask(repo.onSignOut);
+            await settle();
+            expect(
+              repo.ensure('prep-1', l1: 'es'),
+              isTrue,
+              reason: 'the next account asks for itself, without a wait',
+            );
+            await settle();
+          },
+        );
+        expect(requests, hasLength(1));
+      },
+    );
+
+    test('a read waiting on a batch is not sent after signing out', () async {
+      final gate = Completer<void>();
+      final requests = await capture(
+        (request) async {
+          await gate.future;
+          return answer(request, pending: true);
+        },
+        () async {
+          repo.ensure('join-1', l1: 'es');
+          await settle();
+          final waiting = repo.lookup('join-1', l1: 'es', forceRefresh: true);
+          await settle();
+          repo.onSignOut();
+          gate.complete();
+          expect((await waiting).status, ActivityPlanLookupStatus.failed);
+        },
+      );
+      expect(requests, hasLength(1));
+    });
+
+    test('an answer that lands after signing out starts nothing', () async {
+      final gate = Completer<void>();
+      final requests = await capture(
+        (request) async {
+          await gate.future;
+          return answer(request, pending: true);
+        },
+        () async {
+          repo.ensure('late-1', l1: 'es');
+          await settle();
+          repo.onSignOut();
+          gate.complete();
+          await settle();
+          clock = clock.add(const Duration(seconds: 15));
+          repo.readAwaitedAgain();
+          await settle();
+        },
+      );
+      expect(requests, hasLength(1));
+      expect(repo.cachedPlan('late-1', l1: 'es'), isNull);
+    });
+
+    test('a long backlog goes out one request at a time', () async {
+      final sizes = <int>[];
+      await capture(
+        (request) async {
+          final sent = jsonDecode(request.body) as Map<String, dynamic>;
+          sizes.add((sent['activity_ids'] as List).length);
+          return answer(request, pending: true);
+        },
+        () async {
+          for (var i = 0; i < 30; i++) {
+            repo.ensure('long-$i', l1: 'es');
+          }
+          await settle();
+          await settle();
+          expect(sizes.reduce((a, b) => a + b), 30);
+          sizes.clear();
+          clock = clock.add(const Duration(seconds: 4));
+          repo.readAwaitedAgain();
+          await settle();
+          expect(sizes, [18]);
+          clock = clock.add(const Duration(seconds: 14));
+          repo.readAwaitedAgain();
+          await settle();
+        },
+      );
+      expect(sizes, [18, 12], reason: 'the ones not yet read again go next');
+    });
+
+    test('a single read asks for the original too', () async {
+      final requests = await capture(
+        (request) async => http.Response(
+          jsonEncode({'plan': planBody('one-1'), 'version_id': 'v1'}),
+          200,
+        ),
+        () async => repo.lookup('one-1', l1: 'es'),
+      );
+      expect(requests.single.url.queryParameters['defer_translation'], 'true');
+    });
+  });
+
   group('known-dead ids never travel', () {
     test('a confirmed-removed id is dropped before the request', () async {
       await capture((_) => batchOf(removed: ['dead-1']), () async {
@@ -869,9 +1057,8 @@ void main() {
       );
     });
 
-    test('a refresh travels alone', () async {
-      // The read cannot express "ignore your cache for this one and not those",
-      // so grouping a revalidate would silently downgrade it to a normal read.
+    test('a refresh does not travel with first reads', () async {
+      // A card with no plan yet must not wait behind a refresh.
       final requests = await capture(
         (_) => batchOf(found: ['solo-1', 'plain-1', 'plain-2']),
         () async {

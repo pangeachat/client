@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-24 17:02:39.807406",
+    "@@last_modified": "2026-12-24 19:15:22.502590",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2743,5 +2743,6 @@
     "emailChangeAddress": "Endre e-postadresse",
     "emailLoadErrorTitle": "Vi kunne ikke laste inn e-postinnstillingene dine",
     "emailLoadErrorBody": "Sjekk tilkoblingen din og prøv igjen.",
-    "writingAssistanceChoicesDescription": "Pangea Chat korrigerer eller oversetter ikke bare meldingen din. Den gir deg valg. Noen er riktige og noen er feil, og noen ganger er mer enn én riktig."
+    "writingAssistanceChoicesDescription": "Pangea Chat korrigerer eller oversetter ikke bare meldingen din. Den gir deg valg. Noen er riktige og noen er feil, og noen ganger er mer enn én riktig.",
+    "translatingLabel": "Oversetter…"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-24 17:02:37.524598",
+    "@@last_modified": "2026-12-24 19:15:10.801324",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2743,5 +2743,6 @@
     "emailChangeAddress": "Muta inscriptionem electronicam",
     "emailLoadErrorTitle": "Optiones epistularum tuarum onerare non potuimus",
     "emailLoadErrorBody": "Coniunctionem tuam verifica et iterum conare.",
-    "writingAssistanceChoicesDescription": "Pangea Chat nōn sōlum tuum nūntium corrigit aut trānsfert. Optiōnēs tibi dat. Quaedam rēctae sunt et quaedam errātae, et interdum plūrēs quam ūna rēcta est."
+    "writingAssistanceChoicesDescription": "Pangea Chat nōn sōlum tuum nūntium corrigit aut trānsfert. Optiōnēs tibi dat. Quaedam rēctae sunt et quaedam errātae, et interdum plūrēs quam ūna rēcta est.",
+    "translatingLabel": "Interpretans…"
 }

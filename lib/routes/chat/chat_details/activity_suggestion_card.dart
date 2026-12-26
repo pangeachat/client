@@ -8,6 +8,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/activity_participant_row.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_label.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_media_video_tag.dart';
 import 'package:fluffychat/routes/chat/chat_details/activity_card_state_pill.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
@@ -76,6 +77,10 @@ class ActivitySuggestionCard extends StatelessWidget {
   /// ([PlayLevel.shownOnCard]).
   final PlayLevel? playLevel;
 
+  /// The text is still the original and its translation is on its way: a
+  /// [TranslatingLabel] sits under the title.
+  final bool translating;
+
   static const double _frameWidth = 2.0;
 
   const ActivitySuggestionCard({
@@ -98,6 +103,7 @@ class ActivitySuggestionCard extends StatelessWidget {
     this.imageHeight,
     this.statePill,
     this.playLevel,
+    this.translating = false,
   });
 
   @override
@@ -244,11 +250,21 @@ class ActivitySuggestionCard extends StatelessWidget {
                           // can't be pushed past the card's bottom edge and clipped by
                           // the ClipRRect when a long title wraps (#7675).
                           Flexible(
-                            child: Text(
-                              activity.title,
-                              style: TextStyle(fontSize: fontSize),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    activity.title,
+                                    style: TextStyle(fontSize: fontSize),
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                if (translating)
+                                  TranslatingLabel(fontSize: fontSizeSmall),
+                              ],
                             ),
                           ),
                           Row(

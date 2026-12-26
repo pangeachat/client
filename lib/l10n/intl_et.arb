@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-24 17:02:34.154887",
+    "@@last_modified": "2026-12-24 19:15:08.509406",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10090,5 +10090,6 @@
     "emailChangeAddress": "Muuda e-posti aadressi",
     "emailLoadErrorTitle": "Me ei saanud teie e-posti seadeid laadida",
     "emailLoadErrorBody": "Kontrollige oma ühendust ja proovige uuesti.",
-    "writingAssistanceChoicesDescription": "Pangea Chat ei paranda ega tõlgi sinu sõnumit. See annab sulle valikuid. Mõned on õiged ja mõned valed ning mõnikord on õigeid rohkem kui üks."
+    "writingAssistanceChoicesDescription": "Pangea Chat ei paranda ega tõlgi sinu sõnumit. See annab sulle valikuid. Mõned on õiged ja mõned valed ning mõnikord on õigeid rohkem kui üks.",
+    "translatingLabel": "Tõlkimine…"
 }

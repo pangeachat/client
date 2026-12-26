@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 17:02:44.682467",
+    "@@last_modified": "2026-12-24 19:15:17.737415",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10199,5 +10199,6 @@
     "emailChangeAddress": "更改電子郵件地址",
     "emailLoadErrorTitle": "我們無法載入您的電子郵件設定",
     "emailLoadErrorBody": "檢查您的連線並重試。",
-    "writingAssistanceChoicesDescription": "Pangea Chat 不僅會更正或翻譯您的訊息，它還會提供多種選擇。有些是正確的，有些是錯誤的，有時甚至有多個正確答案。"
+    "writingAssistanceChoicesDescription": "Pangea Chat 不僅會更正或翻譯您的訊息，它還會提供多種選擇。有些是正確的，有些是錯誤的，有時甚至有多個正確答案。",
+    "translatingLabel": "翻譯中…"
 }

@@ -126,7 +126,8 @@ List<ActivitySessionFacts> discoveredSessionFacts(
 class WorldMapPinsManager {
   WorldMapPinsManager({this.onPinsReread, this.isMapShowing});
 
-  /// The pins were read again and may carry new text, with no load behind it.
+  /// The pins were read again and may carry new text, or stopped being read
+  /// and so stopped [isTranslating], with no load behind it.
   final VoidCallback? onPinsReread;
 
   /// Whether the learner can see the map ([PendingTranslationReread.isShowing]).
@@ -913,6 +914,14 @@ class WorldMapPinsManager {
     selections: outline.quest.activitySelections,
     listedLoIds: outline.quest.learningObjectiveIds.toSet(),
   ).where((card) => card.point != null).toList();
+
+  /// Whether [card], drawn with [plan]'s text once that has loaded, shows the
+  /// original while its translation is on its way. The plan can be translated
+  /// before the listing is, and nothing is on its way once the re-reads stop.
+  bool isTranslating(QuestActivityCard card, ActivityPlanModel? plan) =>
+      card.translationPending &&
+      (_translationReread?.isActive ?? false) &&
+      (plan == null || plan.title == card.title);
 
   void _showReread(List<QuestActivityCard> pins) {
     _pins = pins;

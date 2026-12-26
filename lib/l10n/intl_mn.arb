@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-24 17:02:38.872442",
+    "@@last_modified": "2026-12-24 19:15:11.376715",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2743,5 +2743,6 @@
     "emailChangeAddress": "Имэйл хаягийг өөрчлөх",
     "emailLoadErrorTitle": "Бид таны имэйлийн тохиргоог ачаалж чадсангүй",
     "emailLoadErrorBody": "Холболтоо шалгаад дахин оролдоно уу.",
-    "writingAssistanceChoicesDescription": "Pangea Chat нь таны мессежийг зөвхөн засах эсвэл орчуулахгүй. Энэ нь танд сонголтуудыг өгдөг. Зарим нь зөв, зарим нь буруу, заримдаа нэгээс олон нь зөв байдаг."
+    "writingAssistanceChoicesDescription": "Pangea Chat нь таны мессежийг зөвхөн засах эсвэл орчуулахгүй. Энэ нь танд сонголтуудыг өгдөг. Зарим нь зөв, зарим нь буруу, заримдаа нэгээс олон нь зөв байдаг.",
+    "translatingLabel": "Орчуулж байна…"
 }

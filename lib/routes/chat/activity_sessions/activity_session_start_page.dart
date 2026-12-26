@@ -3,8 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:async/async.dart' show Result;
 import 'package:go_router/go_router.dart';
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
@@ -28,6 +29,7 @@ import 'package:fluffychat/features/navigation/token_params/activity_token.dart'
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
+import 'package:fluffychat/features/quests/repo/pending_translation_reread.dart';
 import 'package:fluffychat/features/room_summaries/activity_session_previews_extension.dart';
 import 'package:fluffychat/features/room_summaries/room_summaries_model.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
@@ -162,6 +164,16 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   bool activityRemoved = false;
 
   ActivityPlanModel? activity;
+
+  /// Reads the plan again while it is shown in its original language and its
+  /// translation is on its way.
+  PendingTranslationReread<ActivityPlanLookup>? _translationReread;
+
+  /// About as long as one translation takes.
+  static const Duration _translationInterval = Duration(seconds: 3);
+
+  /// Whether the page says that its text is being translated.
+  bool get translating => _translationReread?.isActive ?? false;
   late ActivitySessionSummariesModel _roomSummariesModel;
 
   /// The learner's saved sessions of this activity outside the course in
@@ -316,6 +328,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   void dispose() {
     // The next activity opens at the usual height until its CTAs measure.
     ActivitySheetCtaHeight.set(ActivitySheetCtaHeight.defaultHeight);
+    _translationReread?.cancel();
     scrollController.dispose();
     pickedRoleNotifier.dispose();
     stepBack.dispose();
@@ -443,6 +456,8 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     final activityId = widget.activityId;
     final roomId = widget.roomId;
     final keepsPlan = _showsSessionPlan;
+    _translationReread?.cancel();
+    _translationReread = null;
     try {
       setState(() {
         loading = !keepsPlan;
@@ -674,6 +689,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     switch (lookup.status) {
       case ActivityPlanLookupStatus.found:
         activity = lookup.plan;
+        _followTranslation(lookup);
       case ActivityPlanLookupStatus.removed:
         // Removed-activity fallback ladder
         // (activity-start-page.instructions.md, "When the activity can't be
@@ -694,6 +710,35 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
         // connection") (#8705).
         throw lookup.error ?? Exception("Activity plan fetch failed");
     }
+  }
+
+  void _followTranslation(ActivityPlanLookup first) {
+    final activityId = widget.activityId;
+    final roomId = widget.roomId;
+    final version = activityRoom?.pinnedActivityVersionId;
+    final repo = ActivityPlanRepo.instance;
+    _translationReread?.cancel();
+    _translationReread = PendingTranslationReread(
+      every: _translationInterval,
+      read: () async {
+        final lookup = await repo.lookup(
+          activityId,
+          version: version,
+          // Behind another panel it asks nothing of its own, and takes what
+          // the repo's slower re-reads bring.
+          forceRefresh: _isFocused,
+        );
+        return lookup.plan == null
+            ? Result.error(lookup.error ?? lookup.status)
+            : Result.value(lookup);
+      },
+      isPending: (lookup) => lookup.translationPending,
+      onRead: (lookup) {
+        if (_stillShows(activityId, roomId)) {
+          setState(() => activity = lookup.plan);
+        }
+      },
+    )..follow(first);
   }
 
   /// Copy the activity's standalone shareable link to the clipboard. Mirrors
@@ -849,39 +894,43 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   bool _tutorialLaunchersRegistered = false;
 
   /// Whether THIS instance is the focused start page — the only one allowed to
-  /// claim the tutorial targets and drive the sequences, because the page can
+  /// claim the tutorial targets, drive the sequences and keep asking for its
+  /// translation, because the page can
   /// be mounted twice at once (an `activity` panel and a session room's start
   /// view) and a target id has one claimant ([TutorialTarget]). Mirrors
   /// [ChatController.isFocused]: the shell publishes the one live left token;
   /// with none published, this is the single route-driven mount.
-  bool get _hostsTutorial {
+  bool get _isFocused {
     final focused = PanelFocusController.instance.focusedLeftToken;
     if (focused == null) return true;
     // [PanelToken.parse] returns null for a malformed token rather than
     // throwing, so nothing here can throw.
     final param = PanelToken.parse(focused)?.param;
     if (param is ActivityTokenParam) {
-      return param.activityId == widget.activityId;
+      return param.activityId == widget.activityId && _shows(param.roomId);
     }
-    if (param is RoomTokenParam) {
-      final roomId = widget.roomId;
-      return roomId != null && shortRoomId(param.id) == shortRoomId(roomId);
-    }
-    return false;
+    return param is RoomTokenParam && _shows(param.id);
+  }
+
+  /// Whether this page is on the session [roomId], or on none when null.
+  bool _shows(String? roomId) {
+    final own = widget.roomId;
+    if (own == null || roomId == null) return own == roomId;
+    return shortRoomId(own) == shortRoomId(roomId);
   }
 
   /// The join list's target id, passed into the view only while this instance
   /// hosts — the non-hosting mount gets null and stays a pass-through.
   String? get openSessionsTargetId =>
-      _hostsTutorial ? TutorialTargetIds.openSessionsList : null;
+      _isFocused ? TutorialTargetIds.openSessionsList : null;
 
   /// The role grid's target id; same hosting rule as [openSessionsTargetId].
   String? get activityRolesTargetId =>
-      _hostsTutorial ? TutorialTargetIds.activityRolesList : null;
+      _isFocused ? TutorialTargetIds.activityRolesList : null;
 
   /// A level tile's target id; same hosting rule as [openSessionsTargetId].
   String? playLevelTargetId(PlayLevel level) =>
-      _hostsTutorial ? TutorialTargetIds.playLevel(level.name) : null;
+      _isFocused ? TutorialTargetIds.playLevel(level.name) : null;
 
   /// A tutorial surface changed below this state's own setState horizon —
   /// the sub-page switched ([NotStartedSessionController]), or a target
@@ -891,7 +940,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
 
   void _onPanelFocusChanged() {
     if (!mounted) return;
-    // The target-id getters read [_hostsTutorial]; rebuild so the pass-downs
+    // The target-id getters read [_isFocused]; rebuild so the pass-downs
     // re-evaluate before the registration check runs post-frame.
     setState(() {});
     _syncTutorialRegistration();
@@ -902,7 +951,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   /// when focus moves — a non-hosting instance left registered would win the
   /// launcher slot and no-op forever.
   void _syncTutorialRegistration() {
-    final shouldHost = _hostsTutorial;
+    final shouldHost = _isFocused;
     if (shouldHost == _tutorialLaunchersRegistered) return;
     if (shouldHost) {
       _tutorials.registerLauncher(
@@ -968,7 +1017,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   }
 
   void _checkStartPageTutorials() {
-    if (!mounted || !_hostsTutorial) return;
+    if (!mounted || !_isFocused) return;
     // An unloaded profile reports every tutorial as already seen — not a "no".
     if (!MatrixState
         .pangeaController
@@ -1072,7 +1121,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
             ),
         ],
       ),
-      isFocused: _hostsTutorial,
+      isFocused: _isFocused,
     );
   }
 
@@ -1109,7 +1158,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
           ),
         ],
       ),
-      isFocused: _hostsTutorial,
+      isFocused: _isFocused,
     );
   }
 
