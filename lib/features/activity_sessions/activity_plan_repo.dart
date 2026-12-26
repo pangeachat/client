@@ -533,6 +533,7 @@ class ActivityPlanRepo
     String? version,
     bool forceRefresh = false,
   }) async {
+    final signOuts = _signOuts;
     // Answered from memory, before any request is built: this is the same
     // answer the backend already gave for this id, so re-asking can only cost a
     // round trip and another 404. Checked ahead of [_request] so the gate does
@@ -568,13 +569,13 @@ class ActivityPlanRepo
     // make a cached activity wait out an unrelated key's network read, up to
     // the full request timeout, to return something it had all along.
     if (!forceRefresh && getCached(request) != null) {
-      return _servedFromCache(activityId, request, forceRefresh);
+      return _servedFromCache(activityId, request, forceRefresh, signOuts);
     }
     // A read the OS suspended the app under is read again once the app is
     // back, so the start page keeps its spinner rather than showing an error
     // for a read that never had a chance (#9885).
     return SuspensionGate.instance.run(
-      () => _lookupFromNetwork(activityId, request, forceRefresh),
+      () => _lookupFromNetwork(activityId, request, forceRefresh, signOuts),
       cutOff: (lookup) =>
           lookup.status == ActivityPlanLookupStatus.failed &&
           PangeaHttpException.gotNoAnswer(lookup.error),
@@ -586,6 +587,7 @@ class ActivityPlanRepo
     String activityId,
     ActivityPlanFetchRequest request,
     bool forceRefresh,
+    int signOuts,
   ) async {
     // Known offline, so no request can answer: the caller hears it now rather
     // than after [planReadTimeout] (#9883). After the cache, which still
@@ -630,7 +632,7 @@ class ActivityPlanRepo
         // goal text despite a successful refresh — and if the batch had
         // confirmed the activity removed, walk straight past that too.
         if (getCached(request) != null) {
-          return _servedFromCache(activityId, request, forceRefresh);
+          return _servedFromCache(activityId, request, forceRefresh, signOuts);
         }
         if (await _confirmedRemoved.contains(activityId)) {
           return const ActivityPlanLookup(ActivityPlanLookupStatus.removed);
@@ -670,7 +672,14 @@ class ActivityPlanRepo
         RateLimitedException(),
       );
     }
-    final signOuts = _signOuts;
+    // Waited behind a batch or a suspension until its account had signed out.
+    if (signOuts != _signOuts) {
+      return const ActivityPlanLookup(
+        ActivityPlanLookupStatus.failed,
+        null,
+        NotLoggedInException(),
+      );
+    }
     final result = await get(request, forceRefresh: forceRefresh);
     if (result.isError) {
       final error = result.asError!.error;
@@ -1053,6 +1062,7 @@ class ActivityPlanRepo
       // Registered for the NETWORK window only — the span in which a concurrent
       // [lookup] would otherwise send a second request for a key this batch is
       // already fetching.
+      final signOuts = _signOuts;
       final prefetch = _prefetchBatch(batch);
       for (final item in batch) {
         _batchInFlight[item.key] = prefetch;
@@ -1065,7 +1075,8 @@ class ActivityPlanRepo
               // Already under way from the preparation pass — resolving it
               // again would issue a second media read for the same plan, since
               // that repo caches completed responses but not in-flight ones.
-              if (handled.contains(item.key)) {
+              // Nor is it resolved for an account that has signed out.
+              if (handled.contains(item.key) || signOuts != _signOuts) {
                 release(item);
                 continue;
               }
@@ -1171,7 +1182,8 @@ class ActivityPlanRepo
     // a second time.
     final handled = <String>{};
     for (final item in batch) {
-      if (await _confirmedRemoved.contains(item.activityId)) {
+      if (await _confirmedRemoved.contains(item.activityId) ||
+          signOuts != _signOuts) {
         handled.add(item.key);
         continue;
       }
@@ -1412,8 +1424,8 @@ class ActivityPlanRepo
     String activityId,
     ActivityPlanFetchRequest request,
     bool forceRefresh,
+    int signOuts,
   ) async {
-    final signOuts = _signOuts;
     final result = await get(request, forceRefresh: forceRefresh);
     if (result.isError) {
       return ActivityPlanLookup(

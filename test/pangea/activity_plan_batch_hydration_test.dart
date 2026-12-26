@@ -294,6 +294,26 @@ void main() {
       },
     );
 
+    test('a read waiting on a batch is not sent after signing out', () async {
+      final gate = Completer<void>();
+      final requests = await capture(
+        (request) async {
+          await gate.future;
+          return answer(request, pending: true);
+        },
+        () async {
+          repo.ensure('join-1', l1: 'es');
+          await settle();
+          final waiting = repo.lookup('join-1', l1: 'es', forceRefresh: true);
+          await settle();
+          repo.onSignOut();
+          gate.complete();
+          expect((await waiting).status, ActivityPlanLookupStatus.failed);
+        },
+      );
+      expect(requests, hasLength(1));
+    });
+
     test('an answer that lands after signing out starts nothing', () async {
       final gate = Completer<void>();
       final requests = await capture(
