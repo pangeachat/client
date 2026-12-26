@@ -160,6 +160,35 @@ void main() {
     expect(cardHeight(tester), dismissed);
   });
 
+  // One explainer at a time: the choices one has the card first, and closing
+  // it does not bring the Listen First one up in its place. That one waits for
+  // the next card.
+  testWidgets('the Listen First explainer waits for a card opened after the '
+      'choices explainer was closed', (tester) async {
+    user.profile.instructionSettings.setStatus(
+      InstructionsEnum.writingAssistanceChoices,
+      false,
+    );
+    user.listenFirst = true;
+    await pumpCard(tester);
+    final l10n = L10n.of(tester.element(find.byType(SpanCard)));
+    expect(find.text(l10n.writingAssistanceChoicesDescription), findsOneWidget);
+    expect(find.text(l10n.listenFirstDescription), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.close_outlined));
+    await tester.pumpAndSettle();
+    await toggleListenFirst(tester);
+    await toggleListenFirst(tester);
+    expect(find.text(l10n.writingAssistanceChoicesDescription), findsNothing);
+    expect(find.text(l10n.listenFirstDescription), findsNothing);
+
+    // The next card.
+    await tester.pumpWidget(const SizedBox());
+    await pumpCard(tester);
+    expect(find.text(l10n.writingAssistanceChoicesDescription), findsNothing);
+    expect(find.text(l10n.listenFirstDescription), findsOneWidget);
+  });
+
   // Control: the explainer does take space while it is showing, so the
   // equalities above measure its absence rather than a card that never grew.
   testWidgets('the explainer grows the card while it is showing', (

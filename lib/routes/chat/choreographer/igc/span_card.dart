@@ -68,11 +68,19 @@ class SpanCardState extends State<SpanCard> {
   /// — from the learning settings panel, or on another device.
   StreamSubscription<Profile>? _settingsSubscription;
 
+  /// Whether the choices explainer was already closed when this card opened.
+  /// The card shows one explainer at a time, so the Listen First one waits for
+  /// a card opened after the choices one was closed; closing the choices one
+  /// must not bring the next one up in its place on the same card.
+  late final bool _choicesExplainerClosedAtOpen;
+
   Choreographer get _choreographer => widget.controller.choreographer;
 
   @override
   void initState() {
     super.initState();
+    _choicesExplainerClosedAtOpen =
+        InstructionsEnum.writingAssistanceChoices.isToggledOff;
     _readSettings();
     _settingsSubscription = MatrixState
         .pangeaController
@@ -365,6 +373,8 @@ class SpanCardState extends State<SpanCard> {
                           onUpdateMatch: _updateMatch,
                           roomId: _choreographer.room.id,
                           listenFirst: _listenFirst,
+                          showListenFirstExplainer:
+                              _choicesExplainerClosedAtOpen,
                         ),
                       ),
                     ),
@@ -395,6 +405,10 @@ class _MatchContent extends StatelessWidget {
   /// it and a second tap selects it.
   final bool listenFirst;
 
+  /// Whether this card may show the Listen First explainer: false while the
+  /// choices explainer has the card.
+  final bool showListenFirstExplainer;
+
   const _MatchContent({
     super.key,
     required this.match,
@@ -403,6 +417,7 @@ class _MatchContent extends StatelessWidget {
     required this.onUpdateMatch,
     required this.roomId,
     required this.listenFirst,
+    required this.showListenFirstExplainer,
   });
 
   static const _contentSpacing = 12.0;
@@ -523,6 +538,7 @@ class _MatchContent extends StatelessWidget {
                 ),
               if (isOpen &&
                   listenFirst &&
+                  showListenFirstExplainer &&
                   !InstructionsEnum.listenFirst.isToggledOff)
                 const InstructionsInlineTooltip(
                   instructionsEnum: InstructionsEnum.listenFirst,
