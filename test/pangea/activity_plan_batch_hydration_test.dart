@@ -272,6 +272,28 @@ void main() {
       expect(requests, hasLength(1));
     });
 
+    test(
+      'a batch still being prepared is not sent after signing out',
+      () async {
+        final requests = await capture(
+          (request) async => answer(request, pending: true),
+          () async {
+            repo.ensure('prep-1', l1: 'es');
+            // The queue has been taken, nothing has gone out.
+            scheduleMicrotask(repo.onSignOut);
+            await settle();
+            expect(
+              repo.ensure('prep-1', l1: 'es'),
+              isTrue,
+              reason: 'the next account asks for itself, without a wait',
+            );
+            await settle();
+          },
+        );
+        expect(requests, hasLength(1));
+      },
+    );
+
     test('an answer that lands after signing out starts nothing', () async {
       final gate = Completer<void>();
       final requests = await capture(

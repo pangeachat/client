@@ -399,9 +399,11 @@ class ActivityPlanRepo
   /// allowance.
   void onSignOut() {
     _signOuts++;
+    // The next account asks for its own plans at once.
+    _nextAttempt.clear();
+    _unsatisfied.clear();
     for (final item in _queued) {
       _hydrating.remove(item.key);
-      _nextAttempt.remove(item.key);
     }
     _queued.clear();
     _awaited.clear();
@@ -685,9 +687,7 @@ class ActivityPlanRepo
     }
 
     _confirmedRemoved.unmark(activityId);
-    if (signOuts == _signOuts) {
-      _followTranslation(request, result.asValue!.value);
-    }
+    _followTranslation(request, result.asValue!.value, signOuts);
     final resolved = await resolveMedia(result.asValue!.value.plan);
     _resolved[request.storageKey] = resolved;
     _unsatisfied.remove(request.storageKey);
@@ -765,7 +765,10 @@ class ActivityPlanRepo
   void _followTranslation(
     ActivityPlanFetchRequest request,
     ActivityPlanFetchResponse response,
+    int signOuts,
   ) {
+    // Asked for by an account that has since signed out.
+    if (signOuts != _signOuts) return;
     final key = request.storageKey;
     if (!response.translationPending) {
       _awaited.remove(key);
@@ -1241,21 +1244,28 @@ class ActivityPlanRepo
         // Sent again once the app is back if the OS suspended it mid-request,
         // rather than parking every key in it as failed (#9885).
         final sent = await SuspensionGate.instance.run(
-          () => Result.capture(
-            createRequests()
-                .post(
-                  url: PApiUrls.activityBatch,
-                  body: request.toJson(),
-                  // No user-context enrichment: this is a catalog read, and the
-                  // learner's CEFR and gender say nothing about which plans to
-                  // return. Sending them would also leave the request
-                  // depending on the backend ignoring fields it does not model.
-                  enrichBody: false,
-                )
-                // Named, so an expired batch reads as this route in Sentry
-                // rather than a bare "Future not completed" (CLIENT-ERW).
-                .timeoutNamed(_batchTimeout, 'POST /choreo/v2/activity/batch'),
-          ),
+          () {
+            // Prepared or suspended across a sign-out: not the next account's.
+            if (signOuts != _signOuts) throw const NotLoggedInException();
+            return Result.capture(
+              createRequests()
+                  .post(
+                    url: PApiUrls.activityBatch,
+                    body: request.toJson(),
+                    // No user-context enrichment: this is a catalog read, and the
+                    // learner's CEFR and gender say nothing about which plans to
+                    // return. Sending them would also leave the request
+                    // depending on the backend ignoring fields it does not model.
+                    enrichBody: false,
+                  )
+                  // Named, so an expired batch reads as this route in Sentry
+                  // rather than a bare "Future not completed" (CLIENT-ERW).
+                  .timeoutNamed(
+                    _batchTimeout,
+                    'POST /choreo/v2/activity/batch',
+                  ),
+            );
+          },
           cutOff: (sent) =>
               sent.isError &&
               PangeaHttpException.gotNoAnswer(sent.asError!.error),
@@ -1264,11 +1274,8 @@ class ActivityPlanRepo
         final result = ActivityPlanBatchResponse.fromJson(
           jsonDecode(res.body) as Map<String, dynamic>,
         );
+        if (signOuts != _signOuts) throw const NotLoggedInException();
         for (final item in wanted) {
-          if (signOuts != _signOuts) {
-            handled.add(item.key);
-            continue;
-          }
           final fetched = result.activities[item.activityId];
           if (fetched != null) {
             // The ONLY write this method performs, and it is a network
@@ -1314,6 +1321,11 @@ class ActivityPlanRepo
         // and bypass ErrorHandler's per-session de-duplication for offline and
         // expired-token conditions — the two that repeat most.
         for (final item in wanted) {
+          if (signOuts != _signOuts) {
+            // The next account asks for itself.
+            handled.add(item.key);
+            continue;
+          }
           _unsatisfied[_requestFor(item, l1).storageKey] = (
             error: e,
             until: now().add(_attemptCooldown),
@@ -1401,6 +1413,7 @@ class ActivityPlanRepo
     ActivityPlanFetchRequest request,
     bool forceRefresh,
   ) async {
+    final signOuts = _signOuts;
     final result = await get(request, forceRefresh: forceRefresh);
     if (result.isError) {
       return ActivityPlanLookup(
@@ -1409,7 +1422,7 @@ class ActivityPlanRepo
         result.asError!.error,
       );
     }
-    _followTranslation(request, result.asValue!.value);
+    _followTranslation(request, result.asValue!.value, signOuts);
     final resolved = await resolveMedia(result.asValue!.value.plan);
     _resolved[request.storageKey] = resolved;
     _unsatisfied.remove(request.storageKey);

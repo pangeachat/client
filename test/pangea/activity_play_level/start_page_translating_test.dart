@@ -8,6 +8,8 @@ import 'package:http/testing.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/navigation/panel_focus.dart';
+import 'package:fluffychat/features/navigation/panel_token.dart';
+import 'package:fluffychat/features/navigation/token_params/activity_token.dart';
 import 'package:fluffychat/pangea/common/widgets/translating_label.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../fake_pangea_controller.dart';
@@ -76,8 +78,13 @@ void main() {
           greaterThanOrEqualTo(tester.getBottomLeft(find.text(original)).dy),
         );
 
-        // Behind another panel it asks nothing.
-        PanelFocusController.instance.set('settings');
+        // Behind another panel, here a session of the same activity, it asks
+        // nothing.
+        PanelFocusController.instance.set(
+          ActivityPanelToken(
+            ActivityTokenParam(activityId: activityId, roomId: '!session'),
+          ).encode(),
+        );
         final unfocused = reads.length;
         await tester.pump(const Duration(seconds: 3));
         await tester.runAsync(

@@ -907,13 +907,16 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     // throwing, so nothing here can throw.
     final param = PanelToken.parse(focused)?.param;
     if (param is ActivityTokenParam) {
-      return param.activityId == widget.activityId;
+      return param.activityId == widget.activityId && _shows(param.roomId);
     }
-    if (param is RoomTokenParam) {
-      final roomId = widget.roomId;
-      return roomId != null && shortRoomId(param.id) == shortRoomId(roomId);
-    }
-    return false;
+    return param is RoomTokenParam && _shows(param.id);
+  }
+
+  /// Whether this page is on the session [roomId], or on none when null.
+  bool _shows(String? roomId) {
+    final own = widget.roomId;
+    if (own == null || roomId == null) return own == roomId;
+    return shortRoomId(own) == shortRoomId(roomId);
   }
 
   /// The join list's target id, passed into the view only while this instance
