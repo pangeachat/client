@@ -24,7 +24,7 @@ class WorldMapCardDismissButton extends StatelessWidget {
     // which hides this button from assistive tech but NOT from Tab traversal —
     // leaving it in makes an invisible dead Tab stop per visible card (2.4.7).
     // The keyboard path to pins is the mirror layer's single roving stop
-    // (world-map.instructions.md → Keyboard access).
+    // (world-map-search.instructions.md → Keyboard access).
     return ExcludeFocus(
       child: IconButton(
         onPressed: onPressed,

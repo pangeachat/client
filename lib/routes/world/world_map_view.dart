@@ -175,7 +175,8 @@ class LargeCardSnapshot {
   /// True when this is an `available` card the course can't currently staff
   /// (its role count outruns the available members) — the card renders at 50%
   /// opacity, the large-tier mirror of an understaffed mid pin
-  /// (world-map.instructions.md, "Understaffed pins"). Course-scoped only; never
+  /// (world-map-pins.instructions.md, "Understaffed pins"). Course-scoped only;
+  /// never
   /// set on the world map or for a live/completed card.
   final bool understaffed;
 
@@ -212,7 +213,7 @@ class WorldMapView extends StatefulWidget {
   /// top-left slot: one does while its plan or its session chat is open, which
   /// is what [WorldMapController.focusedActivityId] resolves. The learner is
   /// working with that activity, and the search's pills read as settings for
-  /// it (world-map.instructions.md, "An open activity hides the search").
+  /// it (world-map-search.instructions.md, "Search").
   /// The query and pills stay set on the map, so the search comes back as it
   /// was when the activity closes. Pure so the rule is unit-testable without
   /// pumping the map.
@@ -499,7 +500,7 @@ class _WorldMapViewState extends State<WorldMapView>
   /// trail-reserved candidate list capped to `N`, and each rendered pin's tier /
   /// colour-state / pinged / star tier. Rebuilt each frame from the controller's cached
   /// signals + progression so a star award or a panel opening re-ranks next build.
-  /// See world-map.instructions.md ("Priority matrix").
+  /// See world-map-ranking.instructions.md ("Priority matrix").
   _PinRenderer _resolvePinRender(BuildContext context) {
     // While the camera is actively moving, hold the last-settled render model
     // instead of recomputing against the live, still-moving camera bounds —
@@ -521,7 +522,7 @@ class _WorldMapViewState extends State<WorldMapView>
 
     // The available visible-map width (viewport minus open panels) picks the
     // budget row: a total cap `N` split into large/mid/small caps + a trail
-    // reservation (world-map.instructions.md, "Pins").
+    // reservation (world-map-pins.instructions.md, "Pins").
     final budget = budgetForWidth(
       widget.controller.widget.availableVisibleMapWidth,
     );
@@ -534,7 +535,8 @@ class _WorldMapViewState extends State<WorldMapView>
     // The large-tier eligibility gate: `available`, `joinable`, and `ongoing`
     // pins can all render as a large card; the one exclusion is the completed
     // trail star (`inProgress`), which is only ever a gold-star dot
-    // (world-map.instructions.md, "Priority matrix"). Resolved here, not in
+    // (world-map-ranking.instructions.md, "Priority matrix"). Resolved here,
+    // not in
     // ranking, because it needs each pin's display state — the pins manager
     // alone distinguishes a plain `available` pin from a completed one.
     final largeEligibleIds = {
@@ -915,7 +917,8 @@ class _WorldMapViewState extends State<WorldMapView>
     // Ongoing (pending/active) cards need the learner's own session room:
     // pending reads its participant/seat row from it (same shape as joinable's
     // room-derived row), active reads its last chat event for the message
-    // preview (world-map.instructions.md, "Pin state"). Resolved once here and
+    // preview (world-map-pins.instructions.md, "Pin state"). Resolved once here
+    // and
     // handed to [_sessionParticipants] so the pending row doesn't re-scan.
     final liveRoom = state.isOngoing
         ? widget.controller.ownLiveRoom(card.activityId)

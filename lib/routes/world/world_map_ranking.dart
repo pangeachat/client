@@ -12,7 +12,7 @@ import 'package:fluffychat/routes/world/world_map_pin_budget.dart';
 /// (available < inProgress < joinable < ongoingPending < ongoingActive): when
 /// more than one applies the higher one wins the colour. There is no locked
 /// state — progression only ranks, never gates (#7186). See
-/// world-map.instructions.md ("Pin state").
+/// world-map-pins.instructions.md ("Pin state").
 enum ActivityPinState {
   /// Playable, nothing live and no stars yet — the default. Light brand.
   available,
@@ -35,7 +35,7 @@ enum ActivityPinState {
   /// chat has started (Ongoing/Active). Dark brand purple, chat icon.
   ongoingActive;
 
-  /// True for either Ongoing sub-state (world-map.instructions.md, "Pin
+  /// True for either Ongoing sub-state (world-map-pins.instructions.md, "Pin
   /// state").
   bool get isOngoing =>
       this == ActivityPinState.ongoingPending ||
@@ -49,7 +49,7 @@ enum ActivityPinState {
   /// The pin body colour — also the card's frame and state pill. Each live
   /// and resting state has its own role on [PangeaColors] (#9559), so it
   /// doesn't follow the app colour the learner picks. See
-  /// world-map.instructions.md ("Pin state").
+  /// world-map-pins.instructions.md ("Pin state").
   Color bodyColor(BuildContext context) {
     final colors = Theme.of(context).pangea;
     return switch (this) {
@@ -113,7 +113,7 @@ enum ActivityPinState {
   ///
   /// Not the same colour as the card's border, which stays the state hue via
   /// [bodyColor] so card and pin still read as one state
-  /// (world-map.instructions.md, "Pin state").
+  /// (world-map-pins.instructions.md, "Pin state").
   Color labelColor(BuildContext context) => switch (this) {
     ActivityPinState.available ||
     ActivityPinState.ongoingPending ||
@@ -207,7 +207,7 @@ class PinSignals {
 /// card (`available`/`joinable`/`ongoing` all are) — needs each pin's resolved
 /// display state, which only the view holds, so it is applied downstream in
 /// [placeLargeCards] via the `largeEligibleIds` the view computes
-/// (world-map.instructions.md, "Priority matrix").
+/// (world-map-ranking.instructions.md, "Priority matrix").
 class RankingResult {
   /// Candidate ids highest-score-first, after the per-objective diversity cap and
   /// trail reservation, truncated to the total cap `N` (large + mid + small).
@@ -376,7 +376,7 @@ const double kOngoingPendingWeight = 1.6;
 /// and it is **not** itself a live session (a joinable/ongoing 3+ session has
 /// humans present, so the rationale does not apply). See
 /// world-map.instructions.md (#7435). Separate from the understaffed dimming
-/// (world-map.instructions.md#understaffed-pins): this term only demotes a
+/// (world-map-pins.instructions.md#understaffed-pins): this term only demotes a
 /// first-timer's ranking on the world map and clears after their first
 /// finished activity, while the dimming is course-scoped and lasts for as long
 /// as the course is short-handed.
@@ -516,7 +516,7 @@ RankingResult rankPins({
   // large card — needs each pin's resolved display state (which distinguishes a
   // plain `available` pin from a completed one), so the view applies it when it
   // computes `largeEligibleIds` for [placeLargeCards]. See
-  // world-map.instructions.md ("Priority matrix").
+  // world-map-ranking.instructions.md ("Priority matrix").
   return RankingResult(
     ordered: ordered,
     largeBudget: largeBudget,
@@ -617,7 +617,8 @@ PlacementResult placeLargeCards({
   // The large-tier eligibility gate: [largeEligibleIds] is every in-view pin
   // whose resolved display state is `available`, `joinable`, or `ongoing` — the
   // one exclusion is the completed trail star (`inProgress`), which is only ever
-  // a gold-star dot, never a card (world-map.instructions.md, "Priority matrix").
+  // a gold-star dot, never a card (world-map-ranking.instructions.md, "Priority
+  // matrix").
   // The caller (the view) resolves it, since display state — a plain `available`
   // pin vs a completed one — isn't visible to pure ranking. An X-dismissed pin
   // (#7207) is likewise never large — it falls through to the mid/small pass, so

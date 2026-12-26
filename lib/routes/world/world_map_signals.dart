@@ -32,7 +32,7 @@ class ActivitySessionFacts {
   /// distinguishes Ongoing/Pending (>0, the chat hasn't started) from
   /// Ongoing/Active (0, the room is full) — the same "is the room full" check
   /// [joinable] already uses (`Room.numRemainingRoles`). See
-  /// world-map.instructions.md ("Pin state").
+  /// world-map-pins.instructions.md ("Pin state").
   final int numRemainingRoles;
 
   /// Whether the learner's own role in this session is finished
@@ -75,7 +75,7 @@ class ActivitySessionFacts {
   /// trail star) from the learner's stars — otherwise a completed/archived
   /// activity the learner still belongs to would read Ongoing forever and
   /// never show its progress. The `inProgress` / `available` states are not
-  /// live-session facts. See world-map.instructions.md ("Pin state").
+  /// live-session facts. See world-map-pins.instructions.md ("Pin state").
   ActivityPinState? get state => joinable
       ? ActivityPinState.joinable
       : (holdsRole && !ownRoleFinished && !completedOwnGoals)

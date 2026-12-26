@@ -44,7 +44,8 @@ import 'package:fluffychat/routes/world/world_map_ranking.dart';
 /// node to the framework as a semantics tap.
 ///
 /// Keyboard access (#8714) is the Google Maps model, per
-/// world-map.instructions.md → Keyboard access: the whole layer is a SINGLE
+/// world-map-search.instructions.md → Keyboard access: the whole layer is a
+/// SINGLE
 /// Tab stop, and the arrow keys rove through the visible pins in the order
 /// [cards] arrives (ranking order). Enter/Space fires the roved pin's tap;
 /// Esc steps back to the group level. The pins draw to an opaque canvas, so

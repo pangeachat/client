@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fluffychat/routes/world/world_map_pinged_badge.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
 
-/// The recruiting-host badge's visual contract (#8484, world-map.instructions.md
+/// The recruiting-host badge's visual contract (#8484,
+/// world-map-pins.instructions.md
 /// "Pin state"): the same white bell on the same joinable green the course plan
 /// puts on a pinged card, so one ping looks like one thing wherever the learner
 /// meets it. The white ring is load-bearing rather than decorative — the

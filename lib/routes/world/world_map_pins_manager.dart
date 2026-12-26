@@ -350,7 +350,7 @@ class WorldMapPinsManager {
   /// (from [_signals]) wins the colour, else a saved session layers in
   /// `inProgress`, else the plain `available` default. The single source shared
   /// by the Status filter ([WorldMapFilterState.include]) and the pin renderer
-  /// so the two can never drift (world-map.instructions.md, "Pin state").
+  /// so the two can never drift (world-map-pins.instructions.md, "Pin state").
   ActivityPinState displayStateOf(QuestActivityCard card) {
     final live = _signals[card.activityId]?.state;
     if (live != null) return live;
