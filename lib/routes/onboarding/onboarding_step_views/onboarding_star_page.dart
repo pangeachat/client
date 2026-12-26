@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:matrix/matrix.dart';
 
-import 'package:fluffychat/config/app_config.dart';
-import 'package:fluffychat/config/pangea_colors.dart';
-import 'package:fluffychat/features/subscription/widgets/pro_features_card.dart';
 import 'package:fluffychat/features/subscription/widgets/star_background.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_account_line.dart';
@@ -104,40 +101,4 @@ class OnboardingStarPage extends StatelessWidget {
       ),
     );
   }
-}
-
-/// A card on [OnboardingStarPage]: a surface for text over the star art.
-class OnboardingStarCard extends StatelessWidget {
-  final Widget child;
-  final EdgeInsetsGeometry padding;
-
-  const OnboardingStarCard({
-    super.key,
-    required this.child,
-    this.padding = const EdgeInsets.all(2.0),
-  });
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: padding,
-    decoration: BoxDecoration(
-      color: Theme.of(context).colorScheme.surface,
-      borderRadius: BorderRadius.circular(AppConfig.borderRadius),
-    ),
-    child: child,
-  );
-}
-
-/// The Pro features card as the closing pages frame it.
-class OnboardingProFeaturesCard extends StatelessWidget {
-  const OnboardingProFeaturesCard({super.key});
-
-  @override
-  Widget build(BuildContext context) => ProFeaturesCard(
-    titlePadding: const EdgeInsets.all(4.0),
-    padding: const EdgeInsets.all(12.0),
-    borderRadius: 12.0,
-    frameColor: Theme.of(context).pangea.goldFixedDim,
-    borderWidth: 2,
-  );
 }

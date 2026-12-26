@@ -4,6 +4,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/features/subscription/widgets/star_page_cards.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/onboarding/onboarding_step_views/onboarding_star_page.dart';
 
@@ -43,7 +44,7 @@ class FreeTrialStepView extends StatelessWidget {
       buttonLabel: l10n.claimTrial,
       forward: forward,
       cards: [
-        OnboardingStarCard(
+        StarPageCard(
           child: ExcludeSemantics(
             child: Column(
               spacing: 8.0,
@@ -72,8 +73,8 @@ class FreeTrialStepView extends StatelessWidget {
             ),
           ),
         ),
-        const OnboardingProFeaturesCard(),
-        OnboardingStarCard(
+        const StarPageProFeaturesCard(),
+        StarPageCard(
           child: Semantics(
             container: true,
             child: Text(
