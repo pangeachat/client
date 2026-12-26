@@ -240,6 +240,67 @@ void main() {
       expect(repo.cachedPlan('wait-3', l1: 'es')?.title, 'En el mercado');
     });
 
+    test(
+      'keeps the translation when the original\'s media lands late',
+      () async {
+        var reads = 0;
+        final media = <Completer<void>>[];
+        await capture(
+          (request) async {
+            if (!request.url.path.contains('/activity/')) {
+              final gate = Completer<void>();
+              media.add(gate);
+              await gate.future;
+              return http.Response(
+                jsonEncode({
+                  'docs': <Object>[],
+                  'totalDocs': 0,
+                  'limit': 1,
+                  'page': 1,
+                  'totalPages': 1,
+                  'hasNextPage': false,
+                  'hasPrevPage': false,
+                }),
+                200,
+              );
+            }
+            final pending = reads++ == 0;
+            return http.Response(
+              jsonEncode({
+                'plan': {
+                  ...planBody('media-1'),
+                  'title': pending ? 'At the market' : 'En el mercado',
+                  'media': [
+                    {'block_type': 'image', 'upload_id': 'late-upload'},
+                  ],
+                },
+                'l1': 'es',
+                'version_id': 'v1',
+                'translation_pending': pending,
+              }),
+              200,
+            );
+          },
+          () async {
+            final original = repo.lookup('media-1', l1: 'es');
+            await settle();
+            final translation = repo.lookup(
+              'media-1',
+              l1: 'es',
+              forceRefresh: true,
+            );
+            await settle();
+            expect(media, hasLength(2));
+            media.last.complete();
+            await translation;
+            media.first.complete();
+            await original;
+          },
+        );
+        expect(repo.cachedPlan('media-1', l1: 'es')?.title, 'En el mercado');
+      },
+    );
+
     test('is given up on after a few reads', () async {
       final requests = await capture(
         (request) async => answer(request, pending: true),

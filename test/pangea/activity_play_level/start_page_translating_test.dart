@@ -94,6 +94,10 @@ void main() {
         expect(find.byType(TranslatingLabel), findsOneWidget);
         expect(tester.takeException(), isNull);
         expect(
+          tester.getSemantics(find.text('Translating…')),
+          isSemantics(label: 'Translating…', isLiveRegion: true),
+        );
+        expect(
           tester.getTopLeft(find.byType(TranslatingLabel)).dy,
           greaterThanOrEqualTo(tester.getBottomLeft(find.text(original)).dy),
         );

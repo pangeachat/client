@@ -135,7 +135,8 @@ class ActivitySessionStartView extends StatelessWidget {
                                 fontWeight: FontWeight.w600,
                               ),
                       ),
-                      if (controller.translating) const TranslatingLabel(),
+                      if (controller.translating)
+                        const TranslatingLabel(announced: true),
                     ],
                   ),
             centerTitle: false,

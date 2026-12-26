@@ -1420,6 +1420,10 @@ class _WorldMapViewState extends State<WorldMapView>
                             ) ??
                             0;
                         final marks = [
+                          // The announced title is the listing's, whatever
+                          // the drawn card's plan says.
+                          if (widget.controller.isTranslating(card, null))
+                            l10n.translatingLabel,
                           if (render.pingedOf(card.activityId))
                             l10n.pingedLabel,
                           if (xp > 0)

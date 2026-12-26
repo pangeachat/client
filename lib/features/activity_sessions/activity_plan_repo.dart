@@ -153,6 +153,10 @@ class ActivityPlanRepo
   static const String _storageBoxName = 'activity_plan_storage';
 
   final Map<String, ActivityPlanModel> _resolved = {};
+
+  /// The latest [_resolve] started per key, so that an older one finishing
+  /// after it does not replace its plan.
+  final Map<String, int> _resolveOrder = {};
   final Set<String> _hydrating = {};
   final Set<String> _revalidated = {};
 
@@ -696,19 +700,36 @@ class ActivityPlanRepo
     }
 
     _confirmedRemoved.unmark(activityId);
-    _followTranslation(request, result.asValue!.value, signOuts);
-    final resolved = await resolveMedia(result.asValue!.value.plan);
-    _resolved[request.storageKey] = resolved;
-    _unsatisfied.remove(request.storageKey);
+    return _resolve(request, result.asValue!.value, signOuts);
+  }
+
+  /// Keeps [response]'s plan, media-resolved, for [cachedPlan] and returns it
+  /// as a `found` lookup.
+  Future<ActivityPlanLookup> _resolve(
+    ActivityPlanFetchRequest request,
+    ActivityPlanFetchResponse response,
+    int signOuts,
+  ) async {
+    final key = request.storageKey;
+    _followTranslation(request, response, signOuts);
+    final order = _resolveOrder[key] = (_resolveOrder[key] ?? 0) + 1;
+    final resolved = await resolveMedia(response.plan);
+    // A later answer, such as the translation, may have resolved first.
+    if (_resolveOrder[key] == order) _resolved[key] = resolved;
+    _unsatisfied.remove(key);
+    // Released for a plan served from cache too: with less than the cooldown
+    // left on its TTL, a park left in place would make `ensure` refuse to
+    // reload it once it expires, and the card would empty.
+    //
     // Cleared only on a fully-mapped success. `.plan` above is a lazy getter
     // that runs the whole v2 mapping, so a malformed body throws HERE, after a
     // perfectly good HTTP 200 — leaving the parked entry in place, which is
     // exactly what we want.
-    _nextAttempt.remove(request.storageKey);
+    _nextAttempt.remove(key);
     notifyListeners();
     return ActivityPlanLookup.found(
       resolved,
-      translationPending: result.asValue!.value.translationPending,
+      translationPending: response.translationPending,
     );
   }
 
@@ -1434,20 +1455,7 @@ class ActivityPlanRepo
         result.asError!.error,
       );
     }
-    _followTranslation(request, result.asValue!.value, signOuts);
-    final resolved = await resolveMedia(result.asValue!.value.plan);
-    _resolved[request.storageKey] = resolved;
-    _unsatisfied.remove(request.storageKey);
-    // Released here as well as on the network path. A plan with less than the
-    // cooldown left on its TTL hydrates fine from cache, but leaving the park
-    // in place means that when the entry does expire, `ensure` refuses to
-    // reload it for the rest of the minute and the card simply empties.
-    _nextAttempt.remove(request.storageKey);
-    notifyListeners();
-    return ActivityPlanLookup.found(
-      resolved,
-      translationPending: result.asValue!.value.translationPending,
-    );
+    return _resolve(request, result.asValue!.value, signOuts);
   }
 
   ActivityPlanFetchRequest _requestFor(_QueuedHydration item, String l1) =>

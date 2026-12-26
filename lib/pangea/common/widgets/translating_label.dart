@@ -8,7 +8,11 @@ class TranslatingLabel extends StatelessWidget {
   /// Null takes the theme's small label size.
   final double? fontSize;
 
-  const TranslatingLabel({this.fontSize, super.key});
+  /// Whether a screen reader announces it as it appears. Off by default: a
+  /// course shows one on every card.
+  final bool announced;
+
+  const TranslatingLabel({this.fontSize, this.announced = false, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -31,11 +35,16 @@ class TranslatingLabel extends StatelessWidget {
           ),
         ),
         Flexible(
-          child: Text(
-            L10n.of(context).translatingLabel,
-            style: style,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          child: Semantics(
+            // Its own node, apart from the title it stands under.
+            container: announced,
+            liveRegion: announced,
+            child: Text(
+              L10n.of(context).translatingLabel,
+              style: style,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ),
       ],
