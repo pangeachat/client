@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 
 import 'package:async/async.dart';
@@ -79,7 +81,7 @@ void main() {
       reread.follow(true);
       async.elapse(const Duration(minutes: 10));
     });
-    expect(readAt, [15, 30, 45, 60, 75, 90, 105, 120]);
+    expect(readAt, [15, 30, 45, 60, 75, 90, 105]);
   });
 
   test('is active until it stops, and shows the last answer again then', () {
@@ -95,6 +97,40 @@ void main() {
       expect(shown, [true]);
     });
   });
+
+  for (final (name, late) in [
+    ('still pending', Result.value(true)),
+    ('translated', Result.value(false)),
+    ('a failure', Result<bool>.error('timed out')),
+  ]) {
+    test('a read that hangs does not hold it past 2 minutes, and its late '
+        'answer ($name) does not start it again', () {
+      fakeAsync((async) {
+        RateLimitPause.now = async.getClock(DateTime(2026, 12, 24)).now;
+        final hanging = Completer<Result<bool>>();
+        final reread = PendingTranslationReread<bool>(
+          read: () {
+            readAt.add(async.elapsed.inSeconds);
+            return hanging.future;
+          },
+          isPending: (pending) => pending,
+          onRead: shown.add,
+        )..follow(true);
+
+        async.elapse(const Duration(seconds: 119));
+        expect(reread.isActive, isTrue);
+        async.elapse(const Duration(seconds: 1));
+        expect(reread.isActive, isFalse);
+        expect(shown, [true]);
+
+        hanging.complete(late);
+        async.elapse(const Duration(minutes: 10));
+        expect(reread.isActive, isFalse);
+        expect(shown, [true, if (late.asValue case final value?) value.value]);
+        expect(readAt, [15]);
+      });
+    });
+  }
 
   test('is no longer active when it shows the finished answer', () {
     fakeAsync((async) {

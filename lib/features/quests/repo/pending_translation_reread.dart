@@ -41,6 +41,9 @@ class PendingTranslationReread<T> {
   static DateTime get _now => RateLimitPause.now();
 
   Timer? _timer;
+
+  /// Ends it at [maxWait] even while a read hangs.
+  Timer? _limit;
   late T _lastAnswer;
   late final DateTime _stopAt;
   bool _cancelled = false;
@@ -57,23 +60,28 @@ class PendingTranslationReread<T> {
     _stopAt = _now.add(maxWait);
     _active = true;
     _lastAnswer = answer;
+    _limit = Timer(maxWait, _giveUp);
     _schedule(interval);
   }
 
   void cancel() {
     _cancelled = true;
+    _stop();
+  }
+
+  void _stop() {
     _active = false;
     _timer?.cancel();
+    _limit?.cancel();
   }
 
   void _schedule(Duration wait) {
-    if (_cancelled) return;
     if (_now.add(wait).isAfter(_stopAt)) return _giveUp();
     _timer = Timer(wait, _readAgain);
   }
 
   void _giveUp() {
-    _active = false;
+    _stop();
     onRead(_lastAnswer);
   }
 
@@ -91,10 +99,11 @@ class PendingTranslationReread<T> {
     if (_cancelled) return;
     if (result case ValueResult(:final value)) {
       _lastAnswer = value;
-      _active = isPending(value);
+      if (!isPending(value)) _stop();
+      // An answer that lands after the limit is still shown, without starting
+      // the wait again.
       onRead(value);
-      if (!_active) return;
     }
-    _schedule(interval);
+    if (_active) _schedule(interval);
   }
 }
