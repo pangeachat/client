@@ -105,6 +105,7 @@ class CourseObjectiveCircles extends StatelessWidget {
               ObjectiveCircleData(
                 index: i + 1,
                 statement: group.objective.objective,
+                translating: group.translating,
                 selected: group.objective.id == shownId,
                 classLocation: i == classIndex,
                 pinged:

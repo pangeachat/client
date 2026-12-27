@@ -6,6 +6,7 @@ import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_star.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_xp_ring.dart';
@@ -17,6 +18,9 @@ import 'package:fluffychat/routes/courses/course_objectives/mission_xp_ring.dart
 /// (#9559).
 class ObjectiveHero extends StatelessWidget {
   final String statement;
+
+  /// [statement] is still the original and its translation is on its way.
+  final bool translating;
   final MissionProgress? progress;
 
   /// The learner's stars for it, whatever the course asks for (#10087).
@@ -27,6 +31,7 @@ class ObjectiveHero extends StatelessWidget {
 
   const ObjectiveHero({
     required this.statement,
+    this.translating = false,
     required this.progress,
     required this.stars,
     required this.skillXp,
@@ -67,8 +72,9 @@ class ObjectiveHero extends StatelessWidget {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.only(top: 4.0),
-                child: Text(
+                child: TranslatingTitle(
                   statement,
+                  translating: translating,
                   style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w800,
                     height: 1.15,
