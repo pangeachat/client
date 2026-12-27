@@ -12,7 +12,7 @@ import 'package:fluffychat/pangea/common/utils/suspension_gate.dart';
 class PendingTranslationReread<T> {
   PendingTranslationReread({
     required this.read,
-    required this.isPending,
+    required this.pendingCount,
     required this.onRead,
     this.isShowing,
     this.every = interval,
@@ -22,8 +22,8 @@ class PendingTranslationReread<T> {
   /// the page as it is and is tried again at the next interval.
   final Future<Result<T>> Function() read;
 
-  /// Whether any entry of an answer still waits for its translation.
-  final bool Function(T answer) isPending;
+  /// How many entries of an answer still wait for their translation.
+  final int Function(T answer) pendingCount;
 
   /// Shows an answer: each fresh one, and the last one again if the reads
   /// stop with entries still waiting, so that its cards stop saying they are
@@ -38,7 +38,10 @@ class PendingTranslationReread<T> {
 
   static const Duration interval = Duration(seconds: 15);
 
-  /// How long after the first answer reads may still go out.
+  /// How long reads go on without a translation arriving: counted from the
+  /// first answer, and again from each one with fewer entries waiting than any
+  /// before it. The server translates a large course a part at a time, so a
+  /// limit on the whole wait would leave the rest in the original.
   static const Duration maxWait = Duration(minutes: 2);
 
   /// The clock the rate-limit pause runs on, so the two never disagree.
@@ -46,10 +49,13 @@ class PendingTranslationReread<T> {
 
   Timer? _timer;
 
-  /// Ends it at [maxWait] even while a read hangs.
+  /// Ends it at [_stopAt] even while a read hangs.
   Timer? _limit;
   late T _lastAnswer;
-  late final DateTime _stopAt;
+  late DateTime _stopAt;
+
+  /// The fewest entries any answer so far left waiting.
+  late int _fewestPending;
   bool _cancelled = false;
 
   /// Whether another read is coming or under way: only then may a card say it
@@ -60,12 +66,18 @@ class PendingTranslationReread<T> {
   /// Starts from the page's own [answer]. Does nothing when it waits for no
   /// translation.
   void follow(T answer) {
-    if (!isPending(answer)) return;
-    _stopAt = _now.add(maxWait);
+    _fewestPending = pendingCount(answer);
+    if (_fewestPending == 0) return;
     _active = true;
     _lastAnswer = answer;
-    _limit = Timer(maxWait, _giveUp);
+    _restartLimit();
     _schedule(every);
+  }
+
+  void _restartLimit() {
+    _stopAt = _now.add(maxWait);
+    _limit?.cancel();
+    _limit = Timer(maxWait, _giveUp);
   }
 
   void cancel() {
@@ -103,7 +115,13 @@ class PendingTranslationReread<T> {
     if (_cancelled) return;
     if (result case ValueResult(:final value)) {
       _lastAnswer = value;
-      if (!isPending(value)) _stop();
+      final pending = pendingCount(value);
+      if (pending == 0) {
+        _stop();
+      } else if (_active && pending < _fewestPending) {
+        _fewestPending = pending;
+        _restartLimit();
+      }
       // An answer that lands after the limit is still shown, without starting
       // the wait again.
       onRead(value);
