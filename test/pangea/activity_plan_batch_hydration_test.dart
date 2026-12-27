@@ -318,6 +318,39 @@ void main() {
       expect(repo.cachedPlan('never-1', l1: 'es')?.title, 'At the market');
     });
 
+    test('given up on, is followed again when a refresh finds it still on its '
+        'way, once per session', () async {
+      var pending = true;
+      Future<void> readFor(int times) async {
+        for (var i = 0; i < times; i++) {
+          clock = clock.add(const Duration(seconds: 15));
+          repo.readAwaitedAgain();
+          await settle();
+        }
+      }
+
+      final requests = await capture(
+        (request) async => answer(request, pending: pending),
+        () async {
+          repo.ensure('again-1', l1: 'es');
+          await settle();
+          await readFor(12);
+
+          // What a card asks for once the listing has the translation.
+          repo.ensure('again-1', l1: 'es', revalidate: true);
+          await settle();
+          expect(repo.cachedPlan('again-1', l1: 'es')?.title, 'At the market');
+          expect(repo.ensure('again-1', l1: 'es', revalidate: true), isFalse);
+
+          await readFor(2);
+          pending = false;
+          await readFor(12);
+        },
+      );
+      expect(repo.cachedPlan('again-1', l1: 'es')?.title, 'En el mercado');
+      expect(requests, hasLength(1 + 8 + 1 + 3));
+    });
+
     test('is not read again once the learner signs out', () async {
       final requests = await capture(
         (request) async => answer(request, pending: true),

@@ -41,7 +41,8 @@ class PendingTranslationReread<T> {
   /// How long reads go on without a translation arriving: counted from the
   /// first answer, and again from each one with fewer entries waiting than any
   /// before it. The server translates a large course a part at a time, so a
-  /// limit on the whole wait would leave the rest in the original.
+  /// limit on the whole wait would leave the rest in the original. Time the
+  /// learner is away does not count ([_checkAway]).
   static const Duration maxWait = Duration(minutes: 2);
 
   /// The clock the rate-limit pause runs on, so the two never disagree.
@@ -53,6 +54,13 @@ class PendingTranslationReread<T> {
   Timer? _limit;
   late T _lastAnswer;
   late DateTime _stopAt;
+
+  /// When the read under way or coming next is due.
+  late DateTime _readDue;
+
+  /// What was left until [_stopAt] when the learner went away; null while
+  /// they are here.
+  Duration? _heldTime;
 
   /// The fewest entries any answer so far left waiting.
   late int _fewestPending;
@@ -74,10 +82,39 @@ class PendingTranslationReread<T> {
     _schedule(every);
   }
 
-  void _restartLimit() {
-    _stopAt = _now.add(maxWait);
+  void _restartLimit([Duration wait = maxWait]) {
+    _heldTime = null;
+    _stopAt = _now.add(wait);
     _limit?.cancel();
-    _limit = Timer(maxWait, _giveUp);
+    _limit = Timer(wait, _onLimit);
+  }
+
+  void _onLimit() {
+    if (_checkAway(due: _stopAt, since: _stopAt)) {
+      _limit = Timer(every, _onLimit);
+    } else if (!_now.isBefore(_stopAt)) {
+      _giveUp();
+    }
+  }
+
+  /// Whether the learner is away: another page covers this one, or the OS may
+  /// suspend the app. Holds the time left while they are, and gives it back
+  /// once they return, with enough for one more read at least.
+  ///
+  /// A device or browser tab that slept cannot say so, but shows it: the clock
+  /// is then well past [due]. The time left is what it was at [since].
+  bool _checkAway({required DateTime due, required DateTime since}) {
+    final now = _now;
+    final isAway =
+        !SuspensionGate.instance.open.value || isShowing?.call() == false;
+    final slept = now.isAfter(due.add(interval));
+    if (_heldTime == null && (isAway || slept)) {
+      final left = _stopAt.difference(slept ? since : now);
+      _heldTime = left < interval ? interval : left;
+    }
+    if (isAway) return true;
+    if (_heldTime case final held?) _restartLimit(held);
+    return false;
   }
 
   void cancel() {
@@ -92,7 +129,8 @@ class PendingTranslationReread<T> {
   }
 
   void _schedule(Duration wait) {
-    if (_now.add(wait).isAfter(_stopAt)) return _giveUp();
+    _readDue = _now.add(wait);
+    if (_heldTime == null && _readDue.isAfter(_stopAt)) return _giveUp();
     _timer = Timer(wait, _readAgain);
   }
 
@@ -102,14 +140,10 @@ class PendingTranslationReread<T> {
   }
 
   Future<void> _readAgain() async {
-    // The device slept past the limit with the timer pending.
-    if (_now.isAfter(_stopAt)) return _giveUp();
+    if (_checkAway(due: _readDue, since: _readDue)) return _schedule(every);
     // Every activity read stops while the server has asked us to wait.
     final pause = RateLimitPause.choreoReads.remaining;
     if (pause > Duration.zero) return _schedule(pause);
-    if (!SuspensionGate.instance.open.value || isShowing?.call() == false) {
-      return _schedule(every);
-    }
 
     final result = await read();
     if (_cancelled) return;
@@ -126,6 +160,9 @@ class PendingTranslationReread<T> {
       // the wait again.
       onRead(value);
     }
-    if (_active) _schedule(every);
+    if (!_active) return;
+    // The device may have slept while it read.
+    _checkAway(due: _stopAt, since: _readDue);
+    _schedule(every);
   }
 }

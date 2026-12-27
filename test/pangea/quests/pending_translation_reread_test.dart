@@ -281,6 +281,102 @@ void main() {
     },
   );
 
+  group('time the learner is away does not count toward the 2 minutes:', () {
+    test('a covered page', () {
+      var showing = true;
+      withReread((_) => Result.value(true), (async, reread) {
+        reread.follow(true);
+        async.elapse(const Duration(seconds: 50));
+        showing = false;
+        async.elapse(const Duration(minutes: 10));
+        expect(readAt, [15, 30, 45]);
+        expect(reread.isActive, isTrue);
+
+        showing = true;
+        async.elapse(const Duration(minutes: 10));
+        expect(reread.isActive, isFalse);
+      }, isShowing: () => showing);
+      // The hold is noticed at 60 seconds, with 60 left.
+      expect(readAt.skip(3), [660, 675, 690, 705]);
+    });
+
+    test('a page covered as the 2 minutes run out is read once more', () {
+      var showing = true;
+      withReread((_) => Result.value(true), (async, reread) {
+        reread.follow(true);
+        async.elapse(const Duration(seconds: 110));
+        showing = false;
+        async.elapse(const Duration(minutes: 10));
+        expect(reread.isActive, isTrue);
+        showing = true;
+        async.elapse(const Duration(minutes: 10));
+        expect(reread.isActive, isFalse);
+      }, isShowing: () => showing);
+      expect(readAt.where((at) => at > 110), isNotEmpty);
+    });
+
+    /// Runs [during] with a clock that can jump ahead of the timers, as it
+    /// does when the device or the OS froze the app.
+    void withSleep(
+      Future<Result<bool>> Function() read,
+      void Function(
+        FakeAsync async,
+        PendingTranslationReread<bool> reread,
+        void Function(Duration) sleep,
+      )
+      during,
+    ) => fakeAsync((async) {
+      var slept = Duration.zero;
+      final clock = async.getClock(DateTime(2026, 12, 24));
+      RateLimitPause.now = () => clock.now().add(slept);
+      during(
+        async,
+        PendingTranslationReread<bool>(
+          read: () {
+            readAt.add(async.elapsed.inSeconds);
+            return read();
+          },
+          pendingCount: (pending) => pending ? 1 : 0,
+          onRead: shown.add,
+        ),
+        (time) => slept += time,
+      );
+    });
+
+    test('a device asleep', () {
+      withSleep(() async => Result.value(true), (async, reread, sleep) {
+        reread.follow(true);
+        async.elapse(const Duration(seconds: 50));
+        sleep(const Duration(hours: 1));
+        async.elapse(const Duration(minutes: 10));
+        expect(reread.isActive, isFalse);
+      });
+      expect(readAt, [15, 30, 45, 60, 75, 90, 105]);
+    });
+
+    test('a device asleep during a read', () {
+      var reads = 0;
+      withSleep(
+        () async {
+          if (++reads == 3) {
+            await Future<void>.delayed(const Duration(seconds: 2));
+          }
+          return Result.value(true);
+        },
+        (async, reread, sleep) {
+          reread.follow(true);
+          async.elapse(const Duration(seconds: 46));
+          sleep(const Duration(hours: 1));
+          async.elapse(const Duration(seconds: 30));
+          expect(reread.isActive, isTrue);
+          expect(readAt, [15, 30, 45, 62]);
+          async.elapse(const Duration(minutes: 10));
+          expect(reread.isActive, isFalse);
+        },
+      );
+    });
+  });
+
   test('reads nothing while the OS may suspend the app', () {
     withReread((_) => Result.value(true), (async, reread) {
       reread.follow(true);
