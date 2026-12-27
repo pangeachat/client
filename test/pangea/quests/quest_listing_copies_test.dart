@@ -216,7 +216,7 @@ void main() {
       expect(asked.first['course_room_id'], '!c:x');
       expect(asked.first['include_activity_copies'], isTrue);
       expect(asked.first['activity_ids'], unorderedEquals(['x1', 'a1']));
-      expect(asked.last.keys, ['l1']);
+      expect(asked.last.keys, ['l1', 'defer_translation']);
     });
 
     test('its preview asks for and shows the Can-Dos its list added', () async {
@@ -408,6 +408,7 @@ void main() {
     expect(requests, hasLength(1));
     expect(requests.single, {
       'l1': 'en',
+      'defer_translation': true,
       'course_room_id': '!room:test',
       'include_activity_copies': true,
       'extra_lo_ids': ['lo-added', 'lo-gone'],
@@ -626,7 +627,7 @@ void main() {
     await serving(listing(), requests, () async {
       await QuestRepo.outline('q1');
     });
-    expect(requests.single, {'l1': 'en'});
+    expect(requests.single, {'l1': 'en', 'defer_translation': true});
   });
 
   test('a course with no record asks for no extras', () async {
