@@ -67,7 +67,10 @@ Color practiceBubbleLinkColor(BuildContext context, Color textColor) {
 ///
 /// The learner's own message sits on the right in the primary bubble; anyone
 /// else's sits on the left in the surface bubble, with the sender's avatar
-/// beside it and their name above, as in a group chat. Under the bubble go
+/// beside it and their name above, as in a group chat. [showOwnAvatar] puts
+/// the learner's avatar beside their own message too: a listening item is only
+/// a player until it is answered, and the face is what makes it read as a
+/// message. Under the bubble go
 /// the chat's name and the message's date and time. There is no link to the
 /// message: the chat's toolbar would show the meaning the item asks for
 /// (Will, 2026-12-13).
@@ -82,10 +85,12 @@ Color practiceBubbleLinkColor(BuildContext context, Color textColor) {
 class ExampleMessageBubble extends StatelessWidget {
   final ExampleMessageSource? source;
   final Widget Function(BuildContext context, Color textColor) builder;
+  final bool showOwnAvatar;
 
   const ExampleMessageBubble({
     required this.source,
     required this.builder,
+    this.showOwnAvatar = false,
     super.key,
   });
 
@@ -137,14 +142,34 @@ class ExampleMessageBubble extends StatelessWidget {
       ],
     );
 
+    final avatar = Avatar(
+      mxContent: sender?.avatarUrl,
+      name: senderName,
+      userId: source.senderId,
+      client: client,
+      size: 32.0,
+      showPresence: false,
+    );
+
     if (ownMessage) {
+      final message = Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [bubble, footer],
+      );
       return Align(
         alignment: Alignment.centerRight,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [bubble, footer],
-        ),
+        child: showOwnAvatar
+            ? Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 8.0,
+                children: [
+                  Flexible(child: message),
+                  avatar,
+                ],
+              )
+            : message,
       );
     }
 
@@ -155,14 +180,7 @@ class ExampleMessageBubble extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 8.0,
         children: [
-          Avatar(
-            mxContent: sender?.avatarUrl,
-            name: senderName,
-            userId: source.senderId,
-            client: client,
-            size: 32.0,
-            showPresence: false,
-          ),
+          avatar,
           Flexible(
             child: Column(
               mainAxisSize: MainAxisSize.min,

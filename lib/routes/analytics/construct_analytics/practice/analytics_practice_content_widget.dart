@@ -79,6 +79,7 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
       // away, join the bubble under the player once the item is answered.
       VocabAudioPracticeExerciseModel() => ExampleMessageBubble(
         source: exercise.exampleMessage.source,
+        showOwnAvatar: true,
         builder: (context, textColor) => Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,6 +97,7 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
                 senderId: Matrix.of(context).client.userID!,
                 matrixFile: audioFile,
                 autoplay: true,
+                alwaysShowLength: true,
                 listeningCategory: DosageListeningCategory.practiceAudio,
                 playbackSpeedController: playbackSpeedController,
               ),
