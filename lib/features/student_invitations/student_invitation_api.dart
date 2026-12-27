@@ -120,26 +120,22 @@ class StudentInvitationApi {
   /// Open an invitation as the signed-in student (`POST …/{id}/open`, body
   /// `{}`; idempotent server-side). It claims at once when the account has
   /// the invited address verified; otherwise it records a request for the
-  /// teacher to grant. An existing account invited to a Protected course is
-  /// answered [OpenOutcome.needsConsent] until it opens again with [consent]
-  /// (body `{"consent": true}`, the only other body the module accepts).
+  /// teacher to grant.
   Future<({OpenOutcome outcome, String? roomId})> open({
     required String accessToken,
     required String invitationId,
-    bool consent = false,
   }) async {
     final json = await _send(
       'POST',
       'student_invitations/{id}/open',
       id: invitationId,
       accessToken: accessToken,
-      body: consent ? const {'consent': true} : const {},
+      body: const {},
     );
     final outcome = switch (json['result']) {
       'claimed' => OpenOutcome.claimed,
       'pending' || 'pending_approval' => OpenOutcome.pending,
       'denied' => OpenOutcome.denied,
-      'needs_consent' => OpenOutcome.needsConsent,
       _ => throw const FormatException('An open answered an unknown result'),
     };
     final roomId = json['room_id'];
@@ -228,4 +224,4 @@ class InvitationHint {
   const InvitationHint({this.courseName, this.invitedEmail});
 }
 
-enum OpenOutcome { claimed, pending, denied, needsConsent }
+enum OpenOutcome { claimed, pending, denied }
