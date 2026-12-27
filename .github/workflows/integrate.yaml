@@ -257,12 +257,13 @@ jobs:
   #     - run: ./flutter/bin/flutter build linux --target-platform linux-${{ matrix.arch }}
   # Pangea#
 
-  # The iOS debug build runs on two kinds of GitHub-hosted Mac at once, Intel
-  # and arm64, and `build_debug_ios` below reads the result. GitHub has twice
-  # run short of one kind for days: arm64 in November 2026, then Intel from
-  # 26 December 2026. A job it cannot place ends cancelled after 15 minutes
-  # with no steps run ("not acquired by Runner of type hosted"), which failed
-  # every merge to main while it lasted. Standard runners of both kinds are
+  # The iOS debug build runs on three kinds of GitHub-hosted Mac at once, and
+  # `build_debug_ios` below reads the result. GitHub has run short of Macs for
+  # days at a time: arm64 in November 2026, then Intel and arm64 together from
+  # 26 December 2026, when a probe of six labels placed only `macos-26-intel`.
+  # A job it cannot place ends cancelled after 15 minutes or more with no
+  # steps run ("not acquired by Runner of type hosted"), which failed every
+  # merge to main while it lasted. Standard runners of all three kinds are
   # free for this public repo and carry the same Xcode 26.3. GitHub keeps
   # `macos-15-intel` until August 2027; drop that leg before then.
   build_debug_ios_runner:
@@ -274,6 +275,8 @@ jobs:
         include:
           - key: intel
             runner: macos-15-intel
+          - key: intel26
+            runner: macos-26-intel
           - key: arm64
             runner: macos-15
     runs-on: ${{ matrix.runner }}
@@ -283,6 +286,8 @@ jobs:
     outputs:
       intel_started: ${{ steps.started.outputs.intel }}
       intel_built: ${{ steps.built.outputs.intel }}
+      intel26_started: ${{ steps.started.outputs.intel26 }}
+      intel26_built: ${{ steps.built.outputs.intel26 }}
       arm64_started: ${{ steps.started.outputs.arm64 }}
       arm64_built: ${{ steps.built.outputs.arm64 }}
     # Native builds run on main pushes or an explicit validation dispatch,
@@ -322,18 +327,20 @@ jobs:
 
   # The iOS debug build's result. It passes when at least one kind of Mac built
   # the app and no kind that got a runner failed to build it. A leg that never
-  # got a runner is ignored when the other built; a leg that got a runner and
-  # failed is a real break and fails here even when the other passed. When
-  # neither kind got a runner, this fails: the app was not built.
+  # got a runner is ignored when another built; a leg that got a runner and
+  # failed is a real break and fails here even when another passed. When no
+  # kind got a runner, this fails: the app was not built.
   build_debug_ios:
     needs: build_debug_ios_runner
     if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     steps:
-      - name: Read the two legs
+      - name: Read the legs
         env:
           INTEL_STARTED: ${{ needs.build_debug_ios_runner.outputs.intel_started }}
           INTEL_BUILT: ${{ needs.build_debug_ios_runner.outputs.intel_built }}
+          INTEL26_STARTED: ${{ needs.build_debug_ios_runner.outputs.intel26_started }}
+          INTEL26_BUILT: ${{ needs.build_debug_ios_runner.outputs.intel26_built }}
           ARM64_STARTED: ${{ needs.build_debug_ios_runner.outputs.arm64_started }}
           ARM64_BUILT: ${{ needs.build_debug_ios_runner.outputs.arm64_built }}
         run: |
@@ -351,9 +358,10 @@ jobs:
             fi
           }
           report "Intel (macos-15-intel)" "$INTEL_STARTED" "$INTEL_BUILT"
+          report "Intel (macos-26-intel)" "$INTEL26_STARTED" "$INTEL26_BUILT"
           report "arm64 (macos-15)" "$ARM64_STARTED" "$ARM64_BUILT"
           if [ "$built" = "0" ] && [ "$status" = "0" ]; then
-            echo "::error::GitHub placed neither Mac runner, so the iOS app was not built. Re-run this workflow's failed jobs."
+            echo "::error::GitHub placed none of the Mac runners, so the iOS app was not built. Re-run this workflow's failed jobs."
             status=1
           fi
           exit "$status"
