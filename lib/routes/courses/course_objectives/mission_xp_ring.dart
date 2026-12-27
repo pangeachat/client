@@ -23,7 +23,7 @@ class MissionRingPalette {
   });
 
   /// The two sources' icons, on the Mission card's bar and its two buttons.
-  static const IconData conversationIcon = Icons.chat_bubble;
+  static const IconData conversationIcon = Icons.message;
   static const IconData practiceIcon = Symbols.fitness_center;
 
   factory MissionRingPalette.of(BuildContext context) {

@@ -850,9 +850,6 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                               liveStateByActivity: _liveStateFor,
                               availableParticipants: _availableParticipants,
                               pingedActivityId: _pingedActivityId,
-                              highlightedActivityId: widget.readOnly
-                                  ? null
-                                  : playTarget?.activityId,
                               interactive: !widget.readOnly,
                               courseId: widget.room?.id,
                             ),
