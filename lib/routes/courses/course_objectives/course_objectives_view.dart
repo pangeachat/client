@@ -724,9 +724,8 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                     final ranked = [
                       for (final suggestion in suggested) suggestion.activity,
                     ];
-                    // Play opens the row's first card, and that card carries a
-                    // small "Up next" in Play's colour (#9559), so the two are
-                    // one thing. The row leads with a session the learner is
+                    // Play opens the row's first card (#9559). The row leads
+                    // with a session the learner is
                     // already in, a roleplay's or a discussion's alike — Play
                     // reads "Continue activity" and reopens it, so a started
                     // activity gets finished before a new one starts — then a
