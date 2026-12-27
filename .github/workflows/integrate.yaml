@@ -257,20 +257,41 @@ jobs:
   #     - run: ./flutter/bin/flutter build linux --target-platform linux-${{ matrix.arch }}
   # Pangea#
 
-  build_debug_ios:
+  # The iOS debug build runs on two kinds of GitHub-hosted Mac at once, Intel
+  # and arm64, and `build_debug_ios` below reads the result. GitHub has twice
+  # run short of one kind for days: arm64 in November 2026, then Intel from
+  # 26 December 2026. A job it cannot place ends cancelled after 15 minutes
+  # with no steps run ("not acquired by Runner of type hosted"), which failed
+  # every merge to main while it lasted. Standard runners of both kinds are
+  # free for this public repo and carry the same Xcode 26.3. GitHub keeps
+  # `macos-15-intel` until August 2027; drop that leg before then.
+  build_debug_ios_runner:
+    name: build_debug_ios (${{ matrix.key }})
     environment: staging
-    # Intel, not the arm64 `macos-15`. In November 2026 GitHub mostly failed to
-    # find an arm64 macOS runner for this job ("not acquired by Runner of type
-    # hosted", beside a notice about macOS arm64 capacity), so it ended
-    # cancelled after 15 minutes with no steps run. Standard Intel runners are
-    # free for this public repo and carry the same Xcode 26.3. GitHub keeps
-    # `macos-15-intel` until August 2027; move back to arm64 before then, once
-    # its capacity recovers.
-    runs-on: macos-15-intel
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - key: intel
+            runner: macos-15-intel
+          - key: arm64
+            runner: macos-15
+    runs-on: ${{ matrix.runner }}
+    # A leg GitHub never placed must not fail the run on its own;
+    # `build_debug_ios` decides from the outputs.
+    continue-on-error: true
+    outputs:
+      intel_started: ${{ steps.started.outputs.intel }}
+      intel_built: ${{ steps.built.outputs.intel }}
+      arm64_started: ${{ steps.started.outputs.arm64 }}
+      arm64_built: ${{ steps.built.outputs.arm64 }}
     # Native builds run on main pushes or an explicit validation dispatch,
     # not on every PR push. See ci.instructions.md.
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     steps:
+      # Reaching this step means GitHub placed the leg on a runner.
+      - id: started
+        run: echo "${{ matrix.key }}=true" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
       - run: cat .github/workflows/versions.env >> $GITHUB_ENV
       - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2
@@ -296,3 +317,43 @@ jobs:
         run: ./scripts/configure-firebase-messaging.sh
       - run: flutter pub get
       - run: flutter build ios --no-codesign
+      - id: built
+        run: echo "${{ matrix.key }}=true" >> "$GITHUB_OUTPUT"
+
+  # The iOS debug build's result. It passes when at least one kind of Mac built
+  # the app and no kind that got a runner failed to build it. A leg that never
+  # got a runner is ignored when the other built; a leg that got a runner and
+  # failed is a real break and fails here even when the other passed. When
+  # neither kind got a runner, this fails: the app was not built.
+  build_debug_ios:
+    needs: build_debug_ios_runner
+    if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the two legs
+        env:
+          INTEL_STARTED: ${{ needs.build_debug_ios_runner.outputs.intel_started }}
+          INTEL_BUILT: ${{ needs.build_debug_ios_runner.outputs.intel_built }}
+          ARM64_STARTED: ${{ needs.build_debug_ios_runner.outputs.arm64_started }}
+          ARM64_BUILT: ${{ needs.build_debug_ios_runner.outputs.arm64_built }}
+        run: |
+          status=0
+          built=0
+          report() {
+            if [ "$3" = "true" ]; then
+              echo "$1: built"
+              built=1
+            elif [ "$2" = "true" ]; then
+              echo "::error::$1 got a runner and the iOS build failed on it."
+              status=1
+            else
+              echo "::warning::$1 never got a GitHub runner; no build was attempted on it."
+            fi
+          }
+          report "Intel (macos-15-intel)" "$INTEL_STARTED" "$INTEL_BUILT"
+          report "arm64 (macos-15)" "$ARM64_STARTED" "$ARM64_BUILT"
+          if [ "$built" = "0" ] && [ "$status" = "0" ]; then
+            echo "::error::GitHub placed neither Mac runner, so the iOS app was not built. Re-run this workflow's failed jobs."
+            status=1
+          fi
+          exit "$status"
