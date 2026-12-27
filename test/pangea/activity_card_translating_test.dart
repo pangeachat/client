@@ -4,6 +4,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shimmer/shimmer.dart';
 
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_request.dart';
@@ -180,13 +181,15 @@ void main() {
       required int maxLines,
       bool translating = true,
       double scale = 1,
+      double width = 200,
+      MediaQueryData settings = const MediaQueryData(),
     }) async {
       await pump(
         tester,
         MediaQuery(
-          data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+          data: settings.copyWith(textScaler: TextScaler.linear(scale)),
           child: SizedBox(
-            width: 200,
+            width: width,
             child: TranslatingTitle(
               text,
               translating: translating,
@@ -241,6 +244,58 @@ void main() {
       }
     }
 
+    /// The icon is drawn inside the title's box, not clipped off its end.
+    void expectIconDrawn(WidgetTester tester) {
+      final box = tester.getRect(find.byType(TranslatingTitle));
+      final mark = tester.getRect(icon);
+      expect(box.contains(mark.topLeft), isTrue);
+      expect(box.contains(mark.bottomRight), isTrue);
+    }
+
+    for (final MapEntry(key: name, value: settings) in {
+      'letter spacing': const MediaQueryData(letterSpacingOverride: 6),
+      'word spacing': const MediaQueryData(wordSpacingOverride: 40),
+    }.entries) {
+      testWidgets("the reader's own $name leaves the icon its room", (
+        tester,
+      ) async {
+        // Whole without the setting, so only measuring with it cuts this.
+        await pumpTitle(tester, 'ab cd ef gh', maxLines: 1, settings: settings);
+        expectIconDrawn(tester);
+      });
+    }
+
+    testWidgets('right to left, the icon ends a cut title at the left', (
+      tester,
+    ) async {
+      const hebrew = 'להזמין ארוחת בוקר בבית קפה';
+      await pump(
+        tester,
+        const Directionality(
+          textDirection: TextDirection.rtl,
+          child: SizedBox(
+            width: 200,
+            child: TranslatingTitle(hebrew, translating: true, maxLines: 1),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(shown(tester), endsWith('…'));
+      expectIconDrawn(tester);
+      expect(
+        tester.getCenter(icon).dx,
+        lessThan(tester.getCenter(find.byType(TranslatingTitle)).dx),
+      );
+    });
+
+    testWidgets('with no room for even an ellipsis the icon stands alone', (
+      tester,
+    ) async {
+      await pumpTitle(tester, title, maxLines: 1, width: 24);
+      expect(shown(tester), isEmpty);
+      expectIconDrawn(tester);
+    });
+
     testWidgets('a title that just fills one line is cut, not wrapped', (
       tester,
     ) async {
@@ -250,4 +305,44 @@ void main() {
       expect(tester.getSize(find.byType(TranslatingTitle)).height, 20);
     });
   });
+
+  for (final brightness in Brightness.values) {
+    testWidgets('the dimmed title stays readable, ${brightness.name}', (
+      tester,
+    ) async {
+      late ColorScheme scheme;
+      await tester.pumpWidget(
+        Builder(
+          builder: (context) {
+            final theme = FluffyThemes.buildTheme(context, brightness);
+            scheme = theme.colorScheme;
+            return MaterialApp(
+              theme: theme,
+              localizationsDelegates: L10n.localizationsDelegates,
+              supportedLocales: L10n.supportedLocales,
+              home: const Scaffold(
+                body: TranslatingTitle(title, translating: true, maxLines: 2),
+              ),
+            );
+          },
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+
+      final dimmed = tester
+          .widget<Shimmer>(find.byType(Shimmer))
+          .gradient
+          .colors
+          .first;
+      // The activity page's sheet, and the cards.
+      for (final behind in [scheme.surface, scheme.surfaceContainer]) {
+        final light = [dimmed, behind].map((c) => c.computeLuminance()).toList()
+          ..sort();
+        expect(
+          (light.last + 0.05) / (light.first + 0.05),
+          greaterThanOrEqualTo(4.5),
+        );
+      }
+    });
+  }
 }

@@ -37,7 +37,7 @@ class _TranslatingTitleState extends State<TranslatingTitle>
     with ReduceMotionState {
   /// How far the resting text fades toward the surface, so the passing
   /// highlight, at the title's full colour, shows. It stays readable.
-  static const double _fade = 0.4;
+  static const double _fade = 0.35;
 
   static const double _iconGap = 4.0;
 
@@ -54,9 +54,12 @@ class _TranslatingTitleState extends State<TranslatingTitle>
       locale: Localizations.maybeLocaleOf(context),
       maxLines: widget.maxLines,
     );
-    final measured = MediaQuery.boldTextOf(context)
-        ? style.copyWith(fontWeight: FontWeight.bold)
-        : style;
+    // What [Text] draws with: the reader's own bold and spacing settings.
+    final measured = style.copyWith(
+      fontWeight: MediaQuery.boldTextOf(context) ? FontWeight.bold : null,
+      letterSpacing: MediaQuery.maybeLetterSpacingOverrideOf(context),
+      wordSpacing: MediaQuery.maybeWordSpacingOverrideOf(context),
+    );
 
     painter
       ..text = TextSpan(text: widget.title, style: measured)
@@ -78,7 +81,11 @@ class _TranslatingTitleState extends State<TranslatingTitle>
           ),
         ])
         ..layout(maxWidth: width);
-      return !painter.didExceedMaxLines;
+      if (painter.didExceedMaxLines) return false;
+      // With wide letter spacing a line can count as fitting while the icon
+      // hangs over its end.
+      final icon = painter.inlinePlaceholderBoxes?.lastOrNull;
+      return icon != null && icon.left >= 0 && icon.right <= width;
     }
 
     var title = widget.title;
@@ -91,7 +98,8 @@ class _TranslatingTitleState extends State<TranslatingTitle>
         final middle = (kept + over) ~/ 2;
         fits(cut(middle)) ? kept = middle : over = middle;
       }
-      title = cut(kept);
+      // Too narrow for even the ellipsis: the icon stands alone.
+      title = kept > 0 || fits(cut(0)) ? cut(kept) : '';
     }
     painter.dispose();
     return (title, lines);
