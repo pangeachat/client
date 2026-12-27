@@ -6,6 +6,7 @@ import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/courses/course_objectives/activity_carousel.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_pacing.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_star.dart';
@@ -136,6 +137,7 @@ class ObjectiveSection extends StatelessWidget {
           item: ObjectiveStarData(
             index: index,
             statement: group.objective.objective,
+            translating: group.translating,
             state: satisfied
                 ? ObjectiveStarState.complete
                 : isUpNext
@@ -149,41 +151,31 @@ class ObjectiveSection extends StatelessWidget {
       ),
     );
     // The can-do, then its labels after its text so they never push it
-    // over: the current or completed Mission, and where the class is by the teacher's
-    // due dates — the emphasis in words, so it is never colour alone.
-    final statement = Text.rich(
-      TextSpan(
-        text: group.objective.objective,
-        children: [
-          if (isUpNext)
-            WidgetSpan(
-              alignment: PlaceholderAlignment.middle,
-              child: _SectionBadge(
-                label: L10n.of(context).currentCanDo(CanDoTerm.singular),
-                fill: theme.colorScheme.primary,
-                ink: theme.colorScheme.onPrimary,
-              ),
-            ),
-          if (satisfied)
-            WidgetSpan(
-              alignment: PlaceholderAlignment.middle,
-              child: _SectionBadge(
-                label: L10n.of(context).activityCompleted,
-                fill: theme.pangea.goldFixed,
-                ink: theme.pangea.onGoldFixed,
-              ),
-            ),
-          if (isClassLocation)
-            WidgetSpan(
-              alignment: PlaceholderAlignment.middle,
-              child: _SectionBadge(
-                label: L10n.of(context).classLocation,
-                fill: theme.colorScheme.outlineVariant,
-                ink: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-        ],
-      ),
+    // over: the current or completed Mission, and where the class is by the
+    // teacher's due dates — the emphasis in words, so it is never colour alone.
+    final statement = TranslatingTitle(
+      group.objective.objective,
+      translating: group.translating,
+      trailing: [
+        if (isUpNext)
+          _SectionBadge(
+            label: L10n.of(context).currentCanDo(CanDoTerm.singular),
+            fill: theme.colorScheme.primary,
+            ink: theme.colorScheme.onPrimary,
+          ),
+        if (satisfied)
+          _SectionBadge(
+            label: L10n.of(context).activityCompleted,
+            fill: theme.pangea.goldFixed,
+            ink: theme.pangea.onGoldFixed,
+          ),
+        if (isClassLocation)
+          _SectionBadge(
+            label: L10n.of(context).classLocation,
+            fill: theme.colorScheme.outlineVariant,
+            ink: theme.colorScheme.onSurfaceVariant,
+          ),
+      ],
       style: theme.textTheme.bodyMedium?.copyWith(
         color: headerColor,
         fontWeight: isUpNext ? FontWeight.w500 : null,

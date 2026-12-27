@@ -257,42 +257,143 @@ jobs:
   #     - run: ./flutter/bin/flutter build linux --target-platform linux-${{ matrix.arch }}
   # Pangea#
 
+  # The iOS debug build. GitHub has run short of hosted Macs for days at a time
+  # (arm64 in November 2026; Intel and arm64 together from 26 December 2026,
+  # when a probe of six labels placed only `macos-26-intel`). A job it cannot
+  # place ends cancelled with no steps run, and a cancelled job fails this whole
+  # run even with `continue-on-error`. So the build is not a job here: this job
+  # starts `ios-debug-build.yml` once per kind of Mac and reads the results.
+  #
+  # It passes when at least one kind built the app and no kind that got a
+  # runner failed to build it. A kind that never got a runner is ignored when
+  # another built, and its empty run is deleted so the commit carries no failed
+  # check for a Mac that never arrived. A kind that got a runner and failed is
+  # a real break and fails here even when another passed. When no kind got a
+  # runner, this fails: the app was not built.
+  #
+  # GitHub keeps `macos-15-intel` until August 2027; drop it from the list
+  # before then.
   build_debug_ios:
-    environment: staging
-    # Intel, not the arm64 `macos-15`. In November 2026 GitHub mostly failed to
-    # find an arm64 macOS runner for this job ("not acquired by Runner of type
-    # hosted", beside a notice about macOS arm64 capacity), so it ended
-    # cancelled after 15 minutes with no steps run. Standard Intel runners are
-    # free for this public repo and carry the same Xcode 26.3. GitHub keeps
-    # `macos-15-intel` until August 2027; move back to arm64 before then, once
-    # its capacity recovers.
-    runs-on: macos-15-intel
     # Native builds run on main pushes or an explicit validation dispatch,
     # not on every PR push. See ci.instructions.md.
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      actions: write
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BUILD_SHA: ${{ github.sha }}
+      BUILD_REF: ${{ github.ref_name }}
+      RUNNERS: macos-26-intel macos-15-intel macos-15
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
-      - run: cat .github/workflows/versions.env >> $GITHUB_ENV
-      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          cache: true
-      # Matches the Xcode the TestFlight workflow ships with. When these drift,
-      # CI validates against an SDK the released app is never built with. That
-      # is how connectivity_plus 7.3.1 (iOS 26 SDK, pulled in by livekit_client)
-      # passed every PR and only broke on merge.
-      - name: Use Xcode 26.3
-        run: sudo xcode-select --switch /Applications/Xcode_26.3.app
-      # No `brew install sqlcipher`. The app gets SQLCipher from the CocoaPod
-      # that sqlcipher_flutter_libs depends on, never from Homebrew, and
-      # Homebrew has no Intel macOS bottle for it or for its OpenSSL, so the
-      # install would compile both from source for nothing.
-      - uses: moonrepo/setup-rust@ede6de059f8046a5e236c94046823e2af11ca670 # v1
-        with:
-          cache: false
-      - name: Add Firebase Messaging
-        env:
-          GOOGLE_SERVICES_PLIST: ${{ secrets.GOOGLE_SERVICES_PLIST }}
-        run: ./scripts/configure-firebase-messaging.sh
-      - run: flutter pub get
-      - run: flutter build ios --no-codesign
+      - name: Build on each kind of Mac and read the results
+        run: |
+          set -euo pipefail
+          label="from-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+          for r in $RUNNERS; do
+            gh workflow run ios-debug-build.yml --ref "$BUILD_REF" \
+              -f runner="$r" -f sha="$BUILD_SHA" -f label="$label"
+          done
+
+          # A dispatch does not return its run; find each by its name.
+          run_id() {
+            gh run list --workflow ios-debug-build.yml --limit 50 \
+              --json databaseId,displayTitle \
+              --jq "[.[] | select(.displayTitle == \"iOS debug build on $1 $label\")][0].databaseId // empty"
+          }
+          declare -A id
+          for r in $RUNNERS; do
+            for _ in $(seq 1 20); do
+              id[$r]=$(run_id "$r")
+              [ -n "${id[$r]}" ] && break
+              sleep 6
+            done
+            if [ -z "${id[$r]}" ]; then
+              echo "::error::The iOS debug build on $r was dispatched and its run was not found."
+              exit 1
+            fi
+            echo "$r: run ${id[$r]}"
+          done
+
+          # built | failed (got a runner, did not build) | never (no runner) |
+          # running (on a runner) | waiting (no runner yet)
+          state() {
+            gh api "repos/$GH_REPO/actions/runs/$1/jobs" --jq '
+              (.jobs[0] // {}) as $j
+              | (($j.runner_name // "") != "" or (($j.steps // []) | length) > 0) as $placed
+              | if ($j.status // "queued") == "completed" then
+                  (if $j.conclusion == "success" then "built"
+                   elif $placed then "failed" else "never" end)
+                else (if $placed then "running" else "waiting" end) end'
+          }
+
+          declare -A st
+          deadline=$(( $(date +%s) + 80 * 60 ))
+          while :; do
+            built=0; failed=0; running=0; waiting=0
+            for r in $RUNNERS; do
+              st[$r]=$(state "${id[$r]}")
+              case "${st[$r]}" in
+                built) built=$((built + 1)) ;;
+                failed) failed=$((failed + 1)) ;;
+                running) running=$((running + 1)) ;;
+                waiting) waiting=$((waiting + 1)) ;;
+              esac
+            done
+            echo "$(date -u +%H:%M:%S) built=$built failed=$failed running=$running waiting=$waiting"
+            # Nothing is on a runner and the question is settled: a build
+            # failed, or one built and the rest are only waiting for a Mac.
+            if [ "$running" = 0 ] && { [ "$failed" -gt 0 ] || [ "$built" -gt 0 ] || [ "$waiting" = 0 ]; }; then
+              break
+            fi
+            if [ "$(date +%s)" -gt "$deadline" ]; then
+              echo "::error::Timed out waiting for the iOS debug builds."
+              failed=$((failed + 1))
+              break
+            fi
+            sleep 60
+          done
+
+          # Stop what is still waiting for a Mac, then remove the runs that
+          # never got one. A run that reached a runner is always kept.
+          for r in $RUNNERS; do
+            if [ "${st[$r]}" = waiting ] || [ "${st[$r]}" = running ]; then
+              gh run cancel "${id[$r]}" || true
+            fi
+          done
+          for r in $RUNNERS; do
+            if [ "${st[$r]}" = waiting ]; then
+              for _ in $(seq 1 20); do
+                [ "$(gh run view "${id[$r]}" --json status --jq .status)" = completed ] && break
+                sleep 6
+              done
+              # It may have reached a runner in the moment before the cancel.
+              st[$r]=$(state "${id[$r]}")
+            fi
+          done
+
+          status=0
+          built=0
+          for r in $RUNNERS; do
+            case "${st[$r]}" in
+              built)
+                echo "$r: built (run ${id[$r]})"
+                built=1 ;;
+              never)
+                echo "::warning::$r never got a GitHub runner; no build was attempted on it."
+                gh run delete "${id[$r]}" || echo "Could not delete the empty run ${id[$r]}."
+                ;;
+              *)
+                echo "::error::$r got a runner and the iOS build did not finish on it (run ${id[$r]}, ${st[$r]})."
+                status=1 ;;
+            esac
+          done
+          if [ "$built" = 0 ] && [ "$status" = 0 ]; then
+            echo "::error::GitHub placed none of the Mac runners, so the iOS app was not built. Re-run this job."
+            status=1
+          fi
+          exit "$status"

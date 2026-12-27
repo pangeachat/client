@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'package:async/async.dart';
 import 'package:go_router/go_router.dart';
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Result;
 import 'package:scroll_to_index/scroll_to_index.dart';
 
 import 'package:fluffychat/config/app_config.dart';
@@ -24,6 +25,7 @@ import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
+import 'package:fluffychat/features/quests/repo/pending_translation_reread.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
@@ -53,34 +55,10 @@ class CourseMissions {
   const CourseMissions({required this.room, required this.groups});
 
   /// Every joined course whose outline resolves, in the client's order.
-  static Future<List<CourseMissions>> load(Client client) async {
-    final courses = <CourseMissions>[];
-    for (final room in client.joinedCourseRooms) {
-      final questId = room.coursePlan?.uuid;
-      if (questId == null) continue;
-      // Read as the course page reads it, with the course's own copy: a
-      // Can-Do a teacher added is only listed when asked for.
-      final rules = room.courseListRules;
-      final outline = (await QuestRepo.outline(
-        questId,
-        courseRoomId: room.id,
-        courseLoIds: rules.missions?.allLoIds ?? const {},
-        copyRevision: rules.revision,
-        activityIds: rules.activityIds,
-      )).result;
-      // silent-ok: a course whose outline fails is reported where it loads
-      // (reportCourseOutlineFailure, once per room per session); this page
-      // lists what resolved and leaves that course's sessions to the tail.
-      if (outline == null) continue;
-      courses.add(
-        CourseMissions(
-          room: room,
-          groups: objectiveGroupsWithActivities(outline.forRules(rules).groups),
-        ),
-      );
-    }
-    return courses;
-  }
+  static Future<List<CourseMissions>> load(Client client) async => [
+    for (final read in await CourseMissionsLoader._readAll(client))
+      read.shown(translating: false),
+  ];
 
   /// [courses] as the page lists them: only those in the learner's current
   /// language, since XP is kept per language and another language's Missions
@@ -125,6 +103,105 @@ class CourseMissions {
   }
 }
 
+/// One joined course's outline as read, with what it was asked with.
+class _CourseRead {
+  final Room room;
+  final String questId;
+  final CourseListRules rules;
+  QuestOutline listing;
+
+  _CourseRead(this.room, this.questId, this.rules, this.listing);
+
+  Future<Result<QuestOutline>> again() => QuestRepo.rereadOutline(
+    questId,
+    courseRoomId: room.id,
+    courseLoIds: rules.missions?.allLoIds ?? const {},
+    copyRevision: rules.revision,
+    activityIds: rules.activityIds,
+  );
+
+  CourseMissions shown({required bool translating}) {
+    return CourseMissions(
+      room: room,
+      groups: [
+        for (final group in objectiveGroupsWithActivities(
+          listing.forRules(rules).groups,
+        ))
+          translating && group.objective.translationPending
+              ? group.withActivities(group.activities, translating: true)
+              : group,
+      ],
+    );
+  }
+}
+
+/// [CourseMissions.load] for an open page: null until the courses are read,
+/// then read again while a Can-Do's translation is on its way.
+class CourseMissionsLoader extends ValueNotifier<List<CourseMissions>?> {
+  CourseMissionsLoader(Client client) : super(null) {
+    _load(client);
+  }
+
+  List<_CourseRead> _reads = const [];
+  final Map<_CourseRead, PendingTranslationReread<QuestOutline>> _rereads = {};
+  bool _disposed = false;
+
+  static Future<List<_CourseRead>> _readAll(Client client) async {
+    final reads = <_CourseRead>[];
+    for (final room in client.joinedCourseRooms) {
+      final questId = room.coursePlan?.uuid;
+      if (questId == null) continue;
+      // Read as the course page reads it, with the course's own copy: a
+      // Can-Do a teacher added is only listed when asked for.
+      final rules = room.courseListRules;
+      final listing = (await QuestRepo.outline(
+        questId,
+        courseRoomId: room.id,
+        courseLoIds: rules.missions?.allLoIds ?? const {},
+        copyRevision: rules.revision,
+        activityIds: rules.activityIds,
+      )).result;
+      // silent-ok: a course whose outline fails is reported where it loads
+      // (reportCourseOutlineFailure, once per room per session); this page
+      // lists what resolved and leaves that course's sessions to the tail.
+      if (listing == null) continue;
+      reads.add(_CourseRead(room, questId, rules, listing));
+    }
+    return reads;
+  }
+
+  Future<void> _load(Client client) async {
+    final reads = await _readAll(client);
+    if (_disposed) return;
+    _reads = reads;
+    for (final read in reads) {
+      _rereads[read] = PendingTranslationReread<QuestOutline>(
+        read: read.again,
+        pendingCount: (listing) => listing.canDosPending.length,
+        onRead: (listing) {
+          read.listing = listing;
+          _show();
+        },
+      )..follow(read.listing);
+    }
+    _show();
+  }
+
+  void _show() => value = [
+    for (final read in _reads)
+      read.shown(translating: _rereads[read]!.isActive),
+  ];
+
+  @override
+  void dispose() {
+    _disposed = true;
+    for (final reread in _rereads.values) {
+      reread.cancel();
+    }
+    super.dispose();
+  }
+}
+
 /// The Learning Objectives page (#9436, formerly Stars): the learner's
 /// Missions across their joined courses, each a tile with its XP ring that
 /// opens its detail page. Sessions outside every joined course's plan close
@@ -140,11 +217,21 @@ class ActivityArchive extends StatefulWidget {
 }
 
 class _ActivityArchiveState extends State<ActivityArchive> {
-  /// Loaded once per page: the outline reads are cached, and a new future per
-  /// build would flicker the list on every analytics update.
-  late final Future<List<CourseMissions>> _courses = CourseMissions.load(
-    Matrix.of(context).client,
-  );
+  /// One per page: a new one per build would flicker the list on every
+  /// analytics update.
+  late final CourseMissionsLoader _courses;
+
+  @override
+  void initState() {
+    super.initState();
+    _courses = CourseMissionsLoader(Matrix.of(context).client);
+  }
+
+  @override
+  void dispose() {
+    _courses.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -207,15 +294,15 @@ class _ActivityArchiveState extends State<ActivityArchive> {
                           withScrolling: false,
                           padding: .fromLTRB(32, 0, 32, 48),
                           addVerticalPadding: false,
-                          child: FutureBuilder(
-                            future: _courses,
-                            builder: (context, snapshot) =>
+                          child: ValueListenableBuilder(
+                            valueListenable: _courses,
+                            builder: (context, courses, _) =>
                                 ValueListenableBuilder(
                                   valueListenable:
                                       QuestObjectivesLoader.sharedProgression,
                                   builder: (context, progression, _) =>
                                       _ObjectiveList(
-                                        courses: snapshot.data ?? const [],
+                                        courses: courses ?? const [],
                                         progression: progression,
                                         archive: archive,
                                         selectedRoomId: selectedRoomId,

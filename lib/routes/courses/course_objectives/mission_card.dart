@@ -8,6 +8,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/pangea/common/widgets/bold_tonal_button.dart';
 import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_pacing.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_play_button.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_xp_bar.dart';
@@ -108,6 +109,7 @@ class MissionCard extends StatelessWidget {
       targetId: languageTargetId,
       child: _MissionLink(
         statement: group.objective.objective,
+        translating: group.translating,
         onTap: onDetails,
       ),
     );
@@ -390,17 +392,23 @@ class _SwitchLanguageLine extends StatelessWidget {
 /// with a hover and press wash. Plain text when [onTap] is null.
 class _MissionLink extends StatelessWidget {
   final String statement;
+  final bool translating;
   final VoidCallback? onTap;
 
-  const _MissionLink({required this.statement, required this.onTap});
+  const _MissionLink({
+    required this.statement,
+    required this.translating,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     final onTap = this.onTap;
     final content = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 6.0),
-      child: Text(
+      child: TranslatingTitle(
         statement,
+        translating: translating,
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.titleMedium?.copyWith(height: 1.3),
       ),

@@ -57,7 +57,10 @@ class ObjectiveStar extends StatelessWidget {
       if (item.classLocation) l10n.classLocation,
       if (item.pinged) l10n.pingedLabel,
     ].join(', ');
-    return '$status: ${item.statement}';
+    return [
+      '$status: ${item.statement}',
+      if (item.translating) l10n.translatingLabel,
+    ].join(', ');
   }
 
   @override

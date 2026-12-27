@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import 'package:shimmer/shimmer.dart';
@@ -5,16 +7,23 @@ import 'package:shimmer/shimmer.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/reduce_motion.dart';
 
-/// An activity's title. While [translating], the text is still the original and
-/// its translation is on its way: the text shimmers and a translate icon ends
-/// it, on the lines the title takes without one. A title with no room for the
-/// icon is cut short to make it. A learner who asked for reduced motion gets
-/// the icon alone.
+/// An activity's title or a Can-Do's statement. While [translating], the text
+/// is still the original and its translation is on its way: the text shimmers
+/// and a translate icon ends it, on the lines the title takes without one. A
+/// title with no room for the icon is cut short to make it. A learner who
+/// asked for reduced motion gets the icon alone.
 class TranslatingTitle extends StatefulWidget {
   final String title;
   final bool translating;
   final TextStyle? style;
-  final int maxLines;
+  final TextAlign? textAlign;
+
+  /// Null for as many lines as the title takes.
+  final int? maxLines;
+
+  /// Drawn after the title, in its line where they fit, and never part of the
+  /// shimmer.
+  final List<Widget> trailing;
 
   /// Whether a screen reader announces the wait as it begins. Off by default: a
   /// course shows one on every card.
@@ -23,8 +32,10 @@ class TranslatingTitle extends StatefulWidget {
   const TranslatingTitle(
     this.title, {
     required this.translating,
-    required this.maxLines,
+    this.maxLines,
+    this.trailing = const [],
     this.style,
+    this.textAlign,
     this.announced = false,
     super.key,
   });
@@ -67,7 +78,8 @@ class _TranslatingTitleState extends State<TranslatingTitle>
     painter
       ..text = TextSpan(text: widget.title, style: measured)
       ..layout(maxWidth: width);
-    final lines = painter.computeLineMetrics().length.clamp(1, widget.maxLines);
+    final taken = max(1, painter.computeLineMetrics().length);
+    final lines = min(taken, widget.maxLines ?? taken);
 
     bool fits(String title) {
       painter
@@ -113,55 +125,95 @@ class _TranslatingTitleState extends State<TranslatingTitle>
   @override
   Widget build(BuildContext context) {
     if (!widget.translating) {
-      return Text(
-        widget.title,
+      return Text.rich(
+        TextSpan(text: widget.title, children: _trailing(shown: true)),
         style: widget.style,
+        textAlign: widget.textAlign,
         maxLines: widget.maxLines,
-        overflow: TextOverflow.ellipsis,
+        overflow: widget.maxLines == null ? null : TextOverflow.ellipsis,
       );
     }
 
     final scheme = Theme.of(context).colorScheme;
     final style = DefaultTextStyle.of(context).style.merge(widget.style);
     final color = style.color ?? scheme.onSurface;
+    final label = '${widget.title}, ${L10n.of(context).translatingLabel}';
+    final still = reduceMotion;
+
+    /// The title and icon in [ink], with [trailing] after them, there or only
+    /// its room.
+    Widget layer(
+      (String, int) fitted, {
+      required Color ink,
+      required bool withTrailing,
+      String? semanticsLabel,
+    }) => Text.rich(
+      TextSpan(
+        text: fitted.$1,
+        semanticsLabel: semanticsLabel,
+        children: [
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(start: _iconGap),
+              child: Icon(Icons.translate, size: style.fontSize, color: ink),
+            ),
+          ),
+          ..._trailing(shown: withTrailing),
+        ],
+      ),
+      style: (widget.style ?? const TextStyle()).copyWith(color: ink),
+      textAlign: widget.textAlign,
+      maxLines: widget.trailing.isEmpty ? fitted.$2 : null,
+    );
+
+    Widget shimmering(Widget child) => still
+        ? child
+        : Shimmer.fromColors(
+            baseColor: Color.lerp(color, scheme.surface, _fade)!,
+            highlightColor: color,
+            child: child,
+          );
+
     final text = LayoutBuilder(
       builder: (context, constraints) {
-        final (title, lines) = _fitted(context, style, constraints.maxWidth);
-        return Text.rich(
-          TextSpan(
-            text: title,
-            children: [
-              WidgetSpan(
-                alignment: PlaceholderAlignment.middle,
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.only(start: _iconGap),
-                  child: Icon(
-                    Icons.translate,
-                    size: style.fontSize,
-                    color: color,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          style: widget.style,
-          maxLines: lines,
+        final fitted = _fitted(context, style, constraints.maxWidth);
+        if (widget.trailing.isEmpty) {
+          return shimmering(layer(fitted, ink: color, withTrailing: false));
+        }
+        // The shimmer recolours all it covers, so the trailing widgets are
+        // drawn over it, by a copy of the same lines with unseen text.
+        return Stack(
+          children: [
+            ExcludeSemantics(
+              child: shimmering(layer(fitted, ink: color, withTrailing: false)),
+            ),
+            layer(
+              fitted,
+              ink: Colors.transparent,
+              withTrailing: true,
+              semanticsLabel: label,
+            ),
+          ],
         );
       },
     );
+    if (widget.trailing.isNotEmpty) return text;
 
     return Semantics(
       container: widget.announced,
       liveRegion: widget.announced,
-      label: '${widget.title}, ${L10n.of(context).translatingLabel}',
+      label: label,
       excludeSemantics: true,
-      child: reduceMotion
-          ? text
-          : Shimmer.fromColors(
-              baseColor: Color.lerp(color, scheme.surface, _fade)!,
-              highlightColor: color,
-              child: text,
-            ),
+      child: text,
     );
   }
+
+  List<InlineSpan> _trailing({required bool shown}) => [
+    for (final widget in widget.trailing)
+      WidgetSpan(
+        alignment: PlaceholderAlignment.middle,
+        child: Visibility.maintain(visible: shown, child: widget),
+      ),
+  ];
 }

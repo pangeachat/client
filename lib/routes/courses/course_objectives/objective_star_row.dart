@@ -14,6 +14,9 @@ class ObjectiveStarData {
   /// Its 1-based place in the plan, said in its accessible name only.
   final int index;
   final String statement;
+
+  /// [statement] is still the original and its translation is on its way.
+  final bool translating;
   final ObjectiveStarState state;
 
   /// The Mission's XP over its threshold, for its accessible name (#9559);
@@ -39,6 +42,7 @@ class ObjectiveStarData {
     required this.index,
     required this.statement,
     required this.state,
+    this.translating = false,
     this.xp,
     this.selected = false,
     this.classLocation = false,

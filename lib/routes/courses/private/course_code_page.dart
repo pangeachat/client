@@ -44,17 +44,15 @@ class CourseCodePage extends StatefulWidget {
     return previous?.trim() != code;
   }
 
-  /// Whether the code join may run. A seat invitation link opens its
-  /// invitation first: a Protected course asks an existing account before it
-  /// manages it, and the code join would make the account managed without
-  /// asking (managed-accounts.instructions.md). False when the student did
-  /// not consent.
-  static Future<bool> mayJoinByCode({
+  /// Opens the seat invitation a link carried before its code join runs, so
+  /// the student is in the course through the invitation. The join runs next
+  /// whatever the invitation answered. A typed code opens nothing.
+  static Future<void> openInvitationBeforeJoin({
     required bool inbound,
-    required Future<bool> Function() openInvitation,
+    required Future<void> Function() openInvitation,
   }) async {
-    if (!inbound || !PendingClaimsFlow.hasPendingClaim) return true;
-    return openInvitation();
+    if (!inbound || !PendingClaimsFlow.hasPendingClaim) return;
+    await openInvitation();
   }
 
   @override
@@ -124,17 +122,11 @@ class CourseCodePageState extends State<CourseCodePage> {
     }
 
     final client = Matrix.of(context).client;
-    final mayJoin = await CourseCodePage.mayJoinByCode(
+    await CourseCodePage.openInvitationBeforeJoin(
       inbound: consumeInboundCode,
       openInvitation: pendingClaimsFlowFor(context, client).consumeInvitation,
     );
     if (!mounted) return;
-    if (!mayJoin) {
-      // Consume, then hop, in one tick (#7579).
-      _consumeInboundCode();
-      context.go(WorkspaceNav.clearAll());
-      return;
-    }
     final result = await SpaceCodeController.joinSpaceWithCode(
       _code,
       context: context,
