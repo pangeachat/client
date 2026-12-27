@@ -212,7 +212,15 @@ class ActivitySessionStartView extends StatelessWidget {
                 ),
               ),
             ),
-            actions: [_PageMenuButton(page: controller)],
+            // The menu sits as far from the right edge as the close button does
+            // from the left, instead of at the theme's per-width padding.
+            actionsPadding: const EdgeInsets.only(right: 4.0),
+            actions: [
+              SizedBox(
+                width: 48.0,
+                child: Center(child: _PageMenuButton(page: controller)),
+              ),
+            ],
           ),
           body: _withActivityCall(
             controller,
@@ -478,7 +486,7 @@ class _ActivityStartCreditRow extends StatelessWidget {
 
     return Container(
       color: theme.colorScheme.surface,
-      padding: const EdgeInsets.fromLTRB(12.0, 0.0, 16.0, 8.0),
+      padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 8.0),
       child: Row(
         children: [
           // An activity whose read path carries no owner credits nobody: the

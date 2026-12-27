@@ -5,7 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/features/languages/context_language_switch_target.dart';
 import 'package:fluffychat/features/languages/language_flag_chip.dart';
+import 'package:fluffychat/pangea/common/widgets/content_creator_chip.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_rating_meter.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_sessions_start_view.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/widgets/activity_star_row.dart';
 import 'start_page_harness.dart';
@@ -67,6 +69,29 @@ void main() {
     expect(find.text('Waiter'), findsOneWidget);
     expect(find.byType(ActivityStarRow), findsNothing);
   });
+
+  for (final width in [390.0, 1100.0]) {
+    testWidgets('the title and credit rows are inset alike on both sides at '
+        '$width wide', (tester) async {
+      tester.view.physicalSize = Size(width, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await h.openStartPage(tester, twoSeatId);
+      final page = tester.getRect(find.byType(ActivitySessionStartView));
+      final close = tester.getCenter(
+        find.descendant(
+          of: find.byType(AppBar),
+          matching: find.byIcon(Icons.close),
+        ),
+      );
+      final menu = tester.getCenter(find.byIcon(Icons.more_vert));
+      expect(page.right - menu.dx, close.dx - page.left);
+
+      final credit = tester.getRect(find.byType(ContentCreatorChip));
+      final rating = tester.getRect(find.byType(ActivityRatingMeter));
+      expect(page.right - rating.right, credit.left - page.left);
+    });
+  }
 
   testWidgets('on a short page the role names show without scrolling', (
     tester,

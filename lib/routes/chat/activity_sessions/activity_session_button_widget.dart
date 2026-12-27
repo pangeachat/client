@@ -62,7 +62,7 @@ class ActivitySessionButtons extends StatelessWidget {
     if (compact) {
       return _ReportsCtaHeight(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12.0, 4.0, 8.0, 12.0),
+          padding: const EdgeInsets.fromLTRB(12.0, 4.0, 12.0, 12.0),
           child: _SessionCTAButtons(sessionController, compact: compact),
         ),
       );
