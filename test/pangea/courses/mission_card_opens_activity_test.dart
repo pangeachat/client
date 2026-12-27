@@ -183,6 +183,7 @@ void main() {
     bool discussionB1 = false,
     bool roleplayB2 = false,
     List<String> sessionRoomIds = const [],
+    void Function(String missionId)? onSelectMission,
   }) async {
     tester.view.physicalSize = const Size(1280, 1600);
     tester.view.devicePixelRatio = 1.0;
@@ -207,6 +208,7 @@ void main() {
                 room: room,
                 suggestedOnly: missionCard,
                 missionId: missionId,
+                onSelectMission: onSelectMission,
                 shrinkWrap: missionCard,
                 objectivesProvider: loader,
               ),
@@ -254,6 +256,28 @@ void main() {
   }
 
   final course = 'c=${Uri.encodeComponent(spaceId)}&left=course';
+
+  testWidgets('the card\'s arrows show the Mission beside it, and stop at '
+      'both ends', (tester) async {
+    String? shown;
+    for (final (missionId, live, neighbour, dead) in [
+      ('lo-1', 'Next', 'lo-2', 'Previous'),
+      ('lo-2', 'Previous', 'lo-1', 'Next'),
+    ]) {
+      await pumpList(
+        tester,
+        location: '/?$course',
+        missionCard: true,
+        missionId: missionId,
+        onSelectMission: (id) => shown = id,
+      );
+      shown = null;
+      await tester.tap(find.byTooltip(dead), warnIfMissed: false);
+      expect(shown, isNull);
+      await tester.tap(find.byTooltip(live));
+      expect(shown, neighbour);
+    }
+  });
 
   testWidgets('with no Mission picked, the activity\'s own Mission rides the '
       'URL', (tester) async {
@@ -320,7 +344,7 @@ void main() {
   });
 
   testWidgets('a joined discussion leads the Mission\'s row like any session '
-      'the learner is in: Play continues it, and its close returns to the '
+      'the learner is in: Conversation continues it, and its close returns to the '
       'card', (tester) async {
     final discussion = discussionRoom(
       client,
@@ -340,7 +364,7 @@ void main() {
 
     final cards = find.byType(ActivitySuggestionCard);
     expect(cards, findsNWidgets(2));
-    expect(find.text('Continue activity'), findsOneWidget);
+    expect(find.byTooltip(RegExp('^Continue activity: ')), findsOneWidget);
     // The joined discussion first, then the roleplay listed ahead of it.
     expect(
       tester.getTopLeft(find.text('The Market')).dx,
@@ -348,7 +372,7 @@ void main() {
     );
 
     await tester.tap(find.byType(MissionPlayButton));
-    // The pressable plays its press before it calls Play.
+    // The pressable plays its press before it calls back.
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pump(const Duration(milliseconds: 500));
     final uri = router.routerDelegate.currentConfiguration.uri;

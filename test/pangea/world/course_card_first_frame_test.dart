@@ -21,7 +21,7 @@ import 'package:fluffychat/routes/chat/chat_details/course_overview/course_parti
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
-import 'package:fluffychat/routes/courses/course_objectives/objective_progress_circles.dart';
+import 'package:fluffychat/routes/courses/course_objectives/objective_star_row.dart';
 import 'package:fluffychat/routes/world/left_panel/course_card_reveal.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_close_button.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -34,7 +34,7 @@ import '../settle_participants.dart';
 
 /// #10221 — opening the course card from its collapsed bar mounts the card
 /// over the course the bar just read. While the card starts to grow, all it
-/// shows is its peek: the bar's own body, the Can-Do circles. The card's
+/// shows is its peek: the bar's own body, the Can-Do stars. The card's
 /// first frame must draw them as the bar's last frame did; an empty row
 /// there blinks the circles at the start of every expand.
 
@@ -183,12 +183,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 16));
     }
 
-    final peekCircles = find.descendant(
+    final peekStars = find.descendant(
       of: find.byType(CoursePeekProgressBar),
-      matching: find.byType(ObjectiveProgressCircles),
+      matching: find.byType(ObjectiveStarRow),
     );
     expect(
-      tester.widget<ObjectiveProgressCircles>(peekCircles).items,
+      tester.widget<ObjectiveStarRow>(peekStars).items,
       hasLength(2),
       reason: 'the incoming card must not draw an empty row',
     );

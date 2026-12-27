@@ -11,7 +11,7 @@ import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_header_actions.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
-import 'package:fluffychat/routes/courses/course_objectives/objective_progress_circles.dart';
+import 'package:fluffychat/routes/courses/course_objectives/objective_star_row.dart';
 import 'package:fluffychat/routes/world/left_panel/floor_chevron.dart';
 import 'package:fluffychat/routes/world/panel_header.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
@@ -64,18 +64,18 @@ class CourseContextBar extends StatefulWidget {
     super.key,
   });
 
-  /// The space under the progress bar, closing the card at the height the
-  /// track needs to breathe.
+  /// The space under the stars, closing the card at the height they
+  /// need to breathe.
   static const double bottomInset = 6.0;
 
   /// The bar's height on wide, stated from its parts: the panel header, the
-  /// card body's top inset, the progress track, and [bottomInset]. The course
+  /// card body's top inset, the stars and name, and [bottomInset]. The course
   /// card's reveal starts and ends at exactly this ([CourseCardReveal]), which
   /// is what lets the bar take over from the card without a visible jump.
   static const double height =
       PanelHeader.wideHeight +
       SpaceDetailsContent.bodyTopInset +
-      ObjectiveProgressCircles.labelledHeight +
+      ObjectiveStarRow.collapsedHeight +
       bottomInset;
 
   @override

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:14.863391",
+    "@@last_modified": "2026-12-27 12:49:50.155395",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -9921,7 +9921,6 @@
     "practiceCanDo": "இந்த {canDo}ஐப் பயிற்சி செய்யுங்கள்",
     "canDoCircleComplete": "{canDo} {index}: முடிந்தது",
     "canDoCircleUpNext": "{canDo} {index}: அடுத்து",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "இந்த {canDo} {language} இல் உள்ள ஒரு பாடத்திட்டத்திலிருந்து வந்தது. நீங்கள் {language}ஐக் கற்கும்போது மட்டுமே இதில் உங்கள் முன்னேற்றம் கணக்கிடப்படும்.",
     "canDoLanguageMismatchDesc": "இந்த {canDo} {language} இல் உள்ள ஒரு பாடத்திட்டத்திலிருந்து வந்தது. உங்கள் இலக்கு மொழியை {language}க்கு மாற்றவா?",
     "noCanDoActivitiesYet": "இந்த {canDo}க்கான எந்தச் செயலையும் நீங்கள் இன்னும் முடிக்கவில்லை. உங்கள் பாடத்திட்டத்திலிருந்து ஒன்றைத் தொடங்குங்கள்.",
@@ -10186,5 +10185,6 @@
     "emailLoadErrorTitle": "உங்கள் மின்னஞ்சல் அமைப்புகளை எங்களால் ஏற்ற முடியவில்லை",
     "emailLoadErrorBody": "உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
     "writingAssistanceChoicesDescription": "Pangea Chat உங்கள் செய்தியைத் திருத்துவது அல்லது மொழிபெயர்ப்பது மட்டுமல்ல. அது உங்களுக்குத் தேர்வுகளை வழங்குகிறது. சில சரியானவை, சில தவறானவை, சில சமயங்களில் ஒன்றுக்கு மேற்பட்டவை சரியானவை.",
-    "translatingLabel": "மொழிபெயர்க்கிறது…"
+    "translatingLabel": "மொழிபெயர்க்கிறது…",
+    "missionConversation": "உரையாடல்"
 }

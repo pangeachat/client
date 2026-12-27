@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:17.737415",
+    "@@last_modified": "2026-12-27 12:49:50.860024",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -9935,7 +9935,6 @@
     "practiceCanDo": "練習此{canDo}",
     "canDoCircleComplete": "{canDo} {index}：已完成",
     "canDoCircleUpNext": "{canDo} {index}：即將進行",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "此{canDo}來自{language}課程。您在其中取得的進度僅在您學習{language}時才算數。",
     "canDoLanguageMismatchDesc": "此{canDo}來自{language}課程。要將您的目標語言切換為{language}嗎？",
     "noCanDoActivitiesYet": "您尚未完成此{canDo}的活動。請從您的課程中開始一個。",
@@ -10200,5 +10199,6 @@
     "emailLoadErrorTitle": "我們無法載入您的電子郵件設定",
     "emailLoadErrorBody": "檢查您的連線並重試。",
     "writingAssistanceChoicesDescription": "Pangea Chat 不僅會更正或翻譯您的訊息，它還會提供多種選擇。有些是正確的，有些是錯誤的，有時甚至有多個正確答案。",
-    "translatingLabel": "翻譯中…"
+    "translatingLabel": "翻譯中…",
+    "missionConversation": "對話"
 }

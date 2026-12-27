@@ -277,10 +277,10 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
 
   /// The collapsed peek height for a course sheet (the only cavity that peeks).
   /// Sized to the course card's compact form — the drag handle, the card's
-  /// header and its labelled Mission circles — so the collapsed default shows
+  /// header and its Mission stars with the shown one's name — so the collapsed default shows
   /// the course identity and its Missions. The body this leaves the card stays
   /// just under the card's compact threshold (`_kCompactCardMaxHeight` in
-  /// space_details_content.dart), so the card renders only the circles and
+  /// space_details_content.dart), so the card renders only the stars and
   /// never overflows; its sections slide in as the learner drags up (#7597).
   static const double _peekHeight = 172.0;
   static const Duration _animationDuration = Duration(milliseconds: 240);

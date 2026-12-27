@@ -11,15 +11,15 @@ import 'package:fluffychat/features/quests/models/learning_objective_model.dart'
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/routes/courses/course_objectives/objective_circle.dart';
-import 'package:fluffychat/routes/courses/course_objectives/objective_progress_circles.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_section.dart';
+import 'package:fluffychat/routes/courses/course_objectives/objective_star.dart';
+import 'package:fluffychat/routes/courses/course_objectives/objective_star_row.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 
 /// The three Mission-header states of the full course plan (#8874): the
 /// current Mission wears a "Current mission" label and the primary accent
-/// (#9559), a complete Mission shows the gold star it earned and mutes its
-/// text, and every other Mission stays plain. The class location wears its
+/// (#9559), a complete Mission wears a "Completed" label, shows the gold star
+/// it earned and mutes its text, and every other Mission stays plain. The class location wears its
 /// own label beside it. Pinned because the state used to be a single colour
 /// swap nobody could see.
 void main() {
@@ -30,6 +30,7 @@ void main() {
   const objectiveText = 'Can ask for directions.';
   const upNextLabel = 'Current Can-Do';
   const classLabel = 'Class location';
+  const completeLabel = 'Completed';
 
   ActivityPlanModel plan() => ActivityPlanModel(
     req: ActivityPlanRequest(
@@ -120,10 +121,9 @@ void main() {
   Color? colorOf(WidgetTester tester, String text) =>
       tester.widget<Text>(find.textContaining(text)).style?.color;
 
-  /// The Mission's circle in the header (#9559): its number, or its star
-  /// once complete.
-  ObjectiveCircleState headerCircle(WidgetTester tester) =>
-      tester.widget<ObjectiveCircle>(find.byType(ObjectiveCircle)).item.state;
+  /// The Mission's star in the header (#9559).
+  ObjectiveStarState headerStar(WidgetTester tester) =>
+      tester.widget<ObjectiveStar>(find.byType(ObjectiveStar)).item.state;
 
   group('Mission header states', () {
     testWidgets('the Up-next Mission says so in words and wears the accent', (
@@ -141,8 +141,8 @@ void main() {
 
       expect(find.text(upNextLabel), findsOneWidget);
       expect(colorOf(tester, objectiveText), scheme(tester).primary);
-      // The current Mission's circle, not yet its star.
-      expect(headerCircle(tester), ObjectiveCircleState.current);
+      // The current Mission's star, not yet gold.
+      expect(headerStar(tester), ObjectiveStarState.current);
     });
 
     testWidgets('the label survives the narrow (phone) header layout', (
@@ -178,7 +178,7 @@ void main() {
       expect(find.text(classLabel), findsOneWidget);
     });
 
-    testWidgets('a complete Mission earns its gold star and mutes its text', (
+    testWidgets('a complete Mission says so in words and earns its gold star', (
       tester,
     ) async {
       await pumpAt(
@@ -191,7 +191,8 @@ void main() {
         ),
       );
 
-      expect(headerCircle(tester), ObjectiveCircleState.complete);
+      expect(find.text(completeLabel), findsOneWidget);
+      expect(headerStar(tester), ObjectiveStarState.complete);
       expect(colorOf(tester, objectiveText), scheme(tester).onSurfaceVariant);
       expect(find.text(upNextLabel), findsNothing);
     });
@@ -208,7 +209,8 @@ void main() {
       );
 
       expect(find.text(upNextLabel), findsNothing);
-      expect(headerCircle(tester), ObjectiveCircleState.later);
+      expect(find.text(completeLabel), findsNothing);
+      expect(headerStar(tester), ObjectiveStarState.later);
       // Plain bodyMedium — no accent, no muting.
       expect(
         colorOf(tester, objectiveText),

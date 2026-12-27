@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-24 19:15:15.284589",
+    "@@last_modified": "2026-12-27 12:49:50.335329",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Ин {canDo}-ро машқ кунед",
     "canDoCircleComplete": "{canDo} {index}: анҷом ёфт",
     "canDoCircleUpNext": "{canDo} {index}: навбатӣ",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Ин {canDo} аз курси {language} аст. Пешрафти шумо дар он танҳо ҳангоми омӯзиши {language} ҳисоб карда мешавад.",
     "canDoLanguageMismatchDesc": "Ин {canDo} аз курси {language} аст. Забони мақсади худро ба {language} иваз кунед?",
     "noCanDoActivitiesYet": "Шумо ҳанӯз барои ин {canDo} ягон фаъолиятро анҷом надодаед. Якеро аз курси худ оғоз кунед.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Мо танзимоти почтаи электронии шуморо бор карда натавонистем",
     "emailLoadErrorBody": "Пайвасти худро тафтиш кунед ва дубора кӯшиш кунед.",
     "writingAssistanceChoicesDescription": "Pangea Chat на танҳо паёми шуморо ислоҳ ё тарҷума мекунад. Он ба шумо интихобҳо медиҳад. Баъзеи онҳо дуруст ва баъзеи онҳо нодурустанд ва баъзан зиёда аз якто дуруст аст.",
-    "translatingLabel": "Тарҷума мешавад…"
+    "translatingLabel": "Тарҷума мешавад…",
+    "missionConversation": "Сӯҳбат"
 }

@@ -3051,7 +3051,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-24 19:15:10.058842",
+    "@@last_modified": "2026-12-27 12:49:46.997423",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10455,7 +10455,6 @@
     "practiceCanDo": "Cleachtaigh an {canDo} seo",
     "canDoCircleComplete": "{canDo} {index}: críochnaithe",
     "canDoCircleUpNext": "{canDo} {index}: an chéad cheann eile",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Tá an {canDo} seo ó chúrsa i {language}. Ní áirítear do dhul chun cinn air ach amháin nuair atá tú ag foghlaim {language}.",
     "canDoLanguageMismatchDesc": "Tá an {canDo} seo ó chúrsa i {language}. Athraigh do sprioc-theanga go {language}?",
     "noCanDoActivitiesYet": "Níl gníomhaíocht críochnaithe agat don {canDo} seo fós. Tosaigh ceann ó do chúrsa.",
@@ -10720,5 +10719,6 @@
     "emailLoadErrorTitle": "Noi ne posset cargar tui preferenties de email",
     "emailLoadErrorBody": "Controla vor conexion e prova denov.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne just correcte o traduce your message. It dona you choices. Alcun es recte e alcun es fals, e a veces plus quam un es recte.",
-    "translatingLabel": "Traducente…"
+    "translatingLabel": "Traducente…",
+    "missionConversation": "Cunversaziun"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:13.893089",
+    "@@last_modified": "2026-12-27 12:49:49.918670",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10772,7 +10772,6 @@
     "practiceCanDo": "Vežbajte ovaj {canDo}",
     "canDoCircleComplete": "{canDo} {index}: završeno",
     "canDoCircleUpNext": "{canDo} {index}: sledeće",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Ovaj {canDo} je iz kursa na {language} jeziku. Vaš napredak se računa samo dok učite {language}.",
     "canDoLanguageMismatchDesc": "Ovaj {canDo} je iz kursa na {language} jeziku. Želite li da promenite ciljni jezik na {language}?",
     "noCanDoActivitiesYet": "Još niste završili aktivnost za ovaj {canDo}. Započnite je iz svog kursa.",
@@ -11037,5 +11036,6 @@
     "emailLoadErrorTitle": "Nismo mogli da učitamo vaša podešavanja e-pošte",
     "emailLoadErrorBody": "Proverite vezu i pokušajte ponovo.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne samo da ispravlja ili prevodi vašu poruku. Nudi vam izbore. Neki su tačni, a neki pogrešni, a ponekad je više od jednog tačno.",
-    "translatingLabel": "Prevođenje…"
+    "translatingLabel": "Prevođenje…",
+    "missionConversation": "Razgovor"
 }

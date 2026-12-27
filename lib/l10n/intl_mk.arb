@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-24 19:15:11.089167",
+    "@@last_modified": "2026-12-27 12:49:47.923669",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Вежбајте го овој {canDo}",
     "canDoCircleComplete": "{canDo} {index}: завршено",
     "canDoCircleUpNext": "{canDo} {index}: следно",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Овој {canDo} е од курс на {language}. Вашиот напредок на него се брои само додека учите {language}.",
     "canDoLanguageMismatchDesc": "Овој {canDo} е од курс на {language}. Дали да го смените целниот јазик на {language}?",
     "noCanDoActivitiesYet": "Сè уште немате завршено активност за овој {canDo}. Започнете една од вашиот курс.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Не можевме да ги вчитаме вашите поставки за е-пошта",
     "emailLoadErrorBody": "Проверете ја вашата врска и обидете се повторно.",
     "writingAssistanceChoicesDescription": "Pangea Chat не само што ја коригира или преведува вашата порака. Ви дава избори. Некои се точни, некои се погрешни, а понекогаш повеќе од еден е точен.",
-    "translatingLabel": "Преведувам…"
+    "translatingLabel": "Преведувам…",
+    "missionConversation": "Разговор"
 }

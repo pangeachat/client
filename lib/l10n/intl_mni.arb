@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-24 19:15:11.558593",
+    "@@last_modified": "2026-12-27 12:49:48.401019",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "অসিগুম্বা {canDo} অসি প্রেকটিস তৌ",
     "canDoCircleComplete": "{canDo} {index}: লোইশিনখ্রে",
     "canDoCircleUpNext": "{canDo} {index}: হৌজিক্কীদমক",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "অসিগুম্বা {canDo} অসি {language}দা লৈরবা কোর্স অমদগীনি। নখোইনা {language} তম্লিঙৈ মতমদা অসিগী মথক্তা লৈরবা নখোইগী প্রোগ্রেস অদুনা মমল লৈগনি।",
     "canDoLanguageMismatchDesc": "অসিগুম্বা {canDo} অসি {language}দা লৈরবা কোর্স অমদগীনি। নখোইগী টার্গেট লোন অদু {language}দা ওনথোক্কদরো?",
     "noCanDoActivitiesYet": "নখোইনা অসিগুম্বা {canDo} অসিগীদমক থবক অমা ফাওবা লোইশিনদ্রি। নখোইগী কোর্সতগী অমা হৌগদবনি।",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Nanggi email setting sing load touba ngamkhide",
     "emailLoadErrorBody": "অদোমগী কনেক্সন চেক তৌবীয়ু অমসুং অমুক হন্না ট্রাই তৌবীয়ু.",
     "writingAssistanceChoicesDescription": "Pangea Chat-na nanggi message-bu correct touba natraga translate touba khaktana natte. Mahakna nangbu choices pibani. Adugi kharana chummi aduga kharana chumna natte, aduga kharana amagidi henna chumbasu yaori.",
-    "translatingLabel": "লুচিংলি..."
+    "translatingLabel": "লুচিংলি...",
+    "missionConversation": "ৱারী শান্নবা"
 }

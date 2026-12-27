@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-24 19:15:07.125918",
+    "@@last_modified": "2026-12-27 12:49:44.521867",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10132,7 +10132,6 @@
     "practiceCanDo": "تدرب على هذا {canDo}",
     "canDoCircleComplete": "{canDo} {index}: مكتمل",
     "canDoCircleUpNext": "{canDo} {index}: التالي",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "هذا {canDo} من دورة في {language}. تقدمك فيه يُحتسب فقط أثناء تعلمك {language}.",
     "canDoLanguageMismatchDesc": "هذا {canDo} من دورة في {language}. هل تريد تبديل لغتك المستهدفة إلى {language}؟",
     "noCanDoActivitiesYet": "لم تكمل أي نشاط لهذا {canDo} بعد. ابدأ واحدًا من دورتك.",
@@ -10397,5 +10396,6 @@
     "emailLoadErrorTitle": "تعذر علينا تحميل إعدادات بريدك الإلكتروني",
     "emailLoadErrorBody": "تحقق من اتصالك وحاول مرة أخرى.",
     "writingAssistanceChoicesDescription": "بانجيا شات لا يصحح رسالتك أو يترجمها فحسب، بل يمنحك خيارات. بعضها صحيح وبعضها خاطئ، وأحيانًا يكون أكثر من خيار واحد صحيحًا.",
-    "translatingLabel": "جارٍ الترجمة…"
+    "translatingLabel": "جارٍ الترجمة…",
+    "missionConversation": "محادثة"
 }

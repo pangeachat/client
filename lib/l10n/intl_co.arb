@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-24 19:15:08.094070",
+    "@@last_modified": "2026-12-27 12:49:45.154721",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Praticà stu {canDo}",
     "canDoCircleComplete": "{canDo} {index}: cumplettu",
     "canDoCircleUpNext": "{canDo} {index}: dopu",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Stu {canDo} hè di un corsu in {language}. U vostru prugressu nantu à ellu conta solu mentre amparate {language}.",
     "canDoLanguageMismatchDesc": "Stu {canDo} hè di un corsu in {language}. Cambià a vostra lingua di destinazione à {language}?",
     "noCanDoActivitiesYet": "Ùn avete ancu cumplettatu una attività per stu {canDo}. Cuminciate una da u vostru corsu.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Ùn pudemu micca caricà i vostri paràmetri email",
     "emailLoadErrorBody": "Verificate a vostra cunnessione è riprovate.",
     "writingAssistanceChoicesDescription": "Pangea Chat ùn corregge micca solu o traduce u vostru messagiu. Vi dà scelte. Alcune sò ghjuste è alcune sò sbagliate, è qualchì volta più di una hè ghjusta.",
-    "translatingLabel": "Traduzzione in corsu…"
+    "translatingLabel": "Traduzzione in corsu…",
+    "missionConversation": "Cunversazione"
 }

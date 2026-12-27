@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:14.270572",
+    "@@last_modified": "2026-12-27 12:49:49.977552",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10341,7 +10341,6 @@
     "practiceCanDo": "Öva detta {canDo}",
     "canDoCircleComplete": "{canDo} {index}: slutförd",
     "canDoCircleUpNext": "{canDo} {index}: nästa",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Detta {canDo} är från en kurs i {language}. Dina framsteg räknas bara när du lär dig {language}.",
     "canDoLanguageMismatchDesc": "Detta {canDo} är från en kurs i {language}. Vill du byta målspråk till {language}?",
     "noCanDoActivitiesYet": "Du har inte slutfört någon aktivitet för detta {canDo} än. Starta en från din kurs.",
@@ -10606,5 +10605,6 @@
     "emailLoadErrorTitle": "Vi kunde inte ladda dina e-postinställningar",
     "emailLoadErrorBody": "Kontrollera din anslutning och försök igen.",
     "writingAssistanceChoicesDescription": "Pangea Chat korrigerar eller översätter inte bara ditt meddelande. Det ger dig val. Vissa är rätt och vissa är fel, och ibland är mer än ett rätt.",
-    "translatingLabel": "Översätter…"
+    "translatingLabel": "Översätter…",
+    "missionConversation": "Konversation"
 }

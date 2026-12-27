@@ -3511,7 +3511,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-24 19:15:08.589798",
+    "@@last_modified": "2026-12-27 12:49:45.886973",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -9840,7 +9840,6 @@
     "practiceCanDo": "Cleachtaigh an {canDo} seo",
     "canDoCircleComplete": "{canDo} {index}: críochnaithe",
     "canDoCircleUpNext": "{canDo} {index}: an chéad cheann eile",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Tá an {canDo} seo ó chúrsa i {language}. Ní áirítear do dhul chun cinn air ach amháin fad is atá tú ag foghlaim {language}.",
     "canDoLanguageMismatchDesc": "Tá an {canDo} seo ó chúrsa i {language}. Athraigh do sprioc-theanga go {language}?",
     "noCanDoActivitiesYet": "Níl gníomhaíocht críochnaithe agat don {canDo} seo fós. Tosaigh ceann ó do chúrsa.",
@@ -10105,5 +10104,6 @@
     "emailLoadErrorTitle": "Níorbh fhéidir linn do shocruithe ríomhphoist a luchtú",
     "emailLoadErrorBody": "Seiceáil do nasc agus bain triail eile as.",
     "writingAssistanceChoicesDescription": "Ní hamháin go gceartaíonn nó go n-aistríonn Pangea Chat do theachtaireacht. Tugann sé roghanna duit. Tá cuid acu ceart agus tá cuid acu mícheart, agus uaireanta bíonn níos mó ná ceann amháin ceart.",
-    "translatingLabel": "Ag aistriú…"
+    "translatingLabel": "Ag aistriú…",
+    "missionConversation": "Comhrá"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-24 19:15:17.761065",
+    "@@last_modified": "2026-12-27 12:49:51.401614",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Zijwayeze le {canDo}",
     "canDoCircleComplete": "{canDo} {index}: kuqedile",
     "canDoCircleUpNext": "{canDo} {index}: okulandelayo",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Le {canDo} ivela esifundweni esiku-{language}. Inqubekelaphambili yakho kuyo ibalwa kuphela ngenkathi ufunda isi-{language}.",
     "canDoLanguageMismatchDesc": "Le {canDo} ivela esifundweni esiku-{language}. Shintsha ulimi oluqondiwe lube isi-{language}?",
     "noCanDoActivitiesYet": "Awukayiqedi imisebenzi yale {canDo} okwamanje. Qala eyodwa esifundweni sakho.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Asikwazanga ukulayisha izilungiselelo zakho ze-imeyili",
     "emailLoadErrorBody": "Hlola uxhumano lwakho bese uzama futhi.",
     "writingAssistanceChoicesDescription": "I-Pangea Chat ayigcini nje ngokulungisa noma ukuhumusha umlayezo wakho. Ikunikeza izinketho. Ezinye zilungile kanti ezinye azilungile, futhi ngezinye izikhathi ezingaphezu kweyodwa zilungile.",
-    "translatingLabel": "Iyahumusha…"
+    "translatingLabel": "Iyahumusha…",
+    "missionConversation": "Ingxoxo"
 }

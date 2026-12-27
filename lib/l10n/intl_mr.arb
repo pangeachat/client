@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-24 19:15:22.422846",
+    "@@last_modified": "2026-12-27 12:49:48.172574",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "या {canDo} चा सराव करा",
     "canDoCircleComplete": "{canDo} {index}: पूर्ण",
     "canDoCircleUpNext": "{canDo} {index}: पुढे",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "हे {canDo} {language} मधील कोर्समधून आहे. तुमची प्रगती फक्त तुम्ही {language} शिकत असतानाच मोजली जाते.",
     "canDoLanguageMismatchDesc": "हे {canDo} {language} मधील कोर्समधून आहे. तुमची लक्ष्य भाषा {language} वर बदलायची आहे का?",
     "noCanDoActivitiesYet": "तुम्ही या {canDo} साठी अद्याप कोणताही क्रियाकलाप पूर्ण केलेला नाही. तुमच्या कोर्समधून एक सुरू करा.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "आम्ही तुमची ईमेल सेटिंग्ज लोड करू शकलो नाही",
     "emailLoadErrorBody": "तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
     "writingAssistanceChoicesDescription": "पँजिया चॅट तुमच्या संदेशात फक्त दुरुस्ती किंवा भाषांतर करत नाही. ते तुम्हाला पर्याय देते. काही बरोबर आहेत आणि काही चुकीचे आहेत, आणि काहीवेळा एकापेक्षा जास्त पर्याय बरोबर असतात.",
-    "translatingLabel": "भाषांतर करत आहे…"
+    "translatingLabel": "भाषांतर करत आहे…",
+    "missionConversation": "संभाषण"
 }

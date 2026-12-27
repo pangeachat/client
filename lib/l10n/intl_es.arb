@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-24 19:15:08.511123",
+    "@@last_modified": "2026-12-27 12:49:45.206513",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8102,7 +8102,6 @@
     "practiceCanDo": "Practica este {canDo}",
     "canDoCircleComplete": "{canDo} {index}: completo",
     "canDoCircleUpNext": "{canDo} {index}: siguiente",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Este {canDo} es de un curso en {language}. Tu progreso solo cuenta mientras aprendes {language}.",
     "canDoLanguageMismatchDesc": "Este {canDo} es de un curso en {language}. ¿Quieres cambiar tu idioma de destino a {language}?",
     "noCanDoActivitiesYet": "Todavía no has completado una actividad para este {canDo}. Empieza una desde tu curso.",
@@ -8367,5 +8366,6 @@
     "emailLoadErrorTitle": "No pudimos cargar tu configuración de correo electrónico",
     "emailLoadErrorBody": "Comprueba tu conexión e inténtalo de nuevo.",
     "writingAssistanceChoicesDescription": "Pangea Chat no solo corrige o traduce tu mensaje. Te da opciones. Algunas son correctas y otras incorrectas, y a veces más de una es correcta.",
-    "translatingLabel": "Traduciendo…"
+    "translatingLabel": "Traduciendo…",
+    "missionConversation": "Conversación"
 }

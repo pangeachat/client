@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:10.430251",
+    "@@last_modified": "2026-12-27 12:49:47.391999",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10022,7 +10022,6 @@
     "practiceCanDo": "이 {canDo} 연습하기",
     "canDoCircleComplete": "{canDo} {index}: 완료",
     "canDoCircleUpNext": "{canDo} {index}: 다음",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "이 {canDo}는 {language} 코스에서 가져온 것입니다. 이 {canDo}에 대한 진행 상황은 {language}를 학습하는 동안에만 계산됩니다.",
     "canDoLanguageMismatchDesc": "이 {canDo}는 {language} 코스에서 가져온 것입니다. 목표 언어를 {language}로 전환하시겠습니까?",
     "noCanDoActivitiesYet": "이 {canDo}에 대한 활동을 아직 완료하지 않았습니다. 코스에서 시작하세요.",
@@ -10287,5 +10286,6 @@
     "emailLoadErrorTitle": "이메일 설정을 로드할 수 없습니다.",
     "emailLoadErrorBody": "연결을 확인하고 다시 시도하세요.",
     "writingAssistanceChoicesDescription": "Pangea Chat은 메시지를 수정하거나 번역하는 데 그치지 않습니다. 여러 가지 선택지를 제공합니다. 어떤 것은 맞고 어떤 것은 틀리며, 때로는 두 가지 이상이 맞을 수도 있습니다.",
-    "translatingLabel": "번역 중…"
+    "translatingLabel": "번역 중…",
+    "missionConversation": "대화"
 }

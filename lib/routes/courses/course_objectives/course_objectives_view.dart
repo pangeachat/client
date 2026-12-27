@@ -44,7 +44,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/start_p
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/courses/course_objectives/activity_carousel.dart';
 import 'package:fluffychat/routes/courses/course_objectives/activity_live_state_room_extension.dart';
-import 'package:fluffychat/routes/courses/course_objectives/course_objective_circles.dart';
+import 'package:fluffychat/routes/courses/course_objectives/course_objective_stars.dart';
 import 'package:fluffychat/routes/courses/course_objectives/discussion_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/empty_course_plan_view.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
@@ -88,8 +88,12 @@ class CourseObjectivesList extends StatefulWidget {
   final bool suggestedOnly;
 
   /// With [suggestedOnly], the Mission whose row to draw — the one the
-  /// learner picked from the circles; null draws the current Mission's.
+  /// learner picked from the stars; null draws the current Mission's.
   final String? missionId;
+
+  /// Puts another Mission on show, from the Mission card's arrows; null draws
+  /// the card without them.
+  final void Function(String missionId)? onSelectMission;
 
   /// Mission headers collapse/expand their carousels (the full course plan
   /// subpage, #8357). Off in previews and the Activities row.
@@ -108,6 +112,7 @@ class CourseObjectivesList extends StatefulWidget {
     this.shrinkWrap = false,
     this.suggestedOnly = false,
     this.missionId,
+    this.onSelectMission,
     this.collapsibleMissions = false,
     this.readOnly = false,
     super.key,
@@ -329,7 +334,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
       tutorial: TutorialModel(
         tutorialType: TutorialEnum.coursePlan,
         stepsData: [
-          // Lights the whole course panel — header, Mission circles and Mission
+          // Lights the whole course panel — header, Mission stars and Mission
           // card together — so the step is plainly about THIS course. A
           // full-height target leaves no room beside it, so the card is seated
           // at the bottom of the panel.
@@ -624,6 +629,15 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
     );
   }
 
+  /// Puts the Mission at [index] on show; null when there is none there.
+  VoidCallback? _stepTo(List<QuestObjectiveGroup> missions, int index) {
+    final onSelectMission = widget.onSelectMission;
+    if (onSelectMission == null || index < 0 || index >= missions.length) {
+      return null;
+    }
+    return () => onSelectMission(missions[index].objective.id);
+  }
+
   @override
   Widget build(BuildContext context) {
     // Re-asked from build, which is the ONLY hook that always runs when the
@@ -738,10 +752,9 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                         _liveStateFor(playTarget.activityId).state == null;
                     final l10n = L10n.of(context);
                     final hasProgress = widget.room != null;
-                    final position = widget
-                        .objectivesProvider
-                        .filteredObjectiveGroups
-                        .indexOf(current);
+                    final missions =
+                        widget.objectivesProvider.filteredObjectiveGroups;
+                    final position = missions.indexOf(current);
                     // A joined course in another language than the
                     // learner's (#9559): its progress counts only there, so
                     // the card hides it, and the Mission's detail page and
@@ -761,7 +774,10 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                         : null;
                     return MissionCard(
                       group: current,
-                      index: position < 0 ? null : position + 1,
+                      onPrevious: _stepTo(missions, position - 1),
+                      onNext: position < 0
+                          ? null
+                          : _stepTo(missions, position + 1),
                       progress: hasProgress
                           ? widget.objectivesProvider.missionProgress(missionId)
                           : null,
@@ -882,7 +898,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                       (_) => _scrollToSection(returnSectionKey, animate: false),
                     );
                   }
-                  final classIndex = CourseObjectiveCircles.classLocationIndex(
+                  final classIndex = CourseObjectiveStars.classLocationIndex(
                     groups,
                     DateTime.now(),
                   );

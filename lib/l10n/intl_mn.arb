@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-24 19:15:11.376715",
+    "@@last_modified": "2026-12-27 12:49:48.508853",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Энэ {canDo}-г дадлага хийх",
     "canDoCircleComplete": "{canDo} {index}: дууссан",
     "canDoCircleUpNext": "{canDo} {index}: дараагийнх",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Энэ {canDo} нь {language} хэлний хичээлээс авсан. Таны ахиц зөвхөн {language} хэл сурч байх үед л тооцогдоно.",
     "canDoLanguageMismatchDesc": "Энэ {canDo} нь {language} хэлний хичээлээс авсан. Таны сурах хэлийг {language} болгож өөрчлөх үү?",
     "noCanDoActivitiesYet": "Та энэ {canDo}-д зориулсан үйл ажиллагааг хараахан дуусгаагүй байна. Хичээлээсээ эхлүүлээрэй.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Бид таны имэйлийн тохиргоог ачаалж чадсангүй",
     "emailLoadErrorBody": "Холболтоо шалгаад дахин оролдоно уу.",
     "writingAssistanceChoicesDescription": "Pangea Chat нь таны мессежийг зөвхөн засах эсвэл орчуулахгүй. Энэ нь танд сонголтуудыг өгдөг. Зарим нь зөв, зарим нь буруу, заримдаа нэгээс олон нь зөв байдаг.",
-    "translatingLabel": "Орчуулж байна…"
+    "translatingLabel": "Орчуулж байна…",
+    "missionConversation": "Харилцан яриа"
 }

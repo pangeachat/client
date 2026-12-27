@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-24 19:15:07.328765",
+    "@@last_modified": "2026-12-27 12:49:44.524925",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "ይህን {canDo} ይለማመዱ",
     "canDoCircleComplete": "{canDo} {index}: ተጠናቋል",
     "canDoCircleUpNext": "{canDo} {index}: ቀጣይ",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "ይህ {canDo} በ{language} ውስጥ ካለ ኮርስ ነው። በእሱ ላይ ያለዎት እድገት የሚቆጠረው {language}ን ሲማሩ ብቻ ነው።",
     "canDoLanguageMismatchDesc": "ይህ {canDo} በ{language} ውስጥ ካለ ኮርስ ነው። የዒላማ ቋንቋዎን ወደ {language} ይቀይሩ?",
     "noCanDoActivitiesYet": "ለዚህ {canDo} እስካሁን ምንም እንቅስቃሴ አላጠናቀቁም። ከኮርስዎ ውስጥ አንዱን ይጀምሩ።",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "የኢሜይል ቅንብሮችዎን መጫን አልቻልንም",
     "emailLoadErrorBody": "ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
     "writingAssistanceChoicesDescription": "ፓንጋያ ቻት መልዕክትዎን አያርምም ወይም አይተረጉምም ብቻ። ምርጫዎችን ይሰጥዎታል። አንዳንዶቹ ትክክል ናቸው አንዳንዶቹ ደግሞ ስህተት ናቸው፣ እና አንዳንድ ጊዜ ከአንድ በላይ ትክክል ናቸው።",
-    "translatingLabel": "በመተርጎም ላይ…"
+    "translatingLabel": "በመተርጎም ላይ…",
+    "missionConversation": "ውይይት"
 }

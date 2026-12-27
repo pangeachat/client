@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-24 19:15:10.955456",
+    "@@last_modified": "2026-12-27 12:49:47.770669",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Dësen {canDo} üben",
     "canDoCircleComplete": "{canDo} {index}: fäerdeg",
     "canDoCircleUpNext": "{canDo} {index}: als Nächstes",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Dësen {canDo} ass aus engem Cours an der Sprooch {language}. Äre Fortschrëtt zielt nëmme wann Dir {language} léiert.",
     "canDoLanguageMismatchDesc": "Dësen {canDo} ass aus engem Cours an der Sprooch {language}. Är Zilssprooch op {language} änneren?",
     "noCanDoActivitiesYet": "Dir hutt nach keng Aktivitéit fir dësen {canDo} ofgeschloss. Start eng aus Ärem Cours.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Mir konnten deng E-Mail Astellungen net lueden",
     "emailLoadErrorBody": "Kontrolléiert Är Verbindung a probéiert et nach eng Kéier.",
     "writingAssistanceChoicesDescription": "Pangea Chat korrigéiert oder iwwersetzt Är Noriicht net just. Et gëtt Iech Choixen. E puer si richteg an e puer si falsch, an heiansdo si méi wéi ee richteg.",
-    "translatingLabel": "Iwwersetzen…"
+    "translatingLabel": "Iwwersetzen…",
+    "missionConversation": "Gespréich"
 }

@@ -3484,7 +3484,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-24 19:15:08.500645",
+    "@@last_modified": "2026-12-27 12:49:45.717205",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -9866,7 +9866,6 @@
     "practiceCanDo": "Harjoittele tätä {canDo}ta",
     "canDoCircleComplete": "{canDo} {index}: valmis",
     "canDoCircleUpNext": "{canDo} {index}: seuraavana",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Tämä {canDo} on kurssilta kielellä {language}. Edistymisesi siinä lasketaan vain, kun opiskelet kieltä {language}.",
     "canDoLanguageMismatchDesc": "Tämä {canDo} on kurssilta kielellä {language}. Vaihdetaanko kohdekieleksi {language}?",
     "noCanDoActivitiesYet": "Et ole vielä suorittanut aktiviteettia tälle {canDo}lle. Aloita sellainen kurssiltasi.",
@@ -10131,5 +10130,6 @@
     "emailLoadErrorTitle": "Sähköpostiasetuksiasi ei voitu ladata",
     "emailLoadErrorBody": "Tarkista yhteytesi ja yritä uudelleen.",
     "writingAssistanceChoicesDescription": "Pangea Chat ei ainoastaan korjaa tai käännä viestiäsi. Se antaa sinulle vaihtoehtoja. Jotkut ovat oikein ja jotkut väärin, ja joskus useampi kuin yksi on oikein.",
-    "translatingLabel": "Käännetään…"
+    "translatingLabel": "Käännetään…",
+    "missionConversation": "Keskustelu"
 }

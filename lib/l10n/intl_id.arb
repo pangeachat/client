@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:09.680295",
+    "@@last_modified": "2026-12-27 12:49:46.788720",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -9902,7 +9902,6 @@
     "practiceCanDo": "Latih {canDo} ini",
     "canDoCircleComplete": "{canDo} {index}: selesai",
     "canDoCircleUpNext": "{canDo} {index}: berikutnya",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "{canDo} ini berasal dari kursus dalam bahasa {language}. Kemajuanmu hanya akan dihitung saat kamu belajar bahasa {language}.",
     "canDoLanguageMismatchDesc": "{canDo} ini berasal dari kursus dalam bahasa {language}. Ganti bahasa targetmu ke bahasa {language}?",
     "noCanDoActivitiesYet": "Kamu belum menyelesaikan aktivitas untuk {canDo} ini. Mulai satu dari kursusmu.",
@@ -10167,5 +10166,6 @@
     "emailLoadErrorTitle": "Kami tidak dapat memuat pengaturan email Anda",
     "emailLoadErrorBody": "Periksa koneksi Anda dan coba lagi.",
     "writingAssistanceChoicesDescription": "Pangea Chat tidak hanya mengoreksi atau menerjemahkan pesan Anda. Aplikasi ini memberi Anda pilihan. Beberapa benar dan beberapa salah, dan terkadang lebih dari satu benar.",
-    "translatingLabel": "Menerjemahkan…"
+    "translatingLabel": "Menerjemahkan…",
+    "missionConversation": "Percakapan"
 }

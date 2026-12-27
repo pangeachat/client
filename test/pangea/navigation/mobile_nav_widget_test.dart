@@ -439,7 +439,7 @@ void main() {
       final maxHeightPx = 800.0 * 0.75;
       final height = cavityHeightOf(tester);
       // The designed 172px peek — the compact course header (title + the
-      // labelled Mission circles, #9420), sections below the fold (#7597): above 0 (rail-only) and clearly
+      // Mission stars, #9420), sections below the fold (#7597): above 0 (rail-only) and clearly
       // short of half. Before the rest state was derived per-build, a cold
       // mount resolved against a zero max height and rendered the 0.2 fallback
       // (120px) instead.

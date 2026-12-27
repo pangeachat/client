@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-24 19:15:09.721824",
+    "@@last_modified": "2026-12-27 12:49:47.019013",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Æfðu þetta {canDo}",
     "canDoCircleComplete": "{canDo} {index}: lokið",
     "canDoCircleUpNext": "{canDo} {index}: næst",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Þetta {canDo} er af námskeiði í {language}. Framfarir þínar á því telja aðeins meðan þú ert að læra {language}.",
     "canDoLanguageMismatchDesc": "Þetta {canDo} er af námskeiði í {language}. Skipta um markmál í {language}?",
     "noCanDoActivitiesYet": "Þú hefur ekki lokið verkefni fyrir þetta {canDo} ennþá. Byrjaðu eitt af námskeiðinu þínu.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Við gátum ekki hlaðið tölvupóststillingunum þínum",
     "emailLoadErrorBody": "Athugaðu tenginguna þína og reyndu aftur.",
     "writingAssistanceChoicesDescription": "Pangea Chat leiðréttir eða þýðir ekki bara skilaboðin þín. Það gefur þér valmöguleika. Sumir eru réttir og sumir rangir, og stundum eru fleiri en einn réttur.",
-    "translatingLabel": "Þýði…"
+    "translatingLabel": "Þýði…",
+    "missionConversation": "Samtal"
 }

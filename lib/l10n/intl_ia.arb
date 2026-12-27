@@ -1324,7 +1324,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-24 19:15:09.870238",
+    "@@last_modified": "2026-12-27 12:49:46.786817",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10759,7 +10759,6 @@
     "practiceCanDo": "Practicar iste {canDo}",
     "canDoCircleComplete": "{canDo} {index}: complete",
     "canDoCircleUpNext": "{canDo} {index}: proxime",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Iste {canDo} es de un curso in {language}. Tu progresso in illo conta solmente dum tu apprende {language}.",
     "canDoLanguageMismatchDesc": "Iste {canDo} es de un curso in {language}. Cambiar tu lingua de destination a {language}?",
     "noCanDoActivitiesYet": "Tu non ha ancora completate un activitate pro iste {canDo}. Comencia un de tu curso.",
@@ -11024,5 +11023,6 @@
     "emailLoadErrorTitle": "Nos non poteva cargar tu configurationes de e-mail",
     "emailLoadErrorBody": "Verifica tu connexion e reprova.",
     "writingAssistanceChoicesDescription": "Pangea Chat non solmente corrige o traduce tu message. Illo te da optiones. Alicunes es correcte e alicunes es incorrecte, e a vices plus de un es correcte.",
-    "translatingLabel": "Traducente…"
+    "translatingLabel": "Traducente…",
+    "missionConversation": "Conversation"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-24 19:15:10.452922",
+    "@@last_modified": "2026-12-27 12:49:47.480221",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Praktis dis {canDo}",
     "canDoCircleComplete": "{canDo} {index}: dɔn",
     "canDoCircleUpNext": "{canDo} {index}: nɛks wan",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Dis {canDo} kɔmɔt frɔm wan kos insay {language}. Yu prɔgrɛs pan am go kɔnt ɔnli we yu de lɔn {language}.",
     "canDoLanguageMismatchDesc": "Dis {canDo} kɔmɔt frɔm wan kos insay {language}. Yu want fɔ chenj yu target langwej to {language}?",
     "noCanDoActivitiesYet": "Yu nɔ dɔn du ɛni aktiviti fɔ dis {canDo} yet. Bigin wan frɔm yu kos.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Wi nɔ ebul lod yu imel sɛtin dɛn",
     "emailLoadErrorBody": "Chɛk yu kɔnɛkshɔn ɛn tray bak.",
     "writingAssistanceChoicesDescription": "Pangea Chat nɔ jɔs kɔrɛkt ɔ translɛt yu mɛsej. I gi yu chɔys dɛn. Sɔm rɛt ɛn sɔm rɔŋ, ɛn sɔntɛm mɔ pas wan rɛt.",
-    "translatingLabel": "De translɛt…"
+    "translatingLabel": "De translɛt…",
+    "missionConversation": "Kɔnvɛseshɔn"
 }

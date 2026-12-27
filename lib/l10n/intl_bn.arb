@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:07.291548",
+    "@@last_modified": "2026-12-27 12:49:44.548906",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10451,7 +10451,6 @@
     "practiceCanDo": "এই {canDo} অনুশীলন করুন",
     "canDoCircleComplete": "{canDo} {index}: সম্পূর্ণ",
     "canDoCircleUpNext": "{canDo} {index}: এরপর",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "এই {canDo} {language} এর একটি কোর্স থেকে এসেছে। এটিতে আপনার অগ্রগতি শুধুমাত্র তখনই গণনা করা হবে যখন আপনি {language} শিখছেন।",
     "canDoLanguageMismatchDesc": "এই {canDo} {language} এর একটি কোর্স থেকে এসেছে। আপনার লক্ষ্য ভাষা {language} এ পরিবর্তন করবেন?",
     "noCanDoActivitiesYet": "আপনি এখনও এই {canDo} এর জন্য কোনো কার্যকলাপ সম্পন্ন করেননি। আপনার কোর্স থেকে একটি শুরু করুন।",
@@ -10716,5 +10715,6 @@
     "emailLoadErrorTitle": "আমরা আপনার ইমেল সেটিংস লোড করতে পারিনি",
     "emailLoadErrorBody": "আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
     "writingAssistanceChoicesDescription": "Pangea Chat শুধু আপনার মেসেজ ঠিক করে বা অনুবাদ করে না। এটি আপনাকে বিকল্প দেয়। কিছু সঠিক এবং কিছু ভুল, এবং কখনও কখনও একাধিক সঠিক হয়।",
-    "translatingLabel": "অনুবাদ হচ্ছে..."
+    "translatingLabel": "অনুবাদ হচ্ছে...",
+    "missionConversation": "কথোপকথন"
 }

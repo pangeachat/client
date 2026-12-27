@@ -3051,7 +3051,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-24 19:15:15.533288",
+    "@@last_modified": "2026-12-27 12:49:50.255883",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10455,7 +10455,6 @@
     "practiceCanDo": "ฝึกฝน {canDo} นี้",
     "canDoCircleComplete": "{canDo} ที่ {index}: เสร็จสมบูรณ์",
     "canDoCircleUpNext": "{canDo} ที่ {index}: ถัดไป",
-    "canDoNumber": "{canDo} ที่ {index}",
     "canDoOtherLanguageNotice": "{canDo} นี้มาจากหลักสูตรในภาษา {language} ความคืบหน้าของคุณจะนับเฉพาะเมื่อคุณกำลังเรียนภาษา {language} เท่านั้น",
     "canDoLanguageMismatchDesc": "{canDo} นี้มาจากหลักสูตรในภาษา {language} ต้องการเปลี่ยนภาษาเป้าหมายของคุณเป็นภาษา {language} หรือไม่",
     "noCanDoActivitiesYet": "คุณยังไม่ได้ทำกิจกรรมสำหรับ {canDo} นี้เลย เริ่มต้นจากหลักสูตรของคุณ",
@@ -10720,5 +10719,6 @@
     "emailLoadErrorTitle": "เราไม่สามารถโหลดการตั้งค่าอีเมลของคุณได้",
     "emailLoadErrorBody": "ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง",
     "writingAssistanceChoicesDescription": "Pangea Chat ไม่ได้แค่แก้ไขหรือแปลข้อความของคุณ แต่ยังให้ทางเลือกแก่คุณด้วย บางตัวเลือกก็ถูก บางตัวเลือกก็ผิด และบางครั้งก็มีตัวเลือกที่ถูกมากกว่าหนึ่งตัวเลือก",
-    "translatingLabel": "กำลังแปล…"
+    "translatingLabel": "กำลังแปล…",
+    "missionConversation": "บทสนทนา"
 }

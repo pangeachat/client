@@ -6151,26 +6151,21 @@
     "@newCourseChat": {
         "description": "Label of the button in the course page's Chats section header that creates a new group chat in the course. Shown to course admins."
     },
-    "canDoNumber": "{canDo} {index}",
-    "@canDoNumber": {
-        "description": "Pill at the top of the course page's Can-Do card naming which Can-Do it shows. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
-        "placeholders": {
-            "canDo": {
-                "type": "String"
-            },
-            "index": {}
-        }
-    },
     "xpToYourStar": "{xp} XP to your star",
     "@xpToYourStar": {
-        "description": "Beside the Can-Do card's ring: how much more XP completes the Can-Do and earns its star.",
+        "description": "Beside the ring on the Can-Do's detail page: how much more XP completes the Can-Do and earns its star.",
         "placeholders": {
             "xp": {}
         }
     },
     "missionStarEarned": "Star earned!",
     "@missionStarEarned": {
-        "description": "Beside the Can-Do card's ring once the Can-Do is complete."
+        "description": "Beside the ring on the Can-Do's detail page once the Can-Do is complete."
+    },
+    "missionConversation": "Conversation",
+    "@missionConversation": {
+        "type": "String",
+        "description": "Button on a course's Can-Do that starts or continues a conversation activity. A noun, beside a Practice button."
     },
     "xpFromConversation": "Conversation {xp}",
     "@xpFromConversation": {
@@ -6331,7 +6326,7 @@
     },
     "classLocation": "Class location",
     "@classLocation": {
-        "description": "Above the Can-Do circle the teacher's due dates say the class is on now."
+        "description": "Label after the statement of the Can-Do the class is on by the teacher's due dates, in the full course plan; also said in its star's accessible name on the course page."
     },
     "xpThresholdSuffix": "/ {threshold} XP",
     "@xpThresholdSuffix": {

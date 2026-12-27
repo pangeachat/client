@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-24 19:15:12.996048",
+    "@@last_modified": "2026-12-27 12:49:49.594978",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "මෙම {canDo} පුහුණු වන්න",
     "canDoCircleComplete": "{canDo} {index}: සම්පූර්ණයි",
     "canDoCircleUpNext": "{canDo} {index}: ඊළඟට",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "මෙම {canDo} {language} පාඨමාලාවකින් ලබාගත් එකකි. ඔබ {language} ඉගෙන ගන්නා අතරතුර පමණක් එහි ඔබේ ප්‍රගතිය ගණන් ගනු ලැබේ.",
     "canDoLanguageMismatchDesc": "මෙම {canDo} {language} පාඨමාලාවකින් ලබාගත් එකකි. ඔබේ ඉලක්ක භාෂාව {language} වෙත මාරු කරනවාද?",
     "noCanDoActivitiesYet": "ඔබ තවමත් මෙම {canDo} සඳහා ක්‍රියාකාරකමක් සම්පූර්ණ කර නැත. ඔබේ පාඨමාලාවෙන් එකක් ආරම්භ කරන්න.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "අපට ඔබේ ඊමේල් සැකසුම් පූරණය කිරීමට නොහැකි විය",
     "emailLoadErrorBody": "ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
     "writingAssistanceChoicesDescription": "Pangea Chat ඔබගේ පණිවිඩය නිවැරදි කිරීම හෝ පරිවර්තනය කිරීම පමණක් සිදු නොකරයි. එය ඔබට විකල්ප ලබා දෙයි. සමහර ඒවා නිවැරදි වන අතර සමහර ඒවා වැරදි වන අතර සමහර විට එකකට වඩා නිවැරදි වේ.",
-    "translatingLabel": "පරිවර්තනය වෙමින් පවතී…"
+    "translatingLabel": "පරිවර්තනය වෙමින් පවතී…",
+    "missionConversation": "සංවාදය"
 }

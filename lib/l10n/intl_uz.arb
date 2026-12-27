@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-24 19:15:16.468767",
+    "@@last_modified": "2026-12-27 12:49:50.645559",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -9833,7 +9833,6 @@
     "practiceCanDo": "Ushbu {canDo}ni mashq qiling",
     "canDoCircleComplete": "{canDo} {index}: yakunlandi",
     "canDoCircleUpNext": "{canDo} {index}: keyingisi",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Ushbu {canDo} {language} tilidagi kursdan. Undagi taraqqiyotingiz faqat {language} tilini oʻrganayotganingizda hisobga olinadi.",
     "canDoLanguageMismatchDesc": "Ushbu {canDo} {language} tilidagi kursdan. Maqsadli tilingizni {language} tiliga oʻzgartirasizmi?",
     "noCanDoActivitiesYet": "Siz hali ushbu {canDo} uchun hech qanday mashgʻulotni yakunlamadingiz. Kursingizdan birini boshlang.",
@@ -10098,5 +10097,6 @@
     "emailLoadErrorTitle": "Elektron pochta sozlamalaringizni yuklay olmadik",
     "emailLoadErrorBody": "Ulanishingizni tekshiring va qayta urinib ko'ring.",
     "writingAssistanceChoicesDescription": "Pangea Chat shunchaki xabaringizni toʻgʻrilamaydi yoki tarjima qilmaydi. U sizga tanlovlar beradi. Baʼzilari toʻgʻri, baʼzilari notoʻgʻri, baʼzan esa bir nechta toʻgʻri boʻladi.",
-    "translatingLabel": "Tarjima qilinmoqda…"
+    "translatingLabel": "Tarjima qilinmoqda…",
+    "missionConversation": "Suhbat"
 }

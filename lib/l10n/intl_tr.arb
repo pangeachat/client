@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-24 19:15:15.352557",
+    "@@last_modified": "2026-12-27 12:49:50.307323",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10127,7 +10127,6 @@
     "practiceCanDo": "Bu {canDo} üzerinde pratik yapın",
     "canDoCircleComplete": "{canDo} {index}: tamamlandı",
     "canDoCircleUpNext": "{canDo} {index}: sırada",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Bu {canDo}, {language} dilindeki bir kurstan. Üzerindeki ilerlemeniz yalnızca {language} öğrenirken sayılır.",
     "canDoLanguageMismatchDesc": "Bu {canDo}, {language} dilindeki bir kurstan. Hedef dilinizi {language} olarak değiştireyim mi?",
     "noCanDoActivitiesYet": "Bu {canDo} için henüz bir etkinlik tamamlamadınız. Kursunuzdan bir tane başlatın.",
@@ -10392,5 +10391,6 @@
     "emailLoadErrorTitle": "E-posta ayarlarınızı yükleyemedik",
     "emailLoadErrorBody": "Bağlantınızı kontrol edin ve tekrar deneyin.",
     "writingAssistanceChoicesDescription": "Pangea Chat mesajınızı sadece düzeltmez veya çevirmez. Size seçenekler sunar. Bazıları doğru, bazıları yanlış ve bazen birden fazlası doğrudur.",
-    "translatingLabel": "Çevriliyor…"
+    "translatingLabel": "Çevriliyor…",
+    "missionConversation": "Sohbet"
 }

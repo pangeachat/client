@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:intl/intl.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
@@ -9,47 +8,45 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/pangea/common/widgets/bold_tonal_button.dart';
 import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
-import 'package:fluffychat/routes/courses/course_objectives/activity_carousel.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_pacing.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_play_button.dart';
-import 'package:fluffychat/routes/courses/course_objectives/mission_star.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_xp_bar.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_xp_ring.dart';
 import 'package:fluffychat/routes/courses/course_objectives/progress_shimmer.dart';
+import 'package:fluffychat/routes/courses/course_objectives/rounded_mark.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
-/// The course page's Mission card (#9420, #9559), read top to bottom:
+/// The course page's Mission card (#9420, #9559), under the row of stars and
+/// part of the page rather than a box on it. Read top to bottom:
 ///
-/// 1. **Which Mission** — its label and the teacher's due date, with Practice
-///    (the secondary action, a tonal pill like the page's others) at the end
-///    of the same line, and the teacher's note for it under that line.
-/// 2. **What it asks** — the star and can-do statement, a quiet link to the
-///    Mission's detail page.
-/// 3. **How far along** — where the XP came from (conversation, practice),
-///    then a full-width bar of it toward what the course asks for in the same
-///    golds, its count at the end. The detail page splits it further, by skill.
-/// 4. **What to do next** — Play, the one solid, pulsing button, the width of
-///    the card it opens and sitting directly on it (the row's first card,
-///    labelled "Up next" in Play's colour), then the rest of the Mission's
-///    activities.
+/// 1. **Which Mission**: its can-do statement, a link to the Mission's detail
+///    page, between the arrows that step to the Missions beside it, then the
+///    teacher's due date and note for it.
+/// 2. **How far along**: one bar, conversation XP then practice XP. Its
+///    numbers are in its tooltip, and a tap opens the detail page.
+/// 3. **What to do**: Conversation, the one solid, pulsing button, and
+///    Practice, sharing the width.
+/// 4. **The activities**, whose first card is the one Conversation opens.
 class MissionCard extends StatelessWidget {
   final QuestObjectiveGroup group;
 
-  /// 1-based position among the course's Missions, or null when unknown.
-  final int? index;
+  /// Step to the Mission before or after this one; null at that end of the
+  /// course, which dims its arrow. With neither, no arrows are drawn.
+  final VoidCallback? onPrevious;
+  final VoidCallback? onNext;
 
   /// The Mission's XP over its threshold and by source; null before progress
-  /// resolves (or in a preview), which draws an empty bar with no count and
-  /// reads as all zero.
+  /// resolves (or in a preview), which draws an empty bar.
   final MissionProgress? progress;
 
-  /// Null draws Play disabled (no activity to open).
+  /// Null draws Conversation disabled (no activity to open).
   final VoidCallback? onPlay;
 
-  /// Play's label: "Next activity", "Continue activity" or "Play again".
+  /// What Conversation does: "Next activity", "Continue activity" or "Play
+  /// again", for its tooltip and accessible name.
   final String playLabel;
 
-  /// The name of the activity Play opens, for its tooltip and accessible name.
+  /// The name of the activity Conversation opens, for its tooltip and accessible name.
   final String? playTarget;
 
   /// Drills the Mission's words; null hides Practice — a course in the
@@ -57,16 +54,16 @@ class MissionCard extends StatelessWidget {
   /// learning (#9559).
   final VoidCallback? onPractice;
 
-  /// Opens the Mission's detail page from its star and can-do; null leaves
-  /// them plain text (a preview has no progress to drill into).
+  /// Opens the Mission's detail page from its can-do and its bar; null
+  /// leaves them plain (a preview has no progress to drill into).
   final VoidCallback? onDetails;
 
-  /// The Mission's activity row, under Play; null draws Play alone.
+  /// The Mission's activity row, under the buttons; null draws none.
   final Widget? activities;
 
   /// The course's language when it isn't the learner's current one (#9559):
-  /// its progress counts only in that language, so the legend and bar give
-  /// way to [onSwitchLanguage]'s line. Null in the learner's language.
+  /// its progress counts only in that language, so the bar gives way
+  /// to [onSwitchLanguage]'s line. Null in the learner's language.
   final String? otherLanguageName;
 
   /// Offers the switch to [otherLanguageName]; null when the learner can't
@@ -77,13 +74,14 @@ class MissionCard extends StatelessWidget {
   final String? languageTargetId;
 
   /// The learner's progress is on its way (a joined course whose resolution
-  /// or XP read hasn't landed): the header from its label to its bar
+  /// or XP read hasn't landed): the header from its can-do to its bar
   /// shimmers instead of drawing numbers that would then jump (#9559).
   final bool loading;
 
   const MissionCard({
     required this.group,
-    required this.index,
+    this.onPrevious,
+    this.onNext,
     required this.progress,
     required this.onPlay,
     required this.playLabel,
@@ -98,204 +96,202 @@ class MissionCard extends StatelessWidget {
     super.key,
   });
 
-  static const BorderRadius _radius = BorderRadius.all(Radius.circular(24.0));
-
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final l10n = L10n.of(context);
-    final numbers = NumberFormat.decimalPattern(
-      Localizations.localeOf(context).toLanguageTag(),
-    );
-
-    final progress = this.progress;
     final satisfied = progress?.satisfied ?? false;
     final wordCount = group.lemmas.length;
     final dueAt = group.pacing?.dueAt;
     final note = group.pacing?.note;
-    final breakdown = progress?.breakdown ?? MissionXpBreakdown.zero;
 
-    // The course panel's own surface, so the card reads as part of the page;
-    // only its brand-purple edge and the hard lip below it set it apart.
-    final cardFill = scheme.surface;
-    final palette = MissionRingPalette.of(context);
-
-    final xpLabel = progress == null
-        ? null
-        : l10n.xpOfThresholdTowardCanDo(
-            progress.xp,
-            progress.threshold,
-            CanDoTerm.singular,
-          );
-    final bar = Semantics(
-      label: xpLabel,
-      child: ExcludeSemantics(
-        child: Tooltip(
-          message: satisfied ? l10n.activityCompleted : xpLabel ?? '',
-          child: Row(
-            spacing: 10.0,
-            children: [
-              Expanded(
-                child: MissionXpBar(
-                  height: 8.0,
-                  trackColor: palette.track,
-                  gapColor: cardFill,
-                  segments: palette.segmentsFor(progress),
-                ),
-              ),
-              if (progress != null)
-                Text(
-                  l10n.xpOfThreshold(progress.xp, progress.threshold),
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-            ],
-          ),
-        ),
+    final statement = _LanguageAnchor(
+      targetId: languageTargetId,
+      child: _MissionLink(
+        statement: group.objective.objective,
+        onTap: onDetails,
       ),
     );
-
-    final index = this.index;
-    final activities = this.activities;
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // The label is information, so it is text in the brand colour
-        // rather than a filled pill that would read as a button; the
-        // secondary action takes the end of the line, as on the page's
-        // sections.
-        Row(
-          spacing: 12.0,
-          children: [
-            // The due date drops to its own line under the label when
-            // the two don't fit side by side, rather than squeezing.
-            Expanded(
-              child: Wrap(
-                spacing: 10.0,
-                runSpacing: 4.0,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  if (index != null)
-                    Text(
-                      l10n.canDoNumber(CanDoTerm.singular, index).toUpperCase(),
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: scheme.primary,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.0,
-                      ),
-                    ),
-                  // The teacher's due date, beside the label so it is
-                  // never behind "See full course plan" (#9559).
-                  if (dueAt != null)
-                    MissionDueChip(
-                      dueAt: dueAt,
-                      timeZone: group.pacing?.timeZone,
-                    ),
-                ],
+        if (onPrevious == null && onNext == null)
+          statement
+        else
+          Row(
+            children: [
+              _StepArrow(
+                shape: RoundedMarkShape.back,
+                label: l10n.previous,
+                onTap: onPrevious,
               ),
+              Expanded(child: statement),
+              _StepArrow(
+                shape: RoundedMarkShape.forward,
+                label: l10n.next,
+                onTap: onNext,
+              ),
+            ],
+          ),
+        // The teacher's due date and note, here so they are never behind
+        // "See full course plan" (#9559).
+        if (dueAt != null) ...[
+          const SizedBox(height: 4.0),
+          Center(
+            child: MissionDueChip(
+              dueAt: dueAt,
+              timeZone: group.pacing?.timeZone,
             ),
-            if (onPractice case final onPractice?)
-              BoldTonalButton(
-                icon: Symbols.fitness_center,
-                label: l10n.practice,
-                semanticsLabel:
-                    '${l10n.practice}, ${l10n.wordCount(wordCount)}',
-                onPressed: onPractice,
-                trailing: wordCount > 0
-                    ? _CountChip(l10n.wordCount(wordCount))
-                    : null,
-              ),
-          ],
-        ),
+          ),
+        ],
         if (note != null && note.isNotEmpty) ...[
           const SizedBox(height: 6.0),
-          MissionNoteLine(note: note),
+          MissionNoteLine(note: note, centered: true),
         ],
-        const SizedBox(height: 6.0),
-        _LanguageAnchor(
-          targetId: languageTargetId,
-          child: _MissionLink(
-            statement: group.objective.objective,
-            satisfied: satisfied,
-            onTap: onDetails,
-          ),
-        ),
-        const SizedBox(height: 8.0),
+        const SizedBox(height: 4.0),
         if (otherLanguageName != null)
           _SwitchLanguageLine(
             language: otherLanguageName!,
             onTap: onSwitchLanguage,
           )
-        else ...[
-          // Where the XP came from, in the bar's own golds.
-          Wrap(
-            spacing: 12.0,
-            runSpacing: 4.0,
-            children: [
-              _XpSourceLegend(
-                color: palette.conversation,
-                label: l10n.xpFromConversation(
-                  numbers.format(breakdown.conversation),
-                ),
-              ),
-              _XpSourceLegend(
-                color: palette.practice,
-                label: l10n.xpFromPractice(numbers.format(breakdown.practice)),
-              ),
-            ],
+        else
+          _MissionXpMeter(
+            progress: progress,
+            // With no progress to tell, the bar would be a link with no name;
+            // the statement still opens the page.
+            onTap: progress == null ? null : onDetails,
           ),
-          const SizedBox(height: 6.0),
-          bar,
-        ],
       ],
     );
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: cardFill,
-        borderRadius: _radius,
-        border: Border.all(color: scheme.primary, width: 2.0),
-        boxShadow: [
-          BoxShadow(
-            color: scheme.primary.withValues(alpha: 0.45),
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(14.0, 12.0, 14.0, 14.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    final activities = this.activities;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // While progress loads, the whole header is one shimmering block over
+        // itself, drawn invisibly at its real size, so nothing jumps when it
+        // lands.
+        if (loading) ProgressShimmer(child: header) else header,
+        const SizedBox(height: 12.0),
+        Row(
+          spacing: 14.0,
           children: [
-            // While progress loads, the whole header — label, statement,
-            // legend and bar — is one shimmering block over itself, drawn
-            // invisibly at its real size, so nothing jumps when it lands.
-            if (loading) ProgressShimmer(child: header) else header,
-            const SizedBox(height: 18.0),
-            // Play is the width of the card it opens and sits directly on
-            // it under its "Up next", so the two read as one thing.
-            Align(
-              alignment: AlignmentDirectional.centerStart,
+            Expanded(
               child: PulsingGlow(
                 enabled: onPlay != null && !satisfied,
                 continuous: true,
                 borderRadius: MissionPlayButton.radius,
                 child: MissionPlayButton(
                   onPressed: onPlay,
-                  label: playLabel,
+                  action: playLabel,
                   target: playTarget,
-                  width: activities == null
-                      ? null
-                      : ActivityCarousel.defaultCardWidth(context),
                 ),
               ),
             ),
-            // Flush: the row's own top line holds the "Up next".
-            ?activities,
+            if (onPractice case final onPractice?)
+              Expanded(
+                child: BoldTonalButton(
+                  icon: MissionRingPalette.practiceIcon,
+                  label: l10n.practice,
+                  semanticsLabel:
+                      '${l10n.practice}, ${l10n.wordCount(wordCount)}',
+                  height: MissionPlayButton.height,
+                  expand: true,
+                  onPressed: onPractice,
+                ),
+              ),
           ],
+        ),
+        if (activities != null) ...[const SizedBox(height: 8.0), activities],
+      ],
+    );
+  }
+}
+
+/// One of the arrows beside the statement: a filled triangle cut like the
+/// stars, dimmed at the end of the course it can't step past.
+class _StepArrow extends StatelessWidget {
+  final RoundedMarkShape shape;
+  final String label;
+  final VoidCallback? onTap;
+
+  const _StepArrow({
+    required this.shape,
+    required this.label,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return IconButton(
+      tooltip: label,
+      onPressed: onTap,
+      icon: Opacity(
+        opacity: onTap == null ? 0.38 : 1.0,
+        child: RoundedMark(
+          shape: shape,
+          size: 24.0,
+          fill: scheme.secondaryContainer,
+          edge: scheme.primary,
+        ),
+      ),
+    );
+  }
+}
+
+/// The Mission's XP bar with its numbers a hover or long press away, opening
+/// the Mission's detail page when [onTap] is set.
+class _MissionXpMeter extends StatelessWidget {
+  final MissionProgress? progress;
+  final VoidCallback? onTap;
+
+  const _MissionXpMeter({required this.progress, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final numbers = NumberFormat.decimalPattern(
+      Localizations.localeOf(context).toLanguageTag(),
+    );
+    final palette = MissionRingPalette.of(context);
+    final progress = this.progress;
+    final lines = [
+      if (progress != null) ...[
+        if (progress.satisfied) l10n.activityCompleted,
+        l10n.xpFromConversation(
+          numbers.format(progress.breakdown.conversation),
+        ),
+        l10n.xpFromPractice(numbers.format(progress.breakdown.practice)),
+        l10n.xpOfThresholdTowardCanDo(
+          progress.xp,
+          progress.threshold,
+          CanDoTerm.singular,
+        ),
+      ],
+    ];
+    final bar = Padding(
+      // Room for a finger around a thin bar.
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: MissionXpBar(
+        trackColor: palette.track,
+        segments: palette.segmentsFor(progress),
+      ),
+    );
+    return Semantics(
+      label: lines.isEmpty ? null : lines.join(', '),
+      link: onTap != null,
+      // The InkWell below is excluded, so the tap is published here.
+      onTap: onTap,
+      child: ExcludeSemantics(
+        child: Tooltip(
+          message: lines.join('\n'),
+          child: onTap == null
+              ? bar
+              : InkWell(
+                  onTap: onTap,
+                  borderRadius: const BorderRadius.all(Radius.circular(12.0)),
+                  child: bar,
+                ),
         ),
       ),
     );
@@ -357,8 +353,7 @@ class _SwitchLanguageLine extends StatelessWidget {
         ],
       );
     }
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
+    return Center(
       child: Semantics(
         button: true,
         child: InkWell(
@@ -391,58 +386,23 @@ class _SwitchLanguageLine extends StatelessWidget {
   }
 }
 
-/// The Mission's star and can-do statement, which open its detail page: a quiet
-/// link — a chevron at the end and a hover/press wash — so it reads as tappable
-/// without competing with Play. Plain text when [onTap] is null.
+/// The Mission's can-do statement, which opens its detail page: a quiet link
+/// with a hover and press wash. Plain text when [onTap] is null.
 class _MissionLink extends StatelessWidget {
   final String statement;
-  final bool satisfied;
   final VoidCallback? onTap;
 
-  static const double _starSize = 22.0;
-
-  const _MissionLink({
-    required this.statement,
-    required this.satisfied,
-    required this.onTap,
-  });
+  const _MissionLink({required this.statement, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final onTap = this.onTap;
-    // The star leads the statement, there from the start and lit once the
-    // Mission is complete in this course. The learner's own stars, which the
-    // analytics bar counts, are on their Can-Dos page.
     final content = Padding(
-      // Vertical only, so the star lines up with the label above it.
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 6.0,
-        children: [
-          MissionStar.inCourse(complete: satisfied, size: _starSize),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(top: 2.0),
-              // Never larger than the course title above the card
-              // (PanelHeader.titleStyle).
-              child: Text(
-                statement,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  height: 1.25,
-                ),
-              ),
-            ),
-          ),
-          if (onTap != null)
-            Icon(
-              Icons.chevron_right_rounded,
-              size: 20.0,
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-        ],
+      padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 6.0),
+      child: Text(
+        statement,
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(height: 1.3),
       ),
     );
     if (onTap == null) return content;
@@ -452,62 +412,6 @@ class _MissionLink extends StatelessWidget {
         onTap: onTap,
         borderRadius: const BorderRadius.all(Radius.circular(10.0)),
         child: content,
-      ),
-    );
-  }
-}
-
-/// One source in the XP legend: its gold and its XP.
-class _XpSourceLegend extends StatelessWidget {
-  final Color color;
-  final String label;
-
-  const _XpSourceLegend({required this.color, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      spacing: 5.0,
-      children: [
-        MissionXpSwatch(color: color),
-        Text(
-          label,
-          style: theme.textTheme.labelMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// The word count beside Practice.
-class _CountChip extends StatelessWidget {
-  final String text;
-
-  const _CountChip(this.text);
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: scheme.surface.withValues(alpha: 0.6),
-        borderRadius: const BorderRadius.all(Radius.circular(999.0)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 1.0),
-        child: Text(
-          text,
-          style: theme.textTheme.labelSmall?.copyWith(
-            color: scheme.onSecondaryContainer,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
       ),
     );
   }

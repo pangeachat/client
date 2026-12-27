@@ -23,7 +23,7 @@ import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/courses/course_info_chip_widget.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_complete_card.dart';
-import 'package:fluffychat/routes/courses/course_objectives/course_objective_circles.dart';
+import 'package:fluffychat/routes/courses/course_objectives/course_objective_stars.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objectives_view.dart';
 import 'package:fluffychat/widgets/expandable_text.dart';
 
@@ -63,7 +63,7 @@ class CourseOverview extends StatefulWidget {
 
 class _CourseOverviewState extends State<CourseOverview> {
   /// The Mission the Learning Objective section shows, picked from the
-  /// circles; null shows the resolver's current Mission. It rides the URL
+  /// stars; null shows the resolver's current Mission. It rides the URL
   /// (`?mission=`) so the collapsed header and the course map show the same
   /// Mission.
   String? get _selectedMissionId =>
@@ -219,7 +219,7 @@ class _CourseOverviewState extends State<CourseOverview> {
                     ]),
                     builder: (context, _) {
                       final provider = widget.controller.objectivesProvider;
-                      // The Mission on show: the one picked from the circles
+                      // The Mission on show: the one picked from the stars
                       // (while the plan still has it), else the current one.
                       final group =
                           provider.objectiveGroup(_selectedMissionId) ??
@@ -230,35 +230,36 @@ class _CourseOverviewState extends State<CourseOverview> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           // The section is the learner's CURRENT Mission
-                          // (#9437): the Mission circles, then the Mission
+                          // (#9437): the Mission stars, then the Mission
                           // card and the activities that satisfy it, with no
                           // section header (#9420).
-                          CourseObjectiveCircles(
+                          CourseObjectiveStars(
                             objectivesProvider: provider,
                             onSelectMission: _selectMission,
                             selectedMissionId: _selectedMissionId,
                           ),
-                          const SizedBox(height: 4.0),
+                          const SizedBox(height: 8.0),
                           if (complete)
                             CourseCompleteCard(
                               objectiveCount: provider.objectiveCount,
                             )
                           else ...[
-                            // The Mission card (statement, XP ring, Play,
-                            // Practice and the Mission's activities), with a
+                            // The Mission card (statement, XP bar, buttons
+                            // and the Mission's activities), with a
                             // pinged activity's badge on its card.
                             CourseObjectivesList(
                               room: room,
                               shrinkWrap: true,
                               suggestedOnly: true,
                               missionId: group?.objective.id,
+                              onSelectMission: _selectMission,
                               objectivesProvider: provider,
                             ),
                           ],
                           // The full plan, for reading the course's shape —
                           // educators asked for it — rather than choosing
                           // what to do next, so a plain link under the card,
-                          // never competing with Play (#9420).
+                          // never competing with Conversation (#9420).
                           Align(
                             alignment: AlignmentDirectional.centerEnd,
                             child: TextButton(

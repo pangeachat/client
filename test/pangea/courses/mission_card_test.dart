@@ -15,14 +15,17 @@ import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/bold_tonal_button.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_pacing.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_play_button.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_xp_bar.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_xp_ring.dart';
+import 'package:fluffychat/routes/courses/course_objectives/rounded_mark.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import '../audio_players_stub.dart';
 
-/// The course page's Mission card (#9420, #9559): its number, statement, XP
-/// bar with its sources, Play (next, continue or again) on the activity it
-/// opens, Practice with the Mission's word count, and the Mission's
-/// activities inside it.
+/// The course page's Mission card (#9420, #9559): its statement between the
+/// arrows, the teacher's date and note, the XP bar with its numbers in its
+/// tooltip, Conversation and Practice, and the Mission's activities.
 void main() {
   setUpAll(AudioPlayersStub.install);
   tearDownAll(AudioPlayersStub.uninstall);
@@ -58,6 +61,10 @@ void main() {
     WidgetTester tester, {
     VoidCallback? onPlay,
     VoidCallback? onPractice,
+    VoidCallback? onPrevious,
+    VoidCallback? onNext,
+    VoidCallback? onDetails,
+    MissionPacing? pacing,
     bool canPractice = true,
     String playLabel = 'Next activity',
     String? playTarget,
@@ -65,26 +72,33 @@ void main() {
     String? otherLanguageName,
     VoidCallback? onSwitchLanguage,
     bool loading = false,
-    MissionProgress progress = const MissionProgress(
+    MissionProgress? progress = const MissionProgress(
       breakdown: MissionXpBreakdown(chat: 200, goals: 200),
       threshold: 1000,
     ),
+    TextDirection textDirection = TextDirection.ltr,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: L10n.localizationsDelegates,
         supportedLocales: L10n.supportedLocales,
-        // Reduced motion stills Play's pulse, which would otherwise keep a
+        // Reduced motion stills Conversation's pulse, which would otherwise keep a
         // frame scheduled forever.
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context).copyWith(disableAnimations: true),
-          child: child!,
+          child: Directionality(textDirection: textDirection, child: child!),
         ),
         home: Scaffold(
           body: SingleChildScrollView(
             child: MissionCard(
-              group: group,
-              index: 2,
+              group: QuestObjectiveGroup(
+                objective: group.objective,
+                activities: group.activities,
+                pacing: pacing,
+              ),
+              onPrevious: onPrevious,
+              onNext: onNext,
+              onDetails: onDetails,
               progress: progress,
               onPlay: onPlay,
               onPractice: canPractice ? onPractice ?? () {} : null,
@@ -106,22 +120,139 @@ void main() {
         : await tester.pumpAndSettle();
   }
 
-  testWidgets('names the Mission and its XP toward the star', (tester) async {
+  /// The bar's tooltip and its accessible name, for 400 conversation XP.
+  const barTip =
+      'Conversation 400\nPractice 0\n400 of 1,000 XP toward this '
+      'Can-Do';
+  final barLabel = barTip.replaceAll('\n', ', ');
+
+  testWidgets('names the Mission, with no number on the page', (tester) async {
     await pump(tester, onPlay: () {});
-    expect(find.text('CAN-DO 2'), findsOneWidget);
     expect(find.text('Can greet.'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'\d')), findsNothing);
+  });
+
+  testWidgets('the bar tells its XP by source and opens the detail page', (
+    tester,
+  ) async {
+    var opened = 0;
+    await pump(tester, onPlay: () {}, onDetails: () => opened++);
+    expect(find.byTooltip(barTip), findsOneWidget);
+    expect(find.bySemanticsLabel(barLabel), findsOneWidget);
+    await tester.tap(find.byType(MissionXpBar));
+    expect(opened, 1);
+    await tester.tap(find.text('Can greet.'));
+    expect(opened, 2);
+  });
+
+  testWidgets('each part of the bar with room carries its icon, and one with '
+      'no XP is not drawn', (tester) async {
+    MissionProgress split(int chat, int practice) => MissionProgress(
+      breakdown: MissionXpBreakdown(chat: chat, practice: practice),
+      threshold: 1000,
+    );
+    Finder inBar(IconData icon) => find.descendant(
+      of: find.byType(MissionXpBar),
+      matching: find.byIcon(icon),
+    );
+
+    await pump(tester, onPlay: () {}, progress: split(500, 200));
+    final chat = tester.getCenter(inBar(MissionRingPalette.conversationIcon));
+    final practice = tester.getCenter(inBar(MissionRingPalette.practiceIcon));
+    expect(chat.dx, lessThan(practice.dx));
+
+    await pump(tester, onPlay: () {}, progress: split(500, 0));
+    expect(inBar(MissionRingPalette.practiceIcon), findsNothing);
+
+    // Drawn, but too short for its icon.
+    await pump(tester, onPlay: () {}, progress: split(500, 5));
+    expect(inBar(MissionRingPalette.practiceIcon), findsNothing);
+  });
+
+  testWidgets('the arrows step to the Missions beside it, and stop at the '
+      'end', (tester) async {
+    var steps = 0;
+    await pump(tester, onPlay: () {}, onPrevious: () => steps--);
+    await tester.tap(find.byTooltip('Previous'));
+    expect(steps, -1);
+    await tester.tap(find.byTooltip('Next'), warnIfMissed: false);
+    expect(steps, -1);
+
+    await pump(tester, onPlay: () {}, onNext: () => steps = 5);
+    await tester.tap(find.byTooltip('Next'));
+    expect(steps, 5);
+  });
+
+  testWidgets('right to left, the bar fills from the right and the arrows '
+      'swap sides', (tester) async {
+    await pump(
+      tester,
+      onPlay: () {},
+      onPrevious: () {},
+      onNext: () {},
+      progress: const MissionProgress(
+        breakdown: MissionXpBreakdown(chat: 400, practice: 300),
+        threshold: 1000,
+      ),
+      textDirection: TextDirection.rtl,
+    );
+    double x(Finder finder) => tester.getCenter(finder).dx;
+    Finder inBar(IconData icon) => find.descendant(
+      of: find.byType(MissionXpBar),
+      matching: find.byIcon(icon),
+    );
     expect(
-      find.bySemanticsLabel('400 of 1,000 XP toward this Can-Do'),
-      findsOneWidget,
+      x(inBar(MissionRingPalette.conversationIcon)),
+      greaterThan(x(inBar(MissionRingPalette.practiceIcon))),
+    );
+    expect(
+      x(find.byTooltip('Previous')),
+      greaterThan(x(find.byTooltip('Next'))),
     );
   });
 
-  testWidgets('the XP splits into conversation and practice', (tester) async {
+  testWidgets('with no progress to tell, the bar is not a nameless link', (
+    tester,
+  ) async {
+    var opened = 0;
+    await pump(
+      tester,
+      onPlay: () {},
+      onDetails: () => opened++,
+      progress: null,
+    );
+    await tester.tap(find.byType(MissionXpBar), warnIfMissed: false);
+    expect(opened, 0);
+    await tester.tap(find.text('Can greet.'));
+    expect(opened, 1);
+  });
+
+  testWidgets('with no Mission to step to, there are no arrows', (
+    tester,
+  ) async {
     await pump(tester, onPlay: () {});
-    // Conversation is chat, speaking and goals together.
-    expect(find.text('Conversation 400'), findsOneWidget);
-    expect(find.text('Practice 0'), findsOneWidget);
-    expect(find.text('400 / 1,000 XP'), findsOneWidget);
+    expect(find.byType(RoundedMark), findsNothing);
+  });
+
+  testWidgets('the teacher\'s date and note sit under the statement', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      onPlay: () {},
+      pacing: MissionPacing(
+        note: 'Lesson 6',
+        dueAt: DateTime.utc(2026, 10, 20, 21),
+        timeZone: 'America/New_York',
+      ),
+    );
+    final statement = tester.getRect(find.text('Can greet.'));
+    final due = tester.getRect(find.byType(MissionDueChip));
+    final note = tester.getRect(find.text('Lesson 6'));
+    final bar = tester.getRect(find.byType(MissionXpBar));
+    expect(due.top, greaterThanOrEqualTo(statement.bottom));
+    expect(note.top, greaterThanOrEqualTo(due.bottom));
+    expect(bar.top, greaterThanOrEqualTo(note.bottom));
   });
 
   // client#10086: the best XP the learner has had decides it.
@@ -139,25 +270,40 @@ void main() {
 
     await pump(tester, onPlay: () {}, progress: at(1000));
     expect(filled(), 1.0);
-    expect(find.text('200 / 1,000 XP'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('^Completed.*200 of 1,000 XP')),
+      findsOneWidget,
+    );
 
     // The teacher asks for more than that best.
     await pump(tester, onPlay: () {}, progress: at(2000));
     expect(filled(), 0.1);
   });
 
-  testWidgets('Play names the activity it opens', (tester) async {
+  testWidgets('Conversation always reads the same and names what it opens', (
+    tester,
+  ) async {
     await pump(
       tester,
       onPlay: () {},
       playLabel: 'Continue activity',
       playTarget: 'Market day',
     );
-    expect(find.text('Continue activity'), findsOneWidget);
+    expect(find.text('Conversation'), findsOneWidget);
+    expect(find.byTooltip('Continue activity: Market day'), findsOneWidget);
     expect(
-      find.bySemanticsLabel('Continue activity: Market day'),
+      find.bySemanticsLabel('Conversation, Continue activity: Market day'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('the two buttons share the width, and Conversation takes it all '
+      'with no Practice', (tester) async {
+    double widthOf(Type type) => tester.getSize(find.byType(type)).width;
+    await pump(tester, onPlay: () {});
+    expect(widthOf(MissionPlayButton), widthOf(BoldTonalButton));
+    await pump(tester, onPlay: () {}, canPractice: false);
+    expect(widthOf(MissionPlayButton), widthOf(MissionCard));
   });
 
   testWidgets('a course in another language offers the switch in place of '
@@ -169,11 +315,7 @@ void main() {
       otherLanguageName: 'French',
       onSwitchLanguage: () => switches++,
     );
-    expect(find.textContaining('Conversation'), findsNothing);
-    expect(
-      find.bySemanticsLabel('400 of 1,000 XP toward this Can-Do'),
-      findsNothing,
-    );
+    expect(find.byType(MissionXpBar), findsNothing);
     await tester.tap(find.textContaining('French'));
     expect(switches, 1);
   });
@@ -203,7 +345,7 @@ void main() {
     expect(find.byType(BoldTonalButton), findsNothing);
   });
 
-  testWidgets('Play and Practice are pressable by a screen reader', (
+  testWidgets('Conversation and Practice are pressable by a screen reader', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
@@ -214,7 +356,7 @@ void main() {
     void press(String label) =>
         tester.semantics.tap(find.semantics.byLabel(label));
 
-    press('Next activity');
+    press('Conversation, Next activity');
     // Practice says how many words it drills: three, once per lemma.
     press('Practice, 3 words');
     expect(plays, 1);
@@ -222,11 +364,11 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('with nothing to open, Play is disabled', (tester) async {
+  testWidgets('with nothing to open, Conversation is disabled', (tester) async {
     final semantics = tester.ensureSemantics();
     await pump(tester);
     final data = tester
-        .getSemantics(find.bySemanticsLabel('Next activity'))
+        .getSemantics(find.bySemanticsLabel('Conversation, Next activity'))
         .getSemanticsData();
     expect(data.flagsCollection.isEnabled, Tristate.isFalse);
     expect(data.hasAction(SemanticsAction.tap), isFalse);

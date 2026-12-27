@@ -56,7 +56,11 @@ class MissionDueChip extends StatelessWidget {
 class MissionNoteLine extends StatelessWidget {
   final String note;
 
-  const MissionNoteLine({required this.note, super.key});
+  /// Centred, for the course page's Mission card, whose statement and date
+  /// are; the full plan's sections start at the edge.
+  final bool centered;
+
+  const MissionNoteLine({required this.note, this.centered = false, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -64,6 +68,9 @@ class MissionNoteLine extends StatelessWidget {
     return Padding(
       padding: const EdgeInsetsDirectional.only(start: 6.0),
       child: Row(
+        mainAxisAlignment: centered
+            ? MainAxisAlignment.center
+            : MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
@@ -75,7 +82,8 @@ class MissionNoteLine extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 4.0),
-          Expanded(
+          Flexible(
+            fit: centered ? FlexFit.loose : FlexFit.tight,
             child: ExpandableText(
               note,
               maxLines: FluffyThemes.isColumnMode(context) ? 2 : 3,

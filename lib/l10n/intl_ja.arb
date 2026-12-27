@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-24 19:15:10.268048",
+    "@@last_modified": "2026-12-27 12:49:46.982246",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10592,7 +10592,6 @@
     "practiceCanDo": "この{canDo}を練習する",
     "canDoCircleComplete": "{canDo} {index}: 完了",
     "canDoCircleUpNext": "{canDo} {index}: 次",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "この{canDo}は{language}のコースからのものです。これに関する進捗は、{language}を学習している間のみカウントされます。",
     "canDoLanguageMismatchDesc": "この{canDo}は{language}のコースからのものです。目標言語を{language}に切り替えますか？",
     "noCanDoActivitiesYet": "この{canDo}のアクティビティをまだ完了していません。コースから始めてください。",
@@ -10857,5 +10856,6 @@
     "emailLoadErrorTitle": "メール設定を読み込めませんでした",
     "emailLoadErrorBody": "接続を確認して、もう一度お試しください。",
     "writingAssistanceChoicesDescription": "Pangea Chatは、メッセージを修正したり翻訳したりするだけではありません。選択肢を提示します。正しいものもあれば間違っているものもあり、複数の選択肢が正しい場合もあります。",
-    "translatingLabel": "翻訳中…"
+    "translatingLabel": "翻訳中…",
+    "missionConversation": "会話"
 }

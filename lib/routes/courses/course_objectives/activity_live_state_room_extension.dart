@@ -29,7 +29,7 @@ extension ActivityLiveStateRoomExtension on Room {
   /// [activityId]'s live state in this joined course — the learner's own
   /// unfinished session (ongoing, pending or active) first, else coursemates'
   /// open sessions from the discovery cache (joinable). Shared by the course
-  /// page's row, the Mission circles' ping bell and a Learning Objective's
+  /// page's row, the Mission stars' ping bell and a Learning Objective's
   /// detail page.
   ActivityLiveState activityLiveState(String activityId) {
     final ongoingId = activeActivityRoomId(activityId);

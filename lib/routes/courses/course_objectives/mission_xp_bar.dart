@@ -1,103 +1,84 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
+import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_xp_ring.dart';
 
-/// A Mission's XP as a horizontal bar (#9559), on the course page's Mission
-/// card: [MissionXpRing]-style segments laid end to end from the start
-/// edge over a [trackColor] track, clamped so together they never pass the
-/// end. Thin [gapColor] cuts keep neighbouring golds apart, as on the ring.
+/// A Mission's XP as a thick horizontal bar on the course page's Mission card
+/// (#9559): [segments] laid end to end from the start edge over a [trackColor]
+/// track, clamped so together they never pass the end. Each segment runs back
+/// under the one before it, so each ends in the bar's own rounded end, and
+/// carries its source's icon where it has room.
 class MissionXpBar extends StatelessWidget {
   final List<MissionXpRingSegment> segments;
   final Color trackColor;
-  final Color gapColor;
-  final double height;
 
   const MissionXpBar({
     required this.segments,
     required this.trackColor,
-    required this.gapColor,
-    this.height = 12.0,
     super.key,
   });
 
+  static const double height = 22.0;
+  static const double _iconSize = 13.0;
+  static const BorderRadius _radius = BorderRadius.all(
+    Radius.circular(height / 2),
+  );
+
   @override
-  Widget build(BuildContext context) => SizedBox(
-    height: height,
-    width: double.infinity,
-    child: CustomPaint(
-      painter: _MissionXpBarPainter(
-        segments: segments,
-        trackColor: trackColor,
-        gapColor: gapColor,
-        textDirection: Directionality.of(context),
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: _radius,
+    child: ColoredBox(
+      color: trackColor,
+      child: SizedBox(
+        height: height,
+        width: double.infinity,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final full = constraints.maxWidth;
+            final runs = <(MissionXpRingSegment, double, double)>[];
+            var start = 0.0;
+            for (final segment in segments) {
+              final width = math.min(segment.fraction * full, full - start);
+              if (width <= 0) continue;
+              runs.add((segment, start, width));
+              start += width;
+            }
+            return Stack(
+              children: [
+                // The last source first, so each earlier one lies over it.
+                for (final (segment, start, width) in runs.reversed)
+                  PositionedDirectional(
+                    start: 0,
+                    top: 0,
+                    bottom: 0,
+                    width: start + width,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: segment.color,
+                        borderRadius: _radius,
+                      ),
+                    ),
+                  ),
+                for (final (segment, start, width) in runs)
+                  if (segment.icon != null && width >= height)
+                    PositionedDirectional(
+                      start: start,
+                      top: 0,
+                      bottom: 0,
+                      width: width,
+                      child: Icon(
+                        segment.icon,
+                        size: _iconSize,
+                        color: Theme.of(context).pangea.onGoldFixed,
+                      ),
+                    ),
+              ],
+            );
+          },
+        ),
       ),
     ),
   );
-}
-
-class _MissionXpBarPainter extends CustomPainter {
-  final List<MissionXpRingSegment> segments;
-  final Color trackColor;
-  final Color gapColor;
-  final TextDirection textDirection;
-
-  _MissionXpBarPainter({
-    required this.segments,
-    required this.trackColor,
-    required this.gapColor,
-    required this.textDirection,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final bounds = Offset.zero & size;
-    final rrect = RRect.fromRectAndRadius(
-      bounds,
-      Radius.circular(size.height / 2),
-    );
-    canvas.save();
-    canvas.clipRRect(rrect);
-    canvas.drawRect(bounds, Paint()..color = trackColor);
-
-    final rtl = textDirection == TextDirection.rtl;
-    var start = 0.0;
-    var remaining = 1.0;
-    final cuts = <double>[];
-    for (final segment in segments) {
-      final fraction = segment.fraction.clamp(0.0, remaining);
-      if (fraction <= 0) continue;
-      final width = fraction * size.width;
-      final left = rtl ? size.width - start - width : start;
-      canvas.drawRect(
-        Rect.fromLTWH(left, 0, width, size.height),
-        Paint()..color = segment.color,
-      );
-      start += width;
-      remaining -= fraction;
-      cuts.add(start);
-    }
-    // Cuts between neighbouring segments, never after the last one.
-    if (cuts.length > 1) {
-      final cut = Paint()
-        ..color = gapColor
-        ..strokeWidth = 2.0;
-      for (final x in cuts.sublist(0, cuts.length - 1)) {
-        final dx = rtl ? size.width - x : x;
-        canvas.drawLine(Offset(dx, 0), Offset(dx, size.height), cut);
-      }
-    }
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(covariant _MissionXpBarPainter old) =>
-      old.trackColor != trackColor ||
-      old.gapColor != gapColor ||
-      old.textDirection != textDirection ||
-      old.segments.length != segments.length ||
-      [
-        for (var i = 0; i < segments.length; i++)
-          old.segments[i].fraction != segments[i].fraction ||
-              old.segments[i].color != segments[i].color,
-      ].any((changed) => changed);
 }

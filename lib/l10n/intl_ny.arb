@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-24 19:15:11.923117",
+    "@@last_modified": "2026-12-27 12:49:49.028799",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Chitani {canDo} iyi",
     "canDoCircleComplete": "{canDo} {index}: yamalizidwa",
     "canDoCircleUpNext": "{canDo} {index}: yotsatira",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Izi {canDo} zikuchokera ku kosi ya {language}. Kupita patsogolo kwanu kumangowerengedwa mukamaphunzira {language}.",
     "canDoLanguageMismatchDesc": "Izi {canDo} zikuchokera ku kosi ya {language}. Musinthe chilankhulo chanu chofuna kuphunzira kukhala {language}?",
     "noCanDoActivitiesYet": "Simunachitepo chilichonse pa {canDo} iyi. Yambani imodzi kuchokera ku kosi yanu.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Sitinathe kukweza zokonda zanu za imelo",
     "emailLoadErrorBody": "Onetsetsani intaneti yanu ndikuyesanso.",
     "writingAssistanceChoicesDescription": "Pangea Chat sichingongolola kapena kumasulira uthenga wanu. Imakupatsani zosankha. Zina ndi zolondola ndipo zina ndi zolakwika, ndipo nthawi zina zoposa chimodzi zimakhala zolondola.",
-    "translatingLabel": "Kumasulira…"
+    "translatingLabel": "Kumasulira…",
+    "missionConversation": "Kukambirana"
 }

@@ -3358,7 +3358,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-24 19:15:08.097954",
+    "@@last_modified": "2026-12-27 12:49:45.118595",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10698,7 +10698,6 @@
     "practiceCanDo": "Εξασκήσου σε αυτό το {canDo}",
     "canDoCircleComplete": "{canDo} {index}: ολοκληρώθηκε",
     "canDoCircleUpNext": "{canDo} {index}: επόμενο",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Αυτό το {canDo} προέρχεται από ένα μάθημα στα {language}. Η πρόοδός σου σε αυτό μετράει μόνο όσο μαθαίνεις {language}.",
     "canDoLanguageMismatchDesc": "Αυτό το {canDo} προέρχεται από ένα μάθημα στα {language}. Να αλλάξεις τη γλώσσα-στόχο σου σε {language};",
     "noCanDoActivitiesYet": "Δεν έχεις ολοκληρώσει ακόμα κάποια δραστηριότητα για αυτό το {canDo}. Ξεκίνησε μία από το μάθημά σου.",
@@ -10963,5 +10962,6 @@
     "emailLoadErrorTitle": "Δεν μπορέσαμε να φορτώσουμε τις ρυθμίσεις email σας",
     "emailLoadErrorBody": "Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
     "writingAssistanceChoicesDescription": "Το Pangea Chat δεν διορθώνει ή μεταφράζει απλώς το μήνυμά σας. Σας δίνει επιλογές. Κάποιες είναι σωστές και κάποιες λανθασμένες, και μερικές φορές περισσότερες από μία είναι σωστές.",
-    "translatingLabel": "Μεταφράζεται…"
+    "translatingLabel": "Μεταφράζεται…",
+    "missionConversation": "Συνομιλία"
 }

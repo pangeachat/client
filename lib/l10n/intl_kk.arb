@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-24 19:15:10.362390",
+    "@@last_modified": "2026-12-27 12:49:47.318340",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Осы {canDo} жаттығуын орындаңыз",
     "canDoCircleComplete": "{canDo} {index}: аяқталды",
     "canDoCircleUpNext": "{canDo} {index}: келесі",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Бұл {canDo} {language} тіліндегі курстан. Ондағы үлгеріміңіз {language} тілін үйреніп жатқанда ғана есептеледі.",
     "canDoLanguageMismatchDesc": "Бұл {canDo} {language} тіліндегі курстан. Мақсатты тіліңізді {language} тіліне ауыстырасыз ба?",
     "noCanDoActivitiesYet": "Сіз бұл {canDo} үшін әлі ешқандай әрекетті аяқтаған жоқсыз. Курсыңыздан бастаңыз.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Электрондық пошта параметрлеріңізді жүктей алмадық",
     "emailLoadErrorBody": "Байланысыңызды тексеріп, қайталап көріңіз.",
     "writingAssistanceChoicesDescription": "Pangea Chat хабарламаңызды түзетіп немесе аударып қана қоймайды. Ол сізге таңдау ұсынады. Кейбіреулері дұрыс, кейбіреулері қате, ал кейде бірнешеуі дұрыс болады.",
-    "translatingLabel": "Аударылуда…"
+    "translatingLabel": "Аударылуда…",
+    "missionConversation": "Әңгіме"
 }

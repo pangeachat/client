@@ -1224,7 +1224,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-24 19:15:17.326005",
+    "@@last_modified": "2026-12-27 12:49:50.731405",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10780,7 +10780,6 @@
     "practiceCanDo": "練習呢個 {canDo}",
     "canDoCircleComplete": "{canDo} {index}: 已完成",
     "canDoCircleUpNext": "{canDo} {index}: 準備開始",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "呢個 {canDo} 嚟自 {language} 課程。你喺呢個 {canDo} 嘅進度只會喺你學習 {language} 嘅時候計算。",
     "canDoLanguageMismatchDesc": "呢個 {canDo} 嚟自 {language} 課程。想轉目標語言做 {language} 嗎？",
     "noCanDoActivitiesYet": "你仲未完成呢個 {canDo} 嘅任何活動。喺你嘅課程入面開始一個啦。",
@@ -11045,5 +11044,6 @@
     "emailLoadErrorTitle": "我哋無法載入你嘅電郵設定",
     "emailLoadErrorBody": "檢查你嘅連線，然後再試一次。",
     "writingAssistanceChoicesDescription": "Pangea Chat 不單止會糾正或翻譯你嘅訊息，仲會畀你多個選擇。有啲啱，有啲錯，有時甚至多過一個都啱。",
-    "translatingLabel": "翻譯中…"
+    "translatingLabel": "翻譯中…",
+    "missionConversation": "對話"
 }

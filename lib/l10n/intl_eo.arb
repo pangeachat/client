@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:07.963818",
+    "@@last_modified": "2026-12-27 12:49:45.254851",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10768,7 +10768,6 @@
     "practiceCanDo": "Praktiku ĉi tiun {canDo}",
     "canDoCircleComplete": "{canDo} {index}: kompleta",
     "canDoCircleUpNext": "{canDo} {index}: sekva",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Ĉi tiu {canDo} estas el kurso en {language}. Via progreso pri ĝi validas nur dum vi lernas {language}.",
     "canDoLanguageMismatchDesc": "Ĉi tiu {canDo} estas el kurso en {language}. Ĉu ŝanĝi vian celolingvon al {language}?",
     "noCanDoActivitiesYet": "Vi ankoraŭ ne kompletigis agadon por ĉi tiu {canDo}. Komencu unu el via kurso.",
@@ -11033,5 +11032,6 @@
     "emailLoadErrorTitle": "Ni ne povis ŝargi viajn retpoŝtajn agordojn",
     "emailLoadErrorBody": "Kontrolu vian konekton kaj reprovu.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne nur korektas aŭ tradukas vian mesaĝon. Ĝi donas al vi elektojn. Kelkaj estas ĝustaj kaj kelkaj estas malĝustaj, kaj foje pli ol unu estas ĝusta.",
-    "translatingLabel": "Tradukante…"
+    "translatingLabel": "Tradukante…",
+    "missionConversation": "Konversacio"
 }

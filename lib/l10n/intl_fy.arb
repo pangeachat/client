@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-24 19:15:09.611959",
+    "@@last_modified": "2026-12-27 12:49:45.746740",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Oefenje dizze {canDo}",
     "canDoCircleComplete": "{canDo} {index}: foltôge",
     "canDoCircleUpNext": "{canDo} {index}: folgjende",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Dizze {canDo} komt fan in kursus yn it {language}. Jo foarútgong dêrop telt allinich as jo {language} leare.",
     "canDoLanguageMismatchDesc": "Dizze {canDo} komt fan in kursus yn it {language}. Jo doeltaal feroarje nei {language}?",
     "noCanDoActivitiesYet": "Jo hawwe noch gjin aktiviteit foltôge foar dizze {canDo}. Begjin ien fan jo kursus.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Wy koene jo e-mailynstellingen net lade",
     "emailLoadErrorBody": "Kontrolearje jo ferbining en besykje it opnij.",
     "writingAssistanceChoicesDescription": "Pangea Chat korrizjearret of oerset jo berjocht net allinnich. It jout jo karren. Guon binne goed en guon binne ferkeard, en soms binne mear as ien goed.",
-    "translatingLabel": "Oersetten…"
+    "translatingLabel": "Oersetten…",
+    "missionConversation": "Petear"
 }

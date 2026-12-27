@@ -21,7 +21,7 @@ import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_header_actions.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
-import 'package:fluffychat/routes/courses/course_objectives/objective_progress_circles.dart';
+import 'package:fluffychat/routes/courses/course_objectives/objective_star_row.dart';
 import 'package:fluffychat/routes/world/course_context_bar.dart';
 import 'package:fluffychat/routes/world/left_panel/floor_chevron.dart';
 import 'package:fluffychat/routes/world/panel_header.dart';
@@ -179,16 +179,16 @@ void main() {
     await pumpBar(tester);
 
     expect(find.text(courseName), findsOneWidget);
-    expect(find.byType(ObjectiveProgressCircles), findsOneWidget);
+    expect(find.byType(ObjectiveStarRow), findsOneWidget);
   });
 
   /// #10221 — collapsing the card mounts this bar over the course the card
   /// just read. The bar asked for that outline only after its first frame,
-  /// so its Can-Do circles were empty on that frame and back on the next:
+  /// so its Can-Do stars were empty on that frame and back on the next:
   /// the blink on every collapse. The card's read is in the outline memo, so
   /// the bar's first frame must already draw it. The test stops ON that
   /// frame: settling would let a late rebuild pass.
-  testWidgets('its first frame draws the circles the card already read', (
+  testWidgets('its first frame draws the stars the card already read', (
     tester,
   ) async {
     stubTwoMissionCourse();
@@ -201,13 +201,13 @@ void main() {
     await pumpBar(tester, settle: false);
     // The L10n delegate resolves asynchronously, so the bar's first frame is
     // a pump or two in.
-    final circles = find.byType(ObjectiveProgressCircles);
-    for (var i = 0; i < 10 && circles.evaluate().isEmpty; i++) {
+    final stars = find.byType(ObjectiveStarRow);
+    for (var i = 0; i < 10 && stars.evaluate().isEmpty; i++) {
       await tester.pump(const Duration(milliseconds: 16));
     }
 
     expect(
-      tester.widget<ObjectiveProgressCircles>(circles).items,
+      tester.widget<ObjectiveStarRow>(stars).items,
       hasLength(2),
       reason: 'the incoming bar must not draw an empty row',
     );
@@ -253,14 +253,14 @@ void main() {
     );
   });
 
-  testWidgets('title, circles and glyphs share the header\'s content inset', (
+  testWidgets('title, stars and glyphs share the header\'s content inset', (
     tester,
   ) async {
     await pumpBar(tester);
 
     final bar = tester.getRect(find.byType(CourseContextBar));
     final title = tester.getRect(find.text(courseName));
-    final circles = tester.getRect(find.byType(ObjectiveProgressCircles));
+    final stars = tester.getRect(find.byType(ObjectiveStarRow));
     final glyph = tester.getRect(
       find.descendant(
         of: find.byType(ChevronToggle),
@@ -268,10 +268,10 @@ void main() {
       ),
     );
     expect(title.left, bar.left + PanelHeader.contentInset);
-    expect(circles.left, bar.left + PanelHeader.contentInset);
+    expect(stars.left, bar.left + PanelHeader.contentInset);
     // The row never runs past the buttons' edge.
     expect(
-      circles.right,
+      stars.right,
       lessThanOrEqualTo(bar.right - PanelHeader.contentInset),
     );
     expect(glyph.right, bar.right - PanelHeader.contentInset);
@@ -350,10 +350,10 @@ void main() {
 
     await pumpBar(tester);
     int total() => tester
-        .widget<ObjectiveProgressCircles>(find.byType(ObjectiveProgressCircles))
+        .widget<ObjectiveStarRow>(find.byType(ObjectiveStarRow))
         .items
         .length;
-    expect(total(), 2, reason: 'one circle per Mission in the copy');
+    expect(total(), 2, reason: 'one star per Mission in the copy');
 
     await tester.runAsync(() async {
       putCopy(room, {

@@ -2925,7 +2925,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-24 19:15:10.824776",
+    "@@last_modified": "2026-12-27 12:49:48.087879",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10604,7 +10604,6 @@
     "practiceCanDo": "Praktikuoti šį {canDo}",
     "canDoCircleComplete": "{canDo} {index}: baigta",
     "canDoCircleUpNext": "{canDo} {index}: toliau",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Šis {canDo} yra iš kurso {language} kalba. Jūsų pažanga jame skaičiuojama tik tada, kai mokotės {language} kalbos.",
     "canDoLanguageMismatchDesc": "Šis {canDo} yra iš kurso {language} kalba. Pakeisti tikslinę kalbą į {language}?",
     "noCanDoActivitiesYet": "Dar neatlikote veiklos šiam {canDo}. Pradėkite vieną iš savo kurso.",
@@ -10869,5 +10868,6 @@
     "emailLoadErrorTitle": "Nepavyko įkelti jūsų el. pašto nustatymų",
     "emailLoadErrorBody": "Patikrinkite ryšį ir bandykite dar kartą.",
     "writingAssistanceChoicesDescription": "„Pangea Chat“ ne tik pataiso ar išverčia jūsų žinutę. Jis suteikia jums pasirinkimų. Kai kurie yra teisingi, o kai kurie – klaidingi, o kartais teisingi yra keli.",
-    "translatingLabel": "Verčiama…"
+    "translatingLabel": "Verčiama…",
+    "missionConversation": "Pokalbis"
 }

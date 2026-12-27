@@ -26,15 +26,10 @@ class ObjectiveSectionScrollArrow extends StatelessWidget {
   final ArrowDirection direction;
   final VoidCallback onTap;
 
-  /// Narrows the band the chevron centres in, for a strip that covers more
-  /// than the content it scrolls past (the Mission circles' row, #9602).
-  final EdgeInsets chevronInsets;
-
   const ObjectiveSectionScrollArrow({
     super.key,
     required this.direction,
     required this.onTap,
-    this.chevronInsets = EdgeInsets.zero,
   });
 
   @override
@@ -64,7 +59,7 @@ class ObjectiveSectionScrollArrow extends StatelessWidget {
           onTap: onTap,
           child: Container(
             width: width,
-            padding: const EdgeInsets.all(8.0) + chevronInsets,
+            padding: const EdgeInsets.all(8.0),
             decoration: BoxDecoration(color: theme.colorScheme.surface),
             child: Center(child: Icon(direction.icon)),
           ),

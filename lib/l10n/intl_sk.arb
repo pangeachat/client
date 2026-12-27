@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-24 19:15:12.997070",
+    "@@last_modified": "2026-12-27 12:49:49.431917",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10768,7 +10768,6 @@
     "practiceCanDo": "Precvičte si toto {canDo}",
     "canDoCircleComplete": "{canDo} {index}: dokončené",
     "canDoCircleUpNext": "{canDo} {index}: ďalšie v poradí",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Toto {canDo} je z kurzu v jazyku {language}. Váš pokrok sa počíta iba vtedy, keď sa učíte {language}.",
     "canDoLanguageMismatchDesc": "Toto {canDo} je z kurzu v jazyku {language}. Prepnúť cieľový jazyk na {language}?",
     "noCanDoActivitiesYet": "Zatiaľ ste nedokončili žiadnu aktivitu pre toto {canDo}. Spustite ju z vášho kurzu.",
@@ -11033,5 +11032,6 @@
     "emailLoadErrorTitle": "Nepodarilo sa nám načítať vaše nastavenia e-mailu",
     "emailLoadErrorBody": "Skontrolujte pripojenie a skúste to znova.",
     "writingAssistanceChoicesDescription": "Pangea Chat vašu správu nielen opraví alebo preloží. Ponúka vám možnosti. Niektoré sú správne, iné nesprávne a niekedy je správnych aj viacero možností.",
-    "translatingLabel": "Prekladá sa…"
+    "translatingLabel": "Prekladá sa…",
+    "missionConversation": "Konverzácia"
 }

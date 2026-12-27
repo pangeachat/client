@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-24 19:15:22.502590",
+    "@@last_modified": "2026-12-27 12:49:48.589904",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Øv på denne {canDo}",
     "canDoCircleComplete": "{canDo} {index}: fullført",
     "canDoCircleUpNext": "{canDo} {index}: neste",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Denne {canDo} er fra et kurs i {language}. Fremgangen din på den teller bare når du lærer {language}.",
     "canDoLanguageMismatchDesc": "Denne {canDo} er fra et kurs i {language}. Vil du bytte målspråk til {language}?",
     "noCanDoActivitiesYet": "Du har ikke fullført en aktivitet for denne {canDo} ennå. Start en fra kurset ditt.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Vi kunne ikke laste inn e-postinnstillingene dine",
     "emailLoadErrorBody": "Sjekk tilkoblingen din og prøv igjen.",
     "writingAssistanceChoicesDescription": "Pangea Chat korrigerer eller oversetter ikke bare meldingen din. Den gir deg valg. Noen er riktige og noen er feil, og noen ganger er mer enn én riktig.",
-    "translatingLabel": "Oversetter…"
+    "translatingLabel": "Oversetter…",
+    "missionConversation": "Samtale"
 }

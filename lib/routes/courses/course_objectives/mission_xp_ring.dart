@@ -2,14 +2,15 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'package:material_symbols_icons/symbols.dart';
+
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 
 /// The colours of a Mission's XP meter, shared by every surface that draws
 /// one (the course page's Mission card bar, the Learning Objectives list and
 /// detail rings): deep gold for conversation, pale gold for practice — apart
-/// by lightness rather than hue alone — on the same track as the Mission
-/// circles, whose single deeper gold marks overall progress (#9559).
+/// by lightness rather than hue alone — on one shared track (#9559).
 class MissionRingPalette {
   final Color track;
   final Color conversation;
@@ -20,6 +21,10 @@ class MissionRingPalette {
     required this.conversation,
     required this.practice,
   });
+
+  /// The two sources' icons, on the Mission card's bar and its two buttons.
+  static const IconData conversationIcon = Icons.chat_bubble;
+  static const IconData practiceIcon = Symbols.fitness_center;
 
   factory MissionRingPalette.of(BuildContext context) {
     final theme = Theme.of(context);
@@ -48,10 +53,12 @@ class MissionRingPalette {
       MissionXpRingSegment(
         fraction: breakdown.conversation / whole,
         color: conversation,
+        icon: conversationIcon,
       ),
       MissionXpRingSegment(
         fraction: breakdown.practice / whole,
         color: practice,
+        icon: practiceIcon,
       ),
     ];
   }
@@ -83,7 +90,15 @@ class MissionXpRingSegment {
   final double fraction;
   final Color color;
 
-  const MissionXpRingSegment({required this.fraction, required this.color});
+  /// The source's icon, drawn where the segment has room for it
+  /// ([MissionXpBar]); the ring draws none.
+  final IconData? icon;
+
+  const MissionXpRingSegment({
+    required this.fraction,
+    required this.color,
+    this.icon,
+  });
 }
 
 /// A ring that fills clockwise from the top with [segments] laid end to end

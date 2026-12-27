@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-24 19:15:12.773192",
+    "@@last_modified": "2026-12-27 12:49:49.537651",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "هن {canDo} جي مشق ڪريو",
     "canDoCircleComplete": "{canDo} {index}: مڪمل",
     "canDoCircleUpNext": "{canDo} {index}: اڳيان",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "هي {canDo} {language} ۾ هڪ ڪورس مان آهي. ان تي توهان جي ترقي صرف ان وقت شمار ٿيندي جڏهن توهان {language} سکي رهيا آهيو.",
     "canDoLanguageMismatchDesc": "هي {canDo} {language} ۾ هڪ ڪورس مان آهي. ڇا توهان پنهنجي ٽارگيٽ ٻولي {language} ۾ تبديل ڪندا؟",
     "noCanDoActivitiesYet": "توهان اڃا تائين هن {canDo} لاءِ ڪا به سرگرمي مڪمل نه ڪئي آهي. پنهنجي ڪورس مان هڪ شروع ڪريو.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "اسان توهان جي اي ميل سيٽنگون لوڊ نه ڪري سگهياسين",
     "emailLoadErrorBody": "پنهنجو ڪنيڪشن چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.",
     "writingAssistanceChoicesDescription": "پنگيا چيٽ صرف توهان جي پيغام کي درست يا ترجمو نٿو ڪري. اهو توهان کي چونڊون ڏئي ٿو. ڪجهه صحيح آهن ۽ ڪجهه غلط آهن، ۽ ڪڏهن ڪڏهن هڪ کان وڌيڪ صحيح آهن.",
-    "translatingLabel": "ترجمو ٿي رهيو آهي…"
+    "translatingLabel": "ترجمو ٿي رهيو آهي…",
+    "missionConversation": "ڳالهه ٻولهه"
 }

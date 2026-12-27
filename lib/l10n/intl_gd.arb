@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-24 19:15:08.999976",
+    "@@last_modified": "2026-12-27 12:49:45.691722",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Cleachd an {canDo} seo",
     "canDoCircleComplete": "{canDo} {index}: deiseil",
     "canDoCircleUpNext": "{canDo} {index}: an ath rud",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Tha an {canDo} seo bho chùrsa ann an {language}. Cha bhi do thèid air adhart leis a' cunntadh ach fhad 's a tha thu ag ionnsachadh {language}.",
     "canDoLanguageMismatchDesc": "Tha an {canDo} seo bho chùrsa ann an {language}. An atharraich thu an cànan targaid agad gu {language}?",
     "noCanDoActivitiesYet": "Chan eil thu air gnìomh sam bith a chrìochnachadh airson an {canDo} seo fhathast. Tòisich fear bhon chùrsa agad.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Cha b' urrainn dhuinn na roghainnean post-d agad a luchdachadh",
     "emailLoadErrorBody": "Thoir sùil air a' cheangal agad agus feuch ris a-rithist.",
     "writingAssistanceChoicesDescription": "Chan e a-mhàin gu bheil Pangea Chat a' ceartachadh no ag eadar-theangachadh do theachdaireachd. Bheir e roghainnean dhut. Tha cuid dhiubh ceart agus cuid dhiubh ceàrr, agus uaireannan tha barrachd air aon dhiubh ceart.",
-    "translatingLabel": "’Ga eadar-theangachadh…"
+    "translatingLabel": "’Ga eadar-theangachadh…",
+    "missionConversation": "Còmhradh"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-24 19:15:13.638510",
+    "@@last_modified": "2026-12-27 12:49:49.584882",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Dzidzira {canDo} iyi",
     "canDoCircleComplete": "{canDo} {index}: yapera",
     "canDoCircleUpNext": "{canDo} {index}: inotevera",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Iyi {canDo} inobva muchikamu che {language}. Kufambira mberi kwako pairi kunongoverengwa chete paunenge uchidzidza {language}.",
     "canDoLanguageMismatchDesc": "Iyi {canDo} inobva muchikamu che {language}. Chinja mutauro wako wekudzidza kuita {language}?",
     "noCanDoActivitiesYet": "Hauna kupedza chiitiko che {canDo} iyi. Tanga chimwe kubva muchikamu chako.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Hatigoni kurodha marongero ako e-email",
     "emailLoadErrorBody": "Tarisa kubatana kwako woedza zvakare.",
     "writingAssistanceChoicesDescription": "Pangea Chat haingogadzirise kana kushandura meseji yako. Inokupa sarudzo. Dzimwe dzakarurama uye dzimwe dzakakanganisa, uye dzimwe nguva dzinopfuura imwe chete dzinenge dzakarurama.",
-    "translatingLabel": "Kuturikira…"
+    "translatingLabel": "Kuturikira…",
+    "missionConversation": "Hurukuro"
 }

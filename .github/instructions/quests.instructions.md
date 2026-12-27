@@ -5,7 +5,7 @@ description: "What a learner sees of their progress through a course's Can-Dos: 
 
 # Can-Do progress in the app
 
-How a learner's progress through a course's Can-Dos is shown. The org [Can-Do progress](../../../.github/.github/instructions/can-do-progress.instructions.md) doc owns how it is counted: what a star is, what fills a Can-Do, what a goal pays and when a Can-Do is complete in a course. Org docs also own what a [quest](../../../.github/.github/instructions/quests.instructions.md) and a [Can-Do](../../../.github/.github/instructions/can-do-statements.instructions.md) are and how a class [moves through a course](../../../.github/.github/instructions/course-spaces.instructions.md#progression). The circles and Can-Do card are in [course page](course-page.instructions.md), activity cards in [activities](activities.instructions.md#activity-cards).
+How a learner's progress through a course's Can-Dos is shown. The org [Can-Do progress](../../../.github/.github/instructions/can-do-progress.instructions.md) doc owns how it is counted: what a star is, what fills a Can-Do, what a goal pays and when a Can-Do is complete in a course. Org docs also own what a [quest](../../../.github/.github/instructions/quests.instructions.md) and a [Can-Do](../../../.github/.github/instructions/can-do-statements.instructions.md) are and how a class [moves through a course](../../../.github/.github/instructions/course-spaces.instructions.md#progression). Which Can-Do a course shows is in [course page](course-page.instructions.md), activity cards in [activities](activities.instructions.md#activity-cards).
 
 ## The experience
 
@@ -39,7 +39,7 @@ How a learner's progress through a course's Can-Dos is shown. The org [Can-Do pr
 
 ## The next Can-Do
 
-- In a course with due dates, a learner's next Can-Do is the one [the class is on](course-page.instructions.md#the-can-do-circles), the first still due, until they complete it. Course order alone sent students back to an earlier lesson while their class reviewed for a test.
+- In a course with due dates, a learner's next Can-Do is the one [the class is on](course-page.instructions.md#the-can-do-on-show), the first still due, until they complete it. Course order alone sent students back to an earlier lesson while their class reviewed for a test.
 - Otherwise, including after the last date, a course's next Can-Do is its first incomplete one in course order, so learners catch up on what they missed. A raised XP requirement can move it back to an earlier Can-Do. A course with every Can-Do complete has none, because naming one sent a finished learner back to completed work.
 - Every surface reads the same answer, so they cannot disagree: the [world map](world-map.instructions.md#priority-matrix)'s ranking, the course page and the [Can-Dos page](activities.instructions.md#the-can-dos-page).
 

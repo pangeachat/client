@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-24 19:15:23.251870",
+    "@@last_modified": "2026-12-27 12:49:49.570369",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Praktiko këtë {canDo}",
     "canDoCircleComplete": "{canDo} {index}: i përfunduar",
     "canDoCircleUpNext": "{canDo} {index}: radhës",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Ky {canDo} është nga një kurs në {language}. Progresi yt në të vlen vetëm kur je duke mësuar {language}.",
     "canDoLanguageMismatchDesc": "Ky {canDo} është nga një kurs në {language}. Të ndërrosh gjuhën e synuar në {language}?",
     "noCanDoActivitiesYet": "Nuk ke përfunduar ende asnjë aktivitet për këtë {canDo}. Fillo një nga kursi yt.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Nuk mundëm të ngarkonim cilësimet tuaja të emailit",
     "emailLoadErrorBody": "Kontrolloni lidhjen tuaj dhe provoni përsëri.",
     "writingAssistanceChoicesDescription": "Pangea Chat nuk e korrigjon apo përkthen mesazhin tuaj. Ai ju jep zgjedhje. Disa janë të sakta dhe disa janë të gabuara, dhe ndonjëherë më shumë se një është e saktë.",
-    "translatingLabel": "Po përkthehet…"
+    "translatingLabel": "Po përkthehet…",
+    "missionConversation": "Bisedë"
 }

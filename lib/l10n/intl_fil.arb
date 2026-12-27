@@ -2041,7 +2041,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-24 19:15:08.572016",
+    "@@last_modified": "2026-12-27 12:49:45.727071",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10683,7 +10683,6 @@
     "practiceCanDo": "Sanayin ang {canDo} na ito",
     "canDoCircleComplete": "{canDo} {index}: kumpleto",
     "canDoCircleUpNext": "{canDo} {index}: susunod",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Ang {canDo} na ito ay mula sa isang kurso sa {language}. Ang iyong pag-unlad dito ay mabibilang lamang habang ikaw ay nag-aaral ng {language}.",
     "canDoLanguageMismatchDesc": "Ang {canDo} na ito ay mula sa isang kurso sa {language}. Palitan ang iyong target na wika sa {language}?",
     "noCanDoActivitiesYet": "Hindi mo pa nakumpleto ang isang aktibidad para sa {canDo} na ito. Magsimula ng isa mula sa iyong kurso.",
@@ -10948,5 +10947,6 @@
     "emailLoadErrorTitle": "Hindi namin ma-load ang iyong mga setting ng email",
     "emailLoadErrorBody": "Suriin ang iyong koneksyon at subukang muli.",
     "writingAssistanceChoicesDescription": "Hindi lang kinokorek o isinasalin ng Pangea Chat ang iyong mensahe. Nagbibigay ito sa iyo ng mga pagpipilian. Ang ilan ay tama at ang ilan ay mali, at kung minsan higit sa isa ang tama.",
-    "translatingLabel": "Isinasalin…"
+    "translatingLabel": "Isinasalin…",
+    "missionConversation": "Pag-uusap"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-24 19:15:11.663326",
+    "@@last_modified": "2026-12-27 12:49:48.542237",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Ipprattika dan il-{canDo}",
     "canDoCircleComplete": "{canDo} {index}: lest",
     "canDoCircleUpNext": "{canDo} {index}: li jmiss",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Dan il-{canDo} huwa minn kors bil-{language}. Il-progress tiegħek fuqu jgħodd biss waqt li tkun qed titgħallem il-{language}.",
     "canDoLanguageMismatchDesc": "Dan il-{canDo} huwa minn kors bil-{language}. Taqleb il-lingwa fil-mira tiegħek għall-{language}?",
     "noCanDoActivitiesYet": "Għadek ma lestejtx attività għal dan il-{canDo}. Ibda waħda mill-kors tiegħek.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Ma stajniex nitgħabbew is-settings tal-email tiegħek",
     "emailLoadErrorBody": "Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
     "writingAssistanceChoicesDescription": "Pangea Chat mhux biss jikkoreġi jew jittraduċi l-messaġġ tiegħek. Jagħtik għażliet. Xi wħud huma tajbin u xi wħud huma ħżiena, u xi drabi aktar minn waħda hija tajba.",
-    "translatingLabel": "Qed nittraduċi…"
+    "translatingLabel": "Qed nittraduċi…",
+    "missionConversation": "Konverżazzjoni"
 }

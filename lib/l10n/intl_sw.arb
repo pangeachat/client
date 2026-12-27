@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-24 19:15:14.591343",
+    "@@last_modified": "2026-12-27 12:49:50.149460",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Fanya mazoezi ya {canDo} hii",
     "canDoCircleComplete": "{canDo} {index}: imekamilika",
     "canDoCircleUpNext": "{canDo} {index}: inayofuata",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "{canDo} hii inatoka kwenye kozi ya {language}. Maendeleo yako juu yake huhesabiwa tu unapojifunza {language}.",
     "canDoLanguageMismatchDesc": "{canDo} hii inatoka kwenye kozi ya {language}. Badilisha lugha unayolenga iwe {language}?",
     "noCanDoActivitiesYet": "Bado hujakamilisha shughuli yoyote kwa {canDo} hii. Anza moja kutoka kwenye kozi yako.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Hatukuweza kupakia mipangilio yako ya barua pepe",
     "emailLoadErrorBody": "Angalia muunganisho wako kisha ujaribu tena.",
     "writingAssistanceChoicesDescription": "Pangea Chat hairekebishi au kutafsiri ujumbe wako tu. Inakupa chaguo. Baadhi ni sahihi na baadhi si sahihi, na wakati mwingine zaidi ya moja ni sahihi.",
-    "translatingLabel": "Inatafsiri…"
+    "translatingLabel": "Inatafsiri…",
+    "missionConversation": "Mazungumzo"
 }

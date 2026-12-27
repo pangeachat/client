@@ -11,7 +11,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/start_p
 /// What the course page's Learning Objective section shows once every
 /// Mission with an activity is complete (#9437): there is no next Mission to
 /// name (#8997), so the section says the course is done and offers practice
-/// to keep what was learned fresh. The Mission circles above it show every
+/// to keep what was learned fresh. The Mission stars above it show every
 /// Mission's star.
 class CourseCompleteCard extends StatelessWidget {
   final int objectiveCount;
@@ -25,7 +25,7 @@ class CourseCompleteCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        // The completion green of the circles, not the primary purple: the
+        // The completion green, not the primary purple: the
         // Practice button is primary and vanished against it.
         color: theme.pangea.successContainer,
         borderRadius: BorderRadius.circular(12.0),

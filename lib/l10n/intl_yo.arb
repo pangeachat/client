@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-24 19:15:17.173474",
+    "@@last_modified": "2026-12-27 12:49:50.687862",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Ṣe adaṣe {canDo} yii",
     "canDoCircleComplete": "{canDo} {index}: pari",
     "canDoCircleUpNext": "{canDo} {index}: atẹle",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "{canDo} yii wa lati inu ẹkọ kan ni {language}. Ilọsiwaju rẹ lori rẹ ka nikan nigba ti o ba n kọ {language}.",
     "canDoLanguageMismatchDesc": "{canDo} yii wa lati inu ẹkọ kan ni {language}. Ṣe o fẹ yipada ede ibi-afẹde rẹ si {language}?",
     "noCanDoActivitiesYet": "Iwọ ko ti pari iṣẹ kan fun {canDo} yii sibẹsibẹ. Bẹrẹ ọkan lati inu ẹkọ rẹ.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "A ko le gbe awọn eto imeeli rẹ",
     "emailLoadErrorBody": "Ṣàyẹ̀wò àsopọ̀ rẹ kí o sì tún gbìyànjú.",
     "writingAssistanceChoicesDescription": "Pangea Chat kìí ṣe àtúnṣe tàbí túmọ̀ ọ̀rọ̀ rẹ nìkan. Ó fún ọ ní àwọn àṣàyàn. Àwọn kan tọ̀nà, àwọn kan sì kò tọ̀nà, nígbà mìíràn ju ọ̀kan lọ sì tọ̀nà.",
-    "translatingLabel": "Ń Túmọ̀…"
+    "translatingLabel": "Ń Túmọ̀…",
+    "missionConversation": "Ìjíròrò"
 }

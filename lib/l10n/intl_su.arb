@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-24 19:15:14.223799",
+    "@@last_modified": "2026-12-27 12:49:49.987763",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Latihan {canDo} ieu",
     "canDoCircleComplete": "{canDo} {index}: réngsé",
     "canDoCircleUpNext": "{canDo} {index}: salajengna",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "{canDo} ieu tina kursus dina basa {language}. Kamajuan anjeun ngan diitung nalika anjeun diajar basa {language}.",
     "canDoLanguageMismatchDesc": "{canDo} ieu tina kursus dina basa {language}. Ganti basa target anjeun ka basa {language}?",
     "noCanDoActivitiesYet": "Anjeun teu acan ngarengsekeun kagiatan pikeun {canDo} ieu. Mimitian hiji tina kursus anjeun.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Kami teu tiasa ngamuat setélan email anjeun",
     "emailLoadErrorBody": "Pariksa sambungan anjeun sarta coba deui.",
     "writingAssistanceChoicesDescription": "Pangea Chat henteu ngan ukur ngabenerkeun atanapi narjamahkeun pesen anjeun. Éta masihan anjeun pilihan. Sababaraha leres sareng sababaraha salah, sareng kadang langkung ti hiji anu leres.",
-    "translatingLabel": "Narjamahkeun…"
+    "translatingLabel": "Narjamahkeun…",
+    "missionConversation": "Paguneman"
 }

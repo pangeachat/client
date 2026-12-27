@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:22.480253",
+    "@@last_modified": "2026-12-27 12:49:49.121693",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10555,7 +10555,6 @@
     "practiceCanDo": "Exersează acest {canDo}",
     "canDoCircleComplete": "{canDo} {index}: complet",
     "canDoCircleUpNext": "{canDo} {index}: urmează",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Acest {canDo} provine dintr-un curs în {language}. Progresul tău la acesta contează doar în timp ce înveți {language}.",
     "canDoLanguageMismatchDesc": "Acest {canDo} provine dintr-un curs în {language}. Vrei să schimbi limba țintă în {language}?",
     "noCanDoActivitiesYet": "Nu ai finalizat încă nicio activitate pentru acest {canDo}. Începe una din cursul tău.",
@@ -10820,5 +10819,6 @@
     "emailLoadErrorTitle": "Nu am putut încărca setările tale de e-mail",
     "emailLoadErrorBody": "Verificați conexiunea și încercați din nou.",
     "writingAssistanceChoicesDescription": "Pangea Chat nu doar îți corectează sau traduce mesajul. Îți oferă opțiuni. Unele sunt corecte, altele sunt greșite, iar uneori mai multe sunt corecte.",
-    "translatingLabel": "Se traduce..."
+    "translatingLabel": "Se traduce...",
+    "missionConversation": "Conversație"
 }

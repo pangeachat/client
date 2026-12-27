@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-24 19:15:07.859715",
+    "@@last_modified": "2026-12-27 12:49:45.115715",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -9816,7 +9816,6 @@
     "practiceCanDo": "Dieses {canDo} üben",
     "canDoCircleComplete": "{canDo} {index}: abgeschlossen",
     "canDoCircleUpNext": "{canDo} {index}: als Nächstes",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Dieses {canDo} stammt aus einem Kurs in {language}. Dein Fortschritt zählt nur, solange du {language} lernst.",
     "canDoLanguageMismatchDesc": "Dieses {canDo} stammt aus einem Kurs in {language}. Möchtest du deine Zielsprache auf {language} umstellen?",
     "noCanDoActivitiesYet": "Du hast noch keine Aktivität für dieses {canDo} abgeschlossen. Starte eine aus deinem Kurs.",
@@ -10081,5 +10080,6 @@
     "emailLoadErrorTitle": "Wir konnten deine E-Mail-Einstellungen nicht laden",
     "emailLoadErrorBody": "Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "writingAssistanceChoicesDescription": "Pangea Chat korrigiert oder übersetzt Ihre Nachricht nicht nur. Es bietet Ihnen Auswahlmöglichkeiten. Einige sind richtig und einige sind falsch, und manchmal sind mehrere richtig.",
-    "translatingLabel": "Übersetze…"
+    "translatingLabel": "Übersetze…",
+    "missionConversation": "Unterhaltung"
 }

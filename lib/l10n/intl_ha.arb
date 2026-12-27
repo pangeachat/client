@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-24 19:15:09.115753",
+    "@@last_modified": "2026-12-27 12:49:46.296592",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Yi atisaye akan wannan {canDo}",
     "canDoCircleComplete": "{canDo} {index}: an kammala",
     "canDoCircleUpNext": "{canDo} {index}: na gaba",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Wannan {canDo} daga kwas ne a cikin {language}. Ci gabanku a kai yana ƙidaya ne kawai yayin da kuke koyon {language}.",
     "canDoLanguageMismatchDesc": "Wannan {canDo} daga kwas ne a cikin {language}. Canja harshenku zuwa {language}?",
     "noCanDoActivitiesYet": "Ba ku kammala wani aiki don wannan {canDo} ba tukuna. Fara ɗaya daga kwas ɗinku.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Ba mu iya ɗaukar saitunan imel ɗinka ba",
     "emailLoadErrorBody": "Duba haɗinka kuma sake gwadawa.",
     "writingAssistanceChoicesDescription": "Pangea Chat ba kawai yana gyara ko fassara saƙonka ba. Yana ba ka zaɓuɓɓuka. Wasu daidai ne, wasu kuma ba daidai ba ne, kuma wani lokacin fiye da ɗaya yana daidai.",
-    "translatingLabel": "Ana fassara…"
+    "translatingLabel": "Ana fassara…",
+    "missionConversation": "Tattaunawa"
 }

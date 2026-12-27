@@ -1,36 +1,31 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/widgets/bold_tonal_button.dart';
 import 'package:fluffychat/pangea/common/widgets/pressable_button.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_xp_ring.dart';
 
-/// The Mission card's main action, sitting on the card it opens (#9559): a
-/// solid primary pill sized like the page's other buttons, so it leads by
-/// colour (and its pulse) rather than by bulk. What it opens is the
-/// highlighted first card of the row under it, named in [target] for the
-/// tooltip and accessible name.
+/// The Mission card's main action, "Conversation": the page's one solid
+/// button. It always reads the same; [action] and [target] say in its tooltip
+/// and accessible name what it does with which activity, the highlighted first
+/// card of the row under it.
 class MissionPlayButton extends StatelessWidget {
   final VoidCallback? onPressed;
-  final String label;
+
+  /// "Next activity", "Continue activity" or "Play again".
+  final String action;
 
   /// The activity it opens, or null when there is none to name.
   final String? target;
 
-  /// A fixed width — the card it sits on — with the label scaled down to
-  /// fit when a translation runs long; null hugs the label.
-  final double? width;
-
   const MissionPlayButton({
     required this.onPressed,
-    required this.label,
+    required this.action,
     this.target,
-    this.width,
     super.key,
   });
 
-  /// The page's button height — [BoldTonalButton]'s, which Practice and the
-  /// section buttons use — so every button on the course page is one size.
-  static const double height = 38.0;
+  /// The height it shares with Practice beside it.
+  static const double height = 46.0;
   static const BorderRadius radius = BorderRadius.all(Radius.circular(999.0));
 
   @override
@@ -41,16 +36,18 @@ class MissionPlayButton extends StatelessWidget {
     final fill = enabled ? scheme.primary : scheme.surfaceContainerHighest;
     final ink = enabled ? scheme.onPrimary : scheme.onSurfaceVariant;
     final target = this.target;
-    final name = target == null
-        ? label
-        : L10n.of(context).missionPlayTarget(label, target);
+    final l10n = L10n.of(context);
+    final detail = target == null
+        ? action
+        : l10n.missionPlayTarget(action, target);
     return Tooltip(
-      message: target == null ? '' : name,
+      message: detail,
       excludeFromSemantics: true,
       child: Semantics(
         button: true,
         enabled: enabled,
-        label: name,
+        // Leads with the words on the button, for voice control.
+        label: '${l10n.missionConversation}, $detail',
         // The pressable below is excluded, so the tap is published here.
         onTap: onPressed,
         child: ExcludeSemantics(
@@ -61,16 +58,8 @@ class MissionPlayButton extends StatelessWidget {
             onPressed: onPressed,
             builder: (context, depressed, shadowColor) => Container(
               height: height,
-              width: width,
-              // Only a fixed width centres the label; an alignment with no
-              // width would stretch the pill to fill its row.
-              alignment: width == null ? null : Alignment.center,
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                10.0,
-                0.0,
-                14.0,
-                0.0,
-              ),
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 14.0),
               decoration: BoxDecoration(
                 color: depressed ? shadowColor : fill,
                 borderRadius: radius,
@@ -79,11 +68,15 @@ class MissionPlayButton extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  spacing: 4.0,
+                  spacing: 6.0,
                   children: [
-                    Icon(Icons.play_arrow_rounded, size: 22.0, color: ink),
+                    Icon(
+                      MissionRingPalette.conversationIcon,
+                      size: 18.0,
+                      color: ink,
+                    ),
                     Text(
-                      label,
+                      l10n.missionConversation,
                       maxLines: 1,
                       style: theme.textTheme.labelLarge?.copyWith(
                         color: ink,

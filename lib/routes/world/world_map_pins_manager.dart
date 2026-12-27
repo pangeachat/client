@@ -246,7 +246,7 @@ class WorldMapPinsManager {
 
   /// Activity ids with a recently-pinged open session (best-effort, scanned from
   /// joined course-space messages). Folded into [_signals], and read off the
-  /// map by the course page's Mission circles, which bell a Mission whose
+  /// map by the course page's Mission stars, which bell a Mission whose
   /// pinged session the Mission-scoped map doesn't show. Reset to empty when
   /// the map's pins manager is disposed.
   static final ValueNotifier<Set<String>> pingedActivityIds = ValueNotifier(

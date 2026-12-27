@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-24 19:15:11.113974",
+    "@@last_modified": "2026-12-27 12:49:47.962269",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Ampiharo ity {canDo} ity",
     "canDoCircleComplete": "{canDo} {index}: vita",
     "canDoCircleUpNext": "{canDo} {index}: manaraka",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Avy amin'ny taranja amin'ny teny {language} ity {canDo} ity. Ny fandrosoanao amin'izany dia tsy manan-kery raha mbola mianatra teny {language} ianao.",
     "canDoLanguageMismatchDesc": "Avy amin'ny taranja amin'ny teny {language} ity {canDo} ity. Hanova ny fiteny kendrena ho teny {language}?",
     "noCanDoActivitiesYet": "Mbola tsy nahavita asa ho an'ity {canDo} ity ianao. Atombohy amin'ny taranjao ny iray.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Tsy afaka nampiditra ny firafitry ny mailakao izahay",
     "emailLoadErrorBody": "Hamarino ny fifandraisanao ary andramo indray.",
     "writingAssistanceChoicesDescription": "Tsy manitsy na mandika ny hafatrao fotsiny i Pangea Chat. Manome safidy anao izy. Misy marina ary misy diso, ary indraindray mihoatra ny iray no marina.",
-    "translatingLabel": "Mandika teny…"
+    "translatingLabel": "Mandika teny…",
+    "missionConversation": "Resadresaka"
 }

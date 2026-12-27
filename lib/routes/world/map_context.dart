@@ -40,10 +40,10 @@ class CourseMapContext extends MapContext {
   /// The Mission the map shows, given this course's resolved [progress]:
   /// [missionId] when it is one of the course's Missions, else the course's
   /// current (anchor) Mission — so a stale or filtered-out `?mission=` lands
-  /// on the same Mission the course page's circles fall back to.
+  /// on the same Mission the course page's stars fall back to.
   ///
   /// A course in another language than the learner's resolves no progress, yet
-  /// its circles still switch (#9784), so without [progress] the Mission is
+  /// its stars still switch (#9784), so without [progress] the Mission is
   /// read from the course's [outline] the way the course page reads it: the
   /// picked one, else the one the class is on at [now], else the first. Null
   /// when neither has landed yet.

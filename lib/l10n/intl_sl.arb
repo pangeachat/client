@@ -1764,7 +1764,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-24 19:15:13.090093",
+    "@@last_modified": "2026-12-27 12:49:49.571425",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10768,7 +10768,6 @@
     "practiceCanDo": "Vadite ta {canDo}",
     "canDoCircleComplete": "{canDo} {index}: dokončano",
     "canDoCircleUpNext": "{canDo} {index}: naslednje",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Ta {canDo} je iz tečaja v {language}. Vaš napredek pri njem šteje le, dokler se učite {language}.",
     "canDoLanguageMismatchDesc": "Ta {canDo} je iz tečaja v {language}. Želite preklopiti ciljni jezik na {language}?",
     "noCanDoActivitiesYet": "Za ta {canDo} še niste dokončali nobene dejavnosti. Začnite eno iz svojega tečaja.",
@@ -11033,5 +11032,6 @@
     "emailLoadErrorTitle": "Nastavitev e-pošte ni bilo mogoče naložiti",
     "emailLoadErrorBody": "Preverite svojo povezavo in poskusite znova.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne popravlja ali prevaja samo vašega sporočila. Ponuja vam izbire. Nekatere so pravilne, nekatere napačne, včasih pa je pravilnih več.",
-    "translatingLabel": "Prevajanje…"
+    "translatingLabel": "Prevajanje…",
+    "missionConversation": "Pogovor"
 }

@@ -26,9 +26,9 @@ The map is the canvas the whole app sits on; every other surface is a panel over
 
 ### The Can-Do on show
 
-A joined course's map shows only the Can-Do on show: the one the learner picked in the [Can-Do circles](course-page.instructions.md#the-can-do-circles), else the course's next Can-Do. Nothing from another Can-Do appears, not a coursemate's open session and not the learner's own unfinished one. A picked Can-Do the course no longer has falls back to the next one, so the map and the circles agree.
+A joined course's map shows only the Can-Do on show: the one the learner picked on the [course page](course-page.instructions.md#the-can-do-on-show), else the course's next Can-Do. Nothing from another Can-Do appears, not a coursemate's open session and not the learner's own unfinished one. A picked Can-Do the course no longer has falls back to the next one, so the map and the page agree.
 
-This trades some joinable sessions out of view for a map that matches what the learner is working on. A coursemate's ping in another Can-Do puts a bell on its circle, and the learner's own sessions stay in Chats and on that Can-Do's card. A preview and the world map are not narrowed this way.
+This trades some joinable sessions out of view for a map that matches what the learner is working on. A coursemate's ping in another Can-Do is signalled on the course page, and the learner's own sessions stay in Chats and on that Can-Do's card. A preview and the world map are not narrowed this way.
 
 ### Open sessions
 
@@ -154,7 +154,7 @@ Zoom out greys at the zoom limit; it does not disappear. On a phone, where the w
 
 ## The course context bar
 
-On a wide screen a collapsed course panel is a bar: the course's name, its share and focus buttons, its Can-Do circles and a chevron. It exists so a scoped map always says which course scopes it; without it a learner started a course activity believing they were on the world map ([#8736](https://github.com/pangeachat/client/issues/8736)).
+On a wide screen a collapsed course panel is a bar. It exists so a scoped map always says which course scopes it; without it a learner started a course activity believing they were on the world map ([#8736](https://github.com/pangeachat/client/issues/8736)).
 
 - It cannot be closed. Only World ends the course scope ([routing](routing.instructions.md#the-course-context)).
 - Tapping the bar opens the card, and tapping the card's header collapses it. The card grows out of the bar and shrinks back, and the header does not move.

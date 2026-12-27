@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:08.502215",
+    "@@last_modified": "2026-12-27 12:49:45.749707",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -9917,7 +9917,6 @@
     "practiceCanDo": "این {canDo} را تمرین کنید",
     "canDoCircleComplete": "{canDo} {index}: تکمیل شد",
     "canDoCircleUpNext": "{canDo} {index}: بعدی",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "این {canDo} از یک دوره در {language} است. پیشرفت شما در آن فقط زمانی محاسبه می‌شود که در حال یادگیری {language} باشید.",
     "canDoLanguageMismatchDesc": "این {canDo} از یک دوره در {language} است. زبان هدف خود را به {language} تغییر می‌دهید؟",
     "noCanDoActivitiesYet": "شما هنوز فعالیتی برای این {canDo} تکمیل نکرده‌اید. یکی را از دوره خود شروع کنید.",
@@ -10182,5 +10181,6 @@
     "emailLoadErrorTitle": "نتوانستیم تنظیمات ایمیل شما را بارگذاری کنیم",
     "emailLoadErrorBody": "اتصال خود را بررسی کرده و دوباره امتحان کنید.",
     "writingAssistanceChoicesDescription": "Pangea Chat فقط پیام شما را تصحیح یا ترجمه نمی‌کند. به شما گزینه‌هایی می‌دهد. برخی درست و برخی نادرست هستند و گاهی اوقات بیش از یک گزینه درست است.",
-    "translatingLabel": "در حال ترجمه…"
+    "translatingLabel": "در حال ترجمه…",
+    "missionConversation": "مکالمه"
 }

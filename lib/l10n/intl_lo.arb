@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-24 19:15:10.980446",
+    "@@last_modified": "2026-12-27 12:49:47.750004",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "ຝຶກຊ້ອມ {canDo} ນີ້",
     "canDoCircleComplete": "{canDo} {index}: ສໍາເລັດ",
     "canDoCircleUpNext": "{canDo} {index}: ຕໍ່ໄປ",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "{canDo} ນີ້ແມ່ນມາຈາກຫຼັກສູດໃນ {language}. ຄວາມຄືບໜ້າຂອງທ່ານຈະຖືກນັບສະເພາະເວລາທີ່ທ່ານກຳລັງຮຽນ {language} ເທົ່ານັ້ນ.",
     "canDoLanguageMismatchDesc": "{canDo} ນີ້ແມ່ນມາຈາກຫຼັກສູດໃນ {language}. ປ່ຽນພາສາເປົ້າໝາຍຂອງທ່ານເປັນ {language} ບໍ?",
     "noCanDoActivitiesYet": "ທ່ານຍັງບໍ່ໄດ້ເຮັດກິດຈະກຳສໍາລັບ {canDo} ນີ້ເທື່ອ. ເລີ່ມຕົ້ນຈາກຫຼັກສູດຂອງທ່ານ.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "ພວກເຮົາບໍ່ສາມາດໂຫຼດການຕັ້ງຄ່າອີເມວຂອງທ່ານໄດ້",
     "emailLoadErrorBody": "ກວດສອບການເຊື່ອມຕໍ່ຂອງທ່ານ ແລະ ລອງໃໝ່ອີກຄັ້ງ.",
     "writingAssistanceChoicesDescription": "Pangea Chat ບໍ່ພຽງແຕ່ແກ້ໄຂ ຫຼື ແປຂໍ້ຄວາມຂອງທ່ານເທົ່ານັ້ນ. ມັນໃຫ້ທາງເລືອກແກ່ເຈົ້າ. ບາງອັນຖືກຕ້ອງ ແລະ ບາງອັນຜິດ, ແລະ ບາງຄັ້ງກໍມີຫຼາຍກວ່າໜຶ່ງອັນທີ່ຖືກຕ້ອງ.",
-    "translatingLabel": "ກຳລັງແປ…"
+    "translatingLabel": "ກຳລັງແປ…",
+    "missionConversation": "ການສົນທະນາ"
 }

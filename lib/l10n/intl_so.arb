@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-24 19:15:13.583127",
+    "@@last_modified": "2026-12-27 12:49:49.707993",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Ku celceli {canDo}kan",
     "canDoCircleComplete": "{canDo} {index}: dhammaystiran",
     "canDoCircleUpNext": "{canDo} {index}: soo socda",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "{canDo}kan wuxuu ka yimid kooras ku qoran {language}. Horumarkaaga ku saabsan wuxuu kaliya tirinayaa inta aad baranayso {language}.",
     "canDoLanguageMismatchDesc": "{canDo}kan wuxuu ka yimid kooras ku qoran {language}. Ma u beddeshaa luqadda bartilmaameedkaaga {language}?",
     "noCanDoActivitiesYet": "Weli ma aadan dhammaystirin wax hawl ah oo ku saabsan {canDo}kan. Mid ka bilow koorsadaada.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Ma shubin karno goobaha iimaylkaaga",
     "emailLoadErrorBody": "Hubi xiriirkaaga oo isku day mar kale.",
     "writingAssistanceChoicesDescription": "Pangea Chat kaliya ma saxdo ama ma turjunto fariintaada. Waxay ku siinaysaa doorashooyin. Qaarkood waa sax, qaarkoodna waa khalad, mararka qaarkoodna in ka badan hal ayaa sax ah.",
-    "translatingLabel": "Tarjumid…"
+    "translatingLabel": "Tarjumid…",
+    "missionConversation": "Wadahadal"
 }

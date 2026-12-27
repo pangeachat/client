@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-24 19:15:08.519323",
+    "@@last_modified": "2026-12-27 12:49:45.694726",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -9829,7 +9829,6 @@
     "practiceCanDo": "Praktikatu {canDo} hau",
     "canDoCircleComplete": "{canDo} {index}: osatuta",
     "canDoCircleUpNext": "{canDo} {index}: hurrengoa",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "{canDo} hau {language} ikastaro batekoa da. Bertan egindako aurrerapena {language} ikasten ari zaren bitartean bakarrik zenbatzen da.",
     "canDoLanguageMismatchDesc": "{canDo} hau {language} ikastaro batekoa da. Aldatu zure xede-hizkuntza {language}ra?",
     "noCanDoActivitiesYet": "Oraindik ez duzu jarduerarik osatu {canDo} honetarako. Hasi bat zure ikastarotik.",
@@ -10094,5 +10093,6 @@
     "emailLoadErrorTitle": "Ezin izan ditugu zure posta elektronikoko ezarpenak kargatu",
     "emailLoadErrorBody": "Egiaztatu konexioa eta saiatu berriro.",
     "writingAssistanceChoicesDescription": "Pangea Chat-ek ez du zure mezua zuzendu edo itzultzen soilik. Aukerak ematen dizkizu. Batzuk zuzenak dira eta beste batzuk okerrak, eta batzuetan bat baino gehiago zuzena da.",
-    "translatingLabel": "Itzultzen…"
+    "translatingLabel": "Itzultzen…",
+    "missionConversation": "Elkarrizketa"
 }

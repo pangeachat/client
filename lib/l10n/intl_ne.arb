@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-24 19:15:22.103135",
+    "@@last_modified": "2026-12-27 12:49:48.563261",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "यो {canDo} अभ्यास गर्नुहोस्",
     "canDoCircleComplete": "{canDo} {index}: पूरा भयो",
     "canDoCircleUpNext": "{canDo} {index}: अर्को",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "यो {canDo} {language} को कोर्सबाट हो। यसमा तपाईंको प्रगति {language} सिक्दै गर्दा मात्र गणना हुन्छ।",
     "canDoLanguageMismatchDesc": "यो {canDo} {language} को कोर्सबाट हो। तपाईंको लक्षित भाषा {language} मा परिवर्तन गर्ने?",
     "noCanDoActivitiesYet": "तपाईंले यो {canDo} को लागि अहिलेसम्म कुनै गतिविधि पूरा गर्नुभएको छैन। आफ्नो कोर्सबाट एउटा सुरु गर्नुहोस्।",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "हामी तपाईंको इमेल सेटिङहरू लोड गर्न सकेनौं",
     "emailLoadErrorBody": "आफ्नो जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
     "writingAssistanceChoicesDescription": "Pangea Chat ले तपाईंको सन्देशलाई सच्याउने वा अनुवाद गर्ने मात्र गर्दैन। यसले तपाईंलाई विकल्पहरू दिन्छ। केही सही हुन्छन् र केही गलत, र कहिलेकाहीँ एकभन्दा बढी सही हुन्छन्।",
-    "translatingLabel": "अनुवाद गर्दै..."
+    "translatingLabel": "अनुवाद गर्दै...",
+    "missionConversation": "कुराकानी"
 }

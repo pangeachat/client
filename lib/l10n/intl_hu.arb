@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-24 19:15:09.817695",
+    "@@last_modified": "2026-12-27 12:49:46.405017",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -9932,7 +9932,6 @@
     "practiceCanDo": "Gyakorold ezt a {canDo}-t",
     "canDoCircleComplete": "{canDo} {index}: kész",
     "canDoCircleUpNext": "{canDo} {index}: következik",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Ez a {canDo} egy {language} nyelvű kurzusból származik. Az ezen elért haladásod csak akkor számít, ha {language} nyelvet tanulsz.",
     "canDoLanguageMismatchDesc": "Ez a {canDo} egy {language} nyelvű kurzusból származik. Átváltod a célnyelvedet {language} nyelvre?",
     "noCanDoActivitiesYet": "Még nem végeztél el tevékenységet ehhez a {canDo}-hoz. Kezdj egyet a kurzusodból.",
@@ -10197,5 +10196,6 @@
     "emailLoadErrorTitle": "Nem sikerült betölteni az e-mail beállításaidat",
     "emailLoadErrorBody": "Ellenőrizze a kapcsolatot, és próbálja újra.",
     "writingAssistanceChoicesDescription": "A Pangea Chat nem csak kijavítja vagy lefordítja az üzenetedet. Választási lehetőségeket kínál. Némelyik helyes, némelyik helytelen, és néha több is helyes.",
-    "translatingLabel": "Fordítás…"
+    "translatingLabel": "Fordítás…",
+    "missionConversation": "Beszélgetés"
 }

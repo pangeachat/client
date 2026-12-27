@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-24 19:15:12.065280",
+    "@@last_modified": "2026-12-27 12:49:49.117084",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "ਇਸ {canDo} ਦਾ ਅਭਿਆਸ ਕਰੋ",
     "canDoCircleComplete": "{canDo} {index}: ਪੂਰਾ ਹੋਇਆ",
     "canDoCircleUpNext": "{canDo} {index}: ਅੱਗੇ",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "ਇਹ {canDo} {language} ਵਿੱਚ ਇੱਕ ਕੋਰਸ ਤੋਂ ਹੈ। ਇਸ 'ਤੇ ਤੁਹਾਡੀ ਪ੍ਰਗਤੀ ਤਾਂ ਹੀ ਗਿਣੀ ਜਾਵੇਗੀ ਜਦੋਂ ਤੁਸੀਂ {language} ਸਿੱਖ ਰਹੇ ਹੋਵੋਗੇ।",
     "canDoLanguageMismatchDesc": "ਇਹ {canDo} {language} ਵਿੱਚ ਇੱਕ ਕੋਰਸ ਤੋਂ ਹੈ। ਆਪਣੀ ਨਿਸ਼ਾਨਾ ਭਾਸ਼ਾ ਨੂੰ {language} ਵਿੱਚ ਬਦਲੋ?",
     "noCanDoActivitiesYet": "ਤੁਸੀਂ ਅਜੇ ਇਸ {canDo} ਲਈ ਕੋਈ ਗਤੀਵਿਧੀ ਪੂਰੀ ਨਹੀਂ ਕੀਤੀ ਹੈ। ਆਪਣੇ ਕੋਰਸ ਤੋਂ ਇੱਕ ਸ਼ੁਰੂ ਕਰੋ।",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "ਅਸੀਂ ਤੁਹਾਡੀਆਂ ਈਮੇਲ ਸੈਟਿੰਗਾਂ ਨੂੰ ਲੋਡ ਨਹੀਂ ਕਰ ਸਕੇ",
     "emailLoadErrorBody": "ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "writingAssistanceChoicesDescription": "ਪੈਂਜੀਆ ਚੈਟ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਨੂੰ ਠੀਕ ਜਾਂ ਅਨੁਵਾਦ ਨਹੀਂ ਕਰਦੀ। ਇਹ ਤੁਹਾਨੂੰ ਵਿਕਲਪ ਦਿੰਦੀ ਹੈ। ਕੁਝ ਸਹੀ ਹਨ ਅਤੇ ਕੁਝ ਗਲਤ ਹਨ, ਅਤੇ ਕਈ ਵਾਰ ਇੱਕ ਤੋਂ ਵੱਧ ਸਹੀ ਹੁੰਦੇ ਹਨ।",
-    "translatingLabel": "ਅਨੁਵਾਦ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…"
+    "translatingLabel": "ਅਨੁਵਾਦ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…",
+    "missionConversation": "ਗੱਲਬਾਤ"
 }

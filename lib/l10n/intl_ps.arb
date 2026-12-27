@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-24 19:15:12.201900",
+    "@@last_modified": "2026-12-27 12:49:49.038589",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "دا {canDo} تمرین کړئ",
     "canDoCircleComplete": "{canDo} {index}: بشپړ",
     "canDoCircleUpNext": "{canDo} {index}: بل",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "دا {canDo} په {language} کې د کورس څخه دی. ستاسو پرمختګ یوازې هغه وخت شمیرل کیږي کله چې تاسو {language} زده کوئ.",
     "canDoLanguageMismatchDesc": "دا {canDo} په {language} کې د کورس څخه دی. خپله هدف ژبه {language} ته بدله کړئ؟",
     "noCanDoActivitiesYet": "تاسو تر اوسه د دې {canDo} لپاره کوم فعالیت نه دی بشپړ کړی. له خپل کورس څخه یو پیل کړئ.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "موږ نشو کولی ستاسو د بریښنالیک تنظیمات پورته کړو",
     "emailLoadErrorBody": "خپله اړیکه وګورئ او بیا هڅه وکړئ.",
     "writingAssistanceChoicesDescription": "Pangea Chat یوازې ستاسو پیغام سم یا ژباړي نه. دا تاسو ته انتخابونه درکوي. ځینې سم دي او ځینې غلط دي، او کله ناکله له یو څخه ډیر سم وي.",
-    "translatingLabel": "ژباړل کیږي…"
+    "translatingLabel": "ژباړل کیږي…",
+    "missionConversation": "مکالمه"
 }

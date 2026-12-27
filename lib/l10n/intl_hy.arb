@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-24 19:15:09.618910",
+    "@@last_modified": "2026-12-27 12:49:46.731103",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "Պարապել այս {canDo}-ն",
     "canDoCircleComplete": "{canDo} {index}: ավարտված է",
     "canDoCircleUpNext": "{canDo} {index}: հաջորդը",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "Այս {canDo}-ն {language} լեզվի դասընթացից է։ Ձեր առաջընթացը հաշվի է առնվում միայն այն դեպքում, երբ սովորում եք {language}։",
     "canDoLanguageMismatchDesc": "Այս {canDo}-ն {language} լեզվի դասընթացից է։ Փոխե՞լ ձեր թիրախային լեզուն {language}-ի։",
     "noCanDoActivitiesYet": "Դուք դեռ չեք ավարտել որևէ գործունեություն այս {canDo}-ի համար։ Սկսեք մեկը ձեր դասընթացից։",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "Մենք չկարողացանք բեռնել ձեր էլ. փոստի կարգավորումները",
     "emailLoadErrorBody": "Ստուգեք ձեր կապը և նորից փորձեք։",
     "writingAssistanceChoicesDescription": "Pangea Chat-ը ոչ միայն ուղղում կամ թարգմանում է ձեր հաղորդագրությունը։ Այն ձեզ ընտրության հնարավորություն է տալիս։ Որոշները ճիշտ են, որոշները՝ սխալ, իսկ երբեմն էլ մեկից ավելին է ճիշտ։",
-    "translatingLabel": "Թարգմանվում է…"
+    "translatingLabel": "Թարգմանվում է…",
+    "missionConversation": "Զրույց"
 }

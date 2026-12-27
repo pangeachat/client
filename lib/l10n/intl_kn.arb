@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-24 19:15:10.474069",
+    "@@last_modified": "2026-12-27 12:49:47.378124",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "ಈ {canDo} ಅನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ",
     "canDoCircleComplete": "{canDo} {index}: ಪೂರ್ಣಗೊಂಡಿದೆ",
     "canDoCircleUpNext": "{canDo} {index}: ಮುಂದೆ",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "ಈ {canDo} {language} ನಲ್ಲಿನ ಕೋರ್ಸ್‌ನಿಂದ ಬಂದಿದೆ. ನೀವು {language} ಕಲಿಯುತ್ತಿರುವಾಗ ಮಾತ್ರ ಅದರ ಮೇಲಿನ ನಿಮ್ಮ ಪ್ರಗತಿ ಎಣಿಕೆಯಾಗುತ್ತದೆ.",
     "canDoLanguageMismatchDesc": "ಈ {canDo} {language} ನಲ್ಲಿನ ಕೋರ್ಸ್‌ನಿಂದ ಬಂದಿದೆ. ನಿಮ್ಮ ಗುರಿ ಭಾಷೆಯನ್ನು {language} ಗೆ ಬದಲಾಯಿಸುವುದೇ?",
     "noCanDoActivitiesYet": "ನೀವು ಈ {canDo} ಗಾಗಿ ಇನ್ನೂ ಯಾವುದೇ ಚಟುವಟಿಕೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿಲ್ಲ. ನಿಮ್ಮ ಕೋರ್ಸ್‌ನಿಂದ ಒಂದನ್ನು ಪ್ರಾರಂಭಿಸಿ.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "ನಿಮ್ಮ ಇಮೇಲ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ನಮಗೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
     "emailLoadErrorBody": "ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "writingAssistanceChoicesDescription": "ಪ್ಯಾಂಗಿಯಾ ಚಾಟ್ ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಸರಿಪಡಿಸುವುದು ಅಥವಾ ಭಾಷಾಂತರಿಸುವುದು ಮಾತ್ರವಲ್ಲ. ಇದು ನಿಮಗೆ ಆಯ್ಕೆಗಳನ್ನು ನೀಡುತ್ತದೆ. ಕೆಲವು ಸರಿಯಾಗಿವೆ ಮತ್ತು ಕೆಲವು ತಪ್ಪಾಗಿವೆ, ಮತ್ತು ಕೆಲವೊಮ್ಮೆ ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ಸರಿಯಾಗಿರುತ್ತವೆ.",
-    "translatingLabel": "ಅನುವಾದಿಸಲಾಗುತ್ತಿದೆ…"
+    "translatingLabel": "ಅನುವಾದಿಸಲಾಗುತ್ತಿದೆ…",
+    "missionConversation": "ಸಂಭಾಷಣೆ"
 }

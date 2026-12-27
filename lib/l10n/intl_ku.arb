@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-24 19:15:10.694807",
+    "@@last_modified": "2026-12-27 12:49:47.507247",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "ڕاهێنان لەسەر ئەم {canDo}یە بکە",
     "canDoCircleComplete": "{canDo} {index}: تەواو بوو",
     "canDoCircleUpNext": "{canDo} {index}: داهاتوو",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "ئەم {canDo}یە لە خولێکی {language}ەوەیە. پێشکەوتنەکەت تەنها کاتێک هەژمار دەکرێت کە تۆ خەریکی فێربوونی {language} بیت.",
     "canDoLanguageMismatchDesc": "ئەم {canDo}یە لە خولێکی {language}ەوەیە. زمانی ئامانجەکەت بگۆڕیت بۆ {language}؟",
     "noCanDoActivitiesYet": "تۆ هێشتا هیچ چالاکییەکت بۆ ئەم {canDo}یە تەواو نەکردووە. یەکێک لە خولەکەتەوە دەست پێ بکە.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "نەمانتوانی ڕێکخستنەکانی ئیمەیڵەکەت باربکەین",
     "emailLoadErrorBody": "پەیوەندییەکەت بپشکنە و دووبارە هەوڵبدەوە.",
     "writingAssistanceChoicesDescription": "Pangea Chat تەنها پەیامەکەت ڕاست ناکاتەوە یان وەرناگێڕێت. بژاردەت پێدەدات. هەندێکیان ڕاستن و هەندێکیان هەڵەن، و هەندێکجاریش زیاتر لە یەکێکیان ڕاستە.",
-    "translatingLabel": "وەردەگێڕدرێت…"
+    "translatingLabel": "وەردەگێڕدرێت…",
+    "missionConversation": "گفتوگۆ"
 }

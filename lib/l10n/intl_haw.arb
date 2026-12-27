@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-24 19:15:09.195009",
+    "@@last_modified": "2026-12-27 12:49:46.374337",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2479,7 +2479,6 @@
     "practiceCanDo": "E hoʻomaʻamaʻa i kēia {canDo}",
     "canDoCircleComplete": "{canDo} {index}: pau",
     "canDoCircleUpNext": "{canDo} {index}: aʻe",
-    "canDoNumber": "{canDo} {index}",
     "canDoOtherLanguageNotice": "No kahi papa ma ka ʻōlelo {language} kēia {canDo}. E helu wale ʻia kou holomua ma luna o ia mea ke aʻo ʻoe i ka ʻōlelo {language}.",
     "canDoLanguageMismatchDesc": "No kahi papa ma ka ʻōlelo {language} kēia {canDo}. E hoʻololi i kāu ʻōlelo i manaʻo ʻia i ka ʻōlelo {language}?",
     "noCanDoActivitiesYet": "ʻAʻole ʻoe i hoʻopau i kahi hana no kēia {canDo}. E hoʻomaka i kekahi mai kāu papa.",
@@ -2744,5 +2743,6 @@
     "emailLoadErrorTitle": "ʻAʻole hiki iā mākou ke hoʻouka i kāu hoʻonohonoho leka uila",
     "emailLoadErrorBody": "E nānā i kāu pili a e hoʻāʻo hou.",
     "writingAssistanceChoicesDescription": "ʻAʻole hoʻoponopono a unuhi wale ʻo Pangea Chat i kāu leka. Hāʻawi ia iā ʻoe i nā koho. Pololei kekahi a hewa kekahi, a i kekahi manawa ʻoi aku ma mua o hoʻokahi ka pololei.",
-    "translatingLabel": "Ke unuhi nei…"
+    "translatingLabel": "Ke unuhi nei…",
+    "missionConversation": "Kūkākūkā"
 }

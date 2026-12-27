@@ -25,10 +25,10 @@ import 'package:fluffychat/routes/chat/chat_details/delete_space_dialog.dart';
 import 'package:fluffychat/routes/chat/chat_details/room_details_buttons.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat_list/course_chats_page.dart';
-import 'package:fluffychat/routes/courses/course_objectives/course_objective_circles.dart';
+import 'package:fluffychat/routes/courses/course_objectives/course_objective_stars.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objectives_view.dart';
 import 'package:fluffychat/routes/courses/course_objectives/empty_course_plan_view.dart';
-import 'package:fluffychat/routes/courses/course_objectives/objective_progress_circles.dart';
+import 'package:fluffychat/routes/courses/course_objectives/objective_star_row.dart';
 import 'package:fluffychat/routes/world/left_panel/course_card_reveal.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_close_button.dart';
 import 'package:fluffychat/routes/world/panel_header.dart';
@@ -88,9 +88,9 @@ class SpaceDetailsContent extends StatelessWidget {
   static const double bodyTopInset = 8.0;
 
   /// Below this incoming BODY height (the card minus its header) the course
-  /// card renders only the Mission circles — the collapsed mobile peek (the
-  /// nav cavity clips there). It clears the labelled circles row
-  /// ([ObjectiveProgressCircles.labelledHeight]) with its insets, and the
+  /// card renders only the Mission stars — the collapsed mobile peek (the
+  /// nav cavity clips there). It clears the stars and the name under them
+  /// ([ObjectiveStarRow.collapsedHeight]) with its insets, and the
   /// peek's body stays just under it. The expanded sheet is always well above
   /// it, and the wide card only dips under it mid-reveal, where the
   /// cross-fade below decides instead. See [build].
@@ -228,9 +228,9 @@ class SpaceDetailsHeader extends StatelessWidget {
   }
 }
 
-/// The Mission circles as the course's two collapsed states show them — the
-/// wide context bar and the narrow cavity peek — with the picked Mission named
-/// under its pointer. A tap picks that Mission for the course card and the
+/// The Mission stars as the course's two collapsed states show them — the
+/// wide context bar and the narrow cavity peek — with the Mission on show
+/// named under them. A tap picks that Mission for the course card and the
 /// map (`?mission=`, #9420; it replaced the course star bar). On
 /// wide it insets to the header's content edge (#8866); on narrow it keeps the
 /// sections' edge, because the peek slides up into the page.
@@ -247,17 +247,17 @@ class CoursePeekProgressBar extends StatelessWidget {
     // The nav cavity hands the peek TIGHT height constraints, which would
     // inflate the bar's fixed-height box to fill the slot; Align restores
     // loose constraints so the peek bar renders at the same height as on the
-    // full page. Top-start, like the open course page's circles: a short row
+    // full page. Top-start, like the open course page's stars: a short row
     // hugs the left edge instead of centring. The row's height is fixed, so
-    // the bar never shrinks while the plan loads and jumps when the circles
+    // the bar never shrinks while the plan loads and jumps when the stars
     // arrive.
     child: Align(
       alignment: AlignmentDirectional.topStart,
       child: SizedBox(
-        height: ObjectiveProgressCircles.labelledHeight,
-        child: CourseObjectiveCircles(
+        height: ObjectiveStarRow.collapsedHeight,
+        child: CourseObjectiveStars(
           objectivesProvider: objectivesProvider,
-          showSelectedLabel: true,
+          collapsed: true,
           selectedMissionId: selectedMissionIdFor(
             GoRouterState.of(context).uri,
           ),
@@ -273,7 +273,7 @@ class CoursePeekProgressBar extends StatelessWidget {
   );
 }
 
-/// The course card's body in its low phone panel: the Can-Do circles, or while
+/// The course card's body in its low phone panel: the Can-Do stars, or while
 /// there are none to draw, what the page would show in their place. Without it
 /// a course that failed to load opened as a blank panel (client#9828).
 class CourseCollapsedPeek extends StatelessWidget {
@@ -464,9 +464,9 @@ class _CourseSectionSubpage extends StatelessWidget {
         SpaceSettingsTabs.course => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // No circle row above the plan (#9559): each Mission's own
+            // No star row above the plan (#9559): each Mission's own
             // header carries its progress, the current Mission and the
-            // class location, and circles here only looked tappable.
+            // class location, and stars here only looked tappable.
             Expanded(
               child: ListenableBuilder(
                 listenable: Listenable.merge([
