@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shimmer/shimmer.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_media_enum.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
@@ -10,21 +11,21 @@ import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/widgets/translating_label.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/courses/course_objectives/activity_carousel.dart';
 import 'package:fluffychat/routes/courses/course_objectives/discussion_card.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/routes/world/world_map_activity_card.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
 
-/// An activity card whose text is still the original says it is being
-/// translated, under its title: on the map, on the course page, and on a
+/// An activity card whose text is still the original shows it is being
+/// translated, on its title: on the map, on the course page, and on a
 /// discussion's card (pangeachat/2-step-choreographer#3104).
 void main() {
   // The card's photo reads the CMS origin out of the environment.
   setUpAll(() => dotenv.testLoad(mergeWith: {}));
 
-  // Two lines on every card, the least room the label ever has.
+  // Two lines on every card.
   const title = 'Ordering breakfast at a busy café by the old harbour';
 
   ActivityPlanModel planTitled(String title) => ActivityPlanModel(
@@ -112,60 +113,141 @@ void main() {
     );
   }
 
+  /// The title beside its icon, where it may be cut short.
+  final titled = find.textContaining('Ordering');
+  final icon = find.byIcon(Icons.translate);
+
+  Future<void> clear(WidgetTester tester) async {
+    // Let the photo's failed load run out its retry timer.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 30));
+  }
+
   for (final MapEntry(key: name, value: build) in cards.entries) {
     for (final width in [390.0, 1280.0]) {
-      testWidgets('$name says so while pending, under its title, and not after '
-          '(${width.toInt()} wide)', (tester) async {
+      testWidgets('$name shimmers its title behind an icon while pending, and '
+          'not after (${width.toInt()} wide)', (tester) async {
         await pump(tester, build(true), width: width);
         await tester.pump(const Duration(milliseconds: 100));
 
-        final label = find.byType(TranslatingLabel);
-        expect(label, findsOneWidget);
-        expect(find.text('Translating…'), findsOneWidget);
+        expect(titled, findsOneWidget);
+        expect(icon, findsOneWidget);
         expect(
-          find.descendant(
-            of: label,
-            matching: find.byType(CircularProgressIndicator),
-          ),
+          find.ancestor(of: titled, matching: find.byType(Shimmer)),
           findsOneWidget,
         );
-        // The original title stays, whole, with the label clear of it.
-        final titleBox = tester.renderObject<RenderBox>(find.text(title));
         expect(
-          titleBox.size.height,
-          titleBox.getMaxIntrinsicHeight(titleBox.size.width),
-        );
-        expect(
-          tester.getTopLeft(label).dy,
-          greaterThanOrEqualTo(tester.getBottomLeft(find.text(title)).dy),
+          find.bySemanticsLabel(RegExp(RegExp.escape('$title, Translating…'))),
+          findsOneWidget,
         );
         expect(tester.takeException(), isNull);
+        // The icon is drawn on the title's last line, and adds no line.
+        final box = tester.getRect(titled);
+        final mark = tester.getRect(icon);
+        expect(box.contains(mark.center), isTrue);
 
         await pump(tester, build(false), width: width);
         await tester.pump(const Duration(milliseconds: 100));
-        expect(label, findsNothing);
+        expect(tester.getSize(find.text(title)).height, box.height);
+        expect(icon, findsNothing);
+        expect(find.byType(Shimmer), findsNothing);
         expect(find.text(title), findsOneWidget);
 
-        // Let the photo's failed load run out its retry timer.
-        await tester.pumpWidget(const SizedBox.shrink());
-        await tester.pump(const Duration(seconds: 30));
+        await clear(tester);
       });
     }
   }
 
-  testWidgets('the label sits right under a one-line title too', (
+  testWidgets('reduced motion keeps the icon and stills the text', (
     tester,
   ) async {
-    const short = 'Asking the way';
-    await pump(tester, mapCard(translating: true, plan: planTitled(short)));
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(reduceMotion: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await pump(tester, mapCard(translating: true, plan: plan));
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(
-      tester.getTopLeft(find.byType(TranslatingLabel)).dy,
-      tester.getBottomLeft(find.text(short)).dy,
-    );
+    expect(icon, findsOneWidget);
+    expect(find.byType(Shimmer), findsNothing);
 
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump(const Duration(seconds: 30));
+    await clear(tester);
+  });
+
+  group('beside the icon', () {
+    Future<void> pumpTitle(
+      WidgetTester tester,
+      String text, {
+      required int maxLines,
+      bool translating = true,
+      double scale = 1,
+    }) async {
+      await pump(
+        tester,
+        MediaQuery(
+          data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+          child: SizedBox(
+            width: 200,
+            child: TranslatingTitle(
+              text,
+              translating: translating,
+              maxLines: maxLines,
+            ),
+          ),
+        ),
+      );
+      // The strings load a frame later.
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    String shown(WidgetTester tester) => tester
+        .widget<Text>(
+          find.descendant(
+            of: find.byType(TranslatingTitle),
+            matching: find.byType(Text),
+          ),
+        )
+        .textSpan!
+        .toPlainText(includePlaceholders: false);
+
+    testWidgets('a title with room is whole', (tester) async {
+      await pumpTitle(tester, 'Tea', maxLines: 1);
+      expect(shown(tester), 'Tea');
+      expect(
+        tester.getTopLeft(icon).dx,
+        greaterThan(tester.getTopLeft(find.byType(TranslatingTitle)).dx),
+      );
+    });
+
+    for (final maxLines in [1, 2]) {
+      for (final scale in [1.0, 2.0]) {
+        testWidgets('a long title is cut to keep the icon on its last line '
+            '($maxLines lines, text x$scale)', (tester) async {
+          await pumpTitle(tester, title, maxLines: maxLines, scale: scale);
+          expect(shown(tester), endsWith('…'));
+          final box = tester.getRect(find.byType(TranslatingTitle));
+          final mark = tester.getRect(icon);
+          expect(box.contains(mark.topLeft), isTrue);
+          expect(box.contains(mark.bottomRight), isTrue);
+
+          await pumpTitle(
+            tester,
+            title,
+            maxLines: maxLines,
+            scale: scale,
+            translating: false,
+          );
+          expect(tester.getSize(find.text(title)).height, box.height);
+        });
+      }
+    }
+
+    testWidgets('a title that just fills one line is cut, not wrapped', (
+      tester,
+    ) async {
+      // Test glyphs are square: fourteen fill 196 of the 200.
+      await pumpTitle(tester, 'abcdefg hijklm', maxLines: 2);
+      expect(shown(tester), endsWith('…'));
+      expect(tester.getSize(find.byType(TranslatingTitle)).height, 20);
+    });
   });
 }

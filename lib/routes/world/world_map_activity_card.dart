@@ -5,7 +5,7 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
-import 'package:fluffychat/pangea/common/widgets/translating_label.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/chat/chat_details/activity_suggestion_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/discussion_card.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
@@ -257,18 +257,11 @@ class _PlainCard extends StatelessWidget {
       ),
       padding: const EdgeInsets.all(8.0),
       alignment: Alignment.bottomLeft,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.labelLarge,
-          ),
-          if (translating) const TranslatingLabel(fontSize: 9.0),
-        ],
+      child: TranslatingTitle(
+        title,
+        translating: translating,
+        style: theme.textTheme.labelLarge,
+        maxLines: 2,
       ),
     );
   }

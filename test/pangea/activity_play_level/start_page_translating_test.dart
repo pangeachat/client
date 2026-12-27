@@ -15,7 +15,6 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/navigation/panel_focus.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/token_params/activity_token.dart';
-import 'package:fluffychat/pangea/common/widgets/translating_label.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../fake_pangea_controller.dart';
 import 'start_page_harness.dart';
@@ -33,12 +32,13 @@ class _NoImages extends Fake implements BaseCacheManager {
 }
 
 /// An opened activity whose translation is on its way shows its original text
-/// with "Translating…" in place of a spinner, then the translation.
+/// shimmering behind a translate icon in place of a spinner, then the translation.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const original = 'Order at a cafe';
   const translated = 'Pedir en una cafetería';
+  final icon = find.byIcon(Icons.translate);
   final harness = StartPageHarness();
 
   setUpAll(() {
@@ -90,16 +90,12 @@ void main() {
 
       await http.runWithClient(() async {
         await harness.openStartPage(tester, activityId, wide: wide);
-        expect(find.text(original), findsOneWidget);
-        expect(find.byType(TranslatingLabel), findsOneWidget);
+        expect(find.textContaining(original), findsOneWidget);
+        expect(icon, findsOneWidget);
         expect(tester.takeException(), isNull);
         expect(
-          tester.getSemantics(find.text('Translating…')),
-          isSemantics(label: 'Translating…', isLiveRegion: true),
-        );
-        expect(
-          tester.getTopLeft(find.byType(TranslatingLabel)).dy,
-          greaterThanOrEqualTo(tester.getBottomLeft(find.text(original)).dy),
+          tester.getSemantics(icon),
+          isSemantics(label: '$original, Translating…', isLiveRegion: true),
         );
 
         // Behind another panel, here a session of the same activity, it asks
@@ -133,8 +129,8 @@ void main() {
         }
         expect(reads.length, greaterThan(before));
         expect(find.text(translated), findsOneWidget);
-        expect(find.text(original), findsNothing);
-        expect(find.byType(TranslatingLabel), findsNothing);
+        expect(find.textContaining(original), findsNothing);
+        expect(icon, findsNothing);
       }, () => server);
       await harness.settle(tester);
       await tester.pumpWidget(const SizedBox());
