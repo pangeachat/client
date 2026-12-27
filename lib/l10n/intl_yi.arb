@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-24 19:15:17.106634",
+    "@@last_modified": "2026-12-27 12:32:29.331728",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "זאָג העלא צו אָנהייבן",
     "botCallShowCaptions": "קעפּשאַנז",
     "botCallHideCaptions": "באַהאַלטן קעפּשאַנז",
-    "botCallRepeat": "זאָג דאָס ווידער",
     "botCallRepeatTooltip": "פּאַנגעאַ באָט זאָגט זײַן לעצטע ליניע ווידער, פּאַמעלעכער",
     "botCallHint": "הינט",
     "botCallHintTooltip": "ווײַז אַ זאַץ וואָס דו קענסט זאָגן ווײַטער",
-    "botCallHintHeading": "דו קענסט זאָגן",
     "callTimeLeft": "{time} איבערגעבליבן",
     "botCallDailyCap": "דו האָסט אויסגענוצט די הײַנטיקע 3 באָט רופֿן. פּרוּוו ווידער מאָרגן, אָדער רוף אַ פֿרײַנד.",
     "botCallNotThisActivity": "די אַקטיוויטעט קען נישט געשפּילט ווערן מיט דעם באָט.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "מיר האָבן נישט געקענט לאָדן דײַנע אימעיל סעטינגס",
     "emailLoadErrorBody": "קאָנטראָלירט אייער פֿאַרבינדונג און פּרוּווט ווידער.",
     "writingAssistanceChoicesDescription": "פּאַנגעאַ טשאַט קאָרעקטירט אָדער איבערזעצט ניט נאָר אייער מעסעדזש. עס גיט אייך ברירות. טייל זענען ריכטיק און טייל זענען פאַלש, און אַמאָל זענען מער ווי איין ריכטיק.",
-    "translatingLabel": "איבערזעצן…"
+    "translatingLabel": "איבערזעצן…",
+    "botCallRepeat": "איבערחזרן"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-24 19:15:10.694807",
+    "@@last_modified": "2026-12-27 12:32:25.621612",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "سڵاو بکە بۆ دەستپێکردن",
     "botCallShowCaptions": "ژێرنووسەکان",
     "botCallHideCaptions": "ژێرنووسەکان بشارەوە",
-    "botCallRepeat": "دووبارە بڵێ",
     "botCallRepeatTooltip": "بۆتی پانجیا دێڕی کۆتایی خۆی دووبارە دەڵێتەوە، بە هێواشی زیاتر",
     "botCallHint": "ئاماژە",
     "botCallHintTooltip": "ڕستەیەک نیشان بدە کە دەتوانیت دواتر بیڵێیت",
-    "botCallHintHeading": "دەتوانیت بڵێیت",
     "callTimeLeft": "{time} ماوە",
     "botCallDailyCap": "تۆ ئەمڕۆ 3 پەیوەندیی بۆتت بەکارهێناوە. سبەی دووبارە هەوڵ بدە، یان پەیوەندی بە هاوڕێیەکەوە بکە.",
     "botCallNotThisActivity": "ئەم چالاکییە ناتوانرێت لەگەڵ بۆتەکەدا یاری پێ بکرێت.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "نەمانتوانی ڕێکخستنەکانی ئیمەیڵەکەت باربکەین",
     "emailLoadErrorBody": "پەیوەندییەکەت بپشکنە و دووبارە هەوڵبدەوە.",
     "writingAssistanceChoicesDescription": "Pangea Chat تەنها پەیامەکەت ڕاست ناکاتەوە یان وەرناگێڕێت. بژاردەت پێدەدات. هەندێکیان ڕاستن و هەندێکیان هەڵەن، و هەندێکجاریش زیاتر لە یەکێکیان ڕاستە.",
-    "translatingLabel": "وەردەگێڕدرێت…"
+    "translatingLabel": "وەردەگێڕدرێت…",
+    "botCallRepeat": "دووبارە بکەوە"
 }

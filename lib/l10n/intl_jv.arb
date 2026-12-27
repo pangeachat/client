@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-24 19:15:10.269777",
+    "@@last_modified": "2026-12-27 12:32:24.836100",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Ucapake halo kanggo miwiti",
     "botCallShowCaptions": "Teks",
     "botCallHideCaptions": "Delikake teks",
-    "botCallRepeat": "Ucapake maneh",
     "botCallRepeatTooltip": "Pangea Bot ngucapake baris pungkasan maneh, luwih alon",
     "botCallHint": "Pitunjuk",
     "botCallHintTooltip": "Tampilake ukara sing bisa diucapake sabanjure",
-    "botCallHintHeading": "Kowe bisa ngomong",
     "callTimeLeft": "Sisa {time}",
     "botCallDailyCap": "Kowe wis nggunakake 3 telpon bot dina iki. Coba maneh sesuk, utawa telpon kanca.",
     "botCallNotThisActivity": "Kegiatan iki ora bisa dimainake karo bot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Kita ora bisa ngemot setelan email sampeyan",
     "emailLoadErrorBody": "Priksa sambungan sampeyan banjur coba maneh.",
     "writingAssistanceChoicesDescription": "Pangea Chat ora mung mbenerake utawa nerjemahake pesenmu. Nanging menehi pilihan. Sawetara bener lan sawetara salah, lan kadhangkala luwih saka siji bener.",
-    "translatingLabel": "Nerjemahake…"
+    "translatingLabel": "Nerjemahake…",
+    "botCallRepeat": "Baleni"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-24 19:15:12.201900",
+    "@@last_modified": "2026-12-27 12:32:27.326192",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "د پیل کولو لپاره سلام ووایاست",
     "botCallShowCaptions": "کپشنونه",
     "botCallHideCaptions": "کپشنونه پټ کړئ",
-    "botCallRepeat": "بیا یې ووایه",
     "botCallRepeatTooltip": "پینګیا بوټ خپله وروستۍ کرښه بیا، په ورو سرعت وایي",
     "botCallHint": "اشاره",
     "botCallHintTooltip": "یوه جمله وښایاست چې تاسو یې بل وویلای شئ",
-    "botCallHintHeading": "تاسو ویلای شئ",
     "callTimeLeft": "{time} پاتې",
     "botCallDailyCap": "تاسو د نن ورځې 3 بوټ زنګونه کارولي دي. سبا بیا هڅه وکړئ، یا ملګري ته زنګ ووهئ.",
     "botCallNotThisActivity": "دا فعالیت د بوټ سره نشي لوبول کیدی.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "موږ نشو کولی ستاسو د بریښنالیک تنظیمات پورته کړو",
     "emailLoadErrorBody": "خپله اړیکه وګورئ او بیا هڅه وکړئ.",
     "writingAssistanceChoicesDescription": "Pangea Chat یوازې ستاسو پیغام سم یا ژباړي نه. دا تاسو ته انتخابونه درکوي. ځینې سم دي او ځینې غلط دي، او کله ناکله له یو څخه ډیر سم وي.",
-    "translatingLabel": "ژباړل کیږي…"
+    "translatingLabel": "ژباړل کیږي…",
+    "botCallRepeat": "تکرار"
 }

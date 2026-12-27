@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-24 19:15:09.103875",
+    "@@last_modified": "2026-12-27 12:32:23.538911",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -9896,11 +9896,9 @@
     "botCallSayHello": "Di \"ola\" para comezar",
     "botCallShowCaptions": "Subtítulos",
     "botCallHideCaptions": "Ocultar subtítulos",
-    "botCallRepeat": "Repite iso",
     "botCallRepeatTooltip": "O bot Pangea repite a súa última frase, máis lentamente",
     "botCallHint": "Suxestión",
     "botCallHintTooltip": "Mostrar unha frase que poderías dicir a continuación",
-    "botCallHintHeading": "Poderías dicir",
     "callTimeLeft": "Quedan {time}",
     "botCallDailyCap": "Usaches as 3 chamadas de bot de hoxe. Téntao de novo mañá ou chama a un amigo.",
     "botCallNotThisActivity": "Esta actividade non se pode xogar co bot.",
@@ -10094,5 +10092,6 @@
     "emailLoadErrorTitle": "Non puidemos cargar a túa configuración de correo electrónico",
     "emailLoadErrorBody": "Comproba a túa conexión e téntao de novo.",
     "writingAssistanceChoicesDescription": "Pangea Chat non só corrixe ou traduce a túa mensaxe. Ofréceche opcións. Algunhas son correctas e outras incorrectas, e ás veces máis dunha é correcta.",
-    "translatingLabel": "Traducindo…"
+    "translatingLabel": "Traducindo…",
+    "botCallRepeat": "Repetir"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:07.963818",
+    "@@last_modified": "2026-12-27 12:32:22.757790",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10835,11 +10835,9 @@
     "botCallSayHello": "Diru saluton por komenci",
     "botCallShowCaptions": "Subtekstoj",
     "botCallHideCaptions": "Kaŝi subtekstojn",
-    "botCallRepeat": "Diru tion denove",
     "botCallRepeatTooltip": "Pangea Bot diras sian lastan frazon denove, pli malrapide",
     "botCallHint": "Sugesto",
     "botCallHintTooltip": "Montru frazon, kiun vi povus diri poste",
-    "botCallHintHeading": "Vi povus diri",
     "callTimeLeft": "{time} restas",
     "botCallDailyCap": "Vi uzis la hodiaŭajn 3 bot-vokojn. Provu denove morgaŭ, aŭ voku amikon.",
     "botCallNotThisActivity": "Ĉi tiu agado ne povas esti ludata kun la roboto.",
@@ -11033,5 +11031,6 @@
     "emailLoadErrorTitle": "Ni ne povis ŝargi viajn retpoŝtajn agordojn",
     "emailLoadErrorBody": "Kontrolu vian konekton kaj reprovu.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne nur korektas aŭ tradukas vian mesaĝon. Ĝi donas al vi elektojn. Kelkaj estas ĝustaj kaj kelkaj estas malĝustaj, kaj foje pli ol unu estas ĝusta.",
-    "translatingLabel": "Tradukante…"
+    "translatingLabel": "Tradukante…",
+    "botCallRepeat": "Ripeti"
 }

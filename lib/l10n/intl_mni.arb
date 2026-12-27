@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-24 19:15:11.558593",
+    "@@last_modified": "2026-12-27 12:32:26.456054",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "হায় হ্যালো হায়দুনা হৌ",
     "botCallShowCaptions": "কেপশনশিং",
     "botCallHideCaptions": "কেপশনশিং লুক্থা",
-    "botCallRepeat": "অমুক হায়",
     "botCallRepeatTooltip": "Pangea Bot না মহাক্কী অরোইবা লাইন অদু অমুক হায়গনি, হেন্না থুনা",
     "botCallHint": "হিন্ট",
     "botCallHintTooltip": "নখোইনা হায়বা য়াবা সেন্তেন্স অমা উৎ",
-    "botCallHintHeading": "নখোইনা হায়বা য়াই",
     "callTimeLeft": "{time} লৈরি",
     "botCallDailyCap": "নখোইনা ঙসিগী ৩ বোট কলশিং শিজিন্নখ্রে। হিংনুমদা অমুক ট্রাই তৌ, নত্ত্রগা ফ্রেন্ড অমদা কল তৌ।",
     "botCallNotThisActivity": "মসিগী এক্টিভিটি অসি বোট অদুনা প্লে তৌবা ঙমদে।",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Nanggi email setting sing load touba ngamkhide",
     "emailLoadErrorBody": "অদোমগী কনেক্সন চেক তৌবীয়ু অমসুং অমুক হন্না ট্রাই তৌবীয়ু.",
     "writingAssistanceChoicesDescription": "Pangea Chat-na nanggi message-bu correct touba natraga translate touba khaktana natte. Mahakna nangbu choices pibani. Adugi kharana chummi aduga kharana chumna natte, aduga kharana amagidi henna chumbasu yaori.",
-    "translatingLabel": "লুচিংলি..."
+    "translatingLabel": "লুচিংলি...",
+    "botCallRepeat": "হন্না হায়ু"
 }

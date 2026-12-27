@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:09.680295",
+    "@@last_modified": "2026-12-27 12:32:24.417713",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -9969,11 +9969,9 @@
     "botCallSayHello": "Ucapkan halo untuk memulai",
     "botCallShowCaptions": "Teks",
     "botCallHideCaptions": "Sembunyikan teks",
-    "botCallRepeat": "Ulangi itu",
     "botCallRepeatTooltip": "Pangea Bot mengatakan baris terakhirnya lagi, lebih lambat",
     "botCallHint": "Petunjuk",
     "botCallHintTooltip": "Tampilkan kalimat yang bisa Anda katakan selanjutnya",
-    "botCallHintHeading": "Anda bisa mengatakan",
     "callTimeLeft": "Sisa {time}",
     "botCallDailyCap": "Anda telah menggunakan 3 panggilan bot hari ini. Coba lagi besok, atau telepon teman.",
     "botCallNotThisActivity": "Aktivitas ini tidak dapat dimainkan dengan bot.",
@@ -10167,5 +10165,6 @@
     "emailLoadErrorTitle": "Kami tidak dapat memuat pengaturan email Anda",
     "emailLoadErrorBody": "Periksa koneksi Anda dan coba lagi.",
     "writingAssistanceChoicesDescription": "Pangea Chat tidak hanya mengoreksi atau menerjemahkan pesan Anda. Aplikasi ini memberi Anda pilihan. Beberapa benar dan beberapa salah, dan terkadang lebih dari satu benar.",
-    "translatingLabel": "Menerjemahkan…"
+    "translatingLabel": "Menerjemahkan…",
+    "botCallRepeat": "Ulangi"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-24 19:15:09.137053",
+    "@@last_modified": "2026-12-27 12:32:23.683496",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "શરૂ કરવા માટે હેલો કહો",
     "botCallShowCaptions": "કૅપ્શન્સ",
     "botCallHideCaptions": "કૅપ્શન્સ છુપાવો",
-    "botCallRepeat": "ફરીથી કહો",
     "botCallRepeatTooltip": "Pangea Bot તેની છેલ્લી લાઇન ફરીથી, ધીમે ધીમે કહે છે",
     "botCallHint": "સંકેત",
     "botCallHintTooltip": "તમે આગળ કહી શકો તેવું વાક્ય બતાવો",
-    "botCallHintHeading": "તમે કહી શકો",
     "callTimeLeft": "{time} બાકી",
     "botCallDailyCap": "તમે આજના 3 બોટ કૉલનો ઉપયોગ કર્યો છે. આવતીકાલે ફરી પ્રયાસ કરો, અથવા કોઈ મિત્રને કૉલ કરો.",
     "botCallNotThisActivity": "આ પ્રવૃત્તિ બોટ સાથે રમી શકાતી નથી.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "અમે તમારી ઇમેઇલ સેટિંગ્સ લોડ કરી શક્યા નથી",
     "emailLoadErrorBody": "તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
     "writingAssistanceChoicesDescription": "Pangea Chat ફક્ત તમારા સંદેશને સુધારતું નથી કે ભાષાંતર કરતું નથી. તે તમને પસંદગીઓ આપે છે. કેટલીક સાચી હોય છે અને કેટલીક ખોટી હોય છે, અને ક્યારેક એક કરતાં વધુ સાચી હોય છે.",
-    "translatingLabel": "અનુવાદ કરી રહ્યું છે…"
+    "translatingLabel": "અનુવાદ કરી રહ્યું છે…",
+    "botCallRepeat": "પુનરાવર્તન કરો"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-24 19:15:08.999976",
+    "@@last_modified": "2026-12-27 12:32:23.639746",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Abair hello airson tòiseachadh",
     "botCallShowCaptions": "Fo-thiotalan",
     "botCallHideCaptions": "Falaich fo-thiotalan",
-    "botCallRepeat": "Abair sin a-rithist",
     "botCallRepeatTooltip": "Tha Pangea Bot ag ràdh an loidhne mu dheireadh aige a-rithist, nas slaodaiche",
     "botCallHint": "Sanas",
     "botCallHintTooltip": "Seall seantans a dh'fhaodadh tu a ràdh an ath rud",
-    "botCallHintHeading": "Dh'fhaodadh tu a ràdh",
     "callTimeLeft": "{time} air fhàgail",
     "botCallDailyCap": "Tha thu air na 3 gairmean bot an-diugh a chleachdadh. Feuch a-rithist a-màireach, no cuir fòn gu caraid.",
     "botCallNotThisActivity": "Chan urrainnear an gnìomhachd seo a chluich leis a' bhot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Cha b' urrainn dhuinn na roghainnean post-d agad a luchdachadh",
     "emailLoadErrorBody": "Thoir sùil air a' cheangal agad agus feuch ris a-rithist.",
     "writingAssistanceChoicesDescription": "Chan e a-mhàin gu bheil Pangea Chat a' ceartachadh no ag eadar-theangachadh do theachdaireachd. Bheir e roghainnean dhut. Tha cuid dhiubh ceart agus cuid dhiubh ceàrr, agus uaireannan tha barrachd air aon dhiubh ceart.",
-    "translatingLabel": "’Ga eadar-theangachadh…"
+    "translatingLabel": "’Ga eadar-theangachadh…",
+    "botCallRepeat": "Dèan a-rithist"
 }

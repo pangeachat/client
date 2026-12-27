@@ -71,9 +71,11 @@ class BotCallSession extends ChangeNotifier implements ShellCall {
   void repeatLastLine() => controller.repeatLastLine();
 
   /// A sentence the learner could say next (see
-  /// [BotCallController.requestHint]).
-  bool get canHint => controller.canHint;
-  void requestHint() => controller.requestHint();
+  /// [BotCallController.requestHint]). The control asks for one, or puts away
+  /// the one showing.
+  bool get canToggleHint => hint.value != null || controller.canHint;
+  void toggleHint() =>
+      hint.value != null ? controller.hideHint() : controller.requestHint();
   ValueListenable<String?> get hint => controller.hint;
 
   /// Whether the bot's words show under its face. Kept for this call only.

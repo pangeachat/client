@@ -2041,7 +2041,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-24 19:15:08.572016",
+    "@@last_modified": "2026-12-27 12:32:23.314407",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10750,11 +10750,9 @@
     "botCallSayHello": "Batiin para magsimula",
     "botCallShowCaptions": "Mga Caption",
     "botCallHideCaptions": "Itago ang mga caption",
-    "botCallRepeat": "Sabihin ulit iyan",
     "botCallRepeatTooltip": "Uulitin ng Pangea Bot ang huling linya nito, nang mas mabagal",
     "botCallHint": "Pahiwatig",
     "botCallHintTooltip": "Magpakita ng pangungusap na maaari mong sabihin sa susunod",
-    "botCallHintHeading": "Maaari mong sabihin",
     "callTimeLeft": "{time} natitira",
     "botCallDailyCap": "Naubos mo na ang 3 bot call ngayong araw. Subukan ulit bukas, o tawagan ang isang kaibigan.",
     "botCallNotThisActivity": "Hindi maaaring laruin ang aktibidad na ito gamit ang bot.",
@@ -10948,5 +10946,6 @@
     "emailLoadErrorTitle": "Hindi namin ma-load ang iyong mga setting ng email",
     "emailLoadErrorBody": "Suriin ang iyong koneksyon at subukang muli.",
     "writingAssistanceChoicesDescription": "Hindi lang kinokorek o isinasalin ng Pangea Chat ang iyong mensahe. Nagbibigay ito sa iyo ng mga pagpipilian. Ang ilan ay tama at ang ilan ay mali, at kung minsan higit sa isa ang tama.",
-    "translatingLabel": "Isinasalin…"
+    "translatingLabel": "Isinasalin…",
+    "botCallRepeat": "Ulitin"
 }

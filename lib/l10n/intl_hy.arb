@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-24 19:15:09.618910",
+    "@@last_modified": "2026-12-27 12:32:24.182368",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Ողջունեք՝ սկսելու համար",
     "botCallShowCaptions": "Ենթագրեր",
     "botCallHideCaptions": "Թաքցնել ենթագրերը",
-    "botCallRepeat": "Կրկնեք դա",
     "botCallRepeatTooltip": "Pangea Bot-ը կրկին ավելի դանդաղ է ասում իր վերջին տողը",
     "botCallHint": "Ակնարկ",
     "botCallHintTooltip": "Ցույց տալ նախադասություն, որը կարող եք ասել հաջորդը",
-    "botCallHintHeading": "Կարող եք ասել",
     "callTimeLeft": "Մնացել է {time}",
     "botCallDailyCap": "Դուք օգտագործել եք այսօրվա 3 բոտ զանգերը։ Փորձեք վաղը կամ զանգեք ընկերոջը։",
     "botCallNotThisActivity": "Այս ակտիվությունը չի կարող խաղալ բոտի հետ։",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Մենք չկարողացանք բեռնել ձեր էլ. փոստի կարգավորումները",
     "emailLoadErrorBody": "Ստուգեք ձեր կապը և նորից փորձեք։",
     "writingAssistanceChoicesDescription": "Pangea Chat-ը ոչ միայն ուղղում կամ թարգմանում է ձեր հաղորդագրությունը։ Այն ձեզ ընտրության հնարավորություն է տալիս։ Որոշները ճիշտ են, որոշները՝ սխալ, իսկ երբեմն էլ մեկից ավելին է ճիշտ։",
-    "translatingLabel": "Թարգմանվում է…"
+    "translatingLabel": "Թարգմանվում է…",
+    "botCallRepeat": "Կրկնել"
 }

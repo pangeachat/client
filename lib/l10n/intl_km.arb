@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-24 19:15:10.468465",
+    "@@last_modified": "2026-12-27 12:32:25.215338",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "និយាយសួស្តីដើម្បីចាប់ផ្តើម",
     "botCallShowCaptions": "ចំណងជើងរង",
     "botCallHideCaptions": "លាក់ចំណងជើងរង",
-    "botCallRepeat": "និយាយម្តងទៀត",
     "botCallRepeatTooltip": "Pangea Bot និយាយប្រយោគចុងក្រោយរបស់វាឡើងវិញ យឺតៗជាងមុន",
     "botCallHint": "ជំនួយ",
     "botCallHintTooltip": "បង្ហាញប្រយោគដែលអ្នកអាចនិយាយបន្ទាប់",
-    "botCallHintHeading": "អ្នកអាចនិយាយថា",
     "callTimeLeft": "នៅសល់ {time}",
     "botCallDailyCap": "អ្នកបានប្រើការហៅ Bot ទាំង 3 ថ្ងៃនេះហើយ។ ព្យាយាមម្តងទៀតនៅថ្ងៃស្អែក ឬហៅមិត្តភក្តិ។",
     "botCallNotThisActivity": "សកម្មភាពនេះមិនអាចលេងជាមួយ Bot បានទេ។",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "យើងមិនអាចផ្ទុកការកំណត់អ៊ីមែលរបស់អ្នកបានទេ",
     "emailLoadErrorBody": "ពិនិត្យមើលការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្តងទៀត។",
     "writingAssistanceChoicesDescription": "Pangea Chat មិនត្រឹមតែកែ ឬបកប្រែសាររបស់អ្នកទេ។ វាផ្ដល់ជម្រើសឱ្យអ្នក។ ជម្រើសខ្លះត្រឹមត្រូវ ខ្លះខុស ហើយជួនកាលមានជម្រើសត្រឹមត្រូវច្រើនជាងមួយ។",
-    "translatingLabel": "កំពុងបកប្រែ…"
+    "translatingLabel": "កំពុងបកប្រែ…",
+    "botCallRepeat": "និយាយឡើងវិញ"
 }

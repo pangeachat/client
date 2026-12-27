@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-24 19:15:10.002186",
+    "@@last_modified": "2026-12-27 12:32:24.563491",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Kelee ka ịmalite",
     "botCallShowCaptions": "Ndepụta okwu",
     "botCallHideCaptions": "Zoo ndepụta okwu",
-    "botCallRepeat": "Kwuo nke ahụ ọzọ",
     "botCallRepeatTooltip": "Pangea Bot na-ekwughachi ahịrị ikpeazụ ya, nwayọ nwayọ",
     "botCallHint": "Ntụnye",
     "botCallHintTooltip": "Gosi ahịrịokwu ị nwere ike ikwu ọzọ",
-    "botCallHintHeading": "Ị nwere ike ikwu",
     "callTimeLeft": "{time} fọdụrụ",
     "botCallDailyCap": "Ị jiriwo oku bot 3 nke taa. Gbalịa ọzọ echi, ma ọ bụ kpọọ enyi.",
     "botCallNotThisActivity": "Enweghị ike iji bot gwuo ihe omume a.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Anyị enweghị ike ibu ntọala ozi-e gị",
     "emailLoadErrorBody": "Lelee njikọ gị wee nwaa ọzọ.",
     "writingAssistanceChoicesDescription": "Pangea Chat anaghị edozi ma ọ bụ sụgharịa ozi gị naanị. Ọ na-enye gị nhọrọ. Ụfọdụ ziri ezi, ụfọdụ ezighi ezi, mgbe ụfọdụkwa ihe karịrị otu ziri ezi.",
-    "translatingLabel": "Na-atụgharị asụsụ…"
+    "translatingLabel": "Na-atụgharị asụsụ…",
+    "botCallRepeat": "Kwugharịa"
 }

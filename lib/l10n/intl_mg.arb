@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-24 19:15:11.113974",
+    "@@last_modified": "2026-12-27 12:32:26.037781",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Miarahaba mba hanombohana",
     "botCallShowCaptions": "Dikanteny",
     "botCallHideCaptions": "Afeno ny dikanteny",
-    "botCallRepeat": "Lazao indray izany",
     "botCallRepeatTooltip": "Mamerina ny andalana farany nolazainy ny Pangea Bot, miadana kokoa",
     "botCallHint": "Torohevitra",
     "botCallHintTooltip": "Asehoy ny fehezanteny azonao lazaina manaraka",
-    "botCallHintHeading": "Azonao lazaina hoe",
     "callTimeLeft": "{time} sisa",
     "botCallDailyCap": "Efa nampiasa ny antso bot 3 anao androany ianao. Andramo indray rahampitso, na miantsoa namana.",
     "botCallNotThisActivity": "Tsy azo lalaovina amin'ny bot ity hetsika ity.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Tsy afaka nampiditra ny firafitry ny mailakao izahay",
     "emailLoadErrorBody": "Hamarino ny fifandraisanao ary andramo indray.",
     "writingAssistanceChoicesDescription": "Tsy manitsy na mandika ny hafatrao fotsiny i Pangea Chat. Manome safidy anao izy. Misy marina ary misy diso, ary indraindray mihoatra ny iray no marina.",
-    "translatingLabel": "Mandika teny…"
+    "translatingLabel": "Mandika teny…",
+    "botCallRepeat": "Avereno"
 }

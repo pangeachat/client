@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:14.863391",
+    "@@last_modified": "2026-12-27 12:32:28.581623",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -9988,11 +9988,9 @@
     "botCallSayHello": "தொடங்க வணக்கம் சொல்லுங்கள்",
     "botCallShowCaptions": "தலைப்புகள்",
     "botCallHideCaptions": "தலைப்புகளை மறை",
-    "botCallRepeat": "மீண்டும் சொல்லுங்கள்",
     "botCallRepeatTooltip": "பாங்கேயா பாட் அதன் கடைசி வரியை மீண்டும், மெதுவாகச் சொல்கிறது",
     "botCallHint": "குறிப்பு",
     "botCallHintTooltip": "அடுத்து நீங்கள் சொல்லக்கூடிய ஒரு வாக்கியத்தைக் காட்டு",
-    "botCallHintHeading": "நீங்கள் சொல்லலாம்",
     "callTimeLeft": "{time} மீதமுள்ளது",
     "botCallDailyCap": "இன்றைய 3 பாட் அழைப்புகளை நீங்கள் பயன்படுத்திவிட்டீர்கள். நாளை மீண்டும் முயற்சிக்கவும் அல்லது ஒரு நண்பரை அழைக்கவும்.",
     "botCallNotThisActivity": "இந்தச் செயல்பாட்டை பாட் மூலம் விளையாட முடியாது.",
@@ -10186,5 +10184,6 @@
     "emailLoadErrorTitle": "உங்கள் மின்னஞ்சல் அமைப்புகளை எங்களால் ஏற்ற முடியவில்லை",
     "emailLoadErrorBody": "உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
     "writingAssistanceChoicesDescription": "Pangea Chat உங்கள் செய்தியைத் திருத்துவது அல்லது மொழிபெயர்ப்பது மட்டுமல்ல. அது உங்களுக்குத் தேர்வுகளை வழங்குகிறது. சில சரியானவை, சில தவறானவை, சில சமயங்களில் ஒன்றுக்கு மேற்பட்டவை சரியானவை.",
-    "translatingLabel": "மொழிபெயர்க்கிறது…"
+    "translatingLabel": "மொழிபெயர்க்கிறது…",
+    "botCallRepeat": "மீண்டும் செய்யவும்"
 }

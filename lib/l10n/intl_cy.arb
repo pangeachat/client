@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-24 19:15:07.864767",
+    "@@last_modified": "2026-12-27 12:32:22.706655",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Dywedwch helo i ddechrau",
     "botCallShowCaptions": "Capsiynau",
     "botCallHideCaptions": "Cuddio capsiynau",
-    "botCallRepeat": "Dywedwch hynny eto",
     "botCallRepeatTooltip": "Mae Bot Pangea yn dweud ei linell olaf eto, yn arafach",
     "botCallHint": "Awgrym",
     "botCallHintTooltip": "Dangos brawddeg y gallech ei dweud nesaf",
-    "botCallHintHeading": "Gallech ddweud",
     "callTimeLeft": "{time} ar ôl",
     "botCallDailyCap": "Rydych wedi defnyddio 3 galwad bot heddiw. Rhowch gynnig arall arni yfory, neu ffoniwch ffrind.",
     "botCallNotThisActivity": "Ni ellir chwarae'r gweithgaredd hwn gyda'r bot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Ni allem lwytho eich gosodiadau e-bost",
     "emailLoadErrorBody": "Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
     "writingAssistanceChoicesDescription": "Nid yw Pangea Chat yn cywiro nac yn cyfieithu eich neges yn unig. Mae'n rhoi dewisiadau i chi. Mae rhai'n gywir ac mae rhai'n anghywir, ac weithiau mae mwy nag un yn gywir.",
-    "translatingLabel": "Yn cyfieithu…"
+    "translatingLabel": "Yn cyfieithu…",
+    "botCallRepeat": "Ailadrodd"
 }

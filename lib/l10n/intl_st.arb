@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-24 19:15:14.182224",
+    "@@last_modified": "2026-12-27 12:32:28.338434",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Re lumelise ho qala",
     "botCallShowCaptions": "Litlhaloso",
     "botCallHideCaptions": "Pata litlhaloso",
-    "botCallRepeat": "Bua hape",
     "botCallRepeatTooltip": "Pangea Bot e bua mola oa eona oa ho qetela hape, butle-butle",
     "botCallHint": "Keletso",
     "botCallHintTooltip": "Bontša polelo eo u ka e buang e latelang",
-    "botCallHintHeading": "U ka re",
     "callTimeLeft": "{time} e setse",
     "botCallDailyCap": "U sebelisitse mehala ea bot e 3 ea kajeno. Leka hape hosane, kapa letsetsa motsoalle.",
     "botCallNotThisActivity": "Ketsahalo ena e ke ke ea bapaloa le bot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Re ne re sa khone ho kenya li-setting tsa lengolo-tsoibila la hau",
     "emailLoadErrorBody": "Lekola khokahano ea hau ebe u leka hape.",
     "writingAssistanceChoicesDescription": "Pangea Chat ha e lokise kapa ho fetole molaetsa oa hau feela. E u fa likhetho. Tse ling li nepahetse ha tse ling li fosahetse, 'me ka linako tse ling ho na le tse fetang bonngoe tse nepahetseng.",
-    "translatingLabel": "E fetolela…"
+    "translatingLabel": "E fetolela…",
+    "botCallRepeat": "Pheta"
 }

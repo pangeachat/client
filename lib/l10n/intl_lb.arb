@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-24 19:15:10.955456",
+    "@@last_modified": "2026-12-27 12:32:25.724883",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Sot Hallo fir unzefänken",
     "botCallShowCaptions": "Ënnertitelen",
     "botCallHideCaptions": "Ënnertitelen ausblenden",
-    "botCallRepeat": "Sot dat nach eng Kéier",
     "botCallRepeatTooltip": "De Pangea Bot seet seng lescht Zeil nach eng Kéier, méi lues",
     "botCallHint": "Tipp",
     "botCallHintTooltip": "Weis e Saz deen Dir als nächst kéint soen",
-    "botCallHintHeading": "Dir kéint soen",
     "callTimeLeft": "{time} iwwreg",
     "botCallDailyCap": "Dir hutt haut 3 Bot-Uriff benotzt. Probéiert et muer nach eng Kéier, oder rufft e Frënd un.",
     "botCallNotThisActivity": "Dës Aktivitéit kann net mam Bot gespillt ginn.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Mir konnten deng E-Mail Astellungen net lueden",
     "emailLoadErrorBody": "Kontrolléiert Är Verbindung a probéiert et nach eng Kéier.",
     "writingAssistanceChoicesDescription": "Pangea Chat korrigéiert oder iwwersetzt Är Noriicht net just. Et gëtt Iech Choixen. E puer si richteg an e puer si falsch, an heiansdo si méi wéi ee richteg.",
-    "translatingLabel": "Iwwersetzen…"
+    "translatingLabel": "Iwwersetzen…",
+    "botCallRepeat": "Widderhuelen"
 }

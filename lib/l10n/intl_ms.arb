@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-24 19:15:11.551305",
+    "@@last_modified": "2026-12-27 12:32:26.519971",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Sebut hello untuk bermula",
     "botCallShowCaptions": "Kapsyen",
     "botCallHideCaptions": "Sembunyikan kapsyen",
-    "botCallRepeat": "Ulangi itu",
     "botCallRepeatTooltip": "Bot Pangea mengulangi baris terakhirnya, dengan lebih perlahan",
     "botCallHint": "Petua",
     "botCallHintTooltip": "Tunjukkan ayat yang boleh anda katakan seterusnya",
-    "botCallHintHeading": "Anda boleh berkata",
     "callTimeLeft": "{time} tinggal",
     "botCallDailyCap": "Anda telah menggunakan 3 panggilan bot hari ini. Cuba lagi esok, atau panggil rakan.",
     "botCallNotThisActivity": "Aktiviti ini tidak boleh dimainkan dengan bot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Kami tidak dapat memuatkan tetapan e-mel anda",
     "emailLoadErrorBody": "Semak sambungan anda dan cuba lagi.",
     "writingAssistanceChoicesDescription": "Pangea Chat bukan sahaja membetulkan atau menterjemah mesej anda. Ia memberi anda pilihan. Ada yang betul dan ada yang salah, dan kadang-kadang lebih daripada satu adalah betul.",
-    "translatingLabel": "Menterjemah…"
+    "translatingLabel": "Menterjemah…",
+    "botCallRepeat": "Ulang"
 }

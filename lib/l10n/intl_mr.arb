@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-24 19:15:22.422846",
+    "@@last_modified": "2026-12-27 12:32:26.639905",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "सुरुवात करण्यासाठी हॅलो म्हणा",
     "botCallShowCaptions": "कॅपशन्स",
     "botCallHideCaptions": "कॅपशन्स लपवा",
-    "botCallRepeat": "ते पुन्हा म्हणा",
     "botCallRepeatTooltip": "पँजिया बॉट त्याची शेवटची ओळ पुन्हा, हळू हळू म्हणतो",
     "botCallHint": "इशारा",
     "botCallHintTooltip": "तुम्ही पुढे म्हणू शकणारे वाक्य दाखवा",
-    "botCallHintHeading": "तुम्ही म्हणू शकता",
     "callTimeLeft": "{time} बाकी",
     "botCallDailyCap": "तुम्ही आजचे 3 बॉट कॉल वापरले आहेत. उद्या पुन्हा प्रयत्न करा किंवा मित्राला कॉल करा.",
     "botCallNotThisActivity": "ही ॲक्टिव्हिटी बॉटसोबत खेळता येत नाही.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "आम्ही तुमची ईमेल सेटिंग्ज लोड करू शकलो नाही",
     "emailLoadErrorBody": "तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
     "writingAssistanceChoicesDescription": "पँजिया चॅट तुमच्या संदेशात फक्त दुरुस्ती किंवा भाषांतर करत नाही. ते तुम्हाला पर्याय देते. काही बरोबर आहेत आणि काही चुकीचे आहेत, आणि काहीवेळा एकापेक्षा जास्त पर्याय बरोबर असतात.",
-    "translatingLabel": "भाषांतर करत आहे…"
+    "translatingLabel": "भाषांतर करत आहे…",
+    "botCallRepeat": "पुन्हा सांगा"
 }

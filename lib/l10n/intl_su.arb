@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-24 19:15:14.223799",
+    "@@last_modified": "2026-12-27 12:32:28.370135",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Ucapkeun halo pikeun ngamimitian",
     "botCallShowCaptions": "Kaption",
     "botCallHideCaptions": "Sumputkeun kaption",
-    "botCallRepeat": "Ucapkeun deui",
     "botCallRepeatTooltip": "Pangea Bot nyarioskeun deui kalimat terakhirna, langkung laun",
     "botCallHint": "Pitunjuk",
     "botCallHintTooltip": "Témbongkeun kalimat anu anjeun tiasa ucapkeun salajengna",
-    "botCallHintHeading": "Anjeun tiasa nyarios",
     "callTimeLeft": "Sésa {time}",
     "botCallDailyCap": "Anjeun parantos nganggo 3 telepon bot dinten ieu. Cobi deui énjing, atanapi telepon babaturan.",
     "botCallNotThisActivity": "Kagiatan ieu teu tiasa dipaénkeun sareng bot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Kami teu tiasa ngamuat setélan email anjeun",
     "emailLoadErrorBody": "Pariksa sambungan anjeun sarta coba deui.",
     "writingAssistanceChoicesDescription": "Pangea Chat henteu ngan ukur ngabenerkeun atanapi narjamahkeun pesen anjeun. Éta masihan anjeun pilihan. Sababaraha leres sareng sababaraha salah, sareng kadang langkung ti hiji anu leres.",
-    "translatingLabel": "Narjamahkeun…"
+    "translatingLabel": "Narjamahkeun…",
+    "botCallRepeat": "Balikan"
 }

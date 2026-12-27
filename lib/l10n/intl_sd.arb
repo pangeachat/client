@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-24 19:15:12.773192",
+    "@@last_modified": "2026-12-27 12:32:27.524139",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "شروع ڪرڻ لاءِ هيلو چئو",
     "botCallShowCaptions": "ڪيپشن",
     "botCallHideCaptions": "ڪيپشن لڪايو",
-    "botCallRepeat": "اهو ٻيهر چئو",
     "botCallRepeatTooltip": "پينجيا بوٽ پنهنجي آخري سٽ ٻيهر، وڌيڪ آهستي چوي ٿو",
     "botCallHint": "اشارو",
     "botCallHintTooltip": "هڪ جملو ڏيکاريو جيڪو توهان اڳيان چئي سگهو ٿا",
-    "botCallHintHeading": "توهان چئي سگهو ٿا",
     "callTimeLeft": "{time} باقي",
     "botCallDailyCap": "توهان اڄ جون 3 بوٽ ڪالون استعمال ڪري چڪا آهيو. سڀاڻي ٻيهر ڪوشش ڪريو، يا ڪنهن دوست کي ڪال ڪريو.",
     "botCallNotThisActivity": "هي سرگرمي بوٽ سان کيڏي نٿي سگهجي.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "اسان توهان جي اي ميل سيٽنگون لوڊ نه ڪري سگهياسين",
     "emailLoadErrorBody": "پنهنجو ڪنيڪشن چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.",
     "writingAssistanceChoicesDescription": "پنگيا چيٽ صرف توهان جي پيغام کي درست يا ترجمو نٿو ڪري. اهو توهان کي چونڊون ڏئي ٿو. ڪجهه صحيح آهن ۽ ڪجهه غلط آهن، ۽ ڪڏهن ڪڏهن هڪ کان وڌيڪ صحيح آهن.",
-    "translatingLabel": "ترجمو ٿي رهيو آهي…"
+    "translatingLabel": "ترجمو ٿي رهيو آهي…",
+    "botCallRepeat": "ورجايو"
 }

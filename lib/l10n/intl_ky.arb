@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-24 19:15:10.548681",
+    "@@last_modified": "2026-12-27 12:32:25.657164",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Баштоо үчүн салам айтыңыз",
     "botCallShowCaptions": "Коштомо жазуулар",
     "botCallHideCaptions": "Коштомо жазууларды жашыруу",
-    "botCallRepeat": "Кайра айтыңыз",
     "botCallRepeatTooltip": "Pangea Bot акыркы сабын кайра, жайыраак айтат",
     "botCallHint": "Кеңеш",
     "botCallHintTooltip": "Кийинки айта турган сүйлөмдү көрсөтүү",
-    "botCallHintHeading": "Сиз айта аласыз",
     "callTimeLeft": "{time} калды",
     "botCallDailyCap": "Бүгүнкү 3 бот чалуусун колдондуңуз. Эртең кайра аракет кылыңыз же досуңузга чалыңыз.",
     "botCallNotThisActivity": "Бул иш-аракетти бот менен ойноого болбойт.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Электрондук почта жөндөөлөрүңүздү жүктөй алган жокпуз",
     "emailLoadErrorBody": "Байланышыңызды текшерип, кайра аракет кылыңыз.",
     "writingAssistanceChoicesDescription": "Pangea Chat билдирүүңүздү оңдоп же которуп гана тим болбойт. Ал сизге тандоолорду берет. Кээ бирлери туура, кээ бирлери туура эмес, кээде бир нечеси туура болот.",
-    "translatingLabel": "Которууда…"
+    "translatingLabel": "Которууда…",
+    "botCallRepeat": "Кайталоо"
 }

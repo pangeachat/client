@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:17.737415",
+    "@@last_modified": "2026-12-27 12:32:29.506449",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10002,11 +10002,9 @@
     "botCallSayHello": "打聲招呼開始",
     "botCallShowCaptions": "字幕",
     "botCallHideCaptions": "隱藏字幕",
-    "botCallRepeat": "再說一次",
     "botCallRepeatTooltip": "Pangea Bot會更慢地重複它最後說的話",
     "botCallHint": "提示",
     "botCallHintTooltip": "顯示您接下來可以說的一句話",
-    "botCallHintHeading": "您可以說",
     "callTimeLeft": "剩餘{time}",
     "botCallDailyCap": "您已用完今天的3次機器人通話。明天再試，或打給朋友。",
     "botCallNotThisActivity": "此活動無法與機器人一起遊玩。",
@@ -10200,5 +10198,6 @@
     "emailLoadErrorTitle": "我們無法載入您的電子郵件設定",
     "emailLoadErrorBody": "檢查您的連線並重試。",
     "writingAssistanceChoicesDescription": "Pangea Chat 不僅會更正或翻譯您的訊息，它還會提供多種選擇。有些是正確的，有些是錯誤的，有時甚至有多個正確答案。",
-    "translatingLabel": "翻譯中…"
+    "translatingLabel": "翻譯中…",
+    "botCallRepeat": "重複"
 }

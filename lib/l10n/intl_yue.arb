@@ -1224,7 +1224,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-24 19:15:17.326005",
+    "@@last_modified": "2026-12-27 12:32:29.350681",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10847,11 +10847,9 @@
     "botCallSayHello": "講聲「你好」開始",
     "botCallShowCaptions": "字幕",
     "botCallHideCaptions": "隱藏字幕",
-    "botCallRepeat": "再講一次",
     "botCallRepeatTooltip": "Pangea Bot 會再講一次佢最後一句，慢啲",
     "botCallHint": "提示",
     "botCallHintTooltip": "顯示一句你接下來可以講嘅句子",
-    "botCallHintHeading": "你可以講",
     "callTimeLeft": "剩餘 {time}",
     "botCallDailyCap": "你今日已經用晒 3 次機械人通話。聽日再試，或者打俾朋友。",
     "botCallNotThisActivity": "呢個活動唔可以同機械人一齊玩。",
@@ -11045,5 +11043,6 @@
     "emailLoadErrorTitle": "我哋無法載入你嘅電郵設定",
     "emailLoadErrorBody": "檢查你嘅連線，然後再試一次。",
     "writingAssistanceChoicesDescription": "Pangea Chat 不單止會糾正或翻譯你嘅訊息，仲會畀你多個選擇。有啲啱，有啲錯，有時甚至多過一個都啱。",
-    "translatingLabel": "翻譯中…"
+    "translatingLabel": "翻譯中…",
+    "botCallRepeat": "重複"
 }

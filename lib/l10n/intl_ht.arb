@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-24 19:15:09.689555",
+    "@@last_modified": "2026-12-27 12:32:25.772439",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Di bonjou pou kòmanse",
     "botCallShowCaptions": "Soutit",
     "botCallHideCaptions": "Kache soutit",
-    "botCallRepeat": "Repete sa ankò",
     "botCallRepeatTooltip": "Pangea Bot repete dènye liy li a, pi dousman",
     "botCallHint": "Endis",
     "botCallHintTooltip": "Montre yon fraz ou ta ka di apre",
-    "botCallHintHeading": "Ou ta ka di",
     "callTimeLeft": "{time} ki rete",
     "botCallDailyCap": "Ou fin itilize 3 apèl bot jodi a. Eseye ankò demen, oswa rele yon zanmi.",
     "botCallNotThisActivity": "Aktivite sa a pa ka jwe ak bot la.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Nou pa t ka chaje paramèt imèl ou yo",
     "emailLoadErrorBody": "Tcheke koneksyon ou epi eseye ankò.",
     "writingAssistanceChoicesDescription": "Pangea Chat pa sèlman korije oswa tradui mesaj ou. Li ba ou chwa. Genyen ki bon e genyen ki pa bon, e pafwa gen plis pase youn ki bon.",
-    "translatingLabel": "Tradiksyon an ap fèt…"
+    "translatingLabel": "Tradiksyon an ap fèt…",
+    "botCallRepeat": "Repete"
 }

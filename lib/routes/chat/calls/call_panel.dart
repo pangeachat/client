@@ -524,9 +524,10 @@ class _CallPanelState extends State<CallPanel> {
             onPressed: session.minimize,
           )
         : null;
-    // One order for every call in the app, a direct chat's, an activity's
-    // with a friend or with Pangea Bot, and the one WhatsApp and Discord
-    // use: the extras first, then mute, and the red button last.
+    // One order for every call with a friend, a direct chat's or an
+    // activity's, and the one WhatsApp and Discord use: the extras first,
+    // then mute, and the red button last. A call with Pangea Bot has a row of
+    // its own, with Hang up first (bot_call_panel.dart).
     final buttons = [?minimize, camera, mute, hangUp];
     // Pangea#
     return Padding(
@@ -921,45 +922,99 @@ class CallButton extends StatelessWidget {
   });
 
   @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      CallControl(
+        icon: icon,
+        label: label,
+        background: background,
+        foreground: foreground,
+        onPressed: onPressed,
+        size: large ? 66 : CallControl.defaultSize,
+      ),
+      const SizedBox(height: 8),
+      Text(label, style: const TextStyle(color: Colors.white70, fontSize: 12)),
+    ],
+  );
+}
+
+/// The round control itself, with no text of its own: a friend call's row
+/// captions it ([CallButton]), a call with Pangea Bot shows it bare, with a
+/// tooltip.
+class CallControl extends StatelessWidget {
+  static const double defaultSize = 56;
+
+  final IconData icon;
+
+  /// The control's name for a screen reader, and its tooltip's text.
+  final String label;
+
+  /// What pressing it does, when its name alone does not say.
+  final String? semanticsHint;
+
+  /// Whether the control is on, for one that turns something on and off.
+  final bool? toggled;
+  final Color background;
+  final Color foreground;
+  final double size;
+  final VoidCallback? onPressed;
+
+  /// Whether to show [label] as a tooltip. Off for a friend call: full screen
+  /// it renders above the router, where a Tooltip has no Overlay and throws
+  /// (#8779).
+  final bool tooltip;
+
+  const CallControl({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.background,
+    required this.foreground,
+    required this.onPressed,
+    this.semanticsHint,
+    this.toggled,
+    this.size = defaultSize,
+    this.tooltip = false,
+  });
+
+  @override
   Widget build(BuildContext context) {
-    final size = large ? 66.0 : 56.0;
     final disabled = onPressed == null;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        // Labelled on the CONTROL, not only beside it. The caption below is a
-        // separate widget, so without this the button itself reaches a screen
-        // reader unnamed -- and an end-to-end test can only find it by pixel
-        // position, which is what made the call harness silently useless once
-        // the layout moved.
-        Semantics(
-          button: true,
-          enabled: !disabled,
-          label: label,
-          child: Opacity(
-            opacity: disabled ? 0.4 : 1,
-            child: Material(
-              color: background,
-              shape: const CircleBorder(),
-              child: InkWell(
-                customBorder: const CircleBorder(),
-                onTap: onPressed,
-                child: SizedBox(
-                  width: size,
-                  height: size,
-                  child: Icon(icon, color: foreground, size: large ? 30 : 24),
-                ),
+    // Labelled on the CONTROL, not only beside it. A caption is a separate
+    // widget, so without this the button itself reaches a screen reader
+    // unnamed -- and an end-to-end test can only find it by pixel position,
+    // which is what made the call harness silently useless once the layout
+    // moved.
+    final control = Semantics(
+      button: true,
+      enabled: !disabled,
+      label: label,
+      hint: semanticsHint,
+      toggled: toggled,
+      child: Opacity(
+        opacity: disabled ? 0.4 : 1,
+        child: Material(
+          color: background,
+          shape: const CircleBorder(),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onPressed,
+            child: SizedBox.square(
+              dimension: size,
+              child: Icon(
+                icon,
+                color: foreground,
+                size: size > defaultSize ? 30 : 24,
               ),
             ),
           ),
         ),
-        const SizedBox(height: 8),
-        Text(
-          label,
-          style: const TextStyle(color: Colors.white70, fontSize: 12),
-        ),
-      ],
+      ),
     );
+    if (!tooltip) return control;
+    // The name is on the Semantics above; said once.
+    return Tooltip(message: label, excludeFromSemantics: true, child: control);
   }
 }
 

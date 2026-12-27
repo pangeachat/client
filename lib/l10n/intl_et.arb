@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-24 19:15:08.509406",
+    "@@last_modified": "2026-12-27 12:32:23.088895",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -9893,11 +9893,9 @@
     "botCallSayHello": "Alustamiseks ütle tere",
     "botCallShowCaptions": "Subtiitrid",
     "botCallHideCaptions": "Peida subtiitrid",
-    "botCallRepeat": "Ütle seda uuesti",
     "botCallRepeatTooltip": "Pangea Bot kordab oma viimast lauset uuesti, aeglasemalt",
     "botCallHint": "Vihje",
     "botCallHintTooltip": "Näita lauset, mida saaksid järgmisena öelda",
-    "botCallHintHeading": "Võiksid öelda",
     "callTimeLeft": "{time} jäänud",
     "botCallDailyCap": "Olete tänased 3 botikõnet ära kasutanud. Proovige homme uuesti või helistage sõbrale.",
     "botCallNotThisActivity": "Seda tegevust ei saa botiga mängida.",
@@ -10091,5 +10089,6 @@
     "emailLoadErrorTitle": "Me ei saanud teie e-posti seadeid laadida",
     "emailLoadErrorBody": "Kontrollige oma ühendust ja proovige uuesti.",
     "writingAssistanceChoicesDescription": "Pangea Chat ei paranda ega tõlgi sinu sõnumit. See annab sulle valikuid. Mõned on õiged ja mõned valed ning mõnikord on õigeid rohkem kui üks.",
-    "translatingLabel": "Tõlkimine…"
+    "translatingLabel": "Tõlkimine…",
+    "botCallRepeat": "Korda"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-24 19:15:23.251870",
+    "@@last_modified": "2026-12-27 12:32:28.077547",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Thuaj përshëndetje për të filluar",
     "botCallShowCaptions": "Titrat",
     "botCallHideCaptions": "Fsheh titrat",
-    "botCallRepeat": "Thuaj atë përsëri",
     "botCallRepeatTooltip": "Pangea Bot thotë rreshtin e fundit përsëri, më ngadalë",
     "botCallHint": "Sugjerim",
     "botCallHintTooltip": "Shfaq një fjali që mund të thuash më pas",
-    "botCallHintHeading": "Mund të thuash",
     "callTimeLeft": "{time} mbetur",
     "botCallDailyCap": "Ke përdorur 3 thirrjet e sotme me bot. Provo përsëri nesër, ose thirr një mik.",
     "botCallNotThisActivity": "Ky aktivitet nuk mund të luhet me bot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Nuk mundëm të ngarkonim cilësimet tuaja të emailit",
     "emailLoadErrorBody": "Kontrolloni lidhjen tuaj dhe provoni përsëri.",
     "writingAssistanceChoicesDescription": "Pangea Chat nuk e korrigjon apo përkthen mesazhin tuaj. Ai ju jep zgjedhje. Disa janë të sakta dhe disa janë të gabuara, dhe ndonjëherë më shumë se një është e saktë.",
-    "translatingLabel": "Po përkthehet…"
+    "translatingLabel": "Po përkthehet…",
+    "botCallRepeat": "Përsërit"
 }

@@ -3496,7 +3496,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-24 19:15:07.321044",
+    "@@last_modified": "2026-12-27 12:32:21.648928",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -9910,11 +9910,9 @@
     "botCallSayHello": "Скажыце «прывітанне», каб пачаць",
     "botCallShowCaptions": "Субтытры",
     "botCallHideCaptions": "Схаваць субтытры",
-    "botCallRepeat": "Паўтарыце гэта",
     "botCallRepeatTooltip": "Бот Pangea паўтарае сваю апошнюю фразу яшчэ раз, павольней",
     "botCallHint": "Падказка",
     "botCallHintTooltip": "Паказаць сказ, які вы маглі б сказаць далей",
-    "botCallHintHeading": "Вы маглі б сказаць",
     "callTimeLeft": "Засталося {time}",
     "botCallDailyCap": "Вы выкарысталі сённяшнія 3 званкі боту. Паспрабуйце зноў заўтра або патэлефануйце сябру.",
     "botCallNotThisActivity": "Гэтае заданне нельга гуляць з ботам.",
@@ -10108,5 +10106,6 @@
     "emailLoadErrorTitle": "Не ўдалося загрузіць вашыя налады электроннай пошты",
     "emailLoadErrorBody": "Праверце злучэнне і паспрабуйце яшчэ раз.",
     "writingAssistanceChoicesDescription": "Pangea Chat не проста выпраўляе або перакладае ваша паведамленне. Ён дае вам выбар. Некаторыя з іх правільныя, а некаторыя няправільныя, а часам правільных некалькі.",
-    "translatingLabel": "Перакладаецца…"
+    "translatingLabel": "Перакладаецца…",
+    "botCallRepeat": "Паўтарыць"
 }

@@ -1899,7 +1899,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-24 19:15:10.249310",
+    "@@last_modified": "2026-12-27 12:32:25.217745",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10790,11 +10790,9 @@
     "botCallSayHello": "თქვით გამარჯობა დასაწყებად",
     "botCallShowCaptions": "სუბტიტრები",
     "botCallHideCaptions": "სუბტიტრების დამალვა",
-    "botCallRepeat": "კიდევ ერთხელ თქვი",
     "botCallRepeatTooltip": "Pangea Bot კიდევ ერთხელ ამბობს თავის ბოლო ფრაზას, უფრო ნელა",
     "botCallHint": "მინიშნება",
     "botCallHintTooltip": "აჩვენე წინადადება, რომლის თქმაც შეგიძლია შემდეგ",
-    "botCallHintHeading": "შეგიძლიათ თქვათ",
     "callTimeLeft": "დარჩა {time}",
     "botCallDailyCap": "თქვენ გამოიყენეთ დღევანდელი 3 ბოტის ზარი. სცადეთ ხვალ, ან დაურეკეთ მეგობარს.",
     "botCallNotThisActivity": "ამ აქტივობის თამაში ბოტთან შეუძლებელია.",
@@ -10988,5 +10986,6 @@
     "emailLoadErrorTitle": "თქვენი ელფოსტის პარამეტრების ჩატვირთვა ვერ მოხერხდა",
     "emailLoadErrorBody": "შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
     "writingAssistanceChoicesDescription": "Pangea Chat არამხოლოდ ასწორებს ან თარგმნის თქვენს შეტყობინებას. ის გაძლევთ არჩევანის საშუალებას. ზოგი სწორია, ზოგი არასწორი, ზოგჯერ კი ერთზე მეტია სწორი.",
-    "translatingLabel": "ითარგმნება…"
+    "translatingLabel": "ითარგმნება…",
+    "botCallRepeat": "გამეორება"
 }

@@ -3484,7 +3484,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-24 19:15:08.500645",
+    "@@last_modified": "2026-12-27 12:32:23.111322",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -9933,11 +9933,9 @@
     "botCallSayHello": "Aloita sanomalla hei",
     "botCallShowCaptions": "Tekstitykset",
     "botCallHideCaptions": "Piilota tekstitykset",
-    "botCallRepeat": "Sano se uudelleen",
     "botCallRepeatTooltip": "Pangea Bot sanoo viimeisen lauseensa uudelleen, hitaammin",
     "botCallHint": "Vihje",
     "botCallHintTooltip": "Näytä lause, jonka voisit sanoa seuraavaksi",
-    "botCallHintHeading": "Voisit sanoa",
     "callTimeLeft": "Aikaa jäljellä: {time}",
     "botCallDailyCap": "Olet käyttänyt tämän päivän 3 bottipuhelua. Yritä uudelleen huomenna tai soita ystävälle.",
     "botCallNotThisActivity": "Tätä aktiviteettia ei voi pelata botin kanssa.",
@@ -10131,5 +10129,6 @@
     "emailLoadErrorTitle": "Sähköpostiasetuksiasi ei voitu ladata",
     "emailLoadErrorBody": "Tarkista yhteytesi ja yritä uudelleen.",
     "writingAssistanceChoicesDescription": "Pangea Chat ei ainoastaan korjaa tai käännä viestiäsi. Se antaa sinulle vaihtoehtoja. Jotkut ovat oikein ja jotkut väärin, ja joskus useampi kuin yksi on oikein.",
-    "translatingLabel": "Käännetään…"
+    "translatingLabel": "Käännetään…",
+    "botCallRepeat": "Toista"
 }

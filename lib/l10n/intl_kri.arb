@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-24 19:15:10.452922",
+    "@@last_modified": "2026-12-27 12:32:25.340250",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Se hɛlo fɔ stat",
     "botCallShowCaptions": "Kaptions",
     "botCallHideCaptions": "Hayd kaptions",
-    "botCallRepeat": "Se dat bak",
     "botCallRepeatTooltip": "Pangea Bot de se in las layn bak, slo-slo",
     "botCallHint": "Hint",
     "botCallHintTooltip": "Sho wan sɛntɛns we yu go ebul fɔ se nɛks",
-    "botCallHintHeading": "Yu go ebul fɔ se",
     "callTimeLeft": "{time} lɛft",
     "botCallDailyCap": "Yu dɔn yuz tide in 3 bot kɔl dɛn. Tray bak tumara, ɔ kɔl wan padi.",
     "botCallNotThisActivity": "Dis aktiviti nɔ go ebul fɔ ple wit di bot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Wi nɔ ebul lod yu imel sɛtin dɛn",
     "emailLoadErrorBody": "Chɛk yu kɔnɛkshɔn ɛn tray bak.",
     "writingAssistanceChoicesDescription": "Pangea Chat nɔ jɔs kɔrɛkt ɔ translɛt yu mɛsej. I gi yu chɔys dɛn. Sɔm rɛt ɛn sɔm rɔŋ, ɛn sɔntɛm mɔ pas wan rɛt.",
-    "translatingLabel": "De translɛt…"
+    "translatingLabel": "De translɛt…",
+    "botCallRepeat": "Repeat"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-24 19:15:07.818861",
+    "@@last_modified": "2026-12-27 12:32:22.571956",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10384,11 +10384,9 @@
     "botCallSayHello": "Pozdravte pro začátek",
     "botCallShowCaptions": "Titulky",
     "botCallHideCaptions": "Skrýt titulky",
-    "botCallRepeat": "Řekněte to znovu",
     "botCallRepeatTooltip": "Pangea Bot zopakuje svou poslední větu pomaleji",
     "botCallHint": "Nápověda",
     "botCallHintTooltip": "Zobrazit větu, kterou byste mohli říct dál",
-    "botCallHintHeading": "Mohli byste říct",
     "callTimeLeft": "Zbývá {time}",
     "botCallDailyCap": "Dnes jste vyčerpali 3 hovory s botem. Zkuste to znovu zítra, nebo zavolejte kamarádovi.",
     "botCallNotThisActivity": "Tuto aktivitu nelze hrát s botem.",
@@ -10582,5 +10580,6 @@
     "emailLoadErrorTitle": "Nepodařilo se nám načíst vaše nastavení e-mailu",
     "emailLoadErrorBody": "Zkontrolujte připojení a zkuste to znovu.",
     "writingAssistanceChoicesDescription": "Pangea Chat vaši zprávu nejen opraví nebo přeloží. Nabízí vám možnosti. Některé jsou správné a některé špatné, a někdy je správných více.",
-    "translatingLabel": "Překládám…"
+    "translatingLabel": "Překládám…",
+    "botCallRepeat": "Opakovat"
 }

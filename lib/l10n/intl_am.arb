@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-24 19:15:07.328765",
+    "@@last_modified": "2026-12-27 12:32:22.273908",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "ለመጀመር ሰላም ይበሉ",
     "botCallShowCaptions": "መግለጫ ጽሑፎች",
     "botCallHideCaptions": "መግለጫ ጽሑፎችን ደብቅ",
-    "botCallRepeat": "እንደገና ይበሉ",
     "botCallRepeatTooltip": "ፓንጌያ ቦት የመጨረሻውን መስመር እንደገና፣ በዝግታ ይላል",
     "botCallHint": "ፍንጭ",
     "botCallHintTooltip": "ቀጥሎ ሊሉት የሚችሉትን ዓረፍተ ነገር ያሳዩ",
-    "botCallHintHeading": "ሊሉ ይችላሉ",
     "callTimeLeft": "{time} ቀርቷል",
     "botCallDailyCap": "የዛሬውን 3 የቦት ጥሪዎች ተጠቅመዋል። ነገ እንደገና ይሞክሩ፣ ወይም ጓደኛ ይደውሉ።",
     "botCallNotThisActivity": "ይህ እንቅስቃሴ ከቦት ጋር መጫወት አይቻልም።",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "የኢሜይል ቅንብሮችዎን መጫን አልቻልንም",
     "emailLoadErrorBody": "ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
     "writingAssistanceChoicesDescription": "ፓንጋያ ቻት መልዕክትዎን አያርምም ወይም አይተረጉምም ብቻ። ምርጫዎችን ይሰጥዎታል። አንዳንዶቹ ትክክል ናቸው አንዳንዶቹ ደግሞ ስህተት ናቸው፣ እና አንዳንድ ጊዜ ከአንድ በላይ ትክክል ናቸው።",
-    "translatingLabel": "በመተርጎም ላይ…"
+    "translatingLabel": "በመተርጎም ላይ…",
+    "botCallRepeat": "ድገም"
 }

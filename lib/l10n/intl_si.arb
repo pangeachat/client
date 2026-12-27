@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-24 19:15:12.996048",
+    "@@last_modified": "2026-12-27 12:32:27.908114",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "ආරම්භ කිරීමට ආයුබෝවන් කියන්න",
     "botCallShowCaptions": "උපසිරැසි",
     "botCallHideCaptions": "උපසිරැසි සඟවන්න",
-    "botCallRepeat": "නැවත කියන්න",
     "botCallRepeatTooltip": "Pangea Bot එහි අවසාන පේළිය නැවත, වඩා සෙමින් කියයි",
     "botCallHint": "ඉඟිය",
     "botCallHintTooltip": "ඔබට ඊළඟට පැවසිය හැකි වාක්‍යයක් පෙන්වන්න",
-    "botCallHintHeading": "ඔබට කියන්න පුළුවන්",
     "callTimeLeft": "{time} ඉතිරිව ඇත",
     "botCallDailyCap": "ඔබ අද දින බොට් ඇමතුම් 3 භාවිතා කර ඇත. හෙට නැවත උත්සාහ කරන්න, නැතහොත් මිතුරෙකුට අමතන්න.",
     "botCallNotThisActivity": "මෙම ක්‍රියාකාරකම බොට් සමඟ ක්‍රීඩා කළ නොහැක.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "අපට ඔබේ ඊමේල් සැකසුම් පූරණය කිරීමට නොහැකි විය",
     "emailLoadErrorBody": "ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
     "writingAssistanceChoicesDescription": "Pangea Chat ඔබගේ පණිවිඩය නිවැරදි කිරීම හෝ පරිවර්තනය කිරීම පමණක් සිදු නොකරයි. එය ඔබට විකල්ප ලබා දෙයි. සමහර ඒවා නිවැරදි වන අතර සමහර ඒවා වැරදි වන අතර සමහර විට එකකට වඩා නිවැරදි වේ.",
-    "translatingLabel": "පරිවර්තනය වෙමින් පවතී…"
+    "translatingLabel": "පරිවර්තනය වෙමින් පවතී…",
+    "botCallRepeat": "නැවත කියන්න"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-24 19:15:11.089167",
+    "@@last_modified": "2026-12-27 12:32:26.078686",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Кажете здраво за да започнете",
     "botCallShowCaptions": "Наслови",
     "botCallHideCaptions": "Скриј наслови",
-    "botCallRepeat": "Кажете го тоа повторно",
     "botCallRepeatTooltip": "Pangea Bot ја повторува својата последна реченица, пополека",
     "botCallHint": "Совет",
     "botCallHintTooltip": "Прикажи реченица што би можеле да ја кажете следно",
-    "botCallHintHeading": "Може да кажете",
     "callTimeLeft": "Останати {time}",
     "botCallDailyCap": "Ги искористивте денешните 3 повици со бот. Обидете се повторно утре или повикајте пријател.",
     "botCallNotThisActivity": "Оваа активност не може да се игра со ботот.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Не можевме да ги вчитаме вашите поставки за е-пошта",
     "emailLoadErrorBody": "Проверете ја вашата врска и обидете се повторно.",
     "writingAssistanceChoicesDescription": "Pangea Chat не само што ја коригира или преведува вашата порака. Ви дава избори. Некои се точни, некои се погрешни, а понекогаш повеќе од еден е точен.",
-    "translatingLabel": "Преведувам…"
+    "translatingLabel": "Преведувам…",
+    "botCallRepeat": "Повтори"
 }

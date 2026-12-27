@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-24 19:15:07.378015",
+    "@@last_modified": "2026-12-27 12:32:21.930882",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Başlamaq üçün salam deyin",
     "botCallShowCaptions": "Altyazılar",
     "botCallHideCaptions": "Altyazıları gizlət",
-    "botCallRepeat": "Yenidən deyin",
     "botCallRepeatTooltip": "Pangea Bot son cümləsini daha yavaş təkrarlayır",
     "botCallHint": "İpucu",
     "botCallHintTooltip": "Növbəti deyə biləcəyiniz bir cümlə göstərin",
-    "botCallHintHeading": "Deyə bilərsiniz",
     "callTimeLeft": "{time} qalıb",
     "botCallDailyCap": "Bugünkü 3 bot zəngindən istifadə etdiniz. Sabah yenidən cəhd edin və ya bir dosta zəng edin.",
     "botCallNotThisActivity": "Bu fəaliyyət botla oynana bilməz.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "E-poçt parametrlərinizi yükləyə bilmədik",
     "emailLoadErrorBody": "Bağlantınızı yoxlayın və yenidən cəhd edin.",
     "writingAssistanceChoicesDescription": "Pangea Chat mesajınızı sadəcə düzəltmir və ya tərcümə etmir. O sizə seçimlər təqdim edir. Bəziləri düzgün, bəziləri səhvdir və bəzən birdən çoxu düzgün ola bilər.",
-    "translatingLabel": "Tərcümə edilir…"
+    "translatingLabel": "Tərcümə edilir…",
+    "botCallRepeat": "Təkrarla"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-24 19:15:17.761065",
+    "@@last_modified": "2026-12-27 12:32:29.505551",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Bongela ukuze uqale",
     "botCallShowCaptions": "Amagama-ncazo",
     "botCallHideCaptions": "Fihla amagama-ncazo",
-    "botCallRepeat": "Phinda lokho",
     "botCallRepeatTooltip": "I-Pangea Bot iphinda umugqa wayo wokugcina, kancane kancane",
     "botCallHint": "Ukusikisela",
     "botCallHintTooltip": "Bonisa umusho ongawusho ngokulandelayo",
-    "botCallHintHeading": "Ungasho",
     "callTimeLeft": "{time} kusele",
     "botCallDailyCap": "Usebenzise izingcingo zebhothi ezi-3 zanamuhla. Zama futhi kusasa, noma shayela umngane.",
     "botCallNotThisActivity": "Lo msebenzi awukwazi ukudlalwa nebhothi.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Asikwazanga ukulayisha izilungiselelo zakho ze-imeyili",
     "emailLoadErrorBody": "Hlola uxhumano lwakho bese uzama futhi.",
     "writingAssistanceChoicesDescription": "I-Pangea Chat ayigcini nje ngokulungisa noma ukuhumusha umlayezo wakho. Ikunikeza izinketho. Ezinye zilungile kanti ezinye azilungile, futhi ngezinye izikhathi ezingaphezu kweyodwa zilungile.",
-    "translatingLabel": "Iyahumusha…"
+    "translatingLabel": "Iyahumusha…",
+    "botCallRepeat": "Phinda"
 }

@@ -1296,7 +1296,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-24 19:15:08.131691",
+    "@@last_modified": "2026-12-27 12:32:22.559010",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10810,11 +10810,9 @@
     "botCallSayHello": "Sig hej for at starte",
     "botCallShowCaptions": "Undertekster",
     "botCallHideCaptions": "Skjul undertekster",
-    "botCallRepeat": "Sig det igen",
     "botCallRepeatTooltip": "Pangea Bot siger sin sidste replik igen, langsommere",
     "botCallHint": "Tip",
     "botCallHintTooltip": "Vis en sætning du kunne sige nu",
-    "botCallHintHeading": "Du kunne sige",
     "callTimeLeft": "{time} tilbage",
     "botCallDailyCap": "Du har brugt dagens 3 bot-opkald. Prøv igen i morgen, eller ring til en ven.",
     "botCallNotThisActivity": "Denne aktivitet kan ikke spilles med botten.",
@@ -11008,5 +11006,6 @@
     "emailLoadErrorTitle": "Vi kunne ikke indlæse dine e-mailindstillinger",
     "emailLoadErrorBody": "Tjek din forbindelse, og prøv igen.",
     "writingAssistanceChoicesDescription": "Pangea Chat retter eller oversætter ikke bare din besked. Den giver dig valgmuligheder. Nogle er rigtige, og nogle er forkerte, og nogle gange er mere end én rigtig.",
-    "translatingLabel": "Oversætter…"
+    "translatingLabel": "Oversætter…",
+    "botCallRepeat": "Gentag"
 }

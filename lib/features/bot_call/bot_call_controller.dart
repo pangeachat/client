@@ -756,6 +756,11 @@ class BotCallController extends ChangeNotifier {
     _notify();
   }
 
+  /// The learner puts the hint shown away.
+  void hideHint() {
+    if (!_disposed) hint.value = null;
+  }
+
   void _hintDone(String? text) {
     if (!_hintPending) return;
     _hintPending = false;

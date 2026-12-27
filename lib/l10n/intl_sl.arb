@@ -1764,7 +1764,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-24 19:15:13.090093",
+    "@@last_modified": "2026-12-27 12:32:27.922628",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10835,11 +10835,9 @@
     "botCallSayHello": "Pozdravite za začetek",
     "botCallShowCaptions": "Podnapisi",
     "botCallHideCaptions": "Skrij podnapise",
-    "botCallRepeat": "Ponovi to",
     "botCallRepeatTooltip": "Pangea Bot ponovi svojo zadnjo vrstico, počasneje",
     "botCallHint": "Namig",
     "botCallHintTooltip": "Prikaži stavek, ki bi ga lahko rekli naslednjega",
-    "botCallHintHeading": "Lahko bi rekli",
     "callTimeLeft": "Še {time}",
     "botCallDailyCap": "Porabili ste današnje 3 klice z botom. Poskusite jutri ali pokličite prijatelja.",
     "botCallNotThisActivity": "Te dejavnosti ni mogoče igrati z botom.",
@@ -11033,5 +11031,6 @@
     "emailLoadErrorTitle": "Nastavitev e-pošte ni bilo mogoče naložiti",
     "emailLoadErrorBody": "Preverite svojo povezavo in poskusite znova.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne popravlja ali prevaja samo vašega sporočila. Ponuja vam izbire. Nekatere so pravilne, nekatere napačne, včasih pa je pravilnih več.",
-    "translatingLabel": "Prevajanje…"
+    "translatingLabel": "Prevajanje…",
+    "botCallRepeat": "Ponovi"
 }

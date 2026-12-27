@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-24 19:15:13.583127",
+    "@@last_modified": "2026-12-27 12:32:28.022026",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Dheh salaam si aad u bilowdo",
     "botCallShowCaptions": "Qoraallo",
     "botCallHideCaptions": "Qari qoraallada",
-    "botCallRepeat": "Mar kale dheh",
     "botCallRepeatTooltip": "Pangea Bot wuxuu mar kale leeyahay khadkiisii ugu dambeeyay, si tartiib ah",
     "botCallHint": "Tilmaan",
     "botCallHintTooltip": "Tus jumlad aad dhihi karto xigta",
-    "botCallHintHeading": "Waad dhihi kartaa",
     "callTimeLeft": "{time} ayaa ka hadhay",
     "botCallDailyCap": "Waxaad isticmaashay 3-da wicitaan ee bot-ka ee maanta. Berri isku day mar kale, ama wac saaxiib.",
     "botCallNotThisActivity": "Hawshan laguma ciyaari karo bot-ka.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Ma shubin karno goobaha iimaylkaaga",
     "emailLoadErrorBody": "Hubi xiriirkaaga oo isku day mar kale.",
     "writingAssistanceChoicesDescription": "Pangea Chat kaliya ma saxdo ama ma turjunto fariintaada. Waxay ku siinaysaa doorashooyin. Qaarkood waa sax, qaarkoodna waa khalad, mararka qaarkoodna in ka badan hal ayaa sax ah.",
-    "translatingLabel": "Tarjumid…"
+    "translatingLabel": "Tarjumid…",
+    "botCallRepeat": "Ku celi"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-24 19:15:15.284589",
+    "@@last_modified": "2026-12-27 12:32:28.631091",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Барои оғоз салом гӯед",
     "botCallShowCaptions": "Сарлавҳаҳо",
     "botCallHideCaptions": "Пинҳон кардани сарлавҳаҳо",
-    "botCallRepeat": "Боз гӯед",
     "botCallRepeatTooltip": "Pangea Bot сатри охирини худро боз, оҳистатар мегӯяд",
     "botCallHint": "Маслиҳат",
     "botCallHintTooltip": "Ҷумлаеро нишон диҳед, ки шумо метавонед баъд гӯед",
-    "botCallHintHeading": "Шумо метавонед гӯед",
     "callTimeLeft": "{time} монд",
     "botCallDailyCap": "Шумо 3 занги ботии имрӯзаро истифода бурдед. Фардо боз кӯшиш кунед ё ба дӯст занг занед.",
     "botCallNotThisActivity": "Ин фаъолиятро бо бот бозӣ кардан мумкин нест.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Мо танзимоти почтаи электронии шуморо бор карда натавонистем",
     "emailLoadErrorBody": "Пайвасти худро тафтиш кунед ва дубора кӯшиш кунед.",
     "writingAssistanceChoicesDescription": "Pangea Chat на танҳо паёми шуморо ислоҳ ё тарҷума мекунад. Он ба шумо интихобҳо медиҳад. Баъзеи онҳо дуруст ва баъзеи онҳо нодурустанд ва баъзан зиёда аз якто дуруст аст.",
-    "translatingLabel": "Тарҷума мешавад…"
+    "translatingLabel": "Тарҷума мешавад…",
+    "botCallRepeat": "Такрор кардан"
 }

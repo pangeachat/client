@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:22.480253",
+    "@@last_modified": "2026-12-27 12:32:27.598276",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10622,11 +10622,9 @@
     "botCallSayHello": "Spune „Bună” pentru a începe",
     "botCallShowCaptions": "Subtitrări",
     "botCallHideCaptions": "Ascunde subtitrările",
-    "botCallRepeat": "Repetă asta",
     "botCallRepeatTooltip": "Pangea Bot repetă ultima sa replică, mai lent",
     "botCallHint": "Sugestie",
     "botCallHintTooltip": "Arată o propoziție pe care ai putea-o spune în continuare",
-    "botCallHintHeading": "Ai putea spune",
     "callTimeLeft": "Mai sunt {time}",
     "botCallDailyCap": "Ai folosit cele 3 apeluri bot de astăzi. Încearcă din nou mâine sau sună un prieten.",
     "botCallNotThisActivity": "Această activitate nu poate fi jucată cu botul.",
@@ -10820,5 +10818,6 @@
     "emailLoadErrorTitle": "Nu am putut încărca setările tale de e-mail",
     "emailLoadErrorBody": "Verificați conexiunea și încercați din nou.",
     "writingAssistanceChoicesDescription": "Pangea Chat nu doar îți corectează sau traduce mesajul. Îți oferă opțiuni. Unele sunt corecte, altele sunt greșite, iar uneori mai multe sunt corecte.",
-    "translatingLabel": "Se traduce..."
+    "translatingLabel": "Se traduce...",
+    "botCallRepeat": "Repetă"
 }

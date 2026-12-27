@@ -185,26 +185,30 @@ void main() {
     await tester.pump(const Duration(seconds: 10));
   });
 
-  // The control row's order is the owner's (Minimize, Captions, Mute, Hang
-  // up): the help buttons sit above it, and go with the panel when it is
-  // minimized.
-  testWidgets('Say that again and Hint sit above the control row and are '
-      'gone when the call is minimized', (tester) async {
-    final own = ActivityCallFinisher(
-      client: client,
-      store: InMemoryActivityCallStore(),
-      ready: () async => false,
-    );
-    final engine = _Engine();
-    final session = BotCallSession.forTest('!session:x', own, engine);
-    BotCallSession.active.value = session;
+  /// The bot call's screen for [session], in [theme] or the app's default.
+  Future<void> pumpPanel(
+    WidgetTester tester, {
+    ThemeData? theme,
+    ThemeData? darkTheme,
+  }) async {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('en'),
+        theme: theme,
+        darkTheme: darkTheme,
+        themeMode: ThemeMode.light,
         localizationsDelegates: L10n.localizationsDelegates,
         supportedLocales: L10n.supportedLocales,
-        home: const Scaffold(
-          body: Stack(
+        home: Scaffold(
+          appBar: PreferredSize(
+            preferredSize: const Size.fromHeight(kToolbarHeight),
+            child: BotCallHeaderTheme(
+              roomId: '!session:x',
+              docksUnderGoals: true,
+              child: AppBar(title: const Text('Goals')),
+            ),
+          ),
+          body: const Stack(
             children: [
               BotCallHost(roomId: '!session:x', docksUnderGoals: true),
             ],
@@ -213,64 +217,156 @@ void main() {
       ),
     );
     await _frames(tester);
-    final repeat = find.text('Say that again');
-    final hint = find.text('Hint');
-    expect(repeat, findsOneWidget);
-    expect(hint, findsOneWidget);
-    // The row itself keeps its order: Minimize, Captions, Mute, Hang up.
-    final xs = [
-      for (final icon in [
-        Icons.expand_more,
-        Icons.closed_caption,
-        Icons.mic,
-        Icons.call_end,
-      ])
-        tester.getCenter(find.byIcon(icon)).dx,
-    ];
-    expect(xs, orderedEquals([...xs]..sort()));
-    final controlRow = find.ancestor(
-      of: find.byIcon(Icons.call_end),
-      matching: find.byType(Row),
-    );
-    for (final help in [repeat, hint]) {
-      expect(find.descendant(of: controlRow, matching: help), findsNothing);
-      expect(
-        tester.getRect(help).bottom,
-        lessThanOrEqualTo(tester.getRect(find.byIcon(Icons.call_end)).top),
-      );
-    }
+  }
 
-    // The buttons follow the call as it moves: Hint is off while the
-    // opener is asked for and on once it has started.
-    TextButton button(Finder label) => tester.widget<TextButton>(
-      find.ancestor(
-        of: label,
-        matching: find.byWidgetPredicate((w) => w is TextButton),
-      ),
+  BotCallSession newSession(_Engine engine) {
+    final own = ActivityCallFinisher(
+      client: client,
+      store: InMemoryActivityCallStore(),
+      ready: () async => false,
     );
+    return BotCallSession.active.value = BotCallSession.forTest(
+      '!session:x',
+      own,
+      engine,
+    );
+  }
+
+  Future<void> end(WidgetTester tester, BotCallSession session) async {
+    unawaited(session.hangUp());
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+    // Lets the ending's own bounded waits run out.
+    await tester.pump(const Duration(seconds: 10));
+  }
+
+  // The row's order is the owner's.
+  const rowOrder = ['Hang up', 'Mute', 'Hide captions', 'Hint', 'Repeat'];
+
+  CallControl control(WidgetTester tester, String name) =>
+      tester.widget<CallControl>(
+        find.byWidgetPredicate((w) => w is CallControl && w.label == name),
+      );
+
+  testWidgets('the call has one row of five equal controls, named but not '
+      'captioned, at every phone width', (tester) async {
+    addTearDown(tester.view.reset);
+    tester.view.devicePixelRatio = 1;
+    final handle = tester.ensureSemantics();
+    final session = newSession(_Engine());
+
+    for (final (width, size) in [(320.0, 48.0), (360.0, 56.0), (820.0, 56.0)]) {
+      tester.view.physicalSize = Size(width, 700);
+      await pumpPanel(tester);
+      expect(tester.takeException(), isNull, reason: 'fits at $width');
+      expect(find.byType(CallControl), findsNWidgets(5));
+      final rects = [
+        for (final name in rowOrder) tester.getRect(find.byTooltip(name)),
+      ];
+      for (final rect in rects) {
+        expect(rect.size, Size.square(size), reason: 'at $width');
+        expect(rect.top, rects.first.top);
+      }
+      final xs = [for (final rect in rects) rect.left];
+      expect(xs, orderedEquals([...xs]..sort()));
+      expect(xs.first, greaterThanOrEqualTo(0));
+      expect(rects.last.right, lessThanOrEqualTo(width));
+      for (final name in rowOrder) {
+        expect(find.text(name), findsNothing);
+        expect(find.bySemanticsLabel(name), findsOneWidget);
+      }
+    }
+    // The bot is its face here, with no name under it.
+    expect(find.text('Pangea Bot'), findsNothing);
+    handle.dispose();
+    await end(tester, session);
+  });
+
+  testWidgets('the controls follow the call, and Minimize in the corner takes '
+      'them away', (tester) async {
+    final engine = _Engine();
+    final session = newSession(engine);
+    await pumpPanel(tester);
+    // Hint is off while the opener is asked for and on once it has started.
     await session.controller.start();
     engine.connect();
     engine.emit('session.created');
     await _frames(tester);
-    expect(button(hint).onPressed, isNull);
+    expect(control(tester, 'Hint').onPressed, isNull);
     engine.emit('response.created', {
       'response': {'id': 'r0'},
     });
     // One frame, no time: not the call's once-a-second tick, the change
     // itself must rebuild the button.
     await tester.pump();
-    expect(button(hint).onPressed, isNotNull);
+    expect(control(tester, 'Hint').onPressed, isNotNull);
 
-    session.minimize();
+    await tester.tap(find.byTooltip('Minimize call'));
     await _frames(tester);
-    expect(repeat, findsNothing);
-    expect(hint, findsNothing);
+    expect(session.minimized, isTrue);
+    expect(find.byType(CallControl), findsNothing);
+    await end(tester, session);
+  });
 
-    unawaited(session.hangUp());
-    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
-    await tester.pump();
-    // Lets the ending's own bounded waits run out.
-    await tester.pump(const Duration(seconds: 10));
+  testWidgets('the hint control is lit while its hint shows, apart from the '
+      'captions, and pressing it again puts the hint away', (tester) async {
+    addTearDown(tester.view.reset);
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 800);
+    final dark = ThemeData.dark();
+    final session = newSession(_Engine());
+    session.controller.caption.value = const BotCaption(0, 'Hola');
+    await pumpPanel(tester, theme: ThemeData.light(), darkTheme: dark);
+    expect(control(tester, 'Hint').toggled, isFalse);
+
+    session.controller.hint.value = 'Quiero un café';
+    await _frames(tester);
+    final lit = control(tester, 'Hint');
+    expect(lit.toggled, isTrue);
+    expect(lit.background, dark.colorScheme.primary);
+    expect(lit.foreground, dark.colorScheme.onPrimary);
+    // Under a bulb of the same colour, with no heading.
+    final hint = tester.getRect(find.text('Quiero un café'));
+    final bulb = find.byWidgetPredicate(
+      (w) => w is Icon && w.icon == Icons.lightbulb && w.semanticLabel != null,
+    );
+    expect(tester.widget<Icon>(bulb).color, dark.colorScheme.primary);
+    expect(tester.getRect(bulb).bottom, lessThan(hint.top));
+    expect(
+      tester.getRect(bulb).top,
+      greaterThan(tester.getRect(find.byType(BotCallCaptions)).bottom),
+    );
+    for (final words in ['Hola', 'Quiero un café']) {
+      expect(tester.widget<Text>(find.text(words)).style?.fontSize, 20);
+    }
+
+    await tester.tap(find.byTooltip('Hint'));
+    await _frames(tester);
+    expect(find.text('Quiero un café'), findsNothing);
+    expect(control(tester, 'Hint').toggled, isFalse);
+    await end(tester, session);
+  });
+
+  testWidgets("the header over the call is in the app's dark theme only while "
+      'its panel shows', (tester) async {
+    final session = newSession(_Engine());
+    await pumpPanel(
+      tester,
+      theme: ThemeData.light(),
+      darkTheme: ThemeData.dark(),
+    );
+    Brightness header() =>
+        Theme.of(tester.element(find.text('Goals'))).brightness;
+    expect(header(), Brightness.dark);
+    session.minimize();
+    await tester.pumpAndSettle();
+    expect(header(), Brightness.light);
+    session.expand();
+    await _frames(tester);
+    expect(header(), Brightness.dark);
+    BotCallSession.active.value = null;
+    await tester.pumpAndSettle();
+    expect(header(), Brightness.light);
   });
 
   // A short laptop window cut the call's screen off and a long reply lost
@@ -334,6 +430,10 @@ void main() {
     expect(captions, findsOneWidget);
     expect(find.text(hint), findsOneWidget);
     await showAt(const Size(900, 380));
+    expect(captions, findsOneWidget);
+    expect(find.text(hint), findsOneWidget);
+    // Shorter still, the hint takes the captions' place.
+    await showAt(const Size(900, 300));
     expect(captions, findsNothing);
     expect(find.text(hint), findsOneWidget);
     // A hint longer than its room scrolls, with its bar showing.

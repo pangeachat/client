@@ -3358,7 +3358,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-24 19:15:08.097954",
+    "@@last_modified": "2026-12-27 12:32:22.834925",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10765,11 +10765,9 @@
     "botCallSayHello": "Πείτε γεια για να ξεκινήσετε",
     "botCallShowCaptions": "Υπότιτλοι",
     "botCallHideCaptions": "Απόκρυψη υποτίτλων",
-    "botCallRepeat": "Πείτε το ξανά",
     "botCallRepeatTooltip": "Το Pangea Bot λέει την τελευταία του ατάκα ξανά, πιο αργά",
     "botCallHint": "Υπόδειξη",
     "botCallHintTooltip": "Εμφάνιση μιας πρότασης που θα μπορούσατε να πείτε στη συνέχεια",
-    "botCallHintHeading": "Θα μπορούσατε να πείτε",
     "callTimeLeft": "Απομένουν {time}",
     "botCallDailyCap": "Έχετε χρησιμοποιήσει τις 3 σημερινές κλήσεις bot. Δοκιμάστε ξανά αύριο ή καλέστε έναν φίλο.",
     "botCallNotThisActivity": "Αυτή η δραστηριότητα δεν μπορεί να παιχτεί με το bot.",
@@ -10963,5 +10961,6 @@
     "emailLoadErrorTitle": "Δεν μπορέσαμε να φορτώσουμε τις ρυθμίσεις email σας",
     "emailLoadErrorBody": "Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
     "writingAssistanceChoicesDescription": "Το Pangea Chat δεν διορθώνει ή μεταφράζει απλώς το μήνυμά σας. Σας δίνει επιλογές. Κάποιες είναι σωστές και κάποιες λανθασμένες, και μερικές φορές περισσότερες από μία είναι σωστές.",
-    "translatingLabel": "Μεταφράζεται…"
+    "translatingLabel": "Μεταφράζεται…",
+    "botCallRepeat": "Επανάληψη"
 }

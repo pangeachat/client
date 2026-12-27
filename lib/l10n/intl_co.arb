@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-24 19:15:08.094070",
+    "@@last_modified": "2026-12-27 12:32:22.756221",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Dì ciao per principià",
     "botCallShowCaptions": "Sottutituli",
     "botCallHideCaptions": "Ammuccià i sottutituli",
-    "botCallRepeat": "Dì la di novu",
     "botCallRepeatTooltip": "Pangea Bot ripete a so ultima frase, più pianu",
     "botCallHint": "Suggerimentu",
     "botCallHintTooltip": "Mostra una frase chì puderete dì dopu",
-    "botCallHintHeading": "Puderete dì",
     "callTimeLeft": "{time} restanti",
     "botCallDailyCap": "Avete adupratu e 3 chjame bot d'oghje. Pruvate di novu dumane, o chjamate un amicu.",
     "botCallNotThisActivity": "Sta attività ùn pò micca esse ghjucata cù u bot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Ùn pudemu micca caricà i vostri paràmetri email",
     "emailLoadErrorBody": "Verificate a vostra cunnessione è riprovate.",
     "writingAssistanceChoicesDescription": "Pangea Chat ùn corregge micca solu o traduce u vostru messagiu. Vi dà scelte. Alcune sò ghjuste è alcune sò sbagliate, è qualchì volta più di una hè ghjusta.",
-    "translatingLabel": "Traduzzione in corsu…"
+    "translatingLabel": "Traduzzione in corsu…",
+    "botCallRepeat": "Ripetite"
 }

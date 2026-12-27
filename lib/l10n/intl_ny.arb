@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-24 19:15:11.923117",
+    "@@last_modified": "2026-12-27 12:32:26.871957",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Nenani moni kuti muyambe",
     "botCallShowCaptions": "Mawu omasulira",
     "botCallHideCaptions": "Bisani mawu omasulira",
-    "botCallRepeat": "Nenaninso",
     "botCallRepeatTooltip": "Pangea Bot inanena mzere wake womaliza kachiwiri, pang'onopang'ono",
     "botCallHint": "Chidule",
     "botCallHintTooltip": "Onetsani chiganizo chomwe mungathe kunena kenako",
-    "botCallHintHeading": "Mungathe kunena",
     "callTimeLeft": "{time} yatsala",
     "botCallDailyCap": "Mwagwiritsa ntchito kuyimba kwa bot 3 kwa lero. Yesaninso mawa, kapena imbani bwenzi.",
     "botCallNotThisActivity": "Ntchito iyi siyingathe kuseweredwa ndi bot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Sitinathe kukweza zokonda zanu za imelo",
     "emailLoadErrorBody": "Onetsetsani intaneti yanu ndikuyesanso.",
     "writingAssistanceChoicesDescription": "Pangea Chat sichingongolola kapena kumasulira uthenga wanu. Imakupatsani zosankha. Zina ndi zolondola ndipo zina ndi zolakwika, ndipo nthawi zina zoposa chimodzi zimakhala zolondola.",
-    "translatingLabel": "Kumasulira…"
+    "translatingLabel": "Kumasulira…",
+    "botCallRepeat": "Bwerezani"
 }

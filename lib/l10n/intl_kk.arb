@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-24 19:15:10.362390",
+    "@@last_modified": "2026-12-27 12:32:25.142591",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Бастау үшін сәлем айтыңыз",
     "botCallShowCaptions": "Субтитрлер",
     "botCallHideCaptions": "Субтитрлерді жасыру",
-    "botCallRepeat": "Қайталаңыз",
     "botCallRepeatTooltip": "Pangea Bot соңғы сөзін баяу қайталайды",
     "botCallHint": "Кеңес",
     "botCallHintTooltip": "Келесі айта алатын сөйлемді көрсету",
-    "botCallHintHeading": "Сіз айта аласыз",
     "callTimeLeft": "{time} қалды",
     "botCallDailyCap": "Сіз бүгінгі 3 бот қоңырауын пайдаландыңыз. Ертең қайталап көріңіз немесе досыңызға қоңырау шалыңыз.",
     "botCallNotThisActivity": "Бұл әрекетті ботпен ойнау мүмкін емес.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Электрондық пошта параметрлеріңізді жүктей алмадық",
     "emailLoadErrorBody": "Байланысыңызды тексеріп, қайталап көріңіз.",
     "writingAssistanceChoicesDescription": "Pangea Chat хабарламаңызды түзетіп немесе аударып қана қоймайды. Ол сізге таңдау ұсынады. Кейбіреулері дұрыс, кейбіреулері қате, ал кейде бірнешеуі дұрыс болады.",
-    "translatingLabel": "Аударылуда…"
+    "translatingLabel": "Аударылуда…",
+    "botCallRepeat": "Қайталау"
 }

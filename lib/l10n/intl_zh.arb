@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-24 19:15:17.525892",
+    "@@last_modified": "2026-12-27 12:32:29.622803",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -9896,11 +9896,9 @@
     "botCallSayHello": "打个招呼开始",
     "botCallShowCaptions": "字幕",
     "botCallHideCaptions": "隐藏字幕",
-    "botCallRepeat": "再说一遍",
     "botCallRepeatTooltip": "Pangea Bot会更慢地重复它说的最后一句话",
     "botCallHint": "提示",
     "botCallHintTooltip": "显示你接下来可以说的一句话",
-    "botCallHintHeading": "你可以说",
     "callTimeLeft": "剩余{time}",
     "botCallDailyCap": "您已用完今天的3次机器人通话。明天再试，或者给朋友打电话。",
     "botCallNotThisActivity": "此活动无法与机器人一起玩。",
@@ -10094,5 +10092,6 @@
     "emailLoadErrorTitle": "我们无法加载您的电子邮件设置",
     "emailLoadErrorBody": "请检查您的网络连接，然后重试。",
     "writingAssistanceChoicesDescription": "Pangea Chat 不仅仅是纠正或翻译您的消息。它会为您提供选择。有些是正确的，有些是错误的，有时不止一个选项是正确的。",
-    "translatingLabel": "正在翻译…"
+    "translatingLabel": "正在翻译…",
+    "botCallRepeat": "重复"
 }

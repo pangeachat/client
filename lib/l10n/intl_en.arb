@@ -6905,25 +6905,21 @@
     "@botCallHideCaptions": {
         "description": "Button in a call with Pangea Bot, while captions are on; hides the text of the bot's words."
     },
-    "botCallRepeat": "Say that again",
+    "botCallRepeat": "Repeat",
     "@botCallRepeat": {
-        "description": "Button in a call with Pangea Bot: the bot says its last line again, slowly and clearly, with the same words."
+        "description": "Name and tooltip of the round button in a call with Pangea Bot: the bot repeats its last line, slowly and clearly, with the same words."
     },
     "botCallRepeatTooltip": "Pangea Bot says its last line again, more slowly",
     "@botCallRepeatTooltip": {
-        "description": "Tooltip of the button in a call with Pangea Bot that makes the bot repeat its last line slowly."
+        "description": "Said by a screen reader after the name of the Repeat button in a call with Pangea Bot."
     },
     "botCallHint": "Hint",
     "@botCallHint": {
-        "description": "Button in a call with Pangea Bot: shows one short sentence the learner could say next."
+        "description": "Name and tooltip of the round button in a call with Pangea Bot: shows one short sentence the learner could say next."
     },
     "botCallHintTooltip": "Show a sentence you could say next",
     "@botCallHintTooltip": {
-        "description": "Tooltip of the hint button in a call with Pangea Bot."
-    },
-    "botCallHintHeading": "You could say",
-    "@botCallHintHeading": {
-        "description": "Heading above the hint sentence shown in a call with Pangea Bot; the sentence is in the language the learner practises."
+        "description": "Said by a screen reader after the name of the Hint button in a call with Pangea Bot."
     },
     "callTimeLeft": "{time} left",
     "@callTimeLeft": {

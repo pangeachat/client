@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-24 19:15:14.591343",
+    "@@last_modified": "2026-12-27 12:32:29.281784",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Sema jambo ili kuanza",
     "botCallShowCaptions": "Manukuu",
     "botCallHideCaptions": "Ficha manukuu",
-    "botCallRepeat": "Sema tena",
     "botCallRepeatTooltip": "Pangea Bot inasema mstari wake wa mwisho tena, polepole zaidi",
     "botCallHint": "Kidokezo",
     "botCallHintTooltip": "Onyesha sentensi unayoweza kusema ijayo",
-    "botCallHintHeading": "Unaweza kusema",
     "callTimeLeft": "Imesalia {time}",
     "botCallDailyCap": "Umetumia simu 3 za bot za leo. Jaribu tena kesho, au piga rafiki.",
     "botCallNotThisActivity": "Shughuli hii haiwezi kuchezwa na bot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Hatukuweza kupakia mipangilio yako ya barua pepe",
     "emailLoadErrorBody": "Angalia muunganisho wako kisha ujaribu tena.",
     "writingAssistanceChoicesDescription": "Pangea Chat hairekebishi au kutafsiri ujumbe wako tu. Inakupa chaguo. Baadhi ni sahihi na baadhi si sahihi, na wakati mwingine zaidi ya moja ni sahihi.",
-    "translatingLabel": "Inatafsiri…"
+    "translatingLabel": "Inatafsiri…",
+    "botCallRepeat": "Rudia"
 }

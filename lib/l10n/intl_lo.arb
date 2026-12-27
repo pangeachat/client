@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-24 19:15:10.980446",
+    "@@last_modified": "2026-12-27 12:32:26.231154",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "ເວົ້າສະບາຍດີເພື່ອເລີ່ມຕົ້ນ",
     "botCallShowCaptions": "ຄຳບັນຍາຍ",
     "botCallHideCaptions": "ເຊື່ອງຄຳບັນຍາຍ",
-    "botCallRepeat": "ເວົ້າອີກຄັ້ງ",
     "botCallRepeatTooltip": "Pangea Bot ເວົ້າປະໂຫຍກສຸດທ້າຍຂອງມັນອີກຄັ້ງ, ຊ້າລົງ",
     "botCallHint": "ຄຳແນະນຳ",
     "botCallHintTooltip": "ສະແດງປະໂຫຍກທີ່ທ່ານສາມາດເວົ້າຕໍ່ໄປ",
-    "botCallHintHeading": "ທ່ານສາມາດເວົ້າວ່າ",
     "callTimeLeft": "ເຫຼືອ {time}",
     "botCallDailyCap": "ທ່ານໄດ້ໃຊ້ການໂທຫາບອທ 3 ຄັ້ງຂອງມື້ນີ້ແລ້ວ. ລອງໃໝ່ມື້ອື່ນ, ຫຼື ໂທຫາໝູ່.",
     "botCallNotThisActivity": "ກິດຈະກໍານີ້ບໍ່ສາມາດຫຼິ້ນກັບບອທໄດ້.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "ພວກເຮົາບໍ່ສາມາດໂຫຼດການຕັ້ງຄ່າອີເມວຂອງທ່ານໄດ້",
     "emailLoadErrorBody": "ກວດສອບການເຊື່ອມຕໍ່ຂອງທ່ານ ແລະ ລອງໃໝ່ອີກຄັ້ງ.",
     "writingAssistanceChoicesDescription": "Pangea Chat ບໍ່ພຽງແຕ່ແກ້ໄຂ ຫຼື ແປຂໍ້ຄວາມຂອງທ່ານເທົ່ານັ້ນ. ມັນໃຫ້ທາງເລືອກແກ່ເຈົ້າ. ບາງອັນຖືກຕ້ອງ ແລະ ບາງອັນຜິດ, ແລະ ບາງຄັ້ງກໍມີຫຼາຍກວ່າໜຶ່ງອັນທີ່ຖືກຕ້ອງ.",
-    "translatingLabel": "ກຳລັງແປ…"
+    "translatingLabel": "ກຳລັງແປ…",
+    "botCallRepeat": "ເວົ້າຄືນ"
 }

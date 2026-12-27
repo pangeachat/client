@@ -3051,7 +3051,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-24 19:15:15.533288",
+    "@@last_modified": "2026-12-27 12:32:28.913990",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10522,11 +10522,9 @@
     "botCallSayHello": "ทักทายเพื่อเริ่มต้น",
     "botCallShowCaptions": "คำบรรยาย",
     "botCallHideCaptions": "ซ่อนคำบรรยาย",
-    "botCallRepeat": "พูดอีกครั้ง",
     "botCallRepeatTooltip": "Pangea Bot พูดประโยคสุดท้ายอีกครั้ง ช้าลง",
     "botCallHint": "คำใบ้",
     "botCallHintTooltip": "แสดงประโยคที่คุณสามารถพูดต่อไปได้",
-    "botCallHintHeading": "คุณสามารถพูดว่า",
     "callTimeLeft": "เหลือ {time}",
     "botCallDailyCap": "คุณใช้การโทรบอทครบ 3 ครั้งสำหรับวันนี้แล้ว ลองอีกครั้งในวันพรุ่งนี้ หรือโทรหาเพื่อน",
     "botCallNotThisActivity": "กิจกรรมนี้ไม่สามารถเล่นกับบอทได้",
@@ -10720,5 +10718,6 @@
     "emailLoadErrorTitle": "เราไม่สามารถโหลดการตั้งค่าอีเมลของคุณได้",
     "emailLoadErrorBody": "ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง",
     "writingAssistanceChoicesDescription": "Pangea Chat ไม่ได้แค่แก้ไขหรือแปลข้อความของคุณ แต่ยังให้ทางเลือกแก่คุณด้วย บางตัวเลือกก็ถูก บางตัวเลือกก็ผิด และบางครั้งก็มีตัวเลือกที่ถูกมากกว่าหนึ่งตัวเลือก",
-    "translatingLabel": "กำลังแปล…"
+    "translatingLabel": "กำลังแปล…",
+    "botCallRepeat": "พูดซ้ำ"
 }

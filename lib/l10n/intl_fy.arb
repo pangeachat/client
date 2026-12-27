@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-24 19:15:09.611959",
+    "@@last_modified": "2026-12-27 12:32:23.339142",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Sis hallo om te begjinnen",
     "botCallShowCaptions": "Ondertiteling",
     "botCallHideCaptions": "Ondertiteling ferbergje",
-    "botCallRepeat": "Sis dat nochris",
     "botCallRepeatTooltip": "Pangea Bot seit syn lêste rigel nochris, stadiger",
     "botCallHint": "Hint",
     "botCallHintTooltip": "Lit in sin sjen dy't jo dêrnei sizze kinne",
-    "botCallHintHeading": "Jo kinne sizze",
     "callTimeLeft": "{time} oer",
     "botCallDailyCap": "Jo hawwe hjoed de 3 botoproppen brûkt. Besykje it moarn nochris, of belje in freon.",
     "botCallNotThisActivity": "Dizze aktiviteit kin net spile wurde mei de bot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Wy koene jo e-mailynstellingen net lade",
     "emailLoadErrorBody": "Kontrolearje jo ferbining en besykje it opnij.",
     "writingAssistanceChoicesDescription": "Pangea Chat korrizjearret of oerset jo berjocht net allinnich. It jout jo karren. Guon binne goed en guon binne ferkeard, en soms binne mear as ien goed.",
-    "translatingLabel": "Oersetten…"
+    "translatingLabel": "Oersetten…",
+    "botCallRepeat": "Werhelje"
 }

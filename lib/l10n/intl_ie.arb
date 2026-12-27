@@ -3051,7 +3051,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-24 19:15:10.058842",
+    "@@last_modified": "2026-12-27 12:32:24.467767",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10522,11 +10522,9 @@
     "botCallSayHello": "Abair hello chun tús a chur leis",
     "botCallShowCaptions": "Fotheidil",
     "botCallHideCaptions": "Folaigh fotheidil",
-    "botCallRepeat": "Abair sin arís",
     "botCallRepeatTooltip": "Deir Pangea Bot a líne dheireanach arís, níos moille",
     "botCallHint": "Leid",
     "botCallHintTooltip": "Taispeáin abairt a d'fhéadfá a rá ina dhiaidh sin",
-    "botCallHintHeading": "D'fhéadfá a rá",
     "callTimeLeft": "{time} fágtha",
     "botCallDailyCap": "Tá 3 ghlao róbait an lae inniu úsáidte agat. Bain triail as arís amárach, nó glaoigh ar chara.",
     "botCallNotThisActivity": "Ní féidir an ghníomhaíocht seo a imirt leis an róbat.",
@@ -10720,5 +10718,6 @@
     "emailLoadErrorTitle": "Noi ne posset cargar tui preferenties de email",
     "emailLoadErrorBody": "Controla vor conexion e prova denov.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne just correcte o traduce your message. It dona you choices. Alcun es recte e alcun es fals, e a veces plus quam un es recte.",
-    "translatingLabel": "Traducente…"
+    "translatingLabel": "Traducente…",
+    "botCallRepeat": "Repetir"
 }

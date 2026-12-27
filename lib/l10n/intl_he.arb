@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:09.219743",
+    "@@last_modified": "2026-12-27 12:32:23.941248",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10804,11 +10804,9 @@
     "botCallSayHello": "אמור שלום כדי להתחיל",
     "botCallShowCaptions": "כתוביות",
     "botCallHideCaptions": "הסתר כתוביות",
-    "botCallRepeat": "אמור זאת שוב",
     "botCallRepeatTooltip": "בוט פנגיאה אומר את השורה האחרונה שלו שוב, לאט יותר",
     "botCallHint": "רמז",
     "botCallHintTooltip": "הצג משפט שתוכל לומר הבא",
-    "botCallHintHeading": "אתה יכול לומר",
     "callTimeLeft": "נותרו {time}",
     "botCallDailyCap": "ניצלת את 3 שיחות הבוט היומיות שלך. נסה שוב מחר, או התקשר לחבר.",
     "botCallNotThisActivity": "לא ניתן לשחק בפעילות זו עם הבוט.",
@@ -11002,5 +11000,6 @@
     "emailLoadErrorTitle": "לא הצלחנו לטעון את הגדרות האימייל שלך",
     "emailLoadErrorBody": "בדוק את החיבור שלך ונסה שוב.",
     "writingAssistanceChoicesDescription": "Pangea Chat לא רק מתקן או מתרגם את ההודעה שלך. הוא נותן לך אפשרויות. חלקן נכונות וחלקן שגויות, ולפעמים יותר מאחת נכונה.",
-    "translatingLabel": "מתרגם…"
+    "translatingLabel": "מתרגם…",
+    "botCallRepeat": "חזור"
 }

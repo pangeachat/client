@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-24 19:15:07.278035",
+    "@@last_modified": "2026-12-27 12:32:21.818029",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Кажете „здравейте“, за да започнете",
     "botCallShowCaptions": "Надписи",
     "botCallHideCaptions": "Скриване на надписите",
-    "botCallRepeat": "Кажете го отново",
     "botCallRepeatTooltip": "Pangea Bot повтаря последната си реплика, по-бавно",
     "botCallHint": "Подсказка",
     "botCallHintTooltip": "Покажете изречение, което бихте могли да кажете след това",
-    "botCallHintHeading": "Можете да кажете",
     "callTimeLeft": "Остават {time}",
     "botCallDailyCap": "Използвахте днешните 3 обаждания с бота. Опитайте отново утре или се обадете на приятел.",
     "botCallNotThisActivity": "Тази дейност не може да се играе с бота.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Не успяхме да заредим настройките ви за имейл",
     "emailLoadErrorBody": "Проверете връзката си и опитайте отново.",
     "writingAssistanceChoicesDescription": "Pangea Chat не просто коригира или превежда вашето съобщение. Той ви дава избор. Някои са правилни, а други грешни, а понякога повече от един са правилни.",
-    "translatingLabel": "Превежда се…"
+    "translatingLabel": "Превежда се…",
+    "botCallRepeat": "Повторете"
 }

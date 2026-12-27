@@ -1286,7 +1286,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-24 19:15:14.912644",
+    "@@last_modified": "2026-12-27 12:32:28.514074",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10840,11 +10840,9 @@
     "botCallSayHello": "ప్రారంభించడానికి హలో చెప్పండి",
     "botCallShowCaptions": "శీర్షికలు",
     "botCallHideCaptions": "శీర్షికలను దాచు",
-    "botCallRepeat": "మళ్ళీ చెప్పండి",
     "botCallRepeatTooltip": "పాంగియా బాట్ దాని చివరి వాక్యాన్ని మళ్ళీ, నెమ్మదిగా చెబుతుంది",
     "botCallHint": "సూచన",
     "botCallHintTooltip": "మీరు తదుపరి చెప్పగల వాక్యాన్ని చూపండి",
-    "botCallHintHeading": "మీరు చెప్పవచ్చు",
     "callTimeLeft": "{time} మిగిలి ఉంది",
     "botCallDailyCap": "మీరు ఈరోజు 3 బాట్ కాల్‌లను ఉపయోగించారు. రేపు మళ్ళీ ప్రయత్నించండి లేదా స్నేహితుడికి కాల్ చేయండి.",
     "botCallNotThisActivity": "ఈ యాక్టివిటీని బాట్‌తో ఆడలేరు.",
@@ -11038,5 +11036,6 @@
     "emailLoadErrorTitle": "మేము మీ ఇమెయిల్ సెట్టింగ్‌లను లోడ్ చేయలేకపోయాము",
     "emailLoadErrorBody": "మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.",
     "writingAssistanceChoicesDescription": "పాంగియా చాట్ మీ సందేశాన్ని సరిదిద్దడం లేదా అనువదించడం మాత్రమే చేయదు. ఇది మీకు ఎంపికలను ఇస్తుంది. కొన్ని సరైనవి, కొన్ని తప్పు, మరియు కొన్నిసార్లు ఒకటి కంటే ఎక్కువ సరైనవి.",
-    "translatingLabel": "అనువదిస్తోంది…"
+    "translatingLabel": "అనువదిస్తోంది…",
+    "botCallRepeat": "పునరావృతం చేయండి"
 }

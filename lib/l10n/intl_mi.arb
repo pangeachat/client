@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-24 19:15:11.151304",
+    "@@last_modified": "2026-12-27 12:32:26.117892",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Kī atu 'kia ora' kia tīmata ai",
     "botCallShowCaptions": "Ngā Tapanga",
     "botCallHideCaptions": "Huna ngā tapanga",
-    "botCallRepeat": "Kōrero anō i tērā",
     "botCallRepeatTooltip": "Ka kōrero anō a Pangea Bot i tana rārangi whakamutunga, āta haere",
     "botCallHint": "Tohu",
     "botCallHintTooltip": "Whakaatu i tētahi rerenga kōrero ka taea e koe te kī i muri mai",
-    "botCallHintHeading": "Ka taea e koe te kī",
     "callTimeLeft": "{time} e toe ana",
     "botCallDailyCap": "Kua pau i a koe ngā waea bot e 3 o tēnei rā. Whakamātauria anō āpōpō, waea atu rānei ki tētahi hoa.",
     "botCallNotThisActivity": "Kāore e taea te tākaro i tēnei mahi me te bot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Kāore i taea e mātou te uta i ō tautuhinga īmēra",
     "emailLoadErrorBody": "Tirohia tō hononga ka ngana anō.",
     "writingAssistanceChoicesDescription": "Kāore a Pangea Chat e whakatika, e whakamaori noa i tō karere. Ka hoatu he kōwhiringa ki a koe. Ko ētahi he tika, ko ētahi he hē, ā, i ētahi wā he maha ngā mea tika.",
-    "translatingLabel": "Whakamāori ana…"
+    "translatingLabel": "Whakamāori ana…",
+    "botCallRepeat": "Tukurua"
 }

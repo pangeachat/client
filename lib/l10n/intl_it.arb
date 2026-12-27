@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:10.022198",
+    "@@last_modified": "2026-12-27 12:32:25.328409",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -9969,11 +9969,9 @@
     "botCallSayHello": "Saluta per iniziare",
     "botCallShowCaptions": "Sottotitoli",
     "botCallHideCaptions": "Nascondi sottotitoli",
-    "botCallRepeat": "Ripeti",
     "botCallRepeatTooltip": "Pangea Bot ripete la sua ultima frase, più lentamente",
     "botCallHint": "Suggerimento",
     "botCallHintTooltip": "Mostra una frase che potresti dire dopo",
-    "botCallHintHeading": "Potresti dire",
     "callTimeLeft": "{time} rimanente",
     "botCallDailyCap": "Hai usato le 3 chiamate bot di oggi. Riprova domani o chiama un amico.",
     "botCallNotThisActivity": "Questa attività non può essere giocata con il bot.",
@@ -10167,5 +10165,6 @@
     "emailLoadErrorTitle": "Non è stato possibile caricare le impostazioni e-mail",
     "emailLoadErrorBody": "Controlla la tua connessione e riprova.",
     "writingAssistanceChoicesDescription": "Pangea Chat non si limita a correggere o tradurre il tuo messaggio. Ti offre delle scelte. Alcune sono giuste e alcune sono sbagliate, e a volte più di una è giusta.",
-    "translatingLabel": "Traduzione in corso…"
+    "translatingLabel": "Traduzione in corso…",
+    "botCallRepeat": "Ripeti"
 }

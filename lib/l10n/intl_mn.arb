@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-24 19:15:11.376715",
+    "@@last_modified": "2026-12-27 12:32:26.319023",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Эхлэхийн тулд мэндчилээрэй",
     "botCallShowCaptions": "Тайлбар",
     "botCallHideCaptions": "Тайлбарыг нуух",
-    "botCallRepeat": "Дахин хэлээрэй",
     "botCallRepeatTooltip": "Pangea Bot өмнөх үгээ дахин, илүү удаанаар хэлнэ",
     "botCallHint": "Зөвлөмж",
     "botCallHintTooltip": "Дараа нь хэлж болох өгүүлбэрийг харуулах",
-    "botCallHintHeading": "Та хэлж болно",
     "callTimeLeft": "{time} үлдлээ",
     "botCallDailyCap": "Та өнөөдрийн 3 бот дуудлагыг ашигласан. Маргааш дахин оролдоорой, эсвэл найз руу залгаарай.",
     "botCallNotThisActivity": "Энэ үйл ажиллагааг боттой хамт тоглох боломжгүй.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Бид таны имэйлийн тохиргоог ачаалж чадсангүй",
     "emailLoadErrorBody": "Холболтоо шалгаад дахин оролдоно уу.",
     "writingAssistanceChoicesDescription": "Pangea Chat нь таны мессежийг зөвхөн засах эсвэл орчуулахгүй. Энэ нь танд сонголтуудыг өгдөг. Зарим нь зөв, зарим нь буруу, заримдаа нэгээс олон нь зөв байдаг.",
-    "translatingLabel": "Орчуулж байна…"
+    "translatingLabel": "Орчуулж байна…",
+    "botCallRepeat": "Давтах"
 }

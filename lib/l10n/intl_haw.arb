@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-24 19:15:09.195009",
+    "@@last_modified": "2026-12-27 12:32:23.976398",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "E ʻōlelo aloha e hoʻomaka",
     "botCallShowCaptions": "Nā Caption",
     "botCallHideCaptions": "Hūnā i nā caption",
-    "botCallRepeat": "E ʻōlelo hou i kēlā",
     "botCallRepeatTooltip": "E ʻōlelo hou ʻo Pangea Bot i kāna laina hope, me ka lohi iki",
     "botCallHint": "Manaʻo kōkua",
     "botCallHintTooltip": "E hōʻike i kahi ʻōlelo āu e hiki ai ke ʻōlelo aʻe",
-    "botCallHintHeading": "Hiki iā ʻoe ke ʻōlelo",
     "callTimeLeft": "{time} i koe",
     "botCallDailyCap": "Ua hoʻohana ʻoe i nā kelepona bot 3 o kēia lā. E hoʻāʻo hou i ka lā ʻapōpō, a i ʻole e kelepona i kahi hoaaloha.",
     "botCallNotThisActivity": "ʻAʻole hiki ke pāʻani ʻia kēia hana me ka bot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "ʻAʻole hiki iā mākou ke hoʻouka i kāu hoʻonohonoho leka uila",
     "emailLoadErrorBody": "E nānā i kāu pili a e hoʻāʻo hou.",
     "writingAssistanceChoicesDescription": "ʻAʻole hoʻoponopono a unuhi wale ʻo Pangea Chat i kāu leka. Hāʻawi ia iā ʻoe i nā koho. Pololei kekahi a hewa kekahi, a i kekahi manawa ʻoi aku ma mua o hoʻokahi ka pololei.",
-    "translatingLabel": "Ke unuhi nei…"
+    "translatingLabel": "Ke unuhi nei…",
+    "botCallRepeat": "E ʻōlelo hou"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-24 19:15:15.797085",
+    "@@last_modified": "2026-12-27 12:32:29.056490",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "باشلاش ئۈچۈن سالام بېرىڭ",
     "botCallShowCaptions": "خەت نۇسخىسى",
     "botCallHideCaptions": "خەت نۇسخىسىنى يوشۇرۇش",
-    "botCallRepeat": "يەنە بىر قېتىم دەڭ",
     "botCallRepeatTooltip": "Pangea Bot ئۆزىنىڭ ئاخىرقى سۆزىنى يەنە بىر قېتىم ئاستاراق دەيدۇ",
     "botCallHint": "يوللانما",
     "botCallHintTooltip": "كېيىنكى قېتىم دېيەلەيدىغان جۈملىنى كۆرسىتىڭ",
-    "botCallHintHeading": "سىز دېيەلەيسىز",
     "callTimeLeft": "{time} قالدى",
     "botCallDailyCap": "بۈگۈنكى 3 قېتىملىق بوت تېلېفونىڭىزنى ئىشلىتىپ بولدىڭىز. ئەتە قايتا سىناڭ ياكى دوستىڭىزغا تېلېفون قىلىڭ.",
     "botCallNotThisActivity": "بۇ پائالىيەتنى بوت بىلەن ئوينىغىلى بولمايدۇ.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "ئېلخەت تەڭشەكلىرىڭىزنى يۈكلىيەلمىدۇق",
     "emailLoadErrorBody": "باغلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ.",
     "writingAssistanceChoicesDescription": "Pangea پاراڭلىشىش دېگەن پەقەت ئۇچۇرلىرىڭىزنى تۈزىتىش ياكى تەرجىمە قىلىشلا ئەمەس. ئۇ سىزگە تاللاش پۇرسىتى بېرىدۇ. بەزىلىرى توغرا، بەزىلىرى خاتا، بەزىدە بىر نەچچىس توغرا بولۇشى مۇمكىن.",
-    "translatingLabel": "تەرجىمە قىلىنىۋاتىدۇ…"
+    "translatingLabel": "تەرجىمە قىلىنىۋاتىدۇ…",
+    "botCallRepeat": "تەكرارلاڭ"
 }

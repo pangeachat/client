@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-24 19:15:09.254224",
+    "@@last_modified": "2026-12-27 12:32:24.090660",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Hais nyob zoo kom pib",
     "botCallShowCaptions": "Cov lus sau",
     "botCallHideCaptions": "Nkaum cov lus sau",
-    "botCallRepeat": "Hais dua",
     "botCallRepeatTooltip": "Pangea Bot hais nws cov kab kawg dua, qeeb dua",
     "botCallHint": "Lus qhia",
     "botCallHintTooltip": "Qhia ib kab lus koj tuaj yeem hais tom ntej",
-    "botCallHintHeading": "Koj tuaj yeem hais",
     "callTimeLeft": "{time} sab laug",
     "botCallDailyCap": "Koj tau siv hnub no 3 qhov kev hu bot. Sim dua tag kis, lossis hu ib tug phooj ywg.",
     "botCallNotThisActivity": "Qhov kev ua si no tsis tuaj yeem ua si nrog tus bot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Peb tsis tuaj yeem thauj koj cov chaw email",
     "emailLoadErrorBody": "Kuaj koj qhov kev sib txuas thiab sim dua.",
     "writingAssistanceChoicesDescription": "Pangea Chat tsis yog kho los yog txhais koj cov lus xwb. Nws muab kev xaiv rau koj. Qee qhov yog lawm thiab qee qhov tsis yog, thiab qee zaum muaj ntau tshaj ib qhov yog.",
-    "translatingLabel": "Tab tom txhais…"
+    "translatingLabel": "Tab tom txhais…",
+    "botCallRepeat": "Rov hais dua"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-24 19:15:15.791947",
+    "@@last_modified": "2026-12-27 12:32:28.951088",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -9896,11 +9896,9 @@
     "botCallSayHello": "Привітайтеся, щоб почати",
     "botCallShowCaptions": "Субтитри",
     "botCallHideCaptions": "Приховати субтитри",
-    "botCallRepeat": "Повторіть це",
     "botCallRepeatTooltip": "Бот Pangea повторює свою останню фразу повільніше",
     "botCallHint": "Підказка",
     "botCallHintTooltip": "Показати речення, яке ви могли б сказати далі",
-    "botCallHintHeading": "Ви могли б сказати",
     "callTimeLeft": "Залишилося {time}",
     "botCallDailyCap": "Ви використали сьогоднішні 3 дзвінки боту. Спробуйте знову завтра або зателефонуйте другу.",
     "botCallNotThisActivity": "Цю активність не можна грати з ботом.",
@@ -10094,5 +10092,6 @@
     "emailLoadErrorTitle": "Не вдалося завантажити ваші налаштування електронної пошти",
     "emailLoadErrorBody": "Перевірте з’єднання та спробуйте ще раз.",
     "writingAssistanceChoicesDescription": "Pangea Chat не просто виправляє чи перекладає ваше повідомлення. Він дає вам вибір. Деякі з них правильні, а деякі – ні, а іноді правильних варіантів може бути кілька.",
-    "translatingLabel": "Перекладаємо…"
+    "translatingLabel": "Перекладаємо…",
+    "botCallRepeat": "Повторити"
 }

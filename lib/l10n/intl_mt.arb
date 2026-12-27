@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-24 19:15:11.663326",
+    "@@last_modified": "2026-12-27 12:32:26.738951",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Għid bonjour biex tibda",
     "botCallShowCaptions": "Sottotitli",
     "botCallHideCaptions": "Aħbi s-sottotitli",
-    "botCallRepeat": "Erġa' għid hekk",
     "botCallRepeatTooltip": "Pangea Bot jerġa' jgħid l-aħħar linja tiegħu, aktar bil-mod",
     "botCallHint": "Ħjiel",
     "botCallHintTooltip": "Uri sentenza li tista' tgħid wara",
-    "botCallHintHeading": "Tista' tgħid",
     "callTimeLeft": "{time} fadal",
     "botCallDailyCap": "Użajt it-3 sejħiet tal-bot tal-lum. Erġa' pprova għada, jew ċempel ħabib.",
     "botCallNotThisActivity": "Din l-attività ma tistax tintlagħab mal-bot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Ma stajniex nitgħabbew is-settings tal-email tiegħek",
     "emailLoadErrorBody": "Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
     "writingAssistanceChoicesDescription": "Pangea Chat mhux biss jikkoreġi jew jittraduċi l-messaġġ tiegħek. Jagħtik għażliet. Xi wħud huma tajbin u xi wħud huma ħżiena, u xi drabi aktar minn waħda hija tajba.",
-    "translatingLabel": "Qed nittraduċi…"
+    "translatingLabel": "Qed nittraduċi…",
+    "botCallRepeat": "Irrepeti"
 }

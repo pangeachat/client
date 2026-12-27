@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:16.438809",
+    "@@last_modified": "2026-12-27 12:32:29.206366",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7247,11 +7247,9 @@
     "botCallSayHello": "Nói xin chào để bắt đầu",
     "botCallShowCaptions": "Phụ đề",
     "botCallHideCaptions": "Ẩn phụ đề",
-    "botCallRepeat": "Nói lại",
     "botCallRepeatTooltip": "Pangea Bot nói lại câu cuối cùng của nó, chậm hơn",
     "botCallHint": "Gợi ý",
     "botCallHintTooltip": "Hiển thị một câu bạn có thể nói tiếp theo",
-    "botCallHintHeading": "Bạn có thể nói",
     "callTimeLeft": "Còn {time}",
     "botCallDailyCap": "Bạn đã sử dụng hết 3 cuộc gọi bot hôm nay. Hãy thử lại vào ngày mai, hoặc gọi cho một người bạn.",
     "botCallNotThisActivity": "Hoạt động này không thể chơi với bot.",
@@ -7445,5 +7443,6 @@
     "emailLoadErrorTitle": "Chúng tôi không thể tải cài đặt email của bạn",
     "emailLoadErrorBody": "Kiểm tra kết nối của bạn và thử lại.",
     "writingAssistanceChoicesDescription": "Pangea Chat không chỉ sửa hoặc dịch tin nhắn của bạn. Ứng dụng đưa ra các lựa chọn. Một số đúng, một số sai và đôi khi có nhiều hơn một lựa chọn đúng.",
-    "translatingLabel": "Đang dịch…"
+    "translatingLabel": "Đang dịch…",
+    "botCallRepeat": "Lặp lại"
 }

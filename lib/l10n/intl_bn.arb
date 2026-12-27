@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:07.291548",
+    "@@last_modified": "2026-12-27 12:32:21.988780",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10518,11 +10518,9 @@
     "botCallSayHello": "শুরু করতে হ্যালো বলুন",
     "botCallShowCaptions": "ক্যাপশন",
     "botCallHideCaptions": "ক্যাপশন লুকান",
-    "botCallRepeat": "আবার বলুন",
     "botCallRepeatTooltip": "প্যানজিয়া বট তার শেষ লাইনটি আবার, আরও ধীরে ধীরে বলবে",
     "botCallHint": "ইঙ্গিত",
     "botCallHintTooltip": "আপনি এরপর যে বাক্যটি বলতে পারেন তা দেখান",
-    "botCallHintHeading": "আপনি বলতে পারেন",
     "callTimeLeft": "{time} বাকি",
     "botCallDailyCap": "আপনি আজকের ৩টি বট কল ব্যবহার করেছেন। আগামীকাল আবার চেষ্টা করুন, অথবা একজন বন্ধুকে কল করুন।",
     "botCallNotThisActivity": "এই কার্যকলাপটি বটের সাথে খেলা যাবে না।",
@@ -10716,5 +10714,6 @@
     "emailLoadErrorTitle": "আমরা আপনার ইমেল সেটিংস লোড করতে পারিনি",
     "emailLoadErrorBody": "আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
     "writingAssistanceChoicesDescription": "Pangea Chat শুধু আপনার মেসেজ ঠিক করে বা অনুবাদ করে না। এটি আপনাকে বিকল্প দেয়। কিছু সঠিক এবং কিছু ভুল, এবং কখনও কখনও একাধিক সঠিক হয়।",
-    "translatingLabel": "অনুবাদ হচ্ছে..."
+    "translatingLabel": "অনুবাদ হচ্ছে...",
+    "botCallRepeat": "পুনরাবৃত্তি করুন"
 }

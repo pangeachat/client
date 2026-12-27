@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-24 19:15:22.502590",
+    "@@last_modified": "2026-12-27 12:32:26.963172",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Si hei for å starte",
     "botCallShowCaptions": "Teksting",
     "botCallHideCaptions": "Skjul teksting",
-    "botCallRepeat": "Si det igjen",
     "botCallRepeatTooltip": "Pangea Bot sier sin siste replikk igjen, saktere",
     "botCallHint": "Hint",
     "botCallHintTooltip": "Vis en setning du kan si neste gang",
-    "botCallHintHeading": "Du kan si",
     "callTimeLeft": "{time} igjen",
     "botCallDailyCap": "Du har brukt dagens 3 botsamtaler. Prøv igjen i morgen, eller ring en venn.",
     "botCallNotThisActivity": "Denne aktiviteten kan ikke spilles med boten.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Vi kunne ikke laste inn e-postinnstillingene dine",
     "emailLoadErrorBody": "Sjekk tilkoblingen din og prøv igjen.",
     "writingAssistanceChoicesDescription": "Pangea Chat korrigerer eller oversetter ikke bare meldingen din. Den gir deg valg. Noen er riktige og noen er feil, og noen ganger er mer enn én riktig.",
-    "translatingLabel": "Oversetter…"
+    "translatingLabel": "Oversetter…",
+    "botCallRepeat": "Gjenta"
 }

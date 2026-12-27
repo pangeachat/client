@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:11.793382",
+    "@@last_modified": "2026-12-27 12:32:26.827526",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -9896,11 +9896,9 @@
     "botCallSayHello": "Zeg hallo om te beginnen",
     "botCallShowCaptions": "Ondertiteling",
     "botCallHideCaptions": "Ondertiteling verbergen",
-    "botCallRepeat": "Zeg dat nog eens",
     "botCallRepeatTooltip": "Pangea Bot herhaalt zijn laatste zin, langzamer",
     "botCallHint": "Hint",
     "botCallHintTooltip": "Toon een zin die je hierna zou kunnen zeggen",
-    "botCallHintHeading": "Je zou kunnen zeggen",
     "callTimeLeft": "{time} over",
     "botCallDailyCap": "Je hebt de 3 botgesprekken van vandaag gebruikt. Probeer het morgen opnieuw, of bel een vriend.",
     "botCallNotThisActivity": "Deze activiteit kan niet met de bot worden gespeeld.",
@@ -10094,5 +10092,6 @@
     "emailLoadErrorTitle": "We konden je e-mailinstellingen niet laden",
     "emailLoadErrorBody": "Controleer uw verbinding en probeer het opnieuw.",
     "writingAssistanceChoicesDescription": "Pangea Chat corrigeert of vertaalt je bericht niet alleen. Het geeft je keuzes. Sommige zijn goed en sommige zijn fout, en soms zijn er meerdere goed.",
-    "translatingLabel": "Vertalen…"
+    "translatingLabel": "Vertalen…",
+    "botCallRepeat": "Herhalen"
 }

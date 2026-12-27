@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-24 19:15:09.721824",
+    "@@last_modified": "2026-12-27 12:32:24.762213",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Segðu halló til að byrja",
     "botCallShowCaptions": "Textar",
     "botCallHideCaptions": "Fela texta",
-    "botCallRepeat": "Segðu það aftur",
     "botCallRepeatTooltip": "Pangea Bot segir síðustu línu sína aftur, hægar",
     "botCallHint": "Vísbending",
     "botCallHintTooltip": "Sýna setningu sem þú gætir sagt næst",
-    "botCallHintHeading": "Þú gætir sagt",
     "callTimeLeft": "{time} eftir",
     "botCallDailyCap": "Þú hefur notað 3 bot símtöl dagsins. Reyndu aftur á morgun, eða hringdu í vin.",
     "botCallNotThisActivity": "Ekki er hægt að spila þessa virkni með botnum.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Við gátum ekki hlaðið tölvupóststillingunum þínum",
     "emailLoadErrorBody": "Athugaðu tenginguna þína og reyndu aftur.",
     "writingAssistanceChoicesDescription": "Pangea Chat leiðréttir eða þýðir ekki bara skilaboðin þín. Það gefur þér valmöguleika. Sumir eru réttir og sumir rangir, og stundum eru fleiri en einn réttur.",
-    "translatingLabel": "Þýði…"
+    "translatingLabel": "Þýði…",
+    "botCallRepeat": "Endurtaka"
 }

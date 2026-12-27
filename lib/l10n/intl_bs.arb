@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-24 19:15:07.285744",
+    "@@last_modified": "2026-12-27 12:32:21.647780",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Recite zdravo za početak",
     "botCallShowCaptions": "Titlovi",
     "botCallHideCaptions": "Sakrij titlove",
-    "botCallRepeat": "Ponovi to",
     "botCallRepeatTooltip": "Pangea Bot ponavlja svoju posljednju rečenicu, sporije",
     "botCallHint": "Savjet",
     "botCallHintTooltip": "Prikaži rečenicu koju biste mogli sljedeće reći",
-    "botCallHintHeading": "Mogli biste reći",
     "callTimeLeft": "Preostalo je {time}",
     "botCallDailyCap": "Iskoristili ste današnja 3 poziva bota. Pokušajte ponovo sutra ili pozovite prijatelja.",
     "botCallNotThisActivity": "Ova aktivnost se ne može igrati s botom.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Nismo mogli učitati vaše postavke e-pošte",
     "emailLoadErrorBody": "Provjerite vezu i pokušajte ponovo.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne ispravlja niti prevodi samo vašu poruku. Nudi vam izbore. Neki su tačni, neki pogrešni, a ponekad je više njih tačno.",
-    "translatingLabel": "Prevođenje…"
+    "translatingLabel": "Prevođenje…",
+    "botCallRepeat": "Ponovi"
 }

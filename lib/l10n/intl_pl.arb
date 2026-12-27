@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-24 19:15:12.321212",
+    "@@last_modified": "2026-12-27 12:32:27.236611",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -9981,11 +9981,9 @@
     "botCallSayHello": "Przywitaj się, aby zacząć",
     "botCallShowCaptions": "Napisy",
     "botCallHideCaptions": "Ukryj napisy",
-    "botCallRepeat": "Powtórz to",
     "botCallRepeatTooltip": "Pangea Bot powtarza swoją ostatnią kwestię, wolniej",
     "botCallHint": "Wskazówka",
     "botCallHintTooltip": "Pokaż zdanie, które możesz powiedzieć dalej",
-    "botCallHintHeading": "Możesz powiedzieć",
     "callTimeLeft": "Pozostało {time}",
     "botCallDailyCap": "Wykorzystałeś dzisiejsze 3 rozmowy z botem. Spróbuj ponownie jutro lub zadzwoń do znajomego.",
     "botCallNotThisActivity": "Tego zadania nie można grać z botem.",
@@ -10179,5 +10177,6 @@
     "emailLoadErrorTitle": "Nie udało nam się załadować Twoich ustawień e-mail",
     "emailLoadErrorBody": "Sprawdź połączenie i spróbuj ponownie.",
     "writingAssistanceChoicesDescription": "Pangea Chat nie tylko poprawia ani tłumaczy Twojej wiadomości. Daje Ci wybór. Niektóre są poprawne, a niektóre błędne, a czasami więcej niż jedna jest poprawna.",
-    "translatingLabel": "Tłumaczenie…"
+    "translatingLabel": "Tłumaczenie…",
+    "botCallRepeat": "Powtórz"
 }

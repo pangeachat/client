@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-24 19:15:17.173474",
+    "@@last_modified": "2026-12-27 12:32:29.740169",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Kíni o lati bẹrẹ",
     "botCallShowCaptions": "Awọn atunkọ",
     "botCallHideCaptions": "Fi awọn atunkọ pamọ",
-    "botCallRepeat": "Sọ iyẹn lẹẹkansi",
     "botCallRepeatTooltip": "Pangea Bot sọ laini rẹ ti o kẹhin lẹẹkansi, laiyara diẹ",
     "botCallHint": "Akiyesi",
     "botCallHintTooltip": "Fi gbolohun kan han ti o le sọ nigbamii",
-    "botCallHintHeading": "O le sọ",
     "callTimeLeft": "{time} ti o ku",
     "botCallDailyCap": "O ti lo awọn ipe bot mẹta ti oni. Gbiyanju lẹẹkansi ni ọla, tabi pe ọrẹ kan.",
     "botCallNotThisActivity": "Iṣẹ yii ko le ṣere pẹlu bot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "A ko le gbe awọn eto imeeli rẹ",
     "emailLoadErrorBody": "Ṣàyẹ̀wò àsopọ̀ rẹ kí o sì tún gbìyànjú.",
     "writingAssistanceChoicesDescription": "Pangea Chat kìí ṣe àtúnṣe tàbí túmọ̀ ọ̀rọ̀ rẹ nìkan. Ó fún ọ ní àwọn àṣàyàn. Àwọn kan tọ̀nà, àwọn kan sì kò tọ̀nà, nígbà mìíràn ju ọ̀kan lọ sì tọ̀nà.",
-    "translatingLabel": "Ń Túmọ̀…"
+    "translatingLabel": "Ń Túmọ̀…",
+    "botCallRepeat": "Tun sọ"
 }

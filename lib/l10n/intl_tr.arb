@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-24 19:15:15.352557",
+    "@@last_modified": "2026-12-27 12:32:28.930288",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10194,11 +10194,9 @@
     "botCallSayHello": "Başlamak için merhaba de",
     "botCallShowCaptions": "Altyazılar",
     "botCallHideCaptions": "Altyazıları gizle",
-    "botCallRepeat": "Tekrar söyle",
     "botCallRepeatTooltip": "Pangea Bot son cümlesini daha yavaş tekrar eder",
     "botCallHint": "İpucu",
     "botCallHintTooltip": "Söyleyebileceğin bir sonraki cümleyi göster",
-    "botCallHintHeading": "Şunu söyleyebilirsin",
     "callTimeLeft": "{time} kaldı",
     "botCallDailyCap": "Bugünkü 3 bot aramanızı kullandınız. Yarın tekrar deneyin veya bir arkadaşınızı arayın.",
     "botCallNotThisActivity": "Bu etkinlik bot ile oynanamaz.",
@@ -10392,5 +10390,6 @@
     "emailLoadErrorTitle": "E-posta ayarlarınızı yükleyemedik",
     "emailLoadErrorBody": "Bağlantınızı kontrol edin ve tekrar deneyin.",
     "writingAssistanceChoicesDescription": "Pangea Chat mesajınızı sadece düzeltmez veya çevirmez. Size seçenekler sunar. Bazıları doğru, bazıları yanlış ve bazen birden fazlası doğrudur.",
-    "translatingLabel": "Çevriliyor…"
+    "translatingLabel": "Çevriliyor…",
+    "botCallRepeat": "Tekrarla"
 }

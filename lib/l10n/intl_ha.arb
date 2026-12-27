@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-24 19:15:09.115753",
+    "@@last_modified": "2026-12-27 12:32:23.682204",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Ka ce sannu don farawa",
     "botCallShowCaptions": "Rubutun ƙasa",
     "botCallHideCaptions": "Boye rubutun ƙasa",
-    "botCallRepeat": "Ka sake faɗin haka",
     "botCallRepeatTooltip": "Pangea Bot ya sake faɗin layin sa na ƙarshe, a hankali",
     "botCallHint": "Tukwici",
     "botCallHintTooltip": "Nuna jumla da za ka iya faɗa na gaba",
-    "botCallHintHeading": "Kuna iya cewa",
     "callTimeLeft": "{time} ya rage",
     "botCallDailyCap": "Kun yi amfani da kiran bot 3 na yau. Gwada gobe, ko kira aboki.",
     "botCallNotThisActivity": "Ba za a iya yin wannan aikin da bot ba.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Ba mu iya ɗaukar saitunan imel ɗinka ba",
     "emailLoadErrorBody": "Duba haɗinka kuma sake gwadawa.",
     "writingAssistanceChoicesDescription": "Pangea Chat ba kawai yana gyara ko fassara saƙonka ba. Yana ba ka zaɓuɓɓuka. Wasu daidai ne, wasu kuma ba daidai ba ne, kuma wani lokacin fiye da ɗaya yana daidai.",
-    "translatingLabel": "Ana fassara…"
+    "translatingLabel": "Ana fassara…",
+    "botCallRepeat": "Maimaita"
 }

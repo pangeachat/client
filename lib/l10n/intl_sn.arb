@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-24 19:15:13.638510",
+    "@@last_modified": "2026-12-27 12:32:28.290424",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "Taura hello kuti utange",
     "botCallShowCaptions": "Zvinyorwa",
     "botCallHideCaptions": "Viga zvinyorwa",
-    "botCallRepeat": "Taura izvozvo zvakare",
     "botCallRepeatTooltip": "Pangea Bot inotaura mutsara wayo wekupedzisira zvakare, zvishoma nezvishoma",
     "botCallHint": "Zano",
     "botCallHintTooltip": "Ratidza mutsara waungataura unotevera",
-    "botCallHintHeading": "Unogona kutaura",
     "callTimeLeft": "{time} yasara",
     "botCallDailyCap": "Washandisa kufona kwese kwezuva ranhasi kwe3 bot. Edza zvakare mangwana, kana kufona shamwari.",
     "botCallNotThisActivity": "Chiitiko ichi hachigone kutambwa nebot.",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "Hatigoni kurodha marongero ako e-email",
     "emailLoadErrorBody": "Tarisa kubatana kwako woedza zvakare.",
     "writingAssistanceChoicesDescription": "Pangea Chat haingogadzirise kana kushandura meseji yako. Inokupa sarudzo. Dzimwe dzakarurama uye dzimwe dzakakanganisa, uye dzimwe nguva dzinopfuura imwe chete dzinenge dzakarurama.",
-    "translatingLabel": "Kuturikira…"
+    "translatingLabel": "Kuturikira…",
+    "botCallRepeat": "Dzokorora"
 }

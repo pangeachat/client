@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:07.801146",
+    "@@last_modified": "2026-12-27 12:32:22.264167",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10023,11 +10023,9 @@
     "botCallSayHello": "Saluda per començar",
     "botCallShowCaptions": "Subtítols",
     "botCallHideCaptions": "Amaga els subtítols",
-    "botCallRepeat": "Repeteix això",
     "botCallRepeatTooltip": "El bot Pangea repeteix la seva última frase, més lentament",
     "botCallHint": "Pista",
     "botCallHintTooltip": "Mostra una frase que podries dir a continuació",
-    "botCallHintHeading": "Podries dir",
     "callTimeLeft": "{time} restants",
     "botCallDailyCap": "Has utilitzat les 3 trucades de bot d'avui. Torna-ho a provar demà, o truca a un amic.",
     "botCallNotThisActivity": "Aquesta activitat no es pot jugar amb el bot.",
@@ -10221,5 +10219,6 @@
     "emailLoadErrorTitle": "No hem pogut carregar la configuració del teu correu electrònic",
     "emailLoadErrorBody": "Comprova la teva connexió i torna-ho a provar.",
     "writingAssistanceChoicesDescription": "Pangea Chat no només corregeix o tradueix el teu missatge. Et dona opcions. Algunes són correctes i altres no, i de vegades n'hi ha més d'una de correcta.",
-    "translatingLabel": "Traduint…"
+    "translatingLabel": "Traduint…",
+    "botCallRepeat": "Repetir"
 }

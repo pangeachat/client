@@ -1,19 +1,22 @@
-import 'dart:math' show max;
+import 'dart:math' show max, min;
 import 'dart:ui' as ui show SemanticsHitTestBehavior;
 
 import 'package:flutter/material.dart';
 
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/bot_call/bot_call_avatar.dart';
 import 'package:fluffychat/features/bot_call/bot_call_captions.dart';
 import 'package:fluffychat/features/bot_call/bot_call_session.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
+import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 
 /// A call with Pangea Bot, shown inside its activity session where a friend
-/// call shows: the same dark panel under the goal header, the bot's face
-/// where a friend's avatar sits, its name, the timer, the bot's words as
-/// captions (on by default, one tap to hide), mute and hang up. No camera,
-/// no full screen. It fits a short window by the rule at
+/// call shows: a dark panel under the goal header, which goes dark with it
+/// ([BotCallHeaderTheme]), the bot's face where a friend's avatar sits, the
+/// timer, the bot's words as captions (on by default, one tap to hide), a
+/// hint when the learner asks for one, and one row of controls. No camera, no
+/// full screen. It fits a short window by the rule at
 /// `FluffyThemes.shortScreenHeight`, measured from the room it is given.
 class BotCallHost extends StatelessWidget {
   final String roomId;
@@ -64,6 +67,39 @@ class BotCallHost extends StatelessWidget {
         },
       );
     },
+  );
+}
+
+/// The app's dark theme for [child], a part of the session's goal header,
+/// while a bot call's panel fills the screen under it: the panel is dark in
+/// both modes, so a light header over it would mix the two.
+class BotCallHeaderTheme extends StatelessWidget {
+  final String roomId;
+
+  /// As [BotCallHost.docksUnderGoals].
+  final bool docksUnderGoals;
+  final Widget child;
+
+  const BotCallHeaderTheme({
+    required this.roomId,
+    required this.docksUnderGoals,
+    required this.child,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<BotCallSession?>(
+    valueListenable: BotCallSession.active,
+    builder: (context, call, _) => ListenableBuilder(
+      listenable: Listenable.merge([?call]),
+      // Always a Theme, so the header keeps its state as a call comes and goes.
+      builder: (context, _) => Theme(
+        data: botCallPanelCovers(roomId, docksUnderGoals: docksUnderGoals)
+            ? FluffyThemes.darkOf(context)
+            : Theme.of(context),
+        child: child,
+      ),
+    ),
   );
 }
 
@@ -128,28 +164,22 @@ class _BotCallPanel extends StatelessWidget {
   }
 
   static const double _fullAvatar = 140;
-  static const double _nameGap = 14;
-  static const double _statusGap = 16;
+  static const double _statusGap = 14;
 
-  /// The height of the name, the status line and the gaps under them.
-  double _textBlock(
-    BuildContext context,
-    TextStyle? nameStyle,
-    TextStyle? statusStyle,
-  ) {
-    final scaler = MediaQuery.textScalerOf(context);
-    // Rounded up, as a laid-out line of text is.
-    double line(TextStyle? style) =>
-        (scaler.scale(style?.fontSize ?? 16) * (style?.height ?? 1.5))
-            .ceilToDouble();
-    return line(nameStyle) + _nameGap + line(statusStyle) + _statusGap;
-  }
+  /// The least clear space above and below the hint.
+  static const double _hintGap = 16;
 
   /// How many caption lines [room] holds under the face and [textBlock]:
   /// three always, and more, up to six, only where the face still fits at
-  /// its full size above them.
+  /// its full size above them and a hint below them.
   int _captionLines(BuildContext context, double room, double textBlock) {
-    final spare = room - _fullAvatar - CallPanel.avatarGap - textBlock;
+    final spare =
+        room -
+        _fullAvatar -
+        CallPanel.avatarGap -
+        textBlock -
+        _hintGap * 2 -
+        _BotCallHint.minHeightOf(context);
     return (spare / BotCallCaptions.lineHeightOf(context)).floor().clamp(
       BotCallCaptions.minLines,
       BotCallCaptions.maxLines,
@@ -160,8 +190,6 @@ class _BotCallPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final theme = Theme.of(context);
-    final nameStyle = theme.textTheme.headlineSmall;
-    final statusStyle = theme.textTheme.titleMedium;
     final media = MediaQuery.of(context);
     // Opaque to the semantics tree, as [CallPanel] is: on web with semantics
     // on, the chat it covers must not stay clickable through it (#8681).
@@ -188,195 +216,51 @@ class _BotCallPanel extends StatelessWidget {
             child: SafeArea(
               child: ListenableBuilder(
                 listenable: session,
-                builder: (context, _) => Column(
+                builder: (context, _) => Stack(
                   children: [
-                    Expanded(
-                      child: LayoutBuilder(
-                        builder: (context, centre) {
-                          final textBlock = _textBlock(
-                            context,
-                            nameStyle,
-                            statusStyle,
-                          );
-                          final lines = _captionLines(
-                            context,
-                            centre.maxHeight,
-                            textBlock,
-                          );
-                          final captionsHeight =
-                              lines * BotCallCaptions.lineHeightOf(context);
-                          // What is left for a hint once the face has given
-                          // way: a longer hint scrolls there.
-                          final hintRoom = max(
-                            0.0,
-                            centre.maxHeight - textBlock - captionsHeight,
-                          );
-                          return Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              // As a friend call's face: the one part that
-                              // gives way, shrinking first and leaving
-                              // altogether when too little is left to read as
-                              // a face.
-                              Flexible(
-                                child: LayoutBuilder(
-                                  builder: (context, box) {
-                                    final room =
-                                        box.maxHeight - CallPanel.avatarGap;
-                                    if (room < CallPanel.minAvatar) {
-                                      return const SizedBox.shrink();
-                                    }
-                                    return Padding(
-                                      padding: const EdgeInsets.only(
-                                        bottom: CallPanel.avatarGap,
-                                      ),
-                                      child: BotCallAvatar(
-                                        size: room < _fullAvatar
-                                            ? room
-                                            : _fullAvatar,
-                                        phase: _phase(),
-                                        botLevel: session.botLevel,
-                                        micLevel: session.micLevel,
-                                      ),
-                                    );
-                                  },
-                                ),
+                    Column(
+                      children: [
+                        Expanded(
+                          child: ValueListenableBuilder<String?>(
+                            valueListenable: session.hint,
+                            builder: (context, hint, _) => LayoutBuilder(
+                              builder: (context, centre) => _centre(
+                                context,
+                                room: centre.maxHeight,
+                                hint: hint,
                               ),
-                              // One line each, as [_textBlock] counts them.
-                              Text(
-                                l10n.botDisplayName,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: nameStyle?.copyWith(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              const SizedBox(height: _nameGap),
-                              Text(
-                                session.statusLine(l10n),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: statusStyle?.copyWith(
-                                  color: Colors.white70,
-                                ),
-                              ),
-                              const SizedBox(height: _statusGap),
-                              ValueListenableBuilder<String?>(
-                                valueListenable: session.hint,
-                                builder: (context, hint, _) {
-                                  // Too short a screen for both: a hint is
-                                  // what the learner asked for, so it takes
-                                  // the captions' place while it shows.
-                                  final swap =
-                                      hint != null &&
-                                      hintRoom <
-                                          BotCallCaptions.minLines *
-                                              BotCallCaptions.lineHeightOf(
-                                                context,
-                                              );
-                                  return Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      if (!swap)
-                                        BotCallCaptions(
-                                          caption: session.controller.caption,
-                                          visible: session.captions,
-                                          lines: lines,
-                                        ),
-                                      if (hint != null)
-                                        _BotCallHint(
-                                          hint: hint,
-                                          // In the captions' place it holds
-                                          // their height, so nothing else
-                                          // moves.
-                                          constraints: swap
-                                              ? BoxConstraints.tightFor(
-                                                  height:
-                                                      captionsHeight + hintRoom,
-                                                )
-                                              : BoxConstraints(
-                                                  maxHeight: hintRoom,
-                                                ),
-                                        ),
-                                    ],
-                                  );
-                                },
-                              ),
-                            ],
-                          );
-                        },
-                      ),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 24),
+                          child: Text(
+                            l10n.activityCallRecordingNotice,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: Colors.white38,
+                            ),
+                          ),
+                        ),
+                        _BotCallControls(session: session),
+                      ],
                     ),
-                    // Help for the learner, apart from the call's own
-                    // controls below, whose order is fixed.
-                    _BotCallHelp(session: session),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24),
-                      child: Text(
-                        l10n.activityCallRecordingNotice,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: Colors.white38,
+                    // To the tile under the goals; offered only where the
+                    // screen docks it. In the corner, as a direct chat's call,
+                    // so the row below holds only the call's own controls.
+                    if (canMinimize)
+                      PositionedDirectional(
+                        top: 0,
+                        start: 0,
+                        child: IconButton(
+                          tooltip: l10n.callMinimize,
+                          icon: const Icon(
+                            Icons.expand_more,
+                            color: Colors.white,
+                          ),
+                          onPressed: session.minimize,
                         ),
                       ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 28, top: 16),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        // The same order as a friend call played as an
-                        // activity: minimize, the call's own extra, mute,
-                        // and hang up last.
-                        children: [
-                          // To the tile under the goals, as a friend call;
-                          // offered only where the screen docks it.
-                          if (canMinimize) ...[
-                            CallButton(
-                              icon: Icons.expand_more,
-                              label: l10n.callMinimize,
-                              background: Colors.white.withValues(alpha: 0.14),
-                              foreground: Colors.white,
-                              onPressed: session.minimize,
-                            ),
-                            const SizedBox(width: 22),
-                          ],
-                          CallButton(
-                            icon: session.captions
-                                ? Icons.closed_caption
-                                : Icons.closed_caption_off,
-                            label: session.captions
-                                ? l10n.botCallHideCaptions
-                                : l10n.botCallShowCaptions,
-                            background: Colors.white.withValues(alpha: 0.14),
-                            foreground: Colors.white,
-                            onPressed: session.toggleCaptions,
-                          ),
-                          const SizedBox(width: 22),
-                          CallButton(
-                            icon: session.muted ? Icons.mic_off : Icons.mic,
-                            label: session.muted
-                                ? l10n.callUnmute
-                                : l10n.callMute,
-                            background: Colors.white.withValues(alpha: 0.14),
-                            foreground: Colors.white,
-                            onPressed: session.canToggleMute
-                                ? session.toggleMute
-                                : null,
-                          ),
-                          const SizedBox(width: 22),
-                          CallButton(
-                            icon: Icons.call_end,
-                            label: l10n.callHangUp,
-                            background: const Color(0xFFD32F2F),
-                            foreground: Colors.white,
-                            large: true,
-                            onPressed: session.hangUp,
-                          ),
-                        ],
-                      ),
-                    ),
                   ],
                 ),
               ),
@@ -386,56 +270,211 @@ class _BotCallPanel extends StatelessWidget {
       ),
     );
   }
+
+  /// The bot's side of the call (its face, the timer and its words) with the
+  /// learner's [hint] apart from it below, in the [room] above the controls.
+  Widget _centre(
+    BuildContext context, {
+    required double room,
+    required String? hint,
+  }) {
+    final statusStyle = Theme.of(context).textTheme.titleMedium;
+    // Rounded up, as a laid-out line of text is.
+    final statusHeight =
+        (MediaQuery.textScalerOf(context).scale(statusStyle?.fontSize ?? 16) *
+                (statusStyle?.height ?? 1.5))
+            .ceilToDouble();
+    final textBlock = statusHeight + _statusGap;
+    final lines = _captionLines(context, room, textBlock);
+    final captionsHeight = lines * BotCallCaptions.lineHeightOf(context);
+    // What is left for a hint once the face has given way: a longer hint
+    // scrolls there.
+    final hintRoom = max(0.0, room - textBlock - captionsHeight - _hintGap * 2);
+    // Too short a screen for both: a hint is what the learner asked for, so
+    // it takes the captions' place while it shows.
+    final swap = hint != null && hintRoom < _BotCallHint.minHeightOf(context);
+    return Column(
+      // The free height is shared above, between and below the two.
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        Flexible(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // As a friend call's face: the one part that gives way,
+              // shrinking first and leaving altogether when too little is
+              // left to read as a face.
+              Flexible(
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    final room = box.maxHeight - CallPanel.avatarGap;
+                    if (room < CallPanel.minAvatar) {
+                      return const SizedBox.shrink();
+                    }
+                    return Padding(
+                      padding: const EdgeInsets.only(
+                        bottom: CallPanel.avatarGap,
+                      ),
+                      child: BotCallAvatar(
+                        size: min(room, _fullAvatar),
+                        phase: _phase(),
+                        botLevel: session.botLevel,
+                        micLevel: session.micLevel,
+                      ),
+                    );
+                  },
+                ),
+              ),
+              // One line, as [textBlock] counts it.
+              Text(
+                session.statusLine(L10n.of(context)),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: statusStyle?.copyWith(color: Colors.white70),
+              ),
+              const SizedBox(height: _statusGap),
+              if (swap)
+                _BotCallHint(
+                  hint: hint,
+                  // At least the captions' height, so a short one moves
+                  // nothing else.
+                  constraints: BoxConstraints(
+                    minHeight: captionsHeight,
+                    maxHeight: captionsHeight + hintRoom,
+                  ),
+                )
+              else
+                BotCallCaptions(
+                  caption: session.controller.caption,
+                  visible: session.captions,
+                  lines: lines,
+                ),
+            ],
+          ),
+        ),
+        if (hint != null && !swap)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: _hintGap),
+            child: _BotCallHint(
+              hint: hint,
+              constraints: BoxConstraints(maxHeight: hintRoom),
+            ),
+          ),
+      ],
+    );
+  }
 }
 
-/// "Say that again" and "Hint": two quiet buttons above the call's controls.
-/// They wrap onto two lines rather than overflow.
-class _BotCallHelp extends StatelessWidget {
+/// The call's controls: one row of five the same size with no text, Hang up
+/// first, then Mute, Captions, Hint and Repeat. They keep
+/// [CallControl.defaultSize] down to a 360-wide phone and shrink below that.
+class _BotCallControls extends StatelessWidget {
   final BotCallSession session;
-  const _BotCallHelp({required this.session});
+  const _BotCallControls({required this.session});
+
+  static const double _gap = 12;
+  static const double _margin = 16;
 
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
-    final style = TextButton.styleFrom(foregroundColor: Colors.white);
+    final lit = FluffyThemes.darkOf(context).colorScheme;
+    final fill = Colors.white.withValues(alpha: 0.14);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 8,
-        runSpacing: 4,
-        children: [
-          Tooltip(
-            message: l10n.botCallRepeatTooltip,
-            child: TextButton.icon(
-              style: style,
-              icon: const Icon(Icons.replay),
-              label: Text(l10n.botCallRepeat),
-              onPressed: session.canRepeat ? session.repeatLastLine : null,
-            ),
-          ),
-          Tooltip(
-            message: l10n.botCallHintTooltip,
-            child: TextButton.icon(
-              style: style,
-              icon: const Icon(Icons.lightbulb_outline),
-              label: Text(l10n.botCallHint),
-              onPressed: session.canHint ? session.requestHint : null,
-            ),
-          ),
-        ],
+      padding: const EdgeInsets.fromLTRB(_margin, 14, _margin, 18),
+      child: LayoutBuilder(
+        builder: (context, row) {
+          final size = min(
+            CallControl.defaultSize,
+            (row.maxWidth - _gap * 4) / 5,
+          );
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            spacing: _gap,
+            children: [
+              CallControl(
+                icon: Icons.call_end,
+                label: l10n.callHangUp,
+                background: const Color(0xFFD32F2F),
+                foreground: Colors.white,
+                size: size,
+                tooltip: true,
+                onPressed: session.hangUp,
+              ),
+              CallControl(
+                icon: session.muted ? Icons.mic_off : Icons.mic,
+                label: session.muted ? l10n.callUnmute : l10n.callMute,
+                background: fill,
+                foreground: Colors.white,
+                size: size,
+                tooltip: true,
+                onPressed: session.canToggleMute ? session.toggleMute : null,
+              ),
+              CallControl(
+                icon: session.captions
+                    ? Icons.closed_caption
+                    : Icons.closed_caption_off,
+                label: session.captions
+                    ? l10n.botCallHideCaptions
+                    : l10n.botCallShowCaptions,
+                background: fill,
+                foreground: Colors.white,
+                size: size,
+                tooltip: true,
+                onPressed: session.toggleCaptions,
+              ),
+              // Lit while its hint is on screen, and puts it away then.
+              ValueListenableBuilder<String?>(
+                valueListenable: session.hint,
+                builder: (context, hint, _) => CallControl(
+                  icon: hint != null
+                      ? Icons.lightbulb
+                      : Icons.lightbulb_outline,
+                  label: l10n.botCallHint,
+                  semanticsHint: l10n.botCallHintTooltip,
+                  toggled: hint != null,
+                  background: hint != null ? lit.primary : fill,
+                  foreground: hint != null ? lit.onPrimary : Colors.white,
+                  size: size,
+                  tooltip: true,
+                  onPressed: session.canToggleHint ? session.toggleHint : null,
+                ),
+              ),
+              CallControl(
+                icon: Icons.replay,
+                label: l10n.botCallRepeat,
+                semanticsHint: l10n.botCallRepeatTooltip,
+                background: fill,
+                foreground: Colors.white,
+                size: size,
+                tooltip: true,
+                onPressed: session.canRepeat ? session.repeatLastLine : null,
+              ),
+            ],
+          );
+        },
       ),
     );
   }
 }
 
-/// The hint, until the learner or the bot next speaks: under the captions, or
+/// The hint, until the learner or the bot next speaks or the learner puts it
+/// away: under a bulb in the lit control's colour, apart from the captions, or
 /// in their place on a screen too short for both. One longer than its
 /// [constraints] scrolls, with its scroll bar showing as the captions' does.
 class _BotCallHint extends StatefulWidget {
   final String hint;
   final BoxConstraints constraints;
   const _BotCallHint({required this.hint, required this.constraints});
+
+  static const double _bulb = 28;
+  static const double _bulbGap = 8;
+
+  /// The bulb and two lines: with less room than this the hint takes the
+  /// captions' place.
+  static double minHeightOf(BuildContext context) =>
+      _bulb + _bulbGap + 2 * BotCallCaptions.lineHeightOf(context);
 
   @override
   State<_BotCallHint> createState() => _BotCallHintState();
@@ -451,46 +490,46 @@ class _BotCallHintState extends State<_BotCallHint> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return ConstrainedBox(
-      constraints: widget.constraints,
-      child: ScrollbarTheme(
-        // The panel is dark whatever the app's theme is.
-        data: const ScrollbarThemeData(
-          thumbColor: WidgetStatePropertyAll(Colors.white38),
-        ),
-        child: Scrollbar(
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: widget.constraints,
+    child: ScrollbarTheme(
+      // The panel is dark whatever the app's theme is.
+      data: const ScrollbarThemeData(
+        thumbColor: WidgetStatePropertyAll(Colors.white38),
+      ),
+      child: Scrollbar(
+        controller: _scroll,
+        thumbVisibility: true,
+        child: SingleChildScrollView(
           controller: _scroll,
-          thumbVisibility: true,
-          child: SingleChildScrollView(
-            controller: _scroll,
-            padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 480),
-              child: Column(
-                children: [
-                  Text(
-                    L10n.of(context).botCallHintHeading,
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: Colors.white60,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    widget.hint,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: Colors.white,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ),
-                ],
-              ),
+          padding: const EdgeInsets.symmetric(
+            horizontal: BotCallCaptions.margin,
+          ),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 480),
+            child: Column(
+              children: [
+                Icon(
+                  Icons.lightbulb,
+                  size: _BotCallHint._bulb,
+                  color: FluffyThemes.darkOf(context).colorScheme.primary,
+                  // What the sentence is, for a learner who cannot see the
+                  // bulb.
+                  semanticLabel: L10n.of(context).botCallHint,
+                ),
+                const SizedBox(height: _BotCallHint._bulbGap),
+                Text(
+                  widget.hint,
+                  textAlign: TextAlign.center,
+                  style: BotCallCaptions.styleOf(
+                    context,
+                  ).copyWith(fontStyle: FontStyle.italic),
+                ),
+              ],
             ),
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
 }

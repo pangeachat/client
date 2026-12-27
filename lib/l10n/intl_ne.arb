@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-24 19:15:22.103135",
+    "@@last_modified": "2026-12-27 12:32:26.889607",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "सुरु गर्न नमस्ते भन्नुहोस्",
     "botCallShowCaptions": "क्याप्सनहरू",
     "botCallHideCaptions": "क्याप्सनहरू लुकाउनुहोस्",
-    "botCallRepeat": "फेरि भन्नुहोस्",
     "botCallRepeatTooltip": "Pangea Bot ले आफ्नो अन्तिम लाइन फेरि, अलि बिस्तारै भन्छ",
     "botCallHint": "सङ्केत",
     "botCallHintTooltip": "तपाईंले अर्को भन्न सक्ने वाक्य देखाउनुहोस्",
-    "botCallHintHeading": "तपाईं भन्न सक्नुहुन्छ",
     "callTimeLeft": "{time} बाँकी",
     "botCallDailyCap": "तपाईंले आजको ३ बोट कलहरू प्रयोग गरिसक्नुभयो। भोलि फेरि प्रयास गर्नुहोस्, वा साथीलाई कल गर्नुहोस्।",
     "botCallNotThisActivity": "यो गतिविधि बोटसँग खेल्न सकिँदैन।",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "हामी तपाईंको इमेल सेटिङहरू लोड गर्न सकेनौं",
     "emailLoadErrorBody": "आफ्नो जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
     "writingAssistanceChoicesDescription": "Pangea Chat ले तपाईंको सन्देशलाई सच्याउने वा अनुवाद गर्ने मात्र गर्दैन। यसले तपाईंलाई विकल्पहरू दिन्छ। केही सही हुन्छन् र केही गलत, र कहिलेकाहीँ एकभन्दा बढी सही हुन्छन्।",
-    "translatingLabel": "अनुवाद गर्दै..."
+    "translatingLabel": "अनुवाद गर्दै...",
+    "botCallRepeat": "दोहोर्याउनुहोस्"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-24 19:15:07.125918",
+    "@@last_modified": "2026-12-27 12:32:21.818970",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10199,11 +10199,9 @@
     "botCallSayHello": "قل مرحباً للبدء",
     "botCallShowCaptions": "التعليقات التوضيحية",
     "botCallHideCaptions": "إخفاء التعليقات التوضيحية",
-    "botCallRepeat": "قل ذلك مرة أخرى",
     "botCallRepeatTooltip": "يقول روبوت بانجيا جملته الأخيرة مرة أخرى، ببطء أكثر",
     "botCallHint": "تلميح",
     "botCallHintTooltip": "اعرض جملة يمكنك قولها بعد ذلك",
-    "botCallHintHeading": "يمكنك أن تقول",
     "callTimeLeft": "{time} متبقية",
     "botCallDailyCap": "لقد استخدمت مكالمات الروبوت الثلاثة اليومية. حاول مرة أخرى غدًا، أو اتصل بصديق.",
     "botCallNotThisActivity": "لا يمكن لعب هذا النشاط مع الروبوت.",
@@ -10397,5 +10395,6 @@
     "emailLoadErrorTitle": "تعذر علينا تحميل إعدادات بريدك الإلكتروني",
     "emailLoadErrorBody": "تحقق من اتصالك وحاول مرة أخرى.",
     "writingAssistanceChoicesDescription": "بانجيا شات لا يصحح رسالتك أو يترجمها فحسب، بل يمنحك خيارات. بعضها صحيح وبعضها خاطئ، وأحيانًا يكون أكثر من خيار واحد صحيحًا.",
-    "translatingLabel": "جارٍ الترجمة…"
+    "translatingLabel": "جارٍ الترجمة…",
+    "botCallRepeat": "كرر"
 }

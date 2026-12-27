@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-24 19:15:11.552180",
+    "@@last_modified": "2026-12-27 12:32:26.619696",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2546,11 +2546,9 @@
     "botCallSayHello": "စတင်ရန် နှုတ်ဆက်ပါ",
     "botCallShowCaptions": "စာတန်းများ",
     "botCallHideCaptions": "စာတန်းများကို ဖျောက်ရန်",
-    "botCallRepeat": "ထပ်ပြောပါ",
     "botCallRepeatTooltip": "Pangea Bot သည် ၎င်း၏နောက်ဆုံးစာကြောင်းကို ပိုမိုနှေးကွေးစွာ ထပ်ပြောပါမည်။",
     "botCallHint": "အရိပ်အမြွက်",
     "botCallHintTooltip": "သင်နောက်ထပ်ပြောနိုင်သည့် စာကြောင်းကို ပြသပါ",
-    "botCallHintHeading": "သင်ပြောနိုင်သည်",
     "callTimeLeft": "{time} ကျန်ရှိသည်",
     "botCallDailyCap": "ယနေ့အတွက် bot ခေါ်ဆိုမှု ၃ ကြိမ်ကို သင်အသုံးပြုပြီးပါပြီ။ မနက်ဖြန် ထပ်ကြိုးစားပါ သို့မဟုတ် သူငယ်ချင်းတစ်ဦးကို ခေါ်ပါ။",
     "botCallNotThisActivity": "ဤလုပ်ဆောင်ချက်ကို bot ဖြင့် ကစား၍မရပါ။",
@@ -2744,5 +2742,6 @@
     "emailLoadErrorTitle": "သင့်အီးမေးလ်ဆက်တင်များကို ကျွန်ုပ်တို့ တင်၍မရပါ",
     "emailLoadErrorBody": "သင်၏ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။",
     "writingAssistanceChoicesDescription": "Pangea Chat က သင့်မက်ဆေ့ချ်ကို ပြင်ပေးတာ ဒါမှမဟုတ် ဘာသာပြန်ပေးတာမျိုးပဲ မဟုတ်ပါဘူး။ ရွေးချယ်စရာတွေ ပေးပါသေးတယ်။ တချို့က မှန်ပြီး တချို့က မှားပါတယ်။ တစ်ခါတလေ တစ်ခုထက်ပိုပြီး မှန်တာမျိုးလည်း ရှိပါတယ်။",
-    "translatingLabel": "ဘာသာပြန်နေသည်..."
+    "translatingLabel": "ဘာသာပြန်နေသည်...",
+    "botCallRepeat": "ပြန်လုပ်ပါ"
 }
