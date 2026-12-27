@@ -90,11 +90,11 @@ class PendingTranslationReread<T> {
   }
 
   void _onLimit() {
-    if (_checkAway(due: _stopAt, since: _stopAt)) {
-      _limit = Timer(every, _onLimit);
-    } else if (!_now.isBefore(_stopAt)) {
-      _giveUp();
-    }
+    final away = _checkAway(due: _stopAt, since: _stopAt);
+    final left = _stopAt.difference(_now);
+    if (!away && left <= Duration.zero) return _giveUp();
+    _limit?.cancel();
+    _limit = Timer(away ? every : left, _onLimit);
   }
 
   /// Whether the learner is away: another page covers this one, or the OS may
@@ -113,7 +113,11 @@ class PendingTranslationReread<T> {
       _heldTime = left < interval ? interval : left;
     }
     if (isAway) return true;
-    if (_heldTime case final held?) _restartLimit(held);
+    if (_heldTime case final held?) {
+      _restartLimit(held);
+      // So that a read overdue from before is not taken for another sleep.
+      _readDue = now;
+    }
     return false;
   }
 

@@ -354,6 +354,17 @@ void main() {
       expect(readAt, [15, 30, 45, 60, 75, 90, 105]);
     });
 
+    test('a device asleep that wakes as the 2 minutes run out', () {
+      withSleep(() async => Result.value(true), (async, reread, sleep) {
+        reread.follow(true);
+        async.elapse(const Duration(seconds: 106));
+        sleep(const Duration(hours: 1));
+        async.elapse(const Duration(seconds: 60));
+        expect(reread.isActive, isFalse);
+      });
+      expect(readAt.skip(7), [120]);
+    });
+
     test('a device asleep during a read', () {
       var reads = 0;
       withSleep(
