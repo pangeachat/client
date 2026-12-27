@@ -47,7 +47,9 @@ typedef _QueuedHydration = ({
 class _AwaitedTranslation {
   final ActivityPlanFetchRequest request;
   DateTime due;
-  int readsLeft = 8;
+  int readsLeft = maxReads;
+
+  static const int maxReads = 8;
 
   _AwaitedTranslation(this.request, {required this.due});
 }
@@ -937,6 +939,16 @@ class ActivityPlanRepo
     // above could never be. Parking at ENQUEUE, not at dispatch, is what keeps
     // a queued key from being re-offered on every frame while it waits.
     _nextAttempt[key] = now().add(_attemptCooldown);
+    // A refresh can find the translation still on its way after the re-reads
+    // ran out. It comes once per session, so the re-reads start over with it.
+    if (doRevalidate) {
+      if (_awaited[key] case final awaited?) {
+        awaited
+          ..readsLeft = _AwaitedTranslation.maxReads
+          ..due = at.add(_rereadInterval);
+        _armReread();
+      }
+    }
     // The previous attempt's failure must not answer for this one — without
     // this a key that failed once would keep reporting that failure to every
     // joining caller instead of being re-read.

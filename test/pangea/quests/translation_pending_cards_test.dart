@@ -52,6 +52,12 @@ void main() {
   /// for a server that does not send the flag.
   late int? translatedFrom;
 
+  /// How many activities the server lists. With more than one, each read from
+  /// [translatedFrom] on finds one more translated, but never the last
+  /// [neverTranslated].
+  late int activityCount;
+  late int neverTranslated;
+
   /// Reads, counted from 1, the server refuses with this `Retry-After`.
   late Map<int, int> refused;
 
@@ -81,6 +87,8 @@ void main() {
     activityReads = [];
     questReads = 0;
     translatedFrom = 2;
+    activityCount = 1;
+    neverTranslated = 0;
     refused = {};
     slow = {};
     client = await getTestClient();
@@ -134,17 +142,23 @@ void main() {
       return http.Response('{}', 429, headers: {'retry-after': '$retryAfter'});
     }
     if (slow[read] case final wait?) await Future<void>.delayed(wait);
-    final done = translatedFrom != null && read >= translatedFrom!;
-    final text = {
-      'activity_id': 'a1',
-      'title': done ? translated : original,
+    final from = translatedFrom;
+    final translatedCount = from == null
+        ? 0
+        : (read - from + 1).clamp(0, activityCount - neverTranslated);
+    bool isDone(int index) => index < translatedCount;
+    Map<String, Object> text(int index) => {
+      'activity_id': 'a${index + 1}',
+      'title': isDone(index) ? translated : original,
       'l2': 'de',
       'coordinates': [0.5, 0.5],
     };
-    final flag = {if (translatedFrom != null) 'translation_pending': !done};
+    Map<String, Object> flag(int index) => {
+      if (from != null) 'translation_pending': !isDone(index),
+    };
     if (isMap) {
       return json([
-        {...text, ...flag},
+        for (var i = 0; i < activityCount; i++) {...text(i), ...flag(i)},
       ]);
     }
     return json({
@@ -152,18 +166,19 @@ void main() {
         {'lo_id': 'lo1', 'objective': 'Can order.'},
       ],
       'activities': [
-        {
-          'plan': {
-            ...text,
-            'user_id': '@teacher:test',
-            'roles': [
-              {'role_id': 'r1', 'name': 'r1'},
-            ],
+        for (var i = 0; i < activityCount; i++)
+          {
+            'plan': {
+              ...text(i),
+              'user_id': '@teacher:test',
+              'roles': [
+                {'role_id': 'r1', 'name': 'r1'},
+              ],
+            },
+            'version_id': 'v1',
+            'learning_objective_refs': ['lo1'],
+            ...flag(i),
           },
-          'version_id': 'v1',
-          'learning_objective_refs': ['lo1'],
-          ...flag,
-        },
       ],
     });
   }
@@ -272,6 +287,21 @@ void main() {
         expect(titlesOn(map), [original]);
         expect(signsOn(map), [false]);
         expect(signsDrawn.last, isFalse);
+      });
+    });
+
+    test('a full viewport keeps filling in past 2 minutes, for as long as '
+        'translations arrive', () {
+      activityCount = 12;
+      onFakeClock((async) {
+        final map = WorldMapPinsManager();
+        loadWorld(map);
+        async.elapse(const Duration(seconds: 121));
+        expect(signsOn(map).where((sign) => sign), hasLength(4));
+
+        async.elapse(longAfter);
+        expect(titlesOn(map), List.filled(12, translated));
+        expect(activityReads, hasLength(13));
       });
     });
 
@@ -445,6 +475,45 @@ void main() {
         async.elapse(const Duration(seconds: 25));
         expect(titlesOnPage(page), [original]);
         expect(signsOnPage(page), [false]);
+        page.dispose();
+      });
+    });
+
+    test('a large course keeps filling in past 2 minutes, for as long as '
+        'translations arrive', () {
+      activityCount = 12;
+      onFakeClock((async) {
+        final page = QuestObjectivesLoader(client: client);
+        page.loadOutline('q1');
+        async.elapse(const Duration(seconds: 121));
+        expect(signsOnPage(page).where((sign) => sign), hasLength(4));
+
+        async.elapse(longAfter);
+        expect(titlesOnPage(page), List.filled(12, translated));
+        expect(signsOnPage(page), List.filled(12, false));
+        expect(activityReads, hasLength(13));
+        page.dispose();
+      });
+    });
+
+    test('a card whose translation never comes stops saying so 2 minutes after '
+        'the last one that did', () {
+      activityCount = 3;
+      neverTranslated = 1;
+      onFakeClock((async) {
+        final page = QuestObjectivesLoader(client: client);
+        page.loadOutline('q1');
+        // The second and last translation arrives at 30 seconds.
+        async.elapse(const Duration(seconds: 149));
+        expect(signsOnPage(page), [false, false, true]);
+
+        async.elapse(const Duration(seconds: 2));
+        expect(titlesOnPage(page), [translated, translated, original]);
+        expect(signsOnPage(page), [false, false, false]);
+
+        final reads = activityReads.length;
+        async.elapse(longAfter);
+        expect(activityReads, hasLength(reads));
         page.dispose();
       });
     });

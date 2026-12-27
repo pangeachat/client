@@ -254,9 +254,9 @@ class QuestOutline {
     this.listedCards = const [],
   });
 
-  /// Whether any listed activity's translation is still on its way.
-  bool get translationPending =>
-      listedCards.any((card) => card.translationPending);
+  /// How many listed activities' translations are still on their way.
+  int get translationsPending =>
+      listedCards.where((card) => card.translationPending).length;
 
   /// A copy whose activities still waiting for their translation say so
   /// ([QuestActivity.translating]). For a page that is reading them again; the
