@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-24 19:15:11.663326",
+    "@@last_modified": "2026-12-27 12:49:39.651181",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2744,5 +2744,6 @@
     "emailLoadErrorTitle": "Ma stajniex nitgħabbew is-settings tal-email tiegħek",
     "emailLoadErrorBody": "Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
     "writingAssistanceChoicesDescription": "Pangea Chat mhux biss jikkoreġi jew jittraduċi l-messaġġ tiegħek. Jagħtik għażliet. Xi wħud huma tajbin u xi wħud huma ħżiena, u xi drabi aktar minn waħda hija tajba.",
-    "translatingLabel": "Qed nittraduċi…"
+    "translatingLabel": "Qed nittraduċi…",
+    "contentByCreator": "Minn {name}"
 }

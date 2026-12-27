@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-24 19:15:16.468767",
+    "@@last_modified": "2026-12-27 12:49:42.183098",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10098,5 +10098,6 @@
     "emailLoadErrorTitle": "Elektron pochta sozlamalaringizni yuklay olmadik",
     "emailLoadErrorBody": "Ulanishingizni tekshiring va qayta urinib ko'ring.",
     "writingAssistanceChoicesDescription": "Pangea Chat shunchaki xabaringizni toʻgʻrilamaydi yoki tarjima qilmaydi. U sizga tanlovlar beradi. Baʼzilari toʻgʻri, baʼzilari notoʻgʻri, baʼzan esa bir nechta toʻgʻri boʻladi.",
-    "translatingLabel": "Tarjima qilinmoqda…"
+    "translatingLabel": "Tarjima qilinmoqda…",
+    "contentByCreator": "{name} tomonidan"
 }

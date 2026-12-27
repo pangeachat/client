@@ -1224,7 +1224,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-24 19:15:17.326005",
+    "@@last_modified": "2026-12-27 12:49:42.388022",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11045,5 +11045,6 @@
     "emailLoadErrorTitle": "我哋無法載入你嘅電郵設定",
     "emailLoadErrorBody": "檢查你嘅連線，然後再試一次。",
     "writingAssistanceChoicesDescription": "Pangea Chat 不單止會糾正或翻譯你嘅訊息，仲會畀你多個選擇。有啲啱，有啲錯，有時甚至多過一個都啱。",
-    "translatingLabel": "翻譯中…"
+    "translatingLabel": "翻譯中…",
+    "contentByCreator": "由 {name} 提供"
 }

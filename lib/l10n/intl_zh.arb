@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-24 19:15:17.525892",
+    "@@last_modified": "2026-12-27 12:49:42.614064",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10094,5 +10094,6 @@
     "emailLoadErrorTitle": "我们无法加载您的电子邮件设置",
     "emailLoadErrorBody": "请检查您的网络连接，然后重试。",
     "writingAssistanceChoicesDescription": "Pangea Chat 不仅仅是纠正或翻译您的消息。它会为您提供选择。有些是正确的，有些是错误的，有时不止一个选项是正确的。",
-    "translatingLabel": "正在翻译…"
+    "translatingLabel": "正在翻译…",
+    "contentByCreator": "作者：{name}"
 }

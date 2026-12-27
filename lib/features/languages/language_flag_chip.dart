@@ -5,7 +5,7 @@ import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/pangea/common/widgets/network_svg.dart';
 
 /// The primary-tinted language chip shared by the analytics cluster's
-/// `ClusterLanguageFlag` and the activity start page's info row. It never
+/// `ClusterLanguageFlag` and the activity start page's credit row. It never
 /// renders empty: the target language's flag when there is one, otherwise the
 /// uppercase language code on the primary container — and a null [language]
 /// (an unresolved code) still shows the [langCode] chip. If the flag SVG fails
@@ -15,7 +15,7 @@ import 'package:fluffychat/pangea/common/widgets/network_svg.dart';
 ///
 /// [alwaysShowCode] overlays the code on the flag as well (the cluster's
 /// identity treatment); left false the flag shows alone, with the code only as
-/// the no-flag fallback (the info row, where an overlay would crowd the small
+/// the no-flag fallback (the credit row, where an overlay would crowd the small
 /// chip). Passive — callers needing a tap/tooltip wrap it. See
 /// activity-start-page.instructions.md, "The top of the page".
 ///

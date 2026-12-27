@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui show SemanticsHitTestBehavior;
 
 import 'package:flutter/material.dart';
@@ -34,6 +35,16 @@ class ActivityParticipantIndicator extends StatelessWidget {
   final List<ActivityRoleGoal>? goals;
   final Set<String>? completedGoalIds;
 
+  /// The start page's layout: the avatar with the role name under it, larger,
+  /// then the goals or whoever holds the seat. The card takes the height its
+  /// content needs, and at least [minHeight]. Elsewhere the name sits above the
+  /// avatar on a card of fixed height.
+  final bool nameUnderAvatar;
+
+  /// The least height of a [nameUnderAvatar] card: [rowHeight], so the cards
+  /// of a row match.
+  final double minHeight;
+
   const ActivityParticipantIndicator({
     super.key,
     required this.name,
@@ -49,7 +60,97 @@ class ActivityParticipantIndicator extends StatelessWidget {
     this.borderRadius,
     this.goals,
     this.completedGoalIds,
+    this.nameUnderAvatar = false,
+    this.minHeight = 0,
   });
+
+  static const _defaultPadding = EdgeInsets.symmetric(
+    vertical: 4.0,
+    horizontal: 8.0,
+  );
+  static const _avatarSize = 60.0;
+  static const _underAvatarGap = 6.0;
+  static const _personStyle = TextStyle(fontSize: 12.0);
+
+  static TextStyle? _roleStyle(BuildContext context) => Theme.of(
+    context,
+  ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500);
+
+  /// The height the tallest card needs in a row of [nameUnderAvatar] cards
+  /// [cardWidth] wide, one per role in [names], [seatTaken] when anyone holds
+  /// one of them. Measured rather than left to an [IntrinsicHeight] row, whose
+  /// tight height trips a semantics assertion in Flutter when a seat fills.
+  static double rowHeight(
+    BuildContext context, {
+    required Iterable<String> names,
+    required double cardWidth,
+    required bool seatTaken,
+  }) {
+    double textHeight(String text, TextStyle? style, int maxLines) {
+      final painter = TextPainter(
+        text: TextSpan(
+          text: text,
+          style: DefaultTextStyle.of(context).style.merge(style),
+        ),
+        maxLines: maxLines,
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout(maxWidth: math.max(0, cardWidth - _defaultPadding.horizontal));
+      final height = painter.height;
+      painter.dispose();
+      return height;
+    }
+
+    final roleStyle = _roleStyle(context);
+    final nameHeight = names
+        .map((name) => textHeight(name, roleStyle, 2))
+        .fold(0.0, math.max);
+    return _defaultPadding.vertical +
+        2 * _underAvatarGap +
+        _avatarSize +
+        _underAvatarGap +
+        nameHeight +
+        (seatTaken ? _underAvatarGap + textHeight('A', _personStyle, 1) : 0);
+  }
+
+  Widget _underAvatar(BuildContext context, Widget avatar) {
+    final goals = this.goals;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: _underAvatarGap),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: _underAvatarGap,
+        children: [
+          avatar,
+          Text(
+            name,
+            style: _roleStyle(context),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+          ),
+          if (goals != null)
+            ActivityStarRow(
+              total: goals.length,
+              earned: goals
+                  .where((g) => completedGoalIds?.contains(g.id) ?? false)
+                  .length,
+              iconSize: 22.0,
+            )
+          else if (userId != null)
+            UserProfileName(
+              userId: userId,
+              fallback: userId!,
+              style: _personStyle,
+              colorize: true,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,13 +159,13 @@ class ActivityParticipantIndicator extends StatelessWidget {
 
     final avatar = userId == null
         ? CircleAvatar(
-            radius: 30.0,
+            radius: _avatarSize / 2,
             backgroundColor: theme.colorScheme.primaryContainer,
             child: const Icon(Icons.person, size: 30.0),
           )
         : UserProfileAvatar(
             userId: userId!,
-            size: 60.0,
+            size: _avatarSize,
             // The language badge reads the bot's room
             // member event, so it still needs the resolved
             // [User] — unlike the name and avatar, it
@@ -116,13 +217,10 @@ class ActivityParticipantIndicator extends StatelessWidget {
                   continuous: true,
                   borderRadius: borderRadius,
                   child: Container(
-                    alignment: Alignment.center,
-                    padding:
-                        padding ??
-                        const EdgeInsets.symmetric(
-                          vertical: 4.0,
-                          horizontal: 8.0,
-                        ),
+                    alignment: nameUnderAvatar
+                        ? Alignment.topCenter
+                        : Alignment.center,
+                    padding: padding ?? _defaultPadding,
                     decoration: BoxDecoration(
                       borderRadius: borderRadius,
                       color: (hovered || selected) && selectable
@@ -136,8 +234,12 @@ class ActivityParticipantIndicator extends StatelessWidget {
                         ),
                       ],
                     ),
-                    height: 125.0,
-                    child: goals != null
+                    constraints: nameUnderAvatar
+                        ? BoxConstraints(minHeight: minHeight)
+                        : const BoxConstraints.tightFor(height: 125.0),
+                    child: nameUnderAvatar
+                        ? _underAvatar(context, avatar)
+                        : goals != null
                         ? Column(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [

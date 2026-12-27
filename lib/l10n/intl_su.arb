@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-24 19:15:14.223799",
+    "@@last_modified": "2026-12-27 12:49:41.561191",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2744,5 +2744,6 @@
     "emailLoadErrorTitle": "Kami teu tiasa ngamuat setélan email anjeun",
     "emailLoadErrorBody": "Pariksa sambungan anjeun sarta coba deui.",
     "writingAssistanceChoicesDescription": "Pangea Chat henteu ngan ukur ngabenerkeun atanapi narjamahkeun pesen anjeun. Éta masihan anjeun pilihan. Sababaraha leres sareng sababaraha salah, sareng kadang langkung ti hiji anu leres.",
-    "translatingLabel": "Narjamahkeun…"
+    "translatingLabel": "Narjamahkeun…",
+    "contentByCreator": "Ku {name}"
 }
