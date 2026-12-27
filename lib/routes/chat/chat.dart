@@ -3350,14 +3350,19 @@ class ChatController extends State<ChatPageWithRoom>
         context,
         openOverlay: (overlayKey) => OverlayUtil.showPositionedCard(
           context: context,
-          cardToShow: SpanCard(
-            controller: _spanCardOverlayController,
-            maxHeight: slot.cardMaxHeight,
+          cardToShow: WritingAssistancePopupFrame(
+            slot: slot,
+            builder: (cardMaxHeight) => SpanCard(
+              controller: _spanCardOverlayController,
+              maxHeight: cardMaxHeight,
+            ),
           ),
           displayDetails: PositionedOverlayDisplayDetails(
             overlayKey: overlayKey,
             maxHeight: slot.maxHeight,
             maxWidth: slot.maxWidth,
+            // The frame draws the container, so it can resize it.
+            addBorder: false,
             transformTargetId: ChoreoConstants.inputTransformTargetKey,
             ignorePointer: true,
             // Taps outside the card still reach the input field and other
@@ -3387,15 +3392,20 @@ class ChatController extends State<ChatPageWithRoom>
       context,
       openOverlay: (overlayKey) => OverlayUtil.showPositionedCard(
         context: context,
-        cardToShow: SuggestionCard(
-          controller: choreographer.orchestratorController,
-          popupManager: _spanCardOverlayController,
-          maxHeight: slot.cardMaxHeight,
+        cardToShow: WritingAssistancePopupFrame(
+          slot: slot,
+          builder: (cardMaxHeight) => SuggestionCard(
+            controller: choreographer.orchestratorController,
+            popupManager: _spanCardOverlayController,
+            maxHeight: cardMaxHeight,
+          ),
         ),
         displayDetails: PositionedOverlayDisplayDetails(
           overlayKey: overlayKey,
           maxHeight: slot.maxHeight,
           maxWidth: slot.maxWidth,
+          // The frame draws the container, so it can resize it.
+          addBorder: false,
           transformTargetId: ChoreoConstants.inputTransformTargetKey,
           ignorePointer: true,
           // Taps outside the card still reach the input field, but taps on the
