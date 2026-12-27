@@ -22,6 +22,7 @@ import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/content_creator_chip.dart';
 import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_rating_meter.dart';
@@ -117,10 +118,11 @@ class ActivitySessionStartView extends StatelessWidget {
             // it was set from the plan's title at room creation.
             title: (activity?.title ?? _archivedRoomName(context)) == null
                 ? null
-                : Text(
+                : TranslatingTitle(
                     activity?.title ?? _archivedRoomName(context)!,
+                    translating: controller.translating,
+                    announced: true,
                     maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: FluffyThemes.isColumnMode(context)
                         ? theme.textTheme.titleLarge
                         : theme.textTheme.titleMedium?.copyWith(

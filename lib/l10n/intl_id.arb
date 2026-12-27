@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 17:02:35.721409",
+    "@@last_modified": "2026-12-24 19:15:09.680295",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10166,5 +10166,6 @@
     "emailChangeAddress": "Ubah alamat email",
     "emailLoadErrorTitle": "Kami tidak dapat memuat pengaturan email Anda",
     "emailLoadErrorBody": "Periksa koneksi Anda dan coba lagi.",
-    "writingAssistanceChoicesDescription": "Pangea Chat tidak hanya mengoreksi atau menerjemahkan pesan Anda. Aplikasi ini memberi Anda pilihan. Beberapa benar dan beberapa salah, dan terkadang lebih dari satu benar."
+    "writingAssistanceChoicesDescription": "Pangea Chat tidak hanya mengoreksi atau menerjemahkan pesan Anda. Aplikasi ini memberi Anda pilihan. Beberapa benar dan beberapa salah, dan terkadang lebih dari satu benar.",
+    "translatingLabel": "Menerjemahkan…"
 }

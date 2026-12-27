@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-24 17:02:42.432003",
+    "@@last_modified": "2026-12-24 19:15:11.923117",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2743,5 +2743,6 @@
     "emailChangeAddress": "Sinthani imelo adilesi",
     "emailLoadErrorTitle": "Sitinathe kukweza zokonda zanu za imelo",
     "emailLoadErrorBody": "Onetsetsani intaneti yanu ndikuyesanso.",
-    "writingAssistanceChoicesDescription": "Pangea Chat sichingongolola kapena kumasulira uthenga wanu. Imakupatsani zosankha. Zina ndi zolondola ndipo zina ndi zolakwika, ndipo nthawi zina zoposa chimodzi zimakhala zolondola."
+    "writingAssistanceChoicesDescription": "Pangea Chat sichingongolola kapena kumasulira uthenga wanu. Imakupatsani zosankha. Zina ndi zolondola ndipo zina ndi zolakwika, ndipo nthawi zina zoposa chimodzi zimakhala zolondola.",
+    "translatingLabel": "Kumasulira…"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 17:02:40.350311",
+    "@@last_modified": "2026-12-24 19:15:22.480253",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10819,5 +10819,6 @@
     "emailChangeAddress": "Schimbă adresa de e-mail",
     "emailLoadErrorTitle": "Nu am putut încărca setările tale de e-mail",
     "emailLoadErrorBody": "Verificați conexiunea și încercați din nou.",
-    "writingAssistanceChoicesDescription": "Pangea Chat nu doar îți corectează sau traduce mesajul. Îți oferă opțiuni. Unele sunt corecte, altele sunt greșite, iar uneori mai multe sunt corecte."
+    "writingAssistanceChoicesDescription": "Pangea Chat nu doar îți corectează sau traduce mesajul. Îți oferă opțiuni. Unele sunt corecte, altele sunt greșite, iar uneori mai multe sunt corecte.",
+    "translatingLabel": "Se traduce..."
 }

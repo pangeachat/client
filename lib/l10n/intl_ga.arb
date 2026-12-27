@@ -3511,7 +3511,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-24 17:02:34.552660",
+    "@@last_modified": "2026-12-24 19:15:08.589798",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10104,5 +10104,6 @@
     "emailChangeAddress": "Athraigh seoladh ríomhphoist",
     "emailLoadErrorTitle": "Níorbh fhéidir linn do shocruithe ríomhphoist a luchtú",
     "emailLoadErrorBody": "Seiceáil do nasc agus bain triail eile as.",
-    "writingAssistanceChoicesDescription": "Ní hamháin go gceartaíonn nó go n-aistríonn Pangea Chat do theachtaireacht. Tugann sé roghanna duit. Tá cuid acu ceart agus tá cuid acu mícheart, agus uaireanta bíonn níos mó ná ceann amháin ceart."
+    "writingAssistanceChoicesDescription": "Ní hamháin go gceartaíonn nó go n-aistríonn Pangea Chat do theachtaireacht. Tugann sé roghanna duit. Tá cuid acu ceart agus tá cuid acu mícheart, agus uaireanta bíonn níos mó ná ceann amháin ceart.",
+    "translatingLabel": "Ag aistriú…"
 }

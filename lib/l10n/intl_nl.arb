@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 17:02:39.369638",
+    "@@last_modified": "2026-12-24 19:15:11.793382",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10093,5 +10093,6 @@
     "emailChangeAddress": "E-mailadres wijzigen",
     "emailLoadErrorTitle": "We konden je e-mailinstellingen niet laden",
     "emailLoadErrorBody": "Controleer uw verbinding en probeer het opnieuw.",
-    "writingAssistanceChoicesDescription": "Pangea Chat corrigeert of vertaalt je bericht niet alleen. Het geeft je keuzes. Sommige zijn goed en sommige zijn fout, en soms zijn er meerdere goed."
+    "writingAssistanceChoicesDescription": "Pangea Chat corrigeert of vertaalt je bericht niet alleen. Het geeft je keuzes. Sommige zijn goed en sommige zijn fout, en soms zijn er meerdere goed.",
+    "translatingLabel": "Vertalen…"
 }

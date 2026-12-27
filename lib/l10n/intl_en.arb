@@ -7488,5 +7488,9 @@
     "@emailLoadErrorTitle": {
         "description": "Shown in place of the email switches when they could not be loaded."
     },
-    "emailLoadErrorBody": "Check your connection and try again."
+    "emailLoadErrorBody": "Check your connection and try again.",
+    "translatingLabel": "Translating…",
+    "@translatingLabel": {
+        "description": "Small label under an activity card's title while the title is still in its original language and its translation is on its way."
+    }
 }

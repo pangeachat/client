@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-24 17:02:34.795778",
+    "@@last_modified": "2026-12-24 19:15:08.999976",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2743,5 +2743,6 @@
     "emailChangeAddress": "Atharraich seòladh post-d",
     "emailLoadErrorTitle": "Cha b' urrainn dhuinn na roghainnean post-d agad a luchdachadh",
     "emailLoadErrorBody": "Thoir sùil air a' cheangal agad agus feuch ris a-rithist.",
-    "writingAssistanceChoicesDescription": "Chan e a-mhàin gu bheil Pangea Chat a' ceartachadh no ag eadar-theangachadh do theachdaireachd. Bheir e roghainnean dhut. Tha cuid dhiubh ceart agus cuid dhiubh ceàrr, agus uaireannan tha barrachd air aon dhiubh ceart."
+    "writingAssistanceChoicesDescription": "Chan e a-mhàin gu bheil Pangea Chat a' ceartachadh no ag eadar-theangachadh do theachdaireachd. Bheir e roghainnean dhut. Tha cuid dhiubh ceart agus cuid dhiubh ceàrr, agus uaireannan tha barrachd air aon dhiubh ceart.",
+    "translatingLabel": "’Ga eadar-theangachadh…"
 }

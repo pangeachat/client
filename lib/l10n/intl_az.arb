@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-24 17:02:32.484711",
+    "@@last_modified": "2026-12-24 19:15:07.378015",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2743,5 +2743,6 @@
     "emailChangeAddress": "E-poçt ünvanını dəyişdirin",
     "emailLoadErrorTitle": "E-poçt parametrlərinizi yükləyə bilmədik",
     "emailLoadErrorBody": "Bağlantınızı yoxlayın və yenidən cəhd edin.",
-    "writingAssistanceChoicesDescription": "Pangea Chat mesajınızı sadəcə düzəltmir və ya tərcümə etmir. O sizə seçimlər təqdim edir. Bəziləri düzgün, bəziləri səhvdir və bəzən birdən çoxu düzgün ola bilər."
+    "writingAssistanceChoicesDescription": "Pangea Chat mesajınızı sadəcə düzəltmir və ya tərcümə etmir. O sizə seçimlər təqdim edir. Bəziləri düzgün, bəziləri səhvdir və bəzən birdən çoxu düzgün ola bilər.",
+    "translatingLabel": "Tərcümə edilir…"
 }

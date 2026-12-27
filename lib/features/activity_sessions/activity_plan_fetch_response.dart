@@ -20,6 +20,9 @@ class ActivityPlanFetchResponse extends BaseResponse {
   // Why the read degraded (e.g. version_evicted, l1_missing); null on a clean
   // pin hit. Carried into the model for the `fallback_cause` analytics dimension.
   final String? fallbackCause;
+  // The plan is still the original: the server is translating it into [l1], and
+  // a later read has it (pangeachat/2-step-choreographer#3104).
+  final bool translationPending;
   // The ISO code of the activity's country (`MX`); null with no listed city.
   final String? country;
 
@@ -30,6 +33,7 @@ class ActivityPlanFetchResponse extends BaseResponse {
     this.usedFallback = false,
     this.usedFallbackVersion = false,
     this.fallbackCause,
+    this.translationPending = false,
     this.country,
   });
 
@@ -52,6 +56,7 @@ class ActivityPlanFetchResponse extends BaseResponse {
       usedFallback: json['used_fallback'] == true,
       usedFallbackVersion: json['used_fallback_version'] == true,
       fallbackCause: json['fallback_cause'] as String?,
+      translationPending: json['translation_pending'] == true,
       country: json['country'] as String?,
     );
   }
@@ -64,6 +69,7 @@ class ActivityPlanFetchResponse extends BaseResponse {
     'used_fallback': usedFallback,
     'used_fallback_version': usedFallbackVersion,
     'fallback_cause': fallbackCause,
+    'translation_pending': translationPending,
     'country': country,
   };
 }

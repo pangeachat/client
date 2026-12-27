@@ -706,6 +706,18 @@ class QuestObjectivesLoader {
     }
   }
 
+  /// Shows [listing] as [rules] has it, its cards marked as being translated
+  /// only while the re-reads go on.
+  void _showListing(QuestOutline listing, CourseListRules rules, int loadGen) {
+    final shown = listing.forRules(rules);
+    _updateQuest(
+      AsyncLoaded(
+        _translationReread?.isActive ?? false ? shown.markTranslating() : shown,
+      ),
+      loadGen,
+    );
+  }
+
   /// [courseRoomId] is the joined course room, passed by callers that have
   /// one: the outline is shown as that course shows it
   /// ([QuestOutlineForCourse.forCourse]: its own list, and never the quest's
@@ -820,7 +832,6 @@ class QuestObjectivesLoader {
     if (objectiveGroupsWithActivities(outline.groups).isEmpty) {
       reportEmptyQuest(questId, courseRoomId: courseRoomId);
     }
-    _updateQuest(AsyncLoaded(outline), loadGen);
     _translationReread = PendingTranslationReread(
       read: () => QuestRepo.rereadOutline(
         questId,
@@ -830,9 +841,9 @@ class QuestObjectivesLoader {
         activityIds: rules.activityIds,
       ),
       isPending: (listing) => listing.translationPending,
-      onRead: (listing) =>
-          _updateQuest(AsyncLoaded(listing.forRules(rules)), loadGen),
+      onRead: (listing) => _showListing(listing, rules, loadGen),
     )..follow(listing);
+    _showListing(listing, rules, loadGen);
 
     try {
       if (courseRoomId != null) {

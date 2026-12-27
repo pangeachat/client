@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-24 17:02:37.160465",
+    "@@last_modified": "2026-12-24 19:15:10.452922",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2743,5 +2743,6 @@
     "emailChangeAddress": "Chenj imel adrɛs",
     "emailLoadErrorTitle": "Wi nɔ ebul lod yu imel sɛtin dɛn",
     "emailLoadErrorBody": "Chɛk yu kɔnɛkshɔn ɛn tray bak.",
-    "writingAssistanceChoicesDescription": "Pangea Chat nɔ jɔs kɔrɛkt ɔ translɛt yu mɛsej. I gi yu chɔys dɛn. Sɔm rɛt ɛn sɔm rɔŋ, ɛn sɔntɛm mɔ pas wan rɛt."
+    "writingAssistanceChoicesDescription": "Pangea Chat nɔ jɔs kɔrɛkt ɔ translɛt yu mɛsej. I gi yu chɔys dɛn. Sɔm rɛt ɛn sɔm rɔŋ, ɛn sɔntɛm mɔ pas wan rɛt.",
+    "translatingLabel": "De translɛt…"
 }

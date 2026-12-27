@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-24 17:02:33.238439",
+    "@@last_modified": "2026-12-24 19:15:08.000797",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2743,5 +2743,6 @@
     "emailChangeAddress": "Usba ang email address",
     "emailLoadErrorTitle": "Dili namo ma-load ang imong mga setting sa email",
     "emailLoadErrorBody": "Susiha ang imong koneksyon ug sulayi pag-usab.",
-    "writingAssistanceChoicesDescription": "Ang Pangea Chat dili lang magtul-id o maghubad sa imong mensahe. Naghatag kini kanimo og mga pagpili. Ang uban husto ug ang uban sayop, ug usahay labaw pa sa usa ang husto."
+    "writingAssistanceChoicesDescription": "Ang Pangea Chat dili lang magtul-id o maghubad sa imong mensahe. Naghatag kini kanimo og mga pagpili. Ang uban husto ug ang uban sayop, ug usahay labaw pa sa usa ang husto.",
+    "translatingLabel": "Gihubad…"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-24 17:02:34.977884",
+    "@@last_modified": "2026-12-24 19:15:09.195009",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2743,5 +2743,6 @@
     "emailChangeAddress": "Hoʻololi i ka leka uila",
     "emailLoadErrorTitle": "ʻAʻole hiki iā mākou ke hoʻouka i kāu hoʻonohonoho leka uila",
     "emailLoadErrorBody": "E nānā i kāu pili a e hoʻāʻo hou.",
-    "writingAssistanceChoicesDescription": "ʻAʻole hoʻoponopono a unuhi wale ʻo Pangea Chat i kāu leka. Hāʻawi ia iā ʻoe i nā koho. Pololei kekahi a hewa kekahi, a i kekahi manawa ʻoi aku ma mua o hoʻokahi ka pololei."
+    "writingAssistanceChoicesDescription": "ʻAʻole hoʻoponopono a unuhi wale ʻo Pangea Chat i kāu leka. Hāʻawi ia iā ʻoe i nā koho. Pololei kekahi a hewa kekahi, a i kekahi manawa ʻoi aku ma mua o hoʻokahi ka pololei.",
+    "translatingLabel": "Ke unuhi nei…"
 }

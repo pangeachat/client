@@ -1764,7 +1764,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-24 17:02:40.954485",
+    "@@last_modified": "2026-12-24 19:15:13.090093",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11032,5 +11032,6 @@
     "emailChangeAddress": "Spremeni e-poštni naslov",
     "emailLoadErrorTitle": "Nastavitev e-pošte ni bilo mogoče naložiti",
     "emailLoadErrorBody": "Preverite svojo povezavo in poskusite znova.",
-    "writingAssistanceChoicesDescription": "Pangea Chat ne popravlja ali prevaja samo vašega sporočila. Ponuja vam izbire. Nekatere so pravilne, nekatere napačne, včasih pa je pravilnih več."
+    "writingAssistanceChoicesDescription": "Pangea Chat ne popravlja ali prevaja samo vašega sporočila. Ponuja vam izbire. Nekatere so pravilne, nekatere napačne, včasih pa je pravilnih več.",
+    "translatingLabel": "Prevajanje…"
 }

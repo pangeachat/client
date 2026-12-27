@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 17:02:42.419146",
+    "@@last_modified": "2026-12-24 19:15:14.270572",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10605,5 +10605,6 @@
     "emailChangeAddress": "Ändra e-postadress",
     "emailLoadErrorTitle": "Vi kunde inte ladda dina e-postinställningar",
     "emailLoadErrorBody": "Kontrollera din anslutning och försök igen.",
-    "writingAssistanceChoicesDescription": "Pangea Chat korrigerar eller översätter inte bara ditt meddelande. Det ger dig val. Vissa är rätt och vissa är fel, och ibland är mer än ett rätt."
+    "writingAssistanceChoicesDescription": "Pangea Chat korrigerar eller översätter inte bara ditt meddelande. Det ger dig val. Vissa är rätt och vissa är fel, och ibland är mer än ett rätt.",
+    "translatingLabel": "Översätter…"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 17:02:43.871165",
+    "@@last_modified": "2026-12-24 19:15:16.438809",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7444,5 +7444,6 @@
     "emailChangeAddress": "Thay đổi địa chỉ email",
     "emailLoadErrorTitle": "Chúng tôi không thể tải cài đặt email của bạn",
     "emailLoadErrorBody": "Kiểm tra kết nối của bạn và thử lại.",
-    "writingAssistanceChoicesDescription": "Pangea Chat không chỉ sửa hoặc dịch tin nhắn của bạn. Ứng dụng đưa ra các lựa chọn. Một số đúng, một số sai và đôi khi có nhiều hơn một lựa chọn đúng."
+    "writingAssistanceChoicesDescription": "Pangea Chat không chỉ sửa hoặc dịch tin nhắn của bạn. Ứng dụng đưa ra các lựa chọn. Một số đúng, một số sai và đôi khi có nhiều hơn một lựa chọn đúng.",
+    "translatingLabel": "Đang dịch…"
 }

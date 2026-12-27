@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 17:02:32.336060",
+    "@@last_modified": "2026-12-24 19:15:07.291548",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10715,5 +10715,6 @@
     "emailChangeAddress": "ইমেল ঠিকানা পরিবর্তন করুন",
     "emailLoadErrorTitle": "আমরা আপনার ইমেল সেটিংস লোড করতে পারিনি",
     "emailLoadErrorBody": "আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
-    "writingAssistanceChoicesDescription": "Pangea Chat শুধু আপনার মেসেজ ঠিক করে বা অনুবাদ করে না। এটি আপনাকে বিকল্প দেয়। কিছু সঠিক এবং কিছু ভুল, এবং কখনও কখনও একাধিক সঠিক হয়।"
+    "writingAssistanceChoicesDescription": "Pangea Chat শুধু আপনার মেসেজ ঠিক করে বা অনুবাদ করে না। এটি আপনাকে বিকল্প দেয়। কিছু সঠিক এবং কিছু ভুল, এবং কখনও কখনও একাধিক সঠিক হয়।",
+    "translatingLabel": "অনুবাদ হচ্ছে..."
 }

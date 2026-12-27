@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-24 17:02:32.494194",
+    "@@last_modified": "2026-12-24 19:15:07.278035",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2743,5 +2743,6 @@
     "emailChangeAddress": "Промяна на имейл адрес",
     "emailLoadErrorTitle": "Не успяхме да заредим настройките ви за имейл",
     "emailLoadErrorBody": "Проверете връзката си и опитайте отново.",
-    "writingAssistanceChoicesDescription": "Pangea Chat не просто коригира или превежда вашето съобщение. Той ви дава избор. Някои са правилни, а други грешни, а понякога повече от един са правилни."
+    "writingAssistanceChoicesDescription": "Pangea Chat не просто коригира или превежда вашето съобщение. Той ви дава избор. Някои са правилни, а други грешни, а понякога повече от един са правилни.",
+    "translatingLabel": "Превежда се…"
 }

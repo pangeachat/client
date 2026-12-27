@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-24 17:02:38.225775",
+    "@@last_modified": "2026-12-24 19:15:11.089167",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2743,5 +2743,6 @@
     "emailChangeAddress": "Промени е-пошта адреса",
     "emailLoadErrorTitle": "Не можевме да ги вчитаме вашите поставки за е-пошта",
     "emailLoadErrorBody": "Проверете ја вашата врска и обидете се повторно.",
-    "writingAssistanceChoicesDescription": "Pangea Chat не само што ја коригира или преведува вашата порака. Ви дава избори. Некои се точни, некои се погрешни, а понекогаш повеќе од еден е точен."
+    "writingAssistanceChoicesDescription": "Pangea Chat не само што ја коригира или преведува вашата порака. Ви дава избори. Некои се точни, некои се погрешни, а понекогаш повеќе од еден е точен.",
+    "translatingLabel": "Преведувам…"
 }
