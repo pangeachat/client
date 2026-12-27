@@ -9,6 +9,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/pangea/common/widgets/bold_tonal_button.dart';
 import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/courses/course_objectives/activity_carousel.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_pacing.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_play_button.dart';
@@ -219,6 +220,7 @@ class MissionCard extends StatelessWidget {
           targetId: languageTargetId,
           child: _MissionLink(
             statement: group.objective.objective,
+            translating: group.translating,
             satisfied: satisfied,
             onTap: onDetails,
           ),
@@ -396,6 +398,7 @@ class _SwitchLanguageLine extends StatelessWidget {
 /// without competing with Play. Plain text when [onTap] is null.
 class _MissionLink extends StatelessWidget {
   final String statement;
+  final bool translating;
   final bool satisfied;
   final VoidCallback? onTap;
 
@@ -403,6 +406,7 @@ class _MissionLink extends StatelessWidget {
 
   const _MissionLink({
     required this.statement,
+    required this.translating,
     required this.satisfied,
     required this.onTap,
   });
@@ -427,8 +431,9 @@ class _MissionLink extends StatelessWidget {
               padding: const EdgeInsets.only(top: 2.0),
               // Never larger than the course title above the card
               // (PanelHeader.titleStyle).
-              child: Text(
+              child: TranslatingTitle(
                 statement,
+                translating: translating,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w700,
                   height: 1.25,
