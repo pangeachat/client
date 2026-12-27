@@ -4226,10 +4226,6 @@
         }
     },
     "coursePlan": "Course Plan",
-    "upNext": "Up next",
-    "@upNext": {
-        "description": "Label on the course plan's next Can-Do header — the one the learner should work on next — and above the activity the Can-Do card's main button opens."
-    },
     "missionDueDate": "Due {date}, {time}",
     "@missionDueDate": {
         "description": "Soft due date a teacher set on a Can-Do, shown under its title on the course page, e.g. 'Due Oct 20, 5:00 PM'. Nothing is blocked after it.",
