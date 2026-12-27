@@ -41,6 +41,9 @@ class _TranslatingTitleState extends State<TranslatingTitle>
 
   static const double _iconGap = 4.0;
 
+  /// Measured positions carry float rounding, most of all right to left.
+  static const double _rounding = 0.5;
+
   /// The title as it fits with the icon after it, and the lines it takes:
   /// those of the title alone. An ellipsis of [Text]'s own would drop the icon
   /// with the words it cuts.
@@ -85,7 +88,9 @@ class _TranslatingTitleState extends State<TranslatingTitle>
       // With wide letter spacing a line can count as fitting while the icon
       // hangs over its end.
       final icon = painter.inlinePlaceholderBoxes?.lastOrNull;
-      return icon != null && icon.left >= 0 && icon.right <= width;
+      return icon != null &&
+          icon.left >= -_rounding &&
+          icon.right <= width + _rounding;
     }
 
     var title = widget.title;

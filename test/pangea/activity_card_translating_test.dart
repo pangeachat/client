@@ -288,6 +288,32 @@ void main() {
       );
     });
 
+    testWidgets(
+      'right to left, a short title is whole at any fractional size',
+      (tester) async {
+        const short = 'תה חם';
+        for (var size = 10.0; size < 16; size += 0.13) {
+          await pump(
+            tester,
+            Directionality(
+              textDirection: TextDirection.rtl,
+              child: SizedBox(
+                width: 200,
+                child: TranslatingTitle(
+                  short,
+                  translating: true,
+                  maxLines: 1,
+                  style: TextStyle(fontSize: size, letterSpacing: 0.1),
+                ),
+              ),
+            ),
+          );
+          await tester.pump(const Duration(milliseconds: 100));
+          expect(shown(tester), short, reason: 'at size $size');
+        }
+      },
+    );
+
     testWidgets('with no room for even an ellipsis the icon stands alone', (
       tester,
     ) async {
