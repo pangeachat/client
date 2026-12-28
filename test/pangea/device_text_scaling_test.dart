@@ -163,7 +163,11 @@ void main() {
     // On-screen size of the token: its own box, times the scale of the
     // placeholder transform it is painted through.
     Future<Size> tokenSize(double scale) async {
-      await pumpAt(tester, scale, const GrammarConstructExample(tag: tag));
+      await pumpAt(
+        tester,
+        scale,
+        const GrammarConstructExample(tag: tag, langCode: 'en'),
+      );
       final box = tester.renderObject<RenderBox>(find.byType(RichText).last);
       return box.size * box.getTransformTo(null).storage[0];
     }
