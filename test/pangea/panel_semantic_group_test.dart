@@ -29,10 +29,11 @@ void main() {
     }
   });
 
-  // #10338: the right-panel dispatcher names an analytics tab's group and
-  // close button by the tab's own name, and the Can-Dos tab said "Activities"
-  // under a "Can-Dos" heading.
-  testWidgets('each analytics tab is named by its visible heading', (
+  // #10338: the right-panel dispatcher names an analytics page's group and
+  // close button by AnalyticsTokenParam.title, and the Can-Dos tab's said
+  // "Activities" under a "Can-Dos" heading. The Can-Dos page draws its
+  // heading from the same name; the other headings are checked on staging.
+  testWidgets('each analytics page has the name its heading shows', (
     tester,
   ) async {
     late BuildContext context;
@@ -52,14 +53,14 @@ void main() {
     final l10n = L10n.of(context);
 
     String tabName(String token) =>
-        (PanelToken.parse(token)! as AnalyticsPanelToken).param!.subpage
-            .tooltip(context);
+        (PanelToken.parse(token)! as AnalyticsPanelToken).param!.title(context);
 
     final headings = {
       'analytics:sessions': CanDoTerm.plural,
       'analytics:vocab': l10n.vocab,
       'analytics:grammar': l10n.grammar,
       'analytics:level': l10n.level,
+      'analytics:vocab/deleted': l10n.deletedVocab,
     };
     for (final MapEntry(key: token, value: heading) in headings.entries) {
       expect(tabName(token), heading, reason: token);
