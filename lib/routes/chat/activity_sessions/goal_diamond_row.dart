@@ -28,8 +28,9 @@ class GoalDiamondRow extends StatelessWidget {
   final double Function(ActivityRoleGoal)? fillFor;
   final String? activeGoalId;
 
-  /// Whether these diamonds are where an earned goal's star flies to
-  /// ([GoalStarAnimation]). Only one mounted row may be.
+  /// Whether these diamonds are what an earned goal is celebrated at: its
+  /// XP bursts from its diamond here (and, with the flight switched back on,
+  /// [GoalStarAnimation] flies to it). Only one mounted row may be.
   final bool isStarTarget;
 
   const GoalDiamondRow({

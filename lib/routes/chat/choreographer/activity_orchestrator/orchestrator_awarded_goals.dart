@@ -15,6 +15,10 @@ class GoalProgress {
 
   double get fraction =>
       total <= 0 ? 0 : (done / total).clamp(0.0, mostUnearned);
+
+  /// Whether the goal fills at all: a quick goal is earned in one go, so it
+  /// has neither a fill nor a hint.
+  bool get hasBar => total > 1;
 }
 
 /// Per-role cumulative goal awards from orchestrator outputs.
@@ -67,7 +71,7 @@ class OrchestratorAwardedGoals {
   /// progress to show.
   double fillForRole(String roleId, String goalId, {String? goalSlug}) {
     final progress = progressForRole(roleId, goalId, goalSlug: goalSlug);
-    return progress == null || progress.total <= 1 ? 0.0 : progress.fraction;
+    return progress == null || !progress.hasBar ? 0.0 : progress.fraction;
   }
 
   /// Reads `{role_id: {goal_id: {"done": n, "total": n, "hint": s}}}`, skipping any

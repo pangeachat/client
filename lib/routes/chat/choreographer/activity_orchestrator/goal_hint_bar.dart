@@ -61,7 +61,10 @@ class _GoalHintBarState extends State<GoalHintBar>
   }
 
   void _onOpen() {
-    setState(() {});
+    setState(() {
+      // What it opens with, since nothing is read while it is put away.
+      if (_open.value && _hint.value.isNotEmpty) _text = _hint.value;
+    });
     final target = _open.value ? 1.0 : 0.0;
     MediaQuery.disableAnimationsOf(context)
         ? _opening.value = target
@@ -69,7 +72,9 @@ class _GoalHintBarState extends State<GoalHintBar>
   }
 
   void _onHint() {
-    if (_hint.value.isEmpty) return;
+    // Put away, it keeps the text it closed with: the next goal's hint can
+    // arrive while the strip is still closing.
+    if (_hint.value.isEmpty || !_open.value) return;
     setState(() => _text = _hint.value);
   }
 

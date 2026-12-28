@@ -14,8 +14,8 @@ import 'package:fluffychat/routes/chat/activity_sessions/goal_header_model.dart'
 /// goal diamonds centred where a chat's name would be. Tapping the diamonds
 /// opens and closes the goal list, as the band does.
 ///
-/// The diamonds are always mounted, so they are the fly-up target
-/// ([GoalStarAnimation]).
+/// The diamonds are always mounted, so an earned goal is celebrated at
+/// them: its XP bursts from its diamond.
 class ActivityGoalTitle extends StatelessWidget {
   final Room room;
   final ValueNotifier<ActivityRoleGoal?> activeGoalNotifier;

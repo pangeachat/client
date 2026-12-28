@@ -218,7 +218,7 @@ void main() {
       expect(find.byType(LinearProgressIndicator), findsNothing);
     });
 
-    testWidgets('fills by area, so a small share still shows', (tester) async {
+    test('fills by area, so a small share still shows', () {
       // 12% of the area reaches about a quarter of the way up.
       expect(GoalDiamond.levelFor(0.12), closeTo(0.245, 0.001));
       expect(GoalDiamond.levelFor(0.5), 0.5);

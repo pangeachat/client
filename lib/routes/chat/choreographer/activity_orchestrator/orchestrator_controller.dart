@@ -74,9 +74,9 @@ class OrchestratorController {
   }
 
   /// The hint a goal's stored progress carries: none for a goal with no
-  /// progress stored, or a quick one, which has no bar.
+  /// progress stored, or a quick one ([GoalProgress.hasBar]).
   static String hintOf(GoalProgress? progress) =>
-      progress == null || progress.total <= 1 ? '' : progress.hint;
+      progress == null || !progress.hasBar ? '' : progress.hint;
 
   ActiveSuggestionModel? get activeSuggestion => _activeSuggestion;
 

@@ -5,11 +5,15 @@ import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/filli
 import 'package:fluffychat/widgets/matrix.dart';
 
 class GoalStatusWidget extends StatelessWidget {
-  /// A bare diamond's box: the 28 icon plus 4 padding a side.
-  static const double diamondBox = 36.0;
+  /// A diamond, and the larger one the current goal gets where it is
+  /// enlarged.
+  static const double diamondSize = 28.0;
+  static const double activeDiamondSize = 36.0;
+  static const double _padding = 4.0;
 
-  /// The box of an enlarged active diamond: the 36 icon plus 4 a side.
-  static const double activeDiamondBox = 44.0;
+  /// A diamond's box and an enlarged one's: the diamond plus its padding.
+  static const double diamondBox = diamondSize + 2 * _padding;
+  static const double activeDiamondBox = activeDiamondSize + 2 * _padding;
 
   /// The circle behind the current goal's diamond: a purple, because the
   /// diamond's own unearned grey would disappear into a neutral wash, and
@@ -56,13 +60,13 @@ class GoalStatusWidget extends StatelessWidget {
     Widget icon = FillingGoalDiamond(
       earned: complete,
       fill: fill,
-      size: isActive && enlargeActive ? 36.0 : 28.0,
+      size: isActive && enlargeActive ? activeDiamondSize : diamondSize,
     );
 
-    // Every star sits in the same padded box so active and inactive stars line
-    // up with each other; only the active one fills its box with a highlight.
+    // Every diamond sits in a padded box so they line up with each other;
+    // only the active one fills its box with a highlight.
     icon = Container(
-      padding: const EdgeInsets.all(4.0),
+      padding: const EdgeInsets.all(_padding),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: isActive ? highlightIn(theme) : null,

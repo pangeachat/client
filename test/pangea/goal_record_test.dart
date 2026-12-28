@@ -191,7 +191,8 @@ void main() {
             record.id: record.xp,
         },
         {
-          'goal:$testSessionRoomId:slug-1:part:100': 135,
+          // Recorded as full as its diamond shows, not as stored.
+          'goal:$testSessionRoomId:slug-1:part:90': 135,
           'goal:$testSessionRoomId:slug-2:part:40': 60,
           'goal:$testSessionRoomId:slug-3': 150,
         },
@@ -219,4 +220,20 @@ void main() {
   test('is not made in a session from before goal XP was saved', () {
     expect(recordsOf(session({'play_level': 'hard'}, ['slug-1'])), isEmpty);
   });
+
+  test(
+    'a part record keeps how full its diamond was; an earned one is full',
+    () {
+      GoalRecord record(int? part) => GoalRecord(
+        roomId: '!r:x',
+        goalId: 'g1',
+        seenAt: DateTime.utc(2026, 12, 28),
+        xp: 10,
+        part: part,
+      );
+      expect(GoalRecord.partOf(0.4), 40);
+      expect(record(GoalRecord.partOf(0.4)).fill, 0.4);
+      expect(record(null).fill, 1.0);
+    },
+  );
 }

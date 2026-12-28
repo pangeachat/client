@@ -51,8 +51,8 @@ extension OrchestratorRoomExtension on Room {
     );
   }
 
-  /// The learner's progress toward [goal] when it takes several steps to
-  /// earn; null when none is recorded.
+  /// The learner's progress toward [goal] while it is not yet earned; null
+  /// when none is recorded.
   GoalProgress? ownGoalProgress(ActivityRoleGoal goal) {
     final key = ownAwardKey;
     if (key == null) return null;
@@ -161,7 +161,9 @@ extension OrchestratorRoomExtension on Room {
           slug != null && (awarded.progress[key]?.containsKey(slug) ?? false)
           ? slug
           : goal.id,
-      part: awarded.progressForRole(key, goal.id, goalSlug: slug)?.done,
+      part: awarded.progressForRole(key, goal.id, goalSlug: slug) == null
+          ? null
+          : GoalRecord.partOf(fill),
     );
   }
 

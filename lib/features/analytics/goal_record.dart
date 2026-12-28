@@ -27,11 +27,21 @@ class GoalRecord extends OneConstructUse {
   /// The Can-Do its session saved.
   final String? canDoId;
 
-  /// Set on a part payment (.github#1098): how far along the goal was, as the
-  /// orchestrator counts it, when this was paid. Null on the record written
+  /// Set on a part payment (.github#1098): how full the goal's diamond was
+  /// when this was paid, out of [partsInWhole]. Null on the record written
   /// when the goal is earned, which pays whatever its parts had not. A goal's
   /// records in one session add up to what the goal pays.
   final int? part;
+
+  /// What [part] is out of: a part is a percentage.
+  static const int partsInWhole = 100;
+
+  /// The share of [fill] a part record stores.
+  static int partOf(double fill) => (fill * partsInWhole).round();
+
+  /// How full the goal's diamond was when this was paid: all of it on the
+  /// record written when the goal was earned.
+  double get fill => part == null ? 1.0 : part! / partsInWhole;
 
   GoalRecord({
     required String roomId,

@@ -899,12 +899,14 @@ class ChatController extends State<ChatPageWithRoom>
     }
   }
 
+  /// Shows the current goal when the header shows none: once a role is taken,
+  /// or once the activity plan has loaded.
   void _activityRolesListener() {
     if (activeGoalNotifier.value != null || room.currentGoal == null) return;
     activeGoalNotifier.value = room.currentGoal;
   }
 
-  /// Prototype (#10084): an earned goal is celebrated where it is shown. Its
+  /// An earned goal is celebrated where it is shown (#10084). Its
   /// diamond fills and pulses and its XP bursts outward from it. Off, the
   /// diamond flies up from the message box and the XP bursts on the message
   /// that earned it, as before.
@@ -1187,6 +1189,10 @@ class ChatController extends State<ChatPageWithRoom>
     );
     // The next goal's hint waits for the header to move on to that goal.
     activeGoalNotifier.addListener(_onGoalHint);
+    // With no plan held yet there is no current goal to show: it is read
+    // again once the plan lands, or a waiting hint would have no goal to
+    // open for.
+    ActivityPlanRepo.instance.addListener(_activityRolesListener);
 
     // Re-fetch the localized activity plan once on session open. The plan cache
     // keys on the canonical version, which a re-translation does NOT bump, so a
@@ -1570,6 +1576,7 @@ class ChatController extends State<ChatPageWithRoom>
       _activityConfettiListener,
     );
     choreographer.orchestratorController.hint.removeListener(_onGoalHint);
+    ActivityPlanRepo.instance.removeListener(_activityRolesListener);
     choreographer.orchestratorController.awardedGoalsVersion.removeListener(
       _onGoalProgress,
     );
@@ -3481,13 +3488,14 @@ class ChatController extends State<ChatPageWithRoom>
 
   /// A hint that has just arrived opens by itself; put away, it stays away
   /// until the orchestrator writes another.
-  void _onGoalHint() {
-    goalHintOpen.value = OrchestratorController.hintShows(
-      hint: choreographer.orchestratorController.hint.value,
-      shownGoalId: activeGoalNotifier.value?.id,
-      currentGoalId: room.currentGoal?.id,
-    );
-  }
+  /// Whether a hint is waiting for the goal the header shows.
+  bool get _goalHintShows => OrchestratorController.hintShows(
+    hint: choreographer.orchestratorController.hint.value,
+    shownGoalId: activeGoalNotifier.value?.id,
+    currentGoalId: room.currentGoal?.id,
+  );
+
+  void _onGoalHint() => goalHintOpen.value = _goalHintShows;
 
   Future<void> onManualWritingAssistance() =>
       _onRequestWritingAssistance(manual: true);
@@ -3503,7 +3511,10 @@ class ChatController extends State<ChatPageWithRoom>
     // Nothing to check in an empty composer: the lightbulb only opens and
     // closes the hint, so no language warning comes first.
     if (choreographer.assistanceState == AssistanceStateEnum.hinting) {
-      if (manual) goalHintOpen.value = !goalHintOpen.value;
+      // Opening follows the same rule as a hint that opens by itself, so
+      // the lightbulb cannot open the next goal's hint while the earned
+      // one is still being celebrated.
+      if (manual) goalHintOpen.value = !goalHintOpen.value && _goalHintShows;
       return;
     }
 

@@ -170,7 +170,7 @@ class LevelAnalyticsDetailsContent extends StatelessWidget {
                                               level: use.part == null
                                                   ? null
                                                   : GoalDiamond.levelFor(
-                                                      use.part! / 100,
+                                                      use.fill,
                                                     ),
                                               size: 24.0,
                                             )
