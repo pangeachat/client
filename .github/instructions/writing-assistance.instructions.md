@@ -9,7 +9,7 @@ Writing assistance helps learners write and send messages in their target langua
 
 ## When it runs
 
-Writing assistance is triggered by a button beside Send (`StartIGCButton`) in the chat input field. Assistance can also run automatically on send or after a long pause in typing if [**Autocheck on send**](profile.instructions.md#what-the-profile-stores) (`autoIGC`) is enabled.
+A button beside Send (`StartIGCButton`) in the chat input field triggers writing assistance. It also runs on send or after a long pause in typing if [**Autocheck on send**](profile.instructions.md#what-the-profile-stores) (`autoIGC`) is enabled.
 
 Editing the text clears the result. Small surface fixes (punctuation, accents and capitals) are applied as soon as results arrive.
 
@@ -19,13 +19,15 @@ Editing the text clears the result. Small surface fixes (punctuation, accents an
 
 A match is a span of text that writing assistance suggests changing. Matches can be `open` (not yet viewed), `viewed`, `accepted` (a right choice picked), `automatic` (a surface fix applied on arrival) or `undo` (reverted).
 
-Only one match can be selected at a time. In the input field, the selected match is highlighted and the others are underlined. Clicking an automatic correction shows an undo option. Clicking any other match, corrected or not, selects it and shows the [span card](#the-span-card).
+One match is selected at a time: in the input field it is highlighted and the others are underlined. Clicking an automatic correction shows an undo option. Clicking any other match, corrected or not, selects it and shows the [span card](#the-span-card).
 
-When results arrive, the first non-automatic match is automatically selected, unless the check ran after a typing pause. When a match is corrected, the next uncorrected one is automatically selected, if there is one.
+When results arrive, the first non-automatic match is selected, unless the check ran after a typing pause. When a match is corrected, the next uncorrected one is selected.
 
 ### The writing assistance button
 
 A ring inside the writing assistance button spins while results load. Once they arrive, the ring shows one segment per match: red for a correction, or the theme color if every choice is fine. Segments turn green once their matches are corrected. A clean check shows a solid green ring. If an error occurs, the ring disappears and the button shows a red error icon.
+
+With an empty message box and a [goal hint](activity-session.instructions.md#the-goal-header) waiting, the button is a lightbulb that opens or closes it.
 
 ### The span card
 
@@ -43,7 +45,7 @@ The span card's header holds the title, the Listen First toggle and a `⋮` menu
 
 Learners who know a language by ear but not its script cannot tell choices apart on sight, and tapping one to hear it would pick it. With [**Listen First**](profile.instructions.md#what-the-profile-stores) on, one tap plays a choice and a quick second tap on the same choice selects it.
 
-The setting can be updated using the header toggle or a row in Audio settings. Listen First can't be turned on while choice audio is off: tapping the toggle explains why, and the row in Audio settings is disabled with the reason shown.
+The header toggle or a row in Audio settings changes it. Listen First can't be turned on while choice audio is off: tapping the toggle explains why, and the Audio settings row is disabled with the reason shown.
 
 ## How it's stored
 
