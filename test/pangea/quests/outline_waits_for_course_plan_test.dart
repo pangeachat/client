@@ -338,7 +338,7 @@ void main() {
 
         loader.loadOutline('quest-1', courseRoomId: roomId);
         async.elapse(const Duration(seconds: 1));
-        putCopy(room, const {}, sender: kStudent);
+        putDamagedCopy(room);
         async.flushMicrotasks();
         expect(
           loader.questLoader.value,
@@ -395,7 +395,7 @@ void main() {
       fakeAsync((async) {
         final room = joinedCourse(roomId, withList: false);
         setPlan(room, 'quest-1');
-        putCopy(room, const {}, sender: kStudent);
+        putDamagedCopy(room);
         final loader = QuestObjectivesLoader(client: client);
 
         loader.loadOutline('quest-1', courseRoomId: roomId);

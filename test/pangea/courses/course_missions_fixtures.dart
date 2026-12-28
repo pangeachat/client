@@ -76,6 +76,10 @@ void putCopy(
   sender: sender,
 );
 
+/// Gives [room] a Can-Do list the app cannot read.
+void putDamagedCopy(Room room) =>
+    putState(room, PangeaEventTypes.courseMissions, {'version': 1});
+
 /// Gives [room] its own Can-Do list, as every course has one: a course without
 /// one shows no Can-Dos (client#9828). [missions] maps each Can-Do to its
 /// activity ids; an empty list shows the quest entry's activities. Sent by

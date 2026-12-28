@@ -128,9 +128,7 @@ class RoomSummaryResponse {
   final CoursePlanEvent? coursePlan;
 
   /// The course's own Can-Do list, as the room preview returns it to someone
-  /// who has not joined: projected, and with an empty list unless a course
-  /// admin sent it, so the server has already applied the check
-  /// [CourseMissionsRoomExtension.courseMissions] makes for members
+  /// who has not joined: projected, and empty when the app could not read it
   /// (synapse-pangea-chat room-preview.instructions.md). What a course
   /// preview shows in place of the plan's selection (client#9848); a course
   /// with no list it can read shows none (client#9828).
@@ -374,14 +372,12 @@ class RoomSummaryResponse {
       coursePlan = CoursePlanEvent.tryParse(coursePlanEntry);
     }
 
-    // The server returns every course's list, empty unless a course admin
-    // sent a list the app can read (synapse-pangea-chat#409), so any list
-    // here counts as the admin's.
+    // The server returns every course's list, empty unless the app can read
+    // it (synapse-pangea-chat#409).
     final courseListRules = coursePlan == null
         ? CourseListRules.none
         : CourseListRules.ofCourse(
             json[PangeaEventTypes.courseMissions]?['default']?['content'],
-            sentByAdmin: true,
           );
 
     final powerLevelsEntry =
