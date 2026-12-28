@@ -61,6 +61,7 @@ void main() {
       'analytics:grammar': l10n.grammar,
       'analytics:level': l10n.level,
       'analytics:vocab/deleted': l10n.deletedVocab,
+      'analytics:grammar/deleted': l10n.grammar,
     };
     for (final MapEntry(key: token, value: heading) in headings.entries) {
       expect(tabName(token), heading, reason: token);

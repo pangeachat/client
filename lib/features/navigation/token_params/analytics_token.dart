@@ -25,8 +25,13 @@ class AnalyticsTokenParam extends TokenParam {
   /// The visible heading of the page this param opens. The right-panel
   /// dispatcher names the panel's semantic group and its close button by it,
   /// so a screen reader hears the heading the page shows (#8729, #10338).
+  ///
+  /// Only the vocab tab has a deleted-words page; `/deleted` typed after
+  /// another tab still opens that tab.
   String title(BuildContext context) =>
-      deleted ? L10n.of(context).deletedVocab : subpage.tooltip(context);
+      deleted && subpage == ProgressIndicatorEnum.wordsUsed
+      ? L10n.of(context).deletedVocab
+      : subpage.tooltip(context);
 
   factory AnalyticsTokenParam.parse(String param) {
     final parts = param.split('/');
