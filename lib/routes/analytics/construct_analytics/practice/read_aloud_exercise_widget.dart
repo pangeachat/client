@@ -241,19 +241,15 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
         );
       } else if (tint != null) {
         spans.add(
-          WidgetSpan(
-            alignment: PlaceholderAlignment.baseline,
-            baseline: TextBaseline.alphabetic,
-            child: MediaQuery.withNoTextScaling(
-              child: exampleWordTint(
-                color: tint,
-                mark: missed
-                    ? ExampleWordMark.missed
-                    : heardNow
-                    ? ExampleWordMark.heard
-                    : ExampleWordMark.none,
-                child: Text(token.text.content, style: baseStyle),
-              ),
+          exampleWordWidgetSpan(
+            exampleWordTint(
+              color: tint,
+              mark: missed
+                  ? ExampleWordMark.missed
+                  : heardNow
+                  ? ExampleWordMark.heard
+                  : ExampleWordMark.none,
+              child: Text(token.text.content, style: baseStyle),
             ),
           ),
         );

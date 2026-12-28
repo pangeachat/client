@@ -188,15 +188,24 @@ class ExampleMessageWords extends StatelessWidget {
 InlineSpan exampleTargetSpan({
   required String slice,
   required TextStyle style,
-}) => WidgetSpan(
-  alignment: PlaceholderAlignment.middle,
-  // A WidgetSpan child is already scaled by its placeholder (#7719).
-  child: MediaQuery.withNoTextScaling(
-    child: TokenRenderingUtil.vocabHighlight(
-      highlight: true,
-      child: Text(slice, style: style.copyWith(fontWeight: FontWeight.bold)),
-    ),
+}) => exampleWordWidgetSpan(
+  TokenRenderingUtil.vocabHighlight(
+    highlight: true,
+    child: Text(slice, style: style.copyWith(fontWeight: FontWeight.bold)),
   ),
+);
+
+/// A word of an example that is drawn as a widget, set on the baseline of the
+/// sentence around it. The punctuation and spaces between the words are plain
+/// text, so a word placed by its box (its middle or its bottom) sits off
+/// their line by however much its box differs from theirs, and a bold word
+/// differs from a plain one (#10339).
+WidgetSpan exampleWordWidgetSpan(Widget child) => WidgetSpan(
+  alignment: PlaceholderAlignment.baseline,
+  baseline: TextBaseline.alphabetic,
+  // A WidgetSpan child is already scaled by its placeholder; scaling its
+  // text again squares the device text size (#7719).
+  child: MediaQuery.withNoTextScaling(child: child),
 );
 
 /// One word of a practice example, underlined as the chat underlines a word,
@@ -269,67 +278,59 @@ InlineSpan exampleWordSpan({
   ExampleWordMark mark = ExampleWordMark.none,
 }) {
   final linkAndKey = MatrixState.pAnyState.layerLinkAndKey(word.overlayId);
-  return WidgetSpan(
-    // The target's highlight box sits on the line as [exampleTargetSpan]'s.
-    alignment: word.isTarget
-        ? PlaceholderAlignment.middle
-        : PlaceholderAlignment.bottom,
-    // A WidgetSpan child is already scaled by its placeholder; scaling its
-    // text again squares the device text size (#7719).
-    child: MediaQuery.withNoTextScaling(
-      child: CompositedTransformTarget(
-        link: linkAndKey.link,
-        child: HoverBuilder(
-          // An InkWell, not a bare gesture, so the word takes keyboard focus,
-          // shows it, and opens on Enter or Space.
-          builder: (_, hovered) => Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              key: linkAndKey.key,
-              mouseCursor: SystemMouseCursors.click,
-              borderRadius: BorderRadius.circular(6.0),
-              splashFactory: NoSplash.splashFactory,
-              hoverColor: Colors.transparent,
-              highlightColor: Colors.transparent,
-              focusColor: Theme.of(context).colorScheme.primary.withAlpha(60),
-              onTap: () => _openWordCard(context, word, run, langCode),
-              child: ValueListenableBuilder<String?>(
-                valueListenable: _openExampleWord,
-                builder: (context, openWord, _) {
-                  final onPrimary = Theme.of(context).colorScheme.onPrimary;
-                  // Purple, except on the learner's own purple bubble, where
-                  // the bubble's text colour shows instead.
-                  final purple = style.color == onPrimary
-                      ? onPrimary
-                      : Theme.of(context).colorScheme.primary;
-                  final underline = UnderlineText(
-                    text: slice,
-                    style: word.isTarget
-                        ? style.copyWith(fontWeight: FontWeight.bold)
-                        : style,
-                    underlineColor: TokenRenderingUtil.underlineColor(
-                      context,
-                      purple.withAlpha(200),
-                      selected: openWord == word.overlayId,
-                      hovered: hovered,
-                      isNew: false,
-                    ),
+  return exampleWordWidgetSpan(
+    CompositedTransformTarget(
+      link: linkAndKey.link,
+      child: HoverBuilder(
+        // An InkWell, not a bare gesture, so the word takes keyboard focus,
+        // shows it, and opens on Enter or Space.
+        builder: (_, hovered) => Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            key: linkAndKey.key,
+            mouseCursor: SystemMouseCursors.click,
+            borderRadius: BorderRadius.circular(6.0),
+            splashFactory: NoSplash.splashFactory,
+            hoverColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            focusColor: Theme.of(context).colorScheme.primary.withAlpha(60),
+            onTap: () => _openWordCard(context, word, run, langCode),
+            child: ValueListenableBuilder<String?>(
+              valueListenable: _openExampleWord,
+              builder: (context, openWord, _) {
+                final onPrimary = Theme.of(context).colorScheme.onPrimary;
+                // Purple, except on the learner's own purple bubble, where
+                // the bubble's text colour shows instead.
+                final purple = style.color == onPrimary
+                    ? onPrimary
+                    : Theme.of(context).colorScheme.primary;
+                final underline = UnderlineText(
+                  text: slice,
+                  style: word.isTarget
+                      ? style.copyWith(fontWeight: FontWeight.bold)
+                      : style,
+                  underlineColor: TokenRenderingUtil.underlineColor(
+                    context,
+                    purple.withAlpha(200),
+                    selected: openWord == word.overlayId,
+                    hovered: hovered,
+                    isNew: false,
+                  ),
+                );
+                if (tint != null) {
+                  return exampleWordTint(
+                    color: tint,
+                    mark: mark,
+                    child: underline,
                   );
-                  if (tint != null) {
-                    return exampleWordTint(
-                      color: tint,
-                      mark: mark,
-                      child: underline,
-                    );
-                  }
-                  return word.isTarget
-                      ? TokenRenderingUtil.vocabHighlight(
-                          highlight: true,
-                          child: underline,
-                        )
-                      : underline;
-                },
-              ),
+                }
+                return word.isTarget
+                    ? TokenRenderingUtil.vocabHighlight(
+                        highlight: true,
+                        child: underline,
+                      )
+                    : underline;
+              },
             ),
           ),
         ),

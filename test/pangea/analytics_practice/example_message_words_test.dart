@@ -104,6 +104,25 @@ void main() {
     );
   });
 
+  testWidgets('every word sits on the baseline of the text around it', (
+    tester,
+  ) async {
+    // The words are widgets among plain punctuation and spaces. Placed by
+    // its box, the bold practised word sat lower than its sentence (#10339).
+    final spans = await _pumpSpans(tester, _info());
+
+    for (final span in spans.whereType<WidgetSpan>()) {
+      expect(span.alignment, PlaceholderAlignment.baseline);
+      expect(span.baseline, TextBaseline.alphabetic);
+    }
+    // Each word's widget reports its text's baseline, so none falls back to
+    // its box: the practised word starts level with the others.
+    double top(String word) =>
+        tester.getTopLeft(find.text(word, findRichText: true)).dy;
+    expect(top('gato'), top('el'));
+    expect(top('gato'), top('come'));
+  });
+
   testWidgets('a listening transcript highlights every word it asked for', (
     tester,
   ) async {
