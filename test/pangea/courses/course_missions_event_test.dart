@@ -34,8 +34,8 @@ import '../get_test_client.dart';
 import 'course_missions_fixtures.dart';
 
 /// The course's own copy (content-studio.instructions.md): parsed strictly,
-/// counted only when a course admin sent it, snapshotted from the shown list
-/// at creation, and applied to the course-scoped map's markers.
+/// snapshotted from the shown list at creation, and applied to the
+/// course-scoped map's markers.
 void main() {
   // ErrorHandler reads the app's lifecycle state for a timeout it reports.
   TestWidgetsFlutterBinding.ensureInitialized();
