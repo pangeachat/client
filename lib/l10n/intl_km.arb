@@ -2745,5 +2745,6 @@
     "emailLoadErrorBody": "ពិនិត្យមើលការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្តងទៀត។",
     "writingAssistanceChoicesDescription": "Pangea Chat មិនត្រឹមតែកែ ឬបកប្រែសាររបស់អ្នកទេ។ វាផ្ដល់ជម្រើសឱ្យអ្នក។ ជម្រើសខ្លះត្រឹមត្រូវ ខ្លះខុស ហើយជួនកាលមានជម្រើសត្រឹមត្រូវច្រើនជាងមួយ។",
     "translatingLabel": "កំពុងបកប្រែ…",
-    "contentByCreator": "ដោយ {name}"
+    "contentByCreator": "ដោយ {name}",
+    "turnPhoneUpright": "បង្វែរទូរសព្ទរបស់អ្នកឱ្យត្រង់ដើម្បីប្រើ Pangea Chat"
 }

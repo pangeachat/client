@@ -2745,5 +2745,6 @@
     "emailLoadErrorBody": "Kontrolléiert Är Verbindung a probéiert et nach eng Kéier.",
     "writingAssistanceChoicesDescription": "Pangea Chat korrigéiert oder iwwersetzt Är Noriicht net just. Et gëtt Iech Choixen. E puer si richteg an e puer si falsch, an heiansdo si méi wéi ee richteg.",
     "translatingLabel": "Iwwersetzen…",
-    "contentByCreator": "Vun {name}"
+    "contentByCreator": "Vun {name}",
+    "turnPhoneUpright": "Dréint ären Telefon oprecht fir Pangea Chat ze benotzen"
 }

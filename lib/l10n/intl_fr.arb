@@ -10447,5 +10447,6 @@
     "emailLoadErrorBody": "Vérifiez votre connexion et réessayez.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne se contente pas de corriger ou de traduire votre message. Il vous offre des choix. Certains sont corrects, d'autres non, et parfois plusieurs sont corrects.",
     "translatingLabel": "Traduction en cours…",
-    "contentByCreator": "Par {name}"
+    "contentByCreator": "Par {name}",
+    "turnPhoneUpright": "Mettez votre téléphone à la verticale pour utiliser Pangea Chat"
 }

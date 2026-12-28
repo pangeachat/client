@@ -10092,5 +10092,6 @@
     "emailLoadErrorBody": "Kontrollige oma ühendust ja proovige uuesti.",
     "writingAssistanceChoicesDescription": "Pangea Chat ei paranda ega tõlgi sinu sõnumit. See annab sulle valikuid. Mõned on õiged ja mõned valed ning mõnikord on õigeid rohkem kui üks.",
     "translatingLabel": "Tõlkimine…",
-    "contentByCreator": "Autor: {name}"
+    "contentByCreator": "Autor: {name}",
+    "turnPhoneUpright": "Pangea Chati kasutamiseks pööra telefon püstiasendisse"
 }

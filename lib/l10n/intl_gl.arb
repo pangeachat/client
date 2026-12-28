@@ -10095,5 +10095,6 @@
     "emailLoadErrorBody": "Comproba a túa conexión e téntao de novo.",
     "writingAssistanceChoicesDescription": "Pangea Chat non só corrixe ou traduce a túa mensaxe. Ofréceche opcións. Algunhas son correctas e outras incorrectas, e ás veces máis dunha é correcta.",
     "translatingLabel": "Traducindo…",
-    "contentByCreator": "Por {name}"
+    "contentByCreator": "Por {name}",
+    "turnPhoneUpright": "Pon o teléfono en vertical para usar Pangea Chat"
 }

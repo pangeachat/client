@@ -11066,5 +11066,6 @@
     "emailLoadErrorBody": "Проверьте соединение и повторите попытку.",
     "writingAssistanceChoicesDescription": "Pangea Chat не просто исправляет или переводит ваше сообщение. Он предлагает вам варианты. Некоторые из них правильные, некоторые — нет, а иногда правильных вариантов несколько.",
     "translatingLabel": "Перевод…",
-    "contentByCreator": "От {name}"
+    "contentByCreator": "От {name}",
+    "turnPhoneUpright": "Поверните телефон вертикально, чтобы использовать Pangea Chat"
 }

@@ -2745,5 +2745,6 @@
     "emailLoadErrorBody": "Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
     "writingAssistanceChoicesDescription": "Nid yw Pangea Chat yn cywiro nac yn cyfieithu eich neges yn unig. Mae'n rhoi dewisiadau i chi. Mae rhai'n gywir ac mae rhai'n anghywir, ac weithiau mae mwy nag un yn gywir.",
     "translatingLabel": "Yn cyfieithu…",
-    "contentByCreator": "Gan {name}"
+    "contentByCreator": "Gan {name}",
+    "turnPhoneUpright": "Trowch eich ffôn yn unionsyth i ddefnyddio Pangea Chat"
 }

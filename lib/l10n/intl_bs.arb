@@ -2745,5 +2745,6 @@
     "emailLoadErrorBody": "Provjerite vezu i pokušajte ponovo.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne ispravlja niti prevodi samo vašu poruku. Nudi vam izbore. Neki su tačni, neki pogrešni, a ponekad je više njih tačno.",
     "translatingLabel": "Prevođenje…",
-    "contentByCreator": "Od {name}"
+    "contentByCreator": "Od {name}",
+    "turnPhoneUpright": "Okrenite telefon uspravno da biste koristili Pangea Chat"
 }

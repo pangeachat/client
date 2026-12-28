@@ -10821,5 +10821,6 @@
     "emailLoadErrorBody": "Verificați conexiunea și încercați din nou.",
     "writingAssistanceChoicesDescription": "Pangea Chat nu doar îți corectează sau traduce mesajul. Îți oferă opțiuni. Unele sunt corecte, altele sunt greșite, iar uneori mai multe sunt corecte.",
     "translatingLabel": "Se traduce...",
-    "contentByCreator": "De {name}"
+    "contentByCreator": "De {name}",
+    "turnPhoneUpright": "Ține telefonul vertical pentru a folosi Pangea Chat"
 }

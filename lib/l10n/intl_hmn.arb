@@ -2745,5 +2745,6 @@
     "emailLoadErrorBody": "Kuaj koj qhov kev sib txuas thiab sim dua.",
     "writingAssistanceChoicesDescription": "Pangea Chat tsis yog kho los yog txhais koj cov lus xwb. Nws muab kev xaiv rau koj. Qee qhov yog lawm thiab qee qhov tsis yog, thiab qee zaum muaj ntau tshaj ib qhov yog.",
     "translatingLabel": "Tab tom txhais…",
-    "contentByCreator": "Los ntawm {name}"
+    "contentByCreator": "Los ntawm {name}",
+    "turnPhoneUpright": "Tig koj lub xov tooj ncaj nraim kom siv Pangea Chat"
 }

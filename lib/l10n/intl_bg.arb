@@ -2745,5 +2745,6 @@
     "emailLoadErrorBody": "Проверете връзката си и опитайте отново.",
     "writingAssistanceChoicesDescription": "Pangea Chat не просто коригира или превежда вашето съобщение. Той ви дава избор. Някои са правилни, а други грешни, а понякога повече от един са правилни.",
     "translatingLabel": "Превежда се…",
-    "contentByCreator": "От {name}"
+    "contentByCreator": "От {name}",
+    "turnPhoneUpright": "Завъртете телефона си вертикално, за да използвате Pangea Chat"
 }

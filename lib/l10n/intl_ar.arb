@@ -10398,5 +10398,6 @@
     "emailLoadErrorBody": "تحقق من اتصالك وحاول مرة أخرى.",
     "writingAssistanceChoicesDescription": "بانجيا شات لا يصحح رسالتك أو يترجمها فحسب، بل يمنحك خيارات. بعضها صحيح وبعضها خاطئ، وأحيانًا يكون أكثر من خيار واحد صحيحًا.",
     "translatingLabel": "جارٍ الترجمة…",
-    "contentByCreator": "بواسطة {name}"
+    "contentByCreator": "بواسطة {name}",
+    "turnPhoneUpright": "أدر هاتفك عموديًا لاستخدام Pangea Chat"
 }
