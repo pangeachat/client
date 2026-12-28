@@ -353,7 +353,7 @@ class _SpaceItem extends StatelessWidget {
     final displayname = space.getLocalizedDisplayname(
       MatrixLocals(L10n.of(context)),
     );
-    return CourseNumberBuilder(
+    return CourseNumberBuilder.single(
       course: space,
       builder: (context, number) => NaviRailItem(
         toolTip: displayname,

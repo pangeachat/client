@@ -58,6 +58,7 @@ class AddCourseTile extends StatelessWidget {
     // labeled button node, so their state rides the tile label as well — the
     // same way `invited` does — rather than relying on the nested node being
     // announced. An invited tile already says so, and its number says no more.
+    // The avatar's own badge is kept out of the label for the same reason.
     final label = [
       courseLabel,
       if (content.isAdmin) L10n.of(context).admin,
@@ -106,12 +107,14 @@ class AddCourseTile extends StatelessWidget {
                 Row(
                   spacing: 12.0,
                   children: [
-                    CourseAvatar(
-                      avatar: content.imageUrl,
-                      courseId: content.courseId,
-                      displayname: title,
-                      size: 48.0,
-                      number: courseNumber,
+                    ExcludeSemantics(
+                      child: CourseAvatar(
+                        avatar: content.imageUrl,
+                        courseId: content.courseId,
+                        displayname: title,
+                        size: 48.0,
+                        number: courseNumber,
+                      ),
                     ),
                     Expanded(
                       child: Column(

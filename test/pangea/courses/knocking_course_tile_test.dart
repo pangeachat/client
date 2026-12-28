@@ -65,6 +65,17 @@ void main() {
       client: client,
       membership: Membership.join,
     );
+    // The course's number is counted for the account's courses: the spaces
+    // among its rooms.
+    room.setState(
+      StrippedStateEvent(
+        type: EventTypes.RoomCreate,
+        content: {'type': RoomCreationTypes.mSpace},
+        stateKey: '',
+        senderId: userId,
+      ),
+    );
+    client.rooms.add(room);
     room.setState(
       Event(
         type: EventTypes.RoomPowerLevels,

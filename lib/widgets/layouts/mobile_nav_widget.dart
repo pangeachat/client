@@ -931,21 +931,26 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                                       ),
                                     ),
                                     if (widget.showCoursesItem)
-                                      _withCoursesBadge(
-                                        _RailButton(
-                                          icon: Icons.map_outlined,
-                                          selectedIcon: Icons.map,
-                                          // The specific course's highlight (the
-                                          // shortcut) outranks the section icon.
-                                          selected:
-                                              widget.activeSection ==
-                                                  AppSection.courses &&
-                                              !widget.courseShortcutSelected,
-                                          tooltip: l10n.courses,
-                                          tutorialTargetId:
-                                              TutorialTargetIds.navCourses,
-                                          onTap: () => _onRailItemTap(
-                                            AppSection.courses,
+                                      // One node, so the course's number is
+                                      // read with the button it sits on and
+                                      // not with the bar.
+                                      MergeSemantics(
+                                        child: _withCoursesBadge(
+                                          _RailButton(
+                                            icon: Icons.map_outlined,
+                                            selectedIcon: Icons.map,
+                                            // The specific course's highlight (the
+                                            // shortcut) outranks the section icon.
+                                            selected:
+                                                widget.activeSection ==
+                                                    AppSection.courses &&
+                                                !widget.courseShortcutSelected,
+                                            tooltip: l10n.courses,
+                                            tutorialTargetId:
+                                                TutorialTargetIds.navCourses,
+                                            onTap: () => _onRailItemTap(
+                                              AppSection.courses,
+                                            ),
                                           ),
                                         ),
                                       ),

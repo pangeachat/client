@@ -1217,15 +1217,13 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
               stream: client.onSync.stream
                   .where((s) => s.hasRoomUpdate)
                   .rateLimit(const Duration(seconds: 1)),
-              builder: (context, _) => CourseNumberSumBuilder(
-                courses: client
-                    .sortedCourses(l10n)
-                    .where(
-                      (course) =>
-                          course.id != shortcutCourse?.id &&
-                          course.id != second?.id,
-                    )
-                    .toList(),
+              builder: (context, _) => CourseNumberBuilder(
+                client: client,
+                courses: coursesWithoutBarSlot(
+                  client,
+                  l10n,
+                  activeSpaceId: activeSpaceId,
+                ),
                 builder: (context, number) => CourseNumberBadge(
                   number: number,
                   // The unread badge's position on the sibling Chats tab —
@@ -1441,6 +1439,23 @@ Room? courseBarShortcutCourse(
 Room? courseBarSecondCourse(Client client, L10n l10n) =>
     _coursesInOwnBarSlots(client, l10n).elementAtOrNull(1);
 
+/// The courses of the Courses list that the phone bar gives no slot of its
+/// own: the Courses item carries their numbers.
+List<Room> coursesWithoutBarSlot(
+  Client client,
+  L10n l10n, {
+  required String? activeSpaceId,
+}) {
+  final inSlots = {
+    courseBarShortcutCourse(client, l10n, activeSpaceId: activeSpaceId)?.id,
+    courseBarSecondCourse(client, l10n)?.id,
+  };
+  return client
+      .sortedCourses(l10n)
+      .where((course) => !inSlots.contains(course.id))
+      .toList();
+}
+
 /// What the bar's course slots render, as one comparable string: the shortcut,
 /// the second course, and whether an invitation waits, which keeps the
 /// Courses item. The sync-driven rebuild in [_MobileNavLayerState] fires when
@@ -1465,7 +1480,7 @@ class _CourseSlotAvatar extends StatelessWidget {
   const _CourseSlotAvatar({required this.course});
 
   @override
-  Widget build(BuildContext context) => CourseNumberBuilder(
+  Widget build(BuildContext context) => CourseNumberBuilder.single(
     course: course,
     builder: (context, number) => CourseAvatar(
       avatar: course.avatar,

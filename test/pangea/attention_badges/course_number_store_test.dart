@@ -1,0 +1,306 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import 'package:badges/badges.dart' as b;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:matrix/matrix.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import 'package:fluffychat/features/attention_badges/course_number_badge.dart';
+import 'package:fluffychat/features/attention_badges/course_number_store.dart';
+import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
+import 'package:fluffychat/pangea/spaces/space_constants.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/course_ping_constants.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
+import '../get_test_client.dart';
+
+/// #10323 — a course's picture carries one number: what waits in that course.
+/// Which pings are unread is covered in `unread_course_pings_test.dart`; here,
+/// the sum, that it follows the account's updates, and the badge.
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  sqfliteFfiInit();
+
+  late Client client;
+  late CourseNumberStore store;
+  var notified = 0;
+  void onChange() => notified++;
+
+  const teacherId = '@teacher:fakeServer.notExisting';
+
+  // sqflite's ':memory:' database is shared process-wide, so rows outlive a
+  // client. Fresh event ids per test keep handleSync from deduping against an
+  // earlier test's copy.
+  var testCounter = 0;
+
+  setUpAll(() async {
+    // Who counts as a course admin leaves the bot out, by its name from the
+    // environment; initialize dotenv inline so no real `.env` is needed. The
+    // name is read through a GetStorage box, which needs path_provider.
+    dotenv.testLoad(fileInput: 'BOT_NAME=@bot:example.org');
+    final tempDir = await Directory.systemTemp.createTemp('course_number');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (methodCall) async => tempDir.path,
+        );
+    await GetStorage.init('env_override');
+  });
+
+  setUp(() async {
+    client = await getTestClient();
+    FakeMatrixApi.client = client;
+    store = CourseNumberStore.of(client);
+    notified = 0;
+    testCounter++;
+  });
+  tearDown(() async {
+    store.removeListener(onChange);
+    // Let a read still running finish before the database closes.
+    await store.refresh();
+    await client.dispose();
+  });
+
+  /// Starts the store watching, and waits for its first read.
+  Future<void> watch() async {
+    store.addListener(onChange);
+    await store.refresh();
+  }
+
+  StrippedStateEvent state(
+    String type,
+    Map<String, Object?> content, {
+    String stateKey = '',
+    String? senderId,
+  }) => StrippedStateEvent(
+    type: type,
+    content: content,
+    stateKey: stateKey,
+    senderId: senderId ?? client.userID!,
+  );
+
+  /// A course with [teacherId] as an admin beside the viewer.
+  Room course(
+    String id, {
+    Membership membership = Membership.join,
+    int ownPowerLevel = 0,
+    List<String> knocking = const [],
+  }) {
+    final room = Room(id: id, client: client, membership: membership);
+    room.setState(
+      state(EventTypes.RoomCreate, {'type': RoomCreationTypes.mSpace}),
+    );
+    room.setState(
+      state(EventTypes.RoomPowerLevels, {
+        ...RoomDefaults.defaultPowerLevelsContent(),
+        'users': {
+          client.userID!: ownPowerLevel,
+          teacherId: SpaceConstants.powerLevelOfAdmin,
+        },
+      }),
+    );
+    for (final userId in knocking) {
+      room.setState(
+        state(
+          EventTypes.RoomMember,
+          {'membership': 'knock'},
+          stateKey: userId,
+          senderId: userId,
+        ),
+      );
+    }
+    client.rooms.add(room);
+    return room;
+  }
+
+  /// One of the viewer's analytics rooms, with [teacherId]'s request for
+  /// [course] on its record.
+  void analyticsRoomAskedFor(Room course, String id) {
+    final room = Room(id: id, client: client, membership: Membership.join);
+    room.setState(
+      state(EventTypes.RoomCreate, {
+        'type': PangeaRoomTypes.analytics,
+        'creator': client.userID,
+      }),
+    );
+    room.setState(
+      state(PangeaEventTypes.courseShare, {
+        'asked': [teacherId],
+      }, stateKey: course.id),
+    );
+    client.rooms.add(room);
+  }
+
+  /// A coursemate's ping for [session] arrives in [course], as a sync brings
+  /// it.
+  Future<void> pingArrives(Room course, String session, {required int day}) =>
+      syncAndRefresh(
+        course,
+        JoinedRoomUpdate(
+          timeline: TimelineUpdate(
+            events: [
+              MatrixEvent(
+                eventId: '\$ping$day-$testCounter:example.com',
+                type: EventTypes.Message,
+                content: {
+                  'msgtype': MessageTypes.Text,
+                  'body': 'join my activity!',
+                  CoursePingConstants.coursePingRoomId: session,
+                  CoursePingConstants.coursePingActivityId: 'activity-1',
+                },
+                senderId: '@other:example.com',
+                originServerTs: DateTime.utc(2026, 1, day),
+              ),
+            ],
+          ),
+        ),
+      );
+
+  test('a course with nothing waiting has no number', () async {
+    final quiet = course('!quiet$testCounter:x');
+    await watch();
+
+    expect(store.numberOf(quiet), 0);
+  });
+
+  test('an invitation to the course is 1', () async {
+    final invited = course(
+      '!invited$testCounter:x',
+      membership: Membership.invite,
+    );
+    await watch();
+
+    expect(store.numberOf(invited), 1);
+  });
+
+  test('each person asking to join counts, for an admin only', () async {
+    const knocking = ['@a:x', '@b:x'];
+    final admin = course(
+      '!admin$testCounter:x',
+      ownPowerLevel: SpaceConstants.powerLevelOfAdmin,
+      knocking: knocking,
+    );
+    final member = course('!member$testCounter:x', knocking: knocking);
+    await watch();
+
+    expect(store.numberOf(admin), 2);
+    expect(store.numberOf(member), 0);
+  });
+
+  test('an admin asking for analytics counts once, for their course', () async {
+    final asked = course('!asked$testCounter:x');
+    final other = course('!other$testCounter:x');
+    analyticsRoomAskedFor(asked, '!analyticsEs$testCounter:x');
+    analyticsRoomAskedFor(asked, '!analyticsFr$testCounter:x');
+    await watch();
+
+    expect(store.numberOf(asked), 1);
+    expect(store.numberOf(other), 0);
+  });
+
+  test('a ping and an analytics request in one course make 2', () async {
+    final busy = course('!busy$testCounter:x');
+    analyticsRoomAskedFor(busy, '!analytics$testCounter:x');
+    await watch();
+    expect(store.numberOf(busy), 1);
+
+    await pingArrives(busy, '!session:x', day: 2);
+
+    expect(store.numberOf(busy), 2);
+    expect(notified, greaterThan(0), reason: 'the badges rebuild');
+  });
+
+  test('pings for two sessions count 2; a repeat for one does not', () async {
+    final pinged = course('!pinged$testCounter:x');
+    await watch();
+
+    await pingArrives(pinged, '!a:x', day: 2);
+    await pingArrives(pinged, '!a:x', day: 3);
+    expect(store.numberOf(pinged), 1);
+
+    await pingArrives(pinged, '!b:x', day: 4);
+    expect(store.numberOf(pinged), 2);
+  });
+
+  test('an answered request leaves the number', () async {
+    final asked = course('!answered$testCounter:x');
+    final analyticsId = '!analyticsAnswered$testCounter:x';
+    analyticsRoomAskedFor(asked, analyticsId);
+    await watch();
+    expect(store.numberOf(asked), 1);
+
+    // Sharing with the course ends every request for it.
+    client
+        .getRoomById(analyticsId)!
+        .setState(
+          state(PangeaEventTypes.courseShare, {
+            'by': client.userID,
+          }, stateKey: asked.id),
+        );
+    await store.refresh();
+
+    expect(store.numberOf(asked), 0);
+  });
+
+  test('an icon for several courses carries their sum', () async {
+    final courses = [
+      course('!sumInvited$testCounter:x', membership: Membership.invite),
+      course('!sumQuiet$testCounter:x'),
+      course(
+        '!sumAdmin$testCounter:x',
+        ownPowerLevel: SpaceConstants.powerLevelOfAdmin,
+        knocking: const ['@a:x'],
+      ),
+    ];
+    await watch();
+
+    expect(store.sumOf(courses), 2);
+    expect(store.sumOf(const []), 0);
+  });
+
+  group('the badge', () {
+    Future<b.Badge> pumpBadge(WidgetTester tester, int number) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: CourseNumberBadge(number: number, child: const SizedBox()),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return tester.widget<b.Badge>(find.byType(b.Badge));
+    }
+
+    testWidgets('shows the number', (tester) async {
+      expect((await pumpBadge(tester, 2)).showBadge, isTrue);
+      expect(find.text('2'), findsOneWidget);
+    });
+
+    testWidgets('is not drawn at zero', (tester) async {
+      expect((await pumpBadge(tester, 0)).showBadge, isFalse);
+    });
+  });
+}
+
+/// Applies [update] to [course] as a sync would, tells the client's listeners
+/// and waits for the store to have read it. `handleSync` alone does not
+/// announce the update.
+Future<void> syncAndRefresh(Room course, JoinedRoomUpdate update) async {
+  final client = course.client;
+  final sync = SyncUpdate(
+    nextBatch: 'batch${update.hashCode}',
+    rooms: RoomsUpdate(join: {course.id: update}),
+  );
+  await client.handleSync(sync);
+  client.onSync.add(sync);
+  await Future<void>.delayed(Duration.zero);
+  await CourseNumberStore.of(client).refresh();
+}

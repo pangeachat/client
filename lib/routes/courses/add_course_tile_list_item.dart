@@ -30,7 +30,7 @@ class AddCourseTileListItem extends StatelessWidget {
       return AddCourseTile(content: content, onTap: onTap, rovingId: rovingId);
     }
 
-    return CourseNumberBuilder(
+    return CourseNumberBuilder.single(
       course: space,
       builder: (context, number) => AddCourseTile(
         content: content,

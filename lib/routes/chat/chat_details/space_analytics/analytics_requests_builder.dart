@@ -94,13 +94,7 @@ class AnalyticsRequestsBuilderState extends State<AnalyticsRequestsBuilder> {
     try {
       await Future.wait(
         analyticsRooms.map((analyticsRoom) async {
-          // The records: not among the state every room loads at the start.
-          await analyticsRoom.postLoad();
-          await analyticsRoom.requestParticipants(
-            [Membership.join, Membership.invite, Membership.knock],
-            false,
-            true,
-          );
+          await analyticsRoom.loadAnalyticsRequests();
           await Future.wait(
             analyticsRoom
                 .askedOnRecordFor(course)
