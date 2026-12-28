@@ -171,10 +171,11 @@ class _CourseOverviewState extends State<CourseOverview> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   // The course description leads the page (#8357 review
-                  // feedback), with the language and level chips directly
-                  // below it. No activity count here (#9390): beside the star
-                  // total below it read as a completion requirement, and the
-                  // star total alone is the course goal.
+                  // feedback). The language and level chips show only until
+                  // the viewer has joined: a member chose the course knowing
+                  // both, and the line crowded the top of the page. No
+                  // activity count (#9390): beside the star total below it
+                  // read as a completion requirement.
                   if (room.topic.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 12.0),
@@ -183,7 +184,8 @@ class _CourseOverviewState extends State<CourseOverview> {
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ),
-                  if (room.coursePlan != null)
+                  if (room.coursePlan != null &&
+                      room.membership != Membership.join)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 12.0),
                       child: CourseInfoChips(
