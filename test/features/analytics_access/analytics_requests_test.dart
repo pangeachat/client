@@ -272,11 +272,15 @@ void main() {
   });
 
   testWidgets(
-    'a request sits under a ping, and Review is reached by keyboard',
+    'a request sits under a ping and over a request to join, and Review is '
+    'reached by keyboard',
     (tester) async {
       addTearDown(() => CoursePingBadgeCache.instance.value = null);
       await tester.runAsync(() async {
-        await course(courseA);
+        // The student is an admin too here, so a request to join shows as
+        // well.
+        await course(courseA, admins: [teacher, student]);
+        await sync(courseA, [member('@asking:example.org', 'knock')]);
         await analyticsRoom([
           record(courseA, {
             'asked': [teacher],
@@ -295,6 +299,10 @@ void main() {
       expect(
         tester.getTopLeft(find.text(l10n.join)).dy,
         lessThan(tester.getTopLeft(find.text(l10n.reviewRequest)).dy),
+      );
+      expect(
+        tester.getTopLeft(find.text(l10n.reviewRequest)).dy,
+        lessThan(tester.getTopLeft(find.text(l10n.approve)).dy),
       );
 
       // The rows are one Tab stop: Tab lands on Join, Down moves to Review.

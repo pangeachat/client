@@ -124,6 +124,9 @@ class CourseCatchUp extends StatelessWidget {
 class _CatchUpRow extends StatelessWidget {
   static const double avatarSize = 34.0;
 
+  /// The most of a row's width its button may take.
+  static const double maxActionWidthFraction = 0.45;
+
   final Widget leading;
   final String title;
   final String subtitle;
@@ -154,43 +157,57 @@ class _CatchUpRow extends StatelessWidget {
           color: theme.pangea.goldFixedDim.withAlpha(30),
           borderRadius: BorderRadius.circular(AppConfig.borderRadius),
         ),
-        child: Row(
-          children: [
-            leading,
-            const SizedBox(width: 10.0),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                  Text(
-                    subtitle,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+        child: LayoutBuilder(
+          builder: (context, constraints) => Row(
+            children: [
+              leading,
+              const SizedBox(width: 10.0),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodyMedium,
                     ),
+                    Text(
+                      subtitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10.0),
+              // A Row lays its button out first, at the label's full width. A
+              // long word at a large text size would leave the row's text
+              // nothing, so the button is capped and its label wraps instead.
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: constraints.maxWidth * maxActionWidthFraction,
+                ),
+                child: FilledButton.tonal(
+                  focusNode: RovingFocusGroup.nodeOf(context, actionRovingId),
+                  onPressed: onAction,
+                  style: FilledButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
                   ),
-                ],
+                  // Several rows carry the same word, so the spoken name starts
+                  // with the visible label and adds whose row it is.
+                  child: Text(
+                    actionLabel,
+                    semanticsLabel: '$actionLabel: $title',
+                    textAlign: TextAlign.center,
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(width: 10.0),
-            FilledButton.tonal(
-              focusNode: RovingFocusGroup.nodeOf(context, actionRovingId),
-              onPressed: onAction,
-              style: FilledButton.styleFrom(
-                visualDensity: VisualDensity.compact,
-              ),
-              // Several rows carry the same word, so the spoken name starts
-              // with the visible label and adds whose row it is.
-              child: Text(actionLabel, semanticsLabel: '$actionLabel: $title'),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

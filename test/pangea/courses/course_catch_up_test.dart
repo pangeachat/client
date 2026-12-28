@@ -373,14 +373,15 @@ void main() {
   ) async {
     final room = courseRoom(knockers: 3);
     final l10n = await pumpCatchUp(tester, room);
-    final lastRowTop = tester.getTopLeft(find.text('Knocker 2')).dy;
+    final firstRowTop = tester.getTopLeft(find.text(knockerName)).dy;
     final secondRowTop = tester.getTopLeft(find.text('Knocker 1')).dy;
 
-    // The last person is let in: an approval turns the knock into an invite.
+    // The middle person is let in: an approval turns the knock into an
+    // invite.
     final answered = Event(
       type: EventTypes.RoomMember,
-      content: {'membership': 'invite', 'displayname': 'Knocker 2'},
-      stateKey: '@knocker2:fakeServer.notExisting',
+      content: {'membership': 'invite', 'displayname': 'Knocker 1'},
+      stateKey: '@knocker1:fakeServer.notExisting',
       senderId: userId,
       eventId: '\$answered',
       originServerTs: DateTime.now(),
@@ -391,28 +392,35 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     await tester.pump();
 
-    expect(find.text('Knocker 2'), findsNothing);
+    // The row above has not moved, and the one below has taken the gap.
+    expect(find.text('Knocker 1'), findsNothing);
     expect(find.text(l10n.approve), findsNWidgets(2));
-    expect(tester.getTopLeft(find.text('Knocker 1')).dy, secondRowTop);
-    expect(secondRowTop, lessThan(lastRowTop));
+    expect(tester.getTopLeft(find.text(knockerName)).dy, firstRowTop);
+    expect(tester.getTopLeft(find.text('Knocker 2')).dy, secondRowTop);
   });
 
-  testWidgets('the rows fit a narrow screen at large text sizes', (
-    tester,
-  ) async {
-    // A RenderFlex overflow throws in tests, so this fails loudly if a row's
-    // text ever stops yielding to its button.
-    pingCourse();
-    final l10n = await pumpCatchUp(
+  // A RenderFlex overflow throws in tests, so this fails loudly if a row's
+  // text ever stops yielding to its button. 288 is a 320 screen less the
+  // page's side padding; 200 stands in for a language with long button words,
+  // where the button would take the whole row if nothing capped it.
+  for (final width in const [288.0, 200.0]) {
+    testWidgets('the rows fit ${width.round()} wide at large text sizes', (
       tester,
-      courseRoom(knockers: 2),
-      width: 320,
-      textScale: 2.0,
-    );
+    ) async {
+      pingCourse();
+      final l10n = await pumpCatchUp(
+        tester,
+        courseRoom(knockers: 2),
+        width: width,
+        textScale: 2.0,
+      );
 
-    expect(tester.takeException(), isNull);
-    expect(find.text(l10n.approve), findsNWidgets(2));
-  });
+      expect(tester.takeException(), isNull);
+      expect(find.text(l10n.approve), findsNWidgets(2));
+      // The button leaves the row's text room to be read.
+      expect(tester.getSize(find.text(knockerName)).width, greaterThan(40));
+    });
+  }
 
   // The rows have no fixed count, so they are one Tab stop: the arrow keys
   // walk every control in reading order, across the kinds of row
@@ -443,6 +451,14 @@ void main() {
     // Tab lands on the first row's button.
     await press(LogicalKeyboardKey.tab);
     expect(focusedLabel(), '${l10n.join}: ${l10n.pingedActivity}');
+
+    // Each row is an item of its own, read with its own text.
+    final spoken = tester.semantics
+        .simulatedAccessibilityTraversal()
+        .map((n) => n.getSemanticsData().label)
+        .toList();
+    printOnFailure('$spoken');
+    expect(spoken, contains('$knockerName\n${l10n.knocking}'));
 
     // Down walks on into the requests to join: avatar, then Approve, per row.
     await press(LogicalKeyboardKey.arrowDown);
