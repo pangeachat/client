@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-28 13:37:29.875144",
+    "@@last_modified": "2026-12-28 16:08:04.271281",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Ionnsachadh",
     "showMore": "Seall barrachd",
     "showLess": "Seall nas lugha",
-    "countNewMessages": "{count, plural, =1{1 teachdaireachd ùr} other{{count} teachdaireachdan ùra}}",
-    "markAllRead": "Comharraich na h-uile mar a chaidh a leughadh",
-    "usersAreTryingToJoinCourse": "Tha luchd-cleachdaidh a' feuchainn ris a' chùrsa agad a dhol a-steach",
-    "denyAllUsers": "Diùlt a h-uile neach-cleachdaidh",
-    "denyAllKnocksDescription": "Thèid na cleachdaichean seo a dhiùltadh bhon chùrsa. Faodaidh iad feuchainn ri dhol a-steach a-rithist aig àm sam bith.",
     "courseNameHint": "Ainm a' chùrsa",
     "typeCourseCodeToConfirm": "Gus dearbhadh, sgrìobh an còd cùrsa {code} gu h-ìosal.",
     "typeCourseNameToConfirm": "Gus dearbhadh, sgrìobh ainm a' chùrsa {name} gu h-ìosal.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Tionndaidh am fòn agad gu dìreach gus Pangea Chat a chleachdadh",
     "protectedNowManages": "Tha {course} a-nis a’ stiùireadh do chunntais",
     "protectedNowManagesWho": "Rinn {teacher} cùrsa Dìonta dheth. Bidh na tidsearan aige a’ co-dhùnadh dè as urrainn dhut a dhèanamh taobh a-muigh a’ chùrsa, agus is iadsan a-mhàin as urrainn do cheumnachadh.",
-    "protectedAlsoManagedBy": "Tha do chunntas cuideachd air a stiùireadh le {courses}. Far a bheil na roghainnean aca eadar-dhealaichte, bidh an tè as cruaidhe a’ buntainn."
+    "protectedAlsoManagedBy": "Tha do chunntas cuideachd air a stiùireadh le {courses}. Far a bheil na roghainnean aca eadar-dhealaichte, bidh an tè as cruaidhe a’ buntainn.",
+    "reviewRequest": "Dèan lèirmheas"
 }

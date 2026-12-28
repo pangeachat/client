@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-28 13:37:29.476196",
+    "@@last_modified": "2026-12-28 16:08:03.725927",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -9423,11 +9423,6 @@
     "courseSectionLearning": "Ikaskuntza",
     "showMore": "Gehiago erakutsi",
     "showLess": "Gutxiago erakutsi",
-    "countNewMessages": "{count, plural, =1{mezu berri 1} other{{count} mezu berri}}",
-    "markAllRead": "Denak irakurritako gisa markatu",
-    "usersAreTryingToJoinCourse": "Erabiltzaileak zure ikastarora sartzen saiatzen ari dira",
-    "denyAllUsers": "Ukatu erabiltzaile guztiei",
-    "denyAllKnocksDescription": "Erabiltzaile hauek ikastarotik baztertuko dira. Edonoiz saia daitezke berriro sartzen.",
     "courseNameHint": "Ikastaroaren izena",
     "typeCourseCodeToConfirm": "Berresteko, idatzi {code} ikastaro-kodea behean.",
     "typeCourseNameToConfirm": "Berresteko, idatzi {name} ikastaroaren izena behean.",
@@ -10097,5 +10092,6 @@
     "turnPhoneUpright": "Jarri telefonoa zutik Pangea Chat erabiltzeko",
     "protectedNowManages": "{course} ikastaroak kudeatzen du orain zure kontua",
     "protectedNowManagesWho": "{teacher} irakasleak babestutako ikastaro bat bihurtu du. Bere irakasleek erabakitzen dute zer egin dezakezun ikastarotik kanpo, eta beraiek bakarrik graduatu zaitzakete.",
-    "protectedAlsoManagedBy": "Zure kontua {courses} ikastaroek ere kudeatzen dute. Haien ezarpenak desberdinak direnean, zorrotzena aplikatuko da."
+    "protectedAlsoManagedBy": "Zure kontua {courses} ikastaroek ere kudeatzen dute. Haien ezarpenak desberdinak direnean, zorrotzena aplikatuko da.",
+    "reviewRequest": "Berrikusi"
 }

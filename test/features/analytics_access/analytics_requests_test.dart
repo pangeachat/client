@@ -212,7 +212,7 @@ void main() {
     required bool allow,
   }) async {
     final l10n = await openCourse(tester, id);
-    await tester.tap(find.text(l10n.adminRequestedAccess).first);
+    await tester.tap(find.text(l10n.reviewRequest).first);
     await settle(tester);
     await tester.tap(find.text(allow ? l10n.allow : l10n.deny));
     await settle(tester);

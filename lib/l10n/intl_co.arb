@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-28 13:37:28.073966",
+    "@@last_modified": "2026-12-28 16:08:03.169951",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Amparera",
     "showMore": "Mostra di più",
     "showLess": "Mostra di menu",
-    "countNewMessages": "{count, plural, =1{1 novu messagiu} other{{count} novi messaghji}}",
-    "markAllRead": "Marcà tuttu cum'è lettu",
-    "usersAreTryingToJoinCourse": "L'utilizatori cercanu à unisce si à u vostru corsu",
-    "denyAllUsers": "Ricusà tutti l'utilizatori",
-    "denyAllKnocksDescription": "Questi utilizatori seranu ricusati da u corsu. Puderanu pruvà à unisce si di novu in ogni mumentu.",
     "courseNameHint": "Nome di u corsu",
     "typeCourseCodeToConfirm": "Per cunfirmà, scrivite u codice di u corsu {code} quì sottu.",
     "typeCourseNameToConfirm": "Per cunfirmà, scrivite u nome di u corsu {name} quì sottu.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Girate u vostru telefunu in verticale per aduprà Pangea Chat",
     "protectedNowManages": "{course} gestisce avà u vostru contu",
     "protectedNowManagesWho": "{teacher} l'hà fattu un corsu Prutettu. I so prufessori decidenu ciò chì pudete fà fora di u corsu, è solu elli ponu diplomà vi.",
-    "protectedAlsoManagedBy": "U vostru contu hè ancu gestitu da {courses}. Induve i so paràmetri differenu, quellu più strettu s'applica."
+    "protectedAlsoManagedBy": "U vostru contu hè ancu gestitu da {courses}. Induve i so paràmetri differenu, quellu più strettu s'applica.",
+    "reviewRequest": "Vede"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-28 13:37:40.475952",
+    "@@last_modified": "2026-12-28 16:08:12.311043",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "לערנונג",
     "showMore": "ווייַזן מער",
     "showLess": "ווייַזן ווייניקער",
-    "countNewMessages": "{count, plural, =1{1 נייַע אָנזאָג} other{{count} נייַע אַרטיקלען}}",
-    "markAllRead": "מאַרקירן אַלע געלייענט",
-    "usersAreTryingToJoinCourse": "באַניצערס פּרוּוון זיך צו פֿאַרבינדן צו דיין קורס",
-    "denyAllUsers": "אָפּזאָגן אַלע באַניצערס",
-    "denyAllKnocksDescription": "די באַניצערס וועלן ווערן אָפּגעוואָרפן פֿונעם קורס. זיי קענען פּרוּוון זיך ווידער צו פֿאַרבינדן אין יעדן צייט.",
     "courseNameHint": "קאָרס נאָמען",
     "typeCourseCodeToConfirm": "צו באַשטעטיקן, טיפּ די קאָרס קאָד {code} אונטן.",
     "typeCourseNameToConfirm": "צו באַשטעטיקן, טיפּ די קאָרס נאָמען {name} אונטן.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "האַלט דײַן טעלעפֿאָן גלײַך אויף צו ניצן Pangea Chat",
     "protectedNowManages": "{course} פארוואלטעט איצט אייער קאנטע",
     "protectedNowManagesWho": "{teacher} האט עס געמאכט א באשיצטע קורס. אירע לערערס באשליסן וואס איר קענט טון אויסער די קורס, און נאר זיי קענען אייך גראדואירן.",
-    "protectedAlsoManagedBy": "אייער קאנטע ווערט אויך פארוואלטעט דורך {courses}. וואו זייערע איינשטעלונגען זענען אנדערש, גילט די שטרענגערע."
+    "protectedAlsoManagedBy": "אייער קאנטע ווערט אויך פארוואלטעט דורך {courses}. וואו זייערע איינשטעלונגען זענען אנדערש, גילט די שטרענגערע.",
+    "reviewRequest": "איבערקוקן"
 }

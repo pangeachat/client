@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-28 13:37:35.591583",
+    "@@last_modified": "2026-12-28 16:08:10.098836",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "তম্বিরি",
     "showMore": "ಹೆಚ್ಚು ತಾನು",
     "showLess": "ಕಮ್ಮಿ ತಾನು",
-    "countNewMessages": "{count, plural, =1{1 অহোংবা পাও} other{{count} অহোংবা পাও}}",
-    "markAllRead": "পুম্নমক পাজরে হায়না থম্নবা",
-    "usersAreTryingToJoinCourse": "ꯁꯤꯟꯅꯔꯤꯕꯁꯤꯡꯅ ꯅꯍꯥꯛꯀꯤ ꯀꯣꯔꯁ ꯀꯥꯟꯅꯕꯥ ꯍꯣꯠꯅꯔꯤ",
-    "denyAllUsers": "ꯁꯤꯟꯅꯔꯤꯕꯁꯤꯡ ꯄꯨꯝꯅꯃꯛ ꯀꯥꯟꯅꯕꯥ ꯌꯥꯔꯣꯏꯗꯕꯥ",
-    "denyAllKnocksDescription": "ꯁꯤꯟꯅꯔꯤꯕꯁꯤꯡ ꯑꯁꯤ ꯀꯣꯔꯁ ꯑꯁꯤꯗꯒꯤ ꯀꯥꯟꯅꯕꯥ ꯌꯥꯔꯣꯏꯗꯕꯥ꯫ ꯃꯈꯣꯌꯅ ꯀꯔꯤꯒꯨꯝꯕ ꯃꯇꯝ ꯑꯃꯗ ꯑꯃꯨꯛ ꯍꯟꯅ ꯀꯥꯟꯅꯕꯥ ꯍꯣꯠꯅꯕ ꯌꯥꯏ꯫",
     "courseNameHint": "কোর্স মমিং",
     "typeCourseCodeToConfirm": "কনফর্ম তৌনবা, মখাদা কোর্স কোড {code} অসি টাইপ তৌবীয়ু।",
     "typeCourseNameToConfirm": "কনফর্ম তৌনবা, মখাদা কোর্স মমিং {name} অসি টাইপ তৌবীয়ু।",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Pangea Chat sijinaba ngamna phone upright tou",
     "protectedNowManages": "{course} na nangthougi account manage touri",
     "protectedNowManagesWho": "{teacher} na asi Protected course amani haina semkhi. Mahakki oja singna nangna course asigi mapan da kari touba yagani haiba adu lepnani, aduga makhoina khaktana nangbu graduate touba yagani.",
-    "protectedAlsoManagedBy": "Nanggi account asi {courses} na manage touri. Makhoigi setting sing adu khetnaraklabadi, strict oiba adu apply tougani."
+    "protectedAlsoManagedBy": "Nanggi account asi {courses} na manage touri. Makhoigi setting sing adu khetnaraklabadi, strict oiba adu apply tougani.",
+    "reviewRequest": "য়েংবীয়ু"
 }

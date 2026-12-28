@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-28 13:37:30.984474",
+    "@@last_modified": "2026-12-28 16:08:05.121088",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -9526,11 +9526,6 @@
     "courseSectionLearning": "Tanulás",
     "showMore": "Több megjelenítése",
     "showLess": "Kevesebb megjelenítése",
-    "countNewMessages": "{count, plural, =1{1 új üzenet} other{{count} új üzenet}}",
-    "markAllRead": "Mindet olvasottnak jelöli",
-    "usersAreTryingToJoinCourse": "Felhasználók próbálnak csatlakozni a kurzusodhoz",
-    "denyAllUsers": "Összes felhasználó elutasítása",
-    "denyAllKnocksDescription": "Ezeket a felhasználókat elutasítjuk a kurzusról. Bármikor újra megpróbálhatnak csatlakozni.",
     "courseNameHint": "Tanfolyam neve",
     "typeCourseCodeToConfirm": "A megerősítéshez írja be a {code} tanfolyamkódot alább.",
     "typeCourseNameToConfirm": "A megerősítéshez írja be a {name} tanfolyamnevet alább.",
@@ -10200,5 +10195,6 @@
     "turnPhoneUpright": "Fordítsd függőlegesen a telefont a Pangea Chat használatához",
     "protectedNowManages": "{course} mostantól kezeli a fiókodat",
     "protectedNowManagesWho": "{teacher} védetté tette ezt a kurzust. A tanárai döntik el, hogy mit tehetsz a kurzuson kívül, és csak ők engedélyezhetik a végzést.",
-    "protectedAlsoManagedBy": "A fiókodat a következő kurzusok is kezelik: {courses}. Ahol a beállításaik eltérnek, ott a szigorúbb érvényesül."
+    "protectedAlsoManagedBy": "A fiókodat a következő kurzusok is kezelik: {courses}. Ahol a beállításaik eltérnek, ott a szigorúbb érvényesül.",
+    "reviewRequest": "Áttekintés"
 }

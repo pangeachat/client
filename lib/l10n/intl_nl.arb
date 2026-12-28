@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 13:37:35.223406",
+    "@@last_modified": "2026-12-28 16:08:08.765052",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -9423,11 +9423,6 @@
     "courseSectionLearning": "Leren",
     "showMore": "Meer weergeven",
     "showLess": "Minder weergeven",
-    "countNewMessages": "{count, plural, =1{1 nieuw bericht} other{{count} nieuwe berichten}}",
-    "markAllRead": "Alles als gelezen markeren",
-    "usersAreTryingToJoinCourse": "Gebruikers proberen deel te nemen aan je cursus",
-    "denyAllUsers": "Alle gebruikers weigeren",
-    "denyAllKnocksDescription": "Deze gebruikers worden geweigerd voor de cursus. Ze kunnen op elk moment opnieuw proberen deel te nemen.",
     "courseNameHint": "Cursusnaam",
     "typeCourseCodeToConfirm": "Typ de cursuscode {code} hieronder ter bevestiging.",
     "typeCourseNameToConfirm": "Typ de cursusnaam {name} hieronder ter bevestiging.",
@@ -10097,5 +10092,6 @@
     "turnPhoneUpright": "Houd je telefoon rechtop om Pangea Chat te gebruiken",
     "protectedNowManages": "{course} beheert nu je account",
     "protectedNowManagesWho": "{teacher} heeft er een beschermde cursus van gemaakt. De docenten bepalen wat je buiten de cursus kunt doen, en alleen zij kunnen je laten afstuderen.",
-    "protectedAlsoManagedBy": "Je account wordt ook beheerd door {courses}. Waar hun instellingen verschillen, geldt de strengste."
+    "protectedAlsoManagedBy": "Je account wordt ook beheerd door {courses}. Waar hun instellingen verschillen, geldt de strengste.",
+    "reviewRequest": "Bekijken"
 }

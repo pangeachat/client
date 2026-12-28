@@ -1,36 +1,72 @@
+import 'dart:io';
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
-import 'package:fluffychat/pangea/spaces/knocking_users_badge.dart';
 import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_catch_up.dart';
+import 'package:fluffychat/widgets/avatar.dart';
+import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
+import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 
-/// The Catch up card after #8462 split join requests out of it: it still rolls
-/// up what the user can merely catch up on — here, a course chat's unread
-/// messages, under the bell and "Mark all read" — and no longer claims the
-/// knocks, which now carry their own card and their own glyph.
+/// The course page's Catch up section (attention-badges.instructions.md,
+/// "Catch up"; #10324): one standalone row per thing waiting, each with its
+/// action as a button — Join on a ping, Approve on a request to join — the
+/// ping first, unread chats left out, and nothing at all when nothing waits.
+/// The analytics-request row is covered with its dialog in
+/// `test/features/analytics_access/analytics_requests_test.dart`.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late Client client;
+  late SharedPreferences store;
 
   const userId = '@test:fakeServer.notExisting';
+  const courseId = '!course:fakeServer.notExisting';
   const knockerId = '@knocker:fakeServer.notExisting';
+  const knockerName = 'Kai Knocker';
   const pingerId = '@pinger:fakeServer.notExisting';
   const pingerName = 'Pia Pinger';
   const chatId = '!chat:fakeServer.notExisting';
-  const chatName = 'Introductions';
+  const activityId = 'activity-1';
+  const sessionRoomId = '!session:fakeServer.notExisting';
+  const afterSection = 'After the section';
 
-  setUpAll(() {
-    // `Avatar` resolves the bot name from the environment at build time.
-    dotenv.testLoad(fileInput: 'BOT_NAME=@bot:example.org');
+  setUpAll(() async {
+    // `Avatar` resolves the bot name from the environment at build time, which
+    // reads GetStorage (path_provider-backed) and dotenv.
+    final tempDir = await Directory.systemTemp.createTemp('course_catch_up');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (methodCall) async => tempDir.path,
+        );
+    await GetStorage.init('env_override');
+    dotenv.testLoad(
+      mergeWith: {
+        'BOT_NAME': '@bot:example.org',
+        'SYNAPSE_URL': 'https://fakeServer.notExisting',
+      },
+    );
+    SharedPreferences.setMockInitialValues({});
+    store = await SharedPreferences.getInstance();
+    // The member-actions menu reads the static controller while building its
+    // profile card (level and about-me).
+    MatrixState.pangeaController = FakePangeaController();
   });
 
   setUp(() async {
@@ -43,11 +79,11 @@ void main() {
     await client.dispose();
   });
 
-  void pingThisCourse({String courseId = '!course:fakeServer.notExisting'}) =>
+  void pingCourse({String course = courseId}) =>
       CoursePingBadgeCache.instance.value = (
-        courseId: courseId,
-        activityId: 'activity-1',
-        sessionRoomId: '!session:fakeServer.notExisting',
+        courseId: course,
+        activityId: activityId,
+        sessionRoomId: sessionRoomId,
         senderId: pingerId,
       );
 
@@ -69,30 +105,44 @@ void main() {
     ),
   );
 
-  /// A course space with one knocking user and one joined child chat holding
-  /// [unread] unread messages.
-  Room courseRoom({required int unread}) {
+  /// A course space with [knockers] people asking to join, a coursemate who
+  /// can ping it, and one joined chat holding [unread] unread messages.
+  /// [ownPowerLevel] decides whether the viewer is the admin who answers the
+  /// requests.
+  Room courseRoom({
+    int ownPowerLevel = SpaceConstants.powerLevelOfAdmin,
+    int knockers = 0,
+    int unread = 0,
+  }) {
     final course = Room(
-      id: '!course:fakeServer.notExisting',
+      id: courseId,
       client: client,
       membership: Membership.join,
     );
+    // A real course room IS a space, and the SDK gates space reads on the
+    // create event's type.
     setStateEvent(course, EventTypes.RoomCreate, content: {'type': 'm.space'});
     setStateEvent(
       course,
       EventTypes.RoomPowerLevels,
       content: {
         ...RoomDefaults.defaultPowerLevelsContent(),
-        'users': {userId: SpaceConstants.powerLevelOfAdmin},
+        'users': {userId: ownPowerLevel},
       },
     );
-    setStateEvent(
-      course,
-      EventTypes.RoomMember,
-      content: {'membership': 'knock', 'displayname': 'Kai Knocker'},
-      stateKey: knockerId,
-      senderId: knockerId,
-    );
+    for (var i = 0; i < knockers; i++) {
+      final id = i == 0 ? knockerId : '@knocker$i:fakeServer.notExisting';
+      setStateEvent(
+        course,
+        EventTypes.RoomMember,
+        content: {
+          'membership': 'knock',
+          'displayname': i == 0 ? knockerName : 'Knocker $i',
+        },
+        stateKey: id,
+        senderId: id,
+      );
+    }
     setStateEvent(
       course,
       EventTypes.RoomMember,
@@ -116,96 +166,268 @@ void main() {
       notificationCount: unread,
     );
     setStateEvent(chat, EventTypes.RoomCreate, content: {});
-    setStateEvent(chat, EventTypes.RoomName, content: {'name': chatName});
+    setStateEvent(
+      chat,
+      EventTypes.RoomName,
+      content: {'name': 'Introductions'},
+    );
     client.rooms.add(chat);
     return course;
   }
 
-  Future<void> pumpCatchUp(WidgetTester tester, Room room) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: L10n.localizationsDelegates,
-        supportedLocales: L10n.supportedLocales,
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: SizedBox(width: 360, child: CourseCatchUp(room: room)),
+  /// Pumps the section, with one focusable control after it so Tab has
+  /// somewhere to leave to. [router] records where the app is sent.
+  late GoRouter router;
+  Future<L10n> pumpCatchUp(
+    WidgetTester tester,
+    Room room, {
+    double width = 360,
+    double textScale = 1.0,
+  }) async {
+    router = GoRouter(
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, state) => MediaQuery(
+            data: MediaQueryData(textScaler: TextScaler.linear(textScale)),
+            child: Scaffold(
+              // The real page scrolls vertically (CourseOverview), so only
+              // horizontal overflow is the section's problem to solve.
+              body: SingleChildScrollView(
+                child: SizedBox(
+                  width: width,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      CourseCatchUp(room: room),
+                      TextButton(
+                        onPressed: () {},
+                        child: const Text(afterSection),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ),
+        ),
+      ],
+      // Wherever the section sends the app, the test only reads the address.
+      errorBuilder: (context, state) => const SizedBox.shrink(),
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      TestMatrix(
+        clients: [client],
+        store: store,
+        child: MaterialApp.router(
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          routerConfig: router,
         ),
       ),
     );
-    // L10n's delegate resolves from a deferred library, so the card isn't in
-    // the tree until localizations finish loading.
+    // L10n's delegate resolves from a deferred library, so the section isn't
+    // in the tree until localizations finish loading.
     await tester.pumpAndSettle();
+    return L10n.of(tester.element(find.byType(CourseCatchUp)));
   }
 
-  testWidgets('unread course chats still roll up under the bell', (
+  testWidgets('with nothing waiting the section does not render', (
     tester,
   ) async {
-    await pumpCatchUp(tester, courseRoom(unread: 3));
+    await pumpCatchUp(tester, courseRoom());
 
-    final context = tester.element(find.byType(CourseCatchUp));
-    final l10n = L10n.of(context);
-    expect(find.text(l10n.catchUp), findsOneWidget);
-    expect(find.text(l10n.countNewMessages(3)), findsOneWidget);
-    expect(find.text(chatName), findsOneWidget);
-    expect(find.text(l10n.markAllRead), findsOneWidget);
-    expect(find.byIcon(Icons.notifications_outlined), findsOneWidget);
+    expect(find.byType(FilledButton), findsNothing);
+    expect(tester.getSize(find.byType(CourseCatchUp)).height, 0);
   });
 
-  testWidgets('a course ping rolls up here, above the unread chats', (
-    tester,
-  ) async {
-    pingThisCourse();
+  testWidgets('an unread course chat adds no row', (tester) async {
+    // Unread chats are listed in the course's Chats section and counted on
+    // the Chats icon.
     await pumpCatchUp(tester, courseRoom(unread: 3));
 
-    final context = tester.element(find.byType(CourseCatchUp));
-    final l10n = L10n.of(context);
+    expect(find.text('Introductions'), findsNothing);
+    expect(find.byType(FilledButton), findsNothing);
+    expect(tester.getSize(find.byType(CourseCatchUp)).height, 0);
+  });
+
+  testWidgets('a ping shows who is waiting, what for, and a Join button', (
+    tester,
+  ) async {
+    pingCourse();
+    final l10n = await pumpCatchUp(tester, courseRoom());
+
+    expect(find.byType(CoursePingBadge), findsOneWidget);
+    // The plan has not hydrated here, so the activity falls back to its
+    // label; the coursemate's name comes off the course's own member list.
+    expect(find.text(pingerName), findsOneWidget);
     expect(find.text(l10n.pingedActivity), findsOneWidget);
-    // The card shows two rows before its expander, so the ping leading is the
-    // difference between seeing it and having to tap for it.
+    expect(find.widgetWithText(FilledButton, l10n.join), findsOneWidget);
+  });
+
+  testWidgets('Join opens the pinged activity on the session the ping named', (
+    tester,
+  ) async {
+    pingCourse();
+    final l10n = await pumpCatchUp(tester, courseRoom());
+
+    await tester.tap(find.widgetWithText(FilledButton, l10n.join));
+    await tester.pumpAndSettle();
+
     expect(
-      tester.getTopLeft(find.text(l10n.pingedActivity)).dy,
-      lessThan(tester.getTopLeft(find.text(l10n.countNewMessages(3))).dy),
+      router.routerDelegate.currentConfiguration.uri.toString(),
+      WorkspaceNav.openCourseActivity(
+        courseId,
+        activityId,
+        roomId: sessionRoomId,
+      ),
     );
   });
 
-  testWidgets('a course ping alone opens the card', (tester) async {
-    // Nothing else pending: the ping is enough to make the card render, and
-    // the plan has not hydrated, so the row stands on its label alone.
-    pingThisCourse();
-    await pumpCatchUp(tester, courseRoom(unread: 0));
-
-    final context = tester.element(find.byType(CourseCatchUp));
-    final l10n = L10n.of(context);
-    expect(find.text(l10n.catchUp), findsOneWidget);
-    expect(find.byType(CoursePingBadge), findsOneWidget);
-    // Who is waiting, and what for. The plan has not hydrated here, so the
-    // activity falls back to its label while the name of the coursemate --
-    // which comes off the course's own member list, not the ping body --
-    // is there either way.
-    expect(find.text(pingerName), findsOneWidget);
-    expect(find.text(l10n.pingedActivity), findsOneWidget);
-  });
-
   testWidgets('another course\'s ping does not appear here', (tester) async {
-    pingThisCourse(courseId: '!other:fakeServer.notExisting');
-    await pumpCatchUp(tester, courseRoom(unread: 0));
+    pingCourse(course: '!other:fakeServer.notExisting');
+    final l10n = await pumpCatchUp(tester, courseRoom());
 
-    final context = tester.element(find.byType(CourseCatchUp));
-    final l10n = L10n.of(context);
-    expect(find.text(l10n.catchUp), findsNothing);
     expect(find.text(l10n.pingedActivity), findsNothing);
+    expect(find.byType(FilledButton), findsNothing);
   });
 
-  testWidgets('a pending knock no longer appears here', (tester) async {
-    // It moved to CourseKnockRequests — a decision, not something to mark
-    // read. With nothing else pending the card renders nothing at all.
-    await pumpCatchUp(tester, courseRoom(unread: 0));
+  testWidgets('an admin sees each person asking to join with Approve', (
+    tester,
+  ) async {
+    // Every request shows: no row is held back behind an expander.
+    final l10n = await pumpCatchUp(tester, courseRoom(knockers: 4));
 
-    final context = tester.element(find.byType(CourseCatchUp));
-    final l10n = L10n.of(context);
-    expect(find.text(l10n.catchUp), findsNothing);
-    expect(find.text(l10n.knocking), findsNothing);
-    expect(find.byIcon(KnockingUsersBadge.icon), findsNothing);
+    expect(find.text(knockerName), findsOneWidget);
+    expect(find.text(l10n.knocking), findsNWidgets(4));
+    expect(find.widgetWithText(FilledButton, l10n.approve), findsNWidgets(4));
+    expect(find.text(l10n.loadMore), findsNothing);
+  });
+
+  testWidgets('Approve admits the person rather than opening the invite page', (
+    tester,
+  ) async {
+    // #8939: the button used to route to the invite page to pick the user out
+    // again. It has to issue the invite itself — the same `acceptKnock` the
+    // member list's Approve sends.
+    final room = courseRoom(knockers: 1);
+    client.rooms.add(room);
+    FakeMatrixApi.calledEndpoints.clear();
+    final l10n = await pumpCatchUp(tester, room);
+
+    await tester.tap(find.text(l10n.approve));
+    // Not pumpAndSettle: the approve runs behind a loading dialog whose
+    // spinner never stops animating.
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(
+      FakeMatrixApi.calledEndpoints.keys.any(
+        (endpoint) => endpoint.endsWith('/invite'),
+      ),
+      isTrue,
+    );
+    expect(router.routerDelegate.currentConfiguration.uri.path, '/');
+  });
+
+  testWidgets('the avatar of a person asking to join is a tap target', (
+    tester,
+  ) async {
+    // #8462: the avatar opens the shared member-actions menu — profile, a DM
+    // and Deny — so an admin can vet a stranger or turn them away. The menu's
+    // own contents belong to `showMemberActionsPopupMenu`; what this row owns
+    // is that the avatar is wired to it at all.
+    await pumpCatchUp(tester, courseRoom(knockers: 1));
+
+    final avatarTap = tester.widget<InkWell>(
+      find.ancestor(of: find.byType(Avatar), matching: find.byType(InkWell)),
+    );
+    expect(avatarTap.onTap, isNotNull);
+  });
+
+  testWidgets('a non-admin sees no request to join', (tester) async {
+    final l10n = await pumpCatchUp(
+      tester,
+      courseRoom(ownPowerLevel: 0, knockers: 1),
+    );
+
+    expect(find.text(l10n.approve), findsNothing);
+    expect(find.text(knockerName), findsNothing);
+  });
+
+  testWidgets('the ping leads the requests to join', (tester) async {
+    // The ping is the only row with a clock on it.
+    pingCourse();
+    final l10n = await pumpCatchUp(tester, courseRoom(knockers: 2));
+
+    expect(
+      tester.getTopLeft(find.text(l10n.join)).dy,
+      lessThan(tester.getTopLeft(find.text(l10n.approve).first).dy),
+    );
+  });
+
+  testWidgets('the rows fit a narrow screen at large text sizes', (
+    tester,
+  ) async {
+    // A RenderFlex overflow throws in tests, so this fails loudly if a row's
+    // text ever stops yielding to its button.
+    pingCourse();
+    final l10n = await pumpCatchUp(
+      tester,
+      courseRoom(knockers: 2),
+      width: 320,
+      textScale: 2.0,
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.text(l10n.approve), findsNWidgets(2));
+  });
+
+  // The rows have no fixed count, so they are one Tab stop: the arrow keys
+  // walk every control in reading order, across the kinds of row
+  // (accessibility.instructions.md, "One Tab stop per list").
+  testWidgets('the rows are one Tab stop, walked by the arrows', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    pingCourse();
+    final l10n = await pumpCatchUp(tester, courseRoom(knockers: 2));
+
+    /// The label of the node assistive tech is on.
+    String focusedLabel() => tester.semantics
+        .simulatedAccessibilityTraversal()
+        .where((n) => n.flagsCollection.isFocused == Tristate.isTrue)
+        .map((n) => n.getSemanticsData().label)
+        .join('|');
+
+    Future<void> press(LogicalKeyboardKey key) async {
+      await tester.sendKeyEvent(key);
+      await tester.pump();
+    }
+
+    // Tab lands on the first row's button.
+    await press(LogicalKeyboardKey.tab);
+    expect(focusedLabel(), l10n.join);
+
+    // Down walks on into the requests to join: avatar, then Approve, per row.
+    await press(LogicalKeyboardKey.arrowDown);
+    expect(focusedLabel(), knockerName);
+    await press(LogicalKeyboardKey.arrowDown);
+    expect(focusedLabel(), l10n.approve);
+    await press(LogicalKeyboardKey.arrowDown);
+    expect(focusedLabel(), 'Knocker 1');
+    await press(LogicalKeyboardKey.arrowDown);
+    expect(focusedLabel(), l10n.approve);
+
+    // The walk stops at the last control, with no wrap.
+    await press(LogicalKeyboardKey.arrowDown);
+    expect(focusedLabel(), l10n.approve);
+
+    // Tab leaves the rows in one press.
+    await press(LogicalKeyboardKey.tab);
+    expect(focusedLabel(), afterSection);
+    handle.dispose();
   });
 }

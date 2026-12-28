@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-28 13:37:33.724918",
+    "@@last_modified": "2026-12-28 16:08:06.666876",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "ການຮຽນຮູ້",
     "showMore": "ສະແດງເພີ່ມເຕີມ",
     "showLess": "ສະແດງໜ້ອຍລົງ",
-    "countNewMessages": "{count, plural, =1{1 ຂໍ້ຄວາມໃໝ່} other{{count} ຂໍ້ຄວາມໃໝ່}}",
-    "markAllRead": "ໝາຍວ່າອ່ານແລ້ວທັງໝົດ",
-    "usersAreTryingToJoinCourse": "ຜູ້ໃຊ້ກຳລັງພະຍາຍາມເຂົ້າຮ່ວມຫຼັກສູດຂອງທ່ານ",
-    "denyAllUsers": "ປະຕິເສດຜູ້ໃຊ້ທັງໝົດ",
-    "denyAllKnocksDescription": "ຜູ້ໃຊ້ເຫຼົ່ານີ້ຈະຖືກປະຕິເສດຈາກຫຼັກສູດ. ພວກເຂົາອາດຈະພະຍາຍາມເຂົ້າຮ່ວມອີກຄັ້ງໄດ້ທຸກເວລາ.",
     "courseNameHint": "ຊື່ຫຼັກສູດ",
     "typeCourseCodeToConfirm": "ເພື່ອຢືນຢັນ, ພິມລະຫັດຫຼັກສູດ {code} ຢູ່ລຸ່ມນີ້.",
     "typeCourseNameToConfirm": "ເພື່ອຢືນຢັນ, ພິມຊື່ຫຼັກສູດ {name} ຢູ່ລຸ່ມນີ້.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "ຕັ້ງໂທລະສັບຂອງທ່ານຂຶ້ນເພື່ອໃຊ້ Pangea Chat",
     "protectedNowManages": "{course} ຕອນນີ້ຈັດການບັນຊີຂອງທ່ານແລ້ວ",
     "protectedNowManagesWho": "{teacher} ໄດ້ສ້າງມັນເປັນຫຼັກສູດທີ່ຖືກປົກປ້ອງ. ຄູສອນຂອງມັນຕັດສິນໃຈວ່າທ່ານສາມາດເຮັດຫຍັງໄດ້ນອກຫຼັກສູດ, ແລະມີພຽງແຕ່ພວກເຂົາເທົ່ານັ້ນທີ່ສາມາດໃຫ້ທ່ານຮຽນຈົບໄດ້.",
-    "protectedAlsoManagedBy": "ບັນຊີຂອງທ່ານຍັງຖືກຈັດການໂດຍ {courses}. ບ່ອນທີ່ການຕັ້ງຄ່າຂອງພວກມັນແຕກຕ່າງກັນ, ການຕັ້ງຄ່າທີ່ເຂັ້ມງວດກວ່າຈະຖືກນຳໃຊ້."
+    "protectedAlsoManagedBy": "ບັນຊີຂອງທ່ານຍັງຖືກຈັດການໂດຍ {courses}. ບ່ອນທີ່ການຕັ້ງຄ່າຂອງພວກມັນແຕກຕ່າງກັນ, ການຕັ້ງຄ່າທີ່ເຂັ້ມງວດກວ່າຈະຖືກນຳໃຊ້.",
+    "reviewRequest": "ເບິ່ງຄືນ"
 }

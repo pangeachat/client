@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-28 13:37:30.695242",
+    "@@last_modified": "2026-12-28 16:08:04.396758",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Koyo",
     "showMore": "Nuna ƙari",
     "showLess": "Nuna kaɗan",
-    "countNewMessages": "{count, plural, =1{saƙo 1 sabo} other{saƙonni {count} sababbi}}",
-    "markAllRead": "Alama duk an karanta",
-    "usersAreTryingToJoinCourse": "Masu amfani suna ƙoƙarin shiga kwas ɗinka",
-    "denyAllUsers": "Ƙi duk masu amfani",
-    "denyAllKnocksDescription": "Za a ƙi waɗannan masu amfani daga kwas ɗin. Suna iya sake ƙoƙarin shiga a kowane lokaci.",
     "courseNameHint": "Sunan kwas",
     "typeCourseCodeToConfirm": "Don tabbatarwa, rubuta lambar kwas {code} a ƙasa.",
     "typeCourseNameToConfirm": "Don tabbatarwa, rubuta sunan kwas {name} a ƙasa.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Juya wayarka tsaye don amfani da Pangea Chat",
     "protectedNowManages": "{course} yanzu yana sarrafa asusunka",
     "protectedNowManagesWho": "{teacher} ya mai da shi kwas mai kariya. Malamansa ne ke yanke shawarar abin da za ka iya yi a wajen kwas ɗin, kuma su kaɗai ne za su iya ba ka digiri.",
-    "protectedAlsoManagedBy": "Hakanan {courses} yana sarrafa asusunka. Inda saitunansu suka bambanta, wanda ya fi tsauri shi ne zai yi aiki."
+    "protectedAlsoManagedBy": "Hakanan {courses} yana sarrafa asusunka. Inda saitunansu suka bambanta, wanda ya fi tsauri shi ne zai yi aiki.",
+    "reviewRequest": "Duba"
 }

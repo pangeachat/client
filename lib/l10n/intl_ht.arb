@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-28 13:37:30.693772",
+    "@@last_modified": "2026-12-28 16:08:05.015562",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Aprann",
     "showMore": "Montre plis",
     "showLess": "Montre mwens",
-    "countNewMessages": "{count, plural, =1{1 nouvo mesaj} other{{count} nouvo mesaj}}",
-    "markAllRead": "Make tout li",
-    "usersAreTryingToJoinCourse": "Itilizatè yo ap eseye antre nan kou ou a",
-    "denyAllUsers": "Refize tout itilizatè yo",
-    "denyAllKnocksDescription": "Itilizatè sa yo pral rejte nan kou a. Yo ka eseye antre ankò nenpòt ki lè.",
     "courseNameHint": "Non kou a",
     "typeCourseCodeToConfirm": "Pou konfime, tape kòd kou a {code} anba a.",
     "typeCourseNameToConfirm": "Pou konfime, tape non kou a {name} anba a.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Vire telefòn ou dwat pou itilize Pangea Chat",
     "protectedNowManages": "{course} jere kont ou kounye a",
     "protectedNowManagesWho": "{teacher} te fè l yon kou Pwoteje. Pwofesè li yo deside sa ou ka fè andeyò kou a, epi se yo sèlman ki ka fè ou gradye.",
-    "protectedAlsoManagedBy": "Kont ou jere tou pa {courses}. Lè paramèt yo diferan, se sa ki pi strik la ki aplike."
+    "protectedAlsoManagedBy": "Kont ou jere tou pa {courses}. Lè paramèt yo diferan, se sa ki pi strik la ki aplike.",
+    "reviewRequest": "Gade"
 }

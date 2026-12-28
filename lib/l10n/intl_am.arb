@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-28 13:37:27.302402",
+    "@@last_modified": "2026-12-28 16:08:02.432388",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "መማር",
     "showMore": "ተጨማሪ አሳይ",
     "showLess": "ጥቂት አሳይ",
-    "countNewMessages": "{count, plural, =1{1 አዲስ መልእክት} other{{count} አዲስ መልእክቶች}}",
-    "markAllRead": "ሁሉንም እንደተነበበ ምልክት አድርግ",
-    "usersAreTryingToJoinCourse": "ተጠቃሚዎች ኮርስዎን ለመቀላቀል እየሞከሩ ነው",
-    "denyAllUsers": "ሁሉንም ተጠቃሚዎች እምቢ በል",
-    "denyAllKnocksDescription": "እነዚህ ተጠቃሚዎች ከኮርሱ ውድቅ ይደረጋሉ። በማንኛውም ጊዜ እንደገና ለመቀላቀል ሊሞክሩ ይችላሉ።",
     "courseNameHint": "የኮርስ ስም",
     "typeCourseCodeToConfirm": "ለማረጋገጥ፣ ከታች ያለውን የኮርስ ኮድ {code} ይተይቡ።",
     "typeCourseNameToConfirm": "ለማረጋገጥ፣ ከታች ያለውን የኮርስ ስም {name} ይተይቡ።",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "ፓንጋያ ቻትን ለመጠቀም ስልክዎን ቀጥ አድርገው ይያዙ",
     "protectedNowManages": "{course} አሁን መለያዎን ያስተዳድራል።",
     "protectedNowManagesWho": "{teacher} የተጠበቀ ኮርስ አድርጎታል። አስተማሪዎቹ ከኮርሱ ውጪ ምን ማድረግ እንደሚችሉ ይወስናሉ፣ እና እነሱ ብቻ ናቸው ማስመረቅ የሚችሉት።",
-    "protectedAlsoManagedBy": "መለያዎ በ{courses}ም ይተዳደራል። ቅንብሮቻቸው በሚለያዩበት ጊዜ፣ ጥብቅ የሆነው ይተገበራል።"
+    "protectedAlsoManagedBy": "መለያዎ በ{courses}ም ይተዳደራል። ቅንብሮቻቸው በሚለያዩበት ጊዜ፣ ጥብቅ የሆነው ይተገበራል።",
+    "reviewRequest": "ይመልከቱ"
 }

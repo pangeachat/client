@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-28 13:37:37.511607",
+    "@@last_modified": "2026-12-28 16:08:10.260971",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "ඉගෙනීම",
     "showMore": "තවත් පෙන්වන්න",
     "showLess": "අඩු පෙන්වන්න",
-    "countNewMessages": "{count, plural, =1{නව පණිවිඩ 1ක්} other{නව පණිවිඩ {count}ක්}}",
-    "markAllRead": "සියල්ල කියවූ ලෙස සලකුණු කරන්න",
-    "usersAreTryingToJoinCourse": "පරිශීලකයන් ඔබේ පාඨමාලාවට සම්බන්ධ වීමට උත්සාහ කරයි",
-    "denyAllUsers": "සියලුම පරිශීලකයන් ප්‍රතික්ෂේප කරන්න",
-    "denyAllKnocksDescription": "මෙම පරිශීලකයන් පාඨමාලාවෙන් ප්‍රතික්ෂේප කරනු ලැබේ. ඔවුන්ට ඕනෑම වේලාවක නැවත සම්බන්ධ වීමට උත්සාහ කළ හැක.",
     "courseNameHint": "පාඨමාලාවේ නම",
     "typeCourseCodeToConfirm": "තහවුරු කිරීමට, පහතින් {code} පාඨමාලා කේතය ටයිප් කරන්න.",
     "typeCourseNameToConfirm": "තහවුරු කිරීමට, පහතින් {name} පාඨමාලා නාමය ටයිප් කරන්න.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Pangea Chat භාවිත කිරීමට ඔබගේ දුරකථනය කෙළින් තබා ගන්න",
     "protectedNowManages": "{course} දැන් ඔබගේ ගිණුම කළමනාකරණය කරයි",
     "protectedNowManagesWho": "{teacher} මෙය ආරක්‍ෂිත පාඨමාලාවක් බවට පත් කළේය. පාඨමාලාවෙන් පිටත ඔබට කළ හැකි දේ ඔවුන්ගේ ගුරුවරුන් තීරණය කරන අතර, ඔවුන්ට පමණක් ඔබව උපාධිධාරියෙකු කළ හැක.",
-    "protectedAlsoManagedBy": "ඔබගේ ගිණුම {courses} මගින්ද කළමනාකරණය කෙරේ. ඔවුන්ගේ සැකසුම් වෙනස් වන විට, වඩා දැඩි එක අදාළ වේ."
+    "protectedAlsoManagedBy": "ඔබගේ ගිණුම {courses} මගින්ද කළමනාකරණය කෙරේ. ඔවුන්ගේ සැකසුම් වෙනස් වන විට, වඩා දැඩි එක අදාළ වේ.",
+    "reviewRequest": "නරඹන්න"
 }

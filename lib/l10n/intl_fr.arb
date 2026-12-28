@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-28 13:37:29.329776",
+    "@@last_modified": "2026-12-28 16:08:03.761358",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -9775,11 +9775,6 @@
     "courseSectionLearning": "Apprentissage",
     "showMore": "Afficher plus",
     "showLess": "Afficher moins",
-    "countNewMessages": "{count, plural, =1{1 nouveau message} other{{count} nouveaux messages}}",
-    "markAllRead": "Tout marquer comme lu",
-    "usersAreTryingToJoinCourse": "Des utilisateurs essaient de rejoindre votre cours",
-    "denyAllUsers": "Refuser tous les utilisateurs",
-    "denyAllKnocksDescription": "Ces utilisateurs seront rejetés du cours. Ils pourront tenter de le rejoindre à nouveau à tout moment.",
     "courseNameHint": "Nom du cours",
     "typeCourseCodeToConfirm": "Pour confirmer, saisissez le code de cours {code} ci-dessous.",
     "typeCourseNameToConfirm": "Pour confirmer, saisissez le nom du cours {name} ci-dessous.",
@@ -10449,5 +10444,6 @@
     "turnPhoneUpright": "Mettez votre téléphone à la verticale pour utiliser Pangea Chat",
     "protectedNowManages": "{course} gère maintenant votre compte",
     "protectedNowManagesWho": "{teacher} en a fait un cours protégé. Ses professeurs décident de ce que vous pouvez faire en dehors du cours, et seuls eux peuvent vous diplômer.",
-    "protectedAlsoManagedBy": "Votre compte est également géré par {courses}. Lorsque leurs paramètres diffèrent, le plus strict s'applique."
+    "protectedAlsoManagedBy": "Votre compte est également géré par {courses}. Lorsque leurs paramètres diffèrent, le plus strict s'applique.",
+    "reviewRequest": "Examiner"
 }

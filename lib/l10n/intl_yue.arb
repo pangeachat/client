@@ -1224,7 +1224,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-28 13:37:40.016327",
+    "@@last_modified": "2026-12-28 16:08:12.409594",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10374,11 +10374,6 @@
     "courseSectionLearning": "學習",
     "showMore": "顯示更多",
     "showLess": "顯示較少",
-    "countNewMessages": "{count, plural, =1{1 個新訊息} other{{count} 個新訊息}}",
-    "markAllRead": "全部標記為已讀",
-    "usersAreTryingToJoinCourse": "有用戶嘗試加入你的課程",
-    "denyAllUsers": "拒絕所有用戶",
-    "denyAllKnocksDescription": "這些用戶將會被課程拒絕。他們可以隨時再次嘗試加入。",
     "courseNameHint": "課程名稱",
     "typeCourseCodeToConfirm": "請輸入課程代碼 {code} 以確認。",
     "typeCourseNameToConfirm": "請輸入課程名稱 {name} 以確認。",
@@ -11048,5 +11043,6 @@
     "turnPhoneUpright": "請將手機打直以使用 Pangea Chat",
     "protectedNowManages": "{course} 而家管理緊你嘅帳戶",
     "protectedNowManagesWho": "{teacher} 將佢設為受保護課程。佢嘅老師會決定你喺課程以外可以做啲乜，而且只有佢哋可以畀你畢業。",
-    "protectedAlsoManagedBy": "你嘅帳戶亦由 {courses} 管理。如果佢哋嘅設定有唔同，就會採用較嚴格嘅嗰個。"
+    "protectedAlsoManagedBy": "你嘅帳戶亦由 {courses} 管理。如果佢哋嘅設定有唔同，就會採用較嚴格嘅嗰個。",
+    "reviewRequest": "查看"
 }

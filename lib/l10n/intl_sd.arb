@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-28 13:37:37.620063",
+    "@@last_modified": "2026-12-28 16:08:10.237402",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "سکڻ",
     "showMore": "وڌيڪ ڏيکاريو",
     "showLess": "گهٽ ڏيکاريو",
-    "countNewMessages": "{count, plural, =1{1 نئون پيغام} other{{count} نوان پيغام}}",
-    "markAllRead": "سڀ پڙهيل نشان لڳايو",
-    "usersAreTryingToJoinCourse": "استعمال ڪندڙ توهان جي ڪورس ۾ شامل ٿيڻ جي ڪوشش ڪري رهيا آهن",
-    "denyAllUsers": "سڀني استعمال ڪندڙن کي رد ڪريو",
-    "denyAllKnocksDescription": "انهن استعمال ڪندڙن کي ڪورس مان رد ڪيو ويندو. اهي ڪنهن به وقت ٻيهر شامل ٿيڻ جي ڪوشش ڪري سگهن ٿا.",
     "courseNameHint": "ڪورس جو نالو",
     "typeCourseCodeToConfirm": "تصديق ڪرڻ لاءِ، ھيٺ ڏنل ڪورس ڪوڊ {code} ٽائيپ ڪريو.",
     "typeCourseNameToConfirm": "تصديق ڪرڻ لاءِ، ھيٺ ڏنل ڪورس جو نالو {name} ٽائيپ ڪريو.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "پينگيا چيٽ استعمال ڪرڻ لاءِ پنهنجو فون سڌو ڪريو",
     "protectedNowManages": "{course} هاڻي توهان جي اڪائونٽ کي سنڀاليندو آهي",
     "protectedNowManagesWho": "{teacher} ان کي هڪ محفوظ ڪورس بڻايو آهي. ان جا استاد فيصلو ڪندا ته توهان ڪورس کان ٻاهر ڇا ڪري سگهو ٿا، ۽ صرف اهي توهان کي گريجوئيٽ ڪري سگهن ٿا.",
-    "protectedAlsoManagedBy": "توهان جو اڪائونٽ {courses} پاران پڻ سنڀاليو ويندو آهي. جتي انهن جون سيٽنگون مختلف آهن، اتي وڌيڪ سخت لاڳو ٿيندي."
+    "protectedAlsoManagedBy": "توهان جو اڪائونٽ {courses} پاران پڻ سنڀاليو ويندو آهي. جتي انهن جون سيٽنگون مختلف آهن، اتي وڌيڪ سخت لاڳو ٿيندي.",
+    "reviewRequest": "جاچيو"
 }

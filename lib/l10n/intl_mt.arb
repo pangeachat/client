@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-28 13:37:34.937416",
+    "@@last_modified": "2026-12-28 16:08:08.529916",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Tgħallim",
     "showMore": "Uri aktar",
     "showLess": "Uri inqas",
-    "countNewMessages": "{count, plural, =1{1 messaġġ ġdid} other{{count} messaġġi ġodda}}",
-    "markAllRead": "Immarka kollox bħala moqri",
-    "usersAreTryingToJoinCourse": "Utenti qed jippruvaw jingħaqdu mal-kors tiegħek",
-    "denyAllUsers": "Irrifjuta l-utenti kollha",
-    "denyAllKnocksDescription": "Dawn l-utenti se jiġu rrifjutati mill-kors. Jistgħu jippruvaw jingħaqdu mill-ġdid fi kwalunkwe ħin.",
     "courseNameHint": "Isem tal-kors",
     "typeCourseCodeToConfirm": "Biex tikkonferma, ittajpja l-kodiċi tal-kors {code} hawn taħt.",
     "typeCourseNameToConfirm": "Biex tikkonferma, ittajpja l-isem tal-kors {name} hawn taħt.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Dawwar it-telefon tiegħek wieqaf biex tuża Pangea Chat",
     "protectedNowManages": "{course} issa jamministra l-kont tiegħek",
     "protectedNowManagesWho": "{teacher} għamilha kors Protett. L-għalliema tiegħu jiddeċiedu x'tista' tagħmel barra mill-kors, u huma biss jistgħu jiggradwawk.",
-    "protectedAlsoManagedBy": "Il-kont tiegħek huwa amministrat ukoll minn {courses}. Fejn is-settings tagħhom ivarjaw, tapplika dik l-aktar stretta."
+    "protectedAlsoManagedBy": "Il-kont tiegħek huwa amministrat ukoll minn {courses}. Fejn is-settings tagħhom ivarjaw, tapplika dik l-aktar stretta.",
+    "reviewRequest": "Irrevedi"
 }
