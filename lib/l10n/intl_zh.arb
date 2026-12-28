@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-28 16:08:12.349779",
+    "@@last_modified": "2026-12-28 16:38:28.293645",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10094,5 +10094,8 @@
     "protectedNowManagesWho": "{teacher} 将其设为受保护课程。其教师决定您在课程之外可以做什么，并且只有他们才能让您毕业。",
     "protectedAlsoManagedBy": "您的帐户也由 {courses} 管理。如果他们的设置不同，则适用更严格的设置。",
     "reviewRequest": "查看",
-    "lockedItemLabel": "{name}，已锁定"
+    "lockedItemLabel": "{name}，已锁定",
+    "welcomeSlideOfCount": "幻灯片 {index} / {count}",
+    "welcomePauseSlides": "暂停幻灯片",
+    "welcomePlaySlides": "播放幻灯片"
 }

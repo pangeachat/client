@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-28 16:08:02.466784",
+    "@@last_modified": "2026-12-28 16:38:18.394976",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} onu Qorunan kurs etdi. Onun müəllimləri kursdan kənarda nə edə biləcəyinizə qərar verir və yalnız onlar sizi məzun edə bilər.",
     "protectedAlsoManagedBy": "Hesabınız {courses} tərəfindən də idarə olunur. Ayarları fərqli olduqda, daha sərt olan tətbiq edilir.",
     "reviewRequest": "Bax",
-    "lockedItemLabel": "{name}, kilidlənib"
+    "lockedItemLabel": "{name}, kilidlənib",
+    "welcomeSlideOfCount": "{count} slayddan {index}. slayd",
+    "welcomePauseSlides": "Slaydları dayandırın",
+    "welcomePlaySlides": "Slaydları oynatın"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-28 16:08:08.933414",
+    "@@last_modified": "2026-12-28 16:38:25.498076",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} anapanga kosi yotetezedwa. Aphunzitsi ake amasankha zomwe mungachite kunja kwa kosi, ndipo ndi okhawo amene angakumalizitseni.",
     "protectedAlsoManagedBy": "Akaunti yanu ikuyang'aniridwanso ndi {courses}. Ngati zokonda zawo zikusiyana, yovuta kwambiri ndi yomwe imagwira ntchito.",
     "reviewRequest": "Onani",
-    "lockedItemLabel": "{name}, chatsekedwa"
+    "lockedItemLabel": "{name}, chatsekedwa",
+    "welcomeSlideOfCount": "Chithunzi {index} cha {count}",
+    "welcomePauseSlides": "Imitsa zithunzi",
+    "welcomePlaySlides": "Sewerani zithunzi"
 }

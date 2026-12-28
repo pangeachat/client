@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-28 16:08:10.237402",
+    "@@last_modified": "2026-12-28 16:38:26.030865",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} ان کي هڪ محفوظ ڪورس بڻايو آهي. ان جا استاد فيصلو ڪندا ته توهان ڪورس کان ٻاهر ڇا ڪري سگهو ٿا، ۽ صرف اهي توهان کي گريجوئيٽ ڪري سگهن ٿا.",
     "protectedAlsoManagedBy": "توهان جو اڪائونٽ {courses} پاران پڻ سنڀاليو ويندو آهي. جتي انهن جون سيٽنگون مختلف آهن، اتي وڌيڪ سخت لاڳو ٿيندي.",
     "reviewRequest": "جاچيو",
-    "lockedItemLabel": "{name}, بند ٿيل"
+    "lockedItemLabel": "{name}, بند ٿيل",
+    "welcomeSlideOfCount": "سلائيڊ {count} مان {index}",
+    "welcomePauseSlides": "سلائيڊس روڪيو",
+    "welcomePlaySlides": "سلائيڊس هلايو"
 }

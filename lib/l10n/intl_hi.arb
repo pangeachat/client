@@ -3051,7 +3051,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-28 16:08:05.173063",
+    "@@last_modified": "2026-12-28 16:38:20.590990",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10720,5 +10720,8 @@
     "protectedNowManagesWho": "{teacher} ने इसे एक संरक्षित कोर्स बना दिया है। इसके शिक्षक तय करते हैं कि आप कोर्स के बाहर क्या कर सकते हैं, और केवल वे ही आपको ग्रेजुएट कर सकते हैं।",
     "protectedAlsoManagedBy": "आपका खाता {courses} द्वारा भी प्रबंधित किया जाता है। जहाँ उनकी सेटिंग्स भिन्न होती हैं, वहाँ अधिक सख्त सेटिंग लागू होती है।",
     "reviewRequest": "देखें",
-    "lockedItemLabel": "{name}, लॉक किया गया"
+    "lockedItemLabel": "{name}, लॉक किया गया",
+    "welcomeSlideOfCount": "स्लाइड {index} में से {count}",
+    "welcomePauseSlides": "स्लाइड रोकें",
+    "welcomePlaySlides": "स्लाइड चलाएँ"
 }

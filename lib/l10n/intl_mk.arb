@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-28 16:08:07.429114",
+    "@@last_modified": "2026-12-28 16:38:23.753232",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} го направи заштитен курс. Неговите наставници одлучуваат што можете да правите надвор од курсот, и само тие можат да ве дипломираат.",
     "protectedAlsoManagedBy": "Вашата сметка е исто така управувана од {courses}. Каде што нивните поставки се разликуваат, построгата се применува.",
     "reviewRequest": "Прегледај",
-    "lockedItemLabel": "{name}, заклучено"
+    "lockedItemLabel": "{name}, заклучено",
+    "welcomeSlideOfCount": "Слајд {index} од {count}",
+    "welcomePauseSlides": "Паузирај слајдови",
+    "welcomePlaySlides": "Пушти слајдови"
 }

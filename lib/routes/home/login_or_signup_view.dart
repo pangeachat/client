@@ -17,6 +17,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/reduce_motion.dart';
 import 'package:fluffychat/pangea/common/widgets/whole_word_text.dart';
 import 'package:fluffychat/routes/home/pangea_logo_svg.dart';
+import 'package:fluffychat/routes/home/welcome_carousel_controls.dart';
 import 'package:fluffychat/utils/text_scaler_extension.dart';
 
 class LoginOrSignupView extends StatefulWidget {
@@ -42,6 +43,32 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView>
       CarouselSliderController();
 
   int _currentIndex = 0;
+
+  /// Whether the person stopped the slides: with the pause button, or by
+  /// swiping to a slide or picking one, which shows they are steering.
+  bool _stoppedByPerson = false;
+
+  bool get _autoPlay => !reduceMotion && !_stoppedByPerson;
+
+  void _onPageChanged(int index, CarouselPageChangedReason reason) {
+    if (!mounted) return;
+    setState(() {
+      _currentIndex = index;
+      if (reason == CarouselPageChangedReason.manual) _stoppedByPerson = true;
+    });
+  }
+
+  void _showSlide(int index) {
+    setState(() => _stoppedByPerson = true);
+    if (reduceMotion) {
+      _carouselController.jumpToPage(index);
+    } else {
+      _carouselController.animateToPage(index);
+    }
+  }
+
+  void _toggleAutoPlay() =>
+      setState(() => _stoppedByPerson = !_stoppedByPerson);
 
   /// Slide 1 carries the brand line inside its image, so it has no headline.
   List<String?> get _labels => [
@@ -115,7 +142,8 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView>
                                   builder: (context, room) {
                                     final carouselHeight = math.max(
                                       0.0,
-                                      room.maxHeight - _CarouselDots.height,
+                                      room.maxHeight -
+                                          WelcomeCarouselControls.height,
                                     );
                                     if (invitation != null &&
                                         carouselHeight <
@@ -134,20 +162,19 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView>
                                               context,
                                             ).learnLanguageWhileTexting,
                                             initialPage: _currentIndex,
-                                            autoPlay: !reduceMotion,
-                                            onPageChange: (index) {
-                                              if (mounted) {
-                                                setState(
-                                                  () => _currentIndex = index,
-                                                );
-                                              }
-                                            },
+                                            autoPlay: _autoPlay,
+                                            onPageChange: _onPageChanged,
                                             controller: _carouselController,
                                           ),
                                         ),
-                                        _CarouselDots(
+                                        WelcomeCarouselControls(
                                           count: imageUrls.length,
                                           current: _currentIndex,
+                                          onSelect: _showSlide,
+                                          playing: reduceMotion
+                                              ? null
+                                              : _autoPlay,
+                                          onTogglePlaying: _toggleAutoPlay,
                                         ),
                                       ],
                                     );
@@ -267,46 +294,6 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView>
   }
 }
 
-/// The page dots under the carousel, with the gaps above and below them.
-class _CarouselDots extends StatelessWidget {
-  static const double _dotSize = 8.0;
-  static const double _gap = 24.0;
-
-  /// The height the dots take, gaps included.
-  static const double height = _gap + _dotSize + _gap;
-
-  final int count;
-  final int current;
-
-  const _CarouselDots({required this.count, required this.current});
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: _gap),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: List.generate(
-          count,
-          (index) => AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            margin: const EdgeInsets.symmetric(horizontal: 4),
-            height: _dotSize,
-            width: _dotSize,
-            decoration: BoxDecoration(
-              color: current == index
-                  ? colorScheme.primary
-                  : colorScheme.outlineVariant,
-              borderRadius: BorderRadius.circular(12),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _LoginCarousel extends StatelessWidget {
   /// Reserved space above the narrow slide image for a two-line headline:
   /// one line at size 24 measures 29, so two plus breathing room comes to 64.
@@ -347,7 +334,7 @@ class _LoginCarousel extends StatelessWidget {
 
   /// Whether the slides advance on their own.
   final bool autoPlay;
-  final Function(int) onPageChange;
+  final void Function(int index, CarouselPageChangedReason reason) onPageChange;
   final CarouselSliderController controller;
 
   const _LoginCarousel({
@@ -420,7 +407,7 @@ class _LoginCarousel extends StatelessWidget {
                 initialPage: initialPage,
                 autoPlay: autoPlay,
                 autoPlayInterval: _autoPlayInterval,
-                onPageChanged: (index, _) => onPageChange(index),
+                onPageChanged: onPageChange,
               ),
             ),
           ),
@@ -475,9 +462,7 @@ class _LoginCarousel extends StatelessWidget {
         initialPage: initialPage,
         autoPlay: autoPlay,
         autoPlayInterval: _autoPlayInterval,
-        onPageChanged: (index, _) {
-          onPageChange(index);
-        },
+        onPageChanged: onPageChange,
       ),
     );
   }

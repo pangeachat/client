@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-28 16:08:07.893449",
+    "@@last_modified": "2026-12-28 16:38:23.944248",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "Nataon'i {teacher} ho taranja voaaro ity. Ny mpampianatra azy no manapa-kevitra izay azonao atao ivelan'ny taranja, ary izy ireo ihany no afaka manome anao diplaoma.",
     "protectedAlsoManagedBy": "Tantanan'ny {courses} ihany koa ny kaontinao. Raha misy tsy fitoviana ny toe-javatra, dia izay henjana kokoa no ampiharina.",
     "reviewRequest": "Jereo",
-    "lockedItemLabel": "{name}, voahidy"
+    "lockedItemLabel": "{name}, voahidy",
+    "welcomeSlideOfCount": "Sary {index} amin'ny {count}",
+    "welcomePauseSlides": "Ajanony ny sary",
+    "welcomePlaySlides": "Alefaso ny sary"
 }

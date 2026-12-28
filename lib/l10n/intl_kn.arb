@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-28 16:08:06.052440",
+    "@@last_modified": "2026-12-28 16:38:23.201236",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} ಇದನ್ನು ಸಂರಕ್ಷಿತ ಕೋರ್ಸ್ ಮಾಡಿದೆ. ಕೋರ್ಸ್‌ನ ಹೊರಗೆ ನೀವು ಏನು ಮಾಡಬಹುದು ಎಂಬುದನ್ನು ಅದರ ಶಿಕ್ಷಕರು ನಿರ್ಧರಿಸುತ್ತಾರೆ, ಮತ್ತು ಅವರು ಮಾತ್ರ ನಿಮ್ಮನ್ನು ಪದವೀಧರರನ್ನಾಗಿ ಮಾಡಬಹುದು.",
     "protectedAlsoManagedBy": "ನಿಮ್ಮ ಖಾತೆಯನ್ನು {courses} ಸಹ ನಿರ್ವಹಿಸುತ್ತದೆ. ಅವುಗಳ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಭಿನ್ನವಾಗಿದ್ದಲ್ಲಿ, ಹೆಚ್ಚು ಕಠಿಣವಾದದ್ದು ಅನ್ವಯಿಸುತ್ತದೆ.",
     "reviewRequest": "ಪರಿಶೀಲಿಸಿ",
-    "lockedItemLabel": "{name}, ಲಾಕ್ ಮಾಡಲಾಗಿದೆ"
+    "lockedItemLabel": "{name}, ಲಾಕ್ ಮಾಡಲಾಗಿದೆ",
+    "welcomeSlideOfCount": "{count} ರಲ್ಲಿ ಸ್ಲೈಡ್ {index}",
+    "welcomePauseSlides": "ಸ್ಲೈಡ್‌ಗಳನ್ನು ವಿರಾಮಗೊಳಿಸಿ",
+    "welcomePlaySlides": "ಸ್ಲೈಡ್‌ಗಳನ್ನು ಪ್ಲೇ ಮಾಡಿ"
 }

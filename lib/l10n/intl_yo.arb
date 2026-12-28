@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-28 16:08:12.263992",
+    "@@last_modified": "2026-12-28 16:38:28.337036",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} sọ ọ́ di ẹ̀kọ́ tí a dáàbò bò. Àwọn olùkọ́ rẹ̀ ló máa pinnu ohun tó o lè ṣe níta ẹ̀kọ́ náà, àwọn nìkan sì ló lè fún ọ ní ìwé-ẹ̀rí.",
     "protectedAlsoManagedBy": "Àwọn {courses} náà tún ń ṣakoso àkọọlẹ̀ rẹ. Níbi tí àwọn ètò wọn bá ti yàtọ̀, èyí tó múnádòko jù ló máa wúlò.",
     "reviewRequest": "Ṣàyẹ̀wò",
-    "lockedItemLabel": "{name}, ti wa ni titi pa"
+    "lockedItemLabel": "{name}, ti wa ni titi pa",
+    "welcomeSlideOfCount": "Àtúnyẹ̀wò {index} nínú {count}",
+    "welcomePauseSlides": "Dúró sí àwọn àtúnyẹ̀wò",
+    "welcomePlaySlides": "Ṣiṣẹ́ àwọn àtúnyẹ̀wò"
 }

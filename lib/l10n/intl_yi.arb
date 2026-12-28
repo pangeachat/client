@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-28 16:08:12.311043",
+    "@@last_modified": "2026-12-28 16:38:28.376711",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} האט עס געמאכט א באשיצטע קורס. אירע לערערס באשליסן וואס איר קענט טון אויסער די קורס, און נאר זיי קענען אייך גראדואירן.",
     "protectedAlsoManagedBy": "אייער קאנטע ווערט אויך פארוואלטעט דורך {courses}. וואו זייערע איינשטעלונגען זענען אנדערש, גילט די שטרענגערע.",
     "reviewRequest": "איבערקוקן",
-    "lockedItemLabel": "{name}, פארשפארט"
+    "lockedItemLabel": "{name}, פארשפארט",
+    "welcomeSlideOfCount": "רוקן {index} פון {count}",
+    "welcomePauseSlides": "אָפּשטעלן רוקן",
+    "welcomePlaySlides": "שפּילן רוקן"
 }

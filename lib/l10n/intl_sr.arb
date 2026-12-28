@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:08:10.636772",
+    "@@last_modified": "2026-12-28 16:38:26.842454",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -11037,5 +11037,8 @@
     "protectedNowManagesWho": "{teacher} je ovo učinio zaštićenim kursom. Njegovi nastavnici odlučuju šta možete da radite van kursa i samo oni vas mogu diplomirati.",
     "protectedAlsoManagedBy": "Vašim nalogom takođe upravlja {courses}. Tamo gde se njihova podešavanja razlikuju, primenjuje se strože.",
     "reviewRequest": "Pregledaj",
-    "lockedItemLabel": "{name}, zaključano"
+    "lockedItemLabel": "{name}, zaključano",
+    "welcomeSlideOfCount": "Slajd {index} od {count}",
+    "welcomePauseSlides": "Pauziraj slajdove",
+    "welcomePlaySlides": "Pusti slajdove"
 }

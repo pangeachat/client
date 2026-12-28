@@ -2880,7 +2880,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-28 16:08:02.585614",
+    "@@last_modified": "2026-12-28 16:38:18.553674",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9703,5 +9703,8 @@
     "protectedNowManagesWho": "{teacher} གྱིས་འདི་སྲུང་སྐྱོབ་བྱས་པའི་སློབ་ཚན་ཞིག་བཟོས་འདུག དེའི་དགེ་རྒན་ཚོས་ཁྱེད་ཀྱིས་སློབ་ཚན་གྱི་ཕྱི་རོལ་དུ་ཅི་ཞིག་བྱེད་ཆོག་མིན་ཐག་གཅོད་བྱེད་ཀྱི་ཡོད་ལ། ཁོང་ཚོ་ཁོ་ནས་ཁྱེད་ལ་སློབ་མཐར་ཕྱིན་པ་བྱེད་ཐུབ།",
     "protectedAlsoManagedBy": "ཁྱེད་ཀྱི་རྩིས་ཐོ་ཡང་ {courses} གྱིས་དོ་དམ་བྱེད་ཀྱི་ཡོད། ཁོང་ཚོའི་སྒྲིག་འགོད་མི་འདྲ་ས་ཡོད་ན། ནན་པོ་དེ་ལག་བསྟར་བྱེད་ཀྱི་རེད།",
     "reviewRequest": "ཞིབ་བལྟ་བྱེད་",
-    "lockedItemLabel": "{name}, ལ 잠겨있음"
+    "lockedItemLabel": "{name}, ལ 잠겨있음",
+    "welcomeSlideOfCount": "སྒྲུབ་བྱེད་ {count} ནང་གི་ {index}",
+    "welcomePauseSlides": "སྒྲུབ་བྱེད་མཚམས་འཇོག",
+    "welcomePlaySlides": "སྒྲུབ་བྱེད་གཏོང་བ།"
 }

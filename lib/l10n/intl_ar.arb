@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-28 16:08:07.986123",
+    "@@last_modified": "2026-12-28 16:38:18.252154",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10397,5 +10397,8 @@
     "protectedNowManagesWho": "جعل {teacher} هذه الدورة محمية. يقرر معلموها ما يمكنك فعله خارج الدورة، وهم وحدهم من يمكنهم تخرجك.",
     "protectedAlsoManagedBy": "تتم إدارة حسابك أيضًا بواسطة {courses}. عندما تختلف إعداداتهم، يتم تطبيق الإعدادات الأكثر صرامة.",
     "reviewRequest": "عرض",
-    "lockedItemLabel": "{name}، مقفل"
+    "lockedItemLabel": "{name}، مقفل",
+    "welcomeSlideOfCount": "شريحة {index} من {count}",
+    "welcomePauseSlides": "إيقاف الشرائح مؤقتًا",
+    "welcomePlaySlides": "تشغيل الشرائح"
 }

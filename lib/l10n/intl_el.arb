@@ -3358,7 +3358,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-28 16:08:03.117871",
+    "@@last_modified": "2026-12-28 16:38:19.360206",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10963,5 +10963,8 @@
     "protectedNowManagesWho": "Ο/Η {teacher} το έκανε προστατευόμενο μάθημα. Οι εκπαιδευτές του αποφασίζουν τι μπορείτε να κάνετε εκτός του μαθήματος και μόνο αυτοί μπορούν να σας αποφοιτήσουν.",
     "protectedAlsoManagedBy": "Ο λογαριασμός σας διαχειρίζεται επίσης από {courses}. Όπου οι ρυθμίσεις τους διαφέρουν, ισχύει η πιο αυστηρή.",
     "reviewRequest": "Έλεγχος",
-    "lockedItemLabel": "{name}, κλειδωμένο"
+    "lockedItemLabel": "{name}, κλειδωμένο",
+    "welcomeSlideOfCount": "Διαφάνεια {index} από {count}",
+    "welcomePauseSlides": "Παύση διαφανειών",
+    "welcomePlaySlides": "Αναπαραγωγή διαφανειών"
 }

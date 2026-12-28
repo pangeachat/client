@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-28 16:08:03.076349",
+    "@@last_modified": "2026-12-28 16:38:19.380628",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10081,5 +10081,8 @@
     "protectedNowManagesWho": "{teacher} hat dies zu einem geschützten Kurs gemacht. Die Lehrkräfte entscheiden, was du außerhalb des Kurses tun kannst, und nur sie können dich graduieren.",
     "protectedAlsoManagedBy": "Dein Konto wird auch von {courses} verwaltet. Wo sich die Einstellungen unterscheiden, gilt die strengere.",
     "reviewRequest": "Ansehen",
-    "lockedItemLabel": "{name}, gesperrt"
+    "lockedItemLabel": "{name}, gesperrt",
+    "welcomeSlideOfCount": "Folie {index} von {count}",
+    "welcomePauseSlides": "Folien anhalten",
+    "welcomePlaySlides": "Folien abspielen"
 }

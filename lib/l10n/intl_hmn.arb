@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-28 16:08:04.827584",
+    "@@last_modified": "2026-12-28 16:38:21.035702",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} tau ua rau nws yog ib chav kawm Protected. Nws cov xib fwb txiav txim siab tias koj ua dab tsi sab nraum chav kawm, thiab tsuas yog lawv thiaj li tuaj yeem ua rau koj kawm tiav.",
     "protectedAlsoManagedBy": "Koj tus account kuj tseem raug tswj los ntawm {courses}. Qhov twg lawv cov chaw sib txawv, qhov nruj dua yuav siv.",
     "reviewRequest": "Saib",
-    "lockedItemLabel": "{name}, kaw"
+    "lockedItemLabel": "{name}, kaw",
+    "welcomeSlideOfCount": "Nplooj {index} ntawm {count}",
+    "welcomePauseSlides": "Nres nplooj",
+    "welcomePlaySlides": "Ua si nplooj"
 }

@@ -3511,7 +3511,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-28 16:08:03.962985",
+    "@@last_modified": "2026-12-28 16:38:20.169718",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10105,5 +10105,8 @@
     "protectedNowManagesWho": "Rinne {teacher} cúrsa Cosanta de. Is iad a mhúinteoirí a chinneann cad is féidir leat a dhéanamh lasmuigh den chúrsa, agus is iad amháin atá in ann tú a chéimniú.",
     "protectedAlsoManagedBy": "Bainistíonn {courses} do chuntas freisin. I gcás ina bhfuil difríocht idir a gcuid socruithe, is é an ceann is déine a bhaineann leat.",
     "reviewRequest": "Athbhreithnigh",
-    "lockedItemLabel": "{name}, faoi ghlas"
+    "lockedItemLabel": "{name}, faoi ghlas",
+    "welcomeSlideOfCount": "Sleamhnán {index} de {count}",
+    "welcomePauseSlides": "Cuir na sleamhnáin ar sos",
+    "welcomePlaySlides": "Seinn na sleamhnáin"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:08:02.846573",
+    "@@last_modified": "2026-12-28 16:38:19.032202",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10221,5 +10221,8 @@
     "protectedNowManagesWho": "{teacher} l'ha convertit en un curs protegit. Els seus professors decideixen què pots fer fora del curs, i només ells et poden graduar.",
     "protectedAlsoManagedBy": "El teu compte també és gestionat per {courses}. Quan les seves configuracions difereixen, s'aplica la més estricta.",
     "reviewRequest": "Revisa",
-    "lockedItemLabel": "{name}, bloquejat"
+    "lockedItemLabel": "{name}, bloquejat",
+    "welcomeSlideOfCount": "Diapositiva {index} de {count}",
+    "welcomePauseSlides": "Pausa les diapositives",
+    "welcomePlaySlides": "Reprodueix les diapositives"
 }

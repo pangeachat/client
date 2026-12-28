@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-28 16:08:10.937346",
+    "@@last_modified": "2026-12-28 16:38:27.712304",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} aliifanya kozi Iliyolindwa. Walimu wake huamua unachoweza kufanya nje ya kozi, na wao pekee ndio wanaweza kukuhitimu.",
     "protectedAlsoManagedBy": "Akaunti yako pia inasimamiwa na {courses}. Pale ambapo mipangilio yao inatofautiana, ile kali zaidi ndiyo itatumika.",
     "reviewRequest": "Kagua",
-    "lockedItemLabel": "{name}, imefungwa"
+    "lockedItemLabel": "{name}, imefungwa",
+    "welcomeSlideOfCount": "Slaidi {index} kati ya {count}",
+    "welcomePauseSlides": "Sitisha slaidi",
+    "welcomePlaySlides": "Cheza slaidi"
 }

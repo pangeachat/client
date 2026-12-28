@@ -1296,7 +1296,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-28 16:08:03.083258",
+    "@@last_modified": "2026-12-28 16:38:19.332232",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -11008,5 +11008,8 @@
     "protectedNowManagesWho": "{teacher} gjorde det til et beskyttet kursus. Dets undervisere bestemmer, hvad du kan gøre uden for kurset, og kun de kan give dig eksamen.",
     "protectedAlsoManagedBy": "Din konto administreres også af {courses}. Hvor deres indstillinger afviger, gælder den strengeste.",
     "reviewRequest": "Gennemse",
-    "lockedItemLabel": "{name}, låst"
+    "lockedItemLabel": "{name}, låst",
+    "welcomeSlideOfCount": "Slide {index} af {count}",
+    "welcomePauseSlides": "Sæt slides på pause",
+    "welcomePlaySlides": "Afspil slides"
 }

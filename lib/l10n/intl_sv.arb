@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:08:10.730592",
+    "@@last_modified": "2026-12-28 16:38:27.546940",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10606,5 +10606,8 @@
     "protectedNowManagesWho": "{teacher} gjorde det till en skyddad kurs. Dess lärare bestämmer vad du kan göra utanför kursen, och bara de kan låta dig ta examen.",
     "protectedAlsoManagedBy": "Ditt konto hanteras också av {courses}. Där deras inställningar skiljer sig åt, gäller den strängaste.",
     "reviewRequest": "Granska",
-    "lockedItemLabel": "{name}, låst"
+    "lockedItemLabel": "{name}, låst",
+    "welcomeSlideOfCount": "Bild {index} av {count}",
+    "welcomePauseSlides": "Pausa bilder",
+    "welcomePlaySlides": "Spela upp bilder"
 }

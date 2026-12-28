@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:08:05.605236",
+    "@@last_modified": "2026-12-28 16:38:21.607946",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10167,5 +10167,8 @@
     "protectedNowManagesWho": "{teacher} l'ha reso un corso protetto. I suoi insegnanti decidono cosa puoi fare al di fuori del corso, e solo loro possono farti diplomare.",
     "protectedAlsoManagedBy": "Il tuo account è gestito anche da {courses}. Laddove le loro impostazioni differiscono, si applica quella più restrittiva.",
     "reviewRequest": "Esamina",
-    "lockedItemLabel": "{name}, bloccato"
+    "lockedItemLabel": "{name}, bloccato",
+    "welcomeSlideOfCount": "Slide {index} di {count}",
+    "welcomePauseSlides": "Metti in pausa le slide",
+    "welcomePlaySlides": "Riproduci le slide"
 }

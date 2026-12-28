@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-28 16:08:04.199936",
+    "@@last_modified": "2026-12-28 16:38:20.548358",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} એ તેને સુરક્ષિત કોર્સ બનાવ્યો છે. તેના શિક્ષકો નક્કી કરે છે કે તમે કોર્સની બહાર શું કરી શકો છો, અને ફક્ત તેઓ જ તમને ગ્રેજ્યુએટ કરી શકે છે.",
     "protectedAlsoManagedBy": "તમારું એકાઉન્ટ {courses} દ્વારા પણ મેનેજ કરવામાં આવે છે. જ્યાં તેમની સેટિંગ્સ અલગ હોય, ત્યાં વધુ કડક સેટિંગ લાગુ પડે છે.",
     "reviewRequest": "જુઓ",
-    "lockedItemLabel": "{name}, લૉક કરેલ"
+    "lockedItemLabel": "{name}, લૉક કરેલ",
+    "welcomeSlideOfCount": "{count} માંથી સ્લાઇડ {index}",
+    "welcomePauseSlides": "સ્લાઇડ્સ થોભાવો",
+    "welcomePlaySlides": "સ્લાઇડ્સ ચલાવો"
 }

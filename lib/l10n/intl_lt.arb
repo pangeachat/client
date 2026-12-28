@@ -2925,7 +2925,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-28 16:08:07.025959",
+    "@@last_modified": "2026-12-28 16:38:23.786081",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10869,5 +10869,8 @@
     "protectedNowManagesWho": "{teacher} nustatė, kad tai yra apsaugotas kursas. Jo mokytojai sprendžia, ką galite daryti už kurso ribų, ir tik jie gali jus baigti.",
     "protectedAlsoManagedBy": "Jūsų paskyrą taip pat tvarko {courses}. Kai jų nustatymai skiriasi, taikomas griežtesnis.",
     "reviewRequest": "Peržiūrėti",
-    "lockedItemLabel": "{name}, užrakinta"
+    "lockedItemLabel": "{name}, užrakinta",
+    "welcomeSlideOfCount": "Skaidrė {index} iš {count}",
+    "welcomePauseSlides": "Pristabdyti skaidres",
+    "welcomePlaySlides": "Paleisti skaidres"
 }

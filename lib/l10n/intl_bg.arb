@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-28 16:08:02.524025",
+    "@@last_modified": "2026-12-28 16:38:18.342683",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} го направи защитен курс. Неговите учители решават какво можете да правите извън курса и само те могат да ви дипломират.",
     "protectedAlsoManagedBy": "Акаунтът ви също се управлява от {courses}. Когато настройките им се различават, се прилага по-строгата.",
     "reviewRequest": "Преглед",
-    "lockedItemLabel": "{name}, заключено"
+    "lockedItemLabel": "{name}, заключено",
+    "welcomeSlideOfCount": "Слайд {index} от {count}",
+    "welcomePauseSlides": "Пауза на слайдовете",
+    "welcomePlaySlides": "Пусни слайдовете"
 }
