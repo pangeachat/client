@@ -899,6 +899,9 @@ class ChatController extends State<ChatPageWithRoom>
   /// Shows the current goal when the header shows none: once a role is taken,
   /// or once the activity plan has loaded.
   void _activityRolesListener() {
+    // Part payments are read through the plan's goals, so a chat opened
+    // before the plan landed has none noted yet.
+    _onGoalProgress();
     if (activeGoalNotifier.value != null || room.currentGoal == null) return;
     activeGoalNotifier.value = room.currentGoal;
   }
