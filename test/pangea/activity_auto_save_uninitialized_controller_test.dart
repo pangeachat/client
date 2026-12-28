@@ -8,6 +8,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_auto_save_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
+import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'get_test_client.dart';
 
@@ -25,6 +26,10 @@ import 'get_test_client.dart';
 /// The service must decline the publish, not throw. It is not a loss: the total
 /// only ever rises and the next sweep republishes.
 class _FakeAnalyticsService implements AnalyticsDataService {
+  @override
+  late final AnalyticsUpdateDispatcher updateDispatcher =
+      AnalyticsUpdateDispatcher(this);
+
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
 }

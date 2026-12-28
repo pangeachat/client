@@ -22,6 +22,7 @@ import 'package:fluffychat/features/user/user_model.dart' as user_model;
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 
 /// pangeachat/.github#410 — whose language a call transcript half is
 /// transcribed against.
@@ -62,15 +63,6 @@ class _AccountDataApi extends FakeMatrixApi {
 const _accountDataRoute =
     '/client/v3/user/%40test%3AfakeServer.notExisting/account_data/'
     '${UserConstants.userProfile}';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -214,7 +206,7 @@ void main() {
       final foreground = await account('foreground');
       setLanguages(foreground, l1: 'en', l2: 'hi');
       MatrixState.pangeaController = PangeaController(
-        matrixState: _FakeMatrixState(foreground),
+        matrixState: FakeMatrixState(foreground),
       );
 
       // The account that actually owns the room the call is in, and that will
@@ -251,7 +243,7 @@ void main() {
     // two indistinguishable and the assertion vacuous.
     setLanguages(foreground, l1: 'ko', l2: 'hi');
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(foreground),
+      matrixState: FakeMatrixState(foreground),
     );
 
     // An account that has set neither language: a fresh signup, or one whose
@@ -282,7 +274,7 @@ void main() {
     final foreground = await account('foreground');
     setLegacyLanguages(foreground, l1: 'en', l2: 'hi');
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(foreground),
+      matrixState: FakeMatrixState(foreground),
     );
 
     // Positive control, so the assertion below cannot pass vacuously: saving

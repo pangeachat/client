@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
+import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
@@ -8,6 +9,7 @@ import 'package:fluffychat/features/activity_sessions/activity_roles_room_extens
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/activity_sessions/play_with_bot_intent.dart';
+import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -199,8 +201,10 @@ class SelectRoleSessionController extends State<SelectRoleSession>
     if (activityRoom != null && activityRoom.membership == Membership.join) {
       await showFutureLoadingDialog(
         context: context,
-        future: () =>
-            activityRoom.joinActivity(activity.roles[selectedRoleId]!),
+        future: () => activityRoom.joinActivity(
+          activity.roles[selectedRoleId]!,
+          plan: activity,
+        ),
       );
     } else if (widget.roomId != null) {
       await showFutureLoadingDialog(context: context, future: _joinActivity);
@@ -210,9 +214,13 @@ class SelectRoleSessionController extends State<SelectRoleSession>
       // Peeked, not taken: a failed launch leaves Confirm retryable with the
       // same choice.
       final level = PlayLevelIntent.peek(activity.activityId);
-      // Read once, so the course-link requirement and the bot's seat below
-      // agree even if the intent expires during the launch.
+      // Read once, so the bot's seat below matches the launch even if the
+      // intent expires during it.
       final withBot = PlayWithBotIntent.isPending(activity.activityId);
+      // The Can-Do on show in the course the activity was opened from.
+      final openedFromCanDoId = selectedMissionIdFor(
+        GoRouterState.of(context).uri,
+      );
       final resp = await showFutureLoadingDialog(
         context: context,
         futureWithStatus: (setStatus) => client.launchActivitySession(
@@ -220,10 +228,7 @@ class SelectRoleSessionController extends State<SelectRoleSession>
           activity.roles[selectedRoleId],
           primarySpace: widget.course,
           playLevel: level,
-          // A session with other people belongs in the course; one the
-          // course's controls keep out is not left behind unlinked. Pangea
-          // Bot's session is always allowed (owner).
-          requireCourseLink: !withBot,
+          openedFromCanDoId: openedFromCanDoId,
           onStage: (stage) => setStatus(stage.label(l10n)),
         ),
       );
@@ -331,7 +336,10 @@ class SelectRoleSessionController extends State<SelectRoleSession>
         true,
       );
 
-      await room()!.joinActivity(activity.roles[_selectedRoleId]!);
+      await room()!.joinActivity(
+        activity.roles[_selectedRoleId]!,
+        plan: activity,
+      );
     } catch (e) {
       if (e is! RoleException) {
         rethrow;

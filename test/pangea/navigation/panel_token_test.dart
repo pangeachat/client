@@ -10,6 +10,7 @@ import 'package:fluffychat/features/navigation/token_params/room_subpage_token.d
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/token_params/settings_token.dart';
 import 'package:fluffychat/features/navigation/token_params/vocab_analytics_token.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/widgets/analytics_summary/progress_indicators_enum.dart';
 
@@ -37,6 +38,27 @@ void main() {
       expect(PanelToken.parse('Bad'), isNull); // uppercase
       expect(PanelToken.parse('1abc'), isNull); // leading digit
       expect(PanelToken.parse(':param'), isNull); // empty type
+    });
+
+    test('a param its parser cannot read is skipped and reported once', () {
+      ErrorHandler.resetReportedOnceKeysForTest();
+      addTearDown(ErrorHandler.resetReportedOnceKeysForTest);
+
+      // An invite field with no content after its marker makes the parser
+      // read past the end of the field.
+      expect(PanelToken.parse('coursepage:invite.'), isNull);
+      expect(
+        ErrorHandler.reportedOnceKeysForTest,
+        contains('panel-token-param-coursepage'),
+      );
+    });
+
+    test('a param its parser reads is not reported', () {
+      ErrorHandler.resetReportedOnceKeysForTest();
+      addTearDown(ErrorHandler.resetReportedOnceKeysForTest);
+
+      expect(PanelToken.parse('coursepage:invite'), isNotNull);
+      expect(ErrorHandler.reportedOnceKeysForTest, isEmpty);
     });
 
     test('the blocked-vocab push leaf round-trips (#6803)', () {
@@ -258,6 +280,69 @@ void main() {
         PanelTypesEnum.settingspage,
       ]);
       expect((r[1].param as SettingsTokenParam).subpage, 'security/3pid');
+    });
+
+    // #9791: the Chats page became Audio; a link to a page that no longer
+    // exists showed the settings menu twice, side by side.
+    test('an old Chats page link opens the Audio page', () {
+      final r = right('/?right=settings,settingspage:chat');
+      expect(r.map((t) => t.type), [
+        PanelTypesEnum.settings,
+        PanelTypesEnum.settingspage,
+      ]);
+      expect((r[1].param as SettingsTokenParam).subpage, 'audio');
+    });
+
+    test(
+      'a link to a settings page that does not exist opens the menu once',
+      () {
+        for (final page in [
+          'nosuchpage',
+          'account',
+          'security/nosuchpage',
+          // Pages that need a field have nothing to show without it.
+          'security/managed',
+          'subscription/selected',
+        ]) {
+          expect(
+            right('/?right=settings,settingspage:$page').map((t) => t.type),
+            [PanelTypesEnum.settings],
+            reason: page,
+          );
+          expect(right('/?right=settingspage:$page').map((t) => t.type), [
+            PanelTypesEnum.settings,
+          ], reason: '$page without the menu token');
+        }
+      },
+    );
+
+    test('every settings page the app opens is a known page', () {
+      for (final page in [
+        'learning',
+        'style',
+        'audio',
+        'notifications',
+        'devices',
+        'subscription',
+        'subscription/history',
+        'subscription/discount.CODE',
+        'subscription/selected.plan_1',
+        'security',
+        'security/managed.!room',
+        'managed.!room',
+        'security/password',
+        'security/3pid',
+        'security/ignorelist',
+        'security/ignorelist/@someone:example.org',
+        'profile',
+        'profile/edit',
+      ]) {
+        expect(
+          SettingsTokenParam.parse(page).isKnownPage,
+          isTrue,
+          reason: page,
+        );
+      }
     });
 
     test('the course card on its More tab, the invite page beside it', () {

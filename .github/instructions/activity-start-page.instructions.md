@@ -22,7 +22,7 @@ What a learner sees on tapping an activity, in every state. Its job is to start 
 
 ## The top of the page
 
-- Title row: a control top-left (a close X, or a back arrow to the open sessions or course card), then the title, share and focus; flag sits with the description, off the buttons. Info row, always: creator, language (its chip [switches to it](language-switching.instructions.md#where-a-switch-is-offered)), level, players, and the rating (NEW until rated), shown nowhere else.
+- Title row: a control top-left (a close X, or a back arrow to the open sessions or course card), then the title, share and focus. Info row, always: creator, language (its chip [switches to it](language-switching.instructions.md#where-a-switch-is-offered)), level, players, and the rating (NEW until rated), shown nowhere else.
 - The credit is the owner's profile, so teachers control it, else their account id and a placeholder icon. Pangea's name and logo only for Pangea's own: an ugly credit beats giving Pangea a teacher's work.
 - A vocab word opens its card; another switches cards in one tap; any other tap only closes it.
 
@@ -45,7 +45,7 @@ What a learner sees on tapping an activity, in every state. Its job is to start 
 
 ### Completed sessions
 
-- Opens with the learner's total XP from the activity across courses, as their card's stamp ([what fills a Can-Do](quests.instructions.md#what-fills-a-can-do)). Lists this course's sessions, then others under Other courses, matching the total; an admin sees everyone's, own first. Each shows the XP it paid the viewer.
+- Opens with the learner's total XP from the activity across courses, as their card's stamp ([what fills a Can-Do](../../../.github/.github/instructions/can-do-progress.instructions.md#what-fills-a-can-do)). Lists this course's sessions, then others under Other courses, matching the total; an admin sees everyone's, own first. Each shows the XP it paid the viewer.
 
 ### A discussion
 

@@ -22,7 +22,9 @@ retry() {
 # Generating the bindings costs ~4 minutes (clone + cargo install + wasm build)
 # and its output depends only on the pinned flutter_vodozemac version and this
 # script, so CI caches ./assets/vodozemac and skips the build when it restores.
-# See ci.instructions.md. Delete the files (or the cache) to force a rebuild.
+# Delete the files (or the cache) to force a rebuild. Cache these files, not the
+# Rust build: that is in .vodozemac/rust/target, which this script deletes before
+# a cache could save it, and the repo has no target/debug of its own.
 if ls ./assets/vodozemac/vodozemac_bindings_dart* >/dev/null 2>&1; then
   echo "prepare-web: vodozemac bindings already present, skipping build"
 else

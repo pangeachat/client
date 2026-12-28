@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/expiring_storage_box.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_download.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_event.dart';
@@ -632,7 +633,7 @@ class CallService {
     if (homeserver == null) return null;
     try {
       return _focus = await _discovery.discover(homeserver);
-    } catch (e) {
+    } catch (e, s) {
       // Only a definitive answer is remembered, so a blip does not hide the call
       // button for the session. But the chat header asks on every direct room
       // opened, so an outage would otherwise mean a request per room — the
@@ -641,11 +642,25 @@ class CallService {
       // A lookup already in flight when the account logs out resumes here, so
       // the guard belongs at the point of scheduling, not only in dispose.
       if (_disposed) return null;
+      // Until a retry answers, the call buttons are hidden. Once per session:
+      // the retry repeats every [_retryFocusAfter] for as long as the lookup
+      // keeps failing, and the first event carries the signal.
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: focusLookupFailedKey,
+          e: e,
+          s: s,
+          data: const {},
+        ),
+      );
       _focusRetry?.cancel();
       _focusRetry = Timer(_retryFocusAfter, () => _resolving = null);
       return null;
     }
   }();
+
+  /// The [ErrorHandler.logErrorOnce] key a failed focus lookup spends.
+  static const focusLookupFailedKey = 'rtc_focus_lookup_failed';
 
   /// How long a failed lookup is left in place before the next ask retries it.
   static const _retryFocusAfter = Duration(seconds: 30);
@@ -1059,47 +1074,6 @@ class CallService {
     return grant;
   }
 
-  /// Every device of this account holding a live membership in the current call,
-  /// this one included.
-  ///
-  /// The SDK adds another of your own devices as an ordinary participant — it
-  /// excludes only the exact local device from mesh setup — so these come
-  /// straight off the session.
-  /// Read from room state rather than the session's participant list, because
-  /// this has to answer before this device has announced itself — the whole
-  /// point is to know whether to record from the first word, and the session
-  /// does not list anyone until membership changes have been processed.
-  ///
-  /// Expired memberships are skipped: a device that crashed stops renewing, and
-  /// treating it as present would hand it a recording it cannot make.
-  List<String> get myDeviceIdsInCall {
-    final session = _current;
-    if (session == null) return const [];
-    // Every state key, not the one this device's id resolves to. Where a room
-    // keys membership per device, asking for "this user's key" returns only this
-    // device — and every device would then believe it was alone and record.
-    return [
-      for (final memberships
-          in session.room.getCallMembershipsFromRoom(voip).values)
-        for (final m in memberships)
-          if (m.userId == client.userID &&
-              m.callId == session.groupCallId &&
-              !m.isExpired)
-            m.deviceId,
-    ];
-  }
-
-  /// Whether anyone other than this account is still in the call.
-  ///
-  /// A direct-message call is over when the other person leaves; there is nobody
-  /// left to talk to, and staying would hold a microphone open for a
-  /// conversation that has ended.
-  bool get hasRemoteParticipants {
-    final session = _current;
-    if (session == null) return false;
-    return session.participants.any((p) => p.userId != client.userID);
-  }
-
   /// Whether THIS device is already in a call, anywhere.
   ///
   /// The local session, not room state — so a stale membership a failed retract
@@ -1129,10 +1103,6 @@ class CallService {
     required bool abandoned,
     required bool joining,
   }) => (hasSession && !abandoned) || joining;
-
-  /// Fires when participants join or leave the current call.
-  Stream<MatrixRTCCallEvent>? get callEvents =>
-      _current?.matrixRTCEventStream.stream;
 
   /// Rings the other side, and returns the notification's event id.
   ///
@@ -2799,7 +2769,9 @@ class CallService {
       // that is stuck would otherwise leave them open for as long as it hung.
       try {
         await _entering?.timeout(_settleEnterWithin);
-      } catch (_) {}
+      } catch (_) {
+        // silent-ok: the call that issued the enter handles its failure.
+      }
       // Retried here, holding the session, because releasing it first left
       // nothing to retry WITH — a later attempt would find nothing to leave and
       // report success it had not achieved. The SDK's own leave() also stops

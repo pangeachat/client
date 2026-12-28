@@ -66,8 +66,9 @@ class PinSemanticsLayer extends StatefulWidget {
   /// counts can never drift (#8753).
   final String? Function(QuestActivityCard card)? liveDetailOf;
 
-  /// What the pin's marks add after its status — a course ping, the learner's
-  /// finished XP (#9559) — or null when it carries neither. Drawn on the pin
+  /// What the pin's marks add after its status — a title still being
+  /// translated, a course ping, the learner's finished XP (#9559) — or null
+  /// when it carries none. Drawn on the pin
   /// or its card, so announced here too.
   final String? Function(QuestActivityCard card)? markDetailOf;
 

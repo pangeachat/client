@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_analytics/space_analytics_summary_enum.dart';
@@ -327,94 +328,12 @@ enum ConstructUseTypeEnum {
     }
   }
 
-  /// Returns the point value for the construct use type
-  /// This is used to calculate the both the total points for a user and per construct
-  /// Users get slightly negative points for incorrect uses to encourage them to be more careful
-  /// They get the most points for direct uses without help.
-  /// They get a small amount of points for correct uses in interactions.
-  /// Practice exercises get a moderate amount of points.
-  int get pointValue {
-    switch (this) {
-      case ConstructUseTypeEnum.corPA:
-      case ConstructUseTypeEnum.corWL:
-      case ConstructUseTypeEnum.corM:
-      case ConstructUseTypeEnum.corLM:
-      case ConstructUseTypeEnum.corLA:
-      case ConstructUseTypeEnum.corRA:
-      case ConstructUseTypeEnum.corGC:
-      case ConstructUseTypeEnum.corGE:
-        return 5;
+  /// The XP one use of this type pays ([xpForUse]).
+  int get pointValue => xpForUse(this);
 
-      case ConstructUseTypeEnum.pvm:
-      case ConstructUseTypeEnum.pvc:
-        return 4;
-
-      case ConstructUseTypeEnum.wa:
-      case ConstructUseTypeEnum.corHWL:
-      case ConstructUseTypeEnum.em:
-        return 3;
-
-      case ConstructUseTypeEnum.corIGC:
-      case ConstructUseTypeEnum.corL:
-        return 2;
-
-      case ConstructUseTypeEnum.click:
-      case ConstructUseTypeEnum.corIt:
-      case ConstructUseTypeEnum.corMM:
-      case ConstructUseTypeEnum.bonus:
-      case ConstructUseTypeEnum.sug:
-        return 1;
-
-      case ConstructUseTypeEnum.ignIt:
-      case ConstructUseTypeEnum.ignIGC:
-      case ConstructUseTypeEnum.ignPA:
-      case ConstructUseTypeEnum.ignWL:
-      case ConstructUseTypeEnum.ignHWL:
-      case ConstructUseTypeEnum.ignL:
-      case ConstructUseTypeEnum.ignM:
-      case ConstructUseTypeEnum.ignMM:
-      case ConstructUseTypeEnum.unk:
-      case ConstructUseTypeEnum.nan:
-      case ConstructUseTypeEnum.ga:
-      case ConstructUseTypeEnum.ta:
-      // Passive exposure. The learner did not ask for this audio and did not
-      // answer anything, so paying XP for it would inflate every word they
-      // happen to have heard.
-      case ConstructUseTypeEnum.hrd:
-      case ConstructUseTypeEnum.aud:
-      // A read-aloud miss is as likely the recognizer's as the learner's, and
-      // there is no guessing a read, so it costs nothing — unlike a wrong
-      // multiple-choice pick (speaking-practice.instructions.md, "What
-      // counts").
-      case ConstructUseTypeEnum.incRA:
-        return 0;
-
-      case ConstructUseTypeEnum.incMM:
-      case ConstructUseTypeEnum.incIt:
-      case ConstructUseTypeEnum.incIGC:
-      case ConstructUseTypeEnum.incM:
-      case ConstructUseTypeEnum.incLM:
-      case ConstructUseTypeEnum.incLA:
-      case ConstructUseTypeEnum.incGC:
-      case ConstructUseTypeEnum.incGE:
-      case ConstructUseTypeEnum.incPA:
-      case ConstructUseTypeEnum.incWL:
-      case ConstructUseTypeEnum.incHWL:
-      case ConstructUseTypeEnum.incL:
-        return -1;
-    }
-  }
-
-  /// XP of a stored use that carries none. Only apps from before April 2025
-  /// wrote such uses, and these four wrong answers cost 2 then and until
-  /// #10060. Reading them at [pointValue] would change XP already earned.
-  int get unrecordedXP => switch (this) {
-    ConstructUseTypeEnum.incPA ||
-    ConstructUseTypeEnum.incWL ||
-    ConstructUseTypeEnum.incHWL ||
-    ConstructUseTypeEnum.incL => -2,
-    _ => pointValue,
-  };
+  /// The XP of a stored use of this type that carries none
+  /// ([xpForUnrecordedUse]).
+  int get unrecordedXP => xpForUnrecordedUse(this);
 
   bool get sentByUser {
     switch (this) {

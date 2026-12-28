@@ -3,11 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:async/async.dart' show Result;
 import 'package:go_router/go_router.dart';
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Result;
 
-import 'package:fluffychat/features/activity_sessions/activity_feedback_repo.dart';
-import 'package:fluffychat/features/activity_sessions/activity_feedback_request.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
@@ -18,6 +17,7 @@ import 'package:fluffychat/features/activity_sessions/activity_session_discovery
 import 'package:fluffychat/features/activity_sessions/activity_session_preview_repo.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/navigation/panel_focus.dart';
@@ -29,6 +29,7 @@ import 'package:fluffychat/features/navigation/token_params/activity_token.dart'
 import 'package:fluffychat/features/navigation/token_params/room_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
+import 'package:fluffychat/features/quests/repo/pending_translation_reread.dart';
 import 'package:fluffychat/features/room_summaries/activity_session_previews_extension.dart';
 import 'package:fluffychat/features/room_summaries/room_summaries_model.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
@@ -44,8 +45,6 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/named_timeout.dart';
-import 'package:fluffychat/pangea/common/widgets/feedback_dialog.dart';
-import 'package:fluffychat/pangea/common/widgets/feedback_response_dialog.dart';
 import 'package:fluffychat/pangea/extensions/leave_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/archived_session_controller.dart';
@@ -54,6 +53,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart'
 import 'package:fluffychat/routes/chat/activity_sessions/full_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/not_started_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/select_role_session_controller.dart';
+import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
@@ -164,6 +164,16 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   bool activityRemoved = false;
 
   ActivityPlanModel? activity;
+
+  /// Reads the plan again while it is shown in its original language and its
+  /// translation is on its way.
+  PendingTranslationReread<ActivityPlanLookup>? _translationReread;
+
+  /// About as long as one translation takes.
+  static const Duration _translationInterval = Duration(seconds: 3);
+
+  /// Whether the page says that its text is being translated.
+  bool get translating => _translationReread?.isActive ?? false;
   late ActivitySessionSummariesModel _roomSummariesModel;
 
   /// The learner's saved sessions of this activity outside the course in
@@ -314,10 +324,28 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     _maybeStartStartPageTutorials();
   }
 
+  /// A page taken out of the tree is cut off from its ancestors while
+  /// [mounted] still says true, so it stops hearing the map's reads until it
+  /// is put back.
+  @override
+  void deactivate() {
+    DiscoveredSessionsCache.instance.removeListener(
+      _onDiscoveredSessionsChanged,
+    );
+    super.deactivate();
+  }
+
+  @override
+  void activate() {
+    super.activate();
+    DiscoveredSessionsCache.instance.addListener(_onDiscoveredSessionsChanged);
+  }
+
   @override
   void dispose() {
     // The next activity opens at the usual height until its CTAs measure.
     ActivitySheetCtaHeight.set(ActivitySheetCtaHeight.defaultHeight);
+    _translationReread?.cancel();
     scrollController.dispose();
     pickedRoleNotifier.dispose();
     stepBack.dispose();
@@ -383,6 +411,18 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
         : null;
   }
 
+  /// What one goal pays in the session on this page: what the session saved,
+  /// from its room once that has synced, else from its preview. Before there
+  /// is a session, what the level picked for it will pay.
+  int get goalXp {
+    final roomId = widget.roomId;
+    if (roomId == null) return PlayLevelIntent.peek(widget.activityId).goalXp;
+    final room = activityRoom;
+    return room?.getState(PangeaEventTypes.activityPlan) != null
+        ? room!.goalXp
+        : _roomSummariesModel.getRoomSummary(roomId)?.goalXp ?? kGoalXp;
+  }
+
   /// The preview hasn't said yet whether this learner's invite still has a
   /// seat, so the page can't offer one.
   bool get awaitingInvitedSession => invitedRoom != null && !_sessionReadEnded;
@@ -433,6 +473,8 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     final activityId = widget.activityId;
     final roomId = widget.roomId;
     final keepsPlan = _showsSessionPlan;
+    _translationReread?.cancel();
+    _translationReread = null;
     try {
       setState(() {
         loading = !keepsPlan;
@@ -664,6 +706,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     switch (lookup.status) {
       case ActivityPlanLookupStatus.found:
         activity = lookup.plan;
+        _followTranslation(lookup);
       case ActivityPlanLookupStatus.removed:
         // Removed-activity fallback ladder
         // (activity-start-page.instructions.md, "When the activity can't be
@@ -684,6 +727,35 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
         // connection") (#8705).
         throw lookup.error ?? Exception("Activity plan fetch failed");
     }
+  }
+
+  void _followTranslation(ActivityPlanLookup first) {
+    final activityId = widget.activityId;
+    final roomId = widget.roomId;
+    final version = activityRoom?.pinnedActivityVersionId;
+    final repo = ActivityPlanRepo.instance;
+    _translationReread?.cancel();
+    _translationReread = PendingTranslationReread(
+      every: _translationInterval,
+      read: () async {
+        final lookup = await repo.lookup(
+          activityId,
+          version: version,
+          // Behind another panel it asks nothing of its own, and takes what
+          // the repo's slower re-reads bring.
+          forceRefresh: _isFocused,
+        );
+        return lookup.plan == null
+            ? Result.error(lookup.error ?? lookup.status)
+            : Result.value(lookup);
+      },
+      pendingCount: (lookup) => lookup.translationPending ? 1 : 0,
+      onRead: (lookup) {
+        if (_stillShows(activityId, roomId)) {
+          setState(() => activity = lookup.plan);
+        }
+      },
+    )..follow(first);
   }
 
   /// Copy the activity's standalone shareable link to the clipboard. Mirrors
@@ -713,52 +785,6 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
         content: Text(L10n.of(context).copiedToClipboard),
         showCloseIcon: true,
       ),
-    );
-  }
-
-  Future<void> submitActivityFeedback() async {
-    final feedback = await showDialog<String?>(
-      context: context,
-      builder: (context) {
-        return FeedbackDialog(
-          title: L10n.of(context).feedbackTitle,
-          onSubmit: (feedback) {
-            Navigator.of(context).pop(feedback);
-          },
-        );
-      },
-    );
-
-    if (feedback == null || feedback.isEmpty) {
-      return;
-    }
-
-    final resp = await showFutureLoadingDialog(
-      context: context,
-      future: () => ActivityFeedbackRepo.submitFeedback(
-        ActivityFeedbackRequest(
-          activityId: widget.activityId,
-          feedbackText: feedback,
-          userId: Matrix.of(context).client.userID!,
-          userL1: MatrixState.pangeaController.userController.userL1Code!,
-          userL2: MatrixState.pangeaController.userController.userL2Code!,
-        ),
-      ),
-    );
-
-    if (resp.isError) {
-      return;
-    }
-
-    await showDialog(
-      context: context,
-      builder: (context) {
-        return FeedbackResponseDialog(
-          title: L10n.of(context).feedbackTitle,
-          feedback: resp.result!.userFriendlyResponse,
-          description: L10n.of(context).feedbackRespDesc,
-        );
-      },
     );
   }
 
@@ -885,41 +911,43 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   bool _tutorialLaunchersRegistered = false;
 
   /// Whether THIS instance is the focused start page — the only one allowed to
-  /// claim the tutorial targets and drive the sequences, because the page can
+  /// claim the tutorial targets, drive the sequences and keep asking for its
+  /// translation, because the page can
   /// be mounted twice at once (an `activity` panel and a session room's start
   /// view) and a target id has one claimant ([TutorialTarget]). Mirrors
   /// [ChatController.isFocused]: the shell publishes the one live left token;
   /// with none published, this is the single route-driven mount.
-  bool get _hostsTutorial {
+  bool get _isFocused {
     final focused = PanelFocusController.instance.focusedLeftToken;
     if (focused == null) return true;
-    try {
-      final param = PanelToken.parse(focused)?.param;
-      if (param is ActivityTokenParam) {
-        return param.activityId == widget.activityId;
-      }
-      if (param is RoomTokenParam) {
-        final roomId = widget.roomId;
-        return roomId != null && shortRoomId(param.id) == shortRoomId(roomId);
-      }
-      return false;
-    } catch (_) {
-      return false;
+    // [PanelToken.parse] returns null for a malformed token rather than
+    // throwing, so nothing here can throw.
+    final param = PanelToken.parse(focused)?.param;
+    if (param is ActivityTokenParam) {
+      return param.activityId == widget.activityId && _shows(param.roomId);
     }
+    return param is RoomTokenParam && _shows(param.id);
+  }
+
+  /// Whether this page is on the session [roomId], or on none when null.
+  bool _shows(String? roomId) {
+    final own = widget.roomId;
+    if (own == null || roomId == null) return own == roomId;
+    return shortRoomId(own) == shortRoomId(roomId);
   }
 
   /// The join list's target id, passed into the view only while this instance
   /// hosts — the non-hosting mount gets null and stays a pass-through.
   String? get openSessionsTargetId =>
-      _hostsTutorial ? TutorialTargetIds.openSessionsList : null;
+      _isFocused ? TutorialTargetIds.openSessionsList : null;
 
   /// The role grid's target id; same hosting rule as [openSessionsTargetId].
   String? get activityRolesTargetId =>
-      _hostsTutorial ? TutorialTargetIds.activityRolesList : null;
+      _isFocused ? TutorialTargetIds.activityRolesList : null;
 
   /// A level tile's target id; same hosting rule as [openSessionsTargetId].
   String? playLevelTargetId(PlayLevel level) =>
-      _hostsTutorial ? TutorialTargetIds.playLevel(level.name) : null;
+      _isFocused ? TutorialTargetIds.playLevel(level.name) : null;
 
   /// A tutorial surface changed below this state's own setState horizon —
   /// the sub-page switched ([NotStartedSessionController]), or a target
@@ -929,7 +957,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
 
   void _onPanelFocusChanged() {
     if (!mounted) return;
-    // The target-id getters read [_hostsTutorial]; rebuild so the pass-downs
+    // The target-id getters read [_isFocused]; rebuild so the pass-downs
     // re-evaluate before the registration check runs post-frame.
     setState(() {});
     _syncTutorialRegistration();
@@ -940,7 +968,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   /// when focus moves — a non-hosting instance left registered would win the
   /// launcher slot and no-op forever.
   void _syncTutorialRegistration() {
-    final shouldHost = _hostsTutorial;
+    final shouldHost = _isFocused;
     if (shouldHost == _tutorialLaunchersRegistered) return;
     if (shouldHost) {
       _tutorials.registerLauncher(
@@ -1006,7 +1034,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
   }
 
   void _checkStartPageTutorials() {
-    if (!mounted || !_hostsTutorial) return;
+    if (!mounted || !_isFocused) return;
     // An unloaded profile reports every tutorial as already seen — not a "no".
     if (!MatrixState
         .pangeaController
@@ -1110,7 +1138,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
             ),
         ],
       ),
-      isFocused: _hostsTutorial,
+      isFocused: _isFocused,
     );
   }
 
@@ -1147,7 +1175,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
           ),
         ],
       ),
-      isFocused: _hostsTutorial,
+      isFocused: _isFocused,
     );
   }
 

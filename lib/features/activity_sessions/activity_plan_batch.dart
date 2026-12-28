@@ -27,6 +27,8 @@ class ActivityPlanBatchRequest {
     'activity_ids': activityIds,
     if (l1 != null && l1!.isNotEmpty) 'l1': l1,
     if (versions.isNotEmpty) 'versions': versions,
+    // As on the single read ([ActivityPlanRepo.fetch]).
+    'defer_translation': true,
   };
 }
 

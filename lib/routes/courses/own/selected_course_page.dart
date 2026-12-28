@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart' as sdk;
 
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_access/course_settings_model.dart';
 import 'package:fluffychat/features/course_access/course_access.dart';
 import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
@@ -20,6 +21,7 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/widgets/course_access_sheet.dart';
 import 'package:fluffychat/pangea/spaces/client_spaces_extension.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
+import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/courses/add_course_tile_content.dart';
 import 'package:fluffychat/routes/courses/own/course_creation_settings_widget.dart';
@@ -149,6 +151,13 @@ class SelectedCourseController extends State<SelectedCourse>
               type: PangeaEventTypes.courseSettings,
               content: CourseSettingsModel(
                 requireAnalyticsAccess: requireAnalyticsAccess,
+              ).toJson(),
+            ),
+            sdk.StateEvent(
+              type: PangeaEventTypes.teacherMode,
+              content: const TeacherModeModel(
+                enabled: false,
+                xpToCompleteObjective: kNewCourseXpToCompleteObjective,
               ).toJson(),
             ),
           ],

@@ -23,9 +23,6 @@ class CoursePlanFilter<T> extends StatefulWidget {
   /// automated UI drivers), so each option carries an explicit label.
   final String Function(T)? itemSemanticLabel;
 
-  /// Accessible name/hint for the in-menu search field.
-  final String? searchHint;
-
   /// Accessible name for the dropdown trigger button.
   final String? buttonSemanticLabel;
 
@@ -40,7 +37,6 @@ class CoursePlanFilter<T> extends StatefulWidget {
     this.enableSearch = false,
     this.searchMatchFn,
     this.itemSemanticLabel,
-    this.searchHint,
     this.buttonSemanticLabel,
   });
 

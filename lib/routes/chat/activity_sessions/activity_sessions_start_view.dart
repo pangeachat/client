@@ -22,6 +22,7 @@ import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/content_creator_chip.dart';
 import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_rating_meter.dart';
@@ -117,10 +118,11 @@ class ActivitySessionStartView extends StatelessWidget {
             // it was set from the plan's title at room creation.
             title: (activity?.title ?? _archivedRoomName(context)) == null
                 ? null
-                : Text(
+                : TranslatingTitle(
                     activity?.title ?? _archivedRoomName(context)!,
+                    translating: controller.translating,
+                    announced: true,
                     maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: FluffyThemes.isColumnMode(context)
                         ? theme.textTheme.titleLarge
                         : theme.textTheme.titleMedium?.copyWith(
@@ -330,60 +332,30 @@ class ActivitySessionStartView extends StatelessWidget {
                                               CrossAxisAlignment.start,
                                           spacing: 12.0,
                                           children: [
-                                            Row(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Expanded(
-                                                  child: Linkify(
-                                                    text: activity.description,
-                                                    options:
-                                                        const LinkifyOptions(
-                                                          humanize: false,
-                                                        ),
-                                                    useMouseRegion: true,
-                                                    style: theme
-                                                        .textTheme
-                                                        .bodyLarge,
-                                                    linkStyle: theme
-                                                        .textTheme
-                                                        .bodyLarge
-                                                        ?.copyWith(
-                                                          color: theme
-                                                              .colorScheme
-                                                              .primary,
-                                                          decoration:
-                                                              TextDecoration
-                                                                  .underline,
-                                                          decorationColor: theme
-                                                              .colorScheme
-                                                              .primary,
-                                                        ),
-                                                    onOpen: (link) =>
-                                                        UrlLauncher(
-                                                          context,
-                                                          link.url,
-                                                        ).launchUrl(),
+                                            Linkify(
+                                              text: activity.description,
+                                              options: const LinkifyOptions(
+                                                humanize: false,
+                                              ),
+                                              useMouseRegion: true,
+                                              style: theme.textTheme.bodyLarge,
+                                              linkStyle: theme
+                                                  .textTheme
+                                                  .bodyLarge
+                                                  ?.copyWith(
+                                                    color: theme
+                                                        .colorScheme
+                                                        .primary,
+                                                    decoration: TextDecoration
+                                                        .underline,
+                                                    decorationColor: theme
+                                                        .colorScheme
+                                                        .primary,
                                                   ),
-                                                ),
-                                                // The flag rides the top-right of
-                                                // the text content at every size:
-                                                // out of the buttons, which hold
-                                                // only the choices, and on the
-                                                // main page alone, since the
-                                                // Completed subpage has no
-                                                // description to anchor it.
-                                                IconButton(
-                                                  tooltip: L10n.of(
-                                                    context,
-                                                  ).feedbackButton,
-                                                  icon: const Icon(
-                                                    Icons.flag_outlined,
-                                                  ),
-                                                  onPressed: controller
-                                                      .submitActivityFeedback,
-                                                ),
-                                              ],
+                                              onOpen: (link) => UrlLauncher(
+                                                context,
+                                                link.url,
+                                              ).launchUrl(),
                                             ),
                                             if (activity.vocab.isNotEmpty)
                                               ActivityVocabWidget(

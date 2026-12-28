@@ -6,5 +6,4 @@ class BotName {
       : Environment.isStagingEnvironment
       ? "@bot:staging.pangea.chat"
       : "@bot:pangea.chat";
-  static String get localBot => "@matrix-bot-test:staging.pangea.chat";
 }

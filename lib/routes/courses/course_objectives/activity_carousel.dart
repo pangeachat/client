@@ -28,9 +28,10 @@ class ActivityCarousel extends StatefulWidget {
 
   final void Function(QuestActivity) onTap;
 
-  /// The learner's total XP from an activity's saved sessions in their
-  /// current language (#9559). Above zero is what "finished" means: the card
-  /// wears the completed stamp with this number.
+  /// The learner's total XP from an activity's sessions in their current
+  /// language once they have finished it, zero before then (#9559). Above
+  /// zero is what "finished" means: the card wears the completed stamp with
+  /// this number.
   final int Function(String) xpByActivity;
 
   /// How many times the learner has finished an activity, for the ×N on its
@@ -148,7 +149,9 @@ class _ActivityCarouselState extends State<ActivityCarousel> {
   bool get _showBackArrow {
     try {
       return _scrollController.hasClients && _scrollController.offset > 0;
-    } catch (_) {}
+    } catch (_) {
+      // silent-ok: not laid out yet, so there is no arrow to show.
+    }
     return false;
   }
 
@@ -160,7 +163,9 @@ class _ActivityCarouselState extends State<ActivityCarousel> {
           return position.pixels < position.maxScrollExtent;
         }
       }
-    } catch (_) {}
+    } catch (_) {
+      // silent-ok: not laid out yet, so there is no arrow to show.
+    }
     return false;
   }
 
@@ -282,6 +287,7 @@ class _ActivityCarouselState extends State<ActivityCarousel> {
                       final framed = switch (ref.plan.activityMode.cardStyle) {
                         ActivityCardStyle.discussion => DiscussionCard(
                           plan: ref.plan,
+                          translating: ref.translating,
                           standing:
                               discussionStandings[ref.activityId] ??
                               const DiscussionStanding(),
@@ -301,6 +307,7 @@ class _ActivityCarouselState extends State<ActivityCarousel> {
                               opacity: canStart ? 1.0 : 0.5,
                               child: ActivitySuggestionCard(
                                 activity: ref.plan,
+                                translating: ref.translating,
                                 width: _cardWidth,
                                 height: _cardHeight,
                                 fontSize: _isColumnMode ? 16.0 : 12.0,

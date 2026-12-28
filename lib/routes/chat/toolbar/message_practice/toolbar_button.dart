@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/pangea/common/widgets/pressable_button.dart';
-import 'package:fluffychat/pangea/common/widgets/shimmer_background.dart';
+import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/routes/chat/toolbar/message_practice/message_practice_mode_enum.dart';
 
 class ToolbarButton extends StatelessWidget {
@@ -27,6 +27,7 @@ class ToolbarButton extends StatelessWidget {
     final theme = Theme.of(context);
     final color = mode.iconButtonColor(context, isComplete);
     final ink = mode.iconButtonInk(context, isComplete);
+    final radius = BorderRadius.circular(20.0);
     return Container(
       width: 44.0,
       height: 44.0,
@@ -34,14 +35,16 @@ class ToolbarButton extends StatelessWidget {
       child: Tooltip(
         message: mode.tooltip(context),
         child: PressableButton(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: radius,
           depressed: isSelected,
           color: color,
           onPressed: setMode,
           playSound: true,
           colorFactor: 0.3,
-          builder: (context, depressed, shadowColor) => ShimmerBackground(
+          builder: (context, depressed, shadowColor) => PulsingGlow(
             enabled: shimmer,
+            color: theme.toolbarGlow,
+            borderRadius: radius,
             child: Container(
               height: 40.0,
               width: 40.0,

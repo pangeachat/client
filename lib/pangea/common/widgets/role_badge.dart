@@ -10,6 +10,7 @@ import 'package:fluffychat/pangea/spaces/space_constants.dart';
 enum RoleBadgeType {
   invited,
   knocking,
+  owner,
   admin,
   moderator;
 
@@ -18,6 +19,11 @@ enum RoleBadgeType {
   static RoleBadgeType? forMember(User user) => switch (user.membership) {
     Membership.invite => RoleBadgeType.invited,
     Membership.knock => RoleBadgeType.knocking,
+    // Owner is a course's role (admin-dash#584), so only a space shows it.
+    _
+        when user.room.isSpace &&
+            user.powerLevel >= SpaceConstants.powerLevelOfOwner =>
+      RoleBadgeType.owner,
     _ when user.powerLevel >= SpaceConstants.powerLevelOfAdmin =>
       RoleBadgeType.admin,
     _ when user.powerLevel >= SpaceConstants.powerLevelOfModerator =>
@@ -28,6 +34,7 @@ enum RoleBadgeType {
   String label(L10n l10n) => switch (this) {
     RoleBadgeType.invited => l10n.invited,
     RoleBadgeType.knocking => l10n.knocking,
+    RoleBadgeType.owner => l10n.owner,
     RoleBadgeType.admin => l10n.admin,
     RoleBadgeType.moderator => l10n.moderator,
   };
@@ -35,14 +42,14 @@ enum RoleBadgeType {
   Color color(ThemeData theme) => switch (this) {
     RoleBadgeType.invited ||
     RoleBadgeType.knocking => theme.colorScheme.secondaryContainer,
-    RoleBadgeType.admin => theme.pangea.goldFixedDim,
+    RoleBadgeType.owner || RoleBadgeType.admin => theme.pangea.goldFixedDim,
     RoleBadgeType.moderator => theme.pangea.goldContainer,
   };
 
   Color onColor(ThemeData theme) => switch (this) {
     RoleBadgeType.invited ||
     RoleBadgeType.knocking => theme.colorScheme.onSecondaryContainer,
-    RoleBadgeType.admin => theme.pangea.onGoldFixed,
+    RoleBadgeType.owner || RoleBadgeType.admin => theme.pangea.onGoldFixed,
     RoleBadgeType.moderator => theme.pangea.onGoldContainer,
   };
 }

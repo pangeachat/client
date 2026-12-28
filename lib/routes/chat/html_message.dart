@@ -15,7 +15,7 @@ import 'package:fluffychat/features/activity_sessions/activity_vocab_matcher.dar
 import 'package:fluffychat/features/instructions/instructions_enum.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
-import 'package:fluffychat/pangea/common/widgets/shimmer_background.dart';
+import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
@@ -830,7 +830,7 @@ class HtmlMessage extends StatelessWidget {
                             hovered: hovered,
                           ),
                         );
-                        return ShimmerBackground(
+                        return PulsingGlow(
                           enabled: showShimmer,
                           borderRadius: BorderRadius.circular(4.0),
                           child: TokenRenderingUtil.vocabHighlight(
@@ -1581,14 +1581,13 @@ class MatrixPill extends StatelessWidget {
       return;
     }
 
-    bool noProfileWarning = false;
     Profile profile;
     try {
       profile = await Matrix.of(
         outerContext,
       ).client.getProfileFromUserId(userId);
     } catch (_) {
-      noProfileWarning = true;
+      // silent-ok: the dialog shows what the mention itself says.
       profile = Profile(userId: userId, displayName: name, avatarUrl: avatar);
     }
     if (!outerContext.mounted) return;
@@ -1596,7 +1595,6 @@ class MatrixPill extends StatelessWidget {
     await UserDialog.show(
       context: outerContext,
       profile: profile,
-      noProfileWarning: noProfileWarning,
       // From the router, NOT `GoRouterState.of` — the message toolbar renders
       // its own copy of the message in an `OverlayEntry`, so a pill in a
       // selected message has no `ModalRoute` above it and this read threw.

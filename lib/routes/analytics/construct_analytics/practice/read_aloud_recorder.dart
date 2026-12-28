@@ -3,6 +3,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:sentry_flutter/sentry_flutter.dart';
+
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/read_aloud_match.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_session.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_audio_capture.dart';
@@ -178,7 +181,17 @@ class ReadAloudRecorder extends ChangeNotifier {
       bool opened;
       try {
         opened = await session.start();
-      } catch (_) {
+      } catch (e, s) {
+        // [StreamingSttSession.start] promises never to throw, so a throw is
+        // a fault worth seeing. The take still records on the batch route.
+        unawaited(
+          ErrorHandler.logErrorOnce(
+            key: 'read_aloud_streaming_start_threw',
+            e: e,
+            s: s,
+            data: {},
+          ),
+        );
         opened = false;
       }
       if (_stale(generation)) {
@@ -198,11 +211,36 @@ class ReadAloudRecorder extends ChangeNotifier {
     final capture = _captureFactory();
     bool ok;
     try {
-      ok = await capture.start((frame) {
-        _pcm.add(frame);
-        _batchAmplitudes.add(pcm16FrameAmplitude(frame));
-      }, onError: (_) => _setPhase(ReadAloudPhase.failed));
-    } catch (_) {
+      ok = await capture.start(
+        (frame) {
+          _pcm.add(frame);
+          _batchAmplitudes.add(pcm16FrameAmplitude(frame));
+        },
+        onError: (Object e) {
+          // A device fault, nothing in code to fix: once a session is enough.
+          unawaited(
+            ErrorHandler.logErrorOnce(
+              key: 'read_aloud_capture_stream_error',
+              e: e,
+              data: {},
+              level: SentryLevel.warning,
+            ),
+          );
+          _setPhase(ReadAloudPhase.failed);
+        },
+      );
+    } catch (e, s) {
+      // A refused permission returns false; a throw is the recorder failing
+      // to open the mic. The learner sees the mic as unavailable either way.
+      unawaited(
+        ErrorHandler.logErrorOnce(
+          key: 'read_aloud_capture_start_threw',
+          e: e,
+          s: s,
+          data: {},
+          level: SentryLevel.warning,
+        ),
+      );
       ok = false;
     }
     if (_stale(generation)) {

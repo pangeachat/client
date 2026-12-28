@@ -7,6 +7,7 @@ import 'package:fluffychat/features/activity_sessions/activity_room_extension.da
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/pangea/common/widgets/choice_array.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/active_suggestion_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_controller.dart';
@@ -115,10 +116,10 @@ class SuggestionCardState extends State<SuggestionCard> {
       ErrorHandler.logError(
         e: e,
         s: s,
-        data: {
+        data: ReportData.scrub({
           "choice": choice.toJson(),
           "suggestion": suggestionsModel?.suggestion.toJson(),
-        },
+        }),
       );
     }
 

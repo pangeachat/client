@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 import 'package:swipe_to_action/swipe_to_action.dart';
 
-import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
@@ -47,8 +46,6 @@ class Message extends StatelessWidget {
   final void Function(Event) onInfoTab;
   final void Function(String) scrollToEventId;
   final void Function() onSwipe;
-  final void Function() onMention;
-  final void Function() onEdit;
   final void Function(String eventId)? enterThread;
   final bool longPressSelect;
   final bool selected;
@@ -65,7 +62,6 @@ class Message extends StatelessWidget {
   final bool moreEventButtonExpands;
   final ChatController controller;
   final bool isButton;
-  final bool canRefresh;
   // Pangea#
 
   const Message(
@@ -79,14 +75,12 @@ class Message extends StatelessWidget {
     required this.scrollToEventId,
     required this.onSwipe,
     this.selected = false,
-    required this.onEdit,
     required this.singleSelected,
     required this.timeline,
     this.highlightMarker = false,
     this.animateIn = false,
     this.resetAnimateIn,
     this.wallpaperMode = false,
-    required this.onMention,
     required this.scrollController,
     this.onExpand,
     required this.enterThread,
@@ -95,7 +89,6 @@ class Message extends StatelessWidget {
     required this.controller,
     this.moreEventButtonExpands = true,
     this.isButton = false,
-    this.canRefresh = false,
     // Pangea#
     super.key,
   });
@@ -388,9 +381,7 @@ class Message extends StatelessWidget {
         //     : SwipeDirection.startToEnd,
         direction: event.room.isActivityFinished
             ? SwipeDirection.none
-            : AppSettings.swipeRightToLeftToReply.value
-            ? SwipeDirection.endToStart
-            : SwipeDirection.startToEnd,
+            : SwipeDirection.endToStart,
         // Pangea#
         onSwipe: (_) => onSwipe(),
         child: Semantics(

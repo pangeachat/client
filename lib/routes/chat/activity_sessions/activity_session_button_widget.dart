@@ -93,10 +93,13 @@ class ActivitySessionButtons extends StatelessWidget {
                         goals: goals,
                         completedGoalIds:
                             sessionController.selectedRoleCompletedGoalIds,
-                        showGoalXp: switch (controller.activityRoom) {
-                          final room? =>
-                            CourseLanguageScope.sessionInTargetLanguage(room),
-                          null => true,
+                        goalXp: switch (controller.activityRoom) {
+                          final room?
+                              when !CourseLanguageScope.sessionInTargetLanguage(
+                                room,
+                              ) =>
+                            null,
+                          _ => controller.goalXp,
                         },
                         onShown: controller.revealRoleCards,
                         mode:

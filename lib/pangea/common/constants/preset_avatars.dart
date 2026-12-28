@@ -17,6 +17,10 @@ abstract class PresetAvatars {
 
   static List<Uri> get all => List.generate(count, (index) => url(index + 1));
 
+  /// Whether [avatarUrl] is one of the presets rather than the person's own
+  /// picture.
+  static bool isPreset(Uri? avatarUrl) => all.contains(avatarUrl);
+
   /// Accessibility description for a preset; [index] is 0-based,
   /// matching positions in [all].
   static String description(L10n l10n, int index) {

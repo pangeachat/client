@@ -24,16 +24,8 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../activity_session_fixtures.dart';
 import '../courses/course_missions_fixtures.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
 
 /// #9151 — course-page activity card text is served in the resolved display
 /// language (#8577) and [QuestRepo.outline] keys its cache on it, but nothing
@@ -134,7 +126,7 @@ void main() {
     QuestRepo.resetOutlineCacheForTest();
     QuestRepo.debugDisplayL1 = 'en';
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
     stubOutline();
   });

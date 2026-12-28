@@ -155,9 +155,10 @@ class _NotStartedSessionBottomContent extends StatelessWidget {
 
   /// The learner's finished sessions of this activity (#9559): this course's
   /// first, then their saved sessions of it from other courses — or none —
-  /// under "Other courses", so the list holds every session the total over
-  /// the image counts. Each shows what it paid them; a listed session that
-  /// paid them none (another learner's, for a course admin) shows no XP.
+  /// under "Other courses", so the list holds every saved session the total
+  /// over the image counts (it counts a session still running too). Each
+  /// shows what it paid them; a listed session that paid them none (another
+  /// learner's, for a course admin) shows no XP.
   Widget _completedSection(
     BuildContext context, {
     required Map<String, RoomSummaryResponse> roomSummaries,

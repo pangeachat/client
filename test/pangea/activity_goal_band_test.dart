@@ -129,6 +129,7 @@ void main() {
                     setShowDropdown: setOpen,
                     expandedNotifier: expanded,
                     callSaving: callSaving,
+                    sessionXpBoard: null,
                     height: ActivityGoalBand.heightFor(
                       context,
                       room: room,

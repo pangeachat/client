@@ -14,6 +14,7 @@ import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/pangea/common/widgets/choice_array.dart';
 import 'package:fluffychat/pangea/common/widgets/feedback_dialog.dart';
 import 'package:fluffychat/routes/chat/choreographer/assistance_state_enum.dart';
@@ -67,11 +68,19 @@ class SpanCardState extends State<SpanCard> {
   /// — from the learning settings panel, or on another device.
   StreamSubscription<Profile>? _settingsSubscription;
 
+  /// Whether the choices explainer was already closed when this card opened.
+  /// The card shows one explainer at a time, so the Listen First one waits for
+  /// a card opened after the choices one was closed; closing the choices one
+  /// must not bring the next one up in its place on the same card.
+  late final bool _choicesExplainerClosedAtOpen;
+
   Choreographer get _choreographer => widget.controller.choreographer;
 
   @override
   void initState() {
     super.initState();
+    _choicesExplainerClosedAtOpen =
+        InstructionsEnum.writingAssistanceChoices.isToggledOff;
     _readSettings();
     _settingsSubscription = MatrixState
         .pangeaController
@@ -127,7 +136,7 @@ class SpanCardState extends State<SpanCard> {
 
   /// Turn Listen First on or off, and remember it.
   ///
-  /// Choice audio is gated by the audio section of learning settings, and a
+  /// Choice audio is gated by its toggle in Audio settings, and a
   /// mode whose whole purpose is audio must not be enterable while that gate
   /// is shut — it would be a toggle that produces silence. The toggle is an
   /// explicit audio affordance, so it says so the way the others do, and
@@ -198,19 +207,29 @@ class SpanCardState extends State<SpanCard> {
     WidgetsBinding.instance.addPostFrameCallback((_) => router.go(target));
   }
 
+  /// A tap on choice [index]. A right choice goes into the message; a wrong
+  /// one is only marked, and its explanation shows under the choices.
+  ///
+  /// A wrong choice used to go in on a second tap, so a learner who tapped it
+  /// again to find out why it was wrong put it in their message (#9423).
   Future<void> _onChoiceSelect(
     PangeaMatchState match,
     int index,
     PangeaMatchStatusEnum status,
   ) async {
-    final choice = match.updatedMatch.match.choices?[index];
-    final correct = choice?.type.isSuggestion == true;
-    final selected = choice?.selected == true;
+    final span = match.updatedMatch.match;
+    // A right pick is already on its way into the message. What goes in is
+    // whatever is selected when the pause ends, and the choices are disabled
+    // only from the next frame, so a tap in the same frame still gets here.
+    // A wrong pick tapped again is already explained.
+    if (span.isSelectedChoiceCorrection || span.selectedChoiceIndex == index) {
+      return;
+    }
 
     match.selectChoice(index);
     setState(() {});
 
-    if (!correct && !selected) return;
+    if (!span.choices![index].type.isSuggestion) return;
     await Future.delayed(
       Duration(milliseconds: 600),
       () => _updateMatch(match, status),
@@ -232,7 +251,7 @@ class SpanCardState extends State<SpanCard> {
         e: e,
         s: s,
         level: SentryLevel.warning,
-        data: {"match": match.toJson()},
+        data: {"match": ReportData.scrub(match.toJson())},
       );
       _choreographer.clearMatches(e);
       return;
@@ -354,6 +373,8 @@ class SpanCardState extends State<SpanCard> {
                           onUpdateMatch: _updateMatch,
                           roomId: _choreographer.room.id,
                           listenFirst: _listenFirst,
+                          showListenFirstExplainer:
+                              _choicesExplainerClosedAtOpen,
                         ),
                       ),
                     ),
@@ -384,6 +405,10 @@ class _MatchContent extends StatelessWidget {
   /// it and a second tap selects it.
   final bool listenFirst;
 
+  /// Whether this card may show the Listen First explainer: false while the
+  /// choices explainer has the card.
+  final bool showListenFirstExplainer;
+
   const _MatchContent({
     super.key,
     required this.match,
@@ -392,6 +417,7 @@ class _MatchContent extends StatelessWidget {
     required this.onUpdateMatch,
     required this.roomId,
     required this.listenFirst,
+    required this.showListenFirstExplainer,
   });
 
   static const _contentSpacing = 12.0;
@@ -404,6 +430,9 @@ class _MatchContent extends StatelessWidget {
     final descriptionText =
         currentMatch.bestChoice?.feedback ??
         currentMatch.type.defaultPrompt(context);
+    final wrongPick = currentMatch.isSelectedChoiceCorrection
+        ? null
+        : currentMatch.selectedChoice;
 
     return Scrollbar(
       controller: scrollController,
@@ -486,10 +515,30 @@ class _MatchContent extends StatelessWidget {
                         ),
                       ],
                     ),
-              // The explainer owns the gap above it, so dismissing it collapses
-              // the gap at once — the card only rebuilds when the write syncs.
+              if (isOpen && wrongPick != null)
+                _WrongChoiceExplanation(
+                  // Per pick, so moving to another wrong choice reads its
+                  // explanation out again even when the two share the
+                  // fallback line.
+                  key: ValueKey(currentMatch.selectedChoiceIndex),
+                  choice: wrongPick,
+                ),
+              // Each explainer owns the gap above it, so dismissing it
+              // collapses the gap at once — the card only rebuilds when the
+              // write syncs.
+              //
+              // Why the card offers choices at all, until the learner closes
+              // it: a learner expecting a corrector or a translator does not
+              // know some choices are wrong on purpose.
+              if (isOpen &&
+                  !InstructionsEnum.writingAssistanceChoices.isToggledOff)
+                const InstructionsInlineTooltip(
+                  instructionsEnum: InstructionsEnum.writingAssistanceChoices,
+                  padding: EdgeInsets.only(top: _contentSpacing),
+                ),
               if (isOpen &&
                   listenFirst &&
+                  showListenFirstExplainer &&
                   !InstructionsEnum.listenFirst.isToggledOff)
                 const InstructionsInlineTooltip(
                   instructionsEnum: InstructionsEnum.listenFirst,
@@ -497,6 +546,32 @@ class _MatchContent extends StatelessWidget {
                 ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Why the learner's pick is wrong: the choice's own explanation when the
+/// server sent one, else the general "not quite right" line.
+class _WrongChoiceExplanation extends StatelessWidget {
+  final SpanChoice choice;
+
+  const _WrongChoiceExplanation({super.key, required this.choice});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: _MatchContent._contentSpacing),
+      // Read out as it appears: the red choice is the only other sign that
+      // the pick was wrong, and a screen reader does not see colour.
+      child: Semantics(
+        container: true,
+        liveRegion: true,
+        child: Text(
+          choice.displayFeedback(context),
+          style: Theme.of(context).textTheme.bodyMedium,
+          textAlign: TextAlign.center,
         ),
       ),
     );

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:matrix/matrix.dart' show Logs;
 
+import 'package:fluffychat/features/activity_sessions/activity_call_copy.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_event.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_opus.dart';
 import 'package:fluffychat/routes/chat/calls/call_audio_pending_store.dart';
@@ -32,35 +33,16 @@ Future<bool?> ownCallHalfInRoom({
   required String senderId,
   required String? deviceId,
 }) async {
-  final device = CallTranscriptContent.usableDeviceId(deviceId);
   try {
-    String? from;
-    for (var page = 0; page < kMaxRelationPages; page++) {
-      final result = await fetch(
-        roomId: roomId,
-        eventId: callKey,
-        relType: relType,
-        from: from,
-      );
-      for (final event in result.chunk) {
-        if (event.type != relType || event.senderId != senderId) continue;
-        final content = event.content;
-        if (content['call_key'] != callKey) continue;
-        if (CallTranscriptContent.usableDeviceId(content['device_id']) !=
-            device) {
-          continue;
-        }
-        if (CallTranscriptContent.usableSpokenBy(content['spoken_by']) !=
-            null) {
-          continue;
-        }
-        return true;
-      }
-      from = result.nextBatch;
-      if (from == null) return false;
-    }
-    Logs().w('Reading the room for an own call half stopped at its ceiling');
-    return null;
+    final half = await findOwnCallHalf(
+      fetch: fetch,
+      roomId: roomId,
+      callKey: callKey,
+      relType: relType,
+      senderId: senderId,
+      deviceId: deviceId,
+    );
+    return half != null;
   } catch (e, s) {
     Logs().w('Could not read the room for an own call half', e, s);
     return null;

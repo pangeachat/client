@@ -44,7 +44,6 @@ class PhoneticTranscriptionWidget extends StatelessWidget {
   final Color? iconColor;
   final int? maxLines;
 
-  final VoidCallback? onTranscriptionFetched;
   final ValueNotifier<int>? reloadNotifier;
 
   /// If true, only show the transcription text without audio controls or hover effects
@@ -84,7 +83,6 @@ class PhoneticTranscriptionWidget extends StatelessWidget {
     this.iconSize,
     this.iconColor,
     this.maxLines,
-    this.onTranscriptionFetched,
     this.reloadNotifier,
     this.textOnly = false,
   });
@@ -223,6 +221,7 @@ class _PhoneticTranscriptionViewState extends State<PhoneticTranscriptionView> {
         targetID: targetId,
         langCode: widget.textLanguage.langCode,
         useCase: TtsUseCase.words,
+        roomId: widget.roomId,
         pos: widget.pos,
         morph: widget.morph,
         ttsPhoneme: ttsPhoneme,

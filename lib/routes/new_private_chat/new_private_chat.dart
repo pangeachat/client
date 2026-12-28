@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/user/direct_chat_contacts_extension.dart';
 import 'package:fluffychat/features/user/user_directory_search.dart';
-import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/new_private_chat/new_private_chat_view.dart';
 import 'package:fluffychat/utils/fluffy_share.dart';
-import 'package:fluffychat/widgets/announcing_snackbar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../../widgets/adaptive_dialogs/user_dialog.dart';
 
@@ -83,17 +80,6 @@ class NewPrivateChatController extends State<NewPrivateChat> {
   void retrySearch() => directorySearch.searchNow(controller.text);
 
   void inviteAction() => FluffyShare.shareInviteLink(context);
-
-  void copyUserId() async {
-    await Clipboard.setData(
-      ClipboardData(text: Matrix.of(context).client.userID!),
-    );
-    // #Pangea
-    ScaffoldMessenger.of(context).showSnackBarAnnounced(
-      SnackBar(content: Text(L10n.of(context).copiedToClipboard)),
-    );
-    // Pangea#
-  }
 
   void openUserModal(Profile profile) => UserDialog.show(
     context: context,

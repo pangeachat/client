@@ -2,29 +2,38 @@ import 'package:flutter/material.dart';
 
 import 'package:intl/intl.dart';
 
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/construct_analytics_details/learning_skills_enum.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_star.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_xp_ring.dart';
 
-/// The top of the page: the star and statement, then the XP ring with what's
-/// left to the star and where the XP came from — conversation (goals named
-/// within it) and practice, the same two golds as every Mission meter — then
-/// the same XP by skill (#9559).
+/// The top of the page: the learner's stars and the statement, then the ring of
+/// XP toward what the course asks for, with what's left to the first star and
+/// where the XP came from — conversation (goals named within it) and practice,
+/// the same two golds as every Mission meter — then the same XP by skill
+/// (#9559).
 class ObjectiveHero extends StatelessWidget {
   final String statement;
+
+  /// [statement] is still the original and its translation is on its way.
+  final bool translating;
   final MissionProgress? progress;
-  final MissionXpBreakdown breakdown;
+
+  /// The learner's stars for it, whatever the course asks for (#10087).
+  final int stars;
 
   /// The Mission's XP by the skill it exercised; goals are in none of them.
   final Map<LearningSkillsEnum, int> skillXp;
 
   const ObjectiveHero({
     required this.statement,
+    this.translating = false,
     required this.progress,
-    required this.breakdown,
+    required this.stars,
     required this.skillXp,
     super.key,
   });
@@ -49,8 +58,7 @@ class ObjectiveHero extends StatelessWidget {
       Localizations.localeOf(context).toLanguageTag(),
     );
     final progress = this.progress;
-    final satisfied = progress?.satisfied ?? false;
-    final threshold = progress?.threshold ?? 0;
+    final breakdown = progress?.breakdown ?? MissionXpBreakdown.zero;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -60,12 +68,13 @@ class ObjectiveHero extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 10.0,
           children: [
-            MissionStar(satisfied: satisfied, size: 44.0),
+            MissionStar(stars: stars, size: 44.0),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.only(top: 4.0),
-                child: Text(
+                child: TranslatingTitle(
                   statement,
+                  translating: translating,
                   style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w800,
                     height: 1.15,
@@ -91,7 +100,7 @@ class ObjectiveHero extends StatelessWidget {
                   strokeWidth: 14.0,
                   trackColor: palette.track,
                   gapColor: scheme.surface,
-                  segments: palette.segmentsFor(breakdown, threshold),
+                  segments: palette.segmentsFor(progress),
                   child: progress == null
                       ? null
                       : Column(
@@ -124,10 +133,10 @@ class ObjectiveHero extends StatelessWidget {
                 children: [
                   if (progress != null)
                     Text(
-                      satisfied
+                      stars > 0
                           ? l10n.missionStarEarned
                           : l10n.xpToYourStar(
-                              numbers.format(progress.threshold - progress.xp),
+                              numbers.format(kXpPerStar - progress.xp),
                             ),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w800,

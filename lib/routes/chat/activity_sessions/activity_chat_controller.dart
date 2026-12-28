@@ -11,22 +11,19 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
-import 'package:fluffychat/features/activity_sessions/activity_session_analytics_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_preview_repo.dart';
-import 'package:fluffychat/features/activity_sessions/activity_summary_analytics_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_request_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_response_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_vocab_matcher.dart';
-import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/languages/language_constants.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/widgets/feedback_dialog.dart';
-import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_media_visibility.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/session_xp_board.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
@@ -66,6 +63,10 @@ class ActivityChatController {
   final ValueNotifier<bool> confettiNotifier = ValueNotifier(false);
   final ActivityMediaVisibility mediaVisibility = ActivityMediaVisibility();
 
+  /// Each learner's XP in this session, for the goal band; null outside an
+  /// activity session.
+  SessionXpBoard? sessionXpBoard;
+
   /// What the activity shows where its summary goes. Recomputed on every
   /// room-state change that feeds it, and when a loading state expires.
   final ValueNotifier<ActivitySummaryView> summaryView = ValueNotifier(
@@ -91,6 +92,9 @@ class ActivityChatController {
   late final StreamSubscription _summarySubscription;
 
   void init() {
+    if (room.showActivityChatUI) {
+      sessionXpBoard = SessionXpBoard(room)..start();
+    }
     _updateUsedVocab();
     _setRolesSubscription();
     _setSummarySubscription();
@@ -108,6 +112,7 @@ class ActivityChatController {
     goalTextExpanded.dispose();
     confettiNotifier.dispose();
     mediaVisibility.dispose();
+    sessionXpBoard?.dispose();
     _summaryLoadingTimer?.cancel();
     summaryView.dispose();
     _rolesSubscription.cancel();
@@ -474,43 +479,6 @@ class ActivityChatController {
     } finally {
       _updatingUsedVocab = false;
     }
-  }
-
-  Future<ActivitySummaryAnalyticsModel> getActivityAnalytics() async {
-    final cached = ActivitySessionAnalyticsRepo.get(room.id);
-    final analytics = cached?.analytics ?? ActivitySummaryAnalyticsModel();
-    final activityLang = room.activityPlan?.req.targetLanguage;
-    if (activityLang == null) {
-      return analytics;
-    }
-
-    DateTime? timestamp = room.creationTimestamp;
-    if (cached != null) {
-      timestamp = cached.lastUseTimestamp;
-    }
-
-    List<OneConstructUse> uses = [];
-    final analyticsService =
-        MatrixState.pangeaController.matrixState.analyticsDataService;
-
-    uses = await analyticsService.getUses(
-      activityLang.split('-').first,
-      since: timestamp ?? DateTime.fromMillisecondsSinceEpoch(0),
-      roomId: room.id,
-    );
-
-    if (uses.isEmpty) {
-      return analytics;
-    }
-
-    analytics.addConstructs(userID, uses);
-    await ActivitySessionAnalyticsRepo.set(
-      room.id,
-      uses.first.metadata.timeStamp,
-      analytics,
-    );
-
-    return analytics;
   }
 
   /// Asks the learner what is wrong with [userId]'s card, then has the bot

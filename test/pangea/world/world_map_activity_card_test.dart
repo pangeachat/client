@@ -99,14 +99,14 @@ void main() {
     await tester.pump(const Duration(seconds: 30));
   });
 
-  testWidgets('a level shown on the card follows the mode, joined by a dot', (
+  testWidgets('a session level follows the language level, joined by a dot', (
     tester,
   ) async {
     await pumpCard(tester, plan: plan, playLevel: PlayLevel.hard);
-    expect(find.text('Roleplay · Hard'), findsOneWidget);
+    expect(find.text('A1 · Hard'), findsOneWidget);
 
     await pumpCard(tester, plan: plan);
-    expect(find.text('Roleplay'), findsOneWidget);
+    expect(find.text('A1'), findsOneWidget);
 
     // Let the photo's failed load run out its retry timer.
     await tester.pumpWidget(const SizedBox.shrink());

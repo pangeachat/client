@@ -36,28 +36,15 @@ import 'package:fluffychat/utils/chat_list_handle_space_tap.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/utils/show_scaffold_dialog.dart';
 import 'package:fluffychat/utils/show_update_snackbar.dart';
-import 'package:fluffychat/widgets/adaptive_dialogs/show_modal_action_popup.dart';
-import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_text_input_dialog.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/share_scaffold_dialog.dart';
-import '../../../utils/account_bundles.dart';
-import '../../config/setting_keys.dart';
 import '../../utils/url_launcher.dart';
 import '../../widgets/matrix.dart';
 
 // #Pangea
 // Pangea#
-
-enum PopupMenuAction {
-  settings,
-  invite,
-  newGroup,
-  newSpace,
-  setStatus,
-  archive,
-}
 
 enum ActiveFilter { allChats, messages, groups, activities, unread, spaces }
 
@@ -250,18 +237,8 @@ class ChatListController extends State<ChatList>
   ValueListenable<bool>? get searchFieldVisibility =>
       widget.searchFieldVisibility;
 
-  BoxConstraints? snappingSheetContainerSize;
-
   final ScrollController scrollController = ScrollController();
   final ValueNotifier<bool> scrolledToTop = ValueNotifier(true);
-
-  final StreamController<Client> _clientStream = StreamController.broadcast();
-
-  Stream<Client> get clientStream => _clientStream.stream;
-
-  void addAccountAction() => context.go(
-    WorkspaceNav.openSettings(GoRouterState.of(context).uri, page: 'account'),
-  );
 
   void _onScroll() {
     final newScrolledToTop = scrollController.position.pixels <= 0;
@@ -286,15 +263,6 @@ class ChatListController extends State<ChatList>
     );
   }
   // Pangea#
-
-  void editSpace(BuildContext context, String spaceId) async {
-    await Matrix.of(context).client.getRoomById(spaceId)!.postLoad();
-    if (mounted) {
-      context.go(
-        WorkspaceNav.openCourse(GoRouterState.of(context).uri, spaceId),
-      );
-    }
-  }
 
   // Needs to match GroupsSpacesEntry for 'separate group' checking.
   List<Room> get spaces =>
@@ -849,17 +817,6 @@ class ChatListController extends State<ChatList>
   // }
   // Pangea#
 
-  void dismissStatusList() async {
-    final result = await showOkCancelAlertDialog(
-      title: L10n.of(context).hidePresences,
-      context: context,
-    );
-    if (result == OkCancelResult.ok) {
-      AppSettings.showPresences.setItem(false);
-      setState(() {});
-    }
-  }
-
   void setStatus() async {
     final client = Matrix.of(context).client;
     final currentPresence = await client.fetchCurrentPresence(client.userID!);
@@ -982,71 +939,6 @@ class ChatListController extends State<ChatList>
   // }
   // Pangea#
 
-  void editBundlesForAccount(String? userId, String? activeBundle) async {
-    final l10n = L10n.of(context);
-    final client = Matrix.of(
-      context,
-    ).widget.clients[Matrix.of(context).getClientIndexByMatrixId(userId!)];
-    final action = await showModalActionPopup<EditBundleAction>(
-      context: context,
-      title: L10n.of(context).editBundlesForAccount,
-      cancelLabel: L10n.of(context).cancel,
-      actions: [
-        AdaptiveModalAction(
-          value: EditBundleAction.addToBundle,
-          label: L10n.of(context).addToBundle,
-        ),
-        if (activeBundle != client.userID)
-          AdaptiveModalAction(
-            value: EditBundleAction.removeFromBundle,
-            label: L10n.of(context).removeFromBundle,
-          ),
-      ],
-    );
-    if (action == null) return;
-    switch (action) {
-      case EditBundleAction.addToBundle:
-        final bundle = await showTextInputDialog(
-          context: context,
-          title: l10n.bundleName,
-          hintText: l10n.bundleName,
-        );
-        if (bundle == null || bundle.isEmpty || bundle.isEmpty) return;
-        await showFutureLoadingDialog(
-          context: context,
-          future: () => client.setAccountBundle(bundle),
-        );
-        break;
-      case EditBundleAction.removeFromBundle:
-        await showFutureLoadingDialog(
-          context: context,
-          future: () => client.removeFromAccountBundle(activeBundle!),
-        );
-    }
-  }
-
-  bool get displayBundles =>
-      Matrix.of(context).hasComplexBundles &&
-      Matrix.of(context).accountBundles.keys.length > 1;
-
-  String? get secureActiveBundle {
-    if (Matrix.of(context).activeBundle == null ||
-        !Matrix.of(
-          context,
-        ).accountBundles.keys.contains(Matrix.of(context).activeBundle)) {
-      return Matrix.of(context).accountBundles.keys.first;
-    }
-    return Matrix.of(context).activeBundle;
-  }
-
-  void resetActiveBundle() {
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      setState(() {
-        Matrix.of(context).activeBundle = null;
-      });
-    });
-  }
-
   @override
   Widget build(BuildContext context) => ChatListView(this);
 
@@ -1054,10 +946,6 @@ class ChatListController extends State<ChatList>
     ChatList.contextForVoip = context;
   }
 }
-
-enum EditBundleAction { addToBundle, removeFromBundle }
-
-enum InviteActions { accept, decline, block }
 
 enum ChatContextAction {
   open,

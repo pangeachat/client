@@ -69,4 +69,33 @@ void main() {
       expect(restored.fallbackCause, 'cms_unavailable');
     });
   });
+
+  group('activity country (#10025)', () {
+    test('the fetch\'s country reaches the plan and survives withMedia', () {
+      final resp = ActivityPlanFetchResponse.fromJson({
+        'plan': rawPlan(),
+        'country': 'MX',
+      });
+      expect(resp.plan.country, 'MX');
+      expect(resp.plan.withMedia(const []).country, 'MX');
+    });
+
+    test('the cached response keeps the country', () {
+      final resp = ActivityPlanFetchResponse.fromJson({
+        'plan': rawPlan(),
+        'country': 'MX',
+      });
+      expect(
+        ActivityPlanFetchResponse.fromJson(resp.toJson()).plan.country,
+        'MX',
+      );
+    });
+
+    test('no country is null', () {
+      expect(
+        ActivityPlanFetchResponse.fromJson({'plan': rawPlan()}).plan.country,
+        isNull,
+      );
+    });
+  });
 }

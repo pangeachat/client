@@ -17,20 +17,12 @@ import 'package:fluffychat/pangea/common/widgets/user_profile_builder.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../../utils/test_client.dart';
+import '../fake_matrix.dart';
 
 /// Content is credited to whoever made it. The failure these lock down is
 /// misattribution: PangeaChat's name and logo may appear ONLY over content the
 /// system user genuinely owns, never over a teacher's — not when their profile
 /// carries no name, and not when no owner was recorded at all.
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  Client get client => _client;
-}
-
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -92,7 +84,7 @@ void main() {
         // The test host can't load Material 3's ink-sparkle shader.
         theme: ThemeData(splashFactory: NoSplash.splashFactory),
         home: Provider<MatrixState>.value(
-          value: _FakeMatrixState(client),
+          value: FakeMatrixState(client),
           child: Scaffold(
             body: ContentCreatorChip(ownerId: ownerId, onTap: onTap),
           ),
@@ -263,7 +255,7 @@ void main() {
         localizationsDelegates: L10n.localizationsDelegates,
         supportedLocales: L10n.supportedLocales,
         home: Provider<MatrixState>.value(
-          value: _FakeMatrixState(client),
+          value: FakeMatrixState(client),
           child: Scaffold(
             body: ContentCreatorCredit(
               ownerId: ownerId,

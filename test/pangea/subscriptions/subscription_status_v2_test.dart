@@ -6,6 +6,7 @@ import 'package:fluffychat/features/subscription/enums/subscription_type_enum.da
 import 'package:fluffychat/features/subscription/repo_v2/products_response.dart';
 import 'package:fluffychat/features/subscription/repo_v2/subscription_status_response.dart';
 import 'package:fluffychat/l10n/l10n_en.dart';
+import 'package:fluffychat/pangea/common/utils/date_formatter.dart';
 
 /// Real-shaped `/subscription/status` fixtures matching choreo
 /// `SubscriptionStatusResponseResponse` (status_v2_schema.py). JSON keys mirror the
@@ -245,6 +246,123 @@ void main() {
         expect(snake.winning!.entitlementRef, "ent_win");
       },
     );
+  });
+
+  group('a paid plan bought during the free trial (#10177)', () {
+    final trialEnd = DateTime.now().toUtc().add(const Duration(days: 5));
+    final trialEndSeconds = DateTime.fromMillisecondsSinceEpoch(
+      trialEnd.millisecondsSinceEpoch ~/ 1000 * 1000,
+      isUtc: true,
+    );
+
+    SubscriptionStatusResponse status({
+      required DateTime planEndsAt,
+      bool withTrial = true,
+    }) => SubscriptionStatusResponse.fromJson({
+      "access_level": "full",
+      "entitlements": [
+        if (withTrial)
+          {
+            "entitlementRef": "trial:@u:x",
+            "type": "trial",
+            "provider": "manual",
+            "cancelable": false,
+            "status": "active",
+            "ends_at": trialEnd.toIso8601String(),
+          },
+        {
+          "entitlementRef": "ent_paid",
+          "type": "paid",
+          "provider": "stripe",
+          "cancelable": true,
+          "status": "active",
+          "ends_at": planEndsAt.toIso8601String(),
+          "planId": "month",
+        },
+      ],
+    });
+
+    SubscriptionEntitlement paid(SubscriptionStatusResponse s) =>
+        s.entitlements.singleWhere((e) => e.type == SubscriptionType.paid);
+
+    test('starting when the trial ends, it has not started', () {
+      final s = status(planEndsAt: trialEndSeconds);
+      expect(s.hasNotStarted(paid(s)), isTrue);
+    });
+
+    test('charged at once, it runs past the trial and has started', () {
+      final s = status(planEndsAt: trialEnd.add(const Duration(days: 30)));
+      expect(s.hasNotStarted(paid(s)), isFalse);
+    });
+
+    test('with no active trial, it has started', () {
+      final s = status(planEndsAt: trialEndSeconds, withTrial: false);
+      expect(s.hasNotStarted(paid(s)), isFalse);
+    });
+
+    test('a trial is never a plan that has not started', () {
+      final s = status(planEndsAt: trialEndSeconds);
+      expect(s.hasNotStarted(s.activeTrial!), isFalse);
+    });
+
+    test('a plan ending well before the trial is not this case', () {
+      final s = status(planEndsAt: trialEnd.subtract(const Duration(days: 2)));
+      expect(s.hasNotStarted(paid(s)), isFalse);
+    });
+
+    test('ends within a minute of the trial count as the same end', () {
+      final within = status(
+        planEndsAt: trialEnd.add(const Duration(seconds: 59)),
+      );
+      final beyond = status(
+        planEndsAt: trialEnd.add(const Duration(seconds: 61)),
+      );
+      expect(within.hasNotStarted(paid(within)), isTrue);
+      expect(beyond.hasNotStarted(paid(beyond)), isFalse);
+    });
+
+    group('the cancel popup', () {
+      final l10n = L10nEn();
+      final trialDate = DateFormatter.format(trialEnd);
+
+      test('says the plan has not started, with the trial end', () {
+        final s = status(planEndsAt: trialEndSeconds);
+        expect(
+          s.cancelDescription(l10n),
+          l10n.cancelDescriptionPlanNotStarted(trialDate),
+        );
+      });
+
+      test('keeps the renewal text for a plan charged at once', () {
+        final planEnd = trialEnd.add(const Duration(days: 30));
+        final s = status(planEndsAt: planEnd);
+        expect(
+          s.cancelDescription(l10n),
+          l10n.cancelDescriptionWithRenewalDate(DateFormatter.format(planEnd)),
+        );
+      });
+
+      test('keeps the renewal text with no trial running', () {
+        final s = status(planEndsAt: trialEndSeconds, withTrial: false);
+        expect(
+          s.cancelDescription(l10n),
+          l10n.cancelDescriptionWithRenewalDate(
+            DateFormatter.format(trialEndSeconds),
+          ),
+        );
+      });
+
+      test('has no date when nothing can be cancelled', () {
+        final s = SubscriptionStatusResponse.fromJson({
+          "access_level": "none",
+          "entitlements": <dynamic>[],
+        });
+        expect(
+          s.cancelDescription(l10n),
+          l10n.cancelDescriptionWithoutRenewalDate,
+        );
+      });
+    });
   });
 
   group('paymentPeriodDescription during a grace period', () {

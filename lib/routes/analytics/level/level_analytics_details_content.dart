@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 
+import 'package:collection/collection.dart';
+
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
+import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/derived_analytics_data_model.dart';
 import 'package:fluffychat/features/analytics_data/widgets/analytics_future_builder.dart';
 import 'package:fluffychat/features/instructions/instructions_enum.dart';
@@ -11,12 +15,29 @@ import 'package:fluffychat/features/instructions/instructions_inline_tooltip.dar
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_provider.dart';
 import 'package:fluffychat/routes/analytics/analytics_subscription_warning.dart';
+import 'package:fluffychat/widgets/goal_diamond.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/users/level_ribbon.dart';
 
 class LevelAnalyticsDetailsContent extends StatelessWidget {
   final Widget closeButton;
   const LevelAnalyticsDetailsContent({super.key, required this.closeButton});
+
+  static const int _maxRows = 100;
+
+  /// What the learner earned XP by, the words they used and the goals they
+  /// met, newest first.
+  static Future<List<OneConstructUse>> _recentPoints(
+    AnalyticsDataService analyticsService,
+    String language,
+  ) async {
+    final uses = await analyticsService.getUses(language, count: _maxRows);
+    final goals = await analyticsService.getGoalRecords(language);
+    return [...uses, ...goals]
+        .sorted((a, b) => b.timeStamp.compareTo(a.timeStamp))
+        .take(_maxRows)
+        .toList();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -98,7 +119,7 @@ class LevelAnalyticsDetailsContent extends StatelessWidget {
                   child: AnalyticsFutureBuilder<List<OneConstructUse>>(
                     dependencies: [language],
                     fetch: () => language != null
-                        ? analyticsService.getUses(language, count: 100)
+                        ? _recentPoints(analyticsService, language)
                         : Future.value(<OneConstructUse>[]),
                     builder: (context, snapshot) {
                       if (!snapshot.hasData) {
@@ -143,13 +164,20 @@ class LevelAnalyticsDetailsContent extends StatelessWidget {
                                     child: Container(
                                       width: 40,
                                       alignment: Alignment.centerLeft,
-                                      child: Icon(use.useType.icon),
+                                      child: use is GoalRecord
+                                          ? const GoalDiamond(
+                                              earned: true,
+                                              size: 24.0,
+                                            )
+                                          : Icon(use.useType.icon),
                                     ),
                                   ),
                                   const SizedBox(width: 10),
                                   Expanded(
                                     child: Text(
-                                      "\"$lemmaCopy\" - ${use.useType.description(context)}",
+                                      use is GoalRecord
+                                          ? L10n.of(context).goalMet
+                                          : "\"$lemmaCopy\" - ${use.useType.description(context)}",
                                       style: const TextStyle(fontSize: 14),
                                     ),
                                   ),

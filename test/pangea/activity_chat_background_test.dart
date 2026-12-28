@@ -161,7 +161,7 @@ void main() {
     await scrollTo(tester, 2000);
     expect(backgroundOpacity(tester), 1);
 
-    await AppSettings.sendOnEnter.setItem(true);
+    await AppSettings.sendTypingNotifications.setItem(false);
     await tester.pump();
 
     expect(backgroundOpacity(tester), 1);

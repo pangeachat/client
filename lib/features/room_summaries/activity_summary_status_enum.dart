@@ -15,14 +15,4 @@ enum ActivitySummaryStatus {
         return l10n.completedActivitiesTitle(count);
     }
   }
-
-  bool canView(bool isCourseAdmin) {
-    switch (this) {
-      case ActivitySummaryStatus.notStarted:
-        return true;
-      case ActivitySummaryStatus.inProgress:
-      case ActivitySummaryStatus.completed:
-        return isCourseAdmin;
-    }
-  }
 }

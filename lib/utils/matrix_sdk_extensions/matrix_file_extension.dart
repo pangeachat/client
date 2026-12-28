@@ -5,7 +5,6 @@ import 'package:matrix/matrix.dart';
 import 'package:share_plus/share_plus.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/utils/size_string.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
 
 extension MatrixFileExtension on MatrixFile {
@@ -60,6 +59,4 @@ extension MatrixFileExtension on MatrixFile {
     }
     return this;
   }
-
-  String get sizeString => size.sizeString;
 }

@@ -1,7 +1,8 @@
 import 'dart:async';
 
+import 'package:async/async.dart' show Result;
 import 'package:matrix/matrix.dart' as sdk;
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Result;
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
@@ -52,29 +53,43 @@ extension LaunchActivitySession on Client {
   /// still be running.
   ///
   /// [playLevel] is how the starter chose to play; it is written once into the
-  /// plan reference as `play_level` (see [PlayLevel.storedFor]).
+  /// plan reference as `play_level` (see [PlayLevel.storedFor]), with what a
+  /// goal pays at that level as `goal_xp`.
+  ///
+  /// [openedFromCanDoId] is the Can-Do the activity was opened from, if any.
+  /// The one the session counts toward ([ActivityCourseResolver.sessionCanDo])
+  /// is written with it as `can_do_id`, and left out when it can't be learned.
   ///
   /// [onStage] reports each step as it starts, so a waiting learner can be
   /// told what is happening.
   ///
-  /// With [requireCourseLink], listing the session in [primarySpace] is tried
-  /// before this returns. If a Protected course's control refuses it, the
-  /// session is left and forgotten and the refusal is thrown, so no session
-  /// is left that no course owns and no control applies to. Any other failure
-  /// to list it is reported and the session goes on, as sharing always has: a
-  /// network blip must not take a learner's session away.
+  /// With [primarySpace], listing the session there is tried before this
+  /// returns, for a session with Pangea Bot as for one with other people. If
+  /// a Protected course's control refuses it, the session is left and
+  /// forgotten and the refusal is thrown, so no session is left that no
+  /// course owns and no control applies to (#612: a bot session left
+  /// unlinked showed on the course's pages but could not be opened from
+  /// them). Any other failure to list it is reported and the session goes
+  /// on, as sharing always has: a network blip must not take a learner's
+  /// session away.
   Future<String> launchActivitySession(
     ActivityPlanModel activity,
     ActivityRole? role, {
     Room? primarySpace,
     PlayLevel playLevel = PlayLevel.easy,
-    bool requireCourseLink = false,
+    String? openedFromCanDoId,
     void Function(ActivityLaunchStage stage)? onStage,
   }) async {
     onStage?.call(ActivityLaunchStage.findingCourses);
     // The join code doesn't depend on which courses match, so it is requested
     // alongside the course lookup rather than after it.
     final joinCode = requestJoinCodeOrNull();
+    // Beside the course lookup too, which reads the same course outline.
+    final canDo = _sessionCanDo(
+      activity.activityId,
+      course: primarySpace,
+      openedFromCanDoId: openedFromCanDoId,
+    );
 
     List<Room> matching = [];
     try {
@@ -111,6 +126,12 @@ extension LaunchActivitySession on Client {
       joinCode: joinCode,
     );
 
+    final sessionCanDo = await canDo;
+    final storedLevel = PlayLevel.storedFor(
+      playLevel,
+      seats: activity.req.numberOfParticipants,
+    );
+
     onStage?.call(ActivityLaunchStage.creatingRoom);
     final roomID = await createPangeaRoom(
       createRoom(
@@ -133,10 +154,10 @@ extension LaunchActivitySession on Client {
                 ActivitySessionConstants.versionId: activity.versionId,
               if (primarySpace != null)
                 ActivitySessionConstants.sourceCourseId: primarySpace.id,
-              ActivitySessionConstants.playLevel: PlayLevel.storedFor(
-                playLevel,
-                seats: activity.req.numberOfParticipants,
-              ).value,
+              ActivitySessionConstants.playLevel: storedLevel.value,
+              ActivitySessionConstants.goalXp: storedLevel.goalXp,
+              if (sessionCanDo.asValue case final canDo?)
+                ActivitySessionConstants.canDoId: canDo.value,
             },
           ),
           if (activity.sessionAvatarURL case final avatarURL?)
@@ -195,7 +216,7 @@ extension LaunchActivitySession on Client {
     // reported one slow creation twice (CLIENT-EW3 and CLIENT-F2B).
     final sessionState = _waitForSessionState(roomID);
 
-    final course = requireCourseLink ? primarySpace : null;
+    final course = primarySpace;
     if (course != null) {
       await sessionState;
       await _linkOrAbandon(roomID, course);
@@ -210,6 +231,40 @@ extension LaunchActivitySession on Client {
 
     await sessionState;
     return roomID;
+  }
+
+  /// [ActivityCourseResolver.sessionCanDo], waited for no longer than the
+  /// course lookup it runs beside. A failure is reported and never thrown: the
+  /// session starts without a saved Can-Do, and counts as one made before
+  /// Can-Dos were saved.
+  Future<Result<String?>> _sessionCanDo(
+    String activityId, {
+    required Room? course,
+    required String? openedFromCanDoId,
+  }) async {
+    Result<String?> result;
+    try {
+      result =
+          await ActivityCourseResolver.sessionCanDo(
+            activityId,
+            course: course,
+            openedFromCanDoId: openedFromCanDoId,
+          ).timeoutNamed(
+            const Duration(seconds: 10),
+            'sessionCanDo: launch activity session',
+          );
+    } catch (e, s) {
+      result = Result.error(e, s);
+    }
+    if (result.asError case final error?) {
+      ErrorHandler.logError(
+        e: error.error,
+        s: error.stackTrace,
+        data: {'activityId': activityId, 'courseId': ?course?.id},
+        level: SentryLevel.warning,
+      );
+    }
+    return result;
   }
 
   /// Lists [roomID] in [course]. A Protected course control refusing it

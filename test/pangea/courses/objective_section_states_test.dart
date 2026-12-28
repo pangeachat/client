@@ -133,7 +133,10 @@ void main() {
         tester,
         1200,
         isUpNext: true,
-        progress: const MissionProgress(xp: 0, threshold: 300),
+        progress: const MissionProgress(
+          breakdown: MissionXpBreakdown(chat: 0),
+          threshold: 300,
+        ),
       );
 
       expect(find.text(upNextLabel), findsOneWidget);
@@ -149,7 +152,10 @@ void main() {
         tester,
         400,
         isUpNext: true,
-        progress: const MissionProgress(xp: 0, threshold: 300),
+        progress: const MissionProgress(
+          breakdown: MissionXpBreakdown(chat: 0),
+          threshold: 300,
+        ),
       );
 
       expect(find.text(upNextLabel), findsOneWidget);
@@ -162,7 +168,10 @@ void main() {
         1200,
         isUpNext: true,
         isClassLocation: true,
-        progress: const MissionProgress(xp: 0, threshold: 300),
+        progress: const MissionProgress(
+          breakdown: MissionXpBreakdown(chat: 0),
+          threshold: 300,
+        ),
       );
 
       expect(find.text(upNextLabel), findsOneWidget);
@@ -176,7 +185,10 @@ void main() {
         tester,
         1200,
         isUpNext: false,
-        progress: const MissionProgress(xp: 300, threshold: 300),
+        progress: const MissionProgress(
+          breakdown: MissionXpBreakdown(chat: 300),
+          threshold: 300,
+        ),
       );
 
       expect(headerCircle(tester), ObjectiveCircleState.complete);
@@ -189,7 +201,10 @@ void main() {
         tester,
         1200,
         isUpNext: false,
-        progress: const MissionProgress(xp: 100, threshold: 300),
+        progress: const MissionProgress(
+          breakdown: MissionXpBreakdown(chat: 100),
+          threshold: 300,
+        ),
       );
 
       expect(find.text(upNextLabel), findsNothing);
@@ -291,7 +306,10 @@ void main() {
           tester,
           width,
           isUpNext: true,
-          progress: const MissionProgress(xp: 0, threshold: 4),
+          progress: const MissionProgress(
+            breakdown: MissionXpBreakdown(chat: 0),
+            threshold: 4,
+          ),
           pacing: MissionPacing(dueAt: dueAt, timeZone: 'America/New_York'),
         );
         final due = find.textContaining(dueLabel);

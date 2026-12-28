@@ -12,6 +12,9 @@ enum ObjectiveCircleState { complete, current, later }
 class ObjectiveCircleData {
   final int index;
   final String statement;
+
+  /// [statement] is still the original and its translation is on its way.
+  final bool translating;
   final ObjectiveCircleState state;
 
   /// The Mission's XP over its threshold, 0..1, drawn as the gold ring around
@@ -46,6 +49,7 @@ class ObjectiveCircleData {
     required this.index,
     required this.statement,
     required this.state,
+    this.translating = false,
     this.progress = 0.0,
     this.xp,
     this.selected = false,

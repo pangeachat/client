@@ -22,6 +22,12 @@ class ProfileSetupOnboardingStep extends OnboardingStep {
 
   void setAvatarUrl(Uri url) => state.setAvatarInfo(AvatarInfo(avatarUrl: url));
 
+  void setAbout(String about) => state.setAbout(about);
+
+  /// The bio already saved to the account, so a run restarted on this page
+  /// shows it.
+  String get savedAbout => client.savedUserSettings?.about ?? '';
+
   @override
   Future<OnboardingStep?> execute() async {
     Uri? avatarUrl = state.avatarInfo?.avatarUrl;
@@ -68,6 +74,20 @@ class ProfileSetupOnboardingStep extends OnboardingStep {
       // A name the server's name checks refused stops here: the page shows
       // why and stays until another name passes (onboarding.instructions.md).
       if (ModerationRefusal.fromError(e) != null) rethrow;
+      saved = false;
+      ErrorHandler.logError(e: e, s: s, data: {});
+    }
+
+    final about = state.about;
+    try {
+      if (about != null && about != savedAbout) {
+        await state.accountUpdater.updateProfile(
+          (profile) => profile.copyWith(
+            userSettings: profile.userSettings.copyWith(about: about),
+          ),
+        );
+      }
+    } catch (e, s) {
       saved = false;
       ErrorHandler.logError(e: e, s: s, data: {});
     }

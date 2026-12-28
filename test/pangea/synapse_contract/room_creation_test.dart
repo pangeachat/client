@@ -19,6 +19,7 @@ import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/pangea/extensions/create_room_extension.dart';
 import 'package:fluffychat/pangea/spaces/client_spaces_extension.dart';
+import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/launch_activity_session.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_room_types.dart';
@@ -121,11 +122,14 @@ void main() {
       );
 
       // power_level_content_override is a SHALLOW merge server-side: the
-      // override's top-level keys replace Synapse's generated content, and
-      // the untouched generated users map must still hold the creator at 100.
+      // override's top-level keys replace Synapse's generated content, so its
+      // users map (the creator at the owner level) must survive as sent.
       final powerLevels = state['m.room.power_levels']?[''];
       expect(powerLevels, isNotNull);
-      expect((powerLevels?['users'] as Map?)?[client.userID], 100);
+      expect(
+        (powerLevels?['users'] as Map?)?[client.userID],
+        SpaceConstants.powerLevelOfOwner,
+      );
       final eventLevels = powerLevels?['events'] as Map?;
       expect(
         eventLevels?['m.space.child'],

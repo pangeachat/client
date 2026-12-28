@@ -51,9 +51,10 @@ enum ActivityMode {
       ? discussion
       : roleplay;
 
-  /// The tag on its cards.
-  String label(L10n l10n) => switch (this) {
-    roleplay => l10n.roleplayLabel,
+  /// What a card says after the activity's level; null for a roleplay, which
+  /// most activities are.
+  String? cardLabel(L10n l10n) => switch (this) {
+    roleplay => null,
     discussion => l10n.discussionLabel,
   };
 
@@ -78,6 +79,13 @@ enum ActivityMode {
     discussion => l10n.activityQuestions,
   };
 
+  /// The summary's waiting line for the part of its call that checks what
+  /// the learner earned.
+  String summaryCheckingLine(L10n l10n) => switch (this) {
+    roleplay => l10n.activitySummaryCheckingGoals,
+    discussion => l10n.activitySummaryCheckingAnswers,
+  };
+
   /// The goal band's line once every goal is earned, telling the learner
   /// where to finish. [touch] words it for a finger rather than a pointer.
   String allGoalsDoneHint(L10n l10n, {required bool touch}) => switch (this) {
@@ -89,7 +97,7 @@ enum ActivityMode {
           : l10n.allQuestionsAnsweredHint,
   };
 
-  /// The icon beside that tag, and the glyph on its map pins.
+  /// The glyph on its map pins.
   IconData get icon => switch (this) {
     roleplay => Icons.theater_comedy_outlined,
     discussion => Icons.live_help_outlined,

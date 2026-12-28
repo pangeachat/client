@@ -9,6 +9,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
+import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
@@ -25,6 +26,7 @@ import 'package:fluffychat/features/navigation/panel_types_enum.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/courses_list_client_extension.dart';
+import 'package:fluffychat/features/quests/course_reload_requests.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
@@ -38,6 +40,7 @@ import 'package:fluffychat/features/tutorials/tutorial_sequences.dart';
 import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
@@ -239,7 +242,10 @@ class WorldMapController extends State<WorldMap>
   String? _pinsDisplayLanguage;
 
   final WorldMapFilterState _filterState = WorldMapFilterState();
-  final WorldMapPinsManager _pinsManager = WorldMapPinsManager();
+  late final WorldMapPinsManager _pinsManager = WorldMapPinsManager(
+    onPinsReread: _onPinsReread,
+    isMapShowing: () => !_chatCoversMap,
+  );
 
   /// Ticks on every gesture-driven camera move (a user pan/pinch) so the
   /// single-column filter surface can collapse itself out of the way while the
@@ -306,6 +312,7 @@ class WorldMapController extends State<WorldMap>
 
     MapContextController.notifier.addListener(_onContextChange);
     MapCameraFocusRequests.notifier.addListener(_onCameraFocusRequest);
+    CourseReloadRequests.notifier.addListener(_onCourseReloadRequest);
 
     _registerTutorialLaunchers();
 
@@ -453,6 +460,17 @@ class WorldMapController extends State<WorldMap>
     }
   }
 
+  /// The page's own retry reads the same outline, so these share its read. The
+  /// objective cache too: it lacks a course whose outline failed, and the map
+  /// picks the Can-Do to show from it.
+  void _onCourseReloadRequest() {
+    final client = _client;
+    if (!mounted || client == null) return;
+    if (MapContextController.notifier.value is! CourseMapContext) return;
+    _rebuildObjectiveCache(client, queue: true);
+    _loadForContext(debounceFit: true);
+  }
+
   void _onCourseMissionsChange(Client client, String roomId) {
     if (!mounted) return;
     _maybeRebuildObjectiveCache(client);
@@ -483,6 +501,7 @@ class WorldMapController extends State<WorldMap>
     _cameraAnimationController.dispose();
     MapContextController.notifier.removeListener(_onContextChange);
     MapCameraFocusRequests.notifier.removeListener(_onCameraFocusRequest);
+    CourseReloadRequests.notifier.removeListener(_onCourseReloadRequest);
     ActivityPlanRepo.instance.removeListener(_onPlanHydrate);
     DiscoveredSessionsCache.instance.removeListener(
       _onDiscoveredPreviewsChanged,
@@ -573,6 +592,8 @@ class WorldMapController extends State<WorldMap>
 
   WorldMapFilter get filter => _filterState.filter;
   Map<String, PinSignals> get signals => _pinsManager.signals;
+  bool isTranslating(QuestActivityCard card, ActivityPlanModel? plan) =>
+      _pinsManager.isTranslating(card, plan);
   int? get courseAvailableParticipants =>
       _pinsManager.courseAvailableParticipants;
   ProgressionResolution get progression => _pinsManager.progression;
@@ -606,16 +627,14 @@ class WorldMapController extends State<WorldMap>
 
   /// The Mission a joined course's map is narrowed to: the one picked in the
   /// URL, else the course's current Mission. Null on the world map, in a
-  /// preview, and before the course's progression resolves.
+  /// preview, and before the course's progression or outline resolves.
   String? get selectedMissionId {
     final mapContext = MapContextController.notifier.value;
     if (mapContext is! CourseMapContext ||
         mapContext is CoursePreviewMapContext) {
       return null;
     }
-    return mapContext.selectedMissionIn(
-      _pinsManager.progression.forCourse(mapContext.spaceId),
-    );
+    return _pinsManager.selectedMissionFor(mapContext);
   }
 
   /// The activities the learner has a saved session of — where the map draws
@@ -770,8 +789,11 @@ class WorldMapController extends State<WorldMap>
     }
   }
 
-  Future<void> _rebuildObjectiveCache(Client client) async {
-    await _pinsManager.rebuildObjectiveCache(client);
+  Future<void> _rebuildObjectiveCache(
+    Client client, {
+    bool queue = false,
+  }) async {
+    await _pinsManager.rebuildObjectiveCache(client, queue: queue);
     if (mounted) setState(() {});
   }
 
@@ -834,10 +856,10 @@ class WorldMapController extends State<WorldMap>
     switch (mapContext) {
       case CourseMapContext():
         // The course's own list scopes this view's markers and ranking: a
-        // joined course's copy (content-studio), else its per-Mission activity
-        // pins (client#7748); a previewed course's from its room preview
-        // (client#9848); a plan picked in "Start my own" has neither and
-        // shows the plan's selections.
+        // joined course's copy (content-studio), or a previewed course's from
+        // its room preview (client#9848); a course with none it can read shows
+        // no markers, and a plan picked in "Start my own" shows the plan's
+        // selections.
         final courseRoom = this.courseRoom;
         final rules =
             courseRoom?.courseListRules ??
@@ -870,8 +892,21 @@ class WorldMapController extends State<WorldMap>
           // The "not enough members to start" count that dims available pins
           // (course-only; also refreshed on room sync — see the onSync handler).
           await _refreshCourseAvailableParticipants();
-        } catch (_) {
-          // Map stays usable without activity pins.
+        } catch (e, s) {
+          // Map stays usable without activity pins. The outline read reports
+          // its own failures and returns a result, so what lands here is the
+          // member read or a bug past the read; neither has another reporter.
+          ErrorHandler.logErrorOnce(
+            key:
+                'world-map-course-pins:${mapContext.coursePlanId}:'
+                '${e.runtimeType}',
+            e: e,
+            s: s,
+            data: {
+              'coursePlanId': mapContext.coursePlanId,
+              'courseRoomId': courseRoom?.id,
+            },
+          );
         }
         return;
       case WorldMapContext():
@@ -943,6 +978,20 @@ class WorldMapController extends State<WorldMap>
       }
     }
   }
+
+  /// Fresh card text for the pins already shown: the camera, the loading state
+  /// and the tiers' inputs are untouched.
+  void _onPinsReread() {
+    if (!mounted) return;
+    setState(_resolveCefrFallback);
+    viewRevision.value++;
+  }
+
+  /// A chat or session drawn full-screen over the map on a narrow screen; any
+  /// other panel leaves the map in view.
+  bool get _chatCoversMap =>
+      !FluffyThemes.isColumnMode(context) &&
+      parseOpenPanels(_uri).left.any((token) => token.type.isRoomPanel);
 
   /// Refetch the world pins when the resolved display language no longer
   /// matches the one the current set was requested with (#8398): a settings

@@ -7,6 +7,7 @@ import 'package:matrix/matrix_api_lite/generated/api.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
+import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 /// What `course_management/mine` says about the signed-in account
@@ -323,10 +324,55 @@ extension ProtectedCourseRoom on Room {
   /// Protected course's member who is not its admin is taken to be managed.
   /// A course whose Protected setting the app has not loaded yet reads as not
   /// Protected, so Leave can still show on it until the setting loads.
+  /// Nor to a course's teacher when no other teacher holds her level: the
+  /// homeserver refuses that leave, since a level stays listed after its
+  /// holder leaves (a sole owner leaving only admins could not be replaced).
   bool get offersLeave {
+    if (isSpace && _isCourse && isRoomAdmin && !_anotherTeacherAtMyLevel) {
+      return false;
+    }
     if (!isSpace || !isProtectedCourse || isRoomAdmin) return true;
     final status = ProtectedCourseStatusStore.instance.statusOf(client.userID);
     if (status == null) return false;
     return !status.managedBy.contains(id);
+  }
+
+  /// A course, as the homeserver tells one: a non-empty course plan.
+  bool get _isCourse =>
+      getState(PangeaEventTypes.coursePlan)?.content.isNotEmpty ?? false;
+
+  /// Another teacher at or above the user's level who is still joined, the
+  /// homeserver's leave rule: on this homeserver, at instructor power or
+  /// above, and not a bot (`bot`, `bot-*`, `*-bot`, as the server reads one).
+  /// One whose membership the app has not loaded (members load lazily)
+  /// counts, as does one the server knows is deactivated: Leave is hidden
+  /// only when the app can tell nobody else would hold the course, and the
+  /// server refuses the rest.
+  bool get _anotherTeacherAtMyLevel {
+    final me = client.userID;
+    final users = getState(EventTypes.RoomPowerLevels)?.content['users'];
+    if (me == null || users is! Map) return true;
+    final mine = ownPowerLevel;
+    final server = me.domain;
+    return users.entries.any((entry) {
+      final userId = entry.key;
+      final level = entry.value;
+      if (userId is! String || level is! int) return false;
+      if (userId == me || userId.domain != server) return false;
+      final local = userId.localpart ?? '';
+      if (local == 'bot' ||
+          local.startsWith('bot-') ||
+          local.endsWith('-bot')) {
+        return false;
+      }
+      if (level < mine || level < SpaceConstants.powerLevelOfAdmin) {
+        return false;
+      }
+      final membership = getState(
+        EventTypes.RoomMember,
+        userId,
+      )?.content['membership'];
+      return membership == null || membership == Membership.join.name;
+    });
   }
 }

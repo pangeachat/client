@@ -58,29 +58,12 @@ import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/navi_rail_item.dart';
 import 'package:fluffychat/widgets/navigation_rail.dart';
+import '../../pangea/fake_matrix.dart';
 import '../../pangea/get_test_client.dart';
 
 /// The student side of Protected courses (managed-accounts.instructions.md):
 /// the ask to manage the account, the graduation news, "Managed by", and the
 /// refusal sentence where a refusal surfaces.
-
-/// Skips `initMatrix()`: these widgets only need a client and a navigator.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 class _LoadedUserController implements UserController {
   @override
@@ -314,7 +297,7 @@ void main() {
     List<NavigatorObserver> observers = const [],
   }) async {
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp(
@@ -340,7 +323,7 @@ void main() {
       ],
     );
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp.router(
@@ -813,6 +796,41 @@ void main() {
     expect(regular, contains(row));
     expect(protected, isNot(contains(row)));
     expect(protected.length, regular.length - 1);
+  });
+
+  // admin-dash#584: only the course's highest power level deletes it (the
+  // Synapse module refuses anyone else), so a co-teacher beside an owner is
+  // not offered Delete.
+  testWidgets('Delete in the settings rows needs the highest level', (
+    tester,
+  ) async {
+    await open(tester, const SizedBox.shrink());
+    final context = tester.element(find.byType(Scaffold));
+    final room = client.getRoomById(adminCourse)!;
+    bool deleteEnabled(Map<String, int> users) {
+      room.setState(
+        Event(
+          type: EventTypes.RoomPowerLevels,
+          content: {'users': users, 'users_default': 0},
+          stateKey: '',
+          senderId: '@teacher:fakeServer.notExisting',
+          eventId: '\$levels${users.length}${users.values.join()}',
+          originServerTs: DateTime.now(),
+          room: room,
+        ),
+      );
+      return courseSettingsButtons(
+        context,
+        SpaceDetailsController(),
+        room,
+      ).singleWhere((b) => b.title == 'Delete').enabled;
+    }
+
+    const owner = '@owner:fakeServer.notExisting';
+    expect(deleteEnabled({client.userID!: 100, owner: 150}), isFalse);
+    expect(deleteEnabled({client.userID!: 150, owner: 100}), isTrue);
+    // A course with no owner: its admins share the top level.
+    expect(deleteEnabled({client.userID!: 100, owner: 100}), isTrue);
   });
 
   // A managed student cannot leave the course that manages them, so neither
@@ -1372,6 +1390,66 @@ void main() {
     expect(own.sessionRefusal, isNull);
     expect(other.sessionRefusal, isNull);
   });
+
+  test(
+    'a session with Pangea Bot is refused only in a course it cannot join',
+    () {
+      void plan(String roomId) {
+        final room = client.getRoomById(roomId)!;
+        room.setState(
+          Event(
+            type: PangeaEventTypes.coursePlan,
+            content: {'uuid': 'plan-$roomId'},
+            stateKey: '',
+            senderId: '@teacher:fakeServer.notExisting',
+            eventId: '\$plan$roomId',
+            originServerTs: DateTime.now(),
+            room: room,
+          ),
+        );
+      }
+
+      void controls({required bool courseChats, required bool otherCourses}) =>
+          ProtectedCourseStatusStore.instance.debugSet(
+            client.userID!,
+            ProtectedCourseStatus.fromJson({
+              'courses': [
+                {
+                  'room_id': course,
+                  'admin': false,
+                  'management': {
+                    'in_course': {
+                      'other_courses': courseChats,
+                      'dms': true,
+                      'calls': true,
+                    },
+                    'outside': {
+                      'other_courses': otherCourses,
+                      'dms': false,
+                      'calls': false,
+                    },
+                  },
+                },
+              ],
+            }),
+          );
+
+      plan(course);
+      plan(adminCourse);
+      final own = client.getRoomById(course)!;
+      final other = client.getRoomById(adminCourse)!;
+
+      // The managing course always lists its own sessions; another course
+      // cannot list one while its outside control is off (#612).
+      controls(courseChats: false, otherCourses: false);
+      expect(own.courseLinkRefusal, isNull);
+      expect(other.courseLinkRefusal?.control, 'outside.other_courses');
+
+      controls(courseChats: false, otherCourses: true);
+      expect(own.courseLinkRefusal, isNull);
+      expect(other.courseLinkRefusal, isNull);
+    },
+  );
 
   testWidgets(
     'course chats off: a session shows the refusal, not a Join button',

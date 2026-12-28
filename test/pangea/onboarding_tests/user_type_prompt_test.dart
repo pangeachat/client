@@ -25,29 +25,12 @@ import 'package:fluffychat/routes/settings/settings_learning/user_type_prompt.da
 import 'package:fluffychat/routes/settings/settings_learning/user_type_prompt_dialog.dart';
 import 'package:fluffychat/routes/settings/settings_learning/user_type_prompt_repo.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 import '../tutorials/fake_tutorial_progress.dart';
 
 /// An account with no self-identified role is asked for one when the app
 /// opens, at most once a day, until it picks one (profile.instructions.md).
-
-/// Skips `initMatrix()`: the prompt only needs a client and a navigator.
-class _TestMatrixState extends MatrixState {
-  @override
-  // ignore: must_call_super
-  void initState() {}
-}
-
-class _TestMatrix extends Matrix {
-  const _TestMatrix({
-    required super.clients,
-    required super.store,
-    required super.child,
-  });
-
-  @override
-  MatrixState createState() => _TestMatrixState();
-}
 
 /// The profile has loaded; each save is recorded rather than written.
 class _RecordingUserController implements UserController {
@@ -158,7 +141,7 @@ void main() {
 
   Future<void> openApp(WidgetTester tester) async {
     await tester.pumpWidget(
-      _TestMatrix(
+      TestMatrix(
         clients: [client],
         store: store,
         child: MaterialApp(

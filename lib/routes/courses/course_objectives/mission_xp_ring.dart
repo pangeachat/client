@@ -32,23 +32,29 @@ class MissionRingPalette {
   }
 
   /// A Mission's meter: its conversation XP (typed and spoken messages, and
-  /// goals) then its practice XP, each as its share of [threshold].
-  List<MissionXpRingSegment> segmentsFor(
-    MissionXpBreakdown breakdown,
-    int threshold,
-  ) => [
-    MissionXpRingSegment(
-      fraction: _share(breakdown.conversation, threshold),
-      color: conversation,
-    ),
-    MissionXpRingSegment(
-      fraction: _share(breakdown.practice, threshold),
-      color: practice,
-    ),
-  ];
-
-  static double _share(int xp, int threshold) =>
-      threshold <= 0 ? 0 : xp / threshold;
+  /// goals) then its practice XP, each as its share of what the course asks
+  /// for. A complete Mission's is full even when its XP has since fallen below
+  /// that (#10086): the two shares then fill it between them. Empty before its
+  /// progress is known.
+  List<MissionXpRingSegment> segmentsFor(MissionProgress? progress) {
+    if (progress == null) return const [];
+    final MissionProgress(:breakdown, :threshold, :xp, :satisfied) = progress;
+    final whole = satisfied ? math.min(threshold, xp) : threshold;
+    // Complete, with none of its XP left to share.
+    if (whole <= 0) {
+      return [MissionXpRingSegment(fraction: 1.0, color: conversation)];
+    }
+    return [
+      MissionXpRingSegment(
+        fraction: breakdown.conversation / whole,
+        color: conversation,
+      ),
+      MissionXpRingSegment(
+        fraction: breakdown.practice / whole,
+        color: practice,
+      ),
+    ];
+  }
 }
 
 /// One XP source's colour key — a dot in that source's gold, outlined so

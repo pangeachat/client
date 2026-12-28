@@ -14,30 +14,21 @@ extension GrantAnalyticsAccessExtension on Api {
   ///
   /// Without [instructorId] the grant is gated on the course having "require
   /// analytics access to join" on. Pass [instructorId] to gate it on that
-  /// instructor's standing request instead — the server checks they are
-  /// knocking on the analytics room, which is the request the learner just
-  /// consented to — so the grant also works on courses where analytics is
-  /// optional. Either way the server grants the course's whole instructor
-  /// cohort, so co-teachers who did not personally ask are not left behind.
+  /// instructor's standing request instead — the server checks they asked for
+  /// this course, which is the request the learner just consented to — so the
+  /// grant also works on courses where analytics is optional. Either way the
+  /// server grants the course's whole instructor cohort, so co-teachers who did
+  /// not personally ask are not left behind.
   Future<void> grantInstructorAnalyticsAccess(
     String courseRoomId,
     String analyticsRoomId, {
     String? instructorId,
   }) async {
-    final requestUri = Uri(
-      path: '_synapse/client/pangea/v1/grant_instructor_analytics_access',
-    );
-    final request = Request('POST', baseUri!.resolveUri(requestUri));
-    request.headers['content-type'] = 'application/json';
-    request.headers['authorization'] = 'Bearer ${bearerToken!}';
-    request.bodyBytes = utf8.encode(
-      jsonEncode({
-        'mx_course_id': courseRoomId,
-        'mx_analytics_room_id': analyticsRoomId,
-        'mx_instructor_id': ?instructorId,
-      }),
-    );
-    final response = await Response.fromStream(await httpClient.send(request));
+    final response = await _postModule('grant_instructor_analytics_access', {
+      'mx_course_id': courseRoomId,
+      'mx_analytics_room_id': analyticsRoomId,
+      'mx_instructor_id': ?instructorId,
+    });
     if (response.statusCode != 200) {
       // This call bypasses `Requests` (Synapse endpoint, Matrix SDK client and
       // token), so it raises the typed failure itself rather than throwing the
@@ -51,6 +42,40 @@ extension GrantAnalyticsAccessExtension on Api {
     }
 
     _reportGrantFailures(response, courseRoomId, analyticsRoomId);
+  }
+
+  /// Turns down every request for the course on the caller's own analytics
+  /// room. What they share, and who is in the room, stay as they are.
+  ///
+  /// False when the chat server is older than this endpoint, which Synapse
+  /// says with `M_UNRECOGNIZED`; the endpoint's own 404 is a refusal like any
+  /// other, and throws.
+  Future<bool> denyAnalyticsAccess(
+    String courseRoomId,
+    String analyticsRoomId,
+  ) async {
+    final response = await _postModule('deny_analytics_access', {
+      'mx_course_id': courseRoomId,
+      'mx_analytics_room_id': analyticsRoomId,
+    });
+    if (response.statusCode == 200) return true;
+    final failure = PangeaHttpException.fromResponse(response);
+    if (failure.statusCode == 404 && failure.detail == 'M_UNRECOGNIZED') {
+      return false;
+    }
+    throw failure;
+  }
+
+  Future<Response> _postModule(
+    String endpoint,
+    Map<String, Object?> body,
+  ) async {
+    final requestUri = Uri(path: '_synapse/client/pangea/v1/$endpoint');
+    final request = Request('POST', baseUri!.resolveUri(requestUri));
+    request.headers['content-type'] = 'application/json';
+    request.headers['authorization'] = 'Bearer ${bearerToken!}';
+    request.bodyBytes = utf8.encode(jsonEncode(body));
+    return Response.fromStream(await httpClient.send(request));
   }
 
   /// The endpoint answers 200 even when it could not grant some instructors,

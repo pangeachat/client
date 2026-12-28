@@ -4,7 +4,7 @@ import 'package:fluffychat/features/navigation/token_params/settings_token.dart'
 import 'package:fluffychat/routes/profile/user_home_page.dart';
 import 'package:fluffychat/routes/settings/protected_courses/managed_by_page.dart';
 import 'package:fluffychat/routes/settings/settings.dart';
-import 'package:fluffychat/routes/settings/settings_chat/settings_chat.dart';
+import 'package:fluffychat/routes/settings/settings_audio/settings_audio.dart';
 import 'package:fluffychat/routes/settings/settings_device/device_settings.dart';
 import 'package:fluffychat/routes/settings/settings_learning/settings_learning.dart';
 import 'package:fluffychat/routes/settings/settings_notifications/settings_notifications.dart';
@@ -53,6 +53,8 @@ class RightPanelSettingsSubpage extends StatelessWidget {
       );
     }
 
+    // The pages here are the ones `SettingsTokenParam.isKnownPage` lists; a
+    // link to any other opens the menu alone, so keep the two in step.
     switch (sub) {
       case null:
       case '':
@@ -63,12 +65,12 @@ class RightPanelSettingsSubpage extends StatelessWidget {
         return const SettingsLearning();
       case 'style':
         return const SettingsStyle();
+      case 'audio':
+        return const SettingsAudio();
       case 'notifications':
         return const SettingsNotifications();
       case 'devices':
         return const DevicesSettings();
-      case 'chat':
-        return const SettingsChat();
       case 'subscription':
         return SettingsSubscription(closeButton: closeButton);
       case 'subscription/history':

@@ -7,8 +7,10 @@ import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
+import 'package:fluffychat/features/course_plans/courses/course_language_lock.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
@@ -110,10 +112,15 @@ extension CoursePlanRoomExtension on Room {
   /// old quest. A list that fails to save after the plan changed is owed, and
   /// the next call saves it unless a newer list arrived meanwhile
   /// ([_canDoListOwedAfterPlanChange]).
+  ///
+  /// Throws [CourseLanguageLockedException], before anything is read or
+  /// written, when the course has students and [targetLanguage] is not its
+  /// language.
   Future<void> addCourseToSpace(
     String courseId, {
     required String targetLanguage,
   }) async {
+    await checkCourseLanguageAllows(targetLanguage);
     final current = coursePlan;
     final planChanged = current?.uuid != courseId;
     final listRevision = courseMissions?.revision;
@@ -142,6 +149,16 @@ extension CoursePlanRoomExtension on Room {
         EventTypes.RoomPowerLevels,
         '',
         powerLevels,
+      );
+    }
+
+    // A space's first plan makes it a new course, so it asks for a new course's
+    // XP. Saved before the plan, so a failure here leaves the space as it was.
+    final mode = teacherMode;
+    if (getState(PangeaEventTypes.coursePlan) == null &&
+        mode.xpToCompleteObjective == null) {
+      await setTeacherMode(
+        mode.copyWith(xpToCompleteObjective: kNewCourseXpToCompleteObjective),
       );
     }
 
@@ -197,9 +214,10 @@ extension CoursePlanRoomExtension on Room {
   /// of the course can read that list with the quest owner's private
   /// activities in it, so it cannot ride in the creation request.
   ///
-  /// Does nothing when the course already has its list, so each step after
-  /// creation can call it, and a call while a save is running joins that save
-  /// ([_newCourseCanDoListSaves]). Throws [CanDoListNotSavedException] when the
+  /// Does nothing when the course has a list, even one the app cannot read,
+  /// so each step after creation can call it, and a call while a save is
+  /// running joins that save ([_newCourseCanDoListSaves]). Saving over a
+  /// damaged list is its admin's choice ("Add course plan"). Throws [CanDoListNotSavedException] when the
   /// list could not be saved. The course then has no list until a later call
   /// saves one.
   ///
@@ -207,7 +225,9 @@ extension CoursePlanRoomExtension on Room {
   /// in sync its state can hold only `m.room.create`, so the plan event may
   /// not be readable here yet.
   Future<void> writeNewCanDoList(String questId) {
-    if (courseMissions != null) return Future.value();
+    if (courseListRules.problem != CourseListProblem.missing) {
+      return Future.value();
+    }
     final running = _newCourseCanDoListSaves[id];
     if (running != null) return running;
     final save = _saveNewCanDoList(questId);
@@ -233,6 +253,8 @@ extension CoursePlanRoomExtension on Room {
       questId,
       CanDoListSave.newCourse,
     );
+    // A list that arrived during the read is the course's own.
+    if (courseListRules.problem != CourseListProblem.missing) return;
     await _writeCanDoList(
       outline,
       questId: questId,
@@ -241,13 +263,23 @@ extension CoursePlanRoomExtension on Room {
   }
 
   /// [questId]'s list as this course shows it to its members
-  /// ([courseScopedOutline]), the source of its own Can-Do list. Throws
-  /// [CanDoListNotSavedException] when it cannot be read.
+  /// ([courseScopedOutline]), with the activities its pins name, the source
+  /// of its own Can-Do list. Throws [CanDoListNotSavedException] when it
+  /// cannot be read.
   Future<QuestOutline> _readCanDoListSource(
     String questId,
     CanDoListSave save,
   ) async {
-    final read = await courseScopedOutline(questId, id);
+    final read = await courseScopedOutline(
+      questId,
+      id,
+      activityIds: {
+        for (final ids
+            in teacherMode.pinnedActivitiesByObjective?.values ??
+                const <List<String>>[])
+          ...ids,
+      },
+    );
     final failure = read.asError;
     if (failure == null) return read.asValue!.value;
     throw CanDoListNotSavedException(
@@ -259,18 +291,17 @@ extension CoursePlanRoomExtension on Room {
     );
   }
 
-  /// Writes the course's own Can-Do list from [outline]: the list the course
-  /// shows without a list of its own, so this space's pins apply, else the
-  /// plan's selections, with the plan's notes. A revision above the old
-  /// list's lets open surfaces refresh. Readers ignore a list whose sender is
-  /// below power level 100, so callers write it only as an admin.
+  /// Writes the course's own Can-Do list from [outline]: each Can-Do with this
+  /// space's pins, else the plan's selection, with the plan's notes
+  /// ([CourseMissionsEvent.snapshotOf]). A revision above the old list's lets
+  /// open surfaces refresh. Callers write it only as an admin: a new course
+  /// takes it from nobody else.
   Future<void> _writeCanDoList(
     QuestOutline outline, {
     required String questId,
     required CanDoListSave save,
   }) async {
-    final shown = outline.restrictedTo(teacherMode.pinnedActivitiesByObjective);
-    final longNotes = CourseMissionsEvent.longNoteLoIds(shown);
+    final longNotes = CourseMissionsEvent.longNoteLoIds(outline);
     if (longNotes.isNotEmpty) {
       ErrorHandler.logError(
         e: 'Plan note too long for a Can-Do list; left out of it',
@@ -279,7 +310,8 @@ extension CoursePlanRoomExtension on Room {
       );
     }
     final snapshot = CourseMissionsEvent.snapshotOf(
-      shown,
+      outline,
+      pins: teacherMode.pinnedActivitiesByObjective,
       revision: (courseMissions?.revision ?? 0) + 1,
     );
     try {
@@ -309,6 +341,11 @@ extension CoursePlanRoomExtension on Room {
   }
 
   bool get isTeacherMode => teacherMode.enabled && isRoomAdmin;
+
+  /// The XP that completes a Mission in this course now: the instructor's
+  /// number, else the default.
+  int get xpToCompleteMission =>
+      teacherMode.xpToCompleteObjective ?? kDefaultXpToCompleteObjective;
 
   Future<void> setTeacherMode(TeacherModeModel model) async {
     await client.setRoomStateWithKey(

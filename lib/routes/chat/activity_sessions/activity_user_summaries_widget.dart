@@ -11,14 +11,17 @@ import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/activity_summary_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_response_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/reduce_motion.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_participant_indicator.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_practice_button.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_saved_notice.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_summary_card_loading.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_summary_goals.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_summary_unsubscribed_card.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
@@ -129,6 +132,20 @@ class _SummaryBlock extends StatelessWidget {
       if (groupSummary != null) Text(groupSummary, textAlign: TextAlign.center),
     ];
 
+    // Full width from the start, so only its height eases: an empty column
+    // has no width, and the line and button would open sideways.
+    final savedFoot = SizedBox(
+      width: double.infinity,
+      child: Column(
+        spacing: 12.0,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ActivitySavedNotice(room: room),
+          ActivityPracticeButton(room: room),
+        ],
+      ),
+    );
+
     return Center(
       child: Stack(
         children: [
@@ -166,8 +183,19 @@ class _SummaryBlock extends StatelessWidget {
                   selected: selected,
                   activityController: activityController,
                 ),
-                ActivitySavedNotice(room: room),
-                ActivityPracticeButton(room: room),
+                // The save lands partway through the wait for the card, so its
+                // line and button ease in instead of pushing the summary up in
+                // one step (#9414). No AnimatedSize with reduced motion: see
+                // the card's place below.
+                if (reduceMotionOf(context))
+                  savedFoot
+                else
+                  AnimatedSize(
+                    alignment: Alignment.topCenter,
+                    duration: FluffyThemes.animationDuration,
+                    curve: FluffyThemes.animationCurve,
+                    child: savedFoot,
+                  ),
               ],
             ),
           ),
@@ -192,14 +220,13 @@ class _SummaryBlock extends StatelessWidget {
   }
 }
 
-/// Placeholder shown where a card will land while it is being generated.
-/// The summary's waiting state: an italic line over a spinner. Also what an
-/// activity played by call shows while the call is saved before the summary
-/// can be made, with [text] saying so.
+/// What an activity played by call shows while the call is saved before the
+/// summary can be made: an italic line saying so over a spinner. A card being
+/// written has its own waiting state, [ActivitySummaryCardLoading].
 class ActivitySummaryLoading extends StatelessWidget {
-  final String? text;
+  final String text;
 
-  const ActivitySummaryLoading({super.key, this.text});
+  const ActivitySummaryLoading({super.key, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -208,7 +235,7 @@ class ActivitySummaryLoading extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          text ?? L10n.of(context).generatingSummary,
+          text,
           style: const TextStyle(fontStyle: FontStyle.italic),
           textAlign: TextAlign.center,
         ),
@@ -311,6 +338,39 @@ class ActivityParticipantSummaries extends StatelessWidget {
     );
     final participant = selected.participant;
 
+    final cardArea = Column(
+      spacing: 12.0,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (selected.isLoading)
+          // Keyed by learner, so picking another card that is still being
+          // written shows that card's own place in its wait.
+          ActivitySummaryCardLoading(
+            key: ValueKey(selected.userId),
+            mode: room.activityMode ?? ActivityMode.roleplay,
+            // Every wait ends a fixed time after it began.
+            since: selected.loadingDeadline?.subtract(
+              ActivitySummaryModel.requestTimeout,
+            ),
+          )
+        else if (participant != null) ...[
+          if (selected.updateFailed)
+            Text(
+              L10n.of(context).activitySummaryUpdateFailed,
+              style: const TextStyle(fontStyle: FontStyle.italic),
+              textAlign: TextAlign.center,
+            ),
+          _ParticipantSummaryCard(participant: participant, room: room),
+        ] else
+          _SummaryError(
+            onRetry: selected.canRequest
+                ? () =>
+                      activityController.requestSummary(userId: selected.userId)
+                : null,
+          ),
+      ],
+    );
+
     return Column(
       spacing: 12.0,
       mainAxisSize: MainAxisSize.min,
@@ -339,22 +399,20 @@ class ActivityParticipantSummaries extends StatelessWidget {
             role: selectedRole,
             participantId: selected.userId,
           ),
-        if (selected.isLoading)
-          const ActivitySummaryLoading()
-        else if (participant != null) ...[
-          if (selected.updateFailed)
-            Text(
-              L10n.of(context).activitySummaryUpdateFailed,
-              style: const TextStyle(fontStyle: FontStyle.italic),
-              textAlign: TextAlign.center,
-            ),
-          _ParticipantSummaryCard(participant: participant, room: room),
-        ] else
-          _SummaryError(
-            onRetry: selected.canRequest
-                ? () =>
-                      activityController.requestSummary(userId: selected.userId)
-                : null,
+        // The card is rarely the height of its outline, so the box grows or
+        // shrinks to it instead of jumping: the chat is anchored at its
+        // bottom, and a jump throws the goals above out of place (#9414).
+        // With reduced motion there is no AnimatedSize at all: one with no
+        // duration finishes inside its own layout, which the framework
+        // asserts against.
+        if (reduceMotionOf(context))
+          cardArea
+        else
+          AnimatedSize(
+            alignment: Alignment.topCenter,
+            duration: FluffyThemes.animationDuration,
+            curve: FluffyThemes.animationCurve,
+            child: cardArea,
           ),
       ],
     );

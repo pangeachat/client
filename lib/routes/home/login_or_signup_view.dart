@@ -11,14 +11,18 @@ import 'package:go_router/go_router.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
+import 'package:fluffychat/features/student_invitations/invitation_notice.dart';
+import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/whole_word_text.dart';
-import 'package:fluffychat/routes/home/class_code_dialog.dart';
 import 'package:fluffychat/routes/home/pangea_logo_svg.dart';
 import 'package:fluffychat/utils/text_scaler_extension.dart';
 
 class LoginOrSignupView extends StatefulWidget {
-  const LoginOrSignupView({super.key});
+  /// For tests: the invitation look-up the course card uses.
+  final StudentInvitationApi? invitationApi;
+
+  const LoginOrSignupView({super.key, this.invitationApi});
 
   @override
   State<LoginOrSignupView> createState() => _LoginOrSignupViewState();
@@ -30,24 +34,12 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
   /// The font size the app theme gives an [ElevatedButton].
   static const _buttonFontSize = 16.0;
 
+  static const _topGap = 32.0;
+
   final CarouselSliderController _carouselController =
       CarouselSliderController();
 
   int _currentIndex = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    final joinCode = SpaceCodeRepo.pendingJoinCode;
-    if (joinCode == null) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      showDialog(
-        context: context,
-        builder: (context) => ClassCodeDialog(code: joinCode),
-      );
-    });
-  }
 
   /// Slide 1 carries the brand line inside its image, so it has no headline.
   List<String?> get _labels => [
@@ -100,47 +92,115 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
             SafeArea(
               child: Column(
                 children: [
-                  const SizedBox(height: 32.0),
-                  // The carousel is the flexible element: it absorbs whatever
-                  // height is left after the buttons, which are laid out at
-                  // their natural size so they can never be pushed off screen.
+                  // The buttons below are laid out at their natural size, so
+                  // they can never be pushed off screen; everything above
+                  // them shares the height that is left.
                   Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) => _LoginCarousel(
-                        isMobile: isMobile,
-                        maxHeight: constraints.maxHeight,
-                        imageUrls: imageUrls,
-                        labels: _labels,
-                        brandLine: L10n.of(context).learnLanguageWhileTexting,
-                        onPageChange: (index) {
-                          if (mounted) {
-                            setState(() => _currentIndex = index);
-                          }
-                        },
-                        controller: _carouselController,
-                      ),
+                    child: ListenableBuilder(
+                      listenable: SpaceCodeRepo.changes,
+                      builder: (context, _) {
+                        final invitation = SpaceCodeRepo.arrivedInvitation;
+                        return LayoutBuilder(
+                          builder: (context, space) => Column(
+                            children: [
+                              const SizedBox(height: _topGap),
+                              // The carousel is the flexible element: it
+                              // absorbs whatever height the course card
+                              // leaves, and gives way to the card when that
+                              // is too little for a slide.
+                              Expanded(
+                                child: LayoutBuilder(
+                                  builder: (context, room) {
+                                    final carouselHeight = math.max(
+                                      0.0,
+                                      room.maxHeight - _CarouselDots.height,
+                                    );
+                                    if (invitation != null &&
+                                        carouselHeight <
+                                            _LoginCarousel.minHeight) {
+                                      return const SizedBox.shrink();
+                                    }
+                                    return Column(
+                                      children: [
+                                        Expanded(
+                                          child: _LoginCarousel(
+                                            isMobile: isMobile,
+                                            maxHeight: carouselHeight,
+                                            imageUrls: imageUrls,
+                                            labels: _labels,
+                                            brandLine: L10n.of(
+                                              context,
+                                            ).learnLanguageWhileTexting,
+                                            initialPage: _currentIndex,
+                                            onPageChange: (index) {
+                                              if (mounted) {
+                                                setState(
+                                                  () => _currentIndex = index,
+                                                );
+                                              }
+                                            },
+                                            controller: _carouselController,
+                                          ),
+                                        ),
+                                        _CarouselDots(
+                                          count: imageUrls.length,
+                                          current: _currentIndex,
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                ),
+                              ),
+                              // A visitor who arrived from an emailed
+                              // invitation (a teacher's claim link or a
+                              // student's seat) sees the course and the
+                              // address to use before choosing Get started or
+                              // Login (signup-and-login.instructions.md §
+                              // Arriving with a class code; #10105). A plain
+                              // class link adds nothing here. The card
+                              // scrolls only when the whole space is too
+                              // short for it.
+                              if (invitation != null)
+                                ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxHeight: math.max(
+                                      0.0,
+                                      space.maxHeight - _topGap,
+                                    ),
+                                  ),
+                                  child: SingleChildScrollView(
+                                    child: Center(
+                                      child: ConstrainedBox(
+                                        constraints: const BoxConstraints(
+                                          maxWidth: 400,
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.fromLTRB(
+                                            24,
+                                            0,
+                                            24,
+                                            16,
+                                          ),
+                                          child: InvitationNotice(
+                                            key: ValueKey(
+                                              invitation.invitationId,
+                                            ),
+                                            pending: invitation,
+                                            place:
+                                                InvitationNoticePlace.welcome,
+                                            api: widget.invitationApi,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        );
+                      },
                     ),
                   ),
-                  const SizedBox(height: 24.0),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: List.generate(
-                      imageUrls.length,
-                      (index) => AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        margin: const EdgeInsets.symmetric(horizontal: 4),
-                        height: 8,
-                        width: 8,
-                        decoration: BoxDecoration(
-                          color: _currentIndex == index
-                              ? theme.colorScheme.primary
-                              : theme.colorScheme.outlineVariant,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 24.0),
                   Center(
                     child: Container(
                       // Grows with the buttons' text, so their labels keep to
@@ -204,11 +264,55 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
   }
 }
 
+/// The page dots under the carousel, with the gaps above and below them.
+class _CarouselDots extends StatelessWidget {
+  static const double _dotSize = 8.0;
+  static const double _gap = 24.0;
+
+  /// The height the dots take, gaps included.
+  static const double height = _gap + _dotSize + _gap;
+
+  final int count;
+  final int current;
+
+  const _CarouselDots({required this.count, required this.current});
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: _gap),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: List.generate(
+          count,
+          (index) => AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            height: _dotSize,
+            width: _dotSize,
+            decoration: BoxDecoration(
+              color: current == index
+                  ? colorScheme.primary
+                  : colorScheme.outlineVariant,
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _LoginCarousel extends StatelessWidget {
   /// Reserved space above the narrow slide image for a two-line headline:
   /// one line at size 24 measures 29, so two plus breathing room comes to 64.
   /// The strip grows past this when scaled text needs it, rather than clipping.
   static const double _headlineStripHeight = 64.0;
+
+  /// Below this height a headline leaves its slide's image too little room,
+  /// so the welcome screen leaves the carousel out to fit a course card.
+  static const double minHeight = 2 * _headlineStripHeight;
 
   /// The wide layout's headline: one line, and the gap between it and the
   /// image above.
@@ -231,6 +335,10 @@ class _LoginCarousel extends StatelessWidget {
   /// The text slide 1 draws inside its image. A headline names its slide's
   /// image for screen readers; slide 1 has none, so this names it instead.
   final String brandLine;
+
+  /// The slide shown when the carousel is built again, after a course card
+  /// or a change of layout took it away, so it matches the dots.
+  final int initialPage;
   final Function(int) onPageChange;
   final CarouselSliderController controller;
 
@@ -240,6 +348,7 @@ class _LoginCarousel extends StatelessWidget {
     required this.imageUrls,
     required this.labels,
     required this.brandLine,
+    required this.initialPage,
     required this.onPageChange,
     required this.controller,
   });
@@ -299,6 +408,7 @@ class _LoginCarousel extends StatelessWidget {
               options: CarouselOptions(
                 height: double.infinity,
                 viewportFraction: 1.0,
+                initialPage: initialPage,
                 autoPlay: true,
                 autoPlayInterval: const Duration(seconds: 8),
                 onPageChanged: (index, _) => onPageChange(index),
@@ -353,6 +463,7 @@ class _LoginCarousel extends StatelessWidget {
       carouselController: controller,
       options: CarouselOptions(
         viewportFraction: 1.0,
+        initialPage: initialPage,
         autoPlay: true,
         autoPlayInterval: const Duration(seconds: 8),
         onPageChanged: (index, _) {

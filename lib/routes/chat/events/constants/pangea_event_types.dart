@@ -34,6 +34,15 @@ class PangeaEventTypes {
   static const activityRole = "pangea.activity_roles";
   static const activitySummary = "pangea.activity_summary";
 
+  /// One player's XP in an activity session so far (#9930): the number their
+  /// goal header shows, sent by their app as it changes, so the other
+  /// players' session board can show it. A timeline event, not a slot of
+  /// [activitySummary]: any learner may send one in a roleplay or a
+  /// discussion, while apps that predate the board read every summary write
+  /// as a card landing (confetti) and as the chat list's newest line. Those
+  /// apps hide this type and ignore it.
+  static const sessionXp = "pangea.session_xp";
+
   /// Timeline event a client sends into a course space when its seat claim (or
   /// the bot's, on its behalf) fills the last open role of a session listed
   /// there. Coursemates never sync the session room, so this is the sync tick
@@ -80,12 +89,21 @@ class PangeaEventTypes {
   /// (managed-accounts.instructions.md).
   static const courseManagement = "pangea.course_management";
 
+  /// Whether the learner shares their analytics with a course, or who asked
+  /// them to: in their analytics room, keyed by the course's room id, written
+  /// by the chat server (course-analytics-access.instructions.md).
+  static const courseShare = "pangea.course_share";
+
   static const analyticsSettings = "pangea.analytics_settings";
 
   /// One course's Mission figures as the learner's app shows them, in their
   /// analytics room and keyed by the course room id, for the teacher
   /// dashboard (client#9643).
   static const courseProgress = "pangea.course_progress";
+
+  /// The learner's best XP and stars on every Can-Do in one language, in that
+  /// language's analytics room: their own record, not any course's (#10087).
+  static const canDoStars = "pangea.can_do_stars";
 
   static const regenerationRequest = "pangea.regeneration_request";
 
@@ -116,6 +134,11 @@ class PangeaEventTypes {
   static const firstBotDMMessage = "pangea_first_bot_dm_message";
 
   static const onboardingSettings = "org.pangea.onboarding_settings";
+
+  /// The entitlement refs of the given Pro this account has been told about,
+  /// so each gift is announced once across its devices
+  /// (subscriptions.instructions.md § Managing a subscription).
+  static const announcedProGifts = "org.pangea.announced_pro_gifts";
 
   /// Whether this account's onboarding started and finished, so an unfinished
   /// one resumes (onboarding.instructions.md). Kept apart from

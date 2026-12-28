@@ -22,7 +22,7 @@ import 'package:fluffychat/config/pangea_colors.dart';
 /// (which don't move Flutter focus) don't summon it (#8724 review).
 class FocusRingTapTarget extends StatefulWidget {
   /// One ring look for every explicit focus ring (also the filter pills' ring
-  /// in world_map_filter_bar.dart): thin enough to sit quietly on the chrome,
+  /// in filter_dropdown_pill.dart): thin enough to sit quietly on the chrome,
   /// still unmissable while tabbing.
   static const double ringWidth = 2.0;
 

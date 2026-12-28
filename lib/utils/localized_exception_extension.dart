@@ -11,12 +11,14 @@ import 'package:provider/provider.dart';
 import 'package:fluffychat/features/authentication/delete_account_exception.dart';
 import 'package:fluffychat/features/authentication/email_link_not_clicked.dart';
 import 'package:fluffychat/features/course_plans/courses/can_do_list_not_saved_exception.dart';
+import 'package:fluffychat/features/course_plans/courses/course_language_lock.dart';
 import 'package:fluffychat/features/discussions/discussion_join_exceptions.dart';
 import 'package:fluffychat/features/moderation/moderation_refusal.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
+import 'package:fluffychat/pangea/common/network/room_gone.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_repo.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_mismatch_popup.dart';
 import 'package:fluffychat/utils/other_party_can_receive.dart';
@@ -66,6 +68,10 @@ extension LocalizedExceptionExtension on Object {
       return (this as CanDoListNotSavedException).message(L10n.of(context));
     }
 
+    if (this is CourseLanguageLockedException) {
+      return L10n.of(context).courseLanguageLocked;
+    }
+
     if (this is DiscussionRemovedException) {
       return L10n.of(context).discussionRemoved;
     }
@@ -97,7 +103,8 @@ extension LocalizedExceptionExtension on Object {
         case DeleteAccountError.P_FORBIDDEN:
           return L10n.of(context).noPermission;
         default:
-          return (this as DeleteAccountException).errorMessage;
+          return (this as DeleteAccountException).serverMessage ??
+              L10n.of(context).oopsSomethingWentWrong;
       }
     }
     // Pangea#
@@ -146,9 +153,7 @@ extension LocalizedExceptionExtension on Object {
             return L10n.of(context).unableToJoinChat;
           }
           // #Pangea
-          if ((this as MatrixException).errorMessage.contains(
-            "No known servers",
-          )) {
+          if ((this as MatrixException).isRoomGone) {
             return L10n.of(context).unableToJoinChat;
           }
           // Changing a password logs the user out of their other sessions

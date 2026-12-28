@@ -15,13 +15,13 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_analytics
 import 'package:fluffychat/features/activity_sessions/activity_summary_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_summary_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/pangea/common/network/pangea_http_exception.dart';
 import 'package:fluffychat/pangea/common/network/undecodable_response_exception.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
-import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 extension RoomSummaryExtension on Api {
@@ -117,18 +117,21 @@ class RoomSummaryResponse {
   /// How the session is played, read from the `play_level` key the room
   /// preview projects beside the plan's other keys. Absent reads as easy.
   final PlayLevel playLevel;
+
+  /// What one goal of the session pays, read from the `goal_xp` key beside it
+  /// ([PlayLevel.goalXpFromStored]).
+  final int goalXp;
   final ActivityPlanModel? activityPlan;
   final ActivityRolesModel? activityRoles;
   final ActivitySummaryModel? activitySummary;
   final ActivitySummaryAnalyticsModel? activitySummaryAnalytics;
   final CoursePlanEvent? coursePlan;
 
-  /// The course's own Can-Do list and activity pins, as the room preview
-  /// returns them to someone who has not joined: projected, and with an empty
-  /// list unless a course admin sent it, so the server has already applied
-  /// the check [CourseMissionsRoomExtension.courseMissions] makes for members
+  /// The course's own Can-Do list, as the room preview returns it to someone
+  /// who has not joined: projected, and empty when the app could not read it
   /// (synapse-pangea-chat room-preview.instructions.md). What a course
-  /// preview shows in place of the plan's selection (client#9848).
+  /// preview shows in place of the plan's selection (client#9848); a course
+  /// with no list it can read shows none (client#9828).
   final CourseListRules courseListRules;
 
   final JoinRules? joinRule;
@@ -141,6 +144,7 @@ class RoomSummaryResponse {
     required this.membershipSummary,
     this.activityId,
     this.playLevel = PlayLevel.easy,
+    this.goalXp = kGoalXp,
     this.activityPlan,
     this.activityRoles,
     this.activitySummary,
@@ -368,18 +372,13 @@ class RoomSummaryResponse {
       coursePlan = CoursePlanEvent.tryParse(coursePlanEntry);
     }
 
-    final teacherModeEntry =
-        json[PangeaEventTypes.teacherMode]?['default']?['content'];
-    final courseListRules = CourseListRules(
-      missions: CourseMissionsEvent.tryParse(
-        json[PangeaEventTypes.courseMissions]?['default']?['content'],
-      ),
-      pins: teacherModeEntry is Map<String, dynamic>
-          ? TeacherModeModel.fromJson(
-              teacherModeEntry,
-            ).pinnedActivitiesByObjective
-          : null,
-    );
+    // The server returns every course's list, empty unless the app can read
+    // it (synapse-pangea-chat#409).
+    final courseListRules = coursePlan == null
+        ? CourseListRules.none
+        : CourseListRules.ofCourse(
+            json[PangeaEventTypes.courseMissions]?['default']?['content'],
+          );
 
     final powerLevelsEntry =
         json[EventTypes.RoomPowerLevels]?['default']?['content']?['users'];
@@ -415,6 +414,11 @@ class RoomSummaryResponse {
             ? planEntry[ActivitySessionConstants.playLevel]
             : null,
       ),
+      goalXp: PlayLevel.goalXpFromStored(
+        planEntry is Map<String, dynamic>
+            ? planEntry[ActivitySessionConstants.goalXp]
+            : null,
+      ),
       activityPlan: plan,
       activityRoles: roles,
       activitySummary: summary,
@@ -434,6 +438,7 @@ class RoomSummaryResponse {
   Map<String, dynamic> toJson() {
     return {
       'playLevel': playLevel.value,
+      'goalXp': goalXp,
       'activityPlan': activityPlan?.toJson(),
       'activityRoles': activityRoles?.toJson(),
       'activitySummary': activitySummary?.toJson(),

@@ -49,6 +49,17 @@ class GoalStarAnimation extends StatefulWidget {
     // never mounts, so its dispose never calls onClose.
     if (!shown) onClose();
   }
+
+  /// How long the chat waits for a star to close before moving the goal
+  /// header on regardless.
+  static const Duration closeTimeout = Duration(seconds: 15);
+
+  /// Whether a close wait that began at [start] and timed out at [end] took
+  /// far longer than [closeTimeout] by the wall clock. The device slept or
+  /// the tab was throttled while the star waited, and the timer fired late,
+  /// on wake (CLIENT-D8S). That is not a star that failed to fly.
+  static bool timedOutLate(DateTime start, DateTime end) =>
+      end.difference(start) > closeTimeout + const Duration(seconds: 5);
 }
 
 class GoalStarAnimationState extends State<GoalStarAnimation>

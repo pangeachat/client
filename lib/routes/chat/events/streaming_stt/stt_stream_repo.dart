@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:meta/meta.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/streaming_stt_gate.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_partial_model.dart';
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_stream_state.dart';
@@ -61,6 +62,10 @@ class SttStreamRepo {
   /// `?wire=` (spec D2a). `open` is emitted ONLY when the relay's `ready` frame
   /// negotiates this exact version — anything else fails closed to batch (M8).
   static const int wireVersion = 2;
+
+  /// The [ErrorHandler.logErrorOnce] key for an inbound frame that is not a
+  /// JSON object.
+  static const malformedFrameKey = 'streaming-stt-malformed-relay-frame';
 
   /// The `wss://`/`ws://` relay endpoint (see `PApiUrls.speechToTextStream`).
   final String wsUrl;
@@ -191,7 +196,24 @@ class SttStreamRepo {
     Map<String, dynamic> msg;
     try {
       msg = jsonDecode(data) as Map<String, dynamic>;
-    } catch (_) {
+    } catch (e, s) {
+      // The relay broke the D4 contract. The frame is skipped as before. The
+      // decode error is not reported because a FormatException quotes the
+      // frame, which holds the learner's words; its type and the frame's
+      // length are enough to find the fault. Once per session: one bad relay
+      // build sends many such frames.
+      ErrorHandler.logErrorOnce(
+        key: malformedFrameKey,
+        e: Exception(
+          'Streaming STT relay sent a frame that is not a JSON object',
+        ),
+        s: s,
+        data: {
+          'reason': 'malformed_relay_frame',
+          'errorType': e.runtimeType.toString(),
+          'frameLength': data.length,
+        },
+      );
       return;
     }
     switch (msg['type']) {

@@ -55,7 +55,6 @@ import 'package:fluffychat/features/overlay/overlay_position.dart';
 import 'package:fluffychat/features/overlay/transparent_backdrop.dart';
 import 'package:fluffychat/features/protected_courses/protected_refusal.dart';
 import 'package:fluffychat/features/protected_courses/room_controls.dart';
-import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/subscription/widgets/paywall_card.dart';
 import 'package:fluffychat/features/tutorials/chat_tutorial_trigger.dart';
 import 'package:fluffychat/features/tutorials/tutorial_constants.dart';
@@ -72,6 +71,7 @@ import 'package:fluffychat/pangea/common/utils/firebase_analytics.dart';
 import 'package:fluffychat/pangea/common/widgets/room_unavailable_panel.dart';
 import 'package:fluffychat/pangea/extensions/leave_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
+import 'package:fluffychat/pangea/extensions/send_failure_report_extension.dart';
 import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
 import 'package:fluffychat/pangea/morphs/morph_icon.dart';
 import 'package:fluffychat/pangea/spaces/load_participants_builder.dart';
@@ -585,10 +585,16 @@ class ChatController extends State<ChatPageWithRoom>
     );
   }
 
+  /// Whether Enter sends the message; Shift+Enter always adds a new line.
+  /// Fixed per device since the Chats settings page was retired (#9791): on
+  /// for computers, off for phones and tablets, in the app or a browser, where
+  /// Return adds a new line and the send button sends.
+  bool get _sendsOnEnter => !PlatformInfos.isPhoneOrTabletSystem;
+
   KeyEventResult _customEnterKeyHandling(FocusNode node, KeyEvent evt) {
     if (!HardwareKeyboard.instance.isShiftPressed &&
         evt.logicalKey.keyLabel == 'Enter' &&
-        AppSettings.sendOnEnter.value) {
+        _sendsOnEnter) {
       if (evt is KeyDownEvent) {
         // #Pangea
         // send();
@@ -959,7 +965,7 @@ class ChatController extends State<ChatPageWithRoom>
     // XP, so several goals at once look the same as one.
     PointsGainedAnimation.show(
       earningMessage.eventId,
-      kGoalXp,
+      room.goalXp,
       tag: 'goal_points',
     );
   }
@@ -990,6 +996,7 @@ class ChatController extends State<ChatPageWithRoom>
     _burstGoalXp(goals);
 
     final completer = Completer();
+    final waitStarted = DateTime.now();
     GoalStarAnimation.show(
       context,
       overlayKey: "goal-completion-star-${widget.room.id}",
@@ -999,11 +1006,16 @@ class ChatController extends State<ChatPageWithRoom>
     );
 
     await completer.future.timeout(
-      Duration(seconds: 15),
+      GoalStarAnimation.closeTimeout,
       onTimeout: () {
         // silent-ok: with frames off (a hidden tab or a backgrounded app) the
         // star can't fly until the learner comes back, so the wait is expected.
         if (!WidgetsBinding.instance.framesEnabled) return;
+        // silent-ok: the timer fired late, on wake, after the device slept
+        // with the star waiting; frames are back on by then.
+        if (GoalStarAnimation.timedOutLate(waitStarted, DateTime.now())) {
+          return;
+        }
         ErrorHandler.logError(
           e: "Goal completion star animation timeout",
           data: {},
@@ -1849,7 +1861,7 @@ class ChatController extends State<ChatPageWithRoom>
             ErrorHandler.logError(
               e: Exception('msgEventId is null'),
               s: StackTrace.current,
-              data: sendFailureData,
+              data: {...sendFailureData, ...room.sendFailureData(tempEventId)},
             );
             return;
           }
@@ -3378,14 +3390,19 @@ class ChatController extends State<ChatPageWithRoom>
         context,
         openOverlay: (overlayKey) => OverlayUtil.showPositionedCard(
           context: context,
-          cardToShow: SpanCard(
-            controller: _spanCardOverlayController,
-            maxHeight: slot.cardMaxHeight,
+          cardToShow: WritingAssistancePopupFrame(
+            slot: slot,
+            builder: (cardMaxHeight) => SpanCard(
+              controller: _spanCardOverlayController,
+              maxHeight: cardMaxHeight,
+            ),
           ),
           displayDetails: PositionedOverlayDisplayDetails(
             overlayKey: overlayKey,
             maxHeight: slot.maxHeight,
             maxWidth: slot.maxWidth,
+            // The frame draws the container, so it can resize it.
+            addBorder: false,
             transformTargetId: ChoreoConstants.inputTransformTargetKey,
             ignorePointer: true,
             // Taps outside the card still reach the input field and other
@@ -3415,15 +3432,20 @@ class ChatController extends State<ChatPageWithRoom>
       context,
       openOverlay: (overlayKey) => OverlayUtil.showPositionedCard(
         context: context,
-        cardToShow: SuggestionCard(
-          controller: choreographer.orchestratorController,
-          popupManager: _spanCardOverlayController,
-          maxHeight: slot.cardMaxHeight,
+        cardToShow: WritingAssistancePopupFrame(
+          slot: slot,
+          builder: (cardMaxHeight) => SuggestionCard(
+            controller: choreographer.orchestratorController,
+            popupManager: _spanCardOverlayController,
+            maxHeight: cardMaxHeight,
+          ),
         ),
         displayDetails: PositionedOverlayDisplayDetails(
           overlayKey: overlayKey,
           maxHeight: slot.maxHeight,
           maxWidth: slot.maxWidth,
+          // The frame draws the container, so it can resize it.
+          addBorder: false,
           transformTargetId: ChoreoConstants.inputTransformTargetKey,
           ignorePointer: true,
           // Taps outside the card still reach the input field, but taps on the

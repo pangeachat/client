@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'signup.dart';
 
@@ -13,6 +14,7 @@ class SignupWithEmailView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final invitedEmail = controller.invitedEmail;
     return Semantics(
       label: L10n.of(context).pageLabel(L10n.of(context).signUpWithEmail),
       child: Form(
@@ -72,6 +74,15 @@ class SignupWithEmailView extends StatelessWidget {
                         controller: controller.emailController,
                         decoration: InputDecoration(
                           labelText: L10n.of(context).yourEmail,
+                          helper: invitedEmail == null
+                              ? null
+                              : _InvitedEmailNote(
+                                  invitedEmail: invitedEmail,
+                                  isInvited: controller.emailIsInvited,
+                                  differs: controller.emailDiffersFromInvited,
+                                  otherEmailMessage: controller
+                                      .otherEmailMessage(L10n.of(context)),
+                                ),
                         ),
                         onTapOutside: (_) =>
                             FocusManager.instance.primaryFocus?.unfocus(),
@@ -143,4 +154,92 @@ class SignupWithEmailView extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The line under the email field once the invited address is known: why the
+/// field holds that address, or, while another address is typed, a warning
+/// that never blocks Create account. Both keep their room whichever shows, so
+/// the field does not move as the address is kept or changed.
+class _InvitedEmailNote extends StatelessWidget {
+  final String invitedEmail;
+  final bool isInvited;
+  final bool differs;
+  final String otherEmailMessage;
+
+  const _InvitedEmailNote({
+    required this.invitedEmail,
+    required this.isInvited,
+    required this.differs,
+    required this.otherEmailMessage,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = L10n.of(context);
+    final warningStyle = theme.textTheme.bodySmall?.copyWith(
+      color: theme.pangea.warning,
+    );
+    return Stack(
+      children: [
+        _KeptRoom(
+          visible: isInvited,
+          child: Text(
+            l10n.invitedEmailFieldHint,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+        _KeptRoom(
+          visible: differs,
+          // Announced as it appears, as the sign-up error is.
+          child: Semantics(
+            liveRegion: true,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 6.0,
+              children: [
+                Icon(
+                  Icons.warning_amber_rounded,
+                  size: 16.0,
+                  color: theme.pangea.warningGraphic,
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.seatInviteOtherEmailTitle(invitedEmail),
+                        style: warningStyle,
+                      ),
+                      Text(otherEmailMessage, style: warningStyle),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Shows [child] only while [visible], but keeps its room either way, and
+/// hides it from screen readers while it is not shown.
+class _KeptRoom extends StatelessWidget {
+  final bool visible;
+  final Widget child;
+
+  const _KeptRoom({required this.visible, required this.child});
+
+  @override
+  Widget build(BuildContext context) => Visibility(
+    visible: visible,
+    maintainState: true,
+    maintainAnimation: true,
+    maintainSize: true,
+    child: child,
+  );
 }

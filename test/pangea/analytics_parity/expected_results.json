@@ -3359,9 +3359,17 @@
     }
   ],
   "constants": {
+    "defaultXpPerCanDo": 1000,
+    "goalXpByLevel": {
+      "easy": 50,
+      "hard": 150,
+      "medium": 100
+    },
     "levelCurveD": 300.0,
+    "newCourseXpPerCanDo": 2000,
     "xpForFlower": 100,
-    "xpForGreens": 50
+    "xpForGreens": 50,
+    "xpPerStar": 1000
   },
   "formula_sources": [
     "lib/features/analytics/construct_identifier.dart",
@@ -3370,6 +3378,7 @@
     "lib/features/analytics/constructs_model.dart",
     "lib/features/analytics/analytics_constants.dart",
     "lib/features/analytics/saved_analytics_extension.dart",
+    "lib/features/analytics/xp_values.dart",
     "lib/features/analytics_data/analytics_data_service.dart",
     "lib/features/analytics_data/analytics_settings_model.dart",
     "lib/features/analytics_data/construct_merge_table.dart",

@@ -204,4 +204,36 @@ void main() {
       await expectNoReport(client.refreshAccessTokenReportingRefusal);
     });
   });
+
+  group('a chosen sign-out', () {
+    final deleted = <String>[];
+    final original = ServerSignOutReportExtension.deleteSessionBackup;
+    setUp(() {
+      deleted.clear();
+      ServerSignOutReportExtension.deleteSessionBackup = (name) async =>
+          deleted.add(name);
+    });
+    tearDown(() => ServerSignOutReportExtension.deleteSessionBackup = original);
+
+    test('deletes the session backup before the logout', () async {
+      client.markSignOutChosen();
+      await settle();
+
+      expect(deleted, [
+        client.clientName,
+      ], reason: 'else a failed database restores a session the learner ended');
+    });
+
+    test('whose backup cannot be deleted is reported as a warning', () async {
+      ServerSignOutReportExtension.deleteSessionBackup = (_) async =>
+          throw Exception('keychain locked');
+
+      final event = await sentry.capture(() async {
+        client.markSignOutChosen();
+        await settle();
+      });
+
+      expect(event.level, SentryLevel.warning);
+    });
+  });
 }

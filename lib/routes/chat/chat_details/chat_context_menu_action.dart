@@ -125,7 +125,10 @@ extension on ChatContextAction {
         if (!room.isActivitySession) return true;
         return !room.isActivityStarted || !room.hasPickedRole;
       case ChatContextAction.delete:
-        return room.isRoomAdmin && !room.isDirectChat;
+        // A course is deleted only by its highest power level (its owner).
+        return room.isSpace
+            ? room.isRoomAdmin && room.holdsHighestPowerLevel
+            : room.isRoomAdmin && !room.isDirectChat;
       case ChatContextAction.endActivity:
         return room.isActiveInActivity && room.isActivityStarted;
       default:

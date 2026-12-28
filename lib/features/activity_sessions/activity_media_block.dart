@@ -54,7 +54,6 @@ class ActivityMediaBlock {
 
   bool get isImage => blockType == 'image';
   bool get isYoutube => blockType == 'youtube';
-  bool get isAudio => blockType == 'audio';
   bool get isVideo => blockType == 'video';
 
   /// The 11-character YouTube video id parsed from [url] (watch / youtu.be /

@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,6 +25,8 @@ import 'package:fluffychat/features/dosage/dosage_engagement_tracker.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/utils/suspension_gate.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -287,7 +289,7 @@ class _FakeUserController implements UserController {
 }
 
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
+  final binding = TestWidgetsFlutterBinding.ensureInitialized();
 
   // start() opens the dosage coverage period, which reads env flags backed by
   // GetStorage.
@@ -866,5 +868,125 @@ void main() {
       await arrivals.waitFor('\$missing', const Duration(milliseconds: 10)),
       isFalse,
     );
+  });
+
+  // CLIENT-F2N, CLIENT-F4N: a phone app the OS may suspend cannot finish a
+  // send or receive the sync that brings the server's copy. Neither failure
+  // says anything about the server, so neither is reported.
+  group('while the app may be suspended', () {
+    final gate = SuspensionGate.instance;
+    const refusedKey = 'analytics-upload-refused';
+    const lateKey = 'analytics-upload-server-copy-late';
+    final defaultCopyTimeout = AnalyticsUpdateService.serverCopyTimeout;
+
+    setUp(() {
+      ErrorHandler.resetReportedOnceKeysForTest();
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      gate.resetForTest();
+      // iOS: the gate closes as soon as the app leaves the foreground.
+      gate.opensIn = (state) =>
+          SuspensionGate.isOpenIn(state, iOS: true, android: false);
+    });
+
+    tearDown(() {
+      binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      gate.resetForTest();
+      ErrorHandler.resetReportedOnceKeysForTest();
+      AnalyticsUpdateService.serverCopyTimeout = defaultCopyTimeout;
+    });
+
+    void leave() =>
+        binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    void comeBack() =>
+        binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+
+    _FakeDataService oneBatch() => _FakeDataService(room, {
+      'a': [use(lemma: 'uno', ts: at(0))],
+    });
+
+    test('a refused upload in the foreground is reported', () async {
+      await connect([false]);
+      final data = oneBatch();
+
+      await updateService(
+        data,
+      ).sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+
+      expect(ErrorHandler.reportedOnceKeysForTest, contains(refusedKey));
+      expect(data.clearedKeys, isEmpty);
+    });
+
+    test('a refused upload is not reported while the app is away', () async {
+      await connect([false]);
+      final data = oneBatch();
+      leave();
+      expect(gate.open.value, isFalse);
+
+      await updateService(
+        data,
+      ).sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+
+      expect(server.sentUses, hasLength(1));
+      expect(ErrorHandler.reportedOnceKeysForTest, isNot(contains(refusedKey)));
+      expect(data.clearedKeys, isEmpty, reason: 'the uses stay on the device');
+    });
+
+    test('an upload the app left during is not reported when it fails, even '
+        'after the app is back', () async {
+      await connect([false]);
+      final data = oneBatch();
+      final hold = server.holdNextSend = Completer<void>();
+
+      final flush = updateService(
+        data,
+      ).sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+      await pumpEventQueue();
+      expect(server.sentUses, hasLength(1));
+      leave();
+      comeBack();
+      hold.complete();
+      await flush;
+
+      expect(ErrorHandler.reportedOnceKeysForTest, isNot(contains(refusedKey)));
+      expect(data.clearedKeys, isEmpty);
+    });
+
+    test('a server copy late in the foreground is reported', () async {
+      await connect([true]);
+      server.syncCopies = false;
+      AnalyticsUpdateService.serverCopyTimeout = const Duration(
+        milliseconds: 10,
+      );
+      final data = oneBatch();
+
+      await updateService(
+        data,
+      ).sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+
+      expect(ErrorHandler.reportedOnceKeysForTest, contains(lateKey));
+      expect(data.clearedKeys, ['a'], reason: 'the server has the uses');
+    });
+
+    test('a server copy that did not come while the app was away is not '
+        'reported', () async {
+      await connect([true]);
+      server.syncCopies = false;
+      AnalyticsUpdateService.serverCopyTimeout = const Duration(
+        milliseconds: 10,
+      );
+      final data = oneBatch();
+      final hold = server.holdNextSend = Completer<void>();
+
+      final flush = updateService(
+        data,
+      ).sendLocalAnalyticsToAnalyticsRoom(l2Override: _spanish);
+      await pumpEventQueue();
+      leave();
+      hold.complete();
+      await flush;
+
+      expect(ErrorHandler.reportedOnceKeysForTest, isNot(contains(lateKey)));
+      expect(data.clearedKeys, ['a'], reason: 'the server has the uses');
+    });
   });
 }

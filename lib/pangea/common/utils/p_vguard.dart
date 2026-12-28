@@ -22,7 +22,6 @@ import 'package:fluffychat/widgets/matrix.dart';
 import '../controllers/pangea_controller.dart';
 
 class PAuthGaurd {
-  static bool isPublicLeaving = false;
   static PangeaController? pController;
 
   /// Redirect for /home routes

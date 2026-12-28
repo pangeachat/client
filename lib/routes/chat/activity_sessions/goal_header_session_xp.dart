@@ -10,7 +10,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_xp_text.dart';
 
 /// The XP a live session has earned so far (#9559) — its messages, practice
-/// credited to its room, and `kGoalXp` per goal awarded this session — beside
+/// credited to its room, and what each goal awarded this session pays — beside
 /// the goal header's diamonds. A number, not a meter, so the header keeps
 /// its eye on the current goal. Rebuilds as XP lands. Nothing for a viewer
 /// who holds no role, or in a session whose language isn't the learner's
@@ -21,7 +21,7 @@ class GoalHeaderSessionXp extends StatelessWidget {
   const GoalHeaderSessionXp({required this.room, super.key});
 
   /// Whether [room]'s XP is shown to the learner: they hold a role in it,
-  /// and it is in their current language. The goals' "+50" labels follow
+  /// and it is in their current language. The goals' "+50 XP" labels follow
   /// the same rule, so a session never shows goal XP without its total.
   static bool shows(Room room) =>
       room.ownRole != null && CourseLanguageScope.sessionInTargetLanguage(room);

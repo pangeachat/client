@@ -21,10 +21,14 @@ import 'sqlcipher_stub.dart'
 /// a second open leaves a connection nothing closes, and on web that
 /// connection blocks the store's deletion (#10085).
 ///
+/// [onDeleted] is called when the database file is deleted before the
+/// retry: the new database holds no session, though none was ended (#9721).
+///
 /// [constructDatabase] exists only so a test can fail the first attempt; it
 /// defaults to the real [_constructDatabase].
 Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
   String clientName, {
+  void Function()? onDeleted,
   @visibleForTesting
   Future<MatrixSdkDatabase> Function(String clientName)? constructDatabase,
 }) async {
@@ -34,17 +38,15 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
     database = await construct(clientName);
     return database;
   } catch (e, s) {
-    ErrorHandler.logError(e: e, s: s, data: {"clientID": clientName});
+    // Once per app session: each try on the storage screen opens again
+    // (#9721).
+    ErrorHandler.logErrorOnce(
+      key: 'database_open_failed:$clientName',
+      e: e,
+      s: s,
+      data: {"clientID": clientName},
+    );
     Logs().wtf('Unable to construct database!', e, s);
-
-    try {
-      // Send error notification:
-      // Disabled for Pangea:
-      // final l10n = await lookupL10n(PlatformDispatcher.instance.locale);
-      // ClientManager.sendInitNotification(l10n.initAppError, e.toString());
-    } catch (e, s) {
-      Logs().e('Unable to send error notification', e, s);
-    }
 
     // Try to delete database so that it can created again on next init:
     // Awaited, unlike upstream's fire-and-forget: the retry below reopens this
@@ -63,7 +65,10 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
     // Delete database file:
     if (!kIsWeb) {
       final dbFile = File(await _getDatabasePath(clientName));
-      if (await dbFile.exists()) await dbFile.delete();
+      if (await dbFile.exists()) {
+        await dbFile.delete();
+        onDeleted?.call();
+      }
     }
 
     // The cleanup above is exactly what let the *next* launch succeed while
@@ -74,7 +79,8 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(
       database = await construct(clientName);
       return database;
     } catch (retryError, retryStack) {
-      ErrorHandler.logError(
+      ErrorHandler.logErrorOnce(
+        key: 'database_open_retry_failed:$clientName',
         e: retryError,
         s: retryStack,
         data: {"clientID": clientName},
@@ -178,13 +184,15 @@ Future<MatrixSdkDatabase> _constructDatabase(String clientName) async {
   );
 }
 
-Future<String> _getDatabasePath(String clientName) async {
-  final databaseDirectory = PlatformInfos.isIOS || PlatformInfos.isMacOS
-      ? await getLibraryDirectory()
-      : await getApplicationSupportDirectory();
+/// The directory the Matrix database file is in. Not on web, where the
+/// database is in IndexedDB.
+Future<Directory> matrixDatabaseDirectory() async =>
+    PlatformInfos.isIOS || PlatformInfos.isMacOS
+    ? await getLibraryDirectory()
+    : await getApplicationSupportDirectory();
 
-  return join(databaseDirectory.path, '$clientName.sqlite');
-}
+Future<String> _getDatabasePath(String clientName) async =>
+    join((await matrixDatabaseDirectory()).path, '$clientName.sqlite');
 
 Future<void> _migrateLegacyLocation(
   String sqlFilePath,

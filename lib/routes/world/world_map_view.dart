@@ -18,7 +18,6 @@ import 'package:url_launcher/url_launcher_string.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
-import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
@@ -56,6 +55,7 @@ import 'package:fluffychat/routes/world/world_map_empty_view_card.dart';
 import 'package:fluffychat/routes/world/world_map_filter.dart';
 import 'package:fluffychat/routes/world/world_map_large_card.dart';
 import 'package:fluffychat/routes/world/world_map_pin_budget.dart';
+import 'package:fluffychat/routes/world/world_map_pins_manager.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
 import 'package:fluffychat/routes/world/world_map_room_extension.dart';
 import 'package:fluffychat/routes/world/world_map_search_overlay.dart';
@@ -179,6 +179,10 @@ class LargeCardSnapshot {
   /// set on the world map or for a live/completed card.
   final bool understaffed;
 
+  /// The card shows its original text while the translation is on its way
+  /// ([WorldMapPinsManager.isTranslating]).
+  final bool translating;
+
   const LargeCardSnapshot({
     required this.card,
     required this.state,
@@ -192,6 +196,7 @@ class LargeCardSnapshot {
     this.playLevel,
     required this.starLevel,
     this.understaffed = false,
+    this.translating = false,
   });
 }
 
@@ -908,8 +913,7 @@ class _WorldMapViewState extends State<WorldMapView>
   ) {
     // Hydrate the full plan for this featured card (no-op once cached); the
     // repo listener rebuilds the map when it lands.
-    ActivityPlanRepo.instance.ensure(card.activityId);
-    final plan = ActivityPlanRepo.instance.cachedPlan(card.activityId);
+    final plan = WorldMapPinsManager.largeCardPlan(card);
 
     final state = render.stateOf(card.activityId);
 
@@ -936,6 +940,7 @@ class _WorldMapViewState extends State<WorldMapView>
       state: state,
       pinged: render.pingedOf(card.activityId),
       plan: plan,
+      translating: widget.controller.isTranslating(card, plan),
       liveRoom: liveRoom,
       xpEarned: widget.controller.activityXpEarned(card.activityId) ?? 0,
       participants: participants,
@@ -1415,6 +1420,10 @@ class _WorldMapViewState extends State<WorldMapView>
                             ) ??
                             0;
                         final marks = [
+                          // The announced title is the listing's, whatever
+                          // the drawn card's plan says.
+                          if (widget.controller.isTranslating(card, null))
+                            l10n.translatingLabel,
                           if (render.pingedOf(card.activityId))
                             l10n.pingedLabel,
                           if (xp > 0)

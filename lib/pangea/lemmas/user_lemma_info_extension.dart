@@ -30,6 +30,17 @@ extension UserLemmaInfoExtension on Room {
     }
   }
 
+  /// How many words the learner has given an emoji in this analytics room. A
+  /// word saved under both its old plain key and its escaped key counts twice.
+  int get wordsWithUserSetEmoji {
+    final states = this.states[PangeaEventTypes.userSetLemmaInfo]?.values;
+    if (states == null) return 0;
+    return states.where((state) {
+      final emojis = state.content['emojis'];
+      return emojis is List && emojis.isNotEmpty;
+    }).length;
+  }
+
   /// Saves [info] for [cId] and returns once it has synced back. Throws when
   /// the server refuses it, or when either takes too long.
   Future<void> setUserSetLemmaInfo(

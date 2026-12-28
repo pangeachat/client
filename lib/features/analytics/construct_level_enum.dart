@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/analytics/analytics_constants.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/customized_svg.dart';
 
@@ -62,23 +63,12 @@ enum ConstructLevelEnum {
     }
   }
 
-  String get xpString {
-    switch (this) {
-      case ConstructLevelEnum.flowers:
-        return ">${AnalyticsConstants.xpForFlower}";
-      case ConstructLevelEnum.greens:
-        return ">${AnalyticsConstants.xpForGreens}";
-      case ConstructLevelEnum.seeds:
-        return "<${AnalyticsConstants.xpForGreens}";
-    }
-  }
-
   int get xpNeeded {
     switch (this) {
       case ConstructLevelEnum.flowers:
-        return AnalyticsConstants.xpForFlower;
+        return kXpForFlower;
       case ConstructLevelEnum.greens:
-        return AnalyticsConstants.xpForGreens;
+        return kXpForGreens;
       case ConstructLevelEnum.seeds:
         return 0;
     }

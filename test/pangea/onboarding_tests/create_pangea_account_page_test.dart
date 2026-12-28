@@ -20,21 +20,9 @@ import 'package:fluffychat/routes/onboarding/onboarding_client_extension.dart';
 import 'package:fluffychat/routes/onboarding/taught_course_answers.dart';
 import 'package:fluffychat/routes/registration/create_pangea_account_page.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import '../get_test_client.dart';
 import 'taught_course.dart';
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-
-  final Client _client;
-
-  @override
-  // ignore: must_call_super
-  void initState() {}
-
-  @override
-  Client get client => _client;
-}
 
 /// The loading page before onboarding is reached by a redirect, so nothing is
 /// behind it, and an account without an L2 is sent back to it. It sends a
@@ -50,7 +38,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     client = await getTestClient();
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
   });
 
@@ -59,7 +47,7 @@ void main() {
   testWidgets('a failed setup offers Try again and Log out', (tester) async {
     await tester.pumpWidget(
       Provider<MatrixState>.value(
-        value: _FakeMatrixState(client),
+        value: FakeMatrixState(client),
         child: MaterialApp(
           locale: const Locale('en'),
           localizationsDelegates: L10n.localizationsDelegates,
@@ -99,7 +87,7 @@ void main() {
 
     await tester.pumpWidget(
       Provider<MatrixState>.value(
-        value: _FakeMatrixState(client),
+        value: FakeMatrixState(client),
         child: MaterialApp(
           locale: const Locale('en'),
           localizationsDelegates: L10n.localizationsDelegates,
@@ -185,7 +173,7 @@ void main() {
       addTearDown(router.dispose);
       await tester.pumpWidget(
         Provider<MatrixState>.value(
-          value: _FakeMatrixState(account ?? teacher),
+          value: FakeMatrixState(account ?? teacher),
           child: MaterialApp.router(
             locale: const Locale('en'),
             localizationsDelegates: L10n.localizationsDelegates,

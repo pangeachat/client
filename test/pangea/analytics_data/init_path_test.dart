@@ -15,8 +15,14 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
+import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
+import 'package:fluffychat/features/analytics_data/analytics_settings_model.dart';
+import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
+import 'package:fluffychat/features/analytics_data/analytics_update_events.dart';
+import 'package:fluffychat/features/analytics_data/derived_analytics_data_model.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/user/analytics_profile_model.dart';
 import 'package:fluffychat/features/user/public_profile_model.dart';
@@ -26,6 +32,7 @@ import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import '../fake_matrix.dart';
 import 'analytics_fixtures.dart';
 
 const _profileFieldRoute =
@@ -48,13 +55,6 @@ class _GatedProfileApi extends FakeMatrixApi {
     }
     return super.mockIntercept(request);
   }
-}
-
-class _FakeMatrixState extends MatrixState {
-  _FakeMatrixState(this._client);
-  final Client _client;
-  @override
-  Client get client => _client;
 }
 
 /// The analytics INIT path — the one path in this service that runs before
@@ -118,7 +118,7 @@ void main() {
       ),
     );
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
 
     final db = await freshDatabase();
@@ -188,7 +188,7 @@ void main() {
     );
 
     MatrixState.pangeaController = PangeaController(
-      matrixState: _FakeMatrixState(client),
+      matrixState: FakeMatrixState(client),
     );
     MatrixState.pangeaController.userController.setPublicProfile(
       PublicProfileModel(analytics: AnalyticsProfileModel()),
@@ -640,6 +640,269 @@ void main() {
 
     expect(service.initError, isNull);
     expect(await service.getLocalUses(testLang), isEmpty);
+  });
+
+  // client#10088
+  test('goal records raise XP and level with no cap, each once, and count as '
+      'no word', () async {
+    final (service, api, db) = await loggedInService(
+      seed: (client, db) async => client.rooms.add(ownAnalyticsRoom(client)),
+    );
+    await service.initCompleter.future.timeout(const Duration(seconds: 10));
+    GoalRecord record(int goal, {DateTime? seenAt}) => GoalRecord(
+      roomId: '!session:fakeServer.notExisting',
+      goalId: 'slug-$goal',
+      seenAt: seenAt ?? at(goal),
+      xp: 150,
+    );
+    final levels = <int>[];
+    service.updateDispatcher.levelUpdateStream.stream.listen(
+      (update) => levels.add(update.newLevel),
+    );
+    final records = [for (var goal = 1; goal <= 8; goal++) record(goal)];
+    final level = DerivedAnalyticsDataModel.calculateLevelWithXp(8 * 150);
+
+    expect(
+      await service.updateService.addGoalRecords(records, testLang),
+      isTrue,
+    );
+    // Held already, whenever they are seen again.
+    expect(
+      await service.updateService.addGoalRecords([
+        record(1, seenAt: at(60)),
+      ], testLang),
+      isTrue,
+    );
+    await pumpEventQueue();
+    var stats = await service.derivedData(testLang);
+    expect(stats.totalXP, 8 * 150);
+    expect(stats.level, level);
+    expect(level, greaterThan(1));
+    expect(levels, [level]);
+    expect(
+      (api.puts.last['analytics'] as Map)[testLang]['level'],
+      level,
+      reason: 'the level classmates see',
+    );
+
+    // What the upload sends comes back in the learner's events, beside the
+    // device's own copy, with one a second device wrote later.
+    final pending = await service.getLocalUseBatches(testLang);
+    final events = await ServerEventFactory.create();
+    addTearDown(events.dispose);
+    await service.updateServerAnalytics([
+      events.event(pending.values.single, ts: at(100)),
+      events.event([record(1, seenAt: at(90))], ts: at(101)),
+    ], testLang);
+    stats = await service.derivedData(testLang);
+    expect(stats.totalXP, 8 * 150);
+    await service.clearLocalAnalytics(testLang, pending.keys);
+    stats = await service.derivedData(testLang);
+    expect(stats.totalXP, 8 * 150);
+    final held = await service.getGoalRecords(testLang);
+    expect(held, hasLength(8));
+    expect(held.firstWhere((r) => r.goalId == 'slug-1').timeStamp, at(1));
+
+    expect(await service.getUses(testLang), isEmpty);
+    expect(await db.getUses(testLang), isEmpty);
+    expect(await db.getAggregateIds(ConstructTypeEnum.vocab, testLang), []);
+    expect(service.numConstructs(ConstructTypeEnum.vocab), 0);
+  });
+
+  group('uses in a language that is not the selected one (#10173)', () {
+    test('leave the sidebar counts alone', () async {
+      final (service, _, db) = await loggedInService(
+        seed: (client, db) async {
+          await db.updateLocalAnalytics([
+            use(lemma: 'casa', ts: at(0)),
+          ], testLang);
+        },
+      );
+      await service.initCompleter.future.timeout(const Duration(seconds: 10));
+      expect(service.numConstructs(ConstructTypeEnum.vocab), 1);
+
+      await service.updateLocalAnalytics(
+        AnalyticsUpdate([
+          use(lemma: 'house', ts: at(1)),
+          use(lemma: 'dog', ts: at(2)),
+        ]),
+        'en',
+      );
+
+      expect(service.numConstructs(ConstructTypeEnum.vocab), 1);
+      expect(
+        (await db.getAggregateIds(ConstructTypeEnum.vocab, 'en')).length,
+        2,
+        reason: 'the English uses are still stored under English',
+      );
+    });
+
+    test('earn XP for a spelling that is not the canonical one', () async {
+      final (service, _, db) = await loggedInService();
+      await service.initCompleter.future.timeout(const Duration(seconds: 10));
+      // Both spellings stored; the later one is canonical in a table seeded
+      // from storage, so the new use below is of the other.
+      await db.updateLocalAnalytics([
+        use(lemma: 'hello', ts: at(0)),
+        use(lemma: 'Hello', ts: at(1)),
+      ], 'en');
+
+      final events = await service.updateLocalAnalytics(
+        AnalyticsUpdate([use(lemma: 'hello', ts: at(2))]),
+        'en',
+      );
+
+      final gained = events.whereType<XPGainedEvent>().single;
+      expect(gained.points, ConstructUseTypeEnum.corPA.pointValue);
+    });
+  });
+
+  group('a word spelled two ways earns XP once over both spellings', () {
+    // "hola" at 60 XP and "Hola" at 10: one word at 70. A new use of either
+    // spelling earns its own XP and nothing more. Both spellings are used in
+    // turn, so at least one update is of the spelling that is not canonical,
+    // whichever the table picked when it was seeded.
+    final stored = [
+      use(lemma: 'hola', xp: 60, ts: at(0)),
+      use(lemma: 'Hola', xp: 10, ts: at(1)),
+    ];
+    const gain = 5;
+
+    Future<void> expectEachUseEarnsOnlyItsOwn(
+      AnalyticsDataService service,
+      String language,
+    ) async {
+      for (final (i, spelling) in ['hola', 'Hola', 'hola'].indexed) {
+        final events = await service.updateLocalAnalytics(
+          AnalyticsUpdate([use(lemma: spelling, xp: gain, ts: at(10 + i))]),
+          language,
+        );
+        expect(
+          events.whereType<XPGainedEvent>().single.points,
+          gain,
+          reason: 'use ${i + 1}, "$spelling"',
+        );
+      }
+    }
+
+    Future<int> earned(
+      AnalyticsDataService service,
+      String language,
+      List<String> spellings,
+    ) async {
+      final events = await service.updateLocalAnalytics(
+        AnalyticsUpdate([
+          for (final (i, spelling) in spellings.indexed)
+            use(lemma: spelling, xp: gain, ts: at(20 + i)),
+        ]),
+        language,
+      );
+      return events.whereType<XPGainedEvent>().single.points;
+    }
+
+    for (final (where, selected) in [
+      ('in the selected language', true),
+      ('in another language', false),
+    ]) {
+      final language = selected ? testLang : 'en';
+
+      Future<(AnalyticsDataService, AnalyticsDatabase)> start(
+        List<OneConstructUse> history,
+      ) async {
+        final (service, _, db) = await loggedInService(
+          seed: selected
+              ? (client, db) => db.updateLocalAnalytics(history, language)
+              : null,
+        );
+        await service.initCompleter.future.timeout(const Duration(seconds: 10));
+        if (!selected) await db.updateLocalAnalytics(history, language);
+        return (service, db);
+      }
+
+      test('$where, with unequal histories', () async {
+        final (service, _) = await start(stored);
+        await expectEachUseEarnsOnlyItsOwn(service, language);
+      });
+
+      test(
+        '$where, a new spelling of a word at its cap earns nothing',
+        () async {
+          final (service, _) = await start([
+            use(lemma: 'hola', xp: 100, ts: at(0)),
+          ]);
+          expect(await earned(service, language, ['Hola']), 0);
+        },
+      );
+
+      test('$where, two spellings in one update each earn once', () async {
+        final (service, _) = await start([]);
+        expect(await earned(service, language, ['hola', 'Hola']), 2 * gain);
+      });
+    }
+  });
+
+  test('a new word written two ways in one message is one new word', () async {
+    final (service, _, _) = await loggedInService();
+    await service.initCompleter.future.timeout(const Duration(seconds: 10));
+    final sent = [
+      use(lemma: 'hola', xp: 5, ts: at(0)),
+      use(lemma: 'Hola', xp: 3, ts: at(1)),
+      use(lemma: 'perro', ts: at(2)),
+    ];
+    await service.updateLocalAnalytics(AnalyticsUpdate(sent), testLang);
+
+    expect(
+      await service.getNewConstructCount(
+        sent,
+        ConstructTypeEnum.vocab,
+        testLang,
+      ),
+      2,
+    );
+  });
+
+  test('a blocked spelling does not stop the word\'s other spelling earning, '
+      'in either order', () async {
+    final blocked = use(lemma: 'casa', ts: at(0)).identifier;
+    final (service, _, _) = await loggedInService(
+      seed: (client, db) async {
+        final room = ownAnalyticsRoom(client);
+        room.setState(
+          Event(
+            type: PangeaEventTypes.analyticsSettings,
+            stateKey: '',
+            content: AnalyticsSettingsModel(
+              blockedConstructs: {blocked},
+            ).toJson(),
+            eventId: '\$settings',
+            senderId: client.userID!,
+            originServerTs: DateTime.now(),
+            room: room,
+          ),
+        );
+        client.rooms.add(room);
+      },
+    );
+    await service.initCompleter.future.timeout(const Duration(seconds: 10));
+    expect(service.blockedConstructs, {blocked}, reason: 'precondition');
+
+    for (final (i, order) in [
+      ['Casa', 'casa'],
+      ['casa', 'Casa'],
+    ].indexed) {
+      final events = await service.updateLocalAnalytics(
+        AnalyticsUpdate([
+          for (final (j, lemma) in order.indexed)
+            use(lemma: lemma, ts: at(10 * i + j)),
+        ]),
+        testLang,
+      );
+      expect(
+        events.whereType<XPGainedEvent>().single.points,
+        ConstructUseTypeEnum.corPA.pointValue,
+        reason: 'order $order',
+      );
+    }
   });
 
   test('clearing another language\'s sent batches leaves its total and level '

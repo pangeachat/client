@@ -94,12 +94,8 @@ class PApiUrls {
       "${PApiUrls._choreoRoute}/practice";
 
   static String lemmaDictionary = "${PApiUrls._choreoRoute}/lemma_definition";
-  static String morphDictionary = "${PApiUrls._choreoRoute}/morph_meaning";
 
   static String activitySummary = "${PApiUrls._choreoRoute}/activity_summary";
-
-  static String activityFeedback =
-      "${PApiUrls._choreoRoute}/activity_plan/feedback";
 
   /// Single localized read path for a full activity plan, by id.
   /// `GET /choreo/v2/activity/{activity_id}?l1=<viewer_l1>` — translate-on-miss
@@ -118,11 +114,11 @@ class PApiUrls {
   static String activityBatch = "${PApiUrls._choreoRoute}/v2/activity/batch";
 
   /// The quest's activities (full canonical plans + LO refs) in one read —
-  /// the membership-aware course listing. Query: course_room_id? — when it
-  /// names a course the caller is a joined member of, the quest owner's
-  /// private activities are included. Replaces the direct CMS activity list
-  /// for course scope. See pangeachat/.github activities.instructions.md
-  /// § Ownership, visibility, and removal.
+  /// the membership-aware course listing, read by POST. When the body's
+  /// `course_room_id` names a course the caller is a joined member of, the
+  /// quest owner's private activities are included. Replaces the direct CMS
+  /// activity list for course scope. See pangeachat/.github
+  /// activities.instructions.md § Ownership, visibility, and removal.
   static String questActivities(String questId) =>
       "${PApiUrls._choreoRoute}/quests/$questId/activities";
 
@@ -146,9 +142,6 @@ class PApiUrls {
   static String orchestratorGoalReport =
       "${PApiUrls._choreoRoute}/orchestrate/goal_report";
 
-  /// `POST /choreo/orchestrate/goal_claim` — a learner ending an activity
-  /// with goals unmarked says they finished them all. Recorded for the team;
-  /// no diamond or XP changes (pangeachat/client#9881).
   /// `POST /choreo/activity/bot-call`: a live voice call with the bot,
   /// negotiated through choreo (activities-by-call phase 3).
   static String activityBotCall = "${PApiUrls._choreoRoute}/activity/bot-call";
@@ -157,18 +150,16 @@ class PApiUrls {
   static String activityBotCallUsage =
       "${PApiUrls._choreoRoute}/activity/bot-call/usage";
 
+  /// `POST /choreo/orchestrate/goal_claim` — a learner ending an activity
+  /// with goals unmarked says they finished them all. Recorded for the team;
+  /// no diamond or XP changes (pangeachat/client#9881).
   static String orchestratorGoalClaim =
       "${PApiUrls._choreoRoute}/orchestrate/goal_claim";
 
-  static String tokenFeedback = "${PApiUrls._choreoRoute}/token/feedback";
   static String tokenFeedbackV2 = "${PApiUrls._choreoRoute}/token/feedback_v2";
-
-  static String morphFeaturesAndTags = "${PApiUrls._choreoRoute}/morphs";
 
   static String grammarConstructs =
       "${PApiUrls._choreoRoute}/grammar_constructs";
-  static String grammarConstructFeatures =
-      "${PApiUrls._choreoRoute}/grammar_constructs/canonical";
   static String grammarConstructMeaning =
       "${PApiUrls._choreoRoute}/grammar_constructs/meaning";
 

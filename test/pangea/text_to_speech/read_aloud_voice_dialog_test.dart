@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:fluffychat/routes/settings/settings_learning/read_aloud_voice_dialog.dart';
+import 'package:fluffychat/routes/settings/settings_audio/read_aloud_voice_dialog.dart';
 
 // Unit tests for the advice-variant picker shown when auto-read-aloud is
 // toggled on without a known-good voice for the L2.

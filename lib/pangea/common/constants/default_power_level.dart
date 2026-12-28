@@ -71,8 +71,12 @@ class RoomDefaults {
     "notifications": {"room": 50},
   };
 
+  /// [ownerUserId], the creator of a new course, is its owner
+  /// ([SpaceConstants.powerLevelOfOwner]). Synapse replaces its generated
+  /// users map ({creator: 100}) with this one.
   static Map<String, dynamic> defaultSpacePowerLevelsContent({
     int spaceChild = 50,
+    String? ownerUserId,
   }) => {
     "ban": 50,
     "kick": 50,
@@ -82,13 +86,15 @@ class RoomDefaults {
       "m.room.power_levels": 100,
       "m.room.join_rules": 100,
       "m.space.child": spaceChild,
-      // Only a course admin may send the course's own Can-Do copy; readers
-      // also ignore one whose sender is below 100.
+      // Only a course admin may send the course's own Can-Do copy. Readers
+      // rely on this and do not check who sent it.
       PangeaEventTypes.courseMissions: 100,
     },
     "events_default": 0,
     "state_default": 50,
     "users_default": 0,
     "notifications": {"room": 50},
+    if (ownerUserId != null)
+      "users": {ownerUserId: SpaceConstants.powerLevelOfOwner},
   };
 }

@@ -146,6 +146,22 @@ void main() {
     return room;
   }
 
+  // A learner's feedback never changes an activity (client#9828), so the
+  // start page no longer offers the form that rewrote it.
+  testWidgets('the start page offers no activity feedback form', (
+    tester,
+  ) async {
+    await h.openStartPage(tester, twoSeatId);
+
+    expect(find.text('Order at a cafe', skipOffstage: false), findsWidgets);
+    expect(find.byIcon(Icons.flag_outlined, skipOffstage: false), findsNothing);
+    expect(
+      find.byTooltip(h.l10n(tester).feedbackButton, skipOffstage: false),
+      findsNothing,
+    );
+    await leave(tester);
+  });
+
   testWidgets('the open-session list shows each session\'s level', (
     tester,
   ) async {
@@ -466,6 +482,15 @@ void main() {
 
         expect(h.launching, isTrue);
         expect(PlayLevelIntent.peek(twoSeatId), PlayLevel.medium);
+        // What the role screen says a goal pays, before there is a session.
+        expect(
+          tester
+              .state<ActivitySessionStartState>(
+                find.byType(ActivitySessionStartPage),
+              )
+              .goalXp,
+          100,
+        );
         // Starting your own, or with the bot, joins nothing.
         expect(h.api.joinedRoomIds, isEmpty);
         final body = await pickRoleAndConfirm(tester, 'Waiter');

@@ -207,6 +207,36 @@ void main() {
       });
     }
 
+    for (final (level, xp) in [
+      (PlayLevel.easy, 50),
+      (PlayLevel.medium, 100),
+      (PlayLevel.hard, 150),
+    ]) {
+      test('a goal pays $xp in a session started on ${level.name}, saved on '
+          'the session', () async {
+        await client.launchActivitySession(plan(), null, playLevel: level);
+        expect(planContentSent()['goal_xp'], xp);
+        expect((await roomWithPlan(planContentSent())).goalXp, xp);
+      });
+    }
+
+    test('a goal pays what the session saved, never what its level says, and '
+        '50 where nothing readable was saved', () async {
+      for (final (saved, xp) in [
+        (null, 50),
+        (75, 50),
+        ('150', 50),
+        (150, 150),
+      ]) {
+        final room = await roomWithPlan({
+          'activity_id': 'act-1',
+          'play_level': 'medium',
+          'goal_xp': ?saved,
+        });
+        expect(room.goalXp, xp, reason: 'saved $saved');
+      }
+    });
+
     test('a launch with no choice writes easy', () async {
       await client.launchActivitySession(plan(), null);
       expect(planContentSent()['play_level'], 'easy');
@@ -262,11 +292,16 @@ void main() {
 
     test('carries play_level from the projected plan keys', () {
       final summary = RoomSummaryResponse.fromJson(
-        previewJson({'activity_id': 'act-1', 'play_level': 'medium'}),
+        previewJson({
+          'activity_id': 'act-1',
+          'play_level': 'medium',
+          'goal_xp': 100,
+        }),
         l1Code: 'en',
       );
       expect(summary.activityId, 'act-1');
       expect(summary.playLevel, PlayLevel.medium);
+      expect(summary.goalXp, 100);
     });
 
     test('absent and unknown read as easy', () {

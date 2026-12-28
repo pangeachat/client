@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -47,6 +48,7 @@ enum InstructionsEnum {
   activityRolesTutorial,
   playLevelsTutorial,
   listenFirst,
+  writingAssistanceChoices,
 }
 
 extension InstructionsEnumExtension on InstructionsEnum {
@@ -91,6 +93,7 @@ extension InstructionsEnumExtension on InstructionsEnum {
       case InstructionsEnum.activityRolesTutorial:
       case InstructionsEnum.playLevelsTutorial:
       case InstructionsEnum.listenFirst:
+      case InstructionsEnum.writingAssistanceChoices:
         ErrorHandler.logError(
           e: Exception("No title for this instruction"),
           data: {'this': this},
@@ -125,7 +128,7 @@ extension InstructionsEnumExtension on InstructionsEnum {
       case InstructionsEnum.morphAnalyticsList:
         return l10n.morphAnalyticsListBody;
       case InstructionsEnum.activityAnalyticsList:
-        return l10n.canDoAnalyticsTooltipBody(CanDoTerm.singular);
+        return l10n.canDoAnalyticsTooltipBody(CanDoTerm.singular, kXpPerStar);
       case InstructionsEnum.emptyChatWarning:
         return l10n.emptyChatWarningDesc;
       case InstructionsEnum.activityStatsMenu:
@@ -167,6 +170,8 @@ extension InstructionsEnumExtension on InstructionsEnum {
         return l10n.courseDescription;
       case InstructionsEnum.listenFirst:
         return l10n.listenFirstDescription;
+      case InstructionsEnum.writingAssistanceChoices:
+        return l10n.writingAssistanceChoicesDescription;
     }
   }
 

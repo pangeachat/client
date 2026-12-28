@@ -9,6 +9,7 @@ import 'package:fluffychat/features/bot_call/bot_call_controller.dart';
 import 'package:fluffychat/features/bot_call/bot_call_prompts.dart';
 import 'package:fluffychat/features/bot_call/bot_call_repo.dart';
 import 'package:fluffychat/features/bot_call/live_voice_engine.dart';
+import '../sentry_capture_harness.dart';
 
 /// The bot call's turn-taking (PHASE3-DESIGN section 4): one reply asked for
 /// per committed turn, turns and bot lines leave in conversation order, a
@@ -1219,6 +1220,38 @@ void main() {
       await pumpEventQueue();
       expect(ends, [BotCallEnd.drop]);
       expect(posted, isEmpty);
+    });
+  });
+
+  group('voice model errors', () {
+    late SentryCaptureHarness sentry;
+
+    setUp(() async {
+      sentry = SentryCaptureHarness();
+      await sentry.init();
+    });
+
+    tearDown(() => sentry.close());
+
+    // CLIENT-F9J: the reply finished while the cancel for it was on its way.
+    test(
+      'a cancel that arrived after its reply ended is not reported',
+      () async {
+        await sentry.expectNoReport(
+          () => engine.emit('error', {
+            'error': {'code': 'response_cancel_not_active'},
+          }),
+        );
+      },
+    );
+
+    test('any other error the model reports is reported', () async {
+      final event = await sentry.capture(
+        () => engine.emit('error', {
+          'error': {'code': 'server_error'},
+        }),
+      );
+      expect('${event.throwable}', contains('Voice model error'));
     });
   });
 }

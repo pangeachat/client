@@ -90,11 +90,4 @@ extension AccountBundlesExtension on Client {
     data.bundles!.removeWhere((b) => b.name == name);
     await setAccountData(userID!, accountBundlesType, data.toJson());
   }
-
-  String get sendPrefix {
-    final data = AccountBundles.fromJson(
-      accountData[accountBundlesType]?.content ?? {},
-    );
-    return data.prefix!;
-  }
 }

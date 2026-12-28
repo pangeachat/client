@@ -21,6 +21,7 @@ import 'package:fluffychat/features/navigation/workspace_query.dart';
 import 'package:fluffychat/pangea/spaces/course_access_filter.dart';
 import 'package:fluffychat/routes/chat/chat_details/invite/pangea_invitation_selection.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
+import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/analytics_summary/progress_indicators_enum.dart';
 
 /// Builds workspace location strings by adding or removing panel tokens on the
@@ -454,6 +455,7 @@ abstract class WorkspaceNav {
     InvitationFilter? filter,
     String? courseId,
     String? initialLanguageFilter,
+    LanguageLevelTypeEnum? levelFilter,
   }) {
     return openDetail(
       current,
@@ -463,6 +465,7 @@ abstract class WorkspaceNav {
           inviteFilter: filter,
           courseId: courseId,
           initialLanguageFilter: initialLanguageFilter,
+          levelFilter: levelFilter,
         ),
       ),
     );
@@ -991,6 +994,8 @@ abstract class WorkspaceNav {
     bool? allLanguagesFilter,
     String? previewRoomId,
     CourseAccessFilter? accessFilter,
+    LanguageLevelTypeEnum? levelFilter,
+    bool allLevelsFilter = false,
     String? createCourseId,
     bool showNewCourseInvitePage = false,
     String? privateCourseJoinCode,
@@ -1008,6 +1013,12 @@ abstract class WorkspaceNav {
     final carriedAccessFilter =
         matchingTypePanel.firstOrNull?.param?.accessFilter;
 
+    // A null level means every level, so a caller clearing the level says
+    // so with [allLevelsFilter], as it does for the language.
+    final carriedLevelFilter = allLevelsFilter
+        ? null
+        : matchingTypePanel.firstOrNull?.param?.levelFilter;
+
     return _mutate(
       current,
       'left',
@@ -1023,6 +1034,7 @@ abstract class WorkspaceNav {
             previewRoomId: previewRoomId,
             accessFilter:
                 accessFilter ?? carriedAccessFilter ?? CourseAccessFilter.all,
+            levelFilter: levelFilter ?? carriedLevelFilter,
             createCourseId: createCourseId,
             showNewCourseInvitePage: showNewCourseInvitePage,
             privateCourseJoinCode: privateCourseJoinCode,

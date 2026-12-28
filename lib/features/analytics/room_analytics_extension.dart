@@ -158,6 +158,7 @@ extension AnalyticsRoomExtension on Room {
     // adding latency between Matrix sends for a large backlog. Wrapping in
     // `Future(...)` schedules all of that work off the current stack; the
     // trailing `.catchError` is belt-and-suspenders (the repo never throws).
+    // silent-ok: the repo reports its own failures.
     unawaited(
       Future<void>(() async {
         await AnalyticsEventsRepo.postConstructUses(

@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart' hide Profile;
 
 import 'package:fluffychat/features/moderation/moderation_refusal.dart';
+import 'package:fluffychat/features/subscription/pro_gift/pro_gift.dart';
 import 'package:fluffychat/features/user/user_constants.dart';
 import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -422,6 +423,11 @@ class _ShowsTrialPage implements TrialInfoProvider {
 
   @override
   Future<void> setShowedTrialPage() async {}
+  @override
+  List<ProGift> get proGiftsToAnnounce => const [];
+
+  @override
+  Future<void> markProGiftsAnnounced(List<ProGift> gifts) async {}
 }
 
 class _FailingUpdater implements AccountUpdater {

@@ -25,13 +25,17 @@ Event activitySessionStateEvent(
   required Map<String, dynamic> content,
   String stateKey = '',
   String senderId = testSessionUserId,
+  DateTime? originServerTs,
 }) => Event(
   type: type,
   content: content,
   stateKey: stateKey,
   senderId: senderId,
-  eventId: '\$${type}_$stateKey',
-  originServerTs: DateTime.utc(2026, 1, 1, 12),
+  // A state event rewritten later is a new event, with a new id.
+  eventId: originServerTs == null
+      ? '\$${type}_$stateKey'
+      : '\$${type}_${stateKey}_${originServerTs.millisecondsSinceEpoch}',
+  originServerTs: originServerTs ?? DateTime.utc(2026, 1, 1, 12),
   room: room,
 );
 
@@ -42,15 +46,17 @@ ActivityRoleGoal _goal(int n) =>
 /// produces, so the learner's own role carries the whole total.
 ActivityPlanModel twoRoleActivityPlan({
   String activityId = testSessionActivityId,
+  String targetLanguage = 'es',
+  LanguageLevelTypeEnum cefrLevel = LanguageLevelTypeEnum.a1,
 }) => ActivityPlanModel(
   req: ActivityPlanRequest(
     topic: 'sport',
     mode: 'Roleplay',
     objective: 'meet a fan',
     media: MediaEnum.nan,
-    cefrLevel: LanguageLevelTypeEnum.a1,
+    cefrLevel: cefrLevel,
     languageOfInstructions: 'en',
-    targetLanguage: 'es',
+    targetLanguage: targetLanguage,
     numberOfParticipants: 2,
   ),
   title: 'Meet a Fan at the Stadium',
@@ -74,16 +80,20 @@ ActivityPlanModel twoRoleActivityPlan({
   },
 );
 
-/// A session room carrying the embedded [twoRoleActivityPlan], [roles] as seat
-/// assignments, [awarded] as the orchestrator's per-role awards, and — when
-/// [avatarUrl] is set — the activity's picture as the room avatar, which is
-/// what `launchActivitySession` writes at launch.
+/// A session room carrying the embedded [twoRoleActivityPlan] in
+/// [targetLanguage], [roles] as seat assignments, [awarded] as the
+/// orchestrator's per-role awards, [saved] as what the session saved beside its
+/// plan (`goal_xp`, `can_do_id`), and — when [avatarUrl] is set — the
+/// activity's picture as the room avatar, which is what
+/// `launchActivitySession` writes at launch.
 Room activitySessionRoom(
   Client client, {
   String roomId = testSessionRoomId,
   String activityId = testSessionActivityId,
+  String targetLanguage = 'es',
   Map<String, ActivityRoleModel> roles = const {},
   Map<String, List<String>> awarded = const {},
+  Map<String, Object?> saved = const {},
   Uri? avatarUrl,
 }) {
   final room = Room(id: roomId, client: client, membership: Membership.join);
@@ -98,7 +108,13 @@ Room activitySessionRoom(
     activitySessionStateEvent(
       room,
       type: PangeaEventTypes.activityPlan,
-      content: twoRoleActivityPlan(activityId: activityId).toJson(),
+      content: {
+        ...twoRoleActivityPlan(
+          activityId: activityId,
+          targetLanguage: targetLanguage,
+        ).toJson(),
+        ...saved,
+      },
     ),
   );
   room.setState(
@@ -143,13 +159,14 @@ const testDiscussionCourseId = '!course:fakeServer.notExisting';
 /// role, whose goals are the questions.
 ActivityPlanModel discussionActivityPlan({
   String activityId = testSessionActivityId,
+  LanguageLevelTypeEnum cefrLevel = LanguageLevelTypeEnum.a1,
 }) => ActivityPlanModel(
   req: ActivityPlanRequest(
     topic: 'market',
     mode: 'Discussion',
     objective: 'talk about the market',
     media: MediaEnum.nan,
-    cefrLevel: LanguageLevelTypeEnum.a1,
+    cefrLevel: cefrLevel,
     languageOfInstructions: 'en',
     targetLanguage: 'es',
     numberOfParticipants: 1,

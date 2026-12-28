@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
@@ -109,11 +111,18 @@ class CourseLanguageScope {
         : null;
   }
 
+  /// Test seam for the learner's target language (a short code): tests have
+  /// no [MatrixState] to set it on.
+  @visibleForTesting
+  static String? debugTargetLanguage;
+
   /// A content language [langCode] against the learner's target language,
   /// short-code compared. No code counts; with no target language set,
   /// nothing does.
   static bool _inTargetLanguage(String? langCode) {
     if (langCode == null) return true;
+    final debugL2 = debugTargetLanguage;
+    if (debugL2 != null) return langCode.split('-').first == debugL2;
     if (!MatrixState.isPangeaControllerInitialized) return true;
     final userL2 = MatrixState.pangeaController.userController.userL2;
     if (userL2 == null) return false;

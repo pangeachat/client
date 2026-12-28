@@ -6,12 +6,16 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 
-/// The coursemates on the Play with others tile (#9916): the first
-/// [maxAvatars] avatars, overlapping, then a +N badge for the rest. It shows
-/// who is in the course, not who is online, so it draws no presence dot.
-/// Screen readers skip it, as the tile's label already names the action.
+/// The coursemates on the Play with others tile (#9916), and the other
+/// players beside a session's XP (#9930): the first [maxAvatars] avatars,
+/// overlapping, then a +N badge for the rest. It shows who is there, not who
+/// is online, so it draws no presence dot. Screen readers skip it, as the
+/// control it sits in already names the action.
 class CoursemateAvatarStack extends StatelessWidget {
-  static const int maxAvatars = 3;
+  static const int defaultMaxAvatars = 3;
+
+  /// How many faces show before the +N badge.
+  final int maxAvatars;
 
   /// How much of each circle the next one covers.
   static const double _overlap = 0.3;
@@ -34,6 +38,7 @@ class CoursemateAvatarStack extends StatelessWidget {
     required this.coursemates,
     required this.avatarSize,
     required this.ringColor,
+    this.maxAvatars = defaultMaxAvatars,
   });
 
   @override

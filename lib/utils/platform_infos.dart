@@ -6,6 +6,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:universal_html/html.dart' as html;
 
 import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 
 abstract class PlatformInfos {
   static bool get isWeb => kIsWeb;
@@ -22,12 +23,14 @@ abstract class PlatformInfos {
   static bool get isIOS => !kIsWeb && Platform.isIOS;
   static bool get isAndroid => !kIsWeb && Platform.isAndroid;
 
-  static bool get isCupertinoStyle => isIOS || isMacOS;
-
   static bool get isMobile => isAndroid || isIOS;
 
-  /// For desktops which don't support ChachedNetworkImage yet
-  static bool get isBetaDesktop => isWindows || isLinux;
+  /// Whether the device runs a phone or tablet system (iOS or Android),
+  /// in the app or in a browser: on web, Flutter reads the system from the
+  /// browser. Unlike [isMobile], this is true for a phone's browser.
+  static bool get isPhoneOrTabletSystem =>
+      defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.android;
 
   static bool get isDesktop => isLinux || isWindows || isMacOS;
 
@@ -52,7 +55,9 @@ abstract class PlatformInfos {
     var version = kIsWeb ? 'Web' : 'Unknown';
     try {
       version = (await PackageInfo.fromPlatform()).version;
-    } catch (_) {}
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {'reason': 'package_info'});
+    }
     return version;
   }
 
