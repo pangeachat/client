@@ -344,12 +344,14 @@ class StartPageHarness {
   /// the address (what Play with Pangea Bot and Start my own add) opens the
   /// role picker, as in the app.
   /// [parentId] opens it in that course, as the course plan does. [wide] opens
-  /// it in the wide layout's left panel.
+  /// it in the wide layout's left panel. [wrap] puts the narrow page inside a
+  /// widget of the test's own.
   Future<void> openStartPage(
     WidgetTester tester,
     String activityId, {
     String? parentId,
     bool wide = false,
+    Widget Function(Widget page)? wrap,
   }) async {
     if (wide) {
       tester.view.physicalSize = const Size(1280, 800);
@@ -363,11 +365,13 @@ class StartPageHarness {
           path: '/',
           builder: (context, state) => wide
               ? _WideLeftPanel(state.uri)
-              : ActivitySessionStartPage(
-                  activityId: activityId,
-                  parentId: parentId,
-                  roomId: activityFor(state)?.roomId,
-                  launch: activityFor(state)?.launch ?? false,
+              : (wrap ?? (page) => page)(
+                  ActivitySessionStartPage(
+                    activityId: activityId,
+                    parentId: parentId,
+                    roomId: activityFor(state)?.roomId,
+                    launch: activityFor(state)?.launch ?? false,
+                  ),
                 ),
         ),
       ],

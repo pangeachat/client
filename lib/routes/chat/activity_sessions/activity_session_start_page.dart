@@ -324,6 +324,23 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     _maybeStartStartPageTutorials();
   }
 
+  /// A page taken out of the tree is cut off from its ancestors while
+  /// [mounted] still says true, so it stops hearing the map's reads until it
+  /// is put back.
+  @override
+  void deactivate() {
+    DiscoveredSessionsCache.instance.removeListener(
+      _onDiscoveredSessionsChanged,
+    );
+    super.deactivate();
+  }
+
+  @override
+  void activate() {
+    super.activate();
+    DiscoveredSessionsCache.instance.addListener(_onDiscoveredSessionsChanged);
+  }
+
   @override
   void dispose() {
     // The next activity opens at the usual height until its CTAs measure.
