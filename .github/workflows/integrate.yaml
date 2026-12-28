@@ -17,6 +17,11 @@ on:
   push:
     branches:
       - main
+    # `.claude/` holds agent settings; the harness commits its settings sync to main
+    # by itself. Nothing the build reads is there, so a commit that changes only
+    # those files does not run the checks and native builds again. This filter is on the push trigger only.
+    paths-ignore:
+      - ".claude/**"
 
 # Cancel superseded runs when a PR is pushed to repeatedly; let merge_group and
 # main-push runs finish (they gate merges and warm caches).
