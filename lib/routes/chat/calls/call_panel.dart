@@ -110,28 +110,7 @@ class _CallPanelState extends State<CallPanel> {
                     child: Column(
                       children: [
                         // #Pangea
-                        // A call played for an activity lives on its
-                        // activity's screen: the learner cannot make it full
-                        // screen, and only when the app itself has is the way
-                        // back out shown. They can minimize it only where that
-                        // docks it under the activity's goals
-                        // ([CallPanel.canMinimize]), to read the activity and
-                        // its vocabulary while they talk. The row keeps its
-                        // height so the panel lays out as before.
-                        if (session.activityRoomId == null)
-                          _topBar(l10n)
-                        else if (session.fullscreen)
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: _fullscreenButton(l10n),
-                          )
-                        else if (widget.canMinimize)
-                          Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: _minimizeButton(l10n),
-                          )
-                        else
-                          const SizedBox(height: kMinInteractiveDimension),
+                        _topBar(l10n, theme),
                         // Pangea#
                         Expanded(
                           child: hasVideo
@@ -141,7 +120,7 @@ class _CallPanelState extends State<CallPanel> {
                               // pushes the controls off the bottom.
                               : _peerPanel(context, l10n, theme),
                         ),
-                        if (hasVideo)
+                        if (hasVideo && callClockLine(l10n, session) == null)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 8),
                             child: Text(
@@ -151,52 +130,27 @@ class _CallPanelState extends State<CallPanel> {
                               ),
                             ),
                           ),
-                        if (!session.isFailed)
+                        // Task 4 (#8792): an unsubscribed local user gets a way
+                        // to unlock the whole-call transcript while the call
+                        // is on, rather than only discovering the gate later
+                        // inside the transcript reader. Read live, never
+                        // cached -- the same "checked at read time" rule the
+                        // reader's own paywall follows.
+                        if (!session.isFailed &&
+                            !MatrixState
+                                .pangeaController
+                                .subscriptionController
+                                .showSubscriptionGatedContent)
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 24),
-                            child: Column(
-                              children: [
-                                // Says what happens to the words (transcribed,
-                                // saved, readable by both), not only that they
-                                // are counted: knowing that is what makes
-                                // capturing the other speaker's audio legitimate
-                                // (voice-video-calls.instructions.md, "Recording").
-                                Text(
-                                  // A call played for an activity is saved in
-                                  // the activity too, where everyone in it,
-                                  // teachers included, can read and hear it.
-                                  session.activityRoomId != null
-                                      ? l10n.activityCallRecordingNotice
-                                      : l10n.callTranscriptSharedNotice,
-                                  textAlign: TextAlign.center,
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: Colors.white38,
-                                  ),
-                                ),
-                                // Task 4 (#8792): an unsubscribed local user gets
-                                // a way to unlock the whole-call transcript
-                                // right where the notice tells them this call is
-                                // being saved, rather than only discovering the
-                                // gate later inside the transcript reader.
-                                // Read live, never cached -- the same "checked
-                                // at read time" rule the reader's own paywall
-                                // follows.
-                                if (!MatrixState
-                                    .pangeaController
-                                    .subscriptionController
-                                    .showSubscriptionGatedContent) ...[
-                                  const SizedBox(height: 8),
-                                  UnlockButton(
-                                    label: l10n
-                                        .callTranscriptSubscribeForTranscription,
-                                    fontSize: 13,
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 16,
-                                      vertical: 8,
-                                    ),
-                                  ),
-                                ],
-                              ],
+                            child: UnlockButton(
+                              label:
+                                  l10n.callTranscriptSubscribeForTranscription,
+                              fontSize: 13,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 8,
+                              ),
                             ),
                           ),
                         _ownershipBanner(l10n, theme),
@@ -341,12 +295,41 @@ class _CallPanelState extends State<CallPanel> {
     ),
   );
 
-  /// Minimize on the left, fullscreen on the right — and neither is hang up:
-  /// resizing the call must never be the thing that ends it.
-  Widget _topBar(L10n l10n) => Row(
-    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    children: [_minimizeButton(l10n), _fullscreenButton(l10n)],
-  );
+  /// The clock at the start, where the bot call has it too: it belongs to the
+  /// whole call, not to the person on it. Minimize and full screen at the end
+  /// -- and neither is hang up: resizing the call must never be the thing that
+  /// ends it.
+  ///
+  /// A call played for an activity lives on its activity's screen: the learner
+  /// cannot make it full screen, and only when the app itself has is the way
+  /// back out shown. They can minimize it only where that docks it under the
+  /// activity's goals ([CallPanel.canMinimize]), to read the activity and its
+  /// vocabulary while they talk.
+  Widget _topBar(L10n l10n, ThemeData theme) {
+    final inActivity = session.activityRoomId != null;
+    final clock = callClockLine(l10n, session);
+    return SizedBox(
+      height: kMinInteractiveDimension,
+      child: Row(
+        children: [
+          const SizedBox(width: 16),
+          Expanded(
+            child: clock == null
+                ? const SizedBox.shrink()
+                : Text(
+                    clock,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: Colors.white70,
+                    ),
+                  ),
+          ),
+          if (!inActivity || (widget.canMinimize && !session.fullscreen))
+            _minimizeButton(l10n),
+          if (!inActivity || session.fullscreen) _fullscreenButton(l10n),
+        ],
+      ),
+    );
+  }
 
   Widget _minimizeButton(L10n l10n) => _OverlayFreeIconButton(
     label: l10n.callMinimize,
@@ -426,12 +409,15 @@ class _CallPanelState extends State<CallPanel> {
             style: theme.textTheme.bodySmall?.copyWith(color: Colors.white38),
           ),
         ],
-        const SizedBox(height: 14),
-        Text(
-          callStatusLine(l10n, session),
-          textAlign: TextAlign.center,
-          style: theme.textTheme.titleMedium?.copyWith(color: Colors.white70),
-        ),
+        // Only words: once the call has a clock, that is in the corner.
+        if (callClockLine(l10n, session) == null) ...[
+          const SizedBox(height: 14),
+          Text(
+            callStatusLine(l10n, session),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleMedium?.copyWith(color: Colors.white70),
+          ),
+        ],
       ],
     );
   }
@@ -606,7 +592,24 @@ class _CallPanelState extends State<CallPanel> {
 
 /// One line saying what the call is doing. Shared by the panel and both tiles
 /// so no two surfaces can disagree about the same call.
-String callStatusLine(L10n l10n, CallSession session) {
+String callStatusLine(L10n l10n, CallSession session) =>
+    _callStatusWords(l10n, session) ?? _callClock(l10n, session);
+
+/// The call's clock, or what is left of an activity call through its last
+/// minute. Null while [callStatusLine] has something to say in words instead.
+String? callClockLine(L10n l10n, CallSession session) =>
+    _callStatusWords(l10n, session) == null ? _callClock(l10n, session) : null;
+
+String _callClock(L10n l10n, CallSession session) {
+  // An activity call's last minute shows the time left before its cap.
+  final left = session.activityTimeLeft;
+  if (left != null && left <= const Duration(minutes: 1)) {
+    return l10n.callTimeLeft(formatCallDuration(left));
+  }
+  return formatCallDuration(_elapsed(session));
+}
+
+String? _callStatusWords(L10n l10n, CallSession session) {
   if (session.isFailed) {
     return callFailureLine(
       l10n,
@@ -653,13 +656,7 @@ String callStatusLine(L10n l10n, CallSession session) {
     case CallStage.connecting:
       return session.placedCall ? l10n.callRinging : l10n.callConnecting;
     case CallStage.connected:
-      if (!session.hadPeer) return l10n.callRinging;
-      // An activity call's last minute shows the time left before its cap.
-      final left = session.activityTimeLeft;
-      if (left != null && left <= const Duration(minutes: 1)) {
-        return l10n.callTimeLeft(formatCallDuration(left));
-      }
-      return formatCallDuration(_elapsed(session));
+      return session.hadPeer ? null : l10n.callRinging;
     case CallStage.failed:
       return callFailureLine(
         l10n,
