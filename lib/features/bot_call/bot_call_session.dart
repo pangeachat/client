@@ -302,10 +302,19 @@ class BotCallSession extends ChangeNotifier implements ShellCall {
   /// The timer: time talked, and in the last minute the time left.
   @override
   String statusLine(L10n l10n) {
-    final since = connectedAt;
-    if (since == null) return l10n.callConnecting;
+    if (connectedAt == null) return l10n.callConnecting;
     if (!controller.connected) return l10n.callReconnecting;
     if (controller.sayHello) return l10n.botCallSayHello;
+    return clockLine(l10n)!;
+  }
+
+  /// The call's clock, or what is left of it through its last minute. Null
+  /// while [statusLine] has something to say in words instead.
+  String? clockLine(L10n l10n) {
+    final since = connectedAt;
+    if (since == null || !controller.connected || controller.sayHello) {
+      return null;
+    }
     final left = controller.remaining;
     if (left <= const Duration(minutes: 1)) {
       return l10n.callTimeLeft(formatCallDuration(left));

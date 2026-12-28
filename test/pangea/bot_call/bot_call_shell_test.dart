@@ -308,6 +308,66 @@ void main() {
     await end(tester, session);
   });
 
+  testWidgets("the clock is in the panel's top corner opposite Minimize, while "
+      'words about the call stay with the bot', (tester) async {
+    addTearDown(tester.view.reset);
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 800);
+    final engine = _Engine();
+    final session = newSession(engine);
+    session.controller.caption.value = const BotCaption(0, 'Hola');
+    await pumpPanel(tester);
+    final panel = tester.getRect(find.byType(BotCallHost));
+    // Not up yet: words, over the captions, and no clock.
+    final connecting = tester.getRect(find.text('Connecting'));
+    expect(connecting.center.dx, closeTo(panel.center.dx, 1));
+
+    await session.controller.start();
+    engine.connect();
+    engine.emit('session.created');
+    engine.emit('response.created', {
+      'response': {'id': 'r0'},
+    });
+    await _frames(tester);
+    expect(find.text('Connecting'), findsNothing);
+    final clock = tester.getRect(find.textContaining(RegExp(r'^0:0\d$')));
+    expect(clock.left, panel.left + 16);
+    expect(clock.top, panel.top + 12);
+    final minimize = tester.getRect(find.byTooltip('Minimize call'));
+    expect(minimize.right, closeTo(panel.right, 5));
+    expect(minimize.center.dy, closeTo(clock.center.dy, 1));
+
+    // Too short for a face, the captions keep clear of both corners.
+    tester.view.physicalSize = const Size(667, 320);
+    await _frames(tester);
+    expect(tester.takeException(), isNull);
+    expect(
+      tester.getRect(find.byType(BotCallCaptions)).top,
+      greaterThanOrEqualTo(
+        tester.getRect(find.textContaining(RegExp(r'^0:0\d$'))).bottom,
+      ),
+    );
+    await end(tester, session);
+  });
+
+  testWidgets('the captions control is lit while captions show', (
+    tester,
+  ) async {
+    final dark = ThemeData.dark();
+    final session = newSession(_Engine());
+    await pumpPanel(tester, theme: ThemeData.light(), darkTheme: dark);
+    expect(
+      control(tester, 'Hide captions').background,
+      dark.colorScheme.primary,
+    );
+    await tester.tap(find.byTooltip('Hide captions'));
+    await _frames(tester);
+    final off = control(tester, 'Captions');
+    expect(off.background, control(tester, 'Mute').background);
+    expect(off.foreground, Colors.white);
+    await end(tester, session);
+  });
+
   testWidgets('the hint control is lit while its hint shows, apart from the '
       'captions, and pressing it again puts the hint away', (tester) async {
     addTearDown(tester.view.reset);
