@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-27 12:49:41.372983",
+    "@@last_modified": "2026-12-28 13:37:38.706272",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Thupelo ena ha e so be le mesebetsi",
     "practiceChooseAType": "Khetha mofuta oa boikoetliso ho qala",
     "protectedUnavailable": "Sena ha se fumanehe hajoale, leka hape hamorao.",
-    "protectedAskedToManage": "Mosuoe oa hau o kopile ho laola ak'haonte ea hau ho {course}",
-    "protectedDeclineLeaves": "Haeba u hana, u tla tloha {course}.",
     "managedByCourse": "E laoloa ke {course}",
     "graduatedTitle": "O qetile",
     "sessionFinished": "Ho se ho le morao! Mosebetsi ona o felile.",
@@ -2746,5 +2744,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat ha e lokise kapa ho fetole molaetsa oa hau feela. E u fa likhetho. Tse ling li nepahetse ha tse ling li fosahetse, 'me ka linako tse ling ho na le tse fetang bonngoe tse nepahetseng.",
     "translatingLabel": "E fetolela…",
     "contentByCreator": "Ka {name}",
-    "turnPhoneUpright": "Seka mohala wa hao o otlolohile ho sebedisa Pangea Chat"
+    "turnPhoneUpright": "Seka mohala wa hao o otlolohile ho sebedisa Pangea Chat",
+    "protectedNowManages": "{course} e se e laola akhaonto ea hau",
+    "protectedNowManagesWho": "{teacher} e entse hore e be thupelo e Sirelelitsoeng. Matichere a eona a etsa qeto ea hore na u ka etsa eng ka ntle ho thupelo, 'me ke 'ona feela a ka u fumanang lengolo.",
+    "protectedAlsoManagedBy": "Akhaonto ea hau e boetse e laoloa ke {courses}. Moo litlhophiso tsa tsona li fapaneng, ho sebetsa e thata ho feta."
 }

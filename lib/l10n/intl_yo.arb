@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-27 12:49:42.323367",
+    "@@last_modified": "2026-12-28 13:37:41.169724",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Ẹkọ yii ko ni awọn iṣẹ-ṣiṣe sibẹsibẹ",
     "practiceChooseAType": "Yan irú ìdánilẹ́kọ̀ọ́ láti bẹ̀rẹ̀",
     "protectedUnavailable": "Èyí kò sí nílò báyìí, gbìyànjú lẹ́ẹ̀kan sí nígbà tó yá.",
-    "protectedAskedToManage": "Olùkọ́ rẹ béèrè láti ṣakoso àkọọlẹ rẹ ní {course}",
-    "protectedDeclineLeaves": "Tí o bá kọ̀, o óò fi {course} sílẹ̀.",
     "managedByCourse": "Ti {course} n ṣakoso",
     "graduatedTitle": "Kẹ́kọ̀ọ́ Yege",
     "sessionFinished": "Pẹ́ ju! Iṣẹ́ yìí ti parí.",
@@ -2746,5 +2744,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat kìí ṣe àtúnṣe tàbí túmọ̀ ọ̀rọ̀ rẹ nìkan. Ó fún ọ ní àwọn àṣàyàn. Àwọn kan tọ̀nà, àwọn kan sì kò tọ̀nà, nígbà mìíràn ju ọ̀kan lọ sì tọ̀nà.",
     "translatingLabel": "Ń Túmọ̀…",
     "contentByCreator": "Láti ọwọ́ {name}",
-    "turnPhoneUpright": "Gbé fóònù rẹ dúró láti lo Pangea Chat"
+    "turnPhoneUpright": "Gbé fóònù rẹ dúró láti lo Pangea Chat",
+    "protectedNowManages": "{course} ló ń ṣakoso àkọọlẹ̀ rẹ báyìí",
+    "protectedNowManagesWho": "{teacher} sọ ọ́ di ẹ̀kọ́ tí a dáàbò bò. Àwọn olùkọ́ rẹ̀ ló máa pinnu ohun tó o lè ṣe níta ẹ̀kọ́ náà, àwọn nìkan sì ló lè fún ọ ní ìwé-ẹ̀rí.",
+    "protectedAlsoManagedBy": "Àwọn {courses} náà tún ń ṣakoso àkọọlẹ̀ rẹ. Níbi tí àwọn ètò wọn bá ti yàtọ̀, èyí tó múnádòko jù ló máa wúlò."
 }

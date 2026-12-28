@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-27 12:49:38.859362",
+    "@@last_modified": "2026-12-28 13:37:33.201105",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Hic cursus nullas actiones adhuc habet",
     "practiceChooseAType": "Elige genus exercitationis ut incipias",
     "protectedUnavailable": "Hoc nunc praesto non est, postea conare.",
-    "protectedAskedToManage": "Magister tuus rogavit ut rationem tuam in {course} gereret",
-    "protectedDeclineLeaves": "Si recusaveris, {course} relinques.",
     "managedByCourse": "Administratur a {course}",
     "graduatedTitle": "Graduatus",
     "sessionFinished": "Sero! Haec actio perfecta est.",
@@ -2746,5 +2744,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat nōn sōlum tuum nūntium corrigit aut trānsfert. Optiōnēs tibi dat. Quaedam rēctae sunt et quaedam errātae, et interdum plūrēs quam ūna rēcta est.",
     "translatingLabel": "Interpretans…",
     "contentByCreator": "Ab {name}",
-    "turnPhoneUpright": "Telephonum tuum erige ut Pangea Chat utaris"
+    "turnPhoneUpright": "Telephonum tuum erige ut Pangea Chat utaris",
+    "protectedNowManages": "{course} nunc rationem tuam administrat",
+    "protectedNowManagesWho": "{teacher} hunc cursum tutum fecit. Magistri eius decernunt quid extra cursum facere possis, et soli te graduare possunt.",
+    "protectedAlsoManagedBy": "Ratio tua etiam ab {courses} administratur. Ubi eorum occasus differunt, strictior adhibetur."
 }

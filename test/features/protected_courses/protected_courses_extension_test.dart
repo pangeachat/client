@@ -50,8 +50,8 @@ void main() {
       ],
       'controls': {},
       'graduations': [],
-      'asked': [
-        {'room_id': '!q:x'},
+      'made_protected': [
+        {'room_id': '!a:x', 'protected_by': '@t:x'},
       ],
     });
     final status = await client.protectedCourseStatus();
@@ -59,15 +59,16 @@ void main() {
     expect(sent.single.url.path, '$base/mine');
     expect(sent.single.headers['authorization'], 'Bearer token');
     expect(status.managedBy, ['!a:x']);
-    expect(status.asked, ['!q:x']);
+    expect(status.madeProtected.single.roomId, '!a:x');
+    expect(status.madeProtected.single.by, '@t:x');
   });
 
-  test('answers with room_id and accept', () async {
-    final client = await clientAnswering(200, {'status': 'declined'});
-    await client.answerManagement('!q:x', accept: false);
+  test('marks a course made Protected as read', () async {
+    final client = await clientAnswering(200, {});
+    await client.markMadeProtectedSeen('!q:x');
     expect(sent.single.method, 'POST');
-    expect(sent.single.url.path, '$base/answer');
-    expect(jsonDecode(sent.single.body), {'room_id': '!q:x', 'accept': false});
+    expect(sent.single.url.path, '$base/protected_seen');
+    expect(jsonDecode(sent.single.body), {'room_id': '!q:x'});
   });
 
   test('marks a graduation seen', () async {
@@ -84,7 +85,7 @@ void main() {
       'error': 'Not found',
     });
     await expectLater(
-      client.answerManagement('!q:x', accept: true),
+      client.markMadeProtectedSeen('!q:x'),
       throwsA(
         isA<PangeaHttpException>().having((e) => e.statusCode, 'status', 404),
       ),

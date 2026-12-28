@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-27 12:49:42.183098",
+    "@@last_modified": "2026-12-28 13:37:39.931433",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -9848,8 +9848,6 @@
     "emptyCoursePlan": "Bu kursda hali hech qanday mashg'ulotlar yo'q",
     "practiceChooseAType": "Boshlash uchun mashq turini tanlang",
     "protectedUnavailable": "Bu hozircha mavjud emas, keyinroq qayta urinib koʻring.",
-    "protectedAskedToManage": "Oʻqituvchingiz {course} kursida hisobingizni boshqarishni soʻradi",
-    "protectedDeclineLeaves": "Agar rad etsangiz, {course} kursini tark etasiz.",
     "managedByCourse": "{course} tomonidan boshqariladi",
     "graduatedTitle": "Bitirgan",
     "sessionFinished": "Juda kech! Bu mashg'ulot tugadi.",
@@ -10100,5 +10098,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat shunchaki xabaringizni toʻgʻrilamaydi yoki tarjima qilmaydi. U sizga tanlovlar beradi. Baʼzilari toʻgʻri, baʼzilari notoʻgʻri, baʼzan esa bir nechta toʻgʻri boʻladi.",
     "translatingLabel": "Tarjima qilinmoqda…",
     "contentByCreator": "{name} tomonidan",
-    "turnPhoneUpright": "Pangea Chat'dan foydalanish uchun telefoningizni tik holatga keltiring"
+    "turnPhoneUpright": "Pangea Chat'dan foydalanish uchun telefoningizni tik holatga keltiring",
+    "protectedNowManages": "{course} endi hisobingizni boshqaradi",
+    "protectedNowManagesWho": "{teacher} uni Himoyalangan kursga aylantirdi. Uning oʻqituvchilari kursdan tashqarida nima qilishingiz mumkinligini hal qiladi va faqat ular sizni bitirishi mumkin.",
+    "protectedAlsoManagedBy": "Hisobingiz {courses} tomonidan ham boshqariladi. Ularning sozlamalari farq qiladigan joylarda, qatʼiyroq sozlama qoʻllaniladi."
 }

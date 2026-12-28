@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-27 12:49:39.904676",
+    "@@last_modified": "2026-12-28 13:37:34.634086",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Kursus ini belum mempunyai aktiviti",
     "practiceChooseAType": "Pilih jenis latihan untuk bermula",
     "protectedUnavailable": "Ini tidak tersedia sekarang, cuba lagi nanti.",
-    "protectedAskedToManage": "Guru anda meminta untuk mengurus akaun anda dalam {course}",
-    "protectedDeclineLeaves": "Jika anda menolak, anda akan meninggalkan {course}.",
     "managedByCourse": "Dikelola oleh {course}",
     "graduatedTitle": "Tamat Pengajian",
     "sessionFinished": "Terlambat! Aktiviti ini telah tamat.",
@@ -2746,5 +2744,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat bukan sahaja membetulkan atau menterjemah mesej anda. Ia memberi anda pilihan. Ada yang betul dan ada yang salah, dan kadang-kadang lebih daripada satu adalah betul.",
     "translatingLabel": "Menterjemah…",
     "contentByCreator": "Oleh {name}",
-    "turnPhoneUpright": "Tegakkan telefon anda untuk menggunakan Pangea Chat"
+    "turnPhoneUpright": "Tegakkan telefon anda untuk menggunakan Pangea Chat",
+    "protectedNowManages": "{course} kini mengurus akaun anda",
+    "protectedNowManagesWho": "{teacher} menjadikannya kursus Terlindung. Gurunya memutuskan apa yang boleh anda lakukan di luar kursus, dan hanya mereka yang boleh menamatkan pengajian anda.",
+    "protectedAlsoManagedBy": "Akaun anda juga diuruskan oleh {courses}. Jika tetapan mereka berbeza, yang lebih ketat akan diguna pakai."
 }

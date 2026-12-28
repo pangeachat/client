@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-27 12:49:35.913972",
+    "@@last_modified": "2026-12-28 13:37:27.302402",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "ይህ ኮርስ እስካሁን ምንም እንቅስቃሴዎች የሉትም",
     "practiceChooseAType": "ለመጀመር የልምምድ አይነት ይምረጡ",
     "protectedUnavailable": "ይህ በአሁኑ ጊዜ አይገኝም፣ በኋላ እንደገና ይሞክሩ።",
-    "protectedAskedToManage": "መምህርዎ መለያዎን በ{course} ውስጥ እንዲያስተዳድሩ ጠይቀዋል።",
-    "protectedDeclineLeaves": "እምቢ ካሉ፣ {course}ን ይተዋሉ።",
     "managedByCourse": "በ{course} የሚተዳደር",
     "graduatedTitle": "ተመርቋል",
     "sessionFinished": "በጣም ዘግይቷል! ይህ እንቅስቃሴ ተጠናቋል።",
@@ -2746,5 +2744,8 @@
     "writingAssistanceChoicesDescription": "ፓንጋያ ቻት መልዕክትዎን አያርምም ወይም አይተረጉምም ብቻ። ምርጫዎችን ይሰጥዎታል። አንዳንዶቹ ትክክል ናቸው አንዳንዶቹ ደግሞ ስህተት ናቸው፣ እና አንዳንድ ጊዜ ከአንድ በላይ ትክክል ናቸው።",
     "translatingLabel": "በመተርጎም ላይ…",
     "contentByCreator": "በ{name}",
-    "turnPhoneUpright": "ፓንጋያ ቻትን ለመጠቀም ስልክዎን ቀጥ አድርገው ይያዙ"
+    "turnPhoneUpright": "ፓንጋያ ቻትን ለመጠቀም ስልክዎን ቀጥ አድርገው ይያዙ",
+    "protectedNowManages": "{course} አሁን መለያዎን ያስተዳድራል።",
+    "protectedNowManagesWho": "{teacher} የተጠበቀ ኮርስ አድርጎታል። አስተማሪዎቹ ከኮርሱ ውጪ ምን ማድረግ እንደሚችሉ ይወስናሉ፣ እና እነሱ ብቻ ናቸው ማስመረቅ የሚችሉት።",
+    "protectedAlsoManagedBy": "መለያዎ በ{courses}ም ይተዳደራል። ቅንብሮቻቸው በሚለያዩበት ጊዜ፣ ጥብቅ የሆነው ይተገበራል።"
 }

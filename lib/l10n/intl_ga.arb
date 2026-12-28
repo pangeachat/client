@@ -3511,7 +3511,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-27 12:49:37.141238",
+    "@@last_modified": "2026-12-28 13:37:29.894266",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -9855,8 +9855,6 @@
     "emptyCoursePlan": "Níl aon ghníomhaíochtaí sa chúrsa seo fós",
     "practiceChooseAType": "Roghnaigh cineál cleachtaidh le tosú",
     "protectedUnavailable": "Níl sé seo ar fáil faoi láthair, bain triail eile as níos déanaí.",
-    "protectedAskedToManage": "D'iarr do mhúinteoir do chuntas a bhainistiú i {course}",
-    "protectedDeclineLeaves": "Má dhiúltaíonn tú, fágfaidh tú {course}.",
     "managedByCourse": "Bainistithe ag {course}",
     "graduatedTitle": "Céimnithe",
     "sessionFinished": "Ró-dhéanach! Tá an ghníomhaíocht seo críochnaithe.",
@@ -10107,5 +10105,8 @@
     "writingAssistanceChoicesDescription": "Ní hamháin go gceartaíonn nó go n-aistríonn Pangea Chat do theachtaireacht. Tugann sé roghanna duit. Tá cuid acu ceart agus tá cuid acu mícheart, agus uaireanta bíonn níos mó ná ceann amháin ceart.",
     "translatingLabel": "Ag aistriú…",
     "contentByCreator": "Le {name}",
-    "turnPhoneUpright": "Cas do ghuthán ina sheasamh chun Pangea Chat a úsáid"
+    "turnPhoneUpright": "Cas do ghuthán ina sheasamh chun Pangea Chat a úsáid",
+    "protectedNowManages": "Bainistíonn {course} do chuntas anois",
+    "protectedNowManagesWho": "Rinne {teacher} cúrsa Cosanta de. Is iad a mhúinteoirí a chinneann cad is féidir leat a dhéanamh lasmuigh den chúrsa, agus is iad amháin atá in ann tú a chéimniú.",
+    "protectedAlsoManagedBy": "Bainistíonn {courses} do chuntas freisin. I gcás ina bhfuil difríocht idir a gcuid socruithe, is é an ceann is déine a bhaineann leat."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-27 12:49:41.129165",
+    "@@last_modified": "2026-12-28 13:37:37.965597",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Koorsadani wali wax hawlo ah ma laha",
     "practiceChooseAType": "Dooro nooc tababar ah si aad u bilowdo",
     "protectedUnavailable": "Haddda lama heli karo, isku day mar dambe.",
-    "protectedAskedToManage": "Macallinkaagu waxa uu codsaday inuu maamulo akoonkaaga {course}",
-    "protectedDeclineLeaves": "Haddii aad diido, waxaad ka bixi doontaa {course}.",
     "managedByCourse": "Waxaa maamula {course}",
     "graduatedTitle": "Qalinjabiyay",
     "sessionFinished": "Waa goor dambe! Hawshan waa la dhammeeyay.",
@@ -2746,5 +2744,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat kaliya ma saxdo ama ma turjunto fariintaada. Waxay ku siinaysaa doorashooyin. Qaarkood waa sax, qaarkoodna waa khalad, mararka qaarkoodna in ka badan hal ayaa sax ah.",
     "translatingLabel": "Tarjumid…",
     "contentByCreator": "Waxaa qoray {name}",
-    "turnPhoneUpright": "Telefoonkaaga u rog si toos ah si aad u isticmaasho Pangea Chat"
+    "turnPhoneUpright": "Telefoonkaaga u rog si toos ah si aad u isticmaasho Pangea Chat",
+    "protectedNowManages": "{course} hadda wuxuu maamulaa akoonkaaga",
+    "protectedNowManagesWho": "{teacher} wuxuu ka dhigay kooras la ilaaliyo. Macallimiintiisa ayaa go'aamiya waxa aad ka samayn karto meel ka baxsan koorsada, oo iyaga kaliya ayaa ku qalinjabin kara.",
+    "protectedAlsoManagedBy": "Akoonkaaga waxaa sidoo kale maamula {courses}. Meesha ay ku kala duwan yihiin goobahooda, waxaa lagu dabaqayaa midka adag."
 }

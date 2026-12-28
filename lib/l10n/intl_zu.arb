@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-27 12:49:42.670036",
+    "@@last_modified": "2026-12-28 13:37:40.723359",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Le nkambo ayikabi nayo imisebenzi okwamanje",
     "practiceChooseAType": "Khetha uhlobo lokuzijwayeza ukuze uqale",
     "protectedUnavailable": "Lokhu akutholakali okwamanje, zama futhi kamuva.",
-    "protectedAskedToManage": "Uthisha wakho ucele ukuphatha i-akhawunti yakho ku-{course}",
-    "protectedDeclineLeaves": "Uma wenqaba, uzoshiya i-{course}.",
     "managedByCourse": "Iphathwa yi-{course}",
     "graduatedTitle": "Uqedile izifundo",
     "sessionFinished": "Sekwephuze kakhulu! Lo msebenzi usuphelile.",
@@ -2746,5 +2744,8 @@
     "writingAssistanceChoicesDescription": "I-Pangea Chat ayigcini nje ngokulungisa noma ukuhumusha umlayezo wakho. Ikunikeza izinketho. Ezinye zilungile kanti ezinye azilungile, futhi ngezinye izikhathi ezingaphezu kweyodwa zilungile.",
     "translatingLabel": "Iyahumusha…",
     "contentByCreator": "Ngu {name}",
-    "turnPhoneUpright": "Beka ifoni yakho iqonde ukuze usebenzise i-Pangea Chat"
+    "turnPhoneUpright": "Beka ifoni yakho iqonde ukuze usebenzise i-Pangea Chat",
+    "protectedNowManages": "{course} manje iphethe i-akhawunti yakho",
+    "protectedNowManagesWho": "{teacher} ikwenze kwaba ikhosi Evikelekile. Othisha bayo banquma ukuthi yini ongayenza ngaphandle kwekhosi, futhi yibona kuphela abangakuphothulisa.",
+    "protectedAlsoManagedBy": "I-akhawunti yakho iphathwa futhi yi-{courses}. Lapho izilungiselelo zabo zihlukile, kusebenza leyo eqinile."
 }

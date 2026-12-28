@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-27 12:49:36.775625",
+    "@@last_modified": "2026-12-28 13:37:28.484225",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -9841,8 +9841,6 @@
     "emptyCoursePlan": "Sellel kursusel pole veel tegevusi",
     "practiceChooseAType": "Vali harjutuse tüüp, et alustada",
     "protectedUnavailable": "See pole praegu saadaval, proovi hiljem uuesti.",
-    "protectedAskedToManage": "Sinu õpetaja palus hallata sinu kontot kursusel {course}",
-    "protectedDeclineLeaves": "Kui keeldud, lahkud kursuselt {course}.",
     "managedByCourse": "Haldab {course}",
     "graduatedTitle": "Lõpetanud",
     "sessionFinished": "Liiga hilja! See tegevus on lõppenud.",
@@ -10093,5 +10091,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat ei paranda ega tõlgi sinu sõnumit. See annab sulle valikuid. Mõned on õiged ja mõned valed ning mõnikord on õigeid rohkem kui üks.",
     "translatingLabel": "Tõlkimine…",
     "contentByCreator": "Autor: {name}",
-    "turnPhoneUpright": "Pangea Chati kasutamiseks pööra telefon püstiasendisse"
+    "turnPhoneUpright": "Pangea Chati kasutamiseks pööra telefon püstiasendisse",
+    "protectedNowManages": "{course} haldab nüüd teie kontot",
+    "protectedNowManagesWho": "{teacher} tegi sellest kaitstud kursuse. Selle õpetajad otsustavad, mida saate väljaspool kursust teha, ja ainult nemad saavad teid lõpetada.",
+    "protectedAlsoManagedBy": "Teie kontot haldavad ka {courses}. Kui nende seaded erinevad, kehtib rangem."
 }

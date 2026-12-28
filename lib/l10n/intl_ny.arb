@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-27 12:49:40.198799",
+    "@@last_modified": "2026-12-28 13:37:36.205567",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Maphunzirowa alibe zochitika pakali pano",
     "practiceChooseAType": "Sankhani mtundu wochita kuti muyambe",
     "protectedUnavailable": "Izi sizikupezeka pakadali pano, yesaninso pambuyo pake.",
-    "protectedAskedToManage": "Mphunzitsi wanu wapempha kuti aziyang'anira akaunti yanu mu {course}",
-    "protectedDeclineLeaves": "Ngati mukana, muchoka mu {course}.",
     "managedByCourse": "Ikuyang'aniridwa ndi {course}",
     "graduatedTitle": "Wamaliza Maphunziro",
     "sessionFinished": "Kwachedwa! Ntchito iyi yatha.",
@@ -2746,5 +2744,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat sichingongolola kapena kumasulira uthenga wanu. Imakupatsani zosankha. Zina ndi zolondola ndipo zina ndi zolakwika, ndipo nthawi zina zoposa chimodzi zimakhala zolondola.",
     "translatingLabel": "Kumasulira…",
     "contentByCreator": "Wolemba {name}",
-    "turnPhoneUpright": "Imitsani foni yanu chilili kuti mugwiritse ntchito Pangea Chat"
+    "turnPhoneUpright": "Imitsani foni yanu chilili kuti mugwiritse ntchito Pangea Chat",
+    "protectedNowManages": "{course} tsopano ikuyang'anira akaunti yanu",
+    "protectedNowManagesWho": "{teacher} anapanga kosi yotetezedwa. Aphunzitsi ake amasankha zomwe mungachite kunja kwa kosi, ndipo ndi okhawo amene angakumalizitseni.",
+    "protectedAlsoManagedBy": "Akaunti yanu ikuyang'aniridwanso ndi {courses}. Ngati zokonda zawo zikusiyana, yovuta kwambiri ndi yomwe imagwira ntchito."
 }
