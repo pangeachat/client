@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -48,6 +49,7 @@ Future<List<InlineSpan>> _pumpSpans(
   ExampleMessageInfo info, {
   bool wordHelp = true,
   Set<String>? highlightWords,
+  TextStyle? style,
 }) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -57,6 +59,7 @@ Future<List<InlineSpan>> _pumpSpans(
           langCode: 'es',
           wordHelp: wordHelp,
           highlightWords: highlightWords,
+          style: style,
         ),
       ),
     ),
@@ -109,18 +112,57 @@ void main() {
   ) async {
     // The words are widgets among plain punctuation and spaces. Placed by
     // its box, the bold practised word sat lower than its sentence (#10339).
-    final spans = await _pumpSpans(tester, _info());
+    // A line taller than its font, as the bubble's is, so a word that lost
+    // its baseline and fell back to its box would sit off the text.
+    final spans = await _pumpSpans(
+      tester,
+      _info(),
+      style: const TextStyle(fontSize: 16, height: 1.5),
+    );
 
     for (final span in spans.whereType<WidgetSpan>()) {
       expect(span.alignment, PlaceholderAlignment.baseline);
       expect(span.baseline, TextBaseline.alphabetic);
     }
     // Each word's widget reports its text's baseline, so none falls back to
-    // its box: the practised word starts level with the others.
-    double top(String word) =>
-        tester.getTopLeft(find.text(word, findRichText: true)).dy;
-    expect(top('gato'), top('el'));
-    expect(top('gato'), top('come'));
+    // its box: every word starts level with the full stop, which is plain
+    // text of the sentence itself.
+    double glyphTop(RenderParagraph paragraph, int start, int end) => paragraph
+        .localToGlobal(
+          Offset(
+            0,
+            paragraph
+                .getBoxesForSelection(
+                  TextSelection(baseOffset: start, extentOffset: end),
+                )
+                .single
+                .top,
+          ),
+        )
+        .dy;
+    final sentence = tester.renderObject<RenderParagraph>(
+      find
+          .descendant(
+            of: find.byType(ExampleMessageWords),
+            matching: find.byType(RichText),
+          )
+          .first,
+    );
+    final end = sentence.text.toPlainText().length;
+    final textTop = glyphTop(sentence, end - 1, end);
+    for (final word in ['el', 'gato', 'come', 'pan']) {
+      expect(
+        glyphTop(
+          tester.renderObject<RenderParagraph>(
+            find.text(word, findRichText: true),
+          ),
+          0,
+          word.length,
+        ),
+        moreOrLessEquals(textTop),
+        reason: word,
+      );
+    }
   });
 
   testWidgets('a listening transcript highlights every word it asked for', (
