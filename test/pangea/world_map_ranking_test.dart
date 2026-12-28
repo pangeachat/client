@@ -689,15 +689,16 @@ void main() {
       expect(focused.midIds, {'p3', 'p0'});
     });
 
-    test('one objective with more pins than N never pushes the others off', () {
+    test('extra pins fill dot slots by score, never card or mid slots', () {
       // The phone row's shape: 1 card, 4 mid pins and 5 dots, so N = 10.
-      // loX's six pins all outscore the six other objectives' pins.
+      // loX's ten pins all outscore the six other objectives' pins, enough to
+      // fill N on their own.
       final pins = [
-        for (var i = 0; i < 6; i++) _card('x$i', refs: ['loX']),
+        for (var i = 0; i < 10; i++) _card('x$i', refs: ['loX']),
         for (var i = 0; i < 6; i++) _card('o$i', refs: ['lo$i']),
       ];
       final signals = {
-        for (var i = 0; i < 6; i++)
+        for (var i = 0; i < 10; i++)
           'x$i': const PinSignals(pinged: true, recency: 1.0),
         for (var i = 0; i < 6; i++) 'o$i': const PinSignals(),
       };
@@ -708,12 +709,31 @@ void main() {
         midBudget: 4,
         smallBudget: 5,
       );
-      // Every pin within the cap draws: loX's first two and all six others,
-      // so the cards and mid pins come from them, as they did before #10315.
-      const capped = ['x0', 'x1', 'o0', 'o1', 'o2', 'o3', 'o4', 'o5'];
-      expect(result.heavyCandidates, capped);
-      // loX's extra pins only fill what is left of N, as dots.
-      expect(result.ordered, [...capped, 'x2', 'x3']);
+      // The card and mid slots go to the best pins within the cap: loX's first
+      // two and the top three others, as they did before #10315.
+      const heavySlots = ['x0', 'x1', 'o0', 'o1', 'o2'];
+      expect(result.heavyCandidates, heavySlots);
+      // The five dot slots fill by score, so loX's extra pins draw ahead of
+      // the lower-scored pins within the cap.
+      expect(result.ordered, [...heavySlots, 'x2', 'x3', 'x4', 'x5', 'x6']);
+    });
+
+    test('with no card or mid slots, the focused pin still draws first', () {
+      final pins = [
+        for (var i = 0; i < 4; i++) _card('p$i', refs: ['lo$i']),
+      ];
+      final signals = {for (final p in pins) p.activityId: const PinSignals()};
+      // The narrowest row's shape: dots only, here N = 2.
+      final focused = rank(
+        pins,
+        signals,
+        largeBudget: 0,
+        midBudget: 0,
+        smallBudget: 2,
+        focusedId: 'p3',
+      );
+      expect(focused.ordered, ['p3', 'p0']);
+      expect(focused.heavyCandidates, ['p3', 'p0']);
     });
 
     test('a progressed pin past the cap keeps its trail slot', () {
