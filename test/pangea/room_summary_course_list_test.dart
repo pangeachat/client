@@ -12,7 +12,7 @@ import 'courses/course_missions_fixtures.dart';
 
 /// A course preview reads the course's own Can-Do list from the room preview,
 /// as synapse-pangea-chat returns it to someone who has not joined
-/// (client#9848): projected, and emptied unless a course admin sent it.
+/// (client#9848): projected, and emptied when the app could not read it.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -60,7 +60,7 @@ void main() {
     expect(rules.missions!.missions.first.note, 'Lesson 6');
   });
 
-  test('an emptied list (a non-admin sent it, it could not be read, or it '
+  test('an emptied list (it could not be read, or it '
       "was cleared) is no list, so the preview shows none of the quest's "
       '(#9828)', () {
     final summary = parse({PangeaEventTypes.courseMissions: state(const {})});

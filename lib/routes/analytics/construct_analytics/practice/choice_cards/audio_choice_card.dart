@@ -56,12 +56,12 @@ class AudioChoiceCard extends StatelessWidget {
                   // no audio control here in any case.
                   roomId: null,
                   textOnly: true,
+                  // Upright, medium weight and full-strength ink: small
+                  // italic text with tone marks was hard to read on a fill.
                   style: theme.textTheme.bodySmall?.copyWith(
-                    fontStyle: FontStyle.italic,
-                    color: theme.textTheme.bodySmall?.color?.withValues(
-                      alpha: 0.7,
-                    ),
-                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: theme.colorScheme.onSurface,
+                    fontSize: 15,
                   ),
                   maxLines: 1,
                 ),

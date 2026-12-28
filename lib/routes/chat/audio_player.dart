@@ -42,6 +42,11 @@ class AudioPlayerWidget extends StatefulWidget {
   final bool enableClicks;
   final AudioPlaybackSpeedController? playbackSpeedController;
 
+  /// Shows the clip's length throughout. By default the time shown becomes the
+  /// elapsed time as soon as playback starts, which on an [autoplay] player
+  /// means the length is never seen. The waveform still shows the progress.
+  final bool alwaysShowLength;
+
   /// Which kind of listening a playback through THIS instance is, or null to
   /// measure nothing.
   ///
@@ -81,6 +86,7 @@ class AudioPlayerWidget extends StatefulWidget {
     this.autoplay = false,
     this.enableClicks = true,
     this.playbackSpeedController,
+    this.alwaysShowLength = false,
     this.listeningCategory,
     this.exposure = const ListeningExposureDeclaration.exempt(
       "not a timeline voice message, or no usable transcript",
@@ -678,9 +684,16 @@ class AudioPlayerState extends State<AudioPlayerWidget> {
                   (currentPosition / maxPosition) *
                   AudioPlayerWidget.wavesCount;
 
-              final statusText = audioPlayer == null
-                  ? _durationString ?? '00:00'
+              // #Pangea
+              // final statusText = audioPlayer == null
+              //     ? _durationString ?? '00:00'
+              //     : audioPlayer.position.minuteSecondString;
+              final length =
+                  _durationString ?? audioPlayer?.duration?.minuteSecondString;
+              final statusText = audioPlayer == null || widget.alwaysShowLength
+                  ? length ?? '00:00'
                   : audioPlayer.position.minuteSecondString;
+              // Pangea#
               return Padding(
                 padding: const EdgeInsets.all(12.0),
                 child: Column(
