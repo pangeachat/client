@@ -180,6 +180,20 @@ void main() {
     );
   });
 
+  testWidgets('the first star starts at the text edge, either direction', (
+    tester,
+  ) async {
+    await pump(tester);
+    Rect drawn() => tester.getRect(
+      find.descendant(of: star(1), matching: find.byType(RoundedMark)),
+    );
+    expect(drawn().left, moreOrLessEquals(0, epsilon: 0.5));
+
+    await pump(tester, textDirection: TextDirection.rtl);
+    final edge = tester.getRect(find.byType(ObjectiveStarRow)).right;
+    expect(drawn().right, moreOrLessEquals(edge, epsilon: 0.5));
+  });
+
   testWidgets('collapsed, the name follows the device text size', (
     tester,
   ) async {
@@ -300,8 +314,11 @@ void main() {
             textDirection: textDirection,
           );
           final picked = tester.getRect(star(selected));
-          expect(picked.left, greaterThanOrEqualTo(0.0));
-          expect(picked.right, lessThanOrEqualTo(320.0));
+          // The row starts a slot's inset before its edge, into the page's
+          // own margin, so the first star lines up with the text.
+          const inset = (ObjectiveStarRow.slotWidth - ObjectiveStar.size) / 2;
+          expect(picked.left, greaterThanOrEqualTo(-inset));
+          expect(picked.right, lessThanOrEqualTo(320.0 + inset));
           for (final arrow
               in find.byType(ObjectiveSectionScrollArrow).evaluate()) {
             final strip = tester.getRect(find.byWidget(arrow.widget));

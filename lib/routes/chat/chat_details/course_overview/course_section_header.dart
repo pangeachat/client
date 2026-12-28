@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:fluffychat/config/themes.dart';
-
 /// A course-page section title row — sections are divided by [Divider]s (the
 /// settings-page convention), each headed by this: the section's [icon], its
 /// title, and the section's [actions].
@@ -12,9 +10,8 @@ import 'package:fluffychat/config/themes.dart';
 ///
 /// The action row holds the section's "See all" ([CourseSectionButton]) and,
 /// before it, any shortcut the section offers ([CourseSectionShortcut]:
-/// create a chat, invite a member). On a narrow screen the actions always sit
-/// under the title, so every section matches; on a wide screen they sit at the
-/// end of the title's line and wrap under it when they don't fit (#9492).
+/// create a chat). On every width the actions sit at the end of the title's
+/// line and wrap under it only when they don't fit.
 class CourseSectionHeader extends StatelessWidget {
   final String title;
   final IconData? icon;
@@ -60,19 +57,13 @@ class CourseSectionHeader extends StatelessWidget {
     );
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4.0),
-      child: FluffyThemes.isColumnMode(context)
-          ? Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: _spacing,
-              runSpacing: _spacing,
-              children: [titleRow, if (actions.isNotEmpty) actionRow],
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: _spacing,
-              children: [titleRow, if (actions.isNotEmpty) actionRow],
-            ),
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: _spacing,
+        runSpacing: _spacing,
+        children: [titleRow, if (actions.isNotEmpty) actionRow],
+      ),
     );
   }
 }

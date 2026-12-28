@@ -7,6 +7,7 @@ import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/pangea/common/widgets/bold_tonal_button.dart';
+import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_pacing.dart';
@@ -116,39 +117,16 @@ class MissionCard extends StatelessWidget {
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (onPrevious == null && onNext == null)
-          statement
-        else
-          Row(
-            children: [
-              _StepArrow(
-                shape: RoundedMarkShape.back,
-                label: l10n.previous,
-                onTap: onPrevious,
-              ),
-              Expanded(child: statement),
-              _StepArrow(
-                shape: RoundedMarkShape.forward,
-                label: l10n.next,
-                onTap: onNext,
-              ),
-            ],
-          ),
-        // The teacher's due date and note, here so they are never behind
-        // "See full course plan" (#9559).
-        if (dueAt != null) ...[
-          const SizedBox(height: 4.0),
-          Center(
-            child: MissionDueChip(
-              dueAt: dueAt,
-              timeZone: group.pacing?.timeZone,
-            ),
-          ),
-        ],
-        if (note != null && note.isNotEmpty) ...[
-          const SizedBox(height: 6.0),
-          MissionNoteLine(note: note, centered: true),
-        ],
+        _StatementAndNote(
+          // Another Can-Do's note starts closed.
+          key: ValueKey(group.objective.id),
+          statement: statement,
+          onPrevious: onPrevious,
+          onNext: onNext,
+          dueAt: dueAt,
+          timeZone: group.pacing?.timeZone,
+          note: note,
+        ),
         const SizedBox(height: 4.0),
         if (otherLanguageName != null)
           _SwitchLanguageLine(
@@ -204,6 +182,100 @@ class MissionCard extends StatelessWidget {
           ],
         ),
         if (activities != null) ...[const SizedBox(height: 8.0), activities],
+      ],
+    );
+  }
+}
+
+/// The statement between its arrows, the teacher's due date, and the note
+/// behind a small icon beside the statement: most notes restate the Can-Do,
+/// so the note takes a line only when the learner asks for it. The full
+/// course plan shows every note.
+class _StatementAndNote extends StatefulWidget {
+  final Widget statement;
+  final VoidCallback? onPrevious;
+  final VoidCallback? onNext;
+  final DateTime? dueAt;
+  final String? timeZone;
+  final String? note;
+
+  const _StatementAndNote({
+    super.key,
+    required this.statement,
+    required this.onPrevious,
+    required this.onNext,
+    required this.dueAt,
+    required this.timeZone,
+    required this.note,
+  });
+
+  @override
+  State<_StatementAndNote> createState() => _StatementAndNoteState();
+}
+
+class _StatementAndNoteState extends State<_StatementAndNote> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final theme = Theme.of(context);
+    final note = widget.note;
+    final hasNote = note != null && note.isNotEmpty;
+    final dueAt = widget.dueAt;
+    final titled = !hasNote
+        ? widget.statement
+        : Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(child: widget.statement),
+              Semantics(
+                expanded: _open,
+                child: IconButton(
+                  tooltip: l10n.details,
+                  visualDensity: VisualDensity.compact,
+                  iconSize: 18.0,
+                  isSelected: _open,
+                  color: _open
+                      ? theme.colorScheme.primary
+                      : theme.colorScheme.onSurfaceVariant,
+                  icon: const Icon(Icons.notes),
+                  onPressed: () => setState(() => _open = !_open),
+                ),
+              ),
+            ],
+          );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (widget.onPrevious == null && widget.onNext == null)
+          titled
+        else
+          Row(
+            children: [
+              _StepArrow(
+                shape: RoundedMarkShape.back,
+                label: l10n.previous,
+                onTap: widget.onPrevious,
+              ),
+              Expanded(child: titled),
+              _StepArrow(
+                shape: RoundedMarkShape.forward,
+                label: l10n.next,
+                onTap: widget.onNext,
+              ),
+            ],
+          ),
+        if (dueAt != null) ...[
+          const SizedBox(height: 4.0),
+          Center(
+            child: MissionDueChip(dueAt: dueAt, timeZone: widget.timeZone),
+          ),
+        ],
+        if (hasNote && _open) ...[
+          const SizedBox(height: 6.0),
+          MissionNoteLine(note: note, centered: true),
+        ],
       ],
     );
   }
@@ -289,9 +361,11 @@ class _MissionXpMeter extends StatelessWidget {
           message: lines.join('\n'),
           child: onTap == null
               ? bar
-              : InkWell(
-                  onTap: onTap,
-                  borderRadius: const BorderRadius.all(Radius.circular(12.0)),
+              : FocusRingTapTarget(
+                  onTap: onTap!,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(12.0)),
+                  ),
                   child: bar,
                 ),
         ),
@@ -358,9 +432,11 @@ class _SwitchLanguageLine extends StatelessWidget {
     return Center(
       child: Semantics(
         button: true,
-        child: InkWell(
+        child: FocusRingTapTarget(
           onTap: onTap,
-          borderRadius: const BorderRadius.all(Radius.circular(8.0)),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(8.0)),
+          ),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 4.0),
             child: Row(
@@ -416,9 +492,11 @@ class _MissionLink extends StatelessWidget {
     if (onTap == null) return content;
     return Semantics(
       link: true,
-      child: InkWell(
+      child: FocusRingTapTarget(
         onTap: onTap,
-        borderRadius: const BorderRadius.all(Radius.circular(10.0)),
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(10.0)),
+        ),
         child: content,
       ),
     );

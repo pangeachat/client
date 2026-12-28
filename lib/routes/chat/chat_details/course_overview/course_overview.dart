@@ -10,6 +10,7 @@ import 'package:fluffychat/features/navigation/panel_entry_intent.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_catch_up.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_chats_preview.dart';
@@ -176,7 +177,10 @@ class _CourseOverviewState extends State<CourseOverview> {
                   // both, and the line crowded the top of the page. No
                   // activity count (#9390): beside the star total below it
                   // read as a completion requirement.
-                  if (room.topic.isNotEmpty)
+                  // It helps someone decide whether to join, so it leads only
+                  // until then; a member finds it in More.
+                  if (room.topic.isNotEmpty &&
+                      room.membership != Membership.join)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 12.0),
                       child: ExpandableText(
@@ -301,7 +305,6 @@ class _CourseOverviewState extends State<CourseOverview> {
                     room: room,
                     onShowAll: () =>
                         _openSubpage(SpaceSettingsTabs.participants),
-                    onInvite: widget.onInvite,
                   ),
                 ],
               ),
@@ -329,16 +332,35 @@ class _CourseOverviewState extends State<CourseOverview> {
                         ),
                     ],
                   ),
-                  // Who made the course leads the section's contents: it is
-                  // the one line here that describes the course rather than
-                  // offering a control over it, and it is deliberately NOT at
-                  // the top of the page under the teacher's own description
-                  // (#8819). Blank for a course whose quest records no owner
-                  // — never Pangea's name over someone else's work.
+                  // Invite leads More, as a labelled row.
+                  if (room.canInviteMembers)
+                    CourseSettingsButtonList(
+                      buttons: [
+                        ButtonDetails(
+                          title: L10n.of(context).invite,
+                          icon: const Icon(Icons.person_add_outlined),
+                          onPressed: widget.onInvite,
+                        ),
+                      ],
+                    ),
+                  // Who made the course, then what its teacher says about it:
+                  // the lines here that describe the course rather than offer
+                  // a control over it (#8819). Blank for a course whose quest
+                  // records no owner, never Pangea's name over someone else's
+                  // work.
                   CourseCreatorRow(
                     questLoader:
                         widget.controller.objectivesProvider.questLoader,
                   ),
+                  if (room.topic.isNotEmpty &&
+                      room.membership == Membership.join)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8.0),
+                      child: ExpandableText(
+                        room.topic,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ),
                   // Only the settings this user can act on show inline; the
                   // full list, grayed-out rows included, lives on the All
                   // settings subpage.

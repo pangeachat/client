@@ -188,14 +188,14 @@ class SpaceDetailsHeader extends StatelessWidget {
         ),
       );
     }
-    // On wide the card's one control — the chevron — rides the trailing
-    // edge after the actions, in the open card and the context bar alike,
-    // so the control stays put while the card grows and shrinks (#8866).
-    // Narrow keeps it leading, where every other cavity surface's control
-    // sits (routing.instructions.md → Closing a panel).
-    final trailingClose = FluffyThemes.isColumnMode(context);
+    // The card's one control, the chevron, rides the trailing edge after the
+    // actions on every width, in the open card and the context bar alike, so
+    // the control stays put while the card grows and shrinks (#8866).
+    final wide = FluffyThemes.isColumnMode(context);
     final header = PanelHeader(
-      leading: trailingClose ? null : leading,
+      // On narrow an empty leading starts the title at the sections' edge, level with the description and the
+      // stars; wide keeps the header's own content inset (#8866).
+      leading: wide ? null : const SizedBox.shrink(),
       title: room.getLocalizedDisplayname(MatrixLocals(L10n.of(context))),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
@@ -206,7 +206,7 @@ class SpaceDetailsHeader extends StatelessWidget {
             room: room,
             objectivesProvider: controller.objectivesProvider,
           ),
-          if (trailingClose) leading,
+          leading,
         ],
       ),
     );
@@ -219,7 +219,7 @@ class SpaceDetailsHeader extends StatelessWidget {
     // tree gains no second "Collapse" node; the actions and the chevron are
     // descendants, so they keep winning their own taps.
     final closeControl = controller.widget.embeddedCloseButton;
-    if (!trailingClose || closeControl is! LeftPanelCloseButton) return header;
+    if (!wide || closeControl is! LeftPanelCloseButton) return header;
     return InkWell(
       onTap: () => closeControl.collapseToBar(context),
       excludeFromSemantics: true,

@@ -4,11 +4,9 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
-import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/spaces/load_participants_builder.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_button.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_header.dart';
-import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_shortcut.dart';
 import 'package:fluffychat/routes/chat/chat_details/participant_card.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 
@@ -28,9 +26,6 @@ class CourseParticipantsPreview extends StatelessWidget {
   /// Opens the section's full subpage.
   final VoidCallback onShowAll;
 
-  /// Opens the invite flow.
-  final VoidCallback onInvite;
-
   static const int maxParticipants = 8;
 
   static const double _spacing = 8.0;
@@ -38,7 +33,6 @@ class CourseParticipantsPreview extends StatelessWidget {
   const CourseParticipantsPreview({
     required this.room,
     required this.onShowAll,
-    required this.onInvite,
     super.key,
   });
 
@@ -72,13 +66,6 @@ class CourseParticipantsPreview extends StatelessWidget {
                   title: title,
                   icon: Icons.group_outlined,
                   actions: [
-                    if (room.canInviteMembers)
-                      CourseSectionShortcut(
-                        icon: Icons.person_add_outlined,
-                        label: l10n.invite,
-                        showLabel: false,
-                        onPressed: onInvite,
-                      ),
                     if (subpageHasMore)
                       CourseSectionButton(section: title, onPressed: onShowAll),
                   ],

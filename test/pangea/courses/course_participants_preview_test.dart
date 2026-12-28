@@ -153,10 +153,7 @@ void main() {
     return room;
   }
 
-  var onInviteCalls = 0;
-
   Future<void> pumpPreview(WidgetTester tester, Room room) async {
-    onInviteCalls = 0;
     cacheMemberPresence(room);
     await tester.pumpWidget(
       TestMatrix(
@@ -170,11 +167,7 @@ void main() {
             body: SingleChildScrollView(
               child: SizedBox(
                 width: width,
-                child: CourseParticipantsPreview(
-                  room: room,
-                  onShowAll: () {},
-                  onInvite: () => onInviteCalls++,
-                ),
+                child: CourseParticipantsPreview(room: room, onShowAll: () {}),
               ),
             ),
           ),
@@ -183,10 +176,6 @@ void main() {
     );
     await settle(tester, find.byType(CourseParticipantsPreview));
   }
-
-  /// The invite control is icon-only, so it is found by its tooltip — which
-  /// is also its accessible name.
-  Finder inviteShortcut() => find.byTooltip('Invite');
 
   List<ParticipantCard> cards(WidgetTester tester) =>
       tester.widgetList<ParticipantCard>(find.byType(ParticipantCard)).toList();
@@ -205,7 +194,6 @@ void main() {
     expect(find.byType(CourseMemberStats), findsNothing);
     expect(find.text('Admin'), findsOneWidget);
     expect(find.text('Participants'), findsOneWidget);
-    expect(inviteShortcut(), findsOneWidget);
     expect(find.text('See all'), findsNothing);
   });
 
@@ -226,31 +214,18 @@ void main() {
     expect(find.text('See all'), findsOneWidget);
   });
 
-  testWidgets('the header invite shortcut opens the invite flow', (
-    tester,
-  ) async {
-    await pumpPreview(tester, courseRoom(members: 1));
-
-    await tester.tap(inviteShortcut());
-    await tester.pumpAndSettle();
-    expect(onInviteCalls, 1);
-  });
-
   // CLIENT-F0M / F1F (#9806). The course page still builds through a sign-out
-  // (#9019), and the SDK's `canInvite` needs `client.userID!`.
-  testWidgets('after a sign-out the preview rebuilds without invite', (
-    tester,
-  ) async {
+  // (#9019).
+  testWidgets('after a sign-out the preview still builds', (tester) async {
     final room = courseRoom(members: 2);
     await pumpPreview(tester, room);
-    expect(inviteShortcut(), findsOneWidget, reason: 'precondition');
+    expect(cards(tester), isNotEmpty, reason: 'precondition');
 
     await tester.runAsync(client.clear);
     expect(client.userID, isNull, reason: 'precondition');
     await pumpPreview(tester, room);
 
     expect(tester.takeException(), isNull);
-    expect(inviteShortcut(), findsNothing);
   });
 
   testWidgets('the bot is not listed', (tester) async {

@@ -14,6 +14,7 @@ import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/bold_tonal_button.dart';
+import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_pacing.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_play_button.dart';
@@ -234,9 +235,8 @@ void main() {
     expect(find.byType(RoundedMark), findsNothing);
   });
 
-  testWidgets('the teacher\'s date and note sit under the statement', (
-    tester,
-  ) async {
+  testWidgets('the teacher\'s date sits under the statement, with the note '
+      'behind its icon', (tester) async {
     await pump(
       tester,
       onPlay: () {},
@@ -246,6 +246,15 @@ void main() {
         timeZone: 'America/New_York',
       ),
     );
+    expect(find.text('Lesson 6'), findsNothing);
+    final noteIcon = find.byTooltip('Details');
+    expect(
+      tester.getRect(noteIcon).left,
+      greaterThanOrEqualTo(tester.getRect(find.text('Can greet.')).right),
+    );
+    await tester.tap(noteIcon);
+    await tester.pumpAndSettle();
+
     final statement = tester.getRect(find.text('Can greet.'));
     final due = tester.getRect(find.byType(MissionDueChip));
     final note = tester.getRect(find.text('Lesson 6'));
@@ -253,6 +262,23 @@ void main() {
     expect(due.top, greaterThanOrEqualTo(statement.bottom));
     expect(note.top, greaterThanOrEqualTo(due.bottom));
     expect(bar.top, greaterThanOrEqualTo(note.bottom));
+
+    await tester.tap(noteIcon);
+    await tester.pumpAndSettle();
+    expect(find.text('Lesson 6'), findsNothing);
+  });
+
+  testWidgets('no note, no note icon', (tester) async {
+    await pump(tester, onPlay: () {});
+    expect(find.byIcon(Icons.notes), findsNothing);
+  });
+
+  testWidgets('each link in the card shows the keyboard focus ring', (
+    tester,
+  ) async {
+    await pump(tester, onPlay: () {}, onDetails: () {});
+    // The statement and the bar.
+    expect(find.byType(FocusRingTapTarget), findsNWidgets(2));
   });
 
   // client#10086: the best XP the learner has had decides it.

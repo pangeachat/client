@@ -201,7 +201,7 @@ class _ObjectiveStarRowState extends State<ObjectiveStarRow> {
     // its edge and exists only while the row can still move that way — never a
     // hidden-but-present arrow, whose semantics node would swallow taps meant
     // for the star beneath it on web.
-    final row = Stack(
+    final stars = Stack(
       children: [
         NotificationListener<ScrollMetricsNotification>(
           onNotification: (_) {
@@ -247,6 +247,16 @@ class _ObjectiveStarRowState extends State<ObjectiveStarRow> {
             ),
           ),
       ],
+    );
+    // A star is centred in a wider slot, so the first one would stand in from
+    // the text edge the row starts at; pull the row back by that inset.
+    const inset = (ObjectiveStarRow.slotWidth - ObjectiveStar.size) / 2.0;
+    final row = Transform.translate(
+      offset: Offset(
+        Directionality.of(context) == TextDirection.rtl ? inset : -inset,
+        0,
+      ),
+      child: stars,
     );
     if (!widget.collapsed) return row;
     final shown = widget.items.firstWhereOrNull((item) => item.selected);
