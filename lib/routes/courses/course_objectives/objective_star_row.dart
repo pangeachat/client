@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:collection/collection.dart';
 
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_section_scroll_arrow.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_star.dart';
 
@@ -245,10 +246,10 @@ class _ObjectiveStarRowState extends State<ObjectiveStarRow> {
               : ExcludeSemantics(
                   child: MediaQuery.withClampedTextScaling(
                     maxScaleFactor: 1.3,
-                    child: Text(
+                    child: TranslatingTitle(
                       shown.statement,
+                      translating: shown.translating,
                       maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelLarge?.copyWith(
                         fontWeight: FontWeight.w700,
                         height: 1.2,
