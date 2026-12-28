@@ -164,6 +164,10 @@ class _BotCallPanel extends StatelessWidget {
   }
 
   static const double _fullAvatar = 140;
+
+  /// Between the face and the words under it. Small, because the avatar's
+  /// square already holds about 18 clear below the face's ring at full size.
+  static const double _faceGap = 2;
   static const double _statusGap = 14;
 
   /// The least clear space above and below the hint.
@@ -176,7 +180,7 @@ class _BotCallPanel extends StatelessWidget {
     final spare =
         room -
         _fullAvatar -
-        CallPanel.avatarGap -
+        _faceGap -
         textBlock -
         _hintGap * 2 -
         _BotCallHint.minHeightOf(context);
@@ -313,16 +317,14 @@ class _BotCallPanel extends StatelessWidget {
               Flexible(
                 child: LayoutBuilder(
                   builder: (context, box) {
-                    final room = box.maxHeight - CallPanel.avatarGap;
+                    final room = box.maxHeight - _faceGap;
                     if (room < CallPanel.minAvatar) {
                       return SizedBox(
                         height: inWords ? 0 : min(textBlock, box.maxHeight),
                       );
                     }
                     return Padding(
-                      padding: const EdgeInsets.only(
-                        bottom: CallPanel.avatarGap,
-                      ),
+                      padding: const EdgeInsets.only(bottom: _faceGap),
                       child: BotCallAvatar(
                         size: min(room, _fullAvatar),
                         phase: _phase(),
