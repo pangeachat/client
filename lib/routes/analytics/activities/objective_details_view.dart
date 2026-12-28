@@ -57,9 +57,19 @@ class ObjectiveDetailsView extends StatefulWidget {
 }
 
 class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
-  late final Future<List<CourseMissions>> _courses = CourseMissions.load(
-    Matrix.of(context).client,
-  );
+  late final CourseMissionsLoader _courses;
+
+  @override
+  void initState() {
+    super.initState();
+    _courses = CourseMissionsLoader(Matrix.of(context).client);
+  }
+
+  @override
+  void dispose() {
+    _courses.dispose();
+    super.dispose();
+  }
 
   /// [ObjectiveDetailsView.missionId]'s course and group: the course it was
   /// opened from ([ObjectiveDetailsView.courseId]) when that course carries
@@ -89,17 +99,17 @@ class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final theme = Theme.of(context);
-    return FutureBuilder(
-      future: _courses,
+    return ValueListenableBuilder(
+      valueListenable: _courses,
       // Re-read on every resolution: a language switch re-resolves, which is
       // what turns the other-language notice into the page.
-      builder: (context, snapshot) => ListenableBuilder(
+      builder: (context, courses, _) => ListenableBuilder(
         listenable: Listenable.merge([
           QuestObjectivesLoader.sharedProgression,
           MissionXpCache.instance,
         ]),
         builder: (context, _) {
-          final found = snapshot.hasData ? _find(snapshot.data!) : null;
+          final found = courses == null ? null : _find(courses);
           final inLanguage =
               found != null &&
               CourseLanguageScope.courseInTargetLanguage(found.course.room);
@@ -152,7 +162,7 @@ class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
                   .activityAnalyticsStream
                   .stream,
               builder: (context, _) {
-                if (!snapshot.hasData) {
+                if (courses == null) {
                   return const Center(
                     child: CircularProgressIndicator.adaptive(),
                   );
@@ -172,7 +182,7 @@ class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
                   return _OtherLanguageNotice(room: found.course.room);
                 }
                 return _ObjectiveDetailsBody(
-                  courses: snapshot.data!,
+                  courses: courses,
                   course: found.course,
                   group: found.group,
                   progression: QuestObjectivesLoader.sharedProgression.value,
@@ -328,6 +338,7 @@ class _ObjectiveDetailsBody extends StatelessWidget {
     final progress = progression.forCourse(course.room.id)?.rollup[missionId];
     final hero = ObjectiveHero(
       statement: group.objective.objective,
+      translating: group.translating,
       progress: progress,
       stars: progression.stars.starsOf(missionId),
       skillXp: progression.totals.splitOf(
