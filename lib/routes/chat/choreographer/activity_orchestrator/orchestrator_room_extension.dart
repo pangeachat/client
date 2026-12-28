@@ -122,6 +122,28 @@ extension OrchestratorRoomExtension on Room {
     return goals.fold(0, (xp, goal) => xp + _goalXpOwed(awarded, key, goal).xp);
   }
 
+  /// What each of the learner's own goals has paid in part, by goal id: only
+  /// goals not yet earned, since an earned goal's progress leaves the state.
+  /// Whoever celebrates an earned goal reads this beforehand to know what
+  /// earning it adds ([goalXpOnEarning]).
+  Map<String, int> get ownGoalXpPaidInPart {
+    final key = ownAwardKey;
+    final goals = ownRole?.allGoals;
+    if (key == null || goals == null) return const {};
+    final awarded = orchestratorAwardedGoals;
+    return {
+      for (final goal in goals)
+        if (awarded.awardedIdForRole(key, goal.id, goalSlug: goal.goalSlug) ==
+            null)
+          goal.id: _goalXpOwed(awarded, key, goal).xp,
+    };
+  }
+
+  /// What earning a goal adds to the session's XP when [paidInPart] of it was
+  /// already paid as it filled: the rest of [goalXp].
+  int goalXpOnEarning(int paidInPart) =>
+      (goalXp - paidInPart).clamp(0, goalXp).toInt();
+
   /// What [goal] has paid [key] so far, the id its records go under, and how
   /// far along it is when not yet earned.
   ({int xp, String goalId, int? part}) _goalXpOwed(

@@ -169,7 +169,9 @@ class LevelAnalyticsDetailsContent extends StatelessWidget {
                                               earned: use.part == null,
                                               level: use.part == null
                                                   ? null
-                                                  : GoalDiamond.levelFor(0.5),
+                                                  : GoalDiamond.levelFor(
+                                                      use.part! / 100,
+                                                    ),
                                               size: 24.0,
                                             )
                                           : Icon(use.useType.icon),

@@ -910,7 +910,15 @@ class ChatController extends State<ChatPageWithRoom>
   /// that earned it, as before.
   static const bool _celebrateGoalAtDiamond = true;
 
-  /// Bursts what the goals paid: outward from the header's diamonds, or,
+  /// What each of the learner's unearned goals had paid in part when last
+  /// seen, by goal id. Kept because an earned goal's progress has already
+  /// left the room's state by the time it is celebrated.
+  final Map<String, int> _goalXpPaidInPart = {};
+
+  void _onGoalProgress() => _goalXpPaidInPart.addAll(room.ownGoalXpPaidInPart);
+
+  /// Bursts what earning the goals paid, which is less than a goal's whole
+  /// XP when some was paid as it filled: outward from the header's diamonds, or,
   /// with [_celebrateGoalAtDiamond] off, on the learner's own message that
   /// earned them (#9929). There, with no such message in view (a goal
   /// awarded at the summary or during a call, or judged on someone else's
@@ -922,7 +930,7 @@ class ChatController extends State<ChatPageWithRoom>
       for (final goal in goals) {
         PointsGainedAnimation.show(
           ActivitySessionConstants.goalMenuStarTargetId(goal.id),
-          room.goalXp,
+          room.goalXpOnEarning(_goalXpPaidInPart[goal.id] ?? 0),
           tag: 'goal_points',
           outward: true,
         );
@@ -1204,6 +1212,11 @@ class ChatController extends State<ChatPageWithRoom>
         .goalCompletionStream
         .stream
         .listen(_goalCompletionListener);
+
+    choreographer.orchestratorController.awardedGoalsVersion.addListener(
+      _onGoalProgress,
+    );
+    _onGoalProgress();
 
     final hint = choreographer.orchestratorController.hint;
     hint.addListener(_onGoalHint);
@@ -1557,6 +1570,9 @@ class ChatController extends State<ChatPageWithRoom>
       _activityConfettiListener,
     );
     choreographer.orchestratorController.hint.removeListener(_onGoalHint);
+    choreographer.orchestratorController.awardedGoalsVersion.removeListener(
+      _onGoalProgress,
+    );
     choreographer.dispose();
     activityController.dispose();
     readAloudController.dispose();

@@ -64,9 +64,12 @@ class _FakeAnalyticsService implements AnalyticsDataService {
   late final AnalyticsUpdateDispatcher updateDispatcher =
       AnalyticsUpdateDispatcher(this);
 
-  /// What the learner holds: nothing, so each test sees what would be written.
+  /// What the learner holds: nothing unless a test adds to it, so each test
+  /// sees what would be written.
+  final List<GoalRecord> held = [];
+
   @override
-  Future<List<GoalRecord>> getGoalRecords(String language) async => [];
+  Future<List<GoalRecord>> getGoalRecords(String language) async => held;
 
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
@@ -206,6 +209,76 @@ void main() {
       'goal:$testSessionRoomId:slug-1',
       'goal:$testSessionRoomId:slug-2',
     ]);
+  });
+
+  // .github#1098: a goal pays in part as it fills, and the rest on earning.
+  test('a goal part-filled is paid that part, and earning it pays only the '
+      'rest', () async {
+    final client = await getTestClient(name: 'autosave-goal-parts');
+    addTearDown(client.dispose);
+    final updates = _FakeUpdateService();
+    final analytics = _FakeAnalyticsService(updates);
+    final service = ActivityAutoSaveService(
+      client: client,
+      analyticsService: analytics,
+    );
+    addTearDown(service.dispose);
+    final room = activitySessionRoom(
+      client,
+      roles: {'r1': ActivityRoleModel(id: 'r1', userId: userId, role: 'Fan')},
+      saved: {'goal_xp': 100},
+    );
+    client.rooms.add(room);
+    await service.start();
+    await pumpEventQueue();
+
+    var minute = 0;
+    Future<void> state(Map<String, dynamic> content) async {
+      room.setState(
+        activitySessionStateEvent(
+          room,
+          type: PangeaEventTypes.orchestratorAwardedGoals,
+          content: content,
+          originServerTs: DateTime.utc(2026, 12, 28, 14, minute++),
+        ),
+      );
+      await pumpEventQueue();
+      // What was written is now what the learner holds.
+      analytics.held
+        ..clear()
+        ..addAll(updates.goalRecords.expand((records) => records));
+    }
+
+    Map<String, dynamic> filled(int done) => {
+      'awards': <String, dynamic>{},
+      'progress': {
+        'r1': {
+          'slug-1': {'done': done, 'total': 100, 'hint': ''},
+        },
+      },
+    };
+    List<(String?, int)> recorded() => [
+      for (final record in updates.goalRecords.expand((records) => records))
+        (record.id, record.xp),
+    ];
+
+    await state(filled(40));
+    expect(recorded(), [('goal:$testSessionRoomId:slug-1:part:40', 40)]);
+
+    // The same fill seen again pays nothing more.
+    await state(filled(40));
+    expect(recorded(), hasLength(1));
+
+    await state(filled(64));
+    expect(recorded().last, ('goal:$testSessionRoomId:slug-1:part:64', 24));
+
+    await state({
+      'awards': {
+        'r1': ['slug-1'],
+      },
+    });
+    expect(recorded().last, ('goal:$testSessionRoomId:slug-1', 36));
+    expect(GoalRecord.xpOf(analytics.held), 100);
   });
 
   test('a goal awarded on a saved session recounts course progress', () async {
