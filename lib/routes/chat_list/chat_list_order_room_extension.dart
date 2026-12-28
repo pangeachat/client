@@ -9,25 +9,29 @@ extension ChatListOrderRoomExtension on Room {
       notificationCount == 0 || pushRuleState != PushRuleState.notify
       ? 0
       : notificationCount;
+}
 
-  /// Orders this room against [other] in the Chats list
-  /// (attention-badges.instructions.md, "The Chats list"): the SDK's room
-  /// order, with unread chats ahead of read ones inside a tier.
+extension ChatListOrderRoomsExtension on List<Room> {
+  /// Sorts into the Chats list's order (attention-badges.instructions.md,
+  /// "The Chats list"): the SDK's room order, with unread chats ahead of
+  /// read ones inside a tier.
   ///
   /// Not done with `pinUnreadRooms` on the client: `Client.rooms` is read in
   /// order all over the app (the phone bar's course shortcut, the course a
   /// session invite goes through, the share picker), and each would follow
   /// whichever room last got a notification (#10325).
-  int compareInChatList(Room other) {
-    final sameTier =
-        (membership == Membership.invite) ==
-            (other.membership == Membership.invite) &&
-        isFavourite == other.isFavourite;
-    final unread = chatListUnreadCount;
-    final otherUnread = other.chatListUnreadCount;
-    if (sameTier && unread != otherUnread) {
-      return otherUnread.compareTo(unread);
-    }
-    return client.sortRoomsBy(this, other);
+  void sortForChatList() {
+    // Read once per room: the mute check rebuilds the push rules from JSON.
+    final unread = {for (final room in this) room: room.chatListUnreadCount};
+    sort((a, b) {
+      final sameTier =
+          (a.membership == Membership.invite) ==
+              (b.membership == Membership.invite) &&
+          a.isFavourite == b.isFavourite;
+      final unreadA = unread[a] ?? 0;
+      final unreadB = unread[b] ?? 0;
+      if (sameTier && unreadA != unreadB) return unreadB.compareTo(unreadA);
+      return a.client.sortRoomsBy(a, b);
+    });
   }
 }

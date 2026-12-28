@@ -234,7 +234,7 @@ class ChatListController extends State<ChatList>
       Matrix.of(
           context,
         ).client.rooms.where(getRoomFilterByActiveFilter(activeFilter)).toList()
-        ..sort((a, b) => a.compareInChatList(b));
+        ..sortForChatList();
 
   @override
   ValueListenable<bool>? get searchFieldVisibility =>

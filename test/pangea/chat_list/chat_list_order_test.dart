@@ -51,8 +51,7 @@ void main() {
     return room;
   }
 
-  List<Room> ordered() =>
-      client.rooms.toList()..sort((a, b) => a.compareInChatList(b));
+  List<Room> ordered() => client.rooms.toList()..sortForChatList();
 
   setUp(() async {
     client = await getTestClient();
@@ -124,22 +123,25 @@ void main() {
     expect(ordered(), client.rooms.toList()..sort(client.sortRoomsBy));
   });
 
-  test('invitations with no last event sort without error', () {
-    // Their time is "now", read afresh on every comparison.
-    for (var i = 0; i < 40; i++) {
-      client.rooms.add(
-        Room(
-          id: '!invite-$i:fakeServer.notExisting',
-          client: client,
-          membership: Membership.invite,
-        ),
-      );
-    }
-    addRoom('unread', minutesAgo: 50, unread: 1);
+  test('times in the same millisecond tie, as they do in the SDK', () {
+    // An invitation with no last event has the time "now", read afresh on
+    // every comparison. Comparing finer than the SDK does made two of them
+    // each sort before the other.
+    final first = addRoom('first', minutesAgo: 10);
+    final second = addRoom('second', minutesAgo: 10);
+    second.lastEvent = Event(
+      type: EventTypes.Message,
+      content: {'msgtype': MessageTypes.Text, 'body': 'second'},
+      senderId: userId,
+      eventId: '\$later-second',
+      originServerTs: first.latestEventReceivedTime.add(
+        const Duration(microseconds: 500),
+      ),
+      room: second,
+    );
 
-    for (var run = 0; run < 50; run++) {
-      expect(ordered().last.id, '!unread:fakeServer.notExisting');
-    }
+    expect(ordered(), [first, second]);
+    expect(ordered(), client.rooms.toList()..sort(client.sortRoomsBy));
   });
 
   test('invitations lead, then favourites, then unread, then the rest', () {
@@ -180,6 +182,6 @@ void main() {
     final body = source
         .substring(getter, source.indexOf(';', getter))
         .replaceAll(RegExp(r'\s+'), '');
-    expect(body, endsWith('..sort((a,b)=>a.compareInChatList(b))'));
+    expect(body, endsWith('.toList()..sortForChatList()'));
   });
 }
