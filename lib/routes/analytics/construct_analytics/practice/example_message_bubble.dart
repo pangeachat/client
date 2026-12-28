@@ -65,15 +65,12 @@ Color practiceBubbleLinkColor(BuildContext context, Color textColor) {
 /// the learner recognises the sentence as one from their own conversations
 /// (Will, 2026-12-11).
 ///
-/// The learner's own message sits on the right in the primary bubble; anyone
-/// else's sits on the left in the surface bubble, with the sender's avatar
-/// beside it and their name above, as in a group chat. [showOwnAvatar] puts
-/// the learner's avatar beside their own message too: a listening item is only
-/// a player until it is answered, and the face is what makes it read as a
-/// message. Under the bubble go
-/// the chat's name and the message's date and time. There is no link to the
-/// message: the chat's toolbar would show the meaning the item asks for
-/// (Will, 2026-12-13).
+/// The learner's own message sits on the right in the primary bubble, with
+/// their avatar beside it; anyone else's sits on the left in the surface
+/// bubble, with the sender's avatar beside it and their name above, as in a
+/// group chat. Under the bubble go the chat's name and the message's date and
+/// time. There is no link to the message: the chat's toolbar would show the
+/// meaning the item asks for (Will, 2026-12-13).
 ///
 /// [builder] draws the bubble's content in the text colour the bubble pairs
 /// with. A session stored before the source was recorded has none: its
@@ -85,12 +82,10 @@ Color practiceBubbleLinkColor(BuildContext context, Color textColor) {
 class ExampleMessageBubble extends StatelessWidget {
   final ExampleMessageSource? source;
   final Widget Function(BuildContext context, Color textColor) builder;
-  final bool showOwnAvatar;
 
   const ExampleMessageBubble({
     required this.source,
     required this.builder,
-    this.showOwnAvatar = false,
     super.key,
   });
 
@@ -152,24 +147,23 @@ class ExampleMessageBubble extends StatelessWidget {
     );
 
     if (ownMessage) {
-      final message = Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [bubble, footer],
-      );
       return Align(
         alignment: Alignment.centerRight,
-        child: showOwnAvatar
-            ? Row(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 8.0,
+          children: [
+            Flexible(
+              child: Column(
                 mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 8.0,
-                children: [
-                  Flexible(child: message),
-                  avatar,
-                ],
-              )
-            : message,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [bubble, footer],
+              ),
+            ),
+            avatar,
+          ],
+        ),
       );
     }
 

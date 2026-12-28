@@ -22,6 +22,7 @@ import 'package:fluffychat/features/user/user_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_content_widget.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_data_service.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_notifier.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_page.dart';
@@ -174,7 +175,7 @@ void main() {
 
   for (final (who, senderId) in [
     ('someone else', '@mei:fakeServer.notExisting'),
-    ('the learner', '@test:fakeServer.notExisting'),
+    ('the learner', _learnerId),
   ]) {
     testWidgets('a message from $who has their avatar beside it', (
       tester,
@@ -207,6 +208,39 @@ void main() {
     expect(find.byType(Avatar), findsNothing);
   });
 
+  for (final MapEntry(key: name, value: exercise) in otherExercises.entries) {
+    testWidgets('the $name exercise shows the learner beside their message', (
+      tester,
+    ) async {
+      await pumpListening(
+        tester,
+        client: client,
+        store: store,
+        child: otherExerciseMessage(exercise),
+      );
+
+      final avatar = find.byType(Avatar);
+      expect(tester.widget<Avatar>(avatar).userId, client.userID);
+      final sentence = tester.getRect(
+        find.textContaining('茶', findRichText: true).first,
+      );
+      expect(tester.getRect(avatar).left, greaterThan(sentence.right));
+    });
+  }
+
+  testWidgets('the transcript has its transcription upright and its '
+      'translation in italics', (tester) async {
+    await pumpListening(tester, client: client, store: store);
+    await showTranscriptions(tester);
+    expect(find.text(messageTranscription), findsNothing);
+    await answerAll(tester);
+
+    FontStyle? styleOf(String text) =>
+        tester.widget<Text>(find.text(text)).style!.fontStyle;
+    expect(styleOf(messageTranscription), isNot(FontStyle.italic));
+    expect(styleOf(messageTranslation), FontStyle.italic);
+  });
+
   testWidgets('the player shows the length of the clip while it plays', (
     tester,
   ) async {
@@ -228,6 +262,71 @@ const listeningWords = {
   '饭': 'fàn',
   '买': 'mǎi',
 };
+
+const messageTranscription = 'wǒ xiǎng hē chá';
+const messageTranslation = 'I want to drink tea';
+
+final _tokens = [
+  for (final (i, word) in ['我', '想', '喝', '茶'].indexed)
+    PangeaToken(
+      text: PangeaTokenText(content: word, offset: i, length: word.length),
+      lemma: Lemma(text: word, saveVocab: true, form: word),
+      pos: 'NOUN',
+      morph: const {},
+    ),
+];
+
+ExampleMessageInfo _message(String? senderId) => ExampleMessageInfo(
+  exampleMessage: const [TextSpan(text: '我想喝茶')],
+  tokens: _tokens,
+  targetOffset: 2,
+  source: senderId == null ? null : _sentBy(senderId),
+);
+
+ExampleMessageSource _sentBy(String senderId) => ExampleMessageSource(
+  roomId: '!tea:fakeServer.notExisting',
+  eventId: r'$clip',
+  senderId: senderId,
+  timestamp: DateTime(2026, 12, 7),
+);
+
+const _learnerId = '@test:fakeServer.notExisting';
+
+/// Exercises that draw the same message without a player.
+final otherExercises = <String, MultipleChoicePracticeExerciseModel>{
+  'meaning': VocabMeaningPracticeExerciseModel(
+    tokens: [_tokens[2]],
+    langCode: 'zh',
+    multipleChoiceContent: MultipleChoicePracticeExercise(
+      choices: {'drink', 'eat'},
+      answers: {'drink'},
+    ),
+  ),
+  'grammar correction': GrammarErrorPracticeExerciseModel(
+    tokens: [_tokens[2]],
+    langCode: 'zh',
+    multipleChoiceContent: MultipleChoicePracticeExercise(
+      choices: {'喝', '吃'},
+      answers: {'喝'},
+    ),
+    text: '我想吃茶',
+    errorOffset: 2,
+    errorLength: 1,
+    eventID: r'$clip',
+    translation: null,
+    source: _sentBy(_learnerId),
+  ),
+};
+
+/// The learner's own message as [exercise] draws it.
+Widget otherExerciseMessage(MultipleChoicePracticeExerciseModel exercise) =>
+    AnalyticsPracticeExerciseContent(
+      analyticsPracticeExercise: exercise,
+      showHint: false,
+      exampleMessage: Future.value(_message(_learnerId)),
+      playbackSpeedController: AudioPlaybackSpeedController(),
+      isComplete: false,
+    );
 
 Future<SharedPreferences> setUpListeningTests() async {
   final messenger =
@@ -254,8 +353,10 @@ Future<SharedPreferences> setUpListeningTests() async {
   dotenv.testLoad(mergeWith: {'SYNAPSE_URL': 'https://fakeServer.notExisting'});
   // The transcription cache opens through the controller.
   MatrixState.pangeaController = FakePangeaController();
-  for (final MapEntry(key: word, value: transcription)
-      in listeningWords.entries) {
+  for (final MapEntry(key: word, value: transcription) in {
+    ...listeningWords,
+    '我想喝茶': messageTranscription,
+  }.entries) {
     await PTV2Repo.instance.setCached(
       PTRequest(surface: word, langCode: 'zh', userL1: 'en', userL2: 'zh'),
       PTResponse(
@@ -277,22 +378,37 @@ Future<void> settle(WidgetTester tester) async {
   }
 }
 
-/// Presses Show transcriptions. The transcription cache was opened on the real
-/// clock ([setUpListeningTests]), so its reads land only there.
+/// Presses Show transcriptions.
 Future<void> showTranscriptions(WidgetTester tester) async {
   await tester.tap(find.text('Show transcriptions'));
+  await _landCachedReads(tester);
+}
+
+/// Picks every right word, which opens the transcript under the player.
+Future<void> answerAll(WidgetTester tester) async {
+  for (final token in _tokens) {
+    await tester.tap(find.text(token.text.content));
+  }
+  await _landCachedReads(tester);
+}
+
+/// The transcription cache was opened on the real clock
+/// ([setUpListeningTests]), so its reads land only there.
+Future<void> _landCachedReads(WidgetTester tester) async {
   await tester.pump();
   await tester.runAsync(() => Future<void>.delayed(Duration.zero));
   await settle(tester);
 }
 
-/// Pumps the exercise in the real session view on a small phone.
+/// Pumps the exercise in the real session view, or [child] in its place, on a
+/// small phone.
 Future<void> pumpListening(
   WidgetTester tester, {
   required Client client,
   required SharedPreferences store,
   Brightness brightness = Brightness.light,
   String? senderId = '@mei:fakeServer.notExisting',
+  Widget? child,
 }) async {
   tester.view.devicePixelRatio = 2.0;
   tester.view.physicalSize = const Size(360, 740) * 2.0;
@@ -327,7 +443,9 @@ Future<void> pumpListening(
                   body: SafeArea(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                      child: OngoingAnalyticsPracticeSessionView(practice),
+                      child:
+                          child ??
+                          OngoingAnalyticsPracticeSessionView(practice),
                     ),
                   ),
                 ),
@@ -346,42 +464,19 @@ class _ListeningPractice with Diagnosticable implements AnalyticsPracticeState {
 
   final String? senderId;
 
-  static PangeaToken _token(String word, int offset) => PangeaToken(
-    text: PangeaTokenText(content: word, offset: offset, length: word.length),
-    lemma: Lemma(text: word, saveVocab: true, form: word),
-    pos: 'NOUN',
-    morph: const {},
-  );
-
   @override
-  late final VocabAudioPracticeExerciseModel practiceExercise = () {
-    final tokens = [
-      for (final (i, word) in ['我', '想', '喝', '茶'].indexed) _token(word, i),
-    ];
-    return VocabAudioPracticeExerciseModel(
-      tokens: tokens,
-      langCode: 'zh',
-      multipleChoiceContent: MultipleChoicePracticeExercise(
-        choices: listeningWords.keys.toSet(),
-        answers: {'我', '想', '喝', '茶'},
-      ),
-      roomId: '!tea:fakeServer.notExisting',
-      eventId: r'$clip',
-      exampleMessage: ExampleMessageInfo(
-        exampleMessage: const [TextSpan(text: '我想喝茶')],
-        tokens: tokens,
-        targetOffset: 2,
-        source: senderId == null
-            ? null
-            : ExampleMessageSource(
-                roomId: '!tea:fakeServer.notExisting',
-                eventId: r'$clip',
-                senderId: senderId!,
-                timestamp: DateTime(2026, 12, 7),
-              ),
-      ),
-    );
-  }();
+  late final VocabAudioPracticeExerciseModel practiceExercise =
+      VocabAudioPracticeExerciseModel(
+        tokens: _tokens,
+        langCode: 'zh',
+        multipleChoiceContent: MultipleChoicePracticeExercise(
+          choices: listeningWords.keys.toSet(),
+          answers: {'我', '想', '喝', '茶'},
+        ),
+        roomId: '!tea:fakeServer.notExisting',
+        eventId: r'$clip',
+        exampleMessage: _message(senderId),
+      );
 
   @override
   late final ExerciseNotifier practiceExerciseState = ValueNotifier(
@@ -475,6 +570,10 @@ class _Clip extends AnalyticsPracticeDataService {
         ],
         tokens: null,
       );
+
+  @override
+  String? getAudioTranslation(MultipleChoicePracticeExerciseModel exercise) =>
+      messageTranslation;
 }
 
 /// Learning Chinese, with no tip dismissed yet.
