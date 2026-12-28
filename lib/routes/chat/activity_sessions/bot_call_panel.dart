@@ -199,26 +199,24 @@ class _BotCallPanel extends StatelessWidget {
                             ),
                           ),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 24),
-                          child: Text(
-                            l10n.activityCallRecordingNotice,
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: Colors.white38,
-                            ),
-                          ),
-                        ),
                         _BotCallControls(session: session),
                       ],
                     ),
+                    // The clock belongs to the whole call, not to the bot's
+                    // turn, so it is in the corner, apart from the bot.
+                    if (session.clockLine(l10n) case final clock?)
+                      PositionedDirectional(
+                        top: 12,
+                        start: 16,
+                        child: Text(clock, style: _statusStyle(context)),
+                      ),
                     // To the tile under the goals; offered only where the
-                    // screen docks it. In the corner, as a direct chat's call,
-                    // so the row below holds only the call's own controls.
+                    // screen docks it. In the other corner, so the row below
+                    // holds only the call's own controls.
                     if (canMinimize)
                       PositionedDirectional(
                         top: 0,
-                        start: 0,
+                        end: 0,
                         child: IconButton(
                           tooltip: l10n.callMinimize,
                           icon: const Icon(
@@ -238,20 +236,28 @@ class _BotCallPanel extends StatelessWidget {
     );
   }
 
-  /// The bot's side of the call (its face, the timer and its words) with the
+  static TextStyle? _statusStyle(BuildContext context) =>
+      Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.white70);
+
+  /// The bot's side of the call (its face, how the call stands when that takes
+  /// words, and what it says) with the
   /// learner's [hint] apart from it below, in the [room] above the controls.
   Widget _centre(
     BuildContext context, {
     required double room,
     required String? hint,
   }) {
-    final statusStyle = Theme.of(context).textTheme.titleMedium;
+    final l10n = L10n.of(context);
+    final statusStyle = _statusStyle(context);
     // Rounded up, as a laid-out line of text is.
     final statusHeight =
         (MediaQuery.textScalerOf(context).scale(statusStyle?.fontSize ?? 16) *
                 (statusStyle?.height ?? 1.5))
             .ceilToDouble();
+    // Held with or without a line of words: without one it keeps the captions
+    // clear of the corners when there is no face above them.
     final textBlock = statusHeight + _statusGap;
+    final inWords = session.clockLine(l10n) == null;
     final lines = _captionLines(context, room, textBlock);
     final captionsHeight = lines * BotCallCaptions.lineHeightOf(context);
     // What is left for a hint once the face has given way: a longer hint
@@ -276,7 +282,9 @@ class _BotCallPanel extends StatelessWidget {
                   builder: (context, box) {
                     final room = box.maxHeight - CallPanel.avatarGap;
                     if (room < CallPanel.minAvatar) {
-                      return const SizedBox.shrink();
+                      return SizedBox(
+                        height: inWords ? 0 : min(textBlock, box.maxHeight),
+                      );
                     }
                     return Padding(
                       padding: const EdgeInsets.only(
@@ -293,14 +301,16 @@ class _BotCallPanel extends StatelessWidget {
                 ),
               ),
               // One line, as [textBlock] counts it.
-              Text(
-                session.statusLine(L10n.of(context)),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: statusStyle?.copyWith(color: Colors.white70),
-              ),
-              const SizedBox(height: _statusGap),
+              if (inWords) ...[
+                Text(
+                  session.statusLine(l10n),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: statusStyle,
+                ),
+                const SizedBox(height: _statusGap),
+              ],
               if (swap)
                 _BotCallHint(
                   hint: hint,
@@ -364,15 +374,18 @@ class _BotCallControls extends StatelessWidget {
           size: size,
           onPressed: session.canToggleMute ? session.toggleMute : null,
         ),
+        // Lit while captions are on screen.
         CallControl(
           icon: session.captions
               ? Icons.closed_caption
               : Icons.closed_caption_off,
+          // Its name says which way it goes, so a screen reader is not also
+          // told it is on.
           label: session.captions
               ? l10n.botCallHideCaptions
               : l10n.botCallShowCaptions,
-          background: fill,
-          foreground: Colors.white,
+          background: session.captions ? lit.primary : fill,
+          foreground: session.captions ? lit.onPrimary : Colors.white,
           size: size,
           onPressed: session.toggleCaptions,
         ),
