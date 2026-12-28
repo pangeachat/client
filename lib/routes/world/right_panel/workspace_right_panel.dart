@@ -86,7 +86,7 @@ class WorkspaceRightPanel extends StatelessWidget {
         settingsToken.param,
       ).title(l10n);
     }
-    // An analytics drilldown (Level / Vocab / Grammar / Activities) is named
+    // An analytics drilldown (Level / Vocab / Grammar / Can-Dos) is named
     // by its own visible title, like a settings page — "Stats page" for the
     // Level drilldown mislabeled both its group and its close control (#8729).
     if (token is AnalyticsPanelToken) {

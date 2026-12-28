@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/features/navigation/panel_token.dart';
 import 'package:fluffychat/features/navigation/panel_types_enum.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/l10n/l10n_en.dart';
+import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/routes/world/right_panel/panel_card_with_header.dart';
+import 'package:fluffychat/widgets/analytics_summary/progress_indicators_enum.dart';
 
 /// #8729 — every workspace panel is ONE named semantic group, authored by the
 /// panel dispatchers. Two guarantees here: every panel type resolves a
@@ -24,6 +27,55 @@ void main() {
             "panel's semantic group with it (#8729)",
       );
     }
+  });
+
+  // #10338: the right-panel dispatcher names an analytics tab's group and
+  // close button by the tab's own name, and the Can-Dos tab said "Activities"
+  // under a "Can-Dos" heading.
+  testWidgets('each analytics tab is named by its visible heading', (
+    tester,
+  ) async {
+    late BuildContext context;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: Builder(
+          builder: (c) {
+            context = c;
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final l10n = L10n.of(context);
+
+    String tabName(String token) =>
+        (PanelToken.parse(token)! as AnalyticsPanelToken).param!.subpage
+            .tooltip(context);
+
+    final headings = {
+      'analytics:sessions': CanDoTerm.plural,
+      'analytics:vocab': l10n.vocab,
+      'analytics:grammar': l10n.grammar,
+      'analytics:level': l10n.level,
+    };
+    for (final MapEntry(key: token, value: heading) in headings.entries) {
+      expect(tabName(token), heading, reason: token);
+    }
+
+    final canDos = tabName('analytics:sessions');
+    expect(l10n.pageLabel(canDos), 'Can-Dos page');
+    expect(
+      PanelTypesEnum.analytics.closeButtonLabel(l10n, named: canDos),
+      'Close Can-Dos',
+    );
+    expect(
+      ProgressIndicatorEnum.values.map((tab) => tab.tooltip(context)),
+      isNot(contains(l10n.activities)),
+      reason: 'no analytics tab is headed "Activities"',
+    );
   });
 
   testWidgets('the shared header widget authors no semantic group of its own', (
