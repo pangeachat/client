@@ -11032,5 +11032,6 @@
     "protectedNowManages": "{course} teraz spravuje váš účet",
     "protectedNowManagesWho": "{teacher} z neho urobil chránený kurz. Jeho učitelia rozhodujú o tom, čo môžete robiť mimo kurzu, a iba oni vás môžu promovať.",
     "protectedAlsoManagedBy": "Váš účet spravujú aj {courses}. Tam, kde sa ich nastavenia líšia, platí prísnejšie.",
-    "reviewRequest": "Skontrolovať"
+    "reviewRequest": "Skontrolovať",
+    "lockedItemLabel": "{name}, zamknuté"
 }

@@ -10130,5 +10130,6 @@
     "protectedNowManages": "{course} hallinnoi nyt tiliäsi",
     "protectedNowManagesWho": "{teacher} teki siitä suojatun kurssin. Sen opettajat päättävät, mitä voit tehdä kurssin ulkopuolella, ja vain he voivat antaa sinulle valmistumisen.",
     "protectedAlsoManagedBy": "Tiliäsi hallinnoivat myös {courses}. Jos asetukset eroavat toisistaan, tiukempi asetus on voimassa.",
-    "reviewRequest": "Tarkastele"
+    "reviewRequest": "Tarkastele",
+    "lockedItemLabel": "{name}, lukittu"
 }

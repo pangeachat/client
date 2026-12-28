@@ -11044,5 +11044,6 @@
     "protectedNowManages": "{course} 而家管理緊你嘅帳戶",
     "protectedNowManagesWho": "{teacher} 將佢設為受保護課程。佢嘅老師會決定你喺課程以外可以做啲乜，而且只有佢哋可以畀你畢業。",
     "protectedAlsoManagedBy": "你嘅帳戶亦由 {courses} 管理。如果佢哋嘅設定有唔同，就會採用較嚴格嘅嗰個。",
-    "reviewRequest": "查看"
+    "reviewRequest": "查看",
+    "lockedItemLabel": "{name}，已鎖定"
 }

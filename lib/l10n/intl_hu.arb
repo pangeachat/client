@@ -10196,5 +10196,6 @@
     "protectedNowManages": "{course} mostantól kezeli a fiókodat",
     "protectedNowManagesWho": "{teacher} védetté tette ezt a kurzust. A tanárai döntik el, hogy mit tehetsz a kurzuson kívül, és csak ők engedélyezhetik a végzést.",
     "protectedAlsoManagedBy": "A fiókodat a következő kurzusok is kezelik: {courses}. Ahol a beállításaik eltérnek, ott a szigorúbb érvényesül.",
-    "reviewRequest": "Áttekintés"
+    "reviewRequest": "Áttekintés",
+    "lockedItemLabel": "{name}, zárolva"
 }

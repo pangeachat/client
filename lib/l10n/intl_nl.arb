@@ -10093,5 +10093,6 @@
     "protectedNowManages": "{course} beheert nu je account",
     "protectedNowManagesWho": "{teacher} heeft er een beschermde cursus van gemaakt. De docenten bepalen wat je buiten de cursus kunt doen, en alleen zij kunnen je laten afstuderen.",
     "protectedAlsoManagedBy": "Je account wordt ook beheerd door {courses}. Waar hun instellingen verschillen, geldt de strengste.",
-    "reviewRequest": "Bekijken"
+    "reviewRequest": "Bekijken",
+    "lockedItemLabel": "{name}, vergrendeld"
 }

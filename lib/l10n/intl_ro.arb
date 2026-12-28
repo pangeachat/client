@@ -10819,5 +10819,6 @@
     "protectedNowManages": "{course} îți gestionează acum contul",
     "protectedNowManagesWho": "{teacher} a transformat-o într-un curs Protejat. Profesorii săi decid ce poți face în afara cursului și doar ei te pot promova.",
     "protectedAlsoManagedBy": "Contul tău este gestionat și de {courses}. Acolo unde setările lor diferă, se aplică cea mai strictă.",
-    "reviewRequest": "Examinează"
+    "reviewRequest": "Examinează",
+    "lockedItemLabel": "{name}, blocat"
 }

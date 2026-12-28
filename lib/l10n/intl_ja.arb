@@ -10856,5 +10856,6 @@
     "protectedNowManages": "{course} があなたのアカウントを管理するようになりました",
     "protectedNowManagesWho": "{teacher} がこのコースを保護コースに設定しました。コースの外でできることはコースの教師が決め、卒業させることができるのもコースの教師だけです。",
     "protectedAlsoManagedBy": "あなたのアカウントは {courses} にも管理されています。設定が異なる場合は、より厳格な設定が適用されます。",
-    "reviewRequest": "確認"
+    "reviewRequest": "確認",
+    "lockedItemLabel": "{name}、ロック済み"
 }

@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} nunc rationem tuam administrat",
     "protectedNowManagesWho": "{teacher} hunc cursum tutum fecit. Magistri eius decernunt quid extra cursum facere possis, et soli te graduare possunt.",
     "protectedAlsoManagedBy": "Ratio tua etiam ab {courses} administratur. Ubi eorum occasus differunt, strictior adhibetur.",
-    "reviewRequest": "Inspicere"
+    "reviewRequest": "Inspicere",
+    "lockedItemLabel": "{name}, clausum"
 }

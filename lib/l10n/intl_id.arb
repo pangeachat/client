@@ -10166,5 +10166,6 @@
     "protectedNowManages": "{course} sekarang mengelola akun Anda",
     "protectedNowManagesWho": "{teacher} menjadikannya kursus Terlindungi. Pengajarnya memutuskan apa yang dapat Anda lakukan di luar kursus, dan hanya mereka yang dapat meluluskan Anda.",
     "protectedAlsoManagedBy": "Akun Anda juga dikelola oleh {courses}. Jika pengaturan mereka berbeda, yang lebih ketat akan berlaku.",
-    "reviewRequest": "Tinjau"
+    "reviewRequest": "Tinjau",
+    "lockedItemLabel": "{name}, terkunci"
 }

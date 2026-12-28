@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} sasa inasimamia akaunti yako",
     "protectedNowManagesWho": "{teacher} aliifanya kozi Iliyolindwa. Walimu wake huamua unachoweza kufanya nje ya kozi, na wao pekee ndio wanaweza kukuhitimu.",
     "protectedAlsoManagedBy": "Akaunti yako pia inasimamiwa na {courses}. Pale ambapo mipangilio yao inatofautiana, ile kali zaidi ndiyo itatumika.",
-    "reviewRequest": "Kagua"
+    "reviewRequest": "Kagua",
+    "lockedItemLabel": "{name}, imefungwa"
 }

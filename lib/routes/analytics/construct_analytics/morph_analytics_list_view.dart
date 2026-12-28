@@ -7,6 +7,7 @@ import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics_data/widgets/analytics_future_builder.dart';
 import 'package:fluffychat/features/instructions/instructions_enum.dart';
 import 'package:fluffychat/features/instructions/instructions_inline_tooltip.dart';
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
@@ -250,6 +251,11 @@ class MorphTagChip extends StatelessWidget {
           : shape,
       child: FocusRingTapTarget(
         onTap: onTap,
+        // The padlock and dashed edge are drawn, so a locked chip says so in
+        // its name. It still opens its detail card, so it is not disabled.
+        label: unlocked
+            ? tag.title
+            : L10n.of(context).lockedItemLabel(tag.title),
         focusNode: focusNode,
         shape: shape,
         // The seeds wash is gold too, so the gold ring goes around the chip.

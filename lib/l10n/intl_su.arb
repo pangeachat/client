@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} ayeuna ngatur akun anjeun",
     "protectedNowManagesWho": "{teacher} ngajadikeun ieu kursus nu Dilingungi. Guru-guruna nu nangtukeun naon nu bisa anjeun pigawé di luar kursus, sarta ngan maranéhna nu bisa ngaluluskeun anjeun.",
     "protectedAlsoManagedBy": "Akun anjeun ogé diatur ku {courses}. Lamun setélanna béda, nu leuwih ketat nu lumaku.",
-    "reviewRequest": "Tilik"
+    "reviewRequest": "Tilik",
+    "lockedItemLabel": "{name}, dikonci"
 }

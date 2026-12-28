@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} tam sim no tswj koj tus account",
     "protectedNowManagesWho": "{teacher} tau ua rau nws yog ib chav kawm Protected. Nws cov xib fwb txiav txim siab tias koj ua dab tsi sab nraum chav kawm, thiab tsuas yog lawv thiaj li tuaj yeem ua rau koj kawm tiav.",
     "protectedAlsoManagedBy": "Koj tus account kuj tseem raug tswj los ntawm {courses}. Qhov twg lawv cov chaw sib txawv, qhov nruj dua yuav siv.",
-    "reviewRequest": "Saib"
+    "reviewRequest": "Saib",
+    "lockedItemLabel": "{name}, kaw"
 }

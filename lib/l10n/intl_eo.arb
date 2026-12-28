@@ -11032,5 +11032,6 @@
     "protectedNowManages": "{course} nun administras vian konton",
     "protectedNowManagesWho": "{teacher} faris ĝin Protektita kurso. Ĝiaj instruistoj decidas kion vi povas fari ekster la kurso, kaj nur ili povas diplomi vin.",
     "protectedAlsoManagedBy": "Via konto estas ankaŭ administrata de {courses}. Kie iliaj agordoj malsamas, la pli strikta aplikiĝas.",
-    "reviewRequest": "Ekzameni"
+    "reviewRequest": "Ekzameni",
+    "lockedItemLabel": "{name}, ŝlosita"
 }

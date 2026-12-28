@@ -2743,5 +2743,6 @@
     "protectedNowManages": "Ke mālama nei ʻo {course} i kāu moʻokāki",
     "protectedNowManagesWho": "Ua hoʻolilo ʻo {teacher} iā ia i papa i pale ʻia. Na kona mau kumu e hoʻoholo i kāu mea e hiki ai ke hana ma waho o ka papa, a na lākou wale nō e hiki ke hoʻopau i kāu aʻo ʻana.",
     "protectedAlsoManagedBy": "Ke mālama pū ʻia nei kāu moʻokāki e {courses}. Inā ʻokoʻa kā lākou hoʻonohonoho ʻana, e hoʻohana ʻia ka mea ʻoi aku ka paʻa.",
-    "reviewRequest": "Nānā"
+    "reviewRequest": "Nānā",
+    "lockedItemLabel": "{name}, paʻa"
 }

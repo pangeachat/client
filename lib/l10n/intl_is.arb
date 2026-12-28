@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} stýrir nú reikningnum þínum",
     "protectedNowManagesWho": "{teacher} gerði þetta að vernduðu námskeiði. Kennarar þess ákveða hvað þú getur gert utan námskeiðsins og aðeins þeir geta útskrifað þig.",
     "protectedAlsoManagedBy": "Reikningnum þínum er einnig stýrt af {courses}. Þar sem stillingar þeirra eru ólíkar gildir sú strangari.",
-    "reviewRequest": "Skoða"
+    "reviewRequest": "Skoða",
+    "lockedItemLabel": "{name}, læst"
 }

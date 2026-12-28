@@ -10093,5 +10093,6 @@
     "protectedNowManages": "{course} tagad pārvalda jūsu kontu",
     "protectedNowManagesWho": "{teacher} padarīja to par aizsargātu kursu. Tā skolotāji izlemj, ko jūs varat darīt ārpus kursa, un tikai viņi var jūs pabeigt.",
     "protectedAlsoManagedBy": "Jūsu kontu pārvalda arī {courses}. Ja to iestatījumi atšķiras, tiek piemērots stingrākais.",
-    "reviewRequest": "Pārskatīt"
+    "reviewRequest": "Pārskatīt",
+    "lockedItemLabel": "{name}, bloķēts"
 }

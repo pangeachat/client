@@ -7444,5 +7444,6 @@
     "protectedNowManages": "{course} hiện quản lý tài khoản của bạn",
     "protectedNowManagesWho": "{teacher} đã biến đây thành một khóa học được bảo vệ. Giáo viên của khóa học sẽ quyết định những gì bạn có thể làm bên ngoài khóa học và chỉ họ mới có thể cho bạn tốt nghiệp.",
     "protectedAlsoManagedBy": "Tài khoản của bạn cũng được quản lý bởi {courses}. Khi cài đặt của họ khác nhau, cài đặt nghiêm ngặt hơn sẽ được áp dụng.",
-    "reviewRequest": "Xem"
+    "reviewRequest": "Xem",
+    "lockedItemLabel": "{name}, đã khóa"
 }

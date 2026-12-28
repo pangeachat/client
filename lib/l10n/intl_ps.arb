@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} اوس ستاسو حساب اداره کوي",
     "protectedNowManagesWho": "{teacher} دا یو خوندي کورس جوړ کړی دی. د دې ښوونکي پریکړه کوي چې تاسو د کورس څخه بهر څه کولی شئ، او یوازې دوی کولی شي تاسو فارغ کړي.",
     "protectedAlsoManagedBy": "ستاسو حساب د {courses} لخوا هم اداره کیږي. چیرې چې د دوی تنظیمات توپیر لري، سخت ترې پلي کیږي.",
-    "reviewRequest": "وګورئ"
+    "reviewRequest": "وګورئ",
+    "lockedItemLabel": "{name}, بند دی"
 }

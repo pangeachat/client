@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} yanzu yana sarrafa asusunka",
     "protectedNowManagesWho": "{teacher} ya mai da shi kwas mai kariya. Malamansa ne ke yanke shawarar abin da za ka iya yi a wajen kwas ɗin, kuma su kaɗai ne za su iya ba ka digiri.",
     "protectedAlsoManagedBy": "Hakanan {courses} yana sarrafa asusunka. Inda saitunansu suka bambanta, wanda ya fi tsauri shi ne zai yi aiki.",
-    "reviewRequest": "Duba"
+    "reviewRequest": "Duba",
+    "lockedItemLabel": "{name}, a kulle"
 }

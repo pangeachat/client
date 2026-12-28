@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} indi hesabınızı idarə edir",
     "protectedNowManagesWho": "{teacher} onu Qorunan kurs etdi. Onun müəllimləri kursdan kənarda nə edə biləcəyinizə qərar verir və yalnız onlar sizi məzun edə bilər.",
     "protectedAlsoManagedBy": "Hesabınız {courses} tərəfindən də idarə olunur. Ayarları fərqli olduqda, daha sərt olan tətbiq edilir.",
-    "reviewRequest": "Bax"
+    "reviewRequest": "Bax",
+    "lockedItemLabel": "{name}, kilidlənib"
 }

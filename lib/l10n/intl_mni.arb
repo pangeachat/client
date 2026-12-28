@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} na nangthougi account manage touri",
     "protectedNowManagesWho": "{teacher} na asi Protected course amani haina semkhi. Mahakki oja singna nangna course asigi mapan da kari touba yagani haiba adu lepnani, aduga makhoina khaktana nangbu graduate touba yagani.",
     "protectedAlsoManagedBy": "Nanggi account asi {courses} na manage touri. Makhoigi setting sing adu khetnaraklabadi, strict oiba adu apply tougani.",
-    "reviewRequest": "য়েংবীয়ু"
+    "reviewRequest": "য়েংবীয়ু",
+    "lockedItemLabel": "{name}, কুলুপ থারবা"
 }

@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} issa jamministra l-kont tiegħek",
     "protectedNowManagesWho": "{teacher} għamilha kors Protett. L-għalliema tiegħu jiddeċiedu x'tista' tagħmel barra mill-kors, u huma biss jistgħu jiggradwawk.",
     "protectedAlsoManagedBy": "Il-kont tiegħek huwa amministrat ukoll minn {courses}. Fejn is-settings tagħhom ivarjaw, tapplika dik l-aktar stretta.",
-    "reviewRequest": "Irrevedi"
+    "reviewRequest": "Irrevedi",
+    "lockedItemLabel": "{name}, imsakkar"
 }

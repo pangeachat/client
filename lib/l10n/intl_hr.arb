@@ -10526,5 +10526,6 @@
     "protectedNowManages": "{course} sada upravlja vašim računom",
     "protectedNowManagesWho": "{teacher} je ovo učinio zaštićenim tečajem. Njegovi nastavnici odlučuju što možete raditi izvan tečaja i samo vas oni mogu diplomirati.",
     "protectedAlsoManagedBy": "Vašim računom također upravlja {courses}. Tamo gdje se njihove postavke razlikuju, primjenjuje se stroža.",
-    "reviewRequest": "Pregledaj"
+    "reviewRequest": "Pregledaj",
+    "lockedItemLabel": "{name}, zaključano"
 }

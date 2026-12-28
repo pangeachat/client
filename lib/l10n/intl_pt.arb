@@ -11031,5 +11031,6 @@
     "protectedNowManages": "{course} agora gerencia sua conta",
     "protectedNowManagesWho": "{teacher} tornou este um curso Protegido. Os professores decidem o que você pode fazer fora do curso, e só eles podem te graduar.",
     "protectedAlsoManagedBy": "Sua conta também é gerenciada por {courses}. Onde as configurações diferem, a mais rigorosa se aplica.",
-    "reviewRequest": "Ver"
+    "reviewRequest": "Ver",
+    "lockedItemLabel": "{name}, bloqueado"
 }

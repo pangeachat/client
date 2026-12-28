@@ -11007,5 +11007,6 @@
     "protectedNowManages": "{course} administrerer nu din konto",
     "protectedNowManagesWho": "{teacher} gjorde det til et beskyttet kursus. Dets undervisere bestemmer, hvad du kan gøre uden for kurset, og kun de kan give dig eksamen.",
     "protectedAlsoManagedBy": "Din konto administreres også af {courses}. Hvor deres indstillinger afviger, gælder den strengeste.",
-    "reviewRequest": "Gennemse"
+    "reviewRequest": "Gennemse",
+    "lockedItemLabel": "{name}, låst"
 }

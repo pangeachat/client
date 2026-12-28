@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} saiki ngatur akunmu",
     "protectedNowManagesWho": "{teacher} ndadekake kursus iki minangka kursus sing Dilindungi. Guru-gurune sing mutusake apa sing bisa koklakoni ing njaba kursus, lan mung dheweke sing bisa nglulusake kowe.",
     "protectedAlsoManagedBy": "Akunmu uga diatur dening {courses}. Yen setelan-setelane beda, sing luwih ketat sing ditrapake.",
-    "reviewRequest": "Deleng"
+    "reviewRequest": "Deleng",
+    "lockedItemLabel": "{name}, dikunci"
 }

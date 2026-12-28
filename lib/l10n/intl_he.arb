@@ -11001,5 +11001,6 @@
     "protectedNowManages": "{course} מנהל/ת כעת את חשבונך",
     "protectedNowManagesWho": "{teacher} הפך/ה אותו לקורס מוגן. המורים שלו מחליטים מה תוכל/י לעשות מחוץ לקורס, ורק הם יכולים לסיים את לימודיך.",
     "protectedAlsoManagedBy": "חשבונך מנוהל גם על ידי {courses}. במקרה של הגדרות שונות, ההגדרה המחמירה יותר היא הקובעת.",
-    "reviewRequest": "הצג"
+    "reviewRequest": "הצג",
+    "lockedItemLabel": "{name}, נעול"
 }

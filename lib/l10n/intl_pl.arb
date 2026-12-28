@@ -10178,5 +10178,6 @@
     "protectedNowManages": "{course} zarządza teraz Twoim kontem",
     "protectedNowManagesWho": "{teacher} ustawił to jako kurs chroniony. Nauczyciele decydują, co możesz robić poza kursem, i tylko oni mogą Cię ukończyć.",
     "protectedAlsoManagedBy": "Twoje konto jest również zarządzane przez {courses}. Tam, gdzie ich ustawienia się różnią, obowiązuje bardziej rygorystyczne.",
-    "reviewRequest": "Sprawdź"
+    "reviewRequest": "Sprawdź",
+    "lockedItemLabel": "{name}, zablokowane"
 }

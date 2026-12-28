@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} hadda wuxuu maamulaa akoonkaaga",
     "protectedNowManagesWho": "{teacher} wuxuu ka dhigay kooras la ilaaliyo. Macallimiintiisa ayaa go'aamiya waxa aad ka samayn karto meel ka baxsan koorsada, oo iyaga kaliya ayaa ku qalinjabin kara.",
     "protectedAlsoManagedBy": "Akoonkaaga waxaa sidoo kale maamula {courses}. Meesha ay ku kala duwan yihiin goobahooda, waxaa lagu dabaqayaa midka adag.",
-    "reviewRequest": "Eeg"
+    "reviewRequest": "Eeg",
+    "lockedItemLabel": "{name}, xidhan"
 }

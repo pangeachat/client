@@ -10097,5 +10097,6 @@
     "protectedNowManages": "{course} endi hisobingizni boshqaradi",
     "protectedNowManagesWho": "{teacher} uni Himoyalangan kursga aylantirdi. Uning oʻqituvchilari kursdan tashqarida nima qilishingiz mumkinligini hal qiladi va faqat ular sizni bitirishi mumkin.",
     "protectedAlsoManagedBy": "Hisobingiz {courses} tomonidan ham boshqariladi. Ularning sozlamalari farq qiladigan joylarda, qatʼiyroq sozlama qoʻllaniladi.",
-    "reviewRequest": "Ko'rib chiqish"
+    "reviewRequest": "Ko'rib chiqish",
+    "lockedItemLabel": "{name}, qulflangan"
 }

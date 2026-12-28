@@ -2743,5 +2743,6 @@
     "protectedNowManages": "Tha {course} a-nis a’ stiùireadh do chunntais",
     "protectedNowManagesWho": "Rinn {teacher} cùrsa Dìonta dheth. Bidh na tidsearan aige a’ co-dhùnadh dè as urrainn dhut a dhèanamh taobh a-muigh a’ chùrsa, agus is iadsan a-mhàin as urrainn do cheumnachadh.",
     "protectedAlsoManagedBy": "Tha do chunntas cuideachd air a stiùireadh le {courses}. Far a bheil na roghainnean aca eadar-dhealaichte, bidh an tè as cruaidhe a’ buntainn.",
-    "reviewRequest": "Dèan lèirmheas"
+    "reviewRequest": "Dèan lèirmheas",
+    "lockedItemLabel": "{name}, glaiste"
 }
