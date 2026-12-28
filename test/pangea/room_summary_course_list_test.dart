@@ -12,7 +12,7 @@ import 'courses/course_missions_fixtures.dart';
 
 /// A course preview reads the course's own Can-Do list from the room preview,
 /// as synapse-pangea-chat returns it to someone who has not joined
-/// (client#9848): projected, and emptied unless a course admin sent it.
+/// (client#9848): projected, and emptied when the app could not read it.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
