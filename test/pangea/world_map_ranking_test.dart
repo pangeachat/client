@@ -396,6 +396,7 @@ void main() {
     int trailBudget = 0,
     Set<String> progressedIds = const {},
     int? maxPerDiversityKey = kMaxHeavyPinsPerObjective,
+    String? focusedId,
     bool isNewLearner = false,
     Set<String> dismissedIds = const {},
   }) => rankPins(
@@ -410,6 +411,7 @@ void main() {
     trailBudget: trailBudget,
     progressedIds: progressedIds,
     maxPerDiversityKey: maxPerDiversityKey,
+    focusedId: focusedId,
     isNewLearner: isNewLearner,
     dismissedIds: dismissedIds,
   );
@@ -590,7 +592,7 @@ void main() {
       );
       // Equal scores order by id, so 'a' and 'b' are the objective's first two.
       expect(result.heavyEligibleIds, {'a', 'b'});
-      expect(result.heavyCandidates(), ['a', 'b']);
+      expect(result.heavyCandidates, ['a', 'b']);
       expect(result.largeIds, ['a', 'b']);
       expect(result.midIds, isEmpty);
       // The cap demotes and never hides: 'c' and 'd' stay in the drawn set,
@@ -639,21 +641,79 @@ void main() {
       expect(result.midIds, {'d'});
     });
 
-    test('the focused pin may take a heavy tier past the cap', () {
+    test('the focused pin takes a heavy slot from its own objective', () {
       final pins = [
         _card('a', refs: ['loX']),
         _card('b', refs: ['loX']),
         _card('c', refs: ['loX']),
+        _card('y', refs: ['loY']),
       ];
-      final result = rank(
+      final signals = {for (final p in pins) p.activityId: const PinSignals()};
+      expect(
+        rank(pins, signals, largeBudget: 3, midBudget: 10).heavyCandidates,
+        ['a', 'b', 'y'],
+      );
+      // A tapped pin takes a card and counts first toward its objective's cap,
+      // so 'c' replaces 'b', the objective's lowest-scored heavy pin, and loX
+      // still holds only two of the three cards.
+      final focused = rank(
         pins,
-        {for (final p in pins) p.activityId: const PinSignals()},
+        signals,
         largeBudget: 3,
         midBudget: 10,
+        focusedId: 'c',
       );
-      expect(result.heavyCandidates(), ['a', 'b']);
-      // A tapped pin takes a card, so the view's placement passes see it.
-      expect(result.heavyCandidates(focusedId: 'c'), ['a', 'b', 'c']);
+      expect(focused.heavyCandidates, ['c', 'a', 'y']);
+      expect(focused.largeIds, ['c', 'a', 'y']);
+      expect(focused.ordered, ['c', 'a', 'y', 'b']);
+    });
+
+    test('the focused pin draws even where N would cut it', () {
+      final pins = [
+        for (var i = 0; i < 4; i++) _card('p$i', refs: ['lo$i']),
+      ];
+      final signals = {for (final p in pins) p.activityId: const PinSignals()};
+      // N = 2, and 'p3' is last by score.
+      expect(rank(pins, signals, largeBudget: 0, midBudget: 2).ordered, [
+        'p0',
+        'p1',
+      ]);
+      final focused = rank(
+        pins,
+        signals,
+        largeBudget: 0,
+        midBudget: 2,
+        focusedId: 'p3',
+      );
+      expect(focused.ordered, ['p3', 'p0']);
+      expect(focused.midIds, {'p3', 'p0'});
+    });
+
+    test('one objective with more pins than N never pushes the others off', () {
+      // The phone row's shape: 1 card, 4 mid pins and 5 dots, so N = 10.
+      // loX's six pins all outscore the six other objectives' pins.
+      final pins = [
+        for (var i = 0; i < 6; i++) _card('x$i', refs: ['loX']),
+        for (var i = 0; i < 6; i++) _card('o$i', refs: ['lo$i']),
+      ];
+      final signals = {
+        for (var i = 0; i < 6; i++)
+          'x$i': const PinSignals(pinged: true, recency: 1.0),
+        for (var i = 0; i < 6; i++) 'o$i': const PinSignals(),
+      };
+      final result = rank(
+        pins,
+        signals,
+        largeBudget: 1,
+        midBudget: 4,
+        smallBudget: 5,
+      );
+      // Every pin within the cap draws: loX's first two and all six others,
+      // so the cards and mid pins come from them, as they did before #10315.
+      const capped = ['x0', 'x1', 'o0', 'o1', 'o2', 'o3', 'o4', 'o5'];
+      expect(result.heavyCandidates, capped);
+      // loX's extra pins only fill what is left of N, as dots.
+      expect(result.ordered, [...capped, 'x2', 'x3']);
     });
 
     test('a progressed pin past the cap keeps its trail slot', () {
@@ -674,6 +734,77 @@ void main() {
       expect(result.ordered, ['a', 'prog']);
       // 'prog' is past its objective's cap, so it draws as a dot.
       expect(result.midIds, {'a'});
+    });
+  });
+
+  group('heavyPinCapFor', () {
+    test('a joined course map, narrowed to one Can-Do, lifts the cap', () {
+      expect(
+        heavyPinCapFor(showsOneObjective: false),
+        kMaxHeavyPinsPerObjective,
+      );
+      expect(heavyPinCapFor(showsOneObjective: true), isNull);
+    });
+  });
+
+  group('RankingResult.splitTiers', () {
+    test('only heavy candidates reach placement; every other pin is a dot', () {
+      const result = RankingResult(
+        ordered: ['a', 'b', 'c', 'y'],
+        heavyEligibleIds: {'a', 'b', 'y'},
+      );
+      List<String>? largeCandidates;
+      List<String>? midCandidates;
+      Set<String>? midObstacles;
+      final tiers = result.splitTiers(
+        placeLarge: (candidates) {
+          largeCandidates = candidates;
+          return ['a'];
+        },
+        placeMid: (candidates, largeIds) {
+          midCandidates = candidates;
+          midObstacles = largeIds;
+          // 'b' would sit under the card, so placement demotes it.
+          return {'y'};
+        },
+      );
+      // 'c' is past its objective's cap, so neither pass sees it.
+      expect(largeCandidates, ['a', 'b', 'y']);
+      expect(midCandidates, ['b', 'y']);
+      expect(midObstacles, {'a'});
+      expect(tiers.largeIds, {'a'});
+      expect(tiers.midIds, {'y'});
+      // The pin placement rejected and the pin past the cap still draw.
+      expect(tiers.smallIds, {'b', 'c'});
+    });
+  });
+
+  group('keyboardPinOrder', () {
+    test('cards, then mid pins, then dots, each in ranked order', () {
+      final drawn = [
+        for (final id in ['d1', 'm2', 'l1', 'd2', 'tutorial', 'm1']) _card(id),
+      ];
+      final order = keyboardPinOrder(
+        drawn: drawn,
+        tierOf: {
+          'l1': PinTier.large,
+          'm1': PinTier.mid,
+          'm2': PinTier.mid,
+          'tutorial': PinTier.mid,
+          'd1': PinTier.small,
+          'd2': PinTier.small,
+        },
+        rankedIds: ['l1', 'm1', 'd2', 'm2', 'd1'],
+      );
+      // The tutorial's pin is not in the ranking, so it ends its tier.
+      expect(order.map((c) => c.activityId), [
+        'l1',
+        'm1',
+        'm2',
+        'tutorial',
+        'd2',
+        'd1',
+      ]);
     });
   });
 
