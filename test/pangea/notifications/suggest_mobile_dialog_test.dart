@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'dart:ui' as ui;
+import 'dart:ui' show Tristate;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -80,6 +80,21 @@ void main() {
           hasFocusAction: true,
         ),
       );
+      // The name is set inside Link: on web Link's own node merges only what
+      // is below it, and a name set around Link left the anchor with no name
+      // (#10332).
+      for (final label in [appStoreLabel, googlePlayLabel]) {
+        expect(
+          find.descendant(
+            of: find.byType(Link),
+            matching: find.byWidgetPredicate(
+              (widget) =>
+                  widget is Semantics && widget.properties.label == label,
+            ),
+          ),
+          findsOneWidget,
+        );
+      }
       // Each badge opens its listing in a new tab, so a click leaves this tab
       // on Pangea Chat (#9702).
       final links = tester.widgetList<Link>(find.byType(Link));
@@ -140,6 +155,7 @@ void main() {
   /// dismiss, over a page with controls of its own.
   group('opened over a page', () {
     const dialogStops = ['Close', appStoreLabel, googlePlayLabel, 'Got it!'];
+    final behindFocusNode = FocusNode(debugLabel: 'behind');
     OkCancelResult? result;
 
     Future<void> openDialog(WidgetTester tester) async {
@@ -162,7 +178,11 @@ void main() {
                         ),
                     child: const Text('open'),
                   ),
-                  TextButton(onPressed: () {}, child: const Text('behind')),
+                  TextButton(
+                    focusNode: behindFocusNode,
+                    onPressed: () {},
+                    child: const Text('behind'),
+                  ),
                 ],
               ),
             ),
@@ -185,7 +205,7 @@ void main() {
     String focusedLabel(WidgetTester tester) {
       final focused = find.semantics
           .byPredicate(
-            (node) => node.flagsCollection.isFocused == ui.Tristate.isTrue,
+            (node) => node.flagsCollection.isFocused == Tristate.isTrue,
           )
           .evaluate()
           .single;
@@ -226,32 +246,49 @@ void main() {
       variant: TargetPlatformVariant.desktop(),
     );
 
-    testWidgets(
-      'keeps the keyboard when the page behind is handed focus as the browser '
-      'tab regains it',
-      (tester) async {
-        final semantics = tester.ensureSemantics();
-        await openDialog(tester);
-        void viewFocus(ui.ViewFocusState state) =>
-            tester.binding.platformDispatcher.onViewFocusChange!(
-              ui.ViewFocusEvent(
-                viewId: tester.view.viewId,
-                state: state,
-                direction: ui.ViewFocusDirection.forward,
-              ),
-            );
+    testWidgets('takes the keyboard back when the page behind claims it', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await openDialog(tester);
 
-        viewFocus(ui.ViewFocusState.unfocused);
-        await tester.pumpAndSettle();
-        viewFocus(ui.ViewFocusState.focused);
-        await tester.pumpAndSettle();
+      // As a page that is still loading does: a field that focuses itself,
+      // or a panel that opens.
+      behindFocusNode.requestFocus();
+      await tester.pumpAndSettle();
+      expect(behindFocusNode.hasPrimaryFocus, isFalse);
 
-        await press(tester, LogicalKeyboardKey.tab);
-        expect(dialogStops, contains(focusedLabel(tester)));
-        semantics.dispose();
-      },
-      variant: TargetPlatformVariant.desktop(),
-    );
+      await press(tester, LogicalKeyboardKey.tab);
+      expect(dialogStops, contains(focusedLabel(tester)));
+
+      // And it lets go when it closes.
+      await press(tester, LogicalKeyboardKey.escape);
+      expect(find.byType(SuggestMobileDialog), findsNothing);
+      behindFocusNode.requestFocus();
+      await tester.pumpAndSettle();
+      expect(behindFocusNode.hasPrimaryFocus, isTrue);
+      semantics.dispose();
+    }, variant: TargetPlatformVariant.desktop());
+
+    testWidgets('leaves the keyboard with a route opened over it', (
+      tester,
+    ) async {
+      await openDialog(tester);
+
+      showDialog<void>(
+        context: tester.element(find.byType(SuggestMobileDialog)),
+        builder: (_) => AlertDialog(
+          actions: [TextButton(onPressed: () {}, child: const Text('over'))],
+        ),
+      );
+      await tester.pumpAndSettle();
+      await press(tester, LogicalKeyboardKey.tab);
+
+      expect(
+        Focus.of(tester.element(find.text('over'))).hasPrimaryFocus,
+        isTrue,
+      );
+    }, variant: TargetPlatformVariant.desktop());
 
     testWidgets('Escape closes it', (tester) async {
       await openDialog(tester);

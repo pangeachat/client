@@ -55,8 +55,9 @@ class SuggestMobileDialog extends StatelessWidget {
         // The route this opens in cannot be dismissed by its barrier, which
         // also turns off the route's own Escape. It also opens by itself over
         // a page that is still loading, and on staging Tab was seen walking
-        // that page: this takes the keyboard when the dialog opens (#10332).
+        // that page (#10332).
         child: OverlayKeyboardModal(
+          holdsFocusInRoute: true,
           onDismiss: () => _close(context),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 300),
