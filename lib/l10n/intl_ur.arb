@@ -2745,5 +2745,6 @@
     "emailLoadErrorBody": "اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
     "writingAssistanceChoicesDescription": "Pangea Chat صرف آپ کے پیغام کو درست یا ترجمہ نہیں کرتا۔ یہ آپ کو انتخاب دیتا ہے۔ کچھ صحیح ہیں اور کچھ غلط، اور کبھی کبھی ایک سے زیادہ صحیح ہوتے ہیں۔",
     "translatingLabel": "ترجمہ ہو رہا ہے…",
-    "contentByCreator": "{name} کی طرف سے"
+    "contentByCreator": "{name} کی طرف سے",
+    "turnPhoneUpright": "Pangea چیٹ استعمال کرنے کے لیے اپنا فون سیدھا کریں۔"
 }

@@ -2745,5 +2745,6 @@
     "emailLoadErrorBody": "Coniunctionem tuam verifica et iterum conare.",
     "writingAssistanceChoicesDescription": "Pangea Chat nōn sōlum tuum nūntium corrigit aut trānsfert. Optiōnēs tibi dat. Quaedam rēctae sunt et quaedam errātae, et interdum plūrēs quam ūna rēcta est.",
     "translatingLabel": "Interpretans…",
-    "contentByCreator": "Ab {name}"
+    "contentByCreator": "Ab {name}",
+    "turnPhoneUpright": "Telephonum tuum erige ut Pangea Chat utaris"
 }

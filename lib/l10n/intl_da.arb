@@ -11009,5 +11009,6 @@
     "emailLoadErrorBody": "Tjek din forbindelse, og prøv igen.",
     "writingAssistanceChoicesDescription": "Pangea Chat retter eller oversætter ikke bare din besked. Den giver dig valgmuligheder. Nogle er rigtige, og nogle er forkerte, og nogle gange er mere end én rigtig.",
     "translatingLabel": "Oversætter…",
-    "contentByCreator": "Af {name}"
+    "contentByCreator": "Af {name}",
+    "turnPhoneUpright": "Drej din telefon oprejst for at bruge Pangea Chat"
 }

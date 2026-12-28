@@ -2745,5 +2745,6 @@
     "emailLoadErrorBody": "خپله اړیکه وګورئ او بیا هڅه وکړئ.",
     "writingAssistanceChoicesDescription": "Pangea Chat یوازې ستاسو پیغام سم یا ژباړي نه. دا تاسو ته انتخابونه درکوي. ځینې سم دي او ځینې غلط دي، او کله ناکله له یو څخه ډیر سم وي.",
     "translatingLabel": "ژباړل کیږي…",
-    "contentByCreator": "د {name} لخوا"
+    "contentByCreator": "د {name} لخوا",
+    "turnPhoneUpright": "د Pangea Chat کارولو لپاره خپل تلیفون نېغ ونیسئ"
 }

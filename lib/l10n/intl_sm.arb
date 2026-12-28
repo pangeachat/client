@@ -2745,5 +2745,6 @@
     "emailLoadErrorBody": "Siaki lau fesoʻotaʻiga ma toe taumafai.",
     "writingAssistanceChoicesDescription": "E lē gata ina faasaʻo pe faaliliu e le Pangea Chat lau feʻau. E avatu ai filifiliga. O nisi e saʻo ae o nisi e sese, ma o nisi taimi e sili atu ma le tasi e saʻo.",
     "translatingLabel": "Fa'aliliuina…",
-    "contentByCreator": "Saunia e {name}"
+    "contentByCreator": "Saunia e {name}",
+    "turnPhoneUpright": "Fa'atū sa'o lau telefoni e fa'aaoga ai le Pangea Chat"
 }

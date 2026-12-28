@@ -11025,5 +11025,6 @@
     "emailLoadErrorBody": "Verifica tu connexion e reprova.",
     "writingAssistanceChoicesDescription": "Pangea Chat non solmente corrige o traduce tu message. Illo te da optiones. Alicunes es correcte e alicunes es incorrecte, e a vices plus de un es correcte.",
     "translatingLabel": "Traducente…",
-    "contentByCreator": "Per {name}"
+    "contentByCreator": "Per {name}",
+    "turnPhoneUpright": "Torna tu telephono vertical pro usar Pangea Chat"
 }

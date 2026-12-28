@@ -10095,5 +10095,6 @@
     "emailLoadErrorBody": "Controleer uw verbinding en probeer het opnieuw.",
     "writingAssistanceChoicesDescription": "Pangea Chat corrigeert of vertaalt je bericht niet alleen. Het geeft je keuzes. Sommige zijn goed en sommige zijn fout, en soms zijn er meerdere goed.",
     "translatingLabel": "Vertalen…",
-    "contentByCreator": "Door {name}"
+    "contentByCreator": "Door {name}",
+    "turnPhoneUpright": "Houd je telefoon rechtop om Pangea Chat te gebruiken"
 }

@@ -10132,5 +10132,6 @@
     "emailLoadErrorBody": "Tarkista yhteytesi ja yritä uudelleen.",
     "writingAssistanceChoicesDescription": "Pangea Chat ei ainoastaan korjaa tai käännä viestiäsi. Se antaa sinulle vaihtoehtoja. Jotkut ovat oikein ja jotkut väärin, ja joskus useampi kuin yksi on oikein.",
     "translatingLabel": "Käännetään…",
-    "contentByCreator": "Tekijä: {name}"
+    "contentByCreator": "Tekijä: {name}",
+    "turnPhoneUpright": "Käännä puhelin pystyasentoon käyttääksesi Pangea Chatia"
 }

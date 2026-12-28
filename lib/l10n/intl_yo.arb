@@ -2745,5 +2745,6 @@
     "emailLoadErrorBody": "Ṣàyẹ̀wò àsopọ̀ rẹ kí o sì tún gbìyànjú.",
     "writingAssistanceChoicesDescription": "Pangea Chat kìí ṣe àtúnṣe tàbí túmọ̀ ọ̀rọ̀ rẹ nìkan. Ó fún ọ ní àwọn àṣàyàn. Àwọn kan tọ̀nà, àwọn kan sì kò tọ̀nà, nígbà mìíràn ju ọ̀kan lọ sì tọ̀nà.",
     "translatingLabel": "Ń Túmọ̀…",
-    "contentByCreator": "Láti ọwọ́ {name}"
+    "contentByCreator": "Láti ọwọ́ {name}",
+    "turnPhoneUpright": "Gbé fóònù rẹ dúró láti lo Pangea Chat"
 }

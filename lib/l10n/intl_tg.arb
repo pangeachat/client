@@ -2745,5 +2745,6 @@
     "emailLoadErrorBody": "Пайвасти худро тафтиш кунед ва дубора кӯшиш кунед.",
     "writingAssistanceChoicesDescription": "Pangea Chat на танҳо паёми шуморо ислоҳ ё тарҷума мекунад. Он ба шумо интихобҳо медиҳад. Баъзеи онҳо дуруст ва баъзеи онҳо нодурустанд ва баъзан зиёда аз якто дуруст аст.",
     "translatingLabel": "Тарҷума мешавад…",
-    "contentByCreator": "Аз ҷониби {name}"
+    "contentByCreator": "Аз ҷониби {name}",
+    "turnPhoneUpright": "Барои истифодаи Pangea Chat телефонро рост гардонед"
 }

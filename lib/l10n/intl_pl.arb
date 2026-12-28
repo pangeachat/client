@@ -10180,5 +10180,6 @@
     "emailLoadErrorBody": "Sprawdź połączenie i spróbuj ponownie.",
     "writingAssistanceChoicesDescription": "Pangea Chat nie tylko poprawia ani tłumaczy Twojej wiadomości. Daje Ci wybór. Niektóre są poprawne, a niektóre błędne, a czasami więcej niż jedna jest poprawna.",
     "translatingLabel": "Tłumaczenie…",
-    "contentByCreator": "Autor: {name}"
+    "contentByCreator": "Autor: {name}",
+    "turnPhoneUpright": "Obróć telefon pionowo, aby korzystać z Pangea Chat"
 }
