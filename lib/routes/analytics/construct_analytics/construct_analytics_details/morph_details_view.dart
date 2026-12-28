@@ -112,10 +112,7 @@ class MorphDetailsView extends StatelessWidget {
                 reloadNotifier: reloadNotifier,
               ),
               if (localizedTag != null)
-                GrammarConstructExample(
-                  tag: localizedTag,
-                  langCode: GrammarConstructsProvider.exampleLangCode,
-                ),
+                GrammarConstructExample(tag: localizedTag),
               const Divider(),
               if (construct != null) ...[
                 ConstructXPProgressBar(construct: construct.id),

@@ -9,16 +9,11 @@ class GrammarConstructExample extends StatelessWidget {
   static const String _boldMarker = '**';
 
   final GrammarTag tag;
-
-  /// The language [tag]'s example is recorded in, which a screen reader reads
-  /// it in. Null or unknown leaves the example unmarked.
-  final String? langCode;
   final TextStyle? textStyle;
   final TextStyle exampleStyle;
   const GrammarConstructExample({
     super.key,
     required this.tag,
-    required this.langCode,
     this.textStyle,
     this.exampleStyle = const TextStyle(fontWeight: FontWeight.w700),
   });
@@ -63,7 +58,7 @@ class GrammarConstructExample extends StatelessWidget {
     // engine writes such a name into the page, where VoiceOver reads it in its
     // own language (#10337).
     return LanguageSemantics(
-      langCode: langCode,
+      langCode: tag.exampleLangCode,
       child: Semantics(
         label: tag.example.replaceAll(_boldMarker, ''),
         child: ExcludeSemantics(

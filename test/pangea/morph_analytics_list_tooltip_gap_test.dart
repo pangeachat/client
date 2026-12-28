@@ -101,7 +101,6 @@ class _FakeAnalyticsView
     targetLanguage: 'de',
     userL1: 'en',
     features: [],
-    exampleLangCode: 'de',
   );
 
   @override

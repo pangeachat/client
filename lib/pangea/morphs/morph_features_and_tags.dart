@@ -11,11 +11,6 @@ class MorphFeaturesAndTags {
   final String _userL1;
   final List<MorphFeatureTags> _features;
 
-  /// The language every tag's example is written in: the language the labels
-  /// were built for. The built-in labels are English whatever the learner's
-  /// target language, so this is not always that language.
-  final String exampleLangCode;
-
   static final Map<String, Map<String, GrammarFeature>> _featureLookup = {};
 
   static final Map<String, Map<String, Map<String, GrammarTag>>> _tagLookup =
@@ -25,7 +20,6 @@ class MorphFeaturesAndTags {
     required String targetLanguage,
     required String userL1,
     required List<MorphFeatureTags> features,
-    required this.exampleLangCode,
   }) : _targetLanguage = targetLanguage,
        _userL1 = userL1,
        _features = features;
@@ -49,7 +43,6 @@ class MorphFeaturesAndTags {
       targetLanguage: targetLanguage ?? response.targetLanguage,
       userL1: userL1 ?? response.userL1,
       features: sortedFeatures,
-      exampleLangCode: response.targetLanguage,
     );
   }
 

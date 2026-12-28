@@ -67,9 +67,6 @@ class GrammarConstructsProvider {
   }) async =>
       (await fetchFeaturesAndTags()).distractorTagValues(feature, answerTag);
 
-  /// The language the examples of [getTag]'s tags are written in.
-  static String get exampleLangCode => getFeaturesAndTags().exampleLangCode;
-
   static GrammarFeature? getFeature({required String feature}) {
     final morphs = getFeaturesAndTags();
     return morphs.getFeature(feature);

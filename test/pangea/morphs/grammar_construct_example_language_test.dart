@@ -33,7 +33,8 @@ List<(String, Locale?)> _nodes(WidgetTester tester) {
 const _title = 'Noun';
 const _sentence = '学生来了。';
 
-const _tag = GrammarTag(
+GrammarTag _tag(String? langCode) => GrammarTag(
+  exampleLangCode: langCode,
   value: 'NOUN',
   description: 'A person, place or thing.',
   display: true,
@@ -49,7 +50,7 @@ void main() {
         body: Column(
           children: [
             const Text(_title),
-            GrammarConstructExample(tag: _tag, langCode: langCode),
+            GrammarConstructExample(tag: _tag(langCode)),
           ],
         ),
       ),
@@ -106,30 +107,73 @@ void main() {
     semantics.dispose();
   });
 
-  group('MorphFeaturesAndTags.exampleLangCode', () {
-    test('is the language the fetched labels were built for', () {
+  group('a tag carries the language of its example', () {
+    Map<String, dynamic> fetched(String example) => {
+      "user_l1": "es",
+      "source_l1": "en",
+      "target_language": "zh",
+      "features": [
+        {
+          "feature": "pos",
+          "feature_title": "Part of speech",
+          "values": [
+            {
+              "value": "NOUN",
+              "display": true,
+              "example": example,
+              "sequence_position": 1.5,
+              "title": "Noun",
+              "description": "",
+            },
+          ],
+        },
+      ],
+    };
+
+    setUp(MorphFeaturesAndTags.clearLookupCache);
+
+    test('fetched labels: the language they were built for', () {
       final morphs = MorphFeaturesAndTags.fromGrammarConstructsResponse(
-        response: GrammarConstructsResponse.fromJson({
-          "user_l1": "en",
-          "source_l1": "en",
-          "target_language": "zh",
-          "features": [],
-        }),
+        response: GrammarConstructsResponse.fromJson(fetched('**学生**来了。')),
       );
-      expect(morphs.exampleLangCode, 'zh');
+      expect(morphs.getTag('pos', 'NOUN')!.exampleLangCode, 'zh');
     });
 
-    test('is English for the built-in labels, whatever the target '
-        'language', () {
-      final morphs = MorphFeaturesAndTags.defaultFeaturesAndTags(
+    test('built-in labels: English, whatever the target language, and still '
+        'English once fetched labels replace them', () {
+      final builtIn = MorphFeaturesAndTags.defaultFeaturesAndTags(
         targetLanguage: 'zh',
         userL1: 'es',
-      );
-      expect(
-        morphs.exampleLangCode,
-        defaultGrammarConstructsResponse['target_language'],
-      );
-      expect(morphs.exampleLangCode, 'en');
+      ).getTag('pos', 'NOUN')!;
+      expect(builtIn.exampleLangCode, 'en');
+
+      // The tag lookup is remembered per language pair, so the built-in tag
+      // can outlive the fetch. Its language must stay its own.
+      final after = MorphFeaturesAndTags.fromGrammarConstructsResponse(
+        response: GrammarConstructsResponse.fromJson(fetched('**学生**来了。')),
+      ).getTag('pos', 'NOUN')!;
+      expect((
+        after.example,
+        after.exampleLangCode,
+      ), anyOf((builtIn.example, 'en'), ('**学生**来了。', 'zh')));
+    });
+
+    test('a copy keeps the language', () {
+      final tag = _tag('zh').copyWith(title: 'Nom');
+      expect(tag.exampleLangCode, 'zh');
+    });
+
+    test('built-in examples mark their word the way the card reads it', () {
+      final examples = GrammarConstructsResponse.fromJson(
+        defaultGrammarConstructsResponse,
+      ).features.expand((f) => f.tags).map((t) => t.example);
+      for (final example in examples) {
+        expect(
+          example.replaceAll('**', ''),
+          isNot(contains('*')),
+          reason: 'a lone asterisk is shown and read aloud: $example',
+        );
+      }
     });
   });
 }
