@@ -46,6 +46,7 @@ import 'package:fluffychat/routes/world/course_context_bar.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_courses_list_view.dart';
 import 'package:fluffychat/routes/world/left_panel/workspace_left_panel.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
 import 'package:fluffychat/routes/world/mobile_search_bar.dart';
 import 'package:fluffychat/routes/world/panel_card.dart';
 import 'package:fluffychat/routes/world/right_panel/workspace_right_panel.dart';
@@ -679,7 +680,10 @@ class WorkspaceShell extends StatelessWidget {
                             right: _ShellLayout.chromeMargin,
                             child: FocusTraversalOrder(
                               order: WorkspaceOrder.cluster.focusOrder,
-                              child: WorldUserCluster(key: _userClusterKey),
+                              // Drawn over the map, so its pins keep clear.
+                              child: MapPinObstacle(
+                                child: WorldUserCluster(key: _userClusterKey),
+                              ),
                             ),
                           )
                         else if (l.analyticsBarVisible)
@@ -704,7 +708,12 @@ class WorkspaceShell extends StatelessWidget {
                                   ),
                               child: FocusTraversalOrder(
                                 order: WorkspaceOrder.cluster.focusOrder,
-                                child: WorldAnalyticsBar(key: _userClusterKey),
+                                // Drawn over the map, so its pins keep clear.
+                                child: MapPinObstacle(
+                                  child: WorldAnalyticsBar(
+                                    key: _userClusterKey,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -1820,7 +1829,7 @@ class _ShellLayout {
     // (world-map.instructions.md → Priority matrix): its one-line bar covers
     // only its own band, not the column's full height. So the map keeps the
     // rail as its left overlay and gets the bar's footprint on its own, which
-    // card placement and camera fits keep clear of (#9291). The canvas keeps
+    // cards, mid pins and camera fits keep clear of (#9291). The canvas keeps
     // [leftInset].
     final courseBarSlot = courseAtFloor && layout.left[0].vis != PanelVis.hidden
         ? layout.left[0]

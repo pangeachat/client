@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
+import 'package:fluffychat/routes/world/world_map_view.dart';
 
 void main() {
   // The real large-card footprint. The card sits ABOVE its pin (flutter_map's
@@ -43,12 +44,14 @@ void main() {
     required Map<String, Offset?> offsets,
     List<String>? ordered,
     String? focusedId,
+    Rect safeArea = viewport,
     int midBudget = 10,
     List<Rect> obstacleRects = const [],
   }) => placeMidPins(
     orderedCandidates: ordered ?? offsets.keys.toList(),
     focusedId: focusedId,
     screenOffsetOf: (id) => offsets[id],
+    safeArea: safeArea,
     midBudget: midBudget,
     obstacleRects: obstacleRects,
   );
@@ -320,6 +323,114 @@ void main() {
         offsets: {'gone': null, 'here': const Offset(300, 300)},
       );
       expect(r.midIds, {'here'});
+    });
+  });
+
+  // #10319: a mid pin keeps to the screen and clear of the map's own controls,
+  // as a card does.
+  group('placeMidPins — fit and controls', () {
+    test('a mid pin whose head runs off the top edge is demoted', () {
+      // The head balloons up from the tip: y[-14,40] spills above the 0 edge.
+      final r = placeMid(offsets: {'a': const Offset(100, 40)});
+      expect(r.midIds, isEmpty);
+    });
+
+    test('a mid pin whose head runs off the left edge is demoted', () {
+      // x[-12,32] spills past the 0 left edge.
+      final r = placeMid(offsets: {'a': const Offset(10, 300)});
+      expect(r.midIds, isEmpty);
+    });
+
+    test('a mid pin under an open panel (inset safe area) is demoted', () {
+      // A 300px-wide left panel: 'under' spans x[288,332], 'beside' x[378,422].
+      final r = placeMid(
+        offsets: {
+          'under': const Offset(310, 300),
+          'beside': const Offset(400, 300),
+        },
+        safeArea: const Rect.fromLTRB(300, 0, 800, 600),
+      );
+      expect(r.midIds, {'beside'});
+    });
+
+    test('a mid pin under a control drawn over the map is demoted', () {
+      // A top-right control x[600,800] y[0,120]: 'under' spans y[46,100],
+      // 'below' y[246,300].
+      final r = placeMid(
+        offsets: {
+          'under': const Offset(650, 100),
+          'below': const Offset(650, 300),
+        },
+        obstacleRects: [const Rect.fromLTWH(600, 0, 200, 120)],
+      );
+      expect(r.midIds, {'below'});
+    });
+
+    test('a focused mid pin that does not fit is demoted too', () {
+      final r = placeMid(offsets: {'f': const Offset(100, 40)}, focusedId: 'f');
+      expect(r.midIds, isEmpty);
+    });
+
+    test('a demoted mid pin frees its slot for one that fits', () {
+      final r = placeMid(
+        offsets: {'hi': const Offset(100, 40), 'lo': const Offset(300, 300)},
+        ordered: ['hi', 'lo'],
+        midBudget: 1,
+      );
+      expect(r.midIds, {'lo'});
+    });
+  });
+
+  // #10319: where cards and mid pins may sit. The shell measures the rail and
+  // the panels from inside the device's safe area, so the device's own insets
+  // (a notch, a home bar) come off on top of them.
+  group('WorldMapView.pinSafeArea', () {
+    const margin = WorldMapView.pinSafeAreaMargin;
+
+    test('with no insets or overlays, the map less the margin', () {
+      expect(
+        WorldMapView.pinSafeArea(
+          mapSize: const Size(400, 800),
+          padding: EdgeInsets.zero,
+          leftOverlayWidth: 0,
+          rightOverlayWidth: 0,
+        ),
+        const Rect.fromLTRB(margin, margin, 400 - margin, 800 - margin),
+      );
+    });
+
+    test("a phone's status bar and home bar come off the top and bottom", () {
+      expect(
+        WorldMapView.pinSafeArea(
+          mapSize: const Size(390, 844),
+          padding: const EdgeInsets.only(top: 59, bottom: 34),
+          leftOverlayWidth: 0,
+          rightOverlayWidth: 0,
+        ),
+        const Rect.fromLTRB(
+          margin,
+          59 + margin,
+          390 - margin,
+          844 - 34 - margin,
+        ),
+      );
+    });
+
+    test('side insets and the overlays inside them both come off', () {
+      expect(
+        WorldMapView.pinSafeArea(
+          mapSize: const Size(1280, 600),
+          padding: const EdgeInsets.only(left: 44, right: 44),
+          leftOverlayWidth: 76,
+          rightOverlayWidth: 400,
+        ),
+        const Rect.fromLTRB(
+          44 + 76 + margin,
+          margin,
+          1280 - 44 - 400 - margin,
+          600 - margin,
+        ),
+      );
     });
   });
 }

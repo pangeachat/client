@@ -717,8 +717,9 @@ class PlacementResult {
 /// large card is a *box*, not a point (world-map.instructions.md, pipeline step
 /// 4). Walks [orderedCandidates] top-down and admits one as large only if its
 /// card footprint fits the unclaimed [safeArea] (on-screen, not under a panel)
-/// and overlaps neither an [obstacleRects] chrome footprint inside it (the
-/// course context bar, #9291) nor a card already placed this pass. The [focusedId] (its
+/// and overlaps neither an [obstacleRects] footprint inside it (the course
+/// context bar, #9291, and the controls drawn over the map, #10319) nor a card
+/// already placed this pass. The [focusedId] (its
 /// detail panel is open) is placed **first** when it is itself a candidate, so
 /// its footprint is claimed before the rest and the others yield around it —
 /// priority Focused → by score. Focus does not *force* a card: a focused pin that
@@ -857,9 +858,10 @@ Rect pinRectAt(
 
 /// The outcome of the mid-pin placement pass ([placeMidPins]): which candidates
 /// render as `mid`. A candidate absent from [midIds] was demoted to a small dot
-/// — either its footprint overlapped a placed large card (large draws above, so
-/// the mid would sit under it) or it overlapped a higher-scored mid pin already
-/// placed this pass (world-map.instructions.md, pipeline step 4).
+/// — its footprint ran off the safe area, sat under a placed large card (large
+/// draws above) or a control drawn over the map, or overlapped a higher-scored
+/// mid pin already placed this pass (world-map.instructions.md, pipeline step
+/// 4).
 class MidPlacementResult {
   final Set<String> midIds;
   const MidPlacementResult({this.midIds = const {}});
@@ -867,10 +869,12 @@ class MidPlacementResult {
 
 /// Lay the score-ordered mid candidates onto real screen positions, mirroring
 /// [placeLargeCards]: a candidate earns `mid` only if its teardrop footprint
-/// ([midPinRect]) overlaps neither a placed large card ([obstacleRects]) nor a
-/// mid pin already placed this pass. One that can't is demoted to a small dot
-/// (it falls through to the small tier), so two mid pins never stack and a mid
-/// pin never sits under a large card (the two overlaps this pass prevents).
+/// ([midPinRect]) fits the unclaimed [safeArea] (on-screen, not under a panel)
+/// and overlaps neither an [obstacleRects] footprint (the placed large cards,
+/// the course context bar and the controls drawn over the map) nor a mid pin
+/// already placed this pass. One that can't is demoted to a small dot (it
+/// falls through to the small tier), so a mid pin never stacks on another,
+/// hides under a card or a control, or runs off the screen.
 ///
 /// [focusedId] is placed **first** when it is a candidate, so an open pin keeps
 /// its mid spot and lower-scored neighbours yield around it (priority Focused →
@@ -883,6 +887,7 @@ MidPlacementResult placeMidPins({
   required List<String> orderedCandidates,
   required String? focusedId,
   required Offset? Function(String id) screenOffsetOf,
+  required Rect safeArea,
   int midBudget = 10,
   List<Rect> obstacleRects = const [],
   double headDiameter = PinSize.midDiameter,
@@ -906,8 +911,10 @@ MidPlacementResult placeMidPins({
       headDiameter: headDiameter,
       pointHeight: pointHeight,
     );
-    // Under a placed large card, or over a higher-scored mid pin: demote to a
-    // dot (skip — it isn't added to midIds, so it falls to the small tier).
+    // Off the safe area, under a placed large card or a control, or over a
+    // higher-scored mid pin: demote to a dot (skip — it isn't added to midIds,
+    // so it falls to the small tier).
+    if (!_fitsWithin(safeArea, rect)) continue;
     if (obstacleRects.any(rect.overlaps)) continue;
     if (placedRects.any(rect.overlaps)) continue;
     midIds.add(id);

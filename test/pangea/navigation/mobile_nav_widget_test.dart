@@ -10,6 +10,7 @@ import 'package:fluffychat/features/tutorials/tutorial_target.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/world/left_panel/floor_chevron.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
 import 'package:fluffychat/widgets/layouts/mobile_course_slot.dart';
 import 'package:fluffychat/widgets/layouts/mobile_nav_widget.dart';
 
@@ -1805,6 +1806,43 @@ void main() {
       // bar renders at opacity 0 for the rest of the process.
       await pumpNav(tester, onCavityFullChanged: reports.add);
       expect(reports.last, isFalse);
+    });
+  });
+
+  // #10319: the box is drawn over the map, so the map's cards and mid pins
+  // keep clear of it at the height it is drawn, and of nothing above it.
+  group('map pin obstacle', () {
+    Rect obstacleOnScreen(WidgetTester tester) => MapPinObstacles.instance
+        .rectsIn(tester.renderObject<RenderBox>(find.byType(MaterialApp)))
+        .single;
+
+    testWidgets('the rail alone covers only the bottom of the screen', (
+      tester,
+    ) async {
+      await pumpNav(tester);
+      final rect = obstacleOnScreen(tester);
+      expect(rect.bottom, 800);
+      expect(rect.width, 400);
+      expect(rect.top, greaterThan(800 * 0.75));
+    });
+
+    testWidgets('a course sheet raises it to the sheet\'s top', (tester) async {
+      await pumpNav(tester);
+      final railOnly = obstacleOnScreen(tester);
+      await unmountNav(tester);
+
+      await pumpNav(
+        tester,
+        activeSection: AppSection.courses,
+        cavityChild: const Text('Course card'),
+        cavityKey: 'course-a',
+        cavityDefaultsToPeek: true,
+      );
+      final cavity = tester.getRect(find.byKey(const ValueKey('navCavityBox')));
+      final withSheet = obstacleOnScreen(tester);
+      expect(withSheet.top, lessThanOrEqualTo(cavity.top));
+      expect(withSheet.top, lessThan(railOnly.top - cavity.height + 1));
+      expect(withSheet.bottom, 800);
     });
   });
 }

@@ -44,6 +44,7 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
 import 'package:fluffychat/routes/world/world_map_client_extension.dart';
 import 'package:fluffychat/routes/world/world_map_constants.dart';
 import 'package:fluffychat/routes/world/world_map_dismissals.dart';
@@ -151,8 +152,8 @@ class WorldMap extends StatefulWidget {
   /// The course context bar's footprint, in map coordinates, while the course
   /// panel rests at its floor on wide; null otherwise. A collapsed course panel
   /// is not seated, so [leftOverlayWidth] leaves it out and only this band is
-  /// covered: large cards are not placed under it, camera fits keep clear of
-  /// it, and the course-scope empty-view card sits below it (#9291).
+  /// covered: cards and mid pins are not placed under it, camera fits keep
+  /// clear of it, and the course-scope empty-view card sits below it (#9291).
   final Rect? courseBarRect;
 
   /// Logical-pixel width of the map actually visible between the open side panels
@@ -286,6 +287,21 @@ class WorldMapController extends State<WorldMap>
   Timer? _moveSettleTimer;
   StreamSubscription<MapEvent>? _mapEventSub;
 
+  /// Rebuilds the view, and so places the pins again, once the controls drawn
+  /// over the map ([MapPinObstacles]) have held still for
+  /// [WorldMapConstants.moveSettle]: a control that appeared, went away, moved
+  /// or resized, such as a notice under the search box or a phone sheet the
+  /// learner dragged. Waiting for them to settle, like the camera, keeps a
+  /// sheet drag from re-tiering the pins every frame.
+  Timer? _obstacleSettleTimer;
+
+  void _onMapPinObstaclesChanged() {
+    _obstacleSettleTimer?.cancel();
+    _obstacleSettleTimer = Timer(WorldMapConstants.moveSettle, () {
+      if (mounted) setState(() {});
+    });
+  }
+
   bool _loadingPins = false;
   Timer? _refetchDebounce;
 
@@ -313,6 +329,7 @@ class WorldMapController extends State<WorldMap>
     MapContextController.notifier.addListener(_onContextChange);
     MapCameraFocusRequests.notifier.addListener(_onCameraFocusRequest);
     CourseReloadRequests.notifier.addListener(_onCourseReloadRequest);
+    MapPinObstacles.instance.addListener(_onMapPinObstaclesChanged);
 
     _registerTutorialLaunchers();
 
@@ -495,6 +512,7 @@ class WorldMapController extends State<WorldMap>
     _liveStateRecomputeDebounce?.cancel();
     _dismissalExpiryTimer?.cancel();
     _moveSettleTimer?.cancel();
+    _obstacleSettleTimer?.cancel();
     _mapEventSub?.cancel();
     mapPanTick.dispose();
     viewRevision.dispose();
@@ -502,6 +520,7 @@ class WorldMapController extends State<WorldMap>
     MapContextController.notifier.removeListener(_onContextChange);
     MapCameraFocusRequests.notifier.removeListener(_onCameraFocusRequest);
     CourseReloadRequests.notifier.removeListener(_onCourseReloadRequest);
+    MapPinObstacles.instance.removeListener(_onMapPinObstaclesChanged);
     ActivityPlanRepo.instance.removeListener(_onPlanHydrate);
     DiscoveredSessionsCache.instance.removeListener(
       _onDiscoveredPreviewsChanged,
