@@ -1,3 +1,4 @@
+import 'dart:math' show min;
 import 'dart:ui' as ui show SemanticsHitTestBehavior;
 
 import 'package:flutter/material.dart';
@@ -110,10 +111,12 @@ class _CallPanelState extends State<CallPanel> {
                       children: [
                         // #Pangea
                         // A call played for an activity lives on its
-                        // activity's screen: the learner can neither minimize
-                        // it to a tile over the session nor make it full
-                        // screen. Only when the app itself has put it full
-                        // screen is the way back out shown. The row keeps its
+                        // activity's screen: the learner cannot make it full
+                        // screen, and only when the app itself has is the way
+                        // back out shown. They can minimize it only where that
+                        // docks it under the activity's goals
+                        // ([CallPanel.canMinimize]), to read the activity and
+                        // its vocabulary while they talk. The row keeps its
                         // height so the panel lays out as before.
                         if (session.activityRoomId == null)
                           _topBar(l10n)
@@ -121,6 +124,11 @@ class _CallPanelState extends State<CallPanel> {
                           Align(
                             alignment: Alignment.centerRight,
                             child: _fullscreenButton(l10n),
+                          )
+                        else if (widget.canMinimize)
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: _minimizeButton(l10n),
                           )
                         else
                           const SizedBox(height: kMinInteractiveDimension),
@@ -337,14 +345,13 @@ class _CallPanelState extends State<CallPanel> {
   /// resizing the call must never be the thing that ends it.
   Widget _topBar(L10n l10n) => Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    children: [
-      _OverlayFreeIconButton(
-        label: l10n.callMinimize,
-        icon: const Icon(Icons.expand_more, color: Colors.white),
-        onPressed: session.minimize,
-      ),
-      _fullscreenButton(l10n),
-    ],
+    children: [_minimizeButton(l10n), _fullscreenButton(l10n)],
+  );
+
+  Widget _minimizeButton(L10n l10n) => _OverlayFreeIconButton(
+    label: l10n.callMinimize,
+    icon: const Icon(Icons.expand_more, color: Colors.white),
+    onPressed: session.minimize,
   );
 
   Widget _fullscreenButton(L10n l10n) => _OverlayFreeIconButton(
@@ -483,64 +490,41 @@ class _CallPanelState extends State<CallPanel> {
     );
   }
 
+  /// The one order of a call's controls, the bot call's row included: Hang up
+  /// first, then Mute, then what only this kind of call has.
   Widget _controls(L10n l10n) {
     final live =
         session.stage == CallStage.connected && !session.isReconnecting;
-    final mute = CallButton(
-      icon: session.muted ? Icons.mic_off : Icons.mic,
-      label: session.muted ? l10n.callUnmute : l10n.callMute,
-      background: Colors.white.withValues(alpha: 0.14),
-      foreground: Colors.white,
-      onPressed: (live && !session.mediaHeld) ? session.toggleMute : null,
-    );
-    final hangUp = CallButton(
-      icon: Icons.call_end,
-      label: l10n.callHangUp,
-      background: const Color(0xFFD32F2F),
-      foreground: Colors.white,
-      large: true,
-      onPressed: session.endCall,
-    );
-    final camera = CallButton(
-      icon: session.cameraOn ? Icons.videocam : Icons.videocam_off,
-      label: session.cameraOn ? l10n.callCameraOff : l10n.callCameraOn,
-      background: Colors.white.withValues(alpha: 0.14),
-      foreground: Colors.white,
-      onPressed: (live && !session.mediaHeld) ? session.toggleCamera : null,
-    );
-    // #Pangea
-    // A call played for an activity is minimized from here, to the tile
-    // under the activity's goals, so the learner can see the activity and
-    // its vocabulary while they talk. Never while the app holds it full
-    // screen, and only where minimizing shows the session with the call
-    // docked under its goals ([CallPanel.canMinimize]).
-    final inActivity = session.activityRoomId != null;
-    final minimize = inActivity && !session.fullscreen && widget.canMinimize
-        ? CallButton(
-            icon: Icons.expand_more,
-            label: l10n.callMinimize,
-            background: Colors.white.withValues(alpha: 0.14),
-            foreground: Colors.white,
-            onPressed: session.minimize,
-          )
-        : null;
-    // One order for every call with a friend, a direct chat's or an
-    // activity's, and the one WhatsApp and Discord use: the extras first,
-    // then mute, and the red button last. A call with Pangea Bot has a row of
-    // its own, with Hang up first (bot_call_panel.dart).
-    final buttons = [?minimize, camera, mute, hangUp];
-    // Pangea#
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 28, top: 16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          for (final (index, button) in buttons.indexed) ...[
-            if (index > 0) const SizedBox(width: 22),
-            button,
-          ],
-        ],
-      ),
+    final canUse = live && !session.mediaHeld;
+    final fill = Colors.white.withValues(alpha: 0.14);
+    return CallControlRow(
+      count: 3,
+      controls: (size) => [
+        CallControl(
+          icon: Icons.call_end,
+          label: l10n.callHangUp,
+          background: const Color(0xFFD32F2F),
+          foreground: Colors.white,
+          size: size,
+          onPressed: session.endCall,
+        ),
+        CallControl(
+          icon: session.muted ? Icons.mic_off : Icons.mic,
+          label: session.muted ? l10n.callUnmute : l10n.callMute,
+          background: fill,
+          foreground: Colors.white,
+          size: size,
+          onPressed: canUse ? session.toggleMute : null,
+        ),
+        CallControl(
+          icon: session.cameraOn ? Icons.videocam : Icons.videocam_off,
+          label: session.cameraOn ? l10n.callCameraOff : l10n.callCameraOn,
+          background: fill,
+          foreground: Colors.white,
+          size: size,
+          onPressed: canUse ? session.toggleCamera : null,
+        ),
+      ],
     );
   }
 
@@ -605,15 +589,18 @@ class _CallPanelState extends State<CallPanel> {
 
   /// A failed call keeps its screen — vanishing on failure is what makes an
   /// error indistinguishable from a crash — until the user dismisses it.
-  Widget _failedControls(L10n l10n) => Padding(
-    padding: const EdgeInsets.only(bottom: 28, top: 16),
-    child: CallButton(
-      icon: Icons.close,
-      label: l10n.close,
-      background: Colors.white.withValues(alpha: 0.14),
-      foreground: Colors.white,
-      onPressed: session.dismissFailed,
-    ),
+  Widget _failedControls(L10n l10n) => CallControlRow(
+    count: 1,
+    controls: (size) => [
+      CallControl(
+        icon: Icons.close,
+        label: l10n.close,
+        background: Colors.white.withValues(alpha: 0.14),
+        foreground: Colors.white,
+        size: size,
+        onPressed: session.dismissFailed,
+      ),
+    ],
   );
 }
 
@@ -748,8 +735,8 @@ String formatCallDuration(Duration d) {
   return '$m:$s';
 }
 
-/// The minimized call: a slim tile with the essentials — who, how long, mute,
-/// hang up — and a tap anywhere else to expand. Docked at the top of the chat
+/// The minimized call: a slim tile with the essentials — who, how long, hang
+/// up, mute, in the panel's order — and a tap anywhere else to expand. Docked at the top of the chat
 /// pane while its room is open; floating (via the global host) when the user
 /// has navigated elsewhere.
 class CallMiniTile extends StatelessWidget {
@@ -857,7 +844,7 @@ class CallMiniTile extends StatelessWidget {
                     ),
                     const SizedBox(width: 6),
                     Semantics(
-                      label: call.muted ? l10n.callUnmute : l10n.callMute,
+                      label: l10n.callHangUp,
                       button: true,
                       // a11y-ignore: the name is on the Semantics above. This
                       // tile also renders from GlobalCallTile, which sits above
@@ -867,28 +854,28 @@ class CallMiniTile extends StatelessWidget {
                       child: IconButton(
                         // a11y-ignore: named by the Semantics above
                         visualDensity: VisualDensity.compact,
-                        icon: Icon(
-                          call.muted ? Icons.mic_off : Icons.mic,
-                          size: 20,
-                          color: Colors.white,
-                        ),
-                        onPressed: call.canToggleMute ? call.toggleMute : null,
-                      ),
-                    ),
-                    Semantics(
-                      label: l10n.callHangUp,
-                      button: true,
-                      // a11y-ignore: as above -- named by the Semantics, and no
-                      // Overlay above the router for a Tooltip to use.
-                      child: IconButton(
-                        // a11y-ignore: named by the Semantics above
-                        visualDensity: VisualDensity.compact,
                         icon: const Icon(
                           Icons.call_end,
                           size: 20,
                           color: Color(0xFFEF5350),
                         ),
                         onPressed: call.hangUp,
+                      ),
+                    ),
+                    Semantics(
+                      label: call.muted ? l10n.callUnmute : l10n.callMute,
+                      button: true,
+                      // a11y-ignore: as above -- named by the Semantics, and no
+                      // Overlay above the router for a Tooltip to use.
+                      child: IconButton(
+                        // a11y-ignore: named by the Semantics above
+                        visualDensity: VisualDensity.compact,
+                        icon: Icon(
+                          call.muted ? Icons.mic_off : Icons.mic,
+                          size: 20,
+                          color: Colors.white,
+                        ),
+                        onPressed: call.canToggleMute ? call.toggleMute : null,
                       ),
                     ),
                   ],
@@ -902,46 +889,58 @@ class CallMiniTile extends StatelessWidget {
   }
 }
 
-/// A round call control with its name under it.
-class CallButton extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final Color background;
-  final Color foreground;
-  final bool large;
-  final VoidCallback? onPressed;
+/// The one row a call's controls sit in, a friend's or Pangea Bot's: all the
+/// same size, and smaller only where [count] of them do not fit the width.
+class CallControlRow extends StatelessWidget {
+  static const double _gap = 12;
+  static const double _margin = 16;
 
-  const CallButton({
+  final int count;
+
+  /// The controls in order, each to be drawn at the size given.
+  final List<Widget> Function(double size) controls;
+
+  const CallControlRow({
+    required this.count,
+    required this.controls,
     super.key,
-    required this.icon,
-    required this.label,
-    required this.background,
-    required this.foreground,
-    required this.onPressed,
-    this.large = false,
   });
 
   @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      CallControl(
-        icon: icon,
-        label: label,
-        background: background,
-        foreground: foreground,
-        onPressed: onPressed,
-        size: large ? 66 : CallControl.defaultSize,
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(_margin, 14, _margin, 18),
+    child: LayoutBuilder(
+      builder: (context, row) => Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: _gap,
+        children: controls(
+          min(
+            CallControl.defaultSize,
+            (row.maxWidth - _gap * (count - 1)) / count,
+          ),
+        ),
       ),
-      const SizedBox(height: 8),
-      Text(label, style: const TextStyle(color: Colors.white70, fontSize: 12)),
-    ],
+    ),
   );
 }
 
-/// The round control itself, with no text of its own: a friend call's row
-/// captions it ([CallButton]), a call with Pangea Bot shows it bare, with a
-/// tooltip.
+/// [child] with [message] as its tooltip, where one can show. A call in full
+/// screen renders above the router, where a Tooltip has no Overlay and throws
+/// (#8779), so there it has none. The name a screen reader reads is the
+/// child's own.
+class _CallTooltip extends StatelessWidget {
+  final String message;
+  final Widget child;
+  const _CallTooltip({required this.message, required this.child});
+
+  @override
+  Widget build(BuildContext context) => Overlay.maybeOf(context) == null
+      ? child
+      : Tooltip(message: message, excludeFromSemantics: true, child: child);
+}
+
+/// A round call control, with no text of its own: its name is its tooltip and
+/// what a screen reader reads.
 class CallControl extends StatelessWidget {
   static const double defaultSize = 56;
 
@@ -960,11 +959,6 @@ class CallControl extends StatelessWidget {
   final double size;
   final VoidCallback? onPressed;
 
-  /// Whether to show [label] as a tooltip. Off for a friend call: full screen
-  /// it renders above the router, where a Tooltip has no Overlay and throws
-  /// (#8779).
-  final bool tooltip;
-
   const CallControl({
     super.key,
     required this.icon,
@@ -975,17 +969,13 @@ class CallControl extends StatelessWidget {
     this.semanticsHint,
     this.toggled,
     this.size = defaultSize,
-    this.tooltip = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final disabled = onPressed == null;
-    // Labelled on the CONTROL, not only beside it. A caption is a separate
-    // widget, so without this the button itself reaches a screen reader
-    // unnamed -- and an end-to-end test can only find it by pixel position,
-    // which is what made the call harness silently useless once the layout
-    // moved.
+    // The control has no caption, so this is the only name a screen reader or
+    // an end-to-end test can find it by.
     final control = Semantics(
       button: true,
       enabled: !disabled,
@@ -1002,19 +992,13 @@ class CallControl extends StatelessWidget {
             onTap: onPressed,
             child: SizedBox.square(
               dimension: size,
-              child: Icon(
-                icon,
-                color: foreground,
-                size: size > defaultSize ? 30 : 24,
-              ),
+              child: Icon(icon, color: foreground, size: 24),
             ),
           ),
         ),
       ),
     );
-    if (!tooltip) return control;
-    // The name is on the Semantics above; said once.
-    return Tooltip(message: label, excludeFromSemantics: true, child: control);
+    return _CallTooltip(message: label, child: control);
   }
 }
 
@@ -1044,7 +1028,8 @@ class _MuteBadge extends StatelessWidget {
   }
 }
 
-/// An icon button whose accessible name is a Semantics label, not a Tooltip.
+/// An icon button whose accessible name is a Semantics label, not its Tooltip,
+/// which shows only where there is an Overlay ([_CallTooltip]).
 ///
 /// In fullscreen the global call tile renders [CallPanel] above the router,
 /// where nothing has an Overlay ancestor. A Tooltip is an OverlayPortal, so
@@ -1067,11 +1052,14 @@ class _OverlayFreeIconButton extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     label: label,
     button: true,
-    child: IconButton(
-      // a11y-ignore: named by the Semantics above -- no Overlay above the
-      // router for a Tooltip to render into.
-      icon: icon,
-      onPressed: onPressed,
+    child: _CallTooltip(
+      message: label,
+      child: IconButton(
+        // a11y-ignore: named by the Semantics above -- no Overlay above the
+        // router for a Tooltip to render into.
+        icon: icon,
+        onPressed: onPressed,
+      ),
     ),
   );
 }

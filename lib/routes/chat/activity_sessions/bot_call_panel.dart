@@ -13,7 +13,7 @@ import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 
 /// A call with Pangea Bot, shown inside its activity session where a friend
 /// call shows: a dark panel under the goal header, which goes dark with it
-/// ([BotCallHeaderTheme]), the bot's face where a friend's avatar sits, the
+/// ([CallHeaderTheme]), the bot's face where a friend's avatar sits, the
 /// timer, the bot's words as captions (on by default, one tap to hide), a
 /// hint when the learner asks for one, and one row of controls. No camera, no
 /// full screen. It fits a short window by the rule at
@@ -67,39 +67,6 @@ class BotCallHost extends StatelessWidget {
         },
       );
     },
-  );
-}
-
-/// The app's dark theme for [child], a part of the session's goal header,
-/// while a bot call's panel fills the screen under it: the panel is dark in
-/// both modes, so a light header over it would mix the two.
-class BotCallHeaderTheme extends StatelessWidget {
-  final String roomId;
-
-  /// As [BotCallHost.docksUnderGoals].
-  final bool docksUnderGoals;
-  final Widget child;
-
-  const BotCallHeaderTheme({
-    required this.roomId,
-    required this.docksUnderGoals,
-    required this.child,
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) => ValueListenableBuilder<BotCallSession?>(
-    valueListenable: BotCallSession.active,
-    builder: (context, call, _) => ListenableBuilder(
-      listenable: Listenable.merge([?call]),
-      // Always a Theme, so the header keeps its state as a call comes and goes.
-      builder: (context, _) => Theme(
-        data: botCallPanelCovers(roomId, docksUnderGoals: docksUnderGoals)
-            ? FluffyThemes.darkOf(context)
-            : Theme.of(context),
-        child: child,
-      ),
-    ),
   );
 }
 
@@ -373,88 +340,66 @@ class _BotCallControls extends StatelessWidget {
   final BotCallSession session;
   const _BotCallControls({required this.session});
 
-  static const double _gap = 12;
-  static const double _margin = 16;
-
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final lit = FluffyThemes.darkOf(context).colorScheme;
     final fill = Colors.white.withValues(alpha: 0.14);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(_margin, 14, _margin, 18),
-      child: LayoutBuilder(
-        builder: (context, row) {
-          final size = min(
-            CallControl.defaultSize,
-            (row.maxWidth - _gap * 4) / 5,
-          );
-          return Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: _gap,
-            children: [
-              CallControl(
-                icon: Icons.call_end,
-                label: l10n.callHangUp,
-                background: const Color(0xFFD32F2F),
-                foreground: Colors.white,
-                size: size,
-                tooltip: true,
-                onPressed: session.hangUp,
-              ),
-              CallControl(
-                icon: session.muted ? Icons.mic_off : Icons.mic,
-                label: session.muted ? l10n.callUnmute : l10n.callMute,
-                background: fill,
-                foreground: Colors.white,
-                size: size,
-                tooltip: true,
-                onPressed: session.canToggleMute ? session.toggleMute : null,
-              ),
-              CallControl(
-                icon: session.captions
-                    ? Icons.closed_caption
-                    : Icons.closed_caption_off,
-                label: session.captions
-                    ? l10n.botCallHideCaptions
-                    : l10n.botCallShowCaptions,
-                background: fill,
-                foreground: Colors.white,
-                size: size,
-                tooltip: true,
-                onPressed: session.toggleCaptions,
-              ),
-              // Lit while its hint is on screen, and puts it away then.
-              ValueListenableBuilder<String?>(
-                valueListenable: session.hint,
-                builder: (context, hint, _) => CallControl(
-                  icon: hint != null
-                      ? Icons.lightbulb
-                      : Icons.lightbulb_outline,
-                  label: l10n.botCallHint,
-                  semanticsHint: l10n.botCallHintTooltip,
-                  toggled: hint != null,
-                  background: hint != null ? lit.primary : fill,
-                  foreground: hint != null ? lit.onPrimary : Colors.white,
-                  size: size,
-                  tooltip: true,
-                  onPressed: session.canToggleHint ? session.toggleHint : null,
-                ),
-              ),
-              CallControl(
-                icon: Icons.replay,
-                label: l10n.botCallRepeat,
-                semanticsHint: l10n.botCallRepeatTooltip,
-                background: fill,
-                foreground: Colors.white,
-                size: size,
-                tooltip: true,
-                onPressed: session.canRepeat ? session.repeatLastLine : null,
-              ),
-            ],
-          );
-        },
-      ),
+    return CallControlRow(
+      count: 5,
+      controls: (size) => [
+        CallControl(
+          icon: Icons.call_end,
+          label: l10n.callHangUp,
+          background: const Color(0xFFD32F2F),
+          foreground: Colors.white,
+          size: size,
+          onPressed: session.hangUp,
+        ),
+        CallControl(
+          icon: session.muted ? Icons.mic_off : Icons.mic,
+          label: session.muted ? l10n.callUnmute : l10n.callMute,
+          background: fill,
+          foreground: Colors.white,
+          size: size,
+          onPressed: session.canToggleMute ? session.toggleMute : null,
+        ),
+        CallControl(
+          icon: session.captions
+              ? Icons.closed_caption
+              : Icons.closed_caption_off,
+          label: session.captions
+              ? l10n.botCallHideCaptions
+              : l10n.botCallShowCaptions,
+          background: fill,
+          foreground: Colors.white,
+          size: size,
+          onPressed: session.toggleCaptions,
+        ),
+        // Lit while its hint is on screen, and puts it away then.
+        ValueListenableBuilder<String?>(
+          valueListenable: session.hint,
+          builder: (context, hint, _) => CallControl(
+            icon: hint != null ? Icons.lightbulb : Icons.lightbulb_outline,
+            label: l10n.botCallHint,
+            semanticsHint: l10n.botCallHintTooltip,
+            toggled: hint != null,
+            background: hint != null ? lit.primary : fill,
+            foreground: hint != null ? lit.onPrimary : Colors.white,
+            size: size,
+            onPressed: session.canToggleHint ? session.toggleHint : null,
+          ),
+        ),
+        CallControl(
+          icon: Icons.replay,
+          label: l10n.botCallRepeat,
+          semanticsHint: l10n.botCallRepeatTooltip,
+          background: fill,
+          foreground: Colors.white,
+          size: size,
+          onPressed: session.canRepeat ? session.repeatLastLine : null,
+        ),
+      ],
     );
   }
 }

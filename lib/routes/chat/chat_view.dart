@@ -259,8 +259,8 @@ class ChatView extends StatelessWidget {
                       ),
                     ),
                 ];
-                // Dark while a bot call's panel fills the pane below.
-                Widget headerTheme(Widget child) => BotCallHeaderTheme(
+                // Dark while an activity call's panel fills the pane below.
+                Widget headerTheme(Widget child) => CallHeaderTheme(
                   roomId: controller.room.id,
                   docksUnderGoals: controller.room.docksCallUnderGoals,
                   child: child,
