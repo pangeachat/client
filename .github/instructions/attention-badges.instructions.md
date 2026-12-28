@@ -56,4 +56,4 @@ Which of these also reach a phone, and where a tapped push lands, is in [what re
 
 ## Future Work
 
-**Intended — not yet implemented.** On main today the Chats icon leaves out course chats, a course's avatar carries a count of its unread chats and one mark at a time (ping, invitation or join request), none for an analytics request, the phone bar's course shortcut and the Courses icon carry no ping, the Chats list is newest-first, Catch up is one card that also lists unread chats, join requests sit in a card of their own, and a ping's bell clears when the course page opens.
+**Intended — not yet implemented.** On main today the Chats icon leaves out course chats, a course's avatar carries a count of its unread chats and one mark at a time (ping, invitation or join request), none for an analytics request, the phone bar's course shortcut and the Courses icon carry no ping, the Chats list is newest-first, and a ping's bell clears when the course page opens.
