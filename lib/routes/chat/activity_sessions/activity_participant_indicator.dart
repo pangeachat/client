@@ -71,6 +71,7 @@ class ActivityParticipantIndicator extends StatelessWidget {
   static const _avatarSize = 60.0;
   static const _underAvatarGap = 6.0;
   static const _personStyle = TextStyle(fontSize: 12.0);
+  static const _goalIconSize = 22.0;
 
   static TextStyle? _roleStyle(BuildContext context) => Theme.of(
     context,
@@ -78,13 +79,14 @@ class ActivityParticipantIndicator extends StatelessWidget {
 
   /// The height the tallest card needs in a row of [nameUnderAvatar] cards
   /// [cardWidth] wide, one per role in [names], [seatTaken] when anyone holds
-  /// one of them. Measured rather than left to an [IntrinsicHeight] row, whose
+  /// one of them and [showsGoals] when any card shows its goals. Measured rather than left to an [IntrinsicHeight] row, whose
   /// tight height trips a semantics assertion in Flutter when a seat fills.
   static double rowHeight(
     BuildContext context, {
     required Iterable<String> names,
     required double cardWidth,
     required bool seatTaken,
+    required bool showsGoals,
   }) {
     double textHeight(String text, TextStyle? style, int maxLines) {
       final painter = TextPainter(
@@ -105,12 +107,17 @@ class ActivityParticipantIndicator extends StatelessWidget {
     final nameHeight = names
         .map((name) => textHeight(name, roleStyle, 2))
         .fold(0.0, math.max);
+    // A card's last line: its goals or whoever holds the seat.
+    final lastLineHeight = math.max(
+      showsGoals ? _goalIconSize : 0.0,
+      seatTaken ? textHeight('A', _personStyle, 1) : 0.0,
+    );
     return _defaultPadding.vertical +
         2 * _underAvatarGap +
         _avatarSize +
         _underAvatarGap +
         nameHeight +
-        (seatTaken ? _underAvatarGap + textHeight('A', _personStyle, 1) : 0);
+        (lastLineHeight > 0 ? _underAvatarGap + lastLineHeight : 0);
   }
 
   Widget _underAvatar(BuildContext context, Widget avatar) {
@@ -135,7 +142,7 @@ class ActivityParticipantIndicator extends StatelessWidget {
               earned: goals
                   .where((g) => completedGoalIds?.contains(g.id) ?? false)
                   .length,
-              iconSize: 22.0,
+              iconSize: _goalIconSize,
             )
           else if (userId != null)
             UserProfileName(
@@ -260,7 +267,7 @@ class ActivityParticipantIndicator extends StatelessWidget {
                                           false,
                                     )
                                     .length,
-                                iconSize: 22.0,
+                                iconSize: _goalIconSize,
                               ),
                             ],
                           )

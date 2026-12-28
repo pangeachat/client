@@ -127,6 +127,11 @@ class ActivityParticipantList extends StatelessWidget {
                                     assignedRoles.containsKey(role.id) ||
                                     (isSelected?.call(role.id) ?? false),
                               ),
+                              showsGoals: entries.any(
+                                (role) =>
+                                    role.allGoals.isNotEmpty &&
+                                    (showStarsCard?.call(role.id) ?? false),
+                              ),
                             );
 
                       return Row(

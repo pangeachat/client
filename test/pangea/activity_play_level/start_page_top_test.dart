@@ -109,6 +109,21 @@ void main() {
     }
   });
 
+  testWidgets('a launch link opened on a short page scrolls to the role names '
+      'once they load', (tester) async {
+    tester.view.physicalSize = const Size(375, 420);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await h.openStartPage(tester, twoSeatId, launch: true);
+    final scrollView = tester.getRect(find.byType(SingleChildScrollView).first);
+    for (final role in ['Waiter', 'Customer']) {
+      expect(
+        tester.getRect(find.text(role)).bottom,
+        lessThanOrEqualTo(scrollView.bottom),
+      );
+    }
+  });
+
   testWidgets('the language chip shows only when it offers a switch', (
     tester,
   ) async {

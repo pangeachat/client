@@ -68,6 +68,27 @@ void main() {
     expect(find.byType(ActivityStarRow), findsNWidgets(2));
   });
 
+  testWidgets('cards showing goals stay one height when only one role name '
+      'wraps', (tester) async {
+    // 'Visitor' takes a second line here, 'Fan' does not.
+    await pumpAtWidth(
+      tester,
+      260,
+      nameUnderAvatar: true,
+      goals: true,
+      textScale: 1.4,
+    );
+    expect(
+      tester.getSize(find.text('Visitor')).height,
+      greaterThan(tester.getSize(find.text('Fan')).height),
+    );
+    final cards = find.byType(ActivityParticipantIndicator);
+    expect(
+      tester.getSize(cards.first).height,
+      tester.getSize(cards.last).height,
+    );
+  });
+
   testWidgets('at large text the start page cards grow, all to one height', (
     tester,
   ) async {
