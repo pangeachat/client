@@ -37,21 +37,17 @@ class GoalDiamond extends StatelessWidget {
     return a <= 0.5 ? sqrt(a / 2) : 1 - sqrt((1 - a) / 2);
   }
 
-  /// The gold; null uses the theme's mark gold.
-  final Color? color;
-
   const GoalDiamond({
     required this.earned,
     required this.size,
     this.level,
-    this.color,
     super.key,
   });
 
   /// The colour of this diamond's outer shape in [theme]: the gold once
   /// earned, the grey while open.
   Color edgeIn(ThemeData theme) =>
-      earned ? (color ?? theme.pangea.goldGraphic) : trackIn(theme);
+      earned ? theme.pangea.goldGraphic : trackIn(theme);
 
   double get _level => (level ?? (earned ? 1.0 : 0.0)).clamp(0.0, 1.0);
 
@@ -59,7 +55,7 @@ class GoalDiamond extends StatelessWidget {
   /// mark gold: the bright gold in dark, a deeper one in light, where the
   /// bright gold would not show on the surface.
   Color? fillIn(ThemeData theme) =>
-      _level > 0 ? (color ?? theme.pangea.goldGraphic) : null;
+      _level > 0 ? theme.pangea.goldGraphic : null;
 
   /// The grey of the unearned part: the track the Can-Do meters use, in
   /// both themes. The gold clears 3:1 against it in dark; in light it is

@@ -8,6 +8,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
+import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/active_suggestion_model.dart';
@@ -23,13 +24,14 @@ class OrchestratorController {
   final Room room;
 
   OrchestratorController({required this.room}) {
-    _seenAwardedGoals.addAll(room.ownCompletedGoals);
+    _seedSeenGoals();
     _setOrchestratorOutputSubscription();
     _setGoalCompletionSubscription();
     _setInitialSuggestion();
     // After an app restart the plan lands later than the chat opens, and no
-    // room state event says so: read the hint again when it does.
-    ActivityPlanRepo.instance.addListener(_readHint);
+    // room state event says so: read the goals and the hint again when it
+    // does.
+    ActivityPlanRepo.instance.addListener(_onPlanChanged);
     _readHint();
   }
 
@@ -44,6 +46,23 @@ class OrchestratorController {
 
   ActiveSuggestionModel? _activeSuggestion;
   final Set<ActivityRoleGoal> _seenAwardedGoals = {};
+
+  /// Whether [_seenAwardedGoals] holds the goals earned before this chat
+  /// opened. Without the plan no goal can be read, so until it loads every
+  /// earned goal would look newly earned and be celebrated again.
+  bool _seenGoalsSeeded = false;
+
+  void _seedSeenGoals() {
+    if (_seenGoalsSeeded || room.activityPlan == null) return;
+    _seenAwardedGoals.addAll(room.ownCompletedGoals);
+    _seenGoalsSeeded = true;
+  }
+
+  void _onPlanChanged() {
+    if (_disposed) return;
+    _seedSeenGoals();
+    _readHint();
+  }
 
   /// What is still missing from the learner's current goal, as the
   /// orchestrator last put it (#10084); empty when it has said nothing, the
@@ -88,7 +107,7 @@ class OrchestratorController {
     _orchestratorOutputSubscription.cancel();
     _goalCompletionSubscription.cancel();
     _disposed = true;
-    ActivityPlanRepo.instance.removeListener(_readHint);
+    ActivityPlanRepo.instance.removeListener(_onPlanChanged);
     awardedGoalsVersion.dispose();
     suggestionStream.close();
     goalCompletionStream.close();
@@ -263,6 +282,11 @@ class OrchestratorController {
   }
 
   void _onGoalCompletionEvent() {
+    if (!_seenGoalsSeeded) {
+      // The first read with the plan loaded is what was already earned.
+      _seedSeenGoals();
+      return;
+    }
     final updatedAwardedGoals = room.ownCompletedGoals.toSet();
     if (_seenAwardedGoals.length < updatedAwardedGoals.length) {
       final diff = updatedAwardedGoals.difference(_seenAwardedGoals);

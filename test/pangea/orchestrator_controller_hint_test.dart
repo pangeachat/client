@@ -121,4 +121,71 @@ void main() {
     ActivityPlanRepo.instance.notifyListeners();
     expect(controller.hint.value, 'Add the day.');
   });
+
+  test('goals earned before a restart are not earned again when the plan '
+      'lands after the chat opened', () async {
+    final client = await getTestClient(name: 'orchestrator-seen-late-plan');
+    addTearDown(client.dispose);
+    final room = activitySessionRoom(
+      client,
+      roles: {
+        'r1': ActivityRoleModel(
+          id: 'r1',
+          userId: testSessionUserId,
+          role: 'Fan',
+        ),
+      },
+      awarded: {
+        'r1': ['slug-1'],
+      },
+    );
+    // No plan yet, as after a restart: no goal can be read.
+    final plan = room.states.remove(PangeaEventTypes.activityPlan)!;
+    final controller = OrchestratorController(room: room);
+    addTearDown(controller.dispose);
+    final earned = <Set<Object>>[];
+    final sub = controller.goalCompletionStream.stream.listen(earned.add);
+    addTearDown(sub.cancel);
+    await pumpEventQueue();
+
+    room.states[PangeaEventTypes.activityPlan] = plan;
+    // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
+    ActivityPlanRepo.instance.notifyListeners();
+
+    // The next helpful message rewrites the same event with progress.
+    room.setState(
+      activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.orchestratorAwardedGoals,
+        content: {
+          'awards': {
+            'r1': ['slug-1'],
+          },
+          'progress': {
+            'r1': {
+              'slug-2': {'done': 12, 'total': 100, 'hint': 'More.'},
+            },
+          },
+        },
+      ),
+    );
+    await pumpEventQueue();
+    expect(earned, isEmpty);
+
+    // A goal earned after that is still announced, and only that one.
+    room.setState(
+      activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.orchestratorAwardedGoals,
+        content: {
+          'awards': {
+            'r1': ['slug-1', 'slug-2'],
+          },
+        },
+      ),
+    );
+    await pumpEventQueue();
+    expect(earned, hasLength(1));
+    expect(earned.single, hasLength(1));
+  });
 }
