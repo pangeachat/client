@@ -6,12 +6,21 @@ import 'package:fluffychat/routes/world/world_map_ranking.dart';
 import 'package:fluffychat/routes/world/world_map_view.dart';
 
 void main() {
-  // The real large-card footprint. The card sits ABOVE its pin (flutter_map's
+  // A large-card footprint for these tests, which inject it: the app's card box
+  // is its own (PinTier.large). The card sits ABOVE its pin (flutter_map's
   // Alignment.topCenter): the point is the card's bottom-center, so a card at
   // (x, y) occupies x[x-130, x+130], y[y-184, y]. Baseline y=300 clears the top.
   const card = Size(260, 184);
   // An 800x600 map viewport with nothing docked over it.
   const viewport = Rect.fromLTWH(0, 0, 800, 600);
+  // A placed card's footprint at pin point (x, y), the obstacle the mid pass
+  // keeps clear of: x[x-130, x+130], y[y-184, y].
+  Rect cardAt(Offset o) => Rect.fromLTWH(
+    o.dx - card.width / 2,
+    o.dy - card.height,
+    card.width,
+    card.height,
+  );
 
   PlacementResult place({
     required Map<String, Offset?> offsets,
@@ -192,9 +201,11 @@ void main() {
 
   group('placeLargeCards — X-dismissals (#7207)', () {
     test('a dismissed candidate never places large; the next back-fills', () {
-      // a and b overlap, so with a dismissed, b takes the slot a blocked.
+      // a's and b's cards would overlap, so with a dismissed, b takes the slot
+      // a blocked. b's card x[230,490] stays clear of a's pin, x[178,222]
+      // y[246,304], whose spot a keeps.
       final r = place(
-        offsets: {'a': const Offset(200, 300), 'b': const Offset(320, 300)},
+        offsets: {'a': const Offset(200, 300), 'b': const Offset(360, 250)},
         dismissedIds: {'a'},
       );
       expect(r.largeIds, ['b']);
@@ -260,10 +271,113 @@ void main() {
     },
   );
 
-  group('placeMidPins — overlap demotion', () {
-    // A large card's footprint at pin point (x, y): x[x-130, x+130], y[y-184, y].
-    Rect cardAt(Offset o) => Rect.fromLTWH(o.dx - 130, o.dy - 184, 260, 184);
+  group('placeLargeCards — pins left without a card keep their spot', () {
+    // A pin whose card does not fit draws as a mid pin or a dot instead, and
+    // no lower-ranked card may cover it: the card that takes the slot must not
+    // bury the pin that lost it (#10319). Below, a's card runs off the top edge
+    // (y[-84,100]), so its mid pin and dot keep x[178,222] y[46,104].
 
+    test(
+      'a lower-ranked card over that spot yields; one clear of it places',
+      () {
+        // b's card x[120,380] y[66,250] would cover a's spot; c's is clear.
+        final r = place(
+          offsets: {
+            'a': const Offset(200, 100),
+            'b': const Offset(250, 250),
+            'c': const Offset(600, 300),
+          },
+        );
+        expect(r.largeIds, ['c']);
+      },
+    );
+
+    test("the spot reaches the dot's lower half, below the point", () {
+      // b's card y[102,286] clears a's mid pin (above y=100) but would cover
+      // the bottom of its dot (down to y=104).
+      final r = place(
+        offsets: {'a': const Offset(200, 100), 'b': const Offset(200, 286)},
+      );
+      expect(r.largeIds, isEmpty);
+    });
+
+    test('a pin passed over for overlapping a placed card keeps its spot', () {
+      // a places x[70,330] y[116,300]; b overlaps it, so b's pin keeps
+      // x[298,342] y[246,304]. c's card x[335,595] y[216,400] clears a's card
+      // but would cover b's pin, so c yields, and d places where c's card would
+      // have blocked it.
+      final r = place(
+        offsets: {
+          'a': const Offset(200, 300),
+          'b': const Offset(320, 300),
+          'c': const Offset(465, 400),
+          'd': const Offset(650, 580),
+        },
+      );
+      expect(r.largeIds, ['a', 'd']);
+    });
+
+    test('the pin that lost its card then takes its mid spot', () {
+      // a's card runs off the top, but its mid pin x[178,222] y[76,130] fits.
+      // b's card would cover it, so b yields too, and c places. The mid pass
+      // then places a and b, both clear of c's card.
+      const offsets = {
+        'a': Offset(200, 130),
+        'b': Offset(250, 280),
+        'c': Offset(600, 300),
+      };
+      final large = place(offsets: offsets).largeIds;
+      expect(large, ['c']);
+      final mid = placeMid(
+        offsets: offsets,
+        ordered: [
+          for (final id in offsets.keys)
+            if (!large.contains(id)) id,
+        ],
+        obstacleRects: [for (final id in large) cardAt(offsets[id]!)],
+      );
+      expect(mid.midIds, {'a', 'b'});
+    });
+
+    // At (200, 300) a pin keeps x[178,222] y[246,304] as a mid pin and dot.
+    // b's card x[120,380] y[96,280] would cover it.
+    const pin = Offset(200, 300);
+    const over = Offset(250, 280);
+    const clear = Offset(600, 300);
+
+    test('a card closed with X keeps its spot', () {
+      final r = place(
+        offsets: {'a': pin, 'b': over, 'c': clear},
+        dismissedIds: {'a'},
+      );
+      expect(r.largeIds, ['c']);
+    });
+
+    test('the open pin keeps its spot even when it cannot be a card', () {
+      // s is finished, so it draws as a 30px star centred on its point,
+      // x[185,215] y[285,315]. b's card x[70,330] y[310,494] would cover the
+      // star's bottom, though b outranks s.
+      final r = place(
+        offsets: {'s': pin, 'b': const Offset(200, 494), 'c': clear},
+        ordered: ['b', 's', 'c'],
+        focusedId: 's',
+        largeEligibleIds: {'b', 'c'},
+      );
+      expect(r.largeIds, ['c']);
+    });
+
+    test('a finished pin that is not open keeps no spot', () {
+      // Finished work never takes the next thing's place, so b's card
+      // x[120,380] y[116,300] may cover f's star, x[185,215] y[285,315].
+      final r = place(
+        offsets: {'f': pin, 'b': const Offset(250, 300), 'c': clear},
+        largeEligibleIds: {'b', 'c'},
+      );
+      expect(r.largeIds, ['b', 'c']);
+    });
+  });
+
+  group('placeMidPins — overlap demotion', () {
     test('well-separated mid pins all place', () {
       final r = placeMid(
         offsets: {'a': const Offset(100, 300), 'b': const Offset(300, 300)},

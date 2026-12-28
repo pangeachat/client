@@ -717,9 +717,11 @@ class PlacementResult {
 /// large card is a *box*, not a point (world-map.instructions.md, pipeline step
 /// 4). Walks [orderedCandidates] top-down and admits one as large only if its
 /// card footprint fits the unclaimed [safeArea] (on-screen, not under a panel)
-/// and overlaps neither an [obstacleRects] footprint inside it (the course
-/// context bar, #9291, and the controls drawn over the map, #10319) nor a card
-/// already placed this pass. The [focusedId] (its
+/// and overlaps no [obstacleRects] footprint inside it (the course context bar,
+/// #9291, and the controls drawn over the map, #10319), no card already placed
+/// this pass, and no spot a higher-ranked pin keeps. A pin whose card did not
+/// fit, a closed card and the open pin each keep the spot of the lighter pin
+/// they draw as, so no lower-ranked card buries them (#10319). The [focusedId] (its
 /// detail panel is open) is placed **first** when it is itself a candidate, so
 /// its footprint is claimed before the rest and the others yield around it —
 /// priority Focused → by score. Focus does not *force* a card: a focused pin that
@@ -761,30 +763,70 @@ PlacementResult placeLargeCards({
   // The caller (the view) resolves it, since display state — a plain `available`
   // pin vs a completed one — isn't visible to pure ranking. An X-dismissed pin
   // (#7207) is likewise never large — it falls through to the mid/small pass, so
-  // the dismissal demotes rather than removes.
-  final candidates = orderedCandidates
-      .where((id) => !dismissedIds.contains(id))
-      .where(largeEligibleIds.contains)
-      .toList();
+  // the dismissal demotes rather than removes. Both still take their ranked
+  // place in the walk below, so the ones that keep a spot keep it there.
+  bool mayBeCard(String id) =>
+      largeEligibleIds.contains(id) && !dismissedIds.contains(id);
 
   // Focused pin goes first when it is a candidate this view, so it claims its
-  // footprint and the featured set yields around it. It is not force-added: a
-  // focused pin that isn't a candidate never becomes a card here.
+  // spot, as a card when it may be one, and the rest yield around it. It is not
+  // force-added: a focused pin that isn't a candidate is not walked.
   final ordered = <String>[
-    if (focusedId != null && candidates.contains(focusedId)) focusedId,
-    ...candidates.where((id) => id != focusedId),
+    if (focusedId != null && orderedCandidates.contains(focusedId)) focusedId,
+    ...orderedCandidates.where((id) => id != focusedId),
   ];
+
+  // Where a pin that is not a card this pass draws instead: a finished pin's
+  // star centred on its point (PinTier.isDot), any other pin's mid teardrop
+  // above the point or its dot centred on it.
+  Rect lighterPinRectAt(String id, Offset o) => largeEligibleIds.contains(id)
+      ? midPinRect(o).expandToInclude(
+          Rect.fromCenter(
+            center: o,
+            width: PinSize.smallDiameter,
+            height: PinSize.smallDiameter,
+          ),
+        )
+      : Rect.fromCenter(
+          center: o,
+          width: PinSize.starDotDiameter,
+          height: PinSize.starDotDiameter,
+        );
 
   final largeIds = <String>[];
   final placedRects = <Rect>[];
+  // The spots of higher-ranked pins left without a card, which no lower-ranked
+  // card may cover.
+  final keptRects = <Rect>[];
   for (final id in ordered) {
     if (largeIds.length >= largeBudget) break;
     final o = screenOffsetOf(id);
     if (o == null) continue;
+    if (!mayBeCard(id)) {
+      // A closed card keeps its spot at its ranked place, like any pin left
+      // without a card: its X demotes it to a lighter pin and lowers its rank
+      // for ten minutes, so a card that now outranks it may still draw over
+      // it. The open pin is walked first, so it keeps its spot from every
+      // card and the learner can tell which activity is open. Any other
+      // finished pin keeps none, so finished work never takes the next
+      // thing's place (world-map.instructions.md, "Closing a card", "Tapping
+      // a pin" and "Priority matrix").
+      if (dismissedIds.contains(id) || id == focusedId) {
+        keptRects.add(lighterPinRectAt(id, o));
+      }
+      continue;
+    }
     final rect = cardRectAt(o);
-    if (!_fitsWithin(safeArea, rect)) continue;
-    if (obstacleRects.any(rect.overlaps)) continue;
-    if (placedRects.any(rect.overlaps)) continue;
+    if (!_fitsWithin(safeArea, rect) ||
+        obstacleRects.any(rect.overlaps) ||
+        placedRects.any(rect.overlaps) ||
+        keptRects.any(rect.overlaps)) {
+      // Keep its spot from the lower-ranked cards still to come, so the card
+      // that takes the slot cannot bury the pin that lost it. The mid pass
+      // reaches it before them too, by score.
+      keptRects.add(lighterPinRectAt(id, o));
+      continue;
+    }
     largeIds.add(id);
     placedRects.add(rect);
   }

@@ -588,8 +588,9 @@ class _WorldMapViewState extends State<WorldMapView>
     // every other drawn pin is a dot (#10315).
     //  - Large cards exist only where the width affords them (budget.large >
     //    0). The placement pass fits the candidates' footprints to the screen
-    //    (no overlap, no edge spill, not under a panel or control),
-    //    focused-first — see
+    //    (no overlap, no edge spill, not under a panel or control, not over a
+    //    higher-ranked pin left without a card: one that did not fit, a closed
+    //    card or the open pin), focused-first — see
     //    world-map.instructions.md (pipeline step 4). When the large cap is zero
     //    the pass yields nothing. This whole render model only runs while the
     //    camera is settled (the isActivelyMoving guard above), so there is no
