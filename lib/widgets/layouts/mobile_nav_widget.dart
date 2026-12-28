@@ -563,13 +563,20 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   /// Handle tap: toggles half <-> full (the #7128 pattern) — reachable without
   /// a drag gesture for keyboard / switch access.
   void _toggleHandle() {
-    if (_currentFraction <= 0.75) return _openAt(NavCavityHeight.full);
+    // On a very short screen the peek alone can pass three quarters; it is
+    // still the small course, so the handle opens it.
+    final peek = widget.cavityDefaultsToPeek
+        ? _peekFraction(_lastMaxHeightPx)
+        : 0.0;
+    if (_currentFraction <= max(0.75, peek)) {
+      _openAt(NavCavityHeight.full);
+      return;
+    }
     // Where half is no taller than the peek, they are one stop: the collapsed
     // one, so the chevron and a tap on the body still open the sheet.
     final halfIsPeek =
         widget.cavityDefaultsToPeek &&
-        _fractionForState(NavCavityHeight.half, _lastMaxHeightPx) <=
-            _peekFraction(_lastMaxHeightPx);
+        _fractionForState(NavCavityHeight.half, _lastMaxHeightPx) <= peek;
     _openAt(halfIsPeek ? NavCavityHeight.collapsed : NavCavityHeight.half);
   }
 

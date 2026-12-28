@@ -754,33 +754,36 @@ void main() {
       expect(cavityHeightOf(tester), closeTo(maxHeightPx * 0.5, 1.0));
     });
 
-    testWidgets('on a short screen the course handle toggles full and the '
-        'small course, which still opens', (tester) async {
-      Future<void> tapHandle() async {
-        // The small course's body opens it too; the handle comes first.
-        await tester.tap(handleFinder().first);
+    // Half of the first sheet is under the 172px small course. In the second
+    // the small course fills more than three quarters of the sheet.
+    for (final (fraction, full) in [(0.4, 320.0), (0.25, 200.0)]) {
+      testWidgets('in a ${full}px sheet the course handle toggles full and the '
+          'small course, which still opens', (tester) async {
+        Future<void> tapHandle() async {
+          // The small course's body opens it too; the handle comes first.
+          await tester.tap(handleFinder().first);
+          await tester.pumpAndSettle();
+        }
+
+        await pumpNav(
+          tester,
+          activeSection: AppSection.courses,
+          cavityChild: const Text('Course card'),
+          cavityKey: 'course-a',
+          cavityDefaultsToPeek: true,
+          maxHeightFraction: fraction,
+        );
+        await tapHandle();
+        expect(cavityHeightOf(tester), closeTo(full, 1.0));
+        await tapHandle();
+        expect(cavityHeightOf(tester), closeTo(172.0, 1.0));
+
+        // It is the small course, not a half one: a tap on its body opens it.
+        await tester.tap(find.text('Course card'));
         await tester.pumpAndSettle();
-      }
-
-      // Half of this sheet (160px) is under the 172px small course.
-      await pumpNav(
-        tester,
-        activeSection: AppSection.courses,
-        cavityChild: const Text('Course card'),
-        cavityKey: 'course-a',
-        cavityDefaultsToPeek: true,
-        maxHeightFraction: 0.4,
-      );
-      await tapHandle();
-      expect(cavityHeightOf(tester), closeTo(320.0, 1.0));
-      await tapHandle();
-      expect(cavityHeightOf(tester), closeTo(172.0, 1.0));
-
-      // It is the small course, not a half one: a tap on its body opens it.
-      await tester.tap(find.text('Course card'));
-      await tester.pumpAndSettle();
-      expect(cavityHeightOf(tester), closeTo(320.0, 1.0));
-    });
+        expect(cavityHeightOf(tester), closeTo(full, 1.0));
+      });
+    }
 
     testWidgets('drag up grows the cavity, drag down shrinks it', (
       tester,
