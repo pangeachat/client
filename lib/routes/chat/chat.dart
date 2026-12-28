@@ -78,14 +78,11 @@ import 'package:fluffychat/pangea/spaces/load_participants_builder.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_background.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_extension.dart';
-import 'package:fluffychat/routes/chat/activity_sessions/goal_earning_message.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_session_xp.dart';
 import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat_view.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/filling_goal_diamond.dart';
-import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_star_animation.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_controller.dart';
-import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_output.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/suggestion_card.dart';
 import 'package:fluffychat/routes/chat/choreographer/assistance_state_enum.dart';
@@ -906,12 +903,6 @@ class ChatController extends State<ChatPageWithRoom>
     activeGoalNotifier.value = room.currentGoal;
   }
 
-  /// An earned goal is celebrated where it is shown (#10084). Its
-  /// diamond fills and pulses and its XP bursts outward from it. Off, the
-  /// diamond flies up from the message box and the XP bursts on the message
-  /// that earned it, as before.
-  static const bool _celebrateGoalAtDiamond = true;
-
   /// What each of the learner's unearned goals had paid in part when last
   /// seen, by goal id. Kept because an earned goal's progress has already
   /// left the room's state by the time it is celebrated.
@@ -919,65 +910,19 @@ class ChatController extends State<ChatPageWithRoom>
 
   void _onGoalProgress() => _goalXpPaidInPart.addAll(room.ownGoalXpPaidInPart);
 
-  /// Bursts what earning the goals paid, which is less than a goal's whole
-  /// XP when some was paid as it filled: outward from the header's diamonds, or,
-  /// with [_celebrateGoalAtDiamond] off, on the learner's own message that
-  /// earned them (#9929). There, with no such message in view (a goal
-  /// awarded at the summary or during a call, or judged on someone else's
-  /// message) there is no burst: the diamond and the session XP still show
-  /// it.
+  /// Bursts what earning the goals paid, outward from the header's
+  /// diamonds (#10084). That is less than a goal's whole XP when some was
+  /// paid as it filled.
   void _burstGoalXp(Set<ActivityRoleGoal> goals) {
-    if (_celebrateGoalAtDiamond) {
-      if (!GoalHeaderSessionXp.shows(room)) return;
-      for (final goal in goals) {
-        PointsGainedAnimation.show(
-          ActivitySessionConstants.goalMenuStarTargetId(goal.id),
-          room.goalXpOnEarning(_goalXpPaidInPart[goal.id] ?? 0),
-          tag: 'goal_points',
-          outward: true,
-        );
-      }
-      return;
-    }
-    final awardKey = room.ownAwardKey;
-    final events = timeline?.events;
-    if (awardKey == null || events == null) return;
     if (!GoalHeaderSessionXp.shows(room)) return;
-
-    final latestOutputEvent = events.firstWhereOrNull(
-      (e) => e.type == PangeaEventTypes.orchestratorOutput,
-    );
-    OrchestratorOutput? latestOutput;
-    if (latestOutputEvent != null) {
-      try {
-        latestOutput = OrchestratorOutput.fromJson(latestOutputEvent.content);
-      } catch (e, s) {
-        ErrorHandler.logError(e: e, s: s, data: latestOutputEvent.content);
-      }
+    for (final goal in goals) {
+      PointsGainedAnimation.show(
+        ActivitySessionConstants.goalMenuStarTargetId(goal.id),
+        room.goalXpOnEarning(_goalXpPaidInPart[goal.id] ?? 0),
+        tag: 'goal_points',
+        outward: true,
+      );
     }
-
-    final eventId = goalEarningEventId(
-      goals: goals,
-      awardKey: awardKey,
-      awarded: room.orchestratorAwardedGoals,
-      latestOutput: latestOutput,
-    );
-    final earningMessage = eventId == null
-        ? null
-        : events.firstWhereOrNull((e) => e.eventId == eventId);
-    if (earningMessage == null ||
-        earningMessage.senderId != room.client.userID ||
-        earningMessage.type != EventTypes.Message) {
-      return;
-    }
-    // Its own overlay, since the message's analytics burst is usually still
-    // up on the same anchor. The burst caps its particles below one goal's
-    // XP, so several goals at once look the same as one.
-    PointsGainedAnimation.show(
-      earningMessage.eventId,
-      room.goalXp,
-      tag: 'goal_points',
-    );
   }
 
   Future<void> _goalCompletionListener(Set<ActivityRoleGoal> goals) async {
@@ -991,49 +936,14 @@ class ChatController extends State<ChatPageWithRoom>
       return;
     }
 
-    if (_celebrateGoalAtDiamond) {
-      // The diamond fills, then pulses as its XP bursts, and only then does
-      // the next goal take over.
-      await Future.delayed(FillingGoalDiamond.rise);
-      if (!mounted) return;
-      _burstGoalXp(goals);
-      await Future.delayed(FillingGoalDiamond.pulse);
-      if (!mounted) return;
-      activeGoalNotifier.value = room.currentGoal;
-      return;
-    }
-
+    // An earned goal is celebrated where it is shown (#10084): its diamond
+    // fills, then pulses as its XP bursts, and only then does the next goal
+    // take over.
+    await Future.delayed(FillingGoalDiamond.rise);
+    if (!mounted) return;
     _burstGoalXp(goals);
-
-    final completer = Completer();
-    final waitStarted = DateTime.now();
-    GoalStarAnimation.show(
-      context,
-      overlayKey: "goal-completion-star-${widget.room.id}",
-      startTarget: ChoreoConstants.inputTransformTargetKey,
-      endTarget: ActivitySessionConstants.goalMenuStarTargetId(visibleGoal.id),
-      onClose: () => completer.complete(),
-    );
-
-    await completer.future.timeout(
-      GoalStarAnimation.closeTimeout,
-      onTimeout: () {
-        // silent-ok: with frames off (a hidden tab or a backgrounded app) the
-        // star can't fly until the learner comes back, so the wait is expected.
-        if (!WidgetsBinding.instance.framesEnabled) return;
-        // silent-ok: the timer fired late, on wake, after the device slept
-        // with the star waiting; frames are back on by then.
-        if (GoalStarAnimation.timedOutLate(waitStarted, DateTime.now())) {
-          return;
-        }
-        ErrorHandler.logError(
-          e: "Goal completion star animation timeout",
-          data: {},
-          level: SentryLevel.warning,
-        );
-      },
-    );
-
+    await Future.delayed(FillingGoalDiamond.pulse);
+    if (!mounted) return;
     activeGoalNotifier.value = room.currentGoal;
   }
 
