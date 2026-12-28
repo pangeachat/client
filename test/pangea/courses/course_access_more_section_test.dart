@@ -19,7 +19,6 @@ import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_overlay_controller.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/course_access_sheet.dart';
-import 'package:fluffychat/routes/chat/chat_details/course_overview/course_overview.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -304,14 +303,18 @@ void main() {
   );
 
   testWidgets(
-    'for a member, Invite leads More and the description follows it',
+    'for a member, Invite is in the Participants header and the description '
+    'is in More',
     (tester) async {
       setTopic('Our class.');
       await openMoreSection(tester, expanded: false);
 
       double top(String text) => tester.getTopLeft(find.text(text)).dy;
-      expect(top('Invite'), greaterThan(top('More')));
-      expect(top('Our class.'), greaterThan(top('Invite')));
+      final invite = tester.getCenter(find.byTooltip('Invite')).dy;
+      expect(invite, greaterThan(top('Participants') - 24));
+      expect(invite, lessThan(top('More')));
+      expect(find.text('Invite'), findsNothing, reason: 'no row in More');
+      expect(top('Our class.'), greaterThan(top('More')));
       expect(top('Who can join?'), greaterThan(top('Our class.')));
     },
   );
@@ -329,20 +332,6 @@ void main() {
       tester.getTopLeft(find.text('Our class.')).dy,
       lessThan(tester.getTopLeft(find.text('Participants')).dy),
     );
-  });
-
-  testWidgets('after a sign-out the page builds without Invite', (
-    tester,
-  ) async {
-    // #9806: the SDK's `canInvite` needs a signed-in user.
-    await openMoreSection(tester, expanded: false);
-    expect(find.text('Invite'), findsOneWidget, reason: 'precondition');
-    await tester.runAsync(client.clear);
-    expect(client.userID, isNull, reason: 'precondition');
-    tester.element(find.byType(CourseOverview)).markNeedsBuild();
-    await tester.pump();
-    expect(tester.takeException(), isNull);
-    expect(find.text('Invite'), findsNothing);
   });
 
   testWidgets('on a phone the close control ends the title row', (

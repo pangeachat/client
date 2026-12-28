@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 ///
 /// The action row holds the section's "See all" ([CourseSectionButton]) and,
 /// before it, any shortcut the section offers ([CourseSectionShortcut]:
-/// create a chat). On every width the actions sit at the end of the title's
+/// create a chat, invite a member). On every width the actions sit at the end of the title's
 /// line and wrap under it only when they don't fit.
 class CourseSectionHeader extends StatelessWidget {
   final String title;

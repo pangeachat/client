@@ -10,7 +10,6 @@ import 'package:fluffychat/features/navigation/panel_entry_intent.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_catch_up.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_chats_preview.dart';
@@ -43,7 +42,7 @@ class CourseOverview extends StatefulWidget {
   /// shows every row in the list (#8578).
   final List<ButtonDetails> moreButtons;
 
-  /// Opens the invite flow, from the More section's first row.
+  /// Opens the invite flow — the Participants section header's action.
   final VoidCallback onInvite;
 
   /// The section from the course token to scroll to, or null for the page top.
@@ -305,6 +304,7 @@ class _CourseOverviewState extends State<CourseOverview> {
                     room: room,
                     onShowAll: () =>
                         _openSubpage(SpaceSettingsTabs.participants),
+                    onInvite: widget.onInvite,
                   ),
                 ],
               ),
@@ -332,17 +332,6 @@ class _CourseOverviewState extends State<CourseOverview> {
                         ),
                     ],
                   ),
-                  // Invite leads More, as a labelled row.
-                  if (room.canInviteMembers)
-                    CourseSettingsButtonList(
-                      buttons: [
-                        ButtonDetails(
-                          title: L10n.of(context).invite,
-                          icon: const Icon(Icons.person_add_outlined),
-                          onPressed: widget.onInvite,
-                        ),
-                      ],
-                    ),
                   // Who made the course, then what its teacher says about it:
                   // the lines here that describe the course rather than offer
                   // a control over it (#8819). Blank for a course whose quest
