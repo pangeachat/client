@@ -85,22 +85,22 @@ void main() {
     }
   });
 
+  const upright = Size(375, 667);
+  const sideways = Size(667, 375);
+
+  void hold(WidgetTester tester, Size size) {
+    addTearDown(tester.view.reset);
+    addTearDown(tester.view.display.reset);
+    tester.view.devicePixelRatio = 2;
+    tester.view.physicalSize = size * 2;
+    tester.view.display.devicePixelRatio = 2;
+    tester.view.display.size = size * 2;
+  }
+
   testWidgets('covers the app without restarting it, and goes when upright', (
     tester,
   ) async {
-    const upright = Size(375, 667);
-    const sideways = Size(667, 375);
-    void hold(Size size) {
-      tester.view.devicePixelRatio = 2;
-      tester.view.physicalSize = size * 2;
-      tester.view.display.devicePixelRatio = 2;
-      tester.view.display.size = size * 2;
-    }
-
-    addTearDown(tester.view.reset);
-    addTearDown(tester.view.display.reset);
-
-    hold(upright);
+    hold(tester, upright);
     var taps = 0;
     final appKey = GlobalKey<_RunningAppState>();
     await tester.pumpWidget(
@@ -116,7 +116,7 @@ void main() {
     final running = appKey.currentState;
     expect(message, findsNothing);
 
-    hold(sideways);
+    hold(tester, sideways);
     await tester.pumpAndSettle();
     expect(message, findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -124,12 +124,90 @@ void main() {
     expect(taps, 0, reason: 'taps must not reach the hidden page');
     expect(appKey.currentState, same(running));
 
-    hold(upright);
+    hold(tester, upright);
     await tester.pumpAndSettle();
     expect(message, findsNothing);
     expect(appKey.currentState, same(running));
     await tester.tapAt(upright.center(Offset.zero));
     expect(taps, 1);
+  });
+
+  group('the page underneath', () {
+    late Size laidOut;
+    late Size reported;
+
+    Future<void> pumpPage(WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          builder: (context, child) => SidewaysPhoneCover(child: child!),
+          home: LayoutBuilder(
+            builder: (context, constraints) {
+              laidOut = constraints.biggest;
+              reported = MediaQuery.sizeOf(context);
+              // Like the course page, starts again when its size changes.
+              return ListView(
+                key: ValueKey(laidOut),
+                children: const [SizedBox(height: 3000)],
+              );
+            },
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    double offset(WidgetTester tester) => tester
+        .state<ScrollableState>(
+          find.descendant(
+            of: find.byType(ListView, skipOffstage: false),
+            matching: find.byType(Scrollable),
+          ),
+        )
+        .position
+        .pixels;
+
+    testWidgets('keeps its upright size and its place', (tester) async {
+      hold(tester, upright);
+      await pumpPage(tester);
+      await tester.drag(find.byType(ListView), const Offset(0, -400));
+      await tester.pumpAndSettle();
+      final place = offset(tester);
+      expect(place, greaterThan(0));
+
+      hold(tester, sideways);
+      await tester.pumpAndSettle();
+      expect(laidOut, upright);
+      expect(reported, upright);
+      expect(offset(tester), place);
+
+      hold(tester, upright);
+      await tester.pumpAndSettle();
+      expect(offset(tester), place);
+    });
+
+    testWidgets('opened sideways, takes the upright size once upright', (
+      tester,
+    ) async {
+      hold(tester, sideways);
+      await pumpPage(tester);
+      expect(laidOut, sideways);
+
+      hold(tester, upright);
+      await tester.pumpAndSettle();
+      expect(laidOut, upright);
+      expect(reported, upright);
+    });
+
+    testWidgets('still follows the window on a tablet', (tester) async {
+      hold(tester, const Size(744, 1133));
+      await pumpPage(tester);
+      hold(tester, const Size(1133, 744));
+      await tester.pumpAndSettle();
+      expect(laidOut, const Size(1133, 744));
+      expect(reported, const Size(1133, 744));
+    });
   });
 }
 
