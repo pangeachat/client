@@ -32,7 +32,7 @@ This trades some joinable sessions out of view for a map that matches what the l
 
 ### Open sessions
 
-- A session shows as open to join while it has not started, has a free seat, and someone is in it. The presence test keeps abandoned rooms off the map. The start page uses the same test, so a green pin never leads to a page with no Join.
+- A session shows as open to join while it has not started, has a free seat, and someone in it can let a new member in. The presence test keeps abandoned rooms off the map. The start page uses the same test, so a green pin never leads to a page with no Join.
 - A learner sees open sessions in the courses they have joined and sessions they were invited to. Sessions in other courses are out of reach ([Future work](#future-work)).
 - Inside a course, only the sessions that course lists count, so a session of the same activity started in another of the learner's courses does not show. The listing is the whole test: a member who leaves the course leaves their session listed. A session the learner was invited to, or opened by link, is never scoped out.
 - Open sessions refresh within seconds of a change or a camera move. A session that fills leaves coursemates' maps and course pages without notifying anyone.
