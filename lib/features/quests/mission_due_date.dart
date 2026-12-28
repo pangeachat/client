@@ -24,9 +24,9 @@ DateTime missionDueWallTime(DateTime dueAt, String? timeZone) {
   return dueAt.toLocal();
 }
 
-/// REVIEW MOCK-UP: when a Can-Do runs, as an itinerary line and not a
-/// deadline: "Dec 6-12", or "Dec 28-Jan 13" across months; the end date
-/// alone when the start is not known. No year and no time of day.
+/// When a Can-Do runs, as an itinerary line and not a deadline: "Dec 6-12",
+/// or "Dec 28-Jan 13" across months; the end date alone when the start is
+/// not known. No year and no time of day.
 String missionDueLabel(
   BuildContext context,
   DateTime dueAt,

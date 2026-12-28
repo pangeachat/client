@@ -6,13 +6,13 @@ import 'package:async/async.dart';
 import 'package:matrix/matrix.dart' hide Result;
 import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 
+import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
+import 'package:fluffychat/features/quests/course_language_scope.dart';
 import 'package:fluffychat/features/quests/course_progress_event.dart';
 import 'package:fluffychat/features/quests/course_progress_room_extension.dart';
-import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
-import 'package:fluffychat/features/quests/course_language_scope.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
@@ -30,7 +30,14 @@ import 'package:fluffychat/utils/stream_extension.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
-typedef QuestLoader = ValueNotifier<AsyncState<QuestOutline>>;
+class QuestLoader extends ValueNotifier<AsyncState<QuestOutline>> {
+  QuestLoader(super.value);
+
+  /// Rebuilds the outline's listeners for progress they read beside it and
+  /// that no notifier of its own carries: the progress saved for a course in
+  /// another language.
+  void notifySavedProgress() => notifyListeners();
+}
 
 /// The objective groups that should render: those with at least one activity.
 /// An activity-less objective would otherwise show a header over a fixed-height
@@ -351,8 +358,8 @@ class QuestObjectivesLoader {
     final anchor = anchorMissionId;
     if (anchor == null) {
       if (hasResolvedProgress) return null;
-      // REVIEW MOCK-UP: with saved progress for a course in another
-      // language, the first Can-Do it leaves unfinished.
+      // With saved progress for a course in another language, the first
+      // Can-Do it leaves unfinished.
       if (_storedRecord != null) {
         for (final group in groups) {
           if (!(_storedProgress(group.objective.id)?.satisfied ?? false)) {
@@ -409,10 +416,10 @@ class QuestObjectivesLoader {
   MissionProgress? missionProgress(String missionId) =>
       _scopedQuest?.rollup[missionId] ?? _storedProgress(missionId);
 
-  /// REVIEW MOCK-UP: a course in another language than the learner's current
-  /// one shows the progress last saved for it, read from that language's
-  /// analytics room, so its page needs no language switch to show progress.
-  /// Null in the learner's language, and until the record is read.
+  /// A course in another language than the learner's current one shows the
+  /// progress last saved for it, read from that language's analytics room, so
+  /// its page needs no language switch to show progress. Null in the
+  /// learner's language, and until the record is read.
   CourseProgressEvent? _storedRecord;
 
   MissionProgress? _storedProgress(String missionId) {
@@ -455,8 +462,7 @@ class QuestObjectivesLoader {
     }
     if (_disposed || loadGen != _loadGeneration) return;
     _storedRecord = analyticsRoom.courseProgress(courseId);
-    // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
-    _questLoader.notifyListeners();
+    _questLoader.notifySavedProgress();
   }
 
   List<QuestObjectiveGroup> get filteredObjectiveGroups =>

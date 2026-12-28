@@ -13,7 +13,8 @@ class MissionDueChip extends StatelessWidget {
   final DateTime? startAt;
   final String? timeZone;
 
-  /// REVIEW MOCK-UP: the dates as plain text with their icon, no chip.
+  /// The dates as plain text with their icon, with no chip behind them: the
+  /// course page's Can-Do card, where the dates lead the Can-Do's line.
   final bool plain;
 
   const MissionDueChip({
@@ -70,43 +71,30 @@ class MissionDueChip extends StatelessWidget {
   }
 }
 
-/// The teacher's note for a Mission, muted with a notes icon and clamped
-/// behind its own "Show more" so a long one doesn't push what follows down.
-/// Inset so its icon lines up with [MissionDueChip]'s.
+/// The teacher's note for a Mission: muted, one step under the Can-Do's
+/// title in size, and clamped behind its own "Show more" so a long one
+/// doesn't push what follows down.
 class MissionNoteLine extends StatelessWidget {
   final String note;
 
-  /// Centred, for the course page's Mission card, whose statement and date
-  /// are; the full plan's sections start at the edge.
-  final bool centered;
-
-  const MissionNoteLine({required this.note, this.centered = false, super.key});
+  const MissionNoteLine({required this.note, super.key});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Padding(
-      padding: EdgeInsets.zero,
-      child: Row(
-        mainAxisAlignment: centered
-            ? MainAxisAlignment.center
-            : MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // REVIEW MOCK-UP: no leading icon, and one step under the Can-Do's
-          // title in size.
-          Flexible(
-            fit: centered ? FlexFit.loose : FlexFit.tight,
-            child: ExpandableText(
-              note,
-              maxLines: FluffyThemes.isColumnMode(context) ? 2 : 3,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: ExpandableText(
+            note,
+            maxLines: FluffyThemes.isColumnMode(context) ? 2 : 3,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

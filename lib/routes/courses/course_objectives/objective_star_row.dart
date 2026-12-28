@@ -213,8 +213,6 @@ class _ObjectiveStarRowState extends State<ObjectiveStarRow> {
           child: SingleChildScrollView(
             controller: _controller,
             scrollDirection: Axis.horizontal,
-            // The selected star's connector reaches below the row.
-            clipBehavior: widget.collapsed ? Clip.hardEdge : Clip.none,
             child: Row(
               spacing: ObjectiveStarRow._spacing,
               children: [
@@ -222,7 +220,6 @@ class _ObjectiveStarRowState extends State<ObjectiveStarRow> {
                   ObjectiveStar(
                     item: item,
                     count: widget.items.length,
-                    connector: !widget.collapsed,
                     onTap: onTap == null ? null : () => onTap(item.index),
                   ),
               ],
@@ -251,9 +248,14 @@ class _ObjectiveStarRowState extends State<ObjectiveStarRow> {
           ),
       ],
     );
-    // A star is centred in a wider slot, so the first one would stand in from
-    // the text edge the row starts at; pull the row back by that inset.
-    const inset = (ObjectiveStarRow.slotWidth - ObjectiveStar.size) / 2.0;
+    // A star is centred in a slot as wide as the largest star, so a smaller
+    // first one would stand in from the edge the row starts at; pull the row
+    // back by that inset, so the first star itself starts where the lines
+    // under it do.
+    final first = widget.items.firstOrNull;
+    final inset = first == null
+        ? 0.0
+        : (ObjectiveStarRow.slotWidth - ObjectiveStar.drawnSize(first)) / 2.0;
     final row = Transform.translate(
       offset: Offset(
         Directionality.of(context) == TextDirection.rtl ? inset : -inset,

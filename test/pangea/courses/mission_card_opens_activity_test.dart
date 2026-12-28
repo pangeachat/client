@@ -25,10 +25,12 @@ import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/routes/chat/chat_details/activity_suggestion_card.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/courses/course_objectives/activity_carousel.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objectives_view.dart';
-import 'package:fluffychat/routes/courses/course_objectives/mission_play_button.dart';
+import 'package:fluffychat/routes/courses/course_objectives/rounded_mark.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../activity_session_fixtures.dart';
@@ -183,7 +185,6 @@ void main() {
     bool discussionB1 = false,
     bool roleplayB2 = false,
     List<String> sessionRoomIds = const [],
-    void Function(String missionId)? onSelectMission,
   }) async {
     tester.view.physicalSize = const Size(1280, 1600);
     tester.view.devicePixelRatio = 1.0;
@@ -208,7 +209,6 @@ void main() {
                 room: room,
                 suggestedOnly: missionCard,
                 missionId: missionId,
-                onSelectMission: onSelectMission,
                 shrinkWrap: missionCard,
                 objectivesProvider: loader,
               ),
@@ -257,26 +257,45 @@ void main() {
 
   final course = 'c=${Uri.encodeComponent(spaceId)}&left=course';
 
-  testWidgets('the card\'s arrows show the Mission beside it, and stop at '
-      'both ends', (tester) async {
-    String? shown;
-    for (final (missionId, live, neighbour, dead) in [
-      ('lo-1', 'Next', 'lo-2', 'Previous'),
-      ('lo-2', 'Previous', 'lo-1', 'Next'),
-    ]) {
+  /// The cards of the row that are pulsing.
+  List<PulsingGlow> pulsing(WidgetTester tester) => tester
+      .widgetList<PulsingGlow>(
+        find.descendant(
+          of: find.byType(ActivityCarousel),
+          matching: find.byType(PulsingGlow),
+        ),
+      )
+      .where((glow) => glow.enabled)
+      .toList();
+
+  testWidgets('the card draws no arrows at either end of the course: the '
+      'stars step between Can-Dos', (tester) async {
+    for (final missionId in ['lo-1', 'lo-2']) {
       await pumpList(
         tester,
         location: '/?$course',
         missionCard: true,
         missionId: missionId,
-        onSelectMission: (id) => shown = id,
       );
-      shown = null;
-      await tester.tap(find.byTooltip(dead), warnIfMissed: false);
-      expect(shown, isNull);
-      await tester.tap(find.byTooltip(live));
-      expect(shown, neighbour);
+      expect(find.byTooltip('Previous'), findsNothing);
+      expect(find.byTooltip('Next'), findsNothing);
+      expect(find.byType(RoundedMark), findsNothing);
     }
+  });
+
+  testWidgets('exactly one card of the row pulses: the first activity still '
+      'to do', (tester) async {
+    await pumpList(tester, location: '/?$course', missionCard: true);
+
+    final carousel = tester.widget<ActivityCarousel>(
+      find.byType(ActivityCarousel),
+    );
+    expect(carousel.glowPractice, isFalse);
+    expect(carousel.glowActivityId, 'a1');
+    expect(pulsing(tester), hasLength(1));
+    // No separate Conversation or Practice buttons.
+    expect(find.text('Conversation'), findsNothing);
+    expect(find.byType(FilledButton), findsNothing);
   });
 
   testWidgets('with no Mission picked, the activity\'s own Mission rides the '
@@ -344,7 +363,7 @@ void main() {
   });
 
   testWidgets('a joined discussion leads the Mission\'s row like any session '
-      'the learner is in: Conversation continues it, and its close returns to the '
+      'the learner is in: it pulses, its card continues it, and its close returns to the '
       'card', (tester) async {
     final discussion = discussionRoom(
       client,
@@ -364,18 +383,20 @@ void main() {
 
     final cards = find.byType(ActivitySuggestionCard);
     expect(cards, findsNWidgets(2));
-    expect(find.byTooltip(RegExp('^Continue activity: ')), findsOneWidget);
+    // The session under way is the one card that pulses.
+    final carousel = tester.widget<ActivityCarousel>(
+      find.byType(ActivityCarousel),
+    );
+    expect(carousel.glowActivityId, 'b1');
+    expect(carousel.glowPractice, isFalse);
+    expect(pulsing(tester), hasLength(1));
     // The joined discussion first, then the roleplay listed ahead of it.
     expect(
       tester.getTopLeft(find.text('The Market')).dx,
       lessThan(tester.getTopLeft(find.text('b2')).dx),
     );
 
-    await tester.tap(find.byType(MissionPlayButton));
-    // The pressable plays its press before it calls back.
-    await tester.pump(const Duration(milliseconds: 500));
-    await tester.pump(const Duration(milliseconds: 500));
-    final uri = router.routerDelegate.currentConfiguration.uri;
+    final uri = await tapActivity(tester, 'The Market');
     expect(activeRoomIdFromPanels(uri), discussion.id);
     expect(selectedMissionIdFor(uri), 'lo-2');
     final closed = Uri.parse(roomTokenCloseLocation(uri, discussion.id)!);

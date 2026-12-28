@@ -33,6 +33,9 @@ abstract class AppConfig {
   static const int inputErrorMaxLines = 4;
 
   static const String website = "https://pangea.chat/";
+
+  /// The educator dashboard's product name, the same in every language.
+  static const String educatorDashboardName = 'Pangea Educator';
   static const String appOpenUrlScheme = 'matrix.pangea.chat';
 
   static const String termsOfServiceUrl =

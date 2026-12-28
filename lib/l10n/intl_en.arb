@@ -6161,7 +6161,7 @@
     "missionConversation": "Conversation",
     "@missionConversation": {
         "type": "String",
-        "description": "Button on a course's Can-Do that starts or continues a conversation activity. A noun, beside a Practice button."
+        "description": "Heading in a Can-Do's XP breakdown over the XP earned in conversation activities, as opposed to practice. A noun."
     },
     "xpFromConversation": "Conversation {xp}",
     "@xpFromConversation": {
@@ -7483,5 +7483,68 @@
     "translatingLabel": "Translating…",
     "@translatingLabel": {
         "description": "Small label under an activity card's title while the title is still in its original language and its translation is on its way."
+    },
+    "less": "Less",
+    "@less": {
+        "description": "Button at the end of a Can-Do's line on the course page that hides the teacher's note again. The counterpart of the 'More' button that showed it."
+    },
+    "courseItinerary": "Itinerary",
+    "@courseItinerary": {
+        "description": "Heading of the course page's section that shows the course's Can-Dos in order with the dates the class is on each."
+    },
+    "changeCoursePlan": "Change course plan",
+    "@changeCoursePlan": {
+        "description": "Page title and button for a course admin picking a different plan for a course that already has one. Also the confirm button of the dialog that asks before changing."
+    },
+    "changeCoursePlanConfirmTitle": "Change course plan?",
+    "@changeCoursePlanConfirmTitle": {
+        "description": "Title of the dialog that asks a course admin to confirm changing the plan of a course students have joined."
+    },
+    "changeCoursePlanConfirmMessage": "Students have joined this course and may already have progress in it. Changing the plan replaces the {canDos} they are working through.",
+    "@changeCoursePlanConfirmMessage": {
+        "description": "Body of the dialog that asks a course admin to confirm changing the plan of a course students have joined. canDos is the product term Can-Dos, inserted in English in every language; keep it as one plural noun in the sentence.",
+        "placeholders": {
+            "canDos": {
+                "type": "String"
+            }
+        }
+    },
+    "editCurriculumInDashboard": "Are you an educator? You can edit your course curriculum in {dashboard}.",
+    "@editCurriculumInDashboard": {
+        "description": "Line on the edit-course page pointing a teacher to the educator dashboard. dashboard is the dashboard's product name, shown as a link; keep the placeholder as is.",
+        "placeholders": {
+            "dashboard": {
+                "type": "String"
+            }
+        }
+    },
+    "xpKindGoals": "Communicative goals",
+    "@xpKindGoals": {
+        "description": "A kind of XP in a Can-Do's XP breakdown: XP earned by meeting an activity's goals in conversation."
+    },
+    "xpKindTextMessaging": "Text messaging",
+    "@xpKindTextMessaging": {
+        "description": "A kind of XP in a Can-Do's XP breakdown: XP earned from typed messages."
+    },
+    "xpKindVoiceMessages": "Voice messages",
+    "@xpKindVoiceMessages": {
+        "description": "A kind of XP in a Can-Do's XP breakdown: XP earned from recorded voice messages."
+    },
+    "xpKindCalls": "Voice/video calls",
+    "@xpKindCalls": {
+        "description": "A kind of XP in a Can-Do's XP breakdown: XP earned by speaking in voice or video calls."
+    },
+    "xpKindPracticeExercises": "Practice exercises",
+    "@xpKindPracticeExercises": {
+        "description": "Heading in a Can-Do's XP breakdown over the XP earned from practice exercises, as opposed to conversation."
+    },
+    "openCanDoPage": "Open {canDo} page",
+    "@openCanDoPage": {
+        "description": "Button in a Can-Do's XP breakdown dialog that opens that Can-Do's own page. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
     }
 }

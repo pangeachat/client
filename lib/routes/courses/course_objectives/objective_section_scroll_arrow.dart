@@ -26,8 +26,8 @@ class ObjectiveSectionScrollArrow extends StatelessWidget {
   final ArrowDirection direction;
   final VoidCallback onTap;
 
-  /// REVIEW MOCK-UP: a round button floating over the row in place of a
-  /// full-height bar, so the cards show around it.
+  /// A round button floating over the row in place of a full-height bar, so
+  /// the cards show around it.
   final bool floating;
 
   const ObjectiveSectionScrollArrow({

@@ -28,6 +28,10 @@ import 'package:fluffychat/widgets/users/member_actions_popup_menu_button.dart';
 class ParticipantCard extends StatelessWidget {
   static const double width = 100.0;
 
+  /// The room the card keeps on each side of its avatar, for the avatar's
+  /// focus ring.
+  static const double avatarInset = 3.0;
+
   /// The stats line grows with the text until it is as wide as the card, at
   /// about this scale (#9948). Larger text would only shrink its icons.
   static const double _maxStatsTextScale = 1.5;
@@ -133,7 +137,7 @@ class ParticipantCard extends StatelessWidget {
                             child: Avatar(
                               mxContent: user.avatarUrl,
                               name: user.localizedDisplayname(L10n.of(context)),
-                              size: width - 6.0,
+                              size: width - 2 * avatarInset,
                               presenceUserId: user.id,
                               presenceOffset: const Offset(0, 0),
                               presenceSize: 18.0,

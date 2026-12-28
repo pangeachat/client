@@ -4,15 +4,14 @@ import 'package:flutter/semantics.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
-import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
+import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_header_actions.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
-import 'package:fluffychat/routes/courses/course_objectives/objective_star_row.dart';
 import 'package:fluffychat/routes/world/left_panel/floor_chevron.dart';
 import 'package:fluffychat/routes/world/panel_header.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
@@ -33,10 +32,10 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// It exists so the scoped map always says WHICH course it is scoped to: with
 /// the card closed the only signal was the rail's course highlight, easy to
 /// miss, and a learner could start a course activity thinking they were on the
-/// world map. It is deliberately **not closeable** — the course context is
-/// what it reports, and `?c=` is cleared by the World control, not here — and
-/// tapping it anywhere but its actions reopens the course card, whose own
-/// header collapses it back the same way ([SpaceDetailsHeader], #8909).
+/// world map. Its X, the open card's own, leaves the course for the map with
+/// no course selected; tapping it anywhere else but its actions reopens the
+/// course card, whose own header collapses it back the same way
+/// ([SpaceDetailsHeader], #8909).
 ///
 /// **Wide only** (#8816). Narrow has no bar at all: the course panel there is
 /// always mounted at least at its peek, and that peek is this same header in
@@ -78,9 +77,10 @@ class CourseContextBar extends StatefulWidget {
 
   /// [height] at the device's text size.
   static double heightOf(BuildContext context) =>
-      height +
+      PanelHeader.wideHeight +
       PanelHeader.wideTextGrowth(context) +
-      ObjectiveStarRow.textGrowth(context);
+      CourseItineraryPeek.heightOf(context) +
+      bottomInset;
 
   @override
   State<CourseContextBar> createState() => _CourseContextBarState();
@@ -197,8 +197,8 @@ class _CourseContextBarState extends State<CourseContextBar> {
               // rides the bar's semantics label above; PanelHeader excludes
               // its title from semantics already.
               PanelHeader(
-                // REVIEW MOCK-UP: the open card's X, in the same place:
-                // leaves the course for home.
+                // The open card's X, in the same place: leaves the course
+                // for home (the map with no course selected).
                 leading: IconButton(
                   tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   visualDensity: VisualDensity.compact,
@@ -239,7 +239,7 @@ class _CourseContextBarState extends State<CourseContextBar> {
                 ),
               ),
               Padding(
-                // REVIEW MOCK-UP: the stars sit close under the header.
+                // No top inset: the stars sit close under the header.
                 padding: const EdgeInsets.only(
                   bottom: CourseContextBar.bottomInset,
                 ),

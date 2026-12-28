@@ -21,6 +21,10 @@ class CourseSectionHeader extends StatelessWidget {
   /// match.
   static const double iconSize = 20.0;
 
+  /// The space that sets one section of the course page apart from the next,
+  /// in place of a divider line.
+  static const double sectionGap = 28.0;
+
   /// Between the icon and title, between two actions — each a full-size
   /// control since #8815, not a bare glyph that carried its own margin — and
   /// between the title and the actions under it.

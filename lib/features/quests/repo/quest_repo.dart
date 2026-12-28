@@ -149,8 +149,8 @@ class MissionPacing {
   final String? note;
   final DateTime? dueAt;
 
-  /// REVIEW MOCK-UP: when the Can-Do starts (the previous one's end, or the
-  /// course's start); null when that is not known.
+  /// When the Can-Do starts (the previous one's end, or the course's start);
+  /// null when that is not known.
   final DateTime? startAt;
   final String? timeZone;
   const MissionPacing({this.note, this.dueAt, this.startAt, this.timeZone});

@@ -2,27 +2,27 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import 'package:fluffychat/routes/courses/course_objectives/mission_xp_ring.dart';
-
-/// A Mission's XP as a thick horizontal bar on the course page's Mission card
-/// (#9559): [segments] laid end to end from the start edge over a [trackColor]
-/// track, clamped so together they never pass the end. Each segment runs back
-/// under the one before it, so each ends in the bar's own rounded end, and
-/// carries its source's icon where it has room.
+/// A Can-Do's XP as a thin horizontal bar on the course page's Can-Do card
+/// (#9559): one fill for the whole total, from the start edge over a
+/// [trackColor] track. Which kind of XP it came from is in the bar's tooltip,
+/// not the bar.
 class MissionXpBar extends StatelessWidget {
-  final List<MissionXpRingSegment> segments;
+  /// The share of the track that is filled, clamped to the whole of it.
+  final double fraction;
+  final Color color;
   final Color trackColor;
 
   const MissionXpBar({
-    required this.segments,
+    required this.fraction,
+    required this.color,
     required this.trackColor,
     super.key,
   });
 
   static const double height = 10.0;
 
-  /// REVIEW MOCK-UP: the fill sits this far inside the track on every side,
-  /// so a hairline of the track rims it, as on the level bar.
+  /// The fill sits this far inside the track on every side, so a hairline of
+  /// the track rims it, as on the level bar.
   static const double _rim = 1.5;
   static const BorderRadius _radius = BorderRadius.all(
     Radius.circular(height / 2),
@@ -38,14 +38,8 @@ class MissionXpBar extends StatelessWidget {
         width: double.infinity,
         child: LayoutBuilder(
           builder: (context, constraints) {
-            // REVIEW MOCK-UP: one fill for the whole total. Which kind of
-            // XP it came from is in the tooltip, not the bar.
-            if (segments.isEmpty) return const SizedBox.shrink();
-            final full = constraints.maxWidth;
-            final fraction = segments
-                .fold<double>(0.0, (sum, segment) => sum + segment.fraction)
-                .clamp(0.0, 1.0);
-            final width = fraction * full - 2 * _rim;
+            final width =
+                fraction.clamp(0.0, 1.0) * constraints.maxWidth - 2 * _rim;
             if (width <= 0) return const SizedBox.shrink();
             return Stack(
               children: [
@@ -53,10 +47,11 @@ class MissionXpBar extends StatelessWidget {
                   start: _rim,
                   top: _rim,
                   bottom: _rim,
+                  // Never narrower than its own rounded ends.
                   width: math.max(width, height - 2 * _rim),
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: segments.first.color,
+                      color: color,
                       borderRadius: _radius,
                     ),
                   ),

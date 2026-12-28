@@ -17,6 +17,7 @@ import 'package:fluffychat/features/navigation/token_params/add_course_token.dar
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/widgets/course_access_sheet.dart';
 import 'package:fluffychat/pangea/spaces/client_spaces_extension.dart';
@@ -91,17 +92,17 @@ class SelectedCourseController extends State<SelectedCourse>
     super.dispose();
   }
 
-  /// REVIEW MOCK-UP: whether the course already has a plan, so this page
-  /// changes it and does not add one (English only until settled).
+  /// Whether the course already has a plan, so this page changes it and does
+  /// not add one.
   bool get _hasPlan {
     final spaceId = widget.spaceId;
     if (spaceId == null) return false;
     return Matrix.of(context).client.getRoomById(spaceId)?.coursePlan != null;
   }
 
-  /// REVIEW MOCK-UP: asks before a plan change on a course students have
-  /// joined, which stands in here for "the course has progress". True when
-  /// the change may go ahead.
+  /// Asks before a plan change on a course students have joined, which
+  /// stands in here for "the course has progress". True when the change may
+  /// go ahead.
   Future<bool> _confirmPlanChange() async {
     final spaceId = widget.spaceId;
     final space = spaceId == null
@@ -118,16 +119,14 @@ class SelectedCourseController extends State<SelectedCourse>
     );
     if (!mounted) return false;
     if (CourseParticipants.from(joined).members.isEmpty) return true;
+    final l10n = L10n.of(context);
     final answer = await showOkCancelAlertDialog(
       useRootNavigator: false,
       context: context,
-      title: 'Change course plan?',
-      message:
-          'Students have joined this course and may already have progress '
-          'in it. Changing the plan replaces the Can-Dos they are working '
-          'through.',
-      okLabel: 'Change course plan',
-      cancelLabel: L10n.of(context).cancel,
+      title: l10n.changeCoursePlanConfirmTitle,
+      message: l10n.changeCoursePlanConfirmMessage(CanDoTerm.plural),
+      okLabel: l10n.changeCoursePlan,
+      cancelLabel: l10n.cancel,
       isDestructive: true,
     );
     return answer == OkCancelResult.ok;
@@ -141,7 +140,9 @@ class SelectedCourseController extends State<SelectedCourse>
             ? L10n.of(context).newCourseWithTitle(quest.title)
             : L10n.of(context).newCourseWithoutTitle;
       case SelectedCourseMode.addToSpace:
-        return _hasPlan ? 'Change course plan' : L10n.of(context).addCoursePlan;
+        return _hasPlan
+            ? L10n.of(context).changeCoursePlan
+            : L10n.of(context).addCoursePlan;
     }
   }
 
@@ -150,7 +151,9 @@ class SelectedCourseController extends State<SelectedCourse>
       case SelectedCourseMode.launch:
         return L10n.of(context).createCourse;
       case SelectedCourseMode.addToSpace:
-        return _hasPlan ? 'Change course plan' : L10n.of(context).addCoursePlan;
+        return _hasPlan
+            ? L10n.of(context).changeCoursePlan
+            : L10n.of(context).addCoursePlan;
     }
   }
 

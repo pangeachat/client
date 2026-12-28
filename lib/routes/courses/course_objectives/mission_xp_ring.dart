@@ -22,14 +22,13 @@ class MissionRingPalette {
     required this.practice,
   });
 
-  /// The two sources' icons, on the Mission card's bar and its two buttons.
-  static const IconData conversationIcon = Icons.message;
+  /// Practice's icon, on its card and its buttons.
   static const IconData practiceIcon = Symbols.fitness_center;
 
   factory MissionRingPalette.of(BuildContext context) {
     final theme = Theme.of(context);
     return MissionRingPalette._(
-      // REVIEW MOCK-UP: the level progress bar's own unfilled colour
+      // The level progress bar's own unfilled colour
       // (XpBorderPainter.trackColorFor).
       track: theme.pangea.goldTrack,
       conversation: theme.pangea.goldFixedDim,
@@ -54,15 +53,19 @@ class MissionRingPalette {
       MissionXpRingSegment(
         fraction: breakdown.conversation / whole,
         color: conversation,
-        icon: conversationIcon,
       ),
       MissionXpRingSegment(
         fraction: breakdown.practice / whole,
         color: practice,
-        icon: practiceIcon,
       ),
     ];
   }
+
+  /// The whole of a Can-Do's meter as one share of what the course asks for,
+  /// for [MissionXpBar]'s single fill. Zero before its progress is known.
+  double fractionFor(MissionProgress? progress) => segmentsFor(
+    progress,
+  ).fold<double>(0.0, (sum, segment) => sum + segment.fraction).clamp(0.0, 1.0);
 }
 
 /// One XP source's colour key — a dot in that source's gold, outlined so
@@ -91,15 +94,7 @@ class MissionXpRingSegment {
   final double fraction;
   final Color color;
 
-  /// The source's icon, drawn where the segment has room for it
-  /// ([MissionXpBar]); the ring draws none.
-  final IconData? icon;
-
-  const MissionXpRingSegment({
-    required this.fraction,
-    required this.color,
-    this.icon,
-  });
+  const MissionXpRingSegment({required this.fraction, required this.color});
 }
 
 /// A ring that fills clockwise from the top with [segments] laid end to end

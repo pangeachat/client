@@ -9,6 +9,8 @@ import 'package:fluffychat/features/course_plans/courses/course_plan_room_extens
 import 'package:fluffychat/features/navigation/panel_entry_intent.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
+import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/content_creator_chip.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_catch_up.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_chats_preview.dart';
@@ -24,7 +26,6 @@ import 'package:fluffychat/routes/courses/course_info_chip_widget.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_complete_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objective_stars.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objectives_view.dart';
-import 'package:fluffychat/widgets/expandable_text.dart';
 
 /// The single scrollable course page (#8357, replacing the tab row): Course
 /// plan / Chats / Participants / More as divider-separated sections, each with
@@ -161,11 +162,12 @@ class _CourseOverviewState extends State<CourseOverview> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Each section pads itself ([SpaceDetailsContent.sectionPadding])
-            // rather than the page, so the dividers between sections run
-            // edge-to-edge (#8357 design).
+            // Each section pads itself rather than the page: to
+            // [SpaceDetailsContent.contentPadding], the edge its list tiles'
+            // icons start at, or, for the tiles themselves, to
+            // [SpaceDetailsContent.sectionPadding].
             Padding(
-              padding: SpaceDetailsContent.sectionPadding,
+              padding: SpaceDetailsContent.contentPadding,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -181,7 +183,8 @@ class _CourseOverviewState extends State<CourseOverview> {
                       room.membership != Membership.join)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 12.0),
-                      child: ExpandableText(
+                      // Shown whole, however long: it scrolls with the page.
+                      child: Text(
                         room.topic,
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
@@ -207,10 +210,10 @@ class _CourseOverviewState extends State<CourseOverview> {
                 ],
               ),
             ),
-            // REVIEW MOCK-UP: sections are set apart by space, not lines.
+            // Sections are set apart by space, not divider lines.
             const SizedBox(height: 8.0),
             Padding(
-              padding: SpaceDetailsContent.sectionPadding,
+              padding: SpaceDetailsContent.contentPadding,
               child: Column(
                 key: _sectionKeys[SpaceSettingsTabs.course],
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -236,18 +239,17 @@ class _CourseOverviewState extends State<CourseOverview> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           // The section is the learner's CURRENT Mission
-                          // (#9437): the Mission stars, then the Mission
-                          // card and the activities that satisfy it, with no
-                          // section header (#9420).
-                          // REVIEW MOCK-UP: the section's heading, like
-                          // every other section's, with the full plan
-                          // behind its "See all". English only for now.
+                          // (#9437): under the section's heading, the
+                          // Mission stars, then the Mission card and the
+                          // activities that satisfy it. The full plan, for
+                          // reading the course's shape, is behind the
+                          // heading's expand button.
                           CourseSectionHeader(
-                            title: 'Itinerary',
+                            title: L10n.of(context).courseItinerary,
                             icon: Icons.map_outlined,
                             actions: [
                               CourseSectionButton(
-                                section: 'Itinerary',
+                                section: L10n.of(context).courseItinerary,
                                 onPressed: () =>
                                     _openSubpage(SpaceSettingsTabs.course),
                               ),
@@ -268,15 +270,16 @@ class _CourseOverviewState extends State<CourseOverview> {
                               objectiveCount: provider.objectiveCount,
                             )
                           else ...[
-                            // The Mission card (statement, XP bar, buttons
-                            // and the Mission's activities), with a
-                            // pinged activity's badge on its card.
+                            // The Mission card (statement, XP bar and the
+                            // Mission's activities), with a pinged
+                            // activity's badge on its card.
                             CourseObjectivesList(
                               room: room,
                               shrinkWrap: true,
                               suggestedOnly: true,
                               missionId: group?.objective.id,
-                              onSelectMission: _selectMission,
+                              rowEdgeBleed:
+                                  SpaceDetailsContent.contentPadding.left,
                               objectivesProvider: provider,
                             ),
                           ],
@@ -287,10 +290,10 @@ class _CourseOverviewState extends State<CourseOverview> {
                 ],
               ),
             ),
-            const SizedBox(height: 28.0),
-            // REVIEW MOCK-UP: Participants sits above Chats.
+            const SizedBox(height: CourseSectionHeader.sectionGap),
+            // Participants sits above Chats.
             Padding(
-              padding: SpaceDetailsContent.sectionPadding,
+              padding: SpaceDetailsContent.contentPadding,
               child: Column(
                 key: _sectionKeys[SpaceSettingsTabs.participants],
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -308,10 +311,10 @@ class _CourseOverviewState extends State<CourseOverview> {
                 ],
               ),
             ),
-            const SizedBox(height: 28.0),
-            // The preview owns this section, its header and trailing divider
-            // included: whether it shows at all, and whether it offers "See
-            // all", turns on counts only the preview has (#9183).
+            const SizedBox(height: CourseSectionHeader.sectionGap),
+            // The preview owns this section, its header and trailing gap
+            // included: whether it shows at all, and whether it offers its
+            // expand button, turns on counts only the preview has (#9183).
             CourseChatsPreview(
               key: _sectionKeys[SpaceSettingsTabs.chat],
               room: room,
@@ -327,18 +330,25 @@ class _CourseOverviewState extends State<CourseOverview> {
                   // The link shows only when grayed-out rows exist
                   // (non-admins) — for admins the inline list IS the full
                   // list, so the subpage adds nothing (#8578).
-                  CourseSectionHeader(
-                    title: SpaceSettingsTabs.more.title(context),
-                    icon: Icons.settings_outlined,
-                    actions: [
-                      if (widget.moreButtons.any(
-                        (b) => b.visible && !b.enabled,
-                      ))
-                        CourseSectionButton(
-                          section: SpaceSettingsTabs.more.title(context),
-                          onPressed: () => _openSubpage(SpaceSettingsTabs.more),
-                        ),
-                    ],
+                  // The heading starts where the tiles' icons under it do.
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: SpaceDetailsContent.tileContentInset,
+                    ),
+                    child: CourseSectionHeader(
+                      title: SpaceSettingsTabs.more.title(context),
+                      icon: Icons.settings_outlined,
+                      actions: [
+                        if (widget.moreButtons.any(
+                          (b) => b.visible && !b.enabled,
+                        ))
+                          CourseSectionButton(
+                            section: SpaceSettingsTabs.more.title(context),
+                            onPressed: () =>
+                                _openSubpage(SpaceSettingsTabs.more),
+                          ),
+                      ],
+                    ),
                   ),
                   // Who made the course, then what its teacher says about it:
                   // the lines here that describe the course rather than offer
@@ -351,20 +361,23 @@ class _CourseOverviewState extends State<CourseOverview> {
                   ),
                   if (room.topic.isNotEmpty &&
                       room.membership == Membership.join)
-                    // REVIEW MOCK-UP: a label like the credit's "Created by"
-                    // above it (hardcoded English until settled).
+                    // A list tile like the credit's "Created by" above it.
                     ListTile(
-                      leading: const Icon(Icons.notes_outlined, size: 30.0),
+                      leading: const Icon(
+                        Icons.notes_outlined,
+                        size: ContentCreatorChip.tileAvatarSize,
+                      ),
                       title: Text(
-                        'Course description',
+                        L10n.of(context).courseDesc,
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
-                      subtitle: ExpandableText(
+                      // Shown whole, however long.
+                      subtitle: Text(
                         room.topic,
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                       contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 8.0,
+                        horizontal: SpaceDetailsContent.tileContentInset,
                       ),
                       visualDensity: VisualDensity.compact,
                     ),
@@ -418,7 +431,9 @@ class CourseSettingsButtonList extends StatelessWidget {
                   // keeps just enough of its own to breathe against the
                   // hover surface's edge; compact so the settings read as
                   // one tight list.
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: SpaceDetailsContent.tileContentInset,
+                  ),
                   visualDensity: VisualDensity.compact,
                 )
               : ListTile(
@@ -427,7 +442,9 @@ class CourseSettingsButtonList extends StatelessWidget {
                   leading: b.icon,
                   onTap: b.enabled ? () => b.onPressed?.call() : null,
                   trailing: b.trailing,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: SpaceDetailsContent.tileContentInset,
+                  ),
                   visualDensity: VisualDensity.compact,
                 ),
         );

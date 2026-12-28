@@ -75,8 +75,8 @@ class CourseMissionsEvent {
   final int revision;
   final String? timeZone;
 
-  /// REVIEW MOCK-UP: the course's first day ("YYYY-MM-DD" in [timeZone]),
-  /// where its first Can-Do starts. Read only; null when the record has none.
+  /// The course's first day ("YYYY-MM-DD" in [timeZone]), where its first
+  /// Can-Do starts. Read only; null when the record has none.
   final String? startDate;
   final List<CourseMission> missions;
 
@@ -461,8 +461,8 @@ extension QuestOutlineForCourse on QuestOutline {
     final stepsById = {for (final s in quest.sequence) s.objective.id: s};
     final nextGroups = <QuestObjectiveGroup>[];
     final nextSteps = <QuestObjectiveStep>[];
-    // REVIEW MOCK-UP: each Can-Do starts where the one before it ended, the
-    // first on the course's start date.
+    // Each Can-Do starts where the one before it ended, the first on the
+    // course's start date.
     DateTime? previousEnd = courseStartInstant(copy.startDate, copy.timeZone);
     for (final mission in copy.missions) {
       final group = groupsById[mission.loId];

@@ -1,5 +1,7 @@
 // ignore_for_file: depend_on_referenced_packages
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/themes.dart';
@@ -83,6 +85,10 @@ class ActivitySuggestionCard extends StatelessWidget {
 
   static const double _frameWidth = 2.0;
 
+  /// The smallest the level and participant-count line is ever drawn: the
+  /// theme's smallest label size.
+  static const double minLabelFontSize = 11.0;
+
   const ActivitySuggestionCard({
     super.key,
     required this.activity,
@@ -133,9 +139,16 @@ class ActivitySuggestionCard extends StatelessWidget {
         ? WorldMapSelection.darken(restingFrame)
         : restingFrame;
 
-    // Shared style for the level + participant-count labels
+    // Shared style for the level + participant-count labels. However small
+    // the card is drawn, they never go below the theme's smallest label,
+    // and their icons keep up with them.
+    final labelFontSize = math.max(
+      fontSizeSmall ?? minLabelFontSize,
+      theme.textTheme.labelSmall?.fontSize ?? minLabelFontSize,
+    );
+    final labelIconSize = math.max(iconSize ?? 12.0, labelFontSize);
     final labelStyle = fontSizeSmall != null
-        ? TextStyle(fontSize: fontSizeSmall)
+        ? TextStyle(fontSize: labelFontSize)
         : theme.textTheme.labelSmall;
 
     final l10n = L10n.of(context);
@@ -268,7 +281,7 @@ class ActivitySuggestionCard extends StatelessWidget {
                                     children: [
                                       Icon(
                                         Icons.school_outlined,
-                                        size: iconSize ?? 12.0,
+                                        size: labelIconSize,
                                       ),
                                       Flexible(
                                         child: Text(
@@ -293,7 +306,7 @@ class ActivitySuggestionCard extends StatelessWidget {
                                     children: [
                                       Icon(
                                         Icons.group_outlined,
-                                        size: iconSize ?? 12.0,
+                                        size: labelIconSize,
                                       ),
                                       Semantics(
                                         label:

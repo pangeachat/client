@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/spaces/load_participants_builder.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_button.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_header.dart';
@@ -77,7 +77,8 @@ class CourseParticipantsPreview extends StatelessWidget {
                         showLabel: true,
                         onPressed: onInvite,
                       ),
-                    // REVIEW MOCK-UP: the expand icon is always there.
+                    // Always there, so the header's controls never move
+                    // as people join.
                     CourseSectionButton(section: title, onPressed: onShowAll),
                   ],
                 ),
@@ -97,18 +98,29 @@ class CourseParticipantsPreview extends StatelessWidget {
                     // One Tab stop for the line, the arrow keys inside it.
                     child: RovingFocusGroup(
                       ids: [for (final user in shown) user.id],
-                      child: Row(
-                        spacing: _spacing,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          for (final user in shown)
-                            ParticipantCard(
-                              user: user,
-                              room: room,
-                              rovingId: user.id,
-                              showStats: false,
-                            ),
-                        ],
+                      // A card keeps room around its avatar; pull the row
+                      // back by it, so the first avatar itself starts at
+                      // the edge the section's heading does.
+                      child: Transform.translate(
+                        offset: Offset(
+                          Directionality.of(context) == TextDirection.rtl
+                              ? ParticipantCard.avatarInset
+                              : -ParticipantCard.avatarInset,
+                          0,
+                        ),
+                        child: Row(
+                          spacing: _spacing,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            for (final user in shown)
+                              ParticipantCard(
+                                user: user,
+                                room: room,
+                                rovingId: user.id,
+                                showStats: false,
+                              ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

@@ -21,8 +21,8 @@ class CourseHeaderActions extends StatelessWidget {
   /// has nothing on the map to fit the camera to.
   final QuestObjectivesLoader objectivesProvider;
 
-  /// REVIEW MOCK-UP: run before the camera moves, so the open course panel
-  /// can get out of the map's way.
+  /// Run before the camera moves, so the open course panel can get out of
+  /// the map's way.
   final Future<void> Function()? beforeFocus;
 
   const CourseHeaderActions({

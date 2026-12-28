@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -19,10 +20,14 @@ import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_overlay_controller.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/course_access_sheet.dart';
+import 'package:fluffychat/routes/chat/chat_details/course_header_actions.dart';
+import 'package:fluffychat/routes/chat/chat_details/course_overview/course_overview.dart';
+import 'package:fluffychat/routes/chat/chat_details/course_overview/course_participants_preview.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/world/panel_header.dart';
+import 'package:fluffychat/widgets/layouts/cavity_controls.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
@@ -144,6 +149,8 @@ void main() {
     Size screen = const Size(1280, 800),
     Widget? closeButton,
     Finder? until,
+    TextDirection textDirection = TextDirection.ltr,
+    Widget Function(Widget child)? wrap,
   }) async {
     tester.view.physicalSize = screen;
     tester.view.devicePixelRatio = 1.0;
@@ -157,11 +164,13 @@ void main() {
             body: SizedBox(
               width: math.min(600, screen.width),
               height: 700,
-              child: SpaceDetails(
-                room: room,
-                activeTab: SpaceSettingsTabs.more,
-                expandedSection: expanded,
-                embeddedCloseButton: closeButton,
+              child: (wrap ?? (child) => child)(
+                SpaceDetails(
+                  room: room,
+                  activeTab: SpaceSettingsTabs.more,
+                  expandedSection: expanded,
+                  embeddedCloseButton: closeButton,
+                ),
               ),
             ),
           ),
@@ -178,6 +187,8 @@ void main() {
           locale: const Locale('en'),
           localizationsDelegates: L10n.localizationsDelegates,
           supportedLocales: L10n.supportedLocales,
+          builder: (context, child) =>
+              Directionality(textDirection: textDirection, child: child!),
         ),
       ),
     );
@@ -310,11 +321,14 @@ void main() {
       await openMoreSection(tester, expanded: false);
 
       double top(String text) => tester.getTopLeft(find.text(text)).dy;
-      final invite = tester.getCenter(find.byTooltip('Invite')).dy;
+      // Invite shows its label in the Participants heading, and only there.
+      expect(find.text('Invite'), findsOneWidget, reason: 'no row in More');
+      final invite = tester.getCenter(find.text('Invite')).dy;
       expect(invite, greaterThan(top('Participants') - 24));
       expect(invite, lessThan(top('More')));
-      expect(find.text('Invite'), findsNothing, reason: 'no row in More');
-      expect(top('Our class.'), greaterThan(top('More')));
+      // The description is a tile of its own in More, under its title.
+      expect(top('Course description'), greaterThan(top('More')));
+      expect(top('Our class.'), greaterThan(top('Course description')));
       expect(top('Who can join?'), greaterThan(top('Our class.')));
     },
   );
@@ -334,9 +348,93 @@ void main() {
     );
   });
 
-  testWidgets('on a phone the close control ends the title row', (
-    tester,
-  ) async {
+  // The description is shown whole on the page, with no "Show more": a long
+  // one scrolls with the page, at the default text size and at 3x.
+  for (final textScale in [1.0, 3.0]) {
+    for (final joined in [true, false]) {
+      testWidgets('a very long description shows whole and scrolls with '
+          'the page, ${joined ? 'in More' : 'before joining'}, at '
+          '${textScale}x text', (tester) async {
+        tester.platformDispatcher.textScaleFactorTestValue = textScale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        final topic = List.filled(60, 'We meet twice a week.').join(' ');
+        if (!joined) room.membership = Membership.invite;
+        setTopic(topic);
+        await openMoreSection(
+          tester,
+          expanded: false,
+          screen: const Size(390, 800),
+          until: find.text(topic),
+        );
+        expect(tester.takeException(), isNull);
+
+        final description = find.text(topic);
+        expect(description, findsOneWidget);
+        expect(find.text('Show more'), findsNothing);
+        expect(find.text('Show less'), findsNothing);
+        final text = tester.widget<Text>(description);
+        expect(text.maxLines, isNull);
+        expect(text.overflow, isNull);
+        // Every line is laid out: none is cut.
+        final paragraph = tester.renderObject<RenderParagraph>(
+          find.descendant(of: description, matching: find.byType(RichText)),
+        );
+        expect(paragraph.didExceedMaxLines, isFalse);
+        // Taller than the page can show at once, so it must scroll.
+        expect(tester.getSize(description).height, greaterThan(700.0));
+
+        final scrollable = find
+            .descendant(
+              of: find.byType(CourseOverview),
+              matching: find.byType(Scrollable),
+            )
+            .first;
+        final position = tester.state<ScrollableState>(scrollable).position;
+        expect(position.maxScrollExtent, greaterThan(0.0));
+        final before = tester.getRect(description).top;
+        position.jumpTo(position.maxScrollExtent);
+        await tester.pump();
+        expect(tester.getRect(description).top, lessThan(before));
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
+  // On a phone the open sheet covers the map, so Focus on map drops it to
+  // its peek first; a sheet already at its peek is left there.
+  for (final (name, open) in [
+    ('collapses the open sheet first', true),
+    ('leaves a sheet at its peek alone', false),
+  ]) {
+    testWidgets('Focus on map $name', (tester) async {
+      var toggles = 0;
+      final expanded = ValueNotifier<bool>(open);
+      addTearDown(expanded.dispose);
+      await openMoreSection(
+        tester,
+        expanded: false,
+        screen: const Size(390, 800),
+        wrap: (child) => CavityControls(
+          expandToFull: () {},
+          toggleCollapse: () => toggles++,
+          expanded: expanded,
+          child: child,
+        ),
+      );
+      // This course has nothing on the map, so the button itself is not
+      // drawn; the step the header gives it to run first is what is under
+      // test (the button's own order is in course_header_actions_test.dart).
+      final beforeFocus = tester
+          .widget<CourseHeaderActions>(find.byType(CourseHeaderActions))
+          .beforeFocus;
+      expect(beforeFocus, isNotNull);
+      await tester.runAsync(beforeFocus!);
+      expect(toggles, open ? 1 : 0);
+    });
+  }
+
+  testWidgets('on a phone an X leads the title row and leaves the course, '
+      'and the sheet shows no collapse control of its own', (tester) async {
     const close = Key('close');
     await openMoreSection(
       tester,
@@ -344,12 +442,113 @@ void main() {
       screen: const Size(390, 800),
       closeButton: const SizedBox(key: close, width: 48, height: 48),
     );
+    // The sheet moves by drag and scroll, so its collapse control is not
+    // drawn.
+    expect(find.byKey(close), findsNothing);
+    final header = find.byType(PanelHeader);
+    final x = find.descendant(
+      of: header,
+      matching: find.widgetWithIcon(IconButton, Icons.close),
+    );
+    expect(x, findsOneWidget);
+    expect(find.byTooltip('Close'), findsOneWidget);
+    expect(
+      tester.getRect(x).right,
+      lessThanOrEqualTo(
+        tester
+            .getRect(
+              find.descendant(of: header, matching: find.byType(Text)).first,
+            )
+            .left,
+      ),
+    );
+  });
+
+  testWidgets('on a wide screen the card keeps its collapse control, at the '
+      'end of the title row', (tester) async {
+    const close = Key('close');
+    await openMoreSection(
+      tester,
+      expanded: false,
+      closeButton: const SizedBox(key: close, width: 48, height: 48),
+    );
     final title = tester.getRect(find.byType(PanelHeader));
     expect(
       tester.getRect(find.byKey(close)).right,
       moreOrLessEquals(title.right - PanelHeader.horizontalPadding),
     );
+    expect(
+      find.descendant(
+        of: find.byType(PanelHeader),
+        matching: find.widgetWithIcon(IconButton, Icons.close),
+      ),
+      findsOneWidget,
+    );
   });
+
+  // Everything in the page's sections starts at one leading edge: where the
+  // icons of the Chats and More sections' list tiles start.
+  for (final (name, screen) in [
+    ('the wide card', const Size(1280, 800)),
+    ('the phone sheet', const Size(390, 800)),
+  ]) {
+    for (final direction in TextDirection.values) {
+      testWidgets('in $name, ${direction.name}, the sections share the '
+          'list tiles\' leading edge', (tester) async {
+        setTopic('Our class.');
+        await openMoreSection(
+          tester,
+          expanded: false,
+          screen: screen,
+          textDirection: direction,
+        );
+        final rtl = direction == TextDirection.rtl;
+        double leading(Finder finder) {
+          final rect = tester.getRect(finder);
+          return rtl ? rect.right : rect.left;
+        }
+
+        final page = tester.getRect(find.byType(CourseOverview));
+        final edge = rtl
+            ? page.right - SpaceDetailsContent.contentPadding.right
+            : page.left + SpaceDetailsContent.contentPadding.left;
+
+        // The tiles' own icons: the description's and a setting's.
+        final tileIcons = [
+          find.byIcon(Icons.notes_outlined),
+          find
+              .descendant(
+                of: find.widgetWithText(ListTile, 'Who can join?'),
+                matching: find.byType(Icon),
+              )
+              .first,
+        ];
+        for (final icon in tileIcons) {
+          expect(leading(icon), moreOrLessEquals(edge, epsilon: 0.5));
+        }
+
+        // Each section's heading glyph.
+        for (final icon in [
+          Icons.map_outlined,
+          Icons.group_outlined,
+          Icons.settings_outlined,
+        ]) {
+          expect(
+            // A setting's tile may reuse a heading's glyph further down.
+            leading(find.byIcon(icon).first),
+            moreOrLessEquals(edge, epsilon: 0.5),
+            reason: '$icon',
+          );
+        }
+        // The Participants section's content, whose first card starts at
+        // its own edge (course_participants_preview_test.dart).
+        expect(
+          leading(find.byType(CourseParticipantsPreview)),
+          moreOrLessEquals(edge, epsilon: 0.5),
+        );
+      });
+    }
+  }
 }
 
 /// Answers the course's directory listing from [visibility] and records the

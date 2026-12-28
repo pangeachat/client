@@ -62,13 +62,7 @@ void main() {
   );
 
   final places = <String, Widget Function(bool translating)>{
-    'the Can-Do card': (t) => MissionCard(
-      group: group(t),
-      progress: progress,
-      onPlay: () {},
-      onPractice: () {},
-      playLabel: 'Next activity',
-    ),
+    'the Can-Do card': (t) => MissionCard(group: group(t), progress: progress),
     'the full course plan': section,
     'the full course plan, with its badges': (t) => section(t, badges: true),
     "the learner's Can-Do list": (t) => MissionTile(
@@ -142,26 +136,24 @@ void main() {
     }
   }
 
-  testWidgets('the Can-Do card keeps a pending statement centred', (
-    tester,
-  ) async {
-    await pump(tester, places['the Can-Do card']!(true));
-    final lines = tester.widgetList<RichText>(
-      find.descendant(of: titled, matching: find.byType(RichText)),
-    );
-    expect(
-      lines.where((t) => t.text.toPlainText().startsWith('Can order')),
-      everyElement(
-        isA<RichText>().having((t) => t.textAlign, 'align', TextAlign.center),
-      ),
-    );
-    expect(
-      find.descendant(
-        of: titled,
-        matching: find.textContaining('Can order', findRichText: true),
-      ),
-      findsWidgets,
-    );
+  testWidgets('the Can-Do card keeps a pending statement where the settled '
+      'one sits: at the start of its line', (tester) async {
+    Future<List<TextAlign>> alignments(bool translating) async {
+      await pump(tester, places['the Can-Do card']!(translating));
+      final lines = tester
+          .widgetList<RichText>(
+            find.descendant(of: titled, matching: find.byType(RichText)),
+          )
+          .where((t) => t.text.toPlainText().startsWith('Can order'))
+          .toList();
+      expect(lines, isNotEmpty);
+      return [for (final line in lines) line.textAlign];
+    }
+
+    final settled = await alignments(false);
+    final pending = await alignments(true);
+    expect(settled, everyElement(TextAlign.start));
+    expect(pending, everyElement(TextAlign.start));
   });
 
   testWidgets('the badges after a pending statement do not shimmer', (

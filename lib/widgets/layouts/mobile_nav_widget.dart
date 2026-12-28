@@ -286,14 +286,10 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   /// never overflows; its sections slide in as the learner drags up (#7597).
   /// It grows with the shown Mission's name at large text sizes.
   static const double _peekHeight = 172.0;
-
-  /// REVIEW MOCK-UP switch: drop the course's condensed peek for a fully
-  /// closed state.
-  static const bool _courseClosesFully = true;
   static const Duration _animationDuration = Duration(milliseconds: 320);
 
-  /// REVIEW MOCK-UP: true while a finger is moving the sheet, so the height
-  /// follows it at once and is not eased toward each new position.
+  /// True while a finger is moving the sheet, so the height follows it at
+  /// once and is not eased toward each new position.
   bool _dragging = false;
 
   /// The height the hosted surface was last laid out at while open, kept so
@@ -484,12 +480,7 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   }
 
   NavCavityHeight _defaultHeight() {
-    if (widget.cavityDefaultsToPeek) {
-      // A freshly opened course shows its page, not an empty map.
-      return _courseClosesFully
-          ? NavCavityHeight.half
-          : NavCavityHeight.collapsed;
-    }
+    if (widget.cavityDefaultsToPeek) return NavCavityHeight.collapsed;
     if (widget.cavityDefaultsToFull) return NavCavityHeight.full;
     return NavCavityHeight.half;
   }
@@ -517,10 +508,6 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   /// `MobileCourseSheet`'s 240px peek — not zero, so the header + a little
   /// content shows, but well short of half.
   double _peekFraction(double maxHeightPx) {
-    // REVIEW MOCK-UP: the course closes fully on a phone. The map keeps its
-    // course scope and the course's rail item stays lit; tapping that item
-    // reopens the page.
-    if (_courseClosesFully) return 0.0;
     if (maxHeightPx <= 0) return 0.2;
     final height = _peekHeight + ObjectiveStarRow.textGrowth(context);
     return (height / maxHeightPx).clamp(0.05, 0.9);
@@ -667,11 +654,11 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
     _openAt(nearest);
   }
 
-  // ---- REVIEW MOCK-UP: scrolling the course moves its sheet ----
-  // The usual bottom-sheet behaviour (a map app's place sheet): below full
-  // height the page does not scroll, so a drag or a scroll on it moves the
-  // sheet; at full height the page scrolls, and pulling down past its top
-  // brings the sheet back down. Course sheet only.
+  // Scrolling the course moves its sheet, the usual bottom-sheet behaviour
+  // (a map app's place sheet): below full height the page does not scroll, so
+  // a drag or a scroll on it moves the sheet; at full height the page scrolls,
+  // and pulling down past its top brings the sheet back down. Course sheet
+  // only.
 
   bool _contentAtTop = true;
   bool _sheetDragFromScroll = false;
@@ -924,8 +911,8 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                           // lift — so the widget's top never jumps up and
                           // readjusts when the keyboard opens (#7754).
                           TweenAnimationBuilder<double>(
-                            // REVIEW MOCK-UP: a sheet that has just been
-                            // given something to show rises from nothing
+                            // A sheet that has just been given
+                            // something to show rises from nothing
                             // (begin is read on the first build only), a
                             // finger moves it with no easing, and a settle
                             // decelerates into its rest height.
@@ -989,8 +976,8 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                                       min(animatedHeight, _keyboardFloor),
                                     )
                                   : trimmed;
-                              // REVIEW MOCK-UP: while the height is on its
-                              // way to a rest stop the hosted surface is laid
+                              // While the height is on its way to a
+                              // rest stop the hosted surface is laid
                               // out once, at the taller of where it is and
                               // where it is going, and the moving edge clips
                               // it. So it is not laid out again every frame,
@@ -1381,8 +1368,8 @@ class _NavCavity extends StatelessWidget {
   }
 }
 
-/// REVIEW MOCK-UP: holds the page's vertical scrolling still while its sheet
-/// is below full height, so the drag goes to the sheet. Rows that scroll
+/// Holds the page's vertical scrolling still while its sheet is below full
+/// height, so the drag goes to the sheet. Rows that scroll
 /// sideways (the stars, the activity cards) keep scrolling.
 class _NoVerticalScrollPhysics extends ScrollPhysics {
   const _NoVerticalScrollPhysics({super.parent});

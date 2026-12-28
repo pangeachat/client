@@ -19,9 +19,17 @@ import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_header_actions.dart';
+import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_header.dart';
+import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/courses/course_objectives/activity_carousel.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_xp_bar.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_xp_kinds_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_star_row.dart';
+import 'package:fluffychat/routes/courses/course_objectives/rounded_mark.dart';
 import 'package:fluffychat/routes/world/course_context_bar.dart';
 import 'package:fluffychat/routes/world/left_panel/floor_chevron.dart';
 import 'package:fluffychat/routes/world/panel_header.dart';
@@ -232,11 +240,29 @@ void main() {
     expect(activeSpaceIdFor(uri), spaceId);
   });
 
-  testWidgets('carries no close control', (tester) async {
+  testWidgets('its X, the open card\'s own, leaves the course for the map '
+      'with no course selected', (tester) async {
     await pumpBar(tester);
 
-    expect(find.widgetWithIcon(IconButton, Icons.close), findsNothing);
+    final x = find.widgetWithIcon(IconButton, Icons.close);
+    expect(x, findsOneWidget);
+    expect(find.byTooltip('Close'), findsOneWidget);
     expect(find.byType(BackButton), findsNothing);
+    // It leads the header, before the course's name.
+    expect(
+      tester.getRect(x).right,
+      lessThanOrEqualTo(tester.getRect(find.text(courseName)).left),
+    );
+
+    await tester.tap(x);
+    await tester.pumpAndSettle();
+    final uri = router.routerDelegate.currentConfiguration.uri;
+    expect(activeSpaceIdFor(uri), isNull);
+    expect(
+      parseOpenPanels(uri).left.any((t) => t.type == PanelTypesEnum.course),
+      isFalse,
+      reason: 'the X leaves the course; it does not reopen its card',
+    );
   });
 
   testWidgets('its chevron trails the title, beside the actions (#8866)', (
@@ -253,26 +279,39 @@ void main() {
     );
   });
 
-  testWidgets('title, stars and glyphs share the header\'s content inset', (
-    tester,
-  ) async {
+  testWidgets('the X and the chevron keep the header\'s inset, and the stars '
+      'the sections\' shared edge', (tester) async {
+    stubTwoMissionCourse();
     await pumpBar(tester);
 
     final bar = tester.getRect(find.byType(CourseContextBar));
     final title = tester.getRect(find.text(courseName));
+    final x = tester.getRect(find.byIcon(Icons.close));
     final stars = tester.getRect(find.byType(ObjectiveStarRow));
+    final firstStar = tester.getRect(find.byType(RoundedMark).first);
     final glyph = tester.getRect(
       find.descendant(
         of: find.byType(ChevronToggle),
         matching: find.byIcon(Icons.expand_more),
       ),
     );
-    expect(title.left, bar.left + PanelHeader.contentInset);
-    expect(stars.left, bar.left + PanelHeader.contentInset);
-    // The row never runs past the buttons' edge.
+    expect(
+      x.left,
+      greaterThanOrEqualTo(bar.left + PanelHeader.horizontalPadding),
+    );
+    expect(title.left, greaterThanOrEqualTo(x.right));
+    // The first star itself starts where the open page's sections do.
+    expect(
+      firstStar.left,
+      moreOrLessEquals(
+        bar.left + SpaceDetailsContent.contentPadding.left,
+        epsilon: 0.5,
+      ),
+    );
+    // The row never runs past the sections' trailing edge.
     expect(
       stars.right,
-      lessThanOrEqualTo(bar.right - PanelHeader.contentInset),
+      lessThanOrEqualTo(bar.right - SpaceDetailsContent.contentPadding.right),
     );
     expect(glyph.right, bar.right - PanelHeader.contentInset);
   });
@@ -306,9 +345,98 @@ void main() {
           epsilon: 0.5,
         ),
       );
-      expect(height, greaterThan(CourseContextBar.height));
+      // The Can-Do's line has room to spare at the default size, so the bar
+      // only starts to grow once the text outgrows it.
+      expect(
+        height,
+        textScale >= 2.0
+            ? greaterThan(CourseContextBar.height)
+            : greaterThanOrEqualTo(CourseContextBar.height),
+      );
     });
   }
+
+  // The collapsed bar is the top of the open course page, built from the
+  // same widgets: the stars, the Can-Do's line and its one progress bar,
+  // with no section heading and nothing of the activity row.
+  testWidgets('shows the Can-Do on show as the open page does: stars, its '
+      'line and its bar, with no Itinerary heading', (tester) async {
+    stubTwoMissionCourse();
+    await pumpBar(tester);
+
+    final bar = tester.getRect(find.byType(CourseContextBar));
+    final peek = find.byType(CourseItineraryPeek);
+    expect(peek, findsOneWidget);
+    Finder inPeek(Finder finder) => find.descendant(of: peek, matching: finder);
+
+    expect(inPeek(find.byType(ObjectiveStarRow)), findsOneWidget);
+    expect(inPeek(find.byType(MissionCard)), findsOneWidget);
+    expect(inPeek(find.byType(MissionXpBar)), findsOneWidget);
+    expect(find.text('Itinerary'), findsNothing);
+    expect(find.byType(CourseSectionHeader), findsNothing);
+    expect(find.byType(ActivityCarousel), findsNothing);
+
+    // The full-size stars, with no name under them: the Can-Do's own line
+    // names it.
+    expect(
+      tester.widget<ObjectiveStarRow>(find.byType(ObjectiveStarRow)).collapsed,
+      isFalse,
+    );
+    final statement = find.descendant(
+      of: find.byType(MissionCard),
+      matching: find.byType(TranslatingTitle),
+    );
+    expect(statement, findsOneWidget);
+
+    // Top to bottom, and all of it inside the bar: stars, line, bar.
+    final stars = tester.getRect(find.byType(ObjectiveStarRow));
+    final line = tester.getRect(statement);
+    final xpBar = tester.getRect(find.byType(MissionXpBar));
+    expect(line.top, greaterThanOrEqualTo(stars.bottom));
+    expect(xpBar.top, greaterThanOrEqualTo(line.bottom));
+    expect(xpBar.bottom, lessThanOrEqualTo(bar.bottom));
+    // Tight under the header.
+    expect(
+      stars.top - tester.getRect(find.byType(PanelHeader)).bottom,
+      lessThanOrEqualTo(4.0),
+    );
+
+    // The line and the bar start where the first star does.
+    final edge = bar.left + SpaceDetailsContent.contentPadding.left;
+    expect(xpBar.left, moreOrLessEquals(edge, epsilon: 0.5));
+    expect(line.left, moreOrLessEquals(edge, epsilon: 0.5));
+  });
+
+  testWidgets('a press on the Can-Do\'s line or bar opens the course, as '
+      'anywhere on the bar', (tester) async {
+    stubTwoMissionCourse();
+    await pumpBar(tester);
+
+    await tester.tap(find.byType(MissionXpBar));
+    await tester.pumpAndSettle();
+    expect(find.byType(MissionXpKindsCard), findsNothing);
+    final uri = router.routerDelegate.currentConfiguration.uri;
+    expect(
+      parseOpenPanels(uri).left.any((t) => t.type == PanelTypesEnum.course),
+      isTrue,
+    );
+  });
+
+  testWidgets('at large text the Can-Do\'s line still fits inside the bar', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    stubTwoMissionCourse();
+    await pumpBar(tester);
+    expect(tester.takeException(), isNull);
+
+    final bar = tester.getRect(find.byType(CourseContextBar));
+    expect(
+      tester.getRect(find.byType(MissionXpBar)).bottom,
+      lessThanOrEqualTo(bar.bottom),
+    );
+  });
 
   testWidgets('docked above an activity plan it drops the actions', (
     tester,

@@ -6,11 +6,9 @@ import 'package:fluffychat/routes/chat/chat_details/course_overview/course_secti
 /// beside its "See all" (create a chat, invite a member), riding the header's
 /// action row with it (#8744).
 ///
-/// A tonal circle rather than a bare glyph (#8815): as a plain icon it read as
-/// decoration, and in the Chats section it was the twin of the create-chat
-/// tile's leading glyph one row down — one a button, one not. The bold
-/// pressable style the "See all" beside it and the Mission card's Practice
-/// wear (#9420), so the page's secondary actions read as one set.
+/// A plain icon, with its label beside it when [showLabel], and no pill
+/// behind them: the header's actions read as one quiet set with the expand
+/// button beside them.
 class CourseSectionShortcut extends StatelessWidget {
   final IconData icon;
 
@@ -32,7 +30,6 @@ class CourseSectionShortcut extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // REVIEW MOCK-UP: a plain icon and label, with no pill behind them.
     if (!showLabel) {
       return IconButton(
         tooltip: label,

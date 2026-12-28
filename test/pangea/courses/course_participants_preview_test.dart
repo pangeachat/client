@@ -15,8 +15,10 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_participants_preview.dart';
+import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_header.dart';
 import 'package:fluffychat/routes/chat/chat_details/participant_card.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/users/course_member_stats.dart';
 import '../audio_players_stub.dart';
@@ -155,7 +157,12 @@ void main() {
 
   var onInviteCalls = 0;
 
-  Future<void> pumpPreview(WidgetTester tester, Room room) async {
+  Future<void> pumpPreview(
+    WidgetTester tester,
+    Room room, {
+    VoidCallback? onShowAll,
+    TextDirection textDirection = TextDirection.ltr,
+  }) async {
     onInviteCalls = 0;
     cacheMemberPresence(room);
     await tester.pumpWidget(
@@ -166,13 +173,15 @@ void main() {
           locale: const Locale('en'),
           localizationsDelegates: L10n.localizationsDelegates,
           supportedLocales: L10n.supportedLocales,
+          builder: (context, child) =>
+              Directionality(textDirection: textDirection, child: child!),
           home: Scaffold(
             body: SingleChildScrollView(
               child: SizedBox(
                 width: width,
                 child: CourseParticipantsPreview(
                   room: room,
-                  onShowAll: () {},
+                  onShowAll: onShowAll ?? () {},
                   onInvite: () => onInviteCalls++,
                 ),
               ),
@@ -184,9 +193,11 @@ void main() {
     await settle(tester, find.byType(CourseParticipantsPreview));
   }
 
-  /// The invite control is icon-only, so it is found by its tooltip — which
-  /// is also its accessible name.
-  Finder inviteShortcut() => find.byTooltip('Invite');
+  /// The invite control shows its label, which is also its accessible name.
+  Finder inviteShortcut() => find.widgetWithText(TextButton, 'Invite');
+
+  /// The header's expand button, which opens the full participant list.
+  Finder expand() => find.byTooltip('See all Participants');
 
   List<ParticipantCard> cards(WidgetTester tester) =>
       tester.widgetList<ParticipantCard>(find.byType(ParticipantCard)).toList();
@@ -206,24 +217,49 @@ void main() {
     expect(find.text('Admin'), findsOneWidget);
     expect(find.text('Participants'), findsOneWidget);
     expect(inviteShortcut(), findsOneWidget);
-    expect(find.text('See all'), findsNothing);
+    // Invite sits in the heading, before the expand button.
+    expect(
+      find.descendant(
+        of: find.byType(CourseSectionHeader),
+        matching: inviteShortcut(),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      tester.getCenter(inviteShortcut()).dx,
+      lessThan(tester.getCenter(expand()).dx),
+    );
   });
 
-  testWidgets('more members than fit are cut, and See all appears', (
+  // The header's controls never move as people join: the expand button is
+  // there whether or not the full page holds more than the preview.
+  testWidgets('the expand button is there with nothing more to show', (
     tester,
   ) async {
+    var shown = 0;
+    final room = courseRoom(members: 1);
+    await pumpPreview(tester, room, onShowAll: () => shown++);
+
+    expect(expand(), findsOneWidget);
+    await tester.tap(expand());
+    await tester.pumpAndSettle();
+    expect(shown, 1);
+  });
+
+  testWidgets('more members than fit are cut, and the expand button leads '
+      'to the rest', (tester) async {
     await pumpPreview(tester, courseRoom(members: 4));
 
     expect(find.byType(ParticipantCard), findsNWidgets(3));
-    expect(find.text('See all'), findsOneWidget);
+    expect(expand(), findsOneWidget);
   });
 
-  testWidgets('a pending member adds See all', (tester) async {
+  testWidgets('a pending member is on the full page only, behind the expand '
+      'button', (tester) async {
     await pumpPreview(tester, courseRoom(members: 2, invited: 1));
 
-    // The invitee is on the full page only, so the preview offers it.
     expect(find.text('Invitee 1'), findsNothing);
-    expect(find.text('See all'), findsOneWidget);
+    expect(expand(), findsOneWidget);
   });
 
   testWidgets('the header invite shortcut opens the invite flow', (
@@ -253,6 +289,45 @@ void main() {
     expect(inviteShortcut(), findsNothing);
   });
 
+  // The section's holder sets the page's shared leading edge; the heading
+  // glyph and the first participant both start exactly on it.
+  testWidgets('the heading and the first participant\'s avatar start at the '
+      'section\'s own edge, either direction', (tester) async {
+    await pumpPreview(tester, courseRoom(members: 2));
+    final edge = tester.getRect(find.byType(CourseParticipantsPreview)).left;
+    expect(tester.getRect(find.byIcon(Icons.group_outlined)).left, edge);
+    expect(
+      tester
+          .getRect(
+            find.descendant(
+              of: find.byType(ParticipantCard).first,
+              matching: find.byType(Avatar),
+            ),
+          )
+          .left,
+      edge,
+    );
+
+    await pumpPreview(
+      tester,
+      courseRoom(members: 2),
+      textDirection: TextDirection.rtl,
+    );
+    final end = tester.getRect(find.byType(CourseParticipantsPreview)).right;
+    expect(tester.getRect(find.byIcon(Icons.group_outlined)).right, end);
+    expect(
+      tester
+          .getRect(
+            find.descendant(
+              of: find.byType(ParticipantCard).first,
+              matching: find.byType(Avatar),
+            ),
+          )
+          .right,
+      end,
+    );
+  });
+
   testWidgets('the bot is not listed', (tester) async {
     await pumpPreview(tester, courseRoom(members: 2, withBot: true));
 
@@ -276,7 +351,9 @@ void main() {
       await tester.pump();
     }
 
-    // Tab: the header's invite shortcut, then the first card.
+    // Tab: the header's invite shortcut, its expand button, then the first
+    // card.
+    await press(LogicalKeyboardKey.tab);
     await press(LogicalKeyboardKey.tab);
     await press(LogicalKeyboardKey.tab);
     expect(focusedLabel(), contains('Testy'));

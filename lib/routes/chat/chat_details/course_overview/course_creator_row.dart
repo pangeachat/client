@@ -44,11 +44,11 @@ class CourseCreatorRow extends StatelessWidget {
           if (!ContentCreatorChip.hasCredit(ownerId)) {
             return const SizedBox.shrink();
           }
-          // REVIEW MOCK-UP: a list tile like the settings rows below it, the
-          // avatar at their icons' size.
+          // A list tile like the settings rows below it, the avatar at their
+          // icons' size and leading edge.
           return ContentCreatorChip(
             ownerId: ownerId,
-            avatarSize: 30.0,
+            avatarSize: ContentCreatorChip.tileAvatarSize,
             tileTitle: L10n.of(context).contentCreatedBy,
           );
         },

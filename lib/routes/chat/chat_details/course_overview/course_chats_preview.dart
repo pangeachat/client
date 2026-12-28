@@ -235,7 +235,7 @@ class _CourseChatsPreviewState extends State<CourseChatsPreview> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: SpaceDetailsContent.sectionPadding,
+              padding: SpaceDetailsContent.contentPadding,
               child: CourseSectionHeader(
                 title: title,
                 icon: Icons.forum_outlined,
@@ -263,8 +263,9 @@ class _CourseChatsPreviewState extends State<CourseChatsPreview> {
             ),
             // The chat rows carry their own 8px wrapper (ChatListItem /
             // DefaultChatCreationTile), so the section pads them by the
-            // difference — their content then sits at the same inset as
-            // every other section.
+            // difference: their surface then starts where the More
+            // section's tiles do, and their avatars at the edge every
+            // section's content shares.
             Padding(
               padding:
                   SpaceDetailsContent.sectionPadding -
@@ -307,7 +308,7 @@ class _CourseChatsPreviewState extends State<CourseChatsPreview> {
                 ],
               ),
             ),
-            const SizedBox(height: 28.0),
+            const SizedBox(height: CourseSectionHeader.sectionGap),
           ],
         );
       },

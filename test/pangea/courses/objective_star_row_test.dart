@@ -216,6 +216,37 @@ void main() {
     expect(drawn().right, moreOrLessEquals(edge, epsilon: 0.5));
   });
 
+  // Stars are drawn at three sizes; whichever the first one is, it is the
+  // star itself, not its slot, that starts at the edge.
+  testWidgets('the first star starts at the edge whether it is finished, on '
+      'show or still to do', (tester) async {
+    for (final first in const [
+      ObjectiveStarData(
+        index: 1,
+        statement: 'Can greet someone.',
+        state: ObjectiveStarState.complete,
+      ),
+      ObjectiveStarData(
+        index: 1,
+        statement: 'Can greet someone.',
+        state: ObjectiveStarState.current,
+        selected: true,
+      ),
+      ObjectiveStarData(
+        index: 1,
+        statement: 'Can greet someone.',
+        state: ObjectiveStarState.later,
+      ),
+    ]) {
+      await pump(tester, items: [first, items[1], items[2]]);
+      final drawn = tester.getRect(
+        find.descendant(of: star(1), matching: find.byType(RoundedMark)),
+      );
+      expect(drawn.width, ObjectiveStar.drawnSize(first));
+      expect(drawn.left, moreOrLessEquals(0, epsilon: 0.5));
+    }
+  });
+
   testWidgets('collapsed, the name follows the device text size', (
     tester,
   ) async {

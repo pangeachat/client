@@ -92,9 +92,9 @@ class CourseObjectivesList extends StatefulWidget {
   /// learner picked from the stars; null draws the current Mission's.
   final String? missionId;
 
-  /// Puts another Mission on show, from the Mission card's arrows; null draws
-  /// the card without them.
-  final void Function(String missionId)? onSelectMission;
+  /// With [suggestedOnly], the inset of whatever holds the list, which the
+  /// activity row's cards scroll out into ([ActivityCarousel.edgeBleed]).
+  final double rowEdgeBleed;
 
   /// Mission headers collapse/expand their carousels (the full course plan
   /// subpage, #8357). Off in previews and the Activities row.
@@ -113,7 +113,7 @@ class CourseObjectivesList extends StatefulWidget {
     this.shrinkWrap = false,
     this.suggestedOnly = false,
     this.missionId,
-    this.onSelectMission,
+    this.rowEdgeBleed = ActivityCarousel.defaultEdgeBleed,
     this.collapsibleMissions = false,
     this.readOnly = false,
     super.key,
@@ -630,15 +630,6 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
     );
   }
 
-  /// Puts the Mission at [index] on show; null when there is none there.
-  VoidCallback? _stepTo(List<QuestObjectiveGroup> missions, int index) {
-    final onSelectMission = widget.onSelectMission;
-    if (onSelectMission == null || index < 0 || index >= missions.length) {
-      return null;
-    }
-    return () => onSelectMission(missions[index].objective.id);
-  }
-
   @override
   Widget build(BuildContext context) {
     // Re-asked from build, which is the ONLY hook that always runs when the
@@ -729,43 +720,32 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                     final ranked = [
                       for (final suggestion in suggested) suggestion.activity,
                     ];
-                    // Play opens the row's first card (#9559). The row leads
-                    // with a session the learner is
-                    // already in, a roleplay's or a discussion's alike — Play
-                    // reads "Continue activity" and reopens it, so a started
-                    // activity gets finished before a new one starts — then a
-                    // coursemate's open session, then the best unfinished
-                    // activity ("Next activity"), then a finished one for
-                    // another round ("Play again"), then what the course can't
-                    // fill yet. The row is never reordered by mode. Each
-                    // Mission keeps to its own activities: a session from
-                    // another Mission resumes from that Mission's card or
-                    // Chats.
+                    // The row leads with a session the learner is already
+                    // in (#9559), a roleplay's or a discussion's alike, so a
+                    // started activity gets finished before a new one starts;
+                    // then a coursemate's open session, then the best
+                    // unfinished activity, then a finished one for another
+                    // round, then what the course can't fill yet. The row is
+                    // never reordered by mode. Each Mission keeps to its own
+                    // activities: a session from another Mission resumes from
+                    // that Mission's card or Chats.
                     final activities = ranked;
-                    final playTarget =
-                        ranked.firstOrNull ?? current.activities.firstOrNull;
-                    final ongoingRoomId = playTarget == null
-                        ? null
-                        : widget.room?.activeActivityRoomId(
-                            playTarget.activityId,
-                          );
-                    final replay =
-                        playTarget != null &&
-                        ongoingRoomId == null &&
-                        finished.contains(playTarget.activityId) &&
-                        _liveStateFor(playTarget.activityId).state == null;
-                    final l10n = L10n.of(context);
+                    final lead = ranked.firstOrNull;
+                    // Played and with nothing live: another round.
+                    final leadPlayed =
+                        lead != null &&
+                        widget.room?.activeActivityRoomId(lead.activityId) ==
+                            null &&
+                        finished.contains(lead.activityId) &&
+                        _liveStateFor(lead.activityId).state == null;
                     final hasProgress = widget.room != null;
-                    final missions =
-                        widget.objectivesProvider.filteredObjectiveGroups;
-                    final position = missions.indexOf(current);
                     // A joined course in another language than the
-                    // learner's (#9559): its progress counts only there, so
-                    // the card hides it, and the Mission's detail page and
-                    // its Practice go through the same "switch language?"
-                    // popup a send in such a session does. Its base
-                    // language can't be switched to, so there the link is
-                    // plain and Practice is hidden.
+                    // learner's (#9559) shows the progress last saved for it,
+                    // with no switch line in its place. The Mission's detail
+                    // page and its Practice go through the same "switch
+                    // language?" popup a send in such a session does. Its
+                    // base language can't be switched to, so there the
+                    // statement is plain and Practice is hidden.
                     final room = widget.room;
                     final otherLanguage =
                         room != null &&
@@ -782,36 +762,17 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                         : otherLanguage
                         ? null
                         : () => _practiceMission(missionId);
-                    // REVIEW MOCK-UP: one card in the row always asks to be
-                    // pressed. The row's lead activity while it is still to
-                    // do (or under way); Practice once every activity has
-                    // been played, or when there is none.
-                    final leadToDo = playTarget != null && !replay;
-                    final glowPractice =
-                        !widget.readOnly && onPractice != null && !leadToDo;
-                    final glowActivityId = widget.readOnly || glowPractice
-                        ? null
-                        : playTarget?.activityId;
+                    final suggestion = ActivityCarousel.suggestedStep(
+                      interactive: !widget.readOnly,
+                      canPractice: onPractice != null,
+                      leadActivityId: lead?.activityId,
+                      leadPlayed: leadPlayed,
+                    );
                     return MissionCard(
                       group: current,
-                      onPrevious: _stepTo(missions, position - 1),
-                      onNext: position < 0
-                          ? null
-                          : _stepTo(missions, position + 1),
                       progress: hasProgress
                           ? widget.objectivesProvider.missionProgress(missionId)
                           : null,
-                      onPlay: widget.readOnly || playTarget == null
-                          ? null
-                          : ongoingRoomId != null
-                          ? () => _openSession(ongoingRoomId, missionId)
-                          : () => _openActivity(playTarget, missionId),
-                      playLabel: ongoingRoomId != null
-                          ? l10n.missionContinueActivity
-                          : replay
-                          ? l10n.playAgain
-                          : l10n.missionNextActivity,
-                      playTarget: playTarget?.plan.title,
                       onDetails: !hasProgress || widget.readOnly
                           ? null
                           : switchTo != null
@@ -823,17 +784,6 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                           : otherLanguage
                           ? null
                           : () => _openMissionDetails(missionId),
-                      // In another language, Practice first offers the
-                      // switch; in the learner's base language, which can't
-                      // be switched to, there is nothing to practise, so it
-                      // is hidden — as on the Mission's detail page.
-                      onPractice: onPractice,
-                      // REVIEW MOCK-UP: a course in another language shows
-                      // its saved progress, with no switch line in its place.
-                      otherLanguageName: null,
-                      onSwitchLanguage: switchTo == null || widget.readOnly
-                          ? null
-                          : _switchLanguageThen(missionId, switchTo, () {}),
                       // The popup's anchor, registered only when there is a
                       // switch to offer.
                       languageTargetId: switchTo == null
@@ -847,9 +797,15 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                       activities: activities.isEmpty && onPractice == null
                           ? null
                           : ActivityCarousel(
+                              // In another language, Practice first offers
+                              // the switch; in the learner's base language,
+                              // which can't be switched to, there is nothing
+                              // to practise, so it is hidden, as on the
+                              // Mission's detail page.
                               onPractice: onPractice,
-                              glowPractice: glowPractice,
-                              glowActivityId: glowActivityId,
+                              practiceWordCount: current.lemmas.length,
+                              glowPractice: suggestion.practice,
+                              glowActivityId: suggestion.activityId,
                               activities: activities,
                               onTap: (activity) {
                                 // A session the learner is in reopens its
@@ -869,6 +825,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                               pingedActivityId: _pingedActivityId,
                               interactive: !widget.readOnly,
                               courseId: widget.room?.id,
+                              edgeBleed: widget.rowEdgeBleed,
                             ),
                     );
                   }

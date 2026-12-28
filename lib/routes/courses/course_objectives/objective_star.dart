@@ -21,25 +21,29 @@ class ObjectiveStar extends StatelessWidget {
   final int count;
   final VoidCallback? onTap;
 
-  /// REVIEW MOCK-UP: joins the selected star to the progress bar under the
-  /// row with a block of the bar's own track colour.
-  final bool connector;
-
-  /// How far below the row the progress bar's track starts.
-  static const double connectorDrop = 16.0;
-  static const double connectorWidth = 1.0;
-
   const ObjectiveStar({
     required this.item,
     required this.count,
     required this.onTap,
-    this.connector = false,
     super.key,
   });
 
   static const double size = 30.0;
+
+  /// A finished star is a little larger.
   static const double completeSize = 34.0;
   static const double selectedSize = 38.0;
+
+  /// How large [item]'s star is drawn: the one on show largest, a finished
+  /// one a little larger than the rest.
+  static double drawnSize(ObjectiveStarData item) => item.selected
+      ? selectedSize
+      : item.state == ObjectiveStarState.complete
+      ? completeSize
+      : size;
+
+  /// How far toward gold a star with all but the last of its XP has gone.
+  static const double _partialGoldShare = 0.5;
 
   /// The accessible name: where the Mission stands, then its statement.
   static String semanticsLabel(ObjectiveStarData item, int count, L10n l10n) {
@@ -76,10 +80,10 @@ class ObjectiveStar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    // REVIEW MOCK-UP: a star on its way fills toward gold with its XP, but
-    // only halfway, so finishing it still pops.
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    // A star on its way fills toward gold with its XP, but only halfway, so
+    // finishing it still pops.
     final xp = item.xp;
     final progress = xp == null || xp.threshold <= 0
         ? 0.0
@@ -93,14 +97,14 @@ class ObjectiveStar extends StatelessWidget {
             shape: RoundedMarkShape.star,
             size: size,
             fill: Color.lerp(
-              theme.colorScheme.outlineVariant,
+              scheme.outlineVariant,
               theme.pangea.goldFixedDim,
-              0.5 * progress,
+              _partialGoldShare * progress,
             )!,
             edge: Color.lerp(
-              theme.colorScheme.outline,
+              scheme.outline,
               theme.pangea.goldGraphic,
-              0.5 * progress,
+              _partialGoldShare * progress,
             )!,
           )
         : item.selected
@@ -113,10 +117,7 @@ class ObjectiveStar extends StatelessWidget {
         : RoundedMark.star(
             context,
             lit: item.state == ObjectiveStarState.complete,
-            // REVIEW MOCK-UP: a finished star is a little larger.
-            size: item.state == ObjectiveStarState.complete
-                ? completeSize
-                : size,
+            size: drawnSize(item),
           );
     if (item.loading) {
       // Neither gold nor grey until the progress is in, so nothing reads as
@@ -136,20 +137,7 @@ class ObjectiveStar extends StatelessWidget {
         height: ObjectiveStarRow.slotHeight,
         child: Stack(
           alignment: Alignment.center,
-          clipBehavior: Clip.none,
           children: [
-            if (connector && item.selected)
-              Positioned(
-                left: (ObjectiveStarRow.slotWidth - connectorWidth) / 2.0,
-                width: connectorWidth,
-                top: ObjectiveStarRow.slotHeight / 2.0,
-                bottom: -connectorDrop,
-                child: ColoredBox(
-                  color: Theme.of(context).colorScheme.primary.withValues(
-                    alpha: 0.0,
-                  ), // REVIEW: was 0.4
-                ),
-              ),
             star,
             // Inside the slot: the row's scroll view clips what sticks out.
             if (item.pinged)

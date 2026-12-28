@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:matrix/matrix.dart';
 
-import 'package:fluffychat/widgets/layouts/cavity_controls.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/analytics_access/course_settings_extension.dart';
 import 'package:fluffychat/features/instructions/instructions_enum.dart';
@@ -27,16 +26,19 @@ import 'package:fluffychat/routes/chat/chat_details/delete_space_dialog.dart';
 import 'package:fluffychat/routes/chat/chat_details/room_details_buttons.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat_list/course_chats_page.dart';
-import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objective_stars.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objectives_view.dart';
 import 'package:fluffychat/routes/courses/course_objectives/empty_course_plan_view.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_card_skeleton.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_xp_bar.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_star_row.dart';
 import 'package:fluffychat/routes/world/left_panel/course_card_reveal.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_close_button.dart';
 import 'package:fluffychat/routes/world/panel_header.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
+import 'package:fluffychat/widgets/layouts/cavity_controls.dart';
 
 /// The course page's sections (the retired tab row's identities, kept as the
 /// URL vocabulary): a section name in the course token scrolls the single page
@@ -78,11 +80,23 @@ class SpaceDetailsContent extends StatelessWidget {
 
   const SpaceDetailsContent(this.controller, this.room, {super.key});
 
-  /// The card's horizontal content inset. Sections apply it individually —
-  /// the page itself carries no horizontal padding — so the dividers between
-  /// sections run edge-to-edge (#8357 design).
+  /// Where a section's list tiles start: the edge of their hover surface.
+  /// Sections apply it individually, the page itself carries no horizontal
+  /// padding (#8357 design).
   static const EdgeInsets sectionPadding = EdgeInsets.symmetric(
     horizontal: 16.0,
+  );
+
+  /// A list tile's own inset, from its hover surface's edge to its icon or
+  /// avatar.
+  static const double tileContentInset = 8.0;
+
+  /// The one leading edge everything in the card's sections shares: where a
+  /// list tile's icon or avatar starts ([sectionPadding] plus
+  /// [tileContentInset]). Headings, the stars, the Can-Do's line and bar,
+  /// the activity row's first card and the first participant all start here.
+  static const EdgeInsets contentPadding = EdgeInsets.symmetric(
+    horizontal: 16.0 + tileContentInset,
   );
 
   /// The gap between the card's header and its body. The wide context bar
@@ -197,10 +211,8 @@ class SpaceDetailsHeader extends StatelessWidget {
     // the control stays put while the card grows and shrinks (#8866).
     final wide = FluffyThemes.isColumnMode(context);
     final header = PanelHeader(
-      // On narrow an empty leading starts the title at the sections' edge, level with the description and the
-      // stars; wide keeps the header's own content inset (#8866).
-      // REVIEW MOCK-UP: an X at the leading edge leaves the course for home
-      // (the map with no course selected).
+      // An X at the leading edge leaves the course for home (the map with no
+      // course selected).
       leading: IconButton(
         tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
         visualDensity: VisualDensity.compact,
@@ -208,8 +220,8 @@ class SpaceDetailsHeader extends StatelessWidget {
         onPressed: () => context.go(PRoutes.world),
       ),
       title: room.getLocalizedDisplayname(MatrixLocals(L10n.of(context))),
-      // REVIEW MOCK-UP: a size above the section headings, so the course's
-      // name reads as the page's title.
+      // A size above the section headings, so the course's name reads as the
+      // page's title.
       titleWidget: Text(
         room.getLocalizedDisplayname(MatrixLocals(L10n.of(context))),
         maxLines: 1,
@@ -226,8 +238,9 @@ class SpaceDetailsHeader extends StatelessWidget {
           CourseHeaderActions(
             room: room,
             objectivesProvider: controller.objectivesProvider,
-            // REVIEW MOCK-UP: focusing the map also collapses the panel, so
-            // the map it focused is in view.
+            // Focusing the map also collapses the panel, so the map it
+            // focused is in view: the phone's sheet drops to its peek, the
+            // wide card shrinks to its bar.
             beforeFocus: () async {
               final cavity = CavityControls.maybeOf(context);
               if (cavity != null) {
@@ -242,8 +255,8 @@ class SpaceDetailsHeader extends StatelessWidget {
               }
             },
           ),
-          // REVIEW MOCK-UP: in one column the sheet moves by drag and
-          // scroll, so only the wide layout keeps the chevron.
+          // In one column the sheet moves by drag and scroll, so only the
+          // wide layout keeps the chevron.
           if (wide) leading,
         ],
       ),
@@ -267,79 +280,86 @@ class SpaceDetailsHeader extends StatelessWidget {
   }
 }
 
-/// The Mission stars as the course's two collapsed states show them — the
-/// wide context bar and the narrow cavity peek — with the Mission on show
-/// named under them. A tap picks that Mission for the course card and the
-/// map (`?mission=`, #9420; it replaced the course star bar). On
-/// wide it insets to the header's content edge (#8866); on narrow it keeps the
-/// sections' edge, because the peek slides up into the page.
+/// The course's collapsed states' body. The narrow cavity peek shows the
+/// Mission stars with the Mission on show named under them, at the sections'
+/// edge because the peek slides up into the page. The wide context bar shows
+/// [CourseItineraryPeek]. A tap on a star picks that Mission for the course
+/// card and the map (`?mission=`, #9420; it replaced the course star bar).
 class CoursePeekProgressBar extends StatelessWidget {
   final QuestObjectivesLoader objectivesProvider;
 
   const CoursePeekProgressBar({required this.objectivesProvider, super.key});
 
   @override
-  Widget build(BuildContext context) => FluffyThemes.isColumnMode(context)
-      ? CourseItineraryPeek(objectivesProvider: objectivesProvider)
-      : _stars(context);
-
-  Widget _stars(BuildContext context) => Padding(
-    padding: FluffyThemes.isColumnMode(context)
-        ? const EdgeInsets.symmetric(horizontal: PanelHeader.contentInset)
-        : SpaceDetailsContent.sectionPadding,
-    // The nav cavity hands the peek TIGHT height constraints, which would
-    // inflate the bar's fixed-height box to fill the slot; Align restores
-    // loose constraints so the peek bar renders at the same height as on the
-    // full page. Top-start, like the open course page's stars: a short row
-    // hugs the left edge instead of centring. The row's height is fixed, so
-    // the bar never shrinks while the plan loads and jumps when the stars
-    // arrive.
-    child: Align(
-      alignment: AlignmentDirectional.topStart,
-      child: SizedBox(
-        height: ObjectiveStarRow.collapsedHeightOf(context),
-        child: CourseObjectiveStars(
-          objectivesProvider: objectivesProvider,
-          collapsed: true,
-          selectedMissionId: selectedMissionIdFor(
-            GoRouterState.of(context).uri,
-          ),
-          onSelectMission: (missionId) => context.go(
-            WorkspaceNav.selectMission(
-              GoRouterState.of(context).uri,
-              missionId,
-            ),
+  Widget build(BuildContext context) {
+    if (FluffyThemes.isColumnMode(context)) {
+      return CourseItineraryPeek(objectivesProvider: objectivesProvider);
+    }
+    final uri = GoRouterState.of(context).uri;
+    return Padding(
+      padding: SpaceDetailsContent.contentPadding,
+      // The nav cavity hands the peek TIGHT height constraints, which would
+      // inflate the bar's fixed-height box to fill the slot; Align restores
+      // loose constraints so the peek bar renders at the same height as on
+      // the full page. Top-start, like the open course page's stars: a short
+      // row hugs the left edge instead of centring. The row's height is
+      // fixed, so the bar never shrinks while the plan loads and jumps when
+      // the stars arrive.
+      child: Align(
+        alignment: AlignmentDirectional.topStart,
+        child: SizedBox(
+          height: ObjectiveStarRow.collapsedHeightOf(context),
+          child: CourseObjectiveStars(
+            objectivesProvider: objectivesProvider,
+            collapsed: true,
+            selectedMissionId: selectedMissionIdFor(uri),
+            onSelectMission: (missionId) =>
+                context.go(WorkspaceNav.selectMission(uri, missionId)),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
-/// REVIEW MOCK-UP: the wide course bar's body, the top of the open course
-/// page down to the Can-Do's progress bar and built from the same widgets, so
-/// the collapsed and open states look alike: the stars, the Can-Do's dates and name, and its bar.
+/// The wide course bar's body: the top of the open course page down to the
+/// Can-Do's progress bar, built from the same widgets so the collapsed and
+/// open states look alike. The stars, the Can-Do's dates and name, and its
+/// bar, with no section heading.
 class CourseItineraryPeek extends StatelessWidget {
   final QuestObjectivesLoader objectivesProvider;
 
   const CourseItineraryPeek({required this.objectivesProvider, super.key});
 
-  /// The page's gap above the section, the stars, and the
-  /// Can-Do's line and bar, with the gaps the page puts between them.
-  static const double height = 40.0 + 8.0 + 40.0 + 26.0;
+  /// The stars' slot, the gap under them, the Can-Do's line, and its bar
+  /// inside its tap padding. Anything taller, an open note or a statement
+  /// that wraps, is clipped.
+  static const double height =
+      ObjectiveStarRow.slotHeight +
+      _starsGap +
+      MissionCardSkeleton.statementRowHeight +
+      MissionXpBar.height +
+      2 * _barTapPadding;
+
+  static const double _starsGap = 8.0;
+  static const double _barTapPadding = 8.0;
+
+  /// [height] at the device's text size: the Can-Do's line grows with it.
+  static double heightOf(BuildContext context) =>
+      height + MissionCard.statementTextGrowth(context);
 
   @override
   Widget build(BuildContext context) {
     final uri = GoRouterState.of(context).uri;
     return SizedBox(
-      height: height,
+      height: heightOf(context),
       child: ClipRect(
         child: OverflowBox(
           alignment: Alignment.topCenter,
           minHeight: 0.0,
           maxHeight: double.infinity,
           child: Padding(
-            padding: SpaceDetailsContent.sectionPadding,
+            padding: SpaceDetailsContent.contentPadding,
             child: ListenableBuilder(
               listenable: Listenable.merge([
                 objectivesProvider.questLoader,
@@ -361,7 +381,7 @@ class CourseItineraryPeek extends StatelessWidget {
                         WorkspaceNav.selectMission(uri, missionId),
                       ),
                     ),
-                    const SizedBox(height: 8.0),
+                    const SizedBox(height: _starsGap),
                     // The Can-Do's line and bar are shown, not worked: a
                     // press on them opens the course, as anywhere on the bar.
                     if (group != null)
@@ -371,9 +391,6 @@ class CourseItineraryPeek extends StatelessWidget {
                           progress: objectivesProvider.missionProgress(
                             group.objective.id,
                           ),
-                          onPlay: null,
-                          playLabel: '',
-                          onPractice: null,
                           loading: objectivesProvider.progressLoading,
                         ),
                       ),
