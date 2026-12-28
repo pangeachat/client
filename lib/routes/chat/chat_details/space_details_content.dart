@@ -90,11 +90,13 @@ class SpaceDetailsContent extends StatelessWidget {
   /// Below this incoming BODY height (the card minus its header) the course
   /// card renders only the Mission stars — the collapsed mobile peek (the
   /// nav cavity clips there). It clears the stars and the name under them
-  /// ([ObjectiveStarRow.collapsedHeight]) with its insets, and the
-  /// peek's body stays just under it. The expanded sheet is always well above
-  /// it, and the wide card only dips under it mid-reveal, where the
-  /// cross-fade below decides instead. See [build].
-  static const double _kCompactCardMaxHeight = 186.0;
+  /// ([ObjectiveStarRow.collapsedHeightOf]) with their insets at every text
+  /// size, so it does not grow with the text: grown, it passed the body of a
+  /// fully expanded sheet on a short phone, which then never left the peek.
+  /// The wide card only dips under it mid-reveal, where the cross-fade below
+  /// decides instead. See [build].
+  @visibleForTesting
+  static const double compactCardMaxHeight = 186.0;
 
   @override
   Widget build(BuildContext context) {
@@ -135,8 +137,7 @@ class SpaceDetailsContent extends StatelessWidget {
         // drags the sheet up (#7597).
         final compact =
             constraints.maxHeight.isFinite &&
-            constraints.maxHeight <
-                _kCompactCardMaxHeight + ObjectiveStarRow.textGrowth(context);
+            constraints.maxHeight < compactCardMaxHeight;
         return compact
             ? CourseCollapsedPeek(
                 room: room,

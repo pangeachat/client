@@ -257,6 +257,34 @@ void main() {
     });
   }
 
+  for (final textScale in [1.0, 2.0, 3.0]) {
+    testWidgets('a short phone shows the stars alone in the low panel and the '
+        'whole page once open, at ${textScale}x text', (tester) async {
+      const body = Key('body');
+      await pumpLowPanel(
+        tester,
+        const SizedBox.expand(key: body),
+        const Size(360, 470),
+        textScale: textScale,
+      );
+      await tester.pumpAndSettle();
+      double bodyHeight() => tester.getSize(find.byKey(body)).height;
+      expect(
+        bodyHeight(),
+        lessThan(SpaceDetailsContent.compactCardMaxHeight),
+        reason: 'collapsed',
+      );
+
+      await tester.tap(find.byKey(body));
+      await tester.pumpAndSettle();
+      expect(
+        bodyHeight(),
+        greaterThanOrEqualTo(SpaceDetailsContent.compactCardMaxHeight),
+        reason: 'fully open',
+      );
+    });
+  }
+
   testWidgets('the low panel says a course has no activities', (tester) async {
     QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
         Result.value(QuestOutline(quest: twoCanDoOutline().quest, groups: []));

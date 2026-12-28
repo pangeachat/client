@@ -280,7 +280,7 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   /// Sized to the course card's compact form — the drag handle, the card's
   /// header and its Mission stars with the shown one's name — so the collapsed default shows
   /// the course identity and its Missions. The body this leaves the card stays
-  /// just under the card's compact threshold (`_kCompactCardMaxHeight` in
+  /// just under the card's compact threshold (`compactCardMaxHeight` in
   /// space_details_content.dart), so the card renders only the stars and
   /// never overflows; its sections slide in as the learner drags up (#7597).
   /// It grows with the shown Mission's name at large text sizes.
@@ -517,7 +517,11 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
         if (preferred != null && maxHeightPx > 0) {
           return (preferred / maxHeightPx).clamp(0.1, 1.0);
         }
-        return 0.5;
+        // On a short screen, or at a large text size, the peek can be taller
+        // than half: the stop never rests under the floor a drag stops at.
+        return widget.cavityDefaultsToPeek
+            ? max(0.5, _peekFraction(maxHeightPx))
+            : 0.5;
       case NavCavityHeight.full:
         return 1.0;
     }
@@ -559,8 +563,14 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   /// Handle tap: toggles half <-> full (the #7128 pattern) — reachable without
   /// a drag gesture for keyboard / switch access.
   void _toggleHandle() {
-    final expanded = _currentFraction > 0.75;
-    _openAt(expanded ? NavCavityHeight.half : NavCavityHeight.full);
+    if (_currentFraction <= 0.75) return _openAt(NavCavityHeight.full);
+    // Where half is no taller than the peek, they are one stop: the collapsed
+    // one, so the chevron and a tap on the body still open the sheet.
+    final halfIsPeek =
+        widget.cavityDefaultsToPeek &&
+        _fractionForState(NavCavityHeight.half, _lastMaxHeightPx) <=
+            _peekFraction(_lastMaxHeightPx);
+    _openAt(halfIsPeek ? NavCavityHeight.collapsed : NavCavityHeight.half);
   }
 
   void _onDragStart(DragStartDetails details) {
