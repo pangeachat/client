@@ -211,7 +211,10 @@ class ObjectiveCircle extends StatelessWidget {
       if (item.pinged) l10n.pingedLabel,
     ].join(', ');
     return Semantics(
-      label: '$status: ${item.statement}',
+      label: [
+        '$status: ${item.statement}',
+        if (item.translating) l10n.translatingLabel,
+      ].join(', '),
       selected: item.selected,
       button: onTap != null,
       // The InkWell below is excluded, so the tap is published here.

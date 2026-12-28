@@ -174,22 +174,30 @@ class QuestObjectiveGroup {
   /// the words they taught still count toward practice XP ([creditedLemmas]),
   /// so hiding or swapping an activity never lowers a Mission's XP.
   final List<QuestActivity> hiddenActivities;
+
+  /// The statement is still the original and the page is waiting for its
+  /// translation ([QuestOutline.markTranslating]).
+  final bool translating;
   const QuestObjectiveGroup({
     required this.objective,
     required this.activities,
     this.pacing,
     this.credit = CourseCredit.none,
     this.hiddenActivities = const [],
+    this.translating = false,
   });
 
-  QuestObjectiveGroup withActivities(List<QuestActivity> activities) =>
-      QuestObjectiveGroup(
-        objective: objective,
-        activities: activities,
-        pacing: pacing,
-        credit: credit,
-        hiddenActivities: hiddenActivities,
-      );
+  QuestObjectiveGroup withActivities(
+    List<QuestActivity> activities, {
+    bool? translating,
+  }) => QuestObjectiveGroup(
+    objective: objective,
+    activities: activities,
+    pacing: pacing,
+    credit: credit,
+    hiddenActivities: hiddenActivities,
+    translating: translating ?? this.translating,
+  );
 
   /// The Mission's target vocabulary: every suggested word across its
   /// activities, once per lemma ([lemmaKey]). What its Practice drills.
@@ -254,19 +262,28 @@ class QuestOutline {
     this.listedCards = const [],
   });
 
-  /// How many listed activities' translations are still on their way.
+  /// How many listed activities' and Can-Dos' translations are still on their
+  /// way.
   int get translationsPending =>
-      listedCards.where((card) => card.translationPending).length;
+      listedCards.where((card) => card.translationPending).length +
+      canDosPending.length;
 
-  /// A copy whose activities still waiting for their translation say so
-  /// ([QuestActivity.translating]). For a page that is reading them again; the
-  /// outline in memory never says it, since nothing may be reading.
+  /// The ids of the listed Can-Dos whose translations are still on their way.
+  Set<String> get canDosPending => {
+    for (final group in [...groups, ...addedGroups])
+      if (group.objective.translationPending) group.objective.id,
+  };
+
+  /// A copy whose activities and Can-Dos still waiting for their translation
+  /// say so ([QuestActivity.translating], [QuestObjectiveGroup.translating]).
+  /// For a page that is reading them again; the outline in memory never says
+  /// it, since nothing may be reading.
   QuestOutline markTranslating() {
     final waiting = {
       for (final card in listedCards)
         if (card.translationPending) card.activityId,
     };
-    if (waiting.isEmpty) return this;
+    if (waiting.isEmpty && canDosPending.isEmpty) return this;
     return withCourse(
       groups: [
         for (final group in groups)
@@ -279,7 +296,7 @@ class QuestOutline {
                       translating: true,
                     )
                   : activity,
-          ]),
+          ], translating: group.objective.translationPending),
       ],
     );
   }
@@ -652,14 +669,15 @@ class QuestRepo {
           .post(
             url: PApiUrls.questActivities(questId),
             body: {
-              // Each Mission's statement comes back in this language (the
-              // outline is a Mission's full tier, so the server translates on
-              // a miss), and each plan's title/description/learning-objective
-              // is overlaid from persisted translation rows only, canonical
-              // fallback per activity (#8577). `version_id` is computed over
-              // canonical content, so it is identical across `l1` values and
-              // session pinning is unaffected.
+              // Each Mission's statement and each plan's
+              // title/description/learning-objective come back in this
+              // language where a translation is stored, else in the original
+              // while the server translates it (#8577). `version_id` is
+              // computed over canonical content, so it is identical across
+              // `l1` values and session pinning is unaffected.
               'l1': l1,
+              // Without it the read waits for every Mission's translation.
+              'defer_translation': true,
               if (inCourse) 'course_room_id': courseRoomId,
               // A member also gets the course's activity copies, so the
               // course's progress can be credited across every copy of an
