@@ -16,6 +16,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/analytics/analytics_page_constants.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_catch_up.dart';
 import 'package:fluffychat/utils/client_manager.dart';
 import '../../pangea/get_test_client.dart';
@@ -269,6 +270,42 @@ void main() {
     await settle(tester);
     expect(find.text(l10n.adminRequestedAccess), findsNothing);
   });
+
+  testWidgets(
+    'a request sits under a ping, and Review is reached by keyboard',
+    (tester) async {
+      addTearDown(() => CoursePingBadgeCache.instance.value = null);
+      await tester.runAsync(() async {
+        await course(courseA);
+        await analyticsRoom([
+          record(courseA, {
+            'asked': [teacher],
+          }),
+        ]);
+      });
+      CoursePingBadgeCache.instance.value = (
+        courseId: courseA,
+        activityId: 'activity-1',
+        sessionRoomId: '!session:fakeServer.notExisting',
+        senderId: other,
+      );
+      final l10n = await openCourse(tester, courseA);
+
+      // The ping is the only row with a clock on it, so it leads.
+      expect(
+        tester.getTopLeft(find.text(l10n.join)).dy,
+        lessThan(tester.getTopLeft(find.text(l10n.reviewRequest)).dy),
+      );
+
+      // The rows are one Tab stop: Tab lands on Join, Down moves to Review.
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await settle(tester);
+      expect(find.text(l10n.allow), findsOneWidget);
+      expect(find.text(l10n.deny), findsOneWidget);
+    },
+  );
 
   testWidgets('Deny answers one course and leaves the other', (tester) async {
     await tester.runAsync(() async {

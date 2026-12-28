@@ -368,6 +368,35 @@ void main() {
     );
   });
 
+  testWidgets('an answered request leaves and the others stay in place', (
+    tester,
+  ) async {
+    final room = courseRoom(knockers: 3);
+    final l10n = await pumpCatchUp(tester, room);
+    final lastRowTop = tester.getTopLeft(find.text('Knocker 2')).dy;
+    final secondRowTop = tester.getTopLeft(find.text('Knocker 1')).dy;
+
+    // The last person is let in: an approval turns the knock into an invite.
+    final answered = Event(
+      type: EventTypes.RoomMember,
+      content: {'membership': 'invite', 'displayname': 'Knocker 2'},
+      stateKey: '@knocker2:fakeServer.notExisting',
+      senderId: userId,
+      eventId: '\$answered',
+      originServerTs: DateTime.now(),
+      room: room,
+    );
+    room.setState(answered);
+    client.onRoomState.add((roomId: room.id, state: answered));
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pump();
+
+    expect(find.text('Knocker 2'), findsNothing);
+    expect(find.text(l10n.approve), findsNWidgets(2));
+    expect(tester.getTopLeft(find.text('Knocker 1')).dy, secondRowTop);
+    expect(secondRowTop, lessThan(lastRowTop));
+  });
+
   testWidgets('the rows fit a narrow screen at large text sizes', (
     tester,
   ) async {
@@ -407,23 +436,27 @@ void main() {
       await tester.pump();
     }
 
+    // Each button says whose row it is: several rows carry the same word.
+    final approveFirst = '${l10n.approve}: $knockerName';
+    final approveSecond = '${l10n.approve}: Knocker 1';
+
     // Tab lands on the first row's button.
     await press(LogicalKeyboardKey.tab);
-    expect(focusedLabel(), l10n.join);
+    expect(focusedLabel(), '${l10n.join}: ${l10n.pingedActivity}');
 
     // Down walks on into the requests to join: avatar, then Approve, per row.
     await press(LogicalKeyboardKey.arrowDown);
     expect(focusedLabel(), knockerName);
     await press(LogicalKeyboardKey.arrowDown);
-    expect(focusedLabel(), l10n.approve);
+    expect(focusedLabel(), approveFirst);
     await press(LogicalKeyboardKey.arrowDown);
     expect(focusedLabel(), 'Knocker 1');
     await press(LogicalKeyboardKey.arrowDown);
-    expect(focusedLabel(), l10n.approve);
+    expect(focusedLabel(), approveSecond);
 
     // The walk stops at the last control, with no wrap.
     await press(LogicalKeyboardKey.arrowDown);
-    expect(focusedLabel(), l10n.approve);
+    expect(focusedLabel(), approveSecond);
 
     // Tab leaves the rows in one press.
     await press(LogicalKeyboardKey.tab);

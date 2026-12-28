@@ -143,46 +143,55 @@ class _CatchUpRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8.0),
-      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
-      decoration: BoxDecoration(
-        color: theme.pangea.goldFixedDim.withAlpha(30),
-        borderRadius: BorderRadius.circular(AppConfig.borderRadius),
-      ),
-      child: Row(
-        children: [
-          leading,
-          const SizedBox(width: 10.0),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodyMedium,
-                ),
-                Text(
-                  subtitle,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+    // Its own node, so a screen reader reads the row's text with the row
+    // rather than as part of the section's name.
+    return Semantics(
+      container: true,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 8.0),
+        padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
+        decoration: BoxDecoration(
+          color: theme.pangea.goldFixedDim.withAlpha(30),
+          borderRadius: BorderRadius.circular(AppConfig.borderRadius),
+        ),
+        child: Row(
+          children: [
+            leading,
+            const SizedBox(width: 10.0),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyMedium,
                   ),
-                ),
-              ],
+                  Text(
+                    subtitle,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: 10.0),
-          FilledButton.tonal(
-            focusNode: RovingFocusGroup.nodeOf(context, actionRovingId),
-            onPressed: onAction,
-            style: FilledButton.styleFrom(visualDensity: VisualDensity.compact),
-            child: Text(actionLabel),
-          ),
-        ],
+            const SizedBox(width: 10.0),
+            FilledButton.tonal(
+              focusNode: RovingFocusGroup.nodeOf(context, actionRovingId),
+              onPressed: onAction,
+              style: FilledButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+              ),
+              // Several rows carry the same word, so the spoken name starts
+              // with the visible label and adds whose row it is.
+              child: Text(actionLabel, semanticsLabel: '$actionLabel: $title'),
+            ),
+          ],
+        ),
       ),
     );
   }
