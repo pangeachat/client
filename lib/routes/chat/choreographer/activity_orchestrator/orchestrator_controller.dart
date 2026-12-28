@@ -9,7 +9,6 @@ import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
-import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/active_suggestion_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_awarded_goals.dart';
@@ -24,7 +23,7 @@ class OrchestratorController {
   final Room room;
 
   OrchestratorController({required this.room}) {
-    _seedSeenGoals();
+    _seenAwardIds.addAll(_awardIdsInState());
     _setOrchestratorOutputSubscription();
     _setGoalCompletionSubscription();
     _setInitialSuggestion();
@@ -45,22 +44,27 @@ class OrchestratorController {
       StreamController<Set<ActivityRoleGoal>>.broadcast();
 
   ActiveSuggestionModel? _activeSuggestion;
-  final Set<ActivityRoleGoal> _seenAwardedGoals = {};
 
-  /// Whether [_seenAwardedGoals] holds the goals earned before this chat
-  /// opened. Without the plan no goal can be read, so until it loads every
-  /// earned goal would look newly earned and be celebrated again.
-  bool _seenGoalsSeeded = false;
+  /// The award ids already announced, as the room's state names them. Kept
+  /// as ids, not goals: a goal's wording can change under an open chat (a
+  /// fresh plan, a translation landing), and a goal compared by its wording
+  /// would then look newly earned. Read from the state when the chat opens,
+  /// which needs no plan, so what was earned before is never celebrated.
+  final Set<String> _seenAwardIds = {};
 
-  void _seedSeenGoals() {
-    if (_seenGoalsSeeded || room.activityPlan == null) return;
-    _seenAwardedGoals.addAll(room.ownCompletedGoals);
-    _seenGoalsSeeded = true;
+  List<String> _awardIdsInState() {
+    final key = room.ownAwardKey;
+    final awarded = room.orchestratorAwardedGoals;
+    return [
+      ...?(key == null ? null : awarded.awards[key]),
+      ...awarded.legacyFlatGoalIds,
+    ];
   }
 
   void _onPlanChanged() {
     if (_disposed) return;
-    _seedSeenGoals();
+    // A goal earned while the plan was still loading could not be read then.
+    _onGoalCompletionEvent();
     _readHint();
   }
 
@@ -282,17 +286,23 @@ class OrchestratorController {
   }
 
   void _onGoalCompletionEvent() {
-    if (!_seenGoalsSeeded) {
-      // The first read with the plan loaded is what was already earned.
-      _seedSeenGoals();
-      return;
+    final key = room.ownAwardKey;
+    if (key == null) return;
+    final awarded = room.orchestratorAwardedGoals;
+    final earned = <ActivityRoleGoal>{};
+    // Without the plan no goal is read here, and its award stays unseen
+    // until the plan lands.
+    for (final goal in room.ownCompletedGoals) {
+      final awardId = awarded.awardedIdForRole(
+        key,
+        goal.id,
+        goalSlug: goal.goalSlug,
+      );
+      if (awardId != null && _seenAwardIds.add(awardId)) earned.add(goal);
     }
-    final updatedAwardedGoals = room.ownCompletedGoals.toSet();
-    if (_seenAwardedGoals.length < updatedAwardedGoals.length) {
-      final diff = updatedAwardedGoals.difference(_seenAwardedGoals);
-      goalCompletionStream.add(diff);
+    if (earned.isNotEmpty && !goalCompletionStream.isClosed) {
+      goalCompletionStream.add(earned);
     }
-    _seenAwardedGoals.addAll(updatedAwardedGoals);
   }
 
   void clearSuggestionState() {

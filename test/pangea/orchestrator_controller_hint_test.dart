@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_controller.dart';
@@ -143,7 +145,7 @@ void main() {
     final plan = room.states.remove(PangeaEventTypes.activityPlan)!;
     final controller = OrchestratorController(room: room);
     addTearDown(controller.dispose);
-    final earned = <Set<Object>>[];
+    final earned = <Set<ActivityRoleGoal>>[];
     final sub = controller.goalCompletionStream.stream.listen(earned.add);
     addTearDown(sub.cancel);
     await pumpEventQueue();
@@ -187,5 +189,104 @@ void main() {
     await pumpEventQueue();
     expect(earned, hasLength(1));
     expect(earned.single, hasLength(1));
+  });
+
+  test('a goal whose wording changes under an open chat is not earned '
+      'again, and the next one still is', () async {
+    final client = await getTestClient(name: 'orchestrator-seen-reworded');
+    addTearDown(client.dispose);
+    final room = activitySessionRoom(
+      client,
+      roles: {
+        'r1': ActivityRoleModel(
+          id: 'r1',
+          userId: testSessionUserId,
+          role: 'Fan',
+        ),
+      },
+      awarded: {
+        'r1': ['slug-1'],
+      },
+    );
+    final controller = OrchestratorController(room: room);
+    addTearDown(controller.dispose);
+    final earned = <Set<ActivityRoleGoal>>[];
+    final sub = controller.goalCompletionStream.stream.listen(earned.add);
+    addTearDown(sub.cancel);
+    await pumpEventQueue();
+
+    // The same goals, reworded, as a fresh plan or a translation brings.
+    final plan = room.getState(PangeaEventTypes.activityPlan)!.content;
+    room.setState(
+      activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.activityPlan,
+        content:
+            jsonDecode(jsonEncode(plan).replaceAll('"goal ', '"objetivo '))
+                as Map<String, Object?>,
+      ),
+    );
+    room.setState(
+      activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.orchestratorAwardedGoals,
+        content: {
+          'awards': {
+            'r1': ['slug-1', 'slug-2'],
+          },
+        },
+      ),
+    );
+    await pumpEventQueue();
+    expect(earned, hasLength(1));
+    expect(earned.single.map((g) => g.goalSlug), ['slug-2']);
+    expect(earned.single.single.description, startsWith('objetivo'));
+  });
+
+  test('a goal earned while the plan is still loading is announced when '
+      'the plan lands', () async {
+    final client = await getTestClient(name: 'orchestrator-seen-loading');
+    addTearDown(client.dispose);
+    final room = activitySessionRoom(
+      client,
+      roles: {
+        'r1': ActivityRoleModel(
+          id: 'r1',
+          userId: testSessionUserId,
+          role: 'Fan',
+        ),
+      },
+      awarded: {
+        'r1': ['slug-1'],
+      },
+    );
+    final plan = room.states.remove(PangeaEventTypes.activityPlan)!;
+    final controller = OrchestratorController(room: room);
+    addTearDown(controller.dispose);
+    final earned = <Set<ActivityRoleGoal>>[];
+    final sub = controller.goalCompletionStream.stream.listen(earned.add);
+    addTearDown(sub.cancel);
+    await pumpEventQueue();
+
+    room.setState(
+      activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.orchestratorAwardedGoals,
+        content: {
+          'awards': {
+            'r1': ['slug-1', 'slug-2'],
+          },
+        },
+      ),
+    );
+    await pumpEventQueue();
+    expect(earned, isEmpty);
+
+    room.states[PangeaEventTypes.activityPlan] = plan;
+    // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
+    ActivityPlanRepo.instance.notifyListeners();
+    await pumpEventQueue();
+    expect(earned, hasLength(1));
+    expect(earned.single.map((g) => g.goalSlug), ['slug-2']);
   });
 }
