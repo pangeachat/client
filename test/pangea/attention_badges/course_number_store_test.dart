@@ -228,6 +228,51 @@ void main() {
     expect(store.numberOf(pinged), 2);
   });
 
+  test('a read ping leaves the number', () async {
+    final pinged = course('!read$testCounter:x');
+    await watch();
+    await pingArrives(pinged, '!a:x', day: 2);
+    expect(store.numberOf(pinged), 1);
+
+    await syncAndRefresh(
+      pinged,
+      JoinedRoomUpdate(
+        accountData: [
+          BasicEvent(
+            type: 'm.fully_read',
+            content: {'event_id': '\$ping2-$testCounter:example.com'},
+          ),
+        ],
+      ),
+    );
+
+    expect(store.numberOf(pinged), 0);
+  });
+
+  test('a room that fails to load leaves the other numbers alone', () async {
+    final pinged = course('!beside$testCounter:x');
+    // An analytics room whose member list is not all in memory: the fake
+    // server has no answer for it, so its load throws.
+    client.rooms.add(
+      Room(
+        id: '!broken$testCounter:x',
+        client: client,
+        membership: Membership.join,
+        summary: RoomSummary.fromJson({'m.joined_member_count': 3}),
+      )..setState(
+        state(EventTypes.RoomCreate, {
+          'type': PangeaRoomTypes.analytics,
+          'creator': client.userID,
+        }),
+      ),
+    );
+    await watch();
+
+    await pingArrives(pinged, '!a:x', day: 2);
+
+    expect(store.numberOf(pinged), 1);
+  });
+
   test('an answered request leaves the number', () async {
     final asked = course('!answered$testCounter:x');
     final analyticsId = '!analyticsAnswered$testCounter:x';

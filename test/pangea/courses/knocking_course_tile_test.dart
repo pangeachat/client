@@ -154,6 +154,14 @@ void main() {
       contains(L10n.of(context).courseNumberLabel('1')),
       reason: 'the badge is a bare number; the tile has to say it out loud',
     );
+    expect(
+      find.ancestor(
+        of: find.byType(CourseAvatar),
+        matching: find.byType(ExcludeSemantics),
+      ),
+      findsWidgets,
+      reason: 'the picture\'s own badge would say the number a second time',
+    );
   });
 
   testWidgets('a non-admin member never sees the knock counted', (

@@ -36,13 +36,18 @@ class CourseNumberStore extends ChangeNotifier {
   Map<String, int> _numbers = const {};
   final Map<String, int> _unreadPings = {};
 
-  /// Admin courses whose member list has been requested: a join request is
-  /// only in memory once it has.
-  final Set<String> _memberListsRequested = {};
+  /// Per admin course, the people asking to join, counted when the course
+  /// changes: the count walks the whole member list.
+  final Map<String, int> _joinRequests = {};
 
-  /// Rooms changed since the last refresh; null until the first one, which
-  /// reads every course.
-  Set<String>? _changedRoomIds;
+  /// Admin courses whose member list has loaded: a join request is only in
+  /// memory once it has.
+  final Set<String> _memberListsLoaded = {};
+
+  /// Rooms to read at the next refresh: those changed since the last one and
+  /// those whose read failed in it. Null until the first refresh, which reads
+  /// every room.
+  Set<String>? _roomIdsToRead;
 
   StreamSubscription? _changesSubscription;
   StreamSubscription? _refreshSubscription;
@@ -67,15 +72,19 @@ class CourseNumberStore extends ChangeNotifier {
   }
 
   void _start() {
-    _changedRoomIds = null;
+    _roomIdsToRead = null;
+    _joinRequests.clear();
     final roomUpdates = _client.onSync.stream.where((s) => s.hasRoomUpdate);
     _changesSubscription = roomUpdates.listen(
-      (update) => _changedRoomIds?.addAll(update.rooms?.join?.keys ?? const []),
+      (update) => _roomIdsToRead?.addAll(update.rooms?.join?.keys ?? const []),
     );
     _refreshSubscription = roomUpdates
         .rateLimit(const Duration(seconds: 1))
         .listen((_) => unawaited(refresh()));
     // What memory already holds, at once; the reads below fill in the rest.
+    for (final course in _courses.where((course) => course.isRoomAdmin)) {
+      _joinRequests[course.id] = course.knockingUsers.length;
+    }
     _numbers = _count();
     unawaited(refresh());
   }
@@ -105,60 +114,77 @@ class CourseNumberStore extends ChangeNotifier {
   Future<void> _refreshUntilSettled() async {
     do {
       _refreshAgain = false;
-      final changed = _changedRoomIds;
-      _changedRoomIds = {};
-      try {
-        await _load(changed);
-      } catch (e, s) {
-        // The numbers stay as they were; the next update reads again.
-        ErrorHandler.logError(e: e, s: s, data: {});
+      final toRead = _roomIdsToRead;
+      final retry = _roomIdsToRead = {};
+      bool needsRead(Room room) => toRead?.contains(room.id) ?? true;
+
+      final joined = _courses
+          .where((course) => course.membership == Membership.join)
+          .toList();
+      final joinedIds = {for (final course in joined) course.id};
+      for (final kept in [_unreadPings, _joinRequests]) {
+        kept.removeWhere((id, _) => !joinedIds.contains(id));
       }
-      final numbers = _count();
-      if (!mapEquals(numbers, _numbers)) {
-        _numbers = numbers;
-        notifyListeners();
+      _memberListsLoaded.removeWhere((id) => !joinedIds.contains(id));
+
+      // Pings first: a ping matters for minutes, and the lists below can
+      // each wait on the server.
+      for (final course in joined.where(needsRead)) {
+        _unreadPings[course.id] = (await course.unreadCoursePingEvents).length;
       }
+      _recount();
+
+      await _readEach(
+        _client.allMyAnalyticsRooms.where(needsRead),
+        (analyticsRoom) => analyticsRoom.loadAnalyticsRequests(),
+        retry,
+      );
+      await _readEach(
+        joined.where(
+          (course) =>
+              course.isRoomAdmin &&
+              (needsRead(course) || !_memberListsLoaded.contains(course.id)),
+        ),
+        (course) async {
+          if (!_memberListsLoaded.contains(course.id)) {
+            await course.requestParticipants(
+              [Membership.join, Membership.invite, Membership.knock],
+              false,
+              true,
+            );
+            _memberListsLoaded.add(course.id);
+          }
+          _joinRequests[course.id] = course.knockingUsers.length;
+        },
+        retry,
+      );
+      _recount();
     } while (_refreshAgain && hasListeners);
   }
 
-  /// Brings into memory what the count reads, for the rooms among
-  /// [changedRoomIds], or for all of them when it is null.
-  Future<void> _load(Set<String>? changedRoomIds) async {
-    bool changed(Room room) =>
-        changedRoomIds == null || changedRoomIds.contains(room.id);
-
-    final analyticsRooms = _client.allMyAnalyticsRooms;
-    final changedAnalyticsRooms = analyticsRooms.where(changed).toList();
-    for (final analyticsRoom in changedAnalyticsRooms) {
-      await analyticsRoom.loadAnalyticsRequests();
-    }
-
-    final joined = _courses
-        .where((course) => course.membership == Membership.join)
-        .toList();
-    _unreadPings.removeWhere((id, _) => !joined.any((c) => c.id == id));
-    for (final course in joined) {
-      // Whoever asked is shown by name, from the course's member list. A new
-      // admin of the course can make an old request count.
-      for (final analyticsRoom
-          in changed(course) ? analyticsRooms : changedAnalyticsRooms) {
-        await Future.wait(
-          analyticsRoom
-              .askedOnRecordFor(course)
-              .map((id) => course.requestUser(id, ignoreErrors: true)),
-        );
-      }
-      if (course.isRoomAdmin && _memberListsRequested.add(course.id)) {
-        await course.requestParticipants(
-          [Membership.join, Membership.invite, Membership.knock],
-          false,
-          true,
-        );
-      }
-      if (changed(course)) {
-        _unreadPings[course.id] = (await course.unreadCoursePingEvents).length;
+  /// Runs [read] on each of [rooms]. One room's failure leaves the others'
+  /// reads alone, and puts that room in [retry] for the next refresh.
+  Future<void> _readEach(
+    Iterable<Room> rooms,
+    Future<void> Function(Room room) read,
+    Set<String> retry,
+  ) async {
+    for (final room in rooms.toList()) {
+      try {
+        await read(room);
+      } catch (e, s) {
+        // Its part of the number stays as it was until then.
+        retry.add(room.id);
+        ErrorHandler.logError(e: e, s: s, data: {'roomId': room.id});
       }
     }
+  }
+
+  void _recount() {
+    final numbers = _count();
+    if (mapEquals(numbers, _numbers)) return;
+    _numbers = numbers;
+    notifyListeners();
   }
 
   Map<String, int> _count() {
@@ -171,7 +197,7 @@ class CourseNumberStore extends ChangeNotifier {
         else if (course.membership == Membership.join)
           course.id:
               (_unreadPings[course.id] ?? 0) +
-              course.knockingUsers.length +
+              (_joinRequests[course.id] ?? 0) +
               course.analyticsRequestsAmong(analyticsRooms).length,
     };
   }
