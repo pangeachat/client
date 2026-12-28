@@ -4,7 +4,6 @@ import 'package:fluffychat/features/quests/activity_family.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
-import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 /// One Mission (Can-Do) in a course's own copy: which Learning Objective, the
@@ -250,8 +249,7 @@ enum CourseListProblem {
   /// older app emptied it, as Matrix clears state.
   missing,
 
-  /// The course has a list the app cannot use: malformed, or sent by someone
-  /// who is not a course admin now.
+  /// The course has a list the app cannot use: it is malformed.
   damaged,
 }
 
@@ -274,16 +272,14 @@ class CourseListRules {
   static const none = CourseListRules();
 
   /// A course's rules from its `pangea.course_missions` state [content]: null
-  /// or empty when the course has none, and [sentByAdmin] whether its sender
-  /// is a course admin now.
-  factory CourseListRules.ofCourse(
-    Object? content, {
-    required bool sentByAdmin,
-  }) {
+  /// or empty when the course has none. Who sent it is not checked: Matrix
+  /// lets only a course admin send one, and it stays the course's list when
+  /// that admin is no longer one (client#10313).
+  factory CourseListRules.ofCourse(Object? content) {
     if (content == null || content is Map && content.isEmpty) {
       return const CourseListRules.unreadable(CourseListProblem.missing);
     }
-    final missions = sentByAdmin ? CourseMissionsEvent.tryParse(content) : null;
+    final missions = CourseMissionsEvent.tryParse(content);
     return missions == null
         ? const CourseListRules.unreadable(CourseListProblem.damaged)
         : CourseListRules(missions: missions);
@@ -307,22 +303,13 @@ class CourseListRules {
 }
 
 extension CourseMissionsRoomExtension on Room {
-  /// The course's own copy, or null when absent, malformed, or sent by
-  /// someone who is not a course admin (power level 100) in this room now — a
-  /// student can never forge their own list or due dates.
+  /// The course's own copy, or null when absent or malformed.
   CourseMissionsEvent? get courseMissions => courseListRules.missions;
 
   /// This course's list, or why it has none it can read.
-  CourseListRules get courseListRules {
-    final event = getState(PangeaEventTypes.courseMissions);
-    return CourseListRules.ofCourse(
-      event?.content,
-      sentByAdmin:
-          event != null &&
-          getPowerLevelByUserId(event.senderId) >=
-              SpaceConstants.powerLevelOfAdmin,
-    );
-  }
+  CourseListRules get courseListRules => CourseListRules.ofCourse(
+    getState(PangeaEventTypes.courseMissions)?.content,
+  );
 }
 
 /// The activity ids a course's Can-Do shows, out of what the listing returns

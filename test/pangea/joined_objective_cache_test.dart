@@ -273,12 +273,9 @@ void main() {
       expect(progression.forCourse('!undated:x')!.anchorMissionId, 'lo-1');
     });
 
-    test('a copy sent by a non-admin is a damaged list: nothing is placed, '
-        'never the shared quest (#9828)', () async {
-      final room = course('!forged:x');
-      putCopy(room, {
-        'lo-2': ['b1'],
-      }, sender: kStudent);
+    test('a damaged list: nothing is placed, never the shared quest '
+        '(#9828)', () async {
+      putDamagedCopy(course('!damaged:x'));
 
       final cache = JoinedObjectiveCache();
       Object? failure;
