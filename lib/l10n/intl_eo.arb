@@ -11035,6 +11035,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat ne nur korektas aŭ tradukas vian mesaĝon. Ĝi donas al vi elektojn. Kelkaj estas ĝustaj kaj kelkaj estas malĝustaj, kaj foje pli ol unu estas ĝusta.",
     "translatingLabel": "Tradukante…",
     "contentByCreator": "De {name}",
+    "turnPhoneUpright": "Turnu vian telefonon vertikale por uzi Pangea Chat",
     "goalHint": "Sugesto",
     "goalProgress": "Progreso de celo"
 }

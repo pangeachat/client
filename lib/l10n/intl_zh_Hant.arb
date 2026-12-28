@@ -10202,6 +10202,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat 不僅會更正或翻譯您的訊息，它還會提供多種選擇。有些是正確的，有些是錯誤的，有時甚至有多個正確答案。",
     "translatingLabel": "翻譯中…",
     "contentByCreator": "由 {name} 提供",
+    "turnPhoneUpright": "請將手機直立以使用 Pangea Chat",
     "goalHint": "提示",
     "goalProgress": "目標進度"
 }

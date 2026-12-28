@@ -2746,6 +2746,7 @@
     "writingAssistanceChoicesDescription": "پنگيا چيٽ صرف توهان جي پيغام کي درست يا ترجمو نٿو ڪري. اهو توهان کي چونڊون ڏئي ٿو. ڪجهه صحيح آهن ۽ ڪجهه غلط آهن، ۽ ڪڏهن ڪڏهن هڪ کان وڌيڪ صحيح آهن.",
     "translatingLabel": "ترجمو ٿي رهيو آهي…",
     "contentByCreator": "{name} پاران",
+    "turnPhoneUpright": "پينگيا چيٽ استعمال ڪرڻ لاءِ پنهنجو فون سڌو ڪريو",
     "goalHint": "اشارو",
     "goalProgress": "مقصد جي ترقي"
 }

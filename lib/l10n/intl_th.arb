@@ -10722,6 +10722,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat ไม่ได้แค่แก้ไขหรือแปลข้อความของคุณ แต่ยังให้ทางเลือกแก่คุณด้วย บางตัวเลือกก็ถูก บางตัวเลือกก็ผิด และบางครั้งก็มีตัวเลือกที่ถูกมากกว่าหนึ่งตัวเลือก",
     "translatingLabel": "กำลังแปล…",
     "contentByCreator": "โดย {name}",
+    "turnPhoneUpright": "ตั้งโทรศัพท์ของคุณในแนวตั้งเพื่อใช้ Pangea Chat",
     "goalHint": "คำใบ้",
     "goalProgress": "ความคืบหน้าของเป้าหมาย"
 }

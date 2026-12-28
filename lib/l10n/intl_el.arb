@@ -10965,6 +10965,7 @@
     "writingAssistanceChoicesDescription": "Το Pangea Chat δεν διορθώνει ή μεταφράζει απλώς το μήνυμά σας. Σας δίνει επιλογές. Κάποιες είναι σωστές και κάποιες λανθασμένες, και μερικές φορές περισσότερες από μία είναι σωστές.",
     "translatingLabel": "Μεταφράζεται…",
     "contentByCreator": "Από τον/την {name}",
+    "turnPhoneUpright": "Γυρίστε το τηλέφωνό σας κάθετα για να χρησιμοποιήσετε το Pangea Chat",
     "goalHint": "Υπόδειξη",
     "goalProgress": "Πρόοδος στόχου"
 }

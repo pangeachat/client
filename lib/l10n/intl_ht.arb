@@ -2746,6 +2746,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat pa sèlman korije oswa tradui mesaj ou. Li ba ou chwa. Genyen ki bon e genyen ki pa bon, e pafwa gen plis pase youn ki bon.",
     "translatingLabel": "Tradiksyon an ap fèt…",
     "contentByCreator": "Pa {name}",
+    "turnPhoneUpright": "Vire telefòn ou dwat pou itilize Pangea Chat",
     "goalHint": "Endikasyon",
     "goalProgress": "Pwogrè objektif"
 }

@@ -10399,6 +10399,7 @@
     "writingAssistanceChoicesDescription": "بانجيا شات لا يصحح رسالتك أو يترجمها فحسب، بل يمنحك خيارات. بعضها صحيح وبعضها خاطئ، وأحيانًا يكون أكثر من خيار واحد صحيحًا.",
     "translatingLabel": "جارٍ الترجمة…",
     "contentByCreator": "بواسطة {name}",
+    "turnPhoneUpright": "أدر هاتفك عموديًا لاستخدام Pangea Chat",
     "goalHint": "تلميح",
     "goalProgress": "تقدم الهدف"
 }

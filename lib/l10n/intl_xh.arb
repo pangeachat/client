@@ -2746,6 +2746,7 @@
     "writingAssistanceChoicesDescription": "I-Pangea Chat ayilungisi okanye iguqule umyalezo wakho. Ikunika ukhetho. Olunye lulungile kwaye olunye alulunganga, kwaye ngamanye amaxesha ngaphezu kolunye lulungile.",
     "translatingLabel": "Iyaguqulela…",
     "contentByCreator": "Ngu {name}",
+    "turnPhoneUpright": "Misa ifowuni yakho nkqo ukuze usebenzise i-Pangea Chat",
     "goalHint": "Icebiso",
     "goalProgress": "Inqubekela phambili yosukelo"
 }

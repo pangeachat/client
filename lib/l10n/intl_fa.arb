@@ -10184,6 +10184,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat فقط پیام شما را تصحیح یا ترجمه نمی‌کند. به شما گزینه‌هایی می‌دهد. برخی درست و برخی نادرست هستند و گاهی اوقات بیش از یک گزینه درست است.",
     "translatingLabel": "در حال ترجمه…",
     "contentByCreator": "توسط {name}",
+    "turnPhoneUpright": "برای استفاده از Pangea Chat، گوشی خود را عمودی نگه دارید",
     "goalHint": "راهنمایی",
     "goalProgress": "پیشرفت هدف"
 }

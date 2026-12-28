@@ -2746,6 +2746,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat haingogadzirise kana kushandura meseji yako. Inokupa sarudzo. Dzimwe dzakarurama uye dzimwe dzakakanganisa, uye dzimwe nguva dzinopfuura imwe chete dzinenge dzakarurama.",
     "translatingLabel": "Kuturikira…",
     "contentByCreator": "Na {name}",
+    "turnPhoneUpright": "Dzosera foni yako yakatwasuka kuti ushandise Pangea Chat",
     "goalHint": "Zano",
     "goalProgress": "Kufambira mberi kwechinangwa"
 }

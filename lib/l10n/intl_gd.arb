@@ -2746,6 +2746,7 @@
     "writingAssistanceChoicesDescription": "Chan e a-mhàin gu bheil Pangea Chat a' ceartachadh no ag eadar-theangachadh do theachdaireachd. Bheir e roghainnean dhut. Tha cuid dhiubh ceart agus cuid dhiubh ceàrr, agus uaireannan tha barrachd air aon dhiubh ceart.",
     "translatingLabel": "’Ga eadar-theangachadh…",
     "contentByCreator": "Le {name}",
+    "turnPhoneUpright": "Tionndaidh am fòn agad gu dìreach gus Pangea Chat a chleachdadh",
     "goalHint": "Sanas",
     "goalProgress": "Adhartas Amas"
 }

@@ -2746,6 +2746,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat sichingongolola kapena kumasulira uthenga wanu. Imakupatsani zosankha. Zina ndi zolondola ndipo zina ndi zolakwika, ndipo nthawi zina zoposa chimodzi zimakhala zolondola.",
     "translatingLabel": "Kumasulira…",
     "contentByCreator": "Wolemba {name}",
+    "turnPhoneUpright": "Imitsani foni yanu chilili kuti mugwiritse ntchito Pangea Chat",
     "goalHint": "Chiwongolero",
     "goalProgress": "Kupita patsogolo kwa cholinga"
 }

@@ -10584,6 +10584,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat vaši zprávu nejen opraví nebo přeloží. Nabízí vám možnosti. Některé jsou správné a některé špatné, a někdy je správných více.",
     "translatingLabel": "Překládám…",
     "contentByCreator": "Od {name}",
+    "turnPhoneUpright": "Otočte telefon svisle, abyste mohli používat Pangea Chat",
     "goalHint": "Nápověda",
     "goalProgress": "Pokrok v cíli"
 }

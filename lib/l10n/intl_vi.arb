@@ -7447,6 +7447,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat không chỉ sửa hoặc dịch tin nhắn của bạn. Ứng dụng đưa ra các lựa chọn. Một số đúng, một số sai và đôi khi có nhiều hơn một lựa chọn đúng.",
     "translatingLabel": "Đang dịch…",
     "contentByCreator": "Bởi {name}",
+    "turnPhoneUpright": "Xoay điện thoại thẳng đứng để sử dụng Pangea Chat",
     "goalHint": "Gợi ý",
     "goalProgress": "Tiến độ mục tiêu"
 }

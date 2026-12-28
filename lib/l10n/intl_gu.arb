@@ -2746,6 +2746,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat ફક્ત તમારા સંદેશને સુધારતું નથી કે ભાષાંતર કરતું નથી. તે તમને પસંદગીઓ આપે છે. કેટલીક સાચી હોય છે અને કેટલીક ખોટી હોય છે, અને ક્યારેક એક કરતાં વધુ સાચી હોય છે.",
     "translatingLabel": "અનુવાદ કરી રહ્યું છે…",
     "contentByCreator": "{name} દ્વારા",
+    "turnPhoneUpright": "Pangea Chat નો ઉપયોગ કરવા માટે તમારા ફોનને સીધો કરો",
     "goalHint": "સૂચન",
     "goalProgress": "લક્ષ્ય પ્રગતિ"
 }

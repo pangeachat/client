@@ -10153,6 +10153,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat korrigerer eller oversetter ikke bare meldingen din. Den gir deg valg. Noen er riktige og noen er feil, og noen ganger er mer enn én riktig.",
     "translatingLabel": "Oversetter…",
     "contentByCreator": "Av {name}",
+    "turnPhoneUpright": "Hold telefonen loddrett for å bruke Pangea Chat",
     "goalHint": "Hint",
     "goalProgress": "Målfremgang"
 }

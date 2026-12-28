@@ -2746,6 +2746,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat تەنها پەیامەکەت ڕاست ناکاتەوە یان وەرناگێڕێت. بژاردەت پێدەدات. هەندێکیان ڕاستن و هەندێکیان هەڵەن، و هەندێکجاریش زیاتر لە یەکێکیان ڕاستە.",
     "translatingLabel": "وەردەگێڕدرێت…",
     "contentByCreator": "لە لایەن {name}",
+    "turnPhoneUpright": "مۆبایلەکەت ڕاست بکەرەوە بۆ بەکارهێنانی پانجیا چات",
     "goalHint": "ئاماژە",
     "goalProgress": "پێشکەوتنی ئامانج"
 }

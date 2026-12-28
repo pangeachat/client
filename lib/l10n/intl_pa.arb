@@ -2746,6 +2746,7 @@
     "writingAssistanceChoicesDescription": "ਪੈਂਜੀਆ ਚੈਟ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਨੂੰ ਠੀਕ ਜਾਂ ਅਨੁਵਾਦ ਨਹੀਂ ਕਰਦੀ। ਇਹ ਤੁਹਾਨੂੰ ਵਿਕਲਪ ਦਿੰਦੀ ਹੈ। ਕੁਝ ਸਹੀ ਹਨ ਅਤੇ ਕੁਝ ਗਲਤ ਹਨ, ਅਤੇ ਕਈ ਵਾਰ ਇੱਕ ਤੋਂ ਵੱਧ ਸਹੀ ਹੁੰਦੇ ਹਨ।",
     "translatingLabel": "ਅਨੁਵਾਦ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…",
     "contentByCreator": "{name} ਦੁਆਰਾ",
+    "turnPhoneUpright": "Pangea Chat ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ ਆਪਣੇ ਫ਼ੋਨ ਨੂੰ ਸਿੱਧਾ ਕਰੋ",
     "goalHint": "ਸੰਕੇਤ",
     "goalProgress": "ਟੀਚੇ ਦੀ ਪ੍ਰਗਤੀ"
 }

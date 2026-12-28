@@ -2746,6 +2746,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat ບໍ່ພຽງແຕ່ແກ້ໄຂ ຫຼື ແປຂໍ້ຄວາມຂອງທ່ານເທົ່ານັ້ນ. ມັນໃຫ້ທາງເລືອກແກ່ເຈົ້າ. ບາງອັນຖືກຕ້ອງ ແລະ ບາງອັນຜິດ, ແລະ ບາງຄັ້ງກໍມີຫຼາຍກວ່າໜຶ່ງອັນທີ່ຖືກຕ້ອງ.",
     "translatingLabel": "ກຳລັງແປ…",
     "contentByCreator": "ໂດຍ {name}",
+    "turnPhoneUpright": "ຕັ້ງໂທລະສັບຂອງທ່ານຂຶ້ນເພື່ອໃຊ້ Pangea Chat",
     "goalHint": "ຄຳແນະນຳ",
     "goalProgress": "ຄວາມຄືບໜ້າຂອງເປົ້າໝາຍ"
 }

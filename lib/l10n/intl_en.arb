@@ -7506,5 +7506,9 @@
     "translatingLabel": "Translating…",
     "@translatingLabel": {
         "description": "Small label under an activity card's title while the title is still in its original language and its translation is on its way."
+    },
+    "turnPhoneUpright": "Turn your phone upright to use Pangea Chat",
+    "@turnPhoneUpright": {
+        "description": "Covers the whole app while a phone is held sideways (landscape). It goes away when the phone is upright (portrait) again."
     }
 }

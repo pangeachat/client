@@ -10096,6 +10096,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat не просто виправляє чи перекладає ваше повідомлення. Він дає вам вибір. Деякі з них правильні, а деякі – ні, а іноді правильних варіантів може бути кілька.",
     "translatingLabel": "Перекладаємо…",
     "contentByCreator": "Від {name}",
+    "turnPhoneUpright": "Поверніть телефон вертикально, щоб використовувати Pangea Chat",
     "goalHint": "Підказка",
     "goalProgress": "Прогрес цілі"
 }

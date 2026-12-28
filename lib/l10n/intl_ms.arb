@@ -2746,6 +2746,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat bukan sahaja membetulkan atau menterjemah mesej anda. Ia memberi anda pilihan. Ada yang betul dan ada yang salah, dan kadang-kadang lebih daripada satu adalah betul.",
     "translatingLabel": "Menterjemah…",
     "contentByCreator": "Oleh {name}",
+    "turnPhoneUpright": "Tegakkan telefon anda untuk menggunakan Pangea Chat",
     "goalHint": "Petunjuk",
     "goalProgress": "Kemajuan matlamat"
 }

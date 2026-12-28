@@ -10394,6 +10394,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat mesajınızı sadece düzeltmez veya çevirmez. Size seçenekler sunar. Bazıları doğru, bazıları yanlış ve bazen birden fazlası doğrudur.",
     "translatingLabel": "Çevriliyor…",
     "contentByCreator": "Yazan: {name}",
+    "turnPhoneUpright": "Pangea Chat'i kullanmak için telefonunuzu dik tutun",
     "goalHint": "İpucu",
     "goalProgress": "Hedef ilerlemesi"
 }

@@ -11035,6 +11035,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat ne popravlja ali prevaja samo vašega sporočila. Ponuja vam izbire. Nekatere so pravilne, nekatere napačne, včasih pa je pravilnih več.",
     "translatingLabel": "Prevajanje…",
     "contentByCreator": "Avtor: {name}",
+    "turnPhoneUpright": "Obrnite telefon pokončno za uporabo Pangea Chat",
     "goalHint": "Namig",
     "goalProgress": "Napredek cilja"
 }

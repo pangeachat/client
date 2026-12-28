@@ -10859,6 +10859,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chatは、メッセージを修正したり翻訳したりするだけではありません。選択肢を提示します。正しいものもあれば間違っているものもあり、複数の選択肢が正しい場合もあります。",
     "translatingLabel": "翻訳中…",
     "contentByCreator": "{name}作",
+    "turnPhoneUpright": "Pangea Chatを使用するには、スマートフォンを縦向きにしてください",
     "goalHint": "ヒント",
     "goalProgress": "目標の進捗"
 }

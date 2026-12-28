@@ -10107,6 +10107,7 @@
     "writingAssistanceChoicesDescription": "Ní hamháin go gceartaíonn nó go n-aistríonn Pangea Chat do theachtaireacht. Tugann sé roghanna duit. Tá cuid acu ceart agus tá cuid acu mícheart, agus uaireanta bíonn níos mó ná ceann amháin ceart.",
     "translatingLabel": "Ag aistriú…",
     "contentByCreator": "Le {name}",
+    "turnPhoneUpright": "Cas do ghuthán ina sheasamh chun Pangea Chat a úsáid",
     "goalHint": "Leid",
     "goalProgress": "Dul chun cinn an sprice"
 }

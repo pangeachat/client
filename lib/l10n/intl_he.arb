@@ -11004,6 +11004,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat לא רק מתקן או מתרגם את ההודעה שלך. הוא נותן לך אפשרויות. חלקן נכונות וחלקן שגויות, ולפעמים יותר מאחת נכונה.",
     "translatingLabel": "מתרגם…",
     "contentByCreator": "מאת {name}",
+    "turnPhoneUpright": "החזיקו את הטלפון במצב אנכי כדי להשתמש ב-Pangea Chat",
     "goalHint": "רמז",
     "goalProgress": "התקדמות היעד"
 }

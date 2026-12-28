@@ -2746,6 +2746,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat ha e lokise kapa ho fetole molaetsa oa hau feela. E u fa likhetho. Tse ling li nepahetse ha tse ling li fosahetse, 'me ka linako tse ling ho na le tse fetang bonngoe tse nepahetseng.",
     "translatingLabel": "E fetolela…",
     "contentByCreator": "Ka {name}",
+    "turnPhoneUpright": "Seka mohala wa hao o otlolohile ho sebedisa Pangea Chat",
     "goalHint": "Keletso",
     "goalProgress": "Tsoelo-pele ea sepheo"
 }

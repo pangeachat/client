@@ -10199,6 +10199,7 @@
     "writingAssistanceChoicesDescription": "A Pangea Chat nem csak kijavítja vagy lefordítja az üzenetedet. Választási lehetőségeket kínál. Némelyik helyes, némelyik helytelen, és néha több is helyes.",
     "translatingLabel": "Fordítás…",
     "contentByCreator": "Írta: {name}",
+    "turnPhoneUpright": "Fordítsd függőlegesen a telefont a Pangea Chat használatához",
     "goalHint": "Tipp",
     "goalProgress": "Célállapot"
 }

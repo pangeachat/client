@@ -2746,6 +2746,7 @@
     "writingAssistanceChoicesDescription": "Pangea Chat leiðréttir eða þýðir ekki bara skilaboðin þín. Það gefur þér valmöguleika. Sumir eru réttir og sumir rangir, og stundum eru fleiri en einn réttur.",
     "translatingLabel": "Þýði…",
     "contentByCreator": "Eftir {name}",
+    "turnPhoneUpright": "Snúðu símanum þínum uppréttum til að nota Pangea Chat",
     "goalHint": "Vísbending",
     "goalProgress": "Framvinda markmiðs"
 }
