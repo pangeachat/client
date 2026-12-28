@@ -922,7 +922,7 @@ class ChatController extends State<ChatPageWithRoom>
       for (final goal in goals) {
         PointsGainedAnimation.show(
           ActivitySessionConstants.goalMenuStarTargetId(goal.id),
-          kGoalXp,
+          room.goalXp,
           tag: 'goal_points',
           outward: true,
         );

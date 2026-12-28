@@ -59,6 +59,10 @@ class _FakeAnalyticsService implements AnalyticsDataService {
   late final AnalyticsUpdateDispatcher updateDispatcher =
       AnalyticsUpdateDispatcher(this);
 
+  /// What the learner holds: nothing, so each test sees what would be written.
+  @override
+  Future<List<GoalRecord>> getGoalRecords(String language) async => [];
+
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
 }
