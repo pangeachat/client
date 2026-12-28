@@ -183,6 +183,58 @@ void main() {
         semantics.dispose();
       });
 
+      testWidgets('a swipe that interrupts an automatic change stops the '
+          'slides', (tester) async {
+        final semantics = tester.ensureSemantics();
+        await pumpWelcome(tester, window);
+        await tester.pump(interval);
+        await tester.pump(const Duration(milliseconds: 100));
+        await swipeToNext(tester, window);
+        expect(play(), findsOneWidget);
+        await unmount(tester);
+        semantics.dispose();
+      });
+
+      testWidgets("a screen reader's scroll to the next slide stops the "
+          'slides', (tester) async {
+        final semantics = tester.ensureSemantics();
+        await pumpWelcome(tester, window);
+        tester.semantics.scrollLeft();
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+        expect(find.text(secondHeadline), findsWidgets);
+        expect(play(), findsOneWidget);
+        await unmount(tester);
+        semantics.dispose();
+      });
+
+      testWidgets('a dot and the pause button pressed in one frame leave '
+          'the slides stopped', (tester) async {
+        final semantics = tester.ensureSemantics();
+        await pumpWelcome(tester, window);
+        await tester.tap(dot(3));
+        await tester.tap(pause());
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+        expect(play(), findsOneWidget);
+        await unmount(tester);
+        semantics.dispose();
+      });
+
+      testWidgets('paused slides stay paused when the window changes '
+          'layout', (tester) async {
+        final semantics = tester.ensureSemantics();
+        await pumpWelcome(tester, window);
+        await tester.tap(pause());
+        await tester.pump();
+        tester.view.physicalSize = windows.values.firstWhere(
+          (other) => other != window,
+        );
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+        expect(play(), findsOneWidget);
+        await expectStill(tester);
+        await unmount(tester);
+        semantics.dispose();
+      });
+
       testWidgets('the keyboard reaches the dots as one stop, moves between '
           'them with the arrow keys, and reaches the pause button', (
         tester,

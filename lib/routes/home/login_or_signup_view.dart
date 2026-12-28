@@ -45,7 +45,7 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView>
   int _currentIndex = 0;
 
   /// Whether the person stopped the slides: with the pause button, or by
-  /// swiping to a slide or picking one, which shows they are steering.
+  /// moving to a slide themselves, which shows they are steering.
   bool _stoppedByPerson = false;
 
   bool get _autoPlay => !reduceMotion && !_stoppedByPerson;
@@ -54,7 +54,10 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView>
     if (!mounted) return;
     setState(() {
       _currentIndex = index;
-      if (reason == CarouselPageChangedReason.manual) _stoppedByPerson = true;
+      // Any change the timer did not make is the person's. The carousel
+      // reports only some of those as manual: not a swipe that interrupts a
+      // timed change, a screen reader's scroll or a trackpad's.
+      if (reason != CarouselPageChangedReason.timed) _stoppedByPerson = true;
     });
   }
 
@@ -67,8 +70,7 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView>
     }
   }
 
-  void _toggleAutoPlay() =>
-      setState(() => _stoppedByPerson = !_stoppedByPerson);
+  void _setPlaying(bool playing) => setState(() => _stoppedByPerson = !playing);
 
   /// Slide 1 carries the brand line inside its image, so it has no headline.
   List<String?> get _labels => [
@@ -174,7 +176,7 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView>
                                           playing: reduceMotion
                                               ? null
                                               : _autoPlay,
-                                          onTogglePlaying: _toggleAutoPlay,
+                                          onPlayingChanged: _setPlaying,
                                         ),
                                       ],
                                     );

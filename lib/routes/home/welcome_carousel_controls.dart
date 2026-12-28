@@ -27,14 +27,17 @@ class WelcomeCarouselControls extends StatelessWidget {
   /// Whether the slides are advancing on their own. Null leaves the
   /// pause button out, for when they never do.
   final bool? playing;
-  final VoidCallback onTogglePlaying;
+
+  /// Called with the state the button offered when it was pressed, so two
+  /// presses in one frame cannot undo each other.
+  final ValueChanged<bool> onPlayingChanged;
 
   const WelcomeCarouselControls({
     required this.count,
     required this.current,
     required this.onSelect,
     required this.playing,
-    required this.onTogglePlaying,
+    required this.onPlayingChanged,
     super.key,
   });
 
@@ -79,7 +82,7 @@ class WelcomeCarouselControls extends StatelessWidget {
                 label: playLabel,
                 shape: const CircleBorder(),
                 twoToneRing: true,
-                onTap: onTogglePlaying,
+                onTap: () => onPlayingChanged(!playing),
                 child: SizedBox.square(
                   dimension: _playTarget,
                   child: Icon(
