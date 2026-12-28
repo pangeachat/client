@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:13.893089",
+    "@@last_modified": "2026-12-27 12:49:41.419387",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -11037,5 +11037,6 @@
     "emailLoadErrorTitle": "Nismo mogli da učitamo vaša podešavanja e-pošte",
     "emailLoadErrorBody": "Proverite vezu i pokušajte ponovo.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne samo da ispravlja ili prevodi vašu poruku. Nudi vam izbore. Neki su tačni, a neki pogrešni, a ponekad je više od jednog tačno.",
-    "translatingLabel": "Prevođenje…"
+    "translatingLabel": "Prevođenje…",
+    "contentByCreator": "Autor: {name}"
 }

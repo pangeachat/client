@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-24 19:15:14.591343",
+    "@@last_modified": "2026-12-27 12:49:41.424291",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2744,5 +2744,6 @@
     "emailLoadErrorTitle": "Hatukuweza kupakia mipangilio yako ya barua pepe",
     "emailLoadErrorBody": "Angalia muunganisho wako kisha ujaribu tena.",
     "writingAssistanceChoicesDescription": "Pangea Chat hairekebishi au kutafsiri ujumbe wako tu. Inakupa chaguo. Baadhi ni sahihi na baadhi si sahihi, na wakati mwingine zaidi ya moja ni sahihi.",
-    "translatingLabel": "Inatafsiri…"
+    "translatingLabel": "Inatafsiri…",
+    "contentByCreator": "Na {name}"
 }

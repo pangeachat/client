@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-24 19:15:09.103875",
+    "@@last_modified": "2026-12-27 12:49:37.090846",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10094,5 +10094,6 @@
     "emailLoadErrorTitle": "Non puidemos cargar a túa configuración de correo electrónico",
     "emailLoadErrorBody": "Comproba a túa conexión e téntao de novo.",
     "writingAssistanceChoicesDescription": "Pangea Chat non só corrixe ou traduce a túa mensaxe. Ofréceche opcións. Algunhas son correctas e outras incorrectas, e ás veces máis dunha é correcta.",
-    "translatingLabel": "Traducindo…"
+    "translatingLabel": "Traducindo…",
+    "contentByCreator": "Por {name}"
 }

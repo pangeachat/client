@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-24 19:15:17.173474",
+    "@@last_modified": "2026-12-27 12:49:42.323367",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2744,5 +2744,6 @@
     "emailLoadErrorTitle": "A ko le gbe awọn eto imeeli rẹ",
     "emailLoadErrorBody": "Ṣàyẹ̀wò àsopọ̀ rẹ kí o sì tún gbìyànjú.",
     "writingAssistanceChoicesDescription": "Pangea Chat kìí ṣe àtúnṣe tàbí túmọ̀ ọ̀rọ̀ rẹ nìkan. Ó fún ọ ní àwọn àṣàyàn. Àwọn kan tọ̀nà, àwọn kan sì kò tọ̀nà, nígbà mìíràn ju ọ̀kan lọ sì tọ̀nà.",
-    "translatingLabel": "Ń Túmọ̀…"
+    "translatingLabel": "Ń Túmọ̀…",
+    "contentByCreator": "Láti ọwọ́ {name}"
 }

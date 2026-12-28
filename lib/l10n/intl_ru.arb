@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-24 19:15:26.397007",
+    "@@last_modified": "2026-12-27 12:49:40.820007",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11065,5 +11065,6 @@
     "emailLoadErrorTitle": "Не удалось загрузить ваши настройки электронной почты",
     "emailLoadErrorBody": "Проверьте соединение и повторите попытку.",
     "writingAssistanceChoicesDescription": "Pangea Chat не просто исправляет или переводит ваше сообщение. Он предлагает вам варианты. Некоторые из них правильные, некоторые — нет, а иногда правильных вариантов несколько.",
-    "translatingLabel": "Перевод…"
+    "translatingLabel": "Перевод…",
+    "contentByCreator": "От {name}"
 }

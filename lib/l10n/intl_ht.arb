@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-24 19:15:09.689555",
+    "@@last_modified": "2026-12-27 12:49:37.643332",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2744,5 +2744,6 @@
     "emailLoadErrorTitle": "Nou pa t ka chaje paramèt imèl ou yo",
     "emailLoadErrorBody": "Tcheke koneksyon ou epi eseye ankò.",
     "writingAssistanceChoicesDescription": "Pangea Chat pa sèlman korije oswa tradui mesaj ou. Li ba ou chwa. Genyen ki bon e genyen ki pa bon, e pafwa gen plis pase youn ki bon.",
-    "translatingLabel": "Tradiksyon an ap fèt…"
+    "translatingLabel": "Tradiksyon an ap fèt…",
+    "contentByCreator": "Pa {name}"
 }

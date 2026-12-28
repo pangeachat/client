@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-24 19:15:10.362390",
+    "@@last_modified": "2026-12-27 12:49:38.462133",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2744,5 +2744,6 @@
     "emailLoadErrorTitle": "Электрондық пошта параметрлеріңізді жүктей алмадық",
     "emailLoadErrorBody": "Байланысыңызды тексеріп, қайталап көріңіз.",
     "writingAssistanceChoicesDescription": "Pangea Chat хабарламаңызды түзетіп немесе аударып қана қоймайды. Ол сізге таңдау ұсынады. Кейбіреулері дұрыс, кейбіреулері қате, ал кейде бірнешеуі дұрыс болады.",
-    "translatingLabel": "Аударылуда…"
+    "translatingLabel": "Аударылуда…",
+    "contentByCreator": "{name} жасаған"
 }

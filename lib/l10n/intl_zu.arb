@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-24 19:15:17.761065",
+    "@@last_modified": "2026-12-27 12:49:42.670036",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2744,5 +2744,6 @@
     "emailLoadErrorTitle": "Asikwazanga ukulayisha izilungiselelo zakho ze-imeyili",
     "emailLoadErrorBody": "Hlola uxhumano lwakho bese uzama futhi.",
     "writingAssistanceChoicesDescription": "I-Pangea Chat ayigcini nje ngokulungisa noma ukuhumusha umlayezo wakho. Ikunikeza izinketho. Ezinye zilungile kanti ezinye azilungile, futhi ngezinye izikhathi ezingaphezu kweyodwa zilungile.",
-    "translatingLabel": "Iyahumusha…"
+    "translatingLabel": "Iyahumusha…",
+    "contentByCreator": "Ngu {name}"
 }
