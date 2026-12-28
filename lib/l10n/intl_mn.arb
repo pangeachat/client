@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "Холболтоо шалгаад дахин оролдоно уу.",
     "writingAssistanceChoicesDescription": "Pangea Chat нь таны мессежийг зөвхөн засах эсвэл орчуулахгүй. Энэ нь танд сонголтуудыг өгдөг. Зарим нь зөв, зарим нь буруу, заримдаа нэгээс олон нь зөв байдаг.",
     "translatingLabel": "Орчуулж байна…",
+    "contentByCreator": "{name} бүтээсэн",
     "goalHint": "Зөвлөгөө",
     "goalProgress": "Зорилгын явц"
 }

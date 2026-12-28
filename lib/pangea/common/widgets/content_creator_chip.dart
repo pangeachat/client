@@ -36,11 +36,14 @@ class ContentCreatorChip extends StatelessWidget {
   /// was recorded — case 1 above.
   final String? ownerId;
 
-  /// Diameter of the avatar — the activity info row and the course page sit at
+  /// Diameter of the avatar — the activity credit row and the course page sit at
   /// different scales.
   final double avatarSize;
 
   final TextStyle? textStyle;
+
+  /// Writes the name as "By Ana", where no label says it is the author.
+  final bool byline;
 
   /// Tapping a credit will open that person's profile (client#8825). Wired by
   /// the caller so this stays presentational; the tap target itself exists
@@ -52,6 +55,7 @@ class ContentCreatorChip extends StatelessWidget {
     required this.ownerId,
     this.avatarSize = 28.0,
     this.textStyle,
+    this.byline = false,
     this.onTap,
   });
 
@@ -80,6 +84,9 @@ class ContentCreatorChip extends StatelessWidget {
     return name.isEmpty ? ownerId : name;
   }
 
+  String _label(BuildContext context, String name) =>
+      byline ? L10n.of(context).contentByCreator(name) : name;
+
   @override
   Widget build(BuildContext context) {
     final owner = ownerId?.trim() ?? '';
@@ -93,7 +100,7 @@ class ContentCreatorChip extends StatelessWidget {
     if (isSystemOwned(ownerId)) {
       return _CreatorRow(
         avatarSize: avatarSize,
-        label: 'PangeaChat',
+        label: _label(context, 'PangeaChat'),
         style: style,
         onTap: onTap,
         avatar: Container(
@@ -127,7 +134,7 @@ class ContentCreatorChip extends StatelessWidget {
         final avatarUrl = profile?.avatarUrl;
         return _CreatorRow(
           avatarSize: avatarSize,
-          label: name,
+          label: _label(context, name),
           style: style,
           onTap: onTap,
           // Avatar seeds a letter circle from `name` whenever it has no
@@ -204,8 +211,8 @@ class _CreatorRow extends StatelessWidget {
 /// A **labelled** credit — "Created by" over the owner's avatar and name.
 ///
 /// The bare [ContentCreatorChip] is right where the surface already reads as
-/// the content's header (the activity start page's info row, where a name
-/// under a title is unambiguously the author). It is wrong in a list of
+/// the content's header (the activity start page's credit row, "By Ana" under
+/// the title). It is wrong in a list of
 /// controls or beside a call to action, where an unlabelled avatar row reads
 /// as a person to contact or a setting to tap. This adds the one word that
 /// makes it attribution, and is the form both course surfaces use:

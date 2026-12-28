@@ -5325,6 +5325,15 @@
     "@courseImage": {},
     "contentCreatedBy": "Created by",
     "@contentCreatedBy": {},
+    "contentByCreator": "By {name}",
+    "@contentByCreator": {
+        "description": "Credit under an activity's title: the person who made it.",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
     "avatarPreview": "Avatar preview",
     "@avatarPreview": {},
     "emotePreview": "Emote preview: {name}",

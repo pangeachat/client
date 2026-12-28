@@ -10870,6 +10870,7 @@
     "emailLoadErrorBody": "Patikrinkite ryšį ir bandykite dar kartą.",
     "writingAssistanceChoicesDescription": "„Pangea Chat“ ne tik pataiso ar išverčia jūsų žinutę. Jis suteikia jums pasirinkimų. Kai kurie yra teisingi, o kai kurie – klaidingi, o kartais teisingi yra keli.",
     "translatingLabel": "Verčiama…",
+    "contentByCreator": "Autorius: {name}",
     "goalHint": "Patarimas",
     "goalProgress": "Tikslų eiga"
 }

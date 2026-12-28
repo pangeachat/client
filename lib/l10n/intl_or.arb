@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "ଆପଣଙ୍କ ସଂଯୋଗ ଯାଞ୍ଚ କରନ୍ତୁ ଏବଂ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
     "writingAssistanceChoicesDescription": "Pangea Chat କେବଳ ଆପଣଙ୍କ ବାର୍ତ୍ତାକୁ ସଂଶୋଧନ କିମ୍ବା ଅନୁବାଦ କରେ ନାହିଁ। ଏହା ଆପଣଙ୍କୁ ବିକଳ୍ପ ଦେଇଥାଏ। କିଛି ଠିକ୍ ଏବଂ କିଛି ଭୁଲ୍, ଏବଂ ବେଳେବେଳେ ଏକାଧିକ ଠିକ୍ ହୋଇଥାଏ।",
     "translatingLabel": "ଅନୁବାଦ କରାଯାଉଛି…",
+    "contentByCreator": "{name}ଙ୍କ ଦ୍ୱାରା",
     "goalHint": "ସୂଚନା",
     "goalProgress": "ଲକ୍ଷ୍ୟ ଅଗ୍ରଗତି"
 }

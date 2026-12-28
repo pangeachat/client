@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
     "writingAssistanceChoicesDescription": "Pangea Chat mhux biss jikkoreġi jew jittraduċi l-messaġġ tiegħek. Jagħtik għażliet. Xi wħud huma tajbin u xi wħud huma ħżiena, u xi drabi aktar minn waħda hija tajba.",
     "translatingLabel": "Qed nittraduċi…",
+    "contentByCreator": "Minn {name}",
     "goalHint": "Ħjiel",
     "goalProgress": "Progress tal-għan"
 }

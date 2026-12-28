@@ -10168,6 +10168,7 @@
     "emailLoadErrorBody": "Periksa koneksi Anda dan coba lagi.",
     "writingAssistanceChoicesDescription": "Pangea Chat tidak hanya mengoreksi atau menerjemahkan pesan Anda. Aplikasi ini memberi Anda pilihan. Beberapa benar dan beberapa salah, dan terkadang lebih dari satu benar.",
     "translatingLabel": "Menerjemahkan…",
+    "contentByCreator": "Oleh {name}",
     "goalHint": "Petunjuk",
     "goalProgress": "Progres tujuan"
 }

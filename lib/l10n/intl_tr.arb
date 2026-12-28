@@ -10393,6 +10393,7 @@
     "emailLoadErrorBody": "Bağlantınızı kontrol edin ve tekrar deneyin.",
     "writingAssistanceChoicesDescription": "Pangea Chat mesajınızı sadece düzeltmez veya çevirmez. Size seçenekler sunar. Bazıları doğru, bazıları yanlış ve bazen birden fazlası doğrudur.",
     "translatingLabel": "Çevriliyor…",
+    "contentByCreator": "Yazan: {name}",
     "goalHint": "İpucu",
     "goalProgress": "Hedef ilerlemesi"
 }

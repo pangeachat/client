@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "Байланысыңызды тексеріп, қайталап көріңіз.",
     "writingAssistanceChoicesDescription": "Pangea Chat хабарламаңызды түзетіп немесе аударып қана қоймайды. Ол сізге таңдау ұсынады. Кейбіреулері дұрыс, кейбіреулері қате, ал кейде бірнешеуі дұрыс болады.",
     "translatingLabel": "Аударылуда…",
+    "contentByCreator": "{name} жасаған",
     "goalHint": "Кеңес",
     "goalProgress": "Мақсаттың орындалуы"
 }

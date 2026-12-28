@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "Onetsetsani intaneti yanu ndikuyesanso.",
     "writingAssistanceChoicesDescription": "Pangea Chat sichingongolola kapena kumasulira uthenga wanu. Imakupatsani zosankha. Zina ndi zolondola ndipo zina ndi zolakwika, ndipo nthawi zina zoposa chimodzi zimakhala zolondola.",
     "translatingLabel": "Kumasulira…",
+    "contentByCreator": "Wolemba {name}",
     "goalHint": "Chiwongolero",
     "goalProgress": "Kupita patsogolo kwa cholinga"
 }

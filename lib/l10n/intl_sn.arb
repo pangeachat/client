@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "Tarisa kubatana kwako woedza zvakare.",
     "writingAssistanceChoicesDescription": "Pangea Chat haingogadzirise kana kushandura meseji yako. Inokupa sarudzo. Dzimwe dzakarurama uye dzimwe dzakakanganisa, uye dzimwe nguva dzinopfuura imwe chete dzinenge dzakarurama.",
     "translatingLabel": "Kuturikira…",
+    "contentByCreator": "Na {name}",
     "goalHint": "Zano",
     "goalProgress": "Kufambira mberi kwechinangwa"
 }

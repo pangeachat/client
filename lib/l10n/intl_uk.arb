@@ -10095,6 +10095,7 @@
     "emailLoadErrorBody": "Перевірте з’єднання та спробуйте ще раз.",
     "writingAssistanceChoicesDescription": "Pangea Chat не просто виправляє чи перекладає ваше повідомлення. Він дає вам вибір. Деякі з них правильні, а деякі – ні, а іноді правильних варіантів може бути кілька.",
     "translatingLabel": "Перекладаємо…",
+    "contentByCreator": "Від {name}",
     "goalHint": "Підказка",
     "goalProgress": "Прогрес цілі"
 }

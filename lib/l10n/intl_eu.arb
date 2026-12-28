@@ -10095,6 +10095,7 @@
     "emailLoadErrorBody": "Egiaztatu konexioa eta saiatu berriro.",
     "writingAssistanceChoicesDescription": "Pangea Chat-ek ez du zure mezua zuzendu edo itzultzen soilik. Aukerak ematen dizkizu. Batzuk zuzenak dira eta beste batzuk okerrak, eta batzuetan bat baino gehiago zuzena da.",
     "translatingLabel": "Itzultzen…",
+    "contentByCreator": "{name}ren eskutik",
     "goalHint": "Aholkua",
     "goalProgress": "Helburuaren aurrerapena"
 }

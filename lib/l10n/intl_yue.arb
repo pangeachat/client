@@ -11046,6 +11046,7 @@
     "emailLoadErrorBody": "檢查你嘅連線，然後再試一次。",
     "writingAssistanceChoicesDescription": "Pangea Chat 不單止會糾正或翻譯你嘅訊息，仲會畀你多個選擇。有啲啱，有啲錯，有時甚至多過一個都啱。",
     "translatingLabel": "翻譯中…",
+    "contentByCreator": "由 {name} 提供",
     "goalHint": "提示",
     "goalProgress": "目標進度"
 }

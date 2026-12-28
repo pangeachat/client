@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "پنهنجو ڪنيڪشن چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.",
     "writingAssistanceChoicesDescription": "پنگيا چيٽ صرف توهان جي پيغام کي درست يا ترجمو نٿو ڪري. اهو توهان کي چونڊون ڏئي ٿو. ڪجهه صحيح آهن ۽ ڪجهه غلط آهن، ۽ ڪڏهن ڪڏهن هڪ کان وڌيڪ صحيح آهن.",
     "translatingLabel": "ترجمو ٿي رهيو آهي…",
+    "contentByCreator": "{name} پاران",
     "goalHint": "اشارو",
     "goalProgress": "مقصد جي ترقي"
 }

@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "Bağlantınızı yoxlayın və yenidən cəhd edin.",
     "writingAssistanceChoicesDescription": "Pangea Chat mesajınızı sadəcə düzəltmir və ya tərcümə etmir. O sizə seçimlər təqdim edir. Bəziləri düzgün, bəziləri səhvdir və bəzən birdən çoxu düzgün ola bilər.",
     "translatingLabel": "Tərcümə edilir…",
+    "contentByCreator": "{name} tərəfindən",
     "goalHint": "İpucu",
     "goalProgress": "Məqsədə doğru irəliləyiş"
 }

@@ -10099,6 +10099,7 @@
     "emailLoadErrorBody": "Ulanishingizni tekshiring va qayta urinib ko'ring.",
     "writingAssistanceChoicesDescription": "Pangea Chat shunchaki xabaringizni toʻgʻrilamaydi yoki tarjima qilmaydi. U sizga tanlovlar beradi. Baʼzilari toʻgʻri, baʼzilari notoʻgʻri, baʼzan esa bir nechta toʻgʻri boʻladi.",
     "translatingLabel": "Tarjima qilinmoqda…",
+    "contentByCreator": "{name} tomonidan",
     "goalHint": "Maslahat",
     "goalProgress": "Maqsadga erishish"
 }

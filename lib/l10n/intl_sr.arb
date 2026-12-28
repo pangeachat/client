@@ -11038,6 +11038,7 @@
     "emailLoadErrorBody": "Proverite vezu i pokušajte ponovo.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne samo da ispravlja ili prevodi vašu poruku. Nudi vam izbore. Neki su tačni, a neki pogrešni, a ponekad je više od jednog tačno.",
     "translatingLabel": "Prevođenje…",
+    "contentByCreator": "Autor: {name}",
     "goalHint": "Savet",
     "goalProgress": "Napredak cilja"
 }

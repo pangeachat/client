@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "Chɛk yu kɔnɛkshɔn ɛn tray bak.",
     "writingAssistanceChoicesDescription": "Pangea Chat nɔ jɔs kɔrɛkt ɔ translɛt yu mɛsej. I gi yu chɔys dɛn. Sɔm rɛt ɛn sɔm rɔŋ, ɛn sɔntɛm mɔ pas wan rɛt.",
     "translatingLabel": "De translɛt…",
+    "contentByCreator": "Na {name} mek am",
     "goalHint": "Advis",
     "goalProgress": "Goal wey yu de rich"
 }

@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "Semak sambungan anda dan cuba lagi.",
     "writingAssistanceChoicesDescription": "Pangea Chat bukan sahaja membetulkan atau menterjemah mesej anda. Ia memberi anda pilihan. Ada yang betul dan ada yang salah, dan kadang-kadang lebih daripada satu adalah betul.",
     "translatingLabel": "Menterjemah…",
+    "contentByCreator": "Oleh {name}",
     "goalHint": "Petunjuk",
     "goalProgress": "Kemajuan matlamat"
 }

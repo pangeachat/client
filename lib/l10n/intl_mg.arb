@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "Hamarino ny fifandraisanao ary andramo indray.",
     "writingAssistanceChoicesDescription": "Tsy manitsy na mandika ny hafatrao fotsiny i Pangea Chat. Manome safidy anao izy. Misy marina ary misy diso, ary indraindray mihoatra ny iray no marina.",
     "translatingLabel": "Mandika teny…",
+    "contentByCreator": "Nataon'i {name}",
     "goalHint": "Torohevitra",
     "goalProgress": "Fandrosoan'ny tanjona"
 }

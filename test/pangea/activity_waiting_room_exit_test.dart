@@ -27,14 +27,14 @@ import 'activity_session_fixtures.dart';
 import 'fake_pangea_controller.dart';
 import 'get_test_client.dart';
 
-/// #9417 — leaving or deleting a session from its waiting room's "…" menu
+/// #9417 — leaving or deleting a session from its waiting room's menu
 /// closes the session's panel.
 ///
-/// The menu exists only while the page is a waiting room, and the page stops
-/// being one as soon as the leave (or the delete's kick) lands in sync. So the
-/// menu button is gone before the sync has finished, and a close that
-/// navigated from the button's own context never ran: the panel stayed open on
-/// role selection for a room the learner had already left.
+/// The page stops being a waiting room as soon as the leave (or the delete's
+/// kick) lands in sync, and its menu goes back to share. When the waiting
+/// room's menu was a button of its own, that removed it before the sync had
+/// finished, and a close that navigated from its context never ran: the panel
+/// stayed open on role selection for a room the learner had already left.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -181,7 +181,10 @@ void main() {
     router.routeInformationProvider.value.uri,
   ).left.map((t) => t.type).toList();
 
-  /// Opens the "…" menu, picks [action], and confirms it.
+  ActivitySessionStartState page(WidgetTester tester) =>
+      tester.state(find.byType(ActivitySessionStartPage));
+
+  /// Opens the menu, picks [action], and confirms it.
   Future<void> chooseAndConfirm(WidgetTester tester, String action) async {
     await tester.tap(find.byTooltip(_l10n(tester).moreOptions));
     await settle(tester);
@@ -190,6 +193,19 @@ void main() {
     await tester.tap(find.widgetWithText(TextButton, action));
     await tester.pump();
   }
+
+  testWidgets("the waiting room's menu has the chat's actions and focus, "
+      'and no share', (tester) async {
+    await pumpWaitingRoom(tester);
+    final l10n = _l10n(tester);
+    await tester.tap(find.byTooltip(l10n.moreOptions));
+    await settle(tester);
+
+    expect(find.text(l10n.focusOnMap), findsOneWidget);
+    expect(find.text(l10n.leave), findsOneWidget);
+    expect(find.text(l10n.delete), findsOneWidget);
+    expect(find.text(l10n.share), findsNothing);
+  });
 
   testWidgets('Leave closes the panel once the leave lands in sync', (
     tester,
@@ -219,7 +235,7 @@ void main() {
     // and a room the learner left is no waiting room.
     await tester.pump(const Duration(seconds: 1));
     await tester.pump();
-    expect(find.byTooltip(_l10n(tester).moreOptions), findsNothing);
+    expect(page(tester).isPendingSession, isFalse);
 
     client.onSyncStatus.add(SyncStatusUpdate(SyncStatus.finished));
     await settle(tester);
@@ -247,7 +263,7 @@ void main() {
     client.onSyncStatus.add(SyncStatusUpdate(SyncStatus.finished));
     await tester.pump(const Duration(seconds: 1));
     await tester.pump();
-    expect(find.byTooltip(_l10n(tester).moreOptions), findsNothing);
+    expect(page(tester).isPendingSession, isFalse);
     expect(leftPanels(router), [PanelTypesEnum.chats, PanelTypesEnum.room]);
 
     deleteReturns.complete();

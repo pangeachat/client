@@ -10198,6 +10198,7 @@
     "emailLoadErrorBody": "Ellenőrizze a kapcsolatot, és próbálja újra.",
     "writingAssistanceChoicesDescription": "A Pangea Chat nem csak kijavítja vagy lefordítja az üzenetedet. Választási lehetőségeket kínál. Némelyik helyes, némelyik helytelen, és néha több is helyes.",
     "translatingLabel": "Fordítás…",
+    "contentByCreator": "Írta: {name}",
     "goalHint": "Tipp",
     "goalProgress": "Célállapot"
 }

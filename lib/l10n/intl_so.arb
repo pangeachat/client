@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "Hubi xiriirkaaga oo isku day mar kale.",
     "writingAssistanceChoicesDescription": "Pangea Chat kaliya ma saxdo ama ma turjunto fariintaada. Waxay ku siinaysaa doorashooyin. Qaarkood waa sax, qaarkoodna waa khalad, mararka qaarkoodna in ka badan hal ayaa sax ah.",
     "translatingLabel": "Tarjumid…",
+    "contentByCreator": "Waxaa qoray {name}",
     "goalHint": "Tilmaan",
     "goalProgress": "Horumarka yoolka"
 }

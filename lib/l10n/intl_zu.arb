@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "Hlola uxhumano lwakho bese uzama futhi.",
     "writingAssistanceChoicesDescription": "I-Pangea Chat ayigcini nje ngokulungisa noma ukuhumusha umlayezo wakho. Ikunikeza izinketho. Ezinye zilungile kanti ezinye azilungile, futhi ngezinye izikhathi ezingaphezu kweyodwa zilungile.",
     "translatingLabel": "Iyahumusha…",
+    "contentByCreator": "Ngu {name}",
     "goalHint": "Ukusikisela",
     "goalProgress": "Inqubekelaphambili yomgomo"
 }

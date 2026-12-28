@@ -344,13 +344,15 @@ class StartPageHarness {
   /// the address (what Play with Pangea Bot and Start my own add) opens the
   /// role picker, as in the app.
   /// [parentId] opens it in that course, as the course plan does. [wide] opens
-  /// it in the wide layout's left panel. [wrap] puts the narrow page inside a
-  /// widget of the test's own.
+  /// it in the wide layout's left panel. [launch] opens it on the role picker,
+  /// as a launch link does. [wrap] puts the narrow page inside a widget of the
+  /// test's own.
   Future<void> openStartPage(
     WidgetTester tester,
     String activityId, {
     String? parentId,
     bool wide = false,
+    bool launch = false,
     Widget Function(Widget page)? wrap,
   }) async {
     if (wide) {
@@ -359,7 +361,11 @@ class StartPageHarness {
       addTearDown(tester.view.reset);
     }
     router = GoRouter(
-      initialLocation: WorkspaceNav.openActivity(Uri.parse('/'), activityId),
+      initialLocation: WorkspaceNav.openActivity(
+        Uri.parse('/'),
+        activityId,
+        launch: launch,
+      ),
       routes: [
         GoRoute(
           path: '/',

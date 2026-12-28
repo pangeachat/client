@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "Kontrolloni lidhjen tuaj dhe provoni përsëri.",
     "writingAssistanceChoicesDescription": "Pangea Chat nuk e korrigjon apo përkthen mesazhin tuaj. Ai ju jep zgjedhje. Disa janë të sakta dhe disa janë të gabuara, dhe ndonjëherë më shumë se një është e saktë.",
     "translatingLabel": "Po përkthehet…",
+    "contentByCreator": "Nga {name}",
     "goalHint": "Sugjerim",
     "goalProgress": "Progresi i qëllimit"
 }

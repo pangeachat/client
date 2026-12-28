@@ -78,15 +78,22 @@ void main() {
     WidgetTester tester, {
     required String? ownerId,
     VoidCallback? onTap,
+    bool byline = false,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
         // The test host can't load Material 3's ink-sparkle shader.
         theme: ThemeData(splashFactory: NoSplash.splashFactory),
         home: Provider<MatrixState>.value(
           value: FakeMatrixState(client),
           child: Scaffold(
-            body: ContentCreatorChip(ownerId: ownerId, onTap: onTap),
+            body: ContentCreatorChip(
+              ownerId: ownerId,
+              onTap: onTap,
+              byline: byline,
+            ),
           ),
         ),
       ),
@@ -159,6 +166,20 @@ void main() {
       reason: "a person's activity must never be credited to Pangea",
     );
     expect(find.byType(SvgPicture), findsNothing);
+  });
+
+  testWidgets('as a byline, each kind of owner reads "By ..."', (tester) async {
+    for (final (ownerId, name) in [
+      (namedOwner, 'Señora Díaz'),
+      (namelessOwner, namelessOwner),
+      (ContentCreatorChip.systemOwnerId, 'PangeaChat'),
+    ]) {
+      await pumpChip(tester, ownerId: ownerId, byline: true);
+      expect(find.text('By $name'), findsOneWidget);
+    }
+
+    await pumpChip(tester, ownerId: null, byline: true);
+    expect(find.byType(Text), findsNothing);
   });
 
   testWidgets('an empty profile is reported, not silently degraded', (

@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "Priksa sambungan sampeyan banjur coba maneh.",
     "writingAssistanceChoicesDescription": "Pangea Chat ora mung mbenerake utawa nerjemahake pesenmu. Nanging menehi pilihan. Sawetara bener lan sawetara salah, lan kadhangkala luwih saka siji bener.",
     "translatingLabel": "Nerjemahake…",
+    "contentByCreator": "Dening {name}",
     "goalHint": "Pitunjuk",
     "goalProgress": "Kemajuan tujuan"
 }

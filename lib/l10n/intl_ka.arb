@@ -10989,6 +10989,7 @@
     "emailLoadErrorBody": "შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
     "writingAssistanceChoicesDescription": "Pangea Chat არამხოლოდ ასწორებს ან თარგმნის თქვენს შეტყობინებას. ის გაძლევთ არჩევანის საშუალებას. ზოგი სწორია, ზოგი არასწორი, ზოგჯერ კი ერთზე მეტია სწორი.",
     "translatingLabel": "ითარგმნება…",
+    "contentByCreator": "ავტორი: {name}",
     "goalHint": "მინიშნება",
     "goalProgress": "მიზნის პროგრესი"
 }

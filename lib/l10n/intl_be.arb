@@ -10109,6 +10109,7 @@
     "emailLoadErrorBody": "Праверце злучэнне і паспрабуйце яшчэ раз.",
     "writingAssistanceChoicesDescription": "Pangea Chat не проста выпраўляе або перакладае ваша паведамленне. Ён дае вам выбар. Некаторыя з іх правільныя, а некаторыя няправільныя, а часам правільных некалькі.",
     "translatingLabel": "Перакладаецца…",
+    "contentByCreator": "Ад {name}",
     "goalHint": "Падказка",
     "goalProgress": "Прагрэс мэты"
 }

@@ -10168,6 +10168,7 @@
     "emailLoadErrorBody": "Controlla la tua connessione e riprova.",
     "writingAssistanceChoicesDescription": "Pangea Chat non si limita a correggere o tradurre il tuo messaggio. Ti offre delle scelte. Alcune sono giuste e alcune sono sbagliate, e a volte più di una è giusta.",
     "translatingLabel": "Traduzione in corso…",
+    "contentByCreator": "Di {name}",
     "goalHint": "Suggerimento",
     "goalProgress": "Avanzamento obiettivo"
 }

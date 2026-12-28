@@ -11034,6 +11034,7 @@
     "emailLoadErrorBody": "Preverite svojo povezavo in poskusite znova.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne popravlja ali prevaja samo vašega sporočila. Ponuja vam izbire. Nekatere so pravilne, nekatere napačne, včasih pa je pravilnih več.",
     "translatingLabel": "Prevajanje…",
+    "contentByCreator": "Avtor: {name}",
     "goalHint": "Namig",
     "goalProgress": "Napredek cilja"
 }

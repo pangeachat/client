@@ -10721,6 +10721,7 @@
     "emailLoadErrorBody": "Controla vor conexion e prova denov.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne just correcte o traduce your message. It dona you choices. Alcun es recte e alcun es fals, e a veces plus quam un es recte.",
     "translatingLabel": "Traducente…",
+    "contentByCreator": "Le {name}",
     "goalHint": "Hint",
     "goalProgress": "Goal progress"
 }

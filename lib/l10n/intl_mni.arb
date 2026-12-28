@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "অদোমগী কনেক্সন চেক তৌবীয়ু অমসুং অমুক হন্না ট্রাই তৌবীয়ু.",
     "writingAssistanceChoicesDescription": "Pangea Chat-na nanggi message-bu correct touba natraga translate touba khaktana natte. Mahakna nangbu choices pibani. Adugi kharana chummi aduga kharana chumna natte, aduga kharana amagidi henna chumbasu yaori.",
     "translatingLabel": "লুচিংলি...",
+    "contentByCreator": "{name} ना सिजिन्नখি",
     "goalHint": "इशारा",
     "goalProgress": "लक्ष्य प्रगति"
 }

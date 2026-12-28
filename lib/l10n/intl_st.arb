@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "Lekola khokahano ea hau ebe u leka hape.",
     "writingAssistanceChoicesDescription": "Pangea Chat ha e lokise kapa ho fetole molaetsa oa hau feela. E u fa likhetho. Tse ling li nepahetse ha tse ling li fosahetse, 'me ka linako tse ling ho na le tse fetang bonngoe tse nepahetseng.",
     "translatingLabel": "E fetolela…",
+    "contentByCreator": "Ka {name}",
     "goalHint": "Keletso",
     "goalProgress": "Tsoelo-pele ea sepheo"
 }

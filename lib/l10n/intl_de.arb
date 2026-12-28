@@ -10082,6 +10082,7 @@
     "emailLoadErrorBody": "Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "writingAssistanceChoicesDescription": "Pangea Chat korrigiert oder übersetzt Ihre Nachricht nicht nur. Es bietet Ihnen Auswahlmöglichkeiten. Einige sind richtig und einige sind falsch, und manchmal sind mehrere richtig.",
     "translatingLabel": "Übersetze…",
+    "contentByCreator": "Von {name}",
     "goalHint": "Hinweis",
     "goalProgress": "Zielfortschritt"
 }

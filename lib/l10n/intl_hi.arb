@@ -10721,6 +10721,7 @@
     "emailLoadErrorBody": "अपना कनेक्शन जांचें और फिर से कोशिश करें।",
     "writingAssistanceChoicesDescription": "पेंजिया चैट आपके संदेश को केवल सही या अनुवादित नहीं करता है। यह आपको विकल्प देता है। कुछ सही हैं और कुछ गलत हैं, और कभी-कभी एक से अधिक सही होते हैं।",
     "translatingLabel": "अनुवाद हो रहा है…",
+    "contentByCreator": "{name} द्वारा",
     "goalHint": "संकेत",
     "goalProgress": "लक्ष्य की प्रगति"
 }

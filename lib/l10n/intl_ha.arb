@@ -2745,6 +2745,7 @@
     "emailLoadErrorBody": "Duba haɗinka kuma sake gwadawa.",
     "writingAssistanceChoicesDescription": "Pangea Chat ba kawai yana gyara ko fassara saƙonka ba. Yana ba ka zaɓuɓɓuka. Wasu daidai ne, wasu kuma ba daidai ba ne, kuma wani lokacin fiye da ɗaya yana daidai.",
     "translatingLabel": "Ana fassara…",
+    "contentByCreator": "Daga {name}",
     "goalHint": "Tukwici",
     "goalProgress": "Ci gaban manufa"
 }

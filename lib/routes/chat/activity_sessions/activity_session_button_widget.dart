@@ -35,7 +35,7 @@ class ActivitySessionButtons extends StatelessWidget {
   final ActivitySessionStateController sessionController;
 
   /// Mobile minimized rest: render just the CTA, snug and left-aligned
-  /// under the info row (no divider, description, centering, or heavy padding),
+  /// under the credit row (no divider, description, centering, or heavy padding),
   /// so the minimized sheet reads as densely as the course card's compact peek.
   final bool compact;
 
@@ -62,7 +62,7 @@ class ActivitySessionButtons extends StatelessWidget {
     if (compact) {
       return _ReportsCtaHeight(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12.0, 4.0, 8.0, 12.0),
+          padding: const EdgeInsets.fromLTRB(12.0, 4.0, 12.0, 12.0),
           child: _SessionCTAButtons(sessionController, compact: compact),
         ),
       );
@@ -71,6 +71,10 @@ class ActivitySessionButtons extends StatelessWidget {
     return AnimatedSize(
       alignment: Alignment.bottomCenter,
       duration: FluffyThemes.animationDuration,
+      // The goals' own reveal runs while this is still growing over the cards.
+      onEnd: goals != null && goals.isNotEmpty
+          ? controller.revealRoleCards
+          : null,
       child: Container(
         decoration: BoxDecoration(
           border: Border(top: BorderSide(color: theme.dividerColor)),
