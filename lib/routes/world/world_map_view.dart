@@ -555,9 +555,14 @@ class _WorldMapViewState extends State<WorldMapView>
     // This whole render model only runs while the camera is settled (the
     // isActivelyMoving guard above), so there is no live-gesture case to
     // special-case here any more (#7245).
+    // Only pins within the per-objective diversity cap compete for the heavy
+    // tiers (plus the focused pin); the rest draw as dots (#10315).
+    final heavyCandidates = ranking.heavyCandidates(
+      focusedId: widget.controller.focusedActivityId,
+    );
     final placement = _placeLarge(
       visible: visible,
-      candidates: ranking.ordered,
+      candidates: heavyCandidates,
       largeBudget: budget.large,
       largeEligibleIds: largeEligibleIds,
     );
@@ -574,7 +579,9 @@ class _WorldMapViewState extends State<WorldMapView>
     // (world-map.instructions.md, pipeline step 4).
     final midPlacement = _placeMid(
       visible: visible,
-      candidates: rest,
+      candidates: heavyCandidates
+          .where((id) => !largeIds.contains(id))
+          .toList(),
       midBudget: budget.mid,
       largeIds: largeIds,
     );
@@ -750,6 +757,12 @@ class _WorldMapViewState extends State<WorldMapView>
       // the pre-existing behavior now that course pins carry a real roleCount.
       isNewLearner: widget.controller.isNewLearner && widget.controller.isWorld,
       dismissedIds: widget.controller.dismissedLargeIds,
+      // A joined course's map shows only the Can-Do on show, so a per-objective
+      // cap there would only leave heavy slots empty: its cards and mid pins
+      // fill by score (world-map.instructions.md, "Priority matrix").
+      maxPerDiversityKey: widget.controller.selectedMissionId == null
+          ? kMaxHeavyPinsPerObjective
+          : null,
     );
   }
 
