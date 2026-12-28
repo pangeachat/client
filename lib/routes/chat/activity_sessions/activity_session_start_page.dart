@@ -324,11 +324,9 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     _maybeStartStartPageTutorials();
   }
 
-  /// A page taken out of the tree stops hearing the map's reads until it is
-  /// put back or disposed. It is cut off from its ancestors then, while
-  /// [mounted] still says true, so a read that landed would fail to find the
-  /// client. A frame that fails after the page is removed leaves it in that
-  /// state until the next one.
+  /// A page taken out of the tree is cut off from its ancestors while
+  /// [mounted] still says true, so it stops hearing the map's reads until it
+  /// is put back.
   @override
   void deactivate() {
     DiscoveredSessionsCache.instance.removeListener(

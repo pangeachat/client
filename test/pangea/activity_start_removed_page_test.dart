@@ -26,6 +26,26 @@ class _ReadLandsOnBuildState extends State<_ReadLandsOnBuild> {
   Widget build(BuildContext context) => const SizedBox.shrink();
 }
 
+/// Holds the page under one key and moves it in the tree when [moved] flips,
+/// as a chat panel is moved between slots.
+class _MovablePage extends StatelessWidget {
+  const _MovablePage({required this.moved, required this.page});
+
+  final ValueNotifier<bool> moved;
+  final Widget page;
+
+  static final _pageKey = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: moved,
+    builder: (context, moved, _) {
+      final keyed = KeyedSubtree(key: _pageKey, child: page);
+      return moved ? Padding(padding: EdgeInsets.zero, child: keyed) : keyed;
+    },
+  );
+}
+
 void main() {
   final harness = StartPageHarness();
 
@@ -46,4 +66,26 @@ void main() {
       expect(find.byType(ActivitySessionStartPage), findsNothing);
     },
   );
+
+  testWidgets('a start page moved in the tree still hears a read of the map\'s '
+      'sessions', (tester) async {
+    final moved = ValueNotifier(false);
+    addTearDown(moved.dispose);
+    await harness.openStartPage(
+      tester,
+      twoSeatId,
+      wrap: (page) => _MovablePage(moved: moved, page: page),
+    );
+    final state = tester.state(find.byType(ActivitySessionStartPage));
+
+    moved.value = true;
+    await tester.pump();
+    expect(tester.state(find.byType(ActivitySessionStartPage)), same(state));
+
+    DiscoveredSessionsCache.instance.updateActivity(twoSeatId, const {});
+
+    expect(tester.takeException(), isNull);
+    expect(tester.element(find.byType(ActivitySessionStartPage)).dirty, isTrue);
+    await tester.pump();
+  });
 }
