@@ -1,6 +1,8 @@
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -11,6 +13,7 @@ import 'package:url_launcher/link.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/notifications/suggest_mobile_dialog.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 
 /// #9684 — the web "get the app for notifications" dialog links to the app:
 /// a computer gets a QR code plus both store badges, a phone browser gets
@@ -132,4 +135,131 @@ void main() {
     },
     variant: TargetPlatformVariant.only(TargetPlatform.android),
   );
+
+  /// #10332 — the dialog as the app opens it: as a route the barrier cannot
+  /// dismiss, over a page with controls of its own.
+  group('opened over a page', () {
+    const dialogStops = ['Close', appStoreLabel, googlePlayLabel, 'Got it!'];
+    OkCancelResult? result;
+
+    Future<void> openDialog(WidgetTester tester) async {
+      result = null;
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => Column(
+                children: [
+                  TextButton(
+                    onPressed: () async =>
+                        result = await showDialog<OkCancelResult>(
+                          context: context,
+                          barrierDismissible: false,
+                          builder: (_) => const SuggestMobileDialog(),
+                        ),
+                    child: const Text('open'),
+                  ),
+                  TextButton(onPressed: () {}, child: const Text('behind')),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(find.byType(SuggestMobileDialog), findsOneWidget);
+    }
+
+    Future<void> press(WidgetTester tester, LogicalKeyboardKey key) async {
+      await tester.sendKeyEvent(key);
+      await tester.pumpAndSettle();
+    }
+
+    /// The name of the control the keyboard is on. An icon button is named
+    /// by its tooltip.
+    String focusedLabel(WidgetTester tester) {
+      final focused = find.semantics
+          .byPredicate(
+            (node) => node.flagsCollection.isFocused == ui.Tristate.isTrue,
+          )
+          .evaluate()
+          .single;
+      return focused.label.isEmpty ? focused.tooltip : focused.label;
+    }
+
+    testWidgets('the dialog is named by its title', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await openDialog(tester);
+
+      final dialog = find.semantics
+          .byPredicate((node) => node.role == SemanticsRole.dialog)
+          .evaluate()
+          .single;
+      // On one node with the role, which is the node the web engine labels.
+      expect(dialog.label, 'Never miss a chat!');
+      expect(dialog.flagsCollection.namesRoute, isTrue);
+      // The name did not swallow the dialog's text.
+      expect(find.text('Never miss a chat!'), findsOneWidget);
+      expect(find.bySemanticsLabel(appStoreLabel), findsOneWidget);
+      semantics.dispose();
+    }, variant: TargetPlatformVariant.desktop());
+
+    testWidgets(
+      'Tab cycles Close, both store links and Got it!, and never the page',
+      (tester) async {
+        final semantics = tester.ensureSemantics();
+        await openDialog(tester);
+
+        final stops = <String>[];
+        for (var i = 0; i < dialogStops.length + 1; i++) {
+          await press(tester, LogicalKeyboardKey.tab);
+          stops.add(focusedLabel(tester));
+        }
+        expect(stops, [...dialogStops, dialogStops.first]);
+        semantics.dispose();
+      },
+      variant: TargetPlatformVariant.desktop(),
+    );
+
+    testWidgets(
+      'keeps the keyboard when the page behind is handed focus as the browser '
+      'tab regains it',
+      (tester) async {
+        final semantics = tester.ensureSemantics();
+        await openDialog(tester);
+        void viewFocus(ui.ViewFocusState state) =>
+            tester.binding.platformDispatcher.onViewFocusChange!(
+              ui.ViewFocusEvent(
+                viewId: tester.view.viewId,
+                state: state,
+                direction: ui.ViewFocusDirection.forward,
+              ),
+            );
+
+        viewFocus(ui.ViewFocusState.unfocused);
+        await tester.pumpAndSettle();
+        viewFocus(ui.ViewFocusState.focused);
+        await tester.pumpAndSettle();
+
+        await press(tester, LogicalKeyboardKey.tab);
+        expect(dialogStops, contains(focusedLabel(tester)));
+        semantics.dispose();
+      },
+      variant: TargetPlatformVariant.desktop(),
+    );
+
+    testWidgets('Escape closes it', (tester) async {
+      await openDialog(tester);
+
+      await press(tester, LogicalKeyboardKey.escape);
+
+      expect(find.byType(SuggestMobileDialog), findsNothing);
+      expect(result, OkCancelResult.cancel);
+    }, variant: TargetPlatformVariant.desktop());
+  });
 }

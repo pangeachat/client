@@ -11,6 +11,10 @@ import 'package:collection/collection.dart';
 /// the entry a scope of its own, so Tab cycles through its controls; maps
 /// Escape ([DismissIntent]) to [onDismiss]; and on close hands focus back to
 /// the node that held it when the entry opened.
+///
+/// A dialog route wraps its content in this too when its barrier cannot
+/// dismiss it, which turns off the route's own Escape (the get-the-app
+/// dialog, #10332).
 class OverlayKeyboardModal extends StatefulWidget {
   /// What Escape does. Null means nothing: the key is still consumed here, so
   /// it never reaches whatever the page behind the overlay would do with it.
