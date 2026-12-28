@@ -65,27 +65,27 @@ const List<PinBudgetBreakpoint> kPinBudgetBreakpoints = [
   PinBudgetBreakpoint(
     1500,
     PinBudget(large: 3, mid: 10, small: 80, trail: 20),
-  ), // N=30
+  ), // N=93
   PinBudgetBreakpoint(
     1100,
     PinBudget(large: 3, mid: 8, small: 80, trail: 16),
-  ), //  N=25
+  ), // N=91
   PinBudgetBreakpoint(
     800,
     PinBudget(large: 3, mid: 6, small: 70, trail: 12),
-  ), //   N=20
+  ), // N=79
   PinBudgetBreakpoint(
     600,
     PinBudget(large: 1, mid: 5, small: 50, trail: 10),
-  ), //   N=17 (large appears)
+  ), // N=56 (large appears)
   PinBudgetBreakpoint(
     360,
     PinBudget(large: 1, mid: 4, small: 30, trail: 8),
-  ), //    N=14 (one large)
+  ), // N=35 (one large)
   PinBudgetBreakpoint(
     0,
     PinBudget(large: 0, mid: 0, small: 10, trail: 5),
-  ), //       N=8  (dots only)
+  ), // N=10 (dots only)
 ];
 
 /// The pin budget for the given available visible-map [width] (logical px — the

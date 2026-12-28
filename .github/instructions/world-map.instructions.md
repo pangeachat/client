@@ -113,7 +113,7 @@ One score ranks every activity. Score never hides or locks anything; it decides 
 - At most one of joinable and ongoing applies. The gap between them sets how far the map favours joining others over resuming.
 - The first-map term exists because a new learner alone cannot start an activity the bot cannot fill. It never applies in a course, whose author chose its activities.
 - Ratings only reorder. They show on the activity's page, not on pins.
-- Pins fill by score from the heaviest weight down. The cards are never all from one course or Can-Do, and when more activities tie for a card than there are cards, the cards rotate every few seconds.
+- Pins fill by score, heaviest weight first. Outside a joined course's map, no course or Can-Do takes every card. When more activities tie for a card than there are cards, the cards rotate every few seconds.
 - A few places are held for finished activities, so the trail is not crowded out.
 - A tapped pin takes a card from the lowest-scored one.
 - The weights are hand-set and tuned by watching the map; there is not yet the data to learn them.
