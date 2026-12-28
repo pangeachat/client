@@ -288,6 +288,28 @@ void main() {
     );
   });
 
+  for (final textScale in [1.3, 2.0, 3.0]) {
+    testWidgets('at ${textScale}x text it is the height the reveal uses', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = textScale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pumpBar(tester);
+      expect(tester.takeException(), isNull);
+
+      final bar = find.byType(CourseContextBar);
+      final height = tester.getSize(bar).height;
+      expect(
+        height,
+        moreOrLessEquals(
+          CourseContextBar.heightOf(tester.element(bar)),
+          epsilon: 0.5,
+        ),
+      );
+      expect(height, greaterThan(CourseContextBar.height));
+    });
+  }
+
   testWidgets('docked above an activity plan it drops the actions', (
     tester,
   ) async {

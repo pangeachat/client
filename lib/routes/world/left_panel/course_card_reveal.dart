@@ -8,7 +8,7 @@ import 'package:fluffychat/routes/world/panel_card.dart';
 /// between it and the context bar (#8866).
 ///
 /// The bar and the card share a header, so the card can mount at the bar's
-/// height ([CourseContextBar.height]) and animate up to its slot, and the
+/// height ([CourseContextBar.heightOf]) and animate up to its slot, and the
 /// chevron can run the reverse — [collapse] — before the token is dropped.
 /// The bar then takes over at exactly the size the card shrank to, so the swap
 /// between two widgets reads as one surface changing height. Below the
@@ -98,7 +98,7 @@ class CourseCardRevealState extends State<CourseCardReveal>
         // structure across the animation and never remounts.
         builder: (context, child) => PanelCard(
           height: Tween<double>(
-            begin: CourseContextBar.height,
+            begin: CourseContextBar.heightOf(context),
             end: full,
           ).evaluate(_progress),
           child: child!,

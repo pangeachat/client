@@ -114,8 +114,8 @@ final List<String> _paneRecency = <String>[];
 /// The course panel's slot height at its floor: the context bar inside its
 /// [PanelCard] margins. The slot is drawn at exactly this height, and the map
 /// treats exactly this band as covered (#9291).
-final double _courseFloorSlotHeight =
-    CourseContextBar.height + PanelCard.margin.vertical;
+double _courseFloorSlotHeight(BuildContext context) =>
+    CourseContextBar.heightOf(context) + PanelCard.margin.vertical;
 
 /// Whether the previous shell build showed the wide course context bar — a
 /// `?c=` course with no course card drawn. A course card appearing right
@@ -599,7 +599,7 @@ class WorkspaceShell extends StatelessWidget {
                                 // map's pins (#8903's failure mode). (#9037)
                                 bottom: l.courseAtFloor && i == 0 ? null : 0,
                                 height: l.courseAtFloor && i == 0
-                                    ? _courseFloorSlotHeight
+                                    ? _courseFloorSlotHeight(context)
                                     : null,
                                 left: l.allocation.left[i].left,
                                 width: l.allocation.left[i].width,
@@ -1833,7 +1833,7 @@ class _ShellLayout {
             safeAreaPadding.left + courseBarSlot.left,
             safeAreaPadding.top,
             courseBarSlot.width,
-            _courseFloorSlotHeight,
+            _courseFloorSlotHeight(context),
           );
 
     // The narrow activity-plan sheet covers the bottom of the full-width map —

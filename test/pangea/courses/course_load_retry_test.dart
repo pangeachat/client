@@ -203,9 +203,10 @@ void main() {
   const sideways = Size(667, 320);
   for (final (size, textScale, bodyHeight) in [
     (upright, 1.0, 92.0),
-    (const Size(320, 568), 2.0, 92.0),
-    // The title grows with the text, which leaves the body less.
-    (upright, 3.0, 68.0),
+    // The panel grows with the Can-Do's name at large text sizes.
+    (const Size(320, 568), 2.0, 114.0),
+    // The title grows with the text too, which leaves the body less.
+    (upright, 3.0, 112.0),
     (sideways, 1.0, 37.0),
   ]) {
     testWidgets('a longer message and its button both show at $size with '

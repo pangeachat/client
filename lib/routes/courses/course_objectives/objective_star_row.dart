@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
@@ -6,6 +8,7 @@ import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_section_scroll_arrow.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_star.dart';
+import 'package:fluffychat/utils/text_scaler_extension.dart';
 
 /// Where one Mission stands in the plan, for its star.
 enum ObjectiveStarState { complete, current, later }
@@ -70,9 +73,26 @@ class ObjectiveStarRow extends StatefulWidget {
   static const double _statementGap = 4.0;
   static const double _statementHeight = 22.0;
 
-  /// The row's height when [collapsed].
+  /// The row's height when [collapsed], at the default text size.
   static const double collapsedHeight =
       slotHeight + _statementGap + _statementHeight;
+
+  /// How much taller the statement's line is at the device's text size. Every
+  /// surface that states the collapsed header's height adds it, so they still
+  /// meet without a jump (#8866).
+  static double textGrowth(BuildContext context) {
+    final fontSize = _statementStyle(context)?.fontSize ?? 14.0;
+    final factor = MediaQuery.textScalerOf(context).factorAt(fontSize);
+    return math.max(0.0, _statementHeight * (factor - 1.0));
+  }
+
+  /// [collapsedHeight] at the device's text size.
+  static double collapsedHeightOf(BuildContext context) =>
+      collapsedHeight + textGrowth(context);
+
+  static TextStyle? _statementStyle(BuildContext context) => Theme.of(
+    context,
+  ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700, height: 1.2);
 
   const ObjectiveStarRow({
     required this.items,
@@ -229,7 +249,6 @@ class _ObjectiveStarRowState extends State<ObjectiveStarRow> {
       ],
     );
     if (!widget.collapsed) return row;
-    final theme = Theme.of(context);
     final shown = widget.items.firstWhereOrNull((item) => item.selected);
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -238,23 +257,18 @@ class _ObjectiveStarRowState extends State<ObjectiveStarRow> {
         row,
         const SizedBox(height: ObjectiveStarRow._statementGap),
         SizedBox(
-          height: ObjectiveStarRow._statementHeight,
-          // The host's height is fixed, so the line's text grows only as far
-          // as the line does. The star's accessible name already says it.
+          height:
+              ObjectiveStarRow._statementHeight +
+              ObjectiveStarRow.textGrowth(context),
+          // The star's accessible name already says it.
           child: shown == null
               ? null
               : ExcludeSemantics(
-                  child: MediaQuery.withClampedTextScaling(
-                    maxScaleFactor: 1.3,
-                    child: TranslatingTitle(
-                      shown.statement,
-                      translating: shown.translating,
-                      maxLines: 1,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        height: 1.2,
-                      ),
-                    ),
+                  child: TranslatingTitle(
+                    shown.statement,
+                    translating: shown.translating,
+                    maxLines: 1,
+                    style: ObjectiveStarRow._statementStyle(context),
                   ),
                 ),
         ),

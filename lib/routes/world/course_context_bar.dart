@@ -68,7 +68,7 @@ class CourseContextBar extends StatefulWidget {
   /// need to breathe.
   static const double bottomInset = 6.0;
 
-  /// The bar's height on wide, stated from its parts: the panel header, the
+  /// The bar's height on wide at the default text size, stated from its parts: the panel header, the
   /// card body's top inset, the stars and name, and [bottomInset]. The course
   /// card's reveal starts and ends at exactly this ([CourseCardReveal]), which
   /// is what lets the bar take over from the card without a visible jump.
@@ -77,6 +77,12 @@ class CourseContextBar extends StatefulWidget {
       SpaceDetailsContent.bodyTopInset +
       ObjectiveStarRow.collapsedHeight +
       bottomInset;
+
+  /// [height] at the device's text size.
+  static double heightOf(BuildContext context) =>
+      height +
+      PanelHeader.wideTextGrowth(context) +
+      ObjectiveStarRow.textGrowth(context);
 
   @override
   State<CourseContextBar> createState() => _CourseContextBarState();

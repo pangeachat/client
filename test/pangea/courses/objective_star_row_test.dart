@@ -180,6 +180,28 @@ void main() {
     );
   });
 
+  testWidgets('collapsed, the name follows the device text size', (
+    tester,
+  ) async {
+    await pump(tester, collapsed: true, items: withSelected(3));
+    final name = find.text('Can order a coffee.');
+    final normal = tester.getSize(name).height;
+
+    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await pump(tester, collapsed: true, items: withSelected(3));
+    expect(tester.takeException(), isNull);
+    expect(tester.getSize(name).height, moreOrLessEquals(normal * 2));
+    final row = tester.getRect(find.byType(ObjectiveStarRow));
+    expect(
+      row.height,
+      ObjectiveStarRow.collapsedHeightOf(
+        tester.element(find.byType(ObjectiveStarRow)),
+      ),
+    );
+    expect(tester.getRect(name).bottom, lessThanOrEqualTo(row.bottom));
+  });
+
   testWidgets('the class location is announced and a ping is marked too', (
     tester,
   ) async {

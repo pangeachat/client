@@ -135,7 +135,8 @@ class SpaceDetailsContent extends StatelessWidget {
         // drags the sheet up (#7597).
         final compact =
             constraints.maxHeight.isFinite &&
-            constraints.maxHeight < _kCompactCardMaxHeight;
+            constraints.maxHeight <
+                _kCompactCardMaxHeight + ObjectiveStarRow.textGrowth(context);
         return compact
             ? CourseCollapsedPeek(
                 room: room,
@@ -254,7 +255,7 @@ class CoursePeekProgressBar extends StatelessWidget {
     child: Align(
       alignment: AlignmentDirectional.topStart,
       child: SizedBox(
-        height: ObjectiveStarRow.collapsedHeight,
+        height: ObjectiveStarRow.collapsedHeightOf(context),
         child: CourseObjectiveStars(
           objectivesProvider: objectivesProvider,
           collapsed: true,
