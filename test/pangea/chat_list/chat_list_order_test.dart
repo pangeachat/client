@@ -84,14 +84,62 @@ void main() {
     expect(ordered(), [newer, older]);
   });
 
-  test('a muted chat with new messages keeps its place by time', () {
-    // The server counts no notifications for a muted chat, so a new message
-    // there only moves it by its time.
-    final readNewest = addRoom('read-newest', minutesAgo: 1);
-    final mutedWithNewMessages = addRoom('muted', minutesAgo: 10);
-    final unreadOldest = addRoom('unread-oldest', minutesAgo: 200, unread: 1);
+  /// Mutes [room] the way the app's Mute action does (mentions only): the
+  /// server then still counts mentions and replies.
+  void mute(Room room) {
+    client.accountData[EventTypes.PushRules] = BasicEvent(
+      type: EventTypes.PushRules,
+      content: {
+        'global': {
+          'room': [
+            {
+              'rule_id': room.id,
+              'actions': ['dont_notify'],
+              'default': false,
+              'enabled': true,
+            },
+          ],
+        },
+      },
+    );
+    expect(room.pushRuleState, PushRuleState.mentionsOnly);
+  }
 
-    expect(ordered(), [unreadOldest, readNewest, mutedWithNewMessages]);
+  test('a muted chat keeps its place by time, even with a counted mention', () {
+    final readNewest = addRoom('read-newest', minutesAgo: 1);
+    final muted = addRoom('muted', minutesAgo: 10, unread: 2);
+    final unreadOldest = addRoom('unread-oldest', minutesAgo: 200, unread: 1);
+    mute(muted);
+
+    expect(ordered(), [unreadOldest, readNewest, muted]);
+  });
+
+  test('with nothing unread, the order is the SDK\'s own', () {
+    addRoom('b', minutesAgo: 20);
+    addRoom('favourite-old', minutesAgo: 300, favourite: true);
+    addRoom('a', minutesAgo: 5);
+    addRoom('favourite-new', minutesAgo: 30, favourite: true);
+    addRoom('invitation', minutesAgo: 90, membership: Membership.invite);
+
+    expect(ordered(), client.rooms.toList()..sort(client.sortRoomsBy));
+  });
+
+  test('invitations with no last event sort without error', () {
+    // Their time is "now", read afresh on every comparison.
+    for (var i = 0; i < 40; i++) {
+      client.rooms.add(
+        Room(
+          id: '!invite-$i:fakeServer.notExisting',
+          client: client,
+          membership: Membership.invite,
+        ),
+      );
+    }
+    addRoom('unread', minutesAgo: 50, unread: 1);
+
+    for (var run = 0; run < 50; run++) {
+      expect(ordered().last.id, '!unread:fakeServer.notExisting');
+    }
   });
 
   test('invitations lead, then favourites, then unread, then the rest', () {
@@ -129,9 +177,9 @@ void main() {
     final getter = source.indexOf('List<Room> get filteredRooms');
     expect(getter, isNonNegative);
 
-    expect(
-      source.substring(getter, getter + 300),
-      contains('compareInChatList('),
-    );
+    final body = source
+        .substring(getter, source.indexOf(';', getter))
+        .replaceAll(RegExp(r'\s+'), '');
+    expect(body, endsWith('..sort((a,b)=>a.compareInChatList(b))'));
   });
 }
