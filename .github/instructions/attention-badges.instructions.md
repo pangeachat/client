@@ -22,21 +22,19 @@ Each signal has one home: the place where the learner acts on it. Badges elsewhe
 |---|---|---|
 | Unread messages | The chat | The Chats icon, for every unread chat, whether or not it belongs to a course. The chat's row. |
 | Chat invitation | The Chats list | The Chats icon. |
-| Course invitation | The Courses list | The Courses icon and the course's avatar. |
-| Course ping | The pinged activity, on the session the ping named | The course's avatar wherever it shows, the phone bar's course shortcut included. The Courses icon, when the pinged course is another one than the shortcut shows. The Catch up row, the activity's card and its map pin. |
-| Analytics request | Catch up on the course page | The course's avatar. |
-| Join request (admins) | Catch up on the course page ([joining courses](joining-courses.instructions.md#asking-to-join)) | The course's avatar. |
+| Course invitation | The Courses list | The course's number. |
+| Course ping | The pinged activity, on the session the ping named | The course's number. The bell on the Catch up row, the activity's card and its map pin. |
+| Analytics request; join request, for admins ([joining courses](joining-courses.instructions.md#asking-to-join)) | Catch up on the course page | The course's number. |
 
-So a course's avatar is reserved for what is about the course itself: a ping, an invitation, a request. Unread messages in the course's chats count on the Chats icon.
+A course's avatar carries one numbered badge, the course's number: a count of what waits there (pings, an invitation, analytics requests and, for an admin, join requests). The phone bar's course shortcut shows it too, and the Courses icon carries it for the other courses. Unread messages in the course's chats count on the Chats icon.
 
 ## One look per kind
 
 Each kind keeps one look everywhere, and each has a shape or a number so colour does not carry it alone:
 
 - Unread messages: a count.
-- A ping: a bell on the green a joinable session wears, the same on the avatar, the Catch up row, the card and the map pin.
-- An invitation: the gold mark.
-- A join request: the red add-person mark.
+- What waits in a course: the course's number.
+- A ping, where it points: a bell on the green a joinable session wears, the same on the Catch up row, the card and the map pin.
 
 ## Catch up
 
@@ -50,7 +48,7 @@ The list puts unanswered invitations first, then favourites, then chats with unr
 
 ## When a badge clears
 
-A badge clears when the learner acts on its signal: reading the chat, answering the invitation or request, opening the pinged activity. Looking at the page a badge sits on leaves it in place. A ping's marks also clear when its session fills, since there is no longer a seat to take.
+A badge clears when the learner acts on its signal: reading the chat, answering the invitation or request, opening the pinged activity. Looking at the page a badge sits on leaves it in place. A ping's marks also clear when there is no longer a seat to take: its session filled, the bot took the last seat, about an hour in ([bot modes](../../../pangea-bot/.github/instructions/bot-modes.instructions.md)), or the session is gone.
 
 ## Push
 
@@ -58,4 +56,4 @@ Which of these also reach a phone, and where a tapped push lands, is in [what re
 
 ## Future Work
 
-**Intended — not yet implemented.** On main today the Chats icon leaves out course chats, a course's avatar carries a count of its unread chats and no mark for an analytics request, the phone bar's course shortcut and the Courses icon carry no ping, the Chats list is newest-first, Catch up is one card that also lists unread chats, join requests sit in a card of their own, and a ping's bell clears when the course page opens.
+**Intended — not yet implemented.** On main today the Chats icon leaves out course chats, a course's avatar carries a count of its unread chats and one mark at a time (ping, invitation or join request), none for an analytics request, the phone bar's course shortcut and the Courses icon carry no ping, the Chats list is newest-first, Catch up is one card that also lists unread chats, join requests sit in a card of their own, and a ping's bell clears when the course page opens.
