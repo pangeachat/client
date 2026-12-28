@@ -11041,5 +11041,6 @@
     "welcomeSlideOfCount": "Slajd {index} od {count}",
     "welcomePauseSlides": "Pauziraj slajdove",
     "welcomePlaySlides": "Pusti slajdove",
-    "courseCanDoListNewerFormat": "Lista {canDo} ovog kursa je sačuvana novijom verzijom aplikacije. Ažurirajte aplikaciju da biste je videli."
+    "courseCanDoListNewerFormat": "Lista {canDo} ovog kursa je sačuvana novijom verzijom aplikacije. Ažurirajte aplikaciju da biste je videli.",
+    "courseNumberLabel": "Čeka vas: {count}"
 }

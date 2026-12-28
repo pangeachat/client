@@ -4,10 +4,10 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/attention_badges/course_number_builder.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/pangea/common/widgets/course_avatar.dart';
-import 'package:fluffychat/pangea/spaces/knocking_users_builder.dart';
 import 'package:fluffychat/pangea/spaces/space_constants.dart';
 import 'package:fluffychat/routes/courses/add_course_tile.dart';
 import 'package:fluffychat/routes/courses/add_course_tile_content.dart';
@@ -15,16 +15,13 @@ import 'package:fluffychat/routes/courses/add_course_tile_list.dart';
 import '../get_test_client.dart';
 
 /// Coverage for #8246: mobile has no nav rail, so the courses list is where a
-/// course admin learns that someone is knocking. The rail's red "!" badge has
-/// to reach the list tiles too — admin-only, and only for tiles that have a
-/// real course room behind them.
+/// course admin learns that someone is knocking. The knock has to count in
+/// the number on the list tiles too — admin-only, and only for tiles that
+/// have a real course room behind them.
 ///
-/// The tiles here deliberately leave `unreadCoursePingEvent` null: the badged
-/// branch of [CourseAvatar] sits under an `UnreadRoomsBadge`, which needs a
-/// mounted `MatrixState` these tests don't have. What is under test is the
-/// wiring — which tiles get a [KnockingUsersBuilder], and what the builder's
-/// answer does to the tile — so the avatar's own flag and the tile's announced
-/// label are the assertions.
+/// What is under test is the wiring — which tiles get a
+/// [CourseNumberBuilder], and what the builder's answer does to the tile — so
+/// the avatar's own number and the tile's announced label are the assertions.
 class _StubCourseTileContent extends AddCourseTileContent {
   @override
   final Room? space;
@@ -117,10 +114,10 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  bool avatarIsBadged(WidgetTester tester) =>
-      tester.widget<CourseAvatar>(find.byType(CourseAvatar)).hasKnockingUsers;
+  int avatarNumber(WidgetTester tester) =>
+      tester.widget<CourseAvatar>(find.byType(CourseAvatar)).number;
 
-  testWidgets('a course admin sees the knock badge on the list tile', (
+  testWidgets('a course admin sees the knock counted on the list tile', (
     tester,
   ) async {
     await pumpList(
@@ -130,7 +127,7 @@ void main() {
       ),
     );
 
-    expect(avatarIsBadged(tester), isTrue);
+    expect(avatarNumber(tester), 1);
 
     final context = tester.element(find.byType(AddCourseTile));
     final semantics = tester.widget<Semantics>(
@@ -143,18 +140,20 @@ void main() {
     );
     expect(
       semantics.properties.label,
-      contains(L10n.of(context).aUserIsKnocking),
-      reason: 'the badge is a bare icon; the tile has to say it out loud',
+      contains(L10n.of(context).courseNumberLabel('1')),
+      reason: 'the badge is a bare number; the tile has to say it out loud',
     );
   });
 
-  testWidgets('a non-admin member never sees the knock badge', (tester) async {
+  testWidgets('a non-admin member never sees the knock counted', (
+    tester,
+  ) async {
     await pumpList(
       tester,
       _StubCourseTileContent(space: courseRoom(ownPowerLevel: 0)),
     );
 
-    expect(avatarIsBadged(tester), isFalse);
+    expect(avatarNumber(tester), 0);
 
     final context = tester.element(find.byType(AddCourseTile));
     expect(
@@ -169,7 +168,7 @@ void main() {
           )
           .properties
           .label,
-      isNot(contains(L10n.of(context).aUserIsKnocking)),
+      isNot(contains(L10n.of(context).courseNumberLabel('1'))),
     );
   });
 
@@ -179,10 +178,10 @@ void main() {
     await pumpList(tester, _StubCourseTileContent());
 
     expect(
-      find.byType(KnockingUsersBuilder),
+      find.byType(CourseNumberBuilder),
       findsNothing,
       reason: 'public-course previews have no members to request',
     );
-    expect(avatarIsBadged(tester), isFalse);
+    expect(avatarNumber(tester), 0);
   });
 }

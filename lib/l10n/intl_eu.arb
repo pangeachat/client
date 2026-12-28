@@ -10098,5 +10098,6 @@
     "welcomeSlideOfCount": "{index}/{count} diapositiba",
     "welcomePauseSlides": "Pausatu diapositibak",
     "welcomePlaySlides": "Erreproduzitu diapositibak",
-    "courseCanDoListNewerFormat": "Ikastaro honen {canDo} zerrenda aplikazioaren bertsio berriago batekin gorde da. Eguneratu aplikazioa ikusteko."
+    "courseCanDoListNewerFormat": "Ikastaro honen {canDo} zerrenda aplikazioaren bertsio berriago batekin gorde da. Eguneratu aplikazioa ikusteko.",
+    "courseNumberLabel": "Zure zain: {count}"
 }

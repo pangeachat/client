@@ -10724,5 +10724,6 @@
     "welcomeSlideOfCount": "สไลด์ที่ {index} จาก {count}",
     "welcomePauseSlides": "หยุดสไลด์ชั่วคราว",
     "welcomePlaySlides": "เล่นสไลด์",
-    "courseCanDoListNewerFormat": "รายการ {canDo} ของหลักสูตรนี้ถูกบันทึกด้วยแอปเวอร์ชันใหม่กว่า โปรดอัปเดตแอปเพื่อดูรายการ"
+    "courseCanDoListNewerFormat": "รายการ {canDo} ของหลักสูตรนี้ถูกบันทึกด้วยแอปเวอร์ชันใหม่กว่า โปรดอัปเดตแอปเพื่อดูรายการ",
+    "courseNumberLabel": "กำลังรอคุณอยู่: {count}"
 }

@@ -11028,5 +11028,6 @@
     "welcomeSlideOfCount": "Diapositiva {index} de {count}",
     "welcomePauseSlides": "Pausa diapositivas",
     "welcomePlaySlides": "Reproducer diapositivas",
-    "courseCanDoListNewerFormat": "Le lista de {canDo} de iste curso esseva salveguardate con un version plus nove del app. Actualisa le app pro vider lo."
+    "courseCanDoListNewerFormat": "Le lista de {canDo} de iste curso esseva salveguardate con un version plus nove del app. Actualisa le app pro vider lo.",
+    "courseNumberLabel": "Expectante vos: {count}"
 }

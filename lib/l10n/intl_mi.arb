@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Rūri {index} o {count}",
     "welcomePauseSlides": "Tātarihia ngā rūri",
     "welcomePlaySlides": "Whakatangihia ngā rūri",
-    "courseCanDoListNewerFormat": "I tiakina te rārangi {canDo} o tēnei akoranga ki tētahi putanga hōu ake o te taupānga. Whakahōu i te taupānga kia kite ai koe."
+    "courseCanDoListNewerFormat": "I tiakina te rārangi {canDo} o tēnei akoranga ki tētahi putanga hōu ake o te taupānga. Whakahōu i te taupānga kia kite ai koe.",
+    "courseNumberLabel": "E tatari ana ki a koe: {count}"
 }

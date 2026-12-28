@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Paheʻe {index} o {count}",
     "welcomePauseSlides": "Hoʻomaha i nā paheʻe",
     "welcomePlaySlides": "Pāʻani i nā paheʻe",
-    "courseCanDoListNewerFormat": "Ua mālama ʻia ka papa inoa {canDo} o kēia papa me kahi mana hou o ka polokalamu. E hoʻohou i ka polokalamu e ʻike ai."
+    "courseCanDoListNewerFormat": "Ua mālama ʻia ka papa inoa {canDo} o kēia papa me kahi mana hou o ka polokalamu. E hoʻohou i ka polokalamu e ʻike ai.",
+    "courseNumberLabel": "Ke kali nei iā ʻoe: {count}"
 }

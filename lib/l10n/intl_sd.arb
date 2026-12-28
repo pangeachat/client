@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "سلائيڊ {count} مان {index}",
     "welcomePauseSlides": "سلائيڊس روڪيو",
     "welcomePlaySlides": "سلائيڊس هلايو",
-    "courseCanDoListNewerFormat": "هن ڪورس جي {canDo} لسٽ ايپ جي نئين ورزن سان محفوظ ڪئي وئي آهي. ان کي ڏسڻ لاءِ ايپ کي اپڊيٽ ڪريو."
+    "courseCanDoListNewerFormat": "هن ڪورس جي {canDo} لسٽ ايپ جي نئين ورزن سان محفوظ ڪئي وئي آهي. ان کي ڏسڻ لاءِ ايپ کي اپڊيٽ ڪريو.",
+    "courseNumberLabel": "توهان جو انتظار آهي: {count}"
 }

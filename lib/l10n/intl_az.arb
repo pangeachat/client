@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "{count} slayddan {index}. slayd",
     "welcomePauseSlides": "Slaydları dayandırın",
     "welcomePlaySlides": "Slaydları oynatın",
-    "courseCanDoListNewerFormat": "Bu kursun {canDo} siyahısı tətbiqin daha yeni versiyası ilə yadda saxlanılıb. Onu görmək üçün tətbiqi yeniləyin."
+    "courseCanDoListNewerFormat": "Bu kursun {canDo} siyahısı tətbiqin daha yeni versiyası ilə yadda saxlanılıb. Onu görmək üçün tətbiqi yeniləyin.",
+    "courseNumberLabel": "Sizi gözləyir: {count}"
 }

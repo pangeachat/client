@@ -11006,5 +11006,6 @@
     "welcomeSlideOfCount": "שקופית {index} מתוך {count}",
     "welcomePauseSlides": "השהה שקופיות",
     "welcomePlaySlides": "הפעל שקופיות",
-    "courseCanDoListNewerFormat": "רשימת ה-{canDo} של הקורס נשמרה בגרסה חדשה יותר של האפליקציה. עדכן את האפליקציה כדי לראות אותה."
+    "courseCanDoListNewerFormat": "רשימת ה-{canDo} של הקורס נשמרה בגרסה חדשה יותר של האפליקציה. עדכן את האפליקציה כדי לראות אותה.",
+    "courseNumberLabel": "מחכה לך: {count}"
 }

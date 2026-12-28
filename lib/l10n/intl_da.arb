@@ -11012,5 +11012,6 @@
     "welcomeSlideOfCount": "Slide {index} af {count}",
     "welcomePauseSlides": "Sæt slides på pause",
     "welcomePlaySlides": "Afspil slides",
-    "courseCanDoListNewerFormat": "Denne courses {canDo}-liste blev gemt med en nyere version af appen. Opdater appen for at se den."
+    "courseCanDoListNewerFormat": "Denne courses {canDo}-liste blev gemt med en nyere version af appen. Opdater appen for at se den.",
+    "courseNumberLabel": "Venter på dig: {count}"
 }

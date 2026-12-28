@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "{count} ичинен {index}-слайд",
     "welcomePauseSlides": "Слайддарды тындыруу",
     "welcomePlaySlides": "Слайддарды ойнотуу",
-    "courseCanDoListNewerFormat": "Бул курстун {canDo} тизмеси колдонмонун жаңыраак версиясы менен сакталган. Аны көрүү үчүн колдонмону жаңыртыңыз."
+    "courseCanDoListNewerFormat": "Бул курстун {canDo} тизмеси колдонмонун жаңыраак версиясы менен сакталган. Аны көрүү үчүн колдонмону жаңыртыңыз.",
+    "courseNumberLabel": "Сизди күтөт: {count}"
 }

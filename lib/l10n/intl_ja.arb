@@ -10861,5 +10861,6 @@
     "welcomeSlideOfCount": "{count}枚中{index}枚目",
     "welcomePauseSlides": "スライドを一時停止",
     "welcomePlaySlides": "スライドを再生",
-    "courseCanDoListNewerFormat": "このコースの{canDo}リストは、新しいバージョンのアプリで保存されました。表示するにはアプリを更新してください。"
+    "courseCanDoListNewerFormat": "このコースの{canDo}リストは、新しいバージョンのアプリで保存されました。表示するにはアプリを更新してください。",
+    "courseNumberLabel": "あなたを待っています: {count}"
 }

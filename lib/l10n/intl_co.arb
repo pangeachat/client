@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Diapositive {index} di {count}",
     "welcomePauseSlides": "Pausa diapositive",
     "welcomePlaySlides": "Ghjucà diapositive",
-    "courseCanDoListNewerFormat": "A lista {canDo} di stu corsu hè stata salvata cù una versione più nova di l'app. Aghjurnà l'app per vedela."
+    "courseCanDoListNewerFormat": "A lista {canDo} di stu corsu hè stata salvata cù una versione più nova di l'app. Aghjurnà l'app per vedela.",
+    "courseNumberLabel": "Aspittendu vi: {count}"
 }

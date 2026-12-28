@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Nplooj {index} ntawm {count}",
     "welcomePauseSlides": "Nres nplooj",
     "welcomePlaySlides": "Ua si nplooj",
-    "courseCanDoListNewerFormat": "Daim ntawv teev {canDo} ntawm chav kawm no tau raug cawm nrog ib qho tshiab ntawm daim app. Hloov kho daim app kom pom nws."
+    "courseCanDoListNewerFormat": "Daim ntawv teev {canDo} ntawm chav kawm no tau raug cawm nrog ib qho tshiab ntawm daim app. Hloov kho daim app kom pom nws.",
+    "courseNumberLabel": "Tos koj: {count}"
 }

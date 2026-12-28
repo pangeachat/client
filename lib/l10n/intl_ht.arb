@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Glisad {index} sou {count}",
     "welcomePauseSlides": "Poz glisad yo",
     "welcomePlaySlides": "Jwe glisad yo",
-    "courseCanDoListNewerFormat": "Lis {canDo} kou sa a te sove ak yon vèsyon pi resan aplikasyon an. Mete aplikasyon an ajou pou w ka wè li."
+    "courseCanDoListNewerFormat": "Lis {canDo} kou sa a te sove ak yon vèsyon pi resan aplikasyon an. Mete aplikasyon an ajou pou w ka wè li.",
+    "courseNumberLabel": "Ap tann ou: {count}"
 }

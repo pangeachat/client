@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Slide {index} fan {count}",
     "welcomePauseSlides": "Slides pauzearje",
     "welcomePlaySlides": "Slides ôfspylje",
-    "courseCanDoListNewerFormat": "De {canDo}-list fan dizze kursus is opslein mei in nijere ferzje fan de app. Update de app om it te sjen."
+    "courseCanDoListNewerFormat": "De {canDo}-list fan dizze kursus is opslein mei in nijere ferzje fan de app. Update de app om it te sjen.",
+    "courseNumberLabel": "Wachtet op dy: {count}"
 }

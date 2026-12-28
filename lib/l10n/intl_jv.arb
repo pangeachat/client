@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Slide {index} saka {count}",
     "welcomePauseSlides": "Ngaso slide",
     "welcomePlaySlides": "Putar slide",
-    "courseCanDoListNewerFormat": "Dhaptar {canDo} kursus iki disimpen nganggo versi aplikasi sing luwih anyar. Nganyari aplikasi kanggo ndeleng."
+    "courseCanDoListNewerFormat": "Dhaptar {canDo} kursus iki disimpen nganggo versi aplikasi sing luwih anyar. Nganyari aplikasi kanggo ndeleng.",
+    "courseNumberLabel": "Ngenteni sampeyan: {count}"
 }

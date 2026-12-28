@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Glæra {index} af {count}",
     "welcomePauseSlides": "Gera hlé á glærum",
     "welcomePlaySlides": "Spila glærur",
-    "courseCanDoListNewerFormat": "Verkefnalisti þessa námskeiðs ({canDo}) var vistaður með nýrri útgáfu af appinu. Uppfærðu appið til að sjá hann."
+    "courseCanDoListNewerFormat": "Verkefnalisti þessa námskeiðs ({canDo}) var vistaður með nýrri útgáfu af appinu. Uppfærðu appið til að sjá hann.",
+    "courseNumberLabel": "Bíður þín: {count}"
 }

@@ -10102,5 +10102,6 @@
     "welcomeSlideOfCount": "{count} tadan {index}-slayd",
     "welcomePauseSlides": "Slaydlarni toʻxtatish",
     "welcomePlaySlides": "Slaydlarni ijro etish",
-    "courseCanDoListNewerFormat": "Ushbu kursning {canDo} roʻyxati ilovaning yangiroq versiyasi bilan saqlangan. Uni koʻrish uchun ilovani yangilang."
+    "courseCanDoListNewerFormat": "Ushbu kursning {canDo} roʻyxati ilovaning yangiroq versiyasi bilan saqlangan. Uni koʻrish uchun ilovani yangilang.",
+    "courseNumberLabel": "Sizni kutmoqda: {count}"
 }

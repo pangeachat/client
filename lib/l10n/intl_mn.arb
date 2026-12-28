@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Слайд {index} / {count}",
     "welcomePauseSlides": "Слайдыг түр зогсоох",
     "welcomePlaySlides": "Слайдыг тоглуулах",
-    "courseCanDoListNewerFormat": "Энэ хичээлийн {canDo} жагсаалтыг аппын шинэ хувилбараар хадгалсан байна. Үүнийг харахын тулд аппаа шинэчилнэ үү."
+    "courseCanDoListNewerFormat": "Энэ хичээлийн {canDo} жагсаалтыг аппын шинэ хувилбараар хадгалсан байна. Үүнийг харахын тулд аппаа шинэчилнэ үү.",
+    "courseNumberLabel": "Таныг хүлээж байна: {count}"
 }

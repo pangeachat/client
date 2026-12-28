@@ -65,6 +65,25 @@ void main() {
     },
   );
 
+  // #10323: the Chats icon counts every unread chat. A course's picture no
+  // longer counts its own, so a chat is not dropped for having a course.
+  test('unreadRooms keeps an unread chat that belongs to a course', () {
+    final course = addRoom('!course:x', space: true);
+    addRoom('!inCourse:x', notificationCount: 1);
+    course.setState(
+      StrippedStateEvent(
+        type: EventTypes.SpaceChild,
+        content: {
+          'via': ['x'],
+        },
+        stateKey: '!inCourse:x',
+        senderId: client.userID!,
+      ),
+    );
+
+    expect(client.unreadRooms.map((r) => r.id), ['!inCourse:x']);
+  });
+
   Future<b.BadgeStyle> pumpBadge(WidgetTester tester, List<Room> rooms) async {
     await tester.pumpWidget(
       MaterialApp(

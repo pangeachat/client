@@ -10291,5 +10291,6 @@
     "welcomeSlideOfCount": "{count}개 중 {index}번째 슬라이드",
     "welcomePauseSlides": "슬라이드 일시정지",
     "welcomePlaySlides": "슬라이드 재생",
-    "courseCanDoListNewerFormat": "이 코스의 {canDo} 목록은 최신 버전의 앱으로 저장되었습니다. 앱을 업데이트하여 확인하세요."
+    "courseCanDoListNewerFormat": "이 코스의 {canDo} 목록은 최신 버전의 앱으로 저장되었습니다. 앱을 업데이트하여 확인하세요.",
+    "courseNumberLabel": "기다리는 중: {count}"
 }

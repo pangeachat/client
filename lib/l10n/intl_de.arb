@@ -10085,5 +10085,6 @@
     "welcomeSlideOfCount": "Folie {index} von {count}",
     "welcomePauseSlides": "Folien anhalten",
     "welcomePlaySlides": "Folien abspielen",
-    "courseCanDoListNewerFormat": "Die Liste „{canDo}“ dieses Kurses wurde mit einer neueren Version der App gespeichert. Aktualisiere die App, um sie anzuzeigen."
+    "courseCanDoListNewerFormat": "Die Liste „{canDo}“ dieses Kurses wurde mit einer neueren Version der App gespeichert. Aktualisiere die App, um sie anzuzeigen.",
+    "courseNumberLabel": "Warten auf dich: {count}"
 }

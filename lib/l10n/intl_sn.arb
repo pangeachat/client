@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Siraidhi {index} pa {count}",
     "welcomePauseSlides": "Misa masiraidhi",
     "welcomePlaySlides": "Ridza masiraidhi",
-    "courseCanDoListNewerFormat": "Rondedzero ye {canDo} yechikamu ichi yakachengetwa neshanduro itsva yeapp. Gadziridza app kuti uione."
+    "courseCanDoListNewerFormat": "Rondedzero ye {canDo} yechikamu ichi yakachengetwa neshanduro itsva yeapp. Gadziridza app kuti uione.",
+    "courseNumberLabel": "Kukumirira: {count}"
 }

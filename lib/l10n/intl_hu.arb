@@ -10201,5 +10201,6 @@
     "welcomeSlideOfCount": "{index}/{count}. dia",
     "welcomePauseSlides": "Diák szüneteltetése",
     "welcomePlaySlides": "Diák lejátszása",
-    "courseCanDoListNewerFormat": "A kurzus {canDo} listáját az alkalmazás újabb verziójával mentettük. Frissítse az alkalmazást a megtekintéséhez."
+    "courseCanDoListNewerFormat": "A kurzus {canDo} listáját az alkalmazás újabb verziójával mentettük. Frissítse az alkalmazást a megtekintéséhez.",
+    "courseNumberLabel": "Vár rád: {count}"
 }

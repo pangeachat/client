@@ -10873,5 +10873,6 @@
     "welcomeSlideOfCount": "Skaidrė {index} iš {count}",
     "welcomePauseSlides": "Pristabdyti skaidres",
     "welcomePlaySlides": "Paleisti skaidres",
-    "courseCanDoListNewerFormat": "Šio kurso {canDo} sąrašas buvo išsaugotas naudojant naujesnę programėlės versiją. Atnaujinkite programėlę, kad jį pamatytumėte."
+    "courseCanDoListNewerFormat": "Šio kurso {canDo} sąrašas buvo išsaugotas naudojant naujesnę programėlės versiją. Atnaujinkite programėlę, kad jį pamatytumėte.",
+    "courseNumberLabel": "Laukia jūsų: {count}"
 }

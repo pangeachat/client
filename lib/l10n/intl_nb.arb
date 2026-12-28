@@ -10155,5 +10155,6 @@
     "welcomeSlideOfCount": "Lysbilde {index} av {count}",
     "welcomePauseSlides": "Sett lysbilder på pause",
     "welcomePlaySlides": "Spill av lysbilder",
-    "courseCanDoListNewerFormat": "Denne {canDo}-listen for kurset ble lagret med en nyere versjon av appen. Oppdater appen for å se den."
+    "courseCanDoListNewerFormat": "Denne {canDo}-listen for kurset ble lagret med en nyere versjon av appen. Oppdater appen for å se den.",
+    "courseNumberLabel": "Venter på deg: {count}"
 }

@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Imago {index} de {count}",
     "welcomePauseSlides": "Imagines intermitte",
     "welcomePlaySlides": "Imagines lude",
-    "courseCanDoListNewerFormat": "Hui cursus {canDo} index recentiore app versione servatus est. App renova ut videas."
+    "courseCanDoListNewerFormat": "Hui cursus {canDo} index recentiore app versione servatus est. App renova ut videas.",
+    "courseNumberLabel": "Te exspectant: {count}"
 }

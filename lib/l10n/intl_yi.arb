@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "רוקן {index} פון {count}",
     "welcomePauseSlides": "אָפּשטעלן רוקן",
     "welcomePlaySlides": "שפּילן רוקן",
-    "courseCanDoListNewerFormat": "די {canDo} רשימה פון דעם קורס איז געראטעוועט געווארן מיט א נייער ווערסיע פון דער אַפּ. דערהייַנטיקט די אַפּ צו זען עס."
+    "courseCanDoListNewerFormat": "די {canDo} רשימה פון דעם קורס איז געראטעוועט געווארן מיט א נייער ווערסיע פון דער אַפּ. דערהייַנטיקט די אַפּ צו זען עס.",
+    "courseNumberLabel": "ווארטן אויף דיר: {count}"
 }

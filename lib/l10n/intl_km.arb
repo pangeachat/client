@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "ស្លាយទី {index} នៃ {count}",
     "welcomePauseSlides": "ផ្អាកស្លាយ",
     "welcomePlaySlides": "ចាក់ស្លាយ",
-    "courseCanDoListNewerFormat": "បញ្ជី {canDo} នៃវគ្គសិក្សានេះត្រូវបានរក្សាទុកជាមួយកម្មវិធីកំណែថ្មីជាង។ សូមអាប់ដេតកម្មវិធីដើម្បីមើលវា។"
+    "courseCanDoListNewerFormat": "បញ្ជី {canDo} នៃវគ្គសិក្សានេះត្រូវបានរក្សាទុកជាមួយកម្មវិធីកំណែថ្មីជាង។ សូមអាប់ដេតកម្មវិធីដើម្បីមើលវា។",
+    "courseNumberLabel": "កំពុងរង់ចាំអ្នក៖ {count}"
 }

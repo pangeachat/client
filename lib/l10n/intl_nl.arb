@@ -10098,5 +10098,6 @@
     "welcomeSlideOfCount": "Dia {index} van {count}",
     "welcomePauseSlides": "Dia's pauzeren",
     "welcomePlaySlides": "Dia's afspelen",
-    "courseCanDoListNewerFormat": "De {canDo}-lijst van deze cursus is opgeslagen met een nieuwere versie van de app. Update de app om deze te bekijken."
+    "courseCanDoListNewerFormat": "De {canDo}-lijst van deze cursus is opgeslagen met een nieuwere versie van de app. Update de app om deze te bekijken.",
+    "courseNumberLabel": "Wachten op jou: {count}"
 }

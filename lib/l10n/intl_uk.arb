@@ -10098,5 +10098,6 @@
     "welcomeSlideOfCount": "Слайд {index} з {count}",
     "welcomePauseSlides": "Призупинити слайди",
     "welcomePlaySlides": "Відтворити слайди",
-    "courseCanDoListNewerFormat": "Список {canDo} цього курсу було збережено в новішій версії програми. Оновіть програму, щоб переглянути його."
+    "courseCanDoListNewerFormat": "Список {canDo} цього курсу було збережено в новішій версії програми. Оновіть програму, щоб переглянути його.",
+    "courseNumberLabel": "Чекає на вас: {count}"
 }

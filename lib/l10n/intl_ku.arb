@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "سلایدی {index} لە {count}",
     "welcomePauseSlides": "ڕاگرتنی سلایدەکان",
     "welcomePlaySlides": "لێدانی سلایدەکان",
-    "courseCanDoListNewerFormat": "لیستی {canDo}ی ئەم خولە بە وەشانی نوێتری ئەپەکە پاشەکەوت کراوە. ئەپەکە نوێ بکەرەوە بۆ بینینی."
+    "courseCanDoListNewerFormat": "لیستی {canDo}ی ئەم خولە بە وەشانی نوێتری ئەپەکە پاشەکەوت کراوە. ئەپەکە نوێ بکەرەوە بۆ بینینی.",
+    "courseNumberLabel": "چاوەڕێتین: {count}"
 }

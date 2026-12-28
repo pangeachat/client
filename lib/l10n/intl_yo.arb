@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Àtúnyẹ̀wò {index} nínú {count}",
     "welcomePauseSlides": "Dúró sí àwọn àtúnyẹ̀wò",
     "welcomePlaySlides": "Ṣiṣẹ́ àwọn àtúnyẹ̀wò",
-    "courseCanDoListNewerFormat": "A ti fi ẹ̀dà tuntun ti app náà fi gba àtòjọ {canDo} ti kọ́ọ̀sì yìí pamọ́. Ṣe ìgbéga app náà láti rí i."
+    "courseCanDoListNewerFormat": "A ti fi ẹ̀dà tuntun ti app náà fi gba àtòjọ {canDo} ti kọ́ọ̀sì yìí pamọ́. Ṣe ìgbéga app náà láti rí i.",
+    "courseNumberLabel": "Nduro de e: {count}"
 }

@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Слайд {index} от {count}",
     "welcomePauseSlides": "Пауза на слайдовете",
     "welcomePlaySlides": "Пусни слайдовете",
-    "courseCanDoListNewerFormat": "Списъкът {canDo} на този курс е запазен с по-нова версия на приложението. Актуализирайте приложението, за да го видите."
+    "courseCanDoListNewerFormat": "Списъкът {canDo} на този курс е запазен с по-нова версия на приложението. Актуализирайте приложението, за да го видите.",
+    "courseNumberLabel": "Чакат те: {count}"
 }

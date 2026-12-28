@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Isilayidi {index} kwangu-{count}",
     "welcomePauseSlides": "Misa isikhashana amaslayidi",
     "welcomePlaySlides": "Dlala amaslayidi",
-    "courseCanDoListNewerFormat": "Uhlu lwe-{canDo} lwalolu hlelo lwagcinwa ngenguqulo entsha yohlelo lokusebenza. Buyekeza uhlelo lokusebenza ukuze ulubone."
+    "courseCanDoListNewerFormat": "Uhlu lwe-{canDo} lwalolu hlelo lwagcinwa ngenguqulo entsha yohlelo lokusebenza. Buyekeza uhlelo lokusebenza ukuze ulubone.",
+    "courseNumberLabel": "Ikulindile: {count}"
 }

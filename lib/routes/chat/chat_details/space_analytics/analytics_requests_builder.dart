@@ -116,24 +116,7 @@ class AnalyticsRequestsBuilderState extends State<AnalyticsRequestsBuilder> {
     if (mounted) setState(() {});
   }
 
-  /// Each requesting admin, with the analytics rooms they asked for, for this
-  /// course. Grouped by user ID — `User ==` also compares room, so the same
-  /// admin asking for several analytics rooms would otherwise be listed once
-  /// per room; the first-seen `User` stands in for display and actions.
-  Map<User, List<Room>> get requests {
-    final Map<String, User> adminsById = {};
-    final Map<String, List<Room>> roomsByAdminId = {};
-    for (final analyticsRoom in widget.room.client.allMyAnalyticsRooms) {
-      for (final admin in analyticsRoom.analyticsRequestsFor(widget.room)) {
-        adminsById.putIfAbsent(admin.id, () => admin);
-        roomsByAdminId.putIfAbsent(admin.id, () => []).add(analyticsRoom);
-      }
-    }
-    return {
-      for (final entry in adminsById.entries)
-        entry.value: roomsByAdminId[entry.key]!,
-    };
-  }
+  Map<User, List<Room>> get requests => widget.room.analyticsRequests;
 
   @override
   Widget build(BuildContext context) => widget.builder(context, requests);

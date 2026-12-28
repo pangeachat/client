@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Ata {index} o le {count}",
     "welcomePauseSlides": "Taofi ata",
     "welcomePlaySlides": "Tā ata",
-    "courseCanDoListNewerFormat": "O le lisi {canDo} o lenei kosi na sefeina i se lomiga fou o le app. Fa'afou le app e va'ai ai."
+    "courseCanDoListNewerFormat": "O le lisi {canDo} o lenei kosi na sefeina i se lomiga fou o le app. Fa'afou le app e va'ai ai.",
+    "courseNumberLabel": "O loʻo faʻatali mo oe: {count}"
 }

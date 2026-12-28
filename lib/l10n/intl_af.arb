@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Skyfie {index} van {count}",
     "welcomePauseSlides": "Onderbreek skyfies",
     "welcomePlaySlides": "Speel skyfies",
-    "courseCanDoListNewerFormat": "Hierdie kursus se {canDo}-lys is met 'n nuwer weergawe van die toepassing gestoor. Dateer die toepassing op om dit te sien."
+    "courseCanDoListNewerFormat": "Hierdie kursus se {canDo}-lys is met 'n nuwer weergawe van die toepassing gestoor. Dateer die toepassing op om dit te sien.",
+    "courseNumberLabel": "Wag vir jou: {count}"
 }

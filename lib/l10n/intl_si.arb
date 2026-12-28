@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "{count}න් {index} වන ස්ලයිඩය",
     "welcomePauseSlides": "ස්ලයිඩ නවත්වන්න",
     "welcomePlaySlides": "ස්ලයිඩ ධාවනය කරන්න",
-    "courseCanDoListNewerFormat": "මෙම පාඨමාලාවේ {canDo} ලැයිස්තුව යෙදුමේ නවතම අනුවාදයකින් සුරැකී ඇත. එය බැලීමට යෙදුම යාවත්කාලීන කරන්න."
+    "courseCanDoListNewerFormat": "මෙම පාඨමාලාවේ {canDo} ලැයිස්තුව යෙදුමේ නවතම අනුවාදයකින් සුරැකී ඇත. එය බැලීමට යෙදුම යාවත්කාලීන කරන්න.",
+    "courseNumberLabel": "ඔබ වෙනුවෙන් බලා සිටී: {count}"
 }

@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Isilayidi {index} se-{count}",
     "welcomePauseSlides": "Misa izilayidi",
     "welcomePlaySlides": "Dlala izilayidi",
-    "courseCanDoListNewerFormat": "Uluhlu lwe-{canDo} lwale khosi lugcinwe ngenguqulelo entsha yale app. Hlaziya i-app ukuze ulibone."
+    "courseCanDoListNewerFormat": "Uluhlu lwe-{canDo} lwale khosi lugcinwe ngenguqulelo entsha yale app. Hlaziya i-app ukuze ulibone.",
+    "courseNumberLabel": "Ikulindile: {count}"
 }

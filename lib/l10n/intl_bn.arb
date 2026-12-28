@@ -10720,5 +10720,6 @@
     "welcomeSlideOfCount": "{count}টির মধ্যে {index} নম্বর স্লাইড",
     "welcomePauseSlides": "স্লাইডগুলি থামাুন",
     "welcomePlaySlides": "স্লাইডগুলি চালান",
-    "courseCanDoListNewerFormat": "এই কোর্সের {canDo} তালিকা অ্যাপের একটি নতুন সংস্করণ দিয়ে সংরক্ষণ করা হয়েছে। এটি দেখতে অ্যাপটি আপডেট করুন।"
+    "courseCanDoListNewerFormat": "এই কোর্সের {canDo} তালিকা অ্যাপের একটি নতুন সংস্করণ দিয়ে সংরক্ষণ করা হয়েছে। এটি দেখতে অ্যাপটি আপডেট করুন।",
+    "courseNumberLabel": "আপনার জন্য অপেক্ষা করছে: {count}"
 }

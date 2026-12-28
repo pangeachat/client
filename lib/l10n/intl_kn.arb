@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "{count} ರಲ್ಲಿ ಸ್ಲೈಡ್ {index}",
     "welcomePauseSlides": "ಸ್ಲೈಡ್‌ಗಳನ್ನು ವಿರಾಮಗೊಳಿಸಿ",
     "welcomePlaySlides": "ಸ್ಲೈಡ್‌ಗಳನ್ನು ಪ್ಲೇ ಮಾಡಿ",
-    "courseCanDoListNewerFormat": "ಈ ಕೋರ್ಸ್‌ನ {canDo} ಪಟ್ಟಿಯನ್ನು ಅಪ್ಲಿಕೇಶನ್‌ನ ಹೊಸ ಆವೃತ್ತಿಯೊಂದಿಗೆ ಉಳಿಸಲಾಗಿದೆ. ಅದನ್ನು ನೋಡಲು ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ನವೀಕರಿಸಿ."
+    "courseCanDoListNewerFormat": "ಈ ಕೋರ್ಸ್‌ನ {canDo} ಪಟ್ಟಿಯನ್ನು ಅಪ್ಲಿಕೇಶನ್‌ನ ಹೊಸ ಆವೃತ್ತಿಯೊಂದಿಗೆ ಉಳಿಸಲಾಗಿದೆ. ಅದನ್ನು ನೋಡಲು ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ನವೀಕರಿಸಿ.",
+    "courseNumberLabel": "ನಿಮಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ: {count}"
 }

@@ -10183,5 +10183,6 @@
     "welcomeSlideOfCount": "Slajd {index} z {count}",
     "welcomePauseSlides": "Wstrzymaj slajdy",
     "welcomePlaySlides": "Odtwórz slajdy",
-    "courseCanDoListNewerFormat": "Lista {canDo} tego kursu została zapisana w nowszej wersji aplikacji. Zaktualizuj aplikację, aby ją zobaczyć."
+    "courseCanDoListNewerFormat": "Lista {canDo} tego kursu została zapisana w nowszej wersji aplikacji. Zaktualizuj aplikację, aby ją zobaczyć.",
+    "courseNumberLabel": "Czeka na Ciebie: {count}"
 }

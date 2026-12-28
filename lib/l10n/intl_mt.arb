@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Slide {index} minn {count}",
     "welcomePauseSlides": "Issospendi s-slides",
     "welcomePlaySlides": "Ilgħab is-slides",
-    "courseCanDoListNewerFormat": "Il-lista ta' {canDo} ta' dan il-kors ġiet salvata b'verżjoni aktar ġdida tal-app. Aġġorna l-app biex taraha."
+    "courseCanDoListNewerFormat": "Il-lista ta' {canDo} ta' dan il-kors ġiet salvata b'verżjoni aktar ġdida tal-app. Aġġorna l-app biex taraha.",
+    "courseNumberLabel": "Qed jistennewk: {count}"
 }

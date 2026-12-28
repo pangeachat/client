@@ -10824,5 +10824,6 @@
     "welcomeSlideOfCount": "Slide-ul {index} din {count}",
     "welcomePauseSlides": "Întrerupe slide-urile",
     "welcomePlaySlides": "Redă slide-urile",
-    "courseCanDoListNewerFormat": "Lista de {canDo} a acestui curs a fost salvată cu o versiune mai nouă a aplicației. Actualizează aplicația pentru a o vedea."
+    "courseCanDoListNewerFormat": "Lista de {canDo} a acestui curs a fost salvată cu o versiune mai nouă a aplicației. Actualizează aplicația pentru a o vedea.",
+    "courseNumberLabel": "Te așteaptă: {count}"
 }

@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Sary {index} amin'ny {count}",
     "welcomePauseSlides": "Ajanony ny sary",
     "welcomePlaySlides": "Alefaso ny sary",
-    "courseCanDoListNewerFormat": "Voatahiry tamin'ny kinova vaovao kokoa an'ny fampiharana ity lisitry ny {canDo} an'ity taranja ity. Havaozy ny fampiharana hahitanao azy."
+    "courseCanDoListNewerFormat": "Voatahiry tamin'ny kinova vaovao kokoa an'ny fampiharana ity lisitry ny {canDo} an'ity taranja ity. Havaozy ny fampiharana hahitanao azy.",
+    "courseNumberLabel": "Miandry anao: {count}"
 }

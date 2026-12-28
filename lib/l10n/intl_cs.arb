@@ -10586,5 +10586,6 @@
     "welcomeSlideOfCount": "Snímek {index} z {count}",
     "welcomePauseSlides": "Pozastavit snímky",
     "welcomePlaySlides": "Přehrát snímky",
-    "courseCanDoListNewerFormat": "Seznam {canDo} tohoto kurzu byl uložen novější verzí aplikace. Aktualizujte aplikaci, abyste jej viděli."
+    "courseCanDoListNewerFormat": "Seznam {canDo} tohoto kurzu byl uložen novější verzí aplikace. Aktualizujte aplikaci, abyste jej viděli.",
+    "courseNumberLabel": "Čeká na vás: {count}"
 }

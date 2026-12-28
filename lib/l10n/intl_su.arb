@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Slide {index} tina {count}",
     "welcomePauseSlides": "Reureuhkeun slide",
     "welcomePlaySlides": "Putar slide",
-    "courseCanDoListNewerFormat": "Daptar {canDo} kursus ieu disimpen ku vérsi aplikasi nu leuwih anyar. Apdet aplikasi pikeun ningali éta."
+    "courseCanDoListNewerFormat": "Daptar {canDo} kursus ieu disimpen ku vérsi aplikasi nu leuwih anyar. Apdet aplikasi pikeun ningali éta.",
+    "courseNumberLabel": "Ngantosan anjeun: {count}"
 }

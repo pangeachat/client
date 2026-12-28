@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Slide {index} na {count}",
     "welcomePauseSlides": "Dakatar da slides",
     "welcomePlaySlides": "Kunna slides",
-    "courseCanDoListNewerFormat": "An adana jerin {canDo} na wannan kwas da sabon sigar manhajar. Sabunta manhajar don ganin sa."
+    "courseCanDoListNewerFormat": "An adana jerin {canDo} na wannan kwas da sabon sigar manhajar. Sabunta manhajar don ganin sa.",
+    "courseNumberLabel": "Jira ka: {count}"
 }

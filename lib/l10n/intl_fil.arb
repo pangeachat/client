@@ -10952,5 +10952,6 @@
     "welcomeSlideOfCount": "Slide {index} sa {count}",
     "welcomePauseSlides": "I-pause ang mga slide",
     "welcomePlaySlides": "I-play ang mga slide",
-    "courseCanDoListNewerFormat": "Ang listahan ng {canDo} ng kursong ito ay na-save gamit ang mas bagong bersyon ng app. I-update ang app para makita ito."
+    "courseCanDoListNewerFormat": "Ang listahan ng {canDo} ng kursong ito ay na-save gamit ang mas bagong bersyon ng app. I-update ang app para makita ito.",
+    "courseNumberLabel": "Naghihintay sa iyo: {count}"
 }

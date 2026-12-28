@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "{count}টাৰ ভিতৰত {index} নং স্লাইড",
     "welcomePauseSlides": "স্লাইডসমূহ বিৰতি দিয়ক",
     "welcomePlaySlides": "স্লাইডসমূহ চলাওক",
-    "courseCanDoListNewerFormat": "এই পাঠ্যক্ৰমৰ {canDo} তালিকাটো এপৰ এটা নতুন সংস্কৰণৰ সৈতে সংৰক্ষণ কৰা হৈছিল। ইয়াক চাবলৈ এপটো আপডে'ট কৰক।"
+    "courseCanDoListNewerFormat": "এই পাঠ্যক্ৰমৰ {canDo} তালিকাটো এপৰ এটা নতুন সংস্কৰণৰ সৈতে সংৰক্ষণ কৰা হৈছিল। ইয়াক চাবলৈ এপটো আপডে'ট কৰক।",
+    "courseNumberLabel": "আপোনাৰ বাবে অপেক্ষা কৰি আছে: {count}"
 }

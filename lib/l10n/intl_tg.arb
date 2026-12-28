@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Слайд {index} аз {count}",
     "welcomePauseSlides": "Слайдҳоро таваққуф кунед",
     "welcomePlaySlides": "Слайдҳоро навозед",
-    "courseCanDoListNewerFormat": "Рӯйхати {canDo}-и ин курс бо версияи навтари барнома захира шудааст. Барои дидани он барномаро навсозӣ кунед."
+    "courseCanDoListNewerFormat": "Рӯйхати {canDo}-и ин курс бо версияи навтари барнома захира шудааст. Барои дидани он барномаро навсозӣ кунед.",
+    "courseNumberLabel": "Шуморо интизорем: {count}"
 }

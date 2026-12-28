@@ -10724,5 +10724,6 @@
     "welcomeSlideOfCount": "Slide {index} de {count}",
     "welcomePauseSlides": "Pausar slides",
     "welcomePlaySlides": "Luder slides",
-    "courseCanDoListNewerFormat": "Sábháladh liosta {canDo} an chúrsa seo le leagan níos nuaí den aip. Nuashonraigh an aip chun é a fheiceáil."
+    "courseCanDoListNewerFormat": "Sábháladh liosta {canDo} an chúrsa seo le leagan níos nuaí den aip. Nuashonraigh an aip chun é a fheiceáil.",
+    "courseNumberLabel": "Atendent te: {count}"
 }

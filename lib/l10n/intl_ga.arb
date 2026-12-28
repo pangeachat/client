@@ -10109,5 +10109,6 @@
     "welcomeSlideOfCount": "Sleamhnán {index} de {count}",
     "welcomePauseSlides": "Cuir na sleamhnáin ar sos",
     "welcomePlaySlides": "Seinn na sleamhnáin",
-    "courseCanDoListNewerFormat": "Sábháladh liosta {canDo} an chúrsa seo le leagan níos nuaí den aip. Nuashonraigh an aip chun é a fheiceáil."
+    "courseCanDoListNewerFormat": "Sábháladh liosta {canDo} an chúrsa seo le leagan níos nuaí den aip. Nuashonraigh an aip chun é a fheiceáil.",
+    "courseNumberLabel": "Ag fanacht leat: {count}"
 }

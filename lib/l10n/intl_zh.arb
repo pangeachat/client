@@ -10098,5 +10098,6 @@
     "welcomeSlideOfCount": "幻灯片 {index} / {count}",
     "welcomePauseSlides": "暂停幻灯片",
     "welcomePlaySlides": "播放幻灯片",
-    "courseCanDoListNewerFormat": "本课程的“{canDo}”列表是用较新版本的应用程序保存的。请更新应用程序以查看。"
+    "courseCanDoListNewerFormat": "本课程的“{canDo}”列表是用较新版本的应用程序保存的。请更新应用程序以查看。",
+    "courseNumberLabel": "等你来：{count}"
 }

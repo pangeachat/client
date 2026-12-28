@@ -10171,5 +10171,6 @@
     "welcomeSlideOfCount": "Slide {index} dari {count}",
     "welcomePauseSlides": "Jeda slide",
     "welcomePlaySlides": "Putar slide",
-    "courseCanDoListNewerFormat": "Daftar {canDo} kursus ini disimpan dengan versi aplikasi yang lebih baru. Perbarui aplikasi untuk melihatnya."
+    "courseCanDoListNewerFormat": "Daftar {canDo} kursus ini disimpan dengan versi aplikasi yang lebih baru. Perbarui aplikasi untuk melihatnya.",
+    "courseNumberLabel": "Menunggu Anda: {count}"
 }

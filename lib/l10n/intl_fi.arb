@@ -10135,5 +10135,6 @@
     "welcomeSlideOfCount": "Dia {index}/{count}",
     "welcomePauseSlides": "Keskeytä diat",
     "welcomePlaySlides": "Toista diat",
-    "courseCanDoListNewerFormat": "Tämän kurssin {canDo}-lista tallennettiin sovelluksen uudemmalla versiolla. Päivitä sovellus nähdäksesi sen."
+    "courseCanDoListNewerFormat": "Tämän kurssin {canDo}-lista tallennettiin sovelluksen uudemmalla versiolla. Päivitä sovellus nähdäksesi sen.",
+    "courseNumberLabel": "Odottaa sinua: {count}"
 }

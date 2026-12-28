@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "د {count} څخه {index} سلایډ",
     "welcomePauseSlides": "سلایډونه ودروئ",
     "welcomePlaySlides": "سلایډونه پلی کړئ",
-    "courseCanDoListNewerFormat": "د دې کورس {canDo} لیست د اپلیکیشن په نوې نسخه کې خوندي شوی دی. د لیدلو لپاره اپلیکیشن تازه کړئ."
+    "courseCanDoListNewerFormat": "د دې کورس {canDo} لیست د اپلیکیشن په نوې نسخه کې خوندي شوی دی. د لیدلو لپاره اپلیکیشن تازه کړئ.",
+    "courseNumberLabel": "ستاسو په تمه: {count}"
 }

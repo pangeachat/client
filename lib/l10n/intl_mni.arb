@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "ꯁ꯭ꯂꯥꯏꯗ {count}ꯒꯤ {index}",
     "welcomePauseSlides": "ꯁ꯭ꯂꯥꯏꯗꯁꯤꯡ ꯂꯦꯞꯊꯅꯕ",
     "welcomePlaySlides": "ꯁ꯭ꯂꯥꯏꯗꯁꯤꯡ ꯆꯠꯍꯟꯕ",
-    "courseCanDoListNewerFormat": "असीगी कोर्सकी {canDo} लिस्त असी एपकी अनौबा भर्जन अमदा सेभ तौरे। उबा ङम्नबा एप असी अपडेट तौ।"
+    "courseCanDoListNewerFormat": "असीगी कोर्सकी {canDo} लिस्त असी एपकी अनौबा भर्जन अमदा सेभ तौरे। उबा ङम्नबा एप असी अपडेट तौ।",
+    "courseNumberLabel": "নঙবু ঙাইদুনা লৈরি: {count}"
 }

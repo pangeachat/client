@@ -11037,5 +11037,6 @@
     "welcomeSlideOfCount": "Snímka {index} z {count}",
     "welcomePauseSlides": "Pozastaviť snímky",
     "welcomePlaySlides": "Prehrať snímky",
-    "courseCanDoListNewerFormat": "Zoznam {canDo} tohto kurzu bol uložený v novšej verzii aplikácie. Aktualizujte aplikáciu, aby ste ho videli."
+    "courseCanDoListNewerFormat": "Zoznam {canDo} tohto kurzu bol uložený v novšej verzii aplikácie. Aktualizujte aplikáciu, aby ste ho videli.",
+    "courseNumberLabel": "Čaká na vás: {count}"
 }

@@ -10225,5 +10225,6 @@
     "welcomeSlideOfCount": "Diapositiva {index} de {count}",
     "welcomePauseSlides": "Pausa les diapositives",
     "welcomePlaySlides": "Reprodueix les diapositives",
-    "courseCanDoListNewerFormat": "La llista de {canDo} d'aquest curs es va desar amb una versió més recent de l'aplicació. Actualitza l'aplicació per veure-la."
+    "courseCanDoListNewerFormat": "La llista de {canDo} d'aquest curs es va desar amb una versió més recent de l'aplicació. Actualitza l'aplicació per veure-la.",
+    "courseNumberLabel": "T'esperen: {count}"
 }

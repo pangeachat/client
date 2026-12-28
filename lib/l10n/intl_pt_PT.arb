@@ -11009,5 +11009,6 @@
     "welcomeSlideOfCount": "Slide {index} de {count}",
     "welcomePauseSlides": "Pausar slides",
     "welcomePlaySlides": "Reproduzir slides",
-    "courseCanDoListNewerFormat": "A lista de {canDo} deste curso foi guardada com uma versão mais recente da aplicação. Atualize a aplicação para a ver."
+    "courseCanDoListNewerFormat": "A lista de {canDo} deste curso foi guardada com uma versão mais recente da aplicação. Atualize a aplicação para a ver.",
+    "courseNumberLabel": "À sua espera: {count}"
 }

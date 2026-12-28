@@ -10610,5 +10610,6 @@
     "welcomeSlideOfCount": "Bild {index} av {count}",
     "welcomePauseSlides": "Pausa bilder",
     "welcomePlaySlides": "Spela upp bilder",
-    "courseCanDoListNewerFormat": "Den här kursens {canDo}-lista sparades med en nyare version av appen. Uppdatera appen för att se den."
+    "courseCanDoListNewerFormat": "Den här kursens {canDo}-lista sparades med en nyare version av appen. Uppdatera appen för att se den.",
+    "courseNumberLabel": "Väntar på dig: {count}"
 }

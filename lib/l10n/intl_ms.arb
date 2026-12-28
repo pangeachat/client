@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Slaid {index} daripada {count}",
     "welcomePauseSlides": "Jeda slaid",
     "welcomePlaySlides": "Mainkan slaid",
-    "courseCanDoListNewerFormat": "Senarai {canDo} kursus ini telah disimpan dengan versi aplikasi yang lebih baharu. Kemas kini aplikasi untuk melihatnya."
+    "courseCanDoListNewerFormat": "Senarai {canDo} kursus ini telah disimpan dengan versi aplikasi yang lebih baharu. Kemas kini aplikasi untuk melihatnya.",
+    "courseNumberLabel": "Menanti anda: {count}"
 }

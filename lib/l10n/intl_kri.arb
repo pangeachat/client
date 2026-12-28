@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Slide {index} pan {count}",
     "welcomePauseSlides": "Stop di slides",
     "welcomePlaySlides": "Play di slides",
-    "courseCanDoListNewerFormat": "Dis kos in {canDo} lis bin sev wit wan nyuwan veshon pan di ap. Apdet di ap fɔ si am."
+    "courseCanDoListNewerFormat": "Dis kos in {canDo} lis bin sev wit wan nyuwan veshon pan di ap. Apdet di ap fɔ si am.",
+    "courseNumberLabel": "De wet fɔ yu: {count}"
 }

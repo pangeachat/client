@@ -10401,5 +10401,6 @@
     "welcomeSlideOfCount": "شريحة {index} من {count}",
     "welcomePauseSlides": "إيقاف الشرائح مؤقتًا",
     "welcomePlaySlides": "تشغيل الشرائح",
-    "courseCanDoListNewerFormat": "تم حفظ قائمة {canDo} لهذه الدورة باستخدام إصدار أحدث من التطبيق. حدّث التطبيق لرؤيتها."
+    "courseCanDoListNewerFormat": "تم حفظ قائمة {canDo} لهذه الدورة باستخدام إصدار أحدث من التطبيق. حدّث التطبيق لرؤيتها.",
+    "courseNumberLabel": "في انتظارك: {count}"
 }

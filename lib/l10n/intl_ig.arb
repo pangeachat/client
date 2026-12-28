@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Slide {index} n'ime {count}",
     "welcomePauseSlides": "Kwụsị slide",
     "welcomePlaySlides": "Kpọọ slide",
-    "courseCanDoListNewerFormat": "Echekwara ndepụta {canDo} nke nkuzi a na ụdị ngwa ọhụrụ. Melite ngwa ahụ ka ị hụ ya."
+    "courseCanDoListNewerFormat": "Echekwara ndepụta {canDo} nke nkuzi a na ụdị ngwa ọhụrụ. Melite ngwa ahụ ka ị hụ ya.",
+    "courseNumberLabel": "Na-eche gị: {count}"
 }

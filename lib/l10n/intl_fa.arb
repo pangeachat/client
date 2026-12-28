@@ -10186,5 +10186,6 @@
     "welcomeSlideOfCount": "اسلاید {index} از {count}",
     "welcomePauseSlides": "مکث اسلایدها",
     "welcomePlaySlides": "پخش اسلایدها",
-    "courseCanDoListNewerFormat": "لیست {canDo} این دوره با نسخه جدیدتری از برنامه ذخیره شده است. برای مشاهده آن، برنامه را به‌روزرسانی کنید."
+    "courseCanDoListNewerFormat": "لیست {canDo} این دوره با نسخه جدیدتری از برنامه ذخیره شده است. برای مشاهده آن، برنامه را به‌روزرسانی کنید.",
+    "courseNumberLabel": "در انتظار شما: {count}"
 }

@@ -7528,5 +7528,14 @@
                 "type": "String"
             }
         }
+    },
+    "courseNumberLabel": "Waiting for you: {count}",
+    "@courseNumberLabel": {
+        "description": "Screen reader label for the numbered badge on a course's picture. count is how many things in that course wait for the learner's answer: pings to join a session, an invitation, and requests.",
+        "placeholders": {
+            "count": {
+                "type": "String"
+            }
+        }
     }
 }

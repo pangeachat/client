@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "ສະໄລ້ {index} ຈາກ {count}",
     "welcomePauseSlides": "ຢຸດສະໄລ້",
     "welcomePlaySlides": "ຫຼິ້ນສະໄລ້",
-    "courseCanDoListNewerFormat": "ລາຍການ {canDo} ຂອງຫຼັກສູດນີ້ຖືກບັນທຶກດ້ວຍແອັບເວີຊັນໃໝ່ກວ່າ. ອັບເດດແອັບເພື່ອເບິ່ງມັນ."
+    "courseCanDoListNewerFormat": "ລາຍການ {canDo} ຂອງຫຼັກສູດນີ້ຖືກບັນທຶກດ້ວຍແອັບເວີຊັນໃໝ່ກວ່າ. ອັບເດດແອັບເພື່ອເບິ່ງມັນ.",
+    "courseNumberLabel": "ກຳລັງລໍຖ້າທ່ານ: {count}"
 }

@@ -11037,5 +11037,6 @@
     "welcomeSlideOfCount": "Diapozitiv {index} od {count}",
     "welcomePauseSlides": "Zaustavi diapozitive",
     "welcomePlaySlides": "Predvajaj diapozitive",
-    "courseCanDoListNewerFormat": "Seznam {canDo} tega tečaja je bil shranjen z novejšo različico aplikacije. Posodobite aplikacijo, da si ga ogledate."
+    "courseCanDoListNewerFormat": "Seznam {canDo} tega tečaja je bil shranjen z novejšo različico aplikacije. Posodobite aplikacijo, da si ga ogledate.",
+    "courseNumberLabel": "Čaka vas: {count}"
 }

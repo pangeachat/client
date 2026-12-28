@@ -10450,5 +10450,6 @@
     "welcomeSlideOfCount": "Diapositive {index} sur {count}",
     "welcomePauseSlides": "Mettre les diapositives en pause",
     "welcomePlaySlides": "Lancer les diapositives",
-    "courseCanDoListNewerFormat": "La liste {canDo} de ce cours a été enregistrée avec une version plus récente de l'application. Mettez à jour l'application pour la voir."
+    "courseCanDoListNewerFormat": "La liste {canDo} de ce cours a été enregistrée avec une version plus récente de l'application. Mettez à jour l'application pour la voir.",
+    "courseNumberLabel": "En attente : {count}"
 }

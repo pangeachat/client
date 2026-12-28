@@ -8,6 +8,8 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/features/attention_badges/course_number_badge.dart';
+import 'package:fluffychat/features/attention_badges/course_number_builder.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/dm_invite/dm_invite_ferry_consumer.dart';
 import 'package:fluffychat/features/navigation/app_section.dart';
@@ -27,14 +29,11 @@ import 'package:fluffychat/features/student_invitations/pending_claims_consumer.
 import 'package:fluffychat/features/subscription/pro_gift/pro_gift_announcer.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/course_avatar.dart';
-import 'package:fluffychat/pangea/common/widgets/invited_course_badge.dart';
 import 'package:fluffychat/pangea/extensions/friend_dm_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/extensions/unread_rooms_client_extension.dart';
 import 'package:fluffychat/pangea/spaces/client_spaces_extension.dart';
 import 'package:fluffychat/pangea/spaces/course_role_filter.dart';
-import 'package:fluffychat/pangea/spaces/knocking_users_badge.dart';
-import 'package:fluffychat/pangea/spaces/knocking_users_builder.dart';
 import 'package:fluffychat/routes/chat_list/dm_list_tile.dart';
 import 'package:fluffychat/routes/chat_list/friend_dm_prompt.dart';
 import 'package:fluffychat/routes/courses/add_course_options.dart';
@@ -1190,17 +1189,16 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
                       clearRight: true,
                     ),
             ),
-            // The same all-chats unread badge the web rail's Chats item wears
-            // (navigation_rail.dart): identical top-level-chats filter, identical
-            // sync-driven rebuild — so the two tabs can't disagree (#8129).
+            // The same unread badge the web rail's Chats item wears
+            // (navigation_rail.dart): every unread chat, in a course or not,
+            // on the same sync-driven rebuild — so the two tabs can't disagree
+            // (#8129).
             chatsBadgeBuilder: (child) => StreamBuilder(
               stream: client.onSync.stream
                   .where((s) => s.hasRoomUpdate)
                   .rateLimit(const Duration(seconds: 1)),
               builder: (context, _) => UnreadRoomsBadge(
-                rooms: client.unreadRooms
-                    .where((room) => room.firstSpaceParent == null)
-                    .toList(),
+                rooms: client.unreadRooms,
                 // Sits at the icon's corner with the web rail's proportions: the
                 // rail badge covers ~30% of its 41px icon, so over this 24px icon
                 // the badge must ride further up-and-out — at (4,4) it covered
@@ -1211,26 +1209,31 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
                 child: child,
               ),
             ),
-            // The same gold envelope the invited course's own avatar wears in the
-            // hub list, on the tab that opens it: a pending invitation is
-            // otherwise invisible until the learner opens the Courses hub (#8190).
-            // Same invited-space predicate as `sortedCourses`, so the badge shows
-            // exactly when the hub has an invited course to show.
+            // The number of every course the bar gives no slot of its own,
+            // an invited course included: what waits there is otherwise
+            // invisible until the learner opens the Courses hub (#8190). Same
+            // list as the hub, so the badge has a course behind it there.
             coursesBadgeBuilder: (child) => StreamBuilder(
               stream: client.onSync.stream
                   .where((s) => s.hasRoomUpdate)
                   .rateLimit(const Duration(seconds: 1)),
-              builder: (context, _) =>
-                  client.rooms.any(
-                    (r) => r.isSpace && r.membership == Membership.invite,
-                  )
-                  ? InvitedCourseBadge(
-                      // The unread badge's position on the sibling Chats tab —
-                      // both ride the corner of a 24px rail icon.
-                      position: BadgePosition.topEnd(top: -1, end: -1),
-                      child: child,
+              builder: (context, _) => CourseNumberSumBuilder(
+                courses: client
+                    .sortedCourses(l10n)
+                    .where(
+                      (course) =>
+                          course.id != shortcutCourse?.id &&
+                          course.id != second?.id,
                     )
-                  : child,
+                    .toList(),
+                builder: (context, number) => CourseNumberBadge(
+                  number: number,
+                  // The unread badge's position on the sibling Chats tab —
+                  // both ride the corner of a 24px rail icon.
+                  position: BadgePosition.topEnd(top: -1, end: -1),
+                  child: child,
+                ),
+              ),
             ),
             onSectionTap: (section) => context.go(switch (section) {
               // World is home: clear every panel and reveal the full map.
@@ -1454,34 +1457,25 @@ String courseBarFingerprint(
   if (client.hasCourseInvite) 'invited',
 ].join('#');
 
-/// A course's avatar in a phone-bar slot, with the same knock badge the web
-/// rail's course avatar wears: the builder loads the member list (admins only)
-/// and rebuilds on member changes, so the red "!" appears while users are
-/// knocking and clears when the admin accepts/denies (#8139).
+/// A course's avatar in a phone-bar slot, with the course's number the web
+/// rail's course avatar wears.
 class _CourseSlotAvatar extends StatelessWidget {
   final Room course;
 
   const _CourseSlotAvatar({required this.course});
 
   @override
-  Widget build(BuildContext context) => KnockingUsersBuilder(
-    room: course,
-    builder: (context, knockingUsers) {
-      final avatar = CourseAvatar(
-        avatar: course.avatar,
-        courseId: course.coursePlan?.uuid,
-        displayname: course.getLocalizedDisplayname(
-          MatrixLocals(L10n.of(context)),
-        ),
-        size: 32,
-      );
-      return knockingUsers.isEmpty
-          ? avatar
-          : KnockingUsersBadge(
-              position: BadgePosition.topEnd(top: -5, end: -7),
-              child: avatar,
-            );
-    },
+  Widget build(BuildContext context) => CourseNumberBuilder(
+    course: course,
+    builder: (context, number) => CourseAvatar(
+      avatar: course.avatar,
+      courseId: course.coursePlan?.uuid,
+      displayname: course.getLocalizedDisplayname(
+        MatrixLocals(L10n.of(context)),
+      ),
+      size: 32,
+      number: number,
+    ),
   );
 }
 

@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Sleamhnag {index} de {count}",
     "welcomePauseSlides": "Stad na sleamhnagan",
     "welcomePlaySlides": "Cluich na sleamhnagan",
-    "courseCanDoListNewerFormat": "Chaidh liosta {canDo} a’ chùrsa seo a shàbhaladh le tionndadh nas ùire den aplacaid. Ùraich an aplacaid gus fhaicinn."
+    "courseCanDoListNewerFormat": "Chaidh liosta {canDo} a’ chùrsa seo a shàbhaladh le tionndadh nas ùire den aplacaid. Ùraich an aplacaid gus fhaicinn.",
+    "courseNumberLabel": "A' feitheamh ort: {count}"
 }

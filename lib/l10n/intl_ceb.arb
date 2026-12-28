@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Slide {index} sa {count}",
     "welcomePauseSlides": "I-pause ang mga slide",
     "welcomePlaySlides": "I-play ang mga slide",
-    "courseCanDoListNewerFormat": "Ang {canDo} list sa kini nga kurso na-save gamit ang mas bag-ong bersyon sa app. I-update ang app aron makita kini."
+    "courseCanDoListNewerFormat": "Ang {canDo} list sa kini nga kurso na-save gamit ang mas bag-ong bersyon sa app. I-update ang app aron makita kini.",
+    "courseNumberLabel": "Naghuwat nimo: {count}"
 }

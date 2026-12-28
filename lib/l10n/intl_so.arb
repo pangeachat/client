@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Slide {index} ee {count}",
     "welcomePauseSlides": "Jooji slides",
     "welcomePlaySlides": "Ciyaar slides",
-    "courseCanDoListNewerFormat": "Liiska {canDo} ee koorsadan waxa lagu kaydiyay nooc ka cusub abka. Cusboonaysii abka si aad u aragto."
+    "courseCanDoListNewerFormat": "Liiska {canDo} ee koorsadan waxa lagu kaydiyay nooc ka cusub abka. Cusboonaysii abka si aad u aragto.",
+    "courseNumberLabel": "Ku sugaya: {count}"
 }

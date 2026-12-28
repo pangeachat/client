@@ -10967,5 +10967,6 @@
     "welcomeSlideOfCount": "Διαφάνεια {index} από {count}",
     "welcomePauseSlides": "Παύση διαφανειών",
     "welcomePlaySlides": "Αναπαραγωγή διαφανειών",
-    "courseCanDoListNewerFormat": "Η λίστα {canDo} αυτού του μαθήματος αποθηκεύτηκε με νεότερη έκδοση της εφαρμογής. Ενημερώστε την εφαρμογή για να τη δείτε."
+    "courseCanDoListNewerFormat": "Η λίστα {canDo} αυτού του μαθήματος αποθηκεύτηκε με νεότερη έκδοση της εφαρμογής. Ενημερώστε την εφαρμογή για να τη δείτε.",
+    "courseNumberLabel": "Σε περιμένουν: {count}"
 }

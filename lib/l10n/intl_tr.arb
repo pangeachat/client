@@ -10396,5 +10396,6 @@
     "welcomeSlideOfCount": "{count} slayttan {index}. slayt",
     "welcomePauseSlides": "Slaytları duraklat",
     "welcomePlaySlides": "Slaytları oynat",
-    "courseCanDoListNewerFormat": "Bu kursun {canDo} listesi uygulamanın daha yeni bir sürümüyle kaydedildi. Görmek için uygulamayı güncelleyin."
+    "courseCanDoListNewerFormat": "Bu kursun {canDo} listesi uygulamanın daha yeni bir sürümüyle kaydedildi. Görmek için uygulamayı güncelleyin.",
+    "courseNumberLabel": "Seni bekliyor: {count}"
 }

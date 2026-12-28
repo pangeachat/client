@@ -10098,5 +10098,6 @@
     "welcomeSlideOfCount": "Slaids {index} no {count}",
     "welcomePauseSlides": "Apturēt slaidus",
     "welcomePlaySlides": "Atskaņot slaidus",
-    "courseCanDoListNewerFormat": "Šī kursa {canDo} saraksts tika saglabāts ar jaunāku lietotnes versiju. Atjauniniet lietotni, lai to redzētu."
+    "courseCanDoListNewerFormat": "Šī kursa {canDo} saraksts tika saglabāts ar jaunāku lietotnes versiju. Atjauniniet lietotni, lai to redzētu.",
+    "courseNumberLabel": "Gaida tevi: {count}"
 }

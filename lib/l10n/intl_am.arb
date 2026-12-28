@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "ስላይድ {index} ከ {count}",
     "welcomePauseSlides": "ስላይዶችን አቁም",
     "welcomePlaySlides": "ስላይዶችን አጫውት",
-    "courseCanDoListNewerFormat": "የዚህ ኮርስ {canDo} ዝርዝር በአዲስ የመተግበሪያው ስሪት ተቀምጧል። ለማየት መተግበሪያውን ያዘምኑ።"
+    "courseCanDoListNewerFormat": "የዚህ ኮርስ {canDo} ዝርዝር በአዲስ የመተግበሪያው ስሪት ተቀምጧል። ለማየት መተግበሪያውን ያዘምኑ።",
+    "courseNumberLabel": "እርስዎን በመጠበቅ ላይ: {count}"
 }

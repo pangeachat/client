@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "ਸਲਾਈਡ {index} ਵਿੱਚੋਂ {count}",
     "welcomePauseSlides": "ਸਲਾਈਡਾਂ ਰੋਕੋ",
     "welcomePlaySlides": "ਸਲਾਈਡਾਂ ਚਲਾਓ",
-    "courseCanDoListNewerFormat": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਐਪ ਦੇ ਨਵੇਂ ਵਰਜ਼ਨ ਨਾਲ ਸੇਵ ਕੀਤੀ ਗਈ ਸੀ। ਇਸਨੂੰ ਦੇਖਣ ਲਈ ਐਪ ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ।"
+    "courseCanDoListNewerFormat": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਐਪ ਦੇ ਨਵੇਂ ਵਰਜ਼ਨ ਨਾਲ ਸੇਵ ਕੀਤੀ ਗਈ ਸੀ। ਇਸਨੂੰ ਦੇਖਣ ਲਈ ਐਪ ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ।",
+    "courseNumberLabel": "ਤੁਹਾਡਾ ਇੰਤਜ਼ਾਰ ਹੈ: {count}"
 }

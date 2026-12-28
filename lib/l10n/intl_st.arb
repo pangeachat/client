@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Slide {index} ho {count}",
     "welcomePauseSlides": "Emisa li-slide",
     "welcomePlaySlides": "Bapala li-slide",
-    "courseCanDoListNewerFormat": "Lenane la {canDo} la thupelo ena le bolokiloe ka mofuta o mocha oa sesebelisoa. Ntlafatsa sesebelisoa ho le bona."
+    "courseCanDoListNewerFormat": "Lenane la {canDo} la thupelo ena le bolokiloe ka mofuta o mocha oa sesebelisoa. Ntlafatsa sesebelisoa ho le bona.",
+    "courseNumberLabel": "E o emetse: {count}"
 }

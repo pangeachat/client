@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "{count} نىڭ {index} سىلايدى",
     "welcomePauseSlides": "سىلايدلارنى توختات",
     "welcomePlaySlides": "سىلايدلارنى قوي",
-    "courseCanDoListNewerFormat": "بۇ دەرسلىكنىڭ {canDo} تىزىملىكى ئەپنىڭ يېڭى نەشرىدە ساقلانغان. كۆرۈش ئۈچۈن ئەپنى يېڭىلاڭ."
+    "courseCanDoListNewerFormat": "بۇ دەرسلىكنىڭ {canDo} تىزىملىكى ئەپنىڭ يېڭى نەشرىدە ساقلانغان. كۆرۈش ئۈچۈن ئەپنى يېڭىلاڭ.",
+    "courseNumberLabel": "سىزنى ساقلاۋاتىدۇ: {count}"
 }

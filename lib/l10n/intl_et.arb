@@ -10095,5 +10095,6 @@
     "welcomeSlideOfCount": "Slaid {index} / {count}",
     "welcomePauseSlides": "Peata slaidid",
     "welcomePlaySlides": "Esita slaidid",
-    "courseCanDoListNewerFormat": "Selle kursuse {canDo} loend salvestati rakenduse uuema versiooniga. Uuendage rakendust, et seda näha."
+    "courseCanDoListNewerFormat": "Selle kursuse {canDo} loend salvestati rakenduse uuema versiooniga. Uuendage rakendust, et seda näha.",
+    "courseNumberLabel": "Ootab sind: {count}"
 }

@@ -2748,5 +2748,6 @@
     "welcomeSlideOfCount": "Sllajdi {index} nga {count}",
     "welcomePauseSlides": "Ndalo sllajdet",
     "welcomePlaySlides": "Luaj sllajdet",
-    "courseCanDoListNewerFormat": "Lista {canDo} e këtij kursi u ruajt me një version më të ri të aplikacionit. Përditësoni aplikacionin për ta parë."
+    "courseCanDoListNewerFormat": "Lista {canDo} e këtij kursi u ruajt me një version më të ri të aplikacionit. Përditësoni aplikacionin për ta parë.",
+    "courseNumberLabel": "Në pritje për ty: {count}"
 }

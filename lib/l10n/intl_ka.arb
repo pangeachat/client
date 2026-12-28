@@ -10992,5 +10992,6 @@
     "welcomeSlideOfCount": "სლაიდი {index} / {count}",
     "welcomePauseSlides": "სლაიდების დაპაუზება",
     "welcomePlaySlides": "სლაიდების დაკვრა",
-    "courseCanDoListNewerFormat": "ამ კურსის {canDo} სია შენახულია აპის უფრო ახალი ვერსიით. განაახლეთ აპი მის სანახავად."
+    "courseCanDoListNewerFormat": "ამ კურსის {canDo} სია შენახულია აპის უფრო ახალი ვერსიით. განაახლეთ აპი მის სანახავად.",
+    "courseNumberLabel": "გელოდებათ: {count}"
 }

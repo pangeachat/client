@@ -14,10 +14,9 @@ class AddCourseTile extends StatelessWidget {
   final VoidCallback? onTap;
   final bool expanded;
 
-  /// Someone is knocking on this course and the viewer is an admin who can act
-  /// on it — the avatar wears the red "!" badge, outranking the course-ping
-  /// bell. Supplied by [AddCourseTileList], which watches the member list.
-  final bool hasKnockingUsers;
+  /// The course's number, shown on the avatar: how many things wait in the
+  /// course. Supplied by [AddCourseTileListItem], which watches the course.
+  final int courseNumber;
 
   /// Max title lines before ellipsizing. The course preview's minimized header
   /// passes 1 — a wrapped title can overflow the short sheet (#7826).
@@ -33,7 +32,7 @@ class AddCourseTile extends StatelessWidget {
     required this.content,
     this.onTap,
     this.expanded = false,
-    this.hasKnockingUsers = false,
+    this.courseNumber = 0,
     this.titleMaxLines = 2,
     this.rovingId,
   });
@@ -44,8 +43,6 @@ class AddCourseTile extends StatelessWidget {
     final courseId = content.courseId;
     final members = content.members;
     final invited = content.invited ?? false;
-    final unreadCoursePingEvent = content.unreadCoursePingEvent;
-    final unreadRooms = content.unreadRooms;
     final title = content.title(L10n.of(context));
     final expandedContent = content.expandedContent;
 
@@ -57,13 +54,15 @@ class AddCourseTile extends StatelessWidget {
         ? '$title, ${L10n.of(context).countParticipants(members)}'
         : title;
 
-    // The Admin label and the knock badge sit inside the tile's own labeled
-    // button node, so their state rides the tile label as well — the same way
-    // `invited` does — rather than relying on the nested node being announced.
+    // The Admin label and the course's number sit inside the tile's own
+    // labeled button node, so their state rides the tile label as well — the
+    // same way `invited` does — rather than relying on the nested node being
+    // announced. An invited tile already says so, and its number says no more.
     final label = [
       courseLabel,
       if (content.isAdmin) L10n.of(context).admin,
-      if (hasKnockingUsers) L10n.of(context).aUserIsKnocking,
+      if (courseNumber > 0 && !invited)
+        L10n.of(context).courseNumberLabel('$courseNumber'),
     ].join(', ');
 
     final Widget? chips = invited
@@ -112,10 +111,7 @@ class AddCourseTile extends StatelessWidget {
                       courseId: content.courseId,
                       displayname: title,
                       size: 48.0,
-                      unreadCoursePingEvent: unreadCoursePingEvent,
-                      unreadRooms: unreadRooms,
-                      invite: invited,
-                      hasKnockingUsers: hasKnockingUsers,
+                      number: courseNumber,
                     ),
                     Expanded(
                       child: Column(

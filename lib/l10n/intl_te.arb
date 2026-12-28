@@ -11042,5 +11042,6 @@
     "welcomeSlideOfCount": "{count}లో {index}వ స్లయిడ్",
     "welcomePauseSlides": "స్లయిడ్‌లను పాజ్ చేయండి",
     "welcomePlaySlides": "స్లయిడ్‌లను ప్లే చేయండి",
-    "courseCanDoListNewerFormat": "ఈ కోర్సు యొక్క {canDo} జాబితా యాప్ యొక్క కొత్త వెర్షన్‌తో సేవ్ చేయబడింది. దాన్ని చూడటానికి యాప్‌ను అప్‌డేట్ చేయండి."
+    "courseCanDoListNewerFormat": "ఈ కోర్సు యొక్క {canDo} జాబితా యాప్ యొక్క కొత్త వెర్షన్‌తో సేవ్ చేయబడింది. దాన్ని చూడటానికి యాప్‌ను అప్‌డేట్ చేయండి.",
+    "courseNumberLabel": "మీ కోసం వేచి ఉంది: {count}"
 }

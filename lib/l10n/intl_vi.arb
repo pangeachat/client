@@ -7449,5 +7449,6 @@
     "welcomeSlideOfCount": "Trang trình bày {index} trên {count}",
     "welcomePauseSlides": "Tạm dừng trang trình bày",
     "welcomePlaySlides": "Phát trang trình bày",
-    "courseCanDoListNewerFormat": "Danh sách {canDo} của khóa học này đã được lưu bằng phiên bản ứng dụng mới hơn. Vui lòng cập nhật ứng dụng để xem."
+    "courseCanDoListNewerFormat": "Danh sách {canDo} của khóa học này đã được lưu bằng phiên bản ứng dụng mới hơn. Vui lòng cập nhật ứng dụng để xem.",
+    "courseNumberLabel": "Đang chờ bạn: {count}"
 }
