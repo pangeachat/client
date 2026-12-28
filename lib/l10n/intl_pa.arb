@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-24 19:15:12.065280",
+    "@@last_modified": "2026-12-28 14:13:50.899832",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2744,5 +2744,7 @@
     "emailLoadErrorTitle": "ਅਸੀਂ ਤੁਹਾਡੀਆਂ ਈਮੇਲ ਸੈਟਿੰਗਾਂ ਨੂੰ ਲੋਡ ਨਹੀਂ ਕਰ ਸਕੇ",
     "emailLoadErrorBody": "ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "writingAssistanceChoicesDescription": "ਪੈਂਜੀਆ ਚੈਟ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਨੂੰ ਠੀਕ ਜਾਂ ਅਨੁਵਾਦ ਨਹੀਂ ਕਰਦੀ। ਇਹ ਤੁਹਾਨੂੰ ਵਿਕਲਪ ਦਿੰਦੀ ਹੈ। ਕੁਝ ਸਹੀ ਹਨ ਅਤੇ ਕੁਝ ਗਲਤ ਹਨ, ਅਤੇ ਕਈ ਵਾਰ ਇੱਕ ਤੋਂ ਵੱਧ ਸਹੀ ਹੁੰਦੇ ਹਨ।",
-    "translatingLabel": "ਅਨੁਵਾਦ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…"
+    "translatingLabel": "ਅਨੁਵਾਦ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…",
+    "goalHint": "ਸੰਕੇਤ",
+    "goalProgress": "ਟੀਚੇ ਦੀ ਪ੍ਰਗਤੀ"
 }

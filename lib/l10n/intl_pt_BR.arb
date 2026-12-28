@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-24 19:15:12.285495",
+    "@@last_modified": "2026-12-28 14:13:51.133675",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10094,5 +10094,7 @@
     "emailLoadErrorTitle": "Não foi possível carregar suas configurações de e-mail",
     "emailLoadErrorBody": "Verifique sua conexão e tente novamente.",
     "writingAssistanceChoicesDescription": "O Pangea Chat não apenas corrige ou traduz sua mensagem. Ele oferece opções. Algumas estão certas e outras erradas, e às vezes mais de uma está certa.",
-    "translatingLabel": "Traduzindo…"
+    "translatingLabel": "Traduzindo…",
+    "goalHint": "Dica",
+    "goalProgress": "Progresso da meta"
 }

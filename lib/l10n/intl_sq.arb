@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-24 19:15:23.251870",
+    "@@last_modified": "2026-12-28 14:13:52.713084",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2744,5 +2744,7 @@
     "emailLoadErrorTitle": "Nuk mundëm të ngarkonim cilësimet tuaja të emailit",
     "emailLoadErrorBody": "Kontrolloni lidhjen tuaj dhe provoni përsëri.",
     "writingAssistanceChoicesDescription": "Pangea Chat nuk e korrigjon apo përkthen mesazhin tuaj. Ai ju jep zgjedhje. Disa janë të sakta dhe disa janë të gabuara, dhe ndonjëherë më shumë se një është e saktë.",
-    "translatingLabel": "Po përkthehet…"
+    "translatingLabel": "Po përkthehet…",
+    "goalHint": "Sugjerim",
+    "goalProgress": "Progresi i qëllimit"
 }

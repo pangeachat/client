@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-24 19:15:08.545830",
+    "@@last_modified": "2026-12-28 14:13:44.430694",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10446,5 +10446,7 @@
     "emailLoadErrorTitle": "Nous n'avons pas pu charger vos paramètres d'e-mail",
     "emailLoadErrorBody": "Vérifiez votre connexion et réessayez.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne se contente pas de corriger ou de traduire votre message. Il vous offre des choix. Certains sont corrects, d'autres non, et parfois plusieurs sont corrects.",
-    "translatingLabel": "Traduction en cours…"
+    "translatingLabel": "Traduction en cours…",
+    "goalHint": "Indice",
+    "goalProgress": "Progression de l'objectif"
 }

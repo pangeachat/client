@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-24 19:15:15.352557",
+    "@@last_modified": "2026-12-28 14:13:54.670985",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10392,5 +10392,7 @@
     "emailLoadErrorTitle": "E-posta ayarlarınızı yükleyemedik",
     "emailLoadErrorBody": "Bağlantınızı kontrol edin ve tekrar deneyin.",
     "writingAssistanceChoicesDescription": "Pangea Chat mesajınızı sadece düzeltmez veya çevirmez. Size seçenekler sunar. Bazıları doğru, bazıları yanlış ve bazen birden fazlası doğrudur.",
-    "translatingLabel": "Çevriliyor…"
+    "translatingLabel": "Çevriliyor…",
+    "goalHint": "İpucu",
+    "goalProgress": "Hedef ilerlemesi"
 }

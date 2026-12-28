@@ -7,6 +7,7 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
+import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/active_suggestion_model.dart';
@@ -26,6 +27,9 @@ class OrchestratorController {
     _setOrchestratorOutputSubscription();
     _setGoalCompletionSubscription();
     _setInitialSuggestion();
+    // After an app restart the plan lands later than the chat opens, and no
+    // room state event says so: read the hint again when it does.
+    ActivityPlanRepo.instance.addListener(_readHint);
     _readHint();
   }
 
@@ -46,7 +50,25 @@ class OrchestratorController {
   /// goal has no progress, or the learner's part is over.
   final ValueNotifier<String> hint = ValueNotifier('');
 
+  /// Ticks when the room's awards or progress change, for what shows them
+  /// and does not otherwise rebuild: the header's diamonds and the open goal
+  /// list.
+  final ValueNotifier<int> awardedGoalsVersion = ValueNotifier(0);
+
+  bool _disposed = false;
+
+  /// Whether the hint strip opens for [hint]: only for the goal the header
+  /// shows. While an earned goal is still being celebrated the next goal's
+  /// hint waits, so the header and the message bar never name different
+  /// goals.
+  static bool hintShows({
+    required String hint,
+    required String? shownGoalId,
+    required String? currentGoalId,
+  }) => hint.isNotEmpty && shownGoalId == currentGoalId;
+
   void _readHint() {
+    if (_disposed) return;
     final goal = room.hasCompletedRole ? null : room.currentGoal;
     hint.value = hintOf(goal == null ? null : room.ownGoalProgress(goal));
   }
@@ -65,6 +87,9 @@ class OrchestratorController {
   void dispose() {
     _orchestratorOutputSubscription.cancel();
     _goalCompletionSubscription.cancel();
+    _disposed = true;
+    ActivityPlanRepo.instance.removeListener(_readHint);
+    awardedGoalsVersion.dispose();
     suggestionStream.close();
     goalCompletionStream.close();
     hint.dispose();
@@ -231,6 +256,7 @@ class OrchestratorController {
           // A role taken or a part finished changes the goal as well.
           _readHint();
           if (s.state.type == PangeaEventTypes.orchestratorAwardedGoals) {
+            awardedGoalsVersion.value++;
             _onGoalCompletionEvent();
           }
         });

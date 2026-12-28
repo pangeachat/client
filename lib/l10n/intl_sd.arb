@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-24 19:15:12.773192",
+    "@@last_modified": "2026-12-28 14:13:52.052213",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2744,5 +2744,7 @@
     "emailLoadErrorTitle": "اسان توهان جي اي ميل سيٽنگون لوڊ نه ڪري سگهياسين",
     "emailLoadErrorBody": "پنهنجو ڪنيڪشن چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.",
     "writingAssistanceChoicesDescription": "پنگيا چيٽ صرف توهان جي پيغام کي درست يا ترجمو نٿو ڪري. اهو توهان کي چونڊون ڏئي ٿو. ڪجهه صحيح آهن ۽ ڪجهه غلط آهن، ۽ ڪڏهن ڪڏهن هڪ کان وڌيڪ صحيح آهن.",
-    "translatingLabel": "ترجمو ٿي رهيو آهي…"
+    "translatingLabel": "ترجمو ٿي رهيو آهي…",
+    "goalHint": "اشارو",
+    "goalProgress": "مقصد جي ترقي"
 }

@@ -72,6 +72,22 @@ void main() {
     expect(OrchestratorController.hintOf(null), '');
   });
 
+  test('a hint opens only for the goal the header shows', () {
+    bool shows(String hint, String? shown, String? current) =>
+        OrchestratorController.hintShows(
+          hint: hint,
+          shownGoalId: shown,
+          currentGoalId: current,
+        );
+
+    expect(shows('Say why.', 'g2', 'g2'), isTrue);
+    // Goal 1 is still being celebrated in the header: goal 2's hint waits.
+    expect(shows('Say why.', 'g1', 'g2'), isFalse);
+    // The plan has not loaded, so the header shows no goal yet.
+    expect(shows('Say why.', null, 'g2'), isFalse);
+    expect(shows('', 'g2', 'g2'), isFalse);
+  });
+
   group('the hint strip', () {
     Future<void> pump(
       WidgetTester tester,
@@ -116,6 +132,29 @@ void main() {
       open.value = true;
       await tester.pumpAndSettle();
       expect(tester.getSize(strip).height, greaterThan(0));
+    });
+
+    testWidgets('a long hint is shown whole, never cut short', (tester) async {
+      final open = ValueNotifier(true);
+      final hint = ValueNotifier(
+        List.filled(12, 'Say which day and time suits you.').join(' '),
+      );
+      addTearDown(open.dispose);
+      addTearDown(hint.dispose);
+      tester.view.physicalSize = const Size(320, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await pump(tester, open, hint);
+      await tester.pumpAndSettle();
+
+      final text = tester.widget<RichText>(
+        find.descendant(
+          of: find.byKey(const ValueKey('goal-hint-text')),
+          matching: find.byType(RichText),
+        ),
+      );
+      expect(text.maxLines, isNull);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('a new hint replaces the text, and is announced', (

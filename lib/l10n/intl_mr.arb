@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-24 19:15:22.422846",
+    "@@last_modified": "2026-12-28 14:13:49.302675",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2744,5 +2744,7 @@
     "emailLoadErrorTitle": "आम्ही तुमची ईमेल सेटिंग्ज लोड करू शकलो नाही",
     "emailLoadErrorBody": "तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
     "writingAssistanceChoicesDescription": "पँजिया चॅट तुमच्या संदेशात फक्त दुरुस्ती किंवा भाषांतर करत नाही. ते तुम्हाला पर्याय देते. काही बरोबर आहेत आणि काही चुकीचे आहेत, आणि काहीवेळा एकापेक्षा जास्त पर्याय बरोबर असतात.",
-    "translatingLabel": "भाषांतर करत आहे…"
+    "translatingLabel": "भाषांतर करत आहे…",
+    "goalHint": "इशारा",
+    "goalProgress": "ध्येय प्रगती"
 }

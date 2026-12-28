@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-24 19:15:13.638510",
+    "@@last_modified": "2026-12-28 14:13:54.667332",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2744,5 +2744,7 @@
     "emailLoadErrorTitle": "Hatigoni kurodha marongero ako e-email",
     "emailLoadErrorBody": "Tarisa kubatana kwako woedza zvakare.",
     "writingAssistanceChoicesDescription": "Pangea Chat haingogadzirise kana kushandura meseji yako. Inokupa sarudzo. Dzimwe dzakarurama uye dzimwe dzakakanganisa, uye dzimwe nguva dzinopfuura imwe chete dzinenge dzakarurama.",
-    "translatingLabel": "Kuturikira…"
+    "translatingLabel": "Kuturikira…",
+    "goalHint": "Zano",
+    "goalProgress": "Kufambira mberi kwechinangwa"
 }

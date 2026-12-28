@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-24 19:15:16.212575",
+    "@@last_modified": "2026-12-28 14:13:55.263841",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2744,5 +2744,7 @@
     "emailLoadErrorTitle": "ہم آپ کی ای میل کی ترتیبات لوڈ نہیں کر سکے",
     "emailLoadErrorBody": "اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
     "writingAssistanceChoicesDescription": "Pangea Chat صرف آپ کے پیغام کو درست یا ترجمہ نہیں کرتا۔ یہ آپ کو انتخاب دیتا ہے۔ کچھ صحیح ہیں اور کچھ غلط، اور کبھی کبھی ایک سے زیادہ صحیح ہوتے ہیں۔",
-    "translatingLabel": "ترجمہ ہو رہا ہے…"
+    "translatingLabel": "ترجمہ ہو رہا ہے…",
+    "goalHint": "اشارہ",
+    "goalProgress": "مقصد کی پیشرفت"
 }

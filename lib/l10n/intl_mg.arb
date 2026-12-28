@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-24 19:15:11.113974",
+    "@@last_modified": "2026-12-28 14:13:48.582366",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2744,5 +2744,7 @@
     "emailLoadErrorTitle": "Tsy afaka nampiditra ny firafitry ny mailakao izahay",
     "emailLoadErrorBody": "Hamarino ny fifandraisanao ary andramo indray.",
     "writingAssistanceChoicesDescription": "Tsy manitsy na mandika ny hafatrao fotsiny i Pangea Chat. Manome safidy anao izy. Misy marina ary misy diso, ary indraindray mihoatra ny iray no marina.",
-    "translatingLabel": "Mandika teny…"
+    "translatingLabel": "Mandika teny…",
+    "goalHint": "Torohevitra",
+    "goalProgress": "Fandrosoan'ny tanjona"
 }

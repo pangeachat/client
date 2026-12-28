@@ -162,6 +162,26 @@ void main() {
     expect(fills.where((f) => f > 0), [moreOrLessEquals(0.4)]);
   });
 
+  testWidgets('each goal row belongs to its participant, so picking another '
+      'participant never reads as a goal being earned', (tester) async {
+    final room = session();
+    await pump(tester, [goals(room, 'r1', testSessionUserId)]);
+    final own = tester
+        .widgetList<GoalStatusWidget>(find.byType(GoalStatusWidget))
+        .map((w) => w.key)
+        .toSet();
+
+    await pump(tester, [goals(room, 'r2', otherId)]);
+    final theirs = tester
+        .widgetList<GoalStatusWidget>(find.byType(GoalStatusWidget))
+        .map((w) => w.key)
+        .toSet();
+
+    expect(own, isNot(contains(null)));
+    expect(theirs, isNot(contains(null)));
+    expect(own.intersection(theirs), isEmpty);
+  });
+
   testWidgets('another player\'s card shows their goals and no XP', (
     tester,
   ) async {

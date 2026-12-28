@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -34,10 +35,14 @@ class _FakeUpdateService implements AnalyticsUpdateService {
   /// What [addGoalRecords] answers: whether the records are now held.
   bool holds = true;
 
+  /// When set, a write waits for it, as a slow one would.
+  Completer<void>? writing;
+
   @override
   Future<bool> addGoalRecords(List<GoalRecord> records, String language) async {
     expect(language, 'es');
     goalRecords.add(records);
+    await writing?.future;
     return holds;
   }
 
@@ -156,6 +161,52 @@ void main() {
 
     return updates.progressChecks;
   }
+
+  test('a goal awarded while another is being written is recorded once that '
+      'write settles', () async {
+    final client = await getTestClient(name: 'autosave-goal-during-write');
+    addTearDown(client.dispose);
+    final updates = _FakeUpdateService()..writing = Completer<void>();
+    final service = ActivityAutoSaveService(
+      client: client,
+      analyticsService: _FakeAnalyticsService(updates),
+    );
+    addTearDown(service.dispose);
+    final room = activitySessionRoom(
+      client,
+      roles: {'r1': ActivityRoleModel(id: 'r1', userId: userId, role: 'Fan')},
+      saved: {'goal_xp': 100},
+    );
+    client.rooms.add(room);
+    await service.start();
+    await pumpEventQueue();
+
+    void award(List<String> goals) => room.setState(
+      activitySessionStateEvent(
+        room,
+        type: PangeaEventTypes.orchestratorAwardedGoals,
+        content: OrchestratorAwardedGoals(awards: {'r1': goals}).toJson(),
+        originServerTs: DateTime.utc(2026, 12, 28, 13, goals.length),
+      ),
+    );
+    List<String?> recorded() => [
+      for (final record in updates.goalRecords.expand((records) => records))
+        record.id,
+    ];
+
+    award(['slug-1']);
+    await pumpEventQueue();
+    award(['slug-1', 'slug-2']);
+    await pumpEventQueue();
+    expect(recorded(), ['goal:$testSessionRoomId:slug-1']);
+
+    updates.writing!.complete();
+    await pumpEventQueue();
+    expect(recorded(), [
+      'goal:$testSessionRoomId:slug-1',
+      'goal:$testSessionRoomId:slug-2',
+    ]);
+  });
 
   test('a goal awarded on a saved session recounts course progress', () async {
     expect(await progressChecksAfterAward(saved: true), 1);

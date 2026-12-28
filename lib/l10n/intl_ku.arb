@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-24 19:15:10.694807",
+    "@@last_modified": "2026-12-28 14:13:47.858804",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2744,5 +2744,7 @@
     "emailLoadErrorTitle": "نەمانتوانی ڕێکخستنەکانی ئیمەیڵەکەت باربکەین",
     "emailLoadErrorBody": "پەیوەندییەکەت بپشکنە و دووبارە هەوڵبدەوە.",
     "writingAssistanceChoicesDescription": "Pangea Chat تەنها پەیامەکەت ڕاست ناکاتەوە یان وەرناگێڕێت. بژاردەت پێدەدات. هەندێکیان ڕاستن و هەندێکیان هەڵەن، و هەندێکجاریش زیاتر لە یەکێکیان ڕاستە.",
-    "translatingLabel": "وەردەگێڕدرێت…"
+    "translatingLabel": "وەردەگێڕدرێت…",
+    "goalHint": "ئاماژە",
+    "goalProgress": "پێشکەوتنی ئامانج"
 }

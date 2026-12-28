@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-24 19:15:12.321212",
+    "@@last_modified": "2026-12-28 14:13:50.602207",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10179,5 +10179,7 @@
     "emailLoadErrorTitle": "Nie udało nam się załadować Twoich ustawień e-mail",
     "emailLoadErrorBody": "Sprawdź połączenie i spróbuj ponownie.",
     "writingAssistanceChoicesDescription": "Pangea Chat nie tylko poprawia ani tłumaczy Twojej wiadomości. Daje Ci wybór. Niektóre są poprawne, a niektóre błędne, a czasami więcej niż jedna jest poprawna.",
-    "translatingLabel": "Tłumaczenie…"
+    "translatingLabel": "Tłumaczenie…",
+    "goalHint": "Wskazówka",
+    "goalProgress": "Postęp celu"
 }

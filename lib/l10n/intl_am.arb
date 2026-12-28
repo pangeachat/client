@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-24 19:15:07.328765",
+    "@@last_modified": "2026-12-28 14:13:43.547481",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2744,5 +2744,7 @@
     "emailLoadErrorTitle": "የኢሜይል ቅንብሮችዎን መጫን አልቻልንም",
     "emailLoadErrorBody": "ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",
     "writingAssistanceChoicesDescription": "ፓንጋያ ቻት መልዕክትዎን አያርምም ወይም አይተረጉምም ብቻ። ምርጫዎችን ይሰጥዎታል። አንዳንዶቹ ትክክል ናቸው አንዳንዶቹ ደግሞ ስህተት ናቸው፣ እና አንዳንድ ጊዜ ከአንድ በላይ ትክክል ናቸው።",
-    "translatingLabel": "በመተርጎም ላይ…"
+    "translatingLabel": "በመተርጎም ላይ…",
+    "goalHint": "ፍንጭ",
+    "goalProgress": "የግብ ሂደት"
 }

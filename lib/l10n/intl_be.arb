@@ -3496,7 +3496,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-24 19:15:07.321044",
+    "@@last_modified": "2026-12-28 14:13:43.043925",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10108,5 +10108,7 @@
     "emailLoadErrorTitle": "Не ўдалося загрузіць вашыя налады электроннай пошты",
     "emailLoadErrorBody": "Праверце злучэнне і паспрабуйце яшчэ раз.",
     "writingAssistanceChoicesDescription": "Pangea Chat не проста выпраўляе або перакладае ваша паведамленне. Ён дае вам выбар. Некаторыя з іх правільныя, а некаторыя няправільныя, а часам правільных некалькі.",
-    "translatingLabel": "Перакладаецца…"
+    "translatingLabel": "Перакладаецца…",
+    "goalHint": "Падказка",
+    "goalProgress": "Прагрэс мэты"
 }

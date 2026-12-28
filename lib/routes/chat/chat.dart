@@ -84,6 +84,7 @@ import 'package:fluffychat/routes/chat/calls/chat_call_host.dart';
 import 'package:fluffychat/routes/chat/chat_view.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/filling_goal_diamond.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/goal_star_animation.dart';
+import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_controller.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_output.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/orchestrator_room_extension.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/suggestion_card.dart';
@@ -915,7 +916,6 @@ class ChatController extends State<ChatPageWithRoom>
   /// awarded at the summary or during a call, or judged on someone else's
   /// message) there is no burst: the diamond and the session XP still show
   /// it.
-
   void _burstGoalXp(Set<ActivityRoleGoal> goals) {
     if (_celebrateGoalAtDiamond) {
       if (!GoalHeaderSessionXp.shows(room)) return;
@@ -1177,6 +1177,8 @@ class ChatController extends State<ChatPageWithRoom>
     activeGoalNotifier.addListener(
       () => activityController.goalTextExpanded.value = false,
     );
+    // The next goal's hint waits for the header to move on to that goal.
+    activeGoalNotifier.addListener(_onGoalHint);
 
     // Re-fetch the localized activity plan once on session open. The plan cache
     // keys on the canonical version, which a re-translation does NOT bump, so a
@@ -3464,8 +3466,11 @@ class ChatController extends State<ChatPageWithRoom>
   /// A hint that has just arrived opens by itself; put away, it stays away
   /// until the orchestrator writes another.
   void _onGoalHint() {
-    goalHintOpen.value =
-        choreographer.orchestratorController.hint.value.isNotEmpty;
+    goalHintOpen.value = OrchestratorController.hintShows(
+      hint: choreographer.orchestratorController.hint.value,
+      shownGoalId: activeGoalNotifier.value?.id,
+      currentGoalId: room.currentGoal?.id,
+    );
   }
 
   Future<void> onManualWritingAssistance() =>
@@ -3479,6 +3484,13 @@ class ChatController extends State<ChatPageWithRoom>
     bool autosend = false,
     String? feedback,
   }) async {
+    // Nothing to check in an empty composer: the lightbulb only opens and
+    // closes the hint, so no language warning comes first.
+    if (choreographer.assistanceState == AssistanceStateEnum.hinting) {
+      if (manual) goalHintOpen.value = !goalHintOpen.value;
+      return;
+    }
+
     if (shouldShowLanguageMismatchPopupByActivity) {
       return showLanguageMismatchPopup(manual: manual, autosend: autosend);
     }
@@ -3519,14 +3531,6 @@ class ChatController extends State<ChatPageWithRoom>
     }
 
     if (assistanceState == AssistanceStateEnum.fetching) {
-      return;
-    }
-
-    // Nothing to check in an empty composer: the lightbulb only opens and
-    // closes the hint.
-    if (assistanceState == AssistanceStateEnum.hinting) {
-      if (!manual) return;
-      goalHintOpen.value = !goalHintOpen.value;
       return;
     }
 

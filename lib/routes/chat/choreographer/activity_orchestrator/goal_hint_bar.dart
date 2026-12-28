@@ -125,10 +125,6 @@ class _GoalHintBarState extends State<GoalHintBar>
                             ),
                           ],
                         ),
-                        // A hint is one short sentence; a long one must not take
-                        // the screen from the chat.
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ),

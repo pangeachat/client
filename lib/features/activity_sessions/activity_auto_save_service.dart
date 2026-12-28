@@ -117,6 +117,9 @@ class ActivityAutoSaveService {
   /// The rooms a write of goal records is under way for.
   final Set<String> _recordingGoalsIn = {};
 
+  /// The rooms whose awards or progress changed while such a write ran.
+  final Set<String> _goalsChangedDuringWrite = {};
+
   /// Files and unfiles the learner's discussion seats ([DiscussionRecord]).
   late final DiscussionRecord _discussionRecord = DiscussionRecord(
     file: analyticsService.updateService.sendActivityAnalytics,
@@ -264,7 +267,12 @@ class ActivityAutoSaveService {
   /// not recorded then: its plan had not loaded, the learner was on another
   /// language, or a write for the room was under way.
   Future<void> _recordGoals(Room room) async {
-    if (_disposed || _recordingGoalsIn.contains(room.id)) return;
+    if (_disposed) return;
+    if (_recordingGoalsIn.contains(room.id)) {
+      // What changed during the write is paid once it settles.
+      _goalsChangedDuringWrite.add(room.id);
+      return;
+    }
     final language = room.activityPlan?.req.targetLanguage.split('-').first;
     if (language == null) return;
     // Before the first await: a part is what is owed less what is held, so a
@@ -296,6 +304,9 @@ class ActivityAutoSaveService {
     } finally {
       if (!recorded) _recordedGoals.removeAll(ids);
       _recordingGoalsIn.remove(room.id);
+      if (_goalsChangedDuringWrite.remove(room.id)) {
+        unawaited(_recordGoals(room));
+      }
     }
   }
 

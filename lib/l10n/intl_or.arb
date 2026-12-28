@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-24 19:15:23.883029",
+    "@@last_modified": "2026-12-28 14:13:50.810545",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2744,5 +2744,7 @@
     "emailLoadErrorTitle": "ଆମେ ଆପଣଙ୍କ ଇମେଲ୍ ସେଟିଙ୍ଗ୍ ଲୋଡ୍ କରିପାରିଲୁ ନାହିଁ",
     "emailLoadErrorBody": "ଆପଣଙ୍କ ସଂଯୋଗ ଯାଞ୍ଚ କରନ୍ତୁ ଏବଂ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
     "writingAssistanceChoicesDescription": "Pangea Chat କେବଳ ଆପଣଙ୍କ ବାର୍ତ୍ତାକୁ ସଂଶୋଧନ କିମ୍ବା ଅନୁବାଦ କରେ ନାହିଁ। ଏହା ଆପଣଙ୍କୁ ବିକଳ୍ପ ଦେଇଥାଏ। କିଛି ଠିକ୍ ଏବଂ କିଛି ଭୁଲ୍, ଏବଂ ବେଳେବେଳେ ଏକାଧିକ ଠିକ୍ ହୋଇଥାଏ।",
-    "translatingLabel": "ଅନୁବାଦ କରାଯାଉଛି…"
+    "translatingLabel": "ଅନୁବାଦ କରାଯାଉଛି…",
+    "goalHint": "ସୂଚନା",
+    "goalProgress": "ଲକ୍ଷ୍ୟ ଅଗ୍ରଗତି"
 }
