@@ -4,6 +4,7 @@ import 'package:shimmer/shimmer.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
+import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_star_row.dart';
 import 'package:fluffychat/routes/courses/course_objectives/rounded_mark.dart';
@@ -115,9 +116,9 @@ class ObjectiveStar extends StatelessWidget {
           message: item.statement,
           child: onTap == null
               ? slot
-              : InkWell(
-                  onTap: onTap,
-                  customBorder: const CircleBorder(),
+              : FocusRingTapTarget(
+                  onTap: onTap!,
+                  shape: const CircleBorder(),
                   child: slot,
                 ),
         ),

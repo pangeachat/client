@@ -43,7 +43,7 @@ class CourseOverview extends StatefulWidget {
   /// shows every row in the list (#8578).
   final List<ButtonDetails> moreButtons;
 
-  /// Opens the invite flow — the Participants section header's action.
+  /// Opens the invite flow, from the More section's first row.
   final VoidCallback onInvite;
 
   /// The section from the course token to scroll to, or null for the page top.

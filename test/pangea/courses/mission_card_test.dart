@@ -2,6 +2,7 @@ import 'dart:ui' show Tristate;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shimmer/shimmer.dart';
@@ -266,6 +267,67 @@ void main() {
     await tester.tap(noteIcon);
     await tester.pumpAndSettle();
     expect(find.text('Lesson 6'), findsNothing);
+  });
+
+  testWidgets('stepping by keyboard keeps focus on the arrow and closes the '
+      'note', (tester) async {
+    var step = 1;
+    late StateSetter restep;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: true),
+          child: child!,
+        ),
+        home: Scaffold(
+          body: StatefulBuilder(
+            builder: (context, setState) {
+              restep = setState;
+              return MissionCard(
+                group: QuestObjectiveGroup(
+                  objective: LearningObjective(
+                    id: 'lo-$step',
+                    objective: 'Can-Do $step.',
+                  ),
+                  activities: group.activities,
+                  // The same words each week must not hold the note open.
+                  pacing: const MissionPacing(note: 'Read the chapter'),
+                ),
+                onPrevious: () {},
+                onNext: () => restep(() => step++),
+                progress: null,
+                onPlay: () {},
+                playLabel: 'Next activity',
+                onPractice: null,
+              );
+            },
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Details'));
+    await tester.pumpAndSettle();
+    expect(find.text('Read the chapter'), findsOneWidget);
+
+    Focus.of(
+      tester.element(
+        find.byWidgetPredicate(
+          (w) => w is RoundedMark && w.shape == RoundedMarkShape.forward,
+        ),
+      ),
+    ).requestFocus();
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.text('Can-Do 2.'), findsOneWidget);
+    expect(find.text('Read the chapter'), findsNothing);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.text('Can-Do 3.'), findsOneWidget);
   });
 
   testWidgets('no note, no note icon', (tester) async {

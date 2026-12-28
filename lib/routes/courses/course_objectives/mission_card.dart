@@ -118,8 +118,7 @@ class MissionCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _StatementAndNote(
-          // Another Can-Do's note starts closed.
-          key: ValueKey(group.objective.id),
+          objectiveId: group.objective.id,
           statement: statement,
           onPrevious: onPrevious,
           onNext: onNext,
@@ -192,6 +191,7 @@ class MissionCard extends StatelessWidget {
 /// so the note takes a line only when the learner asks for it. The full
 /// course plan shows every note.
 class _StatementAndNote extends StatefulWidget {
+  final String objectiveId;
   final Widget statement;
   final VoidCallback? onPrevious;
   final VoidCallback? onNext;
@@ -200,7 +200,7 @@ class _StatementAndNote extends StatefulWidget {
   final String? note;
 
   const _StatementAndNote({
-    super.key,
+    required this.objectiveId,
     required this.statement,
     required this.onPrevious,
     required this.onNext,
@@ -215,6 +215,14 @@ class _StatementAndNote extends StatefulWidget {
 
 class _StatementAndNoteState extends State<_StatementAndNote> {
   bool _open = false;
+
+  @override
+  void didUpdateWidget(_StatementAndNote oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Another Can-Do's note starts closed. Not a key on the id: that would
+    // rebuild the arrows and drop the keyboard focus from the one pressed.
+    if (oldWidget.objectiveId != widget.objectiveId) _open = false;
+  }
 
   @override
   Widget build(BuildContext context) {
