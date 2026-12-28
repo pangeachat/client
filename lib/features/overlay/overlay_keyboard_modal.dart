@@ -89,7 +89,7 @@ class _OverlayKeyboardModalState extends State<OverlayKeyboardModal>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _route = ModalRoute.of(context);
+    if (widget.holdsFocusInRoute) _route = ModalRoute.of(context);
   }
 
   void _holdFocusInRoute() {

@@ -158,6 +158,8 @@ void main() {
     final behindFocusNode = FocusNode(debugLabel: 'behind');
     OkCancelResult? result;
 
+    tearDownAll(behindFocusNode.dispose);
+
     Future<void> openDialog(WidgetTester tester) async {
       result = null;
       await tester.pumpWidget(
