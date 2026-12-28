@@ -294,8 +294,8 @@ extension CoursePlanRoomExtension on Room {
   /// Writes the course's own Can-Do list from [outline]: each Can-Do with this
   /// space's pins, else the plan's selection, with the plan's notes
   /// ([CourseMissionsEvent.snapshotOf]). A revision above the old list's lets
-  /// open surfaces refresh. Matrix refuses the write below power level 100, so
-  /// callers write it only as an admin.
+  /// open surfaces refresh. Callers write it only as an admin: a new course
+  /// takes it from nobody else.
   Future<void> _writeCanDoList(
     QuestOutline outline, {
     required String questId,

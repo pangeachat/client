@@ -272,9 +272,9 @@ class CourseListRules {
   static const none = CourseListRules();
 
   /// A course's rules from its `pangea.course_missions` state [content]: null
-  /// or empty when the course has none. Who sent it is not checked: Matrix
-  /// lets only a course admin send one, and it stays the course's list when
-  /// that admin is no longer one (client#10313).
+  /// or empty when the course has none. Who sent it is not checked: a new
+  /// course takes one only from an admin (`default_power_level.dart`), and it
+  /// stays the course's list when they are no longer one (client#10313).
   factory CourseListRules.ofCourse(Object? content) {
     if (content == null || content is Map && content.isEmpty) {
       return const CourseListRules.unreadable(CourseListProblem.missing);
