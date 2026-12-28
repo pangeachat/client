@@ -123,7 +123,6 @@ const KEYS = {
   mute: 'callMute',
   ret: 'callReturn',
   busy: 'callFailedBusy',
-  recordingNotice: 'callTranscriptSharedNotice',
   transcriptLink: 'callTranscriptOpen',
 };
 

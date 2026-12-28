@@ -3702,7 +3702,6 @@
     "callUnmute": "Unmute",
     "callCameraOn": "Turn camera on",
     "callCameraOff": "Turn camera off",
-    "callTranscriptSharedNotice": "This call is transcribed and saved. You and the other person can read it afterwards.",
     "callNoMicrophone": "They cannot hear you: your microphone did not start",
     "callIncoming": "Incoming call",
     "callAnswer": "Answer",
@@ -6860,10 +6859,6 @@
                 "type": "String"
             }
         }
-    },
-    "activityCallRecordingNotice": "This call is transcribed and saved in the activity. Everyone in the activity, including teachers, can read it and listen to it.",
-    "@activityCallRecordingNotice": {
-        "description": "Recording notice on the call screen for a call played for an activity."
     },
     "activityCallSaving": "Saving your call and checking your goals",
     "@activityCallSaving": {

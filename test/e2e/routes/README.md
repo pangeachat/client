@@ -25,7 +25,7 @@ pass: a route exits 0 only when every check it asked passed.
 | r13_voice_both_noisy | acoustic | voice | both | noise + music under both voices (#3356) |
 | r14_voice_es_l1l2 / r15_voice_fr_l1l2 | language | voice | both | en->es / en->fr learner speaking L2 and L1 (#3351, #3382) |
 
-What each asserts, where it applies: the recording notice; a loading state on
+What each asserts, where it applies: a loading state on
 the transcript screen right after the call (#8808); each person's turns under
 their own name when anyone is subscribed (#8792); punctuation (#9303); a saved
 recording from both people and ONE complete full-call recording that decodes,

@@ -12,6 +12,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/goal_header_constants.dart';
+import 'package:fluffychat/routes/chat/calls/active_call.dart';
 import 'package:fluffychat/routes/chat/calls/call_capture.dart';
 import 'package:fluffychat/routes/chat/calls/call_media.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
@@ -63,6 +64,57 @@ class _NullSink implements CallAudioSink {
   // Discards do not change that: they were set aside on purpose, so they are
   // not outstanding work.
   Future<bool> close() async => true;
+}
+
+/// A call that is up, with its clock running: what the panel reads of one,
+/// which a session with no server never reaches.
+class _LiveCall extends ChangeNotifier implements CallSession {
+  _LiveCall(this.room);
+
+  @override
+  final matrix.Room room;
+  @override
+  CallStage get stage => CallStage.connected;
+  @override
+  bool get hadPeer => true;
+  @override
+  final DateTime callStartedAt = DateTime.now().subtract(
+    const Duration(minutes: 2, seconds: 2),
+  );
+  @override
+  bool get isOver => false;
+  @override
+  bool get isFailed => false;
+  @override
+  bool get wasDeclined => false;
+  @override
+  bool get movedToOtherDevice => false;
+  @override
+  bool get peerWasBusy => false;
+  @override
+  bool get microphoneRefused => false;
+  @override
+  bool get isReconnecting => false;
+  @override
+  bool get peerReconnecting => false;
+  @override
+  bool get peerMuted => false;
+  @override
+  bool get mediaHeld => false;
+  @override
+  bool get muted => false;
+  @override
+  bool get cameraOn => false;
+  @override
+  bool get fullscreen => false;
+  @override
+  bool get showingSummary => false;
+  @override
+  List<CallVideoFeed> videoFeeds() => const [];
+
+  /// Null for the rest the panel reads: no activity, prompt or known peer.
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
 }
 
 void main() {
@@ -223,6 +275,38 @@ void main() {
     });
   }
 
+  // The clock belongs to the whole call, so it is in the panel's corner; only
+  // words about the call sit with the person on it.
+  for (final size in const [Size(360, 740), Size(667, 320), Size(820, 1180)]) {
+    testWidgets('a live call shows its clock once, in the top corner clear of '
+        'Minimize, at $size', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = size;
+      addTearDown(tester.view.reset);
+      await pumpCallUi(
+        tester,
+        CallPanel(session: session, contentTopInset: 40),
+      );
+      final l10n = L10n.of(tester.element(find.byType(CallPanel)));
+      expect(callClockLine(l10n, session), isNull);
+      final status = tester.getCenter(find.text(callStatusLine(l10n, session)));
+      expect(status.dx, closeTo(size.width / 2, 1));
+
+      final live = _LiveCall(session.room);
+      addTearDown(live.dispose);
+      await pumpCallUi(tester, CallPanel(session: live, contentTopInset: 40));
+      final clock = tester.getRect(find.textContaining(RegExp(r'^2:0\d$')));
+      expect(clock.left, 16);
+      expect(clock.top, greaterThanOrEqualTo(40));
+      final minimize = tester.getRect(find.byIcon(Icons.expand_more));
+      final fullscreen = tester.getRect(find.byIcon(Icons.fullscreen));
+      expect(clock.right, lessThan(minimize.left));
+      expect(minimize.center.dy, closeTo(clock.center.dy, 1));
+      expect(minimize.right, lessThan(fullscreen.left));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('the minimized tile keeps the order of the panel: hang up, then '
       'mute', (tester) async {
     await pumpCallUi(tester, CallMiniTile(session: session, onOpen: () {}));
@@ -261,7 +345,7 @@ void main() {
       expect(find.bySemanticsLabel(l10n.callMinimize), findsOneWidget);
       final corner = tester.getCenter(minimize);
       final panel = tester.getRect(find.byType(CallPanel));
-      expect(corner.dx, lessThan(panel.left + 48));
+      expect(corner.dx, greaterThan(panel.right - 48));
       expect(corner.dy, lessThan(panel.top + 80));
       expect(find.bySemanticsLabel(l10n.callFullscreen), findsNothing);
       expect(find.byIcon(Icons.fullscreen), findsNothing);
