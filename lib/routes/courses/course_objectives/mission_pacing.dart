@@ -10,19 +10,33 @@ import 'package:fluffychat/widgets/expandable_text.dart';
 /// The date stays after it passes; nothing is blocked or marked.
 class MissionDueChip extends StatelessWidget {
   final DateTime dueAt;
+  final DateTime? startAt;
   final String? timeZone;
 
-  const MissionDueChip({required this.dueAt, this.timeZone, super.key});
+  /// REVIEW MOCK-UP: the dates as plain text with their icon, no chip.
+  final bool plain;
+
+  const MissionDueChip({
+    required this.dueAt,
+    this.startAt,
+    this.timeZone,
+    this.plain = false,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsetsDirectional.fromSTEB(6.0, 2.0, 8.0, 2.0),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(8.0),
-      ),
+      padding: plain
+          ? EdgeInsets.zero
+          : const EdgeInsetsDirectional.fromSTEB(6.0, 2.0, 8.0, 2.0),
+      decoration: plain
+          ? null
+          : BoxDecoration(
+              color: theme.colorScheme.surfaceContainerHigh,
+              borderRadius: BorderRadius.circular(8.0),
+            ),
       child: Text.rich(
         TextSpan(
           children: [
@@ -33,17 +47,23 @@ class MissionDueChip extends StatelessWidget {
                 child: Icon(
                   Icons.event,
                   size: 14.0,
-                  color: theme.colorScheme.onSurfaceVariant,
+                  color: plain
+                      ? theme.colorScheme.onSurface
+                      : theme.colorScheme.onSurfaceVariant,
                 ),
               ),
             ),
-            TextSpan(text: missionDueLabel(context, dueAt, timeZone)),
+            TextSpan(
+              text: missionDueLabel(context, dueAt, timeZone, startAt: startAt),
+            ),
           ],
         ),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: theme.textTheme.labelMedium?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant,
+          color: plain
+              ? theme.colorScheme.onSurface
+              : theme.colorScheme.onSurfaceVariant,
         ),
       ),
     );
@@ -66,28 +86,21 @@ class MissionNoteLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsetsDirectional.only(start: 6.0),
+      padding: EdgeInsets.zero,
       child: Row(
         mainAxisAlignment: centered
             ? MainAxisAlignment.center
             : MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 1.0),
-            child: Icon(
-              Icons.notes,
-              size: 14.0,
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(width: 4.0),
+          // REVIEW MOCK-UP: no leading icon, and one step under the Can-Do's
+          // title in size.
           Flexible(
             fit: centered ? FlexFit.loose : FlexFit.tight,
             child: ExpandableText(
               note,
               maxLines: FluffyThemes.isColumnMode(context) ? 2 : 3,
-              style: theme.textTheme.bodySmall?.copyWith(
+              style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),

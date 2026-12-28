@@ -11,11 +11,13 @@ import 'package:fluffychat/features/course_plans/map_clipper.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/widgets/course_image_builder.dart';
 import 'package:fluffychat/routes/settings/settings.dart';
 import 'package:fluffychat/utils/file_selector.dart';
 import 'package:fluffychat/utils/navigation_util.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
+import 'package:fluffychat/utils/url_launcher.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_modal_action_popup.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
 import 'package:fluffychat/widgets/avatar.dart';
@@ -317,11 +319,40 @@ class EditCourseController extends State<EditCourse> {
                                       padding: const EdgeInsets.symmetric(
                                         vertical: 16.0,
                                       ),
-                                      child: Text(
-                                        L10n.of(context).editsComingSoon,
-                                        style: const TextStyle(
-                                          fontStyle: FontStyle.italic,
-                                        ),
+                                      // REVIEW MOCK-UP: points an educator at
+                                      // the dashboard (English only until
+                                      // settled).
+                                      child: Wrap(
+                                        crossAxisAlignment:
+                                            WrapCrossAlignment.center,
+                                        children: [
+                                          const Text(
+                                            'Are you an educator? You can edit '
+                                            'your course curriculum in ',
+                                          ),
+                                          InkWell(
+                                            onTap: () {
+                                              final url =
+                                                  Environment.dashboardUrl;
+                                              if (url == null) return;
+                                              UrlLauncher(
+                                                context,
+                                                url.toString(),
+                                              ).launchUrl();
+                                            },
+                                            child: Text(
+                                              'Pangea Educator',
+                                              style: TextStyle(
+                                                color: Theme.of(
+                                                  context,
+                                                ).colorScheme.primary,
+                                                decoration:
+                                                    TextDecoration.underline,
+                                              ),
+                                            ),
+                                          ),
+                                          const Text('.'),
+                                        ],
                                       ),
                                     ),
                                   ],

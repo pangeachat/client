@@ -53,7 +53,12 @@ class ContentCreatorChip extends StatelessWidget {
     this.avatarSize = 28.0,
     this.textStyle,
     this.onTap,
+    this.tileTitle,
   });
+
+  /// REVIEW MOCK-UP: when set, the credit draws as a settings-style list tile,
+  /// this as its title and the owner's name as its subtitle.
+  final String? tileTitle;
 
   /// The system user: content genuinely owned by Pangea itself.
   ///
@@ -96,6 +101,7 @@ class ContentCreatorChip extends StatelessWidget {
         label: 'PangeaChat',
         style: style,
         onTap: onTap,
+        tileTitle: tileTitle,
         avatar: Container(
           width: avatarSize,
           height: avatarSize,
@@ -130,6 +136,7 @@ class ContentCreatorChip extends StatelessWidget {
           label: name,
           style: style,
           onTap: onTap,
+          tileTitle: tileTitle,
           // Avatar seeds a letter circle from `name` whenever it has no
           // image, so a nameless, pictureless owner would be initialled from
           // their handle. That one case draws the neutral contact icon.
@@ -171,6 +178,7 @@ class _CreatorRow extends StatelessWidget {
   final double avatarSize;
   final TextStyle? style;
   final VoidCallback? onTap;
+  final String? tileTitle;
 
   const _CreatorRow({
     required this.avatar,
@@ -178,10 +186,32 @@ class _CreatorRow extends StatelessWidget {
     required this.avatarSize,
     required this.style,
     required this.onTap,
+    this.tileTitle,
   });
 
   @override
-  Widget build(BuildContext context) => InkWell(
+  Widget build(BuildContext context) {
+    final title = tileTitle;
+    if (title == null) return _row(context);
+    final textTheme = Theme.of(context).textTheme;
+    // The same tile the More section's settings rows use, so the avatar sits
+    // where their icons do and the text lines up with theirs.
+    return ListTile(
+      leading: avatar,
+      title: Text(title, style: textTheme.bodyMedium),
+      subtitle: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: textTheme.bodySmall,
+      ),
+      onTap: onTap,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 8.0),
+      visualDensity: VisualDensity.compact,
+    );
+  }
+
+  Widget _row(BuildContext context) => InkWell(
     onTap: onTap,
     borderRadius: BorderRadius.circular(avatarSize / 2),
     child: Row(

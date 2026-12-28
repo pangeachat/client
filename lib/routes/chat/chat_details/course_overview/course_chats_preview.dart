@@ -307,7 +307,7 @@ class _CourseChatsPreviewState extends State<CourseChatsPreview> {
                 ],
               ),
             ),
-            const Divider(),
+            const SizedBox(height: 28.0),
           ],
         );
       },

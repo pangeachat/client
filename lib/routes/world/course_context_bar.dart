@@ -4,6 +4,7 @@ import 'package:flutter/semantics.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
@@ -73,10 +74,7 @@ class CourseContextBar extends StatefulWidget {
   /// card's reveal starts and ends at exactly this ([CourseCardReveal]), which
   /// is what lets the bar take over from the card without a visible jump.
   static const double height =
-      PanelHeader.wideHeight +
-      SpaceDetailsContent.bodyTopInset +
-      ObjectiveStarRow.collapsedHeight +
-      bottomInset;
+      PanelHeader.wideHeight + CourseItineraryPeek.height + bottomInset;
 
   /// [height] at the device's text size.
   static double heightOf(BuildContext context) =>
@@ -199,8 +197,23 @@ class _CourseContextBarState extends State<CourseContextBar> {
               // rides the bar's semantics label above; PanelHeader excludes
               // its title from semantics already.
               PanelHeader(
-                leading: null,
+                // REVIEW MOCK-UP: the open card's X, in the same place:
+                // leaves the course for home.
+                leading: IconButton(
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.close),
+                  onPressed: () => context.go(PRoutes.world),
+                ),
                 title: name,
+                titleWidget: Text(
+                  name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -226,8 +239,8 @@ class _CourseContextBarState extends State<CourseContextBar> {
                 ),
               ),
               Padding(
+                // REVIEW MOCK-UP: the stars sit close under the header.
                 padding: const EdgeInsets.only(
-                  top: SpaceDetailsContent.bodyTopInset,
                   bottom: CourseContextBar.bottomInset,
                 ),
                 child: CoursePeekProgressBar(

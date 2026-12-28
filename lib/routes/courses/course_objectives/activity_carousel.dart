@@ -6,11 +6,14 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_mode.dart';
 import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
+import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/chat/chat_details/activity_suggestion_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/discussion_card.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_xp_ring.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_section_scroll_arrow.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -72,6 +75,18 @@ class ActivityCarousel extends StatefulWidget {
   /// The learner's history across courses ([DiscussionCard.anyCourse]).
   final bool discussionsInAnyCourse;
 
+  /// REVIEW MOCK-UP: opens practice from a card at the start of the row, in
+  /// the activity cards' own shape. Null draws no such card.
+  final VoidCallback? onPractice;
+
+  /// The one card that pulses to be pressed: the practice card, or the
+  /// activity with [glowActivityId]. Neither set leaves the row still.
+  final bool glowPractice;
+  final String? glowActivityId;
+
+  /// The practice card's id among the row's keyboard stops.
+  static const String practiceCardId = 'practice-card';
+
   const ActivityCarousel({
     super.key,
     required this.activities,
@@ -87,6 +102,9 @@ class ActivityCarousel extends StatefulWidget {
     this.interactive = true,
     required this.courseId,
     this.discussionsInAnyCourse = false,
+    this.onPractice,
+    this.glowPractice = false,
+    this.glowActivityId,
   });
 
   /// Whether the learner can start an activity now — what a card dims on
@@ -191,6 +209,75 @@ class _ActivityCarouselState extends State<ActivityCarousel> {
     );
   }
 
+  static const BorderRadius _cardRadius = BorderRadius.all(
+    Radius.circular(12.0),
+  );
+
+  /// The panel's margin on each side of the row, which scrolling cards and
+  /// the arrows run out into.
+  static const double _edgeBleed = 16.0;
+
+  /// 1 when the practice card leads the row.
+  int get _lead => widget.onPractice == null ? 0 : 1;
+
+  /// REVIEW MOCK-UP: Practice as a card, the size and corner of an activity
+  /// card, with a large icon over its name.
+  Widget _practiceCard(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final label = L10n.of(context).practice;
+    return PulsingGlow(
+      enabled: widget.glowPractice,
+      continuous: true,
+      borderRadius: _cardRadius,
+      child: _PressableCard(
+        color: scheme.secondaryContainer,
+        child: Semantics(
+          button: true,
+          label: label,
+          child: FocusRingTapTarget(
+            onTap: widget.onPractice!,
+            focusNode: RovingFocusGroup.nodeOf(
+              context,
+              ActivityCarousel.practiceCardId,
+            ),
+            shape: const RoundedRectangleBorder(borderRadius: _cardRadius),
+            child: ExcludeSemantics(
+              child: Container(
+                width: _cardWidth,
+                decoration: BoxDecoration(
+                  color: scheme.secondaryContainer,
+                  borderRadius: _cardRadius,
+                ),
+                padding: const EdgeInsets.all(8.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  spacing: 12.0,
+                  children: [
+                    Icon(
+                      MissionRingPalette.practiceIcon,
+                      size: _isColumnMode ? 72.0 : 56.0,
+                      color: scheme.onSecondaryContainer,
+                    ),
+                    Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: scheme.onSecondaryContainer,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   bool get _listsDiscussions => widget.activities.any(
     (a) => a.plan.activityMode.cardStyle == ActivityCardStyle.discussion,
   );
@@ -227,130 +314,155 @@ class _ActivityCarouselState extends State<ActivityCarousel> {
                 // cards and scrolling them into view
                 // (accessibility.instructions.md, "One Tab stop per list").
                 child: RovingFocusGroup(
-                  ids: [for (final a in widget.activities) a.activityId],
-                  child: ListView.separated(
-                    controller: _scrollController,
-                    scrollDirection: Axis.horizontal,
-                    itemCount: widget.activities.length,
-                    separatorBuilder: (_, _) => SizedBox(width: widget.spacing),
-                    padding: EdgeInsets.only(
-                      top: _cardsTop,
-                      bottom: widget.spacing / 2.0,
+                  ids: [
+                    if (widget.onPractice != null)
+                      ActivityCarousel.practiceCardId,
+                    for (final a in widget.activities) a.activityId,
+                  ],
+                  // REVIEW MOCK-UP: the cards run out to the panel's edge
+                  // (the row's own margin), where the arrows now sit, and
+                  // the pulsing card's glow has room above and below.
+                  child: ClipRect(
+                    clipper: const _BleedClipper(_edgeBleed),
+                    child: ListView.separated(
+                      controller: _scrollController,
+                      scrollDirection: Axis.horizontal,
+                      clipBehavior: Clip.none,
+                      itemCount: widget.activities.length + _lead,
+                      separatorBuilder: (_, _) =>
+                          SizedBox(width: widget.spacing),
+                      padding: EdgeInsets.only(
+                        top: _cardsTop,
+                        bottom: widget.spacing / 2.0,
+                      ),
+                      itemBuilder: (context, listIndex) {
+                        if (listIndex < _lead) return _practiceCard(context);
+                        final index = listIndex - _lead;
+                        final ref = widget.activities[index];
+                        final xpEarned = widget.xpByActivity(ref.activityId);
+                        final complete = xpEarned > 0;
+                        final liveState = widget.liveStateByActivity(
+                          ref.activityId,
+                        );
+                        // A completed activity keeps its live state: the card
+                        // frames it and stamps the completion beside it.
+                        final pinState = liveState.state;
+                        final timesCompleted = complete
+                            ? (widget.timesCompletedByActivity?.call(
+                                        ref.activityId,
+                                      ) ??
+                                      1)
+                                  .clamp(1, 99)
+                            : 0;
+                        // Dim activities that can't be started yet: the course lacks
+                        // enough members for their roles (tapping opens the start page's
+                        // Invite CTA). A live (ongoing/joinable) session already filled
+                        // its seats so it never dims
+                        final canStart = ActivityCarousel.canStart(
+                          availableParticipants: widget.availableParticipants,
+                          complete: complete,
+                          live: liveState.state != null,
+                          roles: ref.plan.req.numberOfParticipants,
+                        );
+                        // A discussion is never dimmed, stamped or pinged.
+                        final card = switch (ref.plan.activityMode.cardStyle) {
+                          ActivityCardStyle.discussion => DiscussionCard(
+                            plan: ref.plan,
+                            translating: ref.translating,
+                            standing:
+                                discussionStandings[ref.activityId] ??
+                                const DiscussionStanding(),
+                            width: _cardWidth,
+                            height: _cardHeight,
+                            fontSize: _isColumnMode ? 16.0 : 12.0,
+                            fontSizeSmall: _isColumnMode ? 12.0 : 8.0,
+                            iconSize: _isColumnMode ? 12.0 : 8.0,
+                            xpEarned: xpEarned,
+                          ),
+                          ActivityCardStyle.activity => Stack(
+                            // The card's state banner peeks past its top-left
+                            // corner, so this wrapping Stack must not clip it.
+                            clipBehavior: Clip.hardEdge,
+                            children: [
+                              Opacity(
+                                opacity: canStart ? 1.0 : 0.5,
+                                child: ActivitySuggestionCard(
+                                  activity: ref.plan,
+                                  translating: ref.translating,
+                                  width: _cardWidth,
+                                  height: _cardHeight,
+                                  fontSize: _isColumnMode ? 16.0 : 12.0,
+                                  fontSizeSmall: _isColumnMode ? 12.0 : 8.0,
+                                  iconSize: _isColumnMode ? 12.0 : 8.0,
+                                  pinState: pinState,
+                                  openSessions: liveState.openSessions,
+                                  participants: liveState.participants,
+                                  openSlots: liveState.openSlots,
+                                  timesCompleted: timesCompleted,
+                                  xpEarned: xpEarned,
+                                  // The course-ping bell rides in the live state's
+                                  // tab (#9559).
+                                  pinged:
+                                      pinState != null &&
+                                      ref.activityId == widget.pingedActivityId,
+                                ),
+                              ),
+                              // A ping on a card with no live state to carry it
+                              // (#8319): the bell alone, top-left.
+                              if (pinState == null &&
+                                  ref.activityId == widget.pingedActivityId)
+                                Positioned(
+                                  top: 8.0,
+                                  left: 6.0,
+                                  child: CoursePingBadge(pinState: pinState),
+                                ),
+                            ],
+                          ),
+                        };
+                        // The course preview's cards open nothing (#7826), so they are
+                        // neither tap targets nor Tab stops.
+                        if (!widget.interactive) return card;
+                        // One node carrying the card's text, a button role, focus and
+                        // tap, with the gold keyboard ring along the card's own edge.
+                        final target = Semantics(
+                          button: true,
+                          child: FocusRingTapTarget(
+                            // In a preview (no room), open the activity as a standalone
+                            // world object (`/<activityId>`). In a joined course, open it
+                            // as the focused detail over the map: DROP the `left=course`
+                            // card (so it isn't left blank beside the activity) but KEEP
+                            // the `?m=course:` filter. That surviving course scope is what
+                            // marks this plan as the card's child: its close is a back-arrow
+                            // that reopens the card (a pin-opened plan drops the scope and so
+                            // closes with an X). The map stays course-scoped and zooms to
+                            // this activity (`mapFocusFor` → `ActivityFocus`). See
+                            // routing.instructions.md.
+                            onTap: () => widget.onTap(ref),
+                            focusNode: RovingFocusGroup.nodeOf(
+                              context,
+                              ref.activityId,
+                            ),
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(12.0),
+                              ),
+                            ),
+                            child: card,
+                          ),
+                        );
+                        return PulsingGlow(
+                          enabled: ref.activityId == widget.glowActivityId,
+                          continuous: true,
+                          borderRadius: _cardRadius,
+                          child: _PressableCard(
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.surfaceContainerHighest,
+                            child: target,
+                          ),
+                        );
+                      },
                     ),
-                    itemBuilder: (context, index) {
-                      final ref = widget.activities[index];
-                      final xpEarned = widget.xpByActivity(ref.activityId);
-                      final complete = xpEarned > 0;
-                      final liveState = widget.liveStateByActivity(
-                        ref.activityId,
-                      );
-                      // A completed activity keeps its live state: the card
-                      // frames it and stamps the completion beside it.
-                      final pinState = liveState.state;
-                      final timesCompleted = complete
-                          ? (widget.timesCompletedByActivity?.call(
-                                      ref.activityId,
-                                    ) ??
-                                    1)
-                                .clamp(1, 99)
-                          : 0;
-                      // Dim activities that can't be started yet: the course lacks
-                      // enough members for their roles (tapping opens the start page's
-                      // Invite CTA). A live (ongoing/joinable) session already filled
-                      // its seats so it never dims
-                      final canStart = ActivityCarousel.canStart(
-                        availableParticipants: widget.availableParticipants,
-                        complete: complete,
-                        live: liveState.state != null,
-                        roles: ref.plan.req.numberOfParticipants,
-                      );
-                      // A discussion is never dimmed, stamped or pinged.
-                      final card = switch (ref.plan.activityMode.cardStyle) {
-                        ActivityCardStyle.discussion => DiscussionCard(
-                          plan: ref.plan,
-                          translating: ref.translating,
-                          standing:
-                              discussionStandings[ref.activityId] ??
-                              const DiscussionStanding(),
-                          width: _cardWidth,
-                          height: _cardHeight,
-                          fontSize: _isColumnMode ? 16.0 : 12.0,
-                          fontSizeSmall: _isColumnMode ? 12.0 : 8.0,
-                          iconSize: _isColumnMode ? 12.0 : 8.0,
-                          xpEarned: xpEarned,
-                        ),
-                        ActivityCardStyle.activity => Stack(
-                          // The card's state banner peeks past its top-left
-                          // corner, so this wrapping Stack must not clip it.
-                          clipBehavior: Clip.hardEdge,
-                          children: [
-                            Opacity(
-                              opacity: canStart ? 1.0 : 0.5,
-                              child: ActivitySuggestionCard(
-                                activity: ref.plan,
-                                translating: ref.translating,
-                                width: _cardWidth,
-                                height: _cardHeight,
-                                fontSize: _isColumnMode ? 16.0 : 12.0,
-                                fontSizeSmall: _isColumnMode ? 12.0 : 8.0,
-                                iconSize: _isColumnMode ? 12.0 : 8.0,
-                                pinState: pinState,
-                                openSessions: liveState.openSessions,
-                                participants: liveState.participants,
-                                openSlots: liveState.openSlots,
-                                timesCompleted: timesCompleted,
-                                xpEarned: xpEarned,
-                                // The course-ping bell rides in the live state's
-                                // tab (#9559).
-                                pinged:
-                                    pinState != null &&
-                                    ref.activityId == widget.pingedActivityId,
-                              ),
-                            ),
-                            // A ping on a card with no live state to carry it
-                            // (#8319): the bell alone, top-left.
-                            if (pinState == null &&
-                                ref.activityId == widget.pingedActivityId)
-                              Positioned(
-                                top: 8.0,
-                                left: 6.0,
-                                child: CoursePingBadge(pinState: pinState),
-                              ),
-                          ],
-                        ),
-                      };
-                      // The course preview's cards open nothing (#7826), so they are
-                      // neither tap targets nor Tab stops.
-                      if (!widget.interactive) return card;
-                      // One node carrying the card's text, a button role, focus and
-                      // tap, with the gold keyboard ring along the card's own edge.
-                      return Semantics(
-                        button: true,
-                        child: FocusRingTapTarget(
-                          // In a preview (no room), open the activity as a standalone
-                          // world object (`/<activityId>`). In a joined course, open it
-                          // as the focused detail over the map: DROP the `left=course`
-                          // card (so it isn't left blank beside the activity) but KEEP
-                          // the `?m=course:` filter. That surviving course scope is what
-                          // marks this plan as the card's child: its close is a back-arrow
-                          // that reopens the card (a pin-opened plan drops the scope and so
-                          // closes with an X). The map stays course-scoped and zooms to
-                          // this activity (`mapFocusFor` → `ActivityFocus`). See
-                          // routing.instructions.md.
-                          onTap: () => widget.onTap(ref),
-                          focusNode: RovingFocusGroup.nodeOf(
-                            context,
-                            ref.activityId,
-                          ),
-                          shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(12.0),
-                            ),
-                          ),
-                          child: card,
-                        ),
-                      );
-                    },
                   ),
                 ),
               ),
@@ -374,12 +486,29 @@ class _ActivityCarouselState extends State<ActivityCarousel> {
                 bottom: 0,
                 child: ValueListenableBuilder<bool>(
                   valueListenable: _showBackArrowNotifier,
-                  builder: (context, showArrow, _) => showArrow
-                      ? ObjectiveSectionScrollArrow(
-                          direction: ArrowDirection.back,
-                          onTap: () => _scrollByArrow(ArrowDirection.back),
-                        )
-                      : const SizedBox.shrink(),
+                  // REVIEW MOCK-UP: the arrow fades in and out. A fading-out
+                  // arrow takes no taps, so it never covers the card under it.
+                  builder: (context, showArrow, _) => AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 200),
+                    child: showArrow
+                        ? Center(
+                            key: const ValueKey('arrow'),
+                            child: ObjectiveSectionScrollArrow(
+                              floating: true,
+                              direction: ArrowDirection.back,
+                              onTap: () => _scrollByArrow(ArrowDirection.back),
+                            ),
+                          )
+                        : const SizedBox.shrink(key: ValueKey('none')),
+                    transitionBuilder: (child, animation) => AnimatedBuilder(
+                      animation: animation,
+                      builder: (context, faded) => IgnorePointer(
+                        ignoring: animation.status == AnimationStatus.reverse,
+                        child: faded,
+                      ),
+                      child: FadeTransition(opacity: animation, child: child),
+                    ),
+                  ),
                 ),
               ),
               Positioned(
@@ -388,12 +517,30 @@ class _ActivityCarouselState extends State<ActivityCarousel> {
                 bottom: 0,
                 child: ValueListenableBuilder<bool>(
                   valueListenable: _showForwardArrowNotifier,
-                  builder: (context, showArrow, _) => showArrow
-                      ? ObjectiveSectionScrollArrow(
-                          direction: ArrowDirection.forward,
-                          onTap: () => _scrollByArrow(ArrowDirection.forward),
-                        )
-                      : const SizedBox.shrink(),
+                  // REVIEW MOCK-UP: the arrow fades in and out. A fading-out
+                  // arrow takes no taps, so it never covers the card under it.
+                  builder: (context, showArrow, _) => AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 200),
+                    child: showArrow
+                        ? Center(
+                            key: const ValueKey('arrow'),
+                            child: ObjectiveSectionScrollArrow(
+                              floating: true,
+                              direction: ArrowDirection.forward,
+                              onTap: () =>
+                                  _scrollByArrow(ArrowDirection.forward),
+                            ),
+                          )
+                        : const SizedBox.shrink(key: ValueKey('none')),
+                    transitionBuilder: (child, animation) => AnimatedBuilder(
+                      animation: animation,
+                      builder: (context, faded) => IgnorePointer(
+                        ignoring: animation.status == AnimationStatus.reverse,
+                        child: faded,
+                      ),
+                      child: FadeTransition(opacity: animation, child: child),
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -402,4 +549,75 @@ class _ActivityCarouselState extends State<ActivityCarousel> {
       },
     );
   }
+}
+
+/// REVIEW MOCK-UP: the pressable look of the app's raised buttons on a card
+/// of the row: a darker lip under it that the card sinks onto while pressed.
+/// It only draws; the tap, focus and semantics stay the child's.
+class _PressableCard extends StatefulWidget {
+  /// The card's own fill; the lip is a darker shade of it.
+  final Color color;
+  final Widget child;
+
+  const _PressableCard({required this.color, required this.child});
+
+  static const double lip = 5.0;
+
+  @override
+  State<_PressableCard> createState() => _PressableCardState();
+}
+
+class _PressableCardState extends State<_PressableCard> {
+  bool _down = false;
+
+  void _set(bool down) {
+    if (_down != down && mounted) setState(() => _down = down);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final lipColor = Color.alphaBlend(
+      Colors.black.withAlpha(110),
+      widget.color,
+    );
+    return Listener(
+      onPointerDown: (_) => _set(true),
+      onPointerUp: (_) => _set(false),
+      onPointerCancel: (_) => _set(false),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            top: _PressableCard.lip,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: lipColor,
+                borderRadius: _ActivityCarouselState._cardRadius,
+              ),
+            ),
+          ),
+          AnimatedPadding(
+            duration: const Duration(milliseconds: 100),
+            padding: EdgeInsets.only(
+              top: _down ? _PressableCard.lip : 0.0,
+              bottom: _down ? 0.0 : _PressableCard.lip,
+            ),
+            child: widget.child,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Clips a row to its own box grown by [bleed] on every side.
+class _BleedClipper extends CustomClipper<Rect> {
+  final double bleed;
+
+  const _BleedClipper(this.bleed);
+
+  @override
+  Rect getClip(Size size) => (Offset.zero & size).inflate(bleed);
+
+  @override
+  bool shouldReclip(_BleedClipper oldClipper) => oldClipper.bleed != bleed;
 }

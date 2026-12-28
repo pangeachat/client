@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/widgets/content_creator_chip.dart';
 
@@ -43,11 +44,12 @@ class CourseCreatorRow extends StatelessWidget {
           if (!ContentCreatorChip.hasCredit(ownerId)) {
             return const SizedBox.shrink();
           }
-          return Padding(
-            // Aligns with the settings rows below, which carry their own
-            // horizontal inset inside the section's padding.
-            padding: const EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 4.0),
-            child: ContentCreatorCredit(ownerId: ownerId),
+          // REVIEW MOCK-UP: a list tile like the settings rows below it, the
+          // avatar at their icons' size.
+          return ContentCreatorChip(
+            ownerId: ownerId,
+            avatarSize: 30.0,
+            tileTitle: L10n.of(context).contentCreatedBy,
           );
         },
       );

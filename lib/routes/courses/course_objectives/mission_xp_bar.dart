@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_xp_ring.dart';
 
 /// A Mission's XP as a thick horizontal bar on the course page's Mission card
@@ -20,8 +19,11 @@ class MissionXpBar extends StatelessWidget {
     super.key,
   });
 
-  static const double height = 22.0;
-  static const double _iconSize = 13.0;
+  static const double height = 10.0;
+
+  /// REVIEW MOCK-UP: the fill sits this far inside the track on every side,
+  /// so a hairline of the track rims it, as on the level bar.
+  static const double _rim = 1.5;
   static const BorderRadius _radius = BorderRadius.all(
     Radius.circular(height / 2),
   );
@@ -36,44 +38,29 @@ class MissionXpBar extends StatelessWidget {
         width: double.infinity,
         child: LayoutBuilder(
           builder: (context, constraints) {
+            // REVIEW MOCK-UP: one fill for the whole total. Which kind of
+            // XP it came from is in the tooltip, not the bar.
+            if (segments.isEmpty) return const SizedBox.shrink();
             final full = constraints.maxWidth;
-            final runs = <(MissionXpRingSegment, double, double)>[];
-            var start = 0.0;
-            for (final segment in segments) {
-              final width = math.min(segment.fraction * full, full - start);
-              if (width <= 0) continue;
-              runs.add((segment, start, width));
-              start += width;
-            }
+            final fraction = segments
+                .fold<double>(0.0, (sum, segment) => sum + segment.fraction)
+                .clamp(0.0, 1.0);
+            final width = fraction * full - 2 * _rim;
+            if (width <= 0) return const SizedBox.shrink();
             return Stack(
               children: [
-                // The last source first, so each earlier one lies over it.
-                for (final (segment, start, width) in runs.reversed)
-                  PositionedDirectional(
-                    start: 0,
-                    top: 0,
-                    bottom: 0,
-                    width: start + width,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: segment.color,
-                        borderRadius: _radius,
-                      ),
+                PositionedDirectional(
+                  start: _rim,
+                  top: _rim,
+                  bottom: _rim,
+                  width: math.max(width, height - 2 * _rim),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: segments.first.color,
+                      borderRadius: _radius,
                     ),
                   ),
-                for (final (segment, start, width) in runs)
-                  if (segment.icon != null && width >= height)
-                    PositionedDirectional(
-                      start: start,
-                      top: 0,
-                      bottom: 0,
-                      width: width,
-                      child: Icon(
-                        segment.icon,
-                        size: _iconSize,
-                        color: Theme.of(context).pangea.onGoldFixed,
-                      ),
-                    ),
+                ),
               ],
             );
           },

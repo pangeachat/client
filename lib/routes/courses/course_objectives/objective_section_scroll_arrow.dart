@@ -26,10 +26,15 @@ class ObjectiveSectionScrollArrow extends StatelessWidget {
   final ArrowDirection direction;
   final VoidCallback onTap;
 
+  /// REVIEW MOCK-UP: a round button floating over the row in place of a
+  /// full-height bar, so the cards show around it.
+  final bool floating;
+
   const ObjectiveSectionScrollArrow({
     super.key,
     required this.direction,
     required this.onTap,
+    this.floating = false,
   });
 
   @override
@@ -57,12 +62,30 @@ class ObjectiveSectionScrollArrow extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
-          child: Container(
-            width: width,
-            padding: const EdgeInsets.all(8.0),
-            decoration: BoxDecoration(color: theme.colorScheme.surface),
-            child: Center(child: Icon(direction.icon)),
-          ),
+          child: floating
+              ? Container(
+                  width: width,
+                  height: width,
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.surface.withValues(alpha: 0.92),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: theme.colorScheme.outlineVariant),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Colors.black38,
+                        blurRadius: 8.0,
+                        offset: Offset(0, 2.0),
+                      ),
+                    ],
+                  ),
+                  child: Center(child: Icon(direction.icon)),
+                )
+              : Container(
+                  width: width,
+                  padding: const EdgeInsets.all(8.0),
+                  decoration: BoxDecoration(color: theme.colorScheme.surface),
+                  child: Center(child: Icon(direction.icon)),
+                ),
         ),
       ),
     );

@@ -48,6 +48,7 @@ import 'package:fluffychat/routes/courses/course_objectives/course_objective_sta
 import 'package:fluffychat/routes/courses/course_objectives/discussion_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/empty_course_plan_view.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_card_skeleton.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_section.dart';
 import 'package:fluffychat/routes/courses/course_objectives/suggested_activities.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_mismatch_popup.dart';
@@ -661,7 +662,11 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
           switch (state) {
             case AsyncLoading():
             case AsyncIdle():
-              return const Center(child: CircularProgressIndicator.adaptive());
+              // The course page's Can-Do section shows what it will hold;
+              // the full plan, a long list, keeps the spinner.
+              return widget.suggestedOnly
+                  ? const MissionCardSkeleton()
+                  : const Center(child: CircularProgressIndicator.adaptive());
             case AsyncError(error: final error):
               return CourseLoadErrorView(
                 error,
@@ -768,9 +773,25 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                     final switchTo = otherLanguage
                         ? CourseLanguageScope.courseSwitchLanguage(room)
                         : null;
-                    final languageName = otherLanguage
-                        ? CourseLanguageScope.courseLanguageName(room, l10n)
-                        : null;
+                    final VoidCallback? onPractice = switchTo != null
+                        ? _switchLanguageThen(
+                            missionId,
+                            switchTo,
+                            () => _practiceMission(missionId),
+                          )
+                        : otherLanguage
+                        ? null
+                        : () => _practiceMission(missionId);
+                    // REVIEW MOCK-UP: one card in the row always asks to be
+                    // pressed. The row's lead activity while it is still to
+                    // do (or under way); Practice once every activity has
+                    // been played, or when there is none.
+                    final leadToDo = playTarget != null && !replay;
+                    final glowPractice =
+                        !widget.readOnly && onPractice != null && !leadToDo;
+                    final glowActivityId = widget.readOnly || glowPractice
+                        ? null
+                        : playTarget?.activityId;
                     return MissionCard(
                       group: current,
                       onPrevious: _stepTo(missions, position - 1),
@@ -806,16 +827,10 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                       // switch; in the learner's base language, which can't
                       // be switched to, there is nothing to practise, so it
                       // is hidden — as on the Mission's detail page.
-                      onPractice: switchTo != null
-                          ? _switchLanguageThen(
-                              missionId,
-                              switchTo,
-                              () => _practiceMission(missionId),
-                            )
-                          : otherLanguage
-                          ? null
-                          : () => _practiceMission(missionId),
-                      otherLanguageName: languageName,
+                      onPractice: onPractice,
+                      // REVIEW MOCK-UP: a course in another language shows
+                      // its saved progress, with no switch line in its place.
+                      otherLanguageName: null,
                       onSwitchLanguage: switchTo == null || widget.readOnly
                           ? null
                           : _switchLanguageThen(missionId, switchTo, () {}),
@@ -829,9 +844,12 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                       loading: widget.objectivesProvider.progressLoading,
                       // The Mission's activities live in its card: they
                       // are what fills it (#9420).
-                      activities: activities.isEmpty
+                      activities: activities.isEmpty && onPractice == null
                           ? null
                           : ActivityCarousel(
+                              onPractice: onPractice,
+                              glowPractice: glowPractice,
+                              glowActivityId: glowActivityId,
                               activities: activities,
                               onTap: (activity) {
                                 // A session the learner is in reopens its

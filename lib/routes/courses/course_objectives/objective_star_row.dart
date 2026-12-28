@@ -213,6 +213,8 @@ class _ObjectiveStarRowState extends State<ObjectiveStarRow> {
           child: SingleChildScrollView(
             controller: _controller,
             scrollDirection: Axis.horizontal,
+            // The selected star's connector reaches below the row.
+            clipBehavior: widget.collapsed ? Clip.hardEdge : Clip.none,
             child: Row(
               spacing: ObjectiveStarRow._spacing,
               children: [
@@ -220,6 +222,7 @@ class _ObjectiveStarRowState extends State<ObjectiveStarRow> {
                   ObjectiveStar(
                     item: item,
                     count: widget.items.length,
+                    connector: !widget.collapsed,
                     onTap: onTap == null ? null : () => onTap(item.index),
                   ),
               ],

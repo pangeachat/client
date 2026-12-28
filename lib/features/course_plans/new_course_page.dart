@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:go_router/go_router.dart';
 
+import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_model.dart';
 import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -69,7 +70,10 @@ class NewCoursePageState extends State<NewCoursePage> {
     return CourseSearchView<CoursePlanModel>(
       courseSearch: _controller,
       title: spaceId != null
-          ? L10n.of(context).addCoursePlan
+          // REVIEW MOCK-UP: English only until settled.
+          ? (Matrix.of(context).client.getRoomById(spaceId)?.coursePlan != null
+                ? 'Change course plan'
+                : L10n.of(context).addCoursePlan)
           : L10n.of(context).startOwn,
       actions: spaceId == null
           ? [

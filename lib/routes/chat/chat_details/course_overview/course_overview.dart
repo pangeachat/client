@@ -9,7 +9,6 @@ import 'package:fluffychat/features/course_plans/courses/course_plan_room_extens
 import 'package:fluffychat/features/navigation/panel_entry_intent.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
-import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_catch_up.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_chats_preview.dart';
@@ -208,6 +207,8 @@ class _CourseOverviewState extends State<CourseOverview> {
                 ],
               ),
             ),
+            // REVIEW MOCK-UP: sections are set apart by space, not lines.
+            const SizedBox(height: 8.0),
             Padding(
               padding: SpaceDetailsContent.sectionPadding,
               child: Column(
@@ -238,12 +239,30 @@ class _CourseOverviewState extends State<CourseOverview> {
                           // (#9437): the Mission stars, then the Mission
                           // card and the activities that satisfy it, with no
                           // section header (#9420).
+                          // REVIEW MOCK-UP: the section's heading, like
+                          // every other section's, with the full plan
+                          // behind its "See all". English only for now.
+                          CourseSectionHeader(
+                            title: 'Itinerary',
+                            icon: Icons.map_outlined,
+                            actions: [
+                              CourseSectionButton(
+                                section: 'Itinerary',
+                                onPressed: () =>
+                                    _openSubpage(SpaceSettingsTabs.course),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 4.0),
                           CourseObjectiveStars(
                             objectivesProvider: provider,
                             onSelectMission: _selectMission,
                             selectedMissionId: _selectedMissionId,
                           ),
-                          const SizedBox(height: 8.0),
+                          // While the plan loads there are no stars yet: the
+                          // placeholder below draws them and this gap.
+                          if (provider.filteredObjectiveGroups.isNotEmpty)
+                            const SizedBox(height: 8.0),
                           if (complete)
                             CourseCompleteCard(
                               objectiveCount: provider.objectiveCount,
@@ -261,18 +280,6 @@ class _CourseOverviewState extends State<CourseOverview> {
                               objectivesProvider: provider,
                             ),
                           ],
-                          // The full plan, for reading the course's shape —
-                          // educators asked for it — rather than choosing
-                          // what to do next, so a plain link under the card,
-                          // never competing with Conversation (#9420).
-                          Align(
-                            alignment: AlignmentDirectional.centerEnd,
-                            child: TextButton(
-                              onPressed: () =>
-                                  _openSubpage(SpaceSettingsTabs.course),
-                              child: Text(L10n.of(context).seeFullCoursePlan),
-                            ),
-                          ),
                         ],
                       );
                     },
@@ -280,16 +287,8 @@ class _CourseOverviewState extends State<CourseOverview> {
                 ],
               ),
             ),
-            const Divider(),
-            // The preview owns this section, its header and trailing divider
-            // included: whether it shows at all, and whether it offers "See
-            // all", turns on counts only the preview has (#9183).
-            CourseChatsPreview(
-              key: _sectionKeys[SpaceSettingsTabs.chat],
-              room: room,
-              onShowAll: () => _openSubpage(SpaceSettingsTabs.chat),
-              onCreateChat: widget.controller.addGroupChat,
-            ),
+            const SizedBox(height: 28.0),
+            // REVIEW MOCK-UP: Participants sits above Chats.
             Padding(
               padding: SpaceDetailsContent.sectionPadding,
               child: Column(
@@ -309,7 +308,16 @@ class _CourseOverviewState extends State<CourseOverview> {
                 ],
               ),
             ),
-            const Divider(),
+            const SizedBox(height: 28.0),
+            // The preview owns this section, its header and trailing divider
+            // included: whether it shows at all, and whether it offers "See
+            // all", turns on counts only the preview has (#9183).
+            CourseChatsPreview(
+              key: _sectionKeys[SpaceSettingsTabs.chat],
+              room: room,
+              onShowAll: () => _openSubpage(SpaceSettingsTabs.chat),
+              onCreateChat: widget.controller.addGroupChat,
+            ),
             Padding(
               padding: SpaceDetailsContent.sectionPadding,
               child: Column(
@@ -343,12 +351,22 @@ class _CourseOverviewState extends State<CourseOverview> {
                   ),
                   if (room.topic.isNotEmpty &&
                       room.membership == Membership.join)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8.0),
-                      child: ExpandableText(
+                    // REVIEW MOCK-UP: a label like the credit's "Created by"
+                    // above it (hardcoded English until settled).
+                    ListTile(
+                      leading: const Icon(Icons.notes_outlined, size: 30.0),
+                      title: Text(
+                        'Course description',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                      subtitle: ExpandableText(
                         room.topic,
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 8.0,
+                      ),
+                      visualDensity: VisualDensity.compact,
                     ),
                   // Only the settings this user can act on show inline; the
                   // full list, grayed-out rows included, lives on the All

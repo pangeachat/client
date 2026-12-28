@@ -5,11 +5,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/widgets/layouts/cavity_controls.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/analytics_access/course_settings_extension.dart';
 import 'package:fluffychat/features/instructions/instructions_enum.dart';
 import 'package:fluffychat/features/instructions/instructions_inline_tooltip.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
+import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
@@ -25,6 +27,7 @@ import 'package:fluffychat/routes/chat/chat_details/delete_space_dialog.dart';
 import 'package:fluffychat/routes/chat/chat_details/room_details_buttons.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat_list/course_chats_page.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objective_stars.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objectives_view.dart';
 import 'package:fluffychat/routes/courses/course_objectives/empty_course_plan_view.dart';
@@ -196,8 +199,25 @@ class SpaceDetailsHeader extends StatelessWidget {
     final header = PanelHeader(
       // On narrow an empty leading starts the title at the sections' edge, level with the description and the
       // stars; wide keeps the header's own content inset (#8866).
-      leading: wide ? null : const SizedBox.shrink(),
+      // REVIEW MOCK-UP: an X at the leading edge leaves the course for home
+      // (the map with no course selected).
+      leading: IconButton(
+        tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+        visualDensity: VisualDensity.compact,
+        icon: const Icon(Icons.close),
+        onPressed: () => context.go(PRoutes.world),
+      ),
       title: room.getLocalizedDisplayname(MatrixLocals(L10n.of(context))),
+      // REVIEW MOCK-UP: a size above the section headings, so the course's
+      // name reads as the page's title.
+      titleWidget: Text(
+        room.getLocalizedDisplayname(MatrixLocals(L10n.of(context))),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: Theme.of(
+          context,
+        ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+      ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -206,8 +226,25 @@ class SpaceDetailsHeader extends StatelessWidget {
           CourseHeaderActions(
             room: room,
             objectivesProvider: controller.objectivesProvider,
+            // REVIEW MOCK-UP: focusing the map also collapses the panel, so
+            // the map it focused is in view.
+            beforeFocus: () async {
+              final cavity = CavityControls.maybeOf(context);
+              if (cavity != null) {
+                if (cavity.expanded?.value ?? false) {
+                  cavity.toggleCollapse?.call();
+                }
+                return;
+              }
+              final close = controller.widget.embeddedCloseButton;
+              if (close is LeftPanelCloseButton) {
+                await close.collapseToBar(context);
+              }
+            },
           ),
-          leading,
+          // REVIEW MOCK-UP: in one column the sheet moves by drag and
+          // scroll, so only the wide layout keeps the chevron.
+          if (wide) leading,
         ],
       ),
     );
@@ -242,7 +279,11 @@ class CoursePeekProgressBar extends StatelessWidget {
   const CoursePeekProgressBar({required this.objectivesProvider, super.key});
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => FluffyThemes.isColumnMode(context)
+      ? CourseItineraryPeek(objectivesProvider: objectivesProvider)
+      : _stars(context);
+
+  Widget _stars(BuildContext context) => Padding(
     padding: FluffyThemes.isColumnMode(context)
         ? const EdgeInsets.symmetric(horizontal: PanelHeader.contentInset)
         : SpaceDetailsContent.sectionPadding,
@@ -273,6 +314,78 @@ class CoursePeekProgressBar extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// REVIEW MOCK-UP: the wide course bar's body, the top of the open course
+/// page down to the Can-Do's progress bar and built from the same widgets, so
+/// the collapsed and open states look alike: the stars, the Can-Do's dates and name, and its bar.
+class CourseItineraryPeek extends StatelessWidget {
+  final QuestObjectivesLoader objectivesProvider;
+
+  const CourseItineraryPeek({required this.objectivesProvider, super.key});
+
+  /// The page's gap above the section, the stars, and the
+  /// Can-Do's line and bar, with the gaps the page puts between them.
+  static const double height = 40.0 + 8.0 + 40.0 + 26.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final uri = GoRouterState.of(context).uri;
+    return SizedBox(
+      height: height,
+      child: ClipRect(
+        child: OverflowBox(
+          alignment: Alignment.topCenter,
+          minHeight: 0.0,
+          maxHeight: double.infinity,
+          child: Padding(
+            padding: SpaceDetailsContent.sectionPadding,
+            child: ListenableBuilder(
+              listenable: Listenable.merge([
+                objectivesProvider.questLoader,
+                objectivesProvider.progression,
+              ]),
+              builder: (context, _) {
+                final selected = selectedMissionIdFor(uri);
+                final group =
+                    objectivesProvider.objectiveGroup(selected) ??
+                    objectivesProvider.currentObjectiveGroup;
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    CourseObjectiveStars(
+                      objectivesProvider: objectivesProvider,
+                      selectedMissionId: selected,
+                      onSelectMission: (missionId) => context.go(
+                        WorkspaceNav.selectMission(uri, missionId),
+                      ),
+                    ),
+                    const SizedBox(height: 8.0),
+                    // The Can-Do's line and bar are shown, not worked: a
+                    // press on them opens the course, as anywhere on the bar.
+                    if (group != null)
+                      IgnorePointer(
+                        child: MissionCard(
+                          group: group,
+                          progress: objectivesProvider.missionProgress(
+                            group.objective.id,
+                          ),
+                          onPlay: null,
+                          playLabel: '',
+                          onPractice: null,
+                          loading: objectivesProvider.progressLoading,
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// The course card's body in its low phone panel: the Can-Do stars, or while

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:fluffychat/pangea/common/widgets/bold_tonal_button.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_header.dart';
 
 /// A course-page section's shortcut — the one-tap action a section offers
@@ -32,12 +31,24 @@ class CourseSectionShortcut extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => BoldTonalButton(
-    icon: icon,
-    // The header's own section glyph size, so the row's icons match.
-    iconSize: CourseSectionHeader.iconSize,
-    label: showLabel ? label : null,
-    semanticsLabel: label,
-    onPressed: onPressed,
-  );
+  Widget build(BuildContext context) {
+    // REVIEW MOCK-UP: a plain icon and label, with no pill behind them.
+    if (!showLabel) {
+      return IconButton(
+        tooltip: label,
+        visualDensity: VisualDensity.compact,
+        color: Theme.of(context).colorScheme.onSurface,
+        icon: Icon(icon, size: CourseSectionHeader.iconSize),
+        onPressed: onPressed,
+      );
+    }
+    return TextButton.icon(
+      style: TextButton.styleFrom(
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
+      ),
+      icon: Icon(icon, size: CourseSectionHeader.iconSize),
+      label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+      onPressed: onPressed,
+    );
+  }
 }

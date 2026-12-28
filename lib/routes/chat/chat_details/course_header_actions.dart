@@ -21,9 +21,14 @@ class CourseHeaderActions extends StatelessWidget {
   /// has nothing on the map to fit the camera to.
   final QuestObjectivesLoader objectivesProvider;
 
+  /// REVIEW MOCK-UP: run before the camera moves, so the open course panel
+  /// can get out of the map's way.
+  final Future<void> Function()? beforeFocus;
+
   const CourseHeaderActions({
     required this.room,
     required this.objectivesProvider,
+    this.beforeFocus,
     super.key,
   });
 
@@ -55,7 +60,10 @@ class CourseHeaderActions extends StatelessWidget {
             return IconButton(
               tooltip: L10n.of(context).focusOnMap,
               icon: const Icon(Icons.my_location),
-              onPressed: MapCameraFocusRequests.request,
+              onPressed: () async {
+                await beforeFocus?.call();
+                MapCameraFocusRequests.request();
+              },
             );
           }
           return const SizedBox.shrink();

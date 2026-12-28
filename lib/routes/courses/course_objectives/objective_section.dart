@@ -188,7 +188,11 @@ class ObjectiveSection extends StatelessWidget {
     final dueAt = pacing?.dueAt;
     final dueChip = dueAt == null
         ? null
-        : MissionDueChip(dueAt: dueAt, timeZone: pacing?.timeZone);
+        : MissionDueChip(
+            dueAt: dueAt,
+            startAt: pacing?.startAt,
+            timeZone: pacing?.timeZone,
+          );
     // The teacher's note under the date; folded away with the activities.
     final note = pacing?.note;
     final noteLine = collapsed || note == null || note.isEmpty

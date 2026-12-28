@@ -9,6 +9,9 @@ import 'package:sentry_flutter/sentry_flutter.dart' show SentryLevel;
 import 'package:fluffychat/features/course_plans/courses/course_list_unreadable_exception.dart';
 import 'package:fluffychat/features/course_plans/courses/course_missions_event.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
+import 'package:fluffychat/features/quests/course_progress_event.dart';
+import 'package:fluffychat/features/quests/course_progress_room_extension.dart';
+import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/quests/course_language_scope.dart';
 import 'package:fluffychat/features/quests/lo_progression.dart';
 import 'package:fluffychat/features/quests/mission_xp_cache.dart';
@@ -348,6 +351,15 @@ class QuestObjectivesLoader {
     final anchor = anchorMissionId;
     if (anchor == null) {
       if (hasResolvedProgress) return null;
+      // REVIEW MOCK-UP: with saved progress for a course in another
+      // language, the first Can-Do it leaves unfinished.
+      if (_storedRecord != null) {
+        for (final group in groups) {
+          if (!(_storedProgress(group.objective.id)?.satisfied ?? false)) {
+            return group;
+          }
+        }
+      }
       return groups[CourseLoOutline.openingIndexWithoutProgress([
         for (final group in groups) group.pacing?.dueAt,
       ], DateTime.now())];
@@ -395,7 +407,57 @@ class QuestObjectivesLoader {
   /// This course's rollup for [missionId]. Null means "not resolved", never
   /// "zero" — the caller renders no star display rather than a false 0.
   MissionProgress? missionProgress(String missionId) =>
-      _scopedQuest?.rollup[missionId];
+      _scopedQuest?.rollup[missionId] ?? _storedProgress(missionId);
+
+  /// REVIEW MOCK-UP: a course in another language than the learner's current
+  /// one shows the progress last saved for it, read from that language's
+  /// analytics room, so its page needs no language switch to show progress.
+  /// Null in the learner's language, and until the record is read.
+  CourseProgressEvent? _storedRecord;
+
+  MissionProgress? _storedProgress(String missionId) {
+    final record = _storedRecord;
+    final entry = record?.canDos[missionId];
+    if (record == null || entry == null) return null;
+    return MissionProgress(
+      breakdown: entry.breakdown,
+      recordedBest: entry.bestXp ?? 0,
+      threshold: record.xpToComplete,
+    );
+  }
+
+  Future<void> _loadStoredRecord(int loadGen) async {
+    _storedRecord = null;
+    final courseId = _courseId;
+    final course = courseId == null ? null : client.getRoomById(courseId);
+    if (courseId == null ||
+        course == null ||
+        course.membership != Membership.join ||
+        CourseLanguageScope.courseInTargetLanguage(course)) {
+      return;
+    }
+    final language = CourseLanguageScope.courseLanguage(course);
+    if (language == null) return;
+    final analyticsRoom = client.ownAnalyticsRoomLocal(lang: language);
+    if (analyticsRoom == null) return;
+    if (analyticsRoom.partial) {
+      try {
+        await analyticsRoom.postLoad();
+      } catch (e, s) {
+        ErrorHandler.logError(
+          e: e,
+          s: s,
+          data: {'analyticsRoomId': analyticsRoom.id},
+          level: SentryLevel.warning,
+        );
+        return;
+      }
+    }
+    if (_disposed || loadGen != _loadGeneration) return;
+    _storedRecord = analyticsRoom.courseProgress(courseId);
+    // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
+    _questLoader.notifyListeners();
+  }
 
   List<QuestObjectiveGroup> get filteredObjectiveGroups =>
       switch (_questLoader.value) {
@@ -745,6 +807,7 @@ class QuestObjectivesLoader {
     _courseId = courseRoomId ?? questId;
     _rebuildSettled = false;
     _plansAwaited = null;
+    unawaited(_loadStoredRecord(loadGen));
     final rules = courseRoomId == null
         ? previewRules ?? CourseListRules.none
         : client.getRoomById(courseRoomId)?.courseListRules ??

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'package:material_symbols_icons/symbols.dart';
+
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/widgets/bold_tonal_button.dart';
 
 /// A course-page section's "See all" button, opening the section's full
 /// subpage within the card.
@@ -37,12 +38,11 @@ class CourseSectionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
-    // The label alone, with no trailing chevron (#8898), in the bold
-    // pressable style of the page's other secondary actions (#9420). A long
-    // localization shrinks to the width the header allows it.
-    return BoldTonalButton(
-      label: l10n.seeAll,
-      semanticsLabel: l10n.seeAllSection(section),
+    // REVIEW MOCK-UP: a bare expand icon, with no label and no pill.
+    return IconButton(
+      tooltip: l10n.seeAllSection(section),
+      visualDensity: VisualDensity.compact,
+      icon: const Icon(Symbols.open_in_full, size: 20.0),
       onPressed: onPressed,
     );
   }

@@ -1,6 +1,7 @@
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/quests/activity_family.dart';
+import 'package:fluffychat/features/quests/mission_due_date.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
@@ -73,6 +74,10 @@ class CourseMissionsEvent {
 
   final int revision;
   final String? timeZone;
+
+  /// REVIEW MOCK-UP: the course's first day ("YYYY-MM-DD" in [timeZone]),
+  /// where its first Can-Do starts. Read only; null when the record has none.
+  final String? startDate;
   final List<CourseMission> missions;
 
   /// Can-Dos the teacher removed; empty on every v1 record. Readers that
@@ -84,6 +89,7 @@ class CourseMissionsEvent {
     required this.missions,
     this.removedMissions = const [],
     this.timeZone,
+    this.startDate,
   });
 
   /// Every Can-Do the record names: the shown ones and the removed ones.
@@ -185,6 +191,11 @@ class CourseMissionsEvent {
     return CourseMissionsEvent(
       revision: revision,
       timeZone: timeZone as String?,
+      startDate: switch (content['start_date']) {
+        final String day when RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(day) =>
+          day,
+        _ => null,
+      },
       missions: missions,
       removedMissions: removedMissions,
     );
@@ -450,9 +461,14 @@ extension QuestOutlineForCourse on QuestOutline {
     final stepsById = {for (final s in quest.sequence) s.objective.id: s};
     final nextGroups = <QuestObjectiveGroup>[];
     final nextSteps = <QuestObjectiveStep>[];
+    // REVIEW MOCK-UP: each Can-Do starts where the one before it ended, the
+    // first on the course's start date.
+    DateTime? previousEnd = courseStartInstant(copy.startDate, copy.timeZone);
     for (final mission in copy.missions) {
       final group = groupsById[mission.loId];
       if (group == null) continue;
+      final startAt = previousEnd;
+      previousEnd = mission.dueAt ?? previousEnd;
       // Shown in the record's order: a teacher can reorder a Can-Do's
       // activities (Content Studio v2). Records written before that listed
       // the library's order, so they read as they always did. An id the
@@ -479,6 +495,7 @@ extension QuestOutlineForCourse on QuestOutline {
       final pacing = MissionPacing(
         note: mission.note,
         dueAt: mission.dueAt,
+        startAt: mission.dueAt == null ? null : startAt,
         timeZone: copy.timeZone,
       );
       nextGroups.add(

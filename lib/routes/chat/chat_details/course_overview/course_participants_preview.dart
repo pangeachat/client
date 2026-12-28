@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
+import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 import 'package:fluffychat/pangea/spaces/load_participants_builder.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_button.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_header.dart';
@@ -62,8 +62,6 @@ class CourseParticipantsPreview extends StatelessWidget {
             final fit = participantsThatFit(constraints.maxWidth);
             final joined = participants.joined;
             final shown = joined.take(fit).toList();
-            final subpageHasMore =
-                joined.length > fit || participants.pending.isNotEmpty;
             final title = SpaceSettingsTabs.participants.title(context);
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -76,11 +74,11 @@ class CourseParticipantsPreview extends StatelessWidget {
                       CourseSectionShortcut(
                         icon: Icons.person_add_outlined,
                         label: l10n.invite,
-                        showLabel: false,
+                        showLabel: true,
                         onPressed: onInvite,
                       ),
-                    if (subpageHasMore)
-                      CourseSectionButton(section: title, onPressed: onShowAll),
+                    // REVIEW MOCK-UP: the expand icon is always there.
+                    CourseSectionButton(section: title, onPressed: onShowAll),
                   ],
                 ),
                 const SizedBox(height: 8.0),
