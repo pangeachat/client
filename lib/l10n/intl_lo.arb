@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-27 12:49:39.076090",
+    "@@last_modified": "2026-12-28 13:37:33.724918",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "ຫຼັກສູດນີ້ຍັງບໍ່ມີກິດຈະກຳເທື່ອ",
     "practiceChooseAType": "ເລືອກປະເພດການຝຶກເພື່ອເລີ່ມຕົ້ນ",
     "protectedUnavailable": "ບໍ່ສາມາດໃຊ້ໄດ້ໃນຕອນນີ້, ລອງໃໝ່ອີກຄັ້ງພາຍຫຼັງ.",
-    "protectedAskedToManage": "ຄູສອນຂອງທ່ານຂໍຈັດການບັນຊີຂອງທ່ານໃນ {course}",
-    "protectedDeclineLeaves": "ຖ້າທ່ານປະຕິເສດ, ທ່ານຈະອອກຈາກ {course}.",
     "managedByCourse": "ຈັດການໂດຍ {course}",
     "graduatedTitle": "ຮຽນຈົບແລ້ວ",
     "sessionFinished": "ຊ້າ​ເກີນ​ໄປ! ກິດຈະກຳ​ນີ້​ສິ້ນ​ສຸດ​ລົງ​ແລ້ວ.",
@@ -2746,5 +2744,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat ບໍ່ພຽງແຕ່ແກ້ໄຂ ຫຼື ແປຂໍ້ຄວາມຂອງທ່ານເທົ່ານັ້ນ. ມັນໃຫ້ທາງເລືອກແກ່ເຈົ້າ. ບາງອັນຖືກຕ້ອງ ແລະ ບາງອັນຜິດ, ແລະ ບາງຄັ້ງກໍມີຫຼາຍກວ່າໜຶ່ງອັນທີ່ຖືກຕ້ອງ.",
     "translatingLabel": "ກຳລັງແປ…",
     "contentByCreator": "ໂດຍ {name}",
-    "turnPhoneUpright": "ຕັ້ງໂທລະສັບຂອງທ່ານຂຶ້ນເພື່ອໃຊ້ Pangea Chat"
+    "turnPhoneUpright": "ຕັ້ງໂທລະສັບຂອງທ່ານຂຶ້ນເພື່ອໃຊ້ Pangea Chat",
+    "protectedNowManages": "{course} ຕອນນີ້ຈັດການບັນຊີຂອງທ່ານແລ້ວ",
+    "protectedNowManagesWho": "{teacher} ໄດ້ສ້າງມັນເປັນຫຼັກສູດທີ່ຖືກປົກປ້ອງ. ຄູສອນຂອງມັນຕັດສິນໃຈວ່າທ່ານສາມາດເຮັດຫຍັງໄດ້ນອກຫຼັກສູດ, ແລະມີພຽງແຕ່ພວກເຂົາເທົ່ານັ້ນທີ່ສາມາດໃຫ້ທ່ານຮຽນຈົບໄດ້.",
+    "protectedAlsoManagedBy": "ບັນຊີຂອງທ່ານຍັງຖືກຈັດການໂດຍ {courses}. ບ່ອນທີ່ການຕັ້ງຄ່າຂອງພວກມັນແຕກຕ່າງກັນ, ການຕັ້ງຄ່າທີ່ເຂັ້ມງວດກວ່າຈະຖືກນຳໃຊ້."
 }

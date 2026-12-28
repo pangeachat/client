@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-27 12:49:40.338686",
+    "@@last_modified": "2026-12-28 13:37:36.499284",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -9929,8 +9929,6 @@
     "emptyCoursePlan": "Ten kurs nie ma jeszcze żadnych aktywności",
     "practiceChooseAType": "Wybierz rodzaj ćwiczenia, aby rozpocząć",
     "protectedUnavailable": "Ta funkcja jest obecnie niedostępna. Spróbuj ponownie później.",
-    "protectedAskedToManage": "Twój nauczyciel poprosił o zarządzanie Twoim kontem w kursie {course}",
-    "protectedDeclineLeaves": "Jeśli odrzucisz, opuścisz kurs {course}.",
     "managedByCourse": "Zarządzane przez kurs {course}",
     "graduatedTitle": "Ukończono",
     "sessionFinished": "Za późno! Ta aktywność została zakończona.",
@@ -10181,5 +10179,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat nie tylko poprawia ani tłumaczy Twojej wiadomości. Daje Ci wybór. Niektóre są poprawne, a niektóre błędne, a czasami więcej niż jedna jest poprawna.",
     "translatingLabel": "Tłumaczenie…",
     "contentByCreator": "Autor: {name}",
-    "turnPhoneUpright": "Obróć telefon pionowo, aby korzystać z Pangea Chat"
+    "turnPhoneUpright": "Obróć telefon pionowo, aby korzystać z Pangea Chat",
+    "protectedNowManages": "{course} zarządza teraz Twoim kontem",
+    "protectedNowManagesWho": "{teacher} ustawił to jako kurs chroniony. Nauczyciele decydują, co możesz robić poza kursem, i tylko oni mogą Cię ukończyć.",
+    "protectedAlsoManagedBy": "Twoje konto jest również zarządzane przez {courses}. Tam, gdzie ich ustawienia się różnią, obowiązuje bardziej rygorystyczne."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-27 12:49:35.915597",
+    "@@last_modified": "2026-12-28 13:37:26.832543",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Ovaj kurs još nema aktivnosti",
     "practiceChooseAType": "Odaberite vrstu vježbe za početak",
     "protectedUnavailable": "Ovo trenutno nije dostupno, pokušajte ponovo kasnije.",
-    "protectedAskedToManage": "Vaš nastavnik je zatražio da upravlja vašim nalogom u {course}",
-    "protectedDeclineLeaves": "Ako odbijete, napustit ćete {course}.",
     "managedByCourse": "Upravlja {course}",
     "graduatedTitle": "Diplomirao",
     "sessionFinished": "Prekasno! Ova aktivnost je završena.",
@@ -2746,5 +2744,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat ne ispravlja niti prevodi samo vašu poruku. Nudi vam izbore. Neki su tačni, neki pogrešni, a ponekad je više njih tačno.",
     "translatingLabel": "Prevođenje…",
     "contentByCreator": "Od {name}",
-    "turnPhoneUpright": "Okrenite telefon uspravno da biste koristili Pangea Chat"
+    "turnPhoneUpright": "Okrenite telefon uspravno da biste koristili Pangea Chat",
+    "protectedNowManages": "{course} sada upravlja vašim računom",
+    "protectedNowManagesWho": "{teacher} je ovo učinio zaštićenim kursom. Njegovi nastavnici odlučuju šta možete raditi izvan kursa, i samo oni vas mogu diplomirati.",
+    "protectedAlsoManagedBy": "Vašim računom upravljaju i {courses}. Tamo gdje se njihove postavke razlikuju, primjenjuje se stroža."
 }

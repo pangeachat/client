@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-27 12:49:39.070922",
+    "@@last_modified": "2026-12-28 13:37:33.456842",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Dëse Cours huet nach keng Aktivitéiten",
     "practiceChooseAType": "Wielt eng Übungsart fir unzefänken",
     "protectedUnavailable": "Dëst ass elo net verfügbar, probéiert et méi spéit nach eng Kéier.",
-    "protectedAskedToManage": "Äre Léierpersonal huet gefrot, Äre Kont am {course} ze verwalten",
-    "protectedDeclineLeaves": "Wann Dir ofleet, verloosst Dir {course}.",
     "managedByCourse": "Verwaltet vum {course}",
     "graduatedTitle": "Ofgeschloss",
     "sessionFinished": "Ze spéit! Dës Aktivitéit ass eriwwer.",
@@ -2746,5 +2744,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat korrigéiert oder iwwersetzt Är Noriicht net just. Et gëtt Iech Choixen. E puer si richteg an e puer si falsch, an heiansdo si méi wéi ee richteg.",
     "translatingLabel": "Iwwersetzen…",
     "contentByCreator": "Vun {name}",
-    "turnPhoneUpright": "Dréint ären Telefon oprecht fir Pangea Chat ze benotzen"
+    "turnPhoneUpright": "Dréint ären Telefon oprecht fir Pangea Chat ze benotzen",
+    "protectedNowManages": "{course} geréiert elo däi Kont",
+    "protectedNowManagesWho": "{teacher} huet dëst e geschützte Cours gemaach. Seng Enseignante entscheeden, wat s du ausserhalb vum Cours maache kanns, a just si kënnen dech ofschléissen.",
+    "protectedAlsoManagedBy": "Däi Kont gëtt och vu(n) {courses} geréiert. Wa sech hir Astellunge ënnerscheeden, gëllt déi méi streng."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-27 12:49:39.907629",
+    "@@last_modified": "2026-12-28 13:37:35.223406",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -9844,8 +9844,6 @@
     "emptyCoursePlan": "Deze cursus heeft nog geen activiteiten",
     "practiceChooseAType": "Kies een oefentype om te beginnen",
     "protectedUnavailable": "Dit is momenteel niet beschikbaar, probeer het later opnieuw.",
-    "protectedAskedToManage": "Je docent heeft gevraagd om je account in {course} te beheren",
-    "protectedDeclineLeaves": "Als je weigert, verlaat je {course}.",
     "managedByCourse": "Beheerd door {course}",
     "graduatedTitle": "Afgestudeerd",
     "sessionFinished": "Te laat! Deze activiteit is afgelopen.",
@@ -10096,5 +10094,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat corrigeert of vertaalt je bericht niet alleen. Het geeft je keuzes. Sommige zijn goed en sommige zijn fout, en soms zijn er meerdere goed.",
     "translatingLabel": "Vertalen…",
     "contentByCreator": "Door {name}",
-    "turnPhoneUpright": "Houd je telefoon rechtop om Pangea Chat te gebruiken"
+    "turnPhoneUpright": "Houd je telefoon rechtop om Pangea Chat te gebruiken",
+    "protectedNowManages": "{course} beheert nu je account",
+    "protectedNowManagesWho": "{teacher} heeft er een beschermde cursus van gemaakt. De docenten bepalen wat je buiten de cursus kunt doen, en alleen zij kunnen je laten afstuderen.",
+    "protectedAlsoManagedBy": "Je account wordt ook beheerd door {courses}. Waar hun instellingen verschillen, geldt de strengste."
 }

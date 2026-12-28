@@ -3051,7 +3051,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-27 12:49:41.751417",
+    "@@last_modified": "2026-12-28 13:37:39.005081",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10470,8 +10470,6 @@
     "emptyCoursePlan": "หลักสูตรนี้ยังไม่มีกิจกรรม",
     "practiceChooseAType": "เลือกประเภทการฝึกเพื่อเริ่มต้น",
     "protectedUnavailable": "ไม่สามารถใช้งานได้ในขณะนี้ โปรดลองอีกครั้งในภายหลัง",
-    "protectedAskedToManage": "ครูของคุณขอจัดการบัญชีของคุณใน {course}",
-    "protectedDeclineLeaves": "หากคุณปฏิเสธ คุณจะออกจาก {course}",
     "managedByCourse": "จัดการโดย {course}",
     "graduatedTitle": "เรียนจบแล้ว",
     "sessionFinished": "สายเกินไป! กิจกรรมนี้สิ้นสุดลงแล้ว",
@@ -10722,5 +10720,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat ไม่ได้แค่แก้ไขหรือแปลข้อความของคุณ แต่ยังให้ทางเลือกแก่คุณด้วย บางตัวเลือกก็ถูก บางตัวเลือกก็ผิด และบางครั้งก็มีตัวเลือกที่ถูกมากกว่าหนึ่งตัวเลือก",
     "translatingLabel": "กำลังแปล…",
     "contentByCreator": "โดย {name}",
-    "turnPhoneUpright": "ตั้งโทรศัพท์ของคุณในแนวตั้งเพื่อใช้ Pangea Chat"
+    "turnPhoneUpright": "ตั้งโทรศัพท์ของคุณในแนวตั้งเพื่อใช้ Pangea Chat",
+    "protectedNowManages": "{course} จัดการบัญชีของคุณแล้ว",
+    "protectedNowManagesWho": "{teacher} ทำให้เป็นหลักสูตรที่ได้รับการป้องกัน ครูผู้สอนจะเป็นผู้ตัดสินใจว่าคุณสามารถทำอะไรได้บ้างนอกหลักสูตร และมีเพียงพวกเขาเท่านั้นที่สามารถให้คุณสำเร็จการศึกษาได้",
+    "protectedAlsoManagedBy": "บัญชีของคุณยังได้รับการจัดการโดย {courses} ด้วย หากการตั้งค่าแตกต่างกัน การตั้งค่าที่เข้มงวดกว่าจะมีผลบังคับใช้"
 }

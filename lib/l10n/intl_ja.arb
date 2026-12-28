@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-27 12:49:38.202663",
+    "@@last_modified": "2026-12-28 13:37:31.760317",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10607,8 +10607,6 @@
     "emptyCoursePlan": "このコースにはまだアクティビティがありません",
     "practiceChooseAType": "練習タイプを選択して開始",
     "protectedUnavailable": "現在利用できません。後でもう一度お試しください。",
-    "protectedAskedToManage": "先生が{course}であなたのアカウントを管理するよう求めました",
-    "protectedDeclineLeaves": "拒否すると、{course}を退会します。",
     "managedByCourse": "{course}によって管理されています",
     "graduatedTitle": "卒業済み",
     "sessionFinished": "手遅れです！このアクティビティは終了しました。",
@@ -10859,5 +10857,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chatは、メッセージを修正したり翻訳したりするだけではありません。選択肢を提示します。正しいものもあれば間違っているものもあり、複数の選択肢が正しい場合もあります。",
     "translatingLabel": "翻訳中…",
     "contentByCreator": "{name}作",
-    "turnPhoneUpright": "Pangea Chatを使用するには、スマートフォンを縦向きにしてください"
+    "turnPhoneUpright": "Pangea Chatを使用するには、スマートフォンを縦向きにしてください",
+    "protectedNowManages": "{course} があなたのアカウントを管理するようになりました",
+    "protectedNowManagesWho": "{teacher} がこのコースを保護コースに設定しました。コースの外でできることはコースの教師が決め、卒業させることができるのもコースの教師だけです。",
+    "protectedAlsoManagedBy": "あなたのアカウントは {courses} にも管理されています。設定が異なる場合は、より厳格な設定が適用されます。"
 }

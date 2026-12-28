@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-27 12:49:35.911882",
+    "@@last_modified": "2026-12-28 13:37:27.332844",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Bu kursda hələ heç bir fəaliyyət yoxdur",
     "practiceChooseAType": "Başlamaq üçün məşq növü seçin",
     "protectedUnavailable": "Bu, hazırda mövcud deyil, daha sonra yenidən cəhd edin.",
-    "protectedAskedToManage": "Müəlliminiz {course} kursunda hesabınızı idarə etməyi xahiş etdi",
-    "protectedDeclineLeaves": "Rədd etsəniz, {course} kursundan ayrılacaqsınız.",
     "managedByCourse": "{course} tərəfindən idarə olunur",
     "graduatedTitle": "Məzun olundu",
     "sessionFinished": "Çox gecdir! Bu fəaliyyət bitdi.",
@@ -2746,5 +2744,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat mesajınızı sadəcə düzəltmir və ya tərcümə etmir. O sizə seçimlər təqdim edir. Bəziləri düzgün, bəziləri səhvdir və bəzən birdən çoxu düzgün ola bilər.",
     "translatingLabel": "Tərcümə edilir…",
     "contentByCreator": "{name} tərəfindən",
-    "turnPhoneUpright": "Pangea Chat-dan istifadə etmək üçün telefonunuzu şaquli tutun"
+    "turnPhoneUpright": "Pangea Chat-dan istifadə etmək üçün telefonunuzu şaquli tutun",
+    "protectedNowManages": "{course} indi hesabınızı idarə edir",
+    "protectedNowManagesWho": "{teacher} onu Qorunan kurs etdi. Onun müəllimləri kursdan kənarda nə edə biləcəyinizə qərar verir və yalnız onlar sizi məzun edə bilər.",
+    "protectedAlsoManagedBy": "Hesabınız {courses} tərəfindən də idarə olunur. Ayarları fərqli olduqda, daha sərt olan tətbiq edilir."
 }

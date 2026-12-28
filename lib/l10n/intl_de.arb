@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-27 12:49:36.543708",
+    "@@last_modified": "2026-12-28 13:37:28.288982",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -9831,8 +9831,6 @@
     "emptyCoursePlan": "Dieser Kurs hat noch keine Aktivitäten",
     "practiceChooseAType": "Wähle eine Übungsart, um zu beginnen",
     "protectedUnavailable": "Dies ist im Moment nicht verfügbar, versuche es später noch einmal.",
-    "protectedAskedToManage": "Dein Lehrer hat angefragt, dein Konto in {course} zu verwalten.",
-    "protectedDeclineLeaves": "Wenn du ablehnst, verlässt du {course}.",
     "managedByCourse": "Verwaltet von {course}",
     "graduatedTitle": "Abgeschlossen",
     "sessionFinished": "Zu spät! Diese Aktivität ist beendet.",
@@ -10083,5 +10081,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat korrigiert oder übersetzt Ihre Nachricht nicht nur. Es bietet Ihnen Auswahlmöglichkeiten. Einige sind richtig und einige sind falsch, und manchmal sind mehrere richtig.",
     "translatingLabel": "Übersetze…",
     "contentByCreator": "Von {name}",
-    "turnPhoneUpright": "Halte dein Telefon aufrecht, um Pangea Chat zu nutzen"
+    "turnPhoneUpright": "Halte dein Telefon aufrecht, um Pangea Chat zu nutzen",
+    "protectedNowManages": "{course} verwaltet jetzt dein Konto",
+    "protectedNowManagesWho": "{teacher} hat dies zu einem geschützten Kurs gemacht. Die Lehrkräfte entscheiden, was du außerhalb des Kurses tun kannst, und nur sie können dich graduieren.",
+    "protectedAlsoManagedBy": "Dein Konto wird auch von {courses} verwaltet. Wo sich die Einstellungen unterscheiden, gilt die strengere."
 }

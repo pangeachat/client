@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-27 12:49:42.614064",
+    "@@last_modified": "2026-12-28 13:37:40.024366",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -9844,8 +9844,6 @@
     "emptyCoursePlan": "此课程暂无活动",
     "practiceChooseAType": "选择一种练习类型开始",
     "protectedUnavailable": "此功能暂时不可用，请稍后再试。",
-    "protectedAskedToManage": "您的老师请求管理您在 {course} 中的帐户",
-    "protectedDeclineLeaves": "如果您拒绝，您将离开 {course}。",
     "managedByCourse": "由 {course} 管理",
     "graduatedTitle": "已毕业",
     "sessionFinished": "太晚了！此活动已结束。",
@@ -10096,5 +10094,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat 不仅仅是纠正或翻译您的消息。它会为您提供选择。有些是正确的，有些是错误的，有时不止一个选项是正确的。",
     "translatingLabel": "正在翻译…",
     "contentByCreator": "作者：{name}",
-    "turnPhoneUpright": "请竖直握持手机以使用 Pangea Chat"
+    "turnPhoneUpright": "请竖直握持手机以使用 Pangea Chat",
+    "protectedNowManages": "{course} 现在管理您的帐户",
+    "protectedNowManagesWho": "{teacher} 将其设为受保护课程。其教师决定您在课程之外可以做什么，并且只有他们才能让您毕业。",
+    "protectedAlsoManagedBy": "您的帐户也由 {courses} 管理。如果他们的设置不同，则适用更严格的设置。"
 }

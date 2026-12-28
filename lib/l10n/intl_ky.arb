@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-27 12:49:38.847091",
+    "@@last_modified": "2026-12-28 13:37:33.673006",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Бул курста азырынча иш-чаралар жок",
     "practiceChooseAType": "Баштоо үчүн машыгуунун түрүн тандаңыз",
     "protectedUnavailable": "Бул азыр жеткиликтүү эмес, кийинчерээк кайра аракет кылыңыз.",
-    "protectedAskedToManage": "Мугалимиңиз сиздин аккаунтуңузду {course} курсунда башкарууну суранды",
-    "protectedDeclineLeaves": "Эгер баш тартсаңыз, {course} курсунан чыгасыз.",
     "managedByCourse": "{course} тарабынан башкарылат",
     "graduatedTitle": "Бүттү",
     "sessionFinished": "Кеч болуп калды! Бул иш-аракет аяктады.",
@@ -2746,5 +2744,8 @@
     "writingAssistanceChoicesDescription": "Pangea Chat билдирүүңүздү оңдоп же которуп гана тим болбойт. Ал сизге тандоолорду берет. Кээ бирлери туура, кээ бирлери туура эмес, кээде бир нечеси туура болот.",
     "translatingLabel": "Которууда…",
     "contentByCreator": "{name} тарабынан",
-    "turnPhoneUpright": "Pangea Chat колдонуу үчүн телефонуңузду тик кармаңыз"
+    "turnPhoneUpright": "Pangea Chat колдонуу үчүн телефонуңузду тик кармаңыз",
+    "protectedNowManages": "{course} эми аккаунтуңузду башкарат",
+    "protectedNowManagesWho": "{teacher} аны Корголгон курс кылды. Анын мугалимдери курстан тышкары эмне кыла аларыңызды чечет, жана алар гана сизди бүтүрө алышат.",
+    "protectedAlsoManagedBy": "Аккаунтуңузду {courses} да башкарат. Алардын жөндөөлөрү айырмаланган жерлерде, катуураакы колдонулат."
 }
