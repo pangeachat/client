@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -10,14 +11,18 @@ import 'package:matrix/matrix.dart';
 import 'package:provider/provider.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
+import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
+import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 import 'package:fluffychat/pangea/morphs/grammar_constructs_response.dart';
+import 'package:fluffychat/pangea/morphs/morph_features_and_tags.dart';
 import 'package:fluffychat/pangea/morphs/morph_features_enum.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/analytics_details_popup.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/morph_analytics_list_view.dart';
@@ -133,6 +138,69 @@ void main() {
     });
   });
 
+  group('grammar box', () {
+    const noun = GrammarTag(
+      value: 'unlisted',
+      title: 'Noun',
+      description: '',
+      display: true,
+      example: '',
+      sequencePosition: 1.0,
+    );
+    final featureTags = MorphFeatureTags(
+      feature: GrammarFeature(
+        value: MorphFeaturesEnum.Foreign.name,
+        title: 'Foreign',
+        tags: const [noun],
+      ),
+      tags: const [noun],
+    );
+    // As the Grammar panel builds it: the chips share one focus group.
+    final box = RovingFocusGroup(
+      ids: [for (final id in featureTags.constructIds) id.storageKey],
+      child: MorphFeatureBox(language: 'de', featureTags: featureTags),
+    );
+
+    testWidgets('a chip is not called locked before its uses are read', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      final uses = Completer<Map<ConstructIdentifier, ConstructUses>>();
+      final l10n = await pump(
+        tester,
+        box,
+        analytics: _FakeAnalytics(constructUses: () => uses.future),
+      );
+      final locked = l10n.lockedItemLabel('Noun');
+
+      expectOneNodeControl(tester, 'Noun');
+      expect(find.bySemanticsLabel(locked), findsNothing);
+
+      // Read, and the learner has never used it: now it is locked.
+      uses.complete({});
+      await tester.pumpAndSettle();
+      expectOneNodeControl(tester, locked);
+      semantics.dispose();
+    });
+
+    testWidgets('a chip whose uses could not be read is not called locked', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      final l10n = await pump(
+        tester,
+        box,
+        analytics: _FakeAnalytics(
+          constructUses: () => Future.error(StateError('read failed')),
+        ),
+      );
+
+      expectOneNodeControl(tester, 'Noun');
+      expect(find.bySemanticsLabel(l10n.lockedItemLabel('Noun')), findsNothing);
+      semantics.dispose();
+    });
+  });
+
   group('Practice button', () {
     for (final view in ConstructTypeEnum.values) {
       testWidgets('locked ${view.name}: named as locked, with the reason', (
@@ -237,10 +305,26 @@ class _FakeClient implements Client {
 }
 
 class _FakeAnalytics implements AnalyticsDataService {
-  _FakeAnalytics({this.constructs = 0, this.initializing = false});
+  _FakeAnalytics({
+    this.constructs = 0,
+    this.initializing = false,
+    Future<Map<ConstructIdentifier, ConstructUses>> Function()? constructUses,
+  }) : _constructUses = constructUses ?? (() async => {});
 
   final int constructs;
   final bool initializing;
+  final Future<Map<ConstructIdentifier, ConstructUses>> Function()
+  _constructUses;
+
+  @override
+  late final AnalyticsUpdateDispatcher updateDispatcher =
+      AnalyticsUpdateDispatcher(this);
+
+  @override
+  Future<Map<ConstructIdentifier, ConstructUses>> getConstructUses(
+    List<ConstructIdentifier> ids,
+    String language,
+  ) => _constructUses();
 
   @override
   bool get isInitializing => initializing;
