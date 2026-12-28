@@ -43,13 +43,7 @@ class _ProGiftStepViewState extends State<ProGiftStepView> {
       bodyLabel: ProGiftNotice.label(l10n, widget.gifts),
       buttonLabel: l10n.letsGo,
       forward: widget.forward,
-      cards: [
-        OnboardingStarCard(
-          padding: const EdgeInsets.all(16.0),
-          child: ExcludeSemantics(child: ProGiftNotice(gifts: widget.gifts)),
-        ),
-        const OnboardingProFeaturesCard(),
-      ],
+      cards: [ProGiftCards(gifts: widget.gifts)],
     );
   }
 }
