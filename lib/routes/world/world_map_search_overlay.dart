@@ -14,7 +14,7 @@ import 'package:fluffychat/widgets/layouts/workspace_shell.dart';
 import 'package:fluffychat/widgets/pangea_search_bar.dart';
 
 /// Per-activity completion, derived client-side from Matrix session state.
-/// Retained as the completion *derivation* (world-map.instructions.md,
+/// Retained as the completion *derivation* (world-map-search.instructions.md,
 /// "Filters") even though it is no longer a map filter — the Status pill
 /// supersedes it. Still consumed by [WorldMapSignalUtils.reduceActivityCompletions].
 enum MapCompletionFilter { notStarted, inProgress, completed }

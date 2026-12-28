@@ -30,12 +30,12 @@ class WorldMapDot extends StatefulWidget {
 
   /// The learner's own live room for this activity, when it has unread
   /// messages — only meaningful (and only ever shown) for
-  /// [ActivityPinState.ongoingActive] (world-map.instructions.md, "Pin
+  /// [ActivityPinState.ongoingActive] (world-map-pins.instructions.md, "Pin
   /// state"). Null hides the badge.
   final Room? unreadRoom;
 
   /// Participants filled / total roles, for the mid-pin "num/num" label
-  /// (joinable / ongoing-pending only — world-map.instructions.md,
+  /// (joinable / ongoing-pending only — world-map-pins.instructions.md,
   /// "Pins"). Null hides the label (e.g. counts not yet resolved).
   final int? participantsFilled;
   final int? participantsTotal;
@@ -266,14 +266,15 @@ class _SmallDotContent extends StatelessWidget {
   );
 }
 
-/// The mid-pin glyph (world-map.instructions.md, "Pins"): each state's
+/// The mid-pin glyph (world-map-pins.instructions.md, "Pins"): each state's
 /// shared [ActivityPinState.icon], except `inProgress` (Completed) whose pin
 /// body is a gold star rather than a coloured pin, so it shows no mid-glyph.
 IconData? _mediumGlyph(ActivityPinState state) =>
     state == ActivityPinState.inProgress ? null : state.icon;
 
 /// The mid-pin "num/num" participant-count label — `joinable`/`ongoingPending`
-/// only (never `ongoingActive`, which shows no count — world-map.instructions.md,
+/// only (never `ongoingActive`, which shows no count —
+/// world-map-pins.instructions.md,
 /// "Pins"). Null when the counts aren't available.
 String? _participantLabel(ActivityPinState state, int? filled, int? total) {
   if (state != ActivityPinState.joinable &&
@@ -325,7 +326,7 @@ class _MediumDotContent extends StatelessWidget {
     // green and on the ongoing purple, which is toned to carry white at the
     // 4.5:1 the "num/num" count needs, and on `available` white in dark but a
     // dark purple in light, where the pale fill is too pale for white
-    // (#8243, #8968; world-map.instructions.md, "Pin state").
+    // (#8243, #8968; world-map-pins.instructions.md, "Pin state").
     final glyphColor = state.onBodyColor(context);
 
     // The icon and (for joinable/ongoing-pending) the "num/num" count stack
@@ -372,7 +373,7 @@ class _MediumDotContent extends StatelessWidget {
         // ongoing, or the unread bubble once it's ongoingActive — never both
         // (mutually exclusive by state: the hand is gated to `!isOngoing` and
         // `unreadRoom` is only set for ongoingActive). Both white-bordered so
-        // they stand out from the pin behind (world-map.instructions.md,
+        // they stand out from the pin behind (world-map-pins.instructions.md,
         // "Pin state").
         if (pinged && !state.isOngoing)
           const Positioned(top: -2, right: -2, child: WorldMapPingedBadge())
@@ -400,7 +401,7 @@ class _MediumDotContent extends StatelessWidget {
 ///    and an optional [glyph] centered on its circular head. When
 ///    [pointHeight] is 0 the body is a plain circle (small tier); otherwise a
 ///    teardrop/map-marker silhouette whose point extends [pointHeight] below
-///    the head (mid tier — world-map.instructions.md, "Pins", the
+///    the head (mid tier — world-map-pins.instructions.md, "Pins", the
 ///    Figma `Activity pin v3` reference).
 ///
 /// When [isFocused], a primary-coloured focus ring (a halo with a gap) wraps

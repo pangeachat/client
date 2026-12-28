@@ -131,7 +131,7 @@ A handful of **user-scoped** properties ride the learner rather than an event �
 same key the request layer sends as `UserConstants.cefrLevel`). They answer
 "who is this cohort", which the event stream cannot: `user_cefr` exists so the
 size of each level's cohort — Pre-A1 above all, whose activity-content gap
-drove it ([world-map.instructions.md](world-map.instructions.md), "Empty levels
+drove it ([world-map.instructions.md](world-map-search.instructions.md#empty-levels-fall-back-to-the-nearest-one-with-content), "Empty levels
 fall back to the nearest one with content") — is measurable before content is
 commissioned for it.
 

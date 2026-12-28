@@ -5,7 +5,7 @@ import 'package:fluffychat/pangea/common/widgets/user_profile_builder.dart';
 
 /// The Joinable / Ongoing-Pending participant row: an optional leading icon
 /// (door vs hourglass) followed by filled/unfilled avatar circles, one per role
-/// — world-map.instructions.md, "Pin state".
+/// — world-map-pins.instructions.md, "Pin state".
 ///
 /// Participants are bare Matrix ids: each circle fetches its own owner's
 /// profile ([UserProfileAvatar]). Callers pass ids and nothing else — a name or

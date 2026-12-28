@@ -21,7 +21,7 @@ const int kBandFalloffMissions = 3;
 
 /// The relevance-band ceiling: the next-Mission gradient is summed across the
 /// learner's in-scope quests and saturates here, keeping it under the heavier
-/// `joinable` score term (world-map.instructions.md Priority matrix).
+/// `joinable` score term (world-map-ranking.instructions.md Priority matrix).
 const double kBandCeiling = 2.0;
 
 /// One Mission's XP rollup in one course: the learner's one total on it, by
@@ -261,7 +261,7 @@ class ProgressionResolution {
   /// more than one course room contributes once, at its strongest per-room
   /// value, never once per room (#8087). Outside any quest the activity's refs
   /// match nothing and this is 0 — the consumer then ranks it on plain
-  /// level/L2 fit. See world-map.instructions.md Priority matrix.
+  /// level/L2 fit. See world-map-ranking.instructions.md Priority matrix.
   double missionGradient(Iterable<String> objectiveRefs) {
     if (quests.isEmpty) return 0;
     final refs = objectiveRefs.toSet();

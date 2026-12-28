@@ -40,7 +40,7 @@ Learners use panels that open over one world map, on any screen size. Outside li
 
 - A back arrow goes up one level; an X closes to reveal what is underneath. Will.
 - Closing or leaving a session started from an activity on the course card's Can-Do card or full plan, or reopened from them, reopens the card on that activity's Can-Do, because the activity took the card's place and the session took the activity's. A session opened any other way just reveals what is underneath.
-- The course never closes: a chevron moves it between card and bar without moving its neighbor. The bar names the course on the map; with another panel open the collapsed course has no bar ([world-map](world-map.instructions.md#the-course-context-bar)). Gabby.
+- The course never closes: a chevron moves it between card and bar without moving its neighbor. The bar names the course on the map; with another panel open the collapsed course has no bar ([world-map](world-map-course.instructions.md#the-course-context-bar)). Gabby.
 - On a phone the chevron points where the sheet slides; on a wide screen, where nothing slides, down opens and up closes. Gabby.
 
 ### Every panel is a named group to assistive tech

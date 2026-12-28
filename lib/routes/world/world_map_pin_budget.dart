@@ -12,7 +12,7 @@
 ///
 /// Everything here is a **tunable starting point** — adjust the breakpoints,
 /// counts, and sizes freely; this file is the single source of truth. See
-/// `world-map.instructions.md` ("Pins" / "Priority matrix" / "Scale
+/// `world-map-pins.instructions.md` ("Pins" / "Priority matrix" / "Scale
 /// boundary"). The tiers' visual treatment is the pin-tier frame:
 /// https://www.figma.com/design/n2qX4WsnVhYqT2KV6pMVbl/Everything-outside-of-Chat?node-id=12912-348899
 /// (pin states are the `Activity pin v3` component in the same file).
@@ -162,7 +162,7 @@ abstract class PinSize {
 
   /// Extra height below the mid pin's circular head for the teardrop's
   /// pointed tip, which sits at the pin's geographic anchor (Figma
-  /// `Activity pin v3`; world-map.instructions.md, "Pins"). Small pins
+  /// `Activity pin v3`; world-map-pins.instructions.md, "Pins"). Small pins
   /// stay a plain circle and don't use this. A mid pin's "num/num" participant
   /// count (joinable / ongoing-pending only) stacks inside the circular head
   /// under its icon glyph, so the marker box is just head + point — no reserved

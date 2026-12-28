@@ -11,8 +11,8 @@ import 'package:fluffychat/widgets/avatar.dart';
 /// event with its sender's avatar. No goal row (#9559): goals live in the
 /// session's own goal header, and an activity's tile and card speak in XP.
 /// Shared by the world map's ongoing-active large card and that same session's
-/// Chats-list tile, so the two cannot drift (world-map.instructions.md, "Pin
-/// display").
+/// Chats-list tile, so the two cannot drift (world-map-pins.instructions.md,
+/// "Pins").
 ///
 /// [preview] is the host's own last-event text — the two resolve it
 /// differently. Left null, this computes the SDK fallback, which is the map's

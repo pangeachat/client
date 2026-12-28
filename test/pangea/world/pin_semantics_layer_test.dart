@@ -261,7 +261,7 @@ void main() {
 
   // Keyboard access (#8714): one Tab stop, arrow-key roving in card order,
   // Enter activates, Esc back to group level, the authored ring marks the
-  // roved pin. See world-map.instructions.md → Keyboard access.
+  // roved pin. See world-map-search.instructions.md → Keyboard access.
   testWidgets('the layer is one Tab stop and arrows rove the pins', (
     tester,
   ) async {

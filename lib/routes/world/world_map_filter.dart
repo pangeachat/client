@@ -43,12 +43,14 @@ class WorldMapFilter {
 
   /// The CEFR level filter, or empty for "All levels" (the default). No pill
   /// is pre-seeded: every filter starts at "All" so the map narrows nothing
-  /// until the learner picks a value (world-map.instructions.md, "Filters").
+  /// until the learner picks a value (world-map-search.instructions.md,
+  /// "Filters").
   final Set<LanguageLevelTypeEnum> cefrFilter;
 
   /// The party-size filter: the activity's **designed role count** to match
   /// exactly, or null for "All players" (the default). One of
-  /// [partySizeOptions] — activities top out at 5 roles (world-map.instructions.md,
+  /// [partySizeOptions] — activities top out at 5 roles
+  /// (world-map-search.instructions.md,
   /// "Filters").
   final int? partySize;
   static const List<int> partySizeOptions = [2, 3, 4, 5];
@@ -57,7 +59,7 @@ class WorldMapFilter {
   /// [ActivityPinState] — or null for "All statuses" (the default). The five
   /// statuses map 1:1 to the pin states: Available→available, Ongoing→
   /// ongoingActive, Open to Join→joinable, Waiting→ongoingPending, Completed→
-  /// inProgress (world-map.instructions.md, "Filters").
+  /// inProgress (world-map-search.instructions.md, "Filters").
   final ActivityPinState? status;
 
   /// The level actually being matched when the learner's chosen level carries
@@ -65,7 +67,8 @@ class WorldMapFilter {
   /// resolved over the loaded set by [WorldMapFilterState.resolveCefrFallback].
   /// Null whenever the chosen level is being honoured exactly, which is the
   /// normal case; non-null is the map's cue to SAY it is showing a neighbouring
-  /// level (world-map.instructions.md, "Empty levels fall back to the nearest
+  /// level (world-map-search.instructions.md, "Empty levels fall back to the
+  /// nearest
   /// one with content").
   final LanguageLevelTypeEnum? cefrFallback;
 
@@ -226,7 +229,8 @@ class WorldMapFilterState {
   /// Seed the one settings-fixed filter — the learner's target language —
   /// exactly once. The three pills (Level, Party, Status) are deliberately NOT
   /// pre-seeded: they all start at "All", so the map narrows only by language
-  /// until the learner picks a pill (world-map.instructions.md, "Filters").
+  /// until the learner picks a pill (world-map-search.instructions.md,
+  /// "Filters").
   bool applyDefaults({required LanguageModel? l2}) {
     if (_filter.filterDefaultsApplied) return false;
     _filter = _filter.copyWith(filterDefaultsApplied: true, l2: l2);
@@ -237,7 +241,7 @@ class WorldMapFilterState {
 
   /// A new target language starts the map over: the query and every pill were
   /// chosen against the old language's activities, so they go back to their
-  /// defaults (world-map.instructions.md, "Filters"). A
+  /// defaults (world-map-search.instructions.md, "Filters"). A
   /// settings level change never reaches here.
   void setL2(LanguageModel? l2) {
     resetFilters();

@@ -4,7 +4,8 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/routes/world/world_map_client_extension.dart';
 
 /// The new-learner gate behind the `multi_person_first_map` deprioritize
-/// (world-map.instructions.md, "Priority matrix"). #7999 narrowed it: the term
+/// (world-map-ranking.instructions.md, "Priority matrix"). #7999 narrowed it:
+/// the term
 /// used to clear as soon as the learner was *in* any session room, so a
 /// playtester who started one activity and went back to panning the map was
 /// immediately shown 3+ role pins, tried to start one, and hit a dead-end they

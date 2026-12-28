@@ -9,8 +9,8 @@ import 'package:fluffychat/widgets/activity_star_row.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 
 /// #8278 — a live session's world-map large card and its Chats-list tile share
-/// one body so the two can never drift (world-map.instructions.md, "Pin
-/// display"). This covers what that body owes both hosts.
+/// one body so the two can never drift (world-map-pins.instructions.md,
+/// "Pins"). This covers what that body owes both hosts.
 void main() {
   // Avatar reads the bot name out of the environment to spot the bot's own
   // avatar, and an unloaded dotenv throws before it can paint.

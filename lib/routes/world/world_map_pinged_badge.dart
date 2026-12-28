@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
 
-/// The "recruiting host" badge (world-map.instructions.md, "Pin state"): a bell
+/// The "recruiting host" badge (world-map-pins.instructions.md, "Pin state"): a
+/// bell
 /// glyph in a green circle, shown TOP-RIGHT on a pin or large card whose session
 /// is still looking for players. It's the pre-ongoing counterpart of the unread
 /// bubble and shares its slot: a pin shows the bell only before the room is
