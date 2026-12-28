@@ -1,4 +1,7 @@
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -178,6 +181,25 @@ void main() {
       tester.getSize(find.byType(ObjectiveStarRow)).height,
       ObjectiveStarRow.collapsedHeight,
     );
+  });
+
+  testWidgets('a star\'s named button tells a screen reader it has focus', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pump(tester, onTap: (_) {});
+    final node = find.bySemanticsLabel(RegExp('Can-Do 1: complete'));
+    SemanticsData data() => tester.getSemantics(node).getSemanticsData();
+    expect(data().hasAction(SemanticsAction.tap), isTrue);
+    expect(data().flagsCollection.isFocused, Tristate.isFalse);
+    Focus.of(
+      tester.element(
+        find.descendant(of: star(1), matching: find.byType(RoundedMark)),
+      ),
+    ).requestFocus();
+    await tester.pumpAndSettle();
+    expect(data().flagsCollection.isFocused, Tristate.isTrue);
+    semantics.dispose();
   });
 
   testWidgets('the first star starts at the text edge, either direction', (

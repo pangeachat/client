@@ -359,22 +359,24 @@ class _MissionXpMeter extends StatelessWidget {
         segments: palette.segmentsFor(progress),
       ),
     );
-    return Semantics(
-      label: lines.isEmpty ? null : lines.join(', '),
-      link: onTap != null,
-      // The InkWell below is excluded, so the tap is published here.
-      onTap: onTap,
-      child: ExcludeSemantics(
+    // Only the drawing is hidden from assistive tech: the tap target's focus
+    // and tap merge into the one named node.
+    final drawing = ExcludeSemantics(child: bar);
+    return MergeSemantics(
+      child: Semantics(
+        label: lines.isEmpty ? null : lines.join(', '),
+        link: onTap != null,
         child: Tooltip(
           message: lines.join('\n'),
+          excludeFromSemantics: true,
           child: onTap == null
-              ? bar
+              ? drawing
               : FocusRingTapTarget(
                   onTap: onTap!,
                   shape: const RoundedRectangleBorder(
                     borderRadius: BorderRadius.all(Radius.circular(12.0)),
                   ),
-                  child: bar,
+                  child: drawing,
                 ),
         ),
       ),

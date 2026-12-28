@@ -88,32 +88,35 @@ class ObjectiveStar extends StatelessWidget {
       );
     }
     // One slot size for every star, so the row holds still as the pick moves.
-    final slot = SizedBox(
-      width: ObjectiveStarRow.slotWidth,
-      height: ObjectiveStarRow.slotHeight,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          star,
-          // Inside the slot: the row's scroll view clips what sticks out.
-          if (item.pinged)
-            const PositionedDirectional(
-              top: 2.0,
-              end: 0,
-              child: CoursePingBadge(size: 16.0),
-            ),
-        ],
+    // Only the drawing is hidden from assistive tech: the tap target's focus
+    // and tap merge into the one named node.
+    final slot = ExcludeSemantics(
+      child: SizedBox(
+        width: ObjectiveStarRow.slotWidth,
+        height: ObjectiveStarRow.slotHeight,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            star,
+            // Inside the slot: the row's scroll view clips what sticks out.
+            if (item.pinged)
+              const PositionedDirectional(
+                top: 2.0,
+                end: 0,
+                child: CoursePingBadge(size: 16.0),
+              ),
+          ],
+        ),
       ),
     );
-    return Semantics(
-      label: semanticsLabel(item, count, L10n.of(context)),
-      selected: item.selected,
-      button: onTap != null,
-      // The InkWell below is excluded, so the tap is published here.
-      onTap: onTap,
-      child: ExcludeSemantics(
+    return MergeSemantics(
+      child: Semantics(
+        label: semanticsLabel(item, count, L10n.of(context)),
+        selected: item.selected,
+        button: onTap != null,
         child: Tooltip(
           message: item.statement,
+          excludeFromSemantics: true,
           child: onTap == null
               ? slot
               : FocusRingTapTarget(

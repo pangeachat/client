@@ -330,6 +330,21 @@ void main() {
     expect(find.text('Can-Do 3.'), findsOneWidget);
   });
 
+  testWidgets('the bar\'s named link tells a screen reader it has focus', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pump(tester, onPlay: () {}, onDetails: () {});
+    final node = find.bySemanticsLabel(barLabel);
+    SemanticsData data() => tester.getSemantics(node).getSemanticsData();
+    expect(data().hasAction(SemanticsAction.tap), isTrue);
+    expect(data().flagsCollection.isFocused, Tristate.isFalse);
+    Focus.of(tester.element(find.byType(MissionXpBar))).requestFocus();
+    await tester.pumpAndSettle();
+    expect(data().flagsCollection.isFocused, Tristate.isTrue);
+    semantics.dispose();
+  });
+
   testWidgets('no note, no note icon', (tester) async {
     await pump(tester, onPlay: () {});
     expect(find.byIcon(Icons.notes), findsNothing);
