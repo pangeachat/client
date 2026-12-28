@@ -68,7 +68,7 @@ class ListeningTranscript extends StatelessWidget {
                       // renders no audio control here in any case.
                       roomId: null,
                       textOnly: true,
-                      style: textStyle?.copyWith(fontStyle: FontStyle.italic),
+                      style: textStyle,
                       maxLines: 2,
                     ),
                   )

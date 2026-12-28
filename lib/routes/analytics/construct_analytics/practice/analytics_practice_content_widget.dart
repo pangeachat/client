@@ -96,6 +96,7 @@ class AnalyticsPracticeExerciseContent extends StatelessWidget {
                 senderId: Matrix.of(context).client.userID!,
                 matrixFile: audioFile,
                 autoplay: true,
+                alwaysShowLength: true,
                 listeningCategory: DosageListeningCategory.practiceAudio,
                 playbackSpeedController: playbackSpeedController,
               ),
