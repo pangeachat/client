@@ -14,6 +14,7 @@ import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/student_invitations/invitation_notice.dart';
 import 'package:fluffychat/features/student_invitations/student_invitation_api.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/utils/reduce_motion.dart';
 import 'package:fluffychat/pangea/common/widgets/whole_word_text.dart';
 import 'package:fluffychat/routes/home/pangea_logo_svg.dart';
 import 'package:fluffychat/utils/text_scaler_extension.dart';
@@ -28,7 +29,8 @@ class LoginOrSignupView extends StatefulWidget {
   State<LoginOrSignupView> createState() => _LoginOrSignupViewState();
 }
 
-class _LoginOrSignupViewState extends State<LoginOrSignupView> {
+class _LoginOrSignupViewState extends State<LoginOrSignupView>
+    with ReduceMotionState {
   static const _mobileRatioBreakpoint = 1.75;
 
   /// The font size the app theme gives an [ElevatedButton].
@@ -132,6 +134,7 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView> {
                                               context,
                                             ).learnLanguageWhileTexting,
                                             initialPage: _currentIndex,
+                                            autoPlay: !reduceMotion,
                                             onPageChange: (index) {
                                               if (mounted) {
                                                 setState(
@@ -324,6 +327,8 @@ class _LoginCarousel extends StatelessWidget {
   static const double _wideSlideMaxWidth =
       FluffyThemes.columnWidth * 2 + FluffyThemes.navRailWidth;
 
+  static const Duration _autoPlayInterval = Duration(seconds: 8);
+
   final bool isMobile;
 
   /// The height there is for a slide. A headline that would need more of it
@@ -339,6 +344,9 @@ class _LoginCarousel extends StatelessWidget {
   /// The slide shown when the carousel is built again, after a course card
   /// or a change of layout took it away, so it matches the dots.
   final int initialPage;
+
+  /// Whether the slides advance on their own.
+  final bool autoPlay;
   final Function(int) onPageChange;
   final CarouselSliderController controller;
 
@@ -349,6 +357,7 @@ class _LoginCarousel extends StatelessWidget {
     required this.labels,
     required this.brandLine,
     required this.initialPage,
+    required this.autoPlay,
     required this.onPageChange,
     required this.controller,
   });
@@ -409,8 +418,8 @@ class _LoginCarousel extends StatelessWidget {
                 height: double.infinity,
                 viewportFraction: 1.0,
                 initialPage: initialPage,
-                autoPlay: true,
-                autoPlayInterval: const Duration(seconds: 8),
+                autoPlay: autoPlay,
+                autoPlayInterval: _autoPlayInterval,
                 onPageChanged: (index, _) => onPageChange(index),
               ),
             ),
@@ -464,8 +473,8 @@ class _LoginCarousel extends StatelessWidget {
       options: CarouselOptions(
         viewportFraction: 1.0,
         initialPage: initialPage,
-        autoPlay: true,
-        autoPlayInterval: const Duration(seconds: 8),
+        autoPlay: autoPlay,
+        autoPlayInterval: _autoPlayInterval,
         onPageChanged: (index, _) {
           onPageChange(index);
         },
