@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_star.dart';
+import 'package:fluffychat/routes/courses/course_objectives/rounded_mark.dart';
 
 /// The learner's own star for a Can-Do (#10087): lit from the first star, with
 /// their number in a badge from the second.
@@ -19,10 +21,17 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  final lit = find.byIcon(Icons.star_rounded);
+  // The course page's own star, gold once lit.
+  final lit = find.byWidgetPredicate(
+    (widget) =>
+        widget is RoundedMark &&
+        widget.shape == RoundedMarkShape.star &&
+        widget.fill == PangeaColors.of(Brightness.light).goldFixedDim,
+  );
 
   testWidgets('unlit with no star', (tester) async {
     await pump(tester, const MissionStar(stars: 0, size: 26));
+    expect(find.byType(RoundedMark), findsOneWidget);
     expect(lit, findsNothing);
     expect(find.byType(Text), findsNothing);
   });

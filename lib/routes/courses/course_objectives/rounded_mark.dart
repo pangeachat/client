@@ -2,7 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-/// The course page's two solid marks, each with the same rounded corners: a
+import 'package:fluffychat/config/pangea_colors.dart';
+
+/// The Can-Do marks' two solid shapes, each with the same rounded corners: a
 /// Can-Do's star, and the triangle that steps to the Can-Do beside it.
 enum RoundedMarkShape {
   star(cornerWidth: 1.5),
@@ -67,6 +69,22 @@ class RoundedMark extends StatelessWidget {
     required this.edge,
     super.key,
   });
+
+  /// A Can-Do's star wherever one is drawn: gold once [lit], light grey until
+  /// then.
+  factory RoundedMark.star(
+    BuildContext context, {
+    required bool lit,
+    required double size,
+  }) {
+    final theme = Theme.of(context);
+    return RoundedMark(
+      shape: RoundedMarkShape.star,
+      size: size,
+      fill: lit ? theme.pangea.goldFixedDim : theme.colorScheme.outlineVariant,
+      edge: lit ? theme.pangea.goldGraphic : theme.colorScheme.outline,
+    );
+  }
 
   /// The edge's width in logical pixels, the same at every [size].
   static const double edgeWidth = 1.0;

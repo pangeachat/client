@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:shimmer/shimmer.dart';
 
-import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart';
@@ -65,19 +64,19 @@ class ObjectiveStar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final (fill, edge) = item.selected
-        ? (scheme.primaryContainer, scheme.primary)
-        : item.state == ObjectiveStarState.complete
-        ? (theme.pangea.goldFixedDim, theme.pangea.goldGraphic)
-        : (scheme.outlineVariant, scheme.outline);
-    Widget star = RoundedMark(
-      shape: RoundedMarkShape.star,
-      size: item.selected ? selectedSize : size,
-      fill: fill,
-      edge: edge,
-    );
+    final scheme = Theme.of(context).colorScheme;
+    Widget star = item.selected
+        ? RoundedMark(
+            shape: RoundedMarkShape.star,
+            size: selectedSize,
+            fill: scheme.primaryContainer,
+            edge: scheme.primary,
+          )
+        : RoundedMark.star(
+            context,
+            lit: item.state == ObjectiveStarState.complete,
+            size: size,
+          );
     if (item.loading) {
       // Neither gold nor grey until the progress is in, so nothing reads as
       // incomplete and then jumps (#9559).

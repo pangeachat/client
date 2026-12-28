@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/courses/course_objectives/rounded_mark.dart';
 
-/// The learner's own star for a Mission, whatever a course asks for (#10087): a dark outline until it is lit, then bright gold inside
-/// that outline — the outline carries the contrast on a light surface.
+/// The learner's own star for a Mission, whatever a course asks for (#10087),
+/// drawn like the course page's: light grey until it is lit, then gold.
 class MissionStar extends StatelessWidget {
   /// How many stars it stands for: lit from the first, with their number in a
   /// badge from the second.
@@ -24,7 +24,6 @@ class MissionStar extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = L10n.of(context);
-    final lit = stars > 0;
     return Semantics(
       label: labelFor(stars, l10n),
       child: ExcludeSemantics(
@@ -36,22 +35,7 @@ class MissionStar extends StatelessWidget {
             backgroundColor: theme.colorScheme.primary,
             textColor: theme.colorScheme.onPrimary,
             largeSize: MediaQuery.textScalerOf(context).scale(16.0),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                if (lit)
-                  Icon(
-                    Icons.star_rounded,
-                    size: size * 0.9,
-                    color: theme.pangea.goldFixedDim,
-                  ),
-                Icon(
-                  Icons.star_outline_rounded,
-                  size: size,
-                  color: theme.colorScheme.onSurface,
-                ),
-              ],
-            ),
+            child: RoundedMark.star(context, lit: stars > 0, size: size),
           ),
         ),
       ),
