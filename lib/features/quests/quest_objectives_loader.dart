@@ -840,7 +840,7 @@ class QuestObjectivesLoader {
         copyRevision: rules.revision,
         activityIds: rules.activityIds,
       ),
-      isPending: (listing) => listing.translationPending,
+      pendingCount: (listing) => listing.translationsPending,
       onRead: (listing) => _showListing(listing, rules, loadGen),
     )..follow(listing);
     _showListing(listing, rules, loadGen);

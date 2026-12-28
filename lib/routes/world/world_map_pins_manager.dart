@@ -893,7 +893,7 @@ class WorldMapPinsManager {
         copyRevision: rules.revision,
         activityIds: rules.activityIds,
       ),
-      isPending: (outline) => outline.translationPending,
+      pendingCount: (outline) => outline.translationsPending,
       onRead: (outline) => _showReread(_coursePins(outline, rules)),
       isShowing: isMapShowing,
     )..follow(outline);
@@ -976,7 +976,8 @@ class WorldMapPinsManager {
     _translationReread?.cancel();
     _translationReread = PendingTranslationReread<List<QuestActivityCard>>(
       read: () => ActivityMapRepo.bboxPins(bounds: bounds, l2: l2, l1: l1),
-      isPending: (pins) => pins.any((pin) => pin.translationPending),
+      pendingCount: (pins) =>
+          pins.where((pin) => pin.translationPending).length,
       onRead: (pins) => _showReread(_worldPins(pins)),
       isShowing: isMapShowing,
     )..follow(pins);

@@ -21,6 +21,7 @@ import 'package:fluffychat/features/quests/models/learning_objective_model.dart'
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/routes/analytics/activities/objective_details_view.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/courses/course_objectives/activity_carousel.dart';
@@ -193,6 +194,7 @@ void main() {
   Future<ActivityCarousel> finishedRow(
     WidgetTester tester, {
     required String courseId,
+    String missionId = canDoId,
   }) async {
     await tester.pumpWidget(
       _TestMatrix(
@@ -203,7 +205,7 @@ void main() {
           localizationsDelegates: L10n.localizationsDelegates,
           supportedLocales: L10n.supportedLocales,
           home: ObjectiveDetailsView(
-            missionId: canDoId,
+            missionId: missionId,
             courseId: courseId,
             closeButton: const SizedBox(),
           ),
@@ -219,6 +221,82 @@ void main() {
   List<String> idsIn(ActivityCarousel row) => [
     for (final activity in row.activities) activity.activityId,
   ];
+
+  group('a statement still the original', () {
+    const otherId = 'lo-2';
+
+    tearDown(() => RateLimitPause.now = DateTime.now);
+
+    /// A course of two Can-Dos, each untranslated until read [translatedFrom].
+    /// Returns how often it was read.
+    int Function() joinUntranslated({required int translatedFrom}) {
+      joinCourse(roomA, ['a1']);
+      giveCourseItsList(client.getRoomById(roomA)!, {
+        canDoId: ['a1'],
+        otherId: ['a1'],
+      });
+      finish(['a1']);
+      final build = QuestRepo.debugBuildOutline!;
+      var reads = 0;
+      QuestRepo.debugBuildOutline = (id, {courseRoomId}) async {
+        final whole = (await build(
+          id,
+          courseRoomId: courseRoomId,
+        )).asValue!.value;
+        final pending = ++reads < translatedFrom;
+        return Result.value(
+          whole.withCourse(
+            groups: [
+              for (final (loId, original, translated) in [
+                (canDoId, 'Puede saludar.', 'Can say hello.'),
+                (otherId, 'Puede pedir.', 'Can order.'),
+              ])
+                QuestObjectiveGroup(
+                  objective: LearningObjective(
+                    id: loId,
+                    objective: pending ? original : translated,
+                    translationPending: pending,
+                  ),
+                  activities: whole.groups.single.activities,
+                ),
+            ],
+          ),
+        );
+      };
+      return () => reads;
+    }
+
+    Future<void> nextRead(WidgetTester tester) async {
+      await tester.pump(const Duration(seconds: 15));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    testWidgets('fills in when its translation arrives', (tester) async {
+      RateLimitPause.now = tester.binding.clock.now;
+      final reads = joinUntranslated(translatedFrom: 2);
+      await finishedRow(tester, courseId: roomA);
+      expect(find.textContaining('Puede saludar.'), findsOneWidget);
+      expect(find.byIcon(Icons.translate), findsOneWidget);
+
+      await nextRead(tester);
+      expect(find.text('Can say hello.'), findsOneWidget);
+      expect(find.byIcon(Icons.translate), findsNothing);
+      expect(reads(), 2);
+    });
+
+    testWidgets('fills in on a Can-Do the open page moved to', (tester) async {
+      RateLimitPause.now = tester.binding.clock.now;
+      joinUntranslated(translatedFrom: 2);
+      await finishedRow(tester, courseId: roomA);
+      await finishedRow(tester, courseId: roomA, missionId: otherId);
+      expect(find.textContaining('Puede pedir.'), findsOneWidget);
+      expect(find.byIcon(Icons.translate), findsOneWidget);
+
+      await nextRead(tester);
+      expect(find.text('Can order.'), findsOneWidget);
+      expect(find.byIcon(Icons.translate), findsNothing);
+    });
+  });
 
   testWidgets('an activity only another joined course lists is there', (
     tester,

@@ -7,6 +7,7 @@ import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
+import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_star.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_xp_ring.dart';
 
@@ -52,6 +53,7 @@ class MissionTile extends StatelessWidget {
         selected: selected,
         label: [
           group.objective.objective,
+          if (group.translating) l10n.translatingLabel,
           if (progress != null)
             l10n.xpOfThresholdTowardCanDo(
               progress.xp,
@@ -99,10 +101,10 @@ class MissionTile extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         spacing: 4.0,
                         children: [
-                          Text(
+                          TranslatingTitle(
                             group.objective.objective,
+                            translating: group.translating,
                             maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.titleSmall?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),

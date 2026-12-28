@@ -732,7 +732,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
             ? Result.error(lookup.error ?? lookup.status)
             : Result.value(lookup);
       },
-      isPending: (lookup) => lookup.translationPending,
+      pendingCount: (lookup) => lookup.translationPending ? 1 : 0,
       onRead: (lookup) {
         if (_stillShows(activityId, roomId)) {
           setState(() => activity = lookup.plan);
