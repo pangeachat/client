@@ -15,10 +15,12 @@ import 'package:fluffychat/utils/platform_infos.dart';
 /// screen.
 ///
 /// The app stays mounted and running underneath, so a call, a recording or a
-/// half-written message carries on and is there when the phone is upright.
+/// half-written message carries on and is there when the phone is upright. It
+/// also keeps its upright size, because a page laid out sideways can lose the
+/// learner's place: the course page scrolls back to its top.
 ///
 /// Mounted above the router's Navigator, so nothing here may need an Overlay.
-class SidewaysPhoneCover extends StatelessWidget {
+class SidewaysPhoneCover extends StatefulWidget {
   final Widget child;
 
   const SidewaysPhoneCover({required this.child, super.key});
@@ -42,6 +44,15 @@ class SidewaysPhoneCover extends StatelessWidget {
       window.width > window.height &&
       window.width > screen.shortestSide;
 
+  @override
+  State<SidewaysPhoneCover> createState() => _SidewaysPhoneCoverState();
+}
+
+class _SidewaysPhoneCoverState extends State<SidewaysPhoneCover> {
+  /// The app's measurements when it was last uncovered. Null until then, so an
+  /// app opened sideways is laid out sideways until the phone is upright.
+  MediaQueryData? _uncovered;
+
   /// The screen in logical pixels. Flutter web already reports it in those
   /// (and reads it once, at launch); the apps report physical pixels.
   static Size _screenOf(BuildContext context) {
@@ -51,10 +62,15 @@ class SidewaysPhoneCover extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final covered = isSidewaysPhone(
-      window: MediaQuery.sizeOf(context),
+    final media = MediaQuery.of(context);
+    final covered = SidewaysPhoneCover.isSidewaysPhone(
+      window: media.size,
       screen: _screenOf(context),
     );
+    if (!covered) _uncovered = media;
+    final appMedia = _uncovered ?? media;
+    // Null leaves the app filling the window as usual.
+    final heldSize = covered ? appMedia.size : null;
     // The wrappers stay in place either way: adding or removing one would
     // rebuild the app from scratch and end a call or recording.
     return Stack(
@@ -62,7 +78,17 @@ class SidewaysPhoneCover extends StatelessWidget {
       children: [
         ExcludeFocus(
           excluding: covered,
-          child: ExcludeSemantics(excluding: covered, child: child),
+          child: ExcludeSemantics(
+            excluding: covered,
+            child: OverflowBox(
+              alignment: Alignment.topLeft,
+              minWidth: heldSize?.width,
+              maxWidth: heldSize?.width,
+              minHeight: heldSize?.height,
+              maxHeight: heldSize?.height,
+              child: MediaQuery(data: appMedia, child: widget.child),
+            ),
+          ),
         ),
         if (covered) ...[const EmbedPointerShield(), const _TurnUprightCard()],
       ],
