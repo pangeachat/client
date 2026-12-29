@@ -200,10 +200,31 @@ InlineSpan exampleTargetSpan({
 );
 
 final RegExp _whitespace = RegExp(r'\s');
-final RegExp _letterOrNumber = RegExp(r'[\p{L}\p{N}]', unicode: true);
 
-bool _isPunctuation(String character) =>
-    !_whitespace.hasMatch(character) && !_letterOrNumber.hasMatch(character);
+/// The most marks drawn with one word. A longer run, as a row of full stops,
+/// leaves its rest as plain text that can wrap, so the word's span stays
+/// about a word wide.
+const int _maxJoinedMarks = 6;
+
+/// The marks that follow a word: closing punctuation, after a no-break space
+/// when the text has one before its mark, as French does ("va ?"). Opening
+/// brackets and quotes are left for the next word. Emoji and other symbols
+/// are not punctuation and are never joined.
+final RegExp _marksAfterWord = RegExp(
+  '^(?:[\\u00A0\\u202F](?=\\p{P}))?'
+  '(?:(?![\\p{Ps}\\p{Pi}])\\p{P}){1,$_maxJoinedMarks}',
+  unicode: true,
+);
+
+/// Any marks ending a run of plain text, and only the opening ones.
+final RegExp _marksBeforeWord = RegExp(
+  '\\p{P}{1,$_maxJoinedMarks}\$',
+  unicode: true,
+);
+final RegExp _openingMarksBeforeWord = RegExp(
+  '[\\p{Ps}\\p{Pi}]{1,$_maxJoinedMarks}\$',
+  unicode: true,
+);
 
 /// [spans] with the punctuation between an example's words kept on the line
 /// of the word it belongs to. A line may always break on either side of a
@@ -212,11 +233,13 @@ bool _isPunctuation(String character) =>
 /// (#10339). The punctuation is therefore drawn inside the word's own span,
 /// beside the word and outside its tap target, highlight and underline:
 ///
-/// - punctuation directly after a word goes with that word ("forma.");
+/// - closing punctuation directly after a word goes with that word
+///   ("forma.");
 /// - punctuation directly before a word goes with it when a space, or the
 ///   start of the example, sets it apart from the word before ("¿Cuánto",
-///   " (como"). Punctuation with no space on either side, as "，" in Chinese
-///   or a hyphen, goes with the word before and may end the line.
+///   " (como"). With no space on either side, as in Chinese, only an opening
+///   bracket or quote goes with the word after it; a mark such as "，" or a
+///   hyphen has gone with the word before and may end the line.
 ///
 /// The plain spans must be bare text, as the example builders make them, and
 /// the word spans come from [exampleWordWidgetSpan]. [style] is the
@@ -245,26 +268,25 @@ List<InlineSpan> joinExamplePunctuation(
       run.write(plain.text ?? '');
       index++;
     }
-    var characters = run.toString().characters;
+    var text = run.toString();
     if (pieces.isNotEmpty && pieces.last.span is WidgetSpan) {
-      final leading = characters.takeWhile(_isPunctuation);
-      characters = characters.skip(leading.length);
+      final marks = _marksAfterWord.firstMatch(text)?.group(0) ?? '';
+      text = text.substring(marks.length);
       final word = pieces.removeLast();
-      pieces.add((span: word.span, before: word.before, after: leading.string));
+      pieces.add((span: word.span, before: word.before, after: marks));
     }
     var before = '';
-    if (index < spans.length &&
-        (opensExample || characters.any(_whitespace.hasMatch))) {
-      final trailing = characters.takeLastWhile(_isPunctuation);
-      characters = characters.skipLast(trailing.length);
-      before = trailing.string;
+    if (index < spans.length) {
+      final setApart = opensExample || _whitespace.hasMatch(text);
+      before =
+          (setApart ? _marksBeforeWord : _openingMarksBeforeWord)
+              .firstMatch(text)
+              ?.group(0) ??
+          '';
+      text = text.substring(0, text.length - before.length);
     }
-    if (characters.isNotEmpty) {
-      pieces.add((
-        span: TextSpan(text: characters.string),
-        before: '',
-        after: '',
-      ));
+    if (text.isNotEmpty) {
+      pieces.add((span: TextSpan(text: text), before: '', after: ''));
     }
     if (before.isNotEmpty) {
       // The next span is a word widget: the loop's next turn adds it.
@@ -293,7 +315,8 @@ List<InlineSpan> joinExamplePunctuation(
               textBaseline: TextBaseline.alphabetic,
               children: [
                 if (piece.before.isNotEmpty) punctuation(piece.before),
-                word.child,
+                // A word wider than the line wraps inside its span.
+                Flexible(child: word.child),
                 if (piece.after.isNotEmpty) punctuation(piece.after),
               ],
             ),

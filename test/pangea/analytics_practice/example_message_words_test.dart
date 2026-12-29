@@ -263,6 +263,46 @@ void main() {
       );
     });
 
+    testWidgets('an opening quote or bracket goes with the word after it, '
+        'with or without a space', (tester) async {
+      expect(
+        await joined(tester, [
+          word('说'),
+          const TextSpan(text: '：“'),
+          word('你好'),
+          const TextSpan(text: '”。'),
+        ]),
+        '[说：][“你好”。]',
+      );
+    });
+
+    testWidgets('a mark after a no-break space stays with its word', (
+      tester,
+    ) async {
+      expect(
+        await joined(tester, [word('va'), const TextSpan(text: '\u00A0?')]),
+        '[va\u00A0?]',
+      );
+      // After an ordinary space the mark can wrap, as it would in plain text.
+      expect(
+        await joined(tester, [word('va'), const TextSpan(text: ' ?')]),
+        '[va] ?',
+      );
+    });
+
+    testWidgets('emoji are not joined, and a long run of marks is cut short', (
+      tester,
+    ) async {
+      expect(
+        await joined(tester, [word('bien'), const TextSpan(text: '😀😀')]),
+        '[bien]😀😀',
+      );
+      expect(
+        await joined(tester, [word('bien'), const TextSpan(text: '........')]),
+        '[bien......]..',
+      );
+    });
+
     testWidgets('spaces and plain words are left alone', (tester) async {
       expect(
         await joined(tester, [word('a'), const TextSpan(text: ' '), word('b')]),
@@ -317,6 +357,50 @@ void main() {
         reason: 'at width $width the full stop left its word\'s line',
       );
       expect(fullStop.left, moreOrLessEquals(lastWord.right));
+    }
+  });
+
+  testWidgets('a word wider than the bubble wraps with its full stop and '
+      'does not overflow', (tester) async {
+    for (final (text, scale) in [
+      ('Geschwindigkeitsbegrenzung', 1.0),
+      ('Verantwortung', 2.0),
+    ]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+            child: Scaffold(
+              body: Align(
+                alignment: Alignment.topLeft,
+                child: SizedBox(
+                  width: 220,
+                  child: ExampleMessageWords(
+                    info: ExampleMessageInfo(
+                      exampleMessage: [TextSpan(text: 'die $text.')],
+                      textOffset: 0,
+                      tokens: [
+                        _token('die', 0),
+                        _token(text, 4),
+                        _token('.', 4 + text.length, saveVocab: false),
+                      ],
+                      targetOffset: 4,
+                    ),
+                    langCode: 'de',
+                    wordHelp: true,
+                    style: const TextStyle(fontSize: 16),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull, reason: text);
+      expect(
+        tester.getSize(find.byType(ExampleMessageWords)).width,
+        lessThanOrEqualTo(220),
+      );
     }
   });
 
