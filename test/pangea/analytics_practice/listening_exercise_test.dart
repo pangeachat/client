@@ -31,6 +31,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/analyti
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/audio_choice_card.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/choice_cards/game_choice_card.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/ongoing_analytics_practice_session_view.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
 import 'package:fluffychat/routes/chat/audio_player.dart';
 import 'package:fluffychat/routes/chat/events/audio_playback_speed_controller.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
@@ -241,6 +242,28 @@ void main() {
     expect(styleOf(messageTranslation), FontStyle.italic);
   });
 
+  testWidgets('an answered item starts its transcript at the side its '
+      'language reads from, beside the wider player', (tester) async {
+    Future<(Rect, Rect)> transcriptAndPlayer(String langCode) async {
+      _listeningLangCode = langCode;
+      await pumpListening(tester, client: client, store: store);
+      await answerAll(tester);
+      return (
+        tester.getRect(find.byType(ExampleMessageWords)),
+        tester.getRect(find.byType(AudioPlayerWidget)),
+      );
+    }
+
+    addTearDown(() => _listeningLangCode = 'zh');
+    final (leftToRight, player) = await transcriptAndPlayer('zh');
+    expect(leftToRight.width, lessThan(player.width));
+    expect(leftToRight.left, player.left);
+
+    await tester.pumpWidget(const SizedBox());
+    final (rightToLeft, samePlayer) = await transcriptAndPlayer('ar');
+    expect(rightToLeft.right, samePlayer.right);
+  });
+
   testWidgets('the player shows the length of the clip while it plays', (
     tester,
   ) async {
@@ -264,6 +287,10 @@ const listeningWords = {
   '饭': 'fàn',
   '买': 'mǎi',
 };
+
+/// The language the listening item says its message is in; a test of a
+/// right-to-left item sets it and puts it back.
+var _listeningLangCode = 'zh';
 
 const messageTranscription = 'wǒ xiǎng hē chá';
 const messageTranslation = 'I want to drink tea';
@@ -470,7 +497,7 @@ class _ListeningPractice with Diagnosticable implements AnalyticsPracticeState {
   late final VocabAudioPracticeExerciseModel practiceExercise =
       VocabAudioPracticeExerciseModel(
         tokens: _tokens,
-        langCode: 'zh',
+        langCode: _listeningLangCode,
         multipleChoiceContent: MultipleChoicePracticeExercise(
           choices: listeningWords.keys.toSet(),
           answers: {'我', '想', '喝', '茶'},
