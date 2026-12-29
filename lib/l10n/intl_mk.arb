@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-27 12:49:47.923669",
+    "@@last_modified": "2026-12-28 13:37:34.176288",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2492,8 +2492,6 @@
     "emptyCoursePlan": "Овој курс сè уште нема активности",
     "practiceChooseAType": "Изберете тип вежба за почеток",
     "protectedUnavailable": "Ова не е достапно во моментов, обидете се повторно подоцна.",
-    "protectedAskedToManage": "Вашиот наставник побара да управува со вашата сметка во {course}",
-    "protectedDeclineLeaves": "Ако одбиете, ќе го напуштите {course}.",
     "managedByCourse": "Управувано од {course}",
     "graduatedTitle": "Дипломиран",
     "sessionFinished": "Предоцна! Оваа активност е завршена.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Проверете ја вашата врска и обидете се повторно.",
     "writingAssistanceChoicesDescription": "Pangea Chat не само што ја коригира или преведува вашата порака. Ви дава избори. Некои се точни, некои се погрешни, а понекогаш повеќе од еден е точен.",
     "translatingLabel": "Преведувам…",
-    "missionConversation": "Разговор"
+    "missionConversation": "Разговор",
+    "contentByCreator": "Од {name}",
+    "turnPhoneUpright": "Свртете го телефонот исправено за да го користите Pangea Chat",
+    "protectedNowManages": "{course} сега управува со вашата сметка",
+    "protectedNowManagesWho": "{teacher} го направи заштитен курс. Неговите наставници одлучуваат што можете да правите надвор од курсот, и само тие можат да ве дипломираат.",
+    "protectedAlsoManagedBy": "Вашата сметка е исто така управувана од {courses}. Каде што нивните поставки се разликуваат, построгата се применува."
 }

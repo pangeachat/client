@@ -58,6 +58,7 @@ Learners use panels that open over one world map, on any screen size. Outside li
 
 - Only the most recently opened panel shows, so a live chat never hides a new one. Gabby.
 - A live chat fills the phone edge to edge, because every pixel of a chat matters. Gabby.
+- A phone held sideways shows only a full-screen message asking the learner to turn it upright, because a page's content does not fit; a call or recording carries on underneath. Will.
 
 ### Single-column bottom nav
 

@@ -66,9 +66,10 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// The per-frame pin draw model resolved by [_WorldMapViewState._resolvePinRender]:
 /// the visible set and, for each *rendered* pin id, its tier / colour-state /
 /// pinged-badge / star tier. Only the pins the width-driven budget admits (the
-/// top-`N` by score, plus the reserved trail) get a tier here; the rest are not
-/// drawn (no clustering — world-map.instructions.md). Lets the build method read
-/// as composition (resolve the model, then lay out the marker layers).
+/// `N` the ranking picks, plus the reserved trail) get a tier here; the rest
+/// are not drawn (no clustering — world-map.instructions.md). Lets the build
+/// method read as composition (resolve the model, then lay out the marker
+/// layers).
 class _PinRenderer {
   final List<QuestActivityCard> visible;
   final Map<String, ActivityStarLevel> activityIdToStarLevel;
@@ -78,6 +79,9 @@ class _PinRenderer {
   /// Tier per rendered pin. A pin with no entry here fell outside the budget cap
   /// `N` this view and is not drawn (there is no cluster bubble to collapse into).
   final Map<String, PinTier> activityIdToTier;
+
+  /// The ranking's order of the drawn pins ([RankingResult.ordered]).
+  final List<String> rankedIds;
 
   /// The id of the focused activity (its detail panel is open), or null. The
   /// pin/card carrying this id draws a distinct focus ring at whatever tier it
@@ -97,6 +101,7 @@ class _PinRenderer {
     required this.activityIdToState,
     required this.activityIdToPingStatus,
     required this.activityIdToTier,
+    required this.rankedIds,
     required this.focusedId,
     this.nonStartableIds = const {},
   });
@@ -115,6 +120,14 @@ class _PinRenderer {
     final tier = activityIdToTier[c.activityId];
     return tier == PinTier.mid || tier == PinTier.small;
   }).toList();
+
+  /// Every rendered pin in keyboard and screen-reader order: cards, mid pins,
+  /// then dots ([keyboardPinOrder]).
+  List<QuestActivityCard> get keyboardOrder => keyboardPinOrder(
+    drawn: [...largeCards, ...nonLargeCards],
+    tierOf: activityIdToTier,
+    rankedIds: rankedIds,
+  );
 
   // Whether a rendered pin wears the completed stamp (world-map.instructions.md,
   // "Goal Progress").
@@ -548,46 +561,45 @@ class _WorldMapViewState extends State<WorldMapView>
           c.activityId,
     };
 
-    // Large cards exist only where the width affords them (budget.large > 0). The
-    // placement pass fits the candidates' footprints to the screen (no overlap, no
-    // edge spill, not under a panel), focused-first — see world-map.instructions.md
-    // (pipeline step 4). When the large cap is zero the pass yields nothing.
-    // This whole render model only runs while the camera is settled (the
-    // isActivelyMoving guard above), so there is no live-gesture case to
-    // special-case here any more (#7245).
-    final placement = _placeLarge(
-      visible: visible,
-      candidates: ranking.ordered,
-      largeBudget: budget.large,
-      largeEligibleIds: largeEligibleIds,
+    // Split the drawn pins by the caps. Only the heavy candidates (the pins
+    // within the per-objective diversity cap) reach the two geometric passes;
+    // every other drawn pin is a dot (#10315).
+    //  - Large cards exist only where the width affords them (budget.large >
+    //    0). The placement pass fits the candidates' footprints to the screen
+    //    (no overlap, no edge spill, not under a panel), focused-first — see
+    //    world-map.instructions.md (pipeline step 4). When the large cap is zero
+    //    the pass yields nothing. This whole render model only runs while the
+    //    camera is settled (the isActivelyMoving guard above), so there is no
+    //    live-gesture case to special-case here any more (#7245).
+    //  - Mid placement mirrors the large pass over the heavy candidates the
+    //    cards left, by score: a mid pin that would sit UNDER a placed large
+    //    card, or ON a higher-scored mid pin, is demoted to a small dot — so mid
+    //    pins never stack and never hide beneath a card.
+    //  - Small takes the rest of the N-capped list, so an unfilled heavy slot
+    //    flows down to the dots rather than leaving a pin undrawn.
+    final tiers = ranking.splitTiers(
+      placeLarge: (candidates) => _placeLarge(
+        visible: visible,
+        candidates: candidates,
+        largeBudget: budget.large,
+        largeEligibleIds: largeEligibleIds,
+      ).largeIds,
+      placeMid: (candidates, largeIds) => _placeMid(
+        visible: visible,
+        candidates: candidates,
+        midBudget: budget.mid,
+        largeIds: largeIds,
+      ).midIds,
     );
-
-    // Split the ordered list by the caps: large = what placement fit, then a
-    // geometric mid pass (purely by score — there is no live-session mid gate
-    // any more), then small takes the remainder of the N-capped list (so an
-    // unfilled large slot flows down to lighter tiers rather than crowding).
-    final largeIds = placement.largeIds.toSet();
-    final rest = ranking.ordered.where((id) => !largeIds.contains(id)).toList();
-    // Mid placement mirrors the large pass: a mid pin that would sit UNDER a
-    // placed large card, or ON a higher-scored mid pin, is demoted to a small
-    // dot — so mid pins never stack and never hide beneath a card
-    // (world-map.instructions.md, pipeline step 4).
-    final midPlacement = _placeMid(
-      visible: visible,
-      candidates: rest,
-      midBudget: budget.mid,
-      largeIds: largeIds,
-    );
-    final mediumIds = midPlacement.midIds;
-    final smallIds = rest.where((id) => !mediumIds.contains(id)).toSet();
 
     final render = _createPinRenderer(
       context: context,
       visible: visible,
       signals: signals,
-      largeIds: largeIds,
-      mediumIds: mediumIds,
-      smallIds: smallIds,
+      largeIds: tiers.largeIds,
+      mediumIds: tiers.midIds,
+      smallIds: tiers.smallIds,
+      rankedIds: ranking.ordered,
       focusedId: widget.controller.focusedActivityId,
     );
     _lastSettledRenderer = render;
@@ -750,6 +762,12 @@ class _WorldMapViewState extends State<WorldMapView>
       // the pre-existing behavior now that course pins carry a real roleCount.
       isNewLearner: widget.controller.isNewLearner && widget.controller.isWorld,
       dismissedIds: widget.controller.dismissedLargeIds,
+      focusedId: widget.controller.focusedActivityId,
+      // Only a joined course's map has a Can-Do on show, and it is narrowed to
+      // that one Can-Do.
+      maxPerDiversityKey: heavyPinCapFor(
+        showsOneObjective: widget.controller.selectedMissionId != null,
+      ),
     );
   }
 
@@ -760,6 +778,7 @@ class _WorldMapViewState extends State<WorldMapView>
     required Set<String> largeIds,
     required Set<String> mediumIds,
     required Set<String> smallIds,
+    required List<String> rankedIds,
     required String? focusedId,
   }) {
     final Map<String, PinTier> tiers = {};
@@ -829,6 +848,7 @@ class _WorldMapViewState extends State<WorldMapView>
       activityIdToPingStatus: pings,
       activityIdToState: states,
       activityIdToTier: tiers,
+      rankedIds: rankedIds,
       focusedId: focusedId,
       nonStartableIds: nonStartableIds,
     );
@@ -1393,7 +1413,7 @@ class _WorldMapViewState extends State<WorldMapView>
                   Positioned.fill(
                     child: PinSemanticsLayer(
                       mapController: widget.controller.mapController,
-                      cards: [...render.largeCards, ...render.nonLargeCards],
+                      cards: render.keyboardOrder,
                       stateOf: render.stateOf,
                       onTap: widget.controller.openActivity,
                       // Seat summary for live pins (#8753) — the same derivation the

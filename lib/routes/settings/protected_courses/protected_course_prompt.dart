@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
-import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/course_chats_notice_repo.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
@@ -15,7 +14,7 @@ import 'package:fluffychat/features/tutorials/tutorial_seen_backfill.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
-import 'package:fluffychat/pangea/spaces/space_gone_gate.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/settings/protected_courses/graduation_sheet.dart';
 import 'package:fluffychat/routes/settings/protected_courses/protected_course_name.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
@@ -23,11 +22,12 @@ import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// Headless shell resident that tells a student about each unseen graduation
-/// and asks about each Protected course that asked to manage their account
-/// (managed-accounts.instructions.md): when the app opens, and again whenever
-/// a sync may have changed it (a course turned Protected, a graduation, the
-/// student joining or leaving a course). Each one is shown once a session; the
-/// ask cannot be dismissed, only answered.
+/// and each course made Protected with them in it, which manages their account
+/// from then on (managed-accounts.instructions.md): when the app opens, and
+/// again whenever a sync may have changed it (a course turned Protected, a
+/// graduation, the student joining or leaving a course). Each one is shown
+/// once a session. A course made Protected offers no choice, and its notice
+/// stays until the student taps that they have read it.
 class ProtectedCoursePrompt extends StatefulWidget {
   const ProtectedCoursePrompt({super.key});
 
@@ -39,8 +39,9 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
   RunWhenUnblocked? _gate;
   StreamSubscription<SyncUpdate>? _syncs;
   Client? _client;
+  Timer? _readAgain;
 
-  /// Graduations and asks already queued this session, by room.
+  /// Graduations and notices already queued this session, by room.
   final Set<String> _queued = {};
 
   @override
@@ -53,13 +54,14 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
   void dispose() {
     _gate?.dispose();
     _syncs?.cancel();
+    _readAgain?.cancel();
     ProtectedCourseStatusStore.instance.removeListener(_onStatus);
     super.dispose();
   }
 
   /// Gives way to a tutorial that is running or queued, then shows once it
   /// ends. Not to one merely unseen: the world-map tour starts only on the
-  /// bare map, so a student who stays in their course would never be asked.
+  /// bare map, so a student who stays in their course would never be told.
   /// A tutorial due while a dialog is open does not start over it (the
   /// overlay controller refuses a launch under a modal).
   bool get _tutorialRunning => !MatrixState.tutorialOverlayController.isIdle;
@@ -84,11 +86,49 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
             (roomId) => client.getRoomById(roomId)?.isSpace,
           ),
         )
-        .listen((_) => _refresh());
+        .listen((_) => _onTouched());
     // Every read lands in the store, whoever asked for it, so the prompt
     // queues from there: a read that ran behind another one is not lost.
     ProtectedCourseStatusStore.instance.addListener(_onStatus);
     await _refresh();
+  }
+
+  /// How long to wait before each further read, while a Protected course is not
+  /// yet managing the student.
+  static const _readAgainAfter = [
+    Duration(seconds: 5),
+    Duration(seconds: 15),
+    Duration(seconds: 45),
+    Duration(minutes: 2),
+  ];
+
+  /// The server manages a course's students just after it writes the event that
+  /// makes the course Protected, and sends nothing when it is done. A read this
+  /// quick can come before that, by longer in a large course or when a read
+  /// fails, so more follow until the course manages the student. They stop
+  /// after the last wait: a student who graduated is still in a Protected
+  /// course that does not manage them, and one still untold is told at the
+  /// next start.
+  Future<void> _onTouched([int attempt = 0]) async {
+    await _refresh();
+    final client = _client;
+    if (client == null || !mounted) return;
+    final managing =
+        ProtectedCourseStatusStore.instance
+            .statusOf(client.userID)
+            ?.managedBy ??
+        const [];
+    final waiting = client.rooms.any(
+      (room) =>
+          room.isSpace &&
+          room.membership == Membership.join &&
+          room.isProtectedCourse &&
+          !room.isRoomAdmin &&
+          !managing.contains(room.id),
+    );
+    _readAgain?.cancel();
+    if (!waiting || attempt >= _readAgainAfter.length) return;
+    _readAgain = Timer(_readAgainAfter[attempt], () => _onTouched(attempt + 1));
   }
 
   Future<void> _refresh() async {
@@ -112,7 +152,7 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     if (status.courseChatsAllowed == false && status.managedBy.isNotEmpty) {
       _courseChatsTurnedOff();
     } else if (status.courseChatsAllowed == true || status.managedBy.isEmpty) {
-      // Not awaited: the asks and graduations below never wait on storage.
+      // Not awaited: the notices and graduations below never wait on storage.
       unawaited(
         CourseChatsNoticeRepo.clear(userId).catchError(
           (Object e, StackTrace s) =>
@@ -123,20 +163,17 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     final graduations = status.graduations
         .where((roomId) => _queued.add('graduated $roomId'))
         .toList();
-    final asked = status.asked
-        .where((roomId) => _queued.add('asked $roomId'))
+    final madeProtected = status.madeProtected
+        .where((course) => _queued.add('protected ${course.roomId}'))
         .toList();
-    if (graduations.isEmpty && asked.isEmpty) return;
+    if (graduations.isEmpty && madeProtected.isEmpty) return;
     if (!mounted) return;
-    final names = await protectedCourseNames(context, [
-      ...graduations,
-      ...asked,
-    ]);
+    final names = await protectedCourseNames(context, graduations);
     if (!mounted) return;
     _steps.addAll([
       for (final roomId in graduations)
         () => _graduated(client, roomId, names[roomId]!),
-      for (final roomId in asked) () => _asked(client, roomId, names[roomId]!),
+      for (final course in madeProtected) () => _madeProtected(client, course),
     ]);
     // A dialog already waiting or open takes the new ones in turn.
     if (_gate == null) _next();
@@ -209,12 +246,12 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     )..start();
   }
 
-  /// Whether the last read still lists [roomId] in [of]: an ask answered or
-  /// a graduation seen elsewhere while this one waited is not shown.
+  /// Whether the last read still lists [roomId] in [of]: one seen on another
+  /// device while this one waited is not shown.
   bool _stillPending(
     Client client,
     String roomId,
-    List<String> Function(ProtectedCourseStatus) of,
+    Iterable<String> Function(ProtectedCourseStatus) of,
   ) {
     final status = ProtectedCourseStatusStore.instance.statusOf(client.userID);
     return status != null && of(status).contains(roomId);
@@ -241,41 +278,64 @@ class _ProtectedCoursePromptState extends State<ProtectedCoursePrompt> {
     );
   }
 
-  Future<void> _asked(Client client, String roomId, String name) async {
-    if (!mounted || !_stillPending(client, roomId, (s) => s.asked)) return;
+  Future<void> _madeProtected(Client client, MadeProtected course) async {
+    final roomId = course.roomId;
+    bool pending() => _stillPending(
+      client,
+      roomId,
+      (s) => s.madeProtected.map((c) => c.roomId),
+    );
+    if (!mounted || !pending()) return;
+    final others = ProtectedCourseStatusStore.instance
+        .statusOf(client.userID)!
+        .managedBy
+        .where((other) => other != roomId)
+        .toList();
+    final (names, teacher) = await (
+      protectedCourseNames(context, [roomId, ...others]),
+      _nameOf(client, course.by),
+    ).wait;
+    if (!mounted || !pending()) return;
+    // Something opened during the reads: wait its turn again.
+    if (_mustWait) {
+      _steps.insert(0, () => _madeProtected(client, course));
+      return;
+    }
     final l10n = L10n.of(context);
-    final result = await showOkCancelAlertDialog(
+    final read = await showOkAlertDialog(
       context: context,
-      title: l10n.protectedAskedToManage(name),
-      message: l10n.protectedDeclineLeaves(name),
-      okLabel: l10n.accept,
-      cancelLabel: l10n.decline,
-      // The student chooses: tapping outside or back does not answer for them.
+      title: l10n.protectedNowManages(names[roomId]!),
+      message: [
+        l10n.protectedNowManagesWho(teacher),
+        if (others.isNotEmpty)
+          l10n.protectedAlsoManagedBy(
+            others.map((other) => names[other]!).join(', '),
+          ),
+      ].join('\n\n'),
+      okLabel: l10n.gotIt,
+      selectable: false,
+      // It stays until the student says they have read it.
       barrierDismissible: false,
     );
-    if (result == null || !mounted) return;
-    final accept = result == OkCancelResult.ok;
-    // Declining takes the student out of the course. They chose to leave, so
-    // the "removed from this course" notice must not follow. Set before the
-    // request, since the leave can sync before its answer arrives, and undone
-    // if the decline failed, so a real removal is still told.
-    if (!accept) SpaceGoneGate.suppressFor(roomId);
-    final answered = await showFutureLoadingDialog(
+    if (read == null || !mounted) return;
+    // A failure is shown, and the notice comes back the next time they open
+    // the app.
+    await showFutureLoadingDialog(
       context: context,
-      future: () => client.answerManagement(roomId, accept: accept),
+      future: () => client.markMadeProtectedSeen(roomId),
     );
-    if (!accept && answered.isError) SpaceGoneGate.unsuppressFor(roomId);
-    if (answered.isError) return;
-    // The answer changes who manages the account, which the refusal wording
-    // and "Managed by" read; it need not come with a sync that says so.
-    unawaited(_refresh());
-    if (accept || !mounted) return;
-    // Off the course they just left, if it is the one on screen.
-    final router = GoRouter.maybeOf(context);
-    if (router != null &&
-        activeSpaceIdFor(router.routeInformationProvider.value.uri) == roomId) {
-      router.go(WorkspaceNav.clearAll());
+  }
+
+  /// [userId]'s name; the name in their address when their profile has none or
+  /// cannot be read.
+  Future<String> _nameOf(Client client, String userId) async {
+    try {
+      final name = (await client.getProfileFromUserId(userId)).displayName;
+      if (name != null && name.isNotEmpty) return name;
+    } catch (e, s) {
+      ErrorHandler.logError(e: e, s: s, data: {'user_id': userId});
     }
+    return userId.localpart ?? userId;
   }
 
   @override

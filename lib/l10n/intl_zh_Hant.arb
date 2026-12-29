@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-27 12:49:50.860024",
+    "@@last_modified": "2026-12-28 13:37:40.328270",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -9948,8 +9948,6 @@
     "emptyCoursePlan": "此課程尚未有任何活動",
     "practiceChooseAType": "選擇練習類型以開始",
     "protectedUnavailable": "此功能目前無法使用，請稍後再試。",
-    "protectedAskedToManage": "您的老師要求在「{course}」中管理您的帳戶",
-    "protectedDeclineLeaves": "如果您拒絕，您將離開「{course}」。",
     "managedByCourse": "由「{course}」管理",
     "graduatedTitle": "已畢業",
     "sessionFinished": "太遲了！此活動已結束。",
@@ -10199,5 +10197,10 @@
     "emailLoadErrorBody": "檢查您的連線並重試。",
     "writingAssistanceChoicesDescription": "Pangea Chat 不僅會更正或翻譯您的訊息，它還會提供多種選擇。有些是正確的，有些是錯誤的，有時甚至有多個正確答案。",
     "translatingLabel": "翻譯中…",
-    "missionConversation": "對話"
+    "missionConversation": "對話",
+    "contentByCreator": "由 {name} 提供",
+    "turnPhoneUpright": "請將手機直立以使用 Pangea Chat",
+    "protectedNowManages": "{course} 現在管理您的帳戶",
+    "protectedNowManagesWho": "{teacher} 將其設為受保護的課程。其教師決定您在課程之外可以做什麼，並且只有他們可以讓您畢業。",
+    "protectedAlsoManagedBy": "您的帳戶也由 {courses} 管理。如果他們的設定不同，則以較嚴格的設定為準。"
 }

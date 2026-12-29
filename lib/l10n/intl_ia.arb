@@ -1324,7 +1324,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-27 12:49:46.786817",
+    "@@last_modified": "2026-12-28 13:37:30.826870",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10772,8 +10772,6 @@
     "emptyCoursePlan": "Iste curso non ha activitates ancora",
     "practiceChooseAType": "Selige un typo de practica pro comenciar",
     "protectedUnavailable": "Isto non es disponibile nunc, reprova plus tarde.",
-    "protectedAskedToManage": "Tu maestro ha demandate de gerer tu conto in {course}",
-    "protectedDeclineLeaves": "Si tu declina, tu quitara {course}.",
     "managedByCourse": "Gerite per {course}",
     "graduatedTitle": "Graduate",
     "sessionFinished": "Troppo tarde! Iste activitate ha finite.",
@@ -11023,5 +11021,10 @@
     "emailLoadErrorBody": "Verifica tu connexion e reprova.",
     "writingAssistanceChoicesDescription": "Pangea Chat non solmente corrige o traduce tu message. Illo te da optiones. Alicunes es correcte e alicunes es incorrecte, e a vices plus de un es correcte.",
     "translatingLabel": "Traducente…",
-    "missionConversation": "Conversation"
+    "missionConversation": "Conversation",
+    "contentByCreator": "Per {name}",
+    "turnPhoneUpright": "Torna tu telephono vertical pro usar Pangea Chat",
+    "protectedNowManages": "{course} ora gere tu conto",
+    "protectedNowManagesWho": "{teacher} lo ha facite un curso Protegite. Su professores decide lo que tu pote facer foras del curso, e solmente illes pote graduar te.",
+    "protectedAlsoManagedBy": "Tu conto es etiam gerite per {courses}. Ubi lor configurationes differe, le plus stricte se applica."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-27 12:49:49.431917",
+    "@@last_modified": "2026-12-28 13:37:37.189713",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10781,8 +10781,6 @@
     "emptyCoursePlan": "Tento kurz zatiaľ nemá žiadne aktivity",
     "practiceChooseAType": "Vyberte typ cvičenia, ktorým chcete začať",
     "protectedUnavailable": "Toto momentálne nie je k dispozícii, skúste to neskôr.",
-    "protectedAskedToManage": "Váš učiteľ požiadal o správu vášho účtu v kurze {course}",
-    "protectedDeclineLeaves": "Ak odmietnete, opustíte kurz {course}.",
     "managedByCourse": "Spravuje kurz {course}",
     "graduatedTitle": "Absolvované",
     "sessionFinished": "Príliš neskoro! Táto aktivita sa skončila.",
@@ -11032,5 +11030,10 @@
     "emailLoadErrorBody": "Skontrolujte pripojenie a skúste to znova.",
     "writingAssistanceChoicesDescription": "Pangea Chat vašu správu nielen opraví alebo preloží. Ponúka vám možnosti. Niektoré sú správne, iné nesprávne a niekedy je správnych aj viacero možností.",
     "translatingLabel": "Prekladá sa…",
-    "missionConversation": "Konverzácia"
+    "missionConversation": "Konverzácia",
+    "contentByCreator": "Od {name}",
+    "turnPhoneUpright": "Otočte telefón zvisle, aby ste mohli používať Pangea Chat",
+    "protectedNowManages": "{course} teraz spravuje váš účet",
+    "protectedNowManagesWho": "{teacher} z neho urobil chránený kurz. Jeho učitelia rozhodujú o tom, čo môžete robiť mimo kurzu, a iba oni vás môžu promovať.",
+    "protectedAlsoManagedBy": "Váš účet spravujú aj {courses}. Tam, kde sa ich nastavenia líšia, platí prísnejšie."
 }

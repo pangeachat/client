@@ -1764,7 +1764,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-27 12:49:49.571425",
+    "@@last_modified": "2026-12-28 13:37:37.069058",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10781,8 +10781,6 @@
     "emptyCoursePlan": "Ta tečaj še nima aktivnosti",
     "practiceChooseAType": "Izberite vrsto vaje za začetek",
     "protectedUnavailable": "To trenutno ni na voljo, poskusite znova pozneje.",
-    "protectedAskedToManage": "Vaš učitelj je zahteval upravljanje vašega računa v {course}",
-    "protectedDeclineLeaves": "Če zavrnete, boste zapustili {course}.",
     "managedByCourse": "Upravlja {course}",
     "graduatedTitle": "Diplomiral",
     "sessionFinished": "Prepozno! Ta dejavnost je končana.",
@@ -11032,5 +11030,10 @@
     "emailLoadErrorBody": "Preverite svojo povezavo in poskusite znova.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne popravlja ali prevaja samo vašega sporočila. Ponuja vam izbire. Nekatere so pravilne, nekatere napačne, včasih pa je pravilnih več.",
     "translatingLabel": "Prevajanje…",
-    "missionConversation": "Pogovor"
+    "missionConversation": "Pogovor",
+    "contentByCreator": "Avtor: {name}",
+    "turnPhoneUpright": "Obrnite telefon pokončno za uporabo Pangea Chat",
+    "protectedNowManages": "{course} zdaj upravlja vaš račun",
+    "protectedNowManagesWho": "{teacher} je to določil kot zaščiten tečaj. Njegovi učitelji odločajo, kaj lahko počnete zunaj tečaja, in samo oni vas lahko diplomirajo.",
+    "protectedAlsoManagedBy": "Vaš račun upravljajo tudi {courses}. Kjer se njihove nastavitve razlikujejo, velja strožja."
 }

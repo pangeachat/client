@@ -51,12 +51,27 @@ class SelectRoleSessionController extends State<SelectRoleSession>
   bool _confirmed = false;
   final _goalsHandler = GoalsSubscriptionHandler();
 
+  /// Whether the role cards have had their one scroll into view.
+  bool _revealedRoleCards = false;
+
   @override
   void initState() {
     super.initState();
     // A fresh role selection starts unpicked — a stale pick from an earlier
     // visit would satisfy the roles tutorial's armed step instantly.
     widget.controller.pickedRoleNotifier.value = null;
+    _revealRoleCardsOnceLoaded();
+  }
+
+  /// On a short screen the role names sit below the picture, out of view. A
+  /// launch opened from its link gets here before the plan, and so the cards,
+  /// have loaded.
+  void _revealRoleCardsOnceLoaded() {
+    if (_revealedRoleCards || widget.controller.loading) return;
+    _revealedRoleCards = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.controller.revealRoleCards();
+    });
   }
 
   @override
@@ -74,6 +89,7 @@ class SelectRoleSessionController extends State<SelectRoleSession>
   @override
   void didUpdateWidget(covariant SelectRoleSession oldWidget) {
     super.didUpdateWidget(oldWidget);
+    _revealRoleCardsOnceLoaded();
     if (oldWidget.roomId != widget.roomId) {
       setState(() {
         _selectedRoleId = null;
@@ -124,14 +140,7 @@ class SelectRoleSessionController extends State<SelectRoleSession>
   }
 
   @override
-  bool showStarsCard(String id) {
-    if (_confirmed || isRoleSelected(id)) return false;
-    final assigned =
-        activityRoom?.assignedRoles ??
-        widget.summary?.joinedUsersWithRoles ??
-        {};
-    return !assigned.containsKey(id);
-  }
+  bool showStarsCard(String id) => false;
 
   @override
   double get roleCardOpacity => 1.0;

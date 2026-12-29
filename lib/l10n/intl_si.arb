@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-27 12:49:49.594978",
+    "@@last_modified": "2026-12-28 13:37:37.511607",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2492,8 +2492,6 @@
     "emptyCoursePlan": "මෙම පාඨමාලාවේ තවමත් ක්‍රියාකාරකම් නොමැත",
     "practiceChooseAType": "ආරම්භ කිරීමට පුහුණු වර්ගයක් තෝරන්න",
     "protectedUnavailable": "මෙය දැනට ලබා ගත නොහැක, පසුව නැවත උත්සාහ කරන්න.",
-    "protectedAskedToManage": "ඔබේ ගුරුවරයා {course} හි ඔබේ ගිණුම කළමනාකරණය කිරීමට ඉල්ලා ඇත",
-    "protectedDeclineLeaves": "ඔබ ප්‍රතික්ෂේප කළහොත්, ඔබ {course} හැර යනු ඇත.",
     "managedByCourse": "{course} විසින් කළමනාකරණය කරනු ලැබේ",
     "graduatedTitle": "උපාධිය ලබා ඇත",
     "sessionFinished": "ප්‍රමාද වැඩියි! මෙම ක්‍රියාකාරකම අවසන් වී ඇත.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
     "writingAssistanceChoicesDescription": "Pangea Chat ඔබගේ පණිවිඩය නිවැරදි කිරීම හෝ පරිවර්තනය කිරීම පමණක් සිදු නොකරයි. එය ඔබට විකල්ප ලබා දෙයි. සමහර ඒවා නිවැරදි වන අතර සමහර ඒවා වැරදි වන අතර සමහර විට එකකට වඩා නිවැරදි වේ.",
     "translatingLabel": "පරිවර්තනය වෙමින් පවතී…",
-    "missionConversation": "සංවාදය"
+    "missionConversation": "සංවාදය",
+    "contentByCreator": "{name} විසින්",
+    "turnPhoneUpright": "Pangea Chat භාවිත කිරීමට ඔබගේ දුරකථනය කෙළින් තබා ගන්න",
+    "protectedNowManages": "{course} දැන් ඔබගේ ගිණුම කළමනාකරණය කරයි",
+    "protectedNowManagesWho": "{teacher} මෙය ආරක්‍ෂිත පාඨමාලාවක් බවට පත් කළේය. පාඨමාලාවෙන් පිටත ඔබට කළ හැකි දේ ඔවුන්ගේ ගුරුවරුන් තීරණය කරන අතර, ඔවුන්ට පමණක් ඔබව උපාධිධාරියෙකු කළ හැක.",
+    "protectedAlsoManagedBy": "ඔබගේ ගිණුම {courses} මගින්ද කළමනාකරණය කෙරේ. ඔවුන්ගේ සැකසුම් වෙනස් වන විට, වඩා දැඩි එක අදාළ වේ."
 }

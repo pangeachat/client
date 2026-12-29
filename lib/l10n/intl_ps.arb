@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-27 12:49:49.038589",
+    "@@last_modified": "2026-12-28 13:37:36.365771",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2492,8 +2492,6 @@
     "emptyCoursePlan": "دا کورس تر اوسه هیڅ فعالیت نلري",
     "practiceChooseAType": "د پیل کولو لپاره د تمرین ډول وټاکئ",
     "protectedUnavailable": "دا اوس مهال شتون نلري، وروسته بیا هڅه وکړئ.",
-    "protectedAskedToManage": "ستاسو ښوونکي په {course} کې ستاسو د حساب مدیریت غوښتنه کړې ده.",
-    "protectedDeclineLeaves": "که تاسو رد کړئ، نو تاسو به {course} پریږدئ.",
     "managedByCourse": "د {course} لخوا اداره کیږي",
     "graduatedTitle": "فارغ شوی",
     "sessionFinished": "ډېر ناوخته! دا فعالیت پای ته رسیدلی دی.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "خپله اړیکه وګورئ او بیا هڅه وکړئ.",
     "writingAssistanceChoicesDescription": "Pangea Chat یوازې ستاسو پیغام سم یا ژباړي نه. دا تاسو ته انتخابونه درکوي. ځینې سم دي او ځینې غلط دي، او کله ناکله له یو څخه ډیر سم وي.",
     "translatingLabel": "ژباړل کیږي…",
-    "missionConversation": "مکالمه"
+    "missionConversation": "مکالمه",
+    "contentByCreator": "د {name} لخوا",
+    "turnPhoneUpright": "د Pangea Chat کارولو لپاره خپل تلیفون نېغ ونیسئ",
+    "protectedNowManages": "{course} اوس ستاسو حساب اداره کوي",
+    "protectedNowManagesWho": "{teacher} دا یو خوندي کورس جوړ کړی دی. د دې ښوونکي پریکړه کوي چې تاسو د کورس څخه بهر څه کولی شئ، او یوازې دوی کولی شي تاسو فارغ کړي.",
+    "protectedAlsoManagedBy": "ستاسو حساب د {courses} لخوا هم اداره کیږي. چیرې چې د دوی تنظیمات توپیر لري، سخت ترې پلي کیږي."
 }

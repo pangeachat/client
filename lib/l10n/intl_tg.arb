@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-27 12:49:50.335329",
+    "@@last_modified": "2026-12-28 13:37:39.373731",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2492,8 +2492,6 @@
     "emptyCoursePlan": "Ин курс ҳанӯз ягон фаъолият надорад",
     "practiceChooseAType": "Намуди машқро барои оғоз интихоб кунед",
     "protectedUnavailable": "Ин ҳоло дастрас нест, баъдтар кӯшиш кунед.",
-    "protectedAskedToManage": "Муаллими шумо хоҳиш кард, ки ҳисоби шуморо дар {course} идора кунад",
-    "protectedDeclineLeaves": "Агар шумо рад кунед, шумо {course}-ро тарк мекунед.",
     "managedByCourse": "Аз ҷониби {course} идора карда мешавад",
     "graduatedTitle": "Хатм карда шуд",
     "sessionFinished": "Дер шуд! Ин фаъолият ба охир расид.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Пайвасти худро тафтиш кунед ва дубора кӯшиш кунед.",
     "writingAssistanceChoicesDescription": "Pangea Chat на танҳо паёми шуморо ислоҳ ё тарҷума мекунад. Он ба шумо интихобҳо медиҳад. Баъзеи онҳо дуруст ва баъзеи онҳо нодурустанд ва баъзан зиёда аз якто дуруст аст.",
     "translatingLabel": "Тарҷума мешавад…",
-    "missionConversation": "Сӯҳбат"
+    "missionConversation": "Сӯҳбат",
+    "contentByCreator": "Аз ҷониби {name}",
+    "turnPhoneUpright": "Барои истифодаи Pangea Chat телефонро рост гардонед",
+    "protectedNowManages": "{course} акнун ҳисоби шуморо идора мекунад",
+    "protectedNowManagesWho": "{teacher} онро курси муҳофизатшуда кард. Муаллимони он тасмим мегиранд, ки шумо берун аз курс чӣ кор карда метавонед ва танҳо онҳо метавонанд шуморо хатм кунанд.",
+    "protectedAlsoManagedBy": "Ҳисоби шумо инчунин аз ҷониби {courses} идора карда мешавад. Дар ҳолатҳое, ки танзимоти онҳо фарқ мекунанд, танзимоти сахттар татбиқ мешавад."
 }

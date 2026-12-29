@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-27 12:49:45.691722",
+    "@@last_modified": "2026-12-28 13:37:29.875144",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2492,8 +2492,6 @@
     "emptyCoursePlan": "Chan eil gnìomhachd sam bith aig a’ chùrsa seo fhathast",
     "practiceChooseAType": "Tagh seòrsa cleachdaidh airson tòiseachadh",
     "protectedUnavailable": "Chan eil seo ri fhaighinn an-dràsta, feuch ris a-rithist nas fhaide air adhart.",
-    "protectedAskedToManage": "Dh’iarr do thidsear air do chunntas a riaghladh ann an {course}",
-    "protectedDeclineLeaves": "Ma dhiùltas tu, fàgaidh tu {course}.",
     "managedByCourse": "Air a riaghladh le {course}",
     "graduatedTitle": "Ceumnaichte",
     "sessionFinished": "Rò fhadalach! Tha an gnìomhachd seo deiseil.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Thoir sùil air a' cheangal agad agus feuch ris a-rithist.",
     "writingAssistanceChoicesDescription": "Chan e a-mhàin gu bheil Pangea Chat a' ceartachadh no ag eadar-theangachadh do theachdaireachd. Bheir e roghainnean dhut. Tha cuid dhiubh ceart agus cuid dhiubh ceàrr, agus uaireannan tha barrachd air aon dhiubh ceart.",
     "translatingLabel": "’Ga eadar-theangachadh…",
-    "missionConversation": "Còmhradh"
+    "missionConversation": "Còmhradh",
+    "contentByCreator": "Le {name}",
+    "turnPhoneUpright": "Tionndaidh am fòn agad gu dìreach gus Pangea Chat a chleachdadh",
+    "protectedNowManages": "Tha {course} a-nis a’ stiùireadh do chunntais",
+    "protectedNowManagesWho": "Rinn {teacher} cùrsa Dìonta dheth. Bidh na tidsearan aige a’ co-dhùnadh dè as urrainn dhut a dhèanamh taobh a-muigh a’ chùrsa, agus is iadsan a-mhàin as urrainn do cheumnachadh.",
+    "protectedAlsoManagedBy": "Tha do chunntas cuideachd air a stiùireadh le {courses}. Far a bheil na roghainnean aca eadar-dhealaichte, bidh an tè as cruaidhe a’ buntainn."
 }

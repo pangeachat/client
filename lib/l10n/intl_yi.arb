@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-27 12:49:50.828450",
+    "@@last_modified": "2026-12-28 13:37:40.475952",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2492,8 +2492,6 @@
     "emptyCoursePlan": "דער קורס האט נאך נישט קיין אקטיוויטעטן",
     "practiceChooseAType": "קלויבט אויס אַ פּראַקטישער טיפּ צו אָנהייבן",
     "protectedUnavailable": "דאָס איז איצט נישט פֿאַראַן, פּרוּווט ווידער שפּעטער.",
-    "protectedAskedToManage": "אײַער לערער האָט געבעטן צו פֿירן אײַער קאָנטע אין {course}",
-    "protectedDeclineLeaves": "אויב איר וועט אָפּזאָגן, וועט איר פֿאַרלאָזן {course}.",
     "managedByCourse": "געפֿירט פֿון {course}",
     "graduatedTitle": "גראַדויִרט",
     "sessionFinished": "צו שפּעט! די אַקטיוויטעט איז פאַרטיק.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "קאָנטראָלירט אייער פֿאַרבינדונג און פּרוּווט ווידער.",
     "writingAssistanceChoicesDescription": "פּאַנגעאַ טשאַט קאָרעקטירט אָדער איבערזעצט ניט נאָר אייער מעסעדזש. עס גיט אייך ברירות. טייל זענען ריכטיק און טייל זענען פאַלש, און אַמאָל זענען מער ווי איין ריכטיק.",
     "translatingLabel": "איבערזעצן…",
-    "missionConversation": "שמועס"
+    "missionConversation": "שמועס",
+    "contentByCreator": "פֿון {name}",
+    "turnPhoneUpright": "האַלט דײַן טעלעפֿאָן גלײַך אויף צו ניצן Pangea Chat",
+    "protectedNowManages": "{course} פארוואלטעט איצט אייער קאנטע",
+    "protectedNowManagesWho": "{teacher} האט עס געמאכט א באשיצטע קורס. אירע לערערס באשליסן וואס איר קענט טון אויסער די קורס, און נאר זיי קענען אייך גראדואירן.",
+    "protectedAlsoManagedBy": "אייער קאנטע ווערט אויך פארוואלטעט דורך {courses}. וואו זייערע איינשטעלונגען זענען אנדערש, גילט די שטרענגערע."
 }

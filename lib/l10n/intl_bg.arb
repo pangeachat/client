@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-27 12:49:44.488562",
+    "@@last_modified": "2026-12-28 13:37:26.709370",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2492,8 +2492,6 @@
     "emptyCoursePlan": "Този курс все още няма дейности",
     "practiceChooseAType": "Изберете тип упражнение, за да започнете",
     "protectedUnavailable": "Това не е налично в момента, опитайте отново по-късно.",
-    "protectedAskedToManage": "Вашият учител поиска да управлява акаунта ви в {course}",
-    "protectedDeclineLeaves": "Ако откажете, ще напуснете {course}.",
     "managedByCourse": "Управлявано от {course}",
     "graduatedTitle": "Завършил",
     "sessionFinished": "Твърде късно! Тази дейност приключи.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Проверете връзката си и опитайте отново.",
     "writingAssistanceChoicesDescription": "Pangea Chat не просто коригира или превежда вашето съобщение. Той ви дава избор. Някои са правилни, а други грешни, а понякога повече от един са правилни.",
     "translatingLabel": "Превежда се…",
-    "missionConversation": "Разговор"
+    "missionConversation": "Разговор",
+    "contentByCreator": "От {name}",
+    "turnPhoneUpright": "Завъртете телефона си вертикално, за да използвате Pangea Chat",
+    "protectedNowManages": "{course} вече управлява акаунта ви",
+    "protectedNowManagesWho": "{teacher} го направи защитен курс. Неговите учители решават какво можете да правите извън курса и само те могат да ви дипломират.",
+    "protectedAlsoManagedBy": "Акаунтът ви също се управлява от {courses}. Когато настройките им се различават, се прилага по-строгата."
 }

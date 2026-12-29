@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-27 12:49:50.149460",
+    "@@last_modified": "2026-12-28 13:37:38.777596",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2492,8 +2492,6 @@
     "emptyCoursePlan": "Kozi hii haina shughuli bado",
     "practiceChooseAType": "Chagua aina ya mazoezi ya kuanza",
     "protectedUnavailable": "Hii haipatikani kwa sasa, jaribu tena baadaye.",
-    "protectedAskedToManage": "Mwalimu wako aliomba kudhibiti akaunti yako katika {course}",
-    "protectedDeclineLeaves": "Ukikataa, utaondoka {course}.",
     "managedByCourse": "Inasimamiwa na {course}",
     "graduatedTitle": "Umehitimu",
     "sessionFinished": "Umechelewa! Shughuli hii imekwisha.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Angalia muunganisho wako kisha ujaribu tena.",
     "writingAssistanceChoicesDescription": "Pangea Chat hairekebishi au kutafsiri ujumbe wako tu. Inakupa chaguo. Baadhi ni sahihi na baadhi si sahihi, na wakati mwingine zaidi ya moja ni sahihi.",
     "translatingLabel": "Inatafsiri…",
-    "missionConversation": "Mazungumzo"
+    "missionConversation": "Mazungumzo",
+    "contentByCreator": "Na {name}",
+    "turnPhoneUpright": "Weka simu yako wima ili kutumia Pangea Chat",
+    "protectedNowManages": "{course} sasa inasimamia akaunti yako",
+    "protectedNowManagesWho": "{teacher} aliifanya kozi Iliyolindwa. Walimu wake huamua unachoweza kufanya nje ya kozi, na wao pekee ndio wanaweza kukuhitimu.",
+    "protectedAlsoManagedBy": "Akaunti yako pia inasimamiwa na {courses}. Pale ambapo mipangilio yao inatofautiana, ile kali zaidi ndiyo itatumika."
 }

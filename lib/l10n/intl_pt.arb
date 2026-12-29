@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-27 12:49:49.016900",
+    "@@last_modified": "2026-12-28 13:37:36.063195",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -10780,8 +10780,6 @@
     "emptyCoursePlan": "Este curso ainda não tem atividades",
     "practiceChooseAType": "Escolha um tipo de prática para começar",
     "protectedUnavailable": "Isto não está disponível agora, tente novamente mais tarde.",
-    "protectedAskedToManage": "Seu professor pediu para gerenciar sua conta em {course}",
-    "protectedDeclineLeaves": "Se você recusar, você sairá de {course}.",
     "managedByCourse": "Gerenciado por {course}",
     "graduatedTitle": "Formado",
     "sessionFinished": "Tarde demais! Esta atividade terminou.",
@@ -11031,5 +11029,10 @@
     "emailLoadErrorBody": "Verifique sua conexão e tente novamente.",
     "writingAssistanceChoicesDescription": "O Pangea Chat não apenas corrige ou traduz sua mensagem. Ele oferece opções. Algumas estão certas e outras erradas, e às vezes mais de uma está certa.",
     "translatingLabel": "A traduzir…",
-    "missionConversation": "Conversa"
+    "missionConversation": "Conversa",
+    "contentByCreator": "Por {name}",
+    "turnPhoneUpright": "Vire o telefone na vertical para usar o Pangea Chat",
+    "protectedNowManages": "{course} agora gerencia sua conta",
+    "protectedNowManagesWho": "{teacher} tornou este um curso Protegido. Os professores decidem o que você pode fazer fora do curso, e só eles podem te graduar.",
+    "protectedAlsoManagedBy": "Sua conta também é gerenciada por {courses}. Onde as configurações diferem, a mais rigorosa se aplica."
 }

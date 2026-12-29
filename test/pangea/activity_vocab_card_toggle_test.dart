@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_vocab_widget.dart';
+import 'package:fluffychat/routes/chat/events/tokens/underline_text_widget.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'get_test_client.dart';
 import 'word_card_test_matrix.dart';
@@ -76,7 +77,7 @@ void main() {
 
   /// English throughout — one locale per isolate, or a second set of delegates
   /// loads asynchronously and leaves the subtree empty for the pumped frames.
-  Future<void> pumpVocab(WidgetTester tester) async {
+  Future<void> pumpVocab(WidgetTester tester, {bool plain = false}) async {
     await tester.pumpWidget(
       WordCardTestMatrix(
         clients: [client],
@@ -93,6 +94,7 @@ void main() {
               activityLangCode: 'es',
               usedVocab: null,
               roomId: null,
+              plain: plain,
             ),
           ),
         ),
@@ -144,6 +146,26 @@ void main() {
 
   bool cardIsOpen(Vocab v) =>
       MatrixState.pAnyState.isOverlayOpen(overlayKey: overlayKeyFor(v));
+
+  testWidgets('plain: no heading, no underline on the open word, and a tap '
+      'still opens its card', (tester) async {
+    await pumpVocab(tester, plain: true);
+    expect(find.text('Suggested vocab'), findsNothing);
+
+    await tester.tap(find.text(vocab.first.lemma, findRichText: true));
+    await tester.pump();
+    await tester.pump();
+    expect(cardIsOpen(vocab.first), isTrue);
+    for (final word in tester.widgetList<UnderlineText>(
+      find.descendant(
+        of: find.byType(ActivityVocabWidget),
+        matching: find.byType(UnderlineText),
+      ),
+    )) {
+      expect(word.underlineColor, isNull);
+    }
+    await tester.pump(const Duration(seconds: 1));
+  });
 
   testWidgets('selecting the same chip twice opens then closes its card', (
     tester,

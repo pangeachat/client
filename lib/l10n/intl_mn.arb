@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-27 12:49:48.508853",
+    "@@last_modified": "2026-12-28 13:37:35.259314",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2492,8 +2492,6 @@
     "emptyCoursePlan": "Энэ хичээлд одоогоор ямар ч үйл ажиллагаа алга байна",
     "practiceChooseAType": "Эхлэхийн тулд дасгалын төрлийг сонгоно уу",
     "protectedUnavailable": "Одоогоор боломжгүй байна, дараа дахин оролдоно уу.",
-    "protectedAskedToManage": "Таны багш таны бүртгэлийг {course} дотор удирдахыг хүссэн байна",
-    "protectedDeclineLeaves": "Хэрэв та татгалзвал, та {course}-ийг орхих болно.",
     "managedByCourse": "{course}-ээр удирдуулсан",
     "graduatedTitle": "Төгссөн",
     "sessionFinished": "Хэтэрхий оройтлоо! Энэ үйл ажиллагаа дууссан байна.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Холболтоо шалгаад дахин оролдоно уу.",
     "writingAssistanceChoicesDescription": "Pangea Chat нь таны мессежийг зөвхөн засах эсвэл орчуулахгүй. Энэ нь танд сонголтуудыг өгдөг. Зарим нь зөв, зарим нь буруу, заримдаа нэгээс олон нь зөв байдаг.",
     "translatingLabel": "Орчуулж байна…",
-    "missionConversation": "Харилцан яриа"
+    "missionConversation": "Харилцан яриа",
+    "contentByCreator": "{name} бүтээсэн",
+    "turnPhoneUpright": "Пангеа чатыг ашиглахын тулд утсаа босоо байрлалд эргүүлнэ үү",
+    "protectedNowManages": "{course} одоо таны бүртгэлийг удирдана",
+    "protectedNowManagesWho": "{teacher} үүнийг Хамгаалагдсан хичээл болгосон. Хичээлийн багш нар таныг хичээлээс гадуур юу хийхийг шийддэг бөгөөд зөвхөн тэд таныг төгсгөж чадна.",
+    "protectedAlsoManagedBy": "Таны бүртгэлийг мөн {courses} удирддаг. Тэдгээрийн тохиргоо өөр байвал илүү хатуу тохиргоо хэрэгжинэ."
 }

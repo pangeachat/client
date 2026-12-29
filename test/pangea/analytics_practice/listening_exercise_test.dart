@@ -246,7 +246,9 @@ void main() {
   ) async {
     await pumpListening(tester, client: client, store: store);
 
-    // One second in ([_PlayingPlayer]), and still the length.
+    // The pause button shows the clip is playing. It is one second in
+    // ([_PlayingPlayer]), and the label is still the length.
+    expect(find.byIcon(Icons.pause_outlined), findsOneWidget);
     expect(find.text('00:03'), findsOneWidget);
   });
 }
@@ -521,7 +523,7 @@ class _ListeningPractice with Diagnosticable implements AnalyticsPracticeState {
 
 class _PlayingPlayer implements AudioPlayer {
   @override
-  bool get playing => false;
+  bool get playing => true;
 
   @override
   double get speed => 1.0;

@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-27 12:49:46.954489",
+    "@@last_modified": "2026-12-28 13:37:32.194195",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2492,8 +2492,6 @@
     "emptyCoursePlan": "Mụta ihe a enweghị ihe omume ọ bụla ugbu a",
     "practiceChooseAType": "Họrọ ụdị omume ị ga-amalite",
     "protectedUnavailable": "Nke a adịghị ugbu a, nwaa ọzọ ma emechaa.",
-    "protectedAskedToManage": "Onye nkuzi gị rịọrọ ka ọ jikwaa akaụntụ gị na {course}",
-    "protectedDeclineLeaves": "Ọ bụrụ na ị jụ, ị ga-ahapụ {course}.",
     "managedByCourse": "{course} na-elekọta ya",
     "graduatedTitle": "Gụsịrị akwụkwọ",
     "sessionFinished": "Oge agafeela! Ihe omume a agwụla.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Lelee njikọ gị wee nwaa ọzọ.",
     "writingAssistanceChoicesDescription": "Pangea Chat anaghị edozi ma ọ bụ sụgharịa ozi gị naanị. Ọ na-enye gị nhọrọ. Ụfọdụ ziri ezi, ụfọdụ ezighi ezi, mgbe ụfọdụkwa ihe karịrị otu ziri ezi.",
     "translatingLabel": "Na-atụgharị asụsụ…",
-    "missionConversation": "Mkparịta ụka"
+    "missionConversation": "Mkparịta ụka",
+    "contentByCreator": "Site n'aka {name}",
+    "turnPhoneUpright": "Tụgharịa ekwentị gị ka ọ kwụ ọtọ ka iji Pangea Chat",
+    "protectedNowManages": "{course} na-ejikwa akaụntụ gị ugbu a",
+    "protectedNowManagesWho": "{teacher} mere ya ihe ọmụmụ echedoro. Ndị nkuzi ya na-ekpebi ihe ị nwere ike ime na mpụga ihe ọmụmụ ahụ, ma ọ bụ naanị ha nwere ike ime ka ị gụchaa.",
+    "protectedAlsoManagedBy": "Ndị {courses} na-ejikwa akaụntụ gị. Ebe ntọala ha dị iche, nke kachasị ike na-emetụta."
 }

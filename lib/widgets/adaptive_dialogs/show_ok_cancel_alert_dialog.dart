@@ -81,36 +81,59 @@ Future<OkCancelResult?> showOkAlertDialog({
   String? message,
   String? okLabel,
   bool useRootNavigator = true,
+  // #Pangea
+  bool? barrierDismissible,
+  // False for a message that must be readable to its end on a small screen: on
+  // the web a browser text box lies over selectable text and takes a finger's
+  // drag, so nothing scrolls.
+  bool selectable = true,
+  // Pangea#
 }) => showAdaptiveDialog<OkCancelResult>(
   context: context,
   useRootNavigator: useRootNavigator,
-  builder: (context) => AlertDialog.adaptive(
-    title: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 256),
-      child: Text(title),
-    ),
-    content: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 256),
-      child: message == null
-          ? null
-          : SelectableLinkify(
-              text: message,
-              textScaleFactor: MediaQuery.textScalerOf(context).scale(1),
-              linkStyle: TextStyle(
-                color: Theme.of(context).colorScheme.primary,
-                decorationColor: Theme.of(context).colorScheme.primary,
-              ),
-              options: const LinkifyOptions(humanize: false),
-              onOpen: (url) => UrlLauncher(context, url.url).launchUrl(),
-            ),
-    ),
-    actions: [
-      AdaptiveDialogAction(
-        onPressed: () =>
-            Navigator.of(context).pop<OkCancelResult>(OkCancelResult.ok),
-        autofocus: true,
-        child: Text(okLabel ?? L10n.of(context).close),
+  // #Pangea
+  barrierDismissible: barrierDismissible,
+  // Pangea#
+  builder: (context) => PopScope(
+    // As in [showOkCancelAlertDialog].
+    canPop: barrierDismissible != false,
+    child: AlertDialog.adaptive(
+      // #Pangea
+      // Scrolls a message taller than the dialog, as on a phone held sideways.
+      // The Cupertino dialog always does.
+      scrollable: true,
+      // Pangea#
+      title: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 256),
+        child: Text(title),
       ),
-    ],
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 256),
+        child: message == null
+            ? null
+            // #Pangea
+            : !selectable
+            ? Text(message)
+            // Pangea#
+            : SelectableLinkify(
+                text: message,
+                textScaleFactor: MediaQuery.textScalerOf(context).scale(1),
+                linkStyle: TextStyle(
+                  color: Theme.of(context).colorScheme.primary,
+                  decorationColor: Theme.of(context).colorScheme.primary,
+                ),
+                options: const LinkifyOptions(humanize: false),
+                onOpen: (url) => UrlLauncher(context, url.url).launchUrl(),
+              ),
+      ),
+      actions: [
+        AdaptiveDialogAction(
+          onPressed: () =>
+              Navigator.of(context).pop<OkCancelResult>(OkCancelResult.ok),
+          autofocus: true,
+          child: Text(okLabel ?? L10n.of(context).close),
+        ),
+      ],
+    ),
   ),
 );

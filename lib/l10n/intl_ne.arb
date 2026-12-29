@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-27 12:49:48.563261",
+    "@@last_modified": "2026-12-28 13:37:35.441043",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2492,8 +2492,6 @@
     "emptyCoursePlan": "यस कोर्समा अहिलेसम्म कुनै गतिविधिहरू छैनन्",
     "practiceChooseAType": "अभ्यास सुरु गर्न एउटा प्रकार छान्नुहोस्",
     "protectedUnavailable": "यो अहिले उपलब्ध छैन, पछि फेरि प्रयास गर्नुहोस्।",
-    "protectedAskedToManage": "तपाईंको शिक्षकले {course} मा तपाईंको खाता व्यवस्थापन गर्न अनुरोध गर्नुभयो",
-    "protectedDeclineLeaves": "यदि तपाईंले अस्वीकार गर्नुभयो भने, तपाईंले {course} छोड्नुहुनेछ।",
     "managedByCourse": "{course} द्वारा व्यवस्थित",
     "graduatedTitle": "स्नातक",
     "sessionFinished": "धेरै ढिलो भयो! यो गतिविधि समाप्त भयो।",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "आफ्नो जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
     "writingAssistanceChoicesDescription": "Pangea Chat ले तपाईंको सन्देशलाई सच्याउने वा अनुवाद गर्ने मात्र गर्दैन। यसले तपाईंलाई विकल्पहरू दिन्छ। केही सही हुन्छन् र केही गलत, र कहिलेकाहीँ एकभन्दा बढी सही हुन्छन्।",
     "translatingLabel": "अनुवाद गर्दै...",
-    "missionConversation": "कुराकानी"
+    "missionConversation": "कुराकानी",
+    "contentByCreator": "{name} द्वारा",
+    "turnPhoneUpright": "Pangea Chat प्रयोग गर्न आफ्नो फोन ठाडो पार्नुहोस्",
+    "protectedNowManages": "{course} ले अब तपाईंको खाता व्यवस्थापन गर्छ",
+    "protectedNowManagesWho": "{teacher} ले यसलाई सुरक्षित कोर्स बनाउनुभयो। यसका शिक्षकहरूले कोर्स बाहिर तपाईंले के गर्न सक्नुहुन्छ भन्ने निर्णय गर्छन्, र उनीहरूले मात्र तपाईंलाई स्नातक गराउन सक्छन्।",
+    "protectedAlsoManagedBy": "तपाईंको खाता {courses} द्वारा पनि व्यवस्थापन गरिन्छ। जहाँ तिनीहरूको सेटिङहरू फरक छन्, त्यहाँ कडा नियम लागू हुन्छ।"
 }

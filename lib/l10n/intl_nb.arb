@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-27 12:49:48.558443",
+    "@@last_modified": "2026-12-28 13:37:35.287416",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -9899,8 +9899,6 @@
     "emptyCoursePlan": "Dette kurset har ingen aktiviteter ennå",
     "practiceChooseAType": "Velg en øvelsestype for å starte",
     "protectedUnavailable": "Dette er ikke tilgjengelig akkurat nå, prøv igjen senere.",
-    "protectedAskedToManage": "Læreren din ba om å administrere kontoen din i {course}",
-    "protectedDeclineLeaves": "Hvis du avslår, forlater du {course}.",
     "managedByCourse": "Administrert av {course}",
     "graduatedTitle": "Fullført",
     "sessionFinished": "For sent! Denne aktiviteten er avsluttet.",
@@ -10150,5 +10148,10 @@
     "emailLoadErrorBody": "Sjekk tilkoblingen din og prøv igjen.",
     "writingAssistanceChoicesDescription": "Pangea Chat korrigerer eller oversetter ikke bare meldingen din. Den gir deg valg. Noen er riktige og noen er feil, og noen ganger er mer enn én riktig.",
     "translatingLabel": "Oversetter…",
-    "missionConversation": "Samtale"
+    "missionConversation": "Samtale",
+    "contentByCreator": "Av {name}",
+    "turnPhoneUpright": "Hold telefonen loddrett for å bruke Pangea Chat",
+    "protectedNowManages": "{course} administrerer nå kontoen din",
+    "protectedNowManagesWho": "{teacher} gjorde det til et beskyttet kurs. Lærerne bestemmer hva du kan gjøre utenfor kurset, og bare de kan gi deg eksamen.",
+    "protectedAlsoManagedBy": "Kontoen din administreres også av {courses}. Der innstillingene deres avviker, gjelder den strengeste."
 }

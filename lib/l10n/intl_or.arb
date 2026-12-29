@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-27 12:49:49.010445",
+    "@@last_modified": "2026-12-28 13:37:36.587692",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2492,8 +2492,6 @@
     "emptyCoursePlan": "ଏହି ପାଠ୍ୟକ୍ରମରେ ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି କାର୍ଯ୍ୟକଳାପ ନାହିଁ",
     "practiceChooseAType": "ଆରମ୍ଭ କରିବା ପାଇଁ ଏକ ଅଭ୍ୟାସ ପ୍ରକାର ବାଛନ୍ତୁ",
     "protectedUnavailable": "ଏହା ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ, ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
-    "protectedAskedToManage": "ଆପଣଙ୍କ ଶିକ୍ଷକ {course} ରେ ଆପଣଙ୍କ ଆକାଉଣ୍ଟ୍ ପରିଚାଳନା କରିବାକୁ କହିଛନ୍ତି",
-    "protectedDeclineLeaves": "ଯଦି ଆପଣ ମନା କରନ୍ତି, ତେବେ ଆପଣ {course} ଛାଡ଼ିଦେବେ।",
     "managedByCourse": "{course} ଦ୍ୱାରା ପରିଚାଳିତ",
     "graduatedTitle": "ଗ୍ରାଜୁଏଟ୍ ହୋଇଛନ୍ତି",
     "sessionFinished": "ବହୁତ ଡେରି ହୋଇଗଲା! ଏହି କାର୍ଯ୍ୟକଳାପ ଶେଷ ହୋଇଛି।",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "ଆପଣଙ୍କ ସଂଯୋଗ ଯାଞ୍ଚ କରନ୍ତୁ ଏବଂ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
     "writingAssistanceChoicesDescription": "Pangea Chat କେବଳ ଆପଣଙ୍କ ବାର୍ତ୍ତାକୁ ସଂଶୋଧନ କିମ୍ବା ଅନୁବାଦ କରେ ନାହିଁ। ଏହା ଆପଣଙ୍କୁ ବିକଳ୍ପ ଦେଇଥାଏ। କିଛି ଠିକ୍ ଏବଂ କିଛି ଭୁଲ୍, ଏବଂ ବେଳେବେଳେ ଏକାଧିକ ଠିକ୍ ହୋଇଥାଏ।",
     "translatingLabel": "ଅନୁବାଦ କରାଯାଉଛି…",
-    "missionConversation": "କଥାବାର୍ତ୍ତା"
+    "missionConversation": "କଥାବାର୍ତ୍ତା",
+    "contentByCreator": "{name}ଙ୍କ ଦ୍ୱାରା",
+    "turnPhoneUpright": "Pangea Chat ବ୍ୟବହାର କରିବାକୁ ଆପଣଙ୍କ ଫୋନ୍‌କୁ ସିଧା କରନ୍ତୁ",
+    "protectedNowManages": "{course} ବର୍ତ୍ତମାନ ଆପଣଙ୍କ ଆକାଉଣ୍ଟ୍ ପରିଚାଳନା କରୁଛି",
+    "protectedNowManagesWho": "{teacher} ଏହାକୁ ଏକ ସୁରକ୍ଷିତ ପାଠ୍ୟକ୍ରମ କରିଛନ୍ତି। ଏହାର ଶିକ୍ଷକମାନେ ସ୍ଥିର କରନ୍ତି ଯେ ଆପଣ ପାଠ୍ୟକ୍ରମ ବାହାରେ କ'ଣ କରିପାରିବେ, ଏବଂ କେବଳ ସେମାନେ ହିଁ ଆପଣଙ୍କୁ ସ୍ନାତକ କରିପାରିବେ।",
+    "protectedAlsoManagedBy": "ଆପଣଙ୍କ ଆକାଉଣ୍ଟ୍ {courses} ଦ୍ୱାରା ମଧ୍ୟ ପରିଚାଳିତ। ଯେଉଁଠାରେ ସେମାନଙ୍କର ସେଟିଂସ୍ ଭିନ୍ନ, ସେଠାରେ କଠୋର ନିୟମ ପ୍ରଯୁଜ୍ୟ ହେବ।"
 }

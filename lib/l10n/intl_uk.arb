@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-27 12:49:50.512180",
+    "@@last_modified": "2026-12-28 13:37:39.097609",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -9842,8 +9842,6 @@
     "emptyCoursePlan": "Цей курс ще не має завдань",
     "practiceChooseAType": "Виберіть тип практики, щоб почати",
     "protectedUnavailable": "Зараз це недоступно, спробуйте пізніше.",
-    "protectedAskedToManage": "Ваш викладач попросив керувати вашим обліковим записом у {course}",
-    "protectedDeclineLeaves": "Якщо ви відмовитеся, ви покинете {course}.",
     "managedByCourse": "Керується {course}",
     "graduatedTitle": "Випускник",
     "sessionFinished": "Запізно! Ця вправа завершена.",
@@ -10093,5 +10091,10 @@
     "emailLoadErrorBody": "Перевірте з’єднання та спробуйте ще раз.",
     "writingAssistanceChoicesDescription": "Pangea Chat не просто виправляє чи перекладає ваше повідомлення. Він дає вам вибір. Деякі з них правильні, а деякі – ні, а іноді правильних варіантів може бути кілька.",
     "translatingLabel": "Перекладаємо…",
-    "missionConversation": "Розмова"
+    "missionConversation": "Розмова",
+    "contentByCreator": "Від {name}",
+    "turnPhoneUpright": "Поверніть телефон вертикально, щоб використовувати Pangea Chat",
+    "protectedNowManages": "{course} тепер керує вашим обліковим записом",
+    "protectedNowManagesWho": "{teacher} зробив це захищеним курсом. Його викладачі вирішують, що ви можете робити поза курсом, і лише вони можуть випустити вас.",
+    "protectedAlsoManagedBy": "Вашим обліковим записом також керують {courses}. Якщо їхні налаштування відрізняються, застосовується суворіше."
 }

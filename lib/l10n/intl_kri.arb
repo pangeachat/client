@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-27 12:49:47.480221",
+    "@@last_modified": "2026-12-28 13:37:33.728019",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2492,8 +2492,6 @@
     "emptyCoursePlan": "Dis kos nɔ gɛt ɛnitin yet fɔ du",
     "practiceChooseAType": "Pik wan kayn praktis fɔ stat",
     "protectedUnavailable": "Dis nɔ de naw, tray bak leta.",
-    "protectedAskedToManage": "Yu ticha aks fɔ manej yu akaunt na {course}",
-    "protectedDeclineLeaves": "If yu nɔ agɔri, yu go lɛf {course}.",
     "managedByCourse": "Manej bay {course}",
     "graduatedTitle": "Dɔn skul",
     "sessionFinished": "I don late! Dis aktiviti don finish.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Chɛk yu kɔnɛkshɔn ɛn tray bak.",
     "writingAssistanceChoicesDescription": "Pangea Chat nɔ jɔs kɔrɛkt ɔ translɛt yu mɛsej. I gi yu chɔys dɛn. Sɔm rɛt ɛn sɔm rɔŋ, ɛn sɔntɛm mɔ pas wan rɛt.",
     "translatingLabel": "De translɛt…",
-    "missionConversation": "Kɔnvɛseshɔn"
+    "missionConversation": "Kɔnvɛseshɔn",
+    "contentByCreator": "Na {name} mek am",
+    "turnPhoneUpright": "Ful yu fon oprayt fɔ yuz Pangea Chat",
+    "protectedNowManages": "{course} naw de manij yu akount",
+    "protectedNowManagesWho": "{teacher} mek i bi wan Protɛktɛd kos. In ticha dɛn de disayd wetin yu go ebul du insay ɛn ɔutsayd di kos, ɛn na de dɛn nɔmɔ go ebul mek yu kɔmɔt.",
+    "protectedAlsoManagedBy": "Yu akount de manij bak bay {courses}. If dɛn difrɛn pan dɛn sɛtin dɛn, di wan we strɔng pas go aply."
 }

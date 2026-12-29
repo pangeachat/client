@@ -1224,7 +1224,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-27 12:49:50.731405",
+    "@@last_modified": "2026-12-28 13:37:40.016327",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -10793,8 +10793,6 @@
     "emptyCoursePlan": "呢個課程仲未有任何活動",
     "practiceChooseAType": "揀個練習類型開始",
     "protectedUnavailable": "呢個功能暫時用唔到，請稍後再試。",
-    "protectedAskedToManage": "你嘅老師要求管理你喺 {course} 嘅帳戶",
-    "protectedDeclineLeaves": "如果你拒絕，你將會離開 {course}。",
     "managedByCourse": "由 {course} 管理",
     "graduatedTitle": "已畢業",
     "sessionFinished": "太遲喇！呢個活動已經完咗。",
@@ -11044,5 +11042,10 @@
     "emailLoadErrorBody": "檢查你嘅連線，然後再試一次。",
     "writingAssistanceChoicesDescription": "Pangea Chat 不單止會糾正或翻譯你嘅訊息，仲會畀你多個選擇。有啲啱，有啲錯，有時甚至多過一個都啱。",
     "translatingLabel": "翻譯中…",
-    "missionConversation": "對話"
+    "missionConversation": "對話",
+    "contentByCreator": "由 {name} 提供",
+    "turnPhoneUpright": "請將手機打直以使用 Pangea Chat",
+    "protectedNowManages": "{course} 而家管理緊你嘅帳戶",
+    "protectedNowManagesWho": "{teacher} 將佢設為受保護課程。佢嘅老師會決定你喺課程以外可以做啲乜，而且只有佢哋可以畀你畢業。",
+    "protectedAlsoManagedBy": "你嘅帳戶亦由 {courses} 管理。如果佢哋嘅設定有唔同，就會採用較嚴格嘅嗰個。"
 }

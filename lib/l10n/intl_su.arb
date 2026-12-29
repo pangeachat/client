@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-27 12:49:49.987763",
+    "@@last_modified": "2026-12-28 13:37:39.035955",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2492,8 +2492,6 @@
     "emptyCoursePlan": "Kursus ieu teu acan gaduh kagiatan",
     "practiceChooseAType": "Pilih jinis latihan pikeun ngamimitian",
     "protectedUnavailable": "Ieu teu sayogi ayeuna, cobian deui engké.",
-    "protectedAskedToManage": "Guru anjeun ménta pikeun ngatur akun anjeun di {course}",
-    "protectedDeclineLeaves": "Lamun anjeun nolak, anjeun bakal ninggalkeun {course}.",
     "managedByCourse": "Diatur ku {course}",
     "graduatedTitle": "Lulus",
     "sessionFinished": "Kacida telat! Kagiatan ieu parantos réngsé.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Pariksa sambungan anjeun sarta coba deui.",
     "writingAssistanceChoicesDescription": "Pangea Chat henteu ngan ukur ngabenerkeun atanapi narjamahkeun pesen anjeun. Éta masihan anjeun pilihan. Sababaraha leres sareng sababaraha salah, sareng kadang langkung ti hiji anu leres.",
     "translatingLabel": "Narjamahkeun…",
-    "missionConversation": "Paguneman"
+    "missionConversation": "Paguneman",
+    "contentByCreator": "Ku {name}",
+    "turnPhoneUpright": "Puter telepon anjeun nangtung pikeun ngagunakeun Pangea Chat",
+    "protectedNowManages": "{course} ayeuna ngatur akun anjeun",
+    "protectedNowManagesWho": "{teacher} ngajadikeun ieu kursus nu Dilingungi. Guru-guruna nu nangtukeun naon nu bisa anjeun pigawé di luar kursus, sarta ngan maranéhna nu bisa ngaluluskeun anjeun.",
+    "protectedAlsoManagedBy": "Akun anjeun ogé diatur ku {courses}. Lamun setélanna béda, nu leuwih ketat nu lumaku."
 }

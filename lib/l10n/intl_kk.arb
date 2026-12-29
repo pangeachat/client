@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-27 12:49:47.318340",
+    "@@last_modified": "2026-12-28 13:37:32.478098",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2492,8 +2492,6 @@
     "emptyCoursePlan": "Бұл курста әлі әрекеттер жоқ",
     "practiceChooseAType": "Бастау үшін жаттығу түрін таңдаңыз",
     "protectedUnavailable": "Бұл қазір қолжетімді емес, кейінірек қайталап көріңіз.",
-    "protectedAskedToManage": "Мұғаліміңіз {course} курсында сіздің аккаунтыңызды басқаруды сұрады",
-    "protectedDeclineLeaves": "Егер бас тартсаңыз, {course} курсынан шығасыз.",
     "managedByCourse": "{course} арқылы басқарылады",
     "graduatedTitle": "Бітірді",
     "sessionFinished": "Кеш қалдыңыз! Бұл әрекет аяқталды.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Байланысыңызды тексеріп, қайталап көріңіз.",
     "writingAssistanceChoicesDescription": "Pangea Chat хабарламаңызды түзетіп немесе аударып қана қоймайды. Ол сізге таңдау ұсынады. Кейбіреулері дұрыс, кейбіреулері қате, ал кейде бірнешеуі дұрыс болады.",
     "translatingLabel": "Аударылуда…",
-    "missionConversation": "Әңгіме"
+    "missionConversation": "Әңгіме",
+    "contentByCreator": "{name} жасаған",
+    "turnPhoneUpright": "Pangea Chat қолдану үшін телефонды тігінен ұстаңыз",
+    "protectedNowManages": "{course} енді сіздің аккаунтыңызды басқарады",
+    "protectedNowManagesWho": "{teacher} оны Қорғалған курсқа айналдырды. Оның оқытушылары курстан тыс не істей алатыныңызды шешеді және тек олар сізді бітіре алады.",
+    "protectedAlsoManagedBy": "Сіздің аккаунтыңызды {courses} да басқарады. Олардың параметрлері әртүрлі болған жағдайда, қатаңдау параметр қолданылады."
 }
