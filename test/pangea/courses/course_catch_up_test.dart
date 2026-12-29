@@ -405,11 +405,17 @@ void main() {
     await pumpCatchUp(tester, courseRoom(knockers: 2));
 
     final section = tester.getRect(find.byType(CourseCatchUp));
-    final lastRow = tester.getRect(find.text('Knocker 1'));
-    expect(
-      section.bottom - lastRow.bottom,
-      greaterThan(CourseCatchUp.bottomGap + 8),
+    // The last row's own gold box: under it come the gap every row has and
+    // the section's.
+    final lastRow = tester.getRect(
+      find
+          .ancestor(
+            of: find.text('Knocker 1'),
+            matching: find.byType(DecoratedBox),
+          )
+          .first,
     );
+    expect(section.bottom - lastRow.bottom, 8 + CourseCatchUp.bottomGap);
   });
 
   testWidgets('the button sits beside the text when its word fits', (
