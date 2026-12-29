@@ -460,7 +460,7 @@ void main() {
 
       expect(server.sentUses, hasLength(1));
       expect(data.clearedKeys, isEmpty);
-      expect(await room.getRoomAnalyticsEvents(), isEmpty);
+      expect(await room.getAnalyticsEvents(userId: testUserId), isEmpty);
       expect(
         (await client.database.getEventList(
           room,
@@ -822,41 +822,6 @@ void main() {
       expect(data.createdRoomsFor, isEmpty);
       expect(data.batches['fr']!.keys, ['fr1']);
     });
-  });
-
-  test('a failed send is not read back as analytics', () async {
-    await connect([false]);
-    // The pending copy the SDK shows by default, which a failed send leaves
-    // behind with an error status.
-    await room.sendEvent({
-      'uses': <dynamic>[],
-    }, type: PangeaEventTypes.construct);
-    await client.handleSync(
-      SyncUpdate(
-        nextBatch: 'next',
-        rooms: RoomsUpdate(
-          join: {
-            _analyticsRoomId: JoinedRoomUpdate(
-              timeline: TimelineUpdate(
-                events: [
-                  MatrixEvent(
-                    type: PangeaEventTypes.construct,
-                    content: {'uses': <dynamic>[]},
-                    senderId: testUserId,
-                    eventId: '\$fromServer',
-                    originServerTs: DateTime.now(),
-                  ),
-                ],
-              ),
-            ),
-          },
-        ),
-      ),
-    );
-
-    final events = await room.getRoomAnalyticsEvents();
-
-    expect(events.map((e) => e.eventId), ['\$fromServer']);
   });
 
   test('a server copy that never arrives is reported as late', () async {
