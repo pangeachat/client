@@ -666,7 +666,9 @@ void main() {
 
   testWidgets('a right-to-left example grows with the device text size as a '
       'left-to-right one does', (tester) async {
-    Future<Size> wordSize(String langCode, double scale) async {
+    // Where each is drawn, not its own layout size: a paragraph scales an
+    // inline widget by a transform, which only the drawn rectangle shows.
+    Future<List<Size>> sizes(String langCode, double scale) async {
       await tester.pumpWidget(
         MaterialApp(
           home: MediaQuery(
@@ -682,11 +684,33 @@ void main() {
           ),
         ),
       );
-      return tester.getSize(find.text('come', findRichText: true));
+      return [
+        for (final text in ['come', '.'])
+          tester.getRect(find.text(text, findRichText: true)).size,
+      ];
     }
 
     for (final scale in [1.0, 2.0]) {
-      expect(await wordSize('ar', scale), await wordSize('es', scale));
+      final rightToLeft = await sizes('ar', scale);
+      final leftToRight = await sizes('es', scale);
+      for (var i = 0; i < rightToLeft.length; i++) {
+        expect(
+          rightToLeft[i].width,
+          moreOrLessEquals(leftToRight[i].width, epsilon: 0.01),
+        );
+        expect(
+          rightToLeft[i].height,
+          moreOrLessEquals(leftToRight[i].height, epsilon: 0.01),
+        );
+      }
+    }
+    final once = await sizes('ar', 1);
+    final twice = await sizes('ar', 2);
+    for (var i = 0; i < once.length; i++) {
+      expect(
+        twice[i].width,
+        moreOrLessEquals(once[i].width * 2, epsilon: 0.01),
+      );
     }
   });
 }

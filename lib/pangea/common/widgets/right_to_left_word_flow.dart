@@ -38,11 +38,6 @@ class RightToLeftWordFlow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final pieceAlignment = switch (crossAxisAlignment) {
-      WrapCrossAlignment.start => CrossAxisAlignment.start,
-      WrapCrossAlignment.end => CrossAxisAlignment.end,
-      WrapCrossAlignment.center => CrossAxisAlignment.center,
-    };
     return _WholePixelWidth(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -61,17 +56,53 @@ class RightToLeftWordFlow extends StatelessWidget {
                   for (final pieces in line)
                     pieces.length == 1
                         ? pieces.single
-                        : Row(
-                            mainAxisSize: MainAxisSize.min,
-                            textDirection: TextDirection.rtl,
-                            crossAxisAlignment: pieceAlignment,
-                            children: pieces,
+                        : _WordPieces(
+                            pieces: pieces,
+                            crossAxisAlignment: crossAxisAlignment,
                           ),
                 ],
               ),
         ],
       ),
     );
+  }
+}
+
+/// The pieces of one word, side by side from the right. Pieces wider
+/// together than the line, such as Hebrew words joined by a maqaf at a large
+/// text size, wrap onto lines of their own instead of running out of the
+/// box, and the word then takes the full width of the line, so the word
+/// after it starts below it and not beside its first line.
+class _WordPieces extends SingleChildRenderObjectWidget {
+  _WordPieces({
+    required List<Widget> pieces,
+    required WrapCrossAlignment crossAxisAlignment,
+  }) : super(
+         child: Wrap(
+           textDirection: TextDirection.rtl,
+           crossAxisAlignment: crossAxisAlignment,
+           children: pieces,
+         ),
+       );
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderWordPieces();
+}
+
+class _RenderWordPieces extends RenderProxyBox {
+  @override
+  void performLayout() {
+    final child = this.child!;
+    // The pieces' widths together: only a parent may read a size, so the
+    // Wrap's own measure of them is asked for.
+    final wraps =
+        constraints.hasBoundedWidth &&
+        child.getMaxIntrinsicWidth(double.infinity) > constraints.maxWidth;
+    child.layout(
+      wraps ? constraints.tighten(width: constraints.maxWidth) : constraints,
+      parentUsesSize: true,
+    );
+    size = child.size;
   }
 }
 
