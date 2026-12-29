@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -424,22 +425,60 @@ void main() {
         .where((entry) => entry.key.contains(Uri.encodeComponent(brokenId)))
         .fold(0, (sum, entry) => sum + entry.value.length);
 
+    // Every timer the store makes from here on is counted.
+    var timers = 0;
+    await runZoned(
+      () async {
+        await watch();
+        final afterFirstRead = memberRequests();
+        expect(afterFirstRead, greaterThan(0));
+
+        // No room changes: the store's own timer asks again.
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+        expect(memberRequests(), greaterThan(afterFirstRead));
+
+        // Once the learner has left the room, nothing asks for it again.
+        client.rooms.removeWhere((room) => room.id == brokenId);
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+        final timersAfterLeaving = timers;
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+        expect(timers - timersAfterLeaving, lessThan(5), reason: 'no loop');
+      },
+      zoneSpecification: ZoneSpecification(
+        createTimer: (self, parent, zone, duration, callback) {
+          timers++;
+          return parent.createTimer(zone, duration, callback);
+        },
+      ),
+    );
+  });
+
+  test('a cleared cache loads the returning course again', () async {
+    final id = '!cleared$testCounter:x';
+    final first = course(id, ownPowerLevel: SpaceConstants.powerLevelOfAdmin);
     await watch();
-    final afterFirstRead = memberRequests();
-    expect(afterFirstRead, greaterThan(0));
+    expect(store.numberOf(first), 0);
 
-    // No room changes: the store's own timer asks again.
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-    final afterRetries = memberRequests();
-    expect(afterRetries, greaterThan(afterFirstRead));
+    // The same course comes back as a new object, and its request to join
+    // is in the device's store and not yet in memory.
+    client.rooms.remove(first);
+    final again = course(id, ownPowerLevel: SpaceConstants.powerLevelOfAdmin);
+    await client.database.storeEventUpdate(
+      id,
+      MatrixEvent(
+        eventId: '\$knock$testCounter:x',
+        type: EventTypes.RoomMember,
+        content: {'membership': 'knock'},
+        stateKey: '@asking:x.org',
+        senderId: '@asking:x.org',
+        originServerTs: DateTime.utc(2026),
+      ),
+      EventUpdateType.state,
+      client,
+    );
+    await syncAndRefresh(again, JoinedRoomUpdate());
 
-    // Once the learner has left the room, nothing asks for it again.
-    client.rooms.removeWhere((room) => room.id == brokenId);
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-    final afterLeaving = memberRequests();
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-    expect(memberRequests(), afterLeaving);
-    expect(afterLeaving - afterRetries, lessThan(10), reason: 'no loop');
+    expect(store.numberOf(again), 1);
   });
 
   test('an answered request leaves the number', () async {

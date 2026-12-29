@@ -41,8 +41,13 @@ class CourseNumberStore extends ChangeNotifier {
   final Map<String, int> _joinRequests = {};
 
   /// Admin courses whose member list has loaded: a join request is only in
-  /// memory once it has.
-  final Set<String> _memberListsLoaded = {};
+  /// memory once it has. The room objects themselves and not their ids: a
+  /// cleared cache brings the same course back as a new object with nothing
+  /// loaded.
+  final Set<Room> _memberListsLoaded = Set.identity();
+
+  /// The learner's analytics rooms whose requests have been loaded.
+  final Set<Room> _analyticsRoomsLoaded = Set.identity();
 
   /// How long a room whose read failed waits before it is read again.
   @visibleForTesting
@@ -56,9 +61,6 @@ class CourseNumberStore extends ChangeNotifier {
   /// Per room whose read failed, when it may be read again.
   final Map<String, DateTime> _retryAt = {};
   Timer? _retryTimer;
-
-  /// The learner's analytics rooms whose requests have been loaded.
-  final Set<String> _analyticsRoomsLoaded = {};
 
   /// Rooms to read at the next refresh: those changed since the last one and
   /// those whose read failed in it. Null until the first refresh, which reads
@@ -148,10 +150,14 @@ class CourseNumberStore extends ChangeNotifier {
       for (final kept in [_unreadPings, _joinRequests]) {
         kept.removeWhere((id, _) => !joinedIds.contains(id));
       }
-      _memberListsLoaded.removeWhere((id) => !joinedIds.contains(id));
+      _memberListsLoaded.removeWhere(
+        (room) => !joined.any((current) => identical(current, room)),
+      );
       final analyticsRooms = _client.allMyAnalyticsRooms;
       final analyticsRoomIds = {for (final room in analyticsRooms) room.id};
-      _analyticsRoomsLoaded.removeWhere((id) => !analyticsRoomIds.contains(id));
+      _analyticsRoomsLoaded.removeWhere(
+        (room) => !analyticsRooms.any((current) => identical(current, room)),
+      );
       // A room the learner has left is not read again.
       _retryAt.removeWhere(
         (id, _) => !joinedIds.contains(id) && !analyticsRoomIds.contains(id),
@@ -178,12 +184,12 @@ class CourseNumberStore extends ChangeNotifier {
         joined.where(
           (c) =>
               c.isRoomAdmin &&
-              (needsRead(c) || !_memberListsLoaded.contains(c.id)),
+              (needsRead(c) || !_memberListsLoaded.contains(c)),
         ),
         (course) async {
-          if (!_memberListsLoaded.contains(course.id)) {
+          if (!_memberListsLoaded.contains(course)) {
             await course.loadMemberList();
-            _memberListsLoaded.add(course.id);
+            _memberListsLoaded.add(course);
           }
           _joinRequests[course.id] = course.knockingUsers.length;
           await _readPings(course);
@@ -195,10 +201,10 @@ class CourseNumberStore extends ChangeNotifier {
       // Once per room: after it, a new request reaches memory with the
       // update that brings it.
       await _readEach(
-        analyticsRooms.where((r) => !_analyticsRoomsLoaded.contains(r.id)),
+        analyticsRooms.where((r) => !_analyticsRoomsLoaded.contains(r)),
         (analyticsRoom) async {
           await analyticsRoom.loadAnalyticsRequests();
-          _analyticsRoomsLoaded.add(analyticsRoom.id);
+          _analyticsRoomsLoaded.add(analyticsRoom);
         },
         retry,
       );
