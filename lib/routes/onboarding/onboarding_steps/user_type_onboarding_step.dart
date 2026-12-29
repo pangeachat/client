@@ -42,12 +42,14 @@ class UserTypeOnboardingStep extends OnboardingStep with CourseJoinStep {
     if (linkRoomId != null) return stepAfterJoin(linkRoomId);
 
     final courseCode = state.courseProvider.getCachedJoinCode();
+    var linkJoinFailed = false;
     if (courseCode != null) {
       String? roomId;
       try {
         roomId = await state.courseProvider.joinSpaceWithCode(courseCode);
         state.setLinkJoinedRoomId(roomId);
       } catch (e, s) {
+        linkJoinFailed = true;
         ErrorHandler.logError(
           e: e,
           s: s,
@@ -65,6 +67,17 @@ class UserTypeOnboardingStep extends OnboardingStep with CourseJoinStep {
       // A joined course whose quest doesn't resolve continues as a
       // joined-course flow (#8593) — see onboarding.instructions.md.
       if (roomId != null) return stepAfterJoin(roomId);
+    }
+
+    // Already in a course with no link or code on this device, as after an
+    // emailed invitation: there is no code to ask for (#10384). The course
+    // this run already joined comes first, so Back and Next stay on it. A
+    // class link that just failed still leads to the code page, where the
+    // person can enter its code again.
+    if (!linkJoinFailed) {
+      final joinedCourseId =
+          state.joinedRoomId ?? state.courseProvider.getJoinedCourseRoomId();
+      if (joinedCourseId != null) return stepAfterJoin(joinedCourseId);
     }
 
     final maxRemainingSteps = switch (state.userType) {
