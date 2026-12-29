@@ -8,6 +8,7 @@ import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_util.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_words.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/listening_transcript.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
 import 'package:fluffychat/routes/chat/events/tokens/highlight_style.dart';
@@ -712,5 +713,35 @@ void main() {
         moreOrLessEquals(once[i].width * 2, epsilon: 0.01),
       );
     }
+  });
+  testWidgets('a listening transcript narrower than its translation starts '
+      'at the side its language reads from', (tester) async {
+    Future<void> pump(String langCode) => tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Align(
+            alignment: Alignment.topLeft,
+            child: ListeningTranscript(
+              example: _info(),
+              langCode: langCode,
+              translation: 'A translation that is a good deal wider than it',
+              showHint: false,
+              textColor: Colors.black,
+              answerWords: const {},
+            ),
+          ),
+        ),
+      ),
+    );
+    Rect transcript() => tester.getRect(find.byType(ExampleMessageWords));
+    Rect translation() => tester.getRect(
+      find.text('A translation that is a good deal wider than it'),
+    );
+
+    await pump('ar');
+    expect(transcript().width, lessThan(translation().width));
+    expect(transcript().right, translation().right);
+    await pump('es');
+    expect(transcript().left, translation().left);
   });
 }

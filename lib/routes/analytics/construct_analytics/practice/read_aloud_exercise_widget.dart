@@ -379,6 +379,9 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                   return Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    // The player can be wider than the sentence, which then
+                    // starts at the side its language reads from.
+                    textDirection: exampleTextDirection(exercise.langCode),
                     children: [
                       LanguageSemantics(
                         langCode: exercise.langCode,
