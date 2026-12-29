@@ -6,6 +6,7 @@ import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/overlay/overlay.dart';
 import 'package:fluffychat/features/overlay/overlay_display_details.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
+import 'package:fluffychat/pangea/common/widgets/right_to_left_word_flow.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_util.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
@@ -62,6 +63,7 @@ class ExampleMessageWords extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final spans = wordHelp ? _wordSpans(context) : null;
+    final direction = exampleTextDirection(langCode);
     // With its words as buttons, the sentence is also given whole, so a
     // screen reader reads it in its own voice (accessibility doc, #9266).
     return WholeTextSemantics(
@@ -69,13 +71,21 @@ class ExampleMessageWords extends StatelessWidget {
           .map((span) => span is TextSpan ? span.text ?? '' : '')
           .join(),
       textInButtons: spans != null,
-      // The words are widgets, which follow the ambient direction rather
-      // than the text's own, so a right-to-left language sets it here.
-      child: RichText(
-        textScaler: MediaQuery.textScalerOf(context),
-        textDirection: exampleTextDirection(langCode),
-        text: TextSpan(style: style, children: spans ?? info.exampleMessage),
-      ),
+      child: spans != null && exampleFlowsRightToLeft(spans, direction)
+          ? RightToLeftExample(
+              spans: spans,
+              style: style ?? DefaultTextStyle.of(context).style,
+            )
+          // The words are widgets, which follow the ambient direction
+          // rather than the text's own, so the language sets it here.
+          : RichText(
+              textScaler: MediaQuery.textScalerOf(context),
+              textDirection: direction,
+              text: TextSpan(
+                style: style,
+                children: spans ?? info.exampleMessage,
+              ),
+            ),
     );
   }
 
@@ -344,6 +354,106 @@ List<InlineSpan> joinExamplePunctuation(
       else
         piece.span,
   ];
+}
+
+/// Whether an example of [spans] in [direction] is laid out by
+/// [RightToLeftExample]: a right-to-left sentence with words drawn as
+/// widgets, which a paragraph would place in reverse.
+bool exampleFlowsRightToLeft(List<InlineSpan> spans, TextDirection direction) =>
+    direction == TextDirection.rtl && spans.any((span) => span is WidgetSpan);
+
+/// A run of spaces and line breaks, or a run of anything else. A no-break
+/// space is not a space here: it holds its neighbours together.
+final RegExp _spacesOrText = RegExp(r'[ \t\r\n]+|[^ \t\r\n]+');
+
+/// A right-to-left example whose words are widgets, with its words in
+/// reading order on every line ([RightToLeftWordFlow], which the chat lays
+/// its right-to-left messages out with).
+///
+/// [spans] are an example's, as [joinExamplePunctuation] returns them: word
+/// widgets from [exampleWordWidgetSpan] among bare text. Each word and each
+/// stretch of text between two spaces is drawn as a paragraph of its own in
+/// [style], the sentence's whole style, so it is scaled and set on its
+/// baseline exactly as it was inside the sentence's one paragraph, and the
+/// paragraphs are then set on one baseline per line. Two words of a
+/// left-to-right language in a row are placed right to left, as the chat
+/// places them.
+class RightToLeftExample extends StatelessWidget {
+  final List<InlineSpan> spans;
+  final TextStyle style;
+
+  const RightToLeftExample({
+    required this.spans,
+    required this.style,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final textScaler = MediaQuery.textScalerOf(context);
+    // Every piece is at least as tall as a line of the sentence's text, as
+    // a line of the one paragraph was.
+    final strut = StrutStyle.fromTextStyle(style);
+    final space = TextPainter(
+      text: TextSpan(text: ' ', style: style),
+      textDirection: TextDirection.rtl,
+      textScaler: textScaler,
+      strutStyle: strut,
+    )..layout();
+    final spaceWidth = space.width;
+    final lineHeight = space.height;
+    final baseline = space.computeDistanceToActualBaseline(
+      TextBaseline.alphabetic,
+    );
+    space.dispose();
+
+    // A [Wrap] cannot set its children on a baseline, so each piece puts
+    // its own at the same distance from its top.
+    Widget piece(InlineSpan span) => Baseline(
+      baseline: baseline,
+      baselineType: TextBaseline.alphabetic,
+      child: RichText(
+        textScaler: textScaler,
+        textDirection: TextDirection.rtl,
+        strutStyle: strut,
+        text: TextSpan(style: style, children: [span]),
+      ),
+    );
+
+    final lines = <List<List<Widget>>>[[]];
+    var word = <Widget>[];
+    void endWord() {
+      if (word.isNotEmpty) lines.last.add(word);
+      word = [];
+    }
+
+    for (final span in spans) {
+      if (span is! TextSpan) {
+        word.add(piece(span));
+        continue;
+      }
+      assert(span.children == null && span.style == null);
+      for (final match in _spacesOrText.allMatches(span.text ?? '')) {
+        final run = match.group(0)!;
+        if (run.trim().isNotEmpty) {
+          word.add(piece(TextSpan(text: run)));
+          continue;
+        }
+        endWord();
+        for (var i = 0; i < '\n'.allMatches(run).length; i++) {
+          lines.add([]);
+        }
+      }
+    }
+    endWord();
+
+    return RightToLeftWordFlow(
+      lines: lines,
+      spaceWidth: spaceWidth,
+      lineHeight: lineHeight,
+      crossAxisAlignment: WrapCrossAlignment.start,
+    );
+  }
 }
 
 /// A word of an example that is drawn as a widget, set on the baseline of the

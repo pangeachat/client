@@ -387,14 +387,29 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
                         child: WholeTextSemantics(
                           text: exercise.referenceText,
                           textInButtons: true,
-                          child: Text.rich(
-                            TextSpan(children: _sentenceSpans(context, style)),
-                            style: style,
-                            // The words are widgets, which follow the
-                            // ambient direction, so the language sets it.
-                            textDirection: exampleTextDirection(
-                              exercise.langCode,
-                            ),
+                          child: Builder(
+                            builder: (context) {
+                              final spans = _sentenceSpans(context, style);
+                              final direction = exampleTextDirection(
+                                exercise.langCode,
+                              );
+                              if (exampleFlowsRightToLeft(spans, direction)) {
+                                return RightToLeftExample(
+                                  spans: spans,
+                                  style: DefaultTextStyle.of(
+                                    context,
+                                  ).style.merge(style),
+                                );
+                              }
+                              return Text.rich(
+                                TextSpan(children: spans),
+                                style: style,
+                                // The words are widgets, which follow the
+                                // ambient direction, so the language sets
+                                // it.
+                                textDirection: direction,
+                              );
+                            },
                           ),
                         ),
                       ),

@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
 import 'package:collection/collection.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
@@ -16,6 +15,7 @@ import 'package:fluffychat/features/instructions/instructions_enum.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
 import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
+import 'package:fluffychat/pangea/common/widgets/right_to_left_word_flow.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
@@ -330,12 +330,10 @@ class HtmlMessage extends StatelessWidget {
   /// Lays out the children of [node], one element, in the message's
   /// direction.
   ///
-  /// Flutter places inline widgets left-to-right even inside a right-to-left
-  /// paragraph, and every word of a tokenized message is an inline widget, so
-  /// a right-to-left paragraph of them reads backwards within each line
-  /// (#10075). A right-to-left element holding widgets is laid out as a
-  /// right-to-left [Wrap] instead, one per line, which orders its children by
-  /// direction and wraps in reading order. Everything else stays a paragraph.
+  /// Every word of a tokenized message is an inline widget, so a
+  /// right-to-left element holding them is laid out as a
+  /// [RightToLeftWordFlow], which says why. Everything else stays a
+  /// paragraph.
   Widget _flow(
     dom.Element node,
     BuildContext context,
@@ -511,39 +509,13 @@ class HtmlMessage extends StatelessWidget {
     }
     endWord();
 
-    final crossAlignment = isPracticeMode
-        ? CrossAxisAlignment.end
-        : CrossAxisAlignment.center;
-    return _WholePixelWidth(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (final line in lines)
-            if (line.isEmpty)
-              // A blank line, as tall as a line of text.
-              SizedBox(height: lineHeight)
-            else
-              Wrap(
-                textDirection: TextDirection.rtl,
-                spacing: spaceWidth,
-                crossAxisAlignment: isPracticeMode
-                    ? WrapCrossAlignment.end
-                    : WrapCrossAlignment.center,
-                children: [
-                  for (final pieces in line)
-                    pieces.length == 1
-                        ? pieces.single
-                        : Row(
-                            mainAxisSize: MainAxisSize.min,
-                            textDirection: TextDirection.rtl,
-                            crossAxisAlignment: crossAlignment,
-                            children: pieces,
-                          ),
-                ],
-              ),
-        ],
-      ),
+    return RightToLeftWordFlow(
+      lines: lines,
+      spaceWidth: spaceWidth,
+      lineHeight: lineHeight,
+      crossAxisAlignment: isPracticeMode
+          ? WrapCrossAlignment.end
+          : WrapCrossAlignment.center,
     );
   }
 
@@ -1508,44 +1480,6 @@ class HtmlMessage extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// Reports its child's width rounded up to a whole pixel, as a paragraph of
-/// text does. The selected message's toolbar copy is given the width the chat
-/// bubble measured, and that width comes back a few millionths of a pixel
-/// narrower; without the slack, [_flow]'s [Wrap] moves its last word to a new
-/// line in a box sized for one line less, and the word is cut off (#10075).
-class _WholePixelWidth extends SingleChildRenderObjectWidget {
-  const _WholePixelWidth({required Widget super.child});
-
-  @override
-  RenderObject createRenderObject(BuildContext context) =>
-      _RenderWholePixelWidth();
-}
-
-class _RenderWholePixelWidth extends RenderProxyBox {
-  @override
-  double computeMinIntrinsicWidth(double height) =>
-      super.computeMinIntrinsicWidth(height).ceilToDouble();
-
-  @override
-  double computeMaxIntrinsicWidth(double height) =>
-      super.computeMaxIntrinsicWidth(height).ceilToDouble();
-
-  @override
-  Size computeDryLayout(BoxConstraints constraints) {
-    final size = super.computeDryLayout(constraints);
-    return constraints.constrain(Size(size.width.ceilToDouble(), size.height));
-  }
-
-  @override
-  void performLayout() {
-    final child = this.child!;
-    child.layout(constraints, parentUsesSize: true);
-    size = constraints.constrain(
-      Size(child.size.width.ceilToDouble(), child.size.height),
     );
   }
 }

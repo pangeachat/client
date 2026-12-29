@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fluffychat/pangea/common/widgets/right_to_left_word_flow.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_util.dart';
@@ -10,6 +11,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/example
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dart';
 import 'package:fluffychat/routes/chat/events/tokens/highlight_style.dart';
+import 'reading_order.dart';
 
 PangeaToken _token(String text, int offset, {bool saveVocab = true}) =>
     PangeaToken(
@@ -532,27 +534,159 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('a right-to-left example keeps its word order', (tester) async {
+  testWidgets('a right-to-left example reads in the order of its plain text '
+      'on every line', (tester) async {
+    // A paragraph draws inline widgets left to right whatever its direction,
+    // so the words of an Arabic example, which are widgets, read backwards
+    // within each line (#10356).
+    const sentence = 'هل تتكلم العربية؟ نعم، قليلا.';
+    const words = ['هل', 'تتكلم', 'العربية', 'نعم', 'قليلا'];
+    const style = TextStyle(fontSize: 16, height: 1.5);
+    const width = 150.0;
+    final info = ExampleMessageInfo(
+      exampleMessage: const [TextSpan(text: sentence)],
+      tokens: [
+        for (final word in words) _token(word, sentence.indexOf(word)),
+        for (final mark in ['؟', '،', '.'])
+          _token(mark, sentence.indexOf(mark), saveVocab: false),
+      ]..sort((a, b) => a.text.offset.compareTo(b.text.offset)),
+      targetOffset: sentence.indexOf('تتكلم'),
+    );
+
+    // Where the plain text puts each word: its line.
     await tester.pumpWidget(
-      MaterialApp(
+      const MaterialApp(
         home: Scaffold(
-          body: ExampleMessageWords(
-            info: _info(),
-            langCode: 'ar',
-            wordHelp: true,
+          body: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: width,
+              child: Text(
+                sentence,
+                style: style,
+                textDirection: TextDirection.rtl,
+              ),
+            ),
           ),
         ),
       ),
     );
-    final richText = tester.widget<RichText>(
-      find
-          .descendant(
-            of: find.byType(ExampleMessageWords),
-            matching: find.byType(RichText),
-          )
-          .first,
+    final plain = tester.renderObject<RenderParagraph>(
+      find.text(sentence, findRichText: true),
     );
-    expect(richText.textDirection, TextDirection.rtl);
+    final lineTops = <double>[];
+    final plainLines = [
+      for (final word in words)
+        () {
+          final start = sentence.indexOf(word);
+          final top = plain
+              .getBoxesForSelection(
+                TextSelection(
+                  baseOffset: start,
+                  extentOffset: start + word.length,
+                ),
+              )
+              .first
+              .top;
+          if (!lineTops.contains(top)) lineTops.add(top);
+          return lineTops.indexOf(top);
+        }(),
+    ];
+    expect(plainLines.last, greaterThan(0), reason: 'the sentence wraps');
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: width,
+              child: ExampleMessageWords(
+                info: info,
+                langCode: 'ar',
+                wordHelp: true,
+                style: style,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final example = find.byType(ExampleMessageWords);
+    expect(
+      rightToLeftWordLines(tester, words, within: example),
+      plainLines,
+      reason: 'each word is on the line the plain text puts it on',
+    );
+
+    // Each line starts at the right edge of the sentence's block, which is
+    // as wide as its longest line, and no word is cut off.
+    final box = tester.getRect(
+      find.descendant(of: example, matching: find.byType(RightToLeftWordFlow)),
+    );
+    final firstWord = tester.getRect(
+      find.descendant(
+        of: example,
+        matching: find.text(words.first, findRichText: true),
+      ),
+    );
+    expect(firstWord.right, box.right);
+    expect(box.width, lessThanOrEqualTo(width));
+
+    // Every word and mark of a line stands on one baseline (#10339), and a
+    // mark is drawn at the end of its word: to its left.
+    Rect glyphs(String text) => tester.getRect(
+      find.descendant(
+        of: example,
+        matching: find.text(text, findRichText: true),
+      ),
+    );
+    expect(glyphs('؟').top, glyphs('العربية').top);
+    expect(glyphs('؟').right, lessThanOrEqualTo(glyphs('العربية').left));
+    expect(glyphs('.').top, glyphs('قليلا').top);
+    expect(glyphs('.').right, lessThanOrEqualTo(glyphs('قليلا').left));
+    final lineOf = rightToLeftWordLines(tester, words, within: example);
+    for (var i = 1; i < words.length; i++) {
+      if (lineOf[i] == lineOf[i - 1]) {
+        expect(
+          glyphs(words[i]).top,
+          glyphs(words[i - 1]).top,
+          reason: '"${words[i]}" stands level with "${words[i - 1]}"',
+        );
+      }
+    }
+
+    // The words are still the sentence's: each opens its card.
+    expect(
+      find.descendant(of: example, matching: find.byType(InkWell)),
+      findsNWidgets(words.length),
+    );
     expect(exampleTextDirection('es'), TextDirection.ltr);
+  });
+
+  testWidgets('a right-to-left example grows with the device text size as a '
+      'left-to-right one does', (tester) async {
+    Future<Size> wordSize(String langCode, double scale) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+            child: Scaffold(
+              body: ExampleMessageWords(
+                info: _info(),
+                langCode: langCode,
+                wordHelp: true,
+                style: const TextStyle(fontSize: 16),
+              ),
+            ),
+          ),
+        ),
+      );
+      return tester.getSize(find.text('come', findRichText: true));
+    }
+
+    for (final scale in [1.0, 2.0]) {
+      expect(await wordSize('ar', scale), await wordSize('es', scale));
+    }
   });
 }
