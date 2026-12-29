@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-28 16:38:26.936057",
+    "@@last_modified": "2026-12-29 12:25:13.851064",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2747,5 +2747,6 @@
     "lockedItemLabel": "{name}, loka",
     "welcomeSlideOfCount": "Ata {index} o le {count}",
     "welcomePauseSlides": "Taofi ata",
-    "welcomePlaySlides": "Tā ata"
+    "welcomePlaySlides": "Tā ata",
+    "courseCanDoListNewerFormat": "O le lisi {canDo} o lenei kosi na sefeina i se lomiga fou o le app. Fa'afou le app e va'ai ai."
 }

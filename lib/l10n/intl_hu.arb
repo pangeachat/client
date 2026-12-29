@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-28 16:38:21.417725",
+    "@@last_modified": "2026-12-29 12:25:09.347053",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10200,5 +10200,6 @@
     "lockedItemLabel": "{name}, zárolva",
     "welcomeSlideOfCount": "{index}/{count}. dia",
     "welcomePauseSlides": "Diák szüneteltetése",
-    "welcomePlaySlides": "Diák lejátszása"
+    "welcomePlaySlides": "Diák lejátszása",
+    "courseCanDoListNewerFormat": "A kurzus {canDo} listáját az alkalmazás újabb verziójával mentettük. Frissítse az alkalmazást a megtekintéséhez."
 }

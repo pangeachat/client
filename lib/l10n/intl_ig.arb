@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-28 16:38:21.407642",
+    "@@last_modified": "2026-12-29 12:25:10.057261",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2747,5 +2747,6 @@
     "lockedItemLabel": "{name}, ekpochiela",
     "welcomeSlideOfCount": "Slide {index} n'ime {count}",
     "welcomePauseSlides": "Kwụsị slide",
-    "welcomePlaySlides": "Kpọọ slide"
+    "welcomePlaySlides": "Kpọọ slide",
+    "courseCanDoListNewerFormat": "Echekwara ndepụta {canDo} nke nkuzi a na ụdị ngwa ọhụrụ. Melite ngwa ahụ ka ị hụ ya."
 }

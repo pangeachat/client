@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-28 16:38:23.633574",
+    "@@last_modified": "2026-12-29 12:25:11.167433",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2747,5 +2747,6 @@
     "lockedItemLabel": "{name}, clausum",
     "welcomeSlideOfCount": "Imago {index} de {count}",
     "welcomePauseSlides": "Imagines intermitte",
-    "welcomePlaySlides": "Imagines lude"
+    "welcomePlaySlides": "Imagines lude",
+    "courseCanDoListNewerFormat": "Hui cursus {canDo} index recentiore app versione servatus est. App renova ut videas."
 }

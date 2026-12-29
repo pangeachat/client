@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-28 16:38:26.868965",
+    "@@last_modified": "2026-12-29 12:25:13.785258",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2747,5 +2747,6 @@
     "lockedItemLabel": "{name}, අගුළු දමා ඇත",
     "welcomeSlideOfCount": "{count}න් {index} වන ස්ලයිඩය",
     "welcomePauseSlides": "ස්ලයිඩ නවත්වන්න",
-    "welcomePlaySlides": "ස්ලයිඩ ධාවනය කරන්න"
+    "welcomePlaySlides": "ස්ලයිඩ ධාවනය කරන්න",
+    "courseCanDoListNewerFormat": "මෙම පාඨමාලාවේ {canDo} ලැයිස්තුව යෙදුමේ නවතම අනුවාදයකින් සුරැකී ඇත. එය බැලීමට යෙදුම යාවත්කාලීන කරන්න."
 }

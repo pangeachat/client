@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-28 16:38:19.513059",
+    "@@last_modified": "2026-12-29 12:25:07.958616",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8370,5 +8370,6 @@
     "lockedItemLabel": "{name}, bloqueado",
     "welcomeSlideOfCount": "Diapositiva {index} de {count}",
     "welcomePauseSlides": "Pausar diapositivas",
-    "welcomePlaySlides": "Reproducir diapositivas"
+    "welcomePlaySlides": "Reproducir diapositivas",
+    "courseCanDoListNewerFormat": "La lista de {canDo} de este curso se guardó con una versión más reciente de la aplicación. Actualiza la aplicación para verla."
 }

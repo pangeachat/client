@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-28 16:38:19.380628",
+    "@@last_modified": "2026-12-29 12:25:07.887835",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10084,5 +10084,6 @@
     "lockedItemLabel": "{name}, gesperrt",
     "welcomeSlideOfCount": "Folie {index} von {count}",
     "welcomePauseSlides": "Folien anhalten",
-    "welcomePlaySlides": "Folien abspielen"
+    "welcomePlaySlides": "Folien abspielen",
+    "courseCanDoListNewerFormat": "Die Liste „{canDo}“ dieses Kurses wurde mit einer neueren Version der App gespeichert. Aktualisiere die App, um sie anzuzeigen."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:38:26.842454",
+    "@@last_modified": "2026-12-29 12:25:14.031413",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -11040,5 +11040,6 @@
     "lockedItemLabel": "{name}, zaključano",
     "welcomeSlideOfCount": "Slajd {index} od {count}",
     "welcomePauseSlides": "Pauziraj slajdove",
-    "welcomePlaySlides": "Pusti slajdove"
+    "welcomePlaySlides": "Pusti slajdove",
+    "courseCanDoListNewerFormat": "Lista {canDo} ovog kursa je sačuvana novijom verzijom aplikacije. Ažurirajte aplikaciju da biste je videli."
 }

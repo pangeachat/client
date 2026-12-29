@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-28 16:38:27.793257",
+    "@@last_modified": "2026-12-29 12:25:14.764771",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10097,5 +10097,6 @@
     "lockedItemLabel": "{name}, заблоковано",
     "welcomeSlideOfCount": "Слайд {index} з {count}",
     "welcomePauseSlides": "Призупинити слайди",
-    "welcomePlaySlides": "Відтворити слайди"
+    "welcomePlaySlides": "Відтворити слайди",
+    "courseCanDoListNewerFormat": "Список {canDo} цього курсу було збережено в новішій версії програми. Оновіть програму, щоб переглянути його."
 }

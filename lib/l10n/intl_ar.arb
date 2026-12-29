@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-28 16:38:18.252154",
+    "@@last_modified": "2026-12-29 12:25:06.937965",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10400,5 +10400,6 @@
     "lockedItemLabel": "{name}، مقفل",
     "welcomeSlideOfCount": "شريحة {index} من {count}",
     "welcomePauseSlides": "إيقاف الشرائح مؤقتًا",
-    "welcomePlaySlides": "تشغيل الشرائح"
+    "welcomePlaySlides": "تشغيل الشرائح",
+    "courseCanDoListNewerFormat": "تم حفظ قائمة {canDo} لهذه الدورة باستخدام إصدار أحدث من التطبيق. حدّث التطبيق لرؤيتها."
 }

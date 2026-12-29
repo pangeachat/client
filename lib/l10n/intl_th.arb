@@ -3051,7 +3051,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-28 16:38:27.626268",
+    "@@last_modified": "2026-12-29 12:25:14.731846",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10723,5 +10723,6 @@
     "lockedItemLabel": "{name} ล็อกอยู่",
     "welcomeSlideOfCount": "สไลด์ที่ {index} จาก {count}",
     "welcomePauseSlides": "หยุดสไลด์ชั่วคราว",
-    "welcomePlaySlides": "เล่นสไลด์"
+    "welcomePlaySlides": "เล่นสไลด์",
+    "courseCanDoListNewerFormat": "รายการ {canDo} ของหลักสูตรนี้ถูกบันทึกด้วยแอปเวอร์ชันใหม่กว่า โปรดอัปเดตแอปเพื่อดูรายการ"
 }
