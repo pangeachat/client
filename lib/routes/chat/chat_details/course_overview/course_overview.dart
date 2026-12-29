@@ -18,6 +18,7 @@ import 'package:fluffychat/routes/chat/chat_details/course_overview/course_creat
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_participants_preview.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_button.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_header.dart';
+import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_header_handoff.dart';
 import 'package:fluffychat/routes/chat/chat_details/room_details_buttons.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
@@ -242,18 +243,20 @@ class _CourseOverviewState extends State<CourseOverview> {
                           // activities that satisfy it. The full plan, for
                           // reading the course's shape, is behind the
                           // heading's expand button.
-                          CourseSectionHeader(
-                            title: L10n.of(context).courseItinerary,
-                            icon: Icons.map_outlined,
-                            actions: [
-                              CourseSectionButton(
-                                section: L10n.of(context).courseItinerary,
-                                onPressed: () =>
+                          // Grown in after the low panel, which has no
+                          // heading, so the stars don't jump.
+                          CourseSectionHeaderHandoff(
+                            shown: true,
+                            child: Padding(
+                              padding: const EdgeInsets.only(
+                                bottom: CourseItineraryHeader.gap,
+                              ),
+                              child: CourseItineraryHeader(
+                                onExpand: () =>
                                     _openSubpage(SpaceSettingsTabs.course),
                               ),
-                            ],
+                            ),
                           ),
-                          const SizedBox(height: 4.0),
                           CourseObjectiveStars(
                             objectivesProvider: provider,
                             onSelectMission: _selectMission,

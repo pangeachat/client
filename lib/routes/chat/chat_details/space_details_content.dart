@@ -18,6 +18,7 @@ import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_header_actions.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_header.dart';
+import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_header_handoff.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_overview.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_participants_page.dart';
 import 'package:fluffychat/routes/chat/chat_details/delete_space_dialog.dart';
@@ -309,11 +310,20 @@ class SpaceDetailsHeader extends StatelessWidget {
 class CoursePeekProgressBar extends StatelessWidget {
   final QuestObjectivesLoader objectivesProvider;
 
-  const CoursePeekProgressBar({required this.objectivesProvider, super.key});
+  /// See [CourseItineraryPeek.takesOverFromPage].
+  final bool takesOverFromPage;
+
+  const CoursePeekProgressBar({
+    required this.objectivesProvider,
+    this.takesOverFromPage = false,
+    super.key,
+  });
 
   @override
-  Widget build(BuildContext context) =>
-      CourseItineraryPeek(objectivesProvider: objectivesProvider);
+  Widget build(BuildContext context) => CourseItineraryPeek(
+    objectivesProvider: objectivesProvider,
+    takesOverFromPage: takesOverFromPage,
+  );
 }
 
 /// The collapsed course's body: the top of the open course page down to the
@@ -323,7 +333,16 @@ class CoursePeekProgressBar extends StatelessWidget {
 class CourseItineraryPeek extends StatelessWidget {
   final QuestObjectivesLoader objectivesProvider;
 
-  const CourseItineraryPeek({required this.objectivesProvider, super.key});
+  /// True in the phone's low panel, which replaces the open page in place:
+  /// the page's section heading shrinks away here, so the stars slide up to
+  /// their place and don't jump ([CourseSectionHeaderHandoff]).
+  final bool takesOverFromPage;
+
+  const CourseItineraryPeek({
+    required this.objectivesProvider,
+    this.takesOverFromPage = false,
+    super.key,
+  });
 
   /// The stars' slot, the gap under them, the Can-Do's line, and its bar
   /// inside its tap padding. Anything taller, an open note or a statement
@@ -369,6 +388,16 @@ class CourseItineraryPeek extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    if (takesOverFromPage)
+                      const CourseSectionHeaderHandoff(
+                        shown: false,
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            bottom: CourseItineraryHeader.gap,
+                          ),
+                          child: CourseItineraryHeader(onExpand: null),
+                        ),
+                      ),
                     CourseObjectiveStars(
                       objectivesProvider: objectivesProvider,
                       selectedMissionId: selected,
@@ -445,6 +474,7 @@ class CourseCollapsedPeek extends StatelessWidget {
         const SingleChildScrollView(child: EmptyCoursePlanView()),
       AsyncLoaded() => CoursePeekProgressBar(
         objectivesProvider: objectivesProvider,
+        takesOverFromPage: true,
       ),
     },
   );
