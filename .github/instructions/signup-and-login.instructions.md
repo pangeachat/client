@@ -17,7 +17,7 @@ See also: [returning-user-detection.instructions.md](returning-user-detection.in
 
 ## The intro carousel
 
-[`LoginOrSignupView`](../../lib/routes/home/login_or_signup_view.dart) is the landing screen for anyone without a session. Six slides advance on their own every eight seconds and can also be swiped, so the story plays for a passive viewer and stays steerable for an active one.
+[`LoginOrSignupView`](../../lib/routes/home/login_or_signup_view.dart) is the landing screen for anyone without a session. Six slides advance on their own every eight seconds and can also be swiped, so the story plays for a passive viewer and stays steerable for an active one. A pause button at the slide's bottom right corner stops the slides, and each dot opens its slide. With a mouse, the button shows only while the pointer is over the carousel, it has keyboard focus or the slides are paused. After a person pauses, swipes or picks a slide, the slides wait for the play button. When the device asks for reduced motion, they do not advance on their own.
 
 ### Backdrops
 
@@ -77,11 +77,8 @@ Spacing below is in logical pixels and applies to both layouts. The three stacke
 |---|---|
 | Around the carousel group — slides, headline and dots together | 32 above, 24 below |
 | Strip reserved for the headline above the carousel image | 64, growing if scaled text needs it |
-| Headline inset from the top of the slide | 16 |
-| Headline side margins | 20 each side |
-| Between the headline and the carousel image | 24 |
 | Carousel to dots | 24 |
-| Dot size, and gap either side of each dot | 8, with 4 |
+| Dot size, and gap either side of each dot | 8, with 8 |
 | Dots to buttons | 24 |
 | Button column width | Capped at 300 |
 | Button column side padding | 24 |
@@ -106,7 +103,7 @@ Size and weight are the same in both layouts — a headline that changes weight 
 
 Colour and outline come from the scheme roles under Buttons, dots and colour. In the narrow layout the outline does the separating work over the map: taking the surface colour makes it near-white in light and near-dark in dark, so one rule holds in both themes.
 
-**A headline wraps to a second line rather than shrinking or clipping**, because the size is doing the legibility work. The strip is sized for two lines: one line at 24 measures 29, so two with the same breathing room is 64. Where the operating system's text-size setting needs more, the strip grows and the carousel image gives up the height — which is what makes it safe to leave scaling enabled. The current build disables it instead, recorded in [issue #6294](https://github.com/pangeachat/client/issues/6294).
+**A headline wraps to a second line rather than shrinking or clipping**, because the size is doing the legibility work. The strip is sized for two lines: one line at 24 measures 29, so two with the same breathing room is 64. Where the operating system's text-size setting needs more, the strip grows and the carousel image gives up the height — which is what makes it safe to leave scaling enabled.
 
 Two lines is headroom for translation, not a target. **A headline should still read as one line at 24 in English** so longer languages have somewhere to go; several run twenty to thirty per cent longer. A third line means the copy is too long.
 
@@ -119,8 +116,6 @@ Slides are fetched at runtime from the bucket named in [`AppConfig`](../../lib/c
 Files are named `Carousel_<number>_<crop>_<version>.png`. The number runs 1 to 6, the crop is `ratio4x5` for the narrow layout or `ratio2x1` for the wide one, and the version marks the design generation — currently `V5`. Twelve files make a full set.
 
 The version suffix means a new set is added alongside the one it replaces rather than overwriting it, so the previous carousel images stay retrievable if a slide has to be rolled back or compared. It also makes the files safe to cache forever, since a new generation never reuses an old name.
-
-The client still composes the legacy wide name `ratio2x1_NoPadding` and no version token, so **it switches to `ratio2x1_V5`** as part of [#7415](https://github.com/pangeachat/client/issues/7415). Until then the files linked under Slide inventory are live in the bucket but unused.
 
 ### Slide inventory
 

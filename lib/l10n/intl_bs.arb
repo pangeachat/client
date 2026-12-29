@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-28 16:08:02.430767",
+    "@@last_modified": "2026-12-28 16:38:18.299894",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} je ovo učinio zaštićenim kursom. Njegovi nastavnici odlučuju šta možete raditi izvan kursa, i samo oni vas mogu diplomirati.",
     "protectedAlsoManagedBy": "Vašim računom upravljaju i {courses}. Tamo gdje se njihove postavke razlikuju, primjenjuje se stroža.",
     "reviewRequest": "Pregledaj",
-    "lockedItemLabel": "{name}, zaključano"
+    "lockedItemLabel": "{name}, zaključano",
+    "welcomeSlideOfCount": "Slajd {index} od {count}",
+    "welcomePauseSlides": "Pauziraj slajdove",
+    "welcomePlaySlides": "Pokreni slajdove"
 }

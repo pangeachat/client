@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-28 16:08:06.765266",
+    "@@last_modified": "2026-12-28 16:38:23.633574",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} hunc cursum tutum fecit. Magistri eius decernunt quid extra cursum facere possis, et soli te graduare possunt.",
     "protectedAlsoManagedBy": "Ratio tua etiam ab {courses} administratur. Ubi eorum occasus differunt, strictior adhibetur.",
     "reviewRequest": "Inspicere",
-    "lockedItemLabel": "{name}, clausum"
+    "lockedItemLabel": "{name}, clausum",
+    "welcomeSlideOfCount": "Imago {index} de {count}",
+    "welcomePauseSlides": "Imagines intermitte",
+    "welcomePlaySlides": "Imagines lude"
 }

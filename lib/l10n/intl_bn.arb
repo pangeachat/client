@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:08:02.460676",
+    "@@last_modified": "2026-12-28 16:38:18.696020",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10718,5 +10718,8 @@
     "protectedNowManagesWho": "{teacher} এটিকে একটি সুরক্ষিত কোর্স করেছে। এর শিক্ষকরা সিদ্ধান্ত নেন যে আপনি কোর্সের বাইরে কী করতে পারবেন এবং শুধুমাত্র তারাই আপনাকে স্নাতক করতে পারবেন।",
     "protectedAlsoManagedBy": "আপনার অ্যাকাউন্ট {courses} দ্বারাও পরিচালিত হয়। যেখানে তাদের সেটিংস ভিন্ন, সেখানে কঠোরতরটি প্রযোজ্য হবে।",
     "reviewRequest": "পর্যালোচনা করুন",
-    "lockedItemLabel": "{name}, লক করা হয়েছে"
+    "lockedItemLabel": "{name}, লক করা হয়েছে",
+    "welcomeSlideOfCount": "{count}টির মধ্যে {index} নম্বর স্লাইড",
+    "welcomePauseSlides": "স্লাইডগুলি থামাুন",
+    "welcomePlaySlides": "স্লাইডগুলি চালান"
 }

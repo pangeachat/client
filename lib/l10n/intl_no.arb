@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-28 16:08:08.633811",
+    "@@last_modified": "2026-12-28 16:38:25.242119",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} gjorde dette til et beskyttet kurs. Lærerne bestemmer hva du kan gjøre utenfor kurset, og bare de kan gi deg eksamen.",
     "protectedAlsoManagedBy": "Kontoen din administreres også av {courses}. Der innstillingene deres avviker, gjelder den strengeste.",
     "reviewRequest": "Se over",
-    "lockedItemLabel": "{name}, låst"
+    "lockedItemLabel": "{name}, låst",
+    "welcomeSlideOfCount": "Lysbilde {index} av {count}",
+    "welcomePauseSlides": "Sett lysbilder på pause",
+    "welcomePlaySlides": "Spill av lysbilder"
 }

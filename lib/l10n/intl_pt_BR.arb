@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:08:09.665916",
+    "@@last_modified": "2026-12-28 16:38:25.462048",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10096,5 +10096,8 @@
     "protectedNowManagesWho": "{teacher} o tornou um curso Protegido. Os professores decidem o que você pode fazer fora do curso, e só eles podem te formar.",
     "protectedAlsoManagedBy": "Sua conta também é gerenciada por {courses}. Onde as configurações deles diferem, a mais rigorosa se aplica.",
     "reviewRequest": "Ver",
-    "lockedItemLabel": "{name}, bloqueado"
+    "lockedItemLabel": "{name}, bloqueado",
+    "welcomeSlideOfCount": "Slide {index} de {count}",
+    "welcomePauseSlides": "Pausar slides",
+    "welcomePlaySlides": "Reproduzir slides"
 }

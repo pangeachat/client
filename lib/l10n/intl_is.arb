@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-28 16:08:05.538204",
+    "@@last_modified": "2026-12-28 16:38:21.548745",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} gerði þetta að vernduðu námskeiði. Kennarar þess ákveða hvað þú getur gert utan námskeiðsins og aðeins þeir geta útskrifað þig.",
     "protectedAlsoManagedBy": "Reikningnum þínum er einnig stýrt af {courses}. Þar sem stillingar þeirra eru ólíkar gildir sú strangari.",
     "reviewRequest": "Skoða",
-    "lockedItemLabel": "{name}, læst"
+    "lockedItemLabel": "{name}, læst",
+    "welcomeSlideOfCount": "Glæra {index} af {count}",
+    "welcomePauseSlides": "Gera hlé á glærum",
+    "welcomePlaySlides": "Spila glærur"
 }

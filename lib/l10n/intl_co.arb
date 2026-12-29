@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-28 16:08:03.169951",
+    "@@last_modified": "2026-12-28 16:38:18.897233",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} l'hà fattu un corsu Prutettu. I so prufessori decidenu ciò chì pudete fà fora di u corsu, è solu elli ponu diplomà vi.",
     "protectedAlsoManagedBy": "U vostru contu hè ancu gestitu da {courses}. Induve i so paràmetri differenu, quellu più strettu s'applica.",
     "reviewRequest": "Vede",
-    "lockedItemLabel": "{name}, chjosu"
+    "lockedItemLabel": "{name}, chjosu",
+    "welcomeSlideOfCount": "Diapositive {index} di {count}",
+    "welcomePauseSlides": "Pausa diapositive",
+    "welcomePlaySlides": "Ghjucà diapositive"
 }

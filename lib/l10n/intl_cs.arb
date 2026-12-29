@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-28 16:08:03.095047",
+    "@@last_modified": "2026-12-28 16:38:19.149467",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10584,5 +10584,8 @@
     "protectedNowManagesWho": "{teacher} z něj udělal chráněný kurz. Jeho učitelé rozhodují o tom, co můžete dělat mimo kurz, a pouze oni vás mohou nechat absolvovat.",
     "protectedAlsoManagedBy": "Váš účet je také spravován {courses}. Pokud se jejich nastavení liší, platí to přísnější.",
     "reviewRequest": "Zkontrolovat",
-    "lockedItemLabel": "{name}, uzamčeno"
+    "lockedItemLabel": "{name}, uzamčeno",
+    "welcomeSlideOfCount": "Snímek {index} z {count}",
+    "welcomePauseSlides": "Pozastavit snímky",
+    "welcomePlaySlides": "Přehrát snímky"
 }

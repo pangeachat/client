@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:08:08.765052",
+    "@@last_modified": "2026-12-28 16:38:24.569192",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10096,5 +10096,8 @@
     "protectedNowManagesWho": "{teacher} heeft er een beschermde cursus van gemaakt. De docenten bepalen wat je buiten de cursus kunt doen, en alleen zij kunnen je laten afstuderen.",
     "protectedAlsoManagedBy": "Je account wordt ook beheerd door {courses}. Waar hun instellingen verschillen, geldt de strengste.",
     "reviewRequest": "Bekijken",
-    "lockedItemLabel": "{name}, vergrendeld"
+    "lockedItemLabel": "{name}, vergrendeld",
+    "welcomeSlideOfCount": "Dia {index} van {count}",
+    "welcomePauseSlides": "Dia's pauzeren",
+    "welcomePlaySlides": "Dia's afspelen"
 }

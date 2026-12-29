@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-28 16:08:08.513787",
+    "@@last_modified": "2026-12-28 16:38:24.641523",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} menjadikannya kursus Terlindung. Gurunya memutuskan apa yang boleh anda lakukan di luar kursus, dan hanya mereka yang boleh menamatkan pengajian anda.",
     "protectedAlsoManagedBy": "Akaun anda juga diuruskan oleh {courses}. Jika tetapan mereka berbeza, yang lebih ketat akan diguna pakai.",
     "reviewRequest": "Semak",
-    "lockedItemLabel": "{name}, dikunci"
+    "lockedItemLabel": "{name}, dikunci",
+    "welcomeSlideOfCount": "Slaid {index} daripada {count}",
+    "welcomePauseSlides": "Jeda slaid",
+    "welcomePlaySlides": "Mainkan slaid"
 }

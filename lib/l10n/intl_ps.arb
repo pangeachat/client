@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-28 16:08:09.589559",
+    "@@last_modified": "2026-12-28 16:38:25.533928",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} دا یو خوندي کورس جوړ کړی دی. د دې ښوونکي پریکړه کوي چې تاسو د کورس څخه بهر څه کولی شئ، او یوازې دوی کولی شي تاسو فارغ کړي.",
     "protectedAlsoManagedBy": "ستاسو حساب د {courses} لخوا هم اداره کیږي. چیرې چې د دوی تنظیمات توپیر لري، سخت ترې پلي کیږي.",
     "reviewRequest": "وګورئ",
-    "lockedItemLabel": "{name}, بند دی"
+    "lockedItemLabel": "{name}, بند دی",
+    "welcomeSlideOfCount": "د {count} څخه {index} سلایډ",
+    "welcomePauseSlides": "سلایډونه ودروئ",
+    "welcomePlaySlides": "سلایډونه پلی کړئ"
 }

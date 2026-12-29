@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-28 16:08:10.298923",
+    "@@last_modified": "2026-12-28 16:38:26.721221",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} wuxuu ka dhigay kooras la ilaaliyo. Macallimiintiisa ayaa go'aamiya waxa aad ka samayn karto meel ka baxsan koorsada, oo iyaga kaliya ayaa ku qalinjabin kara.",
     "protectedAlsoManagedBy": "Akoonkaaga waxaa sidoo kale maamula {courses}. Meesha ay ku kala duwan yihiin goobahooda, waxaa lagu dabaqayaa midka adag.",
     "reviewRequest": "Eeg",
-    "lockedItemLabel": "{name}, xidhan"
+    "lockedItemLabel": "{name}, xidhan",
+    "welcomeSlideOfCount": "Slide {index} ee {count}",
+    "welcomePauseSlides": "Jooji slides",
+    "welcomePlaySlides": "Ciyaar slides"
 }

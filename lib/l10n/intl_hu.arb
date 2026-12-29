@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-28 16:08:05.121088",
+    "@@last_modified": "2026-12-28 16:38:21.417725",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10199,5 +10199,8 @@
     "protectedNowManagesWho": "{teacher} védetté tette ezt a kurzust. A tanárai döntik el, hogy mit tehetsz a kurzuson kívül, és csak ők engedélyezhetik a végzést.",
     "protectedAlsoManagedBy": "A fiókodat a következő kurzusok is kezelik: {courses}. Ahol a beállításaik eltérnek, ott a szigorúbb érvényesül.",
     "reviewRequest": "Áttekintés",
-    "lockedItemLabel": "{name}, zárolva"
+    "lockedItemLabel": "{name}, zárolva",
+    "welcomeSlideOfCount": "{index}/{count}. dia",
+    "welcomePauseSlides": "Diák szüneteltetése",
+    "welcomePlaySlides": "Diák lejátszása"
 }

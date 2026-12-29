@@ -1,6 +1,6 @@
 {
     "@@locale": "ig",
-    "@@last_modified": "2026-12-28 16:08:05.290487",
+    "@@last_modified": "2026-12-28 16:38:21.407642",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tinyegharịa paswọọdụ",
     "notAnImage": "Ọ bụghị faịlụ onyonyo.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} mere ya ihe ọmụmụ echedoro. Ndị nkuzi ya na-ekpebi ihe ị nwere ike ime na mpụga ihe ọmụmụ ahụ, ma ọ bụ naanị ha nwere ike ime ka ị gụchaa.",
     "protectedAlsoManagedBy": "Ndị {courses} na-ejikwa akaụntụ gị. Ebe ntọala ha dị iche, nke kachasị ike na-emetụta.",
     "reviewRequest": "Lelee",
-    "lockedItemLabel": "{name}, ekpochiela"
+    "lockedItemLabel": "{name}, ekpochiela",
+    "welcomeSlideOfCount": "Slide {index} n'ime {count}",
+    "welcomePauseSlides": "Kwụsị slide",
+    "welcomePlaySlides": "Kpọọ slide"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-28 16:08:14.592807",
+    "@@last_modified": "2026-12-28 16:38:23.107788",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} کردی بە خولێکی پارێزراو. مامۆستاکانی بڕیار دەدەن کە تۆ چی بکەیت لە دەرەوەی خولەکە، و تەنها ئەوان دەتوانن تۆ دەرچێنن.",
     "protectedAlsoManagedBy": "هەژماری تۆ لەلایەن {courses}یشەوە بەڕێوەدەبرێت. لەو شوێنانەی کە ڕێکخستنەکانیان جیاوازن، توندترین ڕێکخستن جێبەجێ دەکرێت.",
     "reviewRequest": "پێداچوونەوە",
-    "lockedItemLabel": "{name}, قفڵکراوە"
+    "lockedItemLabel": "{name}, قفڵکراوە",
+    "welcomeSlideOfCount": "سلایدی {index} لە {count}",
+    "welcomePauseSlides": "ڕاگرتنی سلایدەکان",
+    "welcomePlaySlides": "لێدانی سلایدەکان"
 }

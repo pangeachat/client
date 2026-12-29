@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-28 16:08:12.883638",
+    "@@last_modified": "2026-12-28 16:38:26.880398",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} e bëri atë një kurs të Mbrojtur. Mësuesit e tij vendosin se çfarë mund të bëni jashtë kursit, dhe vetëm ata mund t'ju diplomojnë.",
     "protectedAlsoManagedBy": "Llogaria juaj menaxhohet gjithashtu nga {courses}. Aty ku cilësimet e tyre ndryshojnë, zbatohet ai më i rrepti.",
     "reviewRequest": "Shiko",
-    "lockedItemLabel": "{name}, i kyçur"
+    "lockedItemLabel": "{name}, i kyçur",
+    "welcomeSlideOfCount": "Sllajdi {index} nga {count}",
+    "welcomePauseSlides": "Ndalo sllajdet",
+    "welcomePlaySlides": "Luaj sllajdet"
 }

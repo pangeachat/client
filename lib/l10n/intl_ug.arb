@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-28 16:08:11.887231",
+    "@@last_modified": "2026-12-28 16:38:27.811970",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} ئۇنى قوغدىلىدىغان دەرس قىلدى. ئۇنىڭ ئوقۇتقۇچىلىرى دەرس سىرتىدا نېمە قىلالايدىغانلىقىڭىزنى بەلگىلەيدۇ، ھەمدە پەقەت ئۇلارلا سىزنى پۈتتۈرەلەيدۇ.",
     "protectedAlsoManagedBy": "ھېساباتىڭىزنى {courses}مۇ باشقۇرىدۇ. ئۇلارنىڭ تەڭشەكلىرى ئوخشىمىغان جايدا، تېخىمۇ قاتتىق تەڭشەك قوللىنىلىدۇ.",
     "reviewRequest": "كۆرۈپ بېقىڭ",
-    "lockedItemLabel": "{name}، قۇلۇپلانغان"
+    "lockedItemLabel": "{name}، قۇلۇپلانغان",
+    "welcomeSlideOfCount": "{count} نىڭ {index} سىلايدى",
+    "welcomePauseSlides": "سىلايدلارنى توختات",
+    "welcomePlaySlides": "سىلايدلارنى قوي"
 }

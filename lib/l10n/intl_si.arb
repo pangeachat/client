@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-28 16:08:10.260971",
+    "@@last_modified": "2026-12-28 16:38:26.868965",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} මෙය ආරක්‍ෂිත පාඨමාලාවක් බවට පත් කළේය. පාඨමාලාවෙන් පිටත ඔබට කළ හැකි දේ ඔවුන්ගේ ගුරුවරුන් තීරණය කරන අතර, ඔවුන්ට පමණක් ඔබව උපාධිධාරියෙකු කළ හැක.",
     "protectedAlsoManagedBy": "ඔබගේ ගිණුම {courses} මගින්ද කළමනාකරණය කෙරේ. ඔවුන්ගේ සැකසුම් වෙනස් වන විට, වඩා දැඩි එක අදාළ වේ.",
     "reviewRequest": "නරඹන්න",
-    "lockedItemLabel": "{name}, අගුළු දමා ඇත"
+    "lockedItemLabel": "{name}, අගුළු දමා ඇත",
+    "welcomeSlideOfCount": "{count}න් {index} වන ස්ලයිඩය",
+    "welcomePauseSlides": "ස්ලයිඩ නවත්වන්න",
+    "welcomePlaySlides": "ස්ලයිඩ ධාවනය කරන්න"
 }

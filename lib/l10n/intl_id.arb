@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:08:08.010094",
+    "@@last_modified": "2026-12-28 16:38:21.442124",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10169,5 +10169,8 @@
     "protectedNowManagesWho": "{teacher} menjadikannya kursus Terlindungi. Pengajarnya memutuskan apa yang dapat Anda lakukan di luar kursus, dan hanya mereka yang dapat meluluskan Anda.",
     "protectedAlsoManagedBy": "Akun Anda juga dikelola oleh {courses}. Jika pengaturan mereka berbeda, yang lebih ketat akan berlaku.",
     "reviewRequest": "Tinjau",
-    "lockedItemLabel": "{name}, terkunci"
+    "lockedItemLabel": "{name}, terkunci",
+    "welcomeSlideOfCount": "Slide {index} dari {count}",
+    "welcomePauseSlides": "Jeda slide",
+    "welcomePlaySlides": "Putar slide"
 }

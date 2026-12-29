@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-28 16:08:07.899712",
+    "@@last_modified": "2026-12-28 16:38:23.971006",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} ഇതിനെ ഒരു സംരക്ഷിത കോഴ്‌സാക്കി. കോഴ്‌സിന് പുറത്ത് നിങ്ങൾക്ക് എന്തുചെയ്യാൻ കഴിയുമെന്ന് അതിന്റെ അധ്യാപകർ തീരുമാനിക്കുന്നു, അവർക്ക് മാത്രമേ നിങ്ങളെ ബിരുദധാരിയാക്കാൻ കഴിയൂ.",
     "protectedAlsoManagedBy": "നിങ്ങളുടെ അക്കൗണ്ട് {courses} വഴിയും നിയന്ത്രിക്കപ്പെടുന്നു. അവയുടെ ക്രമീകരണങ്ങൾ വ്യത്യസ്തമാണെങ്കിൽ, കർശനമായത് ബാധകമാകും.",
     "reviewRequest": "പരിശോധിക്കുക",
-    "lockedItemLabel": "{name}, ലോക്ക് ചെയ്‌തു"
+    "lockedItemLabel": "{name}, ലോക്ക് ചെയ്‌തു",
+    "welcomeSlideOfCount": "{count} എണ്ണത്തിൽ {index} സ്ലൈഡ്",
+    "welcomePauseSlides": "സ്ലൈഡുകൾ നിർത്തുക",
+    "welcomePlaySlides": "സ്ലൈഡുകൾ പ്ലേ ചെയ്യുക"
 }

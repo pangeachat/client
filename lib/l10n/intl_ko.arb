@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:08:06.200173",
+    "@@last_modified": "2026-12-28 16:38:22.987955",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10289,5 +10289,8 @@
     "protectedNowManagesWho": "{teacher}님이 이 코스를 보호 코스로 설정했습니다. 코스 선생님이 코스 외부에서 할 수 있는 작업을 결정하며, 선생님만 회원님을 졸업시킬 수 있습니다.",
     "protectedAlsoManagedBy": "회원님의 계정은 {courses}에서도 관리합니다. 설정이 다른 경우, 더 엄격한 설정이 적용됩니다.",
     "reviewRequest": "검토",
-    "lockedItemLabel": "{name}, 잠김"
+    "lockedItemLabel": "{name}, 잠김",
+    "welcomeSlideOfCount": "{count}개 중 {index}번째 슬라이드",
+    "welcomePauseSlides": "슬라이드 일시정지",
+    "welcomePlaySlides": "슬라이드 재생"
 }

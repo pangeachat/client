@@ -16,6 +16,7 @@ import 'package:fluffychat/routes/chat/events/models/pangea_token_text_model.dar
 import 'package:fluffychat/routes/chat/events/streaming_stt/stt_audio_capture.dart';
 import 'package:fluffychat/routes/chat/live_amplitude_bars.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/practice_exercise_model.dart';
+import 'reading_order.dart';
 
 class _FakeCapture implements SttAudioCaptureApi {
   bool started = false;
@@ -191,6 +192,74 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.stop), findsOneWidget);
     expect(find.byType(LiveAmplitudeBars), findsOneWidget);
+  });
+
+  testWidgets('a right-to-left sentence reads in order on every line, with '
+      'its words still tappable', (tester) async {
+    // A paragraph draws inline widgets left to right whatever its direction,
+    // so the words of an Arabic sentence read backwards within each line
+    // (#10356).
+    const sentence = 'هل تتكلم العربية؟ نعم، قليلا.';
+    const words = ['هل', 'تتكلم', 'العربية', 'نعم', 'قليلا'];
+    final speed = AudioPlaybackSpeedController();
+    addTearDown(speed.dispose);
+    tester.view.physicalSize = const Size(260, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: Scaffold(
+          body: ReadAloudExerciseWidget(
+            exercise: ReadAloudPracticeExerciseModel(
+              targetLemma: 'تتكلم',
+              exampleTokens: [
+                for (final word in [...words, '؟', '،', '.'])
+                  _token(word, sentence.indexOf(word)),
+              ]..sort((a, b) => a.text.offset.compareTo(b.text.offset)),
+              langCode: 'ar',
+              roomId: '!room',
+              eventId: r'$evt',
+              exampleMessage: const ExampleMessageInfo(
+                exampleMessage: [TextSpan(text: sentence)],
+              ),
+            ),
+            referenceAudio: null,
+            hearItFirst: true,
+            playbackSpeedController: speed,
+            recorderFactory: (reference) => ReadAloudRecorder(
+              reference: reference,
+              hasMicPermission: () async => true,
+              streamingSessionFactory: null,
+              captureFactory: _FakeCapture.new,
+              transcribe: (_) async => const [],
+            ),
+            onRecorded: (_, _) {},
+            onMicUnavailable: () {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final lines = rightToLeftWordLines(
+      tester,
+      words,
+      within: find.byType(ReadAloudExerciseWidget),
+    );
+    expect(lines.last, greaterThan(0), reason: 'the sentence wraps');
+    for (final word in words) {
+      expect(
+        find.ancestor(
+          of: find.text(word, findRichText: true),
+          matching: find.byType(InkWell),
+        ),
+        findsOneWidget,
+      );
+    }
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('the foot row holds Skip always and Continue once answered', (

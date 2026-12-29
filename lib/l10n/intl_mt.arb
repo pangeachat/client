@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-28 16:08:08.529916",
+    "@@last_modified": "2026-12-28 16:38:24.678784",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} għamilha kors Protett. L-għalliema tiegħu jiddeċiedu x'tista' tagħmel barra mill-kors, u huma biss jistgħu jiggradwawk.",
     "protectedAlsoManagedBy": "Il-kont tiegħek huwa amministrat ukoll minn {courses}. Fejn is-settings tagħhom ivarjaw, tapplika dik l-aktar stretta.",
     "reviewRequest": "Irrevedi",
-    "lockedItemLabel": "{name}, imsakkar"
+    "lockedItemLabel": "{name}, imsakkar",
+    "welcomeSlideOfCount": "Slide {index} minn {count}",
+    "welcomePauseSlides": "Issospendi s-slides",
+    "welcomePlaySlides": "Ilgħab is-slides"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-28 16:08:08.728257",
+    "@@last_modified": "2026-12-28 16:38:24.826548",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} ले यसलाई सुरक्षित कोर्स बनाउनुभयो। यसका शिक्षकहरूले कोर्स बाहिर तपाईंले के गर्न सक्नुहुन्छ भन्ने निर्णय गर्छन्, र उनीहरूले मात्र तपाईंलाई स्नातक गराउन सक्छन्।",
     "protectedAlsoManagedBy": "तपाईंको खाता {courses} द्वारा पनि व्यवस्थापन गरिन्छ। जहाँ तिनीहरूको सेटिङहरू फरक छन्, त्यहाँ कडा नियम लागू हुन्छ।",
     "reviewRequest": "हेर्नुहोस्",
-    "lockedItemLabel": "{name}, लक गरिएको"
+    "lockedItemLabel": "{name}, लक गरिएको",
+    "welcomeSlideOfCount": "{count} मध्ये स्लाइड {index}",
+    "welcomePauseSlides": "स्लाइडहरू रोक्नुहोस्",
+    "welcomePlaySlides": "स्लाइडहरू प्ले गर्नुहोस्"
 }

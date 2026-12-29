@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-28 16:08:03.753088",
+    "@@last_modified": "2026-12-28 16:38:19.513059",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -8369,5 +8369,8 @@
     "protectedNowManagesWho": "{teacher} lo convirtió en un curso protegido. Sus profesores deciden qué puedes hacer fuera del curso, y solo ellos pueden graduarte.",
     "protectedAlsoManagedBy": "Tu cuenta también es administrada por {courses}. Donde sus configuraciones difieran, se aplicará la más estricta.",
     "reviewRequest": "Ver",
-    "lockedItemLabel": "{name}, bloqueado"
+    "lockedItemLabel": "{name}, bloqueado",
+    "welcomeSlideOfCount": "Diapositiva {index} de {count}",
+    "welcomePauseSlides": "Pausar diapositivas",
+    "welcomePlaySlides": "Reproducir diapositivas"
 }

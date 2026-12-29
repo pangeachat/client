@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:08:11.738128",
+    "@@last_modified": "2026-12-28 16:38:28.414310",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7447,5 +7447,8 @@
     "protectedNowManagesWho": "{teacher} đã biến đây thành một khóa học được bảo vệ. Giáo viên của khóa học sẽ quyết định những gì bạn có thể làm bên ngoài khóa học và chỉ họ mới có thể cho bạn tốt nghiệp.",
     "protectedAlsoManagedBy": "Tài khoản của bạn cũng được quản lý bởi {courses}. Khi cài đặt của họ khác nhau, cài đặt nghiêm ngặt hơn sẽ được áp dụng.",
     "reviewRequest": "Xem",
-    "lockedItemLabel": "{name}, đã khóa"
+    "lockedItemLabel": "{name}, đã khóa",
+    "welcomeSlideOfCount": "Trang trình bày {index} trên {count}",
+    "welcomePauseSlides": "Tạm dừng trang trình bày",
+    "welcomePlaySlides": "Phát trang trình bày"
 }

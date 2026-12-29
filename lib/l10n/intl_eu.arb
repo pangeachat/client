@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-28 16:08:03.725927",
+    "@@last_modified": "2026-12-28 16:38:19.865380",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10096,5 +10096,8 @@
     "protectedNowManagesWho": "{teacher} irakasleak babestutako ikastaro bat bihurtu du. Bere irakasleek erabakitzen dute zer egin dezakezun ikastarotik kanpo, eta beraiek bakarrik graduatu zaitzakete.",
     "protectedAlsoManagedBy": "Zure kontua {courses} ikastaroek ere kudeatzen dute. Haien ezarpenak desberdinak direnean, zorrotzena aplikatuko da.",
     "reviewRequest": "Berrikusi",
-    "lockedItemLabel": "{name}, blokeatuta"
+    "lockedItemLabel": "{name}, blokeatuta",
+    "welcomeSlideOfCount": "{index}/{count} diapositiba",
+    "welcomePauseSlides": "Pausatu diapositibak",
+    "welcomePlaySlides": "Erreproduzitu diapositibak"
 }

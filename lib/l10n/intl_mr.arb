@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-28 16:08:08.296253",
+    "@@last_modified": "2026-12-28 16:38:24.683658",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} ने याला संरक्षित कोर्स बनवले आहे. त्याचे शिक्षक तुम्ही कोर्सबाहेर काय करू शकता हे ठरवतात आणि फक्त तेच तुम्हाला पदवी देऊ शकतात.",
     "protectedAlsoManagedBy": "तुमचे खाते {courses} द्वारे देखील व्यवस्थापित केले जाते. जिथे त्यांच्या सेटिंग्जमध्ये फरक आहे, तिथे अधिक कठोर सेटिंग लागू होते.",
     "reviewRequest": "पुनरावलोकन करा",
-    "lockedItemLabel": "{name}, लॉक केलेले"
+    "lockedItemLabel": "{name}, लॉक केलेले",
+    "welcomeSlideOfCount": "{count} पैकी स्लाइड {index}",
+    "welcomePauseSlides": "स्लाइड्स थांबवा",
+    "welcomePlaySlides": "स्लाइड्स प्ले करा"
 }

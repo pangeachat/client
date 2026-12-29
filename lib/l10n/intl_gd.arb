@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-28 16:08:04.271281",
+    "@@last_modified": "2026-12-28 16:38:20.291865",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "Rinn {teacher} cùrsa Dìonta dheth. Bidh na tidsearan aige a’ co-dhùnadh dè as urrainn dhut a dhèanamh taobh a-muigh a’ chùrsa, agus is iadsan a-mhàin as urrainn do cheumnachadh.",
     "protectedAlsoManagedBy": "Tha do chunntas cuideachd air a stiùireadh le {courses}. Far a bheil na roghainnean aca eadar-dhealaichte, bidh an tè as cruaidhe a’ buntainn.",
     "reviewRequest": "Dèan lèirmheas",
-    "lockedItemLabel": "{name}, glaiste"
+    "lockedItemLabel": "{name}, glaiste",
+    "welcomeSlideOfCount": "Sleamhnag {index} de {count}",
+    "welcomePauseSlides": "Stad na sleamhnagan",
+    "welcomePlaySlides": "Cluich na sleamhnagan"
 }

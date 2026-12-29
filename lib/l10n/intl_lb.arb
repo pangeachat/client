@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-28 16:08:06.668109",
+    "@@last_modified": "2026-12-28 16:38:23.980786",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} huet dëst e geschützte Cours gemaach. Seng Enseignante entscheeden, wat s du ausserhalb vum Cours maache kanns, a just si kënnen dech ofschléissen.",
     "protectedAlsoManagedBy": "Däi Kont gëtt och vu(n) {courses} geréiert. Wa sech hir Astellunge ënnerscheeden, gëllt déi méi streng.",
     "reviewRequest": "Kucken",
-    "lockedItemLabel": "{name}, gespaart"
+    "lockedItemLabel": "{name}, gespaart",
+    "welcomeSlideOfCount": "Rutsch {index} vun {count}",
+    "welcomePauseSlides": "Rutsche pausen",
+    "welcomePlaySlides": "Rutsche spillen"
 }

@@ -3496,7 +3496,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-28 16:08:02.373806",
+    "@@last_modified": "2026-12-28 16:38:18.633861",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10110,5 +10110,8 @@
     "protectedNowManagesWho": "{teacher} зрабіў яго абароненым курсам. Яго выкладчыкі вырашаюць, што вы можаце рабіць па-за курсам, і толькі яны могуць выпусціць вас.",
     "protectedAlsoManagedBy": "Вашым уліковым запісам таксама кіруюць {courses}. Калі іх налады адрозніваюцца, прымяняюцца больш строгія.",
     "reviewRequest": "Праглядзець",
-    "lockedItemLabel": "{name}, заблакавана"
+    "lockedItemLabel": "{name}, заблакавана",
+    "welcomeSlideOfCount": "Слайд {index} з {count}",
+    "welcomePauseSlides": "Прыпыніць слайды",
+    "welcomePlaySlides": "Прайграць слайды"
 }

@@ -3485,7 +3485,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-12-28 16:08:07.546700",
+    "@@last_modified": "2026-12-28 16:38:23.797570",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -10096,5 +10096,8 @@
     "protectedNowManagesWho": "{teacher} padarīja to par aizsargātu kursu. Tā skolotāji izlemj, ko jūs varat darīt ārpus kursa, un tikai viņi var jūs pabeigt.",
     "protectedAlsoManagedBy": "Jūsu kontu pārvalda arī {courses}. Ja to iestatījumi atšķiras, tiek piemērots stingrākais.",
     "reviewRequest": "Pārskatīt",
-    "lockedItemLabel": "{name}, bloķēts"
+    "lockedItemLabel": "{name}, bloķēts",
+    "welcomeSlideOfCount": "Slaids {index} no {count}",
+    "welcomePauseSlides": "Apturēt slaidus",
+    "welcomePlaySlides": "Atskaņot slaidus"
 }

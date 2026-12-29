@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-28 16:08:10.227380",
+    "@@last_modified": "2026-12-28 16:38:26.906983",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} akaiita kosi Yakachengetedzwa. Vadzidzisi vayo vanosarudza zvaungaite kunze kwekosi, uye ivo chete ndivo vanogona kukupedza kosi.",
     "protectedAlsoManagedBy": "Account yako inotungamirirwawo ne {courses}. Kana zvigadziriso zvavo zvakasiyana, chakasimba ndicho chinoshanda.",
     "reviewRequest": "Tarisa",
-    "lockedItemLabel": "{name}, yakakiyiwa"
+    "lockedItemLabel": "{name}, yakakiyiwa",
+    "welcomeSlideOfCount": "Siraidhi {index} pa {count}",
+    "welcomePauseSlides": "Misa masiraidhi",
+    "welcomePlaySlides": "Ridza masiraidhi"
 }

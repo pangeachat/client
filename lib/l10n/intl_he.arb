@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:08:04.259682",
+    "@@last_modified": "2026-12-28 16:38:20.673980",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -11004,5 +11004,8 @@
     "protectedNowManagesWho": "{teacher} הפך/ה אותו לקורס מוגן. המורים שלו מחליטים מה תוכל/י לעשות מחוץ לקורס, ורק הם יכולים לסיים את לימודיך.",
     "protectedAlsoManagedBy": "חשבונך מנוהל גם על ידי {courses}. במקרה של הגדרות שונות, ההגדרה המחמירה יותר היא הקובעת.",
     "reviewRequest": "הצג",
-    "lockedItemLabel": "{name}, נעול"
+    "lockedItemLabel": "{name}, נעול",
+    "welcomeSlideOfCount": "שקופית {index} מתוך {count}",
+    "welcomePauseSlides": "השהה שקופיות",
+    "welcomePlaySlides": "הפעל שקופיות"
 }

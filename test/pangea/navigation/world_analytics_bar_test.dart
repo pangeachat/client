@@ -20,6 +20,7 @@ import 'package:fluffychat/routes/world/analytics_header_avatar.dart';
 import 'package:fluffychat/routes/world/circular_xp_ring_painter.dart';
 import 'package:fluffychat/routes/world/hex_level_badge.dart';
 import 'package:fluffychat/routes/world/level_up_badge_celebration.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
 import 'package:fluffychat/routes/world/user_cluster_view_model.dart';
 import 'package:fluffychat/routes/world/world_analytics_bar.dart';
 import 'package:fluffychat/routes/world/world_user_cluster.dart';
@@ -255,6 +256,105 @@ void main() {
       );
       await tester.pumpAndSettle();
       await controller.close();
+    });
+  });
+
+  /// #10319: the bar is drawn over the map, so the map's cards and mid pins keep
+  /// clear of what it draws, and not of the room it leaves.
+  group('full bar — over the map', () {
+    testWidgets('the pill, its badge and the avatar are marked, the room left '
+        'of the pill is not', (tester) async {
+      tester.view.physicalSize = const Size(683, 600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await pumpBar(tester, viewModel: MockUserClusterViewModel());
+
+      final marked = MapPinObstacles.instance.rectsIn(
+        tester.renderObject<RenderBox>(find.byType(Scaffold)),
+      );
+      bool isMarked(Offset point) => marked.any((r) => r.contains(point));
+
+      final bar = tester.getRect(find.byType(WorldAnalyticsBarInternal));
+      final badge = tester.getRect(find.byType(HexLevelBadge));
+      expect(isMarked(badge.center), isTrue, reason: 'the level badge');
+      expect(
+        isMarked(tester.getCenter(find.byType(ClusterAvatar))),
+        isTrue,
+        reason: 'the avatar',
+      );
+      expect(
+        isMarked(Offset(badge.right + 40, badge.center.dy)),
+        isTrue,
+        reason: 'the pill',
+      );
+      expect(
+        isMarked(Offset(bar.left + 10, badge.center.dy)),
+        isFalse,
+        reason: 'the room left of the pill shows the map',
+      );
+      expect(
+        isMarked(Offset(badge.left - 10, badge.center.dy)),
+        isFalse,
+        reason: 'the room left of the pill shows the map',
+      );
+    });
+  });
+
+  group('web cluster — over the map', () {
+    testWidgets('the avatar, the pill and the chip are marked, the room '
+        'beside the avatar and the chip is not', (tester) async {
+      tester.view.physicalSize = const Size(1366, 600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await pumpShellMounted(
+        tester,
+        Align(
+          alignment: Alignment.topRight,
+          child: WorldUserClusterInternal(
+            viewModel: MockUserClusterViewModel(),
+            // The real chip's size, without its network flag.
+            flagBuilder: (language, onTap) =>
+                flagStandIn(language, onTap, 52, 36, 18),
+          ),
+        ),
+      );
+
+      final marked = MapPinObstacles.instance.rectsIn(
+        tester.renderObject<RenderBox>(find.byType(Scaffold)),
+      );
+      bool isMarked(Offset point) => marked.any((r) => r.contains(point));
+
+      final cluster = tester.getRect(find.byType(WorldUserClusterInternal));
+      final avatar = tester.getRect(find.byType(ClusterAvatar));
+      final chip = tester.getRect(find.byType(FocusRingTapTarget).last);
+      expect(isMarked(avatar.center), isTrue, reason: 'the avatar');
+      expect(
+        isMarked(tester.getCenter(find.byType(ClusterTrackerButton).first)),
+        isTrue,
+        reason: 'the pill',
+      );
+      expect(
+        isMarked(tester.getCenter(find.byType(ClusterLevelMedal))),
+        isTrue,
+        reason: 'the level medal',
+      );
+      expect(isMarked(chip.center), isTrue, reason: 'the chip');
+
+      // Both sit narrower than the pill, so the column holds map beside them.
+      final besideAvatar = Offset(cluster.left + 2, avatar.center.dy);
+      final besideChip = Offset(cluster.left + 2, chip.center.dy);
+      expect(besideAvatar.dx, lessThan(avatar.left));
+      expect(besideChip.dx, lessThan(chip.left));
+      expect(
+        isMarked(besideAvatar),
+        isFalse,
+        reason: 'the room beside the avatar shows the map',
+      );
+      expect(
+        isMarked(besideChip),
+        isFalse,
+        reason: 'the room beside the chip shows the map',
+      );
     });
   });
 

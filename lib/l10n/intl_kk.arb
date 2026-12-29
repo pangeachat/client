@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-28 16:08:06.031276",
+    "@@last_modified": "2026-12-28 16:38:23.023343",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} оны Қорғалған курсқа айналдырды. Оның оқытушылары курстан тыс не істей алатыныңызды шешеді және тек олар сізді бітіре алады.",
     "protectedAlsoManagedBy": "Сіздің аккаунтыңызды {courses} да басқарады. Олардың параметрлері әртүрлі болған жағдайда, қатаңдау параметр қолданылады.",
     "reviewRequest": "Қарау",
-    "lockedItemLabel": "{name}, құлыпталған"
+    "lockedItemLabel": "{name}, құлыпталған",
+    "welcomeSlideOfCount": "{count} ішінен {index} слайд",
+    "welcomePauseSlides": "Слайдтарды кідірту",
+    "welcomePlaySlides": "Слайдтарды ойнату"
 }

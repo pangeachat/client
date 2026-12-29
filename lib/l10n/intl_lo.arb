@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-28 16:08:06.666876",
+    "@@last_modified": "2026-12-28 16:38:23.889120",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} ໄດ້ສ້າງມັນເປັນຫຼັກສູດທີ່ຖືກປົກປ້ອງ. ຄູສອນຂອງມັນຕັດສິນໃຈວ່າທ່ານສາມາດເຮັດຫຍັງໄດ້ນອກຫຼັກສູດ, ແລະມີພຽງແຕ່ພວກເຂົາເທົ່ານັ້ນທີ່ສາມາດໃຫ້ທ່ານຮຽນຈົບໄດ້.",
     "protectedAlsoManagedBy": "ບັນຊີຂອງທ່ານຍັງຖືກຈັດການໂດຍ {courses}. ບ່ອນທີ່ການຕັ້ງຄ່າຂອງພວກມັນແຕກຕ່າງກັນ, ການຕັ້ງຄ່າທີ່ເຂັ້ມງວດກວ່າຈະຖືກນຳໃຊ້.",
     "reviewRequest": "ເບິ່ງຄືນ",
-    "lockedItemLabel": "{name}, ຖືກລັອກແລ້ວ"
+    "lockedItemLabel": "{name}, ຖືກລັອກແລ້ວ",
+    "welcomeSlideOfCount": "ສະໄລ້ {index} ຈາກ {count}",
+    "welcomePauseSlides": "ຢຸດສະໄລ້",
+    "welcomePlaySlides": "ຫຼິ້ນສະໄລ້"
 }

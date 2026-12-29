@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:08:03.088920",
+    "@@last_modified": "2026-12-28 16:38:19.466225",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11035,5 +11035,8 @@
     "protectedNowManagesWho": "{teacher} faris ĝin Protektita kurso. Ĝiaj instruistoj decidas kion vi povas fari ekster la kurso, kaj nur ili povas diplomi vin.",
     "protectedAlsoManagedBy": "Via konto estas ankaŭ administrata de {courses}. Kie iliaj agordoj malsamas, la pli strikta aplikiĝas.",
     "reviewRequest": "Ekzameni",
-    "lockedItemLabel": "{name}, ŝlosita"
+    "lockedItemLabel": "{name}, ŝlosita",
+    "welcomeSlideOfCount": "Bildo {index} el {count}",
+    "welcomePauseSlides": "Paŭzi lumbildojn",
+    "welcomePlaySlides": "Ludi lumbildojn"
 }

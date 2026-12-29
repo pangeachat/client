@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-28 16:08:09.552292",
+    "@@last_modified": "2026-12-28 16:38:25.976259",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11067,5 +11067,8 @@
     "protectedNowManagesWho": "{teacher} сделал это защищенным курсом. Его преподаватели решают, что вы можете делать вне курса, и только они могут выпустить вас.",
     "protectedAlsoManagedBy": "Вашей учетной записью также управляют {courses}. Если их настройки различаются, применяется более строгая.",
     "reviewRequest": "Просмотр",
-    "lockedItemLabel": "{name}, заблокировано"
+    "lockedItemLabel": "{name}, заблокировано",
+    "welcomeSlideOfCount": "Слайд {index} из {count}",
+    "welcomePauseSlides": "Приостановить слайды",
+    "welcomePlaySlides": "Воспроизвести слайды"
 }

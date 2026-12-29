@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-28 16:08:06.523928",
+    "@@last_modified": "2026-12-28 16:38:23.037452",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2746,5 +2746,8 @@
     "protectedNowManagesWho": "{teacher} បាន​បង្កើត​វា​ជា​វគ្គសិក្សា​ដែល​បាន​ការពារ។ គ្រូ​របស់​ពួកគេ​សម្រេច​ចិត្ត​ថា​អ្នក​អាច​ធ្វើ​អ្វី​បាន​នៅ​ក្រៅ​វគ្គសិក្សា ហើយ​មាន​តែ​ពួកគេ​ប៉ុណ្ណោះ​ដែល​អាច​បញ្ចប់​ការសិក្សា​របស់​អ្នក​បាន។",
     "protectedAlsoManagedBy": "គណនីរបស់អ្នកក៏ត្រូវបានគ្រប់គ្រងដោយ {courses} ផងដែរ។ កន្លែងដែលការកំណត់របស់ពួកគេខុសគ្នា ការកំណត់ដែលតឹងរ៉ឹងជាងនឹងត្រូវបានអនុវត្ត។",
     "reviewRequest": "ពិនិត្យ",
-    "lockedItemLabel": "{name}, បានចាក់សោ"
+    "lockedItemLabel": "{name}, បានចាក់សោ",
+    "welcomeSlideOfCount": "ស្លាយទី {index} នៃ {count}",
+    "welcomePauseSlides": "ផ្អាកស្លាយ",
+    "welcomePlaySlides": "ចាក់ស្លាយ"
 }

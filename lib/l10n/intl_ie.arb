@@ -3051,7 +3051,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-28 16:08:05.010191",
+    "@@last_modified": "2026-12-28 16:38:21.514385",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10722,5 +10722,8 @@
     "protectedNowManagesWho": "Rinne {teacher} cúrsa Cosanta de. Is iad a mhúinteoirí a chinneann cad is féidir leat a dhéanamh lasmuigh den chúrsa, agus is iad amháin a fhéadfaidh tú a chéimniú.",
     "protectedAlsoManagedBy": "Bainistíonn {courses} do chuntas freisin. Nuair a bhíonn difríocht idir a socruithe, is é an ceann is déine a bhaineann leat.",
     "reviewRequest": "Examinar",
-    "lockedItemLabel": "{name}, blocat"
+    "lockedItemLabel": "{name}, blocat",
+    "welcomeSlideOfCount": "Slide {index} de {count}",
+    "welcomePauseSlides": "Pausar slides",
+    "welcomePlaySlides": "Luder slides"
 }

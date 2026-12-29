@@ -3484,7 +3484,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-28 16:08:03.901450",
+    "@@last_modified": "2026-12-28 16:38:19.854518",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10133,5 +10133,8 @@
     "protectedNowManagesWho": "{teacher} teki siitä suojatun kurssin. Sen opettajat päättävät, mitä voit tehdä kurssin ulkopuolella, ja vain he voivat antaa sinulle valmistumisen.",
     "protectedAlsoManagedBy": "Tiliäsi hallinnoivat myös {courses}. Jos asetukset eroavat toisistaan, tiukempi asetus on voimassa.",
     "reviewRequest": "Tarkastele",
-    "lockedItemLabel": "{name}, lukittu"
+    "lockedItemLabel": "{name}, lukittu",
+    "welcomeSlideOfCount": "Dia {index}/{count}",
+    "welcomePauseSlides": "Keskeytä diat",
+    "welcomePlaySlides": "Toista diat"
 }
