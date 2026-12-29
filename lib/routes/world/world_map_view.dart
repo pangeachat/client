@@ -1579,7 +1579,9 @@ class _WorldMapViewState extends State<WorldMapView>
                                     canZoomOut: widget.controller.canZoomOut,
                                     onWidenSearch:
                                         widget.controller.widenFilters,
-                                    onZoomOut: widget.controller.resetToWorld,
+                                    // On a course's map the way to the matches
+                                    // is the course's own pins, not the world.
+                                    onZoomOut: widget.controller.revealMatches,
                                   ),
                                 ),
                         )

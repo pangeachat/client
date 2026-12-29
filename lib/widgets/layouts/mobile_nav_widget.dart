@@ -152,6 +152,13 @@ class MobileNavWidget extends StatefulWidget {
   /// ([MapPinObstacle]); this widget marks only the rounded box (#10319).
   final Widget? topAttachment;
 
+  /// Draws [topAttachment] only while the cavity rests collapsed (a course at
+  /// its peek, or no cavity). For an attachment about the map above the box,
+  /// such as a course map's empty-view notice: a sheet drawn taller leaves
+  /// too little map for it to be about, and no room above for it to sit in
+  /// (#10372).
+  final bool topAttachmentWhileCollapsedOnly;
+
   /// When non-null, a dismissal gesture — dragging the sheet fully down (and,
   /// unless [mapStaysLive], tapping outside it) — CLOSES the hosted surface
   /// (the shell navigates its token away) instead of the ephemeral collapse.
@@ -239,6 +246,7 @@ class MobileNavWidget extends StatefulWidget {
     required this.maxHeightFraction,
     this.preferredCavityHeightPx,
     this.topAttachment,
+    this.topAttachmentWhileCollapsedOnly = false,
     this.onDismissed,
     this.mapStaysLive = false,
     this.onCavityFullChanged,
@@ -904,7 +912,9 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                 // The floating search bar rides here, above the rounded box,
                 // keeping its gap at every cavity height, so it rides upward
                 // as the widget expands.
-                if (widget.topAttachment != null) ...[
+                if (widget.topAttachment != null &&
+                    (!widget.topAttachmentWhileCollapsedOnly ||
+                        _restState == NavCavityHeight.collapsed)) ...[
                   widget.topAttachment!,
                   const SizedBox(height: 8.0),
                 ],

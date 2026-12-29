@@ -45,6 +45,7 @@ import 'package:fluffychat/routes/world/course_context_bar.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_courses_list_view.dart';
 import 'package:fluffychat/routes/world/left_panel/workspace_left_panel.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
+import 'package:fluffychat/routes/world/mobile_map_empty_view_card.dart';
 import 'package:fluffychat/routes/world/mobile_search_bar.dart';
 import 'package:fluffychat/routes/world/panel_card.dart';
 import 'package:fluffychat/routes/world/right_panel/workspace_right_panel.dart';
@@ -225,6 +226,21 @@ bool courseShortcutHostsCavity({
   }
   return cavityToken.type.isCoursePanel && shortcutCourseId == activeSpaceId;
 }
+
+/// Whether the phone's bottom box carries a course map's empty-view card
+/// ([MobileCourseMapNotice]) above it: under a course context, over the bare
+/// map or the course's own sheet. With no search bar to hold the card there,
+/// a learner whose course pins were all off screen or under the sheet was
+/// told nothing (#10372). Not over any other sheet opened from the course: an
+/// activity's is about that one pin, and the rest are not about the map.
+/// Pure so it is unit-tested directly.
+@visibleForTesting
+bool showsCourseMapNotice({
+  required PanelToken? cavityToken,
+  required String? activeSpaceId,
+}) =>
+    activeSpaceId != null &&
+    (cavityToken == null || cavityToken.type.isCoursePanel);
 
 /// The part of the map's left overlay ([mapLeftOverlay]) that its cards and
 /// mid pins keep clear of ([WorldMap.pinLeftOverlayWidth]): all of it while a
@@ -964,7 +980,23 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
     // in this same slot — a bar here would be a verbatim duplicate of the
     // panel it points at (#8816, narrowing #8736 to wide; see
     // world-map.instructions.md -> The course context bar).
-    final topAttachment = searchBar;
+    //
+    // What a course-scoped map does carry here is the empty-view card
+    // ([showsCourseMapNotice]), while the course sheet rests at its peek.
+    final showsNotice = showsCourseMapNotice(
+      cavityToken: cavityToken,
+      activeSpaceId: activeSpaceId,
+    );
+    final courseMapNotice = showsNotice && mapController != null
+        ? MobileCourseMapNotice(
+            emptyVerdict: () => mapController.emptyVerdict,
+            canZoomOut: () => mapController.canZoomOut,
+            onWidenSearch: mapController.widenFilters,
+            onRevealMatches: mapController.revealMatches,
+            viewRevision: mapController.viewRevision,
+          )
+        : null;
+    final topAttachment = searchBar ?? courseMapNotice;
 
     // Full height: the widget grows until whatever rides above it sits
     // immediately below the analytics bar (routing.instructions.md).
@@ -978,7 +1010,9 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
     // widget push the search bar under the analytics bar.
     final reserved = _ShellLayout.navChromeReserved(
       screenPadding: widget.screenPadding,
-      hasSearchBar: topAttachment != null,
+      // The course map's notice is not reserved for: it draws only while
+      // the sheet rests at its peek, never beside a full-height one.
+      hasSearchBar: searchBar != null,
       // The activity plan has no rail and covers the analytics bar at full, so
       // its full-height bound extends through both bands. The course preview
       // hides the rail too (#7826) but keeps the analytics bar.
@@ -1320,6 +1354,7 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
                 !isCoursePreviewCavity &&
                 !isCourseInviteCavity,
             topAttachment: topAttachment,
+            topAttachmentWhileCollapsedOnly: searchBar == null,
             keyboardInset: widget.keyboardInset,
           );
         },

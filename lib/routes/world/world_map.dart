@@ -44,6 +44,7 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
+import 'package:fluffychat/routes/world/map_cover.dart';
 import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
 import 'package:fluffychat/routes/world/map_view_wrap.dart';
 import 'package:fluffychat/routes/world/world_map_client_extension.dart';
@@ -307,7 +308,11 @@ class WorldMapController extends State<WorldMap>
   void _onMapPinObstaclesChanged() {
     _obstacleSettleTimer?.cancel();
     _obstacleSettleTimer = Timer(WorldMapConstants.moveSettle, () {
-      if (mounted) setState(() {});
+      if (!mounted) return;
+      setState(() {});
+      // What covers the map is an input to [emptyVerdict], which the shell's
+      // narrow surfaces read on this tick, as after a camera move.
+      viewRevision.value++;
     });
   }
 
@@ -703,16 +708,16 @@ class WorldMapController extends State<WorldMap>
     final loaded = visiblePins.where((c) => c.point != null).toList();
     if (loaded.isNotEmpty) {
       // Matches exist under the current filters/query — the verdict is about
-      // WHERE they are: any in the viewport means no card; all off-screen
-      // means zooming out reveals them (the loaded set can exceed the
-      // viewport — the bbox fetch currently returns the whole catalog).
-      final LatLngBounds bounds;
-      try {
-        bounds = mapController.camera.visibleBounds;
-      } catch (_) {
-        return MapEmptyVerdict.none; // camera not laid out: no verdict yet
-      }
-      return cardsInView(loaded, bounds).isNotEmpty
+      // WHERE they are: any the learner can see means no card; all off
+      // screen, or under what the app draws over the map, means the card and
+      // its way to them (#10372; the loaded set can exceed the viewport — the
+      // bbox fetch currently returns the whole catalog).
+      final cover = _mapCover;
+      if (cover == null) return MapEmptyVerdict.none; // no layout: no verdict
+      final camera = mapController.camera;
+      return loaded.any(
+            (c) => cover.shows(camera.latLngToScreenOffset(c.point!)),
+          )
           ? MapEmptyVerdict.none
           : MapEmptyVerdict.matchesOffscreen;
     }
@@ -727,6 +732,54 @@ class WorldMapController extends State<WorldMap>
     return filter.query.trim().isNotEmpty
         ? MapEmptyVerdict.noSearchMatches
         : MapEmptyVerdict.noActivities;
+  }
+
+  /// What covers the map now ([MapCover]): the open side panels, the course
+  /// bar and every control drawn over it ([MapPinObstacles]), read from the
+  /// last frame's layout. Null before the map's first layout.
+  MapCover? get _mapCover {
+    final mapBox = context.findRenderObject();
+    if (mapBox is! RenderBox || !mapBox.hasSize) return null;
+    final Size mapSize;
+    try {
+      mapSize = mapController.camera.nonRotatedSize;
+    } catch (_) {
+      return null; // camera not laid out yet
+    }
+    return MapCover(
+      area: WorldMapView.pinSafeArea(
+        mapSize: mapSize,
+        padding: MediaQuery.paddingOf(context),
+        leftOverlayWidth: widget.pinLeftOverlayWidth,
+        rightOverlayWidth: widget.rightOverlayWidth,
+      ),
+      covered: [
+        ?widget.courseBarRect,
+        // The map fills this widget, so its box is the camera's space.
+        ...MapPinObstacles.instance.rectsIn(mapBox),
+      ],
+    );
+  }
+
+  /// The empty-view card's remedy on a course's map: brings the course's
+  /// matching pins into the part of the map nothing covers. It pans, and
+  /// zooms out only as far as they need; it never zooms in, which is the
+  /// focus button's job ([_onCameraFocusRequest]). The world map's remedy is
+  /// [resetToWorld].
+  void revealMatches() {
+    final points = _matchPoints;
+    if (points.isEmpty) return;
+    try {
+      _animateFit(
+        CameraFit.coordinates(
+          coordinates: points,
+          padding: _openMapPadding,
+          maxZoom: mapController.camera.zoom,
+        ),
+      );
+    } catch (_) {
+      // Camera not laid out yet; the button can simply be pressed again.
+    }
   }
 
   int? activityXpEarned(String activityId) =>
@@ -1156,8 +1209,8 @@ class WorldMapController extends State<WorldMap>
     } catch (_) {
       return fallback; // camera not laid out yet
     }
-    final points = visiblePins.map((c) => c.point).whereType<LatLng>().toList();
-    return WorldMapConstants.worldResetCenter(viewport, points) ?? fallback;
+    return WorldMapConstants.worldResetCenter(viewport, _matchPoints) ??
+        fallback;
   }
 
   /// The viewport-derived zoom-out floor (#7813, [WorldMapConstants.minZoomFor])
@@ -1297,6 +1350,16 @@ class WorldMapController extends State<WorldMap>
     widget.bottomOverlayHeight + 64.0,
   );
 
+  /// [_exposedCanvasPadding] measured instead of estimated: the largest part
+  /// of the map that nothing covers as it is drawn now ([MapCover]). For a
+  /// move the learner asks for by pressing a button, which must land where
+  /// they can see it whatever the panels and the phone's sheet cover at that
+  /// moment. The moves the app makes by itself keep the estimate, so a sheet
+  /// still sliding in, or one the learner drags, does not steer the camera.
+  EdgeInsets get _openMapPadding =>
+      _mapCover?.fitPadding(mapController.camera.nonRotatedSize) ??
+      _exposedCanvasPadding;
+
   /// The focus button (#7616) — the ONE camera path that zooms. A focused
   /// activity glides in to [WorldMapConstants.focusZoom] (never zooming out
   /// past the current view); a course context zoom+pan-fits all its
@@ -1321,26 +1384,37 @@ class WorldMapController extends State<WorldMap>
       }
 
       if (MapContextController.notifier.value is! CourseMapContext) return;
-      _fitCourseBounds();
+      _fitCourseBounds(padding: _openMapPadding);
     } catch (_) {
       // Controller/camera not ready yet; the button can simply be pressed again.
     }
   }
 
-  /// Zoom+pan-fit the scoped course's activity pins into the exposed canvas —
-  /// shared by the course focus button and the preview's fit-on-scope-in
-  /// (#7826).
-  void _fitCourseBounds() {
-    final points = _pinsManager.focusPoints;
+  /// Zoom+pan-fit the scoped course's pins into the exposed canvas — shared by
+  /// the course focus button and the preview's fit-on-scope-in (#7826).
+  ///
+  /// It fits the pins the map is showing ([visiblePins]): a joined course's
+  /// map shows one Can-Do, and a fit over every activity in the course framed
+  /// places with no pin on them, and could leave the one pin on show under a
+  /// panel (#10372). When the filters leave nothing on show it fits the whole
+  /// course, so the button still goes somewhere.
+  void _fitCourseBounds({EdgeInsets? padding}) {
+    final shown = _matchPoints;
+    final points = shown.isEmpty ? _pinsManager.focusPoints : shown;
     if (points.isEmpty) return;
     _animateFit(
       CameraFit.bounds(
         bounds: LatLngBounds.fromPoints(points),
-        padding: _exposedCanvasPadding,
+        padding: padding ?? _exposedCanvasPadding,
         maxZoom: WorldMapConstants.courseFitMaxZoom,
       ),
     );
   }
+
+  /// Where the pins on show are ([visiblePins]): what the empty-view card's
+  /// verdict counts and its remedies bring into view.
+  List<LatLng> get _matchPoints =>
+      visiblePins.map((c) => c.point).whereType<LatLng>().toList();
 
   /// Glide the camera to where [fit] would place it (instead of snapping via
   /// `fitCamera`). [CameraFit.fit] resolves the target center+zoom without
