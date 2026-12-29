@@ -20,8 +20,9 @@ enum ArrowDirection {
 }
 
 class ObjectiveSectionScrollArrow extends StatelessWidget {
-  /// How wide the strip is: the chevron and its padding.
-  static const double width = 40.0;
+  /// How wide the strip is: the chevron and its padding, at the smallest
+  /// size a finger can press.
+  static const double width = 44.0;
 
   final ArrowDirection direction;
   final VoidCallback onTap;
@@ -57,11 +58,15 @@ class ObjectiveSectionScrollArrow extends StatelessWidget {
       hitTestBehavior: ui.SemanticsHitTestBehavior.opaque,
       button: true,
       label: direction.label(L10n.of(context)),
+      onTap: onTap,
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
+          // The node above is the button: a second, unnamed one here was
+          // read out as a button with no name.
+          excludeFromSemantics: true,
           child: floating
               ? Container(
                   width: width,

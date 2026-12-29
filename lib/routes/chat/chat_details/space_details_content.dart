@@ -380,6 +380,12 @@ class CourseItineraryPeek extends StatelessWidget {
                 MissionPick.listenable,
               ]),
               builder: (context, _) {
+                // Still loading: the same pieces, empty, where they will be,
+                // so the bar never reads as an empty course.
+                if (objectivesProvider.questLoader.value
+                    case AsyncIdle() || AsyncLoading()) {
+                  return const MissionCardSkeleton(activities: false);
+                }
                 final selected = MissionPick.shown(uri);
                 final group =
                     objectivesProvider.objectiveGroup(selected) ??
@@ -410,15 +416,22 @@ class CourseItineraryPeek extends StatelessWidget {
                     if (group != null)
                       IgnorePointer(
                         // Off the keyboard's path too, which IgnorePointer
-                        // alone leaves it on.
+                        // alone leaves it on. Read out as the Can-Do's
+                        // statement, not as a button: here it opens nothing.
                         child: ExcludeFocus(
-                          child: MissionCard(
-                            group: group,
-                            progress: objectivesProvider.missionProgress(
-                              group.objective.id,
+                          child: Semantics(
+                            container: true,
+                            label: group.objective.objective,
+                            child: ExcludeSemantics(
+                              child: MissionCard(
+                                group: group,
+                                progress: objectivesProvider.missionProgress(
+                                  group.objective.id,
+                                ),
+                                loading: objectivesProvider.progressLoading,
+                                showNoteToggle: false,
+                              ),
                             ),
-                            loading: objectivesProvider.progressLoading,
-                            showNoteToggle: false,
                           ),
                         ),
                       ),

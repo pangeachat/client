@@ -404,71 +404,78 @@ class _MissionSummaryButton extends StatelessWidget {
           // Sized to the card, so a press beside it reaches the barrier and
           // closes the dialog.
           child: SingleChildScrollView(
-            child: MissionXpKindsCard(
-              canDoId: group.objective.id,
-              progress: progress,
-              width: MissionXpKindsCard.dialogWidth,
-              onClose: () => Navigator.of(dialogContext).pop(),
-              onOpenCanDo: onDetails == null
-                  ? null
-                  : () {
-                      Navigator.of(dialogContext).pop();
-                      onDetails();
-                    },
-              title: TranslatingTitle(
-                group.objective.objective,
-                translating: group.translating,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleMedium,
-              ),
-              starsEarned: starsEarned,
-              starsTotal: starsTotal,
-              lead: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (note != null && note.isNotEmpty) ...[
-                    MissionNoteLine(note: note, full: true),
-                    const SizedBox(height: 8.0),
-                  ],
-                  if (dueAt != null) ...[
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          WidgetSpan(
-                            alignment: PlaceholderAlignment.middle,
-                            child: Padding(
-                              padding: const EdgeInsetsDirectional.only(
-                                end: 4.0,
-                              ),
-                              child: Icon(
-                                Icons.event,
-                                size: 14.0,
-                                color: theme.colorScheme.onSurface,
+            // Named for a screen reader, which announced a dialog with no
+            // name.
+            child: Semantics(
+              namesRoute: true,
+              label: group.objective.objective,
+              container: true,
+              child: MissionXpKindsCard(
+                canDoId: group.objective.id,
+                progress: progress,
+                width: MissionXpKindsCard.dialogWidth,
+                onClose: () => Navigator.of(dialogContext).pop(),
+                onOpenCanDo: onDetails == null
+                    ? null
+                    : () {
+                        Navigator.of(dialogContext).pop();
+                        onDetails();
+                      },
+                title: TranslatingTitle(
+                  group.objective.objective,
+                  translating: group.translating,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleMedium,
+                ),
+                starsEarned: starsEarned,
+                starsTotal: starsTotal,
+                lead: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (note != null && note.isNotEmpty) ...[
+                      MissionNoteLine(note: note, full: true),
+                      const SizedBox(height: 8.0),
+                    ],
+                    if (dueAt != null) ...[
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            WidgetSpan(
+                              alignment: PlaceholderAlignment.middle,
+                              child: Padding(
+                                padding: const EdgeInsetsDirectional.only(
+                                  end: 4.0,
+                                ),
+                                child: Icon(
+                                  Icons.event,
+                                  size: 14.0,
+                                  color: theme.colorScheme.onSurface,
+                                ),
                               ),
                             ),
-                          ),
-                          TextSpan(
-                            text: missionDueLabelFull(
-                              dialogContext,
-                              dueAt,
-                              pacing?.timeZone,
-                              startAt: pacing?.startAt,
+                            TextSpan(
+                              text: missionDueLabelFull(
+                                dialogContext,
+                                dueAt,
+                                pacing?.timeZone,
+                                startAt: pacing?.startAt,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: theme.colorScheme.onSurface,
+                        ),
                       ),
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: theme.colorScheme.onSurface,
-                      ),
+                      const SizedBox(height: 10.0),
+                    ],
+                    MissionXpBar(
+                      trackColor: palette.track,
+                      fraction: palette.fractionFor(progress),
+                      color: palette.conversation,
                     ),
-                    const SizedBox(height: 10.0),
                   ],
-                  MissionXpBar(
-                    trackColor: palette.track,
-                    fraction: palette.fractionFor(progress),
-                    color: palette.conversation,
-                  ),
-                ],
+                ),
               ),
             ),
           ),

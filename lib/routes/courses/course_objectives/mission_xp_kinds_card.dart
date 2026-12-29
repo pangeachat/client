@@ -265,6 +265,10 @@ class MissionXpKindsCard extends StatelessWidget {
               if (starsEarned != null && starsTotal != null) ...[
                 Text(
                   '$starsEarned / $starsTotal',
+                  semanticsLabel: l10n.starsEarnedOfTotal(
+                    starsEarned!,
+                    starsTotal!,
+                  ),
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),

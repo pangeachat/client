@@ -530,11 +530,17 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
         if (preferred != null && maxHeightPx > 0) {
           return (preferred / maxHeightPx).clamp(0.1, 1.0);
         }
+        if (!widget.cavityDefaultsToPeek) return 0.5;
         // On a short screen, or at a large text size, the peek can be taller
-        // than half: the stop never rests under the floor a drag stops at.
-        return widget.cavityDefaultsToPeek
-            ? max(0.5, _peekFraction(maxHeightPx))
-            : 0.5;
+        // than half, and the stop never rests under the floor a drag stops
+        // at. A half that shows less than [_minHalfGain] more than the peek
+        // is not a stop of its own either: the course page does not fit in
+        // it, so it showed the peek over a blank band. There the two are one
+        // stop, the peek ([_halfIsPeek]).
+        final peek = _peekFraction(maxHeightPx);
+        return 0.5 * maxHeightPx - peek * maxHeightPx >= _minHalfGain
+            ? 0.5
+            : peek;
       case NavCavityHeight.full:
         return 1.0;
     }
@@ -545,7 +551,22 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   // value between frames.
   double _lastMaxHeightPx = 0.0;
 
+  /// How much more than the peek a course's half stop must show, in pixels,
+  /// to be a stop of its own.
+  static const double _minHalfGain = 120.0;
+
+  /// The course's half stop is no taller than its peek, so they are one stop:
+  /// the collapsed one, whose body opens the sheet when tapped.
+  bool get _halfIsPeek =>
+      widget.cavityDefaultsToPeek &&
+      _lastMaxHeightPx > 0 &&
+      _fractionForState(NavCavityHeight.half, _lastMaxHeightPx) <=
+          _peekFraction(_lastMaxHeightPx);
+
   void _openAt(NavCavityHeight height, {bool remember = true}) {
+    if (height == NavCavityHeight.half && _halfIsPeek) {
+      height = NavCavityHeight.collapsed;
+    }
     if (remember) _remember(height);
     _fullLatched = height == NavCavityHeight.full;
     setState(() => _restState = height);
@@ -587,10 +608,7 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
     }
     // Where half is no taller than the peek, they are one stop: the collapsed
     // one, so the chevron and a tap on the body still open the sheet.
-    final halfIsPeek =
-        widget.cavityDefaultsToPeek &&
-        _fractionForState(NavCavityHeight.half, _lastMaxHeightPx) <= peek;
-    _openAt(halfIsPeek ? NavCavityHeight.collapsed : NavCavityHeight.half);
+    _openAt(NavCavityHeight.half);
   }
 
   void _onDragStart(DragStartDetails details) {
@@ -701,7 +719,7 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
     if (state == null) return;
     if (dy > 0 && state != NavCavityHeight.full) {
       _openAt(
-        state == NavCavityHeight.collapsed
+        state == NavCavityHeight.collapsed && !_halfIsPeek
             ? NavCavityHeight.half
             : NavCavityHeight.full,
       );
@@ -945,8 +963,11 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                                 // with. Null once full so content taps pass through.
                                 onBodyTap:
                                     (widget.cavityDefaultsToPeek &&
-                                            _restState ==
-                                                NavCavityHeight.collapsed) ||
+                                            (_restState ==
+                                                    NavCavityHeight.collapsed ||
+                                                (_restState ==
+                                                        NavCavityHeight.half &&
+                                                    _halfIsPeek))) ||
                                         (widget.tapBodyExpands &&
                                             _restState == NavCavityHeight.half)
                                     ? () => _openAt(NavCavityHeight.full)
