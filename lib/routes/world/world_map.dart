@@ -1019,6 +1019,8 @@ class WorldMapController extends State<WorldMap>
         }
         return;
       case WorldMapContext():
+        // A course load still in flight no longer owns the loading state.
+        _courseLoadInFlight = null;
         _pinsManager.resetScopedCourseOutline();
         _pinsManager.clearCourseAvailableParticipants();
         loadWorldPins();
