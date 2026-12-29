@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -13,7 +14,10 @@ import 'package:fluffychat/routes/home/welcome_carousel_controls.dart';
 /// #10334: the welcome carousel advances by itself every eight seconds until
 /// the person pauses it, swipes or picks a slide, and holds still for someone
 /// whose device asks for reduced motion (WCAG 2.2.2). Its dots are buttons
-/// that say which slide of six is showing.
+/// that say which slide of six is showing. The pause button sits at the
+/// slide's bottom right corner; where there is a mouse it shows only while
+/// the pointer is over the carousel, the keyboard is on it or the slides are
+/// paused.
 void main() {
   // A headline is drawn twice, an outline under a fill, so it is found as
   // more than one widget when its slide shows.
@@ -91,6 +95,47 @@ void main() {
   Finder pause() => find.bySemanticsLabel('Pause slides');
   Finder play() => find.bySemanticsLabel('Play slides');
   Finder dot(int number) => find.bySemanticsLabel('Slide $number of 6');
+
+  Finder playButton() => find.byType(WelcomeCarouselPlayButton);
+
+  bool playButtonShows(WidgetTester tester) =>
+      tester
+          .widget<AnimatedOpacity>(
+            find.ancestor(
+              of: playButton(),
+              matching: find.byType(AnimatedOpacity),
+            ),
+          )
+          .opacity ==
+      1.0;
+
+  Offset offCarousel(WidgetTester tester) =>
+      tester.getCenter(find.text('Get started'));
+
+  /// A mouse resting on the Get started button, off the carousel.
+  Future<TestGesture> connectMouse(WidgetTester tester) async {
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: offCarousel(tester));
+    addTearDown(mouse.removePointer);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    return mouse;
+  }
+
+  Future<void> moveMouse(
+    WidgetTester tester,
+    TestGesture mouse,
+    Offset to,
+  ) async {
+    await mouse.moveTo(to);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+  }
+
+  Future<void> pressTab(WidgetTester tester, {bool back = false}) async {
+    if (back) await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    if (back) await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+  }
 
   for (final MapEntry(key: layout, value: window) in windows.entries) {
     group(layout, () {
@@ -236,13 +281,21 @@ void main() {
       });
 
       testWidgets('the keyboard reaches the dots as one stop, moves between '
-          'them with the arrow keys, and reaches the pause button', (
-        tester,
-      ) async {
+          'them with the arrow keys, and reaches the pause button in the order '
+          'seen', (tester) async {
         final semantics = tester.ensureSemantics();
         await pumpWelcome(tester, window);
-        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-        await tester.pump();
+        // The button sits above the dots beside a wide slide and after them
+        // under a narrow one, and Tab follows what is seen.
+        final buttonFirst = layout == 'wide layout';
+        await pressTab(tester);
+        if (buttonFirst) {
+          expect(
+            tester.getSemantics(pause()),
+            isSemantics(isFocused: true, hasFocusAction: true),
+          );
+          await pressTab(tester);
+        }
         expect(
           tester.getSemantics(dot(1)),
           isSemantics(isFocused: true, hasFocusAction: true),
@@ -253,8 +306,7 @@ void main() {
         await tester.pumpAndSettle(const Duration(milliseconds: 100));
         expect(find.text(thirdHeadline), findsWidgets);
 
-        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-        await tester.pump();
+        await pressTab(tester, back: buttonFirst);
         expect(
           tester.getSemantics(play()),
           isSemantics(isFocused: true, hasFocusAction: true),
@@ -262,6 +314,110 @@ void main() {
         await tester.sendKeyEvent(LogicalKeyboardKey.enter);
         await tester.pump();
         expect(pause(), findsOneWidget);
+        await unmount(tester);
+        semantics.dispose();
+      });
+
+      testWidgets('the pause button keeps its place at the corner of the '
+          'slide while the slides change', (tester) async {
+        final semantics = tester.ensureSemantics();
+        await pumpWelcome(tester, window);
+        final place = tester.getRect(playButton());
+        await tester.pump(interval);
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(
+          tester.getRect(playButton()),
+          place,
+          reason: 'part way through the change',
+        );
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+        expect(tester.getRect(playButton()), place);
+
+        final headline = tester.getRect(find.text(secondHeadline).first);
+        if (layout == 'wide layout') {
+          expect(place.center.dy, moreOrLessEquals(headline.center.dy));
+          expect(place.left, greaterThanOrEqualTo(headline.right));
+        } else {
+          expect(place.top, greaterThan(headline.bottom));
+          expect(
+            place.center.dy,
+            moreOrLessEquals(tester.getCenter(dot(1)).dy),
+          );
+          expect(place.left, greaterThan(tester.getRect(dot(6)).right));
+        }
+        await unmount(tester);
+        semantics.dispose();
+      });
+
+      testWidgets('with no mouse the pause button always shows', (
+        tester,
+      ) async {
+        await pumpWelcome(tester, window);
+        expect(playButtonShows(tester), isTrue);
+        await unmount(tester);
+      });
+
+      testWidgets('with a mouse the pause button shows only while the '
+          'pointer is over the carousel, and a screen reader still finds it', (
+        tester,
+      ) async {
+        final semantics = tester.ensureSemantics();
+        await pumpWelcome(tester, window);
+        final mouse = await connectMouse(tester);
+        expect(playButtonShows(tester), isFalse);
+        expect(
+          tester.getSemantics(pause()),
+          isSemantics(isButton: true, hasTapAction: true),
+        );
+
+        await moveMouse(tester, mouse, tester.getCenter(find.byType(PageView)));
+        expect(playButtonShows(tester), isTrue);
+        await moveMouse(tester, mouse, tester.getCenter(playButton()));
+        expect(playButtonShows(tester), isTrue);
+
+        await moveMouse(tester, mouse, offCarousel(tester));
+        expect(playButtonShows(tester), isFalse);
+        await unmount(tester);
+        semantics.dispose();
+      });
+
+      testWidgets('with a mouse the play button stays in view while the '
+          'slides are paused', (tester) async {
+        final semantics = tester.ensureSemantics();
+        await pumpWelcome(tester, window);
+        final mouse = await connectMouse(tester);
+        await moveMouse(tester, mouse, tester.getCenter(playButton()));
+        await mouse.down(tester.getCenter(playButton()));
+        await mouse.up();
+        await moveMouse(tester, mouse, offCarousel(tester));
+        expect(play(), findsOneWidget);
+        expect(playButtonShows(tester), isTrue);
+
+        await moveMouse(tester, mouse, tester.getCenter(playButton()));
+        await mouse.down(tester.getCenter(playButton()));
+        await mouse.up();
+        await moveMouse(tester, mouse, offCarousel(tester));
+        expect(pause(), findsOneWidget);
+        expect(playButtonShows(tester), isFalse);
+        await unmount(tester);
+        semantics.dispose();
+      });
+
+      testWidgets('with a mouse the pause button shows while the keyboard '
+          'is on it', (tester) async {
+        final semantics = tester.ensureSemantics();
+        await pumpWelcome(tester, window);
+        await connectMouse(tester);
+        expect(playButtonShows(tester), isFalse);
+        final buttonFirst = layout == 'wide layout';
+        await pressTab(tester);
+        expect(playButtonShows(tester), buttonFirst);
+        await pressTab(tester);
+        expect(playButtonShows(tester), !buttonFirst);
+        expect(
+          tester.getSemantics(pause()),
+          isSemantics(isFocused: !buttonFirst),
+        );
         await unmount(tester);
         semantics.dispose();
       });

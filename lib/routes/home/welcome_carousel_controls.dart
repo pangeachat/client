@@ -5,8 +5,8 @@ import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
 
 /// The row under the welcome carousel, with the gaps above and below it: one
-/// dot per slide, each a button that shows its slide, and a button that
-/// pauses or resumes the slides (signup-and-login.instructions.md, #10334).
+/// dot per slide, each a button that shows its slide
+/// (signup-and-login.instructions.md, #10334).
 class WelcomeCarouselControls extends StatelessWidget {
   static const double _dotSize = 8.0;
   static const double _gap = 24.0;
@@ -18,46 +18,27 @@ class WelcomeCarouselControls extends StatelessWidget {
   /// The side of a dot's square target, the least a pointer target may be
   /// (WCAG 2.5.8).
   static const double _dotTarget = 24.0;
-  static const double _playTarget = 40.0;
-
   final int count;
   final int current;
   final ValueChanged<int> onSelect;
-
-  /// Whether the slides are advancing on their own. Null leaves the
-  /// pause button out, for when they never do.
-  final bool? playing;
-
-  /// Called with the state the button offered when it was pressed, so two
-  /// presses in one frame cannot undo each other.
-  final ValueChanged<bool> onPlayingChanged;
 
   const WelcomeCarouselControls({
     required this.count,
     required this.current,
     required this.onSelect,
-    required this.playing,
-    required this.onPlayingChanged,
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
-    final colorScheme = Theme.of(context).colorScheme;
-    final playing = this.playing;
-    final playLabel = playing == true
-        ? l10n.welcomePauseSlides
-        : l10n.welcomePlaySlides;
     final ids = List.generate(count, (index) => '$index');
 
     return SizedBox(
       height: height,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: Stack(
+        alignment: Alignment.center,
         children: [
-          // Balances the pause button, so the dots stay centred.
-          if (playing != null) const SizedBox(width: _playTarget),
           RovingFocusGroup(
             ids: ids,
             selectedId: '$current',
@@ -74,25 +55,6 @@ class WelcomeCarouselControls extends StatelessWidget {
               ],
             ),
           ),
-          if (playing != null)
-            Tooltip(
-              message: playLabel,
-              excludeFromSemantics: true,
-              child: FocusRingTapTarget(
-                label: playLabel,
-                shape: const CircleBorder(),
-                twoToneRing: true,
-                onTap: () => onPlayingChanged(!playing),
-                child: SizedBox.square(
-                  dimension: _playTarget,
-                  child: Icon(
-                    playing ? Icons.pause : Icons.play_arrow,
-                    size: 20.0,
-                    color: colorScheme.primary,
-                  ),
-                ),
-              ),
-            ),
         ],
       ),
     );
@@ -137,6 +99,49 @@ class _SlideDot extends StatelessWidget {
                   : colorScheme.outlineVariant,
               shape: BoxShape.circle,
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The button that pauses or resumes the welcome carousel's slides. It sits
+/// outside the slides, so it stays put while they change.
+class WelcomeCarouselPlayButton extends StatelessWidget {
+  static const double size = 40.0;
+
+  /// Whether the slides are advancing on their own.
+  final bool playing;
+
+  /// Called with the state the button offered when it was pressed, so two
+  /// presses in one frame cannot undo each other.
+  final ValueChanged<bool> onPlayingChanged;
+
+  const WelcomeCarouselPlayButton({
+    required this.playing,
+    required this.onPlayingChanged,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final label = playing ? l10n.welcomePauseSlides : l10n.welcomePlaySlides;
+    return Tooltip(
+      message: label,
+      excludeFromSemantics: true,
+      child: FocusRingTapTarget(
+        label: label,
+        shape: const CircleBorder(),
+        twoToneRing: true,
+        onTap: () => onPlayingChanged(!playing),
+        child: SizedBox.square(
+          dimension: size,
+          child: Icon(
+            playing ? Icons.pause : Icons.play_arrow,
+            size: 20.0,
+            color: Theme.of(context).colorScheme.primary,
           ),
         ),
       ),

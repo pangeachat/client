@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -49,6 +50,39 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView>
   bool _stoppedByPerson = false;
 
   bool get _autoPlay => !reduceMotion && !_stoppedByPerson;
+
+  MouseTracker get _mouseTracker => RendererBinding.instance.mouseTracker;
+
+  @override
+  void initState() {
+    super.initState();
+    _mouseTracker.addListener(_onMouseConnectionChanged);
+  }
+
+  @override
+  void dispose() {
+    _mouseTracker.removeListener(_onMouseConnectionChanged);
+    super.dispose();
+  }
+
+  // A mouse counts as connected from its first movement, which may come
+  // after the page is drawn.
+  void _onMouseConnectionChanged() {
+    if (mounted) setState(() {});
+  }
+
+  bool _hoveringCarousel = false;
+  bool _playButtonFocused = false;
+
+  /// The pause button shows while the pointer is over the carousel. It also
+  /// shows whenever that could leave someone without it: with no mouse to
+  /// hover with, while the keyboard is on it, and while the slides are
+  /// paused, so the way to start them again is in view.
+  bool get _showPlayButton =>
+      _hoveringCarousel ||
+      _playButtonFocused ||
+      _stoppedByPerson ||
+      !_mouseTracker.mouseIsConnected;
 
   void _onPageChanged(int index, CarouselPageChangedReason reason) {
     if (!mounted) return;
@@ -152,33 +186,93 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView>
                                             _LoginCarousel.minHeight) {
                                       return const SizedBox.shrink();
                                     }
-                                    return Column(
-                                      children: [
-                                        Expanded(
-                                          child: _LoginCarousel(
-                                            isMobile: isMobile,
-                                            maxHeight: carouselHeight,
-                                            imageUrls: imageUrls,
-                                            labels: _labels,
-                                            brandLine: L10n.of(
-                                              context,
-                                            ).learnLanguageWhileTexting,
-                                            initialPage: _currentIndex,
-                                            autoPlay: _autoPlay,
-                                            onPageChange: _onPageChanged,
-                                            controller: _carouselController,
+                                    return MouseRegion(
+                                      onEnter: (_) => setState(
+                                        () => _hoveringCarousel = true,
+                                      ),
+                                      onExit: (_) => setState(
+                                        () => _hoveringCarousel = false,
+                                      ),
+                                      child: Stack(
+                                        children: [
+                                          // Fills the width, so the button is
+                                          // placed from the room's edge.
+                                          Positioned.fill(
+                                            child: Column(
+                                              children: [
+                                                Expanded(
+                                                  child: _LoginCarousel(
+                                                    isMobile: isMobile,
+                                                    maxHeight: carouselHeight,
+                                                    width: room.maxWidth,
+                                                    imageUrls: imageUrls,
+                                                    labels: _labels,
+                                                    brandLine: L10n.of(
+                                                      context,
+                                                    ).learnLanguageWhileTexting,
+                                                    initialPage: _currentIndex,
+                                                    autoPlay: _autoPlay,
+                                                    onPageChange:
+                                                        _onPageChanged,
+                                                    controller:
+                                                        _carouselController,
+                                                  ),
+                                                ),
+                                                WelcomeCarouselControls(
+                                                  count: imageUrls.length,
+                                                  current: _currentIndex,
+                                                  onSelect: _showSlide,
+                                                ),
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                        WelcomeCarouselControls(
-                                          count: imageUrls.length,
-                                          current: _currentIndex,
-                                          onSelect: _showSlide,
-                                          playing: reduceMotion
-                                              ? null
-                                              : _autoPlay,
-                                          onPlayingChanged: _setPlaying,
-                                        ),
-                                      ],
+                                          // The bottom right corner of the
+                                          // slide: level with the headline
+                                          // under a wide slide, and with the
+                                          // dots under a narrow one, whose
+                                          // image reaches the row of dots.
+                                          if (!reduceMotion)
+                                            PositionedDirectional(
+                                              end: _LoginCarousel.playButtonEnd(
+                                                isMobile: isMobile,
+                                                width: room.maxWidth,
+                                                height: carouselHeight,
+                                              ),
+                                              bottom:
+                                                  WelcomeCarouselControls
+                                                      .height +
+                                                  _LoginCarousel.playButtonBottom(
+                                                    isMobile: isMobile,
+                                                    width: room.maxWidth,
+                                                    height: carouselHeight,
+                                                  ),
+                                              child: Focus(
+                                                canRequestFocus: false,
+                                                skipTraversal: true,
+                                                onFocusChange: (focused) =>
+                                                    setState(
+                                                      () => _playButtonFocused =
+                                                          focused,
+                                                    ),
+                                                child: AnimatedOpacity(
+                                                  opacity: _showPlayButton
+                                                      ? 1.0
+                                                      : 0.0,
+                                                  duration: reduceMotion
+                                                      ? Duration.zero
+                                                      : FluffyThemes
+                                                            .animationDuration,
+                                                  child:
+                                                      WelcomeCarouselPlayButton(
+                                                        playing: _autoPlay,
+                                                        onPlayingChanged:
+                                                            _setPlaying,
+                                                      ),
+                                                ),
+                                              ),
+                                            ),
+                                        ],
+                                      ),
                                     );
                                   },
                                 ),
@@ -308,21 +402,94 @@ class _LoginCarousel extends StatelessWidget {
 
   /// The wide layout's headline: one line, and the gap between it and the
   /// image above.
-  static const double _wideHeadlineHeight = 30.0;
+  static const double wideHeadlineHeight = 30.0;
   static const double _wideHeadlineGap = 24.0;
 
   /// Wide slides cap at the width where FluffyThemes switches to column mode,
   /// so this screen changes character at the same width as the rest of the app.
-  static const double _wideSlideMaxWidth =
+  static const double wideSlideMaxWidth =
       FluffyThemes.columnWidth * 2 + FluffyThemes.navRailWidth;
 
   static const Duration _autoPlayInterval = Duration(seconds: 8);
+
+  /// A wide slide's shape: the carousel takes this share of its width as
+  /// height, centred in the room it has.
+  static const double _wideAspectRatio = 16 / 9;
+
+  /// The wide slide art is twice as wide as tall, with a clear margin of
+  /// this share of its width either side of the pictured card.
+  static const double _wideArtAspectRatio = 2.0;
+  static const double _wideArtMargin = 0.09;
+
+  static const double _playButtonInset = 12.0;
+
+  /// The size of a wide slide in a carousel given [width] by [height]: the
+  /// carousel takes the whole height and as much width as its shape allows,
+  /// and a slide is centred in it.
+  static Size _wideSlideSize(double width, double height) {
+    final carouselWidth = math.min(width, height * _wideAspectRatio);
+    return Size(
+      math.min(carouselWidth, wideSlideMaxWidth),
+      math.min(height, carouselWidth / _wideAspectRatio),
+    );
+  }
+
+  /// The width of the picture in a wide slide of [slide] size.
+  static double _wideArtWidth(Size slide) => math.min(
+    slide.width,
+    math.max(0.0, slide.height - _wideHeadlineGap - wideHeadlineHeight) *
+        _wideArtAspectRatio,
+  );
+
+  /// How far above the carousel's bottom edge the pause button sits: level
+  /// with the headline under a wide slide, and just under a narrow slide,
+  /// whose picture reaches the bottom.
+  static double playButtonBottom({
+    required bool isMobile,
+    required double width,
+    required double height,
+  }) {
+    const size = WelcomeCarouselPlayButton.size;
+    if (isMobile) return -(WelcomeCarouselControls.height + size) / 2;
+    final slide = _wideSlideSize(width, height);
+    return (height - slide.height) / 2 + (wideHeadlineHeight - size) / 2;
+  }
+
+  /// How far in from the carousel's end edge the pause button sits: under
+  /// the end edge of a wide slide's pictured card.
+  static double playButtonEnd({
+    required bool isMobile,
+    required double width,
+    required double height,
+  }) {
+    if (isMobile) return _playButtonInset;
+    final artWidth = _wideArtWidth(_wideSlideSize(width, height));
+    return (width - artWidth) / 2 + artWidth * _wideArtMargin;
+  }
+
+  /// The room the pause button takes at the end of a wide slide's headline
+  /// line, kept clear at both ends so the headline stays centred. It never
+  /// takes more than half the line, however small the slide.
+  double get _wideHeadlineInset {
+    final slide = _wideSlideSize(width, maxHeight);
+    final artWidth = _wideArtWidth(slide);
+    return math.min(
+      slide.width / 4,
+      (slide.width - artWidth) / 2 +
+          artWidth * _wideArtMargin +
+          WelcomeCarouselPlayButton.size +
+          _playButtonInset,
+    );
+  }
 
   final bool isMobile;
 
   /// The height there is for a slide. A headline that would need more of it
   /// shrinks, rather than be cut off.
   final double maxHeight;
+
+  /// The width the carousel has.
+  final double width;
   final List<String> imageUrls;
   final List<String?> labels;
 
@@ -342,6 +509,7 @@ class _LoginCarousel extends StatelessWidget {
   const _LoginCarousel({
     required this.isMobile,
     required this.maxHeight,
+    required this.width,
     required this.imageUrls,
     required this.labels,
     required this.brandLine,
@@ -422,7 +590,7 @@ class _LoginCarousel extends StatelessWidget {
       items: imageUrls
           .mapIndexed(
             (index, imageUrl) => ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: _wideSlideMaxWidth),
+              constraints: const BoxConstraints(maxWidth: wideSlideMaxWidth),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -443,15 +611,22 @@ class _LoginCarousel extends StatelessWidget {
                   // no headline, keeps its image aligned with the others.
                   ConstrainedBox(
                     constraints: BoxConstraints(
-                      minHeight: _wideHeadlineHeight,
+                      minHeight: wideHeadlineHeight,
                       maxHeight: math.max(
-                        _wideHeadlineHeight,
+                        wideHeadlineHeight,
                         maxHeight - _wideHeadlineGap,
                       ),
                     ),
-                    child: labels[index] == null
-                        ? const SizedBox.shrink()
-                        : _SlideHeadline(labels[index]!),
+                    // A long headline wraps before it reaches the pause
+                    // button at the end of its line.
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: _wideHeadlineInset,
+                      ),
+                      child: labels[index] == null
+                          ? const SizedBox.shrink()
+                          : _SlideHeadline(labels[index]!),
+                    ),
                   ),
                 ],
               ),
@@ -460,6 +635,7 @@ class _LoginCarousel extends StatelessWidget {
           .toList(),
       carouselController: controller,
       options: CarouselOptions(
+        aspectRatio: _wideAspectRatio,
         viewportFraction: 1.0,
         initialPage: initialPage,
         autoPlay: autoPlay,
