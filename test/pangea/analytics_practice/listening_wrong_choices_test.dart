@@ -5,6 +5,7 @@ import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/lemmas/lemma.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_util.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_audio_practice_exercise_generator.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
@@ -21,21 +22,25 @@ PangeaToken _token(String text, {String? lemma, int offset = 0}) => PangeaToken(
   morph: const {},
 );
 
+ConstructIdentifier _candidate(String lemma) => ConstructIdentifier(
+  lemma: lemma,
+  type: ConstructTypeEnum.vocab,
+  category: 'x',
+);
+
 List<String> _wrong(
   List<String> candidates,
   List<PangeaToken> spoken, {
   Set<String> answers = const {},
 }) => VocabAudioPracticeExerciseGenerator.wrongChoicesFrom(
-  [
-    for (final lemma in candidates)
-      ConstructIdentifier(
-        lemma: lemma,
-        type: ConstructTypeEnum.vocab,
-        category: 'x',
-      ),
-  ],
+  candidates.map(_candidate),
   answers: answers,
-  spokenTokens: spoken,
+  // Nothing is shown, so a test passes only by what is heard.
+  example: AudioExampleMessage(
+    tokens: const [],
+    spokenTokens: spoken,
+    exampleMessage: const ExampleMessageInfo(exampleMessage: []),
+  ),
 ).map((c) => c.lemma).toList();
 
 /// A listening item never offers, as a wrong choice, a word the learner hears.
@@ -99,6 +104,46 @@ void main() {
     expect(_wrong(['ho', 'oy', 'cansa'], message), ['ho', 'oy', 'cansa']);
   });
 
+  group('a heard word is held back when it is written another way:', () {
+    void holdsBack(String name, List<String> heard, List<String> tokens) =>
+        test(name, () {
+          final spoken = [for (final t in tokens) _token(t)];
+          expect(_wrong([...heard, 'xyz'], spoken), ['xyz']);
+        });
+
+    test('accents, in the reported message', () {
+      expect(_wrong(['que', 'tu', 'luna'], message), ['luna']);
+    });
+    holdsBack('French accents', ['à', 'ou'], ['a', 'où']);
+    holdsBack('Greek accents', ['που', 'η'], ['πού', 'ή']);
+    holdsBack('accents typed apart', ['qué', 'que'], ['Por que\u0301']);
+    holdsBack(
+      'apostrophes',
+      ['il', 'vous', 'ce', "aujourd'hui"],
+      ["S'il vous plaît", "Qu'est-ce que", 'aujourd’hui'],
+    );
+    holdsBack("a contraction the tokenizer splits", ["don't"], ['do', "n't"]);
+    holdsBack(
+      'hyphens',
+      ['vous', 'ice-cream'],
+      ['rendez-vous', 'ice', 'cream'],
+    );
+    holdsBack('a hyphen for a space', ['ice cream', 'cream'], ['ice-cream']);
+    holdsBack('punctuation in a token', ['bueno'], ['bueno, pues']);
+    holdsBack('punctuation between', ['bueno pues'], ['bueno', ',', 'pues']);
+    holdsBack('Chinese, split', ['不知道', '垃圾 邮件'], ['不', '知道', '垃圾邮件']);
+    holdsBack('Chinese, joined', ['知道'], ['不知道']);
+    holdsBack('Japanese', ['お疲れ様です'], ['お', '疲れ様', 'です']);
+    holdsBack('Thai', ['รถไฟฟ้า', 'ไฟ'], ['รถ', 'ไฟฟ้า']);
+  });
+
+  test('other words are still offered in every script', () {
+    expect(_wrong(['知人', '道'], [_token('你好')]), ['知人', '道']);
+    expect(_wrong(['кот'], [_token('который')]), ['кот']);
+    expect(_wrong(['की', 'का'], [_token('के')]), ['की', 'का']);
+    expect(_wrong(['학교'], [_token('학생')]), ['학교']);
+  });
+
   test('at most four are offered, in the order given', () {
     expect(_wrong(['a', 'b', 'qué', 'c', 'd', 'e'], message), [
       'a',
@@ -141,6 +186,13 @@ void main() {
     )!;
 
     expect(example.tokens.map((t) => t.text.content), isNot(contains('luna')));
-    expect(_wrong(['luna', 'sol'], example.spokenTokens), ['sol']);
+    expect(
+      VocabAudioPracticeExerciseGenerator.wrongChoicesFrom(
+        [_candidate('luna'), _candidate('sol')],
+        answers: const {},
+        example: example,
+      ).map((c) => c.lemma),
+      ['sol'],
+    );
   });
 }

@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_util.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/heard_text.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_meaning_practice_exercise_generator.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/lemma_practice_exercise_generator.dart';
@@ -66,7 +67,7 @@ class VocabAudioPracticeExerciseGenerator {
     final wrongChoices = wrongChoicesFrom(
       choices,
       answers: answers,
-      spokenTokens: audioExample.spokenTokens,
+      example: audioExample,
     );
     final choicesList = wrongChoices.map((c) => c.lemma).toList();
 
@@ -91,43 +92,25 @@ class VocabAudioPracticeExerciseGenerator {
     );
   }
 
-  /// Up to four of [candidates] that are neither an answer nor heard in the
-  /// message.
+  /// Up to four of [candidates] that are neither an answer nor heard anywhere
+  /// in [example]'s message, including the part of it that is not shown.
   @visibleForTesting
   static List<ConstructIdentifier> wrongChoicesFrom(
     Iterable<ConstructIdentifier> candidates, {
     required Set<String> answers,
-    required List<PangeaToken> spokenTokens,
+    required AudioExampleMessage example,
   }) {
-    final forms = _words(spokenTokens.map((t) => t.text.content));
-    final lemmas = _words(spokenTokens.map((t) => t.lemma.text));
+    final forms = HeardText(example.spokenTokens.map((t) => t.text.content));
+    final lemmas = HeardText(example.spokenTokens.map((t) => t.lemma.text));
     return candidates
-        .where((c) {
-          final words = _words([c.lemma]);
-          return !answers.contains(c.lemma.toLowerCase()) &&
-              !_containsRun(forms, words) &&
-              !_containsRun(lemmas, words);
-        })
+        .where(
+          (c) =>
+              !answers.contains(c.lemma.toLowerCase()) &&
+              !forms.contains(c.lemma) &&
+              !lemmas.contains(c.lemma),
+        )
         .take(4)
         .toList();
-  }
-
-  /// The single words of [texts], in order. One token can hold a whole
-  /// expression ("Por qué"), and the tokenizer does not always join the same
-  /// one, so words are compared rather than tokens.
-  static List<String> _words(Iterable<String> texts) => [
-    for (final text in texts)
-      ...text.toLowerCase().split(RegExp(r'\s+')).where((w) => w.isNotEmpty),
-  ];
-
-  /// Whether [run] appears in [words], unbroken and in order.
-  static bool _containsRun(List<String> words, List<String> run) {
-    for (var start = 0; start + run.length <= words.length; start++) {
-      if (listEquals(words.sublist(start, start + run.length), run)) {
-        return true;
-      }
-    }
-    return false;
   }
 
   /// Resolve the audio example message for [req]'s lemma at generation time
