@@ -53,6 +53,12 @@ class CourseNumberStore extends ChangeNotifier {
   @visibleForTesting
   static Duration retryDelay = const Duration(seconds: 30);
 
+  /// How long one room's read may take. A request the server never answers
+  /// would otherwise hold every other course's number: the reads run one
+  /// after another, and the app's own request limit is half an hour.
+  @visibleForTesting
+  static Duration readTimeout = const Duration(seconds: 30);
+
   static Duration get _shortestRetryWait =>
       retryDelay < const Duration(seconds: 1)
       ? retryDelay
@@ -190,16 +196,21 @@ class CourseNumberStore extends ChangeNotifier {
           // Pings first, and counted course by course: they are on the
           // device, and must not wait on a member list the server is slow
           // to send or fails to send.
-          if (needsRead(course)) {
-            await _readPings(course);
+          // Neither waits on the other's failure: the requests are counted
+          // when the pings cannot be read.
+          try {
+            if (needsRead(course)) {
+              await _readPings(course);
+              _recount();
+            }
+          } finally {
+            if (!_memberListsLoaded.contains(course)) {
+              await course.loadMemberList();
+              _memberListsLoaded.add(course);
+            }
+            _joinRequests[course.id] = course.knockingUsers.length;
             _recount();
           }
-          if (!_memberListsLoaded.contains(course)) {
-            await course.loadMemberList();
-            _memberListsLoaded.add(course);
-          }
-          _joinRequests[course.id] = course.knockingUsers.length;
-          _recount();
         },
         retry,
       );
@@ -249,13 +260,15 @@ class CourseNumberStore extends ChangeNotifier {
   ) async {
     final now = DateTime.now();
     for (final room in rooms.toList()) {
+      // Signed out while reading: the rest would only fail.
+      if (!_client.isLogged()) return;
       final retryAt = _retryAt[room.id];
       if (retryAt != null && now.isBefore(retryAt)) {
         retry.add(room.id);
         continue;
       }
       try {
-        await read(room);
+        await read(room).timeout(readTimeout);
         _retryAt.remove(room.id);
       } catch (e, s) {
         // Its part of the number stays as it was until then. A server that

@@ -543,6 +543,30 @@ void main() {
     );
   });
 
+  test('a read that takes too long is given up and tried again', () async {
+    CourseNumberStore.retryDelay = const Duration(milliseconds: 50);
+    addTearDown(
+      () => CourseNumberStore.retryDelay = const Duration(seconds: 30),
+    );
+    addTearDown(
+      () => CourseNumberStore.readTimeout = const Duration(seconds: 30),
+    );
+    final pinged = course('!slow$testCounter:x');
+    await watch();
+
+    // No read can finish in no time at all: every one is given up, and the
+    // refresh still ends.
+    CourseNumberStore.readTimeout = Duration.zero;
+    await pingArrives(pinged, '!a:x', day: 2);
+    expect(store.numberOf(pinged), 0);
+
+    // With time to answer, the store's own timer reads the room again.
+    CourseNumberStore.readTimeout = const Duration(seconds: 30);
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    await store.refresh();
+    expect(store.numberOf(pinged), 1);
+  });
+
   test('a cleared cache loads the returning course again', () async {
     final id = '!cleared$testCounter:x';
     final first = course(id, ownPowerLevel: SpaceConstants.powerLevelOfAdmin);
