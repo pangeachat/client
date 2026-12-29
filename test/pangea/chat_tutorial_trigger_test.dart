@@ -80,12 +80,12 @@ void main() {
     await Future<void>.delayed(Duration.zero);
   }
 
-  ChatTutorialTrigger? trigger({String composerText = ''}) =>
+  ChatTutorialTrigger? trigger({bool isWritingMessage = false}) =>
       ChatTutorialTrigger.find(
         timeline,
         targetLanguage: 'es',
         userId: client.userID,
-        composerText: composerText,
+        isWritingMessage: isWritingMessage,
       );
 
   Event reply({List<PangeaToken> embedded = const []}) => Event(
@@ -133,10 +133,10 @@ void main() {
     },
   );
 
-  test('waits while the learner has text in the message box', () async {
+  test('waits while the learner is writing a message', () async {
     await arrive(reply(embedded: _tokens));
 
-    expect(trigger(composerText: 'hola'), isNull);
+    expect(trigger(isWritingMessage: true), isNull);
     expect(trigger()?.event.eventId, _replyId);
   });
 

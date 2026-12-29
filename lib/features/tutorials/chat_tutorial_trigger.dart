@@ -18,17 +18,17 @@ class ChatTutorialTrigger {
   /// Null means "not yet": the message's language, its tokens and the
   /// analytics that say which words are new can each arrive after the message.
   ///
-  /// [composerText] is what the learner has in the message box. With any text
-  /// there they are mid-message, with writing assistance possibly open over
-  /// the very bubble the first card lights (#10391), so the sequence waits
-  /// until the box is empty again.
+  /// A learner who [isWritingMessage] has text in the message box, or a send
+  /// on its way to the timeline. Writing assistance may be open over the very
+  /// bubble the first card lights (#10391), so the sequence waits until they
+  /// are done.
   static ChatTutorialTrigger? find(
     Timeline timeline, {
     required String targetLanguage,
     required String? userId,
-    required String composerText,
+    required bool isWritingMessage,
   }) {
-    if (composerText.isNotEmpty) return null;
+    if (isWritingMessage) return null;
 
     final event = _newestMessage(timeline);
     if (event == null) return null;

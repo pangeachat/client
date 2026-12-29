@@ -774,7 +774,7 @@ class ChatController extends State<ChatPageWithRoom>
       timeline,
       targetLanguage: l2,
       userId: Matrix.of(context).client.userID,
-      composerText: sendController.text,
+      isWritingMessage: _isWritingMessage,
     );
     if (trigger == null) return;
 
@@ -843,6 +843,17 @@ class ChatController extends State<ChatPageWithRoom>
     final event = _tutorialEvent;
     final token = tutorialToken;
     if (!mounted || event == null || token == null) return;
+
+    // Requested with an empty message box but launched later, from the queue
+    // behind another sequence, after the learner began to write. Given up, not
+    // left waiting: an active sequence is never requested again, and the
+    // emptied box asks for it afresh. Progress is kept.
+    if (_isWritingMessage) {
+      tutorialOverlayController.releaseSequence(
+        TutorialSequences.chatTutorialSequence,
+      );
+      return;
+    }
 
     inputFocus.unfocus();
     if (isToolbarOpen) {
@@ -1068,6 +1079,16 @@ class ChatController extends State<ChatPageWithRoom>
 
     return true;
   }
+
+  /// Set while [send] moves the text out of the message box and into the
+  /// timeline. For those few awaits the box is empty and the sent message is
+  /// not in the timeline yet, so without this the learner would look idle and
+  /// the tutorial would start on the previous message in the middle of a send.
+  bool _placingSentMessage = false;
+
+  /// The chat tutorial never starts over a message being written (#10391).
+  bool get _isWritingMessage =>
+      sendController.text.isNotEmpty || _placingSentMessage;
 
   void _startAssistanceTutorialSequence(Event event, PangeaToken token) {
     if (!_canLaunchTutorialSequence) return;
@@ -1699,7 +1720,13 @@ class ChatController extends State<ChatPageWithRoom>
     pendingText = '';
 
     choreographer.clearSuggestions();
-    final tempEventId = await sendFakeMessage(edit, reply);
+    final String? tempEventId;
+    _placingSentMessage = true;
+    try {
+      tempEventId = await sendFakeMessage(edit, reply);
+    } finally {
+      _placingSentMessage = false;
+    }
     if (!inputFocus.hasFocus) {
       inputFocus.requestFocus();
     }
