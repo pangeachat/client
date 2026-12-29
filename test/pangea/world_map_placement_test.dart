@@ -485,6 +485,34 @@ void main() {
       },
     );
 
+    test('a spot already kept takes a mid pin from the budget', () {
+      // q1's and q2's cards run off the top. q1 keeps its mid pin x[628,672]
+      // y[46,100]. With one mid pin to place, q1 takes it, so q2 would be a
+      // dot and keeps nothing, and r's card x[223,483] y[96,280] places over
+      // q2's mid pin x[208,252] y[46,100]. With two, q2 keeps it too.
+      const offsets = {
+        'q1': Offset(650, 100),
+        'q2': Offset(230, 100),
+        'r': Offset(353, 280),
+      };
+      expect(
+        place(
+          offsets: offsets,
+          liveSessionIds: {'q1', 'q2'},
+          midBudget: 1,
+        ).largeIds,
+        ['r'],
+      );
+      expect(
+        place(
+          offsets: offsets,
+          liveSessionIds: {'q1', 'q2'},
+          midBudget: 2,
+        ).largeIds,
+        isEmpty,
+      );
+    });
+
     test('a pin ahead whose mid pin cannot show leaves the session its spot', () {
       // In each case p is not live, its card does not fit, and its mid pin
       // cannot show, so the mid pass will place q, whose mid pin overlaps p's.
