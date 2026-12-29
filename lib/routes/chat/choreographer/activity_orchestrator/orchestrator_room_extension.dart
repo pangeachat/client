@@ -156,7 +156,9 @@ extension OrchestratorRoomExtension on Room {
     if (awardedId != null) return (xp: goalXp, goalId: awardedId, part: null);
     final fill = awarded.fillForRole(key, goal.id, goalSlug: slug);
     return (
-      xp: (goalXp * fill).floor(),
+      // A fraction like 0.82 is not exact in binary: 150 * 0.82 comes out
+      // a hair under 123, and would pay 122.
+      xp: (goalXp * fill + 1e-9).floor(),
       goalId:
           slug != null && (awarded.progress[key]?.containsKey(slug) ?? false)
           ? slug

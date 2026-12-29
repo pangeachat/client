@@ -157,6 +157,34 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('a very long hint scrolls inside the strip, which takes no '
+        'more than a third of the screen', (tester) async {
+      final open = ValueNotifier(true);
+      final hint = ValueNotifier(
+        List.filled(60, 'Say which day and time suits you.').join(' '),
+      );
+      addTearDown(open.dispose);
+      addTearDown(hint.dispose);
+      tester.view.physicalSize = const Size(320, 480);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await pump(tester, open, hint);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getSize(find.byType(SizeTransition)).height,
+        lessThan(480 / 3),
+      );
+      expect(
+        find.ancestor(
+          of: find.byKey(const ValueKey('goal-hint-text')),
+          matching: find.byType(SingleChildScrollView),
+        ),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('a new hint replaces the text, and is announced', (
       tester,
     ) async {

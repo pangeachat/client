@@ -275,6 +275,16 @@ class ActivityAutoSaveService {
     }
     final language = room.activityPlan?.req.targetLanguage.split('-').first;
     if (language == null) return;
+    // What the room could owe with nothing held. A record's id does not
+    // depend on what is held, so when every one of these is already recorded
+    // there is nothing to pay, and the store is not read: this runs for every
+    // session each time a plan loads.
+    final seenAt = DateTime.now();
+    if (room
+        .ownGoalRecords(seenAt: seenAt)
+        .every((record) => _recordedGoals.contains(record.id))) {
+      return;
+    }
     // Before the first await: a part is what is owed less what is held, so a
     // second write for the room started during this one would pay it twice.
     _recordingGoalsIn.add(room.id);
@@ -286,10 +296,7 @@ class ActivityAutoSaveService {
         room.id,
       );
       final records = [
-        for (final record in room.ownGoalRecords(
-          seenAt: DateTime.now(),
-          paid: paid,
-        ))
+        for (final record in room.ownGoalRecords(seenAt: seenAt, paid: paid))
           if (!_recordedGoals.contains(record.id)) record,
       ];
       if (records.isEmpty) return;

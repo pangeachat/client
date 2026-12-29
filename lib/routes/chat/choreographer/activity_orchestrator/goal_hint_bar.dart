@@ -107,28 +107,37 @@ class _GoalHintBarState extends State<GoalHintBar>
                       top: 6.0,
                       bottom: 2.0,
                     ),
-                    // A live region, so a screen reader says a hint that
-                    // opens or changes without the learner looking for it.
-                    child: Semantics(
-                      liveRegion: true,
-                      child: Text.rich(
-                        key: const ValueKey('goal-hint-text'),
-                        TextSpan(
-                          children: [
+                    // A long hint at large text scrolls inside the strip,
+                    // so it never pushes the chat off a short screen.
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxHeight: MediaQuery.sizeOf(context).height * 0.3,
+                      ),
+                      child: SingleChildScrollView(
+                        // A live region, so a screen reader says a hint that
+                        // opens or changes without the learner looking for it.
+                        child: Semantics(
+                          liveRegion: true,
+                          child: Text.rich(
+                            key: const ValueKey('goal-hint-text'),
                             TextSpan(
-                              text: '${l10n.goalHint}: ',
-                              style: style.copyWith(
-                                fontWeight: FontWeight.w700,
-                                color: theme.colorScheme.primary,
-                              ),
+                              children: [
+                                TextSpan(
+                                  text: '${l10n.goalHint}: ',
+                                  style: style.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    color: theme.colorScheme.primary,
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: _text,
+                                  style: style.copyWith(
+                                    fontStyle: FontStyle.italic,
+                                  ),
+                                ),
+                              ],
                             ),
-                            TextSpan(
-                              text: _text,
-                              style: style.copyWith(
-                                fontStyle: FontStyle.italic,
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
                       ),
                     ),

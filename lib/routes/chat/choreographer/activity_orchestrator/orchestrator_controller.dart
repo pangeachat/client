@@ -272,11 +272,19 @@ class OrchestratorController {
     return shouldPrompt ? roleSuggestion : null;
   }
 
+  static const _goalStateTypes = {
+    PangeaEventTypes.orchestratorAwardedGoals,
+    PangeaEventTypes.activityRole,
+    PangeaEventTypes.activityPlan,
+  };
+
   void _setGoalCompletionSubscription() {
     _goalCompletionSubscription = room.client.onRoomState.stream
         .where((s) => s.roomId == room.id)
         .listen((s) {
-          // A role taken or a part finished changes the goal as well.
+          // The goal and its hint change with an award, a role taken or a
+          // part finished, and the plan; no other state event touches them.
+          if (!_goalStateTypes.contains(s.state.type)) return;
           _readHint();
           if (s.state.type == PangeaEventTypes.orchestratorAwardedGoals) {
             awardedGoalsVersion.value++;

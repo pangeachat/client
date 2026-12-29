@@ -942,10 +942,13 @@ class ChatController extends State<ChatPageWithRoom>
     // An earned goal is celebrated where it is shown (#10084): its diamond
     // fills, then pulses as its XP bursts, and only then does the next goal
     // take over.
-    await Future.delayed(FillingGoalDiamond.rise);
+    // With reduced motion nothing rises or pulses, so there is nothing to
+    // wait for.
+    final still = MediaQuery.disableAnimationsOf(context);
+    if (!still) await Future.delayed(FillingGoalDiamond.rise);
     if (!mounted) return;
     _burstGoalXp(goals);
-    await Future.delayed(FillingGoalDiamond.pulse);
+    if (!still) await Future.delayed(FillingGoalDiamond.pulse);
     if (!mounted) return;
     activeGoalNotifier.value = room.currentGoal;
   }
