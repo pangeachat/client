@@ -109,6 +109,18 @@ class QuestObjectivesLoader {
         .where((u) => u.state.type == PangeaEventTypes.coursePlan)
         .listen((u) => _reloadOnCoursePlanChange(u.roomId));
 
+    // The progress saved for a course in another language moves when another
+    // device plays it, or when its analytics room arrives after this loaded.
+    // The map reads the record as the client holds it, so the page re-reads
+    // it on the same event and the two keep opening on the same Can-Do.
+    _savedProgressSub = client.onRoomState.stream
+        .where(
+          (u) =>
+              u.state.type == PangeaEventTypes.courseProgress &&
+              u.state.stateKey == _courseId,
+        )
+        .listen((_) => unawaited(_loadStoredRecord(_loadGeneration)));
+
     if (MatrixState.isPangeaControllerInitialized) {
       final user = MatrixState.pangeaController.userController;
       _displayLanguageSub =
@@ -160,6 +172,7 @@ class QuestObjectivesLoader {
   StreamSubscription? _displayLanguageSub;
   StreamSubscription? _courseMissionsSub;
   StreamSubscription? _coursePlanSub;
+  StreamSubscription? _savedProgressSub;
 
   /// Ends the wait for a joined course's plan state, or for its own Can-Do
   /// list ([planArrivalWait]).
@@ -217,6 +230,7 @@ class QuestObjectivesLoader {
     _progression.removeListener(_restoreOwnCourse);
     _courseMissionsSub?.cancel();
     _coursePlanSub?.cancel();
+    _savedProgressSub?.cancel();
     _planArrivalTimer?.cancel();
     _planRecheck?.cancel();
     _translationReread?.cancel();

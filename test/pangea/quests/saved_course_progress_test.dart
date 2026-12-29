@@ -151,6 +151,31 @@ void main() {
     expect(told, greaterThan(0));
   });
 
+  test('a record that arrives after the page loaded is read, so the page and '
+      'the map keep reading the same one', () async {
+    course('de');
+    final analytics = analyticsRoom('de');
+    final loader = await load();
+    expect(loader.missionProgress('lo-1'), isNull);
+
+    var told = 0;
+    loader.questLoader.addListener(() => told++);
+    put(
+      analytics,
+      PangeaEventTypes.courseProgress,
+      record().toJson(),
+      courseId,
+    );
+    client.onRoomState.add((
+      roomId: analytics.id,
+      state: analytics.getState(PangeaEventTypes.courseProgress, courseId)!,
+    ));
+    await Future<void>.delayed(Duration.zero);
+
+    expect(loader.missionProgress('lo-1')?.bestXp, 650);
+    expect(told, greaterThan(0));
+  });
+
   test('a Can-Do the record does not carry has no progress to show, never '
       'a false zero', () async {
     course('de');
