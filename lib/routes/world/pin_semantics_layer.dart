@@ -9,6 +9,7 @@ import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
+import 'package:fluffychat/routes/world/map_view_wrap.dart';
 import 'package:fluffychat/routes/world/world_map_pin_budget.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
 
@@ -254,7 +255,7 @@ class PinSemanticsLayerState extends State<PinSemanticsLayer> {
                     for (final card in widget.cards) {
                       final point = card.point;
                       if (point == null) continue;
-                      final offset = camera.latLngToScreenOffset(point);
+                      final offset = camera.wrappedScreenOffset(point);
                       // Off-viewport pins (the camera moved since the last
                       // settle re-rank) publish nothing, like the marker
                       // layers' culling.

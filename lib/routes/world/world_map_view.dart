@@ -44,6 +44,7 @@ import 'package:fluffychat/routes/world/map_credits.dart';
 import 'package:fluffychat/routes/world/map_exit_tracker.dart';
 import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
 import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
+import 'package:fluffychat/routes/world/map_view_wrap.dart';
 import 'package:fluffychat/routes/world/panel_card.dart';
 import 'package:fluffychat/routes/world/pin_semantics_layer.dart';
 import 'package:fluffychat/routes/world/stamp_word_web.dart';
@@ -471,7 +472,7 @@ class _WorldMapViewState extends State<WorldMapView>
     }
     try {
       final local = pinRectAt(
-        widget.controller.mapController.camera.latLngToScreenOffset(point),
+        widget.controller.mapController.camera.wrappedScreenOffset(point),
         tier: tier,
         state: state,
         largeTailHeight: WorldMapLargeCard.tailHeight,
@@ -494,9 +495,8 @@ class _WorldMapViewState extends State<WorldMapView>
   bool _isOnScreen(LatLng? point) {
     if (point == null) return true;
     try {
-      return widget.controller.mapController.camera.visibleBounds.contains(
-        point,
-      );
+      return widget.controller.mapController.camera.visibleBounds
+          .containsWrapped(point);
     } catch (_) {
       return true;
     }
@@ -693,7 +693,7 @@ class _WorldMapViewState extends State<WorldMapView>
         focusedId: focusedId,
         screenOffsetOf: (id) {
           final p = pointById[id];
-          return p == null ? null : camera.latLngToScreenOffset(p);
+          return p == null ? null : camera.wrappedScreenOffset(p);
         },
         cardSize: Size(
           PinTier.large.dotWidth,
@@ -751,7 +751,7 @@ class _WorldMapViewState extends State<WorldMapView>
       final camera = widget.controller.mapController.camera;
       Offset? offsetOf(String id) {
         final p = pointById[id];
-        return p == null ? null : camera.latLngToScreenOffset(p);
+        return p == null ? null : camera.wrappedScreenOffset(p);
       }
 
       // The covered area and the placed large cards are obstacles: a mid pin
@@ -800,7 +800,7 @@ class _WorldMapViewState extends State<WorldMapView>
     try {
       final bounds = widget.controller.mapController.camera.visibleBounds;
       inView = visible
-          .where((c) => c.point != null && bounds.contains(c.point!))
+          .where((c) => c.point != null && bounds.containsWrapped(c.point!))
           .toList();
     } catch (_) {
       // Camera not ready; rank the full filtered set.
