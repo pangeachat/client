@@ -32,6 +32,9 @@ import 'package:fluffychat/widgets/users/member_actions_popup_menu_button.dart';
 /// moving through their controls (accessibility.instructions.md, "One Tab stop
 /// per list").
 class CourseCatchUp extends StatelessWidget {
+  /// The space under the last row, on top of the gap between rows.
+  static const double bottomGap = 12.0;
+
   final Room room;
 
   const CourseCatchUp({required this.room, super.key});
@@ -105,9 +108,13 @@ class CourseCatchUp extends StatelessWidget {
                   for (final user in knockingUsers)
                     ..._CatchUpJoinRequestRow.rovingIdsFor(user),
                 ],
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: rows,
+                // Sets the rows apart from the course content under them.
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: bottomGap),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: rows,
+                  ),
                 ),
               ),
             );

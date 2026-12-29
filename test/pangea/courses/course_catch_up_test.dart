@@ -399,6 +399,19 @@ void main() {
     expect(tester.getTopLeft(find.text('Knocker 2')).dy, secondRowTop);
   });
 
+  testWidgets('the last row keeps a gap from what follows the section', (
+    tester,
+  ) async {
+    await pumpCatchUp(tester, courseRoom(knockers: 2));
+
+    final section = tester.getRect(find.byType(CourseCatchUp));
+    final lastRow = tester.getRect(find.text('Knocker 1'));
+    expect(
+      section.bottom - lastRow.bottom,
+      greaterThan(CourseCatchUp.bottomGap + 8),
+    );
+  });
+
   testWidgets('the button sits beside the text when its word fits', (
     tester,
   ) async {
