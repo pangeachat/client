@@ -111,6 +111,7 @@ void main() {
       required double? menuHeight,
       bool searchBox = false,
       bool map = true,
+      bool phoneLayout = true,
       EdgeInsets safeArea = EdgeInsets.zero,
     }) async {
       tester.view.physicalSize = screen;
@@ -137,7 +138,12 @@ void main() {
                 // open, and the slot reads the map's own stack.
                 if (map)
                   FlutterMap(
-                    children: const [MapCreditsSlot(topBandHeight: topBand)],
+                    children: [
+                      MapCreditsSlot(
+                        phoneLayout: phoneLayout,
+                        topBandHeight: topBand,
+                      ),
+                    ],
                   ),
                 if (menuHeight != null)
                   SafeArea(
@@ -250,7 +256,9 @@ void main() {
               fit: StackFit.expand,
               children: [
                 FlutterMap(
-                  children: const [MapCreditsSlot(topBandHeight: topBand)],
+                  children: const [
+                    MapCreditsSlot(phoneLayout: true, topBandHeight: topBand),
+                  ],
                 ),
                 const Align(
                   alignment: Alignment.bottomCenter,
@@ -297,9 +305,16 @@ void main() {
       expect(infoButton, findsOneWidget);
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
-    testWidgets('with no bottom menu it sits in the corner', (tester) async {
-      await pumpMap(tester, menuHeight: null);
+    testWidgets('on a wide screen it sits in the corner', (tester) async {
+      await pumpMap(tester, menuHeight: null, phoneLayout: false);
       expect(tester.getRect(infoButton).bottom, screen.height - 4);
     }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
+
+    testWidgets('a phone with no bottom menu, a page over the map, hides it', (
+      tester,
+    ) async {
+      await pumpMap(tester, menuHeight: null);
+      expect(find.byType(MapCredits), findsNothing);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
   });
 }

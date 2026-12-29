@@ -1313,6 +1313,7 @@ class _WorldMapViewState extends State<WorldMapView>
                   // On a phone the analytics bar's band ends the map at the
                   // top, as it does for the notices under it.
                   MapCreditsSlot(
+                    phoneLayout: !FluffyThemes.isColumnMode(context),
                     topBandHeight: FluffyThemes.isColumnMode(context)
                         ? 0.0
                         : WorldAnalyticsBar.expandedHeight + 24.0,

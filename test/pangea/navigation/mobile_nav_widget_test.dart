@@ -1857,6 +1857,13 @@ void main() {
       final cavity = tester.getRect(find.byKey(const ValueKey('navCavityBox')));
       final withSheet = obstacleOnScreen(tester);
       expect(withSheet.top, lessThanOrEqualTo(cavity.top));
+      // The map's credits sit above the sheet, not the menu row (#10375).
+      expect(
+        MapPinObstacles.instance.bottomMenuTopIn(
+          tester.renderObject<RenderBox>(find.byType(MaterialApp)),
+        ),
+        withSheet.top,
+      );
       expect(withSheet.top, lessThan(railOnly.top - cavity.height + 1));
       expect(withSheet.bottom, 800 - 12);
     });

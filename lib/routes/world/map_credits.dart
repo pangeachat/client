@@ -21,10 +21,21 @@ import 'package:fluffychat/utils/platform_infos.dart';
 /// the map they credit, and come back when the sheet is lowered: the button
 /// would otherwise sit over the top bar.
 ///
+/// Where the phone's layout shows no bottom menu, a page covers the map, and
+/// the credits go too: in the corner their edge would show past the page.
+///
 /// The menu is laid out after the map, so its top edge is read from the last
 /// frame, and a moving sheet leads the credits by one frame.
 class MapCreditsSlot extends StatefulWidget {
-  const MapCreditsSlot({super.key, required this.topBandHeight});
+  const MapCreditsSlot({
+    super.key,
+    required this.phoneLayout,
+    required this.topBandHeight,
+  });
+
+  /// The screen is laid out as a phone's, with the bottom menu over the map,
+  /// not as a wide screen's, where nothing is drawn over the map's corner.
+  final bool phoneLayout;
 
   /// The height of the bar across the map's top, under the top safe area,
   /// that the credits must stay below.
@@ -52,9 +63,10 @@ class _MapCreditsSlotState extends State<MapCreditsSlot> {
       }
       final padding = MediaQuery.paddingOf(context);
       final menuTop = MapPinObstacles.instance.bottomMenuTopIn(stack);
-      if (menuTop == null) {
+      if (!widget.phoneLayout) {
         return const Positioned(left: 0, bottom: 0, child: MapCredits());
       }
+      if (menuTop == null) return const SizedBox.shrink();
       final roomAboveMenu = menuTop - padding.top - widget.topBandHeight;
       if (roomAboveMenu < MapCredits.rowHeight(context)) {
         return const SizedBox.shrink();
