@@ -584,7 +584,8 @@ class _WorldMapViewState extends State<WorldMapView>
           c.activityId,
     };
     // The live sessions, which keep their spot from lower-ranked cards when
-    // their own card does not fit ([placeLargeCards]).
+    // their own card does not fit and their mid pin will show
+    // ([placeLargeCards]).
     final liveSessionIds = {
       for (final c in visible)
         if (widget.controller.displayStateOf(c).isLive) c.activityId,
@@ -596,7 +597,8 @@ class _WorldMapViewState extends State<WorldMapView>
     //  - Large cards exist only where the width affords them (budget.large >
     //    0). The placement pass fits the candidates' footprints to the screen
     //    (no overlap, no edge spill, not under a panel or control, not over the
-    //    open pin or a higher-ranked live session left without a card),
+    //    open pin or a higher-ranked live session left without a card where
+    //    the mid pass will place it),
     //    focused-first — see world-map.instructions.md (pipeline step 4). When
     //    the large cap is zero the pass yields nothing. This whole render model
     //    only runs while the camera is settled (the isActivelyMoving guard
@@ -613,6 +615,7 @@ class _WorldMapViewState extends State<WorldMapView>
         visible: visible,
         candidates: candidates,
         largeBudget: budget.large,
+        midBudget: budget.mid,
         largeEligibleIds: largeEligibleIds,
         liveSessionIds: liveSessionIds,
       ).largeIds,
@@ -674,6 +677,7 @@ class _WorldMapViewState extends State<WorldMapView>
     required List<QuestActivityCard> visible,
     required List<String> candidates,
     required int largeBudget,
+    required int midBudget,
     required Set<String> largeEligibleIds,
     required Set<String> liveSessionIds,
   }) {
@@ -698,6 +702,7 @@ class _WorldMapViewState extends State<WorldMapView>
         safeArea: _pinSafeArea(),
         obstacleRects: coveredRects,
         largeBudget: largeBudget,
+        midBudget: midBudget,
         largeEligibleIds: largeEligibleIds,
         dismissedIds: widget.controller.dismissedLargeIds,
         liveSessionIds: liveSessionIds,

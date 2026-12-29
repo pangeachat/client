@@ -29,6 +29,7 @@ void main() {
     Rect safeArea = viewport,
     List<Rect> obstacleRects = const [],
     int largeBudget = 3,
+    int midBudget = 10,
     Set<String> dismissedIds = const {},
     // Defaults to "everyone eligible" so the fit/overlap/focus/dismissal tests
     // below (which aren't testing state gating) are unaffected by the
@@ -43,6 +44,7 @@ void main() {
     safeArea: safeArea,
     obstacleRects: obstacleRects,
     largeBudget: largeBudget,
+    midBudget: midBudget,
     dismissedIds: dismissedIds,
     largeEligibleIds: largeEligibleIds ?? offsets.keys.toSet(),
     liveSessionIds: liveSessionIds,
@@ -420,6 +422,119 @@ void main() {
         largeEligibleIds: {'b', 'c'},
       );
       expect(r.largeIds, ['b', 'c']);
+    });
+
+    test('a session whose mid pin sits under a control keeps no spot', () {
+      // a's mid pin x[178,222] y[76,130] sits under the control x[170,230]
+      // y[70,90], so a draws as a dot, which b's card, clear of the control,
+      // may cover.
+      final r = place(
+        offsets: {'a': a, 'b': b, 'c': c},
+        liveSessionIds: {'a'},
+        obstacleRects: [const Rect.fromLTWH(170, 70, 60, 20)],
+      );
+      expect(r.largeIds, ['b', 'c']);
+    });
+
+    test('a session whose mid spot a pin ahead may take keeps no spot', () {
+      // Both cards run off the top. p is not live, and the mid pass reaches it
+      // first: its mid pin x[178,222] y[46,100] fits, and q's x[208,252]
+      // y[46,100] sits on it, so q would be a dot and keeps nothing. r's card
+      // x[223,483] y[96,280] places over q.
+      expect(
+        place(
+          offsets: {
+            'p': const Offset(200, 100),
+            'q': const Offset(230, 100),
+            'r': const Offset(353, 280),
+          },
+          liveSessionIds: {'q'},
+        ).largeIds,
+        ['r'],
+      );
+      // With no pin ahead, q keeps that spot and r yields.
+      expect(
+        place(
+          offsets: {'q': const Offset(230, 100), 'r': const Offset(353, 280)},
+          liveSessionIds: {'q'},
+        ).largeIds,
+        isEmpty,
+      );
+    });
+
+    test(
+      'a session keeps no spot when the pins ahead may fill the mid pins',
+      () {
+        // p's and q's cards run off the top. p's mid pin x[628,672] y[46,100]
+        // fits, and the mid pass reaches it first. With one mid pin to place, q
+        // would be a dot and keeps nothing, so r's card x[223,483] y[96,280]
+        // places over q's mid pin x[208,252] y[46,100]. With two, q keeps it.
+        const offsets = {
+          'p': Offset(650, 100),
+          'q': Offset(230, 100),
+          'r': Offset(353, 280),
+        };
+        expect(
+          place(offsets: offsets, liveSessionIds: {'q'}, midBudget: 1).largeIds,
+          ['r'],
+        );
+        expect(
+          place(offsets: offsets, liveSessionIds: {'q'}, midBudget: 2).largeIds,
+          isEmpty,
+        );
+      },
+    );
+
+    test('a pin ahead whose mid pin cannot show leaves the session its spot', () {
+      // In each case p is not live, its card does not fit, and its mid pin
+      // cannot show, so the mid pass will place q, whose mid pin overlaps p's.
+      // q keeps its spot, and r's card yields.
+      //
+      // Under a placed card: x places x[270,530] y[116,300], which covers p's
+      // mid pin x[518,562] y[96,150]. q's x[548,592] y[96,150] is clear of it,
+      // and r's card x[535,795] y[116,300] would cover q's.
+      expect(
+        place(
+          offsets: {
+            'x': const Offset(400, 300),
+            'p': const Offset(540, 150),
+            'q': const Offset(570, 150),
+            'r': const Offset(665, 300),
+          },
+          liveSessionIds: {'q'},
+        ).largeIds,
+        ['x'],
+        reason: 'p sits under a card',
+      );
+      // Under a control in the same place.
+      expect(
+        place(
+          offsets: {
+            'p': const Offset(540, 150),
+            'q': const Offset(570, 150),
+            'r': const Offset(665, 300),
+          },
+          obstacleRects: [const Rect.fromLTRB(270, 116, 530, 300)],
+          liveSessionIds: {'q'},
+        ).largeIds,
+        isEmpty,
+        reason: 'p sits under a control',
+      );
+      // Off the map's right edge: p's mid pin x[768,812] runs past 800. q's
+      // x[738,782] y[96,150] fits, and r's card x[530,790] y[66,250] would
+      // cover it.
+      expect(
+        place(
+          offsets: {
+            'p': const Offset(790, 150),
+            'q': const Offset(760, 150),
+            'r': const Offset(660, 250),
+          },
+          liveSessionIds: {'q'},
+        ).largeIds,
+        isEmpty,
+        reason: 'p runs off the map',
+      );
     });
   });
 
