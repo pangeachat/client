@@ -723,8 +723,12 @@ class WorldMapController extends State<WorldMap>
       final cover = _mapCover;
       if (cover == null) return MapEmptyVerdict.none; // no layout: no verdict
       final camera = mapController.camera;
+      final worldWidth = WorldMapConstants.worldWidthAt(camera.zoom);
       return loaded.any(
-            (c) => cover.shows(camera.latLngToScreenOffset(c.point!)),
+            (c) => cover.showsOnAnyCopy(
+              camera.latLngToScreenOffset(c.point!),
+              worldWidth,
+            ),
           )
           ? MapEmptyVerdict.none
           : MapEmptyVerdict.matchesOffscreen;
@@ -786,8 +790,7 @@ class WorldMapController extends State<WorldMap>
         ? null
         : WorldMapConstants.revealCamera(
             mapSize: mapController.camera.nonRotatedSize,
-            open: cover.fitRect,
-            shows: cover.shows,
+            cover: cover,
             points: _matchPoints,
             preferredZoom: isWorld ? minZoom : mapController.camera.zoom,
             minZoom: minZoom,
@@ -1009,13 +1012,13 @@ class WorldMapController extends State<WorldMap>
         } finally {
           // A newer course load owns the flag; a world load sets its own.
           if (mounted && identical(_courseLoadInFlight, load)) {
+            _courseLoadInFlight = null;
             setState(() => _loadingPins = false);
             viewRevision.value++;
           }
         }
         return;
       case WorldMapContext():
-        _courseLoadInFlight = null;
         _pinsManager.resetScopedCourseOutline();
         _pinsManager.clearCourseAvailableParticipants();
         loadWorldPins();
@@ -1045,7 +1048,9 @@ class WorldMapController extends State<WorldMap>
   /// notice reads [emptyVerdict] over the same pins.
   void _pinsChanged() {
     setState(() {});
-    viewRevision.value++;
+    // Not mid-load: [emptyVerdict] is held back then, and a tick would blink
+    // the notice off until the load ends (see [loadWorldPins]).
+    if (!_loadingPins) viewRevision.value++;
   }
 
   /// World pins for the current viewport, personalized to the user's language
@@ -1079,7 +1084,8 @@ class WorldMapController extends State<WorldMap>
     } finally {
       if (mounted) {
         setState(() {
-          _loadingPins = false;
+          // A course opened meanwhile is still loading its own pins.
+          _loadingPins = _courseLoadInFlight != null;
           // A fresh set can add (or remove) content at the chosen level, so the
           // fallback is re-resolved against it before anything renders.
           _resolveCefrFallback();

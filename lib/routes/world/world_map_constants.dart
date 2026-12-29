@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import 'package:fluffychat/routes/world/map_cover.dart';
 import 'package:fluffychat/routes/world/map_view_wrap.dart';
 
 class WorldMapConstants {
@@ -315,13 +316,18 @@ class WorldMapConstants {
   /// The zoom steps [revealCamera] tries between the floor and its ceiling.
   static const double _revealZoomStep = 0.5;
 
+  /// The width in pixels of one copy of the world at [zoom].
+  static double worldWidthAt(double zoom) =>
+      _worldSideAtZoomZero * math.pow(2, zoom).toDouble();
+
   /// Where the empty-view card's "Zoom out" points the camera (#10372): the
   /// view that puts the most of [points] where the learner can see them.
   ///
-  /// [open] is the part of a [mapSize] map to land them in, and [shows] says
-  /// whether a pin at a screen position can be seen ([MapCover]). Every zoom
-  /// from [minZoom] up is tried, with the fullest [open]-sized window of
-  /// points ([worldResetCenter]'s rule) centred in [open]. The view showing
+  /// [cover] says what the learner can see of a [mapSize] map: the pins land
+  /// in its [MapCover.fitRect], and are counted with
+  /// [MapCover.showsOnAnyCopy], the test the card's verdict uses. Every zoom
+  /// from [minZoom] up is tried, with the fullest window of
+  /// points ([worldResetCenter]'s rule) centred in that rectangle. The view showing
   /// the most points wins; a tie goes to the zoom nearest [preferredZoom],
   /// which is the floor on the world map and the current zoom on a course's.
   ///
@@ -333,8 +339,7 @@ class WorldMapConstants {
   /// Null when no view shows any point, or [points] is empty.
   static ({LatLng center, double zoom})? revealCamera({
     required Size mapSize,
-    required Rect open,
-    required bool Function(Offset) shows,
+    required MapCover cover,
     required List<LatLng> points,
     required double preferredZoom,
     required double minZoom,
@@ -349,13 +354,14 @@ class WorldMapConstants {
       for (final p in points)
         Offset((p.longitude + 180) / 360, _mercatorY(p.latitude)),
     ];
+    final open = cover.fitRect;
     final shift = open.center - mapSize.center(Offset.zero);
 
     ({LatLng center, double zoom})? best;
     var bestCount = 0;
     var bestDistance = double.infinity;
     for (final zoom in zooms) {
-      final worldPx = _worldSideAtZoomZero * math.pow(2, zoom).toDouble();
+      final worldPx = worldWidthAt(zoom);
       final window = _fullestWindowCenter(open.size, worldPx, points);
       final cx = (window.longitude + 180) / 360 * worldPx - shift.dx;
       // The camera keeps the view inside the world's north and south edges.
@@ -368,17 +374,11 @@ class WorldMapConstants {
             );
       var count = 0;
       for (final p in projected) {
-        // The nearest copy of the world, and its neighbours: zoomed out, a
-        // wide screen shows more than one.
+        // The copy of the world nearest the camera, as the camera projects.
         var dx = (p.dx * worldPx - cx) % worldPx;
         if (dx > worldPx / 2) dx -= worldPx;
-        final y = half + p.dy * worldPx - cy;
-        final x = mapSize.width / 2 + dx;
-        if (shows(Offset(x, y)) ||
-            shows(Offset(x - worldPx, y)) ||
-            shows(Offset(x + worldPx, y))) {
-          count++;
-        }
+        final at = Offset(mapSize.width / 2 + dx, half + p.dy * worldPx - cy);
+        if (cover.showsOnAnyCopy(at, worldPx)) count++;
       }
       final distance = (zoom - preferredZoom).abs();
       if (count > bestCount ||

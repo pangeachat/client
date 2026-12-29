@@ -39,6 +39,16 @@ void main() {
     });
   });
 
+  test('showsOnAnyCopy counts the copy of the world to either side', () {
+    // 1024 wide with a panel over the left 547: the pin's nearest copy
+    // projects off the left edge, and the next copy east is in the open map.
+    const cover = MapCover(area: Rect.fromLTRB(547, 0, 1024, 700), covered: []);
+    const point = Offset(-239, 459);
+    expect(cover.shows(point), isFalse);
+    expect(cover.showsOnAnyCopy(point, 1024), isTrue);
+    expect(cover.showsOnAnyCopy(point, 4096), isFalse);
+  });
+
   group('MapCover.largestOpenRect', () {
     test('with nothing drawn over it, the whole area', () {
       const area = Rect.fromLTRB(0, 0, 400, 800);

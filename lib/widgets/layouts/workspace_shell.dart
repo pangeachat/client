@@ -953,10 +953,9 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
             // the nearest one with content").
             filter: () => mapController.filter,
             onWidenSearch: mapController.widenFilters,
-            // Resets to the whole-world view (all the way out, centered over
-            // the fullest window of matching pins, #8121) — the map's World
-            // control — so one tap reveals the most matches a floor-zoomed
-            // narrow viewport can show, not just the next zoom level.
+            // All the way out, to the view that shows the most matching pins
+            // in the map nothing covers (#8121, #10372), so one tap reveals
+            // the most matches a floor-zoomed narrow viewport can show.
             onZoomOut: mapController.revealMatches,
             viewRevision: mapController.viewRevision,
             // The collapsible filter surface riding above the bar — the narrow

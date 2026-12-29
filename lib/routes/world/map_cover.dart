@@ -29,6 +29,16 @@ class MapCover {
   bool shows(Offset point) =>
       area.contains(point) && !covered.any((rect) => rect.contains(point));
 
+  /// [shows] for a pin whose point projects to [point], on a map that
+  /// repeats the world every [worldWidth] pixels: the map draws a pin on
+  /// each copy of the world, so the copy to either side counts too. Zoomed
+  /// out, or with the camera across the date line from the pin, that copy is
+  /// the one in view.
+  bool showsOnAnyCopy(Offset point, double worldWidth) =>
+      shows(point) ||
+      shows(point.translate(-worldWidth, 0)) ||
+      shows(point.translate(worldWidth, 0));
+
   /// The largest rectangle of [area] that no control covers, or null when
   /// none is left.
   ///

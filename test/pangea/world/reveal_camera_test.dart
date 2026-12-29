@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/widgets.dart';
 
 import 'package:flutter_map/flutter_map.dart';
@@ -57,15 +55,17 @@ void main() {
     final constrained =
         const CameraConstraint.containLatitude(90, -90).constrain(camera) ??
         camera;
-    final worldPx = 256 * math.pow(2, target.zoom).toDouble();
-    return points.where((point) {
-      final at = constrained.latLngToScreenOffset(point);
-      return [
-        -1,
-        0,
-        1,
-      ].any((copy) => cover.shows(at.translate(copy * worldPx, 0)));
-    }).length;
+    // The card's own test ([WorldMapController.emptyVerdict]): the move
+    // must leave the card nothing to say.
+    final worldWidth = WorldMapConstants.worldWidthAt(target.zoom);
+    return points
+        .where(
+          (point) => cover.showsOnAnyCopy(
+            constrained.latLngToScreenOffset(point),
+            worldWidth,
+          ),
+        )
+        .length;
   }
 
   ({LatLng center, double zoom})? reveal(
@@ -75,8 +75,7 @@ void main() {
     required double preferredZoom,
   }) => WorldMapConstants.revealCamera(
     mapSize: size,
-    open: cover.fitRect,
-    shows: cover.shows,
+    cover: cover,
     points: points,
     preferredZoom: preferredZoom,
     minZoom: WorldMapConstants.minZoomFor(size),
