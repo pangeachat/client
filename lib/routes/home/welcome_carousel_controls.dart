@@ -113,6 +113,8 @@ class _SlideDot extends StatelessWidget {
 /// outside the slides, so it stays put while they change.
 class WelcomeCarouselPlayButton extends StatelessWidget {
   static const double size = 40.0;
+  static const double _backingSize = 32.0;
+  static const double _backingOpacity = 0.85;
 
   /// Whether the slides are advancing on their own.
   final bool playing;
@@ -131,6 +133,7 @@ class WelcomeCarouselPlayButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final label = playing ? l10n.welcomePauseSlides : l10n.welcomePlaySlides;
+    final colorScheme = Theme.of(context).colorScheme;
     return Tooltip(
       message: label,
       excludeFromSemantics: true,
@@ -141,10 +144,23 @@ class WelcomeCarouselPlayButton extends StatelessWidget {
         onTap: () => onPlayingChanged(!playing),
         child: SizedBox.square(
           dimension: size,
-          child: Icon(
-            playing ? Icons.pause : Icons.play_arrow,
-            size: 20.0,
-            color: Theme.of(context).colorScheme.primary,
+          child: Center(
+            // A disc in the page's colour, so the icon reads the same over
+            // a backdrop star or the map as over plain background.
+            child: DecoratedBox(
+              decoration: ShapeDecoration(
+                shape: const CircleBorder(),
+                color: colorScheme.surface.withValues(alpha: _backingOpacity),
+              ),
+              child: SizedBox.square(
+                dimension: _backingSize,
+                child: Icon(
+                  playing ? Icons.pause : Icons.play_arrow,
+                  size: 20.0,
+                  color: colorScheme.primary,
+                ),
+              ),
+            ),
           ),
         ),
       ),
