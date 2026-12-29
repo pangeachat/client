@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/analytics_access/course_settings_model.dart';
@@ -196,6 +198,97 @@ void main() {
       await tester.pumpAndSettle();
     });
 
+    group('a join the server reports as already joined', () {
+      final powerLevelsPath =
+          '/client/v3/rooms/${Uri.encodeComponent(courseRoomId)}/state/m.room.power_levels';
+
+      Future<void> handleAlreadyJoined(WidgetTester tester) async {
+        profileWithAnalyticsRoom(analyticsRoomId);
+        // The local room still reads as a learner.
+        final room = courseRoom();
+        client.rooms = [room];
+        final context = await pumpScaffold(tester);
+
+        late String result;
+        await tester.runAsync(() async {
+          result = await JoinRoomAnalyticsAccessHandler(
+            const JoinResponse(roomId: courseRoomId, alreadyJoined: true),
+            room,
+          ).handle(context);
+          await Future<void>.delayed(const Duration(milliseconds: 400));
+        });
+        await tester.pump();
+        expect(result, courseRoomId);
+      }
+
+      Future<void> expectTold(WidgetTester tester) async {
+        expect(
+          find.textContaining('can now see your learning progress'),
+          findsOneWidget,
+        );
+        expect(grants.single['mx_course_id'], courseRoomId);
+        // Let the snackbar's timer run out, so it does not outlive the test.
+        await tester.pump(const Duration(seconds: 10));
+        await tester.pumpAndSettle();
+      }
+
+      // An invitation makes a teacher in two steps on the server, and the
+      // join can reach the app before the power level does (#10359).
+      testWidgets('shares nothing and shows no notice when the server holds '
+          'the account as an admin', (tester) async {
+        api.api['GET']![powerLevelsPath] = (_) => {
+          'users': {userId: 100},
+        };
+
+        await handleAlreadyJoined(tester);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(SnackBar), findsNothing);
+        expect(grants, isEmpty);
+      });
+
+      // The server also answers this way for a student it joined itself from
+      // an emailed invitation, who is newly sharing.
+      testWidgets('grants and tells a learner the server joined', (
+        tester,
+      ) async {
+        api.api['GET']![powerLevelsPath] = (_) => {
+          'users': {userId: 0, '@teacher:fakeServer.notExisting': 100},
+          'users_default': 0,
+        };
+
+        await handleAlreadyJoined(tester);
+
+        await expectTold(tester);
+      });
+
+      testWidgets('goes by the local room when the server does not answer in '
+          'time', (tester) async {
+        final wait = JoinRoomAnalyticsAccessHandler.serverRoleWait;
+        JoinRoomAnalyticsAccessHandler.serverRoleWait = const Duration(
+          milliseconds: 50,
+        );
+        addTearDown(() => JoinRoomAnalyticsAccessHandler.serverRoleWait = wait);
+        // The fake server answers at once whatever its handler returns, so
+        // the stall is in the HTTP client.
+        client.httpClient = _StallingClient(client.httpClient, 'power_levels');
+
+        await handleAlreadyJoined(tester);
+
+        await expectTold(tester);
+      });
+
+      testWidgets('goes by the local room when the server cannot be read', (
+        tester,
+      ) async {
+        api.api['GET']![powerLevelsPath] = (_) => throw Exception('offline');
+
+        await handleAlreadyJoined(tester);
+
+        await expectTold(tester);
+      });
+    });
+
     test('course admin skips the analytics grant', () async {
       profileWithAnalyticsRoom(analyticsRoomId);
       final room = courseRoom(powerLevel: 100);
@@ -360,4 +453,19 @@ void main() {
       );
     });
   });
+}
+
+/// Never answers a request whose path contains [stalledPath]; passes on the
+/// rest.
+class _StallingClient extends http.BaseClient {
+  final http.Client _inner;
+  final String stalledPath;
+
+  _StallingClient(this._inner, this.stalledPath);
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) =>
+      request.url.path.contains(stalledPath)
+      ? Completer<http.StreamedResponse>().future
+      : _inner.send(request);
 }
