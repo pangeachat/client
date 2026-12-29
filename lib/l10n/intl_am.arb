@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "የንግግር ልምምድ",
     "duration": "የቆይታ ጊዜ",
     "transcriptionFailed": "ድምጹን ወደ ጽሑፍ መቀየር አልተቻለም",
-    "aUserIsKnocking": "1 ተጠቃሚ የእርስዎን ኮርስ ለመቀላቀል እየጠየቀ ነው",
     "usersAreKnocking": "{users} ተጠቃሚዎች የእርስዎን ኮርስ ለመቀላቀል እየጠየቁ ነው",
     "failedToFetchTranscription": "ጽሑፉን ማምጣት አልተቻለም",
     "deleteEmptySpaceDesc": "ኮርሱ ለሁሉም ተሳታፊዎች ይሰረዛል። ይህ ድርጊት ሊቀለበስ አይችልም።",

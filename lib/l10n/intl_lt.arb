@@ -2820,7 +2820,6 @@
     "speakingExercisesTooltip": "Kalbėjimas",
     "duration": "Trukmė",
     "transcriptionFailed": "Nepavyko transkribuoti garso",
-    "aUserIsKnocking": "1 naudotojas prašo prisijungti prie jūsų kurso",
     "usersAreKnocking": "{users} naudotojai prašo prisijungti prie jūsų kurso",
     "failedToFetchTranscription": "Nepavyko gauti transkripcijos",
     "deleteEmptySpaceDesc": "Kursas bus ištrintas visiems dalyviams. Šio veiksmo atšaukti neįmanoma.",
@@ -6331,10 +6330,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },

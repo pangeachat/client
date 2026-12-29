@@ -3045,7 +3045,6 @@
     "speakingExercisesTooltip": "Tala",
     "duration": "Varaktighet",
     "transcriptionFailed": "Misslyckades med att transkribera ljud",
-    "aUserIsKnocking": "1 användare begär att gå med i din kurs",
     "usersAreKnocking": "{users} användare begär att gå med i din kurs",
     "failedToFetchTranscription": "Det gick inte att hämta transkriptionen",
     "deleteEmptySpaceDesc": "Kursen kommer att raderas för alla deltagare. Denna åtgärd kan inte ångras.",
@@ -6068,10 +6067,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },

@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Praat",
     "duration": "Tydsduur",
     "transcriptionFailed": "Kon nie oudio transkribeer nie",
-    "aUserIsKnocking": "1 gebruiker versoek om by jou kursus aan te sluit",
     "usersAreKnocking": "{users} gebruikers versoek om by jou kursus aan te sluit",
     "failedToFetchTranscription": "Kon nie transkripsie gaan haal nie",
     "deleteEmptySpaceDesc": "Die kursus sal vir alle deelnemers uitgevee word. Hierdie aksie kan nie ongedaan gemaak word nie.",

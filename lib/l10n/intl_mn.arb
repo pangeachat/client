@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Ярих",
     "duration": "Үргэлжлэх хугацаа",
     "transcriptionFailed": "Дууг бичихэд алдаа гарлаа",
-    "aUserIsKnocking": "1 хэрэглэгч таны хичээлд нэгдэхийг хүсэж байна",
     "usersAreKnocking": "{users} хэрэглэгч таны хичээлд нэгдэхийг хүсэж байна",
     "failedToFetchTranscription": "Бичлэгийг татаж авахад алдаа гарлаа",
     "deleteEmptySpaceDesc": "Хичээл бүх оролцогчдоос устгагдана. Энэ үйлдлийг буцаах боломжгүй.",

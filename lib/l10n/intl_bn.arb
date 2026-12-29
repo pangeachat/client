@@ -2950,7 +2950,6 @@
     "speakingExercisesTooltip": "বলা",
     "duration": "সময়কাল",
     "transcriptionFailed": "অডিও ট্রান্সক্রিপশন ব্যর্থ হয়েছে",
-    "aUserIsKnocking": "1 ব্যবহারকারী আপনার কোর্সে যোগ দিতে অনুরোধ করছে",
     "usersAreKnocking": "{users} ব্যবহারকারী আপনার কোর্সে যোগ দিতে অনুরোধ করছে",
     "failedToFetchTranscription": "ট্রান্সক্রিপশন আনতে ব্যর্থ হয়েছে",
     "deleteEmptySpaceDesc": "কোর্সটি সব অংশগ্রহণকারীর জন্য মুছে ফেলা হবে। এই কাজটি পূর্বাবস্থায় ফিরিয়ে আনা যাবে না।",
@@ -6178,10 +6177,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },

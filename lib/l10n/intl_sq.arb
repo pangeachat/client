@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Të folurit",
     "duration": "Kohëzgjatja",
     "transcriptionFailed": "Dështoi transkriptimi i audios",
-    "aUserIsKnocking": "1 përdorues po kërkon të bashkohet në kursin tuaj",
     "usersAreKnocking": "{users} përdorues po kërkojnë të bashkohen në kursin tuaj",
     "failedToFetchTranscription": "Dështoi marrja e transkriptimit",
     "deleteEmptySpaceDesc": "Kursi do të fshihet për të gjithë pjesëmarrësit. Ky veprim nuk mund të anulohet.",

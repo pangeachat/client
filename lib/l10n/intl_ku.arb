@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "قسەکردن",
     "duration": "ماوە",
     "transcriptionFailed": "شکستی هێنا لە گۆڕینی دەنگ بۆ نووسین",
-    "aUserIsKnocking": "1 بەکارهێنەر داوای بەژداریکردن لە خولەکەت دەکات",
     "usersAreKnocking": "{users} بەکارهێنەر داوای بەژداریکردن لە خولەکەت دەکەن",
     "failedToFetchTranscription": "شکستی هێنا لە وەرگرتنی نووسین",
     "deleteEmptySpaceDesc": "خولەکە بۆ هەموو بەشداربووان دەسڕدرێتەوە. ئەم کردارە ناتوانرێت هەڵبوەشێنرێتەوە.",

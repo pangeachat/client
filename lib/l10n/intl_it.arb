@@ -3319,7 +3319,6 @@
     "speakingExercisesTooltip": "Parlare",
     "duration": "Durata",
     "transcriptionFailed": "Impossibile trascrivere l'audio",
-    "aUserIsKnocking": "1 utente sta chiedendo di unirsi al tuo corso",
     "usersAreKnocking": "{users} utenti stanno chiedendo di unirsi al tuo corso",
     "failedToFetchTranscription": "Impossibile recuperare la trascrizione",
     "deleteEmptySpaceDesc": "Il corso verrà eliminato per tutti i partecipanti. Questa azione non può essere annullata.",
@@ -5659,10 +5658,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },

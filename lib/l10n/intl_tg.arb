@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Гуфтугӯ",
     "duration": "Муддат",
     "transcriptionFailed": "Транскрипсияи аудио ноком шуд",
-    "aUserIsKnocking": "1 корбар барои ҳамроҳ шудан ба курси шумо дархост мекунад",
     "usersAreKnocking": "{users} корбарон барои ҳамроҳ шудан ба курси шумо дархост мекунанд",
     "failedToFetchTranscription": "Гирифтани транскрипсия ноком шуд",
     "deleteEmptySpaceDesc": "Курс барои ҳамаи иштирокчиён нест карда мешавад. Ин амалро бекор кардан мумкин нест.",

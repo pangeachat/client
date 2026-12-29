@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "ಮಾತನಾಡುವುದು",
     "duration": "ಅವಧಿ",
     "transcriptionFailed": "ಆಡಿಯೋ ಪ್ರತಿಲೇಖನ ವಿಫಲವಾಗಿದೆ",
-    "aUserIsKnocking": "1 ಬಳಕೆದಾರರು ನಿಮ್ಮ ಕೋರ್ಸ್‌ಗೆ ಸೇರಲು ವಿನಂತಿಸುತ್ತಿದ್ದಾರೆ",
     "usersAreKnocking": "{users} ಬಳಕೆದಾರರು ನಿಮ್ಮ ಕೋರ್ಸ್‌ಗೆ ಸೇರಲು ವಿನಂತಿಸುತ್ತಿದ್ದಾರೆ",
     "failedToFetchTranscription": "ಪ್ರತಿಲೇಖನವನ್ನು ಪಡೆಯಲು ವಿಫಲವಾಗಿದೆ",
     "deleteEmptySpaceDesc": "ಕೋರ್ಸ್ ಅನ್ನು ಎಲ್ಲಾ ಭಾಗವಹಿಸುವವರಿಗೆ ಅಳಿಸಲಾಗುತ್ತದೆ. ಈ ಕ್ರಿಯೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗುವುದಿಲ್ಲ.",

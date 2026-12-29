@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Խոսել",
     "duration": "Տևողություն",
     "transcriptionFailed": "Ձայնագրությունը չհաջողվեց տառադարձել",
-    "aUserIsKnocking": "1 օգտատեր խնդրում է միանալ ձեր դասընթացին",
     "usersAreKnocking": "{users} օգտատերեր խնդրում են միանալ ձեր դասընթացին",
     "failedToFetchTranscription": "Ձայնագրությունը չհաջողվեց ստանալ",
     "deleteEmptySpaceDesc": "Դասընթացը կջնջվի բոլոր մասնակիցների համար։ Այս գործողությունը հնարավոր չէ չեղարկել։",

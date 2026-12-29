@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Ukuthetha",
     "duration": "Ixesha",
     "transcriptionFailed": "Ukubhalwa kwelizwi kusilele",
-    "aUserIsKnocking": "Umsebenzisi omnye ucela ukungena kwikhosi yakho",
     "usersAreKnocking": "Abasebenzisi abali-{users} bacela ukungena kwikhosi yakho",
     "failedToFetchTranscription": "Kusilele ukufumana ukubhalwa kwelizwi",
     "deleteEmptySpaceDesc": "Ikhosi iya kucinywa kubo bonke abathathi-nxaxheba. Esi senzo asinakurhoxiswa.",

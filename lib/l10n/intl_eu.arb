@@ -3401,7 +3401,6 @@
     "speakingExercisesTooltip": "Hitz egitea",
     "duration": "Iraupena",
     "transcriptionFailed": "Audio transkribatzeko huts egin du",
-    "aUserIsKnocking": "1 erabiltzailek zure ikastaroan sartzeko eskaera egin du",
     "usersAreKnocking": "{users} erabiltzailek zure ikastaroan sartzeko eskaera egin du",
     "failedToFetchTranscription": "Ezin izan da transkripzioa lortu",
     "deleteEmptySpaceDesc": "Ikastaroa parte-hartzaile guztientzat ezabatuko da. Ekintza hau ezin da desegin.",
@@ -5736,10 +5735,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },

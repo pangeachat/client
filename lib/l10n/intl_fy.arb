@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Sprekke",
     "duration": "Doer",
     "transcriptionFailed": "Transkribearjen fan audio mislearre",
-    "aUserIsKnocking": "1 brûker freget om mei te dwaan oan dyn kursus",
     "usersAreKnocking": "{users} brûkers freegje om mei te dwaan oan dyn kursus",
     "failedToFetchTranscription": "Opheljen fan transkripsje mislearre",
     "deleteEmptySpaceDesc": "De kursus wurdt foar alle dielnimmers wiske. Dizze aksje kin net ûngedien makke wurde.",

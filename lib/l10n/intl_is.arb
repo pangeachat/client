@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Talað",
     "duration": "Lengd",
     "transcriptionFailed": "Mistókst að umrita hljóð",
-    "aUserIsKnocking": "1 notandi er að biðja um að ganga í námskeiðið þitt",
     "usersAreKnocking": "{users} notendur eru að biðja um að ganga í námskeiðið þitt",
     "failedToFetchTranscription": "Mistókst að sækja umritun",
     "deleteEmptySpaceDesc": "Námskeiðinu verður eytt fyrir alla þátttakendur. Ekki er hægt að afturkalla þessa aðgerð.",

@@ -4078,7 +4078,6 @@
     "speakingExercisesTooltip": "Speaking",
     "duration": "Duration",
     "transcriptionFailed": "Failed to transcribe audio",
-    "aUserIsKnocking": "1 user is requesting to join your course",
     "usersAreKnocking": "{users} users are requesting to join your course",
     "@usersAreKnocking": {
         "type": "int",

@@ -3267,7 +3267,6 @@
     "speakingExercisesTooltip": "Falar",
     "duration": "Duração",
     "transcriptionFailed": "Falha ao transcrever o áudio",
-    "aUserIsKnocking": "1 usuário está solicitando entrar no seu curso",
     "usersAreKnocking": "{users} usuários estão solicitando entrar no seu curso",
     "failedToFetchTranscription": "Falha ao buscar a transcrição",
     "deleteEmptySpaceDesc": "O curso será excluído para todos os participantes. Esta ação não pode ser desfeita.",
@@ -6494,10 +6493,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },

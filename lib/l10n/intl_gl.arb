@@ -3401,7 +3401,6 @@
     "speakingExercisesTooltip": "Falando",
     "duration": "Duración",
     "transcriptionFailed": "Fallou ao transcribir o audio",
-    "aUserIsKnocking": "Un usuario está a solicitar unirse ao teu curso",
     "usersAreKnocking": "{users} usuarios están a solicitar unirse ao teu curso",
     "failedToFetchTranscription": "Fallou ao obter a transcrición",
     "deleteEmptySpaceDesc": "A curso eliminarase para todos os participantes. Esta acción non se pode deshacer.",
@@ -5736,10 +5735,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },

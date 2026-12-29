@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Зборување",
     "duration": "Времетраење",
     "transcriptionFailed": "Неуспешно транскрибирање на аудио",
-    "aUserIsKnocking": "1 корисник бара да се приклучи на вашиот курс",
     "usersAreKnocking": "{users} корисници бараат да се приклучат на вашиот курс",
     "failedToFetchTranscription": "Неуспешно преземање на транскрипција",
     "deleteEmptySpaceDesc": "Курсот ќе биде избришан за сите учесници. Ова дејство не може да се врати.",

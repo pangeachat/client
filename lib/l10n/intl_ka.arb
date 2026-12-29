@@ -1794,7 +1794,6 @@
     "speakingExercisesTooltip": "საუბარი",
     "duration": "ხანგრძლივობა",
     "transcriptionFailed": "აუდიო ტრანსკრიპტის მიღება ვერ მოხერხდა",
-    "aUserIsKnocking": "1 მომხმარებელი სთხოვს თქვენს კურსში ჩართვას",
     "usersAreKnocking": "{users} მომხმარებელი სთხოვს თქვენს კურსში ჩართვას",
     "failedToFetchTranscription": "ტრანსკრიპტის მიღება ვერ მოხერხდა",
     "deleteEmptySpaceDesc": "კურსი წაიშლება ყველა მონაწილისთვის. ეს მოქმედება ვერ იქნება გაუქმებული.",
@@ -6450,10 +6449,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },

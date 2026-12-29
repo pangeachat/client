@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Kutaura",
     "duration": "Nguva",
     "transcriptionFailed": "Kunyora odhiyo kwakakundikana",
-    "aUserIsKnocking": "Mushandisi 1 ari kukumbira kupinda kukosi yako",
     "usersAreKnocking": "Vashandisi {users} vari kukumbira kupinda kukosi yako",
     "failedToFetchTranscription": "Kutora kunyora kwakakundikana",
     "deleteEmptySpaceDesc": "Kosi ichadzimwa kune vese vatori vechikamu. Chiito ichi hachigoni kudzoserwa.",

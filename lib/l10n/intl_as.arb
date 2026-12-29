@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "কথন",
     "duration": "সময়সীমা",
     "transcriptionFailed": "অডিঅ'ৰ প্ৰতিলিপি কৰাত విఫలమైంది",
-    "aUserIsKnocking": "এজন ব্যৱহাৰকাৰীয়ে আপোনাৰ পাঠ্যক্ৰমত যোগদান কৰিবলৈ অনুৰোধ কৰিছে",
     "usersAreKnocking": "{users} ব্যৱহাৰকাৰীয়ে আপোনাৰ পাঠ্যক্ৰমত যোগদান কৰিবলৈ অনুৰোধ কৰিছে",
     "failedToFetchTranscription": "প্ৰতিলিপি আনিব পৰা নগ'ল",
     "deleteEmptySpaceDesc": "পাঠ্যক্ৰমটো সকলো অংশগ্ৰহণকাৰীৰ বাবে মচি পেলোৱা হ'ব। এই কাৰ্যটো বাতিল কৰিব নোৱাৰি।",

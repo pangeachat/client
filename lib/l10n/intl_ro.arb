@@ -2876,7 +2876,6 @@
     "speakingExercisesTooltip": "Vorbire",
     "duration": "Durată",
     "transcriptionFailed": "Nu s-a reușit transcrierea audio",
-    "aUserIsKnocking": "Un utilizator solicită să se alăture cursului tău",
     "usersAreKnocking": "{users} utilizatori solicită să se alăture cursului tău",
     "failedToFetchTranscription": "Nu s-a reușit preluarea transcrierii",
     "deleteEmptySpaceDesc": "Cursul va fi șters pentru toți participanții. Această acțiune nu poate fi anulată.",
@@ -6282,10 +6281,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },

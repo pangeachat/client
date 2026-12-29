@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "רעדן",
     "duration": "דויער",
     "transcriptionFailed": "דורכגעפֿאַלן צו טראַנסקריבירן אַודיאָ",
-    "aUserIsKnocking": "1 באַניצער בעט זיך צו באַהעפֿטן צו אײַער קורס",
     "usersAreKnocking": "{users} באַניצערס בעטן זיך צו באַהעפֿטן צו אײַער קורס",
     "failedToFetchTranscription": "דורכגעפֿאַלן צו ברענגען טראַנסקריפּציע",
     "deleteEmptySpaceDesc": "דער קורס וועט אויסגעמעקט ווערן פֿאַר אַלע באַטייליקטע. די דאָזיקע אַקציע קען מען נישט אומקערן.",

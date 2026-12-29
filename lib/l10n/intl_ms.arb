@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Bertutur",
     "duration": "Tempoh",
     "transcriptionFailed": "Gagal menyalin audio",
-    "aUserIsKnocking": "1 pengguna meminta untuk menyertai kursus anda",
     "usersAreKnocking": "{users} pengguna meminta untuk menyertai kursus anda",
     "failedToFetchTranscription": "Gagal mendapatkan transkripsi",
     "deleteEmptySpaceDesc": "Kursus akan dipadam untuk semua peserta. Tindakan ini tidak boleh dibatalkan.",

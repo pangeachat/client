@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "سۆزلەش",
     "duration": "داۋاملىشىش مۇددىتى",
     "transcriptionFailed": "ئاۋازنى يېزىش مەغلۇپ بولدى",
-    "aUserIsKnocking": "1 ئىشلەتكۈچى كۇرسىڭىزغا قاتنىشىشنى تەلەپ قىلماقتا",
     "usersAreKnocking": "{users} ئىشلەتكۈچى كۇرسىڭىزغا قاتنىشىشنى تەلەپ قىلماقتا",
     "failedToFetchTranscription": "ئاۋازنى يېزىشنى ئېلىش مەغلۇپ بولدى",
     "deleteEmptySpaceDesc": "كۇرس بارلىق قاتناشقۇچىلار ئۈچۈن ئۆچۈرۈلىدۇ. بۇ ھەرىكەتنى بىكار قىلغىلى بولمايدۇ.",

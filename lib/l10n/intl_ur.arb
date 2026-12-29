@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "بولنا",
     "duration": "دورانیہ",
     "transcriptionFailed": "آڈیو کو نقل کرنے میں ناکام رہا",
-    "aUserIsKnocking": "1 صارف آپ کے کورس میں شامل ہونے کی درخواست کر رہا ہے",
     "usersAreKnocking": "{users} صارفین آپ کے کورس میں شامل ہونے کی درخواست کر رہے ہیں",
     "failedToFetchTranscription": "نقل حاصل کرنے میں ناکام رہا",
     "deleteEmptySpaceDesc": "کورس تمام شرکاء کے لیے حذف کر دیا جائے گا۔ یہ کارروائی کالعدم نہیں کی جا سکتی۔",

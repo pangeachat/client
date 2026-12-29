@@ -2947,7 +2947,6 @@
     "speakingExercisesTooltip": "การพูด",
     "duration": "ระยะเวลา",
     "transcriptionFailed": "ไม่สามารถถอดเสียงได้",
-    "aUserIsKnocking": "ผู้ใช้ 1 คนกำลังขอเข้าร่วมหลักสูตรของคุณ",
     "usersAreKnocking": "{users} ผู้ใช้กำลังขอเข้าร่วมหลักสูตรของคุณ",
     "failedToFetchTranscription": "ไม่สามารถดึงข้อมูลการถอดเสียงได้",
     "deleteEmptySpaceDesc": "หลักสูตรจะถูกลบสำหรับผู้เข้าร่วมทั้งหมด การดำเนินการนี้ไม่สามารถย้อนกลับได้",
@@ -6182,10 +6181,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },

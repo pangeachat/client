@@ -3405,7 +3405,6 @@
     "speakingExercisesTooltip": "So'zlash",
     "duration": "Davomiylik",
     "transcriptionFailed": "Audioni yozib olish muvaffaqiyatsiz bo'ldi",
-    "aUserIsKnocking": "1 foydalanuvchi kursingizga qo'shilishni so'rayapti",
     "usersAreKnocking": "{users} foydalanuvchi kursingizga qo'shilishni so'rayapti",
     "failedToFetchTranscription": "Yozib olishni olish muvaffaqiyatsiz bo'ldi",
     "deleteEmptySpaceDesc": "Kurs barcha ishtirokchilari uchun o'chiriladi. Bu harakatni bekor qilish mumkin emas.",
@@ -6105,10 +6104,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },

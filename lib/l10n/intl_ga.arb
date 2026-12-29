@@ -3406,7 +3406,6 @@
     "speakingExercisesTooltip": "Ag labhairt",
     "duration": "Fad",
     "transcriptionFailed": "Theip ar an taifeadadh fuaime a tharchur",
-    "aUserIsKnocking": "Tá úsáideoir ag iarraidh dul isteach i do chúrsa",
     "usersAreKnocking": "{users} úsáideoirí ag iarraidh dul isteach i do chúrsa",
     "failedToFetchTranscription": "Theip ar an taifeadadh a fháil",
     "deleteEmptySpaceDesc": "Scriosfar an cúrsa do na rannpháirtithe go léir. Ní féidir an gníomh seo a chur ar ceal.",
@@ -5743,10 +5742,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },

@@ -2658,7 +2658,6 @@
     "speakingExercisesTooltip": "Parolado",
     "duration": "Daŭro",
     "transcriptionFailed": "Malsukcesis transkribi la voĉon",
-    "aUserIsKnocking": "1 uzanto petas aliĝi al via kurso",
     "usersAreKnocking": "{users} uzantoj petas aliĝi al via kurso",
     "failedToFetchTranscription": "Malsukcesis akiri la transskribon",
     "deleteEmptySpaceDesc": "La kurso estos forigita por ĉiuj partoprenantoj. Ĉi tiu ago ne povas esti malfarita.",
@@ -6495,10 +6494,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },

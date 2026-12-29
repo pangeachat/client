@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Sọrọ",
     "duration": "Iye akoko",
     "transcriptionFailed": "Ikọwe ohun kuna",
-    "aUserIsKnocking": "Olumulo 1 n beere lati darapọ mọ ikẹkọ rẹ",
     "usersAreKnocking": "{users} awọn olumulo n beere lati darapọ mọ ikẹkọ rẹ",
     "failedToFetchTranscription": "Ko le gba ikọwe ohun",
     "deleteEmptySpaceDesc": "Ikẹkọ naa yoo parẹ fun gbogbo awọn olukopa. Iṣe yii ko le yiyipada.",

@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Ngomong",
     "duration": "Durasi",
     "transcriptionFailed": "Gagal nyalin audio",
-    "aUserIsKnocking": "1 pangguna njaluk gabung karo kursus sampeyan",
     "usersAreKnocking": "{users} pangguna njaluk gabung karo kursus sampeyan",
     "failedToFetchTranscription": "Gagal njupuk transkripsi",
     "deleteEmptySpaceDesc": "Kursus bakal dibusak kanggo kabeh peserta. Tumindak iki ora bisa dibatalake.",

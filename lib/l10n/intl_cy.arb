@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Siarad",
     "duration": "Hyd",
     "transcriptionFailed": "Methodd trawsgrifio sain",
-    "aUserIsKnocking": "Mae 1 defnyddiwr yn gofyn i ymuno â'ch cwrs",
     "usersAreKnocking": "Mae {users} defnyddiwr yn gofyn i ymuno â'ch cwrs",
     "failedToFetchTranscription": "Methodd nôl trawsgrifiad",
     "deleteEmptySpaceDesc": "Caiff y cwrs ei ddileu ar gyfer pob cyfranogwr. Ni ellir dadwneud y weithred hon.",

@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "बोल्ने",
     "duration": "अवधि",
     "transcriptionFailed": "अडियो ट्रान्सक्राइब गर्न असफल भयो",
-    "aUserIsKnocking": "१ प्रयोगकर्ताले तपाईंको कोर्समा सामेल हुन अनुरोध गर्दैछ",
     "usersAreKnocking": "{users} प्रयोगकर्ताहरूले तपाईंको कोर्समा सामेल हुन अनुरोध गर्दैछन्",
     "failedToFetchTranscription": "ट्रान्सक्रिप्शन प्राप्त गर्न असफल भयो",
     "deleteEmptySpaceDesc": "कोर्स सबै सहभागीहरूको लागि मेटिनेछ। यो कार्य पूर्ववत गर्न सकिँदैन।",

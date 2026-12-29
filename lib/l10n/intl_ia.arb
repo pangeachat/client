@@ -1219,7 +1219,6 @@
     "speakingExercisesTooltip": "Parlamento",
     "duration": "Durata",
     "transcriptionFailed": "Fallite a transcriber le audio",
-    "aUserIsKnocking": "Un usator requesta de junger a tu curso",
     "usersAreKnocking": "{users} usatores requesta de junger a tu curso",
     "failedToFetchTranscription": "Fallite a reciper le transcription",
     "deleteEmptySpaceDesc": "Le curso essera delite pro tote le participantes. Iste action non pote esser annullate.",
@@ -6486,10 +6485,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },

@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Сүйлөө",
     "duration": "Узактыгы",
     "transcriptionFailed": "Аудиону транскрипциялоо ишке ашкан жок",
-    "aUserIsKnocking": "1 колдонуучу курсуңузга кошулууну суранууда",
     "usersAreKnocking": "{users} колдонуучулар курсуңузга кошулууну суранууда",
     "failedToFetchTranscription": "Транскрипцияны алуу ишке ашкан жок",
     "deleteEmptySpaceDesc": "Курс бардык катышуучулар үчүн өчүрүлөт. Бул аракетти жокко чыгаруу мүмкүн эмес.",

@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Fiteny",
     "duration": "Faharetana",
     "transcriptionFailed": "Tsy nahomby ny fanoratana feo",
-    "aUserIsKnocking": "Misy mpampiasa 1 mangataka hiditra amin'ny fampianaranao",
     "usersAreKnocking": "Misy mpampiasa {users} mangataka hiditra amin'ny fampianaranao",
     "failedToFetchTranscription": "Tsy nahomby ny fakana ny fanoratana",
     "deleteEmptySpaceDesc": "Hofafana ho an'ny mpandray anjara rehetra ny fampianarana. Tsy azo averina ity hetsika ity.",

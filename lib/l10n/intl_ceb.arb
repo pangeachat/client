@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Pagsulti",
     "duration": "Gidugayon",
     "transcriptionFailed": "Napakyas sa pag-transcribe sa audio",
-    "aUserIsKnocking": "1 ka user ang nangayo og pag-apil sa imong kurso",
     "usersAreKnocking": "{users} ka mga user ang nangayo og pag-apil sa imong kurso",
     "failedToFetchTranscription": "Napakyas sa pagkuha sa transkripsyon",
     "deleteEmptySpaceDesc": "Ang kurso mapapas para sa tanang partisipante. Kini nga aksyon dili na mabakwi.",

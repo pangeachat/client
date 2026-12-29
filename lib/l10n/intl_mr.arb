@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "बोलणे",
     "duration": "कालावधी",
     "transcriptionFailed": "ऑडिओचे प्रतिलेखन करण्यात अयशस्वी",
-    "aUserIsKnocking": "1 वापरकर्ता तुमच्या अभ्यासक्रमात सामील होण्याची विनंती करत आहे",
     "usersAreKnocking": "{users} वापरकर्ते तुमच्या अभ्यासक्रमात सामील होण्याची विनंती करत आहेत",
     "failedToFetchTranscription": "प्रतिलेखन मिळवण्यात अयशस्वी",
     "deleteEmptySpaceDesc": "हा अभ्यासक्रम सर्व सहभागींसाठी हटवला जाईल. ही कृती पूर्ववत केली जाऊ शकत नाही.",

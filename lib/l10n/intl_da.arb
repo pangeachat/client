@@ -1191,7 +1191,6 @@
     "speakingExercisesTooltip": "Tale",
     "duration": "Varighed",
     "transcriptionFailed": "Mislykkedes med at transskribere lyd",
-    "aUserIsKnocking": "1 bruger anmoder om at deltage i dit kursus",
     "usersAreKnocking": "{users} brugere anmoder om at deltage i dit kursus",
     "failedToFetchTranscription": "Mislykkedes med at hente transskriptionen",
     "deleteEmptySpaceDesc": "Kurset vil blive slettet for alle deltagere. Denne handling kan ikke fortrydes.",
@@ -6470,10 +6469,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },

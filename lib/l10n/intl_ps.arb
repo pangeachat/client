@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "خبرې کول",
     "duration": "موده",
     "transcriptionFailed": "د آډیو لیکلو کې پاتې راغلی",
-    "aUserIsKnocking": "1 کاروونکی ستاسو کورس ته د ګډون غوښتنه کوي",
     "usersAreKnocking": "{users} کاروونکي ستاسو کورس ته د ګډون غوښتنه کوي",
     "failedToFetchTranscription": "د لیکلو په ترلاسه کولو کې پاتې راغلی",
     "deleteEmptySpaceDesc": "کورس به د ټولو ګډون کونکو لپاره حذف شي. دا عمل بیرته نشي اخیستل کیدی.",

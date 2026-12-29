@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Kōrero",
     "duration": "Roa",
     "transcriptionFailed": "I rahua te tuhi i te oro",
-    "aUserIsKnocking": "1 kaiwhakamahi e tono ana kia uru mai ki tō akoranga",
     "usersAreKnocking": "{users} ngā kaiwhakamahi e tono ana kia uru mai ki tō akoranga",
     "failedToFetchTranscription": "I rahua te tiki i te tuhi",
     "deleteEmptySpaceDesc": "Ka mukua te akoranga mō ngā kaiuru katoa. Kāore e taea te whakahoki i tēnei mahi.",

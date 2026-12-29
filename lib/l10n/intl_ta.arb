@@ -3310,7 +3310,6 @@
     "speakingExercisesTooltip": "பேசுதல்",
     "duration": "காலம்",
     "transcriptionFailed": "ஒலி உரைமாற்றம் தோல்வியுற்றது",
-    "aUserIsKnocking": "1 பயனர் உங்கள் பாடத்திட்டத்தில் சேர விரும்புகிறார்",
     "usersAreKnocking": "{users} பயனர்கள் உங்கள் பாடத்துக்கு சேர வேண்டுமென கேட்டு வருகின்றனர்",
     "failedToFetchTranscription": "பதிவை பெற முடியவில்லை",
     "deleteEmptySpaceDesc": "பாடத்திலுள்ள அனைத்து பங்கேற்பாளர்களுக்கும் இது நீக்கப்படும். இந்த நடவடிக்கை திரும்ப முடியாது.",
@@ -5658,10 +5657,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },

@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Ho bua",
     "duration": "Nako",
     "transcriptionFailed": "Ho hloleha ho ngola modumo",
-    "aUserIsKnocking": "Mosebedisi a le 1 o kopa ho kena thupelong ya hao",
     "usersAreKnocking": "Basebedisi ba {users} ba kopa ho kena thupelong ya hao",
     "failedToFetchTranscription": "Ho hloleha ho fumana sengolwa",
     "deleteEmptySpaceDesc": "Thupelo e tla hlakolwa ho bankakarolo bohle. Ketsahalo ena e ke ke ya fetolwa.",

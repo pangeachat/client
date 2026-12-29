@@ -187,16 +187,22 @@ class CourseNumberStore extends ChangeNotifier {
               (needsRead(c) || !_memberListsLoaded.contains(c)),
         ),
         (course) async {
+          // Pings first, and counted course by course: they are on the
+          // device, and must not wait on a member list the server is slow
+          // to send or fails to send.
+          if (needsRead(course)) {
+            await _readPings(course);
+            _recount();
+          }
           if (!_memberListsLoaded.contains(course)) {
             await course.loadMemberList();
             _memberListsLoaded.add(course);
           }
           _joinRequests[course.id] = course.knockingUsers.length;
-          await _readPings(course);
+          _recount();
         },
         retry,
       );
-      _recount();
 
       // Once per room: after it, a new request reaches memory with the
       // update that brings it.

@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "කථා කිරීම",
     "duration": "කාලය",
     "transcriptionFailed": "ශ්‍රව්‍ය පිටපත් කිරීම අසාර්ථක විය",
-    "aUserIsKnocking": "1 පරිශීලකයෙක් ඔබේ පාඨමාලාවට සම්බන්ධ වීමට ඉල්ලයි",
     "usersAreKnocking": "{users} පරිශීලකයින් ඔබේ පාඨමාලාවට සම්බන්ධ වීමට ඉල්ලයි",
     "failedToFetchTranscription": "පිටපත් කිරීම ලබා ගැනීමට අසමත් විය",
     "deleteEmptySpaceDesc": "පාඨමාලාව සියලුම සහභාගිවන්නන් සඳහා මකා දමනු ඇත. මෙම ක්‍රියාව අහෝසි කළ නොහැක.",

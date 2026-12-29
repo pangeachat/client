@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Danışıq",
     "duration": "Müddət",
     "transcriptionFailed": "Səsin transkripsiyası baş tutmadı",
-    "aUserIsKnocking": "1 istifadəçi kursunuza qoşulmaq üçün sorğu göndərir",
     "usersAreKnocking": "{users} istifadəçi kursunuza qoşulmaq üçün sorğu göndərir",
     "failedToFetchTranscription": "Transkripsiyanı əldə etmək mümkün olmadı",
     "deleteEmptySpaceDesc": "Kurs bütün iştirakçılar üçün silinəcək. Bu əməliyyat geri qaytarıla bilməz.",

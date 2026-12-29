@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Labhairt",
     "duration": "Faid",
     "transcriptionFailed": "Dh'fhàillig tar-sgrìobhadh claisneachd",
-    "aUserIsKnocking": "Tha 1 neach-cleachdaidh ag iarraidh a dhol a-steach don chùrsa agad",
     "usersAreKnocking": "Tha {users} luchd-cleachdaidh ag iarraidh a dhol a-steach don chùrsa agad",
     "failedToFetchTranscription": "Dh'fhàillig tar-sgrìobhadh a tharraing",
     "deleteEmptySpaceDesc": "Thèid an cùrsa a sguabadh às airson gach com-pàirtiche. Chan urrainnear an gnìomh seo a chur air ais.",

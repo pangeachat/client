@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Tautala",
     "duration": "Umi",
     "transcriptionFailed": "Ua le mafai ona tusia le leo",
-    "aUserIsKnocking": "1 tagata fa'aaoga o lo'o talosaga e auai i lau vasega",
     "usersAreKnocking": "{users} tagata fa'aaoga o lo'o talosaga e auai i lau vasega",
     "failedToFetchTranscription": "Ua le mafai ona aumai le tusitusiga",
     "deleteEmptySpaceDesc": "O le vasega o le a tapeina mo tagata auai uma. E le mafai ona toe fa'afo'i lenei gaioiga.",

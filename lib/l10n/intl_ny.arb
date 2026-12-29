@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Kulankhula",
     "duration": "Nthawi",
     "transcriptionFailed": "Kulephera kulemba mawu",
-    "aUserIsKnocking": "Wogwiritsa ntchito 1 akupempha kuti alowe nawo maphunziro anu",
     "usersAreKnocking": "Ogwiritsa ntchito {users} akupempha kuti alowe nawo maphunziro anu",
     "failedToFetchTranscription": "Kulephera kutenga mawu",
     "deleteEmptySpaceDesc": "Maphunzirowa adzachotsedwa kwa onse otenga nawo mbali. Izi sizingasinthidwe.",

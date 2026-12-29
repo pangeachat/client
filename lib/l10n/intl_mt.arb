@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Tkellem",
     "duration": "Tul",
     "transcriptionFailed": "It-traskrizzjoni tal-awdjo falliet",
-    "aUserIsKnocking": "Utent 1 qed jitlob biex jingħaqad mal-kors tiegħek",
     "usersAreKnocking": "{users} utenti qed jitolbu biex jingħaqdu mal-kors tiegħek",
     "failedToFetchTranscription": "Falli biex iġib it-traskrizzjoni",
     "deleteEmptySpaceDesc": "Il-kors jitħassar għall-parteċipanti kollha. Din l-azzjoni ma tistax titneħħa.",

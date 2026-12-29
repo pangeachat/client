@@ -2591,7 +2591,6 @@
     "speakingExercisesTooltip": "Говор",
     "duration": "Трајање",
     "transcriptionFailed": "Претварање аудио записа није успело",
-    "aUserIsKnocking": "1 корисник тражи да се придружи вашем курсу",
     "usersAreKnocking": "{users} корисника тражи да се придружи вашем курсу",
     "failedToFetchTranscription": "Учитавање транскрипције није успело",
     "deleteEmptySpaceDesc": "Курс ће бити избрисан за све учеснике. Ова акција се не може опозвати.",
@@ -6499,10 +6498,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
