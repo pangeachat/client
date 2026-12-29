@@ -255,6 +255,10 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView>
                                                           focused,
                                                     ),
                                                 child: AnimatedOpacity(
+                                                  // Hidden from sight only: a screen
+                                                  // reader and the keyboard still
+                                                  // reach the button.
+                                                  alwaysIncludeSemantics: true,
                                                   opacity: _showPlayButton
                                                       ? 1.0
                                                       : 0.0,
@@ -402,12 +406,12 @@ class _LoginCarousel extends StatelessWidget {
 
   /// The wide layout's headline: one line, and the gap between it and the
   /// image above.
-  static const double wideHeadlineHeight = 30.0;
+  static const double _wideHeadlineHeight = 30.0;
   static const double _wideHeadlineGap = 24.0;
 
   /// Wide slides cap at the width where FluffyThemes switches to column mode,
   /// so this screen changes character at the same width as the rest of the app.
-  static const double wideSlideMaxWidth =
+  static const double _wideSlideMaxWidth =
       FluffyThemes.columnWidth * 2 + FluffyThemes.navRailWidth;
 
   static const Duration _autoPlayInterval = Duration(seconds: 8);
@@ -429,7 +433,7 @@ class _LoginCarousel extends StatelessWidget {
   static Size _wideSlideSize(double width, double height) {
     final carouselWidth = math.min(width, height * _wideAspectRatio);
     return Size(
-      math.min(carouselWidth, wideSlideMaxWidth),
+      math.min(carouselWidth, _wideSlideMaxWidth),
       math.min(height, carouselWidth / _wideAspectRatio),
     );
   }
@@ -437,50 +441,84 @@ class _LoginCarousel extends StatelessWidget {
   /// The width of the picture in a wide slide of [slide] size.
   static double _wideArtWidth(Size slide) => math.min(
     slide.width,
-    math.max(0.0, slide.height - _wideHeadlineGap - wideHeadlineHeight) *
+    math.max(0.0, slide.height - _wideHeadlineGap - _wideHeadlineHeight) *
         _wideArtAspectRatio,
   );
 
-  /// How far above the carousel's bottom edge the pause button sits: level
-  /// with the headline under a wide slide, and just under a narrow slide,
-  /// whose picture reaches the bottom.
+  /// The room the pause button takes at the end of a wide slide's headline
+  /// line, in a carousel given [width] by [height].
+  static double _wideHeadlineInsetFor(double width, double height) {
+    final slide = _wideSlideSize(width, height);
+    final artWidth = _wideArtWidth(slide);
+    return (slide.width - artWidth) / 2 +
+        artWidth * _wideArtMargin +
+        WelcomeCarouselPlayButton.size +
+        _playButtonInset;
+  }
+
+  /// Whether the pause button sits at the end of the headline's line. It
+  /// does under a wide slide with room for it. Under a narrow slide, whose
+  /// picture reaches the bottom, and under a wide slide so small that the
+  /// button would take over half the headline's line, it sits at the end of
+  /// the row of dots instead.
+  static bool _playButtonBesideHeadline({
+    required bool isMobile,
+    required double width,
+    required double height,
+  }) =>
+      !isMobile &&
+      _wideHeadlineInsetFor(width, height) <=
+          _wideSlideSize(width, height).width / 4;
+
+  /// How far above the carousel's bottom edge the pause button sits.
   static double playButtonBottom({
     required bool isMobile,
     required double width,
     required double height,
   }) {
     const size = WelcomeCarouselPlayButton.size;
-    if (isMobile) return -(WelcomeCarouselControls.height + size) / 2;
+    if (!_playButtonBesideHeadline(
+      isMobile: isMobile,
+      width: width,
+      height: height,
+    )) {
+      return -(WelcomeCarouselControls.height + size) / 2;
+    }
     final slide = _wideSlideSize(width, height);
-    return (height - slide.height) / 2 + (wideHeadlineHeight - size) / 2;
+    return (height - slide.height) / 2 + (_wideHeadlineHeight - size) / 2;
   }
 
-  /// How far in from the carousel's end edge the pause button sits: under
-  /// the end edge of a wide slide's pictured card.
+  /// How far in from the carousel's end edge the pause button sits: beside
+  /// the headline, under the end edge of the slide's pictured card.
   static double playButtonEnd({
     required bool isMobile,
     required double width,
     required double height,
   }) {
-    if (isMobile) return _playButtonInset;
+    if (!_playButtonBesideHeadline(
+      isMobile: isMobile,
+      width: width,
+      height: height,
+    )) {
+      // At the end of the slide, which is the window's end in the narrow
+      // layout.
+      final slideWidth = isMobile ? width : _wideSlideSize(width, height).width;
+      return (width - slideWidth) / 2 + _playButtonInset;
+    }
     final artWidth = _wideArtWidth(_wideSlideSize(width, height));
     return (width - artWidth) / 2 + artWidth * _wideArtMargin;
   }
 
-  /// The room the pause button takes at the end of a wide slide's headline
-  /// line, kept clear at both ends so the headline stays centred. It never
-  /// takes more than half the line, however small the slide.
-  double get _wideHeadlineInset {
-    final slide = _wideSlideSize(width, maxHeight);
-    final artWidth = _wideArtWidth(slide);
-    return math.min(
-      slide.width / 4,
-      (slide.width - artWidth) / 2 +
-          artWidth * _wideArtMargin +
-          WelcomeCarouselPlayButton.size +
-          _playButtonInset,
-    );
-  }
+  /// Kept clear at both ends of a wide slide's headline line, so the
+  /// headline stays centred and wraps before it reaches the pause button.
+  double get _wideHeadlineInset =>
+      _playButtonBesideHeadline(
+        isMobile: isMobile,
+        width: width,
+        height: maxHeight,
+      )
+      ? _wideHeadlineInsetFor(width, maxHeight)
+      : 0.0;
 
   final bool isMobile;
 
@@ -590,7 +628,7 @@ class _LoginCarousel extends StatelessWidget {
       items: imageUrls
           .mapIndexed(
             (index, imageUrl) => ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: wideSlideMaxWidth),
+              constraints: const BoxConstraints(maxWidth: _wideSlideMaxWidth),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -611,9 +649,9 @@ class _LoginCarousel extends StatelessWidget {
                   // no headline, keeps its image aligned with the others.
                   ConstrainedBox(
                     constraints: BoxConstraints(
-                      minHeight: wideHeadlineHeight,
+                      minHeight: _wideHeadlineHeight,
                       maxHeight: math.max(
-                        wideHeadlineHeight,
+                        _wideHeadlineHeight,
                         maxHeight - _wideHeadlineGap,
                       ),
                     ),

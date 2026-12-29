@@ -137,6 +137,25 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
   }
 
+  // A wide slide this small has no room beside its headline: the button
+  // would take over half the line and the headline would wrap under it.
+  for (final window in const [Size(640.0, 400.0), Size(1280.0, 400.0)]) {
+    testWidgets('in a small wide window of $window the pause button sits '
+        'with the dots, clear of the headline', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pumpWelcome(tester, window);
+      await waitOneInterval(tester);
+      final place = tester.getRect(playButton());
+      final headline = tester.getRect(find.text(secondHeadline).first);
+      expect(place.center.dy, moreOrLessEquals(tester.getCenter(dot(1)).dy));
+      expect(place.left, greaterThan(tester.getRect(dot(6)).right));
+      expect(place.right, lessThanOrEqualTo(window.width));
+      expect(place.overlaps(headline), isFalse);
+      await unmount(tester);
+      semantics.dispose();
+    });
+  }
+
   for (final MapEntry(key: layout, value: window) in windows.entries) {
     group(layout, () {
       testWidgets('the pause button stops the slides and starts them again', (
@@ -365,10 +384,9 @@ void main() {
         await pumpWelcome(tester, window);
         final mouse = await connectMouse(tester);
         expect(playButtonShows(tester), isFalse);
-        expect(
-          tester.getSemantics(pause()),
-          isSemantics(isButton: true, hasTapAction: true),
-        );
+        // Read from the live semantics tree: a hidden widget keeps a stale
+        // node that a widget finder would still return.
+        expect(find.semantics.byLabel('Pause slides'), findsOne);
 
         await moveMouse(tester, mouse, tester.getCenter(find.byType(PageView)));
         expect(playButtonShows(tester), isTrue);
