@@ -273,6 +273,134 @@ void main() {
     expect(store.numberOf(pinged), 1);
   });
 
+  group('a course as the device stores it', () {
+    MatrixEvent stored(
+      String id,
+      String type,
+      Map<String, Object?> content, {
+      String? stateKey,
+      String? senderId,
+      int day = 1,
+    }) => MatrixEvent(
+      eventId: '\$$id$testCounter:x',
+      type: type,
+      content: content,
+      stateKey: stateKey,
+      senderId: senderId ?? client.userID!,
+      originServerTs: DateTime.utc(2026, 1, day),
+    );
+
+    Map<String, Object?> powerLevels(int own) => {
+      'users': {client.userID!: own},
+    };
+
+    /// A course of one member, its admin, with a request to join that is in
+    /// the stored state and not among the recent messages.
+    Future<Room> storedCourseWithRequest() async {
+      final id = '!stored$testCounter:x';
+      await client.handleSync(
+        SyncUpdate(
+          nextBatch: 'stored$testCounter',
+          rooms: RoomsUpdate(
+            join: {
+              id: JoinedRoomUpdate(
+                summary: RoomSummary.fromJson({
+                  'm.joined_member_count': 1,
+                  'm.invited_member_count': 0,
+                }),
+                state: [
+                  stored('create', EventTypes.RoomCreate, {
+                    'type': RoomCreationTypes.mSpace,
+                  }, stateKey: ''),
+                  stored(
+                    'power',
+                    EventTypes.RoomPowerLevels,
+                    powerLevels(SpaceConstants.powerLevelOfAdmin),
+                    stateKey: '',
+                  ),
+                  stored('me', EventTypes.RoomMember, {
+                    'membership': 'join',
+                  }, stateKey: client.userID!),
+                  stored(
+                    'knock',
+                    EventTypes.RoomMember,
+                    {'membership': 'knock'},
+                    stateKey: '@asking:x.org',
+                    senderId: '@asking:x.org',
+                  ),
+                ],
+                timeline: TimelineUpdate(
+                  events: [
+                    stored('hi', EventTypes.Message, {
+                      'msgtype': MessageTypes.Text,
+                      'body': 'hi',
+                    }),
+                  ],
+                ),
+              ),
+            },
+          ),
+        ),
+      );
+      return client.getRoomById(id)!;
+    }
+
+    test('a stored request to join is counted in a small course', () async {
+      final course = await storedCourseWithRequest();
+      await watch();
+
+      expect(store.numberOf(course), 1);
+    });
+
+    test('an admin who loses the role loses the requests', () async {
+      final course = await storedCourseWithRequest();
+      await watch();
+      expect(store.numberOf(course), 1);
+
+      await syncAndRefresh(
+        course,
+        JoinedRoomUpdate(
+          timeline: TimelineUpdate(
+            events: [
+              stored(
+                'demoted',
+                EventTypes.RoomPowerLevels,
+                powerLevels(0),
+                stateKey: '',
+                day: 2,
+              ),
+            ],
+          ),
+        ),
+      );
+
+      expect(store.numberOf(course), 0);
+    });
+  });
+
+  test('a ping read that fails keeps the number it had', () async {
+    final pinged = course('!unreadable$testCounter:x');
+    await watch();
+    await pingArrives(pinged, '!a:x', day: 2);
+    expect(store.numberOf(pinged), 1);
+
+    // The read marker names an event the device does not hold and the fake
+    // server cannot give.
+    await syncAndRefresh(
+      pinged,
+      JoinedRoomUpdate(
+        accountData: [
+          BasicEvent(
+            type: 'm.fully_read',
+            content: {'event_id': '\$notOnDevice$testCounter:x'},
+          ),
+        ],
+      ),
+    );
+
+    expect(store.numberOf(pinged), 1);
+  });
+
   test('an answered request leaves the number', () async {
     final asked = course('!answered$testCounter:x');
     final analyticsId = '!analyticsAnswered$testCounter:x';

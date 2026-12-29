@@ -44,6 +44,13 @@ class CourseNumberStore extends ChangeNotifier {
   /// memory once it has.
   final Set<String> _memberListsLoaded = {};
 
+  /// How long a room whose read failed waits before it is read again.
+  @visibleForTesting
+  static Duration retryDelay = const Duration(seconds: 30);
+
+  /// Per room whose read failed, when it may be read again.
+  final Map<String, DateTime> _retryAt = {};
+
   /// Rooms to read at the next refresh: those changed since the last one and
   /// those whose read failed in it. Null until the first refresh, which reads
   /// every room.
@@ -74,6 +81,7 @@ class CourseNumberStore extends ChangeNotifier {
   void _start() {
     _roomIdsToRead = null;
     _joinRequests.clear();
+    _retryAt.clear();
     final roomUpdates = _client.onSync.stream.where((s) => s.hasRoomUpdate);
     _changesSubscription = roomUpdates.listen(
       (update) => _roomIdsToRead?.addAll(update.rooms?.join?.keys ?? const []),
@@ -127,11 +135,39 @@ class CourseNumberStore extends ChangeNotifier {
       }
       _memberListsLoaded.removeWhere((id) => !joinedIds.contains(id));
 
-      // Pings first: a ping matters for minutes, and the lists below can
-      // each wait on the server.
-      for (final course in joined.where(needsRead)) {
-        _unreadPings[course.id] = (await course.unreadCoursePingEvents).length;
-      }
+      // Whether the learner runs a course is only known once its stored
+      // state is in memory.
+      await _readEach(
+        joined.where((c) => c.partial),
+        (course) => course.postLoad(),
+        retry,
+      );
+
+      // A learner's courses before the ones they run: a ping matters for
+      // minutes, and an admin course's member list can wait on the server.
+      await _readEach(
+        joined.where((c) => !c.isRoomAdmin && needsRead(c)),
+        _readPings,
+        retry,
+      );
+      _recount();
+
+      await _readEach(
+        joined.where(
+          (c) =>
+              c.isRoomAdmin &&
+              (needsRead(c) || !_memberListsLoaded.contains(c.id)),
+        ),
+        (course) async {
+          if (!_memberListsLoaded.contains(course.id)) {
+            await _loadMemberList(course);
+            _memberListsLoaded.add(course.id);
+          }
+          _joinRequests[course.id] = course.knockingUsers.length;
+          await _readPings(course);
+        },
+        retry,
+      );
       _recount();
 
       await _readEach(
@@ -139,43 +175,61 @@ class CourseNumberStore extends ChangeNotifier {
         (analyticsRoom) => analyticsRoom.loadAnalyticsRequests(),
         retry,
       );
-      await _readEach(
-        joined.where(
-          (course) =>
-              course.isRoomAdmin &&
-              (needsRead(course) || !_memberListsLoaded.contains(course.id)),
-        ),
-        (course) async {
-          if (!_memberListsLoaded.contains(course.id)) {
-            await course.requestParticipants(
-              [Membership.join, Membership.invite, Membership.knock],
-              false,
-              true,
-            );
-            _memberListsLoaded.add(course.id);
-          }
-          _joinRequests[course.id] = course.knockingUsers.length;
-        },
-        retry,
-      );
       _recount();
     } while (_refreshAgain && hasListeners);
   }
 
+  /// Brings every member of [course] into memory, the people asking to join
+  /// among them. The stored members are read here and not left to the SDK:
+  /// it reads them only while the list of joined and invited members looks
+  /// short, so in a small course it never reads a stored request.
+  Future<void> _loadMemberList(Room course) async {
+    for (final member in await _client.database.getUsers(course)) {
+      course.setState(member);
+    }
+    await course.requestParticipants(
+      [Membership.join, Membership.invite, Membership.knock],
+      false,
+      true,
+    );
+  }
+
+  Future<void> _readPings(Room course) async {
+    _unreadPings[course.id] =
+        (await course.loadUnreadCoursePingEvents()).length;
+  }
+
   /// Runs [read] on each of [rooms]. One room's failure leaves the others'
-  /// reads alone, and puts that room in [retry] for the next refresh.
+  /// reads alone, and puts that room in [retry] for a later refresh.
   Future<void> _readEach(
     Iterable<Room> rooms,
     Future<void> Function(Room room) read,
     Set<String> retry,
   ) async {
+    final now = DateTime.now();
     for (final room in rooms.toList()) {
+      final retryAt = _retryAt[room.id];
+      if (retryAt != null && now.isBefore(retryAt)) {
+        retry.add(room.id);
+        continue;
+      }
       try {
         await read(room);
+        _retryAt.remove(room.id);
       } catch (e, s) {
-        // Its part of the number stays as it was until then.
+        // Its part of the number stays as it was until then. A server that
+        // is refusing requests is not asked again at once, and a room that
+        // keeps failing is reported once.
         retry.add(room.id);
-        ErrorHandler.logError(e: e, s: s, data: {'roomId': room.id});
+        _retryAt[room.id] = DateTime.now().add(retryDelay);
+        unawaited(
+          ErrorHandler.logErrorOnce(
+            key: 'course-number-read-${room.id}',
+            e: e,
+            s: s,
+            data: {'roomId': room.id},
+          ),
+        );
       }
     }
   }
@@ -197,7 +251,8 @@ class CourseNumberStore extends ChangeNotifier {
         else if (course.membership == Membership.join)
           course.id:
               (_unreadPings[course.id] ?? 0) +
-              (_joinRequests[course.id] ?? 0) +
+              // Only an admin can answer a request to join.
+              (course.isRoomAdmin ? _joinRequests[course.id] ?? 0 : 0) +
               course.analyticsRequestsAmong(analyticsRooms).length,
     };
   }

@@ -13,27 +13,11 @@ extension CoursePingRoomExtension on Room {
 
   /// The unread pings from coursemates, newest first, one per pinged session:
   /// a second ping for the same session is the same seat still waiting.
+  /// Empty when the read fails, which is reported; a caller that must tell a
+  /// failure from "none" calls [loadUnreadCoursePingEvents].
   Future<List<Event>> get unreadCoursePingEvents async {
     try {
-      final timeline = await getTimeline();
-      // A learner's own ping must not notify them (#8610) — the badges this
-      // feeds exist to draw OTHER coursemates to the session.
-      final coursePings = timeline.events.where(
-        (e) => e.isCoursePing && e.senderId != client.userID,
-      );
-      if (coursePings.isEmpty) return const [];
-
-      final lastRead = fullyRead;
-      final readEvent = lastRead.isEmpty ? null : await getEventById(lastRead);
-      final sessionIds = <String?>{};
-      return coursePings
-          .where(
-            (ping) =>
-                readEvent == null ||
-                ping.originServerTs.isAfter(readEvent.originServerTs),
-          )
-          .where((ping) => sessionIds.add(ping.coursePingSessionRoomId))
-          .toList();
+      return await loadUnreadCoursePingEvents();
     } catch (e, s) {
       // The badge stays off, but a read that failed is not "no unread ping".
       // Once per session: every course tile and badge rebuild reads this.
@@ -47,6 +31,29 @@ extension CoursePingRoomExtension on Room {
       );
       return const [];
     }
+  }
+
+  /// [unreadCoursePingEvents], throwing when the read fails.
+  Future<List<Event>> loadUnreadCoursePingEvents() async {
+    final timeline = await getTimeline();
+    // A learner's own ping must not notify them (#8610) — the badges this
+    // feeds exist to draw OTHER coursemates to the session.
+    final coursePings = timeline.events.where(
+      (e) => e.isCoursePing && e.senderId != client.userID,
+    );
+    if (coursePings.isEmpty) return const [];
+
+    final lastRead = fullyRead;
+    final readEvent = lastRead.isEmpty ? null : await getEventById(lastRead);
+    final sessionIds = <String?>{};
+    return coursePings
+        .where(
+          (ping) =>
+              readEvent == null ||
+              ping.originServerTs.isAfter(readEvent.originServerTs),
+        )
+        .where((ping) => sessionIds.add(ping.coursePingSessionRoomId))
+        .toList();
   }
 
   Future<void> sendActivityPing(
