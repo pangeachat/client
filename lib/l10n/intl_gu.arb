@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-28 13:37:29.655605",
+    "@@last_modified": "2026-12-28 16:08:04.199936",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "શીખવું",
     "showMore": "વધુ બતાવો",
     "showLess": "ઓછું બતાવો",
-    "countNewMessages": "{count, plural, =1{1 નવો સંદેશ} other{{count} નવા સંદેશા}}",
-    "markAllRead": "બધા વાંચેલા તરીકે ચિહ્નિત કરો",
-    "usersAreTryingToJoinCourse": "વપરાશકર્તાઓ તમારા કોર્સમાં જોડાવાનો પ્રયાસ કરી રહ્યા છે",
-    "denyAllUsers": "બધા વપરાશકર્તાઓને નકારો",
-    "denyAllKnocksDescription": "આ વપરાશકર્તાઓને કોર્સમાંથી નકારવામાં આવશે. તેઓ કોઈપણ સમયે ફરીથી જોડાવાનો પ્રયાસ કરી શકે છે.",
     "courseNameHint": "કોર્સનું નામ",
     "typeCourseCodeToConfirm": "પુષ્ટિ કરવા માટે, નીચે કોર્સ કોડ {code} લખો.",
     "typeCourseNameToConfirm": "પુષ્ટિ કરવા માટે, નીચે કોર્સનું નામ {name} લખો.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Pangea Chat નો ઉપયોગ કરવા માટે તમારા ફોનને સીધો કરો",
     "protectedNowManages": "{course} હવે તમારું એકાઉન્ટ મેનેજ કરે છે",
     "protectedNowManagesWho": "{teacher} એ તેને સુરક્ષિત કોર્સ બનાવ્યો છે. તેના શિક્ષકો નક્કી કરે છે કે તમે કોર્સની બહાર શું કરી શકો છો, અને ફક્ત તેઓ જ તમને ગ્રેજ્યુએટ કરી શકે છે.",
-    "protectedAlsoManagedBy": "તમારું એકાઉન્ટ {courses} દ્વારા પણ મેનેજ કરવામાં આવે છે. જ્યાં તેમની સેટિંગ્સ અલગ હોય, ત્યાં વધુ કડક સેટિંગ લાગુ પડે છે."
+    "protectedAlsoManagedBy": "તમારું એકાઉન્ટ {courses} દ્વારા પણ મેનેજ કરવામાં આવે છે. જ્યાં તેમની સેટિંગ્સ અલગ હોય, ત્યાં વધુ કડક સેટિંગ લાગુ પડે છે.",
+    "reviewRequest": "જુઓ"
 }

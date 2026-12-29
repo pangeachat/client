@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 13:37:28.478647",
+    "@@last_modified": "2026-12-28 16:08:03.088920",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10362,11 +10362,6 @@
     "courseSectionLearning": "Lernado",
     "showMore": "Montri pli",
     "showLess": "Montri malpli",
-    "countNewMessages": "{count, plural, =1{1 nova mesaĝo} other{{count} novaj mesaĝoj}}",
-    "markAllRead": "Marki ĉion kiel legitan",
-    "usersAreTryingToJoinCourse": "Uzantoj provas aliĝi al via kurso",
-    "denyAllUsers": "Malakcepti ĉiujn uzantojn",
-    "denyAllKnocksDescription": "Ĉi tiuj uzantoj estos malakceptitaj de la kurso. Ili rajtas provi aliĝi denove iam ajn.",
     "courseNameHint": "Nomo de kurso",
     "typeCourseCodeToConfirm": "Por konfirmi, tajpu la kurskodon {code} ĉi-sube.",
     "typeCourseNameToConfirm": "Por konfirmi, tajpu la kursnomon {name} ĉi-sube.",
@@ -11036,5 +11031,6 @@
     "turnPhoneUpright": "Turnu vian telefonon vertikale por uzi Pangea Chat",
     "protectedNowManages": "{course} nun administras vian konton",
     "protectedNowManagesWho": "{teacher} faris ĝin Protektita kurso. Ĝiaj instruistoj decidas kion vi povas fari ekster la kurso, kaj nur ili povas diplomi vin.",
-    "protectedAlsoManagedBy": "Via konto estas ankaŭ administrata de {courses}. Kie iliaj agordoj malsamas, la pli strikta aplikiĝas."
+    "protectedAlsoManagedBy": "Via konto estas ankaŭ administrata de {courses}. Kie iliaj agordoj malsamas, la pli strikta aplikiĝas.",
+    "reviewRequest": "Ekzameni"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 13:37:30.464017",
+    "@@last_modified": "2026-12-28 16:08:04.259682",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10331,11 +10331,6 @@
     "courseSectionLearning": "לומד",
     "showMore": "הצג עוד",
     "showLess": "הצג פחות",
-    "countNewMessages": "{count, plural, =1{הודעה חדשה אחת} other{{count} הודעות חדשות}}",
-    "markAllRead": "סמן הכל כנקרא",
-    "usersAreTryingToJoinCourse": "משתמשים מנסים להצטרף לקורס שלך",
-    "denyAllUsers": "דחה את כל המשתמשים",
-    "denyAllKnocksDescription": "משתמשים אלה יידחו מהקורס. הם עשויים לנסות להצטרף שוב בכל עת.",
     "courseNameHint": "שם הקורס",
     "typeCourseCodeToConfirm": "כדי לאשר, הקלד את קוד הקורס {code} למטה.",
     "typeCourseNameToConfirm": "כדי לאשר, הקלד את שם הקורס {name} למטה.",
@@ -11005,5 +11000,6 @@
     "turnPhoneUpright": "החזיקו את הטלפון במצב אנכי כדי להשתמש ב-Pangea Chat",
     "protectedNowManages": "{course} מנהל/ת כעת את חשבונך",
     "protectedNowManagesWho": "{teacher} הפך/ה אותו לקורס מוגן. המורים שלו מחליטים מה תוכל/י לעשות מחוץ לקורס, ורק הם יכולים לסיים את לימודיך.",
-    "protectedAlsoManagedBy": "חשבונך מנוהל גם על ידי {courses}. במקרה של הגדרות שונות, ההגדרה המחמירה יותר היא הקובעת."
+    "protectedAlsoManagedBy": "חשבונך מנוהל גם על ידי {courses}. במקרה של הגדרות שונות, ההגדרה המחמירה יותר היא הקובעת.",
+    "reviewRequest": "הצג"
 }

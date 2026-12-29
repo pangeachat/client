@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-28 13:37:38.126618",
+    "@@last_modified": "2026-12-28 16:08:10.227380",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Kudzidza",
     "showMore": "Ratidza zvimwe",
     "showLess": "Ratidza zvishoma",
-    "countNewMessages": "{count, plural, =1{1 meseji itsva} other{{count} meseji itsva}}",
-    "markAllRead": "Maka zvese sekuverengwa",
-    "usersAreTryingToJoinCourse": "Vashandisi vari kuedza kujoina kosi yako",
-    "denyAllUsers": "Ramba vashandisi vese",
-    "denyAllKnocksDescription": "Vashandisi ava vacharambwa kubva kukosi. Vanogona kuedza kujoina zvakare chero nguva.",
     "courseNameHint": "Zita rechikoro",
     "typeCourseCodeToConfirm": "Kuti usimbise, nyora kodhi yechikoro {code} pazasi.",
     "typeCourseNameToConfirm": "Kuti usimbise, nyora zita rechikoro {name} pazasi.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Dzosera foni yako yakatwasuka kuti ushandise Pangea Chat",
     "protectedNowManages": "{course} yava kutungamira account yako",
     "protectedNowManagesWho": "{teacher} akaiita kosi Yakachengetedzwa. Vadzidzisi vayo vanosarudza zvaungaite kunze kwekosi, uye ivo chete ndivo vanogona kukupedza kosi.",
-    "protectedAlsoManagedBy": "Account yako inotungamirirwawo ne {courses}. Kana zvigadziriso zvavo zvakasiyana, chakasimba ndicho chinoshanda."
+    "protectedAlsoManagedBy": "Account yako inotungamirirwawo ne {courses}. Kana zvigadziriso zvavo zvakasiyana, chakasimba ndicho chinoshanda.",
+    "reviewRequest": "Tarisa"
 }

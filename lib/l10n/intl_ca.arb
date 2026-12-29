@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 13:37:27.447868",
+    "@@last_modified": "2026-12-28 16:08:02.846573",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -9550,11 +9550,6 @@
     "courseSectionLearning": "Aprenentatge",
     "showMore": "Mostra més",
     "showLess": "Mostra menys",
-    "countNewMessages": "{count, plural, =1{1 missatge nou} other{{count} missatges nous}}",
-    "markAllRead": "Marca-ho tot com a llegit",
-    "usersAreTryingToJoinCourse": "Els usuaris estan intentant unir-se al teu curs",
-    "denyAllUsers": "Denegar tots els usuaris",
-    "denyAllKnocksDescription": "Aquests usuaris seran rebutjats del curs. Poden intentar unir-se de nou en qualsevol moment.",
     "courseNameHint": "Nom del curs",
     "typeCourseCodeToConfirm": "Per confirmar, escriu el codi del curs {code} a continuació.",
     "typeCourseNameToConfirm": "Per confirmar, escriu el nom del curs {name} a continuació.",
@@ -10224,5 +10219,6 @@
     "turnPhoneUpright": "Posa el telèfon en vertical per utilitzar Pangea Chat",
     "protectedNowManages": "{course} ara gestiona el teu compte",
     "protectedNowManagesWho": "{teacher} l'ha convertit en un curs protegit. Els seus professors decideixen què pots fer fora del curs, i només ells et poden graduar.",
-    "protectedAlsoManagedBy": "El teu compte també és gestionat per {courses}. Quan les seves configuracions difereixen, s'aplica la més estricta."
+    "protectedAlsoManagedBy": "El teu compte també és gestionat per {courses}. Quan les seves configuracions difereixen, s'aplica la més estricta.",
+    "reviewRequest": "Revisa"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-28 13:37:35.259314",
+    "@@last_modified": "2026-12-28 16:08:08.222881",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Сурах",
     "showMore": "Илүү ихийг харах",
     "showLess": "Бага харах",
-    "countNewMessages": "{count, plural, =1{1 шинэ мессеж} other{{count} шинэ мессеж}}",
-    "markAllRead": "Бүгдийг уншсан гэж тэмдэглэх",
-    "usersAreTryingToJoinCourse": "Хэрэглэгчид таны хичээлд нэгдэхийг оролдож байна",
-    "denyAllUsers": "Бүх хэрэглэгчдийг татгалзах",
-    "denyAllKnocksDescription": "Эдгээр хэрэглэгчдийг хичээлээс хасна. Тэд хүссэн үедээ дахин нэгдэхийг оролдож болно.",
     "courseNameHint": "Хичээлийн нэр",
     "typeCourseCodeToConfirm": "Баталгаажуулахын тулд доорх {code} хичээлийн кодыг оруулна уу.",
     "typeCourseNameToConfirm": "Баталгаажуулахын тулд доорх {name} хичээлийн нэрийг оруулна уу.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Пангеа чатыг ашиглахын тулд утсаа босоо байрлалд эргүүлнэ үү",
     "protectedNowManages": "{course} одоо таны бүртгэлийг удирдана",
     "protectedNowManagesWho": "{teacher} үүнийг Хамгаалагдсан хичээл болгосон. Хичээлийн багш нар таныг хичээлээс гадуур юу хийхийг шийддэг бөгөөд зөвхөн тэд таныг төгсгөж чадна.",
-    "protectedAlsoManagedBy": "Таны бүртгэлийг мөн {courses} удирддаг. Тэдгээрийн тохиргоо өөр байвал илүү хатуу тохиргоо хэрэгжинэ."
+    "protectedAlsoManagedBy": "Таны бүртгэлийг мөн {courses} удирддаг. Тэдгээрийн тохиргоо өөр байвал илүү хатуу тохиргоо хэрэгжинэ.",
+    "reviewRequest": "Харах"
 }

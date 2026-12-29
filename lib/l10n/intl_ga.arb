@@ -3511,7 +3511,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-28 13:37:29.894266",
+    "@@last_modified": "2026-12-28 16:08:03.962985",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -9434,11 +9434,6 @@
     "courseSectionLearning": "Foghlaim",
     "showMore": "Taispeáin níos mó",
     "showLess": "Taispeáin níos lú",
-    "countNewMessages": "{count, plural, =1{1 theachtaireacht nua} other{{count} theachtaireacht nua}}",
-    "markAllRead": "Marcáil uile mar léite",
-    "usersAreTryingToJoinCourse": "Tá úsáideoirí ag iarraidh dul isteach i do chúrsa",
-    "denyAllUsers": "Diúltaigh do gach úsáideoir",
-    "denyAllKnocksDescription": "Diúltófar do na húsáideoirí seo ón gcúrsa. Féadfaidh siad iarracht a dhéanamh dul isteach arís am ar bith.",
     "courseNameHint": "Ainm an chúrsa",
     "typeCourseCodeToConfirm": "Chun é a dhearbhú, clóscríobh an cód cúrsa {code} thíos.",
     "typeCourseNameToConfirm": "Chun é a dhearbhú, clóscríobh ainm an chúrsa {name} thíos.",
@@ -10108,5 +10103,6 @@
     "turnPhoneUpright": "Cas do ghuthán ina sheasamh chun Pangea Chat a úsáid",
     "protectedNowManages": "Bainistíonn {course} do chuntas anois",
     "protectedNowManagesWho": "Rinne {teacher} cúrsa Cosanta de. Is iad a mhúinteoirí a chinneann cad is féidir leat a dhéanamh lasmuigh den chúrsa, agus is iad amháin atá in ann tú a chéimniú.",
-    "protectedAlsoManagedBy": "Bainistíonn {courses} do chuntas freisin. I gcás ina bhfuil difríocht idir a gcuid socruithe, is é an ceann is déine a bhaineann leat."
+    "protectedAlsoManagedBy": "Bainistíonn {courses} do chuntas freisin. I gcás ina bhfuil difríocht idir a gcuid socruithe, is é an ceann is déine a bhaineann leat.",
+    "reviewRequest": "Athbhreithnigh"
 }

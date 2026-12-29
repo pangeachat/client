@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-28 13:37:26.831612",
+    "@@last_modified": "2026-12-28 16:08:02.268978",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Leer",
     "showMore": "Wys meer",
     "showLess": "Wys minder",
-    "countNewMessages": "{count, plural, =1{1 nuwe boodskap} other{{count} nuwe boodskappe}}",
-    "markAllRead": "Merk alles as gelees",
-    "usersAreTryingToJoinCourse": "Gebruikers probeer by jou kursus aansluit",
-    "denyAllUsers": "Weier alle gebruikers",
-    "denyAllKnocksDescription": "Hierdie gebruikers sal van die kursus geweier word. Hulle mag enige tyd weer probeer aansluit.",
     "courseNameHint": "Kursusnaam",
     "typeCourseCodeToConfirm": "Om te bevestig, tik die kursuskode {code} hieronder in.",
     "typeCourseNameToConfirm": "Om te bevestig, tik die kursusnaam {name} hieronder in.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Draai jou foon regop om Pangea Chat te gebruik",
     "protectedNowManages": "{course} bestuur nou jou rekening",
     "protectedNowManagesWho": "{teacher} het dit 'n Beskermde kursus gemaak. Die onderwysers besluit wat jy buite die kursus kan doen, en net hulle kan jou laat gradueer.",
-    "protectedAlsoManagedBy": "Jou rekening word ook deur {courses} bestuur. Waar hul instellings verskil, geld die strengste een."
+    "protectedAlsoManagedBy": "Jou rekening word ook deur {courses} bestuur. Waar hul instellings verskil, geld die strengste een.",
+    "reviewRequest": "Hersien"
 }

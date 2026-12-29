@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-28 13:37:31.154399",
+    "@@last_modified": "2026-12-28 16:08:04.827584",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Kawm",
     "showMore": "Qhia ntxiv",
     "showLess": "Qhia tsawg dua",
-    "countNewMessages": "{count, plural, =1{1 tsab lus tshiab} other{{count} tsab lus tshiab}}",
-    "markAllRead": "Kos tag nrho tias nyeem lawm",
-    "usersAreTryingToJoinCourse": "Cov neeg siv tab tom sim koom koj chav kawm",
-    "denyAllUsers": "Tsis kam tag nrho cov neeg siv",
-    "denyAllKnocksDescription": "Cov neeg siv no yuav raug tsis lees paub los ntawm chav kawm. Lawv yuav sim koom dua txhua lub sijhawm.",
     "courseNameHint": "Lub npe kawm",
     "typeCourseCodeToConfirm": "Txhawm rau kom paub tseeb, ntaus tus lej kawm {code} hauv qab no.",
     "typeCourseNameToConfirm": "Txhawm rau kom paub tseeb, ntaus lub npe kawm {name} hauv qab no.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Tig koj lub xov tooj ncaj nraim kom siv Pangea Chat",
     "protectedNowManages": "{course} tam sim no tswj koj tus account",
     "protectedNowManagesWho": "{teacher} tau ua rau nws yog ib chav kawm Protected. Nws cov xib fwb txiav txim siab tias koj ua dab tsi sab nraum chav kawm, thiab tsuas yog lawv thiaj li tuaj yeem ua rau koj kawm tiav.",
-    "protectedAlsoManagedBy": "Koj tus account kuj tseem raug tswj los ntawm {courses}. Qhov twg lawv cov chaw sib txawv, qhov nruj dua yuav siv."
+    "protectedAlsoManagedBy": "Koj tus account kuj tseem raug tswj los ntawm {courses}. Qhov twg lawv cov chaw sib txawv, qhov nruj dua yuav siv.",
+    "reviewRequest": "Saib"
 }

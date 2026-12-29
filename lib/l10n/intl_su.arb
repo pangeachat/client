@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-28 13:37:39.035955",
+    "@@last_modified": "2026-12-28 16:08:10.735425",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Diajar",
     "showMore": "Témbongkeun deui",
     "showLess": "Témbongkeun saeutik",
-    "countNewMessages": "{count, plural, =1{1 talatah anyar} other{{count} talatah anyar}}",
-    "markAllRead": "Tandaan sadayana parantos dibaca",
-    "usersAreTryingToJoinCourse": "Pamaké nyobian ngagabung kursus anjeun",
-    "denyAllUsers": "Tolak sadaya pamaké",
-    "denyAllKnocksDescription": "Pamaké ieu bakal ditolak ti kursus. Maranéhna tiasa nyobian ngagabung deui iraha waé.",
     "courseNameHint": "Ngaran kursus",
     "typeCourseCodeToConfirm": "Pikeun mastikeun, ketik kode kursus {code} di handap.",
     "typeCourseNameToConfirm": "Pikeun mastikeun, ketik ngaran kursus {name} di handap.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Puter telepon anjeun nangtung pikeun ngagunakeun Pangea Chat",
     "protectedNowManages": "{course} ayeuna ngatur akun anjeun",
     "protectedNowManagesWho": "{teacher} ngajadikeun ieu kursus nu Dilingungi. Guru-guruna nu nangtukeun naon nu bisa anjeun pigawé di luar kursus, sarta ngan maranéhna nu bisa ngaluluskeun anjeun.",
-    "protectedAlsoManagedBy": "Akun anjeun ogé diatur ku {courses}. Lamun setélanna béda, nu leuwih ketat nu lumaku."
+    "protectedAlsoManagedBy": "Akun anjeun ogé diatur ku {courses}. Lamun setélanna béda, nu leuwih ketat nu lumaku.",
+    "reviewRequest": "Tilik"
 }

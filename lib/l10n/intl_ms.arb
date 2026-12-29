@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-28 13:37:34.634086",
+    "@@last_modified": "2026-12-28 16:08:08.513787",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Pembelajaran",
     "showMore": "Tunjukkan lebih banyak",
     "showLess": "Tunjukkan lebih sedikit",
-    "countNewMessages": "{count, plural, =1{1 mesej baharu} other{{count} mesej baharu}}",
-    "markAllRead": "Tandakan semua sudah dibaca",
-    "usersAreTryingToJoinCourse": "Pengguna cuba menyertai kursus anda",
-    "denyAllUsers": "Tolak semua pengguna",
-    "denyAllKnocksDescription": "Pengguna ini akan ditolak daripada kursus. Mereka boleh cuba menyertai semula pada bila-bila masa.",
     "courseNameHint": "Nama kursus",
     "typeCourseCodeToConfirm": "Untuk mengesahkan, taip kod kursus {code} di bawah.",
     "typeCourseNameToConfirm": "Untuk mengesahkan, taip nama kursus {name} di bawah.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Tegakkan telefon anda untuk menggunakan Pangea Chat",
     "protectedNowManages": "{course} kini mengurus akaun anda",
     "protectedNowManagesWho": "{teacher} menjadikannya kursus Terlindung. Gurunya memutuskan apa yang boleh anda lakukan di luar kursus, dan hanya mereka yang boleh menamatkan pengajian anda.",
-    "protectedAlsoManagedBy": "Akaun anda juga diuruskan oleh {courses}. Jika tetapan mereka berbeza, yang lebih ketat akan diguna pakai."
+    "protectedAlsoManagedBy": "Akaun anda juga diuruskan oleh {courses}. Jika tetapan mereka berbeza, yang lebih ketat akan diguna pakai.",
+    "reviewRequest": "Semak"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 13:37:29.257685",
+    "@@last_modified": "2026-12-28 16:08:03.860112",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -9511,11 +9511,6 @@
     "courseSectionLearning": "یادگیری",
     "showMore": "نمایش بیشتر",
     "showLess": "نمایش کمتر",
-    "countNewMessages": "{count, plural, =1{۱ پیام جدید} other{{count} پیام جدید}}",
-    "markAllRead": "علامت‌گذاری همه به عنوان خوانده‌شده",
-    "usersAreTryingToJoinCourse": "کاربران در تلاش برای پیوستن به دوره شما هستند",
-    "denyAllUsers": "رد کردن همه کاربران",
-    "denyAllKnocksDescription": "این کاربران از دوره رد خواهند شد. آنها ممکن است در هر زمان دوباره برای پیوستن تلاش کنند.",
     "courseNameHint": "نام دوره",
     "typeCourseCodeToConfirm": "برای تأیید، کد دوره {code} را در زیر تایپ کنید.",
     "typeCourseNameToConfirm": "برای تأیید، نام دوره {name} را در زیر تایپ کنید.",
@@ -10185,5 +10180,6 @@
     "turnPhoneUpright": "برای استفاده از Pangea Chat، گوشی خود را عمودی نگه دارید",
     "protectedNowManages": "{course} اکنون حساب شما را مدیریت می‌کند",
     "protectedNowManagesWho": "{teacher} آن را به یک دوره محافظت‌شده تبدیل کرده است. معلمان آن تصمیم می‌گیرند که شما خارج از دوره چه کارهایی می‌توانید انجام دهید و فقط آن‌ها می‌توانند شما را فارغ‌التحصیل کنند.",
-    "protectedAlsoManagedBy": "حساب شما توسط {courses} نیز مدیریت می‌شود. در مواردی که تنظیمات آن‌ها متفاوت باشد، سخت‌گیرانه‌ترین تنظیمات اعمال می‌شود."
+    "protectedAlsoManagedBy": "حساب شما توسط {courses} نیز مدیریت می‌شود. در مواردی که تنظیمات آن‌ها متفاوت باشد، سخت‌گیرانه‌ترین تنظیمات اعمال می‌شود.",
+    "reviewRequest": "بررسی"
 }

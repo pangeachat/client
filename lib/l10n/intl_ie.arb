@@ -3051,7 +3051,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-28 13:37:32.394127",
+    "@@last_modified": "2026-12-28 16:08:05.010191",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10049,11 +10049,6 @@
     "courseSectionLearning": "Foghlaim",
     "showMore": "Taispeáin níos mó",
     "showLess": "Taispeáin níos lú",
-    "countNewMessages": "{count, plural, =1{1 teachtaireacht nua} other{{count} teachtaireachtaí nua}}",
-    "markAllRead": "Marcáil go léir mar léite",
-    "usersAreTryingToJoinCourse": "Tá úsáideoirí ag iarraidh dul isteach i do chúrsa",
-    "denyAllUsers": "Diúltaigh do gach úsáideoir",
-    "denyAllKnocksDescription": "Diúltófar do na húsáideoirí seo ón gcúrsa. Féadfaidh siad iarracht a dhéanamh dul isteach arís ag am ar bith.",
     "courseNameHint": "Ainm an chúrsa",
     "typeCourseCodeToConfirm": "Chun a dheimhniú, clóscríobh an cód cúrsa {code} thíos.",
     "typeCourseNameToConfirm": "Chun a dheimhniú, clóscríobh ainm an chúrsa {name} thíos.",
@@ -10723,5 +10718,6 @@
     "turnPhoneUpright": "Tene tui telefon vertical por usar Pangea Chat",
     "protectedNowManages": "Bainistíonn {course} do chuntas anois",
     "protectedNowManagesWho": "Rinne {teacher} cúrsa Cosanta de. Is iad a mhúinteoirí a chinneann cad is féidir leat a dhéanamh lasmuigh den chúrsa, agus is iad amháin a fhéadfaidh tú a chéimniú.",
-    "protectedAlsoManagedBy": "Bainistíonn {courses} do chuntas freisin. Nuair a bhíonn difríocht idir a socruithe, is é an ceann is déine a bhaineann leat."
+    "protectedAlsoManagedBy": "Bainistíonn {courses} do chuntas freisin. Nuair a bhíonn difríocht idir a socruithe, is é an ceann is déine a bhaineann leat.",
+    "reviewRequest": "Examinar"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mk",
-    "@@last_modified": "2026-12-28 13:37:34.176288",
+    "@@last_modified": "2026-12-28 16:08:07.429114",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете ја лозинката",
     "notAnImage": "Не е датотека со слика.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Учење",
     "showMore": "Прикажи повеќе",
     "showLess": "Прикажи помалку",
-    "countNewMessages": "{count, plural, =1{1 нова порака} other{{count} нови пораки}}",
-    "markAllRead": "Означи ги сите како прочитани",
-    "usersAreTryingToJoinCourse": "Корисници се обидуваат да се приклучат на вашиот курс",
-    "denyAllUsers": "Одбиј ги сите корисници",
-    "denyAllKnocksDescription": "Овие корисници ќе бидат одбиени од курсот. Тие може да се обидат повторно да се приклучат во секое време.",
     "courseNameHint": "Име на курс",
     "typeCourseCodeToConfirm": "За да потврдите, внесете го кодот на курсот {code} подолу.",
     "typeCourseNameToConfirm": "За да потврдите, внесете го името на курсот {name} подолу.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Свртете го телефонот исправено за да го користите Pangea Chat",
     "protectedNowManages": "{course} сега управува со вашата сметка",
     "protectedNowManagesWho": "{teacher} го направи заштитен курс. Неговите наставници одлучуваат што можете да правите надвор од курсот, и само тие можат да ве дипломираат.",
-    "protectedAlsoManagedBy": "Вашата сметка е исто така управувана од {courses}. Каде што нивните поставки се разликуваат, построгата се применува."
+    "protectedAlsoManagedBy": "Вашата сметка е исто така управувана од {courses}. Каде што нивните поставки се разликуваат, построгата се применува.",
+    "reviewRequest": "Прегледај"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-28 13:37:40.334823",
+    "@@last_modified": "2026-12-28 16:08:12.181914",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Ukufunda",
     "showMore": "Bonisa okungakumbi",
     "showLess": "Bonisa okuncinci",
-    "countNewMessages": "{count, plural, =1{1 umyalezo omtsha} other{imiyalezo emitsha eli-{count}}}",
-    "markAllRead": "Phawula konke okufundiweyo",
-    "usersAreTryingToJoinCourse": "Abasebenzisi bazama ukujoyina ikhosi yakho",
-    "denyAllUsers": "Yala bonke abasebenzisi",
-    "denyAllKnocksDescription": "Aba basebenzisi baya kulahlwa kwikhosi. Bangazama ukujoyina kwakhona nangaliphi na ixesha.",
     "courseNameHint": "Igama lekhosi",
     "typeCourseCodeToConfirm": "Ukuqinisekisa, chwetheza ikhowudi yekhosi {code} apha ngezantsi.",
     "typeCourseNameToConfirm": "Ukuqinisekisa, chwetheza igama lekhosi {name} apha ngezantsi.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Misa ifowuni yakho nkqo ukuze usebenzise i-Pangea Chat",
     "protectedNowManages": "{course} ngoku ilawula iakhawunti yakho",
     "protectedNowManagesWho": "{teacher} iyenze ikhosi ekhuselweyo. Ootitshala bayo bagqiba ukuba ungenza ntoni ngaphandle kwekhosi, kwaye ngabo kuphela abanokukugqibezela.",
-    "protectedAlsoManagedBy": "Iakhawunti yakho ikwalawulwa yi-{courses}. Apho izicwangciso zabo zahlukile, esona siqina sisebenza."
+    "protectedAlsoManagedBy": "Iakhawunti yakho ikwalawulwa yi-{courses}. Apho izicwangciso zabo zahlukile, esona siqina sisebenza.",
+    "reviewRequest": "Hlola"
 }

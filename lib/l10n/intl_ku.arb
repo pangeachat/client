@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-28 13:37:33.583470",
+    "@@last_modified": "2026-12-28 16:08:14.592807",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "فێربوون",
     "showMore": "زیاتر نیشان بدە",
     "showLess": "کەمتر نیشان بدە",
-    "countNewMessages": "{count, plural, =1{١ پەیامی نوێ} other{{count} پەیامی نوێ}}",
-    "markAllRead": "هەمووی وەک خوێندراوە دیاری بکە",
-    "usersAreTryingToJoinCourse": "بەکارهێنەران هەوڵدەدەن بچنە ناو خولەکەت",
-    "denyAllUsers": "ڕەتکردنەوەی هەموو بەکارهێنەران",
-    "denyAllKnocksDescription": "ئەم بەکارهێنەرانە لە خولەکە ڕەتدەکرێنەوە. لەوانەیە لە هەر کاتێکدا بێت هەوڵبدەنەوە بۆ چوونە ژوورەوە.",
     "courseNameHint": "ناوی خول",
     "typeCourseCodeToConfirm": "بۆ پشتڕاستکردنەوە، کۆدی خولەکە {code} لە خوارەوە بنووسە.",
     "typeCourseNameToConfirm": "بۆ پشتڕاستکردنەوە، ناوی خولەکە {name} لە خوارەوە بنووسە.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "مۆبایلەکەت ڕاست بکەرەوە بۆ بەکارهێنانی پانجیا چات",
     "protectedNowManages": "{course} ئێستا هەژماری تۆ بەڕێوەدەبات",
     "protectedNowManagesWho": "{teacher} کردی بە خولێکی پارێزراو. مامۆستاکانی بڕیار دەدەن کە تۆ چی بکەیت لە دەرەوەی خولەکە، و تەنها ئەوان دەتوانن تۆ دەرچێنن.",
-    "protectedAlsoManagedBy": "هەژماری تۆ لەلایەن {courses}یشەوە بەڕێوەدەبرێت. لەو شوێنانەی کە ڕێکخستنەکانیان جیاوازن، توندترین ڕێکخستن جێبەجێ دەکرێت."
+    "protectedAlsoManagedBy": "هەژماری تۆ لەلایەن {courses}یشەوە بەڕێوەدەبرێت. لەو شوێنانەی کە ڕێکخستنەکانیان جیاوازن، توندترین ڕێکخستن جێبەجێ دەکرێت.",
+    "reviewRequest": "پێداچوونەوە"
 }

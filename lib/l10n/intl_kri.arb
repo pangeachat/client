@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-28 13:37:33.728019",
+    "@@last_modified": "2026-12-28 16:08:06.077160",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Lɛnin",
     "showMore": "Sho mo",
     "showLess": "Sho men",
-    "countNewMessages": "{count, plural, =1{1 nyu messej} other{{count} nyu messej dɛn}}",
-    "markAllRead": "Mak ɔl dɛn rid",
-    "usersAreTryingToJoinCourse": "Pipul de tray foh jɔyn yu kɔs",
-    "denyAllUsers": "Denay ɔl pipul",
-    "denyAllKnocksDescription": "Dɛn pipul ya nɔ go ebul jɔyn di kɔs. Dɛn go ebul tray fɔ jɔyn bak ɛnitaym.",
     "courseNameHint": "Kɔs in nem",
     "typeCourseCodeToConfirm": "Fɔ kɔnfɔm, rayt di kɔs kowd {code} dɔŋya.",
     "typeCourseNameToConfirm": "Fɔ kɔnfɔm, rayt di kɔs nem {name} dɔŋya.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Ful yu fon oprayt fɔ yuz Pangea Chat",
     "protectedNowManages": "{course} naw de manij yu akount",
     "protectedNowManagesWho": "{teacher} mek i bi wan Protɛktɛd kos. In ticha dɛn de disayd wetin yu go ebul du insay ɛn ɔutsayd di kos, ɛn na de dɛn nɔmɔ go ebul mek yu kɔmɔt.",
-    "protectedAlsoManagedBy": "Yu akount de manij bak bay {courses}. If dɛn difrɛn pan dɛn sɛtin dɛn, di wan we strɔng pas go aply."
+    "protectedAlsoManagedBy": "Yu akount de manij bak bay {courses}. If dɛn difrɛn pan dɛn sɛtin dɛn, di wan we strɔng pas go aply.",
+    "reviewRequest": "Luk"
 }

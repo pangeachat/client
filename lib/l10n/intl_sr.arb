@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 13:37:37.528153",
+    "@@last_modified": "2026-12-28 16:08:10.636772",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10366,11 +10366,6 @@
     "courseSectionLearning": "Učenje",
     "showMore": "Prikaži više",
     "showLess": "Prikaži manje",
-    "countNewMessages": "{count, plural, =1{1 nova poruka} other{{count} novih poruka}}",
-    "markAllRead": "Označi sve kao pročitano",
-    "usersAreTryingToJoinCourse": "Korisnici pokušavaju da se pridruže vašem kursu",
-    "denyAllUsers": "Odbij sve korisnike",
-    "denyAllKnocksDescription": "Ovi korisnici će biti odbijeni sa kursa. Mogu pokušati da se ponovo pridruže u bilo kom trenutku.",
     "courseNameHint": "Naziv kursa",
     "typeCourseCodeToConfirm": "Da potvrdite, unesite kod kursa {code} ispod.",
     "typeCourseNameToConfirm": "Da potvrdite, unesite naziv kursa {name} ispod.",
@@ -11040,5 +11035,6 @@
     "turnPhoneUpright": "Okrenite telefon uspravno da biste koristili Pangea Chat",
     "protectedNowManages": "{course} sada upravlja vašim nalogom",
     "protectedNowManagesWho": "{teacher} je ovo učinio zaštićenim kursom. Njegovi nastavnici odlučuju šta možete da radite van kursa i samo oni vas mogu diplomirati.",
-    "protectedAlsoManagedBy": "Vašim nalogom takođe upravlja {courses}. Tamo gde se njihova podešavanja razlikuju, primenjuje se strože."
+    "protectedAlsoManagedBy": "Vašim nalogom takođe upravlja {courses}. Tamo gde se njihova podešavanja razlikuju, primenjuje se strože.",
+    "reviewRequest": "Pregledaj"
 }

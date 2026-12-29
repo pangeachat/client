@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-28 13:37:36.205567",
+    "@@last_modified": "2026-12-28 16:08:08.933414",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Kuphunzira",
     "showMore": "Onjezani zambiri",
     "showLess": "Chepetsani",
-    "countNewMessages": "{count, plural, =1{uthenga umodzi watsopano} other{mameseji {count} atsopano}}",
-    "markAllRead": "Chongani zonse kuti zaŵerengedwa",
-    "usersAreTryingToJoinCourse": "Ogwiritsa ntchito akuyesera kulowa maphunziro anu",
-    "denyAllUsers": "Kana ogwiritsa ntchito onse",
-    "denyAllKnocksDescription": "Ogwiritsa ntchitowa adzakanidwa kulowa maphunzirowa. Atha kuyesanso kulowa nthawi iliyonse.",
     "courseNameHint": "Dzina la kosi",
     "typeCourseCodeToConfirm": "Kuti mutsimikizire, lembani nambala ya kosi {code} pansipa.",
     "typeCourseNameToConfirm": "Kuti mutsimikizire, lembani dzina la kosi {name} pansipa.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Imitsani foni yanu chilili kuti mugwiritse ntchito Pangea Chat",
     "protectedNowManages": "{course} tsopano ikuyang'anira akaunti yanu",
     "protectedNowManagesWho": "{teacher} anapanga kosi yotetezedwa. Aphunzitsi ake amasankha zomwe mungachite kunja kwa kosi, ndipo ndi okhawo amene angakumalizitseni.",
-    "protectedAlsoManagedBy": "Akaunti yanu ikuyang'aniridwanso ndi {courses}. Ngati zokonda zawo zikusiyana, yovuta kwambiri ndi yomwe imagwira ntchito."
+    "protectedAlsoManagedBy": "Akaunti yanu ikuyang'aniridwanso ndi {courses}. Ngati zokonda zawo zikusiyana, yovuta kwambiri ndi yomwe imagwira ntchito.",
+    "reviewRequest": "Onani"
 }

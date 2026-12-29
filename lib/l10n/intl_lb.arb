@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-28 13:37:33.456842",
+    "@@last_modified": "2026-12-28 16:08:06.668109",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Léieren",
     "showMore": "Méi weisen",
     "showLess": "Manner weisen",
-    "countNewMessages": "{count, plural, =1{1 neie Message} other{{count} nei Messagen}}",
-    "markAllRead": "Alles als gelies markéieren",
-    "usersAreTryingToJoinCourse": "Benotzer probéieren Äre Cours ze bäitrieden",
-    "denyAllUsers": "All Benotzer refuséieren",
-    "denyAllKnocksDescription": "Dës Benotzer ginn aus dem Cours refuséiert. Si kënne jidderzäit nach eng Kéier probéieren bäizetrieden.",
     "courseNameHint": "Cours Numm",
     "typeCourseCodeToConfirm": "Fir ze confirméieren, tippt de Cours Code {code} hei drënner an.",
     "typeCourseNameToConfirm": "Fir ze confirméieren, tippt de Cours Numm {name} hei drënner an.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Dréint ären Telefon oprecht fir Pangea Chat ze benotzen",
     "protectedNowManages": "{course} geréiert elo däi Kont",
     "protectedNowManagesWho": "{teacher} huet dëst e geschützte Cours gemaach. Seng Enseignante entscheeden, wat s du ausserhalb vum Cours maache kanns, a just si kënnen dech ofschléissen.",
-    "protectedAlsoManagedBy": "Däi Kont gëtt och vu(n) {courses} geréiert. Wa sech hir Astellunge ënnerscheeden, gëllt déi méi streng."
+    "protectedAlsoManagedBy": "Däi Kont gëtt och vu(n) {courses} geréiert. Wa sech hir Astellunge ënnerscheeden, gëllt déi méi streng.",
+    "reviewRequest": "Kucken"
 }

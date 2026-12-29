@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-28 13:37:33.673006",
+    "@@last_modified": "2026-12-28 16:08:06.709375",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Үйрөнүү",
     "showMore": "Көбүрөөк көрсөтүү",
     "showLess": "Азыраак көрсөтүү",
-    "countNewMessages": "{count, plural, =1{1 жаңы билдирүү} other{{count} жаңы билдирүүлөр}}",
-    "markAllRead": "Баарын окулган деп белгилөө",
-    "usersAreTryingToJoinCourse": "Колдонуучулар курсуңузга кошулууга аракет кылып жатышат",
-    "denyAllUsers": "Бардык колдонуучулардан баш тартуу",
-    "denyAllKnocksDescription": "Бул колдонуучулар курстан четтетилет. Алар каалаган убакта кайра кошулууга аракет кылышы мүмкүн.",
     "courseNameHint": "Курстун аталышы",
     "typeCourseCodeToConfirm": "Ырастоо үчүн, төмөндө {code} курс кодун териңиз.",
     "typeCourseNameToConfirm": "Ырастоо үчүн, төмөндө {name} курстун аталышын териңиз.",
@@ -2747,5 +2742,6 @@
     "turnPhoneUpright": "Pangea Chat колдонуу үчүн телефонуңузду тик кармаңыз",
     "protectedNowManages": "{course} эми аккаунтуңузду башкарат",
     "protectedNowManagesWho": "{teacher} аны Корголгон курс кылды. Анын мугалимдери курстан тышкары эмне кыла аларыңызды чечет, жана алар гана сизди бүтүрө алышат.",
-    "protectedAlsoManagedBy": "Аккаунтуңузду {courses} да башкарат. Алардын жөндөөлөрү айырмаланган жерлерде, катуураакы колдонулат."
+    "protectedAlsoManagedBy": "Аккаунтуңузду {courses} да башкарат. Алардын жөндөөлөрү айырмаланган жерлерде, катуураакы колдонулат.",
+    "reviewRequest": "Кароо"
 }
