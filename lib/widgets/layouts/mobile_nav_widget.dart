@@ -144,7 +144,8 @@ class MobileNavWidget extends StatefulWidget {
   /// Rendered directly above the rounded box (outside it, small gap), riding
   /// the widget's expansion for free — the floating search bar's slot
   /// (routing.instructions.md → Single-column search bar). Null renders
-  /// nothing.
+  /// nothing. It marks its own drawn parts as drawn over the map
+  /// ([MapPinObstacle]); this widget marks only the rounded box (#10319).
   final Widget? topAttachment;
 
   /// When non-null, a dismissal gesture — dragging the sheet fully down (and,
@@ -755,23 +756,25 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
           alignment: Alignment.bottomCenter,
           // child: SafeArea(
           //   top: false,
-          // The search bar, the sheet and the rail, at the height they are
-          // drawn, are the bottom of the map that its pins keep clear of.
-          child: MapPinObstacle(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 12.0),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // The floating search bar rides here, above the rounded box,
-                  // keeping its gap at every cavity height, so it rides upward
-                  // as the widget expands.
-                  if (widget.topAttachment != null) ...[
-                    widget.topAttachment!,
-                    const SizedBox(height: 8.0),
-                  ],
-                  Material(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 12.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // The floating search bar rides here, above the rounded box,
+                // keeping its gap at every cavity height, so it rides upward
+                // as the widget expands.
+                if (widget.topAttachment != null) ...[
+                  widget.topAttachment!,
+                  const SizedBox(height: 8.0),
+                ],
+                // The sheet and the rail are drawn over the map at the height
+                // they are drawn, so its cards and mid pins keep clear of
+                // them. Whatever rides above marks its own drawn parts: the
+                // room around those shows the map and lets taps through.
+                MapPinObstacle(
+                  child: Material(
                     color: theme.colorScheme.surface,
                     elevation: 4,
                     shadowColor: Colors.black26,
@@ -986,8 +989,8 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),

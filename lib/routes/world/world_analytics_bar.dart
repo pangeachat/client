@@ -10,6 +10,7 @@ import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/world/hex_level_badge.dart';
 import 'package:fluffychat/routes/world/level_up_badge_celebration.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
 import 'package:fluffychat/routes/world/user_cluster_view_model.dart';
 import 'package:fluffychat/routes/world/user_cluster_view_model_builder.dart';
 import 'package:fluffychat/routes/world/world_user_cluster.dart';
@@ -123,49 +124,58 @@ class WorldAnalyticsBarInternal extends StatelessWidget {
                   // (gold growing from the badge's top, clockwise, meeting at its
                   // bottom) and the level medal overhangs the pill's LEFT end —
                   // the mirror of web's bottom-center overhang.
-                  child: _PowerupsRow(
-                    viewModel: viewModel,
-                    selectedTab: selectedTab,
+                  //
+                  // The pill and the avatar column are marked as drawn over
+                  // the map one by one, not the whole bar: the room left of
+                  // the pill shows the map and lets taps through, so the map's
+                  // cards and mid pins may sit there (#10319).
+                  child: MapPinObstacle(
+                    child: _PowerupsRow(
+                      viewModel: viewModel,
+                      selectedTab: selectedTab,
+                    ),
                   ),
                 ),
               ),
               const SizedBox(width: _pillAvatarGap),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ListenableBuilder(
-                    listenable: Listenable.merge([
-                      viewModel.avatarUrl,
-                      viewModel.displayName,
-                    ]),
-                    builder: (context, _) => ClusterAvatar(
-                      avatarUrl: viewModel.avatarUrl.value,
-                      name: viewModel.displayName.value,
-                      onTap: () => viewModel.openProfile(context),
-                      size: _avatarSize,
+              MapPinObstacle(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ListenableBuilder(
+                      listenable: Listenable.merge([
+                        viewModel.avatarUrl,
+                        viewModel.displayName,
+                      ]),
+                      builder: (context, _) => ClusterAvatar(
+                        avatarUrl: viewModel.avatarUrl.value,
+                        name: viewModel.displayName.value,
+                        onTap: () => viewModel.openProfile(context),
+                        size: _avatarSize,
+                      ),
                     ),
-                  ),
-                  if (l2 != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child:
-                          flagBuilder?.call(
-                            l2,
-                            () => viewModel.openLearningSettings(context),
-                            _flagWidth,
-                            _flagHeight,
-                            _flagFontSize,
-                          ) ??
-                          ClusterLanguageFlag(
-                            language: l2,
-                            onTap: () =>
-                                viewModel.openLearningSettings(context),
-                            width: _flagWidth,
-                            height: _flagHeight,
-                            fontSize: _flagFontSize,
-                          ),
-                    ),
-                ],
+                    if (l2 != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child:
+                            flagBuilder?.call(
+                              l2,
+                              () => viewModel.openLearningSettings(context),
+                              _flagWidth,
+                              _flagHeight,
+                              _flagFontSize,
+                            ) ??
+                            ClusterLanguageFlag(
+                              language: l2,
+                              onTap: () =>
+                                  viewModel.openLearningSettings(context),
+                              width: _flagWidth,
+                              height: _flagHeight,
+                              fontSize: _flagFontSize,
+                            ),
+                      ),
+                  ],
+                ),
               ),
             ],
           ),

@@ -708,12 +708,10 @@ class WorkspaceShell extends StatelessWidget {
                                   ),
                               child: FocusTraversalOrder(
                                 order: WorkspaceOrder.cluster.focusOrder,
-                                // Drawn over the map, so its pins keep clear.
-                                child: MapPinObstacle(
-                                  child: WorldAnalyticsBar(
-                                    key: _userClusterKey,
-                                  ),
-                                ),
+                                // Drawn over the map: its pill and avatar mark
+                                // themselves, so the map's pins keep clear of
+                                // them and not of the room beside them.
+                                child: WorldAnalyticsBar(key: _userClusterKey),
                               ),
                             ),
                           ),

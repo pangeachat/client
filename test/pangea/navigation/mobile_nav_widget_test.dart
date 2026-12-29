@@ -51,6 +51,7 @@ void main() {
     bool showCourseShortcut = true,
     bool showCoursesItem = true,
     MobileCourseSlot? secondCourseSlot,
+    Widget? topAttachment,
   }) async {
     tester.view.physicalSize = const Size(400, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -86,6 +87,7 @@ void main() {
             tapBodyExpands: tapBodyExpands,
             hideRail: hideRail,
             rememberHeight: rememberHeight,
+            topAttachment: topAttachment,
           ),
         ),
       ),
@@ -1821,9 +1823,23 @@ void main() {
     ) async {
       await pumpNav(tester);
       final rect = obstacleOnScreen(tester);
-      expect(rect.bottom, 800);
-      expect(rect.width, 400);
+      // The rounded box as drawn, inside the 12 px margin around it.
+      expect(rect.left, 12);
+      expect(rect.right, 400 - 12);
+      expect(rect.bottom, 800 - 12);
       expect(rect.top, greaterThan(800 * 0.75));
+    });
+
+    testWidgets('what rides above the box is not marked by it', (tester) async {
+      // The search bar marks its own drawn parts: the room beside them
+      // shows the map.
+      await pumpNav(
+        tester,
+        topAttachment: const SizedBox(key: ValueKey('rider'), height: 48),
+      );
+      final rider = tester.getRect(find.byKey(const ValueKey('rider')));
+      final rect = obstacleOnScreen(tester);
+      expect(rect.top, greaterThanOrEqualTo(rider.bottom));
     });
 
     testWidgets('a course sheet raises it to the sheet\'s top', (tester) async {
@@ -1842,7 +1858,7 @@ void main() {
       final withSheet = obstacleOnScreen(tester);
       expect(withSheet.top, lessThanOrEqualTo(cavity.top));
       expect(withSheet.top, lessThan(railOnly.top - cavity.height + 1));
-      expect(withSheet.bottom, 800);
+      expect(withSheet.bottom, 800 - 12);
     });
   });
 }

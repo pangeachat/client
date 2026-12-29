@@ -40,6 +40,7 @@ import 'package:fluffychat/routes/world/exiting_large_markers_layer.dart';
 import 'package:fluffychat/routes/world/exiting_markers_layer.dart';
 import 'package:fluffychat/routes/world/large_markers_layer.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
+import 'package:fluffychat/routes/world/map_credits.dart';
 import 'package:fluffychat/routes/world/map_exit_tracker.dart';
 import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
 import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
@@ -1309,59 +1310,7 @@ class _WorldMapViewState extends State<WorldMapView>
                     bottom: FluffyThemes.isColumnMode(context)
                         ? 0.0
                         : _narrowBottomChromeInset,
-                    child: SafeArea(
-                      child: Stack(
-                        children: [
-                          // Background so attributions button
-                          // is visible in dark mode. It is also the info
-                          // button's footprint for pin placement: the
-                          // attribution widget itself fills the whole map.
-                          Positioned(
-                            left: PlatformInfos.isMobile ? 12 : 8,
-                            bottom: PlatformInfos.isMobile ? 12 : 8,
-                            child: MapPinObstacle(
-                              child: Container(
-                                height: 32,
-                                width: 32,
-                                decoration: BoxDecoration(
-                                  color: const Color.fromARGB(
-                                    130,
-                                    135,
-                                    135,
-                                    135,
-                                  ),
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                            ),
-                          ),
-                          // Pointer-only, like everything drawn in this
-                          // ExcludeSemantics'd subtree: the widget's internal
-                          // expand button is a focusable the exclusion hides
-                          // from AT but NOT from Tab order, and its bottom-left
-                          // position slotted it (invisibly focused) between the
-                          // pin layer's single stop and the search bar (2.4.7,
-                          // #8714 — the composed traversal test guards this).
-                          ExcludeFocus(
-                            child: RichAttributionWidget(
-                              // #7218: bottom-LEFT so the attribution and its expand popup don't
-                              // sit under the bottom-right zoom/World controls (where it was
-                              // covered and hard to read, especially in dark mode).
-                              alignment: AttributionAlignment.bottomLeft,
-                              // Each credit needs its link (#8603); a dead
-                              // onTap renders the credit without its target.
-                              attributions: [
-                                for (final credit in MapTiles.credits)
-                                  TextSourceAttribution(
-                                    credit.name,
-                                    onTap: () => launchUrlString(credit.url),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    child: const MapCredits(),
                   ),
                 ],
               ),
@@ -1588,40 +1537,39 @@ class _WorldMapViewState extends State<WorldMapView>
               top: courseBarRect?.bottom ?? 12,
               left: searchLeft,
               width: searchWidth,
-              // The slot's search box, filter row and whatever card or notice
-              // hangs under them, at the height they are drawn; empty, it
-              // covers nothing.
-              child: MapPinObstacle(
-                // Tab-ranked with its browse key: after the cluster, before
-                // the map's controls and stop (#8810).
-                child: FocusTraversalOrder(
-                  order: WorkspaceOrder.mapChrome.focusOrder,
-                  // Under a course PREVIEW the slot goes empty (#7826): world
-                  // search would contradict the scoped pins; the banner is the
-                  // label.
-                  child: ValueListenableBuilder<MapContext>(
-                    valueListenable: MapContextController.notifier,
-                    builder: (context, mapContext, child) =>
-                        mapContext is CoursePreviewMapContext
-                        ? const SizedBox.shrink()
-                        : child!,
-                    // A course scope takes the slot's SEARCH away — the search
-                    // bar reading as the map's own control is half of what tells
-                    // a scoped map from the world map (#8736) — but not the
-                    // empty-view card: the pills still apply in course scope, so
-                    // without it an emptied course map has no visible lever back
-                    // (#8401's dead end). Naming the course is the course
-                    // panel's own job now, in either of its states (#9037).
-                    // On the world map an open activity takes the search away
-                    // too (#9402); the map keeps its query and pills meanwhile.
-                    child: courseScopeSpaceId != null
-                        ? SafeArea(
-                            top: courseBarRect == null,
-                            child:
-                                widget.controller.emptyVerdict ==
-                                    MapEmptyVerdict.none
-                                ? const SizedBox.shrink()
-                                : WorldMapEmptyViewCard(
+              // Tab-ranked with its browse key: after the cluster, before the
+              // map's controls and stop (#8810). Its search box, filter row and
+              // whatever card or notice hangs under them each mark themselves
+              // as drawn over the map (#10319).
+              child: FocusTraversalOrder(
+                order: WorkspaceOrder.mapChrome.focusOrder,
+                // Under a course PREVIEW the slot goes empty (#7826): world
+                // search would contradict the scoped pins; the banner is the
+                // label.
+                child: ValueListenableBuilder<MapContext>(
+                  valueListenable: MapContextController.notifier,
+                  builder: (context, mapContext, child) =>
+                      mapContext is CoursePreviewMapContext
+                      ? const SizedBox.shrink()
+                      : child!,
+                  // A course scope takes the slot's SEARCH away — the search
+                  // bar reading as the map's own control is half of what tells
+                  // a scoped map from the world map (#8736) — but not the
+                  // empty-view card: the pills still apply in course scope, so
+                  // without it an emptied course map has no visible lever back
+                  // (#8401's dead end). Naming the course is the course
+                  // panel's own job now, in either of its states (#9037).
+                  // On the world map an open activity takes the search away
+                  // too (#9402); the map keeps its query and pills meanwhile.
+                  child: courseScopeSpaceId != null
+                      ? SafeArea(
+                          top: courseBarRect == null,
+                          child:
+                              widget.controller.emptyVerdict ==
+                                  MapEmptyVerdict.none
+                              ? const SizedBox.shrink()
+                              : MapPinObstacle(
+                                  child: WorldMapEmptyViewCard(
                                     sortKey: WorkspaceOrder.mapChrome.sortKey,
                                     verdict: widget.controller.emptyVerdict,
                                     canZoomOut: widget.controller.canZoomOut,
@@ -1629,32 +1577,32 @@ class _WorldMapViewState extends State<WorldMapView>
                                         widget.controller.widenFilters,
                                     onZoomOut: widget.controller.resetToWorld,
                                   ),
-                          )
-                        : WorldMapView.activityHidesSearch(
-                            widget.controller.focusedActivityId,
-                          )
-                        ? const SizedBox.shrink()
-                        : WorldMapSearchOverlay(
-                            filter: widget.controller.filter,
-                            updateQuery: widget.controller.setQuery,
-                            // Widen = clear every pill to All (language is fixed by
-                            // settings; zoom-out is the empty card's other lever).
-                            onWidenSearch: widget.controller.widenFilters,
-                            setCefrLevel: widget.controller.setCefrLevel,
-                            setPartySize: widget.controller.setPartySize,
-                            setStatus: widget.controller.setStatus,
-                            results: render.visible,
-                            onResultTap: widget.controller.flyTo,
-                            onReset: widget.controller.resetFilters,
-                            emptyVerdict: widget.controller.emptyVerdict,
-                            canZoomOut: widget.controller.canZoomOut,
-                            // "Zoom out" resets to the whole-world view (all the way out,
-                            // centered over the fullest window of matching pins, #8121),
-                            // the same as the map's World control — one tap brings the
-                            // most matches a floor-zoomed viewport can show into view.
-                            onZoomOut: widget.controller.resetToWorld,
-                          ),
-                  ),
+                                ),
+                        )
+                      : WorldMapView.activityHidesSearch(
+                          widget.controller.focusedActivityId,
+                        )
+                      ? const SizedBox.shrink()
+                      : WorldMapSearchOverlay(
+                          filter: widget.controller.filter,
+                          updateQuery: widget.controller.setQuery,
+                          // Widen = clear every pill to All (language is fixed by
+                          // settings; zoom-out is the empty card's other lever).
+                          onWidenSearch: widget.controller.widenFilters,
+                          setCefrLevel: widget.controller.setCefrLevel,
+                          setPartySize: widget.controller.setPartySize,
+                          setStatus: widget.controller.setStatus,
+                          results: render.visible,
+                          onResultTap: widget.controller.flyTo,
+                          onReset: widget.controller.resetFilters,
+                          emptyVerdict: widget.controller.emptyVerdict,
+                          canZoomOut: widget.controller.canZoomOut,
+                          // "Zoom out" resets to the whole-world view (all the way out,
+                          // centered over the fullest window of matching pins, #8121),
+                          // the same as the map's World control — one tap brings the
+                          // most matches a floor-zoomed viewport can show into view.
+                          onZoomOut: widget.controller.resetToWorld,
+                        ),
                 ),
               ),
             ),
