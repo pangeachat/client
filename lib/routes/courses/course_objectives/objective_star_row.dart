@@ -1,14 +1,10 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
 
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
-import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_section_scroll_arrow.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_star.dart';
-import 'package:fluffychat/utils/text_scaler_extension.dart';
 
 /// Where one Mission stands in the plan, for its star.
 enum ObjectiveStarState { complete, current, later }
@@ -63,43 +59,10 @@ class ObjectiveStarRow extends StatefulWidget {
   /// Tapping a star, with its 1-based index; null draws the stars inert.
   final void Function(int index)? onTap;
 
-  /// Draw the Mission on show's statement on one line under the row — for the
-  /// collapsed course header and peek, where no Mission card below names it.
-  final bool collapsed;
-
-  static const double slotWidth = 38.0;
-  static const double slotHeight = 40.0;
-  static const double _spacing = 2.0;
-  static const double _statementGap = 4.0;
-  static const double _statementHeight = 22.0;
-
-  /// The row's height when [collapsed], at the default text size.
-  static const double collapsedHeight =
-      slotHeight + _statementGap + _statementHeight;
-
-  /// How much taller the statement's line is at the device's text size. Every
-  /// surface that states the collapsed header's height adds it, so they still
-  /// meet without a jump (#8866).
-  static double textGrowth(BuildContext context) {
-    final fontSize = _statementStyle(context)?.fontSize ?? 14.0;
-    final factor = MediaQuery.textScalerOf(context).factorAt(fontSize);
-    return math.max(0.0, _statementHeight * (factor - 1.0));
-  }
-
-  /// [collapsedHeight] at the device's text size.
-  static double collapsedHeightOf(BuildContext context) =>
-      collapsedHeight + textGrowth(context);
-
-  static TextStyle? _statementStyle(BuildContext context) => Theme.of(
-    context,
-  ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700, height: 1.2);
-
-  const ObjectiveStarRow({
-    required this.items,
-    this.onTap,
-    this.collapsed = false,
-    super.key,
-  });
+  static const double slotWidth = 44.0;
+  static const double slotHeight = 44.0;
+  static const double _spacing = 0.0;
+  const ObjectiveStarRow({required this.items, this.onTap, super.key});
 
   @override
   State<ObjectiveStarRow> createState() => _ObjectiveStarRowState();
@@ -140,31 +103,49 @@ class _ObjectiveStarRowState extends State<ObjectiveStarRow> {
   }
 
   /// Once per pick, bring the picked star into view (a cold open on Mission 9
-  /// shouldn't hide it off the end), with room past it for the arrow over
-  /// either end, which covers whatever is under it (#9602), and for a glimpse
-  /// of the next star where there is no arrow.
+  /// shouldn't hide it off the end) together with its neighbour on each
+  /// side, so the next star to pick is always on screen and picking star
+  /// after star walks the row along. There is room past them for the arrow
+  /// over either end, which covers whatever is under it (#9602). The first
+  /// reveal jumps; a later pick slides.
   void _revealSelected() {
     final selected = widget.items.indexWhere((item) => item.selected);
     if (selected < 0 || selected == _revealedIndex) return;
+    final first = _revealedIndex == null;
     _revealedIndex = selected;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_controller.hasClients) return;
       final position = _controller.position;
       final star = selected * _step;
-      final left = star - ObjectiveSectionScrollArrow.width;
+      final left = star - _step - ObjectiveSectionScrollArrow.width;
       final right =
-          star + ObjectiveStarRow.slotWidth + ObjectiveSectionScrollArrow.width;
+          star +
+          _step +
+          ObjectiveStarRow.slotWidth +
+          ObjectiveSectionScrollArrow.width;
       final viewport = position.viewportDimension;
       double? target;
-      if (left < position.pixels) {
+      if (right - left > viewport) {
+        // Too narrow for both neighbours: centre the picked star.
+        target = star + ObjectiveStarRow.slotWidth / 2.0 - viewport / 2.0;
+      } else if (left < position.pixels) {
         target = left;
       } else if (right > position.pixels + viewport) {
         target = right - viewport;
       }
       if (target != null) {
-        _controller.jumpTo(
-          target.clamp(position.minScrollExtent, position.maxScrollExtent),
-        );
+        final clamped = target
+            .clamp(position.minScrollExtent, position.maxScrollExtent)
+            .toDouble();
+        if (first || MediaQuery.disableAnimationsOf(context)) {
+          _controller.jumpTo(clamped);
+        } else {
+          _controller.animateTo(
+            clamped,
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOut,
+          );
+        }
       }
       _syncArrows();
     });
@@ -191,12 +172,8 @@ class _ObjectiveStarRowState extends State<ObjectiveStarRow> {
     if (widget.items.isEmpty) return const SizedBox.shrink();
     _revealSelected();
     final onTap = widget.onTap;
-    // With a Mission on show in the open page, the Mission card's own arrows
-    // step along the plan and the row follows. Collapsed, or with none on show
-    // (a complete course), nothing else would bring the stars past the edge to
-    // a mouse, which can't drag the row.
-    final showArrows =
-        widget.collapsed || !widget.items.any((item) => item.selected);
+    // Every star row gets the arrows, open or collapsed: nothing else brings
+    // the stars past the edge to a mouse, which can't drag the row.
     // The arrows are the activity row's (ActivityCarousel): each floats over
     // its edge and exists only while the row can still move that way — never a
     // hidden-but-present arrow, whose semantics node would swallow taps meant
@@ -226,7 +203,7 @@ class _ObjectiveStarRowState extends State<ObjectiveStarRow> {
             ),
           ),
         ),
-        if (showArrows && _canBack)
+        if (_canBack)
           PositionedDirectional(
             start: 0,
             top: 0,
@@ -236,7 +213,7 @@ class _ObjectiveStarRowState extends State<ObjectiveStarRow> {
               onTap: () => _scrollBy(-1),
             ),
           ),
-        if (showArrows && _canForward)
+        if (_canForward)
           PositionedDirectional(
             end: 0,
             top: 0,
@@ -263,31 +240,6 @@ class _ObjectiveStarRowState extends State<ObjectiveStarRow> {
       ),
       child: stars,
     );
-    if (!widget.collapsed) return row;
-    final shown = widget.items.firstWhereOrNull((item) => item.selected);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        row,
-        const SizedBox(height: ObjectiveStarRow._statementGap),
-        SizedBox(
-          height:
-              ObjectiveStarRow._statementHeight +
-              ObjectiveStarRow.textGrowth(context),
-          // The star's accessible name already says it.
-          child: shown == null
-              ? null
-              : ExcludeSemantics(
-                  child: TranslatingTitle(
-                    shown.statement,
-                    translating: shown.translating,
-                    maxLines: 1,
-                    style: ObjectiveStarRow._statementStyle(context),
-                  ),
-                ),
-        ),
-      ],
-    );
+    return row;
   }
 }

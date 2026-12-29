@@ -45,6 +45,26 @@ String missionDueLabel(
   return '${monthDay.format(start)}-${monthDay.format(end)}';
 }
 
+/// [missionDueLabel] written out, for where there is room: "Friday, January
+/// 8 – Friday, January 15". Still no year and no time of day.
+String missionDueLabelFull(
+  BuildContext context,
+  DateTime dueAt,
+  String? timeZone, {
+  DateTime? startAt,
+}) {
+  final day = DateFormat.MMMMEEEEd(L10n.of(context).localeName);
+  final end = missionDueWallTime(dueAt, timeZone);
+  if (startAt == null) return day.format(end);
+  final start = missionDueWallTime(startAt, timeZone);
+  if (start.year == end.year &&
+      start.month == end.month &&
+      start.day == end.day) {
+    return day.format(end);
+  }
+  return '${day.format(start)} – ${day.format(end)}';
+}
+
 /// The instant a course's start [day] ("YYYY-MM-DD") begins in its
 /// [timeZone] (the viewer's own without one); null for no day.
 DateTime? courseStartInstant(String? day, String? timeZone) {

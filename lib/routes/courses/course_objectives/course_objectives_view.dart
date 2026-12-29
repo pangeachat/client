@@ -51,7 +51,6 @@ import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_card_skeleton.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_section.dart';
 import 'package:fluffychat/routes/courses/course_objectives/suggested_activities.dart';
-import 'package:fluffychat/routes/settings/settings_learning/language_mismatch_popup.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
@@ -529,27 +528,27 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
   static String _languageTargetId(String missionId) =>
       'mission_language_$missionId';
 
-  /// A tap that offers the switch to [language] in [missionId]'s card's
-  /// mismatch popup, then runs [then] once it has switched — on this page's
-  /// own context, so a rebuild under the switch (the outline re-reading in
-  /// the new display language) can't leave it acting on a gone widget.
+  /// A tap that switches the learner's target language to [language], then
+  /// runs [then] — on this page's own context, so a rebuild under the switch
+  /// (the outline re-reading in the new display language) can't leave it
+  /// acting on a gone widget.
   VoidCallback _switchLanguageThen(
     String missionId,
     LanguageModel language,
     VoidCallback then,
-  ) =>
-      () => LanguageMismatchPopup.show(
-        context: context,
-        targetId: _languageTargetId(missionId),
-        message: L10n.of(context).canDoLanguageMismatchDesc(
-          CanDoTerm.singular,
-          CourseLanguageScope.courseLanguageName(widget.room, L10n.of(context)),
-        ),
-        targetLanguage: language,
-        onConfirm: () => WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) then();
-        }),
-      );
+  ) => () async {
+    // No question first: tapping into a course's Can-Do or its practice
+    // is the learner choosing that course's language.
+    final result = await showFutureLoadingDialog(
+      context: context,
+      future: () => MatrixState.pangeaController.userController
+          .updateTargetLanguage(language),
+    );
+    if (result.isError || !mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) then();
+    });
+  };
 
   void _openMissionDetails(String missionId) => context.go(
     WorkspaceNav.openObjectiveDetail(
@@ -768,7 +767,19 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                       leadActivityId: lead?.activityId,
                       leadPlayed: leadPlayed,
                     );
+                    final allGroups =
+                        widget.objectivesProvider.filteredObjectiveGroups;
                     return MissionCard(
+                      starsTotal: allGroups.length,
+                      starsEarned: allGroups
+                          .where(
+                            (g) =>
+                                widget.objectivesProvider
+                                    .missionProgress(g.objective.id)
+                                    ?.satisfied ==
+                                true,
+                          )
+                          .length,
                       group: current,
                       progress: hasProgress
                           ? widget.objectivesProvider.missionProgress(missionId)

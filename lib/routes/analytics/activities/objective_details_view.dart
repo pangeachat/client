@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:matrix/matrix.dart';
 
+import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
@@ -56,7 +57,10 @@ class ObjectiveDetailsView extends StatefulWidget {
   State<ObjectiveDetailsView> createState() => _ObjectiveDetailsViewState();
 }
 
-class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
+// AnalyticsUpdater: the page has word chips a learner collects by tapping, and
+// is reached with no chat or other page under it to show the XP they earn.
+class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView>
+    with AnalyticsUpdater {
   late final CourseMissionsLoader _courses;
 
   @override
@@ -341,6 +345,7 @@ class _ObjectiveDetailsBody extends StatelessWidget {
       translating: group.translating,
       progress: progress,
       stars: progression.stars.starsOf(missionId),
+      bestXp: progression.stars.bestXpOf(missionId),
       skillXp: progression.totals.splitOf(
         missionId,
         byRoom: MissionXpCache.instance.skillXpByRoom,
@@ -351,13 +356,13 @@ class _ObjectiveDetailsBody extends StatelessWidget {
     return MaxWidthBody(
       maxWidth: 600.0,
       showBorder: false,
+      addVerticalPadding: false,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20.0, 8.0, 20.0, 32.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 24.0,
           children: [
-            _CourseLink(room: course.room, missionId: missionId),
             // Shimmers until the Mission's progress and the XP it counts are
             // in, like the course page's Mission card, rather than drawing an
             // empty ring beside numbers that are about to change (#9559).
@@ -365,8 +370,19 @@ class _ObjectiveDetailsBody extends StatelessWidget {
               ProgressShimmer(child: hero)
             else
               hero,
+            // The activity page's own word chips: its "Suggested vocab"
+            // heading, and a tap opens the word card in place.
+            if (vocab.isNotEmpty && langCode != null)
+              ActivityVocabWidget(
+                vocab: vocab,
+                langCode: langCode,
+                activityLangCode: langCode,
+                targetId: 'objective-vocab-${group.objective.id}',
+                usedVocab: null,
+                roomId: null,
+              ),
             _Section(
-              title: l10n.completedActivitiesTitle(finished.length),
+              title: l10n.canDoCompletedActivities(finished.length),
               child: finished.isEmpty
                   ? Text(
                       l10n.noCanDoActivitiesYet(CanDoTerm.singular),
@@ -404,17 +420,22 @@ class _ObjectiveDetailsBody extends StatelessWidget {
                       availableParticipants: null,
                     ),
             ),
-            // The activity page's own word chips: its "Suggested vocab"
-            // heading, and a tap opens the word card in place.
-            if (vocab.isNotEmpty && langCode != null)
-              ActivityVocabWidget(
-                vocab: vocab,
-                langCode: langCode,
-                activityLangCode: langCode,
-                targetId: 'objective-vocab-${group.objective.id}',
-                usedVocab: null,
-                roomId: null,
+            _Section(
+              title: l10n.canDoIncludedIn,
+              child: Wrap(
+                spacing: 8.0,
+                runSpacing: 8.0,
+                children: [
+                  // The course the page was opened from, then every other
+                  // joined course that carries this Can-Do.
+                  _CourseLink(room: course.room, missionId: missionId),
+                  for (final other in courses)
+                    if (other.room.id != course.room.id &&
+                        other.groups.any((g) => g.objective.id == missionId))
+                      _CourseLink(room: other.room, missionId: missionId),
+                ],
               ),
+            ),
           ],
         ),
       ),

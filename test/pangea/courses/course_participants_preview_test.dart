@@ -289,43 +289,65 @@ void main() {
     expect(inviteShortcut(), findsNothing);
   });
 
-  // The section's holder sets the page's shared leading edge; the heading
-  // glyph and the first participant both start exactly on it.
-  testWidgets('the heading and the first participant\'s avatar start at the '
-      'section\'s own edge, either direction', (tester) async {
-    await pumpPreview(tester, courseRoom(members: 2));
-    final edge = tester.getRect(find.byType(CourseParticipantsPreview)).left;
-    expect(tester.getRect(find.byIcon(Icons.group_outlined)).left, edge);
-    expect(
-      tester
-          .getRect(
-            find.descendant(
-              of: find.byType(ParticipantCard).first,
-              matching: find.byType(Avatar),
-            ),
-          )
-          .left,
-      edge,
-    );
+  // The section's holder sets the page's shared leading edge. The heading's
+  // glyph hangs before it, so the glyph's far edge and the first participant
+  // both sit exactly on it, and the heading's title follows.
+  testWidgets('the heading\'s icon hangs before the section\'s own edge, and '
+      'its far edge and the first participant\'s avatar share that edge, '
+      'either direction', (tester) async {
+    for (final direction in TextDirection.values) {
+      final rtl = direction == TextDirection.rtl;
+      double leading(Finder finder) {
+        final rect = tester.getRect(finder);
+        return rtl ? rect.right : rect.left;
+      }
 
-    await pumpPreview(
-      tester,
-      courseRoom(members: 2),
-      textDirection: TextDirection.rtl,
-    );
-    final end = tester.getRect(find.byType(CourseParticipantsPreview)).right;
-    expect(tester.getRect(find.byIcon(Icons.group_outlined)).right, end);
-    expect(
-      tester
-          .getRect(
+      double trailing(Finder finder) {
+        final rect = tester.getRect(finder);
+        return rtl ? rect.left : rect.right;
+      }
+
+      // How far [x] is past the edge, in the reading direction.
+      double past(double edge, double x) => rtl ? edge - x : x - edge;
+
+      await pumpPreview(
+        tester,
+        courseRoom(members: 2),
+        textDirection: direction,
+      );
+      expect(tester.takeException(), isNull);
+      final edge = leading(find.byType(CourseParticipantsPreview));
+      final icon = find.byIcon(Icons.group_outlined);
+      expect(trailing(icon), edge, reason: '${direction.name} icon far edge');
+      expect(
+        past(edge, leading(icon)),
+        -CourseSectionHeader.iconSize,
+        reason: '${direction.name} the icon hangs before the edge, whole',
+      );
+      expect(
+        leading(
+          find.descendant(
+            of: find.byType(ParticipantCard).first,
+            matching: find.byType(Avatar),
+          ),
+        ),
+        edge,
+        reason: '${direction.name} avatar',
+      );
+      expect(
+        past(
+          edge,
+          leading(
             find.descendant(
-              of: find.byType(ParticipantCard).first,
-              matching: find.byType(Avatar),
+              of: find.byType(CourseSectionHeader),
+              matching: find.text('Participants'),
             ),
-          )
-          .right,
-      end,
-    );
+          ),
+        ),
+        8.0,
+        reason: '${direction.name} title',
+      );
+    }
   });
 
   testWidgets('the bot is not listed', (tester) async {

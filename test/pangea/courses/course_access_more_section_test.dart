@@ -6,16 +6,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
+import 'package:async/async.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
-import 'package:matrix/matrix.dart';
+import 'package:matrix/matrix.dart' hide Result;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'package:fluffychat/features/course_access/course_access.dart';
+import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
+import 'package:fluffychat/features/quests/mission_xp_cache.dart';
+import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/features/tutorials/tutorial_enum.dart';
 import 'package:fluffychat/features/tutorials/tutorial_overlay_controller.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -23,15 +27,20 @@ import 'package:fluffychat/pangea/common/widgets/course_access_sheet.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_header_actions.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_overview.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_participants_preview.dart';
+import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_header.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/courses/course_objectives/objective_star_row.dart';
+import 'package:fluffychat/routes/courses/course_objectives/rounded_mark.dart';
 import 'package:fluffychat/routes/world/panel_header.dart';
 import 'package:fluffychat/widgets/layouts/cavity_controls.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'course_missions_fixtures.dart';
 import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
+import '../quests/quest_outline_fixtures.dart';
 import '../settle_participants.dart';
 import '../tutorials/fake_tutorial_progress.dart';
 
@@ -486,15 +495,35 @@ void main() {
     );
   });
 
-  // Everything in the page's sections starts at one leading edge: where the
-  // icons of the Chats and More sections' list tiles start.
+  // Everything under a section's heading starts at one leading edge: where
+  // the icons of the Chats and More sections' list tiles start. A heading's
+  // own glyph hangs before that edge, under the header's close control, so
+  // the glyph's far side is the edge.
   for (final (name, screen) in [
     ('the wide card', const Size(1280, 800)),
     ('the phone sheet', const Size(390, 800)),
   ]) {
     for (final direction in TextDirection.values) {
+      final rtl = direction == TextDirection.rtl;
+      double leading(WidgetTester tester, Finder finder) {
+        final rect = tester.getRect(finder);
+        return rtl ? rect.right : rect.left;
+      }
+
+      double trailing(WidgetTester tester, Finder finder) {
+        final rect = tester.getRect(finder);
+        return rtl ? rect.left : rect.right;
+      }
+
+      /// The point [inset] in from the page's leading side.
+      double fromStart(WidgetTester tester, double inset) {
+        final page = tester.getRect(find.byType(CourseOverview));
+        return rtl ? page.right - inset : page.left + inset;
+      }
+
       testWidgets('in $name, ${direction.name}, the sections share the '
-          'list tiles\' leading edge', (tester) async {
+          'list tiles\' leading edge, and each heading\'s icon hangs before '
+          'it', (tester) async {
         setTopic('Our class.');
         await openMoreSection(
           tester,
@@ -502,16 +531,13 @@ void main() {
           screen: screen,
           textDirection: direction,
         );
-        final rtl = direction == TextDirection.rtl;
-        double leading(Finder finder) {
-          final rect = tester.getRect(finder);
-          return rtl ? rect.right : rect.left;
-        }
+        expect(tester.takeException(), isNull);
 
-        final page = tester.getRect(find.byType(CourseOverview));
-        final edge = rtl
-            ? page.right - SpaceDetailsContent.contentPadding.right
-            : page.left + SpaceDetailsContent.contentPadding.left;
+        final edge = fromStart(
+          tester,
+          SpaceDetailsContent.contentPadding.start,
+        );
+        final hung = fromStart(tester, PanelHeader.contentInset);
 
         // The tiles' own icons: the description's and a setting's.
         final tileIcons = [
@@ -524,27 +550,170 @@ void main() {
               .first,
         ];
         for (final icon in tileIcons) {
-          expect(leading(icon), moreOrLessEquals(edge, epsilon: 0.5));
+          expect(leading(tester, icon), moreOrLessEquals(edge, epsilon: 0.5));
         }
 
-        // Each section's heading glyph.
-        for (final icon in [
-          Icons.map_outlined,
-          Icons.group_outlined,
-          Icons.settings_outlined,
+        // Each section's heading glyph hangs before the edge, whole and
+        // inside the page, and its title starts 8 px after the edge.
+        final page = tester.getRect(find.byType(CourseOverview));
+        for (final (icon, title) in [
+          (Icons.map_outlined, 'Itinerary'),
+          (Icons.group_outlined, 'Participants'),
+          (Icons.settings_outlined, 'More'),
         ]) {
+          final glyph = find.descendant(
+            of: find.widgetWithText(CourseSectionHeader, title),
+            matching: find.byIcon(icon),
+          );
+          expect(glyph, findsOneWidget, reason: title);
           expect(
-            // A setting's tile may reuse a heading's glyph further down.
-            leading(find.byIcon(icon).first),
+            leading(tester, glyph),
+            moreOrLessEquals(hung, epsilon: 0.5),
+            reason: '$title glyph',
+          );
+          expect(
+            trailing(tester, glyph),
             moreOrLessEquals(edge, epsilon: 0.5),
-            reason: '$icon',
+            reason: '$title glyph far edge',
+          );
+          final rect = tester.getRect(glyph);
+          expect(rect.width, CourseSectionHeader.iconSize);
+          expect(rect.left, greaterThanOrEqualTo(page.left));
+          expect(rect.right, lessThanOrEqualTo(page.right));
+          expect(
+            leading(
+              tester,
+              find.descendant(
+                of: find.byType(CourseSectionHeader),
+                matching: find.text(title),
+              ),
+            ),
+            moreOrLessEquals(rtl ? edge - 8.0 : edge + 8.0, epsilon: 0.5),
+            reason: '$title title',
           );
         }
         // The Participants section's content, whose first card starts at
         // its own edge (course_participants_preview_test.dart).
         expect(
-          leading(find.byType(CourseParticipantsPreview)),
+          leading(tester, find.byType(CourseParticipantsPreview)),
           moreOrLessEquals(edge, epsilon: 0.5),
+        );
+      });
+
+      // One line down the page's leading side: the header's close control,
+      // then each heading's icon under it; and one more, a glyph's width in:
+      // the stars and the tiles' icons under the heading icon's far edge.
+      testWidgets('in $name, ${direction.name}, the header\'s close glyph '
+          'and a heading\'s icon share a leading edge, and the icon\'s far '
+          'edge is where the stars and a More tile\'s icon start', (
+        tester,
+      ) async {
+        QuestRepo.resetOutlineCacheForTest();
+        QuestRepo.debugBuildOutline = (id, {courseRoomId}) async =>
+            Result.value(twoCanDoOutline());
+        addTearDown(() {
+          QuestRepo.debugBuildOutline = null;
+          QuestRepo.resetOutlineCacheForTest();
+          MissionXpCache.instance.seed();
+        });
+        // The learner's XP is read, as it is long before they open a course.
+        MissionXpCache.instance.seed();
+        putState(
+          room,
+          PangeaEventTypes.coursePlan,
+          CoursePlanEvent(uuid: 'quest-1', l2: 'es').toJson(),
+        );
+        giveCourseItsList(room, {'lo-1': [], 'lo-2': []});
+        // The next activity's glow pulses for as long as motion is on, so
+        // nothing would settle.
+        tester.platformDispatcher.accessibilityFeaturesTestValue =
+            const FakeAccessibilityFeatures(disableAnimations: true);
+        addTearDown(
+          tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+        );
+        await openMoreSection(
+          tester,
+          expanded: false,
+          screen: screen,
+          textDirection: direction,
+          until: find.byType(ObjectiveStarRow),
+        );
+        expect(tester.takeException(), isNull);
+
+        final closeGlyph = find.descendant(
+          of: find.byType(PanelHeader),
+          matching: find.byIcon(Icons.close),
+        );
+        expect(closeGlyph, findsOneWidget);
+        final start = leading(tester, closeGlyph);
+        expect(
+          start,
+          moreOrLessEquals(
+            fromStart(tester, PanelHeader.contentInset),
+            epsilon: 0.5,
+          ),
+        );
+
+        final headingIcons = find.descendant(
+          of: find.byType(CourseSectionHeader),
+          matching: find.byType(Icon),
+        );
+        // Itinerary, Participants and More at least.
+        expect(headingIcons.evaluate().length, greaterThanOrEqualTo(3));
+        final farEdge = trailing(tester, headingIcons.first);
+        for (final element in headingIcons.evaluate()) {
+          final icon = find.byElementPredicate((e) => e == element);
+          // Only a heading's leading glyph hangs; its shortcuts sit at the
+          // row's end.
+          if ((tester.widget<Icon>(icon).size ?? 0) !=
+                  CourseSectionHeader.iconSize ||
+              find
+                  .ancestor(of: icon, matching: find.byType(OverflowBox))
+                  .evaluate()
+                  .isEmpty) {
+            continue;
+          }
+          expect(
+            leading(tester, icon),
+            moreOrLessEquals(start, epsilon: 0.5),
+            reason: 'a heading\'s icon under the close control',
+          );
+          expect(
+            trailing(tester, icon),
+            moreOrLessEquals(farEdge, epsilon: 0.5),
+          );
+        }
+        expect(
+          (farEdge - start).abs(),
+          moreOrLessEquals(CourseSectionHeader.iconSize, epsilon: 0.5),
+        );
+
+        // The first star, and the icon of a tile in More.
+        expect(
+          leading(
+            tester,
+            find
+                .descendant(
+                  of: find.byType(ObjectiveStarRow),
+                  matching: find.byType(RoundedMark),
+                )
+                .first,
+          ),
+          moreOrLessEquals(farEdge, epsilon: 0.5),
+          reason: 'the stars',
+        );
+        expect(
+          leading(
+            tester,
+            find
+                .descendant(
+                  of: find.widgetWithText(ListTile, 'Who can join?'),
+                  matching: find.byType(Icon),
+                )
+                .first,
+          ),
+          moreOrLessEquals(farEdge, epsilon: 0.5),
+          reason: 'a More tile\'s icon',
         );
       });
     }

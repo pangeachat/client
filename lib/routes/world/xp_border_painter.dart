@@ -47,13 +47,10 @@ class XpBorderPainter extends CustomPainter {
   /// both themes; see xp_ring_contrast_test.
   static Color trackColorFor(ThemeData theme) => theme.pangea.goldTrack;
 
-  /// The filled arc for [theme]: the bright gold in light, and in dark the
-  /// paler `goldFixed`, the tone that still clears 3:1 on the mid-gold track
-  /// (the bright gold measures 2.64:1 on it).
-  static Color arcColorFor(ThemeData theme) =>
-      theme.brightness == Brightness.light
-      ? theme.pangea.goldFixedDim
-      : theme.pangea.goldFixed;
+  /// The filled arc for [theme]: the bright gold every XP bar and ring fills
+  /// with ([MissionRingPalette], [AnimatedProgressBar]), so the level ring
+  /// and the bars beside it are one colour.
+  static Color arcColorFor(ThemeData theme) => theme.pangea.goldFixedDim;
 
   XpBorderPainter({
     required this.progress,

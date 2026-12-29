@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:intl/intl.dart';
 
+import 'package:fluffychat/features/quests/mission_due_date.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
@@ -60,8 +61,20 @@ class MissionCard extends StatelessWidget {
     this.activities,
     this.languageTargetId,
     this.loading = false,
+    this.showNoteToggle = true,
+    this.starsEarned,
+    this.starsTotal,
     super.key,
   });
+
+  /// How many of the course's Can-Dos the learner has finished, and how many
+  /// there are: the summary dialog's last line.
+  final int? starsEarned;
+  final int? starsTotal;
+
+  /// Whether More, which opens the teacher's note, is offered. Off in the
+  /// collapsed course bar, where a press anywhere opens the course.
+  final bool showNoteToggle;
 
   /// How much taller the Can-Do's line is at the device's text size, for a
   /// surface that states the card's height before laying it out.
@@ -71,7 +84,11 @@ class MissionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pacing = group.pacing;
-    final header = Column(
+    final progress = this.progress;
+    // On the open page the statement, its dates and the bar are one button
+    // that opens the Can-Do's summary; nothing inside it is pressed alone.
+    final oneBlock = showNoteToggle && progress != null && !loading;
+    final Widget lines = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // The line starts at the card's own edge, with the stars above it
@@ -83,22 +100,34 @@ class MissionCard extends StatelessWidget {
             child: _MissionLink(
               statement: group.objective.objective,
               translating: group.translating,
-              leadsLine: pacing?.dueAt == null,
-              onTap: onDetails,
+              leadsLine: true,
+              onTap: oneBlock ? null : onDetails,
             ),
           ),
           dueAt: pacing?.dueAt,
           startAt: pacing?.startAt,
           timeZone: pacing?.timeZone,
           note: pacing?.note,
+          showNoteToggle: showNoteToggle && !oneBlock,
         ),
         _MissionXpMeter(
           canDoId: group.objective.id,
           progress: progress,
           onDetails: onDetails,
+          interactive: !oneBlock,
         ),
       ],
     );
+    final header = oneBlock
+        ? _MissionSummaryButton(
+            group: group,
+            progress: progress,
+            onDetails: onDetails,
+            starsEarned: starsEarned,
+            starsTotal: starsTotal,
+            child: lines,
+          )
+        : lines;
     final activities = this.activities;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -113,7 +142,7 @@ class MissionCard extends StatelessWidget {
   }
 }
 
-/// The Can-Do's line, the dates it runs and then its statement, with the
+/// The Can-Do's line, its statement and then the dates it runs, with the
 /// teacher's note behind More at the line's end: most notes restate the
 /// Can-Do, so the note takes room only when the learner asks for it. The full
 /// course plan shows every note.
@@ -132,7 +161,12 @@ class _StatementAndNote extends StatefulWidget {
     required this.startAt,
     required this.timeZone,
     required this.note,
+    this.showNoteToggle = true,
   });
+
+  /// Whether More, which opens the note, is offered. Off where the card is
+  /// shown and not worked, as in the collapsed course bar.
+  final bool showNoteToggle;
 
   @override
   State<_StatementAndNote> createState() => _StatementAndNoteState();
@@ -178,38 +212,33 @@ class _StatementAndNoteState extends State<_StatementAndNote> {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (dueAt != null) ...[
-                    MissionDueChip(
-                      dueAt: dueAt,
-                      startAt: widget.startAt,
-                      timeZone: widget.timeZone,
-                      plain: true,
-                    ),
-                    // A hairline between the dates and the statement.
-                    Container(
-                      width: 1.0,
-                      height: 16.0,
-                      margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                      color: theme.colorScheme.onSurface,
-                    ),
-                  ],
                   Flexible(child: widget.statement),
+                  // More follows the statement's last word.
+                  if (hasNote && widget.showNoteToggle)
+                    // Merged, so the button itself says whether the note is
+                    // open.
+                    MergeSemantics(
+                      child: Semantics(
+                        expanded: _open,
+                        child: TextButton(
+                          style: TextButton.styleFrom(
+                            visualDensity: VisualDensity.compact,
+                            foregroundColor: theme.colorScheme.primary,
+                          ),
+                          onPressed: () => setState(() => _open = !_open),
+                          child: Text(l10n.details),
+                        ),
+                      ),
+                    ),
                 ],
               ),
-              if (hasNote)
-                // Merged, so the button itself says whether the note is open.
-                MergeSemantics(
-                  child: Semantics(
-                    expanded: _open,
-                    child: TextButton(
-                      style: TextButton.styleFrom(
-                        visualDensity: VisualDensity.compact,
-                        foregroundColor: theme.colorScheme.onSurface,
-                      ),
-                      onPressed: () => setState(() => _open = !_open),
-                      child: Text(_open ? l10n.less : l10n.more),
-                    ),
-                  ),
+              // The dates close the line, at its far end.
+              if (dueAt != null)
+                MissionDueChip(
+                  dueAt: dueAt,
+                  startAt: widget.startAt,
+                  timeZone: widget.timeZone,
+                  plain: true,
                 ),
             ],
           ),
@@ -243,10 +272,14 @@ class _MissionXpMeter extends StatelessWidget {
   final MissionProgress? progress;
   final VoidCallback? onDetails;
 
+  /// Off where the bar is part of a larger button.
+  final bool interactive;
+
   const _MissionXpMeter({
     required this.canDoId,
     required this.progress,
     required this.onDetails,
+    this.interactive = true,
   });
 
   void _showXpDialog(BuildContext context, MissionProgress progress) {
@@ -256,19 +289,19 @@ class _MissionXpMeter extends StatelessWidget {
       builder: (dialogContext) => Dialog(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        child: Center(
-          child: MissionXpKindsCard(
-            canDoId: canDoId,
-            progress: progress,
-            width: MissionXpKindsCard.dialogWidth,
-            onClose: () => Navigator.of(dialogContext).pop(),
-            onOpenCanDo: onDetails == null
-                ? null
-                : () {
-                    Navigator.of(dialogContext).pop();
-                    onDetails();
-                  },
-          ),
+        // Sized to the card, so a press beside it reaches the barrier and
+        // closes the dialog.
+        child: MissionXpKindsCard(
+          canDoId: canDoId,
+          progress: progress,
+          width: MissionXpKindsCard.dialogWidth,
+          onClose: () => Navigator.of(dialogContext).pop(),
+          onOpenCanDo: onDetails == null
+              ? null
+              : () {
+                  Navigator.of(dialogContext).pop();
+                  onDetails();
+                },
         ),
       ),
     );
@@ -293,7 +326,7 @@ class _MissionXpMeter extends StatelessWidget {
       ),
     );
     // With no progress to tell, the bar would be a button with no name.
-    if (progress == null) return drawing;
+    if (progress == null || !interactive) return drawing;
     final numbers = NumberFormat.decimalPattern(
       Localizations.localeOf(context).toLanguageTag(),
     );
@@ -328,6 +361,158 @@ class _MissionXpMeter extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The Can-Do's statement, dates and bar as one button, which opens the
+/// Can-Do's summary: its statement, dates, the teacher's note, the bar and
+/// its XP by kind, with the way on to the Can-Do's own page.
+class _MissionSummaryButton extends StatelessWidget {
+  final QuestObjectiveGroup group;
+  final MissionProgress progress;
+  final VoidCallback? onDetails;
+  final int? starsEarned;
+  final int? starsTotal;
+  final Widget child;
+
+  const _MissionSummaryButton({
+    required this.group,
+    required this.progress,
+    required this.onDetails,
+    required this.starsEarned,
+    required this.starsTotal,
+    required this.child,
+  });
+
+  /// How far the hover wash reaches past the lines, which keep their place.
+  static const double _bleed = 8.0;
+
+  void _open(BuildContext context) {
+    final onDetails = this.onDetails;
+    final pacing = group.pacing;
+    final dueAt = pacing?.dueAt;
+    final note = pacing?.note;
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        final theme = Theme.of(dialogContext);
+        final palette = MissionRingPalette.of(dialogContext);
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          // Sized to the card, so a press beside it reaches the barrier and
+          // closes the dialog.
+          child: SingleChildScrollView(
+            child: MissionXpKindsCard(
+              canDoId: group.objective.id,
+              progress: progress,
+              width: MissionXpKindsCard.dialogWidth,
+              onClose: () => Navigator.of(dialogContext).pop(),
+              onOpenCanDo: onDetails == null
+                  ? null
+                  : () {
+                      Navigator.of(dialogContext).pop();
+                      onDetails();
+                    },
+              title: TranslatingTitle(
+                group.objective.objective,
+                translating: group.translating,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.titleMedium,
+              ),
+              starsEarned: starsEarned,
+              starsTotal: starsTotal,
+              lead: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (note != null && note.isNotEmpty) ...[
+                    MissionNoteLine(note: note, full: true),
+                    const SizedBox(height: 8.0),
+                  ],
+                  if (dueAt != null) ...[
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          WidgetSpan(
+                            alignment: PlaceholderAlignment.middle,
+                            child: Padding(
+                              padding: const EdgeInsetsDirectional.only(
+                                end: 4.0,
+                              ),
+                              child: Icon(
+                                Icons.event,
+                                size: 14.0,
+                                color: theme.colorScheme.onSurface,
+                              ),
+                            ),
+                          ),
+                          TextSpan(
+                            text: missionDueLabelFull(
+                              dialogContext,
+                              dueAt,
+                              pacing?.timeZone,
+                              startAt: pacing?.startAt,
+                            ),
+                          ),
+                        ],
+                      ),
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: theme.colorScheme.onSurface,
+                      ),
+                    ),
+                    const SizedBox(height: 10.0),
+                  ],
+                  MissionXpBar(
+                    trackColor: palette.track,
+                    fraction: palette.fractionFor(progress),
+                    color: palette.conversation,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final label = [
+      group.objective.objective,
+      // The lines under the button are hidden from a screen reader, so the
+      // button says what the statement's own label would.
+      if (group.translating) l10n.translatingLabel,
+      if (progress.satisfied) l10n.activityCompleted,
+      l10n.xpOfThresholdTowardCanDo(
+        progress.xp,
+        progress.threshold,
+        CanDoTerm.singular,
+      ),
+    ].join(', ');
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Positioned(
+          left: -_bleed,
+          right: -_bleed,
+          top: 0,
+          bottom: 0,
+          child: FocusRingTapTarget(
+            onTap: () => _open(context),
+            label: label,
+            hoverColor: scheme.onSurface.withAlpha(20),
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12.0)),
+            ),
+            child: const SizedBox.expand(),
+          ),
+        ),
+        IgnorePointer(child: ExcludeSemantics(child: child)),
+      ],
     );
   }
 }

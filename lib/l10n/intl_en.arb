@@ -6012,6 +6012,20 @@
             }
         }
     },
+    "xpToNextStar": "{xp} / {threshold} XP to next star",
+    "@xpToNextStar": {
+        "description": "Under a Can-Do in the Can-Dos list: the XP earned toward its next star, out of the XP a star takes.",
+        "placeholders": {
+            "xp": {
+                "type": "int",
+                "format": "decimalPattern"
+            },
+            "threshold": {
+                "type": "int",
+                "format": "decimalPattern"
+            }
+        }
+    },
     "xpOfThreshold": "{xp} / {threshold} XP",
     "@xpOfThreshold": {
         "placeholders": {
@@ -6146,6 +6160,20 @@
     "newCourseChat": "New course chat",
     "@newCourseChat": {
         "description": "Label of the button in the course page's Chats section header that creates a new group chat in the course. Shown to course admins."
+    },
+    "canDoCompletedActivities": "Completed activities ({num})",
+    "@canDoCompletedActivities": {
+        "description": "Section title on a Can-Do's page, above the activities for this Can-Do that the learner has completed. num is how many.",
+        "type": "String",
+        "placeholders": {
+            "num": {
+                "type": "int"
+            }
+        }
+    },
+    "canDoIncludedIn": "Included in",
+    "@canDoIncludedIn": {
+        "description": "Section title on a Can-Do's page, above the learner's courses that include this Can-Do."
     },
     "xpToYourStar": "{xp} XP to your star",
     "@xpToYourStar": {
@@ -7483,10 +7511,6 @@
     "translatingLabel": "Translating…",
     "@translatingLabel": {
         "description": "Small label under an activity card's title while the title is still in its original language and its translation is on its way."
-    },
-    "less": "Less",
-    "@less": {
-        "description": "Button at the end of a Can-Do's line on the course page that hides the teacher's note again. The counterpart of the 'More' button that showed it."
     },
     "courseItinerary": "Itinerary",
     "@courseItinerary": {

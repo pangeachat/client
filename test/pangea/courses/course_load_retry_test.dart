@@ -17,6 +17,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_card_skeleton.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/courses/course_info_chip_widget.dart';
 import 'package:fluffychat/routes/courses/course_objectives/course_objectives_view.dart';
@@ -190,7 +191,9 @@ void main() {
       };
       await tester.tap(find.text('Try again'));
       await tester.pump();
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      // Loading shows the peek's own pieces, empty, not a spinner.
+      expect(find.byType(MissionCardSkeleton), findsOneWidget);
+      expect(tester.takeException(), isNull);
 
       answer.complete();
       await tester.idle();
@@ -202,11 +205,11 @@ void main() {
   const upright = Size(390, 664);
   const sideways = Size(667, 320);
   for (final (size, textScale, bodyHeight) in [
-    (upright, 1.0, 92.0),
+    (upright, 1.0, 124.0),
     // The panel grows with the Can-Do's name at large text sizes.
-    (const Size(320, 568), 2.0, 114.0),
+    (const Size(320, 568), 2.0, 138.0),
     // The title grows with the text too, which leaves the body less.
-    (upright, 3.0, 112.0),
+    (upright, 3.0, 134.0),
     (sideways, 1.0, 37.0),
   ]) {
     testWidgets('a longer message and its button both show at $size with '

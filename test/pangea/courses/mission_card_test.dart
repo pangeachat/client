@@ -25,10 +25,10 @@ import 'package:fluffychat/routes/settings/settings_learning/language_level_type
 import 'package:fluffychat/widgets/goal_diamond.dart';
 import '../audio_players_stub.dart';
 
-/// The course page's Can-Do card (#9420, #9559): the dates it runs and its
-/// statement on one line, the teacher's note behind More, one thin XP bar
-/// with its XP by kind in its tooltip and dialog, and the Can-Do's
-/// activities.
+/// The course page's Can-Do card (#9420, #9559): its statement, the dates it
+/// runs at the line's end and one thin XP bar, which together are one button
+/// that opens the Can-Do's summary (the teacher's note, the dates in full, the
+/// bar and its XP by kind), and the Can-Do's activities.
 void main() {
   setUpAll(AudioPlayersStub.install);
   tearDownAll(AudioPlayersStub.uninstall);
@@ -67,6 +67,8 @@ void main() {
     Widget? activities,
     bool loading = false,
     String? languageTargetId,
+    int? starsEarned,
+    int? starsTotal,
     MissionProgress? progress = const MissionProgress(
       breakdown: MissionXpBreakdown(chat: 200, goals: 200),
       threshold: 1000,
@@ -98,6 +100,8 @@ void main() {
               activities: activities,
               loading: loading,
               languageTargetId: languageTargetId,
+              starsEarned: starsEarned,
+              starsTotal: starsTotal,
             ),
           ),
         ),
@@ -110,15 +114,39 @@ void main() {
         : await tester.pumpAndSettle();
   }
 
-  /// The bar's accessible name, for 400 conversation XP.
-  const barLabel =
-      'Conversation 400, Practice 0, 400 of 1,000 XP toward this Can-Do';
+  /// The summary button's accessible name, for 400 conversation XP.
+  const summaryLabel = 'Can greet., 400 of 1,000 XP toward this Can-Do';
+
+  /// The card's own bar: the summary draws a second one.
+  Finder cardBar() => find.descendant(
+    of: find.byType(MissionCard),
+    matching: find.byType(MissionXpBar),
+  );
 
   /// The bar's one fill.
-  Finder fill() => find.descendant(
-    of: find.byType(MissionXpBar),
-    matching: find.byType(DecoratedBox),
+  Finder fill() =>
+      find.descendant(of: cardBar(), matching: find.byType(DecoratedBox));
+
+  /// The one button the statement, its dates and the bar make.
+  Finder summaryButton() => find.descendant(
+    of: find.byType(MissionCard),
+    matching: find.byType(FocusRingTapTarget),
   );
+
+  /// The Can-Do's summary, open as a dialog.
+  final summary = find.byType(MissionXpKindsCard);
+  Finder inSummary(Finder finder) =>
+      find.descendant(of: summary, matching: finder);
+
+  Future<void> openSummary(WidgetTester tester) async {
+    await tester.tap(summaryButton());
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> closeSummary(WidgetTester tester) async {
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
+  }
 
   final pacing = MissionPacing(
     note: 'Lesson 6',
@@ -133,65 +161,93 @@ void main() {
     expect(find.textContaining(RegExp(r'\d')), findsNothing);
   });
 
-  testWidgets('the bar names its XP by source, and its dialog leads to the '
-      'detail page', (tester) async {
+  testWidgets('the statement, its dates and the bar are one button named by '
+      'the Can-Do and its XP, and its summary leads to the detail page', (
+    tester,
+  ) async {
     var opened = 0;
     await pump(tester, onDetails: () => opened++);
-    expect(find.bySemanticsLabel(barLabel), findsOneWidget);
-    expect(find.byType(MissionXpKindsCard), findsNothing);
+    expect(find.bySemanticsLabel(summaryLabel), findsOneWidget);
+    expect(summary, findsNothing);
 
-    await tester.tap(find.byType(MissionXpBar));
-    await tester.pumpAndSettle();
-    // The tap opens the XP by kind, not the detail page.
-    expect(opened, 0);
-    final dialog = find.byType(MissionXpKindsCard);
-    expect(dialog, findsOneWidget);
-    Finder inDialog(String text) =>
-        find.descendant(of: dialog, matching: find.text(text));
-    expect(inDialog('Conversation'), findsOneWidget);
-    expect(inDialog('Practice exercises'), findsOneWidget);
-    expect(inDialog('Communicative goals'), findsOneWidget);
-    expect(inDialog('400 / 1,000 XP'), findsOneWidget);
-
-    await tester.tap(find.text('Open Can-Do page'));
-    await tester.pumpAndSettle();
-    expect(opened, 1);
-    expect(find.byType(MissionXpKindsCard), findsNothing);
-
-    await tester.tap(find.text('Can greet.'));
-    expect(opened, 2);
-  });
-
-  testWidgets('the XP dialog closes without opening the detail page, and '
-      'offers no way on where there is none', (tester) async {
-    var opened = 0;
-    await pump(tester, onDetails: () => opened++);
-    await tester.tap(find.byType(MissionXpBar));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Close'));
-    await tester.pumpAndSettle();
-    expect(find.byType(MissionXpKindsCard), findsNothing);
-    expect(opened, 0);
-
-    // A course whose detail page can't be opened still shows its XP.
-    await pump(tester);
-    await tester.tap(find.byType(MissionXpBar));
-    await tester.pumpAndSettle();
-    expect(find.byType(MissionXpKindsCard), findsOneWidget);
-    expect(find.text('Open Can-Do page'), findsNothing);
-  });
-
-  testWidgets('the XP card\'s last line is just the XP over the XP asked '
-      'for, finished or not, and reads as a sentence aloud', (tester) async {
-    final semantics = tester.ensureSemantics();
-    Future<void> open(MissionProgress progress) async {
-      await pump(tester, progress: progress);
-      await tester.tap(find.byType(MissionXpBar));
+    // A press anywhere on it opens the summary, not the detail page.
+    for (final part in [find.text('Can greet.'), cardBar()]) {
+      await tester.tapAt(tester.getCenter(part));
       await tester.pumpAndSettle();
+      expect(opened, 0);
+      expect(summary, findsOneWidget);
+      await closeSummary(tester);
+      expect(summary, findsNothing);
     }
 
-    Finder inDialog(Finder finder) =>
-        find.descendant(of: find.byType(MissionXpKindsCard), matching: finder);
+    await openSummary(tester);
+    // No wider than the dialog's width.
+    expect(
+      tester.getSize(summary).width,
+      lessThanOrEqualTo(MissionXpKindsCard.dialogWidth),
+    );
+    // The header: close at the start, the Can-Do in the middle, its own page
+    // at the end.
+    final close = tester.getRect(find.byTooltip('Close'));
+    final title = tester.getRect(inSummary(find.text('Can greet.')));
+    final expand = tester.getRect(find.byTooltip('Open Can-Do page'));
+    expect(close.right, lessThanOrEqualTo(title.left));
+    expect(title.right, lessThanOrEqualTo(expand.left));
+    expect(inSummary(find.byIcon(Icons.open_in_full)), findsOneWidget);
+    expect(inSummary(find.text('Conversation')), findsOneWidget);
+    expect(inSummary(find.text('Practice exercises')), findsOneWidget);
+    expect(inSummary(find.text('Communicative goals')), findsOneWidget);
+    expect(inSummary(find.text('400 / 1,000 XP')), findsOneWidget);
+    // The summary's own bar, as far along as the card's.
+    expect(
+      tester
+          .widget<MissionXpBar>(inSummary(find.byType(MissionXpBar)))
+          .fraction,
+      tester.widget<MissionXpBar>(cardBar()).fraction,
+    );
+
+    await tester.tap(find.byTooltip('Open Can-Do page'));
+    await tester.pumpAndSettle();
+    expect(opened, 1);
+    expect(summary, findsNothing);
+  });
+
+  testWidgets('the summary closes by its X or a press outside it without '
+      'opening the detail page, and offers no way on where there is none', (
+    tester,
+  ) async {
+    var opened = 0;
+    await pump(tester, onDetails: () => opened++);
+    await openSummary(tester);
+    await closeSummary(tester);
+    expect(summary, findsNothing);
+    expect(opened, 0);
+
+    await openSummary(tester);
+    expect(summary, findsOneWidget);
+    await tester.tapAt(const Offset(5.0, 5.0));
+    await tester.pumpAndSettle();
+    expect(summary, findsNothing);
+    expect(opened, 0);
+
+    // A course whose detail page can't be opened still shows its summary.
+    await pump(tester);
+    await openSummary(tester);
+    expect(summary, findsOneWidget);
+    expect(find.byTooltip('Open Can-Do page'), findsNothing);
+    expect(find.byIcon(Icons.open_in_full), findsNothing);
+    expect(find.byTooltip('Close'), findsOneWidget);
+  });
+
+  testWidgets('the summary\'s last line is the XP over the XP asked for, '
+      'finished or not, read aloud as a sentence, and the course\'s stars', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    Future<void> open(MissionProgress progress) async {
+      await pump(tester, progress: progress, starsEarned: 2, starsTotal: 5);
+      await openSummary(tester);
+    }
 
     await open(
       const MissionProgress(
@@ -199,7 +255,7 @@ void main() {
         threshold: 1000,
       ),
     );
-    expect(inDialog(find.text('13 / 1,000 XP')), findsOneWidget);
+    expect(inSummary(find.text('13 / 1,000 XP')), findsOneWidget);
     // A screen reader hears the sentence in place of the slash.
     final spoken = tester.widget<Semantics>(
       find
@@ -211,9 +267,22 @@ void main() {
     );
     expect(spoken.properties.label, '13 of 1,000 XP toward this Can-Do');
     expect(spoken.excludeSemantics, isTrue);
-    expect(inDialog(find.textContaining('toward')), findsNothing);
-    await tester.tap(find.text('Close'));
-    await tester.pumpAndSettle();
+    expect(inSummary(find.textContaining('toward')), findsNothing);
+    // The stars close the same line, with a star after the count.
+    final xp = tester.getRect(inSummary(find.text('13 / 1,000 XP')));
+    final stars = tester.getRect(inSummary(find.text('2 / 5')));
+    final star = tester.getRect(inSummary(find.byType(RoundedMark)));
+    expect(stars.center.dy, closeTo(xp.center.dy, 4.0));
+    expect(xp.right, lessThanOrEqualTo(stars.left));
+    expect(stars.right, lessThanOrEqualTo(star.left));
+    // It is the last line: under every kind of XP.
+    expect(
+      xp.top,
+      greaterThanOrEqualTo(
+        tester.getRect(inSummary(find.text('Grammar'))).bottom,
+      ),
+    );
+    await closeSummary(tester);
 
     // Finished: thousands separators kept, and no "Completed" before it.
     await open(
@@ -222,18 +291,23 @@ void main() {
         threshold: 1000,
       ),
     );
-    expect(inDialog(find.text('2,655 / 1,000 XP')), findsOneWidget);
-    expect(inDialog(find.textContaining('Completed')), findsNothing);
-    expect(inDialog(find.textContaining('toward')), findsNothing);
+    expect(inSummary(find.text('2,655 / 1,000 XP')), findsOneWidget);
+    expect(inSummary(find.textContaining('Completed')), findsNothing);
+    expect(inSummary(find.textContaining('toward')), findsNothing);
+    await closeSummary(tester);
+
+    // With no count of stars handed over, the line is the XP alone.
+    await pump(tester);
+    await openSummary(tester);
+    expect(inSummary(find.byType(RoundedMark)), findsNothing);
     semantics.dispose();
   });
 
   testWidgets('each kind of XP is led by the level page\'s mark for it, not '
       'a coloured dot', (tester) async {
     await pump(tester);
-    await tester.tap(find.byType(MissionXpBar));
-    await tester.pumpAndSettle();
-    final card = find.byType(MissionXpKindsCard);
+    await openSummary(tester);
+    final card = summary;
 
     /// The mark leading the row named [name].
     Finder markOf(String name) => find.descendant(
@@ -295,11 +369,21 @@ void main() {
         return rtl ? rect.right : rect.left;
       }
 
-      // With dates, they lead the line; without, the name does.
+      double trailing(Finder finder) {
+        final rect = tester.getRect(finder);
+        return rtl ? rect.left : rect.right;
+      }
+
+      // The name leads the line, with dates on it or without.
       await pump(tester, pacing: pacing, textDirection: direction);
       final edge = leading(find.byType(MissionCard));
-      expect(leading(find.byType(MissionDueChip)), edge);
+      expect(leading(find.text('Can greet.')), edge);
       expect(leading(find.byType(MissionXpBar)), edge);
+      // The dates close the line, at the card's far edge.
+      expect(
+        trailing(find.byType(MissionDueChip)),
+        trailing(find.byType(MissionCard)),
+      );
 
       await pump(tester, textDirection: direction);
       expect(leading(find.text('Can greet.')), edge);
@@ -307,22 +391,50 @@ void main() {
     }
   });
 
-  testWidgets('hovering the bar shows its XP by kind', (tester) async {
+  testWidgets('hovering the Can-Do\'s button washes it and shows no card; '
+      'the XP by kind is in its summary', (tester) async {
     await pump(tester);
     final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
     addTearDown(mouse.removePointer);
     await mouse.addPointer(location: Offset.zero);
-    await mouse.moveTo(tester.getCenter(find.byType(MissionXpBar)));
+    await mouse.moveTo(tester.getCenter(cardBar()));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
-    final card = find.byType(MissionXpKindsCard);
-    expect(card, findsOneWidget);
-    // The tooltip only tells; the buttons are the dialog's.
-    expect(find.text('Close'), findsNothing);
+    // No tooltip over the bar any more.
+    expect(summary, findsNothing);
+    expect(find.byType(Tooltip), findsNothing);
+    // The hover effect is the button's wash, which reaches past the lines
+    // and leaves them where they were.
+    final button = tester.widget<FocusRingTapTarget>(summaryButton());
+    expect(button.hoverColor, isNotNull);
+    expect(button.hoverColor!.a, greaterThan(0.0));
+    final wash = tester.getRect(summaryButton());
+    final card = tester.getRect(find.byType(MissionCard));
+    expect(wash.left, lessThan(card.left));
+    expect(wash.right, greaterThan(card.right));
     expect(
-      find.descendant(of: card, matching: find.text('Text messaging')),
-      findsOneWidget,
+      wash.top,
+      lessThanOrEqualTo(tester.getRect(find.text('Can greet.')).top),
     );
+    expect(wash.bottom, greaterThanOrEqualTo(tester.getRect(cardBar()).bottom));
+
+    await mouse.moveTo(Offset.zero);
+    await openSummary(tester);
+    // Both groups and each group's four kinds.
+    for (final name in [
+      'Conversation',
+      'Communicative goals',
+      'Text messaging',
+      'Voice messages',
+      'Voice/video calls',
+      'Practice exercises',
+      'Speaking',
+      'Listening',
+      'Vocab',
+      'Grammar',
+    ]) {
+      expect(inSummary(find.text(name)), findsOneWidget, reason: name);
+    }
   });
 
   testWidgets('the bar is one thin fill for the whole total, with no icons '
@@ -358,9 +470,15 @@ void main() {
     expect(bar().fraction, closeTo(0.7, 1e-9));
     expect(tester.getRect(fill()).width, filled.width);
 
-    // No XP, no fill.
+    // No XP: a dot of the fill at the bar's start, as wide as it is tall,
+    // says what the bar is and that the rest is unfilled.
     await pump(tester, progress: split(0, 0));
-    expect(fill(), findsNothing);
+    expect(fill(), findsOneWidget);
+    final dot = tester.getRect(fill());
+    final empty = tester.getRect(find.byType(MissionXpBar));
+    expect(dot.width, closeTo(dot.height, 0.01));
+    expect(dot.left - empty.left, closeTo(1.5, 0.01));
+    expect(dot.width, lessThan(empty.width / 10));
   });
 
   testWidgets('the card has no arrows of its own: the stars step between '
@@ -388,11 +506,15 @@ void main() {
     expect(filled.left, greaterThan(track.center.dx - track.width / 2 + 10));
 
     double x(Finder finder) => tester.getCenter(finder).dx;
+    // The name is rightmost, and the dates are at the line's end.
     expect(
-      x(find.byType(MissionDueChip)),
-      greaterThan(x(find.text('Can greet.'))),
+      x(find.text('Can greet.')),
+      greaterThan(x(find.byType(MissionDueChip))),
     );
-    expect(x(find.text('Can greet.')), greaterThan(x(find.text('More'))));
+    expect(find.text('Details'), findsNothing);
+    final card = tester.getRect(find.byType(MissionCard));
+    expect(tester.getRect(find.text('Can greet.')).right, card.right);
+    expect(tester.getRect(find.byType(MissionDueChip)).left, card.left);
   });
 
   testWidgets('with no progress to tell, the bar is not a nameless button', (
@@ -408,8 +530,8 @@ void main() {
     expect(opened, 1);
   });
 
-  testWidgets('the dates lead the Can-Do\'s line as a range, the name '
-      'follows, and the bar sits below', (tester) async {
+  testWidgets('the name leads the Can-Do\'s line, the dates close the line '
+      'as a range, and the bar sits below', (tester) async {
     await pump(tester, pacing: pacing);
     // A range in the course's zone, never framed as a due date.
     expect(
@@ -420,14 +542,82 @@ void main() {
 
     final dates = tester.getRect(find.byType(MissionDueChip));
     final statement = tester.getRect(find.text('Can greet.'));
-    final more = tester.getRect(find.text('More'));
     final bar = tester.getRect(find.byType(MissionXpBar));
-    expect(dates.right, lessThanOrEqualTo(statement.left));
-    expect(statement.right, lessThanOrEqualTo(more.left));
-    // One line: the three overlap vertically.
+    final card = tester.getRect(find.byType(MissionCard));
+    expect(statement.left, card.left);
+    expect(statement.right, lessThanOrEqualTo(dates.left));
+    expect(dates.right, card.right);
+    // Nothing of its own to press between the name and the dates.
+    expect(find.text('Details'), findsNothing);
+    expect(find.byType(TextButton), findsNothing);
+    // No rule divides the line.
+    expect(
+      find.descendant(
+        of: find.byType(MissionCard),
+        matching: find.byWidgetPredicate(
+          (w) => w is Container && w.constraints?.maxWidth == 1.0,
+        ),
+      ),
+      findsNothing,
+    );
+    // One line: the two overlap vertically.
     expect(dates.center.dy, closeTo(statement.center.dy, 4.0));
-    expect(more.center.dy, closeTo(statement.center.dy, 4.0));
     expect(bar.top, greaterThanOrEqualTo(statement.bottom));
+  });
+
+  testWidgets('the summary writes the dates out in full, between the note '
+      'and the bar', (tester) async {
+    await pump(tester, pacing: pacing);
+    await openSummary(tester);
+    final full = inSummary(
+      find.textContaining(
+        'Monday, December 28 – Friday, January 8',
+        findRichText: true,
+      ),
+    );
+    expect(full, findsOneWidget);
+    expect(inSummary(find.byType(MissionDueChip)), findsNothing);
+    expect(
+      inSummary(find.textContaining('Due', findRichText: true)),
+      findsNothing,
+    );
+    final dates = tester.getRect(full);
+    expect(
+      dates.top,
+      greaterThanOrEqualTo(
+        tester.getRect(inSummary(find.text('Lesson 6'))).bottom,
+      ),
+    );
+    expect(
+      tester.getRect(inSummary(find.byType(MissionXpBar))).top,
+      greaterThanOrEqualTo(dates.bottom),
+    );
+    await closeSummary(tester);
+
+    // With no start known, the end date alone.
+    await pump(
+      tester,
+      pacing: MissionPacing(
+        dueAt: DateTime.utc(2027, 1, 8, 22),
+        timeZone: 'America/New_York',
+      ),
+    );
+    await openSummary(tester);
+    expect(
+      inSummary(find.textContaining('Friday, January 8', findRichText: true)),
+      findsOneWidget,
+    );
+    expect(
+      inSummary(find.textContaining('–', findRichText: true)),
+      findsNothing,
+    );
+    await closeSummary(tester);
+
+    // With no dates, none in the summary.
+    await pump(tester, pacing: const MissionPacing(note: 'Lesson 6'));
+    await openSummary(tester);
+    expect(inSummary(find.byIcon(Icons.event)), findsNothing);
+    expect(inSummary(find.text('Lesson 6')), findsOneWidget);
   });
 
   testWidgets('with no start known, the line shows the end date alone', (
@@ -448,60 +638,81 @@ void main() {
     await pump(tester, pacing: const MissionPacing(note: 'Lesson 6'));
     expect(find.byType(MissionDueChip), findsNothing);
     expect(find.text('Can greet.'), findsOneWidget);
-    expect(find.text('More'), findsOneWidget);
+    // The note is the summary's, with nothing on the card to open it.
+    expect(find.text('Details'), findsNothing);
+    expect(find.text('Lesson 6'), findsNothing);
   });
 
-  testWidgets('More opens the teacher\'s note between the line and the bar, '
-      'and Less closes it', (tester) async {
-    final semantics = tester.ensureSemantics();
-    await pump(tester, pacing: pacing);
-    expect(find.text('Lesson 6'), findsNothing);
-    expect(find.text('Less'), findsNothing);
-    // No note icon: the word is the control.
+  testWidgets('the teacher\'s note is not on the card: the summary shows it '
+      'in full, under the Can-Do and above the dates, the bar and the XP by '
+      'kind', (tester) async {
+    final long = List.filled(40, 'Read chapter six before class.').join(' ');
+    await pump(
+      tester,
+      pacing: MissionPacing(
+        note: long,
+        startAt: pacing.startAt,
+        dueAt: pacing.dueAt,
+        timeZone: pacing.timeZone,
+      ),
+    );
+    // No note, no word to open it and no note icon on the card.
+    expect(find.text(long), findsNothing);
+    expect(find.text('Details'), findsNothing);
     expect(find.byIcon(Icons.notes), findsNothing);
-    expect(
-      tester.getSemantics(find.text('More')),
-      isSemantics(isButton: true, isExpanded: false, hasExpandedState: true),
-    );
-    final closedBarTop = tester.getRect(find.byType(MissionXpBar)).top;
+    expect(find.byType(MissionNoteLine), findsNothing);
 
-    await tester.tap(find.text('More'));
-    await tester.pumpAndSettle();
-    expect(find.text('More'), findsNothing);
+    await openSummary(tester);
+    // The whole note, with no "Show more" to press.
+    expect(inSummary(find.text(long)), findsOneWidget);
     expect(
-      tester.getSemantics(find.text('Less')),
-      isSemantics(isButton: true, isExpanded: true, hasExpandedState: true),
+      tester
+          .widget<MissionNoteLine>(inSummary(find.byType(MissionNoteLine)))
+          .full,
+      isTrue,
     );
-    final statement = tester.getRect(find.text('Can greet.'));
-    final note = tester.getRect(find.text('Lesson 6'));
-    final bar = tester.getRect(find.byType(MissionXpBar));
-    expect(note.top, greaterThanOrEqualTo(statement.bottom));
-    expect(bar.top, greaterThanOrEqualTo(note.bottom));
-    expect(bar.top, greaterThan(closedBarTop));
+    expect(tester.widget<Text>(find.text(long)).maxLines, isNull);
+    expect(find.text('Show more'), findsNothing);
+
+    final title = tester.getRect(inSummary(find.text('Can greet.')));
+    final note = tester.getRect(inSummary(find.text(long)));
+    final dates = tester.getRect(inSummary(find.byIcon(Icons.event)));
+    final bar = tester.getRect(inSummary(find.byType(MissionXpBar)));
+    final kinds = tester.getRect(inSummary(find.text('Conversation')));
+    expect(note.top, greaterThanOrEqualTo(title.bottom));
+    expect(dates.top, greaterThanOrEqualTo(note.bottom));
+    expect(bar.top, greaterThanOrEqualTo(dates.bottom));
+    expect(kinds.top, greaterThanOrEqualTo(bar.bottom));
 
     // The note is one size below the Can-Do's name.
-    final context = tester.element(find.byType(MissionCard));
+    final context = tester.element(summary);
     final textTheme = Theme.of(context).textTheme;
     expect(
-      tester.widget<Text>(find.text('Lesson 6')).style?.fontSize,
+      tester.widget<Text>(find.text(long)).style?.fontSize,
       textTheme.bodyMedium?.fontSize,
     );
     expect(
       textTheme.bodyMedium!.fontSize!,
       lessThan(textTheme.titleMedium!.fontSize!),
     );
-
-    await tester.tap(find.text('Less'));
-    await tester.pumpAndSettle();
-    expect(find.text('Lesson 6'), findsNothing);
-    expect(tester.getRect(find.byType(MissionXpBar)).top, closedBarTop);
-    semantics.dispose();
   });
 
-  testWidgets('the note grows open over time, not at once', (tester) async {
-    await pump(tester, pacing: pacing);
+  // A card with no progress (a preview) has no summary to open, so it keeps
+  // Details for the teacher's note.
+  testWidgets('with no progress to open a summary on, Details opens the '
+      'teacher\'s note under the line and closes it, growing over time', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pump(tester, pacing: pacing, progress: null);
+    expect(find.byType(FocusRingTapTarget), findsNothing);
+    expect(find.text('Lesson 6'), findsNothing);
+    expect(
+      tester.getSemantics(find.text('Details')),
+      isSemantics(isButton: true, isExpanded: false, hasExpandedState: true),
+    );
     final closedBarTop = tester.getRect(find.byType(MissionXpBar)).top;
-    await tester.tap(find.text('More'));
+    await tester.tap(find.text('Details'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 60));
     final midway = tester.getRect(find.byType(MissionXpBar)).top;
@@ -509,9 +720,23 @@ void main() {
     final open = tester.getRect(find.byType(MissionXpBar)).top;
     expect(midway, greaterThan(closedBarTop));
     expect(midway, lessThan(open));
+    expect(
+      tester.getSemantics(find.text('Details')),
+      isSemantics(isButton: true, isExpanded: true, hasExpandedState: true),
+    );
+    final statement = tester.getRect(find.text('Can greet.'));
+    final note = tester.getRect(find.text('Lesson 6'));
+    expect(note.top, greaterThanOrEqualTo(statement.bottom));
+    expect(open, greaterThanOrEqualTo(note.bottom));
+
+    await tester.tap(find.text('Details'));
+    await tester.pumpAndSettle();
+    expect(find.text('Lesson 6'), findsNothing);
+    expect(tester.getRect(find.byType(MissionXpBar)).top, closedBarTop);
+    semantics.dispose();
   });
 
-  testWidgets('More worked by keyboard keeps the focus, and another '
+  testWidgets('Details worked by keyboard keeps the focus, and another '
       'Can-Do\'s note starts closed', (tester) async {
     var step = 1;
     late StateSetter restep;
@@ -545,49 +770,61 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    Focus.of(tester.element(find.text('More'))).requestFocus();
+    Focus.of(tester.element(find.text('Details'))).requestFocus();
     await tester.pump();
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
     expect(find.text('Read the chapter'), findsOneWidget);
     // The control that was pressed is still the focused one.
-    expect(Focus.of(tester.element(find.text('Less'))).hasPrimaryFocus, isTrue);
+    expect(
+      Focus.of(tester.element(find.text('Details'))).hasPrimaryFocus,
+      isTrue,
+    );
 
     restep(() => step++);
     await tester.pumpAndSettle();
     expect(find.text('Can-Do 2.'), findsOneWidget);
     expect(find.text('Read the chapter'), findsNothing);
-    expect(find.text('More'), findsOneWidget);
+    expect(find.text('Details'), findsOneWidget);
   });
 
-  testWidgets('the bar\'s named button tells a screen reader it has focus', (
-    tester,
-  ) async {
+  testWidgets('the Can-Do\'s named button tells a screen reader it has '
+      'focus, and opens the summary from the keyboard', (tester) async {
     final semantics = tester.ensureSemantics();
     await pump(tester, onDetails: () {});
-    final node = find.bySemanticsLabel(barLabel);
+    final node = find.bySemanticsLabel(summaryLabel);
     SemanticsData data() => tester.getSemantics(node).getSemanticsData();
     expect(data().hasAction(SemanticsAction.tap), isTrue);
     expect(data().flagsCollection.isButton, isTrue);
     expect(data().flagsCollection.isFocused, Tristate.isFalse);
-    Focus.of(tester.element(find.byType(MissionXpBar))).requestFocus();
+    // One node: the lines under the button add no names of their own.
+    expect(find.bySemanticsLabel('Can greet.'), findsNothing);
+    Focus.of(
+      tester.element(
+        find.descendant(of: summaryButton(), matching: find.byType(FocusRing)),
+      ),
+    ).requestFocus();
     await tester.pumpAndSettle();
     expect(data().flagsCollection.isFocused, Tristate.isTrue);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(summary, findsOneWidget);
     semantics.dispose();
   });
 
-  testWidgets('no note, no More', (tester) async {
+  testWidgets('no note, no Details', (tester) async {
     await pump(tester);
-    expect(find.text('More'), findsNothing);
+    expect(find.text('Details'), findsNothing);
     expect(find.byIcon(Icons.notes), findsNothing);
   });
 
-  testWidgets('each link in the card shows the keyboard focus ring', (
+  testWidgets('the card\'s one button shows the keyboard focus ring', (
     tester,
   ) async {
     await pump(tester, onDetails: () {});
-    // The statement and the bar.
-    expect(find.byType(FocusRingTapTarget), findsNWidgets(2));
+    // The statement, its dates and the bar are one target, not two links.
+    expect(find.byType(FocusRingTapTarget), findsOneWidget);
+    expect(find.byType(FocusRing), findsOneWidget);
   });
 
   // client#10086: the best XP the learner has had decides it.
@@ -611,8 +848,13 @@ void main() {
     expect(find.text('Can greet.'), findsOneWidget);
     final bar = tester.widget<MissionXpBar>(find.byType(MissionXpBar));
     expect(bar.fraction, closeTo(0.4, 0.001));
-    // The statement still leads on: its tap is where the switch is offered.
-    await tester.tap(find.text('Can greet.'));
+    // The summary still leads on: its way to the Can-Do's page is where the
+    // switch is offered.
+    await openSummary(tester);
+    expect(opened, 0);
+    expect(inSummary(find.text('400 / 1,000 XP')), findsOneWidget);
+    await tester.tap(find.byTooltip('Open Can-Do page'));
+    await tester.pumpAndSettle();
     expect(opened, 1);
   });
 
@@ -640,9 +882,21 @@ void main() {
     await pump(tester, progress: at(1000));
     expect(filled(), 1.0);
     expect(
-      find.bySemanticsLabel(RegExp('^Completed.*200 of 1,000 XP')),
+      find.bySemanticsLabel(
+        'Can greet., Completed, 200 of 1,000 XP toward this Can-Do',
+      ),
       findsOneWidget,
     );
+    // The summary's bar is as full, over the XP the learner has now.
+    await openSummary(tester);
+    expect(
+      tester
+          .widget<MissionXpBar>(inSummary(find.byType(MissionXpBar)))
+          .fraction,
+      1.0,
+    );
+    expect(inSummary(find.text('200 / 1,000 XP')), findsOneWidget);
+    await closeSummary(tester);
 
     // The teacher asks for more than that best.
     await pump(tester, progress: at(2000));

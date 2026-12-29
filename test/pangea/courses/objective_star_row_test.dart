@@ -39,7 +39,6 @@ void main() {
     WidgetTester tester, {
     void Function(int)? onTap,
     List<ObjectiveStarData> items = items,
-    bool collapsed = false,
     TextDirection textDirection = TextDirection.ltr,
   }) async {
     await tester.pumpWidget(
@@ -49,11 +48,7 @@ void main() {
         home: Scaffold(
           body: Directionality(
             textDirection: textDirection,
-            child: ObjectiveStarRow(
-              items: items,
-              onTap: onTap,
-              collapsed: collapsed,
-            ),
+            child: ObjectiveStarRow(items: items, onTap: onTap),
           ),
         ),
       ),
@@ -92,14 +87,35 @@ void main() {
     expect(find.byType(Text), findsNothing);
   });
 
-  testWidgets('the star on show is larger and purple, complete or not', (
+  // The pick is a ring around the star, so the star keeps the colour and
+  // size that say how far along it is.
+  testWidgets('the star on show gains a ring and keeps its colour and size', (
     tester,
   ) async {
+    Finder ringOf(int index) => find.descendant(
+      of: star(index),
+      matching: find.byWidgetPredicate(
+        (w) =>
+            w is DecoratedBox &&
+            w.decoration is BoxDecoration &&
+            (w.decoration as BoxDecoration).shape == BoxShape.circle &&
+            (w.decoration as BoxDecoration).border != null,
+      ),
+    );
+
+    await pump(tester);
+    final plain = {
+      for (final index in [1, 3])
+        index: (mark(tester, index).fill, mark(tester, index).size),
+    };
     for (final index in [1, 3]) {
       await pump(tester, items: withSelected(index));
-      final scheme = Theme.of(tester.element(star(1))).colorScheme;
-      expect(mark(tester, index).fill, scheme.primaryContainer);
-      expect(mark(tester, index).size, greaterThan(mark(tester, 2).size));
+      expect(ringOf(index), findsOneWidget);
+      expect(ringOf(2), findsNothing);
+      expect((
+        mark(tester, index).fill,
+        mark(tester, index).size,
+      ), plain[index]);
     }
   });
 
@@ -171,18 +187,6 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('collapsed, the Mission on show is named on one line', (
-    tester,
-  ) async {
-    await pump(tester, collapsed: true, items: withSelected(3));
-    expect(find.text('Can order a coffee.'), findsOneWidget);
-    expect(find.text('Can introduce themselves.'), findsNothing);
-    expect(
-      tester.getSize(find.byType(ObjectiveStarRow)).height,
-      ObjectiveStarRow.collapsedHeight,
-    );
-  });
-
   testWidgets('a star\'s named button tells a screen reader it has focus', (
     tester,
   ) async {
@@ -247,28 +251,6 @@ void main() {
     }
   });
 
-  testWidgets('collapsed, the name follows the device text size', (
-    tester,
-  ) async {
-    await pump(tester, collapsed: true, items: withSelected(3));
-    final name = find.text('Can order a coffee.');
-    final normal = tester.getSize(name).height;
-
-    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
-    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await pump(tester, collapsed: true, items: withSelected(3));
-    expect(tester.takeException(), isNull);
-    expect(tester.getSize(name).height, moreOrLessEquals(normal * 2));
-    final row = tester.getRect(find.byType(ObjectiveStarRow));
-    expect(
-      row.height,
-      ObjectiveStarRow.collapsedHeightOf(
-        tester.element(find.byType(ObjectiveStarRow)),
-      ),
-    );
-    expect(tester.getRect(name).bottom, lessThanOrEqualTo(row.bottom));
-  });
-
   testWidgets('the class location is announced and a ping is marked too', (
     tester,
   ) async {
@@ -306,7 +288,6 @@ void main() {
     Future<void> pumpNarrow(
       WidgetTester tester, {
       required int selected,
-      bool collapsed = false,
       TextDirection textDirection = TextDirection.ltr,
     }) async {
       tester.view.physicalSize = const Size(320.0, 640.0);
@@ -314,7 +295,6 @@ void main() {
       addTearDown(tester.view.reset);
       await pump(
         tester,
-        collapsed: collapsed,
         textDirection: textDirection,
         items: [
           for (var i = 1; i <= 12; i++)
@@ -328,18 +308,12 @@ void main() {
       );
     }
 
-    // With a Mission on show in the full page, the statement's own arrows step
-    // along, so the row carries none; the collapsed bar has no statement arrows, so it does.
-    for (final collapsed in [false, true]) {
-      testWidgets('with a Mission on show, has scroll arrows only when '
-          'collapsed ($collapsed)', (tester) async {
-        await pumpNarrow(tester, selected: 9, collapsed: collapsed);
-        expect(
-          find.byType(ObjectiveSectionScrollArrow),
-          collapsed ? findsNWidgets(2) : findsNothing,
-        );
-      });
-    }
+    // Nothing else brings the stars past the edge to a mouse, which can't
+    // drag the row, so every row has the arrows, with a Mission on show too.
+    testWidgets('with a Mission on show, has scroll arrows', (tester) async {
+      await pumpNarrow(tester, selected: 9);
+      expect(find.byType(ObjectiveSectionScrollArrow), findsNWidgets(2));
+    });
 
     // A complete course shows no Mission card, so nothing else would bring
     // the last stars to a mouse, which can't drag the row.
@@ -363,7 +337,6 @@ void main() {
           await pumpNarrow(
             tester,
             selected: selected,
-            collapsed: true,
             textDirection: textDirection,
           );
           final picked = tester.getRect(star(selected));

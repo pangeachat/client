@@ -69,26 +69,16 @@ void main() {
       group: group(t),
       progress: progress,
       stars: 0,
+      bestXp: 0,
       courseId: '!a:test',
       selected: false,
-    ),
-    'the collapsed course header': (t) => ObjectiveStarRow(
-      collapsed: true,
-      items: [
-        ObjectiveStarData(
-          index: 1,
-          statement: statement,
-          translating: t,
-          selected: true,
-          state: ObjectiveStarState.current,
-        ),
-      ],
     ),
     "a Can-Do's page": (t) => ObjectiveHero(
       statement: statement,
       translating: t,
       progress: progress,
       stars: 0,
+      bestXp: 0,
       skillXp: const {},
     ),
   };

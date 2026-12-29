@@ -10,7 +10,8 @@ import 'package:fluffychat/features/tutorials/tutorial_target.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/pangea_icon_button.dart';
-import 'package:fluffychat/routes/courses/course_objectives/objective_star_row.dart';
+import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
 import 'package:fluffychat/widgets/layouts/cavity_controls.dart';
 import 'package:fluffychat/widgets/layouts/mobile_course_slot.dart';
 
@@ -277,15 +278,16 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   /// rendered height to assert the keyboard behaviour (#7754).
   static const Key _cavityBoxKey = ValueKey('navCavityBox');
 
-  /// The collapsed peek height for a course sheet (the only cavity that peeks).
-  /// Sized to the course card's compact form — the drag handle, the card's
-  /// header and its Mission stars with the shown one's name — so the collapsed default shows
-  /// the course identity and its Missions. The body this leaves the card stays
-  /// just under the card's compact threshold (`compactCardMaxHeight` in
-  /// space_details_content.dart), so the card renders only the stars and
-  /// never overflows; its sections slide in as the learner drags up (#7597).
-  /// It grows with the shown Mission's name at large text sizes.
-  static const double _peekHeight = 172.0;
+  /// The collapsed peek height for a course sheet (the only cavity that
+  /// peeks): the drag handle and the card's header ([_peekChrome]), then the
+  /// collapsed course's body ([CourseItineraryPeek]) — its stars, the Can-Do
+  /// on show and its progress bar. The body this leaves the card stays under
+  /// the card's compact threshold (`compactCardMaxHeight` in
+  /// space_details_content.dart), so the card renders only that and never
+  /// overflows; its sections slide in as the learner drags up (#7597). It
+  /// grows with the Can-Do's line at large text sizes.
+  static const double _peekChrome = 86.0;
+  static const double _peekHeight = _peekChrome + CourseItineraryPeek.height;
   static const Duration _animationDuration = Duration(milliseconds: 320);
 
   /// True while a finger is moving the sheet, so the height follows it at
@@ -509,7 +511,7 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
   /// content shows, but well short of half.
   double _peekFraction(double maxHeightPx) {
     if (maxHeightPx <= 0) return 0.2;
-    final height = _peekHeight + ObjectiveStarRow.textGrowth(context);
+    final height = _peekHeight + MissionCard.statementTextGrowth(context);
     return (height / maxHeightPx).clamp(0.05, 0.9);
   }
 

@@ -43,7 +43,19 @@ class CourseSectionHeader extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: _spacing,
       children: [
-        if (icon != null) Icon(icon, size: iconSize),
+        // The icon hangs to the start of the section's content edge, so the
+        // content under the heading lines up with the icon's far side.
+        if (icon != null)
+          SizedBox(
+            width: 0.0,
+            height: iconSize,
+            child: OverflowBox(
+              alignment: AlignmentDirectional.centerEnd,
+              minWidth: iconSize,
+              maxWidth: iconSize,
+              child: Icon(icon, size: iconSize),
+            ),
+          ),
         Flexible(
           child: Text(
             title,

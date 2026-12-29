@@ -26,6 +26,7 @@ import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/courses/course_objectives/activity_carousel.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_pacing.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_xp_bar.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_xp_kinds_card.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_star_row.dart';
@@ -295,23 +296,25 @@ void main() {
         matching: find.byIcon(Icons.expand_more),
       ),
     );
+    // The X's glyph is at the header's inset, as the open card's is, over
+    // where the open page's heading icons start.
     expect(
       x.left,
-      greaterThanOrEqualTo(bar.left + PanelHeader.horizontalPadding),
+      moreOrLessEquals(bar.left + PanelHeader.contentInset, epsilon: 0.5),
     );
     expect(title.left, greaterThanOrEqualTo(x.right));
     // The first star itself starts where the open page's sections do.
     expect(
       firstStar.left,
       moreOrLessEquals(
-        bar.left + SpaceDetailsContent.contentPadding.left,
+        bar.left + SpaceDetailsContent.contentPadding.start,
         epsilon: 0.5,
       ),
     );
     // The row never runs past the sections' trailing edge.
     expect(
       stars.right,
-      lessThanOrEqualTo(bar.right - SpaceDetailsContent.contentPadding.right),
+      lessThanOrEqualTo(bar.right - SpaceDetailsContent.contentPadding.end),
     );
     expect(glyph.right, bar.right - PanelHeader.contentInset);
   });
@@ -376,12 +379,7 @@ void main() {
     expect(find.byType(CourseSectionHeader), findsNothing);
     expect(find.byType(ActivityCarousel), findsNothing);
 
-    // The full-size stars, with no name under them: the Can-Do's own line
-    // names it.
-    expect(
-      tester.widget<ObjectiveStarRow>(find.byType(ObjectiveStarRow)).collapsed,
-      isFalse,
-    );
+    // The Can-Do's own line names it.
     final statement = find.descendant(
       of: find.byType(MissionCard),
       matching: find.byType(TranslatingTitle),
@@ -402,10 +400,78 @@ void main() {
     );
 
     // The line and the bar start where the first star does.
-    final edge = bar.left + SpaceDetailsContent.contentPadding.left;
+    final edge = bar.left + SpaceDetailsContent.contentPadding.start;
     expect(xpBar.left, moreOrLessEquals(edge, epsilon: 0.5));
     expect(line.left, moreOrLessEquals(edge, epsilon: 0.5));
   });
+
+  // On the open page Details opens the teacher's note; in the collapsed bar
+  // a press anywhere opens the course, so Details is not offered.
+  testWidgets('shows no Details for a Can-Do that has a note', (tester) async {
+    final room = stubTwoMissionCourse();
+    putCopy(
+      room,
+      {'lo-1': [], 'lo-2': []},
+      revision: 2,
+      notes: {'lo-1': 'Lesson 6', 'lo-2': 'Lesson 7'},
+    );
+    await pumpBar(tester);
+
+    final card = find.byType(MissionCard);
+    expect(card, findsOneWidget);
+    final pacing = tester.widget<MissionCard>(card).group.pacing;
+    expect(pacing?.note, isNotEmpty, reason: 'the Can-Do on show has a note');
+    expect(tester.widget<MissionCard>(card).showNoteToggle, isFalse);
+    expect(find.text('Details'), findsNothing);
+    expect(
+      find.descendant(of: card, matching: find.byType(TextButton)),
+      findsNothing,
+    );
+    expect(find.textContaining('Lesson'), findsNothing);
+  });
+
+  testWidgets(
+    'with Details hidden the dates still close the Can-Do\'s line, at '
+    'the bar\'s trailing inset',
+    (tester) async {
+      final room = stubTwoMissionCourse();
+      putCopy(
+        room,
+        {'lo-1': [], 'lo-2': []},
+        revision: 2,
+        notes: {'lo-1': 'Lesson 6', 'lo-2': 'Lesson 7'},
+        dueAt: {'lo-1': '2027-01-08T22:00:00Z', 'lo-2': '2027-01-15T22:00:00Z'},
+      );
+      await pumpBar(tester);
+      expect(tester.takeException(), isNull);
+
+      expect(find.text('Details'), findsNothing);
+      final bar = tester.getRect(find.byType(CourseContextBar));
+      final dates = tester.getRect(find.byType(MissionDueChip));
+      final statement = tester.getRect(
+        find.descendant(
+          of: find.byType(MissionCard),
+          matching: find.byType(TranslatingTitle),
+        ),
+      );
+      expect(
+        statement.left,
+        moreOrLessEquals(
+          bar.left + SpaceDetailsContent.contentPadding.start,
+          epsilon: 0.5,
+        ),
+      );
+      expect(dates.left, greaterThanOrEqualTo(statement.right));
+      expect(
+        dates.right,
+        moreOrLessEquals(
+          bar.right - SpaceDetailsContent.contentPadding.end,
+          epsilon: 0.5,
+        ),
+      );
+      expect(dates.center.dy, closeTo(statement.center.dy, 4.0));
+    },
+  );
 
   testWidgets('a press on the Can-Do\'s line or bar opens the course, as '
       'anywhere on the bar', (tester) async {

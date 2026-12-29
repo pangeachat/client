@@ -10,6 +10,7 @@ import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
+import 'package:fluffychat/routes/courses/course_objectives/rounded_mark.dart';
 import 'package:fluffychat/widgets/goal_diamond.dart';
 
 /// A Can-Do's XP in the teacher dashboard's eight kinds, under its two
@@ -33,17 +34,32 @@ class MissionXpKindsCard extends StatelessWidget {
   /// Set in the dialog: goes on to the Can-Do's own page.
   final VoidCallback? onOpenCanDo;
 
+  /// Set in the dialog: what leads the card, above its XP by kind.
+  final Widget? lead;
+
+  /// Set in the dialog: the Can-Do, in the header.
+  final Widget? title;
+
+  /// Set in the dialog: how many of the course's stars the learner has, and
+  /// how many there are.
+  final int? starsEarned;
+  final int? starsTotal;
+
   const MissionXpKindsCard({
     required this.canDoId,
     required this.progress,
     this.width = tooltipWidth,
     this.onClose,
     this.onOpenCanDo,
+    this.lead,
+    this.title,
+    this.starsEarned,
+    this.starsTotal,
     super.key,
   });
 
   static const double tooltipWidth = 280.0;
-  static const double dialogWidth = 320.0;
+  static const double dialogWidth = 480.0;
 
   // The practice use types of each kind; every other one is vocabulary.
   static const Set<ConstructUseTypeEnum> _speakingUses = {
@@ -113,7 +129,7 @@ class MissionXpKindsCard extends StatelessWidget {
       CanDoTerm.singular,
     );
     return Container(
-      width: width,
+      constraints: BoxConstraints(maxWidth: width),
       padding: const EdgeInsets.all(14.0),
       decoration: BoxDecoration(
         color: scheme.surfaceContainerHigh,
@@ -131,6 +147,38 @@ class MissionXpKindsCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (onClose != null || onOpenCanDo != null) ...[
+            // The dialog's header: close at the start, the Can-Do in the
+            // middle, and its own page at the end.
+            Row(
+              children: [
+                if (onClose != null)
+                  IconButton(
+                    onPressed: onClose,
+                    tooltip: l10n.close,
+                    icon: const Icon(Icons.close, size: 20.0),
+                  )
+                else
+                  const SizedBox(width: 48.0),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                    child: title ?? const SizedBox.shrink(),
+                  ),
+                ),
+                if (onOpenCanDo != null)
+                  IconButton(
+                    onPressed: onOpenCanDo,
+                    tooltip: l10n.openCanDoPage(CanDoTerm.singular),
+                    icon: const Icon(Icons.open_in_full, size: 20.0),
+                  )
+                else
+                  const SizedBox(width: 48.0),
+              ],
+            ),
+            const SizedBox(height: 6.0),
+          ],
+          if (lead != null) ...[lead!, const SizedBox(height: 14.0)],
           _GroupHeading(
             name: l10n.missionConversation,
             xp: breakdown.conversation,
@@ -185,35 +233,34 @@ class MissionXpKindsCard extends StatelessWidget {
           const SizedBox(height: 8.0),
           // Seen as "13 / 1,000 XP"; read aloud as the sentence the bar
           // itself is named by.
-          Semantics(
-            label: towardCanDo,
-            excludeSemantics: true,
-            child: Text(
-              l10n.xpOfThreshold(progress.xp, progress.threshold),
-              style: theme.textTheme.labelMedium?.copyWith(
-                color: scheme.onSurfaceVariant,
-              ),
-            ),
-          ),
-          if (onClose != null || onOpenCanDo != null) ...[
-            const SizedBox(height: 12.0),
-            // Side by side, or stacked where large text leaves no room.
-            OverflowBar(
-              alignment: MainAxisAlignment.end,
-              overflowAlignment: OverflowBarAlignment.end,
-              spacing: 8.0,
-              overflowSpacing: 4.0,
-              children: [
-                if (onClose != null)
-                  TextButton(onPressed: onClose, child: Text(l10n.close)),
-                if (onOpenCanDo != null)
-                  FilledButton.tonal(
-                    onPressed: onOpenCanDo,
-                    child: Text(l10n.openCanDoPage(CanDoTerm.singular)),
+          Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  label: towardCanDo,
+                  excludeSemantics: true,
+                  child: Text(
+                    l10n.xpOfThreshold(progress.xp, progress.threshold),
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
                   ),
+                ),
+              ),
+              if (starsEarned != null && starsTotal != null) ...[
+                Text(
+                  '$starsEarned / $starsTotal',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(width: 4.0),
+                ExcludeSemantics(
+                  child: RoundedMark.star(context, lit: true, size: 16.0),
+                ),
               ],
-            ),
-          ],
+            ],
+          ),
         ],
       ),
     );

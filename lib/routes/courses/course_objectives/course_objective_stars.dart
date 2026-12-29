@@ -26,14 +26,10 @@ class CourseObjectiveStars extends StatelessWidget {
   /// current one.
   final String? selectedMissionId;
 
-  /// Passed through to [ObjectiveStarRow.collapsed].
-  final bool collapsed;
-
   const CourseObjectiveStars({
     required this.objectivesProvider,
     this.onSelectMission,
     this.selectedMissionId,
-    this.collapsed = false,
     super.key,
   });
 
@@ -96,7 +92,6 @@ class CourseObjectiveStars extends StatelessWidget {
         onTap: onSelectMission == null
             ? null
             : (index) => onSelectMission(groups[index - 1].objective.id),
-        collapsed: collapsed,
         items: [
           for (final (i, group) in groups.indexed)
             if (objectivesProvider.missionProgress(group.objective.id)

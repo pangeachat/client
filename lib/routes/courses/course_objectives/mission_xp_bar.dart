@@ -40,14 +40,15 @@ class MissionXpBar extends StatelessWidget {
           builder: (context, constraints) {
             final width =
                 fraction.clamp(0.0, 1.0) * constraints.maxWidth - 2 * _rim;
-            if (width <= 0) return const SizedBox.shrink();
             return Stack(
               children: [
                 PositionedDirectional(
                   start: _rim,
                   top: _rim,
                   bottom: _rim,
-                  // Never narrower than its own rounded ends.
+                  // Never narrower than its own rounded ends: an empty bar
+                  // still shows a dot of the fill at its start, which says
+                  // what the bar is and that the rest of it is unfilled.
                   width: math.max(width, height - 2 * _rim),
                   child: DecoratedBox(
                     decoration: BoxDecoration(

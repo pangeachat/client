@@ -28,8 +28,8 @@ class MissionRingPalette {
   factory MissionRingPalette.of(BuildContext context) {
     final theme = Theme.of(context);
     return MissionRingPalette._(
-      // The level progress bar's own unfilled colour
-      // (XpBorderPainter.trackColorFor).
+      // The level ring's own unfilled colour (XpBorderPainter.trackColorFor),
+      // so every XP meter rides the same track.
       track: theme.pangea.goldTrack,
       conversation: theme.pangea.goldFixedDim,
       practice: theme.pangea.goldFixed,

@@ -269,7 +269,7 @@ class _CourseChatsPreviewState extends State<CourseChatsPreview> {
             Padding(
               padding:
                   SpaceDetailsContent.sectionPadding -
-                  const EdgeInsets.symmetric(horizontal: 8.0),
+                  const EdgeInsetsDirectional.only(start: 8.0, end: 8.0),
               child: Column(
                 children: [
                   // The admin's create-introductions/announcements suggestions

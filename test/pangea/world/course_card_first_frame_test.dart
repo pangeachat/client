@@ -22,8 +22,10 @@ import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/courses/course_objectives/objective_star_row.dart';
+import 'package:fluffychat/routes/world/course_context_bar.dart';
 import 'package:fluffychat/routes/world/left_panel/course_card_reveal.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_close_button.dart';
+import 'package:fluffychat/routes/world/panel_header.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../courses/course_missions_fixtures.dart';
 import '../fake_matrix.dart';
@@ -200,5 +202,123 @@ void main() {
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await settle(tester, find.byType(CourseParticipantsPreview));
+  });
+
+  // The card shrinks to the bar's height and the bar takes over. The fading
+  // peek sits directly under the header, as the bar sets its own, so the
+  // stars do not step up or down on the frame the bar replaces the card.
+  testWidgets('shrunk to the bar\'s height, the peek\'s stars are where the '
+      'bar draws them', (tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    // The next activity's glow pulses for as long as motion is on, so
+    // nothing would settle.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
+    Future<void> pumpHost(String left, GoRouterWidgetBuilder builder) =>
+        tester.pumpWidget(
+          TestMatrix(
+            key: matrixKey,
+            clients: [client],
+            store: store,
+            child: MaterialApp.router(
+              // A new router each time, so the second host replaces the first.
+              key: ValueKey(left),
+              routerConfig: GoRouter(
+                initialLocation:
+                    '/?c=${Uri.encodeComponent(spaceId)}&left=$left',
+                routes: [GoRoute(path: '/', builder: builder)],
+              ),
+              locale: const Locale('en'),
+              localizationsDelegates: L10n.localizationsDelegates,
+              supportedLocales: L10n.supportedLocales,
+            ),
+          ),
+        );
+
+    // The open card, fully revealed, then shrunk back to the bar's height.
+    await pumpHost(
+      'course',
+      (context, state) => Scaffold(
+        body: Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: 600,
+            height: 600,
+            child: CourseCardReveal(
+              animateIn: false,
+              child: SpaceDetails(
+                room: room,
+                embeddedCloseButton: LeftPanelCloseButton(
+                  token: const CoursePanelToken(),
+                  currentUri: state.uri,
+                  foldedOver: false,
+                  isColumnMode: true,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await settle(tester, find.byType(CourseParticipantsPreview));
+    final reveal = tester.state<CourseCardRevealState>(
+      find.byType(CourseCardReveal),
+    );
+    final collapsed = reveal.collapse();
+    await tester.pumpAndSettle();
+    expect(await collapsed, isTrue);
+    expect(reveal.progress.value, 0.0);
+    expect(tester.takeException(), isNull);
+
+    final peekStars = find.descendant(
+      of: find.byType(CoursePeekProgressBar),
+      matching: find.byType(ObjectiveStarRow),
+    );
+    expect(peekStars, findsOneWidget);
+    Rect header() => tester.getRect(find.byType(PanelHeader).first);
+    final cardStars = tester.getRect(peekStars);
+    final cardHeader = header();
+
+    // The bar that takes the card's place.
+    await pumpHost(
+      'chats',
+      (context, state) => const Scaffold(
+        body: Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: 600,
+            child: CourseContextBar(spaceId: spaceId),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(CourseCardReveal), findsNothing);
+    final barStars = tester.getRect(
+      find.descendant(
+        of: find.byType(CourseContextBar),
+        matching: find.byType(ObjectiveStarRow),
+      ),
+    );
+    final barHeader = header();
+
+    // Under the header by the same amount, and so at the same y once the
+    // bar stands where the card stood; the same x as well.
+    expect(
+      cardStars.top - cardHeader.bottom,
+      moreOrLessEquals(barStars.top - barHeader.bottom, epsilon: 0.5),
+    );
+    expect(
+      cardStars.left - cardHeader.left,
+      moreOrLessEquals(barStars.left - barHeader.left, epsilon: 0.5),
+    );
+    // The card keeps its floating margin, which this bare bar has not, so
+    // only the row's height is compared.
+    expect(cardStars.height, barStars.height);
   });
 }

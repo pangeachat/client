@@ -2,17 +2,14 @@ import 'package:flutter/material.dart';
 
 import 'package:collection/collection.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/themes.dart';
-import 'package:fluffychat/features/analytics_access/course_settings_extension.dart';
 import 'package:fluffychat/features/instructions/instructions_enum.dart';
 import 'package:fluffychat/features/instructions/instructions_inline_tooltip.dart';
-import 'package:fluffychat/features/navigation/route_facts.dart';
+import 'package:fluffychat/features/navigation/mission_pick.dart';
 import 'package:fluffychat/features/navigation/route_paths.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
-import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/protected_course_status_store.dart';
 import 'package:fluffychat/features/protected_courses/protected_courses_extension.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
@@ -20,6 +17,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/async_state.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_header_actions.dart';
+import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_header.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_overview.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_participants_page.dart';
 import 'package:fluffychat/routes/chat/chat_details/delete_space_dialog.dart';
@@ -37,7 +35,6 @@ import 'package:fluffychat/routes/world/left_panel/course_card_reveal.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_close_button.dart';
 import 'package:fluffychat/routes/world/panel_header.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
-import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/layouts/cavity_controls.dart';
 
 /// The course page's sections (the retired tab row's identities, kept as the
@@ -83,9 +80,16 @@ class SpaceDetailsContent extends StatelessWidget {
   /// Where a section's list tiles start: the edge of their hover surface.
   /// Sections apply it individually, the page itself carries no horizontal
   /// padding (#8357 design).
-  static const EdgeInsets sectionPadding = EdgeInsets.symmetric(
-    horizontal: 16.0,
-  );
+  static const EdgeInsetsDirectional sectionPadding =
+      EdgeInsetsDirectional.only(
+        start: _contentStart - tileContentInset,
+        end: PanelHeader.contentInset - tileContentInset,
+      );
+
+  /// Where a section's content starts: under the right edge of its heading's
+  /// icon, which itself sits under the header's close control.
+  static const double _contentStart =
+      PanelHeader.contentInset + CourseSectionHeader.iconSize;
 
   /// A list tile's own inset, from its hover surface's edge to its icon or
   /// avatar.
@@ -95,9 +99,19 @@ class SpaceDetailsContent extends StatelessWidget {
   /// list tile's icon or avatar starts ([sectionPadding] plus
   /// [tileContentInset]). Headings, the stars, the Can-Do's line and bar,
   /// the activity row's first card and the first participant all start here.
-  static const EdgeInsets contentPadding = EdgeInsets.symmetric(
-    horizontal: 16.0 + tileContentInset,
-  );
+  ///
+  /// It is the header's own glyph inset ([PanelHeader.contentInset]), so the
+  /// header's close control, each section's heading icon and each tile's
+  /// icon sit on one line, and so do the trailing glyphs on the other side.
+  ///
+  /// A section's heading hangs its icon to the start of this edge
+  /// ([CourseSectionHeader]), so the content lines up with the icon's far
+  /// side and the heading's title.
+  static const EdgeInsetsDirectional contentPadding =
+      EdgeInsetsDirectional.only(
+        start: _contentStart,
+        end: PanelHeader.contentInset,
+      );
 
   /// The gap between the card's header and its body. The wide context bar
   /// restates it above its progress bar, so the card's reveal starts
@@ -107,7 +121,7 @@ class SpaceDetailsContent extends StatelessWidget {
   /// Below this incoming BODY height (the card minus its header) the course
   /// card renders only the Mission stars — the collapsed mobile peek (the
   /// nav cavity clips there). It clears the stars and the name under them
-  /// ([ObjectiveStarRow.collapsedHeightOf]) with their insets at every text
+  /// ([CourseItineraryPeek.heightOf]) with their insets at every text
   /// size, so it does not grow with the text: grown, it passed the body of a
   /// fully expanded sheet on a short phone, which then never left the peek.
   /// The wide card only dips under it mid-reveal, where the cross-fade below
@@ -135,11 +149,20 @@ class SpaceDetailsContent extends StatelessWidget {
     if (reveal != null) {
       return Stack(
         fit: StackFit.expand,
+        clipBehavior: Clip.none,
         children: [
           FadeTransition(opacity: reveal, child: page),
-          FadeTransition(
-            opacity: ReverseAnimation(reveal),
-            child: IgnorePointer(child: peek),
+          // The bar sets its peek directly under the header, with no body
+          // inset, so the fading peek sits there too: the bar then takes
+          // over without the stars stepping up at the last frame.
+          Positioned(
+            top: -bodyTopInset,
+            left: 0.0,
+            right: 0.0,
+            child: FadeTransition(
+              opacity: ReverseAnimation(reveal),
+              child: IgnorePointer(child: peek),
+            ),
           ),
         ],
       );
@@ -212,10 +235,10 @@ class SpaceDetailsHeader extends StatelessWidget {
     final wide = FluffyThemes.isColumnMode(context);
     final header = PanelHeader(
       // An X at the leading edge leaves the course for home (the map with no
-      // course selected).
+      // course selected). A full-size target, so its glyph sits at
+      // [PanelHeader.contentInset], over each section heading's icon.
       leading: IconButton(
         tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-        visualDensity: VisualDensity.compact,
         icon: const Icon(Icons.close),
         onPressed: () => context.go(PRoutes.world),
       ),
@@ -280,49 +303,20 @@ class SpaceDetailsHeader extends StatelessWidget {
   }
 }
 
-/// The course's collapsed states' body. The narrow cavity peek shows the
-/// Mission stars with the Mission on show named under them, at the sections'
-/// edge because the peek slides up into the page. The wide context bar shows
-/// [CourseItineraryPeek]. A tap on a star picks that Mission for the course
-/// card and the map (`?mission=`, #9420; it replaced the course star bar).
+/// The course's collapsed states' body, the phone's low panel and the wide
+/// context bar alike: [CourseItineraryPeek]. A tap on a star picks that
+/// Mission for the course card and the map (`?mission=`, #9420).
 class CoursePeekProgressBar extends StatelessWidget {
   final QuestObjectivesLoader objectivesProvider;
 
   const CoursePeekProgressBar({required this.objectivesProvider, super.key});
 
   @override
-  Widget build(BuildContext context) {
-    if (FluffyThemes.isColumnMode(context)) {
-      return CourseItineraryPeek(objectivesProvider: objectivesProvider);
-    }
-    final uri = GoRouterState.of(context).uri;
-    return Padding(
-      padding: SpaceDetailsContent.contentPadding,
-      // The nav cavity hands the peek TIGHT height constraints, which would
-      // inflate the bar's fixed-height box to fill the slot; Align restores
-      // loose constraints so the peek bar renders at the same height as on
-      // the full page. Top-start, like the open course page's stars: a short
-      // row hugs the left edge instead of centring. The row's height is
-      // fixed, so the bar never shrinks while the plan loads and jumps when
-      // the stars arrive.
-      child: Align(
-        alignment: AlignmentDirectional.topStart,
-        child: SizedBox(
-          height: ObjectiveStarRow.collapsedHeightOf(context),
-          child: CourseObjectiveStars(
-            objectivesProvider: objectivesProvider,
-            collapsed: true,
-            selectedMissionId: selectedMissionIdFor(uri),
-            onSelectMission: (missionId) =>
-                context.go(WorkspaceNav.selectMission(uri, missionId)),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      CourseItineraryPeek(objectivesProvider: objectivesProvider);
 }
 
-/// The wide course bar's body: the top of the open course page down to the
+/// The collapsed course's body: the top of the open course page down to the
 /// Can-Do's progress bar, built from the same widgets so the collapsed and
 /// open states look alike. The stars, the Can-Do's dates and name, and its
 /// bar, with no section heading.
@@ -364,9 +358,10 @@ class CourseItineraryPeek extends StatelessWidget {
               listenable: Listenable.merge([
                 objectivesProvider.questLoader,
                 objectivesProvider.progression,
+                MissionPick.listenable,
               ]),
               builder: (context, _) {
-                final selected = selectedMissionIdFor(uri);
+                final selected = MissionPick.shown(uri);
                 final group =
                     objectivesProvider.objectiveGroup(selected) ??
                     objectivesProvider.currentObjectiveGroup;
@@ -377,21 +372,25 @@ class CourseItineraryPeek extends StatelessWidget {
                     CourseObjectiveStars(
                       objectivesProvider: objectivesProvider,
                       selectedMissionId: selected,
-                      onSelectMission: (missionId) => context.go(
-                        WorkspaceNav.selectMission(uri, missionId),
-                      ),
+                      onSelectMission: (missionId) =>
+                          MissionPick.pick(context, missionId),
                     ),
                     const SizedBox(height: _starsGap),
                     // The Can-Do's line and bar are shown, not worked: a
                     // press on them opens the course, as anywhere on the bar.
                     if (group != null)
                       IgnorePointer(
-                        child: MissionCard(
-                          group: group,
-                          progress: objectivesProvider.missionProgress(
-                            group.objective.id,
+                        // Off the keyboard's path too, which IgnorePointer
+                        // alone leaves it on.
+                        child: ExcludeFocus(
+                          child: MissionCard(
+                            group: group,
+                            progress: objectivesProvider.missionProgress(
+                              group.objective.id,
+                            ),
+                            loading: objectivesProvider.progressLoading,
+                            showNoteToggle: false,
                           ),
-                          loading: objectivesProvider.progressLoading,
                         ),
                       ),
                   ],
@@ -428,8 +427,19 @@ class CourseCollapsedPeek extends StatelessWidget {
         objectivesProvider: objectivesProvider,
         compact: true,
       ),
-      AsyncIdle() || AsyncLoading() => const Center(
-        child: CircularProgressIndicator.adaptive(),
+      // The loaded peek's pieces, empty, where it will put them. Cut off at
+      // the panel's edge like the loaded peek is: a sideways phone, or a
+      // sheet under the keyboard, leaves less than its height.
+      AsyncIdle() || AsyncLoading() => const ClipRect(
+        child: OverflowBox(
+          alignment: AlignmentDirectional.topStart,
+          minHeight: 0.0,
+          maxHeight: double.infinity,
+          child: Padding(
+            padding: SpaceDetailsContent.contentPadding,
+            child: MissionCardSkeleton(activities: false),
+          ),
+        ),
       ),
       AsyncLoaded() when objectivesProvider.filteredObjectiveGroups.isEmpty =>
         const SingleChildScrollView(child: EmptyCoursePlanView()),
@@ -521,21 +531,8 @@ List<ButtonDetails> courseSettingsButtons(
     ),
     // XP per objective is set in the admin dashboard, from presets; the
     // client only reads the course's setting (org admin-dash doc).
-    // A Protected course always shares analytics with its admins: the server
-    // forces it on and refuses turning it off, so there is no switch.
-    if (!room.isProtectedCourse)
-      ButtonDetails(
-        title: l10n.requireAnalyticsAccessTitle,
-        description: l10n.requireAnalyticsAccessSummary,
-        icon: const Icon(Symbols.bar_chart_4_bars, size: 30.0),
-        onPressed: () => showFutureLoadingDialog(
-          context: context,
-          future: () => room.toggleRequireAnalyticsAccess(),
-        ),
-        enabled: room.isRoomAdmin,
-        isToggle: true,
-        value: room.requireAnalyticsAccess,
-      ),
+    // Whether students must share analytics to join is set when the course
+    // is created, and changed in the admin dashboard (admin-dash#652).
     ButtonDetails(
       title: l10n.permissions,
       description: l10n.permissionsDesc,

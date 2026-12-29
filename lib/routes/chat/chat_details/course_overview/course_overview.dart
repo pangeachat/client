@@ -6,8 +6,8 @@ import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
+import 'package:fluffychat/features/navigation/mission_pick.dart';
 import 'package:fluffychat/features/navigation/panel_entry_intent.dart';
-import 'package:fluffychat/features/navigation/route_facts.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/content_creator_chip.dart';
@@ -67,12 +67,12 @@ class _CourseOverviewState extends State<CourseOverview> {
   /// (`?mission=`) so the collapsed header and the course map show the same
   /// Mission.
   String? get _selectedMissionId =>
-      selectedMissionIdFor(GoRouterState.of(context).uri);
+      MissionPick.shown(GoRouterState.of(context).uri);
 
-  void _selectMission(String missionId) {
-    context.go(
-      WorkspaceNav.selectMission(GoRouterState.of(context).uri, missionId),
-    );
+  void _selectMission(String missionId) => MissionPick.pick(context, missionId);
+
+  void _onMissionPick() {
+    if (mounted) setState(() {});
   }
 
   final ScrollController _scrollController = ScrollController();
@@ -87,6 +87,7 @@ class _CourseOverviewState extends State<CourseOverview> {
   @override
   void initState() {
     super.initState();
+    MissionPick.listenable.addListener(_onMissionPick);
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _scrollToSection(widget.initialSection),
     );
@@ -104,6 +105,7 @@ class _CourseOverviewState extends State<CourseOverview> {
 
   @override
   void dispose() {
+    MissionPick.listenable.removeListener(_onMissionPick);
     _scrollController.dispose();
     super.dispose();
   }
@@ -279,7 +281,7 @@ class _CourseOverviewState extends State<CourseOverview> {
                               suggestedOnly: true,
                               missionId: group?.objective.id,
                               rowEdgeBleed:
-                                  SpaceDetailsContent.contentPadding.left,
+                                  SpaceDetailsContent.contentPadding.start,
                               objectivesProvider: provider,
                             ),
                           ],

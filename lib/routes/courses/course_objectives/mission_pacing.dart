@@ -77,11 +77,19 @@ class MissionDueChip extends StatelessWidget {
 class MissionNoteLine extends StatelessWidget {
   final String note;
 
-  const MissionNoteLine({required this.note, super.key});
+  /// Shows the whole note with no "Show more": for the Can-Do's summary
+  /// dialog, which scrolls when a note is longer than the screen.
+  final bool full;
+
+  const MissionNoteLine({required this.note, this.full = false, super.key});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final style = theme.textTheme.bodyMedium?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    if (full) return Text(note, style: style);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -89,9 +97,7 @@ class MissionNoteLine extends StatelessWidget {
           child: ExpandableText(
             note,
             maxLines: FluffyThemes.isColumnMode(context) ? 2 : 3,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
+            style: style,
           ),
         ),
       ],

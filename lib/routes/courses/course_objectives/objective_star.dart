@@ -32,15 +32,11 @@ class ObjectiveStar extends StatelessWidget {
 
   /// A finished star is a little larger.
   static const double completeSize = 34.0;
-  static const double selectedSize = 38.0;
 
-  /// How large [item]'s star is drawn: the one on show largest, a finished
-  /// one a little larger than the rest.
-  static double drawnSize(ObjectiveStarData item) => item.selected
-      ? selectedSize
-      : item.state == ObjectiveStarState.complete
-      ? completeSize
-      : size;
+  /// How large [item]'s star is drawn: a finished one a little larger than
+  /// the rest. The one on show keeps its size and gains a ring.
+  static double drawnSize(ObjectiveStarData item) =>
+      item.state == ObjectiveStarState.complete ? completeSize : size;
 
   /// How far toward gold a star with all but the last of its XP has gone.
   static const double _partialGoldShare = 0.5;
@@ -88,14 +84,11 @@ class ObjectiveStar extends StatelessWidget {
     final progress = xp == null || xp.threshold <= 0
         ? 0.0
         : (xp.xp / xp.threshold).clamp(0.0, 1.0);
-    final partial =
-        !item.selected &&
-        item.state != ObjectiveStarState.complete &&
-        progress > 0.0;
+    final partial = item.state != ObjectiveStarState.complete && progress > 0.0;
     Widget star = partial
         ? RoundedMark(
             shape: RoundedMarkShape.star,
-            size: size,
+            size: drawnSize(item),
             fill: Color.lerp(
               scheme.outlineVariant,
               theme.pangea.goldFixedDim,
@@ -106,13 +99,6 @@ class ObjectiveStar extends StatelessWidget {
               theme.pangea.goldGraphic,
               _partialGoldShare * progress,
             )!,
-          )
-        : item.selected
-        ? RoundedMark(
-            shape: RoundedMarkShape.star,
-            size: selectedSize,
-            fill: scheme.primaryContainer,
-            edge: scheme.primary,
           )
         : RoundedMark.star(
             context,
@@ -138,6 +124,17 @@ class ObjectiveStar extends StatelessWidget {
         child: Stack(
           alignment: Alignment.center,
           children: [
+            // The pick is a ring around the star, so the star keeps the
+            // colour that says how far along it is.
+            if (item.selected)
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: scheme.primary, width: 3.0),
+                  ),
+                ),
+              ),
             star,
             // Inside the slot: the row's scroll view clips what sticks out.
             if (item.pinged)

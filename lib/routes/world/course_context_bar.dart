@@ -197,11 +197,11 @@ class _CourseContextBarState extends State<CourseContextBar> {
               // rides the bar's semantics label above; PanelHeader excludes
               // its title from semantics already.
               PanelHeader(
-                // The open card's X, in the same place: leaves the course
-                // for home (the map with no course selected).
+                // The open card's X, in the same place and at the same
+                // full size: leaves the course for home (the map with no
+                // course selected).
                 leading: IconButton(
                   tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  visualDensity: VisualDensity.compact,
                   icon: const Icon(Icons.close),
                   onPressed: () => context.go(PRoutes.world),
                 ),

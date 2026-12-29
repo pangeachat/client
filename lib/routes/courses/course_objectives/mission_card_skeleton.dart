@@ -16,22 +16,23 @@ import 'package:fluffychat/routes/courses/course_objectives/rounded_mark.dart';
 /// it already stands. The Can-Do's name and the activity cards, whose content
 /// is not known yet, are plain blocks at their loaded size.
 class MissionCardSkeleton extends StatelessWidget {
-  const MissionCardSkeleton({super.key});
+  /// False for the collapsed course ([CourseItineraryPeek]), which stops at
+  /// the progress bar.
+  final bool activities;
+
+  const MissionCardSkeleton({this.activities = true, super.key});
 
   /// The height the Can-Do's line keeps, loaded or loading, with or without
   /// More beside the name.
   static const double statementRowHeight = 40.0;
 
-  // How many stars and cards a course has is not known until it loads.
-  static const int _stars = 6;
+  // How many cards a Can-Do has is not known until it loads.
   static const int _cards = 2;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final color = scheme.surfaceContainerHigh;
-    const starInset = (ObjectiveStarRow.slotWidth - ObjectiveStar.size) / 2.0;
-    final rtl = Directionality.of(context) == TextDirection.rtl;
 
     return Semantics(
       label: L10n.of(context).loadingPleaseWait,
@@ -41,29 +42,10 @@ class MissionCardSkeleton extends StatelessWidget {
             baseColor: color,
             highlightColor: scheme.surfaceContainerHighest,
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // The stars, as ObjectiveStarRow lays them out.
-                Transform.translate(
-                  offset: Offset(rtl ? starInset : -starInset, 0),
-                  child: Row(
-                    spacing: 2.0,
-                    children: [
-                      for (var i = 0; i < _stars; i++)
-                        SizedBox(
-                          width: ObjectiveStarRow.slotWidth,
-                          height: ObjectiveStarRow.slotHeight,
-                          child: Center(
-                            child: RoundedMark.star(
-                              context,
-                              lit: false,
-                              size: ObjectiveStar.size,
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
+                const _SkeletonStars(),
                 const SizedBox(height: 8.0),
                 // The Can-Do's name, starting at the section's edge like the
                 // loaded line.
@@ -86,31 +68,66 @@ class MissionCardSkeleton extends StatelessWidget {
                     fraction: 0.0,
                   ),
                 ),
-                const SizedBox(height: 8.0),
-                // The activity row: cards inside the row's own padding.
-                SizedBox(
-                  height: ActivityCarousel.defaultCardHeight(context),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: ActivityCarousel.defaultSpacing / 2.0,
-                    ),
-                    child: Row(
-                      spacing: ActivityCarousel.defaultSpacing,
-                      children: [
-                        for (var i = 0; i < _cards; i++)
-                          _SkeletonBlock(
-                            color: color,
-                            width: ActivityCarousel.defaultCardWidth(context),
-                            radius: ActivityCarousel.cardRadius,
-                          ),
-                      ],
+                if (activities) ...[
+                  const SizedBox(height: 8.0),
+                  // The activity row: cards inside the row's own padding.
+                  SizedBox(
+                    height: ActivityCarousel.defaultCardHeight(context),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: ActivityCarousel.defaultSpacing / 2.0,
+                      ),
+                      child: Row(
+                        spacing: ActivityCarousel.defaultSpacing,
+                        children: [
+                          for (var i = 0; i < _cards; i++)
+                            _SkeletonBlock(
+                              color: color,
+                              width: ActivityCarousel.defaultCardWidth(context),
+                              radius: ActivityCarousel.cardRadius,
+                            ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
+                ],
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Unlit stars, as [ObjectiveStarRow] lays its stars out.
+class _SkeletonStars extends StatelessWidget {
+  const _SkeletonStars();
+
+  // How many stars a course has is not known until it loads.
+  static const int _stars = 6;
+
+  @override
+  Widget build(BuildContext context) {
+    const inset = (ObjectiveStarRow.slotWidth - ObjectiveStar.size) / 2.0;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return Transform.translate(
+      offset: Offset(rtl ? inset : -inset, 0),
+      child: Row(
+        children: [
+          for (var i = 0; i < _stars; i++)
+            SizedBox(
+              width: ObjectiveStarRow.slotWidth,
+              height: ObjectiveStarRow.slotHeight,
+              child: Center(
+                child: RoundedMark.star(
+                  context,
+                  lit: false,
+                  size: ObjectiveStar.size,
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

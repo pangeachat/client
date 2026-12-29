@@ -238,7 +238,7 @@ class PangeaColors extends ThemeExtension<PangeaColors> {
       goldFixed: Color(gold.get(90)),
       goldFixedDim: Color(gold.get(80)),
       onGoldFixed: Color(gold.get(10)),
-      goldTrack: Color(gold.get(light ? 20 : 53)),
+      goldTrack: Color(gold.get(light ? 20 : 30)),
       goldContainer: Color(gold.get(light ? 90 : 30)),
       onGoldContainer: Color(gold.get(light ? 10 : 90)),
       goldHighlight: Color.lerp(Color(gold.get(80)), Colors.black, 0.2)!,
