@@ -145,6 +145,10 @@ class _CourseOverviewState extends State<CourseOverview> {
     GestureBinding.instance.pointerSignalResolver.register(event, (resolved) {
       resolved as PointerScrollEvent;
       final position = _scrollController.position;
+      // Below full height the phone's sheet owns the wheel: it moves the
+      // sheet and the page stays put ([MobileNavWidget]'s scroll physics say
+      // so). The wheel is still claimed, so the map doesn't zoom.
+      if (!position.physics.shouldAcceptUserOffset(position)) return;
       final target = (position.pixels + resolved.scrollDelta.dy).clamp(
         position.minScrollExtent,
         position.maxScrollExtent,

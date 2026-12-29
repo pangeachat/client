@@ -20,6 +20,7 @@ import 'package:fluffychat/features/quests/mission_xp_cache.dart';
 import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/features/quests/quest_objectives_loader.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
+import 'package:fluffychat/features/quests/course_progress_room_extension.dart';
 import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/features/quests/repo/activity_map_repo.dart';
 import 'package:fluffychat/features/quests/repo/pending_translation_reread.dart';
@@ -302,11 +303,15 @@ class WorldMapPinsManager {
   /// outline is looked up by room id in every language (#9784).
   String? selectedMissionFor(CourseMapContext scope) {
     final courseId = scope.spaceId;
+    final course = courseId == null ? null : _client?.getRoomById(courseId);
     return scope.selectedMissionIn(
       _progression.forCourse(courseId),
       outline: _objectiveCache.outlines
           .where((outline) => outline.courseId == courseId)
           .firstOrNull,
+      savedCompleted: course == null
+          ? null
+          : _client?.savedCompletedCanDos(course),
     );
   }
 

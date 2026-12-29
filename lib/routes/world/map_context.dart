@@ -47,10 +47,15 @@ class CourseMapContext extends MapContext {
   /// read from the course's [outline] the way the course page reads it: the
   /// picked one, else the one the class is on at [now], else the first. Null
   /// when neither has landed yet.
+  ///
+  /// [savedCompleted] is the Missions the progress saved for that course
+  /// leaves complete, when there is a saved record: the course opens on the
+  /// first it leaves unfinished, as the course page does.
   String? selectedMissionIn(
     QuestProgress? progress, {
     CourseLoOutline? outline,
     DateTime? now,
+    Set<String>? savedCompleted,
   }) {
     final picked = missionId;
     if (progress != null) {
@@ -65,9 +70,13 @@ class CourseMapContext extends MapContext {
     ];
     if (shown.isEmpty) return null;
     if (picked != null && shown.contains(picked)) return picked;
-    return shown[CourseLoOutline.openingIndexWithoutProgress([
-      for (final id in shown) outline.dueAtByLo[id],
-    ], now ?? DateTime.now())];
+    return shown[CourseLoOutline.openingIndexWithoutProgress(
+      [for (final id in shown) outline.dueAtByLo[id]],
+      now ?? DateTime.now(),
+      completed: savedCompleted == null
+          ? null
+          : [for (final id in shown) savedCompleted.contains(id)],
+    )];
   }
 
   @override

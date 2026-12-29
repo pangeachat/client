@@ -730,9 +730,11 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
         _fraction = _currentFraction;
         _restState = null;
       }
+      // Never below the peek, as in [_onDragUpdate] (#8816).
+      final floor = _peekFraction(_lastMaxHeightPx);
       setState(() {
         _fraction = (_fraction + n.overscroll / _lastMaxHeightPx).clamp(
-          0.0,
+          floor,
           1.0,
         );
       });

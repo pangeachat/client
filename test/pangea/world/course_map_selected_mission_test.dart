@@ -99,6 +99,72 @@ void main() {
       expect(scope().selectedMissionIn(null, outline: dated, now: now), 'm2');
     });
 
+    test('saved progress opens on the first Mission it leaves unfinished, '
+        'as the course page does', () {
+      expect(
+        scope().selectedMissionIn(
+          null,
+          outline: outline(),
+          savedCompleted: const {'m1'},
+        ),
+        'm2',
+      );
+      // Nothing complete, and everything complete, both open on the first.
+      expect(
+        scope().selectedMissionIn(
+          null,
+          outline: outline(),
+          savedCompleted: const {},
+        ),
+        'm1',
+      );
+      expect(
+        scope().selectedMissionIn(
+          null,
+          outline: outline(),
+          savedCompleted: const {'m1', 'm2', 'm3'},
+        ),
+        'm1',
+      );
+      // A picked Mission still wins.
+      expect(
+        scope(missionId: 'm3').selectedMissionIn(
+          null,
+          outline: outline(),
+          savedCompleted: const {'m1'},
+        ),
+        'm3',
+      );
+    });
+
+    test('saved progress keeps the Mission the class is on until it is '
+        'complete', () {
+      final dated = outline(
+        dueAtByLo: {
+          'm1': now.subtract(const Duration(days: 7)),
+          'm2': now.add(const Duration(days: 7)),
+        },
+      );
+      expect(
+        scope().selectedMissionIn(
+          null,
+          outline: dated,
+          now: now,
+          savedCompleted: const {},
+        ),
+        'm2',
+      );
+      expect(
+        scope().selectedMissionIn(
+          null,
+          outline: dated,
+          now: now,
+          savedCompleted: const {'m2'},
+        ),
+        'm1',
+      );
+    });
+
     test('once every due date has passed, the first Mission is shown', () {
       final pastDue = outline(
         dueAtByLo: {

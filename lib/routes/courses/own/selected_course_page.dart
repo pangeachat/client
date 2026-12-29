@@ -112,12 +112,15 @@ class SelectedCourseController extends State<SelectedCourse>
     if (space == null || current == null || current.uuid == widget.courseId) {
       return true;
     }
-    final joined = await space.requestParticipants(
-      [sdk.Membership.join],
-      false,
-      true,
+    // Behind the loading dialog, which also shows a failure: the plan is not
+    // changed without knowing whether students would lose their place.
+    final lookup = await showFutureLoadingDialog(
+      context: context,
+      future: () =>
+          space.requestParticipants([sdk.Membership.join], false, true),
     );
-    if (!mounted) return false;
+    final joined = lookup.result;
+    if (!mounted || joined == null) return false;
     if (CourseParticipants.from(joined).members.isEmpty) return true;
     final l10n = L10n.of(context);
     final answer = await showOkCancelAlertDialog(

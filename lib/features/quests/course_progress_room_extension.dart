@@ -1,7 +1,10 @@
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
+import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/quests/can_do_stars.dart';
+import 'package:fluffychat/features/quests/course_language_scope.dart';
 import 'package:fluffychat/features/quests/course_progress_event.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -61,4 +64,36 @@ extension CourseProgressRoomExtension on Room {
     courseRoomId,
     record.toJson(),
   );
+}
+
+/// The progress saved for a course in another language than the learner's
+/// current one, which the app resolves no live progress for.
+extension SavedCourseProgressClientExtension on Client {
+  /// The record saved for [course], read from its language's analytics room
+  /// as the client holds it now. Null for a course in the learner's
+  /// language, one not joined, and when there is no record to read.
+  CourseProgressEvent? savedCourseProgress(Room course) {
+    if (course.membership != Membership.join ||
+        CourseLanguageScope.courseInTargetLanguage(course)) {
+      return null;
+    }
+    final language = CourseLanguageScope.courseLanguage(course);
+    if (language == null) return null;
+    return ownAnalyticsRoomLocal(lang: language)?.courseProgress(course.id);
+  }
+
+  /// The Can-Dos that record leaves complete, against the XP [course] asks
+  /// for now. Null when there is no record, so a caller can tell "nothing
+  /// saved" from "nothing complete".
+  Set<String>? savedCompletedCanDos(Room course) {
+    final record = savedCourseProgress(course);
+    if (record == null) return null;
+    final threshold = course.xpToCompleteMission;
+    return {
+      for (final MapEntry(key: id, value: canDo) in record.canDos.entries)
+        if (canDo.bestXp != null && canDo.bestXp! >= threshold ||
+            canDo.breakdown.total >= threshold)
+          id,
+    };
+  }
 }

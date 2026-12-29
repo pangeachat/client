@@ -358,9 +358,18 @@ class QuestObjectivesLoader {
     final anchor = anchorMissionId;
     if (anchor == null) {
       if (hasResolvedProgress) return null;
-      return groups[CourseLoOutline.openingIndexWithoutProgress([
-        for (final group in groups) group.pacing?.dueAt,
-      ], DateTime.now())];
+      // The map reads the same rule from the same saved record
+      // ([CourseMapContext.selectedMissionIn]), so the two agree.
+      return groups[CourseLoOutline.openingIndexWithoutProgress(
+        [for (final group in groups) group.pacing?.dueAt],
+        DateTime.now(),
+        completed: _storedRecord == null
+            ? null
+            : [
+                for (final group in groups)
+                  _storedProgress(group.objective.id)?.satisfied ?? false,
+              ],
+      )];
     }
     for (final group in groups) {
       if (group.objective.id == anchor) return group;
