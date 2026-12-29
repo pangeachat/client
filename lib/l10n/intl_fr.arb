@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-28 14:13:44.430694",
+    "@@last_modified": "2026-12-28 16:08:03.761358",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -9775,11 +9775,6 @@
     "courseSectionLearning": "Apprentissage",
     "showMore": "Afficher plus",
     "showLess": "Afficher moins",
-    "countNewMessages": "{count, plural, =1{1 nouveau message} other{{count} nouveaux messages}}",
-    "markAllRead": "Tout marquer comme lu",
-    "usersAreTryingToJoinCourse": "Des utilisateurs essaient de rejoindre votre cours",
-    "denyAllUsers": "Refuser tous les utilisateurs",
-    "denyAllKnocksDescription": "Ces utilisateurs seront rejetés du cours. Ils pourront tenter de le rejoindre à nouveau à tout moment.",
     "courseNameHint": "Nom du cours",
     "typeCourseCodeToConfirm": "Pour confirmer, saisissez le code de cours {code} ci-dessous.",
     "typeCourseNameToConfirm": "Pour confirmer, saisissez le nom du cours {name} ci-dessous.",
@@ -10196,8 +10191,6 @@
     "emptyCoursePlan": "Ce cours n'a pas encore d'activités",
     "practiceChooseAType": "Choisissez un type de pratique pour commencer",
     "protectedUnavailable": "Ce n'est pas disponible pour le moment, veuillez réessayer plus tard.",
-    "protectedAskedToManage": "Votre professeur a demandé à gérer votre compte dans {course}",
-    "protectedDeclineLeaves": "Si vous refusez, vous quitterez {course}.",
     "managedByCourse": "Géré par {course}",
     "graduatedTitle": "Diplômé",
     "sessionFinished": "Trop tard ! Cette activité est terminée.",
@@ -10450,5 +10443,10 @@
     "contentByCreator": "Par {name}",
     "turnPhoneUpright": "Mettez votre téléphone à la verticale pour utiliser Pangea Chat",
     "goalHint": "Indice",
-    "goalProgress": "Progression de l'objectif"
+    "goalProgress": "Progression de l'objectif",
+    "protectedNowManages": "{course} gère maintenant votre compte",
+    "protectedNowManagesWho": "{teacher} en a fait un cours protégé. Ses professeurs décident de ce que vous pouvez faire en dehors du cours, et seuls eux peuvent vous diplômer.",
+    "protectedAlsoManagedBy": "Votre compte est également géré par {courses}. Lorsque leurs paramètres diffèrent, le plus strict s'applique.",
+    "reviewRequest": "Examiner",
+    "lockedItemLabel": "{name}, verrouillé"
 }

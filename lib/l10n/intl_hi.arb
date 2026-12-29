@@ -3051,7 +3051,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-28 14:13:45.989989",
+    "@@last_modified": "2026-12-28 16:08:05.173063",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10049,11 +10049,6 @@
     "courseSectionLearning": "सीखना",
     "showMore": "और दिखाएं",
     "showLess": "कम दिखाएं",
-    "countNewMessages": "{count, plural, =1{1 नया संदेश} other{{count} नए संदेश}}",
-    "markAllRead": "सभी को पढ़ा गया के रूप में चिह्नित करें",
-    "usersAreTryingToJoinCourse": "उपयोगकर्ता आपके कोर्स में शामिल होने का प्रयास कर रहे हैं",
-    "denyAllUsers": "सभी उपयोगकर्ताओं को अस्वीकार करें",
-    "denyAllKnocksDescription": "इन उपयोगकर्ताओं को कोर्स से अस्वीकार कर दिया जाएगा। वे किसी भी समय फिर से शामिल होने का प्रयास कर सकते हैं।",
     "courseNameHint": "कोर्स का नाम",
     "typeCourseCodeToConfirm": "पुष्टि करने के लिए, नीचे कोर्स कोड {code} टाइप करें।",
     "typeCourseNameToConfirm": "पुष्टि करने के लिए, नीचे कोर्स का नाम {name} टाइप करें।",
@@ -10470,8 +10465,6 @@
     "emptyCoursePlan": "इस कोर्स में अभी तक कोई गतिविधि नहीं है",
     "practiceChooseAType": "शुरू करने के लिए अभ्यास का प्रकार चुनें",
     "protectedUnavailable": "यह अभी उपलब्ध नहीं है, बाद में फिर से कोशिश करें।",
-    "protectedAskedToManage": "आपके शिक्षक ने {course} में आपके खाते को मैनेज करने के लिए कहा है",
-    "protectedDeclineLeaves": "यदि आप मना करते हैं, तो आप {course} छोड़ देंगे।",
     "managedByCourse": "{course} द्वारा मैनेज किया गया",
     "graduatedTitle": "ग्रेजुएट हो गए",
     "sessionFinished": "बहुत देर हो गई! यह गतिविधि समाप्त हो गई है।",
@@ -10724,5 +10717,10 @@
     "contentByCreator": "{name} द्वारा",
     "turnPhoneUpright": "पेंजिया चैट का उपयोग करने के लिए अपने फ़ोन को सीधा करें",
     "goalHint": "संकेत",
-    "goalProgress": "लक्ष्य की प्रगति"
+    "goalProgress": "लक्ष्य की प्रगति",
+    "protectedNowManages": "{course} अब आपके खाते का प्रबंधन करता है",
+    "protectedNowManagesWho": "{teacher} ने इसे एक संरक्षित कोर्स बना दिया है। इसके शिक्षक तय करते हैं कि आप कोर्स के बाहर क्या कर सकते हैं, और केवल वे ही आपको ग्रेजुएट कर सकते हैं।",
+    "protectedAlsoManagedBy": "आपका खाता {courses} द्वारा भी प्रबंधित किया जाता है। जहाँ उनकी सेटिंग्स भिन्न होती हैं, वहाँ अधिक सख्त सेटिंग लागू होती है।",
+    "reviewRequest": "देखें",
+    "lockedItemLabel": "{name}, लॉक किया गया"
 }

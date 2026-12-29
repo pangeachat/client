@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-28 14:13:48.582366",
+    "@@last_modified": "2026-12-28 16:08:07.893449",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Fianarana",
     "showMore": "Asehoy misimisy kokoa",
     "showLess": "Asehoy kely kokoa",
-    "countNewMessages": "{count, plural, =1{1 hafatra vaovao} other{{count} hafatra vaovao}}",
-    "markAllRead": "Mariho ho voavaky avokoa",
-    "usersAreTryingToJoinCourse": "Misy mpampiasa te hiditra amin'ny taranjao",
-    "denyAllUsers": "Mandà ny mpampiasa rehetra",
-    "denyAllKnocksDescription": "Hesorina amin'ny taranja ireo mpampiasa ireo. Afaka manandrana miditra indray izy ireo amin'ny fotoana rehetra.",
     "courseNameHint": "Anaran'ny taranja",
     "typeCourseCodeToConfirm": "Mba hanamafisana, soraty eto ambany ny kaody taranja {code}.",
     "typeCourseNameToConfirm": "Mba hanamafisana, soraty eto ambany ny anaran'ny taranja {name}.",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "Mbola tsy misy asa atao ity taranja ity",
     "practiceChooseAType": "Fidio karazana fanazaran-tena hanombohana",
     "protectedUnavailable": "Tsy misy izany amin'izao fotoana izao, andramo indray any aoriana.",
-    "protectedAskedToManage": "Nangataka ny hitantana ny kaontinao ao amin'ny {course} ny mpampianatra anao",
-    "protectedDeclineLeaves": "Raha mandà ianao dia hiala amin'ny {course}.",
     "managedByCourse": "Tantanan'ny {course}",
     "graduatedTitle": "Nahazo diplaoma",
     "sessionFinished": "Tara loatra! Tapitra ity hetsika ity.",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "Nataon'i {name}",
     "turnPhoneUpright": "Avereno mahitsy ny findainao mba hampiasa ny Pangea Chat",
     "goalHint": "Torohevitra",
-    "goalProgress": "Fandrosoan'ny tanjona"
+    "goalProgress": "Fandrosoan'ny tanjona",
+    "protectedNowManages": "Ity taranja ity ({course}) izao no mitantana ny kaontinao",
+    "protectedNowManagesWho": "Nataon'i {teacher} ho taranja voaaro ity. Ny mpampianatra azy no manapa-kevitra izay azonao atao ivelan'ny taranja, ary izy ireo ihany no afaka manome anao diplaoma.",
+    "protectedAlsoManagedBy": "Tantanan'ny {courses} ihany koa ny kaontinao. Raha misy tsy fitoviana ny toe-javatra, dia izay henjana kokoa no ampiharina.",
+    "reviewRequest": "Jereo",
+    "lockedItemLabel": "{name}, voahidy"
 }

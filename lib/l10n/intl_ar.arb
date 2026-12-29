@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-28 14:13:43.242070",
+    "@@last_modified": "2026-12-28 16:08:07.986123",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -9726,11 +9726,6 @@
     "courseSectionLearning": "تعلم",
     "showMore": "عرض المزيد",
     "showLess": "عرض أقل",
-    "countNewMessages": "{count, plural, =1{رسالة جديدة واحدة} other{{count} رسائل جديدة}}",
-    "markAllRead": "وضع الكل كمقروء",
-    "usersAreTryingToJoinCourse": "يحاول المستخدمون الانضمام إلى دورتك التدريبية",
-    "denyAllUsers": "رفض جميع المستخدمين",
-    "denyAllKnocksDescription": "سيتم رفض هؤلاء المستخدمين من الدورة التدريبية. وقد يحاولون الانضمام مرة أخرى في أي وقت.",
     "courseNameHint": "اسم الدورة",
     "typeCourseCodeToConfirm": "للتأكيد، اكتب رمز الدورة {code} أدناه.",
     "typeCourseNameToConfirm": "للتأكيد، اكتب اسم الدورة {name} أدناه.",
@@ -10147,8 +10142,6 @@
     "emptyCoursePlan": "لا توجد أنشطة في هذه الدورة بعد",
     "practiceChooseAType": "اختر نوع التدريب لتبدأ",
     "protectedUnavailable": "هذا غير متاح حاليًا، حاول مرة أخرى لاحقًا.",
-    "protectedAskedToManage": "طلب معلمك إدارة حسابك في {course}",
-    "protectedDeclineLeaves": "إذا رفضت، ستغادر {course}.",
     "managedByCourse": "تتم إدارته بواسطة {course}",
     "graduatedTitle": "تخرجت",
     "sessionFinished": "فات الأوان! انتهى هذا النشاط.",
@@ -10401,5 +10394,10 @@
     "contentByCreator": "بواسطة {name}",
     "turnPhoneUpright": "أدر هاتفك عموديًا لاستخدام Pangea Chat",
     "goalHint": "تلميح",
-    "goalProgress": "تقدم الهدف"
+    "goalProgress": "تقدم الهدف",
+    "protectedNowManages": "{course} يدير حسابك الآن",
+    "protectedNowManagesWho": "جعل {teacher} هذه الدورة محمية. يقرر معلموها ما يمكنك فعله خارج الدورة، وهم وحدهم من يمكنهم تخرجك.",
+    "protectedAlsoManagedBy": "تتم إدارة حسابك أيضًا بواسطة {courses}. عندما تختلف إعداداتهم، يتم تطبيق الإعدادات الأكثر صرامة.",
+    "reviewRequest": "عرض",
+    "lockedItemLabel": "{name}، مقفل"
 }

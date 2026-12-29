@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-28 14:13:49.325506",
+    "@@last_modified": "2026-12-28 16:08:08.222881",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Сурах",
     "showMore": "Илүү ихийг харах",
     "showLess": "Бага харах",
-    "countNewMessages": "{count, plural, =1{1 шинэ мессеж} other{{count} шинэ мессеж}}",
-    "markAllRead": "Бүгдийг уншсан гэж тэмдэглэх",
-    "usersAreTryingToJoinCourse": "Хэрэглэгчид таны хичээлд нэгдэхийг оролдож байна",
-    "denyAllUsers": "Бүх хэрэглэгчдийг татгалзах",
-    "denyAllKnocksDescription": "Эдгээр хэрэглэгчдийг хичээлээс хасна. Тэд хүссэн үедээ дахин нэгдэхийг оролдож болно.",
     "courseNameHint": "Хичээлийн нэр",
     "typeCourseCodeToConfirm": "Баталгаажуулахын тулд доорх {code} хичээлийн кодыг оруулна уу.",
     "typeCourseNameToConfirm": "Баталгаажуулахын тулд доорх {name} хичээлийн нэрийг оруулна уу.",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "Энэ хичээлд одоогоор ямар ч үйл ажиллагаа алга байна",
     "practiceChooseAType": "Эхлэхийн тулд дасгалын төрлийг сонгоно уу",
     "protectedUnavailable": "Одоогоор боломжгүй байна, дараа дахин оролдоно уу.",
-    "protectedAskedToManage": "Таны багш таны бүртгэлийг {course} дотор удирдахыг хүссэн байна",
-    "protectedDeclineLeaves": "Хэрэв та татгалзвал, та {course}-ийг орхих болно.",
     "managedByCourse": "{course}-ээр удирдуулсан",
     "graduatedTitle": "Төгссөн",
     "sessionFinished": "Хэтэрхий оройтлоо! Энэ үйл ажиллагаа дууссан байна.",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "{name} бүтээсэн",
     "turnPhoneUpright": "Пангеа чатыг ашиглахын тулд утсаа босоо байрлалд эргүүлнэ үү",
     "goalHint": "Зөвлөгөө",
-    "goalProgress": "Зорилгын явц"
+    "goalProgress": "Зорилгын явц",
+    "protectedNowManages": "{course} одоо таны бүртгэлийг удирдана",
+    "protectedNowManagesWho": "{teacher} үүнийг Хамгаалагдсан хичээл болгосон. Хичээлийн багш нар таныг хичээлээс гадуур юу хийхийг шийддэг бөгөөд зөвхөн тэд таныг төгсгөж чадна.",
+    "protectedAlsoManagedBy": "Таны бүртгэлийг мөн {courses} удирддаг. Тэдгээрийн тохиргоо өөр байвал илүү хатуу тохиргоо хэрэгжинэ.",
+    "reviewRequest": "Харах",
+    "lockedItemLabel": "{name}, түгжигдсэн"
 }

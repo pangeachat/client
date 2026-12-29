@@ -8,6 +8,7 @@ import 'package:fluffychat/features/join_codes/join_rule_extension.dart';
 import 'package:fluffychat/features/join_codes/share_room_code_util.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/pangea/common/widgets/popup_menu_keyboard_focus.dart';
 import 'package:fluffychat/widgets/announcing_snackbar.dart';
 
 class ShareRoomButton extends StatelessWidget {
@@ -77,6 +78,7 @@ class ShareRoomButton extends StatelessWidget {
       icon: icon,
       onSelected: (t) => _copyShareCode(context, t),
       itemBuilder: (BuildContext context) => <PopupMenuEntry<ShareCodeType>>[
+        const PopupMenuKeyboardFocus(),
         PopupMenuItem<ShareCodeType>(
           value: ShareCodeType.link,
           child: ListTile(

@@ -14,7 +14,6 @@ import 'package:fluffychat/routes/chat/activity_sessions/course_ping_badge.dart'
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_catch_up.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_chats_preview.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_creator_row.dart';
-import 'package:fluffychat/routes/chat/chat_details/course_overview/course_knock_requests.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_participants_preview.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_button.dart';
 import 'package:fluffychat/routes/chat/chat_details/course_overview/course_section_header.dart';
@@ -29,9 +28,9 @@ import 'package:fluffychat/widgets/expandable_text.dart';
 
 /// The single scrollable course page (#8357, replacing the tab row): Course
 /// plan / Chats / Participants / More as divider-separated sections, each with
-/// its highlight inline and a link to its full subpage. The Catch up card
-/// (knocks, analytics-access requests, unread rollups) rides at the top and
-/// self-hides when empty. A section in the course token's param scrolls the
+/// its highlight inline and a link to its full subpage. The Catch up rows
+/// (a course ping, analytics-access requests, requests to join) ride at the
+/// top and self-hide when empty. A section in the course token's param scrolls the
 /// page to that section.
 class CourseOverview extends StatefulWidget {
   final SpaceDetailsController controller;
@@ -196,9 +195,6 @@ class _CourseOverviewState extends State<CourseOverview> {
                         iconSize: 12.0,
                       ),
                     ),
-                  // Pending join requests lead: they are a decision waiting on
-                  // the admin, above anything they can merely catch up on.
-                  CourseKnockRequests(room: room),
                   CourseCatchUp(room: room),
                 ],
               ),

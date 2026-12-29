@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-28 14:13:54.670985",
+    "@@last_modified": "2026-12-28 16:08:11.743514",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -9721,11 +9721,6 @@
     "courseSectionLearning": "Öğrenim",
     "showMore": "Daha fazla göster",
     "showLess": "Daha az göster",
-    "countNewMessages": "{count, plural, =1{1 yeni mesaj} other{{count} yeni mesaj}}",
-    "markAllRead": "Tümünü okundu olarak işaretle",
-    "usersAreTryingToJoinCourse": "Kullanıcılar kursunuza katılmaya çalışıyor",
-    "denyAllUsers": "Tüm kullanıcıları reddet",
-    "denyAllKnocksDescription": "Bu kullanıcılar kurstan reddedilecektir. İstediğiniz zaman tekrar katılmayı deneyebilirler.",
     "courseNameHint": "Kurs adı",
     "typeCourseCodeToConfirm": "Onaylamak için aşağıdaki alana {code} kurs kodunu yazın.",
     "typeCourseNameToConfirm": "Onaylamak için aşağıdaki alana {name} kurs adını yazın.",
@@ -10142,8 +10137,6 @@
     "emptyCoursePlan": "Bu kursta henüz hiç aktivite yok",
     "practiceChooseAType": "Başlamak için bir alıştırma türü seçin",
     "protectedUnavailable": "Bu şu anda mevcut değil, daha sonra tekrar deneyin.",
-    "protectedAskedToManage": "Öğretmeniniz {course} içindeki hesabınızı yönetmenizi istedi",
-    "protectedDeclineLeaves": "Reddederseniz, {course} kursundan ayrılırsınız.",
     "managedByCourse": "{course} tarafından yönetiliyor",
     "graduatedTitle": "Mezun Oldu",
     "sessionFinished": "Çok geç! Bu etkinlik sona erdi.",
@@ -10396,5 +10389,10 @@
     "contentByCreator": "Yazan: {name}",
     "turnPhoneUpright": "Pangea Chat'i kullanmak için telefonunuzu dik tutun",
     "goalHint": "İpucu",
-    "goalProgress": "Hedef ilerlemesi"
+    "goalProgress": "Hedef ilerlemesi",
+    "protectedNowManages": "{course} artık hesabınızı yönetiyor",
+    "protectedNowManagesWho": "{teacher} bunu Korumalı bir kurs yaptı. Kursun öğretmenleri, kurs dışında ne yapabileceğinize karar verir ve sadece onlar sizi mezun edebilir.",
+    "protectedAlsoManagedBy": "Hesabınız {courses} tarafından da yönetiliyor. Ayarları farklı olduğunda, daha katı olan geçerli olur.",
+    "reviewRequest": "İncele",
+    "lockedItemLabel": "{name}, kilitli"
 }

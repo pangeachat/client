@@ -2925,7 +2925,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-28 14:13:48.216246",
+    "@@last_modified": "2026-12-28 16:08:07.025959",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10198,11 +10198,6 @@
     "courseSectionLearning": "Mokymasis",
     "showMore": "Rodyti daugiau",
     "showLess": "Rodyti mažiau",
-    "countNewMessages": "{count, plural, =1{1 nauja žinutė} other{{count} naujos žinutės}}",
-    "markAllRead": "Pažymėti visus kaip perskaitytus",
-    "usersAreTryingToJoinCourse": "Vartotojai bando prisijungti prie jūsų kurso",
-    "denyAllUsers": "Atmesti visus vartotojus",
-    "denyAllKnocksDescription": "Šie vartotojai bus pašalinti iš kurso. Jie gali bandyti prisijungti bet kuriuo metu.",
     "courseNameHint": "Kurso pavadinimas",
     "typeCourseCodeToConfirm": "Norėdami patvirtinti, žemiau įveskite kurso kodą {code}.",
     "typeCourseNameToConfirm": "Norėdami patvirtinti, žemiau įveskite kurso pavadinimą {name}.",
@@ -10619,8 +10614,6 @@
     "emptyCoursePlan": "Šiame kurse dar nėra veiklų",
     "practiceChooseAType": "Pasirinkite praktikos tipą, kad pradėtumėte",
     "protectedUnavailable": "Šiuo metu tai nepasiekiama, bandykite dar kartą vėliau.",
-    "protectedAskedToManage": "Jūsų mokytojas paprašė valdyti jūsų paskyrą {course} kurse",
-    "protectedDeclineLeaves": "Jei atsisakysite, paliksite {course} kursą.",
     "managedByCourse": "Valdo {course}",
     "graduatedTitle": "Baigėte",
     "sessionFinished": "Per vėlu! Ši veikla baigėsi.",
@@ -10873,5 +10866,10 @@
     "contentByCreator": "Autorius: {name}",
     "turnPhoneUpright": "Pasukite telefoną vertikaliai, kad galėtumėte naudotis „Pangea Chat“",
     "goalHint": "Patarimas",
-    "goalProgress": "Tikslų eiga"
+    "goalProgress": "Tikslų eiga",
+    "protectedNowManages": "{course} dabar tvarko jūsų paskyrą",
+    "protectedNowManagesWho": "{teacher} nustatė, kad tai yra apsaugotas kursas. Jo mokytojai sprendžia, ką galite daryti už kurso ribų, ir tik jie gali jus baigti.",
+    "protectedAlsoManagedBy": "Jūsų paskyrą taip pat tvarko {courses}. Kai jų nustatymai skiriasi, taikomas griežtesnis.",
+    "reviewRequest": "Peržiūrėti",
+    "lockedItemLabel": "{name}, užrakinta"
 }

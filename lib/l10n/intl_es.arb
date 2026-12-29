@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-28 14:13:44.108605",
+    "@@last_modified": "2026-12-28 16:08:03.753088",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -7700,11 +7700,6 @@
     "courseSectionLearning": "Aprendizaje",
     "showMore": "Mostrar más",
     "showLess": "Mostrar menos",
-    "countNewMessages": "{count, plural, =1{1 mensaje nuevo} other{{count} mensajes nuevos}}",
-    "markAllRead": "Marcar todo como leído",
-    "usersAreTryingToJoinCourse": "Los usuarios están intentando unirse a tu curso",
-    "denyAllUsers": "Rechazar a todos los usuarios",
-    "denyAllKnocksDescription": "Estos usuarios serán rechazados del curso. Pueden intentar unirse de nuevo en cualquier momento.",
     "courseNameHint": "Nombre del curso",
     "typeCourseCodeToConfirm": "Para confirmar, escribe el código del curso {code} a continuación.",
     "typeCourseNameToConfirm": "Para confirmar, escribe el nombre del curso {name} a continuación.",
@@ -8117,8 +8112,6 @@
     "emptyCoursePlan": "Este curso aún no tiene actividades",
     "practiceChooseAType": "Elige un tipo de práctica para empezar",
     "protectedUnavailable": "Esto no está disponible ahora mismo, inténtalo de nuevo más tarde.",
-    "protectedAskedToManage": "Tu profesor pidió gestionar tu cuenta en {course}",
-    "protectedDeclineLeaves": "Si rechazas, abandonarás {course}.",
     "managedByCourse": "Gestionado por {course}",
     "graduatedTitle": "Graduado",
     "sessionFinished": "¡Demasiado tarde! Esta actividad ha terminado.",
@@ -8371,5 +8364,10 @@
     "contentByCreator": "Por {name}",
     "turnPhoneUpright": "Pon el teléfono en vertical para usar Pangea Chat",
     "goalHint": "Pista",
-    "goalProgress": "Progreso del objetivo"
+    "goalProgress": "Progreso del objetivo",
+    "protectedNowManages": "{course} ahora administra tu cuenta",
+    "protectedNowManagesWho": "{teacher} lo convirtió en un curso protegido. Sus profesores deciden qué puedes hacer fuera del curso, y solo ellos pueden graduarte.",
+    "protectedAlsoManagedBy": "Tu cuenta también es administrada por {courses}. Donde sus configuraciones difieran, se aplicará la más estricta.",
+    "reviewRequest": "Ver",
+    "lockedItemLabel": "{name}, bloqueado"
 }

@@ -2041,7 +2041,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-28 14:13:44.962455",
+    "@@last_modified": "2026-12-28 16:08:03.580057",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10277,11 +10277,6 @@
     "courseSectionLearning": "Pag-aaral",
     "showMore": "Ipakita pa",
     "showLess": "Ipakita nang kaunti",
-    "countNewMessages": "{count, plural, =1{1 bagong mensahe} other{{count} bagong mensahe}}",
-    "markAllRead": "Markahan lahat bilang nabasa",
-    "usersAreTryingToJoinCourse": "May mga user na gustong sumali sa iyong kurso",
-    "denyAllUsers": "Tanggihan lahat ng user",
-    "denyAllKnocksDescription": "Ang mga user na ito ay tatanggihan sa kurso. Maaari silang sumubok sumali muli anumang oras.",
     "courseNameHint": "Pangalan ng kurso",
     "typeCourseCodeToConfirm": "Para kumpirmahin, i-type ang course code na {code} sa ibaba.",
     "typeCourseNameToConfirm": "Para kumpirmahin, i-type ang pangalan ng kurso na {name} sa ibaba.",
@@ -10698,8 +10693,6 @@
     "emptyCoursePlan": "Wala pang aktibidad ang kursong ito",
     "practiceChooseAType": "Pumili ng uri ng pagsasanay para magsimula",
     "protectedUnavailable": "Hindi ito available sa ngayon, subukang muli mamaya.",
-    "protectedAskedToManage": "Hiniling ng iyong guro na pamahalaan ang iyong account sa {course}",
-    "protectedDeclineLeaves": "Kung tatanggihan mo, aalis ka sa {course}.",
     "managedByCourse": "Pinamamahalaan ng {course}",
     "graduatedTitle": "Nagtapos",
     "sessionFinished": "Huli na! Tapos na ang aktibidad na ito.",
@@ -10952,5 +10945,10 @@
     "contentByCreator": "Ni {name}",
     "turnPhoneUpright": "Itayo nang patayo ang iyong telepono para magamit ang Pangea Chat",
     "goalHint": "Pahiwatig",
-    "goalProgress": "Pag-usad ng layunin"
+    "goalProgress": "Pag-usad ng layunin",
+    "protectedNowManages": "Pinamamahalaan na ngayon ng {course} ang iyong account",
+    "protectedNowManagesWho": "Ginawa itong Protected course ni {teacher}. Ang mga guro nito ang nagpapasya kung ano ang puwede mong gawin sa labas ng kurso, at sila lang ang puwedeng magpa-graduate sa iyo.",
+    "protectedAlsoManagedBy": "Pinamamahalaan din ang iyong account ng {courses}. Kung saan magkaiba ang kanilang mga setting, ang mas mahigpit ang siyang masusunod.",
+    "reviewRequest": "Suriin",
+    "lockedItemLabel": "{name}, naka-lock"
 }

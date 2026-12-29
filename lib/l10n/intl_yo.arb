@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-28 14:13:56.159610",
+    "@@last_modified": "2026-12-28 16:08:12.263992",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Kíkọ́",
     "showMore": "Fi siwaju si han",
     "showLess": "Fi kere si han",
-    "countNewMessages": "{count, plural, =1{ìhìn tuntun 1} other{ìhìn tuntun {count}}}",
-    "markAllRead": "Samisi gbogbo rẹ bi o ti ka",
-    "usersAreTryingToJoinCourse": "Àwọn olùmúlò n gbìyànjú láti darapọ̀ mọ́ ẹ̀kọ́ rẹ",
-    "denyAllUsers": "Kọ gbogbo àwọn olùmúlò",
-    "denyAllKnocksDescription": "A ó kọ àwọn olùmúlò wọ̀nyí láti inú ẹ̀kọ́ náà. Wọ́n lè gbìyànjú láti darapọ̀ mọ́ra ní àkókò kankan.",
     "courseNameHint": "Orukọ ẹ̀kọ́",
     "typeCourseCodeToConfirm": "Lati fi idi rẹ múlẹ̀, tẹ koodu ẹ̀kọ́ {code} sí ìsàlẹ̀.",
     "typeCourseNameToConfirm": "Lati fi idi rẹ múlẹ̀, tẹ orukọ ẹ̀kọ́ {name} sí ìsàlẹ̀.",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "Ẹkọ yii ko ni awọn iṣẹ-ṣiṣe sibẹsibẹ",
     "practiceChooseAType": "Yan irú ìdánilẹ́kọ̀ọ́ láti bẹ̀rẹ̀",
     "protectedUnavailable": "Èyí kò sí nílò báyìí, gbìyànjú lẹ́ẹ̀kan sí nígbà tó yá.",
-    "protectedAskedToManage": "Olùkọ́ rẹ béèrè láti ṣakoso àkọọlẹ rẹ ní {course}",
-    "protectedDeclineLeaves": "Tí o bá kọ̀, o óò fi {course} sílẹ̀.",
     "managedByCourse": "Ti {course} n ṣakoso",
     "graduatedTitle": "Kẹ́kọ̀ọ́ Yege",
     "sessionFinished": "Pẹ́ ju! Iṣẹ́ yìí ti parí.",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "Láti ọwọ́ {name}",
     "turnPhoneUpright": "Gbé fóònù rẹ dúró láti lo Pangea Chat",
     "goalHint": "Ìtọ́ka",
-    "goalProgress": "Ìlọsíwájú ète"
+    "goalProgress": "Ìlọsíwájú ète",
+    "protectedNowManages": "{course} ló ń ṣakoso àkọọlẹ̀ rẹ báyìí",
+    "protectedNowManagesWho": "{teacher} sọ ọ́ di ẹ̀kọ́ tí a dáàbò bò. Àwọn olùkọ́ rẹ̀ ló máa pinnu ohun tó o lè ṣe níta ẹ̀kọ́ náà, àwọn nìkan sì ló lè fún ọ ní ìwé-ẹ̀rí.",
+    "protectedAlsoManagedBy": "Àwọn {courses} náà tún ń ṣakoso àkọọlẹ̀ rẹ. Níbi tí àwọn ètò wọn bá ti yàtọ̀, èyí tó múnádòko jù ló máa wúlò.",
+    "reviewRequest": "Ṣàyẹ̀wò",
+    "lockedItemLabel": "{name}, ti wa ni titi pa"
 }

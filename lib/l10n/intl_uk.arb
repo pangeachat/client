@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-28 14:13:55.628283",
+    "@@last_modified": "2026-12-28 16:08:11.580327",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -9423,11 +9423,6 @@
     "courseSectionLearning": "Навчання",
     "showMore": "Показати більше",
     "showLess": "Показати менше",
-    "countNewMessages": "{count, plural, =1{1 нове повідомлення} other{{count} нових повідомлень}}",
-    "markAllRead": "Позначити всі як прочитані",
-    "usersAreTryingToJoinCourse": "Користувачі намагаються приєднатися до вашого курсу",
-    "denyAllUsers": "Відхилити всіх користувачів",
-    "denyAllKnocksDescription": "Цим користувачам буде відмовлено в доступі до курсу. Вони можуть спробувати приєднатися знову в будь-який час.",
     "courseNameHint": "Назва курсу",
     "typeCourseCodeToConfirm": "Для підтвердження введіть код курсу {code} нижче.",
     "typeCourseNameToConfirm": "Для підтвердження введіть назву курсу {name} нижче.",
@@ -9844,8 +9839,6 @@
     "emptyCoursePlan": "Цей курс ще не має завдань",
     "practiceChooseAType": "Виберіть тип практики, щоб почати",
     "protectedUnavailable": "Зараз це недоступно, спробуйте пізніше.",
-    "protectedAskedToManage": "Ваш викладач попросив керувати вашим обліковим записом у {course}",
-    "protectedDeclineLeaves": "Якщо ви відмовитеся, ви покинете {course}.",
     "managedByCourse": "Керується {course}",
     "graduatedTitle": "Випускник",
     "sessionFinished": "Запізно! Ця вправа завершена.",
@@ -10098,5 +10091,10 @@
     "contentByCreator": "Від {name}",
     "turnPhoneUpright": "Поверніть телефон вертикально, щоб використовувати Pangea Chat",
     "goalHint": "Підказка",
-    "goalProgress": "Прогрес цілі"
+    "goalProgress": "Прогрес цілі",
+    "protectedNowManages": "{course} тепер керує вашим обліковим записом",
+    "protectedNowManagesWho": "{teacher} зробив це захищеним курсом. Його викладачі вирішують, що ви можете робити поза курсом, і лише вони можуть випустити вас.",
+    "protectedAlsoManagedBy": "Вашим обліковим записом також керують {courses}. Якщо їхні налаштування відрізняються, застосовується суворіше.",
+    "reviewRequest": "Переглянути",
+    "lockedItemLabel": "{name}, заблоковано"
 }

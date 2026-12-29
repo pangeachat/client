@@ -2520,7 +2520,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-28 14:13:51.731929",
+    "@@last_modified": "2026-12-28 16:08:09.659677",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10334,11 +10334,6 @@
     "courseSectionLearning": "Aprendizagem",
     "showMore": "Mostrar mais",
     "showLess": "Mostrar menos",
-    "countNewMessages": "{count, plural, =1{1 nova mensagem} other{{count} novas mensagens}}",
-    "markAllRead": "Marcar tudo como lido",
-    "usersAreTryingToJoinCourse": "Os utilizadores estão a tentar aderir ao seu curso",
-    "denyAllUsers": "Recusar todos os utilizadores",
-    "denyAllKnocksDescription": "Estes utilizadores serão rejeitados do curso. Poderão tentar aderir novamente a qualquer momento.",
     "courseNameHint": "Nome do curso",
     "typeCourseCodeToConfirm": "Para confirmar, digite o código do curso {code} abaixo.",
     "typeCourseNameToConfirm": "Para confirmar, digite o nome do curso {name} abaixo.",
@@ -10755,8 +10750,6 @@
     "emptyCoursePlan": "Este curso ainda não tem atividades",
     "practiceChooseAType": "Escolha um tipo de prática para começar",
     "protectedUnavailable": "Isto não está disponível agora, tente novamente mais tarde.",
-    "protectedAskedToManage": "O seu professor pediu para gerir a sua conta em {course}",
-    "protectedDeclineLeaves": "Se recusar, sairá de {course}.",
     "managedByCourse": "Gerido por {course}",
     "graduatedTitle": "Concluído",
     "sessionFinished": "Demasiado tarde! Esta atividade terminou.",
@@ -11009,5 +11002,10 @@
     "contentByCreator": "Por {name}",
     "turnPhoneUpright": "Vire o telemóvel na vertical para usar o Pangea Chat",
     "goalHint": "Dica",
-    "goalProgress": "Progresso do objetivo"
+    "goalProgress": "Progresso do objetivo",
+    "protectedNowManages": "{course} agora gere a sua conta",
+    "protectedNowManagesWho": "{teacher} tornou-o um curso Protegido. Os professores decidem o que pode fazer fora do curso, e só eles o podem graduar.",
+    "protectedAlsoManagedBy": "A sua conta também é gerida por {courses}. Onde as configurações diferem, aplica-se a mais rigorosa.",
+    "reviewRequest": "Ver",
+    "lockedItemLabel": "{name}, bloqueado"
 }

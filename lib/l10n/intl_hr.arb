@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-28 14:13:45.855271",
+    "@@last_modified": "2026-12-28 16:08:04.941524",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -9856,11 +9856,6 @@
     "courseSectionLearning": "Učenje",
     "showMore": "Prikaži više",
     "showLess": "Prikaži manje",
-    "countNewMessages": "{count, plural, =1{1 nova poruka} other{{count} nove poruke}}",
-    "markAllRead": "Označi sve pročitano",
-    "usersAreTryingToJoinCourse": "Korisnici se pokušavaju pridružiti vašem tečaju",
-    "denyAllUsers": "Odbij sve korisnike",
-    "denyAllKnocksDescription": "Ovi će korisnici biti odbijeni s tečaja. Mogu se pokušati ponovno pridružiti u bilo kojem trenutku.",
     "courseNameHint": "Naziv tečaja",
     "typeCourseCodeToConfirm": "Za potvrdu, upišite kod tečaja {code} ispod.",
     "typeCourseNameToConfirm": "Za potvrdu, upišite naziv tečaja {name} ispod.",
@@ -10277,8 +10272,6 @@
     "emptyCoursePlan": "Ovaj tečaj još nema aktivnosti",
     "practiceChooseAType": "Odaberite vrstu vježbe za početak",
     "protectedUnavailable": "Ovo trenutno nije dostupno, pokušajte ponovno kasnije.",
-    "protectedAskedToManage": "Vaš je učitelj zatražio upravljanje vašim računom u {course}",
-    "protectedDeclineLeaves": "Ako odbijete, napustit ćete {course}.",
     "managedByCourse": "Upravlja {course}",
     "graduatedTitle": "Diplomirao/la",
     "sessionFinished": "Prekasno! Ova je aktivnost završila.",
@@ -10531,5 +10524,10 @@
     "contentByCreator": "Od {name}",
     "turnPhoneUpright": "Okrenite telefon uspravno za korištenje Pangea Chata",
     "goalHint": "Savjet",
-    "goalProgress": "Napredak cilja"
+    "goalProgress": "Napredak cilja",
+    "protectedNowManages": "{course} sada upravlja vašim računom",
+    "protectedNowManagesWho": "{teacher} je ovo učinio zaštićenim tečajem. Njegovi nastavnici odlučuju što možete raditi izvan tečaja i samo vas oni mogu diplomirati.",
+    "protectedAlsoManagedBy": "Vašim računom također upravlja {courses}. Tamo gdje se njihove postavke razlikuju, primjenjuje se stroža.",
+    "reviewRequest": "Pregledaj",
+    "lockedItemLabel": "{name}, zaključano"
 }

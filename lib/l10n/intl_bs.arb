@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-28 14:13:43.189840",
+    "@@last_modified": "2026-12-28 16:08:02.430767",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Učenje",
     "showMore": "Prikaži više",
     "showLess": "Prikaži manje",
-    "countNewMessages": "{count, plural, =1{1 nova poruka} other{{count} novih poruka}}",
-    "markAllRead": "Označi sve kao pročitano",
-    "usersAreTryingToJoinCourse": "Korisnici pokušavaju da se pridruže vašem kursu",
-    "denyAllUsers": "Odbij sve korisnike",
-    "denyAllKnocksDescription": "Ovi korisnici će biti odbijeni sa kursa. Mogu pokušati da se ponovo pridruže u bilo kom trenutku.",
     "courseNameHint": "Naziv kursa",
     "typeCourseCodeToConfirm": "Za potvrdu, unesite kod kursa {code} ispod.",
     "typeCourseNameToConfirm": "Za potvrdu, unesite naziv kursa {name} ispod.",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "Ovaj kurs još nema aktivnosti",
     "practiceChooseAType": "Odaberite vrstu vježbe za početak",
     "protectedUnavailable": "Ovo trenutno nije dostupno, pokušajte ponovo kasnije.",
-    "protectedAskedToManage": "Vaš nastavnik je zatražio da upravlja vašim nalogom u {course}",
-    "protectedDeclineLeaves": "Ako odbijete, napustit ćete {course}.",
     "managedByCourse": "Upravlja {course}",
     "graduatedTitle": "Diplomirao",
     "sessionFinished": "Prekasno! Ova aktivnost je završena.",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "Od {name}",
     "turnPhoneUpright": "Okrenite telefon uspravno da biste koristili Pangea Chat",
     "goalHint": "Savjet",
-    "goalProgress": "Napredak cilja"
+    "goalProgress": "Napredak cilja",
+    "protectedNowManages": "{course} sada upravlja vašim računom",
+    "protectedNowManagesWho": "{teacher} je ovo učinio zaštićenim kursom. Njegovi nastavnici odlučuju šta možete raditi izvan kursa, i samo oni vas mogu diplomirati.",
+    "protectedAlsoManagedBy": "Vašim računom upravljaju i {courses}. Tamo gdje se njihove postavke razlikuju, primjenjuje se stroža.",
+    "reviewRequest": "Pregledaj",
+    "lockedItemLabel": "{name}, zaključano"
 }

@@ -3484,7 +3484,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-28 14:13:44.419874",
+    "@@last_modified": "2026-12-28 16:08:03.901450",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -9460,11 +9460,6 @@
     "courseSectionLearning": "Oppiminen",
     "showMore": "Näytä lisää",
     "showLess": "Näytä vähemmän",
-    "countNewMessages": "{count, plural, =1{1 uusi viesti} other{{count} uutta viestiä}}",
-    "markAllRead": "Merkitse kaikki luetuiksi",
-    "usersAreTryingToJoinCourse": "Käyttäjät yrittävät liittyä kurssillesi",
-    "denyAllUsers": "Estä kaikki käyttäjät",
-    "denyAllKnocksDescription": "Nämä käyttäjät hylätään kurssilta. He voivat yrittää liittyä uudelleen milloin tahansa.",
     "courseNameHint": "Kurssin nimi",
     "typeCourseCodeToConfirm": "Vahvista kirjoittamalla kurssikoodi {code} alle.",
     "typeCourseNameToConfirm": "Vahvista kirjoittamalla kurssin nimi {name} alle.",
@@ -9881,8 +9876,6 @@
     "emptyCoursePlan": "Tällä kurssilla ei ole vielä tehtäviä",
     "practiceChooseAType": "Valitse harjoitustyyppi aloittaaksesi",
     "protectedUnavailable": "Tämä ei ole juuri nyt saatavilla, yritä myöhemmin uudelleen.",
-    "protectedAskedToManage": "Opettajasi pyysi hallinnoimaan tiliäsi kurssilla {course}",
-    "protectedDeclineLeaves": "Jos kieltäydyt, poistut kurssilta {course}.",
     "managedByCourse": "Hallinnoi {course}",
     "graduatedTitle": "Valmistunut",
     "sessionFinished": "Liian myöhäistä! Tämä aktiviteetti on päättynyt.",
@@ -10135,5 +10128,10 @@
     "contentByCreator": "Tekijä: {name}",
     "turnPhoneUpright": "Käännä puhelin pystyasentoon käyttääksesi Pangea Chatia",
     "goalHint": "Vihje",
-    "goalProgress": "Tavoitteen edistyminen"
+    "goalProgress": "Tavoitteen edistyminen",
+    "protectedNowManages": "{course} hallinnoi nyt tiliäsi",
+    "protectedNowManagesWho": "{teacher} teki siitä suojatun kurssin. Sen opettajat päättävät, mitä voit tehdä kurssin ulkopuolella, ja vain he voivat antaa sinulle valmistumisen.",
+    "protectedAlsoManagedBy": "Tiliäsi hallinnoivat myös {courses}. Jos asetukset eroavat toisistaan, tiukempi asetus on voimassa.",
+    "reviewRequest": "Tarkastele",
+    "lockedItemLabel": "{name}, lukittu"
 }

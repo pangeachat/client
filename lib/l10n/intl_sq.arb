@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-28 14:13:52.713084",
+    "@@last_modified": "2026-12-28 16:08:12.883638",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Të nxënit",
     "showMore": "Shfaq më shumë",
     "showLess": "Shfaq më pak",
-    "countNewMessages": "{count, plural, =1{1 mesazh i ri} other{{count} mesazhe të reja}}",
-    "markAllRead": "Shëno të gjitha si të lexuara",
-    "usersAreTryingToJoinCourse": "Përdoruesit po përpiqen t'i bashkohen kursit tuaj",
-    "denyAllUsers": "Refuzo të gjithë përdoruesit",
-    "denyAllKnocksDescription": "Këta përdorues do të refuzohen nga kursi. Ata mund të provojnë t'i bashkohen sërish në çdo kohë.",
     "courseNameHint": "Emri i kursit",
     "typeCourseCodeToConfirm": "Për të konfirmuar, shkruani kodin e kursit {code} më poshtë.",
     "typeCourseNameToConfirm": "Për të konfirmuar, shkruani emrin e kursit {name} më poshtë.",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "Ky kurs nuk ka ende aktivitete",
     "practiceChooseAType": "Zgjidhni një lloj praktike për të filluar",
     "protectedUnavailable": "Kjo nuk është e disponueshme tani, provoni sërish më vonë.",
-    "protectedAskedToManage": "Mësuesi/ja juaj kërkoi të menaxhojë llogarinë tuaj në {course}",
-    "protectedDeclineLeaves": "Nëse refuzoni, do të largoheni nga {course}.",
     "managedByCourse": "Menaxhohet nga {course}",
     "graduatedTitle": "I/e diplomuar",
     "sessionFinished": "Shumë vonë! Ky aktivitet ka përfunduar.",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "Nga {name}",
     "turnPhoneUpright": "Kthejeni telefonin drejt për të përdorur Pangea Chat",
     "goalHint": "Sugjerim",
-    "goalProgress": "Progresi i qëllimit"
+    "goalProgress": "Progresi i qëllimit",
+    "protectedNowManages": "{course} tani menaxhon llogarinë tuaj",
+    "protectedNowManagesWho": "{teacher} e bëri atë një kurs të Mbrojtur. Mësuesit e tij vendosin se çfarë mund të bëni jashtë kursit, dhe vetëm ata mund t'ju diplomojnë.",
+    "protectedAlsoManagedBy": "Llogaria juaj menaxhohet gjithashtu nga {courses}. Aty ku cilësimet e tyre ndryshojnë, zbatohet ai më i rrepti.",
+    "reviewRequest": "Shiko",
+    "lockedItemLabel": "{name}, i kyçur"
 }

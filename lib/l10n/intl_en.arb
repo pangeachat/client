@@ -138,35 +138,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "markAllRead": "Mark all read",
-    "@markAllRead": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "usersAreTryingToJoinCourse": "Users are trying to join your course",
-    "@usersAreTryingToJoinCourse": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "denyAllUsers": "Deny all users",
-    "@denyAllUsers": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "denyAllKnocksDescription": "These users will be rejected from the course. They may attempt to join again at any time.",
-    "@denyAllKnocksDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "countNewMessages": "{count, plural, =1{1 new message} other{{count} new messages}}",
-    "@countNewMessages": {
-        "type": "String",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
     "seeFullCoursePlan": "See full course plan",
     "@seeFullCoursePlan": {
         "type": "String",
@@ -4853,6 +4824,16 @@
     "endPractice": "End practice",
     "practiceGrammar": "Practice grammar",
     "notEnoughToPractice": "Send more messages to unlock practice",
+    "lockedItemLabel": "{name}, locked",
+    "@lockedItemLabel": {
+        "description": "Read aloud by a screen reader, never shown. The name of a button the learner has not unlocked yet, such as a grammar point (Noun) or Practice grammar, followed by the word for locked.",
+        "type": "String",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
     "constructUseCorGCDesc": "Correct grammar category practice",
     "constructUseIncGCDesc": "Incorrect grammar category practice",
     "constructUseCorGEDesc": "Correct grammar error practice",
@@ -6780,24 +6761,6 @@
     "@protectedUnavailable": {
         "description": "Shown when the server cannot confirm a Protected course allows an action."
     },
-    "protectedAskedToManage": "Your teacher asked to manage your account in {course}",
-    "protectedDeclineLeaves": "If you decline, you'll leave {course}.",
-    "@protectedDeclineLeaves": {
-        "description": "Under the ask to manage a student's account: declining removes the student from the course.",
-        "placeholders": {
-            "course": {
-                "type": "String"
-            }
-        }
-    },
-    "@protectedAskedToManage": {
-        "description": "Asks a student whether a Protected course may manage their account; Accept and Decline follow.",
-        "placeholders": {
-            "course": {
-                "type": "String"
-            }
-        }
-    },
     "managedByCourse": "Managed by {course}",
     "@managedByCourse": {
         "description": "Settings line naming the Protected course that manages the account.",
@@ -7510,5 +7473,36 @@
     "turnPhoneUpright": "Turn your phone upright to use Pangea Chat",
     "@turnPhoneUpright": {
         "description": "Covers the whole app while a phone is held sideways (landscape). It goes away when the phone is upright (portrait) again."
+    },
+    "protectedNowManages": "{course} now manages your account",
+    "@protectedNowManages": {
+        "description": "Title of the notice telling a student that a course they were already in was made Protected, so it now manages their account. It offers no choice.",
+        "placeholders": {
+            "course": {
+                "type": "String"
+            }
+        }
+    },
+    "protectedNowManagesWho": "{teacher} made it a Protected course. Its teachers decide what you can do outside the course, and only they can graduate you.",
+    "@protectedNowManagesWho": {
+        "description": "Under 'protectedNowManages': who made the course Protected, and what that means. A Protected course is a kind of course; to graduate a student is to end the course's management of their account. Written for students, often children: plain and calm.",
+        "placeholders": {
+            "teacher": {
+                "type": "String"
+            }
+        }
+    },
+    "protectedAlsoManagedBy": "Your account is also managed by {courses}. Where their settings differ, the stricter one applies.",
+    "@protectedAlsoManagedBy": {
+        "description": "Added to the notice when other Protected courses already manage the student's account. courses is one course name or several, comma separated.",
+        "placeholders": {
+            "courses": {
+                "type": "String"
+            }
+        }
+    },
+    "reviewRequest": "Review",
+    "@reviewRequest": {
+        "description": "Button at the end of a row on the course page that shows a course admin has asked to see the learner's analytics. Pressing it opens a dialog where the learner looks over the request and allows or denies it. A verb: to look over and decide, not to study again or to write a rating."
     }
 }

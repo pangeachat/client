@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-28 14:13:53.326085",
+    "@@last_modified": "2026-12-28 16:08:10.906371",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Ho ithuta",
     "showMore": "Bontsha ho feta",
     "showLess": "Bontsha hanyane",
-    "countNewMessages": "{count, plural, =1{1 molaetsa o motjha} other{melaetsa e metjha e {count}}}",
-    "markAllRead": "Tšoaea tsohle e le tse baliloeng",
-    "usersAreTryingToJoinCourse": "Basebelisi ba leka ho kenela thupelo ea hau",
-    "denyAllUsers": "Hana basebelisi bohle",
-    "denyAllKnocksDescription": "Basebelisi bana ba tla hanoa ho kenela thupelo. Ba ka leka ho kenela hape neng kapa neng.",
     "courseNameHint": "Lebitso la thupelo",
     "typeCourseCodeToConfirm": "Ho netefatsa, thaepa khoutu ea thupelo {code} ka tlase.",
     "typeCourseNameToConfirm": "Ho netefatsa, thaepa lebitso la thupelo {name} ka tlase.",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "Thupelo ena ha e so be le mesebetsi",
     "practiceChooseAType": "Khetha mofuta oa boikoetliso ho qala",
     "protectedUnavailable": "Sena ha se fumanehe hajoale, leka hape hamorao.",
-    "protectedAskedToManage": "Mosuoe oa hau o kopile ho laola ak'haonte ea hau ho {course}",
-    "protectedDeclineLeaves": "Haeba u hana, u tla tloha {course}.",
     "managedByCourse": "E laoloa ke {course}",
     "graduatedTitle": "O qetile",
     "sessionFinished": "Ho se ho le morao! Mosebetsi ona o felile.",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "Ka {name}",
     "turnPhoneUpright": "Seka mohala wa hao o otlolohile ho sebedisa Pangea Chat",
     "goalHint": "Keletso",
-    "goalProgress": "Tsoelo-pele ea sepheo"
+    "goalProgress": "Tsoelo-pele ea sepheo",
+    "protectedNowManages": "{course} e se e laola akhaonto ea hau",
+    "protectedNowManagesWho": "{teacher} e entse hore e be thupelo e Sirelelitsoeng. Matichere a eona a etsa qeto ea hore na u ka etsa eng ka ntle ho thupelo, 'me ke 'ona feela a ka u fumanang lengolo.",
+    "protectedAlsoManagedBy": "Akhaonto ea hau e boetse e laoloa ke {courses}. Moo litlhophiso tsa tsona li fapaneng, ho sebetsa e thata ho feta.",
+    "reviewRequest": "Hlahloba",
+    "lockedItemLabel": "{name}, e notletsweng"
 }

@@ -3358,7 +3358,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-28 14:13:43.938440",
+    "@@last_modified": "2026-12-28 16:08:03.117871",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10292,11 +10292,6 @@
     "courseSectionLearning": "Μάθηση",
     "showMore": "Εμφάνιση περισσότερων",
     "showLess": "Εμφάνιση λιγότερων",
-    "countNewMessages": "{count, plural, =1{1 νέο μήνυμα} other{{count} νέα μηνύματα}}",
-    "markAllRead": "Σήμανση όλων ως αναγνωσμένων",
-    "usersAreTryingToJoinCourse": "Χρήστες προσπαθούν να μπουν στο μάθημά σας",
-    "denyAllUsers": "Απόρριψη όλων των χρηστών",
-    "denyAllKnocksDescription": "Αυτοί οι χρήστες θα απορριφθούν από το μάθημα. Μπορούν να προσπαθήσουν να μπουν ξανά ανά πάσα στιγμή.",
     "courseNameHint": "Όνομα μαθήματος",
     "typeCourseCodeToConfirm": "Για επιβεβαίωση, πληκτρολογήστε τον κωδικό μαθήματος {code} παρακάτω.",
     "typeCourseNameToConfirm": "Για επιβεβαίωση, πληκτρολογήστε το όνομα μαθήματος {name} παρακάτω.",
@@ -10713,8 +10708,6 @@
     "emptyCoursePlan": "Αυτό το μάθημα δεν έχει ακόμα δραστηριότητες",
     "practiceChooseAType": "Επιλέξτε έναν τύπο εξάσκησης για να ξεκινήσετε",
     "protectedUnavailable": "Αυτό δεν είναι διαθέσιμο αυτή τη στιγμή, δοκιμάστε ξανά αργότερα.",
-    "protectedAskedToManage": "Ο καθηγητής σας ζήτησε να διαχειριστεί τον λογαριασμό σας στο {course}",
-    "protectedDeclineLeaves": "Εάν αρνηθείτε, θα αποχωρήσετε από το {course}.",
     "managedByCourse": "Διαχειρίζεται από το {course}",
     "graduatedTitle": "Αποφοίτησε",
     "sessionFinished": "Πολύ αργά! Αυτή η δραστηριότητα έχει τελειώσει.",
@@ -10967,5 +10960,10 @@
     "contentByCreator": "Από τον/την {name}",
     "turnPhoneUpright": "Γυρίστε το τηλέφωνό σας κάθετα για να χρησιμοποιήσετε το Pangea Chat",
     "goalHint": "Υπόδειξη",
-    "goalProgress": "Πρόοδος στόχου"
+    "goalProgress": "Πρόοδος στόχου",
+    "protectedNowManages": "Το {course} διαχειρίζεται πλέον τον λογαριασμό σας",
+    "protectedNowManagesWho": "Ο/Η {teacher} το έκανε προστατευόμενο μάθημα. Οι εκπαιδευτές του αποφασίζουν τι μπορείτε να κάνετε εκτός του μαθήματος και μόνο αυτοί μπορούν να σας αποφοιτήσουν.",
+    "protectedAlsoManagedBy": "Ο λογαριασμός σας διαχειρίζεται επίσης από {courses}. Όπου οι ρυθμίσεις τους διαφέρουν, ισχύει η πιο αυστηρή.",
+    "reviewRequest": "Έλεγχος",
+    "lockedItemLabel": "{name}, κλειδωμένο"
 }

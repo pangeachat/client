@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-28 14:13:55.963738",
+    "@@last_modified": "2026-12-28 16:08:12.181914",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Ukufunda",
     "showMore": "Bonisa okungakumbi",
     "showLess": "Bonisa okuncinci",
-    "countNewMessages": "{count, plural, =1{1 umyalezo omtsha} other{imiyalezo emitsha eli-{count}}}",
-    "markAllRead": "Phawula konke okufundiweyo",
-    "usersAreTryingToJoinCourse": "Abasebenzisi bazama ukujoyina ikhosi yakho",
-    "denyAllUsers": "Yala bonke abasebenzisi",
-    "denyAllKnocksDescription": "Aba basebenzisi baya kulahlwa kwikhosi. Bangazama ukujoyina kwakhona nangaliphi na ixesha.",
     "courseNameHint": "Igama lekhosi",
     "typeCourseCodeToConfirm": "Ukuqinisekisa, chwetheza ikhowudi yekhosi {code} apha ngezantsi.",
     "typeCourseNameToConfirm": "Ukuqinisekisa, chwetheza igama lekhosi {name} apha ngezantsi.",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "Le khosi ayinazo izinto ezenziwayo okwangoku",
     "practiceChooseAType": "Khetha uhlobo loqeqesho ukuze uqalise",
     "protectedUnavailable": "Oku akukho ngoku, zama kwakhona kamva.",
-    "protectedAskedToManage": "Utitshala wakho ucele ukulawula iakhawunti yakho kwi-{course}",
-    "protectedDeclineLeaves": "Ukuba uyala, uya kuphuma kwi-{course}.",
     "managedByCourse": "Ilawulwa yi-{course}",
     "graduatedTitle": "Uphumelele",
     "sessionFinished": "Kudala! Lo msebenzi uphelile.",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "Ngu {name}",
     "turnPhoneUpright": "Misa ifowuni yakho nkqo ukuze usebenzise i-Pangea Chat",
     "goalHint": "Icebiso",
-    "goalProgress": "Inqubekela phambili yosukelo"
+    "goalProgress": "Inqubekela phambili yosukelo",
+    "protectedNowManages": "{course} ngoku ilawula iakhawunti yakho",
+    "protectedNowManagesWho": "{teacher} iyenze ikhosi ekhuselweyo. Ootitshala bayo bagqiba ukuba ungenza ntoni ngaphandle kwekhosi, kwaye ngabo kuphela abanokukugqibezela.",
+    "protectedAlsoManagedBy": "Iakhawunti yakho ikwalawulwa yi-{courses}. Apho izicwangciso zabo zahlukile, esona siqina sisebenza.",
+    "reviewRequest": "Hlola",
+    "lockedItemLabel": "{name}, itsivaliwe"
 }

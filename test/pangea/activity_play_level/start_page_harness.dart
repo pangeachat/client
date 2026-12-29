@@ -415,11 +415,13 @@ class StartPageHarness {
   /// The chat page of [room], as a route of its own, opened at [location].
   /// [textScale] below 1 fits menus whose longer rows the test font, which
   /// draws every glyph a full em wide, pushes past their fixed width.
+  /// [theme] is Material's default unless given.
   Future<void> mountChat(
     WidgetTester tester,
     Room room, {
     String location = '/',
     double textScale = 1,
+    ThemeData? theme,
   }) {
     MatrixState.pangeaController = ReadyPangeaController(client);
     router = GoRouter(
@@ -436,6 +438,7 @@ class StartPageHarness {
         clients: [client],
         store: store,
         child: MaterialApp.router(
+          theme: theme,
           locale: const Locale('en'),
           localizationsDelegates: L10n.localizationsDelegates,
           supportedLocales: L10n.supportedLocales,
@@ -461,6 +464,7 @@ class StartPageHarness {
     String partner = ana,
     String location = '/',
     double textScale = 1,
+    ThemeData? theme,
   }) async {
     final room = activitySessionRoom(
       client,
@@ -505,7 +509,13 @@ class StartPageHarness {
       ),
     );
     client.rooms.add(room);
-    await mountChat(tester, room, location: location, textScale: textScale);
+    await mountChat(
+      tester,
+      room,
+      location: location,
+      textScale: textScale,
+      theme: theme,
+    );
     // The timeline loads on the real clock.
     for (var i = 0; i < 40; i++) {
       await tester.runAsync(

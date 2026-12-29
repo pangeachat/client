@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 14:13:51.133675",
+    "@@last_modified": "2026-12-28 16:08:09.665916",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -9423,11 +9423,6 @@
     "courseSectionLearning": "Aprendendo",
     "showMore": "Mostrar mais",
     "showLess": "Mostrar menos",
-    "countNewMessages": "{count, plural, =1{1 nova mensagem} other{{count} novas mensagens}}",
-    "markAllRead": "Marcar tudo como lido",
-    "usersAreTryingToJoinCourse": "Usuários estão tentando entrar no seu curso",
-    "denyAllUsers": "Recusar todos os usuários",
-    "denyAllKnocksDescription": "Estes usuários serão rejeitados do curso. Eles podem tentar entrar novamente a qualquer momento.",
     "courseNameHint": "Nome do curso",
     "typeCourseCodeToConfirm": "Para confirmar, digite o código do curso {code} abaixo.",
     "typeCourseNameToConfirm": "Para confirmar, digite o nome do curso {name} abaixo.",
@@ -9844,8 +9839,6 @@
     "emptyCoursePlan": "Este curso ainda não tem atividades",
     "practiceChooseAType": "Escolha um tipo de prática para começar",
     "protectedUnavailable": "Isso não está disponível agora, tente novamente mais tarde.",
-    "protectedAskedToManage": "Seu professor pediu para gerenciar sua conta em {course}",
-    "protectedDeclineLeaves": "Se você recusar, você sairá de {course}.",
     "managedByCourse": "Gerenciado por {course}",
     "graduatedTitle": "Formado",
     "sessionFinished": "Tarde demais! Esta atividade terminou.",
@@ -10098,5 +10091,10 @@
     "contentByCreator": "Por {name}",
     "turnPhoneUpright": "Vire seu telefone na vertical para usar o Pangea Chat",
     "goalHint": "Dica",
-    "goalProgress": "Progresso da meta"
+    "goalProgress": "Progresso da meta",
+    "protectedNowManages": "{course} agora gerencia sua conta",
+    "protectedNowManagesWho": "{teacher} o tornou um curso Protegido. Os professores decidem o que você pode fazer fora do curso, e só eles podem te formar.",
+    "protectedAlsoManagedBy": "Sua conta também é gerenciada por {courses}. Onde as configurações deles diferem, a mais rigorosa se aplica.",
+    "reviewRequest": "Ver",
+    "lockedItemLabel": "{name}, bloqueado"
 }

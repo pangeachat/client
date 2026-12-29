@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-28 14:13:42.744454",
+    "@@last_modified": "2026-12-28 16:08:02.465416",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "শিক্ষা",
     "showMore": "আৰু দেখুৱাওক",
     "showLess": "কম দেখুৱাওক",
-    "countNewMessages": "{count, plural, =1{১টা নতুন বাৰ্তা} other{{count}টা নতুন বাৰ্তা}}",
-    "markAllRead": "সকলো পঢ়া বুলি চিহ্নিত কৰক",
-    "usersAreTryingToJoinCourse": "ব্যৱহাৰকাৰীসকলে আপোনাৰ পাঠ্যক্ৰমত যোগদান কৰিবলৈ চেষ্টা কৰি আছে",
-    "denyAllUsers": "সকলো ব্যৱহাৰকাৰীক অস্বীকাৰ কৰক",
-    "denyAllKnocksDescription": "এই ব্যৱহাৰকাৰীসকলক পাঠ্যক্ৰমৰ পৰা প্ৰত্যাখ্যান কৰা হ'ব। তেওঁলোকে যিকোনো সময়ত পুনৰ যোগদান কৰিবলৈ চেষ্টা কৰিব পাৰে।",
     "courseNameHint": "পাঠ্যক্ৰমৰ নাম",
     "typeCourseCodeToConfirm": "নিশ্চিত কৰিবলৈ, তলত পাঠ্যক্ৰম ক'ড {code} টাইপ কৰক।",
     "typeCourseNameToConfirm": "নিশ্চিত কৰিবলৈ, তলত পাঠ্যক্ৰমৰ নাম {name} টাইপ কৰক।",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "এই পাঠ্যক্ৰমত এতিয়ালৈকে কোনো কাৰ্য্যকলাপ নাই",
     "practiceChooseAType": "আৰম্ভ কৰিবলৈ এটা অনুশীলনৰ প্ৰকাৰ বাছনি কৰক",
     "protectedUnavailable": "এইটো বৰ্তমান উপলব্ধ নহয়, পিছত পুনৰ চেষ্টা কৰক।",
-    "protectedAskedToManage": "আপোনাৰ শিক্ষকে {course} ত আপোনাৰ একাউণ্ট পৰিচালনা কৰিবলৈ কৈছে",
-    "protectedDeclineLeaves": "যদি আপুনি অস্বীকাৰ কৰে, তেন্তে আপুনি {course} এৰি যাব।",
     "managedByCourse": "{course} দ্বাৰা পৰিচালিত",
     "graduatedTitle": "স্নাতক",
     "sessionFinished": "বহুত পলম হ'ল! এই কাৰ্য্যকলাপটো শেষ হৈ গৈছে।",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "ৰ দ্বাৰা {name}",
     "turnPhoneUpright": "পেঞ্জিয়া চেট ব্যৱহাৰ কৰিবলৈ আপোনাৰ ফোনটো পোন কৰি লওক",
     "goalHint": "ইংগিত",
-    "goalProgress": "লক্ষ্যৰ অগ্ৰগতি"
+    "goalProgress": "লক্ষ্যৰ অগ্ৰগতি",
+    "protectedNowManages": "{course} এ এতিয়া আপোনাৰ একাউণ্ট পৰিচালনা কৰে",
+    "protectedNowManagesWho": "{teacher} এ ইয়াক এটা সুৰক্ষিত পাঠ্যক্ৰম কৰি তুলিছে। ইয়াৰ শিক্ষকসকলে আপুনি পাঠ্যক্ৰমৰ বাহিৰত কি কৰিব পাৰে সেয়া সিদ্ধান্ত লয়, আৰু কেৱল তেওঁলোকেহে আপোনাক স্নাতক কৰিব পাৰে।",
+    "protectedAlsoManagedBy": "আপোনাৰ একাউণ্ট {courses} দ্বাৰাও পৰিচালিত হয়। য'ত তেওঁলোকৰ ছেটিংছ ভিন্ন হয়, তাত অধিক কঠোৰটো প্ৰযোজ্য হয়।",
+    "reviewRequest": "পর্যালোচনা কৰক",
+    "lockedItemLabel": "{name}, লক কৰা হৈছে"
 }

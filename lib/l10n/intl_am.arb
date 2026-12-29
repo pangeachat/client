@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-28 14:13:43.547481",
+    "@@last_modified": "2026-12-28 16:08:02.432388",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "መማር",
     "showMore": "ተጨማሪ አሳይ",
     "showLess": "ጥቂት አሳይ",
-    "countNewMessages": "{count, plural, =1{1 አዲስ መልእክት} other{{count} አዲስ መልእክቶች}}",
-    "markAllRead": "ሁሉንም እንደተነበበ ምልክት አድርግ",
-    "usersAreTryingToJoinCourse": "ተጠቃሚዎች ኮርስዎን ለመቀላቀል እየሞከሩ ነው",
-    "denyAllUsers": "ሁሉንም ተጠቃሚዎች እምቢ በል",
-    "denyAllKnocksDescription": "እነዚህ ተጠቃሚዎች ከኮርሱ ውድቅ ይደረጋሉ። በማንኛውም ጊዜ እንደገና ለመቀላቀል ሊሞክሩ ይችላሉ።",
     "courseNameHint": "የኮርስ ስም",
     "typeCourseCodeToConfirm": "ለማረጋገጥ፣ ከታች ያለውን የኮርስ ኮድ {code} ይተይቡ።",
     "typeCourseNameToConfirm": "ለማረጋገጥ፣ ከታች ያለውን የኮርስ ስም {name} ይተይቡ።",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "ይህ ኮርስ እስካሁን ምንም እንቅስቃሴዎች የሉትም",
     "practiceChooseAType": "ለመጀመር የልምምድ አይነት ይምረጡ",
     "protectedUnavailable": "ይህ በአሁኑ ጊዜ አይገኝም፣ በኋላ እንደገና ይሞክሩ።",
-    "protectedAskedToManage": "መምህርዎ መለያዎን በ{course} ውስጥ እንዲያስተዳድሩ ጠይቀዋል።",
-    "protectedDeclineLeaves": "እምቢ ካሉ፣ {course}ን ይተዋሉ።",
     "managedByCourse": "በ{course} የሚተዳደር",
     "graduatedTitle": "ተመርቋል",
     "sessionFinished": "በጣም ዘግይቷል! ይህ እንቅስቃሴ ተጠናቋል።",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "በ{name}",
     "turnPhoneUpright": "ፓንጋያ ቻትን ለመጠቀም ስልክዎን ቀጥ አድርገው ይያዙ",
     "goalHint": "ፍንጭ",
-    "goalProgress": "የግብ ሂደት"
+    "goalProgress": "የግብ ሂደት",
+    "protectedNowManages": "{course} አሁን መለያዎን ያስተዳድራል።",
+    "protectedNowManagesWho": "{teacher} የተጠበቀ ኮርስ አድርጎታል። አስተማሪዎቹ ከኮርሱ ውጪ ምን ማድረግ እንደሚችሉ ይወስናሉ፣ እና እነሱ ብቻ ናቸው ማስመረቅ የሚችሉት።",
+    "protectedAlsoManagedBy": "መለያዎ በ{courses}ም ይተዳደራል። ቅንብሮቻቸው በሚለያዩበት ጊዜ፣ ጥብቅ የሆነው ይተገበራል።",
+    "reviewRequest": "ይመልከቱ",
+    "lockedItemLabel": "{name}, ተቆልፏል"
 }

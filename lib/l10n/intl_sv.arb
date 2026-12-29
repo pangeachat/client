@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 14:13:53.785511",
+    "@@last_modified": "2026-12-28 16:08:10.730592",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -9935,11 +9935,6 @@
     "courseSectionLearning": "Inlärning",
     "showMore": "Visa mer",
     "showLess": "Visa mindre",
-    "countNewMessages": "{count, plural, =1{1 nytt meddelande} other{{count} nya meddelanden}}",
-    "markAllRead": "Markera alla som lästa",
-    "usersAreTryingToJoinCourse": "Användare försöker gå med i din kurs",
-    "denyAllUsers": "Neka alla användare",
-    "denyAllKnocksDescription": "Dessa användare kommer att avvisas från kursen. De kan försöka gå med igen när som helst.",
     "courseNameHint": "Kursnamn",
     "typeCourseCodeToConfirm": "För att bekräfta, skriv in kurskoden {code} nedan.",
     "typeCourseNameToConfirm": "För att bekräfta, skriv in kursnamnet {name} nedan.",
@@ -10356,8 +10351,6 @@
     "emptyCoursePlan": "Den här kursen har inga aktiviteter än",
     "practiceChooseAType": "Välj en övningstyp att börja med",
     "protectedUnavailable": "Det här är inte tillgängligt just nu, försök igen senare.",
-    "protectedAskedToManage": "Din lärare bad om att få hantera ditt konto i {course}",
-    "protectedDeclineLeaves": "Om du tackar nej lämnar du {course}.",
     "managedByCourse": "Hanteras av {course}",
     "graduatedTitle": "Utexaminerad",
     "sessionFinished": "För sent! Den här aktiviteten är avslutad.",
@@ -10610,5 +10603,10 @@
     "contentByCreator": "Av {name}",
     "turnPhoneUpright": "Vänd telefonen upprätt för att använda Pangea Chat",
     "goalHint": "Tips",
-    "goalProgress": "Målframsteg"
+    "goalProgress": "Målframsteg",
+    "protectedNowManages": "{course} hanterar nu ditt konto",
+    "protectedNowManagesWho": "{teacher} gjorde det till en skyddad kurs. Dess lärare bestämmer vad du kan göra utanför kursen, och bara de kan låta dig ta examen.",
+    "protectedAlsoManagedBy": "Ditt konto hanteras också av {courses}. Där deras inställningar skiljer sig åt, gäller den strängaste.",
+    "reviewRequest": "Granska",
+    "lockedItemLabel": "{name}, låst"
 }

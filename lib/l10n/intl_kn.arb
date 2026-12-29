@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-28 14:13:47.132596",
+    "@@last_modified": "2026-12-28 16:08:06.052440",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "ಕಲಿಕೆ",
     "showMore": "ಇನ್ನಷ್ಟು ತೋರಿಸು",
     "showLess": "ಕಡಿಮೆ ತೋರಿಸು",
-    "countNewMessages": "{count, plural, =1{1 ಹೊಸ ಸಂದೇಶ} other{{count} ಹೊಸ ಸಂದೇಶಗಳು}}",
-    "markAllRead": "ಎಲ್ಲವನ್ನೂ ಓದಿದಂತೆ ಗುರುತಿಸಿ",
-    "usersAreTryingToJoinCourse": "ಬಳಕೆದಾರರು ನಿಮ್ಮ ಕೋರ್ಸ್‌ಗೆ ಸೇರಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದಾರೆ",
-    "denyAllUsers": "ಎಲ್ಲಾ ಬಳಕೆದಾರರನ್ನು ನಿರಾಕರಿಸಿ",
-    "denyAllKnocksDescription": "ಈ ಬಳಕೆದಾರರನ್ನು ಕೋರ್ಸ್‌ನಿಂದ ತಿರಸ್ಕರಿಸಲಾಗುತ್ತದೆ. ಅವರು ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ಮತ್ತೆ ಸೇರಲು ಪ್ರಯತ್ನಿಸಬಹುದು.",
     "courseNameHint": "ಕೋರ್ಸ್ ಹೆಸರು",
     "typeCourseCodeToConfirm": "ದೃಢೀಕರಿಸಲು, ಕೆಳಗೆ ಕೋರ್ಸ್ ಕೋಡ್ {code} ಅನ್ನು ನಮೂದಿಸಿ.",
     "typeCourseNameToConfirm": "ದೃಢೀಕರಿಸಲು, ಕೆಳಗೆ ಕೋರ್ಸ್ ಹೆಸರು {name} ಅನ್ನು ನಮೂದಿಸಿ.",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "ಈ ಕೋರ್ಸ್‌ನಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ಚಟುವಟಿಕೆಗಳಿಲ್ಲ",
     "practiceChooseAType": "ಪ್ರಾರಂಭಿಸಲು ಅಭ್ಯಾಸದ ಪ್ರಕಾರವನ್ನು ಆರಿಸಿ",
     "protectedUnavailable": "ಇದು ಸದ್ಯಕ್ಕೆ ಲಭ್ಯವಿಲ್ಲ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-    "protectedAskedToManage": "ನಿಮ್ಮ ಶಿಕ್ಷಕರು {course} ನಲ್ಲಿ ನಿಮ್ಮ ಖಾತೆಯನ್ನು ನಿರ್ವಹಿಸಲು ಕೇಳಿದ್ದಾರೆ",
-    "protectedDeclineLeaves": "ನೀವು ನಿರಾಕರಿಸಿದರೆ, ನೀವು {course} ಅನ್ನು ಬಿಡುತ್ತೀರಿ.",
     "managedByCourse": "{course} ನಿಂದ ನಿರ್ವಹಿಸಲಾಗಿದೆ",
     "graduatedTitle": "ಪದವಿ ಪಡೆದಿದ್ದಾರೆ",
     "sessionFinished": "ತುಂಬಾ ತಡವಾಯಿತು! ಈ ಚಟುವಟಿಕೆ ಮುಗಿದಿದೆ.",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "{name} ಅವರಿಂದ",
     "turnPhoneUpright": "ಪ್ಯಾಂಗಿಯಾ ಚಾಟ್ ಬಳಸಲು ನಿಮ್ಮ ಫೋನ್ ಅನ್ನು ನೇರವಾಗಿ ಹಿಡಿದುಕೊಳ್ಳಿ",
     "goalHint": "ಸುಳಿವು",
-    "goalProgress": "ಗುರಿ ಪ್ರಗತಿ"
+    "goalProgress": "ಗುರಿ ಪ್ರಗತಿ",
+    "protectedNowManages": "{course} ಈಗ ನಿಮ್ಮ ಖಾತೆಯನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ",
+    "protectedNowManagesWho": "{teacher} ಇದನ್ನು ಸಂರಕ್ಷಿತ ಕೋರ್ಸ್ ಮಾಡಿದೆ. ಕೋರ್ಸ್‌ನ ಹೊರಗೆ ನೀವು ಏನು ಮಾಡಬಹುದು ಎಂಬುದನ್ನು ಅದರ ಶಿಕ್ಷಕರು ನಿರ್ಧರಿಸುತ್ತಾರೆ, ಮತ್ತು ಅವರು ಮಾತ್ರ ನಿಮ್ಮನ್ನು ಪದವೀಧರರನ್ನಾಗಿ ಮಾಡಬಹುದು.",
+    "protectedAlsoManagedBy": "ನಿಮ್ಮ ಖಾತೆಯನ್ನು {courses} ಸಹ ನಿರ್ವಹಿಸುತ್ತದೆ. ಅವುಗಳ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಭಿನ್ನವಾಗಿದ್ದಲ್ಲಿ, ಹೆಚ್ಚು ಕಠಿಣವಾದದ್ದು ಅನ್ವಯಿಸುತ್ತದೆ.",
+    "reviewRequest": "ಪರಿಶೀಲಿಸಿ",
+    "lockedItemLabel": "{name}, ಲಾಕ್ ಮಾಡಲಾಗಿದೆ"
 }

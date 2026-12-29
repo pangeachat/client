@@ -3051,7 +3051,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-28 14:13:46.324144",
+    "@@last_modified": "2026-12-28 16:08:05.010191",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10049,11 +10049,6 @@
     "courseSectionLearning": "Foghlaim",
     "showMore": "Taispeáin níos mó",
     "showLess": "Taispeáin níos lú",
-    "countNewMessages": "{count, plural, =1{1 teachtaireacht nua} other{{count} teachtaireachtaí nua}}",
-    "markAllRead": "Marcáil go léir mar léite",
-    "usersAreTryingToJoinCourse": "Tá úsáideoirí ag iarraidh dul isteach i do chúrsa",
-    "denyAllUsers": "Diúltaigh do gach úsáideoir",
-    "denyAllKnocksDescription": "Diúltófar do na húsáideoirí seo ón gcúrsa. Féadfaidh siad iarracht a dhéanamh dul isteach arís ag am ar bith.",
     "courseNameHint": "Ainm an chúrsa",
     "typeCourseCodeToConfirm": "Chun a dheimhniú, clóscríobh an cód cúrsa {code} thíos.",
     "typeCourseNameToConfirm": "Chun a dheimhniú, clóscríobh ainm an chúrsa {name} thíos.",
@@ -10470,8 +10465,6 @@
     "emptyCoursePlan": "Níl aon ghníomhaíochtaí ag an gcúrsa seo fós",
     "practiceChooseAType": "Chosi un tip de practica por comensar",
     "protectedUnavailable": "Níl sé seo ar fáil faoi láthair, bain triail as arís níos déanaí.",
-    "protectedAskedToManage": "D'iarr do mhúinteoir do chuntas a bhainistiú i {course}",
-    "protectedDeclineLeaves": "Má dhiúltaíonn tú, fágfaidh tú {course}.",
     "managedByCourse": "Bainistithe ag {course}",
     "graduatedTitle": "Céimnithe",
     "sessionFinished": "Ró-dhéanach! Tá an ghníomhaíocht seo críochnaithe.",
@@ -10724,5 +10717,10 @@
     "contentByCreator": "Le {name}",
     "turnPhoneUpright": "Tene tui telefon vertical por usar Pangea Chat",
     "goalHint": "Hint",
-    "goalProgress": "Goal progress"
+    "goalProgress": "Goal progress",
+    "protectedNowManages": "Bainistíonn {course} do chuntas anois",
+    "protectedNowManagesWho": "Rinne {teacher} cúrsa Cosanta de. Is iad a mhúinteoirí a chinneann cad is féidir leat a dhéanamh lasmuigh den chúrsa, agus is iad amháin a fhéadfaidh tú a chéimniú.",
+    "protectedAlsoManagedBy": "Bainistíonn {courses} do chuntas freisin. Nuair a bhíonn difríocht idir a socruithe, is é an ceann is déine a bhaineann leat.",
+    "reviewRequest": "Examinar",
+    "lockedItemLabel": "{name}, blocat"
 }

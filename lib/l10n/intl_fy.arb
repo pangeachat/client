@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-28 14:13:44.801127",
+    "@@last_modified": "2026-12-28 16:08:03.781510",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Leare",
     "showMore": "Mear sjen litte",
     "showLess": "Minder sjen litte",
-    "countNewMessages": "{count, plural, =1{1 nij berjocht} other{{count} nije berjochten}}",
-    "markAllRead": "Alles as lêzen markearje",
-    "usersAreTryingToJoinCourse": "Brûkers besykje mei te dwaan oan dyn kursus",
-    "denyAllUsers": "Alle brûkers wegerje",
-    "denyAllKnocksDescription": "Dizze brûkers wurde wegere fan de kursus. Se kinne op elk momint opnij besykje mei te dwaan.",
     "courseNameHint": "Kursusnamme",
     "typeCourseCodeToConfirm": "Typ de kursuskoade {code} hjirûnder om te befêstigjen.",
     "typeCourseNameToConfirm": "Typ de kursusnamme {name} hjirûnder om te befêstigjen.",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "Dizze kursus hat noch gjin aktiviteiten",
     "practiceChooseAType": "Kies in oefentype om te begjinnen",
     "protectedUnavailable": "Dit is no net beskikber, besykje it letter nochris.",
-    "protectedAskedToManage": "Jo learaar frege om jo akkount te behearen yn {course}",
-    "protectedDeclineLeaves": "As jo wegerje, ferlitte jo {course}.",
     "managedByCourse": "Beheard troch {course}",
     "graduatedTitle": "Ofstudearre",
     "sessionFinished": "Te let! Dizze aktiviteit is dien.",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "Troch {name}",
     "turnPhoneUpright": "Hâld dyn telefoan rjochtop om Pangea Chat te brûken",
     "goalHint": "Hint",
-    "goalProgress": "Doelfoarútgong"
+    "goalProgress": "Doelfoarútgong",
+    "protectedNowManages": "{course} beheart no dyn akkount",
+    "protectedNowManagesWho": "{teacher} hat der in Beskerme kursus fan makke. De dosinten bepale watst bûten de kursus dwaan kinst, en allinnich sy kinne dy ôfstudearje litte.",
+    "protectedAlsoManagedBy": "Dyn akkount wurdt ek beheard troch {courses}. As harren ynstellings ferskille, jildt de strangste.",
+    "reviewRequest": "Besjen",
+    "lockedItemLabel": "{name}, beskoattele"
 }

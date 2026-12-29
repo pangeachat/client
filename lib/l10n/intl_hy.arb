@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-28 14:13:46.378564",
+    "@@last_modified": "2026-12-28 16:08:08.088650",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Ուսուցում",
     "showMore": "Տեսնել ավելին",
     "showLess": "Տեսնել ավելի քիչ",
-    "countNewMessages": "{count, plural, =1{1 նոր հաղորդագրություն} other{{count} նոր հաղորդագրություն}}",
-    "markAllRead": "Նշել բոլորը կարդացված",
-    "usersAreTryingToJoinCourse": "Օգտատերերը փորձում են միանալ Ձեր դասընթացին",
-    "denyAllUsers": "Մերժել բոլոր օգտատերերին",
-    "denyAllKnocksDescription": "Այս օգտատերերը կմերժվեն դասընթացից։ Նրանք կարող են ցանկացած պահի նորից փորձել միանալ։",
     "courseNameHint": "Դասընթացի անվանումը",
     "typeCourseCodeToConfirm": "Հաստատելու համար ներքևում մուտքագրեք {code} դասընթացի կոդը։",
     "typeCourseNameToConfirm": "Հաստատելու համար ներքևում մուտքագրեք {name} դասընթացի անվանումը։",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "Այս դասընթացը դեռևս ակտիվություն չունի",
     "practiceChooseAType": "Ընտրեք մարզման տեսակը՝ սկսելու համար",
     "protectedUnavailable": "Սա այս պահին հասանելի չէ, փորձեք կրկին ավելի ուշ։",
-    "protectedAskedToManage": "Ձեր ուսուցիչը խնդրել է կառավարել Ձեր հաշիվը {course} դասընթացում։",
-    "protectedDeclineLeaves": "Եթե մերժեք, դուք կլքեք {course} դասընթացը։",
     "managedByCourse": "Կառավարվում է {course} դասընթացի կողմից",
     "graduatedTitle": "Ավարտված է",
     "sessionFinished": "Ուշ է։ Այս ակտիվությունն ավարտվել է։",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "Ըստ {name}-ի",
     "turnPhoneUpright": "Հավասարեցրեք հեռախոսը՝ Pangea Chat-ն օգտագործելու համար",
     "goalHint": "Ակնարկ",
-    "goalProgress": "Նպատակի առաջընթաց"
+    "goalProgress": "Նպատակի առաջընթաց",
+    "protectedNowManages": "{course}-ն այժմ կառավարում է ձեր հաշիվը",
+    "protectedNowManagesWho": "{teacher}-ն այն դարձրել է Պաշտպանված դասընթաց։ Դասընթացի ուսուցիչներն են որոշում, թե ինչ կարող եք անել դասընթացից դուրս, և միայն նրանք կարող են ձեզ ավարտել։",
+    "protectedAlsoManagedBy": "Ձեր հաշիվը կառավարվում է նաև {courses}-ի կողմից։ Այնտեղ, որտեղ նրանց կարգավորումները տարբերվում են, կիրառվում է ավելի խիստը։",
+    "reviewRequest": "Դիտել",
+    "lockedItemLabel": "{name}, կողպված է"
 }

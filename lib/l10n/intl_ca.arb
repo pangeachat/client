@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 14:13:44.181810",
+    "@@last_modified": "2026-12-28 16:08:02.846573",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -9550,11 +9550,6 @@
     "courseSectionLearning": "Aprenentatge",
     "showMore": "Mostra més",
     "showLess": "Mostra menys",
-    "countNewMessages": "{count, plural, =1{1 missatge nou} other{{count} missatges nous}}",
-    "markAllRead": "Marca-ho tot com a llegit",
-    "usersAreTryingToJoinCourse": "Els usuaris estan intentant unir-se al teu curs",
-    "denyAllUsers": "Denegar tots els usuaris",
-    "denyAllKnocksDescription": "Aquests usuaris seran rebutjats del curs. Poden intentar unir-se de nou en qualsevol moment.",
     "courseNameHint": "Nom del curs",
     "typeCourseCodeToConfirm": "Per confirmar, escriu el codi del curs {code} a continuació.",
     "typeCourseNameToConfirm": "Per confirmar, escriu el nom del curs {name} a continuació.",
@@ -9971,8 +9966,6 @@
     "emptyCoursePlan": "Aquest curs encara no té activitats",
     "practiceChooseAType": "Tria un tipus de pràctica per començar",
     "protectedUnavailable": "Això no està disponible ara mateix, torna-ho a provar més tard.",
-    "protectedAskedToManage": "El teu professor ha demanat gestionar el teu compte a {course}",
-    "protectedDeclineLeaves": "Si ho rebutges, deixaràs {course}.",
     "managedByCourse": "Gestionat per {course}",
     "graduatedTitle": "Graduat",
     "sessionFinished": "Massa tard! Aquesta activitat ha finalitzat.",
@@ -10225,5 +10218,10 @@
     "contentByCreator": "Per {name}",
     "turnPhoneUpright": "Posa el telèfon en vertical per utilitzar Pangea Chat",
     "goalHint": "Pista",
-    "goalProgress": "Progrés de l'objectiu"
+    "goalProgress": "Progrés de l'objectiu",
+    "protectedNowManages": "{course} ara gestiona el teu compte",
+    "protectedNowManagesWho": "{teacher} l'ha convertit en un curs protegit. Els seus professors decideixen què pots fer fora del curs, i només ells et poden graduar.",
+    "protectedAlsoManagedBy": "El teu compte també és gestionat per {courses}. Quan les seves configuracions difereixen, s'aplica la més estricta.",
+    "reviewRequest": "Revisa",
+    "lockedItemLabel": "{name}, bloquejat"
 }

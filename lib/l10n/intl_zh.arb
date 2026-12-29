@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-28 14:13:56.709131",
+    "@@last_modified": "2026-12-28 16:08:12.349779",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -9423,11 +9423,6 @@
     "courseSectionLearning": "学习",
     "showMore": "显示更多",
     "showLess": "显示更少",
-    "countNewMessages": "{count, plural, =1{1 条新消息} other{{count} 条新消息}}",
-    "markAllRead": "全部标记为已读",
-    "usersAreTryingToJoinCourse": "有用户正尝试加入您的课程",
-    "denyAllUsers": "拒绝所有用户",
-    "denyAllKnocksDescription": "这些用户将被拒绝加入课程。他们可以随时再次尝试加入。",
     "courseNameHint": "课程名称",
     "typeCourseCodeToConfirm": "请在下方输入课程代码 {code} 以确认。",
     "typeCourseNameToConfirm": "请在下方输入课程名称 {name} 以确认。",
@@ -9844,8 +9839,6 @@
     "emptyCoursePlan": "此课程暂无活动",
     "practiceChooseAType": "选择一种练习类型开始",
     "protectedUnavailable": "此功能暂时不可用，请稍后再试。",
-    "protectedAskedToManage": "您的老师请求管理您在 {course} 中的帐户",
-    "protectedDeclineLeaves": "如果您拒绝，您将离开 {course}。",
     "managedByCourse": "由 {course} 管理",
     "graduatedTitle": "已毕业",
     "sessionFinished": "太晚了！此活动已结束。",
@@ -10098,5 +10091,10 @@
     "contentByCreator": "作者：{name}",
     "turnPhoneUpright": "请竖直握持手机以使用 Pangea Chat",
     "goalHint": "提示",
-    "goalProgress": "目标进度"
+    "goalProgress": "目标进度",
+    "protectedNowManages": "{course} 现在管理您的帐户",
+    "protectedNowManagesWho": "{teacher} 将其设为受保护课程。其教师决定您在课程之外可以做什么，并且只有他们才能让您毕业。",
+    "protectedAlsoManagedBy": "您的帐户也由 {courses} 管理。如果他们的设置不同，则适用更严格的设置。",
+    "reviewRequest": "查看",
+    "lockedItemLabel": "{name}，已锁定"
 }

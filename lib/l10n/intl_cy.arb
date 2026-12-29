@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-28 14:13:43.691891",
+    "@@last_modified": "2026-12-28 16:08:03.276702",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Dysgu",
     "showMore": "Dangos mwy",
     "showLess": "Dangos llai",
-    "countNewMessages": "{count, plural, =1{1 neges newydd} other{{count} neges newydd}}",
-    "markAllRead": "Marcio pob un fel rhai a ddarllenwyd",
-    "usersAreTryingToJoinCourse": "Mae defnyddwyr yn ceisio ymuno â'ch cwrs",
-    "denyAllUsers": "Gwrthod pob defnyddiwr",
-    "denyAllKnocksDescription": "Bydd y defnyddwyr hyn yn cael eu gwrthod o'r cwrs. Gallant geisio ymuno eto unrhyw bryd.",
     "courseNameHint": "Enw'r cwrs",
     "typeCourseCodeToConfirm": "I gadarnhau, teipiwch y cod cwrs {code} isod.",
     "typeCourseNameToConfirm": "I gadarnhau, teipiwch enw'r cwrs {name} isod.",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "Nid oes gan y cwrs hwn unrhyw weithgareddau eto",
     "practiceChooseAType": "Dewiswch fath o ymarfer i ddechrau",
     "protectedUnavailable": "Nid yw hyn ar gael ar hyn o bryd, ceisiwch eto yn nes ymlaen.",
-    "protectedAskedToManage": "Gofynnodd eich athro i reoli eich cyfrif yn {course}",
-    "protectedDeclineLeaves": "Os byddwch chi'n gwrthod, byddwch chi'n gadael {course}.",
     "managedByCourse": "Wedi'i reoli gan {course}",
     "graduatedTitle": "Wedi Graddio",
     "sessionFinished": "Rhy hwyr! Mae'r gweithgaredd hwn wedi dod i ben.",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "Gan {name}",
     "turnPhoneUpright": "Trowch eich ffôn yn unionsyth i ddefnyddio Pangea Chat",
     "goalHint": "Awgrym",
-    "goalProgress": "Cynnydd nod"
+    "goalProgress": "Cynnydd nod",
+    "protectedNowManages": "Mae {course} nawr yn rheoli eich cyfrif",
+    "protectedNowManagesWho": "Gwnaeth {teacher} yn gwrs Gwarchodedig. Mae ei athrawon yn penderfynu beth allwch chi ei wneud y tu allan i'r cwrs, a dim ond nhw all eich graddio.",
+    "protectedAlsoManagedBy": "Mae eich cyfrif hefyd yn cael ei reoli gan {courses}. Lle mae eu gosodiadau'n wahanol, mae'r un llymaf yn berthnasol.",
+    "reviewRequest": "Adolygu",
+    "lockedItemLabel": "{name}, wedi'i gloi"
 }

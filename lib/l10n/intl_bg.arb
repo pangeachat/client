@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-28 14:13:43.106265",
+    "@@last_modified": "2026-12-28 16:08:02.524025",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Учене",
     "showMore": "Покажи още",
     "showLess": "Покажи по-малко",
-    "countNewMessages": "{count, plural, =1{1 ново съобщение} other{{count} нови съобщения}}",
-    "markAllRead": "Маркирай всички като прочетени",
-    "usersAreTryingToJoinCourse": "Потребители се опитват да се присъединят към курса Ви",
-    "denyAllUsers": "Отказ на всички потребители",
-    "denyAllKnocksDescription": "Тези потребители ще бъдат отхвърлени от курса. Те могат да опитат да се присъединят отново по всяко време.",
     "courseNameHint": "Име на курса",
     "typeCourseCodeToConfirm": "За да потвърдите, въведете кода на курса {code} по-долу.",
     "typeCourseNameToConfirm": "За да потвърдите, въведете името на курса {name} по-долу.",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "Този курс все още няма дейности",
     "practiceChooseAType": "Изберете тип упражнение, за да започнете",
     "protectedUnavailable": "Това не е налично в момента, опитайте отново по-късно.",
-    "protectedAskedToManage": "Вашият учител поиска да управлява акаунта ви в {course}",
-    "protectedDeclineLeaves": "Ако откажете, ще напуснете {course}.",
     "managedByCourse": "Управлявано от {course}",
     "graduatedTitle": "Завършил",
     "sessionFinished": "Твърде късно! Тази дейност приключи.",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "От {name}",
     "turnPhoneUpright": "Завъртете телефона си вертикално, за да използвате Pangea Chat",
     "goalHint": "Подсказка",
-    "goalProgress": "Напредък към целта"
+    "goalProgress": "Напредък към целта",
+    "protectedNowManages": "{course} вече управлява акаунта ви",
+    "protectedNowManagesWho": "{teacher} го направи защитен курс. Неговите учители решават какво можете да правите извън курса и само те могат да ви дипломират.",
+    "protectedAlsoManagedBy": "Акаунтът ви също се управлява от {courses}. Когато настройките им се различават, се прилага по-строгата.",
+    "reviewRequest": "Преглед",
+    "lockedItemLabel": "{name}, заключено"
 }

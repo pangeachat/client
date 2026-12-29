@@ -1,6 +1,6 @@
 {
     "@@locale": "zu",
-    "@@last_modified": "2026-12-28 14:13:56.910540",
+    "@@last_modified": "2026-12-28 16:08:12.788834",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Akuyona ifayela lesithombe.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Ukufunda",
     "showMore": "Bonisa okwengeziwe",
     "showLess": "Bonisa okuncane",
-    "countNewMessages": "{count, plural, =1{Umlayezo ongu-1 omusha} other{Imilayezo emisha engu-{count}}}",
-    "markAllRead": "Maka konke kufundiwe",
-    "usersAreTryingToJoinCourse": "Abasebenzisi bazama ukujoyina ikhosi yakho",
-    "denyAllUsers": "Yenqaba bonke abasebenzisi",
-    "denyAllKnocksDescription": "Laba basebenzisi bazokwenqatshwa kule khosi. Bangazama ukujoyina futhi nganoma yisiphi isikhathi.",
     "courseNameHint": "Igama lesifundo",
     "typeCourseCodeToConfirm": "Ukuqinisekisa, thayipha ikhodi yesifundo {code} ngezansi.",
     "typeCourseNameToConfirm": "Ukuqinisekisa, thayipha igama lesifundo {name} ngezansi.",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "Le nkambo ayikabi nayo imisebenzi okwamanje",
     "practiceChooseAType": "Khetha uhlobo lokuzijwayeza ukuze uqale",
     "protectedUnavailable": "Lokhu akutholakali okwamanje, zama futhi kamuva.",
-    "protectedAskedToManage": "Uthisha wakho ucele ukuphatha i-akhawunti yakho ku-{course}",
-    "protectedDeclineLeaves": "Uma wenqaba, uzoshiya i-{course}.",
     "managedByCourse": "Iphathwa yi-{course}",
     "graduatedTitle": "Uqedile izifundo",
     "sessionFinished": "Sekwephuze kakhulu! Lo msebenzi usuphelile.",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "Ngu {name}",
     "turnPhoneUpright": "Beka ifoni yakho iqonde ukuze usebenzise i-Pangea Chat",
     "goalHint": "Ukusikisela",
-    "goalProgress": "Inqubekelaphambili yomgomo"
+    "goalProgress": "Inqubekelaphambili yomgomo",
+    "protectedNowManages": "{course} manje iphethe i-akhawunti yakho",
+    "protectedNowManagesWho": "{teacher} ikwenze kwaba ikhosi Evikelekile. Othisha bayo banquma ukuthi yini ongayenza ngaphandle kwekhosi, futhi yibona kuphela abangakuphothulisa.",
+    "protectedAlsoManagedBy": "I-akhawunti yakho iphathwa futhi yi-{courses}. Lapho izilungiselelo zabo zihlukile, kusebenza leyo eqinile.",
+    "reviewRequest": "Buka",
+    "lockedItemLabel": "{name}, ikhiyiwe"
 }

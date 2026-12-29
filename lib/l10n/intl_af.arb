@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-28 14:13:43.011987",
+    "@@last_modified": "2026-12-28 16:08:02.268978",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Leer",
     "showMore": "Wys meer",
     "showLess": "Wys minder",
-    "countNewMessages": "{count, plural, =1{1 nuwe boodskap} other{{count} nuwe boodskappe}}",
-    "markAllRead": "Merk alles as gelees",
-    "usersAreTryingToJoinCourse": "Gebruikers probeer by jou kursus aansluit",
-    "denyAllUsers": "Weier alle gebruikers",
-    "denyAllKnocksDescription": "Hierdie gebruikers sal van die kursus geweier word. Hulle mag enige tyd weer probeer aansluit.",
     "courseNameHint": "Kursusnaam",
     "typeCourseCodeToConfirm": "Om te bevestig, tik die kursuskode {code} hieronder in.",
     "typeCourseNameToConfirm": "Om te bevestig, tik die kursusnaam {name} hieronder in.",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "Hierdie kursus het nog geen aktiwiteite nie",
     "practiceChooseAType": "Kies 'n oefentipe om te begin",
     "protectedUnavailable": "Dit is tans nie beskikbaar nie, probeer later weer.",
-    "protectedAskedToManage": "Jou onderwyser het gevra om jou rekening in {course} te bestuur",
-    "protectedDeclineLeaves": "As jy weier, sal jy {course} verlaat.",
     "managedByCourse": "Bestuur deur {course}",
     "graduatedTitle": "Gegradueer",
     "sessionFinished": "Te laat! Hierdie aktiwiteit is verby.",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "Deur {name}",
     "turnPhoneUpright": "Draai jou foon regop om Pangea Chat te gebruik",
     "goalHint": "Wenk",
-    "goalProgress": "Doelwitvordering"
+    "goalProgress": "Doelwitvordering",
+    "protectedNowManages": "{course} bestuur nou jou rekening",
+    "protectedNowManagesWho": "{teacher} het dit 'n Beskermde kursus gemaak. Die onderwysers besluit wat jy buite die kursus kan doen, en net hulle kan jou laat gradueer.",
+    "protectedAlsoManagedBy": "Jou rekening word ook deur {courses} bestuur. Waar hul instellings verskil, geld die strengste een.",
+    "reviewRequest": "Hersien",
+    "lockedItemLabel": "{name}, gesluit"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-28 14:13:52.052213",
+    "@@last_modified": "2026-12-28 16:08:10.237402",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "سکڻ",
     "showMore": "وڌيڪ ڏيکاريو",
     "showLess": "گهٽ ڏيکاريو",
-    "countNewMessages": "{count, plural, =1{1 نئون پيغام} other{{count} نوان پيغام}}",
-    "markAllRead": "سڀ پڙهيل نشان لڳايو",
-    "usersAreTryingToJoinCourse": "استعمال ڪندڙ توهان جي ڪورس ۾ شامل ٿيڻ جي ڪوشش ڪري رهيا آهن",
-    "denyAllUsers": "سڀني استعمال ڪندڙن کي رد ڪريو",
-    "denyAllKnocksDescription": "انهن استعمال ڪندڙن کي ڪورس مان رد ڪيو ويندو. اهي ڪنهن به وقت ٻيهر شامل ٿيڻ جي ڪوشش ڪري سگهن ٿا.",
     "courseNameHint": "ڪورس جو نالو",
     "typeCourseCodeToConfirm": "تصديق ڪرڻ لاءِ، ھيٺ ڏنل ڪورس ڪوڊ {code} ٽائيپ ڪريو.",
     "typeCourseNameToConfirm": "تصديق ڪرڻ لاءِ، ھيٺ ڏنل ڪورس جو نالو {name} ٽائيپ ڪريو.",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "هن ڪورس ۾ اڃا تائين ڪا به سرگرمي ناهي",
     "practiceChooseAType": "شروع ڪرڻ لاءِ مشق جو قسم چونڊيو",
     "protectedUnavailable": "هي هن وقت موجود ناهي، بعد ۾ ٻيهر ڪوشش ڪريو.",
-    "protectedAskedToManage": "توهان جي استاد {course} ۾ توهان جو اڪائونٽ منظم ڪرڻ لاءِ چيو آهي",
-    "protectedDeclineLeaves": "جيڪڏهن توهان رد ڪندا، ته توهان {course} ڇڏي ويندا.",
     "managedByCourse": "{course} پاران منظم ڪيل",
     "graduatedTitle": "گريجوئيٽ ٿيل",
     "sessionFinished": "گهڻو دير ٿي وئي! هي سرگرمي ختم ٿي چڪي آهي.",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "{name} پاران",
     "turnPhoneUpright": "پينگيا چيٽ استعمال ڪرڻ لاءِ پنهنجو فون سڌو ڪريو",
     "goalHint": "اشارو",
-    "goalProgress": "مقصد جي ترقي"
+    "goalProgress": "مقصد جي ترقي",
+    "protectedNowManages": "{course} هاڻي توهان جي اڪائونٽ کي سنڀاليندو آهي",
+    "protectedNowManagesWho": "{teacher} ان کي هڪ محفوظ ڪورس بڻايو آهي. ان جا استاد فيصلو ڪندا ته توهان ڪورس کان ٻاهر ڇا ڪري سگهو ٿا، ۽ صرف اهي توهان کي گريجوئيٽ ڪري سگهن ٿا.",
+    "protectedAlsoManagedBy": "توهان جو اڪائونٽ {courses} پاران پڻ سنڀاليو ويندو آهي. جتي انهن جون سيٽنگون مختلف آهن، اتي وڌيڪ سخت لاڳو ٿيندي.",
+    "reviewRequest": "جاچيو",
+    "lockedItemLabel": "{name}, بند ٿيل"
 }

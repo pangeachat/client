@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 14:13:45.881438",
+    "@@last_modified": "2026-12-28 16:08:04.259682",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -10331,11 +10331,6 @@
     "courseSectionLearning": "לומד",
     "showMore": "הצג עוד",
     "showLess": "הצג פחות",
-    "countNewMessages": "{count, plural, =1{הודעה חדשה אחת} other{{count} הודעות חדשות}}",
-    "markAllRead": "סמן הכל כנקרא",
-    "usersAreTryingToJoinCourse": "משתמשים מנסים להצטרף לקורס שלך",
-    "denyAllUsers": "דחה את כל המשתמשים",
-    "denyAllKnocksDescription": "משתמשים אלה יידחו מהקורס. הם עשויים לנסות להצטרף שוב בכל עת.",
     "courseNameHint": "שם הקורס",
     "typeCourseCodeToConfirm": "כדי לאשר, הקלד את קוד הקורס {code} למטה.",
     "typeCourseNameToConfirm": "כדי לאשר, הקלד את שם הקורס {name} למטה.",
@@ -10752,8 +10747,6 @@
     "emptyCoursePlan": "אין עדיין פעילויות בקורס זה",
     "practiceChooseAType": "בחר סוג תרגול כדי להתחיל",
     "protectedUnavailable": "זה לא זמין כרגע, נסה/נסי שוב מאוחר יותר.",
-    "protectedAskedToManage": "המורה שלך ביקש/ה לנהל את חשבונך ב-{course}",
-    "protectedDeclineLeaves": "אם תסרב/תסרבי, תעזוב/תעזבי את {course}.",
     "managedByCourse": "מנוהל על ידי {course}",
     "graduatedTitle": "סיים/סיימה את הקורס",
     "sessionFinished": "מאוחר מדי! הפעילות הזו הסתיימה.",
@@ -11006,5 +10999,10 @@
     "contentByCreator": "מאת {name}",
     "turnPhoneUpright": "החזיקו את הטלפון במצב אנכי כדי להשתמש ב-Pangea Chat",
     "goalHint": "רמז",
-    "goalProgress": "התקדמות היעד"
+    "goalProgress": "התקדמות היעד",
+    "protectedNowManages": "{course} מנהל/ת כעת את חשבונך",
+    "protectedNowManagesWho": "{teacher} הפך/ה אותו לקורס מוגן. המורים שלו מחליטים מה תוכל/י לעשות מחוץ לקורס, ורק הם יכולים לסיים את לימודיך.",
+    "protectedAlsoManagedBy": "חשבונך מנוהל גם על ידי {courses}. במקרה של הגדרות שונות, ההגדרה המחמירה יותר היא הקובעת.",
+    "reviewRequest": "הצג",
+    "lockedItemLabel": "{name}, נעול"
 }

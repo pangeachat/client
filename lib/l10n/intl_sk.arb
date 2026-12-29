@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-28 14:13:51.945959",
+    "@@last_modified": "2026-12-28 16:08:12.904021",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -10362,11 +10362,6 @@
     "courseSectionLearning": "Učenie",
     "showMore": "Zobraziť viac",
     "showLess": "Zobraziť menej",
-    "countNewMessages": "{count, plural, =1{1 nová správa} other{{count} nových správ}}",
-    "markAllRead": "Označiť všetko ako prečítané",
-    "usersAreTryingToJoinCourse": "Používatelia sa snažia pripojiť k vášmu kurzu",
-    "denyAllUsers": "Odmietnuť všetkých používateľov",
-    "denyAllKnocksDescription": "Títo používatelia budú z kurzu odmietnutí. Môžu sa kedykoľvek pokúsiť znova pripojiť.",
     "courseNameHint": "Názov kurzu",
     "typeCourseCodeToConfirm": "Pre potvrdenie zadajte kód kurzu {code} nižšie.",
     "typeCourseNameToConfirm": "Pre potvrdenie zadajte názov kurzu {name} nižšie.",
@@ -10783,8 +10778,6 @@
     "emptyCoursePlan": "Tento kurz zatiaľ nemá žiadne aktivity",
     "practiceChooseAType": "Vyberte typ cvičenia, ktorým chcete začať",
     "protectedUnavailable": "Toto momentálne nie je k dispozícii, skúste to neskôr.",
-    "protectedAskedToManage": "Váš učiteľ požiadal o správu vášho účtu v kurze {course}",
-    "protectedDeclineLeaves": "Ak odmietnete, opustíte kurz {course}.",
     "managedByCourse": "Spravuje kurz {course}",
     "graduatedTitle": "Absolvované",
     "sessionFinished": "Príliš neskoro! Táto aktivita sa skončila.",
@@ -11037,5 +11030,10 @@
     "contentByCreator": "Od {name}",
     "turnPhoneUpright": "Otočte telefón zvisle, aby ste mohli používať Pangea Chat",
     "goalHint": "Nápoveda",
-    "goalProgress": "Pokrok v cieli"
+    "goalProgress": "Pokrok v cieli",
+    "protectedNowManages": "{course} teraz spravuje váš účet",
+    "protectedNowManagesWho": "{teacher} z neho urobil chránený kurz. Jeho učitelia rozhodujú o tom, čo môžete robiť mimo kurzu, a iba oni vás môžu promovať.",
+    "protectedAlsoManagedBy": "Váš účet spravujú aj {courses}. Tam, kde sa ich nastavenia líšia, platí prísnejšie.",
+    "reviewRequest": "Skontrolovať",
+    "lockedItemLabel": "{name}, zamknuté"
 }

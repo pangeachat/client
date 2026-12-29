@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-28 14:14:14.951924",
+    "@@last_modified": "2026-12-28 16:08:05.538204",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2077,11 +2077,6 @@
     "courseSectionLearning": "Nám",
     "showMore": "Sýna meira",
     "showLess": "Sýna minna",
-    "countNewMessages": "{count, plural, =1{1 ný skilaboð} other{{count} ný skilaboð}}",
-    "markAllRead": "Merkja allt lesið",
-    "usersAreTryingToJoinCourse": "Notendur eru að reyna að taka þátt í námskeiðinu þínu",
-    "denyAllUsers": "Hafna öllum notendum",
-    "denyAllKnocksDescription": "Þessum notendum verður hafnað frá námskeiðinu. Þeir geta reynt að taka þátt aftur hvenær sem er.",
     "courseNameHint": "Heiti námskeiðs",
     "typeCourseCodeToConfirm": "Til að staðfesta, sláðu inn námskeiðskóðann {code} hér að neðan.",
     "typeCourseNameToConfirm": "Til að staðfesta, sláðu inn heiti námskeiðsins {name} hér að neðan.",
@@ -2494,8 +2489,6 @@
     "emptyCoursePlan": "Þetta námskeið hefur engar athafnir ennþá",
     "practiceChooseAType": "Veldu æfingategund til að byrja",
     "protectedUnavailable": "Þetta er ekki í boði núna, reyndu aftur síðar.",
-    "protectedAskedToManage": "Kennarinn þinn bað um að stjórna reikningnum þínum í {course}",
-    "protectedDeclineLeaves": "Ef þú hafnar, muntu yfirgefa {course}.",
     "managedByCourse": "Stjórnað af {course}",
     "graduatedTitle": "Útskrifaður",
     "sessionFinished": "Of seint! Þessari virkni er lokið.",
@@ -2748,5 +2741,10 @@
     "contentByCreator": "Eftir {name}",
     "turnPhoneUpright": "Snúðu símanum þínum uppréttum til að nota Pangea Chat",
     "goalHint": "Vísbending",
-    "goalProgress": "Framvinda markmiðs"
+    "goalProgress": "Framvinda markmiðs",
+    "protectedNowManages": "{course} stýrir nú reikningnum þínum",
+    "protectedNowManagesWho": "{teacher} gerði þetta að vernduðu námskeiði. Kennarar þess ákveða hvað þú getur gert utan námskeiðsins og aðeins þeir geta útskrifað þig.",
+    "protectedAlsoManagedBy": "Reikningnum þínum er einnig stýrt af {courses}. Þar sem stillingar þeirra eru ólíkar gildir sú strangari.",
+    "reviewRequest": "Skoða",
+    "lockedItemLabel": "{name}, læst"
 }

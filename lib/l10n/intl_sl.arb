@@ -1764,7 +1764,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-28 14:13:53.022006",
+    "@@last_modified": "2026-12-28 16:08:10.290699",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10362,11 +10362,6 @@
     "courseSectionLearning": "Učenje",
     "showMore": "Pokaži več",
     "showLess": "Pokaži manj",
-    "countNewMessages": "{count, plural, =1{1 novo sporočilo} other{{count} novih sporočil}}",
-    "markAllRead": "Označi vse kot prebrano",
-    "usersAreTryingToJoinCourse": "Uporabniki se poskušajo pridružiti vašemu tečaju",
-    "denyAllUsers": "Zavrni vse uporabnike",
-    "denyAllKnocksDescription": "Ti uporabniki bodo zavrnjeni iz tečaja. Lahko se poskusijo znova pridružiti kadar koli.",
     "courseNameHint": "Ime tečaja",
     "typeCourseCodeToConfirm": "Za potrditev spodaj vnesite kodo tečaja {code}.",
     "typeCourseNameToConfirm": "Za potrditev spodaj vnesite ime tečaja {name}.",
@@ -10783,8 +10778,6 @@
     "emptyCoursePlan": "Ta tečaj še nima aktivnosti",
     "practiceChooseAType": "Izberite vrsto vaje za začetek",
     "protectedUnavailable": "To trenutno ni na voljo, poskusite znova pozneje.",
-    "protectedAskedToManage": "Vaš učitelj je zahteval upravljanje vašega računa v {course}",
-    "protectedDeclineLeaves": "Če zavrnete, boste zapustili {course}.",
     "managedByCourse": "Upravlja {course}",
     "graduatedTitle": "Diplomiral",
     "sessionFinished": "Prepozno! Ta dejavnost je končana.",
@@ -11037,5 +11030,10 @@
     "contentByCreator": "Avtor: {name}",
     "turnPhoneUpright": "Obrnite telefon pokončno za uporabo Pangea Chat",
     "goalHint": "Namig",
-    "goalProgress": "Napredek cilja"
+    "goalProgress": "Napredek cilja",
+    "protectedNowManages": "{course} zdaj upravlja vaš račun",
+    "protectedNowManagesWho": "{teacher} je to določil kot zaščiten tečaj. Njegovi učitelji odločajo, kaj lahko počnete zunaj tečaja, in samo oni vas lahko diplomirajo.",
+    "protectedAlsoManagedBy": "Vaš račun upravljajo tudi {courses}. Kjer se njihove nastavitve razlikujejo, velja strožja.",
+    "reviewRequest": "Preglej",
+    "lockedItemLabel": "{name}, zaklenjeno"
 }
