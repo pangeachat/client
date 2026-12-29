@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-27 12:32:22.435158",
+    "@@last_modified": "2026-12-28 13:37:28.468448",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Wala pay kalihokan kining kursoha",
     "practiceChooseAType": "Pagpili og klase sa praktis aron magsugod",
     "protectedUnavailable": "Dili kini magamit karon, sulayi pag-usab unya.",
-    "protectedAskedToManage": "Gihangyo sa imong magtutudlo nga dumalahon ang imong account sa {course}",
-    "protectedDeclineLeaves": "Kung imong isalikway, mobiya ka sa {course}.",
     "managedByCourse": "Gidumala sa {course}",
     "graduatedTitle": "Nakamatuod",
     "sessionFinished": "Ulahi na! Nahuman na kini nga kalihokan.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Susiha ang imong koneksyon ug sulayi pag-usab.",
     "writingAssistanceChoicesDescription": "Ang Pangea Chat dili lang magtul-id o maghubad sa imong mensahe. Naghatag kini kanimo og mga pagpili. Ang uban husto ug ang uban sayop, ug usahay labaw pa sa usa ang husto.",
     "translatingLabel": "Gihubad…",
-    "botCallRepeat": "Balika"
+    "botCallRepeat": "Balika",
+    "contentByCreator": "Ni {name}",
+    "turnPhoneUpright": "Ibarog ang imong telepono aron magamit ang Pangea Chat",
+    "protectedNowManages": "Ang {course} na karon ang nagdumala sa imong account",
+    "protectedNowManagesWho": "Gihimo ni {teacher} nga Protected course kini. Ang mga magtutudlo niini ang magdesisyon sa imong mahimo gawas sa kurso, ug sila ra ang makapahuman nimo.",
+    "protectedAlsoManagedBy": "Ang imong account gidumala usab sa {courses}. Kung magkalain ang ilang mga setting, ang mas estrikto ang magamit."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-27 12:32:26.738951",
+    "@@last_modified": "2026-12-28 13:37:34.937416",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Dan il-kors għad m'għandux attivitajiet",
     "practiceChooseAType": "Agħżel tip ta' prattika biex tibda",
     "protectedUnavailable": "Dan mhux disponibbli bħalissa, erġa' pprova aktar tard.",
-    "protectedAskedToManage": "L-għalliem tiegħek talab biex jimmaniġġja l-kont tiegħek f'{course}",
-    "protectedDeclineLeaves": "Jekk tirrifjuta, titlaq minn {course}.",
     "managedByCourse": "Immaniġġjat minn {course}",
     "graduatedTitle": "Ggradwat",
     "sessionFinished": "Tard wisq! Din l-attività spiċċat.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
     "writingAssistanceChoicesDescription": "Pangea Chat mhux biss jikkoreġi jew jittraduċi l-messaġġ tiegħek. Jagħtik għażliet. Xi wħud huma tajbin u xi wħud huma ħżiena, u xi drabi aktar minn waħda hija tajba.",
     "translatingLabel": "Qed nittraduċi…",
-    "botCallRepeat": "Irrepeti"
+    "botCallRepeat": "Irrepeti",
+    "contentByCreator": "Minn {name}",
+    "turnPhoneUpright": "Dawwar it-telefon tiegħek wieqaf biex tuża Pangea Chat",
+    "protectedNowManages": "{course} issa jamministra l-kont tiegħek",
+    "protectedNowManagesWho": "{teacher} għamilha kors Protett. L-għalliema tiegħu jiddeċiedu x'tista' tagħmel barra mill-kors, u huma biss jistgħu jiggradwawk.",
+    "protectedAlsoManagedBy": "Il-kont tiegħek huwa amministrat ukoll minn {courses}. Fejn is-settings tagħhom ivarjaw, tapplika dik l-aktar stretta."
 }

@@ -2520,7 +2520,7 @@
     "selectAll": "Selecionar tudo",
     "deselectAll": "Desmarcar tudo",
     "@@locale": "pt_PT",
-    "@@last_modified": "2026-12-27 12:32:27.521490",
+    "@@last_modified": "2026-12-28 13:37:36.501260",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10755,8 +10755,6 @@
     "emptyCoursePlan": "Este curso ainda não tem atividades",
     "practiceChooseAType": "Escolha um tipo de prática para começar",
     "protectedUnavailable": "Isto não está disponível agora, tente novamente mais tarde.",
-    "protectedAskedToManage": "O seu professor pediu para gerir a sua conta em {course}",
-    "protectedDeclineLeaves": "Se recusar, sairá de {course}.",
     "managedByCourse": "Gerido por {course}",
     "graduatedTitle": "Concluído",
     "sessionFinished": "Demasiado tarde! Esta atividade terminou.",
@@ -11004,5 +11002,10 @@
     "emailLoadErrorBody": "Verifique a sua ligação e tente novamente.",
     "writingAssistanceChoicesDescription": "O Pangea Chat não se limita a corrigir ou traduzir a sua mensagem. Oferece-lhe escolhas. Algumas estão certas e outras erradas, e por vezes mais do que uma está certa.",
     "translatingLabel": "A traduzir…",
-    "botCallRepeat": "Repetir"
+    "botCallRepeat": "Repetir",
+    "contentByCreator": "Por {name}",
+    "turnPhoneUpright": "Vire o telemóvel na vertical para usar o Pangea Chat",
+    "protectedNowManages": "{course} agora gere a sua conta",
+    "protectedNowManagesWho": "{teacher} tornou-o um curso Protegido. Os professores decidem o que pode fazer fora do curso, e só eles o podem graduar.",
+    "protectedAlsoManagedBy": "A sua conta também é gerida por {courses}. Onde as configurações diferem, aplica-se a mais rigorosa."
 }

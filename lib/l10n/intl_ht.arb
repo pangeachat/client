@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-27 12:32:25.772439",
+    "@@last_modified": "2026-12-28 13:37:30.693772",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Pa gen okenn aktivite nan kou sa a ankò",
     "practiceChooseAType": "Chwazi yon kalite pratik pou kòmanse",
     "protectedUnavailable": "Sa pa disponib kounye a, eseye ankò pita.",
-    "protectedAskedToManage": "Pwofesè w la mande pou jere kont ou nan {course}",
-    "protectedDeclineLeaves": "Si w refize, w ap kite {course}.",
     "managedByCourse": "Jere pa {course}",
     "graduatedTitle": "Gradye",
     "sessionFinished": "Twò ta! Aktivite sa a fini.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Tcheke koneksyon ou epi eseye ankò.",
     "writingAssistanceChoicesDescription": "Pangea Chat pa sèlman korije oswa tradui mesaj ou. Li ba ou chwa. Genyen ki bon e genyen ki pa bon, e pafwa gen plis pase youn ki bon.",
     "translatingLabel": "Tradiksyon an ap fèt…",
-    "botCallRepeat": "Repete"
+    "botCallRepeat": "Repete",
+    "contentByCreator": "Pa {name}",
+    "turnPhoneUpright": "Vire telefòn ou dwat pou itilize Pangea Chat",
+    "protectedNowManages": "{course} jere kont ou kounye a",
+    "protectedNowManagesWho": "{teacher} te fè l yon kou Pwoteje. Pwofesè li yo deside sa ou ka fè andeyò kou a, epi se yo sèlman ki ka fè ou gradye.",
+    "protectedAlsoManagedBy": "Kont ou jere tou pa {courses}. Lè paramèt yo diferan, se sa ki pi strik la ki aplike."
 }

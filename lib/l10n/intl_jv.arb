@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-27 12:32:24.836100",
+    "@@last_modified": "2026-12-28 13:37:32.064279",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Kursus iki durung ana kegiyatan",
     "practiceChooseAType": "Pilih jinis gladhen kanggo miwiti",
     "protectedUnavailable": "Iki ora kasedhiya saiki, coba maneh mengko.",
-    "protectedAskedToManage": "Gurumu njaluk ngatur akunmu ing {course}",
-    "protectedDeclineLeaves": "Yen kowe nolak, kowe bakal ninggalake {course}.",
     "managedByCourse": "Dikelola dening {course}",
     "graduatedTitle": "Lulus",
     "sessionFinished": "Kasep! Kagiyatan iki wis rampung.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Priksa sambungan sampeyan banjur coba maneh.",
     "writingAssistanceChoicesDescription": "Pangea Chat ora mung mbenerake utawa nerjemahake pesenmu. Nanging menehi pilihan. Sawetara bener lan sawetara salah, lan kadhangkala luwih saka siji bener.",
     "translatingLabel": "Nerjemahake…",
-    "botCallRepeat": "Baleni"
+    "botCallRepeat": "Baleni",
+    "contentByCreator": "Dening {name}",
+    "turnPhoneUpright": "Jejegake telponmu kanggo nggunakake Pangea Chat",
+    "protectedNowManages": "{course} saiki ngatur akunmu",
+    "protectedNowManagesWho": "{teacher} ndadekake kursus iki minangka kursus sing Dilindungi. Guru-gurune sing mutusake apa sing bisa koklakoni ing njaba kursus, lan mung dheweke sing bisa nglulusake kowe.",
+    "protectedAlsoManagedBy": "Akunmu uga diatur dening {courses}. Yen setelan-setelane beda, sing luwih ketat sing ditrapake."
 }

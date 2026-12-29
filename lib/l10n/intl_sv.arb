@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-27 12:32:28.498168",
+    "@@last_modified": "2026-12-28 13:37:37.924961",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10356,8 +10356,6 @@
     "emptyCoursePlan": "Den här kursen har inga aktiviteter än",
     "practiceChooseAType": "Välj en övningstyp att börja med",
     "protectedUnavailable": "Det här är inte tillgängligt just nu, försök igen senare.",
-    "protectedAskedToManage": "Din lärare bad om att få hantera ditt konto i {course}",
-    "protectedDeclineLeaves": "Om du tackar nej lämnar du {course}.",
     "managedByCourse": "Hanteras av {course}",
     "graduatedTitle": "Utexaminerad",
     "sessionFinished": "För sent! Den här aktiviteten är avslutad.",
@@ -10605,5 +10603,10 @@
     "emailLoadErrorBody": "Kontrollera din anslutning och försök igen.",
     "writingAssistanceChoicesDescription": "Pangea Chat korrigerar eller översätter inte bara ditt meddelande. Det ger dig val. Vissa är rätt och vissa är fel, och ibland är mer än ett rätt.",
     "translatingLabel": "Översätter…",
-    "botCallRepeat": "Upprepa"
+    "botCallRepeat": "Upprepa",
+    "contentByCreator": "Av {name}",
+    "turnPhoneUpright": "Vänd telefonen upprätt för att använda Pangea Chat",
+    "protectedNowManages": "{course} hanterar nu ditt konto",
+    "protectedNowManagesWho": "{teacher} gjorde det till en skyddad kurs. Dess lärare bestämmer vad du kan göra utanför kursen, och bara de kan låta dig ta examen.",
+    "protectedAlsoManagedBy": "Ditt konto hanteras också av {courses}. Där deras inställningar skiljer sig åt, gäller den strängaste."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "is",
-    "@@last_modified": "2026-12-27 12:32:24.762213",
+    "@@last_modified": "2026-12-28 13:37:31.978040",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Endurtaka lykilorð",
     "notAnImage": "Ekki myndaskrá.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Þetta námskeið hefur engar athafnir ennþá",
     "practiceChooseAType": "Veldu æfingategund til að byrja",
     "protectedUnavailable": "Þetta er ekki í boði núna, reyndu aftur síðar.",
-    "protectedAskedToManage": "Kennarinn þinn bað um að stjórna reikningnum þínum í {course}",
-    "protectedDeclineLeaves": "Ef þú hafnar, muntu yfirgefa {course}.",
     "managedByCourse": "Stjórnað af {course}",
     "graduatedTitle": "Útskrifaður",
     "sessionFinished": "Of seint! Þessari virkni er lokið.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Athugaðu tenginguna þína og reyndu aftur.",
     "writingAssistanceChoicesDescription": "Pangea Chat leiðréttir eða þýðir ekki bara skilaboðin þín. Það gefur þér valmöguleika. Sumir eru réttir og sumir rangir, og stundum eru fleiri en einn réttur.",
     "translatingLabel": "Þýði…",
-    "botCallRepeat": "Endurtaka"
+    "botCallRepeat": "Endurtaka",
+    "contentByCreator": "Eftir {name}",
+    "turnPhoneUpright": "Snúðu símanum þínum uppréttum til að nota Pangea Chat",
+    "protectedNowManages": "{course} stýrir nú reikningnum þínum",
+    "protectedNowManagesWho": "{teacher} gerði þetta að vernduðu námskeiði. Kennarar þess ákveða hvað þú getur gert utan námskeiðsins og aðeins þeir geta útskrifað þig.",
+    "protectedAlsoManagedBy": "Reikningnum þínum er einnig stýrt af {courses}. Þar sem stillingar þeirra eru ólíkar gildir sú strangari."
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-27 12:32:27.598276",
+    "@@last_modified": "2026-12-28 13:37:36.738829",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10570,8 +10570,6 @@
     "emptyCoursePlan": "Acest curs nu are încă activități",
     "practiceChooseAType": "Alege un tip de exercițiu pentru a începe",
     "protectedUnavailable": "Aceasta nu este disponibilă momentan, încearcă din nou mai târziu.",
-    "protectedAskedToManage": "Profesorul tău a cerut să-ți gestioneze contul în {course}",
-    "protectedDeclineLeaves": "Dacă refuzi, vei părăsi {course}.",
     "managedByCourse": "Gestionat de {course}",
     "graduatedTitle": "Absolvit",
     "sessionFinished": "Prea târziu! Această activitate s-a încheiat.",
@@ -10819,5 +10817,10 @@
     "emailLoadErrorBody": "Verificați conexiunea și încercați din nou.",
     "writingAssistanceChoicesDescription": "Pangea Chat nu doar îți corectează sau traduce mesajul. Îți oferă opțiuni. Unele sunt corecte, altele sunt greșite, iar uneori mai multe sunt corecte.",
     "translatingLabel": "Se traduce...",
-    "botCallRepeat": "Repetă"
+    "botCallRepeat": "Repetă",
+    "contentByCreator": "De {name}",
+    "turnPhoneUpright": "Ține telefonul vertical pentru a folosi Pangea Chat",
+    "protectedNowManages": "{course} îți gestionează acum contul",
+    "protectedNowManagesWho": "{teacher} a transformat-o într-un curs Protejat. Profesorii săi decid ce poți face în afara cursului și doar ei te pot promova.",
+    "protectedAlsoManagedBy": "Contul tău este gestionat și de {courses}. Acolo unde setările lor diferă, se aplică cea mai strictă."
 }

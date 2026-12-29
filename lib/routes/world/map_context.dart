@@ -184,7 +184,7 @@ abstract class ActivitySheetCtaHeight {
     if ((notifier.value - height).abs() > 0.5) notifier.value = height;
   }
 
-  /// The cavity handle, the start page's app bar, and its info row: what the
+  /// The cavity handle, the start page's app bar, and its credit row: what the
   /// minimized sheet holds above the CTA area. An estimate, so a sliver of
   /// the content may peek below the buttons — preferred to snapping the sheet
   /// to a content boundary.

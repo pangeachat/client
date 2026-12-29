@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-27 12:32:25.621612",
+    "@@last_modified": "2026-12-28 13:37:33.583470",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "ئەم خولە هێشتا هیچ چالاکییەکی نییە",
     "practiceChooseAType": "جۆرێکی ڕاهێنان هەڵبژێرە بۆ دەستپێکردن",
     "protectedUnavailable": "ئەمە ئێستا بەردەست نییە، دواتر هەوڵ بدەوە.",
-    "protectedAskedToManage": "مامۆستاکەت داوای کردووە هەژمارەکەت لە {course} بەڕێوەببات",
-    "protectedDeclineLeaves": "ئەگەر ڕەتی بکەیتەوە، {course} جێدەهێڵیت.",
     "managedByCourse": "لە لایەن {course} بەڕێوەدەبرێت",
     "graduatedTitle": "دەرچوو",
     "sessionFinished": "درەنگ کەوتیت! ئەم چالاکییە تەواو بوو.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "پەیوەندییەکەت بپشکنە و دووبارە هەوڵبدەوە.",
     "writingAssistanceChoicesDescription": "Pangea Chat تەنها پەیامەکەت ڕاست ناکاتەوە یان وەرناگێڕێت. بژاردەت پێدەدات. هەندێکیان ڕاستن و هەندێکیان هەڵەن، و هەندێکجاریش زیاتر لە یەکێکیان ڕاستە.",
     "translatingLabel": "وەردەگێڕدرێت…",
-    "botCallRepeat": "دووبارە بکەوە"
+    "botCallRepeat": "دووبارە بکەوە",
+    "contentByCreator": "لە لایەن {name}",
+    "turnPhoneUpright": "مۆبایلەکەت ڕاست بکەرەوە بۆ بەکارهێنانی پانجیا چات",
+    "protectedNowManages": "{course} ئێستا هەژماری تۆ بەڕێوەدەبات",
+    "protectedNowManagesWho": "{teacher} کردی بە خولێکی پارێزراو. مامۆستاکانی بڕیار دەدەن کە تۆ چی بکەیت لە دەرەوەی خولەکە، و تەنها ئەوان دەتوانن تۆ دەرچێنن.",
+    "protectedAlsoManagedBy": "هەژماری تۆ لەلایەن {courses}یشەوە بەڕێوەدەبرێت. لەو شوێنانەی کە ڕێکخستنەکانیان جیاوازن، توندترین ڕێکخستن جێبەجێ دەکرێت."
 }

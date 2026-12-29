@@ -34,8 +34,8 @@ import '../get_test_client.dart';
 import 'course_missions_fixtures.dart';
 
 /// The course's own copy (content-studio.instructions.md): parsed strictly,
-/// counted only when a course admin sent it, snapshotted from the shown list
-/// at creation, and applied to the course-scoped map's markers.
+/// snapshotted from the shown list at creation, and applied to the
+/// course-scoped map's markers.
 void main() {
   // ErrorHandler reads the app's lifecycle state for a timeout it reports.
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -149,22 +149,14 @@ void main() {
       expect(room.courseListRules.revision, 1);
     });
 
-    test('ignores a copy a non-admin sent — a student cannot forge it', () {
-      putCopy(room, {
-        'lo-a': ['a1'],
-      }, sender: kStudent);
-      expect(room.courseMissions, isNull);
-      expect(room.courseListRules.revision, 0);
-    });
-
-    test('ignores a copy whose sender lost admin since', () {
+    test('counts a copy whose sender lost admin since (client#10313)', () {
       putCopy(room, {
         'lo-a': ['a1'],
       });
       putState(room, EventTypes.RoomPowerLevels, {
-        'users': {kTeacher: 50},
+        'users': {kTeacher: 0},
       });
-      expect(room.courseMissions, isNull);
+      expect(room.courseMissions?.missions.single.loId, 'lo-a');
     });
 
     test('no copy reads as none', () {

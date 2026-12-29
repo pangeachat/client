@@ -1296,7 +1296,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-27 12:32:22.559010",
+    "@@last_modified": "2026-12-28 13:37:28.200059",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -10758,8 +10758,6 @@
     "emptyCoursePlan": "Dette kursus har ingen aktiviteter endnu",
     "practiceChooseAType": "Vælg en øvelsestype for at starte",
     "protectedUnavailable": "Dette er ikke tilgængeligt lige nu, prøv igen senere.",
-    "protectedAskedToManage": "Din lærer bad om at administrere din konto i {course}",
-    "protectedDeclineLeaves": "Hvis du afviser, forlader du {course}.",
     "managedByCourse": "Administreret af {course}",
     "graduatedTitle": "Færdiguddannet",
     "sessionFinished": "For sent! Denne aktivitet er afsluttet.",
@@ -11007,5 +11005,10 @@
     "emailLoadErrorBody": "Tjek din forbindelse, og prøv igen.",
     "writingAssistanceChoicesDescription": "Pangea Chat retter eller oversætter ikke bare din besked. Den giver dig valgmuligheder. Nogle er rigtige, og nogle er forkerte, og nogle gange er mere end én rigtig.",
     "translatingLabel": "Oversætter…",
-    "botCallRepeat": "Gentag"
+    "botCallRepeat": "Gentag",
+    "contentByCreator": "Af {name}",
+    "turnPhoneUpright": "Drej din telefon oprejst for at bruge Pangea Chat",
+    "protectedNowManages": "{course} administrerer nu din konto",
+    "protectedNowManagesWho": "{teacher} gjorde det til et beskyttet kursus. Dets undervisere bestemmer, hvad du kan gøre uden for kurset, og kun de kan give dig eksamen.",
+    "protectedAlsoManagedBy": "Din konto administreres også af {courses}. Hvor deres indstillinger afviger, gælder den strengeste."
 }

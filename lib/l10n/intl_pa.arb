@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-27 12:32:27.220255",
+    "@@last_modified": "2026-12-28 13:37:36.246290",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "ਇਸ ਕੋਰਸ ਵਿੱਚ ਅਜੇ ਕੋਈ ਗਤੀਵਿਧੀਆਂ ਨਹੀਂ ਹਨ",
     "practiceChooseAType": "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਇੱਕ ਅਭਿਆਸ ਕਿਸਮ ਚੁਣੋ",
     "protectedUnavailable": "ਇਹ ਇਸ ਸਮੇਂ ਉਪਲਬਧ ਨਹੀਂ ਹੈ, ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-    "protectedAskedToManage": "ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਨੇ {course} ਵਿੱਚ ਤੁਹਾਡੇ ਖਾਤੇ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰਨ ਲਈ ਕਿਹਾ ਹੈ",
-    "protectedDeclineLeaves": "ਜੇਕਰ ਤੁਸੀਂ ਅਸਵੀਕਾਰ ਕਰਦੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ {course} ਛੱਡ ਦਿਓਗੇ।",
     "managedByCourse": "{course} ਦੁਆਰਾ ਪ੍ਰਬੰਧਿਤ",
     "graduatedTitle": "ਗ੍ਰੈਜੂਏਟ ਹੋਏ",
     "sessionFinished": "ਬਹੁਤ ਦੇਰ ਹੋ ਗਈ! ਇਹ ਗਤੀਵਿਧੀ ਖਤਮ ਹੋ ਗਈ ਹੈ।",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "writingAssistanceChoicesDescription": "ਪੈਂਜੀਆ ਚੈਟ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਨੂੰ ਠੀਕ ਜਾਂ ਅਨੁਵਾਦ ਨਹੀਂ ਕਰਦੀ। ਇਹ ਤੁਹਾਨੂੰ ਵਿਕਲਪ ਦਿੰਦੀ ਹੈ। ਕੁਝ ਸਹੀ ਹਨ ਅਤੇ ਕੁਝ ਗਲਤ ਹਨ, ਅਤੇ ਕਈ ਵਾਰ ਇੱਕ ਤੋਂ ਵੱਧ ਸਹੀ ਹੁੰਦੇ ਹਨ।",
     "translatingLabel": "ਅਨੁਵਾਦ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…",
-    "botCallRepeat": "ਦੁਹਰਾਓ"
+    "botCallRepeat": "ਦੁਹਰਾਓ",
+    "contentByCreator": "{name} ਦੁਆਰਾ",
+    "turnPhoneUpright": "Pangea Chat ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ ਆਪਣੇ ਫ਼ੋਨ ਨੂੰ ਸਿੱਧਾ ਕਰੋ",
+    "protectedNowManages": "{course} ਹੁਣ ਤੁਹਾਡੇ ਖਾਤੇ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰਦਾ ਹੈ",
+    "protectedNowManagesWho": "{teacher} ਨੇ ਇਸਨੂੰ ਇੱਕ ਸੁਰੱਖਿਅਤ ਕੋਰਸ ਬਣਾਇਆ ਹੈ। ਇਸਦੇ ਅਧਿਆਪਕ ਫੈਸਲਾ ਕਰਦੇ ਹਨ ਕਿ ਤੁਸੀਂ ਕੋਰਸ ਤੋਂ ਬਾਹਰ ਕੀ ਕਰ ਸਕਦੇ ਹੋ, ਅਤੇ ਸਿਰਫ਼ ਉਹ ਹੀ ਤੁਹਾਨੂੰ ਗ੍ਰੈਜੂਏਟ ਕਰ ਸਕਦੇ ਹਨ।",
+    "protectedAlsoManagedBy": "ਤੁਹਾਡਾ ਖਾਤਾ {courses} ਦੁਆਰਾ ਵੀ ਪ੍ਰਬੰਧਿਤ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਜਿੱਥੇ ਉਹਨਾਂ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵੱਖਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ, ਉੱਥੇ ਸਖ਼ਤ ਵਾਲੀ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।"
 }

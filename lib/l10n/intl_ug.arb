@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-27 12:32:29.056490",
+    "@@last_modified": "2026-12-28 13:37:39.784835",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "بۇ دەرسلىكتە تېخىچە پائالىيەت يوق",
     "practiceChooseAType": "باشلاش ئۈچۈن مەشىق تۈرىنى تاللاڭ",
     "protectedUnavailable": "بۇ ھازىر يوق، كېيىنرەك قايتا سىناپ بېقىڭ.",
-    "protectedAskedToManage": "ئوقۇتقۇچىڭىز {course} دە ھېساباتىڭىزنى باشقۇرۇشنى تەلەپ قىلدى",
-    "protectedDeclineLeaves": "رەت قىلسىڭىز، {course} دىن ئايرىلىسىز.",
     "managedByCourse": "{course} تەرىپىدىن باشقۇرۇلىدۇ",
     "graduatedTitle": "ئوقۇش پۈتتۈردى",
     "sessionFinished": "كېچىكىپ قالدىڭىز! بۇ پائالىيەت ئاخىرلاشتى.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "باغلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ.",
     "writingAssistanceChoicesDescription": "Pangea پاراڭلىشىش دېگەن پەقەت ئۇچۇرلىرىڭىزنى تۈزىتىش ياكى تەرجىمە قىلىشلا ئەمەس. ئۇ سىزگە تاللاش پۇرسىتى بېرىدۇ. بەزىلىرى توغرا، بەزىلىرى خاتا، بەزىدە بىر نەچچىس توغرا بولۇشى مۇمكىن.",
     "translatingLabel": "تەرجىمە قىلىنىۋاتىدۇ…",
-    "botCallRepeat": "تەكرارلاڭ"
+    "botCallRepeat": "تەكرارلاڭ",
+    "contentByCreator": "{name} تەرىپىدىن",
+    "turnPhoneUpright": "Pangea پاراڭچۇسىنى ئىشلىتىش ئۈچۈن تېلېفونىڭىزنى تىك تۇتۇڭ",
+    "protectedNowManages": "{course} ھازىر ھېساباتىڭىزنى باشقۇرىدۇ",
+    "protectedNowManagesWho": "{teacher} ئۇنى قوغدىلىدىغان دەرس قىلدى. ئۇنىڭ ئوقۇتقۇچىلىرى دەرس سىرتىدا نېمە قىلالايدىغانلىقىڭىزنى بەلگىلەيدۇ، ھەمدە پەقەت ئۇلارلا سىزنى پۈتتۈرەلەيدۇ.",
+    "protectedAlsoManagedBy": "ھېساباتىڭىزنى {courses}مۇ باشقۇرىدۇ. ئۇلارنىڭ تەڭشەكلىرى ئوخشىمىغان جايدا، تېخىمۇ قاتتىق تەڭشەك قوللىنىلىدۇ."
 }

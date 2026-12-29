@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-27 12:32:24.090660",
+    "@@last_modified": "2026-12-28 13:37:31.154399",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Txoj kev kawm no tseem tsis muaj kev ua si",
     "practiceChooseAType": "Xaiv hom kev xyaum los pib",
     "protectedUnavailable": "Qhov no tsis muaj tam sim no, sim dua tom qab.",
-    "protectedAskedToManage": "Koj tus xibfwb thov tswj koj tus account hauv {course}",
-    "protectedDeclineLeaves": "Yog koj tsis kam, koj yuav tawm ntawm {course}.",
     "managedByCourse": "Tswj los ntawm {course}",
     "graduatedTitle": "Kawm tiav",
     "sessionFinished": "Lig dhau lawm! Qhov kev ua si no tau xaus lawm.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Kuaj koj qhov kev sib txuas thiab sim dua.",
     "writingAssistanceChoicesDescription": "Pangea Chat tsis yog kho los yog txhais koj cov lus xwb. Nws muab kev xaiv rau koj. Qee qhov yog lawm thiab qee qhov tsis yog, thiab qee zaum muaj ntau tshaj ib qhov yog.",
     "translatingLabel": "Tab tom txhais…",
-    "botCallRepeat": "Rov hais dua"
+    "botCallRepeat": "Rov hais dua",
+    "contentByCreator": "Los ntawm {name}",
+    "turnPhoneUpright": "Tig koj lub xov tooj ncaj nraim kom siv Pangea Chat",
+    "protectedNowManages": "{course} tam sim no tswj koj tus account",
+    "protectedNowManagesWho": "{teacher} tau ua rau nws yog ib chav kawm Protected. Nws cov xib fwb txiav txim siab tias koj ua dab tsi sab nraum chav kawm, thiab tsuas yog lawv thiaj li tuaj yeem ua rau koj kawm tiav.",
+    "protectedAlsoManagedBy": "Koj tus account kuj tseem raug tswj los ntawm {courses}. Qhov twg lawv cov chaw sib txawv, qhov nruj dua yuav siv."
 }

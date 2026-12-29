@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-27 12:32:27.545922",
+    "@@last_modified": "2026-12-28 13:37:36.740396",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -10816,8 +10816,6 @@
     "emptyCoursePlan": "В этом курсе пока нет заданий",
     "practiceChooseAType": "Выберите тип тренировки, чтобы начать",
     "protectedUnavailable": "Сейчас это недоступно, попробуйте позже.",
-    "protectedAskedToManage": "Ваш преподаватель попросил управлять вашей учетной записью в курсе «{course}»",
-    "protectedDeclineLeaves": "Если вы отклоните, то покинете курс «{course}».",
     "managedByCourse": "Управляется курсом «{course}»",
     "graduatedTitle": "Курс завершен",
     "sessionFinished": "Слишком поздно! Это занятие завершено.",
@@ -11064,5 +11062,10 @@
     "emailLoadErrorBody": "Проверьте соединение и повторите попытку.",
     "writingAssistanceChoicesDescription": "Pangea Chat не просто исправляет или переводит ваше сообщение. Он предлагает вам варианты. Некоторые из них правильные, некоторые — нет, а иногда правильных вариантов несколько.",
     "translatingLabel": "Перевод…",
-    "botCallRepeat": "Повторить"
+    "botCallRepeat": "Повторить",
+    "contentByCreator": "От {name}",
+    "turnPhoneUpright": "Поверните телефон вертикально, чтобы использовать Pangea Chat",
+    "protectedNowManages": "{course} теперь управляет вашей учетной записью",
+    "protectedNowManagesWho": "{teacher} сделал это защищенным курсом. Его преподаватели решают, что вы можете делать вне курса, и только они могут выпустить вас.",
+    "protectedAlsoManagedBy": "Вашей учетной записью также управляют {courses}. Если их настройки различаются, применяется более строгая."
 }

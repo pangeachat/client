@@ -32,6 +32,13 @@ class AnalyticsPracticeExerciseHintSection extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 8.0),
         child: TextButton.icon(
           onPressed: hintPressed ? null : onPressed,
+          // Material's disabled ink is about 2.3:1 on the light surface; once
+          // pressed, the label still says what the choices now show.
+          style: TextButton.styleFrom(
+            disabledForegroundColor: Theme.of(
+              context,
+            ).colorScheme.onSurfaceVariant,
+          ),
           icon: const Icon(Symbols.text_to_speech),
           label: Text(L10n.of(context).showTranscriptions),
         ),

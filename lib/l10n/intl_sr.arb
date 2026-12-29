@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-27 12:32:28.329146",
+    "@@last_modified": "2026-12-28 13:37:37.528153",
     "about": "О програму",
     "@about": {
         "type": "String",
@@ -10787,8 +10787,6 @@
     "emptyCoursePlan": "Ovaj kurs još nema aktivnosti",
     "practiceChooseAType": "Izaberite vrstu vežbe za početak",
     "protectedUnavailable": "Ovo trenutno nije dostupno, pokušajte ponovo kasnije.",
-    "protectedAskedToManage": "Vaš nastavnik je zatražio da upravlja vašim nalogom u {course}",
-    "protectedDeclineLeaves": "Ako odbijete, napustićete {course}.",
     "managedByCourse": "Upravlja {course}",
     "graduatedTitle": "Diplomirali",
     "sessionFinished": "Prekasno! Ova aktivnost je završena.",
@@ -11036,5 +11034,10 @@
     "emailLoadErrorBody": "Proverite vezu i pokušajte ponovo.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne samo da ispravlja ili prevodi vašu poruku. Nudi vam izbore. Neki su tačni, a neki pogrešni, a ponekad je više od jednog tačno.",
     "translatingLabel": "Prevođenje…",
-    "botCallRepeat": "Ponovi"
+    "botCallRepeat": "Ponovi",
+    "contentByCreator": "Autor: {name}",
+    "turnPhoneUpright": "Okrenite telefon uspravno da biste koristili Pangea Chat",
+    "protectedNowManages": "{course} sada upravlja vašim nalogom",
+    "protectedNowManagesWho": "{teacher} je ovo učinio zaštićenim kursom. Njegovi nastavnici odlučuju šta možete da radite van kursa i samo oni vas mogu diplomirati.",
+    "protectedAlsoManagedBy": "Vašim nalogom takođe upravlja {courses}. Tamo gde se njihova podešavanja razlikuju, primenjuje se strože."
 }

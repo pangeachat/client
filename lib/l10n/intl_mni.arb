@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-27 12:32:26.456054",
+    "@@last_modified": "2026-12-28 13:37:35.591583",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Lamjing amasung thabak leitri",
     "practiceChooseAType": "হৌরক্নবা প্রেকটিসকী খুদম অমা খল্লু",
     "protectedUnavailable": "মসি হৌজিক ফংদে, তুংদা অমুক হন্না ট্রাই তৌবীয়ু।",
-    "protectedAskedToManage": "নংবিল্লোয়না {course} দা নখোয়গী একাউন্ট মেনেজ তৌনবা হায়খ্রে।",
-    "protectedDeclineLeaves": "নখোয়না ডিক্লাইন তৌরবদি, নখোয়না {course} থাদোক্কনি।",
     "managedByCourse": "{course} না মেনেজ তৌরি",
     "graduatedTitle": "গ্রাজুয়েট ওইখ্রে",
     "sessionFinished": "হাওবা থোকখ্রে! হায়রিবা থবক অসি লোইখ্রে।",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "অদোমগী কনেক্সন চেক তৌবীয়ু অমসুং অমুক হন্না ট্রাই তৌবীয়ু.",
     "writingAssistanceChoicesDescription": "Pangea Chat-na nanggi message-bu correct touba natraga translate touba khaktana natte. Mahakna nangbu choices pibani. Adugi kharana chummi aduga kharana chumna natte, aduga kharana amagidi henna chumbasu yaori.",
     "translatingLabel": "লুচিংলি...",
-    "botCallRepeat": "হন্না হায়ু"
+    "botCallRepeat": "হন্না হায়ু",
+    "contentByCreator": "{name} ना सिजिन्नখি",
+    "turnPhoneUpright": "Pangea Chat sijinaba ngamna phone upright tou",
+    "protectedNowManages": "{course} na nangthougi account manage touri",
+    "protectedNowManagesWho": "{teacher} na asi Protected course amani haina semkhi. Mahakki oja singna nangna course asigi mapan da kari touba yagani haiba adu lepnani, aduga makhoina khaktana nangbu graduate touba yagani.",
+    "protectedAlsoManagedBy": "Nanggi account asi {courses} na manage touri. Makhoigi setting sing adu khetnaraklabadi, strict oiba adu apply tougani."
 }

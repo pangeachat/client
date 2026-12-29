@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-27 12:32:26.037781",
+    "@@last_modified": "2026-12-28 13:37:34.376855",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Mbola tsy misy asa atao ity taranja ity",
     "practiceChooseAType": "Fidio karazana fanazaran-tena hanombohana",
     "protectedUnavailable": "Tsy misy izany amin'izao fotoana izao, andramo indray any aoriana.",
-    "protectedAskedToManage": "Nangataka ny hitantana ny kaontinao ao amin'ny {course} ny mpampianatra anao",
-    "protectedDeclineLeaves": "Raha mandà ianao dia hiala amin'ny {course}.",
     "managedByCourse": "Tantanan'ny {course}",
     "graduatedTitle": "Nahazo diplaoma",
     "sessionFinished": "Tara loatra! Tapitra ity hetsika ity.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Hamarino ny fifandraisanao ary andramo indray.",
     "writingAssistanceChoicesDescription": "Tsy manitsy na mandika ny hafatrao fotsiny i Pangea Chat. Manome safidy anao izy. Misy marina ary misy diso, ary indraindray mihoatra ny iray no marina.",
     "translatingLabel": "Mandika teny…",
-    "botCallRepeat": "Avereno"
+    "botCallRepeat": "Avereno",
+    "contentByCreator": "Nataon'i {name}",
+    "turnPhoneUpright": "Avereno mahitsy ny findainao mba hampiasa ny Pangea Chat",
+    "protectedNowManages": "Ity taranja ity ({course}) izao no mitantana ny kaontinao",
+    "protectedNowManagesWho": "Nataon'i {teacher} ho taranja voaaro ity. Ny mpampianatra azy no manapa-kevitra izay azonao atao ivelan'ny taranja, ary izy ireo ihany no afaka manome anao diplaoma.",
+    "protectedAlsoManagedBy": "Tantanan'ny {courses} ihany koa ny kaontinao. Raha misy tsy fitoviana ny toe-javatra, dia izay henjana kokoa no ampiharina."
 }

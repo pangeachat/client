@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-27 12:32:22.756221",
+    "@@last_modified": "2026-12-28 13:37:28.073966",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Stu corsu ùn hà ancu attività",
     "practiceChooseAType": "Sceglite un tipu di pratica per principià",
     "protectedUnavailable": "Questu ùn hè micca dispunibule avà, pruvate più tardi.",
-    "protectedAskedToManage": "U vostru maestru hà dumandatu di gestisce u vostru contu in {course}",
-    "protectedDeclineLeaves": "Se ricusate, lasciate {course}.",
     "managedByCourse": "Gestitu da {course}",
     "graduatedTitle": "Diplumatu",
     "sessionFinished": "Troppu tardi! Sta attività hè finita.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Verificate a vostra cunnessione è riprovate.",
     "writingAssistanceChoicesDescription": "Pangea Chat ùn corregge micca solu o traduce u vostru messagiu. Vi dà scelte. Alcune sò ghjuste è alcune sò sbagliate, è qualchì volta più di una hè ghjusta.",
     "translatingLabel": "Traduzzione in corsu…",
-    "botCallRepeat": "Ripetite"
+    "botCallRepeat": "Ripetite",
+    "contentByCreator": "Da {name}",
+    "turnPhoneUpright": "Girate u vostru telefunu in verticale per aduprà Pangea Chat",
+    "protectedNowManages": "{course} gestisce avà u vostru contu",
+    "protectedNowManagesWho": "{teacher} l'hà fattu un corsu Prutettu. I so prufessori decidenu ciò chì pudete fà fora di u corsu, è solu elli ponu diplomà vi.",
+    "protectedAlsoManagedBy": "U vostru contu hè ancu gestitu da {courses}. Induve i so paràmetri differenu, quellu più strettu s'applica."
 }

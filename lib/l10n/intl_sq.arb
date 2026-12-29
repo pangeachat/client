@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-27 12:32:28.077547",
+    "@@last_modified": "2026-12-28 13:37:37.886096",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Ky kurs nuk ka ende aktivitete",
     "practiceChooseAType": "Zgjidhni një lloj praktike për të filluar",
     "protectedUnavailable": "Kjo nuk është e disponueshme tani, provoni sërish më vonë.",
-    "protectedAskedToManage": "Mësuesi/ja juaj kërkoi të menaxhojë llogarinë tuaj në {course}",
-    "protectedDeclineLeaves": "Nëse refuzoni, do të largoheni nga {course}.",
     "managedByCourse": "Menaxhohet nga {course}",
     "graduatedTitle": "I/e diplomuar",
     "sessionFinished": "Shumë vonë! Ky aktivitet ka përfunduar.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Kontrolloni lidhjen tuaj dhe provoni përsëri.",
     "writingAssistanceChoicesDescription": "Pangea Chat nuk e korrigjon apo përkthen mesazhin tuaj. Ai ju jep zgjedhje. Disa janë të sakta dhe disa janë të gabuara, dhe ndonjëherë më shumë se një është e saktë.",
     "translatingLabel": "Po përkthehet…",
-    "botCallRepeat": "Përsërit"
+    "botCallRepeat": "Përsërit",
+    "contentByCreator": "Nga {name}",
+    "turnPhoneUpright": "Kthejeni telefonin drejt për të përdorur Pangea Chat",
+    "protectedNowManages": "{course} tani menaxhon llogarinë tuaj",
+    "protectedNowManagesWho": "{teacher} e bëri atë një kurs të Mbrojtur. Mësuesit e tij vendosin se çfarë mund të bëni jashtë kursit, dhe vetëm ata mund t'ju diplomojnë.",
+    "protectedAlsoManagedBy": "Llogaria juaj menaxhohet gjithashtu nga {courses}. Aty ku cilësimet e tyre ndryshojnë, zbatohet ai më i rrepti."
 }

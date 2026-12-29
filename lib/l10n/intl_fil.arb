@@ -2041,7 +2041,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-27 12:32:23.314407",
+    "@@last_modified": "2026-12-28 13:37:29.516850",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10698,8 +10698,6 @@
     "emptyCoursePlan": "Wala pang aktibidad ang kursong ito",
     "practiceChooseAType": "Pumili ng uri ng pagsasanay para magsimula",
     "protectedUnavailable": "Hindi ito available sa ngayon, subukang muli mamaya.",
-    "protectedAskedToManage": "Hiniling ng iyong guro na pamahalaan ang iyong account sa {course}",
-    "protectedDeclineLeaves": "Kung tatanggihan mo, aalis ka sa {course}.",
     "managedByCourse": "Pinamamahalaan ng {course}",
     "graduatedTitle": "Nagtapos",
     "sessionFinished": "Huli na! Tapos na ang aktibidad na ito.",
@@ -10947,5 +10945,10 @@
     "emailLoadErrorBody": "Suriin ang iyong koneksyon at subukang muli.",
     "writingAssistanceChoicesDescription": "Hindi lang kinokorek o isinasalin ng Pangea Chat ang iyong mensahe. Nagbibigay ito sa iyo ng mga pagpipilian. Ang ilan ay tama at ang ilan ay mali, at kung minsan higit sa isa ang tama.",
     "translatingLabel": "Isinasalin…",
-    "botCallRepeat": "Ulitin"
+    "botCallRepeat": "Ulitin",
+    "contentByCreator": "Ni {name}",
+    "turnPhoneUpright": "Itayo nang patayo ang iyong telepono para magamit ang Pangea Chat",
+    "protectedNowManages": "Pinamamahalaan na ngayon ng {course} ang iyong account",
+    "protectedNowManagesWho": "Ginawa itong Protected course ni {teacher}. Ang mga guro nito ang nagpapasya kung ano ang puwede mong gawin sa labas ng kurso, at sila lang ang puwedeng magpa-graduate sa iyo.",
+    "protectedAlsoManagedBy": "Pinamamahalaan din ang iyong account ng {courses}. Kung saan magkaiba ang kanilang mga setting, ang mas mahigpit ang siyang masusunod."
 }

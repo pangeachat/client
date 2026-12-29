@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-27 12:32:21.864138",
+    "@@last_modified": "2026-12-28 13:37:26.831612",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2494,8 +2494,6 @@
     "emptyCoursePlan": "Hierdie kursus het nog geen aktiwiteite nie",
     "practiceChooseAType": "Kies 'n oefentipe om te begin",
     "protectedUnavailable": "Dit is tans nie beskikbaar nie, probeer later weer.",
-    "protectedAskedToManage": "Jou onderwyser het gevra om jou rekening in {course} te bestuur",
-    "protectedDeclineLeaves": "As jy weier, sal jy {course} verlaat.",
     "managedByCourse": "Bestuur deur {course}",
     "graduatedTitle": "Gegradueer",
     "sessionFinished": "Te laat! Hierdie aktiwiteit is verby.",
@@ -2743,5 +2741,10 @@
     "emailLoadErrorBody": "Kontroleer jou verbinding en probeer weer.",
     "writingAssistanceChoicesDescription": "Pangea Chat korrigeer of vertaal nie net jou boodskap nie. Dit gee jou keuses. Sommige is reg en sommige is verkeerd, en soms is meer as een reg.",
     "translatingLabel": "Vertaal tans…",
-    "botCallRepeat": "Herhaal"
+    "botCallRepeat": "Herhaal",
+    "contentByCreator": "Deur {name}",
+    "turnPhoneUpright": "Draai jou foon regop om Pangea Chat te gebruik",
+    "protectedNowManages": "{course} bestuur nou jou rekening",
+    "protectedNowManagesWho": "{teacher} het dit 'n Beskermde kursus gemaak. Die onderwysers besluit wat jy buite die kursus kan doen, en net hulle kan jou laat gradueer.",
+    "protectedAlsoManagedBy": "Jou rekening word ook deur {courses} bestuur. Waar hul instellings verskil, geld die strengste een."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-27 12:32:23.114498",
+    "@@last_modified": "2026-12-28 13:37:29.476196",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -9844,8 +9844,6 @@
     "emptyCoursePlan": "Ikastaro honek ez du jarduerarik oraindik",
     "practiceChooseAType": "Aukeratu praktika mota bat hasteko",
     "protectedUnavailable": "Hau ez dago erabilgarri orain, saiatu berriro geroago.",
-    "protectedAskedToManage": "Zure irakasleak zure kontua kudeatzeko eskatu du {course} ikastaroan",
-    "protectedDeclineLeaves": "Uko egiten baduzu, {course} ikastarotik aterako zara.",
     "managedByCourse": "{course} ikastaroak kudeatua",
     "graduatedTitle": "Graduatua",
     "sessionFinished": "Beranduegi! Jarduera hau amaitu da.",
@@ -10093,5 +10091,10 @@
     "emailLoadErrorBody": "Egiaztatu konexioa eta saiatu berriro.",
     "writingAssistanceChoicesDescription": "Pangea Chat-ek ez du zure mezua zuzendu edo itzultzen soilik. Aukerak ematen dizkizu. Batzuk zuzenak dira eta beste batzuk okerrak, eta batzuetan bat baino gehiago zuzena da.",
     "translatingLabel": "Itzultzen…",
-    "botCallRepeat": "Errepikatu"
+    "botCallRepeat": "Errepikatu",
+    "contentByCreator": "{name}ren eskutik",
+    "turnPhoneUpright": "Jarri telefonoa zutik Pangea Chat erabiltzeko",
+    "protectedNowManages": "{course} ikastaroak kudeatzen du orain zure kontua",
+    "protectedNowManagesWho": "{teacher} irakasleak babestutako ikastaro bat bihurtu du. Bere irakasleek erabakitzen dute zer egin dezakezun ikastarotik kanpo, eta beraiek bakarrik graduatu zaitzakete.",
+    "protectedAlsoManagedBy": "Zure kontua {courses} ikastaroek ere kudeatzen dute. Haien ezarpenak desberdinak direnean, zorrotzena aplikatuko da."
 }

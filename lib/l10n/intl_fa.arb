@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-27 12:32:23.147232",
+    "@@last_modified": "2026-12-28 13:37:29.257685",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -9932,8 +9932,6 @@
     "emptyCoursePlan": "این دوره هنوز فعالیتی ندارد",
     "practiceChooseAType": "برای شروع، یک نوع تمرین را انتخاب کنید",
     "protectedUnavailable": "این مورد در حال حاضر در دسترس نیست، بعداً دوباره امتحان کنید.",
-    "protectedAskedToManage": "معلم شما درخواست کرده است که حساب شما را در {course} مدیریت کند",
-    "protectedDeclineLeaves": "اگر رد کنید، {course} را ترک خواهید کرد.",
     "managedByCourse": "مدیریت شده توسط {course}",
     "graduatedTitle": "فارغ‌التحصیل شده",
     "sessionFinished": "دیر شد! این فعالیت به پایان رسیده است.",
@@ -10181,5 +10179,10 @@
     "emailLoadErrorBody": "اتصال خود را بررسی کرده و دوباره امتحان کنید.",
     "writingAssistanceChoicesDescription": "Pangea Chat فقط پیام شما را تصحیح یا ترجمه نمی‌کند. به شما گزینه‌هایی می‌دهد. برخی درست و برخی نادرست هستند و گاهی اوقات بیش از یک گزینه درست است.",
     "translatingLabel": "در حال ترجمه…",
-    "botCallRepeat": "تکرار"
+    "botCallRepeat": "تکرار",
+    "contentByCreator": "توسط {name}",
+    "turnPhoneUpright": "برای استفاده از Pangea Chat، گوشی خود را عمودی نگه دارید",
+    "protectedNowManages": "{course} اکنون حساب شما را مدیریت می‌کند",
+    "protectedNowManagesWho": "{teacher} آن را به یک دوره محافظت‌شده تبدیل کرده است. معلمان آن تصمیم می‌گیرند که شما خارج از دوره چه کارهایی می‌توانید انجام دهید و فقط آن‌ها می‌توانند شما را فارغ‌التحصیل کنند.",
+    "protectedAlsoManagedBy": "حساب شما توسط {courses} نیز مدیریت می‌شود. در مواردی که تنظیمات آن‌ها متفاوت باشد، سخت‌گیرانه‌ترین تنظیمات اعمال می‌شود."
 }
