@@ -2,8 +2,8 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import 'package:fluffychat/routes/world/xp_border_painter.dart';
 import 'package:fluffychat/config/app_config.dart';
-import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/config/themes.dart';
 
 class AnimatedProgressBar extends StatelessWidget {
@@ -64,7 +64,9 @@ class AnimatedProgressBar extends StatelessWidget {
                 // carried it was dropped by design (2026-09-14), as on the
                 // course progress bar.
                 decoration: BoxDecoration(
-                  color: barColor ?? Theme.of(context).pangea.goldFixedDim,
+                  color:
+                      barColor ??
+                      XpBorderPainter.arcColorFor(Theme.of(context)),
                   borderRadius: const BorderRadius.all(
                     Radius.circular(AppConfig.borderRadius),
                   ),

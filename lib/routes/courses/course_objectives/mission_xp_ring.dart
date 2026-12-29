@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:material_symbols_icons/symbols.dart';
 
+import 'package:fluffychat/routes/world/xp_border_painter.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
 
@@ -31,7 +32,7 @@ class MissionRingPalette {
       // The level ring's own unfilled colour (XpBorderPainter.trackColorFor),
       // so every XP meter rides the same track.
       track: theme.pangea.goldTrack,
-      conversation: theme.pangea.goldFixedDim,
+      conversation: XpBorderPainter.arcColorFor(theme),
       practice: theme.pangea.goldFixed,
     );
   }
