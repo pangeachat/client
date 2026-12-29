@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-27 12:49:49.338809",
+    "@@last_modified": "2026-12-29 12:25:25.832118",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -10394,11 +10394,6 @@
     "courseSectionLearning": "Изучение",
     "showMore": "Показать больше",
     "showLess": "Показать меньше",
-    "countNewMessages": "{count, plural, =1{1 новое сообщение} other{{count} новых сообщений}}",
-    "markAllRead": "Отметить все как прочитанное",
-    "usersAreTryingToJoinCourse": "Пользователи пытаются присоединиться к вашему курсу",
-    "denyAllUsers": "Отклонить всех пользователей",
-    "denyAllKnocksDescription": "Эти пользователи будут отклонены от курса. Они могут попытаться присоединиться снова в любое время.",
     "courseNameHint": "Название курса",
     "typeCourseCodeToConfirm": "Для подтверждения введите код курса {code} ниже.",
     "typeCourseNameToConfirm": "Для подтверждения введите название курса {name} ниже.",
@@ -10813,8 +10808,6 @@
     "emptyCoursePlan": "В этом курсе пока нет заданий",
     "practiceChooseAType": "Выберите тип тренировки, чтобы начать",
     "protectedUnavailable": "Сейчас это недоступно, попробуйте позже.",
-    "protectedAskedToManage": "Ваш преподаватель попросил управлять вашей учетной записью в курсе «{course}»",
-    "protectedDeclineLeaves": "Если вы отклоните, то покинете курс «{course}».",
     "managedByCourse": "Управляется курсом «{course}»",
     "graduatedTitle": "Курс завершен",
     "sessionFinished": "Слишком поздно! Это занятие завершено.",
@@ -11063,5 +11056,16 @@
     "emailLoadErrorBody": "Проверьте соединение и повторите попытку.",
     "writingAssistanceChoicesDescription": "Pangea Chat не просто исправляет или переводит ваше сообщение. Он предлагает вам варианты. Некоторые из них правильные, некоторые — нет, а иногда правильных вариантов несколько.",
     "translatingLabel": "Перевод…",
-    "missionConversation": "Разговор"
+    "missionConversation": "Разговор",
+    "contentByCreator": "От {name}",
+    "turnPhoneUpright": "Поверните телефон вертикально, чтобы использовать Pangea Chat",
+    "protectedNowManages": "{course} теперь управляет вашей учетной записью",
+    "protectedNowManagesWho": "{teacher} сделал это защищенным курсом. Его преподаватели решают, что вы можете делать вне курса, и только они могут выпустить вас.",
+    "protectedAlsoManagedBy": "Вашей учетной записью также управляют {courses}. Если их настройки различаются, применяется более строгая.",
+    "reviewRequest": "Просмотр",
+    "lockedItemLabel": "{name}, заблокировано",
+    "welcomeSlideOfCount": "Слайд {index} из {count}",
+    "welcomePauseSlides": "Приостановить слайды",
+    "welcomePlaySlides": "Воспроизвести слайды",
+    "courseCanDoListNewerFormat": "Список {canDo} этого курса был сохранен в более новой версии приложения. Обновите приложение, чтобы увидеть его."
 }

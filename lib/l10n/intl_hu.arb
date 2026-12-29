@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-27 12:49:46.405017",
+    "@@last_modified": "2026-12-29 12:25:09.347053",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -9526,11 +9526,6 @@
     "courseSectionLearning": "Tanulás",
     "showMore": "Több megjelenítése",
     "showLess": "Kevesebb megjelenítése",
-    "countNewMessages": "{count, plural, =1{1 új üzenet} other{{count} új üzenet}}",
-    "markAllRead": "Mindet olvasottnak jelöli",
-    "usersAreTryingToJoinCourse": "Felhasználók próbálnak csatlakozni a kurzusodhoz",
-    "denyAllUsers": "Összes felhasználó elutasítása",
-    "denyAllKnocksDescription": "Ezeket a felhasználókat elutasítjuk a kurzusról. Bármikor újra megpróbálhatnak csatlakozni.",
     "courseNameHint": "Tanfolyam neve",
     "typeCourseCodeToConfirm": "A megerősítéshez írja be a {code} tanfolyamkódot alább.",
     "typeCourseNameToConfirm": "A megerősítéshez írja be a {name} tanfolyamnevet alább.",
@@ -9945,8 +9940,6 @@
     "emptyCoursePlan": "Ez a kurzus még nem tartalmaz tevékenységeket",
     "practiceChooseAType": "Válassz gyakorlási típust a kezdéshez",
     "protectedUnavailable": "Ez most nem érhető el, próbáld újra később.",
-    "protectedAskedToManage": "A tanárod kérte, hogy kezelhesse a fiókodat a(z) {course} kurzuson",
-    "protectedDeclineLeaves": "Ha elutasítod, elhagyod a(z) {course} kurzust.",
     "managedByCourse": "Kezeli: {course}",
     "graduatedTitle": "Végzett",
     "sessionFinished": "Túl késő! Ez a tevékenység befejeződött.",
@@ -10196,5 +10189,16 @@
     "emailLoadErrorBody": "Ellenőrizze a kapcsolatot, és próbálja újra.",
     "writingAssistanceChoicesDescription": "A Pangea Chat nem csak kijavítja vagy lefordítja az üzenetedet. Választási lehetőségeket kínál. Némelyik helyes, némelyik helytelen, és néha több is helyes.",
     "translatingLabel": "Fordítás…",
-    "missionConversation": "Beszélgetés"
+    "missionConversation": "Beszélgetés",
+    "contentByCreator": "Írta: {name}",
+    "turnPhoneUpright": "Fordítsd függőlegesen a telefont a Pangea Chat használatához",
+    "protectedNowManages": "{course} mostantól kezeli a fiókodat",
+    "protectedNowManagesWho": "{teacher} védetté tette ezt a kurzust. A tanárai döntik el, hogy mit tehetsz a kurzuson kívül, és csak ők engedélyezhetik a végzést.",
+    "protectedAlsoManagedBy": "A fiókodat a következő kurzusok is kezelik: {courses}. Ahol a beállításaik eltérnek, ott a szigorúbb érvényesül.",
+    "reviewRequest": "Áttekintés",
+    "lockedItemLabel": "{name}, zárolva",
+    "welcomeSlideOfCount": "{index}/{count}. dia",
+    "welcomePauseSlides": "Diák szüneteltetése",
+    "welcomePlaySlides": "Diák lejátszása",
+    "courseCanDoListNewerFormat": "A kurzus {canDo} listáját az alkalmazás újabb verziójával mentettük. Frissítse az alkalmazást a megtekintéséhez."
 }

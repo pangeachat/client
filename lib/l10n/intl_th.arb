@@ -3051,7 +3051,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-27 12:49:50.255883",
+    "@@last_modified": "2026-12-29 12:25:14.731846",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10049,11 +10049,6 @@
     "courseSectionLearning": "การเรียนรู้",
     "showMore": "แสดงเพิ่มเติม",
     "showLess": "แสดงน้อยลง",
-    "countNewMessages": "{count, plural, =1{1 ข้อความใหม่} other{{count} ข้อความใหม่}}",
-    "markAllRead": "ทำเครื่องหมายว่าอ่านแล้วทั้งหมด",
-    "usersAreTryingToJoinCourse": "ผู้ใช้กำลังพยายามเข้าร่วมคอร์สของคุณ",
-    "denyAllUsers": "ปฏิเสธผู้ใช้ทั้งหมด",
-    "denyAllKnocksDescription": "ผู้ใช้เหล่านี้จะถูกปฏิเสธไม่ให้เข้าร่วมคอร์ส พวกเขาอาจพยายามเข้าร่วมอีกครั้งได้ทุกเมื่อ",
     "courseNameHint": "ชื่อคอร์ส",
     "typeCourseCodeToConfirm": "โปรดยืนยันโดยพิมพ์รหัสคอร์ส {code} ด้านล่าง",
     "typeCourseNameToConfirm": "โปรดยืนยันโดยพิมพ์ชื่อคอร์ส {name} ด้านล่าง",
@@ -10468,8 +10463,6 @@
     "emptyCoursePlan": "หลักสูตรนี้ยังไม่มีกิจกรรม",
     "practiceChooseAType": "เลือกประเภทการฝึกเพื่อเริ่มต้น",
     "protectedUnavailable": "ไม่สามารถใช้งานได้ในขณะนี้ โปรดลองอีกครั้งในภายหลัง",
-    "protectedAskedToManage": "ครูของคุณขอจัดการบัญชีของคุณใน {course}",
-    "protectedDeclineLeaves": "หากคุณปฏิเสธ คุณจะออกจาก {course}",
     "managedByCourse": "จัดการโดย {course}",
     "graduatedTitle": "เรียนจบแล้ว",
     "sessionFinished": "สายเกินไป! กิจกรรมนี้สิ้นสุดลงแล้ว",
@@ -10719,5 +10712,16 @@
     "emailLoadErrorBody": "ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง",
     "writingAssistanceChoicesDescription": "Pangea Chat ไม่ได้แค่แก้ไขหรือแปลข้อความของคุณ แต่ยังให้ทางเลือกแก่คุณด้วย บางตัวเลือกก็ถูก บางตัวเลือกก็ผิด และบางครั้งก็มีตัวเลือกที่ถูกมากกว่าหนึ่งตัวเลือก",
     "translatingLabel": "กำลังแปล…",
-    "missionConversation": "บทสนทนา"
+    "missionConversation": "บทสนทนา",
+    "contentByCreator": "โดย {name}",
+    "turnPhoneUpright": "ตั้งโทรศัพท์ของคุณในแนวตั้งเพื่อใช้ Pangea Chat",
+    "protectedNowManages": "{course} จัดการบัญชีของคุณแล้ว",
+    "protectedNowManagesWho": "{teacher} ทำให้เป็นหลักสูตรที่ได้รับการป้องกัน ครูผู้สอนจะเป็นผู้ตัดสินใจว่าคุณสามารถทำอะไรได้บ้างนอกหลักสูตร และมีเพียงพวกเขาเท่านั้นที่สามารถให้คุณสำเร็จการศึกษาได้",
+    "protectedAlsoManagedBy": "บัญชีของคุณยังได้รับการจัดการโดย {courses} ด้วย หากการตั้งค่าแตกต่างกัน การตั้งค่าที่เข้มงวดกว่าจะมีผลบังคับใช้",
+    "reviewRequest": "ดู",
+    "lockedItemLabel": "{name} ล็อกอยู่",
+    "welcomeSlideOfCount": "สไลด์ที่ {index} จาก {count}",
+    "welcomePauseSlides": "หยุดสไลด์ชั่วคราว",
+    "welcomePlaySlides": "เล่นสไลด์",
+    "courseCanDoListNewerFormat": "รายการ {canDo} ของหลักสูตรนี้ถูกบันทึกด้วยแอปเวอร์ชันใหม่กว่า โปรดอัปเดตแอปเพื่อดูรายการ"
 }

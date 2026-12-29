@@ -80,6 +80,11 @@ class FocusRingTapTarget extends StatefulWidget {
   /// named target carries its own semantics node.
   final bool? expanded;
 
+  /// For a target that is one of a set of which one is current (a carousel's
+  /// page dots), whether it is the current one, announced as the button's
+  /// selected state. Needs [label], as [expanded] does.
+  final bool? selected;
+
   /// Whether a named target hides [child] from assistive tech. False for a
   /// target that holds controls of its own (the goal band's "Show more" and
   /// language offer), which stay reachable as children of the button.
@@ -113,6 +118,7 @@ class FocusRingTapTarget extends StatefulWidget {
     required this.child,
     this.label,
     this.expanded,
+    this.selected,
     this.excludeChildSemantics = true,
     this.focusNode,
     this.onHover,
@@ -124,7 +130,8 @@ class FocusRingTapTarget extends StatefulWidget {
          !twoToneRing || ringStrokeAlign != BorderSide.strokeAlignCenter,
          'a two-tone ring sits on one side of the edge',
        ),
-       assert(expanded == null || label != null, 'expanded needs a label');
+       assert(expanded == null || label != null, 'expanded needs a label'),
+       assert(selected == null || label != null, 'selected needs a label');
 
   @override
   State<FocusRingTapTarget> createState() => _FocusRingTapTargetState();
@@ -181,6 +188,7 @@ class _FocusRingTapTargetState extends State<FocusRingTapTarget> {
       button: true,
       label: label,
       expanded: widget.expanded,
+      selected: widget.selected,
       child: target,
     );
   }

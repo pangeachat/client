@@ -1,0 +1,80 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
+
+/// Every mounted [MapPinObstacle]: where the controls drawn over the world map
+/// sit, for the pin placement passes (world-map.instructions.md, "Small, mid
+/// and large pins"), and a notification after any frame in which one appeared,
+/// moved, changed size or went away.
+///
+/// While any obstacle is mounted, their places on screen are compared after
+/// every frame, from layout rather than paint: a parent can move a control
+/// without painting it again, as when a fade moves its own layer whole. A
+/// control laid out but not drawn (faded out, offstage) still counts.
+class MapPinObstacles extends ChangeNotifier {
+  MapPinObstacles._();
+
+  static final MapPinObstacles instance = MapPinObstacles._();
+
+  final Set<RenderBox> _boxes = {};
+
+  /// Each obstacle's rect on screen at the last comparison; one with no area
+  /// is left out.
+  Map<RenderBox, Rect> _comparedRects = const {};
+
+  /// A comparison after the next frame is pending.
+  bool _compareScheduled = false;
+
+  /// Lists [box] as an obstacle; [MapPinObstacle] adds its box on attach.
+  void add(RenderBox box) {
+    _boxes.add(box);
+    _scheduleCompare();
+  }
+
+  /// Drops [box]; [MapPinObstacle] removes its box on detach.
+  void remove(RenderBox box) {
+    _boxes.remove(box);
+    _scheduleCompare();
+  }
+
+  /// Every obstacle's rect in [box]'s own coordinates: the space the map's
+  /// camera projects pins into when [box] shares the map's origin. Read from
+  /// the last layout; an obstacle not yet laid out, or drawn at zero size, is
+  /// left out.
+  List<Rect> rectsIn(RenderBox box) => [
+    for (final obstacle in _boxes)
+      if (_hasArea(obstacle))
+        MatrixUtils.transformRect(
+          obstacle.getTransformTo(box),
+          Offset.zero & obstacle.size,
+        ),
+  ];
+
+  static bool _hasArea(RenderBox box) =>
+      box.attached && box.hasSize && !box.size.isEmpty;
+
+  /// Compares after the next frame, whenever one comes: a post-frame callback
+  /// does not ask for a frame, so an idle screen does no work.
+  void _scheduleCompare() {
+    if (_compareScheduled) return;
+    _compareScheduled = true;
+    SchedulerBinding.instance.addPostFrameCallback(_compare);
+  }
+
+  void _compare(Duration _) {
+    _compareScheduled = false;
+    final rects = <RenderBox, Rect>{
+      for (final box in _boxes)
+        if (_hasArea(box))
+          box: MatrixUtils.transformRect(
+            box.getTransformTo(null),
+            Offset.zero & box.size,
+          ),
+    };
+    final changed = !mapEquals(rects, _comparedRects);
+    _comparedRects = rects;
+    if (_boxes.isNotEmpty) _scheduleCompare();
+    // After the frame, so a listener may rebuild.
+    if (changed) notifyListeners();
+  }
+}

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-27 12:49:45.254851",
+    "@@last_modified": "2026-12-29 12:26:02.236535",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -10362,11 +10362,6 @@
     "courseSectionLearning": "Lernado",
     "showMore": "Montri pli",
     "showLess": "Montri malpli",
-    "countNewMessages": "{count, plural, =1{1 nova mesaĝo} other{{count} novaj mesaĝoj}}",
-    "markAllRead": "Marki ĉion kiel legitan",
-    "usersAreTryingToJoinCourse": "Uzantoj provas aliĝi al via kurso",
-    "denyAllUsers": "Malakcepti ĉiujn uzantojn",
-    "denyAllKnocksDescription": "Ĉi tiuj uzantoj estos malakceptitaj de la kurso. Ili rajtas provi aliĝi denove iam ajn.",
     "courseNameHint": "Nomo de kurso",
     "typeCourseCodeToConfirm": "Por konfirmi, tajpu la kurskodon {code} ĉi-sube.",
     "typeCourseNameToConfirm": "Por konfirmi, tajpu la kursnomon {name} ĉi-sube.",
@@ -10781,8 +10776,6 @@
     "emptyCoursePlan": "Ĉi tiu kurso ankoraŭ ne havas agadojn",
     "practiceChooseAType": "Elektu ekzerctipon por komenci",
     "protectedUnavailable": "Ĉi tio ne disponeblas nun, provu denove poste.",
-    "protectedAskedToManage": "Via instruisto petis administri vian konton en {course}",
-    "protectedDeclineLeaves": "Se vi rifuzas, vi forlasos {course}.",
     "managedByCourse": "Administrita de {course}",
     "graduatedTitle": "Diplomiĝis",
     "sessionFinished": "Tro malfrue! Ĉi tiu agado finiĝis.",
@@ -11032,5 +11025,16 @@
     "emailLoadErrorBody": "Kontrolu vian konekton kaj reprovu.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne nur korektas aŭ tradukas vian mesaĝon. Ĝi donas al vi elektojn. Kelkaj estas ĝustaj kaj kelkaj estas malĝustaj, kaj foje pli ol unu estas ĝusta.",
     "translatingLabel": "Tradukante…",
-    "missionConversation": "Konversacio"
+    "missionConversation": "Konversacio",
+    "contentByCreator": "De {name}",
+    "turnPhoneUpright": "Turnu vian telefonon vertikale por uzi Pangea Chat",
+    "protectedNowManages": "{course} nun administras vian konton",
+    "protectedNowManagesWho": "{teacher} faris ĝin Protektita kurso. Ĝiaj instruistoj decidas kion vi povas fari ekster la kurso, kaj nur ili povas diplomi vin.",
+    "protectedAlsoManagedBy": "Via konto estas ankaŭ administrata de {courses}. Kie iliaj agordoj malsamas, la pli strikta aplikiĝas.",
+    "reviewRequest": "Ekzameni",
+    "lockedItemLabel": "{name}, ŝlosita",
+    "welcomeSlideOfCount": "Bildo {index} el {count}",
+    "welcomePauseSlides": "Paŭzi lumbildojn",
+    "welcomePlaySlides": "Ludi lumbildojn",
+    "courseCanDoListNewerFormat": "La {canDo} listo de ĉi tiu kurso estis konservita per pli nova versio de la aplikaĵo. Ĝisdatigu la aplikaĵon por vidi ĝin."
 }

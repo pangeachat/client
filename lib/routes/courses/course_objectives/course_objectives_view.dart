@@ -1027,10 +1027,12 @@ class CourseLoadErrorView extends StatelessWidget {
     super.key,
   });
 
-  /// Rebuilds [course]'s Can-Do list from the quest its admin confirmed, the
-  /// way "Add a course plan" saves one. The saved list's arrival reloads the
-  /// page; a failure is shown and loads again, which shows the missing-course
-  /// state for a quest that has since gone.
+  /// Builds [course]'s Can-Do list from the quest its admin confirmed, the
+  /// way "Add a course plan" saves one, which asks the server again first.
+  /// The saved list's arrival reloads the page. A failure is shown and loads
+  /// again, which shows the missing-course state for a quest that has since
+  /// gone; so does a list the server turned out to have, which is kept and
+  /// shown in place of a new one.
   Future<void> _confirmQuest(
     BuildContext context,
     Room course,
@@ -1043,8 +1045,8 @@ class CourseLoadErrorView extends StatelessWidget {
         targetLanguage: course.coursePlan?.l2 ?? quest.targetLanguage,
       ),
     );
-    if (!context.mounted || !result.isError) return;
-    objectivesProvider.retryLoad();
+    if (!context.mounted) return;
+    if (result.isError || result.result == true) objectivesProvider.retryLoad();
   }
 
   @override
@@ -1069,10 +1071,10 @@ class CourseLoadErrorView extends StatelessWidget {
 
 /// The course plan's failed-load state. A missing quest (#7479) offers an
 /// admin the re-select CTA and tells everyone else to ask their teacher
-/// (#380). A Can-Do list the app is sure is missing or damaged (client#9828)
-/// asks an admin to confirm the course's quest ([onConfirmQuest]); a damaged
-/// one tells everyone else to ask their teacher. Any other failure offers
-/// [onRetry].
+/// (#380). A Can-Do list the server says the course does not have asks an
+/// admin to confirm the course's quest ([onConfirmQuest]; client#9828,
+/// client#10346). A damaged one tells a member to ask their teacher. Any
+/// other failure offers [onRetry].
 @visibleForTesting
 class QuestLoadErrorView extends StatelessWidget {
   final Object error;
@@ -1082,8 +1084,8 @@ class QuestLoadErrorView extends StatelessWidget {
   /// list that is not there yet; null offers none.
   final VoidCallback? onRetry;
 
-  /// Rebuilds the course's Can-Do list from the quest its admin confirmed;
-  /// null offers none.
+  /// Builds the Can-Do list of a course that has none from the quest its
+  /// admin confirmed; null offers none.
   final ValueChanged<QuestPlan>? onConfirmQuest;
 
   /// For the low phone panel, whose body is about 92 px high: the button stays
@@ -1115,13 +1117,13 @@ class QuestLoadErrorView extends StatelessWidget {
     final onConfirmQuest = this.onConfirmQuest;
     final questToConfirm =
         error is CourseListUnreadableException &&
+            error.problem == CourseListProblem.missing &&
             showAddCourse &&
             onConfirmQuest != null
         ? error.questToConfirm
         : null;
-    // An admin whose list is damaged, with no quest to confirm, is offered a
-    // retry below: the quest could not be read, and only a quest the CMS says
-    // is gone asks for a new plan (Will, client#10229).
+    // An admin whose list is damaged is offered a retry below, never a
+    // button that writes over it (client#10346).
     final String? reselectMessage = switch (error) {
       MissingQuestException() => l10n.missingCourseOutline,
       CourseListUnreadableException(problem: CourseListProblem.damaged)

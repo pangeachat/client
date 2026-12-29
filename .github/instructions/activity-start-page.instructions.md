@@ -22,7 +22,8 @@ What a learner sees on tapping an activity, in every state. Its job is to start 
 
 ## The top of the page
 
-- Title row: a control top-left (a close X, or a back arrow to the open sessions or course card), then the title, share and focus. Info row, always: creator, language (its chip [switches to it](language-switching.instructions.md#where-a-switch-is-offered)), level, players, and the rating (NEW until rated), shown nowhere else.
+- The rating is the percentage of raters who gave a thumbs up, NEW until someone rates it, and shows only on this page.
+- The language chip shows only when the activity is not in the learner's target language, to [switch to it](language-switching.instructions.md#where-a-switch-is-offered).
 - The credit is the owner's profile, so teachers control it, else their account id and a placeholder icon. Pangea's name and logo only for Pangea's own: an ugly credit beats giving Pangea a teacher's work.
 - A vocab word opens its card; another switches cards in one tap; any other tap only closes it.
 
@@ -56,7 +57,6 @@ A [discussion](../../../.github/.github/instructions/activities.instructions.md#
 - A status line: time waited since creation, and coursemates online; or, when the bot will take the last seat ([when](../../../.github/.github/instructions/open-activity-sessions.instructions.md)), a countdown to it.
 - Invite friends and Ping course participants lead, both filled; Play with Pangea Bot follows, quieter. Each device can ping once a minute, against spam.
 - Ping, Invite and the online count use the session's starting course, named on the page.
-- A "…" menu takes share's place, so inviting isn't mistaken for sharing, with the chat-list row's actions ([routing](routing.instructions.md#a-chats-header-actions)).
 
 ## When the activity can't be fetched
 

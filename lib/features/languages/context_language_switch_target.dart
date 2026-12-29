@@ -9,7 +9,7 @@ import 'package:fluffychat/widgets/matrix.dart';
 
 /// Wraps a content language chip with the tap-to-switch behavior every one
 /// shares (language-switching.instructions.md, point 1): the
-/// activity start page's info row, a previewed course's info chips, and a
+/// activity start page's credit row, a previewed course's info chips, and a
 /// running session's goal header. [builder] renders the chip itself and gets
 /// [canSwitch] so it can tint accordingly; this widget owns whether that's
 /// tappable and gives the whole thing a single accessible name — the

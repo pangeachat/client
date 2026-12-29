@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:matrix/matrix.dart';
 
-import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
@@ -57,10 +56,7 @@ class ObjectiveDetailsView extends StatefulWidget {
   State<ObjectiveDetailsView> createState() => _ObjectiveDetailsViewState();
 }
 
-// AnalyticsUpdater: the page has word chips a learner collects by tapping, and
-// is reached with no chat or other page under it to show the XP they earn.
-class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView>
-    with AnalyticsUpdater {
+class _ObjectiveDetailsViewState extends State<ObjectiveDetailsView> {
   late final CourseMissionsLoader _courses;
 
   @override

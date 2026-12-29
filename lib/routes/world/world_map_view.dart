@@ -40,7 +40,10 @@ import 'package:fluffychat/routes/world/exiting_large_markers_layer.dart';
 import 'package:fluffychat/routes/world/exiting_markers_layer.dart';
 import 'package:fluffychat/routes/world/large_markers_layer.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
+import 'package:fluffychat/routes/world/map_credits.dart';
 import 'package:fluffychat/routes/world/map_exit_tracker.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
 import 'package:fluffychat/routes/world/panel_card.dart';
 import 'package:fluffychat/routes/world/pin_semantics_layer.dart';
 import 'package:fluffychat/routes/world/stamp_word_web.dart';
@@ -66,9 +69,10 @@ import 'package:fluffychat/widgets/matrix.dart';
 /// The per-frame pin draw model resolved by [_WorldMapViewState._resolvePinRender]:
 /// the visible set and, for each *rendered* pin id, its tier / colour-state /
 /// pinged-badge / star tier. Only the pins the width-driven budget admits (the
-/// top-`N` by score, plus the reserved trail) get a tier here; the rest are not
-/// drawn (no clustering — world-map.instructions.md). Lets the build method read
-/// as composition (resolve the model, then lay out the marker layers).
+/// `N` the ranking picks, plus the reserved trail) get a tier here; the rest
+/// are not drawn (no clustering — world-map.instructions.md). Lets the build
+/// method read as composition (resolve the model, then lay out the marker
+/// layers).
 class _PinRenderer {
   final List<QuestActivityCard> visible;
   final Map<String, ActivityStarLevel> activityIdToStarLevel;
@@ -78,6 +82,9 @@ class _PinRenderer {
   /// Tier per rendered pin. A pin with no entry here fell outside the budget cap
   /// `N` this view and is not drawn (there is no cluster bubble to collapse into).
   final Map<String, PinTier> activityIdToTier;
+
+  /// The ranking's order of the drawn pins ([RankingResult.ordered]).
+  final List<String> rankedIds;
 
   /// The id of the focused activity (its detail panel is open), or null. The
   /// pin/card carrying this id draws a distinct focus ring at whatever tier it
@@ -97,6 +104,7 @@ class _PinRenderer {
     required this.activityIdToState,
     required this.activityIdToPingStatus,
     required this.activityIdToTier,
+    required this.rankedIds,
     required this.focusedId,
     this.nonStartableIds = const {},
   });
@@ -115,6 +123,14 @@ class _PinRenderer {
     final tier = activityIdToTier[c.activityId];
     return tier == PinTier.mid || tier == PinTier.small;
   }).toList();
+
+  /// Every rendered pin in keyboard and screen-reader order: cards, mid pins,
+  /// then dots ([keyboardPinOrder]).
+  List<QuestActivityCard> get keyboardOrder => keyboardPinOrder(
+    drawn: [...largeCards, ...nonLargeCards],
+    tierOf: activityIdToTier,
+    rankedIds: rankedIds,
+  );
 
   // Whether a rendered pin wears the completed stamp (world-map.instructions.md,
   // "Goal Progress").
@@ -224,6 +240,26 @@ class WorldMapView extends StatefulWidget {
   @visibleForTesting
   static bool activityHidesSearch(String? focusedActivityId) =>
       focusedActivityId != null;
+
+  /// The gap a card or mid pin keeps from the screen's edges and the side
+  /// overlays ([pinSafeArea]).
+  static const double pinSafeAreaMargin = 12.0;
+
+  /// Where a card or mid pin may sit, in the map's coordinates: a map of
+  /// [mapSize] inside the device's safe area ([padding]) and the left and
+  /// right overlays (the open panels, which the shell measures from inside
+  /// that safe area), inset by [pinSafeAreaMargin].
+  static Rect pinSafeArea({
+    required Size mapSize,
+    required EdgeInsets padding,
+    required double leftOverlayWidth,
+    required double rightOverlayWidth,
+  }) => Rect.fromLTRB(
+    padding.left + leftOverlayWidth,
+    padding.top,
+    mapSize.width - padding.right - rightOverlayWidth,
+    mapSize.height - padding.bottom,
+  ).deflate(pinSafeAreaMargin);
 
   @override
   State<WorldMapView> createState() => _WorldMapViewState();
@@ -547,80 +583,111 @@ class _WorldMapViewState extends State<WorldMapView>
         if (widget.controller.displayStateOf(c) != ActivityPinState.inProgress)
           c.activityId,
     };
+    // The live sessions, which keep their spot from lower-ranked cards when
+    // their own card does not fit and their mid pin will show
+    // ([placeLargeCards]).
+    final liveSessionIds = {
+      for (final c in visible)
+        if (widget.controller.displayStateOf(c).isLive) c.activityId,
+    };
 
-    // Large cards exist only where the width affords them (budget.large > 0). The
-    // placement pass fits the candidates' footprints to the screen (no overlap, no
-    // edge spill, not under a panel), focused-first — see world-map.instructions.md
-    // (pipeline step 4). When the large cap is zero the pass yields nothing.
-    // This whole render model only runs while the camera is settled (the
-    // isActivelyMoving guard above), so there is no live-gesture case to
-    // special-case here any more (#7245).
-    final placement = _placeLarge(
-      visible: visible,
-      candidates: ranking.ordered,
-      largeBudget: budget.large,
-      largeEligibleIds: largeEligibleIds,
+    // Split the drawn pins by the caps. Only the heavy candidates (the pins
+    // within the per-objective diversity cap) reach the two geometric passes;
+    // every other drawn pin is a dot (#10315).
+    //  - Large cards exist only where the width affords them (budget.large >
+    //    0). The placement pass fits the candidates' footprints to the screen
+    //    (no overlap, no edge spill, not under a panel or control, not over the
+    //    open pin or a higher-ranked live session left without a card where
+    //    the mid pass will place it),
+    //    focused-first — see world-map.instructions.md (pipeline step 4). When
+    //    the large cap is zero the pass yields nothing. This whole render model
+    //    only runs while the camera is settled (the isActivelyMoving guard
+    //    above), so there is no live-gesture case to special-case here any
+    //    more (#7245).
+    //  - Mid placement mirrors the large pass over the heavy candidates the
+    //    cards left, by score: a mid pin that would leave the safe area, sit
+    //    under a control or a placed large card, or sit on a higher-scored mid
+    //    pin is demoted to a small dot.
+    //  - Small takes the rest of the N-capped list, so an unfilled heavy slot
+    //    flows down to the dots rather than leaving a pin undrawn.
+    final tiers = ranking.splitTiers(
+      placeLarge: (candidates) => _placeLarge(
+        visible: visible,
+        candidates: candidates,
+        largeBudget: budget.large,
+        midBudget: budget.mid,
+        largeEligibleIds: largeEligibleIds,
+        liveSessionIds: liveSessionIds,
+      ).largeIds,
+      placeMid: (candidates, largeIds) => _placeMid(
+        visible: visible,
+        candidates: candidates,
+        midBudget: budget.mid,
+        largeIds: largeIds,
+      ).midIds,
     );
-
-    // Split the ordered list by the caps: large = what placement fit, then a
-    // geometric mid pass (purely by score — there is no live-session mid gate
-    // any more), then small takes the remainder of the N-capped list (so an
-    // unfilled large slot flows down to lighter tiers rather than crowding).
-    final largeIds = placement.largeIds.toSet();
-    final rest = ranking.ordered.where((id) => !largeIds.contains(id)).toList();
-    // Mid placement mirrors the large pass: a mid pin that would sit UNDER a
-    // placed large card, or ON a higher-scored mid pin, is demoted to a small
-    // dot — so mid pins never stack and never hide beneath a card
-    // (world-map.instructions.md, pipeline step 4).
-    final midPlacement = _placeMid(
-      visible: visible,
-      candidates: rest,
-      midBudget: budget.mid,
-      largeIds: largeIds,
-    );
-    final mediumIds = midPlacement.midIds;
-    final smallIds = rest.where((id) => !mediumIds.contains(id)).toSet();
 
     final render = _createPinRenderer(
       context: context,
       visible: visible,
       signals: signals,
-      largeIds: largeIds,
-      mediumIds: mediumIds,
-      smallIds: smallIds,
+      largeIds: tiers.largeIds,
+      mediumIds: tiers.midIds,
+      smallIds: tiers.smallIds,
+      rankedIds: ranking.ordered,
       focusedId: widget.controller.focusedActivityId,
     );
     _lastSettledRenderer = render;
     return render;
   }
 
-  /// Footprint-aware placement of the large cards (pipeline step 4): projects each
-  /// candidate to the screen via the live camera and keeps only those whose card
-  /// fits the visible safe area (viewport minus the left/right overlays, clear
-  /// of the course context bar) without
-  /// overlapping one already placed; the focused card is placed first. Falls back
-  /// to the static top-N (focused first) on the rare frame where the camera isn't
+  /// [WorldMapView.pinSafeArea] for the live camera. Throws when the camera
+  /// isn't laid out yet, like every camera read here.
+  Rect _pinSafeArea() => WorldMapView.pinSafeArea(
+    mapSize: widget.controller.mapController.camera.size,
+    padding: MediaQuery.paddingOf(context),
+    leftOverlayWidth: widget.controller.widget.pinLeftOverlayWidth,
+    rightOverlayWidth: widget.controller.widget.rightOverlayWidth,
+  );
+
+  /// What a card or mid pin keeps clear of inside [_pinSafeArea]: the course
+  /// context bar and every control drawn over the map ([MapPinObstacles]).
+  /// The controls are read from the last frame's layout. When one moves or
+  /// resizes after it, [MapPinObstacles] notices after that frame, and the
+  /// controller places the pins again once the controls settle
+  /// ([WorldMapController]).
+  List<Rect> _coveredRects() {
+    // The map fills this view, so the view's box is the camera's space.
+    // Before the view's first layout there is no box to read against.
+    final viewBox = context.findRenderObject();
+    return [
+      ?widget.controller.widget.courseBarRect,
+      if (viewBox is RenderBox && viewBox.hasSize)
+        ...MapPinObstacles.instance.rectsIn(viewBox),
+    ];
+  }
+
+  /// Footprint-aware placement of the large cards (pipeline step 4): projects
+  /// each candidate to the screen via the live camera and keeps only those
+  /// whose card fits the [_pinSafeArea], clear of the [_coveredRects] and of
+  /// the cards already placed; the focused card is placed first. Falls back to
+  /// the static top-N (focused first) on the rare frame where the camera isn't
   /// laid out yet. Yields nothing when [largeBudget] is zero (narrow width).
   PlacementResult _placeLarge({
     required List<QuestActivityCard> visible,
     required List<String> candidates,
     required int largeBudget,
+    required int midBudget,
     required Set<String> largeEligibleIds,
+    required Set<String> liveSessionIds,
   }) {
     final focusedId = widget.controller.focusedActivityId;
     final pointById = <String, LatLng>{
       for (final c in visible) c.activityId: ?c.point,
     };
+    final coveredRects = _coveredRects();
     try {
       final camera = widget.controller.mapController.camera;
-      final size = camera.size;
-      const margin = 12.0;
-      final safeArea = Rect.fromLTRB(
-        widget.controller.widget.leftOverlayWidth + margin,
-        margin,
-        size.width - widget.controller.widget.rightOverlayWidth - margin,
-        size.height - margin,
-      );
       return placeLargeCards(
         orderedCandidates: candidates,
         focusedId: focusedId,
@@ -632,11 +699,13 @@ class _WorldMapViewState extends State<WorldMapView>
           PinTier.large.dotWidth,
           PinTier.large.dotHeight(ActivityPinState.joinable),
         ),
-        safeArea: safeArea,
-        obstacleRects: [?widget.controller.widget.courseBarRect],
+        safeArea: _pinSafeArea(),
+        obstacleRects: coveredRects,
         largeBudget: largeBudget,
+        midBudget: midBudget,
         largeEligibleIds: largeEligibleIds,
         dismissedIds: widget.controller.dismissedLargeIds,
+        liveSessionIds: liveSessionIds,
       );
     } catch (_) {
       // Camera not laid out yet: static top-N (focused first), no fit test.
@@ -660,12 +729,13 @@ class _WorldMapViewState extends State<WorldMapView>
 
   /// Footprint-aware placement of the mid pins, the mirror of [_placeLarge]:
   /// projects each candidate's pin tip via the live camera and admits it as
-  /// `mid` only if its teardrop footprint overlaps neither a placed large card
-  /// (the [largeIds] footprints, drawn above) nor a higher-scored mid pin
-  /// already placed — otherwise it is demoted to a small dot. Falls back to the
-  /// static top-[midBudget] on the rare frame the camera isn't laid out yet (the
-  /// next settle re-places geometrically). See world-map.instructions.md
-  /// (pipeline step 4).
+  /// `mid` only if its teardrop footprint fits the [_pinSafeArea] and overlaps
+  /// none of the [_coveredRects], the placed large cards (the [largeIds]
+  /// footprints, drawn above) or a higher-scored mid pin already placed —
+  /// otherwise it is demoted to a small dot. Falls back to the static
+  /// top-[midBudget] on the rare frame the camera isn't laid out yet (the next
+  /// settle re-places geometrically). See world-map.instructions.md (pipeline
+  /// step 4).
   MidPlacementResult _placeMid({
     required List<QuestActivityCard> visible,
     required List<String> candidates,
@@ -676,6 +746,7 @@ class _WorldMapViewState extends State<WorldMapView>
     final pointById = <String, LatLng>{
       for (final c in visible) c.activityId: ?c.point,
     };
+    final coveredRects = _coveredRects();
     try {
       final camera = widget.controller.mapController.camera;
       Offset? offsetOf(String id) {
@@ -683,14 +754,16 @@ class _WorldMapViewState extends State<WorldMapView>
         return p == null ? null : camera.latLngToScreenOffset(p);
       }
 
-      // Placed large cards are obstacles: a mid pin whose head lands under one
-      // is demoted to a dot. The card box is anchored bottom-centre on its pin
-      // (topCenter marker), the same footprint the large pass reserves.
+      // The covered area and the placed large cards are obstacles: a mid pin
+      // whose head lands under one is demoted to a dot. The card box is
+      // anchored bottom-centre on its pin (topCenter marker), the same
+      // footprint the large pass reserves.
       final cardSize = Size(
         PinTier.large.dotWidth,
         PinTier.large.dotHeight(ActivityPinState.joinable),
       );
       final obstacles = <Rect>[
+        ...coveredRects,
         for (final id in largeIds)
           if (offsetOf(id) case final o?)
             Rect.fromLTWH(
@@ -705,6 +778,7 @@ class _WorldMapViewState extends State<WorldMapView>
         orderedCandidates: candidates,
         focusedId: widget.controller.focusedActivityId,
         screenOffsetOf: offsetOf,
+        safeArea: _pinSafeArea(),
         midBudget: midBudget,
         obstacleRects: obstacles,
       );
@@ -750,6 +824,12 @@ class _WorldMapViewState extends State<WorldMapView>
       // the pre-existing behavior now that course pins carry a real roleCount.
       isNewLearner: widget.controller.isNewLearner && widget.controller.isWorld,
       dismissedIds: widget.controller.dismissedLargeIds,
+      focusedId: widget.controller.focusedActivityId,
+      // Only a joined course's map has a Can-Do on show, and it is narrowed to
+      // that one Can-Do.
+      maxPerDiversityKey: heavyPinCapFor(
+        showsOneObjective: widget.controller.selectedMissionId != null,
+      ),
     );
   }
 
@@ -760,6 +840,7 @@ class _WorldMapViewState extends State<WorldMapView>
     required Set<String> largeIds,
     required Set<String> mediumIds,
     required Set<String> smallIds,
+    required List<String> rankedIds,
     required String? focusedId,
   }) {
     final Map<String, PinTier> tiers = {};
@@ -829,6 +910,7 @@ class _WorldMapViewState extends State<WorldMapView>
       activityIdToPingStatus: pings,
       activityIdToState: states,
       activityIdToTier: tiers,
+      rankedIds: rankedIds,
       focusedId: focusedId,
       nonStartableIds: nonStartableIds,
     );
@@ -1242,50 +1324,7 @@ class _WorldMapViewState extends State<WorldMapView>
                     bottom: FluffyThemes.isColumnMode(context)
                         ? 0.0
                         : _narrowBottomChromeInset,
-                    child: SafeArea(
-                      child: Stack(
-                        children: [
-                          // Background so attributions button
-                          // is visible in dark mode
-                          Positioned(
-                            left: PlatformInfos.isMobile ? 12 : 8,
-                            bottom: PlatformInfos.isMobile ? 12 : 8,
-                            child: Container(
-                              height: 32,
-                              width: 32,
-                              decoration: BoxDecoration(
-                                color: const Color.fromARGB(130, 135, 135, 135),
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                          ),
-                          // Pointer-only, like everything drawn in this
-                          // ExcludeSemantics'd subtree: the widget's internal
-                          // expand button is a focusable the exclusion hides
-                          // from AT but NOT from Tab order, and its bottom-left
-                          // position slotted it (invisibly focused) between the
-                          // pin layer's single stop and the search bar (2.4.7,
-                          // #8714 — the composed traversal test guards this).
-                          ExcludeFocus(
-                            child: RichAttributionWidget(
-                              // #7218: bottom-LEFT so the attribution and its expand popup don't
-                              // sit under the bottom-right zoom/World controls (where it was
-                              // covered and hard to read, especially in dark mode).
-                              alignment: AttributionAlignment.bottomLeft,
-                              // Each credit needs its link (#8603); a dead
-                              // onTap renders the credit without its target.
-                              attributions: [
-                                for (final credit in MapTiles.credits)
-                                  TextSourceAttribution(
-                                    credit.name,
-                                    onTap: () => launchUrlString(credit.url),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    child: const MapCredits(),
                   ),
                 ],
               ),
@@ -1312,7 +1351,9 @@ class _WorldMapViewState extends State<WorldMapView>
             // Tab reaches the controls before the map's single stop (#8810).
             child: FocusTraversalOrder(
               order: WorkspaceOrder.mapControls.focusOrder,
-              child: _MapZoomControls(controller: widget.controller),
+              child: MapPinObstacle(
+                child: _MapZoomControls(controller: widget.controller),
+              ),
             ),
           )
         : const SizedBox.shrink();
@@ -1393,7 +1434,7 @@ class _WorldMapViewState extends State<WorldMapView>
                   Positioned.fill(
                     child: PinSemanticsLayer(
                       mapController: widget.controller.mapController,
-                      cards: [...render.largeCards, ...render.nonLargeCards],
+                      cards: render.keyboardOrder,
                       stateOf: render.stateOf,
                       onTap: widget.controller.openActivity,
                       // Seat summary for live pins (#8753) — the same derivation the
@@ -1484,11 +1525,13 @@ class _WorldMapViewState extends State<WorldMapView>
                       valueListenable: MapContextController.notifier,
                       builder: (context, mapContext, _) =>
                           mapContext is CoursePreviewMapContext
-                          ? const CoursePreviewBanner()
+                          ? const MapPinObstacle(child: CoursePreviewBanner())
                           : const SizedBox.shrink(),
                     ),
-                    const FilteredNetworkNote(
-                      category: NetworkHostCategory.map,
+                    const MapPinObstacle(
+                      child: FilteredNetworkNote(
+                        category: NetworkHostCategory.map,
+                      ),
                     ),
                   ],
                 ),
@@ -1509,7 +1552,9 @@ class _WorldMapViewState extends State<WorldMapView>
               left: searchLeft,
               width: searchWidth,
               // Tab-ranked with its browse key: after the cluster, before the
-              // map's controls and stop (#8810).
+              // map's controls and stop (#8810). Its search box, filter row and
+              // whatever card or notice hangs under them each mark themselves
+              // as drawn over the map (#10319).
               child: FocusTraversalOrder(
                 order: WorkspaceOrder.mapChrome.focusOrder,
                 // Under a course PREVIEW the slot goes empty (#7826): world
@@ -1537,12 +1582,15 @@ class _WorldMapViewState extends State<WorldMapView>
                               widget.controller.emptyVerdict ==
                                   MapEmptyVerdict.none
                               ? const SizedBox.shrink()
-                              : WorldMapEmptyViewCard(
-                                  sortKey: WorkspaceOrder.mapChrome.sortKey,
-                                  verdict: widget.controller.emptyVerdict,
-                                  canZoomOut: widget.controller.canZoomOut,
-                                  onWidenSearch: widget.controller.widenFilters,
-                                  onZoomOut: widget.controller.resetToWorld,
+                              : MapPinObstacle(
+                                  child: WorldMapEmptyViewCard(
+                                    sortKey: WorkspaceOrder.mapChrome.sortKey,
+                                    verdict: widget.controller.emptyVerdict,
+                                    canZoomOut: widget.controller.canZoomOut,
+                                    onWidenSearch:
+                                        widget.controller.widenFilters,
+                                    onZoomOut: widget.controller.resetToWorld,
+                                  ),
                                 ),
                         )
                       : WorldMapView.activityHidesSearch(

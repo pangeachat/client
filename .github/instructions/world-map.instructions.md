@@ -32,7 +32,7 @@ This trades some joinable sessions out of view for a map that matches what the l
 
 ### Open sessions
 
-- A session shows as open to join while it has not started, has a free seat, and someone is in it. The presence test keeps abandoned rooms off the map. The start page uses the same test, so a green pin never leads to a page with no Join.
+- A session shows as open to join while it has not started, has a free seat, and someone in it can let a new member in. The presence test keeps abandoned rooms off the map. The start page uses the same test, so a green pin never leads to a page with no Join.
 - A learner sees open sessions in the courses they have joined and sessions they were invited to. Sessions in other courses are out of reach ([Future work](#future-work)).
 - Inside a course, only the sessions that course lists count, so a session of the same activity started in another of the learner's courses does not show. The listing is the whole test: a member who leaves the course leaves their session listed. A session the learner was invited to, or opened by link, is never scoped out.
 - Open sessions refresh within seconds of a change or a camera move. A session that fills leaves coursemates' maps and course pages without notifying anyone.
@@ -55,7 +55,7 @@ The visible map's width, the screen minus open panels, sets how many pins draw a
 - **Mid pin:** the state's icon, with the seat count while a session fills. An available activity shows its mode's icon. No label.
 - **Large card:** the activity's own [card](activities.instructions.md#activity-cards) on a tail pointing at its place, with its state as a frame and a pill, a title in the learner's display language, and an X.
 - Any activity can be a card except a finished one with nothing live. Live sessions score highest and take the cards first; the rest go to the best available activities, so a new learner never sees a map of bare dots.
-- Cards never overlap, run off the screen or sit under a panel, and mid pins never stack or hide under a card. One that does not fit drops to a lighter pin. Lighter pins draw under heavier ones.
+- Cards and mid pins stay on screen and clear of each other, the panels, and the map's own bars and buttons. One that does not fit drops to a lighter pin. Lighter pins draw under heavier ones.
 - Pins hold still while the camera moves and update when it settles.
 
 ### Pin state
@@ -113,7 +113,7 @@ One score ranks every activity. Score never hides or locks anything; it decides 
 - At most one of joinable and ongoing applies. The gap between them sets how far the map favours joining others over resuming.
 - The first-map term exists because a new learner alone cannot start an activity the bot cannot fill. It never applies in a course, whose author chose its activities.
 - Ratings only reorder. They show on the activity's page, not on pins.
-- Pins fill by score from the heaviest weight down. The cards are never all from one course or Can-Do, and when more activities tie for a card than there are cards, the cards rotate every few seconds.
+- Pins fill by score, heaviest weight first. Outside a joined course's map, no course or Can-Do takes every card. When more activities tie for a card than there are cards, the cards rotate every few seconds.
 - A few places are held for finished activities, so the trail is not crowded out.
 - A tapped pin takes a card from the lowest-scored one.
 - The weights are hand-set and tuned by watching the map; there is not yet the data to learn them.

@@ -10,8 +10,9 @@ import 'package:fluffychat/pangea/common/utils/self_describing_error.dart';
 /// none: a course never shows its quest in place of its own list
 /// (content-lifecycle, "Course spaces"; client#9828).
 ///
-/// A course admin is asked to confirm the course's quest, which then rebuilds
-/// the list ([questToConfirm]); meanwhile everyone else sees the error.
+/// A course admin is asked to confirm the course's quest, which then builds
+/// the list ([questToConfirm]), only for a course the server says has none.
+/// A list that exists is never built over from here (client#10346).
 class CourseListUnreadableException implements SelfDescribingError {
   const CourseListUnreadableException({
     required this.problem,
@@ -26,9 +27,9 @@ class CourseListUnreadableException implements SelfDescribingError {
   final String? roomId;
   final String questId;
 
-  /// The course's quest, for a course admin to confirm once the app is sure
-  /// the list is missing (the server has none either) or damaged, and the
-  /// quest is still in the CMS. Null otherwise: the page offers a retry.
+  /// The course's quest, for a course admin to confirm once the server has
+  /// said the course has no list ([CourseListOnServer.absent]) and the quest
+  /// is still in the CMS. Null otherwise: the page offers a retry.
   final QuestPlan? questToConfirm;
 
   CourseListUnreadableException withQuestToConfirm(QuestPlan quest) =>
@@ -39,8 +40,17 @@ class CourseListUnreadableException implements SelfDescribingError {
         questToConfirm: quest,
       );
 
+  /// The server has this course's list with nothing in it: a list that was
+  /// removed, which reads as one the app cannot use, never as no list.
+  CourseListUnreadableException get asEmptiedOnServer =>
+      CourseListUnreadableException(
+        problem: CourseListProblem.damaged,
+        roomId: roomId,
+        questId: questId,
+      );
+
   /// The line shown above the next step: a missing list may still be a wait,
-  /// until the server says it has none; a damaged one needs the admin.
+  /// until the server says it has none.
   String message(L10n l10n) => switch (problem) {
     CourseListProblem.missing when questToConfirm != null =>
       l10n.courseCanDoListMissing(CanDoTerm.singular),
@@ -50,11 +60,17 @@ class CourseListUnreadableException implements SelfDescribingError {
     CourseListProblem.damaged => l10n.courseCanDoListUnreadable(
       CanDoTerm.singular,
     ),
+    CourseListProblem.newerFormat => l10n.courseCanDoListNewerFormat(
+      CanDoTerm.singular,
+    ),
   };
 
-  /// A course its members cannot use is an error whatever the cause.
+  /// A course its members cannot use is an error whatever the cause, except
+  /// on a build older than the list: that is expected until the app updates.
   @override
-  SentryLevel? get reportLevel => SentryLevel.error;
+  SentryLevel? get reportLevel => problem == CourseListProblem.newerFormat
+      ? SentryLevel.warning
+      : SentryLevel.error;
 
   @override
   Map<String, dynamic> get reportData => {

@@ -95,7 +95,6 @@ class NotStartedSession extends StatefulWidget {
 class NotStartedSessionController extends State<NotStartedSession>
     implements ActivitySessionStateController {
   NotStartedSubPage _subPage = NotStartedSubPage.main;
-  final _goalsHandler = GoalsSubscriptionHandler();
   final _participants = AvailableParticipantsLoader();
   bool _openedJoinedSession = false;
 
@@ -135,14 +134,7 @@ class NotStartedSessionController extends State<NotStartedSession>
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _goalsHandler.init(widget.course?.id, context, setState, () => mounted);
-  }
-
-  @override
   void dispose() {
-    _goalsHandler.cancel();
     _participants.dispose();
     _playLevelAnswer?.complete(null);
     // The page's bar is already built by now, and can't rebuild until after.
@@ -204,18 +196,13 @@ class NotStartedSessionController extends State<NotStartedSession>
   void selectRole(String id) {}
 
   @override
-  bool showStarsCard(String id) => true;
+  bool showStarsCard(String id) => false;
 
   @override
   double get roleCardOpacity => 0.7;
 
   @override
-  Set<String> completedGoalIdsForRole(String id) => _goalsHandler.scan(
-    id,
-    Matrix.of(context).client,
-    activityId: widget.activityId,
-    activity: widget.activity,
-  );
+  Set<String> completedGoalIdsForRole(String id) => {};
 
   @override
   bool get showRoleCards =>

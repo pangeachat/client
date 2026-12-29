@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
 import 'package:fluffychat/routes/world/world_map_filter.dart';
 import 'package:fluffychat/routes/world/world_map_filter_bar.dart';
 import 'package:fluffychat/routes/world/world_map_mobile_filters.dart';
@@ -139,5 +141,63 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(WorldMapFilterBar), findsNothing);
     expect(find.byTooltip('Show filters'), findsOneWidget);
+  });
+
+  // #10319: the row is drawn over the map, so the map's cards and mid pins keep
+  // clear of the button and of the open pills' window, and not of the room
+  // left of the closed button.
+  group('over the map', () {
+    bool isMarked(WidgetTester tester, Offset point) => MapPinObstacles.instance
+        .rectsIn(tester.renderObject<RenderBox>(find.byType(Scaffold)))
+        .any((rect) => rect.contains(point));
+
+    testWidgets('closed, only the button is marked', (tester) async {
+      await pump(tester);
+      final button = tester.getRect(find.byTooltip('Show filters'));
+      expect(isMarked(tester, button.center), isTrue, reason: 'the button');
+      expect(
+        isMarked(tester, Offset(button.left - 20, button.center.dy)),
+        isFalse,
+        reason: 'the room left of the button shows the map',
+      );
+    });
+
+    testWidgets('open, the window the pills slide through is marked too', (
+      tester,
+    ) async {
+      await pump(tester);
+      await tester.tap(find.byTooltip('Show filters'));
+      await tester.pumpAndSettle();
+      final button = tester.getRect(find.byTooltip('Hide filters'));
+      expect(isMarked(tester, button.center), isTrue, reason: 'the button');
+      // The window takes every tap while it is open, chips or not.
+      expect(
+        isMarked(tester, Offset(button.left - 20, button.center.dy)),
+        isTrue,
+      );
+      expect(isMarked(tester, Offset(10, button.center.dy)), isTrue);
+    });
+
+    // The window and the button are both marked, and the window comes and goes
+    // before the button in the row.
+    testWidgets('the button keeps keyboard focus as the pills open and close', (
+      tester,
+    ) async {
+      await pump(tester);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      final focused = FocusManager.instance.primaryFocus!;
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pumpAndSettle();
+      expect(find.byType(WorldMapFilterBar), findsOneWidget);
+      expect(FocusManager.instance.primaryFocus, same(focused));
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pumpAndSettle();
+      expect(find.byType(WorldMapFilterBar), findsNothing);
+      expect(FocusManager.instance.primaryFocus, same(focused));
+      expect(focused.hasPrimaryFocus, isTrue);
+    });
   });
 }

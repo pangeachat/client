@@ -11,9 +11,13 @@ import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
+import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_vocab_widget.dart';
+import 'package:fluffychat/routes/chat/events/tokens/underline_text_widget.dart';
+import 'package:fluffychat/routes/chat/gain_points_animation.dart';
 import 'package:fluffychat/widgets/matrix.dart';
+import 'fake_pangea_controller.dart';
 import 'get_test_client.dart';
 import 'word_card_test_matrix.dart';
 
@@ -76,11 +80,21 @@ void main() {
 
   /// English throughout — one locale per isolate, or a second set of delegates
   /// loads asynchronously and leaves the subtree empty for the pumped frames.
-  Future<void> pumpVocab(WidgetTester tester) async {
+  Future<void> pumpVocab(
+    WidgetTester tester, {
+    bool plain = false,
+    bool wordsAreNew = false,
+  }) async {
     await tester.pumpWidget(
       WordCardTestMatrix(
         clients: [client],
         store: store,
+        wordsAreNew: wordsAreNew,
+        userController: !wordsAreNew
+            ? null
+            : FakePangeaController(
+                userL2: LanguageModel(langCode: 'es', displayName: 'Spanish'),
+              ).userController,
         child: MaterialApp(
           locale: const Locale('en'),
           localizationsDelegates: L10n.localizationsDelegates,
@@ -93,6 +107,7 @@ void main() {
               activityLangCode: 'es',
               usedVocab: null,
               roomId: null,
+              plain: plain,
             ),
           ),
         ),
@@ -144,6 +159,50 @@ void main() {
 
   bool cardIsOpen(Vocab v) =>
       MatrixState.pAnyState.isOverlayOpen(overlayKey: overlayKeyFor(v));
+
+  testWidgets('plain: no heading, no underline on the open word, and a tap '
+      'still opens its card', (tester) async {
+    await pumpVocab(tester, plain: true);
+    expect(find.text('Suggested vocab'), findsNothing);
+
+    await tester.tap(find.text(vocab.first.lemma, findRichText: true));
+    await tester.pump();
+    await tester.pump();
+    expect(cardIsOpen(vocab.first), isTrue);
+    for (final word in tester.widgetList<UnderlineText>(
+      find.descendant(
+        of: find.byType(ActivityVocabWidget),
+        matching: find.byType(UnderlineText),
+      ),
+    )) {
+      expect(word.underlineColor, isNull);
+    }
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('collecting a new word shows its XP, and a second tap shows '
+      'none', (tester) async {
+    // On a Can-Do's page the word was collected and its XP recorded with no
+    // animation, because only some pages listened for it. Nothing here listens.
+    await pumpVocab(tester, wordsAreNew: true);
+
+    await tester.tap(find.text(vocab.first.lemma, findRichText: true));
+    await tester.pump();
+    await tester.pump();
+    expect(find.byType(PointsGainedAnimation), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 2100));
+    await tester.pump();
+    expect(find.byType(PointsGainedAnimation), findsNothing);
+
+    MatrixState.pAnyState.closeOverlay(overlayKeyFor(vocab.first));
+    await tester.pump();
+    await tester.tap(find.text(vocab.first.lemma, findRichText: true));
+    await tester.pump();
+    await tester.pump();
+    expect(cardIsOpen(vocab.first), isTrue);
+    expect(find.byType(PointsGainedAnimation), findsNothing);
+    await tester.pump(const Duration(seconds: 1));
+  });
 
   testWidgets('selecting the same chip twice opens then closes its card', (
     tester,

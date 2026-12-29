@@ -8,6 +8,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/navigation/room_close_location.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/popup_menu_keyboard_focus.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/chat_details/delete_room_extension.dart';
 import 'package:fluffychat/routes/chat/chat_details/invite/pangea_invitation_selection.dart';
@@ -208,25 +209,25 @@ class ChatDetailsButtonRowState extends State<ChatDetailsButtonRow> {
                 }
 
                 return Expanded(
-                  child: PopupMenuButton(
+                  child: PopupMenuButton<ButtonDetails>(
                     useRootNavigator: true,
                     itemBuilder: (context) {
-                      return otherButtons
-                          .map(
-                            (button) => PopupMenuItem(
-                              value: button,
-                              onTap: button.enabled ? button.onPressed : null,
-                              enabled: button.enabled,
-                              child: Row(
-                                children: [
-                                  button.icon,
-                                  const SizedBox(width: 8),
-                                  Text(button.title),
-                                ],
-                              ),
+                      return <PopupMenuEntry<ButtonDetails>>[
+                        const PopupMenuKeyboardFocus(),
+                        for (final button in otherButtons)
+                          PopupMenuItem(
+                            value: button,
+                            onTap: button.enabled ? button.onPressed : null,
+                            enabled: button.enabled,
+                            child: Row(
+                              children: [
+                                button.icon,
+                                const SizedBox(width: 8),
+                                Text(button.title),
+                              ],
                             ),
-                          )
-                          .toList();
+                          ),
+                      ];
                     },
                     child: RoomDetailsButton(
                       mini: mini,

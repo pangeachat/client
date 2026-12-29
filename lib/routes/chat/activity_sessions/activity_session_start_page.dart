@@ -18,7 +18,6 @@ import 'package:fluffychat/features/activity_sessions/activity_session_preview_r
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/analytics/xp_values.dart';
-import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
 import 'package:fluffychat/features/navigation/panel_focus.dart';
 import 'package:fluffychat/features/navigation/panel_token.dart';
@@ -133,11 +132,7 @@ class ActivitySessionStartPage extends StatefulWidget {
   ActivitySessionStartState createState() => ActivitySessionStartState();
 }
 
-// AnalyticsUpdater: this page is reachable from the world map with no chat
-// open, so it must host its own XP/growth listeners for the collectable
-// vocab chips (#8613).
-class ActivitySessionStartState extends State<ActivitySessionStartPage>
-    with AnalyticsUpdater {
+class ActivitySessionStartState extends State<ActivitySessionStartPage> {
   bool loading = true;
 
   /// Set while the start is a step in (the level choice): the top-left back
@@ -322,6 +317,23 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage>
     // selection with no id change, and narrow layouts publish no focus token
     // that would otherwise re-ask.
     _maybeStartStartPageTutorials();
+  }
+
+  /// A page taken out of the tree is cut off from its ancestors while
+  /// [mounted] still says true, so it stops hearing the map's reads until it
+  /// is put back.
+  @override
+  void deactivate() {
+    DiscoveredSessionsCache.instance.removeListener(
+      _onDiscoveredSessionsChanged,
+    );
+    super.deactivate();
+  }
+
+  @override
+  void activate() {
+    super.activate();
+    DiscoveredSessionsCache.instance.addListener(_onDiscoveredSessionsChanged);
   }
 
   @override

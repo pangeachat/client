@@ -7,6 +7,7 @@ import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/can_do_term.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_ui_controller.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/offline_practice_note.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/percent_marker_bar.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_xp.dart';
@@ -47,6 +48,9 @@ class CompletedAnalyticsPracticeExercisesView extends StatelessWidget {
 
     final bool accuracyAchievement = accuracy == 100;
     final bool timeAchievement = elapsedSeconds <= 60;
+    final earnedXpAnchor = MatrixState.pAnyState.layerLinkAndKey(
+      AnalyticsPracticeUiController.earnedXpTargetId(session.type),
+    );
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 16, right: 16, left: 16),
@@ -74,7 +78,12 @@ class CompletedAnalyticsPracticeExercisesView extends StatelessWidget {
                 );
               },
             ),
-            _EarnedXp(earnedXp),
+            // Where the finishing bonuses' XP animation plays.
+            CompositedTransformTarget(
+              key: earnedXpAnchor.key,
+              link: earnedXpAnchor.link,
+              child: _EarnedXp(earnedXp),
+            ),
             StatCard(
               icon: Icons.my_location,
               text: "${L10n.of(context).accuracy}: $accuracy%",

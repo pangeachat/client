@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-27 12:49:46.300792",
+    "@@last_modified": "2026-12-29 12:25:09.416627",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -9856,11 +9856,6 @@
     "courseSectionLearning": "Učenje",
     "showMore": "Prikaži više",
     "showLess": "Prikaži manje",
-    "countNewMessages": "{count, plural, =1{1 nova poruka} other{{count} nove poruke}}",
-    "markAllRead": "Označi sve pročitano",
-    "usersAreTryingToJoinCourse": "Korisnici se pokušavaju pridružiti vašem tečaju",
-    "denyAllUsers": "Odbij sve korisnike",
-    "denyAllKnocksDescription": "Ovi će korisnici biti odbijeni s tečaja. Mogu se pokušati ponovno pridružiti u bilo kojem trenutku.",
     "courseNameHint": "Naziv tečaja",
     "typeCourseCodeToConfirm": "Za potvrdu, upišite kod tečaja {code} ispod.",
     "typeCourseNameToConfirm": "Za potvrdu, upišite naziv tečaja {name} ispod.",
@@ -10275,8 +10270,6 @@
     "emptyCoursePlan": "Ovaj tečaj još nema aktivnosti",
     "practiceChooseAType": "Odaberite vrstu vježbe za početak",
     "protectedUnavailable": "Ovo trenutno nije dostupno, pokušajte ponovno kasnije.",
-    "protectedAskedToManage": "Vaš je učitelj zatražio upravljanje vašim računom u {course}",
-    "protectedDeclineLeaves": "Ako odbijete, napustit ćete {course}.",
     "managedByCourse": "Upravlja {course}",
     "graduatedTitle": "Diplomirao/la",
     "sessionFinished": "Prekasno! Ova je aktivnost završila.",
@@ -10526,5 +10519,16 @@
     "emailLoadErrorBody": "Provjerite vezu i pokušajte ponovno.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne ispravlja niti prevodi samo vašu poruku. Nudi vam opcije. Neke su točne, neke netočne, a ponekad je više njih točno.",
     "translatingLabel": "Prevođenje…",
-    "missionConversation": "Razgovor"
+    "missionConversation": "Razgovor",
+    "contentByCreator": "Od {name}",
+    "turnPhoneUpright": "Okrenite telefon uspravno za korištenje Pangea Chata",
+    "protectedNowManages": "{course} sada upravlja vašim računom",
+    "protectedNowManagesWho": "{teacher} je ovo učinio zaštićenim tečajem. Njegovi nastavnici odlučuju što možete raditi izvan tečaja i samo vas oni mogu diplomirati.",
+    "protectedAlsoManagedBy": "Vašim računom također upravlja {courses}. Tamo gdje se njihove postavke razlikuju, primjenjuje se stroža.",
+    "reviewRequest": "Pregledaj",
+    "lockedItemLabel": "{name}, zaključano",
+    "welcomeSlideOfCount": "Slajd {index} od {count}",
+    "welcomePauseSlides": "Pauziraj slajdove",
+    "welcomePlaySlides": "Pokreni slajdove",
+    "courseCanDoListNewerFormat": "Popis {canDo} ovog tečaja spremljen je novijom verzijom aplikacije. Ažurirajte aplikaciju da biste ga vidjeli."
 }

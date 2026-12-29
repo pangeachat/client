@@ -643,9 +643,9 @@ class QuestObjectivesLoader {
   /// never its quest's (client#9828). A joined course's missing list may
   /// still be on its way in sync, as a plan can be ([_awaitCoursePlan]), so
   /// the page loads for up to [courseListArrivalWait] the first time; its
-  /// arrival reloads the page ([_reloadOnCourseMissionsChange]). A damaged
-  /// list, a preview's, and a list already waited for show at once
-  /// ([_settleUnreadableCourseList]).
+  /// arrival reloads the page ([_reloadOnCourseMissionsChange]). A list the
+  /// app cannot read, a preview's, and a list already waited for show at
+  /// once ([_settleUnreadableCourseList]).
   void _onUnreadableCourseList(
     CourseListUnreadableException error, {
     required Room? joinedCourse,
@@ -664,46 +664,66 @@ class QuestObjectivesLoader {
     });
   }
 
-  /// Reports [error] and shows it. For a joined course's admin it first makes
-  /// sure: a missing list is asked of the server directly, since the synced
-  /// state can lag ([_serverHasNoCourseList]), and the quest is looked up. A
-  /// list confirmed missing, or a damaged one, then asks the admin to confirm
-  /// the quest, which rebuilds the list (Will, pangeachat/.github#1130); a
-  /// quest the CMS no longer has shows the missing-course state, whose "Add a
-  /// course plan" sets another. Anything less certain keeps the retry. The
-  /// app never writes the list without the admin.
+  /// Reports [error] and shows it. Only a list the server says is absent
+  /// ([CourseListOnServer.absent]) goes further: its admin is asked to
+  /// confirm the course's quest, which builds the list (Will,
+  /// pangeachat/.github#1130), and a quest the CMS no longer has shows the
+  /// missing-course state, whose "Add a course plan" sets another. A list
+  /// that exists, readable here or not, is never offered a rebuild, and
+  /// anything not confirmed keeps the retry (client#10346). The app never
+  /// writes the list without the admin.
   Future<void> _settleUnreadableCourseList(
     CourseListUnreadableException error,
     Room? joinedCourse,
     int loadGen,
   ) async {
     if (_disposed || loadGen != _loadGeneration) return;
-    void report() => ErrorHandler.logErrorOnce(
-      key: error.reportKey,
-      e: error,
-      s: StackTrace.current,
-      data: const {},
-    );
+    void report(CourseListUnreadableException shown) =>
+        ErrorHandler.logErrorOnce(
+          key: shown.reportKey,
+          e: shown,
+          s: StackTrace.current,
+          data: const {},
+        );
     _rebuildSettled = true;
-    if (joinedCourse == null || !joinedCourse.isRoomAdmin) {
-      report();
+    if (joinedCourse == null ||
+        !joinedCourse.isRoomAdmin ||
+        error.problem != CourseListProblem.missing) {
+      report(error);
       _updateQuest(AsyncError(error), loadGen);
       return;
     }
     // The admin's page keeps loading while it makes sure.
     _updateQuest(AsyncLoading(), loadGen);
-    if (error.problem == CourseListProblem.missing) {
-      final none = await _serverHasNoCourseList(joinedCourse);
-      if (_disposed || loadGen != _loadGeneration) return;
-      if (none != true) {
-        // A list the sync missed was reported as that; only a server that
-        // could not be asked leaves this one standing.
-        if (none == null) report();
+    final onServer = await joinedCourse.courseListOnServer(
+      wait: courseListServerReadWait,
+    );
+    if (_disposed || loadGen != _loadGeneration) return;
+    switch (onServer) {
+      case CourseListOnServer.absent:
+        break;
+      case CourseListOnServer.present:
+        // The sync missed it; its arrival reloads the page.
+        ErrorHandler.logErrorOnce(
+          key: 'course-list-not-synced:${joinedCourse.id}',
+          e: const CourseListNotSyncedException(),
+          s: StackTrace.current,
+          data: {'room_id': joinedCourse.id},
+        );
         _updateQuest(AsyncError(error), loadGen);
         return;
-      }
+      case CourseListOnServer.emptied:
+        final emptied = error.asEmptiedOnServer;
+        report(emptied);
+        _updateQuest(AsyncError(emptied), loadGen);
+        return;
+      case CourseListOnServer.unknown:
+        // The failed ask was reported where it failed.
+        report(error);
+        _updateQuest(AsyncError(error), loadGen);
+        return;
     }
-    report();
+    report(error);
     final quest = await QuestRepo.quest(error.questId);
     if (_disposed || loadGen != _loadGeneration) return;
     switch (quest) {
@@ -714,43 +734,6 @@ class QuestObjectivesLoader {
       case ErrorResult():
         // The repo reported it; the retry asks again.
         _updateQuest(AsyncError(error), loadGen);
-    }
-  }
-
-  /// Whether the server, asked directly, has no Can-Do list for [course]
-  /// either: the retry that makes a missing list certain before its admin is
-  /// asked to restore it. False when the server has one the sync has not
-  /// delivered, null when it could not be asked in
-  /// [courseListServerReadWait]; both are reported, and the page keeps its
-  /// retry.
-  Future<bool?> _serverHasNoCourseList(Room course) async {
-    try {
-      final content = await client
-          .getRoomStateWithKey(course.id, PangeaEventTypes.courseMissions, '')
-          .timeout(courseListServerReadWait);
-      if (content.isEmpty) return true;
-      ErrorHandler.logErrorOnce(
-        key: 'course-list-not-synced:${course.id}',
-        e: const CourseListNotSyncedException(),
-        s: StackTrace.current,
-        data: {'room_id': course.id},
-      );
-      return false;
-    } on MatrixException catch (e, s) {
-      if (e.error == MatrixError.M_NOT_FOUND) return true;
-      ErrorHandler.logError(e: e, s: s, data: {'room_id': course.id});
-      return null;
-    } on TimeoutException catch (e, s) {
-      ErrorHandler.logError(
-        e: e,
-        s: s,
-        data: {'room_id': course.id},
-        level: SentryLevel.warning,
-      );
-      return null;
-    } catch (e, s) {
-      ErrorHandler.logError(e: e, s: s, data: {'room_id': course.id});
-      return null;
     }
   }
 

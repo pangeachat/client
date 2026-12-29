@@ -35,7 +35,7 @@ An admin chooses who can join in one "Who can join?" sheet, on the create-course
 A learner asks from the public course preview ([course-preview](course-preview.instructions.md)) or the public room sheet or dialog. A dialog confirms the request, and they wait for an admin. An admin sees the request in three places:
 
 - **Knock badge**: a red add-person mark on the course's avatar in the nav rail, the course list and the mobile course shortcut, until the request is answered. Red because a waiting person needs attention; an add-person mark because a request is not an error.
-- **Join-request card** at the top of the course page: each person asking, with Approve to admit them there, and one action that denies them all. Marking the course read leaves it alone, because a request is a decision.
+- **Catch up** at the top of the course page: a [row](attention-badges.instructions.md#catch-up) for each person asking, with Approve to admit them. Their picture's menu denies one. Marking the course read leaves it alone, because a request is a decision.
 - **Participants page**: people asking come last, marked as knocking ([course-participants](course-participants.instructions.md)).
 
 Admins ask for a student's analytics the same way.

@@ -110,8 +110,8 @@ void main() {
           questId: 'quest-1',
         );
 
-    testWidgets('a damaged list whose quest could not be read offers an admin '
-        'a retry, and never a new course plan', (tester) async {
+    testWidgets('a damaged list offers an admin a retry, and never a new '
+        'course plan or a rebuild', (tester) async {
       var retries = 0;
       await pump(
         tester,
@@ -192,33 +192,82 @@ void main() {
       sequence: [],
     );
 
-    for (final (problem, message) in [
-      (CourseListProblem.missing, "This course has no Can-Do list."),
-      (CourseListProblem.damaged, "This course's Can-Do list can't be read."),
+    testWidgets('a list the server says is missing asks an admin to confirm '
+        'the quest by name', (tester) async {
+      final confirmed = <QuestPlan>[];
+      await pump(
+        tester,
+        QuestLoadErrorView(
+          unreadable(CourseListProblem.missing).withQuestToConfirm(quest),
+          showAddCourse: true,
+          onRetry: () {},
+          onConfirmQuest: confirmed.add,
+        ),
+      );
+
+      expect(find.text('This course has no Can-Do list.'), findsOneWidget);
+      expect(
+        find.text("Set it up from this course's plan, “Cafe Spanish”?"),
+        findsOneWidget,
+      );
+      expect(find.text('Add a course plan'), findsNothing);
+      expect(find.text('Try again'), findsNothing);
+      await tester.tap(find.text('Use this course plan'));
+      expect(confirmed.single.id, 'quest-1');
+    });
+
+    // A list that exists is never offered a rebuild, whatever the error
+    // carries (client#10346).
+    for (final problem in [
+      CourseListProblem.damaged,
+      CourseListProblem.newerFormat,
     ]) {
-      testWidgets('a ${problem.name} list the app is sure of asks an admin to '
-          'confirm the quest by name', (tester) async {
-        final confirmed = <QuestPlan>[];
+      testWidgets('a ${problem.name} list never offers an admin a rebuild, '
+          'even with a quest to confirm', (tester) async {
         await pump(
           tester,
           QuestLoadErrorView(
             unreadable(problem).withQuestToConfirm(quest),
             showAddCourse: true,
             onRetry: () {},
-            onConfirmQuest: confirmed.add,
+            onConfirmQuest: (_) {},
           ),
         );
 
-        expect(find.text(message), findsOneWidget);
-        expect(
-          find.text("Set it up from this course's plan, “Cafe Spanish”?"),
-          findsOneWidget,
-        );
-        expect(find.text('Add a course plan'), findsNothing);
-        expect(find.text('Try again'), findsNothing);
-        await tester.tap(find.text('Use this course plan'));
-        expect(confirmed.single.id, 'quest-1');
+        expect(find.text('Use this course plan'), findsNothing);
+        expect(find.text('This course has no Can-Do list.'), findsNothing);
+        expect(find.text('Try again'), findsOneWidget);
       });
+    }
+
+    for (final admin in [true, false]) {
+      testWidgets(
+        'a list in a newer format tells ${admin ? 'an admin' : 'a '
+                  'member'} to update the app, with no button that writes',
+        (tester) async {
+          await pump(
+            tester,
+            QuestLoadErrorView(
+              unreadable(CourseListProblem.newerFormat),
+              showAddCourse: admin,
+              onRetry: () {},
+              onConfirmQuest: (_) {},
+            ),
+          );
+
+          expect(
+            find.textContaining(
+              "This course's Can-Do list was saved with a newer version of the "
+              'app. Update the app to see it.',
+              findRichText: true,
+            ),
+            findsOneWidget,
+          );
+          expect(find.text('Use this course plan'), findsNothing);
+          expect(find.text('Add a course plan'), findsNothing);
+          expect(find.text('Ask your teacher for a new course.'), findsNothing);
+        },
+      );
     }
 
     testWidgets("a member never sees the confirm step: a missing list stays "

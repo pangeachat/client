@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-27 12:49:49.977552",
+    "@@last_modified": "2026-12-29 12:25:14.423820",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -9935,11 +9935,6 @@
     "courseSectionLearning": "Inlärning",
     "showMore": "Visa mer",
     "showLess": "Visa mindre",
-    "countNewMessages": "{count, plural, =1{1 nytt meddelande} other{{count} nya meddelanden}}",
-    "markAllRead": "Markera alla som lästa",
-    "usersAreTryingToJoinCourse": "Användare försöker gå med i din kurs",
-    "denyAllUsers": "Neka alla användare",
-    "denyAllKnocksDescription": "Dessa användare kommer att avvisas från kursen. De kan försöka gå med igen när som helst.",
     "courseNameHint": "Kursnamn",
     "typeCourseCodeToConfirm": "För att bekräfta, skriv in kurskoden {code} nedan.",
     "typeCourseNameToConfirm": "För att bekräfta, skriv in kursnamnet {name} nedan.",
@@ -10354,8 +10349,6 @@
     "emptyCoursePlan": "Den här kursen har inga aktiviteter än",
     "practiceChooseAType": "Välj en övningstyp att börja med",
     "protectedUnavailable": "Det här är inte tillgängligt just nu, försök igen senare.",
-    "protectedAskedToManage": "Din lärare bad om att få hantera ditt konto i {course}",
-    "protectedDeclineLeaves": "Om du tackar nej lämnar du {course}.",
     "managedByCourse": "Hanteras av {course}",
     "graduatedTitle": "Utexaminerad",
     "sessionFinished": "För sent! Den här aktiviteten är avslutad.",
@@ -10605,5 +10598,16 @@
     "emailLoadErrorBody": "Kontrollera din anslutning och försök igen.",
     "writingAssistanceChoicesDescription": "Pangea Chat korrigerar eller översätter inte bara ditt meddelande. Det ger dig val. Vissa är rätt och vissa är fel, och ibland är mer än ett rätt.",
     "translatingLabel": "Översätter…",
-    "missionConversation": "Konversation"
+    "missionConversation": "Konversation",
+    "contentByCreator": "Av {name}",
+    "turnPhoneUpright": "Vänd telefonen upprätt för att använda Pangea Chat",
+    "protectedNowManages": "{course} hanterar nu ditt konto",
+    "protectedNowManagesWho": "{teacher} gjorde det till en skyddad kurs. Dess lärare bestämmer vad du kan göra utanför kursen, och bara de kan låta dig ta examen.",
+    "protectedAlsoManagedBy": "Ditt konto hanteras också av {courses}. Där deras inställningar skiljer sig åt, gäller den strängaste.",
+    "reviewRequest": "Granska",
+    "lockedItemLabel": "{name}, låst",
+    "welcomeSlideOfCount": "Bild {index} av {count}",
+    "welcomePauseSlides": "Pausa bilder",
+    "welcomePlaySlides": "Spela upp bilder",
+    "courseCanDoListNewerFormat": "Den här kursens {canDo}-lista sparades med en nyare version av appen. Uppdatera appen för att se den."
 }

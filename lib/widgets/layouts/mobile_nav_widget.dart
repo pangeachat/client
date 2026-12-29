@@ -10,6 +10,7 @@ import 'package:fluffychat/features/tutorials/tutorial_target.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target_ids.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/pangea_icon_button.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details_content.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
 import 'package:fluffychat/widgets/layouts/cavity_controls.dart';
@@ -146,7 +147,8 @@ class MobileNavWidget extends StatefulWidget {
   /// Rendered directly above the rounded box (outside it, small gap), riding
   /// the widget's expansion for free — the floating search bar's slot
   /// (routing.instructions.md → Single-column search bar). Null renders
-  /// nothing.
+  /// nothing. It marks its own drawn parts as drawn over the map
+  /// ([MapPinObstacle]); this widget marks only the rounded box (#10319).
   final Widget? topAttachment;
 
   /// When non-null, a dismissal gesture — dragging the sheet fully down (and,
@@ -885,248 +887,258 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                   widget.topAttachment!,
                   const SizedBox(height: 8.0),
                 ],
-                Material(
-                  color: theme.colorScheme.surface,
-                  elevation: 4,
-                  shadowColor: Colors.black26,
-                  borderRadius: BorderRadius.circular(AppConfig.borderRadius),
-                  clipBehavior: Clip.antiAlias,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(
-                        AppConfig.borderRadius,
+                // The sheet and the rail are drawn over the map at the height
+                // they are drawn, so its cards and mid pins keep clear of
+                // them. Whatever rides above marks its own drawn parts: the
+                // room around those shows the map and lets taps through.
+                MapPinObstacle(
+                  child: Material(
+                    color: theme.colorScheme.surface,
+                    elevation: 4,
+                    shadowColor: Colors.black26,
+                    borderRadius: BorderRadius.circular(AppConfig.borderRadius),
+                    clipBehavior: Clip.antiAlias,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(
+                          AppConfig.borderRadius,
+                        ),
+                        border: Border.all(
+                          color: theme.colorScheme.outlineVariant,
+                          width: 1,
+                        ),
                       ),
-                      border: Border.all(
-                        color: theme.colorScheme.outlineVariant,
-                        width: 1,
-                      ),
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (widget.cavityChild != null)
-                          // Only `baseCavityPx` (the rest/drag height) drives
-                          // the tween, so section snaps still animate. The
-                          // keyboard inset is subtracted from the ANIMATED
-                          // value inside the builder with a plain SizedBox —
-                          // instant, in lockstep with the Scaffold's keyboard
-                          // lift — so the widget's top never jumps up and
-                          // readjusts when the keyboard opens (#7754).
-                          TweenAnimationBuilder<double>(
-                            // A sheet that has just been given
-                            // something to show rises from nothing
-                            // (begin is read on the first build only), a
-                            // finger moves it with no easing, and a settle
-                            // decelerates into its rest height.
-                            duration: _dragging
-                                ? Duration.zero
-                                : _animationDuration,
-                            curve: Curves.easeOutCubic,
-                            tween: Tween<double>(begin: 0.0, end: baseCavityPx),
-                            child: _NavCavity(
-                              onHandleTap: _toggleHandle,
-                              // A tap anywhere on the sheet (not claimed by an
-                              // inner button) expands to full: at a course peek
-                              // (#7609), and — for [tapBodyExpands], the activity
-                              // plan — at its minimized rest, since that view is
-                              // header + info + CTA with no content to interact
-                              // with. Null once full so content taps pass through.
-                              onBodyTap:
-                                  (widget.cavityDefaultsToPeek &&
-                                          _restState ==
-                                              NavCavityHeight.collapsed) ||
-                                      (widget.tapBodyExpands &&
-                                          _restState == NavCavityHeight.half)
-                                  ? () => _openAt(NavCavityHeight.full)
-                                  : null,
-                              onDragStart: _onDragStart,
-                              onDragUpdate: _onDragUpdate,
-                              onDragEnd: _onDragEnd,
-                              // Watches the hosted surface for a focused text
-                              // input (#8072). Focusable itself only as an
-                              // ancestor — it never takes focus or a traversal
-                              // stop of its own.
-                              child: Focus(
-                                canRequestFocus: false,
-                                skipTraversal: true,
-                                onFocusChange: _onCavityFocusChanged,
-                                child: CavityControls(
-                                  expandToFull: () =>
-                                      _openAt(NavCavityHeight.full),
-                                  // The floor cavity's chevron drives these:
-                                  // one control, two directions (#8816).
-                                  toggleCollapse: _toggleCavity,
-                                  expanded: _expanded,
-                                  child: _scrollLinked(widget.cavityChild!),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (widget.cavityChild != null)
+                            // Only `baseCavityPx` (the rest/drag height) drives
+                            // the tween, so section snaps still animate. The
+                            // keyboard inset is subtracted from the ANIMATED
+                            // value inside the builder with a plain SizedBox —
+                            // instant, in lockstep with the Scaffold's keyboard
+                            // lift — so the widget's top never jumps up and
+                            // readjusts when the keyboard opens (#7754).
+                            TweenAnimationBuilder<double>(
+                              // A sheet that has just been given
+                              // something to show rises from nothing
+                              // (begin is read on the first build only), a
+                              // finger moves it with no easing, and a settle
+                              // decelerates into its rest height.
+                              duration: _dragging
+                                  ? Duration.zero
+                                  : _animationDuration,
+                              curve: Curves.easeOutCubic,
+                              tween: Tween<double>(
+                                begin: 0.0,
+                                end: baseCavityPx,
+                              ),
+                              child: _NavCavity(
+                                onHandleTap: _toggleHandle,
+                                // A tap anywhere on the sheet (not claimed by an
+                                // inner button) expands to full: at a course peek
+                                // (#7609), and — for [tapBodyExpands], the activity
+                                // plan — at its minimized rest, since that view is
+                                // header + info + CTA with no content to interact
+                                // with. Null once full so content taps pass through.
+                                onBodyTap:
+                                    (widget.cavityDefaultsToPeek &&
+                                            _restState ==
+                                                NavCavityHeight.collapsed) ||
+                                        (widget.tapBodyExpands &&
+                                            _restState == NavCavityHeight.half)
+                                    ? () => _openAt(NavCavityHeight.full)
+                                    : null,
+                                onDragStart: _onDragStart,
+                                onDragUpdate: _onDragUpdate,
+                                onDragEnd: _onDragEnd,
+                                // Watches the hosted surface for a focused text
+                                // input (#8072). Focusable itself only as an
+                                // ancestor — it never takes focus or a traversal
+                                // stop of its own.
+                                child: Focus(
+                                  canRequestFocus: false,
+                                  skipTraversal: true,
+                                  onFocusChange: _onCavityFocusChanged,
+                                  child: CavityControls(
+                                    expandToFull: () =>
+                                        _openAt(NavCavityHeight.full),
+                                    // The floor cavity's chevron drives these:
+                                    // one control, two directions (#8816).
+                                    toggleCollapse: _toggleCavity,
+                                    expanded: _expanded,
+                                    child: _scrollLinked(widget.cavityChild!),
+                                  ),
                                 ),
                               ),
-                            ),
-                            builder: (context, animatedHeight, child) {
-                              final trimmed =
-                                  (animatedHeight - widget.keyboardInset).clamp(
-                                    0.0,
-                                    animatedHeight,
-                                  );
-                              // Hold the floor for every open cavity, so the
-                              // trim can never unmount the hosted surface —
-                              // and with it the field or overlay anchor whose
-                              // keyboard caused the trim (#8072). A no-op
-                              // whenever the trim leaves more than the floor.
-                              final visible = baseCavityPx > 0
-                                  ? max(
-                                      trimmed,
-                                      min(animatedHeight, _keyboardFloor),
-                                    )
-                                  : trimmed;
-                              // While the height is on its way to a
-                              // rest stop the hosted surface is laid
-                              // out once, at the taller of where it is and
-                              // where it is going, and the moving edge clips
-                              // it. So it is not laid out again every frame,
-                              // it is never squeezed into a few pixels, and a
-                              // closing sheet keeps its content until it is
-                              // shut.
-                              final settledTrim =
-                                  (baseCavityPx - widget.keyboardInset).clamp(
-                                    0.0,
-                                    baseCavityPx,
-                                  );
-                              final settled = baseCavityPx > 0
-                                  ? max(
-                                      settledTrim,
-                                      min(baseCavityPx, _keyboardFloor),
-                                    )
-                                  : 0.0;
-                              if (settled > 0) _lastOpenLayoutPx = settled;
-                              final layoutPx = max(
-                                visible,
-                                settled > 0 ? settled : _lastOpenLayoutPx,
-                              );
-                              final showContent = visible > 0 && layoutPx > 0;
-                              return SizedBox(
-                                key: _cavityBoxKey,
-                                height: visible,
-                                child: showContent
-                                    ? ClipRect(
-                                        child: OverflowBox(
-                                          alignment: Alignment.topCenter,
-                                          minHeight: layoutPx,
-                                          maxHeight: layoutPx,
-                                          child: child,
-                                        ),
+                              builder: (context, animatedHeight, child) {
+                                final trimmed =
+                                    (animatedHeight - widget.keyboardInset)
+                                        .clamp(0.0, animatedHeight);
+                                // Hold the floor for every open cavity, so the
+                                // trim can never unmount the hosted surface —
+                                // and with it the field or overlay anchor whose
+                                // keyboard caused the trim (#8072). A no-op
+                                // whenever the trim leaves more than the floor.
+                                final visible = baseCavityPx > 0
+                                    ? max(
+                                        trimmed,
+                                        min(animatedHeight, _keyboardFloor),
                                       )
-                                    : null,
-                              );
-                            },
-                          ),
-                        // The activity plan hides the rail and owns the whole
-                        // container ([hideRail]); its own close control brings
-                        // the rail back. Section sheets keep it to stay
-                        // navigable.
-                        if (!widget.hideRail)
-                          SizedBox(
-                            height: _railHeight,
-                            child: Semantics(
-                              container: true,
-                              label: l10n.navOptionsLabel,
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceAround,
-                                children: [
-                                  TutorialTarget(
-                                    targetId: TutorialTargetIds.navWorld,
-                                    child: PangeaIconButton(
+                                    : trimmed;
+                                // While the height is on its way to a
+                                // rest stop the hosted surface is laid
+                                // out once, at the taller of where it is and
+                                // where it is going, and the moving edge clips
+                                // it. So it is not laid out again every frame,
+                                // it is never squeezed into a few pixels, and a
+                                // closing sheet keeps its content until it is
+                                // shut.
+                                final settledTrim =
+                                    (baseCavityPx - widget.keyboardInset).clamp(
+                                      0.0,
+                                      baseCavityPx,
+                                    );
+                                final settled = baseCavityPx > 0
+                                    ? max(
+                                        settledTrim,
+                                        min(baseCavityPx, _keyboardFloor),
+                                      )
+                                    : 0.0;
+                                if (settled > 0) _lastOpenLayoutPx = settled;
+                                final layoutPx = max(
+                                  visible,
+                                  settled > 0 ? settled : _lastOpenLayoutPx,
+                                );
+                                final showContent = visible > 0 && layoutPx > 0;
+                                return SizedBox(
+                                  key: _cavityBoxKey,
+                                  height: visible,
+                                  child: showContent
+                                      ? ClipRect(
+                                          child: OverflowBox(
+                                            alignment: Alignment.topCenter,
+                                            minHeight: layoutPx,
+                                            maxHeight: layoutPx,
+                                            child: child,
+                                          ),
+                                        )
+                                      : null,
+                                );
+                              },
+                            ),
+                          // The activity plan hides the rail and owns the whole
+                          // container ([hideRail]); its own close control brings
+                          // the rail back. Section sheets keep it to stay
+                          // navigable.
+                          if (!widget.hideRail)
+                            SizedBox(
+                              height: _railHeight,
+                              child: Semantics(
+                                container: true,
+                                label: l10n.navOptionsLabel,
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
+                                  children: [
+                                    TutorialTarget(
+                                      targetId: TutorialTargetIds.navWorld,
+                                      child: PangeaIconButton(
+                                        selected:
+                                            widget.activeSection ==
+                                            AppSection.world,
+                                        tooltip: l10n.world,
+                                        onPressed: () =>
+                                            _onRailItemTap(AppSection.world),
+                                      ),
+                                    ),
+                                    Semantics(
+                                      container: true,
                                       selected:
                                           widget.activeSection ==
-                                          AppSection.world,
-                                      tooltip: l10n.world,
-                                      onPressed: () =>
-                                          _onRailItemTap(AppSection.world),
-                                    ),
-                                  ),
-                                  Semantics(
-                                    container: true,
-                                    selected:
-                                        widget.activeSection ==
-                                        AppSection.chats,
-                                    onTap: () =>
-                                        _onRailItemTap(AppSection.chats),
-                                    child: _withChatsBadge(
-                                      Tooltip(
-                                        message: l10n.allChats,
-                                        child: ExcludeSemantics(
-                                          child: _withChatsBadge(
-                                            _RailButton(
-                                              icon: Icons.forum_outlined,
-                                              selectedIcon: Icons.forum,
-                                              selected:
-                                                  widget.activeSection ==
+                                          AppSection.chats,
+                                      onTap: () =>
+                                          _onRailItemTap(AppSection.chats),
+                                      child: _withChatsBadge(
+                                        Tooltip(
+                                          message: l10n.allChats,
+                                          child: ExcludeSemantics(
+                                            child: _withChatsBadge(
+                                              _RailButton(
+                                                icon: Icons.forum_outlined,
+                                                selectedIcon: Icons.forum,
+                                                selected:
+                                                    widget.activeSection ==
+                                                    AppSection.chats,
+                                                tooltip: l10n.allChats,
+                                                tutorialTargetId:
+                                                    TutorialTargetIds.navChats,
+                                                onTap: () => _onRailItemTap(
                                                   AppSection.chats,
-                                              tooltip: l10n.allChats,
-                                              tutorialTargetId:
-                                                  TutorialTargetIds.navChats,
-                                              onTap: () => _onRailItemTap(
-                                                AppSection.chats,
+                                                ),
                                               ),
                                             ),
                                           ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                  if (widget.showCoursesItem)
-                                    _withCoursesBadge(
-                                      _RailButton(
-                                        icon: Icons.map_outlined,
-                                        selectedIcon: Icons.map,
-                                        // The specific course's highlight (the
-                                        // shortcut) outranks the section icon.
-                                        selected:
-                                            widget.activeSection ==
-                                                AppSection.courses &&
-                                            !widget.courseShortcutSelected,
-                                        tooltip: l10n.courses,
-                                        tutorialTargetId:
-                                            TutorialTargetIds.navCourses,
-                                        onTap: () =>
-                                            _onRailItemTap(AppSection.courses),
+                                    if (widget.showCoursesItem)
+                                      _withCoursesBadge(
+                                        _RailButton(
+                                          icon: Icons.map_outlined,
+                                          selectedIcon: Icons.map,
+                                          // The specific course's highlight (the
+                                          // shortcut) outranks the section icon.
+                                          selected:
+                                              widget.activeSection ==
+                                                  AppSection.courses &&
+                                              !widget.courseShortcutSelected,
+                                          tooltip: l10n.courses,
+                                          tutorialTargetId:
+                                              TutorialTargetIds.navCourses,
+                                          onTap: () => _onRailItemTap(
+                                            AppSection.courses,
+                                          ),
+                                        ),
                                       ),
-                                    ),
-                                  if (widget.showCourseShortcut)
-                                    // With the Courses item hidden, the app
-                                    // tour's Courses step points here.
-                                    TutorialTarget(
-                                      targetId: widget.showCoursesItem
-                                          ? null
-                                          : TutorialTargetIds.navCourses,
-                                      child: _CourseShortcutButton(
-                                        icon: widget.courseShortcutIcon,
-                                        label: widget.courseShortcutLabel,
-                                        selected: widget.courseShortcutSelected,
-                                        onTap: _onCourseShortcutTap,
+                                    if (widget.showCourseShortcut)
+                                      // With the Courses item hidden, the app
+                                      // tour's Courses step points here.
+                                      TutorialTarget(
+                                        targetId: widget.showCoursesItem
+                                            ? null
+                                            : TutorialTargetIds.navCourses,
+                                        child: _CourseShortcutButton(
+                                          icon: widget.courseShortcutIcon,
+                                          label: widget.courseShortcutLabel,
+                                          selected:
+                                              widget.courseShortcutSelected,
+                                          onTap: _onCourseShortcutTap,
+                                        ),
                                       ),
-                                    ),
-                                  // After the shortcut, so the two courses
-                                  // keep the Courses list's order.
-                                  if (widget.secondCourseSlot case final slot?)
-                                    _CourseShortcutButton(
-                                      icon: slot.icon,
-                                      label: slot.label,
-                                      selected: slot.selected,
-                                      onTap: () {
-                                        if (widget.cavityChild != null &&
-                                            slot.hostsCavity) {
-                                          _toggleCavity();
-                                          return;
-                                        }
-                                        slot.onTap();
-                                      },
-                                    ),
-                                ],
+                                    // After the shortcut, so the two courses
+                                    // keep the Courses list's order.
+                                    if (widget.secondCourseSlot
+                                        case final slot?)
+                                      _CourseShortcutButton(
+                                        icon: slot.icon,
+                                        label: slot.label,
+                                        selected: slot.selected,
+                                        onTap: () {
+                                          if (widget.cavityChild != null &&
+                                              slot.hostsCavity) {
+                                            _toggleCavity();
+                                            return;
+                                          }
+                                          slot.onTap();
+                                        },
+                                      ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),

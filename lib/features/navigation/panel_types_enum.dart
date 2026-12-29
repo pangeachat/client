@@ -271,6 +271,8 @@ enum PanelTypesEnum {
         return l10n.closeVocabulary;
       case PanelTypesEnum.grammar:
         return l10n.closeGrammar;
+      case PanelTypesEnum.objective:
+        return l10n.closeNamed(displayName(l10n));
       case PanelTypesEnum.practice:
         return l10n.closePractice;
       case PanelTypesEnum.settings:

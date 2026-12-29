@@ -30,6 +30,7 @@ import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/chat_details/chat_context_menu_action.dart';
 import 'package:fluffychat/routes/chat_list/app_version_util.dart';
 import 'package:fluffychat/routes/chat_list/chat_invite_dialog.dart';
+import 'package:fluffychat/routes/chat_list/chat_list_order_room_extension.dart';
 import 'package:fluffychat/routes/chat_list/chat_list_search.dart';
 import 'package:fluffychat/routes/chat_list/chat_list_view.dart';
 import 'package:fluffychat/utils/chat_list_handle_space_tap.dart';
@@ -229,9 +230,11 @@ class ChatListController extends State<ChatList>
     }
   }
 
-  List<Room> get filteredRooms => Matrix.of(
-    context,
-  ).client.rooms.where(getRoomFilterByActiveFilter(activeFilter)).toList();
+  List<Room> get filteredRooms =>
+      Matrix.of(
+          context,
+        ).client.rooms.where(getRoomFilterByActiveFilter(activeFilter)).toList()
+        ..sortForChatList();
 
   @override
   ValueListenable<bool>? get searchFieldVisibility =>

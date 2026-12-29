@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-27 12:49:49.121693",
+    "@@last_modified": "2026-12-29 12:25:13.348314",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10149,11 +10149,6 @@
     "courseSectionLearning": "Învățare",
     "showMore": "Afișează mai mult",
     "showLess": "Afișează mai puțin",
-    "countNewMessages": "{count, plural, =1{1 mesaj nou} other{{count} mesaje noi}}",
-    "markAllRead": "Marchează tot ca citit",
-    "usersAreTryingToJoinCourse": "Utilizatorii încearcă să se alăture cursului tău",
-    "denyAllUsers": "Refuză toți utilizatorii",
-    "denyAllKnocksDescription": "Acești utilizatori vor fi refuzați de la curs. Ei pot încerca să se alăture din nou oricând.",
     "courseNameHint": "Numele cursului",
     "typeCourseCodeToConfirm": "Pentru a confirma, introduceți codul cursului {code} mai jos.",
     "typeCourseNameToConfirm": "Pentru a confirma, introduceți numele cursului {name} mai jos.",
@@ -10568,8 +10563,6 @@
     "emptyCoursePlan": "Acest curs nu are încă activități",
     "practiceChooseAType": "Alege un tip de exercițiu pentru a începe",
     "protectedUnavailable": "Aceasta nu este disponibilă momentan, încearcă din nou mai târziu.",
-    "protectedAskedToManage": "Profesorul tău a cerut să-ți gestioneze contul în {course}",
-    "protectedDeclineLeaves": "Dacă refuzi, vei părăsi {course}.",
     "managedByCourse": "Gestionat de {course}",
     "graduatedTitle": "Absolvit",
     "sessionFinished": "Prea târziu! Această activitate s-a încheiat.",
@@ -10819,5 +10812,16 @@
     "emailLoadErrorBody": "Verificați conexiunea și încercați din nou.",
     "writingAssistanceChoicesDescription": "Pangea Chat nu doar îți corectează sau traduce mesajul. Îți oferă opțiuni. Unele sunt corecte, altele sunt greșite, iar uneori mai multe sunt corecte.",
     "translatingLabel": "Se traduce...",
-    "missionConversation": "Conversație"
+    "missionConversation": "Conversație",
+    "contentByCreator": "De {name}",
+    "turnPhoneUpright": "Ține telefonul vertical pentru a folosi Pangea Chat",
+    "protectedNowManages": "{course} îți gestionează acum contul",
+    "protectedNowManagesWho": "{teacher} a transformat-o într-un curs Protejat. Profesorii săi decid ce poți face în afara cursului și doar ei te pot promova.",
+    "protectedAlsoManagedBy": "Contul tău este gestionat și de {courses}. Acolo unde setările lor diferă, se aplică cea mai strictă.",
+    "reviewRequest": "Examinează",
+    "lockedItemLabel": "{name}, blocat",
+    "welcomeSlideOfCount": "Slide-ul {index} din {count}",
+    "welcomePauseSlides": "Întrerupe slide-urile",
+    "welcomePlaySlides": "Redă slide-urile",
+    "courseCanDoListNewerFormat": "Lista de {canDo} a acestui curs a fost salvată cu o versiune mai nouă a aplicației. Actualizează aplicația pentru a o vedea."
 }

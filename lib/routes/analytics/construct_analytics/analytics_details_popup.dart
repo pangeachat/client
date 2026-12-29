@@ -14,7 +14,6 @@ import 'package:fluffychat/features/analytics/construct_level_enum.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
-import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target.dart';
@@ -63,8 +62,7 @@ class ConstructAnalyticsView extends StatefulWidget {
   ConstructAnalyticsViewState createState() => ConstructAnalyticsViewState();
 }
 
-class ConstructAnalyticsViewState extends State<ConstructAnalyticsView>
-    with AnalyticsUpdater {
+class ConstructAnalyticsViewState extends State<ConstructAnalyticsView> {
   final TextEditingController searchController = TextEditingController();
   final List<ConstructIdentifier> selectedConstructs = [];
 
@@ -392,7 +390,7 @@ class ConstructAnalyticsViewState extends State<ConstructAnalyticsView>
               targetId: TutorialTargetIds.analyticsPracticeButton(
                 widget.view.name,
               ),
-              child: _PracticeButton(view: widget.view),
+              child: AnalyticsPracticeButton(view: widget.view),
             ),
             const SizedBox(width: 8.0),
           ],
@@ -433,9 +431,26 @@ class ConstructAnalyticsViewState extends State<ConstructAnalyticsView>
   }
 }
 
-class _PracticeButton extends StatelessWidget {
+/// The Practice pill in the Vocab and Grammar panels' app bar. Until the
+/// learner has [minConstructsToPractice] words or grammar points it is locked:
+/// it shows a padlock, and a press says why instead of starting a session.
+class AnalyticsPracticeButton extends StatelessWidget {
   final ConstructTypeEnum view;
-  const _PracticeButton({required this.view});
+  const AnalyticsPracticeButton({required this.view, super.key});
+
+  static const int minConstructsToPractice = 10;
+
+  /// The label and icon while practice cannot start. The button still answers
+  /// a press, so its label is held to the 4.5:1 of any other text (#10336).
+  static Color unavailableInk(ColorScheme colorScheme) =>
+      colorScheme.onSurfaceVariant;
+
+  /// What sits behind [unavailableInk] while the button is locked.
+  static Color lockedFill(ColorScheme colorScheme) =>
+      colorScheme.surfaceContainer;
+
+  /// What sits behind [unavailableInk] while analytics are still loading.
+  static Color loadingFill(ColorScheme colorScheme) => colorScheme.surface;
 
   void _showSnackbar(BuildContext context, String message) {
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -488,30 +503,23 @@ class _PracticeButton extends StatelessWidget {
     final label = L10n.of(context).practice;
     final tooltip = view.practiceButtonText(context);
 
-    if (analyticsService.isInitializing) {
-      // excludeFromSemantics + semanticsLabel (both branches): the tooltip
-      // otherwise publishes "Practice vocabulary" as a node SEPARATE from the
-      // button's own "Practice", splitting the one control's name in two
-      // (#8726) — the full phrase belongs ON the button, as the comment
-      // above always intended.
-      return Tooltip(
-        message: tooltip,
-        excludeFromSemantics: true,
-        child: FilledButton.icon(
-          onPressed: () =>
-              _showSnackbar(context, L10n.of(context).loadingPleaseWait),
-          icon: const Icon(Symbols.fitness_center, size: 18),
-          label: Text(label, semanticsLabel: tooltip),
-          style: FilledButton.styleFrom(
-            backgroundColor: colorScheme.surface,
-            foregroundColor: colorScheme.onSurface.withValues(alpha: 0.5),
-          ),
-        ),
-      );
-    }
+    // excludeFromSemantics + semanticsLabel: the tooltip otherwise publishes
+    // "Practice vocabulary" as a node SEPARATE from the button's own
+    // "Practice", splitting the one control's name in two (#8726) — the full
+    // phrase belongs ON the button, as the comment above always intended.
+    final loading = analyticsService.isInitializing;
+    final enabled =
+        !loading &&
+        analyticsService.numConstructs(view) >= minConstructsToPractice;
+    final locked = !loading && !enabled;
 
-    final count = analyticsService.numConstructs(view);
-    final enabled = count >= 10;
+    // The padlock and the grey are all a sighted learner gets, so a locked
+    // button says "locked" in its name, and why as its hint (#10336).
+    final l10n = L10n.of(context);
+    final labelText = Text(
+      label,
+      semanticsLabel: locked ? l10n.lockedItemLabel(tooltip) : tooltip,
+    );
 
     return Tooltip(
       message: tooltip,
@@ -519,20 +527,26 @@ class _PracticeButton extends StatelessWidget {
       child: FilledButton.icon(
         onPressed: enabled
             ? () => _startPractice(context)
-            : () =>
-                  _showSnackbar(context, L10n.of(context).notEnoughToPractice),
+            : () => _showSnackbar(
+                context,
+                loading ? l10n.loadingPleaseWait : l10n.notEnoughToPractice,
+              ),
         icon: Icon(
-          enabled ? Symbols.fitness_center : Icons.lock_outline,
+          locked ? Icons.lock_outline : Symbols.fitness_center,
           size: 18,
         ),
-        label: Text(label, semanticsLabel: tooltip),
+        label: locked
+            ? Semantics(hint: l10n.notEnoughToPractice, child: labelText)
+            : labelText,
         style: FilledButton.styleFrom(
           backgroundColor: enabled
               ? colorScheme.primary
-              : colorScheme.surfaceContainer,
+              : locked
+              ? lockedFill(colorScheme)
+              : loadingFill(colorScheme),
           foregroundColor: enabled
               ? colorScheme.onPrimary
-              : colorScheme.onSurface.withValues(alpha: 0.5),
+              : unavailableInk(colorScheme),
         ),
       ),
     );

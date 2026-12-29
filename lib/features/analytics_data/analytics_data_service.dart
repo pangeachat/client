@@ -94,6 +94,12 @@ class AnalyticsDataService {
   /// the account's open span + tracker).
   String? get accountUserId => _accountClient.userID;
 
+  /// Whether this is the account the app shows.
+  bool get isActiveAccount =>
+      MatrixState.isPangeaControllerInitialized &&
+      MatrixState.pangeaController.userController.client.userID ==
+          accountUserId;
+
   /// The account's current bearer, for the best-effort dosage lane. Read live
   /// for the same reason as [accountUserId]: tokens refresh mid-session, and a
   /// snapshot taken at construction would post a heartbeat flush under a stale

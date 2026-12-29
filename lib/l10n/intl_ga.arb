@@ -3511,7 +3511,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-27 12:49:45.886973",
+    "@@last_modified": "2026-12-29 12:25:08.651317",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -9434,11 +9434,6 @@
     "courseSectionLearning": "Foghlaim",
     "showMore": "Taispeáin níos mó",
     "showLess": "Taispeáin níos lú",
-    "countNewMessages": "{count, plural, =1{1 theachtaireacht nua} other{{count} theachtaireacht nua}}",
-    "markAllRead": "Marcáil uile mar léite",
-    "usersAreTryingToJoinCourse": "Tá úsáideoirí ag iarraidh dul isteach i do chúrsa",
-    "denyAllUsers": "Diúltaigh do gach úsáideoir",
-    "denyAllKnocksDescription": "Diúltófar do na húsáideoirí seo ón gcúrsa. Féadfaidh siad iarracht a dhéanamh dul isteach arís am ar bith.",
     "courseNameHint": "Ainm an chúrsa",
     "typeCourseCodeToConfirm": "Chun é a dhearbhú, clóscríobh an cód cúrsa {code} thíos.",
     "typeCourseNameToConfirm": "Chun é a dhearbhú, clóscríobh ainm an chúrsa {name} thíos.",
@@ -9853,8 +9848,6 @@
     "emptyCoursePlan": "Níl aon ghníomhaíochtaí sa chúrsa seo fós",
     "practiceChooseAType": "Roghnaigh cineál cleachtaidh le tosú",
     "protectedUnavailable": "Níl sé seo ar fáil faoi láthair, bain triail eile as níos déanaí.",
-    "protectedAskedToManage": "D'iarr do mhúinteoir do chuntas a bhainistiú i {course}",
-    "protectedDeclineLeaves": "Má dhiúltaíonn tú, fágfaidh tú {course}.",
     "managedByCourse": "Bainistithe ag {course}",
     "graduatedTitle": "Céimnithe",
     "sessionFinished": "Ró-dhéanach! Tá an ghníomhaíocht seo críochnaithe.",
@@ -10104,5 +10097,16 @@
     "emailLoadErrorBody": "Seiceáil do nasc agus bain triail eile as.",
     "writingAssistanceChoicesDescription": "Ní hamháin go gceartaíonn nó go n-aistríonn Pangea Chat do theachtaireacht. Tugann sé roghanna duit. Tá cuid acu ceart agus tá cuid acu mícheart, agus uaireanta bíonn níos mó ná ceann amháin ceart.",
     "translatingLabel": "Ag aistriú…",
-    "missionConversation": "Comhrá"
+    "missionConversation": "Comhrá",
+    "contentByCreator": "Le {name}",
+    "turnPhoneUpright": "Cas do ghuthán ina sheasamh chun Pangea Chat a úsáid",
+    "protectedNowManages": "Bainistíonn {course} do chuntas anois",
+    "protectedNowManagesWho": "Rinne {teacher} cúrsa Cosanta de. Is iad a mhúinteoirí a chinneann cad is féidir leat a dhéanamh lasmuigh den chúrsa, agus is iad amháin atá in ann tú a chéimniú.",
+    "protectedAlsoManagedBy": "Bainistíonn {courses} do chuntas freisin. I gcás ina bhfuil difríocht idir a gcuid socruithe, is é an ceann is déine a bhaineann leat.",
+    "reviewRequest": "Athbhreithnigh",
+    "lockedItemLabel": "{name}, faoi ghlas",
+    "welcomeSlideOfCount": "Sleamhnán {index} de {count}",
+    "welcomePauseSlides": "Cuir na sleamhnáin ar sos",
+    "welcomePlaySlides": "Seinn na sleamhnáin",
+    "courseCanDoListNewerFormat": "Sábháladh liosta {canDo} an chúrsa seo le leagan níos nuaí den aip. Nuashonraigh an aip chun é a fheiceáil."
 }

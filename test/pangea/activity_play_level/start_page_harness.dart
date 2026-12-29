@@ -344,12 +344,16 @@ class StartPageHarness {
   /// the address (what Play with Pangea Bot and Start my own add) opens the
   /// role picker, as in the app.
   /// [parentId] opens it in that course, as the course plan does. [wide] opens
-  /// it in the wide layout's left panel.
+  /// it in the wide layout's left panel. [launch] opens it on the role picker,
+  /// as a launch link does. [wrap] puts the narrow page inside a widget of the
+  /// test's own.
   Future<void> openStartPage(
     WidgetTester tester,
     String activityId, {
     String? parentId,
     bool wide = false,
+    bool launch = false,
+    Widget Function(Widget page)? wrap,
   }) async {
     if (wide) {
       tester.view.physicalSize = const Size(1280, 800);
@@ -357,17 +361,23 @@ class StartPageHarness {
       addTearDown(tester.view.reset);
     }
     router = GoRouter(
-      initialLocation: WorkspaceNav.openActivity(Uri.parse('/'), activityId),
+      initialLocation: WorkspaceNav.openActivity(
+        Uri.parse('/'),
+        activityId,
+        launch: launch,
+      ),
       routes: [
         GoRoute(
           path: '/',
           builder: (context, state) => wide
               ? _WideLeftPanel(state.uri)
-              : ActivitySessionStartPage(
-                  activityId: activityId,
-                  parentId: parentId,
-                  roomId: activityFor(state)?.roomId,
-                  launch: activityFor(state)?.launch ?? false,
+              : (wrap ?? (page) => page)(
+                  ActivitySessionStartPage(
+                    activityId: activityId,
+                    parentId: parentId,
+                    roomId: activityFor(state)?.roomId,
+                    launch: activityFor(state)?.launch ?? false,
+                  ),
                 ),
         ),
       ],
@@ -405,11 +415,13 @@ class StartPageHarness {
   /// The chat page of [room], as a route of its own, opened at [location].
   /// [textScale] below 1 fits menus whose longer rows the test font, which
   /// draws every glyph a full em wide, pushes past their fixed width.
+  /// [theme] is Material's default unless given.
   Future<void> mountChat(
     WidgetTester tester,
     Room room, {
     String location = '/',
     double textScale = 1,
+    ThemeData? theme,
   }) {
     MatrixState.pangeaController = ReadyPangeaController(client);
     router = GoRouter(
@@ -426,6 +438,7 @@ class StartPageHarness {
         clients: [client],
         store: store,
         child: MaterialApp.router(
+          theme: theme,
           locale: const Locale('en'),
           localizationsDelegates: L10n.localizationsDelegates,
           supportedLocales: L10n.supportedLocales,
@@ -451,6 +464,7 @@ class StartPageHarness {
     String partner = ana,
     String location = '/',
     double textScale = 1,
+    ThemeData? theme,
   }) async {
     final room = activitySessionRoom(
       client,
@@ -495,7 +509,13 @@ class StartPageHarness {
       ),
     );
     client.rooms.add(room);
-    await mountChat(tester, room, location: location, textScale: textScale);
+    await mountChat(
+      tester,
+      room,
+      location: location,
+      textScale: textScale,
+      theme: theme,
+    );
     // The timeline loads on the real clock.
     for (var i = 0; i < 40; i++) {
       await tester.runAsync(

@@ -276,7 +276,8 @@ class _ActivityArchiveState extends State<ActivityArchive> {
           appBar: AppBar(
             leading: Center(child: widget.closeButton),
             title: Text(
-              CanDoTerm.plural,
+              // The same name the panel and its close button announce.
+              ProgressIndicatorEnum.activities.tooltip(context),
               style: FluffyThemes.isColumnMode(context)
                   ? Theme.of(context).textTheme.titleLarge
                   : Theme.of(context).textTheme.titleMedium?.copyWith(

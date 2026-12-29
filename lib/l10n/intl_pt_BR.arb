@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-27 12:49:48.949648",
+    "@@last_modified": "2026-12-29 12:25:13.048002",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -9423,11 +9423,6 @@
     "courseSectionLearning": "Aprendendo",
     "showMore": "Mostrar mais",
     "showLess": "Mostrar menos",
-    "countNewMessages": "{count, plural, =1{1 nova mensagem} other{{count} novas mensagens}}",
-    "markAllRead": "Marcar tudo como lido",
-    "usersAreTryingToJoinCourse": "Usuários estão tentando entrar no seu curso",
-    "denyAllUsers": "Recusar todos os usuários",
-    "denyAllKnocksDescription": "Estes usuários serão rejeitados do curso. Eles podem tentar entrar novamente a qualquer momento.",
     "courseNameHint": "Nome do curso",
     "typeCourseCodeToConfirm": "Para confirmar, digite o código do curso {code} abaixo.",
     "typeCourseNameToConfirm": "Para confirmar, digite o nome do curso {name} abaixo.",
@@ -9842,8 +9837,6 @@
     "emptyCoursePlan": "Este curso ainda não tem atividades",
     "practiceChooseAType": "Escolha um tipo de prática para começar",
     "protectedUnavailable": "Isso não está disponível agora, tente novamente mais tarde.",
-    "protectedAskedToManage": "Seu professor pediu para gerenciar sua conta em {course}",
-    "protectedDeclineLeaves": "Se você recusar, você sairá de {course}.",
     "managedByCourse": "Gerenciado por {course}",
     "graduatedTitle": "Formado",
     "sessionFinished": "Tarde demais! Esta atividade terminou.",
@@ -10093,5 +10086,16 @@
     "emailLoadErrorBody": "Verifique sua conexão e tente novamente.",
     "writingAssistanceChoicesDescription": "O Pangea Chat não apenas corrige ou traduz sua mensagem. Ele oferece opções. Algumas estão certas e outras erradas, e às vezes mais de uma está certa.",
     "translatingLabel": "Traduzindo…",
-    "missionConversation": "Conversa"
+    "missionConversation": "Conversa",
+    "contentByCreator": "Por {name}",
+    "turnPhoneUpright": "Vire seu telefone na vertical para usar o Pangea Chat",
+    "protectedNowManages": "{course} agora gerencia sua conta",
+    "protectedNowManagesWho": "{teacher} o tornou um curso Protegido. Os professores decidem o que você pode fazer fora do curso, e só eles podem te formar.",
+    "protectedAlsoManagedBy": "Sua conta também é gerenciada por {courses}. Onde as configurações deles diferem, a mais rigorosa se aplica.",
+    "reviewRequest": "Ver",
+    "lockedItemLabel": "{name}, bloqueado",
+    "welcomeSlideOfCount": "Slide {index} de {count}",
+    "welcomePauseSlides": "Pausar slides",
+    "welcomePlaySlides": "Reproduzir slides",
+    "courseCanDoListNewerFormat": "A lista de {canDo} deste curso foi salva com uma versão mais recente do aplicativo. Atualize o aplicativo para vê-la."
 }

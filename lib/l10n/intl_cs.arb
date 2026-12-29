@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-27 12:49:44.807531",
+    "@@last_modified": "2026-12-29 12:25:07.526565",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -9911,11 +9911,6 @@
     "courseSectionLearning": "Učení",
     "showMore": "Zobrazit více",
     "showLess": "Zobrazit méně",
-    "countNewMessages": "{count, plural, =1{1 nová zpráva} other{{count} nových zpráv}}",
-    "markAllRead": "Označit vše jako přečtené",
-    "usersAreTryingToJoinCourse": "Uživatelé se snaží připojit k vašemu kurzu",
-    "denyAllUsers": "Odmítnout všechny uživatele",
-    "denyAllKnocksDescription": "Tito uživatelé budou z kurzu odmítnuti. Mohou se kdykoli pokusit znovu připojit.",
     "courseNameHint": "Název kurzu",
     "typeCourseCodeToConfirm": "Pro potvrzení zadejte kód kurzu {code} níže.",
     "typeCourseNameToConfirm": "Pro potvrzení zadejte název kurzu {name} níže.",
@@ -10330,8 +10325,6 @@
     "emptyCoursePlan": "Tento kurz zatím nemá žádné aktivity",
     "practiceChooseAType": "Vyberte typ cvičení, kterým chcete začít",
     "protectedUnavailable": "Toto momentálně není k dispozici, zkuste to prosím později.",
-    "protectedAskedToManage": "Váš učitel požádal o správu vašeho účtu v kurzu {course}",
-    "protectedDeclineLeaves": "Pokud odmítnete, opustíte kurz {course}.",
     "managedByCourse": "Spravováno kurzem {course}",
     "graduatedTitle": "Absolvováno",
     "sessionFinished": "Příliš pozdě! Tato aktivita skončila.",
@@ -10581,5 +10574,16 @@
     "emailLoadErrorBody": "Zkontrolujte připojení a zkuste to znovu.",
     "writingAssistanceChoicesDescription": "Pangea Chat vaši zprávu nejen opraví nebo přeloží. Nabízí vám možnosti. Některé jsou správné a některé špatné, a někdy je správných více.",
     "translatingLabel": "Překládám…",
-    "missionConversation": "Konverzace"
+    "missionConversation": "Konverzace",
+    "contentByCreator": "Od {name}",
+    "turnPhoneUpright": "Otočte telefon svisle, abyste mohli používat Pangea Chat",
+    "protectedNowManages": "{course} nyní spravuje váš účet",
+    "protectedNowManagesWho": "{teacher} z něj udělal chráněný kurz. Jeho učitelé rozhodují o tom, co můžete dělat mimo kurz, a pouze oni vás mohou nechat absolvovat.",
+    "protectedAlsoManagedBy": "Váš účet je také spravován {courses}. Pokud se jejich nastavení liší, platí to přísnější.",
+    "reviewRequest": "Zkontrolovat",
+    "lockedItemLabel": "{name}, uzamčeno",
+    "welcomeSlideOfCount": "Snímek {index} z {count}",
+    "welcomePauseSlides": "Pozastavit snímky",
+    "welcomePlaySlides": "Přehrát snímky",
+    "courseCanDoListNewerFormat": "Seznam {canDo} tohoto kurzu byl uložen novější verzí aplikace. Aktualizujte aplikaci, abyste jej viděli."
 }
