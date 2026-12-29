@@ -1,10 +1,14 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
 
+// Package imports:
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 
+// Project imports:
 import 'package:fluffychat/features/attention_badges/course_number_builder.dart';
+import 'package:fluffychat/features/attention_badges/course_number_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/default_power_level.dart';
 import 'package:fluffychat/pangea/common/widgets/course_avatar.dart';
@@ -125,6 +129,15 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  /// A widget test's clock never lets the store's read of the device's
+  /// storage finish, so its time limit is still pending when the test ends.
+  /// With the tile gone the store has stopped listening; running the clock
+  /// past the limit ends the read.
+  Future<void> endStoreRead(WidgetTester tester) async {
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(CourseNumberStore.readTimeout);
+  }
+
   int avatarNumber(WidgetTester tester) =>
       tester.widget<CourseAvatar>(find.byType(CourseAvatar)).number;
 
@@ -162,6 +175,7 @@ void main() {
       findsWidgets,
       reason: 'the picture\'s own badge would say the number a second time',
     );
+    await endStoreRead(tester);
   });
 
   testWidgets('a non-admin member never sees the knock counted', (
@@ -189,6 +203,7 @@ void main() {
           .label,
       isNot(contains(L10n.of(context).courseNumberLabel('1'))),
     );
+    await endStoreRead(tester);
   });
 
   testWidgets('a tile with no room behind it never loads knocking members', (
