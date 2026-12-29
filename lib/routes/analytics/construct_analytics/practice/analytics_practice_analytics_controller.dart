@@ -49,10 +49,11 @@ class AnalyticsPracticeAnalyticsController {
 
   Future<void> addSessionAnalytics(
     List<OneConstructUse> uses,
+    String targetId,
     String language,
   ) async {
     await analyticsService.updateService.addAnalytics(
-      null,
+      targetId,
       uses,
       language,
       forceUpdate: true,

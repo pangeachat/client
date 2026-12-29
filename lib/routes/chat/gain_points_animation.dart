@@ -43,6 +43,7 @@ class PointsGainedAnimation extends StatefulWidget {
     String tag = 'points',
     bool outward = false,
   }) {
+    if (points == 0) return;
     final anchorContext = MatrixState.pAnyState
         .layerLinkAndKey(targetId)
         .key
@@ -66,6 +67,9 @@ class PointsGainedAnimation extends StatefulWidget {
         backDropToDismiss: false,
         ignorePointer: true,
         canPop: false,
+        // It takes no taps, so a tutorial that blocks other overlays has
+        // nothing to protect from it, and its greeting word earns XP.
+        bypassBlockingOverlays: true,
       ),
     );
   }

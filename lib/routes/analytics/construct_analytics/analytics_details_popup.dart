@@ -14,7 +14,6 @@ import 'package:fluffychat/features/analytics/construct_level_enum.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
-import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/tutorials/tutorial_target.dart';
@@ -63,8 +62,7 @@ class ConstructAnalyticsView extends StatefulWidget {
   ConstructAnalyticsViewState createState() => ConstructAnalyticsViewState();
 }
 
-class ConstructAnalyticsViewState extends State<ConstructAnalyticsView>
-    with AnalyticsUpdater {
+class ConstructAnalyticsViewState extends State<ConstructAnalyticsView> {
   final TextEditingController searchController = TextEditingController();
   final List<ConstructIdentifier> selectedConstructs = [];
 

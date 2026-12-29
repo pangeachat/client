@@ -2,6 +2,7 @@ import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
+import 'package:fluffychat/features/analytics_data/analytics_update_events.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_service.dart';
 import 'package:fluffychat/features/subscription/controllers/subscription_controller.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
@@ -26,6 +27,7 @@ class WordCardTestMatrix extends Matrix {
     this.accessToken,
     this.userController,
     this.emojiSaved,
+    this.wordsAreNew = false,
   });
 
   final String? accessToken;
@@ -37,6 +39,11 @@ class WordCardTestMatrix extends Matrix {
   /// choose another one while the first is still saving. Null saves at once.
   final Future<bool> Function()? emojiSaved;
 
+  /// Analytics that have loaded, for a learner who has used no word yet, and
+  /// that announce the XP a word earns. The learner needs an L2 as well, from
+  /// [userController].
+  final bool wordsAreNew;
+
   @override
   MatrixState createState() => _WordCardTestMatrixState();
 }
@@ -44,6 +51,7 @@ class WordCardTestMatrix extends Matrix {
 class _WordCardTestMatrixState extends MatrixState {
   late final AnalyticsDataService _service = _FakeAnalyticsDataService(
     (widget as WordCardTestMatrix).emojiSaved,
+    wordsAreNew: (widget as WordCardTestMatrix).wordsAreNew,
   );
 
   @override
@@ -105,9 +113,11 @@ class _FakeSubscriptionController implements SubscriptionController {
 }
 
 class _FakeAnalyticsDataService implements AnalyticsDataService {
-  _FakeAnalyticsDataService(this._emojiSaved);
+  _FakeAnalyticsDataService(this._emojiSaved, {required this.wordsAreNew});
 
   final Future<bool> Function()? _emojiSaved;
+  final bool wordsAreNew;
+  final Set<ConstructIdentifier> _used = {};
 
   @override
   late final AnalyticsUpdateDispatcher updateDispatcher =
@@ -116,10 +126,26 @@ class _FakeAnalyticsDataService implements AnalyticsDataService {
   @override
   late final AnalyticsUpdateService updateService = _FakeAnalyticsUpdateService(
     _emojiSaved,
+    wordsAreNew ? updateDispatcher : null,
   );
 
   @override
-  bool get isInitializing => true;
+  bool get isInitializing => !wordsAreNew;
+
+  @override
+  bool get isActiveAccount => true;
+
+  @override
+  bool hasUsedConstruct(ConstructIdentifier id) => _used.contains(id);
+
+  @override
+  Future<List<AnalyticsUpdateEvent>> updateLocalAnalytics(
+    AnalyticsUpdate update,
+    String language,
+  ) async {
+    _used.addAll(update.addedConstructs.map((use) => use.identifier));
+    return [XPGainedEvent.fromUses(update.addedConstructs, 0, update.targetID)];
+  }
 
   @override
   bool isConstructBlocked(ConstructIdentifier id) => false;
@@ -128,12 +154,13 @@ class _FakeAnalyticsDataService implements AnalyticsDataService {
   dynamic noSuchMethod(Invocation invocation) => null;
 }
 
-/// Drops the two writes an emoji selection makes: its one-time XP and the
-/// emoji itself.
+/// Drops the two writes an emoji selection makes: its one-time XP, unless a
+/// dispatcher is given to announce it, and the emoji itself.
 class _FakeAnalyticsUpdateService implements AnalyticsUpdateService {
-  _FakeAnalyticsUpdateService(this._emojiSaved);
+  _FakeAnalyticsUpdateService(this._emojiSaved, this._dispatcher);
 
   final Future<bool> Function()? _emojiSaved;
+  final AnalyticsUpdateDispatcher? _dispatcher;
 
   @override
   Future<void> addAnalytics(
@@ -141,7 +168,10 @@ class _FakeAnalyticsUpdateService implements AnalyticsUpdateService {
     List<OneConstructUse> newConstructs,
     String language, {
     bool forceUpdate = false,
-  }) async {}
+  }) async => _dispatcher?.sendLocalAnalyticsUpdate(
+    AnalyticsUpdate(newConstructs, targetID: targetID),
+    language,
+  );
 
   @override
   Future<bool> setLemmaInfo(
