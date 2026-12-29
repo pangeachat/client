@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-29 12:25:07.649147",
+    "@@last_modified": "2026-12-29 15:47:42.356657",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "Slide {index} sa {count}",
     "welcomePauseSlides": "I-pause ang mga slide",
     "welcomePlaySlides": "I-play ang mga slide",
-    "courseCanDoListNewerFormat": "Ang {canDo} list sa kini nga kurso na-save gamit ang mas bag-ong bersyon sa app. I-update ang app aron makita kini."
+    "courseCanDoListNewerFormat": "Ang {canDo} list sa kini nga kurso na-save gamit ang mas bag-ong bersyon sa app. I-update ang app aron makita kini.",
+    "goalStatusInProgress": "Nagpadayon ang tumong",
+    "goalStatusNotStarted": "Wala pa nasugdi ang tumong"
 }

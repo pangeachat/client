@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-29 12:25:08.728869",
+    "@@last_modified": "2026-12-29 15:47:43.143240",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10100,5 +10100,7 @@
     "welcomeSlideOfCount": "Diapositiva {index} de {count}",
     "welcomePauseSlides": "Deter diapositivas",
     "welcomePlaySlides": "Reproducir diapositivas",
-    "courseCanDoListNewerFormat": "A lista de {canDo} deste curso gardouse cunha versión máis recente da aplicación. Actualiza a aplicación para vela."
+    "courseCanDoListNewerFormat": "A lista de {canDo} deste curso gardouse cunha versión máis recente da aplicación. Actualiza a aplicación para vela.",
+    "goalStatusInProgress": "Obxectivo en curso",
+    "goalStatusNotStarted": "Obxectivo sen iniciar"
 }

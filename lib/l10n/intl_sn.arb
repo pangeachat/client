@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-29 12:25:14.013168",
+    "@@last_modified": "2026-12-29 15:47:47.867340",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "Siraidhi {index} pa {count}",
     "welcomePauseSlides": "Misa masiraidhi",
     "welcomePlaySlides": "Ridza masiraidhi",
-    "courseCanDoListNewerFormat": "Rondedzero ye {canDo} yechikamu ichi yakachengetwa neshanduro itsva yeapp. Gadziridza app kuti uione."
+    "courseCanDoListNewerFormat": "Rondedzero ye {canDo} yechikamu ichi yakachengetwa neshanduro itsva yeapp. Gadziridza app kuti uione.",
+    "goalStatusInProgress": "Chinangwa chiri kuenderera",
+    "goalStatusNotStarted": "Chinangwa hachisati chatanga"
 }

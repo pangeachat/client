@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-29 12:25:08.849444",
+    "@@last_modified": "2026-12-29 15:47:43.359855",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "{count} માંથી સ્લાઇડ {index}",
     "welcomePauseSlides": "સ્લાઇડ્સ થોભાવો",
     "welcomePlaySlides": "સ્લાઇડ્સ ચલાવો",
-    "courseCanDoListNewerFormat": "આ કોર્સની {canDo} સૂચિ ઍપના નવા વર્ઝન સાથે સાચવવામાં આવી હતી. તેને જોવા માટે ઍપ અપડેટ કરો."
+    "courseCanDoListNewerFormat": "આ કોર્સની {canDo} સૂચિ ઍપના નવા વર્ઝન સાથે સાચવવામાં આવી હતી. તેને જોવા માટે ઍપ અપડેટ કરો.",
+    "goalStatusInProgress": "ધ્યેય પ્રગતિમાં છે",
+    "goalStatusNotStarted": "ધ્યેય શરૂ થયું નથી"
 }

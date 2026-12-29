@@ -76,14 +76,14 @@ class GoalStatusWidget extends StatelessWidget {
     );
 
     // A diamond is drawn, not written: say for a screen reader what its
-    // fill shows. The words are the map filter's, which mean the same.
+    // fill shows.
     final l10n = L10n.of(context);
     icon = Semantics(
       label: complete
           ? l10n.goalMet
           : fill > 0
-          ? l10n.mapFilterInProgress
-          : l10n.mapFilterNotStarted,
+          ? l10n.goalStatusInProgress
+          : l10n.goalStatusNotStarted,
       child: icon,
     );
 

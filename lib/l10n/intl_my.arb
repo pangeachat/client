@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-29 12:25:12.492030",
+    "@@last_modified": "2026-12-29 15:47:46.355121",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "{count} ခုထဲက {index} ခုမြောက် ဆလိုက်",
     "welcomePauseSlides": "ဆလိုက်များ ခဏရပ်ပါ",
     "welcomePlaySlides": "ဆလိုက်များ ဖွင့်ပါ",
-    "courseCanDoListNewerFormat": "ဤသင်တန်း၏ {canDo} စာရင်းကို အက်ပ်၏ ပိုမိုအသစ်ဖြစ်သော ဗားရှင်းဖြင့် သိမ်းဆည်းထားသည်။ ၎င်းကိုကြည့်ရှုရန် အက်ပ်ကို အပ်ဒိတ်လုပ်ပါ။"
+    "courseCanDoListNewerFormat": "ဤသင်တန်း၏ {canDo} စာရင်းကို အက်ပ်၏ ပိုမိုအသစ်ဖြစ်သော ဗားရှင်းဖြင့် သိမ်းဆည်းထားသည်။ ၎င်းကိုကြည့်ရှုရန် အက်ပ်ကို အပ်ဒိတ်လုပ်ပါ။",
+    "goalStatusInProgress": "ပန်းတိုင်ရောက်ရန် ကြိုးစားနေဆဲ",
+    "goalStatusNotStarted": "ပန်းတိုင် မစတင်ရသေးပါ"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-29 12:25:15.140034",
+    "@@last_modified": "2026-12-29 15:47:48.631445",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "{count} نىڭ {index} سىلايدى",
     "welcomePauseSlides": "سىلايدلارنى توختات",
     "welcomePlaySlides": "سىلايدلارنى قوي",
-    "courseCanDoListNewerFormat": "بۇ دەرسلىكنىڭ {canDo} تىزىملىكى ئەپنىڭ يېڭى نەشرىدە ساقلانغان. كۆرۈش ئۈچۈن ئەپنى يېڭىلاڭ."
+    "courseCanDoListNewerFormat": "بۇ دەرسلىكنىڭ {canDo} تىزىملىكى ئەپنىڭ يېڭى نەشرىدە ساقلانغان. كۆرۈش ئۈچۈن ئەپنى يېڭىلاڭ.",
+    "goalStatusInProgress": "نىشان ئىجرا قىلىنىۋاتىدۇ",
+    "goalStatusNotStarted": "نىشان باشلانمىدى"
 }

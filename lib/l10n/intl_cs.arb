@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-29 12:25:07.526565",
+    "@@last_modified": "2026-12-29 15:47:42.415042",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10588,5 +10588,7 @@
     "welcomeSlideOfCount": "Snímek {index} z {count}",
     "welcomePauseSlides": "Pozastavit snímky",
     "welcomePlaySlides": "Přehrát snímky",
-    "courseCanDoListNewerFormat": "Seznam {canDo} tohoto kurzu byl uložen novější verzí aplikace. Aktualizujte aplikaci, abyste jej viděli."
+    "courseCanDoListNewerFormat": "Seznam {canDo} tohoto kurzu byl uložen novější verzí aplikace. Aktualizujte aplikaci, abyste jej viděli.",
+    "goalStatusInProgress": "Cíl probíhá",
+    "goalStatusNotStarted": "Cíl nezapočat"
 }

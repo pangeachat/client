@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-29 12:25:11.297595",
+    "@@last_modified": "2026-12-29 15:47:45.345509",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "سلایدی {index} لە {count}",
     "welcomePauseSlides": "ڕاگرتنی سلایدەکان",
     "welcomePlaySlides": "لێدانی سلایدەکان",
-    "courseCanDoListNewerFormat": "لیستی {canDo}ی ئەم خولە بە وەشانی نوێتری ئەپەکە پاشەکەوت کراوە. ئەپەکە نوێ بکەرەوە بۆ بینینی."
+    "courseCanDoListNewerFormat": "لیستی {canDo}ی ئەم خولە بە وەشانی نوێتری ئەپەکە پاشەکەوت کراوە. ئەپەکە نوێ بکەرەوە بۆ بینینی.",
+    "goalStatusInProgress": "ئامانج لە پێشکەوتندایە",
+    "goalStatusNotStarted": "ئامانج دەستی پێنەکردووە"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ny",
-    "@@last_modified": "2026-12-29 12:25:12.740384",
+    "@@last_modified": "2026-12-29 15:47:46.815623",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Bwerezani mawu achinsinsi",
     "notAnImage": "Si fayilo ya chithunzi.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "Chithunzi {index} cha {count}",
     "welcomePauseSlides": "Imitsa zithunzi",
     "welcomePlaySlides": "Sewerani zithunzi",
-    "courseCanDoListNewerFormat": "Mndandanda wa {canDo} wa kosi iyi unasungidwa ndi mtundu watsopano wa pulogalamu. Sinthani pulogalamu kuti muwone."
+    "courseCanDoListNewerFormat": "Mndandanda wa {canDo} wa kosi iyi unasungidwa ndi mtundu watsopano wa pulogalamu. Sinthani pulogalamu kuti muwone.",
+    "goalStatusInProgress": "Cholinga chikuchitika",
+    "goalStatusNotStarted": "Cholinga sichinayambike"
 }

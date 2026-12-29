@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-29 12:25:15.369436",
+    "@@last_modified": "2026-12-29 15:47:49.002804",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -10104,5 +10104,7 @@
     "welcomeSlideOfCount": "{count} tadan {index}-slayd",
     "welcomePauseSlides": "Slaydlarni toʻxtatish",
     "welcomePlaySlides": "Slaydlarni ijro etish",
-    "courseCanDoListNewerFormat": "Ushbu kursning {canDo} roʻyxati ilovaning yangiroq versiyasi bilan saqlangan. Uni koʻrish uchun ilovani yangilang."
+    "courseCanDoListNewerFormat": "Ushbu kursning {canDo} roʻyxati ilovaning yangiroq versiyasi bilan saqlangan. Uni koʻrish uchun ilovani yangilang.",
+    "goalStatusInProgress": "Maqsad davom etmoqda",
+    "goalStatusNotStarted": "Maqsad boshlanmagan"
 }

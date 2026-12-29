@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-29 12:25:10.189197",
+    "@@last_modified": "2026-12-29 15:47:44.516345",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10863,5 +10863,7 @@
     "welcomeSlideOfCount": "{count}枚中{index}枚目",
     "welcomePauseSlides": "スライドを一時停止",
     "welcomePlaySlides": "スライドを再生",
-    "courseCanDoListNewerFormat": "このコースの{canDo}リストは、新しいバージョンのアプリで保存されました。表示するにはアプリを更新してください。"
+    "courseCanDoListNewerFormat": "このコースの{canDo}リストは、新しいバージョンのアプリで保存されました。表示するにはアプリを更新してください。",
+    "goalStatusInProgress": "目標進行中",
+    "goalStatusNotStarted": "目標未開始"
 }

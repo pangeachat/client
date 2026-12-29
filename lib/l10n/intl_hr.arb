@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-29 12:25:09.416627",
+    "@@last_modified": "2026-12-29 15:47:43.827045",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10533,5 +10533,7 @@
     "welcomeSlideOfCount": "Slajd {index} od {count}",
     "welcomePauseSlides": "Pauziraj slajdove",
     "welcomePlaySlides": "Pokreni slajdove",
-    "courseCanDoListNewerFormat": "Popis {canDo} ovog tečaja spremljen je novijom verzijom aplikacije. Ažurirajte aplikaciju da biste ga vidjeli."
+    "courseCanDoListNewerFormat": "Popis {canDo} ovog tečaja spremljen je novijom verzijom aplikacije. Ažurirajte aplikaciju da biste ga vidjeli.",
+    "goalStatusInProgress": "Cilj u tijeku",
+    "goalStatusNotStarted": "Cilj nije započet"
 }

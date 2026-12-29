@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-29 12:25:11.118423",
+    "@@last_modified": "2026-12-29 15:47:45.184830",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "Slide {index} pan {count}",
     "welcomePauseSlides": "Stop di slides",
     "welcomePlaySlides": "Play di slides",
-    "courseCanDoListNewerFormat": "Dis kos in {canDo} lis bin sev wit wan nyuwan veshon pan di ap. Apdet di ap fɔ si am."
+    "courseCanDoListNewerFormat": "Dis kos in {canDo} lis bin sev wit wan nyuwan veshon pan di ap. Apdet di ap fɔ si am.",
+    "goalStatusInProgress": "Di gol de go bifo",
+    "goalStatusNotStarted": "Di gol nɔt stat yet"
 }

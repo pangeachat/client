@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-29 12:25:08.237333",
+    "@@last_modified": "2026-12-29 15:47:42.812929",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10097,5 +10097,7 @@
     "welcomeSlideOfCount": "Slaid {index} / {count}",
     "welcomePauseSlides": "Peata slaidid",
     "welcomePlaySlides": "Esita slaidid",
-    "courseCanDoListNewerFormat": "Selle kursuse {canDo} loend salvestati rakenduse uuema versiooniga. Uuendage rakendust, et seda näha."
+    "courseCanDoListNewerFormat": "Selle kursuse {canDo} loend salvestati rakenduse uuema versiooniga. Uuendage rakendust, et seda näha.",
+    "goalStatusInProgress": "Eesmärk pooleli",
+    "goalStatusNotStarted": "Eesmärk alustamata"
 }

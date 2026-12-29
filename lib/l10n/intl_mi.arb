@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-29 12:25:11.922178",
+    "@@last_modified": "2026-12-29 15:47:45.781607",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "Rūri {index} o {count}",
     "welcomePauseSlides": "Tātarihia ngā rūri",
     "welcomePlaySlides": "Whakatangihia ngā rūri",
-    "courseCanDoListNewerFormat": "I tiakina te rārangi {canDo} o tēnei akoranga ki tētahi putanga hōu ake o te taupānga. Whakahōu i te taupānga kia kite ai koe."
+    "courseCanDoListNewerFormat": "I tiakina te rārangi {canDo} o tēnei akoranga ki tētahi putanga hōu ake o te taupānga. Whakahōu i te taupānga kia kite ai koe.",
+    "goalStatusInProgress": "Whāinga e ahu whakamua ana",
+    "goalStatusNotStarted": "Kāore anō kia tīmata te whāinga"
 }

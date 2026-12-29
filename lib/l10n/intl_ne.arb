@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-29 12:25:12.386673",
+    "@@last_modified": "2026-12-29 15:47:46.518391",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "{count} मध्ये स्लाइड {index}",
     "welcomePauseSlides": "स्लाइडहरू रोक्नुहोस्",
     "welcomePlaySlides": "स्लाइडहरू प्ले गर्नुहोस्",
-    "courseCanDoListNewerFormat": "यो कोर्सको {canDo} सूची एपको नयाँ संस्करणमा सेभ गरिएको थियो। यसलाई हेर्नको लागि एप अपडेट गर्नुहोस्।"
+    "courseCanDoListNewerFormat": "यो कोर्सको {canDo} सूची एपको नयाँ संस्करणमा सेभ गरिएको थियो। यसलाई हेर्नको लागि एप अपडेट गर्नुहोस्।",
+    "goalStatusInProgress": "लक्ष्य प्रगतिमा छ",
+    "goalStatusNotStarted": "लक्ष्य सुरु भएको छैन"
 }

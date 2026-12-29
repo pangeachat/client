@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-29 12:25:08.408818",
+    "@@last_modified": "2026-12-29 15:47:42.889539",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10100,5 +10100,7 @@
     "welcomeSlideOfCount": "{index}/{count} diapositiba",
     "welcomePauseSlides": "Pausatu diapositibak",
     "welcomePlaySlides": "Erreproduzitu diapositibak",
-    "courseCanDoListNewerFormat": "Ikastaro honen {canDo} zerrenda aplikazioaren bertsio berriago batekin gorde da. Eguneratu aplikazioa ikusteko."
+    "courseCanDoListNewerFormat": "Ikastaro honen {canDo} zerrenda aplikazioaren bertsio berriago batekin gorde da. Eguneratu aplikazioa ikusteko.",
+    "goalStatusInProgress": "Helburua abian da",
+    "goalStatusNotStarted": "Helburua ez da hasi"
 }

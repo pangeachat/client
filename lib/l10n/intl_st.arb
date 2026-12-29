@@ -1,6 +1,6 @@
 {
     "@@locale": "st",
-    "@@last_modified": "2026-12-29 12:25:14.106916",
+    "@@last_modified": "2026-12-29 15:47:48.064182",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Pheta phasewete",
     "notAnImage": "Ha se faele ya setshwantsho.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "Slide {index} ho {count}",
     "welcomePauseSlides": "Emisa li-slide",
     "welcomePlaySlides": "Bapala li-slide",
-    "courseCanDoListNewerFormat": "Lenane la {canDo} la thupelo ena le bolokiloe ka mofuta o mocha oa sesebelisoa. Ntlafatsa sesebelisoa ho le bona."
+    "courseCanDoListNewerFormat": "Lenane la {canDo} la thupelo ena le bolokiloe ka mofuta o mocha oa sesebelisoa. Ntlafatsa sesebelisoa ho le bona.",
+    "goalStatusInProgress": "Sepheo sea tsoela pele",
+    "goalStatusNotStarted": "Sepheo ha se so qale"
 }

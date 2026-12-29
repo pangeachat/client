@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:10.497091",
+    "@@last_modified": "2026-12-29 15:47:44.961672",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10293,5 +10293,7 @@
     "welcomeSlideOfCount": "{count}개 중 {index}번째 슬라이드",
     "welcomePauseSlides": "슬라이드 일시정지",
     "welcomePlaySlides": "슬라이드 재생",
-    "courseCanDoListNewerFormat": "이 코스의 {canDo} 목록은 최신 버전의 앱으로 저장되었습니다. 앱을 업데이트하여 확인하세요."
+    "courseCanDoListNewerFormat": "이 코스의 {canDo} 목록은 최신 버전의 앱으로 저장되었습니다. 앱을 업데이트하여 확인하세요.",
+    "goalStatusInProgress": "목표 진행 중",
+    "goalStatusNotStarted": "목표 시작 안 됨"
 }

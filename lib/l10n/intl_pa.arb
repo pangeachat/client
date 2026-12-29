@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-29 12:25:12.848326",
+    "@@last_modified": "2026-12-29 15:47:47.043451",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "ਸਲਾਈਡ {index} ਵਿੱਚੋਂ {count}",
     "welcomePauseSlides": "ਸਲਾਈਡਾਂ ਰੋਕੋ",
     "welcomePlaySlides": "ਸਲਾਈਡਾਂ ਚਲਾਓ",
-    "courseCanDoListNewerFormat": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਐਪ ਦੇ ਨਵੇਂ ਵਰਜ਼ਨ ਨਾਲ ਸੇਵ ਕੀਤੀ ਗਈ ਸੀ। ਇਸਨੂੰ ਦੇਖਣ ਲਈ ਐਪ ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ।"
+    "courseCanDoListNewerFormat": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਐਪ ਦੇ ਨਵੇਂ ਵਰਜ਼ਨ ਨਾਲ ਸੇਵ ਕੀਤੀ ਗਈ ਸੀ। ਇਸਨੂੰ ਦੇਖਣ ਲਈ ਐਪ ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ।",
+    "goalStatusInProgress": "ਟੀਚਾ ਪ੍ਰਗਤੀ ਵਿੱਚ ਹੈ",
+    "goalStatusNotStarted": "ਟੀਚਾ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਇਆ"
 }

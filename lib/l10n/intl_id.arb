@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:09.718957",
+    "@@last_modified": "2026-12-29 15:47:44.285490",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10173,5 +10173,7 @@
     "welcomeSlideOfCount": "Slide {index} dari {count}",
     "welcomePauseSlides": "Jeda slide",
     "welcomePlaySlides": "Putar slide",
-    "courseCanDoListNewerFormat": "Daftar {canDo} kursus ini disimpan dengan versi aplikasi yang lebih baru. Perbarui aplikasi untuk melihatnya."
+    "courseCanDoListNewerFormat": "Daftar {canDo} kursus ini disimpan dengan versi aplikasi yang lebih baru. Perbarui aplikasi untuk melihatnya.",
+    "goalStatusInProgress": "Sasaran sedang berjalan",
+    "goalStatusNotStarted": "Sasaran belum dimulai"
 }

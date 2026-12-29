@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-29 12:25:06.996474",
+    "@@last_modified": "2026-12-29 15:47:41.783586",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "{count} slayddan {index}. slayd",
     "welcomePauseSlides": "Slaydları dayandırın",
     "welcomePlaySlides": "Slaydları oynatın",
-    "courseCanDoListNewerFormat": "Bu kursun {canDo} siyahısı tətbiqin daha yeni versiyası ilə yadda saxlanılıb. Onu görmək üçün tətbiqi yeniləyin."
+    "courseCanDoListNewerFormat": "Bu kursun {canDo} siyahısı tətbiqin daha yeni versiyası ilə yadda saxlanılıb. Onu görmək üçün tətbiqi yeniləyin.",
+    "goalStatusInProgress": "Məqsəd davam edir",
+    "goalStatusNotStarted": "Məqsəd başlamayıb"
 }

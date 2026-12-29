@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:07.415223",
+    "@@last_modified": "2026-12-29 15:47:42.117596",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10227,5 +10227,7 @@
     "welcomeSlideOfCount": "Diapositiva {index} de {count}",
     "welcomePauseSlides": "Pausa les diapositives",
     "welcomePlaySlides": "Reprodueix les diapositives",
-    "courseCanDoListNewerFormat": "La llista de {canDo} d'aquest curs es va desar amb una versió més recent de l'aplicació. Actualitza l'aplicació per veure-la."
+    "courseCanDoListNewerFormat": "La llista de {canDo} d'aquest curs es va desar amb una versió més recent de l'aplicació. Actualitza l'aplicació per veure-la.",
+    "goalStatusInProgress": "Objectiu en curs",
+    "goalStatusNotStarted": "Objectiu no iniciat"
 }

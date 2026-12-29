@@ -1764,7 +1764,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-29 12:25:13.570759",
+    "@@last_modified": "2026-12-29 15:47:47.579381",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11039,5 +11039,7 @@
     "welcomeSlideOfCount": "Diapozitiv {index} od {count}",
     "welcomePauseSlides": "Zaustavi diapozitive",
     "welcomePlaySlides": "Predvajaj diapozitive",
-    "courseCanDoListNewerFormat": "Seznam {canDo} tega tečaja je bil shranjen z novejšo različico aplikacije. Posodobite aplikacijo, da si ga ogledate."
+    "courseCanDoListNewerFormat": "Seznam {canDo} tega tečaja je bil shranjen z novejšo različico aplikacije. Posodobite aplikacijo, da si ga ogledate.",
+    "goalStatusInProgress": "Cilj v teku",
+    "goalStatusNotStarted": "Cilj se ni začel"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-29 12:25:07.913244",
+    "@@last_modified": "2026-12-29 15:47:42.442481",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "Sleid {index} o {count}",
     "welcomePauseSlides": "Saib sleidiau",
     "welcomePlaySlides": "Chwarae sleidiau",
-    "courseCanDoListNewerFormat": "Cadwyd rhestr {canDo} y cwrs hwn gyda fersiwn mwy newydd o'r ap. Diweddarwch yr ap i'w gweld."
+    "courseCanDoListNewerFormat": "Cadwyd rhestr {canDo} y cwrs hwn gyda fersiwn mwy newydd o'r ap. Diweddarwch yr ap i'w gweld.",
+    "goalStatusInProgress": "Nod ar waith",
+    "goalStatusNotStarted": "Nid yw'r nod wedi cychwyn"
 }

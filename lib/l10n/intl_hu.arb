@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-29 12:25:09.347053",
+    "@@last_modified": "2026-12-29 15:47:43.895580",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10203,5 +10203,7 @@
     "welcomeSlideOfCount": "{index}/{count}. dia",
     "welcomePauseSlides": "Diák szüneteltetése",
     "welcomePlaySlides": "Diák lejátszása",
-    "courseCanDoListNewerFormat": "A kurzus {canDo} listáját az alkalmazás újabb verziójával mentettük. Frissítse az alkalmazást a megtekintéséhez."
+    "courseCanDoListNewerFormat": "A kurzus {canDo} listáját az alkalmazás újabb verziójával mentettük. Frissítse az alkalmazást a megtekintéséhez.",
+    "goalStatusInProgress": "Cél folyamatban",
+    "goalStatusNotStarted": "Cél nincs elkezdve"
 }

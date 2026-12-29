@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-29 12:25:14.429529",
+    "@@last_modified": "2026-12-29 15:47:48.053811",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "Slide {index} tina {count}",
     "welcomePauseSlides": "Reureuhkeun slide",
     "welcomePlaySlides": "Putar slide",
-    "courseCanDoListNewerFormat": "Daptar {canDo} kursus ieu disimpen ku vérsi aplikasi nu leuwih anyar. Apdet aplikasi pikeun ningali éta."
+    "courseCanDoListNewerFormat": "Daptar {canDo} kursus ieu disimpen ku vérsi aplikasi nu leuwih anyar. Apdet aplikasi pikeun ningali éta.",
+    "goalStatusInProgress": "Tujuan nuju lumangsung",
+    "goalStatusNotStarted": "Tujuan can dimimitian"
 }

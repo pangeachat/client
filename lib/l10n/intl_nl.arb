@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:12.486490",
+    "@@last_modified": "2026-12-29 15:47:46.253962",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10100,5 +10100,7 @@
     "welcomeSlideOfCount": "Dia {index} van {count}",
     "welcomePauseSlides": "Dia's pauzeren",
     "welcomePlaySlides": "Dia's afspelen",
-    "courseCanDoListNewerFormat": "De {canDo}-lijst van deze cursus is opgeslagen met een nieuwere versie van de app. Update de app om deze te bekijken."
+    "courseCanDoListNewerFormat": "De {canDo}-lijst van deze cursus is opgeslagen met een nieuwere versie van de app. Update de app om deze te bekijken.",
+    "goalStatusInProgress": "Doel bezig",
+    "goalStatusNotStarted": "Doel niet gestart"
 }

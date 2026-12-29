@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-29 12:25:12.959166",
+    "@@last_modified": "2026-12-29 15:47:47.034747",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10185,5 +10185,7 @@
     "welcomeSlideOfCount": "Slajd {index} z {count}",
     "welcomePauseSlides": "Wstrzymaj slajdy",
     "welcomePlaySlides": "Odtwórz slajdy",
-    "courseCanDoListNewerFormat": "Lista {canDo} tego kursu została zapisana w nowszej wersji aplikacji. Zaktualizuj aplikację, aby ją zobaczyć."
+    "courseCanDoListNewerFormat": "Lista {canDo} tego kursu została zapisana w nowszej wersji aplikacji. Zaktualizuj aplikację, aby ją zobaczyć.",
+    "goalStatusInProgress": "Cel w toku",
+    "goalStatusNotStarted": "Cel nierozpoczęty"
 }

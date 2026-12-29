@@ -1296,7 +1296,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-29 12:25:07.882636",
+    "@@last_modified": "2026-12-29 15:47:42.393892",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -11014,5 +11014,7 @@
     "welcomeSlideOfCount": "Slide {index} af {count}",
     "welcomePauseSlides": "Sæt slides på pause",
     "welcomePlaySlides": "Afspil slides",
-    "courseCanDoListNewerFormat": "Denne courses {canDo}-liste blev gemt med en nyere version af appen. Opdater appen for at se den."
+    "courseCanDoListNewerFormat": "Denne courses {canDo}-liste blev gemt med en nyere version af appen. Opdater appen for at se den.",
+    "goalStatusInProgress": "Mål i gang",
+    "goalStatusNotStarted": "Mål ikke startet"
 }

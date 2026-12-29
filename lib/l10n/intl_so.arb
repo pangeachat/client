@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-29 12:25:13.818461",
+    "@@last_modified": "2026-12-29 15:47:47.785584",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "Slide {index} ee {count}",
     "welcomePauseSlides": "Jooji slides",
     "welcomePlaySlides": "Ciyaar slides",
-    "courseCanDoListNewerFormat": "Liiska {canDo} ee koorsadan waxa lagu kaydiyay nooc ka cusub abka. Cusboonaysii abka si aad u aragto."
+    "courseCanDoListNewerFormat": "Liiska {canDo} ee koorsadan waxa lagu kaydiyay nooc ka cusub abka. Cusboonaysii abka si aad u aragto.",
+    "goalStatusInProgress": "Hadafku wuu socdaa",
+    "goalStatusNotStarted": "Hadafku ma bilaabmin"
 }

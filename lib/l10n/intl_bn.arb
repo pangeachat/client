@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:06.736169",
+    "@@last_modified": "2026-12-29 15:47:41.759958",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10722,5 +10722,7 @@
     "welcomeSlideOfCount": "{count}টির মধ্যে {index} নম্বর স্লাইড",
     "welcomePauseSlides": "স্লাইডগুলি থামাুন",
     "welcomePlaySlides": "স্লাইডগুলি চালান",
-    "courseCanDoListNewerFormat": "এই কোর্সের {canDo} তালিকা অ্যাপের একটি নতুন সংস্করণ দিয়ে সংরক্ষণ করা হয়েছে। এটি দেখতে অ্যাপটি আপডেট করুন।"
+    "courseCanDoListNewerFormat": "এই কোর্সের {canDo} তালিকা অ্যাপের একটি নতুন সংস্করণ দিয়ে সংরক্ষণ করা হয়েছে। এটি দেখতে অ্যাপটি আপডেট করুন।",
+    "goalStatusInProgress": "লক্ষ্য প্রক্রিয়াধীন",
+    "goalStatusNotStarted": "লক্ষ্য শুরু হয়নি"
 }

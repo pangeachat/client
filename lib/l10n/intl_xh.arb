@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-29 12:25:15.397196",
+    "@@last_modified": "2026-12-29 15:47:49.232076",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "Isilayidi {index} se-{count}",
     "welcomePauseSlides": "Misa izilayidi",
     "welcomePlaySlides": "Dlala izilayidi",
-    "courseCanDoListNewerFormat": "Uluhlu lwe-{canDo} lwale khosi lugcinwe ngenguqulelo entsha yale app. Hlaziya i-app ukuze ulibone."
+    "courseCanDoListNewerFormat": "Uluhlu lwe-{canDo} lwale khosi lugcinwe ngenguqulelo entsha yale app. Hlaziya i-app ukuze ulibone.",
+    "goalStatusInProgress": "Injongo iyaqhubeka",
+    "goalStatusNotStarted": "Injongo ayikaqali"
 }

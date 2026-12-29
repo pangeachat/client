@@ -3511,7 +3511,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-29 12:25:08.651317",
+    "@@last_modified": "2026-12-29 15:47:43.197463",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10111,5 +10111,7 @@
     "welcomeSlideOfCount": "Sleamhnán {index} de {count}",
     "welcomePauseSlides": "Cuir na sleamhnáin ar sos",
     "welcomePlaySlides": "Seinn na sleamhnáin",
-    "courseCanDoListNewerFormat": "Sábháladh liosta {canDo} an chúrsa seo le leagan níos nuaí den aip. Nuashonraigh an aip chun é a fheiceáil."
+    "courseCanDoListNewerFormat": "Sábháladh liosta {canDo} an chúrsa seo le leagan níos nuaí den aip. Nuashonraigh an aip chun é a fheiceáil.",
+    "goalStatusInProgress": "Sprioc ar siúl",
+    "goalStatusNotStarted": "Sprioc gan tosú"
 }

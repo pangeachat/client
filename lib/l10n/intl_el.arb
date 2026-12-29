@@ -3358,7 +3358,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-29 12:25:23.079998",
+    "@@last_modified": "2026-12-29 15:47:42.560240",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10969,5 +10969,7 @@
     "welcomeSlideOfCount": "Διαφάνεια {index} από {count}",
     "welcomePauseSlides": "Παύση διαφανειών",
     "welcomePlaySlides": "Αναπαραγωγή διαφανειών",
-    "courseCanDoListNewerFormat": "Η λίστα {canDo} αυτού του μαθήματος αποθηκεύτηκε με νεότερη έκδοση της εφαρμογής. Ενημερώστε την εφαρμογή για να τη δείτε."
+    "courseCanDoListNewerFormat": "Η λίστα {canDo} αυτού του μαθήματος αποθηκεύτηκε με νεότερη έκδοση της εφαρμογής. Ενημερώστε την εφαρμογή για να τη δείτε.",
+    "goalStatusInProgress": "Ο στόχος βρίσκεται σε εξέλιξη",
+    "goalStatusNotStarted": "Ο στόχος δεν έχει ξεκινήσει"
 }

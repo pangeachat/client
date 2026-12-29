@@ -3484,7 +3484,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-29 12:25:08.528213",
+    "@@last_modified": "2026-12-29 15:47:43.118700",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -10137,5 +10137,7 @@
     "welcomeSlideOfCount": "Dia {index}/{count}",
     "welcomePauseSlides": "Keskeytä diat",
     "welcomePlaySlides": "Toista diat",
-    "courseCanDoListNewerFormat": "Tämän kurssin {canDo}-lista tallennettiin sovelluksen uudemmalla versiolla. Päivitä sovellus nähdäksesi sen."
+    "courseCanDoListNewerFormat": "Tämän kurssin {canDo}-lista tallennettiin sovelluksen uudemmalla versiolla. Päivitä sovellus nähdäksesi sen.",
+    "goalStatusInProgress": "Tavoite käynnissä",
+    "goalStatusNotStarted": "Tavoitetta ei ole aloitettu"
 }

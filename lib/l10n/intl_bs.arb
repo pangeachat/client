@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-29 12:25:23.219117",
+    "@@last_modified": "2026-12-29 15:47:41.756101",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "Slajd {index} od {count}",
     "welcomePauseSlides": "Pauziraj slajdove",
     "welcomePlaySlides": "Pokreni slajdove",
-    "courseCanDoListNewerFormat": "Lista {canDo} ovog kursa je sačuvana novijom verzijom aplikacije. Ažurirajte aplikaciju da biste je vidjeli."
+    "courseCanDoListNewerFormat": "Lista {canDo} ovog kursa je sačuvana novijom verzijom aplikacije. Ažurirajte aplikaciju da biste je vidjeli.",
+    "goalStatusInProgress": "Cilj u toku",
+    "goalStatusNotStarted": "Cilj nije započet"
 }

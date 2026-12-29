@@ -55,8 +55,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.bySemanticsLabel('Goal met'), findsOneWidget);
-    expect(find.bySemanticsLabel('In progress'), findsOneWidget);
-    expect(find.bySemanticsLabel('Not started'), findsOneWidget);
+    expect(find.bySemanticsLabel('Goal in progress'), findsOneWidget);
+    expect(find.bySemanticsLabel('Goal not started'), findsOneWidget);
     handle.dispose();
   });
 

@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-29 12:25:14.764771",
+    "@@last_modified": "2026-12-29 15:47:48.808752",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10100,5 +10100,7 @@
     "welcomeSlideOfCount": "Слайд {index} з {count}",
     "welcomePauseSlides": "Призупинити слайди",
     "welcomePlaySlides": "Відтворити слайди",
-    "courseCanDoListNewerFormat": "Список {canDo} цього курсу було збережено в новішій версії програми. Оновіть програму, щоб переглянути його."
+    "courseCanDoListNewerFormat": "Список {canDo} цього курсу було збережено в новішій версії програми. Оновіть програму, щоб переглянути його.",
+    "goalStatusInProgress": "Ціль виконується",
+    "goalStatusNotStarted": "Ціль не розпочато"
 }

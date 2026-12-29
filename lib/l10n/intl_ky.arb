@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-29 12:25:11.077054",
+    "@@last_modified": "2026-12-29 15:47:45.213617",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "{count} ичинен {index}-слайд",
     "welcomePauseSlides": "Слайддарды тындыруу",
     "welcomePlaySlides": "Слайддарды ойнотуу",
-    "courseCanDoListNewerFormat": "Бул курстун {canDo} тизмеси колдонмонун жаңыраак версиясы менен сакталган. Аны көрүү үчүн колдонмону жаңыртыңыз."
+    "courseCanDoListNewerFormat": "Бул курстун {canDo} тизмеси колдонмонун жаңыраак версиясы менен сакталган. Аны көрүү үчүн колдонмону жаңыртыңыз.",
+    "goalStatusInProgress": "Максат аткарылууда",
+    "goalStatusNotStarted": "Максат башталган жок"
 }

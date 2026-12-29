@@ -1,6 +1,6 @@
 {
     "@@locale": "ar",
-    "@@last_modified": "2026-12-29 12:25:06.937965",
+    "@@last_modified": "2026-12-29 15:47:41.642703",
     "about": "حول",
     "@about": {
         "type": "String",
@@ -10403,5 +10403,7 @@
     "welcomeSlideOfCount": "شريحة {index} من {count}",
     "welcomePauseSlides": "إيقاف الشرائح مؤقتًا",
     "welcomePlaySlides": "تشغيل الشرائح",
-    "courseCanDoListNewerFormat": "تم حفظ قائمة {canDo} لهذه الدورة باستخدام إصدار أحدث من التطبيق. حدّث التطبيق لرؤيتها."
+    "courseCanDoListNewerFormat": "تم حفظ قائمة {canDo} لهذه الدورة باستخدام إصدار أحدث من التطبيق. حدّث التطبيق لرؤيتها.",
+    "goalStatusInProgress": "الهدف قيد التقدم",
+    "goalStatusNotStarted": "لم يبدأ الهدف"
 }

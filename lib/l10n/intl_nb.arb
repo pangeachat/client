@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:12.299740",
+    "@@last_modified": "2026-12-29 15:47:46.267983",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10157,5 +10157,7 @@
     "welcomeSlideOfCount": "Lysbilde {index} av {count}",
     "welcomePauseSlides": "Sett lysbilder på pause",
     "welcomePlaySlides": "Spill av lysbilder",
-    "courseCanDoListNewerFormat": "Denne {canDo}-listen for kurset ble lagret med en nyere versjon av appen. Oppdater appen for å se den."
+    "courseCanDoListNewerFormat": "Denne {canDo}-listen for kurset ble lagret med en nyere versjon av appen. Oppdater appen for å se den.",
+    "goalStatusInProgress": "Mål pågår",
+    "goalStatusNotStarted": "Mål ikke startet"
 }

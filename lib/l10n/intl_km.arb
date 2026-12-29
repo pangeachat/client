@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-29 12:25:10.766311",
+    "@@last_modified": "2026-12-29 15:47:44.885194",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "ស្លាយទី {index} នៃ {count}",
     "welcomePauseSlides": "ផ្អាកស្លាយ",
     "welcomePlaySlides": "ចាក់ស្លាយ",
-    "courseCanDoListNewerFormat": "បញ្ជី {canDo} នៃវគ្គសិក្សានេះត្រូវបានរក្សាទុកជាមួយកម្មវិធីកំណែថ្មីជាង។ សូមអាប់ដេតកម្មវិធីដើម្បីមើលវា។"
+    "courseCanDoListNewerFormat": "បញ្ជី {canDo} នៃវគ្គសិក្សានេះត្រូវបានរក្សាទុកជាមួយកម្មវិធីកំណែថ្មីជាង។ សូមអាប់ដេតកម្មវិធីដើម្បីមើលវា។",
+    "goalStatusInProgress": "គោលដៅកំពុងដំណើរការ",
+    "goalStatusNotStarted": "គោលដៅមិនទាន់ចាប់ផ្តើម"
 }

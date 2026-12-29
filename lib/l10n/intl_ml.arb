@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-29 12:25:11.735179",
+    "@@last_modified": "2026-12-29 15:47:45.800776",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "{count} എണ്ണത്തിൽ {index} സ്ലൈഡ്",
     "welcomePauseSlides": "സ്ലൈഡുകൾ നിർത്തുക",
     "welcomePlaySlides": "സ്ലൈഡുകൾ പ്ലേ ചെയ്യുക",
-    "courseCanDoListNewerFormat": "ഈ കോഴ്‌സിന്റെ {canDo} ലിസ്റ്റ് ആപ്പിന്റെ പുതിയ പതിപ്പിലാണ് സേവ് ചെയ്തിരിക്കുന്നത്. ഇത് കാണുന്നതിന് ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക."
+    "courseCanDoListNewerFormat": "ഈ കോഴ്‌സിന്റെ {canDo} ലിസ്റ്റ് ആപ്പിന്റെ പുതിയ പതിപ്പിലാണ് സേവ് ചെയ്തിരിക്കുന്നത്. ഇത് കാണുന്നതിന് ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക.",
+    "goalStatusInProgress": "ലക്ഷ്യം പുരോഗമിക്കുന്നു",
+    "goalStatusNotStarted": "ലക്ഷ്യം ആരംഭിച്ചിട്ടില്ല"
 }

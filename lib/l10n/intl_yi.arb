@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-29 12:25:15.501059",
+    "@@last_modified": "2026-12-29 15:47:49.379683",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "רוקן {index} פון {count}",
     "welcomePauseSlides": "אָפּשטעלן רוקן",
     "welcomePlaySlides": "שפּילן רוקן",
-    "courseCanDoListNewerFormat": "די {canDo} רשימה פון דעם קורס איז געראטעוועט געווארן מיט א נייער ווערסיע פון דער אַפּ. דערהייַנטיקט די אַפּ צו זען עס."
+    "courseCanDoListNewerFormat": "די {canDo} רשימה פון דעם קורס איז געראטעוועט געווארן מיט א נייער ווערסיע פון דער אַפּ. דערהייַנטיקט די אַפּ צו זען עס.",
+    "goalStatusInProgress": "ציל אין פּראָגרעס",
+    "goalStatusNotStarted": "ציל נישט אָנגעהויבן"
 }

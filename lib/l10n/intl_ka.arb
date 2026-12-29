@@ -1899,7 +1899,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-29 12:25:10.355558",
+    "@@last_modified": "2026-12-29 15:47:44.774168",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10994,5 +10994,7 @@
     "welcomeSlideOfCount": "სლაიდი {index} / {count}",
     "welcomePauseSlides": "სლაიდების დაპაუზება",
     "welcomePlaySlides": "სლაიდების დაკვრა",
-    "courseCanDoListNewerFormat": "ამ კურსის {canDo} სია შენახულია აპის უფრო ახალი ვერსიით. განაახლეთ აპი მის სანახავად."
+    "courseCanDoListNewerFormat": "ამ კურსის {canDo} სია შენახულია აპის უფრო ახალი ვერსიით. განაახლეთ აპი მის სანახავად.",
+    "goalStatusInProgress": "მიზანი მიმდინარეობს",
+    "goalStatusNotStarted": "მიზანი არ დაწყებულა"
 }

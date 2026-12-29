@@ -1224,7 +1224,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-29 12:25:23.085610",
+    "@@last_modified": "2026-12-29 15:47:49.098747",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11051,5 +11051,7 @@
     "welcomeSlideOfCount": "第 {index} 頁，共 {count} 頁",
     "welcomePauseSlides": "暫停幻燈片",
     "welcomePlaySlides": "播放幻燈片",
-    "courseCanDoListNewerFormat": "此課程嘅{canDo}列表係用新版本嘅應用程式儲存嘅。請更新應用程式以查看。"
+    "courseCanDoListNewerFormat": "此課程嘅{canDo}列表係用新版本嘅應用程式儲存嘅。請更新應用程式以查看。",
+    "goalStatusInProgress": "目標進行中",
+    "goalStatusNotStarted": "目標未開始"
 }

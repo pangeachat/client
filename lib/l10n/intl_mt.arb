@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-29 12:25:12.068882",
+    "@@last_modified": "2026-12-29 15:47:46.302495",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "Slide {index} minn {count}",
     "welcomePauseSlides": "Issospendi s-slides",
     "welcomePlaySlides": "Ilgħab is-slides",
-    "courseCanDoListNewerFormat": "Il-lista ta' {canDo} ta' dan il-kors ġiet salvata b'verżjoni aktar ġdida tal-app. Aġġorna l-app biex taraha."
+    "courseCanDoListNewerFormat": "Il-lista ta' {canDo} ta' dan il-kors ġiet salvata b'verżjoni aktar ġdida tal-app. Aġġorna l-app biex taraha.",
+    "goalStatusInProgress": "Għan fil-progress",
+    "goalStatusNotStarted": "Għan mhux mibdi"
 }

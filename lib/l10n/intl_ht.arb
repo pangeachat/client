@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-29 12:25:09.535538",
+    "@@last_modified": "2026-12-29 15:47:43.875525",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "Glisad {index} sou {count}",
     "welcomePauseSlides": "Poz glisad yo",
     "welcomePlaySlides": "Jwe glisad yo",
-    "courseCanDoListNewerFormat": "Lis {canDo} kou sa a te sove ak yon vèsyon pi resan aplikasyon an. Mete aplikasyon an ajou pou w ka wè li."
+    "courseCanDoListNewerFormat": "Lis {canDo} kou sa a te sove ak yon vèsyon pi resan aplikasyon an. Mete aplikasyon an ajou pou w ka wè li.",
+    "goalStatusInProgress": "Objektif an pwogrè",
+    "goalStatusNotStarted": "Objektif pa kòmanse"
 }

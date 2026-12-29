@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-29 12:25:06.882890",
+    "@@last_modified": "2026-12-29 15:47:41.827738",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "Слайд {index} от {count}",
     "welcomePauseSlides": "Пауза на слайдовете",
     "welcomePlaySlides": "Пусни слайдовете",
-    "courseCanDoListNewerFormat": "Списъкът {canDo} на този курс е запазен с по-нова версия на приложението. Актуализирайте приложението, за да го видите."
+    "courseCanDoListNewerFormat": "Списъкът {canDo} на този курс е запазен с по-нова версия на приложението. Актуализирайте приложението, за да го видите.",
+    "goalStatusInProgress": "Целта е в процес",
+    "goalStatusNotStarted": "Целта не е започната"
 }

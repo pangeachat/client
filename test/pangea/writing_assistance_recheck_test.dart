@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/constants/model_keys.dart';
 import 'package:fluffychat/routes/chat/choreographer/assistance_state_enum.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreo_constants.dart';
@@ -16,6 +17,7 @@ import 'package:fluffychat/routes/chat/choreographer/choreographer_state_extensi
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_request_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/igc_response_model.dart';
 import 'package:fluffychat/routes/chat/choreographer/igc/pangea_match_status_enum.dart';
+import 'package:fluffychat/routes/chat/choreographer/igc/start_igc_button.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'activity_play_level/ready_pangea_controller.dart';
@@ -208,5 +210,42 @@ void main() {
       expect(c.igcController.hasAcceptedMatches, isTrue);
       expect(c.assistanceState, AssistanceStateEnum.igcComplete);
     });
+  });
+
+  // #10084: the lightbulb is there only while a hint is, whether or not the
+  // hint strip is open.
+  testWidgets('the lightbulb goes when the hint clears', (tester) async {
+    late Choreographer c;
+    await tester.runAsync(() async {
+      c = (await choreographer()).c;
+    });
+    c.textController.text = '';
+    c.orchestratorController.hint.value = 'Say the price too.';
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: L10n.localizationsDelegates,
+        home: Scaffold(
+          body: StartIGCButton(
+            onPressed: () {},
+            choreographer: c,
+            initialState: c.assistanceState,
+            initialForegroundColor: Colors.white,
+            hintOpen: ValueNotifier(false),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byIcon(Icons.lightbulb_outline), findsOneWidget);
+
+    // One frame with no time passed: only the hint's own change can have
+    // redrawn the button.
+    c.orchestratorController.hint.value = '';
+    await tester.pump();
+    expect(find.byIcon(Icons.lightbulb_outline), findsNothing);
+
+    // Let the typing timer the emptied box started run out.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 11));
   });
 }

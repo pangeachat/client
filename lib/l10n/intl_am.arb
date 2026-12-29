@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-29 12:25:07.144594",
+    "@@last_modified": "2026-12-29 15:47:41.819352",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "ስላይድ {index} ከ {count}",
     "welcomePauseSlides": "ስላይዶችን አቁም",
     "welcomePlaySlides": "ስላይዶችን አጫውት",
-    "courseCanDoListNewerFormat": "የዚህ ኮርስ {canDo} ዝርዝር በአዲስ የመተግበሪያው ስሪት ተቀምጧል። ለማየት መተግበሪያውን ያዘምኑ።"
+    "courseCanDoListNewerFormat": "የዚህ ኮርስ {canDo} ዝርዝር በአዲስ የመተግበሪያው ስሪት ተቀምጧል። ለማየት መተግበሪያውን ያዘምኑ።",
+    "goalStatusInProgress": "ግብ በመካሄድ ላይ",
+    "goalStatusNotStarted": "ግብ አልተጀመረም"
 }

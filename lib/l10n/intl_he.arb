@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:09.285730",
+    "@@last_modified": "2026-12-29 15:47:43.816619",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -11008,5 +11008,7 @@
     "welcomeSlideOfCount": "שקופית {index} מתוך {count}",
     "welcomePauseSlides": "השהה שקופיות",
     "welcomePlaySlides": "הפעל שקופיות",
-    "courseCanDoListNewerFormat": "רשימת ה-{canDo} של הקורס נשמרה בגרסה חדשה יותר של האפליקציה. עדכן את האפליקציה כדי לראות אותה."
+    "courseCanDoListNewerFormat": "רשימת ה-{canDo} של הקורס נשמרה בגרסה חדשה יותר של האפליקציה. עדכן את האפליקציה כדי לראות אותה.",
+    "goalStatusInProgress": "היעד בתהליך",
+    "goalStatusNotStarted": "היעד לא התחיל"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:26:02.236535",
+    "@@last_modified": "2026-12-29 15:47:42.448791",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -11039,5 +11039,7 @@
     "welcomeSlideOfCount": "Bildo {index} el {count}",
     "welcomePauseSlides": "Paŭzi lumbildojn",
     "welcomePlaySlides": "Ludi lumbildojn",
-    "courseCanDoListNewerFormat": "La {canDo} listo de ĉi tiu kurso estis konservita per pli nova versio de la aplikaĵo. Ĝisdatigu la aplikaĵon por vidi ĝin."
+    "courseCanDoListNewerFormat": "La {canDo} listo de ĉi tiu kurso estis konservita per pli nova versio de la aplikaĵo. Ĝisdatigu la aplikaĵon por vidi ĝin.",
+    "goalStatusInProgress": "Celo progresas",
+    "goalStatusNotStarted": "Celo ne komencita"
 }

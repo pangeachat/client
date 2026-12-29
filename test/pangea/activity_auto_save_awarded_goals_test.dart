@@ -347,9 +347,12 @@ void main() {
       },
     };
     await state(earned);
+    final readsOnceFound = analytics.reads;
+    expect(readsOnceFound, lessThanOrEqualTo(readsAfterStart + 1));
+    await state(earned);
     await state(earned);
     expect(recorded(), hasLength(written));
-    expect(analytics.reads, lessThanOrEqualTo(readsAfterStart + 1));
+    expect(analytics.reads, readsOnceFound);
   });
 
   test('a goal awarded on a saved session recounts course progress', () async {

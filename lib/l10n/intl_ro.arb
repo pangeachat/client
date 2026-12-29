@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:13.348314",
+    "@@last_modified": "2026-12-29 15:47:47.180934",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10826,5 +10826,7 @@
     "welcomeSlideOfCount": "Slide-ul {index} din {count}",
     "welcomePauseSlides": "Întrerupe slide-urile",
     "welcomePlaySlides": "Redă slide-urile",
-    "courseCanDoListNewerFormat": "Lista de {canDo} a acestui curs a fost salvată cu o versiune mai nouă a aplicației. Actualizează aplicația pentru a o vedea."
+    "courseCanDoListNewerFormat": "Lista de {canDo} a acestui curs a fost salvată cu o versiune mai nouă a aplicației. Actualizează aplicația pentru a o vedea.",
+    "goalStatusInProgress": "Obiectiv în desfășurare",
+    "goalStatusNotStarted": "Obiectiv neînceput"
 }

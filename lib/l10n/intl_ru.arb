@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-29 12:25:25.832118",
+    "@@last_modified": "2026-12-29 15:47:47.060129",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11071,5 +11071,7 @@
     "welcomeSlideOfCount": "Слайд {index} из {count}",
     "welcomePauseSlides": "Приостановить слайды",
     "welcomePlaySlides": "Воспроизвести слайды",
-    "courseCanDoListNewerFormat": "Список {canDo} этого курса был сохранен в более новой версии приложения. Обновите приложение, чтобы увидеть его."
+    "courseCanDoListNewerFormat": "Список {canDo} этого курса был сохранен в более новой версии приложения. Обновите приложение, чтобы увидеть его.",
+    "goalStatusInProgress": "Цель в процессе",
+    "goalStatusNotStarted": "Цель не начата"
 }

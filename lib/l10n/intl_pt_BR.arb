@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:13.048002",
+    "@@last_modified": "2026-12-29 15:47:47.131160",
     "about": "Sobre",
     "@about": {
         "type": "String",
@@ -10100,5 +10100,7 @@
     "welcomeSlideOfCount": "Slide {index} de {count}",
     "welcomePauseSlides": "Pausar slides",
     "welcomePlaySlides": "Reproduzir slides",
-    "courseCanDoListNewerFormat": "A lista de {canDo} deste curso foi salva com uma versão mais recente do aplicativo. Atualize o aplicativo para vê-la."
+    "courseCanDoListNewerFormat": "A lista de {canDo} deste curso foi salva com uma versão mais recente do aplicativo. Atualize o aplicativo para vê-la.",
+    "goalStatusInProgress": "Meta em andamento",
+    "goalStatusNotStarted": "Meta não iniciada"
 }

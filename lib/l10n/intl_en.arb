@@ -7261,6 +7261,14 @@
     "@goalMet": {
         "description": "A row in the Level page's list of what earned the learner XP: they met one of their goals in an activity. The XP it earned stands at the end of the row."
     },
+    "goalStatusInProgress": "Goal in progress",
+    "@goalStatusInProgress": {
+        "description": "Read aloud by a screen reader for one goal's diamond in an activity: the learner has got part of the way to this goal."
+    },
+    "goalStatusNotStarted": "Goal not started",
+    "@goalStatusNotStarted": {
+        "description": "Read aloud by a screen reader for one goal's diamond in an activity: the learner has made no progress on this goal yet."
+    },
     "courseCanDoListUnavailable": "This course's {canDo} list isn't available right now. Try again in a moment.",
     "@courseCanDoListUnavailable": {
         "description": "canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",

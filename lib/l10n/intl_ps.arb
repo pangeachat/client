@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-29 12:25:13.056708",
+    "@@last_modified": "2026-12-29 15:47:47.095062",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2750,5 +2750,7 @@
     "welcomeSlideOfCount": "د {count} څخه {index} سلایډ",
     "welcomePauseSlides": "سلایډونه ودروئ",
     "welcomePlaySlides": "سلایډونه پلی کړئ",
-    "courseCanDoListNewerFormat": "د دې کورس {canDo} لیست د اپلیکیشن په نوې نسخه کې خوندي شوی دی. د لیدلو لپاره اپلیکیشن تازه کړئ."
+    "courseCanDoListNewerFormat": "د دې کورس {canDo} لیست د اپلیکیشن په نوې نسخه کې خوندي شوی دی. د لیدلو لپاره اپلیکیشن تازه کړئ.",
+    "goalStatusInProgress": "هدف په پرمختګ کې دی",
+    "goalStatusNotStarted": "هدف نه دی پیل شوی"
 }
