@@ -3319,7 +3319,6 @@
     "speakingExercisesTooltip": "Berbicara",
     "duration": "Durasi",
     "transcriptionFailed": "Gagal menyalin audio",
-    "aUserIsKnocking": "1 pengguna meminta bergabung dengan kursus Anda",
     "usersAreKnocking": "{users} pengguna meminta bergabung dengan kursus Anda",
     "failedToFetchTranscription": "Gagal mengambil transkripsi",
     "deleteEmptySpaceDesc": "Kursus akan dihapus untuk semua peserta. Tindakan ini tidak dapat dibatalkan.",
@@ -5659,10 +5658,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10171,5 +10166,6 @@
     "welcomeSlideOfCount": "Slide {index} dari {count}",
     "welcomePauseSlides": "Jeda slide",
     "welcomePlaySlides": "Putar slide",
-    "courseCanDoListNewerFormat": "Daftar {canDo} kursus ini disimpan dengan versi aplikasi yang lebih baru. Perbarui aplikasi untuk melihatnya."
+    "courseCanDoListNewerFormat": "Daftar {canDo} kursus ini disimpan dengan versi aplikasi yang lebih baru. Perbarui aplikasi untuk melihatnya.",
+    "courseNumberLabel": "Menunggu Anda: {count}"
 }

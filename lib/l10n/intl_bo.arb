@@ -2795,7 +2795,6 @@
     "speakingExercisesTooltip": "ནང་སྐད",
     "duration": "ཆོས་ཚད",
     "transcriptionFailed": "རང་སྣང་ཚིག་གི་སྐད་རེད་མེད།",
-    "aUserIsKnocking": "1 སྤྱིར་བཏང་བའི་ལས་སྤྱོད་སྤྱོད་མཁན་གྱིས་སྤྱོད་དགོས་ཡོད།",
     "usersAreKnocking": "{users} སྤྱིར་བཏང་བའི་ལས་སྤྱོད་སྤྱོད་མཁན་ཚོས་སྤྱོད་དགོས་ཡོད།",
     "failedToFetchTranscription": "རང་སྣང་ཚིག་གི་སྐད་རེད་མེད།",
     "deleteEmptySpaceDesc": "འདི་ལས་སྤྱོད་ལས་སྤྱོད་མི་ཚུལ་ལས་སྤྱོད་གནང་བའི་སློབ་ཚན་ཚུ་གཏོད་ནས་སྤྱོད་མི་ཚུལ་ལས་སྤྱོད་གནང་བའི་ལས་རོལ།",
@@ -5584,10 +5583,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -9707,5 +9702,6 @@
     "welcomeSlideOfCount": "སྒྲུབ་བྱེད་ {count} ནང་གི་ {index}",
     "welcomePauseSlides": "སྒྲུབ་བྱེད་མཚམས་འཇོག",
     "welcomePlaySlides": "སྒྲུབ་བྱེད་གཏོང་བ།",
-    "courseCanDoListNewerFormat": "སློབ་ཚན་འདིའི་ {canDo} ཐོ་གཞུང་འདི་མཉེན་ཆས་ཀྱི་ཐོན་གསར་པའི་ནང་ཉར་ཚགས་བྱས་ཡོད། དེ་མཐོང་བར་མཉེན་ཆས་གསར་སྒྱུར་བྱེད་དགོས།"
+    "courseCanDoListNewerFormat": "སློབ་ཚན་འདིའི་ {canDo} ཐོ་གཞུང་འདི་མཉེན་ཆས་ཀྱི་ཐོན་གསར་པའི་ནང་ཉར་ཚགས་བྱས་ཡོད། དེ་མཐོང་བར་མཉེན་ཆས་གསར་སྒྱུར་བྱེད་དགོས།",
+    "courseNumberLabel": "ཁྱེད་རང་ལ་སྒུག་བཞིན་པ། {count}"
 }

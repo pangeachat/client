@@ -3379,7 +3379,6 @@
     "speakingExercisesTooltip": "Puhuminen",
     "duration": "Kesto",
     "transcriptionFailed": "Äänen litteröinti epäonnistui",
-    "aUserIsKnocking": "Yksi käyttäjä pyytää liittymään kurssiisi",
     "usersAreKnocking": "{users} käyttäjää pyytää liittymään kurssiisi",
     "failedToFetchTranscription": "Äänityksen hakeminen epäonnistui",
     "deleteEmptySpaceDesc": "Kurssi poistetaan kaikilta osallistujilta. Tätä toimintoa ei voi peruuttaa.",
@@ -5724,10 +5723,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10135,5 +10130,6 @@
     "welcomeSlideOfCount": "Dia {index}/{count}",
     "welcomePauseSlides": "Keskeytä diat",
     "welcomePlaySlides": "Toista diat",
-    "courseCanDoListNewerFormat": "Tämän kurssin {canDo}-lista tallennettiin sovelluksen uudemmalla versiolla. Päivitä sovellus nähdäksesi sen."
+    "courseCanDoListNewerFormat": "Tämän kurssin {canDo}-lista tallennettiin sovelluksen uudemmalla versiolla. Päivitä sovellus nähdäksesi sen.",
+    "courseNumberLabel": "Odottaa sinua: {count}"
 }

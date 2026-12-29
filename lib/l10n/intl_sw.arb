@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Kuzungumza",
     "duration": "Muda",
     "transcriptionFailed": "Imeshindwa kunakili sauti",
-    "aUserIsKnocking": "Mtumiaji 1 anaomba kujiunga na kozi yako",
     "usersAreKnocking": "Watumiaji {users} wanaomba kujiunga na kozi yako",
     "failedToFetchTranscription": "Imeshindwa kupata unukuzi",
     "deleteEmptySpaceDesc": "Kozi itafutwa kwa washiriki wote. Kitendo hiki hakiwezi kutenduliwa.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Slaidi {index} kati ya {count}",
     "welcomePauseSlides": "Sitisha slaidi",
     "welcomePlaySlides": "Cheza slaidi",
-    "courseCanDoListNewerFormat": "Orodha ya {canDo} ya kozi hii iliwekwa akiba na toleo jipya zaidi la programu. Sasisha programu ili kuiona."
+    "courseCanDoListNewerFormat": "Orodha ya {canDo} ya kozi hii iliwekwa akiba na toleo jipya zaidi la programu. Sasisha programu ili kuiona.",
+    "courseNumberLabel": "Inakungoja: {count}"
 }

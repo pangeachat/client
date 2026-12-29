@@ -3220,7 +3220,6 @@
     "speakingExercisesTooltip": "Konuşma",
     "duration": "Süre",
     "transcriptionFailed": "Sesin yazıya dökülmesi başarısız oldu",
-    "aUserIsKnocking": "1 kullanıcı kursunuza katılmak istiyor",
     "usersAreKnocking": "{users} kullanıcı kursunuza katılmak istiyor",
     "failedToFetchTranscription": "Yazıya dökme alınamadı",
     "deleteEmptySpaceDesc": "Kurs tüm katılımcılar için silinecek. Bu işlem geri alınamaz.",
@@ -5854,10 +5853,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10396,5 +10391,6 @@
     "welcomeSlideOfCount": "{count} slayttan {index}. slayt",
     "welcomePauseSlides": "Slaytları duraklat",
     "welcomePlaySlides": "Slaytları oynat",
-    "courseCanDoListNewerFormat": "Bu kursun {canDo} listesi uygulamanın daha yeni bir sürümüyle kaydedildi. Görmek için uygulamayı güncelleyin."
+    "courseCanDoListNewerFormat": "Bu kursun {canDo} listesi uygulamanın daha yeni bir sürümüyle kaydedildi. Görmek için uygulamayı güncelleyin.",
+    "courseNumberLabel": "Seni bekliyor: {count}"
 }

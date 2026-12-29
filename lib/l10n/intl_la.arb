@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Loquendum",
     "duration": "Duratio",
     "transcriptionFailed": "Transcriptio soni defecit",
-    "aUserIsKnocking": "1 usor rogat ut cursui tuo coniungatur",
     "usersAreKnocking": "{users} usores rogant ut cursui tuo coniungantur",
     "failedToFetchTranscription": "Transcriptio recuperari non potuit",
     "deleteEmptySpaceDesc": "Cursus omnibus participibus delebitur. Haec actio revocari non potest.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Imago {index} de {count}",
     "welcomePauseSlides": "Imagines intermitte",
     "welcomePlaySlides": "Imagines lude",
-    "courseCanDoListNewerFormat": "Hui cursus {canDo} index recentiore app versione servatus est. App renova ut videas."
+    "courseCanDoListNewerFormat": "Hui cursus {canDo} index recentiore app versione servatus est. App renova ut videas.",
+    "courseNumberLabel": "Te exspectant: {count}"
 }

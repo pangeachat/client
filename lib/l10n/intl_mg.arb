@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Fiteny",
     "duration": "Faharetana",
     "transcriptionFailed": "Tsy nahomby ny fanoratana feo",
-    "aUserIsKnocking": "Misy mpampiasa 1 mangataka hiditra amin'ny fampianaranao",
     "usersAreKnocking": "Misy mpampiasa {users} mangataka hiditra amin'ny fampianaranao",
     "failedToFetchTranscription": "Tsy nahomby ny fakana ny fanoratana",
     "deleteEmptySpaceDesc": "Hofafana ho an'ny mpandray anjara rehetra ny fampianarana. Tsy azo averina ity hetsika ity.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Sary {index} amin'ny {count}",
     "welcomePauseSlides": "Ajanony ny sary",
     "welcomePlaySlides": "Alefaso ny sary",
-    "courseCanDoListNewerFormat": "Voatahiry tamin'ny kinova vaovao kokoa an'ny fampiharana ity lisitry ny {canDo} an'ity taranja ity. Havaozy ny fampiharana hahitanao azy."
+    "courseCanDoListNewerFormat": "Voatahiry tamin'ny kinova vaovao kokoa an'ny fampiharana ity lisitry ny {canDo} an'ity taranja ity. Havaozy ny fampiharana hahitanao azy.",
+    "courseNumberLabel": "Miandry anao: {count}"
 }

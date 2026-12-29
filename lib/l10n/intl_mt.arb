@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Tkellem",
     "duration": "Tul",
     "transcriptionFailed": "It-traskrizzjoni tal-awdjo falliet",
-    "aUserIsKnocking": "Utent 1 qed jitlob biex jingħaqad mal-kors tiegħek",
     "usersAreKnocking": "{users} utenti qed jitolbu biex jingħaqdu mal-kors tiegħek",
     "failedToFetchTranscription": "Falli biex iġib it-traskrizzjoni",
     "deleteEmptySpaceDesc": "Il-kors jitħassar għall-parteċipanti kollha. Din l-azzjoni ma tistax titneħħa.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Slide {index} minn {count}",
     "welcomePauseSlides": "Issospendi s-slides",
     "welcomePlaySlides": "Ilgħab is-slides",
-    "courseCanDoListNewerFormat": "Il-lista ta' {canDo} ta' dan il-kors ġiet salvata b'verżjoni aktar ġdida tal-app. Aġġorna l-app biex taraha."
+    "courseCanDoListNewerFormat": "Il-lista ta' {canDo} ta' dan il-kors ġiet salvata b'verżjoni aktar ġdida tal-app. Aġġorna l-app biex taraha.",
+    "courseNumberLabel": "Qed jistennewk: {count}"
 }

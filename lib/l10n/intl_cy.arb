@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Siarad",
     "duration": "Hyd",
     "transcriptionFailed": "Methodd trawsgrifio sain",
-    "aUserIsKnocking": "Mae 1 defnyddiwr yn gofyn i ymuno â'ch cwrs",
     "usersAreKnocking": "Mae {users} defnyddiwr yn gofyn i ymuno â'ch cwrs",
     "failedToFetchTranscription": "Methodd nôl trawsgrifiad",
     "deleteEmptySpaceDesc": "Caiff y cwrs ei ddileu ar gyfer pob cyfranogwr. Ni ellir dadwneud y weithred hon.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Sleid {index} o {count}",
     "welcomePauseSlides": "Saib sleidiau",
     "welcomePlaySlides": "Chwarae sleidiau",
-    "courseCanDoListNewerFormat": "Cadwyd rhestr {canDo} y cwrs hwn gyda fersiwn mwy newydd o'r ap. Diweddarwch yr ap i'w gweld."
+    "courseCanDoListNewerFormat": "Cadwyd rhestr {canDo} y cwrs hwn gyda fersiwn mwy newydd o'r ap. Diweddarwch yr ap i'w gweld.",
+    "courseNumberLabel": "Yn aros amdanoch chi: {count}"
 }

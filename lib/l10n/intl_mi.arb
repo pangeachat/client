@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Kōrero",
     "duration": "Roa",
     "transcriptionFailed": "I rahua te tuhi i te oro",
-    "aUserIsKnocking": "1 kaiwhakamahi e tono ana kia uru mai ki tō akoranga",
     "usersAreKnocking": "{users} ngā kaiwhakamahi e tono ana kia uru mai ki tō akoranga",
     "failedToFetchTranscription": "I rahua te tiki i te tuhi",
     "deleteEmptySpaceDesc": "Ka mukua te akoranga mō ngā kaiuru katoa. Kāore e taea te whakahoki i tēnei mahi.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Rūri {index} o {count}",
     "welcomePauseSlides": "Tātarihia ngā rūri",
     "welcomePlaySlides": "Whakatangihia ngā rūri",
-    "courseCanDoListNewerFormat": "I tiakina te rārangi {canDo} o tēnei akoranga ki tētahi putanga hōu ake o te taupānga. Whakahōu i te taupānga kia kite ai koe."
+    "courseCanDoListNewerFormat": "I tiakina te rārangi {canDo} o tēnei akoranga ki tētahi putanga hōu ake o te taupānga. Whakahōu i te taupānga kia kite ai koe.",
+    "courseNumberLabel": "E tatari ana ki a koe: {count}"
 }

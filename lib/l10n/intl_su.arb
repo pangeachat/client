@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Nyarios",
     "duration": "Durasi",
     "transcriptionFailed": "Gagal nyalin audio",
-    "aUserIsKnocking": "1 pangguna nyuhunkeun gabung kana kursus anjeun",
     "usersAreKnocking": "{users} pangguna nyuhunkeun gabung kana kursus anjeun",
     "failedToFetchTranscription": "Gagal ngamuat transkripsi",
     "deleteEmptySpaceDesc": "Kursus bakal dihapus pikeun sadaya pamilon. Tindakan ieu teu tiasa dibatalkeun.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Slide {index} tina {count}",
     "welcomePauseSlides": "Reureuhkeun slide",
     "welcomePlaySlides": "Putar slide",
-    "courseCanDoListNewerFormat": "Daptar {canDo} kursus ieu disimpen ku vérsi aplikasi nu leuwih anyar. Apdet aplikasi pikeun ningali éta."
+    "courseCanDoListNewerFormat": "Daptar {canDo} kursus ieu disimpen ku vérsi aplikasi nu leuwih anyar. Apdet aplikasi pikeun ningali éta.",
+    "courseNumberLabel": "Ngantosan anjeun: {count}"
 }

@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Сүйлөө",
     "duration": "Узактыгы",
     "transcriptionFailed": "Аудиону транскрипциялоо ишке ашкан жок",
-    "aUserIsKnocking": "1 колдонуучу курсуңузга кошулууну суранууда",
     "usersAreKnocking": "{users} колдонуучулар курсуңузга кошулууну суранууда",
     "failedToFetchTranscription": "Транскрипцияны алуу ишке ашкан жок",
     "deleteEmptySpaceDesc": "Курс бардык катышуучулар үчүн өчүрүлөт. Бул аракетти жокко чыгаруу мүмкүн эмес.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "{count} ичинен {index}-слайд",
     "welcomePauseSlides": "Слайддарды тындыруу",
     "welcomePlaySlides": "Слайддарды ойнотуу",
-    "courseCanDoListNewerFormat": "Бул курстун {canDo} тизмеси колдонмонун жаңыраак версиясы менен сакталган. Аны көрүү үчүн колдонмону жаңыртыңыз."
+    "courseCanDoListNewerFormat": "Бул курстун {canDo} тизмеси колдонмонун жаңыраак версиясы менен сакталган. Аны көрүү үчүн колдонмону жаңыртыңыз.",
+    "courseNumberLabel": "Сизди күтөт: {count}"
 }

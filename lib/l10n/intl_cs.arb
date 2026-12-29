@@ -3016,7 +3016,6 @@
     "speakingExercisesTooltip": "Mluvení",
     "duration": "Doba trvání",
     "transcriptionFailed": "Nepodařilo se přepsat zvuk",
-    "aUserIsKnocking": "1 uživatel žádá o připojení k vašemu kurzu",
     "usersAreKnocking": "{users} uživatelů žádá o připojení k vašemu kurzu",
     "failedToFetchTranscription": "Nepodařilo se načíst přepis",
     "deleteEmptySpaceDesc": "Kurz bude smazán pro všechny účastníky. Tato akce nelze vrátit zpět.",
@@ -6058,10 +6057,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10586,5 +10581,6 @@
     "welcomeSlideOfCount": "Snímek {index} z {count}",
     "welcomePauseSlides": "Pozastavit snímky",
     "welcomePlaySlides": "Přehrát snímky",
-    "courseCanDoListNewerFormat": "Seznam {canDo} tohoto kurzu byl uložen novější verzí aplikace. Aktualizujte aplikaci, abyste jej viděli."
+    "courseCanDoListNewerFormat": "Seznam {canDo} tohoto kurzu byl uložen novější verzí aplikace. Aktualizujte aplikaci, abyste jej viděli.",
+    "courseNumberLabel": "Čeká na vás: {count}"
 }

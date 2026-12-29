@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Ukukhuluma",
     "duration": "Isikhathi",
     "transcriptionFailed": "Ukuloba umsindo kwehlulekile",
-    "aUserIsKnocking": "Umsebenzisi ongu-1 ucela ukujoyina isifundo sakho",
     "usersAreKnocking": "{users} abasebenzisi bacela ukujoyina isifundo sakho",
     "failedToFetchTranscription": "Kwehlulekile ukuthola ukuloba",
     "deleteEmptySpaceDesc": "Isifundo sizosuswa kubo bonke abahlanganyeli. Lesi senzo asikwazi ukuhlehliswa.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Isilayidi {index} kwangu-{count}",
     "welcomePauseSlides": "Misa isikhashana amaslayidi",
     "welcomePlaySlides": "Dlala amaslayidi",
-    "courseCanDoListNewerFormat": "Uhlu lwe-{canDo} lwalolu hlelo lwagcinwa ngenguqulo entsha yohlelo lokusebenza. Buyekeza uhlelo lokusebenza ukuze ulubone."
+    "courseCanDoListNewerFormat": "Uhlu lwe-{canDo} lwalolu hlelo lwagcinwa ngenguqulo entsha yohlelo lokusebenza. Buyekeza uhlelo lokusebenza ukuze ulubone.",
+    "courseNumberLabel": "Ikulindile: {count}"
 }

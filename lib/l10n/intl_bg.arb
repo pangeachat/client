@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Говорене",
     "duration": "Продължителност",
     "transcriptionFailed": "Неуспешно транскрибиране на аудиото",
-    "aUserIsKnocking": "1 потребител иска да се присъедини към вашия курс",
     "usersAreKnocking": "{users} потребители искат да се присъединят към вашия курс",
     "failedToFetchTranscription": "Неуспешно извличане на транскрипция",
     "deleteEmptySpaceDesc": "Курсът ще бъде изтрит за всички участници. Това действие не може да бъде отменено.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Слайд {index} от {count}",
     "welcomePauseSlides": "Пауза на слайдовете",
     "welcomePlaySlides": "Пусни слайдовете",
-    "courseCanDoListNewerFormat": "Списъкът {canDo} на този курс е запазен с по-нова версия на приложението. Актуализирайте приложението, за да го видите."
+    "courseCanDoListNewerFormat": "Списъкът {canDo} на този курс е запазен с по-нова версия на приложението. Актуализирайте приложението, за да го видите.",
+    "courseNumberLabel": "Чакат те: {count}"
 }

@@ -361,6 +361,33 @@ void main() {
     });
   });
 
+  testWidgets('the Courses item and the number on it read as one button', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpNav(
+      tester,
+      // The shape of the course number's badge: a labelled mark stacked on
+      // the button.
+      coursesBadgeBuilder: (child) => Stack(
+        children: [
+          child,
+          Semantics(
+            label: '2 waiting',
+            child: const SizedBox.square(dimension: 8),
+          ),
+        ],
+      ),
+    );
+
+    final node = tester
+        .getSemantics(find.bySemanticsLabel('2 waiting'))
+        .getSemanticsData();
+    expect(node.tooltip, 'Courses');
+    expect(node.flagsCollection.isButton, isTrue);
+    semantics.dispose();
+  });
+
   group('cavity open height', () {
     testWidgets('a section cavity opens at half height by default', (
       tester,

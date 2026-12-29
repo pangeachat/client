@@ -3284,7 +3284,6 @@
     "speakingExercisesTooltip": "Parlar",
     "duration": "Durada",
     "transcriptionFailed": "Error en transcriure l'àudio",
-    "aUserIsKnocking": "1 usuari està sol·licitant unir-se al teu curs",
     "usersAreKnocking": "{users} usuaris estan sol·licitant unir-se al teu curs",
     "failedToFetchTranscription": "Error en obtenir la transcripció",
     "deleteEmptySpaceDesc": "El curs s'eliminarà per a tots els participants. Aquesta acció no es pot desfer.",
@@ -5683,10 +5682,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10225,5 +10220,6 @@
     "welcomeSlideOfCount": "Diapositiva {index} de {count}",
     "welcomePauseSlides": "Pausa les diapositives",
     "welcomePlaySlides": "Reprodueix les diapositives",
-    "courseCanDoListNewerFormat": "La llista de {canDo} d'aquest curs es va desar amb una versió més recent de l'aplicació. Actualitza l'aplicació per veure-la."
+    "courseCanDoListNewerFormat": "La llista de {canDo} d'aquest curs es va desar amb una versió més recent de l'aplicació. Actualitza l'aplicació per veure-la.",
+    "courseNumberLabel": "T'esperen: {count}"
 }

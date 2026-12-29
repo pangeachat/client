@@ -2215,7 +2215,6 @@
     "speakingExercisesTooltip": "דיבור",
     "duration": "משך זמן",
     "transcriptionFailed": "ההמרה לקול נכשלה",
-    "aUserIsKnocking": "משתמש אחד מבקש להצטרף לקורס שלך",
     "usersAreKnocking": "{users} משתמשים מבקשים להצטרף לקורס שלך",
     "failedToFetchTranscription": "הטעינה של ההמרה נכשלה",
     "deleteEmptySpaceDesc": "הקורס יימחק לכל המשתתפים. פעולה זו אינה ניתנת לביטול.",
@@ -6464,10 +6463,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -11006,5 +11001,6 @@
     "welcomeSlideOfCount": "שקופית {index} מתוך {count}",
     "welcomePauseSlides": "השהה שקופיות",
     "welcomePlaySlides": "הפעל שקופיות",
-    "courseCanDoListNewerFormat": "רשימת ה-{canDo} של הקורס נשמרה בגרסה חדשה יותר של האפליקציה. עדכן את האפליקציה כדי לראות אותה."
+    "courseCanDoListNewerFormat": "רשימת ה-{canDo} של הקורס נשמרה בגרסה חדשה יותר של האפליקציה. עדכן את האפליקציה כדי לראות אותה.",
+    "courseNumberLabel": "מחכה לך: {count}"
 }

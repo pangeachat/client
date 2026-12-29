@@ -2947,7 +2947,6 @@
     "speakingExercisesTooltip": "การพูด",
     "duration": "ระยะเวลา",
     "transcriptionFailed": "ไม่สามารถถอดเสียงได้",
-    "aUserIsKnocking": "ผู้ใช้ 1 คนกำลังขอเข้าร่วมหลักสูตรของคุณ",
     "usersAreKnocking": "{users} ผู้ใช้กำลังขอเข้าร่วมหลักสูตรของคุณ",
     "failedToFetchTranscription": "ไม่สามารถดึงข้อมูลการถอดเสียงได้",
     "deleteEmptySpaceDesc": "หลักสูตรจะถูกลบสำหรับผู้เข้าร่วมทั้งหมด การดำเนินการนี้ไม่สามารถย้อนกลับได้",
@@ -6182,10 +6181,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10724,5 +10719,6 @@
     "welcomeSlideOfCount": "สไลด์ที่ {index} จาก {count}",
     "welcomePauseSlides": "หยุดสไลด์ชั่วคราว",
     "welcomePlaySlides": "เล่นสไลด์",
-    "courseCanDoListNewerFormat": "รายการ {canDo} ของหลักสูตรนี้ถูกบันทึกด้วยแอปเวอร์ชันใหม่กว่า โปรดอัปเดตแอปเพื่อดูรายการ"
+    "courseCanDoListNewerFormat": "รายการ {canDo} ของหลักสูตรนี้ถูกบันทึกด้วยแอปเวอร์ชันใหม่กว่า โปรดอัปเดตแอปเพื่อดูรายการ",
+    "courseNumberLabel": "กำลังรอคุณอยู่: {count}"
 }

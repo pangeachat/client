@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "කථා කිරීම",
     "duration": "කාලය",
     "transcriptionFailed": "ශ්‍රව්‍ය පිටපත් කිරීම අසාර්ථක විය",
-    "aUserIsKnocking": "1 පරිශීලකයෙක් ඔබේ පාඨමාලාවට සම්බන්ධ වීමට ඉල්ලයි",
     "usersAreKnocking": "{users} පරිශීලකයින් ඔබේ පාඨමාලාවට සම්බන්ධ වීමට ඉල්ලයි",
     "failedToFetchTranscription": "පිටපත් කිරීම ලබා ගැනීමට අසමත් විය",
     "deleteEmptySpaceDesc": "පාඨමාලාව සියලුම සහභාගිවන්නන් සඳහා මකා දමනු ඇත. මෙම ක්‍රියාව අහෝසි කළ නොහැක.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "{count}න් {index} වන ස්ලයිඩය",
     "welcomePauseSlides": "ස්ලයිඩ නවත්වන්න",
     "welcomePlaySlides": "ස්ලයිඩ ධාවනය කරන්න",
-    "courseCanDoListNewerFormat": "මෙම පාඨමාලාවේ {canDo} ලැයිස්තුව යෙදුමේ නවතම අනුවාදයකින් සුරැකී ඇත. එය බැලීමට යෙදුම යාවත්කාලීන කරන්න."
+    "courseCanDoListNewerFormat": "මෙම පාඨමාලාවේ {canDo} ලැයිස්තුව යෙදුමේ නවතම අනුවාදයකින් සුරැකී ඇත. එය බැලීමට යෙදුම යාවත්කාලීන කරන්න.",
+    "courseNumberLabel": "ඔබ වෙනුවෙන් බලා සිටී: {count}"
 }

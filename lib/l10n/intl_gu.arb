@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "બોલવું",
     "duration": "સમયગાળો",
     "transcriptionFailed": "ઓડિયોનું ટ્રાન્સક્રિપ્શન નિષ્ફળ થયું",
-    "aUserIsKnocking": "1 વપરાશકર્તા તમારા કોર્સમાં જોડાવા માટે વિનંતી કરી રહ્યો છે",
     "usersAreKnocking": "{users} વપરાશકર્તાઓ તમારા કોર્સમાં જોડાવા માટે વિનંતી કરી રહ્યા છે",
     "failedToFetchTranscription": "ટ્રાન્સક્રિપ્શન મેળવવામાં નિષ્ફળ",
     "deleteEmptySpaceDesc": "કોર્સ બધા સહભાગીઓ માટે ડિલીટ થઈ જશે. આ ક્રિયાને પૂર્વવત્ કરી શકાતી નથી.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "{count} માંથી સ્લાઇડ {index}",
     "welcomePauseSlides": "સ્લાઇડ્સ થોભાવો",
     "welcomePlaySlides": "સ્લાઇડ્સ ચલાવો",
-    "courseCanDoListNewerFormat": "આ કોર્સની {canDo} સૂચિ ઍપના નવા વર્ઝન સાથે સાચવવામાં આવી હતી. તેને જોવા માટે ઍપ અપડેટ કરો."
+    "courseCanDoListNewerFormat": "આ કોર્સની {canDo} સૂચિ ઍપના નવા વર્ઝન સાથે સાચવવામાં આવી હતી. તેને જોવા માટે ઍપ અપડેટ કરો.",
+    "courseNumberLabel": "તમારી રાહ જોવાઈ રહી છે: {count}"
 }

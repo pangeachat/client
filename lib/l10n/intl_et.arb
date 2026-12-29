@@ -3411,7 +3411,6 @@
     "speakingExercisesTooltip": "Rääkimine",
     "duration": "Kestus",
     "transcriptionFailed": "Heli transkribeerimine ebaõnnestus",
-    "aUserIsKnocking": "1 kasutaja soovib liituda sinu ruumiga",
     "usersAreKnocking": "{users} kasutajat soovivad liituda sinu ruumiga",
     "failedToFetchTranscription": "Transkriptsiooni toomine ebaõnnestus",
     "deleteEmptySpaceDesc": "Ruum kustutatakse kõigilt osalejatelt. Seda toimingut ei saa tagasi võtta.",
@@ -5659,10 +5658,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10095,5 +10090,6 @@
     "welcomeSlideOfCount": "Slaid {index} / {count}",
     "welcomePauseSlides": "Peata slaidid",
     "welcomePlaySlides": "Esita slaidid",
-    "courseCanDoListNewerFormat": "Selle kursuse {canDo} loend salvestati rakenduse uuema versiooniga. Uuendage rakendust, et seda näha."
+    "courseCanDoListNewerFormat": "Selle kursuse {canDo} loend salvestati rakenduse uuema versiooniga. Uuendage rakendust, et seda näha.",
+    "courseNumberLabel": "Ootab sind: {count}"
 }

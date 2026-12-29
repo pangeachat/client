@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "ʻŌlelo",
     "duration": "Lōʻihi",
     "transcriptionFailed": "ʻAʻole i hiki ke kākau i ka leo",
-    "aUserIsKnocking": "1 mea hoʻohana e noi ana e komo i kāu papa",
     "usersAreKnocking": "{users} mau mea hoʻohana e noi ana e komo i kāu papa",
     "failedToFetchTranscription": "ʻAʻole i hiki ke kiʻi i ke kākau ʻana",
     "deleteEmptySpaceDesc": "E holoi ʻia ka papa no nā poʻe a pau. ʻAʻole hiki ke hoʻihoʻi ʻia kēia hana.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Paheʻe {index} o {count}",
     "welcomePauseSlides": "Hoʻomaha i nā paheʻe",
     "welcomePlaySlides": "Pāʻani i nā paheʻe",
-    "courseCanDoListNewerFormat": "Ua mālama ʻia ka papa inoa {canDo} o kēia papa me kahi mana hou o ka polokalamu. E hoʻohou i ka polokalamu e ʻike ai."
+    "courseCanDoListNewerFormat": "Ua mālama ʻia ka papa inoa {canDo} o kēia papa me kahi mana hou o ka polokalamu. E hoʻohou i ka polokalamu e ʻike ai.",
+    "courseNumberLabel": "Ke kali nei iā ʻoe: {count}"
 }

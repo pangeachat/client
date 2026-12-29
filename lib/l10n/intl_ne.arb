@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "बोल्ने",
     "duration": "अवधि",
     "transcriptionFailed": "अडियो ट्रान्सक्राइब गर्न असफल भयो",
-    "aUserIsKnocking": "१ प्रयोगकर्ताले तपाईंको कोर्समा सामेल हुन अनुरोध गर्दैछ",
     "usersAreKnocking": "{users} प्रयोगकर्ताहरूले तपाईंको कोर्समा सामेल हुन अनुरोध गर्दैछन्",
     "failedToFetchTranscription": "ट्रान्सक्रिप्शन प्राप्त गर्न असफल भयो",
     "deleteEmptySpaceDesc": "कोर्स सबै सहभागीहरूको लागि मेटिनेछ। यो कार्य पूर्ववत गर्न सकिँदैन।",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "{count} मध्ये स्लाइड {index}",
     "welcomePauseSlides": "स्लाइडहरू रोक्नुहोस्",
     "welcomePlaySlides": "स्लाइडहरू प्ले गर्नुहोस्",
-    "courseCanDoListNewerFormat": "यो कोर्सको {canDo} सूची एपको नयाँ संस्करणमा सेभ गरिएको थियो। यसलाई हेर्नको लागि एप अपडेट गर्नुहोस्।"
+    "courseCanDoListNewerFormat": "यो कोर्सको {canDo} सूची एपको नयाँ संस्करणमा सेभ गरिएको थियो। यसलाई हेर्नको लागि एप अपडेट गर्नुहोस्।",
+    "courseNumberLabel": "तपाईंलाई पर्खिरहेको छ: {count}"
 }

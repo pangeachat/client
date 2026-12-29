@@ -1109,7 +1109,6 @@
     "speakingExercisesTooltip": "口說練習",
     "duration": "持續時間",
     "transcriptionFailed": "轉錄音頻失敗",
-    "aUserIsKnocking": "有用戶請求加入您的課程",
     "usersAreKnocking": "{users} 位用戶請求加入您的課程",
     "failedToFetchTranscription": "獲取轉錄失敗",
     "deleteEmptySpaceDesc": "此課程將被刪除，所有參與者都將失去訪問權限。此操作無法撤銷。",
@@ -6140,10 +6139,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@aUserIsKnocking": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@usersAreKnocking": {
         "type": "int",
         "placeholders": {
@@ -11049,5 +11044,6 @@
     "welcomeSlideOfCount": "第 {index} 頁，共 {count} 頁",
     "welcomePauseSlides": "暫停幻燈片",
     "welcomePlaySlides": "播放幻燈片",
-    "courseCanDoListNewerFormat": "此課程嘅{canDo}列表係用新版本嘅應用程式儲存嘅。請更新應用程式以查看。"
+    "courseCanDoListNewerFormat": "此課程嘅{canDo}列表係用新版本嘅應用程式儲存嘅。請更新應用程式以查看。",
+    "courseNumberLabel": "等你中：{count}"
 }

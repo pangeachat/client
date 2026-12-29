@@ -1926,7 +1926,6 @@
     "speakingExercisesTooltip": "Pagsasalita",
     "duration": "Tagal",
     "transcriptionFailed": "Nabigo sa pag-transcribe ng audio",
-    "aUserIsKnocking": "Isang user ang humihiling na sumali sa iyong kurso",
     "usersAreKnocking": "{users} na mga user ang humihiling na sumali sa iyong kurso",
     "failedToFetchTranscription": "Nabigong makuha ang transkripsyon",
     "deleteEmptySpaceDesc": "Ang kurso ay tatanggalin para sa lahat ng kalahok. Hindi maaaring baligtarin ang aksyong ito.",
@@ -6420,10 +6419,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10952,5 +10947,6 @@
     "welcomeSlideOfCount": "Slide {index} sa {count}",
     "welcomePauseSlides": "I-pause ang mga slide",
     "welcomePlaySlides": "I-play ang mga slide",
-    "courseCanDoListNewerFormat": "Ang listahan ng {canDo} ng kursong ito ay na-save gamit ang mas bagong bersyon ng app. I-update ang app para makita ito."
+    "courseCanDoListNewerFormat": "Ang listahan ng {canDo} ng kursong ito ay na-save gamit ang mas bagong bersyon ng app. I-update ang app para makita ito.",
+    "courseNumberLabel": "Naghihintay sa iyo: {count}"
 }

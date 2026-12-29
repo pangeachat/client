@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Tautala",
     "duration": "Umi",
     "transcriptionFailed": "Ua le mafai ona tusia le leo",
-    "aUserIsKnocking": "1 tagata fa'aaoga o lo'o talosaga e auai i lau vasega",
     "usersAreKnocking": "{users} tagata fa'aaoga o lo'o talosaga e auai i lau vasega",
     "failedToFetchTranscription": "Ua le mafai ona aumai le tusitusiga",
     "deleteEmptySpaceDesc": "O le vasega o le a tapeina mo tagata auai uma. E le mafai ona toe fa'afo'i lenei gaioiga.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Ata {index} o le {count}",
     "welcomePauseSlides": "Taofi ata",
     "welcomePlaySlides": "Tā ata",
-    "courseCanDoListNewerFormat": "O le lisi {canDo} o lenei kosi na sefeina i se lomiga fou o le app. Fa'afou le app e va'ai ai."
+    "courseCanDoListNewerFormat": "O le lisi {canDo} o lenei kosi na sefeina i se lomiga fou o le app. Fa'afou le app e va'ai ai.",
+    "courseNumberLabel": "O loʻo faʻatali mo oe: {count}"
 }

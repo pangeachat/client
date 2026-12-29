@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Schwätzen",
     "duration": "Dauer",
     "transcriptionFailed": "Transkriptioun vum Audio ass feelgeschloen",
-    "aUserIsKnocking": "1 Benotzer freet un, Äre Cours bäizetrieden",
     "usersAreKnocking": "{users} Benotzer froen un, Äre Cours bäizetrieden",
     "failedToFetchTranscription": "Feeler beim Ofruffe vun der Transkriptioun",
     "deleteEmptySpaceDesc": "De Cours gëtt fir all Participanten geläscht. Dës Aktioun kann net réckgängeg gemaach ginn.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Rutsch {index} vun {count}",
     "welcomePauseSlides": "Rutsche pausen",
     "welcomePlaySlides": "Rutsche spillen",
-    "courseCanDoListNewerFormat": "D'Lëscht „{canDo}“ vun dësem Cours gouf mat enger méi neier Versioun vun der App gespäichert. Aktualiséier d'App, fir se ze gesinn."
+    "courseCanDoListNewerFormat": "D'Lëscht „{canDo}“ vun dësem Cours gouf mat enger méi neier Versioun vun der App gespäichert. Aktualiséier d'App, fir se ze gesinn.",
+    "courseNumberLabel": "Waart op dech: {count}"
 }

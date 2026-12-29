@@ -1219,7 +1219,6 @@
     "speakingExercisesTooltip": "Parlamento",
     "duration": "Durata",
     "transcriptionFailed": "Fallite a transcriber le audio",
-    "aUserIsKnocking": "Un usator requesta de junger a tu curso",
     "usersAreKnocking": "{users} usatores requesta de junger a tu curso",
     "failedToFetchTranscription": "Fallite a reciper le transcription",
     "deleteEmptySpaceDesc": "Le curso essera delite pro tote le participantes. Iste action non pote esser annullate.",
@@ -6489,10 +6488,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@aUserIsKnocking": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@usersAreKnocking": {
         "type": "int",
         "placeholders": {
@@ -11028,5 +11023,6 @@
     "welcomeSlideOfCount": "Diapositiva {index} de {count}",
     "welcomePauseSlides": "Pausa diapositivas",
     "welcomePlaySlides": "Reproducer diapositivas",
-    "courseCanDoListNewerFormat": "Le lista de {canDo} de iste curso esseva salveguardate con un version plus nove del app. Actualisa le app pro vider lo."
+    "courseCanDoListNewerFormat": "Le lista de {canDo} de iste curso esseva salveguardate con un version plus nove del app. Actualisa le app pro vider lo.",
+    "courseNumberLabel": "Expectante vos: {count}"
 }

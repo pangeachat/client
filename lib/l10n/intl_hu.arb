@@ -3304,7 +3304,6 @@
     "speakingExercisesTooltip": "Beszéd",
     "duration": "Időtartam",
     "transcriptionFailed": "A hang átirata nem sikerült",
-    "aUserIsKnocking": "1 felhasználó kér csatlakozást a kurzusodhoz",
     "usersAreKnocking": "{users} felhasználó kér csatlakozást a kurzusodhoz",
     "failedToFetchTranscription": "Nem sikerült letölteni a átírást",
     "deleteEmptySpaceDesc": "A kurzus minden résztvevő számára törlésre kerül. Ez a művelet nem vonható vissza.",
@@ -5659,10 +5658,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10201,5 +10196,6 @@
     "welcomeSlideOfCount": "{index}/{count}. dia",
     "welcomePauseSlides": "Diák szüneteltetése",
     "welcomePlaySlides": "Diák lejátszása",
-    "courseCanDoListNewerFormat": "A kurzus {canDo} listáját az alkalmazás újabb verziójával mentettük. Frissítse az alkalmazást a megtekintéséhez."
+    "courseCanDoListNewerFormat": "A kurzus {canDo} listáját az alkalmazás újabb verziójával mentettük. Frissítse az alkalmazást a megtekintéséhez.",
+    "courseNumberLabel": "Vár rád: {count}"
 }

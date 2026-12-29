@@ -1659,7 +1659,6 @@
     "speakingExercisesTooltip": "Govorenje",
     "duration": "Trajanje",
     "transcriptionFailed": "Prepisovanje zvoka ni uspelo",
-    "aUserIsKnocking": "1 uporabnik želi pridružiti se vašemu tečaju",
     "usersAreKnocking": "{users} uporabnikov želi pridružiti se vašemu tečaju",
     "failedToFetchTranscription": "Ni uspelo pridobiti prepis",
     "deleteEmptySpaceDesc": "Tečaj bo izbrisan za vse udeležence. Te dejanje ni mogoče razveljaviti.",
@@ -6498,10 +6497,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@aUserIsKnocking": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@usersAreKnocking": {
         "type": "int",
         "placeholders": {
@@ -11037,5 +11032,6 @@
     "welcomeSlideOfCount": "Diapozitiv {index} od {count}",
     "welcomePauseSlides": "Zaustavi diapozitive",
     "welcomePlaySlides": "Predvajaj diapozitive",
-    "courseCanDoListNewerFormat": "Seznam {canDo} tega tečaja je bil shranjen z novejšo različico aplikacije. Posodobite aplikacijo, da si ga ogledate."
+    "courseCanDoListNewerFormat": "Seznam {canDo} tega tečaja je bil shranjen z novejšo različico aplikacije. Posodobite aplikacijo, da si ga ogledate.",
+    "courseNumberLabel": "Čaka vas: {count}"
 }

@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Pale",
     "duration": "Dire",
     "transcriptionFailed": "Transkripsyon odyo a echwe",
-    "aUserIsKnocking": "1 itilizatè ap mande pou antre nan kou ou",
     "usersAreKnocking": "{users} itilizatè ap mande pou antre nan kou ou",
     "failedToFetchTranscription": "Echwe pou rekipere transkripsyon",
     "deleteEmptySpaceDesc": "Kou a pral efase pou tout patisipan yo. Aksyon sa a pa ka anile.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Glisad {index} sou {count}",
     "welcomePauseSlides": "Poz glisad yo",
     "welcomePlaySlides": "Jwe glisad yo",
-    "courseCanDoListNewerFormat": "Lis {canDo} kou sa a te sove ak yon vèsyon pi resan aplikasyon an. Mete aplikasyon an ajou pou w ka wè li."
+    "courseCanDoListNewerFormat": "Lis {canDo} kou sa a te sove ak yon vèsyon pi resan aplikasyon an. Mete aplikasyon an ajou pou w ka wè li.",
+    "courseNumberLabel": "Ap tann ou: {count}"
 }

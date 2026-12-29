@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "ৱা ঙাংবা",
     "duration": "মতম",
     "transcriptionFailed": "অডিও ট্রান্সক্রাইব তৌবা ফেইল তৌখ্রে",
-    "aUserIsKnocking": "১ ইউজার নহাক্কী কোর্সতা জয়েন তৌনবা হায়জরি",
     "usersAreKnocking": "{users} ইউজার নহাক্কী কোর্সতা জয়েন তৌনবা হায়জরি",
     "failedToFetchTranscription": "ট্রান্সক্রিপশন ফংবা ফেইল তৌখ্রে",
     "deleteEmptySpaceDesc": "কোর্স অদু পার্টিসিপেন্ট পুম্নমক্কীদমক মুত্থৎলগনি। মসিগী থবক অসি হিংগৎনবা য়াদবা থবক অমনি।",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "ꯁ꯭ꯂꯥꯏꯗ {count}ꯒꯤ {index}",
     "welcomePauseSlides": "ꯁ꯭ꯂꯥꯏꯗꯁꯤꯡ ꯂꯦꯞꯊꯅꯕ",
     "welcomePlaySlides": "ꯁ꯭ꯂꯥꯏꯗꯁꯤꯡ ꯆꯠꯍꯟꯕ",
-    "courseCanDoListNewerFormat": "असीगी कोर्सकी {canDo} लिस्त असी एपकी अनौबा भर्जन अमदा सेभ तौरे। उबा ङम्नबा एप असी अपडेट तौ।"
+    "courseCanDoListNewerFormat": "असीगी कोर्सकी {canDo} लिस्त असी एपकी अनौबा भर्जन अमदा सेभ तौरे। उबा ङम्नबा एप असी अपडेट तौ।",
+    "courseNumberLabel": "নঙবু ঙাইদুনা লৈরি: {count}"
 }

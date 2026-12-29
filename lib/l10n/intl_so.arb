@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Ku hadalka",
     "duration": "Muddada",
     "transcriptionFailed": "Wuu ku guuldareystay inuu codka qoraal u beddelo",
-    "aUserIsKnocking": "1 isticmaale ayaa codsanaya inuu ku biiro koorsadaada",
     "usersAreKnocking": "{users} isticmaale ayaa codsanaya inay ku biiraan koorsadaada",
     "failedToFetchTranscription": "Wuu ku guuldareystay inuu soo qaado qoraalka codka",
     "deleteEmptySpaceDesc": "Koorsada waa la tirtiri doonaa dhammaan ka-qaybgalayaasha. Tallaabadan lama laaban karo.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Slide {index} ee {count}",
     "welcomePauseSlides": "Jooji slides",
     "welcomePlaySlides": "Ciyaar slides",
-    "courseCanDoListNewerFormat": "Liiska {canDo} ee koorsadan waxa lagu kaydiyay nooc ka cusub abka. Cusboonaysii abka si aad u aragto."
+    "courseCanDoListNewerFormat": "Liiska {canDo} ee koorsadan waxa lagu kaydiyay nooc ka cusub abka. Cusboonaysii abka si aad u aragto.",
+    "courseNumberLabel": "Ku sugaya: {count}"
 }

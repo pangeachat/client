@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "ಮಾತನಾಡುವುದು",
     "duration": "ಅವಧಿ",
     "transcriptionFailed": "ಆಡಿಯೋ ಪ್ರತಿಲೇಖನ ವಿಫಲವಾಗಿದೆ",
-    "aUserIsKnocking": "1 ಬಳಕೆದಾರರು ನಿಮ್ಮ ಕೋರ್ಸ್‌ಗೆ ಸೇರಲು ವಿನಂತಿಸುತ್ತಿದ್ದಾರೆ",
     "usersAreKnocking": "{users} ಬಳಕೆದಾರರು ನಿಮ್ಮ ಕೋರ್ಸ್‌ಗೆ ಸೇರಲು ವಿನಂತಿಸುತ್ತಿದ್ದಾರೆ",
     "failedToFetchTranscription": "ಪ್ರತಿಲೇಖನವನ್ನು ಪಡೆಯಲು ವಿಫಲವಾಗಿದೆ",
     "deleteEmptySpaceDesc": "ಕೋರ್ಸ್ ಅನ್ನು ಎಲ್ಲಾ ಭಾಗವಹಿಸುವವರಿಗೆ ಅಳಿಸಲಾಗುತ್ತದೆ. ಈ ಕ್ರಿಯೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗುವುದಿಲ್ಲ.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "{count} ರಲ್ಲಿ ಸ್ಲೈಡ್ {index}",
     "welcomePauseSlides": "ಸ್ಲೈಡ್‌ಗಳನ್ನು ವಿರಾಮಗೊಳಿಸಿ",
     "welcomePlaySlides": "ಸ್ಲೈಡ್‌ಗಳನ್ನು ಪ್ಲೇ ಮಾಡಿ",
-    "courseCanDoListNewerFormat": "ಈ ಕೋರ್ಸ್‌ನ {canDo} ಪಟ್ಟಿಯನ್ನು ಅಪ್ಲಿಕೇಶನ್‌ನ ಹೊಸ ಆವೃತ್ತಿಯೊಂದಿಗೆ ಉಳಿಸಲಾಗಿದೆ. ಅದನ್ನು ನೋಡಲು ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ನವೀಕರಿಸಿ."
+    "courseCanDoListNewerFormat": "ಈ ಕೋರ್ಸ್‌ನ {canDo} ಪಟ್ಟಿಯನ್ನು ಅಪ್ಲಿಕೇಶನ್‌ನ ಹೊಸ ಆವೃತ್ತಿಯೊಂದಿಗೆ ಉಳಿಸಲಾಗಿದೆ. ಅದನ್ನು ನೋಡಲು ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ನವೀಕರಿಸಿ.",
+    "courseNumberLabel": "ನಿಮಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ: {count}"
 }

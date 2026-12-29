@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Të folurit",
     "duration": "Kohëzgjatja",
     "transcriptionFailed": "Dështoi transkriptimi i audios",
-    "aUserIsKnocking": "1 përdorues po kërkon të bashkohet në kursin tuaj",
     "usersAreKnocking": "{users} përdorues po kërkojnë të bashkohen në kursin tuaj",
     "failedToFetchTranscription": "Dështoi marrja e transkriptimit",
     "deleteEmptySpaceDesc": "Kursi do të fshihet për të gjithë pjesëmarrësit. Ky veprim nuk mund të anulohet.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Sllajdi {index} nga {count}",
     "welcomePauseSlides": "Ndalo sllajdet",
     "welcomePlaySlides": "Luaj sllajdet",
-    "courseCanDoListNewerFormat": "Lista {canDo} e këtij kursi u ruajt me një version më të ri të aplikacionit. Përditësoni aplikacionin për ta parë."
+    "courseCanDoListNewerFormat": "Lista {canDo} e këtij kursi u ruajt me një version më të ri të aplikacionit. Përditësoni aplikacionin për ta parë.",
+    "courseNumberLabel": "Në pritje për ty: {count}"
 }

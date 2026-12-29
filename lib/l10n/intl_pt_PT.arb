@@ -2405,7 +2405,6 @@
     "speakingExercisesTooltip": "Falar",
     "duration": "Duração",
     "transcriptionFailed": "Falha ao transcrever o áudio",
-    "aUserIsKnocking": "1 utilizador está a solicitar juntar-se ao teu curso",
     "usersAreKnocking": "{users} utilizadores estão a solicitar juntar-se ao teu curso",
     "failedToFetchTranscription": "Falha ao obter a transcrição",
     "deleteEmptySpaceDesc": "O curso será apagado para todos os participantes. Esta ação não pode ser desfeita.",
@@ -6477,10 +6476,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -11009,5 +11004,6 @@
     "welcomeSlideOfCount": "Slide {index} de {count}",
     "welcomePauseSlides": "Pausar slides",
     "welcomePlaySlides": "Reproduzir slides",
-    "courseCanDoListNewerFormat": "A lista de {canDo} deste curso foi guardada com uma versão mais recente da aplicação. Atualize a aplicação para a ver."
+    "courseCanDoListNewerFormat": "A lista de {canDo} deste curso foi guardada com uma versão mais recente da aplicação. Atualize a aplicação para a ver.",
+    "courseNumberLabel": "À sua espera: {count}"
 }

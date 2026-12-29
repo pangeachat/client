@@ -3664,7 +3664,6 @@
     "speakingExercisesTooltip": "Hablar",
     "duration": "Duración",
     "transcriptionFailed": "Error al transcribir el audio",
-    "aUserIsKnocking": "Un usuario está solicitando unirse a tu espacio",
     "usersAreKnocking": "{users} usuarios están solicitando unirse a tu espacio",
     "failedToFetchTranscription": "Error al obtener la transcripción",
     "deleteEmptySpaceDesc": "El espacio será eliminado para todos los participantes. Esta acción no se puede deshacer.",
@@ -3738,10 +3737,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -8371,5 +8366,6 @@
     "welcomeSlideOfCount": "Diapositiva {index} de {count}",
     "welcomePauseSlides": "Pausar diapositivas",
     "welcomePlaySlides": "Reproducir diapositivas",
-    "courseCanDoListNewerFormat": "La lista de {canDo} de este curso se guardó con una versión más reciente de la aplicación. Actualiza la aplicación para verla."
+    "courseCanDoListNewerFormat": "La lista de {canDo} de este curso se guardó con una versión más reciente de la aplicación. Actualiza la aplicación para verla.",
+    "courseNumberLabel": "Esperándote: {count}"
 }

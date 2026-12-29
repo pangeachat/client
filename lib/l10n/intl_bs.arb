@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Govor",
     "duration": "Trajanje",
     "transcriptionFailed": "Transkripcija zvuka nije uspjela",
-    "aUserIsKnocking": "1 korisnik traži da se pridruži vašem kursu",
     "usersAreKnocking": "{users} korisnika traži da se pridruži vašem kursu",
     "failedToFetchTranscription": "Preuzimanje transkripcije nije uspjelo",
     "deleteEmptySpaceDesc": "Kurs će biti izbrisan za sve učesnike. Ova radnja se ne može poništiti.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Slajd {index} od {count}",
     "welcomePauseSlides": "Pauziraj slajdove",
     "welcomePlaySlides": "Pokreni slajdove",
-    "courseCanDoListNewerFormat": "Lista {canDo} ovog kursa je sačuvana novijom verzijom aplikacije. Ažurirajte aplikaciju da biste je vidjeli."
+    "courseCanDoListNewerFormat": "Lista {canDo} ovog kursa je sačuvana novijom verzijom aplikacije. Ažurirajte aplikaciju da biste je vidjeli.",
+    "courseNumberLabel": "Čeka vas: {count}"
 }

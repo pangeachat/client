@@ -2946,7 +2946,6 @@
     "speakingExercisesTooltip": "बोलना",
     "duration": "अवधि",
     "transcriptionFailed": "ऑडियो का ट्रांसक्रिप्शन करने में विफल",
-    "aUserIsKnocking": "1 उपयोगकर्ता आपके कोर्स में शामिल होने का अनुरोध कर रहा है",
     "usersAreKnocking": "{users} उपयोगकर्ता आपके कोर्स में शामिल होने का अनुरोध कर रहे हैं",
     "failedToFetchTranscription": "ट्रांसक्रिप्शन प्राप्त करने में विफल",
     "deleteEmptySpaceDesc": "कोर्स सभी प्रतिभागियों के लिए हटा दिया जाएगा। यह क्रिया पूर्ववत नहीं की जा सकती।",
@@ -6182,10 +6181,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10724,5 +10719,6 @@
     "welcomeSlideOfCount": "स्लाइड {index} में से {count}",
     "welcomePauseSlides": "स्लाइड रोकें",
     "welcomePlaySlides": "स्लाइड चलाएँ",
-    "courseCanDoListNewerFormat": "इस कोर्स की {canDo} सूची ऐप के नए वर्ज़न के साथ सेव की गई थी। इसे देखने के लिए ऐप को अपडेट करें।"
+    "courseCanDoListNewerFormat": "इस कोर्स की {canDo} सूची ऐप के नए वर्ज़न के साथ सेव की गई थी। इसे देखने के लिए ऐप को अपडेट करें।",
+    "courseNumberLabel": "आपका इंतज़ार है: {count}"
 }

@@ -1794,7 +1794,6 @@
     "speakingExercisesTooltip": "საუბარი",
     "duration": "ხანგრძლივობა",
     "transcriptionFailed": "აუდიო ტრანსკრიპტის მიღება ვერ მოხერხდა",
-    "aUserIsKnocking": "1 მომხმარებელი სთხოვს თქვენს კურსში ჩართვას",
     "usersAreKnocking": "{users} მომხმარებელი სთხოვს თქვენს კურსში ჩართვას",
     "failedToFetchTranscription": "ტრანსკრიპტის მიღება ვერ მოხერხდა",
     "deleteEmptySpaceDesc": "კურსი წაიშლება ყველა მონაწილისთვის. ეს მოქმედება ვერ იქნება გაუქმებული.",
@@ -6453,10 +6452,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@aUserIsKnocking": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@usersAreKnocking": {
         "type": "int",
         "placeholders": {
@@ -10992,5 +10987,6 @@
     "welcomeSlideOfCount": "სლაიდი {index} / {count}",
     "welcomePauseSlides": "სლაიდების დაპაუზება",
     "welcomePlaySlides": "სლაიდების დაკვრა",
-    "courseCanDoListNewerFormat": "ამ კურსის {canDo} სია შენახულია აპის უფრო ახალი ვერსიით. განაახლეთ აპი მის სანახავად."
+    "courseCanDoListNewerFormat": "ამ კურსის {canDo} სია შენახულია აპის უფრო ახალი ვერსიით. განაახლეთ აპი მის სანახავად.",
+    "courseNumberLabel": "გელოდებათ: {count}"
 }

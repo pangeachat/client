@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Snakking",
     "duration": "Varighet",
     "transcriptionFailed": "Kunne ikke transkribere lyd",
-    "aUserIsKnocking": "1 bruker ber om å bli med i kurset ditt",
     "usersAreKnocking": "{users} brukere ber om å bli med i kurset ditt",
     "failedToFetchTranscription": "Kunne ikke hente transkripsjon",
     "deleteEmptySpaceDesc": "Kurset vil bli slettet for alle deltakere. Denne handlingen kan ikke angres.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Lysbilde {index} av {count}",
     "welcomePauseSlides": "Sett lysbilder på pause",
     "welcomePlaySlides": "Spill av lysbilder",
-    "courseCanDoListNewerFormat": "Denne {canDo}-listen for kurset ble lagret med en nyere versjon av appen. Oppdater appen for å se den."
+    "courseCanDoListNewerFormat": "Denne {canDo}-listen for kurset ble lagret med en nyere versjon av appen. Oppdater appen for å se den.",
+    "courseNumberLabel": "Venter på deg: {count}"
 }

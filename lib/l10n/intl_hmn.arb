@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Hais lus",
     "duration": "Lub sijhawm",
     "transcriptionFailed": "Tsis tuaj yeem sau suab",
-    "aUserIsKnocking": "1 tus neeg siv tab tom thov koom koj chav kawm",
     "usersAreKnocking": "{users} tus neeg siv tab tom thov koom koj chav kawm",
     "failedToFetchTranscription": "Tsis tuaj yeem nqa cov ntawv sau",
     "deleteEmptySpaceDesc": "Chav kawm yuav raug rho tawm rau txhua tus neeg koom. Qhov kev ua no tsis tuaj yeem thim rov qab.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Nplooj {index} ntawm {count}",
     "welcomePauseSlides": "Nres nplooj",
     "welcomePlaySlides": "Ua si nplooj",
-    "courseCanDoListNewerFormat": "Daim ntawv teev {canDo} ntawm chav kawm no tau raug cawm nrog ib qho tshiab ntawm daim app. Hloov kho daim app kom pom nws."
+    "courseCanDoListNewerFormat": "Daim ntawv teev {canDo} ntawm chav kawm no tau raug cawm nrog ib qho tshiab ntawm daim app. Hloov kho daim app kom pom nws.",
+    "courseNumberLabel": "Tos koj: {count}"
 }

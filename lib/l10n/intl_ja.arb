@@ -2802,7 +2802,6 @@
     "speakingExercisesTooltip": "スピーキング",
     "duration": "期間",
     "transcriptionFailed": "音声の文字起こしに失敗しました",
-    "aUserIsKnocking": "1人のユーザーがあなたのコースに参加リクエストをしています",
     "usersAreKnocking": "{users}人のユーザーがあなたのコースに参加リクエストをしています",
     "failedToFetchTranscription": "文字起こしの取得に失敗しました",
     "deleteEmptySpaceDesc": "コースはすべての参加者から削除されます。この操作は取り消せません。",
@@ -6319,10 +6318,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10861,5 +10856,6 @@
     "welcomeSlideOfCount": "{count}枚中{index}枚目",
     "welcomePauseSlides": "スライドを一時停止",
     "welcomePlaySlides": "スライドを再生",
-    "courseCanDoListNewerFormat": "このコースの{canDo}リストは、新しいバージョンのアプリで保存されました。表示するにはアプリを更新してください。"
+    "courseCanDoListNewerFormat": "このコースの{canDo}リストは、新しいバージョンのアプリで保存されました。表示するにはアプリを更新してください。",
+    "courseNumberLabel": "あなたを待っています: {count}"
 }

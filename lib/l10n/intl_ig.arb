@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Ikwu okwu",
     "duration": "Ogologo oge",
     "transcriptionFailed": "Emeghị ka ederede ọdịyo",
-    "aUserIsKnocking": "Otu onye ọrụ na-arịọ ka isonye na ọmụmụ ihe gị",
     "usersAreKnocking": "{users} ndị ọrụ na-arịọ ka isonye na ọmụmụ ihe gị",
     "failedToFetchTranscription": "Emeghị ka ederede",
     "deleteEmptySpaceDesc": "A ga-ehichapụ ọmụmụ ihe maka ndị niile so na ya. Enweghị ike ịkagbu omume a.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Slide {index} n'ime {count}",
     "welcomePauseSlides": "Kwụsị slide",
     "welcomePlaySlides": "Kpọọ slide",
-    "courseCanDoListNewerFormat": "Echekwara ndepụta {canDo} nke nkuzi a na ụdị ngwa ọhụrụ. Melite ngwa ahụ ka ị hụ ya."
+    "courseCanDoListNewerFormat": "Echekwara ndepụta {canDo} nke nkuzi a na ụdị ngwa ọhụrụ. Melite ngwa ahụ ka ị hụ ya.",
+    "courseNumberLabel": "Na-eche gị: {count}"
 }

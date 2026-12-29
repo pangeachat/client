@@ -2806,7 +2806,6 @@
     "deleteSpaceDesc": "Khóa học và bất kỳ cuộc trò chuyện nào đã chọn sẽ bị xóa cho tất cả các thành viên và tất cả các tin nhắn trong cuộc trò chuyện sẽ không còn khả dụng để thực hành hoặc phân tích học tập. Hành động này không thể hoàn tác.",
     "configureSpace": "Cấu hình khóa học",
     "changeTheNameOfTheSpace": "Thay đổi tên của khóa học",
-    "aUserIsKnocking": "Có 1 người dùng đang yêu cầu tham gia khóa học của bạn",
     "usersAreKnocking": "{users} người dùng đang yêu cầu tham gia khóa học của bạn",
     "deleteEmptySpaceDesc": "Khóa học sẽ bị xóa cho tất cả các thành viên. Hành động này không thể hoàn tác.",
     "inThisSpace": "Trong khóa học này",
@@ -2951,10 +2950,6 @@
         "placeholders": {}
     },
     "@changeTheNameOfTheSpace": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -7449,5 +7444,6 @@
     "welcomeSlideOfCount": "Trang trình bày {index} trên {count}",
     "welcomePauseSlides": "Tạm dừng trang trình bày",
     "welcomePlaySlides": "Phát trang trình bày",
-    "courseCanDoListNewerFormat": "Danh sách {canDo} của khóa học này đã được lưu bằng phiên bản ứng dụng mới hơn. Vui lòng cập nhật ứng dụng để xem."
+    "courseCanDoListNewerFormat": "Danh sách {canDo} của khóa học này đã được lưu bằng phiên bản ứng dụng mới hơn. Vui lòng cập nhật ứng dụng để xem.",
+    "courseNumberLabel": "Đang chờ bạn: {count}"
 }

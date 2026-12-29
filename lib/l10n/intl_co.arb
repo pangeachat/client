@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Orale",
     "duration": "Durata",
     "transcriptionFailed": "A trascrizzione di l'audiò hà fiascatu",
-    "aUserIsKnocking": "1 utilizatore dumanda di raghjunghje u vostru corsu",
     "usersAreKnocking": "{users} utilizatori dumandanu di raghjunghje u vostru corsu",
     "failedToFetchTranscription": "A ricuperazione di a trascrizzione hà fiascatu",
     "deleteEmptySpaceDesc": "U corsu serà sguassatu per tutti i participanti. St'azzione ùn si pò annullà.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Diapositive {index} di {count}",
     "welcomePauseSlides": "Pausa diapositive",
     "welcomePlaySlides": "Ghjucà diapositive",
-    "courseCanDoListNewerFormat": "A lista {canDo} di stu corsu hè stata salvata cù una versione più nova di l'app. Aghjurnà l'app per vedela."
+    "courseCanDoListNewerFormat": "A lista {canDo} di stu corsu hè stata salvata cù una versione più nova di l'app. Aghjurnà l'app per vedela.",
+    "courseNumberLabel": "Aspittendu vi: {count}"
 }

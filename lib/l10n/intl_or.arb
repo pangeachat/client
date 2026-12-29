@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "କଥାବାର୍ତ୍ତା",
     "duration": "ଅବଧି",
     "transcriptionFailed": "ଅଡିଓ ଟ୍ରାନ୍ସକ୍ରାଇବ୍ କରିବାରେ ବିଫଳ",
-    "aUserIsKnocking": "୧ ଜଣ ଉପଭୋକ୍ତା ଆପଣଙ୍କ କୋର୍ସରେ ଯୋଗ ଦେବାକୁ ଅନୁରୋଧ କରୁଛନ୍ତି",
     "usersAreKnocking": "{users} ଜଣ ଉପଭୋକ୍ତା ଆପଣଙ୍କ କୋର୍ସରେ ଯୋଗ ଦେବାକୁ ଅନୁରୋଧ କରୁଛନ୍ତି",
     "failedToFetchTranscription": "ଟ୍ରାନ୍ସକ୍ରିପସନ୍ ଫେଚ୍ କରିବାରେ ବିଫଳ",
     "deleteEmptySpaceDesc": "କୋର୍ସ ସମସ୍ତ ଅଂଶଗ୍ରହଣକାରୀଙ୍କ ପାଇଁ ଡିଲିଟ୍ ହୋଇଯିବ। ଏହି କାର୍ଯ୍ୟକୁ ପୂର୍ବ ଅବସ୍ଥାକୁ ଫେରାଇ ଆଣିହେବ ନାହିଁ।",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "{count} ମଧ୍ୟରୁ {index} ସ୍ଲାଇଡ୍",
     "welcomePauseSlides": "ସ୍ଲାଇଡ୍‌ଗୁଡ଼ିକୁ ରୋକନ୍ତୁ",
     "welcomePlaySlides": "ସ୍ଲାଇଡ୍‌ଗୁଡ଼ିକୁ ଚଲାନ୍ତୁ",
-    "courseCanDoListNewerFormat": "ଏହି କୋର୍ସର {canDo} ତାଲିକା ଆପ୍‌ର ଏକ ନୂତନ ସଂସ୍କରଣ ସହିତ ସେଭ୍ କରାଯାଇଥିଲା। ଏହାକୁ ଦେଖିବା ପାଇଁ ଆପ୍ ଅପଡେଟ୍ କରନ୍ତୁ।"
+    "courseCanDoListNewerFormat": "ଏହି କୋର୍ସର {canDo} ତାଲିକା ଆପ୍‌ର ଏକ ନୂତନ ସଂସ୍କରଣ ସହିତ ସେଭ୍ କରାଯାଇଥିଲା। ଏହାକୁ ଦେଖିବା ପାଇଁ ଆପ୍ ଅପଡେଟ୍ କରନ୍ତୁ।",
+    "courseNumberLabel": "ଆପଣଙ୍କୁ ଅପେକ୍ଷା କରୁଛି: {count}"
 }

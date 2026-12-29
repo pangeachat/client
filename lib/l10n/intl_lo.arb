@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "ການເວົ້າ",
     "duration": "ໄລຍະເວລາ",
     "transcriptionFailed": "ຖອດສຽງບໍ່ສຳເລັດ",
-    "aUserIsKnocking": "ມີ 1 ຜູ້ໃຊ້ກຳລັງຮ້ອງຂໍເຂົ້າຮ່ວມຫຼັກສູດຂອງທ່ານ",
     "usersAreKnocking": "ມີ {users} ຜູ້ໃຊ້ກຳລັງຮ້ອງຂໍເຂົ້າຮ່ວມຫຼັກສູດຂອງທ່ານ",
     "failedToFetchTranscription": "ດຶງຂໍ້ມູນການຖອດສຽງບໍ່ສຳເລັດ",
     "deleteEmptySpaceDesc": "ຫຼັກສູດຈະຖືກລຶບສຳລັບຜູ້ເຂົ້າຮ່ວມທັງໝົດ. ການກະທຳນີ້ບໍ່ສາມາດຍົກເລີກໄດ້.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "ສະໄລ້ {index} ຈາກ {count}",
     "welcomePauseSlides": "ຢຸດສະໄລ້",
     "welcomePlaySlides": "ຫຼິ້ນສະໄລ້",
-    "courseCanDoListNewerFormat": "ລາຍການ {canDo} ຂອງຫຼັກສູດນີ້ຖືກບັນທຶກດ້ວຍແອັບເວີຊັນໃໝ່ກວ່າ. ອັບເດດແອັບເພື່ອເບິ່ງມັນ."
+    "courseCanDoListNewerFormat": "ລາຍການ {canDo} ຂອງຫຼັກສູດນີ້ຖືກບັນທຶກດ້ວຍແອັບເວີຊັນໃໝ່ກວ່າ. ອັບເດດແອັບເພື່ອເບິ່ງມັນ.",
+    "courseNumberLabel": "ກຳລັງລໍຖ້າທ່ານ: {count}"
 }

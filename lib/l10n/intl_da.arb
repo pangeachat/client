@@ -1191,7 +1191,6 @@
     "speakingExercisesTooltip": "Tale",
     "duration": "Varighed",
     "transcriptionFailed": "Mislykkedes med at transskribere lyd",
-    "aUserIsKnocking": "1 bruger anmoder om at deltage i dit kursus",
     "usersAreKnocking": "{users} brugere anmoder om at deltage i dit kursus",
     "failedToFetchTranscription": "Mislykkedes med at hente transskriptionen",
     "deleteEmptySpaceDesc": "Kurset vil blive slettet for alle deltagere. Denne handling kan ikke fortrydes.",
@@ -6473,10 +6472,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@aUserIsKnocking": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@usersAreKnocking": {
         "type": "int",
         "placeholders": {
@@ -11012,5 +11007,6 @@
     "welcomeSlideOfCount": "Slide {index} af {count}",
     "welcomePauseSlides": "Sæt slides på pause",
     "welcomePlaySlides": "Afspil slides",
-    "courseCanDoListNewerFormat": "Denne courses {canDo}-liste blev gemt med en nyere version af appen. Opdater appen for at se den."
+    "courseCanDoListNewerFormat": "Denne courses {canDo}-liste blev gemt med en nyere version af appen. Opdater appen for at se den.",
+    "courseNumberLabel": "Venter på dig: {count}"
 }

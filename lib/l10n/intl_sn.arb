@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Kutaura",
     "duration": "Nguva",
     "transcriptionFailed": "Kunyora odhiyo kwakakundikana",
-    "aUserIsKnocking": "Mushandisi 1 ari kukumbira kupinda kukosi yako",
     "usersAreKnocking": "Vashandisi {users} vari kukumbira kupinda kukosi yako",
     "failedToFetchTranscription": "Kutora kunyora kwakakundikana",
     "deleteEmptySpaceDesc": "Kosi ichadzimwa kune vese vatori vechikamu. Chiito ichi hachigoni kudzoserwa.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Siraidhi {index} pa {count}",
     "welcomePauseSlides": "Misa masiraidhi",
     "welcomePlaySlides": "Ridza masiraidhi",
-    "courseCanDoListNewerFormat": "Rondedzero ye {canDo} yechikamu ichi yakachengetwa neshanduro itsva yeapp. Gadziridza app kuti uione."
+    "courseCanDoListNewerFormat": "Rondedzero ye {canDo} yechikamu ichi yakachengetwa neshanduro itsva yeapp. Gadziridza app kuti uione.",
+    "courseNumberLabel": "Kukumirira: {count}"
 }

@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Danışıq",
     "duration": "Müddət",
     "transcriptionFailed": "Səsin transkripsiyası baş tutmadı",
-    "aUserIsKnocking": "1 istifadəçi kursunuza qoşulmaq üçün sorğu göndərir",
     "usersAreKnocking": "{users} istifadəçi kursunuza qoşulmaq üçün sorğu göndərir",
     "failedToFetchTranscription": "Transkripsiyanı əldə etmək mümkün olmadı",
     "deleteEmptySpaceDesc": "Kurs bütün iştirakçılar üçün silinəcək. Bu əməliyyat geri qaytarıla bilməz.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "{count} slayddan {index}. slayd",
     "welcomePauseSlides": "Slaydları dayandırın",
     "welcomePlaySlides": "Slaydları oynatın",
-    "courseCanDoListNewerFormat": "Bu kursun {canDo} siyahısı tətbiqin daha yeni versiyası ilə yadda saxlanılıb. Onu görmək üçün tətbiqi yeniləyin."
+    "courseCanDoListNewerFormat": "Bu kursun {canDo} siyahısı tətbiqin daha yeni versiyası ilə yadda saxlanılıb. Onu görmək üçün tətbiqi yeniləyin.",
+    "courseNumberLabel": "Sizi gözləyir: {count}"
 }

@@ -1236,7 +1236,6 @@
     "speakingExercisesTooltip": "Sprekke",
     "duration": "Doer",
     "transcriptionFailed": "Transkribearjen fan audio mislearre",
-    "aUserIsKnocking": "1 brûker freget om mei te dwaan oan dyn kursus",
     "usersAreKnocking": "{users} brûkers freegje om mei te dwaan oan dyn kursus",
     "failedToFetchTranscription": "Opheljen fan transkripsje mislearre",
     "deleteEmptySpaceDesc": "De kursus wurdt foar alle dielnimmers wiske. Dizze aksje kin net ûngedien makke wurde.",
@@ -2748,5 +2747,6 @@
     "welcomeSlideOfCount": "Slide {index} fan {count}",
     "welcomePauseSlides": "Slides pauzearje",
     "welcomePlaySlides": "Slides ôfspylje",
-    "courseCanDoListNewerFormat": "De {canDo}-list fan dizze kursus is opslein mei in nijere ferzje fan de app. Update de app om it te sjen."
+    "courseCanDoListNewerFormat": "De {canDo}-list fan dizze kursus is opslein mei in nijere ferzje fan de app. Update de app om it te sjen.",
+    "courseNumberLabel": "Wachtet op dy: {count}"
 }
