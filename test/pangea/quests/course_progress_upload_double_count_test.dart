@@ -175,6 +175,18 @@ void main() {
     expect(postedXp(), [6]);
   });
 
+  // client#10367: a word's XP limit counts from its first use, so XP read
+  // from part of the history is too high, and a kept best never comes down.
+  test('nothing is posted from a history still loading', () async {
+    data.historyComplete = false;
+
+    await service.sendLocalAnalyticsToAnalyticsRoom();
+    await pumpEventQueue();
+
+    expect(server.sends, 1);
+    expect(postedXp(), isEmpty);
+  });
+
   test('the Can-Do meters count an upload\'s uses once', () async {
     await service.sendLocalAnalyticsToAnalyticsRoom();
 
@@ -462,7 +474,9 @@ class _StoreDataService implements AnalyticsDataService {
       database.getUnfinishedUpload(language);
 
   @override
-  Future<bool> isHistoryComplete(String language) async => true;
+  Future<bool> isHistoryComplete(String language) async => historyComplete;
+
+  bool historyComplete = true;
 
   @override
   Future<void> saveUnfinishedUpload(String language, UnfinishedUpload upload) =>

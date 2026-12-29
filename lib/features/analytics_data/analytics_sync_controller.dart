@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import 'package:matrix/matrix.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'package:fluffychat/features/analytics/analytics_constants.dart';
 import 'package:fluffychat/features/analytics/analytics_history_page.dart';
@@ -248,9 +247,14 @@ class AnalyticsSyncController {
   ) => ErrorHandler.logError(
     e: error,
     s: stackTrace,
-    level: SentryLevel.warning,
     data: {'analyticsRoomId': analyticsRoom.id, 'language': language},
   );
+
+  static const _refusalsOfTheCaller = {
+    MatrixError.M_LIMIT_EXCEEDED,
+    MatrixError.M_FORBIDDEN,
+    MatrixError.M_UNKNOWN_TOKEN,
+  };
 
   /// Reads [analyticsRoom] back to its start, a page at a time. Each page is
   /// stored with where the next begins, so a read that stops goes on from
@@ -268,10 +272,15 @@ class AnalyticsSyncController {
           userId: client.userID!,
           from: from,
         );
-      } on MatrixException {
+      } on MatrixException catch (e) {
         // The server no longer takes the stored place: start from the newest
-        // event. The store skips the events it already holds.
-        if (from == null || from != load.resumeFrom) rethrow;
+        // event. The store skips the events it already holds. A refusal that
+        // is about the caller keeps the place for the next try.
+        if (from == null ||
+            from != load.resumeFrom ||
+            _refusalsOfTheCaller.contains(e.error)) {
+          rethrow;
+        }
         from = null;
         continue;
       }
@@ -279,10 +288,7 @@ class AnalyticsSyncController {
       if (page.reachedRoomStart) break;
       from = page.olderFrom;
     }
-    await dataService.finishHistoryLoad(
-      language,
-      rebuildTotals: load.predatesRecord,
-    );
+    await dataService.finishHistoryLoad(language);
   }
 
   /// Reads the events newer than the store's newest and stores them in one

@@ -16,9 +16,9 @@ import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics/xp_values.dart';
-import 'package:fluffychat/features/analytics_data/analytics_history_load.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database_builder.dart';
+import 'package:fluffychat/features/analytics_data/analytics_history_load.dart';
 import 'package:fluffychat/features/analytics_data/analytics_sync_controller.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_events.dart';
@@ -1110,6 +1110,7 @@ class AnalyticsDataService {
     List<ConstructAnalyticsEvent> events,
     String language, {
     AnalyticsHistoryLoad? historyLoad,
+    bool buildTotals = true,
   }) async {
     _invalidateCaches();
     final blocked = blockedConstructs;
@@ -1124,6 +1125,7 @@ class AnalyticsDataService {
       events,
       language,
       historyLoad: historyLoad,
+      buildTotals: buildTotals,
     );
   }
 
@@ -1158,6 +1160,7 @@ class AnalyticsDataService {
     page.events,
     language,
     historyLoad: load.continuingFrom(page.olderFrom),
+    buildTotals: false,
   );
 
   /// For a language with no analytics room: there is no history to read.
@@ -1169,22 +1172,10 @@ class AnalyticsDataService {
     );
   }
 
-  /// Marks the language's history complete and settles its XP total.
-  /// [rebuildTotals] is for a store that predates the record
-  /// ([AnalyticsHistoryLoad.predatesRecord]).
-  Future<void> finishHistoryLoad(
-    String language, {
-    required bool rebuildTotals,
-  }) async {
-    final database = _analyticsClientGetter.database;
-    if (rebuildTotals) {
-      await database.rebuildServerAggregates(language);
-    } else {
-      await database.saveHistoryLoad(
-        language,
-        const AnalyticsHistoryLoad.finished(),
-      );
-    }
+  /// Builds the per-word totals from the pages stored, marks the language's
+  /// history complete and settles its XP total.
+  Future<void> finishHistoryLoad(String language) async {
+    await _analyticsClientGetter.database.rebuildServerAggregates(language);
     _invalidateCaches();
     await _recomputeTotalXP(language);
   }

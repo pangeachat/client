@@ -1133,10 +1133,15 @@ class AnalyticsDatabase with DatabaseFileStorage {
   /// totals. [historyLoad] replaces the language's record in the same
   /// database transaction, so a page of history and the place to read on from
   /// are never stored one without the other (#10367).
+  ///
+  /// [buildTotals] is off for a page of a history load, which ends in
+  /// [rebuildServerAggregates]: adding a page to the totals rewrites every
+  /// word it touches in full, and a long history would pay that once a page.
   Future<void> updateServerAnalytics(
     List<ConstructAnalyticsEvent> events,
     String language, {
     AnalyticsHistoryLoad? historyLoad,
+    bool buildTotals = true,
   }) async {
     if (events.isEmpty && historyLoad == null) return;
 
@@ -1185,14 +1190,18 @@ class AnalyticsDatabase with DatabaseFileStorage {
               ...await _readServerGoalRecords(language),
               ...goalRecords,
             ]);
-      final aggVocabUpdates = await _aggregateFromBox(
-        _aggregatedServerVocabConstructsBox,
-        _groupUses(aggregatedVocabUses, language),
-      );
-      final aggMorphUpdates = await _aggregateFromBox(
-        _aggregatedServerMorphConstructsBox,
-        _groupUses(aggregatedMorphUses, language),
-      );
+      final aggVocabUpdates = !buildTotals
+          ? const <String, ConstructUses>{}
+          : await _aggregateFromBox(
+              _aggregatedServerVocabConstructsBox,
+              _groupUses(aggregatedVocabUses, language),
+            );
+      final aggMorphUpdates = !buildTotals
+          ? const <String, ConstructUses>{}
+          : await _aggregateFromBox(
+              _aggregatedServerMorphConstructsBox,
+              _groupUses(aggregatedMorphUses, language),
+            );
       // Encoded before the transaction: a throw inside one leaves the store's
       // batch open, and every later write would join it and be lost.
       final writes = <Box<dynamic>, Map<String, Object>>{
@@ -1238,9 +1247,11 @@ class AnalyticsDatabase with DatabaseFileStorage {
   }
 
   /// Rebuilds [language]'s per-word totals from the server events the store
-  /// holds, and marks its history complete. For a store filled before
-  /// [AnalyticsHistoryLoad] was kept: its totals can be missing where a load
-  /// was cut short, and a word with no totals has no XP limit (#10364).
+  /// holds, and marks its history complete. It ends every history load, whose
+  /// pages are stored without totals. For a store filled before
+  /// [AnalyticsHistoryLoad] was kept it is also the repair: its totals can be
+  /// missing where a load was cut short, and a word with no totals has no XP
+  /// limit (#10364).
   Future<void> rebuildServerAggregates(
     String language,
   ) => _transaction(() async {
@@ -1281,8 +1292,19 @@ class AnalyticsDatabase with DatabaseFileStorage {
     };
 
     await _writeTogether(() async {
-      await _aggregatedServerVocabConstructsBox.deleteAll(staleVocabKeys);
-      await _aggregatedServerMorphConstructsBox.deleteAll(staleMorphKeys);
+      // Only the rows no rebuilt total replaces, and one at a time: inside a
+      // transaction the web store's `deleteAll` runs its deletes after the
+      // puts that follow it, and would remove the rows just written.
+      for (final key in staleVocabKeys) {
+        if (!vocabTotals.containsKey(key)) {
+          await _aggregatedServerVocabConstructsBox.delete(key);
+        }
+      }
+      for (final key in staleMorphKeys) {
+        if (!morphTotals.containsKey(key)) {
+          await _aggregatedServerMorphConstructsBox.delete(key);
+        }
+      }
       for (final entry in vocabTotals.entries) {
         await _aggregatedServerVocabConstructsBox.put(entry.key, entry.value);
       }
