@@ -201,22 +201,33 @@ InlineSpan exampleTargetSpan({
 
 final RegExp _whitespace = RegExp(r'\s');
 
-/// The most marks drawn with one word. A longer run, as a row of full stops,
-/// leaves its rest as plain text that can wrap, so the word's span stays
-/// about a word wide.
-const int _maxJoinedMarks = 6;
+/// The most marks drawn with one word, enough for "?!", "..." or "”。". A
+/// longer run, as a row of full stops, leaves its rest as plain text that can
+/// wrap, so the word keeps its room in the span even where each mark is as
+/// wide as a letter, as full-width Chinese punctuation is.
+const int _maxJoinedMarks = 3;
 
-/// The marks that follow a word: closing punctuation, after a no-break space
-/// when the text has one before its mark, as French does ("va ?"). Opening
-/// brackets and quotes are left for the next word. Emoji and other symbols
-/// are not punctuation and are never joined.
+/// One punctuation mark. Emoji and other symbols are not punctuation and are
+/// never joined; nor is a mark that an emoji is built on ("‼️", a keycap),
+/// which would be cut in half.
+const String _mark = r'\p{P}(?![\uFE0F\u20E3])';
+
+/// A no-break space before a mark, as French writes ("va ?").
+const String _noBreakSpace = '(?:[\u00A0\u202F](?=\\p{P}))?';
+
+/// The marks that follow a word, and those of them that are not opening
+/// brackets or quotes.
 final RegExp _marksAfterWord = RegExp(
-  '^(?:[\\u00A0\\u202F](?=\\p{P}))?'
-  '(?:(?![\\p{Ps}\\p{Pi}])\\p{P}){1,$_maxJoinedMarks}',
+  '^$_noBreakSpace(?:$_mark){1,$_maxJoinedMarks}',
+  unicode: true,
+);
+final RegExp _closingMarksAfterWord = RegExp(
+  '^$_noBreakSpace(?:(?![\\p{Ps}\\p{Pi}])$_mark){1,$_maxJoinedMarks}',
   unicode: true,
 );
 
-/// Any marks ending a run of plain text, and only the opening ones.
+/// The marks ending a run of plain text, and those of them that are opening
+/// brackets or quotes.
 final RegExp _marksBeforeWord = RegExp(
   '\\p{P}{1,$_maxJoinedMarks}\$',
   unicode: true,
@@ -233,13 +244,16 @@ final RegExp _openingMarksBeforeWord = RegExp(
 /// (#10339). The punctuation is therefore drawn inside the word's own span,
 /// beside the word and outside its tap target, highlight and underline:
 ///
-/// - closing punctuation directly after a word goes with that word
-///   ("forma.");
+/// - punctuation directly after a word goes with that word ("forma.",
+///   "„Hallo“.");
 /// - punctuation directly before a word goes with it when a space, or the
 ///   start of the example, sets it apart from the word before ("¿Cuánto",
-///   " (como"). With no space on either side, as in Chinese, only an opening
-///   bracket or quote goes with the word after it; a mark such as "，" or a
-///   hyphen has gone with the word before and may end the line.
+///   " (como");
+/// - with no space between two words, as in Chinese, an opening bracket or
+///   quote goes with the word after it and every other mark with the word
+///   before ("说：" then "“你好"), so a mark such as "，" or a hyphen may end
+///   the line. Which quotes open is Unicode's reading, and German closes
+///   with one that Unicode calls opening, so it is asked only here.
 ///
 /// The plain spans must be bare text, as the example builders make them, and
 /// the word spans come from [exampleWordWidgetSpan]. [style] is the
@@ -270,7 +284,12 @@ List<InlineSpan> joinExamplePunctuation(
     }
     var text = run.toString();
     if (pieces.isNotEmpty && pieces.last.span is WidgetSpan) {
-      final marks = _marksAfterWord.firstMatch(text)?.group(0) ?? '';
+      final setApart = index >= spans.length || _whitespace.hasMatch(text);
+      final marks =
+          (setApart ? _marksAfterWord : _closingMarksAfterWord)
+              .firstMatch(text)
+              ?.group(0) ??
+          '';
       text = text.substring(marks.length);
       final word = pieces.removeLast();
       pieces.add((span: word.span, before: word.before, after: marks));

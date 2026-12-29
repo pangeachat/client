@@ -299,7 +299,36 @@ void main() {
       );
       expect(
         await joined(tester, [word('bien'), const TextSpan(text: '........')]),
-        '[bien......]..',
+        '[bien...].....',
+      );
+      // A mark an emoji is built on is left whole, as plain text.
+      expect(
+        await joined(tester, [word('bien'), const TextSpan(text: '‼️')]),
+        '[bien]‼️',
+      );
+    });
+
+    testWidgets('a closing quote that Unicode calls opening stays with its '
+        'word', (tester) async {
+      // German closes with “, and Danish-style guillemets with «.
+      expect(
+        await joined(tester, [
+          word('sagt'),
+          const TextSpan(text: ' „'),
+          word('Hallo'),
+          const TextSpan(text: '“.'),
+        ]),
+        '[sagt] [„Hallo“.]',
+      );
+      expect(
+        await joined(tester, [
+          word('sagt'),
+          const TextSpan(text: ' »'),
+          word('hej'),
+          const TextSpan(text: '« '),
+          word('nu'),
+        ]),
+        '[sagt] [»hej«] [nu]',
       );
     });
 
