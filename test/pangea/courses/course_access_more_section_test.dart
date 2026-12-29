@@ -36,13 +36,13 @@ import 'package:fluffychat/routes/courses/course_objectives/rounded_mark.dart';
 import 'package:fluffychat/routes/world/panel_header.dart';
 import 'package:fluffychat/widgets/layouts/cavity_controls.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-import 'course_missions_fixtures.dart';
 import '../fake_matrix.dart';
 import '../fake_pangea_controller.dart';
 import '../get_test_client.dart';
 import '../quests/quest_outline_fixtures.dart';
 import '../settle_participants.dart';
 import '../tutorials/fake_tutorial_progress.dart';
+import 'course_missions_fixtures.dart';
 
 /// The "Who can join?" row in a course's More section reads the course's
 /// setting when the page opens. Another admin or device can change it while

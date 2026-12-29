@@ -2,9 +2,9 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import 'package:fluffychat/routes/world/xp_border_painter.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/routes/world/xp_border_painter.dart';
 
 class AnimatedProgressBar extends StatelessWidget {
   final double height;

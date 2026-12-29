@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 
 import 'package:material_symbols_icons/symbols.dart';
 
-import 'package:fluffychat/routes/world/xp_border_painter.dart';
 import 'package:fluffychat/config/pangea_colors.dart';
 import 'package:fluffychat/features/quests/quest_progression_resolver.dart';
+import 'package:fluffychat/routes/world/xp_border_painter.dart';
 
 /// The colours of a Mission's XP meter, shared by every surface that draws
 /// one (the course page's Mission card bar, the Learning Objectives list and
