@@ -45,6 +45,7 @@ import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart'
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
 import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
+import 'package:fluffychat/routes/world/map_view_wrap.dart';
 import 'package:fluffychat/routes/world/world_map_client_extension.dart';
 import 'package:fluffychat/routes/world/world_map_constants.dart';
 import 'package:fluffychat/routes/world/world_map_dismissals.dart';
@@ -711,7 +712,7 @@ class WorldMapController extends State<WorldMap>
       } catch (_) {
         return MapEmptyVerdict.none; // camera not laid out: no verdict yet
       }
-      return loaded.any((c) => bounds.contains(c.point!))
+      return cardsInView(loaded, bounds).isNotEmpty
           ? MapEmptyVerdict.none
           : MapEmptyVerdict.matchesOffscreen;
     }
