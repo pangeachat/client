@@ -80,11 +80,13 @@ void main() {
     await Future<void>.delayed(Duration.zero);
   }
 
-  ChatTutorialTrigger? trigger() => ChatTutorialTrigger.find(
-    timeline,
-    targetLanguage: 'es',
-    userId: client.userID,
-  );
+  ChatTutorialTrigger? trigger({String composerText = ''}) =>
+      ChatTutorialTrigger.find(
+        timeline,
+        targetLanguage: 'es',
+        userId: client.userID,
+        composerText: composerText,
+      );
 
   Event reply({List<PangeaToken> embedded = const []}) => Event(
     type: EventTypes.Message,
@@ -130,6 +132,13 @@ void main() {
       },
     },
   );
+
+  test('waits while the learner has text in the message box', () async {
+    await arrive(reply(embedded: _tokens));
+
+    expect(trigger(composerText: 'hola'), isNull);
+    expect(trigger()?.event.eventId, _replyId);
+  });
 
   test('starts on a reply that carries its tokens', () async {
     await arrive(reply(embedded: _tokens));

@@ -774,6 +774,7 @@ class ChatController extends State<ChatPageWithRoom>
       timeline,
       targetLanguage: l2,
       userId: Matrix.of(context).client.userID,
+      composerText: sendController.text,
     );
     if (trigger == null) return;
 
@@ -3016,6 +3017,9 @@ class ChatController extends State<ChatPageWithRoom>
     // }
     final text = sendController.text;
     if (text.isNotEmpty) readAloudController.stopAndClear();
+    // An emptied message box (sent or cleared) is a re-ask for the chat
+    // tutorial, which said "not yet" while the learner was mid-message.
+    if (text.isEmpty) _maybeStartChatTutorialSequence();
     // Pangea#
     _storeInputTimeoutTimer?.cancel();
     _storeInputTimeoutTimer = Timer(_storeInputTimeout, () async {
