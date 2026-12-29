@@ -1098,4 +1098,103 @@ void main() {
       await store.database?.close();
     }
   });
+
+  /// Lets a read start a different number of turns into [write] each run.
+  Future<void> overlap(
+    int run,
+    Future<void> write,
+    Future<void> Function() read,
+  ) async {
+    for (var turn = 0; turn < run % 20; turn++) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    await read();
+    await write;
+  }
+
+  test('a read of the word list that overlaps a load of server events '
+      'never leaves the list without the new words', () async {
+    for (var run = 0; run < 60; run++) {
+      final store = await freshDatabase(name: 'overlap_keys_$run');
+      await store.updateServerAnalytics([
+        events.event(usesFor('casa', count: 1), ts: at(5)),
+      ], testLang);
+      store.clearQuickAccessCaches();
+
+      await overlap(
+        run,
+        store.updateServerAnalytics([
+          events.event([
+            for (var i = 0; i < 30; i++) ...usesFor('w$i', count: 1),
+          ], ts: at(25)),
+        ], testLang),
+        () => store.getAggregateXPSums(ConstructTypeEnum.vocab, testLang),
+      );
+
+      expect(
+        await store.getAggregateXPSums(ConstructTypeEnum.vocab, testLang),
+        hasLength(31),
+        reason: 'run $run',
+      );
+      await store.database?.close();
+    }
+  });
+
+  test('a read that overlaps a rebuild of the totals never leaves the old '
+      'totals for the next load to build on', () async {
+    final ids = {
+      vocabId('casa'): [vocabId('casa')],
+    };
+    for (var run = 0; run < 60; run++) {
+      final store = await freshDatabase(name: 'overlap_rebuild_$run');
+      await store.updateServerAnalytics([
+        events.event(usesFor('casa', count: 1), ts: at(5)),
+      ], testLang);
+      // A page of a history load: stored without its totals.
+      await store.updateServerAnalytics(
+        [events.event(usesFor('casa', count: 1, startMinute: 20), ts: at(25))],
+        testLang,
+        buildTotals: false,
+      );
+      store.clearQuickAccessCaches();
+
+      await overlap(
+        run,
+        store.rebuildServerAggregates(testLang),
+        () => store.getConstructUses(ids, testLang),
+      );
+
+      await store.updateServerAnalytics([
+        events.event(usesFor('casa', count: 1, startMinute: 40), ts: at(45)),
+      ], testLang);
+      store.clearQuickAccessCaches();
+      final stored = await store.getConstructUse([vocabId('casa')], testLang);
+      expect(stored.numTotalUses, 3, reason: 'run $run');
+      await store.database?.close();
+    }
+  });
+
+  test('a read that overlaps a clear never brings back the uses the clear '
+      'trimmed from a batch', () async {
+    for (var run = 0; run < 60; run++) {
+      final store = await freshDatabase(name: 'overlap_clear_$run');
+      await store.updateLocalAnalytics(usesFor('perro', count: 3), testLang);
+      final batch = (await store.getLocalUseBatches(testLang)).entries.single;
+      store.clearQuickAccessCaches();
+
+      await overlap(
+        run,
+        store.clearLocalConstructData(
+          testLang,
+          batchKeys: const [],
+          trimmedBatches: {batch.key: batch.value.sublist(2)},
+        ),
+        () => store.getLocalUseBatches(testLang),
+      );
+
+      final remaining = await store.getLocalUseBatches(testLang);
+      expect(remaining[batch.key], hasLength(1), reason: 'run $run');
+      await store.database?.close();
+    }
+  });
 }

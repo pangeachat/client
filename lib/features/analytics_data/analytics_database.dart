@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:collection/collection.dart';
+import 'package:flutter/foundation.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:sqflite_common/sqflite.dart';
@@ -1122,21 +1123,27 @@ class AnalyticsDatabase with DatabaseFileStorage {
   /// Runs [writes] as one database transaction ([_transaction] is only a
   /// lock), so the app closing partway leaves all of them or none (#10364).
   ///
-  /// [written] names every key [writes] puts or deletes, by box. Inside the
-  /// transaction a box caches a write before it is committed, and reads take
-  /// no lock, so a read already on its way can put the old value back in the
-  /// cache afterwards. The next write would then build on it: a word's total
-  /// would lose the uses of this one. Reading the written keys again once
-  /// committed settles the cache.
+  /// [written] names every key [writes] puts or deletes, by box. On native,
+  /// a box caches a write inside a transaction before it is committed, and
+  /// reads take no lock, so a read already on its way can put the old value
+  /// back in the cache afterwards. The next write would then build on it: a
+  /// word's total would lose the uses of this one. Reading the written keys
+  /// again once committed settles the cache.
+  ///
+  /// The web store needs none of this, and is spared its cost on a long
+  /// history: each write there sets the cache again as its own request
+  /// succeeds, after any read that held the old value has been answered.
   Future<void> _writeTogether(
     Future<void> Function() writes, {
     required Map<Box<dynamic>, Iterable<String>> written,
   }) async {
-    // A box with no cached key list reads it from the database, and one read
-    // during the transaction would be cached without the new keys. Cached
-    // here, it is kept current by each write.
-    for (final box in written.keys) {
-      await box.getAllKeys();
+    if (!kIsWeb) {
+      // A box with no cached key list reads it from the database, and one
+      // read during the transaction would be cached without the new keys.
+      // Cached here, it is kept current by each write.
+      for (final box in written.keys) {
+        await box.getAllKeys();
+      }
     }
     try {
       await _collection.transaction(writes);
@@ -1145,8 +1152,16 @@ class AnalyticsDatabase with DatabaseFileStorage {
       clearQuickAccessCaches();
       rethrow;
     }
-    for (final entry in written.entries) {
-      await entry.key.getAllFresh(entry.value.toList());
+    if (kIsWeb) return;
+    try {
+      for (final entry in written.entries) {
+        await entry.key.getAllFresh(entry.value.toList());
+      }
+    } catch (e) {
+      // silent-ok: the writes are stored, so the caller must not see them as
+      // failed. Empty caches are settled too: every read goes to the store.
+      Logs().w('Analytics store: re-read after a commit failed', e);
+      clearQuickAccessCaches();
     }
   }
 
