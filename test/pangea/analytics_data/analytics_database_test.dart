@@ -1181,6 +1181,9 @@ void main() {
       await store.updateLocalAnalytics(usesFor('perro', count: 3), testLang);
       final batch = (await store.getLocalUseBatches(testLang)).entries.single;
       store.clearQuickAccessCaches();
+      // The key list cached, so the overlapping read goes straight to the
+      // batch.
+      await store.getLocalUseLanguages();
 
       await overlap(
         run,
