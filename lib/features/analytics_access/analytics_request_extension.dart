@@ -3,6 +3,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/analytics_access/course_settings_extension.dart';
 import 'package:fluffychat/features/analytics_access/grant_analytics_access_extension.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 /// The requests waiting on one of the learner's analytics rooms, and their
@@ -40,11 +41,7 @@ extension AnalyticsRequestExtension on Room {
   /// server's requests are knocks, read from the member list.
   Future<void> loadAnalyticsRequests() async {
     await postLoad();
-    await requestParticipants(
-      [Membership.join, Membership.invite, Membership.knock],
-      false,
-      true,
-    );
+    await loadMemberList();
   }
 
   /// Who asked for [course], each once.

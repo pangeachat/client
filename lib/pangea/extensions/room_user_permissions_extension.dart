@@ -61,6 +61,21 @@ extension UserPermissionsRoomExtension on Room {
   List<User> get knockingUsers =>
       isRoomAdmin ? getParticipants([Membership.knock]) : [];
 
+  /// Brings every member of the room into memory, the people asking to join
+  /// among them. The stored members are read here and not left to the SDK:
+  /// it reads them only while the list of joined and invited members looks
+  /// short, so in a small room it never reads a stored request.
+  Future<void> loadMemberList() async {
+    for (final member in await client.database.getUsers(this)) {
+      setState(member);
+    }
+    await requestParticipants(
+      [Membership.join, Membership.invite, Membership.knock],
+      false,
+      true,
+    );
+  }
+
   List<User> get nonBotRoomAdminsLocal {
     final List<User> participants = getParticipants();
     return participants

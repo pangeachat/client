@@ -401,6 +401,40 @@ void main() {
     expect(store.numberOf(pinged), 1);
   });
 
+  test('a room whose load failed is read again after the delay', () async {
+    CourseNumberStore.retryDelay = const Duration(milliseconds: 50);
+    addTearDown(
+      () => CourseNumberStore.retryDelay = const Duration(seconds: 30),
+    );
+    final brokenId = '!retried$testCounter:x';
+    client.rooms.add(
+      Room(
+        id: brokenId,
+        client: client,
+        membership: Membership.join,
+        summary: RoomSummary.fromJson({'m.joined_member_count': 3}),
+      )..setState(
+        state(EventTypes.RoomCreate, {
+          'type': PangeaRoomTypes.analytics,
+          'creator': client.userID,
+        }),
+      ),
+    );
+    int memberRequests() => FakeMatrixApi.calledEndpoints.entries
+        .where((entry) => entry.key.contains(Uri.encodeComponent(brokenId)))
+        .fold(0, (sum, entry) => sum + entry.value.length);
+
+    await watch();
+    final afterFirstRead = memberRequests();
+    expect(afterFirstRead, greaterThan(0));
+
+    // No room changes: the store's own timer asks again.
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    await store.refresh();
+
+    expect(memberRequests(), greaterThan(afterFirstRead));
+  });
+
   test('an answered request leaves the number', () async {
     final asked = course('!answered$testCounter:x');
     final analyticsId = '!analyticsAnswered$testCounter:x';

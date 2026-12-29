@@ -50,6 +50,7 @@ class CourseNumberStore extends ChangeNotifier {
 
   /// Per room whose read failed, when it may be read again.
   final Map<String, DateTime> _retryAt = {};
+  Timer? _retryTimer;
 
   /// Rooms to read at the next refresh: those changed since the last one and
   /// those whose read failed in it. Null until the first refresh, which reads
@@ -83,9 +84,12 @@ class CourseNumberStore extends ChangeNotifier {
     _joinRequests.clear();
     _retryAt.clear();
     final roomUpdates = _client.onSync.stream.where((s) => s.hasRoomUpdate);
-    _changesSubscription = roomUpdates.listen(
-      (update) => _roomIdsToRead?.addAll(update.rooms?.join?.keys ?? const []),
-    );
+    _changesSubscription = roomUpdates.listen((update) {
+      final changed = update.rooms?.join?.keys ?? const <String>[];
+      _roomIdsToRead?.addAll(changed);
+      // Something new in a room is worth asking for at once.
+      changed.forEach(_retryAt.remove);
+    });
     _refreshSubscription = roomUpdates
         .rateLimit(const Duration(seconds: 1))
         .listen((_) => unawaited(refresh()));
@@ -100,6 +104,8 @@ class CourseNumberStore extends ChangeNotifier {
   void _stop() {
     _changesSubscription?.cancel();
     _refreshSubscription?.cancel();
+    _retryTimer?.cancel();
+    _retryTimer = null;
     _changesSubscription = null;
     _refreshSubscription = null;
   }
@@ -160,7 +166,7 @@ class CourseNumberStore extends ChangeNotifier {
         ),
         (course) async {
           if (!_memberListsLoaded.contains(course.id)) {
-            await _loadMemberList(course);
+            await course.loadMemberList();
             _memberListsLoaded.add(course.id);
           }
           _joinRequests[course.id] = course.knockingUsers.length;
@@ -177,20 +183,20 @@ class CourseNumberStore extends ChangeNotifier {
       );
       _recount();
     } while (_refreshAgain && hasListeners);
+    _scheduleRetry();
   }
 
-  /// Brings every member of [course] into memory, the people asking to join
-  /// among them. The stored members are read here and not left to the SDK:
-  /// it reads them only while the list of joined and invited members looks
-  /// short, so in a small course it never reads a stored request.
-  Future<void> _loadMemberList(Room course) async {
-    for (final member in await _client.database.getUsers(course)) {
-      course.setState(member);
-    }
-    await course.requestParticipants(
-      [Membership.join, Membership.invite, Membership.knock],
-      false,
-      true,
+  /// Reads the rooms whose read failed once the first of them may be read
+  /// again: nothing else would, in an account where no room changes.
+  void _scheduleRetry() {
+    _retryTimer?.cancel();
+    _retryTimer = null;
+    if (_retryAt.isEmpty || !hasListeners) return;
+    final first = _retryAt.values.reduce((a, b) => a.isBefore(b) ? a : b);
+    final wait = first.difference(DateTime.now());
+    _retryTimer = Timer(
+      wait.isNegative ? Duration.zero : wait,
+      () => unawaited(refresh()),
     );
   }
 
