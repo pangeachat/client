@@ -124,8 +124,11 @@ class CourseCatchUp extends StatelessWidget {
 class _CatchUpRow extends StatelessWidget {
   static const double avatarSize = 34.0;
 
-  /// The most of a row's width its button may take.
+  /// The most of a row's width its button may take beside the text; a wider
+  /// button goes under the text.
   static const double maxActionWidthFraction = 0.45;
+
+  static const double actionHorizontalPadding = 16.0;
 
   final Widget leading;
   final String title;
@@ -143,9 +146,60 @@ class _CatchUpRow extends StatelessWidget {
     required this.onAction,
   });
 
+  /// Whether the button, with its label on one line, fits beside the row's
+  /// text in a row [rowWidth] wide.
+  bool _actionFitsBeside(BuildContext context, double rowWidth) {
+    final style = Theme.of(context).textTheme.labelLarge;
+    final label = TextPainter(
+      text: TextSpan(text: actionLabel, style: style),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final width = label.width + actionHorizontalPadding * 2;
+    label.dispose();
+    return width <= rowWidth * maxActionWidthFraction;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final action = FilledButton.tonal(
+      focusNode: RovingFocusGroup.nodeOf(context, actionRovingId),
+      onPressed: onAction,
+      style: FilledButton.styleFrom(
+        visualDensity: VisualDensity.compact,
+        padding: const EdgeInsets.symmetric(
+          horizontal: actionHorizontalPadding,
+        ),
+      ),
+      // Several rows carry the same word, so the spoken name starts with the
+      // visible label and adds whose row it is.
+      child: Text(
+        actionLabel,
+        semanticsLabel: '$actionLabel: $title',
+        textAlign: TextAlign.center,
+      ),
+    );
+    final text = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.bodyMedium,
+        ),
+        Text(
+          subtitle,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
     // Its own node, so a screen reader reads the row's text with the row
     // rather than as part of the section's name.
     return Semantics(
@@ -157,57 +211,30 @@ class _CatchUpRow extends StatelessWidget {
           color: theme.pangea.goldFixedDim.withAlpha(30),
           borderRadius: BorderRadius.circular(AppConfig.borderRadius),
         ),
+        // A Row lays its button out first, at the label's full width, so a
+        // long word at a large text size would leave the row's text nothing.
+        // Such a button goes under the text, where its word stays whole.
         child: LayoutBuilder(
-          builder: (context, constraints) => Row(
-            children: [
-              leading,
-              const SizedBox(width: 10.0),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodyMedium,
-                    ),
-                    Text(
-                      subtitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 10.0),
-              // A Row lays its button out first, at the label's full width. A
-              // long word at a large text size would leave the row's text
-              // nothing, so the button is capped and its label wraps instead.
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: constraints.maxWidth * maxActionWidthFraction,
-                ),
-                child: FilledButton.tonal(
-                  focusNode: RovingFocusGroup.nodeOf(context, actionRovingId),
-                  onPressed: onAction,
-                  style: FilledButton.styleFrom(
-                    visualDensity: VisualDensity.compact,
-                  ),
-                  // Several rows carry the same word, so the spoken name starts
-                  // with the visible label and adds whose row it is.
-                  child: Text(
-                    actionLabel,
-                    semanticsLabel: '$actionLabel: $title',
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ),
-            ],
-          ),
+          builder: (context, constraints) {
+            final beside = _actionFitsBeside(context, constraints.maxWidth);
+            final top = Row(
+              children: [
+                leading,
+                const SizedBox(width: 10.0),
+                Expanded(child: text),
+                if (beside) ...[const SizedBox(width: 10.0), action],
+              ],
+            );
+            if (beside) return top;
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                top,
+                const SizedBox(height: 4.0),
+                Align(alignment: AlignmentDirectional.centerEnd, child: action),
+              ],
+            );
+          },
         ),
       ),
     );

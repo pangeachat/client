@@ -399,14 +399,23 @@ void main() {
     expect(tester.getTopLeft(find.text('Knocker 2')).dy, secondRowTop);
   });
 
-  // A RenderFlex overflow throws in tests, so this fails loudly if a row's
-  // text ever stops yielding to its button. 288 is a 320 screen less the
-  // page's side padding; 200 stands in for a language with long button words,
-  // where the button would take the whole row if nothing capped it.
+  testWidgets('the button sits beside the text when its word fits', (
+    tester,
+  ) async {
+    final l10n = await pumpCatchUp(tester, courseRoom(knockers: 1));
+
+    final name = tester.getRect(find.text(knockerName));
+    final button = tester.getRect(find.text(l10n.approve));
+    expect(button.left, greaterThan(name.right));
+    expect(button.top, lessThan(name.bottom + 20));
+  });
+
+  // A RenderFlex overflow throws in tests, so these fail loudly if a row
+  // stops fitting. 288 is a 320 screen less the page's side padding; 200
+  // stands in for a language with long button words.
   for (final width in const [288.0, 200.0]) {
-    testWidgets('the rows fit ${width.round()} wide at large text sizes', (
-      tester,
-    ) async {
+    testWidgets('a button too wide for ${width.round()} goes under the text, '
+        'its word whole', (tester) async {
       pingCourse();
       final l10n = await pumpCatchUp(
         tester,
@@ -417,8 +426,13 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.text(l10n.approve), findsNWidgets(2));
-      // The button leaves the row's text room to be read.
-      expect(tester.getSize(find.text(knockerName)).width, greaterThan(40));
+      final name = tester.getRect(find.text(knockerName));
+      final button = tester.getRect(find.text(l10n.approve).first);
+      expect(button.top, greaterThanOrEqualTo(name.bottom));
+      // One line where the row is wide enough for the word at all.
+      if (width == 288.0) {
+        expect(button.height, tester.getSize(find.text(l10n.join)).height);
+      }
     });
   }
 
