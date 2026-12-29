@@ -234,6 +234,7 @@ class _LoginOrSignupViewState extends State<LoginOrSignupView>
                                           if (!reduceMotion)
                                             PositionedDirectional(
                                               end: _LoginCarousel.playButtonEnd(
+                                                dotCount: imageUrls.length,
                                                 isMobile: isMobile,
                                                 width: room.maxWidth,
                                                 height: carouselHeight,
@@ -492,6 +493,7 @@ class _LoginCarousel extends StatelessWidget {
   /// the headline, under the end edge of the slide's pictured card.
   static double playButtonEnd({
     required bool isMobile,
+    required int dotCount,
     required double width,
     required double height,
   }) {
@@ -502,8 +504,16 @@ class _LoginCarousel extends StatelessWidget {
     )) {
       // At the end of the slide, which is the window's end in the narrow
       // layout.
+      // A short slide is narrower than the row of dots, so the button stops
+      // at the last dot and never covers one.
       final slideWidth = isMobile ? width : _wideSlideSize(width, height).width;
-      return (width - slideWidth) / 2 + _playButtonInset;
+      final clearOfDots =
+          (width - WelcomeCarouselControls.dotsWidth(dotCount)) / 2 -
+          WelcomeCarouselPlayButton.size;
+      return math.max(
+        0.0,
+        math.min((width - slideWidth) / 2 + _playButtonInset, clearOfDots),
+      );
     }
     final artWidth = _wideArtWidth(_wideSlideSize(width, height));
     return (width - artWidth) / 2 + artWidth * _wideArtMargin;

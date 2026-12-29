@@ -18,6 +18,9 @@ class WelcomeCarouselControls extends StatelessWidget {
   /// The side of a dot's square target, the least a pointer target may be
   /// (WCAG 2.5.8).
   static const double _dotTarget = 24.0;
+
+  /// The width the row of [count] dots takes, centred in the row.
+  static double dotsWidth(int count) => count * _dotTarget;
   final int count;
   final int current;
   final ValueChanged<int> onSelect;

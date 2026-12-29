@@ -139,7 +139,13 @@ void main() {
 
   // A wide slide this small has no room beside its headline: the button
   // would take over half the line and the headline would wrap under it.
-  for (final window in const [Size(640.0, 400.0), Size(1280.0, 400.0)]) {
+  for (final window in const [
+    Size(640.0, 400.0),
+    Size(1280.0, 400.0),
+    // So short that the slide is narrower than the row of dots.
+    Size(640.0, 320.0),
+    Size(1000.0, 300.0),
+  ]) {
     testWidgets('in a small wide window of $window the pause button sits '
         'with the dots, clear of the headline', (tester) async {
       final semantics = tester.ensureSemantics();
@@ -148,7 +154,7 @@ void main() {
       final place = tester.getRect(playButton());
       final headline = tester.getRect(find.text(secondHeadline).first);
       expect(place.center.dy, moreOrLessEquals(tester.getCenter(dot(1)).dy));
-      expect(place.left, greaterThan(tester.getRect(dot(6)).right));
+      expect(place.left, greaterThanOrEqualTo(tester.getRect(dot(6)).right));
       expect(place.right, lessThanOrEqualTo(window.width));
       expect(place.overlaps(headline), isFalse);
       await unmount(tester);
