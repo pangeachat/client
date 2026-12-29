@@ -690,9 +690,11 @@ class _TutorialTooltipPlacement extends StatelessWidget {
     if (placement == _TooltipPlacement.anchorBottom) {
       // Clamped, so a target running past the bottom of the screen (or taller
       // than it) still leaves the whole card visible.
+      // Its top limit is the safe area's, for the reason [_showAbove] gives.
+      final highest = MediaQuery.paddingOf(context).top + padding;
       final top = (anchor.bottom - size.height - padding * 2).clamp(
-        padding,
-        (screen.height - size.height - padding).clamp(0.0, screen.height),
+        highest,
+        (screen.height - size.height - padding).clamp(highest, screen.height),
       );
       return Positioned(left: left, top: top, child: child);
     }
@@ -780,7 +782,12 @@ class _TutorialStepCard extends StatelessWidget {
   /// The single answer to "does the card fit above what was lit?" —
   /// [_placement] decides *whether* to anchor from it, and
   /// [_TutorialTooltipPlacement] then puts the card on that side.
-  bool _showAbove(Rect anchor) => anchor.top - _gap >= 0;
+  ///
+  /// Above stops at the top safe-area inset: a card over a phone's status bar,
+  /// or over the bar a phone's browser lays across the top of the page
+  /// ([OpenInAppBarInset]), cannot be read.
+  bool _showAbove(BuildContext context, Rect anchor) =>
+      anchor.top - _gap >= MediaQuery.paddingOf(context).top;
 
   /// Where the tooltip goes, decided by whether there is room beside what was
   /// lit rather than by how many things were lit.
@@ -803,7 +810,7 @@ class _TutorialStepCard extends StatelessWidget {
     }
 
     final fitsBelow = anchor.bottom + _gap <= MediaQuery.sizeOf(context).height;
-    if (_showAbove(anchor) || fitsBelow) {
+    if (_showAbove(context, anchor) || fitsBelow) {
       return _TooltipPlacement.anchored;
     }
     // Too big to sit beside — a panel, or the map. The card takes the bottom of
@@ -860,7 +867,7 @@ class _TutorialStepCard extends StatelessWidget {
     return _TutorialTooltipPlacement(
       placement: _placement(context),
       anchor: anchor,
-      showAbove: anchor != null && _showAbove(anchor),
+      showAbove: anchor != null && _showAbove(context, anchor),
       left: anchor == null ? null : _left(context, anchor),
       padding: _tooltipPadding,
       tooltipSize: _paddedSize,
