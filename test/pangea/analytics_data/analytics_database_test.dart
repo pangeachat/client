@@ -1060,4 +1060,42 @@ void main() {
       );
     });
   });
+
+  test('a read that overlaps a load of server events never leaves the old '
+      'totals for the next load to build on', () async {
+    final words = [for (var i = 0; i < 30; i++) 'w$i'];
+    load(int minute, String id) => [
+      events.event(
+        [for (final w in words) ...usesFor(w, count: 1, startMinute: minute)],
+        ts: at(minute + 5),
+        eventId: id,
+      ),
+    ];
+    final ids = {
+      for (final w in [...words, 'missing']) vocabId(w): [vocabId(w)],
+    };
+
+    // The read starts a different number of turns into the load each run.
+    for (var run = 0; run < 60; run++) {
+      final store = await freshDatabase(name: 'overlap_$run');
+      await store.updateServerAnalytics(load(0, '\$a_$run'), testLang);
+      store.clearQuickAccessCaches();
+
+      final loading = store.updateServerAnalytics(
+        load(20, '\$b_$run'),
+        testLang,
+      );
+      for (var turn = 0; turn < run % 20; turn++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      await store.getConstructUses(ids, testLang);
+      await loading;
+
+      await store.updateServerAnalytics(load(40, '\$c_$run'), testLang);
+      store.clearQuickAccessCaches();
+      final stored = await store.getConstructUse([vocabId('w0')], testLang);
+      expect(stored.numTotalUses, 3, reason: 'run $run');
+      await store.database?.close();
+    }
+  });
 }
