@@ -717,8 +717,11 @@ class PlacementResult {
 /// large card is a *box*, not a point (world-map.instructions.md, pipeline step
 /// 4). Walks [orderedCandidates] top-down and admits one as large only if its
 /// card footprint fits the unclaimed [safeArea] (on-screen, not under a panel)
-/// and overlaps neither an [obstacleRects] chrome footprint inside it (the
-/// course context bar, #9291) nor a card already placed this pass. The [focusedId] (its
+/// and overlaps no [obstacleRects] footprint inside it (the course context bar,
+/// #9291, and the controls drawn over the map, #10319), no card already placed
+/// this pass, and no spot a higher-ranked pin keeps. The open pin and a live
+/// session left without a card keep the spot of the lighter pin they draw as,
+/// where it shows, so no lower-ranked card buries them (#10319). The [focusedId] (its
 /// detail panel is open) is placed **first** when it is itself a candidate, so
 /// its footprint is claimed before the rest and the others yield around it —
 /// priority Focused → by score. Focus does not *force* a card: a focused pin that
@@ -731,6 +734,11 @@ class PlacementResult {
 /// without a live map camera. [cardSize] is the large card's footprint; it sits
 /// above the pin (the point is the card's bottom-center), matching how
 /// flutter_map places an `Alignment.topCenter` marker above its point.
+/// [liveSessionIds] are the candidates that are live sessions, joinable or
+/// ongoing, which the caller resolves like [largeEligibleIds]. [midBudget] is
+/// the budget of the mid pass ([placeMidPins]), which walks the pins the
+/// cards leave in this same order, so this pass knows which mid pins it may
+/// place ahead of a pin left without a card.
 PlacementResult placeLargeCards({
   required List<String> orderedCandidates,
   required String? focusedId,
@@ -739,8 +747,10 @@ PlacementResult placeLargeCards({
   required Rect safeArea,
   List<Rect> obstacleRects = const [],
   int largeBudget = 3,
+  required int midBudget,
   Set<String> largeEligibleIds = const {},
   Set<String> dismissedIds = const {},
+  Set<String> liveSessionIds = const {},
 }) {
   // The card sits ABOVE its pin: flutter_map places an Alignment.topCenter
   // marker so its box is above the point (the point is the box's bottom-center,
@@ -760,30 +770,87 @@ PlacementResult placeLargeCards({
   // The caller (the view) resolves it, since display state — a plain `available`
   // pin vs a completed one — isn't visible to pure ranking. An X-dismissed pin
   // (#7207) is likewise never large — it falls through to the mid/small pass, so
-  // the dismissal demotes rather than removes.
-  final candidates = orderedCandidates
-      .where((id) => !dismissedIds.contains(id))
-      .where(largeEligibleIds.contains)
-      .toList();
+  // the dismissal demotes rather than removes. Both still take their ranked
+  // place in the walk below, so the ones that keep a spot keep it there.
+  bool mayBeCard(String id) =>
+      largeEligibleIds.contains(id) && !dismissedIds.contains(id);
 
   // Focused pin goes first when it is a candidate this view, so it claims its
-  // footprint and the featured set yields around it. It is not force-added: a
-  // focused pin that isn't a candidate never becomes a card here.
+  // spot, as a card when it may be one, and the rest yield around it. It is not
+  // force-added: a focused pin that isn't a candidate is not walked.
   final ordered = <String>[
-    if (focusedId != null && candidates.contains(focusedId)) focusedId,
-    ...candidates.where((id) => id != focusedId),
+    if (focusedId != null && orderedCandidates.contains(focusedId)) focusedId,
+    ...orderedCandidates.where((id) => id != focusedId),
   ];
+
+  // Where a pin that is not a card this pass draws instead: a finished pin's
+  // star centred on its point (PinTier.isDot), any other pin's mid teardrop
+  // above the point.
+  Rect lighterPinRectAt(String id, Offset o) => largeEligibleIds.contains(id)
+      ? midPinRect(o)
+      : Rect.fromCenter(
+          center: o,
+          width: PinSize.starDotDiameter,
+          height: PinSize.starDotDiameter,
+        );
 
   final largeIds = <String>[];
   final placedRects = <Rect>[];
+  // The spots kept by the open pin and the higher-ranked live sessions, which
+  // no lower-ranked card may cover.
+  final keptRects = <Rect>[];
+  // The mid spots of the higher-ranked pins left without a card that the mid
+  // pass may place. It reaches each of them before any pin below.
+  final midSpotsAhead = <Rect>[];
+
+  // Inside the safe area and clear of the controls and the cards placed so far.
+  bool isClearSpot(Rect rect) =>
+      _fitsWithin(safeArea, rect) &&
+      !obstacleRects.any(rect.overlaps) &&
+      !placedRects.any(rect.overlaps);
+
+  // The open pin and a live session left without a card keep the spot of the
+  // lighter pin they draw as, so the card that takes the slot cannot bury
+  // them, but only where that pin will show: on a clear spot, off the spots
+  // already kept, with a mid pin to spare and no mid spot ahead that the mid
+  // pass may give a higher-ranked pin first. One that would be a dot keeps
+  // nothing, and no other pin keeps a spot, so a crowded view still fills its
+  // cards: live sessions take the cards first (world-map.instructions.md,
+  // "Small, mid and large pins").
+  void leaveWithoutCard(String id, Offset o) {
+    final midSpot = midPinRect(o);
+    final rect = lighterPinRectAt(id, o);
+    if ((id == focusedId || liveSessionIds.contains(id)) &&
+        midSpotsAhead.length < midBudget &&
+        !midSpotsAhead.any(midSpot.overlaps) &&
+        isClearSpot(rect) &&
+        !keptRects.any(rect.overlaps)) {
+      keptRects.add(rect);
+    }
+    if (isClearSpot(midSpot)) midSpotsAhead.add(midSpot);
+  }
+
   for (final id in ordered) {
     if (largeIds.length >= largeBudget) break;
     final o = screenOffsetOf(id);
     if (o == null) continue;
+    if (!mayBeCard(id)) {
+      // A closed card keeps a spot only as a live session or the open pin, and
+      // at its ranked place: its X lowers its rank for ten minutes, so a card
+      // that now outranks it may still draw over it. The open pin is walked
+      // first, so it keeps its spot from every card and the learner can tell
+      // which activity is open. A finished pin that is not open keeps none, so
+      // finished work never takes the next thing's place
+      // (world-map.instructions.md, "Closing a card", "Tapping a pin" and
+      // "Priority matrix").
+      leaveWithoutCard(id, o);
+      continue;
+    }
     final rect = cardRectAt(o);
-    if (!_fitsWithin(safeArea, rect)) continue;
-    if (obstacleRects.any(rect.overlaps)) continue;
-    if (placedRects.any(rect.overlaps)) continue;
+    if (!isClearSpot(rect) || keptRects.any(rect.overlaps)) {
+      leaveWithoutCard(id, o);
+      continue;
+    }
     largeIds.add(id);
     placedRects.add(rect);
   }
@@ -857,9 +924,10 @@ Rect pinRectAt(
 
 /// The outcome of the mid-pin placement pass ([placeMidPins]): which candidates
 /// render as `mid`. A candidate absent from [midIds] was demoted to a small dot
-/// — either its footprint overlapped a placed large card (large draws above, so
-/// the mid would sit under it) or it overlapped a higher-scored mid pin already
-/// placed this pass (world-map.instructions.md, pipeline step 4).
+/// — its footprint ran off the safe area, sat under a placed large card (large
+/// draws above) or a control drawn over the map, or overlapped a higher-scored
+/// mid pin already placed this pass (world-map.instructions.md, pipeline step
+/// 4).
 class MidPlacementResult {
   final Set<String> midIds;
   const MidPlacementResult({this.midIds = const {}});
@@ -867,10 +935,12 @@ class MidPlacementResult {
 
 /// Lay the score-ordered mid candidates onto real screen positions, mirroring
 /// [placeLargeCards]: a candidate earns `mid` only if its teardrop footprint
-/// ([midPinRect]) overlaps neither a placed large card ([obstacleRects]) nor a
-/// mid pin already placed this pass. One that can't is demoted to a small dot
-/// (it falls through to the small tier), so two mid pins never stack and a mid
-/// pin never sits under a large card (the two overlaps this pass prevents).
+/// ([midPinRect]) fits the unclaimed [safeArea] (on-screen, not under a panel)
+/// and overlaps neither an [obstacleRects] footprint (the placed large cards,
+/// the course context bar and the controls drawn over the map) nor a mid pin
+/// already placed this pass. One that can't is demoted to a small dot (it
+/// falls through to the small tier), so a mid pin never stacks on another,
+/// hides under a card or a control, or runs off the screen.
 ///
 /// [focusedId] is placed **first** when it is a candidate, so an open pin keeps
 /// its mid spot and lower-scored neighbours yield around it (priority Focused →
@@ -883,6 +953,7 @@ MidPlacementResult placeMidPins({
   required List<String> orderedCandidates,
   required String? focusedId,
   required Offset? Function(String id) screenOffsetOf,
+  required Rect safeArea,
   int midBudget = 10,
   List<Rect> obstacleRects = const [],
   double headDiameter = PinSize.midDiameter,
@@ -906,8 +977,10 @@ MidPlacementResult placeMidPins({
       headDiameter: headDiameter,
       pointHeight: pointHeight,
     );
-    // Under a placed large card, or over a higher-scored mid pin: demote to a
-    // dot (skip — it isn't added to midIds, so it falls to the small tier).
+    // Off the safe area, under a placed large card or a control, or over a
+    // higher-scored mid pin: demote to a dot (skip — it isn't added to midIds,
+    // so it falls to the small tier).
+    if (!_fitsWithin(safeArea, rect)) continue;
     if (obstacleRects.any(rect.overlaps)) continue;
     if (placedRects.any(rect.overlaps)) continue;
     midIds.add(id);

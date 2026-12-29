@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
 import 'package:fluffychat/routes/world/world_map_filter.dart';
 import 'package:fluffychat/routes/world/world_map_filter_bar.dart';
 import 'package:fluffychat/routes/world/world_map_ranking.dart';
@@ -172,29 +173,45 @@ class _WorldMapMobileFiltersState extends State<WorldMapMobileFilters>
                   // t=1 they fill it — a slide, at constant height, with no
                   // resize-clip. Omitted entirely once fully closed so the pill
                   // bar leaves the tree (and its semantics with it).
+                  //
+                  // The window and the button are marked as drawn over the map
+                  // one by one, not the whole row: the window takes every tap
+                  // while it is open, and once it closes the room left of the
+                  // button shows the map and lets taps through, so the map's
+                  // cards and mid pins may sit there (#10319).
                   if (open)
-                    Listener(
-                      behavior: HitTestBehavior.opaque,
-                      child: Padding(
-                        padding: const EdgeInsets.only(right: 6),
-                        child: SizedBox(
-                          width: pillWidth,
-                          child: ClipRect(
-                            child: FractionalTranslation(
-                              translation: Offset(1 - t, 0),
-                              child: child,
+                    MapPinObstacle(
+                      child: Listener(
+                        behavior: HitTestBehavior.opaque,
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 6),
+                          child: SizedBox(
+                            width: pillWidth,
+                            child: ClipRect(
+                              child: FractionalTranslation(
+                                translation: Offset(1 - t, 0),
+                                child: child,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  _FilterIconButton(
-                    tooltip: open ? l10n.mapFiltersHide : l10n.mapFiltersShow,
-                    // Filled purple while open (holds through the slide out); a
-                    // plain pill once closed, where the badge carries the count.
-                    active: open,
-                    badgeCount: open ? 0 : filter.activeFilterCount,
-                    onTap: () => _setExpanded(!_expanded),
+                  // Keyed so the button keeps its element, and with it
+                  // keyboard focus and its ink, as the window comes and goes
+                  // before it: both are MapPinObstacles, so unkeyed, the window
+                  // would take over the button's element.
+                  MapPinObstacle(
+                    key: const ValueKey('mapFiltersButton'),
+                    child: _FilterIconButton(
+                      tooltip: open ? l10n.mapFiltersHide : l10n.mapFiltersShow,
+                      // Filled purple while open (holds through the slide
+                      // out); a plain pill once closed, where the badge
+                      // carries the count.
+                      active: open,
+                      badgeCount: open ? 0 : filter.activeFilterCount,
+                      onTap: () => _setExpanded(!_expanded),
+                    ),
                   ),
                 ],
               );

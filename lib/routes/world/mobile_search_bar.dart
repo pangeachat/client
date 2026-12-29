@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
 import 'package:fluffychat/routes/world/world_map_empty_view_card.dart';
 import 'package:fluffychat/routes/world/world_map_filter.dart';
 import 'package:fluffychat/routes/world/world_map_level_fallback_notice.dart';
@@ -33,6 +34,11 @@ import 'package:fluffychat/widgets/pangea_search_bar.dart';
 /// the map's own setState never reaches it; [viewRevision] (the map's
 /// filter/pin-load tick) triggers those rebuilds for changes that don't
 /// originate here (a filter pill tap, a pin load after zooming out).
+///
+/// Each card, the filter row's drawn parts and the field mark themselves as
+/// drawn over the map ([MapPinObstacle]), one by one: the room beside the
+/// right-aligned cards and left of the filter button shows the map and lets
+/// taps through, so the map's cards and mid pins may sit there (#10319).
 class MobileSearchBar extends StatefulWidget {
   /// The scope's hint ("Search activities"). Also the bar's semantic label, so
   /// assistive tech hears the scope.
@@ -71,7 +77,8 @@ class MobileSearchBar extends StatefulWidget {
   /// ([WorldMapController.viewRevision]); each tick re-reads the builders.
   final Listenable? viewRevision;
 
-  /// Active map filter chips, rendered above the bar (map scope only).
+  /// Active map filter chips, rendered above the bar (map scope only). It
+  /// marks its own drawn parts as drawn over the map ([MapPinObstacle]).
   final Widget? filtersChild;
 
   const MobileSearchBar({
@@ -171,11 +178,13 @@ class _MobileSearchBarState extends State<MobileSearchBar> {
             // than spanning from the far left.
             Align(
               alignment: Alignment.centerRight,
-              child: WorldMapEmptyViewCard(
-                verdict: verdict,
-                canZoomOut: widget.canZoomOut?.call() ?? false,
-                onWidenSearch: () => widget.onWidenSearch?.call(),
-                onZoomOut: () => widget.onZoomOut?.call(),
+              child: MapPinObstacle(
+                child: WorldMapEmptyViewCard(
+                  verdict: verdict,
+                  canZoomOut: widget.canZoomOut?.call() ?? false,
+                  onWidenSearch: () => widget.onWidenSearch?.call(),
+                  onZoomOut: () => widget.onZoomOut?.call(),
+                ),
               ),
             ),
             const SizedBox(height: 8),
@@ -183,9 +192,11 @@ class _MobileSearchBarState extends State<MobileSearchBar> {
           if (levelFallback != null) ...[
             Align(
               alignment: Alignment.centerRight,
-              child: WorldMapLevelFallbackNotice(
-                selected: filter?.cefrLevel,
-                fallback: levelFallback,
+              child: MapPinObstacle(
+                child: WorldMapLevelFallbackNotice(
+                  selected: filter?.cefrLevel,
+                  fallback: levelFallback,
+                ),
               ),
             ),
             const SizedBox(height: 8),
@@ -197,33 +208,35 @@ class _MobileSearchBarState extends State<MobileSearchBar> {
           // No Material wrapper here: PangeaSearchBar's own root is a Material
           // with the same elevation/radius/colour, so wrapping doubled the
           // floating bar's shadow.
-          PangeaSearchBar(
-            // The scope's hint, not a fixed one: the tooltip and Semantics label
-            // above already read from it — a hardcoded label would disagree with
-            // what assistive tech announces.
-            labelText: widget.hintText,
-            controller: _controller,
-            onChanged: (value) {
-              widget.onQueryChanged(value);
-              // Rebuild so [searching] and the empty-view card track the field
-              // as the user types and backspaces — the shell doesn't rebuild
-              // this bar per keystroke.
-              setState(() {});
-            },
-            suffixIcon: searching
-                ? IconButton(
-                    icon: const Icon(Icons.close),
-                    tooltip: l10n.clearSearch,
-                    onPressed: () {
-                      // Clear the field locally too: onQueryChanged only reaches
-                      // the map's State, which won't rebuild this shell-built bar
-                      // to sync the emptied query back in.
-                      _controller.clear();
-                      widget.onQueryChanged('');
-                      setState(() {});
-                    },
-                  )
-                : null,
+          MapPinObstacle(
+            child: PangeaSearchBar(
+              // The scope's hint, not a fixed one: the tooltip and Semantics
+              // label above already read from it — a hardcoded label would
+              // disagree with what assistive tech announces.
+              labelText: widget.hintText,
+              controller: _controller,
+              onChanged: (value) {
+                widget.onQueryChanged(value);
+                // Rebuild so [searching] and the empty-view card track the
+                // field as the user types and backspaces — the shell doesn't
+                // rebuild this bar per keystroke.
+                setState(() {});
+              },
+              suffixIcon: searching
+                  ? IconButton(
+                      icon: const Icon(Icons.close),
+                      tooltip: l10n.clearSearch,
+                      onPressed: () {
+                        // Clear the field locally too: onQueryChanged only
+                        // reaches the map's State, which won't rebuild this
+                        // shell-built bar to sync the emptied query back in.
+                        _controller.clear();
+                        widget.onQueryChanged('');
+                        setState(() {});
+                      },
+                    )
+                  : null,
+            ),
           ),
         ],
       ),

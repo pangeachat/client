@@ -55,7 +55,7 @@ The visible map's width, the screen minus open panels, sets how many pins draw a
 - **Mid pin:** the state's icon, with the seat count while a session fills. An available activity shows its mode's icon. No label.
 - **Large card:** the activity's own [card](activities.instructions.md#activity-cards) on a tail pointing at its place, with its state as a frame and a pill, a title in the learner's display language, and an X.
 - Any activity can be a card except a finished one with nothing live. Live sessions score highest and take the cards first; the rest go to the best available activities, so a new learner never sees a map of bare dots.
-- Cards never overlap, run off the screen or sit under a panel, and mid pins never stack or hide under a card. One that does not fit drops to a lighter pin. Lighter pins draw under heavier ones.
+- Cards and mid pins stay on screen and clear of each other, the panels, and the map's own bars and buttons. One that does not fit drops to a lighter pin. Lighter pins draw under heavier ones.
 - Pins hold still while the camera moves and update when it settles.
 
 ### Pin state
