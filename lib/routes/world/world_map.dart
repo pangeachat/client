@@ -317,6 +317,10 @@ class WorldMapController extends State<WorldMap>
   }
 
   bool _loadingPins = false;
+
+  /// The latest course pin load, so an older one finishing does not end
+  /// [_loadingPins] for it.
+  Object? _courseLoadInFlight;
   Timer? _refetchDebounce;
 
   /// True from an L1 (base-language) change until the activity plans re-hydrate
@@ -645,15 +649,19 @@ class WorldMapController extends State<WorldMap>
         applyLanguage: isWorld,
       ),
     );
+    return _onShow(filtered);
+  }
+
+  /// [pins] narrowed to the Mission on show: a joined course's map shows
+  /// only that one — the one picked in the stars, else the current one.
+  /// Nothing from another Mission, live sessions and the learner's own
+  /// included; a coursemate's ping elsewhere shows as a bell on that
+  /// Mission's star instead. Unchanged where no Mission is on show.
+  List<QuestActivityCard> _onShow(List<QuestActivityCard> pins) {
     final mission = selectedMissionId;
-    if (mission == null) return filtered;
-    // The Mission scope: a joined course's map shows only the Mission on
-    // show — the one picked in the stars, else the current
-    // one. Nothing from another Mission, live sessions and the learner's own
-    // included; a coursemate's ping elsewhere shows as a bell on that
-    // Mission's star instead.
+    if (mission == null) return pins;
     return [
-      for (final c in filtered)
+      for (final c in pins)
         if (c.learningObjectiveRefs.contains(mission)) c,
     ];
   }
@@ -723,10 +731,15 @@ class WorldMapController extends State<WorldMap>
     }
     // Nothing passes anywhere loaded: diagnose the excluder. If the pills are
     // it (matches exist ignoring them), widening fixes it by construction.
-    final ignoringPills = _pinsManager.filteredPins(
-      (c) =>
-          c.point != null &&
-          _filterState.matchesIgnoringPills(c, applyLanguage: isWorld),
+    // Counted within the Can-Do on show, like [visiblePins]: a Can-Do with
+    // no placed activity is empty, not filtered, whatever the rest of the
+    // course holds.
+    final ignoringPills = _onShow(
+      _pinsManager.filteredPins(
+        (c) =>
+            c.point != null &&
+            _filterState.matchesIgnoringPills(c, applyLanguage: isWorld),
+      ),
     );
     if (ignoringPills.isNotEmpty) return MapEmptyVerdict.filtersHideMatches;
     return filter.query.trim().isNotEmpty
@@ -761,25 +774,26 @@ class WorldMapController extends State<WorldMap>
     );
   }
 
-  /// The empty-view card's remedy on a course's map: brings the course's
-  /// matching pins into the part of the map nothing covers. It pans, and
-  /// zooms out only as far as they need; it never zooms in, which is the
-  /// focus button's job ([_onCameraFocusRequest]). The world map's remedy is
-  /// [resetToWorld].
+  /// The empty-view card's "Zoom out": moves the camera to the view that
+  /// puts the most matching pins in the part of the map nothing covers
+  /// ([WorldMapConstants.revealCamera]). The world map goes all the way out,
+  /// as [resetToWorld] does; a course's map stays near its zoom, since its
+  /// pins are the only ones that count there. With nothing to bring into
+  /// view (no match loaded, or no layout yet) it is [resetToWorld].
   void revealMatches() {
-    final points = _matchPoints;
-    if (points.isEmpty) return;
-    try {
-      _animateFit(
-        CameraFit.coordinates(
-          coordinates: points,
-          padding: _openMapPadding,
-          maxZoom: mapController.camera.zoom,
-        ),
-      );
-    } catch (_) {
-      // Camera not laid out yet; the button can simply be pressed again.
-    }
+    final cover = _mapCover;
+    final target = cover == null
+        ? null
+        : WorldMapConstants.revealCamera(
+            mapSize: mapController.camera.nonRotatedSize,
+            open: cover.fitRect,
+            shows: cover.shows,
+            points: _matchPoints,
+            preferredZoom: isWorld ? minZoom : mapController.camera.zoom,
+            minZoom: minZoom,
+          );
+    if (target == null) return resetToWorld();
+    _animateCameraTo(target.center, target.zoom);
   }
 
   int? activityXpEarned(String activityId) =>
@@ -848,7 +862,7 @@ class WorldMapController extends State<WorldMap>
     final client = _client;
     if (client == null) return;
     _pinsManager.recomputeProgress(client, course: courseRoom);
-    if (mounted) setState(() {});
+    if (mounted) _pinsChanged();
   }
 
   /// Refresh the course participant count that dims `available` pins: course
@@ -875,7 +889,7 @@ class WorldMapController extends State<WorldMap>
     bool queue = false,
   }) async {
     await _pinsManager.rebuildObjectiveCache(client, queue: queue);
-    if (mounted) setState(() {});
+    if (mounted) _pinsChanged();
   }
 
   Future<void> _maybeRebuildObjectiveCache(Client client) async {
@@ -948,6 +962,10 @@ class WorldMapController extends State<WorldMap>
                 ? mapContext.listRules
                 : CourseListRules.none);
         _ensureScopedCourseOutline(mapContext, rules, courseRoom?.id);
+        // Until the course's pins land, the pins held are the last scope's or
+        // none, and [emptyVerdict] must not diagnose those.
+        final load = _courseLoadInFlight = Object();
+        if (mounted) setState(() => _loadingPins = true);
         try {
           final loaded = await _pinsManager.loadCourseScopedPins(
             mapContext.coursePlanId,
@@ -988,9 +1006,16 @@ class WorldMapController extends State<WorldMap>
               'courseRoomId': courseRoom?.id,
             },
           );
+        } finally {
+          // A newer course load owns the flag; a world load sets its own.
+          if (mounted && identical(_courseLoadInFlight, load)) {
+            setState(() => _loadingPins = false);
+            viewRevision.value++;
+          }
         }
         return;
       case WorldMapContext():
+        _courseLoadInFlight = null;
         _pinsManager.resetScopedCourseOutline();
         _pinsManager.clearCourseAvailableParticipants();
         loadWorldPins();
@@ -1012,7 +1037,15 @@ class WorldMapController extends State<WorldMap>
       rules: rules,
       courseRoomId: courseRoomId,
     );
-    if (mounted) setState(() {});
+    if (mounted) _pinsChanged();
+  }
+
+  /// Rebuild for a change in which pins show (progress, the Can-Do on show,
+  /// a course's outline), and tick [viewRevision]: the shell-built phone
+  /// notice reads [emptyVerdict] over the same pins.
+  void _pinsChanged() {
+    setState(() {});
+    viewRevision.value++;
   }
 
   /// World pins for the current viewport, personalized to the user's language
@@ -1362,8 +1395,8 @@ class WorldMapController extends State<WorldMap>
 
   /// The focus button (#7616) — the ONE camera path that zooms. A focused
   /// activity glides in to [WorldMapConstants.focusZoom] (never zooming out
-  /// past the current view); a course context zoom+pan-fits all its
-  /// activities' bounds. Fired via [MapCameraFocusRequests] from the activity
+  /// past the current view); a course context zoom+pan-fits the bounds of
+  /// the pins on show. Fired via [MapCameraFocusRequests] from the activity
   /// plan page and the course card header.
   void _onCameraFocusRequest() {
     if (!mounted) return;
@@ -1384,7 +1417,7 @@ class WorldMapController extends State<WorldMap>
       }
 
       if (MapContextController.notifier.value is! CourseMapContext) return;
-      _fitCourseBounds(padding: _openMapPadding);
+      _fitCourseBounds(padding: _openMapPadding, onShowOnly: true);
     } catch (_) {
       // Controller/camera not ready yet; the button can simply be pressed again.
     }
@@ -1393,13 +1426,15 @@ class WorldMapController extends State<WorldMap>
   /// Zoom+pan-fit the scoped course's pins into the exposed canvas — shared by
   /// the course focus button and the preview's fit-on-scope-in (#7826).
   ///
-  /// It fits the pins the map is showing ([visiblePins]): a joined course's
-  /// map shows one Can-Do, and a fit over every activity in the course framed
-  /// places with no pin on them, and could leave the one pin on show under a
-  /// panel (#10372). When the filters leave nothing on show it fits the whole
-  /// course, so the button still goes somewhere.
-  void _fitCourseBounds({EdgeInsets? padding}) {
-    final shown = _matchPoints;
+  /// The focus button ([onShowOnly]) fits the pins the map is showing
+  /// ([visiblePins]): a joined course's map shows one Can-Do, and a fit over
+  /// every activity in the course framed places with no pin on them, and
+  /// could leave the one pin on show under a panel (#10372). When the filters
+  /// leave nothing on show it fits the whole course, so the button still goes
+  /// somewhere. A preview's auto-fit shows all the course's activities
+  /// (course-preview.instructions.md).
+  void _fitCourseBounds({EdgeInsets? padding, bool onShowOnly = false}) {
+    final shown = onShowOnly ? _matchPoints : const <LatLng>[];
     final points = shown.isEmpty ? _pinsManager.focusPoints : shown;
     if (points.isEmpty) return;
     _animateFit(

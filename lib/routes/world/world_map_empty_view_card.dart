@@ -54,7 +54,7 @@ class WorldMapEmptyViewCard extends StatelessWidget {
         verdict == MapEmptyVerdict.matchesOffscreen ||
         verdict == MapEmptyVerdict.noActivities;
     final offersWiden = verdict == MapEmptyVerdict.filtersHideMatches;
-    // The lever runs `resetToWorld`, which RE-CENTERS as well as zooms
+    // The lever runs `revealMatches`, which RE-CENTERS as well as zooms
     // (#8121), so with matches loaded off-screen it still has work to do at
     // the zoom floor — the narrow-screen case the ticket is about, where the
     // whole world doesn't fit however far out you pull. Only the

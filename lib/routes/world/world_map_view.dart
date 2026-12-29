@@ -1579,8 +1579,6 @@ class _WorldMapViewState extends State<WorldMapView>
                                     canZoomOut: widget.controller.canZoomOut,
                                     onWidenSearch:
                                         widget.controller.widenFilters,
-                                    // On a course's map the way to the matches
-                                    // is the course's own pins, not the world.
                                     onZoomOut: widget.controller.revealMatches,
                                   ),
                                 ),
@@ -1603,11 +1601,10 @@ class _WorldMapViewState extends State<WorldMapView>
                           onReset: widget.controller.resetFilters,
                           emptyVerdict: widget.controller.emptyVerdict,
                           canZoomOut: widget.controller.canZoomOut,
-                          // "Zoom out" resets to the whole-world view (all the way out,
-                          // centered over the fullest window of matching pins, #8121),
-                          // the same as the map's World control — one tap brings the
-                          // most matches a floor-zoomed viewport can show into view.
-                          onZoomOut: widget.controller.resetToWorld,
+                          // "Zoom out" goes all the way out, to the view
+                          // that shows the most matching pins in the map no
+                          // panel covers (#8121, #10372).
+                          onZoomOut: widget.controller.revealMatches,
                         ),
                 ),
               ),

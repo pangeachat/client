@@ -273,10 +273,19 @@ class WorldMapConstants {
     if (points.isEmpty) return null;
     final worldPx =
         _worldSideAtZoomZero * math.pow(2, minZoomFor(viewport)).toDouble();
+    return _fullestWindowCenter(viewport, worldPx, points);
+  }
 
+  /// The center of the fullest [window]-sized view of [points] on a world
+  /// [worldPx] pixels wide. [points] must not be empty.
+  static LatLng _fullestWindowCenter(
+    Size window,
+    double worldPx,
+    List<LatLng> points,
+  ) {
     // Longitude: a circular sliding window over the visible longitude span
     // (the classic doubled-sorted-array walk, since longitudes wrap).
-    final lonSpan = math.min(360.0, viewport.width / worldPx * 360.0);
+    final lonSpan = math.min(360.0, window.width / worldPx * 360.0);
     final lons = points.map((p) => p.longitude).toList()..sort();
     final n = lons.length;
     final ext = [...lons, ...lons.map((l) => l + 360)];
@@ -289,7 +298,7 @@ class WorldMapConstants {
     final lo = ext[lonWin.first], hi = ext[lonWin.last];
     bool inLonWindow(double l) =>
         (l >= lo && l <= hi) || (l + 360 >= lo && l + 360 <= hi);
-    final latFrac = math.min(1.0, viewport.height / worldPx);
+    final latFrac = math.min(1.0, window.height / worldPx);
     final ys =
         points
             .where((p) => inLonWindow(p.longitude))
@@ -301,6 +310,91 @@ class WorldMapConstants {
       (ys[latWin.first] + ys[latWin.last]) / 2,
     );
     return LatLng(centerLat, centerLon);
+  }
+
+  /// The zoom steps [revealCamera] tries between the floor and its ceiling.
+  static const double _revealZoomStep = 0.5;
+
+  /// Where the empty-view card's "Zoom out" points the camera (#10372): the
+  /// view that puts the most of [points] where the learner can see them.
+  ///
+  /// [open] is the part of a [mapSize] map to land them in, and [shows] says
+  /// whether a pin at a screen position can be seen ([MapCover]). Every zoom
+  /// from [minZoom] up is tried, with the fullest [open]-sized window of
+  /// points ([worldResetCenter]'s rule) centred in [open]. The view showing
+  /// the most points wins; a tie goes to the zoom nearest [preferredZoom],
+  /// which is the floor on the world map and the current zoom on a course's.
+  ///
+  /// So a course's map pans, zooms out when that shows more, and zooms in
+  /// only when the camera cannot otherwise get there: at the floor the world
+  /// is as tall as the screen and the camera cannot move north or south
+  /// ([CameraConstraint.containLatitude]), so a pin can be stuck under a bar.
+  ///
+  /// Null when no view shows any point, or [points] is empty.
+  static ({LatLng center, double zoom})? revealCamera({
+    required Size mapSize,
+    required Rect open,
+    required bool Function(Offset) shows,
+    required List<LatLng> points,
+    required double preferredZoom,
+    required double minZoom,
+  }) {
+    if (points.isEmpty) return null;
+    final ceiling = math.max(courseFitMaxZoom, preferredZoom);
+    final zooms = <double>[
+      preferredZoom.clamp(minZoom, ceiling),
+      for (var z = minZoom; z <= ceiling; z += _revealZoomStep) z,
+    ];
+    final projected = [
+      for (final p in points)
+        Offset((p.longitude + 180) / 360, _mercatorY(p.latitude)),
+    ];
+    final shift = open.center - mapSize.center(Offset.zero);
+
+    ({LatLng center, double zoom})? best;
+    var bestCount = 0;
+    var bestDistance = double.infinity;
+    for (final zoom in zooms) {
+      final worldPx = _worldSideAtZoomZero * math.pow(2, zoom).toDouble();
+      final window = _fullestWindowCenter(open.size, worldPx, points);
+      final cx = (window.longitude + 180) / 360 * worldPx - shift.dx;
+      // The camera keeps the view inside the world's north and south edges.
+      final half = mapSize.height / 2;
+      final cy = worldPx <= mapSize.height
+          ? worldPx / 2
+          : (_mercatorY(window.latitude) * worldPx - shift.dy).clamp(
+              half,
+              worldPx - half,
+            );
+      var count = 0;
+      for (final p in projected) {
+        // The nearest copy of the world, and its neighbours: zoomed out, a
+        // wide screen shows more than one.
+        var dx = (p.dx * worldPx - cx) % worldPx;
+        if (dx > worldPx / 2) dx -= worldPx;
+        final y = half + p.dy * worldPx - cy;
+        final x = mapSize.width / 2 + dx;
+        if (shows(Offset(x, y)) ||
+            shows(Offset(x - worldPx, y)) ||
+            shows(Offset(x + worldPx, y))) {
+          count++;
+        }
+      }
+      final distance = (zoom - preferredZoom).abs();
+      if (count > bestCount ||
+          (count == bestCount && distance < bestDistance)) {
+        if (count == 0) continue;
+        bestCount = count;
+        bestDistance = distance;
+        var lon = (cx / worldPx * 360 - 180) % 360;
+        if (lon > 180) lon -= 360;
+        best = (
+          center: LatLng(_latFromMercatorY(cy / worldPx), lon),
+          zoom: zoom,
+        );
+      }
+    }
+    return best;
   }
 
   /// The (first, last) indices of the fullest [span]-wide window over the first

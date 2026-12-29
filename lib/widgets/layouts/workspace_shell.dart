@@ -45,7 +45,7 @@ import 'package:fluffychat/routes/world/course_context_bar.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_courses_list_view.dart';
 import 'package:fluffychat/routes/world/left_panel/workspace_left_panel.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
-import 'package:fluffychat/routes/world/mobile_map_empty_view_card.dart';
+import 'package:fluffychat/routes/world/mobile_course_map_notice.dart';
 import 'package:fluffychat/routes/world/mobile_search_bar.dart';
 import 'package:fluffychat/routes/world/panel_card.dart';
 import 'package:fluffychat/routes/world/right_panel/workspace_right_panel.dart';
@@ -957,7 +957,7 @@ class _MobileNavLayerState extends State<_MobileNavLayer> {
             // the fullest window of matching pins, #8121) — the map's World
             // control — so one tap reveals the most matches a floor-zoomed
             // narrow viewport can show, not just the next zoom level.
-            onZoomOut: mapController.resetToWorld,
+            onZoomOut: mapController.revealMatches,
             viewRevision: mapController.viewRevision,
             // The collapsible filter surface riding above the bar — the narrow
             // twin of the wide overlay's [WorldMapFilterBar], wired to the same

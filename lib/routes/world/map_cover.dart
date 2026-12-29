@@ -76,20 +76,30 @@ class MapCover {
     return best;
   }
 
-  /// The padding that makes a camera fit over a map of [mapSize] land in
+  /// Where a camera move should land what it brings into view:
   /// [largestOpenRect], [fitMargin] inside it. In a narrow opening the margin
-  /// shrinks with it: a fixed one wider than the opening leaves the fit no
-  /// room, and it then lands anywhere (#10372, 1024x700 with the course card
-  /// open). With no opening left it pads to [area].
-  EdgeInsets fitPadding(Size mapSize) {
+  /// shrinks with it: a fixed one wider than the opening leaves no room, and
+  /// a fit then lands anywhere (#10372, 1024x700 with the course card open).
+  /// With no opening left it is [area], inset the same way.
+  Rect get fitRect {
     final open = largestOpenRect ?? area;
-    final marginX = math.min(fitMargin, open.width * _maxMarginShare);
-    final marginY = math.min(fitMargin, open.height * _maxMarginShare);
+    return Rect.fromLTRB(
+      open.left + math.min(fitMargin, open.width * _maxMarginShare),
+      open.top + math.min(fitMargin, open.height * _maxMarginShare),
+      open.right - math.min(fitMargin, open.width * _maxMarginShare),
+      open.bottom - math.min(fitMargin, open.height * _maxMarginShare),
+    );
+  }
+
+  /// The padding that makes a camera fit over a map of [mapSize] land in
+  /// [fitRect].
+  EdgeInsets fitPadding(Size mapSize) {
+    final rect = fitRect;
     return EdgeInsets.fromLTRB(
-      open.left + marginX,
-      open.top + marginY,
-      mapSize.width - open.right + marginX,
-      mapSize.height - open.bottom + marginY,
+      rect.left,
+      rect.top,
+      mapSize.width - rect.right,
+      mapSize.height - rect.bottom,
     );
   }
 }

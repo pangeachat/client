@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
-import 'package:fluffychat/routes/world/mobile_map_empty_view_card.dart';
+import 'package:fluffychat/routes/world/mobile_course_map_notice.dart';
 import 'package:fluffychat/routes/world/world_map_empty_view_card.dart';
 import 'package:fluffychat/routes/world/world_map_filter.dart';
 
