@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'package:fluffychat/features/analytics/analytics_history_page.dart';
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
@@ -15,6 +16,7 @@ import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics/goal_record.dart';
 import 'package:fluffychat/features/analytics/xp_values.dart';
+import 'package:fluffychat/features/analytics_data/analytics_history_load.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database_builder.dart';
 import 'package:fluffychat/features/analytics_data/analytics_sync_controller.dart';
@@ -1100,6 +1102,15 @@ class AnalyticsDataService {
     List<ConstructAnalyticsEvent> events,
     String language,
   ) async {
+    await _storeServerAnalytics(events, language);
+    await _recomputeTotalXP(language);
+  }
+
+  Future<void> _storeServerAnalytics(
+    List<ConstructAnalyticsEvent> events,
+    String language, {
+    AnalyticsHistoryLoad? historyLoad,
+  }) async {
     _invalidateCaches();
     final blocked = blockedConstructs;
     for (final event in events) {
@@ -1112,7 +1123,69 @@ class AnalyticsDataService {
     await _analyticsClientGetter.database.updateServerAnalytics(
       events,
       language,
+      historyLoad: historyLoad,
     );
+  }
+
+  /// The language's record of how far its history is read, made on first ask
+  /// for a store that keeps none yet.
+  Future<AnalyticsHistoryLoad> getHistoryLoad(String language) async {
+    final database = _analyticsClientGetter.database;
+    return await database.getHistoryLoad(language) ??
+        AnalyticsHistoryLoad(
+          complete: false,
+          predatesRecord: await database.hasServerEvents(language),
+        );
+  }
+
+  /// Whether the store holds the language's whole history. Until it does, a
+  /// word's early uses may be missing and its XP limit counts from too late,
+  /// so a figure that is kept for good must not be taken from it (#10367).
+  Future<bool> isHistoryComplete(String language) async =>
+      (await _analyticsClientGetter.database.getHistoryLoad(
+        language,
+      ))?.complete ??
+      false;
+
+  /// Stores one page of history with where the read goes on from. The XP
+  /// total waits for [finishHistoryLoad]: the level a page gives is not the
+  /// learner's, and is not published.
+  Future<void> storeHistoryPage(
+    AnalyticsHistoryPage page,
+    String language,
+    AnalyticsHistoryLoad load,
+  ) => _storeServerAnalytics(
+    page.events,
+    language,
+    historyLoad: load.continuingFrom(page.olderFrom),
+  );
+
+  /// For a language with no analytics room: there is no history to read.
+  Future<void> markHistoryComplete(String language) async {
+    if (await isHistoryComplete(language)) return;
+    await _analyticsClientGetter.database.saveHistoryLoad(
+      language,
+      const AnalyticsHistoryLoad.finished(),
+    );
+  }
+
+  /// Marks the language's history complete and settles its XP total.
+  /// [rebuildTotals] is for a store that predates the record
+  /// ([AnalyticsHistoryLoad.predatesRecord]).
+  Future<void> finishHistoryLoad(
+    String language, {
+    required bool rebuildTotals,
+  }) async {
+    final database = _analyticsClientGetter.database;
+    if (rebuildTotals) {
+      await database.rebuildServerAggregates(language);
+    } else {
+      await database.saveHistoryLoad(
+        language,
+        const AnalyticsHistoryLoad.finished(),
+      );
+    }
+    _invalidateCaches();
     await _recomputeTotalXP(language);
   }
 

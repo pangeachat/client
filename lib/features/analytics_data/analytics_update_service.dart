@@ -125,7 +125,10 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
     readUses: dataService.getUses,
     usesHeldOnce: (language) async {
       await _updateCompleter?.future;
-      return await dataService.getUnfinishedUpload(language) == null;
+      // Nor from part of the history: a word's XP limit counts from its
+      // first use, and a best taken without the early ones is too high.
+      return await dataService.getUnfinishedUpload(language) == null &&
+          await dataService.isHistoryComplete(language);
     },
   );
 

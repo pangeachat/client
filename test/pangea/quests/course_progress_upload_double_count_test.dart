@@ -462,6 +462,9 @@ class _StoreDataService implements AnalyticsDataService {
       database.getUnfinishedUpload(language);
 
   @override
+  Future<bool> isHistoryComplete(String language) async => true;
+
+  @override
   Future<void> saveUnfinishedUpload(String language, UnfinishedUpload upload) =>
       database.saveUnfinishedUpload(language, upload);
 
