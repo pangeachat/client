@@ -321,34 +321,39 @@ class _ActivityArchiveState extends State<ActivityArchive> {
                             // now would put every session under "Other
                             // activities" and move them once the Can-Dos
                             // arrive.
-                            builder: (context, courses, _) =>
-                                courses == null && hasCourses
-                                ? Semantics(
-                                    label: L10n.of(context).loadingPleaseWait,
-                                    child: ListView(
-                                      physics:
-                                          const NeverScrollableScrollPhysics(),
-                                      children: [
-                                        for (
-                                          var i = 0;
-                                          i < MissionTileSkeleton.rows;
-                                          i++
-                                        )
-                                          const MissionTileSkeleton(),
-                                      ],
+                            builder: (context, courses, _) => ValueListenableBuilder(
+                              valueListenable:
+                                  QuestObjectivesLoader.sharedProgression,
+                              builder: (context, progression, _) =>
+                                  // Progress not resolved yet is not zero XP
+                                  // either: a row would read "0 / 1,000 XP"
+                                  // for a learner whose XP is only unknown.
+                                  (courses == null ||
+                                          !QuestObjectivesLoader
+                                              .sharedProgressionReady) &&
+                                      hasCourses
+                                  ? Semantics(
+                                      label: L10n.of(context).loadingPleaseWait,
+                                      child: ListView(
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        children: [
+                                          for (
+                                            var i = 0;
+                                            i < MissionTileSkeleton.rows;
+                                            i++
+                                          )
+                                            const MissionTileSkeleton(),
+                                        ],
+                                      ),
+                                    )
+                                  : _ObjectiveList(
+                                      courses: courses ?? const [],
+                                      progression: progression,
+                                      archive: archive,
+                                      selectedRoomId: selectedRoomId,
                                     ),
-                                  )
-                                : ValueListenableBuilder(
-                                    valueListenable:
-                                        QuestObjectivesLoader.sharedProgression,
-                                    builder: (context, progression, _) =>
-                                        _ObjectiveList(
-                                          courses: courses ?? const [],
-                                          progression: progression,
-                                          archive: archive,
-                                          selectedRoomId: selectedRoomId,
-                                        ),
-                                  ),
+                            ),
                           ),
                         ),
                 ),
