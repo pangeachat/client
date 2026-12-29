@@ -400,6 +400,96 @@ void main() {
     );
 
     expect(store.numberOf(pinged), 1);
+
+    // Something new in the course is read at once, delay or not: here the
+    // marker moves to the ping itself.
+    await syncAndRefresh(
+      pinged,
+      JoinedRoomUpdate(
+        accountData: [
+          BasicEvent(
+            type: 'm.fully_read',
+            content: {'event_id': '\$ping2-$testCounter:example.com'},
+          ),
+        ],
+      ),
+    );
+
+    expect(store.numberOf(pinged), 0);
+  });
+
+  test('an older request, stored as a knock on a small analytics room, '
+      'is counted', () async {
+    final courseId = '!knockedFor$testCounter:x';
+    final analyticsId = '!knockedOn$testCounter:x';
+    MatrixEvent stored(
+      String id,
+      String type,
+      Map<String, Object?> content, {
+      String? stateKey,
+      String? senderId,
+    }) => MatrixEvent(
+      eventId: '\$$id$testCounter:x',
+      type: type,
+      content: content,
+      stateKey: stateKey,
+      senderId: senderId ?? client.userID!,
+      originServerTs: DateTime.utc(2026),
+    );
+    Future<void> sync(String roomId, JoinedRoomUpdate update) =>
+        client.handleSync(
+          SyncUpdate(
+            nextBatch: 'knocked$roomId',
+            rooms: RoomsUpdate(join: {roomId: update}),
+          ),
+        );
+    await sync(
+      courseId,
+      JoinedRoomUpdate(
+        state: [
+          stored('courseCreate', EventTypes.RoomCreate, {
+            'type': RoomCreationTypes.mSpace,
+          }, stateKey: ''),
+        ],
+      ),
+    );
+    await sync(
+      analyticsId,
+      JoinedRoomUpdate(
+        summary: RoomSummary.fromJson({
+          'm.joined_member_count': 1,
+          'm.invited_member_count': 0,
+        }),
+        state: [
+          stored('analyticsCreate', EventTypes.RoomCreate, {
+            'type': PangeaRoomTypes.analytics,
+            'creator': client.userID,
+          }, stateKey: ''),
+          stored('analyticsMe', EventTypes.RoomMember, {
+            'membership': 'join',
+          }, stateKey: client.userID!),
+          stored(
+            'analyticsKnock',
+            EventTypes.RoomMember,
+            {'membership': 'knock', 'reason': courseId},
+            stateKey: '@t:x.org',
+            senderId: '@t:x.org',
+          ),
+        ],
+        timeline: TimelineUpdate(
+          events: [
+            stored('analyticsUpload', 'pangea.construct', {'x': 1}),
+          ],
+        ),
+      ),
+    );
+    // Reading the room's messages brings the learner's own member into
+    // memory: the SDK then takes the list of one for whole.
+    await client.getRoomById(analyticsId)!.getTimeline();
+
+    await watch();
+
+    expect(store.numberOf(client.getRoomById(courseId)!), 1);
   });
 
   test('a room whose load failed is read again after the delay', () async {
