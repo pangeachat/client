@@ -844,7 +844,7 @@ class _CourseObjectivesListState extends State<CourseObjectivesList> {
                   // joined course, and Missions are reused across quests (#7771).
                   final hasProgress =
                       widget.room != null &&
-                      widget.objectivesProvider.hasResolvedProgress;
+                      widget.objectivesProvider.hasProgressToShow;
                   // The pinged activity's section, for the card badge and the
                   // floating ping-bar. A ping for an activity no longer in the
                   // plan resolves to no badge at all.

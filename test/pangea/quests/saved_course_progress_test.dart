@@ -151,6 +151,18 @@ void main() {
     expect(told, greaterThan(0));
   });
 
+  test('the full course plan is told there is progress to show when a '
+      'record is saved, and none without one', () async {
+    course('de');
+    analyticsRoom('de', record: record());
+    expect((await load()).hasProgressToShow, isTrue);
+
+    client.rooms.clear();
+    course('de');
+    analyticsRoom('de');
+    expect((await load()).hasProgressToShow, isFalse);
+  });
+
   test('a record that arrives after the page loaded is read, so the page and '
       'the map keep reading the same one', () async {
     course('de');

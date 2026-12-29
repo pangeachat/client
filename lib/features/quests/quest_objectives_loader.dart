@@ -304,6 +304,11 @@ class QuestObjectivesLoader {
   /// the star display at all.
   bool get hasResolvedProgress => _scopedQuest != null;
 
+  /// Whether [missionProgress] has anything to answer from: this course's
+  /// resolved progress, or for a course in another language the progress
+  /// last saved for it.
+  bool get hasProgressToShow => hasResolvedProgress || _storedRecord != null;
+
   /// This course's progress is on its way (#9559): a joined course in the
   /// learner's language whose resolution hasn't landed, whose language's XP
   /// is still being read (start-up, a language switch), or whose resolution

@@ -216,19 +216,30 @@ class _StatementAndNoteState extends State<_StatementAndNote> {
             minHeight: MissionCardSkeleton.statementRowHeight,
           ),
           child: widget.singleLine
-              ? Row(
-                  children: [
-                    Expanded(child: widget.statement),
-                    if (dueAt != null) ...[
-                      const SizedBox(width: 8.0),
-                      MissionDueChip(
-                        dueAt: dueAt,
-                        startAt: widget.startAt,
-                        timeZone: widget.timeZone,
-                        plain: true,
-                      ),
+              ? LayoutBuilder(
+                  builder: (context, constraints) => Row(
+                    children: [
+                      Expanded(child: widget.statement),
+                      if (dueAt != null) ...[
+                        const SizedBox(width: 8.0),
+                        // Never more than half the line: at a large text
+                        // size a long date range took all of it and left
+                        // the statement no room. The dates cut with an
+                        // ellipsis first.
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxWidth: constraints.maxWidth / 2,
+                          ),
+                          child: MissionDueChip(
+                            dueAt: dueAt,
+                            startAt: widget.startAt,
+                            timeZone: widget.timeZone,
+                            plain: true,
+                          ),
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 )
               : Wrap(
                   alignment: WrapAlignment.spaceBetween,
