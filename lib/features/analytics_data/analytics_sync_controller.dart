@@ -229,6 +229,7 @@ class AnalyticsSyncController {
       } catch (e, s) {
         if (!load.predatesRecord) rethrow;
         _reportFailedRead(e, s, analyticsRoom, language);
+        await dataService.settlePartialHistory(language);
         return;
       }
     }

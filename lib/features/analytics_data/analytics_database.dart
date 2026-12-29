@@ -1252,9 +1252,13 @@ class AnalyticsDatabase with DatabaseFileStorage {
   /// [AnalyticsHistoryLoad] was kept it is also the repair: its totals can be
   /// missing where a load was cut short, and a word with no totals has no XP
   /// limit (#10364).
+  ///
+  /// [markComplete] is off for a load that stopped partway on a store already
+  /// in use: its pages have no totals yet, and the learner is shown the store.
   Future<void> rebuildServerAggregates(
-    String language,
-  ) => _transaction(() async {
+    String language, {
+    bool markComplete = true,
+  }) => _transaction(() async {
     final eventKeys = (await _serverConstructsBox.getAllKeys())
         .where((key) => _isLanguageKey(key, language))
         .toList();
@@ -1311,7 +1315,12 @@ class AnalyticsDatabase with DatabaseFileStorage {
       for (final entry in morphTotals.entries) {
         await _aggregatedServerMorphConstructsBox.put(entry.key, entry.value);
       }
-      await _writeHistoryLoad(language, const AnalyticsHistoryLoad.finished());
+      if (markComplete) {
+        await _writeHistoryLoad(
+          language,
+          const AnalyticsHistoryLoad.finished(),
+        );
+      }
     });
   });
 

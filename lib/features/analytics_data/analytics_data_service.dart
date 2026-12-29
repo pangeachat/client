@@ -1164,18 +1164,48 @@ class AnalyticsDataService {
   );
 
   /// For a language with no analytics room: there is no history to read.
+  /// Pages a load stored before the room went away get their totals here.
   Future<void> markHistoryComplete(String language) async {
-    if (await isHistoryComplete(language)) return;
-    await _analyticsClientGetter.database.saveHistoryLoad(
-      language,
-      const AnalyticsHistoryLoad.finished(),
-    );
+    final database = _analyticsClientGetter.database;
+    final stored = await database.getHistoryLoad(language);
+    if (stored == null) {
+      await database.saveHistoryLoad(
+        language,
+        const AnalyticsHistoryLoad.finished(),
+      );
+    } else if (!stored.complete) {
+      await finishHistoryLoad(language);
+    }
   }
 
   /// Builds the per-word totals from the pages stored, marks the language's
   /// history complete and settles its XP total.
-  Future<void> finishHistoryLoad(String language) async {
-    await _analyticsClientGetter.database.rebuildServerAggregates(language);
+  Future<void> finishHistoryLoad(String language) =>
+      _rebuildTotals(language, markComplete: true);
+
+  /// For a store already in use whose load stopped partway: the pages stored
+  /// so far have no per-word totals, and a word without them has no XP limit
+  /// (#10364). Builds them, and leaves the history incomplete.
+  Future<void> settlePartialHistory(String language) async {
+    final stored = await _analyticsClientGetter.database.getHistoryLoad(
+      language,
+    );
+    // No page was ever stored without its totals.
+    if (stored == null) return;
+    await _rebuildTotals(language, markComplete: false);
+  }
+
+  Future<void> _rebuildTotals(
+    String language, {
+    required bool markComplete,
+  }) async {
+    await _analyticsClientGetter.database.rebuildServerAggregates(
+      language,
+      markComplete: markComplete,
+    );
+    // The table was seeded from the totals as they were before the rebuild,
+    // which lacked the words of any page stored without them.
+    await _initMergeTable(language);
     _invalidateCaches();
     await _recomputeTotalXP(language);
   }

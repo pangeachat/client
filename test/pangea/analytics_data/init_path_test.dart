@@ -73,13 +73,16 @@ class _GatedProfileApi extends FakeMatrixApi {
   /// The history read, counted from 1, that the server refuses.
   int? refusedHistoryRead;
 
+  /// The error code of that refusal, sent with a 429. Null is a 500.
+  String? refusalCode;
+
   http.Response _historyPage(http.Request request) {
     final query = request.url.queryParameters;
     historyReadsFrom.add(query['from']);
     if (historyReadsFrom.length == refusedHistoryRead) {
       return http.Response(
-        jsonEncode({'errcode': 'M_UNKNOWN', 'error': 'refused'}),
-        500,
+        jsonEncode({'errcode': refusalCode ?? 'M_UNKNOWN', 'error': 'refused'}),
+        refusalCode == null ? 500 : 429,
       );
     }
     final from = int.tryParse(query['from'] ?? '0');
@@ -102,9 +105,14 @@ class _GatedProfileApi extends FakeMatrixApi {
 }
 
 /// [count] construct events as the server returns them, newest first, each
-/// with one use. The oldest [repeated] are all of `casa`, enough to pass a
-/// word's XP limit on their own, and it is used again in the newest event.
-List<Map<String, dynamic>> _serverHistory(int count, {int repeated = 30}) => [
+/// with one use. The [repeated] events from [repeatedFrom], the oldest unless
+/// given, are all of `casa`, enough to pass a word's XP limit on their own,
+/// and it is used again in the newest event. One word is used in two casings.
+List<Map<String, dynamic>> _serverHistory(
+  int count, {
+  int repeated = 30,
+  int repeatedFrom = 0,
+}) => [
   for (var i = count - 1; i >= 0; i--)
     {
       'type': PangeaEventTypes.construct,
@@ -114,7 +122,13 @@ List<Map<String, dynamic>> _serverHistory(int count, {int repeated = 30}) => [
       'content': ConstructAnalyticsModel(
         uses: [
           use(
-            lemma: i < repeated || i == count - 1 ? 'casa' : 'palabra$i',
+            lemma:
+                (i >= repeatedFrom && i < repeatedFrom + repeated) ||
+                    i == count - 1
+                ? 'casa'
+                : i == count - 2
+                ? 'Palabra${count - 3}'
+                : 'palabra$i',
             ts: at(i),
           ),
         ],
@@ -1093,16 +1107,17 @@ void main() {
 
     /// What a device shows of the history: the XP total, and the uses that
     /// count toward it.
-    Future<(int, List<DateTime>)> shown(
+    Future<(int, List<DateTime>, int)> shown(
       AnalyticsDataService service,
       AnalyticsDatabase db,
     ) async => (
       (await db.getDerivedStats(testLang)).totalXP,
       [for (final use in await service.getUses(testLang)) use.timeStamp],
+      service.numConstructs(ConstructTypeEnum.vocab),
     );
 
     /// A device that read all of [history] with nothing in its way.
-    Future<(int, List<DateTime>)> shownByACleanLoad() async {
+    Future<(int, List<DateTime>, int)> shownByACleanLoad() async {
       final (service, api, db) = await loggedInService(seed: seedRoom);
       api.history = history;
       await service.initCompleter.future.timeout(const Duration(seconds: 30));
@@ -1117,13 +1132,14 @@ void main() {
 
       expect(service.initError, isNull);
       expect(await service.isHistoryComplete(testLang), isTrue);
-      final (totalXP, uses) = await shown(service, db);
+      final (totalXP, uses, words) = await shown(service, db);
       final perUse = ConstructUseTypeEnum.corPA.pointValue;
       expect(
         totalXP,
         kXpForFlower + (eventCount - 31) * perUse,
         reason: 'casa is capped, every other word is used once',
       );
+      expect(words, eventCount - 31, reason: 'two casings are one word');
       expect(uses, contains(at(0)), reason: 'the oldest use is held');
       expect(
         uses,
@@ -1150,10 +1166,35 @@ void main() {
       expect(service.initError, isNull);
       expect(await service.isHistoryComplete(testLang), isTrue);
       expect(api.historyReadsFrom.first, '1000');
-      final (totalXP, uses) = await shown(service, db);
-      final (cleanXP, cleanUses) = await shownByACleanLoad();
+      final (totalXP, uses, words) = await shown(service, db);
+      final (cleanXP, cleanUses, cleanWords) = await shownByACleanLoad();
       expect(totalXP, cleanXP);
       expect(uses, cleanUses);
+      expect(words, cleanWords);
+    });
+
+    test('a resume the server rate-limits keeps its place', () async {
+      final (service, api, db) = await loggedInService(
+        seed: (client, db) async {
+          await seedRoom(client, db);
+          await db.saveHistoryLoad(
+            testLang,
+            const AnalyticsHistoryLoad(
+              complete: false,
+              predatesRecord: false,
+              resumeFrom: '500',
+            ),
+          );
+        },
+      );
+      api.history = history;
+      api.refusedHistoryRead = 1;
+      api.refusalCode = 'M_LIMIT_EXCEEDED';
+      await service.initCompleter.future.timeout(const Duration(seconds: 30));
+
+      expect(service.initError, isNotNull);
+      expect(api.historyReadsFrom, ['500']);
+      expect((await db.getHistoryLoad(testLang))?.resumeFrom, '500');
     });
 
     test('a device that held only the newest 1,000 events gets the older '
@@ -1189,10 +1230,48 @@ void main() {
       expect((await service.getLocalUses(testLang)).map((use) => use.lemma), [
         'gato',
       ]);
-      final (totalXP, uses) = await shown(service, db);
-      final (cleanXP, cleanUses) = await shownByACleanLoad();
+      final (totalXP, uses, words) = await shown(service, db);
+      final (cleanXP, cleanUses, cleanWords) = await shownByACleanLoad();
       expect(totalXP, cleanXP + ConstructUseTypeEnum.corPA.pointValue);
       expect(uses.where((ts) => ts != at(eventCount)), cleanUses);
+      expect(words, cleanWords + 1);
+    });
+
+    test('a device in use whose load stops partway keeps a word\'s XP limit '
+        'on the pages it stored', () async {
+      // casa passes its limit inside the second page from the newest.
+      history = _serverHistory(750, repeatedFrom: 300);
+      final events = await ServerEventFactory.create();
+      addTearDown(events.dispose);
+      final (service, api, db) = await loggedInService(
+        seed: (client, db) async {
+          await seedRoom(client, db);
+          await db.updateServerAnalytics([
+            for (final event in history.take(250))
+              events.event(
+                ConstructAnalyticsModel.fromJson(
+                  event['content'] as Map<String, dynamic>,
+                ).uses,
+                ts: DateTime.fromMillisecondsSinceEpoch(
+                  event['origin_server_ts'] as int,
+                ),
+                eventId: event['event_id'] as String,
+              ),
+          ], testLang);
+        },
+      );
+      api.history = history;
+      api.refusedHistoryRead = 3;
+      await service.initCompleter.future.timeout(const Duration(seconds: 30));
+
+      expect(service.initError, isNull);
+      expect(await service.isHistoryComplete(testLang), isFalse);
+      final (totalXP, _, words) = await shown(service, db);
+      expect(
+        totalXP,
+        kXpForFlower + (500 - 31) * ConstructUseTypeEnum.corPA.pointValue,
+      );
+      expect(words, 500 - 31);
     });
 
     test('a device in use whose check of its history fails keeps what it '
