@@ -77,7 +77,8 @@ class MobileSearchBar extends StatefulWidget {
   /// ([WorldMapController.viewRevision]); each tick re-reads the builders.
   final Listenable? viewRevision;
 
-  /// Active map filter chips, rendered above the bar (map scope only).
+  /// Active map filter chips, rendered above the bar (map scope only). It
+  /// marks its own drawn parts as drawn over the map ([MapPinObstacle]).
   final Widget? filtersChild;
 
   const MobileSearchBar({

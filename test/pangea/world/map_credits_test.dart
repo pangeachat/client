@@ -7,11 +7,21 @@ import 'package:fluffychat/routes/world/map_credits.dart';
 import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
 
 /// #10319: the map's credits corner is drawn over the map, so the map's cards
-/// and mid pins keep clear of the info button's disc and of flutter_map's logo
-/// beside it. flutter_map draws both inside its attribution widget, so these
-/// tests hold the marks to where it really draws them.
+/// and mid pins keep clear of flutter_map's info button and of its logo beside
+/// it. flutter_map draws both inside its attribution widget, so these tests
+/// hold the mark to where it really draws them, in either reading direction.
 void main() {
-  Future<void> pumpCredits(WidgetTester tester) async {
+  final logoFinder = find.byWidgetPredicate(
+    (widget) =>
+        widget is Image &&
+        widget.image is AssetImage &&
+        (widget.image as AssetImage).assetName.endsWith('flutter_map_logo.png'),
+  );
+
+  Future<void> pumpCredits(
+    WidgetTester tester, {
+    required TextDirection direction,
+  }) async {
     await tester.pumpWidget(
       MaterialApp(
         // The app's theme: the info button's size follows its tap targets.
@@ -21,7 +31,7 @@ void main() {
             Brightness.light,
             Colors.deepPurple,
           ),
-          child: child!,
+          child: Directionality(textDirection: direction, child: child!),
         ),
         home: const Scaffold(
           body: Stack(
@@ -30,11 +40,25 @@ void main() {
         ),
       ),
     );
+    // Load the logo, so the row is laid out as the app draws it: an image that
+    // has not loaded is drawn zero wide.
+    await tester.runAsync(
+      () => precacheImage(
+        tester.widget<Image>(logoFinder).image,
+        tester.element(logoFinder),
+      ),
+    );
+    await tester.pump();
   }
 
-  List<Rect> marked(WidgetTester tester) => MapPinObstacles.instance.rectsIn(
-    tester.renderObject<RenderBox>(find.byType(Scaffold)),
-  );
+  /// [inner] lies inside one of the marked rectangles.
+  bool isMarked(WidgetTester tester, Rect inner) => MapPinObstacles.instance
+      .rectsIn(tester.renderObject<RenderBox>(find.byType(Scaffold)))
+      .any(
+        (rect) =>
+            rect.inflate(0.01).contains(inner.topLeft) &&
+            rect.inflate(0.01).contains(inner.bottomRight),
+      );
 
   // A phone's padded tap targets and a computer's plain ones.
   final platforms = TargetPlatformVariant({
@@ -42,35 +66,30 @@ void main() {
     TargetPlatform.macOS,
   });
 
-  testWidgets('flutter_map\'s logo is marked where it is drawn', (
-    tester,
-  ) async {
-    await pumpCredits(tester);
-    final logo = find.byWidgetPredicate(
-      (widget) =>
-          widget is Image &&
-          widget.image is AssetImage &&
-          (widget.image as AssetImage).assetName.endsWith(
-            'flutter_map_logo.png',
-          ),
+  for (final direction in TextDirection.values) {
+    testWidgets(
+      'flutter_map\'s logo is marked where it is drawn (${direction.name})',
+      (tester) async {
+        await pumpCredits(tester, direction: direction);
+        final logo = tester.getRect(logoFinder);
+        expect(
+          tester.getSize(logoFinder),
+          const Size.square(24),
+          reason: 'the logo loaded',
+        );
+        expect(isMarked(tester, logo), isTrue, reason: 'logo at $logo');
+      },
+      variant: platforms,
     );
-    // The logo is 24 px square once its image loads. Until then its box is as
-    // tall but empty, so its square is read from its corner.
-    final square = tester.getTopLeft(logo) & const Size.square(24);
-    expect(
-      marked(tester).any(
-        (rect) =>
-            rect.inflate(0.01).contains(square.topLeft) &&
-            rect.inflate(0.01).contains(square.bottomRight),
-      ),
-      isTrue,
-      reason: 'logo at $square, marks at ${marked(tester)}',
-    );
-  }, variant: platforms);
 
-  testWidgets('the info button sits on its marked disc', (tester) async {
-    await pumpCredits(tester);
-    final icon = tester.getCenter(find.byIcon(Icons.info_outlined));
-    expect(marked(tester).any((rect) => rect.contains(icon)), isTrue);
-  }, variant: platforms);
+    testWidgets('the info button is marked (${direction.name})', (
+      tester,
+    ) async {
+      await pumpCredits(tester, direction: direction);
+      final button = tester.getRect(
+        find.widgetWithIcon(IconButton, Icons.info_outlined),
+      );
+      expect(isMarked(tester, button), isTrue, reason: 'button at $button');
+    }, variant: platforms);
+  }
 }

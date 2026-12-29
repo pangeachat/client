@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -175,6 +176,28 @@ void main() {
         isTrue,
       );
       expect(isMarked(tester, Offset(10, button.center.dy)), isTrue);
+    });
+
+    // The window and the button are both marked, and the window comes and goes
+    // before the button in the row.
+    testWidgets('the button keeps keyboard focus as the pills open and close', (
+      tester,
+    ) async {
+      await pump(tester);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      final focused = FocusManager.instance.primaryFocus!;
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pumpAndSettle();
+      expect(find.byType(WorldMapFilterBar), findsOneWidget);
+      expect(FocusManager.instance.primaryFocus, same(focused));
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pumpAndSettle();
+      expect(find.byType(WorldMapFilterBar), findsNothing);
+      expect(FocusManager.instance.primaryFocus, same(focused));
+      expect(focused.hasPrimaryFocus, isTrue);
     });
   });
 }

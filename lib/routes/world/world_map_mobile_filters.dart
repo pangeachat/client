@@ -197,7 +197,12 @@ class _WorldMapMobileFiltersState extends State<WorldMapMobileFilters>
                         ),
                       ),
                     ),
+                  // Keyed so the button keeps its element, and with it
+                  // keyboard focus and its ink, as the window comes and goes
+                  // before it: both are MapPinObstacles, so unkeyed, the window
+                  // would take over the button's element.
                   MapPinObstacle(
+                    key: const ValueKey('mapFiltersButton'),
                     child: _FilterIconButton(
                       tooltip: open ? l10n.mapFiltersHide : l10n.mapFiltersShow,
                       // Filled purple while open (holds through the slide

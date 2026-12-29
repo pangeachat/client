@@ -7,9 +7,9 @@ import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
 /// bottom menu) as one the map's cards and mid pins keep clear of
 /// (world-map.instructions.md, "Small, mid and large pins"). The map reads
 /// where every mounted one sits each time it places its pins
-/// ([MapPinObstacles.rectsIn]), so a control that grows, such as the search
-/// box with a notice under it or a phone sheet dragged taller, is avoided at
-/// the size it is drawn.
+/// ([MapPinObstacles.rectsIn]), so a control that grows or moves, such as the
+/// phone's course sheet dragged taller, is avoided at the size and place it is
+/// drawn.
 ///
 /// Wrap the control's visible box, not a slot around it: a wrapper that fills
 /// the map would cover every pin. A control drawn at zero size covers nothing.
