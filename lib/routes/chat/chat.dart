@@ -28,8 +28,8 @@ import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
+import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
-import 'package:fluffychat/features/analytics_data/analytics_updater_mixin.dart';
 import 'package:fluffychat/features/bot/bot_event_extension.dart';
 import 'package:fluffychat/features/bot/bot_room_extension.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
@@ -254,9 +254,14 @@ class ChatPageWithRoom extends StatefulWidget {
 }
 
 class ChatController extends State<ChatPageWithRoom>
-    with WidgetsBindingObserver, AnalyticsUpdater
+    with WidgetsBindingObserver
     implements MessageToolbarHost {
   // #Pangea
+  /// Resolved once, in [initState], and never from `context` again: a send's
+  /// analytics land after the learner may have left the chat, and a disposed
+  /// State has no `context` (#8834).
+  late final AnalyticsDataService _analyticsDataService;
+
   @override
   ChatController? get chatController => this;
 
@@ -650,6 +655,9 @@ class ChatController extends State<ChatPageWithRoom>
     super.initState();
 
     sendingClient = Matrix.of(context).client;
+    // #Pangea
+    _analyticsDataService = Matrix.of(context).analyticsDataService;
+    // Pangea#
     final lastEventThreadId =
         room.lastEvent?.relationshipType == RelationshipTypes.thread
         ? room.lastEvent?.relationshipEventId
@@ -3277,7 +3285,11 @@ class ChatController extends State<ChatPageWithRoom>
 
       final langCode = originalSent.langCode.split('-').first;
       _showAnalyticsFeedback(constructs, eventId, langCode);
-      addAnalytics(constructs, eventId, langCode);
+      _analyticsDataService.updateService.addAnalytics(
+        eventId,
+        constructs,
+        langCode,
+      );
     }
   }
 
