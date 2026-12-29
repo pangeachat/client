@@ -238,8 +238,8 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.byIcon(Icons.lightbulb_outline), findsOneWidget);
 
-    // One frame with no time passed: only the hint's own change can have
-    // redrawn the button.
+    // The choreographer notifies on the hint's change, and the button
+    // redraws with it.
     c.orchestratorController.hint.value = '';
     await tester.pump();
     expect(find.byIcon(Icons.lightbulb_outline), findsNothing);
