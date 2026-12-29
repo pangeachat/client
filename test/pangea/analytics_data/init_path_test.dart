@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/services.dart';
 
@@ -17,8 +18,10 @@ import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/constructs_model.dart';
 import 'package:fluffychat/features/analytics/goal_record.dart';
+import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
+import 'package:fluffychat/features/analytics_data/analytics_history_load.dart';
 import 'package:fluffychat/features/analytics_data/analytics_settings_model.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_dispatcher.dart';
 import 'package:fluffychat/features/analytics_data/analytics_update_events.dart';
@@ -53,9 +56,85 @@ class _GatedProfileApi extends FakeMatrixApi {
       puts.add(body[PangeaEventTypes.profileAnalytics] as Map<String, dynamic>);
       if (gate != null) await gate!.future;
     }
+    // The history read asks the server, which [FakeMatrixApi] answers for
+    // none of these rooms.
+    if (request.method == 'GET' && request.url.path.endsWith('/messages')) {
+      return _historyPage(request);
+    }
     return super.mockIntercept(request);
   }
+
+  /// The construct events the analytics room holds, newest first.
+  List<Map<String, dynamic>> history = [];
+
+  /// Where each history read asked to start from, in order.
+  final List<String?> historyReadsFrom = [];
+
+  /// The history read, counted from 1, that the server refuses.
+  int? refusedHistoryRead;
+
+  /// The error code of that refusal, sent with a 429. Null is a 500.
+  String? refusalCode;
+
+  http.Response _historyPage(http.Request request) {
+    final query = request.url.queryParameters;
+    historyReadsFrom.add(query['from']);
+    if (historyReadsFrom.length == refusedHistoryRead) {
+      return http.Response(
+        jsonEncode({'errcode': refusalCode ?? 'M_UNKNOWN', 'error': 'refused'}),
+        refusalCode == null ? 500 : 429,
+      );
+    }
+    final from = int.tryParse(query['from'] ?? '0');
+    if (from == null) {
+      return http.Response(
+        jsonEncode({'errcode': 'M_INVALID_PARAM', 'error': 'bad token'}),
+        400,
+      );
+    }
+    final end = min(from + int.parse(query['limit']!), history.length);
+    return http.Response(
+      jsonEncode({
+        'start': '$from',
+        'chunk': history.sublist(min(from, history.length), end),
+        if (end < history.length) 'end': '$end',
+      }),
+      200,
+    );
+  }
 }
+
+/// [count] construct events as the server returns them, newest first, each
+/// with one use. The [repeated] events from [repeatedFrom], the oldest unless
+/// given, are all of `casa`, enough to pass a word's XP limit on their own,
+/// and it is used again in the newest event. One word is used in two casings.
+List<Map<String, dynamic>> _serverHistory(
+  int count, {
+  int repeated = 30,
+  int repeatedFrom = 0,
+}) => [
+  for (var i = count - 1; i >= 0; i--)
+    {
+      'type': PangeaEventTypes.construct,
+      'event_id': '\$history$i',
+      'sender': testUserId,
+      'origin_server_ts': at(i).millisecondsSinceEpoch,
+      'content': ConstructAnalyticsModel(
+        uses: [
+          use(
+            lemma:
+                (i >= repeatedFrom && i < repeatedFrom + repeated) ||
+                    i == count - 1
+                ? 'casa'
+                : i == count - 2
+                ? 'Palabra${count - 3}'
+                : 'palabra$i',
+            ts: at(i),
+          ),
+        ],
+      ).toJson(),
+    },
+];
 
 /// The analytics INIT path — the one path in this service that runs before
 /// `initCompleter` completes, and the one nothing could reach from a test.
@@ -1012,5 +1091,245 @@ void main() {
       ),
     );
     expect(ErrorHandler.shouldReport(error), isFalse);
+  });
+
+  // client#10367, client#10364
+  group('history load', () {
+    const eventCount = 1250;
+    late List<Map<String, dynamic>> history;
+
+    setUp(() => history = _serverHistory(eventCount));
+
+    Future<void> seedRoom(Client client, AnalyticsDatabase db) async {
+      client.rooms.add(ownAnalyticsRoom(client));
+      await db.updateAnalyticsRoomId(ownAnalyticsRoom(client).id);
+    }
+
+    /// What a device shows of the history: the XP total, and the uses that
+    /// count toward it.
+    Future<(int, List<DateTime>, int)> shown(
+      AnalyticsDataService service,
+      AnalyticsDatabase db,
+    ) async => (
+      (await db.getDerivedStats(testLang)).totalXP,
+      [for (final use in await service.getUses(testLang)) use.timeStamp],
+      service.numConstructs(ConstructTypeEnum.vocab),
+    );
+
+    /// A device that read all of [history] with nothing in its way.
+    Future<(int, List<DateTime>, int)> shownByACleanLoad() async {
+      final (service, api, db) = await loggedInService(seed: seedRoom);
+      api.history = history;
+      await service.initCompleter.future.timeout(const Duration(seconds: 30));
+      return shown(service, db);
+    }
+
+    test('a new device loads a history longer than 1,000 events in full, '
+        'and counts a word\'s XP limit from its first use', () async {
+      final (service, api, db) = await loggedInService(seed: seedRoom);
+      api.history = history;
+      await service.initCompleter.future.timeout(const Duration(seconds: 30));
+
+      expect(service.initError, isNull);
+      expect(await service.isHistoryComplete(testLang), isTrue);
+      final (totalXP, uses, words) = await shown(service, db);
+      final perUse = ConstructUseTypeEnum.corPA.pointValue;
+      expect(
+        totalXP,
+        kXpForFlower + (eventCount - 31) * perUse,
+        reason: 'casa is capped, every other word is used once',
+      );
+      expect(words, eventCount - 31, reason: 'two casings are one word');
+      expect(uses, contains(at(0)), reason: 'the oldest use is held');
+      expect(
+        uses,
+        isNot(contains(at(eventCount - 1))),
+        reason: 'casa passed its limit long before its newest use',
+      );
+    });
+
+    test('a load that stops partway is not complete, and the next start '
+        'reads the rest from where it stopped', () async {
+      final (service, api, db) = await loggedInService(seed: seedRoom);
+      api.history = history;
+      api.refusedHistoryRead = 5;
+      await service.initCompleter.future.timeout(const Duration(seconds: 30));
+
+      expect(service.initError, isNotNull);
+      expect(await service.isHistoryComplete(testLang), isFalse);
+      expect((await db.getHistoryLoad(testLang))?.resumeFrom, '1000');
+
+      api.historyReadsFrom.clear();
+      api.refusedHistoryRead = null;
+      await service.reinitialize().timeout(const Duration(seconds: 30));
+
+      expect(service.initError, isNull);
+      expect(await service.isHistoryComplete(testLang), isTrue);
+      expect(api.historyReadsFrom.first, '1000');
+      final (totalXP, uses, words) = await shown(service, db);
+      final (cleanXP, cleanUses, cleanWords) = await shownByACleanLoad();
+      expect(totalXP, cleanXP);
+      expect(uses, cleanUses);
+      expect(words, cleanWords);
+    });
+
+    test('a resume the server rate-limits keeps its place', () async {
+      final (service, api, db) = await loggedInService(
+        seed: (client, db) async {
+          await seedRoom(client, db);
+          await db.saveHistoryLoad(
+            testLang,
+            const AnalyticsHistoryLoad(
+              complete: false,
+              predatesRecord: false,
+              resumeFrom: '500',
+            ),
+          );
+        },
+      );
+      api.history = history;
+      api.refusedHistoryRead = 1;
+      api.refusalCode = 'M_LIMIT_EXCEEDED';
+      await service.initCompleter.future.timeout(const Duration(seconds: 30));
+
+      expect(service.initError, isNotNull);
+      expect(api.historyReadsFrom, ['500']);
+      expect((await db.getHistoryLoad(testLang))?.resumeFrom, '500');
+    });
+
+    test('a device that held only the newest 1,000 events gets the older '
+        'ones, and its per-word totals are rebuilt', () async {
+      final events = await ServerEventFactory.create();
+      addTearDown(events.dispose);
+      final (service, api, db) = await loggedInService(
+        seed: (client, db) async {
+          await seedRoom(client, db);
+          // As the limit left it: the newest 1,000, and no record of the load.
+          await db.updateServerAnalytics([
+            for (final event in history.take(1000))
+              events.event(
+                ConstructAnalyticsModel.fromJson(
+                  event['content'] as Map<String, dynamic>,
+                ).uses,
+                ts: DateTime.fromMillisecondsSinceEpoch(
+                  event['origin_server_ts'] as int,
+                ),
+                eventId: event['event_id'] as String,
+              ),
+          ], testLang);
+          await db.updateLocalAnalytics([
+            use(lemma: 'gato', ts: at(eventCount)),
+          ], testLang);
+        },
+      );
+      api.history = history;
+      await service.initCompleter.future.timeout(const Duration(seconds: 30));
+
+      expect(service.initError, isNull);
+      expect(await service.isHistoryComplete(testLang), isTrue);
+      expect((await service.getLocalUses(testLang)).map((use) => use.lemma), [
+        'gato',
+      ]);
+      final (totalXP, uses, words) = await shown(service, db);
+      final (cleanXP, cleanUses, cleanWords) = await shownByACleanLoad();
+      expect(totalXP, cleanXP + ConstructUseTypeEnum.corPA.pointValue);
+      expect(uses.where((ts) => ts != at(eventCount)), cleanUses);
+      expect(words, cleanWords + 1);
+    });
+
+    test('a device in use whose load stops partway keeps a word\'s XP limit '
+        'on the pages it stored', () async {
+      // casa passes its limit inside the second page from the newest.
+      history = _serverHistory(750, repeatedFrom: 300);
+      final events = await ServerEventFactory.create();
+      addTearDown(events.dispose);
+      final (service, api, db) = await loggedInService(
+        seed: (client, db) async {
+          await seedRoom(client, db);
+          await db.updateServerAnalytics([
+            for (final event in history.take(250))
+              events.event(
+                ConstructAnalyticsModel.fromJson(
+                  event['content'] as Map<String, dynamic>,
+                ).uses,
+                ts: DateTime.fromMillisecondsSinceEpoch(
+                  event['origin_server_ts'] as int,
+                ),
+                eventId: event['event_id'] as String,
+              ),
+          ], testLang);
+        },
+      );
+      api.history = history;
+      api.refusedHistoryRead = 3;
+      await service.initCompleter.future.timeout(const Duration(seconds: 30));
+
+      expect(service.initError, isNull);
+      expect(await service.isHistoryComplete(testLang), isFalse);
+      final (totalXP, _, words) = await shown(service, db);
+      expect(
+        totalXP,
+        kXpForFlower + (500 - 31) * ConstructUseTypeEnum.corPA.pointValue,
+      );
+      expect(words, 500 - 31);
+    });
+
+    test('a device in use whose check of its history fails keeps what it '
+        'has, and the history is not taken as complete', () async {
+      final events = await ServerEventFactory.create();
+      addTearDown(events.dispose);
+      final (service, api, db) = await loggedInService(
+        seed: (client, db) async {
+          await seedRoom(client, db);
+          await db.updateServerAnalytics([
+            events.event(usesFor('casa', count: 1), ts: at(0)),
+          ], testLang);
+        },
+      );
+      api.history = history;
+      api.refusedHistoryRead = 1;
+      await service.initCompleter.future.timeout(const Duration(seconds: 30));
+
+      expect(service.initError, isNull);
+      expect(await service.isHistoryComplete(testLang), isFalse);
+      expect((await service.getUses(testLang)).map((use) => use.lemma), [
+        'casa',
+      ]);
+    });
+
+    test('a place to read on from that the server no longer takes starts the '
+        'read again from the newest event', () async {
+      final (service, api, db) = await loggedInService(
+        seed: (client, db) async {
+          await seedRoom(client, db);
+          await db.saveHistoryLoad(
+            testLang,
+            const AnalyticsHistoryLoad(
+              complete: false,
+              predatesRecord: false,
+              resumeFrom: 'expired',
+            ),
+          );
+        },
+      );
+      api.history = history;
+      await service.initCompleter.future.timeout(const Duration(seconds: 30));
+
+      expect(service.initError, isNull);
+      expect(api.historyReadsFrom.take(2), ['expired', null]);
+      expect(await service.isHistoryComplete(testLang), isTrue);
+      expect(await service.getUses(testLang), isNotEmpty);
+    });
+
+    test(
+      'a learner with no analytics room has no history to wait for',
+      () async {
+        final (service, _, _) = await loggedInService();
+        await service.initCompleter.future.timeout(const Duration(seconds: 30));
+
+        expect(service.initError, isNull);
+        expect(await service.isHistoryComplete(testLang), isTrue);
+      },
+    );
   });
 }

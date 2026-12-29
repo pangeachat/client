@@ -55,7 +55,7 @@ A learner can hide vocabulary words they find too easy or irrelevant (Delete in 
 
 ### Local-first, sync-later
 
-The device holds the record and does the counting, so XP shows at once. Uses upload to the learner's analytics room, where their other devices and their teachers ([course analytics access](../../../.github/.github/instructions/course-analytics-access.instructions.md)) read them. A use stays on the device until the server accepts it, and uploads pause while the [connection banner](connection-status.instructions.md#what-the-user-sees) says the connection is lost. The level a learner sees is the device's own; their public profile's can lag behind.
+The device holds the record and does the counting, so XP shows at once. Uses upload to the learner's analytics room, where their other devices and their teachers ([course analytics access](../../../.github/.github/instructions/course-analytics-access.instructions.md)) read them. A new device reads the learner's whole history from that room before it shows their progress. A use stays on the device until the server accepts it, and uploads pause while the [connection banner](connection-status.instructions.md#what-the-user-sees) says the connection is lost. The level a learner sees is the device's own; their public profile's can lag behind.
 
 ### Per-language isolation
 

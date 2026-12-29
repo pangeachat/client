@@ -8,6 +8,7 @@ import 'package:fluffychat/features/analytics/construct_type_enum.dart';
 import 'package:fluffychat/features/analytics/construct_use_type_enum.dart';
 import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/analytics_data/analytics_database.dart';
+import 'package:fluffychat/features/analytics_data/analytics_history_load.dart';
 import 'package:fluffychat/features/analytics_data/unfinished_upload.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_entry.dart';
 import 'analytics_fixtures.dart';
@@ -117,7 +118,9 @@ void main() {
       expect(vocab.single.numTotalUses, 2);
     });
 
-    test('an event older than the last event timestamp is skipped', () async {
+    // client#10367: history is read newest first, a page at a time.
+    test('an event older than the last event timestamp is stored, and the '
+        'timestamp stays at the newest', () async {
       await db.updateServerAnalytics([
         events.event(usesFor('casa', count: 1), ts: at(10)),
       ], testLang);
@@ -128,7 +131,8 @@ void main() {
         ConstructTypeEnum.vocab,
         testLang,
       );
-      expect(vocab.map((c) => c.lemma), ['casa']);
+      expect(vocab.map((c) => c.lemma), unorderedEquals(['casa', 'perro']));
+      expect(await db.getLastEventTimestamp(testLang), at(10));
     });
 
     test('languages are isolated', () async {
@@ -873,6 +877,152 @@ void main() {
       );
       final total = [...vocab, ...morph].fold(0, (t, c) => t + c.points);
       expect(total, kXpForFlower + 15 + 20);
+    });
+  });
+
+  group('history load (client#10367, client#10364)', () {
+    Future<List<String>> lemmas(AnalyticsDatabase db) async => [
+      for (final construct in await db.getAggregatedConstructs(
+        ConstructTypeEnum.vocab,
+        testLang,
+      ))
+        construct.lemma,
+    ];
+
+    test('a page and the place to read on from are stored together', () async {
+      expect(await db.getHistoryLoad(testLang), isNull);
+
+      await db.updateServerAnalytics(
+        [events.event(usesFor('casa', count: 1), ts: at(10))],
+        testLang,
+        historyLoad: const AnalyticsHistoryLoad(
+          complete: false,
+          predatesRecord: false,
+          resumeFrom: 'older',
+        ),
+      );
+
+      final load = await db.getHistoryLoad(testLang);
+      expect(load?.complete, isFalse);
+      expect(load?.resumeFrom, 'older');
+    });
+
+    test('a page of events the store already holds still moves the place to '
+        'read on from', () async {
+      final event = events.event(usesFor('casa', count: 1), ts: at(10));
+      await db.updateServerAnalytics([event], testLang);
+
+      await db.updateServerAnalytics(
+        [event],
+        testLang,
+        historyLoad: const AnalyticsHistoryLoad(
+          complete: false,
+          predatesRecord: true,
+          resumeFrom: 'older',
+        ),
+      );
+
+      expect((await db.getHistoryLoad(testLang))?.resumeFrom, 'older');
+      expect(
+        (await db.getAggregatedConstructs(
+          ConstructTypeEnum.vocab,
+          testLang,
+        )).single.numTotalUses,
+        1,
+      );
+    });
+
+    test('clearing the server data clears the record with it', () async {
+      await db.saveHistoryLoad(testLang, const AnalyticsHistoryLoad.finished());
+
+      await db.clearServerData();
+
+      expect(await db.getHistoryLoad(testLang), isNull);
+    });
+
+    test('a write that fails partway stores none of its events, and the '
+        'retry gives what an uninterrupted load gives', () async {
+      final first = events.event(usesFor('casa', count: 1), ts: at(10));
+      final second = events.event(usesFor('perro', count: 30), ts: at(20));
+      await db.updateServerAnalytics([first], testLang);
+
+      // The last table written: the events and totals go in before it fails.
+      await db.database!.execute('DROP TABLE box_last_event_timestamp');
+      await expectLater(
+        db.updateServerAnalytics([second], testLang),
+        throwsA(isA<DatabaseException>()),
+      );
+
+      expect(await lemmas(db), ['casa']);
+      expect((await db.getUses(testLang)).map((use) => use.lemma).toSet(), {
+        'casa',
+      }, reason: 'uses stored without their totals would have no XP limit');
+
+      await db.database!.execute(
+        'CREATE TABLE box_last_event_timestamp '
+        '(k TEXT PRIMARY KEY NOT NULL, v TEXT)',
+      );
+      await db.updateServerAnalytics([second], testLang);
+
+      final uninterrupted = await freshDatabase(name: 'uninterrupted');
+      addTearDown(() => uninterrupted.database?.close());
+      await uninterrupted.updateServerAnalytics([first, second], testLang);
+      expect(
+        await db.getAggregateXPSums(ConstructTypeEnum.vocab, testLang),
+        unorderedEquals(
+          await uninterrupted.getAggregateXPSums(
+            ConstructTypeEnum.vocab,
+            testLang,
+          ),
+        ),
+      );
+    });
+
+    test('a store with uses and no per-word totals is repaired, and keeps the '
+        'uses that have not uploaded', () async {
+      await db.updateServerAnalytics([
+        events.event([
+          ...usesFor('casa', count: 30),
+          ...usesFor(
+            'Tense',
+            count: 2,
+            type: ConstructTypeEnum.morph,
+            category: 'tense',
+          ),
+        ], ts: at(40)),
+      ], testLang);
+      await db.updateLocalAnalytics(
+        usesFor('gato', count: 1, startMinute: 50),
+        testLang,
+      );
+      final vocabBefore = await db.getAggregateXPSums(
+        ConstructTypeEnum.vocab,
+        testLang,
+      );
+      final morphBefore = await db.getAggregateXPSums(
+        ConstructTypeEnum.morph,
+        testLang,
+      );
+      // What a load cut short left behind before client#10364.
+      await db.database!.delete('box_aggregated_server_vocab_constructs');
+      await db.database!.delete('box_aggregated_server_morph_constructs');
+      db.clearQuickAccessCaches();
+      expect(await lemmas(db), ['gato']);
+
+      await db.rebuildServerAggregates(testLang);
+
+      expect(
+        await db.getAggregateXPSums(ConstructTypeEnum.vocab, testLang),
+        unorderedEquals(vocabBefore),
+      );
+      expect(
+        await db.getAggregateXPSums(ConstructTypeEnum.morph, testLang),
+        unorderedEquals(morphBefore),
+      );
+      expect((await db.getLocalUses(testLang)).map((use) => use.lemma), [
+        'gato',
+      ]);
+      expect((await db.getHistoryLoad(testLang))?.complete, isTrue);
     });
   });
 
