@@ -774,6 +774,7 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                 // them. Whatever rides above marks its own drawn parts: the
                 // room around those shows the map and lets taps through.
                 MapPinObstacle(
+                  inBottomMenu: true,
                   child: Material(
                     color: theme.colorScheme.surface,
                     elevation: 4,

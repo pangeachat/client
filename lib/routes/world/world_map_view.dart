@@ -267,11 +267,6 @@ class WorldMapView extends StatefulWidget {
 
 class _WorldMapViewState extends State<WorldMapView>
     with WidgetsBindingObserver {
-  /// Height of the narrow-mode bottom chrome (the floating nav rail + the
-  /// search bar riding above it, with their gaps) that on-map overlays must
-  /// clear (#7218). Update alongside the chrome if its heights change.
-  static const double _narrowBottomChromeInset = 140.0;
-
   /// flutter_map's keyboard focus node, owned here so it can skip Tab
   /// traversal (#7219): the map's focus target is invisible, so a Tab stop on
   /// it reads as "nothing selected". Clicking the map still focuses it for
@@ -1315,16 +1310,12 @@ class _WorldMapViewState extends State<WorldMapView>
                   ).layer(),
                   // Large cards (always visible): the featured cards the width affords.
                   _ShimmerLayer(active: warming, child: largeLayer),
-                  Positioned(
-                    // On a narrow screen the bottom chrome (nav widget + the search bar
-                    // riding above it) owns the bottom edge, so lift the attribution
-                    // above it — otherwise it sits unreadable UNDER the floating rail
-                    // (#7218 on narrow).
-                    left: 0,
-                    bottom: FluffyThemes.isColumnMode(context)
+                  // On a phone the analytics bar's band ends the map at the
+                  // top, as it does for the notices under it.
+                  MapCreditsSlot(
+                    topBandHeight: FluffyThemes.isColumnMode(context)
                         ? 0.0
-                        : _narrowBottomChromeInset,
-                    child: const MapCredits(),
+                        : WorldAnalyticsBar.expandedHeight + 24.0,
                   ),
                 ],
               ),
