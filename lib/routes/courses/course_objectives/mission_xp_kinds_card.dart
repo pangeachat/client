@@ -121,7 +121,9 @@ class MissionXpKindsCard extends StatelessWidget {
       if (_listeningUses.contains(use)) listening += xp;
       if (_grammarUses.contains(use)) grammar += xp;
     });
-    final vocab = max(breakdown.practice - speaking - listening - grammar, 0);
+    // Signed: wrong vocabulary answers can net below zero, and the rows add
+    // up to the Practice total only if that shows.
+    final vocab = breakdown.practice - speaking - listening - grammar;
 
     final towardCanDo = l10n.xpOfThresholdTowardCanDo(
       progress.xp,

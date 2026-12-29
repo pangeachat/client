@@ -176,6 +176,28 @@ void main() {
     expect(told, greaterThan(0));
   });
 
+  test('a Can-Do completed in a record saved before best XP was kept stays '
+      'complete, though its XP has since fallen', () async {
+    course('de');
+    analyticsRoom(
+      'de',
+      record: CourseProgressEvent(
+        computedAt: DateTime.utc(2026, 12, 1),
+        appVersion: '5.0.1',
+        xpToComplete: 30,
+        canDos: const {
+          'lo-1': CanDoProgress(
+            xp: 10,
+            breakdown: MissionXpBreakdown(chat: 10),
+            completed: true,
+          ),
+        },
+      ),
+    );
+    final loader = await load();
+    expect(loader.missionProgress('lo-1')?.bestXp, 30);
+  });
+
   test('a Can-Do the record does not carry has no progress to show, never '
       'a false zero', () async {
     course('de');

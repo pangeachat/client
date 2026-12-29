@@ -55,6 +55,21 @@ class CanDoProgress {
   /// there is none, and on an entry stored before the record carried it.
   final Map<String, int>? speakingByUse;
 
+  /// The XP this Can-Do was completed at in its course, or null if it never
+  /// was. An entry stored before [xpToCompleteAtFirstCompletion] was kept
+  /// reads the number its record asked for, [recordXpToComplete].
+  int? xpAtCompletion(int recordXpToComplete) =>
+      xpToCompleteAtFirstCompletion ?? (completed ? recordXpToComplete : null);
+
+  /// The most XP the learner is known to have had on it: [bestXp], or for an
+  /// entry stored before that was kept, its XP and what it was completed at,
+  /// so a Can-Do completed then stays complete.
+  int bestXpIn(int recordXpToComplete) => [
+    bestXp ?? 0,
+    xp,
+    xpAtCompletion(recordXpToComplete) ?? 0,
+  ].reduce((a, b) => a > b ? a : b);
+
   const CanDoProgress({
     required this.xp,
     required this.breakdown,

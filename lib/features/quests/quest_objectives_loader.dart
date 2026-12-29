@@ -448,7 +448,7 @@ class QuestObjectivesLoader {
     final course = courseId == null ? null : client.getRoomById(courseId);
     return MissionProgress(
       breakdown: entry.breakdown,
-      recordedBest: entry.bestXp ?? 0,
+      recordedBest: entry.bestXpIn(record.xpToComplete),
       // What the course asks for now, not what it asked when the record was
       // saved: a teacher's new number decides completion again.
       threshold: course?.xpToCompleteMission ?? record.xpToComplete,

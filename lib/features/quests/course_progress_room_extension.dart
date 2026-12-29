@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:matrix/matrix.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -91,8 +93,8 @@ extension SavedCourseProgressClientExtension on Client {
     final threshold = course.xpToCompleteMission;
     return {
       for (final MapEntry(key: id, value: canDo) in record.canDos.entries)
-        if (canDo.bestXp != null && canDo.bestXp! >= threshold ||
-            canDo.breakdown.total >= threshold)
+        if (max(canDo.bestXpIn(record.xpToComplete), canDo.breakdown.total) >=
+            threshold)
           id,
     };
   }
