@@ -62,6 +62,7 @@ class MissionCard extends StatelessWidget {
     this.languageTargetId,
     this.loading = false,
     this.showNoteToggle = true,
+    this.singleLineStatement = false,
     this.starsEarned,
     this.starsTotal,
     super.key,
@@ -75,6 +76,11 @@ class MissionCard extends StatelessWidget {
   /// Whether More, which opens the teacher's note, is offered. Off in the
   /// collapsed course bar, where a press anywhere opens the course.
   final bool showNoteToggle;
+
+  /// Keeps the statement to one line, cut with an ellipsis: for the low
+  /// panel and the collapsed bar, whose fixed height hid the XP bar under a
+  /// statement that wrapped.
+  final bool singleLineStatement;
 
   /// How much taller the Can-Do's line is at the device's text size, for a
   /// surface that states the card's height before laying it out.
@@ -101,6 +107,7 @@ class MissionCard extends StatelessWidget {
               statement: group.objective.objective,
               translating: group.translating,
               leadsLine: true,
+              singleLine: singleLineStatement,
               onTap: oneBlock ? null : onDetails,
             ),
           ),
@@ -553,6 +560,7 @@ class _MissionLink extends StatelessWidget {
   /// Whether nothing comes before the statement on its line. Its words then
   /// start at the card's edge, with no room for the hover wash before them.
   final bool leadsLine;
+  final bool singleLine;
   final VoidCallback? onTap;
 
   const _MissionLink({
@@ -560,6 +568,7 @@ class _MissionLink extends StatelessWidget {
     required this.translating,
     required this.leadsLine,
     required this.onTap,
+    this.singleLine = false,
   });
 
   static const double _washInset = 4.0;
@@ -594,6 +603,7 @@ class _MissionLink extends StatelessWidget {
         translating: translating,
         textAlign: TextAlign.start,
         style: _style(context),
+        maxLines: singleLine ? 1 : null,
       ),
     );
     if (onTap == null) return content;

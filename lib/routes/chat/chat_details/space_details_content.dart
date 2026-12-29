@@ -430,6 +430,7 @@ class CourseItineraryPeek extends StatelessWidget {
                                 ),
                                 loading: objectivesProvider.progressLoading,
                                 showNoteToggle: false,
+                                singleLineStatement: true,
                               ),
                             ),
                           ),

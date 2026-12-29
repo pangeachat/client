@@ -35,7 +35,9 @@ class CourseSectionButton extends StatelessWidget {
     final l10n = L10n.of(context);
     return IconButton(
       tooltip: l10n.seeAllSection(section),
-      visualDensity: VisualDensity.compact,
+      // The smallest size a finger can press: the compact button was 40.
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints.tightFor(width: 44.0, height: 44.0),
       icon: const Icon(
         Symbols.open_in_full,
         size: CourseSectionHeader.iconSize,
