@@ -10166,5 +10166,6 @@
     "protectedNowManages": "{course} ora gestisce il tuo account",
     "protectedNowManagesWho": "{teacher} l'ha reso un corso protetto. I suoi insegnanti decidono cosa puoi fare al di fuori del corso, e solo loro possono farti diplomare.",
     "protectedAlsoManagedBy": "Il tuo account è gestito anche da {courses}. Laddove le loro impostazioni differiscono, si applica quella più restrittiva.",
-    "reviewRequest": "Esamina"
+    "reviewRequest": "Esamina",
+    "lockedItemLabel": "{name}, bloccato"
 }

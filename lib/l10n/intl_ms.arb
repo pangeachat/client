@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} kini mengurus akaun anda",
     "protectedNowManagesWho": "{teacher} menjadikannya kursus Terlindung. Gurunya memutuskan apa yang boleh anda lakukan di luar kursus, dan hanya mereka yang boleh menamatkan pengajian anda.",
     "protectedAlsoManagedBy": "Akaun anda juga diuruskan oleh {courses}. Jika tetapan mereka berbeza, yang lebih ketat akan diguna pakai.",
-    "reviewRequest": "Semak"
+    "reviewRequest": "Semak",
+    "lockedItemLabel": "{name}, dikunci"
 }

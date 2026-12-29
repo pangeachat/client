@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} פארוואלטעט איצט אייער קאנטע",
     "protectedNowManagesWho": "{teacher} האט עס געמאכט א באשיצטע קורס. אירע לערערס באשליסן וואס איר קענט טון אויסער די קורס, און נאר זיי קענען אייך גראדואירן.",
     "protectedAlsoManagedBy": "אייער קאנטע ווערט אויך פארוואלטעט דורך {courses}. וואו זייערע איינשטעלונגען זענען אנדערש, גילט די שטרענגערע.",
-    "reviewRequest": "איבערקוקן"
+    "reviewRequest": "איבערקוקן",
+    "lockedItemLabel": "{name}, פארשפארט"
 }

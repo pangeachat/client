@@ -10868,5 +10868,6 @@
     "protectedNowManages": "{course} dabar tvarko jūsų paskyrą",
     "protectedNowManagesWho": "{teacher} nustatė, kad tai yra apsaugotas kursas. Jo mokytojai sprendžia, ką galite daryti už kurso ribų, ir tik jie gali jus baigti.",
     "protectedAlsoManagedBy": "Jūsų paskyrą taip pat tvarko {courses}. Kai jų nustatymai skiriasi, taikomas griežtesnis.",
-    "reviewRequest": "Peržiūrėti"
+    "reviewRequest": "Peržiūrėti",
+    "lockedItemLabel": "{name}, užrakinta"
 }

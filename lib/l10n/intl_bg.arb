@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} вече управлява акаунта ви",
     "protectedNowManagesWho": "{teacher} го направи защитен курс. Неговите учители решават какво можете да правите извън курса и само те могат да ви дипломират.",
     "protectedAlsoManagedBy": "Акаунтът ви също се управлява от {courses}. Когато настройките им се различават, се прилага по-строгата.",
-    "reviewRequest": "Преглед"
+    "reviewRequest": "Преглед",
+    "lockedItemLabel": "{name}, заключено"
 }

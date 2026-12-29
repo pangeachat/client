@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} bestuur nou jou rekening",
     "protectedNowManagesWho": "{teacher} het dit 'n Beskermde kursus gemaak. Die onderwysers besluit wat jy buite die kursus kan doen, en net hulle kan jou laat gradueer.",
     "protectedAlsoManagedBy": "Jou rekening word ook deur {courses} bestuur. Waar hul instellings verskil, geld die strengste een.",
-    "reviewRequest": "Hersien"
+    "reviewRequest": "Hersien",
+    "lockedItemLabel": "{name}, gesluit"
 }

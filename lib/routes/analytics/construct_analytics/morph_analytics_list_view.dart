@@ -7,6 +7,7 @@ import 'package:fluffychat/features/analytics/construct_use_model.dart';
 import 'package:fluffychat/features/analytics_data/widgets/analytics_future_builder.dart';
 import 'package:fluffychat/features/instructions/instructions_enum.dart';
 import 'package:fluffychat/features/instructions/instructions_inline_tooltip.dart';
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/config/environment.dart';
 import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
@@ -159,6 +160,7 @@ class MorphFeatureBox extends StatelessWidget {
                           tag: tags[i],
                           rovingId: tagIds[i].storageKey,
                           constructAnalytics: snapshot.data?[tagIds[i]],
+                          usesKnown: snapshot.hasData,
                           onTap: () {
                             AnalyticsNavigationUtil.navigateToAnalytics(
                               context: context,
@@ -184,6 +186,11 @@ class MorphTagChip extends StatelessWidget {
   final GrammarTag tag;
   final ConstructUses? constructAnalytics;
   final VoidCallback onTap;
+
+  /// Whether the learner's uses of this tag have been read. Until they have,
+  /// a null [constructAnalytics] means "not known yet", and the chip is not
+  /// announced as locked: a learner who has unlocked it would hear otherwise.
+  final bool usesKnown;
 
   /// This chip's id in the enclosing [RovingFocusGroup]: the grammar page's
   /// chips are one Tab stop, with the arrow keys moving between them across
@@ -216,6 +223,7 @@ class MorphTagChip extends StatelessWidget {
     required this.tag,
     required this.constructAnalytics,
     required this.onTap,
+    this.usesKnown = true,
     this.rovingId,
   });
 
@@ -250,6 +258,11 @@ class MorphTagChip extends StatelessWidget {
           : shape,
       child: FocusRingTapTarget(
         onTap: onTap,
+        // The padlock and dashed edge are drawn, so a locked chip says so in
+        // its name. It still opens its detail card, so it is not disabled.
+        label: unlocked || !usesKnown
+            ? tag.title
+            : L10n.of(context).lockedItemLabel(tag.title),
         focusNode: focusNode,
         shape: shape,
         // The seeds wash is gold too, so the gold ring goes around the chip.

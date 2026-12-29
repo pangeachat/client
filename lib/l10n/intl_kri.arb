@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} naw de manij yu akount",
     "protectedNowManagesWho": "{teacher} mek i bi wan Protɛktɛd kos. In ticha dɛn de disayd wetin yu go ebul du insay ɛn ɔutsayd di kos, ɛn na de dɛn nɔmɔ go ebul mek yu kɔmɔt.",
     "protectedAlsoManagedBy": "Yu akount de manij bak bay {courses}. If dɛn difrɛn pan dɛn sɛtin dɛn, di wan we strɔng pas go aply.",
-    "reviewRequest": "Luk"
+    "reviewRequest": "Luk",
+    "lockedItemLabel": "{name}, dɛn dɔn lɔk am"
 }

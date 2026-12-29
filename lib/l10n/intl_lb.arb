@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} geréiert elo däi Kont",
     "protectedNowManagesWho": "{teacher} huet dëst e geschützte Cours gemaach. Seng Enseignante entscheeden, wat s du ausserhalb vum Cours maache kanns, a just si kënnen dech ofschléissen.",
     "protectedAlsoManagedBy": "Däi Kont gëtt och vu(n) {courses} geréiert. Wa sech hir Astellunge ënnerscheeden, gëllt déi méi streng.",
-    "reviewRequest": "Kucken"
+    "reviewRequest": "Kucken",
+    "lockedItemLabel": "{name}, gespaart"
 }

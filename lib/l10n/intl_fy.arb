@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} beheart no dyn akkount",
     "protectedNowManagesWho": "{teacher} hat der in Beskerme kursus fan makke. De dosinten bepale watst bûten de kursus dwaan kinst, en allinnich sy kinne dy ôfstudearje litte.",
     "protectedAlsoManagedBy": "Dyn akkount wurdt ek beheard troch {courses}. As harren ynstellings ferskille, jildt de strangste.",
-    "reviewRequest": "Besjen"
+    "reviewRequest": "Besjen",
+    "lockedItemLabel": "{name}, beskoattele"
 }

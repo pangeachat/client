@@ -11023,5 +11023,6 @@
     "protectedNowManages": "{course} ora gere tu conto",
     "protectedNowManagesWho": "{teacher} lo ha facite un curso Protegite. Su professores decide lo que tu pote facer foras del curso, e solmente illes pote graduar te.",
     "protectedAlsoManagedBy": "Tu conto es etiam gerite per {courses}. Ubi lor configurationes differe, le plus stricte se applica.",
-    "reviewRequest": "Examinar"
+    "reviewRequest": "Examinar",
+    "lockedItemLabel": "{name}, blocate"
 }

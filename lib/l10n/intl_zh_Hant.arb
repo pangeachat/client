@@ -10199,5 +10199,6 @@
     "protectedNowManages": "{course} 現在管理您的帳戶",
     "protectedNowManagesWho": "{teacher} 將其設為受保護的課程。其教師決定您在課程之外可以做什麼，並且只有他們可以讓您畢業。",
     "protectedAlsoManagedBy": "您的帳戶也由 {courses} 管理。如果他們的設定不同，則以較嚴格的設定為準。",
-    "reviewRequest": "查看"
+    "reviewRequest": "查看",
+    "lockedItemLabel": "{name}，已鎖定"
 }

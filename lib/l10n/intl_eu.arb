@@ -10093,5 +10093,6 @@
     "protectedNowManages": "{course} ikastaroak kudeatzen du orain zure kontua",
     "protectedNowManagesWho": "{teacher} irakasleak babestutako ikastaro bat bihurtu du. Bere irakasleek erabakitzen dute zer egin dezakezun ikastarotik kanpo, eta beraiek bakarrik graduatu zaitzakete.",
     "protectedAlsoManagedBy": "Zure kontua {courses} ikastaroek ere kudeatzen dute. Haien ezarpenak desberdinak direnean, zorrotzena aplikatuko da.",
-    "reviewRequest": "Berrikusi"
+    "reviewRequest": "Berrikusi",
+    "lockedItemLabel": "{name}, blokeatuta"
 }

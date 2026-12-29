@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} gestisce avà u vostru contu",
     "protectedNowManagesWho": "{teacher} l'hà fattu un corsu Prutettu. I so prufessori decidenu ciò chì pudete fà fora di u corsu, è solu elli ponu diplomà vi.",
     "protectedAlsoManagedBy": "U vostru contu hè ancu gestitu da {courses}. Induve i so paràmetri differenu, quellu più strettu s'applica.",
-    "reviewRequest": "Vede"
+    "reviewRequest": "Vede",
+    "lockedItemLabel": "{name}, chjosu"
 }

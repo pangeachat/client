@@ -4824,6 +4824,16 @@
     "endPractice": "End practice",
     "practiceGrammar": "Practice grammar",
     "notEnoughToPractice": "Send more messages to unlock practice",
+    "lockedItemLabel": "{name}, locked",
+    "@lockedItemLabel": {
+        "description": "Read aloud by a screen reader, never shown. The name of a button the learner has not unlocked yet, such as a grammar point (Noun) or Practice grammar, followed by the word for locked.",
+        "type": "String",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
     "constructUseCorGCDesc": "Correct grammar category practice",
     "constructUseIncGCDesc": "Incorrect grammar category practice",
     "constructUseCorGEDesc": "Correct grammar error practice",

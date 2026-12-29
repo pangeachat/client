@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} ngoku ilawula iakhawunti yakho",
     "protectedNowManagesWho": "{teacher} iyenze ikhosi ekhuselweyo. Ootitshala bayo bagqiba ukuba ungenza ntoni ngaphandle kwekhosi, kwaye ngabo kuphela abanokukugqibezela.",
     "protectedAlsoManagedBy": "Iakhawunti yakho ikwalawulwa yi-{courses}. Apho izicwangciso zabo zahlukile, esona siqina sisebenza.",
-    "reviewRequest": "Hlola"
+    "reviewRequest": "Hlola",
+    "lockedItemLabel": "{name}, itsivaliwe"
 }

@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} yava kutungamira account yako",
     "protectedNowManagesWho": "{teacher} akaiita kosi Yakachengetedzwa. Vadzidzisi vayo vanosarudza zvaungaite kunze kwekosi, uye ivo chete ndivo vanogona kukupedza kosi.",
     "protectedAlsoManagedBy": "Account yako inotungamirirwawo ne {courses}. Kana zvigadziriso zvavo zvakasiyana, chakasimba ndicho chinoshanda.",
-    "reviewRequest": "Tarisa"
+    "reviewRequest": "Tarisa",
+    "lockedItemLabel": "{name}, yakakiyiwa"
 }

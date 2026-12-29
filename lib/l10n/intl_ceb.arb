@@ -2743,5 +2743,6 @@
     "protectedNowManages": "Ang {course} na karon ang nagdumala sa imong account",
     "protectedNowManagesWho": "Gihimo ni {teacher} nga Protected course kini. Ang mga magtutudlo niini ang magdesisyon sa imong mahimo gawas sa kurso, ug sila ra ang makapahuman nimo.",
     "protectedAlsoManagedBy": "Ang imong account gidumala usab sa {courses}. Kung magkalain ang ilang mga setting, ang mas estrikto ang magamit.",
-    "reviewRequest": "Susiha"
+    "reviewRequest": "Susiha",
+    "lockedItemLabel": "{name}, naka-lock"
 }

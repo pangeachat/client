@@ -2743,5 +2743,6 @@
     "protectedNowManages": "Ua pulea nei e le {course} lau teugatupe",
     "protectedNowManagesWho": "Na faia e le {teacher} ose kosi Puipuia. O ana faiaoga e filifili mea e mafai ona e faia i fafo atu o le kosi, ma na o latou e mafai ona faauuina oe.",
     "protectedAlsoManagedBy": "O lau teugatupe o loʻo pulea foʻi e {courses}. Afai e eseese a latou faʻatulagaga, o le faʻatulagaga sili ona saʻo e faʻaaogaina.",
-    "reviewRequest": "Iloilo"
+    "reviewRequest": "Iloilo",
+    "lockedItemLabel": "{name}, loka"
 }

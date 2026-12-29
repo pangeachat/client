@@ -2743,5 +2743,6 @@
     "protectedNowManages": "Ity taranja ity ({course}) izao no mitantana ny kaontinao",
     "protectedNowManagesWho": "Nataon'i {teacher} ho taranja voaaro ity. Ny mpampianatra azy no manapa-kevitra izay azonao atao ivelan'ny taranja, ary izy ireo ihany no afaka manome anao diplaoma.",
     "protectedAlsoManagedBy": "Tantanan'ny {courses} ihany koa ny kaontinao. Raha misy tsy fitoviana ny toe-javatra, dia izay henjana kokoa no ampiharina.",
-    "reviewRequest": "Jereo"
+    "reviewRequest": "Jereo",
+    "lockedItemLabel": "{name}, voahidy"
 }

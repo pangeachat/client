@@ -10286,5 +10286,6 @@
     "protectedNowManages": "{course}에서 이제 회원님의 계정을 관리합니다.",
     "protectedNowManagesWho": "{teacher}님이 이 코스를 보호 코스로 설정했습니다. 코스 선생님이 코스 외부에서 할 수 있는 작업을 결정하며, 선생님만 회원님을 졸업시킬 수 있습니다.",
     "protectedAlsoManagedBy": "회원님의 계정은 {courses}에서도 관리합니다. 설정이 다른 경우, 더 엄격한 설정이 적용됩니다.",
-    "reviewRequest": "검토"
+    "reviewRequest": "검토",
+    "lockedItemLabel": "{name}, 잠김"
 }

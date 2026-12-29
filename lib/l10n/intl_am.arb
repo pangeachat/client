@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} አሁን መለያዎን ያስተዳድራል።",
     "protectedNowManagesWho": "{teacher} የተጠበቀ ኮርስ አድርጎታል። አስተማሪዎቹ ከኮርሱ ውጪ ምን ማድረግ እንደሚችሉ ይወስናሉ፣ እና እነሱ ብቻ ናቸው ማስመረቅ የሚችሉት።",
     "protectedAlsoManagedBy": "መለያዎ በ{courses}ም ይተዳደራል። ቅንብሮቻቸው በሚለያዩበት ጊዜ፣ ጥብቅ የሆነው ይተገበራል።",
-    "reviewRequest": "ይመልከቱ"
+    "reviewRequest": "ይመልከቱ",
+    "lockedItemLabel": "{name}, ተቆልፏል"
 }

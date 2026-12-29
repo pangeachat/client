@@ -10719,5 +10719,6 @@
     "protectedNowManages": "Bainistíonn {course} do chuntas anois",
     "protectedNowManagesWho": "Rinne {teacher} cúrsa Cosanta de. Is iad a mhúinteoirí a chinneann cad is féidir leat a dhéanamh lasmuigh den chúrsa, agus is iad amháin a fhéadfaidh tú a chéimniú.",
     "protectedAlsoManagedBy": "Bainistíonn {courses} do chuntas freisin. Nuair a bhíonn difríocht idir a socruithe, is é an ceann is déine a bhaineann leat.",
-    "reviewRequest": "Examinar"
+    "reviewRequest": "Examinar",
+    "lockedItemLabel": "{name}, blocat"
 }

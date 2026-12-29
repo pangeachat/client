@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} tsopano ikuyang'anira akaunti yanu",
     "protectedNowManagesWho": "{teacher} anapanga kosi yotetezedwa. Aphunzitsi ake amasankha zomwe mungachite kunja kwa kosi, ndipo ndi okhawo amene angakumalizitseni.",
     "protectedAlsoManagedBy": "Akaunti yanu ikuyang'aniridwanso ndi {courses}. Ngati zokonda zawo zikusiyana, yovuta kwambiri ndi yomwe imagwira ntchito.",
-    "reviewRequest": "Onani"
+    "reviewRequest": "Onani",
+    "lockedItemLabel": "{name}, chatsekedwa"
 }

@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} na-ejikwa akaụntụ gị ugbu a",
     "protectedNowManagesWho": "{teacher} mere ya ihe ọmụmụ echedoro. Ndị nkuzi ya na-ekpebi ihe ị nwere ike ime na mpụga ihe ọmụmụ ahụ, ma ọ bụ naanị ha nwere ike ime ka ị gụchaa.",
     "protectedAlsoManagedBy": "Ndị {courses} na-ejikwa akaụntụ gị. Ebe ntọala ha dị iche, nke kachasị ike na-emetụta.",
-    "reviewRequest": "Lelee"
+    "reviewRequest": "Lelee",
+    "lockedItemLabel": "{name}, ekpochiela"
 }

@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} jere kont ou kounye a",
     "protectedNowManagesWho": "{teacher} te fè l yon kou Pwoteje. Pwofesè li yo deside sa ou ka fè andeyò kou a, epi se yo sèlman ki ka fè ou gradye.",
     "protectedAlsoManagedBy": "Kont ou jere tou pa {courses}. Lè paramèt yo diferan, se sa ki pi strik la ki aplike.",
-    "reviewRequest": "Gade"
+    "reviewRequest": "Gade",
+    "lockedItemLabel": "{name}, bloke"
 }

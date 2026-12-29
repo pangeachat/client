@@ -10947,5 +10947,6 @@
     "protectedNowManages": "Pinamamahalaan na ngayon ng {course} ang iyong account",
     "protectedNowManagesWho": "Ginawa itong Protected course ni {teacher}. Ang mga guro nito ang nagpapasya kung ano ang puwede mong gawin sa labas ng kurso, at sila lang ang puwedeng magpa-graduate sa iyo.",
     "protectedAlsoManagedBy": "Pinamamahalaan din ang iyong account ng {courses}. Kung saan magkaiba ang kanilang mga setting, ang mas mahigpit ang siyang masusunod.",
-    "reviewRequest": "Suriin"
+    "reviewRequest": "Suriin",
+    "lockedItemLabel": "{name}, naka-lock"
 }

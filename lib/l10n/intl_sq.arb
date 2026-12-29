@@ -2743,5 +2743,6 @@
     "protectedNowManages": "{course} tani menaxhon llogarinë tuaj",
     "protectedNowManagesWho": "{teacher} e bëri atë një kurs të Mbrojtur. Mësuesit e tij vendosin se çfarë mund të bëni jashtë kursit, dhe vetëm ata mund t'ju diplomojnë.",
     "protectedAlsoManagedBy": "Llogaria juaj menaxhohet gjithashtu nga {courses}. Aty ku cilësimet e tyre ndryshojnë, zbatohet ai më i rrepti.",
-    "reviewRequest": "Shiko"
+    "reviewRequest": "Shiko",
+    "lockedItemLabel": "{name}, i kyçur"
 }

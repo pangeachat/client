@@ -2743,5 +2743,6 @@
     "protectedNowManages": "Kei te whakahaere a {course} i tō pūkete ināianei",
     "protectedNowManagesWho": "I whakatau a {teacher} kia noho tēnei hei akoranga Tiaki. Mā ōna kaiako e whakatau ngā mea ka taea e koe i waho o te akoranga, ā, mā rātou anake koe e whakawhiwhi tohu.",
     "protectedAlsoManagedBy": "Kei te whakahaeretia hoki tō pūkete e {courses}. Ki te rerekē ō rātou tautuhinga, ko te mea tino kaha ka whai mana.",
-    "reviewRequest": "Tirohia"
+    "reviewRequest": "Tirohia",
+    "lockedItemLabel": "{name}, kua raka"
 }
