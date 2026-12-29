@@ -116,6 +116,13 @@ void main() {
     });
     holdsBack('French accents', ['à', 'ou'], ['a', 'où']);
     holdsBack('Greek accents', ['που', 'η'], ['πού', 'ή']);
+    holdsBack('Russian ё', ['ещё'], ['еще']);
+    holdsBack(
+      'Arabic alifs and vowel signs',
+      ['أنا', 'كتاب'],
+      ['انا', 'كِتَاب'],
+    );
+    holdsBack('Hebrew vowel points', ['שלום'], ['שָׁלוֹם']);
     holdsBack('accents typed apart', ['qué', 'que'], ['Por que\u0301']);
     holdsBack(
       'apostrophes',

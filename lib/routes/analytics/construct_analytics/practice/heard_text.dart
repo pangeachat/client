@@ -27,7 +27,12 @@ class HeardText {
     return HeardText._(letters.toString(), edges);
   }
 
-  static final _combiningAccents = RegExp(r'[\u0300-\u036f]');
+  /// Arabic and Hebrew vowel signs, which most text leaves out, and the
+  /// Arabic stroke that only stretches a word.
+  static final _optionalSigns = RegExp(
+    r'[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7'
+    r'\u0640\u064b-\u0652\u0670]',
+  );
   static final _betweenWords = RegExp(r'[^\p{L}\p{M}\p{N}]+', unicode: true);
 
   /// Scripts written without spaces, where a word can sit anywhere inside a
@@ -38,8 +43,9 @@ class HeardText {
     unicode: true,
   );
 
-  /// Greek vowels with a stress mark, which [removeDiacritics] leaves alone.
-  static const _greekAccents = {
+  /// Letters often written as another one that [removeDiacritics] leaves alone:
+  /// Greek vowels with a stress mark, Russian ё and the Arabic alifs.
+  static const _letterVariants = {
     'ά': 'α',
     'έ': 'ε',
     'ή': 'η',
@@ -47,6 +53,11 @@ class HeardText {
     'ό': 'ο',
     'ύ': 'υ',
     'ώ': 'ω',
+    'ё': 'е',
+    'أ': 'ا',
+    'إ': 'ا',
+    'آ': 'ا',
+    'ٱ': 'ا',
   };
 
   /// The words of [text] without case, accents, apostrophes, hyphens or
@@ -54,9 +65,9 @@ class HeardText {
   /// "qué", "tu" and "tú").
   static Iterable<String> _words(String text) =>
       removeDiacritics(text.toLowerCase())
-          .replaceAll(_combiningAccents, '')
+          .replaceAll(_optionalSigns, '')
           .split('')
-          .map((c) => _greekAccents[c] ?? c)
+          .map((c) => _letterVariants[c] ?? c)
           .join()
           .split(_betweenWords)
           .where((word) => word.isNotEmpty);
