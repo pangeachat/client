@@ -24,11 +24,13 @@ import 'package:fluffychat/routes/chat/chat_details/teacher_mode_model.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 
 /// A new Can-Do list a course is owed: "Add course plan" set out to move it to
-/// [questId] while it had the list at [oldListRevision] (null: none).
+/// [questId] while it had the list at [oldListRevision] (null: none it could
+/// read, for [oldListProblem]).
 class _OwedCanDoList {
-  const _OwedCanDoList(this.questId, this.oldListRevision);
+  const _OwedCanDoList(this.questId, this.oldListRevision, this.oldListProblem);
   final String questId;
   final int? oldListRevision;
+  final CourseListProblem? oldListProblem;
 }
 
 /// Courses whose plan "Add course plan" set out to change on this device before
@@ -79,8 +81,8 @@ enum CourseListOnServer {
 
 extension CoursePlanRoomExtension on Room {
   /// Asks the server whether this course has a Can-Do list, waiting at most
-  /// [wait] ([QuestObjectivesLoader.serverReadWait] when null). A failed ask is reported here and answers
-  /// [CourseListOnServer.unknown].
+  /// [wait] ([QuestObjectivesLoader.serverReadWait] when null). A failed ask
+  /// is reported here and answers [CourseListOnServer.unknown].
   ///
   /// "Not found" alone does not mean there is no list: a server answers an
   /// account that has left a room from the room as it was when they left. So
@@ -128,7 +130,8 @@ extension CoursePlanRoomExtension on Room {
     if (joined && _isAdminIn(reads[1], userId)) {
       return CourseListOnServer.absent;
     }
-    ErrorHandler.logError(
+    ErrorHandler.logErrorOnce(
+      key: 'course-list-absent-not-admin:$id',
       e:
           'Server has no Can-Do list for a course this account is not a '
           'joined admin of',
@@ -139,8 +142,10 @@ extension CoursePlanRoomExtension on Room {
   }
 
   /// Whether [powerLevels], the server's, make [userId] an admin, read as the
-  /// SDK reads the synced ones ([Room.getPowerLevelByUserId]). A room's
-  /// creators never change, so those come from the synced state.
+  /// SDK reads the synced ones ([Room.getPowerLevelByUserId]) where the room
+  /// has them. A room's creators never change, so those come from the synced
+  /// state. A room with no power levels is not read here: that read fails,
+  /// which answers [CourseListOnServer.unknown].
   bool _isAdminIn(Map<String, Object?> powerLevels, String userId) {
     if (creatorUserIds.contains(userId) &&
         (int.tryParse(roomVersion ?? '') ?? 0) >= 12) {
@@ -206,9 +211,13 @@ extension CoursePlanRoomExtension on Room {
   /// none: the server is asked right before the write
   /// ([courseListOnServer]), and a list found there is left as it is, which
   /// returns true so the caller can show it. A list the app cannot read is
-  /// never written over on the same quest (client#10346). A server that
-  /// cannot be asked throws [CanDoListNotSavedException]. A read that fails throws [CanDoListNotSavedException] before
-  /// anything is written, so the course keeps its quest and its list. Then the
+  /// never written over on the same quest, and says so (client#10346). A
+  /// server that cannot be asked throws [CanDoListNotSavedException]. A plan
+  /// this device has not synced is read from the server first, so the
+  /// course's own quest is not taken for a new one.
+  ///
+  /// A read that fails throws [CanDoListNotSavedException] before anything
+  /// is written, so the course keeps its quest and its list. Then the
   /// plan is written, then the list, so no reader pairs the new list with the
   /// old quest. A list that fails to save after the plan changed is owed, and
   /// the next call saves it unless a newer list arrived meanwhile
@@ -224,7 +233,9 @@ extension CoursePlanRoomExtension on Room {
     required String targetLanguage,
   }) async {
     await checkCourseLanguageAllows(targetLanguage);
-    final current = coursePlan;
+    final current =
+        coursePlan ??
+        (isRoomAdmin ? await _coursePlanOnServer(courseId) : null);
     final planChanged = current?.uuid != courseId;
     final listRules = courseListRules;
     final listRevision = listRules.missions?.revision;
@@ -232,7 +243,8 @@ extension CoursePlanRoomExtension on Room {
     final owed =
         owedEntry != null &&
         owedEntry.questId == courseId &&
-        owedEntry.oldListRevision == listRevision;
+        owedEntry.oldListRevision == listRevision &&
+        owedEntry.oldListProblem == listRules.problem;
     if (isRoomAdmin &&
         planChanged &&
         listRules.problem == CourseListProblem.newerFormat) {
@@ -243,9 +255,10 @@ extension CoursePlanRoomExtension on Room {
         questId: courseId,
       );
     }
-    // On its own quest a course is given a list only in place of none.
+    // On its own quest a course is given a list only in place of none, owed
+    // or not: the server says whether there is none.
     final buildsMissingList =
-        !planChanged && !owed && listRules.problem == CourseListProblem.missing;
+        !planChanged && listRules.problem == CourseListProblem.missing;
     final savesCanDoList =
         isRoomAdmin && (planChanged || owed || buildsMissingList);
     final outline = savesCanDoList
@@ -287,6 +300,7 @@ extension CoursePlanRoomExtension on Room {
         _canDoListOwedAfterPlanChange[id] = _OwedCanDoList(
           courseId,
           listRevision,
+          listRules.problem,
         );
       }
       final future = waitForRoomInSync();
@@ -317,22 +331,28 @@ extension CoursePlanRoomExtension on Room {
       }
     }
 
-    if (outline == null) return false;
-    if (buildsMissingList) {
-      switch (await courseListOnServer()) {
-        case CourseListOnServer.absent:
-          break;
-        case CourseListOnServer.present:
-        case CourseListOnServer.emptied:
-          return true;
-        case CourseListOnServer.unknown:
-          throw CanDoListNotSavedException(
-            save: CanDoListSave.newPlan,
-            reason: CanDoListNotSavedReason.listUnconfirmed,
-            roomId: id,
-            questId: courseId,
-          );
+    if (outline == null) {
+      // Its admin asked for the list of the quest it is on, and it has one
+      // the app cannot read: left alone, and said.
+      final unreadable = switch (listRules.problem) {
+        CourseListProblem.damaged => CanDoListNotSavedReason.listUnreadable,
+        CourseListProblem.newerFormat =>
+          CanDoListNotSavedReason.listNewerFormat,
+        CourseListProblem.missing || null => null,
+      };
+      if (isRoomAdmin && unreadable != null) {
+        throw CanDoListNotSavedException(
+          save: CanDoListSave.newPlan,
+          reason: unreadable,
+          roomId: id,
+          questId: courseId,
+        );
       }
+      return false;
+    }
+    if (buildsMissingList &&
+        !await _serverHasNoCanDoList(courseId, CanDoListSave.newPlan)) {
+      return true;
     }
     await _writeCanDoList(
       outline,
@@ -350,9 +370,12 @@ extension CoursePlanRoomExtension on Room {
   ///
   /// Does nothing when the course has a list, even one the app cannot read,
   /// so each step after creation can call it, and a call while a save is
-  /// running joins that save ([_newCourseCanDoListSaves]). Throws
-  /// [CanDoListNotSavedException] when the list could not be saved. The course then has no list until a later call
-  /// saves one.
+  /// running joins that save ([_newCourseCanDoListSaves]). The server is
+  /// asked right before the write, as for any list built in place of none
+  /// ([courseListOnServer]): this is also called for a course found again by
+  /// its quest, which may not be the one just created. Throws
+  /// [CanDoListNotSavedException] when the list could not be saved. The
+  /// course then has no list until a later call saves one.
   ///
   /// [questId] comes from the creation itself: right after the space arrives
   /// in sync its state can hold only `m.room.create`, so the plan event may
@@ -386,14 +409,70 @@ extension CoursePlanRoomExtension on Room {
       questId,
       CanDoListSave.newCourse,
     );
-    // A list that arrived during the read is the course's own.
+    // A list that arrived during the read is the course's own, and so is one
+    // the server has that the sync has not delivered.
     if (courseListRules.problem != CourseListProblem.missing) return;
+    if (!await _serverHasNoCanDoList(questId, CanDoListSave.newCourse)) return;
     await _writeCanDoList(
       outline,
       questId: questId,
       save: CanDoListSave.newCourse,
     );
   }
+
+  /// Whether the server says this course has no Can-Do list, asked right
+  /// before one is built in place of none; false when it has one, which is
+  /// kept. Throws [CanDoListNotSavedException] when the server has the list
+  /// emptied or could not confirm, so nothing is written on a guess.
+  Future<bool> _serverHasNoCanDoList(String questId, CanDoListSave save) async {
+    final CanDoListNotSavedReason reason;
+    switch (await courseListOnServer()) {
+      case CourseListOnServer.absent:
+        return true;
+      case CourseListOnServer.present:
+        return false;
+      case CourseListOnServer.emptied:
+        reason = CanDoListNotSavedReason.listUnreadable;
+      case CourseListOnServer.unknown:
+        reason = CanDoListNotSavedReason.listUnconfirmed;
+    }
+    throw CanDoListNotSavedException(
+      save: save,
+      reason: reason,
+      roomId: id,
+      questId: questId,
+    );
+  }
+
+  /// The course's plan as the server has it, for a device whose synced state
+  /// has none: null when the server has none either. Throws
+  /// [CanDoListNotSavedException] when the server could not be asked, since
+  /// taking the course's own quest for a new one replaces its list.
+  Future<CoursePlanEvent?> _coursePlanOnServer(String questId) async {
+    try {
+      final content = await client
+          .getRoomStateWithKey(id, PangeaEventTypes.coursePlan, '')
+          .timeoutNamed(
+            QuestObjectivesLoader.serverReadWait,
+            'coursePlanOnServer',
+          );
+      return CoursePlanEvent.tryParse(Map<String, dynamic>.from(content));
+    } on MatrixException catch (e) {
+      if (e.error == MatrixError.M_NOT_FOUND) return null;
+      throw _planUnconfirmed(questId, e);
+    } catch (e) {
+      throw _planUnconfirmed(questId, e);
+    }
+  }
+
+  CanDoListNotSavedException _planUnconfirmed(String questId, Object cause) =>
+      CanDoListNotSavedException(
+        save: CanDoListSave.newPlan,
+        reason: CanDoListNotSavedReason.listUnconfirmed,
+        roomId: id,
+        questId: questId,
+        cause: cause,
+      );
 
   /// [questId]'s list as this course shows it to its members
   /// ([courseScopedOutline]), with the activities its pins name, the source

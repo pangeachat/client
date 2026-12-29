@@ -42,6 +42,10 @@ enum CanDoListNotSavedReason {
   /// nothing was written over what may be there (client#10346).
   listUnconfirmed,
 
+  /// The course has a list the app cannot read, damaged or emptied, and one
+  /// is never built over it on the same quest.
+  listUnreadable,
+
   /// The course's list is in a format newer than this build reads; an older
   /// build never writes over it.
   listNewerFormat;
@@ -85,6 +89,9 @@ class CanDoListNotSavedException implements SelfDescribingError {
     CanDoListNotSavedReason.listUnconfirmed => l10n.courseCanDoListUnavailable(
       CanDoTerm.singular,
     ),
+    CanDoListNotSavedReason.listUnreadable => l10n.courseCanDoListUnreadable(
+      CanDoTerm.singular,
+    ),
     CanDoListNotSavedReason.listNewerFormat => l10n.courseCanDoListNewerFormat(
       CanDoTerm.singular,
     ),
@@ -110,6 +117,7 @@ class CanDoListNotSavedException implements SelfDescribingError {
   @override
   SentryLevel? get reportLevel =>
       reason == CanDoListNotSavedReason.listUnconfirmed ||
+          reason == CanDoListNotSavedReason.listUnreadable ||
           reason == CanDoListNotSavedReason.listNewerFormat
       ? SentryLevel.warning
       : save == CanDoListSave.newPlan &&
