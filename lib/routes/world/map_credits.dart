@@ -1,11 +1,86 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import 'package:flutter_map/flutter_map.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import 'package:fluffychat/pangea/common/utils/map_tiles.dart';
 import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacles.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
+
+/// Where [MapCredits] sits in the map's stack: its bottom-left corner, lifted
+/// on a phone to sit above the bottom menu at the height the menu is drawn
+/// (the menu row, a sheet open over it at any of its resting heights, the
+/// search box riding above), so the info button is never behind a sheet
+/// (#10375, #7218).
+///
+/// A sheet at full height leaves no map above it. The credits then go, with
+/// the map they credit, and come back when the sheet is lowered: the button
+/// would otherwise sit over the top bar.
+///
+/// Where the phone's layout shows no bottom menu, a page covers the map, and
+/// the credits go too: in the corner their edge would show past the page.
+///
+/// The menu is laid out after the map, so its top edge is read from the last
+/// frame, and a moving sheet leads the credits by one frame.
+class MapCreditsSlot extends StatefulWidget {
+  const MapCreditsSlot({
+    super.key,
+    required this.phoneLayout,
+    required this.topBandHeight,
+  });
+
+  /// The screen is laid out as a phone's, with the bottom menu over the map,
+  /// not as a wide screen's, where nothing is drawn over the map's corner.
+  final bool phoneLayout;
+
+  /// The height of the bar across the map's top, under the top safe area,
+  /// that the credits must stay below.
+  final double topBandHeight;
+
+  @override
+  State<MapCreditsSlot> createState() => _MapCreditsSlotState();
+}
+
+class _MapCreditsSlotState extends State<MapCreditsSlot> {
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: MapPinObstacles.instance,
+    builder: (context, _) {
+      // The stack this slot is a child of, which the map fills.
+      final stack = context.findAncestorRenderObjectOfType<RenderStack>();
+      if (stack == null || !stack.hasSize) {
+        // The map's first frame: nothing is laid out to place the credits
+        // against, and a menu drawn before the map will not announce itself
+        // again. Place them once the frame is.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) setState(() {});
+        });
+        return const SizedBox.shrink();
+      }
+      final padding = MediaQuery.paddingOf(context);
+      final menuTop = MapPinObstacles.instance.bottomMenuTopIn(stack);
+      if (!widget.phoneLayout) {
+        return const Positioned(left: 0, bottom: 0, child: MapCredits());
+      }
+      if (menuTop == null) return const SizedBox.shrink();
+      final roomAboveMenu = menuTop - padding.top - widget.topBandHeight;
+      if (roomAboveMenu < MapCredits.rowHeight(context)) {
+        return const SizedBox.shrink();
+      }
+      return Positioned(
+        left: 0,
+        // [MapCredits] adds the bottom safe area itself, and a menu that
+        // sits on that safe area already clears it.
+        bottom: math.max(0.0, stack.size.height - menuTop - padding.bottom),
+        child: const MapCredits(),
+      );
+    },
+  );
+}
 
 /// The map's credits in its bottom-left corner: flutter_map's info button,
 /// which opens the tile sources' credits (#8603), beside flutter_map's own
@@ -27,14 +102,20 @@ class MapCredits extends StatelessWidget {
   static const double _rowInset = 4;
   static const double _logoSize = 24;
 
+  /// The info button is an IconButton: 40 px, or 48 where the theme pads tap
+  /// targets (on phones and tablets, in the app and in their browsers).
+  static double _infoButtonSize(BuildContext context) =>
+      Theme.of(context).materialTapTargetSize == MaterialTapTargetSize.padded
+      ? kMinInteractiveDimension
+      : 40.0;
+
+  /// The height the button and the logo take from the corner up.
+  static double rowHeight(BuildContext context) =>
+      _rowInset + _infoButtonSize(context);
+
   @override
   Widget build(BuildContext context) {
-    // The info button is an IconButton: 40 px, or 48 where the theme pads tap
-    // targets (on phones and tablets, in the app and in their browsers).
-    final infoButtonSize =
-        Theme.of(context).materialTapTargetSize == MaterialTapTargetSize.padded
-        ? kMinInteractiveDimension
-        : 40.0;
+    final infoButtonSize = _infoButtonSize(context);
     return SafeArea(
       child: Stack(
         children: [
