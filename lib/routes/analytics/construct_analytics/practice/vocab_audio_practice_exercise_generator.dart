@@ -1,5 +1,9 @@
+import 'package:flutter/foundation.dart';
+
+import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_util.dart';
+import 'package:fluffychat/routes/analytics/construct_analytics/practice/heard_text.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/vocab_meaning_practice_exercise_generator.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
 import 'package:fluffychat/routes/chat/toolbar/practice_exercises/lemma_practice_exercise_generator.dart';
@@ -34,17 +38,12 @@ class VocabAudioPracticeExerciseGenerator {
     final PangeaToken targetToken = matchingToken;
 
     final Set<String> answers = {};
-    final Set<String> wordsInMessage = {};
-    final Set<String> lemmasInMessage = {};
     final List<PangeaToken> answerTokens = [targetToken];
 
-    // Collect all words/lemmas in message and select additional answer words
+    // Select additional answer words
     final List<PangeaToken> potentialAnswers = [];
 
     for (final t in audioExample.tokens) {
-      wordsInMessage.add(t.text.content.toLowerCase());
-      lemmasInMessage.add(t.lemma.text.toLowerCase());
-
       if (t != targetToken &&
           t.lemma.saveVocab &&
           t.text.content.trim().isNotEmpty) {
@@ -59,22 +58,17 @@ class VocabAudioPracticeExerciseGenerator {
     answerTokens.addAll(otherAnswerTokens);
     answers.addAll(answerTokens.map((t) => t.text.content.toLowerCase()));
 
-    // Generate distractors, filtering out anything in the message (by form or lemma)
     final choices =
         await LemmaPracticeExerciseGenerator.lemmaPracticeExerciseDistractors(
           targetToken,
           maxChoices: 20,
           language: req.userL2.split('-').first,
         );
-    final wrongChoices = choices
-        .where(
-          (c) =>
-              !answers.contains(c.lemma.toLowerCase()) &&
-              !wordsInMessage.contains(c.lemma.toLowerCase()) &&
-              !lemmasInMessage.contains(c.lemma.toLowerCase()),
-        )
-        .take(4)
-        .toList();
+    final wrongChoices = wrongChoicesFrom(
+      choices,
+      answers: answers,
+      example: audioExample,
+    );
     final choicesList = wrongChoices.map((c) => c.lemma).toList();
 
     final allChoices = [...choicesList, ...answers];
@@ -96,6 +90,27 @@ class VocabAudioPracticeExerciseGenerator {
         },
       ),
     );
+  }
+
+  /// Up to four of [candidates] that are neither an answer nor heard anywhere
+  /// in [example]'s message, including the part of it that is not shown.
+  @visibleForTesting
+  static List<ConstructIdentifier> wrongChoicesFrom(
+    Iterable<ConstructIdentifier> candidates, {
+    required Set<String> answers,
+    required AudioExampleMessage example,
+  }) {
+    final forms = HeardText(example.spokenTokens.map((t) => t.text.content));
+    final lemmas = HeardText(example.spokenTokens.map((t) => t.lemma.text));
+    return candidates
+        .where(
+          (c) =>
+              !answers.contains(c.lemma.toLowerCase()) &&
+              !forms.contains(c.lemma) &&
+              !lemmas.contains(c.lemma),
+        )
+        .take(4)
+        .toList();
   }
 
   /// Resolve the audio example message for [req]'s lemma at generation time
