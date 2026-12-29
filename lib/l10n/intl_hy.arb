@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-29 12:25:09.717599",
+    "@@last_modified": "2026-12-29 15:26:43.296148",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Սլայդ {index}-ը {count}-ից",
     "welcomePauseSlides": "Դադարեցնել սլայդերը",
     "welcomePlaySlides": "Միացնել սլայդերը",
-    "courseCanDoListNewerFormat": "Այս դասընթացի {canDo} ցուցակը պահպանվել է հավելվածի ավելի նոր տարբերակով։ Թարմացրեք հավելվածը՝ այն տեսնելու համար։"
+    "courseCanDoListNewerFormat": "Այս դասընթացի {canDo} ցուցակը պահպանվել է հավելվածի ավելի նոր տարբերակով։ Թարմացրեք հավելվածը՝ այն տեսնելու համար։",
+    "xpToNextStar": "Հաջորդ աստղին հասնելու համար անհրաժեշտ է {xp} / {threshold} XP",
+    "canDoCompletedActivities": "Ավարտված գործողություններ ({num})",
+    "canDoIncludedIn": "Ներառված է",
+    "courseItinerary": "Երթուղի",
+    "changeCoursePlan": "Փոխել դասընթացի պլանը",
+    "changeCoursePlanConfirmTitle": "Փոխե՞լ դասընթացի պլանը",
+    "changeCoursePlanConfirmMessage": "Ուսանողները միացել են այս դասընթացին և հնարավոր է արդեն առաջընթաց ունենան դրանում։ Պլանը փոխելը կփոխարինի այն {canDos}-ը, որոնց վրա նրանք աշխատում են։",
+    "editCurriculumInDashboard": "Դուք մանկավար՞արժ եք։ Դուք կարող եք խմբագրել ձեր դասընթացի ուսումնական պլանը {dashboard}-ում։",
+    "xpKindGoals": "Հաղորդակցական նպատակներ",
+    "xpKindTextMessaging": "Տեքստային հաղորդագրություններ",
+    "xpKindVoiceMessages": "Ձայնային հաղորդագրություններ",
+    "xpKindCalls": "Ձայնային/տեսազանգեր",
+    "xpKindPracticeExercises": "Գործնական վարժություններ",
+    "openCanDoPage": "Բացել {canDo} էջը"
 }

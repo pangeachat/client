@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-29 12:25:08.681564",
+    "@@last_modified": "2026-12-29 15:26:40.337176",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Slide {index} fan {count}",
     "welcomePauseSlides": "Slides pauzearje",
     "welcomePlaySlides": "Slides ôfspylje",
-    "courseCanDoListNewerFormat": "De {canDo}-list fan dizze kursus is opslein mei in nijere ferzje fan de app. Update de app om it te sjen."
+    "courseCanDoListNewerFormat": "De {canDo}-list fan dizze kursus is opslein mei in nijere ferzje fan de app. Update de app om it te sjen.",
+    "xpToNextStar": "{xp} / {threshold} XP nei folgjende stjer",
+    "canDoCompletedActivities": "Foltôge aktiviteiten ({num})",
+    "canDoIncludedIn": "Ynklusyf yn",
+    "courseItinerary": "Reisskema",
+    "changeCoursePlan": "Kursusplan feroarje",
+    "changeCoursePlanConfirmTitle": "Kursusplan feroarje?",
+    "changeCoursePlanConfirmMessage": "Studinten hawwe har by dizze kursus oansletten en hawwe der miskien al foarútgong yn makke. It feroarjen fan it plan ferfangt de {canDos} dêr't se oan wurkje.",
+    "editCurriculumInDashboard": "Binne jo in learaar? Jo kinne jo kursuskurrikulum bewurkje yn {dashboard}.",
+    "xpKindGoals": "Kommunikative doelen",
+    "xpKindTextMessaging": "Tekstberjochten",
+    "xpKindVoiceMessages": "Stimberjochten",
+    "xpKindCalls": "Stim-/fideoproppen",
+    "xpKindPracticeExercises": "Oefeningen",
+    "openCanDoPage": "Iepenje {canDo}-side"
 }

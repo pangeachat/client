@@ -1,6 +1,6 @@
 {
     "@@locale": "my",
-    "@@last_modified": "2026-12-29 12:25:12.492030",
+    "@@last_modified": "2026-12-29 15:26:49.771255",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "စကားဝှက်ကို ထပ်ရိုက်ပါ",
     "notAnImage": "ရုပ်ပုံဖိုင် မဟုတ်ပါ။",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "{count} ခုထဲက {index} ခုမြောက် ဆလိုက်",
     "welcomePauseSlides": "ဆလိုက်များ ခဏရပ်ပါ",
     "welcomePlaySlides": "ဆလိုက်များ ဖွင့်ပါ",
-    "courseCanDoListNewerFormat": "ဤသင်တန်း၏ {canDo} စာရင်းကို အက်ပ်၏ ပိုမိုအသစ်ဖြစ်သော ဗားရှင်းဖြင့် သိမ်းဆည်းထားသည်။ ၎င်းကိုကြည့်ရှုရန် အက်ပ်ကို အပ်ဒိတ်လုပ်ပါ။"
+    "courseCanDoListNewerFormat": "ဤသင်တန်း၏ {canDo} စာရင်းကို အက်ပ်၏ ပိုမိုအသစ်ဖြစ်သော ဗားရှင်းဖြင့် သိမ်းဆည်းထားသည်။ ၎င်းကိုကြည့်ရှုရန် အက်ပ်ကို အပ်ဒိတ်လုပ်ပါ။",
+    "xpToNextStar": "နောက်ထပ်ကြယ်ပွင့်အတွက် {xp} / {threshold} XP",
+    "canDoCompletedActivities": "ပြီးစီးပြီးသော လှုပ်ရှားမှုများ ({num})",
+    "canDoIncludedIn": "ပါဝင်သည်",
+    "courseItinerary": "ခရီးစဉ်",
+    "changeCoursePlan": "သင်တန်းအစီအစဉ် ပြောင်းလဲရန်",
+    "changeCoursePlanConfirmTitle": "သင်တန်းအစီအစဉ် ပြောင်းလဲမလား။",
+    "changeCoursePlanConfirmMessage": "ကျောင်းသားများသည် ဤသင်တန်းသို့ ဝင်ရောက်ပြီးဖြစ်ပြီး တိုးတက်မှုများလည်း ရှိနေနိုင်သည်။ အစီအစဉ်ပြောင်းလဲခြင်းသည် ၎င်းတို့လုပ်ဆောင်နေသော {canDos} များကို အစားထိုးမည်ဖြစ်သည်။",
+    "editCurriculumInDashboard": "သင်သည် ပညာပေးသူတစ်ဦးလား။ သင်၏သင်တန်းသင်ရိုးညွှန်းတမ်းကို {dashboard} တွင် တည်းဖြတ်နိုင်သည်။",
+    "xpKindGoals": "ဆက်သွယ်ရေးပန်းတိုင်များ",
+    "xpKindTextMessaging": "စာတိုပေးပို့ခြင်း",
+    "xpKindVoiceMessages": "အသံမက်ဆေ့ချ်များ",
+    "xpKindCalls": "အသံ/ဗီဒီယိုခေါ်ဆိုမှုများ",
+    "xpKindPracticeExercises": "လေ့ကျင့်ခန်းများ",
+    "openCanDoPage": "{canDo} စာမျက်နှာဖွင့်ရန်"
 }

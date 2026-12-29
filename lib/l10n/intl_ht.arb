@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-29 12:25:09.535538",
+    "@@last_modified": "2026-12-29 15:26:42.043921",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Glisad {index} sou {count}",
     "welcomePauseSlides": "Poz glisad yo",
     "welcomePlaySlides": "Jwe glisad yo",
-    "courseCanDoListNewerFormat": "Lis {canDo} kou sa a te sove ak yon vèsyon pi resan aplikasyon an. Mete aplikasyon an ajou pou w ka wè li."
+    "courseCanDoListNewerFormat": "Lis {canDo} kou sa a te sove ak yon vèsyon pi resan aplikasyon an. Mete aplikasyon an ajou pou w ka wè li.",
+    "xpToNextStar": "{xp} / {threshold} XP pou pwochen zetwal",
+    "canDoCompletedActivities": "Aktivite ki fini ({num})",
+    "canDoIncludedIn": "Enkli nan",
+    "courseItinerary": "Itinerè",
+    "changeCoursePlan": "Chanje plan kou a",
+    "changeCoursePlanConfirmTitle": "Chanje plan kou a?",
+    "changeCoursePlanConfirmMessage": "Elèv yo te rantre nan kou sa a epi yo ka deja gen pwogrè ladan l. Chanje plan an ranplase {canDos} yo ap travay sou yo.",
+    "editCurriculumInDashboard": "Èske w se yon edikatè? Ou ka edite kourikoulòm kou w la nan {dashboard}.",
+    "xpKindGoals": "Objektif kominikatif",
+    "xpKindTextMessaging": "Mesaj tèks",
+    "xpKindVoiceMessages": "Mesaj vokal",
+    "xpKindCalls": "Apèl vokal/videyo",
+    "xpKindPracticeExercises": "Egzèsis pratik",
+    "openCanDoPage": "Louvri paj {canDo}"
 }

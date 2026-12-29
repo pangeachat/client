@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:06.736169",
+    "@@last_modified": "2026-12-29 15:26:35.988526",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10719,5 +10719,19 @@
     "welcomeSlideOfCount": "{count}টির মধ্যে {index} নম্বর স্লাইড",
     "welcomePauseSlides": "স্লাইডগুলি থামাুন",
     "welcomePlaySlides": "স্লাইডগুলি চালান",
-    "courseCanDoListNewerFormat": "এই কোর্সের {canDo} তালিকা অ্যাপের একটি নতুন সংস্করণ দিয়ে সংরক্ষণ করা হয়েছে। এটি দেখতে অ্যাপটি আপডেট করুন।"
+    "courseCanDoListNewerFormat": "এই কোর্সের {canDo} তালিকা অ্যাপের একটি নতুন সংস্করণ দিয়ে সংরক্ষণ করা হয়েছে। এটি দেখতে অ্যাপটি আপডেট করুন।",
+    "xpToNextStar": "পরবর্তী তারার জন্য {xp} / {threshold} XP",
+    "canDoCompletedActivities": "সম্পূর্ণ করা কার্যক্রম ({num})",
+    "canDoIncludedIn": "অন্তর্ভুক্ত",
+    "courseItinerary": "ভ্রমণসূচি",
+    "changeCoursePlan": "কোর্স পরিকল্পনা পরিবর্তন করুন",
+    "changeCoursePlanConfirmTitle": "কোর্স পরিকল্পনা পরিবর্তন করবেন?",
+    "changeCoursePlanConfirmMessage": "শিক্ষার্থীরা এই কোর্সে যোগ দিয়েছে এবং এতে তাদের অগ্রগতি থাকতে পারে। পরিকল্পনা পরিবর্তন করলে তারা যে {canDos} নিয়ে কাজ করছে তা প্রতিস্থাপিত হবে।",
+    "editCurriculumInDashboard": "আপনি কি একজন শিক্ষক? আপনি {dashboard}-এ আপনার কোর্সের পাঠ্যক্রম সম্পাদনা করতে পারেন।",
+    "xpKindGoals": "যোগাযোগমূলক লক্ষ্য",
+    "xpKindTextMessaging": "টেক্সট মেসেজিং",
+    "xpKindVoiceMessages": "ভয়েস মেসেজ",
+    "xpKindCalls": "ভয়েস/ভিডিও কল",
+    "xpKindPracticeExercises": "অনুশীলনমূলক ব্যায়াম",
+    "openCanDoPage": "{canDo} পৃষ্ঠা খুলুন"
 }

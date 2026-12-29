@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-29 12:25:14.661864",
+    "@@last_modified": "2026-12-29 15:26:56.573345",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10395,5 +10395,19 @@
     "welcomeSlideOfCount": "{count} slayttan {index}. slayt",
     "welcomePauseSlides": "Slaytları duraklat",
     "welcomePlaySlides": "Slaytları oynat",
-    "courseCanDoListNewerFormat": "Bu kursun {canDo} listesi uygulamanın daha yeni bir sürümüyle kaydedildi. Görmek için uygulamayı güncelleyin."
+    "courseCanDoListNewerFormat": "Bu kursun {canDo} listesi uygulamanın daha yeni bir sürümüyle kaydedildi. Görmek için uygulamayı güncelleyin.",
+    "xpToNextStar": "Sonraki yıldıza {xp} / {threshold} XP",
+    "canDoCompletedActivities": "Tamamlanan etkinlikler ({num})",
+    "canDoIncludedIn": "Dahil olanlar",
+    "courseItinerary": "Güzergah",
+    "changeCoursePlan": "Ders planını değiştir",
+    "changeCoursePlanConfirmTitle": "Ders planı değiştirilsin mi?",
+    "changeCoursePlanConfirmMessage": "Öğrenciler bu derse katıldı ve halihazırda ilerleme kaydetmiş olabilirler. Planı değiştirmek, üzerinde çalıştıkları {canDos} öğesini değiştirir.",
+    "editCurriculumInDashboard": "Eğitmen misiniz? Ders müfredatınızı {dashboard} adresinden düzenleyebilirsiniz.",
+    "xpKindGoals": "İletişimsel hedefler",
+    "xpKindTextMessaging": "Metin mesajlaşma",
+    "xpKindVoiceMessages": "Sesli mesajlar",
+    "xpKindCalls": "Sesli/görüntülü aramalar",
+    "xpKindPracticeExercises": "Alıştırma egzersizleri",
+    "openCanDoPage": "{canDo} sayfasını aç"
 }

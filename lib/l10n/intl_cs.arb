@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-29 12:25:07.526565",
+    "@@last_modified": "2026-12-29 15:26:37.418483",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10585,5 +10585,19 @@
     "welcomeSlideOfCount": "Snímek {index} z {count}",
     "welcomePauseSlides": "Pozastavit snímky",
     "welcomePlaySlides": "Přehrát snímky",
-    "courseCanDoListNewerFormat": "Seznam {canDo} tohoto kurzu byl uložen novější verzí aplikace. Aktualizujte aplikaci, abyste jej viděli."
+    "courseCanDoListNewerFormat": "Seznam {canDo} tohoto kurzu byl uložen novější verzí aplikace. Aktualizujte aplikaci, abyste jej viděli.",
+    "xpToNextStar": "{xp} / {threshold} XP k další hvězdě",
+    "canDoCompletedActivities": "Dokončené aktivity ({num})",
+    "canDoIncludedIn": "Zahrnuto v",
+    "courseItinerary": "Itinerář",
+    "changeCoursePlan": "Změnit plán kurzu",
+    "changeCoursePlanConfirmTitle": "Změnit plán kurzu?",
+    "changeCoursePlanConfirmMessage": "Studenti se připojili k tomuto kurzu a mohou v něm již mít pokrok. Změna plánu nahradí {canDos}, na kterých pracují.",
+    "editCurriculumInDashboard": "Jste pedagog? Osnovu kurzu můžete upravit v {dashboard}.",
+    "xpKindGoals": "Komunikativní cíle",
+    "xpKindTextMessaging": "Textové zprávy",
+    "xpKindVoiceMessages": "Hlasové zprávy",
+    "xpKindCalls": "Hlasové/video hovory",
+    "xpKindPracticeExercises": "Cvičení",
+    "openCanDoPage": "Otevřít stránku {canDo}"
 }

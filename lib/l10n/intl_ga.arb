@@ -3511,7 +3511,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-29 12:25:08.651317",
+    "@@last_modified": "2026-12-29 15:26:40.809520",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -10108,5 +10108,19 @@
     "welcomeSlideOfCount": "Sleamhnán {index} de {count}",
     "welcomePauseSlides": "Cuir na sleamhnáin ar sos",
     "welcomePlaySlides": "Seinn na sleamhnáin",
-    "courseCanDoListNewerFormat": "Sábháladh liosta {canDo} an chúrsa seo le leagan níos nuaí den aip. Nuashonraigh an aip chun é a fheiceáil."
+    "courseCanDoListNewerFormat": "Sábháladh liosta {canDo} an chúrsa seo le leagan níos nuaí den aip. Nuashonraigh an aip chun é a fheiceáil.",
+    "xpToNextStar": "{xp} / {threshold} XP go dtí an chéad réalta eile",
+    "canDoCompletedActivities": "Gníomhaíochtaí críochnaithe ({num})",
+    "canDoIncludedIn": "San áireamh i",
+    "courseItinerary": "Cúrsa Taistil",
+    "changeCoursePlan": "Athraigh plean an chúrsa",
+    "changeCoursePlanConfirmTitle": "Athraigh plean an chúrsa?",
+    "changeCoursePlanConfirmMessage": "Tá mic léinn tar éis dul isteach sa chúrsa seo agus b'fhéidir go bhfuil dul chun cinn déanta acu cheana féin ann. Má athraítear an plean, cuirtear na {canDos} a bhfuil siad ag obair orthu in ionad.",
+    "editCurriculumInDashboard": "An oideachasóir tú? Is féidir leat curaclam do chúrsa a chur in eagar i {dashboard}.",
+    "xpKindGoals": "Spriocanna cumarsáideacha",
+    "xpKindTextMessaging": "Teachtaireachtaí téacs",
+    "xpKindVoiceMessages": "Teachtaireachtaí gutha",
+    "xpKindCalls": "Glaonna gutha/físe",
+    "xpKindPracticeExercises": "Cleachtaí cleachtaidh",
+    "openCanDoPage": "Oscail leathanach {canDo}"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-29 12:25:12.195535",
+    "@@last_modified": "2026-12-29 15:26:58.669617",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "ꯁ꯭ꯂꯥꯏꯗ {count}ꯒꯤ {index}",
     "welcomePauseSlides": "ꯁ꯭ꯂꯥꯏꯗꯁꯤꯡ ꯂꯦꯞꯊꯅꯕ",
     "welcomePlaySlides": "ꯁ꯭ꯂꯥꯏꯗꯁꯤꯡ ꯆꯠꯍꯟꯕ",
-    "courseCanDoListNewerFormat": "असीगी कोर्सकी {canDo} लिस्त असी एपकी अनौबा भर्जन अमदा सेभ तौरे। उबा ङम्नबा एप असी अपडेट तौ।"
+    "courseCanDoListNewerFormat": "असीगी कोर्सकी {canDo} लिस्त असी एपकी अनौबा भर्जन अमदा सेभ तौरे। उबा ङम्नबा एप असी अपडेट तौ।",
+    "xpToNextStar": "ꯑꯣꯟꯊꯣꯛꯅꯕꯥ ꯊꯥꯔ ꯑꯗꯨꯗꯥ {xp} / {threshold} XP",
+    "canDoCompletedActivities": "ꯂꯣꯟꯊꯣꯛꯈ꯭ꯔꯕꯥ ꯊꯕꯛꯁꯤꯡ ({num})",
+    "canDoIncludedIn": "ꯌꯥꯑꯣꯔꯤ",
+    "courseItinerary": "ꯂꯝꯕꯤ",
+    "changeCoursePlan": "ꯀꯣꯔꯁ ꯄ꯭ꯂꯥꯟ ꯑꯣꯟꯊꯣꯛꯎ",
+    "changeCoursePlanConfirmTitle": "ꯀꯣꯔꯁ ꯄ꯭ꯂꯥꯟ ꯑꯣꯟꯊꯣꯛꯂꯒꯥꯗ꯭ꯔꯥ?",
+    "changeCoursePlanConfirmMessage": "ꯃꯤꯑꯣꯏꯁꯤꯡ ꯑꯁꯤꯅꯥ ꯀꯣꯔꯁ ꯑꯁꯤꯗꯥ ꯌꯥꯑꯣꯔꯦ ꯑꯃꯁꯨꯡ ꯃꯈꯣꯌꯅꯥ ꯃꯥꯡꯖꯤꯟ ꯊꯤꯟꯖꯤꯟ ꯇꯧꯔꯕꯥ ꯌꯥꯏ. ꯄ꯭ꯂꯥꯟ ꯑꯣꯟꯊꯣꯛꯄꯅꯥ ꯃꯈꯣꯌꯅꯥ ꯊꯕꯛ ꯇꯧꯔꯤꯕꯥ {canDos} ꯑꯗꯨ ꯃꯥꯡꯗꯨꯅꯥ ꯃꯥꯡꯗꯨꯅꯥ ꯂꯩꯍꯜꯂꯤ.",
+    "editCurriculumInDashboard": "ꯅꯍꯥꯛ ꯄꯥꯟꯗꯝ ꯊꯝꯂꯤꯕꯥ ꯃꯤꯑꯣꯏ ꯑꯃꯥꯅꯤꯅꯥ? ꯅꯍꯥꯛꯅꯥ ꯅꯍꯥꯛꯀꯤ ꯀꯣꯔꯁ ꯀꯔꯤꯀꯨꯂꯝ {dashboard} ꯗꯥ ꯁꯦꯝꯗꯣꯛ ꯌꯥꯏ.",
+    "xpKindGoals": "ꯋꯥ ꯉꯥꯡꯅꯕꯥ ꯄꯥꯟꯗꯝꯁꯤꯡ",
+    "xpKindTextMessaging": "ꯃꯦꯁꯦꯖ ꯊꯥꯗꯕꯥ",
+    "xpKindVoiceMessages": "ꯈꯣꯟꯖꯦꯜ ꯃꯦꯁꯦꯖꯁꯤꯡ",
+    "xpKindCalls": "ꯈꯣꯟꯖꯦꯜ/ꯚꯤꯗꯤꯑꯣ ꯀꯧꯁꯤꯡ",
+    "xpKindPracticeExercises": "ꯄ꯭ꯔꯦꯛꯇꯤꯁ ꯑꯦꯛꯁꯔꯁꯥꯏꯁꯁꯤꯡ",
+    "openCanDoPage": "{canDo} ꯄꯦꯖ ꯍꯣꯡꯗꯣꯛꯎ"
 }

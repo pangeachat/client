@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:09.718957",
+    "@@last_modified": "2026-12-29 15:26:42.810096",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -10170,5 +10170,19 @@
     "welcomeSlideOfCount": "Slide {index} dari {count}",
     "welcomePauseSlides": "Jeda slide",
     "welcomePlaySlides": "Putar slide",
-    "courseCanDoListNewerFormat": "Daftar {canDo} kursus ini disimpan dengan versi aplikasi yang lebih baru. Perbarui aplikasi untuk melihatnya."
+    "courseCanDoListNewerFormat": "Daftar {canDo} kursus ini disimpan dengan versi aplikasi yang lebih baru. Perbarui aplikasi untuk melihatnya.",
+    "xpToNextStar": "{xp} / {threshold} XP menuju bintang berikutnya",
+    "canDoCompletedActivities": "Aktivitas selesai ({num})",
+    "canDoIncludedIn": "Termasuk dalam",
+    "courseItinerary": "Jadwal",
+    "changeCoursePlan": "Ubah rencana kursus",
+    "changeCoursePlanConfirmTitle": "Ubah rencana kursus?",
+    "changeCoursePlanConfirmMessage": "Siswa telah bergabung dengan kursus ini dan mungkin sudah memiliki kemajuan di dalamnya. Mengubah rencana akan mengganti {canDos} yang sedang mereka kerjakan.",
+    "editCurriculumInDashboard": "Apakah Anda seorang pendidik? Anda dapat mengedit kurikulum kursus Anda di {dashboard}.",
+    "xpKindGoals": "Tujuan komunikatif",
+    "xpKindTextMessaging": "Pesan teks",
+    "xpKindVoiceMessages": "Pesan suara",
+    "xpKindCalls": "Panggilan suara/video",
+    "xpKindPracticeExercises": "Latihan praktik",
+    "openCanDoPage": "Buka halaman {canDo}"
 }

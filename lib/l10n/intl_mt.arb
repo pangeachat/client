@@ -1,6 +1,6 @@
 {
     "@@locale": "mt",
-    "@@last_modified": "2026-12-29 12:25:12.068882",
+    "@@last_modified": "2026-12-29 15:26:48.801309",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Irrepeti l-password",
     "notAnImage": "Mhux fajl ta' immaġni.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Slide {index} minn {count}",
     "welcomePauseSlides": "Issospendi s-slides",
     "welcomePlaySlides": "Ilgħab is-slides",
-    "courseCanDoListNewerFormat": "Il-lista ta' {canDo} ta' dan il-kors ġiet salvata b'verżjoni aktar ġdida tal-app. Aġġorna l-app biex taraha."
+    "courseCanDoListNewerFormat": "Il-lista ta' {canDo} ta' dan il-kors ġiet salvata b'verżjoni aktar ġdida tal-app. Aġġorna l-app biex taraha.",
+    "xpToNextStar": "{xp} / {threshold} XP sal-istilla li jmiss",
+    "canDoCompletedActivities": "Attivitajiet kompluti ({num})",
+    "canDoIncludedIn": "Inkluż fi",
+    "courseItinerary": "Itinerarju",
+    "changeCoursePlan": "Ibdel il-pjan tal-kors",
+    "changeCoursePlanConfirmTitle": "Tibdel il-pjan tal-kors?",
+    "changeCoursePlanConfirmMessage": "L-istudenti ngħaqdu ma' dan il-kors u jista' jkun li diġà għamlu progress fih. Il-bdil tal-pjan jissostitwixxi l-{canDos} li qed jaħdmu fuqhom.",
+    "editCurriculumInDashboard": "Int edukatur? Tista' teditja l-kurrikulu tal-kors tiegħek fid-{dashboard}.",
+    "xpKindGoals": "Għanijiet komunikattivi",
+    "xpKindTextMessaging": "Messaġġi bil-kitba",
+    "xpKindVoiceMessages": "Messaġġi bil-vuċi",
+    "xpKindCalls": "Sejħiet bil-vuċi/video",
+    "xpKindPracticeExercises": "Eżerċizzji ta' prattika",
+    "openCanDoPage": "Iftaħ il-paġna {canDo}"
 }

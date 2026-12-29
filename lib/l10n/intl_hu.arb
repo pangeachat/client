@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-29 12:25:09.347053",
+    "@@last_modified": "2026-12-29 15:26:42.338282",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -10200,5 +10200,19 @@
     "welcomeSlideOfCount": "{index}/{count}. dia",
     "welcomePauseSlides": "Diák szüneteltetése",
     "welcomePlaySlides": "Diák lejátszása",
-    "courseCanDoListNewerFormat": "A kurzus {canDo} listáját az alkalmazás újabb verziójával mentettük. Frissítse az alkalmazást a megtekintéséhez."
+    "courseCanDoListNewerFormat": "A kurzus {canDo} listáját az alkalmazás újabb verziójával mentettük. Frissítse az alkalmazást a megtekintéséhez.",
+    "xpToNextStar": "{xp} / {threshold} XP a következő csillagig",
+    "canDoCompletedActivities": "Befejezett tevékenységek ({num})",
+    "canDoIncludedIn": "Tartalmazza",
+    "courseItinerary": "Útvonal",
+    "changeCoursePlan": "Tanfolyamterv módosítása",
+    "changeCoursePlanConfirmTitle": "Módosítja a tanfolyamtervet?",
+    "changeCoursePlanConfirmMessage": "A diákok csatlakoztak ehhez a tanfolyamhoz, és már haladhatnak is benne. A terv módosítása felülírja azokat a {canDos} elemeket, amelyeken dolgoznak.",
+    "editCurriculumInDashboard": "Ön oktató? Szerkesztheti a tanfolyam tantervét a {dashboard} felületen.",
+    "xpKindGoals": "Kommunikációs célok",
+    "xpKindTextMessaging": "Szöveges üzenetek",
+    "xpKindVoiceMessages": "Hangüzenetek",
+    "xpKindCalls": "Hang-/videóhívások",
+    "xpKindPracticeExercises": "Gyakorló feladatok",
+    "openCanDoPage": "{canDo} oldal megnyitása"
 }

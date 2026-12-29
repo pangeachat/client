@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-29 12:25:12.493601",
+    "@@last_modified": "2026-12-29 15:26:49.521054",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Lysbilde {index} av {count}",
     "welcomePauseSlides": "Sett lysbilder på pause",
     "welcomePlaySlides": "Spill av lysbilder",
-    "courseCanDoListNewerFormat": "Denne {canDo}-listen for kurset ble lagret med en nyere versjon av appen. Oppdater appen for å se den."
+    "courseCanDoListNewerFormat": "Denne {canDo}-listen for kurset ble lagret med en nyere versjon av appen. Oppdater appen for å se den.",
+    "xpToNextStar": "{xp} / {threshold} XP til neste stjerne",
+    "canDoCompletedActivities": "Fullførte aktiviteter ({num})",
+    "canDoIncludedIn": "Inkludert i",
+    "courseItinerary": "Reiseplan",
+    "changeCoursePlan": "Endre kursplan",
+    "changeCoursePlanConfirmTitle": "Endre kursplan?",
+    "changeCoursePlanConfirmMessage": "Studenter har blitt med på dette kurset og kan allerede ha fremgang i det. Endring av planen erstatter {canDos} de jobber med.",
+    "editCurriculumInDashboard": "Er du en pedagog? Du kan redigere kursplanen din i {dashboard}.",
+    "xpKindGoals": "Kommunikative mål",
+    "xpKindTextMessaging": "Tekstmeldinger",
+    "xpKindVoiceMessages": "Talemeldinger",
+    "xpKindCalls": "Tale-/videosamtaler",
+    "xpKindPracticeExercises": "Øvelser",
+    "openCanDoPage": "Åpne {canDo}-side"
 }

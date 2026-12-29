@@ -1,6 +1,6 @@
 {
     "@@locale": "hmn",
-    "@@last_modified": "2026-12-29 12:25:09.723735",
+    "@@last_modified": "2026-12-29 15:26:42.084526",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sau tus password dua",
     "notAnImage": "Tsis yog daim duab.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Nplooj {index} ntawm {count}",
     "welcomePauseSlides": "Nres nplooj",
     "welcomePlaySlides": "Ua si nplooj",
-    "courseCanDoListNewerFormat": "Daim ntawv teev {canDo} ntawm chav kawm no tau raug cawm nrog ib qho tshiab ntawm daim app. Hloov kho daim app kom pom nws."
+    "courseCanDoListNewerFormat": "Daim ntawv teev {canDo} ntawm chav kawm no tau raug cawm nrog ib qho tshiab ntawm daim app. Hloov kho daim app kom pom nws.",
+    "xpToNextStar": "{xp} / {threshold} XP rau lub hnub qub tom ntej",
+    "canDoCompletedActivities": "Cov haujlwm tiav lawm ({num})",
+    "canDoIncludedIn": "Muaj nyob hauv",
+    "courseItinerary": "Txoj kev kawm",
+    "changeCoursePlan": "Hloov txoj kev kawm",
+    "changeCoursePlanConfirmTitle": "Hloov txoj kev kawm?",
+    "changeCoursePlanConfirmMessage": "Cov tub ntxhais kawm tau koom nrog txoj kev kawm no thiab tej zaum twb tau kawm tiav lawm. Kev hloov txoj kev kawm yuav hloov cov {canDos} uas lawv tab tom kawm.",
+    "editCurriculumInDashboard": "Koj puas yog ib tug kws qhia ntawv? Koj tuaj yeem hloov kho koj cov kev kawm hauv {dashboard}.",
+    "xpKindGoals": "Cov hom phiaj sib txuas lus",
+    "xpKindTextMessaging": "Kev xa ntawv",
+    "xpKindVoiceMessages": "Cov lus hais",
+    "xpKindCalls": "Kev hu xov tooj/video",
+    "xpKindPracticeExercises": "Cov kev tawm dag zog",
+    "openCanDoPage": "Qhib {canDo} nplooj ntawv"
 }

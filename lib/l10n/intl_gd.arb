@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-29 12:25:08.786889",
+    "@@last_modified": "2026-12-29 15:26:41.348100",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Sleamhnag {index} de {count}",
     "welcomePauseSlides": "Stad na sleamhnagan",
     "welcomePlaySlides": "Cluich na sleamhnagan",
-    "courseCanDoListNewerFormat": "Chaidh liosta {canDo} a’ chùrsa seo a shàbhaladh le tionndadh nas ùire den aplacaid. Ùraich an aplacaid gus fhaicinn."
+    "courseCanDoListNewerFormat": "Chaidh liosta {canDo} a’ chùrsa seo a shàbhaladh le tionndadh nas ùire den aplacaid. Ùraich an aplacaid gus fhaicinn.",
+    "xpToNextStar": "{xp} / {threshold} XP chun an ath rionnag",
+    "canDoCompletedActivities": "Gnìomhan crìochnaichte ({num})",
+    "canDoIncludedIn": "Air a ghabhail a-steach ann an",
+    "courseItinerary": "Clàr-siubhail",
+    "changeCoursePlan": "Atharraich plana a' chùrsa",
+    "changeCoursePlanConfirmTitle": "Atharraich plana a' chùrsa?",
+    "changeCoursePlanConfirmMessage": "Tha oileanaich air a dhol a-steach don chùrsa seo agus dh'fhaodadh gum bi adhartas aca ann mu thràth. Le bhith ag atharrachadh a' phlana thèid na {canDos} air a bheil iad ag obair a chur nan àite.",
+    "editCurriculumInDashboard": "A bheil thu nad fhoghlamaiche? Faodaidh tu clàr-oideachaidh a' chùrsa agad a dheasachadh ann an {dashboard}.",
+    "xpKindGoals": "Amasan conaltraidh",
+    "xpKindTextMessaging": "Teachdaireachdan teacsa",
+    "xpKindVoiceMessages": "Teachdaireachdan guth",
+    "xpKindCalls": "Glaodhan guth/bhidio",
+    "xpKindPracticeExercises": "Eacarsaichean cleachdaidh",
+    "openCanDoPage": "Fosgail duilleag {canDo}"
 }

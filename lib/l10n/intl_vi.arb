@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:15.026720",
+    "@@last_modified": "2026-12-29 15:26:56.437098",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -7448,5 +7448,19 @@
     "welcomeSlideOfCount": "Trang trình bày {index} trên {count}",
     "welcomePauseSlides": "Tạm dừng trang trình bày",
     "welcomePlaySlides": "Phát trang trình bày",
-    "courseCanDoListNewerFormat": "Danh sách {canDo} của khóa học này đã được lưu bằng phiên bản ứng dụng mới hơn. Vui lòng cập nhật ứng dụng để xem."
+    "courseCanDoListNewerFormat": "Danh sách {canDo} của khóa học này đã được lưu bằng phiên bản ứng dụng mới hơn. Vui lòng cập nhật ứng dụng để xem.",
+    "xpToNextStar": "{xp} / {threshold} XP để lên sao tiếp theo",
+    "canDoCompletedActivities": "Hoạt động đã hoàn thành ({num})",
+    "canDoIncludedIn": "Được bao gồm trong",
+    "courseItinerary": "Lộ trình",
+    "changeCoursePlan": "Thay đổi kế hoạch khóa học",
+    "changeCoursePlanConfirmTitle": "Thay đổi kế hoạch khóa học?",
+    "changeCoursePlanConfirmMessage": "Học viên đã tham gia khóa học này và có thể đã có tiến độ trong đó. Việc thay đổi kế hoạch sẽ thay thế các {canDos} mà họ đang thực hiện.",
+    "editCurriculumInDashboard": "Bạn là nhà giáo dục? Bạn có thể chỉnh sửa chương trình học của mình trong {dashboard}.",
+    "xpKindGoals": "Mục tiêu giao tiếp",
+    "xpKindTextMessaging": "Nhắn tin văn bản",
+    "xpKindVoiceMessages": "Tin nhắn thoại",
+    "xpKindCalls": "Cuộc gọi thoại/video",
+    "xpKindPracticeExercises": "Bài tập thực hành",
+    "openCanDoPage": "Mở trang {canDo}"
 }

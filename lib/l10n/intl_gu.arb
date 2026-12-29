@@ -1,6 +1,6 @@
 {
     "@@locale": "gu",
-    "@@last_modified": "2026-12-29 12:25:08.849444",
+    "@@last_modified": "2026-12-29 15:26:40.798368",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "પાસવર્ડ ફરીથી લખો",
     "notAnImage": "આ ઇમેજ ફાઇલ નથી.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "{count} માંથી સ્લાઇડ {index}",
     "welcomePauseSlides": "સ્લાઇડ્સ થોભાવો",
     "welcomePlaySlides": "સ્લાઇડ્સ ચલાવો",
-    "courseCanDoListNewerFormat": "આ કોર્સની {canDo} સૂચિ ઍપના નવા વર્ઝન સાથે સાચવવામાં આવી હતી. તેને જોવા માટે ઍપ અપડેટ કરો."
+    "courseCanDoListNewerFormat": "આ કોર્સની {canDo} સૂચિ ઍપના નવા વર્ઝન સાથે સાચવવામાં આવી હતી. તેને જોવા માટે ઍપ અપડેટ કરો.",
+    "xpToNextStar": "આગળના સ્ટાર માટે {xp} / {threshold} XP",
+    "canDoCompletedActivities": "પૂર્ણ થયેલી પ્રવૃત્તિઓ ({num})",
+    "canDoIncludedIn": "આમાં શામેલ છે",
+    "courseItinerary": "યાત્રા કાર્યક્રમ",
+    "changeCoursePlan": "કોર્સ પ્લાન બદલો",
+    "changeCoursePlanConfirmTitle": "કોર્સ પ્લાન બદલવો છે?",
+    "changeCoursePlanConfirmMessage": "વિદ્યાર્થીઓ આ કોર્સમાં જોડાયા છે અને તેમાં પહેલેથી જ પ્રગતિ કરી ચૂક્યા હશે. પ્લાન બદલવાથી તેઓ જે {canDos} પર કામ કરી રહ્યા છે તે બદલાઈ જશે.",
+    "editCurriculumInDashboard": "શું તમે શિક્ષક છો? તમે {dashboard} માં તમારા કોર્સનો અભ્યાસક્રમ સંપાદિત કરી શકો છો.",
+    "xpKindGoals": "સંચારાત્મક લક્ષ્યો",
+    "xpKindTextMessaging": "ટેક્સ્ટ મેસેજિંગ",
+    "xpKindVoiceMessages": "વોઇસ મેસેજ",
+    "xpKindCalls": "વોઇસ/વિડિયો કૉલ્સ",
+    "xpKindPracticeExercises": "પ્રેક્ટિસ કસરતો",
+    "openCanDoPage": "{canDo} પેજ ખોલો"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-29 12:25:13.851064",
+    "@@last_modified": "2026-12-29 15:26:53.381237",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Ata {index} o le {count}",
     "welcomePauseSlides": "Taofi ata",
     "welcomePlaySlides": "Tā ata",
-    "courseCanDoListNewerFormat": "O le lisi {canDo} o lenei kosi na sefeina i se lomiga fou o le app. Fa'afou le app e va'ai ai."
+    "courseCanDoListNewerFormat": "O le lisi {canDo} o lenei kosi na sefeina i se lomiga fou o le app. Fa'afou le app e va'ai ai.",
+    "xpToNextStar": "{xp} / {threshold} XP i le isi fetu",
+    "canDoCompletedActivities": "Galuega ua maeʻa ({num})",
+    "canDoIncludedIn": "Aofia i totonu",
+    "courseItinerary": "Faasologa o malaga",
+    "changeCoursePlan": "Suia le fuafuaga o le vasega",
+    "changeCoursePlanConfirmTitle": "Suia le fuafuaga o le vasega?",
+    "changeCoursePlanConfirmMessage": "Ua auai tamaiti aʻoga i lenei vasega ma atonu ua iai ni a latou alualu i luma. O le suia o le fuafuaga e suia ai le {canDos} o loʻo latou galulue ai.",
+    "editCurriculumInDashboard": "O oe o se faiaoga? E mafai ona e faʻasaʻo lau aʻoaʻoga i le {dashboard}.",
+    "xpKindGoals": "Sini fesoʻotaʻi",
+    "xpKindTextMessaging": "Feau tusitusia",
+    "xpKindVoiceMessages": "Feau leo",
+    "xpKindCalls": "Valaau leo/vitio",
+    "xpKindPracticeExercises": "Faʻataʻitaʻiga faʻamalositino",
+    "openCanDoPage": "Tatala le itulau {canDo}"
 }

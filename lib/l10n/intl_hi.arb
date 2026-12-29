@@ -3051,7 +3051,7 @@
     "playWithAI": "अभी के लिए एआई के साथ खेलें",
     "courseStartDesc": "पैंजिया बॉट कभी भी जाने के लिए तैयार है!\n\n...लेकिन दोस्तों के साथ सीखना बेहतर है!",
     "@@locale": "hi",
-    "@@last_modified": "2026-12-29 12:25:09.186165",
+    "@@last_modified": "2026-12-29 15:26:40.564577",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10723,5 +10723,19 @@
     "welcomeSlideOfCount": "स्लाइड {index} में से {count}",
     "welcomePauseSlides": "स्लाइड रोकें",
     "welcomePlaySlides": "स्लाइड चलाएँ",
-    "courseCanDoListNewerFormat": "इस कोर्स की {canDo} सूची ऐप के नए वर्ज़न के साथ सेव की गई थी। इसे देखने के लिए ऐप को अपडेट करें।"
+    "courseCanDoListNewerFormat": "इस कोर्स की {canDo} सूची ऐप के नए वर्ज़न के साथ सेव की गई थी। इसे देखने के लिए ऐप को अपडेट करें।",
+    "xpToNextStar": "अगले स्टार के लिए {xp} / {threshold} XP",
+    "canDoCompletedActivities": "पूरी की गई गतिविधियाँ ({num})",
+    "canDoIncludedIn": "इसमें शामिल है",
+    "courseItinerary": "यात्रा कार्यक्रम",
+    "changeCoursePlan": "पाठ्यक्रम योजना बदलें",
+    "changeCoursePlanConfirmTitle": "पाठ्यक्रम योजना बदलें?",
+    "changeCoursePlanConfirmMessage": "छात्र इस पाठ्यक्रम में शामिल हो गए हैं और इसमें पहले से ही प्रगति कर सकते हैं। योजना बदलने से वे {canDos} बदल जाते हैं जिन पर वे काम कर रहे हैं।",
+    "editCurriculumInDashboard": "क्या आप एक शिक्षक हैं? आप {dashboard} में अपना पाठ्यक्रम पाठ्यक्रम संपादित कर सकते हैं।",
+    "xpKindGoals": "संवादात्मक लक्ष्य",
+    "xpKindTextMessaging": "टेक्स्ट मैसेजिंग",
+    "xpKindVoiceMessages": "वॉयस मैसेज",
+    "xpKindCalls": "वॉयस/वीडियो कॉल",
+    "xpKindPracticeExercises": "अभ्यास के लिए व्यायाम",
+    "openCanDoPage": "{canDo} पेज खोलें"
 }

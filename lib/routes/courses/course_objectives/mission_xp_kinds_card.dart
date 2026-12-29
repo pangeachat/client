@@ -193,41 +193,54 @@ class MissionXpKindsCard extends StatelessWidget {
             name: l10n.xpKindTextMessaging,
             xp: breakdown.chat,
           ),
-          _KindRow(
-            mark: _KindIcon(ConstructUseTypeEnum.pvm.icon),
-            name: l10n.xpKindVoiceMessages,
-            xp: voice,
-          ),
-          _KindRow(
-            mark: _KindIcon(ConstructUseTypeEnum.pvc.icon),
-            name: l10n.xpKindCalls,
-            xp: calls,
-          ),
+          // Saved progress for a course in another language carries no
+          // split of its spoken or practice XP, and the splits the app holds
+          // are the current language's, so one total stands for each.
+          if (progress.saved)
+            _KindRow(
+              mark: _KindIcon(ConstructUseTypeEnum.pvm.icon),
+              name: l10n.speakingExercisesTooltip,
+              xp: breakdown.speaking,
+            )
+          else ...[
+            _KindRow(
+              mark: _KindIcon(ConstructUseTypeEnum.pvm.icon),
+              name: l10n.xpKindVoiceMessages,
+              xp: voice,
+            ),
+            _KindRow(
+              mark: _KindIcon(ConstructUseTypeEnum.pvc.icon),
+              name: l10n.xpKindCalls,
+              xp: calls,
+            ),
+          ],
           const SizedBox(height: 10.0),
           _GroupHeading(
             name: l10n.xpKindPracticeExercises,
             xp: breakdown.practice,
           ),
-          _KindRow(
-            mark: _KindIcon(ConstructUseTypeEnum.corRA.icon),
-            name: l10n.speakingExercisesTooltip,
-            xp: speaking,
-          ),
-          _KindRow(
-            mark: _KindIcon(ConstructUseTypeEnum.corWL.icon),
-            name: l10n.listeningExercisesTooltip,
-            xp: listening,
-          ),
-          _KindRow(
-            mark: _KindIcon(ConstructUseTypeEnum.corL.icon),
-            name: l10n.vocab,
-            xp: vocab,
-          ),
-          _KindRow(
-            mark: _KindIcon(ConstructUseTypeEnum.corM.icon),
-            name: l10n.grammar,
-            xp: grammar,
-          ),
+          if (!progress.saved) ...[
+            _KindRow(
+              mark: _KindIcon(ConstructUseTypeEnum.corRA.icon),
+              name: l10n.speakingExercisesTooltip,
+              xp: speaking,
+            ),
+            _KindRow(
+              mark: _KindIcon(ConstructUseTypeEnum.corWL.icon),
+              name: l10n.listeningExercisesTooltip,
+              xp: listening,
+            ),
+            _KindRow(
+              mark: _KindIcon(ConstructUseTypeEnum.corL.icon),
+              name: l10n.vocab,
+              xp: vocab,
+            ),
+            _KindRow(
+              mark: _KindIcon(ConstructUseTypeEnum.corM.icon),
+              name: l10n.grammar,
+              xp: grammar,
+            ),
+          ],
           const SizedBox(height: 10.0),
           Divider(height: 1.0, color: scheme.outlineVariant),
           const SizedBox(height: 8.0),

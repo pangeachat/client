@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-29 12:25:07.144594",
+    "@@last_modified": "2026-12-29 15:26:36.366869",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "ስላይድ {index} ከ {count}",
     "welcomePauseSlides": "ስላይዶችን አቁም",
     "welcomePlaySlides": "ስላይዶችን አጫውት",
-    "courseCanDoListNewerFormat": "የዚህ ኮርስ {canDo} ዝርዝር በአዲስ የመተግበሪያው ስሪት ተቀምጧል። ለማየት መተግበሪያውን ያዘምኑ።"
+    "courseCanDoListNewerFormat": "የዚህ ኮርስ {canDo} ዝርዝር በአዲስ የመተግበሪያው ስሪት ተቀምጧል። ለማየት መተግበሪያውን ያዘምኑ።",
+    "xpToNextStar": "ወደሚቀጥለው ኮከብ {xp} / {threshold} XP",
+    "canDoCompletedActivities": "የተጠናቀቁ ተግባራት ({num})",
+    "canDoIncludedIn": "የተካተተበት",
+    "courseItinerary": "የጉዞ መርሃ ግብር",
+    "changeCoursePlan": "የኮርስ እቅድ ቀይር",
+    "changeCoursePlanConfirmTitle": "የኮርስ እቅድ ይቀየር?",
+    "changeCoursePlanConfirmMessage": "ተማሪዎች ይህንን ኮርስ ተቀላቅለዋል እና ምናልባትም በእሱ ውስጥ እድገት አላቸው። እቅዱን መቀየር እየሰሩባቸው ያሉትን {canDos} ይተካል።",
+    "editCurriculumInDashboard": "አስተማሪ ነዎት? የኮርስዎን ሥርዓተ ትምህርት በ{dashboard} ውስጥ ማስተካከል ይችላሉ።",
+    "xpKindGoals": "የመግባቢያ ግቦች",
+    "xpKindTextMessaging": "የጽሑፍ መልእክት",
+    "xpKindVoiceMessages": "የድምጽ መልዕክቶች",
+    "xpKindCalls": "የድምጽ/የቪዲዮ ጥሪዎች",
+    "xpKindPracticeExercises": "የልምምድ ልምምዶች",
+    "openCanDoPage": "የ{canDo} ገጽ ክፈት"
 }

@@ -1296,7 +1296,7 @@
     "playWithAI": "Leg med AI for nu",
     "courseStartDesc": "Pangea Bot er klar til at starte når som helst!\n\n...men læring er bedre med venner!",
     "@@locale": "da",
-    "@@last_modified": "2026-12-29 12:25:07.882636",
+    "@@last_modified": "2026-12-29 15:26:37.413766",
     "@aboutHomeserver": {
         "type": "String",
         "placeholders": {
@@ -11011,5 +11011,19 @@
     "welcomeSlideOfCount": "Slide {index} af {count}",
     "welcomePauseSlides": "Sæt slides på pause",
     "welcomePlaySlides": "Afspil slides",
-    "courseCanDoListNewerFormat": "Denne courses {canDo}-liste blev gemt med en nyere version af appen. Opdater appen for at se den."
+    "courseCanDoListNewerFormat": "Denne courses {canDo}-liste blev gemt med en nyere version af appen. Opdater appen for at se den.",
+    "xpToNextStar": "{xp} / {threshold} XP til næste stjerne",
+    "canDoCompletedActivities": "Gennemførte aktiviteter ({num})",
+    "canDoIncludedIn": "Inkluderet i",
+    "courseItinerary": "Rejseplan",
+    "changeCoursePlan": "Skift kursusplan",
+    "changeCoursePlanConfirmTitle": "Skift kursusplan?",
+    "changeCoursePlanConfirmMessage": "Elever har tilmeldt sig dette kursus og har muligvis allerede fremskridt i det. Ændring af planen erstatter de {canDos}, de arbejder med.",
+    "editCurriculumInDashboard": "Er du underviser? Du kan redigere din kursusplan i {dashboard}.",
+    "xpKindGoals": "Kommunikative mål",
+    "xpKindTextMessaging": "Tekstbeskeder",
+    "xpKindVoiceMessages": "Talebeskeder",
+    "xpKindCalls": "Tale-/videoopkald",
+    "xpKindPracticeExercises": "Øvelser",
+    "openCanDoPage": "Åbn {canDo}-side"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-29 12:25:12.202370",
+    "@@last_modified": "2026-12-29 15:26:48.511193",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Слайд {index} / {count}",
     "welcomePauseSlides": "Слайдыг түр зогсоох",
     "welcomePlaySlides": "Слайдыг тоглуулах",
-    "courseCanDoListNewerFormat": "Энэ хичээлийн {canDo} жагсаалтыг аппын шинэ хувилбараар хадгалсан байна. Үүнийг харахын тулд аппаа шинэчилнэ үү."
+    "courseCanDoListNewerFormat": "Энэ хичээлийн {canDo} жагсаалтыг аппын шинэ хувилбараар хадгалсан байна. Үүнийг харахын тулд аппаа шинэчилнэ үү.",
+    "xpToNextStar": "Дараагийн од хүртэл {xp} / {threshold} XP",
+    "canDoCompletedActivities": "Гүйцэтгэсэн үйл ажиллагаанууд ({num})",
+    "canDoIncludedIn": "Оролцсон",
+    "courseItinerary": "Замын хуваарь",
+    "changeCoursePlan": "Хичээлийн төлөвлөгөөг өөрчлөх",
+    "changeCoursePlanConfirmTitle": "Хичээлийн төлөвлөгөөг өөрчлөх үү?",
+    "changeCoursePlanConfirmMessage": "Оюутнууд энэ хичээлд нэгдсэн бөгөөд аль хэдийн ахиц дэвшил гаргасан байж магадгүй. Төлөвлөгөөг өөрчлөх нь тэдний хийж буй {canDos}-ийг орлох болно.",
+    "editCurriculumInDashboard": "Та багш уу? Та хичээлийн хөтөлбөрөө {dashboard}-д засах боломжтой.",
+    "xpKindGoals": "Харилцааны зорилго",
+    "xpKindTextMessaging": "Текст мессеж",
+    "xpKindVoiceMessages": "Дуут мессеж",
+    "xpKindCalls": "Дуут/видео дуудлага",
+    "xpKindPracticeExercises": "Дасгал ажил",
+    "openCanDoPage": "{canDo} хуудсыг нээх"
 }

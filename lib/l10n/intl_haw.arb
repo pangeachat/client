@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-29 12:25:09.249981",
+    "@@last_modified": "2026-12-29 15:26:41.732884",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Paheʻe {index} o {count}",
     "welcomePauseSlides": "Hoʻomaha i nā paheʻe",
     "welcomePlaySlides": "Pāʻani i nā paheʻe",
-    "courseCanDoListNewerFormat": "Ua mālama ʻia ka papa inoa {canDo} o kēia papa me kahi mana hou o ka polokalamu. E hoʻohou i ka polokalamu e ʻike ai."
+    "courseCanDoListNewerFormat": "Ua mālama ʻia ka papa inoa {canDo} o kēia papa me kahi mana hou o ka polokalamu. E hoʻohou i ka polokalamu e ʻike ai.",
+    "xpToNextStar": "{xp} / {threshold} XP i ka hōkū aʻe",
+    "canDoCompletedActivities": "Nā hana i hoʻopau ʻia ({num})",
+    "canDoIncludedIn": "Hoʻokomo ʻia i loko",
+    "courseItinerary": "Papa kuhikuhi",
+    "changeCoursePlan": "Hoʻololi i ka hoʻolālā papa",
+    "changeCoursePlanConfirmTitle": "Hoʻololi i ka hoʻolālā papa?",
+    "changeCoursePlanConfirmMessage": "Ua komo nā haumāna i kēia papa a loaʻa paha ka holomua i loko. ʻO ka hoʻololi ʻana i ka hoʻolālā e pani i nā {canDos} a lākou e hana nei.",
+    "editCurriculumInDashboard": "He kumu aʻo ʻoe? Hiki iā ʻoe ke hoʻoponopono i kāu papa haʻawina ma {dashboard}.",
+    "xpKindGoals": "Nā pahuhopu kamaʻilio",
+    "xpKindTextMessaging": "Kelepona kikokikona",
+    "xpKindVoiceMessages": "Nā leka leo",
+    "xpKindCalls": "Nā kelepona leo/wikiō",
+    "xpKindPracticeExercises": "Nā hoʻomaʻamaʻa hoʻomaʻamaʻa",
+    "openCanDoPage": "E wehe i ka ʻaoʻao {canDo}"
 }

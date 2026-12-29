@@ -2041,7 +2041,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-29 12:25:08.698155",
+    "@@last_modified": "2026-12-29 15:26:39.277807",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10951,5 +10951,19 @@
     "welcomeSlideOfCount": "Slide {index} sa {count}",
     "welcomePauseSlides": "I-pause ang mga slide",
     "welcomePlaySlides": "I-play ang mga slide",
-    "courseCanDoListNewerFormat": "Ang listahan ng {canDo} ng kursong ito ay na-save gamit ang mas bagong bersyon ng app. I-update ang app para makita ito."
+    "courseCanDoListNewerFormat": "Ang listahan ng {canDo} ng kursong ito ay na-save gamit ang mas bagong bersyon ng app. I-update ang app para makita ito.",
+    "xpToNextStar": "{xp} / {threshold} XP para sa susunod na bituin",
+    "canDoCompletedActivities": "Nakumpletong aktibidad ({num})",
+    "canDoIncludedIn": "Kasama sa",
+    "courseItinerary": "Itineraryo",
+    "changeCoursePlan": "Baguhin ang plano ng kurso",
+    "changeCoursePlanConfirmTitle": "Baguhin ang plano ng kurso?",
+    "changeCoursePlanConfirmMessage": "Sumali na ang mga mag-aaral sa kursong ito at maaaring mayroon nang progreso dito. Ang pagbabago ng plano ay papalit sa mga {canDos} na kanilang ginagawa.",
+    "editCurriculumInDashboard": "Ikaw ba ay isang tagapagturo? Maaari mong i-edit ang kurikulum ng iyong kurso sa {dashboard}.",
+    "xpKindGoals": "Mga layunin sa komunikasyon",
+    "xpKindTextMessaging": "Pagmemensahe ng text",
+    "xpKindVoiceMessages": "Mga voice message",
+    "xpKindCalls": "Mga tawag sa boses/video",
+    "xpKindPracticeExercises": "Mga pagsasanay",
+    "openCanDoPage": "Buksan ang pahina ng {canDo}"
 }

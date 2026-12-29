@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-29 12:25:10.189197",
+    "@@last_modified": "2026-12-29 15:26:43.580875",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10860,5 +10860,19 @@
     "welcomeSlideOfCount": "{count}枚中{index}枚目",
     "welcomePauseSlides": "スライドを一時停止",
     "welcomePlaySlides": "スライドを再生",
-    "courseCanDoListNewerFormat": "このコースの{canDo}リストは、新しいバージョンのアプリで保存されました。表示するにはアプリを更新してください。"
+    "courseCanDoListNewerFormat": "このコースの{canDo}リストは、新しいバージョンのアプリで保存されました。表示するにはアプリを更新してください。",
+    "xpToNextStar": "次のスターまで {threshold} XP中 {xp} XP",
+    "canDoCompletedActivities": "完了したアクティビティ ({num})",
+    "canDoIncludedIn": "含まれるもの",
+    "courseItinerary": "旅程",
+    "changeCoursePlan": "コースプランを変更",
+    "changeCoursePlanConfirmTitle": "コースプランを変更しますか？",
+    "changeCoursePlanConfirmMessage": "生徒はこのコースに参加しており、すでに進捗があるかもしれません。プランを変更すると、生徒が取り組んでいる {canDos} が置き換えられます。",
+    "editCurriculumInDashboard": "教育者の方ですか？コースカリキュラムは {dashboard} で編集できます。",
+    "xpKindGoals": "コミュニケーション目標",
+    "xpKindTextMessaging": "テキストメッセージ",
+    "xpKindVoiceMessages": "音声メッセージ",
+    "xpKindCalls": "音声/ビデオ通話",
+    "xpKindPracticeExercises": "練習問題",
+    "openCanDoPage": "{canDo} ページを開く"
 }

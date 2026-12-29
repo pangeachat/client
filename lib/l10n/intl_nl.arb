@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:12.486490",
+    "@@last_modified": "2026-12-29 15:26:49.439108",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10097,5 +10097,19 @@
     "welcomeSlideOfCount": "Dia {index} van {count}",
     "welcomePauseSlides": "Dia's pauzeren",
     "welcomePlaySlides": "Dia's afspelen",
-    "courseCanDoListNewerFormat": "De {canDo}-lijst van deze cursus is opgeslagen met een nieuwere versie van de app. Update de app om deze te bekijken."
+    "courseCanDoListNewerFormat": "De {canDo}-lijst van deze cursus is opgeslagen met een nieuwere versie van de app. Update de app om deze te bekijken.",
+    "xpToNextStar": "{xp} / {threshold} XP tot volgende ster",
+    "canDoCompletedActivities": "Voltooide activiteiten ({num})",
+    "canDoIncludedIn": "Inbegrepen in",
+    "courseItinerary": "Route",
+    "changeCoursePlan": "Cursusplan wijzigen",
+    "changeCoursePlanConfirmTitle": "Cursusplan wijzigen?",
+    "changeCoursePlanConfirmMessage": "Studenten hebben zich bij deze cursus aangesloten en hebben er mogelijk al voortgang in geboekt. Het wijzigen van het plan vervangt de {canDos} waaraan ze werken.",
+    "editCurriculumInDashboard": "Bent u een docent? U kunt uw cursuscurriculum bewerken in {dashboard}.",
+    "xpKindGoals": "Communicatieve doelen",
+    "xpKindTextMessaging": "Tekstberichten",
+    "xpKindVoiceMessages": "Spraakberichten",
+    "xpKindCalls": "Spraak-/videogesprekken",
+    "xpKindPracticeExercises": "Oefeningen",
+    "openCanDoPage": "Open {canDo}-pagina"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-29 12:25:10.766311",
+    "@@last_modified": "2026-12-29 15:26:44.688931",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "ស្លាយទី {index} នៃ {count}",
     "welcomePauseSlides": "ផ្អាកស្លាយ",
     "welcomePlaySlides": "ចាក់ស្លាយ",
-    "courseCanDoListNewerFormat": "បញ្ជី {canDo} នៃវគ្គសិក្សានេះត្រូវបានរក្សាទុកជាមួយកម្មវិធីកំណែថ្មីជាង។ សូមអាប់ដេតកម្មវិធីដើម្បីមើលវា។"
+    "courseCanDoListNewerFormat": "បញ្ជី {canDo} នៃវគ្គសិក្សានេះត្រូវបានរក្សាទុកជាមួយកម្មវិធីកំណែថ្មីជាង។ សូមអាប់ដេតកម្មវិធីដើម្បីមើលវា។",
+    "xpToNextStar": "{xp} / {threshold} XP ទៅផ្កាយបន្ទាប់",
+    "canDoCompletedActivities": "សកម្មភាពដែលបានបញ្ចប់ ({num})",
+    "canDoIncludedIn": "រួមបញ្ចូលនៅក្នុង",
+    "courseItinerary": "កាលវិភាគ",
+    "changeCoursePlan": "ផ្លាស់ប្ដូរផែនការវគ្គសិក្សា",
+    "changeCoursePlanConfirmTitle": "ផ្លាស់ប្ដូរផែនការវគ្គសិក្សា?",
+    "changeCoursePlanConfirmMessage": "សិស្សបានចូលរួមវគ្គសិក្សានេះ ហើយអាចមានវឌ្ឍនភាពរួចហើយ។ ការផ្លាស់ប្ដូរផែនការនឹងជំនួស {canDos} ដែលពួកគេកំពុងធ្វើ។",
+    "editCurriculumInDashboard": "តើអ្នកជាអ្នកអប់រំមែនទេ? អ្នកអាចកែសម្រួលកម្មវិធីសិក្សារបស់អ្នកនៅក្នុង {dashboard}។",
+    "xpKindGoals": "គោលដៅទំនាក់ទំនង",
+    "xpKindTextMessaging": "ការផ្ញើសារជាអក្សរ",
+    "xpKindVoiceMessages": "សារជាសំឡេង",
+    "xpKindCalls": "ការហៅជាសំឡេង/វីដេអូ",
+    "xpKindPracticeExercises": "លំហាត់អនុវត្ត",
+    "openCanDoPage": "បើកទំព័រ {canDo}"
 }

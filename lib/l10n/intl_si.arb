@@ -1,6 +1,6 @@
 {
     "@@locale": "si",
-    "@@last_modified": "2026-12-29 12:25:13.785258",
+    "@@last_modified": "2026-12-29 15:26:53.049218",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "මුරපදය නැවත ඇතුළත් කරන්න",
     "notAnImage": "රූප ගොනුවක් නොවේ.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "{count}න් {index} වන ස්ලයිඩය",
     "welcomePauseSlides": "ස්ලයිඩ නවත්වන්න",
     "welcomePlaySlides": "ස්ලයිඩ ධාවනය කරන්න",
-    "courseCanDoListNewerFormat": "මෙම පාඨමාලාවේ {canDo} ලැයිස්තුව යෙදුමේ නවතම අනුවාදයකින් සුරැකී ඇත. එය බැලීමට යෙදුම යාවත්කාලීන කරන්න."
+    "courseCanDoListNewerFormat": "මෙම පාඨමාලාවේ {canDo} ලැයිස්තුව යෙදුමේ නවතම අනුවාදයකින් සුරැකී ඇත. එය බැලීමට යෙදුම යාවත්කාලීන කරන්න.",
+    "xpToNextStar": "ඊළඟ තාරකාවට {xp} / {threshold} XP",
+    "canDoCompletedActivities": "සම්පූර්ණ කළ ක්‍රියාකාරකම් ({num})",
+    "canDoIncludedIn": "ඇතුළත් කර ඇත",
+    "courseItinerary": "ගමන් විස්තරය",
+    "changeCoursePlan": "පාඨමාලා සැලැස්ම වෙනස් කරන්න",
+    "changeCoursePlanConfirmTitle": "පාඨමාලා සැලැස්ම වෙනස් කරන්නද?",
+    "changeCoursePlanConfirmMessage": "සිසුන් මෙම පාඨමාලාවට සම්බන්ධ වී ඇති අතර දැනටමත් එහි ප්‍රගතියක් ලබා තිබිය හැක. සැලැස්ම වෙනස් කිරීමෙන් ඔවුන් වැඩ කරන {canDos} ප්‍රතිස්ථාපනය වේ.",
+    "editCurriculumInDashboard": "ඔබ අධ්‍යාපනඥයෙක්ද? ඔබට ඔබගේ පාඨමාලා විෂය නිර්දේශය {dashboard} තුළ සංස්කරණය කළ හැක.",
+    "xpKindGoals": "සන්නිවේදන ඉලක්ක",
+    "xpKindTextMessaging": "පෙළ පණිවිඩ යැවීම",
+    "xpKindVoiceMessages": "හඬ පණිවිඩ",
+    "xpKindCalls": "හඬ/වීඩියෝ ඇමතුම්",
+    "xpKindPracticeExercises": "පුහුණු අභ්‍යාස",
+    "openCanDoPage": "{canDo} පිටුව විවෘත කරන්න"
 }

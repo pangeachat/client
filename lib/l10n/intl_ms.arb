@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-29 12:25:11.964722",
+    "@@last_modified": "2026-12-29 15:26:48.063266",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Slaid {index} daripada {count}",
     "welcomePauseSlides": "Jeda slaid",
     "welcomePlaySlides": "Mainkan slaid",
-    "courseCanDoListNewerFormat": "Senarai {canDo} kursus ini telah disimpan dengan versi aplikasi yang lebih baharu. Kemas kini aplikasi untuk melihatnya."
+    "courseCanDoListNewerFormat": "Senarai {canDo} kursus ini telah disimpan dengan versi aplikasi yang lebih baharu. Kemas kini aplikasi untuk melihatnya.",
+    "xpToNextStar": "{xp} / {threshold} XP ke bintang seterusnya",
+    "canDoCompletedActivities": "Aktiviti yang telah diselesaikan ({num})",
+    "canDoIncludedIn": "Termasuk dalam",
+    "courseItinerary": "Jadual perjalanan",
+    "changeCoursePlan": "Tukar rancangan kursus",
+    "changeCoursePlanConfirmTitle": "Tukar rancangan kursus?",
+    "changeCoursePlanConfirmMessage": "Pelajar telah menyertai kursus ini dan mungkin sudah mempunyai kemajuan di dalamnya. Menukar rancangan akan menggantikan {canDos} yang sedang mereka usahakan.",
+    "editCurriculumInDashboard": "Adakah anda seorang pendidik? Anda boleh mengedit kurikulum kursus anda dalam {dashboard}.",
+    "xpKindGoals": "Matlamat komunikatif",
+    "xpKindTextMessaging": "Pemesejan teks",
+    "xpKindVoiceMessages": "Mesej suara",
+    "xpKindCalls": "Panggilan suara/video",
+    "xpKindPracticeExercises": "Latihan amali",
+    "openCanDoPage": "Buka halaman {canDo}"
 }

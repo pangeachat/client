@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-29 12:25:08.543222",
+    "@@last_modified": "2026-12-29 15:26:39.362844",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -10449,5 +10449,19 @@
     "welcomeSlideOfCount": "Diapositive {index} sur {count}",
     "welcomePauseSlides": "Mettre les diapositives en pause",
     "welcomePlaySlides": "Lancer les diapositives",
-    "courseCanDoListNewerFormat": "La liste {canDo} de ce cours a été enregistrée avec une version plus récente de l'application. Mettez à jour l'application pour la voir."
+    "courseCanDoListNewerFormat": "La liste {canDo} de ce cours a été enregistrée avec une version plus récente de l'application. Mettez à jour l'application pour la voir.",
+    "xpToNextStar": "{xp} / {threshold} XP pour la prochaine étoile",
+    "canDoCompletedActivities": "Activités terminées ({num})",
+    "canDoIncludedIn": "Inclus dans",
+    "courseItinerary": "Itinéraire",
+    "changeCoursePlan": "Modifier le plan de cours",
+    "changeCoursePlanConfirmTitle": "Modifier le plan de cours ?",
+    "changeCoursePlanConfirmMessage": "Des étudiants ont rejoint ce cours et peuvent déjà avoir progressé. La modification du plan remplace les {canDos} sur lesquels ils travaillent.",
+    "editCurriculumInDashboard": "Vous êtes un éducateur ? Vous pouvez modifier le programme de votre cours dans {dashboard}.",
+    "xpKindGoals": "Objectifs communicatifs",
+    "xpKindTextMessaging": "Messages texte",
+    "xpKindVoiceMessages": "Messages vocaux",
+    "xpKindCalls": "Appels vocaux/vidéo",
+    "xpKindPracticeExercises": "Exercices pratiques",
+    "openCanDoPage": "Ouvrir la page {canDo}"
 }

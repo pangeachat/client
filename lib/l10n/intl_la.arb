@@ -1,6 +1,6 @@
 {
     "@@locale": "la",
-    "@@last_modified": "2026-12-29 12:25:11.167433",
+    "@@last_modified": "2026-12-29 15:26:45.756709",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tesseram itera",
     "notAnImage": "Non est fasciculus imaginis.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Imago {index} de {count}",
     "welcomePauseSlides": "Imagines intermitte",
     "welcomePlaySlides": "Imagines lude",
-    "courseCanDoListNewerFormat": "Hui cursus {canDo} index recentiore app versione servatus est. App renova ut videas."
+    "courseCanDoListNewerFormat": "Hui cursus {canDo} index recentiore app versione servatus est. App renova ut videas.",
+    "xpToNextStar": "{xp} / {threshold} XP ad proximum sidus",
+    "canDoCompletedActivities": "Acta perfecta ({num})",
+    "canDoIncludedIn": "Inclusum in",
+    "courseItinerary": "Iter",
+    "changeCoursePlan": "Muta consilium cursus",
+    "changeCoursePlanConfirmTitle": "Mutare consilium cursus?",
+    "changeCoursePlanConfirmMessage": "Discipuli huic cursu se iunxerunt et iam progressum in eo habere possunt. Mutans consilium reponit {canDos} per quae laborant.",
+    "editCurriculumInDashboard": "Esne educator? Curriculum cursus tui in {dashboard} recensere potes.",
+    "xpKindGoals": "Proposita communicativa",
+    "xpKindTextMessaging": "Nuntii textus",
+    "xpKindVoiceMessages": "Nuntii vocis",
+    "xpKindCalls": "Voces/video vocat",
+    "xpKindPracticeExercises": "Exercitationes practicae",
+    "openCanDoPage": "Aperi paginam {canDo}"
 }

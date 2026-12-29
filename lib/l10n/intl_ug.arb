@@ -1,6 +1,6 @@
 {
     "@@locale": "ug",
-    "@@last_modified": "2026-12-29 12:25:15.140034",
+    "@@last_modified": "2026-12-29 15:26:57.485917",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "مەخپىي نومۇرنى قايتا كىرگۈزۈڭ",
     "notAnImage": "رەسىم ھۆججىتى ئەمەس.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "{count} نىڭ {index} سىلايدى",
     "welcomePauseSlides": "سىلايدلارنى توختات",
     "welcomePlaySlides": "سىلايدلارنى قوي",
-    "courseCanDoListNewerFormat": "بۇ دەرسلىكنىڭ {canDo} تىزىملىكى ئەپنىڭ يېڭى نەشرىدە ساقلانغان. كۆرۈش ئۈچۈن ئەپنى يېڭىلاڭ."
+    "courseCanDoListNewerFormat": "بۇ دەرسلىكنىڭ {canDo} تىزىملىكى ئەپنىڭ يېڭى نەشرىدە ساقلانغان. كۆرۈش ئۈچۈن ئەپنى يېڭىلاڭ.",
+    "xpToNextStar": "كېيىنكى چولپانغا {xp} / {threshold} XP",
+    "canDoCompletedActivities": "تاماملانغان پائالىيەتلەر ({num})",
+    "canDoIncludedIn": "ئۆز ئىچىگە ئالىدۇ",
+    "courseItinerary": "يول خەرىتىسى",
+    "changeCoursePlan": "دەرس پىلانىنى ئۆزگەرتىش",
+    "changeCoursePlanConfirmTitle": "دەرس پىلانىنى ئۆزگەرتەمسىز؟",
+    "changeCoursePlanConfirmMessage": "ئوقۇغۇچىلار بۇ دەرسكە قاتناشقان بولۇپ، بەلكىم ئۇنىڭدا ئاللىبۇرۇن ئىلگىرىلەش بولۇشى مۇمكىن. پىلاننى ئۆزگەرتىش ئۇلار ئىشلەۋاتقان {canDos} نى ئالماشتۇرىدۇ.",
+    "editCurriculumInDashboard": "سىز ئوقۇتقۇچىمۇ؟ دەرسلىك پىلانىڭىزنى {dashboard} دا تەھرىرلىيەلەيسىز.",
+    "xpKindGoals": "ئالاقە نىشانلىرى",
+    "xpKindTextMessaging": "تېكىست ئۇچۇرلىرى",
+    "xpKindVoiceMessages": "ئاۋازلىق ئۇچۇرلار",
+    "xpKindCalls": "ئاۋازلىق/سىنلىق تېلېفونلار",
+    "xpKindPracticeExercises": "مەشقىي كۆنۈكمىلەر",
+    "openCanDoPage": "{canDo} بېتىنى ئېچىڭ"
 }

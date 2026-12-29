@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-29 12:25:11.012470",
+    "@@last_modified": "2026-12-29 15:26:46.685432",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Rutsch {index} vun {count}",
     "welcomePauseSlides": "Rutsche pausen",
     "welcomePlaySlides": "Rutsche spillen",
-    "courseCanDoListNewerFormat": "D'Lëscht „{canDo}“ vun dësem Cours gouf mat enger méi neier Versioun vun der App gespäichert. Aktualiséier d'App, fir se ze gesinn."
+    "courseCanDoListNewerFormat": "D'Lëscht „{canDo}“ vun dësem Cours gouf mat enger méi neier Versioun vun der App gespäichert. Aktualiséier d'App, fir se ze gesinn.",
+    "xpToNextStar": "{xp} / {threshold} XP bis zum nächste Stär",
+    "canDoCompletedActivities": "Fäerdeg Aktivitéiten ({num})",
+    "canDoIncludedIn": "Abegraff an",
+    "courseItinerary": "Reesplang",
+    "changeCoursePlan": "Coursplang änneren",
+    "changeCoursePlanConfirmTitle": "Coursplang änneren?",
+    "changeCoursePlanConfirmMessage": "D'Schüler hu sech fir dëse Cours ageschriwwen a kënne schonn Fortschrëtter gemaach hunn. Wann Dir de Plang ännert, ginn d' {canDos} ersat, un deene si schaffen.",
+    "editCurriculumInDashboard": "Sidd Dir en Educateur? Dir kënnt Äre Cours-Curriculum am {dashboard} änneren.",
+    "xpKindGoals": "Kommunikativ Ziler",
+    "xpKindTextMessaging": "Textmessagen",
+    "xpKindVoiceMessages": "Stëmmmeldungen",
+    "xpKindCalls": "Stëmm-/Video-Uriff",
+    "xpKindPracticeExercises": "Übungsaufgaben",
+    "openCanDoPage": "Säit {canDo} opmaachen"
 }

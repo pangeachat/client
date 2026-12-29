@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "@@last_modified": "2026-12-29 12:25:11.297595",
+    "@@last_modified": "2026-12-29 15:26:46.352690",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "وشەی تێپەڕین دووبارە بکەوە",
     "notAnImage": "فایلی وێنە نییە.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "سلایدی {index} لە {count}",
     "welcomePauseSlides": "ڕاگرتنی سلایدەکان",
     "welcomePlaySlides": "لێدانی سلایدەکان",
-    "courseCanDoListNewerFormat": "لیستی {canDo}ی ئەم خولە بە وەشانی نوێتری ئەپەکە پاشەکەوت کراوە. ئەپەکە نوێ بکەرەوە بۆ بینینی."
+    "courseCanDoListNewerFormat": "لیستی {canDo}ی ئەم خولە بە وەشانی نوێتری ئەپەکە پاشەکەوت کراوە. ئەپەکە نوێ بکەرەوە بۆ بینینی.",
+    "xpToNextStar": "{xp} / {threshold} XP بۆ ئەستێرەی داهاتوو",
+    "canDoCompletedActivities": "چالاکییە تەواوکراوەکان ({num})",
+    "canDoIncludedIn": "لەخۆگیراوە لە",
+    "courseItinerary": "خشتەی کار",
+    "changeCoursePlan": "گۆڕینی پلانی خول",
+    "changeCoursePlanConfirmTitle": "پلانی خول بگۆڕدرێت؟",
+    "changeCoursePlanConfirmMessage": "قوتابییان پەیوەندییان بەم خولەوە کردووە و لەوانەیە پێشکەوتنیان تێیدا هەبێت. گۆڕینی پلانەکە جێگەی ئەو {canDos}ـە دەگرێتەوە کە کاریان لەسەر دەکەن.",
+    "editCurriculumInDashboard": "ئایا تۆ پەروەردەکارێکیت؟ دەتوانیت پرۆگرامی خولەکەت لە {dashboard} دەستکاری بکەیت.",
+    "xpKindGoals": "ئامانجە پەیوەندییەکان",
+    "xpKindTextMessaging": "نامەناردن",
+    "xpKindVoiceMessages": "نامە دەنگییەکان",
+    "xpKindCalls": "پەیوەندییە دەنگی/ڤیدیۆییەکان",
+    "xpKindPracticeExercises": "ڕاهێنانە پراکتیکییەکان",
+    "openCanDoPage": "پەڕەی {canDo} بکەرەوە"
 }

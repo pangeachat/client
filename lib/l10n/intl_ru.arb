@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-29 12:25:25.832118",
+    "@@last_modified": "2026-12-29 15:26:52.125280",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -11067,5 +11067,19 @@
     "welcomeSlideOfCount": "Слайд {index} из {count}",
     "welcomePauseSlides": "Приостановить слайды",
     "welcomePlaySlides": "Воспроизвести слайды",
-    "courseCanDoListNewerFormat": "Список {canDo} этого курса был сохранен в более новой версии приложения. Обновите приложение, чтобы увидеть его."
+    "courseCanDoListNewerFormat": "Список {canDo} этого курса был сохранен в более новой версии приложения. Обновите приложение, чтобы увидеть его.",
+    "xpToNextStar": "{xp} / {threshold} XP до следующей звезды",
+    "canDoCompletedActivities": "Завершенные действия ({num})",
+    "canDoIncludedIn": "Включено в",
+    "courseItinerary": "Маршрут",
+    "changeCoursePlan": "Изменить план курса",
+    "changeCoursePlanConfirmTitle": "Изменить план курса?",
+    "changeCoursePlanConfirmMessage": "Студенты присоединились к этому курсу и, возможно, уже достигли прогресса. Изменение плана заменяет {canDos}, над которыми они работают.",
+    "editCurriculumInDashboard": "Вы преподаватель? Вы можете изменить учебную программу курса в {dashboard}.",
+    "xpKindGoals": "Коммуникативные цели",
+    "xpKindTextMessaging": "Текстовые сообщения",
+    "xpKindVoiceMessages": "Голосовые сообщения",
+    "xpKindCalls": "Голосовые/видеозвонки",
+    "xpKindPracticeExercises": "Практические упражнения",
+    "openCanDoPage": "Открыть страницу {canDo}"
 }

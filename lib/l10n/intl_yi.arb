@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-29 12:25:15.501059",
+    "@@last_modified": "2026-12-29 15:26:57.937129",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "רוקן {index} פון {count}",
     "welcomePauseSlides": "אָפּשטעלן רוקן",
     "welcomePlaySlides": "שפּילן רוקן",
-    "courseCanDoListNewerFormat": "די {canDo} רשימה פון דעם קורס איז געראטעוועט געווארן מיט א נייער ווערסיע פון דער אַפּ. דערהייַנטיקט די אַפּ צו זען עס."
+    "courseCanDoListNewerFormat": "די {canDo} רשימה פון דעם קורס איז געראטעוועט געווארן מיט א נייער ווערסיע פון דער אַפּ. דערהייַנטיקט די אַפּ צו זען עס.",
+    "xpToNextStar": "{xp} / {threshold} XP צו ווייַטער שטערן",
+    "canDoCompletedActivities": "פאַרענדיקטע אַקטיוויטעטן ({num})",
+    "canDoIncludedIn": "אַרייַנגערעכנט אין",
+    "courseItinerary": "מאַרשרוט",
+    "changeCoursePlan": "ענדערן קורס פּלאַן",
+    "changeCoursePlanConfirmTitle": "ענדערן קורס פּלאַן?",
+    "changeCoursePlanConfirmMessage": "סטודענטן האָבן זיך אייַנגעשלאָסן אין דעם קורס און קענען שוין האָבן פּראָגרעס אין אים. ענדערן דעם פּלאַן ריפּלייסיז די {canDos} וואָס זיי אַרבעטן דורך.",
+    "editCurriculumInDashboard": "זענט איר אַ פּעדאַגאָג? איר קענט רעדאַגירן אייער קורס קעריקיאַלאַם אין {dashboard}.",
+    "xpKindGoals": "קאָמוניקאַטיווע צילן",
+    "xpKindTextMessaging": "טעקסט מעסעדזשינג",
+    "xpKindVoiceMessages": "קול מעסעדזשעס",
+    "xpKindCalls": "קול/ווידעאָ רופן",
+    "xpKindPracticeExercises": "פּראַקטיש עקסערסייזיז",
+    "openCanDoPage": "עפֿן {canDo} בלאַט"
 }

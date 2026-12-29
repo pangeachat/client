@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-29 12:25:12.848326",
+    "@@last_modified": "2026-12-29 15:26:51.112162",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "ਸਲਾਈਡ {index} ਵਿੱਚੋਂ {count}",
     "welcomePauseSlides": "ਸਲਾਈਡਾਂ ਰੋਕੋ",
     "welcomePlaySlides": "ਸਲਾਈਡਾਂ ਚਲਾਓ",
-    "courseCanDoListNewerFormat": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਐਪ ਦੇ ਨਵੇਂ ਵਰਜ਼ਨ ਨਾਲ ਸੇਵ ਕੀਤੀ ਗਈ ਸੀ। ਇਸਨੂੰ ਦੇਖਣ ਲਈ ਐਪ ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ।"
+    "courseCanDoListNewerFormat": "ਇਸ ਕੋਰਸ ਦੀ {canDo} ਸੂਚੀ ਐਪ ਦੇ ਨਵੇਂ ਵਰਜ਼ਨ ਨਾਲ ਸੇਵ ਕੀਤੀ ਗਈ ਸੀ। ਇਸਨੂੰ ਦੇਖਣ ਲਈ ਐਪ ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ।",
+    "xpToNextStar": "ਅਗਲੇ ਸਟਾਰ ਲਈ {xp} / {threshold} XP",
+    "canDoCompletedActivities": "ਪੂਰੀਆਂ ਕੀਤੀਆਂ ਗਤੀਵਿਧੀਆਂ ({num})",
+    "canDoIncludedIn": "ਇਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੈ",
+    "courseItinerary": "ਯਾਤਰਾ ਪ੍ਰੋਗਰਾਮ",
+    "changeCoursePlan": "ਕੋਰਸ ਯੋਜਨਾ ਬਦਲੋ",
+    "changeCoursePlanConfirmTitle": "ਕੋਰਸ ਯੋਜਨਾ ਬਦਲਣੀ ਹੈ?",
+    "changeCoursePlanConfirmMessage": "ਵਿਦਿਆਰਥੀ ਇਸ ਕੋਰਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਚੁੱਕੇ ਹਨ ਅਤੇ ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਉਹਨਾਂ ਨੇ ਇਸ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਤਰੱਕੀ ਕਰ ਲਈ ਹੋਵੇ। ਯੋਜਨਾ ਬਦਲਣ ਨਾਲ ਉਹ {canDos} ਬਦਲ ਜਾਣਗੇ ਜਿਨ੍ਹਾਂ 'ਤੇ ਉਹ ਕੰਮ ਕਰ ਰਹੇ ਹਨ।",
+    "editCurriculumInDashboard": "ਕੀ ਤੁਸੀਂ ਇੱਕ ਸਿੱਖਿਅਕ ਹੋ? ਤੁਸੀਂ {dashboard} ਵਿੱਚ ਆਪਣਾ ਕੋਰਸ ਪਾਠਕ੍ਰਮ ਸੰਪਾਦਿਤ ਕਰ ਸਕਦੇ ਹੋ।",
+    "xpKindGoals": "ਸੰਚਾਰੀ ਟੀਚੇ",
+    "xpKindTextMessaging": "ਟੈਕਸਟ ਮੈਸੇਜਿੰਗ",
+    "xpKindVoiceMessages": "ਵੌਇਸ ਸੁਨੇਹੇ",
+    "xpKindCalls": "ਵੌਇਸ/ਵੀਡੀਓ ਕਾਲਾਂ",
+    "xpKindPracticeExercises": "ਅਭਿਆਸ ਅਭਿਆਸ",
+    "openCanDoPage": "{canDo} ਪੰਨਾ ਖੋਲ੍ਹੋ"
 }

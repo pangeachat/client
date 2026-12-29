@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-29 12:25:08.408818",
+    "@@last_modified": "2026-12-29 15:26:39.389940",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10097,5 +10097,19 @@
     "welcomeSlideOfCount": "{index}/{count} diapositiba",
     "welcomePauseSlides": "Pausatu diapositibak",
     "welcomePlaySlides": "Erreproduzitu diapositibak",
-    "courseCanDoListNewerFormat": "Ikastaro honen {canDo} zerrenda aplikazioaren bertsio berriago batekin gorde da. Eguneratu aplikazioa ikusteko."
+    "courseCanDoListNewerFormat": "Ikastaro honen {canDo} zerrenda aplikazioaren bertsio berriago batekin gorde da. Eguneratu aplikazioa ikusteko.",
+    "xpToNextStar": "{xp} / {threshold} XP hurrengo izarrera arte",
+    "canDoCompletedActivities": "Osatutako jarduerak ({num})",
+    "canDoIncludedIn": "Barne hartuta",
+    "courseItinerary": "Ibilbidea",
+    "changeCoursePlan": "Aldatu ikastaroaren plana",
+    "changeCoursePlanConfirmTitle": "Ikastaroaren plana aldatu?",
+    "changeCoursePlanConfirmMessage": "Ikasleak ikastaro honetan sartu dira eta baliteke dagoeneko aurrerapenak izatea. Plana aldatzeak lantzen ari diren {canDos} ordezkatzen ditu.",
+    "editCurriculumInDashboard": "Hezitzailea zara? Zure ikastaroaren curriculuma {dashboard} atalean edita dezakezu.",
+    "xpKindGoals": "Helburu komunikatiboak",
+    "xpKindTextMessaging": "Testu-mezuak",
+    "xpKindVoiceMessages": "Ahots-mezuak",
+    "xpKindCalls": "Ahots/bideo deiak",
+    "xpKindPracticeExercises": "Praktika-ariketak",
+    "openCanDoPage": "Ireki {canDo} orria"
 }

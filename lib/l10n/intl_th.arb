@@ -3051,7 +3051,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-29 12:25:14.731846",
+    "@@last_modified": "2026-12-29 15:26:55.562970",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10723,5 +10723,19 @@
     "welcomeSlideOfCount": "สไลด์ที่ {index} จาก {count}",
     "welcomePauseSlides": "หยุดสไลด์ชั่วคราว",
     "welcomePlaySlides": "เล่นสไลด์",
-    "courseCanDoListNewerFormat": "รายการ {canDo} ของหลักสูตรนี้ถูกบันทึกด้วยแอปเวอร์ชันใหม่กว่า โปรดอัปเดตแอปเพื่อดูรายการ"
+    "courseCanDoListNewerFormat": "รายการ {canDo} ของหลักสูตรนี้ถูกบันทึกด้วยแอปเวอร์ชันใหม่กว่า โปรดอัปเดตแอปเพื่อดูรายการ",
+    "xpToNextStar": "{xp} / {threshold} XP เพื่อดาวดวงถัดไป",
+    "canDoCompletedActivities": "กิจกรรมที่เสร็จสมบูรณ์แล้ว ({num})",
+    "canDoIncludedIn": "รวมอยู่ใน",
+    "courseItinerary": "แผนการเดินทาง",
+    "changeCoursePlan": "เปลี่ยนแผนการเรียน",
+    "changeCoursePlanConfirmTitle": "เปลี่ยนแผนการเรียนใช่หรือไม่",
+    "changeCoursePlanConfirmMessage": "นักเรียนได้เข้าร่วมหลักสูตรนี้และอาจมีความคืบหน้าแล้ว การเปลี่ยนแผนจะแทนที่ {canDos} ที่พวกเขากำลังดำเนินการอยู่",
+    "editCurriculumInDashboard": "คุณเป็นนักการศึกษาหรือไม่ คุณสามารถแก้ไขหลักสูตรของคุณได้ใน {dashboard}",
+    "xpKindGoals": "เป้าหมายการสื่อสาร",
+    "xpKindTextMessaging": "การส่งข้อความ",
+    "xpKindVoiceMessages": "ข้อความเสียง",
+    "xpKindCalls": "การโทรด้วยเสียง/วิดีโอ",
+    "xpKindPracticeExercises": "แบบฝึกหัด",
+    "openCanDoPage": "เปิดหน้า {canDo}"
 }

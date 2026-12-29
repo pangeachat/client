@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:14.423820",
+    "@@last_modified": "2026-12-29 15:26:54.466256",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10609,5 +10609,19 @@
     "welcomeSlideOfCount": "Bild {index} av {count}",
     "welcomePauseSlides": "Pausa bilder",
     "welcomePlaySlides": "Spela upp bilder",
-    "courseCanDoListNewerFormat": "Den här kursens {canDo}-lista sparades med en nyare version av appen. Uppdatera appen för att se den."
+    "courseCanDoListNewerFormat": "Den här kursens {canDo}-lista sparades med en nyare version av appen. Uppdatera appen för att se den.",
+    "xpToNextStar": "{xp} / {threshold} XP till nästa stjärna",
+    "canDoCompletedActivities": "Slutförda aktiviteter ({num})",
+    "canDoIncludedIn": "Ingår i",
+    "courseItinerary": "Resplan",
+    "changeCoursePlan": "Ändra kursplan",
+    "changeCoursePlanConfirmTitle": "Ändra kursplan?",
+    "changeCoursePlanConfirmMessage": "Elever har gått med i den här kursen och kan redan ha gjort framsteg i den. Om du ändrar planen ersätts de {canDos} de arbetar med.",
+    "editCurriculumInDashboard": "Är du lärare? Du kan redigera din kursplan i {dashboard}.",
+    "xpKindGoals": "Kommunikativa mål",
+    "xpKindTextMessaging": "Textmeddelanden",
+    "xpKindVoiceMessages": "Röstmeddelanden",
+    "xpKindCalls": "Röst-/videosamtal",
+    "xpKindPracticeExercises": "Övningsuppgifter",
+    "openCanDoPage": "Öppna {canDo}-sidan"
 }

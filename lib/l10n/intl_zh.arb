@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-29 12:25:25.823309",
+    "@@last_modified": "2026-12-29 15:26:57.683070",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10097,5 +10097,19 @@
     "welcomeSlideOfCount": "幻灯片 {index} / {count}",
     "welcomePauseSlides": "暂停幻灯片",
     "welcomePlaySlides": "播放幻灯片",
-    "courseCanDoListNewerFormat": "本课程的“{canDo}”列表是用较新版本的应用程序保存的。请更新应用程序以查看。"
+    "courseCanDoListNewerFormat": "本课程的“{canDo}”列表是用较新版本的应用程序保存的。请更新应用程序以查看。",
+    "xpToNextStar": "距离下一颗星 {xp} / {threshold} 经验值",
+    "canDoCompletedActivities": "已完成的活动 ({num})",
+    "canDoIncludedIn": "包含在",
+    "courseItinerary": "课程安排",
+    "changeCoursePlan": "更改课程计划",
+    "changeCoursePlanConfirmTitle": "更改课程计划？",
+    "changeCoursePlanConfirmMessage": "学生们已加入此课程，并可能已取得进展。更改计划将替换他们正在学习的 {canDos}。",
+    "editCurriculumInDashboard": "您是教育工作者吗？您可以在 {dashboard} 中编辑您的课程。",
+    "xpKindGoals": "交际目标",
+    "xpKindTextMessaging": "短信",
+    "xpKindVoiceMessages": "语音消息",
+    "xpKindCalls": "语音/视频通话",
+    "xpKindPracticeExercises": "练习",
+    "openCanDoPage": "打开 {canDo} 页面"
 }

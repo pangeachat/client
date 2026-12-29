@@ -303,6 +303,33 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('progress saved for a course in another language shows its '
+      'own totals and none of the current language\'s finer splits', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      progress: const MissionProgress(
+        breakdown: MissionXpBreakdown(chat: 100, speaking: 40, practice: 60),
+        threshold: 1000,
+        saved: true,
+      ),
+    );
+    await openSummary(tester);
+    // Spoken XP is one row, and practice is its heading alone.
+    expect(inSummary(find.text('Speaking')), findsOneWidget);
+    for (final split in [
+      'Voice messages',
+      'Voice/video calls',
+      'Listening',
+      'Vocab',
+      'Grammar',
+    ]) {
+      expect(inSummary(find.text(split)), findsNothing, reason: split);
+    }
+    expect(inSummary(find.text('200 / 1,000 XP')), findsOneWidget);
+  });
+
   testWidgets('each kind of XP is led by the level page\'s mark for it, not '
       'a coloured dot', (tester) async {
     await pump(tester);

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:14.576783",
+    "@@last_modified": "2026-12-29 15:26:54.847031",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10189,5 +10189,19 @@
     "welcomeSlideOfCount": "{count} இல் {index} ஸ்லைடு",
     "welcomePauseSlides": "ஸ்லைடுகளை இடைநிறுத்து",
     "welcomePlaySlides": "ஸ்லைடுகளை இயக்கு",
-    "courseCanDoListNewerFormat": "இந்த பாடத்திட்டத்தின் {canDo} பட்டியல், பயன்பாட்டின் புதிய பதிப்பைக் கொண்டு சேமிக்கப்பட்டது. அதைப் பார்க்க பயன்பாட்டைப் புதுப்பிக்கவும்."
+    "courseCanDoListNewerFormat": "இந்த பாடத்திட்டத்தின் {canDo} பட்டியல், பயன்பாட்டின் புதிய பதிப்பைக் கொண்டு சேமிக்கப்பட்டது. அதைப் பார்க்க பயன்பாட்டைப் புதுப்பிக்கவும்.",
+    "xpToNextStar": "அடுத்த நட்சத்திரத்திற்கு {xp} / {threshold} XP",
+    "canDoCompletedActivities": "முடிக்கப்பட்ட செயல்பாடுகள் ({num})",
+    "canDoIncludedIn": "இதில் சேர்க்கப்பட்டுள்ளது",
+    "courseItinerary": "பயணத்திட்டம்",
+    "changeCoursePlan": "பாடத்திட்டத்தை மாற்று",
+    "changeCoursePlanConfirmTitle": "பாடத்திட்டத்தை மாற்றவா?",
+    "changeCoursePlanConfirmMessage": "மாணவர்கள் இந்தப் பாடத்தில் சேர்ந்துள்ளனர், மேலும் அதில் ஏற்கனவே முன்னேற்றம் அடைந்திருக்கலாம். திட்டத்தை மாற்றுவது அவர்கள் செய்து வரும் {canDos} ஐ மாற்றும்.",
+    "editCurriculumInDashboard": "நீங்கள் ஒரு கல்வியாளரா? உங்கள் பாடத்திட்டத்தை {dashboard} இல் திருத்தலாம்.",
+    "xpKindGoals": "தொடர்பு இலக்குகள்",
+    "xpKindTextMessaging": "உரைச் செய்தியிடல்",
+    "xpKindVoiceMessages": "குரல் செய்திகள்",
+    "xpKindCalls": "குரல்/வீடியோ அழைப்புகள்",
+    "xpKindPracticeExercises": "பயிற்சிப் பயிற்சிகள்",
+    "openCanDoPage": "{canDo} பக்கத்தைத் திறக்கவும்"
 }

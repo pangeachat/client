@@ -1224,7 +1224,7 @@
     "selectAll": "全選",
     "deselectAll": "取消全選",
     "@@locale": "yue",
-    "@@last_modified": "2026-12-29 12:25:23.085610",
+    "@@last_modified": "2026-12-29 15:26:58.416598",
     "@ignoreUser": {
         "type": "String",
         "placeholders": {}
@@ -11048,5 +11048,19 @@
     "welcomeSlideOfCount": "第 {index} 頁，共 {count} 頁",
     "welcomePauseSlides": "暫停幻燈片",
     "welcomePlaySlides": "播放幻燈片",
-    "courseCanDoListNewerFormat": "此課程嘅{canDo}列表係用新版本嘅應用程式儲存嘅。請更新應用程式以查看。"
+    "courseCanDoListNewerFormat": "此課程嘅{canDo}列表係用新版本嘅應用程式儲存嘅。請更新應用程式以查看。",
+    "xpToNextStar": "距離下一粒星仲有 {xp} / {threshold} 經驗值",
+    "canDoCompletedActivities": "已完成嘅活動 ({num})",
+    "canDoIncludedIn": "包括喺",
+    "courseItinerary": "行程",
+    "changeCoursePlan": "更改課程計劃",
+    "changeCoursePlanConfirmTitle": "更改課程計劃？",
+    "changeCoursePlanConfirmMessage": "學生已經加入咗呢個課程，可能已經有進度。更改計劃會取代佢哋正在學習嘅 {canDos}。",
+    "editCurriculumInDashboard": "你係咪教育工作者？你可以在 {dashboard} 中編輯你的課程。",
+    "xpKindGoals": "溝通目標",
+    "xpKindTextMessaging": "文字訊息",
+    "xpKindVoiceMessages": "語音訊息",
+    "xpKindCalls": "語音/視像通話",
+    "xpKindPracticeExercises": "練習",
+    "openCanDoPage": "打開 {canDo} 頁面"
 }

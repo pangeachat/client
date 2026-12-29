@@ -1,6 +1,6 @@
 {
     "@@locale": "ne",
-    "@@last_modified": "2026-12-29 12:25:12.386673",
+    "@@last_modified": "2026-12-29 15:26:49.337491",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड दोहोर्याउनुहोस्",
     "notAnImage": "छवि फाइल होइन।",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "{count} मध्ये स्लाइड {index}",
     "welcomePauseSlides": "स्लाइडहरू रोक्नुहोस्",
     "welcomePlaySlides": "स्लाइडहरू प्ले गर्नुहोस्",
-    "courseCanDoListNewerFormat": "यो कोर्सको {canDo} सूची एपको नयाँ संस्करणमा सेभ गरिएको थियो। यसलाई हेर्नको लागि एप अपडेट गर्नुहोस्।"
+    "courseCanDoListNewerFormat": "यो कोर्सको {canDo} सूची एपको नयाँ संस्करणमा सेभ गरिएको थियो। यसलाई हेर्नको लागि एप अपडेट गर्नुहोस्।",
+    "xpToNextStar": "अर्को ताराका लागि {xp} / {threshold} XP",
+    "canDoCompletedActivities": "पूरा भएका गतिविधिहरू ({num})",
+    "canDoIncludedIn": "समावेश गरिएको",
+    "courseItinerary": "यात्रा कार्यक्रम",
+    "changeCoursePlan": "पाठ्यक्रम योजना परिवर्तन गर्नुहोस्",
+    "changeCoursePlanConfirmTitle": "पाठ्यक्रम योजना परिवर्तन गर्ने?",
+    "changeCoursePlanConfirmMessage": "विद्यार्थीहरू यस पाठ्यक्रममा सामेल भइसकेका छन् र यसमा पहिले नै प्रगति गरिसकेका हुन सक्छन्। योजना परिवर्तन गर्दा उनीहरूले काम गरिरहेका {canDos} प्रतिस्थापन हुन्छन्।",
+    "editCurriculumInDashboard": "के तपाईं शिक्षक हुनुहुन्छ? तपाईंले आफ्नो पाठ्यक्रमको पाठ्यक्रम {dashboard} मा सम्पादन गर्न सक्नुहुन्छ।",
+    "xpKindGoals": "संवादात्मक लक्ष्यहरू",
+    "xpKindTextMessaging": "पाठ सन्देश",
+    "xpKindVoiceMessages": "भ्वाइस सन्देशहरू",
+    "xpKindCalls": "भ्वाइस/भिडियो कलहरू",
+    "xpKindPracticeExercises": "अभ्यास अभ्यासहरू",
+    "openCanDoPage": "{canDo} पृष्ठ खोल्नुहोस्"
 }

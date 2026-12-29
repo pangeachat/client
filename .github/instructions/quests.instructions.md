@@ -18,6 +18,7 @@ How a learner's progress through a course's Can-Dos is shown. The org [Can-Do pr
 
 - The analytics bar counts the learner's stars in their current language. The count shimmers until known, because a zero would read as no progress.
 - In a course, a Can-Do shows progress toward the XP the course asks for. No activity has a star.
+- On the learner's own Can-Dos page, a Can-Do shows progress toward its next star and is never marked complete, because the same Can-Do can be in several courses.
 - A **goal diamond** marks one activity goal: outlined while open, gold once earned.
 - Diamonds show while a learner plays, in the session's goal header and the start page's role cards. Anywhere else, a session or an activity shows the XP it earned and counts no goals. Goals are suggested, like the target vocab, so a session that leaves some open is not a failed one, and a best-session diamond count undersold a replayed activity.
 
@@ -28,12 +29,12 @@ How a learner's progress through a course's Can-Dos is shown. The org [Can-Do pr
 ## A Can-Do's XP
 
 - One total means a Can-Do shows the same XP on the course page, the Can-Dos page and the profile.
-- A Can-Do's XP is shown in two parts, Conversation (messages, calls and goals) and Practice. Its detail page also splits it by skill and says how much came from goals.
+- A Can-Do's XP is shown in two parts, Conversation (messages, calls and goals) and Practice.
 
 ## Progress in another language
 
-- XP is kept per target language, so progress shows only for content in the language the learner is learning now. A session counts when it is in that language. A course with no language recorded counts.
-- A course in another language shows "Switch to {language}" in place of its progress. Its details and Practice first offer [the switch](language-switching.instructions.md#where-a-switch-is-offered), then carry on.
+- XP is kept per target language, so XP is earned only for content in the language the learner is learning now. A session counts when it is in that language. A course with no language recorded counts.
+- A course in another language shows the progress last saved for it, so a learner sees their course progress without switching language. Its details and Practice first offer [the switch](language-switching.instructions.md#where-a-switch-is-offered), then carry on.
 - A course in the learner's base language cannot be switched to: it says so and shows no Practice.
 - A course's admin can move it to a plan in another language until a student joins. After that, Change course offers plans in the course's own language, because the students' progress in the course would no longer show on most of its pages.
 

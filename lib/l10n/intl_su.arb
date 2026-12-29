@@ -1,6 +1,6 @@
 {
     "@@locale": "su",
-    "@@last_modified": "2026-12-29 12:25:14.429529",
+    "@@last_modified": "2026-12-29 15:26:54.738114",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Balikan deui sandi",
     "notAnImage": "Sanés file gambar.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Slide {index} tina {count}",
     "welcomePauseSlides": "Reureuhkeun slide",
     "welcomePlaySlides": "Putar slide",
-    "courseCanDoListNewerFormat": "Daptar {canDo} kursus ieu disimpen ku vérsi aplikasi nu leuwih anyar. Apdet aplikasi pikeun ningali éta."
+    "courseCanDoListNewerFormat": "Daptar {canDo} kursus ieu disimpen ku vérsi aplikasi nu leuwih anyar. Apdet aplikasi pikeun ningali éta.",
+    "xpToNextStar": "{xp} / {threshold} XP ka béntang salajengna",
+    "canDoCompletedActivities": "Kagiatan réngsé ({num})",
+    "canDoIncludedIn": "Kaasup kana",
+    "courseItinerary": "Rarancang",
+    "changeCoursePlan": "Robah rarancang kursus",
+    "changeCoursePlanConfirmTitle": "Robah rarancang kursus?",
+    "changeCoursePlanConfirmMessage": "Murid-murid parantos ngiringan kursus ieu sareng panginten parantos gaduh kamajuan di jerona. Ngaganti rarancang ngagentos {canDos} anu nuju dikerjakeun.",
+    "editCurriculumInDashboard": "Naha anjeun pendidik? Anjeun tiasa ngédit kurikulum kursus anjeun dina {dashboard}.",
+    "xpKindGoals": "Tujuan komunikatif",
+    "xpKindTextMessaging": "Pesen téks",
+    "xpKindVoiceMessages": "Pesen sora",
+    "xpKindCalls": "Telepon sora/video",
+    "xpKindPracticeExercises": "Latihan prakték",
+    "openCanDoPage": "Buka halaman {canDo}"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "az",
-    "@@last_modified": "2026-12-29 12:25:06.996474",
+    "@@last_modified": "2026-12-29 15:26:35.905160",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Şifrəni təkrarlayın",
     "notAnImage": "Şəkil faylı deyil.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "{count} slayddan {index}. slayd",
     "welcomePauseSlides": "Slaydları dayandırın",
     "welcomePlaySlides": "Slaydları oynatın",
-    "courseCanDoListNewerFormat": "Bu kursun {canDo} siyahısı tətbiqin daha yeni versiyası ilə yadda saxlanılıb. Onu görmək üçün tətbiqi yeniləyin."
+    "courseCanDoListNewerFormat": "Bu kursun {canDo} siyahısı tətbiqin daha yeni versiyası ilə yadda saxlanılıb. Onu görmək üçün tətbiqi yeniləyin.",
+    "xpToNextStar": "Növbəti ulduza qədər {xp} / {threshold} XP",
+    "canDoCompletedActivities": "Tamamlanmış fəaliyyətlər ({num})",
+    "canDoIncludedIn": "Daxildir",
+    "courseItinerary": "Marşrut",
+    "changeCoursePlan": "Kurs planını dəyişdirin",
+    "changeCoursePlanConfirmTitle": "Kurs planını dəyişdirirsiniz?",
+    "changeCoursePlanConfirmMessage": "Tələbələr bu kursa qoşulublar və artıq irəliləyiş əldə edə bilərlər. Planı dəyişdirmək, onların üzərində işlədiyi {canDos} yerini dəyişdirir.",
+    "editCurriculumInDashboard": "Siz pedaqoqsunuz? Kurs proqramınızı {dashboard} hissəsində redaktə edə bilərsiniz.",
+    "xpKindGoals": "Kommunikativ məqsədlər",
+    "xpKindTextMessaging": "Mətn mesajları",
+    "xpKindVoiceMessages": "Səsli mesajlar",
+    "xpKindCalls": "Səsli/video zənglər",
+    "xpKindPracticeExercises": "Təcrübə tapşırıqları",
+    "openCanDoPage": "{canDo} səhifəsini açın"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-29 12:25:08.237333",
+    "@@last_modified": "2026-12-29 15:26:39.440510",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10094,5 +10094,19 @@
     "welcomeSlideOfCount": "Slaid {index} / {count}",
     "welcomePauseSlides": "Peata slaidid",
     "welcomePlaySlides": "Esita slaidid",
-    "courseCanDoListNewerFormat": "Selle kursuse {canDo} loend salvestati rakenduse uuema versiooniga. Uuendage rakendust, et seda näha."
+    "courseCanDoListNewerFormat": "Selle kursuse {canDo} loend salvestati rakenduse uuema versiooniga. Uuendage rakendust, et seda näha.",
+    "xpToNextStar": "{xp} / {threshold} XP järgmise tärnini",
+    "canDoCompletedActivities": "Lõpetatud tegevused ({num})",
+    "canDoIncludedIn": "Kuulub koosseisu",
+    "courseItinerary": "Marsruut",
+    "changeCoursePlan": "Muuda kursuseplaani",
+    "changeCoursePlanConfirmTitle": "Muuta kursuseplaani?",
+    "changeCoursePlanConfirmMessage": "Õpilased on selle kursusega liitunud ja neil võib selles juba edusamme olla. Plaani muutmine asendab {canDos}, millega nad tegelevad.",
+    "editCurriculumInDashboard": "Oled õpetaja? Saate oma kursuse õppekava muuta {dashboard}.",
+    "xpKindGoals": "Suhtluseesmärgid",
+    "xpKindTextMessaging": "Tekstsõnumid",
+    "xpKindVoiceMessages": "Häälsõnumid",
+    "xpKindCalls": "Kõned/videokõned",
+    "xpKindPracticeExercises": "Harjutused",
+    "openCanDoPage": "Ava {canDo} leht"
 }

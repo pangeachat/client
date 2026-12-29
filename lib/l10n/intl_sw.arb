@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-29 12:25:14.403878",
+    "@@last_modified": "2026-12-29 15:26:54.896824",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Slaidi {index} kati ya {count}",
     "welcomePauseSlides": "Sitisha slaidi",
     "welcomePlaySlides": "Cheza slaidi",
-    "courseCanDoListNewerFormat": "Orodha ya {canDo} ya kozi hii iliwekwa akiba na toleo jipya zaidi la programu. Sasisha programu ili kuiona."
+    "courseCanDoListNewerFormat": "Orodha ya {canDo} ya kozi hii iliwekwa akiba na toleo jipya zaidi la programu. Sasisha programu ili kuiona.",
+    "xpToNextStar": "{xp} / {threshold} XP hadi nyota inayofuata",
+    "canDoCompletedActivities": "Shughuli zilizokamilishwa ({num})",
+    "canDoIncludedIn": "Imejumuishwa katika",
+    "courseItinerary": "Ratiba",
+    "changeCoursePlan": "Badilisha mpango wa kozi",
+    "changeCoursePlanConfirmTitle": "Badilisha mpango wa kozi?",
+    "changeCoursePlanConfirmMessage": "Wanafunzi wamejiunga na kozi hii na huenda tayari wana maendeleo ndani yake. Kubadilisha mpango kunabadilisha {canDos} wanazofanyia kazi.",
+    "editCurriculumInDashboard": "Je, wewe ni mwalimu? Unaweza kuhariri mtaala wa kozi yako katika {dashboard}.",
+    "xpKindGoals": "Malengo ya mawasiliano",
+    "xpKindTextMessaging": "Ujumbe wa maandishi",
+    "xpKindVoiceMessages": "Ujumbe wa sauti",
+    "xpKindCalls": "Simu za sauti/video",
+    "xpKindPracticeExercises": "Mazoezi ya kufanya",
+    "openCanDoPage": "Fungua ukurasa wa {canDo}"
 }

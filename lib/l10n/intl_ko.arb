@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:10.497091",
+    "@@last_modified": "2026-12-29 15:26:44.921112",
     "about": "소개",
     "@about": {
         "type": "String",
@@ -10290,5 +10290,19 @@
     "welcomeSlideOfCount": "{count}개 중 {index}번째 슬라이드",
     "welcomePauseSlides": "슬라이드 일시정지",
     "welcomePlaySlides": "슬라이드 재생",
-    "courseCanDoListNewerFormat": "이 코스의 {canDo} 목록은 최신 버전의 앱으로 저장되었습니다. 앱을 업데이트하여 확인하세요."
+    "courseCanDoListNewerFormat": "이 코스의 {canDo} 목록은 최신 버전의 앱으로 저장되었습니다. 앱을 업데이트하여 확인하세요.",
+    "xpToNextStar": "다음 스타까지 {xp} / {threshold} XP",
+    "canDoCompletedActivities": "완료된 활동 ({num})",
+    "canDoIncludedIn": "포함된 항목",
+    "courseItinerary": "일정",
+    "changeCoursePlan": "코스 계획 변경",
+    "changeCoursePlanConfirmTitle": "코스 계획을 변경하시겠습니까?",
+    "changeCoursePlanConfirmMessage": "학생들이 이 코스에 참여했으며 이미 진행 중일 수 있습니다. 계획을 변경하면 학생들이 진행 중인 {canDos}가 대체됩니다.",
+    "editCurriculumInDashboard": "교육자이신가요? {dashboard}에서 코스 커리큘럼을 편집할 수 있습니다.",
+    "xpKindGoals": "의사소통 목표",
+    "xpKindTextMessaging": "문자 메시지",
+    "xpKindVoiceMessages": "음성 메시지",
+    "xpKindCalls": "음성/영상 통화",
+    "xpKindPracticeExercises": "연습 문제",
+    "openCanDoPage": "{canDo} 페이지 열기"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "bg",
-    "@@last_modified": "2026-12-29 12:25:06.882890",
+    "@@last_modified": "2026-12-29 15:26:35.462022",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Повторете паролата",
     "notAnImage": "Не е файл с изображение.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Слайд {index} от {count}",
     "welcomePauseSlides": "Пауза на слайдовете",
     "welcomePlaySlides": "Пусни слайдовете",
-    "courseCanDoListNewerFormat": "Списъкът {canDo} на този курс е запазен с по-нова версия на приложението. Актуализирайте приложението, за да го видите."
+    "courseCanDoListNewerFormat": "Списъкът {canDo} на този курс е запазен с по-нова версия на приложението. Актуализирайте приложението, за да го видите.",
+    "xpToNextStar": "{xp} / {threshold} XP до следваща звезда",
+    "canDoCompletedActivities": "Изпълнени дейности ({num})",
+    "canDoIncludedIn": "Включено в",
+    "courseItinerary": "Маршрут",
+    "changeCoursePlan": "Промяна на плана на курса",
+    "changeCoursePlanConfirmTitle": "Да се промени ли планът на курса?",
+    "changeCoursePlanConfirmMessage": "Студентите са се присъединили към този курс и може вече да имат напредък в него. Промяната на плана заменя {canDos}, по които работят.",
+    "editCurriculumInDashboard": "Преподавател ли сте? Можете да редактирате учебната програма на курса си в {dashboard}.",
+    "xpKindGoals": "Комуникативни цели",
+    "xpKindTextMessaging": "Текстови съобщения",
+    "xpKindVoiceMessages": "Гласови съобщения",
+    "xpKindCalls": "Гласови/видео разговори",
+    "xpKindPracticeExercises": "Упражнения за практика",
+    "openCanDoPage": "Отваряне на страницата {canDo}"
 }

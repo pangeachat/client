@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-29 12:25:08.728869",
+    "@@last_modified": "2026-12-29 15:26:40.126013",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10097,5 +10097,19 @@
     "welcomeSlideOfCount": "Diapositiva {index} de {count}",
     "welcomePauseSlides": "Deter diapositivas",
     "welcomePlaySlides": "Reproducir diapositivas",
-    "courseCanDoListNewerFormat": "A lista de {canDo} deste curso gardouse cunha versión máis recente da aplicación. Actualiza a aplicación para vela."
+    "courseCanDoListNewerFormat": "A lista de {canDo} deste curso gardouse cunha versión máis recente da aplicación. Actualiza a aplicación para vela.",
+    "xpToNextStar": "{xp} / {threshold} XP para a seguinte estrela",
+    "canDoCompletedActivities": "Actividades completadas ({num})",
+    "canDoIncludedIn": "Incluído en",
+    "courseItinerary": "Itinerario",
+    "changeCoursePlan": "Cambiar plan do curso",
+    "changeCoursePlanConfirmTitle": "Cambiar plan do curso?",
+    "changeCoursePlanConfirmMessage": "Os estudantes uníronse a este curso e xa poden ter progreso nel. Cambiar o plan substitúe os {canDos} nos que están a traballar.",
+    "editCurriculumInDashboard": "Es educador? Podes editar o currículo do teu curso en {dashboard}.",
+    "xpKindGoals": "Obxectivos comunicativos",
+    "xpKindTextMessaging": "Mensaxería de texto",
+    "xpKindVoiceMessages": "Mensaxes de voz",
+    "xpKindCalls": "Chamadas de voz/vídeo",
+    "xpKindPracticeExercises": "Exercicios de práctica",
+    "openCanDoPage": "Abrir páxina de {canDo}"
 }

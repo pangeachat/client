@@ -1,6 +1,6 @@
 {
     "@@locale": "cy",
-    "@@last_modified": "2026-12-29 12:25:07.913244",
+    "@@last_modified": "2026-12-29 15:26:38.009451",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ailadrodd cyfrinair",
     "notAnImage": "Nid yw'n ffeil ddelwedd.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Sleid {index} o {count}",
     "welcomePauseSlides": "Saib sleidiau",
     "welcomePlaySlides": "Chwarae sleidiau",
-    "courseCanDoListNewerFormat": "Cadwyd rhestr {canDo} y cwrs hwn gyda fersiwn mwy newydd o'r ap. Diweddarwch yr ap i'w gweld."
+    "courseCanDoListNewerFormat": "Cadwyd rhestr {canDo} y cwrs hwn gyda fersiwn mwy newydd o'r ap. Diweddarwch yr ap i'w gweld.",
+    "xpToNextStar": "{xp} / {threshold} XP i'r seren nesaf",
+    "canDoCompletedActivities": "Gweithgareddau cwblhawyd ({num})",
+    "canDoIncludedIn": "Cynhwysir yn",
+    "courseItinerary": "Amserlen",
+    "changeCoursePlan": "Newid cynllun cwrs",
+    "changeCoursePlanConfirmTitle": "Newid cynllun cwrs?",
+    "changeCoursePlanConfirmMessage": "Mae myfyrwyr wedi ymuno â'r cwrs hwn ac efallai bod ganddynt gynnydd eisoes ynddo. Mae newid y cynllun yn disodli'r {canDos} y maent yn gweithio drwyddynt.",
+    "editCurriculumInDashboard": "Ydych chi'n addysgwr? Gallwch olygu cwricwlwm eich cwrs yn {dashboard}.",
+    "xpKindGoals": "Nodau cyfathrebol",
+    "xpKindTextMessaging": "Negeseuon testun",
+    "xpKindVoiceMessages": "Negeseuon llais",
+    "xpKindCalls": "Galwadau llais/fideo",
+    "xpKindPracticeExercises": "Ymarferion ymarfer",
+    "openCanDoPage": "Agor tudalen {canDo}"
 }

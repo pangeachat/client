@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-29 12:25:14.013168",
+    "@@last_modified": "2026-12-29 15:26:53.638581",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Siraidhi {index} pa {count}",
     "welcomePauseSlides": "Misa masiraidhi",
     "welcomePlaySlides": "Ridza masiraidhi",
-    "courseCanDoListNewerFormat": "Rondedzero ye {canDo} yechikamu ichi yakachengetwa neshanduro itsva yeapp. Gadziridza app kuti uione."
+    "courseCanDoListNewerFormat": "Rondedzero ye {canDo} yechikamu ichi yakachengetwa neshanduro itsva yeapp. Gadziridza app kuti uione.",
+    "xpToNextStar": "{xp} / {threshold} XP kusvika kune nyeredzi inotevera",
+    "canDoCompletedActivities": "Zviitiko zvapera ({num})",
+    "canDoIncludedIn": "Zvinosanganisirwa mu",
+    "courseItinerary": "Nzira yekufamba nayo",
+    "changeCoursePlan": "Chinja hurongwa hwezvidzidzo",
+    "changeCoursePlanConfirmTitle": "Kuchinja hurongwa hwezvidzidzo?",
+    "changeCoursePlanConfirmMessage": "Vadzidzi vabatana nedzidzo iyi uye vanogona kunge vakatofambira mberi mairi. Kuchinja hurongwa kunotsiva ma{canDos} avari kushanda nawo.",
+    "editCurriculumInDashboard": "Uri mudzidzisi here? Unogona kugadzirisa zvidzidzo zvako mu{dashboard}.",
+    "xpKindGoals": "Zvinangwa zvekunzwanana",
+    "xpKindTextMessaging": "Mameseji",
+    "xpKindVoiceMessages": "Mameseji ezwi",
+    "xpKindCalls": "Kufona/kufona kwevhidhiyo",
+    "xpKindPracticeExercises": "Zviitwa zvekuita",
+    "openCanDoPage": "Vhura peji re{canDo}"
 }

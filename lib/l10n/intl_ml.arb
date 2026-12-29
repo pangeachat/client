@@ -1,6 +1,6 @@
 {
     "@@locale": "ml",
-    "@@last_modified": "2026-12-29 12:25:11.735179",
+    "@@last_modified": "2026-12-29 15:26:47.637807",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "പാസ്‌വേഡ് ആവർത്തിക്കുക",
     "notAnImage": "ഒരു ചിത്ര ഫയൽ അല്ല.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "{count} എണ്ണത്തിൽ {index} സ്ലൈഡ്",
     "welcomePauseSlides": "സ്ലൈഡുകൾ നിർത്തുക",
     "welcomePlaySlides": "സ്ലൈഡുകൾ പ്ലേ ചെയ്യുക",
-    "courseCanDoListNewerFormat": "ഈ കോഴ്‌സിന്റെ {canDo} ലിസ്റ്റ് ആപ്പിന്റെ പുതിയ പതിപ്പിലാണ് സേവ് ചെയ്തിരിക്കുന്നത്. ഇത് കാണുന്നതിന് ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക."
+    "courseCanDoListNewerFormat": "ഈ കോഴ്‌സിന്റെ {canDo} ലിസ്റ്റ് ആപ്പിന്റെ പുതിയ പതിപ്പിലാണ് സേവ് ചെയ്തിരിക്കുന്നത്. ഇത് കാണുന്നതിന് ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക.",
+    "xpToNextStar": "അടുത്ത സ്റ്റാറിലേക്ക് {xp} / {threshold} XP",
+    "canDoCompletedActivities": "പൂർത്തിയാക്കിയ പ്രവർത്തനങ്ങൾ ({num})",
+    "canDoIncludedIn": "ഇതിൽ ഉൾപ്പെടുത്തിയിരിക്കുന്നു",
+    "courseItinerary": "യാത്രാവിവരണം",
+    "changeCoursePlan": "കോഴ്‌സ് പ്ലാൻ മാറ്റുക",
+    "changeCoursePlanConfirmTitle": "കോഴ്‌സ് പ്ലാൻ മാറ്റണോ?",
+    "changeCoursePlanConfirmMessage": "വിദ്യാർത്ഥികൾ ഈ കോഴ്‌സിൽ ചേർന്നിട്ടുണ്ട്, അവർക്ക് ഇതിനകം പുരോഗതി ഉണ്ടായിരിക്കാം. പ്ലാൻ മാറ്റുന്നത് അവർ പഠിച്ചുകൊണ്ടിരിക്കുന്ന {canDos} മാറ്റിസ്ഥാപിക്കും.",
+    "editCurriculumInDashboard": "നിങ്ങൾ ഒരു അധ്യാപകനാണോ? നിങ്ങളുടെ കോഴ്‌സ് പാഠ്യപദ്ധതി {dashboard} എന്നതിൽ എഡിറ്റ് ചെയ്യാം.",
+    "xpKindGoals": "ആശയവിനിമയ ലക്ഷ്യങ്ങൾ",
+    "xpKindTextMessaging": "ടെക്സ്റ്റ് മെസ്സേജിംഗ്",
+    "xpKindVoiceMessages": "വോയിസ് മെസ്സേജുകൾ",
+    "xpKindCalls": "വോയിസ്/വീഡിയോ കോളുകൾ",
+    "xpKindPracticeExercises": "പരിശീലന വ്യായാമങ്ങൾ",
+    "openCanDoPage": "{canDo} പേജ് തുറക്കുക"
 }

@@ -358,15 +358,6 @@ class QuestObjectivesLoader {
     final anchor = anchorMissionId;
     if (anchor == null) {
       if (hasResolvedProgress) return null;
-      // With saved progress for a course in another language, the first
-      // Can-Do it leaves unfinished.
-      if (_storedRecord != null) {
-        for (final group in groups) {
-          if (!(_storedProgress(group.objective.id)?.satisfied ?? false)) {
-            return group;
-          }
-        }
-      }
       return groups[CourseLoOutline.openingIndexWithoutProgress([
         for (final group in groups) group.pacing?.dueAt,
       ], DateTime.now())];
@@ -426,10 +417,15 @@ class QuestObjectivesLoader {
     final record = _storedRecord;
     final entry = record?.canDos[missionId];
     if (record == null || entry == null) return null;
+    final courseId = _courseId;
+    final course = courseId == null ? null : client.getRoomById(courseId);
     return MissionProgress(
       breakdown: entry.breakdown,
       recordedBest: entry.bestXp ?? 0,
-      threshold: record.xpToComplete,
+      // What the course asks for now, not what it asked when the record was
+      // saved: a teacher's new number decides completion again.
+      threshold: course?.xpToCompleteMission ?? record.xpToComplete,
+      saved: true,
     );
   }
 

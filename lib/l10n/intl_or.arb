@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-29 12:25:12.941547",
+    "@@last_modified": "2026-12-29 15:26:51.242111",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "{count} ମଧ୍ୟରୁ {index} ସ୍ଲାଇଡ୍",
     "welcomePauseSlides": "ସ୍ଲାଇଡ୍‌ଗୁଡ଼ିକୁ ରୋକନ୍ତୁ",
     "welcomePlaySlides": "ସ୍ଲାଇଡ୍‌ଗୁଡ଼ିକୁ ଚଲାନ୍ତୁ",
-    "courseCanDoListNewerFormat": "ଏହି କୋର୍ସର {canDo} ତାଲିକା ଆପ୍‌ର ଏକ ନୂତନ ସଂସ୍କରଣ ସହିତ ସେଭ୍ କରାଯାଇଥିଲା। ଏହାକୁ ଦେଖିବା ପାଇଁ ଆପ୍ ଅପଡେଟ୍ କରନ୍ତୁ।"
+    "courseCanDoListNewerFormat": "ଏହି କୋର୍ସର {canDo} ତାଲିକା ଆପ୍‌ର ଏକ ନୂତନ ସଂସ୍କରଣ ସହିତ ସେଭ୍ କରାଯାଇଥିଲା। ଏହାକୁ ଦେଖିବା ପାଇଁ ଆପ୍ ଅପଡେଟ୍ କରନ୍ତୁ।",
+    "xpToNextStar": "ପରବର୍ତ୍ତୀ ଷ୍ଟାର୍ ପାଇଁ {xp} / {threshold} XP",
+    "canDoCompletedActivities": "ସମାପ୍ତ କାର୍ଯ୍ୟକଳାପ ({num})",
+    "canDoIncludedIn": "ଏଥିରେ ଅନ୍ତର୍ଭୁକ୍ତ",
+    "courseItinerary": "ଯାତ୍ରାସୂଚୀ",
+    "changeCoursePlan": "କୋର୍ସ ଯୋଜନା ପରିବର୍ତ୍ତନ କରନ୍ତୁ",
+    "changeCoursePlanConfirmTitle": "କୋର୍ସ ଯୋଜନା ପରିବର୍ତ୍ତନ କରିବେ କି?",
+    "changeCoursePlanConfirmMessage": "ଛାତ୍ରମାନେ ଏହି କୋର୍ସରେ ଯୋଗ ଦେଇଛନ୍ତି ଏବଂ ଏଥିରେ ସେମାନଙ୍କର ଅଗ୍ରଗତି ହୋଇପାରେ। ଯୋଜନା ପରିବର୍ତ୍ତନ କରିବା ଦ୍ୱାରା ସେମାନେ କରୁଥିବା {canDos} ବଦଳିଯିବ।",
+    "editCurriculumInDashboard": "ଆପଣ ଜଣେ ଶିକ୍ଷାବିତ୍ କି? ଆପଣ {dashboard} ରେ ଆପଣଙ୍କ କୋର୍ସ ପାଠ୍ୟକ୍ରମ ସମ୍ପାଦନା କରିପାରିବେ।",
+    "xpKindGoals": "ଯୋଗାଯୋଗ ଲକ୍ଷ୍ୟ",
+    "xpKindTextMessaging": "ଟେକ୍ସଟ୍ ମେସେଜିଂ",
+    "xpKindVoiceMessages": "ଭଏସ୍ ମେସେଜ୍",
+    "xpKindCalls": "ଭଏସ୍/ଭିଡିଓ କଲ୍",
+    "xpKindPracticeExercises": "ଅଭ୍ୟାସ ଅଭ୍ୟାସ",
+    "openCanDoPage": "{canDo} ପୃଷ୍ଠା ଖୋଲନ୍ତୁ"
 }

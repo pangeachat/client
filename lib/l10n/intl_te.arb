@@ -1286,7 +1286,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-29 12:25:14.521803",
+    "@@last_modified": "2026-12-29 15:26:55.165444",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -11041,5 +11041,19 @@
     "welcomeSlideOfCount": "{count}లో {index}వ స్లయిడ్",
     "welcomePauseSlides": "స్లయిడ్‌లను పాజ్ చేయండి",
     "welcomePlaySlides": "స్లయిడ్‌లను ప్లే చేయండి",
-    "courseCanDoListNewerFormat": "ఈ కోర్సు యొక్క {canDo} జాబితా యాప్ యొక్క కొత్త వెర్షన్‌తో సేవ్ చేయబడింది. దాన్ని చూడటానికి యాప్‌ను అప్‌డేట్ చేయండి."
+    "courseCanDoListNewerFormat": "ఈ కోర్సు యొక్క {canDo} జాబితా యాప్ యొక్క కొత్త వెర్షన్‌తో సేవ్ చేయబడింది. దాన్ని చూడటానికి యాప్‌ను అప్‌డేట్ చేయండి.",
+    "xpToNextStar": "తదుపరి నక్షత్రానికి {xp} / {threshold} XP",
+    "canDoCompletedActivities": "పూర్తయిన కార్యకలాపాలు ({num})",
+    "canDoIncludedIn": "దీనిలో చేర్చబడింది",
+    "courseItinerary": "ప్రయాణ ప్రణాళిక",
+    "changeCoursePlan": "కోర్సు ప్రణాళికను మార్చండి",
+    "changeCoursePlanConfirmTitle": "కోర్సు ప్రణాళికను మార్చాలా?",
+    "changeCoursePlanConfirmMessage": "విద్యార్థులు ఈ కోర్సులో చేరారు మరియు ఇప్పటికే దానిలో పురోగతిని కలిగి ఉండవచ్చు. ప్రణాళికను మార్చడం వలన వారు చేస్తున్న {canDos} స్థానంలో కొత్తవి వస్తాయి.",
+    "editCurriculumInDashboard": "మీరు విద్యావేత్తనా? మీరు మీ కోర్సు పాఠ్యప్రణాళికను {dashboard}లో సవరించవచ్చు.",
+    "xpKindGoals": "కమ్యూనికేటివ్ లక్ష్యాలు",
+    "xpKindTextMessaging": "వచన సందేశం",
+    "xpKindVoiceMessages": "వాయిస్ సందేశాలు",
+    "xpKindCalls": "వాయిస్/వీడియో కాల్స్",
+    "xpKindPracticeExercises": "అభ్యాస వ్యాయామాలు",
+    "openCanDoPage": "{canDo} పేజీని తెరవండి"
 }

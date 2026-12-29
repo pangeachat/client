@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-29 12:25:14.764771",
+    "@@last_modified": "2026-12-29 15:26:56.794416",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10097,5 +10097,19 @@
     "welcomeSlideOfCount": "Слайд {index} з {count}",
     "welcomePauseSlides": "Призупинити слайди",
     "welcomePlaySlides": "Відтворити слайди",
-    "courseCanDoListNewerFormat": "Список {canDo} цього курсу було збережено в новішій версії програми. Оновіть програму, щоб переглянути його."
+    "courseCanDoListNewerFormat": "Список {canDo} цього курсу було збережено в новішій версії програми. Оновіть програму, щоб переглянути його.",
+    "xpToNextStar": "{xp} / {threshold} XP до наступної зірки",
+    "canDoCompletedActivities": "Виконані завдання ({num})",
+    "canDoIncludedIn": "Входить до",
+    "courseItinerary": "Маршрут",
+    "changeCoursePlan": "Змінити план курсу",
+    "changeCoursePlanConfirmTitle": "Змінити план курсу?",
+    "changeCoursePlanConfirmMessage": "Студенти приєдналися до цього курсу і, можливо, вже досягли певного прогресу. Зміна плану замінить {canDos}, над якими вони працюють.",
+    "editCurriculumInDashboard": "Ви викладач? Ви можете редагувати навчальний план курсу на {dashboard}.",
+    "xpKindGoals": "Комунікативні цілі",
+    "xpKindTextMessaging": "Текстові повідомлення",
+    "xpKindVoiceMessages": "Голосові повідомлення",
+    "xpKindCalls": "Голосові/відеодзвінки",
+    "xpKindPracticeExercises": "Практичні вправи",
+    "openCanDoPage": "Відкрити сторінку {canDo}"
 }

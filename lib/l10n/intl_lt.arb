@@ -2925,7 +2925,7 @@
     "playWithAI": "Žaiskite su dirbtiniu intelektu dabar",
     "courseStartDesc": "Pangea botas pasiruošęs bet kada pradėti!\n\n...bet mokymasis yra geresnis su draugais!",
     "@@locale": "lt",
-    "@@last_modified": "2026-12-29 12:25:11.158158",
+    "@@last_modified": "2026-12-29 15:26:45.939386",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10872,5 +10872,19 @@
     "welcomeSlideOfCount": "Skaidrė {index} iš {count}",
     "welcomePauseSlides": "Pristabdyti skaidres",
     "welcomePlaySlides": "Paleisti skaidres",
-    "courseCanDoListNewerFormat": "Šio kurso {canDo} sąrašas buvo išsaugotas naudojant naujesnę programėlės versiją. Atnaujinkite programėlę, kad jį pamatytumėte."
+    "courseCanDoListNewerFormat": "Šio kurso {canDo} sąrašas buvo išsaugotas naudojant naujesnę programėlės versiją. Atnaujinkite programėlę, kad jį pamatytumėte.",
+    "xpToNextStar": "{xp} / {threshold} XP iki kitos žvaigždės",
+    "canDoCompletedActivities": "Užbaigtos veiklos ({num})",
+    "canDoIncludedIn": "Įtraukta į",
+    "courseItinerary": "Maršrutas",
+    "changeCoursePlan": "Keisti kurso planą",
+    "changeCoursePlanConfirmTitle": "Keisti kurso planą?",
+    "changeCoursePlanConfirmMessage": "Studentai prisijungė prie šio kurso ir jau gali būti pasiekę pažangos. Pakeitus planą, pakeičiami {canDos}, su kuriais jie dirba.",
+    "editCurriculumInDashboard": "Esate pedagogas? Galite redaguoti savo kurso mokymo programą {dashboard}.",
+    "xpKindGoals": "Komunikaciniai tikslai",
+    "xpKindTextMessaging": "Tekstiniai pranešimai",
+    "xpKindVoiceMessages": "Balso pranešimai",
+    "xpKindCalls": "Balso/vaizdo skambučiai",
+    "xpKindPracticeExercises": "Praktikos pratimai",
+    "openCanDoPage": "Atidaryti {canDo} puslapį"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ps",
-    "@@last_modified": "2026-12-29 12:25:13.056708",
+    "@@last_modified": "2026-12-29 15:26:51.470128",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورډ بیا ولیکئ",
     "notAnImage": "د عکس فایل نه دی.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "د {count} څخه {index} سلایډ",
     "welcomePauseSlides": "سلایډونه ودروئ",
     "welcomePlaySlides": "سلایډونه پلی کړئ",
-    "courseCanDoListNewerFormat": "د دې کورس {canDo} لیست د اپلیکیشن په نوې نسخه کې خوندي شوی دی. د لیدلو لپاره اپلیکیشن تازه کړئ."
+    "courseCanDoListNewerFormat": "د دې کورس {canDo} لیست د اپلیکیشن په نوې نسخه کې خوندي شوی دی. د لیدلو لپاره اپلیکیشن تازه کړئ.",
+    "xpToNextStar": "{xp} / {threshold} XP تر بل ستوري پورې",
+    "canDoCompletedActivities": "بشپړ شوي فعالیتونه ({num})",
+    "canDoIncludedIn": "په دې کې شامل دي",
+    "courseItinerary": "لړلیک",
+    "changeCoursePlan": "د کورس پلان بدل کړئ",
+    "changeCoursePlanConfirmTitle": "د کورس پلان بدل کړئ؟",
+    "changeCoursePlanConfirmMessage": "زده کوونکو په دې کورس کې ګډون کړی او ممکن لا دمخه یې پرمختګ کړی وي. د پلان بدلول هغه {canDos} بدلوي چې دوی یې کار کوي.",
+    "editCurriculumInDashboard": "ایا تاسو ښوونکی یاست؟ تاسو کولی شئ د خپل کورس نصاب په {dashboard} کې سم کړئ.",
+    "xpKindGoals": "ارتباطي موخې",
+    "xpKindTextMessaging": "متني پیغامونه",
+    "xpKindVoiceMessages": "غږیز پیغامونه",
+    "xpKindCalls": "غږیز/ویډیويي زنګونه",
+    "xpKindPracticeExercises": "تمرینونه",
+    "openCanDoPage": "{canDo} پاڼه پرانیزئ"
 }

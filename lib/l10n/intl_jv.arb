@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-29 12:25:10.552171",
+    "@@last_modified": "2026-12-29 15:26:43.746231",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Slide {index} saka {count}",
     "welcomePauseSlides": "Ngaso slide",
     "welcomePlaySlides": "Putar slide",
-    "courseCanDoListNewerFormat": "Dhaptar {canDo} kursus iki disimpen nganggo versi aplikasi sing luwih anyar. Nganyari aplikasi kanggo ndeleng."
+    "courseCanDoListNewerFormat": "Dhaptar {canDo} kursus iki disimpen nganggo versi aplikasi sing luwih anyar. Nganyari aplikasi kanggo ndeleng.",
+    "xpToNextStar": "{xp} / {threshold} XP menyang bintang sabanjuré",
+    "canDoCompletedActivities": "Aktivitas sing wis rampung ({num})",
+    "canDoIncludedIn": "Kalebu ing",
+    "courseItinerary": "Rencana perjalanan",
+    "changeCoursePlan": "Ganti rencana kursus",
+    "changeCoursePlanConfirmTitle": "Ganti rencana kursus?",
+    "changeCoursePlanConfirmMessage": "Siswa wis gabung kursus iki lan bisa uga wis duwe kemajuan ing kursus iki. Ngganti rencana bakal ngganti {canDos} sing lagi digarap.",
+    "editCurriculumInDashboard": "Apa sampeyan pendidik? Sampeyan bisa ngowahi kurikulum kursus ing {dashboard}.",
+    "xpKindGoals": "Tujuan komunikatif",
+    "xpKindTextMessaging": "Pesen teks",
+    "xpKindVoiceMessages": "Pesen swara",
+    "xpKindCalls": "Telpon swara/video",
+    "xpKindPracticeExercises": "Latihan praktik",
+    "openCanDoPage": "Bukak kaca {canDo}"
 }

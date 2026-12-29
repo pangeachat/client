@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-29 12:25:11.548734",
+    "@@last_modified": "2026-12-29 15:26:47.128844",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Sary {index} amin'ny {count}",
     "welcomePauseSlides": "Ajanony ny sary",
     "welcomePlaySlides": "Alefaso ny sary",
-    "courseCanDoListNewerFormat": "Voatahiry tamin'ny kinova vaovao kokoa an'ny fampiharana ity lisitry ny {canDo} an'ity taranja ity. Havaozy ny fampiharana hahitanao azy."
+    "courseCanDoListNewerFormat": "Voatahiry tamin'ny kinova vaovao kokoa an'ny fampiharana ity lisitry ny {canDo} an'ity taranja ity. Havaozy ny fampiharana hahitanao azy.",
+    "xpToNextStar": "{xp} / {threshold} XP mankany amin'ny kintana manaraka",
+    "canDoCompletedActivities": "Hetsika vita ({num})",
+    "canDoIncludedIn": "Tafiditra ao anatin'ny",
+    "courseItinerary": "Fandaharam-potoana",
+    "changeCoursePlan": "Hanova ny drafitry ny taranja",
+    "changeCoursePlanConfirmTitle": "Hanova ny drafitry ny taranja?",
+    "changeCoursePlanConfirmMessage": "Efa niditra tamin'ity taranja ity ny mpianatra ary mety efa nandroso tamin'izany. Ny fanovana ny drafitra dia manolo ny {canDos} izay iasany.",
+    "editCurriculumInDashboard": "Mpanabe ve ianao? Afaka manova ny fandaharam-pianaranao ao amin'ny {dashboard} ianao.",
+    "xpKindGoals": "Tanjona ara-pifandraisana",
+    "xpKindTextMessaging": "Fandefasana hafatra an-tsoratra",
+    "xpKindVoiceMessages": "Hafatra am-peo",
+    "xpKindCalls": "Antso am-peo/video",
+    "xpKindPracticeExercises": "Fanazaran-tena",
+    "openCanDoPage": "Sokafy ny pejy {canDo}"
 }

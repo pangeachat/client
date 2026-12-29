@@ -1,6 +1,6 @@
 {
     "@@locale": "yo",
-    "@@last_modified": "2026-12-29 12:25:15.805810",
+    "@@last_modified": "2026-12-29 15:27:00.117114",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Tun ọrọ igbaniwọle ṣe",
     "notAnImage": "Kii ṣe faili aworan.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Àtúnyẹ̀wò {index} nínú {count}",
     "welcomePauseSlides": "Dúró sí àwọn àtúnyẹ̀wò",
     "welcomePlaySlides": "Ṣiṣẹ́ àwọn àtúnyẹ̀wò",
-    "courseCanDoListNewerFormat": "A ti fi ẹ̀dà tuntun ti app náà fi gba àtòjọ {canDo} ti kọ́ọ̀sì yìí pamọ́. Ṣe ìgbéga app náà láti rí i."
+    "courseCanDoListNewerFormat": "A ti fi ẹ̀dà tuntun ti app náà fi gba àtòjọ {canDo} ti kọ́ọ̀sì yìí pamọ́. Ṣe ìgbéga app náà láti rí i.",
+    "xpToNextStar": "{xp} / {threshold} XP sí ìràwọ̀ tó kàn",
+    "canDoCompletedActivities": "Àwọn iṣẹ́ tó parí ({num})",
+    "canDoIncludedIn": "Tó wà nínú",
+    "courseItinerary": "Ìtòlẹ́sẹẹsẹ",
+    "changeCoursePlan": "Yí ètò ìkẹ́kọ̀ọ́ padà",
+    "changeCoursePlanConfirmTitle": "Ṣé o fẹ́ yí ètò ìkẹ́kọ̀ọ́ padà?",
+    "changeCoursePlanConfirmMessage": "Àwọn akẹ́kọ̀ọ́ ti darapọ̀ mọ́ ìkẹ́kọ̀ọ́ yìí, wọ́n sì ti lè ní ìlọsíwájú nínú rẹ̀. Yíyí ètò padà yóò rọ́pò àwọn {canDos} tí wọ́n ń kọ́.",
+    "editCurriculumInDashboard": "Ṣé olùkọ́ ni ọ́? O lè ṣàtúnṣe ètò ìkẹ́kọ̀ọ́ rẹ nínú {dashboard}.",
+    "xpKindGoals": "Àwọn àfojúsùn ìbánisọ̀rọ̀",
+    "xpKindTextMessaging": "Fífi ọ̀rọ̀ ránṣẹ́",
+    "xpKindVoiceMessages": "Àwọn ìránṣẹ́ ohùn",
+    "xpKindCalls": "Àwọn ìpe ohùn/fídíò",
+    "xpKindPracticeExercises": "Àwọn ìdánilẹ́kọ̀ọ́ ìdánilẹ́kọ̀ọ́",
+    "openCanDoPage": "Ṣí ojúewé {canDo}"
 }

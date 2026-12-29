@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-29 12:25:15.397196",
+    "@@last_modified": "2026-12-29 15:26:57.457184",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Isilayidi {index} se-{count}",
     "welcomePauseSlides": "Misa izilayidi",
     "welcomePlaySlides": "Dlala izilayidi",
-    "courseCanDoListNewerFormat": "Uluhlu lwe-{canDo} lwale khosi lugcinwe ngenguqulelo entsha yale app. Hlaziya i-app ukuze ulibone."
+    "courseCanDoListNewerFormat": "Uluhlu lwe-{canDo} lwale khosi lugcinwe ngenguqulelo entsha yale app. Hlaziya i-app ukuze ulibone.",
+    "xpToNextStar": "{xp} / {threshold} XP ukuya kwinqanaba elilandelayo",
+    "canDoCompletedActivities": "Imisebenzi egqityiweyo ({num})",
+    "canDoIncludedIn": "Ifakwe kwi",
+    "courseItinerary": "Ishedyuli yekhosi",
+    "changeCoursePlan": "Guqula isicwangciso sekhosi",
+    "changeCoursePlanConfirmTitle": "Guqula isicwangciso sekhosi?",
+    "changeCoursePlanConfirmMessage": "Abafundi bajoyine le khosi kwaye banokuba sele benenkqubela kuyo. Ukutshintsha isicwangciso kutshintsha ii-{canDos} abasebenza ngazo.",
+    "editCurriculumInDashboard": "Ungumfundisi? Ungahlela ikharityhulam yekhosi yakho kwi-{dashboard}.",
+    "xpKindGoals": "Iinjongo zonxibelelwano",
+    "xpKindTextMessaging": "Umyalezo obhaliweyo",
+    "xpKindVoiceMessages": "Imiyalezo yelizwi",
+    "xpKindCalls": "Iifowuni zelizwi/zevidiyo",
+    "xpKindPracticeExercises": "Imithambo yokuziqhelanisa",
+    "openCanDoPage": "Vula iphepha le-{canDo}"
 }

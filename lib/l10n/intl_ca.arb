@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:07.415223",
+    "@@last_modified": "2026-12-29 15:26:36.766250",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10224,5 +10224,19 @@
     "welcomeSlideOfCount": "Diapositiva {index} de {count}",
     "welcomePauseSlides": "Pausa les diapositives",
     "welcomePlaySlides": "Reprodueix les diapositives",
-    "courseCanDoListNewerFormat": "La llista de {canDo} d'aquest curs es va desar amb una versió més recent de l'aplicació. Actualitza l'aplicació per veure-la."
+    "courseCanDoListNewerFormat": "La llista de {canDo} d'aquest curs es va desar amb una versió més recent de l'aplicació. Actualitza l'aplicació per veure-la.",
+    "xpToNextStar": "{xp} / {threshold} XP per a la següent estrella",
+    "canDoCompletedActivities": "Activitats completades ({num})",
+    "canDoIncludedIn": "Inclòs a",
+    "courseItinerary": "Itinerari",
+    "changeCoursePlan": "Canvia el pla del curs",
+    "changeCoursePlanConfirmTitle": "Vols canviar el pla del curs?",
+    "changeCoursePlanConfirmMessage": "Els estudiants s'han unit a aquest curs i pot ser que ja hi hagin progressat. Canviar el pla substitueix els {canDos} en què estan treballant.",
+    "editCurriculumInDashboard": "Ets educador? Pots editar el pla d'estudis del teu curs a {dashboard}.",
+    "xpKindGoals": "Objectius comunicatius",
+    "xpKindTextMessaging": "Missatgeria de text",
+    "xpKindVoiceMessages": "Missatges de veu",
+    "xpKindCalls": "Trucades de veu/vídeo",
+    "xpKindPracticeExercises": "Exercicis de pràctica",
+    "openCanDoPage": "Obre la pàgina {canDo}"
 }

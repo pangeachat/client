@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-29 12:25:07.887835",
+    "@@last_modified": "2026-12-29 15:26:37.637437",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -10084,5 +10084,19 @@
     "welcomeSlideOfCount": "Folie {index} von {count}",
     "welcomePauseSlides": "Folien anhalten",
     "welcomePlaySlides": "Folien abspielen",
-    "courseCanDoListNewerFormat": "Die Liste „{canDo}“ dieses Kurses wurde mit einer neueren Version der App gespeichert. Aktualisiere die App, um sie anzuzeigen."
+    "courseCanDoListNewerFormat": "Die Liste „{canDo}“ dieses Kurses wurde mit einer neueren Version der App gespeichert. Aktualisiere die App, um sie anzuzeigen.",
+    "xpToNextStar": "{xp} / {threshold} XP bis zum nächsten Stern",
+    "canDoCompletedActivities": "Abgeschlossene Aktivitäten ({num})",
+    "canDoIncludedIn": "Enthalten in",
+    "courseItinerary": "Lehrplan",
+    "changeCoursePlan": "Kursplan ändern",
+    "changeCoursePlanConfirmTitle": "Kursplan ändern?",
+    "changeCoursePlanConfirmMessage": "Schüler haben an diesem Kurs teilgenommen und möglicherweise bereits Fortschritte gemacht. Das Ändern des Plans ersetzt die {canDos}, an denen sie arbeiten.",
+    "editCurriculumInDashboard": "Sind Sie Pädagoge? Sie können Ihren Kurslehrplan in {dashboard} bearbeiten.",
+    "xpKindGoals": "Kommunikative Ziele",
+    "xpKindTextMessaging": "Textnachrichten",
+    "xpKindVoiceMessages": "Sprachnachrichten",
+    "xpKindCalls": "Sprach-/Videoanrufe",
+    "xpKindPracticeExercises": "Übungsaufgaben",
+    "openCanDoPage": "{canDo}-Seite öffnen"
 }

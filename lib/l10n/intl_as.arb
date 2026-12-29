@@ -1,6 +1,6 @@
 {
     "@@locale": "as",
-    "@@last_modified": "2026-12-29 12:25:07.129235",
+    "@@last_modified": "2026-12-29 15:26:37.327032",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "পাছৱৰ্ড পুনৰাবৃত্তি কৰক",
     "notAnImage": "এইটো এটা ছবি ফাইল নহয়।",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "{count}টাৰ ভিতৰত {index} নং স্লাইড",
     "welcomePauseSlides": "স্লাইডসমূহ বিৰতি দিয়ক",
     "welcomePlaySlides": "স্লাইডসমূহ চলাওক",
-    "courseCanDoListNewerFormat": "এই পাঠ্যক্ৰমৰ {canDo} তালিকাটো এপৰ এটা নতুন সংস্কৰণৰ সৈতে সংৰক্ষণ কৰা হৈছিল। ইয়াক চাবলৈ এপটো আপডে'ট কৰক।"
+    "courseCanDoListNewerFormat": "এই পাঠ্যক্ৰমৰ {canDo} তালিকাটো এপৰ এটা নতুন সংস্কৰণৰ সৈতে সংৰক্ষণ কৰা হৈছিল। ইয়াক চাবলৈ এপটো আপডে'ট কৰক।",
+    "xpToNextStar": "পৰৱৰ্তী তাৰকালৈ {xp} / {threshold} XP",
+    "canDoCompletedActivities": "সম্পূৰ্ণ কৰা কাৰ্য্যকলাপসমূহ ({num})",
+    "canDoIncludedIn": "অন্তৰ্ভুক্ত",
+    "courseItinerary": "কাৰ্য্যসূচী",
+    "changeCoursePlan": "পাঠ্যক্ৰমৰ পৰিকল্পনা সলনি কৰক",
+    "changeCoursePlanConfirmTitle": "পাঠ্যক্ৰমৰ পৰিকল্পনা সলনি কৰিবনে?",
+    "changeCoursePlanConfirmMessage": "শিক্ষাৰ্থীসকলে এই পাঠ্যক্ৰমত যোগদান কৰিছে আৰু ইয়াৰ ওপৰত তেওঁলোকৰ ইতিমধ্যে অগ্ৰগতি থাকিব পাৰে। পৰিকল্পনা সলনি কৰিলে তেওঁলোকে কৰি থকা {canDos} সলনি হ'ব।",
+    "editCurriculumInDashboard": "আপুনি এজন শিক্ষাবিদ নেকি? আপুনি আপোনাৰ পাঠ্যক্ৰমৰ পাঠ্যক্ৰম {dashboard} ত সম্পাদনা কৰিব পাৰে।",
+    "xpKindGoals": "যোগাযোগমূলক লক্ষ্যসমূহ",
+    "xpKindTextMessaging": "টেক্সট মেছেজিং",
+    "xpKindVoiceMessages": "ভইচ মেছেজ",
+    "xpKindCalls": "ভইচ/ভিডিঅ' কল",
+    "xpKindPracticeExercises": "অনুশীলনৰ ব্যায়াম",
+    "openCanDoPage": "{canDo} পৃষ্ঠা খোলক"
 }

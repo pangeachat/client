@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-29 12:25:10.400046",
+    "@@last_modified": "2026-12-29 15:26:44.525477",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "{count} ішінен {index} слайд",
     "welcomePauseSlides": "Слайдтарды кідірту",
     "welcomePlaySlides": "Слайдтарды ойнату",
-    "courseCanDoListNewerFormat": "Бұл курстың {canDo} тізімі қолданбаның жаңа нұсқасымен сақталды. Оны көру үшін қолданбаны жаңартыңыз."
+    "courseCanDoListNewerFormat": "Бұл курстың {canDo} тізімі қолданбаның жаңа нұсқасымен сақталды. Оны көру үшін қолданбаны жаңартыңыз.",
+    "xpToNextStar": "Келесі жұлдызға дейін {xp} / {threshold} XP",
+    "canDoCompletedActivities": "Аяқталған әрекеттер ({num})",
+    "canDoIncludedIn": "Құрамына кіреді",
+    "courseItinerary": "Маршрут",
+    "changeCoursePlan": "Курс жоспарын өзгерту",
+    "changeCoursePlanConfirmTitle": "Курс жоспарын өзгерту керек пе?",
+    "changeCoursePlanConfirmMessage": "Студенттер бұл курсқа қосылған және онда үлгерімі болуы мүмкін. Жоспарды өзгерту олар орындап жатқан {canDos} элементтерін ауыстырады.",
+    "editCurriculumInDashboard": "Сіз оқытушысыз ба? Курс бағдарламасын {dashboard} ішінде өңдей аласыз.",
+    "xpKindGoals": "Коммуникативтік мақсаттар",
+    "xpKindTextMessaging": "Мәтіндік хабарламалар",
+    "xpKindVoiceMessages": "Дауыстық хабарламалар",
+    "xpKindCalls": "Дауыстық/бейне қоңыраулар",
+    "xpKindPracticeExercises": "Тәжірибелік жаттығулар",
+    "openCanDoPage": "{canDo} бетін ашу"
 }

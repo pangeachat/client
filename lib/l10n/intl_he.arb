@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:09.285730",
+    "@@last_modified": "2026-12-29 15:26:41.341339",
     "about": "אודות",
     "@about": {
         "type": "String",
@@ -11005,5 +11005,19 @@
     "welcomeSlideOfCount": "שקופית {index} מתוך {count}",
     "welcomePauseSlides": "השהה שקופיות",
     "welcomePlaySlides": "הפעל שקופיות",
-    "courseCanDoListNewerFormat": "רשימת ה-{canDo} של הקורס נשמרה בגרסה חדשה יותר של האפליקציה. עדכן את האפליקציה כדי לראות אותה."
+    "courseCanDoListNewerFormat": "רשימת ה-{canDo} של הקורס נשמרה בגרסה חדשה יותר של האפליקציה. עדכן את האפליקציה כדי לראות אותה.",
+    "xpToNextStar": "{xp} / {threshold} נקודות ניסיון לכוכב הבא",
+    "canDoCompletedActivities": "פעילויות שהושלמו ({num})",
+    "canDoIncludedIn": "כלול ב-",
+    "courseItinerary": "מסלול",
+    "changeCoursePlan": "שנה תוכנית קורס",
+    "changeCoursePlanConfirmTitle": "לשנות את תוכנית הקורס?",
+    "changeCoursePlanConfirmMessage": "סטודנטים הצטרפו לקורס זה וייתכן שכבר התקדמו בו. שינוי התוכנית יחליף את ה-{canDos} שהם עובדים עליהם.",
+    "editCurriculumInDashboard": "האם אתה מחנך? תוכל לערוך את תוכנית הלימודים שלך ב-{dashboard}.",
+    "xpKindGoals": "מטרות תקשורתיות",
+    "xpKindTextMessaging": "הודעות טקסט",
+    "xpKindVoiceMessages": "הודעות קוליות",
+    "xpKindCalls": "שיחות קול/וידאו",
+    "xpKindPracticeExercises": "תרגולי תרגול",
+    "openCanDoPage": "פתח את דף {canDo}"
 }

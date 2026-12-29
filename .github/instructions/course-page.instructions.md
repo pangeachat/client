@@ -13,12 +13,9 @@ The course page is a course's main view. The page itself is the source of truth 
 
 - The page shows one Can-Do at a time: the one the learner picked, else the [next Can-Do](quests.instructions.md#the-next-can-do). The [course's map](world-map.instructions.md#the-can-do-on-show) and the [collapsed course bar](world-map.instructions.md#the-course-context-bar) show the same one. Opening an activity sets it to that activity's Can-Do, so closing the session returns there.
 - A Can-Do's star here means it is [complete in this course](../../../.github/.github/instructions/can-do-progress.instructions.md#complete-in-a-course), a different count from the learner's own stars.
-- Can-Dos are not numbered: a long list of numbers is boring, and a teacher directs students by a Can-Do's date and name.
-- The main action opens the activity row's first card. Practice drills [the Can-Do's words](practice-exercises.instructions.md#objective-practice).
 - **Class location** is the Can-Do the teacher's due dates put the class on: the first still due, else the last dated one. Today a due date blocks, hides and locks nothing; locking is being brought back ([course progression](../../../.github/.github/instructions/course-spaces.instructions.md#progression)).
 - A coursemate's open ping in a Can-Do not on show is still signalled, because the map shows only the Can-Do on show.
 - A Can-Do's accessible name carries its state and XP, so colour is never the only carrier. Progress still loading never reads as zero.
-- A course in another language shows [the switch](quests.instructions.md#progress-in-another-language) in place of progress.
 
 ## The activity row
 

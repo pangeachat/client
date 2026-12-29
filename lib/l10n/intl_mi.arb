@@ -1,6 +1,6 @@
 {
     "@@locale": "mi",
-    "@@last_modified": "2026-12-29 12:25:11.922178",
+    "@@last_modified": "2026-12-29 15:26:48.317779",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Mea anō te kupuhipa",
     "notAnImage": "Ehara i te kōnae atahanga.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Rūri {index} o {count}",
     "welcomePauseSlides": "Tātarihia ngā rūri",
     "welcomePlaySlides": "Whakatangihia ngā rūri",
-    "courseCanDoListNewerFormat": "I tiakina te rārangi {canDo} o tēnei akoranga ki tētahi putanga hōu ake o te taupānga. Whakahōu i te taupānga kia kite ai koe."
+    "courseCanDoListNewerFormat": "I tiakina te rārangi {canDo} o tēnei akoranga ki tētahi putanga hōu ake o te taupānga. Whakahōu i te taupānga kia kite ai koe.",
+    "xpToNextStar": "{xp} / {threshold} XP ki te whetū panuku",
+    "canDoCompletedActivities": "Ngā mahi kua oti ({num})",
+    "canDoIncludedIn": "Kei roto i te",
+    "courseItinerary": "Mahere haerenga",
+    "changeCoursePlan": "Hurihia te mahere akoranga",
+    "changeCoursePlanConfirmTitle": "Hurihia te mahere akoranga?",
+    "changeCoursePlanConfirmMessage": "Kua uru mai ngā ākonga ki tēnei akoranga, ā, tērā pea kua whai ahunga whakamua rātou. Mā te huri i te mahere ka whakakapi i ngā {canDos} e mahia ana e rātou.",
+    "editCurriculumInDashboard": "He kaiwhakaako koe? Ka taea e koe te whakatika i tō marautanga akoranga i roto i te {dashboard}.",
+    "xpKindGoals": "Ngā whāinga kōrero",
+    "xpKindTextMessaging": "Karere kuputuhi",
+    "xpKindVoiceMessages": "Karere reo",
+    "xpKindCalls": "Waea reo/ataata",
+    "xpKindPracticeExercises": "Ngā mahi whakaharatau",
+    "openCanDoPage": "Whakatuwheratia te whārangi {canDo}"
 }

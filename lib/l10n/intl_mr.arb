@@ -1,6 +1,6 @@
 {
     "@@locale": "mr",
-    "@@last_modified": "2026-12-29 12:25:11.894169",
+    "@@last_modified": "2026-12-29 15:26:48.502780",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "पासवर्ड पुन्हा टाका",
     "notAnImage": "प्रतिमा फाइल नाही.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "{count} पैकी स्लाइड {index}",
     "welcomePauseSlides": "स्लाइड्स थांबवा",
     "welcomePlaySlides": "स्लाइड्स प्ले करा",
-    "courseCanDoListNewerFormat": "या कोर्सची {canDo} सूची ॲपच्या नवीन आवृत्तीसह सेव्ह केली गेली आहे. ती पाहण्यासाठी ॲप अपडेट करा."
+    "courseCanDoListNewerFormat": "या कोर्सची {canDo} सूची ॲपच्या नवीन आवृत्तीसह सेव्ह केली गेली आहे. ती पाहण्यासाठी ॲप अपडेट करा.",
+    "xpToNextStar": "पुढील स्टारसाठी {xp} / {threshold} XP",
+    "canDoCompletedActivities": "पूर्ण झालेल्या क्रिया ({num})",
+    "canDoIncludedIn": "यामध्ये समाविष्ट",
+    "courseItinerary": "प्रवासाचा कार्यक्रम",
+    "changeCoursePlan": "अभ्यासक्रम योजना बदला",
+    "changeCoursePlanConfirmTitle": "अभ्यासक्रम योजना बदलायची?",
+    "changeCoursePlanConfirmMessage": "विद्यार्थ्यांनी या अभ्यासक्रमात प्रवेश घेतला आहे आणि त्यांची प्रगती झाली असेल. योजना बदलल्यास ते करत असलेले {canDos} बदलले जातील.",
+    "editCurriculumInDashboard": "तुम्ही शिक्षक आहात का? तुम्ही तुमचा अभ्यासक्रम {dashboard} मध्ये संपादित करू शकता.",
+    "xpKindGoals": "संवादात्मक उद्दिष्टे",
+    "xpKindTextMessaging": "मजकूर संदेशन",
+    "xpKindVoiceMessages": "व्हॉइस संदेश",
+    "xpKindCalls": "व्हॉइस/व्हिडिओ कॉल",
+    "xpKindPracticeExercises": "सराव व्यायाम",
+    "openCanDoPage": "{canDo} पृष्ठ उघडा"
 }

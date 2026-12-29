@@ -3358,7 +3358,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-29 12:25:23.079998",
+    "@@last_modified": "2026-12-29 15:26:38.243907",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -10966,5 +10966,19 @@
     "welcomeSlideOfCount": "Διαφάνεια {index} από {count}",
     "welcomePauseSlides": "Παύση διαφανειών",
     "welcomePlaySlides": "Αναπαραγωγή διαφανειών",
-    "courseCanDoListNewerFormat": "Η λίστα {canDo} αυτού του μαθήματος αποθηκεύτηκε με νεότερη έκδοση της εφαρμογής. Ενημερώστε την εφαρμογή για να τη δείτε."
+    "courseCanDoListNewerFormat": "Η λίστα {canDo} αυτού του μαθήματος αποθηκεύτηκε με νεότερη έκδοση της εφαρμογής. Ενημερώστε την εφαρμογή για να τη δείτε.",
+    "xpToNextStar": "{xp} / {threshold} XP για το επόμενο αστέρι",
+    "canDoCompletedActivities": "Ολοκληρωμένες δραστηριότητες ({num})",
+    "canDoIncludedIn": "Περιλαμβάνεται σε",
+    "courseItinerary": "Διαδρομή",
+    "changeCoursePlan": "Αλλαγή προγράμματος μαθήματος",
+    "changeCoursePlanConfirmTitle": "Αλλαγή προγράμματος μαθήματος;",
+    "changeCoursePlanConfirmMessage": "Μαθητές έχουν εγγραφεί σε αυτό το μάθημα και μπορεί να έχουν ήδη σημειώσει πρόοδο σε αυτό. Η αλλαγή του προγράμματος αντικαθιστά τα {canDos} στα οποία εργάζονται.",
+    "editCurriculumInDashboard": "Είστε εκπαιδευτικός; Μπορείτε να επεξεργαστείτε το πρόγραμμα σπουδών σας στο {dashboard}.",
+    "xpKindGoals": "Επικοινωνιακοί στόχοι",
+    "xpKindTextMessaging": "Μηνύματα κειμένου",
+    "xpKindVoiceMessages": "Φωνητικά μηνύματα",
+    "xpKindCalls": "Φωνητικές/βιντεοκλήσεις",
+    "xpKindPracticeExercises": "Ασκήσεις εξάσκησης",
+    "openCanDoPage": "Άνοιγμα σελίδας {canDo}"
 }

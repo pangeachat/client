@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-29 12:25:12.959166",
+    "@@last_modified": "2026-12-29 15:26:50.639371",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10182,5 +10182,19 @@
     "welcomeSlideOfCount": "Slajd {index} z {count}",
     "welcomePauseSlides": "Wstrzymaj slajdy",
     "welcomePlaySlides": "Odtwórz slajdy",
-    "courseCanDoListNewerFormat": "Lista {canDo} tego kursu została zapisana w nowszej wersji aplikacji. Zaktualizuj aplikację, aby ją zobaczyć."
+    "courseCanDoListNewerFormat": "Lista {canDo} tego kursu została zapisana w nowszej wersji aplikacji. Zaktualizuj aplikację, aby ją zobaczyć.",
+    "xpToNextStar": "{xp} / {threshold} PD do następnej gwiazdki",
+    "canDoCompletedActivities": "Ukończone aktywności ({num})",
+    "canDoIncludedIn": "Uwzględnione w",
+    "courseItinerary": "Plan",
+    "changeCoursePlan": "Zmień plan kursu",
+    "changeCoursePlanConfirmTitle": "Zmienić plan kursu?",
+    "changeCoursePlanConfirmMessage": "Uczniowie dołączyli do tego kursu i mogą mieć już w nim postępy. Zmiana planu zastąpi {canDos}, nad którymi pracują.",
+    "editCurriculumInDashboard": "Jesteś nauczycielem? Możesz edytować program kursu w {dashboard}.",
+    "xpKindGoals": "Cele komunikacyjne",
+    "xpKindTextMessaging": "Wiadomości tekstowe",
+    "xpKindVoiceMessages": "Wiadomości głosowe",
+    "xpKindCalls": "Rozmowy głosowe/wideo",
+    "xpKindPracticeExercises": "Ćwiczenia praktyczne",
+    "openCanDoPage": "Otwórz stronę {canDo}"
 }

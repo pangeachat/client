@@ -1,6 +1,6 @@
 {
     "@@locale": "bs",
-    "@@last_modified": "2026-12-29 12:25:23.219117",
+    "@@last_modified": "2026-12-29 15:26:35.117132",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ponovite lozinku",
     "notAnImage": "Nije slikovna datoteka.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Slajd {index} od {count}",
     "welcomePauseSlides": "Pauziraj slajdove",
     "welcomePlaySlides": "Pokreni slajdove",
-    "courseCanDoListNewerFormat": "Lista {canDo} ovog kursa je sačuvana novijom verzijom aplikacije. Ažurirajte aplikaciju da biste je vidjeli."
+    "courseCanDoListNewerFormat": "Lista {canDo} ovog kursa je sačuvana novijom verzijom aplikacije. Ažurirajte aplikaciju da biste je vidjeli.",
+    "xpToNextStar": "{xp} / {threshold} XP do sljedeće zvjezdice",
+    "canDoCompletedActivities": "Završene aktivnosti ({num})",
+    "canDoIncludedIn": "Uključeno u",
+    "courseItinerary": "Plan puta",
+    "changeCoursePlan": "Promijeni plan kursa",
+    "changeCoursePlanConfirmTitle": "Promijeniti plan kursa?",
+    "changeCoursePlanConfirmMessage": "Učenici su se pridružili ovom kursu i možda već imaju napredak u njemu. Promjena plana zamjenjuje {canDos} na kojima rade.",
+    "editCurriculumInDashboard": "Jeste li edukator? Možete urediti kurikulum kursa u {dashboard}.",
+    "xpKindGoals": "Komunikativni ciljevi",
+    "xpKindTextMessaging": "Tekstualne poruke",
+    "xpKindVoiceMessages": "Glasovne poruke",
+    "xpKindCalls": "Glasovni/video pozivi",
+    "xpKindPracticeExercises": "Vježbe za praksu",
+    "openCanDoPage": "Otvori stranicu {canDo}"
 }

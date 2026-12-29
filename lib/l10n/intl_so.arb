@@ -1,6 +1,6 @@
 {
     "@@locale": "so",
-    "@@last_modified": "2026-12-29 12:25:13.818461",
+    "@@last_modified": "2026-12-29 15:26:54.839757",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ku celi erayga sirta ah",
     "notAnImage": "Fayl sawir maaha.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Slide {index} ee {count}",
     "welcomePauseSlides": "Jooji slides",
     "welcomePlaySlides": "Ciyaar slides",
-    "courseCanDoListNewerFormat": "Liiska {canDo} ee koorsadan waxa lagu kaydiyay nooc ka cusub abka. Cusboonaysii abka si aad u aragto."
+    "courseCanDoListNewerFormat": "Liiska {canDo} ee koorsadan waxa lagu kaydiyay nooc ka cusub abka. Cusboonaysii abka si aad u aragto.",
+    "xpToNextStar": "{xp} / {threshold} XP xiddigta xigta",
+    "canDoCompletedActivities": "Hawlaha la dhammaystiray ({num})",
+    "canDoIncludedIn": "Ku jira",
+    "courseItinerary": "Jadwalka koorsada",
+    "changeCoursePlan": "Beddel qorshaha koorsada",
+    "changeCoursePlanConfirmTitle": "Ma beddeshaa qorshaha koorsada?",
+    "changeCoursePlanConfirmMessage": "Ardaydu waxay ku biireen koorsadan waxaana laga yaabaa inay horumar ka gaareen. Beddelidda qorshuhu wuxuu beddelayaa {canDos} ay ku shaqeynayaan.",
+    "editCurriculumInDashboard": "Ma tahay macallin? Waxaad ku tafatiran kartaa manhajka koorsadaada {dashboard}.",
+    "xpKindGoals": "Ujeeddooyinka isgaarsiinta",
+    "xpKindTextMessaging": "Fariimaha qoraalka",
+    "xpKindVoiceMessages": "Fariimaha codka",
+    "xpKindCalls": "Wicitaanada codka/fiidiyowga",
+    "xpKindPracticeExercises": "Layliyada tababarka",
+    "openCanDoPage": "Fur bogga {canDo}"
 }

@@ -3496,7 +3496,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-29 12:25:06.821905",
+    "@@last_modified": "2026-12-29 15:26:36.000181",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10111,5 +10111,19 @@
     "welcomeSlideOfCount": "Слайд {index} з {count}",
     "welcomePauseSlides": "Прыпыніць слайды",
     "welcomePlaySlides": "Прайграць слайды",
-    "courseCanDoListNewerFormat": "Спіс {canDo} гэтага курса быў захаваны ў больш новай версіі праграмы. Абнавіце праграму, каб убачыць яго."
+    "courseCanDoListNewerFormat": "Спіс {canDo} гэтага курса быў захаваны ў больш новай версіі праграмы. Абнавіце праграму, каб убачыць яго.",
+    "xpToNextStar": "{xp} / {threshold} XP да наступнай зоркі",
+    "canDoCompletedActivities": "Выкананыя дзеянні ({num})",
+    "canDoIncludedIn": "Уключана ў",
+    "courseItinerary": "Маршрут",
+    "changeCoursePlan": "Змяніць план курса",
+    "changeCoursePlanConfirmTitle": "Змяніць план курса?",
+    "changeCoursePlanConfirmMessage": "Студэнты далучыліся да гэтага курса і, магчыма, ужо маюць прагрэс у ім. Змена плана заменіць {canDos}, над якімі яны працуюць.",
+    "editCurriculumInDashboard": "Вы выкладчык? Вы можаце рэдагаваць праграму курса ў {dashboard}.",
+    "xpKindGoals": "Камунікатыўныя мэты",
+    "xpKindTextMessaging": "Тэкставыя паведамленні",
+    "xpKindVoiceMessages": "Галасавыя паведамленні",
+    "xpKindCalls": "Галасавыя/відэа званкі",
+    "xpKindPracticeExercises": "Практыкаванні",
+    "openCanDoPage": "Адкрыць старонку {canDo}"
 }

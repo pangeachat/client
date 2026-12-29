@@ -3051,7 +3051,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-29 12:25:10.308005",
+    "@@last_modified": "2026-12-29 15:26:42.528264",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10723,5 +10723,19 @@
     "welcomeSlideOfCount": "Slide {index} de {count}",
     "welcomePauseSlides": "Pausar slides",
     "welcomePlaySlides": "Luder slides",
-    "courseCanDoListNewerFormat": "Sábháladh liosta {canDo} an chúrsa seo le leagan níos nuaí den aip. Nuashonraigh an aip chun é a fheiceáil."
+    "courseCanDoListNewerFormat": "Sábháladh liosta {canDo} an chúrsa seo le leagan níos nuaí den aip. Nuashonraigh an aip chun é a fheiceáil.",
+    "xpToNextStar": "{xp} / {threshold} XP to next star",
+    "canDoCompletedActivities": "Completed activities ({num})",
+    "canDoIncludedIn": "Included in",
+    "courseItinerary": "Itinerary",
+    "changeCoursePlan": "Change course plan",
+    "changeCoursePlanConfirmTitle": "Change course plan?",
+    "changeCoursePlanConfirmMessage": "Students have joined this course and may already have progress in it. Changing the plan replaces the {canDos} they are working through.",
+    "editCurriculumInDashboard": "Are you an educator? You can edit your course curriculum in {dashboard}.",
+    "xpKindGoals": "Communicative goals",
+    "xpKindTextMessaging": "Text messaging",
+    "xpKindVoiceMessages": "Voice messages",
+    "xpKindCalls": "Voice/video calls",
+    "xpKindPracticeExercises": "Practice exercises",
+    "openCanDoPage": "Open {canDo} page"
 }

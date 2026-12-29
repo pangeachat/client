@@ -1,6 +1,6 @@
 {
     "@@locale": "sd",
-    "@@last_modified": "2026-12-29 12:25:13.790109",
+    "@@last_modified": "2026-12-29 15:26:52.865278",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاسورڊ ورجايو",
     "notAnImage": "تصويري فائل ناهي.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "سلائيڊ {count} مان {index}",
     "welcomePauseSlides": "سلائيڊس روڪيو",
     "welcomePlaySlides": "سلائيڊس هلايو",
-    "courseCanDoListNewerFormat": "هن ڪورس جي {canDo} لسٽ ايپ جي نئين ورزن سان محفوظ ڪئي وئي آهي. ان کي ڏسڻ لاءِ ايپ کي اپڊيٽ ڪريو."
+    "courseCanDoListNewerFormat": "هن ڪورس جي {canDo} لسٽ ايپ جي نئين ورزن سان محفوظ ڪئي وئي آهي. ان کي ڏسڻ لاءِ ايپ کي اپڊيٽ ڪريو.",
+    "xpToNextStar": "ايندڙ اسٽار لاءِ {xp} / {threshold} XP",
+    "canDoCompletedActivities": "مڪمل ٿيل سرگرميون ({num})",
+    "canDoIncludedIn": "۾ شامل",
+    "courseItinerary": "سفر جو منصوبو",
+    "changeCoursePlan": "ڪورس جو منصوبو تبديل ڪريو",
+    "changeCoursePlanConfirmTitle": "ڪورس جو منصوبو تبديل ڪجي؟",
+    "changeCoursePlanConfirmMessage": "شاگرد هن ڪورس ۾ شامل ٿي چڪا آهن ۽ شايد اڳ ۾ ئي ان ۾ ترقي ڪري چڪا آهن. منصوبو تبديل ڪرڻ سان {canDos} تبديل ٿي ويندا جن تي اهي ڪم ڪري رهيا آهن.",
+    "editCurriculumInDashboard": "ڇا توهان هڪ استاد آهيو؟ توهان پنهنجي ڪورس جو نصاب {dashboard} ۾ تبديل ڪري سگهو ٿا.",
+    "xpKindGoals": "ابلاغي مقصد",
+    "xpKindTextMessaging": "ٽيڪسٽ پيغام",
+    "xpKindVoiceMessages": "وائس پيغام",
+    "xpKindCalls": "وائس/ويڊيو ڪالز",
+    "xpKindPracticeExercises": "مشقون",
+    "openCanDoPage": "{canDo} صفحو کوليو"
 }

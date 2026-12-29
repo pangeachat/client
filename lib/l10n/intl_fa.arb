@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:08.294420",
+    "@@last_modified": "2026-12-29 15:26:39.164204",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10185,5 +10185,19 @@
     "welcomeSlideOfCount": "اسلاید {index} از {count}",
     "welcomePauseSlides": "مکث اسلایدها",
     "welcomePlaySlides": "پخش اسلایدها",
-    "courseCanDoListNewerFormat": "لیست {canDo} این دوره با نسخه جدیدتری از برنامه ذخیره شده است. برای مشاهده آن، برنامه را به‌روزرسانی کنید."
+    "courseCanDoListNewerFormat": "لیست {canDo} این دوره با نسخه جدیدتری از برنامه ذخیره شده است. برای مشاهده آن، برنامه را به‌روزرسانی کنید.",
+    "xpToNextStar": "{xp} / {threshold} XP تا ستاره بعدی",
+    "canDoCompletedActivities": "فعالیت‌های تکمیل‌شده ({num})",
+    "canDoIncludedIn": "مشمول در",
+    "courseItinerary": "برنامه درسی",
+    "changeCoursePlan": "تغییر برنامه درسی",
+    "changeCoursePlanConfirmTitle": "تغییر برنامه درسی؟",
+    "changeCoursePlanConfirmMessage": "دانش‌آموزان به این دوره پیوسته‌اند و ممکن است در آن پیشرفت کرده باشند. تغییر برنامه، {canDos} را که در حال کار بر روی آن هستند، جایگزین می‌کند.",
+    "editCurriculumInDashboard": "آیا شما یک مربی هستید؟ می‌توانید برنامه درسی خود را در {dashboard} ویرایش کنید.",
+    "xpKindGoals": "اهداف ارتباطی",
+    "xpKindTextMessaging": "پیام‌رسانی متنی",
+    "xpKindVoiceMessages": "پیام‌های صوتی",
+    "xpKindCalls": "تماس‌های صوتی/تصویری",
+    "xpKindPracticeExercises": "تمرینات عملی",
+    "openCanDoPage": "باز کردن صفحه {canDo}"
 }

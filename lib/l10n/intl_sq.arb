@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-29 12:25:13.801172",
+    "@@last_modified": "2026-12-29 15:26:53.841671",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2747,5 +2747,19 @@
     "welcomeSlideOfCount": "Sllajdi {index} nga {count}",
     "welcomePauseSlides": "Ndalo sllajdet",
     "welcomePlaySlides": "Luaj sllajdet",
-    "courseCanDoListNewerFormat": "Lista {canDo} e këtij kursi u ruajt me një version më të ri të aplikacionit. Përditësoni aplikacionin për ta parë."
+    "courseCanDoListNewerFormat": "Lista {canDo} e këtij kursi u ruajt me një version më të ri të aplikacionit. Përditësoni aplikacionin për ta parë.",
+    "xpToNextStar": "{xp} / {threshold} XP deri në yllin tjetër",
+    "canDoCompletedActivities": "Aktivitete të përfunduara ({num})",
+    "canDoIncludedIn": "Përfshirë në",
+    "courseItinerary": "Itinerari",
+    "changeCoursePlan": "Ndrysho planin e kursit",
+    "changeCoursePlanConfirmTitle": "Ndrysho planin e kursit?",
+    "changeCoursePlanConfirmMessage": "Studentët i janë bashkuar këtij kursi dhe mund të kenë bërë tashmë progres në të. Ndryshimi i planit zëvendëson {canDos} me të cilat ata po punojnë.",
+    "editCurriculumInDashboard": "Jeni edukator? Mund të redaktoni kurrikulën e kursit tuaj në {dashboard}.",
+    "xpKindGoals": "Objektiva komunikimi",
+    "xpKindTextMessaging": "Mesazhe me tekst",
+    "xpKindVoiceMessages": "Mesazhe zanore",
+    "xpKindCalls": "Thirrje zanore/video",
+    "xpKindPracticeExercises": "Ushtrime praktike",
+    "openCanDoPage": "Hap faqen {canDo}"
 }

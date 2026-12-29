@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 12:25:13.348314",
+    "@@last_modified": "2026-12-29 15:26:52.106379",
     "about": "Despre",
     "@about": {
         "type": "String",
@@ -10823,5 +10823,19 @@
     "welcomeSlideOfCount": "Slide-ul {index} din {count}",
     "welcomePauseSlides": "Întrerupe slide-urile",
     "welcomePlaySlides": "Redă slide-urile",
-    "courseCanDoListNewerFormat": "Lista de {canDo} a acestui curs a fost salvată cu o versiune mai nouă a aplicației. Actualizează aplicația pentru a o vedea."
+    "courseCanDoListNewerFormat": "Lista de {canDo} a acestui curs a fost salvată cu o versiune mai nouă a aplicației. Actualizează aplicația pentru a o vedea.",
+    "xpToNextStar": "{xp} / {threshold} XP până la următoarea stea",
+    "canDoCompletedActivities": "Activități finalizate ({num})",
+    "canDoIncludedIn": "Inclus în",
+    "courseItinerary": "Itinerar",
+    "changeCoursePlan": "Schimbă planul cursului",
+    "changeCoursePlanConfirmTitle": "Schimbi planul cursului?",
+    "changeCoursePlanConfirmMessage": "Elevii s-au înscris la acest curs și este posibil să fi progresat deja. Schimbarea planului înlocuiește {canDos} la care lucrează.",
+    "editCurriculumInDashboard": "Ești educator? Poți edita programa cursului tău în {dashboard}.",
+    "xpKindGoals": "Obiective comunicative",
+    "xpKindTextMessaging": "Mesaje text",
+    "xpKindVoiceMessages": "Mesaje vocale",
+    "xpKindCalls": "Apeluri voce/video",
+    "xpKindPracticeExercises": "Exerciții de practică",
+    "openCanDoPage": "Deschide pagina {canDo}"
 }
