@@ -1219,7 +1219,6 @@
     "speakingExercisesTooltip": "Parlamento",
     "duration": "Durata",
     "transcriptionFailed": "Fallite a transcriber le audio",
-    "aUserIsKnocking": "Un usator requesta de junger a tu curso",
     "usersAreKnocking": "{users} usatores requesta de junger a tu curso",
     "failedToFetchTranscription": "Fallite a reciper le transcription",
     "deleteEmptySpaceDesc": "Le curso essera delite pro tote le participantes. Iste action non pote esser annullate.",
@@ -1324,7 +1323,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-29 15:26:50.507686",
+    "@@last_modified": "2026-12-29 12:25:09.625284",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -6489,10 +6488,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@aUserIsKnocking": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@usersAreKnocking": {
         "type": "int",
         "placeholders": {
@@ -11016,7 +11011,6 @@
     "emailLoadErrorBody": "Verifica tu connexion e reprova.",
     "writingAssistanceChoicesDescription": "Pangea Chat non solmente corrige o traduce tu message. Illo te da optiones. Alicunes es correcte e alicunes es incorrecte, e a vices plus de un es correcte.",
     "translatingLabel": "Traducente…",
-    "missionConversation": "Conversation",
     "contentByCreator": "Per {name}",
     "turnPhoneUpright": "Torna tu telephono vertical pro usar Pangea Chat",
     "protectedNowManages": "{course} ora gere tu conto",
@@ -11028,6 +11022,8 @@
     "welcomePauseSlides": "Pausa diapositivas",
     "welcomePlaySlides": "Reproducer diapositivas",
     "courseCanDoListNewerFormat": "Le lista de {canDo} de iste curso esseva salveguardate con un version plus nove del app. Actualisa le app pro vider lo.",
+    "courseNumberLabel": "Expectante vos: {count}",
+    "missionConversation": "Conversation",
     "xpToNextStar": "{xp} / {threshold} XP al proxime stella",
     "canDoCompletedActivities": "Activitates completate ({num})",
     "canDoIncludedIn": "Incluse in",

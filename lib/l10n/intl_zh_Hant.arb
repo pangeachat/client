@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:26:58.253836",
+    "@@last_modified": "2026-12-29 12:25:15.451048",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -3291,7 +3291,6 @@
     "speakingExercisesTooltip": "語音",
     "duration": "時間",
     "transcriptionFailed": "轉錄音頻失敗",
-    "aUserIsKnocking": "有1位用戶請求加入您的課程",
     "usersAreKnocking": "{users} 位用戶請求加入您的課程",
     "failedToFetchTranscription": "獲取轉錄失敗",
     "deleteEmptySpaceDesc": "該課程將被刪除，所有參與者都將失去訪問權限。此操作無法撤銷。",
@@ -5672,10 +5671,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10192,7 +10187,6 @@
     "emailLoadErrorBody": "檢查您的連線並重試。",
     "writingAssistanceChoicesDescription": "Pangea Chat 不僅會更正或翻譯您的訊息，它還會提供多種選擇。有些是正確的，有些是錯誤的，有時甚至有多個正確答案。",
     "translatingLabel": "翻譯中…",
-    "missionConversation": "對話",
     "contentByCreator": "由 {name} 提供",
     "turnPhoneUpright": "請將手機直立以使用 Pangea Chat",
     "protectedNowManages": "{course} 現在管理您的帳戶",
@@ -10204,6 +10198,8 @@
     "welcomePauseSlides": "暫停投影片",
     "welcomePlaySlides": "播放投影片",
     "courseCanDoListNewerFormat": "此課程的「{canDo}」清單是使用較新版本的應用程式儲存的。請更新應用程式以查看。",
+    "courseNumberLabel": "正在等您：{count}",
+    "missionConversation": "對話",
     "xpToNextStar": "距離下一顆星還有 {xp} / {threshold} 經驗值",
     "canDoCompletedActivities": "已完成的活動 ({num})",
     "canDoIncludedIn": "包含在",

@@ -5,6 +5,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import 'package:fluffychat/routes/world/map_view_wrap.dart';
+
 class WorldMapConstants {
   /// The camera zoom ceiling — the single source for FlutterMap's MapOptions,
   /// the +/- step clamp in [zoomBy], and the on-map control disabled states
@@ -193,12 +195,6 @@ class WorldMapConstants {
     curve: Curves.easeInOut,
   );
 
-  /// Wrap an angular delta into (-180, 180] degrees.
-  static double _wrapDelta(double degrees) {
-    final m = degrees % 360; // Dart % is non-negative for a positive divisor.
-    return m > 180 ? m - 360 : m;
-  }
-
   /// The UNWRAPPED longitude a camera glide should tween to, so the glide's
   /// direction keeps the focused pin on screen the whole flight (#7880). The
   /// returned value is `start + delta` with delta possibly beyond +-180; the
@@ -229,9 +225,9 @@ class WorldMapConstants {
     required double target,
     double? anchor,
   }) {
-    if (anchor == null) return start + _wrapDelta(target - start);
-    final offsetNow = _wrapDelta(anchor - start);
-    final offsetDest = _wrapDelta(anchor - target);
+    if (anchor == null) return start + wrapLongitudeDelta(target - start);
+    final offsetNow = wrapLongitudeDelta(anchor - start);
+    final offsetDest = wrapLongitudeDelta(anchor - target);
     return start + (offsetNow - offsetDest);
   }
 

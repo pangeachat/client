@@ -362,6 +362,33 @@ void main() {
     });
   });
 
+  testWidgets('the Courses item and the number on it read as one button', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpNav(
+      tester,
+      // The shape of the course number's badge: a labelled mark stacked on
+      // the button.
+      coursesBadgeBuilder: (child) => Stack(
+        children: [
+          child,
+          Semantics(
+            label: '2 waiting',
+            child: const SizedBox.square(dimension: 8),
+          ),
+        ],
+      ),
+    );
+
+    final node = tester
+        .getSemantics(find.bySemanticsLabel('2 waiting'))
+        .getSemanticsData();
+    expect(node.tooltip, 'Courses');
+    expect(node.flagsCollection.isButton, isTrue);
+    semantics.dispose();
+  });
+
   group('cavity open height', () {
     testWidgets('a section cavity opens at half height by default', (
       tester,
@@ -1890,6 +1917,13 @@ void main() {
       final cavity = tester.getRect(find.byKey(const ValueKey('navCavityBox')));
       final withSheet = obstacleOnScreen(tester);
       expect(withSheet.top, lessThanOrEqualTo(cavity.top));
+      // The map's credits sit above the sheet, not the menu row (#10375).
+      expect(
+        MapPinObstacles.instance.bottomMenuTopIn(
+          tester.renderObject<RenderBox>(find.byType(MaterialApp)),
+        ),
+        withSheet.top,
+      );
       expect(withSheet.top, lessThan(railOnly.top - cavity.height + 1));
       expect(withSheet.bottom, 800 - 12);
     });

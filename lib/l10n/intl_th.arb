@@ -2947,7 +2947,6 @@
     "speakingExercisesTooltip": "การพูด",
     "duration": "ระยะเวลา",
     "transcriptionFailed": "ไม่สามารถถอดเสียงได้",
-    "aUserIsKnocking": "ผู้ใช้ 1 คนกำลังขอเข้าร่วมหลักสูตรของคุณ",
     "usersAreKnocking": "{users} ผู้ใช้กำลังขอเข้าร่วมหลักสูตรของคุณ",
     "failedToFetchTranscription": "ไม่สามารถดึงข้อมูลการถอดเสียงได้",
     "deleteEmptySpaceDesc": "หลักสูตรจะถูกลบสำหรับผู้เข้าร่วมทั้งหมด การดำเนินการนี้ไม่สามารถย้อนกลับได้",
@@ -3051,7 +3050,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-29 15:26:55.562970",
+    "@@last_modified": "2026-12-29 12:25:14.731846",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -6182,10 +6181,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10712,7 +10707,6 @@
     "emailLoadErrorBody": "ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง",
     "writingAssistanceChoicesDescription": "Pangea Chat ไม่ได้แค่แก้ไขหรือแปลข้อความของคุณ แต่ยังให้ทางเลือกแก่คุณด้วย บางตัวเลือกก็ถูก บางตัวเลือกก็ผิด และบางครั้งก็มีตัวเลือกที่ถูกมากกว่าหนึ่งตัวเลือก",
     "translatingLabel": "กำลังแปล…",
-    "missionConversation": "บทสนทนา",
     "contentByCreator": "โดย {name}",
     "turnPhoneUpright": "ตั้งโทรศัพท์ของคุณในแนวตั้งเพื่อใช้ Pangea Chat",
     "protectedNowManages": "{course} จัดการบัญชีของคุณแล้ว",
@@ -10724,6 +10718,8 @@
     "welcomePauseSlides": "หยุดสไลด์ชั่วคราว",
     "welcomePlaySlides": "เล่นสไลด์",
     "courseCanDoListNewerFormat": "รายการ {canDo} ของหลักสูตรนี้ถูกบันทึกด้วยแอปเวอร์ชันใหม่กว่า โปรดอัปเดตแอปเพื่อดูรายการ",
+    "courseNumberLabel": "กำลังรอคุณอยู่: {count}",
+    "missionConversation": "บทสนทนา",
     "xpToNextStar": "{xp} / {threshold} XP เพื่อดาวดวงถัดไป",
     "canDoCompletedActivities": "กิจกรรมที่เสร็จสมบูรณ์แล้ว ({num})",
     "canDoIncludedIn": "รวมอยู่ใน",

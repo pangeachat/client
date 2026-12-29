@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:26:49.439108",
+    "@@last_modified": "2026-12-29 12:25:12.486490",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -3400,7 +3400,6 @@
     "speakingExercisesTooltip": "Spreken",
     "duration": "Duur",
     "transcriptionFailed": "Transcriberen van audio mislukt",
-    "aUserIsKnocking": "1 gebruiker vraagt zich aan te sluiten bij je cursus",
     "usersAreKnocking": "{users} gebruikers vragen zich aan te sluiten bij je cursus",
     "failedToFetchTranscription": "Het ophalen van transcriptie is mislukt",
     "deleteEmptySpaceDesc": "De cursus wordt verwijderd voor alle deelnemers. Deze actie kan niet ongedaan worden gemaakt.",
@@ -5736,10 +5735,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10086,7 +10081,6 @@
     "emailLoadErrorBody": "Controleer uw verbinding en probeer het opnieuw.",
     "writingAssistanceChoicesDescription": "Pangea Chat corrigeert of vertaalt je bericht niet alleen. Het geeft je keuzes. Sommige zijn goed en sommige zijn fout, en soms zijn er meerdere goed.",
     "translatingLabel": "Vertalen…",
-    "missionConversation": "Gesprek",
     "contentByCreator": "Door {name}",
     "turnPhoneUpright": "Houd je telefoon rechtop om Pangea Chat te gebruiken",
     "protectedNowManages": "{course} beheert nu je account",
@@ -10098,6 +10092,8 @@
     "welcomePauseSlides": "Dia's pauzeren",
     "welcomePlaySlides": "Dia's afspelen",
     "courseCanDoListNewerFormat": "De {canDo}-lijst van deze cursus is opgeslagen met een nieuwere versie van de app. Update de app om deze te bekijken.",
+    "courseNumberLabel": "Wachten op jou: {count}",
+    "missionConversation": "Gesprek",
     "xpToNextStar": "{xp} / {threshold} XP tot volgende ster",
     "canDoCompletedActivities": "Voltooide activiteiten ({num})",
     "canDoIncludedIn": "Inbegrepen in",

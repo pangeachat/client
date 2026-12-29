@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-29 15:26:41.599298",
+    "@@last_modified": "2026-12-29 12:25:09.416627",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -3117,7 +3117,6 @@
     "speakingExercisesTooltip": "Govor",
     "duration": "Trajanje",
     "transcriptionFailed": "Neuspješno pretvaranje zvuka u tekst",
-    "aUserIsKnocking": "1 korisnik traži da se pridruži vašem tečaju",
     "usersAreKnocking": "{users} korisnika traži da se pridruže vašem tečaju",
     "failedToFetchTranscription": "Neuspjelo dohvaćanje transkripcije",
     "deleteEmptySpaceDesc": "Tečaj će biti izbrisan za sve sudionike. Ova radnja se ne može poništiti.",
@@ -5989,10 +5988,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10519,7 +10514,6 @@
     "emailLoadErrorBody": "Provjerite vezu i pokušajte ponovno.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne ispravlja niti prevodi samo vašu poruku. Nudi vam opcije. Neke su točne, neke netočne, a ponekad je više njih točno.",
     "translatingLabel": "Prevođenje…",
-    "missionConversation": "Razgovor",
     "contentByCreator": "Od {name}",
     "turnPhoneUpright": "Okrenite telefon uspravno za korištenje Pangea Chata",
     "protectedNowManages": "{course} sada upravlja vašim računom",
@@ -10531,6 +10525,8 @@
     "welcomePauseSlides": "Pauziraj slajdove",
     "welcomePlaySlides": "Pokreni slajdove",
     "courseCanDoListNewerFormat": "Popis {canDo} ovog tečaja spremljen je novijom verzijom aplikacije. Ažurirajte aplikaciju da biste ga vidjeli.",
+    "courseNumberLabel": "Čeka te: {count}",
+    "missionConversation": "Razgovor",
     "xpToNextStar": "{xp} / {threshold} XP do sljedeće zvjezdice",
     "canDoCompletedActivities": "Dovršene aktivnosti ({num})",
     "canDoIncludedIn": "Uključeno u",

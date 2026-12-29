@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-29 15:26:56.573345",
+    "@@last_modified": "2026-12-29 12:25:14.661864",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -3220,7 +3220,6 @@
     "speakingExercisesTooltip": "Konuşma",
     "duration": "Süre",
     "transcriptionFailed": "Sesin yazıya dökülmesi başarısız oldu",
-    "aUserIsKnocking": "1 kullanıcı kursunuza katılmak istiyor",
     "usersAreKnocking": "{users} kullanıcı kursunuza katılmak istiyor",
     "failedToFetchTranscription": "Yazıya dökme alınamadı",
     "deleteEmptySpaceDesc": "Kurs tüm katılımcılar için silinecek. Bu işlem geri alınamaz.",
@@ -5854,10 +5853,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10384,7 +10379,6 @@
     "emailLoadErrorBody": "Bağlantınızı kontrol edin ve tekrar deneyin.",
     "writingAssistanceChoicesDescription": "Pangea Chat mesajınızı sadece düzeltmez veya çevirmez. Size seçenekler sunar. Bazıları doğru, bazıları yanlış ve bazen birden fazlası doğrudur.",
     "translatingLabel": "Çevriliyor…",
-    "missionConversation": "Sohbet",
     "contentByCreator": "Yazan: {name}",
     "turnPhoneUpright": "Pangea Chat'i kullanmak için telefonunuzu dik tutun",
     "protectedNowManages": "{course} artık hesabınızı yönetiyor",
@@ -10396,6 +10390,8 @@
     "welcomePauseSlides": "Slaytları duraklat",
     "welcomePlaySlides": "Slaytları oynat",
     "courseCanDoListNewerFormat": "Bu kursun {canDo} listesi uygulamanın daha yeni bir sürümüyle kaydedildi. Görmek için uygulamayı güncelleyin.",
+    "courseNumberLabel": "Seni bekliyor: {count}",
+    "missionConversation": "Sohbet",
     "xpToNextStar": "Sonraki yıldıza {xp} / {threshold} XP",
     "canDoCompletedActivities": "Tamamlanan etkinlikler ({num})",
     "canDoIncludedIn": "Dahil olanlar",

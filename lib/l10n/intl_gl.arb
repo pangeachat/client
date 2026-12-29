@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-29 15:26:40.126013",
+    "@@last_modified": "2026-12-29 12:25:08.728869",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -3401,7 +3401,6 @@
     "speakingExercisesTooltip": "Falando",
     "duration": "Duración",
     "transcriptionFailed": "Fallou ao transcribir o audio",
-    "aUserIsKnocking": "Un usuario está a solicitar unirse ao teu curso",
     "usersAreKnocking": "{users} usuarios están a solicitar unirse ao teu curso",
     "failedToFetchTranscription": "Fallou ao obter a transcrición",
     "deleteEmptySpaceDesc": "A curso eliminarase para todos os participantes. Esta acción non se pode deshacer.",
@@ -5736,10 +5735,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10086,7 +10081,6 @@
     "emailLoadErrorBody": "Comproba a túa conexión e téntao de novo.",
     "writingAssistanceChoicesDescription": "Pangea Chat non só corrixe ou traduce a túa mensaxe. Ofréceche opcións. Algunhas son correctas e outras incorrectas, e ás veces máis dunha é correcta.",
     "translatingLabel": "Traducindo…",
-    "missionConversation": "Conversa",
     "contentByCreator": "Por {name}",
     "turnPhoneUpright": "Pon o teléfono en vertical para usar Pangea Chat",
     "protectedNowManages": "{course} agora xestiona a túa conta",
@@ -10098,6 +10092,8 @@
     "welcomePauseSlides": "Deter diapositivas",
     "welcomePlaySlides": "Reproducir diapositivas",
     "courseCanDoListNewerFormat": "A lista de {canDo} deste curso gardouse cunha versión máis recente da aplicación. Actualiza a aplicación para vela.",
+    "courseNumberLabel": "Agardando por ti: {count}",
+    "missionConversation": "Conversa",
     "xpToNextStar": "{xp} / {threshold} XP para a seguinte estrela",
     "canDoCompletedActivities": "Actividades completadas ({num})",
     "canDoIncludedIn": "Incluído en",

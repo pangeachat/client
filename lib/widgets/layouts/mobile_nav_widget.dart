@@ -82,8 +82,9 @@ class MobileNavWidget extends StatefulWidget {
   /// button.
   final Widget Function(Widget child)? chatsBadgeBuilder;
 
-  /// Wraps the Courses rail item with the invited-course badge, so a pending
-  /// course invitation is visible without opening the hub (#8190). Injected by
+  /// Wraps the Courses rail item with the number of the courses the bar gives
+  /// no slot of their own, so what waits in them, a pending invitation
+  /// included, is visible without opening the hub (#8190). Injected by
   /// the shell for the same reason as [chatsBadgeBuilder]. Null renders the
   /// plain button.
   final Widget Function(Widget child)? coursesBadgeBuilder;
@@ -912,6 +913,7 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                 // them. Whatever rides above marks its own drawn parts: the
                 // room around those shows the map and lets taps through.
                 MapPinObstacle(
+                  inBottomMenu: true,
                   child: Material(
                     color: theme.colorScheme.surface,
                     elevation: 4,
@@ -1106,21 +1108,26 @@ class _MobileNavWidgetState extends State<MobileNavWidget> {
                                       ),
                                     ),
                                     if (widget.showCoursesItem)
-                                      _withCoursesBadge(
-                                        _RailButton(
-                                          icon: Icons.map_outlined,
-                                          selectedIcon: Icons.map,
-                                          // The specific course's highlight (the
-                                          // shortcut) outranks the section icon.
-                                          selected:
-                                              widget.activeSection ==
-                                                  AppSection.courses &&
-                                              !widget.courseShortcutSelected,
-                                          tooltip: l10n.courses,
-                                          tutorialTargetId:
-                                              TutorialTargetIds.navCourses,
-                                          onTap: () => _onRailItemTap(
-                                            AppSection.courses,
+                                      // One node, so the course's number is
+                                      // read with the button it sits on and
+                                      // not with the bar.
+                                      MergeSemantics(
+                                        child: _withCoursesBadge(
+                                          _RailButton(
+                                            icon: Icons.map_outlined,
+                                            selectedIcon: Icons.map,
+                                            // The specific course's highlight (the
+                                            // shortcut) outranks the section icon.
+                                            selected:
+                                                widget.activeSection ==
+                                                    AppSection.courses &&
+                                                !widget.courseShortcutSelected,
+                                            tooltip: l10n.courses,
+                                            tutorialTargetId:
+                                                TutorialTargetIds.navCourses,
+                                            onTap: () => _onRailItemTap(
+                                              AppSection.courses,
+                                            ),
                                           ),
                                         ),
                                       ),

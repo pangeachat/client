@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-29 15:26:56.794416",
+    "@@last_modified": "2026-12-29 12:25:14.764771",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -3401,7 +3401,6 @@
     "speakingExercisesTooltip": "Говоріння",
     "duration": "Тривалість",
     "transcriptionFailed": "Не вдалося розпізнати аудіо",
-    "aUserIsKnocking": "1 користувач запитує приєднатися до вашого курсу",
     "usersAreKnocking": "{users} користувачів запитують приєднатися до вашого курсу",
     "failedToFetchTranscription": "Не вдалося отримати транскрипцію",
     "deleteEmptySpaceDesc": "Курс буде видалено для всіх учасників. Цю дію неможливо скасувати.",
@@ -5736,10 +5735,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10086,7 +10081,6 @@
     "emailLoadErrorBody": "Перевірте з’єднання та спробуйте ще раз.",
     "writingAssistanceChoicesDescription": "Pangea Chat не просто виправляє чи перекладає ваше повідомлення. Він дає вам вибір. Деякі з них правильні, а деякі – ні, а іноді правильних варіантів може бути кілька.",
     "translatingLabel": "Перекладаємо…",
-    "missionConversation": "Розмова",
     "contentByCreator": "Від {name}",
     "turnPhoneUpright": "Поверніть телефон вертикально, щоб використовувати Pangea Chat",
     "protectedNowManages": "{course} тепер керує вашим обліковим записом",
@@ -10098,6 +10092,8 @@
     "welcomePauseSlides": "Призупинити слайди",
     "welcomePlaySlides": "Відтворити слайди",
     "courseCanDoListNewerFormat": "Список {canDo} цього курсу було збережено в новішій версії програми. Оновіть програму, щоб переглянути його.",
+    "courseNumberLabel": "Чекає на вас: {count}",
+    "missionConversation": "Розмова",
     "xpToNextStar": "{xp} / {threshold} XP до наступної зірки",
     "canDoCompletedActivities": "Виконані завдання ({num})",
     "canDoIncludedIn": "Входить до",

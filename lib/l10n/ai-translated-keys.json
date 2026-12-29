@@ -288,6 +288,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -1058,7 +1059,6 @@
   "zuDisplayName"
  ],
  "af": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -1735,6 +1735,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -3806,7 +3807,6 @@
   "zwCountryDisplayName"
  ],
  "am": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -4483,6 +4483,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -6554,7 +6555,6 @@
   "zwCountryDisplayName"
  ],
  "as": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -7231,6 +7231,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -9302,7 +9303,6 @@
   "zwCountryDisplayName"
  ],
  "az": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -9979,6 +9979,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -12050,7 +12051,6 @@
   "zwCountryDisplayName"
  ],
  "co": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -12727,6 +12727,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -14798,7 +14799,6 @@
   "zwCountryDisplayName"
  ],
  "ceb": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -15475,6 +15475,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -17546,7 +17547,6 @@
   "zwCountryDisplayName"
  ],
  "ha": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -18223,6 +18223,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -20294,7 +20295,6 @@
   "zwCountryDisplayName"
  ],
  "fy": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -20971,6 +20971,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -23042,7 +23043,6 @@
   "zwCountryDisplayName"
  ],
  "gu": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -23719,6 +23719,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -25790,7 +25791,6 @@
   "zwCountryDisplayName"
  ],
  "haw": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -26467,6 +26467,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -28538,7 +28539,6 @@
   "zwCountryDisplayName"
  ],
  "bg": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -29215,6 +29215,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -31286,7 +31287,6 @@
   "zwCountryDisplayName"
  ],
  "kn": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -31963,6 +31963,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -34034,7 +34035,6 @@
   "zwCountryDisplayName"
  ],
  "ht": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -34711,6 +34711,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -36782,7 +36783,6 @@
   "zwCountryDisplayName"
  ],
  "cy": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -37459,6 +37459,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -39530,7 +39531,6 @@
   "zwCountryDisplayName"
  ],
  "km": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -40207,6 +40207,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -42278,7 +42279,6 @@
   "zwCountryDisplayName"
  ],
  "is": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -42955,6 +42955,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -45026,7 +45027,6 @@
   "zwCountryDisplayName"
  ],
  "hmn": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -45703,6 +45703,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -47774,7 +47775,6 @@
   "zwCountryDisplayName"
  ],
  "kri": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -48451,6 +48451,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -50522,7 +50523,6 @@
   "zwCountryDisplayName"
  ],
  "jv": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -51199,6 +51199,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -53270,7 +53271,6 @@
   "zwCountryDisplayName"
  ],
  "kk": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -53947,6 +53947,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -56018,7 +56019,6 @@
   "zwCountryDisplayName"
  ],
  "ig": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -56695,6 +56695,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -58766,7 +58767,6 @@
   "zwCountryDisplayName"
  ],
  "gd": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -59443,6 +59443,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -61514,7 +61515,6 @@
   "zwCountryDisplayName"
  ],
  "hy": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -62191,6 +62191,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -64262,7 +64263,6 @@
   "zwCountryDisplayName"
  ],
  "ku": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -64939,6 +64939,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -67010,7 +67011,6 @@
   "zwCountryDisplayName"
  ],
  "ky": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -67687,6 +67687,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -69758,7 +69759,6 @@
   "zwCountryDisplayName"
  ],
  "lb": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -70435,6 +70435,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -72506,7 +72507,6 @@
   "zwCountryDisplayName"
  ],
  "mr": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -73183,6 +73183,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -75254,7 +75255,6 @@
   "zwCountryDisplayName"
  ],
  "ml": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -75931,6 +75931,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -78002,7 +78003,6 @@
   "zwCountryDisplayName"
  ],
  "mk": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -78679,6 +78679,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -80750,7 +80751,6 @@
   "zwCountryDisplayName"
  ],
  "ms": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -81427,6 +81427,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -83498,7 +83499,6 @@
   "zwCountryDisplayName"
  ],
  "mi": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -84175,6 +84175,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -86246,7 +86247,6 @@
   "zwCountryDisplayName"
  ],
  "mg": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -86923,6 +86923,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -88994,7 +88995,6 @@
   "zwCountryDisplayName"
  ],
  "lo": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -89671,6 +89671,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -91742,7 +91743,6 @@
   "zwCountryDisplayName"
  ],
  "ne": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -92419,6 +92419,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -94490,7 +94491,6 @@
   "zwCountryDisplayName"
  ],
  "no": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -95167,6 +95167,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -97238,7 +97239,6 @@
   "zwCountryDisplayName"
  ],
  "mt": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -97915,6 +97915,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -99986,7 +99987,6 @@
   "zwCountryDisplayName"
  ],
  "mn": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -100663,6 +100663,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -102734,7 +102735,6 @@
   "zwCountryDisplayName"
  ],
  "my": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -103411,6 +103411,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -105482,7 +105483,6 @@
   "zwCountryDisplayName"
  ],
  "ny": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -106159,6 +106159,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -108230,7 +108231,6 @@
   "zwCountryDisplayName"
  ],
  "ps": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -108907,6 +108907,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -110978,7 +110979,6 @@
   "zwCountryDisplayName"
  ],
  "si": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -111655,6 +111655,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -113726,7 +113727,6 @@
   "zwCountryDisplayName"
  ],
  "sd": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -114403,6 +114403,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -116474,7 +116475,6 @@
   "zwCountryDisplayName"
  ],
  "sq": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -117151,6 +117151,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -119222,7 +119223,6 @@
   "zwCountryDisplayName"
  ],
  "sn": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -119899,6 +119899,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -121970,7 +121971,6 @@
   "zwCountryDisplayName"
  ],
  "or": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -122647,6 +122647,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -124718,7 +124719,6 @@
   "zwCountryDisplayName"
  ],
  "su": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -125395,6 +125395,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -127466,7 +127467,6 @@
   "zwCountryDisplayName"
  ],
  "sm": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -128143,6 +128143,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -130214,7 +130215,6 @@
   "zwCountryDisplayName"
  ],
  "tg": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -130891,6 +130891,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -132962,7 +132963,6 @@
   "zwCountryDisplayName"
  ],
  "ur": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -133639,6 +133639,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -135710,7 +135711,6 @@
   "zwCountryDisplayName"
  ],
  "xh": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -136387,6 +136387,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -138458,7 +138459,6 @@
   "zwCountryDisplayName"
  ],
  "zu": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -139135,6 +139135,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -141206,7 +141207,6 @@
   "zwCountryDisplayName"
  ],
  "mni": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -141883,6 +141883,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -143954,7 +143955,6 @@
   "zwCountryDisplayName"
  ],
  "yo": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -144631,6 +144631,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -146702,7 +146703,6 @@
   "zwCountryDisplayName"
  ],
  "yi": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -147379,6 +147379,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -149450,7 +149451,6 @@
   "zwCountryDisplayName"
  ],
  "ug": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -150127,6 +150127,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -152198,7 +152199,6 @@
   "zwCountryDisplayName"
  ],
  "sw": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -152875,6 +152875,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -154946,7 +154947,6 @@
   "zwCountryDisplayName"
  ],
  "bs": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -155623,6 +155623,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -157694,7 +157695,6 @@
   "zwCountryDisplayName"
  ],
  "pa": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -158371,6 +158371,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -160442,7 +160443,6 @@
   "zwCountryDisplayName"
  ],
  "so": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -161119,6 +161119,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -163190,7 +163191,6 @@
   "zwCountryDisplayName"
  ],
  "la": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -163867,6 +163867,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -165938,7 +165939,6 @@
   "zwCountryDisplayName"
  ],
  "st": [
-  "aUserIsKnocking",
   "abDisplayName",
   "about",
   "aboutHomeserver",
@@ -166615,6 +166615,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "courseParticipantTooltip",
   "coursePermissions",
@@ -168926,6 +168927,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -169720,6 +169722,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -170514,6 +170517,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -171308,6 +171312,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -172102,6 +172107,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -172896,6 +172902,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -173690,6 +173697,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -174481,6 +174489,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -175275,6 +175284,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -176069,6 +176079,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -176863,6 +176874,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -177657,6 +177669,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -178451,6 +178464,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -179245,6 +179259,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -180039,6 +180054,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -180833,6 +180849,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -181627,6 +181644,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -182421,6 +182439,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -183215,6 +183234,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -184009,6 +184029,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -184803,6 +184824,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -185597,6 +185619,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -186391,6 +186414,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -187185,6 +187209,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -187979,6 +188004,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -188773,6 +188799,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -189567,6 +189594,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -190361,6 +190389,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -191155,6 +191184,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -191948,6 +191978,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -192742,6 +192773,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -193536,6 +193568,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -194330,6 +194363,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -195124,6 +195158,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -195918,6 +195953,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -196712,6 +196748,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -197506,6 +197543,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -198300,6 +198338,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -199094,6 +199133,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -199888,6 +199928,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -200682,6 +200723,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -201476,6 +201518,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -202270,6 +202313,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -203064,6 +203108,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -203858,6 +203903,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -204652,6 +204698,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -205446,6 +205493,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -206240,6 +206288,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -207034,6 +207083,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -207828,6 +207878,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -208622,6 +208673,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -209416,6 +209468,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",
@@ -210210,6 +210263,7 @@
   "courseNameHint",
   "courseNoLongerAvailableTitle",
   "courseNotFound",
+  "courseNumberLabel",
   "coursePage",
   "coursePlanNotChanged",
   "coursePlanSavedCanDoListNotSaved",

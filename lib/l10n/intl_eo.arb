@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:26:38.352361",
+    "@@last_modified": "2026-12-29 12:26:02.236535",
     "about": "Prio",
     "@about": {
         "type": "String",
@@ -2658,7 +2658,6 @@
     "speakingExercisesTooltip": "Parolado",
     "duration": "Daŭro",
     "transcriptionFailed": "Malsukcesis transkribi la voĉon",
-    "aUserIsKnocking": "1 uzanto petas aliĝi al via kurso",
     "usersAreKnocking": "{users} uzantoj petas aliĝi al via kurso",
     "failedToFetchTranscription": "Malsukcesis akiri la transskribon",
     "deleteEmptySpaceDesc": "La kurso estos forigita por ĉiuj partoprenantoj. Ĉi tiu ago ne povas esti malfarita.",
@@ -6495,10 +6494,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -11025,7 +11020,6 @@
     "emailLoadErrorBody": "Kontrolu vian konekton kaj reprovu.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne nur korektas aŭ tradukas vian mesaĝon. Ĝi donas al vi elektojn. Kelkaj estas ĝustaj kaj kelkaj estas malĝustaj, kaj foje pli ol unu estas ĝusta.",
     "translatingLabel": "Tradukante…",
-    "missionConversation": "Konversacio",
     "contentByCreator": "De {name}",
     "turnPhoneUpright": "Turnu vian telefonon vertikale por uzi Pangea Chat",
     "protectedNowManages": "{course} nun administras vian konton",
@@ -11037,6 +11031,8 @@
     "welcomePauseSlides": "Paŭzi lumbildojn",
     "welcomePlaySlides": "Ludi lumbildojn",
     "courseCanDoListNewerFormat": "La {canDo} listo de ĉi tiu kurso estis konservita per pli nova versio de la aplikaĵo. Ĝisdatigu la aplikaĵon por vidi ĝin.",
+    "courseNumberLabel": "Atendas vin: {count}",
+    "missionConversation": "Konversacio",
     "xpToNextStar": "{xp} / {threshold} SPer al sekva stelo",
     "canDoCompletedActivities": "Finitaj agadoj ({num})",
     "canDoIncludedIn": "Inkluzivita en",

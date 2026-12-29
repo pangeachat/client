@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:26:39.164204",
+    "@@last_modified": "2026-12-29 12:25:08.294420",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -3309,7 +3309,6 @@
     "speakingExercisesTooltip": "صحبت کردن",
     "duration": "مدت زمان",
     "transcriptionFailed": "خطا در تبدیل صوت به متن",
-    "aUserIsKnocking": "یک کاربر درخواست پیوستن به دوره شما را دارد",
     "usersAreKnocking": "{users} کاربر درخواست پیوستن به دوره شما را دارند",
     "failedToFetchTranscription": "خطا در دریافت متن تبدیل شده",
     "deleteEmptySpaceDesc": "این دوره برای همه شرکت‌کنندگان حذف خواهد شد. این عملیات قابل بازگشت نیست.",
@@ -5649,10 +5648,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10174,7 +10169,6 @@
     "emailLoadErrorBody": "اتصال خود را بررسی کرده و دوباره امتحان کنید.",
     "writingAssistanceChoicesDescription": "Pangea Chat فقط پیام شما را تصحیح یا ترجمه نمی‌کند. به شما گزینه‌هایی می‌دهد. برخی درست و برخی نادرست هستند و گاهی اوقات بیش از یک گزینه درست است.",
     "translatingLabel": "در حال ترجمه…",
-    "missionConversation": "مکالمه",
     "contentByCreator": "توسط {name}",
     "turnPhoneUpright": "برای استفاده از Pangea Chat، گوشی خود را عمودی نگه دارید",
     "protectedNowManages": "{course} اکنون حساب شما را مدیریت می‌کند",
@@ -10186,6 +10180,8 @@
     "welcomePauseSlides": "مکث اسلایدها",
     "welcomePlaySlides": "پخش اسلایدها",
     "courseCanDoListNewerFormat": "لیست {canDo} این دوره با نسخه جدیدتری از برنامه ذخیره شده است. برای مشاهده آن، برنامه را به‌روزرسانی کنید.",
+    "courseNumberLabel": "در انتظار شما: {count}",
+    "missionConversation": "مکالمه",
     "xpToNextStar": "{xp} / {threshold} XP تا ستاره بعدی",
     "canDoCompletedActivities": "فعالیت‌های تکمیل‌شده ({num})",
     "canDoIncludedIn": "مشمول در",

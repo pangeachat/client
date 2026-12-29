@@ -209,6 +209,7 @@ class _MobileSearchBarState extends State<MobileSearchBar> {
           // with the same elevation/radius/colour, so wrapping doubled the
           // floating bar's shadow.
           MapPinObstacle(
+            inBottomMenu: true,
             child: PangeaSearchBar(
               // The scope's hint, not a fixed one: the tooltip and Semantics
               // label above already read from it — a hardcoded label would

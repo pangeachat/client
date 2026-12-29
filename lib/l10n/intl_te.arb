@@ -1181,7 +1181,6 @@
     "speakingExercisesTooltip": "మాట్లాడడం",
     "duration": "వ్యవధి",
     "transcriptionFailed": "ఆడియో ట్రాన్స్క్రిప్షన్ విఫలమైంది",
-    "aUserIsKnocking": "1 వినియోగదారు మీ కోర్సులో చేరాలని కోరుకుంటున్నారు",
     "usersAreKnocking": "{users} వినియోగదారులు మీ కోర్సులో చేరాలని కోరుకుంటున్నారు",
     "failedToFetchTranscription": "ట్రాన్స్క్రిప్షన్ పొందడంలో విఫలమైంది",
     "deleteEmptySpaceDesc": "కోర్సును అన్ని పాల్గొనేవారికి తొలగించబడుతుంది. ఈ చర్యను తిరిగి చేయలేరు.",
@@ -1286,7 +1285,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-29 15:26:55.165444",
+    "@@last_modified": "2026-12-29 12:25:14.521803",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -6503,10 +6502,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@aUserIsKnocking": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@usersAreKnocking": {
         "type": "int",
         "placeholders": {
@@ -11030,7 +11025,6 @@
     "emailLoadErrorBody": "మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.",
     "writingAssistanceChoicesDescription": "పాంగియా చాట్ మీ సందేశాన్ని సరిదిద్దడం లేదా అనువదించడం మాత్రమే చేయదు. ఇది మీకు ఎంపికలను ఇస్తుంది. కొన్ని సరైనవి, కొన్ని తప్పు, మరియు కొన్నిసార్లు ఒకటి కంటే ఎక్కువ సరైనవి.",
     "translatingLabel": "అనువదిస్తోంది…",
-    "missionConversation": "సంభాషణ",
     "contentByCreator": "{name} ద్వారా",
     "turnPhoneUpright": "పాంగియా చాట్ ఉపయోగించడానికి మీ ఫోన్‌ను నిటారుగా ఉంచండి",
     "protectedNowManages": "{course} ఇప్పుడు మీ ఖాతాను నిర్వహిస్తుంది",
@@ -11042,6 +11036,8 @@
     "welcomePauseSlides": "స్లయిడ్‌లను పాజ్ చేయండి",
     "welcomePlaySlides": "స్లయిడ్‌లను ప్లే చేయండి",
     "courseCanDoListNewerFormat": "ఈ కోర్సు యొక్క {canDo} జాబితా యాప్ యొక్క కొత్త వెర్షన్‌తో సేవ్ చేయబడింది. దాన్ని చూడటానికి యాప్‌ను అప్‌డేట్ చేయండి.",
+    "courseNumberLabel": "మీ కోసం వేచి ఉంది: {count}",
+    "missionConversation": "సంభాషణ",
     "xpToNextStar": "తదుపరి నక్షత్రానికి {xp} / {threshold} XP",
     "canDoCompletedActivities": "పూర్తయిన కార్యకలాపాలు ({num})",
     "canDoIncludedIn": "దీనిలో చేర్చబడింది",

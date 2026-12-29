@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-29 15:26:39.389940",
+    "@@last_modified": "2026-12-29 12:25:08.408818",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -3401,7 +3401,6 @@
     "speakingExercisesTooltip": "Hitz egitea",
     "duration": "Iraupena",
     "transcriptionFailed": "Audio transkribatzeko huts egin du",
-    "aUserIsKnocking": "1 erabiltzailek zure ikastaroan sartzeko eskaera egin du",
     "usersAreKnocking": "{users} erabiltzailek zure ikastaroan sartzeko eskaera egin du",
     "failedToFetchTranscription": "Ezin izan da transkripzioa lortu",
     "deleteEmptySpaceDesc": "Ikastaroa parte-hartzaile guztientzat ezabatuko da. Ekintza hau ezin da desegin.",
@@ -5736,10 +5735,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10086,7 +10081,6 @@
     "emailLoadErrorBody": "Egiaztatu konexioa eta saiatu berriro.",
     "writingAssistanceChoicesDescription": "Pangea Chat-ek ez du zure mezua zuzendu edo itzultzen soilik. Aukerak ematen dizkizu. Batzuk zuzenak dira eta beste batzuk okerrak, eta batzuetan bat baino gehiago zuzena da.",
     "translatingLabel": "Itzultzen…",
-    "missionConversation": "Elkarrizketa",
     "contentByCreator": "{name}ren eskutik",
     "turnPhoneUpright": "Jarri telefonoa zutik Pangea Chat erabiltzeko",
     "protectedNowManages": "{course} ikastaroak kudeatzen du orain zure kontua",
@@ -10098,6 +10092,8 @@
     "welcomePauseSlides": "Pausatu diapositibak",
     "welcomePlaySlides": "Erreproduzitu diapositibak",
     "courseCanDoListNewerFormat": "Ikastaro honen {canDo} zerrenda aplikazioaren bertsio berriago batekin gorde da. Eguneratu aplikazioa ikusteko.",
+    "courseNumberLabel": "Zure zain: {count}",
+    "missionConversation": "Elkarrizketa",
     "xpToNextStar": "{xp} / {threshold} XP hurrengo izarrera arte",
     "canDoCompletedActivities": "Osatutako jarduerak ({num})",
     "canDoIncludedIn": "Barne hartuta",

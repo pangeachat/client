@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:26:54.847031",
+    "@@last_modified": "2026-12-29 12:25:14.576783",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -3310,7 +3310,6 @@
     "speakingExercisesTooltip": "பேசுதல்",
     "duration": "காலம்",
     "transcriptionFailed": "ஒலி உரைமாற்றம் தோல்வியுற்றது",
-    "aUserIsKnocking": "1 பயனர் உங்கள் பாடத்திட்டத்தில் சேர விரும்புகிறார்",
     "usersAreKnocking": "{users} பயனர்கள் உங்கள் பாடத்துக்கு சேர வேண்டுமென கேட்டு வருகின்றனர்",
     "failedToFetchTranscription": "பதிவை பெற முடியவில்லை",
     "deleteEmptySpaceDesc": "பாடத்திலுள்ள அனைத்து பங்கேற்பாளர்களுக்கும் இது நீக்கப்படும். இந்த நடவடிக்கை திரும்ப முடியாது.",
@@ -5658,10 +5657,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10178,7 +10173,6 @@
     "emailLoadErrorBody": "உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
     "writingAssistanceChoicesDescription": "Pangea Chat உங்கள் செய்தியைத் திருத்துவது அல்லது மொழிபெயர்ப்பது மட்டுமல்ல. அது உங்களுக்குத் தேர்வுகளை வழங்குகிறது. சில சரியானவை, சில தவறானவை, சில சமயங்களில் ஒன்றுக்கு மேற்பட்டவை சரியானவை.",
     "translatingLabel": "மொழிபெயர்க்கிறது…",
-    "missionConversation": "உரையாடல்",
     "contentByCreator": "{name} மூலம்",
     "turnPhoneUpright": "Pangea Chatடைப் பயன்படுத்த உங்கள் மொபைலை நிமிர்ந்து பிடியுங்கள்",
     "protectedNowManages": "{course} இப்போது உங்கள் கணக்கை நிர்வகிக்கிறது",
@@ -10190,6 +10184,8 @@
     "welcomePauseSlides": "ஸ்லைடுகளை இடைநிறுத்து",
     "welcomePlaySlides": "ஸ்லைடுகளை இயக்கு",
     "courseCanDoListNewerFormat": "இந்த பாடத்திட்டத்தின் {canDo} பட்டியல், பயன்பாட்டின் புதிய பதிப்பைக் கொண்டு சேமிக்கப்பட்டது. அதைப் பார்க்க பயன்பாட்டைப் புதுப்பிக்கவும்.",
+    "courseNumberLabel": "உங்களுக்காக காத்திருக்கிறது: {count}",
+    "missionConversation": "உரையாடல்",
     "xpToNextStar": "அடுத்த நட்சத்திரத்திற்கு {xp} / {threshold} XP",
     "canDoCompletedActivities": "முடிக்கப்பட்ட செயல்பாடுகள் ({num})",
     "canDoIncludedIn": "இதில் சேர்க்கப்பட்டுள்ளது",

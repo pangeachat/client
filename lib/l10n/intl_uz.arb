@@ -2855,7 +2855,7 @@
     "attribution": "Atributsiya",
     "@attribution": {},
     "@@locale": "uz",
-    "@@last_modified": "2026-12-29 15:26:56.700886",
+    "@@last_modified": "2026-12-29 12:25:15.369436",
     "noMoreResultsFound": "Boshqa natijalar topilmadi",
     "chatSearchedUntil": "Chat {time} gacha qidirildi",
     "federationBaseUrl": "Federatsiya Asos URL",
@@ -3405,7 +3405,6 @@
     "speakingExercisesTooltip": "So'zlash",
     "duration": "Davomiylik",
     "transcriptionFailed": "Audioni yozib olish muvaffaqiyatsiz bo'ldi",
-    "aUserIsKnocking": "1 foydalanuvchi kursingizga qo'shilishni so'rayapti",
     "usersAreKnocking": "{users} foydalanuvchi kursingizga qo'shilishni so'rayapti",
     "failedToFetchTranscription": "Yozib olishni olish muvaffaqiyatsiz bo'ldi",
     "deleteEmptySpaceDesc": "Kurs barcha ishtirokchilari uchun o'chiriladi. Bu harakatni bekor qilish mumkin emas.",
@@ -6105,10 +6104,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10090,7 +10085,6 @@
     "emailLoadErrorBody": "Ulanishingizni tekshiring va qayta urinib ko'ring.",
     "writingAssistanceChoicesDescription": "Pangea Chat shunchaki xabaringizni toʻgʻrilamaydi yoki tarjima qilmaydi. U sizga tanlovlar beradi. Baʼzilari toʻgʻri, baʼzilari notoʻgʻri, baʼzan esa bir nechta toʻgʻri boʻladi.",
     "translatingLabel": "Tarjima qilinmoqda…",
-    "missionConversation": "Suhbat",
     "contentByCreator": "{name} tomonidan",
     "turnPhoneUpright": "Pangea Chat'dan foydalanish uchun telefoningizni tik holatga keltiring",
     "protectedNowManages": "{course} endi hisobingizni boshqaradi",
@@ -10102,6 +10096,8 @@
     "welcomePauseSlides": "Slaydlarni toʻxtatish",
     "welcomePlaySlides": "Slaydlarni ijro etish",
     "courseCanDoListNewerFormat": "Ushbu kursning {canDo} roʻyxati ilovaning yangiroq versiyasi bilan saqlangan. Uni koʻrish uchun ilovani yangilang.",
+    "courseNumberLabel": "Sizni kutmoqda: {count}",
+    "missionConversation": "Suhbat",
     "xpToNextStar": "Keyingi yulduzgacha {xp} / {threshold} XP",
     "canDoCompletedActivities": "Tugallangan mashg'ulotlar ({num})",
     "canDoIncludedIn": "Kiritilgan",

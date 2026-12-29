@@ -1659,7 +1659,6 @@
     "speakingExercisesTooltip": "Govorenje",
     "duration": "Trajanje",
     "transcriptionFailed": "Prepisovanje zvoka ni uspelo",
-    "aUserIsKnocking": "1 uporabnik želi pridružiti se vašemu tečaju",
     "usersAreKnocking": "{users} uporabnikov želi pridružiti se vašemu tečaju",
     "failedToFetchTranscription": "Ni uspelo pridobiti prepis",
     "deleteEmptySpaceDesc": "Tečaj bo izbrisan za vse udeležence. Te dejanje ni mogoče razveljaviti.",
@@ -1764,7 +1763,7 @@
     "playWithAI": "Za zdaj igrajte z AI-jem",
     "courseStartDesc": "Pangea Bot je pripravljen kadarkoli!\n\n...ampak je bolje učiti se s prijatelji!",
     "@@locale": "sl",
-    "@@last_modified": "2026-12-29 15:26:53.003134",
+    "@@last_modified": "2026-12-29 12:25:13.570759",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -6498,10 +6497,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@aUserIsKnocking": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@usersAreKnocking": {
         "type": "int",
         "placeholders": {
@@ -11025,7 +11020,6 @@
     "emailLoadErrorBody": "Preverite svojo povezavo in poskusite znova.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne popravlja ali prevaja samo vašega sporočila. Ponuja vam izbire. Nekatere so pravilne, nekatere napačne, včasih pa je pravilnih več.",
     "translatingLabel": "Prevajanje…",
-    "missionConversation": "Pogovor",
     "contentByCreator": "Avtor: {name}",
     "turnPhoneUpright": "Obrnite telefon pokončno za uporabo Pangea Chat",
     "protectedNowManages": "{course} zdaj upravlja vaš račun",
@@ -11037,6 +11031,8 @@
     "welcomePauseSlides": "Zaustavi diapozitive",
     "welcomePlaySlides": "Predvajaj diapozitive",
     "courseCanDoListNewerFormat": "Seznam {canDo} tega tečaja je bil shranjen z novejšo različico aplikacije. Posodobite aplikacijo, da si ga ogledate.",
+    "courseNumberLabel": "Čaka vas: {count}",
+    "missionConversation": "Pogovor",
     "xpToNextStar": "{xp} / {threshold} XP do naslednje zvezdice",
     "canDoCompletedActivities": "Opravljene dejavnosti ({num})",
     "canDoIncludedIn": "Vključeno v",

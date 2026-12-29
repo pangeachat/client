@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2026-12-29 15:26:38.645684",
+    "@@last_modified": "2026-12-29 12:25:07.958616",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -3664,7 +3664,6 @@
     "speakingExercisesTooltip": "Hablar",
     "duration": "Duración",
     "transcriptionFailed": "Error al transcribir el audio",
-    "aUserIsKnocking": "Un usuario está solicitando unirse a tu espacio",
     "usersAreKnocking": "{users} usuarios están solicitando unirse a tu espacio",
     "failedToFetchTranscription": "Error al obtener la transcripción",
     "deleteEmptySpaceDesc": "El espacio será eliminado para todos los participantes. Esta acción no se puede deshacer.",
@@ -3738,10 +3737,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -8359,7 +8354,6 @@
     "emailLoadErrorBody": "Comprueba tu conexión e inténtalo de nuevo.",
     "writingAssistanceChoicesDescription": "Pangea Chat no solo corrige o traduce tu mensaje. Te da opciones. Algunas son correctas y otras incorrectas, y a veces más de una es correcta.",
     "translatingLabel": "Traduciendo…",
-    "missionConversation": "Conversación",
     "contentByCreator": "Por {name}",
     "turnPhoneUpright": "Pon el teléfono en vertical para usar Pangea Chat",
     "protectedNowManages": "{course} ahora administra tu cuenta",
@@ -8371,6 +8365,8 @@
     "welcomePauseSlides": "Pausar diapositivas",
     "welcomePlaySlides": "Reproducir diapositivas",
     "courseCanDoListNewerFormat": "La lista de {canDo} de este curso se guardó con una versión más reciente de la aplicación. Actualiza la aplicación para verla.",
+    "courseNumberLabel": "Esperándote: {count}",
+    "missionConversation": "Conversación",
     "xpToNextStar": "{xp} / {threshold} XP para la siguiente estrella",
     "canDoCompletedActivities": "Actividades completadas ({num})",
     "canDoIncludedIn": "Incluido en",

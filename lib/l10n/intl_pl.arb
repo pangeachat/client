@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-29 15:26:50.639371",
+    "@@last_modified": "2026-12-29 12:25:12.959166",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -3312,7 +3312,6 @@
     "speakingExercisesTooltip": "Mówienie",
     "duration": "Czas trwania",
     "transcriptionFailed": "Nie udało się przetranskrybować dźwięku",
-    "aUserIsKnocking": "1 użytkownik prosi o dołączenie do twojego kursu",
     "usersAreKnocking": "{users} użytkowników prosi o dołączenie do twojego kursu",
     "failedToFetchTranscription": "Nie udało się pobrać transkrypcji",
     "deleteEmptySpaceDesc": "Kurs zostanie usunięty dla wszystkich uczestników. Ta akcja jest nieodwracalna.",
@@ -5651,10 +5650,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10171,7 +10166,6 @@
     "emailLoadErrorBody": "Sprawdź połączenie i spróbuj ponownie.",
     "writingAssistanceChoicesDescription": "Pangea Chat nie tylko poprawia ani tłumaczy Twojej wiadomości. Daje Ci wybór. Niektóre są poprawne, a niektóre błędne, a czasami więcej niż jedna jest poprawna.",
     "translatingLabel": "Tłumaczenie…",
-    "missionConversation": "Rozmowa",
     "contentByCreator": "Autor: {name}",
     "turnPhoneUpright": "Obróć telefon pionowo, aby korzystać z Pangea Chat",
     "protectedNowManages": "{course} zarządza teraz Twoim kontem",
@@ -10183,6 +10177,8 @@
     "welcomePauseSlides": "Wstrzymaj slajdy",
     "welcomePlaySlides": "Odtwórz slajdy",
     "courseCanDoListNewerFormat": "Lista {canDo} tego kursu została zapisana w nowszej wersji aplikacji. Zaktualizuj aplikację, aby ją zobaczyć.",
+    "courseNumberLabel": "Czeka na Ciebie: {count}",
+    "missionConversation": "Rozmowa",
     "xpToNextStar": "{xp} / {threshold} PD do następnej gwiazdki",
     "canDoCompletedActivities": "Ukończone aktywności ({num})",
     "canDoIncludedIn": "Uwzględnione w",

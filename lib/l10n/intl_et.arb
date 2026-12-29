@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-29 15:26:39.440510",
+    "@@last_modified": "2026-12-29 12:25:08.237333",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -3411,7 +3411,6 @@
     "speakingExercisesTooltip": "Rääkimine",
     "duration": "Kestus",
     "transcriptionFailed": "Heli transkribeerimine ebaõnnestus",
-    "aUserIsKnocking": "1 kasutaja soovib liituda sinu ruumiga",
     "usersAreKnocking": "{users} kasutajat soovivad liituda sinu ruumiga",
     "failedToFetchTranscription": "Transkriptsiooni toomine ebaõnnestus",
     "deleteEmptySpaceDesc": "Ruum kustutatakse kõigilt osalejatelt. Seda toimingut ei saa tagasi võtta.",
@@ -5659,10 +5658,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10083,7 +10078,6 @@
     "emailLoadErrorBody": "Kontrollige oma ühendust ja proovige uuesti.",
     "writingAssistanceChoicesDescription": "Pangea Chat ei paranda ega tõlgi sinu sõnumit. See annab sulle valikuid. Mõned on õiged ja mõned valed ning mõnikord on õigeid rohkem kui üks.",
     "translatingLabel": "Tõlkimine…",
-    "missionConversation": "Vestlus",
     "contentByCreator": "Autor: {name}",
     "turnPhoneUpright": "Pangea Chati kasutamiseks pööra telefon püstiasendisse",
     "protectedNowManages": "{course} haldab nüüd teie kontot",
@@ -10095,6 +10089,8 @@
     "welcomePauseSlides": "Peata slaidid",
     "welcomePlaySlides": "Esita slaidid",
     "courseCanDoListNewerFormat": "Selle kursuse {canDo} loend salvestati rakenduse uuema versiooniga. Uuendage rakendust, et seda näha.",
+    "courseNumberLabel": "Ootab sind: {count}",
+    "missionConversation": "Vestlus",
     "xpToNextStar": "{xp} / {threshold} XP järgmise tärnini",
     "canDoCompletedActivities": "Lõpetatud tegevused ({num})",
     "canDoIncludedIn": "Kuulub koosseisu",

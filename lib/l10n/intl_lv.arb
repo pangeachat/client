@@ -3391,7 +3391,6 @@
     "speakingExercisesTooltip": "Runāšana",
     "duration": "Ilgums",
     "transcriptionFailed": "Neizdevās pārveidot audio tekstā",
-    "aUserIsKnocking": "1 lietotājs pieprasa pievienoties jūsu kursam",
     "usersAreKnocking": "{users} lietotāji pieprasa pievienoties jūsu kursam",
     "failedToFetchTranscription": "Neizdevās iegūt pārveidojumu",
     "deleteEmptySpaceDesc": "Kurss tiks dzēsts visiem dalībniekiem. Šo darbību nevar atsaukt.",
@@ -3485,7 +3484,7 @@
     "playWithAI": "Tagad spēlējiet ar AI",
     "courseStartDesc": "Pangea bots ir gatavs jebkurā laikā!\n\n...bet mācīties ir labāk ar draugiem!",
     "@@locale": "lv",
-    "@@last_modified": "2026-12-29 15:26:46.626267",
+    "@@last_modified": "2026-12-29 12:25:11.203795",
     "accessRequestedTitle": "Pieprasījums piekļūt analītikai",
     "accessRequestedDesc": "Pieprasītāji admin(i): {admin} \n\nAdmini no „{space}” pieprasa iespēju apskatīt jūsu mācību analītiku.\n\nJa jūs piekrītat, viņi varēs apskatīt jūsu:\n    • kopējais vārdu krājums\n    • kopējie gramatikas jēdzieni\n    • kopējās aktivitātes sesijas\n    • konkrētie gramatikas jēdzieni, kas izmantoti pareizi un nepareizi\n\nViņi nevarēs apskatīt jūsu:\n    • ziņojumi čatos ārpus kursa\n    • vārdu krājuma saraksts",
     "adminRequestedAccess": "Administratori ir pieprasījuši skatīt jūsu analītiku.",
@@ -5736,10 +5735,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10086,7 +10081,6 @@
     "emailLoadErrorBody": "Pārbaudiet savienojumu un mēģiniet vēlreiz.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne tikai izlabo vai iztulko jūsu ziņojumu. Tas piedāvā jums izvēles iespējas. Dažas ir pareizas, dažas ir nepareizas, un dažreiz vairākas ir pareizas.",
     "translatingLabel": "Tulkojam…",
-    "missionConversation": "Saruna",
     "contentByCreator": "Autors: {name}",
     "turnPhoneUpright": "Pagrieziet tālruni vertikāli, lai izmantotu Pangea Chat",
     "protectedNowManages": "{course} tagad pārvalda jūsu kontu",
@@ -10098,6 +10092,8 @@
     "welcomePauseSlides": "Apturēt slaidus",
     "welcomePlaySlides": "Atskaņot slaidus",
     "courseCanDoListNewerFormat": "Šī kursa {canDo} saraksts tika saglabāts ar jaunāku lietotnes versiju. Atjauniniet lietotni, lai to redzētu.",
+    "courseNumberLabel": "Gaida tevi: {count}",
+    "missionConversation": "Saruna",
     "xpToNextStar": "{xp} / {threshold} XP līdz nākamajai zvaigznei",
     "canDoCompletedActivities": "Pabeigtās aktivitātes ({num})",
     "canDoIncludedIn": "Iekļauts",

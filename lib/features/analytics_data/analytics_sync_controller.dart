@@ -5,12 +5,15 @@ import 'package:flutter/foundation.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/features/analytics/analytics_constants.dart';
+import 'package:fluffychat/features/analytics/analytics_history_page.dart';
 import 'package:fluffychat/features/analytics/client_analytics_extension.dart';
 import 'package:fluffychat/features/analytics/construct_identifier.dart';
 import 'package:fluffychat/features/analytics/constructs_event.dart';
 import 'package:fluffychat/features/analytics_data/analytics_data_service.dart';
+import 'package:fluffychat/features/analytics_data/analytics_history_load.dart';
 import 'package:fluffychat/features/analytics_data/analytics_settings_model.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/pangea/lemmas/user_set_lemma_info.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
@@ -204,19 +207,100 @@ class AnalyticsSyncController {
     }
   }
 
+  /// Brings the store up to the analytics room: its whole history first, if
+  /// the store has not held it yet, then what is newer than the store.
+  ///
+  /// A read that fails on a store being filled for the first time throws, so
+  /// the learner is not shown part of their history as all of it. One that
+  /// fails on a store already in use is reported and leaves the store as it
+  /// was, to be tried on the next start (#10367).
   Future<void> bulkUpdate(String language) async {
     final analyticsRoom = _getAnalyticsRoom();
-    if (analyticsRoom == null) return;
+    if (analyticsRoom == null) {
+      // No room, no history: what the learner does from here is all of it.
+      await dataService.markHistoryComplete(language);
+      return;
+    }
 
-    final lastUpdated = await dataService.getLastUpdatedAnalytics(language);
+    final load = await dataService.getHistoryLoad(language);
+    if (!load.complete) {
+      try {
+        await _loadHistory(analyticsRoom, language, load);
+      } catch (e, s) {
+        if (!load.predatesRecord) rethrow;
+        _reportFailedRead(e, s, analyticsRoom, language);
+        await dataService.settlePartialHistory(language);
+        return;
+      }
+    }
+    try {
+      await _loadNewerEvents(analyticsRoom, language);
+    } catch (e, s) {
+      _reportFailedRead(e, s, analyticsRoom, language);
+    }
+  }
 
+  void _reportFailedRead(
+    Object error,
+    StackTrace stackTrace,
+    Room analyticsRoom,
+    String language,
+  ) => ErrorHandler.logError(
+    e: error,
+    s: stackTrace,
+    data: {'analyticsRoomId': analyticsRoom.id, 'language': language},
+  );
+
+  static const _refusalsOfTheCaller = {
+    MatrixError.M_LIMIT_EXCEEDED,
+    MatrixError.M_FORBIDDEN,
+    MatrixError.M_UNKNOWN_TOKEN,
+  };
+
+  /// Reads [analyticsRoom] back to its start, a page at a time. Each page is
+  /// stored with where the next begins, so a read that stops goes on from
+  /// there.
+  Future<void> _loadHistory(
+    Room analyticsRoom,
+    String language,
+    AnalyticsHistoryLoad load,
+  ) async {
+    var from = load.resumeFrom;
+    while (true) {
+      final AnalyticsHistoryPage page;
+      try {
+        page = await analyticsRoom.getAnalyticsHistoryPage(
+          userId: client.userID!,
+          from: from,
+        );
+      } on MatrixException catch (e) {
+        // The server no longer takes the stored place: start from the newest
+        // event. The store skips the events it already holds. A refusal that
+        // is about the caller keeps the place for the next try.
+        if (from == null ||
+            from != load.resumeFrom ||
+            _refusalsOfTheCaller.contains(e.error)) {
+          rethrow;
+        }
+        from = null;
+        continue;
+      }
+      await dataService.storeHistoryPage(page, language, load);
+      if (page.reachedRoomStart) break;
+      from = page.olderFrom;
+    }
+    await dataService.finishHistoryLoad(language);
+  }
+
+  /// Reads the events newer than the store's newest and stores them in one
+  /// go: stored a page at a time, a read that stopped would leave a gap that
+  /// no later read asks for.
+  Future<void> _loadNewerEvents(Room analyticsRoom, String language) async {
     final events = await analyticsRoom.getAnalyticsEvents(
       userId: client.userID!,
-      since: lastUpdated,
+      since: await dataService.getLastUpdatedAnalytics(language),
     );
-
-    if (events == null || events.isEmpty) return;
-
+    if (events.isEmpty) return;
     await dataService.updateServerAnalytics(events, language);
   }
 

@@ -3253,7 +3253,6 @@
     "speakingExercisesTooltip": "Ομιλία",
     "duration": "Διάρκεια",
     "transcriptionFailed": "Αποτυχία μεταγραφής ήχου",
-    "aUserIsKnocking": "Ένας χρήστης ζητά να συμμετάσχει στο μάθημά σας",
     "usersAreKnocking": "{users} χρήστες ζητούν να συμμετάσχουν στο μάθημά σας",
     "failedToFetchTranscription": "Αποτυχία λήψης μεταγραφής",
     "deleteEmptySpaceDesc": "Το μάθημα θα διαγραφεί για όλους τους συμμετέχοντες. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.",
@@ -3358,7 +3357,7 @@
     "playWithAI": "Παίξτε με την Τεχνητή Νοημοσύνη προς το παρόν",
     "courseStartDesc": "Ο Pangea Bot είναι έτοιμος να ξεκινήσει οποιαδήποτε στιγμή!\n\n...αλλά η μάθηση είναι καλύτερη με φίλους!",
     "@@locale": "el",
-    "@@last_modified": "2026-12-29 15:26:38.243907",
+    "@@last_modified": "2026-12-29 12:25:23.079998",
     "@checkList": {
         "type": "String",
         "placeholders": {}
@@ -6425,10 +6424,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10955,7 +10950,6 @@
     "emailLoadErrorBody": "Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
     "writingAssistanceChoicesDescription": "Το Pangea Chat δεν διορθώνει ή μεταφράζει απλώς το μήνυμά σας. Σας δίνει επιλογές. Κάποιες είναι σωστές και κάποιες λανθασμένες, και μερικές φορές περισσότερες από μία είναι σωστές.",
     "translatingLabel": "Μεταφράζεται…",
-    "missionConversation": "Συνομιλία",
     "contentByCreator": "Από τον/την {name}",
     "turnPhoneUpright": "Γυρίστε το τηλέφωνό σας κάθετα για να χρησιμοποιήσετε το Pangea Chat",
     "protectedNowManages": "Το {course} διαχειρίζεται πλέον τον λογαριασμό σας",
@@ -10967,6 +10961,8 @@
     "welcomePauseSlides": "Παύση διαφανειών",
     "welcomePlaySlides": "Αναπαραγωγή διαφανειών",
     "courseCanDoListNewerFormat": "Η λίστα {canDo} αυτού του μαθήματος αποθηκεύτηκε με νεότερη έκδοση της εφαρμογής. Ενημερώστε την εφαρμογή για να τη δείτε.",
+    "courseNumberLabel": "Σε περιμένουν: {count}",
+    "missionConversation": "Συνομιλία",
     "xpToNextStar": "{xp} / {threshold} XP για το επόμενο αστέρι",
     "canDoCompletedActivities": "Ολοκληρωμένες δραστηριότητες ({num})",
     "canDoIncludedIn": "Περιλαμβάνεται σε",

@@ -3,19 +3,18 @@ import 'package:flutter/material.dart';
 import 'package:badges/badges.dart' as b;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/config/pangea_colors.dart';
+import 'package:fluffychat/features/attention_badges/course_number_badge.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/invited_chip.dart';
-import 'package:fluffychat/pangea/common/widgets/invited_course_badge.dart';
 import 'package:fluffychat/routes/courses/add_course_tile.dart';
 import 'package:fluffychat/routes/courses/add_course_tile_content.dart';
 
 /// Coverage for #7636: a course the learner has been *invited* to must read as
 /// an invitation, not as an error. In the courses list that means a gold
-/// "Invited" chip and an envelope glyph — never the error-colored warning badge
-/// the state used to borrow.
+/// "Invited" chip and the course's number in the same gold — never the
+/// error-colored warning badge the state used to borrow.
 class _StubCourseTileContent extends AddCourseTileContent {
   @override
   final bool invited;
@@ -27,12 +26,6 @@ class _StubCourseTileContent extends AddCourseTileContent {
 
   @override
   int? get members => 12;
-
-  @override
-  Future<Event?>? get unreadCoursePingEvent => Future.value(null);
-
-  @override
-  List<Room> get unreadRooms => const [];
 }
 
 void main() {
@@ -59,6 +52,8 @@ void main() {
               width: 360,
               child: AddCourseTile(
                 content: _StubCourseTileContent(invited: invited),
+                // What `CourseNumberBuilder` gives an invited course.
+                courseNumber: invited ? 1 : 0,
                 onTap: () {},
               ),
             ),
@@ -111,31 +106,26 @@ void main() {
     );
   });
 
-  testWidgets(
-    'invited course badge is gold and envelope-shaped, not an error',
-    (tester) async {
-      await pumpTile(tester, invited: true);
+  testWidgets('invited course wears a gold 1 on its picture, not an error', (
+    tester,
+  ) async {
+    await pumpTile(tester, invited: true);
 
-      expect(find.byType(InvitedCourseBadge), findsOneWidget);
+    final context = tester.element(find.byType(AddCourseTile));
+    final number = tester.widget<Text>(
+      find.descendant(
+        of: find.byType(CourseNumberBadge),
+        matching: find.text('1'),
+      ),
+    );
 
-      final context = tester.element(find.byType(AddCourseTile));
-      final icon = tester.widget<Icon>(
-        find.descendant(
-          of: find.byType(InvitedCourseBadge),
-          matching: find.byType(Icon),
-        ),
-      );
-
-      expect(icon.icon, Icons.mail);
-      expect(icon.icon, isNot(Icons.error_outline));
-      expect(icon.color, Theme.of(context).pangea.onGoldFixed);
-      expect(
-        icon.color,
-        isNot(Theme.of(context).colorScheme.error),
-        reason: 'an invitation is an opportunity, not a problem (#7636)',
-      );
-    },
-  );
+    expect(number.style?.color, Theme.of(context).pangea.onGoldFixed);
+    expect(
+      tester.widget<b.Badge>(find.byType(b.Badge)).badgeStyle.badgeColor,
+      isNot(Theme.of(context).colorScheme.error),
+      reason: 'an invitation is an opportunity, not a problem (#7636)',
+    );
+  });
 
   /// #8109: the chip and the badge are one state marker on one tile, so they
   /// must paint the *same* gold. Asserting `highlightColor` alone was not
@@ -159,7 +149,7 @@ void main() {
         );
         final badge = tester.widget<b.Badge>(
           find.descendant(
-            of: find.byType(InvitedCourseBadge),
+            of: find.byType(CourseNumberBadge),
             matching: find.byType(b.Badge),
           ),
         );
@@ -214,9 +204,6 @@ void main() {
     );
   });
 
-  // The joined branch of the tile renders `UnreadRoomsBadge`, which needs a
-  // `Provider<MatrixState>` this change doesn't touch — so the chip's own
-  // contract is covered directly instead of through a fully-mounted tile.
   testWidgets('chip paints icon and text with the on-gold ink', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

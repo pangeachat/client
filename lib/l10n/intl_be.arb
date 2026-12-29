@@ -3391,7 +3391,6 @@
     "speakingExercisesTooltip": "Гаварэнне",
     "duration": "Тэрмін",
     "transcriptionFailed": "Не ўдалося транскрыбаваць аўдыё",
-    "aUserIsKnocking": "1 карыстальнік запытваецца далучыцца да вашага курса",
     "usersAreKnocking": "{users} карыстальнікаў запытваюцца далучыцца да вашага курса",
     "failedToFetchTranscription": "Не ўдалося атрымаць транскрыпцыю",
     "deleteEmptySpaceDesc": "Курс будзе выдалены для ўсіх удзельнікаў. Гэты дзеянне нельга адмяніць.",
@@ -3496,7 +3495,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-29 15:26:36.000181",
+    "@@last_modified": "2026-12-29 12:25:06.821905",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -5736,10 +5735,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10100,7 +10095,6 @@
     "emailLoadErrorBody": "Праверце злучэнне і паспрабуйце яшчэ раз.",
     "writingAssistanceChoicesDescription": "Pangea Chat не проста выпраўляе або перакладае ваша паведамленне. Ён дае вам выбар. Некаторыя з іх правільныя, а некаторыя няправільныя, а часам правільных некалькі.",
     "translatingLabel": "Перакладаецца…",
-    "missionConversation": "Размова",
     "contentByCreator": "Ад {name}",
     "turnPhoneUpright": "Павярніце тэлефон вертыкальна, каб выкарыстоўваць Pangea Chat",
     "protectedNowManages": "{course} цяпер кіруе вашым уліковым запісам",
@@ -10112,6 +10106,8 @@
     "welcomePauseSlides": "Прыпыніць слайды",
     "welcomePlaySlides": "Прайграць слайды",
     "courseCanDoListNewerFormat": "Спіс {canDo} гэтага курса быў захаваны ў больш новай версіі праграмы. Абнавіце праграму, каб убачыць яго.",
+    "courseNumberLabel": "Чакаюць вас: {count}",
+    "missionConversation": "Размова",
     "xpToNextStar": "{xp} / {threshold} XP да наступнай зоркі",
     "canDoCompletedActivities": "Выкананыя дзеянні ({num})",
     "canDoIncludedIn": "Уключана ў",

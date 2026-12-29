@@ -3406,7 +3406,6 @@
     "speakingExercisesTooltip": "Ag labhairt",
     "duration": "Fad",
     "transcriptionFailed": "Theip ar an taifeadadh fuaime a tharchur",
-    "aUserIsKnocking": "Tá úsáideoir ag iarraidh dul isteach i do chúrsa",
     "usersAreKnocking": "{users} úsáideoirí ag iarraidh dul isteach i do chúrsa",
     "failedToFetchTranscription": "Theip ar an taifeadadh a fháil",
     "deleteEmptySpaceDesc": "Scriosfar an cúrsa do na rannpháirtithe go léir. Ní féidir an gníomh seo a chur ar ceal.",
@@ -3511,7 +3510,7 @@
     "playWithAI": "Imir le AI faoi láthair",
     "courseStartDesc": "Tá Bot Pangea réidh chun dul am ar bith!\n\n...ach is fearr foghlaim le cairde!",
     "@@locale": "ga",
-    "@@last_modified": "2026-12-29 15:26:40.809520",
+    "@@last_modified": "2026-12-29 12:25:08.651317",
     "@writeAMessageLangCodes": {
         "type": "String",
         "placeholders": {
@@ -5743,10 +5742,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10097,7 +10092,6 @@
     "emailLoadErrorBody": "Seiceáil do nasc agus bain triail eile as.",
     "writingAssistanceChoicesDescription": "Ní hamháin go gceartaíonn nó go n-aistríonn Pangea Chat do theachtaireacht. Tugann sé roghanna duit. Tá cuid acu ceart agus tá cuid acu mícheart, agus uaireanta bíonn níos mó ná ceann amháin ceart.",
     "translatingLabel": "Ag aistriú…",
-    "missionConversation": "Comhrá",
     "contentByCreator": "Le {name}",
     "turnPhoneUpright": "Cas do ghuthán ina sheasamh chun Pangea Chat a úsáid",
     "protectedNowManages": "Bainistíonn {course} do chuntas anois",
@@ -10109,6 +10103,8 @@
     "welcomePauseSlides": "Cuir na sleamhnáin ar sos",
     "welcomePlaySlides": "Seinn na sleamhnáin",
     "courseCanDoListNewerFormat": "Sábháladh liosta {canDo} an chúrsa seo le leagan níos nuaí den aip. Nuashonraigh an aip chun é a fheiceáil.",
+    "courseNumberLabel": "Ag fanacht leat: {count}",
+    "missionConversation": "Comhrá",
     "xpToNextStar": "{xp} / {threshold} XP go dtí an chéad réalta eile",
     "canDoCompletedActivities": "Gníomhaíochtaí críochnaithe ({num})",
     "canDoIncludedIn": "San áireamh i",

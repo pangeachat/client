@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:26:42.810096",
+    "@@last_modified": "2026-12-29 12:25:09.718957",
     "setAsCanonicalAlias": "Atur sebagai alias utama",
     "@setAsCanonicalAlias": {
         "type": "String",
@@ -3319,7 +3319,6 @@
     "speakingExercisesTooltip": "Berbicara",
     "duration": "Durasi",
     "transcriptionFailed": "Gagal menyalin audio",
-    "aUserIsKnocking": "1 pengguna meminta bergabung dengan kursus Anda",
     "usersAreKnocking": "{users} pengguna meminta bergabung dengan kursus Anda",
     "failedToFetchTranscription": "Gagal mengambil transkripsi",
     "deleteEmptySpaceDesc": "Kursus akan dihapus untuk semua peserta. Tindakan ini tidak dapat dibatalkan.",
@@ -5659,10 +5658,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10159,7 +10154,6 @@
     "emailLoadErrorBody": "Periksa koneksi Anda dan coba lagi.",
     "writingAssistanceChoicesDescription": "Pangea Chat tidak hanya mengoreksi atau menerjemahkan pesan Anda. Aplikasi ini memberi Anda pilihan. Beberapa benar dan beberapa salah, dan terkadang lebih dari satu benar.",
     "translatingLabel": "Menerjemahkan…",
-    "missionConversation": "Percakapan",
     "contentByCreator": "Oleh {name}",
     "turnPhoneUpright": "Posisikan ponsel Anda tegak untuk menggunakan Pangea Chat",
     "protectedNowManages": "{course} sekarang mengelola akun Anda",
@@ -10171,6 +10165,8 @@
     "welcomePauseSlides": "Jeda slide",
     "welcomePlaySlides": "Putar slide",
     "courseCanDoListNewerFormat": "Daftar {canDo} kursus ini disimpan dengan versi aplikasi yang lebih baru. Perbarui aplikasi untuk melihatnya.",
+    "courseNumberLabel": "Menunggu Anda: {count}",
+    "missionConversation": "Percakapan",
     "xpToNextStar": "{xp} / {threshold} XP menuju bintang berikutnya",
     "canDoCompletedActivities": "Aktivitas selesai ({num})",
     "canDoIncludedIn": "Termasuk dalam",

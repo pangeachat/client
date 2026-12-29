@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:26:56.437098",
+    "@@last_modified": "2026-12-29 12:25:15.026720",
     "about": "Giới thiệu",
     "@about": {
         "type": "String",
@@ -2806,7 +2806,6 @@
     "deleteSpaceDesc": "Khóa học và bất kỳ cuộc trò chuyện nào đã chọn sẽ bị xóa cho tất cả các thành viên và tất cả các tin nhắn trong cuộc trò chuyện sẽ không còn khả dụng để thực hành hoặc phân tích học tập. Hành động này không thể hoàn tác.",
     "configureSpace": "Cấu hình khóa học",
     "changeTheNameOfTheSpace": "Thay đổi tên của khóa học",
-    "aUserIsKnocking": "Có 1 người dùng đang yêu cầu tham gia khóa học của bạn",
     "usersAreKnocking": "{users} người dùng đang yêu cầu tham gia khóa học của bạn",
     "deleteEmptySpaceDesc": "Khóa học sẽ bị xóa cho tất cả các thành viên. Hành động này không thể hoàn tác.",
     "inThisSpace": "Trong khóa học này",
@@ -2951,10 +2950,6 @@
         "placeholders": {}
     },
     "@changeTheNameOfTheSpace": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -7437,7 +7432,6 @@
     "emailLoadErrorBody": "Kiểm tra kết nối của bạn và thử lại.",
     "writingAssistanceChoicesDescription": "Pangea Chat không chỉ sửa hoặc dịch tin nhắn của bạn. Ứng dụng đưa ra các lựa chọn. Một số đúng, một số sai và đôi khi có nhiều hơn một lựa chọn đúng.",
     "translatingLabel": "Đang dịch…",
-    "missionConversation": "Cuộc hội thoại",
     "contentByCreator": "Bởi {name}",
     "turnPhoneUpright": "Xoay điện thoại thẳng đứng để sử dụng Pangea Chat",
     "protectedNowManages": "{course} hiện quản lý tài khoản của bạn",
@@ -7449,6 +7443,8 @@
     "welcomePauseSlides": "Tạm dừng trang trình bày",
     "welcomePlaySlides": "Phát trang trình bày",
     "courseCanDoListNewerFormat": "Danh sách {canDo} của khóa học này đã được lưu bằng phiên bản ứng dụng mới hơn. Vui lòng cập nhật ứng dụng để xem.",
+    "courseNumberLabel": "Đang chờ bạn: {count}",
+    "missionConversation": "Cuộc hội thoại",
     "xpToNextStar": "{xp} / {threshold} XP để lên sao tiếp theo",
     "canDoCompletedActivities": "Hoạt động đã hoàn thành ({num})",
     "canDoIncludedIn": "Được bao gồm trong",

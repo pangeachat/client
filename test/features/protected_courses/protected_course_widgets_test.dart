@@ -40,6 +40,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
 import 'package:fluffychat/pangea/common/utils/open_dialogs.dart';
 import 'package:fluffychat/pangea/common/widgets/roving_focus_group.dart';
+import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/routes/chat/calls/call_panel.dart';
 import 'package:fluffychat/routes/chat/chat_details/chat_context_menu_action.dart';
 import 'package:fluffychat/routes/chat/chat_details/space_details.dart';
@@ -2000,6 +2001,35 @@ void main() {
     bool tourPointsAt(WidgetTester tester, String toolTip) =>
         tester.widget<NaviRailItem>(railItem(toolTip)).tutorialTargetId ==
         TutorialTargetIds.navCourses;
+
+    // #10323: a chat is not left off the Chats item for having a course.
+    testWidgets('counts an unread chat of a course on the Chats item', (
+      tester,
+    ) async {
+      const chat = '!courseChat:fakeServer.notExisting';
+      client.rooms.add(
+        Room(id: chat, client: client, notificationCount: 1)..setState(
+          StrippedStateEvent(
+            type: EventTypes.SpaceParent,
+            content: {
+              'via': ['fakeServer.notExisting'],
+            },
+            stateKey: course,
+            senderId: client.userID!,
+          ),
+        ),
+      );
+      await openRail(tester);
+
+      expect(client.getRoomById(chat)!.firstSpaceParent?.id, course);
+      expect(
+        tester
+            .widget<NaviRailItem>(railItem('All chats'))
+            .unreadRooms
+            .map((room) => room.id),
+        contains(chat),
+      );
+    });
 
     testWidgets('shows the courses and no Courses item', (tester) async {
       manage();

@@ -3379,7 +3379,6 @@
     "speakingExercisesTooltip": "Puhuminen",
     "duration": "Kesto",
     "transcriptionFailed": "Äänen litteröinti epäonnistui",
-    "aUserIsKnocking": "Yksi käyttäjä pyytää liittymään kurssiisi",
     "usersAreKnocking": "{users} käyttäjää pyytää liittymään kurssiisi",
     "failedToFetchTranscription": "Äänityksen hakeminen epäonnistui",
     "deleteEmptySpaceDesc": "Kurssi poistetaan kaikilta osallistujilta. Tätä toimintoa ei voi peruuttaa.",
@@ -3484,7 +3483,7 @@
     "playWithAI": "Leiki tekoälyn kanssa nyt",
     "courseStartDesc": "Pangea Bot on valmis milloin tahansa!\n\n...mutta oppiminen on parempaa ystävien kanssa!",
     "@@locale": "fi",
-    "@@last_modified": "2026-12-29 15:26:39.379866",
+    "@@last_modified": "2026-12-29 12:25:08.528213",
     "@notificationRuleJitsi": {
         "type": "String",
         "placeholders": {}
@@ -5724,10 +5723,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10123,7 +10118,6 @@
     "emailLoadErrorBody": "Tarkista yhteytesi ja yritä uudelleen.",
     "writingAssistanceChoicesDescription": "Pangea Chat ei ainoastaan korjaa tai käännä viestiäsi. Se antaa sinulle vaihtoehtoja. Jotkut ovat oikein ja jotkut väärin, ja joskus useampi kuin yksi on oikein.",
     "translatingLabel": "Käännetään…",
-    "missionConversation": "Keskustelu",
     "contentByCreator": "Tekijä: {name}",
     "turnPhoneUpright": "Käännä puhelin pystyasentoon käyttääksesi Pangea Chatia",
     "protectedNowManages": "{course} hallinnoi nyt tiliäsi",
@@ -10135,6 +10129,8 @@
     "welcomePauseSlides": "Keskeytä diat",
     "welcomePlaySlides": "Toista diat",
     "courseCanDoListNewerFormat": "Tämän kurssin {canDo}-lista tallennettiin sovelluksen uudemmalla versiolla. Päivitä sovellus nähdäksesi sen.",
+    "courseNumberLabel": "Odottaa sinua: {count}",
+    "missionConversation": "Keskustelu",
     "xpToNextStar": "{xp} / {threshold} XP seuraavaan tähteen",
     "canDoCompletedActivities": "Suoritetut aktiviteetit ({num})",
     "canDoIncludedIn": "Sisältyy",

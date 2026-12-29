@@ -1,6 +1,6 @@
 {
     "@@locale": "ru",
-    "@@last_modified": "2026-12-29 15:26:52.125280",
+    "@@last_modified": "2026-12-29 12:25:25.832118",
     "about": "О проекте",
     "@about": {
         "type": "String",
@@ -4005,7 +4005,6 @@
     "noChatsFoundHereYet": "Здесь пока нет чатов",
     "duration": "Длительность",
     "transcriptionFailed": "Не удалось расшифровать аудио",
-    "aUserIsKnocking": "1 пользователь запрашивает присоединиться к вашему курсу",
     "usersAreKnocking": "{users} пользователей запрашивают присоединиться к вашему курсу",
     "failedToFetchTranscription": "Не удалось получить транскрипцию",
     "deleteEmptySpaceDesc": "Курс будет удален для всех участников. Это действие нельзя отменить.",
@@ -6566,10 +6565,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -11056,7 +11051,6 @@
     "emailLoadErrorBody": "Проверьте соединение и повторите попытку.",
     "writingAssistanceChoicesDescription": "Pangea Chat не просто исправляет или переводит ваше сообщение. Он предлагает вам варианты. Некоторые из них правильные, некоторые — нет, а иногда правильных вариантов несколько.",
     "translatingLabel": "Перевод…",
-    "missionConversation": "Разговор",
     "contentByCreator": "От {name}",
     "turnPhoneUpright": "Поверните телефон вертикально, чтобы использовать Pangea Chat",
     "protectedNowManages": "{course} теперь управляет вашей учетной записью",
@@ -11068,6 +11062,8 @@
     "welcomePauseSlides": "Приостановить слайды",
     "welcomePlaySlides": "Воспроизвести слайды",
     "courseCanDoListNewerFormat": "Список {canDo} этого курса был сохранен в более новой версии приложения. Обновите приложение, чтобы увидеть его.",
+    "courseNumberLabel": "Ждет вас: {count}",
+    "missionConversation": "Разговор",
     "xpToNextStar": "{xp} / {threshold} XP до следующей звезды",
     "canDoCompletedActivities": "Завершенные действия ({num})",
     "canDoIncludedIn": "Включено в",

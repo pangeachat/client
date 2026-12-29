@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:26:43.301807",
+    "@@last_modified": "2026-12-29 12:25:09.945537",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -3319,7 +3319,6 @@
     "speakingExercisesTooltip": "Parlare",
     "duration": "Durata",
     "transcriptionFailed": "Impossibile trascrivere l'audio",
-    "aUserIsKnocking": "1 utente sta chiedendo di unirsi al tuo corso",
     "usersAreKnocking": "{users} utenti stanno chiedendo di unirsi al tuo corso",
     "failedToFetchTranscription": "Impossibile recuperare la trascrizione",
     "deleteEmptySpaceDesc": "Il corso verrà eliminato per tutti i partecipanti. Questa azione non può essere annullata.",
@@ -5659,10 +5658,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10159,7 +10154,6 @@
     "emailLoadErrorBody": "Controlla la tua connessione e riprova.",
     "writingAssistanceChoicesDescription": "Pangea Chat non si limita a correggere o tradurre il tuo messaggio. Ti offre delle scelte. Alcune sono giuste e alcune sono sbagliate, e a volte più di una è giusta.",
     "translatingLabel": "Traduzione in corso…",
-    "missionConversation": "Conversazione",
     "contentByCreator": "Di {name}",
     "turnPhoneUpright": "Tieni il telefono in verticale per usare Pangea Chat",
     "protectedNowManages": "{course} ora gestisce il tuo account",
@@ -10171,6 +10165,8 @@
     "welcomePauseSlides": "Metti in pausa le slide",
     "welcomePlaySlides": "Riproduci le slide",
     "courseCanDoListNewerFormat": "L'elenco {canDo} di questo corso è stato salvato con una versione più recente dell'app. Aggiorna l'app per visualizzarlo.",
+    "courseNumberLabel": "Ti aspettano: {count}",
+    "missionConversation": "Conversazione",
     "xpToNextStar": "{xp} / {threshold} XP alla prossima stella",
     "canDoCompletedActivities": "Attività completate ({num})",
     "canDoIncludedIn": "Incluso in",

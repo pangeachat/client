@@ -2795,7 +2795,6 @@
     "speakingExercisesTooltip": "ནང་སྐད",
     "duration": "ཆོས་ཚད",
     "transcriptionFailed": "རང་སྣང་ཚིག་གི་སྐད་རེད་མེད།",
-    "aUserIsKnocking": "1 སྤྱིར་བཏང་བའི་ལས་སྤྱོད་སྤྱོད་མཁན་གྱིས་སྤྱོད་དགོས་ཡོད།",
     "usersAreKnocking": "{users} སྤྱིར་བཏང་བའི་ལས་སྤྱོད་སྤྱོད་མཁན་ཚོས་སྤྱོད་དགོས་ཡོད།",
     "failedToFetchTranscription": "རང་སྣང་ཚིག་གི་སྐད་རེད་མེད།",
     "deleteEmptySpaceDesc": "འདི་ལས་སྤྱོད་ལས་སྤྱོད་མི་ཚུལ་ལས་སྤྱོད་གནང་བའི་སློབ་ཚན་ཚུ་གཏོད་ནས་སྤྱོད་མི་ཚུལ་ལས་སྤྱོད་གནང་བའི་ལས་རོལ།",
@@ -2880,7 +2879,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-29 15:26:37.740003",
+    "@@last_modified": "2026-12-29 12:25:07.296629",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -5584,10 +5583,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -9695,7 +9690,6 @@
     "emailLoadErrorBody": "ཁྱེད་ཀྱི་དྲ་འབྲེལ་ཞིབ་བཤེར་བྱས་ནས་བསྐྱར་དུ་ཚོད་ལྟ་བྱེད་རོགས།",
     "writingAssistanceChoicesDescription": "Pangea Chat གྱིས་ཁྱེད་ཀྱི་འཕྲིན་ཐུང་དག་བསྐྱར་བཅོས་དང་ཡང་ན་བསྒྱུར་བ་ཙམ་མི་བྱེད། དེས་ཁྱེད་ལ་འདེམས་གཞི་སྟེར། འགའ་ཞིག་ནི་ཡང་དག་པ་དང་འགའ་ཞིག་ནི་ནོར་འཁྲུལ་ཅན་ཡིན་ལ། སྐབས་རེ་གཅིག་ལས་མང་བ་ཡང་དག་པ་ཡིན་སྲིད།",
     "translatingLabel": "སྒྱུར་བཞིན་པ…",
-    "missionConversation": "ཁ་བརྡ།",
     "contentByCreator": "{name}ཡིས་བཟོས་པ་",
     "turnPhoneUpright": "Pangea Chat བེད་སྤྱོད་གཏོང་བར་ཁྱེད་ཀྱི་ཁ་པར་དྲང་པོར་བསྒར་རོགས།",
     "protectedNowManages": "{course} ད་ལྟ་ཁྱེད་ཀྱི་རྩིས་ཐོ་དོ་དམ་བྱེད་ཀྱི་ཡོད།",
@@ -9707,6 +9701,8 @@
     "welcomePauseSlides": "སྒྲུབ་བྱེད་མཚམས་འཇོག",
     "welcomePlaySlides": "སྒྲུབ་བྱེད་གཏོང་བ།",
     "courseCanDoListNewerFormat": "སློབ་ཚན་འདིའི་ {canDo} ཐོ་གཞུང་འདི་མཉེན་ཆས་ཀྱི་ཐོན་གསར་པའི་ནང་ཉར་ཚགས་བྱས་ཡོད། དེ་མཐོང་བར་མཉེན་ཆས་གསར་སྒྱུར་བྱེད་དགོས།",
+    "courseNumberLabel": "ཁྱེད་རང་ལ་སྒུག་བཞིན་པ། {count}",
+    "missionConversation": "ཁ་བརྡ།",
     "xpToNextStar": "{xp} / {threshold} སྐར་མ་རྗེས་མའི་ XP",
     "canDoCompletedActivities": "ལས་འགུལ་གྲུབ་ཟིན་པ། ({num})",
     "canDoIncludedIn": "འདིའི་ནང་ཚུད་ཡོད།",

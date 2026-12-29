@@ -2946,7 +2946,6 @@
     "speakingExercisesTooltip": "Parlante",
     "duration": "Durada",
     "transcriptionFailed": "Fallite a transcribir le audio",
-    "aUserIsKnocking": "Un usator es requestante a juncar a tu cors",
     "usersAreKnocking": "{users} usatores es requestante a juncar a tu cors",
     "failedToFetchTranscription": "Fallite a reciper le transcription",
     "deleteEmptySpaceDesc": "Le cors essera delite pro tote le participantes. Iste action non pote esser annullate.",
@@ -3051,7 +3050,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-29 15:26:42.528264",
+    "@@last_modified": "2026-12-29 12:25:10.308005",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -6182,10 +6181,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10712,7 +10707,6 @@
     "emailLoadErrorBody": "Controla vor conexion e prova denov.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne just correcte o traduce your message. It dona you choices. Alcun es recte e alcun es fals, e a veces plus quam un es recte.",
     "translatingLabel": "Traducente…",
-    "missionConversation": "Cunversaziun",
     "contentByCreator": "Le {name}",
     "turnPhoneUpright": "Tene tui telefon vertical por usar Pangea Chat",
     "protectedNowManages": "Bainistíonn {course} do chuntas anois",
@@ -10724,6 +10718,8 @@
     "welcomePauseSlides": "Pausar slides",
     "welcomePlaySlides": "Luder slides",
     "courseCanDoListNewerFormat": "Sábháladh liosta {canDo} an chúrsa seo le leagan níos nuaí den aip. Nuashonraigh an aip chun é a fheiceáil.",
+    "courseNumberLabel": "Atendent te: {count}",
+    "missionConversation": "Cunversaziun",
     "xpToNextStar": "{xp} / {threshold} XP to next star",
     "canDoCompletedActivities": "Completed activities ({num})",
     "canDoIncludedIn": "Included in",

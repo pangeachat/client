@@ -1,6 +1,6 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2026-12-29 15:26:37.637437",
+    "@@last_modified": "2026-12-29 12:25:07.887835",
     "alwaysUse24HourFormat": "true",
     "@alwaysUse24HourFormat": {
         "description": "Set to true to always display time of day in 24 hour format."
@@ -3422,7 +3422,6 @@
     "speakingExercisesTooltip": "Sprechen",
     "duration": "Dauer",
     "transcriptionFailed": "Transkription des Audios fehlgeschlagen",
-    "aUserIsKnocking": "Ein Benutzer bittet, deinem Kurs beizutreten",
     "usersAreKnocking": "{users} Benutzer bitten, deinem Kurs beizutreten",
     "failedToFetchTranscription": "Transkription konnte nicht abgerufen werden",
     "deleteEmptySpaceDesc": "Der Kurs wird für alle Teilnehmer gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.",
@@ -5757,10 +5756,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10073,7 +10068,6 @@
     "emailLoadErrorBody": "Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "writingAssistanceChoicesDescription": "Pangea Chat korrigiert oder übersetzt Ihre Nachricht nicht nur. Es bietet Ihnen Auswahlmöglichkeiten. Einige sind richtig und einige sind falsch, und manchmal sind mehrere richtig.",
     "translatingLabel": "Übersetze…",
-    "missionConversation": "Unterhaltung",
     "contentByCreator": "Von {name}",
     "turnPhoneUpright": "Halte dein Telefon aufrecht, um Pangea Chat zu nutzen",
     "protectedNowManages": "{course} verwaltet jetzt dein Konto",
@@ -10085,6 +10079,8 @@
     "welcomePauseSlides": "Folien anhalten",
     "welcomePlaySlides": "Folien abspielen",
     "courseCanDoListNewerFormat": "Die Liste „{canDo}“ dieses Kurses wurde mit einer neueren Version der App gespeichert. Aktualisiere die App, um sie anzuzeigen.",
+    "courseNumberLabel": "Warten auf dich: {count}",
+    "missionConversation": "Unterhaltung",
     "xpToNextStar": "{xp} / {threshold} XP bis zum nächsten Stern",
     "canDoCompletedActivities": "Abgeschlossene Aktivitäten ({num})",
     "canDoIncludedIn": "Enthalten in",

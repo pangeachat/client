@@ -1926,7 +1926,6 @@
     "speakingExercisesTooltip": "Pagsasalita",
     "duration": "Tagal",
     "transcriptionFailed": "Nabigo sa pag-transcribe ng audio",
-    "aUserIsKnocking": "Isang user ang humihiling na sumali sa iyong kurso",
     "usersAreKnocking": "{users} na mga user ang humihiling na sumali sa iyong kurso",
     "failedToFetchTranscription": "Nabigong makuha ang transkripsyon",
     "deleteEmptySpaceDesc": "Ang kurso ay tatanggalin para sa lahat ng kalahok. Hindi maaaring baligtarin ang aksyong ito.",
@@ -2041,7 +2040,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-29 15:26:39.277807",
+    "@@last_modified": "2026-12-29 12:25:08.698155",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -6420,10 +6419,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10940,7 +10935,6 @@
     "emailLoadErrorBody": "Suriin ang iyong koneksyon at subukang muli.",
     "writingAssistanceChoicesDescription": "Hindi lang kinokorek o isinasalin ng Pangea Chat ang iyong mensahe. Nagbibigay ito sa iyo ng mga pagpipilian. Ang ilan ay tama at ang ilan ay mali, at kung minsan higit sa isa ang tama.",
     "translatingLabel": "Isinasalin…",
-    "missionConversation": "Pag-uusap",
     "contentByCreator": "Ni {name}",
     "turnPhoneUpright": "Itayo nang patayo ang iyong telepono para magamit ang Pangea Chat",
     "protectedNowManages": "Pinamamahalaan na ngayon ng {course} ang iyong account",
@@ -10952,6 +10946,8 @@
     "welcomePauseSlides": "I-pause ang mga slide",
     "welcomePlaySlides": "I-play ang mga slide",
     "courseCanDoListNewerFormat": "Ang listahan ng {canDo} ng kursong ito ay na-save gamit ang mas bagong bersyon ng app. I-update ang app para makita ito.",
+    "courseNumberLabel": "Naghihintay sa iyo: {count}",
+    "missionConversation": "Pag-uusap",
     "xpToNextStar": "{xp} / {threshold} XP para sa susunod na bituin",
     "canDoCompletedActivities": "Nakumpletong aktibidad ({num})",
     "canDoIncludedIn": "Kasama sa",

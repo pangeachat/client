@@ -1,6 +1,6 @@
 {
     "@@locale": "hu",
-    "@@last_modified": "2026-12-29 15:26:42.338282",
+    "@@last_modified": "2026-12-29 12:25:09.347053",
     "about": "Névjegy",
     "@about": {
         "type": "String",
@@ -3304,7 +3304,6 @@
     "speakingExercisesTooltip": "Beszéd",
     "duration": "Időtartam",
     "transcriptionFailed": "A hang átirata nem sikerült",
-    "aUserIsKnocking": "1 felhasználó kér csatlakozást a kurzusodhoz",
     "usersAreKnocking": "{users} felhasználó kér csatlakozást a kurzusodhoz",
     "failedToFetchTranscription": "Nem sikerült letölteni a átírást",
     "deleteEmptySpaceDesc": "A kurzus minden résztvevő számára törlésre kerül. Ez a művelet nem vonható vissza.",
@@ -5659,10 +5658,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10189,7 +10184,6 @@
     "emailLoadErrorBody": "Ellenőrizze a kapcsolatot, és próbálja újra.",
     "writingAssistanceChoicesDescription": "A Pangea Chat nem csak kijavítja vagy lefordítja az üzenetedet. Választási lehetőségeket kínál. Némelyik helyes, némelyik helytelen, és néha több is helyes.",
     "translatingLabel": "Fordítás…",
-    "missionConversation": "Beszélgetés",
     "contentByCreator": "Írta: {name}",
     "turnPhoneUpright": "Fordítsd függőlegesen a telefont a Pangea Chat használatához",
     "protectedNowManages": "{course} mostantól kezeli a fiókodat",
@@ -10201,6 +10195,8 @@
     "welcomePauseSlides": "Diák szüneteltetése",
     "welcomePlaySlides": "Diák lejátszása",
     "courseCanDoListNewerFormat": "A kurzus {canDo} listáját az alkalmazás újabb verziójával mentettük. Frissítse az alkalmazást a megtekintéséhez.",
+    "courseNumberLabel": "Vár rád: {count}",
+    "missionConversation": "Beszélgetés",
     "xpToNextStar": "{xp} / {threshold} XP a következő csillagig",
     "canDoCompletedActivities": "Befejezett tevékenységek ({num})",
     "canDoIncludedIn": "Tartalmazza",

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:26:49.069269",
+    "@@last_modified": "2026-12-29 12:25:12.299740",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -3301,7 +3301,6 @@
     "speakingExercisesTooltip": "Tale",
     "duration": "Varighet",
     "transcriptionFailed": "Kunne ikke transkribere lyd",
-    "aUserIsKnocking": "1 bruker ønsker å bli med i kurset ditt",
     "usersAreKnocking": "{users} brukere ønsker å bli med i kurset ditt",
     "failedToFetchTranscription": "Kunne ikke hente transkripsjon",
     "deleteEmptySpaceDesc": "Kurset vil bli slettet for alle deltakere. Denne handlingen kan ikke angres.",
@@ -5792,10 +5791,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10143,7 +10138,6 @@
     "emailLoadErrorBody": "Sjekk tilkoblingen din og prøv igjen.",
     "writingAssistanceChoicesDescription": "Pangea Chat korrigerer eller oversetter ikke bare meldingen din. Den gir deg valg. Noen er riktige og noen er feil, og noen ganger er mer enn én riktig.",
     "translatingLabel": "Oversetter…",
-    "missionConversation": "Samtale",
     "contentByCreator": "Av {name}",
     "turnPhoneUpright": "Hold telefonen loddrett for å bruke Pangea Chat",
     "protectedNowManages": "{course} administrerer nå kontoen din",
@@ -10155,6 +10149,8 @@
     "welcomePauseSlides": "Sett lysbilder på pause",
     "welcomePlaySlides": "Spill av lysbilder",
     "courseCanDoListNewerFormat": "Denne {canDo}-listen for kurset ble lagret med en nyere versjon av appen. Oppdater appen for å se den.",
+    "courseNumberLabel": "Venter på deg: {count}",
+    "missionConversation": "Samtale",
     "xpToNextStar": "{xp} / {threshold} XP til neste stjerne",
     "canDoCompletedActivities": "Fullførte aktiviteter ({num})",
     "canDoIncludedIn": "Inkludert i",

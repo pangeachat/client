@@ -1794,7 +1794,6 @@
     "speakingExercisesTooltip": "საუბარი",
     "duration": "ხანგრძლივობა",
     "transcriptionFailed": "აუდიო ტრანსკრიპტის მიღება ვერ მოხერხდა",
-    "aUserIsKnocking": "1 მომხმარებელი სთხოვს თქვენს კურსში ჩართვას",
     "usersAreKnocking": "{users} მომხმარებელი სთხოვს თქვენს კურსში ჩართვას",
     "failedToFetchTranscription": "ტრანსკრიპტის მიღება ვერ მოხერხდა",
     "deleteEmptySpaceDesc": "კურსი წაიშლება ყველა მონაწილისთვის. ეს მოქმედება ვერ იქნება გაუქმებული.",
@@ -1899,7 +1898,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-29 15:26:44.455249",
+    "@@last_modified": "2026-12-29 12:25:10.355558",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -6453,10 +6452,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "@aUserIsKnocking": {
-        "type": "String",
-        "placeholders": {}
-    },
     "@usersAreKnocking": {
         "type": "int",
         "placeholders": {
@@ -10980,7 +10975,6 @@
     "emailLoadErrorBody": "შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
     "writingAssistanceChoicesDescription": "Pangea Chat არამხოლოდ ასწორებს ან თარგმნის თქვენს შეტყობინებას. ის გაძლევთ არჩევანის საშუალებას. ზოგი სწორია, ზოგი არასწორი, ზოგჯერ კი ერთზე მეტია სწორი.",
     "translatingLabel": "ითარგმნება…",
-    "missionConversation": "საუბარი",
     "contentByCreator": "ავტორი: {name}",
     "turnPhoneUpright": "გადაატრიალეთ ტელეფონი ვერტიკალურად Pangea Chat-ის გამოსაყენებლად",
     "protectedNowManages": "{course} ახლა მართავს თქვენს ანგარიშს",
@@ -10992,6 +10986,8 @@
     "welcomePauseSlides": "სლაიდების დაპაუზება",
     "welcomePlaySlides": "სლაიდების დაკვრა",
     "courseCanDoListNewerFormat": "ამ კურსის {canDo} სია შენახულია აპის უფრო ახალი ვერსიით. განაახლეთ აპი მის სანახავად.",
+    "courseNumberLabel": "გელოდებათ: {count}",
+    "missionConversation": "საუბარი",
     "xpToNextStar": "{xp} / {threshold} XP შემდეგ ვარსკვლავამდე",
     "canDoCompletedActivities": "დასრულებული აქტივობები ({num})",
     "canDoIncludedIn": "შედის",

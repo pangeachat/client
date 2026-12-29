@@ -1,6 +1,6 @@
 {
     "@@locale": "fr",
-    "@@last_modified": "2026-12-29 15:26:39.362844",
+    "@@last_modified": "2026-12-29 12:25:08.543222",
     "about": "À propos",
     "@about": {
         "type": "String",
@@ -3205,7 +3205,6 @@
     "speakingExercisesTooltip": "Parler",
     "duration": "Durée",
     "transcriptionFailed": "Échec de la transcription de l'audio",
-    "aUserIsKnocking": "1 utilisateur demande à rejoindre votre cours",
     "usersAreKnocking": "{users} utilisateurs demandent à rejoindre votre cours",
     "failedToFetchTranscription": "Échec de la récupération de la transcription",
     "deleteEmptySpaceDesc": "Le cours sera supprimé pour tous les participants. Cette action est irréversible.",
@@ -5923,10 +5922,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10438,7 +10433,6 @@
     "emailLoadErrorBody": "Vérifiez votre connexion et réessayez.",
     "writingAssistanceChoicesDescription": "Pangea Chat ne se contente pas de corriger ou de traduire votre message. Il vous offre des choix. Certains sont corrects, d'autres non, et parfois plusieurs sont corrects.",
     "translatingLabel": "Traduction en cours…",
-    "missionConversation": "Conversation",
     "contentByCreator": "Par {name}",
     "turnPhoneUpright": "Mettez votre téléphone à la verticale pour utiliser Pangea Chat",
     "protectedNowManages": "{course} gère maintenant votre compte",
@@ -10450,6 +10444,8 @@
     "welcomePauseSlides": "Mettre les diapositives en pause",
     "welcomePlaySlides": "Lancer les diapositives",
     "courseCanDoListNewerFormat": "La liste {canDo} de ce cours a été enregistrée avec une version plus récente de l'application. Mettez à jour l'application pour la voir.",
+    "courseNumberLabel": "En attente : {count}",
+    "missionConversation": "Conversation",
     "xpToNextStar": "{xp} / {threshold} XP pour la prochaine étoile",
     "canDoCompletedActivities": "Activités terminées ({num})",
     "canDoIncludedIn": "Inclus dans",

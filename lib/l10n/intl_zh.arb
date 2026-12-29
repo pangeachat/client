@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-29 15:26:57.683070",
+    "@@last_modified": "2026-12-29 12:25:25.823309",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -3401,7 +3401,6 @@
     "speakingExercisesTooltip": "口语练习",
     "duration": "时长",
     "transcriptionFailed": "音频转录失败",
-    "aUserIsKnocking": "有1个用户请求加入你的课程",
     "usersAreKnocking": "{users}个用户请求加入你的课程",
     "failedToFetchTranscription": "获取转录失败",
     "deleteEmptySpaceDesc": "课程将被所有参与者删除。此操作无法撤销。",
@@ -5736,10 +5735,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10086,7 +10081,6 @@
     "emailLoadErrorBody": "请检查您的网络连接，然后重试。",
     "writingAssistanceChoicesDescription": "Pangea Chat 不仅仅是纠正或翻译您的消息。它会为您提供选择。有些是正确的，有些是错误的，有时不止一个选项是正确的。",
     "translatingLabel": "正在翻译…",
-    "missionConversation": "对话",
     "contentByCreator": "作者：{name}",
     "turnPhoneUpright": "请竖直握持手机以使用 Pangea Chat",
     "protectedNowManages": "{course} 现在管理您的帐户",
@@ -10098,6 +10092,8 @@
     "welcomePauseSlides": "暂停幻灯片",
     "welcomePlaySlides": "播放幻灯片",
     "courseCanDoListNewerFormat": "本课程的“{canDo}”列表是用较新版本的应用程序保存的。请更新应用程序以查看。",
+    "courseNumberLabel": "等你来：{count}",
+    "missionConversation": "对话",
     "xpToNextStar": "距离下一颗星 {xp} / {threshold} 经验值",
     "canDoCompletedActivities": "已完成的活动 ({num})",
     "canDoIncludedIn": "包含在",

@@ -10,6 +10,7 @@ import 'package:fluffychat/pangea/common/network/rate_limit_pause.dart';
 import 'package:fluffychat/pangea/common/network/requests.dart';
 import 'package:fluffychat/pangea/common/network/urls.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
+import 'package:fluffychat/routes/world/map_view_wrap.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
 /// World-map pins for a viewport, via the choreographer bbox endpoint
@@ -58,9 +59,9 @@ class ActivityMapRepo {
     if (QuestRepo.activityReadPause.isPaused) {
       QuestRepo.activityReadPause.reportSuppressionOnce({
         'min_lat': bounds.south,
-        'min_lng': bounds.west,
+        'min_lng': bounds.wrappedWest,
         'max_lat': bounds.north,
-        'max_lng': bounds.east,
+        'max_lng': bounds.wrappedEast,
         if (l2 != null && l2.isNotEmpty) 'l2': l2,
         if (l1 != null && l1.isNotEmpty) 'l1': l1,
       });
@@ -68,9 +69,9 @@ class ActivityMapRepo {
     }
     final params = <String, String>{
       'min_lat': '${bounds.south}',
-      'min_lng': '${bounds.west}',
+      'min_lng': '${bounds.wrappedWest}',
       'max_lat': '${bounds.north}',
-      'max_lng': '${bounds.east}',
+      'max_lng': '${bounds.wrappedEast}',
       if (l2 != null && l2.isNotEmpty) 'l2': l2,
       if (l1 != null && l1.isNotEmpty) 'l1': l1,
       'limit': '$limit',

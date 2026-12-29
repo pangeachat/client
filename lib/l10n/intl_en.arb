@@ -4078,7 +4078,6 @@
     "speakingExercisesTooltip": "Speaking",
     "duration": "Duration",
     "transcriptionFailed": "Failed to transcribe audio",
-    "aUserIsKnocking": "1 user is requesting to join your course",
     "usersAreKnocking": "{users} users are requesting to join your course",
     "@usersAreKnocking": {
         "type": "int",
@@ -7511,6 +7510,15 @@
         "description": "Shown on a course page when the course's Can-Do list was saved in a format this version of the app cannot read. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
         "placeholders": {
             "canDo": {
+                "type": "String"
+            }
+        }
+    },
+    "courseNumberLabel": "Waiting for you: {count}",
+    "@courseNumberLabel": {
+        "description": "Screen reader label for the numbered badge on a course's picture. count is how many things in that course wait for the learner's answer: pings to join a session, an invitation, and requests.",
+        "placeholders": {
+            "count": {
                 "type": "String"
             }
         }

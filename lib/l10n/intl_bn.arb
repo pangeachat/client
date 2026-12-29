@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-29 15:26:35.988526",
+    "@@last_modified": "2026-12-29 12:25:06.736169",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -2950,7 +2950,6 @@
     "speakingExercisesTooltip": "বলা",
     "duration": "সময়কাল",
     "transcriptionFailed": "অডিও ট্রান্সক্রিপশন ব্যর্থ হয়েছে",
-    "aUserIsKnocking": "1 ব্যবহারকারী আপনার কোর্সে যোগ দিতে অনুরোধ করছে",
     "usersAreKnocking": "{users} ব্যবহারকারী আপনার কোর্সে যোগ দিতে অনুরোধ করছে",
     "failedToFetchTranscription": "ট্রান্সক্রিপশন আনতে ব্যর্থ হয়েছে",
     "deleteEmptySpaceDesc": "কোর্সটি সব অংশগ্রহণকারীর জন্য মুছে ফেলা হবে। এই কাজটি পূর্বাবস্থায় ফিরিয়ে আনা যাবে না।",
@@ -6178,10 +6177,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -10708,7 +10703,6 @@
     "emailLoadErrorBody": "আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
     "writingAssistanceChoicesDescription": "Pangea Chat শুধু আপনার মেসেজ ঠিক করে বা অনুবাদ করে না। এটি আপনাকে বিকল্প দেয়। কিছু সঠিক এবং কিছু ভুল, এবং কখনও কখনও একাধিক সঠিক হয়।",
     "translatingLabel": "অনুবাদ হচ্ছে...",
-    "missionConversation": "কথোপকথন",
     "contentByCreator": "{name} দ্বারা",
     "turnPhoneUpright": "Pangea Chat ব্যবহার করতে আপনার ফোন সোজা করে ধরুন",
     "protectedNowManages": "{course} এখন আপনার অ্যাকাউন্ট পরিচালনা করে",
@@ -10720,6 +10714,8 @@
     "welcomePauseSlides": "স্লাইডগুলি থামাুন",
     "welcomePlaySlides": "স্লাইডগুলি চালান",
     "courseCanDoListNewerFormat": "এই কোর্সের {canDo} তালিকা অ্যাপের একটি নতুন সংস্করণ দিয়ে সংরক্ষণ করা হয়েছে। এটি দেখতে অ্যাপটি আপডেট করুন।",
+    "courseNumberLabel": "আপনার জন্য অপেক্ষা করছে: {count}",
+    "missionConversation": "কথোপকথন",
     "xpToNextStar": "পরবর্তী তারার জন্য {xp} / {threshold} XP",
     "canDoCompletedActivities": "সম্পূর্ণ করা কার্যক্রম ({num})",
     "canDoIncludedIn": "অন্তর্ভুক্ত",

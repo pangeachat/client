@@ -1,6 +1,6 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2026-12-29 15:26:52.388022",
+    "@@last_modified": "2026-12-29 12:25:13.479310",
     "about": "O aplikácii",
     "@about": {
         "type": "String",
@@ -2248,7 +2248,6 @@
     "speakingExercisesTooltip": "Hovorenie",
     "duration": "Trvanie",
     "transcriptionFailed": "Nepodarilo sa prepisovať zvuk",
-    "aUserIsKnocking": "1 používateľ žiada o pripojenie k vášmu kurzu",
     "usersAreKnocking": "{users} používateľov žiada o pripojenie k vášmu kurzu",
     "failedToFetchTranscription": "Nepodarilo sa načítať prepis",
     "deleteEmptySpaceDesc": "Kurz bude vymazaný pre všetkých účastníkov. Táto akcia sa nedá vrátiť späť.",
@@ -6495,10 +6494,6 @@
         "placeholders": {}
     },
     "@transcriptionFailed": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "@aUserIsKnocking": {
         "type": "String",
         "placeholders": {}
     },
@@ -11025,7 +11020,6 @@
     "emailLoadErrorBody": "Skontrolujte pripojenie a skúste to znova.",
     "writingAssistanceChoicesDescription": "Pangea Chat vašu správu nielen opraví alebo preloží. Ponúka vám možnosti. Niektoré sú správne, iné nesprávne a niekedy je správnych aj viacero možností.",
     "translatingLabel": "Prekladá sa…",
-    "missionConversation": "Konverzácia",
     "contentByCreator": "Od {name}",
     "turnPhoneUpright": "Otočte telefón zvisle, aby ste mohli používať Pangea Chat",
     "protectedNowManages": "{course} teraz spravuje váš účet",
@@ -11037,6 +11031,8 @@
     "welcomePauseSlides": "Pozastaviť snímky",
     "welcomePlaySlides": "Prehrať snímky",
     "courseCanDoListNewerFormat": "Zoznam {canDo} tohto kurzu bol uložený v novšej verzii aplikácie. Aktualizujte aplikáciu, aby ste ho videli.",
+    "courseNumberLabel": "Čaká na vás: {count}",
+    "missionConversation": "Konverzácia",
     "xpToNextStar": "{xp} / {threshold} XP do ďalšej hviezdy",
     "canDoCompletedActivities": "Dokončené aktivity ({num})",
     "canDoIncludedIn": "Zahrnuté v",
