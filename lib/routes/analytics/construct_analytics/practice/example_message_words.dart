@@ -178,7 +178,11 @@ class ExampleMessageWords extends StatelessWidget {
     if (cutAfter) {
       spans.add(const TextSpan(text: ExampleMessageUtil.ellipsisAfter));
     }
-    return spans;
+    return joinExamplePunctuation(
+      spans,
+      style: style ?? DefaultTextStyle.of(context).style,
+      textDirection: exampleTextDirection(langCode),
+    );
   }
 }
 
@@ -194,6 +198,111 @@ InlineSpan exampleTargetSpan({
     child: Text(slice, style: style.copyWith(fontWeight: FontWeight.bold)),
   ),
 );
+
+final RegExp _whitespace = RegExp(r'\s');
+final RegExp _letterOrNumber = RegExp(r'[\p{L}\p{N}]', unicode: true);
+
+bool _isPunctuation(String character) =>
+    !_whitespace.hasMatch(character) && !_letterOrNumber.hasMatch(character);
+
+/// [spans] with the punctuation between an example's words kept on the line
+/// of the word it belongs to. A line may always break on either side of a
+/// word drawn as a widget, and no joining character stops it, so a sentence
+/// that just filled its line dropped its full stop alone onto the next
+/// (#10339). The punctuation is therefore drawn inside the word's own span,
+/// beside the word and outside its tap target, highlight and underline:
+///
+/// - punctuation directly after a word goes with that word ("forma.");
+/// - punctuation directly before a word goes with it when a space, or the
+///   start of the example, sets it apart from the word before ("¿Cuánto",
+///   " (como"). Punctuation with no space on either side, as "，" in Chinese
+///   or a hyphen, goes with the word before and may end the line.
+///
+/// The plain spans must be bare text, as the example builders make them, and
+/// the word spans come from [exampleWordWidgetSpan]. [style] is the
+/// sentence's whole style, and [textDirection] its direction, which the widgets do not
+/// take from the text.
+List<InlineSpan> joinExamplePunctuation(
+  List<InlineSpan> spans, {
+  required TextStyle style,
+  required TextDirection textDirection,
+}) {
+  // Each word widget with the punctuation to draw before and after it.
+  final pieces = <({InlineSpan span, String before, String after})>[];
+  var index = 0;
+  while (index < spans.length) {
+    final span = spans[index];
+    if (span is! TextSpan) {
+      pieces.add((span: span, before: '', after: ''));
+      index++;
+      continue;
+    }
+    final opensExample = index == 0;
+    final run = StringBuffer();
+    while (index < spans.length && spans[index] is TextSpan) {
+      final plain = spans[index] as TextSpan;
+      assert(plain.children == null && plain.style == null);
+      run.write(plain.text ?? '');
+      index++;
+    }
+    var characters = run.toString().characters;
+    if (pieces.isNotEmpty && pieces.last.span is WidgetSpan) {
+      final leading = characters.takeWhile(_isPunctuation);
+      characters = characters.skip(leading.length);
+      final word = pieces.removeLast();
+      pieces.add((span: word.span, before: word.before, after: leading.string));
+    }
+    var before = '';
+    if (index < spans.length &&
+        (opensExample || characters.any(_whitespace.hasMatch))) {
+      final trailing = characters.takeLastWhile(_isPunctuation);
+      characters = characters.skipLast(trailing.length);
+      before = trailing.string;
+    }
+    if (characters.isNotEmpty) {
+      pieces.add((
+        span: TextSpan(text: characters.string),
+        before: '',
+        after: '',
+      ));
+    }
+    if (before.isNotEmpty) {
+      // The next span is a word widget: the loop's next turn adds it.
+      pieces.add((span: spans[index], before: before, after: ''));
+      index++;
+    }
+  }
+
+  // Drawn as the sentence's plain text is: in [style] alone.
+  Widget punctuation(String text) => ExcludeSemantics(
+    child: RichText(
+      textDirection: textDirection,
+      text: TextSpan(text: text, style: style),
+    ),
+  );
+  return [
+    for (final piece in pieces)
+      if (piece.span case final WidgetSpan word
+          when piece.before.isNotEmpty || piece.after.isNotEmpty)
+        exampleWordWidgetSpan(
+          Directionality(
+            textDirection: textDirection,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                if (piece.before.isNotEmpty) punctuation(piece.before),
+                word.child,
+                if (piece.after.isNotEmpty) punctuation(piece.after),
+              ],
+            ),
+          ),
+        )
+      else
+        piece.span,
+  ];
+}
 
 /// A word of an example that is drawn as a widget, set on the baseline of the
 /// sentence around it. The punctuation and spaces between the words are plain

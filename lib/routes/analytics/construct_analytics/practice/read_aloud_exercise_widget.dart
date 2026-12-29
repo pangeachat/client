@@ -261,7 +261,11 @@ class _ReadAloudExerciseWidgetState extends State<ReadAloudExerciseWidget> {
     if (previousEnd < chars.length) {
       spans.add(TextSpan(text: chars.sublist(previousEnd).join()));
     }
-    return spans;
+    return joinExamplePunctuation(
+      spans,
+      style: DefaultTextStyle.of(context).style.merge(baseStyle),
+      textDirection: exampleTextDirection(exercise.langCode),
+    );
   }
 
   Widget _xpAnchor(Widget child) {

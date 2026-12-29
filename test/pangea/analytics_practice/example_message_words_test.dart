@@ -87,7 +87,10 @@ void main() {
     // el, gato, come and pan are tappable, gato in the target highlight, and
     // the full stop is no word and stays text.
     expect(spans.whereType<WidgetSpan>(), hasLength(4));
-    expect(_plain(spans), '… [word] [word] [word] [word].');
+    // The full stop is drawn inside the last word's span, so no line breaks
+    // between them.
+    expect(_plain(spans), '… [word] [word] [word] [word]');
+    expect(find.text('.', findRichText: true), findsOneWidget);
     expect(find.byType(InkWell), findsNWidgets(4));
     final target = tester.widget<RichText>(
       find.text('gato', findRichText: true),
@@ -125,8 +128,8 @@ void main() {
       expect(span.baseline, TextBaseline.alphabetic);
     }
     // Each word's widget reports its text's baseline, so none falls back to
-    // its box: every word starts level with the full stop, which is plain
-    // text of the sentence itself.
+    // its box: every word, and the full stop drawn beside the last, starts
+    // level with the opening ellipsis, which is plain text of the sentence.
     double glyphTop(RenderParagraph paragraph, int start, int end) => paragraph
         .localToGlobal(
           Offset(
@@ -148,9 +151,8 @@ void main() {
           )
           .first,
     );
-    final end = sentence.text.toPlainText().length;
-    final textTop = glyphTop(sentence, end - 1, end);
-    for (final word in ['el', 'gato', 'come', 'pan']) {
+    final textTop = glyphTop(sentence, 0, 1);
+    for (final word in ['el', 'gato', 'come', 'pan', '.']) {
       expect(
         glyphTop(
           tester.renderObject<RenderParagraph>(
@@ -162,6 +164,159 @@ void main() {
         moreOrLessEquals(textTop),
         reason: word,
       );
+    }
+  });
+
+  group('joinExamplePunctuation', () {
+    WidgetSpan word(String text) => WidgetSpan(child: Text(text));
+
+    /// The spans as text, each word span in brackets with the punctuation
+    /// drawn inside it.
+    Future<String> joined(WidgetTester tester, List<InlineSpan> spans) async {
+      final result = joinExamplePunctuation(
+        spans,
+        style: const TextStyle(),
+        textDirection: TextDirection.ltr,
+      );
+      await tester.pumpWidget(
+        MaterialApp(home: Text.rich(TextSpan(children: result))),
+      );
+      final out = StringBuffer();
+      for (final span in result) {
+        if (span is TextSpan) {
+          out.write(span.text);
+          continue;
+        }
+        final texts = <String>[];
+        void visit(Element element) {
+          final widget = element.widget;
+          if (widget is RichText) texts.add(widget.text.toPlainText());
+          element.visitChildren(visit);
+        }
+
+        final holder = find.byWidget((span as WidgetSpan).child);
+        tester.element(holder).visitChildren(visit);
+        out.write('[${texts.join()}]');
+      }
+      return out.toString();
+    }
+
+    testWidgets('punctuation after a word is drawn with it', (tester) async {
+      expect(
+        await joined(tester, [word('a'), const TextSpan(text: '.')]),
+        '[a.]',
+      );
+      expect(
+        await joined(tester, [
+          word('a'),
+          const TextSpan(text: ', '),
+          word('b'),
+        ]),
+        '[a,] [b]',
+      );
+      // A full stop that is its own token, then the cut's ellipsis.
+      expect(
+        await joined(tester, [
+          word('a'),
+          const TextSpan(text: '.'),
+          const TextSpan(text: '…'),
+        ]),
+        '[a.…]',
+      );
+    });
+
+    testWidgets('punctuation set apart by a space or the start is drawn with '
+        'the word after it', (tester) async {
+      expect(
+        await joined(tester, [const TextSpan(text: '¿'), word('a')]),
+        '[¿a]',
+      );
+      expect(
+        await joined(tester, [
+          word('a'),
+          const TextSpan(text: ' ('),
+          word('b'),
+          const TextSpan(text: ')'),
+        ]),
+        '[a] [(b)]',
+      );
+      expect(
+        await joined(tester, [
+          const TextSpan(text: '… '),
+          const TextSpan(text: '¿'),
+          word('a'),
+          const TextSpan(text: '?'),
+        ]),
+        '… [¿a?]',
+      );
+    });
+
+    testWidgets('punctuation with no space on either side goes with the word '
+        'before it', (tester) async {
+      expect(
+        await joined(tester, [word('a'), const TextSpan(text: '，'), word('b')]),
+        '[a，][b]',
+      );
+      expect(
+        await joined(tester, [word('a'), const TextSpan(text: '-'), word('b')]),
+        '[a-][b]',
+      );
+    });
+
+    testWidgets('spaces and plain words are left alone', (tester) async {
+      expect(
+        await joined(tester, [word('a'), const TextSpan(text: ' '), word('b')]),
+        '[a] [b]',
+      );
+      expect(
+        await joined(tester, [
+          word('a'),
+          const TextSpan(text: ' 3, '),
+          word('b'),
+        ]),
+        '[a] 3, [b]',
+      );
+      expect(
+        await joined(tester, [word('a'), const TextSpan(text: '三'), word('b')]),
+        '[a]三[b]',
+      );
+    });
+  });
+
+  testWidgets('a full stop never wraps alone onto the next line', (
+    tester,
+  ) async {
+    const style = TextStyle(fontSize: 16);
+    // Every width from just wide enough for "pan." (four 16 px test-font
+    // letters) to wide enough for the sentence, so some leave room on a line
+    // for the last word and not for its full stop.
+    for (var width = 68.0; width <= 320; width += 4) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Align(
+              alignment: Alignment.topLeft,
+              child: SizedBox(
+                width: width,
+                child: ExampleMessageWords(
+                  info: _info(),
+                  langCode: 'es',
+                  wordHelp: true,
+                  style: style,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      final lastWord = tester.getRect(find.text('pan', findRichText: true));
+      final fullStop = tester.getRect(find.text('.', findRichText: true));
+      expect(
+        fullStop.top,
+        moreOrLessEquals(lastWord.top),
+        reason: 'at width $width the full stop left its word\'s line',
+      );
+      expect(fullStop.left, moreOrLessEquals(lastWord.right));
     }
   });
 
