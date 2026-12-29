@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:matrix/matrix.dart';
 
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/popup_menu_keyboard_focus.dart';
 import 'package:fluffychat/pangea/common/widgets/room_unavailable_panel.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/utils/url_launcher.dart';
@@ -79,7 +80,8 @@ class EmotesSettingsView extends StatelessWidget {
                     break;
                 }
               },
-              itemBuilder: (context) => [
+              // Empty for a read-only pack with no images.
+              itemBuilder: (context) => PopupMenuKeyboardFocus.forItems([
                 if (!controller.readonly)
                   PopupMenuItem(
                     value: PopupMenuEmojiActions.import,
@@ -90,7 +92,7 @@ class EmotesSettingsView extends StatelessWidget {
                     value: PopupMenuEmojiActions.export,
                     child: Text(L10n.of(context).exportEmotePack),
                   ),
-              ],
+              ]),
             ),
         ],
         bottom: packKeys == null
@@ -300,6 +302,7 @@ class EmotesSettingsView extends StatelessWidget {
                                 onSelected: (usage) =>
                                     controller.toggleUsage(imageCode, usage),
                                 itemBuilder: (context) => [
+                                  const PopupMenuKeyboardFocus(),
                                   PopupMenuItem(
                                     value: ImagePackUsage.sticker,
                                     child: Row(

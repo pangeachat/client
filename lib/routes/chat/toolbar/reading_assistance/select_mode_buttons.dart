@@ -22,6 +22,7 @@ import 'package:fluffychat/features/tutorials/tutorial_step_model.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/report_data.dart';
+import 'package:fluffychat/pangea/common/widgets/popup_menu_keyboard_focus.dart';
 import 'package:fluffychat/pangea/common/widgets/pressable_button.dart';
 import 'package:fluffychat/pangea/common/widgets/pulsing_glow.dart';
 import 'package:fluffychat/routes/chat/chat.dart';
@@ -999,21 +1000,20 @@ class _MoreButton extends StatelessWidget {
       useRootNavigator: true,
       context: context,
       position: position,
-      items: MessageActions.values
-          .where(_messageActionEnabled)
-          .map(
-            (action) => PopupMenuItem<MessageActions>(
-              value: action,
-              child: Row(
-                children: [
-                  Icon(action.icon),
-                  const SizedBox(width: 8.0),
-                  Text(action.tooltip(context)),
-                ],
-              ),
+      items: [
+        const PopupMenuKeyboardFocus(),
+        for (final action in MessageActions.values.where(_messageActionEnabled))
+          PopupMenuItem<MessageActions>(
+            value: action,
+            child: Row(
+              children: [
+                Icon(action.icon),
+                const SizedBox(width: 8.0),
+                Text(action.tooltip(context)),
+              ],
             ),
-          )
-          .toList(),
+          ),
+      ],
     );
 
     if (action == null) return;

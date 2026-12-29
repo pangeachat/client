@@ -17,6 +17,7 @@ import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/pangea/common/utils/report_data.dart';
 import 'package:fluffychat/pangea/common/widgets/choice_array.dart';
 import 'package:fluffychat/pangea/common/widgets/feedback_dialog.dart';
+import 'package:fluffychat/pangea/common/widgets/popup_menu_keyboard_focus.dart';
 import 'package:fluffychat/routes/chat/choreographer/assistance_state_enum.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreographer.dart';
 import 'package:fluffychat/routes/chat/choreographer/choreographer_state_extension.dart';
@@ -794,6 +795,7 @@ class SpanCardHeader extends StatelessWidget {
         }
       },
       itemBuilder: (context) => [
+        const PopupMenuKeyboardFocus(),
         if (inMenuListenFirst && showListenFirst)
           _toggleItem(
             value: SpanCardAction.listenFirst,

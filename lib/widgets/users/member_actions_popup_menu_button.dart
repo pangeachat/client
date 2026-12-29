@@ -5,6 +5,7 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/bot/widgets/bot_chat_settings_dialog.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pangea/common/widgets/popup_menu_keyboard_focus.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
 import 'package:fluffychat/widgets/avatar.dart';
@@ -76,6 +77,7 @@ Future<MemberAction?> _getAction(
     context: context,
     position: position,
     items: <PopupMenuEntry<MemberAction>>[
+      const PopupMenuKeyboardFocus(),
       if (infoAction.visible())
         PopupMenuItem(
           value: infoAction,

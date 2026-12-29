@@ -21,6 +21,7 @@ import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/content_creator_chip.dart';
 import 'package:fluffychat/pangea/common/widgets/error_indicator.dart';
+import 'package:fluffychat/pangea/common/widgets/popup_menu_keyboard_focus.dart';
 import 'package:fluffychat/pangea/common/widgets/translating_title.dart';
 import 'package:fluffychat/pangea/extensions/localized_display_name_extension.dart';
 import 'package:fluffychat/pangea/extensions/pangea_room_extension.dart';
@@ -434,6 +435,7 @@ class _PageMenuButton extends StatelessWidget {
       tooltip: l10n.moreOptions,
       icon: const Icon(Icons.more_vert),
       itemBuilder: (itemContext) => [
+        const PopupMenuKeyboardFocus(),
         if (room == null)
           _item(_PageMenuAction.share, Icons.share_outlined, l10n.share),
         _item(_PageMenuAction.focus, Icons.my_location, l10n.focusOnMap),
