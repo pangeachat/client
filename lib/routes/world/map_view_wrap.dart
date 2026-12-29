@@ -3,6 +3,8 @@ import 'dart:ui';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
+
 /// Geometry for a view that may cross the date line (#10374).
 ///
 /// The map wraps east to west, so a view centred on the Pacific shows both
@@ -56,6 +58,16 @@ extension WrappedMapCamera on MapCamera {
     return projected - (centre - nonRotatedSize.center(Offset.zero));
   }
 }
+
+/// The cards whose place [view] shows: what the map ranks into pins, and what
+/// the empty-map card counts as a match in view.
+List<QuestActivityCard> cardsInView(
+  Iterable<QuestActivityCard> cards,
+  LatLngBounds view,
+) => [
+  for (final card in cards)
+    if (card.point case final point? when view.containsWrapped(point)) card,
+];
 
 /// [degrees] wrapped into (-180, 180].
 double wrapLongitudeDelta(double degrees) {

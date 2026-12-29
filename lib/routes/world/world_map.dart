@@ -712,7 +712,7 @@ class WorldMapController extends State<WorldMap>
       } catch (_) {
         return MapEmptyVerdict.none; // camera not laid out: no verdict yet
       }
-      return loaded.any((c) => bounds.containsWrapped(c.point!))
+      return cardsInView(loaded, bounds).isNotEmpty
           ? MapEmptyVerdict.none
           : MapEmptyVerdict.matchesOffscreen;
     }

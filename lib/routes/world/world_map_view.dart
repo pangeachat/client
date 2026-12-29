@@ -799,9 +799,7 @@ class _WorldMapViewState extends State<WorldMapView>
     List<QuestActivityCard> inView = visible;
     try {
       final bounds = widget.controller.mapController.camera.visibleBounds;
-      inView = visible
-          .where((c) => c.point != null && bounds.containsWrapped(c.point!))
-          .toList();
+      inView = cardsInView(visible, bounds);
     } catch (_) {
       // Camera not ready; rank the full filtered set.
     }
@@ -1231,7 +1229,7 @@ class _WorldMapViewState extends State<WorldMapView>
                   EvictErrorTileStrategy.notVisibleRespectMargin,
             );
             // Registered so the tutorial can turn a pin's LatLng into screen
-            // coordinates: `latLngToScreenOffset` answers in the map's own
+            // coordinates: `wrappedScreenOffset` answers in the map's own
             // space, and this box is what converts that to global.
             return TutorialTarget(
               targetId: TutorialTargetIds.worldMapViewport,

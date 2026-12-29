@@ -4,6 +4,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 
+import 'package:fluffychat/features/quests/models/quest_activity_card.dart';
 import 'package:fluffychat/routes/world/map_view_wrap.dart';
 
 /// #10374 — a view that crosses the date line shows both sides of it, so a
@@ -72,6 +73,42 @@ void main() {
       for (final point in [americas, asia, africa]) {
         expect(bounds.containsWrapped(point), isTrue);
       }
+    });
+  });
+
+  group('cardsInView', () {
+    QuestActivityCard cardAt(String id, LatLng? point) => QuestActivityCard(
+      activityId: id,
+      title: id,
+      l2: 'es',
+      coordinates: point == null ? null : [point.longitude, point.latitude],
+      learningObjectiveRefs: const [],
+    );
+
+    test('keeps the cards on both sides of the date line', () {
+      // What the ranking pass draws from and the empty-map card counts: with
+      // flutter_map's own test, the Americas card was dropped here, so its pin
+      // never drew and the map said its matches were outside the view.
+      final cards = [
+        cardAt('americas', americas),
+        cardAt('asia', asia),
+        cardAt('africa', africa),
+        cardAt('unplaced', null),
+      ];
+      expect(
+        cardsInView(
+          cards,
+          cameraAt(170).visibleBounds,
+        ).map((card) => card.activityId),
+        ['americas', 'asia'],
+      );
+    });
+
+    test('is empty when every card is outside the view', () {
+      expect(
+        cardsInView([cardAt('africa', africa)], cameraAt(170).visibleBounds),
+        isEmpty,
+      );
     });
   });
 
