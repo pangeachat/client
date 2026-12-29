@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:38:18.696020",
+    "@@last_modified": "2026-12-29 12:25:06.736169",
     "about": "সম্পর্কে",
     "@about": {
         "type": "String",
@@ -10721,5 +10721,6 @@
     "lockedItemLabel": "{name}, লক করা হয়েছে",
     "welcomeSlideOfCount": "{count}টির মধ্যে {index} নম্বর স্লাইড",
     "welcomePauseSlides": "স্লাইডগুলি থামাুন",
-    "welcomePlaySlides": "স্লাইডগুলি চালান"
+    "welcomePlaySlides": "স্লাইডগুলি চালান",
+    "courseCanDoListNewerFormat": "এই কোর্সের {canDo} তালিকা অ্যাপের একটি নতুন সংস্করণ দিয়ে সংরক্ষণ করা হয়েছে। এটি দেখতে অ্যাপটি আপডেট করুন।"
 }

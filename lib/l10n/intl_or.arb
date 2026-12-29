@@ -1,6 +1,6 @@
 {
     "@@locale": "or",
-    "@@last_modified": "2026-12-28 16:38:25.404507",
+    "@@last_modified": "2026-12-29 12:25:12.941547",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ପାସୱାର୍ଡ ପୁନରାବୃତ୍ତି କରନ୍ତୁ",
     "notAnImage": "ଏକ ଛବି ଫାଇଲ୍ ନୁହେଁ।",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, ଲକ୍ ହୋଇଛି",
     "welcomeSlideOfCount": "{count} ମଧ୍ୟରୁ {index} ସ୍ଲାଇଡ୍",
     "welcomePauseSlides": "ସ୍ଲାଇଡ୍‌ଗୁଡ଼ିକୁ ରୋକନ୍ତୁ",
-    "welcomePlaySlides": "ସ୍ଲାଇଡ୍‌ଗୁଡ଼ିକୁ ଚଲାନ୍ତୁ"
+    "welcomePlaySlides": "ସ୍ଲାଇଡ୍‌ଗୁଡ଼ିକୁ ଚଲାନ୍ତୁ",
+    "courseCanDoListNewerFormat": "ଏହି କୋର୍ସର {canDo} ତାଲିକା ଆପ୍‌ର ଏକ ନୂତନ ସଂସ୍କରଣ ସହିତ ସେଭ୍ କରାଯାଇଥିଲା। ଏହାକୁ ଦେଖିବା ପାଇଁ ଆପ୍ ଅପଡେଟ୍ କରନ୍ତୁ।"
 }

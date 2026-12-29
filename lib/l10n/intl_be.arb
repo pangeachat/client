@@ -3496,7 +3496,7 @@
     "playWithAI": "Пакуль гуляйце з ШІ",
     "courseStartDesc": "Pangea Bot гатовы да працы ў любы час!\n\n...але навучанне лепш з сябрамі!",
     "@@locale": "be",
-    "@@last_modified": "2026-12-28 16:38:18.633861",
+    "@@last_modified": "2026-12-29 12:25:06.821905",
     "@ignore": {
         "type": "String",
         "placeholders": {}
@@ -10113,5 +10113,6 @@
     "lockedItemLabel": "{name}, заблакавана",
     "welcomeSlideOfCount": "Слайд {index} з {count}",
     "welcomePauseSlides": "Прыпыніць слайды",
-    "welcomePlaySlides": "Прайграць слайды"
+    "welcomePlaySlides": "Прайграць слайды",
+    "courseCanDoListNewerFormat": "Спіс {canDo} гэтага курса быў захаваны ў больш новай версіі праграмы. Абнавіце праграму, каб убачыць яго."
 }

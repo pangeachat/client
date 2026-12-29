@@ -3051,7 +3051,7 @@
     "playWithAI": "Joca con AI pro ora",
     "courseStartDesc": "Pangea Bot es preste a partir a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ie",
-    "@@last_modified": "2026-12-28 16:38:21.514385",
+    "@@last_modified": "2026-12-29 12:25:10.308005",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10725,5 +10725,6 @@
     "lockedItemLabel": "{name}, blocat",
     "welcomeSlideOfCount": "Slide {index} de {count}",
     "welcomePauseSlides": "Pausar slides",
-    "welcomePlaySlides": "Luder slides"
+    "welcomePlaySlides": "Luder slides",
+    "courseCanDoListNewerFormat": "Sábháladh liosta {canDo} an chúrsa seo le leagan níos nuaí den aip. Nuashonraigh an aip chun é a fheiceáil."
 }

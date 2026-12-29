@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-28 16:38:28.347852",
+    "@@last_modified": "2026-12-29 12:25:15.397196",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, itsivaliwe",
     "welcomeSlideOfCount": "Isilayidi {index} se-{count}",
     "welcomePauseSlides": "Misa izilayidi",
-    "welcomePlaySlides": "Dlala izilayidi"
+    "welcomePlaySlides": "Dlala izilayidi",
+    "courseCanDoListNewerFormat": "Uluhlu lwe-{canDo} lwale khosi lugcinwe ngenguqulelo entsha yale app. Hlaziya i-app ukuze ulibone."
 }

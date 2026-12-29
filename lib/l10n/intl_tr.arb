@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-28 16:38:27.724854",
+    "@@last_modified": "2026-12-29 12:25:14.661864",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10397,5 +10397,6 @@
     "lockedItemLabel": "{name}, kilitli",
     "welcomeSlideOfCount": "{count} slayttan {index}. slayt",
     "welcomePauseSlides": "Slaytları duraklat",
-    "welcomePlaySlides": "Slaytları oynat"
+    "welcomePlaySlides": "Slaytları oynat",
+    "courseCanDoListNewerFormat": "Bu kursun {canDo} listesi uygulamanın daha yeni bir sürümüyle kaydedildi. Görmek için uygulamayı güncelleyin."
 }

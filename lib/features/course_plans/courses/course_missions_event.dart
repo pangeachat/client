@@ -251,6 +251,11 @@ enum CourseListProblem {
 
   /// The course has a list the app cannot use: it is malformed.
   damaged,
+
+  /// The course has a list in a format newer than this build reads
+  /// ([CourseMissionsEvent.schemaVersion]): a valid list, shown once the app
+  /// is updated.
+  newerFormat,
 }
 
 /// What a course says about its own Can-Do list: its copy, or why there is
@@ -280,9 +285,13 @@ class CourseListRules {
       return const CourseListRules.unreadable(CourseListProblem.missing);
     }
     final missions = CourseMissionsEvent.tryParse(content);
-    return missions == null
-        ? const CourseListRules.unreadable(CourseListProblem.damaged)
-        : CourseListRules(missions: missions);
+    if (missions != null) return CourseListRules(missions: missions);
+    final version = content is Map ? content['version'] : null;
+    return CourseListRules.unreadable(
+      version is int && version > CourseMissionsEvent.schemaVersion
+          ? CourseListProblem.newerFormat
+          : CourseListProblem.damaged,
+    );
   }
 
   /// The copy's revision, 0 when there is none — what a refresh compares.

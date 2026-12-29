@@ -1,6 +1,6 @@
 {
     "@@locale": "sn",
-    "@@last_modified": "2026-12-28 16:38:26.906983",
+    "@@last_modified": "2026-12-29 12:25:14.013168",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dzokorora password",
     "notAnImage": "Haasi faira remufananidzo.",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, yakakiyiwa",
     "welcomeSlideOfCount": "Siraidhi {index} pa {count}",
     "welcomePauseSlides": "Misa masiraidhi",
-    "welcomePlaySlides": "Ridza masiraidhi"
+    "welcomePlaySlides": "Ridza masiraidhi",
+    "courseCanDoListNewerFormat": "Rondedzero ye {canDo} yechikamu ichi yakachengetwa neshanduro itsva yeapp. Gadziridza app kuti uione."
 }

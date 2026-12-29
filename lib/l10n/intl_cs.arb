@@ -1,6 +1,6 @@
 {
     "@@locale": "cs",
-    "@@last_modified": "2026-12-28 16:38:19.149467",
+    "@@last_modified": "2026-12-29 12:25:07.526565",
     "about": "O aplikaci",
     "@about": {
         "type": "String",
@@ -10587,5 +10587,6 @@
     "lockedItemLabel": "{name}, uzamčeno",
     "welcomeSlideOfCount": "Snímek {index} z {count}",
     "welcomePauseSlides": "Pozastavit snímky",
-    "welcomePlaySlides": "Přehrát snímky"
+    "welcomePlaySlides": "Přehrát snímky",
+    "courseCanDoListNewerFormat": "Seznam {canDo} tohoto kurzu byl uložen novější verzí aplikace. Aktualizujte aplikaci, abyste jej viděli."
 }

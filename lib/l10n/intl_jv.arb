@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-28 16:38:22.956544",
+    "@@last_modified": "2026-12-29 12:25:10.552171",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, dikunci",
     "welcomeSlideOfCount": "Slide {index} saka {count}",
     "welcomePauseSlides": "Ngaso slide",
-    "welcomePlaySlides": "Putar slide"
+    "welcomePlaySlides": "Putar slide",
+    "courseCanDoListNewerFormat": "Dhaptar {canDo} kursus iki disimpen nganggo versi aplikasi sing luwih anyar. Nganyari aplikasi kanggo ndeleng."
 }

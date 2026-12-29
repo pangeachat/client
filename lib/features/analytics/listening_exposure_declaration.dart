@@ -33,7 +33,8 @@ class ListeningExposureDeclaration {
     this.constructs, {
     required String langCode,
   }) : _langCode = langCode,
-       exemptReason = null;
+       exemptReason = null,
+       _onHeard = null;
 
   /// This path speaks nothing that should count as exposure to a lemma.
   ///
@@ -42,7 +43,22 @@ class ListeningExposureDeclaration {
   const ListeningExposureDeclaration.exempt(String reason)
     : constructs = const <ConstructIdentifier>[],
       _langCode = '',
-      exemptReason = reason;
+      exemptReason = reason,
+      _onHeard = null;
+
+  /// This path speaks lemmas its caller cannot name yet: a message whose
+  /// tokens arrive after its text (#10357).
+  ///
+  /// [onHeard] runs where the exposure would have been recorded, so only for
+  /// an utterance that played to its end. The caller records the lemmas itself
+  /// once it knows them.
+  const ListeningExposureDeclaration.deferred({
+    required String langCode,
+    required void Function() onHeard,
+  }) : constructs = const <ConstructIdentifier>[],
+       _langCode = langCode,
+       exemptReason = null,
+       _onHeard = onHeard;
 
   /// The vocab constructs of [tokens] that are worth saving.
   ///
@@ -59,6 +75,7 @@ class ListeningExposureDeclaration {
 
   final List<ConstructIdentifier> constructs;
   final String? exemptReason;
+  final void Function()? _onHeard;
 
   /// The language of what is being spoken. Empty only for an exemption, which
   /// records nothing and so has no language to be wrong about.
@@ -74,6 +91,7 @@ class ListeningExposureDeclaration {
   /// only when a route actually played, so an utterance that resolved having
   /// spoken nothing records nothing.
   void record(String? userId) {
+    _onHeard?.call();
     if (constructs.isEmpty) return;
     ListeningExposureBuffer.forAccount(
       userId ?? "",

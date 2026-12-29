@@ -1,6 +1,6 @@
 {
     "@@locale": "gl",
-    "@@last_modified": "2026-12-28 16:38:20.573994",
+    "@@last_modified": "2026-12-29 12:25:08.728869",
     "about": "Acerca de",
     "@about": {
         "type": "String",
@@ -10099,5 +10099,6 @@
     "lockedItemLabel": "{name}, bloqueado",
     "welcomeSlideOfCount": "Diapositiva {index} de {count}",
     "welcomePauseSlides": "Deter diapositivas",
-    "welcomePlaySlides": "Reproducir diapositivas"
+    "welcomePlaySlides": "Reproducir diapositivas",
+    "courseCanDoListNewerFormat": "A lista de {canDo} deste curso gardouse cunha versión máis recente da aplicación. Actualiza a aplicación para vela."
 }

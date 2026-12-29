@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:38:19.032202",
+    "@@last_modified": "2026-12-29 12:25:07.415223",
     "about": "Quant a",
     "@about": {
         "type": "String",
@@ -10226,5 +10226,6 @@
     "lockedItemLabel": "{name}, bloquejat",
     "welcomeSlideOfCount": "Diapositiva {index} de {count}",
     "welcomePauseSlides": "Pausa les diapositives",
-    "welcomePlaySlides": "Reprodueix les diapositives"
+    "welcomePlaySlides": "Reprodueix les diapositives",
+    "courseCanDoListNewerFormat": "La llista de {canDo} d'aquest curs es va desar amb una versió més recent de l'aplicació. Actualitza l'aplicació per veure-la."
 }

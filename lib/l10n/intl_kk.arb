@@ -1,6 +1,6 @@
 {
     "@@locale": "kk",
-    "@@last_modified": "2026-12-28 16:38:23.023343",
+    "@@last_modified": "2026-12-29 12:25:10.400046",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Құпия сөзді қайталаңыз",
     "notAnImage": "Сурет файлы емес.",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, құлыпталған",
     "welcomeSlideOfCount": "{count} ішінен {index} слайд",
     "welcomePauseSlides": "Слайдтарды кідірту",
-    "welcomePlaySlides": "Слайдтарды ойнату"
+    "welcomePlaySlides": "Слайдтарды ойнату",
+    "courseCanDoListNewerFormat": "Бұл курстың {canDo} тізімі қолданбаның жаңа нұсқасымен сақталды. Оны көру үшін қолданбаны жаңартыңыз."
 }

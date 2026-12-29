@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:38:27.546940",
+    "@@last_modified": "2026-12-29 12:25:14.423820",
     "about": "Om",
     "@about": {
         "type": "String",
@@ -10611,5 +10611,6 @@
     "lockedItemLabel": "{name}, låst",
     "welcomeSlideOfCount": "Bild {index} av {count}",
     "welcomePauseSlides": "Pausa bilder",
-    "welcomePlaySlides": "Spela upp bilder"
+    "welcomePlaySlides": "Spela upp bilder",
+    "courseCanDoListNewerFormat": "Den här kursens {canDo}-lista sparades med en nyare version av appen. Uppdatera appen för att se den."
 }

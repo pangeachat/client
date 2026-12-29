@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:38:21.607946",
+    "@@last_modified": "2026-12-29 12:25:09.945537",
     "about": "Informazioni",
     "@about": {
         "type": "String",
@@ -10172,5 +10172,6 @@
     "lockedItemLabel": "{name}, bloccato",
     "welcomeSlideOfCount": "Slide {index} di {count}",
     "welcomePauseSlides": "Metti in pausa le slide",
-    "welcomePlaySlides": "Riproduci le slide"
+    "welcomePlaySlides": "Riproduci le slide",
+    "courseCanDoListNewerFormat": "L'elenco {canDo} di questo corso è stato salvato con una versione più recente dell'app. Aggiorna l'app per visualizzarlo."
 }

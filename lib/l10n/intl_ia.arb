@@ -1324,7 +1324,7 @@
     "playWithAI": "Joca con le IA pro ora",
     "courseStartDesc": "Pangea Bot es preste a comenzar a qualunque momento!\n\n...ma apprender es melior con amicos!",
     "@@locale": "ia",
-    "@@last_modified": "2026-12-28 16:38:22.694657",
+    "@@last_modified": "2026-12-29 12:25:09.625284",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -11029,5 +11029,6 @@
     "lockedItemLabel": "{name}, blocate",
     "welcomeSlideOfCount": "Diapositiva {index} de {count}",
     "welcomePauseSlides": "Pausa diapositivas",
-    "welcomePlaySlides": "Reproducer diapositivas"
+    "welcomePlaySlides": "Reproducer diapositivas",
+    "courseCanDoListNewerFormat": "Le lista de {canDo} de iste curso esseva salveguardate con un version plus nove del app. Actualisa le app pro vider lo."
 }

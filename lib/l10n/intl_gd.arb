@@ -1,6 +1,6 @@
 {
     "@@locale": "gd",
-    "@@last_modified": "2026-12-28 16:38:20.291865",
+    "@@last_modified": "2026-12-29 12:25:08.786889",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Dèan a-rithist am facal-faire",
     "notAnImage": "Chan e faidhle ìomhaigh a th' ann.",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, glaiste",
     "welcomeSlideOfCount": "Sleamhnag {index} de {count}",
     "welcomePauseSlides": "Stad na sleamhnagan",
-    "welcomePlaySlides": "Cluich na sleamhnagan"
+    "welcomePlaySlides": "Cluich na sleamhnagan",
+    "courseCanDoListNewerFormat": "Chaidh liosta {canDo} a’ chùrsa seo a shàbhaladh le tionndadh nas ùire den aplacaid. Ùraich an aplacaid gus fhaicinn."
 }

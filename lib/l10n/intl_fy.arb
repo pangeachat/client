@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-28 16:38:19.950347",
+    "@@last_modified": "2026-12-29 12:25:08.681564",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, beskoattele",
     "welcomeSlideOfCount": "Slide {index} fan {count}",
     "welcomePauseSlides": "Slides pauzearje",
-    "welcomePlaySlides": "Slides ôfspylje"
+    "welcomePlaySlides": "Slides ôfspylje",
+    "courseCanDoListNewerFormat": "De {canDo}-list fan dizze kursus is opslein mei in nijere ferzje fan de app. Update de app om it te sjen."
 }

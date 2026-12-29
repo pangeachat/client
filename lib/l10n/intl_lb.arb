@@ -1,6 +1,6 @@
 {
     "@@locale": "lb",
-    "@@last_modified": "2026-12-28 16:38:23.980786",
+    "@@last_modified": "2026-12-29 12:25:11.012470",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Passwuert widderhuelen",
     "notAnImage": "Net eng Bilddatei.",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, gespaart",
     "welcomeSlideOfCount": "Rutsch {index} vun {count}",
     "welcomePauseSlides": "Rutsche pausen",
-    "welcomePlaySlides": "Rutsche spillen"
+    "welcomePlaySlides": "Rutsche spillen",
+    "courseCanDoListNewerFormat": "D'Lëscht „{canDo}“ vun dësem Cours gouf mat enger méi neier Versioun vun der App gespäichert. Aktualiséier d'App, fir se ze gesinn."
 }

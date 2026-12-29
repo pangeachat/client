@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:38:24.569192",
+    "@@last_modified": "2026-12-29 12:25:12.486490",
     "about": "Over ons",
     "@about": {
         "type": "String",
@@ -10099,5 +10099,6 @@
     "lockedItemLabel": "{name}, vergrendeld",
     "welcomeSlideOfCount": "Dia {index} van {count}",
     "welcomePauseSlides": "Dia's pauzeren",
-    "welcomePlaySlides": "Dia's afspelen"
+    "welcomePlaySlides": "Dia's afspelen",
+    "courseCanDoListNewerFormat": "De {canDo}-lijst van deze cursus is opgeslagen met een nieuwere versie van de app. Update de app om deze te bekijken."
 }

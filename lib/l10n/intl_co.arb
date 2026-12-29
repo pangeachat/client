@@ -1,6 +1,6 @@
 {
     "@@locale": "co",
-    "@@last_modified": "2026-12-28 16:38:18.897233",
+    "@@last_modified": "2026-12-29 12:25:07.511369",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ripete a parolla d'intrata",
     "notAnImage": "Ùn hè micca un schedariu d'imagine.",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, chjosu",
     "welcomeSlideOfCount": "Diapositive {index} di {count}",
     "welcomePauseSlides": "Pausa diapositive",
-    "welcomePlaySlides": "Ghjucà diapositive"
+    "welcomePlaySlides": "Ghjucà diapositive",
+    "courseCanDoListNewerFormat": "A lista {canDo} di stu corsu hè stata salvata cù una versione più nova di l'app. Aghjurnà l'app per vedela."
 }

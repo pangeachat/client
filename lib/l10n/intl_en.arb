@@ -7290,7 +7290,7 @@
     },
     "confirmCourseQuestPrompt": "Set it up from this course's plan, “{planName}”?",
     "@confirmCourseQuestPrompt": {
-        "description": "Asks a course admin to confirm the course plan its missing or damaged Can-Do list is rebuilt from. planName is the course plan's title.",
+        "description": "Asks a course admin to confirm the course plan its missing Can-Do list is built from. planName is the course plan's title.",
         "placeholders": {
             "planName": {
                 "type": "String"
@@ -7299,7 +7299,7 @@
     },
     "confirmCourseQuest": "Use this course plan",
     "@confirmCourseQuest": {
-        "description": "Button: rebuilds the course's Can-Do list from its course plan.",
+        "description": "Button: builds the Can-Do list of a course that has none from its course plan.",
         "placeholders": {}
     },
     "botCallMicrophoneOffApp": "To call Pangea Bot, allow Pangea Chat to use the microphone in your device's settings. Then try again.",
@@ -7524,5 +7524,14 @@
     "welcomePlaySlides": "Play slides",
     "@welcomePlaySlides": {
         "description": "Name of the button that makes the welcome page's slides change by themselves again."
+    },
+    "courseCanDoListNewerFormat": "This course's {canDo} list was saved with a newer version of the app. Update the app to see it.",
+    "@courseCanDoListNewerFormat": {
+        "description": "Shown on a course page when the course's Can-Do list was saved in a format this version of the app cannot read. canDo is the product term Can-Do, inserted in English in every language; keep it as one noun in the sentence.",
+        "placeholders": {
+            "canDo": {
+                "type": "String"
+            }
+        }
     }
 }

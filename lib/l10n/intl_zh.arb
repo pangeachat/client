@@ -1,6 +1,6 @@
 {
     "@@locale": "zh",
-    "@@last_modified": "2026-12-28 16:38:28.293645",
+    "@@last_modified": "2026-12-29 12:25:25.823309",
     "about": "关于",
     "@about": {
         "type": "String",
@@ -10099,5 +10099,6 @@
     "lockedItemLabel": "{name}，已锁定",
     "welcomeSlideOfCount": "幻灯片 {index} / {count}",
     "welcomePauseSlides": "暂停幻灯片",
-    "welcomePlaySlides": "播放幻灯片"
+    "welcomePlaySlides": "播放幻灯片",
+    "courseCanDoListNewerFormat": "本课程的“{canDo}”列表是用较新版本的应用程序保存的。请更新应用程序以查看。"
 }

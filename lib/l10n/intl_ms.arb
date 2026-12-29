@@ -1,6 +1,6 @@
 {
     "@@locale": "ms",
-    "@@last_modified": "2026-12-28 16:38:24.641523",
+    "@@last_modified": "2026-12-29 12:25:11.964722",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Ulang kata laluan",
     "notAnImage": "Bukan fail imej.",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, dikunci",
     "welcomeSlideOfCount": "Slaid {index} daripada {count}",
     "welcomePauseSlides": "Jeda slaid",
-    "welcomePlaySlides": "Mainkan slaid"
+    "welcomePlaySlides": "Mainkan slaid",
+    "courseCanDoListNewerFormat": "Senarai {canDo} kursus ini telah disimpan dengan versi aplikasi yang lebih baharu. Kemas kini aplikasi untuk melihatnya."
 }

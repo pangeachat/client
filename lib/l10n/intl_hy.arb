@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-28 16:38:21.402422",
+    "@@last_modified": "2026-12-29 12:25:09.717599",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, կողպված է",
     "welcomeSlideOfCount": "Սլայդ {index}-ը {count}-ից",
     "welcomePauseSlides": "Դադարեցնել սլայդերը",
-    "welcomePlaySlides": "Միացնել սլայդերը"
+    "welcomePlaySlides": "Միացնել սլայդերը",
+    "courseCanDoListNewerFormat": "Այս դասընթացի {canDo} ցուցակը պահպանվել է հավելվածի ավելի նոր տարբերակով։ Թարմացրեք հավելվածը՝ այն տեսնելու համար։"
 }

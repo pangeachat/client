@@ -1,6 +1,6 @@
 {
     "@@locale": "hr",
-    "@@last_modified": "2026-12-28 16:38:20.946802",
+    "@@last_modified": "2026-12-29 12:25:09.416627",
     "about": "Informacije",
     "@about": {
         "type": "String",
@@ -10532,5 +10532,6 @@
     "lockedItemLabel": "{name}, zaključano",
     "welcomeSlideOfCount": "Slajd {index} od {count}",
     "welcomePauseSlides": "Pauziraj slajdove",
-    "welcomePlaySlides": "Pokreni slajdove"
+    "welcomePlaySlides": "Pokreni slajdove",
+    "courseCanDoListNewerFormat": "Popis {canDo} ovog tečaja spremljen je novijom verzijom aplikacije. Ažurirajte aplikaciju da biste ga vidjeli."
 }

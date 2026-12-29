@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-28 16:38:24.785486",
+    "@@last_modified": "2026-12-29 12:25:12.202370",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, түгжигдсэн",
     "welcomeSlideOfCount": "Слайд {index} / {count}",
     "welcomePauseSlides": "Слайдыг түр зогсоох",
-    "welcomePlaySlides": "Слайдыг тоглуулах"
+    "welcomePlaySlides": "Слайдыг тоглуулах",
+    "courseCanDoListNewerFormat": "Энэ хичээлийн {canDo} жагсаалтыг аппын шинэ хувилбараар хадгалсан байна. Үүнийг харахын тулд аппаа шинэчилнэ үү."
 }

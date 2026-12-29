@@ -1,6 +1,6 @@
 {
     "@@locale": "sw",
-    "@@last_modified": "2026-12-28 16:38:27.712304",
+    "@@last_modified": "2026-12-29 12:25:14.403878",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Rudia nenosiri",
     "notAnImage": "Sio faili ya picha.",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, imefungwa",
     "welcomeSlideOfCount": "Slaidi {index} kati ya {count}",
     "welcomePauseSlides": "Sitisha slaidi",
-    "welcomePlaySlides": "Cheza slaidi"
+    "welcomePlaySlides": "Cheza slaidi",
+    "courseCanDoListNewerFormat": "Orodha ya {canDo} ya kozi hii iliwekwa akiba na toleo jipya zaidi la programu. Sasisha programu ili kuiona."
 }

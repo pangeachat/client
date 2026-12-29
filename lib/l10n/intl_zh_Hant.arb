@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:38:28.473093",
+    "@@last_modified": "2026-12-29 12:25:15.451048",
     "about": "關於",
     "@about": {
         "type": "String",
@@ -10205,5 +10205,6 @@
     "lockedItemLabel": "{name}，已鎖定",
     "welcomeSlideOfCount": "第 {index} 張，共 {count} 張",
     "welcomePauseSlides": "暫停投影片",
-    "welcomePlaySlides": "播放投影片"
+    "welcomePlaySlides": "播放投影片",
+    "courseCanDoListNewerFormat": "此課程的「{canDo}」清單是使用較新版本的應用程式儲存的。請更新應用程式以查看。"
 }

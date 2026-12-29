@@ -1,6 +1,6 @@
 {
     "@@locale": "ha",
-    "@@last_modified": "2026-12-28 16:38:20.652731",
+    "@@last_modified": "2026-12-29 12:25:09.129662",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Maimaita kalmar sirri",
     "notAnImage": "Wannan ba fayil ɗin hoto bane.",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, a kulle",
     "welcomeSlideOfCount": "Slide {index} na {count}",
     "welcomePauseSlides": "Dakatar da slides",
-    "welcomePlaySlides": "Kunna slides"
+    "welcomePlaySlides": "Kunna slides",
+    "courseCanDoListNewerFormat": "An adana jerin {canDo} na wannan kwas da sabon sigar manhajar. Sabunta manhajar don ganin sa."
 }

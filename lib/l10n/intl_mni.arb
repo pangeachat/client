@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-28 16:38:25.001863",
+    "@@last_modified": "2026-12-29 12:25:12.195535",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, কুলুপ থারবা",
     "welcomeSlideOfCount": "ꯁ꯭ꯂꯥꯏꯗ {count}ꯒꯤ {index}",
     "welcomePauseSlides": "ꯁ꯭ꯂꯥꯏꯗꯁꯤꯡ ꯂꯦꯞꯊꯅꯕ",
-    "welcomePlaySlides": "ꯁ꯭ꯂꯥꯏꯗꯁꯤꯡ ꯆꯠꯍꯟꯕ"
+    "welcomePlaySlides": "ꯁ꯭ꯂꯥꯏꯗꯁꯤꯡ ꯆꯠꯍꯟꯕ",
+    "courseCanDoListNewerFormat": "असीगी कोर्सकी {canDo} लिस्त असी एपकी अनौबा भर्जन अमदा सेभ तौरे। उबा ङम्नबा एप असी अपडेट तौ।"
 }

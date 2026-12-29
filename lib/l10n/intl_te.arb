@@ -1286,7 +1286,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-28 16:38:27.489339",
+    "@@last_modified": "2026-12-29 12:25:14.521803",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -11043,5 +11043,6 @@
     "lockedItemLabel": "{name}, లాక్ చేయబడింది",
     "welcomeSlideOfCount": "{count}లో {index}వ స్లయిడ్",
     "welcomePauseSlides": "స్లయిడ్‌లను పాజ్ చేయండి",
-    "welcomePlaySlides": "స్లయిడ్‌లను ప్లే చేయండి"
+    "welcomePlaySlides": "స్లయిడ్‌లను ప్లే చేయండి",
+    "courseCanDoListNewerFormat": "ఈ కోర్సు యొక్క {canDo} జాబితా యాప్ యొక్క కొత్త వెర్షన్‌తో సేవ్ చేయబడింది. దాన్ని చూడటానికి యాప్‌ను అప్‌డేట్ చేయండి."
 }

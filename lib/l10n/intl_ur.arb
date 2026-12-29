@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-28 16:38:27.571431",
+    "@@last_modified": "2026-12-29 12:25:15.175830",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}، مقفل",
     "welcomeSlideOfCount": "{count} میں سے سلائیڈ {index}",
     "welcomePauseSlides": "سلائیڈز روکیں",
-    "welcomePlaySlides": "سلائیڈز چلائیں"
+    "welcomePlaySlides": "سلائیڈز چلائیں",
+    "courseCanDoListNewerFormat": "اس کورس کی {canDo} فہرست ایپ کے ایک نئے ورژن کے ساتھ محفوظ کی گئی تھی۔ اسے دیکھنے کے لیے ایپ کو اپ ڈیٹ کریں۔"
 }

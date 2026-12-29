@@ -1,6 +1,6 @@
 {
     "@@locale": "ceb",
-    "@@last_modified": "2026-12-28 16:38:18.997211",
+    "@@last_modified": "2026-12-29 12:25:07.649147",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Sublia ang password",
     "notAnImage": "Dili file sa imahe.",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, naka-lock",
     "welcomeSlideOfCount": "Slide {index} sa {count}",
     "welcomePauseSlides": "I-pause ang mga slide",
-    "welcomePlaySlides": "I-play ang mga slide"
+    "welcomePlaySlides": "I-play ang mga slide",
+    "courseCanDoListNewerFormat": "Ang {canDo} list sa kini nga kurso na-save gamit ang mas bag-ong bersyon sa app. I-update ang app aron makita kini."
 }

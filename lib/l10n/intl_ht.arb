@@ -1,6 +1,6 @@
 {
     "@@locale": "ht",
-    "@@last_modified": "2026-12-28 16:38:21.097641",
+    "@@last_modified": "2026-12-29 12:25:09.535538",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repete modpas",
     "notAnImage": "Se pa yon fichye imaj.",
@@ -2749,5 +2749,6 @@
     "lockedItemLabel": "{name}, bloke",
     "welcomeSlideOfCount": "Glisad {index} sou {count}",
     "welcomePauseSlides": "Poz glisad yo",
-    "welcomePlaySlides": "Jwe glisad yo"
+    "welcomePlaySlides": "Jwe glisad yo",
+    "courseCanDoListNewerFormat": "Lis {canDo} kou sa a te sove ak yon vèsyon pi resan aplikasyon an. Mete aplikasyon an ajou pou w ka wè li."
 }
