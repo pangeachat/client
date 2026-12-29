@@ -116,6 +116,7 @@ class MissionCard extends StatelessWidget {
           timeZone: pacing?.timeZone,
           note: pacing?.note,
           showNoteToggle: showNoteToggle && !oneBlock,
+          singleLine: singleLineStatement,
         ),
         _MissionXpMeter(
           canDoId: group.objective.id,
@@ -169,11 +170,16 @@ class _StatementAndNote extends StatefulWidget {
     required this.timeZone,
     required this.note,
     this.showNoteToggle = true,
+    this.singleLine = false,
   });
 
   /// Whether More, which opens the note, is offered. Off where the card is
   /// shown and not worked, as in the collapsed course bar.
   final bool showNoteToggle;
+
+  /// The statement and its dates share one line and nothing wraps: for the
+  /// low panel and collapsed bar, whose fixed height holds one line.
+  final bool singleLine;
 
   @override
   State<_StatementAndNote> createState() => _StatementAndNoteState();
@@ -209,46 +215,61 @@ class _StatementAndNoteState extends State<_StatementAndNote> {
           constraints: const BoxConstraints(
             minHeight: MissionCardSkeleton.statementRowHeight,
           ),
-          child: Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            runAlignment: WrapAlignment.center,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 8.0,
-            runSpacing: 4.0,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(child: widget.statement),
-                  // More follows the statement's last word.
-                  if (hasNote && widget.showNoteToggle)
-                    // Merged, so the button itself says whether the note is
-                    // open.
-                    MergeSemantics(
-                      child: Semantics(
-                        expanded: _open,
-                        child: TextButton(
-                          style: TextButton.styleFrom(
-                            visualDensity: VisualDensity.compact,
-                            foregroundColor: theme.colorScheme.primary,
-                          ),
-                          onPressed: () => setState(() => _open = !_open),
-                          child: Text(l10n.details),
-                        ),
+          child: widget.singleLine
+              ? Row(
+                  children: [
+                    Expanded(child: widget.statement),
+                    if (dueAt != null) ...[
+                      const SizedBox(width: 8.0),
+                      MissionDueChip(
+                        dueAt: dueAt,
+                        startAt: widget.startAt,
+                        timeZone: widget.timeZone,
+                        plain: true,
                       ),
+                    ],
+                  ],
+                )
+              : Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  runAlignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8.0,
+                  runSpacing: 4.0,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(child: widget.statement),
+                        // More follows the statement's last word.
+                        if (hasNote && widget.showNoteToggle)
+                          // Merged, so the button itself says whether the note is
+                          // open.
+                          MergeSemantics(
+                            child: Semantics(
+                              expanded: _open,
+                              child: TextButton(
+                                style: TextButton.styleFrom(
+                                  visualDensity: VisualDensity.compact,
+                                  foregroundColor: theme.colorScheme.primary,
+                                ),
+                                onPressed: () => setState(() => _open = !_open),
+                                child: Text(l10n.details),
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
-                ],
-              ),
-              // The dates close the line, at its far end.
-              if (dueAt != null)
-                MissionDueChip(
-                  dueAt: dueAt,
-                  startAt: widget.startAt,
-                  timeZone: widget.timeZone,
-                  plain: true,
+                    // The dates close the line, at its far end.
+                    if (dueAt != null)
+                      MissionDueChip(
+                        dueAt: dueAt,
+                        startAt: widget.startAt,
+                        timeZone: widget.timeZone,
+                        plain: true,
+                      ),
+                  ],
                 ),
-            ],
-          ),
         ),
         // The note grows open and shrinks closed.
         if (hasNote)

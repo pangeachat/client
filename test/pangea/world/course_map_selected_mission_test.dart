@@ -124,7 +124,8 @@ void main() {
           outline: outline(),
           savedCompleted: const {'m1', 'm2', 'm3'},
         ),
-        'm1',
+        // A finished course has no next Mission to send the learner back to.
+        isNull,
       );
       // A picked Mission still wins.
       expect(

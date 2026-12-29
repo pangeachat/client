@@ -70,13 +70,16 @@ class CourseMapContext extends MapContext {
     ];
     if (shown.isEmpty) return null;
     if (picked != null && shown.contains(picked)) return picked;
-    return shown[CourseLoOutline.openingIndexWithoutProgress(
+    final opening = CourseLoOutline.openingIndexWithoutProgress(
       [for (final id in shown) outline.dueAtByLo[id]],
       now ?? DateTime.now(),
       completed: savedCompleted == null
           ? null
           : [for (final id in shown) savedCompleted.contains(id)],
-    )];
+    );
+    // A course its saved progress leaves finished has no Mission to show,
+    // as a finished course with resolved progress has none.
+    return opening == null ? null : shown[opening];
   }
 
   @override

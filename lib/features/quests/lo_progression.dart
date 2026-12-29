@@ -104,8 +104,11 @@ class CourseLoOutline {
   /// [completed] says which of them the progress saved for a course in
   /// another language leaves finished, the same rule the resolver keeps
   /// (quests.instructions.md, The next Can-Do): the one the class is on until
-  /// it is complete, else the first incomplete one, else the first.
-  static int openingIndexWithoutProgress(
+  /// it is complete, else the first incomplete one. Null when the saved
+  /// progress leaves every one complete: a finished course has no next
+  /// Can-Do, because naming one sent a finished learner back to completed
+  /// work.
+  static int? openingIndexWithoutProgress(
     List<DateTime?> dueDates,
     DateTime now, {
     List<bool>? completed,
@@ -114,6 +117,6 @@ class CourseLoOutline {
     if (completed == null) return classIsOn ?? 0;
     if (classIsOn != null && !completed[classIsOn]) return classIsOn;
     final firstIncomplete = completed.indexOf(false);
-    return firstIncomplete < 0 ? 0 : firstIncomplete;
+    return firstIncomplete < 0 ? null : firstIncomplete;
   }
 }

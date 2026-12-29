@@ -17,6 +17,7 @@ import 'package:fluffychat/features/quests/repo/quest_repo.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/widgets/focus_ring_tap_target.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_card.dart';
+import 'package:fluffychat/routes/courses/course_objectives/mission_card_skeleton.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_pacing.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_xp_bar.dart';
 import 'package:fluffychat/routes/courses/course_objectives/mission_xp_kinds_card.dart';
@@ -961,6 +962,52 @@ void main() {
     expect(
       tester.getRect(find.text('row')).top,
       greaterThanOrEqualTo(tester.getRect(find.byType(MissionXpBar)).bottom),
+    );
+  });
+
+  testWidgets('kept to one line, a long statement and its dates share that '
+      'line, so the bar under them stays where a fixed-height bar shows it', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320.0, 600.0);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: MissionCard(
+              group: QuestObjectiveGroup(
+                objective: const LearningObjective(
+                  id: 'lo-1',
+                  objective:
+                      'Can talk about culture, traditions and celebrations '
+                      'in my town and in the places I have visited',
+                ),
+                activities: group.activities,
+                pacing: pacing,
+              ),
+              progress: const MissionProgress(
+                breakdown: MissionXpBreakdown(chat: 200),
+                threshold: 1000,
+              ),
+              showNoteToggle: false,
+              singleLineStatement: true,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final chip = tester.getRect(find.byType(MissionDueChip));
+    final bar = tester.getRect(find.byType(MissionXpBar));
+    expect(chip.right, lessThanOrEqualTo(320.0));
+    expect(
+      bar.top,
+      lessThanOrEqualTo(MissionCardSkeleton.statementRowHeight + 12.0),
     );
   });
 }

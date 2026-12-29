@@ -378,16 +378,12 @@ class QuestObjectivesLoader {
       if (hasResolvedProgress) return null;
       // The map reads the same rule from the same saved record
       // ([CourseMapContext.selectedMissionIn]), so the two agree.
-      return groups[CourseLoOutline.openingIndexWithoutProgress(
+      final opening = CourseLoOutline.openingIndexWithoutProgress(
         [for (final group in groups) group.pacing?.dueAt],
         DateTime.now(),
-        completed: _storedRecord == null
-            ? null
-            : [
-                for (final group in groups)
-                  _storedProgress(group.objective.id)?.satisfied ?? false,
-              ],
-      )];
+        completed: _savedCompletion(groups),
+      );
+      return opening == null ? null : groups[opening];
     }
     for (final group in groups) {
       if (group.objective.id == anchor) return group;
@@ -397,10 +393,24 @@ class QuestObjectivesLoader {
 
   /// Every Mission with an activity is complete — the course page shows its
   /// finished state instead of a current Mission (#9437).
-  bool get isCourseComplete =>
-      hasResolvedProgress &&
-      anchorMissionId == null &&
-      filteredObjectiveGroups.isNotEmpty;
+  bool get isCourseComplete {
+    final groups = filteredObjectiveGroups;
+    if (groups.isEmpty) return false;
+    if (hasResolvedProgress) return anchorMissionId == null;
+    // A course in another language: finished when its saved progress leaves
+    // every Mission complete.
+    return _savedCompletion(groups)?.every((done) => done) ?? false;
+  }
+
+  /// Whether the saved progress leaves each of [groups] complete, in order.
+  /// Null without a saved record.
+  List<bool>? _savedCompletion(List<QuestObjectiveGroup> groups) =>
+      _storedRecord == null
+      ? null
+      : [
+          for (final group in groups)
+            _storedProgress(group.objective.id)?.satisfied ?? false,
+        ];
 
   /// The current Mission's XP meter, or null before it resolves.
   MissionProgress? get currentObjectiveProgress => _scopedQuest?.anchorProgress;
