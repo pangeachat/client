@@ -247,8 +247,8 @@ class WorldMapView extends StatefulWidget {
 
   /// Where a card or mid pin may sit, in the map's coordinates: a map of
   /// [mapSize] inside the device's safe area ([padding]) and the left and
-  /// right overlays (the rail and the open panels, which the shell measures
-  /// from inside that safe area), inset by [pinSafeAreaMargin].
+  /// right overlays (the open panels, which the shell measures from inside
+  /// that safe area), inset by [pinSafeAreaMargin].
   static Rect pinSafeArea({
     required Size mapSize,
     required EdgeInsets padding,
@@ -583,19 +583,25 @@ class _WorldMapViewState extends State<WorldMapView>
         if (widget.controller.displayStateOf(c) != ActivityPinState.inProgress)
           c.activityId,
     };
+    // The live sessions, which keep their spot from lower-ranked cards when
+    // their own card does not fit ([placeLargeCards]).
+    final liveSessionIds = {
+      for (final c in visible)
+        if (widget.controller.displayStateOf(c).isLive) c.activityId,
+    };
 
     // Split the drawn pins by the caps. Only the heavy candidates (the pins
     // within the per-objective diversity cap) reach the two geometric passes;
     // every other drawn pin is a dot (#10315).
     //  - Large cards exist only where the width affords them (budget.large >
     //    0). The placement pass fits the candidates' footprints to the screen
-    //    (no overlap, no edge spill, not under a panel or control, not over a
-    //    higher-ranked pin left without a card: one that did not fit, a closed
-    //    card or the open pin), focused-first — see
-    //    world-map.instructions.md (pipeline step 4). When the large cap is zero
-    //    the pass yields nothing. This whole render model only runs while the
-    //    camera is settled (the isActivelyMoving guard above), so there is no
-    //    live-gesture case to special-case here any more (#7245).
+    //    (no overlap, no edge spill, not under a panel or control, not over the
+    //    open pin or a higher-ranked live session left without a card),
+    //    focused-first — see world-map.instructions.md (pipeline step 4). When
+    //    the large cap is zero the pass yields nothing. This whole render model
+    //    only runs while the camera is settled (the isActivelyMoving guard
+    //    above), so there is no live-gesture case to special-case here any
+    //    more (#7245).
     //  - Mid placement mirrors the large pass over the heavy candidates the
     //    cards left, by score: a mid pin that would leave the safe area, sit
     //    under a control or a placed large card, or sit on a higher-scored mid
@@ -608,6 +614,7 @@ class _WorldMapViewState extends State<WorldMapView>
         candidates: candidates,
         largeBudget: budget.large,
         largeEligibleIds: largeEligibleIds,
+        liveSessionIds: liveSessionIds,
       ).largeIds,
       placeMid: (candidates, largeIds) => _placeMid(
         visible: visible,
@@ -636,7 +643,7 @@ class _WorldMapViewState extends State<WorldMapView>
   Rect _pinSafeArea() => WorldMapView.pinSafeArea(
     mapSize: widget.controller.mapController.camera.size,
     padding: MediaQuery.paddingOf(context),
-    leftOverlayWidth: widget.controller.widget.leftOverlayWidth,
+    leftOverlayWidth: widget.controller.widget.pinLeftOverlayWidth,
     rightOverlayWidth: widget.controller.widget.rightOverlayWidth,
   );
 
@@ -668,6 +675,7 @@ class _WorldMapViewState extends State<WorldMapView>
     required List<String> candidates,
     required int largeBudget,
     required Set<String> largeEligibleIds,
+    required Set<String> liveSessionIds,
   }) {
     final focusedId = widget.controller.focusedActivityId;
     final pointById = <String, LatLng>{
@@ -692,6 +700,7 @@ class _WorldMapViewState extends State<WorldMapView>
         largeBudget: largeBudget,
         largeEligibleIds: largeEligibleIds,
         dismissedIds: widget.controller.dismissedLargeIds,
+        liveSessionIds: liveSessionIds,
       );
     } catch (_) {
       // Camera not laid out yet: static top-N (focused first), no fit test.

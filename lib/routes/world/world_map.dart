@@ -138,6 +138,13 @@ class WorldMap extends StatefulWidget {
   /// right of the overlay instead of behind it. 0 when nothing overlays it.
   final double leftOverlayWidth;
 
+  /// The part of [leftOverlayWidth] that cards and mid pins keep clear of
+  /// ([WorldMapView.pinSafeArea]): all of it while a left panel is open, and
+  /// nothing while only the rail is drawn there. The rail is a short bar that
+  /// marks its own box ([WorkspaceDock]), so pins may sit on the open map
+  /// below it (#10319).
+  final double pinLeftOverlayWidth;
+
   /// Logical-pixel width of a right-docked overlay (the analytics panel). A
   /// course camera-fit adds it as right padding so the fitted content lands in
   /// the uncovered area to the left of the panel. 0 when nothing docks right.
@@ -183,6 +190,7 @@ class WorldMap extends StatefulWidget {
     this.initialZoom,
     this.controller,
     this.leftOverlayWidth = 0.0,
+    this.pinLeftOverlayWidth = 0.0,
     this.rightOverlayWidth = 0.0,
     this.bottomOverlayHeight = 0.0,
     this.courseBarRect,

@@ -34,6 +34,7 @@ void main() {
     // below (which aren't testing state gating) are unaffected by the
     // large-tier hard gate; tests of the gate itself pass a narrower set.
     Set<String>? largeEligibleIds,
+    Set<String> liveSessionIds = const {},
   }) => placeLargeCards(
     orderedCandidates: ordered ?? offsets.keys.toList(),
     focusedId: focusedId,
@@ -44,6 +45,7 @@ void main() {
     largeBudget: largeBudget,
     dismissedIds: dismissedIds,
     largeEligibleIds: largeEligibleIds ?? offsets.keys.toSet(),
+    liveSessionIds: liveSessionIds,
   );
 
   // The mid teardrop footprint: head 44 wide, point 10 tall, anchored tip at
@@ -271,62 +273,104 @@ void main() {
     },
   );
 
-  group('placeLargeCards — pins left without a card keep their spot', () {
-    // A pin whose card does not fit draws as a mid pin or a dot instead, and
-    // no lower-ranked card may cover it: the card that takes the slot must not
-    // bury the pin that lost it (#10319). Below, a's card runs off the top edge
-    // (y[-84,100]), so its mid pin and dot keep x[178,222] y[46,104].
+  group('placeLargeCards — live sessions left without a card keep their spot', () {
+    // The open pin and a live session whose card does not fit draw as a
+    // lighter pin, and no lower-ranked card may cover it where it shows: the
+    // card that takes the slot must not bury the session that lost it
+    // (#10319). a's card runs off the top edge (y[-54,130]), but its mid pin
+    // x[178,222] y[76,130] fits. b's card x[120,380] y[96,280] would cover
+    // that mid pin; c's card x[470,730] y[116,300] is clear of both.
+    const a = Offset(200, 130);
+    const b = Offset(250, 280);
+    const c = Offset(600, 300);
 
     test(
-      'a lower-ranked card over that spot yields; one clear of it places',
+      'a lower-ranked card over the session yields; one clear of it places',
       () {
-        // b's card x[120,380] y[66,250] would cover a's spot; c's is clear.
         final r = place(
-          offsets: {
-            'a': const Offset(200, 100),
-            'b': const Offset(250, 250),
-            'c': const Offset(600, 300),
-          },
+          offsets: {'a': a, 'b': b, 'c': c},
+          liveSessionIds: {'a'},
         );
         expect(r.largeIds, ['c']);
       },
     );
 
-    test("the spot reaches the dot's lower half, below the point", () {
-      // b's card y[102,286] clears a's mid pin (above y=100) but would cover
-      // the bottom of its dot (down to y=104).
-      final r = place(
-        offsets: {'a': const Offset(200, 100), 'b': const Offset(200, 286)},
-      );
-      expect(r.largeIds, isEmpty);
+    test('an activity that is not live keeps no spot', () {
+      final r = place(offsets: {'a': a, 'b': b, 'c': c});
+      expect(r.largeIds, ['b', 'c']);
     });
 
-    test('a pin passed over for overlapping a placed card keeps its spot', () {
-      // a places x[70,330] y[116,300]; b overlaps it, so b's pin keeps
-      // x[298,342] y[246,304]. c's card x[335,595] y[216,400] clears a's card
-      // but would cover b's pin, so c yields, and d places where c's card would
-      // have blocked it.
+    test('the open pin keeps its spot though it is not live', () {
+      final r = place(offsets: {'a': a, 'b': b, 'c': c}, focusedId: 'a');
+      expect(r.largeIds, ['c']);
+    });
+
+    test('a session that would be a dot keeps no spot', () {
+      // At (200, 40) a's mid pin, y[-14,40], runs off the top too, so a draws
+      // as a dot, which b's card x[70,330] y[36,220] may cover.
       final r = place(
         offsets: {
-          'a': const Offset(200, 300),
-          'b': const Offset(320, 300),
-          'c': const Offset(465, 400),
-          'd': const Offset(650, 580),
+          'a': const Offset(200, 40),
+          'b': const Offset(200, 220),
+          'c': c,
         },
+        liveSessionIds: {'a'},
       );
-      expect(r.largeIds, ['a', 'd']);
+      expect(r.largeIds, ['b', 'c']);
     });
 
-    test('the pin that lost its card then takes its mid spot', () {
-      // a's card runs off the top, but its mid pin x[178,222] y[76,130] fits.
-      // b's card would cover it, so b yields too, and c places. The mid pass
-      // then places a and b, both clear of c's card.
+    test('a session whose mid pin sits under a placed card keeps no spot', () {
+      // p places x[70,330] y[116,300]. q's card overlaps it, and so does q's
+      // mid pin x[298,342] y[246,300], so q keeps nothing, and r's card
+      // x[335,595] y[216,400], clear of p's, places over q.
+      final r = place(
+        offsets: {
+          'p': const Offset(200, 300),
+          'q': const Offset(320, 300),
+          'r': const Offset(465, 400),
+        },
+        liveSessionIds: {'q'},
+      );
+      expect(r.largeIds, ['p', 'r']);
+    });
+
+    test('a session passed over for overlapping a card keeps the spot its mid '
+        'pin shows at', () {
+      // p places x[70,330] y[116,300]. q's card x[230,490] y[266,450] overlaps
+      // it, but q's mid pin x[338,382] y[396,450] is clear of it, so q keeps
+      // that spot, and r's card x[370,630] y[376,560] yields.
       const offsets = {
-        'a': Offset(200, 130),
-        'b': Offset(250, 280),
-        'c': Offset(600, 300),
+        'p': Offset(200, 300),
+        'q': Offset(360, 450),
+        'r': Offset(500, 560),
       };
-      final large = place(offsets: offsets).largeIds;
+      expect(place(offsets: offsets, liveSessionIds: {'q'}).largeIds, ['p']);
+      expect(place(offsets: offsets).largeIds, ['p', 'r']);
+    });
+
+    test(
+      'a session whose mid pin sits on a spot already kept keeps no spot',
+      () {
+        // Both cards run off the top. a keeps x[178,222] y[46,100]; b's mid pin
+        // x[208,252] y[46,100] sits on it, so b keeps nothing, and r's card
+        // x[223,483] y[96,280], clear of a's spot, places over b.
+        final r = place(
+          offsets: {
+            'a': const Offset(200, 100),
+            'b': const Offset(230, 100),
+            'r': const Offset(353, 280),
+          },
+          liveSessionIds: {'a', 'b'},
+        );
+        expect(r.largeIds, ['r']);
+      },
+    );
+
+    test('the session that lost its card then takes its mid spot', () {
+      // a keeps its spot, so b yields and c places. The mid pass then places
+      // a and b, both clear of c's card.
+      const offsets = {'a': a, 'b': b, 'c': c};
+      final large = place(offsets: offsets, liveSessionIds: {'a'}).largeIds;
       expect(large, ['c']);
       final mid = placeMid(
         offsets: offsets,
@@ -339,26 +383,28 @@ void main() {
       expect(mid.midIds, {'a', 'b'});
     });
 
-    // At (200, 300) a pin keeps x[178,222] y[246,304] as a mid pin and dot.
-    // b's card x[120,380] y[96,280] would cover it.
-    const pin = Offset(200, 300);
-    const over = Offset(250, 280);
-    const clear = Offset(600, 300);
-
-    test('a card closed with X keeps its spot', () {
-      final r = place(
-        offsets: {'a': pin, 'b': over, 'c': clear},
-        dismissedIds: {'a'},
+    test('a closed session keeps its spot; a closed activity keeps none', () {
+      const offsets = {'a': a, 'b': b, 'c': c};
+      expect(
+        place(
+          offsets: offsets,
+          dismissedIds: {'a'},
+          liveSessionIds: {'a'},
+        ).largeIds,
+        ['c'],
       );
-      expect(r.largeIds, ['c']);
+      expect(place(offsets: offsets, dismissedIds: {'a'}).largeIds, ['b', 'c']);
     });
 
+    // A finished pin draws as a 30px star centred on its point: at (200, 300),
+    // x[185,215] y[285,315].
+    const pin = Offset(200, 300);
+
     test('the open pin keeps its spot even when it cannot be a card', () {
-      // s is finished, so it draws as a 30px star centred on its point,
-      // x[185,215] y[285,315]. b's card x[70,330] y[310,494] would cover the
-      // star's bottom, though b outranks s.
+      // s is finished, so it draws as its star. b's card x[70,330] y[310,494]
+      // would cover the star's bottom, though b outranks s.
       final r = place(
-        offsets: {'s': pin, 'b': const Offset(200, 494), 'c': clear},
+        offsets: {'s': pin, 'b': const Offset(200, 494), 'c': c},
         ordered: ['b', 's', 'c'],
         focusedId: 's',
         largeEligibleIds: {'b', 'c'},
@@ -368,9 +414,9 @@ void main() {
 
     test('a finished pin that is not open keeps no spot', () {
       // Finished work never takes the next thing's place, so b's card
-      // x[120,380] y[116,300] may cover f's star, x[185,215] y[285,315].
+      // x[120,380] y[116,300] may cover f's star.
       final r = place(
-        offsets: {'f': pin, 'b': const Offset(250, 300), 'c': clear},
+        offsets: {'f': pin, 'b': const Offset(250, 300), 'c': c},
         largeEligibleIds: {'b', 'c'},
       );
       expect(r.largeIds, ['b', 'c']);

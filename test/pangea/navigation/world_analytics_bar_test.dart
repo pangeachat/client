@@ -300,6 +300,64 @@ void main() {
     });
   });
 
+  group('web cluster — over the map', () {
+    testWidgets('the avatar, the pill and the chip are marked, the room '
+        'beside the avatar and the chip is not', (tester) async {
+      tester.view.physicalSize = const Size(1366, 600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await pumpShellMounted(
+        tester,
+        Align(
+          alignment: Alignment.topRight,
+          child: WorldUserClusterInternal(
+            viewModel: MockUserClusterViewModel(),
+            // The real chip's size, without its network flag.
+            flagBuilder: (language, onTap) =>
+                flagStandIn(language, onTap, 52, 36, 18),
+          ),
+        ),
+      );
+
+      final marked = MapPinObstacles.instance.rectsIn(
+        tester.renderObject<RenderBox>(find.byType(Scaffold)),
+      );
+      bool isMarked(Offset point) => marked.any((r) => r.contains(point));
+
+      final cluster = tester.getRect(find.byType(WorldUserClusterInternal));
+      final avatar = tester.getRect(find.byType(ClusterAvatar));
+      final chip = tester.getRect(find.byType(FocusRingTapTarget).last);
+      expect(isMarked(avatar.center), isTrue, reason: 'the avatar');
+      expect(
+        isMarked(tester.getCenter(find.byType(ClusterTrackerButton).first)),
+        isTrue,
+        reason: 'the pill',
+      );
+      expect(
+        isMarked(tester.getCenter(find.byType(ClusterLevelMedal))),
+        isTrue,
+        reason: 'the level medal',
+      );
+      expect(isMarked(chip.center), isTrue, reason: 'the chip');
+
+      // Both sit narrower than the pill, so the column holds map beside them.
+      final besideAvatar = Offset(cluster.left + 2, avatar.center.dy);
+      final besideChip = Offset(cluster.left + 2, chip.center.dy);
+      expect(besideAvatar.dx, lessThan(avatar.left));
+      expect(besideChip.dx, lessThan(chip.left));
+      expect(
+        isMarked(besideAvatar),
+        isFalse,
+        reason: 'the room beside the avatar shows the map',
+      );
+      expect(
+        isMarked(besideChip),
+        isFalse,
+        reason: 'the room beside the chip shows the map',
+      );
+    });
+  });
+
   /// #9114: the hexagon badge was a bare GestureDetector, so Tab skipped it.
   group('full bar — keyboard', () {
     T? focusedAncestor<T extends Widget>() => FocusManager

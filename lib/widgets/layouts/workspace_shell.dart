@@ -46,7 +46,6 @@ import 'package:fluffychat/routes/world/course_context_bar.dart';
 import 'package:fluffychat/routes/world/left_panel/left_panel_courses_list_view.dart';
 import 'package:fluffychat/routes/world/left_panel/workspace_left_panel.dart';
 import 'package:fluffychat/routes/world/map_context.dart';
-import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
 import 'package:fluffychat/routes/world/mobile_search_bar.dart';
 import 'package:fluffychat/routes/world/panel_card.dart';
 import 'package:fluffychat/routes/world/right_panel/workspace_right_panel.dart';
@@ -227,6 +226,22 @@ bool courseShortcutHostsCavity({
   }
   return cavityToken.type.isCoursePanel && shortcutCourseId == activeSpaceId;
 }
+
+/// The part of the map's left overlay ([mapLeftOverlay]) that its cards and
+/// mid pins keep clear of ([WorldMap.pinLeftOverlayWidth]): all of it while a
+/// left panel is open in the [layout], and nothing while only the rail is drawn
+/// there. The rail is a short bar that marks its own box ([WorkspaceDock]), so
+/// pins may sit on the open map below it (#10319). A course resting as its
+/// context bar ([courseBarShown]) is not an open panel: the map covers the
+/// bar's own footprint instead (#9291). Pure so it is unit-tested directly.
+@visibleForTesting
+double mapPinLeftOverlayFor({
+  required WorkspaceLayout layout,
+  required double mapLeftOverlay,
+  required bool courseBarShown,
+}) => !courseBarShown && layout.left.any((slot) => slot.vis == PanelVis.full)
+    ? mapLeftOverlay
+    : 0.0;
 
 /// Sync the back-stack [recency] against the currently open [allTokens] (merged
 /// `[left…, right…]`, the allocator's entry order) and return the allocator
@@ -426,6 +441,7 @@ class WorkspaceShell extends StatelessWidget {
                   child: WorldMap(
                     key: _persistentWorldMapKey,
                     leftOverlayWidth: l.mapLeftOverlay,
+                    pinLeftOverlayWidth: l.mapPinLeftOverlay,
                     rightOverlayWidth: l.allocation.mapRightOverlay,
                     bottomOverlayHeight: l.mapBottomOverlay,
                     courseBarRect: l.mapCourseBarRect,
@@ -680,10 +696,9 @@ class WorkspaceShell extends StatelessWidget {
                             right: _ShellLayout.chromeMargin,
                             child: FocusTraversalOrder(
                               order: WorkspaceOrder.cluster.focusOrder,
-                              // Drawn over the map, so its pins keep clear.
-                              child: MapPinObstacle(
-                                child: WorldUserCluster(key: _userClusterKey),
-                              ),
+                              // Its parts mark themselves as drawn over the
+                              // map, so its pins keep clear of them.
+                              child: WorldUserCluster(key: _userClusterKey),
                             ),
                           )
                         else if (l.analyticsBarVisible)
@@ -1585,6 +1600,10 @@ class _ShellLayout {
   /// Map camera left padding (the left inset plus any center detail width).
   final double mapLeftOverlay;
 
+  /// The part of [mapLeftOverlay] the map's cards and mid pins keep clear of
+  /// ([mapPinLeftOverlayFor]).
+  final double mapPinLeftOverlay;
+
   /// The course context bar's footprint over the full-bleed map, while the
   /// course panel rests at its floor; null otherwise. The collapsed panel is
   /// not seated, so it is not part of [mapLeftOverlay] — only this band is
@@ -1628,6 +1647,7 @@ class _ShellLayout {
     required this.isColumnMode,
     required this.leftInset,
     required this.mapLeftOverlay,
+    required this.mapPinLeftOverlay,
     required this.mapCourseBarRect,
     required this.mapBottomOverlay,
     required this.courseAtFloor,
@@ -1833,6 +1853,11 @@ class _ShellLayout {
         ? layout.left[0]
         : null;
     final mapLeftOverlay = courseBarSlot != null ? columnWidth : leftInset;
+    final mapPinLeftOverlay = mapPinLeftOverlayFor(
+      layout: layout,
+      mapLeftOverlay: mapLeftOverlay,
+      courseBarShown: courseBarSlot != null,
+    );
     final safeAreaPadding = MediaQuery.paddingOf(context);
     final mapCourseBarRect = courseBarSlot == null
         ? null
@@ -1927,6 +1952,7 @@ class _ShellLayout {
       isColumnMode: isColumnMode,
       leftInset: leftInset,
       mapLeftOverlay: mapLeftOverlay,
+      mapPinLeftOverlay: mapPinLeftOverlay,
       mapCourseBarRect: mapCourseBarRect,
       mapBottomOverlay: mapBottomOverlay,
       courseAtFloor: courseAtFloor,

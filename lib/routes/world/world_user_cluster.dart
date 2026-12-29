@@ -16,6 +16,7 @@ import 'package:fluffychat/routes/analytics/construct_analytics/practice/practic
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/practice_session_holder.dart';
 import 'package:fluffychat/routes/world/compact_count.dart';
 import 'package:fluffychat/routes/world/level_up_badge_celebration.dart';
+import 'package:fluffychat/routes/world/map_pin_obstacle.dart';
 import 'package:fluffychat/routes/world/user_cluster_view_model.dart';
 import 'package:fluffychat/routes/world/user_cluster_view_model_builder.dart';
 import 'package:fluffychat/routes/world/xp_border_painter.dart';
@@ -66,10 +67,17 @@ class WorldUserClusterInternal extends StatelessWidget {
   /// when none is open ([activeAnalyticsTabFor]).
   final ProgressIndicatorEnum? selectedTab;
 
+  /// Builds the language chip in place of [ClusterLanguageFlag]; tests inject
+  /// a plain stand-in because the real chip loads a network SVG whose async
+  /// parse throws into the test zone.
+  final Widget Function(LanguageModel language, VoidCallback onTap)?
+  flagBuilder;
+
   const WorldUserClusterInternal({
     super.key,
     required this.viewModel,
     this.selectedTab,
+    this.flagBuilder,
   });
 
   @override
@@ -84,29 +92,48 @@ class WorldUserClusterInternal extends StatelessWidget {
           container: true,
           child: FocusTraversalGroup(
             policy: OrderedTraversalPolicy(),
+            // The avatar, the pill and the chip are marked as drawn over the
+            // map one by one, not the whole column: beside the avatar and the
+            // chip, both narrower than the pill, the map shows and takes taps,
+            // so the map's cards and mid pins may sit there (#10319).
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                ListenableBuilder(
-                  listenable: Listenable.merge([
-                    viewModel.avatarUrl,
-                    viewModel.displayName,
-                  ]),
-                  builder: (context, _) => ClusterAvatar(
-                    avatarUrl: viewModel.avatarUrl.value,
-                    name: viewModel.displayName.value,
-                    onTap: () => viewModel.openProfile(context),
+                MapPinObstacle(
+                  child: ListenableBuilder(
+                    listenable: Listenable.merge([
+                      viewModel.avatarUrl,
+                      viewModel.displayName,
+                    ]),
+                    builder: (context, _) => ClusterAvatar(
+                      avatarUrl: viewModel.avatarUrl.value,
+                      name: viewModel.displayName.value,
+                      onTap: () => viewModel.openProfile(context),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 8),
-                _PowerupsPill(viewModel: viewModel, selectedTab: selectedTab),
+                MapPinObstacle(
+                  child: _PowerupsPill(
+                    viewModel: viewModel,
+                    selectedTab: selectedTab,
+                  ),
+                ),
                 if (l2 != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 20),
-                    child: ClusterLanguageFlag(
-                      language: l2,
-                      onTap: () => viewModel.openLearningSettings(context),
+                    child: MapPinObstacle(
+                      child:
+                          flagBuilder?.call(
+                            l2,
+                            () => viewModel.openLearningSettings(context),
+                          ) ??
+                          ClusterLanguageFlag(
+                            language: l2,
+                            onTap: () =>
+                                viewModel.openLearningSettings(context),
+                          ),
                     ),
                   ),
               ],
