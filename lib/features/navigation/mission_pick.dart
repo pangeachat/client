@@ -17,8 +17,19 @@ import 'package:fluffychat/features/navigation/workspace_nav.dart';
 class MissionPick {
   MissionPick._();
 
-  static final ValueNotifier<({String? from, String id})?> _pending =
-      ValueNotifier(null);
+  static final ValueNotifier<({String place, String? from, String id})?>
+  _pending = ValueNotifier(null);
+
+  /// Where [uri] is, leaving out which Mission it shows: a pick belongs to
+  /// the course it was made on, so any other navigation drops it.
+  static String _place(Uri uri) => uri
+      .replace(
+        queryParameters: {
+          for (final MapEntry(:key, :value) in uri.queryParametersAll.entries)
+            if (key != 'mission') key: value,
+        },
+      )
+      .toString();
 
   /// Notifies when [shown] may have changed without a URL change.
   static Listenable get listenable => _pending;
@@ -29,7 +40,9 @@ class MissionPick {
     final inUrl = selectedMissionIdFor(uri);
     final pending = _pending.value;
     if (pending == null) return inUrl;
-    if (inUrl == pending.from) return pending.id;
+    if (inUrl == pending.from && _place(uri) == pending.place) {
+      return pending.id;
+    }
     // The URL caught up, or went elsewhere: it wins.
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if (identical(_pending.value, pending)) _pending.value = null;
@@ -40,9 +53,10 @@ class MissionPick {
   /// Show [missionId] now and write it to the URL once that has painted.
   static void pick(BuildContext context, String missionId) {
     final router = GoRouter.of(context);
-    final from = selectedMissionIdFor(GoRouterState.of(context).uri);
+    final uri = GoRouterState.of(context).uri;
+    final from = selectedMissionIdFor(uri);
     if (from == missionId && _pending.value == null) return;
-    final pending = (from: from, id: missionId);
+    final pending = (place: _place(uri), from: from, id: missionId);
     _pending.value = pending;
     SchedulerBinding.instance.addPostFrameCallback((_) {
       // A timer, so the browser paints the frame before routing runs.
@@ -50,7 +64,8 @@ class MissionPick {
         // A later pick replaced this one; only the last is written.
         if (!identical(_pending.value, pending)) return;
         final current = router.routerDelegate.currentConfiguration.uri;
-        if (selectedMissionIdFor(current) != from) {
+        if (selectedMissionIdFor(current) != from ||
+            _place(current) != pending.place) {
           _pending.value = null;
           return;
         }

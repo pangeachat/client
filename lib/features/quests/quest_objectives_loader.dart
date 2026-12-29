@@ -118,7 +118,11 @@ class QuestObjectivesLoader {
           ]).listen((_) {
             _refetchOnDisplayLanguageChange();
             // Which courses' progress counts follows the target language
-            // (#9559), so a switch re-scopes even when no XP moved.
+            // (#9559), so a switch re-scopes even when no XP moved. A course
+            // the switch leaves in another language shows its saved progress
+            // from then on, and one it brings into the learner's language
+            // stops showing it.
+            unawaited(_loadStoredRecord(_loadGeneration));
             _resolveProgression(_loadGeneration);
           });
     }

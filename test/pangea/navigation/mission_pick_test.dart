@@ -79,4 +79,18 @@ void main() {
     expect(inUrl(), 'lo-9');
     expect(find.text('shown: lo-9'), findsOneWidget);
   });
+
+  testWidgets('a pick made on one course is dropped when the URL moves to '
+      'another, though neither names a Can-Do', (tester) async {
+    await pump(tester, at: '/?course=one');
+    MissionPick.pick(page, 'lo-2');
+    router.go('/?course=two');
+    await tester.pumpAndSettle();
+    expect(inUrl(), isNull);
+    expect(find.text('shown: null'), findsOneWidget);
+    expect(
+      router.routerDelegate.currentConfiguration.uri.queryParameters['course'],
+      'two',
+    );
+  });
 }
