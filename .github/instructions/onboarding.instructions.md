@@ -15,7 +15,7 @@ Onboarding is a series of pages:
 
 1. **Profile.** A display name, an optional bio, and an avatar: their own photo, or a preset picked at random until they choose.
 2. **Role.** Learner or teacher.
-3. **Class code.** Asks for a class code. Someone whose class link, opened before signing up, has joined them skips this page.
+3. **Class code.** Asks for a class code. Someone already in a course, by class link or emailed invitation, skips this page.
 4. **Languages.** The language they learn or teach, and the one they already speak, which starts on the device's language. The two must differ. Skipped when a joined course supplies them.
 5. **Level.** Their CEFR level, or the level they teach. Skipped when a joined course supplies it.
 6. **Course:**
