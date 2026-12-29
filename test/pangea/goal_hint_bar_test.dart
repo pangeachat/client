@@ -175,6 +175,14 @@ void main() {
         tester.getSize(find.byType(SizeTransition)).height,
         lessThan(480 / 3),
       );
+
+      // With the keyboard up, the third is of what is left above it.
+      tester.view.viewInsets = const FakeViewPadding(bottom: 240);
+      await tester.pumpAndSettle();
+      expect(
+        tester.getSize(find.byType(SizeTransition)).height,
+        lessThan(240 / 3 + 10),
+      );
       expect(
         find.ancestor(
           of: find.byKey(const ValueKey('goal-hint-text')),

@@ -328,6 +328,28 @@ void main() {
     });
     expect(recorded().last, ('goal:$testSessionRoomId:slug-1', 36));
     expect(GoalRecord.xpOf(analytics.held), 100);
+
+    // After a restart nothing is remembered. The session is read once, found
+    // paid, and not read again on later checks.
+    service.dispose();
+    final restarted = ActivityAutoSaveService(
+      client: client,
+      analyticsService: analytics,
+    );
+    addTearDown(restarted.dispose);
+    await restarted.start();
+    await pumpEventQueue();
+    final written = recorded().length;
+    final readsAfterStart = analytics.reads;
+    final earned = {
+      'awards': {
+        'r1': ['slug-1'],
+      },
+    };
+    await state(earned);
+    await state(earned);
+    expect(recorded(), hasLength(written));
+    expect(analytics.reads, lessThanOrEqualTo(readsAfterStart + 1));
   });
 
   test('a goal awarded on a saved session recounts course progress', () async {

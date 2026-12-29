@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/choreographer/activity_orchestrator/filling_goal_diamond.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 
@@ -71,6 +72,18 @@ class GoalStatusWidget extends StatelessWidget {
         shape: BoxShape.circle,
         color: isActive ? highlightIn(theme) : null,
       ),
+      child: icon,
+    );
+
+    // A diamond is drawn, not written: say for a screen reader what its
+    // fill shows. The words are the map filter's, which mean the same.
+    final l10n = L10n.of(context);
+    icon = Semantics(
+      label: complete
+          ? l10n.goalMet
+          : fill > 0
+          ? l10n.mapFilterInProgress
+          : l10n.mapFilterNotStarted,
       child: icon,
     );
 

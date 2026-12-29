@@ -23,7 +23,7 @@ class GoalHintBar extends StatefulWidget {
 }
 
 class _GoalHintBarState extends State<GoalHintBar>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimationController _opening = AnimationController(
     vsync: this,
     duration: FluffyThemes.animationDuration,
@@ -47,12 +47,14 @@ class _GoalHintBarState extends State<GoalHintBar>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _open.addListener(_onOpen);
     _hint.addListener(_onHint);
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _open.removeListener(_onOpen);
     _hint.removeListener(_onHint);
     _curve.dispose();
@@ -76,6 +78,19 @@ class _GoalHintBarState extends State<GoalHintBar>
     // arrive while the strip is still closing.
     if (_hint.value.isEmpty || !_open.value) return;
     setState(() => _text = _hint.value);
+  }
+
+  // The keyboard opening or closing changes the room the strip may take.
+  @override
+  void didChangeMetrics() {
+    if (mounted) setState(() {});
+  }
+
+  /// The screen's height less the keyboard. Read from the view, because a
+  /// scaffold that resizes for the keyboard hides the inset from its body.
+  static double _roomAboveKeyboard(BuildContext context) {
+    final view = MediaQueryData.fromView(View.of(context));
+    return view.size.height - view.viewInsets.bottom;
   }
 
   @override
@@ -111,7 +126,7 @@ class _GoalHintBarState extends State<GoalHintBar>
                     // so it never pushes the chat off a short screen.
                     child: ConstrainedBox(
                       constraints: BoxConstraints(
-                        maxHeight: MediaQuery.sizeOf(context).height * 0.3,
+                        maxHeight: _roomAboveKeyboard(context) * 0.3,
                       ),
                       child: SingleChildScrollView(
                         // A live region, so a screen reader says a hint that

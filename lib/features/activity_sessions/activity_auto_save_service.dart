@@ -280,9 +280,8 @@ class ActivityAutoSaveService {
     // there is nothing to pay, and the store is not read: this runs for every
     // session each time a plan loads.
     final seenAt = DateTime.now();
-    if (room
-        .ownGoalRecords(seenAt: seenAt)
-        .every((record) => _recordedGoals.contains(record.id))) {
+    final possible = room.ownGoalRecords(seenAt: seenAt);
+    if (possible.every((record) => _recordedGoals.contains(record.id))) {
       return;
     }
     // Before the first await: a part is what is owed less what is held, so a
@@ -295,8 +294,16 @@ class ActivityAutoSaveService {
         await analyticsService.getGoalRecords(language),
         room.id,
       );
+      final owed = room.ownGoalRecords(seenAt: seenAt, paid: paid);
+      // What the store already holds in full is found written: without this
+      // a session paid in an earlier run would read the store on every check.
+      final owedIds = {for (final record in owed) record.id};
+      _recordedGoals.addAll([
+        for (final record in possible)
+          if (!owedIds.contains(record.id)) ?record.id,
+      ]);
       final records = [
-        for (final record in room.ownGoalRecords(seenAt: seenAt, paid: paid))
+        for (final record in owed)
           if (!_recordedGoals.contains(record.id)) record,
       ];
       if (records.isEmpty) return;

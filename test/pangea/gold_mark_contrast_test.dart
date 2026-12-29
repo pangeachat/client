@@ -30,6 +30,36 @@ void main() {
     reason: '$where: $mark on $background',
   );
 
+  testWidgets('a goal diamond says what its fill shows', (tester) async {
+    final handle = tester.ensureSemantics();
+    const goal = ActivityRoleGoal(id: 'g-0', description: 'Ask the price');
+    await tester.pumpWidget(
+      const MaterialApp(
+        localizationsDelegates: L10n.localizationsDelegates,
+        home: Scaffold(
+          body: Column(
+            children: [
+              GoalStatusWidget(goal: goal, complete: true, showLabel: false),
+              GoalStatusWidget(
+                goal: goal,
+                complete: false,
+                fill: 0.4,
+                showLabel: false,
+              ),
+              GoalStatusWidget(goal: goal, complete: false, showLabel: false),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.bySemanticsLabel('Goal met'), findsOneWidget);
+    expect(find.bySemanticsLabel('In progress'), findsOneWidget);
+    expect(find.bySemanticsLabel('Not started'), findsOneWidget);
+    handle.dispose();
+  });
+
   for (final brightness in [Brightness.light, Brightness.dark]) {
     final theme = themeFor(brightness);
     final scheme = theme.colorScheme;
@@ -39,6 +69,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: theme,
+          localizationsDelegates: L10n.localizationsDelegates,
           home: const Scaffold(
             body: GoalStatusWidget(
               goal: ActivityRoleGoal(id: 'g-0', description: 'Ask the price'),

@@ -249,7 +249,12 @@ class _StartIGCButtonState extends State<StartIGCButton>
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([widget.choreographer, widget.hintOpen]),
+      listenable: Listenable.merge([
+        widget.choreographer,
+        widget.hintOpen,
+        // The lightbulb is there only while a hint is: redraw when it clears.
+        widget.choreographer.orchestratorController.hint,
+      ]),
       builder: (_, _) {
         final assistanceState = widget.choreographer.assistanceState;
         final enableFeedback = assistanceState.allowsFeedback;
