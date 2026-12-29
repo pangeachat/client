@@ -9,6 +9,7 @@ import 'package:fluffychat/features/analytics/listening_exposure_declaration.dar
 import 'package:fluffychat/features/bot/utils/bot_name.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_tts_listening_probe.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_representation_event.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/read_aloud_queue.dart';
@@ -368,28 +369,52 @@ class MessageReadAloudController {
     if (timeline == null) return;
 
     _unrecordedReads.removeWhere((read) {
-      // A new wrapper each time: a [PangeaMessageEvent] keeps the
-      // representations it first read, which had no tokens.
-      final message = PangeaMessageEvent(
-        event: read.event,
-        timeline: timeline,
-        ownMessage: read.ownMessage,
-      );
-      final tokens = message.messageDisplayRepresentation?.tokens;
-      if (tokens == null || !hasUsableRepresentationTokens(tokens)) {
-        return false;
+      try {
+        return _recordIfTokensArrived(read, timeline);
+      } catch (e, s) {
+        // Dropped, so a message that cannot be read costs its own read and
+        // neither the others nor the reading of new messages. The error itself
+        // is not sent: a parse error can quote the message.
+        ErrorHandler.logErrorOnce(
+          key: 'read-aloud-late-tokens',
+          e: Exception('Could not record a read whose tokens arrived late'),
+          s: s,
+          data: {
+            'errorType': e.runtimeType.toString(),
+            'eventId': read.event.eventId,
+          },
+        );
+        return true;
       }
-      // Edited or corrected since: these are not the words that were heard.
-      if (message.messageDisplayText == read.text &&
-          ListeningExposureBuffer.languageKey(message.messageDisplayLangCode) ==
-              ListeningExposureBuffer.languageKey(read.langCode)) {
-        ListeningExposureDeclaration.ofTokens(
-          tokens,
-          langCode: read.langCode,
-        ).record(room.client.userID);
-      }
-      return true;
     });
+  }
+
+  /// Whether [read] is settled: recorded, or no longer possible to record.
+  bool _recordIfTokensArrived(_UnrecordedRead read, Timeline timeline) {
+    // A new wrapper each time: a [PangeaMessageEvent] keeps the
+    // representations it first read, which had no tokens.
+    final message = PangeaMessageEvent(
+      event: read.event,
+      timeline: timeline,
+      ownMessage: read.ownMessage,
+    );
+    final tokens = message.messageDisplayRepresentation?.tokens;
+    if (tokens == null || !hasUsableRepresentationTokens(tokens)) return false;
+
+    // Edited or corrected since: these are not the words that were heard.
+    if (message.messageDisplayText != read.text ||
+        ListeningExposureBuffer.languageKey(message.messageDisplayLangCode) !=
+            ListeningExposureBuffer.languageKey(read.langCode)) {
+      return true;
+    }
+
+    // Stamped now, not when the read ended. The tokens normally follow the
+    // text by moments; only a connection lost in between makes the gap longer.
+    ListeningExposureDeclaration.ofTokens(
+      tokens,
+      langCode: read.langCode,
+    ).record(room.client.userID);
+    return true;
   }
 
   DosageTtsListeningProbe _listeningProbe(DosageListeningCategory category) =>

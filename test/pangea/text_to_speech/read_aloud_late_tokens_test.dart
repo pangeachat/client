@@ -10,11 +10,13 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/analytics/listening_exposure_buffer.dart';
 import 'package:fluffychat/features/dosage/dosage_audio_buffer.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
+import 'package:fluffychat/pangea/common/utils/error_handler.dart';
 import 'package:fluffychat/routes/chat/events/constants/message_constants.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/routes/chat/events/event_wrappers/pangea_message_event.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/message_read_aloud_controller.dart';
 import 'package:fluffychat/routes/chat/events/text_to_speech/tts_controller.dart';
+import 'package:fluffychat/routes/settings/settings_learning/tool_settings_enum.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../get_test_client.dart';
 import 'fake_tts_engine.dart';
@@ -47,6 +49,7 @@ void main() {
   late Timeline timeline;
   late MessageReadAloudController controller;
   var suppressed = false;
+  var readsNewMessages = true;
   var syncs = 0;
 
   Map<String, dynamic> token(String content, int offset) => {
@@ -74,25 +77,31 @@ void main() {
     content: content,
   );
 
-  MatrixEvent reply({required bool withTokens}) =>
-      matrixEvent(EventTypes.Message, replyId, {
+  MatrixEvent reply({required bool withTokens, String eventId = replyId}) =>
+      matrixEvent(EventTypes.Message, eventId, {
         'msgtype': MessageTypes.Text,
         'body': text,
         MessageConstants.tokensSent: wireTokens(empty: !withTokens),
       });
 
+  MatrixEvent representation(
+    String eventId,
+    Map<String, dynamic> content, {
+    String relatesTo = replyId,
+  }) => matrixEvent(PangeaEventTypes.representation, eventId, {
+    'm.relates_to': {
+      'rel_type': PangeaEventTypes.representation,
+      'event_id': relatesTo,
+    },
+    PangeaEventTypes.representation: content,
+  });
+
   MatrixEvent lateTokens({String eventId = r'$late:fakeServer.notExisting'}) =>
-      matrixEvent(PangeaEventTypes.representation, eventId, {
-        'm.relates_to': {
-          'rel_type': PangeaEventTypes.representation,
-          'event_id': replyId,
-        },
-        PangeaEventTypes.representation: {
-          'lang': 'es',
-          'txt': text,
-          'snt': true,
-          'tkns': wireTokens(empty: false),
-        },
+      representation(eventId, {
+        'lang': 'es',
+        'txt': text,
+        'snt': true,
+        'tkns': wireTokens(empty: false),
       });
 
   Future<void> settle() =>
@@ -158,11 +167,14 @@ void main() {
     MatrixState.pangeaController = PlayablePangeaController(
       client: client,
       userL2: LanguageModel(langCode: 'es', displayName: 'Spanish'),
+      isToolEnabled: (setting) =>
+          setting != ToolSetting.audioOnNewMessage || readsNewMessages,
     );
     await sync([]);
     room = client.getRoomById(roomId)!;
     timeline = await room.getTimeline();
     suppressed = false;
+    readsNewMessages = true;
     controller = MessageReadAloudController(
       room: room,
       currentTimeline: () => timeline,
@@ -280,5 +292,90 @@ void main() {
     ]);
     expect(engine.spoken, hasLength(1), reason: 'the edit is not read');
     expect(heard(), 0);
+  });
+
+  test('turning read-aloud off keeps a read already heard', () async {
+    await sync([reply(withTokens: false)]);
+    readsNewMessages = false;
+
+    await sync([lateTokens()]);
+    expect(heard(), 2);
+  });
+
+  test('a reply corrected to another language records nothing', () async {
+    await sync([reply(withTokens: false)]);
+    await sync([
+      representation(r'$correction:fakeServer.notExisting', {
+        'lang': 'pt',
+        'txt': text,
+        'crctn': true,
+        'tkns': wireTokens(empty: false),
+      }),
+    ]);
+
+    expect(
+      ListeningExposureBuffer.forAccount(client.userID!)!.pendingExposures,
+      0,
+    );
+  });
+
+  test('an unreadable representation stops neither the record nor the reading '
+      'of later messages', () async {
+    await sync([reply(withTokens: false)]);
+    // No language, so it cannot be parsed.
+    await sync([
+      representation(r'$bad:fakeServer.notExisting', {'txt': text}),
+    ]);
+    await sync([
+      reply(withTokens: true, eventId: r'$next:fakeServer.notExisting'),
+    ]);
+    expect(engine.spoken, hasLength(2));
+    expect(heard(), 2);
+
+    await sync([lateTokens()]);
+    expect(heard(), 4);
+  });
+
+  test('a message that cannot be read costs only its own read', () async {
+    await sync([reply(withTokens: false)]);
+    // The edit carries no representation of its own, so the message is read
+    // from a related one, whose tokens event cannot be parsed.
+    const editId = r'$edit:fakeServer.notExisting';
+    const sentId = r'$sent:fakeServer.notExisting';
+    await sync([
+      matrixEvent(EventTypes.Message, editId, {
+        'msgtype': MessageTypes.Text,
+        'body': '* $text',
+        'm.new_content': {'msgtype': MessageTypes.Text, 'body': text},
+        'm.relates_to': {
+          'rel_type': RelationshipTypes.edit,
+          'event_id': replyId,
+        },
+      }),
+    ]);
+    await sync([
+      representation(sentId, {
+        'lang': 'es',
+        'txt': text,
+        'snt': true,
+      }, relatesTo: editId),
+      matrixEvent(PangeaEventTypes.tokens, r'$bad:fakeServer.notExisting', {
+        'm.relates_to': {
+          'rel_type': PangeaEventTypes.tokens,
+          'event_id': sentId,
+        },
+        PangeaEventTypes.tokens: {'tkns': 'not a list'},
+      }),
+    ]);
+    await sync([
+      reply(withTokens: true, eventId: r'$next:fakeServer.notExisting'),
+    ]);
+
+    expect(engine.spoken, hasLength(2));
+    expect(heard(), 2, reason: 'the new message, not the unreadable one');
+    expect(
+      ErrorHandler.reportedOnceKeysForTest,
+      contains('read-aloud-late-tokens'),
+    );
   });
 }

@@ -68,14 +68,16 @@ class SpyProbe extends DosageTtsListeningProbe {
 /// network, and staying off the paid route is what keeps a test hermetic. Pass
 /// [subscribed] (and run under an `http.runWithClient` MockClient) to let the
 /// backend route be reached. A test that speaks a message passes [client], which
-/// finds the message's room, and [userL2], which decides what is read aloud.
+/// finds the message's room, and [userL2], which decides what is read aloud,
+/// and [isToolEnabled] to turn a setting off; every setting is on otherwise.
 class PlayablePangeaController implements PangeaController {
   PlayablePangeaController({
     bool subscribed = false,
     Client? client,
     LanguageModel? userL2,
+    bool Function(ToolSetting)? isToolEnabled,
   }) : subscriptionController = _SubscriptionFlag(subscribed),
-       userController = _EnabledUserController(userL2),
+       userController = _EnabledUserController(userL2, isToolEnabled),
        matrixState = _NoPlayerMatrixState(client);
 
   @override
@@ -92,13 +94,16 @@ class PlayablePangeaController implements PangeaController {
 }
 
 class _EnabledUserController implements UserController {
-  _EnabledUserController(this.userL2);
+  _EnabledUserController(this.userL2, this._isToolEnabled);
+
+  final bool Function(ToolSetting)? _isToolEnabled;
 
   @override
   final LanguageModel? userL2;
 
   @override
-  bool isToolEnabled(ToolSetting setting) => true;
+  bool isToolEnabled(ToolSetting setting) =>
+      _isToolEnabled?.call(setting) ?? true;
 
   @override
   String? get userL1Code => 'en';
