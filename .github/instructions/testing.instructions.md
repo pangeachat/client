@@ -129,8 +129,8 @@ When Playwright is run, the fixture adds `mock: true` to the JSON body of every 
 
 ```bash
 # Unit/widget tests (Dart)
-fvm flutter test test/pangea/<area>/       # The normal local run: the folders your change touches
-fvm flutter test --name "test description" # Run a specific test by name
+fvm flutter test -j 2 test/pangea/<area>/       # The normal local run: the folders your change touches
+fvm flutter test -j 2 --name "test description" # Run a specific test by name
 fvm flutter test -j 2                      # Whole suite, only when the developer asks: two files at a time
 
 # Playwright browser specs (UI flows)
