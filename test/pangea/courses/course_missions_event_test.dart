@@ -808,7 +808,34 @@ void main() {
         final room = space(ownLevel: 100, planId: null);
         expect(await room.addCourseToSpace('q1', targetLanguage: 'es'), isTrue);
         expect(copyWrites(), isEmpty);
+        // Not a new course either: its settings are left as they are.
+        expect(
+          server.log,
+          isNot(contains('put ${PangeaEventTypes.teacherMode}')),
+        );
       });
+
+      test(
+        'a synced plan the course has since left is checked against the '
+        "server's: the quest the course is now on is not a new one",
+        () async {
+          answer = (_) => shown();
+          server.coursePlanOnServer = CoursePlanEvent(
+            uuid: 'q1',
+            l2: 'es',
+          ).toJson();
+          server.courseListOnServer = copyContent({
+            'lo-1': ['a1'],
+          }, revision: 9);
+          final room = space(ownLevel: 100, planId: 'q0');
+          expect(
+            await room.addCourseToSpace('q1', targetLanguage: 'es'),
+            isTrue,
+          );
+          expect(planWrites(), isEmpty);
+          expect(copyWrites(), isEmpty);
+        },
+      );
 
       test('a plan the server cannot be asked for changes nothing', () async {
         answer = (_) => shown();

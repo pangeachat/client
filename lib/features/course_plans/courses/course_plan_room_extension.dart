@@ -212,9 +212,10 @@ extension CoursePlanRoomExtension on Room {
   /// ([courseListOnServer]), and a list found there is left as it is, which
   /// returns true so the caller can show it. A list the app cannot read is
   /// never written over on the same quest, and says so (client#10346). A
-  /// server that cannot be asked throws [CanDoListNotSavedException]. A plan
-  /// this device has not synced is read from the server first, so the
-  /// course's own quest is not taken for a new one.
+  /// server that cannot be asked throws [CanDoListNotSavedException]. For an
+  /// admin, a synced plan other than the chosen quest, or none, is checked
+  /// against the server's first, so the course's own quest is not taken for
+  /// a new one.
   ///
   /// A read that fails throws [CanDoListNotSavedException] before anything
   /// is written, so the course keeps its quest and its list. Then the
@@ -233,9 +234,12 @@ extension CoursePlanRoomExtension on Room {
     required String targetLanguage,
   }) async {
     await checkCourseLanguageAllows(targetLanguage);
-    final current =
-        coursePlan ??
-        (isRoomAdmin ? await _coursePlanOnServer(courseId) : null);
+    // An admin's device may not have synced the plan the course is on: one
+    // that differs from the chosen quest is checked against the server's.
+    final syncedPlan = coursePlan;
+    final current = syncedPlan?.uuid == courseId || !isRoomAdmin
+        ? syncedPlan
+        : await _coursePlanOnServer(courseId);
     final planChanged = current?.uuid != courseId;
     final listRules = courseListRules;
     final listRevision = listRules.missions?.revision;
@@ -286,6 +290,7 @@ extension CoursePlanRoomExtension on Room {
     // XP. Saved before the plan, so a failure here leaves the space as it was.
     final mode = teacherMode;
     if (getState(PangeaEventTypes.coursePlan) == null &&
+        current == null &&
         mode.xpToCompleteObjective == null) {
       await setTeacherMode(
         mode.copyWith(xpToCompleteObjective: kNewCourseXpToCompleteObjective),
@@ -445,9 +450,9 @@ extension CoursePlanRoomExtension on Room {
   }
 
   /// The course's plan as the server has it, for a device whose synced state
-  /// has none: null when the server has none either. Throws
-  /// [CanDoListNotSavedException] when the server could not be asked, since
-  /// taking the course's own quest for a new one replaces its list.
+  /// has none or another: null when the server has none. A failed ask is
+  /// reported here and throws [CanDoListNotSavedException], since taking the
+  /// course's own quest for a new one replaces its list.
   Future<CoursePlanEvent?> _coursePlanOnServer(String questId) async {
     try {
       final content = await client
@@ -457,10 +462,19 @@ extension CoursePlanRoomExtension on Room {
             'coursePlanOnServer',
           );
       return CoursePlanEvent.tryParse(Map<String, dynamic>.from(content));
-    } on MatrixException catch (e) {
-      if (e.error == MatrixError.M_NOT_FOUND) return null;
+    } on TimeoutException catch (e, s) {
+      ErrorHandler.logError(
+        e: e,
+        s: s,
+        data: {'room_id': id},
+        level: SentryLevel.warning,
+      );
       throw _planUnconfirmed(questId, e);
-    } catch (e) {
+    } catch (e, s) {
+      if (e is MatrixException && e.error == MatrixError.M_NOT_FOUND) {
+        return null;
+      }
+      ErrorHandler.logError(e: e, s: s, data: {'room_id': id});
       throw _planUnconfirmed(questId, e);
     }
   }
