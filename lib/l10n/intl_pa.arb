@@ -1,6 +1,6 @@
 {
     "@@locale": "pa",
-    "@@last_modified": "2026-12-28 16:08:09.158831",
+    "@@last_modified": "2026-12-28 16:38:25.275744",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ਪਾਸਵਰਡ ਦੁਹਰਾਓ",
     "notAnImage": "ਇਹ ਕੋਈ ਚਿੱਤਰ ਫਾਈਲ ਨਹੀਂ ਹੈ।",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} ਨੇ ਇਸਨੂੰ ਇੱਕ ਸੁਰੱਖਿਅਤ ਕੋਰਸ ਬਣਾਇਆ ਹੈ। ਇਸਦੇ ਅਧਿਆਪਕ ਫੈਸਲਾ ਕਰਦੇ ਹਨ ਕਿ ਤੁਸੀਂ ਕੋਰਸ ਤੋਂ ਬਾਹਰ ਕੀ ਕਰ ਸਕਦੇ ਹੋ, ਅਤੇ ਸਿਰਫ਼ ਉਹ ਹੀ ਤੁਹਾਨੂੰ ਗ੍ਰੈਜੂਏਟ ਕਰ ਸਕਦੇ ਹਨ।",
     "protectedAlsoManagedBy": "ਤੁਹਾਡਾ ਖਾਤਾ {courses} ਦੁਆਰਾ ਵੀ ਪ੍ਰਬੰਧਿਤ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਜਿੱਥੇ ਉਹਨਾਂ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵੱਖਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ, ਉੱਥੇ ਸਖ਼ਤ ਵਾਲੀ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।",
     "reviewRequest": "ਦੇਖੋ",
-    "lockedItemLabel": "{name}, ਲੌਕ ਕੀਤਾ"
+    "lockedItemLabel": "{name}, ਲੌਕ ਕੀਤਾ",
+    "welcomeSlideOfCount": "ਸਲਾਈਡ {index} ਵਿੱਚੋਂ {count}",
+    "welcomePauseSlides": "ਸਲਾਈਡਾਂ ਰੋਕੋ",
+    "welcomePlaySlides": "ਸਲਾਈਡਾਂ ਚਲਾਓ"
 }

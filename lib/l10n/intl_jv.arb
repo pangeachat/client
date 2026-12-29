@@ -1,6 +1,6 @@
 {
     "@@locale": "jv",
-    "@@last_modified": "2026-12-28 16:08:08.107218",
+    "@@last_modified": "2026-12-28 16:38:22.956544",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Baleni sandi",
     "notAnImage": "Dudu file gambar.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} ndadekake kursus iki minangka kursus sing Dilindungi. Guru-gurune sing mutusake apa sing bisa koklakoni ing njaba kursus, lan mung dheweke sing bisa nglulusake kowe.",
     "protectedAlsoManagedBy": "Akunmu uga diatur dening {courses}. Yen setelan-setelane beda, sing luwih ketat sing ditrapake.",
     "reviewRequest": "Deleng",
-    "lockedItemLabel": "{name}, dikunci"
+    "lockedItemLabel": "{name}, dikunci",
+    "welcomeSlideOfCount": "Slide {index} saka {count}",
+    "welcomePauseSlides": "Ngaso slide",
+    "welcomePlaySlides": "Putar slide"
 }

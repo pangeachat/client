@@ -1,6 +1,6 @@
 {
     "@@locale": "am",
-    "@@last_modified": "2026-12-28 16:08:02.432388",
+    "@@last_modified": "2026-12-28 16:38:18.539663",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "የይለፍ ቃል ይድገሙ",
     "notAnImage": "የምስል ፋይል አይደለም።",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} የተጠበቀ ኮርስ አድርጎታል። አስተማሪዎቹ ከኮርሱ ውጪ ምን ማድረግ እንደሚችሉ ይወስናሉ፣ እና እነሱ ብቻ ናቸው ማስመረቅ የሚችሉት።",
     "protectedAlsoManagedBy": "መለያዎ በ{courses}ም ይተዳደራል። ቅንብሮቻቸው በሚለያዩበት ጊዜ፣ ጥብቅ የሆነው ይተገበራል።",
     "reviewRequest": "ይመልከቱ",
-    "lockedItemLabel": "{name}, ተቆልፏል"
+    "lockedItemLabel": "{name}, ተቆልፏል",
+    "welcomeSlideOfCount": "ስላይድ {index} ከ {count}",
+    "welcomePauseSlides": "ስላይዶችን አቁም",
+    "welcomePlaySlides": "ስላይዶችን አጫውት"
 }

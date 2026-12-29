@@ -2041,7 +2041,7 @@
     "selectAll": "Piliin lahat",
     "deselectAll": "Huwag piliin lahat",
     "@@locale": "fil",
-    "@@last_modified": "2026-12-28 16:08:03.580057",
+    "@@last_modified": "2026-12-28 16:38:19.843912",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -10948,5 +10948,8 @@
     "protectedNowManagesWho": "Ginawa itong Protected course ni {teacher}. Ang mga guro nito ang nagpapasya kung ano ang puwede mong gawin sa labas ng kurso, at sila lang ang puwedeng magpa-graduate sa iyo.",
     "protectedAlsoManagedBy": "Pinamamahalaan din ang iyong account ng {courses}. Kung saan magkaiba ang kanilang mga setting, ang mas mahigpit ang siyang masusunod.",
     "reviewRequest": "Suriin",
-    "lockedItemLabel": "{name}, naka-lock"
+    "lockedItemLabel": "{name}, naka-lock",
+    "welcomeSlideOfCount": "Slide {index} sa {count}",
+    "welcomePauseSlides": "I-pause ang mga slide",
+    "welcomePlaySlides": "I-play ang mga slide"
 }

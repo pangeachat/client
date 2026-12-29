@@ -1286,7 +1286,7 @@
     "playWithAI": "ఇప్పుడే AI తో ఆడండి",
     "courseStartDesc": "పాంజియా బాట్ ఎప్పుడైనా సిద్ధంగా ఉంటుంది!\n\n...కానీ స్నేహితులతో నేర్చుకోవడం మెరుగైనది!",
     "@@locale": "te",
-    "@@last_modified": "2026-12-28 16:08:10.980628",
+    "@@last_modified": "2026-12-28 16:38:27.489339",
     "@setCustomPermissionLevel": {
         "type": "String",
         "placeholders": {}
@@ -11038,5 +11038,8 @@
     "protectedNowManagesWho": "{teacher} దీన్ని రక్షిత కోర్సుగా మార్చారు. కోర్సు వెలుపల మీరు ఏమి చేయగలరో దాని ఉపాధ్యాయులు నిర్ణయిస్తారు మరియు వారు మాత్రమే మిమ్మల్ని గ్రాడ్యుయేట్ చేయగలరు.",
     "protectedAlsoManagedBy": "మీ ఖాతా {courses} ద్వారా కూడా నిర్వహించబడుతుంది. వాటి సెట్టింగ్‌లు భిన్నంగా ఉన్న చోట, కఠినమైనది వర్తిస్తుంది.",
     "reviewRequest": "పరిశీలించు",
-    "lockedItemLabel": "{name}, లాక్ చేయబడింది"
+    "lockedItemLabel": "{name}, లాక్ చేయబడింది",
+    "welcomeSlideOfCount": "{count}లో {index}వ స్లయిడ్",
+    "welcomePauseSlides": "స్లయిడ్‌లను పాజ్ చేయండి",
+    "welcomePlaySlides": "స్లయిడ్‌లను ప్లే చేయండి"
 }

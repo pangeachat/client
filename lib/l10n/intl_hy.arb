@@ -1,6 +1,6 @@
 {
     "@@locale": "hy",
-    "@@last_modified": "2026-12-28 16:08:08.088650",
+    "@@last_modified": "2026-12-28 16:38:21.402422",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Կրկնել գաղտնաբառը",
     "notAnImage": "Նկարի ֆայլ չէ։",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher}-ն այն դարձրել է Պաշտպանված դասընթաց։ Դասընթացի ուսուցիչներն են որոշում, թե ինչ կարող եք անել դասընթացից դուրս, և միայն նրանք կարող են ձեզ ավարտել։",
     "protectedAlsoManagedBy": "Ձեր հաշիվը կառավարվում է նաև {courses}-ի կողմից։ Այնտեղ, որտեղ նրանց կարգավորումները տարբերվում են, կիրառվում է ավելի խիստը։",
     "reviewRequest": "Դիտել",
-    "lockedItemLabel": "{name}, կողպված է"
+    "lockedItemLabel": "{name}, կողպված է",
+    "welcomeSlideOfCount": "Սլայդ {index}-ը {count}-ից",
+    "welcomePauseSlides": "Դադարեցնել սլայդերը",
+    "welcomePlaySlides": "Միացնել սլայդերը"
 }

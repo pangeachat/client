@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-28 16:08:02.268978",
+    "@@last_modified": "2026-12-28 16:38:18.440005",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} het dit 'n Beskermde kursus gemaak. Die onderwysers besluit wat jy buite die kursus kan doen, en net hulle kan jou laat gradueer.",
     "protectedAlsoManagedBy": "Jou rekening word ook deur {courses} bestuur. Waar hul instellings verskil, geld die strengste een.",
     "reviewRequest": "Hersien",
-    "lockedItemLabel": "{name}, gesluit"
+    "lockedItemLabel": "{name}, gesluit",
+    "welcomeSlideOfCount": "Skyfie {index} van {count}",
+    "welcomePauseSlides": "Onderbreek skyfies",
+    "welcomePlaySlides": "Speel skyfies"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "@@last_modified": "2026-12-28 16:08:11.743514",
+    "@@last_modified": "2026-12-28 16:38:27.724854",
     "about": "Hakkında",
     "@about": {
         "type": "String",
@@ -10392,5 +10392,8 @@
     "protectedNowManagesWho": "{teacher} bunu Korumalı bir kurs yaptı. Kursun öğretmenleri, kurs dışında ne yapabileceğinize karar verir ve sadece onlar sizi mezun edebilir.",
     "protectedAlsoManagedBy": "Hesabınız {courses} tarafından da yönetiliyor. Ayarları farklı olduğunda, daha katı olan geçerli olur.",
     "reviewRequest": "İncele",
-    "lockedItemLabel": "{name}, kilitli"
+    "lockedItemLabel": "{name}, kilitli",
+    "welcomeSlideOfCount": "{count} slayttan {index}. slayt",
+    "welcomePauseSlides": "Slaytları duraklat",
+    "welcomePlaySlides": "Slaytları oynat"
 }

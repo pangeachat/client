@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:08:03.860112",
+    "@@last_modified": "2026-12-28 16:38:19.777617",
     "repeatPassword": "تکرار گذرواژه",
     "@repeatPassword": {},
     "about": "درباره",
@@ -10182,5 +10182,8 @@
     "protectedNowManagesWho": "{teacher} آن را به یک دوره محافظت‌شده تبدیل کرده است. معلمان آن تصمیم می‌گیرند که شما خارج از دوره چه کارهایی می‌توانید انجام دهید و فقط آن‌ها می‌توانند شما را فارغ‌التحصیل کنند.",
     "protectedAlsoManagedBy": "حساب شما توسط {courses} نیز مدیریت می‌شود. در مواردی که تنظیمات آن‌ها متفاوت باشد، سخت‌گیرانه‌ترین تنظیمات اعمال می‌شود.",
     "reviewRequest": "بررسی",
-    "lockedItemLabel": "{name}، قفل شده"
+    "lockedItemLabel": "{name}، قفل شده",
+    "welcomeSlideOfCount": "اسلاید {index} از {count}",
+    "welcomePauseSlides": "مکث اسلایدها",
+    "welcomePlaySlides": "پخش اسلایدها"
 }

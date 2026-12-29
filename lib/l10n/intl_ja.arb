@@ -1,6 +1,6 @@
 {
     "@@locale": "ja",
-    "@@last_modified": "2026-12-28 16:08:05.612189",
+    "@@last_modified": "2026-12-28 16:38:22.930284",
     "about": "このアプリについて",
     "@about": {
         "type": "String",
@@ -10857,5 +10857,8 @@
     "protectedNowManagesWho": "{teacher} がこのコースを保護コースに設定しました。コースの外でできることはコースの教師が決め、卒業させることができるのもコースの教師だけです。",
     "protectedAlsoManagedBy": "あなたのアカウントは {courses} にも管理されています。設定が異なる場合は、より厳格な設定が適用されます。",
     "reviewRequest": "確認",
-    "lockedItemLabel": "{name}、ロック済み"
+    "lockedItemLabel": "{name}、ロック済み",
+    "welcomeSlideOfCount": "{count}枚中{index}枚目",
+    "welcomePauseSlides": "スライドを一時停止",
+    "welcomePlaySlides": "スライドを再生"
 }

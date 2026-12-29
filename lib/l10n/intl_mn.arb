@@ -1,6 +1,6 @@
 {
     "@@locale": "mn",
-    "@@last_modified": "2026-12-28 16:08:08.222881",
+    "@@last_modified": "2026-12-28 16:38:24.785486",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Нууц үгээ давтана уу",
     "notAnImage": "Зураг файл биш байна.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} үүнийг Хамгаалагдсан хичээл болгосон. Хичээлийн багш нар таныг хичээлээс гадуур юу хийхийг шийддэг бөгөөд зөвхөн тэд таныг төгсгөж чадна.",
     "protectedAlsoManagedBy": "Таны бүртгэлийг мөн {courses} удирддаг. Тэдгээрийн тохиргоо өөр байвал илүү хатуу тохиргоо хэрэгжинэ.",
     "reviewRequest": "Харах",
-    "lockedItemLabel": "{name}, түгжигдсэн"
+    "lockedItemLabel": "{name}, түгжигдсэн",
+    "welcomeSlideOfCount": "Слайд {index} / {count}",
+    "welcomePauseSlides": "Слайдыг түр зогсоох",
+    "welcomePlaySlides": "Слайдыг тоглуулах"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "fy",
-    "@@last_modified": "2026-12-28 16:08:03.781510",
+    "@@last_modified": "2026-12-28 16:38:19.950347",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Wachtwurd werhelje",
     "notAnImage": "Gjin ôfbyldingsbestân.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} hat der in Beskerme kursus fan makke. De dosinten bepale watst bûten de kursus dwaan kinst, en allinnich sy kinne dy ôfstudearje litte.",
     "protectedAlsoManagedBy": "Dyn akkount wurdt ek beheard troch {courses}. As harren ynstellings ferskille, jildt de strangste.",
     "reviewRequest": "Besjen",
-    "lockedItemLabel": "{name}, beskoattele"
+    "lockedItemLabel": "{name}, beskoattele",
+    "welcomeSlideOfCount": "Slide {index} fan {count}",
+    "welcomePauseSlides": "Slides pauzearje",
+    "welcomePlaySlides": "Slides ôfspylje"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ky",
-    "@@last_modified": "2026-12-28 16:08:06.709375",
+    "@@last_modified": "2026-12-28 16:38:23.914372",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Сырсөздү кайталаңыз",
     "notAnImage": "Сүрөт файлы эмес.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} аны Корголгон курс кылды. Анын мугалимдери курстан тышкары эмне кыла аларыңызды чечет, жана алар гана сизди бүтүрө алышат.",
     "protectedAlsoManagedBy": "Аккаунтуңузду {courses} да башкарат. Алардын жөндөөлөрү айырмаланган жерлерде, катуураакы колдонулат.",
     "reviewRequest": "Кароо",
-    "lockedItemLabel": "{name}, кулпуланган"
+    "lockedItemLabel": "{name}, кулпуланган",
+    "welcomeSlideOfCount": "{count} ичинен {index}-слайд",
+    "welcomePauseSlides": "Слайддарды тындыруу",
+    "welcomePlaySlides": "Слайддарды ойнотуу"
 }

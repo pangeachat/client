@@ -1,6 +1,6 @@
 {
     "@@locale": "et",
-    "@@last_modified": "2026-12-28 16:08:03.553317",
+    "@@last_modified": "2026-12-28 16:38:19.615427",
     "about": "Rakenduse teave",
     "@about": {
         "type": "String",
@@ -10091,5 +10091,8 @@
     "protectedNowManagesWho": "{teacher} tegi sellest kaitstud kursuse. Selle õpetajad otsustavad, mida saate väljaspool kursust teha, ja ainult nemad saavad teid lõpetada.",
     "protectedAlsoManagedBy": "Teie kontot haldavad ka {courses}. Kui nende seaded erinevad, kehtib rangem.",
     "reviewRequest": "Vaata üle",
-    "lockedItemLabel": "{name}, lukustatud"
+    "lockedItemLabel": "{name}, lukustatud",
+    "welcomeSlideOfCount": "Slaid {index} / {count}",
+    "welcomePauseSlides": "Peata slaidid",
+    "welcomePlaySlides": "Esita slaidid"
 }

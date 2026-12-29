@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-28 16:08:09.675277",
+    "@@last_modified": "2026-12-28 16:38:25.625886",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10179,5 +10179,8 @@
     "protectedNowManagesWho": "{teacher} ustawił to jako kurs chroniony. Nauczyciele decydują, co możesz robić poza kursem, i tylko oni mogą Cię ukończyć.",
     "protectedAlsoManagedBy": "Twoje konto jest również zarządzane przez {courses}. Tam, gdzie ich ustawienia się różnią, obowiązuje bardziej rygorystyczne.",
     "reviewRequest": "Sprawdź",
-    "lockedItemLabel": "{name}, zablokowane"
+    "lockedItemLabel": "{name}, zablokowane",
+    "welcomeSlideOfCount": "Slajd {index} z {count}",
+    "welcomePauseSlides": "Wstrzymaj slajdy",
+    "welcomePlaySlides": "Odtwórz slajdy"
 }

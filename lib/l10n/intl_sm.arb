@@ -1,6 +1,6 @@
 {
     "@@locale": "sm",
-    "@@last_modified": "2026-12-28 16:08:10.225895",
+    "@@last_modified": "2026-12-28 16:38:26.936057",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Toe faʻaulu le upu faʻalilolilo",
     "notAnImage": "E lē o se faila ata.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "Na faia e le {teacher} ose kosi Puipuia. O ana faiaoga e filifili mea e mafai ona e faia i fafo atu o le kosi, ma na o latou e mafai ona faauuina oe.",
     "protectedAlsoManagedBy": "O lau teugatupe o loʻo pulea foʻi e {courses}. Afai e eseese a latou faʻatulagaga, o le faʻatulagaga sili ona saʻo e faʻaaogaina.",
     "reviewRequest": "Iloilo",
-    "lockedItemLabel": "{name}, loka"
+    "lockedItemLabel": "{name}, loka",
+    "welcomeSlideOfCount": "Ata {index} o le {count}",
+    "welcomePauseSlides": "Taofi ata",
+    "welcomePlaySlides": "Tā ata"
 }

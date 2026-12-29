@@ -1,6 +1,6 @@
 {
     "@@locale": "kri",
-    "@@last_modified": "2026-12-28 16:08:06.077160",
+    "@@last_modified": "2026-12-28 16:38:23.133530",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Repeat password",
     "notAnImage": "Dis nɔt pikchɔ fayl.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} mek i bi wan Protɛktɛd kos. In ticha dɛn de disayd wetin yu go ebul du insay ɛn ɔutsayd di kos, ɛn na de dɛn nɔmɔ go ebul mek yu kɔmɔt.",
     "protectedAlsoManagedBy": "Yu akount de manij bak bay {courses}. If dɛn difrɛn pan dɛn sɛtin dɛn, di wan we strɔng pas go aply.",
     "reviewRequest": "Luk",
-    "lockedItemLabel": "{name}, dɛn dɔn lɔk am"
+    "lockedItemLabel": "{name}, dɛn dɔn lɔk am",
+    "welcomeSlideOfCount": "Slide {index} pan {count}",
+    "welcomePauseSlides": "Stop di slides",
+    "welcomePlaySlides": "Play di slides"
 }

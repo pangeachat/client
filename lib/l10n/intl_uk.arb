@@ -1,6 +1,6 @@
 {
     "@@locale": "uk",
-    "@@last_modified": "2026-12-28 16:08:11.580327",
+    "@@last_modified": "2026-12-28 16:38:27.793257",
     "about": "Про застосунок",
     "@about": {
         "type": "String",
@@ -10094,5 +10094,8 @@
     "protectedNowManagesWho": "{teacher} зробив це захищеним курсом. Його викладачі вирішують, що ви можете робити поза курсом, і лише вони можуть випустити вас.",
     "protectedAlsoManagedBy": "Вашим обліковим записом також керують {courses}. Якщо їхні налаштування відрізняються, застосовується суворіше.",
     "reviewRequest": "Переглянути",
-    "lockedItemLabel": "{name}, заблоковано"
+    "lockedItemLabel": "{name}, заблоковано",
+    "welcomeSlideOfCount": "Слайд {index} з {count}",
+    "welcomePauseSlides": "Призупинити слайди",
+    "welcomePlaySlides": "Відтворити слайди"
 }

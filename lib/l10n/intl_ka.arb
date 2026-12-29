@@ -1899,7 +1899,7 @@
     "playWithAI": "ამ დროისთვის ითამაშეთ AI-თან",
     "courseStartDesc": "Pangea Bot მზადაა ნებისმიერ დროს გასასვლელად!\n\n...მაგრამ სწავლა უკეთესია მეგობრებთან ერთად!",
     "@@locale": "ka",
-    "@@last_modified": "2026-12-28 16:08:06.055268",
+    "@@last_modified": "2026-12-28 16:38:22.996531",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10988,5 +10988,8 @@
     "protectedNowManagesWho": "{teacher}-მა ის დაცულ კურსად აქცია. მისი მასწავლებლები წყვეტენ, რა შეგიძლიათ გააკეთოთ კურსის გარეთ და მხოლოდ მათ შეუძლიათ თქვენი დამთავრება.",
     "protectedAlsoManagedBy": "თქვენს ანგარიშს ასევე მართავს {courses}. სადაც მათი პარამეტრები განსხვავდება, გამოიყენება უფრო მკაცრი.",
     "reviewRequest": "ნახვა",
-    "lockedItemLabel": "{name}, დაბლოკილია"
+    "lockedItemLabel": "{name}, დაბლოკილია",
+    "welcomeSlideOfCount": "სლაიდი {index} / {count}",
+    "welcomePauseSlides": "სლაიდების დაპაუზება",
+    "welcomePlaySlides": "სლაიდების დაკვრა"
 }

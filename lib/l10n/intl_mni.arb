@@ -1,6 +1,6 @@
 {
     "@@locale": "mni",
-    "@@last_modified": "2026-12-28 16:08:10.098836",
+    "@@last_modified": "2026-12-28 16:38:25.001863",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ꯑꯃꯨꯛ ꯍꯟꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯊꯝꯃꯨ",
     "notAnImage": "ꯁꯛꯇꯤ ꯐꯥꯏꯜ ꯅꯠꯇꯦ꯫",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} na asi Protected course amani haina semkhi. Mahakki oja singna nangna course asigi mapan da kari touba yagani haiba adu lepnani, aduga makhoina khaktana nangbu graduate touba yagani.",
     "protectedAlsoManagedBy": "Nanggi account asi {courses} na manage touri. Makhoigi setting sing adu khetnaraklabadi, strict oiba adu apply tougani.",
     "reviewRequest": "য়েংবীয়ু",
-    "lockedItemLabel": "{name}, কুলুপ থারবা"
+    "lockedItemLabel": "{name}, কুলুপ থারবা",
+    "welcomeSlideOfCount": "ꯁ꯭ꯂꯥꯏꯗ {count}ꯒꯤ {index}",
+    "welcomePauseSlides": "ꯁ꯭ꯂꯥꯏꯗꯁꯤꯡ ꯂꯦꯞꯊꯅꯕ",
+    "welcomePlaySlides": "ꯁ꯭ꯂꯥꯏꯗꯁꯤꯡ ꯆꯠꯍꯟꯕ"
 }

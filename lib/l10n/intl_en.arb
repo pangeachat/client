@@ -7499,5 +7499,25 @@
     "reviewRequest": "Review",
     "@reviewRequest": {
         "description": "Button at the end of a row on the course page that shows a course admin has asked to see the learner's analytics. Pressing it opens a dialog where the learner looks over the request and allows or denies it. A verb: to look over and decide, not to study again or to write a rating."
+    },
+    "welcomeSlideOfCount": "Slide {index} of {count}",
+    "@welcomeSlideOfCount": {
+        "description": "Screen-reader name of one of the dots under the welcome page's slides. Each dot is a button that shows its slide.",
+        "placeholders": {
+            "index": {
+                "type": "int"
+            },
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "welcomePauseSlides": "Pause slides",
+    "@welcomePauseSlides": {
+        "description": "Name of the button that stops the welcome page's slides from changing by themselves."
+    },
+    "welcomePlaySlides": "Play slides",
+    "@welcomePlaySlides": {
+        "description": "Name of the button that makes the welcome page's slides change by themselves again."
     }
 }

@@ -3051,7 +3051,7 @@
     "playWithAI": "เล่นกับ AI ชั่วคราว",
     "courseStartDesc": "Pangea Bot พร้อมที่จะเริ่มต้นได้ทุกเมื่อ!\n\n...แต่การเรียนรู้ดีกว่ากับเพื่อน!",
     "@@locale": "th",
-    "@@last_modified": "2026-12-28 16:08:11.675504",
+    "@@last_modified": "2026-12-28 16:38:27.626268",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -10720,5 +10720,8 @@
     "protectedNowManagesWho": "{teacher} ทำให้เป็นหลักสูตรที่ได้รับการป้องกัน ครูผู้สอนจะเป็นผู้ตัดสินใจว่าคุณสามารถทำอะไรได้บ้างนอกหลักสูตร และมีเพียงพวกเขาเท่านั้นที่สามารถให้คุณสำเร็จการศึกษาได้",
     "protectedAlsoManagedBy": "บัญชีของคุณยังได้รับการจัดการโดย {courses} ด้วย หากการตั้งค่าแตกต่างกัน การตั้งค่าที่เข้มงวดกว่าจะมีผลบังคับใช้",
     "reviewRequest": "ดู",
-    "lockedItemLabel": "{name} ล็อกอยู่"
+    "lockedItemLabel": "{name} ล็อกอยู่",
+    "welcomeSlideOfCount": "สไลด์ที่ {index} จาก {count}",
+    "welcomePauseSlides": "หยุดสไลด์ชั่วคราว",
+    "welcomePlaySlides": "เล่นสไลด์"
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "ur",
-    "@@last_modified": "2026-12-28 16:08:11.831085",
+    "@@last_modified": "2026-12-28 16:38:27.571431",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "پاس ورڈ دہرائیں",
     "notAnImage": "تصویر کی فائل نہیں ہے۔",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} نے اسے ایک محفوظ کورس بنا دیا ہے۔ اس کے اساتذہ فیصلہ کرتے ہیں کہ آپ کورس سے باہر کیا کر سکتے ہیں، اور صرف وہی آپ کو گریجویٹ کر سکتے ہیں۔",
     "protectedAlsoManagedBy": "آپ کا اکاؤنٹ {courses} کے ذریعے بھی منظم کیا جاتا ہے۔ جہاں ان کی ترتیبات مختلف ہوں، وہاں سخت تر ترتیب لاگو ہوگی۔",
     "reviewRequest": "جائزہ لیں",
-    "lockedItemLabel": "{name}، مقفل"
+    "lockedItemLabel": "{name}، مقفل",
+    "welcomeSlideOfCount": "{count} میں سے سلائیڈ {index}",
+    "welcomePauseSlides": "سلائیڈز روکیں",
+    "welcomePlaySlides": "سلائیڈز چلائیں"
 }

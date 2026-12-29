@@ -1,6 +1,6 @@
 {
     "@@locale": "xh",
-    "@@last_modified": "2026-12-28 16:08:12.181914",
+    "@@last_modified": "2026-12-28 16:38:28.347852",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Phinda iphasiwedi",
     "notAnImage": "Ayisiyiyo ifayile yomfanekiso.",
@@ -2744,5 +2744,8 @@
     "protectedNowManagesWho": "{teacher} iyenze ikhosi ekhuselweyo. Ootitshala bayo bagqiba ukuba ungenza ntoni ngaphandle kwekhosi, kwaye ngabo kuphela abanokukugqibezela.",
     "protectedAlsoManagedBy": "Iakhawunti yakho ikwalawulwa yi-{courses}. Apho izicwangciso zabo zahlukile, esona siqina sisebenza.",
     "reviewRequest": "Hlola",
-    "lockedItemLabel": "{name}, itsivaliwe"
+    "lockedItemLabel": "{name}, itsivaliwe",
+    "welcomeSlideOfCount": "Isilayidi {index} se-{count}",
+    "welcomePauseSlides": "Misa izilayidi",
+    "welcomePlaySlides": "Dlala izilayidi"
 }
