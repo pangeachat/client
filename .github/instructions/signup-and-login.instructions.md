@@ -17,7 +17,7 @@ See also: [returning-user-detection.instructions.md](returning-user-detection.in
 
 ## The intro carousel
 
-[`LoginOrSignupView`](../../lib/routes/home/login_or_signup_view.dart) is the landing screen for anyone without a session. Six slides advance on their own every eight seconds and can also be swiped, so the story plays for a passive viewer and stays steerable for an active one. A pause button beside the dots stops the slides, and each dot opens its slide. After a person pauses, swipes or picks a slide, the slides wait for the play button. When the device asks for reduced motion, they do not advance on their own.
+[`LoginOrSignupView`](../../lib/routes/home/login_or_signup_view.dart) is the landing screen for anyone without a session. Six slides advance on their own every eight seconds and can also be swiped, so the story plays for a passive viewer and stays steerable for an active one. A pause button at the slide's bottom right corner stops the slides, and each dot opens its slide. With a mouse, the button shows only while the pointer is over the carousel, it has keyboard focus or the slides are paused. After a person pauses, swipes or picks a slide, the slides wait for the play button. When the device asks for reduced motion, they do not advance on their own.
 
 ### Backdrops
 
@@ -77,9 +77,6 @@ Spacing below is in logical pixels and applies to both layouts. The three stacke
 |---|---|
 | Around the carousel group — slides, headline and dots together | 32 above, 24 below |
 | Strip reserved for the headline above the carousel image | 64, growing if scaled text needs it |
-| Headline inset from the top of the slide | 16 |
-| Headline side margins | 20 each side |
-| Between the headline and the carousel image | 24 |
 | Carousel to dots | 24 |
 | Dot size, and gap either side of each dot | 8, with 8 |
 | Dots to buttons | 24 |
