@@ -1,6 +1,6 @@
 {
     "@@locale": "km",
-    "@@last_modified": "2026-12-28 16:38:23.037452",
+    "@@last_modified": "2026-12-29 12:25:10.766311",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត",
     "notAnImage": "មិនមែនជាឯកសាររូបភាពទេ។",
@@ -2747,5 +2747,6 @@
     "lockedItemLabel": "{name}, បានចាក់សោ",
     "welcomeSlideOfCount": "ស្លាយទី {index} នៃ {count}",
     "welcomePauseSlides": "ផ្អាកស្លាយ",
-    "welcomePlaySlides": "ចាក់ស្លាយ"
+    "welcomePlaySlides": "ចាក់ស្លាយ",
+    "courseCanDoListNewerFormat": "បញ្ជី {canDo} នៃវគ្គសិក្សានេះត្រូវបានរក្សាទុកជាមួយកម្មវិធីកំណែថ្មីជាង។ សូមអាប់ដេតកម្មវិធីដើម្បីមើលវា។"
 }

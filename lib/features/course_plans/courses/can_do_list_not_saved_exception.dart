@@ -36,7 +36,15 @@ enum CanDoListNotSavedReason {
   courseNotSynced,
 
   /// This account is not the course's admin, and only an admin's list counts.
-  notAdmin;
+  notAdmin,
+
+  /// The server could not be asked whether the course already has a list, so
+  /// nothing was written over what may be there (client#10346).
+  listUnconfirmed,
+
+  /// The course's list is in a format newer than this build reads; an older
+  /// build never writes over it.
+  listNewerFormat;
 
   /// The reason a failed read of the quest's list gives.
   static CanDoListNotSavedReason ofReadFailure(Object error) {
@@ -74,6 +82,12 @@ class CanDoListNotSavedException implements SelfDescribingError {
   String message(L10n l10n) => switch (reason) {
     CanDoListNotSavedReason.rateLimited => l10n.errorRateLimited,
     CanDoListNotSavedReason.questGone => l10n.missingCourseOutline,
+    CanDoListNotSavedReason.listUnconfirmed => l10n.courseCanDoListUnavailable(
+      CanDoTerm.singular,
+    ),
+    CanDoListNotSavedReason.listNewerFormat => l10n.courseCanDoListNewerFormat(
+      CanDoTerm.singular,
+    ),
     // The new plan's list is saved only after the plan, so the plan changed.
     CanDoListNotSavedReason.writeFailed when save == CanDoListSave.newPlan =>
       l10n.coursePlanSavedCanDoListNotSaved(CanDoTerm.singular),
@@ -89,11 +103,18 @@ class CanDoListNotSavedException implements SelfDescribingError {
   /// the plan changed, are errors whatever the cause. A new plan whose list
   /// could not be read changed nothing: the read was already reported, at its
   /// own level, so this report keeps that level.
+  ///
+  /// A list left alone because the server could not be asked, or because it
+  /// is newer than this build, lost nothing: a warning. The failed ask was
+  /// reported where it failed.
   @override
   SentryLevel? get reportLevel =>
-      save == CanDoListSave.newPlan &&
-          reason != CanDoListNotSavedReason.writeFailed &&
-          cause != null
+      reason == CanDoListNotSavedReason.listUnconfirmed ||
+          reason == CanDoListNotSavedReason.listNewerFormat
+      ? SentryLevel.warning
+      : save == CanDoListSave.newPlan &&
+            reason != CanDoListNotSavedReason.writeFailed &&
+            cause != null
       ? PangeaHttpException.severityOf(cause)
       : SentryLevel.error;
 

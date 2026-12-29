@@ -1,6 +1,6 @@
 {
     "@@locale": "af",
-    "@@last_modified": "2026-12-28 16:38:18.440005",
+    "@@last_modified": "2026-12-29 12:25:06.885430",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Herhaal wagwoord",
     "notAnImage": "Nie 'n beeldlêer nie.",
@@ -2747,5 +2747,6 @@
     "lockedItemLabel": "{name}, gesluit",
     "welcomeSlideOfCount": "Skyfie {index} van {count}",
     "welcomePauseSlides": "Onderbreek skyfies",
-    "welcomePlaySlides": "Speel skyfies"
+    "welcomePlaySlides": "Speel skyfies",
+    "courseCanDoListNewerFormat": "Hierdie kursus se {canDo}-lys is met 'n nuwer weergawe van die toepassing gestoor. Dateer die toepassing op om dit te sien."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "haw",
-    "@@last_modified": "2026-12-28 16:38:20.748898",
+    "@@last_modified": "2026-12-29 12:25:09.249981",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "E hana hou i ka ʻōlelo huna",
     "notAnImage": "ʻAʻole he waihona kiʻi.",
@@ -2747,5 +2747,6 @@
     "lockedItemLabel": "{name}, paʻa",
     "welcomeSlideOfCount": "Paheʻe {index} o {count}",
     "welcomePauseSlides": "Hoʻomaha i nā paheʻe",
-    "welcomePlaySlides": "Pāʻani i nā paheʻe"
+    "welcomePlaySlides": "Pāʻani i nā paheʻe",
+    "courseCanDoListNewerFormat": "Ua mālama ʻia ka papa inoa {canDo} o kēia papa me kahi mana hou o ka polokalamu. E hoʻohou i ka polokalamu e ʻike ai."
 }

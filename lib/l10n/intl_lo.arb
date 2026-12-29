@@ -1,6 +1,6 @@
 {
     "@@locale": "lo",
-    "@@last_modified": "2026-12-28 16:38:23.889120",
+    "@@last_modified": "2026-12-29 12:25:11.312677",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ຢືນຢັນລະຫັດຜ່ານ",
     "notAnImage": "ບໍ່ແມ່ນໄຟລ໌ຮູບພາບ.",
@@ -2747,5 +2747,6 @@
     "lockedItemLabel": "{name}, ຖືກລັອກແລ້ວ",
     "welcomeSlideOfCount": "ສະໄລ້ {index} ຈາກ {count}",
     "welcomePauseSlides": "ຢຸດສະໄລ້",
-    "welcomePlaySlides": "ຫຼິ້ນສະໄລ້"
+    "welcomePlaySlides": "ຫຼິ້ນສະໄລ້",
+    "courseCanDoListNewerFormat": "ລາຍການ {canDo} ຂອງຫຼັກສູດນີ້ຖືກບັນທຶກດ້ວຍແອັບເວີຊັນໃໝ່ກວ່າ. ອັບເດດແອັບເພື່ອເບິ່ງມັນ."
 }

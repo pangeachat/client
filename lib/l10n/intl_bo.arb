@@ -2880,7 +2880,7 @@
     "loginToAccount": "ངའི་ཁུལ་གཅིག་ལ་སྤྱོད་ལམ་སྤྱོད་འབད།",
     "languages": "ཚོད་ལྟ",
     "@@locale": "bo",
-    "@@last_modified": "2026-12-28 16:38:18.553674",
+    "@@last_modified": "2026-12-29 12:25:07.296629",
     "@alwaysUse24HourFormat": {
         "type": "String",
         "placeholders": {}
@@ -9706,5 +9706,6 @@
     "lockedItemLabel": "{name}, ལ 잠겨있음",
     "welcomeSlideOfCount": "སྒྲུབ་བྱེད་ {count} ནང་གི་ {index}",
     "welcomePauseSlides": "སྒྲུབ་བྱེད་མཚམས་འཇོག",
-    "welcomePlaySlides": "སྒྲུབ་བྱེད་གཏོང་བ།"
+    "welcomePlaySlides": "སྒྲུབ་བྱེད་གཏོང་བ།",
+    "courseCanDoListNewerFormat": "སློབ་ཚན་འདིའི་ {canDo} ཐོ་གཞུང་འདི་མཉེན་ཆས་ཀྱི་ཐོན་གསར་པའི་ནང་ཉར་ཚགས་བྱས་ཡོད། དེ་མཐོང་བར་མཉེན་ཆས་གསར་སྒྱུར་བྱེད་དགོས།"
 }

@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:38:27.557881",
+    "@@last_modified": "2026-12-29 12:25:14.576783",
     "acceptedTheInvitation": "👍 {username} அழைப்பை ஏற்றுக்கொண்டது",
     "@acceptedTheInvitation": {
         "type": "String",
@@ -10189,5 +10189,6 @@
     "lockedItemLabel": "{name}, பூட்டப்பட்டது",
     "welcomeSlideOfCount": "{count} இல் {index} ஸ்லைடு",
     "welcomePauseSlides": "ஸ்லைடுகளை இடைநிறுத்து",
-    "welcomePlaySlides": "ஸ்லைடுகளை இயக்கு"
+    "welcomePlaySlides": "ஸ்லைடுகளை இயக்கு",
+    "courseCanDoListNewerFormat": "இந்த பாடத்திட்டத்தின் {canDo} பட்டியல், பயன்பாட்டின் புதிய பதிப்பைக் கொண்டு சேமிக்கப்பட்டது. அதைப் பார்க்க பயன்பாட்டைப் புதுப்பிக்கவும்."
 }

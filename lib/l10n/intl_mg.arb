@@ -1,6 +1,6 @@
 {
     "@@locale": "mg",
-    "@@last_modified": "2026-12-28 16:38:23.944248",
+    "@@last_modified": "2026-12-29 12:25:11.548734",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Hamerina ny tenimiafina",
     "notAnImage": "Tsy rakitra sary.",
@@ -2747,5 +2747,6 @@
     "lockedItemLabel": "{name}, voahidy",
     "welcomeSlideOfCount": "Sary {index} amin'ny {count}",
     "welcomePauseSlides": "Ajanony ny sary",
-    "welcomePlaySlides": "Alefaso ny sary"
+    "welcomePlaySlides": "Alefaso ny sary",
+    "courseCanDoListNewerFormat": "Voatahiry tamin'ny kinova vaovao kokoa an'ny fampiharana ity lisitry ny {canDo} an'ity taranja ity. Havaozy ny fampiharana hahitanao azy."
 }

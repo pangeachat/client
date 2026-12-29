@@ -1,6 +1,6 @@
 {
     "@@locale": "sq",
-    "@@last_modified": "2026-12-28 16:38:26.880398",
+    "@@last_modified": "2026-12-29 12:25:13.801172",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Përsërit fjalëkalimin",
     "notAnImage": "Nuk është skedar imazhi.",
@@ -2747,5 +2747,6 @@
     "lockedItemLabel": "{name}, i kyçur",
     "welcomeSlideOfCount": "Sllajdi {index} nga {count}",
     "welcomePauseSlides": "Ndalo sllajdet",
-    "welcomePlaySlides": "Luaj sllajdet"
+    "welcomePlaySlides": "Luaj sllajdet",
+    "courseCanDoListNewerFormat": "Lista {canDo} e këtij kursi u ruajt me një version më të ri të aplikacionit. Përditësoni aplikacionin për ta parë."
 }

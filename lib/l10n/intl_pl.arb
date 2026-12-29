@@ -1,6 +1,6 @@
 {
     "@@locale": "pl",
-    "@@last_modified": "2026-12-28 16:38:25.625886",
+    "@@last_modified": "2026-12-29 12:25:12.959166",
     "about": "O aplikacji",
     "@about": {
         "type": "String",
@@ -10182,5 +10182,6 @@
     "lockedItemLabel": "{name}, zablokowane",
     "welcomeSlideOfCount": "Slajd {index} z {count}",
     "welcomePauseSlides": "Wstrzymaj slajdy",
-    "welcomePlaySlides": "Odtwórz slajdy"
+    "welcomePlaySlides": "Odtwórz slajdy",
+    "courseCanDoListNewerFormat": "Lista {canDo} tego kursu została zapisana w nowszej wersji aplikacji. Zaktualizuj aplikację, aby ją zobaczyć."
 }

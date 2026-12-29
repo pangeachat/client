@@ -1,5 +1,5 @@
 {
-    "@@last_modified": "2026-12-28 16:38:25.613497",
+    "@@last_modified": "2026-12-29 12:25:12.884083",
     "copiedToClipboard": "Copiada para a área de transferência",
     "@copiedToClipboard": {
         "type": "String",
@@ -11035,5 +11035,6 @@
     "lockedItemLabel": "{name}, bloqueado",
     "welcomeSlideOfCount": "Slide {index} de {count}",
     "welcomePauseSlides": "Pausar slides",
-    "welcomePlaySlides": "Reproduzir slides"
+    "welcomePlaySlides": "Reproduzir slides",
+    "courseCanDoListNewerFormat": "A lista de {canDo} deste curso foi salva com uma versão mais recente do aplicativo. Atualize o aplicativo para vê-la."
 }

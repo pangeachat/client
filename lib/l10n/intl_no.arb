@@ -1,6 +1,6 @@
 {
     "@@locale": "no",
-    "@@last_modified": "2026-12-28 16:38:25.242119",
+    "@@last_modified": "2026-12-29 12:25:12.493601",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Gjenta passord",
     "notAnImage": "Ikke en bildefil.",
@@ -2747,5 +2747,6 @@
     "lockedItemLabel": "{name}, låst",
     "welcomeSlideOfCount": "Lysbilde {index} av {count}",
     "welcomePauseSlides": "Sett lysbilder på pause",
-    "welcomePlaySlides": "Spill av lysbilder"
+    "welcomePlaySlides": "Spill av lysbilder",
+    "courseCanDoListNewerFormat": "Denne {canDo}-listen for kurset ble lagret med en nyere versjon av appen. Oppdater appen for å se den."
 }

@@ -1,6 +1,6 @@
 {
     "@@locale": "yi",
-    "@@last_modified": "2026-12-28 16:38:28.376711",
+    "@@last_modified": "2026-12-29 12:25:15.501059",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "איבערחזרן פּאַראָל",
     "notAnImage": "נישט קיין בילד טעקע.",
@@ -2747,5 +2747,6 @@
     "lockedItemLabel": "{name}, פארשפארט",
     "welcomeSlideOfCount": "רוקן {index} פון {count}",
     "welcomePauseSlides": "אָפּשטעלן רוקן",
-    "welcomePlaySlides": "שפּילן רוקן"
+    "welcomePlaySlides": "שפּילן רוקן",
+    "courseCanDoListNewerFormat": "די {canDo} רשימה פון דעם קורס איז געראטעוועט געווארן מיט א נייער ווערסיע פון דער אַפּ. דערהייַנטיקט די אַפּ צו זען עס."
 }

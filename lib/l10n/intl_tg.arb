@@ -1,6 +1,6 @@
 {
     "@@locale": "tg",
-    "@@last_modified": "2026-12-28 16:38:27.672387",
+    "@@last_modified": "2026-12-29 12:25:14.756242",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "Паролро такрор кунед",
     "notAnImage": "Файли тасвирӣ нест.",
@@ -2747,5 +2747,6 @@
     "lockedItemLabel": "{name}, баста аст",
     "welcomeSlideOfCount": "Слайд {index} аз {count}",
     "welcomePauseSlides": "Слайдҳоро таваққуф кунед",
-    "welcomePlaySlides": "Слайдҳоро навозед"
+    "welcomePlaySlides": "Слайдҳоро навозед",
+    "courseCanDoListNewerFormat": "Рӯйхати {canDo}-и ин курс бо версияи навтари барнома захира шудааст. Барои дидани он барномаро навсозӣ кунед."
 }

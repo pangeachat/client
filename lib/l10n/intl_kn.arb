@@ -1,6 +1,6 @@
 {
     "@@locale": "kn",
-    "@@last_modified": "2026-12-28 16:38:23.201236",
+    "@@last_modified": "2026-12-29 12:25:10.480236",
     "alwaysUse24HourFormat": "false",
     "repeatPassword": "ಪಾಸ್‌ವರ್ಡ್ ಪುನರಾವರ್ತಿಸಿ",
     "notAnImage": "ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ.",
@@ -2747,5 +2747,6 @@
     "lockedItemLabel": "{name}, ಲಾಕ್ ಮಾಡಲಾಗಿದೆ",
     "welcomeSlideOfCount": "{count} ರಲ್ಲಿ ಸ್ಲೈಡ್ {index}",
     "welcomePauseSlides": "ಸ್ಲೈಡ್‌ಗಳನ್ನು ವಿರಾಮಗೊಳಿಸಿ",
-    "welcomePlaySlides": "ಸ್ಲೈಡ್‌ಗಳನ್ನು ಪ್ಲೇ ಮಾಡಿ"
+    "welcomePlaySlides": "ಸ್ಲೈಡ್‌ಗಳನ್ನು ಪ್ಲೇ ಮಾಡಿ",
+    "courseCanDoListNewerFormat": "ಈ ಕೋರ್ಸ್‌ನ {canDo} ಪಟ್ಟಿಯನ್ನು ಅಪ್ಲಿಕೇಶನ್‌ನ ಹೊಸ ಆವೃತ್ತಿಯೊಂದಿಗೆ ಉಳಿಸಲಾಗಿದೆ. ಅದನ್ನು ನೋಡಲು ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ನವೀಕರಿಸಿ."
 }

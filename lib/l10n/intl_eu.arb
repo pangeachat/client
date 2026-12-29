@@ -1,6 +1,6 @@
 {
     "@@locale": "eu",
-    "@@last_modified": "2026-12-28 16:38:19.865380",
+    "@@last_modified": "2026-12-29 12:25:08.408818",
     "about": "Honi buruz",
     "@about": {
         "type": "String",
@@ -10097,5 +10097,6 @@
     "lockedItemLabel": "{name}, blokeatuta",
     "welcomeSlideOfCount": "{index}/{count} diapositiba",
     "welcomePauseSlides": "Pausatu diapositibak",
-    "welcomePlaySlides": "Erreproduzitu diapositibak"
+    "welcomePlaySlides": "Erreproduzitu diapositibak",
+    "courseCanDoListNewerFormat": "Ikastaro honen {canDo} zerrenda aplikazioaren bertsio berriago batekin gorde da. Eguneratu aplikazioa ikusteko."
 }
