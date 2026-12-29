@@ -6,6 +6,7 @@ import 'package:fluffychat/features/languages/p_language_store.dart';
 import 'package:fluffychat/features/overlay/overlay.dart';
 import 'package:fluffychat/features/overlay/overlay_display_details.dart';
 import 'package:fluffychat/pangea/common/widgets/language_semantics.dart';
+import 'package:fluffychat/pangea/common/widgets/right_to_left_word_flow.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/analytics_practice_session_model.dart';
 import 'package:fluffychat/routes/analytics/construct_analytics/practice/example_message_util.dart';
 import 'package:fluffychat/routes/chat/events/models/pangea_token_model.dart';
@@ -62,6 +63,7 @@ class ExampleMessageWords extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final spans = wordHelp ? _wordSpans(context) : null;
+    final direction = exampleTextDirection(langCode);
     // With its words as buttons, the sentence is also given whole, so a
     // screen reader reads it in its own voice (accessibility doc, #9266).
     return WholeTextSemantics(
@@ -69,13 +71,21 @@ class ExampleMessageWords extends StatelessWidget {
           .map((span) => span is TextSpan ? span.text ?? '' : '')
           .join(),
       textInButtons: spans != null,
-      // The words are widgets, which follow the ambient direction rather
-      // than the text's own, so a right-to-left language sets it here.
-      child: RichText(
-        textScaler: MediaQuery.textScalerOf(context),
-        textDirection: exampleTextDirection(langCode),
-        text: TextSpan(style: style, children: spans ?? info.exampleMessage),
-      ),
+      child: spans != null && exampleFlowsRightToLeft(spans, direction)
+          ? RightToLeftExample(
+              spans: spans,
+              style: style ?? DefaultTextStyle.of(context).style,
+            )
+          // The words are widgets, which follow the ambient direction
+          // rather than the text's own, so the language sets it here.
+          : RichText(
+              textScaler: MediaQuery.textScalerOf(context),
+              textDirection: direction,
+              text: TextSpan(
+                style: style,
+                children: spans ?? info.exampleMessage,
+              ),
+            ),
     );
   }
 
@@ -178,7 +188,11 @@ class ExampleMessageWords extends StatelessWidget {
     if (cutAfter) {
       spans.add(const TextSpan(text: ExampleMessageUtil.ellipsisAfter));
     }
-    return spans;
+    return joinExamplePunctuation(
+      spans,
+      style: style ?? DefaultTextStyle.of(context).style,
+      textDirection: exampleTextDirection(langCode),
+    );
   }
 }
 
@@ -188,15 +202,271 @@ class ExampleMessageWords extends StatelessWidget {
 InlineSpan exampleTargetSpan({
   required String slice,
   required TextStyle style,
-}) => WidgetSpan(
-  alignment: PlaceholderAlignment.middle,
-  // A WidgetSpan child is already scaled by its placeholder (#7719).
-  child: MediaQuery.withNoTextScaling(
-    child: TokenRenderingUtil.vocabHighlight(
-      highlight: true,
-      child: Text(slice, style: style.copyWith(fontWeight: FontWeight.bold)),
-    ),
+}) => exampleWordWidgetSpan(
+  TokenRenderingUtil.vocabHighlight(
+    highlight: true,
+    child: Text(slice, style: style.copyWith(fontWeight: FontWeight.bold)),
   ),
+);
+
+final RegExp _whitespace = RegExp(r'\s');
+
+/// The most marks drawn with one word, enough for "?!", "..." or "”。". A
+/// longer run, as a row of full stops, leaves its rest as plain text that can
+/// wrap, so the word keeps its room in the span even where each mark is as
+/// wide as a letter, as full-width Chinese punctuation is.
+const int _maxJoinedMarks = 3;
+
+/// One punctuation mark. Emoji and other symbols are not punctuation and are
+/// never joined; nor is a mark that an emoji is built on ("‼️", a keycap),
+/// which would be cut in half.
+const String _mark = r'\p{P}(?![\uFE0F\u20E3])';
+
+/// A no-break space before a mark, as French writes ("va ?").
+const String _noBreakSpace = '(?:[\u00A0\u202F](?=\\p{P}))?';
+
+/// The marks that follow a word, and those of them that are not opening
+/// brackets or quotes.
+final RegExp _marksAfterWord = RegExp(
+  '^$_noBreakSpace(?:$_mark){1,$_maxJoinedMarks}',
+  unicode: true,
+);
+final RegExp _closingMarksAfterWord = RegExp(
+  '^$_noBreakSpace(?:(?![\\p{Ps}\\p{Pi}])$_mark){1,$_maxJoinedMarks}',
+  unicode: true,
+);
+
+/// The marks ending a run of plain text, and those of them that are opening
+/// brackets or quotes.
+final RegExp _marksBeforeWord = RegExp(
+  '\\p{P}{1,$_maxJoinedMarks}\$',
+  unicode: true,
+);
+final RegExp _openingMarksBeforeWord = RegExp(
+  '[\\p{Ps}\\p{Pi}]{1,$_maxJoinedMarks}\$',
+  unicode: true,
+);
+
+/// [spans] with the punctuation between an example's words kept on the line
+/// of the word it belongs to. A line may always break on either side of a
+/// word drawn as a widget, and no joining character stops it, so a sentence
+/// that just filled its line dropped its full stop alone onto the next
+/// (#10339). The punctuation is therefore drawn inside the word's own span,
+/// beside the word and outside its tap target, highlight and underline:
+///
+/// - punctuation directly after a word goes with that word ("forma.",
+///   "„Hallo“.");
+/// - punctuation directly before a word goes with it when a space, or the
+///   start of the example, sets it apart from the word before ("¿Cuánto",
+///   " (como");
+/// - with no space between two words, as in Chinese, an opening bracket or
+///   quote goes with the word after it and every other mark with the word
+///   before ("说：" then "“你好"), so a mark such as "，" or a hyphen may end
+///   the line. Which quotes open is Unicode's reading, and German closes
+///   with one that Unicode calls opening, so it is asked only here.
+///
+/// The plain spans must be bare text, as the example builders make them, and
+/// the word spans come from [exampleWordWidgetSpan]. [style] is the
+/// sentence's whole style, and [textDirection] its direction, which the widgets do not
+/// take from the text.
+List<InlineSpan> joinExamplePunctuation(
+  List<InlineSpan> spans, {
+  required TextStyle style,
+  required TextDirection textDirection,
+}) {
+  // Each word widget with the punctuation to draw before and after it.
+  final pieces = <({InlineSpan span, String before, String after})>[];
+  var index = 0;
+  while (index < spans.length) {
+    final span = spans[index];
+    if (span is! TextSpan) {
+      pieces.add((span: span, before: '', after: ''));
+      index++;
+      continue;
+    }
+    final opensExample = index == 0;
+    final run = StringBuffer();
+    while (index < spans.length && spans[index] is TextSpan) {
+      final plain = spans[index] as TextSpan;
+      assert(plain.children == null && plain.style == null);
+      run.write(plain.text ?? '');
+      index++;
+    }
+    var text = run.toString();
+    if (pieces.isNotEmpty && pieces.last.span is WidgetSpan) {
+      final setApart = index >= spans.length || _whitespace.hasMatch(text);
+      final marks =
+          (setApart ? _marksAfterWord : _closingMarksAfterWord)
+              .firstMatch(text)
+              ?.group(0) ??
+          '';
+      text = text.substring(marks.length);
+      final word = pieces.removeLast();
+      pieces.add((span: word.span, before: word.before, after: marks));
+    }
+    var before = '';
+    if (index < spans.length) {
+      final setApart = opensExample || _whitespace.hasMatch(text);
+      before =
+          (setApart ? _marksBeforeWord : _openingMarksBeforeWord)
+              .firstMatch(text)
+              ?.group(0) ??
+          '';
+      text = text.substring(0, text.length - before.length);
+    }
+    if (text.isNotEmpty) {
+      pieces.add((span: TextSpan(text: text), before: '', after: ''));
+    }
+    if (before.isNotEmpty) {
+      // The next span is a word widget: the loop's next turn adds it.
+      pieces.add((span: spans[index], before: before, after: ''));
+      index++;
+    }
+  }
+
+  // Drawn as the sentence's plain text is: in [style] alone.
+  Widget punctuation(String text) => ExcludeSemantics(
+    child: RichText(
+      textDirection: textDirection,
+      text: TextSpan(text: text, style: style),
+    ),
+  );
+  return [
+    for (final piece in pieces)
+      if (piece.span case final WidgetSpan word
+          when piece.before.isNotEmpty || piece.after.isNotEmpty)
+        exampleWordWidgetSpan(
+          Directionality(
+            textDirection: textDirection,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                if (piece.before.isNotEmpty) punctuation(piece.before),
+                // A word wider than the line wraps inside its span.
+                Flexible(child: word.child),
+                if (piece.after.isNotEmpty) punctuation(piece.after),
+              ],
+            ),
+          ),
+        )
+      else
+        piece.span,
+  ];
+}
+
+/// Whether an example of [spans] in [direction] is laid out by
+/// [RightToLeftExample]: a right-to-left sentence with words drawn as
+/// widgets, which a paragraph would place in reverse.
+bool exampleFlowsRightToLeft(List<InlineSpan> spans, TextDirection direction) =>
+    direction == TextDirection.rtl && spans.any((span) => span is WidgetSpan);
+
+/// A run of spaces and line breaks, or a run of anything else. A no-break
+/// space is not a space here: it holds its neighbours together.
+final RegExp _spacesOrText = RegExp(r'[ \t\r\n]+|[^ \t\r\n]+');
+
+/// A right-to-left example whose words are widgets, with its words in
+/// reading order on every line ([RightToLeftWordFlow], which the chat lays
+/// its right-to-left messages out with).
+///
+/// [spans] are an example's, as [joinExamplePunctuation] returns them: word
+/// widgets from [exampleWordWidgetSpan] among bare text. Each word and each
+/// stretch of text between two spaces is drawn as a paragraph of its own in
+/// [style], the sentence's whole style, so it is scaled and set on its
+/// baseline exactly as it was inside the sentence's one paragraph, and the
+/// paragraphs are then set on one baseline per line. Two words of a
+/// left-to-right language in a row are placed right to left, as the chat
+/// places them.
+class RightToLeftExample extends StatelessWidget {
+  final List<InlineSpan> spans;
+  final TextStyle style;
+
+  const RightToLeftExample({
+    required this.spans,
+    required this.style,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final textScaler = MediaQuery.textScalerOf(context);
+    // Every piece is at least as tall as a line of the sentence's text, as
+    // a line of the one paragraph was.
+    final strut = StrutStyle.fromTextStyle(style);
+    final space = TextPainter(
+      text: TextSpan(text: ' ', style: style),
+      textDirection: TextDirection.rtl,
+      textScaler: textScaler,
+      strutStyle: strut,
+    )..layout();
+    final spaceWidth = space.width;
+    final lineHeight = space.height;
+    final baseline = space.computeDistanceToActualBaseline(
+      TextBaseline.alphabetic,
+    );
+    space.dispose();
+
+    // A [Wrap] cannot set its children on a baseline, so each piece puts
+    // its own at the same distance from its top.
+    Widget piece(InlineSpan span) => Baseline(
+      baseline: baseline,
+      baselineType: TextBaseline.alphabetic,
+      child: RichText(
+        textScaler: textScaler,
+        textDirection: TextDirection.rtl,
+        strutStyle: strut,
+        text: TextSpan(style: style, children: [span]),
+      ),
+    );
+
+    final lines = <List<List<Widget>>>[[]];
+    var word = <Widget>[];
+    void endWord() {
+      if (word.isNotEmpty) lines.last.add(word);
+      word = [];
+    }
+
+    for (final span in spans) {
+      if (span is! TextSpan) {
+        word.add(piece(span));
+        continue;
+      }
+      assert(span.children == null && span.style == null);
+      for (final match in _spacesOrText.allMatches(span.text ?? '')) {
+        final run = match.group(0)!;
+        if (run.trim().isNotEmpty) {
+          word.add(piece(TextSpan(text: run)));
+          continue;
+        }
+        endWord();
+        for (var i = 0; i < '\n'.allMatches(run).length; i++) {
+          lines.add([]);
+        }
+      }
+    }
+    endWord();
+
+    return RightToLeftWordFlow(
+      lines: lines,
+      spaceWidth: spaceWidth,
+      lineHeight: lineHeight,
+      crossAxisAlignment: WrapCrossAlignment.start,
+    );
+  }
+}
+
+/// A word of an example that is drawn as a widget, set on the baseline of the
+/// sentence around it. The punctuation and spaces between the words are plain
+/// text, so a word placed by its box (its middle or its bottom) sits off
+/// their line by however much its box differs from theirs, and a bold word
+/// differs from a plain one (#10339).
+WidgetSpan exampleWordWidgetSpan(Widget child) => WidgetSpan(
+  alignment: PlaceholderAlignment.baseline,
+  baseline: TextBaseline.alphabetic,
+  // A WidgetSpan child is already scaled by its placeholder; scaling its
+  // text again squares the device text size (#7719).
+  child: MediaQuery.withNoTextScaling(child: child),
 );
 
 /// One word of a practice example, underlined as the chat underlines a word,
@@ -269,67 +539,59 @@ InlineSpan exampleWordSpan({
   ExampleWordMark mark = ExampleWordMark.none,
 }) {
   final linkAndKey = MatrixState.pAnyState.layerLinkAndKey(word.overlayId);
-  return WidgetSpan(
-    // The target's highlight box sits on the line as [exampleTargetSpan]'s.
-    alignment: word.isTarget
-        ? PlaceholderAlignment.middle
-        : PlaceholderAlignment.bottom,
-    // A WidgetSpan child is already scaled by its placeholder; scaling its
-    // text again squares the device text size (#7719).
-    child: MediaQuery.withNoTextScaling(
-      child: CompositedTransformTarget(
-        link: linkAndKey.link,
-        child: HoverBuilder(
-          // An InkWell, not a bare gesture, so the word takes keyboard focus,
-          // shows it, and opens on Enter or Space.
-          builder: (_, hovered) => Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              key: linkAndKey.key,
-              mouseCursor: SystemMouseCursors.click,
-              borderRadius: BorderRadius.circular(6.0),
-              splashFactory: NoSplash.splashFactory,
-              hoverColor: Colors.transparent,
-              highlightColor: Colors.transparent,
-              focusColor: Theme.of(context).colorScheme.primary.withAlpha(60),
-              onTap: () => _openWordCard(context, word, run, langCode),
-              child: ValueListenableBuilder<String?>(
-                valueListenable: _openExampleWord,
-                builder: (context, openWord, _) {
-                  final onPrimary = Theme.of(context).colorScheme.onPrimary;
-                  // Purple, except on the learner's own purple bubble, where
-                  // the bubble's text colour shows instead.
-                  final purple = style.color == onPrimary
-                      ? onPrimary
-                      : Theme.of(context).colorScheme.primary;
-                  final underline = UnderlineText(
-                    text: slice,
-                    style: word.isTarget
-                        ? style.copyWith(fontWeight: FontWeight.bold)
-                        : style,
-                    underlineColor: TokenRenderingUtil.underlineColor(
-                      context,
-                      purple.withAlpha(200),
-                      selected: openWord == word.overlayId,
-                      hovered: hovered,
-                      isNew: false,
-                    ),
+  return exampleWordWidgetSpan(
+    CompositedTransformTarget(
+      link: linkAndKey.link,
+      child: HoverBuilder(
+        // An InkWell, not a bare gesture, so the word takes keyboard focus,
+        // shows it, and opens on Enter or Space.
+        builder: (_, hovered) => Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            key: linkAndKey.key,
+            mouseCursor: SystemMouseCursors.click,
+            borderRadius: BorderRadius.circular(6.0),
+            splashFactory: NoSplash.splashFactory,
+            hoverColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            focusColor: Theme.of(context).colorScheme.primary.withAlpha(60),
+            onTap: () => _openWordCard(context, word, run, langCode),
+            child: ValueListenableBuilder<String?>(
+              valueListenable: _openExampleWord,
+              builder: (context, openWord, _) {
+                final onPrimary = Theme.of(context).colorScheme.onPrimary;
+                // Purple, except on the learner's own purple bubble, where
+                // the bubble's text colour shows instead.
+                final purple = style.color == onPrimary
+                    ? onPrimary
+                    : Theme.of(context).colorScheme.primary;
+                final underline = UnderlineText(
+                  text: slice,
+                  style: word.isTarget
+                      ? style.copyWith(fontWeight: FontWeight.bold)
+                      : style,
+                  underlineColor: TokenRenderingUtil.underlineColor(
+                    context,
+                    purple.withAlpha(200),
+                    selected: openWord == word.overlayId,
+                    hovered: hovered,
+                    isNew: false,
+                  ),
+                );
+                if (tint != null) {
+                  return exampleWordTint(
+                    color: tint,
+                    mark: mark,
+                    child: underline,
                   );
-                  if (tint != null) {
-                    return exampleWordTint(
-                      color: tint,
-                      mark: mark,
-                      child: underline,
-                    );
-                  }
-                  return word.isTarget
-                      ? TokenRenderingUtil.vocabHighlight(
-                          highlight: true,
-                          child: underline,
-                        )
-                      : underline;
-                },
-              ),
+                }
+                return word.isTarget
+                    ? TokenRenderingUtil.vocabHighlight(
+                        highlight: true,
+                        child: underline,
+                      )
+                    : underline;
+              },
             ),
           ),
         ),
