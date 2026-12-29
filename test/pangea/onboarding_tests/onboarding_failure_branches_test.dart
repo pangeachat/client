@@ -19,6 +19,7 @@ import 'package:fluffychat/routes/onboarding/user_type_enum.dart';
 import 'package:fluffychat/routes/settings/settings_learning/language_level_type_enum.dart';
 import '../get_test_client.dart';
 import 'seed_language_store.dart';
+import 'taught_course.dart';
 
 /// Failure and skip branches the onboarding doc describes. See
 /// `onboarding.instructions.md` § Joining a course during onboarding and
@@ -63,6 +64,63 @@ void main() {
     },
   );
 
+  group('an account already in a course (#10384)', () {
+    UserTypeOnboardingStep roleStep(CourseProvider courses) =>
+        UserTypeOnboardingStep(
+          client: client,
+          state: OnboardingStateController(
+            accountUpdater: MockAccountUpdater(),
+            courseProvider: courses,
+            avatarProvider: MockAvatarProvider(),
+            trialInfoProvider: MockTrialInfoProvider(),
+          ),
+          maxRemainingSteps: 4,
+        )..setUserType(UserType.student);
+
+    test('goes from the role page to its course, with no code asked', () async {
+      final courses = _InvitedCourseProvider();
+      final step = roleStep(courses);
+      final nav = OnboardingNavigationController(initialStep: step);
+
+      expect(await nav.forward(), isA<SuccessNavigationResult>());
+      expect(nav.step, isA<JoinedCourseOnboardingStep>());
+      expect(step.state.joinedRoomId, _InvitedCourseProvider.courseId);
+      expect(courses.joins, 0);
+    });
+
+    test('a class link on this device is still joined first', () async {
+      final courses = _LinkCourseProvider();
+      final step = roleStep(courses);
+      final nav = OnboardingNavigationController(initialStep: step);
+
+      expect(await nav.forward(), isA<SuccessNavigationResult>());
+      expect(courses.joins, 1);
+      expect(step.state.joinedRoomId, isNot(_InvitedCourseProvider.courseId));
+    });
+
+    test('the app reads the course from the account\'s joined spaces', () {
+      final courses = ClientCourseProvider(client: client);
+      expect(courses.getJoinedCourseRoomId(), isNull);
+
+      // A chat and a course invitation not yet accepted are not a course the
+      // account is in.
+      client.rooms.add(
+        Room(id: '!chat:test', client: client, membership: Membership.join),
+      );
+      final invited = addCourse(client, id: '!invited:test', teaches: false)
+        ..membership = Membership.invite;
+      expect(courses.getJoinedCourseRoomId(), isNull);
+
+      final course = addCourse(client, id: '!course:test', teaches: false);
+      expect(courses.getJoinedCourseRoomId(), course.id);
+
+      client.rooms
+        ..remove(course)
+        ..remove(invited)
+        ..removeWhere((r) => r.id == '!chat:test');
+    });
+  });
+
   group('skipping the course request', () {
     CustomCourseOnboardingStep requestStep(TrialInfoProvider trial) =>
         CustomCourseOnboardingStep(
@@ -106,6 +164,22 @@ class _FailingUpdater implements AccountUpdater {
   Future<void> updateProfile(Profile Function(Profile) update) async {
     _calls++;
     if (_calls == failCall) throw Exception('save failed');
+  }
+}
+
+/// An emailed invitation the server claimed at sign-up: the account is in the
+/// course, and this device holds no link or code for it.
+class _InvitedCourseProvider extends MockCourseProvider {
+  static const courseId = '!invited-course:staging.pangea.chat';
+  int joins = 0;
+
+  @override
+  String? getJoinedCourseRoomId() => courseId;
+
+  @override
+  Future<String> joinSpaceWithCode(String code) {
+    joins++;
+    return super.joinSpaceWithCode(code);
   }
 }
 

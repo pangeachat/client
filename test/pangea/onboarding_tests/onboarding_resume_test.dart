@@ -70,9 +70,10 @@ void main() {
   OnboardingStateController newState({
     AccountUpdater? updater,
     TrialInfoProvider? trial,
+    CourseProvider? courses,
   }) => OnboardingStateController(
     accountUpdater: updater ?? MockAccountUpdater(),
-    courseProvider: MockCourseProvider(),
+    courseProvider: courses ?? MockCourseProvider(),
     avatarProvider: MockAvatarProvider(),
     trialInfoProvider: trial ?? MockTrialInfoProvider(),
     userType: client.selfIdentifiedRole,
@@ -234,6 +235,32 @@ void main() {
       ]);
       // Class code, languages, level, course request.
       expect(path.last.maxRemainingSteps, 3);
+    });
+
+    test('already in a course, the class-code page is left out', () {
+      saveProgress({'started': true});
+      saveSettings({UserConstants.selfIdentifiedRole: 'student'});
+      final inCourse = newState(courses: _InCourse());
+      expect(
+        resumedOnboardingPath(client, inCourse).map((s) => s.runtimeType),
+        [ProfileSetupOnboardingStep, UserTypeOnboardingStep],
+      );
+
+      saveSettings({
+        UserConstants.selfIdentifiedRole: 'student',
+        'target_language': 'es',
+        'source_language': 'en',
+      });
+      final withLanguages = newState(courses: _InCourse());
+      expect(
+        resumedOnboardingPath(client, withLanguages).map((s) => s.runtimeType),
+        [
+          ProfileSetupOnboardingStep,
+          UserTypeOnboardingStep,
+          PickLanguageOnboardingStep,
+          PickCefrLevelOnboardingStep,
+        ],
+      );
     });
 
     test('with languages saved, on the level page, carrying them', () {
@@ -434,4 +461,10 @@ class _FailingUpdater implements AccountUpdater {
   @override
   Future<void> updateProfile(Profile Function(Profile) update) async =>
       throw Exception('save failed');
+}
+
+/// An account already in a course, as after an emailed invitation (#10384).
+class _InCourse extends MockCourseProvider {
+  @override
+  String? getJoinedCourseRoomId() => '!course:staging.pangea.chat';
 }

@@ -67,6 +67,11 @@ class UserTypeOnboardingStep extends OnboardingStep with CourseJoinStep {
       if (roomId != null) return stepAfterJoin(roomId);
     }
 
+    // Already in a course with no link or code on this device, as after an
+    // emailed invitation: there is no code to ask for (#10384).
+    final joinedCourseId = state.courseProvider.getJoinedCourseRoomId();
+    if (joinedCourseId != null) return stepAfterJoin(joinedCourseId);
+
     final maxRemainingSteps = switch (state.userType) {
       UserType.student => 2,
       UserType.teacher => 3,
