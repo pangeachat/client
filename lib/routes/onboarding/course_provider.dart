@@ -3,6 +3,7 @@ import 'package:collection/collection.dart';
 import 'package:matrix/matrix.dart' hide Result;
 
 import 'package:fluffychat/features/course_plans/courses/course_plan_model.dart';
+import 'package:fluffychat/features/course_plans/courses/course_plan_room_extension.dart';
 import 'package:fluffychat/features/join_codes/space_code_controller.dart';
 import 'package:fluffychat/features/join_codes/space_code_repo.dart';
 import 'package:fluffychat/features/quests/repo/quest_plans_repo.dart';
@@ -79,9 +80,16 @@ class ClientCourseProvider implements CourseProvider {
   }
 
   @override
-  String? getJoinedCourseRoomId() => client.rooms
-      .firstWhereOrNull((r) => r.isSpace && r.membership == Membership.join)
-      ?.id;
+  String? getJoinedCourseRoomId() {
+    final joined = client.rooms.where(
+      (r) => r.isSpace && r.membership == Membership.join,
+    );
+    // A space that records its course plan comes first. One whose plan has
+    // not synced yet still counts: the join stands either way.
+    return (joined.firstWhereOrNull((r) => r.coursePlan != null) ??
+            joined.firstOrNull)
+        ?.id;
+  }
 
   @override
   Future<CoursePlanModel?> getCourseByRoomId(String roomId) async {

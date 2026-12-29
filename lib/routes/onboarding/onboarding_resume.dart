@@ -44,17 +44,14 @@ List<OnboardingStep> resumedOnboardingPath(
   }
 
   final teacher = role == UserType.teacher;
-  // The role page sends someone already in a course past the class-code page
-  // (#10384), so a resumed run doesn't put that page back.
   final codePath = [
     profile,
     roleStep,
-    if (state.courseProvider.getJoinedCourseRoomId() == null)
-      CourseCodeOnboardingStep(
-        client: client,
-        state: state,
-        maxRemainingSteps: teacher ? 3 : 2,
-      ),
+    CourseCodeOnboardingStep(
+      client: client,
+      state: state,
+      maxRemainingSteps: teacher ? 3 : 2,
+    ),
   ];
 
   final settings = client.savedUserSettings;
