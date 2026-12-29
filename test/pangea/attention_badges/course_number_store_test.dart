@@ -430,9 +430,16 @@ void main() {
 
     // No room changes: the store's own timer asks again.
     await Future<void>.delayed(const Duration(milliseconds: 300));
-    await store.refresh();
+    final afterRetries = memberRequests();
+    expect(afterRetries, greaterThan(afterFirstRead));
 
-    expect(memberRequests(), greaterThan(afterFirstRead));
+    // Once the learner has left the room, nothing asks for it again.
+    client.rooms.removeWhere((room) => room.id == brokenId);
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    final afterLeaving = memberRequests();
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    expect(memberRequests(), afterLeaving);
+    expect(afterLeaving - afterRetries, lessThan(10), reason: 'no loop');
   });
 
   test('an answered request leaves the number', () async {

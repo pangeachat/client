@@ -48,9 +48,17 @@ class CourseNumberStore extends ChangeNotifier {
   @visibleForTesting
   static Duration retryDelay = const Duration(seconds: 30);
 
+  static Duration get _shortestRetryWait =>
+      retryDelay < const Duration(seconds: 1)
+      ? retryDelay
+      : const Duration(seconds: 1);
+
   /// Per room whose read failed, when it may be read again.
   final Map<String, DateTime> _retryAt = {};
   Timer? _retryTimer;
+
+  /// The learner's analytics rooms whose requests have been loaded.
+  final Set<String> _analyticsRoomsLoaded = {};
 
   /// Rooms to read at the next refresh: those changed since the last one and
   /// those whose read failed in it. Null until the first refresh, which reads
@@ -83,6 +91,7 @@ class CourseNumberStore extends ChangeNotifier {
     _roomIdsToRead = null;
     _joinRequests.clear();
     _retryAt.clear();
+    _analyticsRoomsLoaded.clear();
     final roomUpdates = _client.onSync.stream.where((s) => s.hasRoomUpdate);
     _changesSubscription = roomUpdates.listen((update) {
       final changed = update.rooms?.join?.keys ?? const <String>[];
@@ -140,6 +149,13 @@ class CourseNumberStore extends ChangeNotifier {
         kept.removeWhere((id, _) => !joinedIds.contains(id));
       }
       _memberListsLoaded.removeWhere((id) => !joinedIds.contains(id));
+      final analyticsRooms = _client.allMyAnalyticsRooms;
+      final analyticsRoomIds = {for (final room in analyticsRooms) room.id};
+      _analyticsRoomsLoaded.removeWhere((id) => !analyticsRoomIds.contains(id));
+      // A room the learner has left is not read again.
+      _retryAt.removeWhere(
+        (id, _) => !joinedIds.contains(id) && !analyticsRoomIds.contains(id),
+      );
 
       // Whether the learner runs a course is only known once its stored
       // state is in memory.
@@ -176,9 +192,14 @@ class CourseNumberStore extends ChangeNotifier {
       );
       _recount();
 
+      // Once per room: after it, a new request reaches memory with the
+      // update that brings it.
       await _readEach(
-        _client.allMyAnalyticsRooms.where(needsRead),
-        (analyticsRoom) => analyticsRoom.loadAnalyticsRequests(),
+        analyticsRooms.where((r) => !_analyticsRoomsLoaded.contains(r.id)),
+        (analyticsRoom) async {
+          await analyticsRoom.loadAnalyticsRequests();
+          _analyticsRoomsLoaded.add(analyticsRoom.id);
+        },
         retry,
       );
       _recount();
@@ -193,9 +214,11 @@ class CourseNumberStore extends ChangeNotifier {
     _retryTimer = null;
     if (_retryAt.isEmpty || !hasListeners) return;
     final first = _retryAt.values.reduce((a, b) => a.isBefore(b) ? a : b);
+    // Never at once: an entry that a refresh cannot clear must not make a
+    // loop of refreshes.
     final wait = first.difference(DateTime.now());
     _retryTimer = Timer(
-      wait.isNegative ? Duration.zero : wait,
+      wait > _shortestRetryWait ? wait : _shortestRetryWait,
       () => unawaited(refresh()),
     );
   }
