@@ -2,8 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:matrix/matrix.dart' show Client;
+
 import 'package:fluffychat/features/dosage/dosage_audio_category.dart';
 import 'package:fluffychat/features/dosage/dosage_tts_listening_probe.dart';
+import 'package:fluffychat/features/languages/language_model.dart';
 import 'package:fluffychat/features/subscription/controllers/subscription_controller.dart';
 import 'package:fluffychat/features/user/user_controller.dart';
 import 'package:fluffychat/pangea/common/controllers/pangea_controller.dart';
@@ -64,25 +67,36 @@ class SpyProbe extends DosageTtsListeningProbe {
 /// Unsubscribed by default: the device route is the one reachable without a
 /// network, and staying off the paid route is what keeps a test hermetic. Pass
 /// [subscribed] (and run under an `http.runWithClient` MockClient) to let the
-/// backend route be reached.
+/// backend route be reached. A test that speaks a message passes [client], which
+/// finds the message's room, and [userL2], which decides what is read aloud.
 class PlayablePangeaController implements PangeaController {
-  PlayablePangeaController({bool subscribed = false})
-    : subscriptionController = _SubscriptionFlag(subscribed);
+  PlayablePangeaController({
+    bool subscribed = false,
+    Client? client,
+    LanguageModel? userL2,
+  }) : subscriptionController = _SubscriptionFlag(subscribed),
+       userController = _EnabledUserController(userL2),
+       matrixState = _NoPlayerMatrixState(client);
 
   @override
-  final UserController userController = _EnabledUserController();
+  final UserController userController;
 
   @override
   final SubscriptionController subscriptionController;
 
   @override
-  MatrixState get matrixState => _NoPlayerMatrixState();
+  final MatrixState matrixState;
 
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
 }
 
 class _EnabledUserController implements UserController {
+  _EnabledUserController(this.userL2);
+
+  @override
+  final LanguageModel? userL2;
+
   @override
   bool isToolEnabled(ToolSetting setting) => true;
 
@@ -115,6 +129,13 @@ class _SubscriptionFlag implements SubscriptionController {
 /// A shared audio player that is simply absent, which is what `tryToSpeak`
 /// stopping it before every request has to tolerate.
 class _NoPlayerMatrixState implements MatrixState {
+  _NoPlayerMatrixState(this._client);
+
+  final Client? _client;
+
+  @override
+  Client get client => _client ?? noSuchMethod(Invocation.getter(#client));
+
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) =>
       '_NoPlayerMatrixState';
