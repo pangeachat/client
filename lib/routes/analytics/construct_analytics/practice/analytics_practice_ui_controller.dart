@@ -15,6 +15,10 @@ class AnalyticsPracticeUiController {
   static String getChoiceTargetId(String choiceId, ConstructTypeEnum type) =>
       '${type.name}-choice-card-${choiceId.replaceAll(' ', '_')}';
 
+  /// The finished session's XP figure.
+  static String earnedXpTargetId(ConstructTypeEnum type) =>
+      '${type.name}-practice-earned-xp';
+
   /// One measurement of one drill playback on the analytics practice surface.
   ///
   /// **The room is always null here, and it takes an argument from nobody.**

@@ -336,10 +336,7 @@ class AnalyticsUpdateService with WidgetsBindingObserver {
   /// Whether this service's account is the one the app shows. The Mission XP
   /// a course check reads is held once for the app, for that account only, so
   /// a background account checking would file another account's figures.
-  bool get _isActiveAccount =>
-      MatrixState.isPangeaControllerInitialized &&
-      MatrixState.pangeaController.userController.client.userID ==
-          dataService.accountUserId;
+  bool get _isActiveAccount => dataService.isActiveAccount;
 
   Future<Room?> _getAnalyticsRoom({LanguageModel? l2Override}) async {
     final l2 = l2Override ?? _l2;

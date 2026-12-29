@@ -32,6 +32,7 @@ class PointsGainedAnimation extends StatefulWidget {
   /// where an anchor in another panel never paints (#8613). No-op when the
   /// anchor isn't mounted: an unlinked follower wouldn't paint either.
   static void show(String targetId, int points, {String tag = 'points'}) {
+    if (points == 0) return;
     final anchorContext = MatrixState.pAnyState
         .layerLinkAndKey(targetId)
         .key
@@ -54,6 +55,9 @@ class PointsGainedAnimation extends StatefulWidget {
         backDropToDismiss: false,
         ignorePointer: true,
         canPop: false,
+        // It takes no taps, so a tutorial that blocks other overlays has
+        // nothing to protect from it, and its greeting word earns XP.
+        bypassBlockingOverlays: true,
       ),
     );
   }

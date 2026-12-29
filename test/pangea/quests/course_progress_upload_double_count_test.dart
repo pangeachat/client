@@ -441,6 +441,9 @@ class _StoreDataService implements AnalyticsDataService {
   String? get accountUserId => testUserId;
 
   @override
+  bool get isActiveAccount => true;
+
+  @override
   bool get isLogged => true;
 
   @override
