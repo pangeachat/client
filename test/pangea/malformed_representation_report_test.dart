@@ -111,7 +111,7 @@ void main() {
     expect(sent?.content.originalSent, isTrue);
     expect(
       ErrorHandler.reportedOnceKeysForTest,
-      contains('${prefix}unreadable_correction'),
+      contains('${prefix}unreadable_content'),
     );
   });
 
@@ -139,7 +139,7 @@ void main() {
     expect(stt, isNull);
     expect(
       ErrorHandler.reportedOnceKeysForTest,
-      contains('${prefix}unreadable_stt'),
+      contains('${prefix}unreadable_content'),
     );
   });
 }
