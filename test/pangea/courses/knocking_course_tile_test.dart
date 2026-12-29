@@ -1,12 +1,9 @@
-// Flutter imports:
 import 'package:flutter/material.dart';
 
-// Package imports:
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 
-// Project imports:
 import 'package:fluffychat/features/attention_badges/course_number_builder.dart';
 import 'package:fluffychat/features/attention_badges/course_number_store.dart';
 import 'package:fluffychat/l10n/l10n.dart';
