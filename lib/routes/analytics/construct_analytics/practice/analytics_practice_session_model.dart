@@ -512,6 +512,8 @@ class AnalyticsPracticeSessionModel {
     return complete;
   }
 
+  /// Every exercise was used up and none was done: nothing loaded, which is
+  /// not a session the learner finished.
   bool get loadFailed => isComplete && state.currentIndex == 0;
 
   /// The distinct words (vocab) or grammar points among the exercises the
@@ -543,7 +545,7 @@ class AnalyticsPracticeSessionModel {
         );
     return possibleCompletions > 0
         ? (state.currentIndex / possibleCompletions).clamp(0.0, 1.0)
-        : 1.0;
+        : 0.0;
   }
 
   List<MessagePracticeExerciseRequest> get exerciseRequests {

@@ -262,6 +262,7 @@ class OngoingAnalyticsPracticeSessionView extends StatelessWidget {
                                                           .toLocalizedString(
                                                             context,
                                                           ),
+                                                      error: error,
                                                     ),
                                                     const SizedBox(height: 16),
                                                     TextButton.icon(
