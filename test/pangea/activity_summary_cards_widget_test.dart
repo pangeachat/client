@@ -7,6 +7,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:matrix/matrix.dart';
+import 'package:provider/provider.dart';
 
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
@@ -18,12 +19,14 @@ import 'package:fluffychat/features/activity_sessions/activity_summary_room_exte
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_chat_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_finished_status_message.dart';
+import 'package:fluffychat/routes/chat/activity_sessions/activity_participant_indicator.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_saved_notice.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_summary_card_loading.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/activity_user_summaries_widget.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'fake_activity_chat_pangea_controller.dart';
+import 'fake_matrix.dart';
 import 'get_test_client.dart';
 
 /// A learner sees their own card in the chat as soon as they finish, beside
@@ -150,22 +153,25 @@ void main() {
     );
     addTearDown(() => tester.runAsync(controller.dispose));
     await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('en'),
-        localizationsDelegates: L10n.localizationsDelegates,
-        supportedLocales: L10n.supportedLocales,
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: Column(
-              children: [
-                // The chat's list wraps each row like this, which lets the
-                // row's plain text merge into one semantics node.
-                IndexedSemantics(
-                  index: 0,
-                  child: ActivitySummaryCards(activityController: controller),
-                ),
-                ActivityFinishedStatusMessage(activityController: controller),
-              ],
+      Provider<MatrixState>.value(
+        value: FakeMatrixState(client),
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: Column(
+                children: [
+                  // The chat's list wraps each row like this, which lets the
+                  // row's plain text merge into one semantics node.
+                  IndexedSemantics(
+                    index: 0,
+                    child: ActivitySummaryCards(activityController: controller),
+                  ),
+                  ActivityFinishedStatusMessage(activityController: controller),
+                ],
+              ),
             ),
           ),
         ),
@@ -400,6 +406,68 @@ void main() {
     expect(find.text(l10n.activitySummaryError), findsOneWidget);
     expect(find.text(l10n.requestSummaries), findsOneWidget);
     expect(find.text(l10n.waitingForOthersToFinish), findsOneWidget);
+  });
+
+  testWidgets('the learner picker is one Tab stop, on the open card, and the '
+      'focus stays on its learner when another one finishes', (tester) async {
+    const late = '@late:example.org';
+    final room = activityRoom(coursemateDone: true);
+    void setRoles({required bool lateDone}) => setState(
+      room,
+      PangeaEventTypes.activityRole,
+      '',
+      ActivityRolesModel({
+        for (final (id, userId, done) in [
+          ('role0', late, lateDone),
+          ('role1', learner, true),
+          ('role2', coursemate, true),
+        ])
+          id: ActivityRoleModel(
+            id: id,
+            userId: userId,
+            role: id,
+            finishedAt: done ? DateTime.utc(2026) : null,
+          ),
+      }).toJson(),
+    );
+    setRoles(lateDone: false);
+    setCard(room, late, card(late, 'You arrived late.'));
+    setCard(room, learner, card(learner, 'You ordered well.'));
+    setCard(room, coursemate, card(coursemate, 'You served well.'));
+    await pump(tester, room);
+
+    String? focused() => FocusManager.instance.primaryFocus?.context
+        ?.findAncestorWidgetOfExactType<ActivityParticipantIndicator>()
+        ?.userId;
+    Future<void> press(LogicalKeyboardKey key) async {
+      await tester.sendKeyEvent(key);
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+
+    final stops = <String>[];
+    final seen = <FocusNode>{};
+    for (var i = 0; i < 20; i++) {
+      await press(LogicalKeyboardKey.tab);
+      if (!seen.add(FocusManager.instance.primaryFocus!)) break;
+      if (focused() case final userId?) stops.add(userId);
+    }
+    expect(stops, [learner]);
+
+    for (var i = 0; i < 20 && focused() == null; i++) {
+      await press(LogicalKeyboardKey.tab);
+    }
+    await press(LogicalKeyboardKey.arrowRight);
+    expect(focused(), coursemate);
+    expect(find.text('You ordered well.'), findsOneWidget);
+
+    setRoles(lateDone: true);
+    await pump(tester, room);
+    expect(find.byType(ActivityParticipantIndicator), findsNWidgets(3));
+    expect(focused(), coursemate);
+
+    await tester.pumpWidget(const SizedBox());
+    // The avatars' profile reads carry 30 s timeouts.
+    await tester.pump(const Duration(seconds: 31));
   });
 
   testWidgets('a learner still playing sees no cards', (tester) async {
