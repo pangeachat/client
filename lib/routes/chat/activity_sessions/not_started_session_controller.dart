@@ -179,8 +179,9 @@ class NotStartedSessionController extends State<NotStartedSession>
 
   Room? get course => widget.course;
 
-  /// The course is still being looked up: every choice on this screen depends
-  /// on it, so none is offered yet.
+  /// The course is still being looked up. A new session belongs to it, and it
+  /// says who there is to play with, so the ways to start wait. A session on
+  /// the list already has its own course and can be opened meanwhile.
   bool get awaitingCourse => widget.controller.widget.parentPending;
 
   /// Whether Continue, back into the learner's own room, takes the play
@@ -284,7 +285,7 @@ class NotStartedSessionController extends State<NotStartedSession>
   /// Whether [visibleCompletedSessions] or [otherCompletedSessions] has anything — tested cheaply (no build
   /// or sort of the collection) since it gates several CTAs on every rebuild.
   /// Sessions still being read count, so Completed doesn't arrive after the
-  /// other buttons and move them.
+  /// other buttons and move them. It goes again if that read finds none.
   bool get hasCompletedSessions {
     if (otherCompletedLoading || otherCompletedSessions.isNotEmpty) return true;
     if (isCourseAdmin) return _completedSessions.isNotEmpty;

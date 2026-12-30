@@ -563,7 +563,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
     });
     // Some saved sessions are known to be in the learner's language only by
     // their plan, so ones the sessions' read passed over may count now.
-    if (!_summariesLoading) unawaited(_loadOtherCompletedSessions());
+    if (_sessionReadEnded) unawaited(_loadOtherCompletedSessions());
     _maybeStartStartPageTutorials();
   }
 
@@ -636,7 +636,12 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
     };
 
     if (courseSpaceIds.isEmpty && extraRoomIds.isEmpty) {
-      if (mounted) setState(() => _summariesLoading = false);
+      if (mounted) {
+        setState(() {
+          _summariesLoading = false;
+          _sessionReadEnded = true;
+        });
+      }
       return _roomSummariesModel;
     }
     final l1Code = MatrixState.pangeaController.userController.userL1Code;

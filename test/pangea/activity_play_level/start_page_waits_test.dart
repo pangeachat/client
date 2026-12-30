@@ -9,12 +9,14 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:matrix/matrix.dart' hide Result;
 
+import 'package:fluffychat/features/activity_sessions/activity_plan_repo.dart';
 import 'package:fluffychat/features/activity_sessions/activity_role_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_constants.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/course_plans/courses/course_plan_event.dart';
 import 'package:fluffychat/features/languages/language_model.dart';
+import 'package:fluffychat/features/navigation/token_params/activity_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/quests/models/learning_objective_model.dart';
 import 'package:fluffychat/features/quests/models/quest_plan_model.dart';
@@ -24,6 +26,7 @@ import 'package:fluffychat/routes/chat/activity_sessions/activity_session_start_
 import 'package:fluffychat/routes/chat/activity_sessions/not_started_session_controller.dart';
 import 'package:fluffychat/routes/chat/activity_sessions/select_role_session_controller.dart';
 import 'package:fluffychat/routes/chat/events/constants/pangea_event_types.dart';
+import 'package:fluffychat/routes/world/activity_detail_panel.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import '../activity_session_fixtures.dart';
 import '../activity_session_launch_wait_test.dart' show seedActivityPlanState;
@@ -96,8 +99,8 @@ void main() {
     await h.tearDown();
   });
 
-  /// A course the learner is in with a classmate, which lists every activity here and the
-  /// sessions [sessionIds].
+  /// A course the learner is in with a classmate, which lists every activity
+  /// here and the sessions [sessionIds].
   Room addCourse(String id, {List<String> sessionIds = const []}) {
     final course = Room(id: id, client: h.client, membership: Membership.join);
     putState(course, EventTypes.RoomCreate, {'type': RoomCreationTypes.mSpace});
@@ -217,8 +220,8 @@ void main() {
   group('opened from the map, before its course is known', () {
     testWidgets('the activity shows with one way out, and a start waits, then '
         'belongs to that course', (tester) async {
-      addCourse(courseId);
-      h.api.sessionPreviews = {};
+      addCourse(courseId, sessionIds: [openRoom]);
+      h.api.sessionPreviews = {openRoom: openJson()};
       await h.openStartPage(tester, twoSeatId, wide: true);
       await letReadsEnd(tester);
       final l10n = h.l10n(tester);
@@ -229,6 +232,12 @@ void main() {
       expect(ctaLoading(), findsOneWidget);
       expect(label(l10n.playWithOthers), findsNothing);
       expect(label(l10n.playWithBot), findsNothing);
+      VoidCallback? startOwn() => tester
+          .widget<TextButton>(
+            find.widgetWithText(TextButton, l10n.startOwn, skipOffstage: false),
+          )
+          .onPressed;
+      expect(startOwn(), isNull);
       // One control to leave by, as on the loaded page (#7115).
       expect(
         find.byIcon(Icons.close).evaluate().length +
@@ -242,12 +251,13 @@ void main() {
         () => label(l10n.playWithOthers).evaluate().isNotEmpty,
       );
       expect(page(tester), same(opened), reason: 'the page is not rebuilt');
+      expect(startOwn(), isNotNull);
       expect(opened.widget.parentId, courseId);
       expect(ctaLoading(), findsNothing);
 
       await tester.tap(find.text(l10n.playWithOthers));
       await h.settle(tester);
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Easy'));
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Medium'));
       await until(tester, () => h.launching);
       await h.settle(tester);
       await tester.tap(find.text('Waiter').first);
@@ -373,6 +383,181 @@ void main() {
     );
   }
 
+  testWidgets('on a phone, another pin tapped under the page opens a page of '
+      'its own, with nothing of the last activity', (tester) async {
+    addCourse(courseId);
+    addSavedSession(twoSeatId);
+    courseLookup.complete();
+    final savedArrive = Completer<void>();
+    h.api
+      ..sessionPreviews = {}
+      ..roomPreviews = {savedRoom: openJson()}
+      ..roomPreviewsHeldUntil = savedArrive.future;
+    MatrixState.pangeaController = FakePangeaController(
+      client: h.client,
+      userL2: LanguageModel(langCode: 'es', displayName: 'Spanish'),
+    );
+    final opened = ValueNotifier(twoSeatId);
+    addTearDown(opened.dispose);
+    await h.openStartPage(
+      tester,
+      twoSeatId,
+      wrap: (_) => ValueListenableBuilder(
+        valueListenable: opened,
+        builder: (context, id, _) => LeftPanelActivityDetailsSubpage(
+          param: ActivityTokenParam(activityId: id),
+        ),
+      ),
+    );
+    NotStartedSessionController notStarted() =>
+        tester.state(find.byType(NotStartedSession));
+    await until(tester, () => notStarted().otherCompletedLoading);
+    notStarted().goToViewPage();
+    await tester.pump();
+
+    opened.value = threeSeatId;
+    await letReadsEnd(tester);
+    savedArrive.complete();
+    await letReadsEnd(tester);
+    expect(page(tester).activity?.activityId, threeSeatId);
+    expect(notStarted().subPage, NotStartedSubPage.main);
+    expect(notStarted().otherCompletedLoading, isFalse);
+    expect(notStarted().otherCompletedSessions, isEmpty);
+    expect(notStarted().hasCompletedSessions, isFalse);
+    await leave(tester);
+  });
+
+  testWidgets('a session can\'t be made while the activity\'s pictures have '
+      'no address yet', (tester) async {
+    // On the device already, so the page is up before its read ends.
+    await h.openStartPage(tester, twoSeatId, launch: true);
+    final confirm = h.l10n(tester).confirm;
+    expect(page(tester).planReadPending, isTrue);
+    expect(page(tester).widget.parentPending, isFalse);
+    expect(label(confirm), findsNothing);
+    expect(ctaLoading(), findsOneWidget);
+
+    await letReadsEnd(tester);
+    expect(label(confirm), findsOneWidget);
+    await leave(tester);
+  });
+
+  testWidgets('a full session\'s way back waits for the course it leads to', (
+    tester,
+  ) async {
+    final json = openJson();
+    (json['pangea.activity_roles']
+        as Map)['default']['content']['roles']['Customer'] = {
+      'id': 'Customer',
+      'user_id': '@ben:x',
+      'role': 'Customer',
+    };
+    (json['membership_summary'] as Map)['@ben:x'] = 'join';
+    h.api.roomPreviews = {openRoom: json};
+    final pending = ValueNotifier(true);
+    addTearDown(pending.dispose);
+    await h.openStartPage(
+      tester,
+      twoSeatId,
+      wrap: (_) => ValueListenableBuilder(
+        valueListenable: pending,
+        builder: (context, pending, _) => ActivitySessionStartPage(
+          activityId: twoSeatId,
+          parentId: null,
+          parentPending: pending,
+          roomId: openRoom,
+        ),
+      ),
+    );
+    final l10n = h.l10n(tester);
+    await letReadsEnd(tester);
+    expect(label(l10n.sessionFull), findsOneWidget);
+    expect(ctaLoading(), findsOneWidget);
+    expect(label(l10n.returnHome), findsNothing);
+
+    pending.value = false;
+    await tester.pump();
+    expect(label(l10n.returnHome), findsOneWidget);
+    await leave(tester);
+  });
+
+  for (final (version, known) in [('v1', true), ('v2', false)]) {
+    testWidgets('a session the learner is in, on version $version, '
+        '${known ? 'starts from' : 'does not start from another version\'s'} '
+        'copy on the device', (tester) async {
+      // Only v1 of the activity is on the device.
+      MatrixState.pangeaController = FakePangeaController(
+        client: h.client,
+        accessToken: 'test-token',
+      );
+      await tester.runAsync(
+        () => http.runWithClient(
+          () => ActivityPlanRepo.instance.lookup(twoSeatId, version: 'v1'),
+          () => MockClient(
+            (request) async => http.Response(
+              jsonEncode({
+                'plan': StartPageHarness.planJson(twoSeatId, 'Roleplay', [
+                  'Waiter',
+                  'Customer',
+                ]),
+                'l1': 'en',
+                'version_id': 'v1',
+              }),
+              200,
+              headers: {'content-type': 'application/json'},
+            ),
+          ),
+        ),
+      );
+      final session = activitySessionRoom(
+        h.client,
+        roomId: openRoom,
+        activityId: twoSeatId,
+      );
+      putState(session, PangeaEventTypes.activityPlan, {
+        'activity_id': twoSeatId,
+        'version_id': version,
+      });
+      h.client.rooms.add(session);
+      late bool loadingAtFirst;
+      await http.runWithClient(
+        () => h.openStartPage(
+          tester,
+          twoSeatId,
+          wrap: (_) => const ActivitySessionStartPage(
+            activityId: twoSeatId,
+            parentId: null,
+            roomId: openRoom,
+          ),
+          onFirstFrame: () => loadingAtFirst = page(tester).loading,
+        ),
+        () => MockClient((request) async {
+          final plan = {
+            'plan': StartPageHarness.planJson(twoSeatId, 'Roleplay', [
+              'Waiter',
+              'Customer',
+            ]),
+            'l1': 'en',
+            'version_id': version,
+          };
+          return http.Response(
+            jsonEncode(
+              request.url.path.endsWith('/batch')
+                  ? {
+                      'activities': {twoSeatId: plan},
+                    }
+                  : plan,
+            ),
+            200,
+            headers: {'content-type': 'application/json'},
+          );
+        }),
+      );
+      expect(loadingAtFirst, !known);
+      await leave(tester);
+    });
+  }
+
   group('the sessions are read beside the activity', () {
     testWidgets('they are asked for before the activity arrives, and never '
         'hold it back', (tester) async {
@@ -491,6 +676,36 @@ void main() {
       );
       await until(tester, () => notStarted.otherCompletedSessions.isNotEmpty);
       expect(notStarted.otherCompletedSessions.keys, [savedRoom]);
+      await leave(tester);
+    });
+
+    testWidgets('this course\'s finished session is never listed as another '
+        'course\'s, though the map\'s read leaves it out', (tester) async {
+      MatrixState.pangeaController = FakePangeaController(
+        client: h.client,
+        userL2: LanguageModel(langCode: 'es', displayName: 'Spanish'),
+      );
+      addCourse(courseId, sessionIds: [openRoom, savedRoom]);
+      addSavedSession(twoSeatId);
+      h.seedOpenSessions(twoSeatId, {
+        openRoom: StartPageHarness.openSession(twoSeatId, PlayLevel.easy),
+      });
+      final sessionsArrive = Completer<void>();
+      h.api
+        ..sessionPreviews = {openRoom: openJson(), savedRoom: openJson()}
+        ..sessionPreviewsHeldUntil = sessionsArrive.future
+        ..roomPreviews = {savedRoom: openJson()};
+      await h.openStartPage(tester, twoSeatId, parentId: courseId);
+      await letReadsEnd(tester);
+      final notStarted = tester.state<NotStartedSessionController>(
+        find.byType(NotStartedSession),
+      );
+      expect(notStarted.otherCompletedSessions, isEmpty);
+
+      sessionsArrive.complete();
+      await letReadsEnd(tester);
+      expect(notStarted.otherCompletedSessions, isEmpty);
+      expect(h.api.roomPreviewReads, isEmpty);
       await leave(tester);
     });
 

@@ -128,6 +128,9 @@ class _LeftPanelActivityDetailsSubpageState
   /// lookup ends (#10363).
   @override
   Widget build(BuildContext context) => ActivitySessionStartPage(
+    // One page per activity: the phone sheet keeps this panel when another pin
+    // is tapped, and nothing of the last activity's page belongs to the next.
+    key: ValueKey(widget.param.activityId),
     activityId: widget.param.activityId,
     parentId: _parentId,
     parentPending: _parentPending,
