@@ -54,6 +54,20 @@ void main() {
     );
   });
 
+  testWidgets("the map's credits sit above the card, not under it (#10375)", (
+    tester,
+  ) async {
+    await pumpNotice(
+      tester,
+      emptyVerdict: () => MapEmptyVerdict.matchesOffscreen,
+    );
+    final app = tester.renderObject<RenderBox>(find.byType(MaterialApp));
+    expect(
+      MapPinObstacles.instance.bottomMenuTopIn(app),
+      tester.getRect(find.byType(WorldMapEmptyViewCard)).top,
+    );
+  });
+
   testWidgets('with every pin out of view, its button reveals them', (
     tester,
   ) async {

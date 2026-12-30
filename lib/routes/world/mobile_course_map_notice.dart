@@ -40,6 +40,7 @@ class MobileCourseMapNotice extends StatelessWidget {
       canZoomOut: canZoomOut(),
       onWidenSearch: onWidenSearch,
       onZoomOut: onRevealMatches,
+      inBottomMenu: true,
     ),
   );
 }

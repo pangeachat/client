@@ -15,12 +15,19 @@ class MobileMapEmptyViewCard extends StatelessWidget {
   final VoidCallback onWidenSearch;
   final VoidCallback onZoomOut;
 
+  /// Whether the map's credits sit above this card
+  /// ([MapPinObstacle.inBottomMenu]). The course notice asks for it: on a
+  /// narrow phone the card spans the screen, and the info button would be
+  /// under it. Under the search bar's card the button keeps its place.
+  final bool inBottomMenu;
+
   const MobileMapEmptyViewCard({
     super.key,
     required this.verdict,
     required this.canZoomOut,
     required this.onWidenSearch,
     required this.onZoomOut,
+    this.inBottomMenu = false,
   });
 
   @override
@@ -29,6 +36,7 @@ class MobileMapEmptyViewCard extends StatelessWidget {
     return Align(
       alignment: Alignment.centerRight,
       child: MapPinObstacle(
+        inBottomMenu: inBottomMenu,
         child: WorldMapEmptyViewCard(
           verdict: verdict,
           canZoomOut: canZoomOut,
