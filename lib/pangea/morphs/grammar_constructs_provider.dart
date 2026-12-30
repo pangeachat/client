@@ -89,6 +89,13 @@ class GrammarConstructsProvider {
     return _savedFeaturesAndTags();
   }
 
+  /// Whether [getFeaturesAndTags] answers with this device's saved labels
+  /// right now, so a page that reads them as it builds has nothing to wait
+  /// for.
+  static bool get savedLabelsReadable =>
+      GrammarConstructsRepo.instance.isCacheReady &&
+      _savedFeaturesAndTags() != null;
+
   static MorphFeaturesAndTags? _savedFeaturesAndTags() {
     final response = GrammarConstructsRepo.instance.getSaved(_request);
     if (response == null) return null;
