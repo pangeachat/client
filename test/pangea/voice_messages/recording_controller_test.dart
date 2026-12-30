@@ -314,6 +314,15 @@ void main() {
       expect(recording.banner, DegradationBannerKind.interrupted);
     });
 
+    test('a hold set aside can be sent with a press on return', () async {
+      await record(isHold: true);
+      recording
+        ..endForCall()
+        ..setAside();
+      await reaches(RecordingPhase.ended);
+      expect(recording.isHold, isFalse);
+    });
+
     test(
       'remembers why a recording was dropped with its chat closed',
       () async {

@@ -331,6 +331,8 @@ class RecordingController extends ChangeNotifier {
         throw StateError('A voice message was sent with its chat closed');
     onSent = () {};
     onProblem = (problem) => _problemWhileAside = problem;
+    // The finger that held the microphone went with the chat's screen.
+    _isHold = false;
     unawaited(_keepScreenOn(false));
   }
 

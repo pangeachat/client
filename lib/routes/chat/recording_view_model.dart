@@ -62,6 +62,10 @@ class RecordingViewModelState extends State<RecordingViewModel> {
 
   /// An account signed out: what it recorded goes with it.
   static void dropKept(Client account) {
+    // One on screen would be kept again when its chat closes.
+    for (final state in _onScreen.toList()) {
+      if (state.widget.room.client == account) state.controller.cancel();
+    }
     final ofAccount = '${account.clientName} ';
     _keptForReturn.removeWhere((key, kept) {
       if (!key.startsWith(ofAccount)) return false;

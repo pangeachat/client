@@ -451,6 +451,24 @@ void main() {
     await finish(tester);
   });
 
+  testWidgets('a kept recording on screen goes when its account signs out', (
+    tester,
+  ) async {
+    await pump(tester);
+    state.startHandsFree();
+    await speak(tester);
+    RecordingViewModelState.endForCall();
+    await settle(tester);
+    RecordingViewModelState.dropKept(room.client);
+    await settle(tester);
+    expect(state.isRecording, isFalse);
+    await tester.pumpWidget(const SizedBox());
+    await away(tester);
+    await pump(tester);
+    expect(state.isRecording, isFalse);
+    await finish(tester);
+  });
+
   testWidgets('a kept recording that turned out silent says so on return', (
     tester,
   ) async {
