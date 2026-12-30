@@ -9,9 +9,11 @@ import 'package:matrix/matrix.dart';
 import 'package:fluffychat/features/activity_sessions/activity_plan_model.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_room_extension.dart';
 import 'package:fluffychat/features/activity_sessions/activity_room_extension.dart';
+import 'package:fluffychat/features/activity_sessions/play_choice_intent.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/activity_sessions/play_with_bot_intent.dart';
 import 'package:fluffychat/features/navigation/route_facts.dart';
+import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/room_summaries/room_summary_extension.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pangea/common/utils/error_handler.dart';
@@ -63,6 +65,35 @@ class SelectRoleSessionController extends State<SelectRoleSession>
     // visit would satisfy the roles tutorial's armed step instantly.
     widget.controller.pickedRoleNotifier.value = null;
     _revealRoleCardsOnceLoaded();
+    // The page's bar is mid-build here, so its notifiers wait a frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _showStartStep());
+  }
+
+  /// A start of the learner's own has no session yet (it launches on
+  /// Confirm), so back returns to the level step and loses nothing; the bar
+  /// says what was chosen so far (#10149). A session being viewed keeps its
+  /// own way back.
+  void _showStartStep() {
+    if (!mounted || widget.roomId != null) return;
+    final page = widget.controller;
+    final activityId = page.widget.activityId;
+    page.stepBack.value = _backToLevelStep;
+    final choice = PlayChoiceIntent.peek(activityId);
+    // Reached by a launch link or a page reload: no choice is remembered, so
+    // there is nothing to say, and back lands on the play choice.
+    if (choice == null) return;
+    page.showStartChoices(this, (
+      choice: choice,
+      level: PlayLevelIntent.peek(activityId),
+      role: widget.activity?.roles[_selectedRoleId]?.name,
+    ));
+  }
+
+  void _backToLevelStep() {
+    PlayChoiceIntent.resumeLevelStep(widget.controller.widget.activityId);
+    context.go(
+      WorkspaceNav.backFromActivityLaunch(GoRouterState.of(context).uri),
+    );
   }
 
   /// On a short screen the role names sit below the picture, out of view. A
@@ -85,6 +116,12 @@ class SelectRoleSessionController extends State<SelectRoleSession>
   @override
   void dispose() {
     _goalsHandler.cancel();
+    final page = widget.controller;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!page.mounted) return;
+      if (page.stepBack.value == _backToLevelStep) page.stepBack.value = null;
+      page.clearStartChoices(this);
+    });
     super.dispose();
   }
 
@@ -179,6 +216,7 @@ class SelectRoleSessionController extends State<SelectRoleSession>
       // Published for the roles tutorial's armed step — picking a role is the
       // thing it is waiting for.
       widget.controller.pickedRoleNotifier.value = _selectedRoleId;
+      _showStartStep();
     }
   }
 

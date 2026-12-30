@@ -16,6 +16,7 @@ import 'package:fluffychat/features/activity_sessions/activity_room_extension.da
 import 'package:fluffychat/features/activity_sessions/activity_session_discovery.dart';
 import 'package:fluffychat/features/activity_sessions/activity_session_preview_repo.dart';
 import 'package:fluffychat/features/activity_sessions/discovered_sessions_cache.dart';
+import 'package:fluffychat/features/activity_sessions/play_choice_intent.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/analytics/xp_values.dart';
 import 'package:fluffychat/features/join_codes/knocked_rooms_extension.dart';
@@ -145,6 +146,26 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
   /// Set while the start is a step in (the level choice): the top-left back
   /// goes back that one step instead of leaving the page.
   final ValueNotifier<VoidCallback?> stepBack = ValueNotifier(null);
+
+  /// The choices made so far in the start under way, shown under the title;
+  /// null on the first step and outside a start.
+  final ValueNotifier<StartChoices?> startChoices = ValueNotifier(null);
+  Object? _startChoicesOwner;
+
+  /// [owner], the step now showing, says what the line under the title reads.
+  void showStartChoices(Object owner, StartChoices? choices) {
+    if (!mounted) return;
+    _startChoicesOwner = owner;
+    startChoices.value = choices;
+  }
+
+  /// A step that is going away takes its line with it, unless a later step
+  /// has already put up its own.
+  void clearStartChoices(Object owner) {
+    if (!mounted || _startChoicesOwner != owner) return;
+    _startChoicesOwner = null;
+    startChoices.value = null;
+  }
 
   /// Whether the open-session summaries are still being fetched (a cache miss —
   /// no data from the map's discovery). Drives the CTA's loading indicator so the
@@ -367,6 +388,7 @@ class ActivitySessionStartState extends State<ActivitySessionStartPage> {
     scrollController.dispose();
     pickedRoleNotifier.dispose();
     stepBack.dispose();
+    startChoices.dispose();
     DiscoveredSessionsCache.instance.removeListener(
       _onDiscoveredSessionsChanged,
     );

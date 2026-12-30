@@ -21,6 +21,7 @@ import 'package:fluffychat/features/activity_sessions/activity_auto_save_service
 import 'package:fluffychat/features/activity_sessions/activity_call_finisher.dart';
 import 'package:fluffychat/features/activity_sessions/activity_call_seats.dart';
 import 'package:fluffychat/features/activity_sessions/activity_roles_state_repair.dart';
+import 'package:fluffychat/features/activity_sessions/play_choice_intent.dart';
 import 'package:fluffychat/features/activity_sessions/play_level.dart';
 import 'package:fluffychat/features/activity_sessions/play_with_bot_intent.dart';
 import 'package:fluffychat/features/activity_sessions/unlisted_session_repair.dart';
@@ -1414,6 +1415,7 @@ class MatrixState extends State<Matrix> with WidgetsBindingObserver {
           unawaited(NseSession.clear());
           PlayWithBotIntent.clear();
           PlayLevelIntent.clear();
+          PlayChoiceIntent.clear();
           _accountsChanged();
           // Pangea#
         }
