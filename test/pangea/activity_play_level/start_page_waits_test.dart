@@ -308,6 +308,43 @@ void main() {
       await leave(tester);
     });
 
+    for (final (id, scale, saved) in [
+      (twoSeatId, 1.0, true),
+      (threeSeatId, 2.0, false),
+      // The button's label wraps.
+      (discussionId, 3.0, false),
+    ]) {
+      testWidgets('the buttons of $id arrive in the space held for them', (
+        tester,
+      ) async {
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        addCourse(courseId);
+        h.api.sessionPreviews = {};
+        if (saved) {
+          MatrixState.pangeaController = FakePangeaController(
+            client: h.client,
+            userL2: LanguageModel(langCode: 'es', displayName: 'Spanish'),
+          );
+          addSavedSession(id);
+          h.api.roomPreviews = {savedRoom: openJson()};
+        }
+        await h.openStartPage(tester, id, wide: true);
+        await letReadsEnd(tester);
+        await h.settle(tester);
+        final l10n = h.l10n(tester);
+        final buttons = tester.getRect(find.byType(ActivitySessionButtons));
+        expect(ctaLoading(), findsOneWidget);
+
+        courseLookup.complete();
+        await until(tester, () => ctaLoading().evaluate().isEmpty);
+        await h.settle(tester);
+        if (saved) expect(label(l10n.mapFilterCompleted), findsOneWidget);
+        expect(tester.getRect(find.byType(ActivitySessionButtons)), buttons);
+        await leave(tester);
+      });
+    }
+
     testWidgets('a course lookup that fails leaves a start of no course', (
       tester,
     ) async {
@@ -755,6 +792,27 @@ void main() {
       expect(label('Easy'), findsNothing);
       await leave(tester);
     });
+  });
+
+  testWidgets('a session the map knows is closed says so while it is read', (
+    tester,
+  ) async {
+    final readArrives = Completer<void>();
+    h.api
+      ..roomPreviews = {openRoom: openJson()}
+      ..roomPreviewsHeldUntil = readArrives.future;
+    h.seedOpenSessions(twoSeatId, {
+      openRoom: StartPageHarness.openSession(
+        twoSeatId,
+        PlayLevel.easy,
+        closed: true,
+      ),
+    });
+    await h.openStartPage(tester, twoSeatId, roomId: openRoom);
+    expect(page(tester).awaitingLinkedSession, isTrue);
+    expect(label(h.l10n(tester).sessionClosedToNewPlayers), findsOneWidget);
+    readArrives.complete();
+    await leave(tester);
   });
 
   testWidgets('a session the learner isn\'t in offers no role until its seats '

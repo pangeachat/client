@@ -20,6 +20,7 @@ import 'package:fluffychat/features/discussions/discussion_standing.dart';
 import 'package:fluffychat/features/navigation/token_params/room_subpage_token.dart';
 import 'package:fluffychat/features/navigation/workspace_nav.dart';
 import 'package:fluffychat/features/protected_courses/room_controls.dart';
+import 'package:fluffychat/features/quests/quests_client_extension.dart';
 import 'package:fluffychat/features/room_summaries/activity_sessions_status_model.dart';
 import 'package:fluffychat/features/room_summaries/activity_summary_status_enum.dart';
 import 'package:fluffychat/features/room_summaries/room_summaries_model.dart';
@@ -293,6 +294,15 @@ class NotStartedSessionController extends State<NotStartedSession>
     return userId != null &&
         _completedSessions.values.any((s) => s.isCompleteByUserId(userId));
   }
+
+  /// Whether Completed is likely to be among the buttons once the sessions are
+  /// read: the learner has saved one of this activity.
+  bool get expectsCompletedSessions =>
+      hasCompletedSessions ||
+      (Matrix.of(
+            context,
+          ).client.savedSessionsByActivity[widget.activityId]?.isNotEmpty ??
+          false);
 
   /// The course whose members [neededCourseParticipants] counts: none until
   /// the activity is known, and none for a discussion, which has no

@@ -113,10 +113,12 @@ class ActivitySessionButtons extends StatelessWidget {
                             ActivityMode.roleplay,
                       ),
                     if (description != null)
-                      // Not said until a seat can be offered, but its line is
-                      // held so nothing moves when it is.
+                      // A role isn't asked for until a seat can be offered, but
+                      // the line is held so nothing moves when it is.
                       _HeldSpace(
-                        visible: !controller.awaitingLinkedSession,
+                        visible:
+                            sessionController is! SelectRoleSessionController ||
+                            !controller.awaitingLinkedSession,
                         child: Semantics(
                           label: description,
                           enabled: false,
@@ -224,7 +226,7 @@ class _HeldSpace extends StatelessWidget {
 }
 
 /// The loading bar shown until buttons can be offered. It takes the space of
-/// [buttons], the ones expected, so what is above them doesn't move when they
+/// [buttons], the ones expected, so that what is above them stays put when they
 /// arrive, and a tap meant for it can't land on one.
 class _LoadingButtons extends StatelessWidget {
   final Widget? buttons;
@@ -317,9 +319,13 @@ class _FullSessionCTAButtons extends StatelessWidget {
     // Where these buttons lead depends on the course.
     if (controller.widget.controller.widget.parentPending) {
       return _LoadingButtons(
-        buttons: ActivitySessionCTAButton(
-          L10n.of(context).returnToCourse,
-          null,
+        buttons: Column(
+          spacing: 16.0,
+          children: [
+            ActivitySessionCTAButton(L10n.of(context).returnToCourse, null),
+            if (controller.isInvited)
+              ActivitySessionCTAButton(L10n.of(context).openChat, null),
+          ],
         ),
       );
     }
@@ -373,7 +379,7 @@ class _NotStartedSessionCTAButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (controller.awaitingCourse) return _loadingChoices();
+    if (controller.awaitingCourse) return _loadingChoices(context);
 
     final activity = controller.widget.activity;
     if (activity?.activityMode.opensSharedRoom ?? false) {
@@ -396,17 +402,44 @@ class _NotStartedSessionCTAButtons extends StatelessWidget {
 
   /// The minimized phone sheet sizes itself to its buttons
   /// ([_ReportsCtaHeight]), so there the bar holds no space.
-  Widget _loadingChoices() => _LoadingButtons(
-    buttons: compact
-        ? null
-        : controller.offersBot
-        ? _PlayChoiceTiles(
-            playWithBot: () {},
-            playWithOthers: () {},
-            coursemates: const [],
-          )
-        : const ActivitySessionCTAButton('', null),
-  );
+  Widget _loadingChoices(BuildContext context) {
+    if (compact) return const _LoadingButtons();
+    final l10n = L10n.of(context);
+    final mode = controller.widget.activity?.activityMode;
+    if (mode != null && mode.opensSharedRoom) {
+      return _LoadingButtons(
+        buttons: ActivitySessionCTAButton(
+          l10n.joinTheDiscussion,
+          null,
+          icon: mode.icon,
+        ),
+      );
+    }
+    return _LoadingButtons(
+      buttons: Column(
+        spacing: 16.0,
+        children: [
+          controller.offersBot
+              ? _PlayChoiceTiles(
+                  playWithBot: () {},
+                  playWithOthers: () {},
+                  coursemates: const [],
+                )
+              : ActivitySessionCTAButton(
+                  l10n.start,
+                  null,
+                  icon: ActivityPinState.available.icon,
+                ),
+          if (controller.expectsCompletedSessions)
+            ActivitySessionCTAButton(
+              l10n.mapFilterCompleted,
+              null,
+              icon: ActivityPinState.inProgress.icon,
+            ),
+        ],
+      ),
+    );
+  }
 
   Widget _browseChoices(BuildContext context) {
     return ListenableBuilder(
@@ -420,7 +453,7 @@ class _NotStartedSessionCTAButtons extends StatelessWidget {
         // join/start choice never flashes "Start" before the sessions land.
         if (availableParticipants is AsyncLoading<int> ||
             controller.summariesLoading) {
-          return _loadingChoices();
+          return _loadingChoices(context);
         }
 
         final int neededParticipants = controller.neededCourseParticipants;
